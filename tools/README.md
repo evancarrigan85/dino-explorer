@@ -50,6 +50,7 @@ Two blocks inside the page are **generated** and marked `GENERATED … do not ed
 | `ROCKS` (deep-time climate from dated rocks) | `build_rocks.py` |
 | `SEAS_PACKED` (seas over the continents, 540 Ma → today, one map every 5 Myr) | `build_seas.py` (rebuild it whenever `PLATE_DATA` changes) |
 | `DEM_HAVE` + `tiles/dem/` (ancient heights and depths: a mesh and 109 maps, about 1.2 MB) | `build_dem.py` (rebuild after `build_seas.py`) |
+| `FOSSIL_HAVE` + `tiles/fossils/` (fossil finds per hex tile and 5-Myr slice, from the Paleobiology Database, CC BY 4.0; 109 files, under 1 MB) | `build_fossils.py --fetch` (downloads ~350 MB of records in pieces into `~/.cache/before-us/pbdb`, or `$PBDB_CACHE`; half an hour; needs `paleobiodb.org`, which Evan's Mac reaches) then `build_fossils.py` (counts them; seconds). It prints which settings it calls sea, shore and land and the biggest groups left as “other” — read them after a fresh download |
 | `RIVERS_PACKED` (today's great rivers and lakes) | `build_rivers.py` |
 | `QUAT_SL`, `ICE_SLICES`, `ICE_PACKED` (sea level and ice sheets of the last 3.6 Ma) | `build_quaternary.py` |
 | `SHELF_RIVERS` (rivers across the dry sea floor, per ice outline) | `build_shelf_rivers.py` (after `build_quaternary.py` and `build_rivers.py`) |

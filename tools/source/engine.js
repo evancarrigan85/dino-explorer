@@ -1771,10 +1771,16 @@ void main() {
     if (HX.keys.state === key) return HX;
     HX.keys.state = key; stamp++;
     const n = g.n, P = HX.P || (HX.P = new Float32Array(n * 3)), E = HX.E || (HX.E = new Float32Array(n)), sl = t <= 3.6 ? seaLevel(t) : 0;
-    const PLAT = HX.PLAT || (HX.PLAT = new Float32Array(n)), PLON = HX.PLON || (HX.PLON = new Float32Array(n));
+    const PLAT = HX.PLAT || (HX.PLAT = new Float32Array(n)), PLON = HX.PLON || (HX.PLON = new Float32Array(n)), U = HX.U || (HX.U = new Uint8Array(n)), RCH = HX.RCH || (HX.RCH = new Uint8Array(n));
+    const ss = seaFade(t) > 0.5 ? seaStep(t) : -1;      // where the coast maps are in charge, land and sea follow them (as the painted map does)
     for (let i = 0; i < n; i++) {
       const a = A ? A[i] : NaN, b = B ? B[i] : NaN;
       let e = a === a && b === b ? a + (b - a) * (A && B ? f : 0) : a === a ? a : b;
+      U[i] = 0; RCH[i] = 0;
+      if (ss >= 0) { const v = SEA.val[i * SEA.S + ss];  // 0 open ocean, 1 sea over the continent, 2 land, 3 land the sea reached
+        RCH[i] = v === 3 ? 1 : 0;                        // the sea reached it at its highest within the map's time: sea fossils belong here too
+        if (v >= 2 && !(e >= 0)) { e = 120; U[i] = 1; }  // the coasts say land, the heights are missing or say sea: land of unknown height
+        else if (v <= 1 && (e >= 0 || (e !== e && v === 1))) { e = v === 1 ? -40 : -2000; U[i] = 1; } }
       const m = e === e && SEA.fam[i] >= 0 ? famRot(SEA.fam[i], t) : null;
       if (!m) { E[i] = NaN; continue; }
       E[i] = e - sl;                                     // height above the sea of the moment
@@ -1843,6 +1849,35 @@ void main() {
       for (const R of layers.rocks) { if (t > R.from || t < R.to) continue; const p = hxCellOf(R.lat, R.lon); if (p >= 0) HX.rBin.set(p, (HX.rBin.get(p) || 0) | (1 << R.k)); }
     }
   }
+  /* Fossil finds from the Paleobiology Database (tools/build_fossils.py): one file per 5-million-year slice, each find on
+     the cell where it was found today, so it rides with its tile. Summed per cell: finds, sites, kinds (genera), the sites
+     whose rock was laid down in the sea, at the shore or on land, and the three biggest groups. Undefined while loading. */
+  const PB = { have: typeof FOSSIL_HAVE !== 'undefined' ? FOSSIL_HAVE : null, s: new Map(), busy: new Set(), off: 0 };
+  const pbK = t => PB.have ? Math.max(0, Math.min(PB.have.slices - 1, Math.round(t / PB.have.step))) : -1;
+  function pbSlice(t) {
+    const H = PB.have; if (!H || !SEA.cell) return null;
+    const k = pbK(t); if (PB.s.has(k)) return PB.s.get(k);
+    if (!PB.busy.has(k) && location.protocol !== 'file:' && typeof DecompressionStream !== 'undefined') {
+      PB.busy.add(k);
+      fetch('tiles/fossils/f' + String(k * H.step).padStart(3, '0') + '.bin').then(r => { if (!r.ok) throw new Error('fossils ' + r.status); return r.arrayBuffer(); }).then(inflate).then(buf => {
+        const m = new DataView(buf).getUint32(0, true), u = j => new Uint16Array(buf, 4 + j * 2 * m, m), b = j => new Uint8Array(buf, 4 + 20 * m + j * m, m);
+        const gp = u(0), N = u(1), ST = u(2), KD = u(3), SE = u(4), CO = u(5), LA = u(6), C = [u(7), u(8), u(9)], Gq = [b(0), b(1), b(2)], cells = new Map();
+        for (let j = 0; j < m; j++) {
+          const i = SEA.cell[gp[j]]; if (i == null || i < 0) { PB.off++; continue; }    // the open ocean floor: no plate here carries it
+          let o = cells.get(i); if (!o) cells.set(i, o = { n: 0, sites: 0, kinds: 0, sea: 0, coast: 0, land: 0, g: {} });
+          o.n += N[j]; o.sites += ST[j]; o.kinds = Math.max(o.kinds, KD[j]); o.sea += SE[j]; o.coast += CO[j]; o.land += LA[j];
+          for (let q = 0; q < 3; q++) if (C[q][j]) o.g[Gq[q][j]] = (o.g[Gq[q][j]] || 0) + C[q][j];
+        }
+        PB.s.set(k, cells); PB.busy.delete(k);
+        if (PB.s.size > 6) for (const x of [...PB.s.keys()]) { if (PB.s.size <= 6) break; if (x !== k) PB.s.delete(x); }
+        if (HX.on) { dirty = true; schedule(); }
+      }).catch(() => { PB.busy.delete(k); PB.s.set(k, null); });
+    }
+    return undefined;
+  }
+  // do the finds and the map agree on land or sea? (only when every site with a known setting says the other thing)
+  // land the sea reached at its highest (the coast maps' blue stripes) agrees with finds from the sea
+  const pbClash = (o, e, i) => !!o && (e >= 0 ? o.sea > 0 && !o.land && !o.coast && !(HX.RCH && HX.RCH[i]) : o.land > 0 && !o.sea && !o.coast);
   // the little drawings on a tile, each made once per size and kept (pure code: paths, no pictures)
   function hxSprite(kind, px) {
     const key = kind + '|' + px; let s = HX.spr.get(key); if (s) return s;
@@ -1915,6 +1950,7 @@ void main() {
   const HX_CC = new Map(), hxC = (k, f) => { let v = HX_CC.get(k); if (v === undefined) { v = f(); HX_CC.set(k, v); } return v; };
   function hxColour(i, lens, cls, e) {
     if (lens === 'height') {
+      if (HX.U[i]) return '#cbc4b3';                     // height not known here (the two maps disagree)
       const b = e < 0 ? -Math.min(60, Math.round(-e / 100)) : Math.min(50, Math.round(e / 100));
       return hxC('h' + b, () => { const ee = b * 100;
         if (ee < 0) { const k = Math.min(1, -ee / 5000); return mix(mix('#c9ecec', '#5d9bc0', Math.min(1, k * 3)), '#1a3d62', Math.max(0, (k - 0.33) / 0.67)); }
@@ -1922,21 +1958,23 @@ void main() {
     }
     if (e < 0) return lens === 'land' ? (cls === 'shallow' ? '#a9dcd4' : '#83c2cc') : '#cfe2e4';
     if (lens === 'climate') return HX_CLIM[cls][0];
-    if (lens === 'fossils') { const f = HX.fBin.get(i); return f ? (f.length >= 4 ? '#b8321c' : f.length >= 2 ? '#de6a2c' : '#f0a24a') : '#e6dcc4'; }
+    if (lens === 'fossils') { const o = HX.pb && HX.pb.get(i), n = o ? o.n : HX.fBin.has(i) ? 1 : 0; return n >= 1000 ? '#7d1e10' : n >= 100 ? '#c0461f' : n >= 10 ? '#e58a3a' : n ? '#f3c27a' : '#e6dcc4'; }
     if (lens === 'rocks') { const r = HX.rBin.get(i) || 0; return r & 8 ? HX_ROCK[3] : r & 4 ? HX_ROCK[2] : r & 1 ? HX_ROCK[0] : r & 2 ? HX_ROCK[1] : '#e6dcc4'; }
-    if (lens === 'evidence') return HX.fBin.has(i) || HX.rBin.has(i) ? '#d4a01e' : HX.near && HX.near[i] ? '#ecd9a0' : '#d9d6cc';
+    if (lens === 'evidence') { const o = HX.pb && HX.pb.get(i); return pbClash(o, e, i) ? '#8a62b8' : o || HX.fBin.has(i) || HX.rBin.has(i) ? '#d4a01e' : HX.near && HX.near[i] ? '#ecd9a0' : '#d9d6cc'; }
     const rel = e > 2200 ? 2 : e > 900 ? 1 : 0, v = HX.g.V3[i];
     return hxC(cls + rel + v, () => { const base = HX_FILL[cls] || '#b8a68a', c1 = rel ? mix(base, '#8d8068', rel === 2 ? 0.38 : 0.16) : base; return v === 0 ? mix(c1, '#2a2010', 0.05) : v === 2 ? mix(c1, '#fff8e6', 0.06) : c1; });
   }
   function drawTiles(c, t, lite, lp, sea) {
     const st = hxState(t); if (!st) return false;
     hxBins(t);
-    const g = HX.g, n = g.n, lens = HX.lens, all = lens === 'height', P = HX.P;
+    const lens = HX.lens;
+    HX.pb = pbSlice(t); HX.pbK = pbK(t);                 // the finds of this slice (a few KB; undefined for the moment it loads)
+    const g = HX.g, n = g.n, all = lens === 'height', P = HX.P;
     const rIdx = i => Math.round(90 - HX.PLAT[i]) * 360 + ((Math.round(HX.PLON[i] + 180) % 360) + 360) % 360;
     if (lens === 'evidence') {                           // tiles within about 3° of a fossil or a climate rock, as they lay then
-      const nk = HX.keys.state + '|' + HX.keys.rocks + '|' + HX.keys.finds;
+      const nk = HX.keys.state + '|' + HX.keys.rocks + '|' + HX.keys.finds + '|' + (HX.pb ? HX.pbK : 'x');
       if (HX.keys.near !== nk) { HX.keys.near = nk; const near = HX.near || (HX.near = new Uint8Array(n)), ras = new Uint8Array(360 * 181);
-        for (const p of [...HX.fBin.keys(), ...HX.rBin.keys()]) { if (HX.E[p] !== HX.E[p]) continue; const y0 = Math.round(90 - HX.PLAT[p]), x0 = Math.round(HX.PLON[p] + 180), k = Math.min(180, Math.ceil(3 / Math.max(0.05, Math.cos(HX.PLAT[p] * D2R))));
+        for (const p of [...HX.fBin.keys(), ...HX.rBin.keys(), ...(HX.pb ? HX.pb.keys() : [])]) { if (HX.E[p] !== HX.E[p]) continue; const y0 = Math.round(90 - HX.PLAT[p]), x0 = Math.round(HX.PLON[p] + 180), k = Math.min(180, Math.ceil(3 / Math.max(0.05, Math.cos(HX.PLAT[p] * D2R))));
           for (let dy = -3; dy <= 3; dy++) { const y = y0 + dy; if (y < 0 || y > 180) continue; for (let dx = -k; dx <= k; dx++) ras[y * 360 + (((x0 + dx) % 360) + 360) % 360] = 1; } }
         for (let i = 0; i < n; i++) near[i] = HX.E[i] === HX.E[i] ? ras[rIdx(i)] : 0; }
     }
@@ -1954,6 +1992,14 @@ void main() {
     const rExp = sc * 0.0116, withEdge = !lite && rExp > 5;          // outlines only where tiles are big enough to show them
     const groups = new Map(), edge = withEdge ? new Path2D() : null, V = HX.vis;
     let nv = 0, selP = null;
+    { // land the tiles leave bare — blocks the plate model carries but the elevation maps do not cover — is drawn flat and plain
+      // first, so the painted map never shows through looking like a tile (How this map is made › the hex map says so)
+      const fl = HX.fl || (HX.fl = document.createElement('canvas')), fx = HX.fx || (HX.fx = fl.getContext('2d'));
+      if (fl.width !== land.width || fl.height !== land.height) { fl.width = land.width; fl.height = land.height; }
+      fx.setTransform(1, 0, 0, 1, 0, 0); fx.globalAlpha = 1; fx.globalCompositeOperation = 'copy'; fx.drawImage(land, 0, 0);
+      fx.globalCompositeOperation = 'source-in'; fx.fillStyle = '#d3cab6'; fx.fillRect(0, 0, fl.width, fl.height); fx.globalCompositeOperation = 'source-over';
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(fl, 0, 0); c.restore();
+    }
     const hex = (p, x, y, ux, uy, vx, vy) => { p.moveTo(x + vx, y + vy); p.lineTo(x + ux + vx / 2, y + uy + vy / 2); p.lineTo(x + ux - vx / 2, y + uy - vy / 2);
       p.lineTo(x - vx, y - vy); p.lineTo(x - ux - vx / 2, y - uy - vy / 2); p.lineTo(x - ux + vx / 2, y - uy + vy / 2); p.closePath(); };
     const rc = 2 / 3 * D2R * 1.14;                        // centre to tip, a little over so rows that do not quite interlock leave no gaps
@@ -2026,7 +2072,13 @@ void main() {
     const i = V.i[best], g = HX.g, cls = HX.look[i], e = HX.E[i], t = HX.t;
     return { cell: i, t, x: V.x[best], y: V.y[best], lat: g.LA[i], lon: g.LO[i], plat: HX.PLAT[i], plon: HX.PLON[i], height: Math.round(e), land: e >= 0, cls,
       climate: e >= 0 ? HX_CLIM[cls][1] : null, plants: e >= 0 ? hxFlora(t, cls, HX.PLAT[i]) : [], finds: (HX.fBin.get(i) || []).map(f => ({ key: f.key, name: f.name })),
-      rocks: [0, 1, 2, 3].filter(k => (HX.rBin.get(i) || 0) & (1 << k)), seaLevel: HX.sl };
+      rocks: [0, 1, 2, 3].filter(k => (HX.rBin.get(i) || 0) & (1 << k)), seaLevel: HX.sl, heightKnown: !HX.U[i], ...tilePb(i, e) };
+  }
+  function tilePb(i, e) {                                // what the fossil database holds for a tile at this moment
+    const o = HX.pb && HX.pb.get(i);
+    if (!o) return { pb: null, pbLoaded: !!HX.pb, pbAt: PB.have ? HX.pbK * PB.have.step : null };
+    const groups = Object.entries(o.g).map(([k, v]) => [PB.have.groups[k], v]).sort((a, b) => b[1] - a[1]);
+    return { pb: { n: o.n, sites: o.sites, kinds: o.kinds, sea: o.sea, coast: o.coast, land: o.land, groups, clash: pbClash(o, e, i), reached: !!(HX.RCH && HX.RCH[i]) }, pbLoaded: true, pbAt: HX.pbK * PB.have.step };
   }
   function draw() {
     if (!proj || !W) { dirty = true; return; }        // not laid out yet (behind the welcome screen): the first resize draws it
@@ -3199,7 +3251,8 @@ void main() {
     setTileFinds(list) { HX.finds = list || []; if (HX.on) { dirty = true; schedule(); } },
     tileAt(x, y) { return tileAt(x, y); },
     selectTile(i) { HX.sel = i == null ? -1 : i; if (HX.on) { dirty = true; schedule(); } },
-    _tiles: () => ({ on: HX.on, lens: HX.lens, drawn: HX.drawn, cells: HX.cells, glyphs: HX.glyphs, rpx: HX.rpx || 0, maps: [...HX.dem.keys()].filter(k => HX.dem.get(k)).length, finds: HX.fBin.size, rocks: HX.rBin.size }),
+    _tiles: () => ({ on: HX.on, lens: HX.lens, drawn: HX.drawn, cells: HX.cells, glyphs: HX.glyphs, rpx: HX.rpx || 0, maps: [...HX.dem.keys()].filter(k => HX.dem.get(k)).length, finds: HX.fBin.size, rocks: HX.rBin.size,
+      pb: HX.pb ? HX.pb.size : HX.pb === null ? -1 : -2, pbAt: HX.pbK, pbOff: PB.off, clash: HX.pb ? [...HX.pb].filter(([i, o]) => HX.E && HX.E[i] === HX.E[i] && pbClash(o, HX.E[i], i)).length : 0 }),
     _glint(k) { glintK = k; dirty = true; wake(); schedule(); },   // review only: the sun glint's strength (0 = none)
     _relief(k) { groundRelief = k; dirty = true; schedule(); },              // review only: the carved relief's strength (0 = none)
     _finish: () => ({ ok: !!finGL(), err: FIN.err || null, drawn: FIN.drawn.slice(), ground: TER.ground || 0, terErr: TER.err || null }),

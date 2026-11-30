@@ -11076,5 +11076,39 @@
 ],
 "first": "",
 "title_expected": "Measurement of the Roughness of the Sea Surface from Photographs of the Sun's Glitter"
+},
+"peters2016pbdb": {
+"doi": "10.1017/pab.2015.39",
+"title": "The Paleobiology Database application programming interface",
+"journal": "Paleobiology",
+"year": 2016,
+"authors": [
+"Peters",
+"McClennen"
+],
+"type": "journal-article",
+"targets": [
+"m:fossils"
+],
+"first": "",
+"title_expected": "The Paleobiology Database application programming interface"
+},
+"raja2022": {
+"doi": "10.1038/s41559-021-01608-8",
+"title": "Colonial history and global economics distort our understanding of deep-time biodiversity",
+"journal": "Nature Ecology &amp; Evolution",
+"year": 2021,
+"authors": [
+"Raja",
+"Dunne",
+"Matiwane",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:fossils"
+],
+"first": "",
+"title_expected": "Colonial history and global economics distort our understanding of deep-time biodiversity"
 }
 }

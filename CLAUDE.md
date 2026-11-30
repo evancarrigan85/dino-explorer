@@ -145,7 +145,11 @@ builds, passes the checks and has been looked at.
   land/sea are the maps' estimates, climate and plants the land-colour sketch (`hxState` mirrors the shader's belts; the
   little drawings are `hxSprite`, code only), fossils are the page's animals of the moment (`setTileFinds`), rocks are
   `layers.rocks`. The globe's projection is worked out directly in `drawTiles` (it must match `proj`); colours are cached.
-  Every line of a tile's card says whether it is plate model, estimate, sketch or found.
+  Every line of a tile's card says whether it is plate model, estimate, sketch or found. **Fossil finds** on the tiles come from
+  the Paleobiology Database (`tools/build_fossils.py` → `tiles/fossils/fNNN.bin`, `FOSSIL_HAVE`; `pbSlice()`), counted at
+  every 5-Myr slice a find's age range touches (ranges wider than 20 Myr left out); the How we know lens marks tiles whose
+  finds' setting (sea/shore/land) disagrees with the map (sea finds on land the sea reached at its highest, `HX.RCH`, agree). Where the coast maps are in charge, tiles follow them for land or
+  sea (height then unknown, `HX.U`), and land without tiles is drawn plain.
 - **On phones (under 768 px) the panel is a sheet over the map** (`sheet('peek'|'half'|'full')`, `S.sheet`,
   `body[data-sheet]`, the grip `#sheetGrip`): a tab tap opens it, the open tab or the grip lowers it, a drag snaps to the
   nearest height, and anything that takes over the map (stories, scenes, journeys, sites) calls `sheetDown()`. The map

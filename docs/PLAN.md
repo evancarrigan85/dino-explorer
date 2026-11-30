@@ -11,6 +11,18 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**30 Nov: real fossil finds on the hex map** (Evan: “proceed, let's get a lot done”). The whole Paleobiology Database
+(2.0 million finds at 279,000 sites, CC BY 4.0; about 350 MB downloaded with Evan's OK, kept outside the project) is
+counted per tile and 5-million-year slice by `tools/build_fossils.py` into `tiles/fossils/` (one small file per slice,
+loaded as the hex map needs it; `pbSlice()` in `engine.js`). The Fossils lens now colours tiles by finds (1–9 … 1,000+);
+a tile's card says how many finds, at how many sites, about how many kinds, the biggest groups in plain words, and where
+the rock was laid down (sea, shore, land) — and whether that agrees with the map. The How we know lens marks the
+disagreements in purple. The page says, with a verified source (Raja et al. 2022), that counts follow where people have
+looked. Also: tiles follow the coast maps where the two maps of the ancient Earth disagree (height then “not known”), and
+land the elevation maps leave out is drawn plain instead of letting the painted map show through. **Next for it:** a
+city-view-like panel for a site's tiles; the same map in the new app; possibly a bench score from the database's marine
+and land sites once we know whether the coast maps were built from them (they may not be independent).
+
 **29 Nov: the hex map** (Evan pointed at a strategy-game map of the US built from 31 public datasets on one hex grid;
 “let's keep going, we were on to something”). The hexagon button turns the world into tiles: each is one cell of the
 Scotese & Wright elevation maps (about 100 km), riding its plate (`drawTiles`, `hxState` in `engine.js`). Land or sea and

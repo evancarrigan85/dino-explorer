@@ -743,6 +743,8 @@ header .logo,header h1{cursor:pointer}
 .tile-card .tc-row{margin-top:3px}
 .tile-card .tg{font-style:normal;font-size:.62rem;padding:0 5px;border-radius:7px;background:rgba(255,255,255,.14);color:#c9d3e4;margin-left:3px;white-space:nowrap}
 .tile-card .tg.ok{background:#d4a01e;color:#1c1206}
+.tile-card .tg.warn{background:#8a62b8;color:#fff}
+.tile-card .tc-src{margin-top:5px;font-size:.62rem;opacity:.65}
 .tile-card .tile-find{color:#f0c040;cursor:pointer;text-decoration:underline}
 @media (max-width:767px){
   #lensBar{bottom:26px;left:7px;right:7px;transform:none;max-width:none}

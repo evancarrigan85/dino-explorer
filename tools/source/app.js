@@ -2339,20 +2339,20 @@ function init() {
     land: { name: 'Landscape', sw: [['#4f7639', 'forest'], ['#c2b079', 'dry scrub'], ['#ddc68e', 'desert'], ['#a4a283', 'tundra'], ['#b39d7c', 'bare ground'], ['#a9dcd4', 'shallow sea']],
       note: 'Each tile drawn from its height, where it lay and the plants of the age. Height is an estimate; climate and plants are a sketch.', src: 'Heights: Scotese & Wright 2018 · plates: Merdith et al. 2021' },
     height: { ramp: 'linear-gradient(90deg,#1a3d62,#5d9bc0 35%,#c9ecec 49%,#7fae62 51%,#b9c47a 58%,#b08a5a 74%,#f3f0ea)', ends: ['5 km deep', 'sea level', '5 km high'],
-      note: 'How high or deep each tile was. Estimates from rocks and from mountains like them today: read “high ground here”, not exact metres.', src: 'Scotese & Wright 2018 (PaleoDEMs)' },
+      note: 'How high or deep each tile was. Estimates from rocks and from mountains like them today: read “high ground here”, not exact metres. Grey: the map of heights and the coast maps disagree, so the height is not known.', src: 'Scotese & Wright 2018 (PaleoDEMs)' },
     climate: { sw: [['#2f7d4a', 'hot and wet'], ['#8bb05a', 'wet enough for forest'], ['#d9c88a', 'dryish'], ['#e0b860', 'dry'], ['#5f8fa0', 'cool'], ['#a9c7d6', 'cold'], ['#b8a58a', 'no plants yet']],
       note: 'Wet, dry and cold belts by latitude, following the age’s warmth — a sketch, not a measurement. The Rocks lens shows the real evidence of climate.', src: 'Warmth of the age: Scotese et al. 2021' },
-    fossils: { sw: [['#f0a24a', '1 animal'], ['#de6a2c', '2–3'], ['#b8321c', '4 or more'], ['#e6dcc4', 'none in this atlas']],
-      note: 'Animals in this atlas alive at this moment, on the tile where their fossils were found. Tap a tile to see who.', src: 'Each animal’s card and its papers' },
+    fossils: { sw: [['#f3c27a', '1–9 finds'], ['#e58a3a', '10–99'], ['#c0461f', '100–999'], ['#7d1e10', '1,000 or more'], ['#e6dcc4', 'none recorded']],
+      note: 'Fossils recorded from rock of about this age (within 2½ million years), on the tile where they were found. More finds often means more people have looked: Europe and North America have been searched far more than anywhere else.', src: 'The Paleobiology Database (paleobiodb.org, CC BY 4.0)' },
     rocks: { sw: [['#3f8f4a', 'coal: swampy forest'], ['#e3c477', 'salt or desert crust: dry'], ['#1f5a2c', 'hot-climate clays: hot and wet'], ['#f4f8fb', 'glacial rubble: ice']],
-      note: 'Rocks that only form in one kind of climate, dated to this time: evidence, not a picture.', src: 'Atlas of climate-indicating rocks (m:rocks)' },
-    evidence: { sw: [['#d4a01e', 'fossils or climate rocks here'], ['#ecd9a0', 'within about 300 km of them'], ['#d9d6cc', 'the models alone']],
-      note: 'Where this map rests on things found in the ground, and where on the models alone (every tile’s place and height come from them).', src: 'This atlas’s fossils and rocks' },
+      note: 'Rocks that only form in one kind of climate, dated to this time: evidence, not a picture.', src: 'Climate rocks gathered by Boucot et al. 2013' },
+    evidence: { sw: [['#d4a01e', 'fossils or climate rocks here'], ['#8a62b8', 'finds disagree with the map'], ['#ecd9a0', 'within about 300 km of them'], ['#d9d6cc', 'the models alone']],
+      note: 'Where this map rests on things found in the ground, and where on the models alone (every tile’s place and height come from them). Purple: the rock the fossils came from was laid down in the sea where the map has land, or on land where it has sea — the shore may have moved within these few million years, or the map is off there.', src: 'The Paleobiology Database; climate rocks (Boucot et al. 2013)' },
   };
   const lensKeyHTML = l => { const L = LENS[l];
     return `<b>${esc(L.name || 'Landscape')}</b>${L.ramp ? `<div class="lk-ramp" style="background:${L.ramp}"></div><div class="lk-rl">${L.ends.map(e => `<span>${esc(e)}</span>`).join('')}</div>` : `<div class="lk-sw">${L.sw.map(([c, w]) => `<span><i style="background:${c}"></i>${esc(w)}</span>`).join('')}</div>`}
       <div class="lk-note">${esc(L.note)}</div><div class="lk-src">From: ${esc(L.src)} · <a data-open-about="1">how this map is made</a></div>`; };
-  LENS.height.name = 'Height'; LENS.climate.name = 'Climate (a sketch)'; LENS.fossils.name = 'Fossils in this atlas'; LENS.rocks.name = 'Rocks that record climate'; LENS.evidence.name = 'How we know';
+  LENS.height.name = 'Height'; LENS.climate.name = 'Climate (a sketch)'; LENS.fossils.name = 'Fossils found'; LENS.rocks.name = 'Rocks that record climate'; LENS.evidence.name = 'How we know';
   function setTilesUI() {
     const on = WorldMap.tiles, b = $('mapTiles'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     $('lensBar').hidden = !on; $('lensKey').hidden = !on;
@@ -2372,22 +2372,37 @@ function init() {
     const la = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'N' : 'S'), lo = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'E' : 'W'), h = Math.abs(Math.round(T.height / 100) * 100);
     const ground = T.land ? (T.height < 200 ? 'Low land' : T.height < 900 ? 'Upland' : T.height < 2200 ? 'Hills' : 'Mountains') + `, about ${years(Math.max(h, 50))} m above the sea`
       : (T.cls === 'shallow' ? 'Shallow sea' : T.cls === 'shelf' ? 'Sea over the edge of a continent' : 'Open ocean') + `, about ${years(Math.max(h, 10))} m deep`;
+    const ground2 = T.heightKnown ? ground : (T.land ? 'Land' : 'Sea') + ' — the coast maps say so, but the map of heights disagrees here, so how ' + (T.land ? 'high' : 'deep') + ' it was is not known';
     const plants = [...new Set(T.plants.map(p => PLANT_WORDS[p]).filter(Boolean))];
     const finds = T.finds.slice(0, 8).map(f => `<span class="tile-find" data-key="${esc(f.key)}">${esc(f.name)}</span>`).join(', ') + (T.finds.length > 8 ? ` and ${T.finds.length - 8} more` : '');
     return `<div class="tile-card"><b>This tile, ${esc(fmtYearsAgo(T.t))}</b> <small>· about 100 km across</small>
       <div class="tc-row">📍 Then about ${la(T.plat)}; today near ${la(T.lat)}, ${lo(T.lon)}. <i class="tg">plate model</i></div>
-      <div class="tc-row">⛰ ${ground}. <i class="tg">estimate</i></div>
+      <div class="tc-row">⛰ ${esc(ground2)}. <i class="tg">estimate</i></div>
       ${T.land ? `<div class="tc-row">🌦 Climate: ${esc(T.climate)}. <i class="tg">sketch</i></div>` : ''}
       ${T.land && plants.length ? `<div class="tc-row">🌿 ${esc(plants.join(', ').replace(/^./, c => c.toUpperCase()))}. <i class="tg">sketch</i></div>` : ''}
-      ${T.finds.length ? `<div class="tc-row">🦴 Found here, in this atlas: ${finds}. <i class="tg ok">fossils</i></div>` : ''}
+      ${pbRows(T)}
+      ${T.finds.length ? `<div class="tc-row">🦕 In this atlas: ${finds}. <i class="tg ok">fossils</i></div>` : ''}
       ${T.rocks.length ? `<div class="tc-row">🪨 ${T.rocks.map(k => esc(ROCK_WORDS[k])).join('; ')}. <i class="tg ok">rocks</i></div>` : ''}
-      ${!T.finds.length && !T.rocks.length ? '<div class="tc-row">No fossil or climate rock in this atlas for this tile at this time: what you see is the models’ best picture.</div>' : ''}</div>`;
+      ${!T.pb && !T.finds.length && !T.rocks.length ? `<div class="tc-row">${T.pbLoaded ? 'No fossil' : 'No fossil in this atlas'} or climate rock recorded for this tile at this time: what you see is the models’ best picture.</div>` : ''}
+      ${T.pb ? '<div class="tc-src">Fossil finds: the Paleobiology Database, CC BY 4.0</div>' : ''}</div>`;
+  }
+  // the fossil database's finds on a tile: how many, which groups, and whether their rocks agree with the map on land or sea
+  function pbRows(T) {
+    const P = T.pb; if (!P) return '';
+    const n = v => v.toLocaleString('en-GB'), pl = (v, w) => n(v) + ' ' + w + (v === 1 ? '' : 's');
+    const named = P.groups.filter(g => g[0] !== 'other living things').slice(0, 3).map(g => g[0]);
+    const list = named.length > 1 ? named.slice(0, -1).join(', ') + ' and ' + named[named.length - 1] : named[0] || 'living things the database has not sorted into a group';
+    const where = [P.sea && 'in the sea at ' + pl(P.sea, 'site'), P.coast && 'at the shore at ' + pl(P.coast, 'site'), P.land && 'on land at ' + pl(P.land, 'site')].filter(Boolean);
+    const verdict = P.clash ? (T.land ? ' The map draws land here: the sea may have come and gone within these few million years, or the map is off here.' : ' The map draws sea here: the shore may have moved, or the map is off here.')
+      : where.length ? (T.land && P.reached && P.sea ? ' The map agrees: the sea reached this land at its highest.' : ' The map agrees.') : '';
+    return `<div class="tc-row">🦴 ${pl(P.n, 'fossil find')} from rock of about this age, at ${pl(P.sites, 'site')}${P.kinds > 1 ? `, about ${n(P.kinds)} different kinds` : ''}: ${named.length ? 'mostly ' : ''}${esc(list)}. <i class="tg ok">found</i></div>`
+      + (where.length ? `<div class="tc-row">🌊 Their rock was laid down ${esc(where.length > 1 ? where.slice(0, -1).join(', ') + ' and ' + where[where.length - 1] : where[0])}.${esc(verdict)} <i class="tg ${P.clash ? 'warn' : 'ok'}">found</i></div>` : '');
   }
   document.addEventListener('click', e => { const f = e.target.closest && e.target.closest('.tile-find'); if (f) { closeFact(); select(f.dataset.key, { keep: true }); } });
   function showTile(T) { WorldMap.selectTile(T.cell); showFact('⬡', tileHTML(T), 25000); }
   if (typeof BENCH !== 'undefined') { const s = BENCH.scores, pc = v => Math.round(v * 100) + '%';
     $('benchNote').innerHTML = `<b>How we check this map.</b> Every change is tested against evidence the map was not built from, and is not allowed to make any score worse. Today: <b>${pc(s.poles)}</b> of 367 directions of ancient magnetism frozen in rocks (which show where each continent lay) agree with where our plates put it; <b>${pc(s.ice)}</b> of glacial deposits sit in cold high latitudes, <b>${pc(s.salt)}</b> of salt and desert crusts in the dry belts and <b>${pc(s.tropics)}</b> of the clays that form in hot, wet weather within 40° of the equator; <b>${pc(s.seaLife)}</b> of sea creatures’ fossil sites are in the sea and <b>${pc(s.landLife)}</b> of dinosaurs’ on land; and ${BENCH.facts} of ${BENCH.of} known facts hold — from the asteroid falling into a shallow sea to India racing north. The misses are the next things to fix. (Checked ${esc(BENCH.date)}.)`; }
-  $('mapAbout').insertAdjacentHTML('beforeend', ['m:plates', 'm:seas', 'm:terrain', 'm:sealevel', 'm:ice', 'm:rivers', 'm:climate', 'm:rocks', 'm:landcover', 'm:history', 'm:time', 'm:geoid', 'm:sky', 'm:sound', 'm:checks'].map(t => srcHTML(t, { 'm:sky': 'The sun on the sea', 'm:geoid': 'The real shape (gravity)', 'm:sound': 'Sounds of the time', 'm:checks': 'How we check this map', 'm:plates': 'Plate model', 'm:seas': 'Seas over the continents', 'm:terrain': 'Ancient heights and depths', 'm:sealevel': 'Sea level', 'm:ice': 'Ice sheets', 'm:rivers': 'Rivers on the dry sea floor', 'm:climate': 'Temperature', 'm:rocks': 'Climate from the rocks', 'm:landcover': 'Landscapes of today', 'm:history': 'Sizes and dates of empires', 'm:time': 'Time scale' }[t])).join(''));
+  $('mapAbout').insertAdjacentHTML('beforeend', ['m:plates', 'm:seas', 'm:terrain', 'm:sealevel', 'm:ice', 'm:rivers', 'm:climate', 'm:rocks', 'm:landcover', 'm:history', 'm:time', 'm:geoid', 'm:sky', 'm:fossils', 'm:sound', 'm:checks'].map(t => srcHTML(t, { 'm:fossils': 'Fossil finds on the hex map', 'm:sky': 'The sun on the sea', 'm:geoid': 'The real shape (gravity)', 'm:sound': 'Sounds of the time', 'm:checks': 'How we check this map', 'm:plates': 'Plate model', 'm:seas': 'Seas over the continents', 'm:terrain': 'Ancient heights and depths', 'm:sealevel': 'Sea level', 'm:ice': 'Ice sheets', 'm:rivers': 'Rivers on the dry sea floor', 'm:climate': 'Temperature', 'm:rocks': 'Climate from the rocks', 'm:landcover': 'Landscapes of today', 'm:history': 'Sizes and dates of empires', 'm:time': 'Time scale' }[t])).join(''));
   // on a phone the title box is one slim line; a tap opens it in full for a few seconds
   let ctTimer = 0;
   $('cartouche').addEventListener('click', () => { const c = $('cartouche'); c.classList.toggle('open'); clearTimeout(ctTimer); if (c.classList.contains('open')) ctTimer = setTimeout(() => c.classList.remove('open'), 6000); });

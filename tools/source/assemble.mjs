@@ -266,7 +266,7 @@ const { CHAPTERS } = require('./data_mammals.js');
   data += lsrc.slice(lsrc.indexOf('// ===='), lsrc.indexOf("if (typeof module")).trim() + '\n';
 }
 const okTarget = { a: n => allNames.has(n), h: id => HOMININS.some(h => h.id === id), c: id => CULTURES.some(c => c.id === id), d: id => DROWNED.some(d => d.id === id),
-  p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
+  p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky', 'fossils'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
 const REFS = {}, SRCMAP = {};
 for (const [k, r] of Object.entries(RAW)) {
   if (!['journal-article', 'book-chapter', 'book', 'edited-book', 'monograph', 'reference-entry'].includes(r.type)) problems.push('source ' + k + ': not a published paper (' + r.type + ') — run tools/verify_refs.py --audit');
@@ -310,7 +310,11 @@ const relief = fs.readFileSync(SRC + 'relief-data.js', 'utf8').trim();
 const landcover = fs.readFileSync(SRC + 'landcover-data.js', 'utf8').trim();
 const rocks = fs.readFileSync(SRC + 'rocks-data.js', 'utf8').trim();
 const seas = fs.readFileSync(SRC + 'seas-data.js', 'utf8').trim();
-const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim();
+const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'fossils-index.js', 'utf8').trim();
+{ // every slice of fossil finds the index promises must be beside the page
+  const fh = JSON.parse(fs.readFileSync(SRC + 'fossils-index.js', 'utf8').match(/FOSSIL_HAVE = (\{.*\});/)[1]);
+  for (let k = 0; k < fh.slices; k++) { const f = SRC + '../../tiles/fossils/f' + String(k * fh.step).padStart(3, '0') + '.bin'; if (!fs.existsSync(f)) problems.push('missing fossil slice ' + f + ' (run tools/build_fossils.py)'); }
+}
 const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim();
 const quat = fs.readFileSync(SRC + 'icon_map.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'icons-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'silhouettes-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'quaternary-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'shelf-rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'geoid-data.js', 'utf8').trim();
 const hillIndex = fs.readFileSync(SRC + 'hill-index.js', 'utf8').trim();
