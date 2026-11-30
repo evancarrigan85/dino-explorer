@@ -11,6 +11,16 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**30 Nov, later: This place through time** (the hex map's “city view”). A tile's card opens one chart of that spot from
+540 Ma to today: where it lay (plate model, every 5 Myr), land or sea by the coast maps, land or sea by its own rocks
+(the setting most of its dated sites record, from the Paleobiology Database), and its fossil finds per slice (log bars),
+with purple dots where the rocks and the maps disagree, and plain sentences made from the same numbers. A tap on the chart
+moves the timeline there. `WorldMap.tileStory(cell, done)` (engine; fetches all 109 fossil slices once, ~600 KB) and
+`placeStoryHTML()` in `app.js`. Also opened from every animal card: each fossil site under “Fossils found at” is a button
+(`placeStoryAt(lat, lon, name)`, `WorldMap.cellOf`). **Next:** real modelled climate per tile instead of the sketch (the
+Valdes et al. 2021 HadCM3L runs on the same 109 Scotese maps, Zenodo 8237751, CC BY 4.0: scotese_02_tas.zip 305 MB + scotese_02_pr.zip 515 MB, plus PaleoCoastlines_v7.1.zip 85 MB for the PALEOMAP rotations — ask Evan before the ~0.9 GB
+download); then the app.
+
 **30 Nov: real fossil finds on the hex map** (Evan: “proceed, let's get a lot done”). The whole Paleobiology Database
 (2.0 million finds at 279,000 sites, CC BY 4.0; about 350 MB downloaded with Evan's OK, kept outside the project) is
 counted per tile and 5-million-year slice by `tools/build_fossils.py` into `tiles/fossils/` (one small file per slice,

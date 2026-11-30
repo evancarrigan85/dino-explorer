@@ -591,7 +591,7 @@ function cardHTML(c, open) {
     L.push(sec('👩‍🔬 Key researchers', esc(c.keyResearchers || '')));
     L.push(sec('📚 Reference', esc(c.citation || '')));
     L.push(picCredit(c));
-    if (c.sites && c.sites.length) L.push(`<div class="found">📍 <b>Fossils found at:</b> ${c.sites.map(s => esc(s[2])).join(' · ')} <span style="opacity:.7">— shown on the map where those places were at the time.</span></div>`);
+    if (c.sites && c.sites.length) L.push(`<div class="found">📍 <b>Fossils found at:</b> ${c.sites.map(s => `<button class="linkbtn ps-site" data-lat="${s[0]}" data-lon="${s[1]}" title="This place through time">${esc(s[2])}</button>`).join(' · ')} <span style="opacity:.7">— shown on the map where those places were at the time. Tap a place to see it through 540 million years.</span></div>`);
   }
   return `<div class="creature-card${open ? ' active' : ''}" data-key="${c.key}">
     <div class="creature-top"><div class="creature-emoji">${picHTML(c, 'big') || monoHTML(c, 'big')}${SIL_HTTP && silOf(c) && silOf(c).lv === 2 ? '<small class="sil-rel">a relative</small>' : ''}</div><div class="creature-title">
@@ -714,6 +714,7 @@ function bindLife() {
     const kn = e.target.closest('[data-kin]'); if (kn) { e.stopPropagation(); S.kin = kn.dataset.kin; setView('kin'); updateMarkers(); return; }
     const kb = e.target.closest('[data-kin-back]'); if (kb) { e.stopPropagation(); setView('list'); updateMarkers(); return; }
     const j = e.target.closest('[data-jump]'); if (j) { select(j.dataset.jump, { keep: true }); return; }
+    const ps = e.target.closest('.ps-site'); if (ps) { e.stopPropagation(); if (placeStoryAt) placeStoryAt(+ps.dataset.lat, +ps.dataset.lon, ps.textContent); return; }
     const el = e.target.closest('[data-key]'); if (el) select(el.dataset.key);
   });
 }
@@ -2251,7 +2252,7 @@ function bindDoor() {
 }
 
 // ── popup, hash, map wiring ─────────────────────────────────────────
-let factTimer = 0;
+let factTimer = 0, placeStoryAt = null;     // placeStoryAt(lat, lon, name): this place through time (set up in init)
 function showFact(emoji, html, ms) {
   clearTimeout(factTimer);
   $('fpEmoji').innerHTML = emoji; $('fpText').innerHTML = html;      // an icon, a picture or a roundel (never reader text)
@@ -2384,8 +2385,68 @@ function init() {
       ${T.finds.length ? `<div class="tc-row">🦕 In this atlas: ${finds}. <i class="tg ok">fossils</i></div>` : ''}
       ${T.rocks.length ? `<div class="tc-row">🪨 ${T.rocks.map(k => esc(ROCK_WORDS[k])).join('; ')}. <i class="tg ok">rocks</i></div>` : ''}
       ${!T.pb && !T.finds.length && !T.rocks.length ? `<div class="tc-row">${T.pbLoaded ? 'No fossil' : 'No fossil in this atlas'} or climate rock recorded for this tile at this time: what you see is the models’ best picture.</div>` : ''}
-      ${T.pb ? '<div class="tc-src">Fossil finds: the Paleobiology Database, CC BY 4.0</div>' : ''}</div>`;
+      ${T.pb ? '<div class="tc-src">Fossil finds: the Paleobiology Database, CC BY 4.0</div>' : ''}
+      <span class="tile-story" role="button" tabindex="0" data-cell="${T.cell}">This place through time ›</span></div>`;
   }
+  // ── this place through time (30 Nov, after the city view of a strategy map): one tile from 540 million years ago to today —
+  // where it lay (plate model), land or sea (the coast maps) and how many fossils its rocks have given up (the Paleobiology
+  // Database), as a chart and in plain sentences made from the same numbers. A tap on the chart moves the timeline there. ──
+  const PS_SEA = ['#2f6f9a', '#8fd0d6', '#c9a86a', '#6fb3a8'], PS_ROCK = { sea: '#8fd0d6', shore: '#e6dba8', land: '#c9a86a' }, PS_W = 330, psX = t => 6 + (540 - t) / 540 * (PS_W - 12);
+  // what a slice's finds say: the setting most of their sites record
+  const rocksSay = o => { if (!o || !(o.sea + o.coast + o.land)) return null; return o.sea >= o.coast && o.sea >= o.land ? 'sea' : o.land >= o.coast ? 'land' : 'shore'; };
+  function placeStoryHTML(P, F) {
+    const st = P.stages.filter(s => s.plat != null), dx = (PS_W - 12) / 108, ago = t => t === 0 ? 'today' : years(t) + ' million years ago';
+    const la = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'N' : 'S'), y1 = v => 14 + (90 - v) / 180 * 50;
+    const line = st.map((s, k) => (k ? 'L' : 'M') + psX(s.t).toFixed(1) + ' ' + y1(s.plat).toFixed(1)).join('');
+    const cellX = t => (psX(t) - dx / 2).toFixed(1), cw = (dx + 0.4).toFixed(1);
+    const band = P.stages.map(s => `<rect x="${cellX(s.t)}" y="80" width="${cw}" height="10" fill="${PS_SEA[s.sea] || PS_SEA[0]}"/>`).join('');
+    let agree = 0, differ = 0, rock = '', marks = '';
+    if (F) F.forEach((o, k) => { const r = rocksSay(o); if (!r) return; const v = P.stages[k] ? P.stages[k].sea : 0;
+      rock += `<rect x="${cellX(k * 5)}" y="104" width="${cw}" height="10" fill="${PS_ROCK[r]}"/>`;
+      const ok = v === 3 || r === 'shore' || (r === 'sea') === (v <= 1); if (ok) agree++; else { differ++; marks += `<circle cx="${psX(k * 5).toFixed(1)}" cy="118.5" r="1.6" class="ps-x"/>`; } });
+    const mx = F ? Math.max(1, ...F.map(o => o ? o.n : 0)) : 1, lg = v => Math.log10(1 + v) / Math.log10(1 + mx);
+    const bars = F ? F.map((o, k) => o ? `<rect x="${(psX(k * 5) - dx / 2 + 0.3).toFixed(1)}" y="${(176 - 44 * lg(o.n)).toFixed(1)}" width="${Math.max(0.8, dx - 0.6).toFixed(1)}" height="${(44 * lg(o.n)).toFixed(1)}" fill="#c0461f"/>` : '').join('') : '';
+    const now = psX(Math.max(0, Math.min(540, S.t))), my = n => years(n * 5) + ' million years';
+    const nSea = P.stages.filter(s => s.sea <= 1).length, nLand = P.stages.filter(s => s.sea === 2).length, nReach = P.stages.filter(s => s.sea === 3).length;
+    const say = [`The coast maps put sea here for about ${my(nSea)} of the last 540${nLand ? `, dry land for ${my(nLand)}` : ''}${nReach ? `, and land the sea flooded at its highest for ${my(nReach)}` : ''}.`];
+    if (st.length) {
+      const south = st.reduce((a, s) => s.plat < a.plat ? s : a, st[0]), north = st.reduce((a, s) => s.plat > a.plat ? s : a, st[0]);
+      let cross = null; for (let k = 1; k < st.length; k++) if ((st[k].plat >= 0) !== (st[k - 1].plat >= 0)) { cross = st[k]; break; }
+      say.push(`It moved between ${la(south.plat)} (${ago(south.t)}) and ${la(north.plat)} (${ago(north.t)})${cross ? `, and last crossed the equator about ${ago(cross.t)}` : ''}.`);
+    }
+    if (F) { const tot = F.reduce((n, o) => n + (o ? o.n : 0), 0), best = F.reduce((a, o, k) => o && (!a || o.n > a.o.n) ? { o, k } : a, null);
+      say.push(tot ? `Its rocks have given up fossils from ${F.filter(Boolean).length} of the 109 slices of time; the most finds come from about ${ago(best.k * 5)} (${years(best.o.n)} finds).` : 'No fossil finds are recorded from this tile.');
+      if (agree + differ) say.push(differ ? `Where the rocks record where they were laid down, they agree with the coast maps in ${agree} of ${agree + differ} slices; the purple dots mark the others — the shore may have moved within those 5 million years, or the maps are off here.` : `Where the rocks record where they were laid down, they agree with the coast maps every time (${agree} slices).`); }
+    return `<div class="tile-card place-story" data-cell="${P.cell}"><b>This place through time</b> <small>· today near ${la(P.lat)}, ${Math.abs(Math.round(P.lon))}°${P.lon >= 0 ? 'E' : 'W'}</small>
+      <svg viewBox="0 0 ${PS_W} 190" class="ps-chart" role="img" aria-label="Where this place lay, whether it was land or sea by the maps and by its rocks, and its fossil finds, from 540 million years ago to today. Tap to go to a time.">
+        <line x1="6" x2="${PS_W - 6}" y1="${y1(0)}" y2="${y1(0)}" class="ps-eq"/><path d="${line}" class="ps-lat"/>
+        <text x="8" y="10" class="ps-l">where it lay — north up</text><text x="${PS_W - 8}" y="${y1(0) - 2}" class="ps-l" text-anchor="end">equator</text>
+        <text x="8" y="76" class="ps-l">land or sea: the coast maps</text>${band}
+        <text x="8" y="100" class="ps-l">land or sea: what its rocks say${F ? '' : ' (loading…)'}</text>${rock}${marks}
+        <text x="8" y="128" class="ps-l">fossil finds${F ? '' : ' (loading…)'}</text>${bars}
+        <line x1="${now.toFixed(1)}" x2="${now.toFixed(1)}" y1="4" y2="178" class="ps-now"/>
+        <text x="6" y="188" class="ps-l">540 million years ago</text><text x="${PS_W - 6}" y="188" class="ps-l" text-anchor="end">today</text></svg>
+      <div class="ps-key"><span><i style="background:${PS_SEA[2]}"></i>land</span><span><i style="background:${PS_SEA[3]}"></i>land the sea reached</span><span><i style="background:${PS_SEA[1]}"></i>sea over a continent</span><span><i style="background:${PS_SEA[0]}"></i>open ocean</span><span><i style="background:${PS_ROCK.shore}"></i>shore</span><span><i style="background:#c0461f"></i>fossil finds</span></div>
+      ${say.map(x => `<div class="tc-row">${esc(x)}</div>`).join('')}
+      <div class="tc-row ps-how"><i class="tg">plate model</i> where it lay · <i class="tg">estimate</i> the coast maps, every 5 million years · <i class="tg ok">found</i> the rocks and finds, from the Paleobiology Database. Tap the chart to go to that time.</div></div>`;
+  }
+  let psCell = -1;
+  placeStoryAt = (lat, lon, name) => { const cell = WorldMap.cellOf(lat, lon);
+    if (cell == null) showFact('⬡', 'The maps of the ancient Earth are still loading — try again in a moment.', 4000);
+    else if (cell >= 0) openPlaceStory(cell);
+    else showFact('⬡', `<b>${esc(name || 'This place')}</b> lies outside the maps of the ancient Earth this view is drawn from (they cover the continents, not the open ocean floor), so it has no story here yet.`, 8000); };
+  function openPlaceStory(cell) {
+    const show = (P, F) => { if (psCell === cell) showFact('⬡', placeStoryHTML(P, F), 60000); };
+    psCell = cell; const P = WorldMap.tileStory(cell, show); if (!P) return;
+    WorldMap.selectTile(cell); if (!$('fpText').querySelector('.place-story[data-cell="' + cell + '"]')) show(P, null);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.tile-story'); if (b) { openPlaceStory(+b.dataset.cell); return; }
+    const c = e.target.closest && e.target.closest('.ps-chart'); if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * PS_W, t = Math.round(Math.max(0, Math.min(540, 540 - (x - 6) / (PS_W - 12) * 540)));
+    const cell = +c.closest('.place-story').dataset.cell; setTime(t); openPlaceStory(cell);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('.tile-story')) openPlaceStory(+e.target.dataset.cell); });
   // the fossil database's finds on a tile: how many, which groups, and whether their rocks agree with the map on land or sea
   function pbRows(T) {
     const P = T.pb; if (!P) return '';

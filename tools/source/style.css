@@ -413,7 +413,7 @@ header .sub{font-size:0.68rem;color:var(--muted);margin-top:1px;white-space:nowr
 /* === FACT POPUP === */
 #factPopup{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
   background:rgba(12,20,42,0.97);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:12px 34px 12px 16px;
-  max-width:520px;width:92vw;z-index:1000;opacity:0;transition:all 0.3s;pointer-events:none;box-shadow:0 8px 32px rgba(0,0,0,0.6)}
+  max-width:520px;width:92vw;max-height:calc(100vh - 44px);overflow-y:auto;z-index:1000;opacity:0;transition:all 0.3s;pointer-events:none;box-shadow:0 8px 32px rgba(0,0,0,0.6)}
 #factPopup.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .fp-inner{display:flex;gap:10px;align-items:flex-start}
 #fpEmoji{font-size:1.5rem;flex-shrink:0}
@@ -745,6 +745,16 @@ header .logo,header h1{cursor:pointer}
 .tile-card .tg.ok{background:#d4a01e;color:#1c1206}
 .tile-card .tg.warn{background:#8a62b8;color:#fff}
 .tile-card .tc-src{margin-top:5px;font-size:.62rem;opacity:.65}
+.tile-card .tile-story{display:inline-block;margin-top:6px;color:#f0c040;cursor:pointer;text-decoration:underline;font-weight:600}
+.place-story .ps-chart{display:block;width:100%;max-width:440px;height:auto;margin:6px 0 2px;background:rgba(255,255,255,.05);border-radius:6px;cursor:pointer}
+.place-story .ps-lat{fill:none;stroke:#f3e3b0;stroke-width:1.6}
+.place-story .ps-eq{stroke:rgba(255,255,255,.28);stroke-dasharray:3 3}
+.place-story .ps-now{stroke:#f0c040;stroke-width:1.4}
+.place-story .ps-l{fill:#dfe6f2;font-size:8px;paint-order:stroke;stroke:#141a28;stroke-width:2.6px;stroke-linejoin:round}
+.place-story .ps-x{fill:#b58ae0}
+.place-story .ps-key{display:flex;flex-wrap:wrap;gap:2px 9px;font-size:.66rem;color:#c9d3e4;margin:2px 0 4px}
+.place-story .ps-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.place-story .ps-how{font-size:.68rem;opacity:.85}
 .tile-card .tile-find{color:#f0c040;cursor:pointer;text-decoration:underline}
 @media (max-width:767px){
   #lensBar{bottom:26px;left:7px;right:7px;transform:none;max-width:none}

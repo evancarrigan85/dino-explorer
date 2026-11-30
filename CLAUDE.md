@@ -73,6 +73,7 @@ python3 -I tools/verify_refs.py --only key1,key2      # re-check particular refe
 python3 -I tools/verify_refs.py --audit               # re-fetch every stored DOI; fails on preprints
 node tools/bench/bench.js [--update]                  # score the map against independent evidence
 node tools/briefs.mjs [--ref <paper>]                 # reconstruction briefs: decisions by status; what rests on a paper
+python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database → tiles/fossils (fetch ~350 MB once into ~/.cache/before-us/pbdb)
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
 cd app && npm run dev                                 # the new app (Step 3), at http://localhost:5173/#/site/kemkem
@@ -150,6 +151,8 @@ builds, passes the checks and has been looked at.
   every 5-Myr slice a find's age range touches (ranges wider than 20 Myr left out); the How we know lens marks tiles whose
   finds' setting (sea/shore/land) disagrees with the map (sea finds on land the sea reached at its highest, `HX.RCH`, agree). Where the coast maps are in charge, tiles follow them for land or
   sea (height then unknown, `HX.U`), and land without tiles is drawn plain.
+  **This place through time** (`WorldMap.tileStory(cell, done)`, `placeStoryHTML()` in `app.js`): a tile's history 540 Ma → today
+  as one chart — paleolatitude, coast-map land/sea, what its rocks say, fossil finds — opened from the tile card or from a fossil site on any animal card (`placeStoryAt`); a tap moves the timeline.
 - **On phones (under 768 px) the panel is a sheet over the map** (`sheet('peek'|'half'|'full')`, `S.sheet`,
   `body[data-sheet]`, the grip `#sheetGrip`): a tab tap opens it, the open tab or the grip lowers it, a drag snaps to the
   nearest height, and anything that takes over the map (stories, scenes, journeys, sites) calls `sheetDown()`. The map

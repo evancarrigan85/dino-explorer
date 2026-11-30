@@ -764,7 +764,27 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('fossil finds: the Burgess Shale’s tile at 505 million years ago holds finds laid down in the sea', !!bg && !!bg.pb && bg.pb.sea > 0 && bg.at === 505, JSON.stringify(bg));
     ok('fossil finds: the Fossils lens credits the database and says counts follow where people looked; How this map is made cites its papers', await p.evaluate(() => { document.querySelector('#lensBar [data-lens=fossils]').click(); const k = document.getElementById('lensKey').textContent; document.querySelector('#lensBar [data-lens=land]').click();
       return /Paleobiology Database/.test(k) && /people have looked/.test(k) && /Paleobiology Database/.test(document.getElementById('tilesNote').textContent) && ['peters2016pbdb', 'raja2022'].every(r => (SRCMAP['m:fossils'] || []).includes(r) && REFS[r]); }));
-    await p.evaluate(() => setTime(95));
+    // this place through time (30 Nov): one tile from 540 million years ago to today
+    const ps = await p.evaluate(async () => { closeFact(); setTime(95); const ll = WorldMap.locate(WorldMap.attach(31, -4, 95), 95); WorldMap.lookAtLL(...ll); WorldMap._draw();
+      let s = null, T = null;            // the globe turns there first: wait until the place is on screen with its tile and finds
+      for (let k = 0; k < 60; k++) { WorldMap._draw(); s = WorldMap._screen(ll[0], ll[1]); T = s && WorldMap.tileAt(s[0], s[1]); if (T && WorldMap._tiles().pb > 0 && WorldMap._tiles().pbAt === 19) break; await new Promise(r => setTimeout(r, 100)); }
+      if (!T) return { b: false, s }; WorldMap.onPick(null, s[0], s[1]); await new Promise(r => setTimeout(r, 100));
+      const b = document.querySelector('#fpText .tile-story'); if (!b || !T) return { b: !!b, T: !!T }; b.click();
+      for (let k = 0; k < 80 && !/Its rocks have given up|No fossil finds are recorded/.test(document.getElementById('fpText').innerText); k++) await new Promise(r => setTimeout(r, 100));
+      const P = WorldMap.tileStory(T.cell); return { b: true, text: document.getElementById('fpText').innerText, svg: !!document.querySelector('#fpText .ps-chart'), n: P.stages.length, lat0: P.stages[0].plat, lat100: P.stages[20].plat, sel: T.cell }; });
+    ok('this place through time: a tile’s card opens its story — a chart, and plain sentences on where it lay, land or sea and its finds, each marked by kind', ps.b && ps.svg && /This place through time/.test(ps.text) && /It moved between/.test(ps.text) && /coast maps put sea here/.test(ps.text) && /Its rocks have given up/.test(ps.text) && /plate model/.test(ps.text) && /Paleobiology Database/.test(ps.text), JSON.stringify(ps).slice(0, 700));
+    ok('this place through time: the Kem Kem tile is near 31°N today and about 20°N 100 million years ago, at all 109 maps', ps.n === 109 && Math.abs(ps.lat0 - 31) < 1.5 && ps.lat100 > 12 && ps.lat100 < 26, JSON.stringify(ps).slice(0, 300));
+    const moved = await p.evaluate(async () => { const svg = document.querySelector('#fpText .ps-chart'); if (!svg) return null; const r = svg.getBoundingClientRect();
+      svg.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width * (6 + (540 - 300) / 540 * 318) / 330, clientY: r.top + r.height / 2 })); await new Promise(r => setTimeout(r, 300));
+      return { t: S.t, still: !!document.querySelector('#fpText .place-story') }; });
+    ok('this place through time: a tap on the chart moves the timeline there and keeps the story open', !!moved && Math.abs(moved.t - 300) <= 3 && moved.still, JSON.stringify(moved));
+    await p.evaluate(() => { closeFact(); setTime(95); });
+    const fromCard = await p.evaluate(async () => { const c = ALL.find(x => x.name === 'Spinosaurus'); switchTab('life'); select(c.key, { keep: true }); await new Promise(r => setTimeout(r, 300));
+      const b = document.querySelector('#lifeList .creature-card.active .ps-site'); if (!b) return { b: false }; const sel = S.sel; b.click();
+      for (let k = 0; k < 80 && !/Its rocks have given up|No fossil finds are recorded/.test(document.getElementById('fpText').innerText); k++) await new Promise(r => setTimeout(r, 100));
+      return { b: b.textContent, text: document.getElementById('fpText').innerText.slice(0, 160), same: S.sel === sel }; });
+    ok('this place through time: a fossil site on an animal’s card (Spinosaurus) opens that place through time, and the card stays selected', !!fromCard.b && /This place through time/.test(fromCard.text) && fromCard.same, JSON.stringify(fromCard));
+    await p.evaluate(() => closeFact());
     const old = await p.evaluate(() => { closeFact(); setTime(600); WorldMap._draw(); return WorldMap._tiles().cells; });
     ok('hex map: nothing before 540 million years ago, where the elevation maps begin', old === 0 && await p.evaluate(() => /begin 540 million years ago/.test(document.getElementById('tilesNote').textContent)), String(old));
     await p.evaluate(() => { document.getElementById('mapTiles').click(); WorldMap.setMode(window.__m0); WorldMap.resetView(); });

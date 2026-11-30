@@ -1852,28 +1852,62 @@ void main() {
   /* Fossil finds from the Paleobiology Database (tools/build_fossils.py): one file per 5-million-year slice, each find on
      the cell where it was found today, so it rides with its tile. Summed per cell: finds, sites, kinds (genera), the sites
      whose rock was laid down in the sea, at the shore or on land, and the three biggest groups. Undefined while loading. */
-  const PB = { have: typeof FOSSIL_HAVE !== 'undefined' ? FOSSIL_HAVE : null, s: new Map(), busy: new Set(), off: 0 };
+  const PB = { have: typeof FOSSIL_HAVE !== 'undefined' ? FOSSIL_HAVE : null, s: new Map(), raw: [], busy: new Map(), want: new Set(), off: 0 };
   const pbK = t => PB.have ? Math.max(0, Math.min(PB.have.slices - 1, Math.round(t / PB.have.step))) : -1;
-  function pbSlice(t) {
-    const H = PB.have; if (!H || !SEA.cell) return null;
+  const pbOK = () => !!PB.have && !!SEA.cell && location.protocol !== 'file:' && typeof DecompressionStream !== 'undefined';
+  function pbFetch(k) {                                 // one slice's columns, kept as they come (about 10 KB each)
+    if (PB.raw[k]) return Promise.resolve(PB.raw[k]);
+    if (PB.busy.has(k)) return PB.busy.get(k);
+    const pr = fetch('tiles/fossils/f' + String(k * PB.have.step).padStart(3, '0') + '.bin').then(r => { if (!r.ok) throw new Error('fossils ' + r.status); return r.arrayBuffer(); }).then(inflate).then(buf => {
+      const m = new DataView(buf).getUint32(0, true), u = j => new Uint16Array(buf, 4 + j * 2 * m, m), b = j => new Uint8Array(buf, 4 + 20 * m + j * m, m);
+      PB.busy.delete(k);
+      return PB.raw[k] = { m, gp: u(0), N: u(1), ST: u(2), KD: u(3), SE: u(4), CO: u(5), LA: u(6), C: [u(7), u(8), u(9)], Gq: [b(0), b(1), b(2)] };
+    });
+    PB.busy.set(k, pr); pr.catch(() => PB.busy.delete(k));
+    return pr;
+  }
+  function pbSlice(t) {                                 // per cell, for the slice nearest t; undefined while it loads, null if none
+    if (!pbOK()) return null;
     const k = pbK(t); if (PB.s.has(k)) return PB.s.get(k);
-    if (!PB.busy.has(k) && location.protocol !== 'file:' && typeof DecompressionStream !== 'undefined') {
-      PB.busy.add(k);
-      fetch('tiles/fossils/f' + String(k * H.step).padStart(3, '0') + '.bin').then(r => { if (!r.ok) throw new Error('fossils ' + r.status); return r.arrayBuffer(); }).then(inflate).then(buf => {
-        const m = new DataView(buf).getUint32(0, true), u = j => new Uint16Array(buf, 4 + j * 2 * m, m), b = j => new Uint8Array(buf, 4 + 20 * m + j * m, m);
-        const gp = u(0), N = u(1), ST = u(2), KD = u(3), SE = u(4), CO = u(5), LA = u(6), C = [u(7), u(8), u(9)], Gq = [b(0), b(1), b(2)], cells = new Map();
-        for (let j = 0; j < m; j++) {
-          const i = SEA.cell[gp[j]]; if (i == null || i < 0) { PB.off++; continue; }    // the open ocean floor: no plate here carries it
-          let o = cells.get(i); if (!o) cells.set(i, o = { n: 0, sites: 0, kinds: 0, sea: 0, coast: 0, land: 0, g: {} });
-          o.n += N[j]; o.sites += ST[j]; o.kinds = Math.max(o.kinds, KD[j]); o.sea += SE[j]; o.coast += CO[j]; o.land += LA[j];
-          for (let q = 0; q < 3; q++) if (C[q][j]) o.g[Gq[q][j]] = (o.g[Gq[q][j]] || 0) + C[q][j];
-        }
-        PB.s.set(k, cells); PB.busy.delete(k);
-        if (PB.s.size > 6) for (const x of [...PB.s.keys()]) { if (PB.s.size <= 6) break; if (x !== k) PB.s.delete(x); }
-        if (HX.on) { dirty = true; schedule(); }
-      }).catch(() => { PB.busy.delete(k); PB.s.set(k, null); });
-    }
+    if (!PB.want.has(k)) { PB.want.add(k); pbFetch(k).then(r => {
+      const cells = new Map(); PB.want.delete(k);
+      for (let j = 0; j < r.m; j++) {
+        const i = SEA.cell[r.gp[j]]; if (i == null || i < 0) { PB.off++; continue; }    // the open ocean floor: no plate here carries it
+        let o = cells.get(i); if (!o) cells.set(i, o = { n: 0, sites: 0, kinds: 0, sea: 0, coast: 0, land: 0, g: {} });
+        o.n += r.N[j]; o.sites += r.ST[j]; o.kinds = Math.max(o.kinds, r.KD[j]); o.sea += r.SE[j]; o.coast += r.CO[j]; o.land += r.LA[j];
+        for (let q = 0; q < 3; q++) if (r.C[q][j]) o.g[r.Gq[q][j]] = (o.g[r.Gq[q][j]] || 0) + r.C[q][j];
+      }
+      PB.s.set(k, cells);
+      if (PB.s.size > 6) for (const x of [...PB.s.keys()]) { if (PB.s.size <= 6) break; if (x !== k) PB.s.delete(x); }
+      if (HX.on) { dirty = true; schedule(); }
+    }).catch(() => { PB.want.delete(k); PB.s.set(k, null); }); }
     return undefined;
+  }
+  // ── one tile through time (the hex map's “this place through time”, after the city view of a strategy map): where it lay and
+  // whether the coast maps make it land or sea at each of their maps (every 5 million years), and the finds of every slice
+  // (all the slices are fetched the first time a reader asks: about 600 KB)
+  function tileStory(i, done) {
+    const g = hxGrid(); if (!g || !SEA.P || i == null || i < 0 || i >= g.n) return null;
+    const cx = g.C[i * 3], cy = g.C[i * 3 + 1], cz = g.C[i * 3 + 2], out = { cell: i, lat: g.LA[i], lon: g.LO[i], step: SEA.P.step, stages: [] };
+    for (let s = 0; s < SEA.P.stages; s++) {
+      const t = s * SEA.P.step; stamp++; const m = SEA.fam[i] >= 0 ? famRot(SEA.fam[i], t) : null;
+      out.stages.push({ t, sea: SEA.val[i * SEA.S + s], plat: m ? Math.asin(Math.max(-1, Math.min(1, m[6] * cx + m[7] * cy + m[8] * cz))) * R2D : null });
+    }
+    stamp++;
+    if (done) {
+      if (!pbOK()) { done(out, null); return out; }
+      Promise.all(Array.from({ length: PB.have.slices }, (_, k) => pbFetch(k).catch(() => null))).then(raw => {
+        const finds = raw.map(r => {
+          let o = null; if (!r) return null;
+          for (let j = 0; j < r.m; j++) { if (SEA.cell[r.gp[j]] !== i) continue;
+            o = o || { n: 0, sites: 0, sea: 0, coast: 0, land: 0, g: {} }; o.n += r.N[j]; o.sites += r.ST[j]; o.sea += r.SE[j]; o.coast += r.CO[j]; o.land += r.LA[j];
+            for (let q = 0; q < 3; q++) if (r.C[q][j]) { const w = PB.have.groups[r.Gq[q][j]]; o.g[w] = (o.g[w] || 0) + r.C[q][j]; } }
+          return o;
+        });
+        done(out, finds);
+      });
+    }
+    return out;
   }
   // do the finds and the map agree on land or sea? (only when every site with a known setting says the other thing)
   // land the sea reached at its highest (the coast maps' blue stripes) agrees with finds from the sea
@@ -3250,6 +3284,8 @@ void main() {
     setLens(l) { HX.lens = l || 'land'; dirty = true; schedule(); },
     setTileFinds(list) { HX.finds = list || []; if (HX.on) { dirty = true; schedule(); } },
     tileAt(x, y) { return tileAt(x, y); },
+    tileStory(i, done) { return tileStory(i, done); },
+    cellOf(lat, lon) { return hxGrid() ? hxCellOf(lat, lon) : null; },   // the hex tile (seas-grid cell) under a place today; null while the maps load
     selectTile(i) { HX.sel = i == null ? -1 : i; if (HX.on) { dirty = true; schedule(); } },
     _tiles: () => ({ on: HX.on, lens: HX.lens, drawn: HX.drawn, cells: HX.cells, glyphs: HX.glyphs, rpx: HX.rpx || 0, maps: [...HX.dem.keys()].filter(k => HX.dem.get(k)).length, finds: HX.fBin.size, rocks: HX.rBin.size,
       pb: HX.pb ? HX.pb.size : HX.pb === null ? -1 : -2, pbAt: HX.pbK, pbOff: PB.off, clash: HX.pb ? [...HX.pb].filter(([i, o]) => HX.E && HX.E[i] === HX.E[i] && pbClash(o, HX.E[i], i)).length : 0 }),
