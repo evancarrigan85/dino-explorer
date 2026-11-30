@@ -11,6 +11,29 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
+visualizations”). In order of what I would build:
+1. **Your home through time** — Ancient Earth (dinosaurpictures.org/ancient-earth, Ian Webster, on Scotese's maps) went viral on
+   one hook: *where was my town?* We already have the pin and This place through time; add a place search (an offline list of
+   towns, or the browser's own “use my location”, so nothing personal leaves the page) that opens the place's story.
+2. **The rocks under this place** — Macrostrat's API (`/api/v2/columns?lat=&lng=`, CC BY 4.0; Evan's Mac reaches it) gives the
+   real rock column under a point: units, ages, rock types, settings. A row in This place through time (North America first).
+3. **Life through time from our own finds** — Globaïa's *Geohistory of Life on Earth* (2026) stacks biodiversity by group, habitat
+   and skeleton under narrated stories, with a climate band (PhanDA) beside it; the PBDB Navigator draws diversity for the region
+   in view. We hold per-slice group counts now: a stacked band under the timeline, with the “where people looked” warning.
+4. **Modelled climate** — climatearchive.org (Bristol; three.js) shows the same 109 HadCM3 runs on the Scotese maps, with
+   temperature, rain, vegetation, currents and jet-stream layers and a “plot this place through time” button. The download is
+   sized (0.9 GB, see the 30 Nov entry below); a climate row would then join This place through time.
+5. **The real bone** — Smithsonian 3D (3d.si.edu) has CC0 glTF scans of fossils (check each record's notice); a 3D viewer on the
+   cards whose specimen has one.
+6. **Small deep-time facts** — HHMI's EarthViewer layers day length, the Sun's brightness, oxygen and CO₂ through time; each a
+   one-line fact on the timeline once a verified source backs it.
+Also seen: OneZoom (zoom from all life to one species; link out from cards), WebGPU globes (Earthquake Pulse Map, Semantic Globe:
+type a phrase and the globe flies there, all in the browser), Genie 3 / Project Genie world models (explorable worlds from a
+prompt, but DeepMind says they cannot place real geography accurately — only ever as a labelled *imagined* layer), and for the
+planned game, *Ecosystem* and *ANLIFE* (creatures evolving to move). None of these says, tile by tile and line by line, what is
+found, modelled or sketched — that is still what sets Before Us apart.
+
 **30 Nov, later: This place through time** (the hex map's “city view”). A tile's card opens one chart of that spot from
 540 Ma to today: where it lay (plate model, every 5 Myr), land or sea by the coast maps, land or sea by its own rocks
 (the setting most of its dated sites record, from the Paleobiology Database), and its fossil finds per slice (log bars),
