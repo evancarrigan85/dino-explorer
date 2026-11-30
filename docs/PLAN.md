@@ -11,6 +11,17 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**29 Nov: the hex map** (Evan pointed at a strategy-game map of the US built from 31 public datasets on one hex grid;
+“let's keep going, we were on to something”). The hexagon button turns the world into tiles: each is one cell of the
+Scotese & Wright elevation maps (about 100 km), riding its plate (`drawTiles`, `hxState` in `engine.js`). Land or sea and
+height are those maps' estimates; where it lay is the plate model's; climate and plants are the land-colour sketch,
+drawn per tile as little trees, peaks, dunes by era (all code, no pictures). Lenses: Landscape, Height, Climate (a
+sketch), Fossils (this atlas's animals of the moment on their tile), Rocks (climate rocks), Evidence (fossils or rocks
+here, near, or the models alone). A tap says what the atlas holds for the tile, each line marked plate model, estimate,
+sketch or found. 540 Ma to today. **Next for it:** the Paleobiology Database (CC BY; Evan's Mac reaches it) for real
+fossil counts per tile and time — ask Evan before the download (size first); a city-view-like panel for a site's
+tiles; then the same map in the new app.
+
 **26 Nov: the living globe is live, and its land and sea are drawn by code** (Evan: “the sparkle looks bad / the land
 isn't that great”; “can't we turn some aspects to pure code?”). Shipped: calm water (no sparkle, streaks or surf), crisper
 clouds, the land coloured by climate at full size, and then, all in shader code: **eroded relief** (gullies cut down the

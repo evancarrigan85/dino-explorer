@@ -244,6 +244,7 @@ function renderPeriod() {
 const typeOK = c => (S.type === 'all' || c.g === S.type) && (S.branch === 'all' || c.path[1] === S.branch) && (!S.weird || c.weird);
 function updateMarkers(now) {
   now = now || ALL.filter(c => alive(c, S.t));
+  WorldMap.setTileFinds(now.filter(c => c.sites && c.sites.length).flatMap(c => c.sites.map(([la, lo]) => ({ key: c.key, name: c.name, lat: la, lon: lo }))));   // the hex map's Fossils lens: every animal of the moment, whatever the tab
   if (S.story) now = [];                                                 // a story has the map to itself
   if (gravityShown()) now = [];                                          // so does the Earth's gravity shape
   if (S.tab === 'humans' && inHistory()) now = now.filter(c => c.hom);   // recorded history: the map is for empires and beliefs
@@ -2308,7 +2309,8 @@ function init() {
     if (h && h.spark) { showFact(h.spark.kind === 'impact' ? '☄️' : '🌋', '<b>' + esc(h.spark.name) + '</b> — ' + esc(h.spark.note) + evSources(EVENTS.find(e => e[5] === h.spark.ev) || []), 15000); return; }      // the "+N" badge: come closer to see them all
     if (!h) {
       $('mapAbout').classList.remove('show');
-      if ($('pinPanel').classList.contains('show')) { const q = WorldMap.pickPresent(x, y); if (q) setPin(+q.lat.toFixed(2), +q.lon.toFixed(2), null); else $('pinHint').textContent = 'That spot was open ocean then — tap land, or type a city.'; }
+      if ($('pinPanel').classList.contains('show')) { const q = WorldMap.pickPresent(x, y); if (q) setPin(+q.lat.toFixed(2), +q.lon.toFixed(2), null); else $('pinHint').textContent = 'That spot was open ocean then — tap land, or type a city.'; return; }
+      if (WorldMap.tiles) { const T = WorldMap.tileAt(x, y); if (T) { showTile(T); return; } WorldMap.selectTile(null); }   // the hex map: what the atlas holds for this tile
       return;
     }
     if (h.marker) select(h.marker.key, { fromMap: true, keep: true });
@@ -2331,6 +2333,58 @@ function init() {
   WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; };
   $('mapGlobe').onclick = () => { WorldMap.setMode(WorldMap.mode === 'globe' ? 'flat' : 'globe'); if (WorldMap.geoid) updateMarkers(); };
   $('mapIn').onclick = () => WorldMap.zoomBy(1.6); $('mapOut').onclick = () => WorldMap.zoomBy(1 / 1.6); $('mapReset').onclick = () => WorldMap.resetView();
+  // ── the hex map (29 Nov): the world as tiles, each one cell of the ancient elevation maps riding its plate; a lens colours
+  // them by one kind of evidence, and a tap on a tile says what the atlas holds for it (engine: drawTiles, tileAt) ──
+  const LENS = {
+    land: { name: 'Landscape', sw: [['#4f7639', 'forest'], ['#c2b079', 'dry scrub'], ['#ddc68e', 'desert'], ['#a4a283', 'tundra'], ['#b39d7c', 'bare ground'], ['#a9dcd4', 'shallow sea']],
+      note: 'Each tile drawn from its height, where it lay and the plants of the age. Height is an estimate; climate and plants are a sketch.', src: 'Heights: Scotese & Wright 2018 · plates: Merdith et al. 2021' },
+    height: { ramp: 'linear-gradient(90deg,#1a3d62,#5d9bc0 35%,#c9ecec 49%,#7fae62 51%,#b9c47a 58%,#b08a5a 74%,#f3f0ea)', ends: ['5 km deep', 'sea level', '5 km high'],
+      note: 'How high or deep each tile was. Estimates from rocks and from mountains like them today: read “high ground here”, not exact metres.', src: 'Scotese & Wright 2018 (PaleoDEMs)' },
+    climate: { sw: [['#2f7d4a', 'hot and wet'], ['#8bb05a', 'wet enough for forest'], ['#d9c88a', 'dryish'], ['#e0b860', 'dry'], ['#5f8fa0', 'cool'], ['#a9c7d6', 'cold'], ['#b8a58a', 'no plants yet']],
+      note: 'Wet, dry and cold belts by latitude, following the age’s warmth — a sketch, not a measurement. The Rocks lens shows the real evidence of climate.', src: 'Warmth of the age: Scotese et al. 2021' },
+    fossils: { sw: [['#f0a24a', '1 animal'], ['#de6a2c', '2–3'], ['#b8321c', '4 or more'], ['#e6dcc4', 'none in this atlas']],
+      note: 'Animals in this atlas alive at this moment, on the tile where their fossils were found. Tap a tile to see who.', src: 'Each animal’s card and its papers' },
+    rocks: { sw: [['#3f8f4a', 'coal: swampy forest'], ['#e3c477', 'salt or desert crust: dry'], ['#1f5a2c', 'hot-climate clays: hot and wet'], ['#f4f8fb', 'glacial rubble: ice']],
+      note: 'Rocks that only form in one kind of climate, dated to this time: evidence, not a picture.', src: 'Atlas of climate-indicating rocks (m:rocks)' },
+    evidence: { sw: [['#d4a01e', 'fossils or climate rocks here'], ['#ecd9a0', 'within about 300 km of them'], ['#d9d6cc', 'the models alone']],
+      note: 'Where this map rests on things found in the ground, and where on the models alone (every tile’s place and height come from them).', src: 'This atlas’s fossils and rocks' },
+  };
+  const lensKeyHTML = l => { const L = LENS[l];
+    return `<b>${esc(L.name || 'Landscape')}</b>${L.ramp ? `<div class="lk-ramp" style="background:${L.ramp}"></div><div class="lk-rl">${L.ends.map(e => `<span>${esc(e)}</span>`).join('')}</div>` : `<div class="lk-sw">${L.sw.map(([c, w]) => `<span><i style="background:${c}"></i>${esc(w)}</span>`).join('')}</div>`}
+      <div class="lk-note">${esc(L.note)}</div><div class="lk-src">From: ${esc(L.src)} · <a data-open-about="1">how this map is made</a></div>`; };
+  LENS.height.name = 'Height'; LENS.climate.name = 'Climate (a sketch)'; LENS.fossils.name = 'Fossils in this atlas'; LENS.rocks.name = 'Rocks that record climate'; LENS.evidence.name = 'How we know';
+  function setTilesUI() {
+    const on = WorldMap.tiles, b = $('mapTiles'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    $('lensBar').hidden = !on; $('lensKey').hidden = !on;
+    if (on) { const l = WorldMap.lens; $('lensKey').innerHTML = lensKeyHTML(l); $('lensBar').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x.dataset.lens === l); x.setAttribute('aria-pressed', x.dataset.lens === l); }); }
+  }
+  $('mapTiles').onclick = () => {
+    WorldMap.setTiles(!WorldMap.tiles); setTilesUI(); WorldMap.selectTile(null);
+    if (WorldMap.tiles && S.t > WorldMap.tilesFrom) showFact('⬡', `<b>The hex map begins ${WorldMap.tilesFrom} million years ago</b>, where the maps of the ancient Earth’s height and depth begin. Move the timeline later to see the tiles.`, 7000);
+    else if (WorldMap.tiles) showFact('⬡', '<b>The hex map.</b> Each tile is about 100 km across and travels with its continent. Pick a lens below; tap a tile to see what the atlas knows about it.', 6000);
+  };
+  $('lensBar').addEventListener('click', e => { const b = e.target.closest('button[data-lens]'); if (!b) return; WorldMap.setLens(b.dataset.lens); setTilesUI(); });
+  $('lensKey').addEventListener('click', e => { if (e.target.closest('[data-open-about]')) $('mapAbout').classList.add('show'); });
+  const PLANT_WORDS = { conifer: 'conifers', broad: 'broadleaf trees', cycad: 'cycads', fern: 'ferns', lyco: 'scale trees (giant relatives of club moss)', early: 'the first trees (Archaeopteris)',
+    glosso: 'Glossopteris trees', shrub: 'low shrubs', grass: 'grasses', tuft: 'the first low land plants', moss: 'mossy carpets by the water', dune: 'sand dunes, few plants', tundra: 'low tundra plants', rock: 'bare rock and sand — no plants on land yet' };
+  const ROCK_WORDS = ['coal — a swampy forest grew here', 'salt or desert crust — it was dry', 'hot-climate clays (bauxite, kaolin) — hot and wet', 'rubble dropped by glaciers — there was ice'];
+  function tileHTML(T) {
+    const la = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'N' : 'S'), lo = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'E' : 'W'), h = Math.abs(Math.round(T.height / 100) * 100);
+    const ground = T.land ? (T.height < 200 ? 'Low land' : T.height < 900 ? 'Upland' : T.height < 2200 ? 'Hills' : 'Mountains') + `, about ${years(Math.max(h, 50))} m above the sea`
+      : (T.cls === 'shallow' ? 'Shallow sea' : T.cls === 'shelf' ? 'Sea over the edge of a continent' : 'Open ocean') + `, about ${years(Math.max(h, 10))} m deep`;
+    const plants = [...new Set(T.plants.map(p => PLANT_WORDS[p]).filter(Boolean))];
+    const finds = T.finds.slice(0, 8).map(f => `<span class="tile-find" data-key="${esc(f.key)}">${esc(f.name)}</span>`).join(', ') + (T.finds.length > 8 ? ` and ${T.finds.length - 8} more` : '');
+    return `<div class="tile-card"><b>This tile, ${esc(fmtYearsAgo(T.t))}</b> <small>· about 100 km across</small>
+      <div class="tc-row">📍 Then about ${la(T.plat)}; today near ${la(T.lat)}, ${lo(T.lon)}. <i class="tg">plate model</i></div>
+      <div class="tc-row">⛰ ${ground}. <i class="tg">estimate</i></div>
+      ${T.land ? `<div class="tc-row">🌦 Climate: ${esc(T.climate)}. <i class="tg">sketch</i></div>` : ''}
+      ${T.land && plants.length ? `<div class="tc-row">🌿 ${esc(plants.join(', ').replace(/^./, c => c.toUpperCase()))}. <i class="tg">sketch</i></div>` : ''}
+      ${T.finds.length ? `<div class="tc-row">🦴 Found here, in this atlas: ${finds}. <i class="tg ok">fossils</i></div>` : ''}
+      ${T.rocks.length ? `<div class="tc-row">🪨 ${T.rocks.map(k => esc(ROCK_WORDS[k])).join('; ')}. <i class="tg ok">rocks</i></div>` : ''}
+      ${!T.finds.length && !T.rocks.length ? '<div class="tc-row">No fossil or climate rock in this atlas for this tile at this time: what you see is the models’ best picture.</div>' : ''}</div>`;
+  }
+  document.addEventListener('click', e => { const f = e.target.closest && e.target.closest('.tile-find'); if (f) { closeFact(); select(f.dataset.key, { keep: true }); } });
+  function showTile(T) { WorldMap.selectTile(T.cell); showFact('⬡', tileHTML(T), 25000); }
   if (typeof BENCH !== 'undefined') { const s = BENCH.scores, pc = v => Math.round(v * 100) + '%';
     $('benchNote').innerHTML = `<b>How we check this map.</b> Every change is tested against evidence the map was not built from, and is not allowed to make any score worse. Today: <b>${pc(s.poles)}</b> of 367 directions of ancient magnetism frozen in rocks (which show where each continent lay) agree with where our plates put it; <b>${pc(s.ice)}</b> of glacial deposits sit in cold high latitudes, <b>${pc(s.salt)}</b> of salt and desert crusts in the dry belts and <b>${pc(s.tropics)}</b> of the clays that form in hot, wet weather within 40° of the equator; <b>${pc(s.seaLife)}</b> of sea creatures’ fossil sites are in the sea and <b>${pc(s.landLife)}</b> of dinosaurs’ on land; and ${BENCH.facts} of ${BENCH.of} known facts hold — from the asteroid falling into a shallow sea to India racing north. The misses are the next things to fix. (Checked ${esc(BENCH.date)}.)`; }
   $('mapAbout').insertAdjacentHTML('beforeend', ['m:plates', 'm:seas', 'm:terrain', 'm:sealevel', 'm:ice', 'm:rivers', 'm:climate', 'm:rocks', 'm:landcover', 'm:history', 'm:time', 'm:geoid', 'm:sky', 'm:sound', 'm:checks'].map(t => srcHTML(t, { 'm:sky': 'The sun on the sea', 'm:geoid': 'The real shape (gravity)', 'm:sound': 'Sounds of the time', 'm:checks': 'How we check this map', 'm:plates': 'Plate model', 'm:seas': 'Seas over the continents', 'm:terrain': 'Ancient heights and depths', 'm:sealevel': 'Sea level', 'm:ice': 'Ice sheets', 'm:rivers': 'Rivers on the dry sea floor', 'm:climate': 'Temperature', 'm:rocks': 'Climate from the rocks', 'm:landcover': 'Landscapes of today', 'm:history': 'Sizes and dates of empires', 'm:time': 'Time scale' }[t])).join(''));

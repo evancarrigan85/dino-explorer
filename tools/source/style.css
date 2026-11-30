@@ -721,3 +721,32 @@ header .logo,header h1{cursor:pointer}
 .door-i .ico{width:1.5em;height:1.5em;color:#e8b75a}
 .logo .ico,.door-globe .ico{color:#e8b75a;width:1.15em;height:1.15em}
 .tab-btn .ico{margin-right:3px}
+
+/* the hex map (29 Nov): the lens bar, its key, and the tile card */
+#mapTiles.on{background:#d9a640;color:#2a1604;box-shadow:0 0 0 2px rgba(255,240,200,.9),0 2px 6px rgba(40,20,0,.35)}
+#lensBar{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;z-index:5;display:flex;gap:4px;padding:4px;border-radius:18px;
+  background:rgba(243,224,178,0.94);border:1.3px solid rgba(96,58,16,.85);box-shadow:0 2px 8px rgba(40,20,0,.35);max-width:calc(100% - 90px);overflow-x:auto;scrollbar-width:none}
+#lensBar[hidden],#lensKey[hidden]{display:none}
+#lensBar button{border:none;background:none;border-radius:14px;padding:4px 10px;font:600 .68rem/1.2 'Cinzel',Georgia,serif;letter-spacing:.4px;color:#4a2a08;cursor:pointer;white-space:nowrap}
+#lensBar button.on{background:#4a2a08;color:#f6e7c0}
+#lensBar button:hover:not(.on){background:rgba(255,243,207,.9)}
+#lensKey{position:absolute;left:10px;bottom:64px;z-index:5;width:min(250px,calc(100% - 20px));background:rgba(248,234,196,.96);color:#2e1a08;
+  border:1.3px solid rgba(96,58,16,.7);border-radius:6px;padding:7px 10px;font-size:.66rem;line-height:1.4;box-shadow:0 3px 12px rgba(20,10,0,.35)}
+#lensKey b{font-family:'Cinzel',Georgia,serif;font-size:.72rem;letter-spacing:.5px}
+#lensKey .lk-sw{display:flex;flex-wrap:wrap;gap:3px 9px;margin:4px 0}
+#lensKey .lk-sw span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#lensKey .lk-sw i{display:inline-block;width:12px;height:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:none}
+#lensKey .lk-ramp{height:9px;border-radius:2px;margin:4px 0 1px}
+#lensKey .lk-rl{display:flex;justify-content:space-between;color:#6a4a20}
+#lensKey .lk-src{color:#6a4a20;margin-top:3px}
+#lensKey .lk-src a{color:#7a2a10;cursor:pointer;text-decoration:underline}
+.tile-card .tc-row{margin-top:3px}
+.tile-card .tg{font-style:normal;font-size:.62rem;padding:0 5px;border-radius:7px;background:rgba(255,255,255,.14);color:#c9d3e4;margin-left:3px;white-space:nowrap}
+.tile-card .tg.ok{background:#d4a01e;color:#1c1206}
+.tile-card .tile-find{color:#f0c040;cursor:pointer;text-decoration:underline}
+@media (max-width:767px){
+  #lensBar{bottom:26px;left:7px;right:7px;transform:none;max-width:none}
+  #lensBar button{padding:4px 8px;font-size:.62rem}
+  #lensKey{bottom:62px;left:7px;width:calc(100% - 52px);padding:5px 8px;font-size:.6rem}
+  #lensKey .lk-note{display:none}
+}

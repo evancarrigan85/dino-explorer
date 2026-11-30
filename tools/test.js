@@ -659,6 +659,9 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   p = await open({ width: 390, height: 844 }, '', { hasTouch: true, isMobile: true });
   ok('phone: no sideways overflow', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.getElementById('main').scrollWidth <= window.innerWidth + 1), String(await p.evaluate(() => document.getElementById('main').scrollWidth)));
   ok('phone: map has height', await p.evaluate(() => document.getElementById('mapCanvas').getBoundingClientRect().height > 200));
+  { const lb = await p.evaluate(() => { document.getElementById('mapTiles').click(); const m = document.getElementById('mapArea').getBoundingClientRect(), b = document.getElementById('lensBar').getBoundingClientRect(), k = document.getElementById('lensKey').getBoundingClientRect();
+      const r = { bar: [b.left, b.right, b.bottom], key: [k.left, k.right], map: [m.left, m.right, m.bottom], over: document.documentElement.scrollWidth - window.innerWidth }; document.getElementById('mapTiles').click(); closeFact(); return r; });
+    ok('phone: the hex map’s lens bar and key fit on the map, and nothing overflows', lb.bar[0] >= lb.map[0] && lb.bar[1] <= lb.map[1] + 1 && lb.bar[2] <= lb.map[2] && lb.key[1] <= lb.map[1] && lb.over <= 1, JSON.stringify(lb)); }
   // phone: the panel is a sheet over the map (the audit of 24 Nov: a tab tap used to change nothing you could see)
   const vis = async sel => p.evaluate(sel => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.top < innerHeight - 60; }, sel);
   const sh0 = await p.evaluate(() => ({ st: S.sheet, map: document.getElementById('mapCanvas').getBoundingClientRect().height, tabs: document.getElementById('tab-life').getBoundingClientRect().bottom, vh: innerHeight, scroll: document.getElementById('main').scrollHeight - document.getElementById('main').clientHeight }));
@@ -727,6 +730,28 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     });
     ok('carved relief: close up, the ground gets ridges and valleys from code (more light and shade than without them)', rl.carved > rl.flat * 1.05 && !rl.err, JSON.stringify(rl));
     ok('sun glint: How this map is made credits Cox and Munk, and the source is verified', await p.evaluate(() => /Cox and Munk/.test(document.getElementById('skyNote').textContent) && (SRCMAP['m:sky'] || []).includes('coxmunk1954') && !!REFS.coxmunk1954));
+    // the hex map (Evan, 29 Nov): the elevation maps' own cells as tiles on their plates, lenses, and what a tile holds
+    const until = (f, ms = 8000) => p.waitForFunction(f, null, { timeout: ms }).catch(() => {});
+    const hx0 = await p.evaluate(() => ({ on: WorldMap.tiles, bar: document.getElementById('lensBar').hidden }));
+    ok('hex map: off until asked for, its lens bar hidden', !hx0.on && hx0.bar, JSON.stringify(hx0));
+    await p.evaluate(() => { window.__m0 = WorldMap.mode; closeFact(); WorldMap.setMode('globe'); setTime(95); WorldMap.resetView(); WorldMap.lookAtLL(...WorldMap.locate(WorldMap.attach(31, -4, 95), 95)); WorldMap.zoomBy(6); document.getElementById('mapTiles').click(); });
+    await until(() => WorldMap._tiles().cells > 50); await p.evaluate(() => WorldMap._draw());
+    const hx1 = await p.evaluate(() => { const T = WorldMap._tiles(), b = document.getElementById('lensBar'); return { T, bar: !b.hidden, lenses: [...b.querySelectorAll('button')].map(x => x.dataset.lens).join(','), key: document.getElementById('lensKey').textContent, pressed: document.getElementById('mapTiles').getAttribute('aria-pressed') }; });
+    ok('hex map: the button turns it on; tiles are drawn, with trees and hills close up, and the lens bar shows', hx1.T.on && hx1.T.cells > 50 && hx1.T.glyphs > 20 && hx1.bar && hx1.pressed === 'true' && hx1.lenses === 'land,height,climate,fossils,rocks,evidence', JSON.stringify(hx1));
+    ok('hex map: the key names its sources and says what is a sketch', /Scotese & Wright 2018/.test(hx1.key) && /sketch/.test(hx1.key) && /how this map is made/.test(hx1.key), hx1.key);
+    const kk = await p.evaluate(() => { const ll = WorldMap.locate(WorldMap.attach(31, -4, 95), 95), s = WorldMap._screen(ll[0], ll[1]); return { s, T: s && WorldMap.tileAt(s[0], s[1]), ll }; });
+    ok('hex map: a tile rides its plate — the Kem Kem tile lies where the plate model puts the Kem Kem then, about 20° north', !!kk.T && Math.abs(kk.T.plat - kk.ll[1]) < 1.5 && kk.T.plat > 15 && kk.T.plat < 26 && Math.abs(kk.T.lat - 31) < 1.5, JSON.stringify(kk));
+    ok('hex map: the Kem Kem tile holds its fossils (Spinosaurus) from the atlas’s own cards', !!kk.T && kk.T.finds.some(f => f.name === 'Spinosaurus'), JSON.stringify(kk.T && kk.T.finds));
+    const lensPics = await p.evaluate(async () => { const c = document.getElementById('mapCanvas'), x = c.getContext('2d'), out = {};
+      for (const l of ['land', 'height', 'climate', 'fossils', 'rocks', 'evidence']) { document.querySelector(`#lensBar [data-lens=${l}]`).click(); WorldMap._draw(); const d = x.getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 0; i < d.length; i += 37) s = (s * 31 + d[i]) % 1000000007; out[l] = [s, document.getElementById('lensKey').querySelector('b').textContent]; }
+      document.querySelector('#lensBar [data-lens=land]').click(); return out; });
+    ok('hex map: each lens paints the tiles differently and shows its own key', new Set(Object.values(lensPics).map(v => v[0])).size === 6 && new Set(Object.values(lensPics).map(v => v[1])).size === 6, JSON.stringify(lensPics));
+    const card = await p.evaluate(async () => { const ll = WorldMap.locate(WorldMap.attach(31, -4, 95), 95), s = WorldMap._screen(ll[0], ll[1]); WorldMap.onPick(null, s[0], s[1]); await new Promise(r => setTimeout(r, 200)); WorldMap._draw(); return document.getElementById('fpText').innerText; });
+    ok('hex map: a tap on a tile says where it lay, how high, its climate and plants (marked as model, estimate and sketch) and the fossils found there', /This tile, 95 million years ago/.test(card) && /plate model/.test(card) && /estimate/.test(card) && /sketch/.test(card) && /Spinosaurus/.test(card), card);
+    const old = await p.evaluate(() => { closeFact(); setTime(600); WorldMap._draw(); return WorldMap._tiles().cells; });
+    ok('hex map: nothing before 540 million years ago, where the elevation maps begin', old === 0 && await p.evaluate(() => /begin 540 million years ago/.test(document.getElementById('tilesNote').textContent)), String(old));
+    await p.evaluate(() => { document.getElementById('mapTiles').click(); WorldMap.setMode(window.__m0); WorldMap.resetView(); });
+    ok('hex map: the button turns it off again, and the lens bar goes', await p.evaluate(() => !WorldMap.tiles && document.getElementById('lensBar').hidden));
     await p.evaluate(() => setTime(600)); await p.waitForTimeout(100); }
     await p.evaluate(() => setTime(600)); await p.waitForTimeout(200);
     ok('terrain: nothing before the elevation maps begin (540 Ma)', await p.evaluate(() => { const d = WorldMap._ter().drawn; WorldMap._draw(); return WorldMap._ter().drawn === d; }));

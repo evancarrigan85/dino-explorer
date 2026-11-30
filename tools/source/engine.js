@@ -1686,6 +1686,348 @@ void main() {
     }
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = true; c.globalAlpha = 0.6; c.drawImage(gCv, 0, 0, canvas.width, canvas.height); c.restore();
   }
+  // ── the hex map (Evan, 29 Nov, after a strategy-game map of the US built from public data): the ancient elevation maps'
+  // own grid — one cell about every 100 km, the very cells Scotese & Wright measured — drawn as tiles that ride their
+  // plates. Each tile holds what the evidence says about it at this moment: land or sea and how high or deep (the elevation
+  // maps), where it lay (the plate model), the climate belt and the plants of the age (both a sketch, and the page says
+  // so), and any fossil or climate rock this atlas has there. A lens colours every tile by one of them. 540 Ma to today.
+  const HX = { on: false, lens: 'land', dem: new Map(), busy: new Set(), g: null, finds: [], keys: {}, P: null, E: null, D: null,
+    look: null, fBin: new Map(), rBin: new Map(), vis: null, nVis: 0, drawn: 0, glyphs: 0, cells: 0, spr: new Map(), t: -1, sel: -1 };
+  const HX_T = 540;                                     // the elevation maps begin here
+  function hxGrid() {                                   // each cell's centre today (unit vector), latitude, longitude, width along its row
+    if (HX.g) return HX.g;
+    if (SEA.st !== 'ready' || !TER.have || TER.have.n !== SEA.P.n) return null;
+    const n = SEA.P.n, R = SEA.P.rows, C = new Float32Array(n * 3), LA = new Float32Array(n), LO = new Float32Array(n), W1 = new Float32Array(n);
+    let r = 0, first = 0;
+    for (let i = 0; i < n; i++) {
+      const id = SEA.ids[i]; while (first + (R[r] >> 1) <= id) { first += R[r] >> 1; r++; }
+      const nn = R[r] >> 1, off = (R[r] & 1) / 2, la = 90 - r, lo = -180 + (id - first + off) * 360 / nn, c = Math.cos(la * D2R);
+      LA[i] = la; LO[i] = lo; W1[i] = Math.max(0.6, 360 / nn * c);
+      C[i * 3] = c * Math.cos(lo * D2R); C[i * 3 + 1] = c * Math.sin(lo * D2R); C[i * 3 + 2] = Math.sin(la * D2R);
+    }
+    HX.vis = { i: new Int32Array(n), x: new Float32Array(n), y: new Float32Array(n), r: new Float32Array(n) };
+    // smooth patches on today's globe (so they ride their plate): wetter and drier country, and belts that wander off their latitude
+    const hl = (x, y, z) => rnd(x * 157 + y * 113 + z * 71, 5), sm = k => k * k * (3 - 2 * k);
+    const vn = (x, y, z) => { const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z), fx = sm(x - ix), fy = sm(y - iy), fz = sm(z - iz), L = (a, b, k) => a + (b - a) * k;
+      return L(L(L(hl(ix, iy, iz), hl(ix + 1, iy, iz), fx), L(hl(ix, iy + 1, iz), hl(ix + 1, iy + 1, iz), fx), fy), L(L(hl(ix, iy, iz + 1), hl(ix + 1, iy, iz + 1), fx), L(hl(ix, iy + 1, iz + 1), hl(ix + 1, iy + 1, iz + 1), fx), fy), fz); };
+    const fbm = (x, y, z, f, o) => { let s0 = 0, a0 = 0.5, nn = 0; for (let k = 0; k < o; k++) { s0 += a0 * vn(x * f + 11 * k, y * f + 3 * k, z * f + 7 * k); nn += a0; a0 *= 0.5; f *= 2.03; } return s0 / nn; };
+    const N1 = new Float32Array(n), N2 = new Float32Array(n), N3 = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = C[i * 3], y = C[i * 3 + 1], z = C[i * 3 + 2]; N1[i] = fbm(x, y, z, 3.4, 3); N2[i] = fbm(x, y, z, 11, 2); N3[i] = fbm(x + 21, y, z, 2.3, 2); }
+    const EX = new Float32Array(n), EY = new Float32Array(n), NX = new Float32Array(n), NY = new Float32Array(n), NZ = new Float32Array(n), V3 = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { const cx = C[i * 3], cy = C[i * 3 + 1], cz = C[i * 3 + 2], L = Math.hypot(cx, cy) || 1e-9, ex = -cy / L, ey = cx / L;
+      EX[i] = ex; EY[i] = ey; NX[i] = -cz * ey; NY[i] = cz * ex; NZ[i] = cx * ey - cy * ex; const v = rnd(i, 11); V3[i] = v < 0.33 ? 0 : v > 0.67 ? 2 : 1; }   // east and north on today's globe
+    return HX.g = { n, C, LA, LO, W1, N1, N2, N3, EX, EY, NX, NY, NZ, V3 };
+  }
+  // the cell under a place today (the seas grid: rings every degree from the north pole, points every degree)
+  const hxCellOf = (lat, lon) => { if (!SEA.cell) return -1; const gy = Math.max(0, Math.min(GH - 1, Math.round(90 - lat))), gx = ((Math.floor(lon + 180) % GW) + GW) % GW; return SEA.cell[gy * GW + gx]; };
+  function hxDem(s) {                                   // one elevation map (metres per cell), fetched once; undefined while it loads
+    if (HX.dem.has(s)) return HX.dem.get(s);
+    if (!HX.busy.has(s) && TER.have && location.protocol !== 'file:' && typeof DecompressionStream !== 'undefined') {
+      HX.busy.add(s);
+      fetch('tiles/dem/s' + String(s * TER.have.step).padStart(3, '0') + '.bin').then(r => { if (!r.ok) throw new Error('dem ' + r.status); return r.arrayBuffer(); }).then(inflate).then(buf => {
+        const code = new Uint8Array(buf), E = new Float32Array(code.length);
+        for (let i = 0; i < code.length; i++) { const c = code[i]; E[i] = c === 0 ? NaN : c <= 100 ? -6000 * ((100 - c) / 99) ** 2 : 7000 * ((c - 101) / 154) ** 2; }
+        HX.dem.set(s, E); HX.busy.delete(s);
+        if (HX.dem.size > 8) for (const k of [...HX.dem.keys()]) { if (HX.dem.size <= 8) break; if (k !== s && HX.dem.get(k)) HX.dem.delete(k); }
+        if (HX.on) { dirty = true; schedule(); }
+      }).catch(() => { HX.busy.delete(s); HX.dem.set(s, null); });
+    }
+    return undefined;
+  }
+  // the plants of each age, as a sketch (docs: How this map is made › the hex map): which kinds of plant would stand on a
+  // forested tile. Grass only in the last 20 million years, flowering trees after about 100, nothing on land before 470.
+  function hxFlora(t, cls, plat) {
+    if (cls === 'desert') return ['dune'];
+    if (cls === 'ice') return [];
+    if (cls === 'tundra') return t > 360 ? [] : ['tundra'];
+    if (cls === 'bare') return ['rock'];
+    if (cls === 'moss') return ['moss'];
+    if (t > 420) return ['moss'];
+    if (t > 385) return ['tuft'];
+    const grassy = cls === 'grassland', dry = cls === 'scrub' || grassy;
+    if (dry) return t <= 20 && grassy ? ['grass', 'grass'] : t <= 66 ? ['shrub'] : t <= 300 ? ['shrub'] : ['tuft'];
+    if (t > 359) return ['early', 'tuft'];
+    if (t > 299) return cls === 'swamp' || cls === 'rainforest' ? ['lyco', 'fern', 'lyco'] : ['fern', 'early'];
+    if (t > 252) return plat < -35 ? ['glosso', 'glosso'] : ['conifer', 'fern'];
+    if (cls === 'boreal') return ['conifer', 'conifer'];
+    if (t > 100) return cls === 'rainforest' || cls === 'swamp' ? ['cycad', 'fern', 'conifer'] : ['conifer', 'cycad'];
+    if (t > 66) return cls === 'rainforest' || cls === 'swamp' ? ['broad', 'cycad', 'broad'] : ['conifer', 'broad'];
+    return cls === 'rainforest' || cls === 'swamp' ? ['broad', 'broad', 'broad'] : ['broad', 'conifer'];
+  }
+  const HX_FILL = { rainforest: '#4f7639', forest: '#6c8c4b', boreal: '#587449', tundra: '#a4a283', grassland: '#bcb068', scrub: '#c2b079',
+    desert: '#ddc68e', swamp: '#4c6c44', ice: '#eef4f6', bare: '#b39d7c', moss: '#a2a07a' };
+  const HX_CLIM = { rainforest: ['#2f7d4a', 'hot and wet'], swamp: ['#2f7d4a', 'hot and wet'], forest: ['#8bb05a', 'wet enough for forest'],
+    desert: ['#e0b860', 'dry'], scrub: ['#d9c88a', 'dryish'], grassland: ['#d9c88a', 'dryish'], boreal: ['#5f8fa0', 'cool'], tundra: ['#a9c7d6', 'cold'],
+    ice: ['#f4f8fb', 'ice'], bare: ['#b8a58a', 'no plants on land yet'], moss: ['#b8a58a', 'no plants on land yet'] };
+  const HX_ROCK = ['#3f8f4a', '#e3c477', '#1f5a2c', '#f4f8fb'];   // coal (wet forest), salt and desert crusts (dry), hot-wet clays, glacial rubble
+  /* Everything per cell for time t: where it is (plate model), how high (elevation maps, blended between the two either side,
+     with the Ice Age sea level), how far from the sea it lay (for how dry its interior was) and what it looked like. */
+  function hxState(t) {
+    const g = hxGrid(); if (!g) return null;
+    const step = TER.have.step, x = Math.max(0, Math.min(TER.have.stages - 1.0001, t / step)), sA = Math.floor(x), sB = Math.min(TER.have.stages - 1, sA + 1), f = x - sA;
+    const A = hxDem(sA), B = hxDem(sB); hxDem(f > 0.5 ? Math.min(TER.have.stages - 1, sB + 1) : Math.max(0, sA - 1));   // the next map along
+    if (!A && !B) return null;
+    const key = t.toFixed(3) + (A ? 'a' : '') + (B ? 'b' : '');
+    if (HX.keys.state === key) return HX;
+    HX.keys.state = key; stamp++;
+    const n = g.n, P = HX.P || (HX.P = new Float32Array(n * 3)), E = HX.E || (HX.E = new Float32Array(n)), sl = t <= 3.6 ? seaLevel(t) : 0;
+    const PLAT = HX.PLAT || (HX.PLAT = new Float32Array(n)), PLON = HX.PLON || (HX.PLON = new Float32Array(n));
+    for (let i = 0; i < n; i++) {
+      const a = A ? A[i] : NaN, b = B ? B[i] : NaN;
+      let e = a === a && b === b ? a + (b - a) * (A && B ? f : 0) : a === a ? a : b;
+      const m = e === e && SEA.fam[i] >= 0 ? famRot(SEA.fam[i], t) : null;
+      if (!m) { E[i] = NaN; continue; }
+      E[i] = e - sl;                                     // height above the sea of the moment
+      const cx = g.C[i * 3], cy = g.C[i * 3 + 1], cz = g.C[i * 3 + 2];
+      const X = m[0] * cx + m[1] * cy + m[2] * cz, Y = m[3] * cx + m[4] * cy + m[5] * cz, Z = m[6] * cx + m[7] * cy + m[8] * cz;
+      P[i * 3] = X; P[i * 3 + 1] = Y; P[i * 3 + 2] = Z;
+      PLAT[i] = Math.asin(Math.max(-1, Math.min(1, Z))) * R2D; PLON[i] = Math.atan2(Y, X) * R2D;
+    }
+    // how far each land cell lay from the sea, on a 1° grid of the world as it was (gaps between plates count as sea)
+    const RW = 360, RH = 181, land = new Uint8Array(RW * RH), D = new Float32Array(RW * RH);
+    for (let i = 0; i < n; i++) if (E[i] >= 0) land[Math.round(90 - PLAT[i]) * RW + ((Math.round(PLON[i] + 180) % RW) + RW) % RW] = 1;
+    for (let y = 1; y < RH - 1; y++) for (let x0 = 0; x0 < RW; x0++) {           // close single-cell holes the rotation leaves
+      const k = y * RW + x0; if (land[k]) continue;
+      let s = 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) s += land[(y + dy) * RW + ((x0 + dx + RW) % RW)];
+      if (s >= 3) land[k] = 2;
+    }
+    for (let k = 0; k < RW * RH; k++) D[k] = land[k] ? 1e6 : 0;
+    const cw = y => Math.max(0.2, Math.cos((90 - y) * D2R));
+    for (let pass = 0; pass < 2; pass++) for (let y = 0; y < RH; y++) for (let x0 = 0; x0 < RW; x0++) {   // two sweeps of a chamfer distance, in degrees
+      const k = y * RW + x0; if (!land[k]) continue;
+      const w = cw(y), xp = (x0 + RW - 1) % RW, xn = (x0 + 1) % RW, yp = y - 1, yn = y + 1;
+      let d = D[k];
+      if (pass === 0) { d = Math.min(d, D[y * RW + xp] + w); if (yp >= 0) d = Math.min(d, D[yp * RW + x0] + 1, D[yp * RW + xp] + 1.2, D[yp * RW + xn] + 1.2); }
+      D[k] = d;
+    }
+    for (let y = RH - 1; y >= 0; y--) for (let x0 = RW - 1; x0 >= 0; x0--) {
+      const k = y * RW + x0; if (!land[k]) continue;
+      const w = cw(y), xp = (x0 + RW - 1) % RW, xn = (x0 + 1) % RW, yn = y + 1;
+      let d = Math.min(D[k], D[y * RW + xn] + w); if (yn < RH) d = Math.min(d, D[yn * RW + x0] + 1, D[yn * RW + xp] + 1.2, D[yn * RW + xn] + 1.2);
+      D[k] = d;
+    }
+    const Bm = biomeOf(t), look = HX.look || (HX.look = new Array(n));
+    for (let i = 0; i < n; i++) {
+      const e = E[i]; if (e !== e) { look[i] = null; continue; }
+      if (e < 0) { look[i] = e > -150 ? 'shallow' : e > -1400 ? 'shelf' : 'deep'; continue; }
+      const dist = D[Math.round(90 - PLAT[i]) * RW + ((Math.round(PLON[i] + 180) % RW) + RW) % RW] || 0;
+      const sh = Bm.warm * 4, a = Math.max(0, Math.min(90, Math.abs(PLAT[i]) + (g.N3[i] - 0.5) * 16 + (rnd(i, 3) - 0.5) * 3));   // the same sketch as the painted land
+      const wetTrop = 1 - smooth(9 + sh, 16 + sh, a), bdv = (a - 24 - sh * 0.8) / (7 + Bm.warm * 2), dryBelt = Math.exp(-bdv * bdv);
+      const cold = smooth(55 + Bm.warm * 16, 72 + Bm.warm * 16, a), I = smooth(4, 14, dist), coast = 1 - smooth(1.5, 5, dist);
+      const d = Math.max(0, Math.min(1, dryBelt * Bm.arid + I * Bm.cont * (1 - wetTrop) * 0.9 - coast * 0.22 - wetTrop * 0.3 + (g.N1[i] - 0.5) * 0.34 + (g.N2[i] - 0.5) * 0.22 + (rnd(i, 7) - 0.5) * 0.08));
+      const ge = Math.max(0, Math.min(1, Bm.green * (1 + coast * 0.7 * (1 - Bm.green)) - I * 0.4 * (1 - Bm.green)));
+      let cls;
+      if (ge < 0.35) cls = ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
+      else if (d > 0.62) cls = 'desert';
+      else if (d > 0.38) cls = Bm.grass > 0.5 ? 'grassland' : 'scrub';
+      else if (cold > 0.55) cls = Bm.icy > 0.5 ? 'tundra' : 'boreal';
+      else if (cold > 0.2 || a > 48) cls = 'boreal';
+      else if (wetTrop > 0.5) cls = Bm.lush && e < 300 ? 'swamp' : 'rainforest';
+      else cls = 'forest';
+      look[i] = cls;
+    }
+    HX.t = t; HX.sl = sl;
+    return HX;
+  }
+  /* What this atlas has in each cell now: the fossils the page passes in (animals alive at this moment, with their sites)
+     and the climate rocks of this age (layers.rocks). Binned by where the place is today, so they ride with their tile. */
+  function hxBins(t) {
+    const fk = HX.finds.length + ':' + (HX.finds[0] ? HX.finds[0].key : '') + ':' + (HX.finds.length ? HX.finds[HX.finds.length - 1].key : '');
+    if (HX.keys.finds !== fk) {
+      HX.keys.finds = fk; HX.fBin.clear();
+      for (const F of HX.finds) { const p = hxCellOf(F.lat, F.lon); if (p < 0) continue; const l = HX.fBin.get(p); if (l) { if (!l.some(o => o.key === F.key)) l.push(F); } else HX.fBin.set(p, [F]); }
+    }
+    const rk = t.toFixed(2);
+    if (HX.keys.rocks !== rk) {
+      HX.keys.rocks = rk; HX.rBin.clear();
+      for (const R of layers.rocks) { if (t > R.from || t < R.to) continue; const p = hxCellOf(R.lat, R.lon); if (p >= 0) HX.rBin.set(p, (HX.rBin.get(p) || 0) | (1 << R.k)); }
+    }
+  }
+  // the little drawings on a tile, each made once per size and kept (pure code: paths, no pictures)
+  function hxSprite(kind, px) {
+    const key = kind + '|' + px; let s = HX.spr.get(key); if (s) return s;
+    const d = Math.max(1, dpr), S = Math.ceil(px * 2 * d), cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const x = cv.getContext('2d'); x.scale(S / 40, S / 40); x.lineCap = x.lineJoin = 'round';
+    const ink = 'rgba(48,32,14,0.78)', blob = (cx, cy, r, f) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = f; x.fill(); x.lineWidth = 1.3; x.strokeStyle = ink; x.stroke(); };
+    const trunk = (cx, y0, y1, w = 1.6) => { x.beginPath(); x.moveTo(cx, y0); x.lineTo(cx, y1); x.lineWidth = w; x.strokeStyle = '#5a3d1e'; x.stroke(); };
+    x.translate(20, 20);
+    if (kind === 'peak' || kind === 'snowpeak') {
+      x.beginPath(); x.moveTo(-15, 11); x.lineTo(-2, -12); x.lineTo(4, -4); x.lineTo(8, -9); x.lineTo(17, 11); x.closePath(); x.fillStyle = '#9a8a72'; x.fill();
+      x.beginPath(); x.moveTo(-2, -12); x.lineTo(1, 11); x.lineTo(17, 11); x.lineTo(8, -9); x.lineTo(4, -4); x.closePath(); x.fillStyle = 'rgba(60,44,26,0.35)'; x.fill();   // the shadowed side
+      if (kind === 'snowpeak') { x.beginPath(); x.moveTo(-6.5, -4.5); x.lineTo(-2, -12); x.lineTo(2.5, -6); x.lineTo(0, -4); x.lineTo(-3, -6); x.closePath(); x.fillStyle = '#f7f9fb'; x.fill(); }
+      x.beginPath(); x.moveTo(-15, 11); x.lineTo(-2, -12); x.lineTo(4, -4); x.lineTo(8, -9); x.lineTo(17, 11); x.lineWidth = 1.4; x.strokeStyle = ink; x.stroke();
+    } else if (kind === 'hill') {
+      x.beginPath(); x.moveTo(-16, 8); x.quadraticCurveTo(-6, -8, 4, 8); x.moveTo(-2, 8); x.quadraticCurveTo(7, -3, 16, 8); x.lineWidth = 1.6; x.strokeStyle = ink; x.stroke();
+      x.beginPath(); x.moveTo(-9, 3); x.quadraticCurveTo(-6, -1, -3, 3); x.lineWidth = 1; x.strokeStyle = 'rgba(48,32,14,0.4)'; x.stroke();
+    } else if (kind === 'conifer') {
+      trunk(0, 12, 6); x.beginPath(); x.moveTo(0, -14); x.lineTo(7, 0); x.lineTo(4, 0); x.lineTo(9, 7); x.lineTo(-9, 7); x.lineTo(-4, 0); x.lineTo(-7, 0); x.closePath();
+      x.fillStyle = '#2f5a34'; x.fill(); x.lineWidth = 1.2; x.strokeStyle = ink; x.stroke();
+    } else if (kind === 'broad') {
+      trunk(0, 13, 3, 2); blob(-4, 0, 7, '#4f8a3c'); blob(4, -2, 7.5, '#5b9644'); blob(0, -7, 6.5, '#67a24c');
+    } else if (kind === 'cycad') {                       // a stout trunk with a crown of stiff fronds
+      x.beginPath(); x.moveTo(-2, 12); x.lineTo(-2, 2); x.lineTo(2, 2); x.lineTo(2, 12); x.closePath(); x.fillStyle = '#6b4a28'; x.fill();
+      x.strokeStyle = '#3d6b30'; x.lineWidth = 2.2; x.beginPath();
+      for (const a of [-2.6, -2.1, -1.57, -1.05, -0.55]) { x.moveTo(0, 2); x.quadraticCurveTo(Math.cos(a) * 6, 2 + Math.sin(a) * 9, Math.cos(a) * 11, 4 + Math.sin(a) * 8); }
+      x.stroke();
+    } else if (kind === 'fern') {
+      x.strokeStyle = '#4c7f36'; x.lineWidth = 1.8; x.beginPath();
+      for (const a of [-2.5, -2, -1.57, -1.1, -0.65]) { x.moveTo(0, 10); x.quadraticCurveTo(Math.cos(a) * 5, 10 + Math.sin(a) * 9, Math.cos(a) * 10, 10 + Math.sin(a) * 13); }
+      x.stroke();
+    } else if (kind === 'lyco') {                        // a coal-swamp scale tree: a tall pole, forking into a small crown at the top
+      trunk(0, 13, -6, 2.6); x.strokeStyle = '#3e6a33'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -6); x.lineTo(-5, -12); x.moveTo(0, -6); x.lineTo(5, -12); x.stroke();
+      blob(-5, -13, 2.6, '#4b7c39'); blob(5, -13, 2.6, '#4b7c39');
+      x.strokeStyle = 'rgba(30,22,10,0.5)'; x.lineWidth = 0.8; x.beginPath(); for (let k = 8; k > -4; k -= 3) { x.moveTo(-1.2, k); x.lineTo(1.2, k - 1.2); } x.stroke();
+    } else if (kind === 'early') {                       // the first trees (Archaeopteris): a slim trunk with flat, fern-like boughs
+      trunk(0, 13, -12, 1.8); x.strokeStyle = '#4b7d38'; x.lineWidth = 2.4; x.beginPath();
+      for (const [y, w] of [[-9, 5], [-4, 8], [1, 10], [6, 8]]) { x.moveTo(-w, y + 2); x.quadraticCurveTo(0, y - 2, w, y + 2); }
+      x.stroke();
+    } else if (kind === 'glosso') {                      // Glossopteris: a tree with tongue-shaped leaves
+      trunk(0, 13, 2, 2); x.fillStyle = '#5c8a40'; x.strokeStyle = ink; x.lineWidth = 1;
+      for (const [a, r] of [[-2.4, 9], [-1.9, 10], [-1.57, 11], [-1.2, 10], [-0.75, 9]]) { x.save(); x.translate(0, 2); x.rotate(a + Math.PI / 2); x.beginPath(); x.ellipse(0, -r / 2, 2.4, r / 2, 0, 0, 7); x.fill(); x.stroke(); x.restore(); }
+    } else if (kind === 'shrub') {
+      blob(-5, 6, 4, '#7f9450'); blob(3, 5, 4.6, '#8a9e58');
+    } else if (kind === 'grass') {
+      x.strokeStyle = '#7c8a3a'; x.lineWidth = 1.6; x.beginPath();
+      for (const o of [-10, -3, 4, 11]) { x.moveTo(o, 10); x.lineTo(o - 3, 2); x.moveTo(o, 10); x.lineTo(o + 1, 0); x.moveTo(o, 10); x.lineTo(o + 4, 3); }
+      x.stroke();
+    } else if (kind === 'tuft') {                        // the first low land plants
+      x.strokeStyle = '#5f8a3a'; x.lineWidth = 1.6; x.beginPath();
+      for (const o of [-7, 0, 7]) { x.moveTo(o, 9); x.lineTo(o - 2, 2); x.moveTo(o, 9); x.lineTo(o + 2, 1); }
+      x.stroke();
+    } else if (kind === 'moss') {
+      for (const [cx, cy] of [[-7, 6], [-1, 8], [5, 5], [9, 9]]) { x.beginPath(); x.arc(cx, cy, 2.3, 0, 7); x.fillStyle = '#7d9a4c'; x.fill(); }
+    } else if (kind === 'dune') {
+      x.strokeStyle = 'rgba(120,84,34,0.7)'; x.lineWidth = 1.5; x.beginPath();
+      for (const y of [-4, 4]) { x.moveTo(-14, y + 4); x.quadraticCurveTo(-7, y - 3, 0, y + 2); x.quadraticCurveTo(6, y - 3, 14, y + 3); }
+      x.stroke();
+    } else if (kind === 'tundra') {
+      for (const [cx, cy] of [[-8, 4], [-2, 8], [4, 3], [9, 8]]) { x.beginPath(); x.arc(cx, cy, 1.5, 0, 7); x.fillStyle = 'rgba(80,90,70,0.6)'; x.fill(); }
+    } else if (kind === 'rock') {
+      x.fillStyle = 'rgba(96,74,48,0.55)';
+      for (const [cx, cy, r] of [[-7, 6, 2.4], [2, 3, 1.8], [7, 8, 2.2], [-2, 10, 1.4]]) { x.beginPath(); x.ellipse(cx, cy, r * 1.3, r, 0, 0, 7); x.fill(); }
+    } else if (kind === 'reef') {
+      x.fillStyle = 'rgba(232,160,120,0.75)';
+      for (const [cx, cy] of [[-6, 2], [0, -2], [5, 4], [-1, 6]]) { x.beginPath(); x.arc(cx, cy, 2, 0, 7); x.fill(); }
+    }
+    s = cv; HX.spr.set(key, s); return s;
+  }
+  // a colour for every tile under the chosen lens (each colour worked out once and kept: a frame asks for thousands)
+  const HX_CC = new Map(), hxC = (k, f) => { let v = HX_CC.get(k); if (v === undefined) { v = f(); HX_CC.set(k, v); } return v; };
+  function hxColour(i, lens, cls, e) {
+    if (lens === 'height') {
+      const b = e < 0 ? -Math.min(60, Math.round(-e / 100)) : Math.min(50, Math.round(e / 100));
+      return hxC('h' + b, () => { const ee = b * 100;
+        if (ee < 0) { const k = Math.min(1, -ee / 5000); return mix(mix('#c9ecec', '#5d9bc0', Math.min(1, k * 3)), '#1a3d62', Math.max(0, (k - 0.33) / 0.67)); }
+        const k = Math.min(1, ee / 5000); return k < 0.15 ? mix('#7fae62', '#b9c47a', k / 0.15) : k < 0.45 ? mix('#b9c47a', '#b08a5a', (k - 0.15) / 0.3) : mix('#b08a5a', '#f3f0ea', (k - 0.45) / 0.55); });
+    }
+    if (e < 0) return lens === 'land' ? (cls === 'shallow' ? '#a9dcd4' : '#83c2cc') : '#cfe2e4';
+    if (lens === 'climate') return HX_CLIM[cls][0];
+    if (lens === 'fossils') { const f = HX.fBin.get(i); return f ? (f.length >= 4 ? '#b8321c' : f.length >= 2 ? '#de6a2c' : '#f0a24a') : '#e6dcc4'; }
+    if (lens === 'rocks') { const r = HX.rBin.get(i) || 0; return r & 8 ? HX_ROCK[3] : r & 4 ? HX_ROCK[2] : r & 1 ? HX_ROCK[0] : r & 2 ? HX_ROCK[1] : '#e6dcc4'; }
+    if (lens === 'evidence') return HX.fBin.has(i) || HX.rBin.has(i) ? '#d4a01e' : HX.near && HX.near[i] ? '#ecd9a0' : '#d9d6cc';
+    const rel = e > 2200 ? 2 : e > 900 ? 1 : 0, v = HX.g.V3[i];
+    return hxC(cls + rel + v, () => { const base = HX_FILL[cls] || '#b8a68a', c1 = rel ? mix(base, '#8d8068', rel === 2 ? 0.38 : 0.16) : base; return v === 0 ? mix(c1, '#2a2010', 0.05) : v === 2 ? mix(c1, '#fff8e6', 0.06) : c1; });
+  }
+  function drawTiles(c, t, lite, lp, sea) {
+    const st = hxState(t); if (!st) return false;
+    hxBins(t);
+    const g = HX.g, n = g.n, lens = HX.lens, all = lens === 'height', P = HX.P;
+    const rIdx = i => Math.round(90 - HX.PLAT[i]) * 360 + ((Math.round(HX.PLON[i] + 180) % 360) + 360) % 360;
+    if (lens === 'evidence') {                           // tiles within about 3° of a fossil or a climate rock, as they lay then
+      const nk = HX.keys.state + '|' + HX.keys.rocks + '|' + HX.keys.finds;
+      if (HX.keys.near !== nk) { HX.keys.near = nk; const near = HX.near || (HX.near = new Uint8Array(n)), ras = new Uint8Array(360 * 181);
+        for (const p of [...HX.fBin.keys(), ...HX.rBin.keys()]) { if (HX.E[p] !== HX.E[p]) continue; const y0 = Math.round(90 - HX.PLAT[p]), x0 = Math.round(HX.PLON[p] + 180), k = Math.min(180, Math.ceil(3 / Math.max(0.05, Math.cos(HX.PLAT[p] * D2R))));
+          for (let dy = -3; dy <= 3; dy++) { const y = y0 + dy; if (y < 0 || y > 180) continue; for (let dx = -k; dx <= k; dx++) ras[y * 360 + (((x0 + dx) % 360) + 360) % 360] = 1; } }
+        for (let i = 0; i < n; i++) near[i] = HX.E[i] === HX.E[i] ? ras[rIdx(i)] : 0; }
+    }
+    // the map's projection, worked out directly (the globe is a rotation and a flattening, Equal Earth is d3's own formula)
+    const rot = proj.rotate(), tr = proj.translate(), sc = proj.scale(), globe = mode === 'globe';
+    const l0 = rot[0] * D2R, p0 = (rot[1] || 0) * D2R, cl = Math.cos(l0), sl0 = Math.sin(l0), cp = Math.cos(p0), sp = Math.sin(p0);
+    let SX = 0, SY = 0, SV = 0;
+    const pr = (x, y, z) => {
+      const px = x * cl - y * sl0, py = x * sl0 + y * cl;
+      if (globe) { SV = px * cp - z * sp; SX = tr[0] + sc * py; SY = tr[1] - sc * (z * cp + px * sp); return; }
+      const lam = Math.atan2(py, px), l = Math.asin(0.8660254 * Math.max(-1, Math.min(1, z))), l2 = l * l, l6 = l2 * l2 * l2;
+      SX = tr[0] + sc * lam * Math.cos(l) / (0.8660254 * (1.340264 + 3 * -0.081106 * l2 + l6 * (7 * 0.000893 + 9 * 0.003796 * l2)));
+      SY = tr[1] - sc * l * (1.340264 - 0.081106 * l2 + l6 * (0.000893 + 0.003796 * l2)); SV = 1;
+    };
+    const rExp = sc * 0.0116, withEdge = !lite && rExp > 5;          // outlines only where tiles are big enough to show them
+    const groups = new Map(), edge = withEdge ? new Path2D() : null, V = HX.vis;
+    let nv = 0, selP = null;
+    const hex = (p, x, y, ux, uy, vx, vy) => { p.moveTo(x + vx, y + vy); p.lineTo(x + ux + vx / 2, y + uy + vy / 2); p.lineTo(x + ux - vx / 2, y + uy - vy / 2);
+      p.lineTo(x - vx, y - vy); p.lineTo(x - ux - vx / 2, y - uy - vy / 2); p.lineTo(x - ux + vx / 2, y - uy + vy / 2); p.closePath(); };
+    const rc = 2 / 3 * D2R * 1.14;                        // centre to tip, a little over so rows that do not quite interlock leave no gaps
+    for (let i = 0; i < n; i++) {
+      const cls = HX.look[i]; if (!cls || (!all && cls === 'deep')) continue;
+      const X = P[i * 3], Y = P[i * 3 + 1], Z = P[i * 3 + 2];
+      pr(X, Y, Z); if (SV < 0.03) continue;
+      const sx = SX, sy = SY; if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue;
+      // east and north at this cell today, turned with its plate: the tile's own axes on the screen
+      const m = famRot(SEA.fam[i], t), ex = g.EX[i], ey = g.EY[i], nx = g.NX[i], ny = g.NY[i], nz = g.NZ[i], hw = g.W1[i] * 0.5 * D2R * 1.05;
+      const Ex = m[0] * ex + m[1] * ey, Ey = m[3] * ex + m[4] * ey, Ez = m[6] * ex + m[7] * ey;
+      const Nx = m[0] * nx + m[1] * ny + m[2] * nz, Ny = m[3] * nx + m[4] * ny + m[5] * nz, Nz = m[6] * nx + m[7] * ny + m[8] * nz;
+      let ux, uy, vx, vy;
+      if (globe) { const ax = Ex * cl - Ey * sl0, ay = Ex * sl0 + Ey * cl, bx = Nx * cl - Ny * sl0, by = Nx * sl0 + Ny * cl;
+        ux = sc * ay * hw; uy = -sc * (Ez * cp + ax * sp) * hw; vx = sc * by * rc; vy = -sc * (Nz * cp + bx * sp) * rc; }
+      else { pr(X + Ex * hw, Y + Ey * hw, Z + Ez * hw); ux = SX - sx; uy = SY - sy; pr(X + Nx * rc, Y + Ny * rc, Z + Nz * rc); vx = SX - sx; vy = SY - sy;
+        if (Math.abs(ux) > 300 || Math.abs(vy) > 300) continue; }   // torn across the flat map's edge
+      const col = hxColour(i, lens, cls, HX.E[i]);
+      let path = groups.get(col); if (!path) { path = new Path2D(); groups.set(col, path); }
+      hex(path, sx, sy, ux, uy, vx, vy); if (edge) hex(edge, sx, sy, ux, uy, vx, vy);
+      if (i === HX.sel) { selP = new Path2D(); hex(selP, sx, sy, ux, uy, vx, vy); }
+      V.i[nv] = i; V.x[nv] = sx; V.y[nv] = sy; V.r[nv] = Math.min(Math.hypot(ux, uy), Math.hypot(vx, vy) / 1.14); nv++;
+    }
+    c.save(); c.globalAlpha = 1;
+    const rpx = nv ? V.r[nv >> 1] : 0;
+    c.lineJoin = 'round'; c.lineWidth = Math.max(0.7, rpx * 0.13);         // each tile also stroked in its own colour: rows that do not quite interlock leave no chinks
+    for (const [col, p] of groups) { c.fillStyle = c.strokeStyle = col; c.fill(p); if (rExp >= 3) c.stroke(p); }
+    if (edge) { c.lineWidth = rpx > 12 ? 0.8 : 0.5; c.strokeStyle = 'rgba(52,36,18,' + (rpx > 12 ? 0.22 : 0.12) + ')'; c.stroke(edge); }
+    // the true coast over the tiles, thin, so the stepped edge never hides where the shore was: the outer edge of the land
+    // as drawn (its silhouette grown by a pixel, less itself), so the seams between plate pieces inside it never show
+    if (!lite) {
+      const rim = HX.rim || (HX.rim = document.createElement('canvas')), rx = HX.rx || (HX.rx = rim.getContext('2d')), q1 = Math.max(1, Math.round(dpr));
+      if (rim.width !== land.width || rim.height !== land.height) { rim.width = land.width; rim.height = land.height; }
+      rx.setTransform(1, 0, 0, 1, 0, 0); rx.globalAlpha = 1; rx.globalCompositeOperation = 'source-over'; rx.clearRect(0, 0, rim.width, rim.height);
+      for (const [dx, dy] of [[q1, 0], [-q1, 0], [0, q1], [0, -q1]]) rx.drawImage(land, dx, dy);
+      rx.globalCompositeOperation = 'destination-out'; rx.drawImage(land, 0, 0);
+      rx.globalCompositeOperation = 'source-in'; rx.fillStyle = 'rgb(40,26,10)'; rx.fillRect(0, 0, rim.width, rim.height); rx.globalCompositeOperation = 'source-over';
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 0.7; c.drawImage(rim, 0, 0); c.restore();
+    }
+    if (selP) { c.lineWidth = 3.2; c.strokeStyle = 'rgba(255,246,214,0.95)'; c.stroke(selP); c.lineWidth = 1.6; c.strokeStyle = '#8a1c0c'; c.stroke(selP); }   // the tile you tapped
+    let gl = 0;
+    if (!lite && lens === 'land' && rpx >= 9) {           // the little drawings, only where a tile is big enough to hold them
+      const sz = Math.min(26, Math.round(rpx * 0.62 / 2) * 2);
+      for (let k = 0; k < nv; k++) {
+        const i = V.i[k], cls = HX.look[i], e = HX.E[i], r = V.r[k]; if (r < 7) continue;
+        const pl = HX.PLAT[i], list = [];
+        if (cls === 'shallow') { if (t <= 520 && Math.abs(pl) < 30 && rnd(i, 17) < 0.35) list.push('reef'); }
+        else if (cls !== 'shelf' && cls !== 'deep') {
+          if (e > 2200) list.push(e > 3800 && (Math.abs(pl) > 35 || HX_CLIM[cls][1] === 'cold') ? 'snowpeak' : 'peak');
+          else if (e > 900) list.push('hill');
+          const fl = hxFlora(t, cls, pl); for (let j = 0; j < fl.length && list.length < 3; j++) list.push(fl[j]);
+        }
+        for (let j = 0; j < list.length; j++) {
+          const big = list[j] === 'peak' || list[j] === 'snowpeak', sp = hxSprite(list[j], big ? sz * 1.25 : sz);
+          const a = rnd(i, 21 + j) * 6.283, rr = (list.length === 1 ? 0.1 : 0.42) * r * Math.sqrt(rnd(i, 31 + j)), w = (big ? sz * 1.25 : sz) * 2;
+          c.drawImage(sp, V.x[k] + Math.cos(a) * rr - w / 2, V.y[k] + Math.sin(a) * rr * 0.8 - w / 2 - (big ? 0 : w * 0.12), w, w); gl++;
+        }
+      }
+    }
+    c.restore();
+    HX.nVis = nv; HX.drawn++; HX.glyphs = gl; HX.cells = nv; HX.rpx = rpx;
+    return true;
+  }
+  // the tile under a point on the screen, and everything the atlas holds about it
+  function tileAt(x, y) {
+    if (!HX.on || !HX.nVis) return null;
+    const V = HX.vis; let best = -1, bd = Infinity;
+    for (let k = 0; k < HX.nVis; k++) { const dx = V.x[k] - x, dy = V.y[k] - y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = k; } }
+    if (best < 0 || Math.sqrt(bd) > Math.max(6, V.r[best] * 1.3)) return null;
+    const i = V.i[best], g = HX.g, cls = HX.look[i], e = HX.E[i], t = HX.t;
+    return { cell: i, t, x: V.x[best], y: V.y[best], lat: g.LA[i], lon: g.LO[i], plat: HX.PLAT[i], plon: HX.PLON[i], height: Math.round(e), land: e >= 0, cls,
+      climate: e >= 0 ? HX_CLIM[cls][1] : null, plants: e >= 0 ? hxFlora(t, cls, HX.PLAT[i]) : [], finds: (HX.fBin.get(i) || []).map(f => ({ key: f.key, name: f.name })),
+      rocks: [0, 1, 2, 3].filter(k => (HX.rBin.get(i) || 0) & (1 << k)), seaLevel: HX.sl };
+  }
   function draw() {
     if (!proj || !W) { dirty = true; return; }        // not laid out yet (behind the welcome screen): the first resize draws it
     if (mode === 'globe' && geoidShows() !== projGeoid) setupProjection();
@@ -2000,6 +2342,8 @@ void main() {
     c.drawImage(land, 0, 0);
     if (!lite) c.drawImage(q[2], 0, 0, land.width, land.height);
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // the hex map, when it is on: every cell of the elevation maps as a tile on its plate (drawTiles above)
+    if (!(HX.on && t <= HX_T + 0.01 && !projGeoid && drawTiles(c, t, lite, lp, sea))) HX.nVis = HX.cells = 0;
 
     // the ice sheets, from the published reconstructions (iceAt above)
     for (const it of iceNow) {
@@ -2537,7 +2881,7 @@ void main() {
     // light on the water: only while someone is exploring, eased in and out, never over land
     const live = motion ? Math.max(0, Math.min(1, (liveUntil - now) / 2500)) : 0;
     if (proj && finOK()) {                             // waves, the sun's glint, surf on the coasts, clouds and the wind
-      const fc = finDraw(1, { sec: decoNow(now) / 1000, ocean: finQuick || lite ? 0 : 1, quick: finQuick });
+      const tl = HX.on && HX.nVis > 0, fc = finDraw(1, { sec: decoNow(now) / 1000, ocean: finQuick || lite || tl ? 0 : 1, quick: finQuick, cloud: tl ? 0 : 1, wind: tl ? 0 : 1 });
       if (fc) { fctx.save(); fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.imageSmoothingEnabled = true; fctx.drawImage(fc.cv, fc.sx, fc.sy, fc.sw, fc.sh, 0, 0, fx.width, fx.height); fctx.restore(); }
     } else if (live > 0 && proj) {
       if (!swell) swell = makeSwell();
@@ -2848,6 +3192,14 @@ void main() {
     setFinish(on) { finOn = !!on; dirty = true; schedule(); },
     setLifeUpClose(on) { lifeOn = !!on; dirty = true; schedule(); },
     get lifeUpClose() { return lifeOn; },
+    // the hex map: on/off, the lens, the fossils of the moment (the page's animals alive now, with today's site), the tile under a point
+    setTiles(on) { HX.on = !!on; dirty = true; schedule(); },
+    get tilesFrom() { return HX_T; },
+    setLens(l) { HX.lens = l || 'land'; dirty = true; schedule(); },
+    setTileFinds(list) { HX.finds = list || []; if (HX.on) { dirty = true; schedule(); } },
+    tileAt(x, y) { return tileAt(x, y); },
+    selectTile(i) { HX.sel = i == null ? -1 : i; if (HX.on) { dirty = true; schedule(); } },
+    _tiles: () => ({ on: HX.on, lens: HX.lens, drawn: HX.drawn, cells: HX.cells, glyphs: HX.glyphs, rpx: HX.rpx || 0, maps: [...HX.dem.keys()].filter(k => HX.dem.get(k)).length, finds: HX.fBin.size, rocks: HX.rBin.size }),
     _glint(k) { glintK = k; dirty = true; wake(); schedule(); },   // review only: the sun glint's strength (0 = none)
     _relief(k) { groundRelief = k; dirty = true; schedule(); },              // review only: the carved relief's strength (0 = none)
     _finish: () => ({ ok: !!finGL(), err: FIN.err || null, drawn: FIN.drawn.slice(), ground: TER.ground || 0, terErr: TER.err || null }),
@@ -2970,6 +3322,6 @@ void main() {
       polys.forEach((q, i) => { if (q.c[0] * P[0] + q.c[1] * P[1] + q.c[2] * P[2] < q.cosr - 0.02) return; if (ringContains(q.rings[0], P)) o.push(i + ':f' + q.f + '[' + q.hi + '..' + q.lo + ']'); }); return o.join(' '); },
   });
   // Object.assign copies a getter's value once; these must stay live (the globe button reads `mode`)
-  Object.defineProperties(api, { fxOn: { get: () => !!fxHook, configurable: true }, time: { get: () => time, configurable: true }, mode: { get: () => mode, configurable: true }, zoom: { get: () => zoom, configurable: true }, motion: { get: () => motion, configurable: true }, backdrop: { get: () => backdrop, configurable: true }, terrain: { get: () => terOn && !!TER.gl && TER.st === 'ready', configurable: true }, geoid: { get: () => geoidOn, configurable: true }, geoidScale: { get: () => geoX, configurable: true } });
+  Object.defineProperties(api, { fxOn: { get: () => !!fxHook, configurable: true }, time: { get: () => time, configurable: true }, mode: { get: () => mode, configurable: true }, zoom: { get: () => zoom, configurable: true }, motion: { get: () => motion, configurable: true }, backdrop: { get: () => backdrop, configurable: true }, terrain: { get: () => terOn && !!TER.gl && TER.st === 'ready', configurable: true }, geoid: { get: () => geoidOn, configurable: true }, geoidScale: { get: () => geoX, configurable: true }, tiles: { get: () => HX.on, configurable: true }, lens: { get: () => HX.lens, configurable: true } });
   return api;
 })();

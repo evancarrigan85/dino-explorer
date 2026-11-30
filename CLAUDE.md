@@ -140,6 +140,12 @@ builds, passes the checks and has been looked at.
   `WorldMap.interact()` (light frames). Decorations run at ~30 fps only while `liveUntil` (14 s after a touch), then rest:
   **the page asks for no frames when nothing moves — keep it so.** Heavy first-time work (tying sites and rocks to plates)
   is done in idle moments (`warmSites`, `warmRocks`), never on the first frame that needs it.
+- **The hex map** (`WorldMap.setTiles`, `setLens`, `tileAt`; the hexagon button and `#lensBar` in the page): every cell
+  of the elevation maps (`tiles/dem`, ~1°, the seas grid's own pixels) as a tile riding its plate, from 540 Ma. Height and
+  land/sea are the maps' estimates, climate and plants the land-colour sketch (`hxState` mirrors the shader's belts; the
+  little drawings are `hxSprite`, code only), fossils are the page's animals of the moment (`setTileFinds`), rocks are
+  `layers.rocks`. The globe's projection is worked out directly in `drawTiles` (it must match `proj`); colours are cached.
+  Every line of a tile's card says whether it is plate model, estimate, sketch or found.
 - **On phones (under 768 px) the panel is a sheet over the map** (`sheet('peek'|'half'|'full')`, `S.sheet`,
   `body[data-sheet]`, the grip `#sheetGrip`): a tab tap opens it, the open tab or the grip lowers it, a drag snaps to the
   nearest height, and anything that takes over the map (stories, scenes, journeys, sites) calls `sheetDown()`. The map
