@@ -91,18 +91,30 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   fs.mkdirSync(path.join(PUB, 'engine'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'engine', 'worldmap.js'), bundle);
   fs.mkdirSync(path.join(PUB, 'tiles'), { recursive: true });
   for (const d of ['dem', 'coast', 'relief', 'fossils']) { const l = path.join(PUB, 'tiles', d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(ROOT, 'tiles', d), l, 'dir'); }
+  // the globe's own words and marks, as the old page gives them to the engine: continents and oceans by time (data_periods.js), and
+  // the eruptions and impacts (SPARKS, data_you.js), each with its timeline event's verified papers ("every glow is named")
+  const { LABELS, OCEANS, SUPEROCEAN } = require(path.join(SRC, 'data_periods.js')), { SPARKS } = require(path.join(SRC, 'data_you.js'));
+  const papersOf = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, y: r.year, t: r.title, d: r.doi }));
+  const sparks = SPARKS.map(([lat, lon, from, to, kind, r, name, note, ev]) => ({ lat, lon, from, to, kind, r, name, note, ev, papers: papersOf('n:' + ev) }));
+  const bad = sparks.filter(s => !s.papers.length).map(s => s.name); if (bad.length) { console.error('PROBLEMS: eruptions or impacts with no verified papers: ' + bad.join(', ')); process.exit(1); }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');
 }
 
 // the great events, painted (tools/paint.py event / choose-event), each with its verified papers
+// where on the globe an event happened, when the atlas knows: its eruption or impact on the map (SPARKS), or its story's view
+const EVENT_PLACE = { cretaceous: ['spark', 'chicxulub'], greatlakes: ['story', 'greatlakes'] };
+const placeOf = id => { const w = EVENT_PLACE[id]; if (!w) return undefined;
+  if (w[0] === 'spark') { const s = require(path.join(SRC, 'data_you.js')).SPARKS.find(x => x[8] === w[1]); return s ? [s[0], s[1]] : undefined; }
+  const st = require(path.join(SRC, 'data_stories.js')).STORIES.find(x => x.id === w[1]); return st && st.view ? [st.view[0], st.view[1]] : undefined; };
 const evDir = path.join(PUB, 'painted', 'events'), prefix = { extinction: 'e:', crisis: 'n:', drift: 'n:', story: 's:' };
 const events = fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(f => f.endsWith('.json')).map(f => {
   const e = JSON.parse(fs.readFileSync(path.join(evDir, f), 'utf8')), tgt = prefix[e.kind] + e.id;
   const papers = Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, doi: r.doi, title: r.title, journal: r.journal, year: r.year, authors: r.authors }));
   if (!shown('event:' + e.id)) { gated.push('event:' + e.id); return null; }
-  return { id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text, f: e.f, w: e.w, h: e.h, model: e.model, prompt: e.prompt, differs: e.differs, papers, check: check('event:' + e.id) };
+  return { id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text, f: e.f, w: e.w, h: e.h, model: e.model, prompt: e.prompt, differs: e.differs, papers, check: check('event:' + e.id), at: placeOf(e.id) };
 }).filter(Boolean).sort((a, b) => b.t - a.t) : [];
 fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
 console.log('content: ' + events.length + ' painted events');

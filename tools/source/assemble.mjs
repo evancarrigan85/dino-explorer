@@ -55,13 +55,18 @@ for (const h of HOMININS) for (const s of h.sites) if (!(Math.abs(s[0]) <= 90 &&
 // Database (content/pbdb_ages.json, from tools/build_ages.py). A difference stops the build unless content/ages_reviewed.json
 // says why; a card whose difference is still 'to check' says so on the page (ageNote).
 const AGES = { checked: 0, kinds: {}, synonyms: 0 };
+const REC = readJSON('pbdb_record.json').cards;
 { const A = readJSON('pbdb_ages.json').cards, R = readJSON('ages_reviewed.json'), KINDS = ['name clash', 'living', 'debated', 'to check'];
+  for (const k of Object.keys(REC)) if (!A[k]) problems.push(`content/pbdb_record.json has ${k}, which content/pbdb_ages.json does not: rebuild it with tools/build_record.py`);
   for (const c of allC) {
     const r = A[c.name], rv = R[c.name];
     if (!r) { if (rv) problems.push(`${c.name}: listed in content/ages_reviewed.json but not in content/pbdb_ages.json`); continue; }
     AGES.checked++;
     const [asked, pname, , fa, la, phylum, , , family] = r, tol = Math.max(2, 0.04 * c.t[0]);
-    if (!asked.startsWith('!')) { c.pg = [...new Set([asked, pname.split(' ')[0]])]; c.pn = r[9]; }   // its genus in the database (a dig's finds lead to the card) and how many finds it has there (the list's 'best known first')
+    if (!asked.startsWith('!')) { c.pg = [...new Set([asked, pname.split(' ')[0]])]; c.pn = r[9];
+      // what the fossil record holds, for "How do we know?" (content/pbdb_record.json, tools/build_record.py): fossils and dig sites
+      // the database lists, who named it and when, and its first and last appearance there
+      const rec = REC[c.name]; if (rec && rec[0] > 0) c.rec = [rec[0], rec[1], rec[2], rec[3], rec[4], pname.split(' ')[0]]; }   // its genus in the database (a dig's finds lead to the card) and how many finds it has there (the list's 'best known first')
     if (asked.replace('!', '') !== pname.split(' ')[0]) AGES.synonyms++;
     const dates = asked.startsWith('!') ? `the fossil database has only a ${phylum} called ${asked.slice(1)}`
       : c.t[1] > fa + tol ? `[${c.t}] is older than its oldest find in the fossil database (${fa} Ma)`

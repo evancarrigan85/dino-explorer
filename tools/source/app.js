@@ -573,6 +573,21 @@ function allSourcesHTML() {
     <div class="src-note">Every reference is checked against the Crossref DOI registry — title, year and first author must match a registered paper before it can appear here. Coverage so far: ${cov.map(c => `${c[1]} ${c[0]}`).join(' · ')}. Entries without a listed source draw on standard references and museum summaries, and are being sourced one by one.</div>
     <ul>${keys.map(cite).join('')}</ul></details>`;
 }
+/* What the fossil record holds for a card (c.rec, from the Paleobiology Database at build time: tools/build_record.py): how many
+   fossils of its genus the database lists and from how many dig sites, the age of those rocks, and who named it and when. These are
+   counts of what scientists have entered, not of every fossil in every museum, and the line says whose they are. */
+const maWords = x => x >= 10 ? Math.round(x).toLocaleString('en') : String(+x.toFixed(1));
+const rockAge = (fa, la) => la <= 0.0117 ? `in rocks from ${fa >= 1 ? maWords(fa) + ' million' : Math.round(fa * 1000).toLocaleString('en') + ' thousand'} years old up to today`
+  : fa < 1 ? `in rocks ${Math.round(fa * 1000).toLocaleString('en')}–${Math.round(la * 1000).toLocaleString('en')} thousand years old`
+  : la < 1 ? `in rocks ${maWords(fa)} million to ${Math.round(la * 1000).toLocaleString('en')} thousand years old`
+  : `in rocks ${maWords(fa)}–${maWords(la)} million years old`;
+function recLine(c) {
+  const r = c.rec; if (!r) return '';
+  const [n, sites, attr, fa, la, g] = r, m = /^(.*?)\s+(\d{4})$/.exec(attr || '');
+  const what = n === 1 ? `<b>one fossil</b> of <i>${esc(g)}</i>, from <b>one dig site</b>` : `<b>${n.toLocaleString('en')} fossils</b> of <i>${esc(g)}</i> from <b>${sites === 1 ? 'a single dig site' : sites.toLocaleString('en') + ' dig sites'}</b>`;
+  const named = m ? ` It was named by ${esc(m[1].replace(/ et al\.$/, ' and colleagues'))} in ${m[2]}.` : '';
+  return `<p class="rec">The Paleobiology Database, where scientists record fossil finds, lists ${what}, ${n >= 5 ? 'most of them ' : ''}${rockAge(fa, la)}.${named} <a class="pc-src" href="https://paleobiodb.org/data1.2/taxa/single.txt?name=${encodeURIComponent(g)}&show=attr,app,class" target="_blank" rel="noopener">Its record ↗</a></p>`;
+}
 function cardHTML(c, open) {
   const h = c.hom, L = [];
   const sec = (title, body) => body ? `<div class="label-sec"><h5>${title}</h5>${body}</div>` : '';
@@ -583,7 +598,7 @@ function cardHTML(c, open) {
     L.push(kinLink(c));
     L.push(siteLink(c));
     L.push(srcHTML(c.hom ? 'h:' + c.key : 'a:' + c.name));
-    L.push(sec('🔎 How do we know?', esc(c.know || '')));
+    L.push(sec('🔎 How do we know?', [c.know ? esc(c.know) : '', recLine(c)].filter(Boolean).join('')));
     L.push(sec('❓ Still debated', esc(c.debate || '')));
     L.push(sec('📅 Dates still to check', esc(c.ageNote || '')));   // the card and the fossil database disagree (content/ages_reviewed.json)
     if (h) L.push(`<div class="label-sec"><button class="linkbtn" data-open-hom="${c.key}">Full profile in the Humans tab →</button></div>`);

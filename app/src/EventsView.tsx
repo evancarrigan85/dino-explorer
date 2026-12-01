@@ -6,7 +6,7 @@ import events from './content/events.json';
 import { Checked, type Check } from './Checked';
 
 export interface PaintedEvent { id: string; kind: 'extinction' | 'crisis' | 'drift' | 'story'; title: string; t: number; text: string; f: string; w: number; h: number;
-  model: string; prompt: string; differs: string; check: Check; papers: { key: string; doi: string; title: string; journal: string; year: number; authors: string[] }[] }
+  model: string; prompt: string; differs: string; check: Check; at?: [number, number]; papers: { key: string; doi: string; title: string; journal: string; year: number; authors: string[] }[] }
 const ALL = events as PaintedEvent[];
 const GROUPS: [PaintedEvent['kind'], string, string][] = [
   ['extinction', 'The great extinctions', 'When most of life died out'],

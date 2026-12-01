@@ -24,6 +24,15 @@ srv.listen(0, '127.0.0.1', async () => {
       const a = await p.evaluate(() => ({ when: document.querySelector('.gh-now b').textContent, card: (document.querySelector('.gh-card') || {}).innerText || '', go: (document.querySelector('.gh-go') || {}).getAttribute?.('href') }));
       ok(dev + ': choosing a moment turns the clock to it (the asteroid: 66 million years ago) and opens its card, with a way to its painting', a.when === '66 million years ago' && /A mass extinction/i.test(a.card) && a.go === '#/events/cretaceous', JSON.stringify(a));
       ok(dev + ': and the Kem Kem’s pin leaves: it is 30 million years older', !(await names()).some(n => /Kem Kem/.test(n)));
+      // the globe's own words and marks: continents and oceans of each time, and every eruption and impact, named and sourced
+      { const g = await p.evaluate(() => window.__globe), G = require('../src/content/globe.json');
+        ok(dev + ': the globe is given the atlas’s continents, oceans and every eruption and impact, each with verified papers', g && g.labels >= 25 && g.oceans >= 8 && g.sparks === G.sparks.length && G.sparks.every(s => s.papers.length > 0), JSON.stringify(g));
+        const sp = await p.evaluate(() => { const c = document.querySelector('canvas.gh-map').getBoundingClientRect(), f = {}; for (let y = 4; y < c.height; y += 4) for (let x = 4; x < c.width; x += 4) { const h = WorldMap.hit(x, y); if (h && h.spark && !f[h.spark.name]) f[h.spark.name] = [x + c.left, y + c.top]; } return f; });
+        ok(dev + ': at the asteroid the globe turns to it, and the impact is on the map, named', !!sp['Chicxulub impact'], JSON.stringify(Object.keys(sp)));
+        if (sp['Chicxulub impact']) { await p.click('.gh-card .x').catch(() => {}); await p.mouse.click(...sp['Chicxulub impact']); await p.waitForTimeout(500); }
+        const card = await p.locator('.gh-card').innerText().catch(() => '');
+        ok(dev + ': tapping it says what it was, when, how we know (its papers) and leads to its painting', /An asteroid impact/i.test(card) && /Chicxulub impact/.test(card) && /about 66 million years ago/.test(card) && /Hildebrand et al\. 1991/.test(card) && await p.locator('.gh-card a.gh-go[href="#/events/cretaceous"]').count() === 1, card.slice(0, 200));
+        ok(dev + ': the event leaves no second pin beside its own mark', !(await names()).some(n => /asteroid/i.test(n))); }
       await p.click('.gh-moment.k-site'); await p.waitForTimeout(2600);
       await p.click('.gh-go'); await p.waitForTimeout(4200);
       ok(dev + ': “Step into it” zooms the live globe in, and the site’s painting takes over with no second opening', /^#\/site\/kemkem\/from-globe$/.test(await p.evaluate(() => location.hash)) && await p.locator('.earth').count() === 0 && await p.locator('.pview img').count() === 1);

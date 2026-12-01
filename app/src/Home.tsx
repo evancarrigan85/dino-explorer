@@ -9,12 +9,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
 import periodsJson from './content/periods.json';
+import globeJson from './content/globe.json';
 import type { Site } from './types';
 import { when as whenWords, type PaintedEvent } from './EventsView';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
 const SITES = sitesJson as unknown as Site[], EVENTS = eventsJson as unknown as PaintedEvent[];
+interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
+const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
+  superocean: [string, number, number][]; sparks: Spark[] };
 const PERIODS = periodsJson as { id: string; name: string; start: number; end: number; color: string }[];
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,7 +42,7 @@ interface Moment { id: string; kind: 'site' | PaintedEvent['kind']; t: number; t
 const KIND_WORDS: Record<Moment['kind'], string> = { site: 'Life at a fossil site', extinction: 'A mass extinction', crisis: 'A crisis for life', drift: 'Drifting continents', story: 'How the land was made' };
 const MOMENTS: Moment[] = [
   ...SITES.map(s => ({ id: s.id, kind: 'site' as const, t: s.t, title: 'Life at ' + s.name.replace(/^The /, 'the '), text: s.blurb, img: s.painting ? s.painting.f : '', href: '#/site/' + s.id + '/from-globe', at: s.at, span: 5 })),
-  ...EVENTS.map(e => ({ id: e.id, kind: e.kind, t: e.t, title: e.title, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id })),
+  ...EVENTS.map(e => ({ id: e.id, kind: e.kind, t: e.t, title: e.title, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at })),
 ].sort((a, b) => b.t - a.t);
 const firstMoment = () => { const m = location.hash.match(/^#\/at\/([0-9.]+)/); return m ? Math.min(MAX_T, +m[1]) : SITES[0] ? SITES[0].t : 66; };
 
@@ -47,6 +51,7 @@ export function Home() {
   // the site of the opening moment is shown at once on a wide screen; a phone opens on the globe alone (the card would cover it)
   const [t, setT] = useState(firstMoment), [sel, setSel] = useState<Moment | null>(() => innerWidth < 768 ? null : MOMENTS.find(m => m.kind === 'site' && Math.abs(m.t - firstMoment()) < 0.01) || null);
   const tween = useRef(0), tRef = useRef(t); tRef.current = t;
+  const [spark, setSpark] = useState<Spark | null>(null);   // an eruption or impact tapped on the globe
   useEffect(() => { document.title = 'Before Us — the Earth through time'; }, []);
 
   // the engine: loaded once, its canvases kept, put back here whenever the home is shown
@@ -56,7 +61,17 @@ export function Home() {
       if (!live || !host.current) return;
       if (!canvases) { canvases = { map: document.createElement('canvas'), fx: document.createElement('canvas') }; canvases.map.className = 'gh-map'; canvases.fx.className = 'gh-fx'; }
       host.current.prepend(canvases.map, canvases.fx);
-      if (!started) { W.init(canvases.map, canvases.fx); W.setMode('globe'); started = true; }
+      if (!started) {
+        W.init(canvases.map, canvases.fx); W.setMode('globe'); started = true;
+        // the globe's own words and marks, as the atlas draws them: continents and oceans of each time, and every eruption and impact, named
+        W.setLayers({
+          labels: GLOBE.labels.map(([text, lat, lon, from, to, size]) => ({ text, from, to, size, at: W.attach(lat, lon, from) })),
+          oceans: GLOBE.oceans.map(([text, a, b, from, to, min, k]) => ({ text, from, to, min, k, a: W.attach(a[0], a[1], from), b: W.attach(b[0], b[1], from) })),
+          superocean: GLOBE.superocean,
+          sparks: GLOBE.sparks.map(s => ({ at: W.attach(s.lat, s.lon, (s.from + s.to) / 2), from: s.from, to: s.to, kind: s.kind, r: s.r, name: s.name, note: s.note, ev: s.ev })),
+        });
+        (window as unknown as { __globe?: unknown }).__globe = { labels: GLOBE.labels.length, oceans: GLOBE.oceans.length, sparks: GLOBE.sparks.length };   // for app/scripts/check.cjs
+      } else W.setMode('globe');
       W.setMotion(!reduceMotion()); W.resetView(); W.setTime(tRef.current);
       const s = MOMENTS.find(m => m.at && Math.abs(m.t - tRef.current) <= (m.span || 0)); if (s && s.at) W.lookAtLL(s.at[1], s.at[0]);
       setReady(true);
@@ -69,16 +84,18 @@ export function Home() {
   useEffect(() => {
     const W = engine(); if (!W || !ready) return;
     W.setTime(t);
-    const near = MOMENTS.filter(m => m.at && Math.abs(m.t - t) <= (m.span || 0));
+    const near = MOMENTS.filter(m => m.kind === 'site' && m.at && Math.abs(m.t - t) <= (m.span || 0));   // an event's place is marked by its own eruption or impact
     W.setLayers({ places: near.map(m => { if (!atOf.has(m.id)) atOf.set(m.id, W.attach(m.at![0], m.at![1], m.t)); return { key: 'moment:' + m.id, at: atOf.get(m.id), name: m.title.replace(/^Life at the /, 'The '), label: true }; }) });
     W.select(sel ? 'moment:' + sel.id : null);
-    W.onPick = (h: { place?: { key: string } } | null) => { const id = h && h.place && h.place.key.startsWith('moment:') ? h.place.key.slice(7) : null; if (id) setSel(MOMENTS.find(m => m.id === id) || null); };
+    W.onPick = (h: { place?: { key: string }; spark?: { ev: string } } | null) => {
+      if (h && h.spark) { setSpark(GLOBE.sparks.find(s => s.ev === h.spark!.ev && Math.abs(s.from - (h.spark as unknown as Spark).from) < 1e-6) || null); setSel(null); return; }
+      const id = h && h.place && h.place.key.startsWith('moment:') ? h.place.key.slice(7) : null; if (id) { setSel(MOMENTS.find(m => m.id === id) || null); setSpark(null); } };
     try { history.replaceState(null, '', '#/at/' + (+t.toFixed(t < 1 ? 4 : 1))); } catch { /* the address is a convenience */ }
   }, [t, ready, sel, atOf]);
 
   /** turn the clock to a moment (gliding through time, in the timeline's own squeezed scale), then the globe to its place */
   const go = useCallback((m: Moment) => {
-    const W = engine(); setSel(m); cancelAnimationFrame(tween.current);
+    const W = engine(); setSel(m); setSpark(null); cancelAnimationFrame(tween.current);
     const end = () => { if (W && m.at) W.lookAtLL(m.at[1], m.at[0]); };
     if (reduceMotion() || !W) { setT(m.t); end(); return; }
     const a = sOf(tRef.current), b = sOf(m.t), t0 = performance.now(), dur = 700 + 900 * Math.min(1, Math.abs(b - a) * 2);
@@ -127,6 +144,18 @@ export function Home() {
         <p className="gh-when2">{sel.kind === 'site' ? SITES.find(s => s.id === sel.id)!.when : whenWords(sel.t)}</p>
         <p>{sel.text}</p>
         <a className="gh-go" href={sel.href} onClick={e => enter(sel, e)}>{sel.kind === 'site' ? 'Step into it →' : 'See the painting →'}</a>
+      </div>
+    </aside>}
+
+    {spark && !sel && <aside className={'gh-card k-spark'} aria-label={spark.name}>
+      <button className="x" onClick={() => setSpark(null)} aria-label="Close">✕</button>
+      <div>
+        <span className="gh-kind">{spark.kind === 'impact' ? 'An asteroid impact' : 'Volcanic eruptions'}</span>
+        <h2>{spark.name}</h2>
+        <p className="gh-when2">{spark.kind === 'impact' ? whenWords(spark.from) : 'Starting ' + whenWords(spark.from)}</p>
+        <p>{spark.note}</p>
+        {(() => { const m = MOMENTS.find(x => x.at && Math.abs(x.at[0] - spark.lat) < 0.01 && Math.abs(x.at[1] - spark.lon) < 0.01); return m ? <a className="gh-go" href={m.href}>See the painting →</a> : null; })()}
+        <p className="gh-src">How we know: {spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}.</p>
       </div>
     </aside>}
 

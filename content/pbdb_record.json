@@ -1,0 +1,4702 @@
+{
+"source": "Paleobiology Database (paleobiodb.org), CC BY 4.0: occurrences cached 2026-11-30, taxa/list show=attr",
+"fields": [
+"fossils (finds) recorded",
+"dig sites (collections)",
+"named by (author year)",
+"rocks most of them come from: oldest (Ma)",
+"youngest (Ma)"
+],
+"cards": {
+"Acanthostega": [
+2,
+2,
+"",
+372.15,
+358.86
+],
+"Acrocanthosaurus": [
+14,
+12,
+"Stovall and Langston 1950",
+121.4,
+93.9
+],
+"Adalatherium": [
+1,
+1,
+"Krause et al. 2020",
+72.2,
+66.0
+],
+"Adzebill (Aptornis)": [
+14,
+14,
+"Mantell 1848",
+0.13,
+0.0
+],
+"Aegirocassis": [
+1,
+1,
+"Van Roy et al. 2015",
+486.4,
+477.1
+],
+"Aegyptopithecus": [
+2,
+2,
+"Simons 1965",
+33.9,
+27.3
+],
+"Aepycamelus": [
+105,
+104,
+"Macdonald 1956",
+18.5,
+4.7
+],
+"African Elephant": [
+149,
+142,
+"Anonymous 1827",
+5.33,
+0.0
+],
+"Afrovenator": [
+3,
+3,
+"Sereno et al. 1994",
+170.9,
+143.1
+],
+"Agriotherium": [
+45,
+45,
+"Scott 1898",
+9.4,
+2.58
+],
+"Akmonistion": [
+1,
+1,
+"Coates and Sequeira 2001",
+330.3,
+326.9
+],
+"Alamosaurus": [
+38,
+38,
+"Gilmore 1922",
+83.6,
+66.0
+],
+"Albertosaurus": [
+32,
+32,
+"Osborn 1905",
+83.6,
+66.0
+],
+"Allosaurus": [
+147,
+132,
+"Marsh 1877",
+154.8,
+143.1
+],
+"Amargasaurus": [
+2,
+2,
+"Bonaparte 1984",
+125.77,
+121.4
+],
+"Ambulocetus (Walking Whale)": [
+2,
+2,
+"Thewissen et al. 1994",
+48.07,
+41.03
+],
+"American Lion": [
+431,
+367,
+"Oken 1816",
+3.55,
+0.0
+],
+"American Mastodon": [
+610,
+602,
+"Blumenbach 1799",
+9.4,
+0.012
+],
+"Ampelosaurus": [
+5,
+5,
+"Le Loeuff 1995",
+83.6,
+66.0
+],
+"Amphicyon": [
+131,
+120,
+"Lartet 1836",
+20.45,
+7.246
+],
+"Amplectobelua": [
+29,
+29,
+"Hou et al. 1995",
+521.0,
+505.3
+],
+"Anancus": [
+174,
+169,
+"Aymard 1855",
+8.72,
+0.774
+],
+"Anchiornis": [
+3,
+3,
+"Xu et al. 2009",
+168.2,
+152.21
+],
+"Andreolepis": [
+7,
+7,
+"Gross 1968",
+426.7,
+419.62
+],
+"Andrewsarchus": [
+2,
+2,
+"Osborn 1924",
+48.07,
+37.71
+],
+"Ankylosaurus": [
+16,
+16,
+"Brown 1908",
+72.2,
+66.0
+],
+"Anomalocaris": [
+34,
+30,
+"",
+516.0,
+497.0
+],
+"Antarctopelta": [
+1,
+1,
+"Salgado and Gasparini 2006",
+83.6,
+72.2
+],
+"Anteosaurus": [
+21,
+19,
+"Watson 1921",
+264.28,
+259.857
+],
+"Anthracosuchus": [
+1,
+1,
+"Hastings et al. 2015",
+61.66,
+56.0
+],
+"Anthropornis": [
+13,
+8,
+"Wiman 1905",
+41.03,
+15.98
+],
+"Anzu": [
+6,
+5,
+"Lamanna et al. 2014",
+72.2,
+66.0
+],
+"Apatosaurus": [
+67,
+62,
+"Marsh 1877",
+154.8,
+143.1
+],
+"Aquilonifer": [
+1,
+1,
+"Briggs et al. 2016",
+432.9,
+426.7
+],
+"Arandaspis": [
+4,
+4,
+"Ritchie and Gilbert-Tomlinson 1977",
+477.1,
+458.2
+],
+"Archaeoceratops": [
+3,
+3,
+"Dong and Azuma 1997",
+121.4,
+110.1
+],
+"Archaeopteris Tree": [
+130,
+94,
+"Dawson 1871",
+382.31,
+358.86
+],
+"Archaeopteryx": [
+10,
+10,
+"Meyer 1861",
+149.2,
+121.4
+],
+"Archaeotherium": [
+67,
+59,
+"Leidy 1850",
+37.0,
+23.04
+],
+"Archaeothyris": [
+3,
+3,
+"Reisz 1972",
+314.6,
+307.4
+],
+"Archelon": [
+4,
+4,
+"Wieland 1896",
+83.6,
+66.0
+],
+"Archicebus": [
+1,
+1,
+"Ni et al. 2013",
+56.0,
+48.07
+],
+"Arctic camel (Paracamelus)": [
+30,
+29,
+"Schlosser 1903",
+6.96,
+0.774
+],
+"Arctodus (Short-Faced Bear)": [
+71,
+69,
+"Leidy 1854",
+2.58,
+0.012
+],
+"Arctotherium": [
+24,
+22,
+"Bravard 1857",
+2.58,
+0.0
+],
+"Argentavis": [
+4,
+3,
+"Campbell and Tonni 1980",
+8.0,
+5.0
+],
+"Argentinosaurus": [
+1,
+1,
+"Bonaparte and Coria 1993",
+110.1,
+106.3
+],
+"Arsinoitherium": [
+14,
+13,
+"Beadnell 1902",
+37.71,
+23.04
+],
+"Arthropleura": [
+61,
+58,
+"Jordan 1854",
+318.7,
+300.3
+],
+"Asaphus kowalewskii": [
+92,
+87,
+"Brongniart 1822",
+472.1,
+450.5
+],
+"Asilisaurus": [
+4,
+4,
+"Nesbitt et al. 2010",
+247.0,
+241.464
+],
+"Asteriornis": [
+1,
+1,
+"Field et al. 2020",
+72.2,
+66.0
+],
+"Astrapotherium": [
+40,
+34,
+"Burmeister 1879",
+20.45,
+15.98
+],
+"Astraspis": [
+16,
+15,
+"Walcott 1892",
+457.3,
+449.5
+],
+"Atopodentatus": [
+2,
+2,
+"Cheng et al. 2014",
+244.4,
+243.43
+],
+"Attercopus": [
+5,
+5,
+"Selden and Shear 1991",
+387.95,
+379.0
+],
+"Aurochs": [
+261,
+238,
+"Linnaeus 1758",
+2.58,
+0.0
+],
+"Australovenator": [
+4,
+4,
+"Hocknull et al. 2009",
+125.77,
+89.8
+],
+"Austroraptor": [
+2,
+2,
+"Novas et al. 2008",
+72.2,
+66.0
+],
+"Axolotl": [
+105,
+85,
+"Tschudi 1838",
+16.3,
+0.012
+],
+"Aysheaia": [
+6,
+6,
+"Walcott 1911",
+509.7,
+505.3
+],
+"Baiji (Yangtze River Dolphin)": [
+2,
+2,
+"Miller 1918",
+0.01,
+0.0
+],
+"Bajadasaurus": [
+1,
+1,
+"Gallina et al. 2019",
+139.1,
+132.6
+],
+"Balaur": [
+2,
+2,
+"Csiki et al. 2010",
+72.2,
+66.0
+],
+"Bandringa": [
+2,
+2,
+"Zangerl 1969",
+315.2,
+307.0
+],
+"Bangiomorpha": [
+1,
+1,
+"Butterfield 2000",
+1200.0,
+1000.0
+],
+"Baragwanathia": [
+9,
+8,
+"Lang and Cookson 1935",
+426.7,
+382.31
+],
+"Barapasaurus": [
+2,
+2,
+"Jain et al. 1975",
+199.5,
+184.2
+],
+"Barbourofelis": [
+22,
+22,
+"Schultz et al. 1970",
+12.5,
+4.7
+],
+"Barosaurus": [
+19,
+18,
+"Marsh 1890",
+154.8,
+143.1
+],
+"Barylambda": [
+12,
+12,
+"Patterson 1937",
+57.5,
+56.0
+],
+"Baryonyx": [
+12,
+12,
+"Charig and Milner 1986",
+132.6,
+113.2
+],
+"Basilosaurus": [
+89,
+88,
+"Harlan 1834",
+37.71,
+33.9
+],
+"Bauria": [
+11,
+10,
+"Broom 1909",
+247.0,
+241.464
+],
+"Biarmosuchus": [
+6,
+3,
+"Chudinov 1960",
+266.9,
+264.28
+],
+"Birkenia": [
+8,
+8,
+"",
+438.6,
+422.7
+],
+"Bison latifrons": [
+322,
+305,
+"Hamilton-Smith 1827",
+2.58,
+0.012
+],
+"Blue Whale": [
+191,
+182,
+"Lacépède 1804",
+11.63,
+0.0
+],
+"Borealopelta": [
+1,
+1,
+"Brown et al. 2017",
+121.4,
+113.2
+],
+"Bothriolepis": [
+138,
+110,
+"Eichwald 1840",
+387.95,
+358.86
+],
+"Boverisuchus (“hoofed crocodile”)": [
+21,
+20,
+"Kuhn 1938",
+56.0,
+39.7
+],
+"Brachiosaurus": [
+20,
+19,
+"Riggs 1903",
+154.8,
+143.1
+],
+"Brachylophosaurus": [
+8,
+8,
+"Sternberg 1953",
+83.6,
+72.2
+],
+"Brachytrachelopan": [
+1,
+1,
+"Rauhut et al. 2005",
+154.8,
+145.06
+],
+"Brasilodon": [
+1,
+1,
+"Bonaparte et al. 2003",
+227.3,
+205.7
+],
+"Brontosaurus": [
+23,
+21,
+"Marsh 1879",
+154.8,
+143.1
+],
+"Brontoscorpio": [
+6,
+6,
+"Woodward 1870",
+419.62,
+358.86
+],
+"Bullockornis": [
+1,
+1,
+"Rich 1979",
+23.04,
+15.98
+],
+"Bunostegos": [
+1,
+1,
+"Sidor et al. 2003",
+254.14,
+251.902
+],
+"Calamites": [
+347,
+240,
+"Suckow 1784",
+358.86,
+251.902
+],
+"Camarasaurus": [
+138,
+124,
+"Cope 1877",
+154.8,
+143.1
+],
+"Cambaytherium": [
+11,
+5,
+"Bajpai et al. 2005",
+56.0,
+48.07
+],
+"Cambroraster": [
+3,
+3,
+"Moysiuk and Caron 2019",
+506.5,
+497.0
+],
+"Camelops": [
+232,
+223,
+"Leidy 1854",
+4.7,
+0.012
+],
+"Cameroceras": [
+89,
+81,
+"Conrad 1842",
+477.1,
+445.5
+],
+"Camptosaurus": [
+42,
+36,
+"Marsh 1885",
+154.8,
+143.1
+],
+"Canadaspis": [
+53,
+53,
+"Novozhilov in Orlov 1960",
+521.0,
+497.0
+],
+"Carbonemys": [
+1,
+1,
+"Cadena et al. 2012",
+61.66,
+56.0
+],
+"Carcharodontosaurus": [
+44,
+42,
+"Stromer 1931",
+121.4,
+93.9
+],
+"Caribbean Monk Seal": [
+98,
+97,
+"Scheel et al. 2014",
+0.13,
+0.0
+],
+"Carnotaurus": [
+1,
+1,
+"Bonaparte 1985",
+72.2,
+66.0
+],
+"Casea": [
+4,
+4,
+"Williston 1910",
+286.0,
+274.4
+],
+"Castorocauda": [
+1,
+1,
+"Ji et al. 2006",
+165.3,
+161.5
+],
+"Caudipteryx": [
+2,
+2,
+"Ji et al. 1998",
+125.77,
+119.57
+],
+"Cave Bear": [
+548,
+509,
+"Linnaeus 1758",
+3.55,
+0.0
+],
+"Cave Hyena": [
+163,
+154,
+"Erxleben 1777",
+5.33,
+0.012
+],
+"Cave Lion": [
+431,
+367,
+"Oken 1816",
+3.55,
+0.0
+],
+"Centrosaurus": [
+57,
+55,
+"Lambe 1905",
+83.6,
+72.2
+],
+"Cephalaspis": [
+41,
+37,
+"Agassiz 1835",
+419.62,
+393.47
+],
+"Ceratogaulus": [
+22,
+22,
+"Matthew 1902",
+16.3,
+4.7
+],
+"Ceratosaurus": [
+29,
+29,
+"Marsh 1884",
+154.8,
+143.1
+],
+"Champsosaurus": [
+232,
+226,
+"Cope 1876",
+83.6,
+63.4
+],
+"Chaohusaurus": [
+9,
+6,
+"Young and Dong 1972",
+250.8,
+237.0
+],
+"Chapalmalania": [
+3,
+3,
+"Ameghino 1908",
+5.0,
+0.774
+],
+"Charnia": [
+57,
+48,
+"Ford 1958",
+635.0,
+538.8
+],
+"Chasmaporthetes (running hyena)": [
+58,
+53,
+"Hay 1921",
+5.33,
+0.012
+],
+"Chasmosaurus": [
+21,
+21,
+"Lambe 1914",
+83.6,
+72.2
+],
+"Citipati": [
+2,
+2,
+"Clark et al. 2001",
+83.6,
+72.2
+],
+"Cladoselache": [
+3,
+3,
+"Dean 1894",
+372.15,
+298.9
+],
+"Climatius": [
+8,
+8,
+"Agassiz 1845",
+421.6,
+393.47
+],
+"Cloudina": [
+69,
+61,
+"Germs 1972",
+635.0,
+538.8
+],
+"Coccosteus": [
+22,
+22,
+"Agassiz 1843",
+393.47,
+358.86
+],
+"Coelophysis": [
+26,
+23,
+"Cope 1889",
+227.3,
+201.4
+],
+"Coelurosauravus": [
+4,
+3,
+"Piveteau 1926",
+259.86,
+251.902
+],
+"Collinsium": [
+1,
+1,
+"Yang et al. 2015",
+521.0,
+512.1
+],
+"Columbian Mammoth": [
+693,
+673,
+"Brookes 1828",
+3.6,
+0.012
+],
+"Compsognathus": [
+4,
+4,
+"Wagner 1861",
+154.8,
+145.06
+],
+"Concavenator": [
+1,
+1,
+"Ortega et al. 2010",
+125.77,
+121.4
+],
+"Confuciusornis": [
+19,
+17,
+"Hou et al. 1995",
+125.77,
+113.2
+],
+"Cooksonia": [
+65,
+34,
+"Lang 1937",
+430.6,
+413.02
+],
+"Coryphodon": [
+489,
+466,
+"Owen 1845",
+57.5,
+51.1
+],
+"Corythosaurus": [
+29,
+29,
+"Brown 1914",
+83.6,
+72.2
+],
+"Cotylorhynchus": [
+16,
+16,
+"Stovall 1937",
+283.3,
+264.28
+],
+"Crassigyrinus": [
+5,
+4,
+"Watson 1926",
+330.3,
+323.4
+],
+"Cretoxyrhina": [
+194,
+191,
+"Glikman 1958",
+100.5,
+72.2
+],
+"Cryolophosaurus": [
+1,
+1,
+"Hammer and Hickerson 1994",
+199.5,
+184.2
+],
+"Ctenosauriscus": [
+1,
+1,
+"Kuhn 1964",
+248.6,
+247.0
+],
+"Cymbospondylus": [
+17,
+14,
+"Leidy 1868",
+250.8,
+201.4
+],
+"Cynognathus": [
+19,
+16,
+"Seeley 1895",
+247.0,
+237.0
+],
+"Cyprus Dwarf Hippo": [
+498,
+444,
+"",
+3.6,
+0.0
+],
+"Daeodon": [
+9,
+8,
+"Cope 1878",
+29.5,
+16.3
+],
+"Dakotaraptor": [
+2,
+2,
+"DePalma et al. 2015",
+72.2,
+66.0
+],
+"Danuvius": [
+1,
+1,
+"Bohme et al. 2019",
+11.63,
+7.246
+],
+"Darwinius (“Ida”)": [
+1,
+1,
+"Franzen et al. 2009",
+48.07,
+41.03
+],
+"Darwinopterus": [
+4,
+1,
+"Lü et al. 2010",
+168.2,
+152.21
+],
+"Daspletosaurus": [
+21,
+20,
+"Russell 1970",
+83.6,
+72.2
+],
+"Deinocheirus": [
+5,
+5,
+"Kielan-Jaworowska 1969",
+72.2,
+66.0
+],
+"Deinogalerix": [
+54,
+44,
+"Freudenthal 1972",
+11.63,
+5.09
+],
+"Deinonychus": [
+47,
+46,
+"Ostrom 1969",
+121.4,
+93.9
+],
+"Deinosuchus": [
+19,
+18,
+"Holland 1909",
+83.6,
+72.2
+],
+"Deinotherium": [
+183,
+177,
+"Kaup 1829",
+15.98,
+1.8
+],
+"Dendrerpeton": [
+6,
+4,
+"Owen 1853",
+318.7,
+316.9
+],
+"Desmatosuchus": [
+14,
+13,
+"Case 1920",
+227.3,
+205.7
+],
+"Desmostylus": [
+114,
+105,
+"Marsh 1888",
+23.04,
+5.333
+],
+"Diacodexis": [
+400,
+386,
+"Cope 1882",
+56.0,
+48.07
+],
+"Diademodon": [
+19,
+17,
+"Seeley 1895",
+247.0,
+241.464
+],
+"Diamantinasaurus": [
+6,
+6,
+"Hocknull et al. 2009",
+100.5,
+89.8
+],
+"Dickinsonia": [
+61,
+48,
+"Sprigg 1947",
+635.0,
+538.8
+],
+"Dicraeosaurus": [
+19,
+18,
+"Janensch 1914",
+152.21,
+143.1
+],
+"Dicynodon": [
+31,
+30,
+"Owen 1845",
+266.9,
+251.902
+],
+"Didelphodon": [
+96,
+85,
+"Marsh 1889",
+72.2,
+66.0
+],
+"Didymograptus (Graptolite)": [
+426,
+355,
+"McCoy 1851",
+482.9,
+458.2
+],
+"Diictodon": [
+93,
+72,
+"Broom 1913",
+264.28,
+251.902
+],
+"Dilophosaurus": [
+14,
+14,
+"Welles 1970",
+201.4,
+184.2
+],
+"Dimetrodon": [
+94,
+81,
+"Cope 1878",
+298.9,
+274.4
+],
+"Dimorphodon": [
+3,
+3,
+"Owen 1859",
+201.4,
+184.2
+],
+"Dinofelis": [
+53,
+49,
+"Zdansky 1924",
+8.72,
+0.774
+],
+"Dinomischus": [
+10,
+10,
+"Conway Morris 1977",
+521.0,
+497.0
+],
+"Diplocaulus": [
+74,
+60,
+"Cope 1877",
+298.9,
+274.4
+],
+"Diplodocus": [
+66,
+64,
+"Marsh 1878",
+154.8,
+143.1
+],
+"Dire Wolf (Aenocyon dirus)": [
+90,
+89,
+"Merriam 1918",
+1.4,
+0.012
+],
+"Docofossor": [
+1,
+1,
+"Luo et al. 2015",
+161.5,
+154.8
+],
+"Dodo (Raphus cucullatus)": [
+4,
+4,
+"Brisson 1760",
+0.01,
+0.0
+],
+"Doedicurus": [
+20,
+20,
+"Burmeister 1874",
+0.77,
+0.0
+],
+"Dorudon": [
+61,
+60,
+"Gibbes 1845",
+41.03,
+33.9
+],
+"Dreadnoughtus": [
+2,
+2,
+"Lacovara et al. 2014",
+83.6,
+72.2
+],
+"Drepanaspis": [
+4,
+4,
+"Schluter 1887",
+413.02,
+399.5
+],
+"Dromornis": [
+3,
+3,
+"Owen 1872",
+27.3,
+5.333
+],
+"Dryosaurus": [
+24,
+23,
+"Marsh 1894",
+154.8,
+143.1
+],
+"Dunkleosteus": [
+7,
+7,
+"Newberry 1874",
+387.95,
+358.86
+],
+"Early Mammal (Morganucodon)": [
+14,
+12,
+"Kuehne 1949",
+205.7,
+184.2
+],
+"Ectoconus": [
+34,
+31,
+"Cope 1884",
+66.0,
+63.4
+],
+"Edaphosaurus": [
+39,
+38,
+"Cope 1882",
+303.7,
+274.4
+],
+"Edestus": [
+17,
+15,
+"Leidy 1855",
+323.4,
+303.7
+],
+"Edmontonia": [
+16,
+16,
+"Sternberg 1928",
+83.6,
+66.0
+],
+"Edmontosaurus": [
+85,
+85,
+"Lambe 1917",
+83.6,
+66.0
+],
+"Edops": [
+8,
+8,
+"Romer 1936",
+303.7,
+274.4
+],
+"Effigia": [
+1,
+1,
+"Nesbitt and Norell 2006",
+205.7,
+201.4
+],
+"Einiosaurus": [
+3,
+3,
+"Sampson 1994",
+83.6,
+72.2
+],
+"Ekaltadeta": [
+3,
+2,
+"Archer and Flannery 1985",
+15.98,
+7.246
+],
+"Ekembo (Proconsul)": [
+2,
+2,
+"McNulty et al. 2015",
+20.45,
+11.63
+],
+"Elaphrosaurus": [
+4,
+4,
+"Janensch 1920",
+154.8,
+93.9
+],
+"Elasmosaurus": [
+9,
+9,
+"Cope 1868",
+93.9,
+72.2
+],
+"Elasmotherium (Siberian Unicorn)": [
+14,
+14,
+"Fischer 1808",
+3.6,
+0.0
+],
+"Elephant Bird": [
+8,
+8,
+"Geoffroy 1850",
+0.13,
+0.0
+],
+"Embolotherium": [
+10,
+10,
+"Osborn 1929",
+37.71,
+27.3
+],
+"Endoceras": [
+222,
+189,
+"Hall 1847",
+477.1,
+445.2
+],
+"Endothiodon": [
+27,
+24,
+"Owen 1876",
+264.28,
+251.902
+],
+"Entelognathus": [
+1,
+1,
+"Zhu et al. 2013",
+419.62,
+413.02
+],
+"Eoabelisaurus": [
+1,
+1,
+"Pol and Rauhut 2012",
+184.2,
+174.7
+],
+"Eoandromeda": [
+6,
+6,
+"Tang et al. 2008",
+635.0,
+538.8
+],
+"Eodicynodon": [
+10,
+9,
+"Barry 1974",
+274.4,
+259.857
+],
+"Eodromaeus": [
+1,
+1,
+"Martinez et al. 2011",
+237.0,
+227.3
+],
+"Eohippus (Dawn Horse)": [
+6,
+5,
+"Marsh 1876",
+56.0,
+51.1
+],
+"Eomaia": [
+1,
+1,
+"Ji et al. 2002",
+125.77,
+119.57
+],
+"Eoraptor": [
+1,
+1,
+"Sereno et al. 1993",
+233.6,
+227.3
+],
+"Eosimias": [
+6,
+6,
+"Beard et al. 1994",
+56.0,
+33.9
+],
+"Epidexipteryx": [
+1,
+1,
+"Zhang et al. 2008",
+165.3,
+161.5
+],
+"Eritherium": [
+1,
+1,
+"Gheerbrant 2009",
+59.24,
+56.0
+],
+"Eryops": [
+88,
+84,
+"Cope 1877",
+298.9,
+274.4
+],
+"Erythrosuchus": [
+6,
+6,
+"Broom 1905",
+247.0,
+241.464
+],
+"Estemmenosuchus": [
+5,
+2,
+"Chudinov 1960",
+266.9,
+264.28
+],
+"Euchambersia": [
+1,
+1,
+"Broom 1931",
+259.86,
+254.14
+],
+"Eudimorphodon": [
+13,
+13,
+"Zambelli 1973",
+215.38,
+201.4
+],
+"Eunotosaurus": [
+7,
+7,
+"Seeley 1892",
+264.28,
+259.857
+],
+"Euoplocephalus": [
+18,
+18,
+"Lambe 1910",
+83.6,
+66.0
+],
+"Euparkeria": [
+2,
+1,
+"Broom 1913",
+247.0,
+241.464
+],
+"Euphoberia": [
+44,
+19,
+"Meek and Worthen 1868",
+316.9,
+307.4
+],
+"Eurohippus": [
+37,
+34,
+"Franzen 2006",
+56.0,
+33.9
+],
+"Europasaurus": [
+1,
+1,
+"Sander et al. 2006",
+152.21,
+149.2
+],
+"Europelta": [
+1,
+1,
+"Kirkland et al. 2013",
+113.2,
+110.1
+],
+"Eurypterus": [
+45,
+40,
+"De Kay 1825",
+432.9,
+419.62
+],
+"Eusmilus (False Sabre-tooth)": [
+5,
+5,
+"Gervais 1876",
+48.07,
+27.3
+],
+"Eusthenopteron": [
+11,
+9,
+"Whiteaves 1881",
+383.4,
+372.15
+],
+"Eustreptospondylus": [
+1,
+1,
+"Walker 1964",
+165.3,
+161.5
+],
+"Exaeretodon": [
+12,
+11,
+"Cabrera 1943",
+241.46,
+205.7
+],
+"Falcarius": [
+2,
+2,
+"Kirkland et al. 2005",
+143.1,
+132.6
+],
+"Falcatus": [
+9,
+9,
+"Lund 1985",
+326.9,
+323.4
+],
+"Fractofusus": [
+15,
+14,
+"Gehling and Narbonne 2007",
+635.0,
+538.8
+],
+"Fruitafossor": [
+2,
+2,
+"Luo and Wible 2005",
+154.8,
+145.06
+],
+"Funisia": [
+11,
+11,
+"Droser and Gehling 2008",
+635.0,
+538.8
+],
+"Futalognkosaurus": [
+1,
+1,
+"Calvo et al. 2007",
+93.9,
+85.7
+],
+"Fuxianhuia": [
+21,
+21,
+"Hou 1987",
+521.0,
+514.5
+],
+"Galesaurus": [
+9,
+9,
+"Owen 1860",
+251.9,
+247.0
+],
+"Gallimimus": [
+30,
+29,
+"Osmólska et al. 1972",
+72.2,
+66.0
+],
+"Gargoyleosaurus": [
+1,
+1,
+"Carpenter et al. 1998",
+152.21,
+145.06
+],
+"Gastonia": [
+3,
+3,
+"Kirkland 1998",
+137.05,
+100.5
+],
+"Gastornis (Giant Bird)": [
+13,
+10,
+"Hébert 1855",
+59.24,
+48.07
+],
+"Gemuendina": [
+2,
+2,
+"Traquair 1903",
+410.62,
+399.5
+],
+"Genyornis": [
+3,
+3,
+"Stirling and Zietz 1896",
+2.58,
+0.012
+],
+"Giant Beaver": [
+160,
+157,
+"Foster 1838",
+2.58,
+0.012
+],
+"Giant Echidna (Murrayglossus)": [
+1,
+1,
+"Flannery et al. 2022",
+2.58,
+0.012
+],
+"Giant Gelada (Theropithecus oswaldi)": [
+114,
+112,
+"Geoffroy 1843",
+5.33,
+0.012
+],
+"Giant Ground Sloth": [
+97,
+91,
+"Cuvier 1796",
+5.0,
+0.012
+],
+"Giant Hyena (Pachycrocuta)": [
+64,
+61,
+"Kretzoi 1938",
+5.33,
+0.012
+],
+"Giant Moa (Dinornis robustus)": [
+18,
+13,
+"Owen 1843",
+0.13,
+0.0
+],
+"Giant Wombat (Diprotodon)": [
+72,
+68,
+"Owen 1838",
+2.58,
+0.012
+],
+"Giganotosaurus": [
+4,
+4,
+"Coria and Salgado 1995",
+113.2,
+106.3
+],
+"Gigantopithecus": [
+10,
+10,
+"von Koenigswald 1935",
+2.58,
+0.129
+],
+"Gigantoraptor": [
+1,
+1,
+"Xu et al. 2007",
+83.6,
+72.2
+],
+"Gigantspinosaurus": [
+1,
+1,
+"Ouyang 1992",
+168.2,
+161.5
+],
+"Giraffatitan": [
+42,
+42,
+"Paul 1988",
+152.21,
+143.1
+],
+"Glacialisaurus": [
+1,
+1,
+"Smith and Pol 2007",
+199.5,
+184.2
+],
+"Glossopteris": [
+1329,
+337,
+"Brongniart 1828",
+293.52,
+251.902
+],
+"Glyptodon": [
+165,
+138,
+"",
+2.58,
+0.012
+],
+"Gogonasus": [
+1,
+1,
+"Long 1985",
+382.31,
+379.0
+],
+"Gomphotherium": [
+269,
+255,
+"Burmeister 1837",
+23.04,
+4.7
+],
+"Gorgonops": [
+16,
+14,
+"Owen 1876",
+264.28,
+254.14
+],
+"Gorgosaurus": [
+20,
+20,
+"Lambe 1914",
+83.6,
+66.0
+],
+"Great Auk": [
+127,
+127,
+"Bonnaterre 1790",
+0.13,
+0.0
+],
+"Great White Shark": [
+459,
+399,
+"Smith 1838",
+23.04,
+0.774
+],
+"Guanlong": [
+1,
+1,
+"Xu et al. 2006",
+161.5,
+154.8
+],
+"Guiyu": [
+1,
+1,
+"Zhu et al. 2009",
+426.7,
+422.7
+],
+"Haast's Eagle": [
+3,
+3,
+"Kaup 1844",
+2.58,
+0.0
+],
+"Hadrocodium": [
+1,
+1,
+"Luo et al. 2001",
+199.5,
+192.9
+],
+"Haikouichthys": [
+2,
+1,
+"Luo et al. 1999",
+521.0,
+516.0
+],
+"Haliestes": [
+1,
+1,
+"Siveter et al. 2004",
+432.9,
+426.7
+],
+"Hallucigenia": [
+26,
+22,
+"Conway Morris 1977",
+521.0,
+505.3
+],
+"Halszkaraptor": [
+1,
+1,
+"Cau et al. 2017",
+83.6,
+72.2
+],
+"Haootia": [
+2,
+2,
+"Liu et al. 2014",
+635.0,
+538.8
+],
+"Hatzegopteryx": [
+4,
+4,
+"Buffetaut et al. 2002",
+72.2,
+66.0
+],
+"Heleosaurus": [
+1,
+1,
+"Broom 1907",
+264.28,
+259.857
+],
+"Helicoprion": [
+35,
+32,
+"Karpinsky 1899",
+290.1,
+259.857
+],
+"Henodus": [
+1,
+1,
+"Huene 1936",
+237.0,
+227.3
+],
+"Herrerasaurus": [
+11,
+11,
+"Reig 1963",
+237.0,
+227.3
+],
+"Hesperornis": [
+65,
+50,
+"Marsh 1872",
+83.6,
+72.2
+],
+"Heterodontosaurus": [
+7,
+7,
+"Crompton and Charig 1962",
+201.4,
+184.2
+],
+"Hipparion": [
+654,
+577,
+"de Christol 1832",
+12.5,
+0.774
+],
+"Holoptychius": [
+48,
+39,
+"Agassiz 1843",
+382.31,
+358.86
+],
+"Homotherium": [
+151,
+149,
+"Fabrini 1890",
+5.33,
+0.012
+],
+"Horseshoe Crab": [
+1,
+1,
+"Muller 1785",
+83.6,
+72.2
+],
+"Hovasaurus": [
+2,
+2,
+"Piveteau 1926",
+259.86,
+248.6
+],
+"Huayangosaurus": [
+1,
+1,
+"Dong et al. 1982",
+170.9,
+154.8
+],
+"Humans Today": [
+238,
+223,
+"Linnaeus 1758",
+2.58,
+0.0
+],
+"Hupehsuchus": [
+2,
+2,
+"Young and Dong 1972",
+250.8,
+237.0
+],
+"Hurdia": [
+32,
+31,
+"Walcott 1912",
+509.7,
+499.5
+],
+"Hyaenodon": [
+175,
+129,
+"Laizer and Parieu 1838",
+39.7,
+23.04
+],
+"Hylonomus": [
+6,
+3,
+"Dawson 1860",
+318.7,
+307.4
+],
+"Hyneria": [
+2,
+2,
+"Thompson 1968",
+372.15,
+358.86
+],
+"Hypacrosaurus": [
+37,
+36,
+"Brown 1913",
+83.6,
+66.0
+],
+"Hyperodapedon": [
+52,
+47,
+"Huxley 1859",
+237.0,
+205.7
+],
+"Hypsilophodon": [
+10,
+9,
+"Huxley 1870",
+149.2,
+100.5
+],
+"Icaronycteris": [
+9,
+9,
+"Jepsen 1966",
+56.0,
+37.71
+],
+"Ichthyornis": [
+33,
+31,
+"Marsh 1872",
+93.9,
+72.2
+],
+"Ichthyostega": [
+6,
+4,
+"Säve-Söderbergh 1932",
+372.15,
+358.86
+],
+"Iguanodon": [
+133,
+124,
+"Mantell 1825",
+143.1,
+119.57
+],
+"Ikaria": [
+1,
+1,
+"Evans et al. 2020",
+635.0,
+538.8
+],
+"Indohyus": [
+15,
+10,
+"Ranga Rao 1971",
+56.0,
+37.71
+],
+"Ingentia": [
+1,
+1,
+"Apaldetti et al. 2018",
+227.3,
+205.7
+],
+"Inkayacu": [
+1,
+1,
+"Clarke et al. 2010",
+37.71,
+33.9
+],
+"Inostrancevia": [
+12,
+8,
+"Amalitski 1922",
+264.28,
+254.14
+],
+"Irritator": [
+1,
+1,
+"Martill et al. 1996",
+119.57,
+113.2
+],
+"Isisaurus": [
+7,
+7,
+"Wilson and Upchurch 2003",
+72.2,
+66.0
+],
+"Isotelus": [
+1145,
+1077,
+"Dekay 1824",
+471.3,
+445.5
+],
+"Jaekelopterus": [
+7,
+7,
+"",
+419.62,
+387.95
+],
+"Janjucetus": [
+10,
+8,
+"Fitzgerald 2006",
+27.3,
+23.04
+],
+"Josephoartigasia": [
+2,
+2,
+"Mones 2007",
+5.0,
+0.4
+],
+"Juramaia": [
+2,
+2,
+"Luo et al. 2011",
+168.2,
+152.21
+],
+"Kairuku": [
+10,
+10,
+"Ksepka et al. 2012",
+34.6,
+23.04
+],
+"Kannemeyeria": [
+18,
+18,
+"Seeley 1908",
+247.0,
+233.6
+],
+"Kaprosuchus": [
+1,
+1,
+"Sereno and Larsson 2009",
+100.5,
+93.9
+],
+"Kayentatherium": [
+10,
+9,
+"Kermack 1982",
+201.4,
+184.2
+],
+"Keichousaurus": [
+7,
+7,
+"Young 1958",
+241.46,
+237.0
+],
+"Kelenken": [
+1,
+1,
+"Bertelli et al. 2007",
+15.5,
+13.8
+],
+"Kentrosaurus": [
+27,
+27,
+"Hennig 1915",
+152.21,
+143.1
+],
+"Kerygmachela": [
+2,
+2,
+"Budd 1993",
+521.0,
+515.3
+],
+"Kileskus": [
+2,
+1,
+"Averianov et al. 2010",
+168.2,
+165.3
+],
+"Kimberella": [
+30,
+30,
+"Glaessner 1959",
+635.0,
+538.8
+],
+"Koala Lemur (Megaladapis)": [
+4,
+3,
+"Forsyth Major 1894",
+0.01,
+0.0
+],
+"Komodo Dragon": [
+151,
+144,
+"Merrem 1820",
+20.45,
+0.0
+],
+"Koolasuchus": [
+6,
+6,
+"Warren et al. 1997",
+121.4,
+110.1
+],
+"Kosmoceratops": [
+2,
+2,
+"Sampson et al. 2010",
+83.6,
+72.2
+],
+"Kronosaurus": [
+4,
+4,
+"Longman 1924",
+121.4,
+100.5
+],
+"Kulindadromeus": [
+3,
+3,
+"Godefroit et al. 2014",
+168.2,
+165.3
+],
+"Kumimanu": [
+3,
+1,
+"Mayr et al. 2017",
+59.24,
+56.0
+],
+"Lambeosaurus": [
+19,
+18,
+"Parks 1923",
+83.6,
+72.2
+],
+"Leaellynasaura": [
+4,
+4,
+"Rich and Vickers-Rich 1989",
+113.2,
+110.1
+],
+"Leanchoilia": [
+65,
+61,
+"Walcott 1912",
+521.0,
+505.3
+],
+"Leedsichthys": [
+6,
+6,
+"Woodward 1889",
+165.3,
+157.9
+],
+"Lepidodendron": [
+313,
+211,
+"Sternberg 1820",
+358.86,
+264.28
+],
+"Leptictidium": [
+12,
+10,
+"Tobien 1962",
+56.0,
+33.9
+],
+"Leptoceratops": [
+8,
+8,
+"Brown 1914",
+72.2,
+66.0
+],
+"Lesothosaurus": [
+9,
+9,
+"Galton 1978",
+201.4,
+192.9
+],
+"Liliensternus": [
+5,
+5,
+"Welles 1984",
+227.3,
+201.4
+],
+"Limusaurus": [
+3,
+3,
+"Xu et al. 2009",
+161.5,
+154.8
+],
+"Liopleurodon": [
+13,
+12,
+"Sauvage 1873",
+165.3,
+154.8
+],
+"Lisowicia": [
+1,
+1,
+"Sulej and Niedźwiedzki 2019",
+227.3,
+201.4
+],
+"Livyatan": [
+6,
+6,
+"Lambert et al. 2010",
+11.63,
+3.6
+],
+"Llanocetus": [
+4,
+4,
+"Mitchell 1989",
+39.1,
+33.9
+],
+"Lufengosaurus": [
+28,
+16,
+"Young 1940",
+201.4,
+192.9
+],
+"Lufengpithecus": [
+2,
+2,
+"Wu 1987",
+11.63,
+5.333
+],
+"Lunataspis": [
+3,
+3,
+"Rudkin et al. 2008",
+452.8,
+445.2
+],
+"Lycaenops": [
+19,
+19,
+"Broom 1925",
+259.86,
+251.902
+],
+"Lystrosaurus": [
+124,
+63,
+"Cope 1870",
+251.9,
+247.0
+],
+"Lythronax": [
+1,
+1,
+"Loewen et al. 2013",
+83.6,
+72.2
+],
+"Macrauchenia": [
+61,
+61,
+"Owen 1838",
+3.6,
+0.012
+],
+"Magyarosaurus": [
+11,
+11,
+"Huene 1932",
+72.2,
+66.0
+],
+"Maiacetus": [
+1,
+1,
+"Gingerich et al. 2009",
+48.07,
+41.03
+],
+"Maiasaura": [
+7,
+6,
+"Horner and Makela 1979",
+83.6,
+72.2
+],
+"Maiopatagium": [
+1,
+1,
+"Meng et al. 2017",
+161.5,
+154.8
+],
+"Majungasaurus": [
+25,
+25,
+"Lavocat 1955",
+72.2,
+66.0
+],
+"Malagasy Hippo": [
+498,
+444,
+"",
+3.6,
+0.0
+],
+"Mamenchisaurus": [
+24,
+23,
+"Young 1954",
+168.2,
+137.05
+],
+"Mammalodon": [
+9,
+7,
+"Pritchard 1939",
+27.3,
+21.7
+],
+"Mantellisaurus": [
+17,
+17,
+"Paul 2007",
+139.1,
+119.57
+],
+"Mapusaurus": [
+1,
+1,
+"Coria and Currie 2006",
+110.1,
+106.3
+],
+"Marrella": [
+31,
+31,
+"Walcott 1912",
+509.7,
+504.5
+],
+"Masiakasaurus": [
+29,
+29,
+"Sampson et al. 2001",
+72.2,
+66.0
+],
+"Massetognathus": [
+12,
+11,
+"Romer 1967",
+241.46,
+227.3
+],
+"Massospondylus": [
+80,
+78,
+"Owen 1854",
+201.4,
+174.7
+],
+"Mastodonsaurus": [
+28,
+26,
+"Jaeger 1828",
+247.0,
+237.0
+],
+"Materpiscis": [
+1,
+1,
+"Long et al. 2008",
+382.31,
+379.0
+],
+"Mazothairos": [
+1,
+1,
+"Kukalová-Peck and Richardson 1983",
+309.8,
+307.4
+],
+"Medullosa": [
+25,
+23,
+"Cotta 1832",
+318.7,
+306.0
+],
+"Megacerops": [
+47,
+34,
+"Leidy 1870",
+37.0,
+33.9
+],
+"Megalania (Giant Monitor)": [
+151,
+144,
+"Merrem 1820",
+20.45,
+0.0
+],
+"Megaloceros (Irish Elk)": [
+81,
+75,
+"Brookes 1828",
+2.58,
+0.012
+],
+"Megalodon": [
+528,
+505,
+"Agassiz 1838",
+56.0,
+3.6
+],
+"Megalosaurus": [
+60,
+58,
+"Parkinson 1822",
+170.9,
+113.2
+],
+"Meganeura": [
+7,
+2,
+"Brongniart 1885",
+303.7,
+298.9
+],
+"Meganeuropsis": [
+4,
+4,
+"Carpenter 1939",
+290.1,
+283.3
+],
+"Megantereon": [
+71,
+71,
+"Croizet and Jobert 1828",
+5.33,
+0.012
+],
+"Megarachne": [
+1,
+1,
+"Hünicken 1980",
+307.0,
+298.9
+],
+"Megaraptor": [
+3,
+3,
+"Novas 1998",
+93.9,
+85.7
+],
+"Megazostrodon": [
+2,
+2,
+"Crompton and Jenkins 1968",
+201.4,
+192.9
+],
+"Mei long": [
+2,
+2,
+"Xu and Norell 2004",
+125.77,
+119.57
+],
+"Meiolania": [
+12,
+10,
+"Owen 1886",
+2.58,
+0.012
+],
+"Merychippus": [
+146,
+126,
+"Leidy 1856",
+23.04,
+5.333
+],
+"Mesohippus": [
+86,
+79,
+"Marsh 1875",
+39.7,
+31.8
+],
+"Mesonyx": [
+16,
+16,
+"Cope 1872",
+51.1,
+37.71
+],
+"Mesosaurus": [
+30,
+24,
+"Gervais 1865",
+290.1,
+283.3
+],
+"Metaspriggina": [
+3,
+2,
+"Simonetta and Insom 1993",
+509.7,
+497.0
+],
+"Metriorhynchus": [
+30,
+26,
+"von Meyer 1830",
+165.3,
+145.06
+],
+"Microraptor": [
+10,
+8,
+"Xu et al. 2000",
+121.4,
+113.2
+],
+"Minmi": [
+0,
+0,
+"",
+null,
+null
+],
+"Miragaia": [
+31,
+29,
+"Lucas 1902",
+154.8,
+143.1
+],
+"Mixopterus (Sea Scorpion)": [
+10,
+10,
+"Ruedemann 1921",
+432.9,
+419.62
+],
+"Mixosaurus": [
+13,
+12,
+"Baur 1887",
+247.0,
+201.4
+],
+"Moeritherium": [
+25,
+22,
+"Andrews 1901",
+41.03,
+27.3
+],
+"Monolophosaurus": [
+1,
+1,
+"Zhao and Currie 1994",
+165.3,
+161.5
+],
+"Mononykus": [
+6,
+6,
+"Perle et al. 1993",
+72.2,
+66.0
+],
+"Mosasaurus": [
+130,
+110,
+"Parkinson 1822",
+83.6,
+66.0
+],
+"Moschops": [
+8,
+7,
+"Broom 1911",
+264.28,
+254.14
+],
+"Moschorhinus": [
+27,
+27,
+"Broom 1920",
+259.86,
+247.0
+],
+"Mourasuchus": [
+38,
+36,
+"Price 1964",
+15.98,
+5.333
+],
+"Musk Ox": [
+86,
+86,
+"Blainville 1816",
+0.13,
+0.0
+],
+"Mussaurus": [
+2,
+2,
+"Bonaparte and Vince 1979",
+199.5,
+192.9
+],
+"Muttaburrasaurus": [
+3,
+3,
+"Bartholomai and Molnar 1981",
+106.3,
+93.9
+],
+"Myotragus (“mouse goat”)": [
+5,
+5,
+"Bate 1909",
+3.6,
+0.012
+],
+"Naked Mole-rat": [
+14,
+14,
+"Rüppell 1842",
+3.6,
+0.774
+],
+"Nanuqsaurus": [
+1,
+1,
+"Fiorillo and Tykoski 2014",
+72.2,
+66.0
+],
+"Naraoia": [
+104,
+87,
+"Walcott 1912",
+521.0,
+497.0
+],
+"Narwhal": [
+28,
+28,
+"Linnaeus 1758",
+2.58,
+0.0
+],
+"Nasutoceratops": [
+1,
+1,
+"Sampson et al. 2013",
+83.6,
+72.2
+],
+"Nautilus": [
+110,
+102,
+"Linnaeus 1758",
+247.0,
+0.0
+],
+"Nectocaris": [
+11,
+11,
+"Conway Morris 1976",
+521.0,
+505.3
+],
+"Neovenator": [
+1,
+1,
+"Hutt et al. 1996",
+125.77,
+121.4
+],
+"Nigersaurus": [
+3,
+3,
+"Sereno et al. 1999",
+121.4,
+100.5
+],
+"Nimbadon": [
+4,
+4,
+"Hand et al. 1993",
+27.3,
+11.63
+],
+"Notharctus": [
+107,
+100,
+"Leidy 1870",
+56.0,
+45.9
+],
+"Nothosaurus": [
+103,
+75,
+"Münster 1834",
+247.0,
+237.0
+],
+"Nothronychus": [
+2,
+2,
+"Kirkland and Wolfe 2001",
+93.9,
+89.8
+],
+"Nyanzapithecus (“Alesi”)": [
+4,
+4,
+"Harrison 1987",
+15.98,
+11.63
+],
+"Nyasasaurus": [
+2,
+2,
+"Charig 1967",
+247.0,
+241.464
+],
+"Nyctosaurus": [
+10,
+10,
+"Marsh 1876",
+89.8,
+66.0
+],
+"Obdurodon": [
+7,
+7,
+"Woodburne and Tedford 1975",
+27.3,
+11.63
+],
+"Odobenocetops": [
+4,
+3,
+"de Muizon 1993",
+11.63,
+5.333
+],
+"Odontogriphus": [
+13,
+13,
+"",
+509.7,
+505.3
+],
+"Okapi": [
+5,
+5,
+"Lankester 1901",
+2.58,
+0.0
+],
+"Olenoides": [
+149,
+132,
+"Meek 1877",
+514.5,
+497.0
+],
+"Oligokyphus": [
+12,
+8,
+"Hennig 1922",
+201.4,
+184.2
+],
+"Olorotitan": [
+1,
+1,
+"Godefroit et al. 2003",
+72.2,
+66.0
+],
+"Omeisaurus": [
+13,
+12,
+"Young 1939",
+170.9,
+143.1
+],
+"Onychonycteris": [
+1,
+1,
+"Simmons et al. 2008",
+56.0,
+51.1
+],
+"Opabinia": [
+3,
+3,
+"Walcott 1912",
+509.7,
+458.2
+],
+"Ophiacodon": [
+82,
+66,
+"Marsh 1878",
+298.9,
+274.4
+],
+"Ophiderpeton": [
+6,
+4,
+"Huxley 1866",
+318.7,
+307.4
+],
+"Ophthalmosaurus": [
+27,
+26,
+"Seeley 1874",
+165.3,
+141.0
+],
+"Oreopithecus": [
+5,
+5,
+"Gervais 1872",
+9.67,
+5.09
+],
+"Ornitholestes": [
+4,
+4,
+"Osborn 1903",
+157.9,
+143.1
+],
+"Ornithomimus": [
+35,
+35,
+"Marsh 1890",
+83.6,
+66.0
+],
+"Orobates": [
+1,
+1,
+"Berman et al. 2004",
+298.9,
+293.52
+],
+"Orthoceras": [
+571,
+513,
+"Breynius 1832",
+461.4,
+264.28
+],
+"Ottoia": [
+39,
+38,
+"Walcott 1911",
+509.7,
+497.0
+],
+"Ouranosaurus": [
+8,
+8,
+"Taquet 1972",
+121.4,
+66.0
+],
+"Ourasphaira": [
+1,
+1,
+"Loron et al. 2019",
+1000.0,
+720.0
+],
+"Oviraptor": [
+3,
+3,
+"Osborn 1924",
+89.8,
+72.2
+],
+"Pachycephalosaurus": [
+34,
+32,
+"Brown and Schlaikjer 1943",
+72.2,
+66.0
+],
+"Pachyrhinosaurus": [
+16,
+15,
+"Sternberg 1950",
+83.6,
+66.0
+],
+"Pakicetus": [
+8,
+6,
+"Gingerich and Russell 1981",
+48.07,
+41.03
+],
+"Palaeocastor": [
+85,
+83,
+"Leidy 1869",
+29.5,
+18.5
+],
+"Palaeocharinus": [
+9,
+5,
+"Hirst 1923",
+413.02,
+410.62
+],
+"Palaeoloxodon namadicus": [
+389,
+375,
+"Matsumoto 1924",
+3.6,
+0.012
+],
+"Palaeopropithecus (sloth lemur)": [
+2,
+2,
+"Grandidier 1899",
+0.01,
+0.0
+],
+"Palorchestes": [
+26,
+22,
+"Owen 1874",
+11.63,
+0.012
+],
+"Panderichthys": [
+5,
+5,
+"Gross 1941",
+383.4,
+372.15
+],
+"Paraceratherium (Indricotherium)": [
+38,
+33,
+"Forster Cooper 1911",
+33.9,
+23.04
+],
+"Paracyclotosaurus": [
+3,
+3,
+"Watson 1958",
+247.0,
+241.464
+],
+"Paralititan": [
+2,
+2,
+"Smith et al. 2001",
+100.5,
+93.9
+],
+"Parasaurolophus": [
+20,
+19,
+"Parks 1922",
+83.6,
+72.2
+],
+"Parasuchus": [
+22,
+21,
+"Lydekker 1885",
+237.0,
+205.7
+],
+"Passenger Pigeon (Ectopistes migratorius)": [
+36,
+36,
+"Swainson 1827",
+0.21,
+0.0
+],
+"Patagosaurus": [
+4,
+4,
+"Bonaparte 1979",
+182.9,
+168.6
+],
+"Patagotitan": [
+1,
+1,
+"Carballido et al. 2017",
+113.2,
+100.5
+],
+"Pederpes": [
+1,
+1,
+"Clack 2002",
+353.7,
+346.7
+],
+"Pelagornis": [
+38,
+36,
+"Lartet 1857",
+27.3,
+3.6
+],
+"Pelecanimimus": [
+1,
+1,
+"Pérez-Moreno et al. 1994",
+125.77,
+121.4
+],
+"Pelorovis": [
+109,
+100,
+"Reck 1928",
+3.6,
+0.012
+],
+"Pentecopterus": [
+1,
+1,
+"Lamsdell et al. 2015",
+469.4,
+458.2
+],
+"Peregocetus": [
+1,
+1,
+"Lambert et al. 2019",
+48.07,
+41.03
+],
+"Perupithecus": [
+1,
+1,
+"Bond et al. 2015",
+33.9,
+27.3
+],
+"Petrolacosaurus": [
+2,
+1,
+"Lane 1945",
+306.0,
+303.7
+],
+"Pezosiren": [
+1,
+1,
+"Domning 2001",
+48.07,
+41.03
+],
+"Phenacodus": [
+675,
+536,
+"Cope 1873",
+60.9,
+51.1
+],
+"Phiomia": [
+13,
+10,
+"Andrews and Beadnell 1902",
+41.03,
+23.04
+],
+"Phoberomys": [
+38,
+22,
+"Kraglievich 1926",
+11.63,
+5.0
+],
+"Phorusrhacos (Terror Bird)": [
+21,
+13,
+"Ameghino 1887",
+23.04,
+15.98
+],
+"Piatnitzkysaurus": [
+1,
+1,
+"Bonaparte 1979",
+182.9,
+180.4
+],
+"Pikaia": [
+6,
+6,
+"Walcott 1911",
+509.7,
+505.3
+],
+"Pinacosaurus": [
+24,
+23,
+"Gilmore 1933",
+85.7,
+72.2
+],
+"Placerias": [
+13,
+13,
+"Lucas 1904",
+227.3,
+205.7
+],
+"Placodus": [
+34,
+29,
+"Agassiz 1833",
+247.0,
+237.0
+],
+"Plateosaurus": [
+36,
+31,
+"Meyer 1837",
+227.3,
+201.4
+],
+"Platybelodon": [
+25,
+18,
+"Borissiak 1928",
+16.9,
+4.7
+],
+"Platyhystrix": [
+16,
+16,
+"Williston 1911",
+303.7,
+283.3
+],
+"Platypus": [
+3,
+3,
+"Blumenbach 1800",
+5.33,
+0.0
+],
+"Plesiadapis": [
+230,
+190,
+"Gervais 1877",
+60.9,
+56.0
+],
+"Pliosaurus": [
+57,
+49,
+"Owen 1841",
+159.0,
+143.1
+],
+"Pneumodesmus": [
+3,
+3,
+"Wilson and Anderson 2004",
+432.9,
+426.7
+],
+"Poebrotherium": [
+66,
+62,
+"Leidy 1847",
+37.0,
+31.8
+],
+"Polacanthus": [
+16,
+16,
+"Fox 1866",
+137.05,
+113.2
+],
+"Postosuchus": [
+31,
+30,
+"Chatterjee 1985",
+237.0,
+205.7
+],
+"Prenocephale": [
+6,
+6,
+"Maryańska and Osmólska 1974",
+83.6,
+66.0
+],
+"Prionosuchus": [
+1,
+1,
+"Price 1948",
+283.3,
+274.4
+],
+"Procoptodon": [
+121,
+86,
+"Owen 1874",
+2.58,
+0.012
+],
+"Procynosuchus": [
+28,
+24,
+"Broom 1937",
+259.86,
+251.902
+],
+"Proganochelys": [
+9,
+8,
+"Baur 1887",
+227.3,
+201.4
+],
+"Prolibytherium": [
+3,
+3,
+"Arambourg 1961",
+23.04,
+11.63
+],
+"Promissum": [
+1,
+1,
+"Kovacs-Endrody 1986",
+445.2,
+443.1
+],
+"Protarctos": [
+4,
+4,
+"Kretzoi 1945",
+5.33,
+1.4
+],
+"Proterocladus": [
+1,
+1,
+"Butterfield 1994",
+1200.0,
+720.0
+],
+"Proterogyrinus": [
+2,
+1,
+"Romer 1970",
+326.9,
+323.6
+],
+"Proterosuchus": [
+18,
+17,
+"Broom 1903",
+251.9,
+247.0
+],
+"Protoceras": [
+12,
+12,
+"Marsh 1891",
+31.8,
+18.5
+],
+"Protoceratops": [
+38,
+33,
+"Granger and Gregory 1923",
+83.6,
+72.2
+],
+"Prototaxites": [
+41,
+40,
+"Dawson 1859",
+430.6,
+382.31
+],
+"Psittacosaurus": [
+70,
+62,
+"Osborn 1923",
+143.1,
+100.5
+],
+"Pteranodon": [
+43,
+39,
+"Marsh 1876",
+85.7,
+72.2
+],
+"Pteraspis": [
+17,
+14,
+"Kner 1847",
+419.62,
+387.95
+],
+"Pterodactylus": [
+12,
+10,
+"Cuvier 1809",
+154.8,
+143.1
+],
+"Pterodaustro": [
+2,
+2,
+"Bonaparte 1970",
+121.4,
+100.5
+],
+"Pterygotus (Giant Eurypterid)": [
+60,
+56,
+"Agassiz 1844",
+428.6,
+410.62
+],
+"Puijila": [
+1,
+1,
+"Rybczynski et al. 2009",
+23.04,
+20.45
+],
+"Pulmonoscorpius": [
+4,
+2,
+"Jeram 1994",
+335.9,
+330.3
+],
+"Purgatorius": [
+12,
+10,
+"Van Valen and Sloan 1965",
+66.0,
+63.4
+],
+"Purussaurus": [
+62,
+55,
+"Barbosa Rodrigues 1892",
+21.0,
+5.0
+],
+"Pygmy Giant Panda (Ailuropoda microta)": [
+28,
+28,
+"Milne-Edwards 1870",
+2.58,
+0.012
+],
+"Pyrotherium": [
+17,
+14,
+"Ameghino 1888",
+29.0,
+21.0
+],
+"Qilinyu": [
+1,
+1,
+"Zhu et al. 2016",
+426.7,
+425.0
+],
+"Quagga": [
+1642,
+1351,
+"Linnaeus 1758",
+4.7,
+0.012
+],
+"Quetzalcoatlus": [
+8,
+8,
+"Lawson 1975",
+72.2,
+66.0
+],
+"Rajasaurus": [
+1,
+1,
+"Wilson et al. 2003",
+72.2,
+66.0
+],
+"Rangea": [
+19,
+19,
+"Gurich 1930",
+635.0,
+538.8
+],
+"Rapetosaurus": [
+5,
+5,
+"Curry Rogers and Forster 2001",
+72.2,
+66.0
+],
+"Raranimus": [
+1,
+1,
+"Liu et al. 2009",
+274.4,
+264.28
+],
+"Redlichia rex": [
+107,
+90,
+"Cossmann 1902",
+538.8,
+506.5
+],
+"Regaliceratops": [
+1,
+1,
+"Brown and Henderson 2015",
+72.2,
+66.0
+],
+"Repenomamus": [
+2,
+1,
+"Li et al. 2000",
+125.77,
+119.57
+],
+"Rhamphorhynchus": [
+30,
+21,
+"Meyer 1847",
+152.21,
+145.06
+],
+"Rhizodus": [
+9,
+9,
+"",
+339.9,
+298.9
+],
+"Rhoetosaurus": [
+1,
+1,
+"Longman 1926",
+159.0,
+157.9
+],
+"Rhynia": [
+2,
+1,
+"Kidston and Lang 1917",
+413.02,
+410.62
+],
+"Riojasaurus": [
+2,
+2,
+"Bonaparte 1969",
+227.3,
+205.7
+],
+"Rubidgea": [
+11,
+11,
+"Tate 1867",
+259.86,
+251.902
+],
+"Rukwapithecus": [
+1,
+1,
+"Stevens et al. 2013",
+27.3,
+23.04
+],
+"Saadanius": [
+1,
+1,
+"Zalmout et al. 2010",
+33.9,
+23.04
+],
+"Saber-toothed Cat (Smilodon)": [
+137,
+130,
+"Lund 1841",
+2.58,
+0.012
+],
+"Sacabambaspis": [
+9,
+9,
+"",
+469.4,
+449.5
+],
+"Saccorhytus": [
+1,
+1,
+"Han et al. 2017",
+538.8,
+506.5
+],
+"Saiga": [
+5,
+5,
+"Gray 1843",
+0.77,
+0.012
+],
+"Saltasaurus": [
+1,
+1,
+"Bonaparte and Powell 1980",
+72.2,
+66.0
+],
+"Saltwater Crocodile": [
+327,
+282,
+"Laurenti 1768",
+48.07,
+0.0
+],
+"Samotherium": [
+46,
+44,
+"Forsyth Major 1888",
+11.63,
+5.09
+],
+"Sanajeh": [
+1,
+1,
+"Wilson et al. 2010",
+72.2,
+66.0
+],
+"Sanctacaris": [
+1,
+1,
+"Briggs and Collins 1988",
+506.5,
+497.0
+],
+"Sarcosuchus": [
+17,
+15,
+"de Broin and Taquet 1966",
+137.05,
+93.9
+],
+"Saurolophus": [
+38,
+38,
+"Brown 1912",
+83.6,
+66.0
+],
+"Sauropelta": [
+34,
+31,
+"Ostrom 1970",
+121.4,
+93.9
+],
+"Sauroposeidon": [
+6,
+5,
+"Wedel et al. 2000",
+119.57,
+93.9
+],
+"Saurosuchus": [
+2,
+2,
+"Reig 1959",
+237.0,
+205.7
+],
+"Scelidosaurus": [
+13,
+13,
+"Owen 1859",
+201.4,
+184.2
+],
+"Scutosaurus": [
+15,
+10,
+"Hartmann-Weinberg 1930",
+264.28,
+256.8
+],
+"Sebecus": [
+23,
+22,
+"Stirton 1953",
+56.0,
+11.0
+],
+"Secodontosaurus": [
+5,
+5,
+"Romer 1936",
+290.1,
+274.4
+],
+"Seymouria": [
+19,
+18,
+"",
+298.9,
+274.4
+],
+"Shantungosaurus": [
+5,
+5,
+"Hu 1973",
+83.6,
+66.0
+],
+"Sharovipteryx": [
+1,
+1,
+"Cowen 1981",
+241.46,
+227.3
+],
+"Shasta Ground Sloth": [
+10,
+10,
+"Hoffstetter 1954",
+1.4,
+0.0
+],
+"Shonisaurus": [
+5,
+3,
+"Camp 1976",
+227.3,
+201.4
+],
+"Shunosaurus": [
+5,
+5,
+"Dong et al. 1983",
+174.7,
+154.8
+],
+"Shuvuuia": [
+3,
+3,
+"Chiappe et al. 1998",
+83.6,
+72.2
+],
+"Sibirotitan": [
+4,
+2,
+"Averianov et al. 2018",
+125.77,
+113.2
+],
+"Sicilian Dwarf Elephant": [
+389,
+375,
+"Matsumoto 1924",
+3.6,
+0.012
+],
+"Sigillaria": [
+132,
+79,
+"Brongniart 1822",
+358.86,
+274.4
+],
+"Silesaurus": [
+3,
+3,
+"Dzik 2003",
+237.0,
+205.7
+],
+"Simbakubwa": [
+1,
+1,
+"Borths and Stevens 2019",
+23.04,
+15.98
+],
+"Simosuchus": [
+21,
+21,
+"Buckley et al. 2000",
+72.2,
+66.0
+],
+"Sinoceras": [
+44,
+44,
+"Shimizu et al. 1935",
+461.1,
+449.5
+],
+"Sinoceratops": [
+1,
+1,
+"Xu et al. 2010",
+83.6,
+72.2
+],
+"Sinoconodon": [
+5,
+5,
+"Patterson and Olson 1961",
+199.5,
+192.9
+],
+"Sinophoneus": [
+2,
+1,
+"Cheng and Ji 1996",
+274.4,
+264.28
+],
+"Sinornithosaurus": [
+3,
+3,
+"Xu et al. 1999",
+125.77,
+119.57
+],
+"Sinosauropteryx": [
+4,
+4,
+"Ji and Ji 1996",
+125.77,
+119.57
+],
+"Sinovenator": [
+4,
+4,
+"Xu et al. 2002",
+125.77,
+119.57
+],
+"Sinraptor": [
+2,
+2,
+"Currie and Zhao 1994",
+168.2,
+154.8
+],
+"Sivapithecus": [
+16,
+11,
+"Pilgrim 1910",
+15.98,
+5.333
+],
+"Sivatherium": [
+36,
+36,
+"Falconer and Cautley 1836",
+11.63,
+0.774
+],
+"Skorpiovenator": [
+2,
+2,
+"Canale et al. 2008",
+110.1,
+106.3
+],
+"Slimonia": [
+11,
+11,
+"Page 1856",
+443.1,
+419.62
+],
+"Sordes": [
+1,
+1,
+"Sharov 1971",
+161.5,
+154.8
+],
+"Sphenacodon": [
+23,
+21,
+"Marsh 1878",
+303.7,
+283.3
+],
+"Spinoaequalis": [
+1,
+1,
+"deBraga and Reisz 1995",
+303.7,
+298.9
+],
+"Spinophorosaurus": [
+1,
+1,
+"Remes et al. 2009",
+170.9,
+165.3
+],
+"Spinosaurus": [
+44,
+35,
+"Stromer 1915",
+113.2,
+93.9
+],
+"Spriggina": [
+11,
+10,
+"Glaessner 1958",
+635.0,
+538.8
+],
+"Staurikosaurus": [
+2,
+2,
+"Colbert 1970",
+237.0,
+205.7
+],
+"Stegoceras": [
+46,
+45,
+"Lambe 1902",
+83.6,
+72.2
+],
+"Stegodon": [
+129,
+114,
+"Falconer 1857",
+11.63,
+0.012
+],
+"Stegosaurus": [
+86,
+76,
+"Marsh 1877",
+154.8,
+143.1
+],
+"Steller's Sea Cow (Hydrodamalis gigas)": [
+56,
+56,
+"Retzius 1794",
+5.33,
+0.0
+],
+"Stenonychosaurus (Troodon)": [
+14,
+14,
+"Sternberg 1932",
+83.6,
+66.0
+],
+"Steropodon": [
+1,
+1,
+"Archer et al. 1985",
+100.5,
+93.9
+],
+"Stethacanthus": [
+37,
+34,
+"Newberry 1889",
+372.15,
+259.857
+],
+"Straight-tusked Elephant": [
+389,
+375,
+"Matsumoto 1924",
+3.6,
+0.012
+],
+"Streptelasma (Rugose Coral)": [
+396,
+354,
+"Hall 1847",
+458.2,
+426.7
+],
+"Strophomena (Brachiopod)": [
+967,
+850,
+"Rafinesque and De Blainville 1824",
+458.2,
+443.1
+],
+"Struthiomimus": [
+18,
+18,
+"Osborn 1916",
+83.6,
+66.0
+],
+"Struthiosaurus": [
+23,
+18,
+"Bunzel 1870",
+83.6,
+66.0
+],
+"Stupendemys": [
+12,
+11,
+"Wood 1976",
+11.63,
+5.0
+],
+"Styracosaurus": [
+10,
+10,
+"Lambe 1913",
+83.6,
+72.2
+],
+"Suchomimus": [
+2,
+2,
+"Sereno et al. 1998",
+121.4,
+100.5
+],
+"Suminia": [
+6,
+6,
+"Ivakhnenko 1994",
+264.28,
+259.857
+],
+"Supersaurus": [
+5,
+3,
+"Jensen 1985",
+154.8,
+143.1
+],
+"Sylviornis": [
+9,
+9,
+"Poplin 1980",
+0.01,
+0.0
+],
+"Synthetoceras": [
+13,
+13,
+"Stirton 1932",
+12.5,
+4.7
+],
+"Taeniolabis": [
+18,
+18,
+"Cope 1882",
+66.0,
+63.4
+],
+"Tamisiocaris": [
+2,
+2,
+"Daley and Peel 2010",
+538.8,
+506.5
+],
+"Tanystropheus": [
+19,
+18,
+"von Meyer 1852",
+247.0,
+201.4
+],
+"Tapinocephalus": [
+2,
+2,
+"Owen",
+264.28,
+259.857
+],
+"Tappania": [
+5,
+5,
+"Yin 1997",
+1800.0,
+1400.0
+],
+"Tarbosaurus": [
+56,
+53,
+"Maleev 1955",
+72.2,
+66.0
+],
+"Tawa": [
+3,
+3,
+"Nesbitt et al. 2009",
+227.3,
+205.7
+],
+"Teleoceras": [
+348,
+336,
+"Hatcher 1894",
+18.5,
+4.7
+],
+"Teleocrater": [
+3,
+3,
+"Charig 1967",
+247.0,
+241.464
+],
+"Temnodontosaurus": [
+16,
+15,
+"Lydekker 1889",
+201.4,
+174.7
+],
+"Tenontosaurus": [
+83,
+82,
+"Ostrom 1970",
+121.4,
+93.9
+],
+"Teratornis": [
+17,
+16,
+"Miller 1909",
+0.21,
+0.012
+],
+"Tethyshadros": [
+1,
+1,
+"Dalla Vecchia 2009",
+83.6,
+72.2
+],
+"Tetraceratops": [
+1,
+1,
+"Matthew 1908",
+283.3,
+274.4
+],
+"Thalassocnus": [
+15,
+15,
+"Muizon and McDonald 1995",
+11.63,
+2.58
+],
+"Thecodontosaurus": [
+14,
+14,
+"Riley and Stutchbury 1836",
+241.46,
+192.9
+],
+"Thelodus": [
+293,
+161,
+"Agassiz 1839",
+426.7,
+419.62
+],
+"Therizinosaurus": [
+2,
+2,
+"Maleev 1954",
+72.2,
+66.0
+],
+"Thescelosaurus": [
+55,
+54,
+"Gilmore 1913",
+83.6,
+66.0
+],
+"Thrinaxodon": [
+18,
+15,
+"Seeley 1894",
+251.9,
+247.0
+],
+"Thylacine (Tasmanian Tiger)": [
+39,
+39,
+"Temminck 1824",
+3.6,
+0.0
+],
+"Thylacoleo (Marsupial Lion)": [
+35,
+33,
+"Owen 1852",
+2.58,
+0.012
+],
+"Thylacosmilus": [
+12,
+10,
+"Riggs 1933",
+8.0,
+3.0
+],
+"Tiktaalik": [
+2,
+2,
+"Daeschler et al. 2006",
+382.31,
+372.15
+],
+"Titanichthys": [
+4,
+3,
+"Dames 1887",
+393.47,
+358.86
+],
+"Titanis": [
+4,
+4,
+"Brodkorb 1963",
+5.33,
+1.8
+],
+"Titanoboa": [
+1,
+1,
+"Head et al. 2009",
+61.66,
+56.0
+],
+"Titanohyrax": [
+11,
+10,
+"Matsumoto 1922",
+56.0,
+27.3
+],
+"Titanoides": [
+40,
+40,
+"Gidley 1917",
+60.9,
+56.0
+],
+"Titanomyrma": [
+9,
+6,
+"Archibald et al. 2011",
+56.0,
+41.03
+],
+"Titanophoneus": [
+7,
+6,
+"Efremov 1940",
+266.9,
+259.857
+],
+"Torosaurus": [
+12,
+12,
+"Marsh 1891",
+72.2,
+66.0
+],
+"Torrejonia": [
+24,
+23,
+"Jepsen 1930",
+63.4,
+57.5
+],
+"Torvosaurus": [
+28,
+27,
+"Galton and Jensen 1979",
+157.9,
+143.1
+],
+"Toxodon": [
+87,
+81,
+"Owen 1837",
+3.6,
+0.012
+],
+"Tribrachidium": [
+30,
+30,
+"Glaessner 1959",
+635.0,
+538.8
+],
+"Triceratops": [
+166,
+161,
+"Marsh 1889",
+72.2,
+66.0
+],
+"Trirachodon": [
+8,
+8,
+"Seeley 1895",
+247.0,
+237.0
+],
+"Tsidiiyazhi": [
+1,
+1,
+"Ksepka et al. 2017",
+63.4,
+60.9
+],
+"Tuatara": [
+16,
+15,
+"Gray 1831",
+0.13,
+0.0
+],
+"Tuojiangosaurus": [
+1,
+1,
+"Dong et al. 1977",
+168.2,
+161.5
+],
+"Tupandactylus": [
+3,
+2,
+"Kellner and Campos 2007",
+119.57,
+113.2
+],
+"Turiasaurus": [
+5,
+5,
+"Royo-Torres et al. 2006",
+154.8,
+143.1
+],
+"Tylosaurus": [
+67,
+63,
+"Marsh 1872",
+89.8,
+72.2
+],
+"Tyrannosaurus rex": [
+85,
+82,
+"Osborn 1905",
+72.2,
+66.0
+],
+"Ucayalipithecus": [
+1,
+1,
+"Seiffert et al. 2020",
+33.9,
+27.3
+],
+"Uintatherium": [
+35,
+31,
+"Leidy 1872",
+51.1,
+39.7
+],
+"Utahraptor": [
+4,
+4,
+"Kirkland et al. 1993",
+137.05,
+132.6
+],
+"Varanops": [
+3,
+3,
+"Williston 1914",
+290.1,
+274.4
+],
+"Vasuki": [
+1,
+1,
+"Datta and Bajpai 2024",
+48.07,
+41.03
+],
+"Vegavis": [
+3,
+3,
+"Clarke et al. 2005",
+72.2,
+66.0
+],
+"Velociraptor": [
+20,
+18,
+"Osborn 1924",
+83.6,
+66.0
+],
+"Vendotaenia": [
+22,
+22,
+"Gnilovskaya 1971",
+635.0,
+497.0
+],
+"Ventastega": [
+2,
+2,
+"Ahlberg et al. 1994",
+372.15,
+358.86
+],
+"Vintana": [
+2,
+2,
+"Krause et al. 2014",
+72.2,
+66.0
+],
+"Voay": [
+5,
+5,
+"Brochu 2007",
+0.13,
+0.0
+],
+"Volaticotherium": [
+1,
+1,
+"Meng et al. 2006",
+165.3,
+161.5
+],
+"Vulcanodon": [
+1,
+1,
+"Raath 1972",
+199.5,
+184.2
+],
+"Waimanu": [
+1,
+1,
+"Jones et al. 2006",
+61.66,
+56.0
+],
+"Wakaleo": [
+12,
+12,
+"Clemens and Plane 1974",
+23.04,
+5.333
+],
+"Waptia": [
+46,
+46,
+"Walcott 1912",
+521.0,
+505.3
+],
+"Wattieza": [
+2,
+2,
+"Stockmans 1968",
+393.47,
+379.0
+],
+"Westlothiana": [
+1,
+1,
+"Smithson and Rolfe 1990",
+335.9,
+330.3
+],
+"Wiwaxia": [
+42,
+42,
+"Walcott 1911",
+516.0,
+504.5
+],
+"Woolly Mammoth": [
+693,
+673,
+"Brookes 1828",
+3.6,
+0.012
+],
+"Woolly Rhinoceros": [
+37,
+37,
+"Bronn 1831",
+3.6,
+0.012
+],
+"Xenacanthus": [
+50,
+48,
+"Beyrich 1848",
+298.9,
+264.28
+],
+"Xiphactinus": [
+59,
+58,
+"Leidy 1870",
+100.5,
+72.2
+],
+"Yangchuanosaurus": [
+4,
+4,
+"Dong et al. 1978",
+170.9,
+113.2
+],
+"Yi qi": [
+1,
+1,
+"Xu et al. 2015",
+165.3,
+154.8
+],
+"Yorgia": [
+13,
+13,
+"Ivantsov 1999",
+635.0,
+538.8
+],
+"Yutyrannus": [
+1,
+1,
+"Xu et al. 2012",
+125.77,
+119.57
+],
+"Zalmoxes": [
+44,
+42,
+"Weishampel et al. 2003",
+72.2,
+66.0
+],
+"Zuniceratops": [
+3,
+3,
+"Wolfe and Kirkland 1998",
+93.9,
+89.8
+],
+"Zuul": [
+1,
+1,
+"Arbour and Evans 2017",
+83.6,
+72.2
+]
+}
+}

@@ -67,6 +67,13 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   await p.click('#lifeList [data-key="triceratops"]'); await p.waitForTimeout(2200);
   ok('selecting travels to its time', await p.evaluate(() => S.sel === 'triceratops' && S.t <= 68.5 && S.t >= 65.5), String(await p.evaluate(() => S.t)));
   ok('selected card shows museum label', await p.evaluate(() => /how do we know/i.test(document.querySelector('#lifeList .creature-card.active').innerText)));
+  // what the fossil record holds (tools/build_record.py): fossils and dig sites in the Paleobiology Database, the rocks' age, who named it
+  { const t = await p.evaluate(() => document.querySelector('#lifeList .creature-card.active .rec').innerText);
+    ok('How do we know? gives the fossil record from the database: Triceratops, its fossils and dig sites, the rocks’ age and who named it', /The Paleobiology Database, where scientists record fossil finds, lists [\d,]+ fossils of Triceratops from [\d,]+ dig sites, most of them in rocks (6[6-9]|7[0-2])–66 million years old\. It was named by Marsh in 1889\. Its record/.test(t), t); }
+  { const cov = await p.evaluate(() => { const cards = ALL.filter(c => !c.hom); return { n: cards.length, know: cards.filter(c => c.know).length, any: cards.filter(c => c.know || c.rec).length }; });
+    ok('How do we know? is answered on 674 of 721 cards (it was 148): written, or from the fossil record; only group cards with no one genus are left', cov.any >= 670 && cov.know >= 148, JSON.stringify(cov)); }
+  { const one = await p.evaluate(() => { const c = BY_KEY.adalatherium; return c && recLine(c).replace(/<[^>]+>/g, ''); });
+    ok('a card with no written answer still has one: Adalatherium, one fossil from one dig site, named by Krause and colleagues in 2020', /lists one fossil of Adalatherium, from one dig site, in rocks 72–66 million years old\. It was named by Krause and colleagues in 2020\./.test(one || ''), one); }
   await p.fill('#q', ''); await p.waitForTimeout(300);
   // sort & filter
   await p.click('#scopeSeg [data-scope="all"]'); await p.click('#typeChips [data-type="dino"]'); await p.waitForTimeout(200);

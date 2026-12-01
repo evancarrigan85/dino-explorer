@@ -112,6 +112,16 @@ gives Denver 150 MYA 41.4°N (39.3–43.6°), 3.5° north of this card. (Done th
   Next for the new app, in order: the globe's place names; one picture per moment at the top; event places (the eruptions and
   impacts of `SPARKS`); then the tabs, five sections instead of seven.
 
+**Done 1 Dec, night, while the painting waits for credits** (Evan: “Just proceed with other things for now”):
+- *“How do we know?” on 674 of 721 cards* (was 148): every one-genus card now says what the fossil record holds — how many fossils
+  the Paleobiology Database lists and from how many dig sites, the age of the rocks most of them come from, who named it — e.g.
+  Triceratops: 166 fossils from 161 dig sites, most in rocks 72–66 million years old, named by Marsh in 1889; 130 animals are known
+  from a single dig site. The database's own first appearance put Triceratops at 84 Ma (one stray record), so the age is the range
+  most finds fall in. The 47 left are group cards (microbe mats, “ammonites”) with no one genus. Written answers stay first.
+- *The globe home*: the atlas's continent and ocean names for each time, and every eruption and impact (23), drawn and named as the
+  atlas draws them, tappable for what it was, when and its verified papers (Chicxulub: Hildebrand et al. 1991, Schulte et al. 2010),
+  with “See the painting” where one exists; the asteroid and the Great Lakes moments turn the globe to their place.
+
 **Done 1 Dec, late** (Evan, on the Kem Kem painting: “I like this one, but why are the flora placed so weirdly? And why is it built
 in a table with the end points on background?” — then: “no 3d models for now just the high quality, emotive and evocative unified
 art scene of the dig sites, and fossil locations identified”):

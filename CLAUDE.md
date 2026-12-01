@@ -78,6 +78,7 @@ python3 -I tools/build_finds.py                       # the same cache → tiles
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
+python3 -I tools/build_record.py [--fetch]               # each card's fossil record (finds, dig sites, who named it) → content/pbdb_record.json
 python3 -I tools/build_site_finds.py kemkem [--fetch]      # the real dig sites of a painting's animals (fossil cache + their records) → content/sitefinds/
 node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those digs are, from this atlas's own map → app/public/painted/<site>-finds-map.*
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
@@ -187,6 +188,11 @@ builds, passes the checks and has been looked at.
 - **The Life list opens “Best known first”** (`S.sort = 'known'`): most finds in the Paleobiology Database per million years of
   the animal's life (`c.pn`, set by the build's date check), so a moment leads with what is best known from it (150 MYA:
   Apatosaurus, Allosaurus, Stegosaurus; 68 MYA: Triceratops, Tyrannosaurus), not the ammonites of 340 million years.
+- **“How do we know?” from the fossil record** (`c.rec`, `recLine()` in `app.js`; `content/pbdb_record.json` from
+  `tools/build_record.py`): every one-genus card says how many fossils of it the Paleobiology Database lists, from how many dig
+  sites, the age of the rocks most of them come from (90th–10th percentile of their bounds, so one stray record does not stretch
+  it), and who named it — under the written answer where there is one. 674 of 721 cards answer now (148 written); the rest are
+  group cards with no one genus.
 - **Every card is checked against the fossil record at build time**: dates and family against `content/pbdb_ages.json`
   (`tools/build_ages.py --fetch`); a difference stops the build unless `content/ages_reviewed.json` gives its kind and why
   (name clash, living, debated, to check). A card still “to check” says so on the page (`ageNote`, “Dates still to check”).
@@ -254,7 +260,8 @@ builds, passes the checks and has been looked at.
   `tools/paint/art.json`): a second model checks it item by item against the evidence and the version of the science it
   follows, scores how it works on a viewer, failures are painted again with its objections, and Evan signs off. The app
   leaves out anything that failed, was held or rejected. Rules in `docs/ART.md` › Every picture is checked.
-- **The new app's home is the globe** (`app/src/Home.tsx`): the old page's map engine moved in whole as one cached script
+- **The new app's home is the globe** (`app/src/Home.tsx`; the atlas's continent and ocean names and every eruption and impact,
+  named, tappable for its papers, `content/globe.json`): the old page's map engine moved in whole as one cached script
   (`app/public/engine/worldmap.js`, made by `app/scripts/export-content.mjs` from `tools/source` in the old page's order; its tiles
   are links to `tiles/`), full screen at one moment, the timeline floating on it with every site scene and painted event as a
   thumbnail (`#/at/<Ma>` keeps the time). A site's pin rides its plate; “Step into it” turns the globe, zooms in and opens the site
