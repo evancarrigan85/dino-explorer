@@ -303,7 +303,7 @@ const { CHAPTERS } = require('./data_mammals.js');
   data += lsrc.slice(lsrc.indexOf('// ===='), lsrc.indexOf("if (typeof module")).trim() + '\n';
 }
 const okTarget = { a: n => allNames.has(n), h: id => HOMININS.some(h => h.id === id), c: id => CULTURES.some(c => c.id === id), d: id => DROWNED.some(d => d.id === id),
-  p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky', 'fossils'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
+  p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky', 'fossils', 'lakes'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
 const REFS = {}, SRCMAP = {};
 for (const [k, r] of Object.entries(RAW)) {
   if (!['journal-article', 'book-chapter', 'book', 'edited-book', 'monograph', 'reference-entry'].includes(r.type)) problems.push('source ' + k + ': not a published paper (' + r.type + ') — run tools/verify_refs.py --audit');
@@ -367,7 +367,18 @@ const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + f
   const fh = JSON.parse(fs.readFileSync(SRC + 'fossils-index.js', 'utf8').match(/FOSSIL_HAVE = (\{.*\});/)[1]);
   for (let k = 0; k < fh.slices; k++) { const f = SRC + '../../tiles/fossils/f' + String(k * fh.step).padStart(3, '0') + '.bin'; if (!fs.existsSync(f)) problems.push('missing fossil slice ' + f + ' (run tools/build_fossils.py)'); }
 }
-const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim();
+const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'lakes-past-data.js', 'utf8').trim();
+{ // the great lakes of the past (tools/build_lakes.py): every stage names a traced level, and every outline encloses its lake, not the
+  // rest of the globe (the winding d3 needs: checked with d3's own area against the area traced from the heights)
+  const vm = await import('node:vm'), cx = {}; vm.createContext(cx);
+  vm.runInContext(fs.readFileSync(SRC + 'd3-geo-bundle.min.js', 'utf8') + ';this.d3 = d3;' + fs.readFileSync(SRC + 'lakes-past-data.js', 'utf8') + ';this.LP = LAKES_PAST;', cx);
+  for (const k of cx.LP) {
+    for (const s of k.stages) if (!(s[0] > s[1]) || !k.levels[s[2]]) problems.push('lakes-past-data.js: ' + k.id + ' has a stage ' + JSON.stringify(s) + ' with no traced level — rebuild with tools/build_lakes.py');
+    for (const [lv, L] of Object.entries(k.levels)) { const a = cx.d3.geoArea(L.geo) * 6371.0088 ** 2;
+      if (Math.abs(a - L.drawn) > L.drawn * 0.03) problems.push('lakes-past-data.js: ' + k.id + ' at ' + lv + ' m covers ' + Math.round(a) + ' km² as drawn, not ' + L.drawn + ' (an outline wound the wrong way?)');
+      if (Math.abs(L.drawn - L.area) > L.area * 0.2) problems.push('lakes-past-data.js: ' + k.id + ' at ' + lv + ' m: the drawing (' + L.drawn + ' km²) strays too far from the lake (' + L.area + ' km²)'); }
+  }
+}
 const quat = fs.readFileSync(SRC + 'icon_map.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'icons-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'silhouettes-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'quaternary-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'shelf-rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'geoid-data.js', 'utf8').trim();
 const hillIndex = fs.readFileSync(SRC + 'hill-index.js', 'utf8').trim();
 const coastIndex = fs.readFileSync(SRC + 'coast-index.js', 'utf8').trim();

@@ -1495,10 +1495,20 @@ void main() {
   function interact() { lite = true; clearTimeout(liteTimer); liteTimer = setTimeout(() => { lite = false; dirty = true; schedule(); }, 160); }
   // waterlines (drawn in the frame below): made once per view and moment, in a sheet of their own. Each line is the coast
   // swollen by its distance, less the coast swollen a little less; the land is cut out at the end, so they lie on water only.
+  // ── lakes of the past (tools/build_lakes.py): Lake Mega-Chad, 11,500–4,700 years ago. The lake of the moment is cut out of the
+  //    land, so its shore is drawn like any coast (ink, shallow glow, waterlines) and nothing walks or grows on it ──
+  const LAKES = typeof LAKES_PAST === 'undefined' ? [] : LAKES_PAST;
+  let lakeP = {};
+  function pastLakes(t) {                              // [{ k: the lake, lv: its level now, p: its outline on screen }]
+    const out = [];
+    for (const k of LAKES) { const s = k.stages.find(s => t <= s[0] && t >= s[1]); if (!s) continue;
+      const id = k.id + s[2]; out.push({ k, lv: s[2], p: lakeP[id] || (lakeP[id] = geoP(k.levels[s[2]].geo)) }); }
+    return out;
+  }
   let wlCv = null, wlx = null, wlKey = '', wlMs = 0, wlOn = true, wlSeen = '', wlSeenAt = 0, wlTimer = 0;
   const WL_WAIT = 400;
   const WL = [[2.1, 0.46], [4.5, 0.36], [7.3, 0.27], [10.7, 0.2], [14.7, 0.14], [19.5, 0.09]];   // [CSS px from the coast, ink]
-  function waterlines(paths, key) {
+  function waterlines(paths, key, holes) {            // holes: lakes in the land, where the lines run on inside
     // drawn at the page's own scale, not the screen's finer pixels (a quarter to a ninth of the work on a sharp screen): hair lines
     // come out a little soft, as ink on paper does
     const ws = Math.min(dpr, 1.25), cw = Math.round(W * ws), ch = Math.round(H * ws);
@@ -1514,7 +1524,10 @@ void main() {
       x.globalCompositeOperation = 'source-over'; x.strokeStyle = 'rgba(' + ink + ',' + a + ')'; x.lineWidth = 2 * d + w; for (const p of paths) x.stroke(p);
       x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.lineWidth = 2 * d - w; for (const p of paths) x.stroke(p);
     }
-    x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; for (const p of paths) x.fill(p);
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000';
+    if (holes) { x.save(); const cp = new Path2D(); cp.rect(-10, -10, W + 20, H + 20); cp.addPath(holes); x.clip(cp, 'evenodd'); }   // the land, less its lakes
+    for (const p of paths) x.fill(p);
+    if (holes) x.restore();
     x.globalCompositeOperation = 'source-over';
     wlMs = performance.now() - t0;
     return wlCv;
@@ -2298,8 +2311,10 @@ void main() {
     // Ice Age: the continental shelves come out of the sea as the water drops
     const sl = seaLevel(t), iceNow = iceAt(t);
     const vk = [mode, zoom.toFixed(3), panX | 0, panY | 0, centerLon.toFixed(2), rotL.toFixed(2), rotP.toFixed(2), W, H, projGeoid && geoX].join('|');
-    if (vk !== shelfKey) { shelfKey = vk; shelfP = {}; reliefP = {}; coverP = {}; riverP = null; iceP = {}; shelfRvP = null; }
+    if (vk !== shelfKey) { shelfKey = vk; shelfP = {}; reliefP = {}; coverP = {}; riverP = null; iceP = {}; shelfRvP = null; lakeP = {}; }
+    const lakesNow = pastLakes(t), lakeHoles = lakesNow.length ? lakesNow.reduce((P, l) => (P.addPath(l.p), P), new Path2D()) : null;
     if (sl < -1 && SHELF_LV.length && !hideBox) {
+      if (lakeHoles) { c.save(); const cp = new Path2D(); cp.rect(-10, -10, W + 20, H + 20); cp.addPath(lakeHoles); c.clip(cp, 'evenodd'); }   // (the dry sea floor's sheet holds the land too: not under a lake)
       const lv = i => shelfP[i] || (shelfP[i] = geoP(SHELF_LV[i].geo));
       // the deepest level already reached is drawn in full; the next one fades in
       const drop = -sl; let k = -1; while (k + 1 < SHELF_LV.length && SHELF_LV[k + 1].m <= drop) k++;
@@ -2322,6 +2337,7 @@ void main() {
         [[1.5, 0.85], [1.0, 0.75], [0.65, zoom > 1.6 ? 0.6 : 0.45]].forEach(([w, a], i) => { c.globalAlpha = a; c.lineWidth = w * zw; c.stroke(shelfRvP[i]); });
       }
       c.globalAlpha = 1;
+      if (lakeHoles) c.restore();
     }
 
     // ── the wake: a pale ghost of where the land was a moment ago, fading like a long exposure ──
@@ -2349,10 +2365,11 @@ void main() {
     //    They are drawn only once the view and the moment have rested for WL_WAIT: frames between steps of a zoom or a scrub, or
     //    while time plays, leave them out (they cost a phone a third more per frame), and one more frame brings them in.
     if (!lite && wlOn && bd().sea !== 'none' && !timeMoving()) {
-      const coast = sea && sea.snap ? [sea.L] : shelfNow ? [lp, shelfNow] : [lp], key = [vk, t, sea ? sea.snap : '', shelfNow ? 1 : 0].join('|'), now = performance.now();
+      const coast = (sea && sea.snap ? [sea.L] : shelfNow ? [lp, shelfNow] : [lp]).concat(lakeHoles ? [lakeHoles] : []), now = performance.now();
+      const key = [vk, t, sea ? sea.snap : '', shelfNow ? 1 : 0, lakesNow.map(l => l.k.id + l.lv).join()].join('|');
       if (key !== wlSeen) { wlSeen = key; wlSeenAt = now; clearTimeout(wlTimer); wlTimer = setTimeout(() => { dirty = true; schedule(); }, WL_WAIT + 30); }
       else if (now - wlSeenAt >= WL_WAIT) {
-        const wl = waterlines(coast, key);
+        const wl = waterlines(coast, key, lakeHoles);
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = sea ? 1 - 0.25 * (1 - sea.k) : 1; c.imageSmoothingEnabled = true; c.drawImage(wl, 0, 0, canvas.width, canvas.height); c.restore();
       }
     }
@@ -2507,6 +2524,9 @@ void main() {
       }
     }
 
+    // the lakes of the past, cut out last, so nothing drawn on the land (today's smaller lake, rivers, colour) covers them
+    // (with a solid colour: what erases is the colour's own opacity, and the last one set may be the ice's fading gradient)
+    if (lakeHoles) { L.setTransform(dpr, 0, 0, dpr, 0, 0); L.globalCompositeOperation = 'destination-out'; L.globalAlpha = 1; L.fillStyle = '#000'; L.fill(lakeHoles); L.globalCompositeOperation = 'source-over'; }
     // ── soft effects, built at quarter size (cheap) ──
     const qw = q[0].width, qh = q[0].height;
     const Q = i => { const x = qc[i]; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, qw, qh); return x; };
@@ -2532,7 +2552,14 @@ void main() {
     // Plate pieces overlap along their seams, so stroking every piece and
     // then laying the merged land on top leaves ink only on true coasts.
     const vInk = sea && sea.snap ? 0 : 1;
-    if (vInk > 0) { c.globalAlpha = vInk; c.strokeStyle = 'rgba(52,30,10,0.95)'; c.lineWidth = det ? 2.2 : 2.6; c.lineJoin = 'round'; c.stroke(det ? det.ink : lp); c.globalAlpha = 1; }
+    if (vInk > 0) {
+      c.globalAlpha = vInk; c.strokeStyle = 'rgba(52,30,10,0.95)'; c.lineWidth = det ? 2.2 : 2.6; c.lineJoin = 'round';
+      // (a lake would show the joins between plate blocks, which the merged land normally hides: the ink keeps out of it)
+      if (lakeHoles) { c.save(); const cp = new Path2D(); cp.rect(-10, -10, W + 20, H + 20); cp.addPath(lakeHoles); c.clip(cp, 'evenodd'); }
+      c.stroke(det ? det.ink : lp);
+      if (lakeHoles) { c.restore(); c.stroke(lakeHoles); }
+      c.globalAlpha = 1;
+    }
     if (sea && sea.snap) {                         // the coast is the edge of the land as drawn: a dark rim, a little wider than it
       if (!inkCv) { inkCv = document.createElement('canvas'); ictx = inkCv.getContext('2d'); }
       if (inkCv.width !== land.width || inkCv.height !== land.height) { inkCv.width = land.width; inkCv.height = land.height; }
@@ -2585,7 +2612,7 @@ void main() {
     }
     c.lineWidth = 1.6; c.strokeStyle = bd().rim; c.stroke(sphere);
 
-    curSea = sea;
+    curSea = sea; curLakes = lakeHoles;
     drawOverlays(c, t, lp);
 
     // one sheet of grain over everything
@@ -2685,11 +2712,12 @@ void main() {
   const boxes = [], mboxes = [];
   const free = (bs, x, y, w, h) => { for (const b of bs) if (x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]) return false; return true; };
   let curLand = null;
-  let curSea = null;
+  let curSea = null, curLakes = null;                  // the lakes of the past cut out of the land this frame: water, not land
   /* is the land drawn here? In deep time that is today's land the sea maps leave, or the maps' own land */
   function onLand(x, y) {
     if (!curLand) return false;
     const X = x * dpr, Y = y * dpr;
+    if (curLakes && ctx.isPointInPath(curLakes, X, Y)) return false;
     if (curSea && curSea.snap) return ctx.isPointInPath(curSea.L, X, Y) || (ctx.isPointInPath(curLand, X, Y) && !ctx.isPointInPath(curSea.M, X, Y));
     return ctx.isPointInPath(curLand, X, Y);
   }
@@ -3467,6 +3495,13 @@ void main() {
       if (only === 'maps' && v === 3 && SEA.fos.get(s)?.has(k)) v = 2;      // the coast maps alone (tools/bench: the fossil layer is built from fossils)
       return v === 1 ? 'sea' : v === 2 ? 'land' : v === 3 ? 'reached' : 'none';
     },
+    /* Was a present-day place under one of the great lakes of the past at t? { id, name, level (m), area (km²) }, else null. */
+    lakeAt(lat, lon, t) {
+      for (const k of LAKES) { const s = k.stages.find(s => t <= s[0] && t >= s[1]); if (!s) continue; const L = k.levels[s[2]];
+        if (d3.geoContains(L.geo, [lon, lat])) return { id: k.id, name: k.name, level: s[2], area: L.area, full: s[2] === k.stages[0][2] }; }
+      return null;
+    },
+    _lakes: () => pastLakes(time).map(l => ({ id: l.k.id, level: l.lv })),
     /* Where the sea reached a present-day place at t only by its own animals' fossils: { digs, kinds: [words] }, else null. */
     seaFossils(lat, lon, t) {
       if (SEA.st !== 'ready' || seaFade(t) <= 0) return null;
@@ -3562,7 +3597,7 @@ void main() {
       return { landN, crack, where, w, h, dpr };
     },
     _labelsAt() {
-      const at = p => { if (!p) return null; const x = Math.round(p[0] * dpr), y = Math.round(p[1] * dpr); if (x < 0 || y < 0 || x >= land.width || y >= land.height) return null; return lctx.getImageData(x, y, 1, 1).data[3]; };
+      const at = p => { if (!p) return null; const x = Math.round(p[0] * dpr), y = Math.round(p[1] * dpr); if (x < 0 || y < 0 || x >= land.width || y >= land.height) return null; try { return lctx.getImageData(x, y, 1, 1).data[3]; } catch (e) { return null; } };   // (a page opened from a file cannot read pixels drawn from its tiles)
       const out = [];
       for (const L of layers.labels) { if (time > L.from || time < L.to) continue; const ll = locate(L.at, time), p = ll && project(ll); out.push({ kind: 'land', text: L.text, x: p && p[0], y: p && p[1], land: at(p), sea: api.seaAt(L.at.lat, L.at.lon, time), shown: !!p && !(curSea && curSea.snap && !onLand(p[0], p[1]) && !onShelf(p[0], p[1])) }); }
       for (const O of layers.oceans) { if (time > O.from || time < O.to) continue; const a = locate(O.a, time), b = locate(O.b, time); if (!a || !b) continue; const m = d3.geoInterpolate(a, b)(O.k ?? 0.5), p = project(m); out.push({ kind: 'ocean', text: O.text, x: p && p[0], y: p && p[1], land: at(p), shown: !!p && !onLand(p[0], p[1]) }); }

@@ -11163,5 +11163,78 @@
 ],
 "first": "",
 "title_expected": "Stratigraphy and paleobiology of the Upper Cretaceous–Lower Paleogene sediments from the Trans-Saharan Seaway in Mali"
+},
+"armitage2015": {
+"doi": "10.1073/pnas.1417655112",
+"title": "West African monsoon dynamics inferred from abrupt fluctuations of Lake Mega-Chad",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2015,
+"authors": [
+"Armitage",
+"Bristow",
+"Drake"
+],
+"type": "journal-article",
+"targets": [
+"m:lakes",
+"n:megachad"
+],
+"first": "",
+"title_expected": "West African monsoon dynamics inferred from abrupt fluctuations of Lake Mega-Chad"
+},
+"leblanc2006": {
+"doi": "10.1016/j.palaeo.2006.01.003",
+"title": "Reconstruction of Megalake Chad using Shuttle Radar Topographic Mission data",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2006,
+"authors": [
+"Leblanc",
+"Favreau",
+"Maley",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:lakes",
+"n:megachad"
+],
+"first": "",
+"title_expected": "Reconstruction of Megalake Chad using Shuttle Radar Topographic Mission data"
+},
+"quade2018": {
+"doi": "10.1017/qua.2018.46",
+"title": "Megalakes in the Sahara? A Review",
+"journal": "Quaternary Research",
+"year": 2018,
+"authors": [
+"Quade",
+"Dente",
+"Armon",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:lakes"
+],
+"first": "",
+"title_expected": "Megalakes in the Sahara? A Review"
+},
+"drake2022": {
+"doi": "10.1016/j.quascirev.2021.107318",
+"title": "Sedimentary and geomorphic evidence of Saharan megalakes: A synthesis",
+"journal": "Quaternary Science Reviews",
+"year": 2022,
+"authors": [
+"Drake",
+"Candy",
+"Breeze",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:lakes"
+],
+"first": "",
+"title_expected": "Sedimentary and geomorphic evidence of Saharan megalakes: A synthesis"
 }
 }

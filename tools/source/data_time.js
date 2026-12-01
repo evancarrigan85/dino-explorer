@@ -208,6 +208,7 @@ const EVENTS = [
   [0.018, 4, '🌊', 'The Missoula floods', 'An ice dam in Idaho breaks again and again, and floods from a lake in Montana carve the Channeled Scablands of Washington.', 'missoula'],
   [0.0129, 5, '❄️', 'A sudden cold snap', 'The Younger Dryas: a 1,200-year return to near-glacial cold.'],
   [0.0117, 3, '🌾', 'The Holocene begins', 'The climate steadies; within a few centuries people in the Fertile Crescent are farming.'],
+  [0.0115, 4, '🌊', 'Lake Mega-Chad', 'The monsoon rains reach deep into the Sahara. Lake Chad rises until it spills over to the Atlantic: a freshwater lake as big as the Caspian Sea, until about 5,000 years ago. Its old beaches still show from space.', 'megachad'],
   [0.0082, 5, '🌊', 'Britain becomes an island', 'Rising seas drown Doggerland, the plain that joined it to Europe.'],
   [0.0077, 5, '🌋', 'Mount Mazama erupts', 'A volcano in what is now Oregon blows apart. Its collapsed top fills with water and becomes Crater Lake.', 'mazama'],
   [0.0045, 5, '🏛', 'The pyramids', 'Built while the last woolly mammoths were still alive on Wrangel Island.'],

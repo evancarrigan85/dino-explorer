@@ -549,6 +549,22 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       WorldMap.resetView(); await new Promise(r => setTimeout(r, 300)); WorldMap._draw(); const far = WorldMap._water().shells; WorldMap.setMotion(true);
       return { near, far, key: /ripples/.test(document.getElementById('mnLong').textContent) && /shells: sea creatures/.test(document.getElementById('mnLong').textContent) }; });
     ok('fossil seas: close up each spot has its shell, far out none, and the map’s key names both ripples and shells', r.near >= 3 && r.far === 0 && r.key, JSON.stringify(r)); }
+  // the great lakes of the past (tools/build_lakes.py; Evan, 1 Dec 2026: "Was there African inland seas in last million years?"):
+  // Lake Mega-Chad at its 325 m overflow 11,500–5,000 years ago, falling in steps to ~4,700, and a 290 m lake about 3,000 years ago
+  { const r = await p.evaluate(async () => {
+      const at = t => { const k = WorldMap.lakeAt(13.3, 14.1, t); return k ? k.level : 0; };
+      const lv = [0.0125, 0.011, 0.008, 0.0051, 0.0049, 0.0048, 0.004, 0.003, 0.002].map(at), kano = WorldMap.lakeAt(12, 8.5, 0.008), bodele = WorldMap.lakeAt(17, 18, 0.008);
+      closeFact(); WorldMap.setMotion(false); setTime(0.008); WorldMap.setMode('flat'); WorldMap.resetView(); await new Promise(r => setTimeout(r, 600)); WorldMap._draw();
+      const L0 = WorldMap._labelsAt().find(l => l.text === 'Lake Mega-Chad'); WorldMap.zoomAt(L0.x, L0.y, 5); await new Promise(r => setTimeout(r, 2500)); WorldMap._draw();
+      const L1 = WorldMap._labelsAt().find(l => l.text === 'Lake Mega-Chad'), drawn = WorldMap._lakes();
+      setPin(13.3, 14.1, 'Lake Chad', true); await new Promise(r => setTimeout(r, 300)); const pin = document.getElementById('pinCard').innerText; setPin(null);
+      setTime(0.004); WorldMap._draw(); const later = WorldMap._lakes(); WorldMap.resetView(); WorldMap.setMotion(true); setTime(150);
+      return { lv, kano, bodele: bodele && bodele.level, L1, drawn, later, pin: pin.slice(0, 400) }; });
+    ok('lakes: Lake Mega-Chad covers Lake Chad at 325 m from 11,500 to 5,000 years ago, falls in steps, is gone by 4,000 and back at 290 m about 3,000 years ago', JSON.stringify(r.lv) === JSON.stringify([0, 325, 325, 325, 300, 290, 0, 290, 0]) && !r.kano && r.bodele === 325, JSON.stringify(r));
+    ok('lakes: the lake is drawn as water, named in it, and the pin card says what it was', r.drawn.length === 1 && r.drawn[0].level === 325 && r.later.length === 0 && r.L1 && r.L1.shown && /Lake Mega-Chad/.test(r.pin) && /Caspian Sea/.test(r.pin) && /Green Sahara/.test(r.pin), JSON.stringify(r)); }
+  ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
+    const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');
+    return /Lakes of the past/.test(t) && /325 m/.test(t) && /Leblanc/.test(t) && /Quade/.test(t) && /Drake/.test(t) && !!ev && /Armitage/.test(srcHTML('n:megachad')) && /Quade/.test(srcHTML('m:lakes')); }));
   await p.evaluate(() => { setTime(90); setPin(39, -98.4, 'Kansas', true); }); await p.waitForTimeout(200);
   ok('seas: a pin in Kansas at 90 Ma says it lay under the sea', await p.evaluate(() => /under the sea/.test(document.getElementById('pinCard').innerText)));
   await p.evaluate(() => { setTime(200); }); await p.waitForTimeout(150);

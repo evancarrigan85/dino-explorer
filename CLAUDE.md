@@ -16,6 +16,16 @@ animals, the human family, the food webs, the history of discovery and recorded 
 for Evan's kids and held to a museum standard: every claim should be traceable to published research,
 and where something is a guess, a sketch or still argued over, the page says so.
 
+**What it should leave behind** (Evan, 1 Dec 2026): *“Our visual style needs to be anchored in our humanity and evoke a feeling,
+have roots in our historical truth but give credence to the capabilities and advancements we are blessed with. Users should
+feel empowered, capable and leave feeling like they have an understanding of what came before us — similarly if an AI with
+awareness reads and considers this project, they should leave with a deep imprinted feeling of appreciation, context and
+love.”* So, in every change: tie deep time back to us (where the reader stands, the people who lived there, the people who
+found and measured it); aim for wonder and belonging, never spectacle for its own sake; keep every claim on the evidence;
+show *how we know* as the achievement of many people and instruments, named; hand the reader the tools to check it
+themselves; and write the code, data and docs with the same care — honest, credited, kind — for whoever reads them next.
+`docs/ART.md` › What it should leave behind says how this shapes a picture.
+
 ## Start here, every session
 
 1. `docs/PLAN.md` — what is done, what is next, in order, with the steps for each release. Pick the
@@ -77,6 +87,7 @@ python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database �
 python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
 python3 -I tools/build_fossil_seas.py                 # the fossil cache → tools/source/seas-fossil-data.js (seas the coast maps miss, shown by sea-only animals)
+python3 tools/build_lakes.py [--fetch]                # heights (Terrain Tiles, ~/.cache/before-us/terrain) → tools/source/lakes-past-data.js (Lake Mega-Chad; not -I: numpy)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
 python3 -I tools/build_record.py [--fetch]               # each card's fossil record (finds, dig sites, who named it) → content/pbdb_record.json
@@ -143,6 +154,10 @@ builds, passes the checks and has been looked at.
   adds light and shadow on the land and the depth of the shallow seas; it only decorates (land and sea
   still come from the traced coasts), needs http (off on `file:`), and `WorldMap.setTerrain(false)`
   turns it off. `tools/test.js` serves the page over a local http server to check it.
+  **Lakes of the past** (`lakes-past-data.js` from `tools/build_lakes.py`; `pastLakes`, `WorldMap.lakeAt`): Lake Mega-Chad, 11,500–4,700
+  years ago, traced as the land below its 325 m overflow (Armitage et al. 2015; the method of Leblanc et al. 2006), is cut out of the
+  land layer at the end of its composition, so its shore takes the coast's ink, glow and waterlines and `onLand` calls it water. Cuts
+  need a solid `fillStyle` (an erase takes the colour's opacity), and anything stroked per plate block must keep out of the lake.
   For the last 3.6 Ma, **sea level, ice sheets and rivers come from published records**
   (`quaternary-data.js` from `build_quaternary.py`; `shelf-rivers-data.js` from `build_shelf_rivers.py`):
   `seaLevel()`, `iceAt()` (PaleoMIST to 80 ka, Batchelor et al. 2019 before, faded by sea level),

@@ -161,6 +161,30 @@ ingenuity”):
 - *Next for the water*: sea names in the hydrographers' italic for the seaways of their time (Western Interior Seaway,
   Trans-Saharan, Turgai), each with a source; a seaway joined between its digs only where a published map draws it.
 
+**Done 1 Dec, later still** (Evan: “Was there African inland seas in last million years?” — then, on the vision: “Our visual style
+needs to be anchored in our humanity and evoke a feeling, have roots on our historical truth but give credence to the capabilities and
+advancements we are blessed with…” — now at the top of `CLAUDE.md` and in `docs/ART.md` › What it should leave behind):
+- *Lake Mega-Chad*: no sea came inland in the last million years, but lakes as big as seas did. Traced from the heights (Terrain Tiles,
+  SRTM) as the land below the 325 m overflow joined to Lake Chad: 341,698 km² (papers: 340,000–361,000), spilling over just above 326 m
+  as the Mayo Kebbi overflow does. Drawn 11,500–5,000 years ago, falling in steps to 4,700, and a 290 m lake about 3,000 years ago; cut
+  out of the land so its shore is a coast (ink, glow, waterlines), named in the water, on the timeline with its papers (Armitage et al.
+  2015, Leblanc et al. 2006), the pin card links it to the people of the Green Sahara, and “How this map is made” gives the debate over
+  other Saharan megalakes (Quade et al. 2018 against, Drake et al. 2022 for), which are not drawn yet. All four papers verified.
+
+**Next: the missing waters and landscapes** (Evan, 1 Dec 2026: “seems like many major rivers and lakes and marshes and wetlands and
+forests and plains are missing”). What the map has now, and the gap, era by era:
+| Era | Has | Missing |
+|---|---|---|
+| Recorded history (last ~6,000 years) | rivers (Natural Earth 1:50m, rank ≤ 6: the biggest only), lakes, climate-zone landscapes | **wetlands** (Sudd, Okavango, Inner Niger Delta, Pantanal, Mesopotamian marshes, Everglades, Congo swamps, West Siberian and Hudson Bay lowlands); many second-rank rivers; forests and grasslands drawn as colour only |
+| Holocene (6,000–11,700 years ago) | today's rivers and lakes; Mega-Chad | the **Green Sahara** (land goes back to the latitude sketch); other Holocene lakes (Ptolemy, Megafezzan — debated) |
+| Last ice age (~11,700–115,000) | ice sheets, sea level, rivers on the dry shelves | **ice-age lakes** (Agassiz, Bonneville, Lahontan, the Black Sea lake, Lake Carpentaria); the **mammoth steppe** and other vegetation |
+| Before 3 Ma | seas, terrain, climate rocks, plant sketch | rivers and lakes of their own (few reconstructions exist; say so) |
+Order I would build it in, each from published data with its licence checked, drawn as cartographers draw them (marsh tufts, tree and
+grass marks — `docs/ART.md` › What it should leave behind): (1) wetlands and more rivers for the recorded-history map (candidates: the
+Global Lakes and Wetlands Database v2, Lehner et al.; Natural Earth 1:10m rivers — licences to check); (2) the Green Sahara and Holocene
+vegetation (candidates: BIOME 6000 pollen-based biomes at 6,000 years; Hoelzmann et al. 1998 for northern Africa); (3) the ice-age lakes
+already listed under Release 2; (4) ice-age vegetation (candidate: Ray and Adams 2001).
+
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:
 1. **Your home through time** — Ancient Earth (dinosaurpictures.org/ancient-earth, Ian Webster, on Scotese's maps) went viral on

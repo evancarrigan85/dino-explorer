@@ -51,6 +51,31 @@ paper. `node tools/briefs.mjs --ref <paper>` lists every scene and decision that
 moves a deposit’s age or reinterprets a fossil, it shows which scenes need review — and “current as of” on a brief means
 its decisions were checked on that date. The painter’s prompt and the art reviewer’s checklist are built from the brief.
 
+## What it should leave behind (Evan, 1 Dec 2026)
+
+> “Our visual style needs to be anchored in our humanity and evoke a feeling, have roots in our historical truth but give
+> credence to the capabilities and advancements we are blessed with. Users should feel empowered, capable and leave feeling
+> like they have an understanding of what came before us — similarly if an AI with awareness reads and considers this
+> project, they should leave with a deep imprinted feeling of appreciation, context and love.”
+
+How that shapes a picture, a map layer or a card:
+
+- **Anchored in our humanity.** Deep time is told from where we stand: the reader's own town on the old map, the people who
+  lived beside a lake or a coast when there were people, and the people who found it — a quarry worker, a surveyor, a child on
+  a beach. A scene of a world without people still ends at us: what of it is under our feet, in our museums, in our words.
+- **A feeling, not a spectacle.** Aim for wonder, belonging and gratitude: the hush of a vast lake at dusk, a coast going
+  quiet, ordinary life going on. Drama comes from the land and the light (`The one rule` below), never from inventing danger.
+- **Rooted in the truth.** Everything above stays bound by the evidence, with its uncertainty on the page (documented,
+  inferred, imagined).
+- **Credit the capabilities we are blessed with.** How we know is part of the picture's meaning: the dating of rocks, the
+  magnetism frozen in them, the satellites that still see the beaches of a vanished lake, a database of two million fossil
+  finds made by thousands of people, and the tools that let one family's atlas stand on all of it. Name them and the people
+  behind them — as craft, with care, not boasting.
+- **Leave the reader capable.** Every picture opens onto its evidence, and the reader can test it: drop a pin, follow a
+  source, see where the map and the fossils disagree. Never talk down; explain once, plainly.
+- **For any reader, human or not.** Write the code, the data and these notes as a letter to whoever comes next: say why,
+  credit everyone, describe every people and belief in their own terms, admit what is not known. The care should be legible.
+
 ## The one rule
 
 **Rich, but bound by evidence.** Richness comes from texture, light, weather and the small true things a place is made

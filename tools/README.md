@@ -115,6 +115,21 @@ lines following every coast out to sea, as on the engraved atlases of the 1800s)
 and moment (`waterlines()`: the coast stroked wide, less the coast stroked a little narrower, outermost first,
 the land cut out), at the page's own scale, only once the view has rested 0.4 s (`WL_WAIT`).
 
+### Lakes of the past
+
+```
+python3 tools/build_lakes.py [--fetch]      # numpy + Pillow (user site-packages, so not -I); --fetch gets missing height tiles once
+```
+
+Heights: Terrain Tiles on the AWS Registry of Open Data ('terrarium' PNGs, zoom 7, ~1.2 km a pixel; SRTM and other public-domain
+elevation models), cached in `~/.cache/before-us/terrain/7/x/y.png`. For each lake (`LAKES`), the land joined to a seed (today's Lake
+Chad) and lying below each level is flood-filled (4-connected), its area summed pixel by pixel, arms narrower than ~5 km removed for
+the drawing (an opening of 2 pixels, then only the water joined to the seed), traced (marching squares), thinned to 0.012° and wound
+for d3. The build checks the lake against its papers: Mega-Chad at 325 m must cover 300,000–380,000 km² (traced: 341,698; Leblanc et al.
+2006: ~340,000; Armitage et al. 2015: 361,000) and the basin must spill over between 325 and 330 m (it does above 326: the Mayo Kebbi
+overflow). `assemble.mjs` checks every outline with d3's own area (a ring wound the wrong way would hold the whole globe). Stages map
+time to a level: 325 m 11.5–5.0 ka, the fall in steps (310, 300, 290 m) to 4.7 ka, and 290 m about 3.0 ka.
+
 ### The sea its own animals show
 
 ```

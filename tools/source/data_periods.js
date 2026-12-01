@@ -76,6 +76,7 @@ const OCEANS = [
   ['South Atlantic', [-12, -38], [-12, 13], 120, 0, 14, 0.5],
   ['Indian Ocean', [-19, 47], [-25, 114], 110, 0, 20, 0.5],
   ['Southern Ocean', [-37, 140], [-67, 140], 45, 0, 12, 0.5],
+  ['Lake Mega-Chad', [12.6, 13.6], [13.8, 15.4], 0.0115, 0.0047, 11, 0.5],      // tools/build_lakes.py: named in the water while it is there
 ];
 // The world ocean is labelled wherever open water is widest at that moment.
 const SUPEROCEAN = [['Panthalassa', 720, 175], ['Pacific Ocean', 175, 0]];
