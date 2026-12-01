@@ -74,6 +74,8 @@ python3 -I tools/verify_refs.py --audit               # re-fetch every stored DO
 node tools/bench/bench.js [--update]                  # score the map against independent evidence
 node tools/briefs.mjs [--ref <paper>]                 # reconstruction briefs: decisions by status; what rests on a paper
 python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database → tiles/fossils (fetch ~350 MB once into ~/.cache/before-us/pbdb)
+python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)
+python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
 cd app && npm run dev                                 # the new app (Step 3), at http://localhost:5173/#/site/kemkem
@@ -137,7 +139,9 @@ builds, passes the checks and has been looked at.
 - **Speed rules (`docs/REBUILD.md` › Step 1; measure with `node tools/perf/perf.js`).** The seas outlines are traced and
   thinned in a Web Worker (`SW`, built from the page’s own `seaTrace`/`seaThin`/`thinRing`/`ringArea` source, so those
   functions must stay self-contained); frames drawn by the loop (`seaLoop`) may show a nearby stage until the right one
-  arrives, anything else traces on the spot, so `WorldMap._draw()` is always exact. A hand on the timeline calls
+  arrives, anything else traces on the spot, so `WorldMap._draw()` is always exact. While the welcome covers the map
+  (`WorldMap.setHold`) it paints its first picture and one complete one (seas outline and terrain in, `prime()`), then rests;
+  a terrain map repaints only when it is one of the pair shown and both are in. A hand on the timeline calls
   `WorldMap.interact()` (light frames). Decorations run at ~30 fps only while `liveUntil` (14 s after a touch), then rest:
   **the page asks for no frames when nothing moves — keep it so.** Heavy first-time work (tying sites and rocks to plates)
   is done in idle moments (`warmSites`, `warmRocks`), never on the first frame that needs it.
@@ -157,6 +161,14 @@ builds, passes the checks and has been looked at.
   `body[data-sheet]`, the grip `#sheetGrip`): a tab tap opens it, the open tab or the grip lowers it, a drag snaps to the
   nearest height, and anything that takes over the map (stories, scenes, journeys, sites) calls `sheetDown()`. The map
   keeps its size whatever the sheet does, so the sheet never forces a redraw. Desktop has no sheet (`S.sheet` is null).
+- **The pin card (“Where was my town?”) answers from evidence** (`updatePinCard()` in `app.js`): latitude from the plates; climate
+  from the climate rocks of the time within 600 km of where the place lay then (`climateLine`, Boucot et al. 2013; today's
+  latitude belts only as a labelled guess); “Lived nearby” from the cards' sites; the **nearest real dig** from `tiles/finds`
+  (`findLine`; `tools/build_finds.py`), whose full record is asked of the Paleobiology Database only when the reader taps
+  (`digDetails`, the collection number alone).
+- **Every card is checked against the fossil record at build time**: dates and family against `content/pbdb_ages.json`
+  (`tools/build_ages.py --fetch`); a difference stops the build unless `content/ages_reviewed.json` gives its kind and why
+  (name clash, living, debated, to check). A card still “to check” says so on the page (`ageNote`, “Dates still to check”).
 - `app.js` holds the state `S`, the zoomable timeline, and one render function per tab:
   Life, Humans, Insights, Extinctions, Finds, Quiz, Geology. Map pins for a tab are built in
   `updatePlaces()`.

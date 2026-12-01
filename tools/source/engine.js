@@ -606,10 +606,14 @@ void main() {
       }
       for (const [k, n] of ec) if (n === 1) { edge[Math.floor(k / 65536)] = 1; edge[k % 65536] = 1; }
       Object.assign(TER, { nVert: nT * 3, tri, vp, P3, edge, st: 'ready' });
-      dirty = true; schedule();
+      const [a, b] = terShown(); terLoadMap(a); terLoadMap(b);     // their arrival paints the frame (a frame without them would be painted twice)
     }).catch(e => { TER.st = 'none'; TER.err = String(e && e.message || e); });
   }
   /* One map: elevation per pixel, and the direction its ground faces (from the triangles around it). */
+  /* The two terrain maps either side of the moment shown. A map that arrives for later (the next one along) paints nothing,
+     and the pair paints once, when both are in: on a slow phone each full frame is a third of a second. */
+  const terShown = () => { const x = Math.max(0, Math.min(TER.have.stages - 1.0001, time / TER.have.step)), a = Math.floor(x); return [a, Math.min(TER.have.stages - 1, a + 1)]; };
+  function terArrived(s) { const [a, b] = terShown(); if ((s === a || s === b) && !TER.busy.has(a) && !TER.busy.has(b)) { dirty = true; schedule(); } }
   function terLoadMap(s) {
     if (TER.maps.has(s) || TER.busy.has(s) || TER.st !== 'ready') return;
     TER.busy.add(s);
@@ -638,9 +642,9 @@ void main() {
         out[i * 4] = E[i]; out[i * 4 + 1] = N[i * 3] / L; out[i * 4 + 2] = N[i * 3 + 1] / L; out[i * 4 + 3] = N[i * 3 + 2] / L;
       }
       TER.maps.set(s, out); TER.busy.delete(s);
-      if (TER.maps.size > 14) for (const key of TER.maps.keys()) { if (TER.maps.size <= 14) break; if (!TER.pair.split(',').includes(String(key))) TER.maps.delete(key); }
-      dirty = true; schedule();
-    }).catch(() => { TER.busy.delete(s); TER.maps.set(s, null); });
+      if (TER.maps.size > 14) for (const key of TER.maps.keys()) { if (TER.maps.size <= 14) break; if (!TER.pair.split(',').slice(0, 2).includes(String(key))) TER.maps.delete(key); }
+      terArrived(s);
+    }).catch(() => { TER.busy.delete(s); TER.maps.set(s, null); terArrived(s); });
   }
   /* Draw one layer ('sea' or 'land') of the terrain for time t into TER.cv, the size of the map.
      Returns the canvas, or null when there is nothing to draw (yet). */
@@ -658,7 +662,7 @@ void main() {
     // one size for every layer (resizing a WebGL canvas reallocates it, which phones feel every frame); half-size layers
     // draw into a corner and are copied out at the end
     const FW = canvas.width, FH = canvas.height; if (cv.width !== FW || cv.height !== FH) { cv.width = FW; cv.height = FH; }
-    const pk = sA + ',' + sB;
+    const pk = sA + ',' + sB + ',' + (mA ? 'a' : '') + (mB ? 'b' : '');
     if (TER.pair !== pk && (mA || mB)) {               // the two maps either side of t
       TER.pair = pk;
       gl.bindTexture(gl.TEXTURE_2D, TER.tA); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, TEX_W, TER.th, gl.RGBA, gl.FLOAT, mA || mB);
@@ -898,7 +902,7 @@ void main() {
   let rotL = -20, rotP = -15;                 // globe view (centre lon/lat, negated)
   let centerLon = 0;                          // flat view central meridian
   let proj = null, baseScale = 1, baseT = [0, 0];
-  let dirty = true, raf = 0;
+  let dirty = true, raf = 0, hold = false, held = false;   // hold: something covers the whole map (the welcome); held: its one complete picture is painted
   let layers = { labels: [], markers: [], places: [], oceans: [], notes: [], superocean: [], sparks: [], regions: [], routes: [], rocks: [], fauna: [], pin: null, banner: null };
   let selected = null, hits = [], rings = [];
   let pal = null;
@@ -3063,7 +3067,22 @@ void main() {
   let fxTimer = 0;
   function schedule() { if (fxTimer) { clearTimeout(fxTimer); fxTimer = 0; } if (!raf) raf = requestAnimationFrame(tick); }
   function scheduleDeco() { if (!raf && !fxTimer) fxTimer = setTimeout(() => { fxTimer = 0; schedule(); }, 33); }
+  /* While the map is held, get ready what a complete picture needs, without painting: the seas outline of this moment
+     (in the worker) and the terrain mesh and maps. True once all of it is in. */
+  function prime() {
+    if (SEA.st !== 'ready') return false;
+    let ok = true;
+    if (seaFade(time) > 0 && seaWorker()) { const st = seaStep(time); if (!SEA.cache.has(st)) { ok = false; SW.want = st; seaNext(); } }
+    if (terOn && TER.have && TER.have.n === SEA.P.n && terGL()) {
+      if (TER.st === 'idle') { terLoadMesh(); ok = false; } else if (TER.st === 'loading') ok = false;
+      else if (TER.st === 'ready') { const [a, b] = terShown(); terLoadMap(a); terLoadMap(b); if (TER.busy.has(a) || TER.busy.has(b)) ok = false; }
+    }
+    return ok;
+  }
   function tick() {
+    // under the welcome the map paints its first picture, then one complete one once everything it needs is in, then rests
+    // (a phone spent 2.5 s repainting under it, one full frame for each piece of data that arrived)
+    if (hold && fullDraws) { if (held || !prime()) { raf = 0; return; } held = true; dirty = true; }
     raf = 0; seaLoop = true;
     try { if (dirty) { clearTimeout(settle); draw(); } else if (viewDirty && snap) drawQuick(); else drawFx(); }
     finally { seaLoop = false; }
@@ -3274,6 +3293,7 @@ void main() {
     select(key) { if (key !== selected) { selected = key; dirty = true; schedule(); } },
     hit(x, y) { for (const L of [faunaHits, hits]) for (let i = L.length - 1; i >= 0; i--) { const h = L[i]; if (Math.hypot(h.x - x, h.y - y) <= h.r) return h; } return null; },
     redraw() { dirty = true; schedule(); },
+    setHold(h) { h = !!h; if (h === hold) return; hold = h; held = false; if (!h) schedule(); },   // let go: paint only what changed meanwhile
     resize,
     stats: () => ({ families: fams.length, polygons: polys.length, ms: lastMs }),
     _draw: () => { lite = false; draw(); }, _drawLite: () => { lite = true; draw(); lite = false; },
@@ -3347,7 +3367,7 @@ void main() {
       gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return px[3];
     },
     _terShot(layer) { const cv = terDraw(time, layer, 1); return cv ? cv.toDataURL('image/png') : null; },
-    _ter() { return { st: TER.st, gl: !!TER.gl, err: TER.err || '', maps: [...TER.maps.keys()].filter(k => TER.maps.get(k)), drawn: TER.drawn, n: TER.nVert || 0 }; },
+    _ter() { return { st: TER.st, gl: !!TER.gl, err: TER.err || '', maps: [...TER.maps.keys()].filter(k => TER.maps.get(k)), drawn: TER.drawn, n: TER.nVert || 0, pair: TER.pair || '' }; },
     _sea() {
       const s0 = SEA.st === 'ready' ? seaStage(seaStep(time)) : null, s = s0 && { M: s0.M[0], L: s0.L[0] };
       if (!s) return { st: SEA.st, fade: seaFade(time) };

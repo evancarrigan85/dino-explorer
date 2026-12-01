@@ -39,8 +39,25 @@ tap there raises the sheet onto that card; a picked animal's site names no longe
 other pins step aside). Denver at 150 Ma now answers “Stegosaurus (20 km), Apatosaurus (20 km)” on desktop and phone.
 **Done 1 Dec**: the pin card's climate now comes from the climate rocks of the time within 600 km of where the place lay then
 (Boucot et al. 2013; `rocksNear`, `climateLine` in `app.js`) — Denver at 150 Ma: “dry: salt and desert crusts at 9 spots”;
-where no rocks are mapped (about half of places and times) today's latitude belt is shown as “only a guess”. Still open: the
-latitude range, the load block, and the three changes.
+where no rocks are mapped (about half of places and times) today's latitude belt is shown as “only a guess”.
+**Done 1 Dec, later** (Evan: “Proceed”):
+- *The load block*: the welcome screen covered the map while it repainted 7 times, once per piece of data that arrived
+  (~300 ms each on a phone slowed 4×). Now the map paints its first picture and one complete one under the welcome, then rests
+  (`WorldMap.setHold`, `prime()`); a terrain map that arrives for later no longer repaints; and the second terrain map of a
+  pair, which used to be left out until time moved, is used. Phone, welcome open: long tasks 2.4–2.7 s → 1.3 s, nothing after
+  the tap; link without the welcome: 9 frames → 7; idle busy 3.3% → 0.4% (desktop 7.2% → 1.8%).
+- *Change 2, the dates half*: every one-genus card (673) is checked against the Paleobiology Database at build time (dates,
+  and the family on the 15 cards with a family line); 10 differ, each with a reason in `content/ages_reviewed.json`: 1 name
+  clash (Qingshania), 1 living (horseshoe crab), 2 debated (Tully monster, Vetulicola), 6 **to check** — Giganotosaurus,
+  Mapusaurus, Argentinosaurus, Skorpiovenator (the database dates their finds 7–10 Myr older), Gigantoraptor (database
+  84–72 Ma, card 98–94) and Tiktaalik's family. Those six say so on their cards. Targets: settle each against a verified
+  source, then fix the card or the reason. Family lines *from* the database: not done — its ranked classification reads
+  badly for children (Dimetrodon: “Chordata › Osteichthyes › Cotylosauria”); a tree source (Open Tree of Life) would be needed.
+- *Change 3, smallest version*: the pin card names the nearest real dig of the moment (Denver 150 Ma: 20 km, Stegosaurus,
+  Allosaurus, Goniopholis and 1 more, in rock from a river), and a tap brings its record from the database (Lakes Quarry 5,
+  Morrison Formation, Brushy Basin Member, sandstone; Marsh 1877). Kid test still to run.
+Still open: the latitude range (change 1) — waiting for Evan's OK to download `V23_gapwap.xlsx` (16 KB, Zenodo 10727855,
+CC BY 4.0, the Vaes et al. 2023 polar wander path); then the bench score against it.
 
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:

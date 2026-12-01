@@ -1,0 +1,13 @@
+{
+  "_about": "Cards that differ from the Paleobiology Database (content/pbdb_ages.json, written by tools/build_ages.py), each with why. The build stops on a difference that is not listed here, and on an entry here that no longer differs. kind — 'name clash': the database has only another organism by this name; 'living': the animal lives today, and its few dated fossils are older; 'debated': the card itself says scientists disagree about what it was; 'to check': the card and the database disagree and nobody here has yet checked which is right against a verified source (the card says so on the page). Started 1 Dec 2026, after the Denver test.",
+  "Qingshania": { "kind": "name clash", "note": "The database's only Qingshania is a fish of 251–249 million years ago; the card's is an alga of about 1,630 million years ago from the Chuanlinggou Formation." },
+  "Horseshoe Crab": { "kind": "living", "note": "Limulus lives today (the card is about the living animal); the database's one dated fossil of it is 84–72 million years old." },
+  "Tullimonstrum (Tully monster)": { "kind": "debated", "note": "The database files it with the backboned animals (Chordata); the card keeps it among the invertebrates and says nobody agrees what it was." },
+  "Vetulicola": { "kind": "debated", "note": "The database files it with the chordates; the card keeps it among the invertebrates and says it may be on our side of the family tree, but not everyone agrees." },
+  "Giganotosaurus": { "kind": "to check", "note": "The database dates its finds 113–106 million years ago; the card says 99–95." },
+  "Mapusaurus": { "kind": "to check", "note": "The database dates its finds 110–106 million years ago; the card says 97–93." },
+  "Argentinosaurus": { "kind": "to check", "note": "The database dates its finds 110–106 million years ago; the card says 96–92." },
+  "Skorpiovenator": { "kind": "to check", "note": "The database dates its finds 110–106 million years ago; the card says 96–93." },
+  "Gigantoraptor": { "kind": "to check", "note": "The database dates its one find 84–72 million years ago; the card says 98–94." },
+  "Tiktaalik": { "kind": "to check", "note": "The database puts it in the family Panderichthyidae; the card's family line says Elpistostegidae." }
+}

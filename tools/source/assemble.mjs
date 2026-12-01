@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const SRC = new URL('.', import.meta.url).pathname, OUT = process.argv[2];
-const CONTENT = SRC + '../../content/';
+const CONTENT = process.env.BU_CONTENT || SRC + '../../content/';   // BU_CONTENT: tools/test.js checks that the build refuses broken content
 const readJSON = f => JSON.parse(fs.readFileSync(CONTENT + f, 'utf8'));
 const { HOMININS, MILESTONES } = require('./data_hominins.js');
 const T = require('./data_time.js');
@@ -51,6 +51,33 @@ for (const p of periods) for (const c of p.creatures) {
   for (const s of c.sites || []) if (!(Math.abs(s[0]) <= 90 && Math.abs(s[1]) <= 180 && typeof s[2] === 'string')) problems.push(c.name + ' bad site ' + JSON.stringify(s));
 }
 for (const h of HOMININS) for (const s of h.sites) if (!(Math.abs(s[0]) <= 90 && Math.abs(s[1]) <= 180)) problems.push(h.id + ' bad site');
+// ── each card against the fossil record (1 Dec, after the Denver test): its dates and family against the Paleobiology
+// Database (content/pbdb_ages.json, from tools/build_ages.py). A difference stops the build unless content/ages_reviewed.json
+// says why; a card whose difference is still 'to check' says so on the page (ageNote).
+const AGES = { checked: 0, kinds: {}, synonyms: 0 };
+{ const A = readJSON('pbdb_ages.json').cards, R = readJSON('ages_reviewed.json'), KINDS = ['name clash', 'living', 'debated', 'to check'];
+  for (const c of allC) {
+    const r = A[c.name], rv = R[c.name];
+    if (!r) { if (rv) problems.push(`${c.name}: listed in content/ages_reviewed.json but not in content/pbdb_ages.json`); continue; }
+    AGES.checked++;
+    const [asked, pname, , fa, la, phylum, , , family] = r, tol = Math.max(2, 0.04 * c.t[0]);
+    if (asked.replace('!', '') !== pname.split(' ')[0]) AGES.synonyms++;
+    const dates = asked.startsWith('!') ? `the fossil database has only a ${phylum} called ${asked.slice(1)}`
+      : c.t[1] > fa + tol ? `[${c.t}] is older than its oldest find in the fossil database (${fa} Ma)`
+      : c.t[0] < la - tol ? `[${c.t}] is younger than its youngest find in the fossil database (${la} Ma)` : '';
+    const fam = family && !/^NO_/.test(family) && c.taxonomy && !c.taxonomy.split(' › ').includes(family) ? `its family line leaves out ${family}, the fossil database’s family for it` : '';
+    const issue = [dates, fam].filter(Boolean).join('; ');
+    if (issue && !rv) problems.push(`${c.name}: ${issue} — fix the card, or say why in content/ages_reviewed.json`);
+    else if (!issue && rv) problems.push(`${c.name}: agrees with the fossil database now — take it out of content/ages_reviewed.json`);
+    else if (rv) {
+      if (!KINDS.includes(rv.kind) || !rv.note) problems.push(`${c.name}: content/ages_reviewed.json needs a kind (${KINDS.join(', ')}) and a note`);
+      AGES.kinds[rv.kind] = (AGES.kinds[rv.kind] || 0) + 1;
+      if (rv.kind === 'to check') c.ageNote = (dates ? `The Paleobiology Database, a shared list of fossil finds, dates its fossils ${fa}–${la} million years ago; this card says ${c.t[0]}–${c.t[1]}.`
+        : `The Paleobiology Database, a shared list of fossil finds, puts it in a different family, ${family}.`) + ' Which is right has not been checked here yet.';
+    }
+  }
+  for (const k of Object.keys(R)) if (!k.startsWith('_') && !allNames.has(k)) problems.push('content/ages_reviewed.json: no animal named ' + k);
+}
 // ── geology cards ── (content/geology.json)
 const geo = readJSON('geology.json');
 
@@ -314,7 +341,11 @@ const relief = fs.readFileSync(SRC + 'relief-data.js', 'utf8').trim();
 const landcover = fs.readFileSync(SRC + 'landcover-data.js', 'utf8').trim();
 const rocks = fs.readFileSync(SRC + 'rocks-data.js', 'utf8').trim();
 const seas = fs.readFileSync(SRC + 'seas-data.js', 'utf8').trim();
-const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'fossils-index.js', 'utf8').trim();
+const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'fossils-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'finds-index.js', 'utf8').trim();
+{ // every square of dig sites the index promises must be beside the page (tools/build_finds.py)
+  const fh = JSON.parse(fs.readFileSync(SRC + 'finds-index.js', 'utf8').match(/FINDS_HAVE = (\{.*\});/)[1]);
+  for (const i of fh.tiles) { const f = SRC + '../../tiles/finds/t' + String(i).padStart(3, '0') + '.bin'; if (!fs.existsSync(f)) problems.push('missing dig-site square ' + f + ' (run tools/build_finds.py)'); }
+}
 { // every slice of fossil finds the index promises must be beside the page
   const fh = JSON.parse(fs.readFileSync(SRC + 'fossils-index.js', 'utf8').match(/FOSSIL_HAVE = (\{.*\});/)[1]);
   for (let k = 0; k < fh.slices; k++) { const f = SRC + '../../tiles/fossils/f' + String(k * fh.step).padStart(3, '0') + '.bin'; if (!fs.existsSync(f)) problems.push('missing fossil slice ' + f + ' (run tools/build_fossils.py)'); }
@@ -415,5 +446,6 @@ ${app}
 </html>
 `;
 fs.writeFileSync(OUT, html);
+console.log(`card dates: ${AGES.checked} cards checked against the fossil database (${AGES.synonyms} under another name there); differ, with reasons: ${Object.entries(AGES.kinds).map(([k, v]) => v + ' ' + k).join(', ') || 'none'}`);
 console.log(`animals ${total} (${periods.map(p => p.id.slice(0, 4) + ':' + p.creatures.length).join(' ')} + ${HOMININS.length} hominins) · dinosaurs ${periods.flatMap(p => p.creatures).filter(c => c.g === 'dino').length} · page ${(html.length / 1024).toFixed(0)} KB`);
 if (problems.length) { console.log('PROBLEMS:\n  ' + problems.join('\n  ')); process.exitCode = 1; }

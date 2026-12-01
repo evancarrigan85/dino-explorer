@@ -115,6 +115,15 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   { const sn = await p.evaluate(() => { select('stegosaurus', { keep: true }); WorldMap._draw(); const b = WorldMap._siteNames(); select(null); return b; });
     const hit = (x, y) => x[0] < y[0] + y[2] && x[0] + x[2] > y[0] && x[1] < y[1] + y[3] && x[1] + x[3] > y[1];
     ok('a picked animal’s site names never overlap (Morrison, Cañon City and Como Bluff used to pile up)', sn.length >= 1 && sn.every((x, i) => sn.every((y, j) => i >= j || !hit(x, y))), JSON.stringify(sn)); }
+  // each card against the fossil record (1 Dec): the build stops on a card that differs from the Paleobiology Database without a reason
+  { const fs = require('fs'), os = require('os'), path = require('path'), { spawnSync } = require('child_process'), root = path.join(__dirname, '..');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bu-content-')); fs.cpSync(path.join(root, 'content'), tmp, { recursive: true });
+    const jf = path.join(tmp, 'animals', 'jurassic.json'), J = JSON.parse(fs.readFileSync(jf, 'utf8')), st = J.find(c => c.name === 'Stegosaurus');
+    st.t = [300, 290]; st.taxonomy = 'Dinosauria › Saurischia › Ornithischia › Stegosauria'; fs.writeFileSync(jf, JSON.stringify(J));
+    const run = spawnSync(process.execPath, [path.join(root, 'tools/source/assemble.mjs'), path.join(tmp, 'out.html')], { env: Object.assign({}, process.env, { BU_CONTENT: tmp + '/' }), encoding: 'utf8' });
+    fs.rmSync(tmp, { recursive: true, force: true });
+    ok('build: refuses a card dated outside its fossil record, and a family line with two sister branches', run.status === 1 && /Stegosaurus: \[300,290\] is older than its oldest find in the fossil database/.test(run.stdout) && /Stegosaurus: its family line puts Saurischia and Ornithischia in one line/.test(run.stdout), (run.stdout || '').slice(-600) + (run.stderr || '').slice(-300)); }
+  ok('a card whose dates differ from the fossil database says so on the page, and one that agrees does not', await p.evaluate(() => /Paleobiology Database.*dates its fossils 113.2–106.3 million years ago; this card says 99–95\. Which is right has not been checked here yet/.test(BY_KEY.giganotosaurus.ageNote || '') && !BY_KEY.stegosaurus.ageNote && /Dates still to check/.test(cardHTML(BY_KEY.giganotosaurus, true)) && !/Dates still to check/.test(cardHTML(BY_KEY.stegosaurus, true))));
   ok('no family line puts one dinosaur branch inside the other (Saurischia, Ornithischia)', await p.evaluate(() => !ALL.some(c => c.taxonomy && /Saurischia/.test(c.taxonomy) && /Ornithischia/.test(c.taxonomy)) && /^Dinosauria › Ornithischia › Stegosauria/.test(BY_KEY.stegosaurus.taxonomy)));
   ok('tapping land maps back to today', await p.evaluate(() => { setTime(0); WorldMap._draw(); const cv = document.getElementById('mapCanvas').getBoundingClientRect(); for (let i = 0; i < 400; i++) { const x = cv.width * (0.2 + 0.6 * ((i * 37) % 100) / 100), y = cv.height * (0.25 + 0.5 * ((i * 61) % 100) / 100); const q = WorldMap.pickPresent(x, y); if (q) { const back = WorldMap.locate(WorldMap.attach(q.lat, q.lon, 0), 0); return Math.abs(back[1] - q.lat) < 0.5; } } return false; }));
   await p.evaluate(() => setPin(null));
@@ -721,6 +730,28 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('terrain: sea depth where the seaway was (Kansas), relief on dry land (South Africa)', tp[0] > 200 && tp[1] > 200, JSON.stringify(tp));
     const shelf = await p.evaluate(() => { WorldMap._draw(); const a = WorldMap._px(39, -98.4).rgb; WorldMap.setTerrain(false); WorldMap._draw(); const b = WorldMap._px(39, -98.4).rgb; WorldMap.setTerrain(true); WorldMap._draw(); return [a, b]; });
     ok('terrain: switching it off gives the plain map back, and on draws something different', shelf[0].join() !== shelf[1].join(), JSON.stringify(shelf));
+    ok('terrain: both maps either side of the moment are in use (the second to arrive used to be left out)', /,ab$/.test((await p.evaluate(() => WorldMap._ter())).pair), JSON.stringify(await p.evaluate(() => WorldMap._ter())));
+    // the welcome holds the map (1 Dec: a phone spent 2.5 s repainting under it, one full frame per piece of data that arrived)
+    { const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), q = await c2.newPage();
+      await q.goto('http://127.0.0.1:' + srv.address().port + '/dino-explorer.html');
+      await q.waitForFunction(() => WorldMap._ter().maps.length >= 2, null, { timeout: 15000 }).catch(() => {}); await q.waitForTimeout(400);
+      await q.waitForTimeout(1500);
+      const h = await q.evaluate(() => ({ door: document.body.classList.contains('door-open'), draws: WorldMap._fullDraws(), ter: WorldMap._ter() }));
+      await q.tap('.door-skip'); await q.waitForTimeout(600);
+      const h2 = await q.evaluate(() => WorldMap._fullDraws());
+      ok('welcome: under it the map paints a first picture and then one complete one, terrain and all, and closing it needs at most one more', h.door && h.draws === 2 && h.ter.drawn > 0 && /,ab$/.test(h.ter.pair) && h2 - h.draws <= 1, JSON.stringify([h, h2]));
+      await c2.close(); }
+    // the nearest real dig (1 Dec): read from tiles/finds; the dig's full record is asked of the database only on a tap (stubbed here)
+    { const dg = await p.evaluate(async () => {
+        const real = window.fetch, asked = [];
+        window.fetch = (u, o) => { if (/paleobiodb\.org/.test(String(u))) { asked.push(String(u)); return Promise.resolve(new Response(JSON.stringify({ records: [{ collection_name: 'Lakes Quarry 5, Morrison (YPM)', formation: 'Morrison', member: 'Brushy Basin', lithology1: 'sandstone', max_ma: '152.21', min_ma: '145.06', primary_reference: 'O. C. Marsh. 1877. A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains.' }] }))); } return real(u, o); };
+        closeFact(); setTime(150); setPin(39.74, -104.99, 'Denver', true);
+        const line = () => (document.querySelector('#pinCard .pc-find') || {}).innerText || '';
+        for (let i = 0; i < 50 && !/Nearest real dig/.test(line()); i++) await new Promise(r => setTimeout(r, 100));
+        const l = line(), before = asked.length; document.querySelector('#pinCard .pc-more').click(); await new Promise(r => setTimeout(r, 400));
+        window.fetch = real; const d = (document.querySelector('#pinCard .pc-dig') || {}).innerText || ''; setPin(null); return { line: l, before, asked, dig: d }; });
+      ok('pin card: the nearest real dig from the time — Denver 150 MYA: 20 km, Stegosaurus among its finds, in rock from a river', /Nearest real dig from this time: 20 km away — Stegosaurus.*in rock from a river/.test(dg.line), dg.line);
+      ok('pin card: the dig’s full record is asked of the database only when tapped, by its collection number alone', dg.before === 0 && dg.asked.length === 1 && /colls\/single\.json\?id=28382&/.test(dg.asked[0]) && /Lakes Quarry 5.*Morrison Formation \(Brushy Basin Member\), sandstone, 152–145 million years old/.test(dg.dig) && /Marsh\. 1877/.test(dg.dig), JSON.stringify(dg)); }
   // the living finish: the sea, its waves and clouds and wind, and the ground's grain, drawn in WebGL through the map's own projection
   { const fin = await p.evaluate(async () => { closeFact(); WorldMap.resetView(); setTime(100); WorldMap._draw(); return WorldMap._finish(); });
     ok('living sea and sky: over http the sea, the clouds, the wind and the ground’s grain are drawn', fin.ok && fin.drawn[0] > 0 && fin.drawn[1] > 0 && fin.ground > 0, JSON.stringify(fin));

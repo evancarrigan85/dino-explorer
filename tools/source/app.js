@@ -585,6 +585,7 @@ function cardHTML(c, open) {
     L.push(srcHTML(c.hom ? 'h:' + c.key : 'a:' + c.name));
     L.push(sec('🔎 How do we know?', esc(c.know || '')));
     L.push(sec('❓ Still debated', esc(c.debate || '')));
+    L.push(sec('📅 Dates still to check', esc(c.ageNote || '')));   // the card and the fossil database disagree (content/ages_reviewed.json)
     if (h) L.push(`<div class="label-sec"><button class="linkbtn" data-open-hom="${c.key}">Full profile in the Humans tab →</button></div>`);
     L.push(sec('📜 Discovery', esc(c.discovery || '')));
     L.push(sec('🧬 Classification', c.taxonomy ? `<span class="tax">${esc(c.taxonomy)}</span>` : ''));
@@ -601,7 +602,7 @@ function cardHTML(c, open) {
     </div></div>
     ${c.habitat ? `<div class="creature-habitat">🏠 ${esc(c.habitat)}</div>` : ''}
     <div class="creature-fact">${esc(c.fact)}</div>
-    <div class="creature-chips"><span class="diet-chip diet-${c.g === 'plant' ? 'sun' : c.diet}">${DIET[c.g === 'plant' ? 'sun' : c.diet] || esc(c.diet)}</span><span class="habitat-badge">${TYPES[c.g][0]} ${TYPES[c.g][1]}</span>${c.weird ? '<span class="habitat-badge">🤪 Weird & wonderful</span>' : ''}${!open && SRCMAP[(c.hom ? 'h:' + c.key : 'a:' + c.name)] ? `<span class="habitat-badge" title="Peer-reviewed sources">📚 ${SRCMAP[(c.hom ? 'h:' + c.key : 'a:' + c.name)].length}</span>` : ''}${!open && (c.know || c.debate) ? '<span class="habitat-badge">🔎 How do we know?</span>' : ''}</div>
+    <div class="creature-chips"><span class="diet-chip diet-${c.g === 'plant' ? 'sun' : c.diet}">${DIET[c.g === 'plant' ? 'sun' : c.diet] || esc(c.diet)}</span><span class="habitat-badge">${TYPES[c.g][0]} ${TYPES[c.g][1]}</span>${c.weird ? '<span class="habitat-badge">🤪 Weird & wonderful</span>' : ''}${!open && SRCMAP[(c.hom ? 'h:' + c.key : 'a:' + c.name)] ? `<span class="habitat-badge" title="Peer-reviewed sources">📚 ${SRCMAP[(c.hom ? 'h:' + c.key : 'a:' + c.name)].length}</span>` : ''}${!open && (c.know || c.debate || c.ageNote) ? '<span class="habitat-badge">🔎 How do we know?</span>' : ''}</div>
     <div class="lineage">🧬 <b>${esc(c.path[0])}</b>${c.path.slice(1).map(s => ' › ' + esc(s)).join('')}</div>
     ${L.join('')}</div>`;
 }
@@ -2092,6 +2093,56 @@ function climateLine(P, t, here, belt) {
   return `<div class="pc-clim">🪨 Rocks from this time say it was <b>${ROCK_SAYS[main][1]}</b>: ${[main, ...agree].map((k, i) => spots(k) + (i ? ' (' + ROCK_SAYS[k][1] + ')' : '')).join(' and ')} within ${ROCK_KM} km` +
     (differ.length ? `, but also ${differ.map(k => spots(k) + ' (' + ROCK_SAYS[k][1] + ')').join(' and ')} — ${why}` : '') + `.${src}</div>`;
 }
+/* The nearest real dig of this moment: one collection of the Paleobiology Database (tiles/finds from tools/build_finds.py,
+   CC BY 4.0), with what was found there and the setting its rock records. Squares of today's map load when a pin needs them
+   (not over file:, where the line is left out). Its full record is asked of the database only when the reader taps for it. */
+const FIND_KM = 500, findSq = new Map();
+function findSquares(lat, lon) {
+  if (typeof FINDS_HAVE === 'undefined' || location.protocol === 'file:') return null;
+  const H = FINDS_HAVE, have = findSquares.have || (findSquares.have = new Set(H.tiles)), out = [], r0 = Math.floor((lat + 90) / H.sq), c0 = Math.floor((lon + 180) / H.sq);
+  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+    const r = r0 + dr, c = ((c0 + dc) % 36 + 36) % 36, i = r * 36 + c; if (r < 0 || r > 17 || !have.has(i)) continue;
+    const la0 = r * H.sq - 90, lo0 = c * H.sq - 180, nla = Math.max(la0, Math.min(la0 + H.sq, lat));
+    let dl = lon - lo0; dl = ((dl % 360) + 360) % 360; const nlo = dl <= H.sq ? lon : (dl - H.sq < 360 - dl ? lo0 + H.sq : lo0);   // the square's nearest point to the pin
+    if (KM(lat, lon, nla, nlo) <= FIND_KM) out.push(i);
+  }
+  for (const i of out) if (!findSq.has(i)) {
+    findSq.set(i, 'busy');
+    fetch('tiles/finds/t' + String(i).padStart(3, '0') + '.bin').then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+      .then(b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()).then(JSON.parse)
+      .then(d => findSq.set(i, d), () => findSq.set(i, null)).then(() => { if (S.pin) updatePinCard(); });
+  }
+  return out;
+}
+function nearestFind(P, t) {
+  const sq = findSquares(P.lat, P.lon); if (!sq) return undefined;
+  if (sq.some(i => findSq.get(i) === 'busy')) return 'busy';
+  let best = null;
+  for (const i of sq) { const d = findSq.get(i); if (!d) continue;
+    for (const x of d.c) { if (x[4] > t || x[3] < t) continue; const k = KM(P.lat, P.lon, x[1], x[2]); if (k <= FIND_KM && (!best || k < best.k)) best = { k, x, g: d.g }; } }
+  return best;
+}
+function findLine(P, t) {
+  const f = nearestFind(P, t);
+  if (f === undefined) return '';
+  if (f === 'busy') return '<div class="pc-find">🦴 Looking for the nearest real dig…</div>';
+  if (!f) return `<div class="pc-find">🦴 No dug-up fossils from this time are recorded within ${FIND_KM} km.</div>`;
+  const x = f.x, names = x[8].map(k => f.g[k]), more = x[7] - names.length, km = f.k < 10 ? 'less than 10 km' : years(Math.round(f.k / 10) * 10) + ' km';
+  const what = names.length ? names.map(esc).join(', ') + (more > 0 ? ` and ${more} more kind${more > 1 ? 's' : ''}` : '') : `${x[6]} fossil${x[6] > 1 ? 's' : ''} not yet named to a kind`;
+  return `<div class="pc-find">🦴 Nearest real dig from this time: <b>${km}</b> away — ${what}${x[5] >= 0 ? ', in rock from ' + esc(FINDS_HAVE.words[x[5]]) : ''}. <button class="pc-more" data-coll="${x[0]}">More about this dig</button><div class="pc-dig"></div></div>`;
+}
+function digDetails(btn) {
+  const box = btn.parentElement.querySelector('.pc-dig'), id = btn.dataset.coll, api = 'https://paleobiodb.org/data1.2/colls/single';
+  btn.disabled = true; box.textContent = 'Asking the Paleobiology Database…';
+  fetch(`${api}.json?id=${encodeURIComponent(id)}&show=loc,strat,lith,env,ref&vocab=pbdb`).then(r => r.ok ? r.json() : Promise.reject())
+    .then(j => { const c = (j.records || [])[0]; if (!c) throw new Error('none');
+      const rock = [c.formation ? c.formation + ' Formation' + (c.member ? ' (' + c.member + ' Member)' : '') : '', c.lithology1 || ''].filter(Boolean).join(', ');
+      box.innerHTML = `<b>${esc(c.collection_name || 'Collection ' + id)}</b>${rock ? ' — ' + esc(rock) : ''}${c.max_ma ? `, ${Math.round(+c.max_ma)}–${Math.round(+c.min_ma)} million years old` : ''}.` +
+        (c.primary_reference ? `<div class="pc-ref">Recorded from: ${esc(c.primary_reference)}</div>` : '') +
+        `<a class="pc-src" href="${api}.txt?id=${encodeURIComponent(id)}&show=loc,strat,stratext,lith,env,ref&vocab=pbdb" target="_blank" rel="noopener">Its full record in the Paleobiology Database ↗</a>`;
+      btn.remove(); })
+    .catch(() => { box.textContent = 'Could not reach the Paleobiology Database just now.'; btn.disabled = false; });
+}
 function updatePinCard() {
   const P = S.pin, card = $('pinCard'); if (!P) { card.classList.remove('show'); return; }
   const now = WorldMap.locate(P.at, S.t);
@@ -2107,6 +2158,7 @@ function updatePinCard() {
     near.sort((a, b) => a[0] - b[0]);
     const top = near.slice(0, 3);
     if (top.length) html += `<div class="pc-near">${top[0][0] < 2000 ? 'Lived nearby' : 'Nearest fossils from this moment'}: ${top.map(([d, c]) => `<span data-key="${c.key}">${mini(c)} ${esc(c.name)}</span> (${years(Math.round(d / 10) * 10)} km)`).join(', ')}</div>`;
+    if (S.t >= 0.05) html += findLine(P, S.t);
     const w = WorldMap.seaAt(P.lat, P.lon, S.t);
     if (w === 'sea') html += '<div class="pc-sea">🌊 <b>Then it lay under the sea</b> — over the drowned edge of a continent, where sea creatures lived.</div>';
     else if (w === 'land') html += '<div class="pc-sea">🏝 <b>Then it was dry land</b>, on the maps of ancient seas.</div>';
@@ -2131,6 +2183,7 @@ function bindPin() {
   $('pinClear').onclick = () => { setPin(null); $('pinPanel').classList.remove('show'); };
   $('pinCard').addEventListener('click', e => {
     if (e.target.closest('.pc-x')) { setPin(null); return; }
+    const mb = e.target.closest('.pc-more'); if (mb) { digDetails(mb); return; }
     const k = e.target.closest('[data-key]'); if (!k) return;
     if (S.tab !== 'life') switchTab('life');
     if (isPhone() && S.sheet === 'peek') sheet('half');   // on a phone the card would open under the lowered sheet
@@ -2264,9 +2317,10 @@ function openDoor() {
     <button class="door-skip" data-door="explore">Just let me explore →</button>
     <p class="door-note">Every fact comes with its evidence, and where scientists disagree, the page says so.</p></div>`;
   $('door').classList.add('show'); document.body.classList.add('door-open');
+  WorldMap.setHold(true);   // the welcome covers the map: it keeps its first picture until the door closes (a phone was busy 2.5 s repainting under it)
   setTimeout(() => { const b = document.querySelector('#door .door-b'); if (b) b.focus({ preventScroll: true }); }, 50);
 }
-function closeDoor() { $('door').classList.remove('show'); document.body.classList.remove('door-open'); }
+function closeDoor() { $('door').classList.remove('show'); document.body.classList.remove('door-open'); WorldMap.setHold(false); }
 function bindDoor() {
   $('door').addEventListener('click', e => {
     if (e.target === $('door')) { closeDoor(); return; }
