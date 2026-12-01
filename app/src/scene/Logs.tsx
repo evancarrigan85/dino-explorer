@@ -29,6 +29,6 @@ export function Logs({ land, seed, phone }: { land: Land; seed: number; phone: b
     const mat = new THREE.MeshStandardMaterial({ color: '#b3a58f', roughness: 0.95 });
     return { geometry: logGeometry(), material: mat, matrices: out };
   }, [land, seed, phone]);
-  return <instancedMesh args={[geometry, material, matrices.length]} castShadow={!phone} receiveShadow
+  return <instancedMesh name="logs" args={[geometry, material, matrices.length]} castShadow={!phone} receiveShadow
     ref={m => { if (!m) return; matrices.forEach((mx, i) => m.setMatrixAt(i, mx)); m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere(); }} />;
 }

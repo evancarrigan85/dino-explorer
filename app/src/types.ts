@@ -15,6 +15,10 @@ export type Status = 'documented' | 'inferred' | 'imagined';
 export interface Decision { id: string; says: string; status: Status; why?: string; refs?: string[]; alternatives?: string; spots?: string[]; cast?: string; together?: string }
 export interface Brief { id: string; title: string; current_as_of: string; summary: string;
   layers: Record<'place' | 'landscape' | 'life' | 'moment' | 'discovery', Decision[]>; refs: Record<string, { a: string; y: number; t: string; j: string; d: string }> }
+/** a part of the painting (content/regions/<site>.json, built by tools/build_regions.py): what it shows, through the spots and
+ *  decisions it names; how sure it is comes from those decisions */
+export interface Region { id: string; title?: string; kind?: string; spots?: string[]; decisions?: string[] }
+export interface Regions { f: string; pencil: string; w: number; h: number; list: Region[] }
 export interface Site {
   id: string; name: string; where: string; at: [number, number]; t: number; when: string; blurb: string; setting: string; rock: string; plants: string;
   cast: CastMember[]; paint: { land: string; water: string; plants: string; light: string; not: string };
@@ -23,6 +27,7 @@ export interface Site {
   earth: { method: string; check?: Check } | null;
   painting: { f: string; w: number; h: number; model: string; prompt: string; differs: string; check?: Check } | null;
   spots?: Spot[];
+  regions: Regions | null;
   brief: Brief | null;
   paintingHi: { dir: string; n: number } | null;
   plantSprites: { f: string; cells: { w: number; h: number }[] } | null;

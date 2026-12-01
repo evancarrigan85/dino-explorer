@@ -126,5 +126,5 @@ export function Water({ land, phone }: { land: Land; phone: boolean }) {
     });
     return { geometry: geo, material: mat };
   }, [land, phone]);
-  return <mesh geometry={geometry} material={material} renderOrder={5} />;
+  return <mesh name="water" geometry={geometry} material={material} renderOrder={5} />;
 }

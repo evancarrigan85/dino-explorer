@@ -165,6 +165,21 @@ wrong — the first Earth review called the atlas’s own Cretaceous map “hall
 it catches what the painter gets wrong (palms in the Permian, two-fingered hands on a carcharodontosaur, the old map’s
 pins painted into eyes on the globe), and the curator has the last word.
 
+## A painting you can question (1 Dec 2026)
+
+In a site painting's Evidence view, **“How sure are we?”** slides from the whole painting to only what was found there: each
+part goes back to pencil as the slider passes how sure that part is — first what the artist imagined (the sky and light; the
+animals *as painted*, whose bones are found here but not their colours, or the moment together), then what scientists reason
+from clues (the plants) — and a tap anywhere opens that part's decisions. It is the brief made visible, so it must be exact:
+- **Where** each part is comes from the 3D scene the painting was made from, captured kind by kind *from the commit that made
+  the painting* (the capture must equal the painter's guide pixel for pixel), and from outlines traced on the painting for what
+  the painter moved (`content/regions/<site>.json`, `tools/build_regions.py`). Never from colour guesses on the painting.
+- **How sure** comes only from the brief: a part is as sure as its least sure decision. The region file names spots and
+  decisions, never a status.
+- **The pencil** is drawn from the painting itself (its edges and its shading on warm paper), so a part in pencil keeps the
+  shape the evidence gives and loses only what it does not.
+- A new or corrected painting needs its regions traced again; the app refuses regions made for another painting.
+
 ## Palette (the Kem Kem; each scene takes its own from its brief)
 
 Pale sand `#e8d9b5` · damp sand `#a68d63` · reddish sandstone `#b0603c` · brownish-green water `#8b8a5e` → `#4f5a3d` ·

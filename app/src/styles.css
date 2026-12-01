@@ -121,3 +121,72 @@ a { color: var(--link); }
 .pview .legend { position: absolute; right: 16px; top: calc(var(--barH) + 20px); display: flex; gap: 5px; z-index: 44; }
 .panel.evidence { max-height: calc(100% - 90px); overflow: auto; } .panel.evidence .intro { color: var(--muted); } .panel.evidence .asof { font-size: 0.78rem; color: var(--muted); }
 @media (max-width: 767px) { .pview .legend { display: none; } .pview .questions button { font-size: 0.8rem; padding: 5px 10px; } }   /* on a phone the cards explain the colours */
+
+/* How sure are we? — the painting you can question */
+.pview .layer canvas.sure-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.sure-bar { position: absolute; z-index: 46; left: 50%; transform: translateX(-50%); bottom: calc(72px + env(safe-area-inset-bottom)); width: min(540px, calc(100% - 32px));
+  padding: 10px 16px 12px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); cursor: default; }
+.sure-bar b { color: var(--gold); font-size: 0.95rem; }
+.sure-bar input[type='range'] { display: block; width: 100%; accent-color: var(--gold); margin: 8px 0 2px; min-height: 28px; }
+.sure-stops { display: flex; justify-content: space-between; gap: 6px; }
+.sure-stops button { flex: 1; background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.78rem; cursor: pointer; padding: 2px 0; min-height: 32px; }
+.sure-stops button:first-child { text-align: left; } .sure-stops button:last-child { text-align: right; }
+.sure-stops button[aria-pressed='true'] { color: var(--ink); font-weight: 700; }
+.sure-cap { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.4; color: var(--ink); }
+.panel.part .how-sure { font-size: 0.86rem; color: var(--muted); }
+.pview.questioning .spot:not(.on) { opacity: 0.35; }   /* while the slider is in use, the picture comes first */
+@media (max-width: 767px) {
+  .sure-bar { left: 12px; right: 12px; width: auto; transform: none; bottom: calc(118px + env(safe-area-inset-bottom)); padding: 8px 12px 10px; }
+  .sure-bar b { font-size: 0.86rem; } .sure-cap { font-size: 0.76rem; } .sure-stops button { font-size: 0.72rem; }
+}
+
+/* The globe home: the atlas's own globe, full screen, the timeline floating on it */
+.globe-home { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #1b2436 0%, #0c111b 70%); }
+.globe-home canvas.gh-map, .globe-home canvas.gh-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.globe-home canvas.gh-fx { pointer-events: none; }
+.gh-head { position: absolute; z-index: 5; left: 24px; top: max(18px, env(safe-area-inset-top)); max-width: 420px; pointer-events: none; }
+.gh-head h1 { margin: 0; font: 600 2.4rem/1.05 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; letter-spacing: 0.01em; color: #2e2112; text-shadow: 0 1px 0 rgba(255, 246, 225, 0.6); }
+.gh-head p { margin: 6px 0 0; color: #4d3c24; font-size: 0.9rem; }   /* the map paints its own parchment round the globe: ink, not light */
+.gh-time { position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); width: min(1100px, calc(100% - 32px));
+  padding: 12px 18px 10px; border-radius: 16px; background: rgba(14, 19, 29, 0.82); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); }
+.gh-now { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.gh-now b { font: 600 1.45rem/1.1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff; font-variant-numeric: tabular-nums; }
+.gh-now span { color: var(--gold); font-size: 0.9rem; } .gh-now span i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.gh-now .link { font-size: 0.84rem; }
+.gh-track { position: relative; height: 66px; margin-top: 4px; }
+.gh-bands { position: absolute; left: 0; right: 0; bottom: 14px; height: 6px; border-radius: 3px; overflow: hidden; opacity: 0.8; }
+.gh-bands i { position: absolute; top: 0; bottom: 0; }
+.gh-track input[type='range'] { position: absolute; left: 0; right: 0; bottom: 2px; width: 100%; margin: 0; height: 30px; background: transparent; accent-color: var(--gold); cursor: pointer; }
+.gh-moments { position: absolute; left: 0; right: 0; top: 0; height: 36px; pointer-events: none; }
+.gh-moment { position: absolute; top: 0; transform: translateX(-50%); width: 34px; height: 34px; padding: 0; border-radius: 50%; overflow: hidden; border: 2px solid rgba(246, 236, 214, 0.7);
+  background: #222b3b; cursor: pointer; pointer-events: auto; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); transition: transform 0.15s; }
+.gh-moment img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gh-moment.k-site { border-color: var(--gold); width: 40px; height: 40px; margin-top: -3px; }
+.gh-moment:hover, .gh-moment.on { transform: translateX(-50%) scale(1.15); border-color: #fff; z-index: 2; }
+.gh-scale { position: relative; height: 16px; font-size: 0.68rem; color: var(--muted); }
+.gh-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .gh-scale span:first-child { transform: none; }
+.gh-scale em { position: absolute; right: 0; top: 14px; font-style: normal; font-size: 0.66rem; opacity: 0.8; }
+.gh-card { position: absolute; z-index: 7; right: 20px; top: max(20px, env(safe-area-inset-top)); width: 360px; max-height: calc(100% - var(--ghTimeH, 150px) - 70px); overflow: auto; border-radius: 16px;
+  background: rgba(14, 19, 29, 0.9); border: 1px solid var(--line); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5); }
+.gh-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.gh-card > div { padding: 12px 16px 16px; }
+.gh-card .x { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.55); color: #fff; cursor: pointer; }
+.gh-kind { color: var(--gold); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.gh-card h2 { margin: 4px 0 2px; font: 600 1.35rem/1.15 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff; }
+.gh-when2 { margin: 0 0 8px; color: var(--muted); font-size: 0.85rem; } .gh-card p { font-size: 0.9rem; }
+.gh-go { display: inline-block; margin-top: 4px; padding: 9px 16px; border-radius: 20px; background: var(--gold); color: #1b1408; font-weight: 700; text-decoration: none; }
+.gh-note { position: absolute; z-index: 5; left: 24px; top: calc(max(18px, env(safe-area-inset-top)) + 92px); max-width: 300px; margin: 0; font-size: 0.74rem; color: #4d3c24; }
+.gh-note a { color: #6b3b12; }
+.globe-home .gh-card, .globe-home .gh-time, .globe-home .gh-head, .globe-home .gh-note { transition: opacity 0.35s; }
+.globe-home.entering .gh-card, .globe-home.entering .gh-time, .globe-home.entering .gh-head, .globe-home.entering .gh-note { opacity: 0; pointer-events: none; }
+.gh-fail { position: absolute; left: 24px; top: 120px; color: #2e2112; }
+@media (max-width: 767px) {
+  .gh-head { left: 16px; right: 16px; } .gh-head h1 { font-size: 1.8rem; } .gh-head p { font-size: 0.8rem; }
+  .gh-time { width: auto; left: 10px; right: 10px; transform: none; padding: 10px 12px 8px; }
+  .gh-now b { font-size: 1.15rem; }
+  .gh-card { left: 10px; right: 10px; width: auto; top: auto; bottom: calc(var(--ghTimeH, 150px) + 28px + env(safe-area-inset-bottom)); max-height: 46%; display: flex; }
+  .gh-card img { width: 38%; aspect-ratio: auto; height: auto; min-height: 100%; } .gh-card > div { padding: 10px 12px 12px; flex: 1; } .gh-card h2 { font-size: 1.1rem; }
+  .gh-card p { font-size: 0.8rem; } .gh-note { display: none; }
+  .gh-moment { width: 28px; height: 28px; } .gh-moment.k-site { width: 32px; height: 32px; }
+  .gh-scale span.minor { display: none; }   /* 1 million years sits on Today at this width */
+}

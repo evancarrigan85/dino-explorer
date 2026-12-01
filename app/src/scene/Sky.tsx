@@ -24,5 +24,5 @@ void main() {
   #include <colorspace_fragment>
 }`,
   }), []);
-  return <mesh material={material} renderOrder={-10} frustumCulled={false}><sphereGeometry args={[1200, 32, 16]} /></mesh>;
+  return <mesh name="sky" material={material} renderOrder={-10} frustumCulled={false}><sphereGeometry args={[1200, 32, 16]} /></mesh>;
 }

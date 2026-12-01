@@ -13,9 +13,23 @@ srv.listen(0, '127.0.0.1', async () => {
   for (const [dev, vp, mob] of [['desktop', { width: 1400, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const p = await b.newPage({ viewport: vp, isMobile: mob, hasTouch: mob }); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await p.goto(url); await p.waitForTimeout(400);
-    ok(dev + ': the home page lists the Kem Kem scene', await p.locator('a.card[href="#/site/kemkem"]').count() === 1);
-    await p.click('a.card[href="#/site/kemkem"]'); await p.waitForTimeout(600);
+    await p.goto(url); await p.waitForTimeout(3500);
+    // the globe home: the atlas's own globe at a moment in time, the moments the app can open on its timeline
+    { const events = require('../src/content/events.json'), names = () => p.evaluate(() => WorldMap._placeNames().map(n => n.name));
+      const h = await p.evaluate(() => ({ canvas: !!document.querySelector('.globe-home canvas.gh-map'), moments: document.querySelectorAll('.gh-moment').length, site: !!document.querySelector('.gh-moment.k-site'), when: document.querySelector('.gh-now b').textContent, hash: location.hash }));
+      ok(dev + ': the home is the globe at the Kem Kem’s time, with every site and painted event on its timeline', h.canvas && h.site && h.moments === 1 + events.length && /^97 million years ago$/.test(h.when) && h.hash === '#/at/97', JSON.stringify(h));
+      ok(dev + ': the globe draws (the picture has detail)', (await p.locator('.globe-home canvas.gh-map').screenshot()).length > 60000);
+      ok(dev + ': the Kem Kem is pinned on the globe at its time, on its plate, and named', (await names()).some(n => /Kem Kem/.test(n)), JSON.stringify(await names()));
+      await p.click('.gh-moment[aria-label^="The asteroid"]'); await p.waitForTimeout(2600);
+      const a = await p.evaluate(() => ({ when: document.querySelector('.gh-now b').textContent, card: (document.querySelector('.gh-card') || {}).innerText || '', go: (document.querySelector('.gh-go') || {}).getAttribute?.('href') }));
+      ok(dev + ': choosing a moment turns the clock to it (the asteroid: 66 million years ago) and opens its card, with a way to its painting', a.when === '66 million years ago' && /A mass extinction/i.test(a.card) && a.go === '#/events/cretaceous', JSON.stringify(a));
+      ok(dev + ': and the Kem Kem’s pin leaves: it is 30 million years older', !(await names()).some(n => /Kem Kem/.test(n)));
+      await p.click('.gh-moment.k-site'); await p.waitForTimeout(2600);
+      await p.click('.gh-go'); await p.waitForTimeout(4200);
+      ok(dev + ': “Step into it” zooms the live globe in, and the site’s painting takes over with no second opening', /^#\/site\/kemkem\/from-globe$/.test(await p.evaluate(() => location.hash)) && await p.locator('.earth').count() === 0 && await p.locator('.pview img').count() === 1);
+      await p.click('.bar .back'); await p.waitForTimeout(2500);
+      ok(dev + ': back from the site, the globe is home again', await p.locator('.globe-home canvas.gh-map').count() === 1 && (await p.locator('.globe-home canvas.gh-map').screenshot()).length > 60000); }
+    await p.goto(url + '#/site/kemkem'); await p.waitForTimeout(600);
     ok(dev + ': the scene opens on the Earth at that time, zooming to the site, and says so', await p.locator('.earth img.globe').count() === 1 && /The Earth about 100–95 million years ago/.test(await p.locator('.earth .cap').innerText()));
     ok(dev + ': the opening uses the painted Earth (the map’s own coasts)', /kemkem-1-painted\.jpg/.test(await p.locator('.earth img.globe').getAttribute('src')));
     await p.waitForTimeout(6000);
@@ -26,6 +40,54 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': The Evidence shows the 13 parts of the picture, each ringed by what it rests on (documented, inferred, imagined), with the three questions', await p.locator('.spot').count() === 13 && await p.locator('.spot.st-documented').count() >= 5 && await p.locator('.spot.st-inferred').count() >= 1 && await p.locator('.pview .questions button').count() === 3);
     ok(dev + ': it opens on the leading animal (Spinosaurus in view)', await p.evaluate(() => { const r = document.querySelector('.spot[aria-label$="Spinosaurus"]').getBoundingClientRect(); return r.left > 0 && r.right < innerWidth && r.top > 0 && r.bottom < innerHeight; }));
     ok(dev + ': nothing is found yet', /Found 0 of 13/.test(await p.locator('.found-btn').innerText()));
+    // How sure are we? — the painting you can question: each part goes to pencil as the slider passes how sure it is (from the brief)
+    { const site = require('../src/content/sites.json')[0], R = site.regions, B = site.brief, all = Object.values(B.layers).flat();
+      const decs = r => { const m = new Map(); for (const k of r.decisions || []) m.set(k, all.find(d => d.id === k));
+        for (const k of r.spots || []) { const sp = site.spots.find(x => x.id === k); for (const d of all) if ((d.spots || []).includes(k) || (d.cast && (sp.cast || []).includes(d.cast) && !(d.spots || []).length)) m.set(d.id, d); }
+        return [...m.values()]; };
+      const want = R.list.map(r => { const ds = decs(r); return ds.some(d => d.status === 'imagined') ? 'imagined' : ds.some(d => d.status === 'inferred') ? 'inferred' : 'documented'; });
+      const by = Object.fromEntries(R.list.map((r, i) => [r.id, want[i]]));
+      ok(dev + ': the parts of the painting take how sure they are from the brief: the sky and the animals as painted imagined, the trees inferred, the river and banks documented',
+        by.sky === 'imagined' && by.spinosaurus === 'imagined' && by['pterosaur-left'] === 'imagined' && by.trees === 'inferred' && by.plants === 'inferred' && by.water === 'documented' && by.land === 'documented', JSON.stringify(by));
+      const s0 = await p.evaluate(() => ({ bar: !!document.querySelector('.sure-bar'), canvas: document.querySelectorAll('.sure-canvas').length, cap: document.querySelector('.sure-cap').textContent }));
+      ok(dev + ': How sure are we? starts on the whole painting, nothing in pencil', s0.bar && s0.canvas === 0 && /as the artist painted it/.test(s0.cap), JSON.stringify(s0));
+      // which parts are pencil now: each part's inmost pixel on the canvas, closer to the pencil drawing or to the painting
+      const probe = () => p.evaluate(async R => {
+        const cv = document.querySelector('.sure-canvas'); if (!cv || cv.dataset.ready !== '1') return null;
+        const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = src; });
+        const [Pm, Pn, M] = await Promise.all([img(document.querySelector('.pview .layer img').getAttribute('src')), img(R.pencil), img(R.f)]);
+        const px = (im, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+        const W = cv.width, H = cv.height, out = cv.getContext('2d').getImageData(0, 0, W, H).data, a = px(Pm, W, H), b = px(Pn, W, H), m = px(M, R.w, R.h), res = {};
+        R.list.forEach((r, i) => { let best = null;
+          for (const q of [5, 1]) for (let y = 6; y < R.h - 6 && !best; y += q > 1 ? 3 : 1) for (let x = 6; x < R.w - 6; x += q > 1 ? 3 : 1) { let inside = true;   // its inmost pixel (thin parts: any with its neighbours)
+            for (let dy = -q; dy <= q && inside; dy += q) for (let dx = -q; dx <= q; dx += q) if (m[((y + dy) * R.w + x + dx) * 4] !== i + 1) { inside = false; break; }
+            if (inside) { best = [x, y]; break; } }
+          if (!best) return; const X = Math.round(best[0] / R.w * W), Y = Math.round(best[1] / R.h * H), k = (Y * W + X) * 4;
+          const d = q => Math.abs(out[k] - q[k]) + Math.abs(out[k + 1] - q[k + 1]) + Math.abs(out[k + 2] - q[k + 2]);
+          res[r.id] = d(b) < d(a) ? 'pencil' : 'paint'; });
+        return res; }, R);
+      const expect = lvl => Object.fromEntries(R.list.map((r, i) => [r.id, (want[i] === 'imagined' && lvl >= 1) || (want[i] === 'inferred' && lvl >= 2) ? 'pencil' : 'paint']));
+      for (const lvl of [1, 2]) {
+        await p.click(`.sure-stops button >> nth=${lvl}`); await p.waitForTimeout(900);
+        const got = await probe(), exp = expect(lvl), cap = await p.locator('.sure-cap').innerText();
+        ok(dev + ': at “' + ['', 'Without the artist’s guesses', 'Only what was found here'][lvl] + '” exactly the parts the brief says are ' + (lvl === 1 ? 'imagined' : 'imagined or inferred') + ' are in pencil, the rest in paint',
+          got && R.list.every(r => got[r.id] === exp[r.id]), JSON.stringify({ got, exp }));
+        ok(dev + ': and its words say so', lvl === 1 ? /what the artist imagined/.test(cap) : mob ? /only what the rocks here record/.test(cap) : /what scientists reason from clues/.test(cap) && /monkey-puzzle conifers/.test(cap) && /the river/.test(cap), cap);
+      }
+      // a tap anywhere says what that part is: the sky (no spot) opens its own card; the slider goes back to the painting
+      const where = id => p.evaluate(([id, R]) => { const i = R.list.findIndex(r => r.id === id), v = document.querySelector('.pview'), L = document.querySelector('.pview .layer'), lr = L.getBoundingClientRect(), vr = v.getBoundingClientRect();
+        const c = document.createElement('canvas'); return new Promise(res => { const im = new Image(); im.onload = () => { c.width = R.w; c.height = R.h; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, R.w, R.h).data;
+          for (let sy = vr.top + 10; sy < vr.bottom - 10; sy += 9) for (let sx = vr.left + 10; sx < vr.right - 10; sx += 9) {
+            const fx = (sx - lr.left) / lr.width, fy = (sy - lr.top) / lr.height; if (fx < 0 || fy < 0 || fx >= 1 || fy >= 1) continue;
+            if (d[(Math.floor(fy * R.h) * R.w + Math.floor(fx * R.w)) * 4] !== i + 1) continue;
+            const e = document.elementFromPoint(sx, sy); if (e && e.closest('.layer') && !e.closest('.spot')) return res([sx, sy]); }
+          res(null); }; im.src = R.f; }); }, [id, R]);
+      const sky = await where('sky');
+      if (sky) { await p.mouse.click(sky[0], sky[1]); await p.waitForTimeout(300); }
+      const card = await p.locator('.panel.part').innerText().catch(() => '');
+      ok(dev + ': tapping the sky, where there is no spot, says what it is and how sure: imagined, a hot hazy afternoon', !!sky && /The sky/.test(card) && /Imagined/i.test(card) && /hot, hazy afternoon/.test(card), JSON.stringify({ sky, card: card.slice(0, 160) }));
+      await p.click('.panel.part .x').catch(() => {}); await p.click('.sure-stops button >> nth=0'); await p.waitForTimeout(800);
+      ok(dev + ': back on the whole painting, nothing is in pencil and the found count is untouched', await p.locator('.sure-canvas').count() === 0 && /Found 0 of 13/.test(await p.locator('.found-btn').innerText())); }
     { const box = await p.locator('.pview').boundingBox();
       for (let i = 0; i < 14; i++) { await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.wheel(0, -300); await p.waitForTimeout(40); }
       await p.waitForTimeout(1500);

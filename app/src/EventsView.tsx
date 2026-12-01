@@ -17,7 +17,7 @@ const GROUPS: [PaintedEvent['kind'], string, string][] = [
 export const when = (t: number) => t === 0 ? 'today' : t < 0.1 ? `about ${Math.round(t * 1e6).toLocaleString('en')} years ago` : `about ${+t.toFixed(1)} million years ago`;
 
 export function EventsView({ onBack }: { onBack: () => void }) {
-  const [open, setOpen] = useState<PaintedEvent | null>(null);
+  const [open, setOpen] = useState<PaintedEvent | null>(() => ALL.find(e => location.hash === '#/events/' + e.id) || null);   // #/events/<id> opens one
   useEffect(() => { document.title = 'Great events · Before Us'; }, []);
   if (open) return <EventPainting e={open} onBack={() => setOpen(null)} />;
   return <main className="home events">

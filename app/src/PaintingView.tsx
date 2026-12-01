@@ -5,8 +5,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Site, Spot } from './types';
 import { sizeText, BASIS_WORDS, type Units } from './size';
-import { Badge, DecisionCard, decisionsFor, strongest, QUESTIONS, QuestionPanel } from './Evidence';
+import { Badge, DecisionCard, decisionsFor, strongest, QUESTIONS, QuestionPanel, STATUS_WORDS } from './Evidence';
+import { useSure, useRegionMap, partAt, SureCanvas, STOPS } from './Sure';
 
+const PHONE = typeof window !== 'undefined' && window.innerWidth < 768;
 const loadFound = (id: string): string[] => { try { const v = JSON.parse(localStorage.getItem('found:' + id) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
 const saveFound = (id: string, v: string[]) => { try { localStorage.setItem('found:' + id, JSON.stringify(v)); } catch { /* not kept: fine */ } };
 
@@ -25,7 +27,16 @@ export function PaintingView({ site, units, onOpen3D, look }: { site: Site; unit
   const [tray, setTray] = useState(false);
   const [question, setQuestion] = useState<string | null>(null);
   const ev = look === 'evidence', B = site.brief;
-  useEffect(() => { if (!ev) { setOpen(null); setTray(false); setQuestion(null); } }, [ev]);
+  // "How sure are we?": the slider (0 the painting, 1 without the artist's guesses, 2 only what was found) and the part tapped
+  const sure = useSure(site), map = useRegionMap(sure ? sure.R : null), status = useMemo(() => sure ? sure.parts.map(p => p.status) : [], [sure]);
+  const [v, setV] = useState(0), [part, setPart] = useState<number | null>(null), tween = useRef(0);
+  const goTo = (t: number) => {
+    cancelAnimationFrame(tween.current);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setV(t); return; }
+    const from = v, t0 = performance.now(), step = (now: number) => { const k = Math.min(1, (now - t0) / 500), e = k * k * (3 - 2 * k); setV(from + (t - from) * e); if (k < 1) tween.current = requestAnimationFrame(step); };
+    tween.current = requestAnimationFrame(step);
+  };
+  useEffect(() => { if (!ev) { setOpen(null); setTray(false); setQuestion(null); setPart(null); cancelAnimationFrame(tween.current); setV(0); } }, [ev]);
 
   // the picture's size on screen at scale 1: it covers the screen (on a phone, you pan along it)
   const base = useMemo(() => Math.max(size.w / P.w, size.h / P.h), [size, P]);
@@ -56,7 +67,7 @@ export function PaintingView({ site, units, onOpen3D, look }: { site: Site; unit
   });
   // pointers: drag to pan, two fingers to pinch
   const ptr = useRef(new Map<number, { x: number; y: number }>()), last = useRef({ d: 0, moved: 0 });
-  const onDown = (e: React.PointerEvent) => { (e.target as Element).setPointerCapture?.(e.pointerId); ptr.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); last.current.moved = 0;
+  const onDown = (e: React.PointerEvent) => { if ((e.target as Element).closest('.sure-bar, aside, .tray')) return; (e.target as Element).setPointerCapture?.(e.pointerId); ptr.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); last.current.moved = 0;
     if (ptr.current.size === 2) { const [a, b] = [...ptr.current.values()]; last.current.d = Math.hypot(a.x - b.x, a.y - b.y); } };
   const onMove = (e: React.PointerEvent) => {
     const p = ptr.current.get(e.pointerId); if (!p) return;
@@ -75,23 +86,32 @@ export function PaintingView({ site, units, onOpen3D, look }: { site: Site; unit
 
   const collect = (s: Spot) => {
     if (last.current.moved > 8) return;                             // that was a drag, not a tap
-    setOpen(s); setTray(false);
+    setOpen(s); setTray(false); setPart(null);
     if (!found.includes(s.id)) { const v = [...found, s.id]; setFound(v); saveFound(site.id, v); }
   };
   const all = spots.length, got = spots.filter(s => found.includes(s.id)).length;
   const W = P.w * base * view.s, H = P.h * base * view.s;
   const legend = ev && B ? <div className="legend" aria-hidden="true"><Badge s="documented" /><Badge s="inferred" /><Badge s="imagined" /></div> : null;
   const castOf = (n: string) => site.cast.find(c => c.name === n)!;
+  // a tap anywhere on the painting (not a drag, not a button) says what that part is and how sure: one with a spot is that spot
+  const tapPart = (e: React.MouseEvent) => {
+    if (!ev || !sure || last.current.moved > 8 || (e.target as Element).closest('button, input, aside, .tray, .sure-bar')) return;
+    const r = box.current!.getBoundingClientRect(), i = partAt(map, (e.clientX - r.left - view.x) / W, (e.clientY - r.top - view.y) / H); if (i < 0) return;
+    const pr = sure.parts[i], one = pr.r.spots && pr.r.spots.length === 1 ? spots.find(s => s.id === pr.r.spots![0]) : undefined;
+    if (one) collect(one); else { setOpen(null); setTray(false); setQuestion(null); setPart(i); }
+  };
+  const stop = Math.round(v), pr = sure && part !== null ? sure.parts[part] : null;
 
-  return <div className="pview" ref={box} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+  return <div className={'pview' + (v > 0.001 ? ' questioning' : '')} ref={box} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClick={tapPart}
     onDoubleClick={e => { const r = box.current!.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, view.s < 2.5 ? 1.8 : 1 / 3); }}>
     <div className="layer" style={{ width: W, height: H, transform: `translate(${view.x}px, ${view.y}px)` }}>
       <img src={P.f} alt={'A painting of ' + site.name.replace(/^The /, 'the ') + ', seen from the sky'} draggable={false} />
-      {HI && W > P.w * 0.95 && Array.from({ length: HI.n * HI.n }, (_, i) => {   // the detail tiles in view, once the painting is shown bigger than its own pixels
+      {HI && W > P.w * 0.95 && v < 0.001 && Array.from({ length: HI.n * HI.n }, (_, i) => {   // the detail tiles in view, once the painting is shown bigger than its own pixels
         const r = Math.floor(i / HI.n), c = i % HI.n, tw = W / HI.n, th = H / HI.n, x = c * tw + view.x, y = r * th + view.y;
         if (x > size.w || y > size.h || x + tw < 0 || y + th < 0) return null;
         return <img key={i} className="hi" src={`${HI.dir}/${r}-${c}.jpg`} alt="" draggable={false} style={{ left: c * tw, top: r * th, width: tw + 0.5, height: th + 0.5 }} />;
       })}
+      {ev && sure && map && v > 0.001 && <SureCanvas painting={P.f} pencil={sure.R.pencil} size={{ w: P.w, h: P.h }} map={map} status={status} v={v} />}
       {ev && spots.map(s => {
         const f = found.includes(s.id), on = hover === s.id || open?.id === s.id, st = B ? strongest(decisionsFor(B, s.id, s.cast)) : null;
         return <button key={s.id} className={'spot' + (f ? ' found' : '') + (on ? ' on' : '') + (st ? ' st-' + st : '')}
@@ -115,6 +135,20 @@ export function PaintingView({ site, units, onOpen3D, look }: { site: Site; unit
         {found.includes(s.id) ? <button className="link" onClick={() => { setOpen(s); setTray(false); }}>✓ {spotTitle(site, s)}</button> : <span>?</span>}</li>)}</ul>
       {got > 0 && <button className="link small" onClick={() => { setFound([]); saveFound(site.id, []); }}>Start again</button>}
     </div>}
+
+    {ev && sure && <div className="sure-bar" role="group" aria-label="How sure are we?">
+      <b>How sure are we?</b>
+      <input type="range" min={0} max={2} step={0.01} value={v} aria-label="How sure are we?" aria-valuetext={STOPS[stop]}
+        onChange={e => { cancelAnimationFrame(tween.current); setV(+e.target.value); }} onPointerUp={e => goTo(Math.round(+e.currentTarget.value))} onKeyUp={e => goTo(Math.round(+e.currentTarget.value))} />
+      <div className="sure-stops">{STOPS.map((s, i) => <button key={s} aria-pressed={stop === i} onClick={() => goTo(i)}>{s}</button>)}</div>
+      <p className="sure-cap">{PHONE ? sure.short[stop] : sure.caption[stop]}</p>
+    </div>}
+    {ev && pr && <aside className="panel spotcard part">
+      <button className="x" onClick={() => setPart(null)} aria-label="Close">✕</button>
+      <h2>{pr.title}</h2>
+      <p className="how-sure"><Badge s={pr.status} /> {STATUS_WORDS[pr.status][1]}.</p>
+      <ul className="decisions">{pr.ds.map(d => <DecisionCard key={d.id} d={d} brief={B!} />)}</ul>
+    </aside>}
 
     {ev && open && <aside className="panel spotcard">
       <button className="x" onClick={() => setOpen(null)} aria-label="Close">✕</button>

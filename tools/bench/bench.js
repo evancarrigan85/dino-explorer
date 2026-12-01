@@ -14,6 +14,8 @@
 //   apwp       the latitude of 20 cities on old, stable ground, every 10 Myr from 10 to 320 Ma, lies inside the 95% range
 //              the magnetism of rocks gives (the global polar wander path of Vaes et al. 2023, APWP in the page, carried
 //              with the map's own Africa) — tests where the plates put the continents, against rocks they were not built from
+//   apwpOwn    the same cities (but Novosibirsk, on Siberia), the latitude worked out the authors’ own way: turned to its place by
+//              their rotation for its plate (Euler_poles_plate_circuit.csv), so it tests the map’s plates against each other too
 //   facts      named facts (tools/bench/facts.js) that hold
 // tools/test.js runs the same function and fails if any score drops below the baseline or a fact that
 // passed fails. Never lower the baseline to make a release pass: fix the map, or explain in docs/PLAN.md.
@@ -78,6 +80,27 @@ async function runBench(page) {
     }
     ap.gaps.sort((a, b) => a - b); ap.worst.sort((a, b) => b[0] - a[0]);
     out.scores.apwp = ap.within / ap.n; out.detail.apwp = { n: ap.n, within: ap.within, medianGap: +ap.gaps[ap.gaps.length >> 1].toFixed(1), worst: ap.worst.slice(0, 5) };
+    // the same cities the authors' own way: each turned to its place beside southern Africa by the authors' rotation for its plate
+    // (APWP.c, Euler_poles_plate_circuit.csv), so none of this map's plates goes into the answer, and the map is tested on its
+    // relative motions too. Each city's plate is the one the authors' website gives it (paleolatitude.org, asked 1 Dec 2026;
+    // its Eurasia 315 is the circuit's 301). Novosibirsk is left out: its plate there is Siberia, which the circuit does not carry.
+    const OWN = { 'Denver': '101', 'New York': '101', 'Winnipeg': '101', 'London': '301', 'Berlin': '301', 'Moscow': '301', 'Beijing': '601',
+      'Delhi': '501', 'Bangalore': '501', 'Perth': '801', 'Sydney': '801', 'Johannesburg': '701', 'Lagos': '714', 'Cairo': '715', 'Riyadh': '503',
+      'Nairobi': '709', 'São Paulo': '201', 'Buenos Aires': '202', 'Antananarivo': '702' };
+    const own = { n: 0, within: 0, gaps: [], worst: [] }, xyz = (la, lo) => [Math.cos(la * D) * Math.cos(lo * D), Math.cos(la * D) * Math.sin(lo * D), Math.sin(la * D)];
+    for (let t = 10; t <= 320; t += 10) {
+      const row = APWP.p[t / APWP.step]; if (!row) continue; const N = xyz(-row[1], row[2] + 180);
+      for (const [name, lat, lon] of APS) {
+        const e = OWN[name] && APWP.c[OWN[name]] && APWP.c[OWN[name]][t / APWP.step]; if (!e) continue;
+        const q = place(lat, lon, t); if (!q) continue;
+        const v = xyz(lat, lon), k = xyz(e[0], e[1]), a = e[2] * D, c = Math.cos(a), s = Math.sin(a), kv = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+        const w = [0, 1, 2].map(i => v[i] * c + (k[(i + 1) % 3] * v[(i + 2) % 3] - k[(i + 2) % 3] * v[(i + 1) % 3]) * s + k[i] * kv * (1 - c));
+        const mag = 90 - Math.acos(Math.max(-1, Math.min(1, w[0] * N[0] + w[1] * N[1] + w[2] * N[2]))) / D, gap = Math.max(0, Math.abs(q[1] - mag) - 0.8 * row[3]);
+        own.n++; if (gap === 0) own.within++; own.gaps.push(gap); own.worst.push([+gap.toFixed(1), name, t]);
+      }
+    }
+    own.gaps.sort((a, b) => a - b); own.worst.sort((a, b) => b[0] - a[0]);
+    out.scores.apwpOwn = own.within / own.n; out.detail.apwpOwn = { n: own.n, within: own.within, medianGap: +own.gaps[own.gaps.length >> 1].toFixed(1), worst: own.worst.slice(0, 5) };
     // named facts
     for (const f of facts) {
       let pass = false, got = null;

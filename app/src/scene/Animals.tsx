@@ -90,7 +90,7 @@ function Animal({ p, site, selected, onSelect, labels, phone, units, style }: { 
     </button>
   </Html>;
 
-  return <group ref={g}>
+  return <group ref={g} name={'animal:' + p.c.name}>
     {flat ? (
       <mesh ref={body} material={mat} rotation={[-Math.PI / 2, 0, 0]} renderOrder={9}
         onClick={e => { e.stopPropagation(); onSelect(p.c.name); }}>

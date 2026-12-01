@@ -2087,22 +2087,55 @@ function rocksNear(P, t, here) {
   return out;
 }
 /* The latitude the magnetism of rocks gives, as a range (Vaes et al. 2023, m:plates; APWP from tools/build_apwp.py, 0–320 Ma).
-   The path gives a pole every 10 Myr in the coordinates of southern Africa as it is today; between two, the pole is taken along
-   the great circle. It is carried to the time with this map's own motion of Africa (Merdith et al. 2021), so the place and the
-   pole are on the same map: the latitude is 90° less the distance between them. The range is the pole's 95% circle (V95) seen
-   along the place's meridian: for a Fisher spread, ±1.96 standard deviations of one coordinate, 0.80 × V95 (the circle's own
-   radius would overstate it: the place moves north or south only by the part of the error that points at it). */
-let APWP_AFR = null; const DEG = Math.PI / 180;
+   The path gives a pole every 10 Myr in the coordinates of southern Africa as it is today. Two ways to read a place's latitude
+   off it:
+   - **The authors' own way**, for a place on one of the plates their circuit carries (APWP.c, the same data record): the place is
+     turned to its spot beside southern Africa at that time by the authors' own rotation for its plate, and its latitude is 90° less
+     its distance from their pole. Nothing of this map's plates goes into it, so the map is tested on how its plates moved against
+     each other as well as against the spin axis. Which plate: the one this map puts the place on, named by an anchor city on the
+     same block of this map (APWP_ANCHORS; each anchor's plate is the one the authors' website, paleolatitude.org, gives that city,
+     asked 1 Dec 2026, Eurasia's 315 there being 301 in the circuit; a check in tools/test.js proves each anchor moves with its
+     plate). Between two 10-Myr steps the latitude is taken in between.
+   - **Otherwise** (Siberia, the Mediterranean, most of Asia's small blocks, the mountain belts of the Americas): the pole is carried
+     to the time with this map's own motion of Africa (Merdith et al. 2021), so the place and the pole are on the same map; between
+     two steps, the pole is taken along the great circle.
+   The range is the pole's 95% circle (V95) seen along the place's meridian: for a Fisher spread, ±1.96 standard deviations of one
+   coordinate, 0.80 × V95 (the circle's own radius would overstate it: the place moves north or south only by the part of the error
+   that points at it). */
+const APWP_ANCHORS = [['101', 39.74, -104.99], ['101', 49.9, -97.1], ['102', 64.18, -51.69], ['201', -3.1, -60.0], ['201', -23.55, -46.63],
+  ['202', -34.6, -58.4], ['301', 51.5, -0.13], ['301', 55.75, 37.62], ['301', 48.86, 2.35], ['301', 55.95, -3.19], ['501', 28.6, 77.2],
+  ['503', 24.7, 46.7], ['601', 39.9, 116.4], ['701', -26.2, 28.05], ['701', 0.35, 32.58], ['701', -33.92, 18.42], ['702', -18.9, 47.5],
+  ['709', -1.29, 36.82], ['714', 6.5, 3.4], ['714', 14.72, -17.47], ['715', 30.04, 31.24], ['715', 9.03, 38.74], ['801', -33.87, 151.2],
+  ['801', -12.46, 130.84]];   // Denver, Winnipeg, Nuuk, Manaus, São Paulo, Buenos Aires, London, Moscow, Paris, Edinburgh, Delhi, Riyadh,
+                              // Beijing, Johannesburg, Kampala, Cape Town, Antananarivo, Nairobi, Lagos, Dakar, Cairo, Addis Ababa, Sydney, Darwin
+let APWP_AFR = null, APWP_FAM = null; const DEG = Math.PI / 180;
+const unitV = (la, lo) => [Math.cos(la * DEG) * Math.cos(lo * DEG), Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG)];
+function circuitPlate(at) {
+  if (!APWP.c || !at) return null;
+  if (!APWP_FAM) { APWP_FAM = new Map(); for (const [pid, la, lo] of APWP_ANCHORS) for (const age of [0, 320]) { const f = WorldMap.attach(la, lo, age).f; if (f >= 0 && !APWP_FAM.has(f)) APWP_FAM.set(f, pid); } }
+  return APWP_FAM.get(at.f) || null;
+}
+function ownLat(pid, j, v) {   // the authors' way at step j: turn the place with its plate's rotation, measure from the pole
+  const e = APWP.c[pid] && APWP.c[pid][j], A = APWP.p[j]; if (!e || !A) return null;
+  const k = unitV(e[0], e[1]), a = e[2] * DEG, c = Math.cos(a), s = Math.sin(a), kv = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+  const w = [0, 1, 2].map(i => v[i] * c + (k[(i + 1) % 3] * v[(i + 2) % 3] - k[(i + 2) % 3] * v[(i + 1) % 3]) * s + k[i] * kv * (1 - c));
+  const N = unitV(-A[1], A[2] + 180);
+  return 90 - Math.acos(Math.max(-1, Math.min(1, w[0] * N[0] + w[1] * N[1] + w[2] * N[2]))) / DEG;
+}
 function paleomagLat(at, t) {
   if (typeof APWP === 'undefined' || !at || t < 0 || t > APWP.p[APWP.p.length - 1][0]) return null;
   const P = APWP.p, i = Math.min(P.length - 2, Math.floor(t / APWP.step)), a = P[i], b = P[i + 1], k = (t - a[0]) / APWP.step;
-  const xyz = (la, lo) => [Math.cos(la * DEG) * Math.cos(lo * DEG), Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG)];
-  const A = xyz(-a[1], a[2] + 180), B = xyz(-b[1], b[2] + 180), M = A.map((x, j) => x + (B[j] - x) * k), n = Math.hypot(...M);   // the north pole
+  const half = 0.8 * (a[3] + (b[3] - a[3]) * k), pid = circuitPlate(at);
+  if (pid) {
+    const v = unitV(at.lat, at.lon), x = ownLat(pid, i, v), y = k > 0 ? ownLat(pid, i + 1, v) : x;
+    if (x != null && y != null) { const lat = x + (y - x) * k; return { lat, lo: lat - half, hi: lat + half, own: pid }; }
+  }
+  const A = unitV(-a[1], a[2] + 180), B = unitV(-b[1], b[2] + 180), M = A.map((x, j) => x + (B[j] - x) * k), n = Math.hypot(...M);   // the north pole
   APWP_AFR = APWP_AFR || WorldMap.attach(-26.2, 28.0, 320);                                                                     // Johannesburg rides Africa
   const pole = WorldMap.carry(APWP_AFR, Math.asin(M[2] / n) / DEG, Math.atan2(M[1], M[0]) / DEG, t), here = WorldMap.locate(at, t);
   if (!pole || !here) return null;
-  const lat = 90 - KM(here[1], here[0], pole[1], pole[0]) / 111.195, half = 0.8 * (a[3] + (b[3] - a[3]) * k);
-  return { lat, lo: lat - half, hi: lat + half };
+  const lat = 90 - KM(here[1], here[0], pole[1], pole[0]) / 111.195;
+  return { lat, lo: lat - half, hi: lat + half, own: null };
 }
 const latWords = x => Math.abs(x).toFixed(0) + '°' + (x >= 0 ? 'N' : 'S');
 function magLine(P, t, la) {
@@ -2110,7 +2143,7 @@ function magLine(P, t, la) {
   const R = REFS.vaes2023, src = R ? ` <a class="pc-src" href="https://doi.org/${R.d}" target="_blank" rel="noopener">${esc(R.a.split(',')[0])} et al. ${R.y}</a>` : '';
   const range = Math.round(m.lo) === Math.round(m.hi) ? latWords(m.lo) : (m.lo < 0) === (m.hi < 0) ? `${Math.abs(Math.round(m.lo < 0 ? m.hi : m.lo))}–${latWords(m.lo < 0 ? m.lo : m.hi)}` : `${latWords(m.lo)} to ${latWords(m.hi)}`;
   const off = la < m.lo ? m.lo - la : la > m.hi ? la - m.hi : 0, dir = la < m.lo ? 'south' : 'north';
-  return `<div class="pc-mag">🧭 Magnetic grains in rocks of this age, lined up like tiny compass needles, put it at <b>${range}</b> (95% sure; carried here with this map's plates).` +
+  return `<div class="pc-mag">🧭 Magnetic grains in rocks of this age, lined up like tiny compass needles, put it at <b>${range}</b> (95% sure; ${m.own ? 'worked out with the scientists’ own map of how the plates moved' : 'carried here with this map’s plates'}).` +
     (off >= 0.5 ? ` This map has it about ${Math.round(off)}° further ${dir} than that: its plates and the rocks do not quite agree here.` : ' This map agrees.') + `${src}</div>`;
 }
 function climateLine(P, t, here, belt) {

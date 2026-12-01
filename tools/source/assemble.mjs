@@ -343,7 +343,10 @@ const landcover = fs.readFileSync(SRC + 'landcover-data.js', 'utf8').trim();
 const rocks = fs.readFileSync(SRC + 'rocks-data.js', 'utf8').trim();
 const apwp = fs.readFileSync(SRC + 'apwp-data.js', 'utf8').trim();
 { const A = JSON.parse(apwp.match(/APWP = (\{.*\});/)[1]);   // the polar wander path the pin card's latitude range is read from
-  if (A.p.length < 30 || A.p.some((x, i) => x[0] !== i * A.step || !(x[3] > 0 && x[3] < 20) || !(x[1] < 0))) problems.push('apwp-data.js: expected a south pole every ' + A.step + ' Myr from 0 with its 95% circle — rebuild with tools/build_apwp.py'); }
+  if (A.p.length < 30 || A.p.some((x, i) => x[0] !== i * A.step || !(x[3] > 0 && x[3] < 20) || !(x[1] < 0))) problems.push('apwp-data.js: expected a south pole every ' + A.step + ' Myr from 0 with its 95% circle — rebuild with tools/build_apwp.py');
+  // the authors' plate circuit: the plates the pin card's anchor cities name, each turned from today (no turn at 0 Ma) every A.step Myr
+  const C = A.c || {}; for (const pid of ['101', '102', '201', '202', '301', '501', '503', '601', '701', '702', '709', '714', '715', '801'])
+    if (!C[pid] || C[pid][0].some(v => v !== 0) || C[pid].some(e => e.length !== 3 || !(Math.abs(e[0]) <= 90 && Math.abs(e[2]) < 180))) problems.push('apwp-data.js: plate ' + pid + ' of the authors’ circuit is missing or malformed — rebuild with tools/build_apwp.py and the circuit file'); }
 const seas = fs.readFileSync(SRC + 'seas-data.js', 'utf8').trim();
 const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'fossils-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'finds-index.js', 'utf8').trim();
 { // every square of dig sites the index promises must be beside the page (tools/build_finds.py)

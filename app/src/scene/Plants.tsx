@@ -144,10 +144,10 @@ export function Plants({ land, seed, phone, sprites }: { land: Land; seed: numbe
   };
 
   return <group>
-    <instancedMesh key={'t' + kinds.trees.length} ref={m => fill(m, kinds.trees)} args={[assets.tree, assets.treeMat, kinds.trees.length]} castShadow={!phone} receiveShadow />
+    <instancedMesh name="trees" key={'t' + kinds.trees.length} ref={m => fill(m, kinds.trees)} args={[assets.tree, assets.treeMat, kinds.trees.length]} castShadow={!phone} receiveShadow />
     {sprites ? <SpriteField sprites={sprites} shrubs={kinds.shrubs} ferns={kinds.ferns} seed={seed} /> : <>
-      <instancedMesh key={'f' + kinds.ferns.length} ref={m => fill(m, kinds.ferns)} args={[assets.fern, assets.fernMat, kinds.ferns.length]} receiveShadow />
-      <instancedMesh key={'s' + kinds.shrubs.length} ref={m => fill(m, kinds.shrubs)} args={[assets.shrub, assets.shrubMat, kinds.shrubs.length]} receiveShadow />
+      <instancedMesh name="ferns" key={'f' + kinds.ferns.length} ref={m => fill(m, kinds.ferns)} args={[assets.fern, assets.fernMat, kinds.ferns.length]} receiveShadow />
+      <instancedMesh name="shrubs" key={'s' + kinds.shrubs.length} ref={m => fill(m, kinds.shrubs)} args={[assets.shrub, assets.shrubMat, kinds.shrubs.length]} receiveShadow />
     </>}
   </group>;
 }
@@ -197,7 +197,7 @@ void main() {
   #include <colorspace_fragment>
 }`,
     });
-    return new THREE.Mesh(g, mat);
+    const m = new THREE.Mesh(g, mat); m.name = 'plants'; return m;
   }, [sprites, shrubs, ferns, seed]);
   return <primitive object={mesh} />;
 }

@@ -71,7 +71,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const setUnits = (u: Units) => { setUnitsState(u); saveUnits(u); };
   const [panel, setPanel] = useState(false);
   // the opening: the Earth at that time, zooming in; the scene's own fly-in starts when it ends
-  const [intro, setIntro] = useState(!reduceMotion());
+  const [intro, setIntro] = useState(!reduceMotion() && !/\/from-globe/.test(location.hash));   // from the globe home, the live globe has already zoomed in
   const [goal, setGoal] = useState<View | null>(null);
   const endIntro = useCallback(() => { setIntro(false); if (!reduceMotion()) setGoal(OVERVIEW); }, []);
   const controls = useRef<OrbitImpl | null>(null);
@@ -101,7 +101,8 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
     {mode === '3d' && <Canvas shadows={phone ? false : 'percentage'} dpr={phone ? [1, 1.6] : [1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ position: reduceMotion() ? OVERVIEW.pos.toArray() : start.toArray(), fov: phone ? 55 : 45, near: 0.5, far: 2500 }}
       onPointerMissed={() => setSelected(null)}
-      onCreated={({ gl, scene }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.fog = new THREE.Fog(LIGHT.haze, LIGHT.fogNear, LIGHT.fogFar); }}>
+      onCreated={({ gl, scene, camera }) => { (window as unknown as { __three?: unknown }).__three = { gl, scene, camera };   // for app/scripts (scene-regions.cjs)
+        gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.fog = new THREE.Fog(LIGHT.haze, LIGHT.fogNear, LIGHT.fogFar); }}>
       <Sky />
       <hemisphereLight args={['#dfe6ec', '#b39a72', 0.9]} />
       <directionalLight position={LIGHT.sunDir.clone().multiplyScalar(300).toArray()} color={LIGHT.sunColor} intensity={2.4} castShadow={!phone}

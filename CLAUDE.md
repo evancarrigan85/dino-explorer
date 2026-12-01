@@ -76,10 +76,11 @@ node tools/briefs.mjs [--ref <paper>]                 # reconstruction briefs: d
 python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database → tiles/fossils (fetch ~350 MB once into ~/.cache/before-us/pbdb)
 python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
-python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path (~/.cache/before-us/vaes2023/V23_gapwap.xlsx) → apwp-data.js
+python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
+~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
-cd app && npm run dev                                 # the new app (Step 3), at http://localhost:5173/#/site/kemkem
+cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 ```
 
@@ -166,8 +167,12 @@ builds, passes the checks and has been looked at.
   remembered on the device (`beforeus.mapmode`).
 - **The pin card (“Where was my town?”) answers from evidence** (`updatePinCard()` in `app.js`): latitude from the plates, and for
   0–320 Ma beside it the **latitude the magnetism of rocks gives, as a 95% range** (`paleomagLat`, `magLine`; `APWP`, Vaes et al. 2023:
-  the pole every 10 Myr in southern African coordinates, carried with this map's own Africa by `WorldMap.carry`; range ±0.8 × V95),
-  saying when the map lies outside it; the bench scores the same comparison (`apwp`, 20 cities × 32 ages); climate
+  the pole every 10 Myr in southern African coordinates; range ±0.8 × V95), saying when the map lies outside it. **On the big plates it is
+  worked out the authors' own way** (`APWP.c`, their plate circuit; `circuitPlate`, `ownLat`): the place is turned beside southern Africa by
+  their rotation for its plate, so none of this map goes into it. Which plate: the one an anchor city on the same block of this map names
+  (`APWP_ANCHORS`, each city's plate as paleolatitude.org gives it; a check proves each anchor moves with its plate). Elsewhere the pole is
+  carried with this map's own Africa (`WorldMap.carry`). The bench scores both (`apwp`: 20 cities × 32 ages the first way; `apwpOwn`: 19
+  cities the authors' way, which also tests the map's relative motions); climate
   from the climate rocks of the time within 600 km of where the place lay then (`climateLine`, Boucot et al. 2013; today's
   latitude belts only as a labelled guess); “Lived nearby” from the cards' sites; the **nearest real dig** from `tiles/finds`
   (`findLine`; `tools/build_finds.py`), whose record is asked of the Paleobiology Database only when the reader taps
@@ -246,6 +251,18 @@ builds, passes the checks and has been looked at.
   `tools/paint/art.json`): a second model checks it item by item against the evidence and the version of the science it
   follows, scores how it works on a viewer, failures are painted again with its objections, and Evan signs off. The app
   leaves out anything that failed, was held or rejected. Rules in `docs/ART.md` › Every picture is checked.
+- **The new app's home is the globe** (`app/src/Home.tsx`): the old page's map engine moved in whole as one cached script
+  (`app/public/engine/worldmap.js`, made by `app/scripts/export-content.mjs` from `tools/source` in the old page's order; its tiles
+  are links to `tiles/`), full screen at one moment, the timeline floating on it with every site scene and painted event as a
+  thumbnail (`#/at/<Ma>` keeps the time). A site's pin rides its plate; “Step into it” turns the globe, zooms in and opens the site
+  (`#/site/<id>/from-globe`, no second opening). Phones open on the globe alone.
+- **A painting you can question** (“How sure are we?”, the Evidence view of a site painting; `app/src/Sure.tsx`): a slider from the
+  whole painting to only what was found; each part goes to pencil as it passes how sure that part is — first the imagined (the sky,
+  the animals as painted, in a moment nobody saw), then the inferred (trees, plants, logs) — and a tap anywhere opens that part's
+  decisions. *Where* each part is: `content/regions/<site>.json` and `tools/build_regions.py` (the 3D scene the painting was made from,
+  captured kind by kind from the commit that made it, and the moved animals traced on the painting). *How sure*: the brief's
+  decisions, through the spots and decisions each part names — never the region file. The pencil drawing is made from the
+  painting itself. A new painting needs its regions rebuilt; the export refuses regions traced on another painting.
 - Sources: `refs_wanted.txt` (what we want to cite, and which entries each paper supports) →
   `verify_refs.py` → `refs.json` (what Crossref confirmed) → `REFS`/`SRCMAP` in the page.
   Target prefixes: `a:` animal name, `h:` hominin id, `c:` culture id, `d:` drowned site id,

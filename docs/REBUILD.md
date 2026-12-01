@@ -114,7 +114,11 @@ Each step ends with everything passing and the live site still working. The old 
    silhouettes to scale with labels, eye-level and fly-over views, tap an animal to fly to it and read its card, and a
    panel with the place, rock, plants, how we know, what is debated, what is a guess and the 9 papers. 60 fps on
    Evan’s Mac (desktop GPU); `node app/scripts/check.cjs` (after `npm run build` in `app/`): 17 passed. Not yet: the
-   map, the tabs, real addresses, a phone measured on real hardware. The plan as written: React + TypeScript + Vite, using `engine/` and `content/`. Port screen by screen
+   map, the tabs, real addresses, a phone measured on real hardware.
+   **1 Dec:** the home is now **the globe** (`app/src/Home.tsx`): the engine moved in whole as one script built from
+   `tools/source` (so it stays the tested engine; the port to TypeScript in a worker is still to do), the timeline floating on it,
+   the site scenes and painted events as moments, `#/at/<Ma>`, `#/events/<id>`; and the Kem Kem painting has **“How sure are we?”**
+   (`app/src/Sure.tsx`, `tools/build_regions.py`). 110 checks. The plan as written: React + TypeScript + Vite, using `engine/` and `content/`. Port screen by screen
    against a parity list (every tab, view, scene, story, journey, the quiz, the pin, the sheet on phones), porting the
    matching checks from `tools/test.js` as each one lands. Real addresses for every view; old `#150mya/…` links still work.
 4. **Switch over.** CI on GitHub Actions; preview links; the new app replaces the old at the same address

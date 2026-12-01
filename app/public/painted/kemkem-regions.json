@@ -1,0 +1,34 @@
+{
+ "regions": "painted/kemkem-regions.png",
+ "pencil": "painted/kemkem-pencil.jpg",
+ "w": 1376,
+ "h": 768,
+ "painting": "painted/scene-kemkem.jpg",
+ "candidate": 7,
+ "order": [
+  "sky",
+  "land",
+  "water",
+  "logs",
+  "plants",
+  "trees",
+  "spinosaurus",
+  "carcharodontosaurus",
+  "deltadromeus",
+  "pterosaur-left",
+  "pterosaur-right"
+ ],
+ "share": {
+  "sky": 0.1193,
+  "land": 0.572,
+  "water": 0.2421,
+  "logs": 0.0028,
+  "plants": 0.0093,
+  "trees": 0.0328,
+  "spinosaurus": 0.0128,
+  "carcharodontosaurus": 0.0031,
+  "deltadromeus": 0.001,
+  "pterosaur-left": 0.0032,
+  "pterosaur-right": 0.0015
+ }
+}

@@ -116,5 +116,5 @@ if (vWorld.y < 0.02) {
     };
     return { geometry: geo, material: mat };
   }, [land, seed, phone, ground]);
-  return <mesh geometry={geometry} material={material} receiveShadow />;
+  return <mesh name="terrain" geometry={geometry} material={material} receiveShadow />;
 }

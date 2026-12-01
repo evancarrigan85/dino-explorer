@@ -78,9 +78,39 @@ spin axis, not the map's relative motions. Denver 150 MYA: map 36°N, rocks 36�
 0.3°. What it shows: the map and the rocks part most at 150–190 Ma (the map has most continents 4–7° further south; Asia and
 Australia the other way) and at 310–320 Ma (up to 8.7°); and the rocks' own path zigzags at 10 and 40 Ma (3–4°) where the
 map moves smoothly. **Known difference**: the authors' site (paleolatitude.org) carries the pole with their own plate model and
-gives Denver 150 MYA 41.4°N (39.3–43.6°), 3.5° north of this card. Next: do it their way — their plate circuit
-(`Euler_poles_plate_circuit.csv`, same Zenodo record, 231 KB) needs Evan's OK to download; then a second score that also tests
-the map's relative motions.
+gives Denver 150 MYA 41.4°N (39.3–43.6°), 3.5° north of this card. (Done the same night, below: their way.)
+
+**Done 1 Dec, night** (Evan: “Both and yes” — the Kem Kem painting you can question *and* the globe home, and the plate circuit):
+- *The latitude the authors' way.* Their plate circuit (`Euler_poles_plate_circuit.csv`, Zenodo 10727855, 231 KB, CC BY 4.0; 24 plates,
+  every 1 Myr to 330 Ma) is in `APWP.c`. Checked against their own website for Denver: 15.5° at 200 Ma here, 15.1° at 203.8 Ma there;
+  7.3°/7.5° at 300 Ma; −3.8°/−3.9° at 320 Ma. On the big plates the pin card now uses it, so none of this map goes into the rocks'
+  answer; which plate comes from 24 anchor cities (each city's plate as paleolatitude.org gives it; a check proves each anchor is its
+  plate's best match for where this map puts it beside Africa, 10–100 Ma, median 0–1.5°). Denver 150 MYA: rocks **37–41°N**, map 36°N
+  — about 1° south (it was “agrees” the first way); London 150 MYA: rocks 36–41°N, map about 4° south. The website's 41.4°N for
+  150 Ma uses their poles for 135 and 151 Ma with a straight line between; this card uses the paper's 150 Ma pole. New bench score
+  **`apwpOwn` 38.4%** (19 cities, Novosibirsk left out: Siberia is not in the circuit; median miss 0.4°). What it shows: at 10–140 Ma
+  and 190–300 Ma this map and the authors agree to about a degree almost everywhere; **at 150 Ma nearly every continent is 4–7° further
+  south on this map** — every plate at once, so it is the map's frame against the spin axis, not its relative motions (why
+  needs a verified source before the page says it); and Europe at 250–310 Ma differs by 3.5–9.5° (how the plates fitted together then).
+  Target: those two, without breaking the coasts.
+- *The Kem Kem painting you can question* (new app, Evidence view: “How sure are we?”). A slider from the whole painting to only what
+  was found: first what the artist imagined goes to pencil (the sky and haze; Spinosaurus, Carcharodontosaurus, Deltadromeus and the
+  pterosaurs *as painted* — their bones are found here, not their colours, or this moment together), then what scientists reason from
+  clues (the monkey-puzzle conifers, the plants, the drift logs), leaving the river and its banks in colour — the parts the rocks
+  record. A tap anywhere opens that part's decisions (the sky: imagined, “a hot, hazy afternoon”). Accurate by construction: *where*
+  each part is comes from the 3D scene the painting was made from — the app at commit 77a9ce2, rebuilt in a scratch folder and captured
+  kind by kind (its capture is the painter's guide pixel for pixel; today's scene has been re-planted) — and from the five animals
+  traced on the painting (the painter moved and enlarged them); *how sure* comes from the brief's decisions (the moment now names
+  its animals). The pencil is drawn from the painting itself. 110 app checks pass (desktop and phone); one reads the canvas and proves exactly the
+  parts the brief calls imagined (then inferred) are in pencil. The painting is still Evan's to release: the new app is not live.
+- *The globe home* (new app, `#/`): the old page's map engine moved in whole (one cached 1 MB script, same plates, seas, relief, ice,
+  benchmark-tested), full screen at the Kem Kem's time, the timeline floating on it with the site and the six painted events as
+  thumbnails on a squeezed deep-time scale over the period colours. Choosing one glides the clock there (and the globe to a site);
+  the Kem Kem's pin rides its plate and leaves when its time does; “Step into it” turns the globe, zooms in and the painting takes over
+  (no second opening). Phones open on the globe alone. Not yet: labels of seas and continents, the painted finish of REBUILD (it uses
+  the map's own living finish), event places on the globe (the events carry no place yet), the tabs.
+  Next for the new app, in order: the globe's place names; one picture per moment at the top; event places (the eruptions and
+  impacts of `SPARKS`); then the tabs, five sections instead of seven.
 
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:
