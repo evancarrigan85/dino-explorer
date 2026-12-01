@@ -16,7 +16,8 @@ export function spotTitle(site: Site, s: Spot) { return s.title || (s.cast && s.
 
 // Two views of the same painting (Evan, 25 Nov): The Scene — the painting alone, nothing competing with it; The Evidence —
 // every part of it rests on decisions in the site's reconstruction brief, marked documented, inferred or imagined.
-export function PaintingView({ site, units, onOpen3D, look }: { site: Site; units: Units; onOpen3D: (name?: string) => void; look: 'scene' | 'evidence' }) {
+export function PaintingView({ site, units, onOpen3D, onFinds, ask, look }: { site: Site; units: Units; onOpen3D?: (name?: string) => void; onFinds?: (name: string) => void;
+  ask?: { name: string; n: number } | null; look: 'scene' | 'evidence' }) {
   const P = site.painting!, spots = site.spots || [];
   const box = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ s: 1, x: 0, y: 0 });         // scale (1 = cover the screen), and the picture's offset in px
@@ -101,6 +102,12 @@ export function PaintingView({ site, units, onOpen3D, look }: { site: Site; unit
     if (one) collect(one); else { setOpen(null); setTray(false); setQuestion(null); setPart(i); }
   };
   const stop = Math.round(v), pr = sure && part !== null ? sure.parts[part] : null;
+  // from the dig-site map: show that animal's part of the painting (its card, and the painting turned to it), without counting it as found
+  useEffect(() => {
+    if (!ask) return; const s = spots.find(x => (x.cast || []).includes(ask.name)); if (!s) return;
+    setOpen(s); setPart(null); setTray(false); setQuestion(null);
+    setView(v => clamp({ ...v, x: size.w / 2 - s.x * P.w * base * v.s, y: size.h / 2 - s.y * P.h * base * v.s }));
+  }, [ask]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   return <div className={'pview' + (v > 0.001 ? ' questioning' : '')} ref={box} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClick={tapPart}
     onDoubleClick={e => { const r = box.current!.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, view.s < 2.5 ? 1.8 : 1 / 3); }}>
@@ -160,7 +167,8 @@ export function PaintingView({ site, units, onOpen3D, look }: { site: Site; unit
         <p>{c.note.replace(/^./, x => x.toUpperCase())}.</p>
         {c.look && <p className="basis"><b>As reconstructed today:</b> {c.look.text}.</p>}
         {c.basis && <p className="basis"><b>{BASIS_WORDS[c.basis.k]}:</b> {c.basis.text}.</p>}
-        <button className="link" onClick={() => onOpen3D(c.name)}>See it to scale in 3D →</button>
+        {onFinds && (site.finds?.cast[c.name] || []).length > 0 && <button className="link" onClick={() => onFinds(c.name)}>Where its fossils were found: {site.finds!.cast[c.name].length} dig site{site.finds!.cast[c.name].length > 1 ? 's' : ''} →</button>}
+        {onOpen3D && <button className="link" onClick={() => onOpen3D(c.name)}>See it to scale in 3D →</button>}
       </section>; })
       : (B && decisionsFor(B, open.id).length ? null : <p>{open.text || (open.from ? site[open.from] : '')}</p>)}
     </aside>}

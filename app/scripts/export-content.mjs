@@ -72,7 +72,10 @@ const sites = SITE_SCENES.map(s => {
     return { f: built.regions, pencil: built.pencil, w: built.w, h: built.h, list: R.regions.map(({ id, title, kind, spots, decisions }) => ({ id, title, kind, spots, decisions })) };
   };
   const painting = withCheck('scene:' + s.id, pj('scene-' + s.id + '.json'));
-  return { ...s, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
+  // where the fossils of the painting's animals were found (tools/build_site_finds.py) and this atlas's map of the region
+  const fj = path.join(ROOT, 'content', 'sitefinds', s.id + '.json'), finds = fs.existsSync(fj) ? JSON.parse(fs.readFileSync(fj, 'utf8')) : null;
+  if (finds) { const bad = Object.keys(finds.cast).filter(n => !s.cast.some(c => c.name === n)); if (bad.length) { console.error('PROBLEMS: sitefinds/' + s.id + ' names animals not in the scene: ' + bad.join(', ')); process.exit(1); } }
+  return { ...s, finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
 });
 fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
 

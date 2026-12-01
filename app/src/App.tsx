@@ -19,6 +19,6 @@ export function App() {
   const site = ALL.find(s => s.id === id), guide = ALL.find(s => s.id === guideRoute());
   if (guide) return <Guide site={guide} />;
   if (location.hash.startsWith('#/events')) return <EventsView onBack={() => { location.hash = ''; }} />;
-  if (site) return <SiteView site={site} onBack={() => { location.hash = ''; }} />;
+  if (site) return <SiteView key={site.id + (/\/3d$/.test(location.hash) ? '/3d' : '')} site={site} onBack={() => { location.hash = ''; }} />;   // the unlisted 3D address opens afresh
   return <Home />;   // the globe: every moment the app can open, on the Earth of its time
 }

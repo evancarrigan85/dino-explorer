@@ -102,7 +102,7 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.click('.spot[aria-label$="Spinosaurus"]'); await p.waitForTimeout(400);
     { const c = await p.locator('.spotcard').innerText();
       ok(dev + ': its card says what is documented, inferred and imagined about it, with the papers', /Documented/i.test(c) && /Another reading/.test(c) && await p.locator('.spotcard .decision .refs a[href^="https://doi.org/"]').count() >= 2);
-      ok(dev + ': tapping it opens its card (size, today’s reconstruction, a way to see it to scale in 3D) and collects it', /Spinosaurus/.test(c) && /As reconstructed today/.test(c) && /See it to scale in 3D/.test(c) && /Found 1 of 13/.test(await p.locator('.found-btn').innerText())); }
+      ok(dev + ': tapping it opens its card (size, today’s reconstruction, where its fossils were found) and collects it — and no 3D', /Spinosaurus/.test(c) && /As reconstructed today/.test(c) && /Where its fossils were found: 15 dig sites/.test(c) && !/3D/.test(c) && /Found 1 of 13/.test(await p.locator('.found-btn').innerText())); }
     await p.click('.spotcard .x'); await p.waitForTimeout(150);
     await p.locator('.spot[aria-label$="The river"]').dispatchEvent('click'); await p.waitForTimeout(300);   // off-screen on a phone until you pan
     ok(dev + ': a place spot rests on the brief’s decision (the river: “flowing north to a delta on the Tethys Sea”, documented)', /delta on the Tethys Sea/.test(await p.locator('.spotcard').innerText()) && await p.locator('.spotcard .decision.documented').count() >= 1);
@@ -117,11 +117,23 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.reload(); await p.waitForTimeout(800); await p.click('.earth').catch(() => {}); await p.waitForTimeout(600);
     await p.click('.views button:has-text("The Evidence")'); await p.waitForTimeout(250);
     ok(dev + ': what you found is remembered on this device', /Found 2 of 13/.test(await p.locator('.found-btn').innerText()));
-    // "See it to scale in 3D" goes to the living scene and flies to the animal
+    // no 3D models for now (Evan, 1 Dec 2026): the painting is the scene; the dig sites are one tap from it
+    ok(dev + ': no button leads to a 3D scene', await p.locator('button:has-text("3D")').count() === 0 && await p.locator('.site canvas').count() === 0);
     await p.locator('.spot[aria-label$="Carcharodontosaurus"]').dispatchEvent('click'); await p.waitForTimeout(300);   // on a phone it is off-screen until you pan
-    await p.click('.spotcard button:has-text("See it to scale in 3D")'); await p.waitForTimeout(4000);
-    ok(dev + ': “See it to scale in 3D” opens the 3D scene on that animal', await p.locator('.site canvas').count() === 1 && /Carcharodontosaurus/.test(await p.locator('.panel h2').innerText().catch(() => '')));
-    await p.click('.panel .x').catch(() => {}); await p.click('text=Overview'); await p.waitForTimeout(3500);
+    await p.click('.spotcard button:has-text("Where its fossils were found")'); await p.waitForTimeout(600);
+    { const F = require('../src/content/sites.json')[0].finds, f = await p.evaluate(() => ({ marks: document.querySelectorAll('.finds-map .dig').length, faint: document.querySelectorAll('.finds-map .dig.faint').length,
+        chip: (document.querySelector('.finds .chips button[aria-pressed="true"]') || {}).textContent, inset: !!document.querySelector('.where-inset img'), head: document.querySelector('.finds header p').textContent }));
+      ok(dev + ': its dig sites open on a map of every Kem Kem dig with an animal of the painting, its own lit, with where on Earth they are', F.digs.length >= 30 && f.chip === 'Carcharodontosaurus (' + F.cast.Carcharodontosaurus.length + ')' && f.marks > 10 && f.faint > 0 && f.inset && /Kem Kem Group/.test(f.head) && /Paleobiology Database/.test(f.head), JSON.stringify(f));
+      ok(dev + ': every dig is in the Kem Kem Group and holds an animal of the painting', F.digs.every(d => d.group === 'Kem Kem' && d.cast.length > 0 && d.cast.every(n => F.cast[n].includes(d.id))));
+      await p.click('.finds .chips button:has-text("Spinosaurus")'); await p.locator('.finds-map .dig[aria-label*="Zrigat"]').dispatchEvent('click'); await p.waitForTimeout(300);
+      const card = await p.locator('.dig-card').innerText();
+      ok(dev + ': a dig says its rock, who dug it and when, what of the painting was found there, how exactly its place is known, and its record', /Zrigat/.test(card) && /Douira Formation, Kem Kem Group/.test(card) && /Dug by N\. Ibrahim et al\./.test(card) && /From the painting: Spinosaurus/.test(card) && /Where exactly: to within about 2 km/.test(card) && /Semiaquatic adaptations/.test(card) && await p.locator('.dig-card a[href^="https://paleobiodb.org/data1.2/colls/single.txt?id=205828"]').count() === 1, card.slice(0, 300));
+      await p.locator('.dig-card section:has-text("Zrigat") button.link:has-text("Spinosaurus")').click(); await p.waitForTimeout(500);
+      ok(dev + ': and its animal opens back in the painting, its card shown, not counted as found', await p.locator('.finds').count() === 0 && /Spinosaurus/.test(await p.locator('.spotcard h2').innerText()) && /Found 3 of 13/.test(await p.locator('.found-btn').innerText())); }
+    await p.click('.spotcard .x').catch(() => {});
+    // the 3D scene is kept at an unlisted address for work on it
+    await p.goto(url + '#/site/kemkem/3d'); await p.waitForTimeout(4500);
+    await p.click('text=Overview'); await p.waitForTimeout(3500);
     { const shot = await p.locator('.site canvas').screenshot();         // a blank or flat picture compresses to almost nothing
       ok(dev + ': the scene draws (the picture has detail)', shot.length > 60000, String(shot.length)); }
     ok(dev + ': every animal of the site is in the scene with a label (13)', await p.locator('.tag').count() === 13, String(await p.locator('.tag').count()));
@@ -174,7 +186,7 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': About this place says who painted the scene, in whose manner, and where it still differs from the evidence', /in the manner of Charles R\. Knight/.test(cap) && /still differs from the evidence/i.test(cap) && /colours of every animal are guesses/.test(cap));
       ok(dev + ': About this place shows how the painting was checked, item by item, including how Spinosaurus is reconstructed today', await p.locator('.panel details.checked').count() === 1 && /Spinosaurus, as reconstructed today/.test(await p.locator('.panel details.checked').textContent()));
       await p.click('.panel .x'); await p.waitForTimeout(200);
-      await p.click('.views button:has-text("Painting")'); await p.waitForTimeout(600);
+      await p.click('.views button:has-text("Painting")'); await p.waitForTimeout(600); await p.click('.views button:has-text("The Evidence")'); await p.waitForTimeout(300);
       ok(dev + ': “Painting” goes back to the painting, with what was found kept', await p.locator('.pview img').count() === 1 && await p.locator('.site canvas').count() === 0 && /Found 3 of 13/.test(await p.locator('.found-btn').innerText())); }
     ok(dev + ': no errors', errs.length === 0, errs.join(' | '));
     await p.close();

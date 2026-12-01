@@ -15,12 +15,17 @@ import { Plants } from './scene/Plants';
 import { Animals, placeAnimals, type AnimalStyle } from './scene/Animals';
 import { EarthIntro, WhereOnEarth } from './EarthIntro';
 import { PaintingView } from './PaintingView';
+import { FindsView } from './Finds';
 import { Checked } from './Checked';
 import { Logs } from './scene/Logs';
 import { Look } from './scene/Look';
 import type { Site } from './types';
 import { sizeText, initialUnits, saveUnits, BASIS_WORDS, type Units } from './size';
 
+// No 3D models for now (Evan, 1 Dec 2026: "no 3d models for now just the high quality, emotive and evocative unified art
+// scene of the dig sites"): the painting is how a site is seen, and no button leads to the 3D scene. Its code stays, at an
+// unlisted address for work on it (#/site/<id>/3d), until it is wanted again.
+const SHOW_3D = false;
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PHONE = typeof window !== 'undefined' && window.innerWidth < 768;
 type View = { pos: THREE.Vector3; target: THREE.Vector3 };
@@ -63,7 +68,9 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const [units, setUnitsState] = useState<Units>(initialUnits);
   const [style, setStyle] = useState<AnimalStyle>('outline');
   // how the site is seen: its painting (with things to find), or the living 3D scene to explore at true scale
-  const [mode, setMode] = useState<'painting' | '3d'>(site.painting && site.spots?.length ? 'painting' : '3d');
+  const dev3d = /\/3d$/.test(location.hash);
+  const [mode, setMode] = useState<'painting' | '3d'>(!dev3d && site.painting && site.spots?.length ? 'painting' : '3d');
+  const [finds, setFinds] = useState<{ who: string | null } | null>(null), [ask, setAsk] = useState<{ name: string; n: number } | null>(null);
   const [look, setLook] = useState<'scene' | 'evidence'>('scene');      // the reader lands on the painting itself
   const [pending, setPending] = useState<string | null>(null);     // an animal to fly to once the 3D scene is up
   const STYLES: [AnimalStyle, string][] = [['outline', 'Outlines'], ['paint-outline', 'Painted in outline'], ['paint-free', 'Painted freely']];
@@ -71,7 +78,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const setUnits = (u: Units) => { setUnitsState(u); saveUnits(u); };
   const [panel, setPanel] = useState(false);
   // the opening: the Earth at that time, zooming in; the scene's own fly-in starts when it ends
-  const [intro, setIntro] = useState(!reduceMotion() && !/\/from-globe/.test(location.hash));   // from the globe home, the live globe has already zoomed in
+  const [intro, setIntro] = useState(!reduceMotion() && !/\/(from-globe|3d)$/.test(location.hash));   // from the globe home, the live globe has already zoomed in
   const [goal, setGoal] = useState<View | null>(null);
   const endIntro = useCallback(() => { setIntro(false); if (!reduceMotion()) setGoal(OVERVIEW); }, []);
   const controls = useRef<OrbitImpl | null>(null);
@@ -97,7 +104,11 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   });
 
   return <div className="site" style={{ ['--barH' as string]: barH + 'px' }}>
-    {mode === 'painting' && <PaintingView site={site} units={units} look={look} onOpen3D={name => { setMode('3d'); setGoal(null); if (name) setPending(name); }} />}
+    {mode === 'painting' && <PaintingView site={site} units={units} look={look} ask={ask}
+      onOpen3D={SHOW_3D ? name => { setMode('3d'); setGoal(null); if (name) setPending(name); } : undefined}
+      onFinds={site.finds ? name => setFinds({ who: name }) : undefined} />}
+    {finds && site.finds && <FindsView site={site} focus={finds.who} onClose={() => setFinds(null)}
+      onAnimal={name => { setFinds(null); setLook('evidence'); setAsk(a => ({ name, n: (a ? a.n : 0) + 1 })); }} />}
     {mode === '3d' && <Canvas shadows={phone ? false : 'percentage'} dpr={phone ? [1, 1.6] : [1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ position: reduceMotion() ? OVERVIEW.pos.toArray() : start.toArray(), fov: phone ? 55 : 45, near: 0.5, far: 2500 }}
       onPointerMissed={() => setSelected(null)}
@@ -129,7 +140,8 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
     </header>
     <div className="views">
       {mode === 'painting' ? <>
-        <button onClick={() => { setMode('3d'); setGoal(OVERVIEW); }}>Explore in 3D</button>
+        {SHOW_3D && <button onClick={() => { setMode('3d'); setGoal(OVERVIEW); }}>Explore in 3D</button>}
+        {site.finds && <button onClick={() => setFinds({ who: null })}>Where they were found</button>}
         <button onClick={() => setLook('scene')} aria-pressed={look === 'scene'}>The Scene</button>
         <button onClick={() => setLook('evidence')} aria-pressed={look === 'evidence'}>The Evidence</button>
         <button onClick={() => setPanel(v => !v)}>{panel ? 'Close' : 'About this place'}</button>

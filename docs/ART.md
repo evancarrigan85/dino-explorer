@@ -165,6 +165,15 @@ wrong — the first Earth review called the atlas’s own Cretaceous map “hall
 it catches what the painter gets wrong (palms in the Permian, two-fingered hands on a carcharodontosaur, the old map’s
 pins painted into eyes on the globe), and the curator has the last word.
 
+## One painting per dig site, no 3D for now (1 Dec 2026)
+
+Evan: “no 3d models for now just the high quality, emotive and evocative unified art scene of the dig sites.” A site painting is
+made from its brief alone (`tools/paint.py scene-ref`), with an earlier painting of the place as the reference for style and broad
+arrangement, and told what was wrong with it. The first Kem Kem painting was traced from the 3D scene and kept its faults: a
+planted row of identical trees (the brief said “spaced along the far bank”) and the edge of the modelled ground turned into a
+horizon. So: where plants stand is the painter's, but they grow as plants do by a river in a dry climate (loose groves, patches,
+open scoured sand), never in rows; the land runs on to a far horizon; nothing ends at a table's edge.
+
 ## A painting you can question (1 Dec 2026)
 
 In a site painting's Evidence view, **“How sure are we?”** slides from the whole painting to only what was found there: each

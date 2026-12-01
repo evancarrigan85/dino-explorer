@@ -19,6 +19,10 @@ export interface Brief { id: string; title: string; current_as_of: string; summa
  *  decisions it names; how sure it is comes from those decisions */
 export interface Region { id: string; title?: string; kind?: string; spots?: string[]; decisions?: string[] }
 export interface Regions { f: string; pencil: string; w: number; h: number; list: Region[] }
+/** a real dig site of the animals in a painting (content/sitefinds/, tools/build_site_finds.py; the Paleobiology Database) */
+export interface Dig { id: number; name: string; lat: number; lng: number; prec: string; formation: string; member: string; group: string; by: string; when: string;
+  ref: string; n: number; cast: string[]; others: string[]; more: number }
+export interface SiteFinds { site: string; source: string; fetched: string; group: string; notes: Record<string, string>; digs: Dig[]; cast: Record<string, number[]> }
 export interface Site {
   id: string; name: string; where: string; at: [number, number]; t: number; when: string; blurb: string; setting: string; rock: string; plants: string;
   cast: CastMember[]; paint: { land: string; water: string; plants: string; light: string; not: string };
@@ -28,6 +32,8 @@ export interface Site {
   painting: { f: string; w: number; h: number; model: string; prompt: string; differs: string; check?: Check } | null;
   spots?: Spot[];
   regions: Regions | null;
+  finds: SiteFinds | null;
+  findsMap: { f: string; w: number; h: number; area: [number, number, number, number] } | null;
   brief: Brief | null;
   paintingHi: { dir: string; n: number } | null;
   plantSprites: { f: string; cells: { w: number; h: number }[] } | null;

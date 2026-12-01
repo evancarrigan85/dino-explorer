@@ -190,3 +190,44 @@ a { color: var(--link); }
   .gh-moment { width: 28px; height: 28px; } .gh-moment.k-site { width: 32px; height: 32px; }
   .gh-scale span.minor { display: none; }   /* 1 million years sits on Today at this width */
 }
+
+/* Where the fossils were found */
+.finds { position: absolute; z-index: 60; inset: calc(var(--barH, 96px) + 8px) 16px 16px 16px; display: flex; flex-direction: column; border-radius: 16px; background: rgba(18, 23, 34, 0.97);
+  border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55); overflow: hidden; }
+.finds header { position: relative; padding: 14px 56px 10px 18px; border-bottom: 1px solid var(--line); }
+.finds header h2 { margin: 0; font: 600 1.4rem/1.2 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff; }
+.finds header p { margin: 4px 0 8px; color: var(--muted); font-size: 0.86rem; max-width: 880px; }
+.finds header .x { position: absolute; right: 12px; top: 12px; }
+.finds .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.finds .chips button { font: inherit; font-size: 0.78rem; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--line); background: #1d2433; color: var(--ink); cursor: pointer; min-height: 30px; }
+.finds .chips button[aria-pressed='true'] { background: var(--gold); color: #1b1408; border-color: var(--gold); font-weight: 700; }
+.finds .chips button:disabled { opacity: 0.4; cursor: default; }
+.finds-body { flex: 1; display: flex; min-height: 0; }
+.finds-map { position: relative; flex: 1; margin: 0; padding: 12px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.finds-map .map-wrap { position: relative; max-width: 100%; max-height: calc(100% - 36px); height: 100%; }
+.finds-map svg { display: block; width: 100%; height: 100%; border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+.finds-map .paper { fill: #efe3c4; }
+.finds-map .grat { stroke: rgba(70, 50, 25, 0.16); stroke-width: 1; }
+.finds-map .gl { fill: rgba(70, 50, 25, 0.6); font-size: 17px; }
+.finds-map .dig { cursor: pointer; } .finds-map .dig.faint { opacity: 0.18; }
+.finds-map .dig .mark { fill: #c8892e; stroke: #3a2a16; stroke-width: 2; }
+.finds-map .dig .ring { fill: rgba(200, 137, 46, 0.08); stroke: #8a5a1c; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.finds-map .dig.on .mark { fill: #b6321c; } .finds-map .dig.on { opacity: 1; } .finds-map .dig:hover .mark { fill: #e8a640; }
+.finds-map .dig .n { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.finds-map .dig .nm { fill: #2e2112; font: 600 20px 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; paint-order: stroke; stroke: rgba(239, 227, 196, 0.9); stroke-width: 4px; }
+.finds-map .scale rect { fill: #3a2a16; } .finds-map .scale text, .finds-map .north text { fill: #3a2a16; font-size: 17px; }
+.finds-map .north path { fill: #3a2a16; } .finds-map .north text { text-anchor: middle; }
+.finds-map figcaption { margin-top: 8px; font-size: 0.76rem; color: var(--muted); align-self: stretch; text-align: center; }
+.where-inset { position: absolute; left: 10px; bottom: 10px; width: 30%; max-width: 200px; border-radius: 8px; overflow: hidden; border: 2px solid rgba(58, 42, 22, 0.8); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.where-inset img { display: block; width: 100%; } .where-inset i { position: absolute; border: 2px solid #b6321c; }
+.dig-card { width: 380px; overflow: auto; padding: 14px 18px; border-left: 1px solid var(--line); font-size: 0.88rem; }
+.dig-card h3 { margin: 0 0 6px; color: #fff; font: 600 1.1rem/1.25 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+.dig-card section { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.dig-card p { margin: 4px 0; } .dig-card .ref { color: var(--muted); font-size: 0.8rem; } .dig-card .warn { color: var(--gold); font-size: 0.82rem; }
+.dig-card .src { margin-top: 12px; color: var(--muted); font-size: 0.74rem; }
+@media (max-width: 767px) {
+  .finds { inset: calc(var(--barH, 96px) + 4px) 6px 6px 6px; overflow: auto; } .finds-body { flex-direction: column; } .finds header h2 { font-size: 1.15rem; }
+  .finds header p { font-size: 0.78rem; } .finds .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } .finds .chips button { flex: none; }
+  .finds-map { flex: none; } .finds-map svg { flex: none; height: auto; }
+  .finds-map .map-wrap { width: 100%; height: auto; max-height: none; } .dig-card { width: auto; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+}

@@ -15,6 +15,8 @@ says the picture is AI-made, names the model and shows what it was asked for.
     python3 -I tools/paint.py earth kemkem [--n 1] [--pro]     # the Earth opening (globe, region), repainted in Knight's manner
     python3 -I tools/paint.py choose-earth kemkem 1 2         # view 1, candidate 2 → app/public/earth/kemkem-1-painted.jpg,
                                                                #   only if its coasts still match the map (land/sea agreement)
+    python3 -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg [--n 2] [--pro]   # the scene from its brief, no 3D,
+                                                       #   in the reference painting's style, with what was wrong with it corrected
     python3 -I tools/paint.py spent                    # what the log says was spent
     python3 -I tools/paint.py check                    # is the key accepted, and can it see the image models? (free)
 
@@ -493,6 +495,55 @@ def scene_paint(sid, guide, n, pro):
     print('  this run: %d call(s), ~$%.2f' % (_calls, _spent))
 
 
+# The scene as one painting with no 3D model behind it (Evan, 1 Dec 2026: "no 3d models for now just the high quality,
+# emotive and evocative unified art scene of the dig sites"). The painter works from the brief alone, with an earlier
+# painting of the place as the reference for its style and broad arrangement, and is told what was wrong with that one.
+# Where each plant stands is the painter's (the page says so); what grows there, and what may not, is the brief's.
+SCENE_FIXES = {
+    'kemkem': [
+        'The land does not end. The river system was vast: more channels, pale sandbars and low banks go on into the hot haze '
+        'to a flat, far horizon, with a pale sky above it. No edge to the land, no table-top or slab, no hills or mountains.',
+        'Plants grow as they do along rivers in a dry climate, never planted: the tall conifers stand in loose groves and small '
+        'groups of different heights and ages on the higher banks and the older bars, a few alone, with open sand between them; '
+        'low leafy shrubs and small plants grow in patches along the water and in damp hollows; bare sand where floods scour.',
+        'The near shore is natural sand: ripple marks, darker damp sand by the water, patches of small pebbles. No swirls.',
+        'The pterosaurs are large flying reptiles: long, narrow wings of skin stretched from one very long finger to the legs, '
+        'long jaws and long necks, no feathers and no bird-like tail.',
+    ],
+}
+EMOTION = ('Make it a picture a ten-year-old stops at, and an adult remembers: the size of this river world, the heat and the '
+           'light on the water and in the haze, the animals small against it yet unmistakably alive. Wonder and calm, not horror.')
+
+
+def scene_ref(sid, ref, n, pro):
+    s = scenes().get(sid) or sys.exit('no scene ' + sid)
+    BL = brief_lines(sid) or sys.exit('scene %s has no brief' % sid)
+    looks = '; '.join('%s: %s' % (c['name'], c['look']['text']) for c in s['cast'] if c.get('look'))
+    text = '\n'.join(['The attached oil painting shows %s, %s, %s, seen from the sky.' % (s['name'].replace('The ', 'the '), s['where'], s['when']),
+                      'Paint it again as ONE new painting. Keep its style exactly — the brushwork, the palette, the warm hazy light, '
+                      'the high view looking across the river — and its broad arrangement: the river crossing the picture around a '
+                      'pale sandbank island, the low far bank of reddish sandstone, Spinosaurus at the water’s edge in front, the two '
+                      'meat-eaters on the far bank, two pterosaurs high over the river. But correct what is wrong with it:',
+                      *['- ' + f for f in SCENE_FIXES.get(sid, [])],
+                      HISTORY, EMOTION,
+                      'The animals, as reconstructed today: %s. The small dark shapes under the water are fish.' % looks,
+                      'From the evidence (show these as given): ' + '; '.join(BL['must']) + '.',
+                      'Your own to imagine, within the evidence: ' + '; '.join(BL['free']) + '.',
+                      'Do not paint: ' + '; '.join(BL['not']) + '.', NO_TEXT])
+    d = os.path.join(CAND, sid + '-scene'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts'), exist_ok=True)
+    open(os.path.join(HERE, 'prompts', sid + '-scene-ref.txt'), 'w').write(text)
+    body = {'model': MODEL_PRO if pro else MODEL,
+            'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(open(ref, 'rb').read()).decode()}],
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K', 'aspect_ratio': '16:9'}}
+    for i in range(n):
+        for b in images(call(body)):
+            k = len([f for f in os.listdir(d) if f.endswith('.jpg')]) + 1
+            fn = os.path.join(d, '%d.jpg' % k); open(fn, 'wb').write(b)
+            json.dump({'model': body['model'], 'prompt': text, 'made': time.strftime('%Y-%m-%d'), 'from': 'brief and reference painting, no 3D'}, open(fn[:-4] + '.json', 'w'))
+            print('  candidate', fn)
+    print('  this run: %d call(s), ~$%.2f' % (_calls, _spent))
+
+
 def scene_fix(sid, k, fix, n, pro):
     """Correct a scene painting where it differs from the evidence: the painting and plain instructions go back to the
     model, which is asked to change only those things. A new candidate, looked at by eye like any other."""
@@ -858,6 +909,7 @@ if __name__ == '__main__':
     elif a[0] == 'event': event_paint(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
     elif a[0] == 'choose-event': choose_event(a[1], a[2], opt('--differs', None))
     elif a[0] == 'events': print(' '.join(i for v in EVENT_IDS.values() for i in v))
+    elif a[0] == 'scene-ref': scene_ref(a[1], opt('--ref', None) or sys.exit('--ref <painting.jpg> is needed'), int(opt('--n', 2)), '--pro' in sys.argv)
     elif a[0] == 'scene-fix': scene_fix(a[1], a[2], opt('--fix', None), int(opt('--n', 2)), '--pro' in sys.argv)
     elif a[0] == 'choose-ground': choose_ground(a[1], a[2])
     elif a[0] == 'spent': spent()

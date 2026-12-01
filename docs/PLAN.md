@@ -112,6 +112,25 @@ gives Denver 150 MYA 41.4°N (39.3–43.6°), 3.5° north of this card. (Done th
   Next for the new app, in order: the globe's place names; one picture per moment at the top; event places (the eruptions and
   impacts of `SPARKS`); then the tabs, five sections instead of seven.
 
+**Done 1 Dec, late** (Evan, on the Kem Kem painting: “I like this one, but why are the flora placed so weirdly? And why is it built
+in a table with the end points on background?” — then: “no 3d models for now just the high quality, emotive and evocative unified
+art scene of the dig sites, and fossil locations identified”):
+- *Why*: the trees' painting line in the brief said “spaced along the far bank”; the 3D scene took it literally (a tree every
+  11–33 m along the bank, one model copied) and the painter, told to keep the 3D layout exactly, kept the row; and the 3D ground is a
+  640 × 390 m slab whose edge the painter turned into a hazy ridge. The brief now says where the trees stand is the painter's, and
+  “not: trees in a straight, evenly spaced row”.
+- *No 3D for now*: no button in the app leads to the 3D scene (kept at `#/site/kemkem/3d`). New paintings come from the brief alone:
+  `paint.py scene-ref` with the painting Evan likes as the style reference, told what was wrong (the land runs to a far horizon; plants
+  in loose groves and patches, never planted; natural sand; pterosaur anatomy). **Not painted yet**: Google answered “prepayment
+  credits are depleted” (402) on the first call, so nothing was made or charged. Evan tops up AI Studio, then: 4 candidates (~$0.54),
+  pick by eye, `choose-scene`, review, sign-off; then place the spots and trace its parts for “How sure are we?” on the painting.
+- *Fossil locations identified*: “Where they were found” in the site view — the 33 Kem Kem Group dig sites where an animal of the
+  painting was found (Spinosaurus at 15, Carcharodontosaurus 8, Onchopristis 7 …), from the Paleobiology Database: each with its
+  rock, who dug it and when (Zrigat: N. Ibrahim et al., 2008–2019, Douira Formation — the 2014 skeleton's paper), how exactly its place
+  is known (from “as the paper gives it, to about 2 km” to “only the district”), what else was found and the record; on a map of
+  their own in true proportion, with this atlas's map of north-west Africa as the where-on-Earth inset. Each animal's card links to
+  its digs, and a dig's animals link back into the painting.
+
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:
 1. **Your home through time** — Ancient Earth (dinosaurpictures.org/ancient-earth, Ian Webster, on Scotese's maps) went viral on

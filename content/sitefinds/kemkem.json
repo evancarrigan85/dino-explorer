@@ -1,0 +1,799 @@
+{
+ "site": "kemkem",
+ "source": "Paleobiology Database (paleobiodb.org), CC BY 4.0",
+ "fetched": "2026-12-01",
+ "group": "Kem Kem",
+ "notes": {
+  "Siroccopteryx": "filed in the database as Coloborhynchus moroccensis"
+ },
+ "digs": [
+  {
+   "id": 52887,
+   "name": "Tafilalt region (NMC/CMN)",
+   "lat": 30.9,
+   "lng": -3.9833,
+   "prec": "1 estimated from map",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "D. A. Russell. 1996. Isolated dinosaur bones from the Middle Cretaceous of the Tafilalt, Morocco. Bulletin du Muséum National d'Histoire Naturelle, Paris, 4e série, section C 18(2-3):349-402",
+   "n": 31,
+   "cast": [
+    "Carcharodontosaurus",
+    "an abelisaurid",
+    "Rebbachisaurus",
+    "Spinosaurus"
+   ],
+   "others": [
+    "Apatorhamphus",
+    "Araripesuchus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 60002,
+   "name": "Taouz-Hammada du Guir [PROXY]",
+   "lat": 30.905,
+   "lng": -3.855,
+   "prec": "seconds estimated from map",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "1975",
+   "ref": "C. Dal Sasso, S. Maganuco, and E. Buffetaut, M. A. Mendez. 2005. New information on the skull of the enigmatic theropod Spinosaurus, with remarks on its size and affinities. Journal of Vertebrate Paleontology 25(4):888-896",
+   "n": 5,
+   "cast": [
+    "Spinosaurus",
+    "side-necked turtles",
+    "Elosuchus",
+    "Onchopristis"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 25325,
+   "name": "Er Remlia, Gara es Sbaa [Gara Sbaa Fm.]",
+   "lat": 30.5057,
+   "lng": -4.8369,
+   "prec": "6 estimated from map",
+   "formation": "Gara Sbaa",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "P. Sereno, N. Ibrahim",
+   "when": "1995, 2008",
+   "ref": "P. C. Sereno, D. B. Dutheil, and M. Iarochene, H. C. E. Larsson, G. H. Lyon, P. M. Magwene, C. A. Sidor, D. J. Varricchio, J. A. Wilson. 1996. Predatory dinosaurs from the Sahara and Late Cretaceous faunal differentiation. Science 272:986-991",
+   "n": 22,
+   "cast": [
+    "Deltadromeus",
+    "Rebbachisaurus",
+    "Spinosaurus"
+   ],
+   "others": [
+    "Ceratodus",
+    "Conichnus",
+    "Distobatus",
+    "Haimirichia",
+    "Lissodus",
+    "Marckgrafia",
+    "Mawsonia",
+    "Peyeria",
+    "Pycnodonte",
+    "Sarcosuchus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 163917,
+   "name": "Khetitila Srhira",
+   "lat": 31.51,
+   "lng": -4.08,
+   "prec": "seconds based on nearby landmark",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. Amiot, X. Wang, and C. Lécuyer, E. Buffetaut, L. Boudad, L. Cavin, Z. Ding, F. Fluteau, A. W. A. Kellner, H. Tong, F. Zhang. 2010. Oxygen and carbon isotope compositions of middle Cretaceous vertebrates from North Africa and Brazil: Ecological and environmental significance. Palaeogeography, Palaeoclimatology, Palaeoecology 297(2):439-451",
+   "n": 10,
+   "cast": [
+    "Carcharodontosaurus",
+    "Spinosaurus",
+    "Neoceratodus"
+   ],
+   "others": [
+    "Lepidotes",
+    "Protopterus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 155212,
+   "name": "Chaaft (levels 1–3)",
+   "lat": 30.8817,
+   "lng": -3.8615,
+   "prec": "6 based on nearby landmark",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. Amiot, X. Wang, and C. Lécuyer, E. Buffetaut, L. Boudad, L. Cavin, Z. Ding, F. Fluteau, A. W. A. Kellner, H. Tong, F. Zhang. 2010. Oxygen and carbon isotope compositions of middle Cretaceous vertebrates from North Africa and Brazil: Ecological and environmental significance. Palaeogeography, Palaeoclimatology, Palaeoecology 297(2):439-451",
+   "n": 9,
+   "cast": [
+    "Carcharodontosaurus",
+    "Spinosaurus",
+    "Onchopristis"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 13274,
+   "name": "Hamada du Guir",
+   "lat": 30.9,
+   "lng": -3.9667,
+   "prec": "minutes based on political unit",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "Alberti",
+   "when": "1971",
+   "ref": "E. Buffetaut. 1989. New remains of the enigmatic dinosaur <i>Spinosaurus</i> from the Cretaceous of Morocco and the affinities between <i>Spinosaurus</i> and <i>Baryonyx</i>. Neues Jahrbuch für Geologie und Paläontologie Monatshefte 1989(2):79-87",
+   "n": 7,
+   "cast": [
+    "Carcharodontosaurus",
+    "side-necked turtles",
+    "Axelrodichthys"
+   ],
+   "others": [
+    "Hamadasuchus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 59771,
+   "name": "southwest foot of Gara Sbâa",
+   "lat": 30.5057,
+   "lng": -4.8369,
+   "prec": "6 based on nearby landmark",
+   "formation": "Gara Sbaa",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "R. Lavocat",
+   "when": "1949–1952",
+   "ref": "R. Lavocat. 1951. Découverte de restes d'un grand Dinosaurien sauropode dans le Crétacé du Sud marocain [Discovery of remains of a large sauropod dinosaur in the Cretaceous of southern Morocco]. Comptes Rendus de l'Académie des Sciences à Paris 232:169-170",
+   "n": 4,
+   "cast": [
+    "Rebbachisaurus",
+    "Elosuchus",
+    "Axelrodichthys"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 209058,
+   "name": "Aferdou N'Chaft",
+   "lat": 30.8975,
+   "lng": -3.8703,
+   "prec": "seconds stated in text",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "local and commercial collectors",
+   "when": "",
+   "ref": "D. M. Martill and N. Ibrahim. 2015. An unusual modification of the jaws in cf. Alanqa, a mid-Cretaceous azhdarchid pterosaur from the Kem Kem beds of Morocco. Cretaceous Research 53:59-67",
+   "n": 8,
+   "cast": [
+    "Alanqa",
+    "side-necked turtles"
+   ],
+   "others": [
+    "Anhanguera",
+    "Apatorhamphus",
+    "Coloborhynchus",
+    "Leptostomia",
+    "Nicorhynchus",
+    "Ornithocheirus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 115155,
+   "name": "Bordj-Yerdi sand quarry",
+   "lat": 31.57,
+   "lng": -4.2,
+   "prec": "2 based on nearby landmark",
+   "formation": "Douira",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "Dalla Vecchia",
+   "when": "2005",
+   "ref": "S. E. Evans and M. Manabe. 1999. Early Cretaceous lizards from the Okurodani Formation of Japan. Geobios 32(6):889-899",
+   "n": 8,
+   "cast": [
+    "Spinosaurus",
+    "Onchopristis"
+   ],
+   "others": [
+    "Ceratodus",
+    "Lepidotes"
+   ],
+   "more": 0
+  },
+  {
+   "id": 163916,
+   "name": "Bou Laalou",
+   "lat": 31.5317,
+   "lng": -4.6656,
+   "prec": "seconds based on nearby landmark",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. Amiot, X. Wang, and C. Lécuyer, E. Buffetaut, L. Boudad, L. Cavin, Z. Ding, F. Fluteau, A. W. A. Kellner, H. Tong, F. Zhang. 2010. Oxygen and carbon isotope compositions of middle Cretaceous vertebrates from North Africa and Brazil: Ecological and environmental significance. Palaeogeography, Palaeoclimatology, Palaeoecology 297(2):439-451",
+   "n": 8,
+   "cast": [
+    "Carcharodontosaurus",
+    "Spinosaurus"
+   ],
+   "others": [
+    "Sarcosuchus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 87164,
+   "name": "Gara Tabroumit",
+   "lat": 30.0672,
+   "lng": -5.1664,
+   "prec": "6 based on nearby landmark",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "R. Lavocat",
+   "when": "",
+   "ref": "R. Lavocat. 1954. Sur les dinosauriens du Continental Intercalaire des Kem-Kem de la Daoura [On the dinosaurs from the Continental Intercalaire of the Kem Kem of the Doura]. Congrés Géologique International, Comptes Rendus de la Dix-Neuvième Session, Section 13 15:65-68",
+   "n": 8,
+   "cast": [
+    "Elosuchus",
+    "Onchopristis"
+   ],
+   "others": [
+    "Eotrigonodon",
+    "Lepidotes",
+    "Stromerichthys"
+   ],
+   "more": 0
+  },
+  {
+   "id": 163918,
+   "name": "Jebel al Qabla",
+   "lat": 31.5878,
+   "lng": -4.1767,
+   "prec": "6 based on nearby landmark",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. Amiot, X. Wang, and C. Lécuyer, E. Buffetaut, L. Boudad, L. Cavin, Z. Ding, F. Fluteau, A. W. A. Kellner, H. Tong, F. Zhang. 2010. Oxygen and carbon isotope compositions of middle Cretaceous vertebrates from North Africa and Brazil: Ecological and environmental significance. Palaeogeography, Palaeoclimatology, Palaeoecology 297(2):439-451",
+   "n": 7,
+   "cast": [
+    "Spinosaurus",
+    "Neoceratodus"
+   ],
+   "others": [
+    "Stromerichthys"
+   ],
+   "more": 0
+  },
+  {
+   "id": 144705,
+   "name": "Takemout",
+   "lat": 31.61,
+   "lng": -4.3,
+   "prec": "seconds based on nearby landmark",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. Amiot, X. Wang, and C. Lécuyer, E. Buffetaut, L. Boudad, L. Cavin, Z. Ding, F. Fluteau, A. W. A. Kellner, H. Tong, F. Zhang. 2010. Oxygen and carbon isotope compositions of middle Cretaceous vertebrates from North Africa and Brazil: Ecological and environmental significance. Palaeogeography, Palaeoclimatology, Palaeoecology 297(2):439-451",
+   "n": 6,
+   "cast": [
+    "Carcharodontosaurus",
+    "Spinosaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 96223,
+   "name": "Aferdou N'Chaft",
+   "lat": 30.8975,
+   "lng": -3.8703,
+   "prec": "seconds stated in text",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "N. Ibrahim et al.",
+   "when": "2008",
+   "ref": "N. Ibrahim, D. M. Unwin, and D. M. Martill, L. Baidder, S. Zouhri. 2010. A new pterosaur (Pterodactyloidea: Azharchidae) from the Upper Cretaceous of Morocco. PLoS One 5(5):e10875",
+   "n": 5,
+   "cast": [
+    "Alanqa",
+    "Spinosaurus"
+   ],
+   "others": [
+    "Norisophis",
+    "Xericeps"
+   ],
+   "more": 0
+  },
+  {
+   "id": 123828,
+   "name": "Begaa, Hammada des Kem Kem [general]",
+   "lat": 30.8975,
+   "lng": -3.8703,
+   "prec": "seconds based on nearby landmark",
+   "formation": "Gara Sbaa",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "S. D'Orazi Porchetti, U. Nicosia, and A. Biava, S. Maganuco. 2011. New abelisaurid material from the Upper Cretaceous (Cenomanian) of Morocco. Rivista Italiana di Paleontologia e Stratigrafia 117(3):463-472",
+   "n": 4,
+   "cast": [
+    "an abelisaurid",
+    "Spinosaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 96222,
+   "name": "Boumerade, Lake Maider",
+   "lat": 30.5469,
+   "lng": -4.7153,
+   "prec": "seconds stated in text",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "N. Ibrahim et al.",
+   "when": "2008",
+   "ref": "N. Ibrahim, D. M. Unwin, and D. M. Martill, L. Baidder, S. Zouhri. 2010. A new pterosaur (Pterodactyloidea: Azharchidae) from the Upper Cretaceous of Morocco. PLoS One 5(5):e10875",
+   "n": 3,
+   "cast": [
+    "Siroccopteryx",
+    "Alanqa"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 230106,
+   "name": "Kem Kem, Institut Català de Paleontologia Miquel Crusafont collection",
+   "lat": 30.7714,
+   "lng": -3.75,
+   "prec": "seconds based on nearby landmark",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "S. Parra and A. Sellés. 2022. New cranial remains of the broad-nosed crocodile Elosuchus (Pholidosauridae; Mesoeucocodrylia) and its palaeoecological implications. Historical Biology",
+   "n": 2,
+   "cast": [
+    "Spinosaurus",
+    "Elosuchus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 155306,
+   "name": "Kem Kem region (GMNH collection)",
+   "lat": 30.9,
+   "lng": -4.0,
+   "prec": "minutes based on political unit",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "M. C. Lamanna and Y. Hasegawa. 2014. New titanosauriform sauropod dinosaur material from the Cenomanian of Morocco: implications for paleoecology and sauropod diversity in the Late Cretaceous of North Africa. Bulletin of Gunma Museum of Natural History 18:1-19",
+   "n": 6,
+   "cast": [
+    "side-necked turtles"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 99880,
+   "name": "Zaouia",
+   "lat": 31.8,
+   "lng": -4.25,
+   "prec": "1 based on nearby landmark",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. Amiot, X. Wang, and C. Lécuyer, E. Buffetaut, L. Boudad, L. Cavin, Z. Ding, F. Fluteau, A. W. A. Kellner, H. Tong, F. Zhang. 2010. Oxygen and carbon isotope compositions of middle Cretaceous vertebrates from North Africa and Brazil: Ecological and environmental significance. Palaeogeography, Palaeoclimatology, Palaeoecology 297(2):439-451",
+   "n": 5,
+   "cast": [
+    "Onchopristis"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 229406,
+   "name": "Erfoud [general]",
+   "lat": 31.6167,
+   "lng": -4.2667,
+   "prec": "minutes based on nearby landmark",
+   "formation": "Douira",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "R. J. Lakin and N. R. Longrich. 2019. Juvenile spinosaurs (Theropoda: Spinosauridae) from the middle Cretaceous of Morocco and implications for spinosaur ecology. Cretaceous Research 93:129-142",
+   "n": 4,
+   "cast": [
+    "Spinosaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 90076,
+   "name": "Hamada du Guir pterosaurs (BSPG)",
+   "lat": 30.9,
+   "lng": -3.9833,
+   "prec": "minutes based on nearby landmark",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "private collectors",
+   "when": "",
+   "ref": "N. Ibrahim, D. M. Unwin, and D. M. Martill, L. Baidder, S. Zouhri. 2010. A new pterosaur (Pterodactyloidea: Azharchidae) from the Upper Cretaceous of Morocco. PLoS One 5(5):e10875",
+   "n": 4,
+   "cast": [
+    "Alanqa"
+   ],
+   "others": [
+    "Afrotapejara",
+    "Apatorhamphus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 59777,
+   "name": "Hammada du Guir",
+   "lat": 31.2917,
+   "lng": -3.8161,
+   "prec": "seconds estimated from map",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "Clariond",
+   "when": "1948",
+   "ref": "R. Lavocat. 1948. Découverte de Crétacé à Vertébrés dans le soubassement de la Hammada du Guir (Sud marocain) [Discovery of Cretaceous with vertebrates in the basement of Hammada du Guir (southern Morocco)]. Comptes Rendus de l'Académie des Sciences à Paris 226:1291-1292",
+   "n": 4,
+   "cast": [
+    "Onchopristis"
+   ],
+   "others": [
+    "Ceratodus"
+   ],
+   "more": 0
+  },
+  {
+   "id": 141307,
+   "name": "5 km northeast of Taouz",
+   "lat": 30.905,
+   "lng": -3.855,
+   "prec": "seconds estimated from map",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "H. Alberti",
+   "when": "1971",
+   "ref": "U. Richter, A. Mudroch, and L. G. Buckley. 2013. Isolated theropod teeth from the Kem Kem Beds (Early Cenomanian) near Taouz, Morocco. Palaeontologische Zeitschrift 87(2):291-309",
+   "n": 3,
+   "cast": [
+    "an abelisaurid"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 221135,
+   "name": "Kem Kem beds (BMNH collection)",
+   "lat": 31.3,
+   "lng": -4.3,
+   "prec": "2 based on political unit",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "P. Forey, A. López-Arbarello, and N. MacLeod. 2011. A new species of Lepidotes (Actinopterygii: Semiontiformes) from the Cenomanian (Upper Cretaceous) of Morocco. Palaeontologia Electronica 14(1.7A):1-12",
+   "n": 3,
+   "cast": [
+    "Obaichthys"
+   ],
+   "others": [
+    "Calamopleurus",
+    "Lepidotes"
+   ],
+   "more": 0
+  },
+  {
+   "id": 223883,
+   "name": "near Taouz [PROXY]",
+   "lat": 30.905,
+   "lng": -3.855,
+   "prec": "seconds based on nearby landmark",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "pre-2007",
+   "ref": "U. Richter, A. Mudroch, and L. G. Buckley. 2013. Isolated theropod teeth from the Kem Kem Beds (Early Cenomanian) near Taouz, Morocco. Palaeontologische Zeitschrift 87(2):291-309",
+   "n": 3,
+   "cast": [
+    "an abelisaurid"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 132489,
+   "name": "East of Taouz",
+   "lat": 30.905,
+   "lng": -3.855,
+   "prec": "seconds estimated from map",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "May 1999",
+   "ref": "A. Cau and S. Maganuco. 2009. A new theropod dinosaur, represented by a single unusual caudal vertebra, from the Kem Kem Beds (Cretaceous) of Morocco. Atti della Società Italiana di Scienze Naturali e del Museo Civico di Storia Naturale di Milano 150(2):239-257",
+   "n": 2,
+   "cast": [
+    "Onchopristis"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 205828,
+   "name": "Zrigat",
+   "lat": 31.6167,
+   "lng": -4.2667,
+   "prec": "minutes stated in text",
+   "formation": "Douira",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "N. Ibrahim et al.",
+   "when": "2008–2009, 2013, 2015–2019",
+   "ref": "N. Ibrahim, P. C. Sereno, and C. Dal Sasso, S. Maganuco, M. Fabbri, D. M. Martill, S. Zouhri, N. Myhrvold, D. A. Iurino. 2014. Semiaquatic adaptations in a giant predatory dinosaur. Science 345(6204):1613-1616",
+   "n": 2,
+   "cast": [
+    "Spinosaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 169943,
+   "name": "southeast of Taouz (Kem Kem general)",
+   "lat": 30.8833,
+   "lng": -3.9667,
+   "prec": "minutes stated in text",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "D. C. Evans, P. M. Barrett, and K. S. Brink, M. T. Carrano. 2015. Osteology and bone microstructure of new, small theropod dinosaur material from the early Late Cretaceous of Morocco. Gondwana Research 27:1034-1041",
+   "n": 2,
+   "cast": [
+    "an abelisaurid"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 90077,
+   "name": "Beg'aa, west of Hamada du Guir",
+   "lat": 30.4167,
+   "lng": -4.9167,
+   "prec": "minutes estimated from map",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "",
+   "when": "",
+   "ref": "B. J. Mader and A. W. A. Kellner. 1999. A new anhanguerid pterosaur from the Cretaceous of Morocco. Boletim do Museu Nacional - Geologia 45:1-11",
+   "n": 1,
+   "cast": [
+    "Siroccopteryx"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 227024,
+   "name": "Er Remlia, Gara es Sbaa [Douira Fm.]",
+   "lat": 30.5057,
+   "lng": -4.8369,
+   "prec": "6 estimated from map",
+   "formation": "Douira",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "P. Sereno, N. Ibrahim",
+   "when": "1995, 2008",
+   "ref": "P. C. Sereno, D. B. Dutheil, and M. Iarochene, H. C. E. Larsson, G. H. Lyon, P. M. Magwene, C. A. Sidor, D. J. Varricchio, J. A. Wilson. 1996. Predatory dinosaurs from the Sahara and Late Cretaceous faunal differentiation. Science 272:986-991",
+   "n": 1,
+   "cast": [
+    "Carcharodontosaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 45943,
+   "name": "Jbel Sgat, Ighrem Sgat",
+   "lat": 32.2121,
+   "lng": -6.2355,
+   "prec": "6 based on nearby landmark",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "M. Monbaron",
+   "when": "May 1978",
+   "ref": "M. Monbaron. 1978. Nouveaux ossements de Dinosauriens de grande taille dans le bassin jurassico-crétacé de Taguelft (Atlas de Beni-Mellal, Maroc). Comptes Rendus de l'Académie des Sciences à Paris, Série D 287:1277-1279",
+   "n": 1,
+   "cast": [
+    "Rebbachisaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 58519,
+   "name": "Keneg ed Dal",
+   "lat": 30.0333,
+   "lng": -5.2,
+   "prec": "minutes stated in text",
+   "formation": "",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "P. C. Sereno",
+   "when": "1996",
+   "ref": "C. Dal Sasso, S. Maganuco, and E. Buffetaut, M. A. Mendez. 2005. New information on the skull of the enigmatic theropod Spinosaurus, with remarks on its size and affinities. Journal of Vertebrate Paleontology 25(4):888-896",
+   "n": 1,
+   "cast": [
+    "Spinosaurus"
+   ],
+   "others": [],
+   "more": 0
+  },
+  {
+   "id": 135639,
+   "name": "southeast of Taouz (Ifezouane Fm.)",
+   "lat": 30.8833,
+   "lng": -3.9667,
+   "prec": "minutes stated in text",
+   "formation": "Ifezouane",
+   "member": "",
+   "group": "Kem Kem",
+   "by": "a local commercial collector",
+   "when": "",
+   "ref": "A. Cau, F. M. Dalla Vecchia, and M. Fabbri. 2012. Evidence of a new carcharodontosaurid from the Upper Cretaceous of Morocco. Acta Palaeontologica Polonica 57(3):661-665",
+   "n": 1,
+   "cast": [
+    "Carcharodontosaurus"
+   ],
+   "others": [],
+   "more": 0
+  }
+ ],
+ "cast": {
+  "Siroccopteryx": [
+   90077,
+   96222
+  ],
+  "Alanqa": [
+   90076,
+   96222,
+   96223,
+   209058
+  ],
+  "Carcharodontosaurus": [
+   13274,
+   52887,
+   135639,
+   163916,
+   163917,
+   155212,
+   144705,
+   227024
+  ],
+  "Deltadromeus": [
+   25325
+  ],
+  "an abelisaurid": [
+   52887,
+   123828,
+   141307,
+   169943,
+   223883
+  ],
+  "Rebbachisaurus": [
+   25325,
+   45943,
+   52887,
+   59771
+  ],
+  "Spinosaurus": [
+   25325,
+   52887,
+   58519,
+   60002,
+   96223,
+   123828,
+   115155,
+   163916,
+   163917,
+   155212,
+   144705,
+   163918,
+   205828,
+   229406,
+   230106
+  ],
+  "side-necked turtles": [
+   13274,
+   60002,
+   155306,
+   209058
+  ],
+  "Elosuchus": [
+   59771,
+   60002,
+   87164,
+   230106
+  ],
+  "Onchopristis": [
+   59777,
+   60002,
+   87164,
+   115155,
+   132489,
+   155212,
+   99880
+  ],
+  "Axelrodichthys": [
+   13274,
+   59771
+  ],
+  "Neoceratodus": [
+   163917,
+   163918
+  ],
+  "Obaichthys": [
+   221135
+  ]
+ }
+}

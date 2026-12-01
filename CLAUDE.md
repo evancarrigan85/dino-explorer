@@ -78,6 +78,9 @@ python3 -I tools/build_finds.py                       # the same cache → tiles
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
+python3 -I tools/build_site_finds.py kemkem [--fetch]      # the real dig sites of a painting's animals (fossil cache + their records) → content/sitefinds/
+node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those digs are, from this atlas's own map → app/public/painted/<site>-finds-map.*
+~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
@@ -256,6 +259,15 @@ builds, passes the checks and has been looked at.
   are links to `tiles/`), full screen at one moment, the timeline floating on it with every site scene and painted event as a
   thumbnail (`#/at/<Ma>` keeps the time). A site's pin rides its plate; “Step into it” turns the globe, zooms in and opens the site
   (`#/site/<id>/from-globe`, no second opening). Phones open on the globe alone.
+- **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
+  and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;
+  its code is kept at the unlisted `#/site/<id>/3d`). New site paintings come from the brief alone (`paint.py scene-ref`, with an
+  earlier painting as the style reference), so their parts for “How sure are we?” must be traced on the painting.
+  **Where they were found** (`app/src/Finds.tsx`): every dig site the Paleobiology Database puts in the site's rock group with an
+  animal of the painting (`content/sitefinds/<site>.json`, `tools/build_site_finds.py`), on a map of their own in true proportion
+  (rough places as dashed rings sized by how roughly they are known) beside this atlas's map of the region; a dig's card gives its
+  rock, who dug it and when, what of the painting was found there, how exactly its place is known and the record; each animal's
+  card in the painting links to its digs.
 - **A painting you can question** (“How sure are we?”, the Evidence view of a site painting; `app/src/Sure.tsx`): a slider from the
   whole painting to only what was found; each part goes to pencil as it passes how sure that part is — first the imagined (the sky,
   the animals as painted, in a moment nobody saw), then the inferred (trees, plants, logs) — and a tap anywhere opens that part's
