@@ -76,6 +76,7 @@ node tools/briefs.mjs [--ref <paper>]                 # reconstruction briefs: d
 python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database → tiles/fossils (fetch ~350 MB once into ~/.cache/before-us/pbdb)
 python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
+python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path (~/.cache/before-us/vaes2023/V23_gapwap.xlsx) → apwp-data.js
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
 cd app && npm run dev                                 # the new app (Step 3), at http://localhost:5173/#/site/kemkem
@@ -161,11 +162,23 @@ builds, passes the checks and has been looked at.
   `body[data-sheet]`, the grip `#sheetGrip`): a tab tap opens it, the open tab or the grip lowers it, a drag snaps to the
   nearest height, and anything that takes over the map (stories, scenes, journeys, sites) calls `sheetDown()`. The map
   keeps its size whatever the sheet does, so the sheet never forces a redraw. Desktop has no sheet (`S.sheet` is null).
-- **The pin card (“Where was my town?”) answers from evidence** (`updatePinCard()` in `app.js`): latitude from the plates; climate
+  A phone held upright opens on the **globe** (the flat map is a thin strip in the tall frame); the reader's choice of map is
+  remembered on the device (`beforeus.mapmode`).
+- **The pin card (“Where was my town?”) answers from evidence** (`updatePinCard()` in `app.js`): latitude from the plates, and for
+  0–320 Ma beside it the **latitude the magnetism of rocks gives, as a 95% range** (`paleomagLat`, `magLine`; `APWP`, Vaes et al. 2023:
+  the pole every 10 Myr in southern African coordinates, carried with this map's own Africa by `WorldMap.carry`; range ±0.8 × V95),
+  saying when the map lies outside it; the bench scores the same comparison (`apwp`, 20 cities × 32 ages); climate
   from the climate rocks of the time within 600 km of where the place lay then (`climateLine`, Boucot et al. 2013; today's
   latitude belts only as a labelled guess); “Lived nearby” from the cards' sites; the **nearest real dig** from `tiles/finds`
-  (`findLine`; `tools/build_finds.py`), whose full record is asked of the Paleobiology Database only when the reader taps
-  (`digDetails`, the collection number alone).
+  (`findLine`; `tools/build_finds.py`), whose record is asked of the Paleobiology Database only when the reader taps
+  (`digDetails`, two requests carrying the collection number alone): **the people and the story** — who dug it and when, the
+  museum that keeps it (`MUSEUMS`: common codes in words, others shown as they are), every kind found there (a kind with a card
+  is one tap from it: `c.pg`, the card's genus in the database, set by the build's date check), the rock, the paper that first
+  described it, the atlas's own story of it in Finds (`digStory`: one of its kinds, within 800 km, of about its age) and who
+  entered the record.
+- **The Life list opens “Best known first”** (`S.sort = 'known'`): most finds in the Paleobiology Database per million years of
+  the animal's life (`c.pn`, set by the build's date check), so a moment leads with what is best known from it (150 MYA:
+  Apatosaurus, Allosaurus, Stegosaurus; 68 MYA: Triceratops, Tyrannosaurus), not the ammonites of 340 million years.
 - **Every card is checked against the fossil record at build time**: dates and family against `content/pbdb_ages.json`
   (`tools/build_ages.py --fetch`); a difference stops the build unless `content/ages_reviewed.json` gives its kind and why
   (name clash, living, debated, to check). A card still “to check” says so on the page (`ageNote`, “Dates still to check”).

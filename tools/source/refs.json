@@ -11125,5 +11125,24 @@
 ],
 "first": "",
 "title_expected": "A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains"
+},
+"vaes2023": {
+"doi": "10.1016/j.earscirev.2023.104547",
+"title": "A global apparent polar wander path for the last 320 Ma calculated from site-level paleomagnetic data",
+"journal": "Earth-Science Reviews",
+"year": 2023,
+"authors": [
+"Vaes",
+"van Hinsbergen",
+"van de Lagemaat",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:plates",
+"m:checks"
+],
+"first": "",
+"title_expected": "A global apparent polar wander path for the last 320 Ma calculated from site-level paleomagnetic data"
 }
 }

@@ -11,6 +11,9 @@
 //   tropics    bauxite, laterite and kaolin — weathering in hot, wet climates — lie within 40°
 //   seaLife    fossil sites of sea creatures fall in the sea or on land the sea reached at its highest
 //   landLife   dinosaur and synapsid sites fall on land or land the sea reached at its highest
+//   apwp       the latitude of 20 cities on old, stable ground, every 10 Myr from 10 to 320 Ma, lies inside the 95% range
+//              the magnetism of rocks gives (the global polar wander path of Vaes et al. 2023, APWP in the page, carried
+//              with the map's own Africa) — tests where the plates put the continents, against rocks they were not built from
 //   facts      named facts (tools/bench/facts.js) that hold
 // tools/test.js runs the same function and fails if any score drops below the baseline or a fact that
 // passed fails. Never lower the baseline to make a release pass: fix the map, or explain in docs/PLAN.md.
@@ -55,6 +58,26 @@ async function runBench(page) {
         if ((a.g === 'marine' || seaRe.test(a.habitat || '')) && !landG.includes(a.g)) { c.m++; if (w === 'sea' || w === 'reached') c.mOk++; }
         else if (a.g === 'dino' || a.g === 'synapsid') { c.l++; if (w === 'land' || w === 'reached') c.lOk++; } } }
     out.scores.seaLife = c.mOk / c.m; out.scores.landLife = c.lOk / c.l; out.detail.fossils = c;
+    // latitudes against the magnetism of rocks (Vaes et al. 2023): its pole, in southern African coordinates, carried with this
+    // map's Africa; the range is the pole's 95% circle seen along the city's meridian (0.80 × V95, as on the pin card)
+    const APS = [['Denver', 39.74, -104.99], ['New York', 40.71, -74.0], ['Winnipeg', 49.9, -97.1], ['London', 51.5, -0.13], ['Berlin', 52.52, 13.4],
+      ['Moscow', 55.75, 37.62], ['Novosibirsk', 55.0, 82.9], ['Beijing', 39.9, 116.4], ['Delhi', 28.6, 77.2], ['Bangalore', 12.97, 77.6],
+      ['Perth', -31.95, 115.86], ['Sydney', -33.87, 151.2], ['Johannesburg', -26.2, 28.05], ['Lagos', 6.5, 3.4], ['Cairo', 30.04, 31.24],
+      ['Riyadh', 24.7, 46.7], ['Nairobi', -1.29, 36.82], ['São Paulo', -23.55, -46.63], ['Buenos Aires', -34.6, -58.4], ['Antananarivo', -18.9, 47.5]];
+    const afr = WorldMap.attach(-26.2, 28.05, 320), ap = { n: 0, within: 0, gaps: [], worst: [] };
+    for (let t = 10; t <= 320; t += 10) {
+      const row = APWP.p[t / APWP.step], m = row && WorldMap._famRotAt(afr.f, t); if (!m) continue;
+      const la = -row[1] * D, lo = (row[2] + 180) * D, P = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+      const Q = [0, 3, 6].map(i => m[i] * P[0] + m[i + 1] * P[1] + m[i + 2] * P[2]);
+      for (const [name, lat, lon] of APS) {
+        const q = place(lat, lon, t); if (!q) continue;
+        const a = q[1] * D, b = q[0] * D, S = [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)];
+        const mag = 90 - Math.acos(Math.max(-1, Math.min(1, S[0] * Q[0] + S[1] * Q[1] + S[2] * Q[2]))) / D, gap = Math.max(0, Math.abs(q[1] - mag) - 0.8 * row[3]);
+        ap.n++; if (gap === 0) ap.within++; ap.gaps.push(gap); ap.worst.push([+gap.toFixed(1), name, t]);
+      }
+    }
+    ap.gaps.sort((a, b) => a - b); ap.worst.sort((a, b) => b[0] - a[0]);
+    out.scores.apwp = ap.within / ap.n; out.detail.apwp = { n: ap.n, within: ap.within, medianGap: +ap.gaps[ap.gaps.length >> 1].toFixed(1), worst: ap.worst.slice(0, 5) };
     // named facts
     for (const f of facts) {
       let pass = false, got = null;

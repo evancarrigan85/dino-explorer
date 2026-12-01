@@ -56,8 +56,31 @@ where no rocks are mapped (about half of places and times) today's latitude belt
 - *Change 3, smallest version*: the pin card names the nearest real dig of the moment (Denver 150 Ma: 20 km, Stegosaurus,
   Allosaurus, Goniopholis and 1 more, in rock from a river), and a tap brings its record from the database (Lakes Quarry 5,
   Morrison Formation, Brushy Basin Member, sandstone; Marsh 1877). Kid test still to run.
-Still open: the latitude range (change 1) — waiting for Evan's OK to download `V23_gapwap.xlsx` (16 KB, Zenodo 10727855,
-CC BY 4.0, the Vaes et al. 2023 polar wander path); then the bench score against it.
+**Done 1 Dec, evening** (Evan: “Digs, the people, etc. Also what else to bring this to next level — look at its presentation
+and UI”): *the dig's people and story* — a tap on the nearest dig now gives who dug it and when (Lakes Quarry 5: A. Lakes,
+1877), the museum that keeps it (Yale Peabody Museum), every kind found there with the atlas's cards one tap away, the rock,
+the paper that first described it (Marsh 1877), the atlas's own story of it (The Bone Wars) and who entered the record (M.
+Carrano, 2003). *The presentation review* (screenshots of every tab, desktop and phone): fixed at once — phones held upright
+open on the globe (the flat map was a strip using about a third of its frame); the Life list opens “Best known first”
+(most finds in the database per million years: 150 MYA leads with Apatosaurus, Allosaurus, Stegosaurus; 68 MYA with
+Triceratops and Tyrannosaurus — it used to open on ammonites); map labels are measured in their own
+font and place names keep off other places' marks (Sumer and the Nile used to overprint); the human-family chart's axis no
+longer sits on Sahelanthropus. The bigger moves, for the new app (in order): the map full-screen with the globe as home and
+the controls floating on it (the desktop map has 44% of the screen; ~320 px of controls sit above it); one picture per moment
+at the top of the panel (the reviewed paintings); calmer pins (the stars of the moment as silhouettes, the rest as dots until
+zoomed; no lettered discs at world zoom); one display serif for titles, matching the map; five sections instead of seven.
+*Change 1, the latitude range* (Evan: “yes” to the download): the pin card now gives, for 0–320 Ma, the latitude the
+magnetism of rocks gives as a 95% range, beside the map's own, and says when they differ (Vaes et al. 2023, verified; the
+authors' table `V23_gapwap.xlsx`, Zenodo 10727855, CC BY 4.0 → `tools/build_apwp.py` → `apwp-data.js`). The pole is carried to
+the place with this map's own Africa (`WorldMap.carry`), so the range tests where the plates put the continents against the
+spin axis, not the map's relative motions. Denver 150 MYA: map 36°N, rocks 36–40°N, agrees; London 150 MYA: map 33°N, rocks
+37–42°N. New bench score `apwp` (20 cities on stable ground × every 10 Myr, 10–320 Ma): **39.5%** inside the range, median miss
+0.3°. What it shows: the map and the rocks part most at 150–190 Ma (the map has most continents 4–7° further south; Asia and
+Australia the other way) and at 310–320 Ma (up to 8.7°); and the rocks' own path zigzags at 10 and 40 Ma (3–4°) where the
+map moves smoothly. **Known difference**: the authors' site (paleolatitude.org) carries the pole with their own plate model and
+gives Denver 150 MYA 41.4°N (39.3–43.6°), 3.5° north of this card. Next: do it their way — their plate circuit
+(`Euler_poles_plate_circuit.csv`, same Zenodo record, 231 KB) needs Evan's OK to download; then a second score that also tests
+the map's relative motions.
 
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:

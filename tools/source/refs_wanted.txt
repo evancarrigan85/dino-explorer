@@ -416,6 +416,7 @@ cao2017 | Cao | 2017 | Improving global paleogeography since the late Paleozoic 
 scotese2021atlas | Scotese | 2021 | An Atlas of Phanerozoic Paleogeographic Maps: The Seas Come In and the Seas Go Out | m:terrain, m:seas
 # ── checking the map against independent evidence (the benchmark) ──
 torsvik2012 | Torsvik | 2012 | Phanerozoic polar wander, palaeogeography and dynamics | m:checks
+vaes2023 | Vaes | 2023 | A global apparent polar wander path for the last 320 Ma calculated from site-level paleomagnetic data | m:plates, m:checks | 10.1016/j.earscirev.2023.104547
 cao2019 | Cao | 2019 | Palaeolatitudinal distribution of lithologic indicators of climate in a palaeogeographic framework | m:checks
 # ── before modern science, and the works this atlas draws on (18 Nov 2026) ──
 mcnamara2007 | McNamara | 2007 | Shepherds' crowns, fairy loaves and thunderstones: the mythology of fossil echinoids in England | x:echinoids

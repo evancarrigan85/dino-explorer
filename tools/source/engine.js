@@ -2524,6 +2524,7 @@ void main() {
     return out;
   }
   let bannerLines = 0, siteNames = [];   // siteNames: the boxes of the picked animal's site names, as last drawn
+  const placeNames = [];   // the places named on the map, as last drawn: each name's box and the marks of the other places
   /* the key to the gravity shape, and the names of its deepest low and highest high */
   function geoidLegend(c) {
     const narrow = W < 600, w = narrow ? Math.min(170, W * 0.46) : Math.min(230, W * 0.5), x0 = narrow ? 12 : W / 2 - w / 2, y = narrow ? 50 : 16;
@@ -2581,7 +2582,9 @@ void main() {
     boxes.length = 0; mboxes.length = 0; hits = []; rings = []; curLand = lp; placeFauna(t); plantsAt = [];
     const zs = Math.min(1.5, 0.82 + zoom * 0.18) * Math.max(0.72, Math.min(1.15, W / 900));
     const label = (s, p, size, o, bs = boxes) => {
-      const w = s.length * size * (o.wk || 0.74) + 8, h = size * 1.3;
+      // its real width in the font it is drawn in (an estimate from the letter count let long capitals overprint, Dec 2026)
+      c.font = `${o.italic ? 'italic ' : ''}${o.weight || 700} ${size}px ${o.font || FONT}`; try { c.letterSpacing = (o.spacing ?? 1.4) + 'px'; } catch (e) {}
+      const w = c.measureText(s).width + 8, h = size * 1.3; try { c.letterSpacing = '0px'; } catch (e) {}
       const x = o.align === 'left' ? p[0] : p[0] - w / 2;
       if (!free(bs, x, p[1] - h / 2, w, h)) return false;
       bs.push([x, p[1] - h / 2, w, h]); text(c, s, p[0], p[1], size, o); return true;
@@ -2657,9 +2660,11 @@ void main() {
       boxes.push([p[0] - bw / 2, ly - sz, bw, sz * 2.7]); mboxes.push([p[0] - bw / 2, p[1] - 16 * zs, bw, ly - p[1] + 16 * zs + sz * 2]);   // animals make room for it
       hits.push({ x: p[0], y: p[1], r: 16 * zs, spark: sp });
     }
-    // places: famous fossil sites and geological features
+    // places: famous fossil sites and geological features. Every mark first, so no name is written over another place's mark
+    const placeAt = new Map(); placeNames.length = 0;
+    for (const P of layers.places) { const p = project(locate(P.at, t)); if (!p || !inView(p[0], p[1], 6)) continue; placeAt.set(P, p); const m = (P.icon ? 7.5 : 4.2) * zs; boxes.push([p[0] - m, p[1] - m, m * 2, m * 2]); }
     for (const P of layers.places) {
-      const p = project(locate(P.at, t)); if (!p || !inView(p[0], p[1], 6)) continue;
+      const p = placeAt.get(P); if (!p) continue;
       const r = 4.2 * zs;
       if (P.icon) {
         glyph(c, P.icon, p[0], p[1], 15 * zs);
@@ -2672,7 +2677,7 @@ void main() {
       if (P.key === selected) rings.push([p[0], p[1], r + 5]);
       const size = 10.5 * zs;
       if (P.key === selected || zoom >= 1.7 || layers.places.length <= 12 || P.label)   // a crowded map names only what is picked, until you zoom in
-      label(P.name, [p[0] + (P.icon ? 11 : r + 5) * 1, p[1]], size, { align: 'left', spacing: 0.3, weight: P.key === selected ? 700 : 400, haloW: 3, wk: 0.62 });
+      if (label(P.name, [p[0] + (P.icon ? 9 * zs : r + 3), p[1]], size, { align: 'left', spacing: 0.3, weight: P.key === selected ? 700 : 400, haloW: 3 })) placeNames.push({ name: P.name, box: boxes[boxes.length - 1], marks: [...placeAt.entries()].filter(([Q]) => Q !== P).map(([Q, q]) => { const m = (Q.icon ? 7.5 : 4.2) * zs; return [q[0] - m, q[1] - m, m * 2, m * 2]; }) });
     }
     // creatures: one medallion each at a fossil site; the selected one shows
     // every site. Crowded localities fan out around the spot they share.
@@ -3159,6 +3164,8 @@ void main() {
   // ── public API ─────────────────────────────────────────────────────
   Object.assign(api, {
     MAXT, attach, locate, seaLevel,
+    // carry any point (a pole, say) with the plate an attached place rides: [lon, lat] at time t, or null
+    carry(a, lat, lon, t) { return a ? locate({ f: a.f, v: toXYZ(lat, lon), lat, lon }, t) : null; },
     ice: t => iceAt(t).map(x => ({ key: x.s.key, label: x.s.label, w: +x.w.toFixed(3), stand: !!x.stand, src: x.s.src })),
     _rivers: t => ({ rivers: riverFade(t), lakes: lakeFade(t) }),
     _markers: () => layers.markers.map(m => ({ key: m.key, dim: !!m.dim, tag: m.tag || null, sites: m.sites.length })),
@@ -3322,7 +3329,7 @@ void main() {
     _seaTraceBoth(s) {                                 // the worker's outlines for stage s, and this page's, for the check
       return new Promise(res => { const w = seaWorker(); if (!w) return res(null); SEA.cache.delete(s);
         const done = () => { const a = SEA.cache.get(s); SEA.cache.delete(s); const b = seaStage(s); for (const x of [b.M, b.L, b.R]) { x[1] = seaThin(x[0], 0.3); x[2] = seaThin(x[0], 0.8); } res({ a, b }); };
-        const was = w.onmessage; w.onmessage = e => { was(e); if (e.data.s === s) { w.onmessage = was; done(); } }; SW.want = s; seaNext(); }); }, _interact: interact, _isLite: () => lite, _bannerLines: () => bannerLines, _siteNames: () => siteNames.map(b => b.slice()), _ctx: () => ctx, _hill: () => Object.values(hillImg).filter(h => h.ok).length, _fullDraws: () => fullDraws,   
+        const was = w.onmessage; w.onmessage = e => { was(e); if (e.data.s === s) { w.onmessage = was; done(); } }; SW.want = s; seaNext(); }); }, _interact: interact, _isLite: () => lite, _bannerLines: () => bannerLines, _siteNames: () => siteNames.map(b => b.slice()), _placeNames: () => placeNames.map(n => ({ ...n })), _ctx: () => ctx, _hill: () => Object.values(hillImg).filter(h => h.ok).length, _fullDraws: () => fullDraws,   
     /* Which land pieces cover a present-day point (for checks): 'index:family[from..to]' list. */
     /* How much of the continents was under the sea at t, in percent (and today), from the same maps; null where there are none. */
     seaShare(t) { if (!SEA.P || seaFade(t) <= 0) return null; const i = seaStep(t); return { pct: SEA.P.share[i] / 10, high: SEA.P.high[i] / 10, today: SEA.P.share[0] / 10, map: i * SEA.P.step }; },

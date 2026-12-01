@@ -61,6 +61,7 @@ const AGES = { checked: 0, kinds: {}, synonyms: 0 };
     if (!r) { if (rv) problems.push(`${c.name}: listed in content/ages_reviewed.json but not in content/pbdb_ages.json`); continue; }
     AGES.checked++;
     const [asked, pname, , fa, la, phylum, , , family] = r, tol = Math.max(2, 0.04 * c.t[0]);
+    if (!asked.startsWith('!')) { c.pg = [...new Set([asked, pname.split(' ')[0]])]; c.pn = r[9]; }   // its genus in the database (a dig's finds lead to the card) and how many finds it has there (the list's 'best known first')
     if (asked.replace('!', '') !== pname.split(' ')[0]) AGES.synonyms++;
     const dates = asked.startsWith('!') ? `the fossil database has only a ${phylum} called ${asked.slice(1)}`
       : c.t[1] > fa + tol ? `[${c.t}] is older than its oldest find in the fossil database (${fa} Ma)`
@@ -340,6 +341,9 @@ const shelf = fs.readFileSync(SRC + 'shelf-data.js', 'utf8').trim();
 const relief = fs.readFileSync(SRC + 'relief-data.js', 'utf8').trim();
 const landcover = fs.readFileSync(SRC + 'landcover-data.js', 'utf8').trim();
 const rocks = fs.readFileSync(SRC + 'rocks-data.js', 'utf8').trim();
+const apwp = fs.readFileSync(SRC + 'apwp-data.js', 'utf8').trim();
+{ const A = JSON.parse(apwp.match(/APWP = (\{.*\});/)[1]);   // the polar wander path the pin card's latitude range is read from
+  if (A.p.length < 30 || A.p.some((x, i) => x[0] !== i * A.step || !(x[3] > 0 && x[3] < 20) || !(x[1] < 0))) problems.push('apwp-data.js: expected a south pole every ' + A.step + ' Myr from 0 with its 95% circle — rebuild with tools/build_apwp.py'); }
 const seas = fs.readFileSync(SRC + 'seas-data.js', 'utf8').trim();
 const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'fossils-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'finds-index.js', 'utf8').trim();
 { // every square of dig sites the index promises must be beside the page (tools/build_finds.py)
@@ -408,6 +412,10 @@ ${landcover}
 <!-- ─── GENERATED: climate read from dated rocks, for the deep-time land. Rebuild with tools/build_rocks.py — do not edit ─── -->
 <script>
 ${rocks}
+</script>
+<!-- ─── GENERATED: where the magnetism of rocks puts the pole, 0–320 Ma (Vaes et al. 2023). Rebuild with tools/build_apwp.py — do not edit ─── -->
+<script>
+${apwp}
 </script>
 <!-- ─── GENERATED: seas over the continents, 540 million years ago to today. Rebuild with tools/build_seas.py — do not edit ─── -->
 <script>

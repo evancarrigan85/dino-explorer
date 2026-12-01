@@ -55,7 +55,7 @@ function storyPos(t) {
 }
 const tidy = t => { if (t <= 0) return 0; const m = Math.pow(10, 3 - Math.floor(Math.log10(t))); return Math.round(t * m) / m; };
 
-const S = { t: 150, view: 'list', weird: false, period: null, chapter: null, ambient: null, tab: 'life', sel: null, scope: 'now', type: 'all', branch: 'all', sort: 'old', q: '', win: [T_MAX, 0], playing: false };
+const S = { t: 150, view: 'list', weird: false, period: null, chapter: null, ambient: null, tab: 'life', sel: null, scope: 'now', type: 'all', branch: 'all', sort: 'known', q: '', win: [T_MAX, 0], playing: false };
 const isFull = () => S.win[0] >= T_MAX - 1e-6 && S.win[1] <= 1e-9;
 const span = () => S.win[0] - S.win[1];
 // position (0..1) across the detail timeline ⇄ time. Linear once zoomed in.
@@ -655,7 +655,11 @@ function renderLife() {
   if (S.view === 'kin') { $('lifeList').innerHTML = kinHTML(); $('lifeCount').textContent = ''; return; }
   if (S.branch !== 'all') items = items.filter(c => c.path[1] === S.branch);
   const gi = c => TYPE_ORDER.indexOf(c.g);
-  const cmp = { old: (a, b) => b.t[0] - a.t[0] || a.name.localeCompare(b.name), young: (a, b) => a.t[1] - b.t[1] || a.t[0] - b.t[0],
+  // 'known': best known first — the most fossils in the Paleobiology Database per million years of its life (c.pn, from the build's
+  // date check), so 150 MYA leads with Apatosaurus, Allosaurus and Stegosaurus and 68 MYA with Triceratops and Tyrannosaurus, not
+  // the ammonites of 340 million years; cards the database cannot score follow, shortest-lived first
+  const known = c => (c.pn || 0) / Math.max(1, c.t[0] - c.t[1]);
+  const cmp = { known: (a, b) => known(b) - known(a) || (a.t[0] - a.t[1]) - (b.t[0] - b.t[1]) || a.name.localeCompare(b.name), old: (a, b) => b.t[0] - a.t[0] || a.name.localeCompare(b.name), young: (a, b) => a.t[1] - b.t[1] || a.t[0] - b.t[0],
     name: (a, b) => a.name.localeCompare(b.name), size: (a, b) => (isNaN(b.len) ? -1 : b.len) - (isNaN(a.len) ? -1 : a.len),
     tree: (a, b) => gi(a) - gi(b) || a.c.localeCompare(b.c) || b.t[0] - a.t[0] }[S.sort];
   items = items.slice().sort(cmp);
@@ -691,7 +695,7 @@ function renderLife() {
 function bindLife() {
   $('q').placeholder = 'Search ' + ALL.length + ' animals…';
   $('q').addEventListener('input', e => { S.q = e.target.value.trim().toLowerCase(); schedulePanel(120); });
-  $('scopeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.scope = b.dataset.scope; S.q = ''; $('q').value = ''; document.querySelectorAll('#scopeSeg button').forEach(x => x.classList.toggle('on', x === b)); if (S.scope !== 'now' && S.sort === 'old' && S.scope === 'all') { S.sort = 'tree'; $('sortSel').value = 'tree'; } renderLife(); });
+  $('scopeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.scope = b.dataset.scope; S.q = ''; $('q').value = ''; document.querySelectorAll('#scopeSeg button').forEach(x => x.classList.toggle('on', x === b)); if ((S.sort === 'old' || S.sort === 'known') && S.scope === 'all') { S.sort = 'tree'; $('sortSel').value = 'tree'; } renderLife(); });
   $('typeChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.type = b.dataset.type; S.branch = 'all'; updateMarkers(); renderLife(); });
   $('dtypeChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.branch = b.dataset.branch; updateMarkers(); renderLife(); });
   $('sortSel').addEventListener('change', e => { S.sort = e.target.value; renderLife(); });
@@ -2082,6 +2086,33 @@ function rocksNear(P, t, here) {
   }
   return out;
 }
+/* The latitude the magnetism of rocks gives, as a range (Vaes et al. 2023, m:plates; APWP from tools/build_apwp.py, 0–320 Ma).
+   The path gives a pole every 10 Myr in the coordinates of southern Africa as it is today; between two, the pole is taken along
+   the great circle. It is carried to the time with this map's own motion of Africa (Merdith et al. 2021), so the place and the
+   pole are on the same map: the latitude is 90° less the distance between them. The range is the pole's 95% circle (V95) seen
+   along the place's meridian: for a Fisher spread, ±1.96 standard deviations of one coordinate, 0.80 × V95 (the circle's own
+   radius would overstate it: the place moves north or south only by the part of the error that points at it). */
+let APWP_AFR = null; const DEG = Math.PI / 180;
+function paleomagLat(at, t) {
+  if (typeof APWP === 'undefined' || !at || t < 0 || t > APWP.p[APWP.p.length - 1][0]) return null;
+  const P = APWP.p, i = Math.min(P.length - 2, Math.floor(t / APWP.step)), a = P[i], b = P[i + 1], k = (t - a[0]) / APWP.step;
+  const xyz = (la, lo) => [Math.cos(la * DEG) * Math.cos(lo * DEG), Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG)];
+  const A = xyz(-a[1], a[2] + 180), B = xyz(-b[1], b[2] + 180), M = A.map((x, j) => x + (B[j] - x) * k), n = Math.hypot(...M);   // the north pole
+  APWP_AFR = APWP_AFR || WorldMap.attach(-26.2, 28.0, 320);                                                                     // Johannesburg rides Africa
+  const pole = WorldMap.carry(APWP_AFR, Math.asin(M[2] / n) / DEG, Math.atan2(M[1], M[0]) / DEG, t), here = WorldMap.locate(at, t);
+  if (!pole || !here) return null;
+  const lat = 90 - KM(here[1], here[0], pole[1], pole[0]) / 111.195, half = 0.8 * (a[3] + (b[3] - a[3]) * k);
+  return { lat, lo: lat - half, hi: lat + half };
+}
+const latWords = x => Math.abs(x).toFixed(0) + '°' + (x >= 0 ? 'N' : 'S');
+function magLine(P, t, la) {
+  const m = paleomagLat(P.at, t); if (!m) return '';
+  const R = REFS.vaes2023, src = R ? ` <a class="pc-src" href="https://doi.org/${R.d}" target="_blank" rel="noopener">${esc(R.a.split(',')[0])} et al. ${R.y}</a>` : '';
+  const range = Math.round(m.lo) === Math.round(m.hi) ? latWords(m.lo) : (m.lo < 0) === (m.hi < 0) ? `${Math.abs(Math.round(m.lo < 0 ? m.hi : m.lo))}–${latWords(m.lo < 0 ? m.lo : m.hi)}` : `${latWords(m.lo)} to ${latWords(m.hi)}`;
+  const off = la < m.lo ? m.lo - la : la > m.hi ? la - m.hi : 0, dir = la < m.lo ? 'south' : 'north';
+  return `<div class="pc-mag">🧭 Magnetic grains in rocks of this age, lined up like tiny compass needles, put it at <b>${range}</b> (95% sure; carried here with this map's plates).` +
+    (off >= 0.5 ? ` This map has it about ${Math.round(off)}° further ${dir} than that: its plates and the rocks do not quite agree here.` : ' This map agrees.') + `${src}</div>`;
+}
 function climateLine(P, t, here, belt) {
   const rk = rocksNear(P, t, here), R = REFS.boucot2013, src = R ? ` <a class="pc-src" href="https://doi.org/${R.d}" target="_blank" rel="noopener">${esc(R.a.split(',')[0])} et al. ${R.y}</a>` : '';
   if (!rk.length) return `<div class="pc-clim">No climate rocks from this time are mapped near here, so this is only a guess from the latitude: <i>${belt}</i>.</div>`;
@@ -2131,16 +2162,59 @@ function findLine(P, t) {
   const what = names.length ? names.map(esc).join(', ') + (more > 0 ? ` and ${more} more kind${more > 1 ? 's' : ''}` : '') : `${x[6]} fossil${x[6] > 1 ? 's' : ''} not yet named to a kind`;
   return `<div class="pc-find">🦴 Nearest real dig from this time: <b>${km}</b> away — ${what}${x[5] >= 0 ? ', in rock from ' + esc(FINDS_HAVE.words[x[5]]) : ''}. <button class="pc-more" data-coll="${x[0]}">More about this dig</button><div class="pc-dig"></div></div>`;
 }
+/* A dig's people and story, asked of the database only on a tap (two requests, each carrying the collection number alone):
+   who dug it and when, where its fossils are kept, every kind found there (the atlas's own cards one tap away), the rock,
+   the paper that first described it, the atlas's own story of it (Finds), and who entered the record. */
+const MUSEUMS = {   // the codes the database uses for the museums that hold the most fossils; any other code is shown as it is
+  AMNH: 'the American Museum of Natural History, New York', YPM: 'the Yale Peabody Museum, New Haven', USNM: 'the Smithsonian’s National Museum of Natural History, Washington',
+  CM: 'the Carnegie Museum of Natural History, Pittsburgh', FMNH: 'the Field Museum, Chicago', MCZ: 'Harvard’s Museum of Comparative Zoology',
+  UCMP: 'the University of California Museum of Paleontology, Berkeley', ROM: 'the Royal Ontario Museum, Toronto', TMP: 'the Royal Tyrrell Museum, Alberta',
+  NHMUK: 'the Natural History Museum, London', BMNH: 'the Natural History Museum, London', MNHN: 'the National Museum of Natural History, Paris',
+  DMNH: 'the Denver Museum of Nature & Science', DMNS: 'the Denver Museum of Nature & Science', MOR: 'the Museum of the Rockies, Montana',
+  LACM: 'the Natural History Museum of Los Angeles County', UMNH: 'the Natural History Museum of Utah', IVPP: 'the Institute of Vertebrate Paleontology and Paleoanthropology, Beijing',
+  PIN: 'the Paleontological Institute, Moscow', ZPAL: 'the Institute of Paleobiology, Warsaw', SMNS: 'the State Museum of Natural History, Stuttgart',
+  MACN: 'the Argentine Museum of Natural Sciences, Buenos Aires', MLP: 'the La Plata Museum, Argentina', CMN: 'the Canadian Museum of Nature, Ottawa', NMC: 'the Canadian Museum of Nature, Ottawa',
+};
+function museumWords(m) {
+  const codes = String(m || '').split(/[,;/&]| and /).map(s => s.trim()).filter(Boolean); if (!codes.length) return '';
+  return codes.map(k => MUSEUMS[k.toUpperCase()] ? `${esc(MUSEUMS[k.toUpperCase()])} (${esc(k)})` : k.length <= 14 ? `a collection the database calls “${esc(k)}”` : esc(k)).join(' and ');
+}
+let GENUS_CARD = null;   // a genus as the database names it → the atlas's card about it (c.pg, from the build's date check)
+function cardOfGenus(g) { if (!GENUS_CARD) { GENUS_CARD = new Map(); for (const c of ALL) for (const x of c.pg || []) if (!GENUS_CARD.has(x)) GENUS_CARD.set(x, c); } return GENUS_CARD.get(g); }
+function digStory(c, genera) {   // a story in Finds about this dig: one of its kinds, found within 800 km, of about its age
+  return FINDS.find(f => {
+    if (!f.at || f.age == null || !f.animal || f.age > +c.max_ma + 5 || f.age < +c.min_ma - 5 || KM(+c.lat, +c.lng, f.at[0], f.at[1]) > 800) return false;
+    const card = ALL.find(x => x.name === f.animal); return !!card && (card.pg || []).some(g => genera.has(g));
+  });
+}
+function digHTML(c, occs, id) {
+  const genera = new Map(); let group = 0;
+  for (const o of occs) { const n = (o.accepted_name || '').split(' ')[0];
+    if (/^(genus|subgenus|species|subspecies)$/.test(o.accepted_rank || '') && n) genera.set(n, (genera.get(n) || 0) + 1); else group++; }
+  const kinds = [...genera.keys()].sort((a, b) => (cardOfGenus(b) ? 1 : 0) - (cardOfGenus(a) ? 1 : 0) || genera.get(b) - genera.get(a) || a.localeCompare(b));
+  const shown = kinds.slice(0, 12), more = kinds.length - shown.length;
+  const kindHTML = shown.map(g => { const k = cardOfGenus(g); return k ? `<span data-key="${k.key}">${mini(k)} ${esc(g)}</span>` : `<i>${esc(g)}</i>`; }).join(', ') +
+    (more > 0 ? ` and ${more} more kind${more > 1 ? 's' : ''}` : '') + (group ? `${kinds.length ? ', and ' : ''}${group} fossil${group > 1 ? 's' : ''} named only to a bigger group` : '');
+  const aka = (c.collection_aka || '').trim(), who = (c.collectors || '').trim(), when = (c.collection_dates || '').trim();
+  const rock = [c.formation ? c.formation + ' Formation' + (c.member ? ' (' + c.member + ' Member)' : '') : '', c.lithology1 || ''].filter(Boolean).join(', ');
+  const story = digStory(c, genera), year = String(c.created || '').slice(0, 4);
+  const rows = [
+    who || when ? `<div class="pd-row">⛏️ <b>${who ? 'Dug by ' + esc(who) : 'Dug'}</b>${when ? ' in ' + esc(when) : ''}.</div>` : '',
+    occs.length ? `<div class="pd-row">🦴 <b>Found here:</b> ${kindHTML}.</div>` : '',
+    c.museum ? `<div class="pd-row">🏛️ <b>Kept at</b> ${museumWords(c.museum)}.</div>` : '',
+    rock || c.max_ma ? `<div class="pd-row">🪨 <b>The rock:</b> ${esc(rock)}${c.max_ma ? `${rock ? ', ' : ''}${Math.round(+c.max_ma)}–${Math.round(+c.min_ma)} million years old` : ''}.</div>` : '',
+    c.primary_reference ? `<div class="pd-row pc-ref">📜 <b>First described in:</b> ${esc(c.primary_reference)}</div>` : '',
+    story ? `<div class="pd-row">📚 <b>Its story in this atlas:</b> <button class="linkbtn" data-find="${story.id}">${esc(story.title)} · ${esc(story.when)}</button></div>` : '',
+  ].join('');
+  return `<div class="pd-name"><b>${esc(c.collection_name || 'Collection ' + id)}</b>${aka ? ` <span class="pd-aka">— also called ${esc(aka)}</span>` : ''}</div>${rows}` +
+    `<div class="pd-src">${c.enterer ? `Entered into the Paleobiology Database by ${esc(c.enterer)}${year ? ' in ' + year : ''}. ` : ''}<a class="pc-src" href="https://paleobiodb.org/data1.2/colls/single.txt?id=${encodeURIComponent(id)}&show=loc,strat,stratext,lith,env,ref,methods&vocab=pbdb" target="_blank" rel="noopener">Its full record ↗</a></div>`;
+}
 function digDetails(btn) {
-  const box = btn.parentElement.querySelector('.pc-dig'), id = btn.dataset.coll, api = 'https://paleobiodb.org/data1.2/colls/single';
+  const box = btn.parentElement.querySelector('.pc-dig'), id = encodeURIComponent(btn.dataset.coll), api = 'https://paleobiodb.org/data1.2/';
   btn.disabled = true; box.textContent = 'Asking the Paleobiology Database…';
-  fetch(`${api}.json?id=${encodeURIComponent(id)}&show=loc,strat,lith,env,ref&vocab=pbdb`).then(r => r.ok ? r.json() : Promise.reject())
-    .then(j => { const c = (j.records || [])[0]; if (!c) throw new Error('none');
-      const rock = [c.formation ? c.formation + ' Formation' + (c.member ? ' (' + c.member + ' Member)' : '') : '', c.lithology1 || ''].filter(Boolean).join(', ');
-      box.innerHTML = `<b>${esc(c.collection_name || 'Collection ' + id)}</b>${rock ? ' — ' + esc(rock) : ''}${c.max_ma ? `, ${Math.round(+c.max_ma)}–${Math.round(+c.min_ma)} million years old` : ''}.` +
-        (c.primary_reference ? `<div class="pc-ref">Recorded from: ${esc(c.primary_reference)}</div>` : '') +
-        `<a class="pc-src" href="${api}.txt?id=${encodeURIComponent(id)}&show=loc,strat,stratext,lith,env,ref&vocab=pbdb" target="_blank" rel="noopener">Its full record in the Paleobiology Database ↗</a>`;
-      btn.remove(); })
+  const get = u => fetch(api + u).then(r => r.ok ? r.json() : Promise.reject()).then(j => j.records || []);
+  Promise.all([get(`colls/single.json?id=${id}&show=loc,strat,lith,env,ref,methods,entname,crmod&vocab=pbdb`), get(`occs/list.json?coll_id=${id}&show=class&vocab=pbdb`).catch(() => [])])
+    .then(([cs, occs]) => { const c = cs[0]; if (!c) throw new Error('none'); box.innerHTML = digHTML(c, occs, btn.dataset.coll); box.classList.add('open'); btn.remove(); })
     .catch(() => { box.textContent = 'Could not reach the Paleobiology Database just now.'; btn.disabled = false; });
 }
 function updatePinCard() {
@@ -2152,7 +2226,7 @@ function updatePinCard() {
     const la = now[1], A = Math.abs(la), moved = KM(P.lat, P.lon, la, now[0]);
     // today's climate belts: used only as a labelled guess where no rocks of the time are mapped nearby
     const belt = S.period.id === 'cryogenian' ? 'probably buried under the ice of Snowball Earth' : A < 10 ? 'right by the equator — hot and wet' : A < 30 ? 'in the tropics\' dry belt — think savanna or desert' : A < 55 ? 'in the mid-latitudes — warm to temperate' : A < 70 ? 'far ' + (la > 0 ? 'north' : 'south') + ' — cool, with long dark winters' : 'near the ' + (la > 0 ? 'North' : 'South') + ' Pole';
-    html += S.t < 0.05 ? `Here today, at ${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}.` : `It was at <b>${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}</b>, about <b>${years(Math.round(moved / 100) * 100)} km</b> from where it is now.` + climateLine(P, S.t, now, belt);
+    html += S.t < 0.05 ? `Here today, at ${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}.` : `It was at <b>${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}</b>, about <b>${years(Math.round(moved / 100) * 100)} km</b> from where it is now.` + magLine(P, S.t, la) + climateLine(P, S.t, now, belt);
     const near = [];
     for (const c of ALL) { if (!c.sites || !alive(c, S.t)) continue; let best = 1e9, lab = ''; for (const s of c.sites) { const d = KM(P.lat, P.lon, s[0], s[1]); if (d < best) { best = d; lab = s[2]; } } near.push([best, c, lab]); }
     near.sort((a, b) => a[0] - b[0]);
@@ -2368,6 +2442,10 @@ function readHash() {
 
 function init() {
   WorldMap.init($('mapCanvas'), $('mapFx'));
+  // a phone held upright opens on the globe: the flat map is a thin strip in a tall frame there, the globe fills it
+  // (Dec 2026 review); the reader's own choice of map is remembered on this device
+  { let m = null; try { m = localStorage.getItem('beforeus.mapmode'); } catch (e) {}
+    if (m === 'globe' || m === 'flat' ? m === 'globe' : isPhone() && innerHeight > innerWidth * 1.2) WorldMap.setMode('globe'); }
   WorldMap.setIconPainter(paintIcon);
   iconize(document.body);
   new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') iconize(m.target); else for (const n of m.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) iconize(n); } })
@@ -2418,7 +2496,7 @@ function init() {
     tip.style.display = 'block'; tip.style.left = x + 'px'; tip.style.top = y + 'px';
   };
   WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; };
-  $('mapGlobe').onclick = () => { WorldMap.setMode(WorldMap.mode === 'globe' ? 'flat' : 'globe'); if (WorldMap.geoid) updateMarkers(); };
+  $('mapGlobe').onclick = () => { WorldMap.setMode(WorldMap.mode === 'globe' ? 'flat' : 'globe'); if (WorldMap.geoid) updateMarkers(); try { localStorage.setItem('beforeus.mapmode', WorldMap.mode); } catch (e) {} };
   $('mapIn').onclick = () => WorldMap.zoomBy(1.6); $('mapOut').onclick = () => WorldMap.zoomBy(1 / 1.6); $('mapReset').onclick = () => WorldMap.resetView();
   // ── the hex map (29 Nov): the world as tiles, each one cell of the ancient elevation maps riding its plate; a lens colours
   // them by one kind of evidence, and a tap on a tile says what the atlas holds for it (engine: drawTiles, tileAt) ──
