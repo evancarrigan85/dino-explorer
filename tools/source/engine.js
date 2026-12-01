@@ -235,7 +235,15 @@ const WorldMap = (() => {
         for (let j = 0; j < GW; j++) cell[i * GW + j] = where[first + ((Math.round((j + 0.5) / w - off) % nn) + nn) % nn];
         first += nn;
       });
-      Object.assign(SEA, { S, fam, val, cell, where, ids, st: 'ready' });
+      // the sea its own animals show (tools/build_fossil_seas.py): where the maps call a pixel dry land but a dig of that age
+      // holds an animal that lives only in the sea, the pixel joins the land the sea reached; kept apart so the page can say so
+      const fos = new Map(), FS = typeof SEAS_FOSSIL === 'undefined' ? null : SEAS_FOSSIL;
+      if (FS && FS.step === P.step) for (const [st, a] of Object.entries(FS.s)) {
+        const m = new Map();
+        for (let i = 0; i < a.length; i += 3) { const q = a[i] * S + +st; if (val[q] === 2) { val[q] = 3; m.set(a[i], [a[i + 1], a[i + 2]]); } }
+        if (m.size) fos.set(+st, m);
+      }
+      Object.assign(SEA, { S, fam, val, cell, where, ids, fos, st: 'ready' });
       dirty = true; schedule();
       if (api.onSeas) api.onSeas();
     }).catch(() => { SEA.st = 'none'; });
@@ -322,6 +330,23 @@ const WorldMap = (() => {
     }
     return out;
   }
+  /* The close-up copy of traced rings: one round of corner-cutting (Chaikin; each point becomes two, a quarter of the way to its
+     neighbours) so the 1° grid's steps read as a shore and not a staircase — the outline moves by under a quarter of a pixel —
+     then thinned to within 0.04° so straight runs cost no more points than before. Made on this page only when a view first comes
+     close enough to need it (a moving timeline far out never pays for it); the farther copies are thinned from the raw trace. */
+  function seaSmooth(fr) {
+    return seaThin(fr.map(({ f, rings }) => ({ f, rings: rings.map(r => {
+      const m = r.length / 3, o = new Float32Array(m * 6);
+      for (let n = 0; n < m; n++) {
+        const q = n * 3, q1 = ((n + 1) % m) * 3;
+        for (let h = 0; h < 2; h++) {
+          const u = h ? 0.25 : 0.75, x = u * r[q] + (1 - u) * r[q1], y = u * r[q + 1] + (1 - u) * r[q1 + 1], z = u * r[q + 2] + (1 - u) * r[q1 + 2], l = Math.hypot(x, y, z);
+          o[n * 6 + h * 3] = x / l; o[n * 6 + h * 3 + 1] = y / l; o[n * 6 + h * 3 + 2] = z / l;
+        }
+      }
+      return o;
+    }) })), 0.04);
+  }
   /* Thinned copies of traced rings, ring by ring (a plate's rings mix outlines and holes, in any order). */
   function seaThin(fr, tolDeg) {
     const tol = tolDeg * Math.PI / 180, small = tol * tol * 0.5;
@@ -338,8 +363,9 @@ const WorldMap = (() => {
     const N = GW * GH, V = new Uint8Array(N), F = new Int16Array(N).fill(-1), S = SEA.S;
     for (let g = 0; g < N; g++) { const k = SEA.cell[g]; if (k < 0) continue; V[g] = SEA.val[k * S + s]; F[g] = SEA.fam[k]; }
     // M: the continent and its drowned edge (1–3); L: land (2–3); R: land the sea reached at its highest (3)
+    const lods = a => { const x = [null]; x.raw = a; return x; };
     const M = seaTrace(V, F, 1), L = seaTrace(V, F, 2), R = seaTrace(V, F, 3);
-    return seaKeep(s, { M: [M], L: [L], R: [R] });   // thinner copies are made when a view first asks for them
+    return seaKeep(s, { M: lods(M), L: lods(L), R: lods(R) });   // thinner copies are made from the raw trace when a view first asks for them
   }
   function seaKeep(s, c) {
     if (SEA.cache.size > 30) SEA.cache.delete(SEA.cache.keys().next().value);
@@ -374,7 +400,8 @@ const WorldMap = (() => {
       const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
       w.onmessage = e => {
         const { s, M, L, R } = e.data; SW.busy = -1; SW.made++;
-        if (!SEA.cache.has(s)) seaKeep(s, { M, L, R });   // each with its two thinner copies already made
+        const lods = x => { x.raw = x[0]; x[0] = null; return x; };           // the raw trace, and its two thinner copies already made
+        if (!SEA.cache.has(s)) seaKeep(s, { M: lods(M), L: lods(L), R: lods(R) });
         if (s === seaStep(time) && seaFade(time) > 0) { dirty = true; schedule(); }
         seaNext();
       };
@@ -403,6 +430,12 @@ const WorldMap = (() => {
   }
   /* How strongly the seas show at time t: from 540 million years ago (where the maps begin) to the
      start of the Ice Age, when today's coasts and the Ice Age shorelines take over. */
+  function seaPix(lat, lon) {                          // the listed pixel under a present-day place, or -1
+    const i = Math.max(0, Math.min(GH - 1, Math.round(90 - lat))); let first = 0;
+    for (let r = 0; r < i; r++) first += SEA.P.rows[r] >> 1;
+    const R = SEA.P.rows[i], nn = R >> 1, off = (R & 1) / 2;
+    return SEA.where[first + ((Math.round((lon + 180) / (360 / nn) - off) % nn) + nn) % nn];
+  }
   const seaFade = t => t <= 3 ? 0 : t < 5 ? (t - 3) / 2 : t <= 540 ? 1 : t < 545 ? (545 - t) / 5 : 0;
   const seaStep = t => SEA.P ? Math.max(0, Math.min(SEA.P.stages - 1, Math.round(t / SEA.P.step))) : -1;
 
@@ -1460,6 +1493,76 @@ void main() {
   // picture follows 160 ms after it lets go. Only touches, drags, pinches and the wheel do this, never the page itself.
   let lite = false, liteTimer = 0;
   function interact() { lite = true; clearTimeout(liteTimer); liteTimer = setTimeout(() => { lite = false; dirty = true; schedule(); }, 160); }
+  // waterlines (drawn in the frame below): made once per view and moment, in a sheet of their own. Each line is the coast
+  // swollen by its distance, less the coast swollen a little less; the land is cut out at the end, so they lie on water only.
+  let wlCv = null, wlx = null, wlKey = '', wlMs = 0, wlOn = true, wlSeen = '', wlSeenAt = 0, wlTimer = 0;
+  const WL_WAIT = 400;
+  const WL = [[2.1, 0.46], [4.5, 0.36], [7.3, 0.27], [10.7, 0.2], [14.7, 0.14], [19.5, 0.09]];   // [CSS px from the coast, ink]
+  function waterlines(paths, key) {
+    // drawn at the page's own scale, not the screen's finer pixels (a quarter to a ninth of the work on a sharp screen): hair lines
+    // come out a little soft, as ink on paper does
+    const ws = Math.min(dpr, 1.25), cw = Math.round(W * ws), ch = Math.round(H * ws);
+    if (!wlCv) { wlCv = document.createElement('canvas'); wlx = wlCv.getContext('2d'); }
+    if (wlCv.width !== cw || wlCv.height !== ch) { wlCv.width = cw; wlCv.height = ch; wlKey = ''; }
+    if (key === wlKey) return wlCv;
+    const t0 = performance.now(), x = wlx, n = W < 600 ? 5 : WL.length, ink = backdrop === 'planetarium' ? '160,210,240' : '22,70,104';   // (the planetarium darkens its sea)
+    wlKey = key;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, cw, ch);
+    x.setTransform(ws, 0, 0, ws, 0, 0); x.lineJoin = 'round'; x.lineCap = 'round';
+    for (let i = n - 1; i >= 0; i--) {                   // outermost first: each line's own clearing never reaches the lines beyond it
+      const [d, a] = WL[i], w = 0.8;
+      x.globalCompositeOperation = 'source-over'; x.strokeStyle = 'rgba(' + ink + ',' + a + ')'; x.lineWidth = 2 * d + w; for (const p of paths) x.stroke(p);
+      x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.lineWidth = 2 * d - w; for (const p of paths) x.stroke(p);
+    }
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; for (const p of paths) x.fill(p);
+    x.globalCompositeOperation = 'source-over';
+    wlMs = performance.now() - t0;
+    return wlCv;
+  }
+  // where the sea is drawn from its own animals' fossils (seaFossils): close up, a little shell at the middle of each such pixel
+  // (as the old sea charts marked a shelly bottom); named in the map's key
+  // Each such pixel is about 1° across; traced like the maps' own, one alone would shrink to a speck, so each is drawn as a spot
+  // of its own about that size (fossilSpots, on the land like the maps' sea-at-times) with the shell at its middle when close.
+  let fosMarks = 0;
+  function fossilAt(t) {                                // [x, y, radius in px] of each fossil pixel on screen now
+    const m = SEA.fos && SEA.fos.get(seaStep(t)); if (!m) return [];
+    const ll = SEA.fll || (SEA.fll = new Map()), out = [];
+    for (const k of m.keys()) {
+      const f = SEA.fam[k], M = f >= 0 && famRot(f, t); if (!M) continue;
+      let q = ll.get(k); if (!q) { const a = terPixelLL(k); ll.set(k, q = [toXYZ(a[0], a[1]), toXYZ(a[0] + SPOT_DEG, a[1])]); }
+      const at = v => { const X = M[0] * v[0] + M[1] * v[1] + M[2] * v[2], Y = M[3] * v[0] + M[4] * v[1] + M[5] * v[2], Z = M[6] * v[0] + M[7] * v[1] + M[8] * v[2];
+        return project([Math.atan2(Y, X) * R2D, Math.asin(Math.max(-1, Math.min(1, Z))) * R2D]); };
+      const p = at(q[0]), e = p && at(q[1]); if (!p || !e) continue;
+      const r = Math.hypot(e[0] - p[0], e[1] - p[1]); if (inView(p[0], p[1], -r)) out.push([p[0], p[1], r]);
+    }
+    return out;
+  }
+  // the spots, as the sea at times (L is the land layer; source-atop keeps them on land), fading out over about 220 km: a dig shows
+  // the sea was there, not how far it reached, so the edge is left soft
+  const SPOT_DEG = 2;
+  function fossilSpots(L, t, a) {
+    const S = fossilAt(t); if (!S.length) return;
+    for (const [x, y, r] of S) {
+      const g = L.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(111,180,198,0.42)'); g.addColorStop(0.55, 'rgba(111,180,198,0.3)'); g.addColorStop(1, 'rgba(111,180,198,0)');
+      L.globalAlpha = a; L.fillStyle = g; L.beginPath(); L.arc(x, y, r, 0, 2 * Math.PI); L.fill();
+    }
+    for (const [band, k] of [[0.95, 0.22], [0.75, 0.32], [0.5, 0.5]]) {   // the ripples thin out towards the edge
+      const P = new Path2D(); for (const [x, y, r] of S) { P.moveTo(x + r * band, y); P.arc(x, y, r * band, 0, 2 * Math.PI); }
+      L.globalAlpha = k * a; L.fillStyle = reachPat; L.fill(P);
+    }
+  }
+  function fossilMarks(c, t) {
+    fosMarks = 0;
+    for (const [x, y, rad] of fossilAt(t)) {
+      if (rad < 22) continue;                           // too far out to hold a shell
+      const r = Math.min(6, rad * 0.16), sp = new Path2D();   // a coiled shell: a disc, its rim, and a spiral of two turns
+      for (let a = 0; a <= 4 * Math.PI; a += 0.3) { const rr = r * 0.85 * (0.1 + 0.9 * a / (4 * Math.PI)); a ? sp.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : sp.moveTo(x + rr, y); }
+      c.beginPath(); c.arc(x, y, r + 1, 0, 2 * Math.PI); c.fillStyle = 'rgba(246,238,216,0.92)'; c.fill();
+      c.lineWidth = 1; c.strokeStyle = 'rgba(16,70,108,0.95)'; c.stroke(); c.lineWidth = 0.9; c.stroke(sp);
+      fosMarks++;
+    }
+  }
   let snap = null, snapCv = null, viewDirty = false, settle = 0, iceOff = false, hideBox = null, inkCv = null, ictx = null, todayCv = null, tdx = null, dotPat = null, terMask = null, tmx = null, reachPat = null;
   const inHide = p => { if (!hideBox) return false; const lo = Math.atan2(p.c[1], p.c[0]) * R2D, la = Math.asin(p.c[2]) * R2D; return lo >= hideBox[0] && lo <= hideBox[2] && la >= hideBox[1] && la <= hideBox[3]; };
   const fxHelp = {
@@ -1593,7 +1696,7 @@ void main() {
     const pxPerDeg = proj.scale() * D2R * (mode === 'flat' ? 0.86 : 1);      // the same choice of detail as the land
     const lod = 0.8 * pxPerDeg <= 1.15 ? 2 : 0.3 * pxPerDeg <= 1.15 ? 1 : 0;
     const tol = [0, 0.3, 0.8][lod];
-    for (const x of [c.M, c.L, c.R]) if (!x[lod]) x[lod] = seaThin(x[0], tol);
+    for (const x of [c.M, c.L, c.R]) if (!x[lod]) x[lod] = lod ? seaThin(x.raw, tol) : seaSmooth(x.raw);
     // the land's shape switches at the middle of a fade (k ½): half-erased land would let the ocean show through
     return { k, snap: k >= 0.5, M: seaPath(c.M[lod], t), L: seaPath(c.L[lod], t), R: seaPath(c.R[lod], t) };
   }
@@ -1914,7 +2017,7 @@ void main() {
     return out;
   }
   // do the finds and the map agree on land or sea? (only when every site with a known setting says the other thing)
-  // land the sea reached at its highest (the coast maps' blue stripes) agrees with finds from the sea
+  // land the sea reached at its highest (the map's blue ripples, from the coast maps or from sea creatures' fossils) agrees with finds from the sea
   const pbClash = (o, e, i) => !!o && (e >= 0 ? o.sea > 0 && !o.land && !o.coast && !(HX.RCH && HX.RCH[i]) : o.land > 0 && !o.sea && !o.coast);
   // the little drawings on a tile, each made once per size and kept (pure code: paths, no pictures)
   function hxSprite(kind, px) {
@@ -2189,6 +2292,9 @@ void main() {
       if (tc) { c.save(); c.clip(sea.M); c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(tc, 0, 0, canvas.width, canvas.height); c.restore(); }
     }
 
+    const det = detailedLand(t, [mode, zoom.toFixed(3), panX | 0, panY | 0, centerLon.toFixed(2), rotL.toFixed(2), rotP.toFixed(2), W, H].join('|'));
+    const lp = det ? det.fill : landPath(t, t > FILL_T && !(sea && sea.snap));
+    let shelfNow = null;                                       // the dry sea floor drawn in full, for the waterlines
     // Ice Age: the continental shelves come out of the sea as the water drops
     const sl = seaLevel(t), iceNow = iceAt(t);
     const vk = [mode, zoom.toFixed(3), panX | 0, panY | 0, centerLon.toFixed(2), rotL.toFixed(2), rotP.toFixed(2), W, H, projGeoid && geoX].join('|');
@@ -2201,6 +2307,7 @@ void main() {
       const frac = nxt >= 0 ? (drop - lo) / (SHELF_LV[nxt].m - lo) : 0;
       const layersToDraw = []; if (k >= 0) layersToDraw.push([k, 1]); if (nxt >= 0 && frac > 0.02) layersToDraw.push([nxt, frac]);
       for (const [i, a] of layersToDraw) { c.globalAlpha = 0.92 * a; c.fillStyle = '#efe2b8'; c.fill(lv(i)); }
+      if (k >= 0) shelfNow = lv(k);
       if (!seabed) {                                         // dotted texture: dry seabed, not old land
         const sb = document.createElement('canvas'); sb.width = sb.height = Math.round(9 * dpr);
         const sc = sb.getContext('2d'); sc.fillStyle = 'rgba(120,84,34,0.55)'; sc.beginPath(); sc.arc(2 * dpr, 2 * dpr, 0.75 * dpr, 0, 7); sc.moveTo(7.25 * dpr, 6.5 * dpr); sc.arc(6.5 * dpr, 6.5 * dpr, 0.75 * dpr, 0, 7); sc.fill();
@@ -2237,9 +2344,20 @@ void main() {
       trailT = t;
     }
 
+    // ── waterlines: fine lines following every coast out to sea, closer together near the shore — how engravers drew
+    //    water on the atlases of the 1800s (Stieler, Johnston, Bartholomew). Decoration only: they say nothing the coast does not.
+    //    They are drawn only once the view and the moment have rested for WL_WAIT: frames between steps of a zoom or a scrub, or
+    //    while time plays, leave them out (they cost a phone a third more per frame), and one more frame brings them in.
+    if (!lite && wlOn && bd().sea !== 'none' && !timeMoving()) {
+      const coast = sea && sea.snap ? [sea.L] : shelfNow ? [lp, shelfNow] : [lp], key = [vk, t, sea ? sea.snap : '', shelfNow ? 1 : 0].join('|'), now = performance.now();
+      if (key !== wlSeen) { wlSeen = key; wlSeenAt = now; clearTimeout(wlTimer); wlTimer = setTimeout(() => { dirty = true; schedule(); }, WL_WAIT + 30); }
+      else if (now - wlSeenAt >= WL_WAIT) {
+        const wl = waterlines(coast, key);
+        c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = sea ? 1 - 0.25 * (1 - sea.k) : 1; c.imageSmoothingEnabled = true; c.drawImage(wl, 0, 0, canvas.width, canvas.height); c.restore();
+      }
+    }
+
     // ── land, built on its own layer so overlapping blocks merge ──
-    const det = detailedLand(t, [mode, zoom.toFixed(3), panX | 0, panY | 0, centerLon.toFixed(2), rotL.toFixed(2), rotP.toFixed(2), W, H].join('|'));
-    const lp = det ? det.fill : landPath(t, t > FILL_T && !(sea && sea.snap));
     const L = lctx;
     L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.globalAlpha = 1;
     L.clearRect(0, 0, land.width, land.height);
@@ -2320,14 +2438,21 @@ void main() {
         L.save(); L.setTransform(1, 0, 0, 1, 0, 0); L.globalAlpha = 1; L.globalCompositeOperation = 'overlay'; L.drawImage(terMask, 0, 0); L.restore();
       }
     }
-    // land the sea reached at its highest (Kocsis & Scotese): blue stripes over it
+    // land the sea covered at times (Kocsis & Scotese's sea at its highest, and where sea creatures' fossils show it): drawn as
+    // the sea charts draw ground the tide covers and uncovers — a watery wash over the land, and rows of little ripples
     if (sea && sea.snap) {
-      if (!reachPat) { const d = Math.max(1, Math.round(dpr)), pc = document.createElement('canvas'); pc.width = pc.height = 7 * d; const px = pc.getContext('2d');
-        px.strokeStyle = 'rgba(28,104,150,0.9)'; px.lineWidth = 1.3 * d; px.beginPath(); for (const o of [-7, 0, 7]) { px.moveTo(o * d, 7 * d); px.lineTo((o + 7) * d, 0); } px.stroke();
-        reachPat = L.createPattern(pc, 'repeat'); reachPat.setTransform && reachPat.setTransform(new DOMMatrix([1 / dpr, 0, 0, 1 / dpr, 0, 0])); }
+      if (!reachPat) {
+        const d = Math.max(1, Math.round(dpr)), w = 15, h = 10, pc = document.createElement('canvas'); pc.width = w * d; pc.height = h * d; const px = pc.getContext('2d');
+        px.strokeStyle = 'rgba(18,86,128,0.95)'; px.lineWidth = 1.05 * d; px.lineCap = 'round';
+        const rip = (x, y) => { px.moveTo(x * d, y * d); px.bezierCurveTo((x + 1.4) * d, (y - 1.7) * d, (x + 2.6) * d, (y - 1.7) * d, (x + 4) * d, y * d); px.bezierCurveTo((x + 5.4) * d, (y + 1.7) * d, (x + 6.6) * d, (y + 1.7) * d, (x + 8) * d, y * d); };
+        px.beginPath(); rip(1, 3); rip(8.5, 8); rip(-6.5, 8); px.stroke();
+        reachPat = L.createPattern(pc, 'repeat'); reachPat.setTransform && reachPat.setTransform(new DOMMatrix([1 / dpr, 0, 0, 1 / dpr, 0, 0]));
+      }
       L.save(); L.globalCompositeOperation = 'source-atop';
-      L.globalAlpha = 0.16 * sea.k; L.fillStyle = '#5aa9c9'; L.fill(sea.R);
-      L.globalAlpha = 0.55 * sea.k; L.fillStyle = reachPat; L.fill(sea.R); L.restore();
+      L.globalAlpha = 0.34 * sea.k; L.fillStyle = '#6fb4c6'; L.fill(sea.R);
+      L.globalAlpha = 0.6 * sea.k; L.fillStyle = reachPat; L.fill(sea.R);
+      if (!lite) fossilSpots(L, t, sea.k);           // (a light frame under a moving hand leaves them out)
+      L.restore();
     }
     // Today's great rivers, back to 3 million years ago: most of them already ran where they run now (the
     // exceptions are in "How this map is made"); where the ice lay they are hidden under it. Today's lakes only
@@ -2432,6 +2557,7 @@ void main() {
     c.drawImage(land, 0, 0);
     if (!lite) c.drawImage(q[2], 0, 0, land.width, land.height);
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (sea && sea.snap && !lite) fossilMarks(c, t);
     // the hex map, when it is on: every cell of the elevation maps as a tile on its plate (drawTiles above)
     if (!(HX.on && t <= HX_T + 0.01 && !projGeoid && drawTiles(c, t, lite, lp, sea))) HX.nVis = HX.cells = 0;
 
@@ -3328,20 +3454,24 @@ void main() {
     _plugCheck(ts) { return ts.every(t => PLUGS.every(P => { const a = attach(P.anchor[0], P.anchor[1], t); return plugFam(P, t) === (a ? a.f : -1); })); },
     _seaTraceBoth(s) {                                 // the worker's outlines for stage s, and this page's, for the check
       return new Promise(res => { const w = seaWorker(); if (!w) return res(null); SEA.cache.delete(s);
-        const done = () => { const a = SEA.cache.get(s); SEA.cache.delete(s); const b = seaStage(s); for (const x of [b.M, b.L, b.R]) { x[1] = seaThin(x[0], 0.3); x[2] = seaThin(x[0], 0.8); } res({ a, b }); };
-        const was = w.onmessage; w.onmessage = e => { was(e); if (e.data.s === s) { w.onmessage = was; done(); } }; SW.want = s; seaNext(); }); }, _interact: interact, _isLite: () => lite, _bannerLines: () => bannerLines, _siteNames: () => siteNames.map(b => b.slice()), _placeNames: () => placeNames.map(n => ({ ...n })), _ctx: () => ctx, _hill: () => Object.values(hillImg).filter(h => h.ok).length, _fullDraws: () => fullDraws,   
+        const done = () => { const a = SEA.cache.get(s); SEA.cache.delete(s); const b = seaStage(s); const full = c => Object.fromEntries(['M', 'L', 'R'].map(k => [k, [c[k].raw, c[k][1] || seaThin(c[k].raw, 0.3), c[k][2] || seaThin(c[k].raw, 0.8)]])); res({ a: full(a), b: full(b) }); };
+        const was = w.onmessage; w.onmessage = e => { was(e); if (e.data.s === s) { w.onmessage = was; done(); } }; SW.want = s; seaNext(); }); }, _interact: interact, _isLite: () => lite, _bannerLines: () => bannerLines, _siteNames: () => siteNames.map(b => b.slice()), _placeNames: () => placeNames.map(n => ({ ...n })), _ctx: () => ctx, _hill: () => Object.values(hillImg).filter(h => h.ok).length, _fullDraws: () => fullDraws, _waterlines(on) { wlOn = !!on; wlKey = ''; dirty = true; schedule(); }, _waterCanvas: () => wlCv, _water: () => ({ key: wlKey, ms: +wlMs.toFixed(1), shells: fosMarks, fossilMaps: SEA.fos ? SEA.fos.size : 0 }),   
     /* Which land pieces cover a present-day point (for checks): 'index:family[from..to]' list. */
     /* How much of the continents was under the sea at t, in percent (and today), from the same maps; null where there are none. */
     seaShare(t) { if (!SEA.P || seaFade(t) <= 0) return null; const i = seaStep(t); return { pct: SEA.P.share[i] / 10, high: SEA.P.high[i] / 10, today: SEA.P.share[0] / 10, map: i * SEA.P.step }; },
     /* Was a present-day place under the sea at t? 'sea', 'land', 'reached' (dry land the sea covered at its highest),
        'none' (no continent there on the maps), or null (no maps for t, or not loaded yet). */
-    seaAt(lat, lon, t) {
+    seaAt(lat, lon, t, only) {
       if (SEA.st !== 'ready' || seaFade(t) <= 0) return null;
-      const i = Math.max(0, Math.min(GH - 1, Math.round(90 - lat))); let first = 0;
-      for (let r = 0; r < i; r++) first += SEA.P.rows[r] >> 1;
-      const R = SEA.P.rows[i], nn = R >> 1, off = (R & 1) / 2, k = SEA.where[first + ((Math.round((lon + 180) / (360 / nn) - off) % nn) + nn) % nn];
-      const v = k < 0 ? 0 : SEA.val[k * SEA.S + seaStep(t)];
+      const k = seaPix(lat, lon), s = seaStep(t); let v = k < 0 ? 0 : SEA.val[k * SEA.S + s];
+      if (only === 'maps' && v === 3 && SEA.fos.get(s)?.has(k)) v = 2;      // the coast maps alone (tools/bench: the fossil layer is built from fossils)
       return v === 1 ? 'sea' : v === 2 ? 'land' : v === 3 ? 'reached' : 'none';
+    },
+    /* Where the sea reached a present-day place at t only by its own animals' fossils: { digs, kinds: [words] }, else null. */
+    seaFossils(lat, lon, t) {
+      if (SEA.st !== 'ready' || seaFade(t) <= 0) return null;
+      const m = SEA.fos.get(seaStep(t)), e = m && m.get(seaPix(lat, lon)); if (!e) return null;
+      return { digs: e[0], kinds: SEAS_FOSSIL.groups.filter((g, i) => e[1] >> i & 1), map: seaStep(t) * SEA.P.step };
     },
     /* share of the map's sheet the land layer covers, sampled on a coarse grid (tests) */
     _pins() { return Object.fromEntries(Object.entries(lastAt).map(([k, a]) => [k, a[4]])); },
@@ -3353,8 +3483,8 @@ void main() {
       for (let st = 0; st < SEA.S; st++) {
         const c = seaStage(st); let nM = 0, nL = 0;
         for (let k = 0; k < SEA.P.n; k++) { if (SEA.fam[k] < 0) continue; const v = SEA.val[k * SEA.S + st]; if (v >= 1) nM++; if (v >= 2) nL++; }
-        out.push([st * SEA.P.step, net(c.M[0]) / (nM * 4 * Math.PI / total), net(c.L[0]) / (nL * 4 * Math.PI / total)]);
-        for (const fr of [...c.M[0], ...c.L[0]]) {                 // as d3 reads it: one plate's outlines together must not cover half the globe
+        out.push([st * SEA.P.step, net(c.M.raw) / (nM * 4 * Math.PI / total), net(c.L.raw) / (nL * 4 * Math.PI / total)]);
+        for (const fr of [...c.M.raw, ...c.L.raw]) {                 // as d3 reads it: one plate's outlines together must not cover half the globe
           const A = d3.geoArea({ type: 'Polygon', coordinates: fr.rings.map(r => { const q = []; for (let i = 0; i < r.length; i += 3) q.push([Math.atan2(r[i + 1], r[i]) * R2D, Math.asin(Math.max(-1, Math.min(1, r[i + 2]))) * R2D]); q.push(q[0]); return q; }) });
           if (A > 2 * Math.PI) badFam.push([st * SEA.P.step, fr.f, +A.toFixed(2)]);
         }
@@ -3376,7 +3506,7 @@ void main() {
     _terShot(layer) { const cv = terDraw(time, layer, 1); return cv ? cv.toDataURL('image/png') : null; },
     _ter() { return { st: TER.st, gl: !!TER.gl, err: TER.err || '', maps: [...TER.maps.keys()].filter(k => TER.maps.get(k)), drawn: TER.drawn, n: TER.nVert || 0, pair: TER.pair || '' }; },
     _sea() {
-      const s0 = SEA.st === 'ready' ? seaStage(seaStep(time)) : null, s = s0 && { M: s0.M[0], L: s0.L[0] };
+      const s0 = SEA.st === 'ready' ? seaStage(seaStep(time)) : null, s = s0 && { M: s0.M.raw, L: s0.L.raw };
       if (!s) return { st: SEA.st, fade: seaFade(time) };
       const area = r => { const c = []; for (let i = 0; i < r.length; i += 3) c.push([Math.atan2(r[i + 1], r[i]) * R2D, Math.asin(Math.max(-1, Math.min(1, r[i + 2]))) * R2D]); c.push(c[0]); return d3.geoArea({ type: 'Polygon', coordinates: [c] }); };
       const net = fr => fr.flatMap(x => x.rings).map(area).reduce((a, A) => a + (A > 2 * Math.PI ? A - 4 * Math.PI : A), 0);   // outlines add, holes take away

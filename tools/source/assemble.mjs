@@ -352,7 +352,12 @@ const apwp = fs.readFileSync(SRC + 'apwp-data.js', 'utf8').trim();
   // the authors' plate circuit: the plates the pin card's anchor cities name, each turned from today (no turn at 0 Ma) every A.step Myr
   const C = A.c || {}; for (const pid of ['101', '102', '201', '202', '301', '501', '503', '601', '701', '702', '709', '714', '715', '801'])
     if (!C[pid] || C[pid][0].some(v => v !== 0) || C[pid].some(e => e.length !== 3 || !(Math.abs(e[0]) <= 90 && Math.abs(e[2]) < 180))) problems.push('apwp-data.js: plate ' + pid + ' of the authors’ circuit is missing or malformed — rebuild with tools/build_apwp.py and the circuit file'); }
-const seas = fs.readFileSync(SRC + 'seas-data.js', 'utf8').trim();
+const seas = fs.readFileSync(SRC + 'seas-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'seas-fossil-data.js', 'utf8').trim();
+{ // the sea its own animals show (tools/build_fossil_seas.py): pixels of the seas maps, by map, each with its digs and kinds
+  const F = JSON.parse(fs.readFileSync(SRC + 'seas-fossil-data.js', 'utf8').match(/SEAS_FOSSIL = (\{.*\});/s)[1]), P = JSON.parse(seas.match(/SEAS_PACKED = (\{.*?\});/s)[1].replace(/([{,])(\w+):/g, '$1"$2":'));
+  if (F.step !== P.step || !F.groups || F.groups.length > 8) problems.push('seas-fossil-data.js: made for another seas map — rebuild with tools/build_fossil_seas.py');
+  for (const [s, a] of Object.entries(F.s)) if (+s < 1 || +s >= P.stages || a.length % 3 || a.some((v, i) => i % 3 === 0 ? !(v >= 0 && v < P.n) : i % 3 === 1 ? !(v >= 1) : !(v > 0 && v < 256))) { problems.push('seas-fossil-data.js: map ' + s + ' is malformed — rebuild with tools/build_fossil_seas.py'); break; }
+}
 const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'fossils-index.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'finds-index.js', 'utf8').trim();
 { // every square of dig sites the index promises must be beside the page (tools/build_finds.py)
   const fh = JSON.parse(fs.readFileSync(SRC + 'finds-index.js', 'utf8').match(/FINDS_HAVE = (\{.*\});/)[1]);
@@ -425,7 +430,7 @@ ${rocks}
 <script>
 ${apwp}
 </script>
-<!-- ─── GENERATED: seas over the continents, 540 million years ago to today. Rebuild with tools/build_seas.py — do not edit ─── -->
+<!-- ─── GENERATED: seas over the continents, 540 million years ago to today, and the sea its own animals show. Rebuild with tools/build_seas.py and tools/build_fossil_seas.py — do not edit ─── -->
 <script>
 ${seas}
 </script>

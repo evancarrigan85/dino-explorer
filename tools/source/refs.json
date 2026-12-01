@@ -11088,7 +11088,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"m:fossils"
+"m:fossils",
+"m:seas"
 ],
 "first": "",
 "title_expected": "The Paleobiology Database application programming interface"
@@ -11144,5 +11145,23 @@
 ],
 "first": "",
 "title_expected": "A global apparent polar wander path for the last 320 Ma calculated from site-level paleomagnetic data"
+},
+"oleary2019": {
+"doi": "10.1206/0003-0090.436.1.1",
+"title": "Stratigraphy and Paleobiology of the Upper Cretaceous-Lower Paleogene Sediments from the Trans-Saharan Seaway in Mali",
+"journal": "Bulletin of the American Museum of Natural History",
+"year": 2019,
+"authors": [
+"O'leary",
+"Bouaré",
+"Claeson",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:seas"
+],
+"first": "",
+"title_expected": "Stratigraphy and paleobiology of the Upper Cretaceous–Lower Paleogene sediments from the Trans-Saharan Seaway in Mali"
 }
 }

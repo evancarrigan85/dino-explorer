@@ -56,7 +56,7 @@ async function runBench(page) {
     const seaRe = /sea|ocean|reef|marine|seafloor|lagoon|shelf|coast|bay|plankton/i, landG = ['dino', 'ptero', 'bird', 'mammal', 'synapsid', 'amph', 'plant'];
     const c = { m: 0, mOk: 0, l: 0, lOk: 0 };
     for (const a of ALL) { if (!a.sites) continue; const t = (a.t[0] + a.t[1]) / 2; if (t > 540 || t < 3) continue;
-      for (const s of a.sites) { const w = WorldMap.seaAt(s[0], s[1], t);
+      for (const s of a.sites) { const w = WorldMap.seaAt(s[0], s[1], t, 'maps');   // the coast maps alone: the sea drawn from fossils (tools/build_fossil_seas.py) is not scored against fossils
         if ((a.g === 'marine' || seaRe.test(a.habitat || '')) && !landG.includes(a.g)) { c.m++; if (w === 'sea' || w === 'reached') c.mOk++; }
         else if (a.g === 'dino' || a.g === 'synapsid') { c.l++; if (w === 'land' || w === 'reached') c.lOk++; } } }
     out.scores.seaLife = c.mOk / c.m; out.scores.landLife = c.lOk / c.l; out.detail.fossils = c;
@@ -105,7 +105,7 @@ async function runBench(page) {
     for (const f of facts) {
       let pass = false, got = null;
       const pts = f.animal ? (sitesOf(f.animal, f.site) || []).map(s => [s[0], s[1]]) : f.at ? [f.at] : [];
-      if (f.kind === 'sea') { got = pts.map(p => WorldMap.seaAt(p[0], p[1], f.t)); pass = got.length > 0 && got.every(g => f.expect.includes(g)); }
+      if (f.kind === 'sea') { got = pts.map(p => WorldMap.seaAt(p[0], p[1], f.t, 'maps')); pass = got.length > 0 && got.every(g => f.expect.includes(g)); }
       else if (f.kind === 'lat') { got = pts.map(p => { const q = place(p[0], p[1], f.t); return q ? +q[1].toFixed(1) : null; }); pass = got.length > 0 && got.every(v => v != null && (f.min == null || v >= f.min) && (f.max == null || v <= f.max)); }
       else if (f.kind === 'dist') { const a = place(f.a[0], f.a[1], f.t), b = place(f.b[0], f.b[1], f.t); got = a && b ? Math.round(km(a, b)) : null; pass = got != null && (f.min == null || got >= f.min) && (f.max == null || got <= f.max); }
       else if (f.kind === 'moved') { const d = t => { const a = place(f.a[0], f.a[1], t), b = place(f.b[0], f.b[1], t); return a && b ? km(a, b) : null; }; const x = d(f.from), y = d(f.to); got = x != null && y != null ? Math.round(x - y) : null; pass = got != null && got >= f.min; }

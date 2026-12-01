@@ -522,13 +522,33 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   await p.evaluate(() => setTime(1)); await p.waitForTimeout(150);
   ok('seas: none in the Ice Age — title and note go back to today’s coasts', await p.evaluate(() => document.getElementById('ctSea').textContent === '' && /Continents move/.test(document.getElementById('mnLong').textContent)));
   ok('terrain: map notes explain heights and depths, say they are estimates, and cite the atlas', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText; return /Heights and depths/.test(t) && /estimates/.test(t) && /Scotese and Wright, 2018/.test(t) && /WebGL/.test(t) && /Atlas of Phanerozoic Paleogeographic Maps/.test(t); }));
-  ok('seas: map notes explain the seas, their limits, and cite Kocsis', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText; return /Seas over the land/.test(t) && /highest/.test(t) && /540 million/.test(t) && /Kocsis/.test(t) && /Scotese and Wright/.test(t) && /blue stripes/.test(t) && /another plate model/.test(t) && /jump hundreds of kilometres/.test(t); }));
+  ok('seas: map notes explain the seas, their limits, and cite Kocsis', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText; return /Seas over the land/.test(t) && /highest/.test(t) && /540 million/.test(t) && /Kocsis/.test(t) && /Scotese and Wright/.test(t) && /blue ripples/.test(t) && /Paleobiology Database/.test(t) && /Trans-Saharan Seaway/.test(t) && /fine lines along every coast/.test(t) && /another plate model/.test(t) && /jump hundreds of kilometres/.test(t); }));
   await p.evaluate(() => { setTime(250); switchTab('geo'); }); await p.waitForTimeout(250);
   ok('seas: the Geology tab charts the seas through time, with a cursor at now', await p.evaluate(() => { const c = document.getElementById('seasCur'); return !!c && Math.abs(+c.getAttribute('x1') - seaX(250)) < 0.2 && new RegExp('250 MYA: ' + Math.round(WorldMap.seaShare(250).pct) + '%.*' + Math.round(WorldMap.seaShare(250).high) + '% when it rose highest').test(document.getElementById('seasNow').textContent); }));
   ok('seas: the chart says how high the sea was is argued over, and cites both sides', await p.evaluate(() => { const t = document.getElementById('seasCard').textContent; return /argued over/.test(t) && /Haq/.test(document.querySelector('#seasCard .sources').textContent) && /Miller/.test(document.querySelector('#seasCard .sources').textContent); }));
   { const box = await p.evaluate(() => { document.getElementById('seasSvg').scrollIntoView({ block: 'center' }); const r = document.getElementById('seasSvg').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
     await p.mouse.click(box[0] + box[2] * (1 - 100 / 540), box[1] + box[3] / 2); await p.waitForTimeout(2200);
     ok('seas: tapping the chart travels to that time', await p.evaluate(() => Math.abs(S.t - 100) < 6), String(await p.evaluate(() => S.t))); }
+  // the sea its own animals show (tools/build_fossil_seas.py; Evan, 1 Dec 2026: "Wasn't there a shallow sea here at times?"):
+  // the Trans-Saharan Seaway over Mali, 60 million years ago, which the coast maps keep dry
+  { const r = await p.evaluate(async () => { setTime(60); await new Promise(r => setTimeout(r, 300));
+      const a = WorldMap.seaAt(17, 0.5, 60), b = WorldMap.seaAt(17, 0.5, 60, 'maps'), f = WorldMap.seaFossils(17, 0.5, 60), g = WorldMap.seaFossils(17, 0.5, 100), h = WorldMap.seaFossils(39, -98.4, 90);
+      setPin(17, 0.5, 'Tilemsi', true); await new Promise(r => setTimeout(r, 300)); const pin = document.getElementById('pinCard').innerText; setPin(null); return { a, b, f, g, h, pin }; });
+    ok('fossil seas: over Mali 60 million years ago the sea is drawn where its animals were found though the coast maps keep it dry, and the pin card says which animals', r.a === 'reached' && r.b === 'land' && r.f && r.f.digs >= 2 && r.f.kinds.some(k => /ammonite|sea urchin/.test(k)) && !r.g && !r.h && /sea came here at times/.test(r.pin) && /live only in the sea/.test(r.pin), JSON.stringify(r)); }
+  { const r = await p.evaluate(async () => { closeFact(); WorldMap.setMotion(false); setTime(100); WorldMap.setMode('flat'); WorldMap.resetView(); const cv = WorldMap._ctx().canvas;
+      WorldMap.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 3); WorldMap.lookAt(WorldMap.attach(40, -100, 100)); await new Promise(r => setTimeout(r, 2600)); WorldMap._draw();
+      const w = WorldMap._water(), wc = WorldMap._waterCanvas(), wd = wc.getContext('2d').getImageData(0, 0, wc.width, wc.height).data;
+      const L = WorldMap._landCanvas(), ld = L.getContext('2d').getImageData(0, 0, L.width, L.height).data, k = L.width / wc.width;
+      let line = 0, onLand = 0;
+      for (let y = 0; y < wc.height; y++) for (let x = 0; x < wc.width; x++) { if (wd[(y * wc.width + x) * 4 + 3] < 40) continue; line++;
+        const lx = Math.min(L.width - 1, Math.round((x + 0.5) * k)), ly = Math.min(L.height - 1, Math.round((y + 0.5) * k)); if (ld[(ly * L.width + lx) * 4 + 3] > 250) onLand++; }
+      WorldMap.resetView(); WorldMap.setMotion(true); return { line, onLand, w }; });
+    ok('waterlines: fine lines follow the coasts out to sea (100 Ma, North America and its seaway), as on engraved atlases, and never touch the land', r.w.key && r.line > 3000 && r.onLand <= r.line * 0.01, JSON.stringify(r)); }
+  { const r = await p.evaluate(async () => { closeFact(); WorldMap.setMotion(false); setTime(60); WorldMap.setMode('flat'); WorldMap.resetView(); const cv = WorldMap._ctx().canvas;
+      WorldMap.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 9); WorldMap.lookAt(WorldMap.attach(16, 3, 60)); await new Promise(r => setTimeout(r, 2600)); WorldMap._draw(); const near = WorldMap._water().shells;
+      WorldMap.resetView(); await new Promise(r => setTimeout(r, 300)); WorldMap._draw(); const far = WorldMap._water().shells; WorldMap.setMotion(true);
+      return { near, far, key: /ripples/.test(document.getElementById('mnLong').textContent) && /shells: sea creatures/.test(document.getElementById('mnLong').textContent) }; });
+    ok('fossil seas: close up each spot has its shell, far out none, and the map’s key names both ripples and shells', r.near >= 3 && r.far === 0 && r.key, JSON.stringify(r)); }
   await p.evaluate(() => { setTime(90); setPin(39, -98.4, 'Kansas', true); }); await p.waitForTimeout(200);
   ok('seas: a pin in Kansas at 90 Ma says it lay under the sea', await p.evaluate(() => /under the sea/.test(document.getElementById('pinCard').innerText)));
   await p.evaluate(() => { setTime(200); }); await p.waitForTimeout(150);
@@ -538,11 +558,11 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   const fos = await p.evaluate(() => {
     const sea = /sea|ocean|reef|marine|seafloor|lagoon|shelf|coast|bay|plankton/i, landG = ['dino', 'ptero', 'bird', 'mammal', 'synapsid', 'amph', 'plant'], c = { m: 0, mOk: 0, l: 0, lOk: 0 };
     for (const a of ALL) { if (!a.sites) continue; const t = (a.t[0] + a.t[1]) / 2; if (t > 540 || t < 3) continue;
-      for (const s of a.sites) { const w = WorldMap.seaAt(s[0], s[1], t);
+      for (const s of a.sites) { const w = WorldMap.seaAt(s[0], s[1], t, 'maps');
         if ((a.g === 'marine' || sea.test(a.habitat || '')) && !landG.includes(a.g)) { c.m++; if (w === 'sea' || w === 'reached') c.mOk++; }
         else if (a.g === 'dino' || a.g === 'synapsid') { c.l++; if (w === 'land' || w === 'reached') c.lOk++; } } }
     return c; });
-  ok('seas: sea creatures’ fossils sit in the sea or the striped land (≥80%), dinosaurs’ on land or the stripes (≥90%) — as the map notes say', fos.mOk / fos.m >= 0.8 && fos.lOk / fos.l >= 0.9, JSON.stringify(fos));
+  ok('seas: on the coast maps alone, sea creatures’ fossils sit in the sea or the rippled land (≥80%), dinosaurs’ on land or the ripples (≥90%) — as the map notes say', fos.mOk / fos.m >= 0.8 && fos.lOk / fos.l >= 0.9, JSON.stringify(fos));
   const fade = await p.evaluate(() => [4, 542.6, 100].map(t => { setTime(t); WorldMap._draw(); const L = WorldMap._landCanvas(), d = L.getContext('2d').getImageData(0, 0, L.width, L.height).data; let land = 0, half = 0; for (let i = 3; i < d.length; i += 4) { if (d[i] > 215) land++; else if (d[i] > 40) half++; } return +(half / Math.max(1, land)).toFixed(4); }));
   ok('seas: no half-see-through land while the sea maps fade in or out (only coast edges are soft; a half-faded map was over 0.5)', fade.every(f => f < 0.2), JSON.stringify(fade));
   const lab = await p.evaluate(() => { const bad = []; for (let t = 500; t >= 230; t -= 2.5) { setTime(t); WorldMap._draw(); for (const L of WorldMap._labelsAt()) { if (!L.shown || L.land == null) continue; if (L.kind === 'ocean' && L.land > 200) bad.push(t + ' ' + L.text); if (L.kind === 'land' && L.land < 40 && L.sea === 'none') bad.push(t + ' ' + L.text); } } setTime(150); return bad; });

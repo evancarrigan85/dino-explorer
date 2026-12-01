@@ -76,6 +76,7 @@ node tools/briefs.mjs [--ref <paper>]                 # reconstruction briefs: d
 python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database → tiles/fossils (fetch ~350 MB once into ~/.cache/before-us/pbdb)
 python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
+python3 -I tools/build_fossil_seas.py                 # the fossil cache → tools/source/seas-fossil-data.js (seas the coast maps miss, shown by sea-only animals)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
 python3 -I tools/build_record.py [--fetch]               # each card's fossil record (finds, dig sites, who named it) → content/pbdb_record.json
@@ -129,11 +130,15 @@ builds, passes the checks and has been looked at.
   points are pushed out or in by their height (`geoidRaw`), so land, labels, pins and taps all follow it; the light-and-
   shadow tiles are flat pictures and are left out. The Geology tab has the card and the switch (`toggleGeoid()`). From 540 Ma to 3 Ma it also draws **seas over the continents**
   (`seas-data.js`, from the Scotese & Wright 2018 PaleoDEMs — coast and shelf edge — and Kocsis &
-  Scotese 2021 — blue stripes for land the sea reached at its highest), one map every 5 Myr, carried on
+  Scotese 2021 — blue ripples for land the sea reached at its highest; soft spots with a shell where sea creatures’ own fossils
+  show a sea both maps leave dry, `seas-fossil-data.js` from `tools/build_fossil_seas.py`, e.g. the Trans-Saharan Seaway), one map every 5 Myr, carried on
   our plates and traced into outlines in the page. There the land is the mapped land, not today's
   coast, and the coast ink is the edge of the land as drawn; a dotted line shows today's coast (after
   410 Ma). `WorldMap.seaAt()` and `seaShare()` answer “was this place under the sea?” and “how much
-  of the continents was?”. The Geology tab charts it. Over the same span a **WebGL terrain layer**
+  of the continents was?” (`seaAt(lat, lon, t, 'maps')`: the coast maps without the fossil spots — the bench uses it, so
+  the sea drawn from fossils is never scored against fossils; `seaFossils()` says which digs and kinds). The Geology tab charts it.
+  **Water is drawn as cartographers drew it**: waterlines (fine lines following every coast out to sea, `waterlines()`, decoration
+  only, once per view and moment, never while a hand or the timeline moves), ripples for sea-at-times, the outlines corner-cut. Over the same span a **WebGL terrain layer**
   (`TER` in `engine.js`, data in `tiles/dem` from `build_dem.py`, Scotese & Wright 2018 PaleoDEMs)
   adds light and shadow on the land and the depth of the shallow seas; it only decorates (land and sea
   still come from the traced coasts), needs http (off on `file:`), and `WorldMap.setTerrain(false)`

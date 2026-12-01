@@ -657,5 +657,6 @@ rubinstein2010 | Rubinstein | 2010 | Early Middle Ordovician evidence for land p
 gabbott1995 | Gabbott | 1995 | A giant conodont with preserved muscle tissue from the Upper Ordovician of South Africa | a:Promissum
 klug2015 | Klug | 2015 | Normal giants? Temporal and latitudinal shifts of Palaeozoic marine invertebrate gigantism and global change | a:Endoceras, a:Cameroceras
 coxmunk1954 | Cox | 1954 | Measurement of the Roughness of the Sea Surface from Photographs of the Sun's Glitter | m:sky
-peters2016pbdb | Peters | 2016 | The Paleobiology Database application programming interface | m:fossils
+peters2016pbdb | Peters | 2016 | The Paleobiology Database application programming interface | m:fossils, m:seas
 raja2022 | Raja | 2022 | Colonial history and global economics distort our understanding of deep-time biodiversity | m:fossils
+oleary2019 | O'Leary | 2019 | Stratigraphy and paleobiology of the Upper Cretaceous–Lower Paleogene sediments from the Trans-Saharan Seaway in Mali | m:seas

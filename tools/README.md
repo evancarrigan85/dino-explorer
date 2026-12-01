@@ -92,7 +92,7 @@ Every pixel of the grid gets its PALEOMAP plate, is carried to each 5-Myr age wi
 rotations (the model both sources were made on), and is read there: the **elevation map** gives the
 coast (0 m) and the continent's edge (−1,400 m); the **coast map** of Kocsis & Scotese (2021), nearest
 in age, gives the sea at its highest (pushed out to every sea creature's fossil). Classes: 0 deep ocean
-or no ground, 1 sea over the continent, 2 land, 3 land the sea reached at its highest (drawn striped).
+or no ground, 1 sea over the continent, 2 land, 3 land the sea reached at its highest (drawn as blue ripples).
 `build_seas.py` then ties each pixel to one of *our* plate families with the same rule as `attach()` in
 `engine.js` — so rebuild the seas after the plates, and `build_dem.py` after the seas (it takes the
 pixels, their order and families from `seas-data.js`).
@@ -106,10 +106,32 @@ Two things that cost time in the review of 18 Nov 2026:
   original polygons for about a fifth of pixels (badly in the Triassic). Its values are no longer used.
 
 In the page, `engine.js` unpacks the block with the browser's `DecompressionStream`, traces each map
-into smooth outlines plate by plate (marching squares on a softened grid), and draws the sea over the
-continents under the land, the maps' land into the land layer, and blue stripes over class 3. The land's
+into smooth outlines plate by plate (marching squares on a softened grid; the close-up copy gets one round of
+corner-cutting, `seaSmooth`, so the 1° steps read as a shore), and draws the sea over the continents under the land, the maps' land into
+the land layer, and blue ripples over class 3 (as sea charts draw ground the tide covers). The land's
 shape switches at the middle of a fade (545→540 and 5→3 Ma) so it is never half see-through; the coast
-ink there is the edge of whatever land is drawn; the dotted line is today's coast.
+ink there is the edge of whatever land is drawn; the dotted line is today's coast. **Waterlines** (fine
+lines following every coast out to sea, as on the engraved atlases of the 1800s) are drawn once per view
+and moment (`waterlines()`: the coast stroked wide, less the coast stroked a little narrower, outermost first,
+the land cut out), at the page's own scale, only once the view has rested 0.4 s (`WL_WAIT`).
+
+### The sea its own animals show
+
+```
+python3 -I tools/build_fossil_seas.py          # needs the fossil cache of tools/build_fossils.py --fetch
+```
+
+The coast maps still leave some seas dry — over Niger and Mali they keep the Trans-Saharan Seaway (Late
+Cretaceous–early Paleogene; O'Leary et al. 2019) almost entirely land. `build_fossil_seas.py` reads every dig in
+the Paleobiology Database cache: one with an animal that lives only in the sea (echinoderms, brachiopods,
+cephalopods, corals, trilobites, graptolites, conodonts, reef sponges — not oysters, sharks, rays or sea reptiles,
+some of which lived in fresh water) and a rock not laid down on land counts for a 5-Myr map when at least half
+of its possible age falls inside that map's 5 Myr. Where the maps call its pixel dry land then, the pixel is
+listed in `seas-fossil-data.js` (`SEAS_FOSSIL`) with its digs and kinds. The page turns those pixels into
+class 3 (`seaAt` says `'reached'`; `seaAt(lat, lon, t, 'maps')` gives the coast maps alone, which `tools/bench`
+uses: a layer built from fossils is not scored against fossils), answers `WorldMap.seaFossils(lat, lon, t)` for
+the pin card, and draws each as a soft spot of ripples fading out over ~200 km (one pixel alone would trace to a
+speck) with a shell at its middle when close (`fossilSpots`, `fossilMarks`). About 1,500 pixel-maps in 540 Myr.
 
 ## Rebuilding the ancient heights and depths
 
@@ -156,7 +178,7 @@ change that makes a score worse or breaks a fact that held:
 |---|---|---|
 | poles | 367 paleomagnetic poles, carried by our plates to their age, land within their error + 10° of a pole | Torsvik et al. 2012 (`vgp.json`, from `build_vgp.py`) |
 | ice / salt / tropics | glacial deposits poleward of 40°, salt within 45°, tropical clays within 40° at their age | Boucot et al. 2013 (the rocks layer); method of Cao et al. 2019 |
-| seaLife / landLife | fossil sites of sea creatures in sea or striped land; dinosaurs and synapsids on land or stripes | the page's own animals |
+| seaLife / landLife | fossil sites of sea creatures in sea or rippled land; dinosaurs and synapsids on land or ripples — on the coast maps alone (`seaAt(…, 'maps')`) | the page's own animals |
 | facts | named facts in `facts.js`, each with verified sources | events, stories, fossil sites |
 
 `node tools/bench/bench.js` prints every score and fact; `--update` raises `baseline.json` after an

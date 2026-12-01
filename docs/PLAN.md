@@ -141,6 +141,26 @@ art scene of the dig sites, and fossil locations identified”):
   their own in true proportion, with this atlas's map of north-west Africa as the where-on-Earth inset. Each animal's card links to
   its digs, and a dig's animals link back into the painting.
 
+**Done 1 Dec, last** (Evan, on a phone over North Africa: “Wasn't there a shallow sea here at times?” — then: “The water should
+look better than just basic blue stripes; look at how real cartographers and atlases and explorers would show it combined with your
+ingenuity”):
+- *The sea its own animals show*: checked against the Paleobiology Database, the coast maps keep the Trans-Saharan Seaway (over Niger
+  and Mali, Late Cretaceous–early Paleogene; O'Leary et al. 2019, verified) almost all dry — 59 of 105 Late Cretaceous sea-rock digs
+  there sat on map land. `tools/build_fossil_seas.py` now adds, for every 5-Myr map, each ~1° pixel the maps call dry where a dig of
+  that age holds an animal that lives only in the sea (echinoderms, brachiopods, cephalopods, corals, trilobites, graptolites,
+  conodonts, reef sponges; a dig counts for a map only if half its possible age falls in it): 1,561 pixel-maps in 540 Myr. They draw
+  as soft spots fading over ~200 km, with a shell close up; the pin card says how many digs and which animals (Tilemsi, Mali, 60 Ma:
+  sea urchins and ammonites). The benchmark keeps scoring the coast maps alone (`seaAt(…, 'maps')`): a layer built from fossils is
+  not scored against fossils, so there is no new bench fact for the seaway (it would pass on its own evidence).
+- *Water drawn as cartographers drew it*: **waterlines** — six fine lines following every coast out to sea, closer near the shore,
+  as engravers drew water on the atlases of the 1800s (Stieler, Johnston, Bartholomew); **ripples** for land the sea covered at times,
+  as sea charts draw ground the tide covers (replacing the diagonal stripes); the close-up copy of the traced coasts corner-cut once
+  so the 1° grid no longer shows as a staircase. Waterlines cost a full frame ~50–100 ms in headless Chromium, so they are drawn
+  once the view and the moment have rested 0.4 s, at the page's own scale; `tools/perf` then matches the last release (phone
+  scrubbing varies 36–46 fps run to run on the old page too). Checks: 379 + 126 app; the benchmark is unchanged.
+- *Next for the water*: sea names in the hydrographers' italic for the seaways of their time (Western Interior Seaway,
+  Trans-Saharan, Turgai), each with a source; a seaway joined between its digs only where a published map draws it.
+
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:
 1. **Your home through time** — Ancient Earth (dinosaurpictures.org/ancient-earth, Ian Webster, on Scotese's maps) went viral on
