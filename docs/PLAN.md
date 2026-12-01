@@ -11,6 +11,34 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**30 Nov, later: the Denver test and the eyeroll review** (Evan: run the deeper survey “but also consider that view in an
+eyeroll review of the project”). Report: https://claude.ai/artifact/Y4mMMR7tkffgkNpziKArb1. Seven projects (Before Us,
+Ancient Earth, PBDB Navigator, paleolatitude.org, Climate Archive, OneZoom, EarthViewer) run through one script — where was
+Denver 150 Ma, what lived there, how do we know, then at phone width — against an answer key from the Paleobiology Database
+(Morrison Formation quarries 20 km west of Denver) and paleolatitude.org. Before Us was the only one to answer all three on
+desktop (3 actions). What it got wrong, in order of how fast an expert would see it:
+- **Three impossible family lines**: Stegosaurus, Triceratops, Ankylosaurus read “Dinosauria › Saurischia › Ornithischia”
+  (3 of the 15 cards that have a `taxonomy` line; 706 have none). Stegosaurus's sites leave out Morrison (Lakes Quarry 5, its
+  type locality, Marsh 1877), so the pin card says the nearest is 140 km from Denver instead of 20.
+- **One latitude, no range**: the pin card says 36°N; the database's three models give 26.3°/29.5°/35.5°N and paleolatitude.org
+  (Vaes et al. 2023) 41.4°N (39.3–43.6°, 95%). Over 0–320 Ma our Denver track is inside that 95% band at 17 of 33 ages (median
+  gap 1.5°, worst 5.7° at 151 Ma and 7.6° at 320 Ma). Climate words come from today's latitude belts and contradict the animal
+  card on the same screen (“warm to temperate” vs “seasonally dry floodplains”).
+- **Phones lose the answer**: `#pinCard .pc-near{display:none}` under 768 px hides “Lived nearby”.
+- **“How do we know?” on 148 of 721 cards**; card text median Flesch–Kincaid grade 7 (8 for “How do we know?”).
+- **Busy on load**: 2.5 s of long tasks on a simulated mid-range phone (second-worst of the seven; Climate Archive 6.9 s).
+The three changes, each with a kid test in the report: (1) give the range in numbers, and add a bench score against Vaes et al.
+2023 at named sites; (2) build family lines from the database's classification and check every card's dates against its first
+and last finds at build time, with a reviewed list of accepted disagreements (a first run: 18 of 619 differ; about half are the
+database lagging or name clashes); (3) put the nearest real find (place, rock layer, setting, who dug it) one tap from the pin
+card. Fixes with no debate: the three family lines, “Lived nearby” on phones, Morrison for Stegosaurus.
+**Done 30 Nov** (Evan: “Yes”): the three lines now read “Dinosauria › Ornithischia › …”, and the build refuses a line that holds
+two sister branches (`SISTERS` in `assemble.mjs`); Stegosaurus has Morrison first (“first find, 1877”), and its citation is now
+the naming paper, Marsh 1877, verified (the old one, “1879, AJS 17:513–514”, mixed two papers); phones show “Lived nearby”, and a
+tap there raises the sheet onto that card; a picked animal's site names no longer pile up (the first-listed keeps its name;
+other pins step aside). Denver at 150 Ma now answers “Stegosaurus (20 km), Apatosaurus (20 km)” on desktop and phone. Still open:
+the climate words, the latitude range, the load block, and the three changes.
+
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:
 1. **Your home through time** — Ancient Earth (dinosaurpictures.org/ancient-earth, Ian Webster, on Scotese's maps) went viral on

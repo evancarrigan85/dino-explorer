@@ -100,6 +100,15 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   ok('pin card shows a past latitude and distance', await p.evaluate(() => /Calgary/.test(document.getElementById('pinCard').innerText) && /km/.test(document.getElementById('pinCard').innerText) && document.getElementById('pinCard').classList.contains('show')));
   ok('pin is in the link', await p.evaluate(() => { writeHash(); return /pin=51\.05,-114\.07,Calgary/.test(location.hash); }));
   ok('Calgary was near the equator 300 MYA', await p.evaluate(() => { const q = WorldMap.locate(S.pin.at, 300); return q && Math.abs(q[1]) < 25; }), JSON.stringify(await p.evaluate(() => WorldMap.locate(S.pin.at, 300))));
+  // the Denver test (30 Nov): 150 MYA the answer is the Morrison quarries 20 km west, where the first Stegosaurus was dug up
+  await p.evaluate(() => setPin(39.74, -104.99, 'Denver', true)); await p.waitForTimeout(200);
+  { const nr = await p.evaluate(() => { const n = document.querySelector('#pinCard .pc-near'); return n ? n.innerText : ''; });
+    const m = nr.match(/Stegosaurus \((\d+) km\)/);
+    ok('Denver 150 MYA: Stegosaurus lived nearby, at its first find in Morrison', /^Lived nearby/.test(nr) && !!m && +m[1] < 40, nr); }
+  { const sn = await p.evaluate(() => { select('stegosaurus', { keep: true }); WorldMap._draw(); const b = WorldMap._siteNames(); select(null); return b; });
+    const hit = (x, y) => x[0] < y[0] + y[2] && x[0] + x[2] > y[0] && x[1] < y[1] + y[3] && x[1] + x[3] > y[1];
+    ok('a picked animal’s site names never overlap (Morrison, Cañon City and Como Bluff used to pile up)', sn.length >= 1 && sn.every((x, i) => sn.every((y, j) => i >= j || !hit(x, y))), JSON.stringify(sn)); }
+  ok('no family line puts one dinosaur branch inside the other (Saurischia, Ornithischia)', await p.evaluate(() => !ALL.some(c => c.taxonomy && /Saurischia/.test(c.taxonomy) && /Ornithischia/.test(c.taxonomy)) && /^Dinosauria › Ornithischia › Stegosauria/.test(BY_KEY.stegosaurus.taxonomy)));
   ok('tapping land maps back to today', await p.evaluate(() => { setTime(0); WorldMap._draw(); const cv = document.getElementById('mapCanvas').getBoundingClientRect(); for (let i = 0; i < 400; i++) { const x = cv.width * (0.2 + 0.6 * ((i * 37) % 100) / 100), y = cv.height * (0.25 + 0.5 * ((i * 61) % 100) / 100); const q = WorldMap.pickPresent(x, y); if (q) { const back = WorldMap.locate(WorldMap.attach(q.lat, q.lon, 0), 0); return Math.abs(back[1] - q.lat) < 0.5; } } return false; }));
   await p.evaluate(() => setPin(null));
   // quiz: thousands of generated questions, each with exactly one right answer
@@ -679,6 +688,12 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   await p.evaluate(() => stopStory());
   ok('phone: the period line is one line until tapped', await p.evaluate(() => { const d = document.getElementById('periodDesc'), h = d.getBoundingClientRect().height; document.getElementById('periodInfo').click(); const h2 = d.getBoundingClientRect().height; document.getElementById('periodInfo').click(); return h < 22 && h2 > h * 1.8; }));
   ok('phone: the no-map banner wraps to fit between the map buttons instead of running under them', await p.evaluate(() => { setTime(4500); WorldMap._draw(); const n = WorldMap._bannerLines(); setTime(1000); WorldMap._draw(); return n >= 3 && WorldMap._bannerLines() === 0; }));
+  // the Denver test (30 Nov): the phone used to hide “Lived nearby”, so it never answered “what lived here?”
+  await p.evaluate(() => { setTime(150); setPin(39.74, -104.99, 'Denver', true); }); await p.waitForTimeout(250);
+  { const pc = await p.evaluate(() => { const c = document.getElementById('pinCard').getBoundingClientRect(), m = document.getElementById('mapArea').getBoundingClientRect(), n = document.querySelector('#pinCard .pc-near'); return { top: c.top, mtop: m.top, text: n ? n.innerText : '' }; });
+    ok('phone: a pin at Denver 150 MYA names the animals that lived nearby, and the card stays on the map', await vis('#pinCard .pc-near') && /^Lived nearby.*Stegosaurus/.test(pc.text) && pc.top > pc.mtop + 40, JSON.stringify(pc)); }
+  await p.tap('#pinCard .pc-near span[data-key="stegosaurus"]'); await p.waitForTimeout(450);
+  ok('phone: tapping a name there raises the sheet with that animal’s card on screen', await p.evaluate(() => S.sel === 'stegosaurus' && S.sheet === 'half') && await vis('#lifeList [data-key="stegosaurus"].active'));
   await p.close();
   // ancient relief and sea depth (WebGL, from tiles/dem): needs the page served over http, as on GitHub Pages
   {

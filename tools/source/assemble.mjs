@@ -38,7 +38,11 @@ const allNames = new Set(allC.map(c => c.name));
 // checks
 const keys = new Set(HOMININS.map(h => h.id));
 const TYPES = ['dino', 'bird', 'ptero', 'marine', 'croc', 'reptile', 'synapsid', 'mammal', 'hominin', 'amphib', 'fish', 'invert', 'plant', 'micro'];
+// sister branches: a family line may hold one of each pair, never both (30 Nov: three cards had Ornithischia inside Saurischia)
+const SISTERS = [['Saurischia', 'Ornithischia'], ['Theropoda', 'Sauropodomorpha'], ['Synapsida', 'Sauropsida'], ['Synapsida', 'Reptilia'], ['Dinosauria', 'Pterosauria']];
 for (const p of periods) for (const c of p.creatures) {
+  const tx = c.taxonomy ? c.taxonomy.split(' › ') : [];
+  for (const [a, b] of SISTERS) if (tx.includes(a) && tx.includes(b)) problems.push(`${c.name}: its family line puts ${a} and ${b} in one line, but they are separate branches`);
   const k = slug(c.name); if (keys.has(k)) problems.push('duplicate key ' + k); keys.add(k);
   for (const f of ['name', 'emoji', 'diet', 'size', 'lived', 't', 'g', 'c', 'fact', 'sites']) if (c[f] === undefined) problems.push(c.name + ' missing ' + f);
   if (c.t && !(c.t[0] >= c.t[1])) problems.push(c.name + ' bad t');

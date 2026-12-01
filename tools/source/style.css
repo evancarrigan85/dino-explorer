@@ -469,7 +469,8 @@ header .sub{font-size:0.68rem;color:var(--muted);margin-top:1px;white-space:nowr
   .map-ctl{gap:4px;right:7px;top:7px}
   .tab-btn{font-size:.72rem;padding:10px 2px}
   #pinCard{bottom:26px;padding:6px 26px 6px 9px;font-size:.66rem;line-height:1.35;width:calc(100% - 64px)}
-  #pinCard .pc-near,#pinCard .pc-note{display:none}
+  #pinCard .pc-note{display:none}
+  #pinCard .pc-near{margin-top:3px}
   #pinCard .pc-h{font-size:.72rem}
   #pinPanel{right:50px;width:calc(100% - 64px)}
 }

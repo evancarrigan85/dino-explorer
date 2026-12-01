@@ -2519,7 +2519,7 @@ void main() {
     try { c.letterSpacing = '0px'; } catch (e) {}
     return out;
   }
-  let bannerLines = 0;
+  let bannerLines = 0, siteNames = [];   // siteNames: the boxes of the picked animal's site names, as last drawn
   /* the key to the gravity shape, and the names of its deepest low and highest high */
   function geoidLegend(c) {
     const narrow = W < 600, w = narrow ? Math.min(170, W * 0.46) : Math.min(230, W * 0.5), x0 = narrow ? 12 : W / 2 - w / 2, y = narrow ? 50 : 16;
@@ -2714,11 +2714,15 @@ void main() {
       return q_;
     };
     const sel = layers.markers.find(m => m.key === selected);
-    if (sel) {
+    siteNames = [];
+    if (sel) {   // its sites' names never overlap: where two would, the first-listed site keeps its name, and zooming in brings the others
       for (const s of sel.sites) {
         const q_ = medal(sel, s.at, true); if (!q_) continue;
-        const size = 11 * zs, w = s.label.length * size * 0.56 + 10, left = q_[0] > W - w - R0 * 2;
-        text(c, s.label, q_[0] + (left ? -(R0 * 1.2 + 7) : R0 * 1.2 + 7), q_[1], size, { align: left ? 'right' : 'left', spacing: 0.3, weight: 700, haloW: 3.8, font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
+        const size = 11 * zs, w = s.label.length * size * 0.56 + 10, left = q_[0] > W - w - R0 * 2, off = R0 * 1.2 + 7;
+        const bx = [left ? q_[0] - off - w : q_[0] + off, q_[1] - size * 0.75, w, size * 1.5];
+        if (!free(siteNames, ...bx)) continue;
+        siteNames.push(bx); boxes.push(bx); mboxes.push(bx);   // other animals make room for it
+        text(c, s.label, q_[0] + (left ? -off : off), q_[1], size, { align: left ? 'right' : 'left', spacing: 0.3, weight: 700, haloW: 3.8, font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
       }
     }
     const walking = faunaShow() >= 0.5 ? new Set(faunaAt.map(g => g.f.key)) : null;   // their animals stand in for these pins, named
@@ -3298,7 +3302,7 @@ void main() {
     _seaTraceBoth(s) {                                 // the worker's outlines for stage s, and this page's, for the check
       return new Promise(res => { const w = seaWorker(); if (!w) return res(null); SEA.cache.delete(s);
         const done = () => { const a = SEA.cache.get(s); SEA.cache.delete(s); const b = seaStage(s); for (const x of [b.M, b.L, b.R]) { x[1] = seaThin(x[0], 0.3); x[2] = seaThin(x[0], 0.8); } res({ a, b }); };
-        const was = w.onmessage; w.onmessage = e => { was(e); if (e.data.s === s) { w.onmessage = was; done(); } }; SW.want = s; seaNext(); }); }, _interact: interact, _isLite: () => lite, _bannerLines: () => bannerLines, _ctx: () => ctx, _hill: () => Object.values(hillImg).filter(h => h.ok).length, _fullDraws: () => fullDraws,   
+        const was = w.onmessage; w.onmessage = e => { was(e); if (e.data.s === s) { w.onmessage = was; done(); } }; SW.want = s; seaNext(); }); }, _interact: interact, _isLite: () => lite, _bannerLines: () => bannerLines, _siteNames: () => siteNames.map(b => b.slice()), _ctx: () => ctx, _hill: () => Object.values(hillImg).filter(h => h.ok).length, _fullDraws: () => fullDraws,   
     /* Which land pieces cover a present-day point (for checks): 'index:family[from..to]' list. */
     /* How much of the continents was under the sea at t, in percent (and today), from the same maps; null where there are none. */
     seaShare(t) { if (!SEA.P || seaFade(t) <= 0) return null; const i = seaStep(t); return { pct: SEA.P.share[i] / 10, high: SEA.P.high[i] / 10, today: SEA.P.share[0] / 10, map: i * SEA.P.step }; },

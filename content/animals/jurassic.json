@@ -47,11 +47,11 @@
   "c": "Dinosaurs › Armoured dinosaurs › Stegosaurs",
   "fact": "The plates along its back were probably for show; the spikes on its tail were weapons.",
   "know": "An Allosaurus tail bone has a hole punched through it that fits a Stegosaurus tail spike exactly — and the wound had begun to heal. The spikes were weapons, and they worked.",
-  "taxonomy": "Dinosauria › Saurischia › Ornithischia › Stegosauria › Stegosauridae",
-  "discovery": "First described 1877 by Othniel Charles Marsh. Better specimen described 1879 at Como Bluff, Wyoming.",
+  "taxonomy": "Dinosauria › Ornithischia › Stegosauria › Stegosauridae",
+  "discovery": "First described 1877 by Othniel Charles Marsh, from bones dug out of Lakes Quarry 5 at Morrison, Colorado, just west of Denver. Better specimen described 1879 at Como Bluff, Wyoming.",
   "keyResearchers": "Marsh, O.C. (1877–1879), Lull, R.S. (1910), Carpenter, K. (1998)",
-  "citation": "Marsh, O.C. (1879). Notice of new Jurassic reptiles. American Journal of Science 17:513–514.",
-  "sites": [[38.5,-105.2,"Cañon City, Colorado"],[41.88,-106.05,"Como Bluff, Wyoming"],[39.3,-9.3,"Lourinhã, Portugal"]]
+  "citation": "Marsh, O.C. (1877). A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains. American Journal of Science 14:513–514.",
+  "sites": [[39.68,-105.19,"Morrison, Colorado — first find, 1877"],[38.5,-105.2,"Cañon City, Colorado"],[41.88,-106.05,"Como Bluff, Wyoming"],[39.3,-9.3,"Lourinhã, Portugal"]]
 },
 {
   "name": "Allosaurus",

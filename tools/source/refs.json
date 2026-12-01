@@ -11110,5 +11110,20 @@
 ],
 "first": "",
 "title_expected": "Colonial history and global economics distort our understanding of deep-time biodiversity"
+},
+"marsh1877": {
+"doi": "10.2475/ajs.s3-14.84.513",
+"title": "A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains",
+"journal": "American Journal of Science",
+"year": 1877,
+"authors": [
+"Marsh"
+],
+"type": "journal-article",
+"targets": [
+"a:Stegosaurus"
+],
+"first": "",
+"title_expected": "A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains"
 }
 }

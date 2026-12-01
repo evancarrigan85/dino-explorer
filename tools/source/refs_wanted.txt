@@ -74,6 +74,7 @@ reisz2005 | Reisz | 2005 | Embryos of an Early Jurassic prosauropod dinosaur and
 pol2021 | Pol | 2021 | Earliest evidence of herd-living and age segregation amongst dinosaurs | a:Mussaurus
 lee2017 | Lee | 2017 | Evidence of preserved collagen in an Early Jurassic sauropodomorph dinosaur revealed by synchrotron FTIR microspectroscopy | a:Lufengosaurus
 marsh2020 | Marsh | 2020 | A comprehensive anatomical and phylogenetic evaluation of Dilophosaurus wetherilli (Dinosauria, Theropoda) with descriptions of new specimens from the Kayenta Formation of northern Arizona | a:Dilophosaurus
+marsh1877 | Marsh | 1877 | A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains | a:Stegosaurus
 godefroit2014 | Godefroit | 2014 | A Jurassic ornithischian dinosaur from Siberia with both feathers and scales | a:Kulindadromeus
 xu2015 | Xu | 2015 | A bizarre Jurassic maniraptoran theropod with preserved evidence of membranous wings | a:Yi qi
 xu2006 | Xu | 2006 | A basal tyrannosauroid dinosaur from the Late Jurassic of China | a:Guanlong

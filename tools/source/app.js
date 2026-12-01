@@ -2103,7 +2103,11 @@ function bindPin() {
   $('pinClear').onclick = () => { setPin(null); $('pinPanel').classList.remove('show'); };
   $('pinCard').addEventListener('click', e => {
     if (e.target.closest('.pc-x')) { setPin(null); return; }
-    const k = e.target.closest('[data-key]'); if (k) { if (S.tab !== 'life') switchTab('life'); select(k.dataset.key, { keep: true }); }
+    const k = e.target.closest('[data-key]'); if (!k) return;
+    if (S.tab !== 'life') switchTab('life');
+    if (isPhone() && S.sheet === 'peek') sheet('half');   // on a phone the card would open under the lowered sheet
+    select(k.dataset.key, { keep: true });
+    if (isPhone()) setTimeout(() => { const el = document.querySelector('#lifeList [data-key="' + k.dataset.key + '"].active'), pc = $('panelContent'); if (el) pc.scrollTop += el.getBoundingClientRect().top - pc.getBoundingClientRect().top - 8; }, 120);
   });
 }
 
