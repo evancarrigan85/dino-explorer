@@ -87,7 +87,10 @@ python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database �
 python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
 python3 -I tools/build_fossil_seas.py                 # the fossil cache → tools/source/seas-fossil-data.js (seas the coast maps miss, shown by sea-only animals)
-python3 tools/build_lakes.py [--fetch]                # heights (Terrain Tiles, ~/.cache/before-us/terrain) → tools/source/lakes-past-data.js (Lake Mega-Chad; not -I: numpy)
+python3 tools/build_lakes.py [--fetch]                # heights (Terrain Tiles, ~/.cache/before-us/terrain) → tools/source/lakes-past-data.js (Mega-Chad, Bonneville, Lahontan; not -I: numpy)
+python3 -I tools/build_rivers.py                      # Natural Earth 1:10m (~/.cache/before-us/ne10) → rivers-data.js (rivers, lakes, salt pans, marshes) and regions-data.js (names)
+python3 -I tools/build_green_sahara.py                # Hoelzmann et al. 1998 → greensahara-data.js (the Green Sahara, 11,500–5,500 years ago)
+python3 -I tools/build_ice_age_veg.py                 # Ray & Adams 2001 → icevegetation-data.js (vegetation at the last glacial peak, 25,000–15,000 years ago)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
 python3 -I tools/build_record.py [--fetch]               # each card's fossil record (finds, dig sites, who named it) → content/pbdb_record.json
@@ -154,8 +157,13 @@ builds, passes the checks and has been looked at.
   adds light and shadow on the land and the depth of the shallow seas; it only decorates (land and sea
   still come from the traced coasts), needs http (off on `file:`), and `WorldMap.setTerrain(false)`
   turns it off. `tools/test.js` serves the page over a local http server to check it.
+  **The land's own record by era** (Evan, 1 Dec 2026): for recorded history, today's rivers to the middle-sized, lakes, salt pans (stippled
+  in a dashed shore) and marshes and deltas (reed tufts) from Natural Earth 1:10m, and the names of ranges, plains, steppes and deserts
+  (`PHYS_NAMES`, drawn after the animals); the Green Sahara 11,500–5,500 years ago (`greenFade`, Hoelzmann et al. 1998); the world's
+  vegetation at the last glacial peak 25,000–15,000 years ago (`iceVegFade`, `WorldMap.iceVegAt`, Ray & Adams 2001). Each has a line in
+  the map's key and a paragraph in "How this map is made".
   **Lakes of the past** (`lakes-past-data.js` from `tools/build_lakes.py`; `pastLakes`, `WorldMap.lakeAt`): Lake Mega-Chad, 11,500–4,700
-  years ago, traced as the land below its 325 m overflow (Armitage et al. 2015; the method of Leblanc et al. 2006), is cut out of the
+  years ago, Lake Bonneville 18,000–15,500 and Lake Lahontan about 15,500, each traced as the land below its overflow or high stand (Armitage et al. 2015; the method of Leblanc et al. 2006), is cut out of the
   land layer at the end of its composition, so its shore takes the coast's ink, glow and waterlines and `onLand` calls it water. Cuts
   need a solid `fillStyle` (an erase takes the colour's opacity), and anything stroked per plate block must keep out of the lake.
   For the last 3.6 Ma, **sea level, ice sheets and rivers come from published records**

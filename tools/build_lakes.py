@@ -42,6 +42,30 @@ LAKES = [{
     'stages': [[0.0115, 0.0050, 325], [0.0050, 0.00493, 310], [0.00493, 0.00485, 300], [0.00485, 0.0047, 290], [0.0031, 0.0029, 290]],
     'area': (300000, 380000),                      # the check: published 340,000 (Leblanc et al. 2006) to 361,000 km2 (Armitage et al. 2015)
     'spills': (325, 330),                          # ...and the basin must overflow somewhere in this range
+    'say': 'a freshwater lake about as big as the Caspian Sea, up to 160 m deep, fed by monsoon rains that reached far into what is now the Sahara.',
+    'falling': 'falling fast as the rains failed: by about 4,700 years ago it was a fraction of its size.',
+}, {
+    # Lake Bonneville at its overflow: from about 18,000 to 15,500 years ago it spilled through Red Rock Pass into the Snake River
+    # (Oviatt 2015). Today's heights hold the pass as the great flood of about 18,000 years ago cut it down, so the basin spills at the
+    # Provo level, the stand of those overflowing millennia; the higher Bonneville shoreline before the flood is not drawn.
+    'id': 'bonneville', 'name': 'Lake Bonneville',
+    'tiles': (20, 24, 46, 49),                     # the Great Basin: 123.8-109.7 W, 36-45 N
+    'seed': (41.0, -112.5),                        # today's Great Salt Lake
+    'levels': ['spill'], 'spill_range': (1300, 1700),
+    'stages': [[0.018, 0.0155, 'spill']],
+    'area': (25000, 52000),                        # the check: below its greatest, >50,000 km2 (Oviatt 2015 and the papers he cites)
+    'say': 'a freshwater lake in the Great Basin of Utah, overflowing to the Pacific through the Snake River. The Great Salt Lake is what is left of it.',
+}, {
+    # Lake Lahontan at its brief high stand, about 15,500 years ago, at 1,338 m (Adams & Rhodes 2019): its basins in western Nevada joined
+    'id': 'lahontan', 'name': 'Lake Lahontan',
+    'tiles': (20, 24, 46, 49),
+    'seed': (40.0, -119.55),                       # today's Pyramid Lake
+    'levels': [1338], 'open': 0,                   # (its basins were joined by straits a few km wide: none is trimmed)
+    'stages': [[0.0159, 0.0151, 1338]],
+    'area': (18000, 27000),                        # the check: 22,300 km2 (Benson & Mifflin)
+    'say': 'a lake of many arms across western Nevada at its highest, for only a few centuries. Pyramid Lake and Walker Lake are what is left of it.',
+    # Lake Carpentaria (the Gulf of Carpentaria as a lake behind the Arafura Sill, about 14,000-12,200 years ago; Reeves et al. 2008) is
+    # left out: these tiles' sea floor there is 20-30 m too shallow (the Gulf reads 30-40 m deep, where charts give 50-70 m)
 }]
 
 
@@ -131,14 +155,23 @@ def main():
         col = lambda lo: int((lo + 180) / 360 * n - x0 * 256)
         pxa = (40075.016686 / n) ** 2 * np.cos(np.radians([lat(r + 0.5) for r in range(H)])) ** 2     # km2 of a pixel, by row
         seed = (row(K['seed'][0]), col(K['seed'][1]))
+        if 'spill' in K['levels']:                      # the highest level that stays in the basin, to the metre
+            lo, hi = K['spill_range']; _, e_lo = fill(E, seed, lo); _, e_hi = fill(E, seed, hi)
+            if e_lo or not e_hi: problems.append('%s: the basin should spill between %d and %d m (at %d: %s, at %d: %s)' % (K['id'], lo, hi, lo, e_lo, hi, e_hi)); continue
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if fill(E, seed, mid)[1]: hi = mid
+                else: lo = mid
+            K['levels'] = [lo if v == 'spill' else v for v in K['levels']]; K['stages'] = [[a, b, lo if v == 'spill' else v] for a, b, v in K['stages']]
+            print('%s spills above %d m' % (K['id'], lo))
         levels = {}
         for lv in K['levels']:
             m, edge = fill(E, seed, lv)
             if edge: problems.append('%s at %d m spills out of the tiles' % (K['id'], lv)); continue
             area = float((m * pxa[:, None]).sum())          # the area is the lake's own, before the drawing is simplified below
             # what is drawn: arms narrower than about 5 km (flooded river valleys a pixel or two wide) are left out, as a map at this
-            # scale would, then only the water joined to Lake Chad is kept
-            m = open_(m, 2); m, _ = fill(np.where(m, -1e9, 1e9).astype(np.float32), seed, 0); drawn = float((m * pxa[:, None]).sum())
+            # scale would (unless the lake's own basins were joined by straits that narrow: 'open' 0), then only the water joined to the seed
+            m = open_(m, K.get('open', 2)); m, _ = fill(np.where(m, -1e9, 1e9).astype(np.float32), seed, 0); drawn = float((m * pxa[:, None]).sum())
             rs, cs = np.nonzero(m); r0, r1, c0, c1 = rs.min(), rs.max(), cs.min(), cs.max()
             rings = []
             for ring in trace(m[r0:r1 + 1, c0:c1 + 1]):
@@ -155,11 +188,12 @@ def main():
             for r in geo: r.append(r[0])
             levels[str(lv)] = {'area': round(area), 'drawn': round(drawn), 'depth': round(lv - float(E[m].min())), 'geo': {'type': 'Polygon', 'coordinates': geo}}
             print('%s at %d m: %d km2, deepest %d m below it, %d rings, %d points' % (K['id'], lv, area, lv - E[m].min(), len(geo), sum(len(r) for r in geo)))
-        full = levels.get(str(K['levels'][0]))
+        full = levels.get(str(K['levels'][0]))      # (the first level is the lake at its fullest)
         if full and not (K['area'][0] <= full['area'] <= K['area'][1]): problems.append('%s: %d km2 at %d m, outside the published %s' % (K['id'], full['area'], K['levels'][0], K['area']))
-        lo, hi = K['spills']; _, e1 = fill(E, seed, lo); _, e2 = fill(E, seed, hi)
-        if e1 or not e2: problems.append('%s: the basin should overflow between %d and %d m (at %d: %s, at %d: %s)' % (K['id'], lo, hi, lo, e1, hi, e2))
-        out.append({'id': K['id'], 'name': K['name'], 'stages': K['stages'], 'levels': levels})
+        if 'spills' in K:
+            lo, hi = K['spills']; _, e1 = fill(E, seed, lo); _, e2 = fill(E, seed, hi)
+            if e1 or not e2: problems.append('%s: the basin should overflow between %d and %d m (at %d: %s, at %d: %s)' % (K['id'], lo, hi, lo, e1, hi, e2))
+        out.append({'id': K['id'], 'name': K['name'], 'stages': K['stages'], 'levels': levels, 'say': K['say'], **({'falling': K['falling']} if K.get('falling') else {})})
     if problems: sys.exit('PROBLEMS:\n  ' + '\n  '.join(problems))
     body = json.dumps(out, separators=(',', ':'))
     with open(OUT, 'w') as fo:

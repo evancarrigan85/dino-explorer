@@ -367,7 +367,19 @@ const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + f
   const fh = JSON.parse(fs.readFileSync(SRC + 'fossils-index.js', 'utf8').match(/FOSSIL_HAVE = (\{.*\});/)[1]);
   for (let k = 0; k < fh.slices; k++) { const f = SRC + '../../tiles/fossils/f' + String(k * fh.step).padStart(3, '0') + '.bin'; if (!fs.existsSync(f)) problems.push('missing fossil slice ' + f + ' (run tools/build_fossils.py)'); }
 }
-const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'lakes-past-data.js', 'utf8').trim();
+const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'regions-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'greensahara-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'icevegetation-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'lakes-past-data.js', 'utf8').trim();
+{ // the Green Sahara (tools/build_green_sahara.py): 1° cells of northern Africa and Arabia, each with its colour and its wet share
+  const G = JSON.parse(fs.readFileSync(SRC + 'greensahara-data.js', 'utf8').match(/GREEN_SAHARA = (\{.*\});/s)[1]);
+  if (G.cells.length < 1300 || G.cells.some(c => !(c[0] >= 9 && c[0] <= 31 && c[1] >= -18 && c[1] <= 61) || !/^[0-9a-f]{6}$/.test(c[2]) || !(c[3] >= 0 && c[3] <= 100) || !(c[4] > 0 && c[4] <= 100))) problems.push('greensahara-data.js: cells missing or malformed — rebuild with tools/build_green_sahara.py');
+}
+{ // the vegetation of the last ice age (tools/build_ice_age_veg.py): its classes, each with a name and a colour
+  const V = JSON.parse(fs.readFileSync(SRC + 'icevegetation-data.js', 'utf8').match(/ICE_VEG = (\{.*\});/s)[1]);
+  if (V.classes.length < 15 || V.classes.some(c => !c[1] || !/^[0-9a-f]{6}$/.test(c[2])) || V.packed.length < 10000) problems.push('icevegetation-data.js: missing or malformed — rebuild with tools/build_ice_age_veg.py');
+}
+{ // the names of the land's great regions (tools/build_rivers.py): each with a place, a kind and a rank
+  const N = JSON.parse(fs.readFileSync(SRC + 'regions-data.js', 'utf8').match(/PHYS_NAMES = (\[.*\]);/s)[1]);
+  if (N.length < 100 || N.some(n => !n[0] || !(Math.abs(n[1]) <= 180 && Math.abs(n[2]) <= 90) || !'rpdhwas'.includes(n[3]) || !(n[4] >= 1 && n[4] <= 5))) problems.push('regions-data.js: names missing or malformed — rebuild with tools/build_rivers.py');
+}
 { // the great lakes of the past (tools/build_lakes.py): every stage names a traced level, and every outline encloses its lake, not the
   // rest of the globe (the winding d3 needs: checked with d3's own area against the area traced from the heights)
   const vm = await import('node:vm'), cx = {}; vm.createContext(cx);

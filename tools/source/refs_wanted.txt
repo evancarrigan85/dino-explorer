@@ -231,7 +231,7 @@ arranz2018 | Arranz-Otaegui | 2018 | Archaeobotanical evidence reveals the origi
 davis1978 | Davis | 1978 | Evidence for domestication of the dog 12,000 years ago in the Natufian of Israel | c:natufians, v:dogs
 dietrich2012 | Dietrich | 2012 | The role of cult and feasting in the emergence of Neolithic communities. New evidence from Göbekli Tepe, south-eastern Turkey | c:gobekli
 fuller2009 | Fuller | 2009 | The domestication process and domestication rate in rice: spikelet bases from the Lower Yangtze | c:hemudu, v:rice
-demenocal2000 | deMenocal | 2000 | Abrupt onset and termination of the African Humid Period: rapid climate responses to gradual insolation forcing | c:green-sahara
+demenocal2000 | deMenocal | 2000 | Abrupt onset and termination of the African Humid Period: rapid climate responses to gradual insolation forcing | c:green-sahara, m:landcover
 sereno2008 | Sereno | 2008 | Lakeside cemeteries in the Sahara: 5000 years of Holocene population and environmental change | c:green-sahara
 shady2001 | Shady Solis | 2001 | Dating Caral, a preceramic site in the Supe Valley on the central coast of Peru | c:caral
 wilmshurst2011 | Wilmshurst | 2011 | High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia | c:polynesian
@@ -662,5 +662,10 @@ raja2022 | Raja | 2022 | Colonial history and global economics distort our under
 oleary2019 | O'Leary | 2019 | Stratigraphy and paleobiology of the Upper Cretaceous–Lower Paleogene sediments from the Trans-Saharan Seaway in Mali | m:seas
 armitage2015 | Armitage | 2015 | West African monsoon dynamics inferred from abrupt fluctuations of Lake Mega-Chad | m:lakes, n:megachad
 leblanc2006 | Leblanc | 2006 | Reconstruction of Megalake Chad using Shuttle Radar Topographic Mission data | m:lakes, n:megachad
-quade2018 | Quade | 2018 | Megalakes in the Sahara? A Review | m:lakes
+quade2018 | Quade | 2018 | Megalakes in the Sahara? A Review | m:lakes, m:landcover
 drake2022 | Drake | 2022 | Sedimentary and geomorphic evidence of Saharan megalakes: A synthesis | m:lakes
+hoelzmann1998 | Hoelzmann | 1998 | Mid-Holocene land-surface conditions in northern Africa and the Arabian Peninsula: A data set for the analysis of biogeophysical feedbacks in the climate system | m:landcover, c:green-sahara
+oviatt2015 | Oviatt | 2015 | Chronology of Lake Bonneville, 30,000 to 10,000 yr B.P. | m:lakes
+adams2019 | Adams | 2019 | Late Pleistocene to present lake-level fluctuations at Pyramid and Winnemucca lakes, Nevada, USA | m:lakes
+reeves2008 | Reeves | 2008 | The sedimentary record of palaeoenvironments and sea-level change in the Gulf of Carpentaria, Australia, through the last glacial cycle | m:lakes
+rayadams2001 | Ray | 2001 | A GIS-based Vegetation Map of the World at the Last Glacial Maximum (25,000-15,000 BP) | m:landcover

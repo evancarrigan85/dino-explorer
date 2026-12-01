@@ -58,7 +58,9 @@ Two blocks inside the page are **generated** and marked `GENERATED … do not ed
 | Where on Earth those digs are (`app/public/painted/<site>-finds-map.jpg` and `.json`) | `node app/scripts/capture-finds-map.cjs <site>`: this atlas's own map of today around them, with the dig map's area marked |
 | A site painting's parts and pencil drawing (`app/public/painted/<site>-regions.png`, `-regions.json`, `-pencil.jpg`), for “How sure are we?” in the new app | `node app/scripts/scene-regions.cjs <site>` run on the app **as it was when the painting was made** (a worktree of that commit, its meshes named), then `~/.venvs/dino/bin/python -I tools/build_regions.py <site>` with the animal outlines in `content/regions/<site>.json`; it stops if the capture is not the painter's guide pixel for pixel |
 | `content/pbdb_ages.json` (each one-genus card's first and last appearance and family in the Paleobiology Database; the build checks every card's dates and family line against it, with reasons for differences in `content/ages_reviewed.json`) | `build_ages.py --fetch` (about a dozen API requests; needs `paleobiodb.org`). After it, run the build: a new difference stops it until the card is fixed or a reason is written down |
-| `RIVERS_PACKED` (today's great rivers and lakes) | `build_rivers.py` |
+| `RIVERS_PACKED` (today's rivers, lakes, salt pans, marshes and deltas; Natural Earth 1:10m) and `PHYS_NAMES` (`regions-data.js`: names of ranges, plains, deserts, wetlands, salt pans) | `build_rivers.py` (`~/.cache/before-us/ne10`) |
+| `GREEN_SAHARA` (`greensahara-data.js`: northern Africa and Arabia 6,000 years ago, Hoelzmann et al. 1998) | `build_green_sahara.py` (`~/.cache/before-us/hoelzmann1998/sah_6k.txt`) |
+| `ICE_VEG` (`icevegetation-data.js`: the world's vegetation at the last glacial peak, Ray & Adams 2001) | `build_ice_age_veg.py` (`~/.cache/before-us/ray2001/world_cont_shp.zip`) |
 | `QUAT_SL`, `ICE_SLICES`, `ICE_PACKED` (sea level and ice sheets of the last 3.6 Ma) | `build_quaternary.py` |
 | `SHELF_RIVERS` (rivers across the dry sea floor, per ice outline) | `build_shelf_rivers.py` (after `build_quaternary.py` and `build_rivers.py`) |
 | `GEOID` (today’s gravity shape, 2° grid, smoothed; the globe’s “real shape” view) | `build_geoid.py EGM2008_2p5arcmin.nc4 tools/source/geoid-data.js` — the file is in Zenodo 10.5281/zenodo.14537811 (CC BY 4.0); needs `pip install netCDF4` |
@@ -128,7 +130,27 @@ the drawing (an opening of 2 pixels, then only the water joined to the seed), tr
 for d3. The build checks the lake against its papers: Mega-Chad at 325 m must cover 300,000–380,000 km² (traced: 341,698; Leblanc et al.
 2006: ~340,000; Armitage et al. 2015: 361,000) and the basin must spill over between 325 and 330 m (it does above 326: the Mayo Kebbi
 overflow). `assemble.mjs` checks every outline with d3's own area (a ring wound the wrong way would hold the whole globe). Stages map
-time to a level: 325 m 11.5–5.0 ka, the fall in steps (310, 300, 290 m) to 4.7 ka, and 290 m about 3.0 ka.
+time to a level: 325 m 11.5–5.0 ka, the fall in steps (310, 300, 290 m) to 4.7 ka, and 290 m about 3.0 ka. A level of `'spill'` is
+found by halving between two heights until the basin just holds: Lake Bonneville spills above 1,513 m on these heights (42,467 km²; the
+area check is 25,000–52,000), Lake Lahontan is drawn at 1,338 m (21,253 km² against the published 22,300; `'open': 0` keeps its narrow
+straits). Lake Carpentaria is left out: the tiles' sea floor in the Gulf is 20–30 m too shallow.
+
+### Rivers, lakes, salt pans, marshes, names; the Green Sahara; the ice-age vegetation
+
+```
+python3 -I tools/build_rivers.py            # Natural Earth 1:10m from ~/.cache/before-us/ne10 → rivers-data.js, regions-data.js
+python3 -I tools/build_green_sahara.py      # Hoelzmann et al. 1998 (NOAA NCEI) → greensahara-data.js
+python3 -I tools/build_ice_age_veg.py       # Ray & Adams 2001 (NOAA NCEI) → icevegetation-data.js
+```
+
+`build_rivers.py` keeps rivers to scalerank 8 (four sizes: the smallest drawn only close up, each size traced only when drawn), lakes to
+scalerank 7, every salt pan, and from the physical regions the deltas and wetlands (drawn as marsh; the Sudd is filed there as a region)
+plus the names of ranges, plains, lowlands, basins, tundra, deserts and plateaus (the engine names them in spaced capitals after the
+animals, so they step around them; wetlands, deltas and salt pans in italic). `tools/build_shelf_rivers.py` reads only the river lines at
+the front of `RIVERS_PACKED`; it was traced from the 1:50m mouths and needs no rebuild. Natural Earth has few wetlands: the Okavango, the
+Inner Niger Delta, the Everglades and the Mesopotamian marshes need the Global Lakes and Wetlands Database v2 (CC BY 4.0, 925 MB).
+The Green Sahara is laid over the land from 11,500 to 5,500 years ago as soft round patches per 1° cell (`gsSprite`), fading toward the
+reconstruction's own edges; the ice-age vegetation is washed over the land from 25,000 to 15,000 years ago, one fill per class.
 
 ### The sea its own animals show
 

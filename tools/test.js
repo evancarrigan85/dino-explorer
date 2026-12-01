@@ -549,6 +549,30 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       WorldMap.resetView(); await new Promise(r => setTimeout(r, 300)); WorldMap._draw(); const far = WorldMap._water().shells; WorldMap.setMotion(true);
       return { near, far, key: /ripples/.test(document.getElementById('mnLong').textContent) && /shells: sea creatures/.test(document.getElementById('mnLong').textContent) }; });
     ok('fossil seas: close up each spot has its shell, far out none, and the map’s key names both ripples and shells', r.near >= 3 && r.far === 0 && r.key, JSON.stringify(r)); }
+  // rivers, lakes, salt pans, marshes and the names of the land (tools/build_rivers.py; Evan, 1 Dec 2026: "many major rivers and lakes
+  // and marshes and wetlands and forests and plains are missing")
+  { const r = await p.evaluate(async () => {
+      const wa = WorldMap._waters(); closeFact(); WorldMap.setMotion(false); WorldMap.setMode('flat'); const cv = WorldMap._ctx().canvas;
+      const names = async t => { setTime(t); WorldMap.resetView(); WorldMap.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 8); await new Promise(r => setTimeout(r, 300)); WorldMap.lookAtLL(6, 33.5); await new Promise(r => setTimeout(r, 2200)); WorldMap._draw(); return WorldMap._physNames(); };
+      const now = await names(0), mid = await names(0.008), ice = await names(0.02); const key = document.getElementById('mnLong').textContent;
+      setTime(0); await new Promise(r => setTimeout(r, 200)); const key0 = document.getElementById('mnLong').textContent; WorldMap.resetView(); WorldMap.setMotion(true); setTime(150);
+      return { wa, now, mid, ice, key0 }; });
+    ok('waters: today’s map has the 1:10m rivers, more lakes, the salt pans and the marshes and deltas', r.wa && r.wa.lines.reduce((a, b) => a + b, 0) >= 1400 && r.wa.lines[3] > 300 && r.wa.lakes >= 600 && r.wa.playas >= 70 && r.wa.marsh >= 25, JSON.stringify(r.wa));
+    ok('waters: near the Atlas, today names the range and the Chotts; 8,000 years ago the range but no salt pan; in the Ice Age no names; the key explains the symbols', r.now.includes('Atlas Mountains') && r.now.some(n => /^Chott/.test(n)) && r.mid.includes('Atlas Mountains') && !r.mid.some(n => /^Chott/.test(n)) && r.ice.length === 0 && /marshes and deltas/.test(r.key0) && /salt pans/.test(r.key0), JSON.stringify(r)); }
+  ok('waters: “How this map is made” explains the marshes, salt pans and names, says they are a sketch, and names the wetlands not drawn yet', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText; return /Marshes, salt pans and the names of the land/.test(t) && /a sketch/.test(t) && /Okavango/.test(t) && /1:10m/.test(t); }));
+  // the Green Sahara (Hoelzmann et al. 1998) and the vegetation of the last ice age (Ray & Adams 2001)
+  { const r = await p.evaluate(async () => {
+      closeFact(); WorldMap.setMotion(false); WorldMap.setMode('flat'); WorldMap.resetView(); const out = {};
+      setTime(0.008); await new Promise(r => setTimeout(r, 300)); WorldMap._draw(); out.gs = WorldMap._greenSahara(); out.keyGs = document.getElementById('mnLong').textContent;
+      setTime(0.004); WorldMap._draw(); out.gsLate = WorldMap._greenSahara();
+      setTime(0.02); await new Promise(r => setTimeout(r, 300)); WorldMap._draw(); out.iv = WorldMap._iceVeg(); out.keyIv = document.getElementById('mnLong').textContent;
+      out.germany = WorldMap.iceVegAt(51, 10, 0.02); out.amazon = WorldMap.iceVegAt(-3, -60, 0.02); out.none = WorldMap.iceVegAt(51, 10, 0.01);
+      setPin(51, 10, 'Germany', true); await new Promise(r => setTimeout(r, 300)); out.pin = document.getElementById('pinCard').innerText; setPin(null);
+      WorldMap.setMotion(true); setTime(150); return out; });
+    ok('Green Sahara: 8,000 years ago northern Africa is laid green from the reconstruction, named in the key; gone by 4,000 years ago', r.gs.fade === 1 && r.gs.drawn > 300 && r.gsLate.fade === 0 && /Green over the Sahara/.test(r.keyGs), JSON.stringify(r));
+    ok('ice-age vegetation: 20,000 years ago the land is coloured from Ray & Adams (2001); Germany grew something, the pin card says what, and the key says so', r.iv.fade === 1 && r.iv.classes >= 20 && r.iv.drawn >= 20 && !!r.germany && !!r.amazon && r.none === null && /What grew here then/.test(r.pin) && /last ice age/.test(r.keyIv), JSON.stringify(r)); }
+  ok('Green Sahara and ice-age vegetation: “How this map is made” explains both, with their papers and how sure they are', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText, src = srcHTML('m:landcover');
+    return /The Green Sahara/.test(t) && /Hoelzmann/.test(t) && /The world in the last ice age/.test(t) && /preliminary/.test(t) && /Hoelzmann/.test(src) && /Ray/.test(src) && /deMenocal/.test(src); }));
   // the great lakes of the past (tools/build_lakes.py; Evan, 1 Dec 2026: "Was there African inland seas in last million years?"):
   // Lake Mega-Chad at its 325 m overflow 11,500–5,000 years ago, falling in steps to ~4,700, and a 290 m lake about 3,000 years ago
   { const r = await p.evaluate(async () => {
@@ -561,10 +585,12 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       setTime(0.004); WorldMap._draw(); const later = WorldMap._lakes(); WorldMap.resetView(); WorldMap.setMotion(true); setTime(150);
       return { lv, kano, bodele: bodele && bodele.level, L1, drawn, later, pin: pin.slice(0, 400) }; });
     ok('lakes: Lake Mega-Chad covers Lake Chad at 325 m from 11,500 to 5,000 years ago, falls in steps, is gone by 4,000 and back at 290 m about 3,000 years ago', JSON.stringify(r.lv) === JSON.stringify([0, 325, 325, 325, 300, 290, 0, 290, 0]) && !r.kano && r.bodele === 325, JSON.stringify(r));
+    ok('lakes: Lake Bonneville covers the Great Salt Lake 18,000–15,500 years ago and Lake Lahontan covers Pyramid Lake about 15,500 years ago; neither 14,000 years ago', await p.evaluate(() => { const b = t => (WorldMap.lakeAt(41.0, -112.5, t) || {}).id, h = t => (WorldMap.lakeAt(40.0, -119.55, t) || {}).id;
+      return b(0.017) === 'bonneville' && b(0.0156) === 'bonneville' && !b(0.014) && !b(0.019) && h(0.0155) === 'lahontan' && !h(0.017) && !h(0.014) && /Great Salt Lake/.test(WorldMap.lakeAt(41.0, -112.5, 0.017).say); }));
     ok('lakes: the lake is drawn as water, named in it, and the pin card says what it was', r.drawn.length === 1 && r.drawn[0].level === 325 && r.later.length === 0 && r.L1 && r.L1.shown && /Lake Mega-Chad/.test(r.pin) && /Caspian Sea/.test(r.pin) && /Green Sahara/.test(r.pin), JSON.stringify(r)); }
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');
-    return /Lakes of the past/.test(t) && /325 m/.test(t) && /Leblanc/.test(t) && /Quade/.test(t) && /Drake/.test(t) && !!ev && /Armitage/.test(srcHTML('n:megachad')) && /Quade/.test(srcHTML('m:lakes')); }));
+    return /Lakes of the past/.test(t) && /325 m/.test(t) && /Leblanc/.test(t) && /Quade/.test(t) && /Drake/.test(t) && /Lake Bonneville/.test(t) && /Lake Lahontan/.test(t) && /Carpentaria/.test(t) && !!ev && /Armitage/.test(srcHTML('n:megachad')) && /Quade/.test(srcHTML('m:lakes')); }));
   await p.evaluate(() => { setTime(90); setPin(39, -98.4, 'Kansas', true); }); await p.waitForTimeout(200);
   ok('seas: a pin in Kansas at 90 Ma says it lay under the sea', await p.evaluate(() => /under the sea/.test(document.getElementById('pinCard').innerText)));
   await p.evaluate(() => { setTime(200); }); await p.waitForTimeout(150);

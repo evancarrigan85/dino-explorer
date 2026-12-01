@@ -4274,12 +4274,13 @@
 "Guilderson",
 "et al."
 ],
-"targets": [
-"c:green-sahara"
-],
-"title_expected": "Abrupt onset and termination of the African Humid Period: rapid climate responses to gradual insolation forcing",
 "type": "journal-article",
-"first": ""
+"targets": [
+"c:green-sahara",
+"m:landcover"
+],
+"first": "",
+"title_expected": "Abrupt onset and termination of the African Humid Period: rapid climate responses to gradual insolation forcing"
 },
 "engelman2023": {
 "doi": "10.3390/d15030318",
@@ -11214,7 +11215,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"m:lakes"
+"m:lakes",
+"m:landcover"
 ],
 "first": "",
 "title_expected": "Megalakes in the Sahara? A Review"
@@ -11236,5 +11238,89 @@
 ],
 "first": "",
 "title_expected": "Sedimentary and geomorphic evidence of Saharan megalakes: A synthesis"
+},
+"hoelzmann1998": {
+"doi": "10.1029/97gb02733",
+"title": "Mid‐Holocene land‐surface conditions in northern Africa and the Arabian Peninsula: A data set for the analysis of biogeophysical feedbacks in the climate system",
+"journal": "Global Biogeochemical Cycles",
+"year": 1998,
+"authors": [
+"Hoelzmann",
+"Jolly",
+"Harrison",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:landcover",
+"c:green-sahara"
+],
+"first": "",
+"title_expected": "Mid-Holocene land-surface conditions in northern Africa and the Arabian Peninsula: A data set for the analysis of biogeophysical feedbacks in the climate system"
+},
+"oviatt2015": {
+"doi": "10.1016/j.quascirev.2014.12.016",
+"title": "Chronology of Lake Bonneville, 30,000 to 10,000 yr B.P.",
+"journal": "Quaternary Science Reviews",
+"year": 2015,
+"authors": [
+"Oviatt"
+],
+"type": "journal-article",
+"targets": [
+"m:lakes"
+],
+"first": "",
+"title_expected": "Chronology of Lake Bonneville, 30,000 to 10,000 yr B.P."
+},
+"adams2019": {
+"doi": "10.1017/qua.2018.134",
+"title": "Late Pleistocene to present lake-level fluctuations at Pyramid and Winnemucca lakes, Nevada, USA",
+"journal": "Quaternary Research",
+"year": 2019,
+"authors": [
+"Adams",
+"Rhodes"
+],
+"type": "journal-article",
+"targets": [
+"m:lakes"
+],
+"first": "",
+"title_expected": "Late Pleistocene to present lake-level fluctuations at Pyramid and Winnemucca lakes, Nevada, USA"
+},
+"reeves2008": {
+"doi": "10.1016/j.quaint.2007.11.019",
+"title": "The sedimentary record of palaeoenvironments and sea-level change in the Gulf of Carpentaria, Australia, through the last glacial cycle",
+"journal": "Quaternary International",
+"year": 2008,
+"authors": [
+"Reeves",
+"Chivas",
+"García",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:lakes"
+],
+"first": "",
+"title_expected": "The sedimentary record of palaeoenvironments and sea-level change in the Gulf of Carpentaria, Australia, through the last glacial cycle"
+},
+"rayadams2001": {
+"doi": "10.11141/ia.11.2",
+"title": "A GIS-based Vegetation Map of the World at the Last Glacial Maximum (25,000-15,000 BP)",
+"journal": "Internet Archaeology",
+"year": 2001,
+"authors": [
+"Ray",
+"Adams"
+],
+"type": "journal-article",
+"targets": [
+"m:landcover"
+],
+"first": "",
+"title_expected": "A GIS-based Vegetation Map of the World at the Last Glacial Maximum (25,000-15,000 BP)"
 }
 }

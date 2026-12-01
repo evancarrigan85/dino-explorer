@@ -210,7 +210,7 @@ function updateClock(fromSlider) {
   const sea = WorldMap.seaShare(t);
   $('ctSea').textContent = sea ? '🌊 sea over ' + Math.round(sea.pct) + '% of the continents · today ' + Math.round(sea.today) + '%' : '';
   $('ctSea').title = sea ? 'How much of the continents (with their drowned edges, down to about 1,400 m) lay under the sea around ' + sea.map + ' million years ago, on the elevation maps of Scotese and Wright (2018); ' + Math.round(sea.high) + '% when the sea rose highest (Kocsis and Scotese, 2021)' : '';
-  $('mnLong').textContent = sea ? 'Pale blue: shallow sea · ripples: land the sea covered at times · shells: sea creatures’ fossils show it' + (t < 405 ? ' · dotted: today’s coast' : '') + ' · tap for how this map is made' : 'Continents move with their plates · tap for how this map is made';
+  $('mnLong').textContent = sea ? 'Pale blue: shallow sea · ripples: land the sea covered at times · shells: sea creatures’ fossils show it' + (t < 405 ? ' · dotted: today’s coast' : '') + ' · tap for how this map is made' : t >= 0.015 && t <= 0.026 ? 'Colours: what grew at the peak of the last ice age, from a preliminary reconstruction · tap for how this map is made' : t >= 0.0052 && t <= 0.0122 ? 'Green over the Sahara: grassland and savanna of the wet millennia, as reconstructed for 6,000 years ago · tap for how this map is made' : t <= 0.006 ? 'Tufts: marshes and deltas · stippled, in a dashed shore: salt pans · tap for how this map is made' : 'Continents move with their plates · tap for how this map is made';
   if (S.tab === 'geo') seasMark();
   $('ctDate').title = sl <= -10 ? 'Sea level about ' + (-sl) + ' m lower than today — the paler land around today’s coasts was dry ground' : '';
   if (!fromSlider) $('timeSlider').value = Math.round(posOf(t) * 10000);
@@ -2282,8 +2282,10 @@ function updatePinCard() {
     const top = near.slice(0, 3);
     if (top.length) html += `<div class="pc-near">${top[0][0] < 2000 ? 'Lived nearby' : 'Nearest fossils from this moment'}: ${top.map(([d, c]) => `<span data-key="${c.key}">${mini(c)} ${esc(c.name)}</span> (${years(Math.round(d / 10) * 10)} km)`).join(', ')}</div>`;
     if (S.t >= 0.05) html += findLine(P, S.t);
+    const veg = WorldMap.iceVegAt(P.lat, P.lon, S.t);
+    if (veg) html += `<div class="pc-sea">🌿 <b>What grew here then:</b> ${esc(veg.toLowerCase())}, on a preliminary map of the world at the peak of the last ice age (Ray and Adams, 2001).</div>`;
     const lk = WorldMap.lakeAt(P.lat, P.lon, S.t);
-    if (lk) html += `<div class="pc-sea">🌊 <b>Then it lay under ${esc(lk.name)}</b> — ${lk.full ? 'a freshwater lake about as big as the Caspian Sea, up to 160 m deep, fed by monsoon rains that reached far into what is now the Sahara.' : 'falling fast as the rains failed: by about 4,700 years ago it was a fraction of its size.'} People of the Green Sahara lived beside lakes like it, fishing and later herding.</div>`;
+    if (lk) html += `<div class="pc-sea">🌊 <b>Then it lay under ${esc(lk.name)}</b> — ${esc(lk.say)}${lk.id === 'megachad' ? ' People of the Green Sahara lived beside lakes like it, fishing and later herding.' : ''}</div>`;
     const w = WorldMap.seaAt(P.lat, P.lon, S.t);
     if (w === 'sea') html += '<div class="pc-sea">🌊 <b>Then it lay under the sea</b> — over the drowned edge of a continent, where sea creatures lived.</div>';
     else if (w === 'land') html += '<div class="pc-sea">🏝 <b>Then it was dry land</b>, on the maps of ancient seas.</div>';
@@ -2515,7 +2517,7 @@ function init() {
   };          // the sea maps unpack after the page opens
   WorldMap.setLayers({
     labels: LABELS.map(([text, lat, lon, from, to, size]) => ({ text, from, to, size, at: WorldMap.attach(lat, lon, from) })),
-    oceans: OCEANS.map(([text, a, b, from, to, min, k]) => ({ text, from, to, min, k, a: WorldMap.attach(a[0], a[1], from), b: WorldMap.attach(b[0], b[1], from) })),
+    oceans: OCEANS.map(([text, a, b, from, to, min, k, size]) => ({ text, from, to, min, k, size, a: WorldMap.attach(a[0], a[1], from), b: WorldMap.attach(b[0], b[1], from) })),
     superocean: SUPEROCEAN,
     notes: ICE_AGE_NOTES.map(([name, lat, lon, what, o]) => Object.assign({ text: name + ' · ' + what, lat, lon, from: 2.58, to: 0.0117 }, o || {})),
     rocks: (() => { const o = []; for (let i = 0; i < ROCKS.length; i += 5) o.push({ k: ROCKS[i], lat: ROCKS[i + 1] * ROCK_CELL, lon: ROCKS[i + 2] * ROCK_CELL, from: ROCKS[i + 3], to: ROCKS[i + 4] }); return o; })(),

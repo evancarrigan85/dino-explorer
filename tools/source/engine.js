@@ -1103,6 +1103,7 @@ void main() {
   }
   let grain = null, wavePat = null;
   function makePatterns() {
+    marshPat = saltPat = null;                          // (remade at the new pixel density)
     // paper grain as translucent specks, laid over the finished map with an
     // ordinary (cheap) blend rather than a multiply pass
     const n = document.createElement('canvas'); n.width = n.height = 160;
@@ -1285,13 +1286,58 @@ void main() {
     const u = () => { let r = 0, sh = 0, c; do { c = lut[d.charCodeAt(pos++)]; r += (c & 31) * Math.pow(2, sh); sh += 5; } while (c & 32); return r; };
     const z = () => { const v = u(); return v % 2 ? -(v + 1) / 2 : v / 2; };
     const pts = () => { const n = u(), o = []; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += z(); y += z(); o.push([x / 100, y / 100]); } return o; };   // hundredths of a degree
-    const byRank = [[], [], []], nl = u();
-    for (let i = 0; i < nl; i++) { const r = u(); byRank[r <= 2 ? 0 : r <= 4 ? 1 : 2].push(pts()); }
-    const lakes = [], nk = u();
-    for (let i = 0; i < nk; i++) { const ring = pts(); ring.push(ring[0]); const g = { type: 'Polygon', coordinates: [ring] }; if (d3.geoArea(g) > 2 * Math.PI) ring.reverse(); lakes.push(ring); }
-    return { lines: byRank.map(ls => ({ type: 'MultiLineString', coordinates: ls })), lakes: { type: 'MultiPolygon', coordinates: lakes.map(r => [r]) } };
+    const byRank = [[], [], [], []], nl = u();
+    for (let i = 0; i < nl; i++) { const r = u(); byRank[r <= 2 ? 0 : r <= 4 ? 1 : r <= 6 ? 2 : 3].push(pts()); }
+    const rings = () => { const out = [], nk = pos < d.length ? u() : 0;
+      for (let i = 0; i < nk; i++) { const ring = pts(); ring.push(ring[0]); const g = { type: 'Polygon', coordinates: [ring] }; if (d3.geoArea(g) > 2 * Math.PI) ring.reverse(); out.push(ring); }
+      return { type: 'MultiPolygon', coordinates: out.map(r => [r]) }; };
+    const lakes = rings(), playas = rings(), marsh = rings();      // (tools/build_rivers.py: lakes, then salt pans, then marshes and deltas)
+    return { lines: byRank.map(ls => ({ type: 'MultiLineString', coordinates: ls })), lakes, playas, marsh };
   })();
-  let riverP = null, rvCv = null, rvx = null;
+  let riverP = null, rvCv = null, rvx = null, marshPat = null, saltPat = null;
+  const GS = typeof GREEN_SAHARA === 'undefined' ? null : GREEN_SAHARA, gsSprites = new Map(); let gsDrawn = 0;
+  // the world's vegetation at the peak of the last ice age (tools/build_ice_age_veg.py; Ray & Adams 2001): one MultiPolygon per class
+  const IV = (() => {
+    if (typeof ICE_VEG === 'undefined') return null;
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', lut = new Int8Array(128);
+    for (let i = 0; i < 64; i++) lut[A.charCodeAt(i)] = i;
+    const d = ICE_VEG.packed; let pos = 0;
+    const u = () => { let r = 0, sh = 0, c; do { c = lut[d.charCodeAt(pos++)]; r += (c & 31) * Math.pow(2, sh); sh += 5; } while (c & 32); return r; };
+    const z = () => { const v = u(); return v % 2 ? -(v + 1) / 2 : v / 2; };
+    const by = new Map(), n = u();
+    for (let i = 0; i < n; i++) {
+      const code = u(), k = u(), ring = []; let x = 0, y = 0;
+      for (let j = 0; j < k; j++) { x += z(); y += z(); ring.push([x / 100, y / 100]); }
+      ring.push(ring[0]); if (d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI) ring.reverse();
+      if (!by.has(code)) by.set(code, []); by.get(code).push([ring]);
+    }
+    return ICE_VEG.classes.filter(c => by.has(c[0])).map(([code, name, col]) => ({ code, name, col: '#' + col, geo: { type: 'MultiPolygon', coordinates: by.get(code) } }));
+  })();
+  let ivP = {}, ivDrawn = 0;
+  const iceVegFade = t => t > 0.0265 ? 0 : t > 0.0255 ? (0.0265 - t) / 0.001 : t >= 0.0155 ? 1 : t > 0.0145 ? (t - 0.0145) / 0.001 : 0;
+  const greenFade = t => t > 0.0125 ? 0 : t > 0.0115 ? (0.0125 - t) / 0.001 : t >= 0.0055 ? 1 : t > 0.005 ? (t - 0.005) / 0.0005 : 0;
+  function gsSprite(col) {                             // a soft round patch of one colour: full in the middle, gone at the edge
+    let s = gsSprites.get(col); if (s) return s;
+    s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = '#' + col;
+    g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    gsSprites.set(col, s); return s;
+  }
+  const PHYS = typeof PHYS_NAMES === 'undefined' ? [] : PHYS_NAMES, physShown = [];   // the names of the land's great regions (tools/build_rivers.py)
+  // the marsh and salt-pan symbols of printed atlases, as repeating tiles (CSS px, drawn at the screen's own sharpness)
+  function makeMarsh(L) {
+    const d = Math.max(1, Math.round(dpr)), w = 18, h = 12, pc = document.createElement('canvas'); pc.width = w * d; pc.height = h * d; const x = pc.getContext('2d');
+    x.scale(d, d); x.strokeStyle = 'rgba(30,84,74,0.95)'; x.lineCap = 'round'; x.lineWidth = 0.85;
+    const tuft = (a, b) => { x.beginPath(); x.moveTo(a - 3, b); x.lineTo(a + 3, b); x.moveTo(a, b); x.lineTo(a, b - 3.4); x.moveTo(a, b); x.lineTo(a - 1.9, b - 2.6); x.moveTo(a, b); x.lineTo(a + 1.9, b - 2.6); x.stroke(); };
+    const dash = (a, b) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + 3.5, b); x.stroke(); };
+    tuft(4.5, 5); tuft(13.5, 11); dash(10, 4); dash(1, 10); dash(15, 10.2);
+    const p = L.createPattern(pc, 'repeat'); p.setTransform && p.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0])); return p;
+  }
+  function makeSalt(L) {
+    const d = Math.max(1, Math.round(dpr)), w = 7, h = 7, pc = document.createElement('canvas'); pc.width = w * d; pc.height = h * d; const x = pc.getContext('2d');
+    x.scale(d, d); x.fillStyle = 'rgba(95,110,120,0.85)';
+    for (const [a, b] of [[1.5, 1.5], [5, 4.8]]) { x.beginPath(); x.arc(a, b, 0.55, 0, 7); x.fill(); }
+    const p = L.createPattern(pc, 'repeat'); p.setTransform && p.setTransform(new DOMMatrix([1 / d, 0, 0, 1 / d, 0, 0])); return p;
+  }
   // Rivers across the dry sea floor (build_shelf_rivers.py): from each river mouth, the way water runs over
   // today's sea floor to deep water, traced again for every ice outline with the ice as a wall. Each point
   // carries the depth of the sea floor there, so a trace is drawn only as far as the sea of the moment leaves dry.
@@ -2311,7 +2357,7 @@ void main() {
     // Ice Age: the continental shelves come out of the sea as the water drops
     const sl = seaLevel(t), iceNow = iceAt(t);
     const vk = [mode, zoom.toFixed(3), panX | 0, panY | 0, centerLon.toFixed(2), rotL.toFixed(2), rotP.toFixed(2), W, H, projGeoid && geoX].join('|');
-    if (vk !== shelfKey) { shelfKey = vk; shelfP = {}; reliefP = {}; coverP = {}; riverP = null; iceP = {}; shelfRvP = null; lakeP = {}; }
+    if (vk !== shelfKey) { shelfKey = vk; shelfP = {}; reliefP = {}; coverP = {}; riverP = null; iceP = {}; shelfRvP = null; lakeP = {}; ivP = {}; }
     const lakesNow = pastLakes(t), lakeHoles = lakesNow.length ? lakesNow.reduce((P, l) => (P.addPath(l.p), P), new Path2D()) : null;
     if (sl < -1 && SHELF_LV.length && !hideBox) {
       if (lakeHoles) { c.save(); const cp = new Path2D(); cp.rect(-10, -10, W + 20, H + 20); cp.addPath(lakeHoles); c.clip(cp, 'evenodd'); }   // (the dry sea floor's sheet holds the land too: not under a lake)
@@ -2432,6 +2478,31 @@ void main() {
       }
       L.globalAlpha = 1;
     }
+    // the Green Sahara (tools/build_green_sahara.py; Hoelzmann et al. 1998): northern Africa and Arabia as the evidence puts them 6,000
+    // years ago — steppe, savanna and dry woodland, with lakes and wetlands — laid over the land through the wet millennia, 11,500 to
+    // 5,500 years ago, fading in over the thousand years before and out over the five hundred after. Soft patches, so the 1° cells of
+    // the reconstruction do not show as squares.
+    const gsf = greenFade(t); gsDrawn = 0;
+    if (gsf > 0 && GS) {
+      const a = project([20, 20]), b = project([20, 21]), r = a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.05 : 0;
+      if (r > 0.6) {
+        for (const [lat, lon, col, wet, edge] of GS.cells) {
+          const p = project([lon, lat]); if (!p || !inView(p[0], p[1], -r)) continue;
+          const k = gsf * edge / 100;                    // (fading toward the reconstruction's own edges)
+          L.globalAlpha = 0.85 * k; L.drawImage(gsSprite(col), p[0] - r, p[1] - r, 2 * r, 2 * r);
+          if (wet) { L.globalAlpha = 0.55 * k * wet / 100; L.drawImage(gsSprite('6fa9a8'), p[0] - r, p[1] - r, 2 * r, 2 * r); }
+          gsDrawn++;
+        }
+        L.globalAlpha = 1;
+      }
+    }
+    // the vegetation at the peak of the last ice age (Ray & Adams 2001, "preliminary" in its authors' word), 25,000 to 15,000 years
+    // ago: forest, woodland, steppe, the steppe-tundra of the mammoths, tundra and desert, washed over the land as the map has it then
+    const ivf = iceVegFade(t); ivDrawn = 0;
+    if (ivf > 0 && IV) {
+      for (const c of IV) { const P = ivP[c.code] || (ivP[c.code] = geoP(c.geo)); L.globalAlpha = 0.78 * ivf; L.fillStyle = c.col; L.fill(P); ivDrawn++; }
+      L.globalAlpha = 1;
+    }
     // the ground's own texture, riding its plate (the living finish): mottled at three scales, with grain close up
     if (!lite && finOn && t <= MAXT && !(W < 768 && timeMoving())) {      // (a phone skips it while time moves; it returns when it stops)
       const gt = terDraw(t, 'ground', 0.9);
@@ -2476,7 +2547,26 @@ void main() {
     // after the Ice Age: before that the ice covered or scoured many of them, and others dried out.
     const lkf = lakeFade(t), rvf = riverFade(t);
     if (rvf > 0 && RIVERS) {
-      if (!riverP) riverP = { lines: RIVERS.lines.map(g => geoP(g)), lakes: geoP(RIVERS.lakes) };
+      if (!riverP) riverP = { lines: [], lakes: geoP(RIVERS.lakes) };
+      const rvl = i => riverP.lines[i] || (riverP.lines[i] = geoP(RIVERS.lines[i]));      // each size of river traced only when it is drawn
+      // marshes and deltas, and salt pans: today's, so only for recorded history (deltas grew once the sea stopped rising, about
+      // 7,000 years ago; in the wet millennia before 5,000 years ago many salt pans held water). Drawn as printed atlases draw them:
+      // marsh as tufts of reeds over broken water lines; a salt pan as a pale stippled flat in a dashed shore, ground the water
+      // covers only sometimes
+      const mf = t <= 0.0055 ? 1 : t >= 0.0065 ? 0 : (0.0065 - t) / 0.001, pf = t <= 0.005 ? 1 : t >= 0.006 ? 0 : (0.006 - t) / 0.001;
+      if (mf > 0 && RIVERS.marsh.coordinates.length) {
+        const P = riverP.marsh || (riverP.marsh = geoP(RIVERS.marsh));
+        L.save(); L.globalCompositeOperation = 'source-atop';
+        L.globalAlpha = 0.3 * mf; L.fillStyle = '#86b3a3'; L.fill(P);
+        L.globalAlpha = 0.8 * mf; L.fillStyle = marshPat || (marshPat = makeMarsh(L)); L.fill(P); L.restore();
+      }
+      if (pf > 0 && RIVERS.playas.coordinates.length) {
+        const P = riverP.playas || (riverP.playas = geoP(RIVERS.playas));
+        L.save(); L.globalCompositeOperation = 'source-atop';
+        L.globalAlpha = 0.8 * pf; L.fillStyle = '#efe7d2'; L.fill(P);
+        L.globalAlpha = 0.7 * pf; L.fillStyle = saltPat || (saltPat = makeSalt(L)); L.fill(P);
+        L.globalAlpha = 0.75 * pf; L.setLineDash([3, 2]); L.lineWidth = 0.9; L.strokeStyle = '#5f7f8c'; L.stroke(P); L.setLineDash([]); L.restore();
+      }
       if (lkf > 0) {
         L.globalAlpha = 0.95 * lkf; L.fillStyle = pal.o2; L.fill(riverP.lakes);
         if (zoom > 2.5) { L.globalAlpha = Math.min(1, (zoom - 2.5) / 3) * 0.7 * lkf; L.lineWidth = 1.1; L.strokeStyle = '#2f5c78'; L.lineJoin = 'round'; L.stroke(riverP.lakes); }   // a fine shore line when close
@@ -2486,7 +2576,7 @@ void main() {
       rvx.setTransform(1, 0, 0, 1, 0, 0); rvx.globalCompositeOperation = 'source-over'; rvx.globalAlpha = 1; rvx.clearRect(0, 0, rvCv.width, rvCv.height);
       rvx.setTransform(dpr, 0, 0, dpr, 0, 0); rvx.lineCap = rvx.lineJoin = 'round'; rvx.strokeStyle = '#5f8fae';
       const zw = Math.min(2.2, 0.75 + zoom * 0.25);
-      [[1.5, 0.85], [1.0, 0.7], [0.65, zoom > 1.6 ? 0.6 : 0]].forEach(([w, a], i) => { if (!a) return; rvx.globalAlpha = a; rvx.lineWidth = w * zw; rvx.stroke(riverP.lines[i]); });
+      [[1.5, 0.85], [1.0, 0.7], [0.65, zoom > 1.6 ? 0.6 : 0], [0.5, zoom > 2.8 ? 0.55 : 0]].forEach(([w, a], i) => { if (!a) return; rvx.globalAlpha = a; rvx.lineWidth = w * zw; rvx.stroke(rvl(i)); });
       rvx.globalCompositeOperation = 'destination-out';                // no river runs on top of the ice
       for (const it of iceNow) { if (iceOff && it.s !== ICE_PM[0]) continue; rvx.globalAlpha = Math.min(1, it.w * 1.25); rvx.fill(iceP[it.s.i] || (iceP[it.s.i] = geoP(it.s.geo))); }
       rvx.globalCompositeOperation = 'source-over';
@@ -2735,12 +2825,12 @@ void main() {
   function drawOverlays(c, t, lp) {
     boxes.length = 0; mboxes.length = 0; hits = []; rings = []; curLand = lp; placeFauna(t); plantsAt = [];
     const zs = Math.min(1.5, 0.82 + zoom * 0.18) * Math.max(0.72, Math.min(1.15, W / 900));
-    const label = (s, p, size, o, bs = boxes) => {
+    const label = (s, p, size, o, bs = boxes, also) => {         // also: more boxes it must keep clear of (the animals' marks)
       // its real width in the font it is drawn in (an estimate from the letter count let long capitals overprint, Dec 2026)
       c.font = `${o.italic ? 'italic ' : ''}${o.weight || 700} ${size}px ${o.font || FONT}`; try { c.letterSpacing = (o.spacing ?? 1.4) + 'px'; } catch (e) {}
       const w = c.measureText(s).width + 8, h = size * 1.3; try { c.letterSpacing = '0px'; } catch (e) {}
       const x = o.align === 'left' ? p[0] : p[0] - w / 2;
-      if (!free(bs, x, p[1] - h / 2, w, h)) return false;
+      if (!free(bs, x, p[1] - h / 2, w, h) || (also && !free(also, x, p[1] - h / 2, w, h))) return false;
       bs.push([x, p[1] - h / 2, w, h]); text(c, s, p[0], p[1], size, o); return true;
     };
     // before the oldest plate map: say plainly that there is no map of the land
@@ -2902,6 +2992,21 @@ void main() {
       glyph(c, imp ? '☄️' : '🌋', p[0], p[1], 15 * zs);
       text(c, sp.name, p[0], ly, sz, { weight: 700, spacing: 0.4, haloW: 3.6, color: imp ? '#7a1e08' : '#5a1608', font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
       text(c, imp ? 'asteroid impact' : 'volcanic eruptions', p[0], ly + sz * 1.15, sz * 0.82, { weight: 500, spacing: 0.4, haloW: 3, color: '#4a2a14', italic: true, font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
+    }
+    // the land's great regions, named as printed atlases name them (Natural Earth, tools/build_rivers.py): mountain ranges and plains,
+    // steppes and deserts in spaced capitals, wetlands and deltas in the italic of water. Today's names, so only since the Ice Age
+    // ended; the bigger ones first, more as you come close, and never over a place, an animal or another name
+    physShown.length = 0;
+    if (PHYS.length && t <= 0.0117 && !hideBox) {
+      const need = W < 600 ? [0, 2.4, 3.8, 5.6, 8, 11] : [0, 1.6, 2.6, 4, 6, 8];     // (a phone's narrow map holds fewer)
+      for (const [name, lon, lat, k, rank] of PHYS) {
+        if (zoom < need[Math.min(5, rank)] || ('was'.includes(k) && t > 0.006)) continue;
+        const p = project([lon, lat]); if (!p || !inView(p[0], p[1], 20)) continue;
+        const water = 'was'.includes(k), size = (rank <= 1 ? 9.6 : rank === 2 ? 8.8 : 8) * zs;
+        const o = water ? { italic: true, weight: 400, color: k === 's' ? 'rgba(52,80,92,0.95)' : 'rgba(26,70,64,0.95)', halo: 'rgba(240,238,224,0.6)', haloW: 2.4, spacing: size * 0.08, wk: 0.6 }
+          : { weight: 500, color: k === 'r' ? 'rgba(84,54,26,0.82)' : 'rgba(104,78,44,0.78)', halo: 'rgba(244,234,210,0.45)', haloW: 2.2, spacing: size * 0.3, wk: 0.55 };
+        if (label(water ? name : name.toUpperCase(), p, size, o, boxes, mboxes)) physShown.push(name);
+      }
     }
     placePlants(t);                                                // after the words and pins, so plants keep clear of them
     // animals that have just gone: a medallion fading and sinking where it stood
@@ -3498,10 +3603,13 @@ void main() {
     /* Was a present-day place under one of the great lakes of the past at t? { id, name, level (m), area (km²) }, else null. */
     lakeAt(lat, lon, t) {
       for (const k of LAKES) { const s = k.stages.find(s => t <= s[0] && t >= s[1]); if (!s) continue; const L = k.levels[s[2]];
-        if (d3.geoContains(L.geo, [lon, lat])) return { id: k.id, name: k.name, level: s[2], area: L.area, full: s[2] === k.stages[0][2] }; }
+        if (d3.geoContains(L.geo, [lon, lat])) { const full = s[2] === k.stages[0][2]; return { id: k.id, name: k.name, level: s[2], area: L.area, full, say: full || !k.falling ? k.say : k.falling }; } }
       return null;
     },
-    _lakes: () => pastLakes(time).map(l => ({ id: l.k.id, level: l.lv })),
+    _lakes: () => pastLakes(time).map(l => ({ id: l.k.id, level: l.lv })), _physNames: () => physShown.slice(), _greenSahara: () => ({ fade: greenFade(time), drawn: gsDrawn }), _iceVeg: () => ({ fade: iceVegFade(time), drawn: ivDrawn, classes: IV ? IV.length : 0 }),
+    /* What grew at a present-day place at the peak of the last ice age (Ray & Adams 2001), or null outside 25,000–15,000 years ago. */
+    iceVegAt(lat, lon, t) { if (!IV || iceVegFade(t) <= 0) return null; const c = IV.find(c => d3.geoContains(c.geo, [lon, lat])); return c ? c.name : null; },
+    _waters: () => RIVERS ? { lines: RIVERS.lines.map(g => g.coordinates.length), lakes: RIVERS.lakes.coordinates.length, playas: RIVERS.playas.coordinates.length, marsh: RIVERS.marsh.coordinates.length } : null,
     /* Where the sea reached a present-day place at t only by its own animals' fossils: { digs, kinds: [words] }, else null. */
     seaFossils(lat, lon, t) {
       if (SEA.st !== 'ready' || seaFade(t) <= 0) return null;
@@ -3600,7 +3708,7 @@ void main() {
       const at = p => { if (!p) return null; const x = Math.round(p[0] * dpr), y = Math.round(p[1] * dpr); if (x < 0 || y < 0 || x >= land.width || y >= land.height) return null; try { return lctx.getImageData(x, y, 1, 1).data[3]; } catch (e) { return null; } };   // (a page opened from a file cannot read pixels drawn from its tiles)
       const out = [];
       for (const L of layers.labels) { if (time > L.from || time < L.to) continue; const ll = locate(L.at, time), p = ll && project(ll); out.push({ kind: 'land', text: L.text, x: p && p[0], y: p && p[1], land: at(p), sea: api.seaAt(L.at.lat, L.at.lon, time), shown: !!p && !(curSea && curSea.snap && !onLand(p[0], p[1]) && !onShelf(p[0], p[1])) }); }
-      for (const O of layers.oceans) { if (time > O.from || time < O.to) continue; const a = locate(O.a, time), b = locate(O.b, time); if (!a || !b) continue; const m = d3.geoInterpolate(a, b)(O.k ?? 0.5), p = project(m); out.push({ kind: 'ocean', text: O.text, x: p && p[0], y: p && p[1], land: at(p), shown: !!p && !onLand(p[0], p[1]) }); }
+      for (const O of layers.oceans) { if (time > O.from || time < O.to) continue; const a = locate(O.a, time), b = locate(O.b, time); if (!a || !b) continue; const m = d3.geoInterpolate(a, b)(O.k ?? 0.5), p = project(m); out.push({ kind: 'ocean', text: O.text, x: p && p[0], y: p && p[1], land: at(p), shown: !!p && d3.geoDistance(a, b) * R2D >= (O.min || 14) && !onLand(p[0], p[1]) }); }   // (as the map draws them)
       return out;
     },
     _cover(lat, lon) { const D = Math.PI / 180, c = Math.cos(lat * D), P = [c * Math.cos(lon * D), c * Math.sin(lon * D), Math.sin(lat * D)], o = [];

@@ -171,6 +171,23 @@ advancements we are blessed with…” — now at the top of `CLAUDE.md` and in 
   2015, Leblanc et al. 2006), the pin card links it to the people of the Green Sahara, and “How this map is made” gives the debate over
   other Saharan megalakes (Quade et al. 2018 against, Drake et al. 2022 for), which are not drawn yet. All four papers verified.
 
+**Done 1 Dec, night** (Evan: “Yes to all” — the four steps below — and “What about near the atlas mountains”):
+- *Recorded history*: Natural Earth 1:10m rivers (1,432, from 593), lakes (631, from 124), 73 salt pans (the Chotts of Tunisia and
+  Algeria, Etosha, Uyuni …) stippled in a dashed shore, 29 marshes and deltas with reed tufts (the Sudd, the Pantanal, the Sundarbans,
+  Entre Ríos, 12 deltas), and 236 names of ranges, plains, steppes, deserts, plateaus, wetlands and salt pans in atlas lettering (the
+  Atlas Mountains and its parts, the Grand Erg, the Sahel, the Pampas, the Great Plains …), placed after the animals. Missing still:
+  the Okavango, the Inner Niger Delta, the Everglades, the Mesopotamian marshes (need GLWD v2, 925 MB).
+- *The Green Sahara*, 11,500–5,500 years ago, from Hoelzmann et al. 1998 (1° cells of steppe, savanna, woodland, lakes and wetlands
+  6,000 years ago), soft and feathered at its edges; the debate (Quade et al. 2018) said.
+- *Ice-age lakes*: Lake Bonneville (spill level 1,513 m on today's heights, 42,467 km², 18,000–15,500 years ago; Oviatt 2015) and Lake
+  Lahontan (1,338 m, 21,253 km² against 22,300, about 15,500 years ago; Adams & Rhodes 2019). Not drawn: Lake Carpentaria (the tiles'
+  sea floor in the Gulf is 20–30 m too shallow; a better bathymetry would allow it, Reeves et al. 2008 verified), the Black Sea lake
+  (argued over, and already shown as dry shelf around it), Lake Agassiz (its ready outline is LGPL; the ice dam defeats tracing), and
+  the Chotts megalake (no shoreline height found yet in what could be read; Drake et al. 2022 is the paper to read).
+- *Ice-age vegetation*, 25,000–15,000 years ago, from Ray & Adams 2001: 24 classes washed over the land, the steppe-tundra of the
+  mammoths across Eurasia and Beringia; the pin card says what grew there then.
+- Checks 389 + 126; benchmark unchanged; `tools/perf` on a par (the page is 335 KB bigger, 164 KB gzipped: phone load +~50 ms).
+
 **Next: the missing waters and landscapes** (Evan, 1 Dec 2026: “seems like many major rivers and lakes and marshes and wetlands and
 forests and plains are missing”). What the map has now, and the gap, era by era:
 | Era | Has | Missing |
