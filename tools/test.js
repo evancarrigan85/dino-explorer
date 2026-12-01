@@ -105,6 +105,13 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   { const nr = await p.evaluate(() => { const n = document.querySelector('#pinCard .pc-near'); return n ? n.innerText : ''; });
     const m = nr.match(/Stegosaurus \((\d+) km\)/);
     ok('Denver 150 MYA: Stegosaurus lived nearby, at its first find in Morrison', /^Lived nearby/.test(nr) && !!m && +m[1] < 40, nr); }
+  // climate on the pin card comes from the climate rocks of the time, not today's latitude belts (the Denver test: “warm to temperate” beside “seasonally dry”)
+  { const cl = await p.evaluate(() => { const g = () => { const e = document.querySelector('#pinCard .pc-clim'); return e ? e.innerText : ''; };
+      const den = g(); setTime(300); setPin(-26.2, 28.05, 'Johannesburg', true); const jo = g(); setTime(55); setPin(51.51, -0.13, 'London', true); const lo = g();
+      setTime(150); setPin(39.74, -104.99, 'Denver', true); return { den, jo, lo, src: !!document.querySelector('#pinCard .pc-src[href*="10.2110/sepmcsp.11"]') }; });
+    ok('pin card: Denver 150 MYA — the rocks of the time say dry (salt and desert crusts), with their source', /say it was dry: salt and desert crusts/.test(cl.den) && !/temperate/.test(cl.den) && cl.src, JSON.stringify(cl));
+    ok('pin card: where no rocks of the time are mapped, the latitude guess is called a guess', /only a guess from the latitude/.test(cl.jo), cl.jo);
+    ok('pin card: coal and tropical clays agree (both wet), so no talk of dry seasons', /say it was wet/.test(cl.lo) && !/dry seasons/.test(cl.lo), cl.lo); }
   { const sn = await p.evaluate(() => { select('stegosaurus', { keep: true }); WorldMap._draw(); const b = WorldMap._siteNames(); select(null); return b; });
     const hit = (x, y) => x[0] < y[0] + y[2] && x[0] + x[2] > y[0] && x[1] < y[1] + y[3] && x[1] + x[3] > y[1];
     ok('a picked animal’s site names never overlap (Morrison, Cañon City and Como Bluff used to pile up)', sn.length >= 1 && sn.every((x, i) => sn.every((y, j) => i >= j || !hit(x, y))), JSON.stringify(sn)); }

@@ -36,8 +36,11 @@ card. Fixes with no debate: the three family lines, “Lived nearby” on phones
 two sister branches (`SISTERS` in `assemble.mjs`); Stegosaurus has Morrison first (“first find, 1877”), and its citation is now
 the naming paper, Marsh 1877, verified (the old one, “1879, AJS 17:513–514”, mixed two papers); phones show “Lived nearby”, and a
 tap there raises the sheet onto that card; a picked animal's site names no longer pile up (the first-listed keeps its name;
-other pins step aside). Denver at 150 Ma now answers “Stegosaurus (20 km), Apatosaurus (20 km)” on desktop and phone. Still open:
-the climate words, the latitude range, the load block, and the three changes.
+other pins step aside). Denver at 150 Ma now answers “Stegosaurus (20 km), Apatosaurus (20 km)” on desktop and phone.
+**Done 1 Dec**: the pin card's climate now comes from the climate rocks of the time within 600 km of where the place lay then
+(Boucot et al. 2013; `rocksNear`, `climateLine` in `app.js`) — Denver at 150 Ma: “dry: salt and desert crusts at 9 spots”;
+where no rocks are mapped (about half of places and times) today's latitude belt is shown as “only a guess”. Still open: the
+latitude range, the load block, and the three changes.
 
 **30 Nov: what the leading projects do that we could borrow** (Evan: “look at other leading edge projects, games, maps,
 visualizations”). In order of what I would build:

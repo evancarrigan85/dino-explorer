@@ -2065,6 +2065,33 @@ function setPin(lat, lon, name, quiet) {
   updatePinCard(); writeHash();
   if (!quiet) { $('pinPanel').classList.remove('show'); lookAt(at); }
 }
+/* What the rocks of this moment near the pin say about its climate (the climate rocks, ROCKS; Boucot et al. 2013, m:rocks).
+   Distance is measured where both lay at the time, so an ocean that opened since does not bring far rocks close. */
+const ROCK_SAYS = [['coal from swampy forests', 'wet'], ['salt and desert crusts', 'dry'], ['tropical clays', 'hot and wet'], ['rubble left by glaciers', 'icy']];
+const ROCK_KM = 600, rockAt = new Map();
+function rocksNear(P, t, here) {
+  const out = [];
+  for (let i = 0; i < ROCKS.length; i += 5) {
+    const from = ROCKS[i + 3], to = ROCKS[i + 4]; if (!(from >= t && to <= t)) continue;
+    const la = ROCKS[i + 1] * ROCK_CELL, lo = ROCKS[i + 2] * ROCK_CELL;
+    if (KM(P.lat, P.lon, la, lo) > ROCK_KM * 3) continue;          // a cheap first cut on today's map
+    let at = rockAt.get(i); if (at === undefined) { at = WorldMap.attach(la, lo, (from + to) / 2); rockAt.set(i, at); }
+    const q = at && WorldMap.locate(at, t); if (!q) continue;
+    const d = KM(here[1], here[0], q[1], q[0]); if (d <= ROCK_KM) out.push([d, ROCKS[i]]);
+  }
+  return out;
+}
+function climateLine(P, t, here, belt) {
+  const rk = rocksNear(P, t, here), R = REFS.boucot2013, src = R ? ` <a class="pc-src" href="https://doi.org/${R.d}" target="_blank" rel="noopener">${esc(R.a.split(',')[0])} et al. ${R.y}</a>` : '';
+  if (!rk.length) return `<div class="pc-clim">No climate rocks from this time are mapped near here, so this is only a guess from the latitude: <i>${belt}</i>.</div>`;
+  const n = [0, 0, 0, 0]; rk.forEach(r => n[r[1]]++);
+  const ks = [0, 1, 2, 3].filter(k => n[k]).sort((a, b) => n[b] - n[a]), main = ks[0], also = ks.slice(1).filter(k => n[k] * 3 >= rk.length);
+  const spots = k => `${ROCK_SAYS[k][0]} at ${n[k]} spot${n[k] > 1 ? 's' : ''}`, grp = k => k === 2 ? 0 : k;   // coal and tropical clays both say wet
+  const agree = also.filter(k => grp(k) === grp(main)), differ = also.filter(k => grp(k) !== grp(main));
+  const why = differ.some(k => k === 3) || main === 3 ? 'the climate changed over this long stretch of time' : 'maybe wet and dry seasons, or a climate that changed over this long stretch of time';
+  return `<div class="pc-clim">🪨 Rocks from this time say it was <b>${ROCK_SAYS[main][1]}</b>: ${[main, ...agree].map((k, i) => spots(k) + (i ? ' (' + ROCK_SAYS[k][1] + ')' : '')).join(' and ')} within ${ROCK_KM} km` +
+    (differ.length ? `, but also ${differ.map(k => spots(k) + ' (' + ROCK_SAYS[k][1] + ')').join(' and ')} — ${why}` : '') + `.${src}</div>`;
+}
 function updatePinCard() {
   const P = S.pin, card = $('pinCard'); if (!P) { card.classList.remove('show'); return; }
   const now = WorldMap.locate(P.at, S.t);
@@ -2072,8 +2099,9 @@ function updatePinCard() {
   if (!now) html += 'This piece of land has no reconstructed position this far back.';
   else {
     const la = now[1], A = Math.abs(la), moved = KM(P.lat, P.lon, la, now[0]);
+    // today's climate belts: used only as a labelled guess where no rocks of the time are mapped nearby
     const belt = S.period.id === 'cryogenian' ? 'probably buried under the ice of Snowball Earth' : A < 10 ? 'right by the equator — hot and wet' : A < 30 ? 'in the tropics\' dry belt — think savanna or desert' : A < 55 ? 'in the mid-latitudes — warm to temperate' : A < 70 ? 'far ' + (la > 0 ? 'north' : 'south') + ' — cool, with long dark winters' : 'near the ' + (la > 0 ? 'North' : 'South') + ' Pole';
-    html += S.t < 0.05 ? `Here today, at ${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}.` : `It was at <b>${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}</b>, ${belt}. That is about <b>${years(Math.round(moved / 100) * 100)} km</b> from where it is now.`;
+    html += S.t < 0.05 ? `Here today, at ${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}.` : `It was at <b>${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}</b>, about <b>${years(Math.round(moved / 100) * 100)} km</b> from where it is now.` + climateLine(P, S.t, now, belt);
     const near = [];
     for (const c of ALL) { if (!c.sites || !alive(c, S.t)) continue; let best = 1e9, lab = ''; for (const s of c.sites) { const d = KM(P.lat, P.lon, s[0], s[1]); if (d < best) { best = d; lab = s[2]; } } near.push([best, c, lab]); }
     near.sort((a, b) => a[0] - b[0]);

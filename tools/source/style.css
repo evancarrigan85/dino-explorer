@@ -161,7 +161,8 @@ header .sub{font-size:0.68rem;color:var(--muted);margin-top:1px;white-space:nowr
 #pinCard b{color:#fff}#pinCard .pc-h{font-size:.82rem;font-weight:800;margin-bottom:2px;padding-right:18px}
 #pinCard .pc-x{position:absolute;right:6px;top:4px;border:none;background:none;color:#9aa8c0;font-size:.95rem;cursor:pointer}
 #pinCard .pc-near{margin-top:4px;color:#b9c5da}
-#pinCard .pc-note{margin-top:3px;color:#8d9ab2;font-size:.64rem}#pinCard .pc-near span{cursor:pointer;color:#f0c040}
+#pinCard .pc-note{margin-top:3px;color:#8d9ab2;font-size:.64rem}
+#pinCard .pc-clim{margin-top:4px}#pinCard .pc-clim i{color:#c9d3e4}#pinCard .pc-src{color:#8d9ab2;font-size:.64rem;white-space:nowrap}#pinCard .pc-near span{cursor:pointer;color:#f0c040}
 #mapTip{position:absolute;z-index:7;pointer-events:none;background:rgba(12,20,40,0.94);color:#f4ecd0;
   padding:4px 10px;border-radius:6px;font-size:0.72rem;font-weight:600;white-space:nowrap;display:none;
   border:1px solid rgba(255,255,255,0.18);transform:translate(-50%,-135%)}
