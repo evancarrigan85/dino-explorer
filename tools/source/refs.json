@@ -11983,5 +11983,160 @@
 ],
 "first": "",
 "title_expected": "Le lac Tritonis et les noms anciens du chott el Jérid"
+},
+"caseldine2023": {
+"doi": "10.1002/jeq2.20486",
+"title": "A critical evaluation of soil salinization, waterlogging, and agricultural productive capacity in Hohokam irrigation of the Phoenix Basin, Arizona, USA",
+"journal": "Journal of Environmental Quality",
+"year": 2023,
+"authors": [
+"Caseldine*"
+],
+"type": "journal-article",
+"targets": [
+"c:hohokam"
+],
+"first": "",
+"title_expected": "A critical evaluation of soil salinization, waterlogging, and agricultural productive capacity in Hohokam irrigation of the Phoenix Basin, Arizona, USA"
+},
+"showalter1993": {
+"doi": "10.1179/009346993791974352",
+"title": "A Thematic Mapper Analysis of the Prehistoric Hohokam Canal System, Phoenix, Arizona",
+"journal": "Journal of Field Archaeology",
+"year": 1993,
+"authors": [
+"Showalter"
+],
+"type": "journal-article",
+"targets": [
+"c:hohokam"
+],
+"first": "",
+"title_expected": "A Thematic Mapper Analysis of the Prehistoric Hohokam Canal System, Phoenix, Arizona"
+},
+"welch1995": {
+"doi": "10.2307/282257",
+"title": "Status-Related Variation in Foodways in the Moundville Chiefdom",
+"journal": "American Antiquity",
+"year": 1995,
+"authors": [
+"Welch",
+"Scarry"
+],
+"type": "journal-article",
+"targets": [
+"c:moundville"
+],
+"first": "",
+"title_expected": "Status-Related Variation in Foodways in the Moundville Chiefdom"
+},
+"lacquement2010": {
+"doi": "10.1179/sea.2010.29.2.009",
+"title": "Recalculating Mound Volume at Moundville",
+"journal": "Southeastern Archaeology",
+"year": 2010,
+"authors": [
+"Lacquement"
+],
+"type": "journal-article",
+"targets": [
+"c:moundville"
+],
+"first": "",
+"title_expected": "Recalculating mound volume at Moundville"
+},
+"king2026": {
+"doi": "10.1371/journal.pone.0353607",
+"title": "Cacao in the Mississippian World: Archaeogenomic evidence for T. cacao consumption at the Etowah Site, Georgia",
+"journal": "PLOS One",
+"year": 2026,
+"authors": [
+"King",
+"Powis",
+"Argout",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:etowah"
+],
+"first": "",
+"title_expected": "Cacao in the Mississippian World: Archaeogenomic evidence for T. cacao consumption at the Etowah Site, Georgia"
+},
+"cobb2005": {
+"doi": "10.1007/s10816-005-6927-y",
+"title": "Re-Inventing Mississippian Tradition at Etowah, Georgia",
+"journal": "Journal of Archaeological Method and Theory",
+"year": 2005,
+"authors": [
+"Cobb",
+"King"
+],
+"type": "journal-article",
+"targets": [
+"c:etowah"
+],
+"first": "",
+"title_expected": "Re-Inventing Mississippian Tradition at Etowah, Georgia"
+},
+"netherly1984": {
+"doi": "10.2307/280017",
+"title": "The Management of Late Andean Irrigation Systems on the North Coast of Peru",
+"journal": "American Antiquity",
+"year": 1984,
+"authors": [
+"Netherly"
+],
+"type": "journal-article",
+"targets": [
+"c:chimu"
+],
+"first": "",
+"title_expected": "The Management of Late Andean Irrigation Systems on the North Coast of Peru"
+},
+"correatrigoso2021": {
+"doi": "10.12795/spal.2021.i30.12",
+"title": "Los depósitos y las áreas de almacenamiento en la urbe Chimú: Chan Chan, Trujillo, Perú",
+"journal": "SPAL. Revista de Prehistoria y Arqueología de la Universidad de Sevilla",
+"year": 2021,
+"authors": [
+"Correa-Trigoso"
+],
+"type": "journal-article",
+"targets": [
+"c:chimu"
+],
+"first": "",
+"title_expected": "Los depósitos y las áreas de almacenamiento en la urbe Chimú: Chan Chan, Trujillo, Perú"
+},
+"keatinge1974": {
+"doi": "10.1080/00438243.1974.9979589",
+"title": "Chimu rural administrative centres in the Moche Valley, Peru",
+"journal": "World Archaeology",
+"year": 1974,
+"authors": [
+"Keatinge"
+],
+"type": "journal-article",
+"targets": [
+"c:chimu"
+],
+"first": "",
+"title_expected": "Chimu rural administrative centres in the Moche Valley, Peru"
+},
+"fitzpatrick2015": {
+"doi": "10.1179/2055557115y.0000000010",
+"title": "The Pre-Columbian Caribbean: Colonization, Population Dispersal, and Island Adaptations",
+"journal": "PaleoAmerica",
+"year": 2015,
+"authors": [
+"Fitzpatrick"
+],
+"type": "journal-article",
+"targets": [
+"c:caribbean"
+],
+"first": "",
+"title_expected": "The Pre-Columbian Caribbean: Colonization, Population Dispersal, and Island Adaptations"
 }
 }

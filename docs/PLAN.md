@@ -248,8 +248,9 @@ Vita-Finzi) and why the evidence points away from Atlantis (water never from the
 new ways of life in the Humans tab, each with Crossref-verified papers — the first steps into the Americas (White Sands, Bluefish Caves,
 Cooper’s Ferry, Paisley Caves; Bennett 2021, Bourgeon 2017, Davis 2019, Jenkins 2012), Clovis hunters (Waters & Stafford 2007), Watson
 Brake (Saunders 1997), the clam gardens of the Northwest Coast (Lepofsky 2015), the Calusa of Mound Key (Thompson 2016) and the longhouse
-towns of the Great Lakes (Birch 2012). Next in this vein, as papers verify: Hohokam canals, Mississippian towns beyond Cahokia, Chimú,
-the Caribbean before 1492.
+towns of the Great Lakes (Birch 2012). Then five more (Evan: “Proceed with both”): the Hohokam canal builders (Caseldine 2023, Showalter 1993), Etowah
+(King et al. 2026, cacao DNA; Cobb & King 2005), Moundville (Welch & Scarry 1995, Lacquement 2010), the Chimú and Chan Chan (Netherly
+1984, Correa-Trigoso 2021, Keatinge 1974) and the first Caribbean islanders and the Taíno (Fitzpatrick 2015).
 
 **Done 2 Dec** (Evan: “the coastlines when we go back in time, how it instantly switches over to a simpler model. Like, I think the
 coastlines were probably stable for a lot longer back in time… How can we solve this?”):

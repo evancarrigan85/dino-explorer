@@ -707,3 +707,13 @@ causse1989 | Causse | 1989 | Two high levels of continental waters in the southe
 causse2003 | Causse | 2003 | Humidity changes in southern Tunisia during the Late Pleistocene inferred from U–Th dating of mollusc shells | m:lakes, x:chotts
 richards1982 | Richards | 1982 | Marine deposits 35,000–25,000 years old in the Chott el Djerid, southern Tunisia | x:chotts
 peyras1988 | Peyras | 1988 | Le lac Tritonis et les noms anciens du chott el Jérid | x:chotts
+caseldine2023 | Caseldine | 2023 | A critical evaluation of soil salinization, waterlogging, and agricultural productive capacity in Hohokam irrigation of the Phoenix Basin, Arizona, USA | c:hohokam
+showalter1993 | Showalter | 1993 | A Thematic Mapper Analysis of the Prehistoric Hohokam Canal System, Phoenix, Arizona | c:hohokam
+welch1995 | Welch | 1995 | Status-Related Variation in Foodways in the Moundville Chiefdom | c:moundville
+lacquement2010 | Lacquement | 2010 | Recalculating mound volume at Moundville | c:moundville
+king2026 | King | 2026 | Cacao in the Mississippian World: Archaeogenomic evidence for T. cacao consumption at the Etowah Site, Georgia | c:etowah
+cobb2005 | Cobb | 2005 | Re-Inventing Mississippian Tradition at Etowah, Georgia | c:etowah
+netherly1984 | Netherly | 1984 | The Management of Late Andean Irrigation Systems on the North Coast of Peru | c:chimu
+correatrigoso2021 | Correa-Trigoso | 2021 | Los depósitos y las áreas de almacenamiento en la urbe Chimú: Chan Chan, Trujillo, Perú | c:chimu
+keatinge1974 | Keatinge | 1974 | Chimu rural administrative centres in the Moche Valley, Peru | c:chimu
+fitzpatrick2015 | Fitzpatrick | 2015 | The Pre-Columbian Caribbean: Colonization, Population Dispersal, and Island Adaptations | c:caribbean
