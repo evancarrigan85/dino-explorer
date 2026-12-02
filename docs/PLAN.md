@@ -188,6 +188,24 @@ advancements we are blessed with…” — now at the top of `CLAUDE.md` and in 
   mammoths across Eurasia and Beringia; the pin card says what grew there then.
 - Checks 389 + 126; benchmark unchanged; `tools/perf` on a par (the page is 335 KB bigger, 164 KB gzipped: phone load +~50 ms).
 
+**Done 1 Dec, late night** (Evan: “Animal cluster icons can maybe show as a unified mini panel? And aboriginal sites of native
+Americans and their tribes and ruins. And last 5000 years back into recorded history we should have events, walls, roads, trade routes,
+major centers etc. Proceed”):
+- *Mini panels*: animals sharing a spot on screen now share one card — the place's name, a row of small discs, each one tap from its
+  animal — pinned to the spot by one pointer, instead of medallions fanned out on lines (150 Ma: the Morrison beds, Tendaguru).
+- *Indigenous peoples' places*, each with verified papers: ways of life for Budj Bim (the Gunditjmara's 6,600-year-old eel farms;
+  McNiven 2012), the Olmec (the Cascajal writing; Rodríguez Martínez 2006), the garden cities of the Amazon (Rostain 2024, Prümers 2022,
+  Heckenberger 2003) and Chaco and the Ancestral Puebloans (Kennett 2017, Plog & Heitman 2010, Bocinsky & Kohler 2014, Watson 2015); works
+  for Poverty Point (Ortmann & Kidder 2013), Serpent Mound (Herrmann 2014, with the dating debate), the Newark Earthworks (Hively & Horn
+  1982), Chaco's Great North Road, Tikal and the lidar cities (Canuto 2018) and Tiwanaku (Kolata 1986); routes for turquoise and macaws
+  and the Hopewell exchange.
+- *Walls and roads* drawn along their courses: the Great Wall (Ming line), Hadrian's Wall (Graafstal 2018), the Antonine Wall, the Great
+  Wall of Gorgan (Nokandeh 2006), the Persian Royal Road, the roads of Rome (de Soto 2025), the Tōkaidō; and the Amber Road.
+- *The timeline*: 21 more events for the last 5,000 years, from writing to the Great Acceleration; the Bronze Age collapse, 536, the
+  Norse in America, the Black Death, 1492, the Great Dying and the Anthropocene carry verified papers.
+- *Not yet*: the nations themselves (to be placed from Glottolog's language locations, CC BY 4.0, and named in their own terms) and the
+  major centres through time (Reba, Reitsma & Seto 2016's dataset of city populations from 3700 BCE), both waiting on a download.
+
 **Next: the missing waters and landscapes** (Evan, 1 Dec 2026: “seems like many major rivers and lakes and marshes and wetlands and
 forests and plains are missing”). What the map has now, and the gap, era by era:
 | Era | Has | Missing |

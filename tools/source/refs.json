@@ -5735,7 +5735,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"k:mongol"
+"k:mongol",
+"n:blackdeath"
 ],
 "first": "",
 "title_expected": "The source of the Black Death in fourteenth-century central Eurasia"
@@ -11322,5 +11323,405 @@
 ],
 "first": "",
 "title_expected": "A GIS-based Vegetation Map of the World at the Last Glacial Maximum (25,000-15,000 BP)"
+},
+"ortmann2013": {
+"doi": "10.1002/gea.21430",
+"title": "Building Mound A at Poverty Point, Louisiana: Monumental Public Architecture, Ritual Practice, and Implications for Hunter‐Gatherer Complexity",
+"journal": "Geoarchaeology",
+"year": 2013,
+"authors": [
+"Ortmann",
+"Kidder"
+],
+"type": "journal-article",
+"targets": [
+"w:poverty-point"
+],
+"first": "",
+"title_expected": "Building Mound A at Poverty Point, Louisiana: Monumental public architecture, ritual practice, and implications for hunter-gatherer complexity"
+},
+"herrmann2014": {
+"doi": "10.1016/j.jas.2014.07.004",
+"title": "A new multistage construction chronology for the Great Serpent Mound, USA",
+"journal": "Journal of Archaeological Science",
+"year": 2014,
+"authors": [
+"Herrmann",
+"Monaghan",
+"Romain",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"w:serpent-mound"
+],
+"first": "",
+"title_expected": "A new multistage construction chronology for the Great Serpent Mound, USA"
+},
+"hively1982": {
+"doi": "10.1177/002182868201300401",
+"title": "Geometry and Astronomy in Prehistoric Ohio",
+"journal": "Journal for the History of Astronomy",
+"year": 1982,
+"authors": [
+"Hively",
+"Horn"
+],
+"type": "journal-article",
+"targets": [
+"w:newark"
+],
+"first": "",
+"title_expected": "Geometry and astronomy in prehistoric Ohio"
+},
+"kennett2017": {
+"doi": "10.1038/ncomms14115",
+"title": "Archaeogenomic evidence reveals prehistoric matrilineal dynasty",
+"journal": "Nature Communications",
+"year": 2017,
+"authors": [
+"Kennett",
+"Plog",
+"George",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:ancestral-puebloans"
+],
+"first": "",
+"title_expected": "Archaeogenomic evidence reveals prehistoric matrilineal dynasty"
+},
+"plog2010": {
+"doi": "10.1073/pnas.1014985107",
+"title": "Hierarchy and social inequality in the American Southwest, A.D. 800–1200",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2010,
+"authors": [
+"Plog",
+"Heitman"
+],
+"type": "journal-article",
+"targets": [
+"c:ancestral-puebloans"
+],
+"first": "",
+"title_expected": "Hierarchy and social inequality in the American Southwest, A.D. 800–1200"
+},
+"bocinsky2014": {
+"doi": "10.1038/ncomms6618",
+"title": "A 2,000-year reconstruction of the rain-fed maize agricultural niche in the US Southwest",
+"journal": "Nature Communications",
+"year": 2014,
+"authors": [
+"Bocinsky",
+"Kohler"
+],
+"type": "journal-article",
+"targets": [
+"c:ancestral-puebloans"
+],
+"first": "",
+"title_expected": "A 2,000-year reconstruction of the rain-fed maize agricultural niche in the US Southwest"
+},
+"watson2015": {
+"doi": "10.1073/pnas.1509825112",
+"title": "Early procurement of scarlet macaws and the emergence of social complexity in Chaco Canyon, NM",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2015,
+"authors": [
+"Watson",
+"Plog",
+"Culleton",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"r:turquoise",
+"c:ancestral-puebloans"
+],
+"first": "",
+"title_expected": "Early procurement of scarlet macaws and the emergence of social complexity in Chaco Canyon, NM"
+},
+"rodriguez2006": {
+"doi": "10.1126/science.1131492",
+"title": "Oldest Writing in the New World",
+"journal": "Science",
+"year": 2006,
+"authors": [
+"del Carmen Rodríguez Martínez",
+"Ceballos",
+"Coe",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:olmec"
+],
+"first": "Rodríguez Martínez",
+"title_expected": "Oldest writing in the New World"
+},
+"canuto2018": {
+"doi": "10.1126/science.aau0137",
+"title": "Ancient lowland Maya complexity as revealed by airborne laser scanning of northern Guatemala",
+"journal": "Science",
+"year": 2018,
+"authors": [
+"Canuto",
+"Estrada-Belli",
+"Garrison",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"w:tikal",
+"k:maya"
+],
+"first": "",
+"title_expected": "Ancient lowland Maya complexity as revealed by airborne laser scanning of northern Guatemala"
+},
+"kolata1986": {
+"doi": "10.2307/280863",
+"title": "The Agricultural Foundations of the Tiwanaku State: A View from the Heartland",
+"journal": "American Antiquity",
+"year": 1986,
+"authors": [
+"Kolata"
+],
+"type": "journal-article",
+"targets": [
+"w:tiwanaku"
+],
+"first": "",
+"title_expected": "The agricultural foundations of the Tiwanaku state: a view from the heartland"
+},
+"rostain2024": {
+"doi": "10.1126/science.adi6317",
+"title": "Two thousand years of garden urbanism in the Upper Amazon",
+"journal": "Science",
+"year": 2024,
+"authors": [
+"Rostain",
+"Dorison",
+"de Saulieu",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:amazon-cities"
+],
+"first": "",
+"title_expected": "Two thousand years of garden urbanism in the Upper Amazon"
+},
+"prumers2022": {
+"doi": "10.1038/s41586-022-04780-4",
+"title": "Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon",
+"journal": "Nature",
+"year": 2022,
+"authors": [
+"Prümers",
+"Betancourt",
+"Iriarte",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:amazon-cities"
+],
+"first": "",
+"title_expected": "Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon"
+},
+"heckenberger2003": {
+"doi": "10.1126/science.1086112",
+"title": "Amazonia 1492: Pristine Forest or Cultural Parkland?",
+"journal": "Science",
+"year": 2003,
+"authors": [
+"Heckenberger",
+"Kuikuro",
+"Kuikuro",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:amazon-cities"
+],
+"first": "",
+"title_expected": "Amazonia 1492: pristine forest or cultural parkland?"
+},
+"mcniven2012": {
+"doi": "10.1016/j.jas.2011.09.007",
+"title": "Dating Aboriginal stone-walled fishtraps at Lake Condah, southeast Australia",
+"journal": "Journal of Archaeological Science",
+"year": 2012,
+"authors": [
+"McNiven",
+"Crouch",
+"Richards",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:budj-bim"
+],
+"first": "",
+"title_expected": "Dating Aboriginal stone-walled fishtraps at Lake Condah, southeast Australia"
+},
+"graafstal2018": {
+"doi": "10.1017/s0068113x1800020x",
+"title": "What Happened in the Summer of a.d. 122? Hadrian on the British Frontier — Archaeology, Epigraphy and Historical Agency",
+"journal": "Britannia",
+"year": 2018,
+"authors": [
+"Graafstal"
+],
+"type": "journal-article",
+"targets": [
+"w:hadrians-wall"
+],
+"first": "",
+"title_expected": "What happened in the summer of A.D. 122? Hadrian on the British frontier – archaeology, epigraphy and historical agency"
+},
+"nokandeh2006": {
+"doi": "10.1080/05786967.2006.11834684",
+"title": "Linear Barriers of Northern Iran: The Great Wall of Gorgan and the Wall of Tammishe",
+"journal": "Iran",
+"year": 2006,
+"authors": [
+"Nokandeh",
+"Sauer",
+"Rekavandi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"w:gorgan-wall"
+],
+"first": "",
+"title_expected": "Linear barriers of northern Iran: the Great Wall of Gorgan and the Wall of Tammishe"
+},
+"desoto2025": {
+"doi": "10.1038/s41597-025-06140-z",
+"title": "Itiner-e: A high-resolution dataset of roads of the Roman Empire",
+"journal": "Scientific Data",
+"year": 2025,
+"authors": [
+"de Soto",
+"Pažout",
+"Brughmans",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"w:roman-roads"
+],
+"first": "",
+"title_expected": "Itiner-e: a high-resolution dataset of roads of the Roman Empire"
+},
+"kaniewski2013": {
+"doi": "10.1371/journal.pone.0071004",
+"title": "Environmental Roots of the Late Bronze Age Crisis",
+"journal": "PLoS ONE",
+"year": 2013,
+"authors": [
+"Kaniewski",
+"Van Campo",
+"Guiot",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bronzecollapse"
+],
+"first": "",
+"title_expected": "Environmental roots of the Late Bronze Age crisis"
+},
+"sigl2015": {
+"doi": "10.1038/nature14565",
+"title": "Timing and climate forcing of volcanic eruptions for the past 2,500 years",
+"journal": "Nature",
+"year": 2015,
+"authors": [
+"Sigl",
+"Winstrup",
+"McConnell",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:ad536"
+],
+"first": "",
+"title_expected": "Timing and climate forcing of volcanic eruptions for the past 2,500 years"
+},
+"kuitems2022": {
+"doi": "10.1038/s41586-021-03972-8",
+"title": "Evidence for European presence in the Americas in ad 1021",
+"journal": "Nature",
+"year": 2022,
+"authors": [
+"Kuitems",
+"Wallace",
+"Lindsay",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:vinland"
+],
+"first": "",
+"title_expected": "Evidence for European presence in the Americas in AD 1021"
+},
+"koch2019": {
+"doi": "10.1016/j.quascirev.2018.12.004",
+"title": "Earth system impacts of the European arrival and Great Dying in the Americas after 1492",
+"journal": "Quaternary Science Reviews",
+"year": 2019,
+"authors": [
+"Koch",
+"Brierley",
+"Maslin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:greatdying"
+],
+"first": "",
+"title_expected": "Earth system impacts of the European arrival and Great Dying in the Americas after 1492"
+},
+"nunn2010": {
+"doi": "10.1257/jep.24.2.163",
+"title": "The Columbian Exchange: A History of Disease, Food, and Ideas",
+"journal": "Journal of Economic Perspectives",
+"year": 2010,
+"authors": [
+"Nunn",
+"Qian"
+],
+"type": "journal-article",
+"targets": [
+"n:columbian"
+],
+"first": "",
+"title_expected": "The Columbian Exchange: A History of Disease, Food, and Ideas"
+},
+"waters2016": {
+"doi": "10.1126/science.aad2622",
+"title": "The Anthropocene is functionally and stratigraphically distinct from the Holocene",
+"journal": "Science",
+"year": 2016,
+"authors": [
+"Waters",
+"Zalasiewicz",
+"Summerhayes",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:anthropocene"
+],
+"first": "",
+"title_expected": "The Anthropocene is functionally and stratigraphically distinct from the Holocene"
 }
 }

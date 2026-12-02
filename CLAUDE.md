@@ -227,6 +227,9 @@ builds, passes the checks and has been looked at.
 - `app.js` holds the state `S`, the zoomable timeline, and one render function per tab:
   Life, Humans, Insights, Extinctions, Finds, Quiz, Geology. Map pins for a tab are built in
   `updatePlaces()`.
+  Animals whose sites fall within about two medallions of each other on screen share one **mini panel** (`miniPanel` in `engine.js`,
+  test hook `WorldMap._panels()`): the place's name when most share it, then a row of small discs, each a tap target; a panel that
+  finds no room falls back to fanned medallions and a "+N" badge. The family-branch view keeps one disc per animal (their ages).
   The Life tab has four views: the list, the range chart, the family trees (`data_trees.js`) and kin through
   time (`S.view = 'kin'`, `KIN`/`kinOf()`): one family branch on a time axis, with every member's site on the
   map (`dim` and `tag` on a marker fade it and label its age).
@@ -273,7 +276,8 @@ builds, passes the checks and has been looked at.
   `data_survival.js` holds what helped people and what threatened them (“At this time” in the Humans
   tab): each entry has a window in Ma (`t`) or calendar years (`y`) and starts at its oldest evidence.
   `data_history.js` holds the empires, kingdoms and beliefs of the last 5,500 years, shown in the
-  Humans tab, with trade routes (`TRADE`) and great works (`WORKS`). Years there are calendar years
+  Humans tab, with trade routes (`TRADE`) and great works (`WORKS`; one with `paths` and `line: 'wall'|'road'` is drawn along its
+  course in the map's own symbols: a wall with battlement ticks, a road cased in red-brown). Years there are calendar years
   (negative = BCE); `tOfYear()`/`yearAt()` convert. Empire shapes are hand sketches and the page says
   so; an empire with `stages` has a sketch per date and the map switches between them — it never
   draws a border moving, because nothing here knows where it was in between. Beliefs are described in their

@@ -1795,7 +1795,7 @@ const HIST_REGIONS = EMPIRES.flatMap(e => empStages(e).map((st, i, all) => ({ ke
 const TRD = Object.fromEntries(TRADE.map(r => [r.id, r])), WRK = Object.fromEntries(WORKS.map(w => [w.id, w]));
 const trdNow = (r, y = yearAt(S.t)) => y >= r.from && y <= r.to;
 const wrkNow = (w, y = yearAt(S.t)) => y >= w.year && (w.end == null || y <= w.end);
-const HIST_LAYERS = [['emp', '🏛 Empires'], ['old', '🌾 First cities'], ['bel', '🕊 Beliefs'], ['rt', '🐪 Trade routes'], ['wk', '🏗 Great works']];
+const HIST_LAYERS = [['emp', '🏛 Empires'], ['old', '🌾 First cities'], ['bel', '🕊 Beliefs'], ['rt', '🐪 Trade routes'], ['wk', '🏗 Works, walls and roads']];
 const OLDP = Object.fromEntries(OLD.map(o => [o.id, o]));
 const OLD_AREAS = [['sumer', 'Sumer — between the Tigris and Euphrates', 'today’s Iraq'], ['nile', 'Egypt — the Nile and its lost branches', 'today’s Egypt'], ['indus', 'The Indus cities and the river that dried up', 'today’s Pakistan and north-west India']];
 const oldNow = (o, y = yearAt(S.t)) => y >= o.from && y <= o.to;
@@ -1813,11 +1813,12 @@ function histPlaces() {
   return out;
 }
 const zoomNear = () => false;
-let TRADE_LINES = null;
+let TRADE_LINES = null, WORK_LINES = null;          // (walls and roads: works with a course, drawn along it)
 function histRoutes() {
   if (!inHistory()) return [];
   if (!TRADE_LINES) TRADE_LINES = TRADE.flatMap(r => r.paths.flatMap(pa => pa.slice(1).map((q, i) => ({ id: r.id, key: 'rt:' + r.id, a: WorldMap.attach(pa[i][0], pa[i][1], 0), b: WorldMap.attach(q[0], q[1], 0), from: tOfYear(r.from), to: tOfYear(r.to), color: r.color, width: 2.3, dash: [9, 3] }))));
-  const out = TRADE_LINES.filter(l => histOn('rt') || S.sel === l.key), sb = selBelief();
+  if (!WORK_LINES) WORK_LINES = WORKS.filter(w => w.paths).flatMap(w => w.paths.flatMap(pa => pa.slice(1).map((q, i) => ({ key: 'wk:' + w.id, style: w.line, a: WorldMap.attach(pa[i][0], pa[i][1], 0), b: WorldMap.attach(q[0], q[1], 0), from: tOfYear(w.year), to: w.end != null ? tOfYear(w.end) : null }))));
+  const out = TRADE_LINES.filter(l => histOn('rt') || S.sel === l.key).concat(WORK_LINES.filter(l => histOn('wk') || S.sel === l.key)), sb = selBelief();
   for (const o of OLD) if (o.kind === 'river' && (histOn('old') || S.sel === 'old:' + o.id)) o.path.slice(1).forEach((q, i) => out.push({ key: 'old:' + o.id, a: WorldMap.attach(o.path[i][0], o.path[i][1], 0), b: WorldMap.attach(q[0], q[1], 0), from: tOfYear(o.from), to: tOfYear(o.to), color: 'rgba(52,108,158,0.95)', width: 2.6, dash: [10, 3] }));
   if (sb && sb.origin) { const a = WorldMap.attach(sb.origin[0], sb.origin[1], 0); sb.spread.forEach(sp => out.push({ a, b: WorldMap.attach(sp[1], sp[2], 0), from: tOfYear(sp[0]), color: 'rgba(110,40,120,0.85)' })); }
   return out;
@@ -1870,7 +1871,7 @@ function workHTML(w) {
   const sec = (t, x) => x ? `<div class="label-sec"><h5>${t}</h5>${esc(x)}</div>` : '';
   return `<div class="profile culture hist" data-key="wk:${w.id}"><h3 style="font-style:normal">${w.icon} ${esc(w.name)}</h3>
     <dl class="facts"><dt>Built</dt><dd>${fmtYear(w.year)}${w.done > w.year ? ' → ' + (w.done >= NOW_YEAR ? 'still growing' : fmtYear(w.done)) : ''}${w.done - w.year >= 2 && w.done < NOW_YEAR ? ' · about ' + years(w.done - w.year) + ' years' : ''}</dd>${w.end != null ? `<dt>Lost</dt><dd>by about ${fmtYear(w.end)}</dd>` : ''}<dt>Where</dt><dd>${esc(w.where)}</dd><dt>Who</dt><dd>${esc(w.who)}</dd></dl>
-    <div class="creature-fact">${esc(w.story)}</div>${sec('🙃 What people get wrong', w.wrong)}${sec('🙋 Who gets left out', w.left)}${sec('🎁 What it left us', w.legacy)}${sec('🔎 How do we know?', w.know)}${sec('❓ Still debated', w.debate)}${srcHTML('w:' + w.id)}</div>`;
+    <div class="creature-fact">${esc(w.story)}</div>${sec('🙃 What people get wrong', w.wrong)}${sec('🙋 Who gets left out', w.left)}${sec('🎁 What it left us', w.legacy)}${sec('🔎 How do we know?', w.know)}${sec('❓ Still debated', w.debate)}${w.paths ? `<div class="found">📍 <b>On the map:</b> ${w.line === 'wall' ? 'the wall' : 'the road'} is sketched through its main points; its real course bends with the land.</div>` : ''}${srcHTML('w:' + w.id)}</div>`;
 }
 function oldHTML(o) {
   return `<div class="profile culture hist" data-key="old:${o.id}" style="border-color:${o.kind === 'fields' ? '#5f8f3a' : o.kind === 'river' ? '#346c9e' : '#c9824a'}"><h3 style="font-style:normal">${o.icon} ${esc(o.name)}</h3>

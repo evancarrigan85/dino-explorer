@@ -1507,6 +1507,7 @@ void main() {
   }
   // markers that arrive and leave: when each first appeared, where it was last drawn, and the ones just gone
   let born = {}, lastAt = {}, ghosts = [], animUntil = 0;
+  const panels = [];                                   // the mini panels last drawn (animals sharing a spot)
   // emoji on the map are drawn by the app's icon painter when it has one (setIconPainter), else as text
   let iconPaint = null;
   const glyph = (c, e, x, y, px) => { if (iconPaint && iconPaint(c, e, x, y, px)) return; c.font = `${Math.round(px)}px ${EMOJI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000'; c.fillText(e, x, y); };
@@ -2889,9 +2890,28 @@ void main() {
     for (const R of layers.routes) {
       if (t > R.from || (R.to != null && t < R.to)) continue;
       const a = locate(R.a, t), b = locate(R.b, t); if (!a || !b) continue;
-      const it = d3.geoInterpolate(a, b);
-      c.save(); c.setLineDash(R.dash || [6, 4]); c.lineWidth = (R.width || 1.7) * (R.key && R.key === selected ? 1.7 : 1); c.lineCap = 'round'; c.strokeStyle = R.color || 'rgba(120,40,20,0.85)';
-      c.stroke(geoP({ type: 'LineString', coordinates: Array.from({ length: 25 }, (_, i) => it(i / 24)) })); c.restore();
+      const it = d3.geoInterpolate(a, b), line = { type: 'LineString', coordinates: Array.from({ length: 25 }, (_, i) => it(i / 24)) }, on = R.key && R.key === selected ? 1.5 : 1;
+      if (R.style === 'wall' || R.style === 'road') {
+        // a wall as printed maps draw a fortification: a dark line with small battlement ticks on one side; a road as a cased line,
+        // pale outside and red-brown inside (the Roman roads of historical atlases)
+        const P = geoP(line); c.save(); c.setLineDash([]); c.lineCap = c.lineJoin = 'round';
+        if (R.style === 'road') { c.lineWidth = 3.6 * on; c.strokeStyle = 'rgba(250,240,214,0.9)'; c.stroke(P); c.lineWidth = 1.5 * on; c.strokeStyle = 'rgba(138,52,26,0.95)'; c.stroke(P); }
+        else {
+          c.lineWidth = 2.4 * on; c.strokeStyle = 'rgba(250,240,214,0.85)'; c.stroke(P); c.lineWidth = 1.6 * on; c.strokeStyle = 'rgba(66,40,18,0.95)'; c.stroke(P);
+          const pts = line.coordinates.map(q => project(q)).filter(Boolean), step = 6, tk = 3.2 * on; let carry = 0;
+          c.beginPath();
+          for (let i = 1; i < pts.length; i++) {
+            const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], L = Math.hypot(x1 - x0, y1 - y0); if (!L || L > W / 2) continue;
+            const ux = (x1 - x0) / L, uy = (y1 - y0) / L;
+            for (let d = carry; d < L; d += step) { const x = x0 + ux * d, y = y0 + uy * d; c.moveTo(x, y); c.lineTo(x - uy * tk, y + ux * tk); }
+            carry = (carry - L) % step; if (carry < 0) carry += step;
+          }
+          c.lineWidth = 1.2 * on; c.stroke();
+        }
+        c.restore(); continue;
+      }
+      c.save(); c.setLineDash(R.dash || [6, 4]); c.lineWidth = (R.width || 1.7) * on; c.lineCap = 'round'; c.strokeStyle = R.color || 'rgba(120,40,20,0.85)';
+      c.stroke(geoP(line)); c.restore();
     }
     const sparkLabels = [];
     // great eruptions and impacts: always named, so a glow is never a mystery (the animated glow is on the fx layer)
@@ -2937,6 +2957,59 @@ void main() {
       return null;
     };
     const nowMs = performance.now(), crowd = {};
+    const disc = (m, x, y, r, strong) => {              // one animal's disc: its silhouette, its letters, or its emoji
+      const pic = m.pic ? m.pic() : null;    // a silhouette from the app, once it has loaded; the emoji until then
+      lastAt[m.key] = [x, y, r, m.emoji, !!pic, pic, m.mark];
+      c.beginPath(); c.arc(x, y, r, 0, 7);
+      c.fillStyle = strong ? 'rgba(255,246,216,0.98)' : 'rgba(247,233,196,0.92)'; c.fill();
+      c.lineWidth = strong ? 2 : 1; c.strokeStyle = strong ? 'rgba(190,60,20,0.95)' : 'rgba(70,40,12,0.8)'; c.stroke();
+      if (pic) {                                // fitted so its corners stay inside the disc: long shapes use the full width
+        const a = pic.width / pic.height, h = 1.74 * r / Math.sqrt(a * a + 1), w = a * h;
+        c.drawImage(pic, x - w / 2, y - h / 2, w, h);
+      } else if (m.mark) markText(c, m.mark, x, y, r);    // no picture: a lettered roundel, as on a printed map
+      else glyph(c, m.emoji, x, y + r * 0.08, r * 1.25);
+    };
+    // Animals whose fossil sites fall within about two medallions of each other on screen share one mini panel (Evan, Dec 2026:
+    // "animal cluster icons can maybe show as a unified mini panel"): the place's name, then a row of small discs, one per animal,
+    // each one tap from its card — pinned to the spot by a single pointer, instead of a fan of medallions on lines.
+    const miniPanel = g => {
+      const n = g.items.length, more = n > 8 ? n - 7 : 0, shown = more ? g.items.slice(0, 7) : g.items, slots = shown.length + (more ? 1 : 0);
+      const ri = R0 * 0.78, gap = 3 * zs, pad = 5 * zs, cols = Math.min(4, slots), rows = Math.ceil(slots / cols), hs = 9 * zs;
+      const names = {}; for (const [, s] of g.items) if (s.label) names[s.label] = (names[s.label] || 0) + 1;
+      const top = Object.entries(names).sort((a, b) => b[1] - a[1])[0], head = top && top[1] >= Math.ceil(n / 2) ? top[0] : n + ' animals here';
+      c.font = `700 ${hs}px system-ui,-apple-system,'Segoe UI',sans-serif`;
+      const hw = Math.min(c.measureText(head).width, 180 * zs), w = Math.max(cols * 2 * ri + (cols - 1) * gap, hw) + 2 * pad, h = hs * 1.5 + rows * 2 * ri + (rows - 1) * gap + 2 * pad;
+      const tail = 9 * zs, spots = [[g.x - w / 2, g.y - tail - h], [g.x - w / 2, g.y + tail], [g.x + tail, g.y - h / 2], [g.x - tail - w, g.y - h / 2]];
+      const at = spots.find(([x, y]) => x > 4 && y > 4 && x + w < W - 4 && y + h < H - 4 && free(mboxes, x, y, w, h));
+      if (!at) return false;
+      const [x0, y0] = at; mboxes.push([x0, y0, w, h]);
+      // the pointer from the panel's nearest edge to the spot, and the spot itself
+      const ex = Math.max(x0 + 8, Math.min(x0 + w - 8, g.x)), ey = Math.max(y0 + 8, Math.min(y0 + h - 8, g.y)), bx = g.x < x0 ? x0 : g.x > x0 + w ? x0 + w : ex, by = g.y < y0 ? y0 : g.y > y0 + h ? y0 + h : ey;
+      const vert = g.y < y0 || g.y > y0 + h, k = 5 * zs;
+      c.beginPath(); if (vert) { c.moveTo(bx - k, by); c.lineTo(g.x, g.y); c.lineTo(bx + k, by); } else { c.moveTo(bx, by - k); c.lineTo(g.x, g.y); c.lineTo(bx, by + k); }
+      c.closePath(); c.fillStyle = 'rgba(247,233,196,0.95)'; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(70,40,12,0.8)'; c.stroke();
+      c.beginPath(); c.roundRect ? c.roundRect(x0, y0, w, h, 6 * zs) : c.rect(x0, y0, w, h); c.fillStyle = 'rgba(247,233,196,0.95)'; c.fill(); c.stroke();
+      c.beginPath(); c.arc(g.x, g.y, 2.2, 0, 7); c.fillStyle = 'rgba(60,34,10,0.9)'; c.fill();
+      c.fillStyle = '#3a2410'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = `700 ${hs}px system-ui,-apple-system,'Segoe UI',sans-serif`;
+      let hd = head; while (c.measureText(hd).width > w - 2 * pad && hd.length > 4) hd = hd.slice(0, -2) + '…';
+      c.fillText(hd, x0 + pad, y0 + pad + hs * 0.6);
+      const gx = x0 + (w - (cols * 2 * ri + (cols - 1) * gap)) / 2 + ri, gy = y0 + pad + hs * 1.5 + ri;
+      const icons = [];
+      shown.forEach(([m], i) => {
+        const x = gx + (i % cols) * (2 * ri + gap), y = gy + Math.floor(i / cols) * (2 * ri + gap); icons.push([x, y, m.key]);
+        if (m.dim) { c.save(); c.globalAlpha *= 0.55; }
+        disc(m, x, y, ri, false); if (m.dim) c.restore();
+        hits.push({ x, y, r: ri + 2, marker: m });
+      });
+      if (more) {
+        const i = shown.length, x = gx + (i % cols) * (2 * ri + gap), y = gy + Math.floor(i / cols) * (2 * ri + gap);
+        c.beginPath(); c.arc(x, y, ri, 0, 7); c.fillStyle = 'rgba(52,30,10,0.92)'; c.fill();
+        c.fillStyle = '#fbeecb'; c.textAlign = 'center'; c.font = `700 ${Math.round(8.5 * zs)}px system-ui,-apple-system,'Segoe UI',sans-serif`; c.fillText('+' + more, x, y + 0.5);
+        hits.push({ x, y, r: ri + 2, more: { n: more } });
+      }
+      panels.push({ n, head, x: x0, y: y0, w, h, at: [g.x, g.y], keys: g.items.map(([m]) => m.key), icons });
+      return true;
+    };
     const medal = (m, at, strong) => {
       const p = project(locate(at, t)); if (!p || !inView(p[0], p[1], -16)) return;
       const r = (strong ? 1.2 : 1) * R0;
@@ -2945,20 +3018,11 @@ void main() {
       const age = motion && born[m.key] ? (nowMs - born[m.key]) / 420 : 1, grow = age >= 1 ? 1 : 1 - Math.pow(1 - Math.max(0, age), 3);
       if (grow < 1) { c.save(); c.globalAlpha = grow; c.translate(q_[0], q_[1] + (1 - grow) * 9); c.scale(0.6 + 0.4 * grow, 0.6 + 0.4 * grow); c.translate(-q_[0], -q_[1]); }
       if (m.dim && !strong) { c.save(); c.globalAlpha *= 0.55; }      // a relative that is not alive at this moment
-      const pic = m.pic ? m.pic() : null;    // a silhouette from the app, once it has loaded; the emoji until then
-      lastAt[m.key] = [q_[0], q_[1], r, m.emoji, !!pic, pic, m.mark];
       if (q_ !== p && (q_[0] !== p[0] || q_[1] !== p[1])) {
         c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q_[0], q_[1]); c.strokeStyle = 'rgba(60,34,10,0.7)'; c.lineWidth = 1; c.stroke();
         c.beginPath(); c.arc(p[0], p[1], 2, 0, 7); c.fillStyle = 'rgba(60,34,10,0.9)'; c.fill();
       }
-      c.beginPath(); c.arc(q_[0], q_[1], r, 0, 7);
-      c.fillStyle = strong ? 'rgba(255,246,216,0.98)' : 'rgba(247,233,196,0.92)'; c.fill();
-      c.lineWidth = strong ? 2 : 1; c.strokeStyle = strong ? 'rgba(190,60,20,0.95)' : 'rgba(70,40,12,0.8)'; c.stroke();
-      if (pic) {                                // fitted so its corners stay inside the disc: long shapes use the full width
-        const a = pic.width / pic.height, h = 1.74 * r / Math.sqrt(a * a + 1), w = a * h;
-        c.drawImage(pic, q_[0] - w / 2, q_[1] - h / 2, w, h);
-      } else if (m.mark) markText(c, m.mark, q_[0], q_[1], r);    // no picture: a lettered roundel, as on a printed map
-      else glyph(c, m.emoji, q_[0], q_[1] + r * 0.08, r * 1.25);
+      disc(m, q_[0], q_[1], r, strong);
       if (m.dim && !strong) c.restore();
       if (m.tag) text(c, m.tag, q_[0], q_[1] + r + 6 * zs, 8.5 * zs, { align: 'center', spacing: 0.2, weight: 700, haloW: 3, font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
       if (grow < 1) c.restore();
@@ -2979,7 +3043,22 @@ void main() {
       }
     }
     const walking = faunaShow() >= 0.5 ? new Set(faunaAt.map(g => g.f.key)) : null;   // their animals stand in for these pins, named
-    for (const m of layers.markers) { if (m === sel || (walking && walking.has(m.key))) continue; for (const s of m.sites) { if (medal(m, s.at, false)) break; } }
+    panels.length = 0;
+    const groups = [];
+    for (const m of layers.markers) {
+      if (m === sel || (walking && walking.has(m.key))) continue;
+      let site = null, p = null;
+      for (const s of m.sites) { const q = project(locate(s.at, t)); if (q && inView(q[0], q[1], -16)) { site = s; p = q; break; } }
+      if (!p) continue;
+      if (m.tag) { medal(m, site.at, false); continue; }    // (family branches through time: each keeps its own disc and its age)
+      let g = groups.find(g => Math.hypot(g.x - p[0], g.y - p[1]) < R0 * 2.1);
+      if (!g) groups.push(g = { x: p[0], y: p[1], items: [] });
+      g.items.push([m, site]);
+    }
+    for (const g of groups) {
+      if (g.items.length > 1 && miniPanel(g)) continue;
+      for (const [m] of g.items) { for (const s of m.sites) { if (medal(m, s.at, false)) break; } }   // alone, or no room for a panel: as before
+    }
     // where animals would not fit: a badge with how many more are here — tap it to zoom in
     for (const k in crowd) {
       const cr = crowd[k], bx = cr.x + R0 * 0.2, by = cr.y - R0 * 1.5, br = 8.5 * zs, tx = '+' + cr.n;
@@ -3618,6 +3697,7 @@ void main() {
     },
     /* share of the map's sheet the land layer covers, sampled on a coarse grid (tests) */
     _pins() { return Object.fromEntries(Object.entries(lastAt).map(([k, a]) => [k, a[4]])); },
+    _panels: () => panels.map(p => ({ ...p })),
     _landFrac() { const d = lctx.getImageData(0, 0, land.width, land.height).data, w = land.width; let n = 0, k = 0; for (let y = 4; y < land.height; y += 16) for (let x = 4; x < w; x += 16) { const sx = x / dpr, sy = y / dpr; const ll = proj.invert && proj.invert([sx, sy]); if (!ll || !isFinite(ll[0]) || (mode === 'globe' && d3.geoDistance(ll, [-proj.rotate()[0], -proj.rotate()[1]]) > 1.5)) continue; n++; if (d[(y * w + x) * 4 + 3] > 128) k++; } return n ? k / n : 0; },
     _seaCheck() {                                   // every map: traced area against the pixels' area, for both outlines (tests)
       const area = r => { const c = []; for (let i = 0; i < r.length; i += 3) c.push([Math.atan2(r[i + 1], r[i]) * R2D, Math.asin(Math.max(-1, Math.min(1, r[i + 2]))) * R2D]); c.push(c[0]); return d3.geoArea({ type: 'Polygon', coordinates: [c] }); };

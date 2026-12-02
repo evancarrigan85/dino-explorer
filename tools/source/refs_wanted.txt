@@ -330,7 +330,7 @@ taagepera1997 | Taagepera | 1997 | Expansion and Contraction Patterns of Large P
 turchin2006 | Turchin | 2006 | East-West Orientation of Historical Empires and Modern States | m:history, k:egypt-kingdom, k:shang, k:assyria, k:gupta, k:aksum, k:carolingian, k:mali
 weiss1993 | Weiss | 1993 | The Genesis and Collapse of Third Millennium North Mesopotamian Civilization | k:akkad, v:drought
 kennett2012 | Kennett | 2012 | Development and Disintegration of Maya Political Systems in Response to Climate Change | k:maya
-spyrou2022 | Spyrou | 2022 | The source of the Black Death in fourteenth-century central Eurasia | k:mongol
+spyrou2022 | Spyrou | 2022 | The source of the Black Death in fourteenth-century central Eurasia | k:mongol, n:blackdeath
 mann1997 | Mann | 1997 | A Sign in the Sky: Dating the League of the Haudenosaunee | k:haudenosaunee
 peoples2016 | Peoples | 2016 | Hunter-Gatherers and the Origins of Religion | b:spirits
 martinon2021 | Martinón-Torres | 2021 | Earliest known human burial in Africa | b:spirits
@@ -669,3 +669,26 @@ oviatt2015 | Oviatt | 2015 | Chronology of Lake Bonneville, 30,000 to 10,000 yr 
 adams2019 | Adams | 2019 | Late Pleistocene to present lake-level fluctuations at Pyramid and Winnemucca lakes, Nevada, USA | m:lakes
 reeves2008 | Reeves | 2008 | The sedimentary record of palaeoenvironments and sea-level change in the Gulf of Carpentaria, Australia, through the last glacial cycle | m:lakes
 rayadams2001 | Ray | 2001 | A GIS-based Vegetation Map of the World at the Last Glacial Maximum (25,000-15,000 BP) | m:landcover
+ortmann2013 | Ortmann | 2013 | Building Mound A at Poverty Point, Louisiana: Monumental public architecture, ritual practice, and implications for hunter-gatherer complexity | w:poverty-point
+herrmann2014 | Herrmann | 2014 | A new multistage construction chronology for the Great Serpent Mound, USA | w:serpent-mound
+hively1982 | Hively | 1982 | Geometry and astronomy in prehistoric Ohio | w:newark
+kennett2017 | Kennett | 2017 | Archaeogenomic evidence reveals prehistoric matrilineal dynasty | c:ancestral-puebloans
+plog2010 | Plog | 2010 | Hierarchy and social inequality in the American Southwest, A.D. 800–1200 | c:ancestral-puebloans
+bocinsky2014 | Bocinsky | 2014 | A 2,000-year reconstruction of the rain-fed maize agricultural niche in the US Southwest | c:ancestral-puebloans
+watson2015 | Watson | 2015 | Early procurement of scarlet macaws and the emergence of social complexity in Chaco Canyon, NM | r:turquoise, c:ancestral-puebloans
+rodriguez2006 | Rodríguez Martínez | 2006 | Oldest writing in the New World | c:olmec |  | Rodríguez Martínez
+canuto2018 | Canuto | 2018 | Ancient lowland Maya complexity as revealed by airborne laser scanning of northern Guatemala | w:tikal, k:maya
+kolata1986 | Kolata | 1986 | The agricultural foundations of the Tiwanaku state: a view from the heartland | w:tiwanaku
+rostain2024 | Rostain | 2024 | Two thousand years of garden urbanism in the Upper Amazon | c:amazon-cities
+prumers2022 | Prümers | 2022 | Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon | c:amazon-cities
+heckenberger2003 | Heckenberger | 2003 | Amazonia 1492: pristine forest or cultural parkland? | c:amazon-cities
+mcniven2012 | McNiven | 2012 | Dating Aboriginal stone-walled fishtraps at Lake Condah, southeast Australia | c:budj-bim
+graafstal2018 | Graafstal | 2018 | What happened in the summer of A.D. 122? Hadrian on the British frontier – archaeology, epigraphy and historical agency | w:hadrians-wall
+nokandeh2006 | Nokandeh | 2006 | Linear barriers of northern Iran: the Great Wall of Gorgan and the Wall of Tammishe | w:gorgan-wall
+desoto2025 | de Soto | 2025 | Itiner-e: a high-resolution dataset of roads of the Roman Empire | w:roman-roads
+kaniewski2013 | Kaniewski | 2013 | Environmental roots of the Late Bronze Age crisis | n:bronzecollapse
+sigl2015 | Sigl | 2015 | Timing and climate forcing of volcanic eruptions for the past 2,500 years | n:ad536
+kuitems2022 | Kuitems | 2022 | Evidence for European presence in the Americas in AD 1021 | n:vinland
+koch2019 | Koch | 2019 | Earth system impacts of the European arrival and Great Dying in the Americas after 1492 | n:greatdying
+nunn2010 | Nunn | 2010 | The Columbian Exchange: A History of Disease, Food, and Ideas | n:columbian
+waters2016 | Waters | 2016 | The Anthropocene is functionally and stratigraphically distinct from the Holocene | n:anthropocene

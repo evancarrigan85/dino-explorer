@@ -573,6 +573,26 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('ice-age vegetation: 20,000 years ago the land is coloured from Ray & Adams (2001); Germany grew something, the pin card says what, and the key says so', r.iv.fade === 1 && r.iv.classes >= 20 && r.iv.drawn >= 20 && !!r.germany && !!r.amazon && r.none === null && /What grew here then/.test(r.pin) && /last ice age/.test(r.keyIv), JSON.stringify(r)); }
   ok('Green Sahara and ice-age vegetation: “How this map is made” explains both, with their papers and how sure they are', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText, src = srcHTML('m:landcover');
     return /The Green Sahara/.test(t) && /Hoelzmann/.test(t) && /The world in the last ice age/.test(t) && /preliminary/.test(t) && /Hoelzmann/.test(src) && /Ray/.test(src) && /deMenocal/.test(src); }));
+  // animals sharing a spot share one mini panel (Evan, Dec 2026: "animal cluster icons can maybe show as a unified mini panel")
+  { const r = await p.evaluate(async () => { closeFact(); switchTab('life'); S.sel = null; WorldMap.select(null); setTime(150); WorldMap.setMode('flat'); WorldMap.resetView(); await new Promise(r => setTimeout(r, 900)); WorldMap._draw();
+      const P = WorldMap._panels(), cv = document.getElementById('mapCanvas').getBoundingClientRect(); return { P: P.map(p => ({ n: p.n, head: p.head, icons: p.icons.length, first: p.icons[0], keys: p.keys.length })), left: cv.left, top: cv.top }; });
+    ok('clusters: animals sharing a spot share one mini panel, named for the place when most of them share it, every animal one tap away', r.P.length >= 1 && r.P.some(p => p.n >= 3) && r.P.every(p => p.keys === p.n && p.icons === Math.min(p.n, p.n > 8 ? 7 : 8)) && r.P.some(p => /Tendaguru/.test(p.head)), JSON.stringify(r.P));
+    const f = r.P.find(p => p.first) && r.P.find(p => p.first).first;
+    if (f) { await p.mouse.click(r.left + f[0], r.top + f[1]); await p.waitForTimeout(500); }
+    ok('clusters: tapping an animal in a panel opens that animal', !!f && await p.evaluate(k => S.sel === k, f[2]), JSON.stringify([f, await p.evaluate(() => S.sel)]));
+    await p.evaluate(() => { S.sel = null; WorldMap.select(null); renderPanel(); }); }
+  // the last 5,000 years: walls and roads on the map, Indigenous peoples' places and works, and the timeline's events, each with its papers
+  ok('history: walls and roads are drawn along their courses with their own symbols, and their cards say the course is a sketch', await p.evaluate(() => {
+    setTime(tOfYear(150)); switchTab('humans'); const L = histRoutes(); const walls = L.filter(l => l.style === 'wall'), roads = L.filter(l => l.style === 'road');
+    const card = workHTML(WRK['hadrians-wall']); switchTab('life'); setTime(150);
+    return walls.some(l => l.key === 'wk:hadrians-wall') && walls.some(l => l.key === 'wk:greatwall') && roads.some(l => l.key === 'wk:roman-roads') && /sketched through its main points/.test(card) && /Graafstal/.test(srcHTML('w:hadrians-wall')) && /de Soto/.test(srcHTML('w:roman-roads')) && /Nokandeh/.test(srcHTML('w:gorgan-wall')); }));
+  ok('history: the Indigenous peoples of the Americas and Australia — places, works and ways of life — each with verified papers', await p.evaluate(() => {
+    const c = id => CULTURES.some(x => x.id === id), w = id => WORKS.some(x => x.id === id), src = (k, re) => re.test(srcHTML(k));
+    return c('budj-bim') && c('olmec') && c('amazon-cities') && c('ancestral-puebloans') && w('poverty-point') && w('serpent-mound') && w('newark') && w('tikal') && w('tiwanaku') && w('chaco-road') && TRADE.some(r => r.id === 'turquoise') && TRADE.some(r => r.id === 'hopewell')
+      && src('c:budj-bim', /McNiven/) && src('c:olmec', /Rodríguez/) && src('c:amazon-cities', /Rostain/) && src('c:amazon-cities', /Prümers/) && src('c:ancestral-puebloans', /Kennett/) && src('w:poverty-point', /Ortmann/) && src('w:serpent-mound', /Herrmann/) && src('w:tikal', /Canuto/) && src('w:tiwanaku', /Kolata/) && src('r:turquoise', /Watson/); }));
+  ok('history: the timeline marks the last 5,000 years — writing to the Great Acceleration — and its new events carry their papers', await p.evaluate(() => {
+    const ids = ['bronzecollapse', 'ad536', 'vinland', 'blackdeath', 'columbian', 'greatdying', 'anthropocene'], recent = EVENTS.filter(e => e[0] <= 0.0052);
+    return recent.length >= 25 && ids.every(id => EVENTS.some(e => e[5] === id) && /<a /.test(srcHTML('n:' + id))) && /Koch/.test(srcHTML('n:greatdying')) && /Kuitems/.test(srcHTML('n:vinland')); }));
   // the great lakes of the past (tools/build_lakes.py; Evan, 1 Dec 2026: "Was there African inland seas in last million years?"):
   // Lake Mega-Chad at its 325 m overflow 11,500–5,000 years ago, falling in steps to ~4,700, and a 290 m lake about 3,000 years ago
   { const r = await p.evaluate(async () => {
