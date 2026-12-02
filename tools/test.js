@@ -546,6 +546,29 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
         const lx = Math.min(L.width - 1, Math.round((x + 0.5) * k)), ly = Math.min(L.height - 1, Math.round((y + 0.5) * k)); if (ld[(ly * L.width + lx) * 4 + 3] > 250) onLand++; }
       WorldMap.resetView(); WorldMap.setMotion(true); return { line, onLand, w }; });
     ok('waterlines: fine lines follow the coasts out to sea (100 Ma, North America and its seaway), as on engraved atlases, and never touch the land', r.w.key && r.line > 3000 && r.onLand <= r.line * 0.01, JSON.stringify(r)); }
+  // the coast is today's until the evidence says otherwise (Evan, Dec 2026: "how it instantly switches over to a simpler model ... I
+  // think the coastlines were probably stable for a lot longer back in time"): past 4 Ma the map keeps today's coast and cuts in only
+  // what the map of the time changes by more than a pixel (seaPatches); measured on the maps, 97% of the coast 5 Myr ago is within a
+  // pixel of today's. Across the old switch Africa's land changed 4.4% and South America's 6.2%; now 1.4% and 2.2%
+  { const r = await p.evaluate(async () => {
+      closeFact(); WorldMap.setMotion(false); switchTab('geo'); WorldMap.setMode('flat');
+      const change = async (lon, lat) => {
+        WorldMap.resetView(); const cv = WorldMap._ctx().canvas; WorldMap.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 3); WorldMap.lookAtLL(lon, lat);
+        const grab = async t => { setTime(t); await new Promise(r => setTimeout(r, 900)); WorldMap._draw(); const L = WorldMap._landCanvas(); return L.getContext('2d').getImageData(0, 0, L.width, L.height).data; };
+        const a = await grab(3.9), b = await grab(4.1); let land = 0, diff = 0;
+        for (let i = 3; i < a.length; i += 16) { const A = a[i] > 128, B = b[i] > 128; if (A || B) land++; if (A !== B) diff++; }
+        return diff / land; };
+      const africa = await change(20, 0), samerica = await change(-60, -15);
+      const pts = { Lisbon: [38.72, -9.14], 'Cape Town': [-33.92, 18.42], Naples: [40.85, 14.27], Athens: [37.98, 23.73] };
+      const sea = Object.fromEntries(Object.entries(pts).map(([k, [la, lo]]) => [k, [WorldMap.seaAt(la, lo, 10, 'maps'), WorldMap.seaAt(la, lo, 10)]]));
+      const p5 = WorldMap._patches(5), p90 = WorldMap._patches(90), p450 = WorldMap._patches(450), wis = WorldMap.seaAt(38.5, -98.5, 90);
+      WorldMap.resetView(); WorldMap.setMotion(true); switchTab('life'); setTime(150);
+      return { africa, samerica, sea, p5, p90, p450, wis, note: document.getElementById('mapAbout').innerText };
+    });
+    ok('coast: going back past 4 million years the coast no longer jumps to the 1° maps — today’s stays, with what the map of the time changes cut in', r.africa < 0.03 && r.samerica < 0.035 && r.p5.hyb && r.p5.sp + r.p5.lp < r.p90.sp + r.p90.lp && !r.p450.hyb, JSON.stringify({ africa: r.africa, samerica: r.samerica, p5: r.p5, p90: r.p90 }));
+    ok('coast: coastal cities the 1° maps put in the sea 10 million years ago are on land, as drawn — and the Western Interior Seaway still covers Kansas at 90 Ma', Object.values(r.sea).every(([m, d]) => m === 'sea' && d === 'land') && r.wis === 'sea', JSON.stringify(r.sea) + ' ' + r.wis);
+    ok('coast: “How this map is made” says the coast is today’s until the evidence says otherwise, and how much of its detail is kept how far back', /today’s until the evidence says otherwise/.test(r.note) && /23 million years/.test(r.note) && /97%/.test(r.note), '');
+  }
   { const r = await p.evaluate(async () => { closeFact(); WorldMap.setMotion(false); setTime(60); WorldMap.setMode('flat'); WorldMap.resetView(); const cv = WorldMap._ctx().canvas;
       WorldMap.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 9); WorldMap.lookAt(WorldMap.attach(16, 3, 60)); await new Promise(r => setTimeout(r, 2600)); WorldMap._draw(); const near = WorldMap._water().shells;
       WorldMap.resetView(); await new Promise(r => setTimeout(r, 300)); WorldMap._draw(); const far = WorldMap._water().shells; WorldMap.setMotion(true);

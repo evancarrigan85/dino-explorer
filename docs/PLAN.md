@@ -238,6 +238,23 @@ click on a smaller icon it pops up”):
   For the nations: before 1700 nothing is shown; a sourced map of where nations lived at contact (and the removals) would let the map go
   further back. For the cities: the records' gaps in the Americas and Africa could be filled only from archaeology, city by city.
 
+**Done 2 Dec** (Evan: “the coastlines when we go back in time, how it instantly switches over to a simpler model. Like, I think the
+coastlines were probably stable for a lot longer back in time… How can we solve this?”):
+- *What it was*: at 4 Ma (the middle of the seas maps' fade-in) the land was swapped wholesale for the maps' 1° outlines — every
+  fjord, estuary and island of Britain, Ireland, Italy and the Baltic replaced by 100 km blocks.
+- *What the maps say* (`seas-data.js`, cell by cell on the same crust, against the maps' own 0 Ma): the coast within one pixel of
+  today's — 96.7% at 5 Ma, 95.8% at 10, 91.3% at 20, 86.7% at 30, 86.6% at 40, 73.2% at 50 (the warm Eocene seas), 80–84% at 60–70,
+  58.5% at 80–90 (the Cretaceous high sea), 50–70% before. Evan's intuition holds for tens of millions of years.
+- *The fix*: today's coast stays as the base and the map of the time cuts in only what it changes by more than a pixel (seaways,
+  flooded plains, exposed shelves, straits not yet open), back to 405 Ma; detail eases with age (full for 23 Myr, ~30 km to 66 Ma,
+  ~90 km before), because fine coastal shapes are young. Seams that plate motion opens between pieces of today's land are closed
+  from the map's own land. The pin card's sea answer follows the land as drawn (Lisbon, Cape Town, Naples, Athens at 10 Ma: the 1°
+  pixels say sea, today's coast says land). Across 4 Ma the land changes 1.4% in Africa (was 4.4%), 2.2% in South America (was 6.2%);
+  what still changes is the maps' own content (Australia joined to New Guinea over the Arafura shelf at 5 Ma, the Baltic sea).
+- Checks 407 + 126 app; benchmark unchanged; `tools/perf` on a par or better (phone drag 50 → 54, zoom 40 → 45, scrub 41 → 40,
+  play 33 → 32 fps, within the run-to-run spread). Not changed: the close-up coast tiles still stop where sea level falls more than
+  2 m below today's (~6,500 years ago), because the shore then truly moved.
+
 **Next: the missing waters and landscapes** (Evan, 1 Dec 2026: “seems like many major rivers and lakes and marshes and wetlands and
 forests and plains are missing”). What the map has now, and the gap, era by era:
 | Era | Has | Missing |
@@ -1107,6 +1124,30 @@ Then (steps 2 and the scene are done; 1 and 4 are next):
      - Record the score in the benchmark as a tracked number, not a ratchet: it measures the model, not us.
 - **Rejected for now.** The PANALESIS atlas (Zenodo 19134591) is under review and is built on a different
   plate model. Guo 2026 (vegetation since plants reached land) does not include its model output.
+
+## Release 14 — The atlas as a book: the plate, the entry, the binding (proposed 2 Dec 2026; not started)
+
+Evan, 2 Dec: “What about famous atlas prints, famous dinosaur encyclopedias, famous book bindings, presentation styles, but also infused
+with our current capabilities and ability to kind of like change the way that we look at things with our technology?” The atlas already
+borrows its painting (Knight, Zallinger, Burian, De la Beche) and its map conventions (waterlines, atlas lettering, town marks). What it
+has not borrowed is **the book**: the way a great atlas or encyclopedia hands a reader the world, one plate at a time. Recommended, in
+this order (each is original design after a tradition, never a copy of one book):
+1. **The plate** (after the great physical atlases: Berghaus's *Physikalischer Atlas*, 1838–48; Keith Johnston's *Physical Atlas*,
+   1848; Stieler's *Hand-Atlas*; Bartholomew's layer colouring): each moment is a numbered plate — the 109 seas maps are 109 plates —
+   with an engraved double rule, the title cartouche the map already has, a scale bar, the key in the margin, and an engraver's line
+   naming whose data drew it (“Coasts after Scotese & Wright 2018 · plates after Merdith et al. 2021”). What print could not do: the
+   plate re-engraves itself as time moves, and every line on it opens its evidence.
+2. **The entry** (after the illustrated encyclopedias and museum guides: Augusta & Burian's plates, the cut-away and labelled spreads
+   of the 1980s–90s): each animal card as a spread — the animal to scale beside a child of the reader's own height (entered once, kept
+   on the device), vital numbers, “How do we know?” as a margin note, “Found by” with the people's names, and the bones actually found
+   shown as a tissue overlay (documented / inferred / imagined, as the paintings already do).
+3. **The binding** (after publishers' cloth bindings stamped in gilt, marbled endpapers, the ribbon marker, tissue guards over plates,
+   and the volvelle — the turning paper disc that was a book's computer, as in Apian's *Astronomicum Caesareum*, 1540): the new app
+   opens like a book — a gilt-stamped cover of our own design; endpapers that are the world on the day it is opened, the reader's town
+   marked; a bookplate with the reader's name (kept on the device only); the ribbon keeps their place in time; the tissue guard is the
+   “How sure are we?” layer lifted off a painting; the timeline as a volvelle-like dial on phones.
+Ship the plate first: it changes every screen, reuses what exists, and is mostly framing and type. The binding belongs to the new app's
+home (`docs/REBUILD.md`).
 
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)
 

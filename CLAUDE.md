@@ -149,11 +149,22 @@ builds, passes the checks and has been looked at.
   (`seas-data.js`, from the Scotese & Wright 2018 PaleoDEMs — coast and shelf edge — and Kocsis &
   Scotese 2021 — blue ripples for land the sea reached at its highest; soft spots with a shell where sea creatures’ own fossils
   show a sea both maps leave dry, `seas-fossil-data.js` from `tools/build_fossil_seas.py`, e.g. the Trans-Saharan Seaway), one map every 5 Myr, carried on
-  our plates and traced into outlines in the page. There the land is the mapped land, not today's
-  coast, and the coast ink is the edge of the land as drawn; a dotted line shows today's coast (after
-  410 Ma). `WorldMap.seaAt()` and `seaShare()` answer “was this place under the sea?” and “how much
-  of the continents was?” (`seaAt(lat, lon, t, 'maps')`: the coast maps without the fossil spots — the bench uses it, so
-  the sea drawn from fossils is never scored against fossils; `seaFossils()` says which digs and kinds). The Geology tab charts it.
+  our plates and traced into outlines in the page. **The coast is today's until the evidence says otherwise** (Evan, 2 Dec 2026:
+  “it instantly switches over to a simpler model… the coastlines were probably stable for a lot longer”): from 4 Ma (the maps' fade
+  midpoint) back to 405 Ma the land is today's coast, carried on its plates, with only what the map of the time changes by more
+  than a pixel cut in (`seaPatches`: sp, a sea over today's land; lp, land over today's sea — a difference counts when it reaches
+  two or more cells from today's coast, `SEA.D`; each piece grows a cell over ground it does not change; lc, the map's land beside
+  plate boundaries, closes the seams plate motion opens, and from 23 Ma the map's land within 2 px of today's closes the seams of
+  young seas, `seams`, never while time or a hand moves). Measured on the maps, 97% of the coast 5 Myr ago lies within a pixel of
+  today's, 87% at 30–40 Ma, 58% at 80–90 Ma. Today's base is the maps' own 0 Ma land with Hudson Bay and the Baltic plugged
+  (`SEA.B`, `seaBase`), so a map of the time that has sea there shows it. Detail eases with age (`landPath`: full for 23 Myr,
+  ~30 km to 66 Ma, ~90 km before). Before 405 Ma the land is the maps' own on the plate model's blocks. The sparse layers are
+  traced with `seaNear` (only cells near them belong to a plate) so the worker's cost barely grows. The coast ink is the edge of
+  the land as drawn; a dotted line shows today's coast (after 410 Ma). `WorldMap.seaAt()` and `seaShare()` answer “was this place
+  under the sea?” and “how much of the continents was?” — `seaAt` as the map draws it (a place on today's land is land unless a
+  piece of the map of the time covers it, `todayLand`), `seaAt(lat, lon, t, 'maps')` the coast maps alone, without the fossil
+  spots (the bench uses it, so the sea drawn from fossils is never scored against fossils); `seaFossils()` says which digs and
+  kinds; `_patches(t)` counts a map's pieces (tests). The Geology tab charts it.
   **Water is drawn as cartographers drew it**: waterlines (fine lines following every coast out to sea, `waterlines()`, decoration
   only, once per view and moment, never while a hand or the timeline moves), ripples for sea-at-times, the outlines corner-cut. Over the same span a **WebGL terrain layer**
   (`TER` in `engine.js`, data in `tiles/dem` from `build_dem.py`, Scotese & Wright 2018 PaleoDEMs)

@@ -244,6 +244,7 @@ const WorldMap = (() => {
         if (m.size) fos.set(+st, m);
       }
       Object.assign(SEA, { S, fam, val, cell, where, ids, fos, st: 'ready' });
+      seaBase();
       dirty = true; schedule();
       if (api.onSeas) api.onSeas();
     }).catch(() => { SEA.st = 'none'; });
@@ -358,14 +359,119 @@ const WorldMap = (() => {
       return (a0 > 2 * Math.PI) === hole && a > aFull * 0.4 && a < aFull * 2.5 ? r : full;
     }).filter(Boolean) })).filter(x => x.rings.length);
   }
+  /* Today's coast, corrected by the map of the time (Evan, Dec 2026: "I think the coastlines were probably stable for a lot longer
+     back in time"). Measured on these maps, cell by cell on the same crust: 97% of the coast 5 million years ago lies within one
+     ~1° pixel of today's, 91% at 20 Ma, 87% at 30–40 Ma, 73–84% through the rest of the Age of Mammals, 58% at 80–90 Ma, when
+     the sea stood highest. So where today's coasts are the base of the map (back to 405 Ma), the map keeps today's land and cuts
+     in only what the map of the time changes: a sea over today's land (sp) or land over today's sea (lp) that reaches two or
+     more cells from today's coast. A difference only a cell deep is each map's own wobble (every one was turned back to today's
+     positions on ~1° pixels) and today's coast stands. B: today's land on this grid, as the maps have it, with Hudson Bay and
+     the Baltic as land (the deep past plugs them, PLUGS), so that where a map of the time has sea there it shows; D: each
+     cell's distance in cells from today's coast. Self-contained: the tracing worker runs this same function. */
+  function seaPatches(V, B, Dd, F) {
+    const N = GW * GH, sp = new Uint8Array(N), lp = new Uint8Array(N), seen = new Uint8Array(N), q = new Int32Array(N);
+    for (const [out, want] of [[sp, 1], [lp, 0]]) {        // sp: today's land under the sea then; lp: today's sea that was land then
+      seen.fill(0);
+      const diff = g => B[g] === want && (V[g] >= 2) !== (want === 1);
+      for (let g0 = 0; g0 < N; g0++) {
+        if (seen[g0] || !diff(g0)) continue;
+        let h = 0, tl = 0, deep = false; q[tl++] = g0; seen[g0] = 1;
+        while (h < tl) {                                    // one piece of difference
+          const g = q[h++]; if (Dd[g] >= 2) deep = true;
+          const i = (g / GW) | 0, j = g - i * GW;
+          const nb = [i > 0 ? g - GW : -1, i < GH - 1 ? g + GW : -1, i * GW + (j + 1) % GW, i * GW + (j + GW - 1) % GW];
+          for (const n of nb) if (n >= 0 && !seen[n] && diff(n)) { seen[n] = 1; q[tl++] = n; }
+        }
+        if (deep) for (let k = 0; k < tl; k++) out[q[k]] = 1;
+      }
+      // each kept piece reaches one cell further where that changes nothing (a sea over water that was water anyway, land over land
+      // that was land), so no sliver of today's coast is left standing between its smooth outline and today's shore
+      const grow = [];
+      for (let g = 0; g < N; g++) {
+        if (out[g]) continue;
+        const i = (g / GW) | 0, j = g - i * GW;
+        if (B[g] === want || (V[g] >= 2) !== (want === 0)) continue;     // (sp grows only over then-and-now water, lp over then-and-now land)
+        let near = false;
+        for (let di = -1; di <= 1 && !near; di++) for (let dj = -1; dj <= 1; dj++) {
+          const ii = i + di; if (ii < 0 || ii >= GH) continue;
+          if (out[ii * GW + (j + dj + GW) % GW]) { near = true; break; }
+        }
+        if (near) grow.push(g);
+      }
+      for (const g of grow) out[g] = 1;
+    }
+    // lc: the map's land over today's land beside a plate boundary, well inside (two or more cells from today's coast, or with land
+    // then all round it): it closes the seams that plate motion opens between pieces of today's land, and never reaches today's coast
+    const lc = new Uint8Array(N);
+    for (let i = 1; i < GH - 1; i++) for (let j = 0; j < GW; j++) {
+      const g = i * GW + j; if (V[g] < 2 || B[g] !== 1 || F[g] < 0) continue;
+      let seam = false;
+      for (let di = -1; di <= 1 && !seam; di++) for (let dj = -1; dj <= 1; dj++) { const f = F[(i + di) * GW + (j + dj + GW) % GW]; if (f >= 0 && f !== F[g]) { seam = true; break; } }
+      if (!seam) continue;
+      let all = Dd[g] >= 2;
+      if (!all) { all = true; for (let di = -1; di <= 1 && all; di++) for (let dj = -1; dj <= 1; dj++) if (V[(i + di) * GW + (j + dj + GW) % GW] < 2) { all = false; break; } }
+      if (all) lc[g] = 1;
+    }
+    return { sp, lp, lc };
+  }
+  // a sparse layer's plates: cells more than two from any cell that is in belong to no plate, so the tracer's patch for each plate
+  // covers only where the layer is (its own rules then close every outline, as for the full layers). Self-contained (the worker)
+  function seaNear(F, m) {
+    const N = GW * GH, out = new Int16Array(N).fill(-1);
+    for (let g = 0; g < N; g++) {
+      if (!m[g]) continue;
+      const i = (g / GW) | 0, j = g - i * GW;
+      for (let di = -2; di <= 2; di++) { const ii = i + di; if (ii < 0 || ii >= GH) continue; for (let dj = -2; dj <= 2; dj++) { const h = ii * GW + (j + dj + GW) % GW; out[h] = F[h]; } }
+    }
+    return out;
+  }
+  function seaBase() {
+    const N = GW * GH, B = new Uint8Array(N), Dd = new Uint8Array(N).fill(255), q = new Int32Array(N);
+    for (let g = 0; g < N; g++) { const k = SEA.cell[g]; B[g] = k >= 0 && SEA.val[k * SEA.S] >= 2 ? 1 : 0; }
+    for (const P of PLUGS) {                                // (grid points: row i at 90 - i°, column j at -179.5 + j°)
+      const r = P.ring; let lo0 = 999, lo1 = -999, la0 = 999, la1 = -999;
+      for (const [lo, la] of r) { lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); la0 = Math.min(la0, la); la1 = Math.max(la1, la); }
+      for (let i = Math.max(0, Math.floor(90 - la1)); i <= Math.min(GH - 1, Math.ceil(90 - la0)); i++) for (let j = Math.max(0, Math.floor(lo0 + 179.5)); j <= Math.min(GW - 1, Math.ceil(lo1 + 179.5)); j++) {
+        const x = -179.5 + j, y = 90 - i; let c = false;
+        for (let a = 0, b = r.length - 1; a < r.length; b = a++) if ((r[a][1] > y) !== (r[b][1] > y) && x < r[b][0] + (y - r[b][1]) * (r[a][0] - r[b][0]) / (r[a][1] - r[b][1])) c = !c;
+        if (c) B[i * GW + j] = 1;
+      }
+    }
+    let tl = 0, h = 0;
+    const nbs = g => { const i = (g / GW) | 0, j = g - i * GW; return [i > 0 ? g - GW : -1, i < GH - 1 ? g + GW : -1, i * GW + (j + 1) % GW, i * GW + (j + GW - 1) % GW]; };
+    for (let g = 0; g < N; g++) if (nbs(g).some(n => n >= 0 && B[n] !== B[g])) { Dd[g] = 1; q[tl++] = g; }
+    while (h < tl) { const g = q[h++]; for (const n of nbs(g)) if (n >= 0 && B[n] === B[g] && Dd[n] === 255) { Dd[n] = Math.min(254, Dd[g] + 1); q[tl++] = n; } }
+    SEA.B = B; SEA.D = Dd; SEA.pg = new Map();
+  }
+  const HYB_T = 405;                                   // (before this the base is the plate model's own blocks, not today's coasts)
+  // today's land at a present-day place, as the deep past's map has it: its small lakes filled, a great enclosed sea (the Caspian)
+  // left as water, Hudson Bay and the Baltic plugged (landPath with fill)
+  function todayLand(lat, lon) {
+    const v = toXYZ(lat, lon);
+    for (const P of PLUGS) if (ringContains(P.flat || (P.flat = Float32Array.from(P.xyz.flat())), v)) return true;
+    for (const q of polys) {
+      const [a, b, c] = q.c; if (a * v[0] + b * v[1] + c * v[2] < q.cosr - 0.02 || !ringContains(q.rings[0], v)) continue;
+      const big = q.bigHole || (q.bigHole = q.rings.map((r, i) => i > 0 && holeArea(r) > BIG_HOLE));
+      if (!q.rings.some((r, i) => big[i] && ringContains(r, v))) return true;
+    }
+    return false;
+  }
+  function seaPatchesAt(s) {                           // the patches of one map, for questions about a place (seaAt)
+    const c = SEA.cache.get(s); if (c && c.spg) return { sp: c.spg, lp: c.lpg };
+    let P = SEA.pg.get(s); if (P) return P;
+    const N = GW * GH, V = new Uint8Array(N), F = new Int16Array(N).fill(-1);
+    for (let g = 0; g < N; g++) { const k = SEA.cell[g]; if (k >= 0) { V[g] = SEA.val[k * SEA.S + s]; F[g] = SEA.fam[k]; } }
+    P = seaPatches(V, SEA.B, SEA.D, F); if (SEA.pg.size > 30) SEA.pg.delete(SEA.pg.keys().next().value); SEA.pg.set(s, P); return P;
+  }
   function seaStage(s) {
     let c = SEA.cache.get(s); if (c) return c;
     const N = GW * GH, V = new Uint8Array(N), F = new Int16Array(N).fill(-1), S = SEA.S;
     for (let g = 0; g < N; g++) { const k = SEA.cell[g]; if (k < 0) continue; V[g] = SEA.val[k * S + s]; F[g] = SEA.fam[k]; }
     // M: the continent and its drowned edge (1–3); L: land (2–3); R: land the sea reached at its highest (3)
     const lods = a => { const x = [null]; x.raw = a; return x; };
-    const M = seaTrace(V, F, 1), L = seaTrace(V, F, 2), R = seaTrace(V, F, 3);
-    return seaKeep(s, { M: lods(M), L: lods(L), R: lods(R) });   // thinner copies are made from the raw trace when a view first asks for them
+    const M = seaTrace(V, F, 1), L = seaTrace(V, F, 2), R = seaTrace(V, F, 3), P = seaPatches(V, SEA.B, SEA.D, F);
+    const sparse = m => lods(seaTrace(m, seaNear(F, m), 1));
+    return seaKeep(s, { M: lods(M), L: lods(L), R: lods(R), SP: sparse(P.sp), LP: sparse(P.lp), LC: sparse(P.lc), spg: P.sp, lpg: P.lp });   // thinner copies are made from the raw trace when a view first asks for them
   }
   function seaKeep(s, c) {
     if (SEA.cache.size > 30) SEA.cache.delete(SEA.cache.keys().next().value);
@@ -384,7 +490,7 @@ const WorldMap = (() => {
     if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) { SW.failed = true; return null; }
     try {
       const src = 'const GW = ' + GW + ', GH = ' + GH + ', SK = GW * GH * 2, sNext = new Int32Array(SK), sStamp = new Int32Array(SK), sPt = new Float32Array(SK * 3);\n' +
-        'let sRun = 0; const SEA = {}; let D = null;\n' + seaTrace.toString() + '\n' + thinRing.toString() + '\n' + seaThin.toString() + '\n' +
+        'let sRun = 0; const SEA = {}; let D = null;\n' + seaTrace.toString() + '\n' + thinRing.toString() + '\n' + seaThin.toString() + '\n' + seaPatches.toString() + '\n' + seaNear.toString() + '\n' +
         // d3.geoArea of one ring, as d3-geo computes it (area.js), for the thinning's safety check
         'const d3 = { geoArea(o) { const c = o.coordinates[0], R = Math.PI / 180, Q = Math.PI / 4; let sum = 0, l0, cp0, sp0;\n' +
         '  for (let i = 0; i < c.length; i++) { let l = c[i][0] * R, f = c[i][1] * R / 2 + Q; const cp = Math.cos(f), sp = Math.sin(f);\n' +
@@ -395,18 +501,19 @@ const WorldMap = (() => {
         '  const s = m.s, N = GW * GH, V = new Uint8Array(N), F = new Int16Array(N).fill(-1), S = D.S;\n' +
         '  for (let g = 0; g < N; g++) { const k = D.cell[g]; if (k < 0) continue; V[g] = D.val[k * S + s]; F[g] = D.fam[k]; }\n' +
         '  const T = [1, 2, 3].map(lv => { const a = seaTrace(V, F, lv); return [a, seaThin(a, 0.3), seaThin(a, 0.8)]; }), tr = new Set();\n' +
-        '  for (const x of T) for (const y of x) for (const p of y) for (const r of p.rings) tr.add(r.buffer);\n' +
-        '  postMessage({ s, M: T[0], L: T[1], R: T[2] }, [...tr]); };';
+        '  const P = seaPatches(V, D.B, D.Dd, F), TP = [P.sp, P.lp, P.lc].map(g => { const a = seaTrace(g, seaNear(F, g), 1); return [a, seaThin(a, 0.3), seaThin(a, 0.8)]; });\n' +
+        '  for (const x of T.concat(TP)) for (const y of x) for (const p of y) for (const r of p.rings) tr.add(r.buffer);\n' +
+        '  postMessage({ s, M: T[0], L: T[1], R: T[2], SP: TP[0], LP: TP[1], LC: TP[2], spg: P.sp, lpg: P.lp }, [...tr, P.sp.buffer, P.lp.buffer]); };';
       const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
       w.onmessage = e => {
-        const { s, M, L, R } = e.data; SW.busy = -1; SW.made++;
+        const { s, M, L, R, SP, LP, LC, spg, lpg } = e.data; SW.busy = -1; SW.made++;
         const lods = x => { x.raw = x[0]; x[0] = null; return x; };           // the raw trace, and its two thinner copies already made
-        if (!SEA.cache.has(s)) seaKeep(s, { M: lods(M), L: lods(L), R: lods(R) });
+        if (!SEA.cache.has(s)) seaKeep(s, { M: lods(M), L: lods(L), R: lods(R), SP: lods(SP), LP: lods(LP), LC: lods(LC), spg, lpg });
         if (s === seaStep(time) && seaFade(time) > 0) { dirty = true; schedule(); }
         seaNext();
       };
       w.onerror = e => { if (e && e.preventDefault) e.preventDefault(); SW.failed = true; SW.w = null; SW.busy = -1; try { w.terminate(); } catch (x) {} dirty = true; schedule(); };
-      w.postMessage({ init: true, cell: SEA.cell, val: SEA.val, fam: SEA.fam, S: SEA.S });
+      w.postMessage({ init: true, cell: SEA.cell, val: SEA.val, fam: SEA.fam, S: SEA.S, B: SEA.B, Dd: SEA.D });
       SW.w = w;
     } catch (e) { SW.failed = true; SW.w = null; }
     return SW.w;
@@ -1602,7 +1709,7 @@ void main() {
   let wlCv = null, wlx = null, wlKey = '', wlMs = 0, wlOn = true, wlSeen = '', wlSeenAt = 0, wlTimer = 0;
   const WL_WAIT = 400;
   const WL = [[2.1, 0.46], [4.5, 0.36], [7.3, 0.27], [10.7, 0.2], [14.7, 0.14], [19.5, 0.09]];   // [CSS px from the coast, ink]
-  function waterlines(paths, key, holes) {            // holes: lakes in the land, where the lines run on inside
+  function waterlines(paths, key, holes, also) {      // holes: lakes in the land, where the lines run on inside; also: more land, as a picture
     // drawn at the page's own scale, not the screen's finer pixels (a quarter to a ninth of the work on a sharp screen): hair lines
     // come out a little soft, as ink on paper does
     const ws = Math.min(dpr, 1.25), cw = Math.round(W * ws), ch = Math.round(H * ws);
@@ -1622,6 +1729,7 @@ void main() {
     if (holes) { x.save(); const cp = new Path2D(); cp.rect(-10, -10, W + 20, H + 20); cp.addPath(holes); x.clip(cp, 'evenodd'); }   // the land, less its lakes
     for (const p of paths) x.fill(p);
     if (holes) x.restore();
+    if (also) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(also, 0, 0, cw, ch); }
     x.globalCompositeOperation = 'source-over';
     wlMs = performance.now() - t0;
     return wlCv;
@@ -1670,6 +1778,7 @@ void main() {
       fosMarks++;
     }
   }
+  let gapCv = null, gpx = null;                        // (the seams of today's land, filled from the map of the time)
   let snap = null, snapCv = null, viewDirty = false, settle = 0, iceOff = false, hideBox = null, inkCv = null, ictx = null, todayCv = null, tdx = null, dotPat = null, terMask = null, tmx = null, reachPat = null;
   const inHide = p => { if (!hideBox) return false; const lo = Math.atan2(p.c[1], p.c[0]) * R2D, la = Math.asin(p.c[2]) * R2D; return lo >= hideBox[0] && lo <= hideBox[2] && la >= hideBox[1] && la <= hideBox[3]; };
   const fxHelp = {
@@ -1732,9 +1841,11 @@ void main() {
   function landPath(t, fill = false) {
     const path = new Path2D(); sink.p = path;
     const st = proj.stream(sink);
-    // pick the coarsest outline whose error stays under about a pixel
+    // pick the coarsest outline whose error stays under about a pixel — and the further back, the less of today's fine shape is
+    // kept, however close you come: all of it for the last 23 million years, smoothed to ~30 km through the rest of the Age of
+    // Mammals, to ~90 km before it (the fjords, capes and spits of today's coast are young; nothing says what those coasts had)
     const pxPerDeg = proj.scale() * D2R * (mode === 'flat' ? 0.86 : 1);
-    const lod = 0.8 * pxPerDeg <= 1.15 ? 2 : 0.3 * pxPerDeg <= 1.15 ? 1 : 0;
+    const lod = Math.max(0.8 * pxPerDeg <= 1.15 ? 2 : 0.3 * pxPerDeg <= 1.15 ? 1 : 0, t < 23 ? 0 : t < 66 ? 1 : 2);
     for (const p of polys) {
       if (!visible(p, t) || inHide(p)) continue;
       const rings_ = p.lod[lod]; if (!rings_.length) continue;
@@ -1803,9 +1914,15 @@ void main() {
     const pxPerDeg = proj.scale() * D2R * (mode === 'flat' ? 0.86 : 1);      // the same choice of detail as the land
     const lod = 0.8 * pxPerDeg <= 1.15 ? 2 : 0.3 * pxPerDeg <= 1.15 ? 1 : 0;
     const tol = [0, 0.3, 0.8][lod];
-    for (const x of [c.M, c.L, c.R]) if (!x[lod]) x[lod] = lod ? seaThin(x.raw, tol) : seaSmooth(x.raw);
-    // the land's shape switches at the middle of a fade (k ½): half-erased land would let the ocean show through
-    return { k, snap: k >= 0.5, M: seaPath(c.M[lod], t), L: seaPath(c.L[lod], t), R: seaPath(c.R[lod], t) };
+    for (const x of [c.M, c.L, c.R, c.SP, c.LP, c.LC]) if (!x[lod]) x[lod] = lod ? seaThin(x.raw, tol) : seaSmooth(x.raw);
+    // the land's shape switches at the middle of a fade (k ½): half-erased land would let the ocean show through. Back to 405 Ma
+    // (hyb) it is today's coast with the map of the time's changes cut in; before that, the map's own land on the plate model's blocks
+    const hyb = t <= HYB_T, path = x => seaPath(x[lod], t);
+    const o = { k, snap: k >= 0.5, hyb, M: path(c.M), SP: hyb ? path(c.SP) : null, LP: hyb ? path(c.LP) : null, LC: hyb ? path(c.LC) : null };
+    let L_ = null, R_ = null;                           // (carried only when something asks: the hybrid coast needs L just for seams)
+    Object.defineProperty(o, 'L', { get: () => L_ || (L_ = path(c.L)) });
+    Object.defineProperty(o, 'R', { get: () => R_ || (R_ = path(c.R)) });
+    return o;
   }
   const capGeo = (poleLat, radius) => d3.geoCircle().center([0, poleLat]).radius(radius).precision(5)();
   const graticule = d3.geoGraticule().step([30, 30]).extent([[-180, -89.99], [180, 89.99]]);
@@ -2400,7 +2517,7 @@ void main() {
     }
 
     const det = detailedLand(t, [mode, zoom.toFixed(3), panX | 0, panY | 0, centerLon.toFixed(2), rotL.toFixed(2), rotP.toFixed(2), W, H].join('|'));
-    const lp = det ? det.fill : landPath(t, t > FILL_T && !(sea && sea.snap));
+    const lp = det ? det.fill : landPath(t, t > FILL_T && !(sea && sea.snap && !sea.hyb));
     let shelfNow = null;                                       // the dry sea floor drawn in full, for the waterlines
     // Ice Age: the continental shelves come out of the sea as the water drops
     const sl = seaLevel(t), iceNow = iceAt(t);
@@ -2458,12 +2575,25 @@ void main() {
     //    water on the atlases of the 1800s (Stieler, Johnston, Bartholomew). Decoration only: they say nothing the coast does not.
     //    They are drawn only once the view and the moment have rested for WL_WAIT: frames between steps of a zoom or a scrub, or
     //    while time plays, leave them out (they cost a phone a third more per frame), and one more frame brings them in.
+    // the seams plate motion opens where today's coasts are brought back together (a young sea closing up, like the Red Sea): the
+    // map's own land, only within 2 px of today's land, so it closes a seam and never blurs a coast (the land takes it; the
+    // waterlines keep off it)
+    let seams = null;
+    if (sea && sea.snap && sea.hyb && t >= 23 && !lite && !timeMoving()) {   // (plates move ~1–2° in 20 Myr: before that the seams are under a pixel; frames of a moving hand or time go without, like the waterlines)
+      if (!gapCv) { gapCv = document.createElement('canvas'); gpx = gapCv.getContext('2d'); }
+      if (gapCv.width !== land.width || gapCv.height !== land.height) { gapCv.width = land.width; gapCv.height = land.height; }
+      gpx.setTransform(1, 0, 0, 1, 0, 0); gpx.globalCompositeOperation = 'source-over'; gpx.globalAlpha = 1; gpx.clearRect(0, 0, gapCv.width, gapCv.height);
+      gpx.setTransform(dpr, 0, 0, dpr, 0, 0); gpx.fillStyle = '#000'; gpx.strokeStyle = '#000'; gpx.lineWidth = 4; gpx.lineJoin = 'round'; gpx.fill(lp); gpx.stroke(lp);
+      gpx.globalCompositeOperation = 'source-in'; gpx.fillStyle = pal.land; gpx.fill(sea.L); gpx.globalCompositeOperation = 'source-over';
+      seams = gapCv;
+    }
     if (!lite && wlOn && bd().sea !== 'none' && !timeMoving()) {
-      const coast = (sea && sea.snap ? [sea.L] : shelfNow ? [lp, shelfNow] : [lp]).concat(lakeHoles ? [lakeHoles] : []), now = performance.now();
+      const coast = (sea && sea.snap ? (sea.hyb ? [lp, sea.LP, sea.LC, sea.SP] : [sea.L]) : shelfNow ? [lp, shelfNow] : [lp]).concat(lakeHoles ? [lakeHoles] : []), now = performance.now();
+      const wet = sea && sea.snap && sea.hyb ? (lakeHoles ? (() => { const h = new Path2D(sea.SP); h.addPath(lakeHoles); return h; })() : sea.SP) : lakeHoles;
       const key = [vk, t, sea ? sea.snap : '', shelfNow ? 1 : 0, lakesNow.map(l => l.k.id + l.lv).join()].join('|');
       if (key !== wlSeen) { wlSeen = key; wlSeenAt = now; clearTimeout(wlTimer); wlTimer = setTimeout(() => { dirty = true; schedule(); }, WL_WAIT + 30); }
       else if (now - wlSeenAt >= WL_WAIT) {
-        const wl = waterlines(coast, key, lakeHoles);
+        const wl = waterlines(coast, key, wet, seams);
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = sea ? 1 - 0.25 * (1 - sea.k) : 1; c.imageSmoothingEnabled = true; c.drawImage(wl, 0, 0, canvas.width, canvas.height); c.restore();
       }
     }
@@ -2480,7 +2610,11 @@ void main() {
       if (todayCv.width !== land.width || todayCv.height !== land.height) { todayCv.width = land.width; todayCv.height = land.height; }
       tdx.setTransform(1, 0, 0, 1, 0, 0); tdx.globalAlpha = 1; tdx.globalCompositeOperation = 'copy'; tdx.drawImage(land, 0, 0); tdx.globalCompositeOperation = 'source-over';
     }
-    if (sea && sea.snap) {                         // where the maps say sea, today's land goes; the maps' land comes in
+    if (sea && sea.snap && sea.hyb) {              // today's coast, with what the map of the time changes cut in (seaPatches)
+      if (seams) { L.setTransform(1, 0, 0, 1, 0, 0); L.globalAlpha = 1; L.drawImage(seams, 0, 0); L.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      L.fill(sea.LC); L.fill(sea.LP);                           // the map's land well inside, and its land over today's sea
+      L.globalCompositeOperation = 'destination-out'; L.fill(sea.SP); L.globalCompositeOperation = 'source-over';   // its seas last: water wins an edge
+    } else if (sea && sea.snap) {                  // before 405 Ma: where the maps say sea, the blocks go; the maps' land comes in
       L.globalCompositeOperation = 'destination-out'; L.globalAlpha = 1; L.fill(sea.M);
       L.globalCompositeOperation = 'source-over'; L.fill(sea.L);
     }
@@ -2858,6 +2992,7 @@ void main() {
     if (!curLand) return false;
     const X = x * dpr, Y = y * dpr;
     if (curLakes && ctx.isPointInPath(curLakes, X, Y)) return false;
+    if (curSea && curSea.snap && curSea.hyb) return (ctx.isPointInPath(curLand, X, Y) || ctx.isPointInPath(curSea.LP, X, Y) || ctx.isPointInPath(curSea.LC, X, Y)) && !ctx.isPointInPath(curSea.SP, X, Y);
     if (curSea && curSea.snap) return ctx.isPointInPath(curSea.L, X, Y) || (ctx.isPointInPath(curLand, X, Y) && !ctx.isPointInPath(curSea.M, X, Y));
     return ctx.isPointInPath(curLand, X, Y);
   }
@@ -3792,6 +3927,8 @@ void main() {
       };
       requestAnimationFrame(step);
     },
+    // how much a map changes today's coast at t: cells (~1°) of sea over today's land and of land over today's sea that it cuts in
+    _patches(t) { if (SEA.st !== 'ready') return null; const P = seaPatchesAt(seaStep(t)); let sp = 0, lp = 0; for (let g = 0; g < P.sp.length; g++) { sp += P.sp[g]; lp += P.lp[g]; } return { sp, lp, hyb: t <= HYB_T, drawn: !!(curSea && curSea.snap && curSea.hyb) }; },
     // is this place in one of today's great wetlands, as the map draws them? (GLWD v2; tools/build_wetlands.py)
     wetAt(lat, lon) {
       const Wt = wetlands(); if (!Wt) return false;
@@ -3852,6 +3989,12 @@ void main() {
       if (SEA.st !== 'ready' || seaFade(t) <= 0) return null;
       const k = seaPix(lat, lon), s = seaStep(t); let v = k < 0 ? 0 : SEA.val[k * SEA.S + s];
       if (only === 'maps' && v === 3 && SEA.fos.get(s)?.has(k)) v = 2;      // the coast maps alone (tools/bench: the fossil layer is built from fossils)
+      // as the map draws it (seaPatches): back to 405 Ma, once the maps are in charge, today's coast stands where the map of the time
+      // changes it by less than a pixel — a place on today's land is land, one in today's sea is sea, whatever its 1° pixel says
+      if (only !== 'maps' && t <= HYB_T && seaFade(t) >= 0.5 && SEA.B) {
+        const g = Math.max(0, Math.min(GH - 1, Math.round(90 - lat))) * GW + ((Math.floor(lon + 180) % GW) + GW) % GW, P = seaPatchesAt(s);
+        if (!P.sp[g] && !P.lp[g]) { const today = todayLand(lat, lon); if (today && v < 2) v = 2; else if (!today && v >= 2) v = 1; }
+      }
       return v === 1 ? 'sea' : v === 2 ? 'land' : v === 3 ? 'reached' : 'none';
     },
     /* Was a present-day place under one of the great lakes of the past at t? { id, name, level (m), area (km²) }, else null. */
