@@ -11913,5 +11913,75 @@
 ],
 "first": "",
 "title_expected": "Coalescent communities: settlement aggregation and social integration in Iroquoian Ontario"
+},
+"causse1989": {
+"doi": "10.1130/0091-7613(1989)017<0922:thlocw>2.3.co;2",
+"title": "Two high levels of continental waters in the southern Tunisian chotts at about 90 and 150 ka",
+"journal": "Geology",
+"year": 1989,
+"authors": [
+"Causse",
+"Coque",
+"Fontes",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:lakes",
+"x:chotts"
+],
+"first": "",
+"title_expected": "Two high levels of continental waters in the southern Tunisian chotts at about 90 and 150 ka"
+},
+"causse2003": {
+"doi": "10.1016/s0883-2927(03)00043-x",
+"title": "Humidity changes in southern Tunisia during the Late Pleistocene inferred from U–Th dating of mollusc shells",
+"journal": "Applied Geochemistry",
+"year": 2003,
+"authors": [
+"Causse",
+"Ghaleb",
+"Chkir",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:lakes",
+"x:chotts"
+],
+"first": "",
+"title_expected": "Humidity changes in southern Tunisia during the Late Pleistocene inferred from U–Th dating of mollusc shells"
+},
+"richards1982": {
+"doi": "10.1038/295054a0",
+"title": "Marine deposits 35,000–25,000 years old in the Chott el Djerid, southern Tunisia",
+"journal": "Nature",
+"year": 1982,
+"authors": [
+"Richards",
+"Vita-Finzi"
+],
+"type": "journal-article",
+"targets": [
+"x:chotts"
+],
+"first": "",
+"title_expected": "Marine deposits 35,000–25,000 years old in the Chott el Djerid, southern Tunisia"
+},
+"peyras1988": {
+"doi": "10.3406/antaf.1988.1150",
+"title": "Le lac Tritonis et les noms anciens du chott el Jérid",
+"journal": "Antiquités africaines",
+"year": 1988,
+"authors": [
+"Peyras",
+"Trousset"
+],
+"type": "journal-article",
+"targets": [
+"x:chotts"
+],
+"first": "",
+"title_expected": "Le lac Tritonis et les noms anciens du chott el Jérid"
 }
 }

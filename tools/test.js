@@ -688,6 +688,12 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('lakes: Lake Bonneville covers the Great Salt Lake 18,000–15,500 years ago and Lake Lahontan covers Pyramid Lake about 15,500 years ago; neither 14,000 years ago', await p.evaluate(() => { const b = t => (WorldMap.lakeAt(41.0, -112.5, t) || {}).id, h = t => (WorldMap.lakeAt(40.0, -119.55, t) || {}).id;
       return b(0.017) === 'bonneville' && b(0.0156) === 'bonneville' && !b(0.014) && !b(0.019) && h(0.0155) === 'lahontan' && !h(0.017) && !h(0.014) && /Great Salt Lake/.test(WorldMap.lakeAt(41.0, -112.5, 0.017).say); }));
     ok('lakes: the lake is drawn as water, named in it, and the pin card says what it was', r.drawn.length === 1 && r.drawn[0].level === 325 && r.later.length === 0 && r.L1 && r.L1.shown && /Lake Mega-Chad/.test(r.pin) && /Caspian Sea/.test(r.pin) && /Green Sahara/.test(r.pin), JSON.stringify(r)); }
+  ok('lakes: the great lake of the Chotts fills the chott floors only in the flood episodes the shells date (220–180, 150–130, 105–90 thousand years ago), says it never held the sea, and its Finds card weighs the Atlantis question with its papers', await p.evaluate(() => {
+    const at = (la, lo, t) => { const k = WorldMap.lakeAt(la, lo, t); return k ? k.id : ''; };
+    const yes = [0.2, 0.14, 0.1].every(t => at(33.7, 8.4, t) === 'chotts' && at(33.92, 9.3, t) === 'chotts'), no = [0.17, 0.12, 0.05, 0.03, 0.002].every(t => !at(33.7, 8.4, t));
+    const f = FINDS.find(x => x.id === 'chotts'), src = srcHTML('x:chotts'), notes = document.getElementById('mapAbout').innerText;
+    return yes && no && !at(36.8, 10.2, 0.14) && /never from the sea/.test(WorldMap.lakeAt(33.7, 8.4, 0.14).say) && !!f && /Pillars of Heracles/.test(f.debate) && /Herodotus/.test(f.debate)
+      && /Causse/.test(src) && /Peyras/.test(src) && /Richards/.test(src) && /great lake of the Chotts/.test(notes) && /Causse/.test(srcHTML('m:lakes')); }));
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');
     return /Lakes of the past/.test(t) && /325 m/.test(t) && /Leblanc/.test(t) && /Quade/.test(t) && /Drake/.test(t) && /Lake Bonneville/.test(t) && /Lake Lahontan/.test(t) && /Carpentaria/.test(t) && !!ev && /Armitage/.test(srcHTML('n:megachad')) && /Quade/.test(srcHTML('m:lakes')); }));

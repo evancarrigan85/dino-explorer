@@ -703,3 +703,7 @@ saunders1997 | Saunders | 1997 | A mound complex in Louisiana at 5400-5000 years
 lepofsky2015 | Lepofsky | 2015 | Ancient shellfish mariculture on the Northwest Coast of North America | c:clam-gardens
 thompson2016 | Thompson | 2016 | From shell midden to midden-mound: the geoarchaeology of Mound Key, an anthropogenic island in southwest Florida, USA | c:calusa
 birch2012 | Birch | 2012 | Coalescent communities: settlement aggregation and social integration in Iroquoian Ontario | c:iroquoian
+causse1989 | Causse | 1989 | Two high levels of continental waters in the southern Tunisian chotts at about 90 and 150 ka | m:lakes, x:chotts
+causse2003 | Causse | 2003 | Humidity changes in southern Tunisia during the Late Pleistocene inferred from U–Th dating of mollusc shells | m:lakes, x:chotts
+richards1982 | Richards | 1982 | Marine deposits 35,000–25,000 years old in the Chott el Djerid, southern Tunisia | x:chotts
+peyras1988 | Peyras | 1988 | Le lac Tritonis et les noms anciens du chott el Jérid | x:chotts

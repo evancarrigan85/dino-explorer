@@ -238,6 +238,12 @@ click on a smaller icon it pops up”):
   For the nations: before 1700 nothing is shown; a sourced map of where nations lived at contact (and the removals) would let the map go
   further back. For the cities: the records' gaps in the Americas and Africa could be filled only from archaeology, city by city.
 
+**Done 2 Dec** (Evan, on the Chott el Djerid: “people think this was an inland deal and maybe led to Atlantis”): the great lake of the
+Chotts on the map in the flood episodes its shells date (about 220–180, 150–130 and 105–90 thousand years ago; Causse et al. 1989, 2003),
+drawn only as the chott floors under water, because its shoreline height is not settled and wind has lowered the floors since; and a
+Finds card, “The lake in the chotts — and Atlantis?”, with Lake Tritonis (Peyras & Trousset 1988), the 1982 sea-deposit claim (Richards &
+Vita-Finzi) and why the evidence points away from Atlantis (water never from the sea; Herodotus’s Pillars of Heracles).
+
 **Done 2 Dec** (Evan: “There is tons of info about native settlements in the 1000 years prior to our arrival — and even older”): six
 new ways of life in the Humans tab, each with Crossref-verified papers — the first steps into the Americas (White Sands, Bluefish Caves,
 Cooper’s Ferry, Paisley Caves; Bennett 2021, Bourgeon 2017, Davis 2019, Jenkins 2012), Clovis hunters (Waters & Stafford 2007), Watson
