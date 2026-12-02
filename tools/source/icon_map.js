@@ -7,7 +7,7 @@ const EMOJI_ICON = {
   // the page itself
   '🌍': 'earth', '🌎': 'earth', '🌏': 'earth', '🌐': 'globe', '🗺': 'map', '🗺️': 'map', '📍': 'map-pin', '🧭': 'compass',
   '▶': 'play', '▶️': 'play', '🔈': 'volume-2', '🔊': 'volume-2', '🎨': 'palette', '🔎': 'search', '🔍': 'search',
-  '📚': 'book-open', '📜': 'scroll', '❓': 'circle-question-mark', '❔': 'circle-question-mark', '🧬': 'dna', '🔬': 'microscope',
+  '📚': 'book-open', '📖': 'book-open', '📜': 'scroll', '❓': 'circle-question-mark', '❔': 'circle-question-mark', '🧬': 'dna', '🔬': 'microscope',
   '👩‍🔬': 'microscope', '🧑‍🔬': 'microscope', '🏠': 'house', '📏': 'ruler', '🕰': 'hourglass', '🕰️': 'hourglass', '⏳': 'hourglass',
   '🗣': 'languages', '🗣️': 'languages', '✒️': 'pen-line', '🎲': 'dices', '📊': 'chart-gantt', '🤪': 'sparkles', '✨': 'sparkles', '💡': 'lightbulb',
   '🎯': 'target', '⛏️': 'pickaxe', '⛏': 'pickaxe', '⚠️': 'triangle-exclamation-point', '🎬': 'clapperboard', '🧩': 'puzzle',

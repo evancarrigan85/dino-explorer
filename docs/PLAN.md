@@ -1165,8 +1165,20 @@ Ship the plate first: it changes every screen, reuses what exists, and is mostly
 “PLATE XXIII OF XXXI” over the cartouche's title (`PLATES` in `app.js`: one plate a period, the Age of Mammals one an epoch); a scale
 bar in round kilometres and miles, “at the centre” on the globe (`plateScale`, `WorldMap.kmPerPx()`); the engraver's line naming whose
 evidence drew the moment (`plateCredit(t)`: Cao 2024, Merdith 2021, Scotese & Wright 2018, then the sea-level and ice records), a tap
-opening how the map is made. On phones the plate number, scale and credit are in the cartouche, opened with a tap. Next: the entry. The binding belongs to the new app's
+opening how the map is made. On phones the plate number, scale and credit are in the cartouche, opened with a tap. Next: the entry.
+**Done 2 Dec — 2, the entry** (Evan: “Yes and the art work inspirations too”): every animal card opens its page in the atlas
+(`openEntry`, `#entry`): a parchment spread — the animal to scale on a metre rule beside a child of the reader's own height (kept on
+the device, `beforeus.height`; tiny animals drawn enlarged and saying so; a wingspan drawn as a measured line, because no free outline
+shows wings spread), and the account with “How do we know?”, “Found by” and “Still debated” as margin notes and the papers at the
+foot; one scrolling page on phones. Finds › “What this atlas borrows” gains Berghaus, Keith Johnston, James Perry Wilson and Zallinger,
+each with a verified paper (Burian is left out until a published paper about his work can be cited). Still to do from the entry: the
+bones actually found as a tissue overlay (needs per-animal data on which bones are known). Next: the binding, in the new app. The binding belongs to the new app's
 home (`docs/REBUILD.md`).
+**Done 2 Dec — the making of this atlas** (Evan: “a consolidated area of how we build our art how we construct the data”, and “What
+we care about what we value what we appreciate. It's about enabling us to connect to the past”): a colophon (`makingHTML()`,
+`openMaking()`, the header's “How it’s made” and a link in “How this map is made”), in the entry's spread, in eight chapters — what we
+care about, the land, the life, the sources, the pictures, the checks, whom we learn from, what we do not know. Every count in it
+(cards, papers, outlines, artists, benchmark scores) is read from the page's own data when it opens, so it cannot fall out of date.
 
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)
 

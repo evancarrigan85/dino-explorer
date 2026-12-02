@@ -12138,5 +12138,69 @@
 ],
 "first": "",
 "title_expected": "The Pre-Columbian Caribbean: Colonization, Population Dispersal, and Island Adaptations"
+},
+"kozak2002": {
+"doi": "10.1023/a:1019503404937",
+"title": "Special Contribution: Berghaus' Physikalischer Atlas: Surprising Content and Superior Artistic Images",
+"journal": "Studia Geophysica et Geodaetica",
+"year": 2002,
+"authors": [
+"Kozák",
+"Vaněk"
+],
+"type": "journal-article",
+"targets": [
+"i:berghaus"
+],
+"first": "",
+"title_expected": "Special Contribution: Berghaus' Physikalischer Atlas: Surprising Content and Superior Artistic Images"
+},
+"withers2026": {
+"doi": "10.1080/03085694.2026.2633058",
+"title": "Atlas Making: A Study of Alexander Keith Johnston’s Physical Atlas, 1848–1856",
+"journal": "Imago Mundi",
+"year": 2026,
+"authors": [
+"Withers"
+],
+"type": "journal-article",
+"targets": [
+"i:johnston"
+],
+"first": "",
+"title_expected": "Atlas Making: A Study of Alexander Keith Johnston’s Physical Atlas, 1848–1856"
+},
+"amoros2026": {
+"doi": "10.1016/j.hisbio.2026.100046",
+"title": "Painting Earth History: Plant evolution and ecological reconstruction in Rudolph Zallinger's paleoart",
+"journal": "Earth History and Biodiversity",
+"year": 2026,
+"authors": [
+"Amorós",
+"Carrión",
+"Conesa",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"i:zallinger"
+],
+"first": "",
+"title_expected": "Painting Earth History: Plant evolution and ecological reconstruction in Rudolph Zallinger's paleoart"
+},
+"anderson2000": {
+"doi": "10.1111/j.2151-6952.2000.tb00017.x",
+"title": "Raising Standards In Natural History Dioramas: The Background Painting of James Perry Wilson",
+"journal": "Curator: The Museum Journal",
+"year": 2000,
+"authors": [
+"Anderson"
+],
+"type": "journal-article",
+"targets": [
+"i:wilson"
+],
+"first": "",
+"title_expected": "Raising Standards In Natural History Dioramas: The Background Painting of James Perry Wilson"
 }
 }

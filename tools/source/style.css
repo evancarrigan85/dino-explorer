@@ -803,3 +803,75 @@ body.scening #plateCredit{display:none}
   #cartouche.open .ct-plate,#cartouche.open .ct-scale{display:block}#cartouche.open .ct-scale{display:flex}
   #cartouche.open .ct-credit:not(:empty){display:block;font-family:'Cinzel',Georgia,serif;font-size:.5rem;font-style:italic;color:#6a3a10;margin-top:3px;white-space:normal}
 }
+
+/* === THE ENTRY (Release 14.2): an animal’s page as an illustrated encyclopedia spread, after the great illustrated natural histories
+   (original design): parchment pages, a gutter, engraved capitals, a figure to scale on a metre rule, the evidence in the margin === */
+#entry{position:fixed;inset:0;z-index:60;background:rgba(10,14,24,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+#entry[hidden]{display:none}
+.en-book{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(1180px,100%);max-height:100%;overflow:auto;
+  background:#f1e3bf;color:#2e1a08;border-radius:3px;box-shadow:0 18px 60px rgba(0,0,0,.55),inset 0 0 0 6px #f1e3bf,inset 0 0 0 7.2px rgba(58,30,6,.6),inset 0 0 0 10px #f1e3bf,inset 0 0 0 10.6px rgba(58,30,6,.35);
+  background-image:linear-gradient(90deg,transparent calc(50% - 26px),rgba(80,45,10,.16) 50%,transparent calc(50% + 26px))}
+.en-page{padding:34px 38px 30px;font-family:Georgia,'Times New Roman',serif;font-size:.92rem;line-height:1.55;min-width:0}
+.en-run{font-family:'Cinzel',Georgia,serif;font-size:.6rem;letter-spacing:2px;color:#7a4a18;text-transform:uppercase;border-bottom:1px solid rgba(58,30,6,.35);padding-bottom:4px;margin-bottom:14px}
+.en-name{font-family:'Cinzel Decorative','Cinzel',Georgia,serif;font-size:2rem;font-weight:700;letter-spacing:1.5px;margin:0;color:#2a1404;line-height:1.1}
+.en-means{font-style:italic;color:#6a3a10;margin:2px 0 10px}
+.en-fig{margin:10px 0 8px}
+.en-fig.en-none{font-style:italic;color:#6a3a10}
+.en-stage{position:relative;width:100%;border-bottom:none}
+.en-kid{position:absolute;left:0;bottom:22px;fill:#5c7fa8}
+.en-animal{position:absolute;bottom:22px;display:block;background:#3a2410;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.en-animal.en-bar{background:#a8742a;border-radius:3px}
+.en-animal.en-wing{background:none;-webkit-mask:none;mask:none;height:12px;border:1.6px solid #5a3410;border-bottom:none;border-radius:0}
+.en-animal.en-wing em{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-family:'Cinzel',Georgia,serif;font-style:normal;font-size:.7rem;letter-spacing:1px;color:#5a3410;white-space:nowrap}
+.en-right .sources li{color:#3a220c}.en-right .sources li i{color:#3a220c}
+.en-ground{position:absolute;left:0;right:0;bottom:21px;height:1.2px;background:rgba(58,30,6,.75)}
+.en-rule{position:absolute;left:0;right:0;bottom:0;height:20px}
+.en-rule i{position:absolute;top:0;width:1px;height:6px;background:rgba(58,30,6,.8)}
+.en-rule b{position:absolute;top:7px;transform:translateX(-50%);font-weight:400;font-size:.62rem;color:#5a3410;font-family:'Cinzel',Georgia,serif;white-space:nowrap}
+.en-rule b:first-of-type{transform:none}
+.en-fig figcaption{font-size:.82rem;color:#3a220c;margin-top:6px}
+.en-figno{font-family:'Cinzel',Georgia,serif;font-weight:700;letter-spacing:1px}
+.en-you{display:block;margin-top:6px;font-size:.78rem;color:#5a3410}
+.en-you input{width:64px;font:inherit;padding:1px 4px;border:1px solid rgba(58,30,6,.5);background:#fbf3dc;border-radius:2px}
+.en-you small{opacity:.75}
+.en-left .sil-credit{font-size:.72rem;color:#5a3410;border:none;padding:0;margin-top:10px}
+.en-left .sil-credit h5{font-family:'Cinzel',Georgia,serif;font-size:.62rem;letter-spacing:1.5px;color:#7a4a18;margin:0 0 2px}
+.en-left .sil-credit a,.en-right a{color:#7a3a08}
+.en-lead{font-size:1.04rem;margin:0 0 12px}
+.en-lead::first-letter{font-family:'Cinzel Decorative','Cinzel',Georgia,serif;float:left;font-size:3.1rem;line-height:.9;padding:4px 6px 0 0;color:#7a3a08}
+.en-facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 14px;font-size:.84rem}
+.en-facts dt{font-family:'Cinzel',Georgia,serif;font-size:.64rem;letter-spacing:1.4px;color:#7a4a18;padding-top:3px}
+.en-facts dd{margin:0}
+.en-note{border-left:2px solid rgba(122,58,8,.55);padding:2px 0 2px 12px;margin:0 0 12px;font-size:.84rem;color:#3a220c}
+.en-note h6{font-family:'Cinzel',Georgia,serif;font-size:.64rem;letter-spacing:1.6px;color:#7a3a08;margin:0 0 3px;text-transform:uppercase}
+.en-note .rec{margin:4px 0 0}
+.en-right .sources{border-top:1px solid rgba(58,30,6,.3);padding-top:8px;margin-top:6px;font-size:.74rem}
+.en-right .sources h5{font-family:'Cinzel',Georgia,serif;font-size:.62rem;letter-spacing:1.5px;color:#7a4a18}
+.en-right .sources ul{padding-left:16px;margin:4px 0}
+.en-close{position:absolute;top:12px;right:14px;z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(58,30,6,.5);background:#f8edd0;color:#3a220c;font-size:1rem;cursor:pointer}
+.en-close:hover{background:#fff6dc}
+.entry-open{font-weight:700}
+@media (max-width:767px){
+  #entry{padding:0;align-items:stretch}
+  .en-book{grid-template-columns:1fr;border-radius:0;max-height:none;height:100%;background-image:none}
+  .en-page{padding:22px 18px 18px}.en-right{padding-top:0}
+  .en-name{font-size:1.5rem}
+}
+
+/* === THE MAKING OF THIS ATLAS: the book’s colophon, on the entry’s pages === */
+.making-btn{margin-left:auto;margin-right:12px;border:1px solid rgba(240,192,64,.45);background:rgba(240,192,64,.08);color:#f0c040;border-radius:16px;
+  padding:5px 12px;font:600 .78rem/1 inherit;cursor:pointer;white-space:nowrap}
+.making-btn:hover{background:rgba(240,192,64,.18)}
+@media (max-width:767px){.making-btn{padding:5px 8px;margin-right:6px}.making-btn span{display:none}}
+.mk-book .en-lead{font-size:.98rem}
+.mk-toc{list-style:none;padding:0;margin:4px 0 18px;columns:2;column-gap:20px;font-family:'Cinzel',Georgia,serif;font-size:.76rem;letter-spacing:.6px}
+.mk-toc li{margin:0 0 5px;break-inside:avoid}
+.mk-toc a{color:#5a2e08;text-decoration:none}.mk-toc a:hover{text-decoration:underline}
+.mk-toc span{display:inline-block;min-width:30px;color:#9a6a30}
+.mk-ch{margin:0 0 16px;scroll-margin-top:12px}
+.mk-ch h3{font-family:'Cinzel',Georgia,serif;font-size:.86rem;letter-spacing:1.8px;color:#7a3a08;margin:0 0 5px;border-bottom:1px solid rgba(58,30,6,.25);padding-bottom:3px}
+.mk-ch p{margin:0 0 7px;font-size:.86rem}
+.mk-ch .linkbtn{color:#7a3a08;font-family:Georgia,serif;font-size:.82rem;padding:0;background:none;border:none;cursor:pointer;text-decoration:underline}
+.mk-insp{margin:0 0 8px;padding-left:18px;font-size:.84rem}.mk-insp li{margin-bottom:3px}
+.mk-end{font-style:italic;color:#5a3410;margin-top:10px!important}
+@media (max-width:767px){.mk-toc{columns:1}}

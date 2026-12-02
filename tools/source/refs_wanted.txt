@@ -717,3 +717,7 @@ netherly1984 | Netherly | 1984 | The Management of Late Andean Irrigation System
 correatrigoso2021 | Correa-Trigoso | 2021 | Los depósitos y las áreas de almacenamiento en la urbe Chimú: Chan Chan, Trujillo, Perú | c:chimu
 keatinge1974 | Keatinge | 1974 | Chimu rural administrative centres in the Moche Valley, Peru | c:chimu
 fitzpatrick2015 | Fitzpatrick | 2015 | The Pre-Columbian Caribbean: Colonization, Population Dispersal, and Island Adaptations | c:caribbean
+kozak2002 | Kozák | 2002 | Special Contribution: Berghaus' Physikalischer Atlas: Surprising Content and Superior Artistic Images | i:berghaus
+withers2026 | Withers | 2026 | Atlas Making: A Study of Alexander Keith Johnston’s Physical Atlas, 1848–1856 | i:johnston
+amoros2026 | Amorós | 2026 | Painting Earth History: Plant evolution and ecological reconstruction in Rudolph Zallinger's paleoart | i:zallinger
+anderson2000 | Anderson | 2000 | Raising Standards In Natural History Dioramas: The Background Painting of James Perry Wilson | i:wilson

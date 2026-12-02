@@ -582,6 +582,95 @@ function sizeHTML(c) {
     <text x="${Math.max(10, kidH * 0.3) + 22 + bar}" y="${H - 3}" font-size="10" fill="#d9c27a">${L >= 1 ? (+L.toFixed(1)) + ' m' : Math.round(L * 100) + ' cm'}</text>
     <line x1="0" x2="${W + 70}" y1="${H - 1}" y2="${H - 1}" stroke="#3a4560"/></svg><span>📏 ${esc(words)} — the biggest measurement given.</span></div>`;
 }
+// ── the entry (Release 14.2): an animal’s page as an illustrated encyclopedia spread — after the plates of the great illustrated
+//    natural histories and museum guides (original design, not a copy of any book). Left: the animal to scale beside a child of the
+//    reader’s own height (kept on this device only), on a metre rule. Right: the account, with the evidence in the margin. ──
+const ENTRY_H = 'beforeus.height';
+function readerCm() { try { const v = +localStorage.getItem(ENTRY_H); if (v >= 50 && v <= 230) return v; } catch (e) {} return 140; }
+function entryFigure(c) {
+  const wing = /wing/i.test(c.size || '');                          // the length is a wingspan: no free outline shows the wings spread to scale,
+  const L = c.len, cm = readerCm(), you = cm / 100, s = !wing && SIL_HTTP && silOf(c);   // so the span is drawn as a measured line
+  if (!(L > 0)) return `<div class="en-fig en-none">No length of ${esc(c.name)} is known well enough to draw it to scale.</div>`;
+  const AW = 560, AH = 250;                                          // the drawing’s room, in its own units
+  const kidW = you * 0.32, gap = Math.max(0.25, you * 0.2);
+  let aw = L, ah = s ? L * s.h / s.w : Math.max(0.05, L * 0.18);     // a silhouette keeps its own shape; a bar stands in without one
+  if (c.hom) { ah = L; aw = L * 0.32; }
+  if (wing) ah = Math.max(you * 1.2, L * 0.12);                              // the human family: the measurement is a height
+  const small = L < 0.3;                                             // too small beside a child: drawn alone, enlarged, and says so
+  const mW = small ? aw : kidW + gap + aw, mH = small ? ah : Math.max(you, ah);
+  const k = Math.min(AW / mW, AH / mH), X = small ? 0 : (kidW + gap) * k, SH = Math.max(110, Math.ceil(mH * k) + 48), hp = v => (v * k / SH * 100).toFixed(2) + '%';
+  const step = [0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10, 20, 50].find(st => mW / st <= 12) || 50, ticks = [];
+  for (let m = 0, i = 0; m <= mW + 1e-9; m += step, i++) ticks.push(`<i style="left:${(m * k / AW * 100).toFixed(2)}%"></i>${i % 2 === 0 ? `<b style="left:${(m * k / AW * 100).toFixed(2)}%">${m >= 1 || m === 0 ? +m.toFixed(2) + (m === 0 ? '' : ' m') : Math.round(m * 100) + ' cm'}</b>` : ''}`);
+  const animal = s ? `<span class="en-animal sil-pic" role="img" aria-label="${esc(c.name)}" style="left:${(X / AW * 100).toFixed(2)}%;width:${(aw * k / AW * 100).toFixed(2)}%;height:${hp(ah)};-webkit-mask-image:url(tiles/sil/p/${s.k}.png);mask-image:url(tiles/sil/p/${s.k}.png)"></span>`
+    : wing ? `<span class="en-animal en-wing" role="img" aria-label="${esc(c.name)}: wingspan ${+L.toFixed(1)} m" style="left:${(X / AW * 100).toFixed(2)}%;width:${(aw * k / AW * 100).toFixed(2)}%;bottom:calc(22px + ${hp(you * 0.9)})"><em>wingspan ${+L.toFixed(1)} m</em></span>`
+    : `<span class="en-animal en-bar" role="img" aria-label="${esc(c.name)}, ${esc(c.size || '')}" style="left:${(X / AW * 100).toFixed(2)}%;width:${(aw * k / AW * 100).toFixed(2)}%;height:max(4px,${hp(ah)})"></span>`;
+  const kid = small ? '' : `<svg class="en-kid" viewBox="-4 0 48 140" style="height:${hp(you)}" aria-label="You, ${cm} cm tall"><circle cx="20" cy="14" r="13"/><rect x="8" y="30" width="24" height="52" rx="10"/><rect x="9" y="76" width="9" height="62" rx="4.5"/><rect x="22" y="76" width="9" height="62" rx="4.5"/><rect x="-3" y="34" width="8" height="44" rx="4"/><rect x="35" y="34" width="8" height="44" rx="4"/></svg>`;
+  const ratio = L / you, words = small ? `${esc(c.name)} was about ${L >= 0.1 ? Math.round(L * 100) + ' cm' : Math.round(L * 1000) + ' mm'} — drawn here ${k / 3780 >= 1.6 ? 'about ' + Math.round(k / 3780) + ' times larger than life' : 'larger than life'} on a big screen.`
+    : c.hom ? `${esc(c.name)} stood about ${(+L.toFixed(2))} m tall; you are ${(you).toFixed(2)} m.` : `${esc(c.name)} was about ${L >= 1 ? +L.toFixed(1) + ' m' : Math.round(L * 100) + ' cm'} ${wing ? 'across the wings' : 'long'} — ${ratio >= 1.3 ? (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + ' times your height' : ratio >= 0.75 ? 'about your height' : 'shorter than you are tall'}.`;
+  return `<figure class="en-fig"><div class="en-stage" data-m="${(AW / k).toFixed(4)}" style="aspect-ratio:${AW} / ${SH}">${kid}${animal}<div class="en-ground"></div><div class="en-rule">${ticks.join('')}</div></div>
+    <figcaption><span class="en-figno">Fig. 1.</span> ${words} ${s && s.lv === 2 ? `The outline is a relative’s, <i>${esc(s.of)}</i>.` : ''}${wing ? 'The line is the wingspan; no free drawing shows its wings spread, so no outline is stretched to fit.' : ''}
+    <label class="en-you">${small ? '' : `Your height: <input type="number" id="entryCm" min="50" max="230" step="1" value="${cm}" aria-label="Your height in centimetres"> cm <small>(kept only on this device)</small>`}</label></figcaption></figure>`;
+}
+function entryHTML(c) {
+  const note = (h, body) => body ? `<aside class="en-note"><h6>${h}</h6>${body}</aside>` : '';
+  const found = [c.discovery ? esc(c.discovery) : '', c.keyResearchers ? '<b>Key researchers:</b> ' + esc(c.keyResearchers) : ''].filter(Boolean).join(' ');
+  return `<div class="en-book"><button class="en-close" id="entryClose" aria-label="Close the page">✕</button>
+    <section class="en-page en-left"><div class="en-run">${esc(c.home ? c.home.name : '')} · ${esc(c.lived || '')}</div>
+      <h2 class="en-name">${esc(c.name)}</h2>${c.means ? `<div class="en-means">“${esc(c.means)}”</div>` : ''}
+      ${entryFigure(c)}${/wing/i.test(c.size || '') ? '' : picCredit(c)}</section>
+    <section class="en-page en-right"><div class="en-run">${esc(c.path.join(' › '))}</div>
+      <p class="en-lead">${esc(c.fact || '')}</p>
+      <dl class="en-facts">${c.size ? `<dt>Size</dt><dd>${esc(c.size)}</dd>` : ''}${c.lived ? `<dt>Lived</dt><dd>${esc(c.lived)}</dd>` : ''}${c.habitat ? `<dt>Home</dt><dd>${esc(c.habitat)}</dd>` : ''}${c.sites && c.sites.length ? `<dt>Found at</dt><dd>${c.sites.map(x => esc(x[2])).join(' · ')}</dd>` : ''}</dl>
+      ${note('How do we know?', [c.know ? esc(c.know) : '', recLine(c)].filter(Boolean).join(' '))}
+      ${note('Found by', found)}
+      ${note('Still debated', esc(c.debate || ''))}
+      ${srcHTML(c.hom ? 'h:' + c.key : 'a:' + c.name)}</section></div>`;
+}
+function openEntry(key) {
+  const c = BY_KEY[key]; if (!c) return;
+  const el = $('entry'); el.innerHTML = entryHTML(c); el.hidden = false; el.dataset.key = key; document.body.classList.add('entry-on');
+  $('entryClose').focus();
+}
+function closeEntry() { const el = $('entry'); if (el.hidden) return; el.hidden = true; el.innerHTML = ''; document.body.classList.remove('entry-on'); }
+// ── “The making of this atlas” (Evan, 2 Dec 2026: “a consolidated area of how we build our art, how we construct the data”): the
+//    book’s colophon — how the land, the life, the sources, the pictures and the checks are made, and what is not known — gathered
+//    from what the page itself holds (its counts are counted live, never typed in), opened from the header ──
+function makingHTML() {
+  const animals = ALL.filter(c => !c.hom), n = x => x.toLocaleString('en'), has = t => !!SRCMAP[t];
+  const sourced = animals.filter(c => has('a:' + c.name)).length, recs = animals.filter(c => c.rec).length, written = animals.filter(c => c.know).length;
+  const toCheck = animals.filter(c => c.ageNote).length, refs = Object.keys(REFS).length;
+  const sil = typeof SILI !== 'undefined' ? Object.values(SILI) : [], artists = new Set(sil.map(i => i[2] || '')).size, drawn = animals.filter(c => typeof SILA !== 'undefined' && SILA[c.name]).length;
+  const ch = (id, h, body) => `<section class="mk-ch" id="mk-${id}"><h3>${h}</h3>${body}</section>`;
+  const toc = [['care', 'What we care about'], ['land', 'The land'], ['life', 'The life'], ['sources', 'The sources'], ['pictures', 'The pictures'], ['checks', 'The checks'], ['teachers', 'Whom we learn from'], ['unknown', 'What we do not know']];
+  return `<div class="en-book mk-book"><button class="en-close" id="entryClose" aria-label="Close">✕</button>
+    <section class="en-page en-left"><div class="en-run">Before Us · colophon</div>
+      <h2 class="en-name">The making of this atlas</h2><div class="en-means">How every plate, entry and picture is made — so you can check it yourself</div>
+      <p class="en-lead">Nobody has seen the Earth of a hundred million years ago. Everything here was worked out by people — geologists, palaeontologists, archaeologists, mapmakers — with instruments that measure the magnetism frozen in rocks, the decay of atoms and the shapes of bones. This atlas puts their work on one page, says whose it is, and marks where it runs out.</p>
+      <ol class="mk-toc">${toc.map(([id, t], i) => `<li><a href="#mk-${id}" data-mk="${id}"><span>${roman(i + 1)}</span>${t}</a></li>`).join('')}</ol>
+      ${ch('care', 'I. What we care about', `<p>This atlas is about connection: to stand where you stand and see what was here before us — the seas that covered it, the animals that walked it, the people who made their homes on it — and to feel how long, and how much, came before.</p>
+        <ul class="mk-insp"><li><b>The truth, as far as the evidence goes</b> — and saying plainly where it stops.</li>
+        <li><b>The people who found it out</b>: the diggers, mapmakers and measurers, and the instruments they built, named wherever we can. Knowing any of this is one of the great things people have done together.</li>
+        <li><b>The people who lived here first</b>, described in their own terms, their knowledge treated as knowledge.</li>
+        <li><b>Wonder, not spectacle</b>: a giant drawn to scale beside you, not made bigger to frighten.</li>
+        <li><b>Your own judgement</b>: every claim comes with the means to check it.</li></ul>
+        <p>We hope you leave with a sense of your place in a very long story — and with appreciation, and something like love, for the Earth, for everything that lived before us, and for all the care it took to know it.</p>`)}
+      ${ch('land', 'II. The land', `<p>Each moment is a numbered plate, and the line at its foot names whose evidence drew it. The continents ride their tectonic plates in published models (Cao and others, 2024, before a billion years ago; Merdith and others, 2021, since). Coasts and shallow seas from 540 to 4 million years ago come from the maps of Scotese and Wright (2018), kept to today’s coast wherever those maps agree with it. Sea level and the ice sheets of the last 3.6 million years come from dated records. Rocks that only form in one climate colour the land. Before 1.8 billion years ago nobody knows where the land was, and the map says so.</p><button class="linkbtn" data-mk-open="map">Read how the map is made, layer by layer →</button>`)}
+      ${ch('life', 'III. The life', `<p>${n(animals.length)} animals and ${n(ALL.length - animals.length)} members of the human family, each placed at its real fossil sites. When the page is built, every card is checked against the Paleobiology Database, where scientists record fossil finds: its dates and its family must agree, or a person must write down why not. ${n(recs)} cards say how many fossils the database lists and who named the animal; ${n(written)} more have a written “How do we know?”. ${toCheck ? n(toCheck) + ' cards still say their dates are being checked.' : ''} Every card opens as a page, drawn to scale beside you.</p>`)}
+      ${ch('sources', 'IV. The sources', `<p>${n(refs)} published papers. A reference appears only after the Crossref registry has matched its title, year and first author to a published work — not a preprint, not a talk — and never from memory. ${n(sourced)} of ${n(animals.length)} animal cards have one so far; the rest say nothing they cannot back, and are being sourced one by one.</p><button class="linkbtn" data-mk-open="sources">See every source →</button>`)}
+    </section>
+    <section class="en-page en-right"><div class="en-run">How it is made</div>
+      ${ch('pictures', 'V. The pictures', `<p><b>Silhouettes.</b> ${n(sil.length)} outlines by ${n(artists)} artists from PhyloPic, all free to share (CC0, public domain or CC BY), each credited where it is shown, on ${n(drawn)} cards. Where the outline is a relative’s, the card says whose; a group whose members look too different gets no stand-in at all; and a wingspan is drawn as a measured line, never by stretching an animal drawn standing.</p>
+        <p><b>The map’s own drawing.</b> Waterlines, town marks, reed tufts for marshes and stipple for salt pans follow the conventions of printed atlases and sea charts. Moving water, waves and drifting light are decoration: they run off the clock, stop for readers who ask for less motion, and never claim anything.</p>
+        <p><b>The paintings of dig sites.</b> Each begins with a reconstruction brief: every decision about the land, the plants and the animals carries its papers and is marked <i>documented</i>, <i>inferred</i> or <i>imagined</i> — and the third is never passed off as the first. An image model paints from the brief; a second model checks the picture item by item against the evidence; a person signs it off; anything that fails is painted again or left out. In “How sure are we?” a slider turns each part to pencil as it passes how sure we are of it.</p>`)}
+      ${ch('checks', 'VI. The checks', `<p>${$('benchNote') ? $('benchNote').innerHTML.replace(/^<b>How we check this map\.<\/b>\s*/, '') : ''}</p><p>Before any change is published, hundreds of automatic checks run the page on a computer and a phone-sized screen; the change waits until every one passes, and a person looks at the result.</p>`)}
+      ${ch('teachers', 'VII. Whom we learn from', `<ul class="mk-insp">${INSPIRATIONS.map(x => `<li><b>${esc(x.who)}</b>, ${esc(x.when)} — ${esc(x.borrowed)}.</li>`).join('')}</ul><button class="linkbtn" data-mk-open="teachers">Their stories and sources →</button>`)}
+      ${ch('unknown', 'VIII. What we do not know', `<ul class="mk-insp"><li>Where the land was before 1.8 billion years ago.</li><li>The exact height of ancient coasts and mountains: the maps are about 100 km to a pixel, and the lakes of the past are drawn only as far as their shorelines are dated.</li><li>Empire borders, drawn as hand sketches at dated moments — never as moving lines, because nothing here knows where they were in between.</li><li>The plants drawn on the close-up map: a sketch by era and climate, and the map says so.</li><li>For most animals, the colour of their skin, the sounds they made and how they behaved: those are the imagined parts of every painting.</li></ul><p class="mk-end">Made with care for curious readers of every age — and for anyone, person or machine, who reads it next. If something here is wrong, the sources are one tap away: check them.</p>`)}
+    </section></div>`;
+}
+function openMaking(at) {
+  const el = $('entry'); el.innerHTML = makingHTML(); el.hidden = false; el.dataset.key = ''; document.body.classList.add('entry-on');
+  if (at) { const h = el.querySelector('#mk-' + at); if (h) h.scrollIntoView({ block: 'start' }); } else $('entryClose').focus();
+}
 // ── peer-reviewed sources ──
 const cite = k => { const r = REFS[k]; return `<li>${esc(r.a)} (${r.y}). ${esc(r.t)}. <i>${esc(r.j)}</i>. <a href="https://doi.org/${esc(r.d)}" target="_blank" rel="noopener">doi.org/${esc(r.d)}</a></li>`; };
 /* go to a timeline event and tell it, with its papers */
@@ -625,6 +714,7 @@ function cardHTML(c, open) {
   const sec = (title, body) => body ? `<div class="label-sec"><h5>${title}</h5>${body}</div>` : '';
   if (open) {
     L.push(sizeHTML(c));
+    L.push(`<div class="label-sec"><button class="linkbtn entry-open" data-entry="${c.key}">📖 Open its page in the atlas — to scale beside you</button></div>`);
     L.push(findLinks(c));
     L.push(treeLink(c));
     L.push(kinLink(c));
@@ -1438,6 +1528,20 @@ function bindExt() {
   document.addEventListener('click', e => { if (e.target.closest('[data-geoid]')) toggleGeoid(); });
   document.addEventListener('click', e => { const st = e.target.closest('[data-site]'); if (st) { e.stopPropagation(); openSite(st.dataset.site); return; } if (e.target.closest('[data-site-close]')) closeSite(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.site) closeSite(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-entry]'); if (b) { e.stopPropagation(); e.preventDefault(); openEntry(b.dataset.entry); } }, true);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-making]'); if (b) { e.stopPropagation(); $('mapAbout').classList.remove('show'); openMaking(b.dataset.making); } }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEntry(); });
+  $('entry').addEventListener('click', e => { if (e.target.id === 'entry' || e.target.closest('#entryClose')) closeEntry(); });
+  $('entry').addEventListener('click', e => {
+    const t = e.target.closest('[data-mk]'); if (t) { e.preventDefault(); const h = $('entry').querySelector('#mk-' + t.dataset.mk); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    const o = e.target.closest('[data-mk-open]'); if (!o) return; closeEntry(); const w = o.dataset.mkOpen;
+    if (w === 'map') $('mapAbout').classList.add('show');
+    else if (w === 'sources') { switchTab('insights'); setTimeout(() => { const d = document.querySelector('.all-src'); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }, 80); }
+    else if (w === 'teachers') { switchTab('finds'); setTimeout(() => { const d = document.querySelector('#pane-finds .insp'); if (d) d.scrollIntoView({ block: 'start' }); }, 80); }
+  });
+  $('makingBtn').onclick = () => openMaking();
+  $('entry').addEventListener('change', e => { if (e.target.id !== 'entryCm') return; const v = Math.round(+e.target.value); if (!(v >= 50 && v <= 230)) return;
+    try { localStorage.setItem(ENTRY_H, String(v)); } catch (er) {} const fig = document.querySelector('#entry .en-fig'), c = BY_KEY[$('entry').dataset.key]; if (fig && c) { fig.outerHTML = entryFigure(c); } });
   window.addEventListener('resize', () => { if (S.site) drawSite(SITE[S.site]); });
   document.addEventListener('input', e => { if (e.target.id !== 'geoidScale') return; const x = geoidScaleOf(+e.target.value); WorldMap.setGeoidScale(x); const v = $('geoidScaleV'); if (v) v.textContent = geoidScaleText(x); });
 }

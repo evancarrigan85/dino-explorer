@@ -312,6 +312,13 @@ builds, passes the checks and has been looked at.
   so; an empire with `stages` has a sketch per date and the map switches between them — it never
   draws a border moving, because nothing here knows where it was in between. Beliefs are described in their
   followers' own terms (“Muslims hold that…”), never judged, and every one gets the same care.
+- **The atlas as a book** (Release 14, `docs/PLAN.md`): every moment is a numbered **plate** (`PLATES` in `app.js`, one a period,
+  the Age of Mammals one an epoch; `#plateFrame`, the cartouche's `ctPlate` and `ctScale` from `WorldMap.kmPerPx()`, and the engraver's
+  line `plateCredit(t)` naming whose evidence drew it); every animal card opens its **entry** (`openEntry`, `#entry`), a spread with the
+  animal to scale beside a child of the reader's height (`beforeus.height`, on the device only). A length that is a wingspan is never
+  drawn by stretching an outline: it is a measured line. The colophon, **“The making of this atlas”** (`makingHTML()`, `openMaking()`,
+  in the same `#entry` spread), says what we value and how the land, life, sources, pictures and checks are made; its counts are read
+  live from the data — when a way of working changes, change its chapter too.
 - **Icons, not emoji.** `icon_map.js` maps each emoji to a line icon (`EMOJI_ICON`; Lucide 1.70.0 shapes in
   `icons-data.js`, built by `tools/build_icons.mjs`, plus four drawn here) or to a real animal’s silhouette (`EMOJI_SIL`).
   `iconize()` swaps them into rendered text and a MutationObserver keeps doing it; `ico(name)` writes one; the map paints

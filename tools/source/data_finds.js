@@ -278,6 +278,10 @@ const INSPIRATIONS = [
   { id: 'duria', find: 'duria', who: 'Henry De la Beche and Mary Anning', when: '1830', what: 'The first scenes of a lost world, painted from real fossils', borrowed: 'Scenes, not just bones — the map’s playing-out of extinctions and stories' },
   { id: 'crystalpalace', find: 'crystalpalace', who: 'Benjamin Waterhouse Hawkins', when: '1854', what: 'Life-size monsters in a public park, for everyone', borrowed: 'Wonder first — and honesty about what was got wrong' },
   { id: 'knight', who: 'Charles R. Knight', when: '1890s–1950s', what: 'Paintings of prehistoric animals, and of our own ancestors, alive in their landscapes', borrowed: 'Animals as living creatures, not specimens' },
+  { id: 'berghaus', who: 'Heinrich Berghaus', when: '1838–1848', what: 'The Physikalischer Atlas: the Earth’s climates, seas, plants and animals, each drawn as its own engraved map — one of the first atlases of how the planet works', borrowed: 'The plate: a numbered sheet with a rule round it, a key and a scale' },
+  { id: 'johnston', who: 'Alexander Keith Johnston', when: '1848', what: 'The Physical Atlas, which brought those maps to English readers and named on each plate whose science it was drawn from', borrowed: 'The engraver’s line: whose evidence drew each plate' },
+  { id: 'wilson', who: 'James Perry Wilson', when: '1930s–1950s', what: 'Museum diorama backgrounds painted from field sketches, photographs and a scale model, so the painted distance meets the real foreground', borrowed: 'The site paintings: measure the real place first, then paint it' },
+  { id: 'zallinger', who: 'Rudolph Zallinger', when: '1947', what: 'The Age of Reptiles, a mural at Yale: one long landscape through time, its plants drawn with a botanist’s care', borrowed: 'Only the plants the evidence names, each kind recognisable' },
   { id: 'blakey', who: 'Ron Blakey', when: '2008', what: 'Maps of ancient geography that look like the Earth seen from space', borrowed: 'Seas, mountains and coasts drawn for each moment, not today’s outlines' },
 ];
 if (typeof module !== 'undefined') module.exports = { FINDS, FIND_ERAS, FIND_THEMES, INSPIRATIONS };

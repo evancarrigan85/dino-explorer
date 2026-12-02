@@ -201,7 +201,7 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   ok('finds: the fairy-loaf sea urchins cite the archaeology and folklore papers, and take the map to the Chalk sea', await p.evaluate(() => { selectFind('echinoids'); return ['mcnamara2007', 'oakley1965b'].every(k => (SRCMAP['x:echinoids'] || []).includes(k)) && /thunderstones/.test(FIND.echinoids.story); }));
   await p.waitForTimeout(2200);
   ok('finds: …and the map moves to 80 Ma, where the urchins lived', await p.evaluate(() => Math.abs(S.t - 80) < 1));
-  ok('finds: “What this atlas borrows” lists the drawings and maps it follows, each linked to its story or source', await p.evaluate(() => { const rows = [...document.querySelectorAll('#pane-finds .insp-row')]; return rows.length === INSPIRATIONS.length && rows.length >= 9 && rows.every(r => r.dataset.find || r.querySelector('.sources')) && /field-book look/.test(document.querySelector('#pane-finds .insp').innerText); }));
+  ok('finds: “What this atlas borrows” lists the drawings and maps it follows, each linked to its story or source', await p.evaluate(() => { const rows = [...document.querySelectorAll('#pane-finds .insp-row')]; return rows.length === INSPIRATIONS.length && rows.length >= 13 && ['Berghaus', 'Keith Johnston', 'James Perry Wilson', 'Zallinger'].every(n => rows.some(r => r.innerText.includes(n))) && rows.every(r => r.dataset.find || r.querySelector('.sources')) && /field-book look/.test(document.querySelector('#pane-finds .insp').innerText); }));
   await p.evaluate(() => selectFind('buckland')); await p.waitForTimeout(2600);
   await p.click('#pane-finds [data-meet="megalosaurus"]'); await p.waitForTimeout(1200);
   ok('finds: “Meet” opens the animal’s card, which links back to the find', await p.evaluate(() => S.tab === 'life' && S.sel === 'megalosaurus' && !!document.querySelector('#lifeList .creature-card.active [data-find="buckland"]')));
@@ -711,6 +711,39 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('plate: every moment is a numbered plate — a period, or an epoch of the Age of Mammals', !!num(r.jur) && !!num(r.eoc) && num(r.jur) !== num(r.eoc) && r.n >= 30 && r.jur.endsWith(' OF ' + ['XXX', 'XXXI', 'XXXII', 'XXXIII'][r.n - 30]), JSON.stringify(r));
     ok('plate: the scale bar is a round number of kilometres, 50–160 px long, and shrinks as the map zooms in', !!r.s0 && !!r.s1 && r.s0[0] >= 50 && r.s0[0] <= 160 && /^[125]0*$/.test(String(r.s0[1])) && r.s1[1] < r.s0[1], JSON.stringify(r));
     ok('plate: the engraver’s line names whose evidence drew the moment, and a tap opens how the map is made', /Scotese/.test(r.c150) && /Merdith/.test(r.c150) && /Lambeck/.test(r.c20k) && /Gowan/.test(r.c20k) && /Cao/.test(r.c1500) && r.c3000 === '' && r.opens, JSON.stringify(r)); }
+  // the entry (Release 14.2): an animal's page as an encyclopedia spread, the animal to scale beside a child of the reader's height
+  { const r = await p.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms)), steg = ALL.find(c => c.name === 'Stegosaurus'), quetz = ALL.find(c => c.name === 'Quetzalcoatlus');
+      try { localStorage.removeItem('beforeus.height'); } catch (e) {}
+      switchTab('life'); select(steg.key); await wait(2500);
+      const btn = document.querySelector(`.creature-card.active [data-entry="${steg.key}"]`); if (!btn) return { btn: false }; btn.click(); await wait(300);
+      const E = document.getElementById('entry'), st = () => E.querySelector('.en-stage'), m = () => +st().dataset.m, W = () => st().getBoundingClientRect().width;
+      const metres = el => el.getBoundingClientRect().width / W() * m(), tall = el => el.getBoundingClientRect().height / W() * m();
+      const a0 = metres(E.querySelector('.en-animal')), kid0 = tall(E.querySelector('.en-kid')), text = E.innerText;
+      const inp = document.getElementById('entryCm'); inp.value = 180; inp.dispatchEvent(new Event('change', { bubbles: true })); await wait(100);
+      const kid1 = tall(E.querySelector('.en-kid')); let kept = null; try { kept = localStorage.getItem('beforeus.height'); } catch (e) {}
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); const closed = E.hidden;
+      openEntry(quetz.key); const wing = !!E.querySelector('.en-wing') && !E.querySelector('.en-animal.sil-pic'), ws = metres(E.querySelector('.en-wing')); closeEntry();
+      try { localStorage.removeItem('beforeus.height'); } catch (e) {}
+      return { btn: true, a0, kid0, kid1, kept, closed, wing, ws, notes: /HOW DO WE KNOW/i.test(text) && /FOUND BY/i.test(text) && /Marsh/.test(text), src: /doi\.org/.test(text) };
+    });
+    ok('entry: an animal card opens its page in the atlas, the animal drawn to scale (Stegosaurus 9 m) beside a child of 140 cm', r.btn && Math.abs(r.a0 - 9) < 0.3 && Math.abs(r.kid0 - 1.4) < 0.08 && r.notes && r.src, JSON.stringify(r));
+    ok('entry: the reader’s own height redraws the child, is kept on the device, and Escape closes the page', Math.abs(r.kid1 - 1.8) < 0.1 && r.kept === '180' && r.closed, JSON.stringify(r));
+    ok('entry: a wingspan is drawn as a measured line, never by stretching an outline drawn standing', r.wing && Math.abs(r.ws - 11) < 0.4, JSON.stringify(r)); }
+  // “The making of this atlas” (Evan, 2 Dec 2026): the colophon — what we care about first, then the land, life, sources, pictures,
+  // checks, teachers and limits, its counts taken from the page itself; its links lead to the full notes
+  { const r = await p.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms)), E = document.getElementById('entry');
+      document.getElementById('makingBtn').click(); await wait(200);
+      const hs = [...E.querySelectorAll('.mk-ch h3')].map(h => h.textContent), t = E.innerText;
+      const nums = ['refs', 'animals'].map(k => k === 'refs' ? t.includes(Object.keys(REFS).length.toLocaleString('en') + ' published papers') : t.includes(ALL.filter(c => !c.hom).length.toLocaleString('en') + ' animals'));
+      E.querySelector('[data-mk-open="map"]').click(); await wait(100); const map = document.getElementById('mapAbout').classList.contains('show') && E.hidden;
+      document.getElementById('mapAbout').querySelector('[data-making]').click(); await wait(100); const back = !E.hidden && /What we care about/.test(E.innerText);
+      closeEntry(); document.getElementById('mapAbout').classList.remove('show');
+      return { hs, nums, map, back, care: /connection/.test(t) && /where it stops/.test(t), insp: INSPIRATIONS.every(x => t.includes(x.who)) };
+    });
+    ok('making: the colophon opens from the header — what we care about first, then the land, life, sources, pictures, checks, teachers and what we do not know', r.hs.length === 8 && /What we care about/.test(r.hs[0]) && /What we do not know/.test(r.hs[7]) && r.care && r.insp, JSON.stringify(r));
+    ok('making: its counts come from the page itself, and it links both ways with how the map is made', r.nums.every(Boolean) && r.map && r.back, JSON.stringify(r)); }
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');
     return /Lakes of the past/.test(t) && /325 m/.test(t) && /Leblanc/.test(t) && /Quade/.test(t) && /Drake/.test(t) && /Lake Bonneville/.test(t) && /Lake Lahontan/.test(t) && /Carpentaria/.test(t) && !!ev && /Armitage/.test(srcHTML('n:megachad')) && /Quade/.test(srcHTML('m:lakes')); }));
