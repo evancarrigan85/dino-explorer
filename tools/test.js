@@ -268,7 +268,7 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   await p.click('#pane-humans .emp-stages [data-year="-27"]'); await p.waitForTimeout(2200);
   ok('borders: a date on the card travels there and marks the stage in force', await p.evaluate(() => Math.abs(yearAt(S.t) + 26) < 3 && /Augustus/.test(document.querySelector('#pane-humans .emp-stages li.on').textContent)));
   ok('borders: every sketch is a sane shape that does not wrap the globe', await p.evaluate(() => HIST_REGIONS.every(r => { const a = d3.geoArea(r.geo); return a > 0 && a < 2.2 && r.from > r.to; })));
-  ok('trade and works: all are listed, with layer switches', await p.evaluate(() => document.querySelectorAll('#pane-humans [data-rt].hist-item').length === TRADE.length && TRADE.length >= 11 && document.querySelectorAll('#pane-humans [data-wk].hist-item').length === WORKS.length && WORKS.length >= 25 && document.querySelectorAll('#pane-humans [data-hl]').length === 5));
+  ok('trade and works: all are listed, with layer switches', await p.evaluate(() => document.querySelectorAll('#pane-humans [data-rt].hist-item').length === TRADE.length && TRADE.length >= 11 && document.querySelectorAll('#pane-humans [data-wk].hist-item').length === WORKS.length && WORKS.length >= 25 && document.querySelectorAll('#pane-humans [data-hl]').length === HIST_LAYERS.length && HIST_LAYERS.length === 7));
   await p.evaluate(() => { S.sel = null; WorldMap.select(null); setTime(tOfYear(1300)); renderHumans(); updatePlaces(); }); await p.waitForTimeout(400);
   ok('trade: in 1300 the Silk Roads, the monsoon routes and the Sahara caravans are running; the galleons are not yet', await p.evaluate(() => { const on = [...document.querySelectorAll('#pane-humans [data-rt].hist-item.now')].map(e => e.dataset.rt), ln = histRoutes().filter(l => S.t <= l.from && S.t >= l.to).map(l => l.id); return ['silkroad', 'monsoon', 'sahara'].every(id => on.includes(id) && ln.includes(id)) && !on.includes('galleon') && !ln.includes('galleon') && !!placeCache.rsilkroad; }));
   await p.click('#pane-humans [data-hl="rt"]'); await p.waitForTimeout(250);
@@ -285,7 +285,9 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   for (const mode of ['flat', 'globe']) {
     await p.evaluate(m => { switchTab('life'); setWindow(T_MAX, 0, true); setTime(150); S.sel = null; WorldMap.select(null); WorldMap.setMode(m); WorldMap.resetView(); if (m === 'flat') { const bb = document.getElementById('mapCanvas').getBoundingClientRect(); WorldMap.zoomAt(bb.width * 0.4, bb.height * 0.3, 3); } }, mode);
     await p.waitForTimeout(900);
-    const pick = await p.evaluate(() => { const bb = document.getElementById('mapCanvas').getBoundingClientRect(); for (let y = 20; y < bb.height; y += 6) for (let x = 20; x < bb.width; x += 6) { const h = WorldMap.hit(x, y); if (h && h.marker && BY_KEY[h.marker.key].sites.length > 1) return { x: bb.left + x, y: bb.top + y, key: h.marker.key }; } return null; });
+    // (animals that share a spot wait in a closed stack until a hand comes near: open the biggest, as a reader's hover would)
+    const pick = await p.evaluate(() => { const C = WorldMap._clusters(); if (C.length) { WorldMap.openCluster(C.sort((a, b) => b.n - a.n)[0].id); WorldMap._draw(); }
+      const bb = document.getElementById('mapCanvas').getBoundingClientRect(); for (let y = 20; y < bb.height; y += 6) for (let x = 20; x < bb.width; x += 6) { const h = WorldMap.hit(x, y); if (h && h.marker && BY_KEY[h.marker.key].sites.length > 1) return { x: bb.left + x, y: bb.top + y, key: h.marker.key }; } return null; });
     const probe = () => p.evaluate(() => { const bb = document.getElementById('mapCanvas').getBoundingClientRect(); return [[.3, .4], [.5, .5], [.45, .3], [.6, .6]].map(([fx, fy]) => { const q = WorldMap.pickPresent(bb.width * fx, bb.height * fy); return q ? q.lat.toFixed(1) + ',' + q.lon.toFixed(1) : 'sea'; }).join('|'); });
     const before = await probe(); if (pick) await p.mouse.click(pick.x, pick.y); await p.waitForTimeout(1500);
     ok('map tap (' + mode + '): choosing a marker on the map leaves the view and the time where they were', !!pick && before === await probe() && await p.evaluate(k => S.sel === k && S.t === 150, pick && pick.key), JSON.stringify(pick));
@@ -559,7 +561,10 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       return { wa, now, mid, ice, key0 }; });
     ok('waters: today’s map has the 1:10m rivers, more lakes, the salt pans and the marshes and deltas', r.wa && r.wa.lines.reduce((a, b) => a + b, 0) >= 1400 && r.wa.lines[3] > 300 && r.wa.lakes >= 600 && r.wa.playas >= 70 && r.wa.marsh >= 25, JSON.stringify(r.wa));
     ok('waters: near the Atlas, today names the range and the Chotts; 8,000 years ago the range but no salt pan; in the Ice Age no names; the key explains the symbols', r.now.includes('Atlas Mountains') && r.now.some(n => /^Chott/.test(n)) && r.mid.includes('Atlas Mountains') && !r.mid.some(n => /^Chott/.test(n)) && r.ice.length === 0 && /marshes and deltas/.test(r.key0) && /salt pans/.test(r.key0), JSON.stringify(r)); }
-  ok('waters: “How this map is made” explains the marshes, salt pans and names, says they are a sketch, and names the wetlands not drawn yet', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText; return /Marshes, salt pans and the names of the land/.test(t) && /a sketch/.test(t) && /Okavango/.test(t) && /1:10m/.test(t); }));
+  ok('waters: “How this map is made” explains the marshes, salt pans and names, where the marshes come from and what they leave out, and that the names are a sketch', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText; return /Marshes, salt pans and the names of the land/.test(t) && /a sketch/.test(t) && /Global Lakes and Wetlands Database/.test(t) && /Okavango/.test(t) && /1:10m/.test(t); }));
+  ok('wetlands: the great marshes are drawn from GLWD v2 — the Sudd, the Inner Niger Delta, southern Iraq and the Everglades are marsh, Paris and the Red Centre are not', await p.evaluate(() => {
+    const w = (a, b) => WorldMap.wetAt(a, b), wa = WorldMap._waters();
+    return wa.marsh >= 1000 && wa.holes >= 100 && w(7.5, 30.8) && w(14.8, -4.3) && w(31.0, 47.0) && w(25.6, -80.8) && !w(48.85, 2.35) && !w(-23.5, 133.9) && /10\.5194\/essd-17-2277-2025/i.test(srcHTML('m:wetlands')) && ['10.5194/essd-17-2277-2025', '10.3233/sw-212843', '10.1038/sdata.2016.34'].every(d => document.getElementById('mapAbout').innerHTML.toLowerCase().includes(d)); }));
   // the Green Sahara (Hoelzmann et al. 1998) and the vegetation of the last ice age (Ray & Adams 2001)
   { const r = await p.evaluate(async () => {
       closeFact(); WorldMap.setMotion(false); WorldMap.setMode('flat'); WorldMap.resetView(); const out = {};
@@ -573,13 +578,27 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('ice-age vegetation: 20,000 years ago the land is coloured from Ray & Adams (2001); Germany grew something, the pin card says what, and the key says so', r.iv.fade === 1 && r.iv.classes >= 20 && r.iv.drawn >= 20 && !!r.germany && !!r.amazon && r.none === null && /What grew here then/.test(r.pin) && /last ice age/.test(r.keyIv), JSON.stringify(r)); }
   ok('Green Sahara and ice-age vegetation: “How this map is made” explains both, with their papers and how sure they are', await p.evaluate(() => { const t = document.getElementById('mapAbout').innerText, src = srcHTML('m:landcover');
     return /The Green Sahara/.test(t) && /Hoelzmann/.test(t) && /The world in the last ice age/.test(t) && /preliminary/.test(t) && /Hoelzmann/.test(src) && /Ray/.test(src) && /deMenocal/.test(src); }));
-  // animals sharing a spot share one mini panel (Evan, Dec 2026: "animal cluster icons can maybe show as a unified mini panel")
-  { const r = await p.evaluate(async () => { closeFact(); switchTab('life'); S.sel = null; WorldMap.select(null); setTime(150); WorldMap.setMode('flat'); WorldMap.resetView(); await new Promise(r => setTimeout(r, 900)); WorldMap._draw();
-      const P = WorldMap._panels(), cv = document.getElementById('mapCanvas').getBoundingClientRect(); return { P: P.map(p => ({ n: p.n, head: p.head, icons: p.icons.length, first: p.icons[0], keys: p.keys.length })), left: cv.left, top: cv.top }; });
-    ok('clusters: animals sharing a spot share one mini panel, named for the place when most of them share it, every animal one tap away', r.P.length >= 1 && r.P.some(p => p.n >= 3) && r.P.every(p => p.keys === p.n && p.icons === Math.min(p.n, p.n > 8 ? 7 : 8)) && r.P.some(p => /Tendaguru/.test(p.head)), JSON.stringify(r.P));
-    const f = r.P.find(p => p.first) && r.P.find(p => p.first).first;
-    if (f) { await p.mouse.click(r.left + f[0], r.top + f[1]); await p.waitForTimeout(500); }
-    ok('clusters: tapping an animal in a panel opens that animal', !!f && await p.evaluate(k => S.sel === k, f[2]), JSON.stringify([f, await p.evaluate(() => S.sel)]));
+  // animals sharing a spot share one small stack, and its mini panel pops up on hover or tap (Evan, Dec 2026: "animal cluster icons
+  // can maybe show as a unified mini panel" — "it shouldn't be there the whole time, just when you mouse over or click on a smaller icon")
+  { const r = await p.evaluate(async () => { closeFact(); switchTab('life'); S.sel = null; WorldMap.select(null); WorldMap.openCluster(null); setTime(150); WorldMap.setMode('flat'); WorldMap.resetView(); await new Promise(r => setTimeout(r, 900)); WorldMap._draw();
+      const C = WorldMap._clusters(), cv = document.getElementById('mapCanvas').getBoundingClientRect(); return { C, closed: WorldMap._panels().length, left: cv.left, top: cv.top }; });
+    ok('clusters: animals sharing a spot are one small stack with a count, closed until wanted', r.C.length >= 1 && r.C.some(c => c.n >= 3) && r.closed === 0, JSON.stringify(r));
+    const big = r.C.slice().sort((a, b) => b.n - a.n)[0];
+    await p.mouse.move(r.left + big.x, r.top + big.y); await p.waitForTimeout(400);
+    const open = await p.evaluate(() => { WorldMap._draw(); return WorldMap._panels().map(q => ({ n: q.n, head: q.head, icons: q.icons, keys: q.keys.length })); });
+    ok('clusters: the pointer over a stack opens its panel, every animal in it one tap away', open.length === 1 && open[0].n === big.n && open[0].keys === big.n && open[0].icons.length === Math.min(big.n, big.n > 8 ? 7 : 8), JSON.stringify(open));
+    const f = open[0] && open[0].icons[0];
+    if (f) { await p.mouse.move(r.left + f[0], r.top + f[1]); await p.waitForTimeout(200); await p.mouse.click(r.left + f[0], r.top + f[1]); await p.waitForTimeout(500); }
+    ok('clusters: tapping an animal in the panel opens that animal', !!f && await p.evaluate(k => S.sel === k, f[2]), JSON.stringify([f, await p.evaluate(() => S.sel)]));
+    await p.evaluate(() => { S.sel = null; WorldMap.select(null); renderPanel(); });
+    const shut = await p.evaluate(async id => { WorldMap.openCluster(id); WorldMap._draw(); const was = WorldMap._panels().length; return was; }, big.id);
+    await p.mouse.move(r.left + 5, r.top + 5); await p.waitForTimeout(600);
+    const after = await p.evaluate(() => { WorldMap._draw(); return WorldMap._panels().length; });
+    ok('clusters: moving away closes the panel again', shut === 1 && after === 0, JSON.stringify([shut, after]));
+    const lone = await p.evaluate(async id => { WorldMap.openCluster(id); WorldMap._draw(); const bb = document.getElementById('mapCanvas').getBoundingClientRect();
+      for (let y = 20; y < bb.height; y += 6) for (let x = 20; x < bb.width; x += 6) { const h = WorldMap.hit(x, y); if (h && h.marker && !h.inPanel) return { x: bb.left + x, y: bb.top + y, key: h.marker.key, open: WorldMap._panels().length }; } return null; }, big.id);
+    if (lone) { await p.mouse.click(lone.x, lone.y); await p.waitForTimeout(500); }
+    ok('clusters: with a panel open, a tap on another animal closes the panel and opens that animal', !!lone && lone.open === 1 && await p.evaluate(k => S.sel === k && WorldMap._panels().length === 0, lone && lone.key), JSON.stringify(lone));
     await p.evaluate(() => { S.sel = null; WorldMap.select(null); renderPanel(); }); }
   // the last 5,000 years: walls and roads on the map, Indigenous peoples' places and works, and the timeline's events, each with its papers
   ok('history: walls and roads are drawn along their courses with their own symbols, and their cards say the course is a sketch', await p.evaluate(() => {
@@ -593,6 +612,40 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   ok('history: the timeline marks the last 5,000 years — writing to the Great Acceleration — and its new events carry their papers', await p.evaluate(() => {
     const ids = ['bronzecollapse', 'ad536', 'vinland', 'blackdeath', 'columbian', 'greatdying', 'anthropocene'], recent = EVENTS.filter(e => e[0] <= 0.0052);
     return recent.length >= 25 && ids.every(id => EVENTS.some(e => e[5] === id) && /<a /.test(srcHTML('n:' + id))) && /Koch/.test(srcHTML('n:greatdying')) && /Kuitems/.test(srcHTML('n:vinland')); }));
+  // the great cities (tools/build_cities.py; Reba, Reitsma & Seto 2016): marked by size, named as they were called then, never drawn
+  // further from a count than the rule allows, every card with its count and its sources (Evan, Dec 2026: "major centers")
+  { const r = await p.evaluate(async () => {
+      closeFact(); switchTab('humans'); S.histOff = {}; WorldMap.setMode('flat'); WorldMap.resetView(); setTime(tOfYear(900)); updatePlaces();
+      await new Promise(r => setTimeout(r, 600)); WorldMap._draw(); const c900 = WorldMap._cities();
+      setTime(tOfYear(1900)); updatePlaces(); WorldMap._draw(); const c1900 = WorldMap._cities(), key = document.getElementById('mnLong').textContent;
+      S.histOff = { cty: true }; updatePlaces(); WorldMap._draw(); const off = WorldMap._cities().length, keyOff = document.getElementById('mnLong').textContent;
+      S.histOff = {}; updatePlaces();
+      const lon = c1900.find(k => k.name === 'London'), ist = CITY_LAYER.find(c => c.name === 'Istanbul');
+      const card = cityHTML({ name: 'Constantinople', today: 'Istanbul', pop: 300000, lo: 300000, hi: 300000, year: 920, at: 900, sure: 1, rank: 2, C: ist });
+      switchTab('life'); setTime(150);
+      return { c900: c900.slice(0, 6), n1900: c1900.length, lon, sorted: c1900.every((k, i) => !i || k.pop <= c1900[i - 1].pop), sverd: c1900.some(k => /Sverdlov/.test(k.name)), key, keyOff, off, card, src: srcHTML('m:cities') };
+    });
+    ok('cities: the great cities of the moment are ranked by their people, the biggest named, and a city first counted in 1950 is not drawn in 1900', r.sorted && r.n1900 >= 20 && r.lon && r.lon.rank === 1 && r.lon.named && !r.sverd, JSON.stringify({ n: r.n1900, lon: r.lon, sverd: r.sverd }));
+    ok('cities: each is named as it was called then — in 900 the biggest is Baghdad, and Istanbul is Constantinople', r.c900[0].name === 'Baghdad' && r.c900.some(k => k.name === 'Constantinople' && k.today === 'Istanbul'), JSON.stringify(r.c900));
+    ok('cities: a card gives today’s name, the count it rests on and its sources; the key explains the marks; the chip takes them off', /today Istanbul/.test(r.card) && /in the count for 900 CE/.test(r.card) && /Chandler/.test(r.card) && /Americas and Africa/.test(r.card) && /10\.1038\/sdata\.2016\.34/.test(r.src) && /◉/.test(r.key) && !/◉/.test(r.keyOff) && r.off === 0, r.card.slice(0, 240));
+  }
+  // the nations of the first peoples (tools/build_peoples.py; Glottolog): from about 1700, where Glottolog places each language, every
+  // card saying what that point is and is not (Evan, Dec 2026: "native Americans and their tribes")
+  { const r = await p.evaluate(async () => {
+      closeFact(); switchTab('humans'); S.histOff = {}; WorldMap.setMode('flat'); WorldMap.resetView(); setTime(tOfYear(1800)); updatePlaces();
+      const cv = document.getElementById('mapCanvas'); WorldMap.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 4.5); WorldMap.lookAtLL(-90, 37);
+      await new Promise(r => setTimeout(r, 1500)); WorldMap._draw(); const at1800 = WorldMap._peoples();
+      setTime(tOfYear(1500)); WorldMap._draw(); const at1500 = WorldMap._peoples().length;
+      setTime(tOfYear(1800)); S.histOff = { ppl: true }; updatePlaces(); WorldMap._draw(); const off = WorldMap._peoples().length;
+      S.histOff = {}; updatePlaces(); WorldMap.resetView();
+      const nav = PEOPLE_LAYER.find(x => x.code === 'nava1243'), card = peopleHTML(nav), plain = peopleHTML(PEOPLE_LAYER.find(x => !x.first));
+      switchTab('life'); setTime(150);
+      return { at1800, at1500, off, card, plain, n: PEOPLE_LAYER.length, first: PEOPLE_LAYER.filter(x => x.first).length, src: srcHTML('m:peoples') };
+    });
+    ok('nations: from about 1700 the nations of North America are named where Glottolog places their languages — and not in 1500, and not with the chip off', ['Lakota', 'Cherokee', 'Diné (Navajo)', 'Anishinaabe (Ojibwe)'].every(n => r.at1800.includes(n)) && r.at1800.length >= 40 && r.at1500 === 0 && r.off === 0, JSON.stringify(r.at1800.slice(0, 12)) + ' 1500: ' + r.at1500 + ' off: ' + r.off);
+    ok('nations: every one Glottolog lists for the Americas and Australia, about a hundred named first', r.n >= 1200 && r.first >= 100, r.n + ' / ' + r.first);
+    ok('nations: a card names the language and its family, says a point is not a border, and links Glottolog and its paper', /their language, Navajo, belongs to the Athabaskan-Eyak-Tlingit family/.test(r.card) && /not a border/.test(r.card) && /glottolog\.org\/resource\/languoid\/id\/nava1243/.test(r.card) && /driven from their lands by force/.test(r.card) && /a language that/.test(r.plain) && /10\.3233\/sw-212843/i.test(r.src), r.card.slice(0, 200));
+  }
   // the great lakes of the past (tools/build_lakes.py; Evan, 1 Dec 2026: "Was there African inland seas in last million years?"):
   // Lake Mega-Chad at its 325 m overflow 11,500–5,000 years ago, falling in steps to ~4,700, and a 290 m lake about 3,000 years ago
   { const r = await p.evaluate(async () => {

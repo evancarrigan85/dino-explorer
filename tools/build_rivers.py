@@ -10,11 +10,11 @@ Source: Natural Earth 1:10m (public domain), from github.com/nvkelso/natural-ear
     ne_10m_geography_regions_polys   named physical regions: the deltas and wetlands drawn as marsh, and the names of ranges,
                                      plains, steppes, lowlands, basins, deserts and plateaus. Natural Earth says their edges are
                                      only roughly placed (good to about 1:50m), so the map calls them a sketch.
-Natural Earth has only a few wetlands (the Sundarbans, the Pantanal, Entre Ríos; the Sudd, filed as a region). The Okavango, the
-Inner Niger Delta, the Everglades and the Mesopotamian marshes need the Global Lakes and Wetlands Database (v2, CC BY 4.0, 925 MB).
+Natural Earth has only a few wetlands (the Sundarbans, the Pantanal, Entre Ríos; the Sudd, filed as a region), so the marshes themselves
+are drawn from the Global Lakes and Wetlands Database (tools/build_wetlands.py); Natural Earth still gives their names and the deltas'.
 
 Writes
-    tools/source/rivers-data.js   RIVERS_PACKED: lines (rank, points), then lakes, salt pans and marshes (rings), packed in the same
+    tools/source/rivers-data.js   RIVERS_PACKED: lines (rank, points), then lakes, salt pans and marshes (none now) as rings, packed in the same
                                   varint scheme as the other layers, to about 1 km (tools/build_shelf_rivers.py reads its lines)
     tools/source/regions-data.js  PHYS_NAMES: [[name, lon, lat, kind, rank]] — kind: r range, p plain/steppe/lowland/basin/tundra,
                                   d desert, h plateau, w wetland, a delta, s salt pan; rank 1 (greatest) to 5
@@ -124,10 +124,6 @@ for f in load('ne_10m_geography_regions_polys'):
     rings = [[tuple(c[:2]) for c in r] for r in outers(f['geometry'])]
     if not rings: continue
     big = max(rings, key=lambda r: abs(area(r)))
-    if k in 'wa':
-        for r in rings:
-            g = ring_dp(r, 0.01)
-            if len(g) >= 4 and abs(area(g)) > 0.01: marsh.append(ccw(g))
     x, y = centroid(big[:-1] if big[0] == big[-1] else big)
     names.append([n, round(x, 2), round(y, 2), k, max(1, rank - (1 if k in 'wa' else 0))])
 

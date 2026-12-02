@@ -197,6 +197,12 @@ function bannerFor(t) {
   return t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten · liquid water by 4.4 billion years ago']
     : ['Nobody knows where the land was', 'The oldest map of the continents begins 1.8 billion years ago'];
 }
+// the map's key line, by era — and for the great cities while they are on the map
+function mapKey(t, sea) {
+  const cities = S.tab === 'humans' && histOn('cty') && t <= 0.0058 && typeof CITIES_PAST !== 'undefined';
+  $('mnLong').textContent = cities ? '◉ a city of a million people or more · ● a quarter million or more · • fewer (old counts, many rough) · tap for how this map is made'
+    : sea ? 'Pale blue: shallow sea · ripples: land the sea covered at times · shells: sea creatures’ fossils show it' + (t < 405 ? ' · dotted: today’s coast' : '') + ' · tap for how this map is made' : t >= 0.015 && t <= 0.026 ? 'Colours: what grew at the peak of the last ice age, from a preliminary reconstruction · tap for how this map is made' : t >= 0.0052 && t <= 0.0122 ? 'Green over the Sahara: grassland and savanna of the wet millennia, as reconstructed for 6,000 years ago · tap for how this map is made' : t <= 0.006 ? 'Tufts: marshes and deltas · stippled, in a dashed shore: salt pans · tap for how this map is made' : 'Continents move with their plates · tap for how this map is made';
+}
 function updateClock(fromSlider) {
   SoundOfTime.update(); ambientFx();
   { const bn = bannerFor(S.t), k = bn ? bn.join('|') : ''; if (k !== lastBanner) { lastBanner = k; WorldMap.setLayers({ banner: bn }); } }
@@ -210,7 +216,7 @@ function updateClock(fromSlider) {
   const sea = WorldMap.seaShare(t);
   $('ctSea').textContent = sea ? '🌊 sea over ' + Math.round(sea.pct) + '% of the continents · today ' + Math.round(sea.today) + '%' : '';
   $('ctSea').title = sea ? 'How much of the continents (with their drowned edges, down to about 1,400 m) lay under the sea around ' + sea.map + ' million years ago, on the elevation maps of Scotese and Wright (2018); ' + Math.round(sea.high) + '% when the sea rose highest (Kocsis and Scotese, 2021)' : '';
-  $('mnLong').textContent = sea ? 'Pale blue: shallow sea · ripples: land the sea covered at times · shells: sea creatures’ fossils show it' + (t < 405 ? ' · dotted: today’s coast' : '') + ' · tap for how this map is made' : t >= 0.015 && t <= 0.026 ? 'Colours: what grew at the peak of the last ice age, from a preliminary reconstruction · tap for how this map is made' : t >= 0.0052 && t <= 0.0122 ? 'Green over the Sahara: grassland and savanna of the wet millennia, as reconstructed for 6,000 years ago · tap for how this map is made' : t <= 0.006 ? 'Tufts: marshes and deltas · stippled, in a dashed shore: salt pans · tap for how this map is made' : 'Continents move with their plates · tap for how this map is made';
+  mapKey(t, sea);
   if (S.tab === 'geo') seasMark();
   $('ctDate').title = sl <= -10 ? 'Sea level about ' + (-sl) + ' m lower than today — the paler land around today’s coasts was dry ground' : '';
   if (!fromSlider) $('timeSlider').value = Math.round(posOf(t) * 10000);
@@ -294,6 +300,7 @@ const drwShown = (d, t = S.t) => t <= d.lived[0] * 1.15 + 0.0005;
 const drwWet = (d, t = S.t) => t <= d.drowned;
 const CAUSE = { sea: '🌊 Drowned by the rising sea', lake: '🌊 Drowned by a rising lake', quake: '💥 Sank in earthquakes', volcano: '🌋 Sank as volcanic ground subsided' };
 function updatePlaces() {
+  mapKey(S.t, WorldMap.seaShare(S.t));                // (a tab or a chip can change what the key should say)
   const p = S.period; let places = [];
   const mid = (p.start + p.end) / 2;
   if (S.tab === 'insights') places = SITES.filter(s => s[3].includes(p.id)).map(s => placeCache['s' + s[0] + p.id] || (placeCache['s' + s[0] + p.id] = { key: 'site:' + slug(s[0]), name: s[0], note: s[4], at: WorldMap.attach(s[1], s[2], mid) }));
@@ -303,7 +310,9 @@ function updatePlaces() {
   else if (S.tab === 'finds') places = FINDS.filter(f => f.at && (S.sel === 'find:' + f.id || (f.age == null ? S.t < 0.0117 : f.age <= p.start && f.age > p.end)))
     .map(f => placeCache['f' + f.id] || (placeCache['f' + f.id] = { key: 'find:' + f.id, name: f.title, note: f.when + ' · ' + f.where, icon: f.icon, at: WorldMap.attach(f.at[0], f.at[1], f.age || 0) }));
   else if (S.tab === 'geo') places = GEO_FEATURES.filter(f => f.at && f.periods.includes(p.id)).map(f => placeCache['g' + f.id + p.id] || (placeCache['g' + f.id + p.id] = { key: 'geo:' + f.id, name: f.name, note: f.shortDesc, icon: f.icon, at: WorldMap.attach(f.at[0], f.at[1], mid) }));
-  WorldMap.setLayers({ places, regions: S.tab === 'humans' ? HIST_REGIONS.filter(r => histOn('emp') || r.key === S.sel).concat(OLD_REGIONS.filter(r => histOn('old') || r.key === S.sel)) : [], routes: S.tab === 'humans' ? histRoutes() : [] });
+  WorldMap.setLayers({ places, regions: S.tab === 'humans' ? HIST_REGIONS.filter(r => histOn('emp') || r.key === S.sel).concat(OLD_REGIONS.filter(r => histOn('old') || r.key === S.sel)) : [], routes: S.tab === 'humans' ? histRoutes() : [],
+    cities: S.tab === 'humans' && histOn('cty') && typeof CITIES_PAST !== 'undefined' ? cityLayer() : [],
+    peoples: S.tab === 'humans' && histOn('ppl') && typeof PEOPLES !== 'undefined' ? peopleLayer() : [] });
 }
 
 // Turn the map to a place — unless the reader has just tapped the map itself. They are already looking
@@ -1795,7 +1804,27 @@ const HIST_REGIONS = EMPIRES.flatMap(e => empStages(e).map((st, i, all) => ({ ke
 const TRD = Object.fromEntries(TRADE.map(r => [r.id, r])), WRK = Object.fromEntries(WORKS.map(w => [w.id, w]));
 const trdNow = (r, y = yearAt(S.t)) => y >= r.from && y <= r.to;
 const wrkNow = (w, y = yearAt(S.t)) => y >= w.year && (w.end == null || y <= w.end);
-const HIST_LAYERS = [['emp', '🏛 Empires'], ['old', '🌾 First cities'], ['bel', '🕊 Beliefs'], ['rt', '🐪 Trade routes'], ['wk', '🏗 Works, walls and roads']];
+const HIST_LAYERS = [['emp', '🏛 Empires'], ['old', '🌾 First cities'], ['cty', '🏙 Great cities'], ['ppl', '🗣 Indigenous nations'], ['bel', '🕊 Beliefs'], ['rt', '🐪 Trade routes'], ['wk', '🏗 Works, walls and roads']];
+// the great cities of the moment (tools/build_cities.py; Reba, Reitsma & Seto 2016): handed to the map once; it works out each one's
+// people for the moment on the timeline, frame by frame
+let CITY_LAYER = null;
+const cityLayer = () => CITY_LAYER || (CITY_LAYER = CITIES_PAST.map(([name, lat, lon, sure, c, m, then]) => ({ name, sure, c, m, then, at: WorldMap.attach(lat, lon, 0) })));
+const peopleWords = n => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('en') + ' million' : (n >= 1e5 ? Math.round(n / 1e4) * 1e4 : Math.round(n / 1e3) * 1e3).toLocaleString('en');
+function cityHTML(k) {
+  const peak = (() => { let best = [0, 0]; for (const s of [k.C.c, k.C.m]) for (let i = 0; i < s.length; i += 2) if (s[i + 1] > best[1]) best = [s[i], s[i + 1]]; return best; })();
+  const differ = k.hi > k.lo * 1.15;
+  return `<b>${esc(k.name)}</b>${k.today ? ' (today ' + esc(k.today) + ')' : ''} — about ${differ ? peopleWords(k.lo) + ' to ' + peopleWords(k.hi) : peopleWords(k.pop)} people ${k.at != null && k.at !== k.year ? 'in the count for ' + fmtYear(k.at) : 'in ' + fmtYear(k.year)}${differ ? ' (the two estimates differ)' : ''}, the ${k.rank === 1 ? 'biggest city' : k.rank + (['th', 'st', 'nd', 'rd'][k.rank % 10 > 3 || [11, 12, 13].includes(k.rank % 100) ? 0 : k.rank % 10]) + ' biggest'} in these records then. At its biggest in them: about ${peopleWords(peak[1] * 1000)} in ${fmtYear(peak[0])}.`
+    + ` <small>${k.sure === 1 ? '' : k.sure === 2 ? 'Its place is fairly sure. ' : 'Its place is not sure. '}Counts by the historians Tertius Chandler and George Modelski, gathered from old records of many kinds; many are rough. These records hold far fewer cities in the Americas and Africa than in Europe and Asia: where few numbers were written down, many great places are missing. Gathered and put on the map by Reba, Reitsma and Seto (2016).</small>` + srcHTML('m:cities');
+}
+// the nations of the first peoples of the Americas and Australia (tools/build_peoples.py; Glottolog): handed to the map once
+let PEOPLE_LAYER = null;
+const peopleLayer = () => PEOPLE_LAYER || (PEOPLE_LAYER = PEOPLES.list.map(([name, lat, lon, f, first, code, lang]) => ({ name, lat, lon, fam: f < 0 ? null : PEOPLES.fams[f], first: !!first, code, lang })));
+function peopleHTML(P) {
+  const fam = P.fam ? 'belongs to the ' + esc(P.fam) + ' family of languages' : 'is related to no other known language';
+  return `<b>${esc(P.name)}</b> — ${P.first ? (P.lang ? 'their language, ' + esc(P.lang) + ', ' : 'their language ') + fam : 'a language that ' + fam}.`
+    + ` <small>Placed where Glottolog, the linguists’ catalogue of the world’s languages, puts the language: usually the heart of where it was spoken when it was written down, mostly in the 1700s to 1900s, and for some nations driven from their lands by force, where they live now. Nations moved, joined and parted over the centuries; a language is not the whole of a nation, a name on the map is not a border, and many more nations lived than any map can name.</small>`
+    + ` <a href="https://glottolog.org/resource/languoid/id/${encodeURIComponent(P.code)}" target="_blank" rel="noopener">This language in Glottolog ↗</a>` + srcHTML('m:peoples');
+}
 const OLDP = Object.fromEntries(OLD.map(o => [o.id, o]));
 const OLD_AREAS = [['sumer', 'Sumer — between the Tigris and Euphrates', 'today’s Iraq'], ['nile', 'Egypt — the Nile and its lost branches', 'today’s Egypt'], ['indus', 'The Indus cities and the river that dried up', 'today’s Pakistan and north-west India']];
 const oldNow = (o, y = yearAt(S.t)) => y >= o.from && y <= o.to;
@@ -2527,6 +2556,8 @@ function init() {
   WorldMap.onPick = (h, x, y) => {
     if (h) noLook = performance.now() + 2500;
     if (h && h.more) { WorldMap.zoomAt(x, y, 2.4); return; }
+    if (h && h.city) { showFact('🏙', cityHTML(h.city), 16000); return; }
+    if (h && h.people) { showFact('🗣', peopleHTML(h.people), 16000); return; }
     if (h && h.spark) { showFact(h.spark.kind === 'impact' ? '☄️' : '🌋', '<b>' + esc(h.spark.name) + '</b> — ' + esc(h.spark.note) + evSources(EVENTS.find(e => e[5] === h.spark.ev) || []), 15000); return; }      // the "+N" badge: come closer to see them all
     if (!h) {
       $('mapAbout').classList.remove('show');
@@ -2548,7 +2579,7 @@ function init() {
   const tip = $('mapTip');
   WorldMap.onHover = (h, x, y) => {
     if (!h) { tip.style.display = 'none'; return; }
-    tip.innerHTML = h.spark ? esc(h.spark.name) + '<small>' + (h.spark.kind === 'impact' ? 'asteroid impact' : 'volcanic eruptions') + ' · click to read</small>' : h.more ? h.more.n + ' more here<small>click to zoom in</small>' : h.marker ? esc(h.marker.name) + '<small>' + (h.fauna && h.fauna.n > 1 ? esc(h.fauna.group) + ' · ' : h.fauna ? 'drawn far larger than life · ' : '') + 'click for its story</small>' : h.pin ? esc(h.pin.name) + '<small>your pin</small>' : esc(h.place.name);
+    tip.innerHTML = h.city ? esc(h.city.name) + '<small>about ' + peopleWords(h.city.pop) + ' people · click for more</small>' : h.people ? esc(h.people.name) + '<small>' + (h.people.fam ? esc(h.people.fam) + ' languages' : 'a language like no other') + ' · click for more</small>' : h.spark ? esc(h.spark.name) + '<small>' + (h.spark.kind === 'impact' ? 'asteroid impact' : 'volcanic eruptions') + ' · click to read</small>' : h.more ? h.more.n + ' more here<small>click to zoom in</small>' : h.marker ? esc(h.marker.name) + '<small>' + (h.fauna && h.fauna.n > 1 ? esc(h.fauna.group) + ' · ' : h.fauna ? 'drawn far larger than life · ' : '') + 'click for its story</small>' : h.pin ? esc(h.pin.name) + '<small>your pin</small>' : esc(h.place.name);
     tip.style.display = 'block'; tip.style.left = x + 'px'; tip.style.top = y + 'px';
   };
   WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; };
@@ -2683,7 +2714,7 @@ function init() {
   function showTile(T) { WorldMap.selectTile(T.cell); showFact('⬡', tileHTML(T), 25000); }
   if (typeof BENCH !== 'undefined') { const s = BENCH.scores, pc = v => Math.round(v * 100) + '%';
     $('benchNote').innerHTML = `<b>How we check this map.</b> Every change is tested against evidence the map was not built from, and is not allowed to make any score worse. Today: <b>${pc(s.poles)}</b> of 367 directions of ancient magnetism frozen in rocks (which show where each continent lay) agree with where our plates put it; <b>${pc(s.ice)}</b> of glacial deposits sit in cold high latitudes, <b>${pc(s.salt)}</b> of salt and desert crusts in the dry belts and <b>${pc(s.tropics)}</b> of the clays that form in hot, wet weather within 40° of the equator; <b>${pc(s.seaLife)}</b> of sea creatures’ fossil sites are in the sea and <b>${pc(s.landLife)}</b> of dinosaurs’ on land; and ${BENCH.facts} of ${BENCH.of} known facts hold — from the asteroid falling into a shallow sea to India racing north. The misses are the next things to fix. (Checked ${esc(BENCH.date)}.)`; }
-  $('mapAbout').insertAdjacentHTML('beforeend', ['m:plates', 'm:seas', 'm:terrain', 'm:sealevel', 'm:ice', 'm:rivers', 'm:lakes', 'm:climate', 'm:rocks', 'm:landcover', 'm:history', 'm:time', 'm:geoid', 'm:sky', 'm:fossils', 'm:sound', 'm:checks'].map(t => srcHTML(t, { 'm:fossils': 'Fossil finds on the hex map', 'm:sky': 'The sun on the sea', 'm:geoid': 'The real shape (gravity)', 'm:sound': 'Sounds of the time', 'm:checks': 'How we check this map', 'm:plates': 'Plate model', 'm:seas': 'Seas over the continents', 'm:terrain': 'Ancient heights and depths', 'm:sealevel': 'Sea level', 'm:ice': 'Ice sheets', 'm:rivers': 'Rivers on the dry sea floor', 'm:lakes': 'Lakes of the past', 'm:climate': 'Temperature', 'm:rocks': 'Climate from the rocks', 'm:landcover': 'Landscapes of today', 'm:history': 'Sizes and dates of empires', 'm:time': 'Time scale' }[t])).join(''));
+  $('mapAbout').insertAdjacentHTML('beforeend', ['m:plates', 'm:seas', 'm:terrain', 'm:sealevel', 'm:ice', 'm:rivers', 'm:lakes', 'm:wetlands', 'm:climate', 'm:rocks', 'm:landcover', 'm:history', 'm:cities', 'm:peoples', 'm:time', 'm:geoid', 'm:sky', 'm:fossils', 'm:sound', 'm:checks'].map(t => srcHTML(t, { 'm:wetlands': 'Marshes, swamps and floodplains', 'm:cities': 'Great cities', 'm:peoples': 'Indigenous nations', 'm:fossils': 'Fossil finds on the hex map', 'm:sky': 'The sun on the sea', 'm:geoid': 'The real shape (gravity)', 'm:sound': 'Sounds of the time', 'm:checks': 'How we check this map', 'm:plates': 'Plate model', 'm:seas': 'Seas over the continents', 'm:terrain': 'Ancient heights and depths', 'm:sealevel': 'Sea level', 'm:ice': 'Ice sheets', 'm:rivers': 'Rivers on the dry sea floor', 'm:lakes': 'Lakes of the past', 'm:climate': 'Temperature', 'm:rocks': 'Climate from the rocks', 'm:landcover': 'Landscapes of today', 'm:history': 'Sizes and dates of empires', 'm:time': 'Time scale' }[t])).join(''));
   // on a phone the title box is one slim line; a tap opens it in full for a few seconds
   let ctTimer = 0;
   $('cartouche').addEventListener('click', () => { const c = $('cartouche'); c.classList.toggle('open'); clearTimeout(ctTimer); if (c.classList.contains('open')) ctTimer = setTimeout(() => c.classList.remove('open'), 6000); });
@@ -2717,7 +2748,7 @@ function init() {
     if (e.key === 'ArrowLeft') jumpPeriod(-1); else if (e.key === 'ArrowRight') jumpPeriod(1); else if (e.key === 'Escape') { closeFact(); $('mapAbout').classList.remove('show'); }
   });
   window.addEventListener('hashchange', readHash);
-  if (window.innerWidth < 768) S.histOff = { rt: true, wk: true, bel: true };   // on a phone, two history layers at a time to start with
+  if (window.innerWidth < 768) S.histOff = { rt: true, wk: true, bel: true, ppl: true };   // on a phone, fewer history layers at a time to start with
   bindDoor(); bindPin(); bindTimeline(); bindLife(); bindHumans(); bindInsights(); bindGeo(); bindQuiz(); bindFinds(); bindTree(); bindJourneys(); bindExt();
   renderTimeline(); renderClimateStrip();
   if (!readHash()) {

@@ -11723,5 +11723,56 @@
 ],
 "first": "",
 "title_expected": "The Anthropocene is functionally and stratigraphically distinct from the Holocene"
+},
+"reba2016": {
+"doi": "10.1038/sdata.2016.34",
+"title": "Spatializing 6,000 years of global urbanization from 3700 BC to AD 2000",
+"journal": "Scientific Data",
+"year": 2016,
+"authors": [
+"Reba",
+"Reitsma",
+"Seto"
+],
+"type": "journal-article",
+"targets": [
+"m:cities"
+],
+"first": "",
+"title_expected": "Spatializing 6,000 years of global urbanization from 3700 BC to AD 2000"
+},
+"hammarstrom2022": {
+"doi": "10.3233/sw-212843",
+"title": "Glottocodes: Identifiers linking families, languages and dialects to comprehensive reference information",
+"journal": "Semantic Web",
+"year": 2022,
+"authors": [
+"Forkel",
+"Hammarström"
+],
+"type": "journal-article",
+"targets": [
+"m:peoples"
+],
+"first": "",
+"title_expected": "Glottocodes: Identifiers linking families, languages and dialects to comprehensive reference information"
+},
+"lehner2025": {
+"doi": "10.5194/essd-17-2277-2025",
+"title": "Mapping the world's inland surface waters: an upgrade to the Global Lakes and Wetlands Database (GLWD v2)",
+"journal": "Earth System Science Data",
+"year": 2025,
+"authors": [
+"Lehner",
+"Anand",
+"Fluet-Chouinard",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:wetlands"
+],
+"first": "",
+"title_expected": "Mapping the world’s inland surface waters: an upgrade to the Global Lakes and Wetlands Database (GLWD v2)"
 }
 }

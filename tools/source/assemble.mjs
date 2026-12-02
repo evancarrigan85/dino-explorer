@@ -303,7 +303,7 @@ const { CHAPTERS } = require('./data_mammals.js');
   data += lsrc.slice(lsrc.indexOf('// ===='), lsrc.indexOf("if (typeof module")).trim() + '\n';
 }
 const okTarget = { a: n => allNames.has(n), h: id => HOMININS.some(h => h.id === id), c: id => CULTURES.some(c => c.id === id), d: id => DROWNED.some(d => d.id === id),
-  p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky', 'fossils', 'lakes'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
+  p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky', 'fossils', 'lakes', 'cities', 'peoples', 'wetlands'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
 const REFS = {}, SRCMAP = {};
 for (const [k, r] of Object.entries(RAW)) {
   if (!['journal-article', 'book-chapter', 'book', 'edited-book', 'monograph', 'reference-entry'].includes(r.type)) problems.push('source ' + k + ': not a published paper (' + r.type + ') — run tools/verify_refs.py --audit');
@@ -367,10 +367,26 @@ const demIndex = fs.readFileSync(SRC + 'dem-index.js', 'utf8').trim() + '\n' + f
   const fh = JSON.parse(fs.readFileSync(SRC + 'fossils-index.js', 'utf8').match(/FOSSIL_HAVE = (\{.*\});/)[1]);
   for (let k = 0; k < fh.slices; k++) { const f = SRC + '../../tiles/fossils/f' + String(k * fh.step).padStart(3, '0') + '.bin'; if (!fs.existsSync(f)) problems.push('missing fossil slice ' + f + ' (run tools/build_fossils.py)'); }
 }
-const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'regions-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'greensahara-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'icevegetation-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'lakes-past-data.js', 'utf8').trim();
+const rivers = fs.readFileSync(SRC + 'rivers-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'regions-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'greensahara-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'icevegetation-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'cities-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'peoples-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'wetlands-data.js', 'utf8').trim() + '\n' + fs.readFileSync(SRC + 'lakes-past-data.js', 'utf8').trim();
 { // the Green Sahara (tools/build_green_sahara.py): 1° cells of northern Africa and Arabia, each with its colour and its wet share
   const G = JSON.parse(fs.readFileSync(SRC + 'greensahara-data.js', 'utf8').match(/GREEN_SAHARA = (\{.*\});/s)[1]);
   if (G.cells.length < 1300 || G.cells.some(c => !(c[0] >= 9 && c[0] <= 31 && c[1] >= -18 && c[1] <= 61) || !/^[0-9a-f]{6}$/.test(c[2]) || !(c[3] >= 0 && c[3] <= 100) || !(c[4] > 0 && c[4] <= 100))) problems.push('greensahara-data.js: cells missing or malformed — rebuild with tools/build_green_sahara.py');
+}
+{ // the great cities (tools/build_cities.py): each with a place and at least one series of [year, thousands] in time order
+  const Cs = JSON.parse(fs.readFileSync(SRC + 'cities-data.js', 'utf8').match(/CITIES_PAST = (\[.*\]);/s)[1]);
+  const okS = s => s.length % 2 === 0 && s.every((v, i) => i % 2 ? v > 0 : Number.isInteger(v) && (i < 2 || v > s[i - 2]));
+  if (Cs.length < 1000 || Cs.some(c => !c[0] || !(Math.abs(c[1]) <= 90 && Math.abs(c[2]) <= 180) || ![1, 2, 3].includes(c[3]) || !(c[4].length + c[5].length) || !okS(c[4]) || !okS(c[5]))) problems.push('cities-data.js: missing or malformed — rebuild with tools/build_cities.py');
+}
+{ // the great wetlands (tools/build_wetlands.py, GLWD v2): a packed string that unpacks to well over a thousand pieces
+  const m = fs.readFileSync(SRC + 'wetlands-data.js', 'utf8').match(/WETLANDS_PACKED = "([A-Za-z0-9_-]+)";/);
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  let n = 0; if (m) { let sh = 0, c, i = 0; do { c = A.indexOf(m[1][i++]); n += (c & 31) * 2 ** sh; sh += 5; } while (c & 32); }
+  if (!m || n < 800) problems.push('wetlands-data.js: missing or malformed — rebuild with tools/build_wetlands.py');
+}
+{ // the nations of the first peoples (tools/build_peoples.py, Glottolog): each a name, a place, a family it can name, a glottocode
+  const P = JSON.parse(fs.readFileSync(SRC + 'peoples-data.js', 'utf8').match(/PEOPLES = (\{.*\});/s)[1]);
+  const bad = P.list.filter(x => !x[0] || !(Math.abs(x[1]) <= 90 && Math.abs(x[2]) <= 180) || !(x[3] === -1 || P.fams[x[3]]) || !/^[a-z0-9]{4}\d{4}$/.test(x[5]));
+  if (P.list.length < 1200 || P.list.filter(x => x[4]).length < 80 || bad.length) problems.push('peoples-data.js: missing or malformed' + (bad.length ? ' (' + bad.slice(0, 3).map(x => x[0]).join(', ') + ')' : '') + ' — rebuild with tools/build_peoples.py');
 }
 { // the vegetation of the last ice age (tools/build_ice_age_veg.py): its classes, each with a name and a colour
   const V = JSON.parse(fs.readFileSync(SRC + 'icevegetation-data.js', 'utf8').match(/ICE_VEG = (\{.*\});/s)[1]);

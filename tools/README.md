@@ -58,7 +58,10 @@ Two blocks inside the page are **generated** and marked `GENERATED … do not ed
 | Where on Earth those digs are (`app/public/painted/<site>-finds-map.jpg` and `.json`) | `node app/scripts/capture-finds-map.cjs <site>`: this atlas's own map of today around them, with the dig map's area marked |
 | A site painting's parts and pencil drawing (`app/public/painted/<site>-regions.png`, `-regions.json`, `-pencil.jpg`), for “How sure are we?” in the new app | `node app/scripts/scene-regions.cjs <site>` run on the app **as it was when the painting was made** (a worktree of that commit, its meshes named), then `~/.venvs/dino/bin/python -I tools/build_regions.py <site>` with the animal outlines in `content/regions/<site>.json`; it stops if the capture is not the painter's guide pixel for pixel |
 | `content/pbdb_ages.json` (each one-genus card's first and last appearance and family in the Paleobiology Database; the build checks every card's dates and family line against it, with reasons for differences in `content/ages_reviewed.json`) | `build_ages.py --fetch` (about a dozen API requests; needs `paleobiodb.org`). After it, run the build: a new difference stops it until the card is fixed or a reason is written down |
-| `RIVERS_PACKED` (today's rivers, lakes, salt pans, marshes and deltas; Natural Earth 1:10m) and `PHYS_NAMES` (`regions-data.js`: names of ranges, plains, deserts, wetlands, salt pans) | `build_rivers.py` (`~/.cache/before-us/ne10`) |
+| `RIVERS_PACKED` (today's rivers, lakes and salt pans; Natural Earth 1:10m) and `PHYS_NAMES` (`regions-data.js`: names of ranges, plains, deserts, wetlands, deltas, salt pans) | `build_rivers.py` (`~/.cache/before-us/ne10`) |
+| `WETLANDS_PACKED` (`wetlands-data.js`: the world's great marshes, swamps, floodplains and deltas, with their dry islands as holes; GLWD v2) | `~/.venvs/dino/bin/python -I tools/build_wetlands.py` (`~/.cache/before-us/glwd2/…/GLWD_v2_0_main_class.tif`; needs numpy, tifffile) |
+| `CITIES_PAST` (`cities-data.js`: the great cities of the last 5,700 years with Chandler's and Modelski's counts, and the old names of the most famous) | `build_cities.py` (`~/.cache/before-us/cities`: Reba, Reitsma & Seto 2016, figshare) |
+| `PEOPLES` (`peoples-data.js`: the nations of the first peoples of the Americas and Australia by their languages; about a hundred named first) | `build_peoples.py` (`~/.cache/before-us/glottolog/languages.csv`, Glottolog CLDF) |
 | `GREEN_SAHARA` (`greensahara-data.js`: northern Africa and Arabia 6,000 years ago, Hoelzmann et al. 1998) | `build_green_sahara.py` (`~/.cache/before-us/hoelzmann1998/sah_6k.txt`) |
 | `ICE_VEG` (`icevegetation-data.js`: the world's vegetation at the last glacial peak, Ray & Adams 2001) | `build_ice_age_veg.py` (`~/.cache/before-us/ray2001/world_cont_shp.zip`) |
 | `QUAT_SL`, `ICE_SLICES`, `ICE_PACKED` (sea level and ice sheets of the last 3.6 Ma) | `build_quaternary.py` |
@@ -135,20 +138,34 @@ found by halving between two heights until the basin just holds: Lake Bonneville
 area check is 25,000–52,000), Lake Lahontan is drawn at 1,338 m (21,253 km² against the published 22,300; `'open': 0` keeps its narrow
 straits). Lake Carpentaria is left out: the tiles' sea floor in the Gulf is 20–30 m too shallow.
 
-### Rivers, lakes, salt pans, marshes, names; the Green Sahara; the ice-age vegetation
+### Rivers, lakes, salt pans, marshes, names; the Green Sahara; the ice-age vegetation; cities and nations
 
 ```
 python3 -I tools/build_rivers.py            # Natural Earth 1:10m from ~/.cache/before-us/ne10 → rivers-data.js, regions-data.js
+~/.venvs/dino/bin/python -I tools/build_wetlands.py   # GLWD v2 (~/.cache/before-us/glwd2) → wetlands-data.js (~15 s, 17 GB machine: the 2.9 GB grid in memory)
 python3 -I tools/build_green_sahara.py      # Hoelzmann et al. 1998 (NOAA NCEI) → greensahara-data.js
 python3 -I tools/build_ice_age_veg.py       # Ray & Adams 2001 (NOAA NCEI) → icevegetation-data.js
+python3 -I tools/build_cities.py            # Reba, Reitsma & Seto 2016 (~/.cache/before-us/cities) → cities-data.js
+python3 -I tools/build_peoples.py           # Glottolog CLDF languages.csv (~/.cache/before-us/glottolog) → peoples-data.js
 ```
+
+`build_wetlands.py` scores each 0.05° cell by the share of its land GLWD v2 calls flooded (lake-edge, riverine flooded, palustrine
+flooded, open tropical peat, mangrove, salt marsh, delta, other coastal wetland) plus half the share only seasonally wet or open northern
+peat — and half the open floodplains GLWD calls regularly flooded, which in its map cover old floodplains under cities (38% of central
+Paris; a few percent of the great wetlands) — smooths it, keeps cells of 0.4 with 15% truly flooded, opens away threads, drops pieces
+under 16 cells and traces the rest with their holes. Its checks: the Sudd, the Inner Niger Delta, southern Iraq, the Everglades, the
+Danube Delta, the Camargue, the Pantanal and the Amazon's floodplain in; Paris, London, Moscow, Chicago out (`WorldMap.wetAt`).
+`build_cities.py` joins Chandler's and Modelski's tables (one city within 25 km), leaves out a 0 in a table (a gap, not an empty city),
+mends misspellings, joins two entries of one name, and gives the most famous renamed cities their old names with the years of each.
+`build_peoples.py` takes every language of Glottolog's three areas but the sign languages, pidgins, mixed, made-up, unattested and
+unclassifiable, names about a hundred nations first (`NAMES`, lettered in the order `FIRST`), and leaves the rest by Glottolog's names.
 
 `build_rivers.py` keeps rivers to scalerank 8 (four sizes: the smallest drawn only close up, each size traced only when drawn), lakes to
 scalerank 7, every salt pan, and from the physical regions the deltas and wetlands (drawn as marsh; the Sudd is filed there as a region)
 plus the names of ranges, plains, lowlands, basins, tundra, deserts and plateaus (the engine names them in spaced capitals after the
 animals, so they step around them; wetlands, deltas and salt pans in italic). `tools/build_shelf_rivers.py` reads only the river lines at
-the front of `RIVERS_PACKED`; it was traced from the 1:50m mouths and needs no rebuild. Natural Earth has few wetlands: the Okavango, the
-Inner Niger Delta, the Everglades and the Mesopotamian marshes need the Global Lakes and Wetlands Database v2 (CC BY 4.0, 925 MB).
+the front of `RIVERS_PACKED`; it was traced from the 1:50m mouths and needs no rebuild. The marshes themselves come from GLWD v2
+(`build_wetlands.py`): Natural Earth's own few are no longer drawn, but their names are.
 The Green Sahara is laid over the land from 11,500 to 5,500 years ago as soft round patches per 1° cell (`gsSprite`), fading toward the
 reconstruction's own edges; the ice-age vegetation is washed over the land from 25,000 to 15,000 years ago, one fill per class.
 

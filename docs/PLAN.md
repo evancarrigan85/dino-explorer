@@ -206,6 +206,38 @@ major centers etc. Proceed”):
 - *Not yet*: the nations themselves (to be placed from Glottolog's language locations, CC BY 4.0, and named in their own terms) and the
   major centres through time (Reba, Reitsma & Seto 2016's dataset of city populations from 3700 BCE), both waiting on a download.
 
+**Done 1 Dec, past midnight** (Evan: “Get the databases too. Yes and it shouldn't be there the whole time just when you mouse over or
+click on a smaller icon it pops up”):
+- *Stacks that open*: animals sharing a spot wait in one small stack (the first animal's disc, two behind it, the count); hovering it, or
+  a tap on a phone, opens the mini panel, and moving away or tapping elsewhere closes it.
+- *Great cities* (Reba, Reitsma & Seto 2016, verified; Chandler's and Modelski's counts, 3700 BCE to 1975: the 1,117 cities that are
+  ever among the 400 biggest of their moment, the most the map draws, of 1,587 with 20,000 people or more): atlas town marks graded by people (◉ a million or more), named as they were called then (Byzantium, Constantinople, Chang’an,
+  Pataliputra, Tenochtitlan, Edo, Batavia, Leningrad …, 16 cities), biggest first by a small labeller (London, Paris, Berlin, Vienna named
+  in 1900; Baghdad, Constantinople, Chang’an in 900). A count stands for 50 years either side (10 after 1800: a city first counted in 1950
+  no longer shows in 1900 at its 1950 size). The card says which count, that many are rough, and that the records hold far fewer cities in
+  the Americas and Africa (before 1500: 24 and 35 cities, against about 460 in Europe and Asia).
+- *Indigenous nations* (Glottolog CLDF, CC BY 4.0; Hammarström & Forkel 2022 verified): 1,550 languages of the Americas and Australia in
+  108 families, 118 nations named first in their own names where that is also the common English one (Diné, Anishinaabe, Muscogee,
+  Lenape, Wendat, Inuit, Yolŋu …), the rest by Glottolog's names close up; shown from about 1700 only, because Glottolog's points are
+  where a language was written down (Cherokee in western North Carolina, Choctaw in Mississippi — but the Osage and the Pawnee in
+  Oklahoma, where they were moved); every card says so, links the language in Glottolog, and says a name is not a border.
+- *Wetlands* (GLWD v2, Lehner et al. 2025, verified; 925 MB download): 1,548 marshes, swamps, floodplains and deltas with their dry
+  islands, replacing Natural Earth's 29 — the Sudd, the Inner Niger Delta, the Mesopotamian marshes, the Everglades, the Danube Delta,
+  the Camargue, the Pantanal, the Amazon's floodplains. What was learned: GLWD shows each wetland's *largest* extent 1984–2020, and its
+  “regularly flooded, open riverine” class covers old floodplains under cities (38% of central Paris, a fifth of London, Moscow and
+  Chicago; 0–6% of the great wetlands), so it counts half; the forested peat of the tropics (most of Borneo) and the north are left out.
+- *Also*: a tap on another animal while a stack's panel is open now picks it (it used to only close the panel); nation names are the
+  last thing a tap finds; the wetlands are unpacked in an idle moment, never on a drawing frame; 🏙 and 🗣 have line icons (Lucide
+  `building`, `languages`). The new app's engine bundle carries the wetlands only (the cities and nations are the old page's).
+- Checks 404 + 126 app; benchmark unchanged (every score at its baseline); references 669 audited, all published papers. `tools/perf`
+  against the last release on this machine: desktop 59–60 fps throughout as before; phone drag 50 → 50, zoom 41 → 40, scrub 36 → 41,
+  play 32 → 33 fps; load on a par (phone 960 → 937 ms, desktop 380 → 447 ms). The page is 2,992 → 3,269 KB (1,179 → 1,296 KB gzipped;
+  cities 114 KB, nations 76 KB, wetlands 65 KB).
+- *Next, for this layer*: the Okavango is drawn only in parts (GLWD calls most of its fan seasonally saturated, which counts half); some
+  irrigated land shows as flooded (around Baghdad); the peat bogs of Hudson Bay and western Siberia — famous wetlands — are not drawn.
+  For the nations: before 1700 nothing is shown; a sourced map of where nations lived at contact (and the removals) would let the map go
+  further back. For the cities: the records' gaps in the Americas and Africa could be filled only from archaeology, city by city.
+
 **Next: the missing waters and landscapes** (Evan, 1 Dec 2026: “seems like many major rivers and lakes and marshes and wetlands and
 forests and plains are missing”). What the map has now, and the gap, era by era:
 | Era | Has | Missing |

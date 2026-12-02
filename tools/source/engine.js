@@ -936,7 +936,17 @@ void main() {
   let centerLon = 0;                          // flat view central meridian
   let proj = null, baseScale = 1, baseT = [0, 0];
   let dirty = true, raf = 0, hold = false, held = false;   // hold: something covers the whole map (the welcome); held: its one complete picture is painted
-  let layers = { labels: [], markers: [], places: [], oceans: [], notes: [], superocean: [], sparks: [], regions: [], routes: [], rocks: [], fauna: [], pin: null, banner: null };
+  let layers = { labels: [], markers: [], places: [], oceans: [], notes: [], superocean: [], sparks: [], regions: [], routes: [], rocks: [], fauna: [], cities: [], peoples: [], pin: null, banner: null };
+  // a city's people at a calendar year, from one series of estimates [year, thousands, ...]: between two of its own dates no more
+  // than 500 years apart, a straight line; or one count within 50 years (10 from 1800, when cities grew fast and the counts come
+  // every 25 to 50 years), and then which count it is; never further (tools/build_cities.py, Reba et al. 2016). [people, count's year]
+  function cityAt(s, Y) {
+    for (let i = 0; i + 2 < s.length; i += 2) if (s[i] <= Y && Y <= s[i + 2] && s[i + 2] - s[i] <= 500) return [(s[i + 1] + (s[i + 3] - s[i + 1]) * (Y - s[i]) / ((s[i + 2] - s[i]) || 1)) * 1000, null];
+    const win = Y < 1800 ? 50 : 10;
+    for (let i = 0; i < s.length; i += 2) if (Math.abs(s[i] - Y) <= win) return [s[i + 1] * 1000, s[i]];
+    return null;
+  }
+  let citiesShown = [];
   let selected = null, hits = [], rings = [];
   let pal = null;
   const QS = 4;                               // soft effects are built at 1/4 size
@@ -1295,6 +1305,39 @@ void main() {
     return { lines: byRank.map(ls => ({ type: 'MultiLineString', coordinates: ls })), lakes, playas, marsh };
   })();
   let riverP = null, rvCv = null, rvx = null, marshPat = null, saltPat = null;
+  // the world's great marshes, swamps, floodplains and deltas (tools/build_wetlands.py; the Global Lakes and Wetlands Database v2):
+  // pieces, each an outline and the dry islands in it. Unpacked the first time recorded history is drawn, not before
+  let WET = null, wetBox = null;
+  function wetlands() {
+    if (WET || typeof WETLANDS_PACKED === 'undefined') return WET;
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', lut = new Int8Array(128);
+    for (let i = 0; i < 64; i++) lut[A.charCodeAt(i)] = i;
+    const d = WETLANDS_PACKED; let pos = 0;
+    const u = () => { let r = 0, sh = 0, c; do { c = lut[d.charCodeAt(pos++)]; r += (c & 31) * Math.pow(2, sh); sh += 5; } while (c & 32); return r; };
+    const z = () => { const v = u(); return v % 2 ? -(v + 1) / 2 : v / 2; };
+    const polys = [], n = u();
+    for (let i = 0; i < n; i++) {
+      const nr = u(), rs = [];
+      for (let j = 0; j < nr; j++) {
+        const k = u(), ring = []; let x = 0, y = 0;
+        for (let q = 0; q < k; q++) { x += z(); y += z(); ring.push([x / 100, y / 100]); }
+        ring.push(ring[0]);
+        const big = d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI;   // d3 winds an outline one way and a hole the other
+        if (j ? !big : big) ring.reverse();
+        rs.push(ring);
+      }
+      polys.push(rs);
+    }
+    return (WET = { type: 'MultiPolygon', coordinates: polys });
+  }
+  // unpacked in an idle moment as the timeline nears recorded history, never on the frame that first needs them (that frame goes
+  // without its marshes, and the next one has them)
+  let wetWarm = false;
+  function warmWetlands() {
+    if (wetWarm || WET || typeof WETLANDS_PACKED === 'undefined') return; wetWarm = true;
+    const go = () => { wetlands(); if (riverP) delete riverP.marsh; dirty = true; schedule(); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 60);
+  }
   const GS = typeof GREEN_SAHARA === 'undefined' ? null : GREEN_SAHARA, gsSprites = new Map(); let gsDrawn = 0;
   // the world's vegetation at the peak of the last ice age (tools/build_ice_age_veg.py; Ray & Adams 2001): one MultiPolygon per class
   const IV = (() => {
@@ -1323,6 +1366,7 @@ void main() {
     gsSprites.set(col, s); return s;
   }
   const PHYS = typeof PHYS_NAMES === 'undefined' ? [] : PHYS_NAMES, physShown = [];   // the names of the land's great regions (tools/build_rivers.py)
+  const peoplesShown = [];                                                              // the nations named this frame (layers.peoples)
   // the marsh and salt-pan symbols of printed atlases, as repeating tiles (CSS px, drawn at the screen's own sharpness)
   function makeMarsh(L) {
     const d = Math.max(1, Math.round(dpr)), w = 18, h = 12, pc = document.createElement('canvas'); pc.width = w * d; pc.height = h * d; const x = pc.getContext('2d');
@@ -1507,7 +1551,10 @@ void main() {
   }
   // markers that arrive and leave: when each first appeared, where it was last drawn, and the ones just gone
   let born = {}, lastAt = {}, ghosts = [], animUntil = 0;
-  const panels = [];                                   // the mini panels last drawn (animals sharing a spot)
+  const panels = [], clusters = [];                    // the mini panels and the cluster icons last drawn (animals sharing a spot)
+  let openCl = null, clCloser = 0;                     // the cluster whose panel is open (its animals' keys), and the timer that closes it
+  function setOpenCl(id) { clearTimeout(clCloser); if (id === openCl) return; openCl = id; dirty = true; wake(); schedule(); }
+  const inPanel = (x, y) => panels.some(p => x >= p.x - 4 && x <= p.x + p.w + 4 && y >= p.y - 4 && y <= p.y + p.h + 4);
   // emoji on the map are drawn by the app's icon painter when it has one (setIconPainter), else as text
   let iconPaint = null;
   const glyph = (c, e, x, y, px) => { if (iconPaint && iconPaint(c, e, x, y, px)) return; c.font = `${Math.round(px)}px ${EMOJI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000'; c.fillText(e, x, y); };
@@ -2555,8 +2602,10 @@ void main() {
       // marsh as tufts of reeds over broken water lines; a salt pan as a pale stippled flat in a dashed shore, ground the water
       // covers only sometimes
       const mf = t <= 0.0055 ? 1 : t >= 0.0065 ? 0 : (0.0065 - t) / 0.001, pf = t <= 0.005 ? 1 : t >= 0.006 ? 0 : (0.006 - t) / 0.001;
-      if (mf > 0 && RIVERS.marsh.coordinates.length) {
-        const P = riverP.marsh || (riverP.marsh = geoP(RIVERS.marsh));
+      if (t < 0.05) warmWetlands();
+      const MARSH = typeof WETLANDS_PACKED === 'undefined' ? RIVERS.marsh : WET;
+      if (mf > 0 && MARSH && MARSH.coordinates.length) {
+        const P = riverP.marsh || (riverP.marsh = geoP(MARSH));
         L.save(); L.globalCompositeOperation = 'source-atop';
         L.globalAlpha = 0.3 * mf; L.fillStyle = '#86b3a3'; L.fill(P);
         L.globalAlpha = 0.8 * mf; L.fillStyle = marshPat || (marshPat = makeMarsh(L)); L.fill(P); L.restore();
@@ -2858,7 +2907,7 @@ void main() {
       if (curSea && curSea.snap && !onLand(p[0], p[1]) && !onShelf(p[0], p[1])) continue;   // a continent's name never floats on open ocean
       const size = (L.size || 13) * zs;
       c.globalAlpha = Math.max(0.3, Math.min(1, Math.min(L.from - t, t - L.to) / 5 + 0.3));
-      label(L.text.toUpperCase(), p, size, { spacing: size * 0.14 });
+      if (label(L.text.toUpperCase(), p, size, { spacing: size * 0.14 })) boxes[boxes.length - 1].area = 1;   // (an area's name: a city's may cross it, as on printed maps)
       c.globalAlpha = 1;
     }
     // oceans sit between the plates that define them
@@ -2870,7 +2919,7 @@ void main() {
       const p = project(d3.geoInterpolate(a, b2)(O.k ?? 0.5)); if (!p || !inView(p[0], p[1], 12)) continue;
       if (onLand(p[0], p[1])) continue;
       const size = (O.size || 11.5) * zs;
-      label(O.text, p, size, Object.assign({ spacing: size * 0.16 }, sea));
+      if (label(O.text, p, size, Object.assign({ spacing: size * 0.16 }, sea))) boxes[boxes.length - 1].area = 1;
     }
     for (const [name, from, to] of layers.superocean) {
       if (t > from || t <= to) continue;
@@ -2912,6 +2961,35 @@ void main() {
       }
       c.save(); c.setLineDash(R.dash || [6, 4]); c.lineWidth = (R.width || 1.7) * on; c.lineCap = 'round'; c.strokeStyle = R.color || 'rgba(120,40,20,0.85)';
       c.stroke(geoP(line)); c.restore();
+    }
+    // great cities of the moment (Reba, Reitsma & Seto 2016: Chandler's and Modelski's estimates), marked as atlases mark towns:
+    // graded by how many lived there — a ringed dot for a million or more, then smaller dots for a quarter million, a hundred
+    // thousand and fewer — on a little clearing of paper. The biggest are named, more as you come close; the names are written
+    // after the pins (cityNames below), so no icon covers one
+    citiesShown = []; const cityNames = [], cityDots = [];
+    if (layers.cities.length && t <= 0.0058) {
+      const Y = 2025 - t * 1e6, now = [];
+      for (const C of layers.cities) {
+        const v = [cityAt(C.c, Y), cityAt(C.m, Y)].filter(x => x && x[0] > 0); if (!v.length) continue;
+        const pop = Math.exp(v.reduce((a, x) => a + Math.log(x[0]), 0) / v.length); if (pop < 20000) continue;
+        const was = C.then && C.then.find(([a, b]) => a <= Y && Y < b);   // the name it had then (Constantinople in 900, not Istanbul)
+        now.push({ C, pop, lo: Math.min(...v.map(x => x[0])), hi: Math.max(...v.map(x => x[0])), year: Math.round(Y), at: v.every(x => x[1] != null) ? v[0][1] : null, name: was ? was[2] : C.name });
+      }
+      now.sort((a, b) => b.pop - a.pop);
+      const K = zoom < 1.5 ? 24 : zoom < 3 ? 60 : zoom < 6 ? 150 : 400, named = zoom < 1.5 ? 8 : zoom < 3 ? 18 : 60;
+      const ink = '#7a2410', zk = Math.max(0.85, Math.min(1.25, zs));
+      now.slice(0, K).forEach((k, rank) => {
+        const p = project(locate(k.C.at, t)); if (!p || !inView(p[0], p[1], 4)) return;
+        const big = k.pop >= 1e6, r = (big ? 5.2 : k.pop >= 2.5e5 ? 4 : k.pop >= 1e5 ? 3.1 : 2.3) * zk;
+        c.beginPath(); c.arc(p[0], p[1], r + 1.4, 0, 7); c.fillStyle = 'rgba(250,241,216,0.92)'; c.fill();
+        if (big) {
+          c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.lineWidth = 1.5; c.strokeStyle = ink; c.stroke();
+          c.beginPath(); c.arc(p[0], p[1], r * 0.48, 0, 7); c.fillStyle = ink; c.fill();
+        } else { c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fillStyle = ink; c.fill(); }
+        hits.push({ x: p[0], y: p[1], r: Math.max(r + 2, 7), city: { name: k.name, today: k.name !== k.C.name ? k.C.name : null, pop: k.pop, lo: k.lo, hi: k.hi, year: k.year, at: k.at, sure: k.C.sure, rank: rank + 1, C: k.C } });
+        k.rank = rank + 1; k.p = p; citiesShown.push(k); cityDots.push([p[0] - r - 1, p[1] - r - 1, 2 * r + 2, 2 * r + 2, rank, k.pop]);
+        if (rank < named) cityNames.push([k, p, r, big || rank < 3, rank]);
+      });
     }
     const sparkLabels = [];
     // great eruptions and impacts: always named, so a glow is never a mystery (the animated glow is on the fx layer)
@@ -2999,15 +3077,33 @@ void main() {
         const x = gx + (i % cols) * (2 * ri + gap), y = gy + Math.floor(i / cols) * (2 * ri + gap); icons.push([x, y, m.key]);
         if (m.dim) { c.save(); c.globalAlpha *= 0.55; }
         disc(m, x, y, ri, false); if (m.dim) c.restore();
-        hits.push({ x, y, r: ri + 2, marker: m });
+        hits.push({ x, y, r: ri + 2, marker: m, inPanel: true });
       });
       if (more) {
         const i = shown.length, x = gx + (i % cols) * (2 * ri + gap), y = gy + Math.floor(i / cols) * (2 * ri + gap);
         c.beginPath(); c.arc(x, y, ri, 0, 7); c.fillStyle = 'rgba(52,30,10,0.92)'; c.fill();
         c.fillStyle = '#fbeecb'; c.textAlign = 'center'; c.font = `700 ${Math.round(8.5 * zs)}px system-ui,-apple-system,'Segoe UI',sans-serif`; c.fillText('+' + more, x, y + 0.5);
-        hits.push({ x, y, r: ri + 2, more: { n: more } });
+        hits.push({ x, y, r: ri + 2, more: { n: more }, inPanel: true });
       }
       panels.push({ n, head, x: x0, y: y0, w, h, at: [g.x, g.y], keys: g.items.map(([m]) => m.key), icons });
+      return true;
+    };
+    // closed, a cluster is one small stack: the first animal's disc with two behind it, and how many there are. Hovering it (or a
+    // tap, on a phone) opens its panel; moving away or tapping elsewhere closes it again (Evan, Dec 2026: "it shouldn't be there the
+    // whole time, just when you mouse over or click on a smaller icon it pops up")
+    const clusterIcon = g => {
+      const r = R0, q = place([g.x, g.y], r * 1.3); if (!q) return false;
+      if (q[0] !== g.x || q[1] !== g.y) {
+        c.beginPath(); c.moveTo(g.x, g.y); c.lineTo(q[0], q[1]); c.strokeStyle = 'rgba(60,34,10,0.7)'; c.lineWidth = 1; c.stroke();
+        c.beginPath(); c.arc(g.x, g.y, 2, 0, 7); c.fillStyle = 'rgba(60,34,10,0.9)'; c.fill();
+      }
+      for (const [dx, dy] of [[5.5, -4.5], [2.8, -2.3]]) { c.beginPath(); c.arc(q[0] + dx * zs, q[1] + dy * zs, r, 0, 7); c.fillStyle = 'rgba(236,220,182,0.95)'; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(70,40,12,0.7)'; c.stroke(); }
+      disc(g.items[0][0], q[0], q[1], r, false);
+      const bx = q[0] + r * 0.8, by = q[1] + r * 0.72, br = 7.2 * zs;
+      c.beginPath(); c.arc(bx, by, br, 0, 7); c.fillStyle = 'rgba(52,30,10,0.94)'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(250,236,200,0.95)'; c.stroke();
+      c.fillStyle = '#fbeecb'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${Math.round(8.5 * zs)}px system-ui,-apple-system,'Segoe UI',sans-serif`; c.fillText(String(g.items.length), bx, by + 0.5);
+      hits.push({ x: q[0], y: q[1], r: r + 5, cluster: { id: g.id, n: g.items.length } });
+      clusters.push({ id: g.id, n: g.items.length, x: q[0], y: q[1] });
       return true;
     };
     const medal = (m, at, strong) => {
@@ -3043,7 +3139,7 @@ void main() {
       }
     }
     const walking = faunaShow() >= 0.5 ? new Set(faunaAt.map(g => g.f.key)) : null;   // their animals stand in for these pins, named
-    panels.length = 0;
+    panels.length = 0; clusters.length = 0;
     const groups = [];
     for (const m of layers.markers) {
       if (m === sel || (walking && walking.has(m.key))) continue;
@@ -3055,10 +3151,14 @@ void main() {
       if (!g) groups.push(g = { x: p[0], y: p[1], items: [] });
       g.items.push([m, site]);
     }
+    let stillOpen = false;
     for (const g of groups) {
-      if (g.items.length > 1 && miniPanel(g)) continue;
+      g.id = g.items.map(([m]) => m.key).sort().join('|');
+      if (g.items.length > 1 && g.id === openCl && miniPanel(g)) { stillOpen = true; continue; }
+      if (g.items.length > 1 && clusterIcon(g)) continue;
       for (const [m] of g.items) { for (const s of m.sites) { if (medal(m, s.at, false)) break; } }   // alone, or no room for a panel: as before
     }
+    if (openCl && !stillOpen) openCl = null;            // its animals moved on (the time changed) or it went out of view
     // where animals would not fit: a badge with how many more are here — tap it to zoom in
     for (const k in crowd) {
       const cr = crowd[k], bx = cr.x + R0 * 0.2, by = cr.y - R0 * 1.5, br = 8.5 * zs, tx = '+' + cr.n;
@@ -3071,6 +3171,68 @@ void main() {
       glyph(c, imp ? '☄️' : '🌋', p[0], p[1], 15 * zs);
       text(c, sp.name, p[0], ly, sz, { weight: 700, spacing: 0.4, haloW: 3.6, color: imp ? '#7a1e08' : '#5a1608', font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
       text(c, imp ? 'asteroid impact' : 'volcanic eruptions', p[0], ly + sz * 1.15, sz * 0.82, { weight: 500, spacing: 0.4, haloW: 3, color: '#4a2a14', italic: true, font: "system-ui,-apple-system,'Segoe UI',sans-serif" });
+    }
+    // the great cities' names, biggest first, as a cartographer letters a crowded sheet: beside the mark (and any pin standing on
+    // the city itself) — right, left, above, below or at a corner — stepping a little further out, joined by a hairline, only across
+    // ground that holds no other city; never over a pin, a word or the mark of a city of anything like its size (a third of its
+    // people or more), and of the free spots the one that covers the fewest smaller towns. A town whose mark a bigger city's name
+    // covers goes unnamed, so no name points at a hidden mark.
+    const hitB = (d, B) => B[0] < d[0] + d[2] && B[0] + B[2] > d[0] && B[1] < d[1] + d[3] && B[1] + B[3] > d[1];
+    const solid = boxes.filter(b => !b.area), areas = boxes.filter(b => b.area), cityLabs = [];
+    for (const [k, p, r, strong, i] of cityNames) {
+      const mine = cityDots.find(d => d[4] === i);
+      if (cityLabs.some(B => hitB(mine, B))) continue;
+      const size = (strong ? 10.4 : 9.4) * zs, o = { weight: strong ? 700 : 600, color: '#5e1c0c', haloW: 3, spacing: 0.3, align: 'left' };
+      c.font = `${o.weight} ${size}px ${FONT}`; try { c.letterSpacing = o.spacing + 'px'; } catch (e) {}
+      const w = c.measureText(k.name).width + 8, h = size * 1.3; try { c.letterSpacing = '0px'; } catch (e) {}
+      let A = [p[0] - r, p[1] - r, p[0] + r, p[1] + r];
+      for (const b of solid.concat(mboxes)) if (b[2] < 60 && b[3] < 60 && b[0] <= p[0] && p[0] <= b[0] + b[2] && b[1] <= p[1] && p[1] <= b[1] + b[3])
+        A = [Math.min(A[0], b[0]), Math.min(A[1], b[1]), Math.max(A[2], b[0] + b[2]), Math.max(A[3], b[1] + b[3])];
+      let best = null, cost = 1e9;
+      const tryAt = (bx, by, s, G, extra = 0) => {
+        const B = [bx, by, w, h];
+        if (!free(solid, ...B) || !free(mboxes, ...B) || !free(cityLabs, ...B) || cityDots.some(d => d[4] !== i && (d[4] < i || d[5] * 3 >= k.pop) && hitB(d, B))) return;
+        if (G && cityDots.some(d => d[4] !== i && hitB(d, G))) return;
+        const n = cityDots.filter(d => d[4] > i && hitB(d, B)).length + 8 * areas.filter(b => hitB(b, B)).length + s / 7 + extra;
+        if (n < cost) { cost = n; best = [B, s]; }
+      };
+      for (const s of [0, 7, 14, 21]) {
+        const y0 = p[1] - h / 2, x0 = p[0] - w / 2;
+        tryAt(A[2] + s, y0, s, s && [A[2], y0, s, h]);
+        tryAt(A[0] - w - s, y0, s, s && [A[0] - s, y0, s, h]);
+        tryAt(x0, A[1] - h - s, s, s && [x0, A[1] - s, w, s]);
+        tryAt(x0, A[3] + s, s, s && [x0, A[3], w, s]);
+        if (!s) { tryAt(A[2], A[1] - h + 3, 0, null, 0.3); tryAt(A[2], A[3] - 3, 0, null, 0.3); tryAt(A[0] - w, A[1] - h + 3, 0, null, 0.3); tryAt(A[0] - w, A[3] - 3, 0, null, 0.3); }
+        if (best && cost < 1) break;
+      }
+      if (!best) continue;
+      const [B, st] = best;
+      if (st) {                                                   // the hairline from the mark to its name
+        const ex = Math.max(B[0], Math.min(p[0], B[0] + B[2])), ey = Math.max(B[1] + 3, Math.min(p[1], B[1] + B[3] - 3)), d = Math.hypot(ex - p[0], ey - p[1]) || 1;
+        c.beginPath(); c.moveTo(p[0] + (ex - p[0]) * (r + 1) / d, p[1] + (ey - p[1]) * (r + 1) / d); c.lineTo(ex, ey);
+        c.lineWidth = 0.9; c.strokeStyle = 'rgba(94,28,12,0.75)'; c.stroke();
+      }
+      boxes.push(B); cityLabs.push(B); text(c, k.name, B[0] + 4, B[1] + h / 2, size, o); k.named = true;
+    }
+    for (const [k, p, r, s_, i] of cityNames) boxes.push(cityDots.find(d => d[4] === i));   // later names keep off the named cities' marks
+    // the nations of the first peoples of the Americas and Australia (Glottolog; tools/build_peoples.py), from about 1700: each name
+    // where Glottolog places the nation's language, in the plum italic atlases give peoples — the best known at a continent's scale,
+    // every one as you come close — after the cities, and never over a pin, a mark or another word
+    peoplesShown.length = 0;
+    if (layers.peoples.length && t <= 0.000325 && !hideBox && zoom >= (W < 600 ? 2.4 : 1.6)) {
+      const all = zoom >= (W < 600 ? 5 : 4);
+      c.globalAlpha = Math.min(1, (0.000325 - t) / 0.00005);    // (fading in over 1700–1750)
+      for (const P of layers.peoples) {
+        if (!P.first && !all) continue;
+        const p = project([P.lon, P.lat]); if (!p || !inView(p[0], p[1], 16)) continue;
+        const size = (P.first ? 8.8 : 8) * zs, o = { italic: true, weight: P.first ? 600 : 500, color: '#5b2b63', halo: 'rgba(246,236,214,0.8)', haloW: 2.6, spacing: 0.35 };
+        // a nation's name stands for the country round its point: on it, or a line above or below, or beside it, when that is taken
+        c.font = `italic ${o.weight} ${size}px ${FONT}`; try { c.letterSpacing = o.spacing + 'px'; } catch (e) {}
+        const dx = c.measureText(P.name).width / 2 + 12; try { c.letterSpacing = '0px'; } catch (e) {}
+        const at = [p, [p[0], p[1] - size * 1.45], [p[0], p[1] + size * 1.45], [p[0] + dx, p[1]], [p[0] - dx, p[1]]].find(q => q[0] - dx + 10 > 0 && q[0] + dx - 10 < W && label(P.name, q, size, o, boxes, mboxes));   // (whole, inside the frame)
+        if (at) { peoplesShown.push(P.name); hits.unshift({ x: at[0], y: at[1], r: Math.max(9, Math.min(28, P.name.length * size * 0.28)), people: P }); }   // (the last a tap finds: pins, cities and places first)
+      }
+      c.globalAlpha = 1;
     }
     // the land's great regions, named as printed atlases name them (Natural Earth, tools/build_rivers.py): mountain ranges and plains,
     // steppes and deserts in spaced capitals, wetlands and deltas in the italic of water. Today's names, so only since the Ice Age
@@ -3461,7 +3623,10 @@ void main() {
       if (!prev) {                                  // hover
         const h = api.hit(p[0], p[1]);
         canvas.style.cursor = h ? 'pointer' : (mode === 'globe' || zoom > 1 ? 'grab' : 'default');
-        if (api.onHover) api.onHover(h, p[0], p[1]);
+        if (h && h.cluster) setOpenCl(h.cluster.id);                         // a cluster opens under the pointer
+        else if (openCl && !inPanel(p[0], p[1])) { clearTimeout(clCloser); clCloser = setTimeout(() => setOpenCl(null), 320); }
+        else if (openCl) clearTimeout(clCloser);
+        if (api.onHover) api.onHover(h && h.cluster ? null : h, p[0], p[1]);
         return;
       }
       pts.set(e.pointerId, p);
@@ -3489,12 +3654,16 @@ void main() {
       trail = [];
       if (p && moved <= 6 && performance.now() - downAt < 600 && e.type === 'pointerup') {
         const h = api.hit(p[0], p[1]);
+        if (h && h.cluster) { setOpenCl(openCl === h.cluster.id ? null : h.cluster.id); return; }
+        if (openCl && !(h && h.inPanel) && !inPanel(p[0], p[1])) { setOpenCl(null); if (!h) return; }   // (a tap away closes it; on another pin it also picks that pin)
+        if (openCl && !h) return;                                                                     // (a tap on the panel's own paper)
         if (api.onPick) api.onPick(h, p[0], p[1]);
+        if (h && h.inPanel && h.marker) setOpenCl(null);
       }
       canvas.style.cursor = '';
     };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-    canvas.addEventListener('pointerleave', () => { if (api.onHover) api.onHover(null, 0, 0); });
+    canvas.addEventListener('pointerleave', e => { if (api.onHover) api.onHover(null, 0, 0); if (openCl && e.pointerType === 'mouse') { clearTimeout(clCloser); clCloser = setTimeout(() => setOpenCl(null), 320); } });
     canvas.addEventListener('wheel', e => { e.preventDefault(); interact(); const p = pos(e); api.zoomAt(p[0], p[1], e.deltaY < 0 ? 1.18 : 1 / 1.18); }, { passive: false });
     canvas.addEventListener('dblclick', e => { const p = pos(e); api.zoomAt(p[0], p[1], 2); });
   }
@@ -3623,6 +3792,12 @@ void main() {
       };
       requestAnimationFrame(step);
     },
+    // is this place in one of today's great wetlands, as the map draws them? (GLWD v2; tools/build_wetlands.py)
+    wetAt(lat, lon) {
+      const Wt = wetlands(); if (!Wt) return false;
+      if (!wetBox) wetBox = Wt.coordinates.map(poly => { let a = 1e9, b = 1e9, c = -1e9, e = -1e9; for (const [x, y] of poly[0]) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); } return [a, b, c, e]; });
+      return Wt.coordinates.some((poly, i) => { const b = wetBox[i]; return lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && d3.geoContains({ type: 'Polygon', coordinates: poly }, [lon, lat]); });
+    },
     setLayers(l) {
       if (l.markers && motion) {
         const now = performance.now(), had = new Set(layers.markers.map(m => m.key)), has = new Set(l.markers.map(m => m.key));
@@ -3688,7 +3863,7 @@ void main() {
     _lakes: () => pastLakes(time).map(l => ({ id: l.k.id, level: l.lv })), _physNames: () => physShown.slice(), _greenSahara: () => ({ fade: greenFade(time), drawn: gsDrawn }), _iceVeg: () => ({ fade: iceVegFade(time), drawn: ivDrawn, classes: IV ? IV.length : 0 }),
     /* What grew at a present-day place at the peak of the last ice age (Ray & Adams 2001), or null outside 25,000–15,000 years ago. */
     iceVegAt(lat, lon, t) { if (!IV || iceVegFade(t) <= 0) return null; const c = IV.find(c => d3.geoContains(c.geo, [lon, lat])); return c ? c.name : null; },
-    _waters: () => RIVERS ? { lines: RIVERS.lines.map(g => g.coordinates.length), lakes: RIVERS.lakes.coordinates.length, playas: RIVERS.playas.coordinates.length, marsh: RIVERS.marsh.coordinates.length } : null,
+    _waters: () => RIVERS ? { lines: RIVERS.lines.map(g => g.coordinates.length), lakes: RIVERS.lakes.coordinates.length, playas: RIVERS.playas.coordinates.length, marsh: (wetlands() || RIVERS.marsh).coordinates.length, holes: wetlands() ? wetlands().coordinates.reduce((a, p) => a + p.length - 1, 0) : 0 } : null,
     /* Where the sea reached a present-day place at t only by its own animals' fossils: { digs, kinds: [words] }, else null. */
     seaFossils(lat, lon, t) {
       if (SEA.st !== 'ready' || seaFade(t) <= 0) return null;
@@ -3697,7 +3872,7 @@ void main() {
     },
     /* share of the map's sheet the land layer covers, sampled on a coarse grid (tests) */
     _pins() { return Object.fromEntries(Object.entries(lastAt).map(([k, a]) => [k, a[4]])); },
-    _panels: () => panels.map(p => ({ ...p })),
+    _panels: () => panels.map(p => ({ ...p })), _peoples: () => peoplesShown.slice(), _boxes: () => ({ boxes: boxes.map(b => b.slice()), mboxes: mboxes.map(b => b.slice()) }), _cities: () => citiesShown.map(k => ({ name: k.name, today: k.C.name, pop: Math.round(k.pop), rank: k.rank, year: k.year, named: !!k.named, x: Math.round(k.p[0]), y: Math.round(k.p[1]) })), _clusters: () => clusters.map(c => ({ ...c })), openCluster(id) { setOpenCl(id || null); },
     _landFrac() { const d = lctx.getImageData(0, 0, land.width, land.height).data, w = land.width; let n = 0, k = 0; for (let y = 4; y < land.height; y += 16) for (let x = 4; x < w; x += 16) { const sx = x / dpr, sy = y / dpr; const ll = proj.invert && proj.invert([sx, sy]); if (!ll || !isFinite(ll[0]) || (mode === 'globe' && d3.geoDistance(ll, [-proj.rotate()[0], -proj.rotate()[1]]) > 1.5)) continue; n++; if (d[(y * w + x) * 4 + 3] > 128) k++; } return n ? k / n : 0; },
     _seaCheck() {                                   // every map: traced area against the pixels' area, for both outlines (tests)
       const area = r => { const c = []; for (let i = 0; i < r.length; i += 3) c.push([Math.atan2(r[i + 1], r[i]) * R2D, Math.asin(Math.max(-1, Math.min(1, r[i + 2]))) * R2D]); c.push(c[0]); return d3.geoArea({ type: 'Polygon', coordinates: [c] }); };

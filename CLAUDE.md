@@ -88,7 +88,10 @@ python3 -I tools/build_finds.py                       # the same cache → tiles
 python3 -I tools/build_ages.py --fetch                # Paleobiology Database → content/pbdb_ages.json (the build checks card dates against it)
 python3 -I tools/build_fossil_seas.py                 # the fossil cache → tools/source/seas-fossil-data.js (seas the coast maps miss, shown by sea-only animals)
 python3 tools/build_lakes.py [--fetch]                # heights (Terrain Tiles, ~/.cache/before-us/terrain) → tools/source/lakes-past-data.js (Mega-Chad, Bonneville, Lahontan; not -I: numpy)
-python3 -I tools/build_rivers.py                      # Natural Earth 1:10m (~/.cache/before-us/ne10) → rivers-data.js (rivers, lakes, salt pans, marshes) and regions-data.js (names)
+python3 -I tools/build_rivers.py                      # Natural Earth 1:10m (~/.cache/before-us/ne10) → rivers-data.js (rivers, lakes, salt pans) and regions-data.js (names)
+~/.venvs/dino/bin/python -I tools/build_wetlands.py   # GLWD v2 (~/.cache/before-us/glwd2) → wetlands-data.js (the great marshes, swamps, floodplains and deltas)
+python3 -I tools/build_cities.py                      # Reba, Reitsma & Seto 2016 (~/.cache/before-us/cities) → cities-data.js (great cities, 3700 BCE–1975)
+python3 -I tools/build_peoples.py                     # Glottolog CLDF (~/.cache/before-us/glottolog) → peoples-data.js (nations of the Americas and Australia)
 python3 -I tools/build_green_sahara.py                # Hoelzmann et al. 1998 → greensahara-data.js (the Green Sahara, 11,500–5,500 years ago)
 python3 -I tools/build_ice_age_veg.py                 # Ray & Adams 2001 → icevegetation-data.js (vegetation at the last glacial peak, 25,000–15,000 years ago)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
@@ -157,8 +160,9 @@ builds, passes the checks and has been looked at.
   adds light and shadow on the land and the depth of the shallow seas; it only decorates (land and sea
   still come from the traced coasts), needs http (off on `file:`), and `WorldMap.setTerrain(false)`
   turns it off. `tools/test.js` serves the page over a local http server to check it.
-  **The land's own record by era** (Evan, 1 Dec 2026): for recorded history, today's rivers to the middle-sized, lakes, salt pans (stippled
-  in a dashed shore) and marshes and deltas (reed tufts) from Natural Earth 1:10m, and the names of ranges, plains, steppes and deserts
+  **The land's own record by era** (Evan, 1 Dec 2026): for recorded history, today's rivers to the middle-sized, lakes and salt pans (stippled
+  in a dashed shore) from Natural Earth 1:10m, the great marshes, swamps, floodplains and deltas (reed tufts) from GLWD v2
+  (`wetlands-data.js`), and the names of ranges, plains, steppes and deserts
   (`PHYS_NAMES`, drawn after the animals); the Green Sahara 11,500–5,500 years ago (`greenFade`, Hoelzmann et al. 1998); the world's
   vegetation at the last glacial peak 25,000–15,000 years ago (`iceVegFade`, `WorldMap.iceVegAt`, Ray & Adams 2001). Each has a line in
   the map's key and a paragraph in "How this map is made".
@@ -227,9 +231,12 @@ builds, passes the checks and has been looked at.
 - `app.js` holds the state `S`, the zoomable timeline, and one render function per tab:
   Life, Humans, Insights, Extinctions, Finds, Quiz, Geology. Map pins for a tab are built in
   `updatePlaces()`.
-  Animals whose sites fall within about two medallions of each other on screen share one **mini panel** (`miniPanel` in `engine.js`,
-  test hook `WorldMap._panels()`): the place's name when most share it, then a row of small discs, each a tap target; a panel that
-  finds no room falls back to fanned medallions and a "+N" badge. The family-branch view keeps one disc per animal (their ages).
+  Animals whose sites fall within about two medallions of each other on screen wait in one small **stack** (`clusterIcon`: the first
+  animal's disc, two behind it, how many) that opens into a **mini panel** only when a hand comes near (Evan, Dec 2026: “it shouldn't be
+  there the whole time, just when you mouse over or click on a smaller icon it pops up”): hover or tap opens it (`openCl`), moving away or
+  tapping elsewhere closes it (`miniPanel` in `engine.js`, test hooks `WorldMap._clusters()`, `_panels()`, `openCluster(id)`): the place's
+  name when most share it, then a row of small discs, each a tap target; a panel that finds no room falls back to fanned medallions and a
+  "+N" badge. The family-branch view keeps one disc per animal (their ages).
   The Life tab has four views: the list, the range chart, the family trees (`data_trees.js`) and kin through
   time (`S.view = 'kin'`, `KIN`/`kinOf()`): one family branch on a time axis, with every member's site on the
   map (`dim` and `tag` on a marker fade it and label its age).
@@ -275,6 +282,18 @@ builds, passes the checks and has been looked at.
   Human-family cards keep their emoji until each outline is checked against the card (posture, tools).
   `data_survival.js` holds what helped people and what threatened them (“At this time” in the Humans
   tab): each entry has a window in Ma (`t`) or calendar years (`y`) and starts at its oldest evidence.
+  **The great cities** (`cities-data.js`, `CITIES_PAST`; Humans tab, chip `cty`): Chandler's and Modelski's counts as Reba, Reitsma & Seto
+  2016 mapped them, 3700 BCE–1975, drawn as atlases mark towns (a ringed dot for a million people, smaller dots for a quarter million and
+  fewer) and named as they were called then (`then`: Constantinople in 900); a count stands for 50 years either side (10 from 1800) unless
+  two counts ≤ 500 years apart bracket the moment. Names are lettered biggest first by a small labeller in `engine.js` (right, left, above,
+  below or a corner of the mark and any pin on it; never over a pin, a word or a city a third its size or more; continents' and oceans'
+  names crossed only as a last resort, `.area` boxes); test hook `WorldMap._cities()`.
+  **Indigenous nations** (`peoples-data.js`, `PEOPLES`; Humans tab, chip `ppl`, off on phones): every language Glottolog places in the
+  Americas and Australia, about a hundred named first, drawn from about 1700 only (Glottolog's points are where a language was written
+  down, mostly 1700s–1900s, and for some nations moved by force, where they live now); the card says a language is not the whole of a
+  nation and a name is not a border; test hook `WorldMap._peoples()`.
+  **Wetlands** (`wetlands-data.js`, GLWD v2, `wetlands()` in `engine.js`, unpacked on first use): the reed-tuft marsh of recorded history,
+  replacing Natural Earth's 29 outlines; `WorldMap.wetAt(lat, lon)`.
   `data_history.js` holds the empires, kingdoms and beliefs of the last 5,500 years, shown in the
   Humans tab, with trade routes (`TRADE`) and great works (`WORKS`; one with `paths` and `line: 'wall'|'road'` is drawn along its
   course in the map's own symbols: a wall with battlement ticks, a road cased in red-brown). Years there are calendar years
@@ -320,7 +339,7 @@ builds, passes the checks and has been looked at.
   `p:` period id, `f:` food web, `x:` find id, `t:` family tree id, `j:` journey id, `e:` extinction id, `s:` story id, `k:` empire id, `b:` belief id,
   `r:` trade route id, `w:` great work id, `v:` help or threat id (`data_survival.js`), `i:` inspiration id, `z:` site scene id (`data_sites.js`), `n:` timeline event id (the optional
   sixth element of an `EVENTS` entry; its papers show in the event’s popup, and the build refuses an id with no source), `m:` map layer
-  (`plates|seas|terrain|sealevel|ice|rivers|climate|rocks|landcover|history|time|checks|sound|geoid`).
+  (`plates|seas|terrain|sealevel|ice|rivers|lakes|wetlands|climate|rocks|landcover|history|cities|peoples|time|checks|sound|geoid|sky|fossils`).
 
 ## Network
 

@@ -9,12 +9,12 @@ const EMOJI_ICON = {
   '▶': 'play', '▶️': 'play', '🔈': 'volume-2', '🔊': 'volume-2', '🎨': 'palette', '🔎': 'search', '🔍': 'search',
   '📚': 'book-open', '📜': 'scroll', '❓': 'circle-question-mark', '❔': 'circle-question-mark', '🧬': 'dna', '🔬': 'microscope',
   '👩‍🔬': 'microscope', '🧑‍🔬': 'microscope', '🏠': 'house', '📏': 'ruler', '🕰': 'hourglass', '🕰️': 'hourglass', '⏳': 'hourglass',
-  '✒️': 'pen-line', '🎲': 'dices', '📊': 'chart-gantt', '🤪': 'sparkles', '✨': 'sparkles', '💡': 'lightbulb',
+  '🗣': 'languages', '🗣️': 'languages', '✒️': 'pen-line', '🎲': 'dices', '📊': 'chart-gantt', '🤪': 'sparkles', '✨': 'sparkles', '💡': 'lightbulb',
   '🎯': 'target', '⛏️': 'pickaxe', '⛏': 'pickaxe', '⚠️': 'triangle-exclamation-point', '🎬': 'clapperboard', '🧩': 'puzzle',
   '🛡️': 'shield', '🛡': 'shield', '✕': 'x', '⟲': 'rotate-ccw', '🏞': 'mountain-snow', '🏞️': 'mountain-snow',
   // the human story (the people themselves are lettered roundels, not icons)
   '🧍': 'person-standing', '🚶': 'footprints', '👣': 'footprints', '🦴': 'bone', '☠️': 'skull', '💀': 'skull',
-  '🏛️': 'landmark', '🏛': 'landmark', '🏺': 'amphora', '🧱': 'brick-wall', '⛵': 'sailboat', '🌉': 'bridge',
+  '🏛️': 'landmark', '🏛': 'landmark', '🏙': 'building', '🏙️': 'building', '🏺': 'amphora', '🧱': 'brick-wall', '⛵': 'sailboat', '🌉': 'bridge',
   '🍖': 'beef', '🥩': 'beef', '🌾': 'wheat', '🔥': 'flame',
   // the Earth
   '🌋': 'volcano', '☄️': 'meteor', '☄': 'meteor', '💥': 'meteor', '🪨': 'rock', '⛰': 'mountain', '⛰️': 'mountain',
