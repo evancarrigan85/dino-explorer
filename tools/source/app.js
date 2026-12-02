@@ -208,6 +208,7 @@ function updateClock(fromSlider) {
   { const bn = bannerFor(S.t), k = bn ? bn.join('|') : ''; if (k !== lastBanner) { lastBanner = k; WorldMap.setLayers({ banner: bn }); } }
   const t = S.t, p = S.period;
   $('myaDisplay').textContent = fmtAgo(t);
+  { const c = plateCredit(t); if (c !== lastCredit) { lastCredit = c; $('plateCredit').textContent = c; $('ctCredit').textContent = c; plateScale(); } }
   const sl = WorldMap.seaLevel(t);
   $('ctDate').textContent = fmtAgo(t).toUpperCase() + (sl <= -10 ? ' · SEA ' + sl + ' M' : sl >= 4 ? ' · SEA +' + sl + ' M' : '');
   const T = globalTemp(t), dT = T == null ? 0 : T - TEMP_TODAY;
@@ -229,6 +230,27 @@ function updateClock(fromSlider) {
     document.querySelectorAll('#tlDetail .tb').forEach(el => el.classList.toggle('cur', t <= +el.dataset.s && t > +el.dataset.e - 1e-9));
   }
 }
+// ── the plate (Release 14.1): the atlas as a bound book of plates, one for each period, with the Age of Mammals one plate an
+//    epoch (its chapters), numbered from the birth of the Earth; the engraver’s line names whose evidence drew the plate now ──
+const PLATES = PERIODS.flatMap(p => { const chs = CHAPTERS.filter(c => c.start <= p.start && c.end >= p.end); return chs.length ? chs.map(c => c.id) : [p.id]; });
+const plateOf = (p, ch) => PLATES.indexOf(ch && PLATES.includes(ch.id) ? ch.id : p.id) + 1;
+function roman(n) { let r = ''; for (const [v, d] of [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { r += d; n -= v; } return r; }
+function plateCredit(t) {
+  if (t > WorldMap.MAXT) return '';
+  if (t > 1000) return 'Plates after Cao et al. 2024';
+  if (t > 540) return 'Plates and coasts after Merdith et al. 2021';
+  if (t > 3.6) return 'Coasts after Scotese & Wright 2018 · plates after Merdith et al. 2021';
+  const sea = t <= 0.03 ? 'Lambeck et al. 2014' : t <= 0.798 ? 'Spratt & Lisiecki 2016' : 'Berends et al. 2021';
+  return 'Sea level after ' + sea + ' · ice after ' + (t <= 0.08 ? 'Gowan et al. 2021' : 'Batchelor et al. 2019');
+}
+let lastCredit = null, lastScale = '';
+function plateScale() {                              // a scale bar 60–150 px long, at a round number of kilometres, and in miles
+  const k = WorldMap.kmPerPx && WorldMap.kmPerPx(), el = $('ctScale'); if (!el) return;
+  if (!k || S.t > WorldMap.MAXT) { if (lastScale) { el.innerHTML = ''; lastScale = ''; } return; }
+  const want = k * 150, mag = Math.pow(10, Math.floor(Math.log10(want))), km = [5, 2, 1].map(m => m * mag).find(v => v <= want) || mag;
+  const px = Math.round(km / k), mi = Math.round(km * 0.621371), key = km + '|' + px; if (key === lastScale) return; lastScale = key;
+  el.innerHTML = '<div class="sb" style="width:' + px + 'px">' + '<span style="width:25%"></span>'.repeat(4) + '</div><div>' + years(km) + ' km · ' + years(mi) + ' miles' + (WorldMap.mode === 'globe' ? ' at the centre' : '') + '</div>';
+}
 function renderPeriod() {
   const p = S.period;
   $('eraBadge').textContent = p.era;
@@ -240,6 +262,7 @@ function renderPeriod() {
     : p.end < 0.1 ? p.start + ' million – ' + fmtLong(p.end) : p.start + ' – ' + p.end + ' million years ago';
   $('periodDesc').textContent = ch ? ch.desc : p.desc;
   $('ctTitle').textContent = ch ? ch.mapTitle : p.mapTitle || 'The ' + p.name + ' World';
+  { const n = plateOf(p, ch); $('ctPlate').textContent = 'PLATE ' + roman(n) + ' OF ' + roman(PLATES.length); }
   const rib = $('eventsRibbon');
   rib.classList.toggle('hidden', !p.event);
   if (p.event) { $('eventIcon').textContent = p.eventIcon || '💥'; $('eventText').textContent = p.event; }
@@ -2582,7 +2605,8 @@ function init() {
     tip.innerHTML = h.city ? esc(h.city.name) + '<small>about ' + peopleWords(h.city.pop) + ' people · click for more</small>' : h.people ? esc(h.people.name) + '<small>' + (h.people.fam ? esc(h.people.fam) + ' languages' : 'a language like no other') + ' · click for more</small>' : h.spark ? esc(h.spark.name) + '<small>' + (h.spark.kind === 'impact' ? 'asteroid impact' : 'volcanic eruptions') + ' · click to read</small>' : h.more ? h.more.n + ' more here<small>click to zoom in</small>' : h.marker ? esc(h.marker.name) + '<small>' + (h.fauna && h.fauna.n > 1 ? esc(h.fauna.group) + ' · ' : h.fauna ? 'drawn far larger than life · ' : '') + 'click for its story</small>' : h.pin ? esc(h.pin.name) + '<small>your pin</small>' : esc(h.place.name);
     tip.style.display = 'block'; tip.style.left = x + 'px'; tip.style.top = y + 'px';
   };
-  WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; };
+  WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; plateScale(); };
+  addEventListener('resize', () => setTimeout(plateScale, 200)); setTimeout(plateScale, 300);
   $('mapGlobe').onclick = () => { WorldMap.setMode(WorldMap.mode === 'globe' ? 'flat' : 'globe'); if (WorldMap.geoid) updateMarkers(); try { localStorage.setItem('beforeus.mapmode', WorldMap.mode); } catch (e) {} };
   $('mapIn').onclick = () => WorldMap.zoomBy(1.6); $('mapOut').onclick = () => WorldMap.zoomBy(1 / 1.6); $('mapReset').onclick = () => WorldMap.resetView();
   // ── the hex map (29 Nov): the world as tiles, each one cell of the ancient elevation maps riding its plate; a lens colours
@@ -2718,6 +2742,7 @@ function init() {
   // on a phone the title box is one slim line; a tap opens it in full for a few seconds
   let ctTimer = 0;
   $('cartouche').addEventListener('click', () => { const c = $('cartouche'); c.classList.toggle('open'); clearTimeout(ctTimer); if (c.classList.contains('open')) ctTimer = setTimeout(() => c.classList.remove('open'), 6000); });
+  $('plateCredit').onclick = () => $('mapAbout').classList.add('show');
   $('mapNote').onclick = () => $('mapAbout').classList.toggle('show'); $('mapAboutX').onclick = () => $('mapAbout').classList.remove('show');
   $('eventsRibbon').onclick = () => { switchTab('insights'); if (isPhone() && S.sheet === 'peek') sheet('half'); };
   $('fpClose').onclick = closeFact;

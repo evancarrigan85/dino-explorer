@@ -3814,6 +3814,13 @@ void main() {
     _markers: () => layers.markers.map(m => ({ key: m.key, dim: !!m.dim, tag: m.tag || null, sites: m.sites.length })),
     shelfRivers: t => { const r = shelfRivers(t, seaLevel(t), iceAt(t)); return r && r.lines.map(g => g.coordinates); },
     underIce: (lat, lon, t) => iceAt(t).reduce((m, x) => Math.max(m, d3.geoContains(x.s.geo, [lon, lat]) ? x.w : 0), 0),
+    // the plate's scale bar (app.js plateScale): kilometres per CSS pixel across the middle of the map, as drawn now
+    kmPerPx() {
+      if (!proj || !proj.invert || !W) return null;
+      const a = proj.invert([W / 2 - 40, H / 2]), b = proj.invert([W / 2 + 40, H / 2]);
+      if (!a || !b || !isFinite(a[0]) || !isFinite(b[0])) return null;
+      const d = d3.geoDistance(a, b) * 6371.0088 / 80; return d > 0 && isFinite(d) ? d : null;
+    },
     /* The present-day place under a tap at the current time: find the plate
        piece under the point, then undo that plate's rotation. Null over sea. */
     pickPresent(x, y) {

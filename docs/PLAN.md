@@ -1160,7 +1160,12 @@ this order (each is original design after a tradition, never a copy of one book)
    opens like a book — a gilt-stamped cover of our own design; endpapers that are the world on the day it is opened, the reader's town
    marked; a bookplate with the reader's name (kept on the device only); the ribbon keeps their place in time; the tissue guard is the
    “How sure are we?” layer lifted off a painting; the timeline as a volvelle-like dial on phones.
-Ship the plate first: it changes every screen, reuses what exists, and is mostly framing and type. The binding belongs to the new app's
+Ship the plate first: it changes every screen, reuses what exists, and is mostly framing and type.
+**Done 2 Dec — 1, the plate** (Evan: “Proceed with both”): a double rule with a graduated neat line round the map (`#plateFrame`);
+“PLATE XXIII OF XXXI” over the cartouche's title (`PLATES` in `app.js`: one plate a period, the Age of Mammals one an epoch); a scale
+bar in round kilometres and miles, “at the centre” on the globe (`plateScale`, `WorldMap.kmPerPx()`); the engraver's line naming whose
+evidence drew the moment (`plateCredit(t)`: Cao 2024, Merdith 2021, Scotese & Wright 2018, then the sea-level and ice records), a tap
+opening how the map is made. On phones the plate number, scale and credit are in the cartouche, opened with a tap. Next: the entry. The binding belongs to the new app's
 home (`docs/REBUILD.md`).
 
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)

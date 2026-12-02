@@ -784,6 +784,40 @@ header .logo,header h1{cursor:pointer}
 .label-sec .rec { margin: 6px 0 0; font-size: 0.92em; opacity: 0.92; }
 .label-sec .rec a { color: #e8b75a; }
 .label-sec .rec:first-child { margin-top: 0; }
+
+/* === THE PLATE (Release 14.1; after the engraved plates of the great 19th-century physical atlases, Berghaus, Johnston, Stieler —
+   original design, not a copy of any one): a double rule with a graduated neat line between, the plate's number over its title,
+   a scale bar in the cartouche, and the engraver's line naming whose evidence drew the plate (tap: how this map is made) === */
+#plateFrame{position:absolute;inset:5px;z-index:3;pointer-events:none;border:1.4px solid rgba(58,30,6,.78)}
+#plateFrame::before,#plateFrame::after{content:'';position:absolute;inset:2px;pointer-events:none}
+#plateFrame::before{border-top:3px solid;border-bottom:3px solid;border-image:repeating-linear-gradient(90deg,rgba(58,30,6,.72) 0 28px,rgba(243,224,178,.85) 28px 56px) 3}
+#plateFrame::after{inset:2px;border-left:3px solid;border-right:3px solid;border-image:repeating-linear-gradient(0deg,rgba(58,30,6,.72) 0 28px,rgba(243,224,178,.85) 28px 56px) 3}
+.map-area #cartouche{left:17px;top:15px}
+.map-area .map-ctl{right:15px;top:15px}
+.map-area #mapNote{left:15px;bottom:12px;max-width:calc(57% - 24px)}
+.map-area .compass{right:16px;bottom:16px}
+#cartouche .ct-plate{font-family:'Cinzel',Georgia,serif;font-size:.52rem;letter-spacing:2.6px;color:#6a3a10;margin-bottom:1px}
+#cartouche .ct-plate:empty,#cartouche .ct-scale:empty,#cartouche .ct-credit{display:none}
+#cartouche .ct-scale{display:flex;flex-direction:column;align-items:center;margin-top:4px;font-family:'Cinzel',Georgia,serif;font-size:.5rem;letter-spacing:.9px;color:#4a2a08}
+#cartouche .ct-scale .sb{display:flex;height:4px;border:.8px solid rgba(58,30,6,.85);margin-bottom:2px}
+#cartouche .ct-scale .sb span{display:block;height:100%}
+#cartouche .ct-scale .sb span:nth-child(odd){background:rgba(58,30,6,.85)}
+#plateCredit{position:absolute;right:84px;bottom:12px;z-index:4;max-width:calc(43% - 100px);border:none;background:none;padding:1px 4px;cursor:pointer;
+  font-family:Georgia,'Times New Roman',serif;font-size:.62rem;letter-spacing:.1px;color:rgba(58,30,6,.85);font-style:italic;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px rgba(243,224,178,.9),0 0 6px rgba(243,224,178,.8)}
+#plateCredit:empty{display:none}
+#plateCredit:hover{color:#2e1506;text-decoration:underline}
+body.scening #plateCredit{display:none}
+@media (max-width:767px){
+  #plateFrame{inset:3px;border-width:1px}
+  #plateFrame::before{border-top-width:2px;border-bottom-width:2px;border-image-width:2px}
+  #plateFrame::after{border-left-width:2px;border-right-width:2px;border-image-width:2px}
+  .map-area #cartouche{left:9px;top:9px}.map-area .map-ctl{right:9px;top:9px}.map-area #mapNote{left:9px;bottom:8px;max-width:calc(100% - 20px)}
+  #plateCredit{display:none}
+  #cartouche .ct-plate{display:none}#cartouche .ct-scale{display:none}
+  #cartouche.open .ct-plate,#cartouche.open .ct-scale{display:block}#cartouche.open .ct-scale{display:flex}
+  #cartouche.open .ct-credit:not(:empty){display:block;font-family:'Cinzel',Georgia,serif;font-size:.5rem;font-style:italic;color:#6a3a10;margin-top:3px;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -850,7 +884,9 @@ header .logo,header h1{cursor:pointer}
     <div class="map-area" id="mapArea">
       <canvas id="mapCanvas" aria-label="World map showing where the continents were at the selected time"></canvas>
       <canvas id="mapFx"></canvas>
-      <div id="cartouche"><div class="ct-title" id="ctTitle"></div><div class="ct-date"><span id="ctDate"></span><span class="ct-mini" id="ctMini"></span></div><div class="ct-temp" id="ctTemp"></div><div class="ct-temp ct-sea" id="ctSea"></div></div>
+      <div id="plateFrame" aria-hidden="true"></div>
+      <div id="cartouche"><div class="ct-plate" id="ctPlate"></div><div class="ct-title" id="ctTitle"></div><div class="ct-date"><span id="ctDate"></span><span class="ct-mini" id="ctMini"></span></div><div class="ct-temp" id="ctTemp"></div><div class="ct-temp ct-sea" id="ctSea"></div><div class="ct-scale" id="ctScale"></div><div class="ct-credit" id="ctCredit"></div></div>
+      <button id="plateCredit" title="Whose evidence drew this plate — tap for how this map is made"></button>
       <div class="map-ctl">
         <button class="map-btn" id="mapGlobe" title="Switch between flat map and globe" aria-label="Switch between flat map and globe">🌐</button>
         <button class="map-btn" id="mapTiles" title="Hex map: the world in tiles, each holding what the evidence says" aria-label="Hex map" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.5 4.9v9.8L12 22l-8.5-4.8V7.4z"/><path d="M12 8.2l3.7 2.1v4.3L12 16.8l-3.7-2.2v-4.3z" stroke-width="1.4"/></svg></button>
@@ -8950,6 +8986,13 @@ void main() {
     _markers: () => layers.markers.map(m => ({ key: m.key, dim: !!m.dim, tag: m.tag || null, sites: m.sites.length })),
     shelfRivers: t => { const r = shelfRivers(t, seaLevel(t), iceAt(t)); return r && r.lines.map(g => g.coordinates); },
     underIce: (lat, lon, t) => iceAt(t).reduce((m, x) => Math.max(m, d3.geoContains(x.s.geo, [lon, lat]) ? x.w : 0), 0),
+    // the plate's scale bar (app.js plateScale): kilometres per CSS pixel across the middle of the map, as drawn now
+    kmPerPx() {
+      if (!proj || !proj.invert || !W) return null;
+      const a = proj.invert([W / 2 - 40, H / 2]), b = proj.invert([W / 2 + 40, H / 2]);
+      if (!a || !b || !isFinite(a[0]) || !isFinite(b[0])) return null;
+      const d = d3.geoDistance(a, b) * 6371.0088 / 80; return d > 0 && isFinite(d) ? d : null;
+    },
     /* The present-day place under a tap at the current time: find the plate
        piece under the point, then undo that plate's rotation. Null over sea. */
     pickPresent(x, y) {
@@ -9464,6 +9507,7 @@ function updateClock(fromSlider) {
   { const bn = bannerFor(S.t), k = bn ? bn.join('|') : ''; if (k !== lastBanner) { lastBanner = k; WorldMap.setLayers({ banner: bn }); } }
   const t = S.t, p = S.period;
   $('myaDisplay').textContent = fmtAgo(t);
+  { const c = plateCredit(t); if (c !== lastCredit) { lastCredit = c; $('plateCredit').textContent = c; $('ctCredit').textContent = c; plateScale(); } }
   const sl = WorldMap.seaLevel(t);
   $('ctDate').textContent = fmtAgo(t).toUpperCase() + (sl <= -10 ? ' · SEA ' + sl + ' M' : sl >= 4 ? ' · SEA +' + sl + ' M' : '');
   const T = globalTemp(t), dT = T == null ? 0 : T - TEMP_TODAY;
@@ -9485,6 +9529,27 @@ function updateClock(fromSlider) {
     document.querySelectorAll('#tlDetail .tb').forEach(el => el.classList.toggle('cur', t <= +el.dataset.s && t > +el.dataset.e - 1e-9));
   }
 }
+// ── the plate (Release 14.1): the atlas as a bound book of plates, one for each period, with the Age of Mammals one plate an
+//    epoch (its chapters), numbered from the birth of the Earth; the engraver’s line names whose evidence drew the plate now ──
+const PLATES = PERIODS.flatMap(p => { const chs = CHAPTERS.filter(c => c.start <= p.start && c.end >= p.end); return chs.length ? chs.map(c => c.id) : [p.id]; });
+const plateOf = (p, ch) => PLATES.indexOf(ch && PLATES.includes(ch.id) ? ch.id : p.id) + 1;
+function roman(n) { let r = ''; for (const [v, d] of [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { r += d; n -= v; } return r; }
+function plateCredit(t) {
+  if (t > WorldMap.MAXT) return '';
+  if (t > 1000) return 'Plates after Cao et al. 2024';
+  if (t > 540) return 'Plates and coasts after Merdith et al. 2021';
+  if (t > 3.6) return 'Coasts after Scotese & Wright 2018 · plates after Merdith et al. 2021';
+  const sea = t <= 0.03 ? 'Lambeck et al. 2014' : t <= 0.798 ? 'Spratt & Lisiecki 2016' : 'Berends et al. 2021';
+  return 'Sea level after ' + sea + ' · ice after ' + (t <= 0.08 ? 'Gowan et al. 2021' : 'Batchelor et al. 2019');
+}
+let lastCredit = null, lastScale = '';
+function plateScale() {                              // a scale bar 60–150 px long, at a round number of kilometres, and in miles
+  const k = WorldMap.kmPerPx && WorldMap.kmPerPx(), el = $('ctScale'); if (!el) return;
+  if (!k || S.t > WorldMap.MAXT) { if (lastScale) { el.innerHTML = ''; lastScale = ''; } return; }
+  const want = k * 150, mag = Math.pow(10, Math.floor(Math.log10(want))), km = [5, 2, 1].map(m => m * mag).find(v => v <= want) || mag;
+  const px = Math.round(km / k), mi = Math.round(km * 0.621371), key = km + '|' + px; if (key === lastScale) return; lastScale = key;
+  el.innerHTML = '<div class="sb" style="width:' + px + 'px">' + '<span style="width:25%"></span>'.repeat(4) + '</div><div>' + years(km) + ' km · ' + years(mi) + ' miles' + (WorldMap.mode === 'globe' ? ' at the centre' : '') + '</div>';
+}
 function renderPeriod() {
   const p = S.period;
   $('eraBadge').textContent = p.era;
@@ -9496,6 +9561,7 @@ function renderPeriod() {
     : p.end < 0.1 ? p.start + ' million – ' + fmtLong(p.end) : p.start + ' – ' + p.end + ' million years ago';
   $('periodDesc').textContent = ch ? ch.desc : p.desc;
   $('ctTitle').textContent = ch ? ch.mapTitle : p.mapTitle || 'The ' + p.name + ' World';
+  { const n = plateOf(p, ch); $('ctPlate').textContent = 'PLATE ' + roman(n) + ' OF ' + roman(PLATES.length); }
   const rib = $('eventsRibbon');
   rib.classList.toggle('hidden', !p.event);
   if (p.event) { $('eventIcon').textContent = p.eventIcon || '💥'; $('eventText').textContent = p.event; }
@@ -11838,7 +11904,8 @@ function init() {
     tip.innerHTML = h.city ? esc(h.city.name) + '<small>about ' + peopleWords(h.city.pop) + ' people · click for more</small>' : h.people ? esc(h.people.name) + '<small>' + (h.people.fam ? esc(h.people.fam) + ' languages' : 'a language like no other') + ' · click for more</small>' : h.spark ? esc(h.spark.name) + '<small>' + (h.spark.kind === 'impact' ? 'asteroid impact' : 'volcanic eruptions') + ' · click to read</small>' : h.more ? h.more.n + ' more here<small>click to zoom in</small>' : h.marker ? esc(h.marker.name) + '<small>' + (h.fauna && h.fauna.n > 1 ? esc(h.fauna.group) + ' · ' : h.fauna ? 'drawn far larger than life · ' : '') + 'click for its story</small>' : h.pin ? esc(h.pin.name) + '<small>your pin</small>' : esc(h.place.name);
     tip.style.display = 'block'; tip.style.left = x + 'px'; tip.style.top = y + 'px';
   };
-  WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; };
+  WorldMap.onView = () => { $('mapGlobe').textContent = WorldMap.mode === 'globe' ? '🗺' : '🌐'; plateScale(); };
+  addEventListener('resize', () => setTimeout(plateScale, 200)); setTimeout(plateScale, 300);
   $('mapGlobe').onclick = () => { WorldMap.setMode(WorldMap.mode === 'globe' ? 'flat' : 'globe'); if (WorldMap.geoid) updateMarkers(); try { localStorage.setItem('beforeus.mapmode', WorldMap.mode); } catch (e) {} };
   $('mapIn').onclick = () => WorldMap.zoomBy(1.6); $('mapOut').onclick = () => WorldMap.zoomBy(1 / 1.6); $('mapReset').onclick = () => WorldMap.resetView();
   // ── the hex map (29 Nov): the world as tiles, each one cell of the ancient elevation maps riding its plate; a lens colours
@@ -11974,6 +12041,7 @@ function init() {
   // on a phone the title box is one slim line; a tap opens it in full for a few seconds
   let ctTimer = 0;
   $('cartouche').addEventListener('click', () => { const c = $('cartouche'); c.classList.toggle('open'); clearTimeout(ctTimer); if (c.classList.contains('open')) ctTimer = setTimeout(() => c.classList.remove('open'), 6000); });
+  $('plateCredit').onclick = () => $('mapAbout').classList.add('show');
   $('mapNote').onclick = () => $('mapAbout').classList.toggle('show'); $('mapAboutX').onclick = () => $('mapAbout').classList.remove('show');
   $('eventsRibbon').onclick = () => { switchTab('insights'); if (isPhone() && S.sheet === 'peek') sheet('half'); };
   $('fpClose').onclick = closeFact;

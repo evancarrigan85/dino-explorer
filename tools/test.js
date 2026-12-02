@@ -694,6 +694,23 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     const f = FINDS.find(x => x.id === 'chotts'), src = srcHTML('x:chotts'), notes = document.getElementById('mapAbout').innerText;
     return yes && no && !at(36.8, 10.2, 0.14) && /never from the sea/.test(WorldMap.lakeAt(33.7, 8.4, 0.14).say) && !!f && /Pillars of Heracles/.test(f.debate) && /Herodotus/.test(f.debate)
       && /Causse/.test(src) && /Peyras/.test(src) && /Richards/.test(src) && /great lake of the Chotts/.test(notes) && /Causse/.test(srcHTML('m:lakes')); }));
+  // the plate (Release 14.1): each period (the Age of Mammals by epoch) is a numbered plate; its scale bar follows the zoom; the
+  // engraver's line names whose evidence drew this moment and opens how the map is made
+  { const r = await p.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms)), txt = id => document.getElementById(id).textContent;
+      WorldMap.setMode('flat'); WorldMap.resetView(); setTime(150); await wait(400);
+      const jur = txt('ctPlate'), sb = () => { const b = document.querySelector('#ctScale .sb'); return b ? [parseFloat(b.style.width), parseInt(txt('ctScale').replace(/,/g, ''))] : null; };
+      const s0 = sb(), c150 = txt('plateCredit'); WorldMap.zoomBy(3); await wait(500); const s1 = sb();
+      WorldMap.resetView(); setTime(40); await wait(200); const eoc = txt('ctPlate'); setTime(0.02); await wait(200); const c20k = txt('plateCredit');
+      setTime(1500); await wait(200); const c1500 = txt('plateCredit'); setTime(3000); await wait(200); const c3000 = txt('plateCredit');
+      setTime(150); await wait(200); document.getElementById('mapAbout').classList.remove('show'); document.getElementById('plateCredit').click();
+      const opens = document.getElementById('mapAbout').classList.contains('show'); document.getElementById('mapAbout').classList.remove('show');
+      return { jur, eoc, n: PLATES.length, s0, s1, c150, c20k, c1500, c3000, opens };
+    });
+    const num = s => { const m = /^PLATE ([IVXLC]+) OF ([IVXLC]+)$/.exec(s); return m ? m[1] : null; };
+    ok('plate: every moment is a numbered plate — a period, or an epoch of the Age of Mammals', !!num(r.jur) && !!num(r.eoc) && num(r.jur) !== num(r.eoc) && r.n >= 30 && r.jur.endsWith(' OF ' + ['XXX', 'XXXI', 'XXXII', 'XXXIII'][r.n - 30]), JSON.stringify(r));
+    ok('plate: the scale bar is a round number of kilometres, 50–160 px long, and shrinks as the map zooms in', !!r.s0 && !!r.s1 && r.s0[0] >= 50 && r.s0[0] <= 160 && /^[125]0*$/.test(String(r.s0[1])) && r.s1[1] < r.s0[1], JSON.stringify(r));
+    ok('plate: the engraver’s line names whose evidence drew the moment, and a tap opens how the map is made', /Scotese/.test(r.c150) && /Merdith/.test(r.c150) && /Lambeck/.test(r.c20k) && /Gowan/.test(r.c20k) && /Cao/.test(r.c1500) && r.c3000 === '' && r.opens, JSON.stringify(r)); }
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');
     return /Lakes of the past/.test(t) && /325 m/.test(t) && /Leblanc/.test(t) && /Quade/.test(t) && /Drake/.test(t) && /Lake Bonneville/.test(t) && /Lake Lahontan/.test(t) && /Carpentaria/.test(t) && !!ev && /Armitage/.test(srcHTML('n:megachad')) && /Quade/.test(srcHTML('m:lakes')); }));
