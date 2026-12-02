@@ -366,7 +366,8 @@ const WorldMap = (() => {
      in only what the map of the time changes: a sea over today's land (sp) or land over today's sea (lp) that reaches two or
      more cells from today's coast. A difference only a cell deep is each map's own wobble (every one was turned back to today's
      positions on ~1° pixels) and today's coast stands. B: today's land on this grid, as the maps have it, with Hudson Bay and
-     the Baltic as land (the deep past plugs them, PLUGS), so that where a map of the time has sea there it shows; D: each
+     the Baltic as land the maps never cut (B 2: the ice ages carved and drowned both; the 1° maps' remnants of them in the Age of
+     Mammals are an elevation model's guess, and drawn they were blobs — Evan, 2 Dec: "completely weird"); D: each
      cell's distance in cells from today's coast. Self-contained: the tracing worker runs this same function. */
   function seaPatches(V, B, Dd, F) {
     const N = GW * GH, sp = new Uint8Array(N), lp = new Uint8Array(N), seen = new Uint8Array(N), q = new Int32Array(N);
@@ -390,7 +391,7 @@ const WorldMap = (() => {
       for (let g = 0; g < N; g++) {
         if (out[g]) continue;
         const i = (g / GW) | 0, j = g - i * GW;
-        if (B[g] === want || (V[g] >= 2) !== (want === 0)) continue;     // (sp grows only over then-and-now water, lp over then-and-now land)
+        if (B[g] !== (want === 1 ? 0 : 1) || (V[g] >= 2) !== (want === 0)) continue;   // (never into a plug, B 2)     // (sp grows only over then-and-now water, lp over then-and-now land)
         let near = false;
         for (let di = -1; di <= 1 && !near; di++) for (let dj = -1; dj <= 1; dj++) {
           const ii = i + di; if (ii < 0 || ii >= GH) continue;
@@ -434,13 +435,13 @@ const WorldMap = (() => {
       for (let i = Math.max(0, Math.floor(90 - la1)); i <= Math.min(GH - 1, Math.ceil(90 - la0)); i++) for (let j = Math.max(0, Math.floor(lo0 + 179.5)); j <= Math.min(GW - 1, Math.ceil(lo1 + 179.5)); j++) {
         const x = -179.5 + j, y = 90 - i; let c = false;
         for (let a = 0, b = r.length - 1; a < r.length; b = a++) if ((r[a][1] > y) !== (r[b][1] > y) && x < r[b][0] + (y - r[b][1]) * (r[a][0] - r[b][0]) / (r[a][1] - r[b][1])) c = !c;
-        if (c) B[i * GW + j] = 1;
+        if (c) B[i * GW + j] = 2;
       }
     }
     let tl = 0, h = 0;
     const nbs = g => { const i = (g / GW) | 0, j = g - i * GW; return [i > 0 ? g - GW : -1, i < GH - 1 ? g + GW : -1, i * GW + (j + 1) % GW, i * GW + (j + GW - 1) % GW]; };
-    for (let g = 0; g < N; g++) if (nbs(g).some(n => n >= 0 && B[n] !== B[g])) { Dd[g] = 1; q[tl++] = g; }
-    while (h < tl) { const g = q[h++]; for (const n of nbs(g)) if (n >= 0 && B[n] === B[g] && Dd[n] === 255) { Dd[n] = Math.min(254, Dd[g] + 1); q[tl++] = n; } }
+    for (let g = 0; g < N; g++) if (nbs(g).some(n => n >= 0 && !B[n] !== !B[g])) { Dd[g] = 1; q[tl++] = g; }
+    while (h < tl) { const g = q[h++]; for (const n of nbs(g)) if (n >= 0 && !B[n] === !B[g] && Dd[n] === 255) { Dd[n] = Math.min(254, Dd[g] + 1); q[tl++] = n; } }
     SEA.B = B; SEA.D = Dd; SEA.pg = new Map();
   }
   const HYB_T = 405;                                   // (before this the base is the plate model's own blocks, not today's coasts)
