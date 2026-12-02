@@ -3530,15 +3530,16 @@
 "Pigati",
 "et al."
 ],
+"type": "journal-article",
 "targets": [
 "h:sapiens",
 "c:monte-verde",
 "x:whitesands",
-"e:quaternary"
+"e:quaternary",
+"c:first-steps"
 ],
-"title_expected": "Evidence of humans in North America during the Last Glacial Maximum",
-"type": "journal-article",
-"first": ""
+"first": "",
+"title_expected": "Evidence of humans in North America during the Last Glacial Maximum"
 },
 "clarkson2017": {
 "doi": "10.1038/nature22968",
@@ -11774,5 +11775,143 @@
 ],
 "first": "",
 "title_expected": "Mapping the world’s inland surface waters: an upgrade to the Global Lakes and Wetlands Database (GLWD v2)"
+},
+"bourgeon2017": {
+"doi": "10.1371/journal.pone.0169486",
+"title": "Earliest Human Presence in North America Dated to the Last Glacial Maximum: New Radiocarbon Dates from Bluefish Caves, Canada",
+"journal": "PLOS ONE",
+"year": 2017,
+"authors": [
+"Bourgeon",
+"Burke",
+"Higham"
+],
+"type": "journal-article",
+"targets": [
+"c:first-steps"
+],
+"first": "",
+"title_expected": "Earliest human presence in North America dated to the last glacial maximum: new radiocarbon dates from Bluefish Caves, Canada"
+},
+"davis2019": {
+"doi": "10.1126/science.aax9830",
+"title": "Late Upper Paleolithic occupation at Cooper’s Ferry, Idaho, USA, ~16,000 years ago",
+"journal": "Science",
+"year": 2019,
+"authors": [
+"Davis",
+"Madsen",
+"Becerra-Valdivia",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:first-steps"
+],
+"first": "",
+"title_expected": "Late Upper Paleolithic occupation at Cooper's Ferry, Idaho, USA, ~16,000 years ago"
+},
+"jenkins2012": {
+"doi": "10.1126/science.1218443",
+"title": "Clovis Age Western Stemmed Projectile Points and Human Coprolites at the Paisley Caves",
+"journal": "Science",
+"year": 2012,
+"authors": [
+"Jenkins",
+"Davis",
+"Stafford",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:first-steps"
+],
+"first": "",
+"title_expected": "Clovis age Western Stemmed projectile points and human coprolites at the Paisley Caves"
+},
+"waters2007": {
+"doi": "10.1126/science.1137166",
+"title": "Redefining the Age of Clovis: Implications for the Peopling of the Americas",
+"journal": "Science",
+"year": 2007,
+"authors": [
+"Waters",
+"Stafford"
+],
+"type": "journal-article",
+"targets": [
+"c:clovis"
+],
+"first": "",
+"title_expected": "Redefining the age of Clovis: implications for the peopling of the Americas"
+},
+"saunders1997": {
+"doi": "10.1126/science.277.5333.1796",
+"title": "A Mound Complex in Louisiana at 5400-5000 Years Before the Present",
+"journal": "Science",
+"year": 1997,
+"authors": [
+"Saunders",
+"Mandel",
+"Saucier",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:watson-brake"
+],
+"first": "",
+"title_expected": "A mound complex in Louisiana at 5400-5000 years before the present"
+},
+"lepofsky2015": {
+"doi": "10.7183/0002-7316.80.2.236",
+"title": "Ancient Shellfish Mariculture on the Northwest Coast of North America",
+"journal": "American Antiquity",
+"year": 2015,
+"authors": [
+"Lepofsky",
+"Smith",
+"Cardinal",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:clam-gardens"
+],
+"first": "",
+"title_expected": "Ancient shellfish mariculture on the Northwest Coast of North America"
+},
+"thompson2016": {
+"doi": "10.1371/journal.pone.0154611",
+"title": "From Shell Midden to Midden-Mound: The Geoarchaeology of Mound Key, an Anthropogenic Island in Southwest Florida, USA",
+"journal": "PLOS ONE",
+"year": 2016,
+"authors": [
+"Thompson",
+"Marquardt",
+"Cherkinsky",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"c:calusa"
+],
+"first": "",
+"title_expected": "From shell midden to midden-mound: the geoarchaeology of Mound Key, an anthropogenic island in southwest Florida, USA"
+},
+"birch2012": {
+"doi": "10.7183/0002-7316.77.4.646",
+"title": "Coalescent Communities: Settlement Aggregation and Social Integration in Iroquoian Ontario",
+"journal": "American Antiquity",
+"year": 2012,
+"authors": [
+"Birch"
+],
+"type": "journal-article",
+"targets": [
+"c:iroquoian"
+],
+"first": "",
+"title_expected": "Coalescent communities: settlement aggregation and social integration in Iroquoian Ontario"
 }
 }

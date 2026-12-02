@@ -238,6 +238,13 @@ click on a smaller icon it pops up”):
   For the nations: before 1700 nothing is shown; a sourced map of where nations lived at contact (and the removals) would let the map go
   further back. For the cities: the records' gaps in the Americas and Africa could be filled only from archaeology, city by city.
 
+**Done 2 Dec** (Evan: “There is tons of info about native settlements in the 1000 years prior to our arrival — and even older”): six
+new ways of life in the Humans tab, each with Crossref-verified papers — the first steps into the Americas (White Sands, Bluefish Caves,
+Cooper’s Ferry, Paisley Caves; Bennett 2021, Bourgeon 2017, Davis 2019, Jenkins 2012), Clovis hunters (Waters & Stafford 2007), Watson
+Brake (Saunders 1997), the clam gardens of the Northwest Coast (Lepofsky 2015), the Calusa of Mound Key (Thompson 2016) and the longhouse
+towns of the Great Lakes (Birch 2012). Next in this vein, as papers verify: Hohokam canals, Mississippian towns beyond Cahokia, Chimú,
+the Caribbean before 1492.
+
 **Done 2 Dec** (Evan: “the coastlines when we go back in time, how it instantly switches over to a simpler model. Like, I think the
 coastlines were probably stable for a lot longer back in time… How can we solve this?”):
 - *What it was*: at 4 Ma (the middle of the seas maps' fade-in) the land was swapped wholesale for the maps' 1° outlines — every

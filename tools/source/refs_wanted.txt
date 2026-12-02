@@ -208,7 +208,7 @@ sutikna2016 | Sutikna | 2016 | Revised stratigraphy and chronology for Homo flor
 vandenbergh2016 | van den Bergh | 2016 | Homo floresiensis-like fossils from the early Middle Pleistocene of Flores | h:floresiensis
 detroit2019 | Détroit | 2019 | A new species of Homo from the Late Pleistocene of the Philippines | h:luzonensis
 hublin2017 | Hublin | 2017 | New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens | h:sapiens, x:irhoud 
-bennett2021 | Bennett | 2021 | Evidence of humans in North America during the Last Glacial Maximum | h:sapiens, c:monte-verde, x:whitesands, e:quaternary
+bennett2021 | Bennett | 2021 | Evidence of humans in North America during the Last Glacial Maximum | h:sapiens, c:monte-verde, x:whitesands, e:quaternary, c:first-steps
 clarkson2017 | Clarkson | 2017 | Human occupation of northern Australia by 65,000 years ago | h:sapiens, c:first-australians
 plummer2023 | Plummer | 2023 | Expanded geographic distribution and dietary strategies of the earliest Oldowan hominins and Paranthropus | c:oldowan
 lepre2011 | Lepre | 2011 | An earlier origin for the Acheulian | c:acheulean
@@ -695,3 +695,11 @@ waters2016 | Waters | 2016 | The Anthropocene is functionally and stratigraphica
 reba2016 | Reba | 2016 | Spatializing 6,000 years of global urbanization from 3700 BC to AD 2000 | m:cities
 hammarstrom2022 | Hammarström | 2022 | Glottocodes: Identifiers linking families, languages and dialects to comprehensive reference information | m:peoples
 lehner2025 | Lehner | 2025 | Mapping the world’s inland surface waters: an upgrade to the Global Lakes and Wetlands Database (GLWD v2) | m:wetlands
+bourgeon2017 | Bourgeon | 2017 | Earliest human presence in North America dated to the last glacial maximum: new radiocarbon dates from Bluefish Caves, Canada | c:first-steps
+davis2019 | Davis | 2019 | Late Upper Paleolithic occupation at Cooper's Ferry, Idaho, USA, ~16,000 years ago | c:first-steps
+jenkins2012 | Jenkins | 2012 | Clovis age Western Stemmed projectile points and human coprolites at the Paisley Caves | c:first-steps
+waters2007 | Waters | 2007 | Redefining the age of Clovis: implications for the peopling of the Americas | c:clovis
+saunders1997 | Saunders | 1997 | A mound complex in Louisiana at 5400-5000 years before the present | c:watson-brake
+lepofsky2015 | Lepofsky | 2015 | Ancient shellfish mariculture on the Northwest Coast of North America | c:clam-gardens
+thompson2016 | Thompson | 2016 | From shell midden to midden-mound: the geoarchaeology of Mound Key, an anthropogenic island in southwest Florida, USA | c:calusa
+birch2012 | Birch | 2012 | Coalescent communities: settlement aggregation and social integration in Iroquoian Ontario | c:iroquoian

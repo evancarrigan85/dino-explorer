@@ -78,7 +78,8 @@ const GEN = {
   biggest(pool) {
     const sized = shuffle(pool.filter(c => c.len > 0.3));
     for (let k = 0; k < 20; k++) {
-      const four = shuffle(sized).slice(0, 4).sort((a, b) => b.len - a.len);
+      const four = shuffle(sized).filter((c, i, a) => a.findIndex(d => nm(d) === nm(c)) === i).slice(0, 4).sort(   // two cards can share a name (“Eurypterid”)
+        (a, b) => b.len - a.len);
       if (four.length < 4 || four[0].len < four[1].len * 1.4) continue;
       return { q: 'Which of these was the biggest?', opts: shuffle(four).map(c => ({ t: c.emoji + ' ' + nm(c), ok: c === four[0] })), show: four[0].key,
         why: four.map(c => `${nm(c)}: ${c.size}`).join(' · ') };
