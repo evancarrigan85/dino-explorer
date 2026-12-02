@@ -1179,6 +1179,12 @@ we care about what we value what we appreciate. It's about enabling us to connec
 `openMaking()`, the header's “How it’s made” and a link in “How this map is made”), in the entry's spread, in eight chapters — what we
 care about, the land, the life, the sources, the pictures, the checks, whom we learn from, what we do not know. Every count in it
 (cards, papers, outlines, artists, benchmark scores) is read from the page's own data when it opens, so it cannot fall out of date.
+**Done 2 Dec — wonders of the land** (Evan, on the Richat Structure: “Or is it the flood plains in west Africa coast with the circular
+ruins”, then “Yeah interesting structures today etc”): a new Finds lane, ⛰️ Wonders of the land (`theme:'land'`; the card says
+“Formed”, and its pin is carried back to where the rock lay then): the Eye of Africa (a dome worn into rings, not ruins or a crater,
+and why it is not Atlantis), Meteor Crater (coesite, 1960), the Grand Canyon (70 vs 5–6 million years, still argued), the Giant’s
+Causeway (cooling cracks, cornflour) and Devils Tower, Bear Lodge (its nations’ names; how it formed still open). 13 verified papers.
+Next candidates once papers are found: Uluru and Kata Tjuta, the Yonaguni “monument”, the hand axes of the Richat.
 
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)
 

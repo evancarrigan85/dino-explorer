@@ -1289,11 +1289,11 @@ function findHTML(f) {
   const sec = (t, b) => b ? `<div class="label-sec"><h5>${t}</h5>${esc(b)}</div>` : '';
   const c = f.animal && ALL.find(x => x.name === f.animal), h = f.hom && BY_KEY[f.hom];
   return `<div class="profile culture find" data-key="find:${f.id}"><h3 style="font-style:normal">${f.icon} ${esc(f.title)}</h3>
-    <dl class="facts"><dt>When</dt><dd>${esc(f.when)}</dd><dt>Who</dt><dd>${esc(f.who)}</dd><dt>Where</dt><dd>${esc(f.where)}</dd>${f.age != null ? `<dt>Fossil age</dt><dd>${esc(fmtLong(f.age))}</dd>` : ''}</dl>
+    <dl class="facts"><dt>When</dt><dd>${esc(f.when)}</dd><dt>Who</dt><dd>${esc(f.who)}</dd><dt>Where</dt><dd>${esc(f.where)}</dd>${f.age != null ? `<dt>${f.theme === 'land' ? 'Formed' : 'Fossil age'}</dt><dd>${esc(fmtLong(f.age))}</dd>` : ''}</dl>
     <div class="creature-fact">${esc(f.story)}</div>
     ${sec('🙃 What they got wrong', f.wrong)}${sec('🙋 Who gets left out', f.left)}${sec('❓ Still debated', f.debate)}${sec('💡 Why it mattered', f.mattered)}
     ${c || h ? `<div class="found">${c ? `<button class="linkbtn" data-meet="${c.key}">${mini(c)} Meet ${esc(c.name)}</button> ` : ''}${h ? `<button class="linkbtn" data-meet="${h.key}" data-hom="1">🧍 Meet ${esc(shortName(h.name))}</button>` : ''}</div>` : ''}
-    ${f.at ? `<div class="found">📍 <b>On the map:</b> ${f.age != null ? 'the pin marks the spot — carried back to where it was on Earth when this fossil was alive.' : 'the pin marks the place today.'}</div>` : ''}${srcHTML('x:' + f.id)}</div>`;
+    ${f.at ? `<div class="found">📍 <b>On the map:</b> ${f.age != null ? (f.theme === 'land' ? 'the pin marks the spot — carried back to where it lay on Earth when it formed.' : 'the pin marks the spot — carried back to where it was on Earth when this fossil was alive.') : 'the pin marks the place today.'}</div>` : ''}${srcHTML('x:' + f.id)}</div>`;
 }
 function renderFinds() {
   const th = S.findTheme || 'all', show = f => th === 'all' || f.theme === th, sel = S.sel && S.sel.startsWith('find:') && FIND[S.sel.slice(5)];

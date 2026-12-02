@@ -721,3 +721,16 @@ kozak2002 | Kozák | 2002 | Special Contribution: Berghaus' Physikalischer Atlas
 withers2026 | Withers | 2026 | Atlas Making: A Study of Alexander Keith Johnston’s Physical Atlas, 1848–1856 | i:johnston
 amoros2026 | Amorós | 2026 | Painting Earth History: Plant evolution and ecological reconstruction in Rudolph Zallinger's paleoart | i:zallinger
 anderson2000 | Anderson | 2000 | Raising Standards In Natural History Dioramas: The Background Painting of James Perry Wilson | i:wilson
+matton2005 | Matton | 2005 | Resolving the Richat enigma: Doming and hydrothermal karstification above an alkaline complex | x:richat
+abdeina2024 | Abdeina | 2024 | How old is the Eye of Africa? A polyphase history for the igneous Richat Structure, Mauritania | x:richat
+dietz1969 | Dietz | 1969 | Richat and Semsiyat Domes (Mauritania): Not Astroblemes | x:richat
+chao1960 | Chao | 1960 | First Natural Occurrence of Coesite | x:meteorcrater
+nishiizumi1991 | Nishiizumi | 1991 | In situ 10Be-26Al exposure ages at Meteor Crater, Arizona | x:meteorcrater
+flowers2012 | Flowers | 2012 | Apatite 4He/3He and (U-Th)/He Evidence for an Ancient Grand Canyon | x:grandcanyon
+karlstrom2014 | Karlstrom | 2014 | Formation of the Grand Canyon 5 to 6 million years ago through integration of older palaeocanyons | x:grandcanyon
+ganerod2010 | Ganerød | 2010 | The North Atlantic Igneous Province reconstructed and its relation to the Plume Generation Zone: the Antrim Lava Group revisited | x:causeway
+goehring2009 | Goehring | 2009 | Nonequilibrium scale selection mechanism for columnar jointing | x:causeway
+phillips2013 | Phillips | 2013 | The formation of columnar joints produced by cooling in basalt at Staffa, Scotland | x:causeway
+bassett1961 | Bassett | 1961 | Potassium-Argon Age of Devils Tower, Wyoming | x:devilstower
+zavada2015 | Závada | 2015 | Devils Tower (Wyoming, USA): A lava coulée emplaced into a maar-diatreme volcano? | x:devilstower | 10.1130/ges01166.1
+chao1961 | Chao | 1961 | Coesite from Wabar Crater, near Al Hadida, Arabia | x:meteorcrater

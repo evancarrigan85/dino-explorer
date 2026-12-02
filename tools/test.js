@@ -694,6 +694,13 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     const f = FINDS.find(x => x.id === 'chotts'), src = srcHTML('x:chotts'), notes = document.getElementById('mapAbout').innerText;
     return yes && no && !at(36.8, 10.2, 0.14) && /never from the sea/.test(WorldMap.lakeAt(33.7, 8.4, 0.14).say) && !!f && /Pillars of Heracles/.test(f.debate) && /Herodotus/.test(f.debate)
       && /Causse/.test(src) && /Peyras/.test(src) && /Richards/.test(src) && /great lake of the Chotts/.test(notes) && /Causse/.test(srcHTML('m:lakes')); }));
+  ok('finds: Wonders of the land — the Eye of Africa (a dome, not Atlantis), Meteor Crater, the Grand Canyon, the Giant’s Causeway and Devils Tower — each with its papers, a “Formed” age where one is dated, and its pin carried back to where it formed', await p.evaluate(() => {
+    const ids = ['richat', 'meteorcrater', 'grandcanyon', 'causeway', 'devilstower'], fs = ids.map(i => FINDS.find(f => f.id === i));
+    if (fs.some(f => !f || f.theme !== 'land' || !f.at)) return false;
+    const r = fs[0], src = srcHTML('x:richat'), html = findHTML(r);
+    return FIND_THEMES.land && /Plato/.test(r.debate) && /Matton/.test(src) && /Abdeina/.test(src) && /Dietz/.test(src) && /<dt>Formed<\/dt>/.test(html) && /when it formed/.test(html)
+      && ids.every(i => (srcHTML('x:' + i).match(/<li/g) || []).length >= 2) && /Chao/.test(srcHTML('x:meteorcrater')) && /Flowers/.test(srcHTML('x:grandcanyon')) && /Karlstrom/.test(srcHTML('x:grandcanyon'))
+      && /Mato Tipila/.test(fs[4].left) && !/Fossil age/.test(html); }));
   // the plate (Release 14.1): each period (the Age of Mammals by epoch) is a numbered plate; its scale bar follows the zoom; the
   // engraver's line names whose evidence drew this moment and opens how the map is made
   { const r = await p.evaluate(async () => {

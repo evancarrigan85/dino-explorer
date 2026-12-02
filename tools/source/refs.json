@@ -12202,5 +12202,229 @@
 ],
 "first": "",
 "title_expected": "Raising Standards In Natural History Dioramas: The Background Painting of James Perry Wilson"
+},
+"matton2005": {
+"doi": "10.1130/g21542ar.1",
+"title": "Resolving the Richat enigma: Doming and hydrothermal karstification above an alkaline complex",
+"journal": "Geology",
+"year": 2005,
+"authors": [
+"Matton",
+"Jébrak",
+"Lee"
+],
+"type": "journal-article",
+"targets": [
+"x:richat"
+],
+"first": "",
+"title_expected": "Resolving the Richat enigma: Doming and hydrothermal karstification above an alkaline complex"
+},
+"abdeina2024": {
+"doi": "10.1016/j.lithos.2024.107698",
+"title": "How old is the Eye of Africa? A polyphase history for the igneous Richat Structure, Mauritania",
+"journal": "Lithos",
+"year": 2024,
+"authors": [
+"Abdeina",
+"Jourdan",
+"Chazot",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:richat"
+],
+"first": "",
+"title_expected": "How old is the Eye of Africa? A polyphase history for the igneous Richat Structure, Mauritania"
+},
+"dietz1969": {
+"doi": "10.1130/0016-7606(1969)80[1367:rasdmn]2.0.co;2",
+"title": "Richat and Semsiyat Domes (Mauritania): Not Astroblemes",
+"journal": "Geological Society of America Bulletin",
+"year": 1969,
+"authors": [
+"DIETZ",
+"FUDALI",
+"CASSIDY"
+],
+"type": "journal-article",
+"targets": [
+"x:richat"
+],
+"first": "",
+"title_expected": "Richat and Semsiyat Domes (Mauritania): Not Astroblemes"
+},
+"chao1960": {
+"doi": "10.1126/science.132.3421.220",
+"title": "First Natural Occurrence of Coesite",
+"journal": "Science",
+"year": 1960,
+"authors": [
+"Chao",
+"Shoemaker",
+"Madsen"
+],
+"type": "journal-article",
+"targets": [
+"x:meteorcrater"
+],
+"first": "",
+"title_expected": "First Natural Occurrence of Coesite"
+},
+"nishiizumi1991": {
+"doi": "10.1016/0016-7037(91)90388-l",
+"title": "In situ10Be-26Al exposure ages at Meteor Crater, Arizona",
+"journal": "Geochimica et Cosmochimica Acta",
+"year": 1991,
+"authors": [
+"Nishiizumi",
+"Kohl",
+"Shoemaker",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:meteorcrater"
+],
+"first": "",
+"title_expected": "In situ 10Be-26Al exposure ages at Meteor Crater, Arizona"
+},
+"flowers2012": {
+"doi": "10.1126/science.1229390",
+"title": "Apatite 4 He/ 3 He and (U-Th)/He Evidence for an Ancient Grand Canyon",
+"journal": "Science",
+"year": 2012,
+"authors": [
+"Flowers",
+"Farley"
+],
+"type": "journal-article",
+"targets": [
+"x:grandcanyon"
+],
+"first": "",
+"title_expected": "Apatite 4He/3He and (U-Th)/He Evidence for an Ancient Grand Canyon"
+},
+"karlstrom2014": {
+"doi": "10.1038/ngeo2065",
+"title": "Formation of the Grand Canyon 5 to 6 million years ago through integration of older palaeocanyons",
+"journal": "Nature Geoscience",
+"year": 2014,
+"authors": [
+"Karlstrom",
+"Lee",
+"Kelley",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:grandcanyon"
+],
+"first": "",
+"title_expected": "Formation of the Grand Canyon 5 to 6 million years ago through integration of older palaeocanyons"
+},
+"ganerod2010": {
+"doi": "10.1111/j.1365-246x.2010.04620.x",
+"title": "The North Atlantic Igneous Province reconstructed and its relation to the Plume Generation Zone: the Antrim Lava Group revisited",
+"journal": "Geophysical Journal International",
+"year": 2010,
+"authors": [
+"Ganerød",
+"Smethurst",
+"Torsvik",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:causeway"
+],
+"first": "",
+"title_expected": "The North Atlantic Igneous Province reconstructed and its relation to the Plume Generation Zone: the Antrim Lava Group revisited"
+},
+"goehring2009": {
+"doi": "10.1073/pnas.0805132106",
+"title": "Nonequilibrium scale selection mechanism for columnar jointing",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2009,
+"authors": [
+"Goehring",
+"Mahadevan",
+"Morris"
+],
+"type": "journal-article",
+"targets": [
+"x:causeway"
+],
+"first": "",
+"title_expected": "Nonequilibrium scale selection mechanism for columnar jointing"
+},
+"phillips2013": {
+"doi": "10.1007/s00445-013-0715-4",
+"title": "The formation of columnar joints produced by cooling in basalt at Staffa, Scotland",
+"journal": "Bulletin of Volcanology",
+"year": 2013,
+"authors": [
+"Phillips",
+"Humphreys",
+"Daniels",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:causeway"
+],
+"first": "",
+"title_expected": "The formation of columnar joints produced by cooling in basalt at Staffa, Scotland"
+},
+"bassett1961": {
+"doi": "10.1126/science.134.3487.1373",
+"title": "Potassium-Argon Age of Devils Tower, Wyoming",
+"journal": "Science",
+"year": 1961,
+"authors": [
+"Bassett"
+],
+"type": "journal-article",
+"targets": [
+"x:devilstower"
+],
+"first": "",
+"title_expected": "Potassium-Argon Age of Devils Tower, Wyoming"
+},
+"zavada2015": {
+"doi": "10.1130/ges01166.1",
+"title": "Devils Tower (Wyoming, USA): A lava coulée emplaced into a maar-diatreme volcano?",
+"journal": "Geosphere",
+"year": 2015,
+"authors": [
+"Závada",
+"Dědeček",
+"Lexa",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:devilstower"
+],
+"first": "",
+"title_expected": "Devils Tower (Wyoming, USA): A lava coulée emplaced into a maar-diatreme volcano?"
+},
+"chao1961": {
+"doi": "10.1126/science.133.3456.882",
+"title": "Coesite from Wabar Crater, near Al Hadida, Arabia",
+"journal": "Science",
+"year": 1961,
+"authors": [
+"Chao",
+"Fahey",
+"Littler"
+],
+"type": "journal-article",
+"targets": [
+"x:meteorcrater"
+],
+"first": "",
+"title_expected": "Coesite from Wabar Crater, near Al Hadida, Arabia"
 }
 }

@@ -333,7 +333,7 @@ header .sub{font-size:0.68rem;color:var(--muted);margin-top:1px;white-space:nowr
 .fd.off{opacity:.16}
 .fd.sel{outline:2px solid #fff;outline-offset:1px;z-index:2}
 .fd:hover{transform:scale(1.35);z-index:3}
-.th-dino{background:#5fc27e}.th-sea{background:#4aa8e0}.th-life{background:#c58be8}.th-human{background:#f0a35a}.th-idea{background:#f0d24a}
+.th-dino{background:#5fc27e}.th-sea{background:#4aa8e0}.th-life{background:#c58be8}.th-human{background:#f0a35a}.th-idea{background:#f0d24a}.th-land{background:#c9a27a}
 .fs-axis{position:relative;height:16px;margin-top:2px}
 .finds .hf-legend i{border-radius:50%}
 .find-item{opacity:1}
