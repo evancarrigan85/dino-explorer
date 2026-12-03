@@ -55,6 +55,36 @@ summary{cursor:pointer;color:var(--brass);font-weight:600}
 .papers{font-size:14px;color:var(--soft)}.papers li{cursor:default}
 .papers a{color:var(--brass);overflow-wrap:anywhere}
 .note{font-size:13px;color:var(--soft)}
+/* the pile: the plates stacked like prints on a table, leafed through one by one; and the time scale, true to scale */
+.pile-wrap{padding-block:6px 26px}
+.pile{position:relative;height:calc(min(46vh,430px) + 150px);margin:0 auto;max-width:1100px;outline:none;padding-top:44px}
+.card{position:absolute;left:0;right:0;bottom:0;top:44px;background:#2a2016;border:1px solid #4a3a24;box-shadow:0 14px 40px rgba(0,0,0,.55);border-radius:3px;padding:10px;display:flex;flex-direction:column;
+  transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;touch-action:pan-y;user-select:none;cursor:grab}
+.card .cimg{flex:1;min-height:0;overflow:hidden;border:4px solid #3b2c18;outline:1px solid var(--brass);background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;pointer-events:none}
+.card .clabel{padding:10px 6px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.card h2{margin:0;font-size:clamp(1.4rem,3vw,2rem)}
+.card .sentence{margin:0;font-size:1.05rem;grid-column:1}
+.card .open{grid-column:2;grid-row:1/3;color:var(--brass);font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--brass);border-radius:3px;padding:8px 12px;white-space:nowrap}
+.card .open:hover{background:rgba(210,166,80,.15)}
+@media(max-width:760px){.pile{height:calc(46vh + 170px)}.card .clabel{grid-template-columns:minmax(0,1fr)}.card .open{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px;order:9}.card .sentence{font-size:.98rem}}
+.pile-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 6px}
+.pile-bar button{font:600 20px/1 'Source Sans 3',sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;cursor:pointer}
+.pile-bar button:hover:not(:disabled){border-color:var(--brass);color:var(--brass)}.pile-bar button:disabled{opacity:.35;cursor:default}
+.count{color:var(--soft);font-size:14px;min-width:6em;text-align:center}
+.ts{position:relative;max-width:1100px;margin:0 auto}
+.ts-bands{position:relative;height:30px}
+.ts-band{position:absolute;top:0;bottom:0;border:0;padding:0;margin:0;cursor:pointer;background:color-mix(in srgb,var(--c) 45%,#16110c);color:#f6ecd8;font:600 12px/30px 'Source Sans 3',sans-serif;overflow:hidden;white-space:nowrap;text-align:center;box-shadow:inset -1px 0 0 rgba(0,0,0,.45);transition:background .4s}
+.ts-band.on{background:color-mix(in srgb,var(--c) 85%,#16110c);color:#120c06}
+.ts-band:hover{background:color-mix(in srgb,var(--c) 70%,#16110c)}
+.ts-tick{position:absolute;top:-5px;width:2px;height:5px;margin-left:-1px;background:var(--soft);pointer-events:none}
+.ts-mark{position:absolute;top:-12px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:9px solid var(--brass);transition:left .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ts-mark::after{content:'';position:absolute;left:-1px;top:-2px;width:2px;height:40px;background:var(--brass)}
+.ts-ends{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:4px}
+.ts-now{color:var(--brass);font-weight:600}
+.ts.slim .ts-bands{height:16px}.ts.slim .ts-band{font-size:10px;line-height:16px}.ts.slim .ts-mark::after{height:24px}.ts.slim .ts-ends{display:none}.ts.slim{margin-top:10px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.card,.ts-mark,.rv{transition:none}.rv{transform:none}}
 footer{padding-block:30px;color:var(--soft);font-size:14px}
 .back{color:var(--brass);text-decoration:none;font-size:14px;font-weight:600}
 </style>
@@ -63,9 +93,15 @@ footer{padding-block:30px;color:var(--soft);font-size:14px}
 <header class="pad">
   <a class="back" href="../dino-explorer.html">← Before Us, the atlas</a>
   <h1>The Periods, Painted</h1>
-  <p class="lede">One real place at one moment in each period of life’s history, from the Cambrian sea to the Ice Age. Each painting is wider than your screen: drag or swipe it sideways. Turn on the key to name every creature and plant.</p>
+  <p class="lede">One real place at one moment in each period of life’s history, from the Cambrian sea to the Ice Age. Each painting is wider than your screen: drag or swipe it sideways. Leaf through the pile below, or scroll on to open each plate, its numbered key and its evidence.</p>
 </header>
-<nav><div class="row pad" id="nav"></div></nav>
+<div class="pad pile-wrap" id="pileWrap">
+  <div class="pile" id="pile" tabindex="0" role="region" aria-roledescription="pile of plates" aria-label="The twelve plates, one on top of the other: use the arrows, the arrow keys or a swipe"></div>
+  <div class="pile-bar"><button id="prev" aria-label="The plate before">‹</button><span class="count" id="count" aria-live="polite"></span><button id="next" aria-label="The next plate">›</button></div>
+  <div class="ts" id="tsBig"></div>
+  <p class="note" style="max-width:1100px;margin:8px auto 0">The time scale is drawn to scale, from the start of the Cambrian to today: each band is a period, each small tick a painting. The last two periods, the 23 million years nearest us and every human ancestor, are a sliver at the right.</p>
+</div>
+<nav><div class="pad"><div class="ts slim" id="tsNav"></div></div><div class="row pad" id="nav"></div></nav>
 <main id="plates"><p class="pad" id="loading">Loading the twelve plates…</p></main>
 <footer class="pad">From <i>Before Us</i>, an evidence-led atlas of deep time. Paintings by AI in the manner of Charles R. Knight, each built from a brief of published research, checked against it, and corrected where it broke the evidence. Where a painting is the artist’s, it says so. <a href="../dino-explorer.html" style="color:var(--brass)">Back to the atlas</a>.</footer>
 <script>
@@ -75,7 +111,7 @@ const when = t => t < 0.1 ? 'about ' + Math.round(t * 1e6).toLocaleString('en') 
 const short = s => s.replace(/^The (\w+):.*/, '$1');
 fetch('periods.json').then(r => r.json()).then(P => {
   document.getElementById('nav').innerHTML = P.map(p => `<a href="#${esc(p.id)}">${esc(short(p.title))}</a>`).join('');
-  document.getElementById('plates').innerHTML = P.map(p => `<section id="${esc(p.id)}">
+  document.getElementById('plates').innerHTML = P.map(p => `<section id="${esc(p.id)}" class="rv">
     <div class="pad"><div class="when">${esc(when(p.t))} · ${esc(p.place)}</div><h2>${esc(p.title)}</h2><p class="sentence">${esc(p.sentence)}</p></div>
     <div class="pad"><div class="view nokey" data-id="${esc(p.id)}"><div class="pic"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.title)}, painted panorama" loading="lazy" width="${p.w}" height="${p.h}">
       ${p.key.map((k, i) => `<button class="dot" style="left:${k.x * 100}%;top:${k.y * 100}%" data-i="${i}" aria-label="${i + 1}: ${esc(k.name)}">${i + 1}</button>`).join('')}</div></div>
@@ -108,10 +144,51 @@ fetch('periods.json').then(r => r.json()).then(P => {
     addEventListener('pointermove', e => { if (drag) view.scrollLeft = drag[1] - (e.clientX - drag[0]); });
     addEventListener('pointerup', () => { drag = null; view.style.cursor = ''; });
   });
+  // the time scale: the atlas's own period dates (content/periods.json), true to scale
+  const T0 = P[0].start, X = t => (T0 - t) / T0 * 100, SYM = { Cambrian: 'Є', Ordovician: 'O', Silurian: 'S', Devonian: 'D', Carboniferous: 'C', Permian: 'P', Triassic: 'T', Jurassic: 'J', Cretaceous: 'K', Paleogene: 'Pg', Neogene: 'N', Quaternary: 'Q' };
+  const ma = t => t < 0.1 ? Math.round(t * 1e6).toLocaleString('en') + ' years ago' : (+t.toFixed(1)) + ' million years ago';
+  const scale = (el, pick) => {
+    el.innerHTML = `<div class="ts-bands">${P.map((p, i) => `<button class="ts-band" data-i="${i}" style="left:${X(p.start)}%;width:${X(p.end) - X(p.start)}%;--c:${p.color}" title="${esc(p.name)}, ${p.start}–${p.end ? p.end : 0} million years ago" aria-label="${esc(p.name)}, ${p.start} to ${p.end} million years ago"></button>`).join('')}
+      ${P.map(p => `<span class="ts-tick" style="left:${X(p.t)}%"></span>`).join('')}<span class="ts-mark"></span></div>
+      <div class="ts-ends"><span>${T0} million years ago</span><span class="ts-now"></span><span>today</span></div>`;
+    const bands = [...el.querySelectorAll('.ts-band')], mark = el.querySelector('.ts-mark'), now = el.querySelector('.ts-now');
+    const label = () => bands.forEach((b, i) => { const w = b.getBoundingClientRect().width, n = P[i].name; b.textContent = w > n.length * (el.classList.contains('slim') ? 5.6 : 7) + 10 ? n : w > 13 ? SYM[n] : ''; });
+    label(); addEventListener('resize', label);
+    bands.forEach(b => b.onclick = () => pick(+b.dataset.i));
+    return i => { mark.style.left = X(P[i].t) + '%'; bands.forEach((b, j) => b.classList.toggle('on', j === i)); now.textContent = P[i].name + ' · ' + ma(P[i].t); };
+  };
+  const goSection = i => document.getElementById(P[i].id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const markNav = scale(document.getElementById('tsNav'), goSection);
+  // the pile: the plates stacked like prints; the top one is leafed off to the left, and comes back with ‹
+  const pile = document.getElementById('pile'), TILT = [0, -1.6, 1.2, -0.7], DEPTH = 3; let cur = 0;
+  const cards = P.map(p => { const c = document.createElement('article'); c.className = 'card';
+    c.innerHTML = `<div class="cimg"><img alt="${esc(p.title)}" data-src="img/${esc(p.id)}.jpg" style="object-position:${((p.core[0] + p.core[1]) / 2) * 100}% 50%"></div>
+      <div class="clabel"><div class="when">${esc(when(p.t))} · ${esc(p.place)}</div><a class="open" href="#${esc(p.id)}">Open the plate ↓</a><h2>${esc(p.title)}</h2><p class="sentence">${esc(p.sentence)}</p></div>`;
+    pile.append(c); return c; });
+  const markBig = scale(document.getElementById('tsBig'), i => go(i));
+  const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  const lay = () => { cards.forEach((c, i) => { const d = i - cur, k = Math.min(Math.max(d, 0), DEPTH);
+      c.style.zIndex = 100 - Math.abs(d);
+      if (d < 0) { c.style.transform = `translate(-118%, 40px) rotate(-9deg)`; c.style.opacity = 0; }
+      else { c.style.transform = `translateY(${-k * 16}px) scale(${1 - k * 0.045}) rotate(${d ? TILT[i % 4] : 0}deg)`; c.style.opacity = d > DEPTH ? 0 : 1; c.style.filter = d ? `brightness(${1 - k * 0.18})` : ''; }
+      if (d >= -1 && d <= DEPTH) { const im = c.querySelector('img'); if (!im.src) im.src = im.dataset.src; }
+      c.inert = d !== 0; c.setAttribute('aria-hidden', String(d !== 0)); });
+    prev.disabled = cur === 0; next.disabled = cur === P.length - 1; count.textContent = `${cur + 1} of ${P.length}`; markBig(cur); };
+  const go = i => { cur = Math.max(0, Math.min(P.length - 1, i)); lay(); };
+  prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+  pile.onkeydown = e => { if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } };
+  let sw = null;                                                                         // a swipe or a mouse drag takes the top card off the pile
+  pile.addEventListener('pointerdown', e => { const c = cards[cur]; if (!c.contains(e.target) || e.target.closest('a')) return; sw = [e.clientX, e.pointerId]; c.style.transition = 'none'; });
+  addEventListener('pointermove', e => { if (!sw) return; const dx = e.clientX - sw[0]; cards[cur].style.transform = `translateX(${dx}px) rotate(${dx / 45}deg)`; });
+  const end = e => { if (!sw) return; const dx = e.clientX - sw[0]; sw = null; cards[cur].style.transition = ''; dx < -70 ? go(cur + 1) : dx > 70 ? go(cur - 1) : lay(); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  go(0);
+  const rv = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); rv.unobserve(x.target); } }), { threshold: 0.04 });
+  document.querySelectorAll('.rv').forEach(s => rv.observe(s));
   const links = [...document.querySelectorAll('#nav a')];
-  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + x.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.hash === '#' + x.target.id)); markNav(P.findIndex(p => p.id === x.target.id)); } }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('section').forEach(s => io.observe(s));
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  markNav(0); if (location.hash) { const s = document.querySelector(location.hash); if (s) { s.classList.add('in'); s.scrollIntoView(); } }
 }).catch(() => { document.getElementById('loading').textContent = 'The plates could not load.'; });
 }
 </script>

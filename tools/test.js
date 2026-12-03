@@ -962,7 +962,7 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   {
     const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
     ok('terrain: a mesh and one elevation map per 5 million years sit beside the page', fs.existsSync(path.join(root, 'tiles/dem/mesh.bin')) && Array.from({ length: 109 }, (_, i) => 'tiles/dem/s' + String(i * 5).padStart(3, '0') + '.bin').every(f => fs.existsSync(path.join(root, f))));
-    const types = { '.html': 'text/html', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.png': 'image/png', '.txt': 'text/plain' };
+    const types = { '.html': 'text/html', '.json': 'application/json', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.png': 'image/png', '.txt': 'text/plain' };
     const srv = require('http').createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
     await new Promise(res => srv.listen(0, '127.0.0.1', res));
     const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } }); p = await ctx.newPage();
@@ -988,6 +988,16 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       const h2 = await q.evaluate(() => WorldMap._fullDraws());
       ok('welcome: under it the map paints a first picture and then one complete one, terrain and all, and closing it needs at most one more', h.door && h.draws === 2 && h.ter.drawn > 0 && /,ab$/.test(h.ter.pair) && h2 - h.draws <= 1, JSON.stringify([h, h2]));
       await c2.close(); }
+    // the painted periods (3 Dec): a pile to leaf through and a time scale drawn true to scale, both from periods/periods.json
+    { const q = await ctx.newPage(); await q.goto('http://127.0.0.1:' + srv.address().port + '/periods/index.html'); await q.waitForSelector('.card', { state: 'attached' }); await q.waitForTimeout(300);
+      const r = await q.evaluate(async () => { const top = () => [...document.querySelectorAll('.card')].findIndex(c => !c.inert);
+        const a = top(); document.getElementById('next').click(); await new Promise(r => setTimeout(r, 100)); const b = top();
+        document.querySelector('#tsBig .ts-band[data-i="7"]').click(); await new Promise(r => setTimeout(r, 100));
+        const mk = document.querySelector('#tsBig .ts-mark').style.left, on = document.querySelector('#tsBig .ts-band.on').dataset.i;
+        const w = [...document.querySelectorAll('#tsBig .ts-band')].map(x => parseFloat(x.style.width));
+        return { a, b, c: top(), mk, on, n: document.querySelectorAll('.card').length, cnt: document.getElementById('count').textContent, cam: w[0], quat: w[11], wide: document.documentElement.scrollWidth <= innerWidth }; });
+      ok('periods: a pile of the twelve plates leafs one by one, and the time scale is true to scale (a band picks its plate, the marker moves to its age)', r.n === 12 && r.a === 0 && r.b === 1 && r.c === 7 && r.on === '7' && Math.abs(parseFloat(r.mk) - (539 - 152) / 539 * 100) < 0.1 && r.cnt === '8 of 12' && r.quat < 0.6 && r.cam > 9 && r.wide, JSON.stringify(r));
+      await q.close(); }
     // the nearest real dig (1 Dec): read from tiles/finds; the dig's full record is asked of the database only on a tap (stubbed here)
     { const dg = await p.evaluate(async () => {
         const real = window.fetch, asked = [];
