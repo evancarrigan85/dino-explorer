@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Periods, Painted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a museum hall of dioramas
+   IDEA a long gallery of painted panoramas, each with its brass label and numbered key, as in a natural-history museum
+   PICTURE each period's panorama, full width, scrolled sideways by hand
+   COLOUR deep walnut ground, parchment ink, brass accent
+   TYPE Cormorant Garamond + Source Sans 3
+   LAYOUT a period strip under the title; then each plate: picture, then label beside key on laptop, stacked on phone */
+:root{color-scheme:dark;--bg:#16110c;--panel:#221a12;--ink:#f1e6d0;--soft:#bfae8e;--brass:#d2a650;--line:#3a2e20}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3',system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:0}
+.lede{color:var(--soft);max-width:62ch;margin:8px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+nav a:hover,nav a.on{border-color:var(--brass);color:var(--brass)}
+section{padding-block:34px 18px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.when{color:var(--brass);font-size:14px;font-weight:600}
+h2{font:600 clamp(1.7rem,3.4vw,2.4rem)/1.1 'Cormorant Garamond',Georgia,serif;margin:2px 0 4px;letter-spacing:-.01em}
+.sentence{font:italic 500 1.2rem/1.4 'Cormorant Garamond',Georgia,serif;color:var(--soft);margin:0 0 14px;max-width:70ch}
+.view{position:relative;overflow-x:auto;overflow-y:hidden;height:min(58vh,520px);border:6px solid #3b2c18;outline:1px solid var(--brass);border-radius:2px;background:#000;cursor:grab;scrollbar-color:var(--brass) #000}
+.view .pic{position:relative;height:100%}
+.view img{height:100%;width:auto;max-width:none;display:block;user-select:none;-webkit-user-drag:none}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #1b130a;background:rgba(241,230,208,.92);color:#1b130a;font:600 12px/1 'Source Sans 3',sans-serif;cursor:pointer;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.dot.on,.dot:hover{background:var(--brass)}
+.nokey .dot{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.bar button{font:600 14px 'Source Sans 3',sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer;min-height:40px}
+.bar button:hover{border-color:var(--brass)}
+.bar button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+.hint{color:var(--soft);font-size:14px}
+.cap{min-height:3.2em;margin:10px 0 0;padding:10px 14px;background:var(--panel);border-left:3px solid var(--brass);font-size:15px}
+.cap b{font:italic 600 1.1rem 'Cormorant Garamond',Georgia,serif;color:var(--brass);margin-right:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin-top:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}.view{height:min(52vh,380px)}}
+h3{font:600 1.25rem 'Cormorant Garamond',Georgia,serif;color:var(--brass);margin:14px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+ol{margin:0;padding-left:1.5em}
+ol li{margin:4px 0;padding:2px 4px;border-radius:2px;cursor:pointer}
+ol li.on{background:rgba(210,166,80,.18)}
+ol li b{font-weight:600}
+.beats li{cursor:default}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--brass);font-weight:600}
+.papers{font-size:14px;color:var(--soft)}.papers li{cursor:default}
+.papers a{color:var(--brass);overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--soft)}
+footer{padding-block:30px;color:var(--soft);font-size:14px}
+.back{color:var(--brass);text-decoration:none;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="pad">
+  <a class="back" href="../dino-explorer.html">← Before Us, the atlas</a>
+  <h1>The Periods, Painted</h1>
+  <p class="lede">One real place at one moment in each period of life’s history, from the Cambrian sea to the Ice Age. Each painting is wider than your screen: drag or swipe it sideways. Turn on the key to name every creature and plant.</p>
+</header>
+<nav><div class="row pad" id="nav"></div></nav>
+<main id="plates"><p class="pad" id="loading">Loading the twelve plates…</p></main>
+<footer class="pad">From <i>Before Us</i>, an evidence-led atlas of deep time. Paintings by AI in the manner of Charles R. Knight, each built from a brief of published research, checked against it, and corrected where it broke the evidence. Where a painting is the artist’s, it says so. <a href="../dino-explorer.html" style="color:var(--brass)">Back to the atlas</a>.</footer>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = t => t < 0.1 ? 'about ' + Math.round(t * 1e6).toLocaleString('en') + ' years ago' : 'about ' + (+t.toFixed(1)) + ' million years ago';
+const short = s => s.replace(/^The (\w+):.*/, '$1');
+fetch('periods.json').then(r => r.json()).then(P => {
+  document.getElementById('nav').innerHTML = P.map(p => `<a href="#${esc(p.id)}">${esc(short(p.title))}</a>`).join('');
+  document.getElementById('plates').innerHTML = P.map(p => `<section id="${esc(p.id)}">
+    <div class="pad"><div class="when">${esc(when(p.t))} · ${esc(p.place)}</div><h2>${esc(p.title)}</h2><p class="sentence">${esc(p.sentence)}</p></div>
+    <div class="pad"><div class="view nokey" data-id="${esc(p.id)}"><div class="pic"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.title)}, painted panorama" loading="lazy" width="${p.w}" height="${p.h}">
+      ${p.key.map((k, i) => `<button class="dot" style="left:${k.x * 100}%;top:${k.y * 100}%" data-i="${i}" aria-label="${i + 1}: ${esc(k.name)}">${i + 1}</button>`).join('')}</div></div>
+      <div class="bar"><button class="keyb" aria-pressed="false">Show the key · ${p.key.length}</button><span class="hint">Swipe the painting sideways to look along it</span></div>
+      <div class="cap" aria-live="polite"><span class="note">Tap a number, or a line in “In the painting”, to name it.</span></div>
+      <div class="cols">
+        <div><p><b>The period:</b> ${esc(p.essence)}</p><p>${esc(p.text)}</p>
+          ${p.beats.length ? `<h3>Look closer</h3><ol class="beats">${p.beats.map(b => `<li><b>${esc(b.label)}.</b> ${esc(b.text)}</li>`).join('')}</ol>` : ''}</div>
+        <div><h3>In the painting</h3><ol class="glossary">${p.key.map((k, i) => `<li data-i="${i}"><b>${esc(k.name)}.</b> ${esc(k.text)}</li>`).join('')}</ol>
+          <p class="note">Placed by eye; every name comes from the painting’s research brief.</p>
+          <details><summary>Where the painting is the artist’s</summary><p>${esc(p.differs)}</p></details>
+          <details><summary>The evidence · ${p.papers.length} papers</summary><ul class="papers">${p.papers.map(r => `<li>${esc(r.a)}${r.n > 1 ? ' et al.' : ''} (${r.y}). ${esc(r.t)}. <i>${esc(r.j)}</i>. <a href="https://doi.org/${esc(r.d)}">doi:${esc(r.d)}</a></li>`).join('')}</ul></details></div>
+      </div></div></section>`).join('');
+  P.forEach(p => {
+    const sec = document.getElementById(p.id), view = sec.querySelector('.view'), img = view.querySelector('img'), cap = sec.querySelector('.cap'), kb = sec.querySelector('.keyb');
+    const centre = () => { view.scrollLeft = ((p.core[0] + p.core[1]) / 2) * img.clientWidth - view.clientWidth / 2; };
+    img.complete ? centre() : img.addEventListener('load', centre, { once: true });
+    const pick = (i, scroll) => {
+      const k = p.key[i]; sec.querySelectorAll('.dot,.glossary li').forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+      cap.innerHTML = `<b>${i + 1}. ${esc(k.name)}</b>${esc(k.text)}`;
+      if (scroll) { view.classList.remove('nokey'); kb.setAttribute('aria-pressed', 'true'); kb.textContent = 'Hide the key';
+        view.scrollTo({ left: k.x * img.clientWidth - view.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        view.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    };
+    kb.onclick = () => { const on = view.classList.toggle('nokey'); kb.setAttribute('aria-pressed', String(!on)); kb.textContent = on ? `Show the key · ${p.key.length}` : 'Hide the key'; };
+    view.querySelectorAll('.dot').forEach(d => { d.onclick = () => pick(+d.dataset.i); d.onmouseenter = () => pick(+d.dataset.i); });
+    sec.querySelectorAll('.glossary li').forEach(li => { li.onclick = () => pick(+li.dataset.i, true); li.onmouseenter = () => pick(+li.dataset.i); });
+    let drag = null;                                                                  // a mouse drags the painting as a finger does
+    view.onpointerdown = e => { if (e.pointerType === 'mouse' && !e.target.closest('.dot')) { drag = [e.clientX, view.scrollLeft]; view.style.cursor = 'grabbing'; } };
+    addEventListener('pointermove', e => { if (drag) view.scrollLeft = drag[1] - (e.clientX - drag[0]); });
+    addEventListener('pointerup', () => { drag = null; view.style.cursor = ''; });
+  });
+  const links = [...document.querySelectorAll('#nav a')];
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + x.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}).catch(() => { document.getElementById('loading').textContent = 'The plates could not load.'; });
+}
+</script>
+</body>
+</html>

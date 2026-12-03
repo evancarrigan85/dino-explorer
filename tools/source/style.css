@@ -862,6 +862,7 @@ body.scening #plateCredit{display:none}
 .making-btn{margin-left:auto;margin-right:12px;border:1px solid rgba(240,192,64,.45);background:rgba(240,192,64,.08);color:#f0c040;border-radius:16px;
   padding:5px 12px;font:600 .78rem/1 inherit;cursor:pointer;white-space:nowrap}
 .making-btn:hover{background:rgba(240,192,64,.18)}
+.plates-btn{text-decoration:none;display:inline-flex;align-items:center;gap:4px}.plates-btn+.making-btn{margin-left:0}
 @media (max-width:767px){.making-btn{padding:5px 8px;margin-right:6px}.making-btn span{display:none}}
 .mk-book .en-lead{font-size:.98rem}
 .mk-toc{list-style:none;padding:0;margin:4px 0 18px;columns:2;column-gap:20px;font-family:'Cinzel',Georgia,serif;font-size:.76rem;letter-spacing:.6px}

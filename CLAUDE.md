@@ -339,6 +339,8 @@ builds, passes the checks and has been looked at.
   **Every plate has a numbered key** (`content/keys/<id>.json`: name, x, y, text, placed by eye, names only from the brief; small or busy
   areas grouped as “a mix of …”): “◎ Key” shows numbered dots that name themselves on hover or tap, and “In the painting” lists them.
   Re-place the key whenever a painting is chosen again.
+  **On the live site** the twelve plates are `periods/` (the header's “The periods, painted”): `tools/build_periods_page.py` writes it from
+  `app/src/content/events.json` and `tools/source/periods.html`; re-run it after any plate, key or brief changes.
   **The preflight and the composition gate** (`tools/composition_gate.py`, `docs/ART.md` › Preflight and gate; the preflight holds a
   brief before any paid call: sources, story, sizes, `anatomy`, wings, era words; Evan, 3 Dec: “we need a composition gate to avoid these oversights”): `choose-event`
   refuses a period painting unless its brief gives sizes, the picture has no stamped copies (a free machine check) and, for the

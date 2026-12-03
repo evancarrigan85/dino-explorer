@@ -750,6 +750,12 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       return { hs, nums, map, back, care: /connection/.test(t) && /where it stops/.test(t), insp: INSPIRATIONS.every(x => t.includes(x.who)) };
     });
     ok('making: the colophon opens from the header — what we care about first, then the land, life, sources, pictures, checks, teachers and what we do not know', r.hs.length === 8 && /What we care about/.test(r.hs[0]) && /What we do not know/.test(r.hs[7]) && r.care && r.insp, JSON.stringify(r));
+  // “The periods, painted” (Evan, 3 Dec 2026: “make it part of the live site”): the header links to the gallery of period plates beside the page
+  { const href = await p.evaluate(() => document.getElementById('platesLink')?.getAttribute('href'));
+    const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'periods');
+    const P = fs.existsSync(path.join(dir, 'periods.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'periods.json'), 'utf8')) : [];
+    const imgs = P.every(x => fs.existsSync(path.join(dir, 'img', x.id + '.jpg')) && x.key.length && x.papers.length);
+    ok('periods: the header links to the painted periods, and the gallery has its page, twelve plates, their pictures, keys and papers', href === 'periods/' && fs.existsSync(path.join(dir, 'index.html')) && P.length === 12 && imgs, JSON.stringify({ href, n: P.length, imgs })); }
     ok('making: its counts come from the page itself, and it links both ways with how the map is made', r.nums.every(Boolean) && r.map && r.back, JSON.stringify(r)); }
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');
