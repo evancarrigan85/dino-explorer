@@ -118,8 +118,15 @@ def build():
              'version': {'text': "This atlas's account of the event (its timeline and extinction text), from its verified papers", 'refs': []},
              'must': sentences, 'must_not': [paint.era_rules(e['t'], False) or 'nothing from a later or earlier time', 'text, labels, arrows or map lines'], 'differs': e.get('differs'), 'model': e['model']})
         c = paint.composition(e['id']) if e.get('composed') else None   # a painting built from a composition brief is checked against it too
-        if c: reg['event:' + e['id']].update(must=sentences + ['The focal point (imagined, but it must not add to the evidence): ' + c['focal'], 'The figure: ' + c['figure']],
-                                              must_not=reg['event:' + e['id']]['must_not'] + ['an animal with the markings of one particular living species (e.g. a mallard drake\'s green head)'],
+        if c:
+            import re as _re     # sizes the brief gives, so scale is checked (Evan, 3 Dec: "is the scale right?")
+            sizes = [x for x in _re.split(r'(?<=[.;])\s+', ' '.join(c.get(k, '') for k in ('text', 'focal', 'depth')))
+                     if _re.search(r'\d[\d.,]*\s*(?:cm|m|metres?|centimetres?)\b|as long as|no bigger than|no longer than|the size of|[a-z]+-sized|longer than|a metre', x)]
+            reg['event:' + e['id']].update(must=sentences + ['The focal point (imagined, but it must not add to the evidence): ' + c['focal'], 'The figure: ' + c['figure']]
+                                              + ['Sizes: every animal and person at its true size for its kind, beside the land and the others' + (': ' + ' '.join(dict.fromkeys(sizes)) if sizes else '.')],
+                                              must_not=reg['event:' + e['id']]['must_not'] + ['an animal with the markings of one particular living species (e.g. a mallard drake\'s green head)',
+                                                  'anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: "weird ai repeating is not good")',
+                                                  'an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human\'s body)'],
                                               # the feeling is the aim, judged under emotion; it was once passed as something "ruled out" (3 Dec: a
                                               # family's tenderness at Laetoli was failed as forbidden)
                                               context='Its composition is set by a brief and is the artist\'s (imagined), said so on the page: ' + c['imagined']

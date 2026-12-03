@@ -14,6 +14,10 @@ srv.listen(0, '127.0.0.1', async () => {
     const p = await b.newPage({ viewport: vp, isMobile: mob, hasTouch: mob }); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(url); await p.waitForTimeout(3500);
+    { const l = await p.locator('a.gh-plates'); const box = await l.boundingBox().catch(() => null);
+      ok(dev + ': the home leads plainly to the periods, painted (a link that can be tapped, inside the screen)', await l.count() === 1 && await l.getAttribute('href') === '#/events' && box && box.x >= 0 && box.x + box.width <= vp.width && box.height >= 32, JSON.stringify(box));
+      const nb = await p.locator('.gh-note').boundingBox().catch(() => null);
+      ok(dev + ': the link to the periods and the note on how the globe is made do not overlap', !nb || !box || nb.y >= box.y + box.height || nb.y + nb.height <= box.y, JSON.stringify([box, nb])); }
     // the globe home: the atlas's own globe at a moment in time, the moments the app can open on its timeline
     { const events = require('../src/content/events.json'), names = () => p.evaluate(() => WorldMap._placeNames().map(n => n.name));
       const h = await p.evaluate(() => ({ canvas: !!document.querySelector('.globe-home canvas.gh-map'), moments: document.querySelectorAll('.gh-moment').length, site: !!document.querySelector('.gh-moment.k-site'), when: document.querySelector('.gh-now b').textContent, hash: location.hash }));

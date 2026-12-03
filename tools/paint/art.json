@@ -1102,12 +1102,15 @@
    "The sky clears on a different world.",
    "Three in four species are gone , every dinosaur except the birds..",
    "The focal point (imagined, but it must not add to the evidence): The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.",
-   "The figure: Two groups of small birds, small in the picture, seen from behind or three-quarters behind, looking out towards the light as we are. IN THE TREE, on the bare branch in the near left: three or four archaic toothed birds of the Cretaceous (enantiornithines): small, sparrow- to crow-sized, with small teeth in a short snout, a small claw on the front edge of each wing, plain brown and grey feathers — NOT pigeons, doves, ducks or any modern species. ON THE GROUND just below the tree, at the forest edge in the open: two or three small plump ground birds, partridge- or small-duck-like, plain brown, related to the common ancestor of today’s ducks and chickens, with ordinary toothless beaks. Ordinary, not posed."
+   "The figure: Two groups of small birds, small in the picture, seen from behind or three-quarters behind, looking out towards the light as we are. IN THE TREE, on the bare branch in the near left: three or four archaic toothed birds of the Cretaceous (enantiornithines): small, sparrow- to crow-sized, with small teeth in a short snout, a small claw on the front edge of each wing, plain brown and grey feathers — NOT pigeons, doves, ducks or any modern species. ON THE GROUND just below the tree, at the forest edge in the open: two or three small plump ground birds, partridge- or small-duck-like, plain brown, related to the common ancestor of today’s ducks and chickens, with ordinary toothless beaks. Ordinary, not posed.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "This shows the seconds before the impact, at dusk, from a hill above the coast: the time of day, the view, the clouds and the colour of the flowers are the artist’s. No bird fossils are known from this coast at this time: the toothed tree-birds and the small ground birds are drawn from relatives found elsewhere, and the tree-birds’ heads are painted heavier than the fossils show. Which way the rock came in, and how it looked as it fell, are not known in this detail.",
   "model": "gemini-3-pro-image",
@@ -3040,12 +3043,15 @@
    "Hallucigenia walked on spiny legs over sponges; priapulid worms such as Ottoia lay in burrows.",
    "And swimming above, Metaspriggina: a small fish, one of the first animals with a backbone..",
    "The focal point (imagined, but it must not add to the evidence): Two or three small Metaspriggina swimming in the brightest water on the right third: slim, fish-shaped, no fins on their sides, a pair of eyes at the front of the head, about the length of a finger.",
-   "The figure: The small Metaspriggina in the light, seen from the side or from behind, swimming out into the open water."
+   "The figure: The small Metaspriggina in the light, seen from the side or from behind, swimming out into the open water.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: Overhead, one radiodont about half a metre long: a flat body with a row of swimming flaps along each side and a pair of spiny grasping arms at the front."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The water is painted clearer and brighter than it was: these animals lived in deep, dim water, below where storms stir the sea floor. Which animals are side by side, the moment and the viewpoint are the artist’s; Metaspriggina comes from Marble Canyon, a site in the same rock a few kilometres away. Colours are not known. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",
@@ -3154,12 +3160,15 @@
    "Floods buried the forests again and again, standing trees and all; inside their hollow stumps the bones of small animals were found.",
    "One of them, Hylonomus, about 20 centimetres long, is one of the oldest known reptiles, the first branch of animals whose eggs could be laid on land..",
    "The focal point (imagined, but it must not add to the evidence): A broken, hollow Sigillaria stump in a clearing on the right third, lit by the morning sun; on its rim a small Hylonomus, lizard-like, about 20 cm long, small in the picture.",
-   "The figure: The Hylonomus on the stump, seen from the side or from behind, looking out over the forest as we do."
+   "The figure: The Hylonomus on the stump, seen from the side or from behind, looking out over the forest as we do.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: One of them, Hylonomus, about 20 centimetres long, is one of the oldest known reptiles, the first branch of animals whose eggs could be laid on land. on its rim a small Hylonomus, lizard-like, about 20 cm long, small in the picture."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO palms or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The moment, the view, the light and the animal’s colours are the artist’s. Hylonomus was found inside fossil stumps at Joggins; whether it climbed them, fell in, or sheltered there is argued over. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",
@@ -3263,12 +3272,15 @@
    "Here too lived Microraptor, a small dinosaur with long feathers on its arms and its legs, whose feathers were glossy black with a shine like a crow’s.",
    "The first flowering plants were just appearing, small and few..",
    "The focal point (imagined, but it must not add to the evidence): The Sinosauropteryx on the right third at the lake’s edge, lit by the sun: small (about a metre long, most of it tail), slender, on two legs, covered in short fuzz: reddish-brown on its back, pale underneath, with a dark mask around the eyes and a long tail banded in reddish-brown and white.",
-   "The figure: The Sinosauropteryx, seen from the side or from behind, looking out across the water."
+   "The figure: The Sinosauropteryx, seen from the side or from behind, looking out across the water.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: The Sinosauropteryx on the right third at the lake’s edge, lit by the sun: small (about a metre long, most of it tail), slender, on two legs, covered in short fuzz: reddish-brown on its back, pale underneath, with a dark mask around the eyes and a long tail banded in reddish-brown and white. On the near conifer branch: a Microraptor, crow-sized, with long flight feathers on both arms and legs, glossy black with a shine like a crow’s."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants except a few small early ones; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "Sinosauropteryx (from the Yixian Formation, about 125 million years ago) and Microraptor (from the younger Jiufotang Formation, about 120 million years ago) did not quite live at the same time: they are shown together to tell the story of the Jehol lakes. The moment, the view and the light are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",
@@ -3377,12 +3389,15 @@
    "Inside each fin are the bones of an upper arm, a forearm and a wrist: it could prop itself up in the shallows.",
    "By now there were trees on land; the first forests had grown along rivers like this one..",
    "The focal point (imagined, but it must not add to the evidence): The Tiktaalik on the right third, in the brightest shallow water: a long, flat-headed fish with eyes on top of its head, a short neck and its body raised on two strong front fins; scaly, olive-brown. About 2 metres long, small in the picture.",
-   "The figure: The Tiktaalik, seen from the side or from behind, looking out along the stream as we do."
+   "The figure: The Tiktaalik, seen from the side or from behind, looking out along the stream as we do.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: In the streams lived Tiktaalik, a fish up to about 2.7 metres long with a flat head like a crocodile’s, a neck, and strong front fins. About 2 metres long, small in the picture."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "Tiktaalik raising itself in the shallows is a pose its fins make possible, not one a fossil shows. Its colours, the moment, the light and the view are the artist’s; the trees stand for the first forests in general, not plants found with Tiktaalik. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The painting is widened to the left only: on the right the new part would not join the first without a seam. Tiktaalik’s front fins are painted a little too much like legs: inside, they had a shoulder, an elbow and a wrist, but they ended in fin rays, not toes.",
   "model": "gemini-3-pro-image",
@@ -3487,12 +3502,15 @@
    "Here lived the long-necked giants: Diplodocus and Apatosaurus, among the longest animals ever to walk, with plated Stegosaurus and the hunter Allosaurus.",
    "The river sands buried their bones in the rock called the Morrison Formation, where many of the world’s best-known dinosaurs have been found..",
    "The focal point (imagined, but it must not add to the evidence): A few Diplodocus on the right third, crossing a bright sandbar: long necks held out forward and level (not upright like a swan), long whip tails held off the ground, legs straight like pillars. Small in the picture, so the plain looks vast.",
-   "The figure: The Diplodocus, seen from the side or from behind, walking in a loose line along the sandbar by the river."
+   "The figure: The Diplodocus, seen from the side or from behind, walking in a loose line along the sandbar by the river.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "Whether Diplodocus walked in groups is argued over; the moment, the view, the light and the colours are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",
@@ -3596,12 +3614,15 @@
    "Their feet had an arch and a big toe in line with the others, like yours.",
    "More footprints, described in 2016, show some of them were taller than others, perhaps a group of different sizes..",
    "The focal point (imagined, but it must not add to the evidence): The walkers on the right third, on the grey ash, in the low light: two or three small upright early humans (about 1.2 to 1.5 m tall), long arms, small heads, covered in body hair, walking side by side, seen from behind; their line of footprints trailing back toward us.",
-   "The figure: The walkers themselves, seen from behind, looking toward where they are going."
+   "The figure: The walkers themselves, seen from behind, looking toward where they are going.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: The walkers on the right third, on the grey ash, in the low light: two or three small upright early humans (about 1.2 to 1.5 m tall), long arms, small heads, covered in body hair, walking side by side, seen from behind;"
   ],
   "must_not": [
    "nothing from a later or earlier time",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "Their hair, colouring and faces, the light and the view are the artist’s; who the walkers were to each other is not known. The footprints are clearest when kept by later ash; the painting shows them just made. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",
@@ -3711,12 +3732,15 @@
    "In the Ordovician, the number of kinds of sea animals multiplied several times over, in the biggest burst of new kinds the sea has ever seen.",
    "The sea floor was covered in shelled animals: brachiopods, branching bryozoans like tiny trees, crinoids (sea lilies) on long stalks and horn corals, with trilobites such as Isotelus, some longer than your arm, crawling between them, and nautiloids with long straight shells swimming above..",
    "The focal point (imagined, but it must not add to the evidence): A large trilobite (Isotelus: a smooth, broad, oval shell with a rounded head and tail, eyes on top, about 40 cm long) crawling across the sea floor in the light, on the lower-right third.",
-   "The figure: The trilobite, seen from the side or from behind, crawling across the shells."
+   "The figure: The trilobite, seen from the side or from behind, crawling across the shells.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: The sea floor was covered in shelled animals: brachiopods, branching bryozoans like tiny trees, crinoids (sea lilies) on long stalks and horn corals, with trilobites such as Isotelus, some longer than your arm, crawling between them, and nautiloids with long straight shells swimming above. A large trilobite (Isotelus: a smooth, broad, oval shell with a rounded head and tail, eyes on top, about 40 cm long) crawling across the sea floor in the light, on the lower-right third. In the middle distance a nautiloid with a long, straight, cone-shaped shell (about 2 metres) and short tentacles drifts by."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The split view is a museum device; which animals stand together, the moment, the light and the colours are the artist’s. The animals are chosen from those found in rocks of this age around Cincinnati; the biggest Isotelus come from rocks of similar age elsewhere in North America. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The trilobite’s feelers are painted a little thicker than Isotelus’s probably were.",
   "model": "gemini-3-pro-image",
@@ -3826,12 +3850,15 @@
    "The lake’s still, airless depths kept whatever sank into them: complete skeletons, with fur, feathers and even stomach contents.",
    "Here lived early horses, Eurohippus, no bigger than a fox, which browsed on leaves; Darwinius, an early primate with grasping hands; bats, birds, crocodiles and insects whose colours have been preserved..",
    "The focal point (imagined, but it must not add to the evidence): The Eurohippus at the water’s edge on the right third, lit by the dawn: a small horse about the size of a fox, with an arched back, short neck and four toes on its front feet; brown coat.",
-   "The figure: The Darwinius on the branch, seen from the side or from behind, looking down at the lake as we do."
+   "The figure: The Darwinius on the branch, seen from the side or from behind, looking down at the lake as we do.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: Here lived early horses, Eurohippus, no bigger than a fox, which browsed on leaves; The Eurohippus at the water’s edge on the right third, lit by the dawn: a small horse about the size of a fox, with an arched back, short neck and four toes on its front feet; On a near branch, Darwinius: a small primate with a long tail and grasping hands, the size of a small cat."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The moment, the view, the light and the animals’ coat colours are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. Eurohippus’s four front toes are not clear in the painting; its feet look more like small hooves than they should.",
   "model": "gemini-3-pro-image",
@@ -3931,12 +3958,15 @@
    "Here lived Dimetrodon, a hunter up to about 3 metres long with a tall sail on its back.",
    "It is not a dinosaur: it is a synapsid, closer kin to mammals, and to us, than to any dinosaur..",
    "The focal point (imagined, but it must not add to the evidence): The Dimetrodon on the right third at the pond’s edge: a sprawling, four-legged animal with a long tail and a tall rounded sail on its back, its sail backlit by the low sun. About 3 metres long, small in the picture.",
-   "The figure: The Dimetrodon, seen from the side or from behind, at the water’s edge."
+   "The figure: The Dimetrodon, seen from the side or from behind, at the water’s edge.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: Here lived Dimetrodon, a hunter up to about 3 metres long with a tall sail on its back. About 3 metres long, small in the picture."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The moment, the view, the light and Dimetrodon’s colours are the artist’s; what its sail was for is argued over. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The painting is widened to the right only: on the left, past the cliff, the new part would not join the first without a seam.",
   "model": "gemini-3-pro-image",
@@ -4044,12 +4074,15 @@
    "People walked along those shores, many of them children and teenagers, and their footprints are there today alongside the tracks of giant ground sloths and mammoths.",
    "Seeds of a water plant in the layers, and later pollen and quartz grains measured by two other methods, date the prints to between about 23,000 and 21,000 years ago, thousands of years earlier than many had thought people reached the Americas..",
    "The focal point (imagined, but it must not add to the evidence): The two people on the right third on the wet shore: a grown-up and a child, seen from behind, walking side by side in simple clothes of hide; their footprints trailing back toward us in the mud.",
-   "The figure: The grown-up and the child, from behind, looking where they are going."
+   "The figure: The grown-up and the child, from behind, looking where they are going.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others."
   ],
   "must_not": [
    "nothing from a later or earlier time",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The people’s clothes, faces and colouring, the moment, the light and the view are the artist’s; showing a ground sloth in sight of the people at the same moment is the artist’s too, though their tracks lie in the same layers. The dating was argued over, and independent dates published in 2023 agree with it. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The footprints nearest us are painted roughly; the real prints are clearer, each with its toes.",
   "model": "gemini-3-pro-image",
@@ -4148,12 +4181,15 @@
    "On the damp ground along the water grew the first land plants: tiny, leafless forked stems like Cooksonia, a few centimetres tall, which had tubes inside them to carry water upward, the same invention that later lets trees stand tall.",
    "Charcoal in rocks of this age shows that even these first low plants could burn..",
    "The focal point (imagined, but it must not add to the evidence): Two or three sea scorpions in the clear shallows on the right third, lit by the low sun: long segmented bodies narrowing to a pointed tail spine, a broad rounded head shield with small eyes, a pair of wide paddle legs. Each about 20 to 30 cm long.",
-   "The figure: The sea scorpions, small in the picture, seen from the side or from behind as they swim out into the light."
+   "The figure: The sea scorpions, small in the picture, seen from the side or from behind as they swim out into the light.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: In its shallow water lived sea scorpions (eurypterids) such as Eurypterus, longer than your hand to as long as your arm, swimming with paddle-shaped legs; Each about 20 to 30 cm long."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The view, the light and the moment are the artist’s. Cooksonia itself is known from rocks of this age in Wales and elsewhere, not from New York: the little plants here stand for the first land plants in general. The colours of sea scorpions are not known. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",
@@ -4257,12 +4293,15 @@
    "In the rivers lived phytosaurs, long-snouted reptiles that looked like crocodiles but were not; on the banks walked armoured, plant-eating aetosaurs.",
    "The earliest dinosaurs lived here too, but were small and uncommon..",
    "The focal point (imagined, but it must not add to the evidence): Fallen giant conifer logs on a sandbar on the right third, lit by the low sun, with the phytosaur lying in the shallows nearby: long, scaly, crocodile-like with a very long thin snout and its nostrils high up near its eyes. About 6 metres long, small in the picture.",
-   "The figure: The aetosaur, seen from the side or from behind, walking along the bank toward the light."
+   "The figure: The aetosaur, seen from the side or from behind, walking along the bank toward the light.",
+   "Sizes: every animal and person at its true size for its kind, beside the land and the others: Tall conifers grew along them, some more than 30 metres high; About 6 metres long, small in the picture. On the bank, one aetosaur: a low, armoured, four-legged plant-eater with a small head and rows of bony plates down its back, about 3 metres long."
   ],
   "must_not": [
    "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: \"weird ai repeating is not good\")",
+   "an animal with the body, limbs or feet of another kind (a fish with a foot and heel, an early human with a modern human's body)"
   ],
   "differs": "The moment, the view, the light and the animals’ colours are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
   "model": "gemini-3-pro-image",

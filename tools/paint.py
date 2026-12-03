@@ -229,6 +229,10 @@ KNIGHT = ('Painted in the manner of Charles R. Knight (1874–1953), the America
           "TODAY's science, not the science of his time: paint the land, water, plants and climate exactly as described here.")
 # Nothing written: the painter imitates a muralist's signature in a corner unless told not to (the reviewer caught it on
 # 9 of the first 32 event paintings, 25 Nov 2026).
+# Evan, 3 Dec 2026: "weird ai repeating is not good" — twin sea scorpions, the same Stegosaurus pair twice, stamped tree ferns
+NO_COPY = ('Nothing copied: no two animals, people, trees, plants, mountains or objects alike in shape or pose, no group repeated '
+           'elsewhere in the picture; every individual differs in size, pose and angle as living things do. Every animal has the body, '
+           'limbs and feet of its own kind, at its true size beside the land and the others.')
 NO_TEXT = 'No text of any kind: no signature, monogram, initials or date (not even small, in a corner), no labels, map lines, arrows, border or frame.'
 # What a reviewer objected to in an earlier painting of the same subject (set by tools/review_art.py repair): added to the
 # prompt so the next try does not repeat it.
@@ -497,7 +501,7 @@ def scene_paint(sid, guide, n, pro):
                          'Your own to imagine, within the evidence: ' + '; '.join(BL['free']) + '.',
                          'Do not paint: ' + '; '.join(BL['not']) + '.'] if BL else
                         ['Land: %s. Water: %s. Plants: %s. Light: %s. Do not paint: %s.' % (p['land'], p['water'], p['plants'], p['light'], p['not'])]),
-                      NO_TEXT])
+                      NO_TEXT, NO_COPY])
     d = os.path.join(CAND, sid + '-scene'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts'), exist_ok=True)
     open(os.path.join(HERE, 'prompts', sid + '-scene.txt'), 'w').write(text)
     body = {'model': MODEL_PRO if pro else MODEL,
@@ -546,7 +550,7 @@ def scene_ref(sid, ref, n, pro):
                       'The animals, as reconstructed today: %s. The small dark shapes under the water are fish.' % looks,
                       'From the evidence (show these as given): ' + '; '.join(BL['must']) + '.',
                       'Your own to imagine, within the evidence: ' + '; '.join(BL['free']) + '.',
-                      'Do not paint: ' + '; '.join(BL['not']) + '.', NO_TEXT])
+                      'Do not paint: ' + '; '.join(BL['not']) + '.', NO_TEXT, NO_COPY])
     d = os.path.join(CAND, sid + '-scene'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts'), exist_ok=True)
     open(os.path.join(HERE, 'prompts', sid + '-scene-ref.txt'), 'w').write(text)
     body = {'model': MODEL_PRO if pro else MODEL,
@@ -568,7 +572,7 @@ def scene_fix(sid, k, fix, n, pro):
     src = os.path.join(CAND, sid + '-scene', '%s.jpg' % k)
     text = '\n'.join(['The attached oil painting (in the manner of Charles R. Knight) shows %s, seen from the sky.' % scenes()[sid]['name'].replace('The ', 'the '),
                       'Correct ONLY these things, and keep everything else exactly as it is — the composition, the river, the '
-                      'sandbanks, the trees, the light, the brushwork and the other animals: ' + fix, NO_TEXT])
+                      'sandbanks, the trees, the light, the brushwork and the other animals: ' + fix, NO_TEXT, NO_COPY])
     d = os.path.join(CAND, sid + '-scene')
     body = {'model': MODEL_PRO if pro else MODEL,
             'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(open(src, 'rb').read()).decode()}],
@@ -668,7 +672,7 @@ def event_paint(eid, n, pro):
                       'Paint the moment as seen from high in the sky: a wide view of the land and sea where it happened, as they '
                       'were THEN — the continents, coasts, plants and life of that time, not today\'s. Show only what the '
                       'description says. Living things only where it names them, small, as they are reconstructed today; none '
-                      'where it does not.', era_rules(b['t']), AVOID, NO_TEXT])
+                      'where it does not.', era_rules(b['t']), AVOID, NO_TEXT, NO_COPY])
     d = os.path.join(CAND, 'events'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts', 'events'), exist_ok=True)
     open(os.path.join(HERE, 'prompts', 'events', eid + '.txt'), 'w').write(text)
     body = {'model': MODEL_PRO if pro else MODEL, 'input': [{'type': 'text', 'text': text}],
@@ -717,7 +721,7 @@ def event_story(eid, n, pro):
                       ('The essence of this period, which the whole picture should carry: ' + c['essence']) if c.get('essence') else '',
                       'Show only what the evidence and this brief describe: the land, coasts, plants and life of THAT time, not today\'s; '
                       'living things only where named here, small, as they are reconstructed today.',
-                      era_rules(b['t'], positive=c.get('kind') != 'period'), AVOID, NO_TEXT])   # a period's brief names its own plants
+                      era_rules(b['t'], positive=c.get('kind') != 'period'), AVOID, NO_TEXT, NO_COPY])   # a period's brief names its own plants
     d = os.path.join(CAND, 'events'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts', 'events'), exist_ok=True)
     open(os.path.join(HERE, 'prompts', 'events', eid + '.txt'), 'w').write(text)
     body = {'model': MODEL_PRO if pro else MODEL, 'input': [{'type': 'text', 'text': text}],   # a period's plate is the core of a panorama (event_pano)
@@ -738,7 +742,7 @@ def event_fix(eid, k, fix, pro=True):
     if not fix: sys.exit('say what to correct: --fix "..."')
     d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
     text = '\n'.join(['The attached oil painting shows %s. Correct ONLY these things, and keep everything else exactly as it is — the '
-                      'composition, the light, the land, the sea, the trees, the brushwork and the other animals: ' % base['title'] + fix, NO_TEXT])
+                      'composition, the light, the land, the sea, the trees, the brushwork and the other animals: ' % base['title'] + fix, NO_TEXT, NO_COPY])
     shape = '21:9' if Image.open(src).width / Image.open(src).height > 2 else '16:9'      # a correction keeps the painting's shape (a period's core is 21:9)
     body = {'model': MODEL_PRO if pro else MODEL,
             'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(open(src, 'rb').read()).decode()}],
@@ -772,7 +776,7 @@ def _wing(eid, core, side, c, pro):
                       'What the new part shows, from the scientific evidence: ' + c['wings'][side],
                       'Light: ' + c['light'], 'Colour: ' + c['palette'],
                       'No new animals except any named in that sentence; nothing from a later or earlier time.',
-                      era_rules(c['t'], False), NO_TEXT])
+                      era_rules(c['t'], False), NO_TEXT, NO_COPY])
     body = {'model': MODEL_PRO if pro else MODEL,
             'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}],
             'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '21:9'}}
@@ -865,7 +869,7 @@ def event_patch(eid, k, at, fix, pro=True):
     x0 = max(0, min(PW - cw, int(float(at) * PW - cw / 2))); win = pano.crop((x0, 0, x0 + cw, H))
     buf = io.BytesIO(); win.save(buf, 'JPEG', quality=92)
     text = '\n'.join(['The attached oil painting shows part of %s. Correct ONLY these things, and keep everything else exactly as it is — the '
-                      'composition, the light, the land, the water, the other plants, the brushwork and the animals: ' % base['title'] + fix, NO_TEXT])
+                      'composition, the light, the land, the water, the other plants, the brushwork and the animals: ' % base['title'] + fix, NO_TEXT, NO_COPY])
     body = {'model': MODEL_PRO if pro else MODEL,
             'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}],
             'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '21:9'}}

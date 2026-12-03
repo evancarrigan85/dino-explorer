@@ -219,6 +219,10 @@ a { color: var(--link); }
 .globe-home canvas.gh-fx { pointer-events: none; }
 .gh-head { position: absolute; z-index: 5; left: 24px; top: max(18px, env(safe-area-inset-top)); max-width: 420px; pointer-events: none; }
 .gh-head h1 { margin: 0; font: 600 2.4rem/1.05 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; letter-spacing: 0.01em; color: #2e2112; text-shadow: 0 1px 0 rgba(255, 246, 225, 0.6); }
+.gh-plates { pointer-events: auto; display: inline-block; margin-top: 12px; padding: 7px 14px 8px; border: 1px solid rgba(77, 60, 36, 0.45); border-radius: 3px;
+  background: rgba(255, 246, 225, 0.55); color: #2e2112; text-decoration: none; font: italic 600 1rem/1.25 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; transition: background 0.2s, border-color 0.2s; }
+.gh-plates small { display: block; font: normal 400 0.75rem/1.3 system-ui, sans-serif; color: #5b4a30; margin-top: 2px; }
+.gh-plates:hover, .gh-plates:focus-visible { background: rgba(255, 246, 225, 0.9); border-color: #2e2112; }
 .gh-head p { margin: 6px 0 0; color: #4d3c24; font-size: 0.9rem; }   /* the map paints its own parchment round the globe: ink, not light */
 .gh-time { position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); width: min(1100px, calc(100% - 32px));
   padding: 12px 18px 10px; border-radius: 16px; background: rgba(14, 19, 29, 0.82); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); }
@@ -250,7 +254,7 @@ a { color: var(--link); }
 .gh-src { color: var(--muted); font-size: 0.8rem !important; } .gh-src a { color: var(--link); }
 .gh-card.k-spark > div { padding-top: 18px; }
 .gh-go { display: inline-block; margin-top: 4px; padding: 9px 16px; border-radius: 20px; background: var(--gold); color: #1b1408; font-weight: 700; text-decoration: none; }
-.gh-note { position: absolute; z-index: 5; left: 24px; top: calc(max(18px, env(safe-area-inset-top)) + 92px); max-width: 300px; margin: 0; font-size: 0.74rem; color: #4d3c24; }
+.gh-note { position: absolute; z-index: 5; left: 24px; top: calc(max(18px, env(safe-area-inset-top)) + 168px); max-width: 300px; margin: 0; font-size: 0.74rem; color: #4d3c24; }
 .gh-note a { color: #6b3b12; }
 .globe-home .gh-card, .globe-home .gh-time, .globe-home .gh-head, .globe-home .gh-note { transition: opacity 0.35s; }
 .globe-home.entering .gh-card, .globe-home.entering .gh-time, .globe-home.entering .gh-head, .globe-home.entering .gh-note { opacity: 0; pointer-events: none; }

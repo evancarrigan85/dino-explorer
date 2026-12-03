@@ -135,6 +135,7 @@ export function Home() {
     <header className="gh-head">
       <h1>Before Us</h1>
       <p>The Earth through time — every coast where the evidence puts it. A preview of the new atlas.</p>
+      <a className="gh-plates" href="#/events">The periods, painted <span aria-hidden="true">→</span><small>A real place in each, Cambrian to Ice Age, and the great events</small></a>
     </header>
     {failed && <p className="gh-fail">The globe could not load. <a href="#/events">See the great events</a>.</p>}
 
