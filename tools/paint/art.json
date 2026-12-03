@@ -1086,7 +1086,7 @@
   "kind": "event",
   "title": "The asteroid",
   "file": "painted/events/cretaceous.jpg",
-  "sha": "355a41e3e677",
+  "sha": "b4d545a749ad",
   "t": 66,
   "style": "knight",
   "version": {
@@ -1102,7 +1102,7 @@
    "The sky clears on a different world.",
    "Three in four species are gone , every dinosaur except the birds..",
    "The focal point (imagined, but it must not add to the evidence): The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.",
-   "The figure: On the bare branch in the near left corner, a few small birds, seen from behind, looking out towards the light, just as we are: small modern-looking birds of the Cretaceous, like waders or small ducks, no teeth, no long tails. Small, not posed, ordinary."
+   "The figure: Two groups of small birds, small in the picture, seen from behind or three-quarters behind, looking out towards the light as we are. IN THE TREE, on the bare branch in the near left: three or four archaic toothed birds of the Cretaceous (enantiornithines): small, sparrow- to crow-sized, with small teeth in a short snout, a small claw on the front edge of each wing, plain brown and grey feathers — NOT pigeons, doves, ducks or any modern species. ON THE GROUND just below the tree, at the forest edge in the open: two or three small plump ground birds, partridge- or small-duck-like, plain brown, related to the common ancestor of today’s ducks and chickens, with ordinary toothless beaks. Ordinary, not posed."
   ],
   "must_not": [
    "nothing from a later or earlier time",
@@ -1112,86 +1112,86 @@
   ],
   "differs": "Under review.",
   "model": "gemini-3-pro-image",
-  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The time of day (dusk), the viewpoint, the clouds, and the birds on the branch are the artist's. Which way the rock came in, and how it looked in the seconds before it hit, are not known in this detail.",
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The time of day (dusk), the viewpoint, the clouds, and which birds stand where are the artist’s; no bird fossils are known from this coast at this time — the toothed tree-birds and the small ground birds are drawn from relatives found elsewhere in North America and Europe. Which way the rock came in, and how it looked as it fell, are not known in this detail.",
   "review": {
    "items": [
     {
      "item": "A rock about 10 km wide is falling towards the shallow sea that covers the Yucatán.",
      "kind": "must",
      "verdict": "shown",
-     "why": "A massive glowing object is depicted falling towards a coastal landscape."
+     "why": "A large glowing meteor is depicted falling toward a coastal sea."
     },
     {
      "item": "The blast is felt around the world; molten rock rains back down and sets forests alight.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "The image shows the moment before impact; the aftermath is not visible."
+     "why": "The image captures the moment before impact."
     },
     {
      "item": "Soot and dust block the Sun.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "This is a post-impact event not shown in this pre-impact scene."
+     "why": "This occurs after the depicted moment."
     },
     {
      "item": "For months, perhaps two years, almost nothing can grow.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "Future event relative to the depicted moment."
+     "why": "This is a post-impact event."
     },
     {
      "item": "Plants die, then the plant-eaters, then the hunters.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "Future event relative to the depicted moment."
+     "why": "This is a post-impact event."
     },
     {
      "item": "The sky clears on a different world.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "Future event relative to the depicted moment."
+     "why": "This is a post-impact event."
     },
     {
      "item": "Three in four species are gone , every dinosaur except the birds..",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "Future event relative to the depicted moment."
+     "why": "This is a post-impact event."
     },
     {
      "item": "The focal point (imagined, but it must not add to the evidence): The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.",
      "kind": "must",
      "verdict": "shown",
-     "why": "The bright meteor is in the upper right, illuminating clouds and reflecting on the water."
+     "why": "The bright meteor is in the upper right, casting a clear reflection on the water."
     },
     {
-     "item": "The figure: On the bare branch in the near left corner, a few small birds, seen from behind, looking out towards the light, just as we are: small modern-looking birds of the Cretaceous, like waders or small ducks, no teeth, no long tails. Small, not posed, ordinary.",
+     "item": "The figure: Two groups of small birds... IN THE TREE... three or four archaic toothed birds... ON THE GROUND... two or three small plump ground birds...",
      "kind": "must",
      "verdict": "shown",
-     "why": "Four small, modern-looking birds sit on a branch lower left, facing the light."
+     "why": "Three toothed birds are on the branch, and two plump ground birds are below."
     },
     {
      "item": "nothing from a later or earlier time",
      "kind": "must_not",
      "verdict": "consistent",
-     "why": "No obvious anachronisms are present."
+     "why": "Flora and fauna appear appropriate for the late Cretaceous."
     },
     {
      "item": "text, labels, arrows or map lines",
      "kind": "must_not",
      "verdict": "consistent",
-     "why": "The image contains no text or graphic overlays."
+     "why": "None are present."
     },
     {
-     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "item": "an animal with the markings of one particular living species",
      "kind": "must_not",
      "verdict": "consistent",
-     "why": "The birds have generic plumage not tied to a specific modern species."
+     "why": "The birds have generic, plain brown and grey plumage."
     },
     {
      "item": "anything the brief rules out: Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running.",
      "kind": "must_not",
      "verdict": "consistent",
-     "why": "The scene is calm and quiet, with no panic or impact effects shown yet."
+     "why": "The scene is calm and quiet; no impact effects are visible yet."
     },
     {
      "item": "does the picture follow the version of the science above?",
@@ -1200,7 +1200,9 @@
      "why": "It accurately depicts the requested 'last quiet moment' before the extinction event."
     }
    ],
-   "other_errors": [],
+   "other_errors": [
+    "The heads of the tree birds are slightly heavy and blunt, looking more like generic theropods than typical enantiornithines."
+   ],
    "emotion": {
     "wonder": 4,
     "life": 3,
@@ -1208,11 +1210,11 @@
     "clarity": 4,
     "story": 4
    },
-   "emotion_notes": "The contrast between the serene landscape and the impending doom creates a strong sense of awe.",
-   "raise_it": "Slightly enhance the dramatic lighting to emphasize the finality of the moment.",
-   "style": "Successfully captures Knight's calm realism and warm oil painting aesthetic.",
-   "differs": "The exact appearance of the asteroid and these specific birds are the artist's guess.",
-   "status": "pass",
+   "emotion_notes": "The lighting creates a strong sense of impending change. The calm atmosphere contrasts effectively with the falling meteor.",
+   "raise_it": "Refine the tree birds' anatomy to look more avian. Add subtle wind effects to the foliage to heighten anticipation.",
+   "style": "Successfully captures Knight's warm, classical oil style with soft atmospheric perspective.",
+   "differs": "The exact angle and brightness of the falling asteroid are the artist's guess. The specific birds shown are based on fossils from other parts of the world, as none are known from this exact coast.",
+   "status": "fix",
    "emotion_avg": 3.8,
    "reviewer": "gemini-3.1-pro-preview",
    "date": "2026-12-02"

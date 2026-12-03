@@ -1914,7 +1914,8 @@
 "et al."
 ],
 "targets": [
-"a:Asteriornis"
+"a:Asteriornis",
+"e:cretaceous"
 ],
 "title_expected": "Late Cretaceous neornithine from Europe illuminates the origins of crown birds",
 "type": "journal-article",
@@ -12426,5 +12427,56 @@
 ],
 "first": "",
 "title_expected": "Coesite from Wabar Crater, near Al Hadida, Arabia"
+},
+"longrich2011": {
+"doi": "10.1073/pnas.1110395108",
+"title": "Mass extinction of birds at the Cretaceous–Paleogene (K–Pg) boundary",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2011,
+"authors": [
+"Longrich",
+"Tokaryk",
+"Field"
+],
+"type": "journal-article",
+"targets": [
+"e:cretaceous"
+],
+"first": "",
+"title_expected": "Mass extinction of birds at the Cretaceous–Paleogene (K–Pg) boundary"
+},
+"field2018b": {
+"doi": "10.1016/j.cub.2018.04.062",
+"title": "Early Evolution of Modern Birds Structured by Global Forest Collapse at the End-Cretaceous Mass Extinction",
+"journal": "Current Biology",
+"year": 2018,
+"authors": [
+"Field",
+"Bercovici",
+"Berv",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"e:cretaceous"
+],
+"first": "",
+"title_expected": "Early Evolution of Modern Birds Structured by Global Forest Collapse at the End-Cretaceous Mass Extinction"
+},
+"vajda2014": {
+"doi": "10.1016/j.gloplacha.2014.07.014",
+"title": "The global vegetation pattern across the Cretaceous–Paleogene mass extinction interval: A template for other extinction events",
+"journal": "Global and Planetary Change",
+"year": 2014,
+"authors": [
+"Vajda",
+"Bercovici"
+],
+"type": "journal-article",
+"targets": [
+"e:cretaceous"
+],
+"first": "",
+"title_expected": "The global vegetation pattern across the Cretaceous–Paleogene mass extinction interval: A template for other extinction events"
 }
 }

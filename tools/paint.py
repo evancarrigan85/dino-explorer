@@ -52,6 +52,9 @@ ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 MODEL, MODEL_PRO = 'gemini-3.1-flash-image', 'gemini-3-pro-image'
 # Google's prices as recorded in Groundwork's px/gemini.py (Google's page dated 16 Sep 2026), USD per output image
 PRICE = {MODEL: {'1K': .067, '2K': .101}, MODEL_PRO: {'1K': .134, '2K': .134}}
+# and per token, for what a call really cost (Gemini 3 Pro Image: $120 per million image tokens out, $12 per million text and
+# thinking tokens out, $2 per million in; one 1K/2K image is 1,120 tokens = $0.134)
+TOKEN_USD = {'image': 120e-6, 'text': 12e-6, 'in': 2e-6}
 DRY = '--dry-run' in sys.argv or os.environ.get('PAINT_DRY_RUN', '0').lower() not in ('', '0', 'false', 'no', 'off')
 _calls, _spent = 0, 0.0
 
@@ -153,7 +156,15 @@ def call(body):
         msg = e.read().decode('utf-8', 'replace')[:600]; log(dict(what, http=e.code, error=msg[:200])); sys.exit('gemini %s: %s' % (e.code, msg))
     except Exception as e:
         log(dict(what, http=0, error=str(e)[:200])); sys.exit('gemini: %s — the request went out and may have been billed' % e)
-    log(dict(what, http=200, ms=int((time.time() - t0) * 1000), usage=resp.get('usage')))
+    # what it really cost, from the tokens Google counted: an edit can come back with many versions at once (2 Dec 2026: one
+    # correction returned 11 images, 12,320 image tokens — about $1.50, not the $0.13 a single image costs), so the run's total is
+    # corrected by what came back, and the next call is refused if that pushed it over the cap
+    u = resp.get('usage') or {}
+    img_t = sum(m.get('tokens', 0) for m in u.get('output_tokens_by_modality') or [] if m.get('modality') == 'image')
+    txt_t = (u.get('total_output_tokens') or 0) - img_t + (u.get('total_thought_tokens') or 0)
+    real = round(img_t * TOKEN_USD['image'] + txt_t * TOKEN_USD['text'] + (u.get('total_input_tokens') or 0) * TOKEN_USD['in'], 4) if u else usd
+    _spent += max(0, real - usd)
+    log(dict(what, http=200, ms=int((time.time() - t0) * 1000), usage=u, usd=real))
     return resp
 
 
@@ -706,6 +717,23 @@ def event_story(eid, n, pro):
     return made
 
 
+def event_fix(eid, k, fix, pro=True):
+    """Correct an event painting where it breaks a rule or the evidence (a signature, a modern bird's markings): the painting and
+    plain instructions go back to the model, which changes only those things. A new candidate, looked at and reviewed like any other."""
+    if not fix: sys.exit('say what to correct: --fix "..."')
+    d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
+    text = '\n'.join(['The attached oil painting shows %s. Correct ONLY these things, and keep everything else exactly as it is — the '
+                      'composition, the light, the land, the sea, the trees, the brushwork and the other animals: ' % base['title'] + fix, NO_TEXT])
+    body = {'model': MODEL_PRO if pro else MODEL,
+            'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(open(src, 'rb').read()).decode()}],
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '16:9'}}
+    for img in images(call(body)):
+        kk = len([f for f in os.listdir(d) if f.startswith(eid + '-') and f.endswith('.jpg')]) + 1
+        fn = os.path.join(d, '%s-%d.jpg' % (eid, kk)); open(fn, 'wb').write(img)
+        json.dump(dict(base, prompt=base['prompt'] + '\n\nThen corrected: ' + fix, fixed_from=int(k), made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
+        print('  candidate', fn)
+
+
 def choose_event(eid, k, differs):
     if not differs: sys.exit('say where the painting differs from the evidence: --differs "..." (or "nothing we can see")')
     src = os.path.join(CAND, 'events', '%s-%s.jpg' % (eid, k)); meta = json.load(open(src[:-4] + '.json'))
@@ -929,7 +957,11 @@ def choose(sid, k):
 def spent():
     rows = [json.loads(l) for l in open(SPEND)] if os.path.exists(SPEND) else []
     ok = [r for r in rows if r.get('http') == 200]
-    print('  %d calls logged, %d made an image, ~$%.2f estimated' % (len(rows), len(ok), sum(r.get('est_usd', 0) for r in ok)))
+    def cost(r):   # the real cost where the tokens were logged, else the estimate
+        if 'usd' in r: return r['usd']
+        u = r.get('usage') or {}; img = sum(m.get('tokens', 0) for m in u.get('output_tokens_by_modality') or [] if m.get('modality') == 'image')
+        return img * TOKEN_USD['image'] if img else r.get('est_usd', 0)
+    print('  %d calls logged, %d made an image, ~$%.2f spent (from the tokens where logged)' % (len(rows), len(ok), sum(cost(r) for r in ok)))
 
 
 if __name__ == '__main__':
@@ -952,6 +984,7 @@ if __name__ == '__main__':
     elif a[0] == 'detail-assemble': detail_assemble(a[1])
     elif a[0] == 'event': event_paint(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
     elif a[0] == 'event-story': event_story(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
+    elif a[0] == 'event-fix': event_fix(a[1], a[2], opt('--fix', None))
     elif a[0] == 'choose-event': choose_event(a[1], a[2], opt('--differs', None))
     elif a[0] == 'events': print(' '.join(i for v in EVENT_IDS.values() for i in v))
     elif a[0] == 'scene-ref': scene_ref(a[1], opt('--ref', None) or sys.exit('--ref <painting.jpg> is needed'), int(opt('--n', 2)), '--pro' in sys.argv)

@@ -224,15 +224,15 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('events: Esc puts the plate away', await p.locator('.plate').count() === 0);
     // a painting composed from a brief (docs/ART.md › How a painting tells a story) walks the reader through its beats, then rests with its label
     const ast = ev.find(e => e.id === 'cretaceous');
-    ok('events: the asteroid is composed from a brief: one sentence, three beats placed on the painting, each with a caption', ast && ast.sentence && ast.beats && ast.beats.length === 3 && ast.beats.every(x => x.x > 0 && x.x < 1 && x.y > 0 && x.y < 1 && x.z >= 1 && x.text.length > 30));
+    ok('events: the asteroid is composed from a brief: one sentence, three or more beats placed on the painting, each with a caption', ast && ast.sentence && ast.beats && ast.beats.length >= 3 && ast.beats.every(x => x.x > 0 && x.x < 1 && x.y > 0 && x.y < 1 && x.z >= 1 && x.text.length > 30));
     await p.locator('.ev', { hasText: ast.title }).first().click(); await p.waitForTimeout(300);
     const dark = await p.locator('.plate-move.dark').count(); await p.waitForTimeout(1800);
     const c1 = await p.locator('.plate-cap.on-pic').innerText(), tf = await p.locator('.plate-move').evaluate(el => el.style.transform);
-    ok('events: the plate opens in the dark, then the view moves to the first beat with its caption', dark === 1 && /1\s*of\s*3/i.test(c1) && /Look up/.test(c1) && /scale\(2\.1\)/.test(tf), c1 + ' | ' + tf);
-    await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
+    ok('events: the plate opens in the dark, then the view moves to the first beat with its caption', dark === 1 && new RegExp('1\\s*of\\s*' + ast.beats.length, 'i').test(c1) && /Look up/.test(c1) && tf.includes('scale(' + ast.beats[0].z + ')'), c1 + ' | ' + tf);
+    for (let i = 1; i < ast.beats.length; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
     const c3 = await p.locator('.plate-cap.on-pic').innerText();
     await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1200);
-    ok('events: the arrows step through the beats; after the last, the whole painting rests with its three marks and its label', /3\s*of\s*3/i.test(c3) && await p.locator('.plate-mark').count() === 3 && await p.locator('.plate-frame.done .plate-label').isVisible() && await p.locator('.plate-move').evaluate(el => el.style.transform) === 'scale(1) translate(0%, 0%)');
+    ok('events: the arrows step through the beats; after the last, the whole painting rests with its numbered marks and its label', new RegExp(ast.beats.length + '\\s*of\\s*' + ast.beats.length, 'i').test(c3) && await p.locator('.plate-mark').count() === ast.beats.length && await p.locator('.plate-frame.done .plate-label').isVisible() && await p.locator('.plate-move').evaluate(el => el.style.transform) === 'scale(1) translate(0%, 0%)');
     ok('events: no errors', errs.length === 0, errs.join(' | ')); await p.close(); }
   // the app writes sizes exactly as the data module does (tools/source/data_sites.js sizeText), in both units
   { const { SITE_SCENES, sizeText } = require('../../tools/source/data_sites.js');
@@ -247,7 +247,7 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('reduced motion: the scene holds still', Buffer.compare(a, c) === 0); await ctx.close(); }
   { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     await p.goto(url + '#/events/cretaceous'); await p.waitForTimeout(1200);
-    ok('reduced motion: a painting opens at rest, its beats as numbered marks beside its label', await p.locator('.plate.still .plate-frame.done').count() === 1 && await p.locator('.plate-mark').count() === 3 && await p.locator('.plate-cap').count() === 0);
+    ok('reduced motion: a painting opens at rest, its beats as numbered marks beside its label', await p.locator('.plate.still .plate-frame.done').count() === 1 && await p.locator('.plate-mark').count() === require('../src/content/events.json').find(e => e.id === 'cretaceous').beats.length && await p.locator('.plate-cap').count() === 0);
     await ctx.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
