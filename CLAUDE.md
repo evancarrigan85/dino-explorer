@@ -336,6 +336,11 @@ builds, passes the checks and has been looked at.
   unchanged core), `event-patch` (a correction in one window of the panorama), `choose-event`, then `beats` (re-run after every choose:
   it overwrites the json), then `review_art.py review`. `pano.core` says where the core lies; the plate (`app/src/Plate.tsx`) opens on a
   16:9 window and widens to the whole strip. People never before 4 Ma (`era_rules`).
+  **The composition gate** (`tools/composition_gate.py`; Evan, 3 Dec: “we need a composition gate to avoid these oversights”): `choose-event`
+  refuses a period painting unless its brief gives sizes, the picture has no stamped copies (a free machine check) and, for the
+  published one, its review covered copies, bodies and feet, and sizes and did not fail; `GATE_OK="why"` overrides on the record.
+  `composition_gate.py --all` lists what is held. All twelve are held now (reviews predate the checklist; Jurassic and White Sands
+  briefs need sourced sizes).
 - **The new app's home is the globe** (`app/src/Home.tsx`; the atlas's continent and ocean names and every eruption and impact,
   named, tappable for its papers, `content/globe.json`): the old page's map engine moved in whole as one cached script
   (`app/public/engine/worldmap.js`, made by `app/scripts/export-content.mjs` from `tools/source` in the old page's order; its tiles

@@ -921,6 +921,11 @@ def place_beats(eid, spots):
 def choose_event(eid, k, differs):
     if not differs: sys.exit('say where the painting differs from the evidence: --differs "..." (or "nothing we can see")')
     src = os.path.join(CAND, 'events', '%s-%s.jpg' % (eid, k)); meta = json.load(open(src[:-4] + '.json'))
+    if os.path.exists(os.path.join(ROOT, 'content', 'compositions', eid + '.json')):     # the composition gate (tools/composition_gate.py)
+        sys.path.insert(0, os.path.join(ROOT, 'tools')); import composition_gate
+        held = composition_gate.gate(eid, src)
+        if held and not os.environ.get('GATE_OK'): sys.exit('held by the composition gate; fix it, or GATE_OK="why" to say on the record why not')
+        if held: meta = dict(meta, gate_ok=os.environ['GATE_OK'], gate_held=held)
     out = os.path.join(ROOT, 'app', 'public', 'painted', 'events'); os.makedirs(out, exist_ok=True)
     im = Image.open(src).convert('RGB'); dst = os.path.join(out, eid + '.jpg'); im.save(dst, 'JPEG', quality=86)
     json.dump(dict(meta, f='painted/events/%s.jpg' % eid, w=im.width, h=im.height, candidate=int(k), differs=differs),
