@@ -32,7 +32,7 @@ model's thinking); logged in tools/paint/spend.jsonl with the token counts. REVI
 run; a repair's painting is capped by paint.py's PAINT_MAX_CALLS and PAINT_BUDGET_USD, REPAIR_ROUNDS (default 3) tries each.
 Order matters: zoom tiles (paint.py detail) are made only after a scene passes, since a repair repaints the scene.
 """
-import sys, os, json, time, base64, io, subprocess, urllib.request, urllib.error
+import sys, os, re, json, time, base64, io, subprocess, urllib.request, urllib.error
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -137,14 +137,26 @@ def build():
 
 
 # ── the review ────────────────────────────────────────────────────────────────────────────────────────────────────────
-SCHEMA = {'type': 'OBJECT', 'properties': {
+# The postflight looks before it judges (Evan, 3 Dec 2026: "the post flight should describe the scene in detail to itself then
+# critique"): `scene` comes first in the answer, an inventory of what is actually painted, and every verdict is made from it.
+SCENE = {'type': 'OBJECT', 'properties': {
+    'overview': {'type': 'STRING'},
+    'living': {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {
+        'what': {'type': 'STRING'}, 'count': {'type': 'INTEGER'}, 'where': {'type': 'STRING'}, 'pose': {'type': 'STRING'},
+        'size': {'type': 'STRING'}, 'body_limbs_feet': {'type': 'STRING'}}, 'required': ['what', 'count', 'where', 'pose', 'size', 'body_limbs_feet']}},
+    'plants': {'type': 'STRING'}, 'land_water_sky': {'type': 'STRING'},
+    'alike': {'type': 'ARRAY', 'items': {'type': 'STRING'}}, 'marks': {'type': 'STRING'}},
+    'required': ['overview', 'living', 'plants', 'land_water_sky', 'alike', 'marks'],
+    'propertyOrdering': ['overview', 'living', 'plants', 'land_water_sky', 'alike', 'marks']}
+SCHEMA = {'type': 'OBJECT', 'propertyOrdering': ['scene', 'items', 'other_errors', 'emotion', 'emotion_notes', 'raise_it', 'style', 'differs'], 'properties': {
+    'scene': SCENE,
     'items': {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {
         'item': {'type': 'STRING'}, 'kind': {'type': 'STRING', 'enum': ['must', 'must_not', 'version']},
         'verdict': {'type': 'STRING', 'enum': ['shown', 'consistent', 'contradicted', 'cannot_tell']}, 'why': {'type': 'STRING'}}, 'required': ['item', 'kind', 'verdict', 'why']}},
     'other_errors': {'type': 'ARRAY', 'items': {'type': 'STRING'}},
     'emotion': {'type': 'OBJECT', 'properties': {k: {'type': 'INTEGER'} for k in ('wonder', 'life', 'light', 'clarity', 'story')}, 'required': ['wonder', 'life', 'light', 'clarity', 'story']},
     'emotion_notes': {'type': 'STRING'}, 'raise_it': {'type': 'STRING'}, 'style': {'type': 'STRING'}, 'differs': {'type': 'STRING'}},
-    'required': ['items', 'other_errors', 'emotion', 'emotion_notes', 'raise_it', 'style', 'differs']}
+    'required': ['scene', 'items', 'other_errors', 'emotion', 'emotion_notes', 'raise_it', 'style', 'differs']}
 
 
 def sha(f):
@@ -157,7 +169,12 @@ def prompt(a):
              'The picture: %s (%s), %s. It was painted by an image model in the manner of Charles R. Knight (oil, warm light, '
              'calm realism) but must follow TODAY\'s science.' % (a['title'], a['kind'], paint.when_words(a['t'])),
              'The version of the science it should follow: %s%s.' % (a['version']['text'], ('; other readings (not shown): ' + a['version']['alternatives']) if a['version'].get('alternatives') else ''),
-             ] + (['What the picture is for: ' + a['context']] if a.get('context') else []) + ['', 'Check each item against what you SEE in the picture:']
+             ] + (['What the picture is for: ' + a['context']] if a.get('context') else []) + ['', 'FIRST, before judging anything, describe the picture to yourself in `scene`, as a careful museum curator would, from left '
+             'to right: an overview; every living thing (people, animals, the larger plants that stand alone) with how many, where, its '
+             'pose, its size against the land and the others (in metres where you can), and its body, limbs and feet exactly as painted '
+             '(fins or feet? heels? toes? how many?); the plants; the land, water and sky; in `alike` every pair or group that looks copied '
+             '(same shape and pose, as if stamped), including mountains, trees and herds; in `marks` any writing, signature or frame. '
+             'Describe what IS painted, not what the brief asks for.', '', 'THEN check each item against your description and the picture:']
     lines += ['MUST (from the evidence): ' + m for m in a['must'] if m]
     lines += ['MUST NOT: ' + m for m in a['must_not'] if m]
     lines += ['VERSION: does the picture follow the version of the science above?',
@@ -202,7 +219,10 @@ def verdict(r):
     bad_not = [i for i in r['items'] if i['kind'] == 'must_not' and i['verdict'] == 'contradicted']
     bad_must = [i for i in r['items'] if i['kind'] in ('must', 'version') and i['verdict'] == 'contradicted']
     emo = r['emotion']; avg = sum(emo.values()) / len(emo)
-    status = 'fail' if bad_not or len(bad_must) >= 2 or (bad_must and r['other_errors']) else ('fix' if bad_must or r['other_errors'] else 'pass')
+    sc = r.get('scene') or {}
+    marks = bool(re.search(r'signature|letters|writing|text|initials|monogram|frame', sc.get('marks', ''), re.I)) and not re.match(r'\s*(none|no |nothing)', sc.get('marks', ''), re.I)
+    alike = [x for x in sc.get('alike', []) if x and not re.match(r'\s*(none|no |nothing)', x, re.I)]
+    status = 'fail' if bad_not or marks or len(bad_must) >= 2 or (bad_must and r['other_errors']) else ('fix' if bad_must or r['other_errors'] or alike else 'pass')
     return status, round(avg, 2)
 
 

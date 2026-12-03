@@ -156,6 +156,11 @@ could not have (palms before 100 Ma, flowers before 130, grass before 60, people
 Every prompt carries `NO_COPY`. *Before a painting is chosen* (`choose-event`) the **gate** holds one whose picture has stamped
 copies (a machine check, free) or whose review did not cover copies, bodies and feet, and sizes. Each can be passed only with a
 reason on the record (`PREFLIGHT_OK`, `GATE_OK`). `composition_gate.py --preflight` and `--all` list what is held.
+The **postflight** (the review) looks before it judges: its answer begins with `scene`, a curator's inventory of what is actually
+painted, left to right — every living thing with how many, where, its pose, its size against the land and the others, and its body,
+limbs and feet exactly as painted; the plants; the land, water and sky; every pair or group that looks copied (`alike`); any writing
+(`marks`) — and only then checks each item against that description. Its own description decides too: writing fails a picture,
+copies keep it from passing, and the gate holds any review that did not begin with a description.
 
 ## The one rule
 

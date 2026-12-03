@@ -54,6 +54,9 @@ def review_problems(eid):
     items = ' '.join(i['item'] for i in a['review'].get('items', []))
     for need, word in (('anything copied', 'copies'), ('body, limbs or feet', 'bodies and feet'), ('Sizes:', 'sizes')):
         if need not in items: out.append('its review did not check %s (review again: review_art.py build, then review)' % word)
+    if not a['review'].get('scene'): out.append('its review did not first describe the scene (the postflight looks before it judges)')
+    elif [x for x in a['review']['scene'].get('alike', []) if x and not re.match(r'\s*(none|no |nothing)', x, re.I)]:
+        out.append('its own description found copies: ' + '; '.join(a['review']['scene']['alike'])[:200])
     if a['review'].get('status') == 'fail': out.append('its review failed')
     return out
 
