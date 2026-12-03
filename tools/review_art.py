@@ -117,6 +117,10 @@ def build():
         keep('event:' + e['id'], {'kind': 'event', 'title': e['title'], 'file': e['f'], 'sha': sha(e['f']), 't': e['t'], 'style': 'knight',
              'version': {'text': "This atlas's account of the event (its timeline and extinction text), from its verified papers", 'refs': []},
              'must': sentences, 'must_not': [paint.era_rules(e['t'], False) or 'nothing from a later or earlier time', 'text, labels, arrows or map lines'], 'differs': e.get('differs'), 'model': e['model']})
+        c = paint.composition(e['id']) if e.get('composed') else None   # a painting built from a composition brief is checked against it too
+        if c: reg['event:' + e['id']].update(must=sentences + ['The focal point (imagined, but it must not add to the evidence): ' + c['focal'], 'The figure: ' + c['figure']],
+                                              must_not=reg['event:' + e['id']]['must_not'] + ['an animal with the markings of one particular living species (e.g. a mallard drake\'s green head)', 'anything the brief rules out: ' + c['feeling']],
+                                              context='Its composition is set by a brief and is the artist\'s (imagined), said so on the page: ' + c['imagined'])
     save(reg); print('  registry: %d pictures (%s)' % (len(reg), ', '.join('%d %s' % (sum(1 for v in reg.values() if v['kind'] == k), k) for k in sorted({v['kind'] for v in reg.values()}))))
 
 

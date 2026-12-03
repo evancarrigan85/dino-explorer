@@ -1,0 +1,21 @@
+{
+ "id": "cretaceous",
+ "sentence": "The sky is about to fall on a quiet sea, and the birds on the shore are watching it come.",
+ "moment": "The seconds before impact, at dusk: the rock is a blazing streak low over the shallow sea that covers the Yucatán, not yet touching the water. Nothing has happened yet; the world below is still having an ordinary evening.",
+ "view": "A high view from a forested hill above the coast, as from a low-flying plane: the whole country spread out below and away to the horizon, the story happening small inside it.",
+ "values": "Three big masses. Dark: the forested headland and its dead tree in the near left corner, in shadow. Middle: the dusky land and the long curving coast. Light: the streak and the sea beneath it, which catches its glow. The single lightest light and the single darkest dark meet only where the streak hangs over the water; everywhere else the values stay close and soft.",
+ "path": "The coastline sweeps in a long S-curve from the near headland out to the bright water below the streak, and the streak's reflection on the sea runs back along it, so the eye travels from the birds out to the light and back.",
+ "focal": "The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.",
+ "depth": "Dark trees and a bare dead branch close by on the left frame the view; beyond, the land and sea grow paler, bluer and softer with every mile, until the horizon is lost in haze.",
+ "figure": "On the bare branch in the near left corner, a few small birds, seen from behind, looking out towards the light, just as we are: small modern-looking birds of the Cretaceous, like waders or small ducks, no teeth, no long tails. Small, not posed, ordinary.",
+ "light": "Dusk. The sun has set behind the viewer and the sky is deep blue-violet; the only strong light is the streak, warm white and orange, which lights the undersides of the clouds and the sea. Shadows are cool blue. Soft evening haze over the far land.",
+ "palette": "Cool blue-violets, slate and dusky green for the world; warm white, gold and orange only in the streak and what it lights.",
+ "feeling": "Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running.",
+ "tie": "Of all the dinosaurs only birds came through. The birds on the branch are the family of the birds at your window.",
+ "beats": [
+  {"label": "Look up", "text": "A rock about 10 kilometres wide, seconds from the shallow sea over the Yucatán. Nothing has happened yet."},
+  {"label": "Look down", "text": "The sea, the forests and everything living in them are having an ordinary evening — the last one of the Age of Dinosaurs."},
+  {"label": "Look close", "text": "Birds are dinosaurs too, and only they came through. Their family is the birds at your window."}
+ ],
+ "imagined": "The time of day (dusk), the viewpoint, the clouds, and the birds on the branch are the artist's. Which way the rock came in, and how it looked in the seconds before it hit, are not known in this detail."
+}

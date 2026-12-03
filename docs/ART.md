@@ -76,6 +76,52 @@ How that shapes a picture, a map layer or a card:
 - **For any reader, human or not.** Write the code, the data and these notes as a letter to whoever comes next: say why,
   credit everyone, describe every people and belief in their own terms, admit what is not known. The care should be legible.
 
+## How a painting tells a story (Evan, 2 Dec 2026)
+
+Evan: “an evocative, principled approach … rooted in actual painting and techniques that are renowned for evoking feeling … the
+paintings have to tell a story.” A pleasant view of a landscape is not enough: the first paintings were evenly lit, evenly detailed
+panoramas with nowhere for the eye to land. Every painting now starts from a **composition brief** (`compose` in
+`content/compositions/<id>.json`) written before the painter is asked, and the painter's prompt is built from it
+(`tools/paint.py event-story`). It answers eight questions, each with the tradition it comes from. All the painters named here are
+long dead, so their names may go in a prompt.
+
+1. **The one sentence.** What happens, in words a child could say back (“The sky is about to fall on a quiet sea, and the birds
+   are already leaving”). One idea per picture; everything else serves it. *(History painting, from Alberti's* istoria*, 1435.)*
+2. **The pregnant moment.** Paint the instant just before or just after, not the climax, so the reader finishes the story in their
+   own head. A streak of light over a calm sea frightens more than an explosion, and claims less. *(Lessing,* Laocoön*, 1766: the
+   painter must choose the moment that lets the imagination run.)* It also keeps us honest: the moment before is the one the
+   evidence most often describes.
+3. **The focal point is the strongest contrast in the picture.** The lightest light meets the darkest dark in one place, and only
+   there; everywhere else the values stay close. Plan the picture as three or four big masses of light and dark first (a *notan*).
+   *(Caravaggio, Rembrandt: chiaroscuro; the Japanese* notan*.)*
+4. **The eye's path.** The eye lands on the focal point, then is led to a second thing and a third that turn the picture into a
+   story: by a river's S-curve, a coast, a line of animals, the direction of light. Put the focal point on a third, never in the
+   middle. *(Claude Lorrain, Constable: the winding river; the rule of thirds.)* These three places are the painting's **beats**:
+   once it is painted we mark where they landed, and the app walks the reader through them.
+5. **Depth that pulls you in.** A dark framing mass close by on one side (a headland, trees, a bank in shadow) pushes the eye into
+   the light beyond; colours cool, pale and soften with distance. *(Claude's* repoussoir*; Leonardo's aerial perspective; the
+   Hudson River School's luminous distance: Thomas Cole, Frederic Church.)*
+6. **A way in for the reader: someone to stand beside.** A small figure seen from behind, looking where we look — a person when
+   there were people, otherwise an animal the evidence puts there, or a flock — gives the scale and asks us to feel what it feels.
+   It is never enlarged and never posed heroically. *(Caspar David Friedrich's* Rückenfigur*; Bruegel's small lives inside a vast
+   world, as in* Landscape with the Fall of Icarus*.)* Seen from the sky, Bruegel's high **world landscape** is the model: the
+   whole country spread out below, with the story happening small inside it.
+7. **Light carries the feeling.** One light source, low (dawn, dusk, storm-light), warm in the light and cool in the shadow;
+   atmosphere (haze, rain, smoke) to lose edges away from the focal point and keep them sharp at it. *(Turner, the Luminists.)*
+   Wonder and hush, never horror: no gore, no snarling, no animals posed to frighten.
+8. **What ties it to us.** One thing in the picture that reaches forward to the reader: the survivors who are our ancestors or the
+   birds at our window, the rock that will become a cliff we can visit, the shell that will be found. The caption of the last beat
+   says it.
+
+**And always the evidence.** A composition choice is *imagined* and is said so (the angle, the light, the instant, who is looking).
+It may not add an event, a creature or a landform the evidence does not hold; the reviewer checks the picture against both the
+event's words and its composition brief, and “Where the painting differs from the evidence” names what was invented.
+
+**How it is shown** (`app/src/Plate.tsx`): a painting never opens as a page. It rises over the globe as a plate in a frame, the light
+comes up, and the view travels slowly to each beat in turn with its caption — where to look, what it means, how it reaches us — then
+settles on the whole picture with its label: what happened, how we know, the papers. Readers who ask for less motion get the
+painting at rest with the three beats as numbered marks.
+
 ## The one rule
 
 **Rich, but bound by evidence.** Richness comes from texture, light, weather and the small true things a place is made

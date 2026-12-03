@@ -17,6 +17,8 @@ says the picture is AI-made, names the model and shows what it was asked for.
                                                                #   only if its coasts still match the map (land/sea agreement)
     python3 -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg [--n 2] [--pro]   # the scene from its brief, no 3D,
                                                        #   in the reference painting's style, with what was wrong with it corrected
+    python3 -I tools/paint.py event-story cretaceous [--n 2] [--pro]   # an event painting built from its composition brief
+                                                       #   (content/compositions/<id>.json; docs/ART.md › How a painting tells a story)
     python3 -I tools/paint.py spent                    # what the log says was spent
     python3 -I tools/paint.py check                    # is the key accepted, and can it see the image models? (free)
 
@@ -662,6 +664,48 @@ def event_paint(eid, n, pro):
     return made
 
 
+# Paintings that tell a story (Evan, 2 Dec 2026; docs/ART.md › How a painting tells a story): the event's own words say what
+# happened; its composition brief (content/compositions/<id>.json) says how the picture is built to make a reader feel it — the
+# one sentence, the pregnant moment, the value plan, the eye's path, depth, the figure to stand beside, the light, the tie to us.
+STORY = ('Composition, as the great landscape and history painters built a picture: one idea; one focal point where the '
+         'strongest light meets the strongest dark, on a third of the picture and never in the middle; three or four big '
+         'simple masses of light and dark; a clear path for the eye; a dark framing mass close by and soft, cool, hazy '
+         'distance (Claude Lorrain, Turner, Frederic Church); a world landscape seen from high above with the story small '
+         'inside it (Bruegel); a small figure seen from behind looking where we look (Caspar David Friedrich). Quiet and '
+         'awe-struck, never gory, never cinematic, no lens flare, no fantasy-art glow.')
+
+
+def composition(eid):
+    p = os.path.join(ROOT, 'content', 'compositions', eid + '.json')
+    return json.load(open(p)) if os.path.exists(p) else sys.exit('no composition brief: content/compositions/%s.json' % eid)
+
+
+def event_story(eid, n, pro):
+    b, c = event_brief(eid), composition(eid)
+    text = '\n'.join(['A painting for a natural-history museum: %s, %s.' % (b['title'], when_words(b['t'])), KNIGHT, STORY,
+                      'What happened, from the scientific evidence: ' + b['text'],
+                      'The story of this picture, in one sentence: ' + c['sentence'],
+                      'The moment: ' + c['moment'], 'Viewpoint: ' + c['view'], 'Light and dark: ' + c['values'],
+                      'The focal point: ' + c['focal'], 'The eye\'s path: ' + c['path'], 'Depth: ' + c['depth'],
+                      'Someone to stand beside: ' + c['figure'], 'Light: ' + c['light'], 'Colour: ' + c['palette'],
+                      'Feeling: ' + c['feeling'],
+                      'Show only what the evidence and this brief describe: the land, coasts, plants and life of THAT time, not today\'s; '
+                      'living things only where named here, small, as they are reconstructed today.',
+                      era_rules(b['t']), AVOID, NO_TEXT])
+    d = os.path.join(CAND, 'events'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts', 'events'), exist_ok=True)
+    open(os.path.join(HERE, 'prompts', 'events', eid + '.txt'), 'w').write(text)
+    body = {'model': MODEL_PRO if pro else MODEL, 'input': [{'type': 'text', 'text': text}],
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '16:9'}}
+    made = []
+    for i in range(n):
+        for img in images(call(body)):
+            k = len([f for f in os.listdir(d) if f.startswith(eid + '-') and f.endswith('.jpg')]) + 1
+            fn = os.path.join(d, '%s-%d.jpg' % (eid, k)); open(fn, 'wb').write(img)
+            json.dump(dict(b, id=eid, model=body['model'], prompt=text, composed=True, made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
+            print('  candidate', fn); made.append(fn)
+    return made
+
+
 def choose_event(eid, k, differs):
     if not differs: sys.exit('say where the painting differs from the evidence: --differs "..." (or "nothing we can see")')
     src = os.path.join(CAND, 'events', '%s-%s.jpg' % (eid, k)); meta = json.load(open(src[:-4] + '.json'))
@@ -907,6 +951,7 @@ if __name__ == '__main__':
     elif a[0] == 'choose-plants': choose_plants(a[1], a[2])
     elif a[0] == 'detail-assemble': detail_assemble(a[1])
     elif a[0] == 'event': event_paint(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
+    elif a[0] == 'event-story': event_story(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
     elif a[0] == 'choose-event': choose_event(a[1], a[2], opt('--differs', None))
     elif a[0] == 'events': print(' '.join(i for v in EVENT_IDS.values() for i in v))
     elif a[0] == 'scene-ref': scene_ref(a[1], opt('--ref', None) or sys.exit('--ref <painting.jpg> is needed'), int(opt('--n', 2)), '--pro' in sys.argv)

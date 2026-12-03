@@ -12,6 +12,7 @@ import periodsJson from './content/periods.json';
 import globeJson from './content/globe.json';
 import type { Site } from './types';
 import { when as whenWords, type PaintedEvent } from './EventsView';
+import { Plate } from './Plate';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -52,6 +53,7 @@ export function Home() {
   const [t, setT] = useState(firstMoment), [sel, setSel] = useState<Moment | null>(() => innerWidth < 768 ? null : MOMENTS.find(m => m.kind === 'site' && Math.abs(m.t - firstMoment()) < 0.01) || null);
   const tween = useRef(0), tRef = useRef(t); tRef.current = t;
   const [spark, setSpark] = useState<Spark | null>(null);   // an eruption or impact tapped on the globe
+  const [plate, setPlate] = useState<PaintedEvent | null>(null);   // a painting risen over the globe (Plate.tsx)
   useEffect(() => { document.title = 'Before Us — the Earth through time'; }, []);
 
   // the engine: loaded once, its canvases kept, put back here whenever the home is shown
@@ -137,13 +139,13 @@ export function Home() {
 
     {sel && <aside className={'gh-card k-' + sel.kind} aria-label={sel.title}>
       <button className="x" onClick={() => setSel(null)} aria-label="Close">✕</button>
-      {sel.img && <img src={sel.img} alt="" />}
+      {sel.img && (sel.kind === 'site' ? <img src={sel.img} alt="" /> : <button className="gh-pic" onClick={() => setPlate(EVENTS.find(x => x.id === sel.id) || null)} aria-label={'See the painting: ' + sel.title}><img src={sel.img} alt="" /></button>)}
       <div>
         <span className="gh-kind">{KIND_WORDS[sel.kind]}</span>
         <h2>{sel.title}</h2>
         <p className="gh-when2">{sel.kind === 'site' ? SITES.find(s => s.id === sel.id)!.when : whenWords(sel.t)}</p>
         <p>{sel.text}</p>
-        <a className="gh-go" href={sel.href} onClick={e => enter(sel, e)}>{sel.kind === 'site' ? 'Step into it →' : 'See the painting →'}</a>
+        <a className="gh-go" href={sel.href} onClick={e => { if (sel.kind !== 'site') { e.preventDefault(); setPlate(EVENTS.find(x => x.id === sel.id) || null); } else enter(sel, e); }}>{sel.kind === 'site' ? 'Step into it →' : 'See the painting →'}</a>
       </div>
     </aside>}
 
@@ -177,5 +179,6 @@ export function Home() {
       <div className="gh-scale" aria-hidden="true">{[0, 1, 10, 66, 252, 541, 1000, 1800].map(x => <span key={x} className={x === 1 ? 'minor' : undefined} style={{ left: sOf(x) * 100 + '%' }}>{x === 0 ? 'Today' : x.toLocaleString('en')}</span>)}<em>million years ago</em></div>
     </section>
     <p className="gh-note">The globe is this atlas’s own map: the continents where published plate models put them, the seas and heights from published maps of the ancient Earth. Before 1,800 million years ago no model says where the land was. <a href="https://evancarrigan85.github.io/dino-explorer/" target="_blank" rel="noopener">The full atlas</a> says how it is made.</p>
+    {plate && <Plate e={plate} onClose={() => setPlate(null)} />}
   </main>;
 }

@@ -24,6 +24,10 @@ srv.listen(0, '127.0.0.1', async () => {
       const a = await p.evaluate(() => ({ when: document.querySelector('.gh-now b').textContent, card: (document.querySelector('.gh-card') || {}).innerText || '', go: (document.querySelector('.gh-go') || {}).getAttribute?.('href') }));
       ok(dev + ': choosing a moment turns the clock to it (the asteroid: 66 million years ago) and opens its card, with a way to its painting', a.when === '66 million years ago' && /A mass extinction/i.test(a.card) && a.go === '#/events/cretaceous', JSON.stringify(a));
       ok(dev + ': and the Kem Kem’s pin leaves: it is 30 million years older', !(await names()).some(n => /Kem Kem/.test(n)));
+      await p.click('.gh-go'); await p.waitForTimeout(900);
+      ok(dev + ': “See the painting” raises it over the globe as a plate (the globe stays behind it), and closing returns to the globe at the same moment', await p.locator('.plate[role=dialog]').count() === 1 && await p.locator('.globe-home canvas.gh-map').count() === 1 && /#\/at\/66/.test(await p.evaluate(() => location.hash)));
+      await p.click('.plate-close'); await p.waitForTimeout(700);
+      ok(dev + ': the plate closes back to the globe', await p.locator('.plate').count() === 0 && await p.locator('.gh-card').count() === 1);
       // the globe's own words and marks: continents and oceans of each time, and every eruption and impact, named and sourced
       { const g = await p.evaluate(() => window.__globe), G = require('../src/content/globe.json');
         ok(dev + ': the globe is given the atlas’s continents, oceans and every eruption and impact, each with verified papers', g && g.labels >= 25 && g.oceans >= 8 && g.sparks === G.sparks.length && G.sparks.every(s => s.papers.length > 0), JSON.stringify(g));
@@ -211,11 +215,24 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('events: the painter was told what could not yet exist (no palms before 100 Ma, bare land before 470 Ma ...) for the old events', ev.filter(e => e.t > 100).every(e => /could not yet exist/.test(e.prompt)) || ev.filter(e => e.t > 100 && !/could not yet exist/.test(e.prompt)).map(e => e.id).every(id => ['cretaceous', 'endediacaran', 'kalkarindji', 'ireviken', 'oae2', 'moon', 'snowball'].includes(id)));
     const one = ev.find(e => e.id === 'permian') || ev[0];
     await p.locator('.ev', { hasText: one.title }).first().click(); await p.waitForTimeout(600);
-    const t = await p.locator('.evtext').innerText();
-    ok('events: opening one shows its words, the differences, the credit and its verified papers', /differs from the evidence/.test(t) && /Charles R\. Knight/.test(t) && await p.locator('.evtext .papers a[href^="https://doi.org/"]').count() >= 1);
-    await p.click('.evtext details.checked summary'); await p.waitForTimeout(200);
-    const ck = await p.locator('.evtext details.checked').innerText();
-    ok('events: “How this picture was checked” names the science it follows, each item of the checklist with its verdict, and how it works on a viewer', /The science it follows/.test(ck) && await p.locator('.evtext details.checked .items li').count() >= 4 && /wonder \d/.test(ck) && /curator/.test(ck));
+    const t = await p.locator('.plate-label').innerText();
+    ok('events: a painting opens as a plate over the page, with its words, where it is the artist’s, the credit and its verified papers', await p.locator('.plate[role=dialog] .plate-pic').count() === 1 && /the artist’s/.test(t) && /Charles R\. Knight/.test(t) && await p.locator('.plate-label .papers a[href^="https://doi.org/"]').count() >= 1, t.slice(0, 120));
+    await p.click('.plate-label details.checked summary'); await p.waitForTimeout(200);
+    const ck = await p.locator('.plate-label details.checked').innerText();
+    ok('events: “How this picture was checked” names the science it follows, each item of the checklist with its verdict, and how it works on a viewer', /The science it follows/.test(ck) && await p.locator('.plate-label details.checked .items li').count() >= 4 && /wonder \d/.test(ck) && /curator/.test(ck));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(700);
+    ok('events: Esc puts the plate away', await p.locator('.plate').count() === 0);
+    // a painting composed from a brief (docs/ART.md › How a painting tells a story) walks the reader through its beats, then rests with its label
+    const ast = ev.find(e => e.id === 'cretaceous');
+    ok('events: the asteroid is composed from a brief: one sentence, three beats placed on the painting, each with a caption', ast && ast.sentence && ast.beats && ast.beats.length === 3 && ast.beats.every(x => x.x > 0 && x.x < 1 && x.y > 0 && x.y < 1 && x.z >= 1 && x.text.length > 30));
+    await p.locator('.ev', { hasText: ast.title }).first().click(); await p.waitForTimeout(300);
+    const dark = await p.locator('.plate-move.dark').count(); await p.waitForTimeout(1800);
+    const c1 = await p.locator('.plate-cap.on-pic').innerText(), tf = await p.locator('.plate-move').evaluate(el => el.style.transform);
+    ok('events: the plate opens in the dark, then the view moves to the first beat with its caption', dark === 1 && /1\s*of\s*3/i.test(c1) && /Look up/.test(c1) && /scale\(2\.1\)/.test(tf), c1 + ' | ' + tf);
+    await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
+    const c3 = await p.locator('.plate-cap.on-pic').innerText();
+    await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1200);
+    ok('events: the arrows step through the beats; after the last, the whole painting rests with its three marks and its label', /3\s*of\s*3/i.test(c3) && await p.locator('.plate-mark').count() === 3 && await p.locator('.plate-frame.done .plate-label').isVisible() && await p.locator('.plate-move').evaluate(el => el.style.transform) === 'scale(1) translate(0%, 0%)');
     ok('events: no errors', errs.length === 0, errs.join(' | ')); await p.close(); }
   // the app writes sizes exactly as the data module does (tools/source/data_sites.js sizeText), in both units
   { const { SITE_SCENES, sizeText } = require('../../tools/source/data_sites.js');
@@ -228,6 +245,10 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.goto(url + '#/site/kemkem'); await p.waitForTimeout(2500);
     const a = await p.screenshot(); await p.waitForTimeout(1200); const c = await p.screenshot();
     ok('reduced motion: the scene holds still', Buffer.compare(a, c) === 0); await ctx.close(); }
+  { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+    await p.goto(url + '#/events/cretaceous'); await p.waitForTimeout(1200);
+    ok('reduced motion: a painting opens at rest, its beats as numbered marks beside its label', await p.locator('.plate.still .plate-frame.done').count() === 1 && await p.locator('.plate-mark').count() === 3 && await p.locator('.plate-cap').count() === 0);
+    await ctx.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 });

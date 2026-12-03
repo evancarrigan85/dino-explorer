@@ -114,7 +114,7 @@ const events = fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(f => f.endsWi
   const e = JSON.parse(fs.readFileSync(path.join(evDir, f), 'utf8')), tgt = prefix[e.kind] + e.id;
   const papers = Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, doi: r.doi, title: r.title, journal: r.journal, year: r.year, authors: r.authors }));
   if (!shown('event:' + e.id)) { gated.push('event:' + e.id); return null; }
-  return { id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text, f: e.f, w: e.w, h: e.h, model: e.model, prompt: e.prompt, differs: e.differs, papers, check: check('event:' + e.id), at: placeOf(e.id) };
+  return { id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text, f: e.f, w: e.w, h: e.h, model: e.model, prompt: e.prompt, differs: e.differs, sentence: e.sentence, beats: e.beats, papers, check: check('event:' + e.id), at: placeOf(e.id) };
 }).filter(Boolean).sort((a, b) => b.t - a.t) : [];
 fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
 console.log('content: ' + events.length + ' painted events');

@@ -39,7 +39,7 @@
   "must": [
    "(documented) a broad, shallow, slow river, brownish-green, braided around a pale sandbank island",
    "(documented) a low, level far bank of pale sand and reddish sandstone; a wide, flat near shore of sand and small pebbles",
-   "(inferred) a few tall conifers related to monkey-puzzle trees (straight bare trunks, branches in tiers near the top) spaced along the far bank, and drift logs in the water",
+   "(inferred) a few tall conifers related to monkey-puzzle trees (straight bare trunks, branches in tiers near the top) on the banks and the older bars, and drift logs in the water",
    "(inferred) low leafy shrubs and small plants at the water’s edge; a few ferns",
    "(documented) Spinosaurus at the water’s edge: a long, low theropod with short hind legs, a long narrow crocodile-like snout, a tall sail, and a deep paddle-like tail",
    "(documented) a giant two-legged meat-eater with a long, deep skull, short three-fingered arms and a long tail held level, on the far bank",
@@ -51,6 +51,7 @@
    "Sizes: Spinosaurus is about 17 m long; monkey-puzzle trees stand roughly 25-40 m tall"
   ],
   "must_not": [
+   "trees standing in a straight, evenly spaced row, as if planted",
    "grass or grassland, palm trees, cycads, broadleaf forest, flowers in bloom, cliffs, mountains, volcanoes",
    "What could not yet exist then, so must not be painted: NO grass or grassland."
   ],
@@ -737,7 +738,7 @@
   "context": "A sheet of four separate plants, cut out to be scattered over the ground of a 3D scene seen from the sky (the trees there are made separately). There is no landscape on purpose, and the background is empty. Judge only the plants.",
   "must": [
    "Four separate plants: a low, rounded, leafy shrub; a clump of ferns; a small low plant from the water's edge; a more open, spreading low shrub",
-   "Every plant is of a kind that could grow there then. The place's plants: a few tall conifers related to monkey-puzzle trees (straight bare trunks, branches in tiers near the top) spaced along the far bank; low leafy shrubs and small plants at the water’s edge; a few ferns"
+   "Every plant is of a kind that could grow there then. The place's plants: a few tall conifers related to monkey-puzzle trees (straight bare trunks, branches in tiers near the top) in loose groups on the banks; low leafy shrubs and small plants at the water’s edge; a few ferns"
   ],
   "must_not": [
    "grass or grassland, palm trees, cycads, broadleaf forest, flowers in bloom, cliffs, mountains, volcanoes",
@@ -1085,7 +1086,7 @@
   "kind": "event",
   "title": "The asteroid",
   "file": "painted/events/cretaceous.jpg",
-  "sha": "71e1163637e9",
+  "sha": "355a41e3e677",
   "t": 66,
   "style": "knight",
   "version": {
@@ -1099,96 +1100,122 @@
    "For months, perhaps two years, almost nothing can grow.",
    "Plants die, then the plant-eaters, then the hunters.",
    "The sky clears on a different world.",
-   "Three in four species are gone , every dinosaur except the birds.."
+   "Three in four species are gone , every dinosaur except the birds..",
+   "The focal point (imagined, but it must not add to the evidence): The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.",
+   "The figure: On the bare branch in the near left corner, a few small birds, seen from behind, looking out towards the light, just as we are: small modern-looking birds of the Cretaceous, like waders or small ducks, no teeth, no long tails. Small, not posed, ordinary."
   ],
   "must_not": [
    "nothing from a later or earlier time",
-   "text, labels, arrows or map lines"
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+   "anything the brief rules out: Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running."
   ],
-  "differs": "The picture shows the exact moment the asteroid hit, before the dust blocked the sun. We do not know exactly which animals were swimming nearby when it struck.",
+  "differs": "Under review.",
   "model": "gemini-3-pro-image",
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The time of day (dusk), the viewpoint, the clouds, and the birds on the branch are the artist's. Which way the rock came in, and how it looked in the seconds before it hit, are not known in this detail.",
   "review": {
    "items": [
     {
      "item": "A rock about 10 km wide is falling towards the shallow sea that covers the Yucatán.",
      "kind": "must",
-     "verdict": "consistent",
-     "why": "The impact blast is visible in a shallow sea, though the rock itself is obscured."
+     "verdict": "shown",
+     "why": "A massive glowing object is depicted falling towards a coastal landscape."
     },
     {
      "item": "The blast is felt around the world; molten rock rains back down and sets forests alight.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "Depicts the exact moment of impact before global fallout occurs."
+     "why": "The image shows the moment before impact; the aftermath is not visible."
     },
     {
      "item": "Soot and dust block the Sun.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "The dust cloud has not yet spread."
+     "why": "This is a post-impact event not shown in this pre-impact scene."
     },
     {
      "item": "For months, perhaps two years, almost nothing can grow.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "This is a snapshot of the initial strike."
+     "why": "Future event relative to the depicted moment."
     },
     {
      "item": "Plants die, then the plant-eaters, then the hunters.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "The extinction sequence happens after this moment."
+     "why": "Future event relative to the depicted moment."
     },
     {
      "item": "The sky clears on a different world.",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "Shows the beginning of the event."
+     "why": "Future event relative to the depicted moment."
     },
     {
      "item": "Three in four species are gone , every dinosaur except the birds..",
      "kind": "must",
      "verdict": "cannot_tell",
-     "why": "The mass extinction has not yet occurred."
+     "why": "Future event relative to the depicted moment."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The bright meteor is in the upper right, illuminating clouds and reflecting on the water."
+    },
+    {
+     "item": "The figure: On the bare branch in the near left corner, a few small birds, seen from behind, looking out towards the light, just as we are: small modern-looking birds of the Cretaceous, like waders or small ducks, no teeth, no long tails. Small, not posed, ordinary.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Four small, modern-looking birds sit on a branch lower left, facing the light."
     },
     {
      "item": "nothing from a later or earlier time",
      "kind": "must_not",
      "verdict": "consistent",
-     "why": "Flora and fauna appear appropriate for the late Cretaceous."
+     "why": "No obvious anachronisms are present."
     },
     {
      "item": "text, labels, arrows or map lines",
      "kind": "must_not",
      "verdict": "consistent",
-     "why": "None are present."
+     "why": "The image contains no text or graphic overlays."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The birds have generic plumage not tied to a specific modern species."
+    },
+    {
+     "item": "anything the brief rules out: Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The scene is calm and quiet, with no panic or impact effects shown yet."
     },
     {
      "item": "does the picture follow the version of the science above?",
      "kind": "version",
      "verdict": "consistent",
-     "why": "Accurately portrays the initial impact in a shallow sea environment."
+     "why": "It accurately depicts the requested 'last quiet moment' before the extinction event."
     }
    ],
-   "other_errors": [
-    "Foreground shadows do not align with the intense light of the impact blast."
-   ],
+   "other_errors": [],
    "emotion": {
     "wonder": 4,
     "life": 3,
-    "light": 3,
+    "light": 4,
     "clarity": 4,
     "story": 4
    },
-   "emotion_notes": "The massive horizon blast creates scale, though the foreground feels disconnected from the event.",
-   "raise_it": "Adjust foreground lighting to reflect the intense flash, and show early reactions from fauna.",
-   "style": "Successfully mimics Knight's warm, oil-painted realism.",
-   "differs": "The picture shows the exact moment the asteroid hit, before the dust blocked the sun. We do not know exactly which animals were swimming nearby when it struck.",
-   "status": "fix",
-   "emotion_avg": 3.6,
+   "emotion_notes": "The contrast between the serene landscape and the impending doom creates a strong sense of awe.",
+   "raise_it": "Slightly enhance the dramatic lighting to emphasize the finality of the moment.",
+   "style": "Successfully captures Knight's calm realism and warm oil painting aesthetic.",
+   "differs": "The exact appearance of the asteroid and these specific birds are the artist's guess.",
+   "status": "pass",
+   "emotion_avg": 3.8,
    "reviewer": "gemini-3.1-pro-preview",
-   "date": "2026-11-25",
-   "candidate": "tools/paint/candidates/events/cretaceous-3.jpg"
+   "date": "2026-12-02"
   }
  },
  "event:devonian": {

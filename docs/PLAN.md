@@ -1185,6 +1185,17 @@ ruins”, then “Yeah interesting structures today etc”): a new Finds lane, �
 and why it is not Atlantis), Meteor Crater (coesite, 1960), the Grand Canyon (70 vs 5–6 million years, still argued), the Giant’s
 Causeway (cooling cracks, cornflour) and Devils Tower, Bear Lodge (its nations’ names; how it formed still open). 13 verified papers.
 Next candidates once papers are found: Uluru and Kata Tjuta, the Yonaguni “monument”, the hand axes of the Richat.
+**Done 2 Dec — paintings that tell a story, opened as plates** (Evan, with $30 of painting credit: “an evocative, principled approach …
+rooted in actual painting and techniques that are renowned for evoking feeling … the paintings have to tell a story … a beautiful
+pop-up scene”): `docs/ART.md` › How a painting tells a story — eight questions every painting answers before it is painted (one
+sentence; the pregnant moment, Lessing; one focal contrast, Caravaggio and Rembrandt; the eye's path, Claude; repoussoir and aerial
+perspective; a figure seen from behind, Friedrich, inside Bruegel's world landscape; one light; the tie to us), set down per painting
+in `content/compositions/<id>.json` and turned into the prompt by `paint.py event-story`; the reviewer checks the figure and focal
+point too. Pilot: the asteroid, repainted at dusk in the seconds before impact, with birds — the dinosaurs that came through —
+watching from a branch (2 candidates, ~$0.27; passed review). In the app a painting now rises over the globe as a framed plate
+(`app/src/Plate.tsx`), its light comes up, the view travels to each of its three beats with a caption, then it rests beside a museum
+label; still for readers who ask for less motion. **Next:** with Evan's look at the pilot, compose and repaint the 26 event paintings
+the review keeps out (~$0.30 each with review), then the site paintings.
 
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)
 
