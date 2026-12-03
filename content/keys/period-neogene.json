@@ -1,0 +1,41 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Grazing animals",
+   "x": 0.08,
+   "y": 0.38,
+   "text": "Far off on the plain, very small."
+  },
+  {
+   "name": "Rock and acacia",
+   "x": 0.2,
+   "y": 0.5,
+   "text": "An outcrop and an acacia tree, near left."
+  },
+  {
+   "name": "Sadiman",
+   "x": 0.58,
+   "y": 0.12,
+   "text": "The volcano whose ash covered the plain."
+  },
+  {
+   "name": "The walkers",
+   "x": 0.63,
+   "y": 0.62,
+   "text": "Early humans, probably Australopithecus afarensis, about 1.2 to 1.5 m tall."
+  },
+  {
+   "name": "Footprints",
+   "x": 0.62,
+   "y": 0.92,
+   "text": "Found in 1978: an arch and a big toe in line, like yours."
+  },
+  {
+   "name": "Another volcano",
+   "x": 0.88,
+   "y": 0.22,
+   "text": "As painted; the evidence here names Sadiman."
+  }
+ ]
+}

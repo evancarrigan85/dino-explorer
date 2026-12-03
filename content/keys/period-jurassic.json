@@ -1,0 +1,47 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "A tree fern",
+   "x": 0.12,
+   "y": 0.5,
+   "text": "A shaggy trunk with a crown of lacy fronds."
+  },
+  {
+   "name": "Gallery forest",
+   "x": 0.25,
+   "y": 0.3,
+   "text": "A mix of conifers, ginkgos and tree ferns along the river."
+  },
+  {
+   "name": "Stegosaurus",
+   "x": 0.39,
+   "y": 0.4,
+   "text": "(The painting repeats the pair on the right here: a copy, not a second pair.)"
+  },
+  {
+   "name": "The open plain",
+   "x": 0.4,
+   "y": 0.6,
+   "text": "Ferns and low plants: there was no grass yet."
+  },
+  {
+   "name": "Diplodocus",
+   "x": 0.62,
+   "y": 0.6,
+   "text": "Among the longest animals that ever walked. (The painting shows them almost alike.)"
+  },
+  {
+   "name": "The river",
+   "x": 0.78,
+   "y": 0.62,
+   "text": "Its sands buried their bones: the Morrison Formation."
+  },
+  {
+   "name": "Stegosaurus",
+   "x": 0.92,
+   "y": 0.44,
+   "text": "A pair, with tall plates down the back and spikes on the tail."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Bare hills",
+   "x": 0.14,
+   "y": 0.3,
+   "text": "Grey and red rock with no plants at all."
+  },
+  {
+   "name": "A small fire",
+   "x": 0.07,
+   "y": 0.33,
+   "text": "Smoke from a fire, which needs plants to burn."
+  },
+  {
+   "name": "The first land plants",
+   "x": 0.14,
+   "y": 0.72,
+   "text": "A mix of tiny moss-like mats and leafless forked stems a few centimetres tall, like Cooksonia."
+  },
+  {
+   "name": "Sea scorpions",
+   "x": 0.62,
+   "y": 0.7,
+   "text": "Eurypterus, each about 20 to 30 cm long. (The painting shows them almost alike.)"
+  },
+  {
+   "name": "The lagoon and the open sea",
+   "x": 0.85,
+   "y": 0.35,
+   "text": "A shallow lagoon running out past a sandbar to the sea."
+  }
+ ]
+}

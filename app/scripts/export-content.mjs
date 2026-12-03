@@ -116,7 +116,8 @@ const events = fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(f => f.endsWi
   const brief = e.kind === 'period' ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'compositions', e.id + '.json'), 'utf8')) : null;
   const papers = Object.entries(refs).filter(([key, r]) => brief ? brief.sources.includes(key) : (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, doi: r.doi, title: r.title, journal: r.journal, year: r.year, authors: r.authors }));
   if (!shown('event:' + e.id)) { gated.push('event:' + e.id); return null; }
-  return { id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text, f: e.f, w: e.w, h: e.h, model: e.model, prompt: e.prompt, differs: e.differs, sentence: e.sentence, beats: e.beats, papers, check: check('event:' + e.id), at: brief ? brief.at : placeOf(e.id), place: brief ? brief.place : undefined, period: brief ? brief.period : undefined, essence: brief ? brief.essence : undefined, pano: e.pano };
+  return { id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text, f: e.f, w: e.w, h: e.h, model: e.model, prompt: e.prompt, differs: e.differs, sentence: e.sentence, beats: e.beats, papers, check: check('event:' + e.id), at: brief ? brief.at : placeOf(e.id), place: brief ? brief.place : undefined, period: brief ? brief.period : undefined, essence: brief ? brief.essence : undefined, pano: e.pano,
+    key: (f => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).key : undefined)(path.join(ROOT, 'content', 'keys', e.id + '.json')) };
 }).filter(Boolean).sort((a, b) => b.t - a.t) : [];
 fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
 console.log('content: ' + events.length + ' painted events');

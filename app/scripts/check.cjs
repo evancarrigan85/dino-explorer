@@ -268,6 +268,13 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.mouse.move(pic.x + pic.width / 2, pic.y + pic.height / 2); await p.mouse.down(); await p.mouse.move(pic.x + pic.width / 2 - 250, pic.y + pic.height / 2, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(300);
     const x1 = await p.locator('.plate-move').getAttribute('data-x');
     ok('periods: dragging the painting looks along the panorama', +x1 > +x0, x0 + ' → ' + x1);
+    { const n = require('../src/content/events.json').find(e => e.id === 'period-triassic').key.length, all = require('../src/content/events.json').filter(e => e.kind === 'period');
+      await p.getByRole('button', { name: /Key/ }).click(); await p.waitForTimeout(200);
+      const dots = await p.locator('.plate-key-dot').count(); await p.locator('.plate-key-dot').nth(3).hover(); await p.waitForTimeout(150);
+      const tip = await p.locator('.plate-key-tip').innerText().catch(() => ''), list = await p.locator('.plate-key-list li').count();
+      ok('periods: every plate has a numbered key; “Key” shows a dot for each creature and plant, a hover names it, and the glossary lists them all',
+        all.every(e => e.key && e.key.length >= 4 && e.key.every(k => k.name && k.text && k.x >= 0 && k.x <= 1 && k.y >= 0 && k.y <= 1)) && dots === n && list === n && tip.length > 10, JSON.stringify({ dots, n, list, tip }));
+      await p.getByRole('button', { name: /Hide the key/ }).click(); }
     await p.getByRole('button', { name: /Widen to the whole panorama/ }).click(); await p.waitForTimeout(400);
     ok('periods: “Widen” shows the whole panorama at once', await p.locator('.plate-frame.wide').count() === 1 && await p.locator('.plate.has-wide').count() === 1);
     await ctx.close(); }

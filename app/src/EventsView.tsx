@@ -6,7 +6,7 @@ import { Plate } from './Plate';
 import events from './content/events.json';
 import type { Check } from './Checked';
 
-export interface PaintedEvent { id: string; kind: 'period' | 'extinction' | 'crisis' | 'drift' | 'story'; place?: string; period?: string; essence?: string; pano?: { core: [number, number] }; title: string; t: number; text: string; f: string; w: number; h: number;
+export interface PaintedEvent { id: string; kind: 'period' | 'extinction' | 'crisis' | 'drift' | 'story'; place?: string; period?: string; essence?: string; pano?: { core: [number, number] }; key?: { name: string; x: number; y: number; text: string }[]; title: string; t: number; text: string; f: string; w: number; h: number;
   model: string; prompt: string; differs: string; check: Check; at?: [number, number]; sentence?: string; beats?: { x: number; y: number; z: number; label: string; text: string }[]; papers: { key: string; doi: string; title: string; journal: string; year: number; authors: string[] }[] }
 const ALL = events as PaintedEvent[];
 const GROUPS: [PaintedEvent['kind'], string, string][] = [

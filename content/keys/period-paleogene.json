@@ -1,0 +1,35 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Warm forest",
+   "x": 0.15,
+   "y": 0.4,
+   "text": "A mix of broad-leaved trees, laurels, palms and climbers."
+  },
+  {
+   "name": "Darwinius",
+   "x": 0.38,
+   "y": 0.52,
+   "text": "An early primate the size of a small cat, with grasping hands."
+  },
+  {
+   "name": "The crater lake",
+   "x": 0.55,
+   "y": 0.35,
+   "text": "Still, deep water: animals that sank into it were kept whole."
+  },
+  {
+   "name": "Eurohippus",
+   "x": 0.62,
+   "y": 0.62,
+   "text": "An early horse no bigger than a fox, with four toes on its front feet."
+  },
+  {
+   "name": "Shore plants",
+   "x": 0.8,
+   "y": 0.6,
+   "text": "A mix of palms, ferns and reeds at the water’s edge."
+  }
+ ]
+}

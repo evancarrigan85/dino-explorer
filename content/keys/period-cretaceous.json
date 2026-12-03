@@ -1,0 +1,35 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Conifer forest",
+   "x": 0.12,
+   "y": 0.4,
+   "text": "A mix of conifers and ginkgos, with ferns and horsetails beneath."
+  },
+  {
+   "name": "Microraptor",
+   "x": 0.37,
+   "y": 0.38,
+   "text": "Crow-sized, with long flight feathers on its arms and its legs, glossy black."
+  },
+  {
+   "name": "The volcano",
+   "x": 0.55,
+   "y": 0.22,
+   "text": "Ash from volcanoes like this buried the lakesides, keeping even feathers."
+  },
+  {
+   "name": "Sinosauropteryx",
+   "x": 0.62,
+   "y": 0.68,
+   "text": "About a metre long, most of it tail: reddish-brown above, pale below, a striped tail."
+  },
+  {
+   "name": "Early flowers",
+   "x": 0.85,
+   "y": 0.75,
+   "text": "A few small early flowering plants by the water."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Club-moss forest",
+   "x": 0.12,
+   "y": 0.4,
+   "text": "A mix of giant club-mosses, giant horsetails and tree ferns over dark water."
+  },
+  {
+   "name": "Giant club-moss trees",
+   "x": 0.38,
+   "y": 0.35,
+   "text": "Lepidodendron and Sigillaria: tall trunks patterned with diamond-shaped scales."
+  },
+  {
+   "name": "Giant horsetails",
+   "x": 0.55,
+   "y": 0.62,
+   "text": "Calamites: jointed stems with whorls of needle leaves."
+  },
+  {
+   "name": "The hollow stump",
+   "x": 0.69,
+   "y": 0.62,
+   "text": "A broken Sigillaria stump; at Joggins reptiles were found inside stumps like this."
+  },
+  {
+   "name": "Hylonomus",
+   "x": 0.665,
+   "y": 0.53,
+   "text": "About 20 cm long: one of the oldest known reptiles."
+  },
+  {
+   "name": "Flood sand",
+   "x": 0.88,
+   "y": 0.75,
+   "text": "Fresh sand around standing trunks, burying them where they stand."
+  }
+ ]
+}

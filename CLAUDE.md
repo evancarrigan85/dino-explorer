@@ -336,6 +336,9 @@ builds, passes the checks and has been looked at.
   unchanged core), `event-patch` (a correction in one window of the panorama), `choose-event`, then `beats` (re-run after every choose:
   it overwrites the json), then `review_art.py review`. `pano.core` says where the core lies; the plate (`app/src/Plate.tsx`) opens on a
   16:9 window and widens to the whole strip. People never before 4 Ma (`era_rules`).
+  **Every plate has a numbered key** (`content/keys/<id>.json`: name, x, y, text, placed by eye, names only from the brief; small or busy
+  areas grouped as “a mix of …”): “◎ Key” shows numbered dots that name themselves on hover or tap, and “In the painting” lists them.
+  Re-place the key whenever a painting is chosen again.
   **The preflight and the composition gate** (`tools/composition_gate.py`, `docs/ART.md` › Preflight and gate; the preflight holds a
   brief before any paid call: sources, story, sizes, `anatomy`, wings, era words; Evan, 3 Dec: “we need a composition gate to avoid these oversights”): `choose-event`
   refuses a period painting unless its brief gives sizes, the picture has no stamped copies (a free machine check) and, for the

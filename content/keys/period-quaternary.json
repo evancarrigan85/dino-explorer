@@ -1,0 +1,41 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Grassland and shrubs",
+   "x": 0.15,
+   "y": 0.6,
+   "text": "The drier ground beside the lake."
+  },
+  {
+   "name": "The lake",
+   "x": 0.35,
+   "y": 0.4,
+   "text": "Now the white gypsum desert of White Sands."
+  },
+  {
+   "name": "Mammoths",
+   "x": 0.63,
+   "y": 0.31,
+   "text": "Far along the shore. (The painting shows two herds almost alike.)"
+  },
+  {
+   "name": "The walkers",
+   "x": 0.66,
+   "y": 0.58,
+   "text": "A grown-up and a child, about 22,000 years ago."
+  },
+  {
+   "name": "A giant ground sloth",
+   "x": 0.86,
+   "y": 0.46,
+   "text": "Its tracks lie among the people’s; the brief had it far off, the painting brings it near."
+  },
+  {
+   "name": "Footprints",
+   "x": 0.64,
+   "y": 0.88,
+   "text": "Many of the prints here are of children and teenagers."
+  }
+ ]
+}

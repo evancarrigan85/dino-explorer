@@ -1,0 +1,41 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "The bare shore",
+   "x": 0.3,
+   "y": 0.22,
+   "text": "Rock and sand: no plant bigger than a thin crust had reached the land."
+  },
+  {
+   "name": "Shells on a rocky ledge",
+   "x": 0.22,
+   "y": 0.56,
+   "text": "A mix of brachiopods, bryozoans and sea lilies."
+  },
+  {
+   "name": "Nautiloids",
+   "x": 0.38,
+   "y": 0.6,
+   "text": "Swimmers in long, straight, cone-shaped shells. (The painting shows them almost alike.)"
+  },
+  {
+   "name": "Isotelus",
+   "x": 0.6,
+   "y": 0.8,
+   "text": "A trilobite: a smooth, broad, oval shell, some longer than your arm."
+  },
+  {
+   "name": "Sea lilies",
+   "x": 0.77,
+   "y": 0.7,
+   "text": "Crinoids: a cup of feathery arms on a long jointed stalk."
+  },
+  {
+   "name": "The shelly floor",
+   "x": 0.42,
+   "y": 0.88,
+   "text": "A mix of brachiopod shells, fan- and twig-shaped bryozoans and horn corals."
+  }
+ ]
+}

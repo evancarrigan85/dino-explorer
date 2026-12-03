@@ -1,0 +1,35 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Red plain",
+   "x": 0.1,
+   "y": 0.45,
+   "text": "Red mud and long dry seasons in the middle of Pangaea."
+  },
+  {
+   "name": "Conifers",
+   "x": 0.2,
+   "y": 0.55,
+   "text": "Walchia-like: narrow, with branches in tiers of needle leaves."
+  },
+  {
+   "name": "Horsetails",
+   "x": 0.47,
+   "y": 0.78,
+   "text": "Calamites, along the water."
+  },
+  {
+   "name": "Dimetrodon",
+   "x": 0.55,
+   "y": 0.62,
+   "text": "A hunter up to about 3 metres long, with a sail on its back; nearer to mammals than to dinosaurs."
+  },
+  {
+   "name": "Pond-side plants",
+   "x": 0.75,
+   "y": 0.55,
+   "text": "A mix of horsetails, tree ferns and seed ferns: the wet spots where the old forest plants hung on."
+  }
+ ]
+}

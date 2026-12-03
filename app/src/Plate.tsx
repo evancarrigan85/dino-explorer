@@ -24,6 +24,7 @@ export function Plate({ e, onClose }: { e: PaintedEvent; onClose: () => void }) 
   const [stage, setStage] = useState(still || !beats.length ? beats.length : -1), [paused, setPaused] = useState(false), [closing, setClosing] = useState(false);
   const [wide, setWide] = useState(false), [free, setFree] = useState<View | null>(null), [grab, setGrab] = useState(false);
   const [box, setBox] = useState<[number, number]>([0, 0]);
+  const key = e.key || [], [showKey, setShowKey] = useState(false), [hl, setHl] = useState<number | null>(null);   // the painting's key (Evan, 3 Dec)
   const timer = useRef(0), wt = useRef(0), shut = useRef<HTMLButtonElement>(null), pic = useRef<HTMLDivElement>(null);
   const close = () => { if (still) return onClose(); setClosing(true); setTimeout(onClose, 420); };
   const go = (s: number) => { setFree(null); setStage(s); };
@@ -102,6 +103,10 @@ export function Plate({ e, onClose }: { e: PaintedEvent; onClose: () => void }) 
             <img src={e.f} alt={'A painting of ' + e.title} draggable={false} />
             {done && beats.map((x, i) => <button key={i} className="plate-mark" style={{ left: x.x * 100 + '%', top: x.y * 100 + '%' }}
               onClick={() => { setPaused(false); go(i); }} aria-label={`${i + 1}: ${x.label}`}>{i + 1}</button>)}
+            {done && key.map((k, i) => (showKey || hl === i) && <button key={'k' + i} className={'plate-key-dot' + (hl === i ? ' on' : '')} style={{ left: k.x * 100 + '%', top: k.y * 100 + '%' }}
+              onMouseEnter={() => setHl(i)} onMouseLeave={() => setHl(null)} onFocus={() => setHl(i)} onBlur={() => setHl(null)}
+              onPointerDown={ev => ev.stopPropagation()} onClick={() => setHl(h => h === i ? null : i)} aria-label={`${i + 1}: ${k.name}. ${k.text}`}>
+              {i + 1}{hl === i && <span className={'plate-key-tip' + (k.x > 0.7 ? ' left' : '')}><b>{k.name}</b>{k.text}</span>}</button>)}
           </div>
           {touring && b && <div className="plate-cap on-pic" key={stage} aria-live="polite">{cap(b)}</div>}
           {done && pano && !free && !wide && <p className="plate-hint">Drag to look around · the land runs on {e.pano!.core[0] <= 0 ? "to the right" : e.pano!.core[1] >= 1 ? "to the left" : "both ways"}</p>}
@@ -120,6 +125,7 @@ export function Plate({ e, onClose }: { e: PaintedEvent; onClose: () => void }) 
             <button className="txt" onClick={() => go(beats.length)}>See it whole</button>
           </> : done ? <>
             {beats.length > 0 && <button className="txt" onClick={() => { setPaused(false); go(0); }}>▶ Look again, step by step</button>}
+            {key.length > 0 && <button className="txt" onClick={() => setShowKey(k => !k)} aria-pressed={showKey}>{showKey ? 'Hide the key' : `◎ Key · ${key.length}`}</button>}
             {pano && <button className="txt widen" onClick={() => { setFree(null); setWide(w => !w); }} aria-pressed={wide}>{wide ? '⟷ Back to the window' : '⟷ Widen to the whole panorama'}</button>}
           </> : null}
         </div>}
@@ -131,6 +137,9 @@ export function Plate({ e, onClose }: { e: PaintedEvent; onClose: () => void }) 
         {e.essence && <p className="plate-essence"><b>The period:</b> {e.essence}</p>}
         <p>{e.text}</p>
         {beats.length > 0 && <ol className="plate-beats">{beats.map((x, i) => <li key={i}><button className="link" onClick={() => { go(i); setPaused(true); }}><b>{x.label}.</b></button> {x.text}</li>)}</ol>}
+        {key.length > 0 && <><h3>In the painting</h3><ol className="plate-key-list">{key.map((k, i) => <li key={i} className={hl === i ? 'on' : ''}
+          onMouseEnter={() => done && setHl(i)} onMouseLeave={() => setHl(null)}><button className="link" onClick={() => { if (!done) go(beats.length); setHl(i); if (pano) setFree(clampV({ x: k.x, y: k.y, z: 1.6 })); }}><b>{k.name}.</b></button> {k.text}</li>)}</ol>
+          <p className="plate-key-note">Placed by eye on the painting; every name comes from its brief.</p></>}
         <p className="differs"><b>Where the painting is the artist’s:</b> {e.differs}</p>
         <Checked c={e.check} />
         <p className="credit">Painted by AI ({e.model === 'gemini-3-pro-image' ? 'Google’s Gemini 3 Pro Image' : e.model}) in the manner of Charles R. Knight{e.beats ? ', composed from a brief that sets its story, light and viewpoint' : ''}{pano ? '; its centre was painted first, then widened to each side from the brief’s words for what lay there, each join checked by measure' : ''}, from the words above.</p>

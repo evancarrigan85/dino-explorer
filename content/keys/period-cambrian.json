@@ -1,0 +1,41 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "The reef cliff",
+   "x": 0.1,
+   "y": 0.35,
+   "text": "A tall underwater cliff of limestone reef, crusted with sponges."
+  },
+  {
+   "name": "Sponges",
+   "x": 0.17,
+   "y": 0.66,
+   "text": "Tall cup and vase shapes, the commonest big animals on this sea floor."
+  },
+  {
+   "name": "A radiodont",
+   "x": 0.51,
+   "y": 0.15,
+   "text": "A hunter about half a metre long, with swimming flaps and spiny grasping arms."
+  },
+  {
+   "name": "Metaspriggina",
+   "x": 0.66,
+   "y": 0.28,
+   "text": "An early fish, no longer than a finger."
+  },
+  {
+   "name": "The crowded sea floor",
+   "x": 0.45,
+   "y": 0.82,
+   "text": "A mix of Marrella, Waptia, Hallucigenia, worms and burrows."
+  },
+  {
+   "name": "A mud flow",
+   "x": 0.88,
+   "y": 0.5,
+   "text": "A cloud of mud sliding over the sea floor: flows like this buried these animals and kept them."
+  }
+ ]
+}

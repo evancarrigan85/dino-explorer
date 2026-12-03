@@ -1,0 +1,29 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Archaeopteris forest",
+   "x": 0.2,
+   "y": 0.35,
+   "text": "Among the first true trees: conifer-shaped, with flat, fern-like leafy branches."
+  },
+  {
+   "name": "Undergrowth",
+   "x": 0.25,
+   "y": 0.78,
+   "text": "A mix of low ferny plants, leafless forked plants and fallen branches."
+  },
+  {
+   "name": "The river",
+   "x": 0.7,
+   "y": 0.35,
+   "text": "Winding across a warm plain near the equator, now Arctic Canada."
+  },
+  {
+   "name": "Tiktaalik",
+   "x": 0.82,
+   "y": 0.66,
+   "text": "A fish up to about 2.7 metres long with a neck and strong front fins. (Its back fin is painted like a foot.)"
+  }
+ ]
+}

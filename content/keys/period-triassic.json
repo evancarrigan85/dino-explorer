@@ -1,0 +1,41 @@
+{
+ "note": "Placed by eye on the painting as published; names from its brief.",
+ "key": [
+  {
+   "name": "Fallen logs",
+   "x": 0.12,
+   "y": 0.53,
+   "text": "Logs caught where the river bends; buried logs like these became the Petrified Forest."
+  },
+  {
+   "name": "Tall conifers",
+   "x": 0.3,
+   "y": 0.3,
+   "text": "Some more than 30 metres high."
+  },
+  {
+   "name": "Undergrowth",
+   "x": 0.35,
+   "y": 0.86,
+   "text": "A mix of cycads, tree ferns, ferns and horsetails."
+  },
+  {
+   "name": "A phytosaur",
+   "x": 0.6,
+   "y": 0.62,
+   "text": "About 6 metres long: crocodile-like, but a different, extinct kind of reptile."
+  },
+  {
+   "name": "An aetosaur",
+   "x": 0.6,
+   "y": 0.82,
+   "text": "About 3 metres long: a low, armoured plant-eater."
+  },
+  {
+   "name": "Logs on the sandbar",
+   "x": 0.68,
+   "y": 0.55,
+   "text": "Giant conifer logs, washed down by the river."
+  }
+ ]
+}

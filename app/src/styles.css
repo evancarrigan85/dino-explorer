@@ -32,6 +32,16 @@ a { color: var(--link); }
 /* one transform, translate then scale, eased together: every frame between two views still covers the frame */
 .plate-move { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 3.2s cubic-bezier(.45, 0, .25, 1), filter 1.6s ease; will-change: transform; }
 .plate-move .plate-mark { transform: scale(calc(1 / var(--z, 1))); }
+.plate-move .plate-key-dot { transform: scale(calc(1 / var(--z, 1))); }
+.plate-key-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border-radius: 50%; border: 1.5px solid #2e2112; background: rgba(246, 238, 221, 0.9);
+  color: #2e2112; font: 600 0.7rem/1 Georgia, serif; cursor: pointer; z-index: 2; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); transition: background 0.15s; }
+.plate-key-dot.on, .plate-key-dot:hover { background: var(--gold); z-index: 3; }
+.plate-key-tip { position: absolute; left: 28px; top: -6px; width: max-content; max-width: 240px; padding: 8px 11px; border-radius: 3px; background: rgba(24, 19, 13, 0.94); color: #f6eedd;
+  font: 400 0.8rem/1.35 system-ui, sans-serif; text-align: left; pointer-events: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+.plate-key-tip.left { left: auto; right: 28px; }
+.plate-key-tip b { display: block; font: italic 600 0.92rem/1.2 Georgia, serif; color: var(--gold); margin-bottom: 2px; }
+.plate-key-list { padding-left: 1.4em; } .plate-key-list li { margin: 3px 0; border-radius: 2px; } .plate-key-list li.on { background: rgba(201, 162, 74, 0.18); }
+.plate-key-note { font-size: 0.78rem; opacity: 0.75; }
 .plate-pic { cursor: grab; touch-action: none; } .plate-pic.grab { cursor: grabbing; } .plate-pic.grab .plate-move { transition: filter 1.6s ease; }
 .plate-hint { position: absolute; right: 16px; bottom: 12px; margin: 0; padding: 5px 12px; border-radius: 14px; background: rgba(8, 7, 6, 0.62); color: #f6eedd; font: 0.8rem system-ui, sans-serif; pointer-events: none; animation: plate-cap 0.8s 0.8s ease both; }
 /* the whole panorama in a strip under the frame, with the window on it */
