@@ -709,14 +709,20 @@ def _next(d, eid):
     return max(ns, default=0) + 1
 
 
+def _preflight(eid):
+    """the preflight (tools/composition_gate.py): nothing is spent on a brief that is not ready"""
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import composition_gate; composition_gate.preflight_or_stop(eid)
+
+
 def event_story(eid, n, pro):
+    _preflight(eid)
     b, c = event_brief(eid), composition(eid)
     text = '\n'.join(['A painting for a natural-history museum: %s, %s.' % (b['title'], when_words(b['t'])), KNIGHT, STORY,
                       ('The place and the moment, from the scientific evidence: ' if c.get('kind') == 'period' else 'What happened, from the scientific evidence: ') + b['text'],
                       'The story of this picture, in one sentence: ' + c['sentence'],
                       'The moment: ' + c['moment'], 'Viewpoint: ' + c['view'], 'Light and dark: ' + c['values'],
                       'The focal point: ' + c['focal'], 'The eye\'s path: ' + c['path'], 'Depth: ' + c['depth'],
-                      'Someone to stand beside: ' + c['figure'], 'Light: ' + c['light'], 'Colour: ' + c['palette'],
+                      'Someone to stand beside: ' + c['figure'], 'Their bodies, limbs and feet: ' + c.get('anatomy', ''), 'Light: ' + c['light'], 'Colour: ' + c['palette'],
                       'Feeling: ' + c['feeling'],
                       ('The essence of this period, which the whole picture should carry: ' + c['essence']) if c.get('essence') else '',
                       'Show only what the evidence and this brief describe: the land, coasts, plants and life of THAT time, not today\'s; '
@@ -739,6 +745,7 @@ def event_story(eid, n, pro):
 def event_fix(eid, k, fix, pro=True):
     """Correct an event painting where it breaks a rule or the evidence (a signature, a modern bird's markings): the painting and
     plain instructions go back to the model, which changes only those things. A new candidate, looked at and reviewed like any other."""
+    _preflight(eid)
     if not fix: sys.exit('say what to correct: --fix "..."')
     d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
     text = '\n'.join(['The attached oil painting shows %s. Correct ONLY these things, and keep everything else exactly as it is — the '
@@ -829,6 +836,7 @@ def _wing_kept(eid, core, side, c, pro):
 
 
 def event_pano(eid, k, pro=True):
+    _preflight(eid)
     c = composition(eid); d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
     if not c.get('wings'): sys.exit('the brief has no wings: content/compositions/%s.json' % eid)
     core = Image.open(src).convert('RGB'); W, H = core.size
@@ -862,6 +870,7 @@ def event_patch(eid, k, at, fix, pro=True):
     cannot reach). A core-sized window centred at `at` (fraction of the panorama's width) goes to the model with the correction;
     its answer is colour-matched to the window and blended back over PANO_BLEND at each side, and refused unless the blend bands
     still agree with the panorama (PANO_DRIFT). A new candidate with the same `pano`, looked at and reviewed like any other."""
+    _preflight(eid)
     from PIL import ImageStat
     if not fix: sys.exit('say what to correct: --fix "..."')
     d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))

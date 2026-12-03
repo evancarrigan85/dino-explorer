@@ -6,6 +6,7 @@ stamped Stegosaurus pairs, a fish's fin painted as a heel and sizes nobody check
   3. the review: it was made against the checklist that asks about copies, bodies and feet, and sizes, and it did not fail.
 
     ~/.venvs/dino/bin/python -I tools/composition_gate.py period-jurassic [picture.jpg]   # one brief (and a candidate)
+    ~/.venvs/dino/bin/python -I tools/composition_gate.py --preflight                      # every brief: may it be painted?
     ~/.venvs/dino/bin/python -I tools/composition_gate.py --all                            # every period plate as published
 """
 import json, os, re, sys
@@ -68,8 +69,44 @@ def gate(eid, pic=None, quiet=False):
     return probs
 
 
+# ── the preflight: before any money is spent on a painting (Evan, 3 Dec: "a preflight process prior to generation too") ──
+NEED = ('place', 't', 'at', 'essence', 'sentence', 'moment', 'view', 'focal', 'figure', 'light', 'palette', 'feeling', 'imagined', 'beats', 'sources')
+ERA = [(100, r'\bpalms?\b|palm-like|palm trees?'), (130, r'\bflowers?\b|flowering'), (60, r'\bgrass(es|land)?\b'), (4, r'\bpeople\b|\bhumans?\b|\bperson\b')]
+
+
+def preflight(eid):
+    """what must be true of a brief before it is painted, fixed, patched or widened; [] when it may go"""
+    f = os.path.join(ROOT, 'content', 'compositions', eid + '.json')
+    if not os.path.exists(f): return []                                # not a composed painting: its own rules apply
+    c = json.load(open(f)); out = ['the brief has no %s' % k for k in NEED if not c.get(k) and (c.get('kind') == 'period' or k not in ('place', 't', 'at', 'essence', 'sources'))]
+    if c.get('kind') == 'period' and not (c.get('wings') or {}).get('left') or c.get('kind') == 'period' and not (c.get('wings') or {}).get('right'):
+        out.append('a period brief needs both wings')
+    refs = json.load(open(os.path.join(ROOT, 'tools', 'source', 'refs.json')))
+    keys = set(refs) if isinstance(refs, dict) else {r.get('key') for r in refs}
+    miss = [k for k in c.get('sources', []) if k not in keys]
+    if len(c.get('sources', [])) < 3: out.append('fewer than 3 sources')
+    if miss: out.append('sources not verified in refs.json: ' + ', '.join(miss))
+    if not SIZE.search(' '.join(c.get(k, '') for k in ('focal', 'text', 'depth'))): out.append('no size for what it shows (scale)')
+    if not c.get('anatomy'): out.append('no "anatomy": one line per animal shown on its body, limbs and feet (bodies and feet)')
+    words = ' '.join(str(c.get(k, '')) for k in ('focal', 'depth', 'moment', 'figure', 'view')) + ' ' + ' '.join((c.get('wings') or {}).values())
+    plain = re.sub(r'\b(?:no|not|never|nothing)\b[^.;:]*', ' ', words, flags=re.I)   # "no palms, no grass" is a rule, not a request
+    for before, pat in ERA:
+        if float(c.get('t', 0)) > before and re.search(pat, plain, re.I): out.append('names something its time could not have: ' + re.search(pat, plain, re.I).group(0))
+    return out
+
+
+def preflight_or_stop(eid):
+    p = preflight(eid)
+    if p:
+        print('  preflight %s: HELD\n    - ' % eid + '\n    - '.join(p))
+        if not os.environ.get('PREFLIGHT_OK'): sys.exit('nothing was spent. Fix the brief, or PREFLIGHT_OK="why" to say on the record why not')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a and a[0] == '--preflight':
+        bad = [e for e in sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content', 'compositions'))) if (lambda p: print('  %-24s %s' % (e, 'clear' if not p else 'HELD: ' + ' · '.join(p))) or p)(preflight(e))]
+        sys.exit(1 if bad else 0)
     if a and a[0] == '--all':
         bad = [e for e in sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'content', 'compositions')) if f.startswith('period-')) if gate(e)]
         sys.exit(1 if bad else 0)

@@ -122,7 +122,7 @@ def build():
             import re as _re     # sizes the brief gives, so scale is checked (Evan, 3 Dec: "is the scale right?")
             sizes = [x for x in _re.split(r'(?<=[.;])\s+', ' '.join(c.get(k, '') for k in ('text', 'focal', 'depth')))
                      if _re.search(r'\d[\d.,]*\s*(?:cm|m|metres?|centimetres?)\b|as long as|no bigger than|no longer than|the size of|[a-z]+-sized|longer than|a metre', x)]
-            reg['event:' + e['id']].update(must=sentences + ['The focal point (imagined, but it must not add to the evidence): ' + c['focal'], 'The figure: ' + c['figure']]
+            reg['event:' + e['id']].update(must=sentences + ['The focal point (imagined, but it must not add to the evidence): ' + c['focal'], 'The figure: ' + c['figure']] + (['Bodies, limbs and feet: ' + c['anatomy']] if c.get('anatomy') else [])
                                               + ['Sizes: every animal and person at its true size for its kind, beside the land and the others' + (': ' + ' '.join(dict.fromkeys(sizes)) if sizes else '.')],
                                               must_not=reg['event:' + e['id']]['must_not'] + ['an animal with the markings of one particular living species (e.g. a mallard drake\'s green head)',
                                                   'anything copied: two animals, people, trees, plants, mountains or groups alike in shape and pose, as if stamped (Evan, 3 Dec: "weird ai repeating is not good")',

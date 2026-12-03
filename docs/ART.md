@@ -146,6 +146,17 @@ zooms, widens it to the whole strip, or taps the strip below. Animals are shown 
 shows them; only people are the Friedrich figure seen from behind, and never before there were people (`era_rules`: no people before
 4 million years ago — the first Jurassic core put a man by the river).
 
+**Preflight and gate (Evan, 3 Dec 2026: “we need a composition gate to avoid these oversights … a preflight process prior to
+generation too”).** Copied animals, a fish's fin painted as a heel and sizes nobody checked all got through once, so two checks now
+stand either side of the paint (`tools/composition_gate.py`). *Before anything is spent* (`paint.py event-story`, `event-fix`,
+`event-patch`, `event-pano`) the **preflight** holds a brief that lacks any of: its place, time, map position and three verified
+sources; its story (essence, sentence, moment, view, focal, figure, light, palette, feeling, beats, what is imagined); a size for
+what it shows; an `anatomy` line on every animal's body, limbs and feet; both wings for a period; or that names something its time
+could not have (palms before 100 Ma, flowers before 130, grass before 60, people before 4; “no palms” is a rule, not a request).
+Every prompt carries `NO_COPY`. *Before a painting is chosen* (`choose-event`) the **gate** holds one whose picture has stamped
+copies (a machine check, free) or whose review did not cover copies, bodies and feet, and sizes. Each can be passed only with a
+reason on the record (`PREFLIGHT_OK`, `GATE_OK`). `composition_gate.py --preflight` and `--all` list what is held.
+
 ## The one rule
 
 **Rich, but bound by evidence.** Richness comes from texture, light, weather and the small true things a place is made
