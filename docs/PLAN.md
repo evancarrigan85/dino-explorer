@@ -1208,6 +1208,7 @@ inside the core erased the Triassic’s logs, so joins are at the edge only, wit
 through unchanged; `event-patch` corrects one window of a finished panorama and keeps the model’s raw answers so a refused
 try is not paid twice; the reviewer was being told the brief’s *feeling* was “ruled out” (it failed the Laetoli family’s
 tenderness) — now it is the aim.
+**Still to do on the periods** (Evan, 3 Dec: “weird ai repeating is not good … feet look like human heels … is the scale right?”; the Gemini credit ran out): correct the copies (Silurian sea scorpions, Ordovician nautiloids, Jurassic Diplodocus, Stegosaurus pair and tree ferns, White Sands mammoth herds), Tiktaalik’s foot-like back fin and the Laetoli bodies (shorter legs, longer arms) with `paint.py event-patch`; then re-review all twelve against the stricter checklist (copies, feet, sizes). Each fault is said on its plate until then. Then the 26 hidden events, the same way.
 
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)
 
