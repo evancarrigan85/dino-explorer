@@ -1,0 +1,50 @@
+{
+ "id": "period-permian",
+ "period": "permian",
+ "title": "The Permian: Dimetrodon’s Texas",
+ "t": 285,
+ "place": "north-central Texas (then near the equator, inside Pangaea)",
+ "text": "About 285 million years ago, north-central Texas lay near the equator in the middle of the joining supercontinent, Pangaea. It was a warm plain of red mud with long dry seasons, crossed by streams and dotted with ponds. As the climate dried, the wet coal forests were left in wet spots along the water, while conifers and seed ferns spread over drier ground. Here lived Dimetrodon, a hunter up to about 3 metres long with a tall sail on its back. It is not a dinosaur: it is a synapsid, closer kin to mammals, and to us, than to any dinosaur.",
+ "sentence": "On a red plain drying in the sun, a sail-backed hunter stands at a pond: not a dinosaur, but a far-off cousin of ours.",
+ "moment": "Late in the dry season, early morning: a Dimetrodon stands at the edge of a shrinking pond, its sail catching the first light.",
+ "view": "A high view from a low red bluff, as from a low-flying plane: the plain, its stream and ponds and the green lines of plants along them spread out below. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: the bluff in shadow in the near left. Middle: the red plain. Light: the ponds and the sail catching the low sun.",
+ "path": "From the shadowed bluff, along the green line of the stream, to the Dimetrodon at the pond, then out to the far ponds glinting on the horizon.",
+ "focal": "The Dimetrodon on the right third at the pond’s edge: a sprawling, four-legged animal with a long tail and a tall rounded sail on its back, its sail backlit by the low sun. About 3 metres long, small in the picture.",
+ "depth": "Along the stream and ponds: narrow green strips of horsetails (Calamites), tree ferns and seed ferns; on drier ground, scattered conifers (Walchia-like: narrow, with branches in tiers of needle-leaves) and low seed-fern shrubs over bare red mud. No grass, no flowers, no palms, no Glossopteris. Red earth with cracked mud.",
+ "figure": "The Dimetrodon, seen from the side or from behind, at the water’s edge.",
+ "light": "Early morning, sun low on the right; long shadows; the sail glowing.",
+ "palette": "Rust reds and ochres for the land; deep greens only along the water; pale warm sky.",
+ "feeling": "Warm, wide, quiet; a world beginning to dry.",
+ "tie": "Dimetrodon is not a dinosaur: it sits on our own branch of the tree of life, the synapsids, with mammals.",
+ "beats": [
+  {
+   "label": "Look at the land",
+   "text": "Red mud and long dry seasons in the middle of Pangaea. Wet forests are left only in strips along the water."
+  },
+  {
+   "label": "Look at the pond",
+   "text": "Dimetrodon, a hunter as long as a car, with a sail on its back."
+  },
+  {
+   "label": "Look again",
+   "text": "It is not a dinosaur. It is on our own branch of life, nearer to mammals, and to you, than to any dinosaur."
+  }
+ ],
+ "imagined": "The moment, the view, the light and Dimetrodon’s colours are the artist’s; what its sail was for is argued over.",
+ "sources": [
+  "angielczyk2009",
+  "dimichele2006",
+  "brink2014"
+ ],
+ "kind": "period",
+ "at": [
+  33.6,
+  -98.6
+ ],
+ "essence": "Pangaea, nearly whole: a hotter, drier world, where the wet forests shrink to the water’s edge and our own distant kin, the synapsids, are the great animals on land.",
+ "wings": {
+  "left": "The red plain stretches away to the left, drier, with scattered conifers, low seed-fern shrubs, cracked mud and pale dust in the air.",
+  "right": "The stream winds on to more ponds, each edged with a green strip of horsetails, tree ferns and seed ferns: the wet spots where the old forest plants hung on."
+ }
+}

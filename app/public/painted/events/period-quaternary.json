@@ -1,0 +1,48 @@
+{
+ "kind": "period",
+ "title": "The Quaternary: footprints at White Sands",
+ "t": 0.022,
+ "text": "About 22,000 years ago, in the coldest part of the last Ice Age, White Sands in New Mexico held a shallow lake with wide, muddy shores. People walked along those shores, many of them children and teenagers, and their footprints are there today alongside the tracks of giant ground sloths and mammoths. Seeds of a water plant in the layers, and later pollen and quartz grains measured by two other methods, date the prints to between about 23,000 and 21,000 years ago, thousands of years earlier than many had thought people reached the Americas.",
+ "id": "period-quaternary",
+ "model": "gemini-3-pro-image",
+ "prompt": "A painting for a natural-history museum: The Quaternary: footprints at White Sands, about 22,000 years ago.\nPainted in the manner of Charles R. Knight (1874–1953), the American natural-history muralist: oil on canvas, confident visible brushwork, warm golden naturalistic light, soft atmospheric haze, a palette of ochres, siennas, olive greens and dusty blues, calm and dignified realism. Keep his warmth and his eye for the real world, but follow TODAY's science, not the science of his time: paint the land, water, plants and climate exactly as described here.\nComposition, as the great landscape and history painters built a picture: one idea; one focal point where the strongest light meets the strongest dark, on a third of the picture and never in the middle; three or four big simple masses of light and dark; a clear path for the eye; a dark framing mass close by and soft, cool, hazy distance (Claude Lorrain, Turner, Frederic Church); a world landscape seen from high above with the story small inside it (Bruegel); a small figure seen from behind looking where we look (Caspar David Friedrich). Quiet and awe-struck, never gory, never cinematic, no lens flare, no fantasy-art glow.\nThe place and the moment, from the scientific evidence: About 22,000 years ago, in the coldest part of the last Ice Age, White Sands in New Mexico held a shallow lake with wide, muddy shores. People walked along those shores, many of them children and teenagers, and their footprints are there today alongside the tracks of giant ground sloths and mammoths. Seeds of a water plant in the layers, and later pollen and quartz grains measured by two other methods, date the prints to between about 23,000 and 21,000 years ago, thousands of years earlier than many had thought people reached the Americas.\nThe story of this picture, in one sentence: On a cold lakeshore in the Ice Age, a child walks beside a grown-up, leaving footprints among the tracks of giants.\nThe moment: Early morning in a cold season: two people, a grown-up and a child, walk along the wet shore; far off along the shore, a giant ground sloth.\nViewpoint: A high view from a low rise, as from a low-flying plane: the shallow lake and its broad, wet mudflats stretching away, mountains beyond. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.\nLight and dark: Dark: a low rise with brush in shadow in the near left. Middle: the broad wet mudflats. Light: the shallow lake reflecting the morning sky.\nThe focal point: The two people on the right third on the wet shore: a grown-up and a child, seen from behind, walking side by side in simple clothes of hide; their footprints trailing back toward us in the mud.\nThe eye's path: From the footprints near us, along the shore to the walkers, then far along the shore to the ground sloth and the distant mountains.\nDepth: A shallow lake with reeds at its margins; wide, wet mudflats; grasses and shrubs on the drier ground; far mountains with some snow. Far along the shore, very small, a giant ground sloth (a huge, shaggy, bear-like animal walking on all fours) and, farther still, mammoths. No buildings, no fire, no spears thrown, no hunt.\nSomeone to stand beside: The grown-up and the child, from behind, looking where they are going.\nLight: Cold, clear morning light from the left; long shadows; pale mist over the lake.\nColour: Cool silvers and blues; tan mud; muted greens and golds.\nFeeling: Tenderness and wonder: people like us, long ago, in a world of giants.\nThe essence of this period, which the whole picture should carry: The Ice Age world: great ice sheets come and go, giant mammals roam, and people spread across every continent but Antarctica.\nShow only what the evidence and this brief describe: the land, coasts, plants and life of THAT time, not today's; living things only where named here, small, as they are reconstructed today.\n\n\nNo text of any kind: no signature, monogram, initials or date (not even small, in a corner), no labels, map lines, arrows, border or frame.\n\nThen widened to the left: The attached picture is a wide oil painting in the manner of Charles R. Knight, with a plain flat grey area on its left side. Paint that grey area so the painting continues seamlessly to the left, as if the painter's canvas had been wider: the same horizon line, land, water, sky, light direction, haze, brushwork and colours, flowing across the join with no seam, no frame and no change of style. Keep everything outside the grey area exactly as it is.\nWhat the new part shows, from the scientific evidence: Dry grassland and shrubs run to the left toward mountains with snow on their tops.\nLight: Cold, clear morning light from the left; long shadows; pale mist over the lake.\nColour: Cool silvers and blues; tan mud; muted greens and golds.\nNo new animals except any named in that sentence; nothing from a later or earlier time.\n\nNo text of any kind: no signature, monogram, initials or date (not even small, in a corner), no labels, map lines, arrows, border or frame.\n\nAnd to the right: The attached picture is a wide oil painting in the manner of Charles R. Knight, with a plain flat grey area on its right side. Paint that grey area so the painting continues seamlessly to the right, as if the painter's canvas had been wider: the same horizon line, land, water, sky, light direction, haze, brushwork and colours, flowing across the join with no seam, no frame and no change of style. Keep everything outside the grey area exactly as it is.\nWhat the new part shows, from the scientific evidence: The shallow lake opens wide to the right, with wet mudflats; at the far shore, very small, a few mammoths.\nLight: Cold, clear morning light from the left; long shadows; pale mist over the lake.\nColour: Cool silvers and blues; tan mud; muted greens and golds.\nNo new animals except any named in that sentence; nothing from a later or earlier time.\n\nNo text of any kind: no signature, monogram, initials or date (not even small, in a corner), no labels, map lines, arrows, border or frame.\n\nThen corrected (the window 2565–5701 px): Remove the signature letters in the bottom right corner: paint it as plain sand. The animal by the lake shore is a giant ground sloth, not a bear: a small head, a heavy pear-shaped body, a thick tail touching the ground, big curved claws on its front feet, walking on the outer sides of its hind feet. Keep the people, their footprints and the mammoths exactly as they are.",
+ "composed": true,
+ "made": "2026-12-03",
+ "pano": {
+  "core": [
+   0.2222,
+   0.7778
+  ],
+  "from": 2
+ },
+ "fixed_from": 7,
+ "f": "painted/events/period-quaternary.jpg",
+ "w": 5702,
+ "h": 1344,
+ "candidate": 8,
+ "differs": "The people’s clothes, faces and colouring, the moment, the light and the view are the artist’s; showing a ground sloth in sight of the people at the same moment is the artist’s too, though their tracks lie in the same layers. The dating was argued over, and independent dates published in 2023 agree with it. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The footprints nearest us are painted roughly; the real prints are clearer, each with its toes.",
+ "beats": [
+  {
+   "x": 0.3,
+   "y": 0.4,
+   "z": 1.3,
+   "label": "Look at the lake",
+   "text": "Now the white gypsum desert of White Sands. In the coldest part of the last Ice Age it was a shallow lake."
+  },
+  {
+   "x": 0.8,
+   "y": 0.4,
+   "z": 1.6,
+   "label": "Look along the shore",
+   "text": "Tracks of giant ground sloths and mammoths have been found here among the people’s footprints."
+  },
+  {
+   "x": 0.66,
+   "y": 0.6,
+   "z": 2.0,
+   "label": "Look at the walkers",
+   "text": "Many of the footprints are of children and teenagers, about 22,000 years ago: among the oldest signs of people in the Americas."
+  }
+ ],
+ "sentence": "On a cold lakeshore in the Ice Age, a child walks beside a grown-up, leaving footprints among the tracks of giants."
+}

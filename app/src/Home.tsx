@@ -40,7 +40,7 @@ export const periodAt = (t: number) => PERIODS.find(p => t <= p.start && t >= p.
 
 /** a moment the app can open: a site scene (with its place) or a painted event */
 interface Moment { id: string; kind: 'site' | PaintedEvent['kind']; t: number; title: string; text: string; img: string; href: string; at?: [number, number]; span?: number }
-const KIND_WORDS: Record<Moment['kind'], string> = { site: 'Life at a fossil site', extinction: 'A mass extinction', crisis: 'A crisis for life', drift: 'Drifting continents', story: 'How the land was made' };
+const KIND_WORDS: Record<Moment['kind'], string> = { site: 'Life at a fossil site', period: 'A place in its period', extinction: 'A mass extinction', crisis: 'A crisis for life', drift: 'Drifting continents', story: 'How the land was made' };
 const MOMENTS: Moment[] = [
   ...SITES.map(s => ({ id: s.id, kind: 'site' as const, t: s.t, title: 'Life at ' + s.name.replace(/^The /, 'the '), text: s.blurb, img: s.painting ? s.painting.f : '', href: '#/site/' + s.id + '/from-globe', at: s.at, span: 5 })),
   ...EVENTS.map(e => ({ id: e.id, kind: e.kind, t: e.t, title: e.title, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at })),
@@ -98,7 +98,8 @@ export function Home() {
   /** turn the clock to a moment (gliding through time, in the timeline's own squeezed scale), then the globe to its place */
   const go = useCallback((m: Moment) => {
     const W = engine(); setSel(m); setSpark(null); cancelAnimationFrame(tween.current);
-    const end = () => { if (W && m.at) W.lookAtLL(m.at[1], m.at[0]); };
+    // a site turns the globe to where it is drawn; a period's place is carried back on its plate to where it lay then
+    const end = () => { if (W && m.at) { if (m.kind === 'period') W.lookAt(W.attach(m.at[0], m.at[1], m.t)); else W.lookAtLL(m.at[1], m.at[0]); } };
     if (reduceMotion() || !W) { setT(m.t); end(); return; }
     const a = sOf(tRef.current), b = sOf(m.t), t0 = performance.now(), dur = 700 + 900 * Math.min(1, Math.abs(b - a) * 2);
     const step = (now: number) => { const k = Math.min(1, (now - t0) / dur), e = k * k * (3 - 2 * k); W.interact(); setT(tOf(a + (b - a) * e)); if (k < 1) tween.current = requestAnimationFrame(step); else { setT(m.t); end(); } };

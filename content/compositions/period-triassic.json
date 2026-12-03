@@ -1,0 +1,50 @@
+{
+ "id": "period-triassic",
+ "period": "triassic",
+ "title": "The Triassic: the forest that turned to stone",
+ "t": 215,
+ "place": "Petrified Forest, Arizona (then near the equator, inside Pangaea)",
+ "text": "About 215 million years ago, what is now northern Arizona lay near the equator inside Pangaea: a wide plain crossed by big rivers flowing from mountains to the south. Tall conifers grew along them, some more than 30 metres high; their rings show seasons with plenty of water. When they fell, rivers buried the logs in sand and volcanic ash, and over time the wood turned to stone. In the rivers lived phytosaurs, long-snouted reptiles that looked like crocodiles but were not; on the banks walked armoured, plant-eating aetosaurs. The earliest dinosaurs lived here too, but were small and uncommon.",
+ "sentence": "Beside a big river, a forest of tall conifers stands that will one day lie on the desert as logs of stone.",
+ "moment": "Late afternoon: a phytosaur rests half-submerged in the river; on the bank, an aetosaur walks past fallen trunks.",
+ "view": "A high view from a bluff above the river, as from a low-flying plane: the river and its sandbars sweep away below between lines of tall trees. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: tall trunks close by in shade on the left. Middle: the green banks and sandbars. Light: the wide river in the low sun.",
+ "path": "The river curves in a long S from the near bank to the horizon: from the fallen logs in the foreground to the phytosaur, then along the shining water.",
+ "focal": "Fallen giant conifer logs on a sandbar on the right third, lit by the low sun, with the phytosaur lying in the shallows nearby: long, scaly, crocodile-like with a very long thin snout and its nostrils high up near its eyes. About 6 metres long, small in the picture.",
+ "depth": "Tall straight-trunked conifers (monkey-puzzle-like, with crowns high up), with smaller conifers, cycads (short and stout), tree ferns, and thick stands of ferns and horsetails along the banks; drier ground beyond is open with low shrubs. No grass, no flowers, no palms. On the bank, one aetosaur: a low, armoured, four-legged plant-eater with a small head and rows of bony plates down its back, about 3 metres long.",
+ "figure": "The aetosaur, seen from the side or from behind, walking along the bank toward the light.",
+ "light": "Late-afternoon sun from the right, warm and golden; long shadows of the trunks across the sand; haze over the far river.",
+ "palette": "Greens and sandy golds; reddish-purple banks; blue-grey distance.",
+ "feeling": "Grandeur and calm.",
+ "tie": "The logs became stone: today they lie on the desert in Petrified Forest National Park, where you can walk among them.",
+ "beats": [
+  {
+   "label": "Look at the river",
+   "text": "A big river in the middle of Pangaea, near the equator. Tall conifers line its banks."
+  },
+  {
+   "label": "Look in the water",
+   "text": "A phytosaur: it looks like a crocodile, but it is a different, extinct kind of reptile. Its nostrils sit up by its eyes."
+  },
+  {
+   "label": "Look at the fallen logs",
+   "text": "Buried in sand and ash, they turned to stone. Today they lie in the Arizona desert, and you can walk among them."
+  }
+ ],
+ "imagined": "The moment, the view, the light and the animals’ colours are the artist’s.",
+ "sources": [
+  "ash1992",
+  "parker2010",
+  "ramezani2011"
+ ],
+ "kind": "period",
+ "at": [
+  34.9,
+  -109.8
+ ],
+ "essence": "Life rebuilds after the greatest extinction of all: a hot Pangaea of big rivers and tall conifers, where crocodile-like reptiles still rule and dinosaurs are only beginning.",
+ "wings": {
+  "left": "More tall conifers along the near bank, and a jam of fallen logs caught against a sandbar where the river bends.",
+  "right": "The river runs on across the plain between lines of trees, its sandbars catching the light, toward a hazy horizon; drier open ground beyond the banks with low shrubs."
+ }
+}

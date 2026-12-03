@@ -1,0 +1,50 @@
+{
+ "id": "period-quaternary",
+ "period": "quaternary",
+ "title": "The Quaternary: footprints at White Sands",
+ "t": 0.022,
+ "place": "White Sands, New Mexico",
+ "text": "About 22,000 years ago, in the coldest part of the last Ice Age, White Sands in New Mexico held a shallow lake with wide, muddy shores. People walked along those shores, many of them children and teenagers, and their footprints are there today alongside the tracks of giant ground sloths and mammoths. Seeds of a water plant in the layers, and later pollen and quartz grains measured by two other methods, date the prints to between about 23,000 and 21,000 years ago, thousands of years earlier than many had thought people reached the Americas.",
+ "sentence": "On a cold lakeshore in the Ice Age, a child walks beside a grown-up, leaving footprints among the tracks of giants.",
+ "moment": "Early morning in a cold season: two people, a grown-up and a child, walk along the wet shore; far off along the shore, a giant ground sloth.",
+ "view": "A high view from a low rise, as from a low-flying plane: the shallow lake and its broad, wet mudflats stretching away, mountains beyond. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: a low rise with brush in shadow in the near left. Middle: the broad wet mudflats. Light: the shallow lake reflecting the morning sky.",
+ "path": "From the footprints near us, along the shore to the walkers, then far along the shore to the ground sloth and the distant mountains.",
+ "focal": "The two people on the right third on the wet shore: a grown-up and a child, seen from behind, walking side by side in simple clothes of hide; their footprints trailing back toward us in the mud.",
+ "depth": "A shallow lake with reeds at its margins; wide, wet mudflats; grasses and shrubs on the drier ground; far mountains with some snow. Far along the shore, very small, a giant ground sloth (a huge, shaggy, bear-like animal walking on all fours) and, farther still, mammoths. No buildings, no fire, no spears thrown, no hunt.",
+ "figure": "The grown-up and the child, from behind, looking where they are going.",
+ "light": "Cold, clear morning light from the left; long shadows; pale mist over the lake.",
+ "palette": "Cool silvers and blues; tan mud; muted greens and golds.",
+ "feeling": "Tenderness and wonder: people like us, long ago, in a world of giants.",
+ "tie": "Many of these footprints are of children and teenagers, walking where you could walk today.",
+ "beats": [
+  {
+   "label": "Look at the lake",
+   "text": "Now the white gypsum desert of White Sands. In the coldest part of the last Ice Age it was a shallow lake."
+  },
+  {
+   "label": "Look along the shore",
+   "text": "Tracks of giant ground sloths and mammoths have been found here among the people’s footprints."
+  },
+  {
+   "label": "Look at the walkers",
+   "text": "Many of the footprints are of children and teenagers, about 22,000 years ago: among the oldest signs of people in the Americas."
+  }
+ ],
+ "imagined": "The people’s clothes, faces and colouring, the moment, the light and the view are the artist’s; showing a ground sloth in sight of the people at the same moment is the artist’s too, though their tracks lie in the same layers. The dating was argued over, and independent dates published in 2023 agree with it.",
+ "sources": [
+  "bennett2021",
+  "pigati2023",
+  "bustos2018"
+ ],
+ "kind": "period",
+ "at": [
+  32.8,
+  -106.3
+ ],
+ "essence": "The Ice Age world: great ice sheets come and go, giant mammals roam, and people spread across every continent but Antarctica.",
+ "wings": {
+  "left": "Dry grassland and shrubs run to the left toward mountains with snow on their tops.",
+  "right": "The shallow lake opens wide to the right, with wet mudflats; at the far shore, very small, a few mammoths."
+ }
+}

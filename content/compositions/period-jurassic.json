@@ -1,0 +1,54 @@
+{
+ "id": "period-jurassic",
+ "period": "jurassic",
+ "title": "The Jurassic: giants of the Morrison",
+ "t": 152,
+ "place": "the western United States (Wyoming, Utah, Colorado)",
+ "text": "About 152 million years ago, the western United States was a wide, warm plain with a long dry season, crossed by rivers flowing east from mountains. Conifers, ginkgos and tree ferns grew along the rivers; away from them, open ground was covered with ferns and low plants, for there was no grass anywhere yet. Here lived the long-necked giants: Diplodocus and Apatosaurus, among the longest animals ever to walk, with plated Stegosaurus and the hunter Allosaurus. The river sands buried their bones in the rock called the Morrison Formation, where many of the world’s best-known dinosaurs have been found.",
+ "sentence": "On a wide plain at the end of the dry season, giants walk to a river; their bones will lie in its sands for 150 million years.",
+ "moment": "Late afternoon: a few Diplodocus walk in a loose line along a sandbar beside the river.",
+ "view": "A high Bruegel-like world landscape from a low ridge: the river winding across the plain to far blue mountains, the giants small within it. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: a stand of conifers in shade in the near left. Middle: the plain with its fern meadows. Light: the river and the sandbar where the giants walk.",
+ "path": "The giants’ line leads the eye from the near trees to the river, then the river’s curve carries it away toward the mountains.",
+ "focal": "A few Diplodocus on the right third, crossing a bright sandbar: long necks held out forward and level (not upright like a swan), long whip tails held off the ground, legs straight like pillars. Small in the picture, so the plain looks vast.",
+ "depth": "Along the river: conifers, ginkgos and tree ferns in gallery forests; on the open plain, carpets of ferns and low shrubs, patches of bare ground; no grass, no flowers, no palms. Far off, a pair of Stegosaurus (two rows of tall plates on the back, spikes on the tail) grazing among ferns, very small.",
+ "figure": "The Diplodocus, seen from the side or from behind, walking in a loose line along the sandbar by the river.",
+ "light": "Late-afternoon sun from the left, warm; long shadows of the giants across the sand; dust in the air.",
+ "palette": "Dusty greens and ochres; blue far mountains; warm light.",
+ "feeling": "Vastness and calm: a world of giants, quiet.",
+ "tie": "These river sands became the Morrison Formation, the rock where many of the world’s best-known dinosaurs were found.",
+ "beats": [
+  {
+   "label": "Look at the plain",
+   "text": "No grass yet: ferns and low plants cover the open ground, with conifers and ginkgos along the river."
+  },
+  {
+   "label": "Look at the giants",
+   "text": "Diplodocus, among the longest animals that ever walked, their necks held out forward, not up like a swan’s."
+  },
+  {
+   "label": "Look at the river",
+   "text": "Its sands buried their bones. The rock it made, the Morrison Formation, has given the world many of its best-known dinosaurs."
+  },
+  {
+   "label": "Look far off",
+   "text": "A pair of Stegosaurus, with tall plates down the back and spikes on the tail, grazing among the ferns."
+  }
+ ],
+ "imagined": "Whether Diplodocus walked in groups is argued over; the moment, the view, the light and the colours are the artist’s.",
+ "sources": [
+  "turner2004",
+  "tschopp2015",
+  "marsh1877"
+ ],
+ "kind": "period",
+ "at": [
+  40.44,
+  -109.3
+ ],
+ "essence": "The age of giants: Pangaea is pulling apart, and the long-necked dinosaurs are the biggest animals ever to walk on land.",
+ "wings": {
+  "left": "A gallery forest of conifers, ginkgos and tree ferns follows the river bank, deep and shady.",
+  "right": "The open plain of ferns and low plants runs away to far blue mountains; a pair of Stegosaurus grazes far off, very small."
+ }
+}

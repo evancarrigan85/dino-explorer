@@ -1197,6 +1197,18 @@ watching from a branch (2 candidates, ~$0.27; passed review). In the app a paint
 label; still for readers who ask for less motion. **Next:** with Evan's look at the pilot, compose and repaint the 26 event paintings
 the review keeps out (~$0.30 each with review), then the site paintings.
 
+**3 Dec — the periods as panoramas** (Evan: “we need equal paintings for each major period from Cambrian onward … equal rigor … the
+spirit and essence of the period … panoramic ultra wide where you can expand and explore”): `docs/ART.md` › The periods, as panoramas.
+Twelve briefs, one real place each, 3–6 verified papers each (14 new ones, all through Crossref); `paint.py event-story` (21:9 for a
+period), `event-fix` (keeps the shape), `event-pano` (wings with a measured join), `beats` (where each beat landed); the plate became a
+window onto the panorama with drag, zoom, widen and a strip of the whole. Lessons, so nobody pays twice: a correction must ask for the
+source's shape (two 16:9 crops of 21:9 cores, $0.27); the Friedrich figure must be a person and only when people existed; the
+reviewer holds the brief to the letter, so a brief says only what matters (“walking away from us” failed a side view); a deep join
+inside the core erased the Triassic’s logs, so joins are at the edge only, with a hard-edge test and a check that the core came
+through unchanged; `event-patch` corrects one window of a finished panorama and keeps the model’s raw answers so a refused
+try is not paid twice; the reviewer was being told the brief’s *feeling* was “ruled out” (it failed the Laetoli family’s
+tenderness) — now it is the aim.
+
 ## Release 13 — More events, period by period (backlog in `docs/EVENTS.md`; Evan, 23 Nov: “identify more event areas that we could expand upon for each period possible”)
 
 `docs/EVENTS.md` counts what each period has, and lists candidates by period. Each candidate has a kind (a

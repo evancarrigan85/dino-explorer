@@ -3537,7 +3537,8 @@
 "c:monte-verde",
 "x:whitesands",
 "e:quaternary",
-"c:first-steps"
+"c:first-steps",
+"p:quaternary"
 ],
 "first": "",
 "title_expected": "Evidence of humans in North America during the Last Glacial Maximum"
@@ -12478,5 +12479,282 @@
 ],
 "first": "",
 "title_expected": "The global vegetation pattern across the Cretaceous–Paleogene mass extinction interval: A template for other extinction events"
+},
+"caron2008": {
+"doi": "10.1016/j.palaeo.2007.05.023",
+"title": "Paleoecology of the Greater Phyllopod Bed community, Burgess Shale",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2008,
+"authors": [
+"Caron",
+"Jackson"
+],
+"type": "journal-article",
+"targets": [
+"p:cambrian",
+"x:burgess"
+],
+"first": "",
+"title_expected": "Paleoecology of the Greater Phyllopod Bed community, Burgess Shale"
+},
+"vrazo2018": {
+"doi": "10.1111/pala.12336",
+"title": "New trace fossil evidence for eurypterid swimming behaviour",
+"journal": "Palaeontology",
+"year": 2018,
+"authors": [
+"Vrazo",
+"Ciurca"
+],
+"type": "journal-article",
+"targets": [
+"p:silurian"
+],
+"first": "",
+"title_expected": "New trace fossil evidence for eurypterid swimming behaviour"
+},
+"edwards1992": {
+"doi": "10.1038/357683a0",
+"title": "A vascular conducting strand in the early land plant Cooksonia",
+"journal": "Nature",
+"year": 1992,
+"authors": [
+"Edwards",
+"Davies",
+"Axe"
+],
+"type": "journal-article",
+"targets": [
+"p:silurian"
+],
+"first": "",
+"title_expected": "A vascular conducting strand in the early land plant Cooksonia"
+},
+"shubin2006": {
+"doi": "10.1038/nature04637",
+"title": "The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb",
+"journal": "Nature",
+"year": 2006,
+"authors": [
+"Shubin",
+"Daeschler",
+"Jenkins"
+],
+"type": "journal-article",
+"targets": [
+"p:devonian",
+"a:Tiktaalik"
+],
+"first": "",
+"title_expected": "The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb"
+},
+"dimichele2006": {
+"doi": "10.1130/2006.2399(11)",
+"title": "From wetlands to wet spots: Environmental tracking and the fate of Carboniferous elements in Early Permian tropical floras",
+"journal": "Wetlands through Time",
+"year": 2006,
+"authors": [
+"DiMichele",
+"Tabor",
+"Chaney",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"p:permian"
+],
+"first": "",
+"title_expected": "From wetlands to wet spots: Environmental tracking and the fate of Carboniferous elements in Early Permian tropical floras"
+},
+"parker2010": {
+"doi": "10.1017/s1755691011020020",
+"title": "The Late Triassic (Norian) Adamanian–Revueltian tetrapod faunal transition in the Chinle Formation of Petrified Forest National Park, Arizona",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 2010,
+"authors": [
+"Parker",
+"Martz"
+],
+"type": "journal-article",
+"targets": [
+"p:triassic"
+],
+"first": "",
+"title_expected": "The Late Triassic (Norian) Adamanian–Revueltian tetrapod faunal transition in the Chinle Formation of Petrified Forest National Park, Arizona"
+},
+"ash1992": {
+"doi": "10.1016/0031-0182(92)90107-g",
+"title": "Palaeoclimatic interpretation of the wood structures of the trees in the Chinle Formation (Upper Triassic), Petrified Forest National Park, Arizona, USA",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 1992,
+"authors": [
+"Ash",
+"Creber"
+],
+"type": "journal-article",
+"targets": [
+"p:triassic"
+],
+"first": "",
+"title_expected": "Palaeoclimatic interpretation of the wood structures of the trees in the Chinle Formation (Upper Triassic), Petrified Forest National Park, Arizona, USA"
+},
+"ramezani2011": {
+"doi": "10.1130/b30433.1",
+"title": "High-precision U-Pb zircon geochronology of the Late Triassic Chinle Formation, Petrified Forest National Park (Arizona, USA): Temporal constraints on the early evolution of dinosaurs",
+"journal": "Geological Society of America Bulletin",
+"year": 2011,
+"authors": [
+"Ramezani",
+"Hoke",
+"Fastovsky",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:triassic"
+],
+"first": "",
+"title_expected": "High-precision U-Pb zircon geochronology of the Late Triassic Chinle Formation, Petrified Forest National Park (Arizona, USA): Temporal constraints on the early evolution of dinosaurs"
+},
+"turner2004": {
+"doi": "10.1016/j.sedgeo.2004.01.009",
+"title": "Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis",
+"journal": "Sedimentary Geology",
+"year": 2004,
+"authors": [
+"Turner",
+"Peterson"
+],
+"type": "journal-article",
+"targets": [
+"p:jurassic"
+],
+"first": "",
+"title_expected": "Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis"
+},
+"masao2016": {
+"doi": "10.7554/elife.19568",
+"title": "New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins",
+"journal": "eLife",
+"year": 2016,
+"authors": [
+"Masao",
+"Ichumbaki",
+"Cherin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:neogene",
+"x:laetoli"
+],
+"first": "",
+"title_expected": "New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins"
+},
+"bustos2018": {
+"doi": "10.1126/sciadv.aar7621",
+"title": "Footprints preserve terminal Pleistocene hunt? Human-sloth interactions in North America",
+"journal": "Science Advances",
+"year": 2018,
+"authors": [
+"Bustos",
+"Jakeway",
+"Urban",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:quaternary",
+"x:whitesands"
+],
+"first": "",
+"title_expected": "Footprints preserve terminal Pleistocene hunt? Human-sloth interactions in North America"
+},
+"zhou2003": {
+"doi": "10.1038/nature01420",
+"title": "An exceptionally preserved Lower Cretaceous ecosystem",
+"journal": "Nature",
+"year": 2003,
+"authors": [
+"Zhou",
+"Barrett",
+"Hilton"
+],
+"type": "journal-article",
+"targets": [
+"p:cretaceous"
+],
+"first": "",
+"title_expected": "An exceptionally preserved Lower Cretaceous ecosystem"
+},
+"shubin2014": {
+"doi": "10.1073/pnas.1322559111",
+"title": "Pelvic girdle and fin of Tiktaalik roseae",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2014,
+"authors": [
+"Shubin",
+"Daeschler",
+"Jenkins"
+],
+"type": "journal-article",
+"targets": [
+"p:devonian",
+"a:Tiktaalik"
+],
+"first": "",
+"title_expected": "Pelvic girdle and fin of Tiktaalik roseae"
+},
+"grey2011": {
+"doi": "10.4138/atlgeol.2011.009",
+"title": "The Joggins Fossil Cliffs UNESCO World Heritage site: a review of recent research",
+"journal": "Atlantic Geology",
+"year": 2011,
+"authors": [
+"Grey",
+"Finkel"
+],
+"type": "journal-article",
+"targets": [
+"p:carboniferous"
+],
+"first": "",
+"title_expected": "The Joggins Fossil Cliffs UNESCO World Heritage site: a review of recent research"
+},
+"brink2014": {
+"doi": "10.1038/ncomms4269",
+"title": "Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon",
+"journal": "Nature Communications",
+"year": 2014,
+"authors": [
+"Brink",
+"Reisz"
+],
+"type": "journal-article",
+"targets": [
+"p:permian",
+"a:Dimetrodon"
+],
+"first": "",
+"title_expected": "Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon"
+},
+"raichlen2010": {
+"doi": "10.1371/journal.pone.0009769",
+"title": "Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics",
+"journal": "PLoS ONE",
+"year": 2010,
+"authors": [
+"Raichlen",
+"Gordon",
+"Harcourt-Smith",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:neogene",
+"x:laetoli"
+],
+"first": "",
+"title_expected": "Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics"
 }
 }

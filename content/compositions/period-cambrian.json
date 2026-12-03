@@ -1,0 +1,53 @@
+{
+ "id": "period-cambrian",
+ "period": "cambrian",
+ "title": "The Cambrian: the Burgess Shale sea",
+ "t": 508,
+ "place": "British Columbia, Canada (then near the equator)",
+ "text": "About 508 million years ago, a sea floor at the foot of a tall underwater cliff of limestone reef, off a bare coast near the equator. Mud slides buried the animals living here so fast that their soft parts were kept: the Burgess Shale, found high in the Canadian Rockies. Most of the animals were arthropods, relatives of today’s insects and crabs: little Marrella in their thousands, Waptia carrying their eggs, and big hunters with grasping arms and round mouths (radiodonts). Hallucigenia walked on spiny legs over sponges; priapulid worms such as Ottoia lay in burrows. And swimming above, Metaspriggina: a small fish, one of the first animals with a backbone.",
+ "sentence": "At the foot of a cliff under the sea, a crowd of strange animals goes about its day; above them swims a small fish whose family will one day include us.",
+ "moment": "An ordinary moment on the sea floor: a large radiodont glides past overhead, Marrella scurry over the mud, and a few small Metaspriggina swim in the clear water between.",
+ "view": "Inside the water, a little above the sea floor, looking along the foot of a tall dark underwater cliff that runs away into blue distance; the surface far above glows faintly. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: the cliff face on the left, close and in shadow. Middle: the soft grey-green mud of the sea floor with its animals. Light: the faint glow of the surface high above and the open water to the right, where the fish swim in the brightest light.",
+ "path": "From the large radiodont gliding in the upper middle, down along the slope of light to the busy sea floor in the foreground, then up to the small fish in the light on the right.",
+ "focal": "Two or three small Metaspriggina swimming in the brightest water on the right third: slim, fish-shaped, no fins on their sides, a pair of eyes at the front of the head, about the length of a finger.",
+ "depth": "The near cliff and a cluster of sponges (tall cup and vase shapes) frame the left; the sea floor runs away into blue haze. On the mud: many small Marrella (a head shield with two pairs of long backward-curving spines), a few Waptia (a smooth two-part shell over the front and a flat tail), Hallucigenia (a thin worm-like body with long pairs of spines on its back and soft legs below), burrows and a few worms half out of the mud. Overhead, one radiodont about half a metre long: a flat body with a row of swimming flaps along each side and a pair of spiny grasping arms at the front. Nothing grows on land; there is no seaweed forest, no coral, no fish other than the small Metaspriggina.",
+ "figure": "The small Metaspriggina in the light, seen from the side or from behind, swimming out into the open water.",
+ "light": "Soft, cool light filtering down from the surface far above; deeper shadow at the foot of the cliff; the light is clearest where the fish swim.",
+ "palette": "Blue-greens, slate and dusty ochre mud; the animals in soft browns, greys and muted reds, never bright.",
+ "feeling": "Wonder at a crowded, strange, quiet world. Calm, not frightening: no attack, no animal shown eating another.",
+ "tie": "Metaspriggina belongs to the first branch of animals with backbones: the branch that came to include fish, frogs, birds and you.",
+ "beats": [
+  {
+   "label": "Look up",
+   "text": "A radiodont: a hunter about as long as your arm, with grasping arms at the front. One of the biggest animals of its day."
+  },
+  {
+   "label": "Look down",
+   "text": "Marrella in their thousands, Waptia, Hallucigenia on its spiny legs, worms in burrows: almost all of them gone forever, and all of them real."
+  },
+  {
+   "label": "Look into the light",
+   "text": "Metaspriggina, a fish no longer than a finger. Animals with backbones, you among them, belong to its branch of life."
+  }
+ ],
+ "imagined": "The water is painted clearer and brighter than it was: these animals lived in deep, dim water, below where storms stir the sea floor. Which animals are side by side, the moment and the viewpoint are the artist’s; Metaspriggina comes from Marble Canyon, a site in the same rock a few kilometres away. Colours are not known.",
+ "sources": [
+  "caron2008",
+  "smith2015h",
+  "morris2014",
+  "caron2016",
+  "vannier2012",
+  "moysiuk2019"
+ ],
+ "kind": "period",
+ "at": [
+  51.43,
+  -116.47
+ ],
+ "essence": "The Cambrian explosion: in a few tens of millions of years, almost every main kind of animal body appears, all of it in the sea.",
+ "wings": {
+  "left": "The tall underwater cliff runs on to the left and rises toward the bright surface; its face is crusted with sponges, and more Marrella and worms crowd the mud at its foot.",
+  "right": "The sea floor slopes away into deeper, dimmer blue water; far off down the slope, a soft cloud of mud is sliding gently over the sea floor, the kind of mud flow that buried these animals and kept them."
+ }
+}

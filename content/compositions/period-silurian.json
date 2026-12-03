@@ -1,0 +1,51 @@
+{
+ "id": "period-silurian",
+ "period": "silurian",
+ "title": "The Silurian: sea scorpions and the first green",
+ "t": 420,
+ "place": "New York State (then a salty lagoon near the equator)",
+ "text": "About 420 million years ago, much of what is now New York was a warm, salty lagoon near the equator, at the edge of a sea. In its shallow water lived sea scorpions (eurypterids) such as Eurypterus, longer than your hand to as long as your arm, swimming with paddle-shaped legs; their trackways show they swam and walked in shallow water. On the damp ground along the water grew the first land plants: tiny, leafless forked stems like Cooksonia, a few centimetres tall, which had tubes inside them to carry water upward, the same invention that later lets trees stand tall. Charcoal in rocks of this age shows that even these first low plants could burn.",
+ "sentence": "The first green on land, no taller than a matchstick, along the shore of a lagoon full of sea scorpions.",
+ "moment": "Late afternoon on the lagoon shore: a few sea scorpions swim and walk through the clear shallows; on the mud above the waterline, a thin green fuzz of tiny plants.",
+ "view": "A high view from a low bluff over the lagoon, as from a low-flying plane: the shallow water and its mudflats spread out below and away to a pale horizon of open sea. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: the bluff and its shadow in the near left. Middle: the mudflats and the green-brown fuzz of plants. Light: the shining lagoon in the low sun.",
+ "path": "From the green fuzz along the near shore, down into the clear shallows where the sea scorpions swim, then out across the shining lagoon to the horizon.",
+ "focal": "Two or three sea scorpions in the clear shallows on the right third, lit by the low sun: long segmented bodies narrowing to a pointed tail spine, a broad rounded head shield with small eyes, a pair of wide paddle legs. Each about 20 to 30 cm long.",
+ "depth": "Along the water’s edge: low, patchy mats of tiny moss-like plants and leafless forked green stems a few centimetres tall, in damp patches only; beyond them, bare grey and buff mud and rock with salt crusts. No trees, no shrubs, nothing taller than your finger anywhere. The lagoon is shallow and clear; the far sea fades into haze.",
+ "figure": "The sea scorpions, small in the picture, seen from the side or from behind as they swim out into the light.",
+ "light": "Late-afternoon sun low on the right, warm on the water; long cool shadows across the mud.",
+ "palette": "Buffs, greys and salt-whites for the land; soft greens only where the plants are; warm golds and pale blues on the water.",
+ "feeling": "The quiet beginning of something enormous: everything green on land starts here.",
+ "tie": "Every forest, field and garden since comes from plants like these first ones.",
+ "beats": [
+  {
+   "label": "Look in the water",
+   "text": "Sea scorpions, Eurypterus: arthropods with paddle legs. Trackways show they swam and walked in shallow water like this."
+  },
+  {
+   "label": "Look at the shore",
+   "text": "The first green on land: plants a few centimetres tall, with tubes inside to carry water up, the invention that lets trees stand tall."
+  },
+  {
+   "label": "Look beyond",
+   "text": "Everything else on land is bare rock and mud. Every forest, field and garden since comes from plants like these."
+  }
+ ],
+ "imagined": "The view, the light and the moment are the artist’s. Cooksonia itself is known from rocks of this age in Wales and elsewhere, not from New York: the little plants here stand for the first land plants in general. The colours of sea scorpions are not known.",
+ "sources": [
+  "vrazo2018",
+  "lamsdell2010",
+  "edwards1992",
+  "glasspool2004"
+ ],
+ "kind": "period",
+ "at": [
+  42.9,
+  -78.9
+ ],
+ "essence": "Life comes ashore: the first plants with water-pipes inside them make a thin green edge along the water, while the sea scorpions rule the shallows.",
+ "wings": {
+  "left": "The bare land rises to low hills of grey and red rock with no plants at all; near the water, the thin green fuzz of tiny plants continues, and far off a thin wisp of smoke rises from a small fire smouldering in the low plants.",
+  "right": "The lagoon runs out past a low sandbar to the open sea, pale and hazy; more sea scorpions, very small, in the shallows."
+ }
+}

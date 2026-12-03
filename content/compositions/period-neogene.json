@@ -1,0 +1,50 @@
+{
+ "id": "period-neogene",
+ "period": "neogene",
+ "title": "The Neogene: footprints at Laetoli",
+ "t": 3.66,
+ "place": "Laetoli, northern Tanzania",
+ "text": "About 3.66 million years ago, at Laetoli in Tanzania, a nearby volcano had dusted the plain with fine ash. Light rain wetted it, and animals walked across it, leaving their tracks; more ash fell and kept them. Among the tracks are the footprints of upright-walking early humans, most likely Australopithecus afarensis, walking side by side. Their feet had an arch and a big toe in line with the others, like yours. More footprints, described in 2016, show some of them were taller than others, perhaps a group of different sizes.",
+ "sentence": "Across a plain of fresh grey ash, a small group of our early relatives walk upright side by side, leaving footprints that will last over three million years.",
+ "moment": "Just after a light rain, early morning: two or three early humans walk away across the grey ash, their footprints behind them; the volcano smokes quietly in the distance.",
+ "view": "A high view from a low rise, as from a low-flying plane: the wide, grey, ash-covered plain stretching away to the volcano, the walkers small inside it. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: a rocky outcrop and an acacia in shadow, near left. Middle: the grey ash plain. Light: the wet sheen of the ash where the walkers are and the bright sky by the volcano.",
+ "path": "From the footprints in the foreground, along the trail to the walkers, then on to the volcano on the horizon.",
+ "focal": "The walkers on the right third, on the grey ash, in the low light: two or three small upright early humans (about 1.2 to 1.5 m tall), long arms, small heads, covered in body hair, walking side by side, seen from behind; their line of footprints trailing back toward us.",
+ "depth": "A grey ash plain with scattered acacia trees and bushes, patches of grassland, the distant volcano (Sadiman) with a thin plume. Faint animal tracks in the ash (small hoof marks, bird feet). No stone tools, no fire, no clothes.",
+ "figure": "The walkers themselves, seen from behind, looking toward where they are going.",
+ "light": "Early morning after rain: low warm sun from the left, a wet sheen on the ash, soft haze.",
+ "palette": "Ash greys, savanna golds and olive greens; warm light.",
+ "feeling": "Tenderness and belonging: a family walking together.",
+ "tie": "Their feet had arches and a big toe in line, like yours. They walked as you walk.",
+ "beats": [
+  {
+   "label": "Look at the volcano",
+   "text": "Its ash covered the plain. Rain made it soft, and anything that walked across left a print."
+  },
+  {
+   "label": "Look at the walkers",
+   "text": "Early humans, probably Australopithecus afarensis, walking upright side by side."
+  },
+  {
+   "label": "Look at the footprints",
+   "text": "Found in 1978, they show an arch and a big toe in line, like yours. They walked the way you walk."
+  }
+ ],
+ "imagined": "Their hair, colouring and faces, the light and the view are the artist’s; who the walkers were to each other is not known. The footprints are clearest when kept by later ash; the painting shows them just made.",
+ "sources": [
+  "leakey1979",
+  "masao2016",
+  "raichlen2010"
+ ],
+ "kind": "period",
+ "at": [
+  -3.22,
+  35.19
+ ],
+ "essence": "The grasslands spread and Africa dries into open country; in it, our relatives walk upright.",
+ "wings": {
+  "left": "The open plain runs on to the left: grassland and scattered acacia woodland, with a few grazing animals far off, very small.",
+  "right": "The volcano Sadiman rises on the right with a quiet plume of ash; the grey ash plain lies wide and smooth beneath it."
+ }
+}

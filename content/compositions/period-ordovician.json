@@ -1,0 +1,50 @@
+{
+ "id": "period-ordovician",
+ "period": "ordovician",
+ "title": "The Ordovician: a shelly sea over Cincinnati",
+ "t": 450,
+ "place": "Cincinnati, Ohio (then south of the equator, under a warm shallow sea)",
+ "text": "About 450 million years ago, the middle of North America lay under a warm, shallow sea, south of the equator. The land beyond the shore was bare rock and sand: no plant bigger than a thin crust had reached it. The sea was full. In the Ordovician, the number of kinds of sea animals multiplied several times over, in the biggest burst of new kinds the sea has ever seen. The sea floor was covered in shelled animals: brachiopods, branching bryozoans like tiny trees, crinoids (sea lilies) on long stalks and horn corals, with trilobites such as Isotelus, some longer than your arm, crawling between them, and nautiloids with long straight shells swimming above.",
+ "sentence": "Above the waterline, an empty world; below it, a sea floor so crowded with shells that whole hills are made of them today.",
+ "moment": "A calm, clear day in the shallows: a large trilobite crawls between shells and sea lilies as a long straight-shelled nautiloid drifts past.",
+ "view": "A split view, as museum dioramas do it: the waterline crosses the picture a third of the way down. Above it, a bare shore of grey rock and sand under a wide sky; below it, the clear shallow sea floor seen up close. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: a rock ledge under the water in the near left, with shells and sea lilies on it. Middle: the sunlit sea floor. Light: the bright, bare shore and sky above the waterline.",
+ "path": "From the empty bright shore above, down through the waterline to the nautiloid, then along the sea floor to the big trilobite in the foreground right.",
+ "focal": "A large trilobite (Isotelus: a smooth, broad, oval shell with a rounded head and tail, eyes on top, about 40 cm long) crawling across the sea floor in the light, on the lower-right third.",
+ "depth": "Under water: the floor is crowded with brachiopod shells (ribbed and smooth, like clams), fan- and twig-shaped bryozoans, crinoids (a cup of feathery arms on a long jointed stalk) swaying in clumps, horn corals, a few smaller trilobites. In the middle distance a nautiloid with a long, straight, cone-shaped shell (about 2 metres) and short tentacles drifts by. No fish, no seaweed forest, no reef corals. Above the water: bare grey and reddish rock, sand and wide braided channels; nothing green on land, at most dark crusts of microbes on damp ground.",
+ "figure": "The trilobite, seen from the side or from behind, crawling across the shells.",
+ "light": "High, clear sun: bright and hard over the bare land, rippling shafts of light and dancing light patterns on the sea floor.",
+ "palette": "Warm ochres and greys above; turquoise and sandy creams below; the animals in muted browns, creams and soft reds.",
+ "feeling": "Abundance and calm: a full sea beside an empty land.",
+ "tie": "These shells became the limestone hills of Cincinnati and the country around it, where people still pick them out of creek beds.",
+ "beats": [
+  {
+   "label": "Look above the water",
+   "text": "The land is bare. No plant taller than a crust of microbes has reached it yet: all life is in the sea."
+  },
+  {
+   "label": "Look below",
+   "text": "Shells, sea lilies, branching bryozoans and horn corals, and a nautiloid with a long straight shell: kinds of sea animal multiplied faster in this period than ever before."
+  },
+  {
+   "label": "Look at the trilobite",
+   "text": "Isotelus, a trilobite as long as your forearm. Shells like these became the rock of the hills around Cincinnati, where people still find them."
+  }
+ ],
+ "imagined": "The split view is a museum device; which animals stand together, the moment, the light and the colours are the artist’s. The animals are chosen from those found in rocks of this age around Cincinnati; the biggest Isotelus come from rocks of similar age elsewhere in North America.",
+ "sources": [
+  "servais2010",
+  "rudkin2003",
+  "klug2015"
+ ],
+ "kind": "period",
+ "at": [
+  39.1,
+  -84.51
+ ],
+ "essence": "The sea fills with life while the land stays bare: the Great Ordovician Biodiversification, when kinds of sea animals multiplied as never before.",
+ "wings": {
+  "left": "Above the waterline, the bare shore runs on: grey and reddish rock, wide braided channels of sand and gravel, a wide empty sky; under the water, shells and sea lilies on a rocky ledge.",
+  "right": "The water deepens to open blue; a garden of tall sea lilies sways on the floor, and a second, smaller straight-shelled nautiloid swims far off."
+ }
+}

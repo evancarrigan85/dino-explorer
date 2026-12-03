@@ -1,0 +1,50 @@
+{
+ "id": "period-paleogene",
+ "period": "paleogene",
+ "title": "The Paleogene: the lake at Messel",
+ "t": 47,
+ "place": "Messel, near Frankfurt, Germany",
+ "text": "About 47 million years ago, Messel in Germany was a deep, still lake in a volcanic crater, in a warm, wet forest, for the world was much warmer then. The lake’s still, airless depths kept whatever sank into them: complete skeletons, with fur, feathers and even stomach contents. Here lived early horses, Eurohippus, no bigger than a fox, which browsed on leaves; Darwinius, an early primate with grasping hands; bats, birds, crocodiles and insects whose colours have been preserved.",
+ "sentence": "In the warm forest around a dark, deep crater lake, a little horse no bigger than a fox steps to the water.",
+ "moment": "Early morning in the warm, wet season; mist on the dark lake. A Eurohippus steps out of the forest to drink, and a Darwinius watches from a branch.",
+ "view": "A high view from the crater’s forested rim, as from a low-flying plane: the round, dark lake below, ringed by forest, with the far rim in haze. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: the near forest and a large leafy branch in shadow, left. Middle: the green crater walls. Light: the misty lake surface catching the dawn.",
+ "path": "From the primate on the near branch, down to the small horse at the water, then across the misty lake to the far rim.",
+ "focal": "The Eurohippus at the water’s edge on the right third, lit by the dawn: a small horse about the size of a fox, with an arched back, short neck and four toes on its front feet; brown coat.",
+ "depth": "A dense subtropical forest of broad-leaved trees, laurels, palms and climbers, with ferns at the water’s edge. The lake is round and still, dark water with mist. On a near branch, Darwinius: a small primate with a long tail and grasping hands, the size of a small cat.",
+ "figure": "The Darwinius on the branch, seen from the side or from behind, looking down at the lake as we do.",
+ "light": "Dawn from the right: soft warm light on the mist; deep green shade beneath the trees.",
+ "palette": "Deep, wet greens; dark lake; warm gold in the mist.",
+ "feeling": "Peaceful, intimate, early.",
+ "tie": "Darwinius is an early primate, a distant cousin in the family of lemurs, monkeys, apes and you.",
+ "beats": [
+  {
+   "label": "Look at the lake",
+   "text": "A deep lake in a volcano’s crater. Animals that sank into it were kept whole, with fur, feathers and their last meals."
+  },
+  {
+   "label": "Look at the water’s edge",
+   "text": "Eurohippus, an early horse no bigger than a fox, with four toes on its front feet."
+  },
+  {
+   "label": "Look up at the branch",
+   "text": "Darwinius, an early primate with grasping hands: a distant cousin in the family that includes monkeys, apes and you."
+  }
+ ],
+ "imagined": "The moment, the view, the light and the animals’ coat colours are the artist’s.",
+ "sources": [
+  "franzen2009",
+  "franzen2015",
+  "mcnamara2011"
+ ],
+ "kind": "period",
+ "at": [
+  49.92,
+  8.75
+ ],
+ "essence": "The world after the dinosaurs: a warm greenhouse Earth, with forest even far from the equator, where mammals small and large are trying out new shapes, including the first horses and primates.",
+ "wings": {
+  "left": "The dense, warm forest goes on to the left: broad-leaved trees, laurels, palms and climbers, deep in shade.",
+  "right": "The round crater lake stretches away to the far crater wall, still and dark under mist; reeds and ferns along its shore."
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "period-devonian",
+ "period": "devonian",
+ "title": "The Devonian: Tiktaalik’s river",
+ "t": 375,
+ "place": "Ellesmere Island, Nunavut, Canada (then near the equator)",
+ "text": "About 375 million years ago, what is now Ellesmere Island in Arctic Canada lay near the equator: a warm, wide plain crossed by shallow, winding streams. In the streams lived Tiktaalik, a fish up to about 2.7 metres long with a flat head like a crocodile’s, a neck, and strong front fins. Inside each fin are the bones of an upper arm, a forearm and a wrist: it could prop itself up in the shallows. By now there were trees on land; the first forests had grown along rivers like this one.",
+ "sentence": "In a warm stream on a wide green plain, a fish lifts its head out of the water on fins that hold the bones of an arm.",
+ "moment": "Morning in the shallows: a Tiktaalik has pushed itself up on its front fins in water barely deep enough to cover it, its head and shoulders raised above the surface.",
+ "view": "A high view from a low rise above the stream, as from a low-flying plane: the winding stream and its sandbars below, the forested plain stretching away. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: a stand of trees close by in shade on the left. Middle: the green-brown plain. Light: the bright, shallow stream and the sky.",
+ "path": "The stream winds in an S-curve from the near shade out to the horizon; the eye follows it from the trees to the Tiktaalik in the shallows, then away along the water.",
+ "focal": "The Tiktaalik on the right third, in the brightest shallow water: a long, flat-headed fish with eyes on top of its head, a short neck and its body raised on two strong front fins; scaly, olive-brown. About 2 metres long, small in the picture.",
+ "depth": "Along the stream banks: forests of Archaeopteris (tall trees shaped like a conifer, with a straight trunk and flat, fern-like leafy branches, NOT palm-shaped); beneath them, low ferny and leafless forked plants and fallen branches. Sandbars and mudflats in the stream. No grass, no flowers, no palms, no conifers.",
+ "figure": "The Tiktaalik, seen from the side or from behind, looking out along the stream as we do.",
+ "light": "Clear warm morning sun from the left; mist lifting off the water in the distance.",
+ "palette": "Olive greens and browns; soft blue water; warm cream light.",
+ "feeling": "A quiet, momentous ordinary morning.",
+ "tie": "The bones in Tiktaalik’s fin are the same bones as in your arm: upper arm, forearm and wrist.",
+ "beats": [
+  {
+   "label": "Look along the river",
+   "text": "A warm plain near the equator, now Arctic Canada. The first forests grow along rivers like this one."
+  },
+  {
+   "label": "Look in the shallows",
+   "text": "Tiktaalik: a fish with a neck, able to hold itself up in shallow water on its front fins."
+  },
+  {
+   "label": "Look at its fins",
+   "text": "Inside them: an upper arm, a forearm, a wrist. The same bones are in your arm now."
+  }
+ ],
+ "imagined": "Tiktaalik raising itself in the shallows is a pose its fins make possible, not one a fossil shows. Its colours, the moment, the light and the view are the artist’s; the trees stand for the first forests in general, not plants found with Tiktaalik.",
+ "sources": [
+  "daeschler2006",
+  "shubin2006",
+  "shubin2014"
+ ],
+ "kind": "period",
+ "at": [
+  77.15,
+  -86.4
+ ],
+ "essence": "The Age of Fishes, and the first forests: life presses at the edge of the water, and fish begin to carry the bones of arms.",
+ "wings": {
+  "left": "The forest of Archaeopteris trees thickens to the left, tall and dark, with fallen branches and ferny undergrowth along the stream banks.",
+  "right": "The stream joins a wider river winding across the plain toward a hazy horizon; in its deeper water, the dark shapes of other large fish."
+ }
+}

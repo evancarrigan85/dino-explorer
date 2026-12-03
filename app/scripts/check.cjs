@@ -208,9 +208,15 @@ srv.listen(0, '127.0.0.1', async () => {
   { const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(url + '#/events'); await p.waitForTimeout(1200);
     const n = await p.locator('.ev').count(), groups = await p.locator('.events h2').count();
-    const ev = require('../src/content/events.json'), art = require('../src/content/art.json'), evArt = art.filter(a => a.kind === 'event');
-    ok('events: all 32 great events are painted and reviewed; the gallery shows exactly the ones that passed, in their groups', evArt.length === 32 && evArt.every(a => a.status !== 'not reviewed') && n === ev.length && n === evArt.filter(a => a.status !== 'fail' && !a.rejected && !a.held).length && groups >= 3, n + ' shown / ' + evArt.length + ' / ' + groups + ' groups');
-    ok('events: no painting that failed its review is shown', ev.every(e => evArt.find(a => a.id === 'event:' + e.id && a.status !== 'fail' && !a.rejected && !a.held)));
+    const ev = require('../src/content/events.json'), art = require('../src/content/art.json'), evArt = art.filter(a => a.kind === 'event' && !/^event:period-/.test(a.id)), isPer = e => e.kind === 'period';
+    ok('events: all 32 great events are painted and reviewed; the gallery shows exactly the ones that passed, in their groups', evArt.length === 32 && evArt.every(a => a.status !== 'not reviewed') && n === ev.length && ev.filter(e => !isPer(e)).length === evArt.filter(a => a.status !== 'fail' && !a.rejected && !a.held).length && groups >= 3, n + ' shown / ' + evArt.length + ' / ' + groups + ' groups');
+    { const pa = art.filter(a => /^event:period-/.test(a.id)), per = ev.filter(isPer), want = ['cambrian', 'ordovician', 'silurian', 'devonian', 'carboniferous', 'permian', 'triassic', 'jurassic', 'cretaceous', 'paleogene', 'neogene', 'quaternary'];
+      ok('periods: every period from the Cambrian to the Quaternary has a plate painted from its brief and reviewed; the gallery shows the ones that passed, first, oldest first',
+        want.every(w => pa.some(a => a.id === 'event:period-' + w && a.status !== 'not reviewed')) && per.length === pa.filter(a => a.status !== 'fail' && !a.rejected && !a.held).length
+        && per.every((e, i) => !i || per[i - 1].t > e.t) && await p.locator('.events section').first().locator('.ev').count() === per.length, per.length + ' shown of ' + pa.length);
+      ok('periods: each plate shown is one real place at one moment, with its sentence, three or more placed beats, what is imagined, two or more verified papers and its place on the globe',
+        per.every(e => e.place && e.sentence && e.beats && e.beats.length >= 3 && e.beats.every(x => x.x > 0 && x.x < 1 && x.y > 0 && x.y < 1 && x.z >= 1 && x.text.length > 30) && e.differs.length > 40 && e.papers.length >= 2 && e.papers.every(q => q.doi) && e.at && e.at.length === 2), per.map(e => e.id + ':' + e.papers.length).join(' ')); }
+    ok('events: no painting that failed its review is shown', ev.every(e => isPer(e) ? art.find(a => a.id === 'event:' + e.id && a.status !== 'fail' && !a.rejected && !a.held) : evArt.find(a => a.id === 'event:' + e.id && a.status !== 'fail' && !a.rejected && !a.held)));
     ok('events: every painting shown says where it differs from the evidence, keeps its prompt, and carries its review', ev.every(e => e.differs && e.differs.length > 20 && !/^Under review/.test(e.differs) && e.prompt && e.f && e.check && /pass|fix/.test(e.check.status) && e.check.items.length >= 4));
     ok('events: the painter was told what could not yet exist (no palms before 100 Ma, bare land before 470 Ma ...) for the old events', ev.filter(e => e.t > 100).every(e => /could not yet exist/.test(e.prompt)) || ev.filter(e => e.t > 100 && !/could not yet exist/.test(e.prompt)).map(e => e.id).every(id => ['cretaceous', 'endediacaran', 'kalkarindji', 'ireviken', 'oae2', 'moon', 'snowball'].includes(id)));
     const one = ev.find(e => e.id === 'permian') || ev[0];
@@ -227,12 +233,12 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('events: the asteroid is composed from a brief: one sentence, three or more beats placed on the painting, each with a caption', ast && ast.sentence && ast.beats && ast.beats.length >= 3 && ast.beats.every(x => x.x > 0 && x.x < 1 && x.y > 0 && x.y < 1 && x.z >= 1 && x.text.length > 30));
     await p.locator('.ev', { hasText: ast.title }).first().click(); await p.waitForTimeout(300);
     const dark = await p.locator('.plate-move.dark').count(); await p.waitForTimeout(1800);
-    const c1 = await p.locator('.plate-cap.on-pic').innerText(), tf = await p.locator('.plate-move').evaluate(el => el.style.transform);
-    ok('events: the plate opens in the dark, then the view moves to the first beat with its caption', dark === 1 && new RegExp('1\\s*of\\s*' + ast.beats.length, 'i').test(c1) && /Look up/.test(c1) && tf.includes('scale(' + ast.beats[0].z + ')'), c1 + ' | ' + tf);
+    const c1 = await p.locator('.plate-cap.on-pic').innerText(), tf = await p.locator('.plate-move').getAttribute('data-z');
+    ok('events: the plate opens in the dark, then the view moves to the first beat with its caption', dark === 1 && new RegExp('1\\s*of\\s*' + ast.beats.length, 'i').test(c1) && /Look up/.test(c1) && tf === String(ast.beats[0].z), c1 + ' | ' + tf);
     for (let i = 1; i < ast.beats.length; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
     const c3 = await p.locator('.plate-cap.on-pic').innerText();
     await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1200);
-    ok('events: the arrows step through the beats; after the last, the whole painting rests with its numbered marks and its label', new RegExp(ast.beats.length + '\\s*of\\s*' + ast.beats.length, 'i').test(c3) && await p.locator('.plate-mark').count() === ast.beats.length && await p.locator('.plate-frame.done .plate-label').isVisible() && await p.locator('.plate-move').evaluate(el => el.style.transform) === 'scale(1) translate(0%, 0%)');
+    ok('events: the arrows step through the beats; after the last, the whole painting rests with its numbered marks and its label', new RegExp(ast.beats.length + '\\s*of\\s*' + ast.beats.length, 'i').test(c3) && await p.locator('.plate-mark').count() === ast.beats.length && await p.locator('.plate-frame.done .plate-label').isVisible() && await p.locator('.plate-move').getAttribute('data-z') === '1');
     ok('events: no errors', errs.length === 0, errs.join(' | ')); await p.close(); }
   // the app writes sizes exactly as the data module does (tools/source/data_sites.js sizeText), in both units
   { const { SITE_SCENES, sizeText } = require('../../tools/source/data_sites.js');
@@ -248,6 +254,18 @@ srv.listen(0, '127.0.0.1', async () => {
   { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     await p.goto(url + '#/events/cretaceous'); await p.waitForTimeout(1200);
     ok('reduced motion: a painting opens at rest, its beats as numbered marks beside its label', await p.locator('.plate.still .plate-frame.done').count() === 1 && await p.locator('.plate-mark').count() === require('../src/content/events.json').find(e => e.id === 'cretaceous').beats.length && await p.locator('.plate-cap').count() === 0);
+    await ctx.close(); }
+  { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), hint = {};   // the periods as panoramas
+    for (const [id, want] of [['devonian', 'to the left'], ['permian', 'to the right'], ['triassic', 'both ways']]) {
+      await p.goto(url + '#/events/period-' + id); await p.reload(); await p.waitForTimeout(1200);
+      hint[id] = (await p.locator('.plate-hint').innerText().catch(() => '')).includes(want) && await p.locator('.plate-frame.pano').count() === 1 && await p.locator('.plate-mini .win').count() === 1; }
+    ok('periods: each opens as a panorama with its strip below, and says which way the land runs on (Devonian left, Permian right, Triassic both)', Object.values(hint).every(Boolean), JSON.stringify(hint));
+    const pic = await p.locator('.plate-pic').boundingBox(), x0 = await p.locator('.plate-move').getAttribute('data-x');
+    await p.mouse.move(pic.x + pic.width / 2, pic.y + pic.height / 2); await p.mouse.down(); await p.mouse.move(pic.x + pic.width / 2 - 250, pic.y + pic.height / 2, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(300);
+    const x1 = await p.locator('.plate-move').getAttribute('data-x');
+    ok('periods: dragging the painting looks along the panorama', +x1 > +x0, x0 + ' → ' + x1);
+    await p.getByRole('button', { name: /Widen to the whole panorama/ }).click(); await p.waitForTimeout(400);
+    ok('periods: “Widen” shows the whole panorama at once', await p.locator('.plate-frame.wide').count() === 1 && await p.locator('.plate.has-wide').count() === 1);
     await ctx.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

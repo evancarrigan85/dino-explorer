@@ -122,6 +122,30 @@ comes up, and the view travels slowly to each beat in turn with its caption — 
 settles on the whole picture with its label: what happened, how we know, the papers. Readers who ask for less motion get the
 painting at rest with the three beats as numbered marks.
 
+**The periods, as panoramas (Evan, 2–3 Dec 2026: “equal paintings for each major period from Cambrian onward … equal rigor … must
+capture the spirit and essence of the period in some evocative way grounded in science … they can start with a narrower view but all
+can be like panoramic ultra wide where you can expand and explore”).** One plate per period, Cambrian to Quaternary, each **one real
+place at one moment** (the Burgess Shale, Cincinnati’s shelly sea, a New York lagoon, Tiktaalik’s stream, Joggins, Dimetrodon’s
+Texas, the Petrified Forest, the Morrison, the Jehol lakes, Messel, Laetoli, White Sands), so the period is met as a place rather
+than a list. Each brief (`content/compositions/period-<id>.json`, `kind: "period"`) holds the same parts, to the same standard: the
+place and moment in plain words from its papers (three or more, each verified); the **essence** of the period, which the whole picture
+must carry; the composition (as above); the **wings** — what lies to the left and right; three or four beats, the last tying it to us;
+and what is imagined. Equal rigor means the same steps for every one: two cores painted at 21:9; the better chosen by eye and
+corrected where it breaks the evidence (a modern fish’s fins on a Cambrian fish, palms in a Devonian forest, a painted signature, a
+person before people); widened (`paint.py event-pano`) by sending each edge back with grey beside it and the brief’s words for that
+wing, using only the new part, colour-matched and blended at the core’s own edge, never inside it, and **measuring each join**: the
+overlap must agree (drift at most 0.07; clean joins 0.004–0.03), the picture must flow across the boundary rather than jump (at most
+3× the jumps beside it; a separate picture painted beside the core measured 11×), and after stitching no patch of the core may have
+changed (at most 12 grey levels). A side that will not join after three tries is left unwidened, and the page says which side
+(the Devonian widens to the left only, the Permian to the right only). Then the reviewer checks the whole panorama against the
+brief and the evidence; what it finds in a wing is corrected in a window of the panorama (`paint.py event-patch`, blended back only
+if the window’s edges still agree) — the tree ferns that read as palms in the Permian and Jurassic, a Microraptor without its leg
+feathers, a second volcano copied from the first, a painted signature. The brief’s *feeling* goes to the reviewer as the aim,
+judged under emotion, never as something ruled out. In the plate a panorama opens on a 16:9 window at its centre; the tour glides across it; then the reader drags,
+zooms, widens it to the whole strip, or taps the strip below. Animals are shown in profile or from behind, as natural-history painting
+shows them; only people are the Friedrich figure seen from behind, and never before there were people (`era_rules`: no people before
+4 million years ago — the first Jurassic core put a man by the river).
+
 ## The one rule
 
 **Rich, but bound by evidence.** Richness comes from texture, light, weather and the small true things a place is made

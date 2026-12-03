@@ -119,8 +119,13 @@ def build():
              'must': sentences, 'must_not': [paint.era_rules(e['t'], False) or 'nothing from a later or earlier time', 'text, labels, arrows or map lines'], 'differs': e.get('differs'), 'model': e['model']})
         c = paint.composition(e['id']) if e.get('composed') else None   # a painting built from a composition brief is checked against it too
         if c: reg['event:' + e['id']].update(must=sentences + ['The focal point (imagined, but it must not add to the evidence): ' + c['focal'], 'The figure: ' + c['figure']],
-                                              must_not=reg['event:' + e['id']]['must_not'] + ['an animal with the markings of one particular living species (e.g. a mallard drake\'s green head)', 'anything the brief rules out: ' + c['feeling']],
-                                              context='Its composition is set by a brief and is the artist\'s (imagined), said so on the page: ' + c['imagined'])
+                                              must_not=reg['event:' + e['id']]['must_not'] + ['an animal with the markings of one particular living species (e.g. a mallard drake\'s green head)'],
+                                              # the feeling is the aim, judged under emotion; it was once passed as something "ruled out" (3 Dec: a
+                                              # family's tenderness at Laetoli was failed as forbidden)
+                                              context='Its composition is set by a brief and is the artist\'s (imagined), said so on the page: ' + c['imagined']
+                                              + ' The feeling it aims for (judge it under emotion, not as a rule): ' + c['feeling']
+                                              + (' This is a panorama: the brief\'s composition (thirds, left, right, centre) describes the window the plate opens on, '
+                                                 'from %d%% to %d%% of the picture\'s width; the parts either side were added to it.' % tuple(round(100 * v) for v in e['pano']['core']) if e.get('pano') else ''))
     save(reg); print('  registry: %d pictures (%s)' % (len(reg), ', '.join('%d %s' % (sum(1 for v in reg.values() if v['kind'] == k), k) for k in sorted({v['kind'] for v in reg.values()}))))
 
 
@@ -228,7 +233,9 @@ def _avoid(notes):
 
 def _paint_again(k, a, notes):
     paint.AVOID = _avoid(notes) if notes else ''
-    if a['kind'] == 'event': return paint.event_paint(k.split(':', 1)[1], 1, True)
+    if a['kind'] == 'event':
+        eid = k.split(':', 1)[1]
+        return paint.event_story(eid, 1, True) if os.path.exists(os.path.join(ROOT, 'content', 'compositions', eid + '.json')) else paint.event_paint(eid, 1, True)
     if a['kind'] == 'animal': return paint.animal(a['site'], a['animal'], a['approach'], 1, True)
     if a['kind'] == 'scene':
         sid = k.split(':', 1)[1]; cur = json.load(open(os.path.join(PUB, 'painted', 'scene-%s.json' % sid)))['candidate']

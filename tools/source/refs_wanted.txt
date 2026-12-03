@@ -208,7 +208,7 @@ sutikna2016 | Sutikna | 2016 | Revised stratigraphy and chronology for Homo flor
 vandenbergh2016 | van den Bergh | 2016 | Homo floresiensis-like fossils from the early Middle Pleistocene of Flores | h:floresiensis
 detroit2019 | Détroit | 2019 | A new species of Homo from the Late Pleistocene of the Philippines | h:luzonensis
 hublin2017 | Hublin | 2017 | New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens | h:sapiens, x:irhoud 
-bennett2021 | Bennett | 2021 | Evidence of humans in North America during the Last Glacial Maximum | h:sapiens, c:monte-verde, x:whitesands, e:quaternary, c:first-steps
+bennett2021 | Bennett | 2021 | Evidence of humans in North America during the Last Glacial Maximum | h:sapiens, c:monte-verde, x:whitesands, e:quaternary, c:first-steps, p:quaternary
 clarkson2017 | Clarkson | 2017 | Human occupation of northern Australia by 65,000 years ago | h:sapiens, c:first-australians
 plummer2023 | Plummer | 2023 | Expanded geographic distribution and dietary strategies of the earliest Oldowan hominins and Paranthropus | c:oldowan
 lepre2011 | Lepre | 2011 | An earlier origin for the Acheulian | c:acheulean
@@ -737,3 +737,19 @@ chao1961 | Chao | 1961 | Coesite from Wabar Crater, near Al Hadida, Arabia | x:m
 longrich2011 | Longrich | 2011 | Mass extinction of birds at the Cretaceous–Paleogene (K–Pg) boundary | e:cretaceous
 field2018b | Field | 2018 | Early Evolution of Modern Birds Structured by Global Forest Collapse at the End-Cretaceous Mass Extinction | e:cretaceous
 vajda2014 | Vajda | 2014 | The global vegetation pattern across the Cretaceous–Paleogene mass extinction interval: A template for other extinction events | e:cretaceous
+caron2008 | Caron | 2008 | Paleoecology of the Greater Phyllopod Bed community, Burgess Shale | p:cambrian, x:burgess
+vrazo2018 | Vrazo | 2018 | New trace fossil evidence for eurypterid swimming behaviour | p:silurian
+edwards1992 | Edwards | 1992 | A vascular conducting strand in the early land plant Cooksonia | p:silurian
+shubin2006 | Shubin | 2006 | The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb | p:devonian, a:Tiktaalik
+dimichele2006 | DiMichele | 2006 | From wetlands to wet spots: Environmental tracking and the fate of Carboniferous elements in Early Permian tropical floras | p:permian
+parker2010 | Parker | 2010 | The Late Triassic (Norian) Adamanian–Revueltian tetrapod faunal transition in the Chinle Formation of Petrified Forest National Park, Arizona | p:triassic
+ash1992 | Ash | 1992 | Palaeoclimatic interpretation of the wood structures of the trees in the Chinle Formation (Upper Triassic), Petrified Forest National Park, Arizona, USA | p:triassic
+ramezani2011 | Ramezani | 2011 | High-precision U-Pb zircon geochronology of the Late Triassic Chinle Formation, Petrified Forest National Park (Arizona, USA): Temporal constraints on the early evolution of dinosaurs | p:triassic
+turner2004 | Turner | 2004 | Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis | p:jurassic
+masao2016 | Masao | 2016 | New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins | p:neogene, x:laetoli
+bustos2018 | Bustos | 2018 | Footprints preserve terminal Pleistocene hunt? Human-sloth interactions in North America | p:quaternary, x:whitesands
+zhou2003 | Zhou | 2003 | An exceptionally preserved Lower Cretaceous ecosystem | p:cretaceous
+shubin2014 | Shubin | 2014 | Pelvic girdle and fin of Tiktaalik roseae | p:devonian, a:Tiktaalik
+grey2011 | Grey | 2011 | The Joggins Fossil Cliffs UNESCO World Heritage site: a review of recent research | p:carboniferous
+brink2014 | Brink | 2014 | Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon | p:permian, a:Dimetrodon
+raichlen2010 | Raichlen | 2010 | Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics | p:neogene, x:laetoli

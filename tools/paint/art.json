@@ -53,7 +53,7 @@
   "must_not": [
    "trees standing in a straight, evenly spaced row, as if planted",
    "grass or grassland, palm trees, cycads, broadleaf forest, flowers in bloom, cliffs, mountains, volcanoes",
-   "What could not yet exist then, so must not be painted: NO grass or grassland."
+   "What could not yet exist then, so must not be painted: NO grass or grassland; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people."
   ],
   "differs": "Spinosaurus follows the 2014 and 2020 reconstruction (short hind legs, a deep paddle-like tail); others read it as a wader rather than a swimmer. The pterosaurs are long-jawed, long-necked fliers; the Kem Kem pterosaurs are known only from jaws, snouts and neck bones, so their bodies are a guess. The colours of every animal are guesses. The swirling patterns in the sand at the front are the painter’s, not the evidence’s.",
   "model": "gemini-3-pro-image",
@@ -181,7 +181,7 @@
   ],
   "must_not": [
    "grass or grassland, palm trees, cycads, broadleaf forest, flowers in bloom, cliffs, mountains, volcanoes",
-   "What could not yet exist then, so must not be painted: NO grass or grassland."
+   "What could not yet exist then, so must not be painted: NO grass or grassland; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people."
   ],
   "model": "gemini-3-pro-image",
   "review": {
@@ -742,7 +742,7 @@
   ],
   "must_not": [
    "grass or grassland, palm trees, cycads, broadleaf forest, flowers in bloom, cliffs, mountains, volcanoes",
-   "What could not yet exist then, so must not be painted: NO grass or grassland."
+   "What could not yet exist then, so must not be painted: NO grass or grassland; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people."
   ],
   "model": "gemini-3-pro-image",
   "review": {
@@ -884,7 +884,7 @@
    "The dinocephalians vanish.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers.",
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -957,7 +957,7 @@
    "Many kinds of life die out , and dinosaurs spread straight afterwards.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers.",
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -1029,7 +1029,7 @@
    "The tropical rainforests break up as the climate dries.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palms or flowering plants.",
+   "What could not yet exist then, so must not be painted: NO palms or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Some distant treetops look rounded, like today’s broadleaf trees; the coal-age forests were club-moss trees, giant horsetails and tree ferns. The colours and exact shapes of the plants are the painter’s.",
@@ -1105,14 +1105,12 @@
    "The figure: Two groups of small birds, small in the picture, seen from behind or three-quarters behind, looking out towards the light as we are. IN THE TREE, on the bare branch in the near left: three or four archaic toothed birds of the Cretaceous (enantiornithines): small, sparrow- to crow-sized, with small teeth in a short snout, a small claw on the front edge of each wing, plain brown and grey feathers — NOT pigeons, doves, ducks or any modern species. ON THE GROUND just below the tree, at the forest edge in the open: two or three small plump ground birds, partridge- or small-duck-like, plain brown, related to the common ancestor of today’s ducks and chickens, with ordinary toothless beaks. Ordinary, not posed."
   ],
   "must_not": [
-   "nothing from a later or earlier time",
+   "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines",
-   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
-   "anything the brief rules out: Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running."
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
   ],
-  "differs": "Under review.",
+  "differs": "This shows the seconds before the impact, at dusk, from a hill above the coast: the time of day, the view, the clouds and the colour of the flowers are the artist’s. No bird fossils are known from this coast at this time: the toothed tree-birds and the small ground birds are drawn from relatives found elsewhere, and the tree-birds’ heads are painted heavier than the fossils show. Which way the rock came in, and how it looked as it fell, are not known in this detail.",
   "model": "gemini-3-pro-image",
-  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The time of day (dusk), the viewpoint, the clouds, and which birds stand where are the artist’s; no bird fossils are known from this coast at this time — the toothed tree-birds and the small ground birds are drawn from relatives found elsewhere in North America and Europe. Which way the rock came in, and how it looked as it fell, are not known in this detail.",
   "review": {
    "items": [
     {
@@ -1218,7 +1216,8 @@
    "emotion_avg": 3.8,
    "reviewer": "gemini-3.1-pro-preview",
    "date": "2026-12-02"
-  }
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The time of day (dusk), the viewpoint, the clouds, and which birds stand where are the artist’s; no bird fossils are known from this coast at this time — the toothed tree-birds and the small ground birds are drawn from relatives found elsewhere in North America and Europe. Which way the rock came in, and how it looked as it fell, are not known in this detail. The feeling it aims for (judge it under emotion, not as a rule): Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running."
  },
  "event:devonian": {
   "kind": "event",
@@ -1242,7 +1241,7 @@
    "This is the leading idea, not a settled one: cooling and volcanoes may also have played a part.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants.",
+   "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -1351,7 +1350,7 @@
    "Whether it counts as a mass extinction is argued over.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water.",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "The picture makes the sea creatures look as big as hills because the viewpoint is confusing. Real Ediacaran creatures were much smaller.",
@@ -1425,7 +1424,7 @@
    "As Antarctica freezes, many of Europe’s mammals vanish and newcomers arrive from Asia.."
   ],
   "must_not": [
-   "nothing from a later or earlier time",
+   "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Antarctica's new ice is shown on the horizon in the same view as Europe's mammals — two places a world apart, joined to tell one story.",
@@ -1610,7 +1609,7 @@
    "Worn down, its roots are the old rocks of the Adirondacks and of southern Ontario, Quebec and Labrador.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
    "text, labels, arrows or map lines"
   ],
   "differs": "The picture shows small shapes in the water that might be early sea creatures, but scientists are still guessing exactly what life looked like that long ago.",
@@ -1686,7 +1685,7 @@
    "At the very end of the Devonian, the armoured fishes and much other sea life die out, as ice spreads in the south and the seas lose oxygen.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants.",
+   "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -1760,7 +1759,7 @@
    "That is why Kauaʻi is the most rugged and the Big Island the most volcanic."
   ],
   "must_not": [
-   "nothing from a later or earlier time",
+   "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "The islands' shapes are illustrative; the steam marks the young volcano over the hot spot.",
@@ -1876,7 +1875,7 @@
    "The crust buckles and stacks up into the Himalayas and the high Tibetan Plateau."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO grass or grassland.",
+   "What could not yet exist then, so must not be painted: NO grass or grassland; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Drawn like a view from space with today's outline of India and Asia, where the story ends; the earlier stages of India's journey are not shown.",
@@ -2088,7 +2087,7 @@
    "The land that became Scotland joins the land that became England, and the Caledonian mountains rise.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water.",
+   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -2160,7 +2159,7 @@
    "A short extinction in the sea, with a big swing in the carbon of the oceans.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water.",
+   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "The small green plants on the shore stand for the low, early land plants of the time, drawn a little too large and lush; the landscape is illustrative.",
@@ -2226,7 +2225,7 @@
    "Lava floods across what is now northern Australia, at the same time as the first big extinction of animals.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water.",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "The coastline and the spread of the lava are illustrative; the colours are the painter's.",
@@ -2293,7 +2292,7 @@
    "Afterwards, mats of microbes spread over the sea floor as they had not for hundreds of millions of years.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water.",
+   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -2365,7 +2364,7 @@
    "Magma from one hot spot splits northern Canada in a giant fan of cracks, more than 2,000 km long, that fill with rock.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -2442,7 +2441,7 @@
    "At the lowest, much of the sea may have shrunk to salty lakes far below today’s sea level."
   ],
   "must_not": [
-   "nothing from a later or earlier time",
+   "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "The animals are the painter's addition; the salt flats and the last salty lakes follow the story.",
@@ -2552,7 +2551,7 @@
    "Lake Superior lies in it, and so does its copper.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -2747,7 +2746,7 @@
    "In the computer models the ring clumps together into one Moon very fast , in years, or perhaps a few centuries."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
    "text, labels, arrows or map lines"
   ],
   "differs": "No one knows what the body that hit the Earth looked like; the sizes and the look of the two worlds are the painter's guess.",
@@ -2855,7 +2854,7 @@
    "Oceanic Anoxic Event 2: huge eruptions warm the world, much of the ocean loses its oxygen, and some sea creatures die out.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO grass or grassland.",
+   "What could not yet exist then, so must not be painted: NO grass or grassland; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "The dark swirls stand for water that had lost its oxygen; the coasts and forests are illustrative.",
@@ -2928,7 +2927,7 @@
    "About 85% of sea species are gone.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water.",
+   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -3023,6 +3022,1338 @@
    "date": "2026-11-25"
   }
  },
+ "event:period-cambrian": {
+  "kind": "event",
+  "title": "The Cambrian: the Burgess Shale sea",
+  "file": "painted/events/period-cambrian.jpg",
+  "sha": "b43488975267",
+  "t": 508,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 508 million years ago, a sea floor at the foot of a tall underwater cliff of limestone reef, off a bare coast near the equator.",
+   "Mud slides buried the animals living here so fast that their soft parts were kept: the Burgess Shale, found high in the Canadian Rockies.",
+   "Most of the animals were arthropods, relatives of today’s insects and crabs: little Marrella in their thousands, Waptia carrying their eggs, and big hunters with grasping arms and round mouths (radiodonts).",
+   "Hallucigenia walked on spiny legs over sponges; priapulid worms such as Ottoia lay in burrows.",
+   "And swimming above, Metaspriggina: a small fish, one of the first animals with a backbone..",
+   "The focal point (imagined, but it must not add to the evidence): Two or three small Metaspriggina swimming in the brightest water on the right third: slim, fish-shaped, no fins on their sides, a pair of eyes at the front of the head, about the length of a finger.",
+   "The figure: The small Metaspriggina in the light, seen from the side or from behind, swimming out into the open water."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The water is painted clearer and brighter than it was: these animals lived in deep, dim water, below where storms stir the sea floor. Which animals are side by side, the moment and the viewpoint are the artist’s; Metaspriggina comes from Marble Canyon, a site in the same rock a few kilometres away. Colours are not known. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 508 million years ago, a sea floor at the foot of a tall underwater cliff of limestone reef, off a bare coast near the equator.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The tall underwater limestone cliff is clearly visible on the left, dropping down to the sea floor."
+    },
+    {
+     "item": "Mud slides buried the animals living here so fast that their soft parts were kept: the Burgess Shale, found high in the Canadian Rockies.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A large, dark cloud of mud is billowing in from the right side, illustrating the impending mudslide that will bury the ecosystem."
+    },
+    {
+     "item": "Most of the animals were arthropods, relatives of today’s insects and crabs: little Marrella in their thousands, Waptia carrying their eggs, and big hunters with grasping arms and round mouths (radiodonts).",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A large radiodont is swimming in the center, Waptia with round eggs under their carapaces are on the bottom, and small arthropods are scattered across the sea floor."
+    },
+    {
+     "item": "Hallucigenia walked on spiny legs over sponges; priapulid worms such as Ottoia lay in burrows.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Hallucigenia is seen walking on a yellow sponge in the lower left-center, and Ottoia worms are poking out of their burrows in the mud."
+    },
+    {
+     "item": "And swimming above, Metaspriggina: a small fish, one of the first animals with a backbone.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Small, fish-like Metaspriggina are swimming in the upper right area of the image."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): Two or three small Metaspriggina swimming in the brightest water on the right third: slim, fish-shaped, no fins on their sides, a pair of eyes at the front of the head, about the length of a finger.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Three Metaspriggina are in the bright water on the right; they are slim, lack side fins, and have eyes at the front of their heads."
+    },
+    {
+     "item": "The figure: The small Metaspriggina in the light, seen from the side or from behind, swimming out into the open water.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The Metaspriggina are seen from the side, swimming toward the open water on the right."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "There are no plants, people, or land visible; the scene is strictly an underwater environment."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "There is no text, labels, arrows, or map lines in the image."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The animals have natural, plausible colors without copying the specific, recognizable markings of modern species."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The picture accurately reflects the provided science, showing the correct animals, environment, and the mudslide event without introducing anachronisms."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 5,
+    "life": 5,
+    "light": 5,
+    "clarity": 5,
+    "story": 5
+   },
+   "emotion_notes": "The warm, diffused light and the gentle swimming motions create a serene atmosphere, while the creeping mud cloud on the right hints at the fossilization event without being violent. The sheer variety of weird life forms creates a great sense of awe.",
+   "raise_it": "The scores are already very high. To push it further, perhaps slightly more definition on the smaller arthropods on the sea floor could make them pop a bit more against the mud, but the current atmospheric perspective is excellent.",
+   "style": "Captures Knight's style beautifully with the oil-painting texture, warm, slightly murky but glowing light, and calm, majestic realism.",
+   "differs": "The water is painted much brighter and clearer than it really was, so we can see the animals. We also don't know what colors these animals were, so the artist had to guess.",
+   "status": "pass",
+   "emotion_avg": 5.0,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The water is painted clearer and brighter than it was: these animals lived in deep, dim water, below where storms stir the sea floor. Which animals are side by side, the moment and the viewpoint are the artist’s; Metaspriggina comes from Marble Canyon, a site in the same rock a few kilometres away. Colours are not known. The feeling it aims for (judge it under emotion, not as a rule): Wonder at a crowded, strange, quiet world. Calm, not frightening: no attack, no animal shown eating another. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-carboniferous": {
+  "kind": "event",
+  "title": "The Carboniferous: the forest at Joggins",
+  "file": "painted/events/period-carboniferous.jpg",
+  "sha": "14fe49e374df",
+  "t": 315,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 315 million years ago, Joggins in Nova Scotia lay near the equator on a wide, wet plain crossed by rivers.",
+   "Forests of giant club-mosses grew here, trees such as Sigillaria with tall straight trunks patterned like scales, and giant horsetails (Calamites) crowded the river banks.",
+   "Floods buried the forests again and again, standing trees and all; inside their hollow stumps the bones of small animals were found.",
+   "One of them, Hylonomus, about 20 centimetres long, is one of the oldest known reptiles, the first branch of animals whose eggs could be laid on land..",
+   "The focal point (imagined, but it must not add to the evidence): A broken, hollow Sigillaria stump in a clearing on the right third, lit by the morning sun; on its rim a small Hylonomus, lizard-like, about 20 cm long, small in the picture.",
+   "The figure: The Hylonomus on the stump, seen from the side or from behind, looking out over the forest as we do."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO palms or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The moment, the view, the light and the animal’s colours are the artist’s. Hylonomus was found inside fossil stumps at Joggins; whether it climbed them, fell in, or sheltered there is argued over. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 315 million years ago, Joggins in Nova Scotia lay near the equator on a wide, wet plain crossed by rivers.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A wide wet plain and winding river are clearly visible."
+    },
+    {
+     "item": "Forests of giant club-mosses grew here, trees such as Sigillaria with tall straight trunks patterned like scales, and giant horsetails (Calamites) crowded the river banks.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Scale-patterned trunks and horsetail-like plants are present near the water."
+    },
+    {
+     "item": "Floods buried the forests again and again, standing trees and all; inside their hollow stumps the bones of small animals were found.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "Muddy banks and hollow stumps imply a flood-prone environment."
+    },
+    {
+     "item": "One of them, Hylonomus, about 20 centimetres long, is one of the oldest known reptiles, the first branch of animals whose eggs could be laid on land.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "The animal is shown; its evolutionary traits are unseen facts."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): A broken, hollow Sigillaria stump in a clearing on the right third, lit by the morning sun; on its rim a small Hylonomus, lizard-like, about 20 cm long, small in the picture.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A stump and small lizard are positioned on the right third in sunlight."
+    },
+    {
+     "item": "The figure: The Hylonomus on the stump, seen from the side or from behind, looking out over the forest as we do.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The creature is viewed from the side, looking out over the landscape."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO palms or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No humans, palms, or flowers are depicted."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "None are present."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The creature has generic, plausible coloring."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The image accurately reflects the Carboniferous Joggins ecosystem described."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 4,
+    "life": 3,
+    "light": 4,
+    "clarity": 4,
+    "story": 3
+   },
+   "emotion_notes": "Warm, hazy light creates a strong sense of deep time and stillness, fitting the brief perfectly.",
+   "raise_it": "Add subtle signs of life, like a giant dragonfly in the distance or water ripples, to increase the life score.",
+   "style": "Excellent adherence to Knight's manner with oil-like textures, warm atmospheric perspective, and calm realism.",
+   "differs": "We do not know exactly what color Hylonomus was, so the artist guessed. We also do not know for sure if it climbed the stumps or just fell inside them.",
+   "status": "pass",
+   "emotion_avg": 3.6,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The moment, the view, the light and the animal’s colours are the artist’s. Hylonomus was found inside fossil stumps at Joggins; whether it climbed them, fell in, or sheltered there is argued over. The feeling it aims for (judge it under emotion, not as a rule): Stillness and depth in a vast strange forest. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-cretaceous": {
+  "kind": "event",
+  "title": "The Cretaceous: feathered dinosaurs of Liaoning",
+  "file": "painted/events/period-cretaceous.jpg",
+  "sha": "288651d40bfa",
+  "t": 125,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 125 million years ago, Liaoning in north-east China was a land of lakes among volcanoes, with forests of conifers and ginkgos.",
+   "Again and again, ash from the volcanoes buried the animals and plants of the lakesides, keeping even their feathers.",
+   "Here lived Sinosauropteryx, a small hunter covered in fuzzy feathers: the pigment in those feathers was preserved, and shows it was reddish-brown on top and pale below, with a striped tail.",
+   "Here too lived Microraptor, a small dinosaur with long feathers on its arms and its legs, whose feathers were glossy black with a shine like a crow’s.",
+   "The first flowering plants were just appearing, small and few..",
+   "The focal point (imagined, but it must not add to the evidence): The Sinosauropteryx on the right third at the lake’s edge, lit by the sun: small (about a metre long, most of it tail), slender, on two legs, covered in short fuzz: reddish-brown on its back, pale underneath, with a dark mask around the eyes and a long tail banded in reddish-brown and white.",
+   "The figure: The Sinosauropteryx, seen from the side or from behind, looking out across the water."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants except a few small early ones; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "Sinosauropteryx (from the Yixian Formation, about 125 million years ago) and Microraptor (from the younger Jiufotang Formation, about 120 million years ago) did not quite live at the same time: they are shown together to tell the story of the Jehol lakes. The moment, the view and the light are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 125 million years ago, Liaoning in north-east China was a land of lakes among volcanoes, with forests of conifers and ginkgos.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Lake, distant volcano, conifers, and ginkgo leaves are visible."
+    },
+    {
+     "item": "Again and again, ash from the volcanoes buried the animals and plants of the lakesides, keeping even their feathers.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "An active volcano is shown, implying ash falls."
+    },
+    {
+     "item": "Here lived Sinosauropteryx, a small hunter covered in fuzzy feathers: the pigment in those feathers was preserved, and shows it was reddish-brown on top and pale below, with a striped tail.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The dinosaur on the right matches this description."
+    },
+    {
+     "item": "Here too lived Microraptor, a small dinosaur with long feathers on its arms and its legs, whose feathers were glossy black with a shine like a crow’s.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A black, feathered dinosaur is perched on the left."
+    },
+    {
+     "item": "The first flowering plants were just appearing, small and few..",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Small flowers are present near the water."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The Sinosauropteryx on the right third at the lake’s edge, lit by the sun: small (about a metre long, most of it tail), slender, on two legs, covered in short fuzz: reddish-brown on its back, pale underneath, with a dark mask around the eyes and a long tail banded in reddish-brown and white.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The focal dinosaur fits all these specific details."
+    },
+    {
+     "item": "The figure: The Sinosauropteryx, seen from the side or from behind, looking out across the water.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "It is seen in profile, looking left."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants except a few small early ones; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "None of these forbidden elements are present."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No text or graphics are in the image."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "Colorations follow the fossil evidence provided."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The image accurately reflects the provided text."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 4,
+    "life": 4,
+    "light": 4,
+    "clarity": 4,
+    "story": 4
+   },
+   "emotion_notes": "The warm lighting and detailed landscape create a strong sense of deep time and a living ecosystem.",
+   "raise_it": "Make the leg feathers on the Microraptor slightly more distinct to emphasize its four-winged nature.",
+   "style": "Successfully evokes Knight's warm, calm realism with a painterly feel.",
+   "differs": "We know these two dinosaurs lived millions of years apart, so they are shown together here just to tell the story of the lakes. The exact colors of the plants are a guess.",
+   "status": "pass",
+   "emotion_avg": 4.0,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: Sinosauropteryx (from the Yixian Formation, about 125 million years ago) and Microraptor (from the younger Jiufotang Formation, about 120 million years ago) did not quite live at the same time: they are shown together to tell the story of the Jehol lakes. The moment, the view and the light are the artist’s. The feeling it aims for (judge it under emotion, not as a rule): Gentle wonder. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-devonian": {
+  "kind": "event",
+  "title": "The Devonian: Tiktaalik’s river",
+  "file": "painted/events/period-devonian.jpg",
+  "sha": "6404dd0a544f",
+  "t": 375,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 375 million years ago, what is now Ellesmere Island in Arctic Canada lay near the equator: a warm, wide plain crossed by shallow, winding streams.",
+   "In the streams lived Tiktaalik, a fish up to about 2.7 metres long with a flat head like a crocodile’s, a neck, and strong front fins.",
+   "Inside each fin are the bones of an upper arm, a forearm and a wrist: it could prop itself up in the shallows.",
+   "By now there were trees on land; the first forests had grown along rivers like this one..",
+   "The focal point (imagined, but it must not add to the evidence): The Tiktaalik on the right third, in the brightest shallow water: a long, flat-headed fish with eyes on top of its head, a short neck and its body raised on two strong front fins; scaly, olive-brown. About 2 metres long, small in the picture.",
+   "The figure: The Tiktaalik, seen from the side or from behind, looking out along the stream as we do."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "Tiktaalik raising itself in the shallows is a pose its fins make possible, not one a fossil shows. Its colours, the moment, the light and the view are the artist’s; the trees stand for the first forests in general, not plants found with Tiktaalik. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The painting is widened to the left only: on the right the new part would not join the first without a seam. Tiktaalik’s front fins are painted a little too much like legs: inside, they had a shoulder, an elbow and a wrist, but they ended in fin rays, not toes.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 375 million years ago, what is now Ellesmere Island in Arctic Canada lay near the equator: a warm, wide plain crossed by shallow, winding streams.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A wide, flat landscape with a meandering shallow river is clearly depicted."
+    },
+    {
+     "item": "In the streams lived Tiktaalik, a fish up to about 2.7 metres long with a flat head like a crocodile’s, a neck, and strong front fins.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A creature matching Tiktaalik's physical description is visible in the foreground."
+    },
+    {
+     "item": "Inside each fin are the bones of an upper arm, a forearm and a wrist: it could prop itself up in the shallows.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The animal is actively propping itself up on sturdy front appendages."
+    },
+    {
+     "item": "By now there were trees on land; the first forests had grown along rivers like this one.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A dense forest of early tree-like plants lines the riverbanks."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The Tiktaalik on the right third, in the brightest shallow water: a long, flat-headed fish with eyes on top of its head, a short neck and its body raised on two strong front fins; scaly, olive-brown. About 2 metres long, small in the picture.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The creature is positioned on the right in bright shallows, matching the requested pose and coloring."
+    },
+    {
+     "item": "The figure: The Tiktaalik, seen from the side or from behind, looking out along the stream as we do.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The animal faces down the river, sharing the viewer's perspective."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO palms, conifers, cycads or flowering plants; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "Flora resembles early spore-bearing trees; no forbidden modern plants or human elements are present."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The image is free of any text or diagrammatic overlays."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The animal's coloration is a generic, mottled olive-brown."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The scene accurately reflects the provided scientific context of the Devonian period."
+    }
+   ],
+   "other_errors": [
+    "The front appendages look slightly too derived, resembling tetrapod legs with distinct elbows rather than lobed fins."
+   ],
+   "emotion": {
+    "wonder": 3,
+    "life": 3,
+    "light": 4,
+    "clarity": 4,
+    "story": 3
+   },
+   "emotion_notes": "Warm lighting creates a peaceful, ancient atmosphere. The winding river effectively provides depth and draws the eye.",
+   "raise_it": "Refine the front limbs to look more like lobed fins than terrestrial legs. Add subtle water ripples to enhance the sense of life.",
+   "style": "Successfully evokes Knight's classical realism and warm, painterly light.",
+   "differs": "The exact colors of the animal and the specific trees shown are the artist's guesses. The propped-up pose is possible based on its bones, but is imagined here.",
+   "status": "fix",
+   "emotion_avg": 3.4,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: Tiktaalik raising itself in the shallows is a pose its fins make possible, not one a fossil shows. Its colours, the moment, the light and the view are the artist’s; the trees stand for the first forests in general, not plants found with Tiktaalik. The feeling it aims for (judge it under emotion, not as a rule): A quiet, momentous ordinary morning. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 29% to 100% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-jurassic": {
+  "kind": "event",
+  "title": "The Jurassic: giants of the Morrison",
+  "file": "painted/events/period-jurassic.jpg",
+  "sha": "6d62536e0a68",
+  "t": 152,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 152 million years ago, the western United States was a wide, warm plain with a long dry season, crossed by rivers flowing east from mountains.",
+   "Conifers, ginkgos and tree ferns grew along the rivers; away from them, open ground was covered with ferns and low plants, for there was no grass anywhere yet.",
+   "Here lived the long-necked giants: Diplodocus and Apatosaurus, among the longest animals ever to walk, with plated Stegosaurus and the hunter Allosaurus.",
+   "The river sands buried their bones in the rock called the Morrison Formation, where many of the world’s best-known dinosaurs have been found..",
+   "The focal point (imagined, but it must not add to the evidence): A few Diplodocus on the right third, crossing a bright sandbar: long necks held out forward and level (not upright like a swan), long whip tails held off the ground, legs straight like pillars. Small in the picture, so the plain looks vast.",
+   "The figure: The Diplodocus, seen from the side or from behind, walking in a loose line along the sandbar by the river."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "Whether Diplodocus walked in groups is argued over; the moment, the view, the light and the colours are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 152 million years ago, the western United States was a wide, warm plain with a long dry season, crossed by rivers flowing east from mountains.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Wide plain, river, and distant mountains are clearly visible under warm light."
+    },
+    {
+     "item": "Conifers, ginkgos and tree ferns grew along the rivers; away from them, open ground was covered with ferns and low plants, for there was no grass anywhere yet.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Tree ferns and conifers line the riverbanks, with low fern-like ground cover elsewhere."
+    },
+    {
+     "item": "Here lived the long-necked giants: Diplodocus and Apatosaurus, among the longest animals ever to walk, with plated Stegosaurus and the hunter Allosaurus.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Diplodocus and Stegosaurus are clearly visible in the landscape."
+    },
+    {
+     "item": "The river sands buried their bones in the rock called the Morrison Formation, where many of the world’s best-known dinosaurs have been found.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "Sandy riverbanks are present, consistent with the geological context."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): A few Diplodocus on the right third, crossing a bright sandbar: long necks held out forward and level (not upright like a swan), long whip tails held off the ground, legs straight like pillars. Small in the picture, so the plain looks vast.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Diplodocus are on a sandbar with level necks and raised tails, scaled to emphasize the vast landscape."
+    },
+    {
+     "item": "The figure: The Diplodocus, seen from the side or from behind, walking in a loose line along the sandbar by the river.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "They are depicted walking in a loose group along the sandbar, viewed from the side."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO palm trees... NO flowering plants... NO people...",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No palms, flowers, or humans are present; the tall plants are tree ferns."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No text or labels are in the image."
+    },
+    {
+     "item": "an animal with the markings of one particular living species",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "Dinosaur coloration is muted and does not mimic specific modern animals."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "Modern anatomical postures are used within the classic artistic style."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 4,
+    "life": 3,
+    "light": 4,
+    "clarity": 4,
+    "story": 3
+   },
+   "emotion_notes": "Warm lighting and vast scale evoke Knight's style, while updated anatomy grounds it in modern science.",
+   "raise_it": "Add subtle interactions between the animals or dust kicked up to increase life and story.",
+   "style": "Successfully mimics Charles R. Knight's warm, calm realism and oil-painting texture.",
+   "differs": "Whether Diplodocus walked in groups like this is an educated guess by the artist.",
+   "status": "pass",
+   "emotion_avg": 3.6,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: Whether Diplodocus walked in groups is argued over; the moment, the view, the light and the colours are the artist’s. The feeling it aims for (judge it under emotion, not as a rule): Vastness and calm: a world of giants, quiet. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-neogene": {
+  "kind": "event",
+  "title": "The Neogene: footprints at Laetoli",
+  "file": "painted/events/period-neogene.jpg",
+  "sha": "0225a7c9de6b",
+  "t": 3.66,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 3.66 million years ago, at Laetoli in Tanzania, a nearby volcano had dusted the plain with fine ash.",
+   "Light rain wetted it, and animals walked across it, leaving their tracks; more ash fell and kept them.",
+   "Among the tracks are the footprints of upright-walking early humans, most likely Australopithecus afarensis, walking side by side.",
+   "Their feet had an arch and a big toe in line with the others, like yours.",
+   "More footprints, described in 2016, show some of them were taller than others, perhaps a group of different sizes..",
+   "The focal point (imagined, but it must not add to the evidence): The walkers on the right third, on the grey ash, in the low light: two or three small upright early humans (about 1.2 to 1.5 m tall), long arms, small heads, covered in body hair, walking side by side, seen from behind; their line of footprints trailing back toward us.",
+   "The figure: The walkers themselves, seen from behind, looking toward where they are going."
+  ],
+  "must_not": [
+   "nothing from a later or earlier time",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "Their hair, colouring and faces, the light and the view are the artist’s; who the walkers were to each other is not known. The footprints are clearest when kept by later ash; the painting shows them just made. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 3.66 million years ago, at Laetoli in Tanzania, a nearby volcano had dusted the plain with fine ash.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A distant volcano and an ash-covered plain are clearly visible."
+    },
+    {
+     "item": "Light rain wetted it, and animals walked across it, leaving their tracks; more ash fell and kept them.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Animal and hominin tracks are visible in the damp-looking ash."
+    },
+    {
+     "item": "Among the tracks are the footprints of upright-walking early humans, most likely Australopithecus afarensis, walking side by side.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Upright figures and their parallel trackways are depicted."
+    },
+    {
+     "item": "Their feet had an arch and a big toe in line with the others, like yours.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "Footprints appear human-like, though fine arch details are hard to resolve at this scale."
+    },
+    {
+     "item": "More footprints, described in 2016, show some of them were taller than others, perhaps a group of different sizes.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The three figures are depicted with varying heights."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The walkers on the right third, on the grey ash, in the low light: two or three small upright early humans (about 1.2 to 1.5 m tall), long arms, small heads, covered in body hair, walking side by side, seen from behind; their line of footprints trailing back toward us.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Three hairy, upright figures walk away on the right, leaving trailing tracks in low light."
+    },
+    {
+     "item": "The figure: The walkers themselves, seen from behind, looking toward where they are going.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The figures are viewed from behind, facing their destination."
+    },
+    {
+     "item": "nothing from a later or earlier time",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No out-of-place flora or fauna are visible."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No text or labels are present."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "Distant animals lack specific modern species markings."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The scene aligns with the provided scientific description of the Laetoli event."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 4,
+    "life": 3,
+    "light": 4,
+    "clarity": 4,
+    "story": 4
+   },
+   "emotion_notes": "Warm lighting and the vast landscape evoke deep time. The walking group creates a relatable, tender focal point.",
+   "raise_it": "Add subtle animal activity in the midground to increase ecosystem life. Enhance the texture of falling ash.",
+   "style": "Successfully captures Knight's warm, classical oil style and calm realism.",
+   "differs": "We don't know exactly how hairy they were, or if they walked with their arms around each other like a family.",
+   "status": "pass",
+   "emotion_avg": 3.8,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: Their hair, colouring and faces, the light and the view are the artist’s; who the walkers were to each other is not known. The footprints are clearest when kept by later ash; the painting shows them just made. The feeling it aims for (judge it under emotion, not as a rule): Tenderness and belonging: a family walking together. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-ordovician": {
+  "kind": "event",
+  "title": "The Ordovician: a shelly sea over Cincinnati",
+  "file": "painted/events/period-ordovician.jpg",
+  "sha": "c7311203b24c",
+  "t": 450,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 450 million years ago, the middle of North America lay under a warm, shallow sea, south of the equator.",
+   "The land beyond the shore was bare rock and sand: no plant bigger than a thin crust had reached it.",
+   "The sea was full.",
+   "In the Ordovician, the number of kinds of sea animals multiplied several times over, in the biggest burst of new kinds the sea has ever seen.",
+   "The sea floor was covered in shelled animals: brachiopods, branching bryozoans like tiny trees, crinoids (sea lilies) on long stalks and horn corals, with trilobites such as Isotelus, some longer than your arm, crawling between them, and nautiloids with long straight shells swimming above..",
+   "The focal point (imagined, but it must not add to the evidence): A large trilobite (Isotelus: a smooth, broad, oval shell with a rounded head and tail, eyes on top, about 40 cm long) crawling across the sea floor in the light, on the lower-right third.",
+   "The figure: The trilobite, seen from the side or from behind, crawling across the shells."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The split view is a museum device; which animals stand together, the moment, the light and the colours are the artist’s. The animals are chosen from those found in rocks of this age around Cincinnati; the biggest Isotelus come from rocks of similar age elsewhere in North America. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The trilobite’s feelers are painted a little thicker than Isotelus’s probably were.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 450 million years ago, the middle of North America lay under a warm, shallow sea, south of the equator.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A warm, shallow marine environment is clearly depicted."
+    },
+    {
+     "item": "The land beyond the shore was bare rock and sand: no plant bigger than a thin crust had reached it.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The landscape above water is barren rock and sand with only low green crusts near the water."
+    },
+    {
+     "item": "The sea was full.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The underwater section is densely packed with various marine organisms."
+    },
+    {
+     "item": "In the Ordovician, the number of kinds of sea animals multiplied several times over, in the biggest burst of new kinds the sea has ever seen.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "The image shows high biodiversity, aligning with this historical fact."
+    },
+    {
+     "item": "The sea floor was covered in shelled animals: brachiopods, branching bryozoans like tiny trees, crinoids (sea lilies) on long stalks and horn corals, with trilobites such as Isotelus, some longer than your arm, crawling between them, and nautiloids with long straight shells swimming above.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "All listed flora and fauna are visible in their correct positions."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): A large trilobite (Isotelus: a smooth, broad, oval shell with a rounded head and tail, eyes on top, about 40 cm long) crawling across the sea floor in the light, on the lower-right third.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A large, smooth trilobite is prominently featured in the lower-right third."
+    },
+    {
+     "item": "The figure: The trilobite, seen from the side or from behind, crawling across the shells.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The trilobite is viewed from a slightly elevated side angle, moving over shells."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "None of these forbidden elements are present."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No text or graphic overlays are in the image."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "Animal colorations appear generic and plausible for extinct species."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The scene accurately reflects the provided Ordovician text."
+    }
+   ],
+   "other_errors": [
+    "The trilobite's antennae are slightly thick and prominent for Isotelus."
+   ],
+   "emotion": {
+    "wonder": 4,
+    "life": 4,
+    "light": 4,
+    "clarity": 4,
+    "story": 3
+   },
+   "emotion_notes": "The split view effectively contrasts the barren land with the vibrant sea.",
+   "raise_it": "Add slight water surface ripples or dynamic nautiloid poses for more action.",
+   "style": "Strongly evokes Knight's warm, calm, classical oil realism.",
+   "differs": "The exact colors of the trilobite and nautiloids are a guess, as fossils rarely keep their color.",
+   "status": "fix",
+   "emotion_avg": 3.8,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The split view is a museum device; which animals stand together, the moment, the light and the colours are the artist’s. The animals are chosen from those found in rocks of this age around Cincinnati; the biggest Isotelus come from rocks of similar age elsewhere in North America. The feeling it aims for (judge it under emotion, not as a rule): Abundance and calm: a full sea beside an empty land. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-paleogene": {
+  "kind": "event",
+  "title": "The Paleogene: the lake at Messel",
+  "file": "painted/events/period-paleogene.jpg",
+  "sha": "8294a3de9da3",
+  "t": 47,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 47 million years ago, Messel in Germany was a deep, still lake in a volcanic crater, in a warm, wet forest, for the world was much warmer then.",
+   "The lake’s still, airless depths kept whatever sank into them: complete skeletons, with fur, feathers and even stomach contents.",
+   "Here lived early horses, Eurohippus, no bigger than a fox, which browsed on leaves; Darwinius, an early primate with grasping hands; bats, birds, crocodiles and insects whose colours have been preserved..",
+   "The focal point (imagined, but it must not add to the evidence): The Eurohippus at the water’s edge on the right third, lit by the dawn: a small horse about the size of a fox, with an arched back, short neck and four toes on its front feet; brown coat.",
+   "The figure: The Darwinius on the branch, seen from the side or from behind, looking down at the lake as we do."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The moment, the view, the light and the animals’ coat colours are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. Eurohippus’s four front toes are not clear in the painting; its feet look more like small hooves than they should.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 47 million years ago, Messel in Germany was a deep, still lake in a volcanic crater, in a warm, wet forest, for the world was much warmer then.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A still lake surrounded by dense, warm forest is visible."
+    },
+    {
+     "item": "The lake’s still, airless depths kept whatever sank into them: complete skeletons, with fur, feathers and even stomach contents.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "The still water is shown, though depths and fossils cannot be seen."
+    },
+    {
+     "item": "Here lived early horses, Eurohippus, no bigger than a fox, which browsed on leaves; Darwinius, an early primate with grasping hands; bats, birds, crocodiles and insects whose colours have been preserved..",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Eurohippus and Darwinius are present; others are absent but not contradicted."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The Eurohippus at the water’s edge on the right third, lit by the dawn: a small horse about the size of a fox, with an arched back, short neck and four toes on its front feet; brown coat.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A small, brown, short-necked animal is at the water's edge on the right."
+    },
+    {
+     "item": "The figure: The Darwinius on the branch, seen from the side or from behind, looking down at the lake as we do.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A primate sits on a branch on the left, looking toward the lake."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No humans or artifacts are present."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No text or lines are present."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "Animal coats are generic and plausible."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The flora and fauna match the described Eocene ecosystem."
+    }
+   ],
+   "other_errors": [
+    "The Eurohippus lacks clearly defined four toes on its front feet, appearing to have generic hooves."
+   ],
+   "emotion": {
+    "wonder": 3,
+    "life": 3,
+    "light": 4,
+    "clarity": 3,
+    "story": 3
+   },
+   "emotion_notes": "The warm, misty light creates a peaceful, intimate dawn atmosphere.",
+   "raise_it": "Add subtle ripples or a crocodile snout in the water to increase the sense of hidden life and story.",
+   "style": "Captures Knight's warm, oil-painted realism and calm, theatrical lighting well.",
+   "differs": "The exact colors of the animals' fur are a guess by the artist. We also cannot clearly see the four toes on the early horse's front feet.",
+   "status": "fix",
+   "emotion_avg": 3.2,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The moment, the view, the light and the animals’ coat colours are the artist’s. The feeling it aims for (judge it under emotion, not as a rule): Peaceful, intimate, early. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-permian": {
+  "kind": "event",
+  "title": "The Permian: Dimetrodon’s Texas",
+  "file": "painted/events/period-permian.jpg",
+  "sha": "f0bf06e8b713",
+  "t": 285,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 285 million years ago, north-central Texas lay near the equator in the middle of the joining supercontinent, Pangaea.",
+   "It was a warm plain of red mud with long dry seasons, crossed by streams and dotted with ponds.",
+   "As the climate dried, the wet coal forests were left in wet spots along the water, while conifers and seed ferns spread over drier ground.",
+   "Here lived Dimetrodon, a hunter up to about 3 metres long with a tall sail on its back.",
+   "It is not a dinosaur: it is a synapsid, closer kin to mammals, and to us, than to any dinosaur..",
+   "The focal point (imagined, but it must not add to the evidence): The Dimetrodon on the right third at the pond’s edge: a sprawling, four-legged animal with a long tail and a tall rounded sail on its back, its sail backlit by the low sun. About 3 metres long, small in the picture.",
+   "The figure: The Dimetrodon, seen from the side or from behind, at the water’s edge."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The moment, the view, the light and Dimetrodon’s colours are the artist’s; what its sail was for is argued over. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The painting is widened to the right only: on the left, past the cliff, the new part would not join the first without a seam.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 285 million years ago, north-central Texas lay near the equator in the middle of the joining supercontinent, Pangaea.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "The geographic location and time period cannot be seen directly, but the arid, warm environment matches the description."
+    },
+    {
+     "item": "It was a warm plain of red mud with long dry seasons, crossed by streams and dotted with ponds.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Red mud, cracked earth, streams, and ponds are clearly visible."
+    },
+    {
+     "item": "As the climate dried, the wet coal forests were left in wet spots along the water, while conifers and seed ferns spread over drier ground.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Vegetation is clustered near the water sources, with conifers and fern-like plants present."
+    },
+    {
+     "item": "Here lived Dimetrodon, a hunter up to about 3 metres long with a tall sail on its back.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A Dimetrodon with a tall sail is the focal point."
+    },
+    {
+     "item": "It is not a dinosaur: it is a synapsid, closer kin to mammals, and to us, than to any dinosaur.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "Taxonomy is invisible, but the sprawling posture and anatomy are consistent with a synapsid."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The Dimetrodon on the right third at the pond’s edge: a sprawling, four-legged animal with a long tail and a tall rounded sail on its back, its sail backlit by the low sun. About 3 metres long, small in the picture.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The animal is positioned on the right, sprawling, with a backlit sail, appearing small in the vast landscape."
+    },
+    {
+     "item": "The figure: The Dimetrodon, seen from the side or from behind, at the water’s edge.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "It is depicted from the side at the edge of a pond."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No anachronistic plants, flowers, or humans are present."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The image contains no text or graphical overlays."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The Dimetrodon has plausible, generic coloration."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The landscape and fauna accurately reflect the provided scientific description of Permian Texas."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 4,
+    "life": 3,
+    "light": 4,
+    "clarity": 4,
+    "story": 3
+   },
+   "emotion_notes": "The warm, low light and vast red plains effectively convey a quiet, drying world.",
+   "raise_it": "Add subtle signs of other life, like amphibian tracks in the mud or insects, to increase the sense of a living ecosystem.",
+   "style": "Captures Knight's warm, calm realism and traditional oil painting aesthetic well.",
+   "differs": "The exact colors of the Dimetrodon and its sail are the artist's guess, since fossils do not preserve color.",
+   "status": "pass",
+   "emotion_avg": 3.6,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The moment, the view, the light and Dimetrodon’s colours are the artist’s; what its sail was for is argued over. The feeling it aims for (judge it under emotion, not as a rule): Warm, wide, quiet; a world beginning to dry. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 0% to 71% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-quaternary": {
+  "kind": "event",
+  "title": "The Quaternary: footprints at White Sands",
+  "file": "painted/events/period-quaternary.jpg",
+  "sha": "846226a69194",
+  "t": 0.022,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 22,000 years ago, in the coldest part of the last Ice Age, White Sands in New Mexico held a shallow lake with wide, muddy shores.",
+   "People walked along those shores, many of them children and teenagers, and their footprints are there today alongside the tracks of giant ground sloths and mammoths.",
+   "Seeds of a water plant in the layers, and later pollen and quartz grains measured by two other methods, date the prints to between about 23,000 and 21,000 years ago, thousands of years earlier than many had thought people reached the Americas..",
+   "The focal point (imagined, but it must not add to the evidence): The two people on the right third on the wet shore: a grown-up and a child, seen from behind, walking side by side in simple clothes of hide; their footprints trailing back toward us in the mud.",
+   "The figure: The grown-up and the child, from behind, looking where they are going."
+  ],
+  "must_not": [
+   "nothing from a later or earlier time",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The people’s clothes, faces and colouring, the moment, the light and the view are the artist’s; showing a ground sloth in sight of the people at the same moment is the artist’s too, though their tracks lie in the same layers. The dating was argued over, and independent dates published in 2023 agree with it. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too. The footprints nearest us are painted roughly; the real prints are clearer, each with its toes.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 22,000 years ago, in the coldest part of the last Ice Age, White Sands in New Mexico held a shallow lake with wide, muddy shores.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A shallow lake with wide muddy shores and distant mountains is clearly depicted."
+    },
+    {
+     "item": "People walked along those shores, many of them children and teenagers, and their footprints are there today alongside the tracks of giant ground sloths and mammoths.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "People, their footprints, a ground sloth, and distant mammoths are all visible on the shore."
+    },
+    {
+     "item": "Seeds of a water plant in the layers, and later pollen and quartz grains measured by two other methods, date the prints to between about 23,000 and 21,000 years ago, thousands of years earlier than many had thought people reached the Americas..",
+     "kind": "must",
+     "verdict": "cannot_tell",
+     "why": "Microscopic seeds, pollen, and dating methods cannot be seen in a landscape painting."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): The two people on the right third on the wet shore: a grown-up and a child, seen from behind, walking side by side in simple clothes of hide; their footprints trailing back toward us in the mud.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "An adult and child in simple clothes walk away on the right side, leaving footprints trailing toward the viewer."
+    },
+    {
+     "item": "The figure: The grown-up and the child, from behind, looking where they are going.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The figures are viewed from behind and appear to be looking ahead."
+    },
+    {
+     "item": "nothing from a later or earlier time",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No anachronistic elements are visible in the scene."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The image is a pure landscape with no text or labels."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The animals have generic, plausible coloring for extinct Pleistocene species."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The visual elements align perfectly with the provided scientific account of the White Sands footprints."
+    }
+   ],
+   "other_errors": [
+    "Minor artifacting in the shapes and spacing of the footprints in the immediate foreground."
+   ],
+   "emotion": {
+    "wonder": 4,
+    "life": 4,
+    "light": 4,
+    "clarity": 4,
+    "story": 4
+   },
+   "emotion_notes": "The warm lighting and vast landscape create a strong sense of deep time and peaceful coexistence.",
+   "raise_it": "Refine the footprint shapes for anatomical precision and adjust the sloth's posture to match exact biomechanical research.",
+   "style": "Successfully captures Knight's warm, calm realism and oil-like atmospheric perspective.",
+   "differs": "The exact clothes the people wore and the colors of the animals are guesses by the artist. We know they were there from their footprints, but we do not know exactly what they looked like.",
+   "status": "fix",
+   "emotion_avg": 4.0,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The people’s clothes, faces and colouring, the moment, the light and the view are the artist’s; showing a ground sloth in sight of the people at the same moment is the artist’s too, though their tracks lie in the same layers. The dating was argued over, and independent dates published in 2023 agree with it. The feeling it aims for (judge it under emotion, not as a rule): Tenderness and wonder: people like us, long ago, in a world of giants. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-silurian": {
+  "kind": "event",
+  "title": "The Silurian: sea scorpions and the first green",
+  "file": "painted/events/period-silurian.jpg",
+  "sha": "f0f5ed00c268",
+  "t": 420,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 420 million years ago, much of what is now New York was a warm, salty lagoon near the equator, at the edge of a sea.",
+   "In its shallow water lived sea scorpions (eurypterids) such as Eurypterus, longer than your hand to as long as your arm, swimming with paddle-shaped legs; their trackways show they swam and walked in shallow water.",
+   "On the damp ground along the water grew the first land plants: tiny, leafless forked stems like Cooksonia, a few centimetres tall, which had tubes inside them to carry water upward, the same invention that later lets trees stand tall.",
+   "Charcoal in rocks of this age shows that even these first low plants could burn..",
+   "The focal point (imagined, but it must not add to the evidence): Two or three sea scorpions in the clear shallows on the right third, lit by the low sun: long segmented bodies narrowing to a pointed tail spine, a broad rounded head shield with small eyes, a pair of wide paddle legs. Each about 20 to 30 cm long.",
+   "The figure: The sea scorpions, small in the picture, seen from the side or from behind as they swim out into the light."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The view, the light and the moment are the artist’s. Cooksonia itself is known from rocks of this age in Wales and elsewhere, not from New York: the little plants here stand for the first land plants in general. The colours of sea scorpions are not known. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 420 million years ago, much of what is now New York was a warm, salty lagoon near the equator, at the edge of a sea.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A vast, shallow coastal lagoon environment is clearly depicted."
+    },
+    {
+     "item": "In its shallow water lived sea scorpions (eurypterids) such as Eurypterus, longer than your hand to as long as your arm, swimming with paddle-shaped legs; their trackways show they swam and walked in shallow water.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Sea scorpions are visible in the shallows, leaving distinct trackways in the sand."
+    },
+    {
+     "item": "On the damp ground along the water grew the first land plants: tiny, leafless forked stems like Cooksonia, a few centimetres tall, which had tubes inside them to carry water upward, the same invention that later lets trees stand tall.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Small, leafless, forked green plants are clustered along the water's edge."
+    },
+    {
+     "item": "Charcoal in rocks of this age shows that even these first low plants could burn.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A small fire with rising smoke is visible on the rocky outcrop to the left."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): Two or three sea scorpions in the clear shallows on the right third, lit by the low sun: long segmented bodies narrowing to a pointed tail spine, a broad rounded head shield with small eyes, a pair of wide paddle legs. Each about 20 to 30 cm long.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Two detailed sea scorpions with the correct anatomy are positioned in the right-center shallows."
+    },
+    {
+     "item": "The figure: The sea scorpions, small in the picture, seen from the side or from behind as they swim out into the light.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The main scorpions are viewed from slightly behind, moving toward the sunlit water."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO trees, shrubs or bushes: the only land plants are tiny, low, moss-like plants a few centimetres tall, near water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No trees, shrubs, humans, or modern artifacts are present."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "No text or graphic overlays are in the image."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The animals have generic, plausible natural coloration."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The artwork accurately reflects the provided Silurian constraints."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 4,
+    "life": 3,
+    "light": 4,
+    "clarity": 4,
+    "story": 3
+   },
+   "emotion_notes": "Warm lighting and vast scale create a quiet, ancient atmosphere.",
+   "raise_it": "Enhance the detail on the Cooksonia plants to emphasize their unique forked structure.",
+   "style": "Captures Knight's warm, painterly realism and calm composition well.",
+   "differs": "The colors of the sea scorpions are a guess. Showing Cooksonia in New York is a stand-in, as its fossils are found elsewhere.",
+   "status": "pass",
+   "emotion_avg": 3.6,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The view, the light and the moment are the artist’s. Cooksonia itself is known from rocks of this age in Wales and elsewhere, not from New York: the little plants here stand for the first land plants in general. The colours of sea scorpions are not known. The feeling it aims for (judge it under emotion, not as a rule): The quiet beginning of something enormous: everything green on land starts here. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
+ "event:period-triassic": {
+  "kind": "event",
+  "title": "The Triassic: the forest that turned to stone",
+  "file": "painted/events/period-triassic.jpg",
+  "sha": "f253968fa20d",
+  "t": 215,
+  "style": "knight",
+  "version": {
+   "text": "This atlas's account of the event (its timeline and extinction text), from its verified papers",
+   "refs": []
+  },
+  "must": [
+   "About 215 million years ago, what is now northern Arizona lay near the equator inside Pangaea: a wide plain crossed by big rivers flowing from mountains to the south.",
+   "Tall conifers grew along them, some more than 30 metres high; their rings show seasons with plenty of water.",
+   "When they fell, rivers buried the logs in sand and volcanic ash, and over time the wood turned to stone.",
+   "In the rivers lived phytosaurs, long-snouted reptiles that looked like crocodiles but were not; on the banks walked armoured, plant-eating aetosaurs.",
+   "The earliest dinosaurs lived here too, but were small and uncommon..",
+   "The focal point (imagined, but it must not add to the evidence): Fallen giant conifer logs on a sandbar on the right third, lit by the low sun, with the phytosaur lying in the shallows nearby: long, scaly, crocodile-like with a very long thin snout and its nostrils high up near its eyes. About 6 metres long, small in the picture.",
+   "The figure: The aetosaur, seen from the side or from behind, walking along the bank toward the light."
+  ],
+  "must_not": [
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+   "text, labels, arrows or map lines",
+   "an animal with the markings of one particular living species (e.g. a mallard drake's green head)"
+  ],
+  "differs": "The moment, the view, the light and the animals’ colours are the artist’s. The land either side of the first view was painted afterwards from the same research, so it is the artist’s too.",
+  "model": "gemini-3-pro-image",
+  "review": {
+   "items": [
+    {
+     "item": "About 215 million years ago, what is now northern Arizona lay near the equator inside Pangaea: a wide plain crossed by big rivers flowing from mountains to the south.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A vast plain with a large, meandering river system is clearly depicted, with distant hills or mountains."
+    },
+    {
+     "item": "Tall conifers grew along them, some more than 30 metres high; their rings show seasons with plenty of water.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Tall, Araucaria-like conifers dominate the riverbanks, conveying great height."
+    },
+    {
+     "item": "When they fell, rivers buried the logs in sand and volcanic ash, and over time the wood turned to stone.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "Massive fallen logs are shown resting on the sandy riverbars, illustrating the first step of this process."
+    },
+    {
+     "item": "In the rivers lived phytosaurs, long-snouted reptiles that looked like crocodiles but were not; on the banks walked armoured, plant-eating aetosaurs.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "A crocodile-like phytosaur is visible in the shallows, and an armoured aetosaur is walking on the bank."
+    },
+    {
+     "item": "The earliest dinosaurs lived here too, but were small and uncommon.",
+     "kind": "must",
+     "verdict": "consistent",
+     "why": "No dinosaurs are visible in the scene, which aligns with them being uncommon."
+    },
+    {
+     "item": "The focal point (imagined, but it must not add to the evidence): Fallen giant conifer logs on a sandbar on the right third, lit by the low sun, with the phytosaur lying in the shallows nearby: long, scaly, crocodile-like with a very long thin snout and its nostrils high up near its eyes. About 6 metres long, small in the picture.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "The right-center area features fallen logs on a sandbar lit by the sun, with a long-snouted phytosaur nearby in the water, scaled appropriately to the landscape."
+    },
+    {
+     "item": "The figure: The aetosaur, seen from the side or from behind, walking along the bank toward the light.",
+     "kind": "must",
+     "verdict": "shown",
+     "why": "An aetosaur is depicted in the lower center, seen from the side/behind, walking along the sandy bank."
+    },
+    {
+     "item": "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The flora consists of appropriate conifers, ferns, and cycads; there are no palms, flowers, or human elements."
+    },
+    {
+     "item": "text, labels, arrows or map lines",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "There are no text or graphic overlays in the image."
+    },
+    {
+     "item": "an animal with the markings of one particular living species (e.g. a mallard drake's green head)",
+     "kind": "must_not",
+     "verdict": "consistent",
+     "why": "The animals have generic, plausible reptilian coloration."
+    },
+    {
+     "item": "does the picture follow the version of the science above?",
+     "kind": "version",
+     "verdict": "consistent",
+     "why": "The image accurately reconstructs the specified Triassic environment, flora, and fauna without introducing anachronisms."
+    }
+   ],
+   "other_errors": [],
+   "emotion": {
+    "wonder": 5,
+    "life": 4,
+    "light": 5,
+    "clarity": 5,
+    "story": 4
+   },
+   "emotion_notes": "The expansive panoramic format and the warm, low-angle lighting create a profound sense of grandeur, deep time, and calm.",
+   "raise_it": "The scene is beautifully calm, but to slightly increase the feeling of 'life' without breaking the mood, a subtle ripple in the water near the phytosaur or a few distant, appropriate flying reptiles could be added.",
+   "style": "The image excellently captures Charles R. Knight's manner, utilizing warm, atmospheric oil-painting aesthetics and a grounded, calm realism.",
+   "differs": "The exact colours of the animals and the specific way the fallen logs are piled up are the artist's imagination. We only know these creatures and trees existed because we have found their fossilised bones and petrified wood.",
+   "status": "pass",
+   "emotion_avg": 4.6,
+   "reviewer": "gemini-3.1-pro-preview",
+   "date": "2026-12-03"
+  },
+  "context": "Its composition is set by a brief and is the artist's (imagined), said so on the page: The moment, the view, the light and the animals’ colours are the artist’s. The feeling it aims for (judge it under emotion, not as a rule): Grandeur and calm. This is a panorama: the brief's composition (thirds, left, right, centre) describes the window the plate opens on, from 22% to 78% of the picture's width; the parts either side were added to it."
+ },
  "event:permian": {
   "kind": "event",
   "title": "The Great Dying",
@@ -3045,7 +4376,7 @@
    "It is the closest life has come to ending.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers.",
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -3154,7 +4485,7 @@
    "In the deep sea, many tiny shelled creatures die out.."
   ],
   "must_not": [
-   "nothing from a later or earlier time",
+   "What could not yet exist then, so must not be painted: NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "A warm, wet world as the evidence shows, but not one particular place; the coasts and forests are illustrative.",
@@ -3344,7 +4675,7 @@
    "Whether the oceans froze over completely, or kept a strip of open water near the equator, is argued over."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people; NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water).",
    "text, labels, arrows or map lines"
   ],
   "differs": "How completely the ice covered the oceans is still argued over; the painting shows ice almost everywhere.",
@@ -3453,7 +4784,7 @@
    "Salt piles up in the narrow new sea before it joins the open ocean.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants except a few small early ones.",
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants except a few small early ones; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -3525,7 +4856,7 @@
    "A big swing in the carbon of the oceans, as several families of trilobites die out.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water.",
+   "What could not yet exist then, so must not be painted: NO plants of any kind on land, nothing green or leafy (dark crusts of microbes on damp ground are fine): all life is in the water; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -3592,7 +4923,7 @@
    "Huge eruptions in southern Africa and Antarctica; oceans lose oxygen.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers.",
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",
@@ -3663,7 +4994,7 @@
    "The world is now theirs.."
   ],
   "must_not": [
-   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers.",
+   "What could not yet exist then, so must not be painted: NO palm trees (palms appear about 100 million years ago) and nothing palm-shaped (no tall slender trunk with a crown of big fan or feather leaves), and NO flowering plants or flowers; NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people.",
    "text, labels, arrows or map lines"
   ],
   "differs": "Under review.",

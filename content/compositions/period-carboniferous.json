@@ -1,0 +1,50 @@
+{
+ "id": "period-carboniferous",
+ "period": "carboniferous",
+ "title": "The Carboniferous: the forest at Joggins",
+ "t": 315,
+ "place": "Joggins, Nova Scotia, Canada (then near the equator)",
+ "text": "About 315 million years ago, Joggins in Nova Scotia lay near the equator on a wide, wet plain crossed by rivers. Forests of giant club-mosses grew here, trees such as Sigillaria with tall straight trunks patterned like scales, and giant horsetails (Calamites) crowded the river banks. Floods buried the forests again and again, standing trees and all; inside their hollow stumps the bones of small animals were found. One of them, Hylonomus, about 20 centimetres long, is one of the oldest known reptiles, the first branch of animals whose eggs could be laid on land.",
+ "sentence": "In a forest of scaled giant trees, a small lizard-like animal climbs a stump: one of the first of a family that would come to include us.",
+ "moment": "A misty morning after a flood has passed: a broken, hollow Sigillaria stump stands in the open, and a small Hylonomus sits on its rim.",
+ "view": "A high view from a rise at the forest edge, looking over the wet plain: the forest, the river and its banks spread out below and away into the mist. The picture is a wide panorama: this is its centre, where the story is; the land and sea run on to the left and right.",
+ "values": "Dark: the close, tall trunks in shade on the left. Middle: the green forest and the dark water. Light: the misty, sunlit river and the open sky over it.",
+ "path": "From the near trunks to the stump in the light, then down along the river curving away into mist.",
+ "focal": "A broken, hollow Sigillaria stump in a clearing on the right third, lit by the morning sun; on its rim a small Hylonomus, lizard-like, about 20 cm long, small in the picture.",
+ "depth": "Giant club-moss trees (Lepidodendron and Sigillaria: tall straight bare trunks covered in a diamond-shaped scale pattern, ending in a few short forked branches with grassy tufts, NOT palm-shaped), giant horsetails (Calamites: jointed stems with whorls of needle leaves) and tree ferns, standing close together over dark water; fallen trunks and a dense undergrowth of ferns. No palms, no flowers, no grass, no conifers.",
+ "figure": "The Hylonomus on the stump, seen from the side or from behind, looking out over the forest as we do.",
+ "light": "Soft morning sun through mist; long shafts of light between the trunks.",
+ "palette": "Deep greens, browns and steamy greys; warm light only where the sun breaks through.",
+ "feeling": "Stillness and depth in a vast strange forest.",
+ "tie": "Hylonomus is one of the oldest known amniotes: the branch of animals that includes reptiles, birds and mammals like you.",
+ "beats": [
+  {
+   "label": "Look at the forest",
+   "text": "Giant club-mosses taller than a house, with bark like scales. Their buried trunks became much of the world’s coal."
+  },
+  {
+   "label": "Look at the stump",
+   "text": "Floods buried these trees standing up. You can still see them standing in the cliffs at Joggins."
+  },
+  {
+   "label": "Look at the small animal",
+   "text": "Hylonomus, one of the oldest known reptiles: on the branch of life that came to include birds, and you."
+  }
+ ],
+ "imagined": "The moment, the view, the light and the animal’s colours are the artist’s. Hylonomus was found inside fossil stumps at Joggins; whether it climbed them, fell in, or sheltered there is argued over.",
+ "sources": [
+  "falconlang2006",
+  "carroll1964",
+  "grey2011"
+ ],
+ "kind": "period",
+ "at": [
+  45.7,
+  -64.45
+ ],
+ "essence": "The coal forests: giant club-moss trees crowd steaming swamps near the equator, and the first animals that lay eggs on land appear among them.",
+ "wings": {
+  "left": "The forest of giant club-mosses goes deeper and darker to the left: tall scaled trunks, giant horsetails, tree ferns and fallen trunks over dark water.",
+  "right": "The forest opens onto the river; a recent flood has left a fresh sheet of sand around the bases of standing trunks, burying them where they stand, the way the trees in the cliffs at Joggins were buried."
+ }
+}

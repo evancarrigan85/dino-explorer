@@ -29,10 +29,25 @@ a { color: var(--link); }
   box-shadow: 0 0 0 1px #2a1d0a, inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 30px 80px rgba(0, 0, 0, 0.7), 0 8px 24px rgba(0, 0, 0, 0.5); background: #0b0b0c;
   transition: width 0.9s cubic-bezier(.4, 0, .2, 1); }
 .plate-frame.done .plate-pic { width: min(calc(94vw - 400px), calc(86vh * var(--ar)), 1400px); }
-.plate-move { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 3.2s cubic-bezier(.45, 0, .25, 1), filter 1.6s ease; will-change: transform; }
-.plate-move img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+/* one transform, translate then scale, eased together: every frame between two views still covers the frame */
+.plate-move { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 3.2s cubic-bezier(.45, 0, .25, 1), filter 1.6s ease; will-change: transform; }
+.plate-move .plate-mark { transform: scale(calc(1 / var(--z, 1))); }
+.plate-pic { cursor: grab; touch-action: none; } .plate-pic.grab { cursor: grabbing; } .plate-pic.grab .plate-move { transition: filter 1.6s ease; }
+.plate-hint { position: absolute; right: 16px; bottom: 12px; margin: 0; padding: 5px 12px; border-radius: 14px; background: rgba(8, 7, 6, 0.62); color: #f6eedd; font: 0.8rem system-ui, sans-serif; pointer-events: none; animation: plate-cap 0.8s 0.8s ease both; }
+/* the whole panorama in a strip under the frame, with the window on it */
+.plate-mini { position: relative; width: 560px; max-width: 100%; min-width: 0; margin-top: 12px; cursor: pointer; touch-action: none; border: 1px solid rgba(232, 183, 90, 0.35); }
+.plate-mini img { display: block; width: 100%; opacity: 0.7; user-select: none; pointer-events: none; }
+.plate-mini .win { position: absolute; border: 2px solid var(--gold); box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35); transition: left 3.2s cubic-bezier(.45, 0, .25, 1), width 3.2s cubic-bezier(.45, 0, .25, 1); pointer-events: none; }
+.plate-pic.grab ~ .plate-mini .win { transition: none; }
+/* widened: the frame takes the width of the screen and the label goes below it */
+.plate-frame.wide { flex-direction: column; align-items: center; overflow: auto; }
+.plate-frame.wide .plate-pic, .plate-frame.done.wide .plate-pic { width: min(94vw, calc(62vh * var(--ar))); }
+.plate-frame.done.wide .plate-label { width: min(900px, 94vw); margin: 18px 0 0; }
+.plate.has-wide { align-items: flex-start; overflow: auto; }
+.plate-essence { font-size: 0.95rem; color: #3d3020; }
+.plate-move img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; pointer-events: none; }
 .plate-move.dark { filter: brightness(0.35) saturate(0.6); }
-.plate-move.drift { animation: plate-drift 28s ease-in-out infinite alternate; }
+.plate-move.drift { transform-origin: 50% 50%; animation: plate-drift 28s ease-in-out infinite alternate; }
 @keyframes plate-drift { from { transform: scale(1.02) translate(1%, 0.5%); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
 .plate-pic::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45); }   /* the light falls off at the edges, as on a gallery wall */
 /* a beat's caption: low on the painting, in the voice of a museum audio guide */
@@ -53,7 +68,7 @@ a { color: var(--link); }
 .plate-label { position: relative; width: 0; opacity: 0; overflow: hidden auto; margin-left: 0; padding: 0; color: #2c2418; background: #f3ead6;
   font-family: Georgia, 'Times New Roman', serif; font-size: 0.95rem; line-height: 1.55; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   transition: width 0.9s cubic-bezier(.4, 0, .2, 1), opacity 0.6s 0.4s ease, margin 0.9s ease, padding 0.9s ease; }
-.plate-frame.done .plate-label { width: 360px; opacity: 1; margin-left: 28px; padding: 26px 26px 20px; }
+.plate-frame.done .plate-label { flex-shrink: 0; width: 360px; opacity: 1; margin-left: 28px; padding: 26px 26px 20px; }
 .plate-close { position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(232, 183, 90, 0.6); background: rgba(8, 7, 6, 0.6); color: #f6eedd; font-size: 1rem; cursor: pointer; }
 .plate-close:hover { background: rgba(232, 183, 90, 0.3); }
 .plate-kind { color: #8a5a14; font: 600 0.72rem system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }

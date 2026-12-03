@@ -6,10 +6,11 @@ import { Plate } from './Plate';
 import events from './content/events.json';
 import type { Check } from './Checked';
 
-export interface PaintedEvent { id: string; kind: 'extinction' | 'crisis' | 'drift' | 'story'; title: string; t: number; text: string; f: string; w: number; h: number;
+export interface PaintedEvent { id: string; kind: 'period' | 'extinction' | 'crisis' | 'drift' | 'story'; place?: string; period?: string; essence?: string; pano?: { core: [number, number] }; title: string; t: number; text: string; f: string; w: number; h: number;
   model: string; prompt: string; differs: string; check: Check; at?: [number, number]; sentence?: string; beats?: { x: number; y: number; z: number; label: string; text: string }[]; papers: { key: string; doi: string; title: string; journal: string; year: number; authors: string[] }[] }
 const ALL = events as PaintedEvent[];
 const GROUPS: [PaintedEvent['kind'], string, string][] = [
+  ['period', 'The periods', 'One real place at one moment in each period, from the Cambrian to the Ice Age'],
   ['extinction', 'The great extinctions', 'When most of life died out'],
   ['crisis', 'Smaller crises', 'Shorter, sharper losses'],
   ['drift', 'Drifting and colliding', 'Continents splitting, closing and crashing together'],
@@ -22,9 +23,9 @@ export function EventsView({ onBack }: { onBack: () => void }) {
   useEffect(() => { document.title = 'Great events · Before Us'; }, []);
   return <main className="home events">
     <button className="link" onClick={onBack}>← Before Us</button>
-    <h1>The great events</h1>
-    <p className="sub">Extinctions, drifting continents and the making of the Earth — each painted in the manner of Charles R. Knight from what the evidence says happened, with the papers beneath.</p>
-    {GROUPS.map(([k, title, sub]) => { const list = ALL.filter(e => e.kind === k); return list.length ? <section key={k}>
+    <h1>The periods and the great events</h1>
+    <p className="sub">A real place in each period, extinctions, drifting continents and the making of the Earth — each painted in the manner of Charles R. Knight from what the evidence says happened, with the papers beneath.</p>
+    {GROUPS.map(([k, title, sub]) => { const list = ALL.filter(e => e.kind === k); if (k === 'period') list.sort((a, b) => b.t - a.t); return list.length ? <section key={k}>
       <h2>{title}</h2><p className="sub">{sub}</p>
       <div className="grid">{list.map(e => <button key={e.id} className="ev" onClick={() => setOpen(e)}>
         <img src={e.f} alt="" loading="lazy" /><b>{e.title}</b><span>{when(e.t)}</span></button>)}</div>

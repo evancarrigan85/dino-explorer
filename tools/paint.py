@@ -19,6 +19,10 @@ says the picture is AI-made, names the model and shows what it was asked for.
                                                        #   in the reference painting's style, with what was wrong with it corrected
     python3 -I tools/paint.py event-story cretaceous [--n 2] [--pro]   # an event painting built from its composition brief
                                                        #   (content/compositions/<id>.json; docs/ART.md › How a painting tells a story)
+    python3 -I tools/paint.py event-story period-jurassic --n 2 --pro   # a period's plate: same, its brief says kind "period", 21:9
+    python3 -I tools/paint.py beats period-jurassic 0.4,0.6,1.4 0.63,0.62,1.9 …   # where each beat of the brief landed (x,y,zoom)
+    python3 -I tools/paint.py event-pano period-jurassic 2   # candidate 2 widened both ways into a panorama (its brief's wings)
+    python3 -I tools/paint.py event-patch period-permian 7 0.64 --fix "..."   # correct one window of a panorama (centred at 0.64), blended back
     python3 -I tools/paint.py spent                    # what the log says was spent
     python3 -I tools/paint.py check                    # is the key accepted, and can it see the image models? (free)
 
@@ -39,7 +43,7 @@ WHAT STOPS A RUNAWAY BILL (the lesson Groundwork paid $25 for on 19 Sep 2026):
 Every call (made, failed or refused) is one line in tools/paint/spend.jsonl, which is committed: counts and prices,
 never the image.
 """
-import sys, os, io, json, time, base64, hashlib, subprocess, urllib.request, urllib.error
+import sys, os, io, re, json, time, base64, hashlib, subprocess, urllib.request, urllib.error
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -593,6 +597,9 @@ EVENT_IDS = {
 
 
 def event_brief(eid):
+    cp = os.path.join(ROOT, 'content', 'compositions', eid + '.json')
+    if os.path.exists(cp) and json.load(open(cp)).get('kind') == 'period':   # a period's plate: one place at one moment, its words in its brief
+        c = json.load(open(cp)); return {'kind': 'period', 'title': c['title'], 't': c['t'], 'text': c['text']}
     js = ("const X=require(%r), T=require(%r), S=require(%r); console.log(JSON.stringify({ext: X.EXTINCTIONS, ev: T.EVENTS.filter(e => e[5]), st: S.STORIES}))"
           % tuple(os.path.join(ROOT, 'tools', 'source', f) for f in ('data_extinctions.js', 'data_time.js', 'data_stories.js')))
     D = json.loads(subprocess.check_output(['node', '-e', js]).decode())
@@ -642,6 +649,7 @@ def era_rules(t, positive=True):
     if 0 < t <= 100 and t > 66:
         r.append('NO grass or grassland')
         ok = ok or ('Conifers, ferns, cycads and early flowering trees and shrubs; ferns and horsetails, not grass, cover wet ground')
+    if t > 4: r.append('NO people, no human figure of any kind (not even a small one seen from behind), and nothing made by people')   # 2 Dec 2026: "someone to stand beside" was painted as a man in the Jurassic
     if t > 580: r.append('NO animals of any kind, not even in the sea: life is microbes and simple algae, too small or too plain to see from the sky (at most green or brown scum in shallow water)')
     elif t > 541: r.append('NO animals except simple, soft-bodied sea creatures on the sea floor (the Ediacaran kind: fronds, discs, quilted mats)')
     if ok and t <= 470: ok += ('. Plants grow as they do in nature: in continuous stands, thickets and carpets where there is water, '
@@ -668,7 +676,7 @@ def event_paint(eid, n, pro):
     made = []
     for i in range(n):
         for img in images(call(body)):
-            k = len([f for f in os.listdir(d) if f.startswith(eid + '-') and f.endswith('.jpg')]) + 1
+            k = _next(d, eid)
             fn = os.path.join(d, '%s-%d.jpg' % (eid, k)); open(fn, 'wb').write(img)
             json.dump(dict(b, id=eid, model=body['model'], prompt=text, made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
             print('  candidate', fn); made.append(fn)
@@ -691,26 +699,33 @@ def composition(eid):
     return json.load(open(p)) if os.path.exists(p) else sys.exit('no composition brief: content/compositions/%s.json' % eid)
 
 
+def _next(d, eid):
+    """the next candidate number: one past the highest, so a number is never used twice"""
+    ns = [int(m.group(1)) for f in os.listdir(d) for m in [re.match(re.escape(eid) + r'-(\d+)\.jpg$', f)] if m]
+    return max(ns, default=0) + 1
+
+
 def event_story(eid, n, pro):
     b, c = event_brief(eid), composition(eid)
     text = '\n'.join(['A painting for a natural-history museum: %s, %s.' % (b['title'], when_words(b['t'])), KNIGHT, STORY,
-                      'What happened, from the scientific evidence: ' + b['text'],
+                      ('The place and the moment, from the scientific evidence: ' if c.get('kind') == 'period' else 'What happened, from the scientific evidence: ') + b['text'],
                       'The story of this picture, in one sentence: ' + c['sentence'],
                       'The moment: ' + c['moment'], 'Viewpoint: ' + c['view'], 'Light and dark: ' + c['values'],
                       'The focal point: ' + c['focal'], 'The eye\'s path: ' + c['path'], 'Depth: ' + c['depth'],
                       'Someone to stand beside: ' + c['figure'], 'Light: ' + c['light'], 'Colour: ' + c['palette'],
                       'Feeling: ' + c['feeling'],
+                      ('The essence of this period, which the whole picture should carry: ' + c['essence']) if c.get('essence') else '',
                       'Show only what the evidence and this brief describe: the land, coasts, plants and life of THAT time, not today\'s; '
                       'living things only where named here, small, as they are reconstructed today.',
-                      era_rules(b['t']), AVOID, NO_TEXT])
+                      era_rules(b['t'], positive=c.get('kind') != 'period'), AVOID, NO_TEXT])   # a period's brief names its own plants
     d = os.path.join(CAND, 'events'); os.makedirs(d, exist_ok=True); os.makedirs(os.path.join(HERE, 'prompts', 'events'), exist_ok=True)
     open(os.path.join(HERE, 'prompts', 'events', eid + '.txt'), 'w').write(text)
-    body = {'model': MODEL_PRO if pro else MODEL, 'input': [{'type': 'text', 'text': text}],
-            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '16:9'}}
+    body = {'model': MODEL_PRO if pro else MODEL, 'input': [{'type': 'text', 'text': text}],   # a period's plate is the core of a panorama (event_pano)
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '21:9' if c.get('kind') == 'period' else '16:9'}}
     made = []
     for i in range(n):
         for img in images(call(body)):
-            k = len([f for f in os.listdir(d) if f.startswith(eid + '-') and f.endswith('.jpg')]) + 1
+            k = _next(d, eid)
             fn = os.path.join(d, '%s-%d.jpg' % (eid, k)); open(fn, 'wb').write(img)
             json.dump(dict(b, id=eid, model=body['model'], prompt=text, composed=True, made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
             print('  candidate', fn); made.append(fn)
@@ -724,14 +739,179 @@ def event_fix(eid, k, fix, pro=True):
     d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
     text = '\n'.join(['The attached oil painting shows %s. Correct ONLY these things, and keep everything else exactly as it is — the '
                       'composition, the light, the land, the sea, the trees, the brushwork and the other animals: ' % base['title'] + fix, NO_TEXT])
+    shape = '21:9' if Image.open(src).width / Image.open(src).height > 2 else '16:9'      # a correction keeps the painting's shape (a period's core is 21:9)
     body = {'model': MODEL_PRO if pro else MODEL,
             'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(open(src, 'rb').read()).decode()}],
-            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '16:9'}}
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': shape}}
     for img in images(call(body)):
-        kk = len([f for f in os.listdir(d) if f.startswith(eid + '-') and f.endswith('.jpg')]) + 1
+        kk = _next(d, eid)
         fn = os.path.join(d, '%s-%d.jpg' % (eid, kk)); open(fn, 'wb').write(img)
         json.dump(dict(base, prompt=base['prompt'] + '\n\nThen corrected: ' + fix, fixed_from=int(k), made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
         print('  candidate', fn)
+
+
+# A period's plate is a panorama (Evan, 2 Dec 2026: "they can start with a narrower view but all can be like panoramic ultra wide
+# where you can expand and explore"). The core is painted at 21:9 from the brief; then each side is extended in turn: the core's
+# edge (PANO_KEEP of its width) goes back to the model on a canvas whose other part is plain grey, with the brief's words for that
+# wing, and the model paints the grey. Only the new part is used, its colours matched to the core where the two overlap and blended
+# across PANO_BLEND, so the core is never repainted. The result is about 4.2:1; `pano.core` says where the core lies in it.
+PANO_KEEP, PANO_BLEND = float(os.environ.get('PANO_KEEP', 0.6)), 0.08   # PANO_KEEP=0.8 for a stubborn edge: a narrower strip, held harder
+
+
+def _wing(eid, core, side, c, pro):
+    """the model's widened canvas for one side, its colours matched to the core where they overlap"""
+    from PIL import ImageStat
+    W, H = core.size; new = int(W * (1 - PANO_KEEP)); canvas = Image.new('RGB', (W, H), (128, 128, 128))
+    if side == 'left': canvas.paste(core.crop((0, 0, W - new, H)), (new, 0))
+    else: canvas.paste(core.crop((new, 0, W, H)), (0, 0))
+    buf = io.BytesIO(); canvas.save(buf, 'JPEG', quality=92)
+    text = '\n'.join(['The attached picture is a wide oil painting in the manner of Charles R. Knight, with a plain flat grey area on its %s side. '
+                      'Paint that grey area so the painting continues seamlessly to the %s, as if the painter\'s canvas had been wider: the same '
+                      'horizon line, land, water, sky, light direction, haze, brushwork and colours, flowing across the join with no seam, '
+                      'no frame and no change of style. Keep everything outside the grey area exactly as it is.' % (side, side),
+                      'What the new part shows, from the scientific evidence: ' + c['wings'][side],
+                      'Light: ' + c['light'], 'Colour: ' + c['palette'],
+                      'No new animals except any named in that sentence; nothing from a later or earlier time.',
+                      era_rules(c['t'], False), NO_TEXT])
+    body = {'model': MODEL_PRO if pro else MODEL,
+            'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}],
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '21:9'}}
+    raw = os.path.join(CAND, 'events', '%s-wing-%s.jpg' % (eid, side))
+    if os.path.exists(raw): out = Image.open(raw).convert('RGB')     # a wing already painted and not refused: reuse it, pay nothing
+    else:
+        got = images(call(body))
+        if not got: sys.exit('the model returned no image for the %s wing' % side)
+        out = Image.open(io.BytesIO(got[0])).convert('RGB').resize((W, H), Image.LANCZOS); out.save(raw, 'JPEG', quality=92)
+    kept_box = (new, 0, W, H) if side == 'left' else (0, 0, W - new, H)
+    a, b = ImageStat.Stat(out.crop(kept_box)), ImageStat.Stat(canvas.crop(kept_box))
+    lut = []
+    for ch in range(3):
+        sa, sb = max(a.stddev[ch], 1), b.stddev[ch]
+        lut += [max(0, min(255, int(round((v - a.mean[ch]) * sb / sa + b.mean[ch])))) for v in range(256)]
+    out = out.point(lut)
+    # where to join: as near the core's edge as the model's copy agrees with the core (0 = the same), never deeper than PANO_DEEP
+    # of the core. Where the model would not keep something at the edge (it drops what the rules forbid, e.g. palm-like trees in
+    # the Devonian), the join moves inward to where the two agree, and the model's version is used from there; the reviewer sees it all.
+    bl = int(W * PANO_BLEND); g = lambda im, box: list(im.crop(box).convert('L').resize((12, 40)).getdata())
+    best = None
+    for off in range(0, int(W * PANO_DEEP) + 1, bl // 2):
+        band = (new + off, 0, new + off + 2 * bl, H) if side == 'left' else (W - new - off - 2 * bl, 0, W - new - off, H)
+        d = sum(abs(x - y) for x, y in zip(g(out, band), g(canvas, band))) / (12 * 40 * 255)
+        if d <= PANO_DRIFT: best = (off, d); break
+        if best is None or d < best[1]: best = (off, d)
+    # and does the new part flow out of the kept part, or did the model paint a separate picture beside it? The jump in the picture
+    # across the boundary, against the jumps nearby (3 Dec: one Neogene wing kept its overlap perfectly and still had a hard edge, 11×)
+    x = new if side == 'left' else W - new; gg = out.convert('L').resize((W // 4, 100)); px = gg.load(); xx = x // 4
+    jump = lambda col: sum(abs(px[col - 1, y] - px[col + 1, y]) for y in range(100)) / 100
+    near = sorted(jump(xx + o) for o in list(range(-40, -4, 3)) + list(range(5, 40, 3))); mid = near[len(near) // 4: 3 * len(near) // 4]
+    edge = jump(xx) / (sum(mid) / len(mid) + 1e-6)
+    return out, new, bl, best[0], best[1] if edge <= PANO_EDGE else max(best[1], 9), text, raw, edge
+
+
+PANO_DRIFT = float(os.environ.get('PANO_DRIFT', 0.07))     # above this a join would ghost; the wing is painted again, at most twice
+PANO_DEEP = 0.0      # how far into the core a join may move: none (3 Dec: a deep join let the model's copy replace the Triassic's logs and
+                     # aetosaur, which a coarse score could not see); a side that will not join at the edge is not widened
+PANO_EDGE = 3        # the jump across a wing's boundary may be at most this many times the jumps beside it (clean wings: 0.55–1.4)
+PANO_CORE = 12       # after stitching, no patch of the core may differ from the core as painted by more than this (0–255 grey, fine grid)
+
+
+def _wing_kept(eid, core, side, c, pro):
+    for attempt in range(3):
+        out, new, bl, off, drift, text, raw, edge = _wing(eid, core, side, c, pro)
+        print('    %s wing: drift %.3f, edge %.1f%s' % (side, drift, edge, '' if drift <= PANO_DRIFT else ' — refused (it did not keep its overlap, or it has a hard edge)'))
+        if drift <= PANO_DRIFT: return out, new, bl, off, text
+        os.replace(raw, raw[:-4] + '-refused-%d.jpg' % attempt)
+    sys.exit('the %s wing would not keep its overlap with the core after 3 tries' % side)
+
+
+def event_pano(eid, k, pro=True):
+    c = composition(eid); d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
+    if not c.get('wings'): sys.exit('the brief has no wings: content/compositions/%s.json' % eid)
+    core = Image.open(src).convert('RGB'); W, H = core.size
+    sides = os.environ.get('PANO_SIDES', 'left,right').split(',')   # one side only where the other edge will not hold (said on the page)
+    L, nl, bl, offl, tl = _wing_kept(eid, core, 'left', c, pro) if 'left' in sides else (None, 0, 0, 0, '(not widened)')
+    R, nr, br, offr, tr = _wing_kept(eid, core, 'right', c, pro) if 'right' in sides else (None, 0, 0, 0, '(not widened)')
+    pano = Image.new('RGB', (nl + W + nr, H)); pano.paste(core, (nl, 0))
+    ramp = lambda w, white_left: Image.linear_gradient('L').rotate(-90 if white_left else 90, expand=True).resize((w, H))
+    # canvas x ↔ panorama x: the left canvas lines up with the panorama's start; the right canvas starts at the core's x = nr
+    if L: a = nl + offl; pano.paste(L.crop((0, 0, a, H)), (0, 0)); pano.paste(L.crop((a, 0, a + bl, H)), (a, 0), ramp(bl, True))
+    if R:
+        x0 = W - nr - offr                                 # canvas x where the right join's full part begins
+        pano.paste(R.crop((x0, 0, W, H)), (nl + nr + x0, 0)); pano.paste(R.crop((x0 - br, 0, x0, H)), (nl + nr + x0 - br, 0), ramp(br, False))
+    from PIL import ImageChops, ImageStat     # the core must come through the stitching as it was painted
+    diff = ImageChops.difference(pano.crop((nl, 0, nl + W, H)).convert('L').resize((316, 134)), core.convert('L').resize((316, 134)))
+    worst = max(ImageStat.Stat(diff.crop((x, 0, x + 16, 134))).mean[0] for x in range(0, 300, 16))
+    print('    the core through the stitching: worst patch changed by %.1f (at most %d)' % (worst, PANO_CORE))
+    if worst > PANO_CORE: sys.exit('the stitching changed the core; not kept')
+    kk = _next(d, eid)
+    fn = os.path.join(d, '%s-%d.jpg' % (eid, kk)); pano.save(fn, 'JPEG', quality=90)
+    json.dump(dict(base, prompt=base['prompt'] + '\n\nThen widened to the left: ' + tl + '\n\nAnd to the right: ' + tr, pano={'core': [round(nl / pano.width, 4), round((nl + W) / pano.width, 4)], 'from': int(k), 'sides': [x for x, w in (('left', L), ('right', R)) if w is not None]},
+                   made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
+    for side in ('left', 'right'):       # the wings belong to this core now; the next panorama of this period starts fresh
+        w = os.path.join(d, '%s-wing-%s.jpg' % (eid, side)); os.path.exists(w) and os.replace(w, os.path.join(d, '%s-%d-wing-%s.jpg' % (eid, kk, side)))
+    print('  candidate', fn, '%dx%d' % pano.size)
+    return fn
+
+
+def event_patch(eid, k, at, fix, pro=True):
+    """Correct one window of a finished panorama (3 Dec: palm-like tree ferns stood in the Permian's wing, where a fix of the core
+    cannot reach). A core-sized window centred at `at` (fraction of the panorama's width) goes to the model with the correction;
+    its answer is colour-matched to the window and blended back over PANO_BLEND at each side, and refused unless the blend bands
+    still agree with the panorama (PANO_DRIFT). A new candidate with the same `pano`, looked at and reviewed like any other."""
+    from PIL import ImageStat
+    if not fix: sys.exit('say what to correct: --fix "..."')
+    d = os.path.join(CAND, 'events'); src = os.path.join(d, '%s-%s.jpg' % (eid, k)); base = json.load(open(src[:-4] + '.json'))
+    pano = Image.open(src).convert('RGB'); PW, H = pano.size; cw = min(PW, int(H * 21 / 9))
+    x0 = max(0, min(PW - cw, int(float(at) * PW - cw / 2))); win = pano.crop((x0, 0, x0 + cw, H))
+    buf = io.BytesIO(); win.save(buf, 'JPEG', quality=92)
+    text = '\n'.join(['The attached oil painting shows part of %s. Correct ONLY these things, and keep everything else exactly as it is — the '
+                      'composition, the light, the land, the water, the other plants, the brushwork and the animals: ' % base['title'] + fix, NO_TEXT])
+    body = {'model': MODEL_PRO if pro else MODEL,
+            'input': [{'type': 'text', 'text': text}, {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}],
+            'response_format': {'type': 'image', 'mime_type': 'image/jpeg', 'image_size': '2K' if pro else '1K', 'aspect_ratio': '21:9'}}
+    bl = int(cw * PANO_BLEND); g = lambda im, box: list(im.crop(box).convert('L').resize((12, 40)).getdata())
+    raws = sorted(f for f in os.listdir(d) if f.startswith(eid + '-patch-raw-%s-' % k))     # answers already paid for: use them first
+    got = [open(os.path.join(d, f), 'rb').read() for f in raws] if raws and os.environ.get('PATCH_REUSE') else images(call(body))
+    for i, img in enumerate(got):
+        if not os.environ.get('PATCH_REUSE'): open(os.path.join(d, '%s-patch-raw-%s-%d.jpg' % (eid, k, len(raws) + i)), 'wb').write(img)
+        out = Image.open(io.BytesIO(img)).convert('RGB').resize((cw, H), Image.LANCZOS)
+        # the model's copy often sits a few pixels off: find the shift that lines it up with the window, and apply it
+        sm = lambda im: im.convert('L').resize((cw // 8, H // 8)); so, sw = sm(out), sm(win); po, pw = so.load(), sw.load()
+        def cost(dx, dy):
+            return sum(abs(po[x + dx, y + dy] - pw[x, y]) for x in range(4, cw // 8 - 4, 2) for y in range(4, H // 8 - 4, 2))
+        dx, dy = min(((x, y) for x in range(-3, 4) for y in range(-3, 4)), key=lambda v: cost(*v))
+        if dx or dy:
+            moved = win.copy(); moved.paste(out, (-dx * 8, -dy * 8)); out = moved; print('    lined up by %d, %d px' % (-dx * 8, -dy * 8))
+        a, b = ImageStat.Stat(out), ImageStat.Stat(win); lut = []
+        for ch in range(3):
+            sa, sb = max(a.stddev[ch], 1), b.stddev[ch]
+            lut += [max(0, min(255, int(round((v - a.mean[ch]) * sb / sa + b.mean[ch])))) for v in range(256)]
+        out = out.point(lut)
+        # PATCH_ONLY="a,b" (fractions of the panorama) pastes back only that part of the window (3 Dec: a window is about half the
+        # panorama, and one meant for the Cretaceous' second volcano also took away the first)
+        only = os.environ.get('PATCH_ONLY'); lo, hi = (0, cw)
+        if only: lo, hi = max(0, int(float(only.split(',')[0]) * PW) - x0), min(cw, int(float(only.split(',')[1]) * PW) - x0)
+        left, right = x0 + lo > 0, x0 + hi < PW
+        bands = ([(lo, 0, lo + 2 * bl, H)] if left else []) + ([(hi - 2 * bl, 0, hi, H)] if right else [])
+        drift = max([sum(abs(p - q) for p, q in zip(g(out, bx), g(win, bx))) / (12 * 40 * 255) for bx in bands] or [0])
+        print('    window at %.2f: blend bands drift %.3f' % (float(at), drift))
+        if drift > PANO_DRIFT: print('    refused: the correction moved the painting at the window\'s edges'); continue
+        new = pano.copy(); mask = Image.new('L', (cw, H), 0); mask.paste(255, (lo, 0, hi, H))
+        ramp = Image.linear_gradient('L').rotate(90, expand=True).resize((bl, H))       # 0 at the window's edge → 255 inside
+        if left: mask.paste(ramp, (lo, 0))
+        if right: mask.paste(ramp.transpose(Image.FLIP_LEFT_RIGHT), (hi - bl, 0))
+        new.paste(out, (x0, 0), mask); kk = _next(d, eid); fn = os.path.join(d, '%s-%d.jpg' % (eid, kk)); new.save(fn, 'JPEG', quality=92)
+        json.dump(dict(base, prompt=base['prompt'] + '\n\nThen corrected (the window %d–%d px): ' % (x0 + lo, x0 + hi) + fix, fixed_from=int(k),
+                       made=time.strftime('%Y-%m-%d')), open(fn[:-4] + '.json', 'w'), ensure_ascii=False)
+        print('  candidate', fn, new.size)
+
+
+def place_beats(eid, spots):
+    """where each beat of the brief landed on the chosen painting, found by looking: "x,y,z" per beat (fractions of the painting, zoom)"""
+    c = composition(eid); dst = os.path.join(ROOT, 'app', 'public', 'painted', 'events', eid + '.json'); e = json.load(open(dst))
+    if len(spots) != len(c['beats']): sys.exit('the brief has %d beats; give a spot for each' % len(c['beats']))
+    e['beats'] = [dict(x=float(s.split(',')[0]), y=float(s.split(',')[1]), z=float(s.split(',')[2]), **bt) for s, bt in zip(spots, c['beats'])]
+    e['sentence'] = c['sentence']; json.dump(e, open(dst, 'w'), ensure_ascii=False, indent=1); print('  %d beats placed on %s' % (len(spots), eid))
 
 
 def choose_event(eid, k, differs):
@@ -984,7 +1164,10 @@ if __name__ == '__main__':
     elif a[0] == 'detail-assemble': detail_assemble(a[1])
     elif a[0] == 'event': event_paint(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
     elif a[0] == 'event-story': event_story(a[1], int(opt('--n', 1)), '--pro' in sys.argv)
+    elif a[0] == 'event-pano': event_pano(a[1], a[2])
+    elif a[0] == 'beats': place_beats(a[1], a[2:])
     elif a[0] == 'event-fix': event_fix(a[1], a[2], opt('--fix', None))
+    elif a[0] == 'event-patch': event_patch(a[1], a[2], a[3], opt('--fix', None))
     elif a[0] == 'choose-event': choose_event(a[1], a[2], opt('--differs', None))
     elif a[0] == 'events': print(' '.join(i for v in EVENT_IDS.values() for i in v))
     elif a[0] == 'scene-ref': scene_ref(a[1], opt('--ref', None) or sys.exit('--ref <painting.jpg> is needed'), int(opt('--n', 2)), '--pro' in sys.argv)

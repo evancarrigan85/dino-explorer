@@ -329,6 +329,13 @@ builds, passes the checks and has been looked at.
   `tools/paint/art.json`): a second model checks it item by item against the evidence and the version of the science it
   follows, scores how it works on a viewer, failures are painted again with its objections, and Evan signs off. The app
   leaves out anything that failed, was held or rejected. Rules in `docs/ART.md` › Every picture is checked.
+- **The periods as panoramas** (Evan, 2–3 Dec 2026: “equal paintings for each major period … equal rigor … panoramic ultra wide where
+  you can expand and explore”): one real place at one moment per period, Cambrian to Quaternary, each from a brief
+  (`content/compositions/period-<id>.json`, `kind: "period"`: essence, wings, beats, sources). Same steps for all: `paint.py event-story`
+  (two 21:9 cores), `event-fix` on a core, `event-pano` (wings joined at the core's edge only, checked for drift, a hard edge and an
+  unchanged core), `event-patch` (a correction in one window of the panorama), `choose-event`, then `beats` (re-run after every choose:
+  it overwrites the json), then `review_art.py review`. `pano.core` says where the core lies; the plate (`app/src/Plate.tsx`) opens on a
+  16:9 window and widens to the whole strip. People never before 4 Ma (`era_rules`).
 - **The new app's home is the globe** (`app/src/Home.tsx`; the atlas's continent and ocean names and every eruption and impact,
   named, tappable for its papers, `content/globe.json`): the old page's map engine moved in whole as one cached script
   (`app/public/engine/worldmap.js`, made by `app/scripts/export-content.mjs` from `tools/source` in the old page's order; its tiles
