@@ -88,12 +88,14 @@ export function sizes() {
   return out;
 }
 // the guardrails (content/eras.json, Evan, 7 Dec 2026: “guardrails and reference tables for each period”): no brief, key or plate text
-// at time t names a thing that first appears after t; each line's source must be a verified paper. The same rule as the preflight.
+// at time t names a thing that first appears after t, or a group whose last died out before t (`last`); each line's source must be a verified paper. The same rule as the preflight.
 export const ERAS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/eras.json'), 'utf8')).things;
 export function anachronisms(text, t, simile) {
   const plain = (simile ? text.replace(/\b(?:like|later|today|now)\b[^.;:]*/gi, ' ') : text).replace(/\b(?:no|not|never|nothing|nor|without|before|yet to)\b[^.;:]*/gi, ' ')
     .replace(/\b(?:nearer|closer|related|kin|cousins?|ancestors?|relatives?|than|mistaken for)\b[^.;:]*/gi, ' ');   // a comparison is not a depiction
-  return ERAS.filter(e => e.words && t > e.first).map(e => [e, plain.match(new RegExp(e.words, 'i'))]).filter(x => x[1]).map(([e, m]) => `${m[0]} (${e.name.toLowerCase()}: first about ${e.first} million years ago, ${e.src})`);
+  const soon = ERAS.filter(e => e.words && e.first != null && t > e.first).map(e => [e, plain.match(new RegExp(e.words, 'i'))]).filter(x => x[1]).map(([e, m]) => `${m[0]} (${e.name.toLowerCase()}: first about ${e.first} million years ago, ${e.src})`);
+  const after = plain.replace(/\b(?:after|since|gone|survivors?|survived|outlived|died|extinct|vanished|fossils? of|fossil)\b[^.;:]*/gi, ' ');   // “after the dinosaurs”, a fossil trilobite: not alive
+  return soon.concat(ERAS.filter(e => e.words && e.last != null && t < e.last).map(e => [e, after.match(new RegExp(e.words, 'i'))]).filter(x => x[1]).map(([e, m]) => `${m[0]} (${e.name.toLowerCase()}: the last about ${e.last} million years ago, ${e.src}; too late)`));
 }
 export function eras() {
   const refs = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/source/refs.json'), 'utf8')), out = [];

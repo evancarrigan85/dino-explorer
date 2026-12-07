@@ -78,10 +78,13 @@ themselves; and write the code, data and docs with the same care — honest, cre
    would wince at something new, add a rule, with a sentence that must trip it and one that must not, in the test.
    **The guardrails** (`content/eras.json`; Evan, 7 Dec 2026: “guardrails and reference tables for each period”): when each thing first
    appears (trees, four legs, reptiles, dinosaurs, mammals, birds, flowers, palms, grass, primates, whales, the human family, tools,
-   Homo, fire, our species, clothes), from its oldest known fossil, each with a verified paper and the words that would name it. The
+   Homo, fire, our species, clothes), from its oldest known fossil, and when each group that died out was last seen (`last`: the
+   Ediacara biota, armoured fish, trilobites, sea scorpions, ichthyosaurs, the dinosaurs other than birds, pterosaurs, plesiosaurs and
+   mosasaurs, ammonites, megalodon, Neanderthals, mammoths), each with a verified paper and the words that would name it. The
    preflight (`composition_gate.py`), the gate (keys too) and the eyeroll test refuse a brief, key or plate text that names something
-   before its time (“no grass” and comparisons are not counted). Each plate on the live site shows the table as “Already here, and not yet”.
-   A line moves earlier only with its paper.
+   before its time, or a group alive after its last (“no grass”, comparisons, “after the dinosaurs” and fossils are not counted). Each plate
+   on the live site shows the table as “Already here, and not yet”, with what is “Gone”. A `first` moves earlier, and a `last` later, only
+   with its paper.
 10. **Original work only.** The planned game is an original take on an evolution side-scroller; it does
    not copy the name, characters, levels or art of any existing game.
 

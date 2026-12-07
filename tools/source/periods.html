@@ -86,12 +86,11 @@ summary{cursor:pointer;color:var(--brass);font-weight:600}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.card,.ts-mark,.rv{transition:none}.rv{transform:none}}
 /* already here, and not yet: the guardrails each painting is checked against (content/eras.json), shown to the reader */
-.eras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:14px;margin-top:4px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;font-size:14px;margin-top:4px}
 .eras h4{margin:6px 0 2px;font:600 13px 'Source Sans 3',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .eras ul{list-style:none;margin:0;padding:0}.eras li{padding:2px 0;border-bottom:1px dotted var(--line)}
 .eras li span{color:var(--soft);font-size:13px}.eras a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(210,166,80,.45)}.eras a:hover{color:var(--brass)}
-.eras .yet a{color:var(--soft)}
-@media(max-width:420px){.eras{grid-template-columns:minmax(0,1fr)}}
+.eras .yet a,.eras .gone a{color:var(--soft)}.eras .gone a{text-decoration:line-through;text-decoration-color:rgba(191,174,142,.5)}
 footer{padding-block:30px;color:var(--soft);font-size:14px}
 .back{color:var(--brass);text-decoration:none;font-size:14px;font-weight:600}
 </style>
@@ -119,10 +118,12 @@ const short = s => s.replace(/^The (\w+):.*/, '$1');
 const gap = d => d < 1 ? Math.round(d * 1000).toLocaleString('en') + ' thousand years' : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years';
 const cite = (e, txt) => `<a href="https://doi.org/${esc(e.paper.d)}" title="${esc(e.how)}. ${esc(e.paper.a)}${e.paper.n > 1 ? ' et al.' : ''} (${e.paper.y}), ${esc(e.paper.j)}">${txt}</a>`;
 const erasHTML = (E, t) => {
-  const here = E.filter(e => e.first >= t).sort((a, b) => b.first - a.first), yet = E.filter(e => e.first < t).sort((a, b) => b.first - a.first).slice(0, 6);
+  const here = E.filter(e => e.first != null && e.first >= t).sort((a, b) => b.first - a.first), yet = E.filter(e => e.first != null && e.first < t).sort((a, b) => b.first - a.first).slice(0, 6);
+  const gone = E.filter(e => e.last != null && e.last > t).sort((a, b) => a.last - b.last).slice(0, 6);
   return `<h3>Already here, and not yet</h3><div class="eras"><div><h4>Already here</h4><ul>${here.map(e => `<li>${cite(e, esc(e.name))} <span>${e.first - t < 0.5 ? 'just appearing' : 'for ' + gap(e.first - t)}</span></li>`).join('') || '<li><span>Nothing on this list yet</span></li>'}</ul></div>
-    <div class="yet"><h4>Not yet</h4><ul>${yet.map(e => `<li>${cite(e, esc(e.name))} <span>in ${gap(t - e.first)}</span></li>`).join('') || '<li><span>Everything on this list is here</span></li>'}</ul></div></div>
-    <p class="note">From the oldest known fossils of each; every line links to its paper. The painting is checked against this list before it is made: nothing in it may come before its time.</p>`;
+    <div class="yet"><h4>Not yet</h4><ul>${yet.map(e => `<li>${cite(e, esc(e.name))} <span>in ${gap(t - e.first)}</span></li>`).join('') || '<li><span>Everything on this list is here</span></li>'}</ul></div>
+    ${gone.length ? `<div class="gone"><h4>Gone</h4><ul>${gone.map(e => `<li>${cite(e, esc(e.name))} <span>${e.last - t < 0.5 ? 'just gone' : 'for ' + gap(e.last - t)}</span></li>`).join('')}</ul></div>` : ''}</div>
+    <p class="note">From the oldest known fossils of each, and the youngest of what died out; every line links to its paper. The painting is checked against this list before it is made: nothing in it may come before its time, or after it.</p>`;
 };
 Promise.all([fetch('periods.json').then(r => r.json()), fetch('eras.json').then(r => r.json()).catch(() => [])]).then(([P, E]) => {
   document.getElementById('nav').innerHTML = P.map(p => `<a href="#${esc(p.id)}">${esc(short(p.title))}</a>`).join('');

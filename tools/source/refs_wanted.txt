@@ -758,3 +758,7 @@ gomez2015 | Gomez | 2015 | Montsechia, an ancient aquatic angiosperm | p:cretace
 sun2002 | Sun | 2002 | Archaefructaceae, a new basal angiosperm family | p:cretaceous
 harley2006 | Harley | 2006 | A summary of fossil records for Arecaceae | p:cretaceous
 rauhut2018 | Rauhut | 2018 | The oldest Archaeopteryx (Theropoda: Avialiae): a new specimen from the Kimmeridgian/Tithonian boundary of Schamhaupten, Bavaria | p:jurassic
+# ── guardrails: when things disappear (content/eras.json `last`; the plates' "Gone") ──
+fischer2016 | Fischer | 2016 | Extinction of fish-shaped marine reptiles associated with reduced evolutionary rates and global environmental volatility | p:cretaceous
+boessenecker2019 | Boessenecker | 2019 | The Early Pliocene extinction of the mega-toothed shark Otodus megalodon: a view from the eastern North Pacific | p:neogene
+higham2014 | Higham | 2014 | The timing and spatiotemporal patterning of Neanderthal disappearance | p:quaternary

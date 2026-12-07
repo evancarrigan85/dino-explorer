@@ -12824,5 +12824,59 @@
 ],
 "first": "",
 "title_expected": "The oldest Archaeopteryx (Theropoda: Avialiae): a new specimen from the Kimmeridgian/Tithonian boundary of Schamhaupten, Bavaria"
+},
+"fischer2016": {
+"doi": "10.1038/ncomms10825",
+"title": "Extinction of fish-shaped marine reptiles associated with reduced evolutionary rates and global environmental volatility",
+"journal": "Nature Communications",
+"year": 2016,
+"authors": [
+"Fischer",
+"Bardet",
+"Benson",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:cretaceous"
+],
+"first": "",
+"title_expected": "Extinction of fish-shaped marine reptiles associated with reduced evolutionary rates and global environmental volatility"
+},
+"boessenecker2019": {
+"doi": "10.7717/peerj.6088",
+"title": "The Early Pliocene extinction of the mega-toothed shark Otodus megalodon: a view from the eastern North Pacific",
+"journal": "PeerJ",
+"year": 2019,
+"authors": [
+"Boessenecker",
+"Ehret",
+"Long",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:neogene"
+],
+"first": "",
+"title_expected": "The Early Pliocene extinction of the mega-toothed shark Otodus megalodon: a view from the eastern North Pacific"
+},
+"higham2014": {
+"doi": "10.1038/nature13621",
+"title": "The timing and spatiotemporal patterning of Neanderthal disappearance",
+"journal": "Nature",
+"year": 2014,
+"authors": [
+"Higham",
+"Douka",
+"Wood",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:quaternary"
+],
+"first": "",
+"title_expected": "The timing and spatiotemporal patterning of Neanderthal disappearance"
 }
 }

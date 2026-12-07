@@ -25,7 +25,7 @@ REFS = json.load(open(os.path.join(ROOT, 'tools', 'source', 'refs.json')))   # t
 def paper(k):
     r = REFS[k]; a = r.get('authors') or ['']
     return dict(a=a[0] if isinstance(a[0], str) else a[0].get('family', ''), n=len(a), y=r.get('year'), t=r.get('title'), j=r.get('journal'), d=r.get('doi'))
-json.dump([dict(id=t['id'], name=t['name'], first=t['first'], how=t['how'], paper=paper(t['src'])) for t in json.load(open(os.path.join(ROOT, 'content', 'eras.json')))['things']],
+json.dump([dict(id=t['id'], name=t['name'], first=t.get('first'), last=t.get('last'), how=t['how'], paper=paper(t['src'])) for t in json.load(open(os.path.join(ROOT, 'content', 'eras.json')))['things']],
           open(os.path.join(OUT, 'eras.json'), 'w'), ensure_ascii=False)
 shutil.copy(os.path.join(ROOT, 'tools', 'source', 'periods.html'), os.path.join(OUT, 'index.html'))
 print('  periods/: %d plates' % len(out))

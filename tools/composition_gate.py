@@ -76,15 +76,19 @@ def gate(eid, pic=None, quiet=False):
 # ── the preflight: before any money is spent on a painting (Evan, 3 Dec: "a preflight process prior to generation too") ──
 NEED = ('place', 't', 'at', 'essence', 'sentence', 'moment', 'view', 'focal', 'figure', 'light', 'palette', 'feeling', 'imagined', 'beats', 'sources')
 ERAS = json.load(open(os.path.join(ROOT, 'content', 'eras.json')))['things']   # the guardrails: when each thing first appears, with its source
-ERA = [(t['first'], t['words'].replace('(?<!early )', '(?<!early )'), t) for t in ERAS if t['words']]
+ERA = [(t['first'], t['words'], t) for t in ERAS if t['words'] and t.get('first') is not None]
+GONE = [(t['last'], t['words'], t) for t in ERAS if t['words'] and t.get('last') is not None]   # groups that died out: none may be shown alive after
 
 
 def anachronisms(text, t):
     """what a text at time t names that did not exist yet; a clause that says it is absent ("no grass, no palms") is a rule, not a request"""
     plain = re.sub(r'\b(?:no|not|never|nothing|nor|without|before|yet to)\b[^.;:]*', ' ', text, flags=re.I)
     plain = re.sub(r'\b(?:nearer|closer|related|kin|cousins?|ancestors?|relatives?|than|mistaken for)\b[^.;:]*', ' ', plain, flags=re.I)   # a comparison is not a depiction
+    after = re.sub(r'\b(?:after|since|gone|survivors?|survived|outlived|died|extinct|vanished|fossils? of|fossil)\b[^.;:]*', ' ', plain, flags=re.I)   # "after the dinosaurs", a fossil: not alive
     return ['%s (%s; the first appear about %s million years ago: %s)' % (m.group(0), e['name'].lower(), e['first'], e['src'])
-            for first, pat, e in ERA if float(t) > first for m in [re.search(pat, plain, re.I)] if m]
+            for first, pat, e in ERA if float(t) > first for m in [re.search(pat, plain, re.I)] if m] + \
+           ['%s (%s; the last died about %s million years ago: %s; too late)' % (m.group(0), e['name'].lower(), e['last'], e['src'])
+            for last, pat, e in GONE if float(t) < last for m in [re.search(pat, after, re.I)] if m]
 
 
 def key_problems(eid, t):
