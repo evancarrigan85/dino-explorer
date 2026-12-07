@@ -76,7 +76,7 @@ const STORIES = [
     ma: [[0, 80], [0.3, 66], [0.45, 50], [0.7, 25], [0.9, 5], [1, 0]], view: [14, 80, 1.6, 'abs'],
     steps: [[0, '80 million years ago India is an island continent far to the south, moving north across an ocean.'],
       [0.18, 'It moves up to about 15 centimetres a year — four times faster than your fingernails grow, and very fast for a continent.'],
-      [0.3, 'Around 66 million years ago lava floods out across western India: the Deccan eruptions, at the time the dinosaurs died out.'],
+      [0.3, 'Around 66 million years ago lava floods out across western India: the Deccan eruptions, at the time the giant dinosaurs died out.'],
       [0.45, 'About 50 million years ago India meets Asia. The ocean floor between them has been used up, and the crust starts to crumple.'],
       [0.62, 'India keeps pushing. The crust buckles and stacks up into the Himalayas and the high Tibetan Plateau.'],
       [0.84, 'India is still moving north, about 4 to 5 centimetres a year, so the mountains are still being pushed up — even as rain and ice wear them down.'],
