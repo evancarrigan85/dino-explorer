@@ -70,7 +70,13 @@ themselves; and write the code, data and docs with the same care — honest, cre
    improvement run `node tools/bench/bench.js --update` (it refuses if anything got worse). Never edit the
    baseline down to ship; add new facts (with verified sources) when you learn something the map should
    get right — a failing fact is a target, not a problem.
-9. **Original work only.** The planned game is an original take on an evolution side-scroller; it does
+9. **The eyeroll test** (Evan, 7 Dec 2026). `node tools/eyeroll.mjs` reads every sentence a reader sees (content, the page's data and
+   app, the new app's screens) for the classic mistakes of popular deep time — a pterosaur called a dinosaur, “the dinosaurs died out”
+   (birds did not), cavemen, “evolved from monkeys”, T. rex in the Jurassic, a fossil as “the ancestor of” a group, evolution with a
+   purpose, a colour stated as known — and fails when a painting brief or key makes an animal bigger than its own card. `tools/test.js`
+   runs it. Fix the sentence; a sentence that quotes a mistake to correct it goes in `content/eyeroll_ok.json` with why. When an expert
+   would wince at something new, add a rule, with a sentence that must trip it and one that must not, in the test.
+10. **Original work only.** The planned game is an original take on an evolution side-scroller; it does
    not copy the name, characters, levels or art of any existing game.
 
 ## Commands
@@ -82,6 +88,7 @@ python3 -I tools/verify_refs.py                       # verify new/changed lines
 python3 -I tools/verify_refs.py --only key1,key2      # re-check particular references
 python3 -I tools/verify_refs.py --audit               # re-fetch every stored DOI; fails on preprints
 node tools/bench/bench.js [--update]                  # score the map against independent evidence
+node tools/eyeroll.mjs                                # every sentence a reader sees, against the classic deep-time mistakes
 node tools/briefs.mjs [--ref <paper>]                 # reconstruction briefs: decisions by status; what rests on a paper
 python3 -I tools/build_fossils.py [--fetch]           # Paleobiology Database → tiles/fossils (fetch ~350 MB once into ~/.cache/before-us/pbdb)
 python3 -I tools/build_finds.py                       # the same cache → tiles/finds (dig sites for the pin card's nearest real dig)

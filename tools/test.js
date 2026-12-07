@@ -750,6 +750,15 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       return { hs, nums, map, back, care: /connection/.test(t) && /where it stops/.test(t), insp: INSPIRATIONS.every(x => t.includes(x.who)) };
     });
     ok('making: the colophon opens from the header — what we care about first, then the land, life, sources, pictures, checks, teachers and what we do not know', r.hs.length === 8 && /What we care about/.test(r.hs[0]) && /What we do not know/.test(r.hs[7]) && r.care && r.insp, JSON.stringify(r));
+  // the eyeroll test (Evan, 7 Dec 2026): no sentence a reader sees makes the classic mistakes of popular deep time, and no brief or key
+  // draws an animal bigger than its own card; the rules are tried on sentences that must trip them and sentences that must not
+  { const { scan, sizes, RULES } = await import('./eyeroll.mjs');
+    const hits = scan().filter(h => !h.excused), sz = sizes();
+    ok('eyeroll: no sentence the reader sees makes a classic deep-time mistake, and no painting brief or key makes an animal bigger than its card', !hits.length && !sz.length, JSON.stringify([hits.slice(0, 3), sz.slice(0, 3)]));
+    const trip = (t) => RULES.filter(r => r.re.test(t) && !r.ok.test(t)).map(r => r.id);
+    const bad = ['Pterosaurs were flying dinosaurs.', 'All the dinosaurs died out 66 million years ago.', 'Cavemen hunted mammoths.', 'Humans evolved from monkeys.', 'T. rex ruled the Jurassic.', 'It is the ancestor of all whales.', 'Dimetrodon is a dinosaur with a sail.', 'Early humans lived alongside dinosaurs.'];
+    const good = ['Pterosaurs were not dinosaurs but their cousins.', 'The giant dinosaurs died out; birds survived.', 'Dimetrodon is not a dinosaur.', 'Humans and chimpanzees share a common ancestor.', 'It lived close to the common ancestor of whales.', 'Tyrannosaurus lived long after the Jurassic.'];
+    ok('eyeroll: its rules catch eight classic mistakes and let six careful sentences pass', bad.every(t => trip(t).length) && good.every(t => !trip(t).length), JSON.stringify({ missed: bad.filter(t => !trip(t).length), wrong: good.filter(t => trip(t).length) })); }
   // “The periods, painted” (Evan, 3 Dec 2026: “make it part of the live site”): the header links to the gallery of period plates beside the page
   { const href = await p.evaluate(() => document.getElementById('platesLink')?.getAttribute('href'));
     const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'periods');
