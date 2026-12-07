@@ -11,7 +11,7 @@
  "values": "Dark: a low rise with brush in shadow in the near left. Middle: the broad wet mudflats. Light: the shallow lake reflecting the morning sky.",
  "path": "From the footprints near us, along the shore to the walkers, then far along the shore to the ground sloth and the distant mountains.",
  "focal": "The two people on the right third on the wet shore: a grown-up and a child, seen from behind, walking side by side in simple clothes of hide; their footprints trailing back toward us in the mud.",
- "depth": "A shallow lake with reeds at its margins; wide, wet mudflats; grasses and shrubs on the drier ground; far mountains with some snow. Far along the shore, very small, a giant ground sloth (a huge, shaggy, bear-like animal walking on all fours) and, farther still, mammoths. No buildings, no fire, no spears thrown, no hunt.",
+ "depth": "A shallow lake with reeds at its margins; wide, wet mudflats; grasses and shrubs on the drier ground; far mountains with some snow. Far along the shore, very small, a giant ground sloth (a huge, shaggy, bear-like animal walking on all fours) and, farther still, mammoths. No buildings, no fire, no spears thrown, no hunt. Sizes: the grown-up about 1.6 m tall, the child about 1 m; the mammoths about 4 m at the shoulder, so even far away they dwarf the people.",
  "figure": "The grown-up and the child, from behind, looking where they are going.",
  "light": "Cold, clear morning light from the left; long shadows; pale mist over the lake.",
  "palette": "Cool silvers and blues; tan mud; muted greens and golds.",
@@ -46,5 +46,6 @@
  "wings": {
   "left": "Dry grassland and shrubs run to the left toward mountains with snow on their tops.",
   "right": "The shallow lake opens wide to the right, with wet mudflats; at the far shore, very small, a few mammoths."
- }
+ },
+ "anatomy": "The people: people like us, barefoot as the prints are, a grown-up and a child in their right proportions. The mammoths: four pillar legs, round feet. The ground sloth: heavy, on all fours, walking on the outer edges of its feet, big claws on its hands."
 }

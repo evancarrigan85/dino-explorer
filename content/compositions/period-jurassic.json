@@ -11,7 +11,7 @@
  "values": "Dark: a stand of conifers in shade in the near left. Middle: the plain with its fern meadows. Light: the river and the sandbar where the giants walk.",
  "path": "The giants’ line leads the eye from the near trees to the river, then the river’s curve carries it away toward the mountains.",
  "focal": "A few Diplodocus on the right third, crossing a bright sandbar: long necks held out forward and level (not upright like a swan), long whip tails held off the ground, legs straight like pillars. Small in the picture, so the plain looks vast.",
- "depth": "Along the river: conifers, ginkgos and tree ferns in gallery forests; on the open plain, carpets of ferns and low shrubs, patches of bare ground; no grass, no flowers, no palms. Far off, a pair of Stegosaurus (two rows of tall plates on the back, spikes on the tail) grazing among ferns, very small.",
+ "depth": "Along the river: conifers, ginkgos and tree ferns in gallery forests; on the open plain, carpets of ferns and low shrubs, patches of bare ground; no grass, no flowers, no palms. Far off, a pair of Stegosaurus (two rows of tall plates on the back, spikes on the tail) grazing among ferns, very small. Sizes: each Diplodocus about 25 m long (most of it neck and tail); each Stegosaurus about 9 m long.",
  "figure": "The Diplodocus, seen from the side or from behind, walking in a loose line along the sandbar by the river.",
  "light": "Late-afternoon sun from the left, warm; long shadows of the giants across the sand; dust in the air.",
  "palette": "Dusty greens and ochres; blue far mountains; warm light.",
@@ -50,5 +50,6 @@
  "wings": {
   "left": "A gallery forest of conifers, ginkgos and tree ferns follows the river bank, deep and shady.",
   "right": "The open plain of ferns and low plants runs away to far blue mountains; a pair of Stegosaurus grazes far off, very small."
- }
+ },
+ "anatomy": "Diplodocus: four straight pillar legs; the front feet are short tubes with one thumb claw, the hind feet broad with short toes and a few claws on the inner side; no heel. Stegosaurus: front legs shorter than the hind, so the hips are the highest point; two rows of plates, four tail spikes. Each animal its own pose, size and spacing; never two the same."
 }
