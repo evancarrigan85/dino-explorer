@@ -278,6 +278,47 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.getByRole('button', { name: /Widen to the whole panorama/ }).click(); await p.waitForTimeout(400);
     ok('periods: “Widen” shows the whole panorama at once', await p.locator('.plate-frame.wide').count() === 1 && await p.locator('.plate.has-wide').count() === 1);
     await ctx.close(); }
+  // the living globe (Globe3D.tsx, a pilot): this atlas's own evidence in three.js, at any moment from 540 million years ago
+  for (const [dev, vp, mob] of [['desktop', { width: 1000, height: 640 }, false], ['phone', { width: 390, height: 844 }, true]]) {
+    const ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await p.goto(url + '#/globe3d/66');
+    const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
+    const pr = ready ? await p.evaluate(() => window.__globe3d.probe()) : null;
+    ok(dev + ': the living globe draws the Earth 66 million years ago, lit, in the space between the title and the controls', ready && pr && pr.lit > 0.15 && pr.lit < 0.8 && pr.rgb && pr.rgb.some(v => v > 30),
+      JSON.stringify(pr));
+    ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));
+    if (dev === 'desktop') {
+      const ev = await p.evaluate(() => { const W = window.WorldMap, at = (c, lat, lon) => { if (!c) return 0; const d = c.getContext('2d').getImageData(Math.round((lon + 180) * 2), Math.round((90 - lat) * 2), 1, 1).data; return d[3]; };
+        const i21 = W.globeLayers(0.021, 720, 360, null).ice, i0 = W.globeLayers(0, 720, 360, null).ice, c66 = W.globeCells(66);
+        return { scand21: at(i21, 64, 15), canada21: at(i21, 58, -90), scand0: at(i0, 64, 15), cells: c66 && c66.n, noCap252: c66 && W.globeCells(66).caps.s === 0 }; });
+      ev.cap300 = await p.waitForFunction(() => { const c = window.WorldMap.globeCells(300); return c && c.caps.s; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe takes its ice from the atlas’s records: the ice sheets over Scandinavia and Canada 21,000 years ago, none on Scandinavia today, no polar cap at 66 million years ago, the Late Paleozoic cap at 300', ev.scand21 > 150 && ev.canada21 > 150 && ev.scand0 === 0 && ev.cells > 10000 && ev.noCap252 && ev.cap300 > 30, JSON.stringify(ev));
+      // a working model: the plate model's blocks, where they were heading, the fossil finds of the moment, and a card for any place
+      for (const w of ['Plates', 'Plate motion', 'Fossil finds']) await p.locator('.g3-layers button', { hasText: new RegExp('^' + w + '$') }).click();
+      const mk = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.finds > 0 && m; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
+      const legend = await p.locator('.g3-legend').innerText().catch(() => '');
+      ok('the living globe as a model: the plate model’s blocks 66 million years ago, where each was heading (India fastest, over 10 cm a year), the fossil finds of the moment where they lay, each named in the legend',
+        mk && mk.plates > 20 && mk.arrows > 100 && mk.fastest > 10 && mk.fastest < 30 && mk.finds > 100 && /blocks of the plate model/.test(legend) && /cm a year/.test(legend) && /Paleobiology Database/.test(legend), JSON.stringify(mk) + ' ' + legend.slice(0, 120));
+      let card = '';
+      for (const [fx, fy] of [[0.58, 0.45], [0.5, 0.4], [0.62, 0.35], [0.55, 0.55], [0.45, 0.5]]) {
+        const bx = await p.locator('.g3-host canvas').boundingBox(); await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), [bx.width * fx, bx.height * fy]);
+        card = await p.locator('.g3-info').innerText({ timeout: 5000 }).catch(() => ''); if (/Block \d+/.test(card)) break; }
+      ok('the living globe: a tap on land or shelf says where that ground lay and lies today, its height and source, its plate block and speed, and its fossil finds',
+        /today this ground is at/.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
+      await p.locator('.g3-play').click();
+      const moved = await p.waitForFunction(() => window.__globe3d.t() < 65, null, { timeout: 120000 }).then(() => true, () => false);
+      await p.locator('.g3-play').click();
+      ok('the living globe: ▶ runs the plates towards today, and pauses', moved && await p.locator('.g3-play').getAttribute('aria-pressed') === 'false');
+      await p.locator('.g3-moments button', { hasText: 'Today' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
+      ok('the living globe: a moment turns the clock to it and keeps it in the address', await p.locator('.g3-when h1').innerText() === 'Today' && /#\/globe3d\/0$/.test(await p.evaluate(() => location.hash)));
+      await p.locator('.g3-about').click();
+      const about = await p.locator('.g3-card').innerText();
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+    }
+    ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 });

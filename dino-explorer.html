@@ -9085,6 +9085,43 @@ void main() {
     MAXT, attach, locate, seaLevel,
     // carry any point (a pole, say) with the plate an attached place rides: [lon, lat] at time t, or null
     carry(a, lat, lon, t) { return a ? locate({ f: a.f, v: toXYZ(lat, lon), lat, lon }, t) : null; },
+    /* For the living globe (app/src/Globe3D.tsx), which draws this map's own evidence in 3D and adds nothing to it:
+       globeCells(t): every cell of the elevation maps (Scotese & Wright 2018) as the hex map has it at time t: where it lay
+       (x, y, z on the plate model), its height above the sea of the moment (NaN: no ground there) and its land-colour class
+       (the sketch of climate belts), and the polar caps the map draws (caps: degrees from each pole of land ice, s and n, and
+       of sea ice, ss and sn; approximate extents by age), each cell's plate block (fam) and its motion (V: where its plate takes it in
+       the next million years), and the Paleobiology Database finds of the nearest 5-million-year slice (finds: [cell, finds, sites,
+       in the sea, at the shore, on land]; undefined while they load, null if none), and where each cell is today (LA, LO); null while the
+       maps load. 540 Ma and after only. */
+    globeCells(t) {
+      seaLoad(); if (t > HX_T) return null;
+      const s = hxState(t); if (!s) return null;
+      // how each cell was moving: where its plate carries it one million years later, as a step in unit-sphere lengths (× 6,371 km = km per
+      // million years = mm a year)
+      const n = HX.g.n, C = HX.g.C, V = new Float32Array(n * 3), t1 = Math.max(0, t - 1);
+      for (let i = 0; i < n; i++) { if (s.E[i] !== s.E[i]) continue; const m = famRot(SEA.fam[i], t1); if (!m) continue;
+        const cx = C[i * 3], cy = C[i * 3 + 1], cz = C[i * 3 + 2], k = t > 1 ? 1 : t > 0 ? 1 / t : 0;
+        V[i * 3] = (m[0] * cx + m[1] * cy + m[2] * cz - s.P[i * 3]) * k; V[i * 3 + 1] = (m[3] * cx + m[4] * cy + m[5] * cz - s.P[i * 3 + 1]) * k; V[i * 3 + 2] = (m[6] * cx + m[7] * cy + m[8] * cz - s.P[i * 3 + 2]) * k; }
+      const pb = pbSlice(t), finds = pb ? [...pb.entries()].map(([i, o]) => [i, o.n, o.sites, o.sea, o.coast, o.land]) : pb;
+      return { n, P: s.P, E: s.E, look: s.look, U: s.U, caps: ice(t), fam: SEA.fam, V, finds, slice: pbK(t) * (PB.have ? PB.have.step : 0), LA: HX.g.LA, LO: HX.g.LO };
+    },
+    /* globeLayers(t, w, h, cover): the land as this map draws it from today's coasts carried on their plates, the ice of
+       the time and, for recorded history only, today's landscapes (cover: class → CSS colour), each on its own canvas in
+       plate carrée (w × h, longitude −180° at the left), to be wrapped round a sphere. */
+    globeLayers(t, w, h, cover) {
+      const keep = proj, mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+      const out = { land: mk(), ice: null, cover: null };
+      proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
+      try {
+        const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(landPath(t, true));
+        const ice = iceAt(t);
+        if (ice.length) { out.ice = mk(); const I = out.ice.getContext('2d'); for (const x of ice) { I.globalAlpha = x.w; I.fillStyle = '#fff'; I.fill(geoP(x.s.geo)); } }
+        const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
+        if (cover && cf > 0 && COVER_LV.length) { out.cover = mk(); const C = out.cover.getContext('2d'); C.globalAlpha = cf;
+          for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoP(lv.geo)); } }
+      } finally { proj = keep; }
+      return out;
+    },
     ice: t => iceAt(t).map(x => ({ key: x.s.key, label: x.s.label, w: +x.w.toFixed(3), stand: !!x.stand, src: x.s.src })),
     _rivers: t => ({ rivers: riverFade(t), lakes: lakeFade(t) }),
     _markers: () => layers.markers.map(m => ({ key: m.key, dim: !!m.dim, tag: m.tag || null, sites: m.sites.length })),

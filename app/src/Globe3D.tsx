@@ -1,0 +1,525 @@
+// The living globe (a pilot; Evan, 7 Dec 2026: “Why can't we leverage threejs” — “Yes proceed. Need to look amazing though”).
+// The Earth at one moment, in three.js: the relief of the elevation maps raised on a sphere, lit by a sun, under a thin
+// sky. It draws only this atlas's own evidence, read from the map engine (app/public/engine/worldmap.js): where each cell
+// of the elevation maps lay and how high it stood (WorldMap.globeCells: Scotese & Wright 2018 on the Merdith et al. 2021
+// plates), the land as the map draws it from today's coasts carried on their plates, the ice of the time and, for the
+// last few thousand years, today's measured landscapes (WorldMap.globeLayers). What is a sketch says so in “How this
+// globe is made”: the land's colours before recorded history, the fine ridges on the mountains, the height scale and the
+// light. No clouds: nothing says where they were.
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { loadEngine, startEngine, timeWords, periodAt } from './Home';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Engine = any;
+const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EXAG = 22;                                         // heights drawn 22 times taller than they are (said on the page)
+const MOMENTS: { t: number; label: string; at?: [number, number] }[] = [
+  { t: 0, label: 'Today' },
+  { t: 0.021, label: 'The Ice Age', at: [50, -35] },
+  { t: 66, label: 'The asteroid' },
+  { t: 200, label: 'Pangaea splits' },
+  { t: 252, label: 'Pangaea' },
+  { t: 500, label: 'The Cambrian' },
+];
+// land before recorded history: the atlas's sketch of climate belts (engine hxState), in the colours of land seen from space
+const LOOK: Record<string, [number, number, number]> = {
+  rainforest: [34, 62, 28], swamp: [40, 58, 32], forest: [58, 82, 42], boreal: [48, 64, 44], tundra: [118, 112, 92],
+  grassland: [148, 140, 86], scrub: [160, 138, 98], desert: [208, 172, 118], bare: [132, 106, 86], moss: [104, 102, 76], ice: [238, 242, 244],
+};
+// today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
+const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861', 4: '#d4b27c', 5: '#3a5a2b', 6: '#6f7444', 7: '#2f432c', 8: '#8a8672', 9: '#eef3f6' };
+
+const GW = 720, GH = 360;
+interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; ice: boolean; sky: boolean }
+interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
+  cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number }
+const LAYER_WORDS: [keyof Layers, string][] = [['relief', 'Relief'], ['plates', 'Plates'], ['motion', 'Plate motion'], ['fossils', 'Fossil finds'], ['ice', 'Ice'], ['sky', 'Sky']];
+const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const deg = (v: number, pos: string, neg: string) => Math.abs(Math.round(v)) + '°' + (v >= 0 ? pos : neg);
+function evenPoles(cv: HTMLCanvasElement) {             // a canvas layer's rows within 1.5° of a pole, each made its own average
+  const c = cv.getContext('2d')!, w = cv.width, k = Math.ceil(cv.height / 36);   // 5° from each pole, eased
+  for (const top of [true, false]) { const y0 = top ? 0 : cv.height - k, d = c.getImageData(0, y0, w, k), a = d.data;
+    for (let r = 0; r < k; r++) { const m = [0, 0, 0, 0], f = Math.min(1, Math.max(0, 1.25 - (top ? r : k - 1 - r) / k * 1.25)); for (let x = 0; x < w; x++) for (let j = 0; j < 4; j++) m[j] += a[(r * w + x) * 4 + j];
+      for (let x = 0; x < w; x++) for (let j = 0; j < 4; j++) { const q = (r * w + x) * 4 + j; a[q] += (m[j] / w - a[q]) * f; } }
+    c.putImageData(d, 0, y0); }
+}                                // the cells, spread onto a half-degree grid (the maps are one degree)
+// what a tap can ask of a place, and the marks of the motion and fossil layers (all from the engine's evidence for this moment)
+interface Find { i: number; n: number; sites: number; sea: number; coast: number; land: number }
+interface Arrow { p: THREE.Vector3; v: THREE.Vector3; cm: number; e: number }
+interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32Array; V: Float32Array; fam: Int16Array; LA: Float32Array; LO: Float32Array;
+  finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
+  caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number }
+
+function build(W: Engine, t: number, mw: number): Built | null {
+  const cells = W.globeCells(t); if (!cells) return null;
+  const { n, P, E, look, caps, fam, V, LA, LO, U, finds, slice } = cells as { n: number; P: Float32Array; E: Float32Array; look: (string | null)[]; caps: { s: number; n: number; ss: number; sn: number };
+    fam: Int16Array; V: Float32Array; LA: Float32Array; LO: Float32Array; U: Uint8Array; finds: number[][] | undefined | null; slice: number };
+  const best = new Float32Array(GW * GH), cellAt = new Int32Array(GW * GH).fill(-1);   // the nearest cell under each grid point
+  const ws = new Float32Array(GW * GH), es = new Float32Array(GW * GH), lw = new Float32Array(GW * GH), cr = new Float32Array(GW * GH * 3);
+  const S = 0.62, R = 3;                                 // spread of each cell, in grid steps (half degrees)
+  let cx = 0, cy = 0, cz = 0;
+  for (let i = 0; i < n; i++) {
+    const e = E[i]; if (e !== e) continue;
+    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+    const lat = Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, lon = Math.atan2(y, x) * 180 / Math.PI;
+    const gy = (lat + 90) * 2 - 0.5, gx = (lon + 180) * 2 - 0.5, cl = Math.max(0.15, Math.cos(lat * Math.PI / 180));
+    const rx = Math.ceil(R / cl), col = e >= 0 ? LOOK[look[i] || 'bare'] || LOOK.bare : null;
+    if (e >= 0) { cx += x; cy += y; cz += z; }
+    for (let dy = -R; dy <= R; dy++) {
+      const yy = Math.round(gy) + dy; if (yy < 0 || yy >= GH) continue;
+      for (let dx = -rx; dx <= rx; dx++) {
+        const xr = Math.round(gx) + dx, xx = ((xr % GW) + GW) % GW;
+        const ddx = (xr - gx) * cl, ddy = yy - gy, d2 = ddx * ddx + ddy * ddy, w = Math.exp(-d2 / (2 * S * S * 4)), wc = Math.exp(-d2 / (2 * 1.5 * 1.5));
+        const k = yy * GW + xx; if (w >= 0.01) { ws[k] += w; es[k] += w * e; if (w > best[k]) { best[k] = w; cellAt[k] = i; } }
+        if (col && wc >= 0.01) { lw[k] += wc; cr[k * 3] += wc * col[0]; cr[k * 3 + 1] += wc * col[1]; cr[k * 3 + 2] += wc * col[2]; }
+      }
+    }
+  }
+  const W0 = 0.35, DEEP = -4300;                         // where no map has ground: the open ocean, at a typical depth
+  const hd = new Uint16Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
+  for (let r = 0; r < 10; r++) for (const row of [r, GH - 1 - r]) {   // the rows within 5° of a pole, eased towards one value (see evenPoles)
+    const f = Math.min(1, 1.25 - r / 8);
+    const A = [ws, es, lw], M = A.map(X => { let m = 0; for (let x = 0; x < GW; x++) m += X[row * GW + x]; return m / GW; }), C = [0, 0, 0];
+    for (let x = 0; x < GW; x++) for (let j = 0; j < 3; j++) C[j] += cr[(row * GW + x) * 3 + j] / GW;
+    for (let x = 0; x < GW; x++) { const k = row * GW + x; A.forEach((X, j) => { X[k] += (M[j] - X[k]) * f; }); for (let j = 0; j < 3; j++) cr[k * 3 + j] += (C[j] - cr[k * 3 + j]) * f; }
+  }
+  for (let k = 0; k < GW * GH; k++) {
+    const w = ws[k], e = (es[k] + DEEP * Math.max(0, W0 - w)) / Math.max(w, W0);
+    hd[k] = THREE.DataUtils.toHalfFloat(e);
+    const l = lw[k];
+    if (l > 0) { cd[k * 4] = cr[k * 3] / l; cd[k * 4 + 1] = cr[k * 3 + 1] / l; cd[k * 4 + 2] = cr[k * 3 + 2] / l; }
+    else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
+    cd[k * 4 + 3] = 255;
+  }
+  const h = new THREE.DataTexture(hd, GW, GH, THREE.RedFormat, THREE.HalfFloatType);
+  const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
+  // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
+  const pd = new Uint8Array(GW * GH * 4), tint = (f: number) => { const h = (f * 0.61803398875) % 1, c = new THREE.Color().setHSL(h, 0.55, 0.58); return [c.r * 255, c.g * 255, c.b * 255]; };
+  const famAt = (k: number) => cellAt[k] >= 0 && best[k] > 0.25 ? fam[cellAt[k]] : -1, used = new Set<number>();
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const k = y * GW + x, f = famAt(k); if (f < 0) continue;
+    used.add(f); const c = tint(f); pd[k * 4] = c[0]; pd[k * 4 + 1] = c[1]; pd[k * 4 + 2] = c[2];
+    let edge = 0;
+    for (const [dx, dy] of [[1, 0], [0, 1]]) { const yy = y + dy; if (yy < 0 || yy >= GH) continue; const g = famAt(yy * GW + ((x + dx + GW) % GW)); if (g >= 0 && g !== f) edge = 255; }
+    pd[k * 4 + 3] = edge;
+  }
+  const pl = new THREE.DataTexture(pd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  pl.wrapS = THREE.RepeatWrapping; pl.magFilter = pl.minFilter = THREE.LinearFilter; pl.generateMipmaps = false; pl.needsUpdate = true;
+  // the motion: one arrow for each patch of about 6°, from the cell nearest its middle; mm a year = km per million years
+  const bins = new Map<string, [number, number]>(), arrows: Arrow[] = []; let fastest = 0;
+  for (let i = 0; i < n; i++) {
+    if (E[i] !== E[i]) continue;
+    const z = P[i * 3 + 2], lat = Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, lon = Math.atan2(P[i * 3 + 1], P[i * 3]) * 180 / Math.PI;
+    const by = Math.floor((lat + 90) / 6), wl = 6 / Math.max(0.2, Math.cos(((by + 0.5) * 6 - 90) * Math.PI / 180)), bx = Math.floor((lon + 180) / wl);
+    const d = Math.hypot(lat + 90 - (by + 0.5) * 6, (lon + 180 - (bx + 0.5) * wl) * Math.cos(lat * Math.PI / 180)), key = by + ':' + bx, o = bins.get(key);
+    if (!o || d < o[1]) bins.set(key, [i, d]);
+  }
+  for (const [i] of bins.values()) {
+    const p = new THREE.Vector3(P[i * 3], P[i * 3 + 2], -P[i * 3 + 1]), v = new THREE.Vector3(V[i * 3], V[i * 3 + 2], -V[i * 3 + 1]);
+    v.addScaledVector(p, -v.dot(p)); const cm = v.length() * 6371 / 10;   // km per million years = mm a year; ÷ 10 = cm a year
+    fastest = Math.max(fastest, cm); arrows.push({ p, v, cm, e: E[i] });
+  }
+  const fm = finds ? new Map<number, Find>(finds.map(([i, nn, sites, sea, coast, land]) => [i, { i, n: nn, sites, sea, coast, land }])) : finds;
+  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null);
+  const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); const x = new THREE.CanvasTexture(cv); x.wrapS = THREE.RepeatWrapping; x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.colorSpace = THREE.NoColorSpace; return x; };
+  const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
+  return { cellAt, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
+    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land: tex(L.land)!, ice: tex(L.ice), cover: tex(L.cover), centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0 };
+}
+
+const NOISE = `
+float h3(vec3 p) { p = fract(p * 0.3183099 + vec3(0.11, 0.17, 0.13)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+vec4 vnd(vec3 x) {                                   // value noise and its slope (the engine's own, engine.js TER_FS)
+  vec3 i = floor(x), f = fract(x), u = f * f * (3.0 - 2.0 * f), du = 6.0 * f * (1.0 - f);
+  float a = h3(i), b = h3(i + vec3(1, 0, 0)), c = h3(i + vec3(0, 1, 0)), d = h3(i + vec3(1, 1, 0));
+  float e = h3(i + vec3(0, 0, 1)), g = h3(i + vec3(1, 0, 1)), h = h3(i + vec3(0, 1, 1)), k = h3(i + vec3(1, 1, 1));
+  float k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + h, k6 = a - b - e + g, k7 = -a + b + c - d + e - g - h + k;
+  return vec4(a + k1 * u.x + k2 * u.y + k3 * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x + k7 * u.x * u.y * u.z,
+    du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y));
+}`;
+// one moment's evidence, sampled where a point of the sphere lies: height above the sea, and how much of it is land
+const SAMPLE = `
+uniform sampler2D uH0, uH1, uL0, uL1; uniform float uMix, uMask0, uMask1, uCell0, uCell1, uDrop0, uDrop1;
+const float PI = 3.14159265358979;
+vec2 uvOf(vec3 p) { return vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5); }
+float landOf(sampler2D H, sampler2D L, vec2 uv, float useMask, float useCells, float drop) {
+  float e = texture(H, uv).r, cl = smoothstep(-35.0, 35.0, e);
+  if (useMask < 0.5) return cl;                        // before 405 Ma the land is the maps' own (as on the atlas's map)
+  float m = texture(L, uv).r, land = m;
+  if (useCells > 0.5) {                                // the map of the time overrules today's coast only where it clearly differs
+    land = mix(land, 0.0, smoothstep(0.32, 0.08, cl) * m);
+    land = mix(land, 1.0, smoothstep(0.68, 0.92, cl) * (1.0 - m));
+  }
+  if (drop > 0.5) land = max(land, smoothstep(0.6, 0.9, cl));   // the Ice Age: the sea floor the lower sea left dry
+  return land;
+}
+float heightAt(vec2 uv, out float land) {
+  float l0 = landOf(uH0, uL0, uv, uMask0, uCell0, uDrop0), l1 = landOf(uH1, uL1, uv, uMask1, uCell1, uDrop1);
+  land = mix(l0, l1, uMix);
+  return mix(texture(uH0, uv).r, texture(uH1, uv).r, uMix);
+}`;
+
+const VS = `
+${SAMPLE}
+uniform float uExag;
+out vec3 vP; out vec3 vW;
+void main() {
+  vec3 p = normalize(position); float land; float e = heightAt(uvOf(p), land);
+  float r = 1.0 + land * max(e, 0.0) / 6371000.0 * uExag;
+  vP = p; vec4 w = modelMatrix * vec4(p * r, 1.0); vW = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
+
+const FS = `
+precision highp float;
+${SAMPLE}
+${NOISE}
+uniform vec4 uCaps0, uCaps1;
+uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uDetail;
+uniform vec3 uSun, uCam; uniform vec2 uTexel;
+uniform sampler2D uPl0, uPl1; uniform float uPlates, uIceOn, uSky, uPick; uniform vec3 uPickP;
+in vec3 vP; in vec3 vW;
+layout(location = 0) out vec4 o;
+void main() {
+  vec3 p = normalize(vP); vec2 uv = uvOf(p);
+  float land; float e = heightAt(uv, land);
+  // the slope of the ground, from the heights either side (metres per metre), raised as the heights are
+  float cl = max(0.08, sqrt(1.0 - p.y * p.y)), l2;
+  float eE = heightAt(uv + vec2(uTexel.x, 0.0), l2), eW = heightAt(uv - vec2(uTexel.x, 0.0), l2);
+  float eN = heightAt(uv + vec2(0.0, uTexel.y), l2), eS = heightAt(uv - vec2(0.0, uTexel.y), l2);
+  float stepM = 6371000.0 * PI * uTexel.y * 2.0;
+  vec2 g = vec2((max(eE, 0.0) - max(eW, 0.0)) / (stepM * cl), (max(eN, 0.0) - max(eS, 0.0)) / stepM) * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y));
+  vec3 up = p, east = normalize(vec3(-p.z, 0.0, -p.x) + vec3(0.0, 1e-5, 0.0)), north = normalize(cross(east, up));
+  east = normalize(cross(up, north));
+  // fine ridges and gullies where the maps put high ground: a painted texture, not a map (said on the page)
+  float mtn = smoothstep(250.0, 2600.0, e) * land, hill = smoothstep(30.0, 600.0, e) * land;
+  vec4 n1 = vnd(p * 38.0), n2 = vnd(p * 91.0 + 4.0), n3 = vnd(p * 230.0 + 9.0);
+  vec3 G = (n1.yzw * 0.55 + n2.yzw * 0.32 + n3.yzw * 0.2 * uDetail) * (0.1 * hill + 0.85 * mtn);
+  G -= p * dot(G, p);
+  vec3 n = normalize(up - east * g.x - north * g.y - G * 0.9);
+  // the ground's colour: the sketch of climate belts, or today's measured landscapes, then ice where the records put it
+  vec3 c0 = texture(uC0, uv).rgb, c1 = texture(uC1, uv).rgb;
+  if (uHasV0 > 0.5) { vec4 v = texture(uV0, uv); c0 = mix(c0, v.rgb, v.a); }
+  if (uHasV1 > 0.5) { vec4 v = texture(uV1, uv); c1 = mix(c1, v.rgb, v.a); }
+  vec3 ground = mix(c0, c1, uMix);
+  ground = mix(ground, ground * vec3(0.92, 0.86, 0.8) + vec3(0.05, 0.04, 0.03), mtn * 0.6);   // bare rock on the high ranges
+  vec4 m1 = vnd(p * 7.0 + 2.0), m2 = vnd(p * 19.0 + 6.0);
+  ground *= 0.86 + 0.22 * m1.x + 0.14 * (m2.x - 0.5) + 0.12 * (n1.x - 0.5) * hill;
+  ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, m2.x) * 0.5);
+  float ice = mix(uHasI0 > 0.5 ? texture(uI0, uv).r : 0.0, uHasI1 > 0.5 ? texture(uI1, uv).r : 0.0, uMix);
+  // the polar caps, as the atlas's map draws them (approximate extents by age), their edges a little uneven
+  vec4 caps = mix(uCaps0, uCaps1, uMix); float fromS = degrees(asin(clamp(p.y, -1.0, 1.0))) + 90.0, fromN = 180.0 - fromS;
+  float wob = (vnd(p * 9.0).x - 0.5) * 5.0 + (m2.x - 0.5) * 2.0;
+  float capL = max(smoothstep(caps.x + 1.0, caps.x - 1.0, fromS + wob) * step(0.5, caps.x), smoothstep(caps.y + 1.0, caps.y - 1.0, fromN + wob) * step(0.5, caps.y));
+  float capS = max(smoothstep(caps.z + 1.5, caps.z - 1.5, fromS + wob) * step(0.5, caps.z), smoothstep(caps.w + 1.5, caps.w - 1.5, fromN + wob) * step(0.5, caps.w));
+  ice = max(ice, capL * land) * uIceOn; capS *= uIceOn;
+  ground = mix(ground, vec3(0.93, 0.96, 0.98), ice * land);
+  // the sea: pale over the shallows, deepening to the ocean's blue
+  float d = max(-e, 0.0); if (land < 0.5) d = max(d, 6.0);
+  vec3 sea = mix(vec3(0.13, 0.40, 0.46), vec3(0.06, 0.24, 0.36), smoothstep(5.0, 120.0, d));
+  sea = mix(sea, vec3(0.018, 0.07, 0.165), smoothstep(120.0, 2600.0, d));
+  sea = mix(sea, vec3(0.86, 0.92, 0.95), ice * (1.0 - land) * 0.85);                         // shelf ice over the sea
+  sea = mix(sea, vec3(0.80, 0.87, 0.91), capS * (0.55 + 0.25 * m1.x));                        // sea ice
+  // the plate layer: each block of the model in its own colour (where a block is), a bright seam where two meet
+  vec4 pl = mix(texture(uPl0, uv), texture(uPl1, uv), uMix); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
+  vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
+  ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
+  // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
+  float veg = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0) * (1.0 - ice), sand = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r) * (1.0 - ice);
+  // light: a sun to the upper left of the viewer, a soft dusk at its edge, a faint glow of sky on the night side
+  vec3 V = normalize(uCam - vW), L = normalize(uSun);
+  float day = smoothstep(-0.18, 0.32, dot(up, L)), lam = max(dot(n, L), 0.0);
+  float shade = 0.12 + 0.95 * lam * (1.0 - 0.12 * veg) + 0.06 * sand * pow(max(dot(V, L), 0.0), 2.0);
+  vec3 dusk = vec3(1.0, 0.62, 0.38) * smoothstep(0.32, 0.0, abs(dot(up, L) - 0.06)) * 0.22;
+  vec3 col = mix(sea * (0.35 + 0.75 * max(dot(up, L), 0.0)), ground * shade * 1.25, land);
+  col = col * day + dusk * day * land * 0.6;
+  // sunlight on water, and on ice
+  vec3 Hh = normalize(L + V);
+  float glint = pow(max(dot(up, Hh), 0.0), 900.0) * 0.45 + pow(max(dot(up, Hh), 0.0), 60.0) * 0.05;
+  col += vec3(1.0, 0.95, 0.85) * glint * (1.0 - land) * day;
+  col += vec3(0.9) * pow(max(dot(n, Hh), 0.0), 30.0) * 0.12 * ice * day;
+  col += vec3(1.0, 0.92, 0.8) * pow(max(dot(n, Hh), 0.0), 8.0) * 0.035 * sand * land * day;            // a soft sheen on dry sand
+  col += vec3(0.42, 0.6, 0.9) * pow(1.0 - max(dot(up, V), 0.0), 5.0) * 0.35 * (1.0 - land) * day * uSky;   // the sky mirrored in the sea, edge-on
+  // the sky seen edge-on: a blue haze towards the rim, warmer near dusk
+  float rim = pow(1.0 - max(dot(up, V), 0.0), 2.6);
+  vec3 sky = mix(vec3(0.35, 0.58, 0.95), vec3(0.95, 0.6, 0.4), smoothstep(0.4, 0.0, dot(up, L)) * 0.5);
+  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.6 * day * uSky);
+  col = mix(col, vec3(1.0, 0.85, 0.55), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
+  // the place a reader tapped: a thin ring, named in its card
+  float pd = distance(p, uPickP); col = mix(col, vec3(1.0, 0.88, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
+  col += vec3(0.008, 0.014, 0.03) * (1.0 - day);
+  o = vec4(pow(col * 1.18, vec3(0.9)), 1.0);
+}`;
+
+const ATMO_VS = `out vec3 vN; out vec3 vW; void main() { vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const ATMO_R = 1.06;
+const ATMO_FS = `precision highp float; uniform vec3 uSun, uCam; in vec3 vN; in vec3 vW; layout(location = 0) out vec4 o;
+void main() {                                         // the thin sky, seen as a glow beyond the edge of the Earth
+  vec3 D = normalize(vW - uCam), q = uCam + D * max(-dot(uCam, D), 0.0);   // the nearest point of the line of sight to the Earth's centre
+  float b = length(q); if (b < 1.0) discard;
+  float k = pow(clamp(1.0 - (b - 1.0) / (${ATMO_R} - 1.0), 0.0, 1.0), 2.4);
+  float sl = dot(normalize(q), normalize(uSun)), day = smoothstep(-0.4, 0.5, sl);
+  vec3 c = mix(vec3(0.30, 0.55, 1.0), vec3(1.0, 0.55, 0.32), smoothstep(0.35, -0.15, sl) * 0.7);
+  o = vec4(c * k * day * 1.1, 0.0);                  // light added to what lies behind, never a dark disc
+}`;
+
+export function Globe3D() {
+  const host = useRef<HTMLDivElement>(null);
+  const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(540, +m[1]) : 66; });
+  const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
+  const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void } | null>(null);
+  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, ice: true, sky: true });
+  const [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
+  const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
+  const setTRef = useRef(setT); setTRef.current = setT;
+  useEffect(() => { document.title = 'Before Us — the living globe'; }, []);
+
+  useEffect(() => {
+    const el = host.current!; let live = true, raf = 0;
+    const phone = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2)); renderer.setClearColor(0x000000, 0);
+    el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas';
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+    camera.position.set(0, 0.35, 4.3);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    Object.assign(controls, { enablePan: false, enableDamping: true, dampingFactor: 0.07, rotateSpeed: 0.45, zoomSpeed: 0.7, minDistance: 1.35, maxDistance: 14 });
+    controls.autoRotate = !reduceMotion(); controls.autoRotateSpeed = 0.35;
+    const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
+    const U = {
+      uH0: { value: blank as THREE.Texture }, uH1: { value: blank as THREE.Texture }, uL0: { value: blank as THREE.Texture }, uL1: { value: blank as THREE.Texture },
+      uC0: { value: blank as THREE.Texture }, uC1: { value: blank as THREE.Texture }, uI0: { value: blank as THREE.Texture }, uI1: { value: blank as THREE.Texture },
+      uV0: { value: blank as THREE.Texture }, uV1: { value: blank as THREE.Texture },
+      uCaps0: { value: new THREE.Vector4() }, uCaps1: { value: new THREE.Vector4() },
+      uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
+      uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
+      uMix: { value: 1 }, uExag: { value: EXAG }, uDetail: { value: phone ? 0 : 1 },
+      uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 },
+      uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() },
+      uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
+    };
+    const earth = new THREE.Mesh(new THREE.IcosahedronGeometry(1, phone ? 72 : 140),
+      new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3 }));
+    earth.visible = false; scene.add(earth);
+    const AU = { uSun: U.uSun, uCam: U.uCam };
+    const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
+      glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
+    atmo.visible = false; scene.add(atmo);
+    // the stars: a fixed field (the same every time), far behind, only a backdrop
+    { const N = 1400, pos = new Float32Array(N * 3), col = new Float32Array(N * 3); let s = 7;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), b = 0.25 + Math.pow(rnd(), 3) * 0.75;
+        pos.set([r * Math.cos(a) * 40, u * 40, r * Math.sin(a) * 40], i * 3); col.set([b * (0.85 + rnd() * 0.15), b * 0.92, b], i * 3); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.4, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false }))); }
+
+    // plate motion: an arrow at each patch of about 6°, along the plate's path, as long as it is fast; pale and slow to amber and fast
+    const arrowGeo = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.5, -0.12); sh.lineTo(0.18, -0.12); sh.lineTo(0.18, -0.42); sh.lineTo(0.5, 0); sh.lineTo(0.18, 0.42);
+      sh.lineTo(0.18, 0.12); sh.lineTo(-0.5, 0.12); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
+    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide }), 1500);
+    arrows.count = 0; arrows.visible = false; arrows.renderOrder = 2; scene.add(arrows);
+    const lift = (e: number) => 1 + Math.max(e, 0) / 6371000 * U.uExag.value + 0.007;
+    const setArrows = (b: Built) => {
+      const m = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), c = new THREE.Color(); let k = 0;
+      for (const a of b.arrows) { if (a.cm < 0.05 || k >= 1500) continue;
+        X.copy(a.v).normalize(); Y.crossVectors(a.p, X).normalize();
+        const L = Math.min(0.11, 0.018 + a.cm * 0.0085), w = Math.min(0.03, 0.012 + a.cm * 0.0016);
+        m.makeBasis(X.clone().multiplyScalar(L), Y.clone().multiplyScalar(w), a.p.clone()).setPosition(a.p.clone().multiplyScalar(lift(a.e)));
+        arrows.setMatrixAt(k, m); arrows.setColorAt(k, c.setHSL(0.6 - Math.min(1, a.cm / 9) * 0.5, 0.8, 0.62 + Math.min(1, a.cm / 9) * 0.05)); k++; }
+      arrows.count = k; arrows.instanceMatrix.needsUpdate = true; if (arrows.instanceColor) arrows.instanceColor.needsUpdate = true;
+    };
+    // fossil finds: a point of light at each cell with finds in rocks of this slice, sized by how many; blue in the sea, green at the shore, gold on land
+    const findMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uScale: { value: renderer.getPixelRatio() } },
+      vertexShader: `attribute float aSize; attribute vec3 aColor; varying vec3 vC; uniform float uScale;
+        void main() { vC = aColor; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aSize * uScale * (4.0 / -mv.z); gl_Position = projectionMatrix * mv;
+          vec3 wn = normalize((modelMatrix * vec4(position, 1.0)).xyz); vec3 toCam = normalize(cameraPosition); if (dot(wn, normalize(cameraPosition - (modelMatrix * vec4(position, 1.0)).xyz)) < 0.05) gl_PointSize = 0.0; }`,
+      fragmentShader: `varying vec3 vC; void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard;
+        float a = smoothstep(1.0, 0.0, r); gl_FragColor = vec4(vC * (0.22 * a + 0.7 * smoothstep(0.35, 0.0, r)), 1.0); }` });
+    const finds = new THREE.Points(new THREE.BufferGeometry(), findMat); finds.visible = false; finds.renderOrder = 3; scene.add(finds);
+    const setFinds = (b: Built) => {
+      const F = b.finds ? [...b.finds.values()] : [], pos = new Float32Array(F.length * 3), col = new Float32Array(F.length * 3), sz = new Float32Array(F.length);
+      F.forEach((f, j) => { const i = f.i, e = b.E[i]; const r = lift(e === e ? e : 0) + 0.002;
+        pos.set([b.P[i * 3] * r, b.P[i * 3 + 2] * r, -b.P[i * 3 + 1] * r], j * 3);
+        const c = f.sea >= f.coast && f.sea >= f.land ? [0.45, 0.72, 1.0] : f.coast >= f.land ? [0.45, 1.0, 0.78] : [1.0, 0.76, 0.36];
+        col.set(c, j * 3); sz[j] = 3.5 + 4.5 * Math.log10(1 + f.n); });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aColor', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+      finds.geometry.dispose(); finds.geometry = g;
+    };
+    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, ice: true, sky: true };
+    const applyLayers = (l: Layers) => { L = l; U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0;
+      atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; if (cur) setArrows(cur); kick(300); };
+
+    let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number } | null = null;
+    const touched = { v: false };
+    const frame = (now: number) => {
+      raf = 0; if (!live) return;
+      if (fade) { const k = Math.min(1, (now - fade.from) / fade.dur); U.uMix.value = k * k * (3 - 2 * k); if (k >= 1) fade = null; }
+      if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
+        const v = turn.a.clone().lerp(turn.b, e).normalize(); camera.position.copy(v.multiplyScalar(turn.d)); if (k >= 1) turn = null; }
+      controls.update();
+      // the sun stays to the upper left of the viewer, so the day side faces you and the relief casts its light and shade
+      const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
+      U.uSun.value.copy(f).multiplyScalar(0.42).addScaledVector(r, -0.78).addScaledVector(u, 0.42).normalize();
+      U.uCam.value.copy(camera.position);
+      renderer.render(scene, camera);
+      if (fade || turn || controls.autoRotate || now < until) raf = requestAnimationFrame(frame);
+    };
+    const kick = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
+    controls.addEventListener('start', () => { touched.v = true; controls.autoRotate = false; kick(); });
+    controls.addEventListener('change', () => kick());
+    if (controls.autoRotate) setTimeout(() => { controls.autoRotate = false; }, 45000);   // the slow turn rests after a while
+    const size = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+      const D = Math.PI / 180, hv = 16 * D, hh = Math.atan(Math.tan(hv) * w / h);   // far enough that the whole Earth and its sky fit, with a margin
+      // the Earth sits in the space between the title and the time controls, not under them, and fits it
+      const head = el.parentElement?.querySelector('.g3-head') as HTMLElement | null, foot = el.parentElement?.querySelector('.g3-time') as HTMLElement | null;
+      const top = head ? head.offsetTop + head.offsetHeight : 0, bot = foot ? h - foot.offsetTop : 0; el.parentElement?.style.setProperty('--g3-top', top + 'px'); el.parentElement?.style.setProperty('--g3-foot', bot + 'px');
+      const tall = w / h < 0.8, room = Math.max(h * 0.4, h - bot - (tall ? top : 0) - 12), hr = Math.atan(Math.tan(hv) * room / h);
+      camera.position.setLength(Math.max(1.08 / Math.sin(hr * 0.94), 1.08 / Math.sin(hh * 0.86), 1.08 / Math.sin(hv * 0.76)));
+      const dy = (bot - (tall ? top : 0)) / 2;
+      camera.setViewOffset(w, h, w / h > 1.25 ? -Math.round(Math.min(w * 0.06, 110)) : 0, Math.round(dy), w, h);
+      camera.updateProjectionMatrix(); kick(200); };   // (on a wide screen, a little right of the title)
+    const ro = new ResizeObserver(size); ro.observe(el); const footEl = el.parentElement?.querySelector('.g3-time'); if (footEl) ro.observe(footEl); size();
+
+    let cur: Built | null = null, want = -1, busy = false;
+    const setSlot = (k: 0 | 1, b: Built) => {
+      const s = (x: string) => (U as Record<string, { value: unknown }>)[x + k];
+      s('uPl').value = b.pl; s('uH').value = b.h; s('uC').value = b.c; s('uL').value = b.land; s('uI').value = b.ice || blank; s('uV').value = b.cover || blank;
+      s('uCaps').value = b.caps; s('uHasI').value = b.ice ? 1 : 0; s('uHasV').value = b.cover ? 1 : 0;
+      s('uMask').value = b.t <= 405 ? 1 : 0; s('uCell').value = b.t >= 4 ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0;
+    };
+    let W: Engine = null;
+    const summary = (b: Built) => setStats({ plates: b.plates, fastest: b.fastest, finds: b.finds ? [...b.finds.values()].reduce((a, f) => a + f.n, 0) : b.finds === null ? 0 : null, slice: b.slice });
+    const laterFinds = (b: Built) => { if (b.finds !== undefined) return; setTimeout(() => { if (!live || cur !== b) return; const c = W.globeCells(b.t); if (!c || c.finds === undefined) { laterFinds(b); return; }
+      b.finds = c.finds ? new Map((c.finds as number[][]).map(([i, n, sites, sea, coast, land]) => [i, { i, n, sites, sea, coast, land }])) : null; setFinds(b); summary(b); kick(300); }, 400); };
+    let quick = false;
+    const show = (tt: number, q = false) => {
+      want = tt; quick = q; if (busy || !W) return; busy = true;
+      const go = () => {
+        if (!live) return;
+        const target = want, fast = quick, t0 = performance.now(), b = build(W, target, fast ? 1024 : phone ? 2048 : 4096);
+        if (!b) { setTimeout(go, 120); return; }
+        setMs(Math.round(performance.now() - t0));
+        if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
+        else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
+        const old = cur; cur = b; setArrows(b); setFinds(b); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null);
+        setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl]) x?.dispose(); }, 1200);
+        // turn to the land of the moment, unless the reader has already taken hold of the globe
+        const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6 && m.at), ll = mo && mo.at, D = Math.PI / 180;
+        const aim = ll ? new THREE.Vector3(Math.cos(ll[0] * D) * Math.cos(ll[1] * D), Math.sin(ll[0] * D), -Math.cos(ll[0] * D) * Math.sin(ll[1] * D)) : b.centre.clone().add(new THREE.Vector3(0, 0.25, 0));
+        if (!touched.v && !fast) { const d = camera.position.length(), a = camera.position.clone().normalize(), bb = aim.normalize();
+          turn = { a, b: bb, from: performance.now(), dur: reduceMotion() ? 1 : 1600, d }; }
+        kick(fast ? 400 : 1600);
+        busy = false; if (want !== target) show(want, quick);
+      };
+      go();
+    };
+    const play = (now: number) => {
+      const P = playRef.current; if (!live || !P.on) return;
+      const dt = Math.min(0.1, (now - P.last) / 1000); P.last = now; P.t = Math.max(0, P.t - dt * (P.t > 60 ? 9 : P.t > 5 ? 5 : 0.6));
+      if (!busy) { const tt = P.t < 1 ? +P.t.toFixed(2) : Math.round(P.t); if (cur && Math.abs(cur.t - tt) > 1e-6) { setTRef.current(tt); show(tt, true); } }
+      if (P.t <= 0) { P.on = false; setPlaying(false); show(0); return; }
+      requestAnimationFrame(play);
+    };
+    // a tap (not a drag) on the Earth: what this atlas knows of that place at this moment
+    let down: [number, number, number] | null = null;
+    renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (!down || !cur || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || performance.now() - down[2] > 600) { down = null; return; } down = null; pickAt(e.clientX, e.clientY); });
+    const pickAt = (cx: number, cy: number) => { if (!cur) return;
+      const r = renderer.domElement.getBoundingClientRect(), ray = new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1), camera);
+      const o = ray.ray.origin, d = ray.ray.direction, bq = o.dot(d), cq = o.lengthSq() - 1, disc = bq * bq - cq;
+      if (disc < 0) { U.uPick.value = 0; setInfo(null); kick(200); return; }
+      const p = o.clone().addScaledVector(d, -bq - Math.sqrt(disc)).normalize(), b = cur;
+      const lat = Math.asin(p.y) * 180 / Math.PI, lon = Math.atan2(-p.z, p.x) * 180 / Math.PI;
+      const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
+      U.uPick.value = 1; U.uPickP.value.copy(p); kick(300);
+      if (i < 0) { setInfo({ lat, lon, t: b.t, cell: -1, today: null, e: null, unknown: false, fam: null, cm: null, heading: null, finds: null, slice: b.slice }); return; }
+      const pp = new THREE.Vector3(b.P[i * 3], b.P[i * 3 + 2], -b.P[i * 3 + 1]), v = new THREE.Vector3(b.V[i * 3], b.V[i * 3 + 2], -b.V[i * 3 + 1]); v.addScaledVector(pp, -v.dot(pp));
+      const east = new THREE.Vector3(-pp.z, 0, -pp.x).normalize(), north = new THREE.Vector3().crossVectors(pp, east).normalize();
+      const cm = v.length() * 6371 / 10, ang = Math.atan2(v.dot(east), v.dot(north)) * 180 / Math.PI;
+      setInfo({ lat, lon, t: b.t, cell: i, today: [b.LA[i], b.LO[i]], e: b.E[i], unknown: !!b.U[i], fam: b.fam[i], cm, heading: cm < 0.05 ? null : COMPASS[((Math.round(ang / 45) % 8) + 8) % 8],
+        finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice });
+    };
+    api.current = { show, layers: applyLayers };
+    (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
+    loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
+      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, plates: cur?.plates, fastest: cur?.fastest }),
+      tapAt: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(); pickAt(r.left + x, r.top + y); },
+      // one frame drawn now and read back: how much of the picture is lit Earth, and its mean colour (0–255)
+      probe: () => { frame(performance.now()); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+        g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); let n = 0, r = 0, gg = 0, b = 0;
+        for (let i = 0; i < px.length; i += 4 * 7) if (px[i + 3] > 200) { n++; r += px[i]; gg += px[i + 1]; b += px[i + 2]; }
+        const m = px.length / 4 / 7; return { lit: +(n / m).toFixed(3), rgb: n ? [r / n, gg / n, b / n].map(Math.round) : null, w, h }; },
+      snap: () => { frame(performance.now()); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
+    }; })
+      .catch(() => setStatus('The globe could not load.'));
+    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => { api.current?.layers(layers); }, [layers]);
+  const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
+  useEffect(() => { if (!playRef.current.on) api.current?.show(t); try { history.replaceState(null, '', '#/globe3d/' + t); } catch { /* the address is a convenience */ } }, [t]);
+  const sliceWords = (s0: number) => s0 < 3 ? 'the last 2.5 million years' : `rocks ${Math.max(0, s0 - 2.5)}–${s0 + 2.5} million years old`;
+  const per = periodAt(t);
+
+  return <div className="g3">
+    <div ref={host} className="g3-host" />
+    <header className="g3-head">
+      <a className="g3-back" href={'#/at/' + t}>← The atlas’s globe</a>
+      <div className="g3-when"><span className="g3-kicker">The living globe · a first look</span>
+        <h1>{timeWords(t)}</h1>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}</div>}</div>
+    </header>
+    {status && <div className="g3-status">{status}</div>}
+    <nav className="g3-time">
+      <div className="g3-moments">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6} onClick={() => { if (playing) togglePlay(); setT(m.t); }}>{m.label}</button>)}</div>
+      <div className="g3-slider"><button className="g3-play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? 'Pause the plates' : 'Watch the plates move, towards today'}>{playing ? '❚❚' : '▶'}</button>
+        <span>540 million years ago</span>
+        <input type="range" min={0} max={540} step={1} value={Math.round(t)} aria-label="Time, in millions of years ago" onChange={e => { if (playing) togglePlay(); setT(+e.target.value); }} style={{ direction: 'rtl' }} />
+        <span>Today</span></div>
+      <div className="g3-row"><div className="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.map(([k, w]) => <button key={k} aria-pressed={layers[k]} onClick={() => setLayers(l => ({ ...l, [k]: !l[k] }))}>{w}</button>)}</div>
+      <button className="g3-about" onClick={() => setAbout(a => !a)} aria-expanded={about}>How this globe is made</button></div>
+    </nav>
+    <div className="g3-right">
+    {stats && (layers.plates || layers.motion || layers.fossils) && <div className="g3-legend">
+        {layers.plates && <p><i className="sw pl" />{stats.plates} blocks of the plate model carry the land and the seas near it; a bright seam where two meet.</p>}
+        {layers.motion && <p><i className="sw mo" />Where the plates were heading over the next million years; the fastest here {stats.fastest.toFixed(1)} cm a year. Fingernails grow a few cm a year.</p>}
+        {layers.fossils && <p><i className="sw fo" />{stats.finds == null ? 'Gathering the finds…' : stats.finds ? `${stats.finds.toLocaleString('en')} fossil finds in ${sliceWords(stats.slice)}, where they lay then: blue in the sea, green at the shore, gold on land (Paleobiology Database).` : `No finds in ${sliceWords(stats.slice)} in this record.`}</p>}
+    </div>}
+    {info && <aside className="g3-info" aria-live="polite">
+      <button className="x" onClick={() => setInfo(null)} aria-label="Close">✕</button>
+      <h2>This place, {timeWords(info.t).replace(/^Today$/, 'today')}</h2>
+      {info.cell < 0 ? <p>Open ocean. The plate model carries the continents and the seas near them; the deep ocean floor here is not on this map.</p> : <dl>
+        <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
+        <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
+        <dt>Its plate</dt><dd>Block {info.fam} of the model{info.cm != null && <>, moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</>}<small>Plate model, Merdith et al. 2021</small></dd>
+        <dt>Fossils</dt><dd>{info.finds === undefined ? 'Gathering…' : info.finds ? `${info.finds.n.toLocaleString('en')} find${info.finds.n === 1 ? '' : 's'} at ${info.finds.sites} dig${info.finds.sites === 1 ? '' : 's'} in ${sliceWords(info.slice)}` : `None found here in ${sliceWords(info.slice)}`}<small>Paleobiology Database, within about 1° of here</small></dd>
+      </dl>}
+    </aside>}
+    </div>
+    {about && <aside className="g3-card">
+      <h2>How this globe is made</h2>
+      <p><b>Where the land was</b> comes from the plate model this atlas uses everywhere (Merdith et al. 2021), and <b>how high it stood</b> from
+        the elevation maps of Scotese &amp; Wright (2018), one every 5 million years. Mountains and sea floor are drawn {EXAG} times taller than they are,
+        or they would not show at all.</p>
+      <p><b>The coasts</b> are the atlas map’s: today’s coast carried on its plate, except where the maps of the time clearly disagree. Before
+        405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.</p>
+      <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
+        atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017). The fine ridges on high
+        ground are a painted texture, not a map.</p>
+      <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
+        next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
+        where its rock lay then. Tap any place to see what is known of it.</p>
+      <p><b>Water, sand, forest, rock and ice</b> each take the light in their own way: water mirrors the sun and the sky, sand has a soft sheen,
+        forest is dark.</p>
+      <p><b>The light</b> is set to show the shape of the land; it is not a time of day. There are no clouds: nothing tells us where they were.
+        The stars are a backdrop.</p>
+      {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}
+    </aside>}
+  </div>;
+}

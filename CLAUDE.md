@@ -369,6 +369,20 @@ builds, passes the checks and has been looked at.
   are links to `tiles/`), full screen at one moment, the timeline floating on it with every site scene and painted event as a
   thumbnail (`#/at/<Ma>` keeps the time). A site's pin rides its plate; “Step into it” turns the globe, zooms in and opens the site
   (`#/site/<id>/from-globe`, no second opening). Phones open on the globe alone.
+- **The living globe** (a pilot, Evan, 7 Dec 2026: “Why can't we leverage threejs” — “need to look amazing though”; `app/src/Globe3D.tsx`,
+  `#/globe3d/<Ma>`, linked from the home as “See this moment on the living globe”): the Earth at one moment in three.js, 540 Ma to today,
+  drawing only the engine's evidence — `WorldMap.globeCells(t)` (the hex map's cells: where each lay on our plates, its height above the
+  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws) and `WorldMap.globeLayers(t, w, h, cover)`
+  (the land as the map draws it from today's coasts carried on their plates, the ice of the time, and today's landscapes for recorded
+  history, each in plate carrée). The map of the time overrules today's coast only where it clearly differs (as `seaPatches` does);
+  before 405 Ma the land is the maps' own. Heights drawn 22× taller, the fine ridges a painted texture, the sun placed to show the relief
+  (not a time of day), no clouds — all said in “How this globe is made”. **A working model** (Evan: “really functioning model with real
+  plates and layers … and materials”): layer switches (relief, plates, plate motion, fossil finds, ice, sky); the plates are the model's
+  blocks (`globeCells().fam`), each tinted, a seam where two meet; motion arrows are each block's next million years (`V`, cm a year);
+  fossil finds are `pbSlice(t)` placed where they lay; ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
+  today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
+  forest, rock and ice each take the light their own way. It asks for frames only while something moves; test hooks
+  `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`. Headless Chromium draws it in software: give checks minutes.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;
   its code is kept at the unlisted `#/site/<id>/3d`). New site paintings come from the brief alone (`paint.py scene-ref`, with an

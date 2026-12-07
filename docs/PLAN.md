@@ -11,6 +11,15 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**7 Dec 2026: the living globe, a pilot** (Evan: “Why can't we leverage threejs” → “Yes proceed. Need to look amazing though”).
+`#/globe3d` in the new app: the PaleoDEM relief raised on a sphere and carried on our plates, the map's coasts, the Ice Age ice
+sheets and sea level, the polar caps by age, today's measured landscapes for the present, under a sun and a thin sky; six moments
+and a slider, 540 Ma to today. Then a working model (Evan: “really functioning model with real plates and layers … and materials”): layer
+switches, the plate model's blocks and seams, where each was heading (cm a year), the fossil finds of the moment, ▶ through time,
+a card for any place tapped, materials by ground. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything. Next, if he
+likes it: labels and pins on it (the engine's names and sites), the step into a site, a phone speed budget measured on a real
+phone, and sharper coasts and colour (the colours are 1° cells spread out; only the coast mask is fine).
+
 **30 Nov, later: the Denver test and the eyeroll review** (Evan: run the deeper survey “but also consider that view in an
 eyeroll review of the project”). Report: https://claude.ai/artifact/Y4mMMR7tkffgkNpziKArb1. Seven projects (Before Us,
 Ancient Earth, PBDB Navigator, paleolatitude.org, Climate Archive, OneZoom, EarthViewer) run through one script — where was

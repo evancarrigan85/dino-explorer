@@ -26,9 +26,24 @@ const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(pre
 // the engine is one classic script; it is loaded once, and draws into canvases that live as long as the page
 const engine = (): Engine | null => (window as unknown as { WorldMap?: Engine }).WorldMap || null;
 let loading: Promise<Engine> | null = null, started = false, canvases: { map: HTMLCanvasElement; fx: HTMLCanvasElement } | null = null;
-function loadEngine(): Promise<Engine> {
+export function loadEngine(): Promise<Engine> {
   if (engine()) return Promise.resolve(engine());
   return loading ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'engine/worldmap.js'; s.onload = () => ok(engine()); s.onerror = no; document.head.appendChild(s); });
+}
+
+// the engine's canvases and words, set up once; the living globe (Globe3D.tsx) starts it too without showing its canvases
+export function startEngine(W: Engine) {
+  if (!canvases) { canvases = { map: document.createElement('canvas'), fx: document.createElement('canvas') }; canvases.map.className = 'gh-map'; canvases.fx.className = 'gh-fx'; }
+  if (started) return;
+  W.init(canvases.map, canvases.fx); W.setMode('globe'); started = true;
+  // the globe's own words and marks, as the atlas draws them: continents and oceans of each time, and every eruption and impact, named
+  W.setLayers({
+    labels: GLOBE.labels.map(([text, lat, lon, from, to, size]) => ({ text, from, to, size, at: W.attach(lat, lon, from) })),
+    oceans: GLOBE.oceans.map(([text, a, b, from, to, min, k]) => ({ text, from, to, min, k, a: W.attach(a[0], a[1], from), b: W.attach(b[0], b[1], from) })),
+    superocean: GLOBE.superocean,
+    sparks: GLOBE.sparks.map(s => ({ at: W.attach(s.lat, s.lon, (s.from + s.to) / 2), from: s.from, to: s.to, kind: s.kind, r: s.r, name: s.name, note: s.note, ev: s.ev })),
+  });
+  (window as unknown as { __globe?: unknown }).__globe = { labels: GLOBE.labels.length, oceans: GLOBE.oceans.length, sparks: GLOBE.sparks.length };   // for app/scripts/check.cjs
 }
 
 // the timeline: today to 1,800 million years ago (before that no published model says where the land was), deep time squeezed
@@ -61,19 +76,7 @@ export function Home() {
     let live = true;
     loadEngine().then(W => {
       if (!live || !host.current) return;
-      if (!canvases) { canvases = { map: document.createElement('canvas'), fx: document.createElement('canvas') }; canvases.map.className = 'gh-map'; canvases.fx.className = 'gh-fx'; }
-      host.current.prepend(canvases.map, canvases.fx);
-      if (!started) {
-        W.init(canvases.map, canvases.fx); W.setMode('globe'); started = true;
-        // the globe's own words and marks, as the atlas draws them: continents and oceans of each time, and every eruption and impact, named
-        W.setLayers({
-          labels: GLOBE.labels.map(([text, lat, lon, from, to, size]) => ({ text, from, to, size, at: W.attach(lat, lon, from) })),
-          oceans: GLOBE.oceans.map(([text, a, b, from, to, min, k]) => ({ text, from, to, min, k, a: W.attach(a[0], a[1], from), b: W.attach(b[0], b[1], from) })),
-          superocean: GLOBE.superocean,
-          sparks: GLOBE.sparks.map(s => ({ at: W.attach(s.lat, s.lon, (s.from + s.to) / 2), from: s.from, to: s.to, kind: s.kind, r: s.r, name: s.name, note: s.note, ev: s.ev })),
-        });
-        (window as unknown as { __globe?: unknown }).__globe = { labels: GLOBE.labels.length, oceans: GLOBE.oceans.length, sparks: GLOBE.sparks.length };   // for app/scripts/check.cjs
-      } else W.setMode('globe');
+      startEngine(W); host.current.prepend(canvases!.map, canvases!.fx); W.setMode('globe');
       W.setMotion(!reduceMotion()); W.resetView(); W.setTime(tRef.current);
       const s = MOMENTS.find(m => m.at && Math.abs(m.t - tRef.current) <= (m.span || 0)); if (s && s.at) W.lookAtLL(s.at[1], s.at[0]);
       setReady(true);
@@ -136,6 +139,7 @@ export function Home() {
       <h1>Before Us</h1>
       <p>The Earth through time — every coast where the evidence puts it. A preview of the new atlas.</p>
       <a className="gh-plates" href="#/events">The periods, painted <span aria-hidden="true">→</span><small>A real place in each, Cambrian to Ice Age, and the great events</small></a>
+      {t <= 540 && <a className="gh-3d" href={'#/globe3d/' + (+t.toFixed(t < 1 ? 3 : 0))}>See this moment on the living globe <span aria-hidden="true">→</span></a>}
     </header>
     {failed && <p className="gh-fail">The globe could not load. <a href="#/events">See the great events</a>.</p>}
 

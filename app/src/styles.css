@@ -320,3 +320,77 @@ a { color: var(--link); }
   .finds-map { flex: none; } .finds-map svg { flex: none; height: auto; }
   .finds-map .map-wrap { width: 100%; height: auto; max-height: none; } .dig-card { width: auto; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
 }
+
+/* ── the living globe (Globe3D.tsx): the Earth in deep space, the words kept to the edges ── */
+.g3 { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 55%, #0c1626 0%, #060a12 55%, #020306 100%); color: #f2ead8; overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.g3-host { position: absolute; inset: 0; }
+.g3-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.g3-canvas:active { cursor: grabbing; }
+.g3-head { position: absolute; top: 0; left: 0; right: 0; padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 14px; pointer-events: none; }
+.g3-head > * { pointer-events: auto; }
+.g3-back { align-self: flex-start; color: rgba(242, 234, 216, 0.72); text-decoration: none; font-size: 14px; padding: 6px 12px 6px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); }
+.g3-back:hover { color: #fff; border-color: rgba(214, 170, 92, 0.6); }
+.g3-kicker { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #d6aa5c; margin-bottom: 4px; }
+.g3-when h1 { margin: 0; font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+.g3-per { margin-top: 6px; font: italic 1.15rem Georgia, serif; filter: brightness(1.5) saturate(0.9); }
+.g3-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: rgba(242, 234, 216, 0.7); font: italic 1.1rem Georgia, serif; }
+.g3-time { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100% - 32px));
+  display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border-radius: 18px; background: rgba(10, 14, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+.g3-moments { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.g3-moments button, .g3-about { font: 500 14px system-ui, sans-serif; color: #efe6d2; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; min-height: 36px; transition: background .2s, border-color .2s, color .2s; }
+.g3-moments button:hover, .g3-about:hover { border-color: rgba(214, 170, 92, 0.7); }
+.g3-moments button[aria-pressed=true] { background: #d6aa5c; color: #16110a; border-color: #d6aa5c; }
+.g3-slider { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(242, 234, 216, 0.6); }
+.g3-slider input { flex: 1; accent-color: #d6aa5c; min-width: 0; }
+.g3-about { align-self: center; background: none; border-color: transparent; color: rgba(242, 234, 216, 0.75); text-decoration: underline; text-decoration-color: rgba(214, 170, 92, 0.6); text-underline-offset: 3px; }
+.g3-card { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 90px; width: min(380px, calc(100% - 36px)); max-height: calc(100% - 300px); overflow: auto;
+  padding: 18px 20px 8px; border-radius: 16px; background: rgba(12, 16, 24, 0.82); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px);
+  font: 15px/1.5 Georgia, serif; color: #e9e1cf; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
+.g3-card h2 { margin: 0 0 8px; font: 500 1.35rem Georgia, serif; color: #d6aa5c; }
+.g3-card b { color: #fff4dc; font-weight: 600; }
+.g3-note { font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.55); }
+@media (max-width: 600px) {
+  .g3-moments button { padding: 6px 10px; font-size: 13px; min-height: 34px; }
+  .g3-slider span { display: none; }
+  .g3-card { top: auto; bottom: 190px; max-height: 45vh; right: 16px; }
+}
+
+.gh-3d { pointer-events: auto; display: block; width: fit-content; margin-top: 8px; font: 500 0.85rem system-ui, sans-serif; color: #3d2f1c;
+  text-decoration: underline; text-decoration-color: rgba(77, 60, 36, 0.5); text-underline-offset: 3px; }
+.gh-3d:hover, .gh-3d:focus-visible { color: #1c140a; text-decoration-color: #2e2112; }
+
+.g3-layers { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.g3-layers button { font: 500 12.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: none; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px;
+  padding: 4px 10px; cursor: pointer; min-height: 30px; }
+.g3-layers button[aria-pressed=true] { color: #fff6e2; border-color: rgba(214, 170, 92, 0.8); background: rgba(214, 170, 92, 0.16); }
+.g3-play { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.7); background: rgba(214, 170, 92, 0.14); color: #f3d79c;
+  font: 600 13px system-ui, sans-serif; cursor: pointer; }
+.g3-play[aria-pressed=true] { background: #d6aa5c; color: #16110a; }
+.g3-right { position: absolute; right: max(20px, env(safe-area-inset-right)); top: 20px; width: 300px; max-height: calc(100% - var(--g3-foot, 200px) - 32px);
+  display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.g3-right > * { pointer-events: auto; }
+.g3-row { display: flex; align-items: center; justify-content: center; gap: 6px 14px; flex-wrap: wrap; }
+.g3-row .g3-about { margin: 0; }
+.g3-legend { flex: none; padding: 10px 14px; border-radius: 12px; background: rgba(12, 16, 24, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.8); }
+.g3-legend p { margin: 2px 0; display: flex; gap: 8px; align-items: baseline; }
+.g3-legend .sw { flex: none; width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.g3-legend .sw.pl { background: linear-gradient(135deg, #c98c5a, #6fa6c9); box-shadow: inset 0 0 0 1px #ffd98c; }
+.g3-legend .sw.mo { background: linear-gradient(90deg, #8cc8f0, #f0b860); clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%); }
+.g3-legend .sw.fo { border-radius: 50%; background: radial-gradient(#ffd27a, #6fb5ff); }
+.g3-info { position: relative; flex: 0 1 auto; min-height: 0; overflow: auto; padding: 14px 18px 10px; border-radius: 14px;
+  background: rgba(12, 16, 24, 0.84); border: 1px solid rgba(214, 170, 92, 0.35); backdrop-filter: blur(14px); color: #ece4d2; font: 14px/1.45 system-ui, sans-serif;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
+.g3-info h2 { margin: 0 0 8px; font: 500 1.15rem Georgia, serif; color: #f3d79c; padding-right: 24px; }
+.g3-info .x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: rgba(255, 255, 255, 0.6); font-size: 16px; cursor: pointer; min-width: 32px; min-height: 32px; }
+.g3-info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.g3-info dt { color: rgba(214, 170, 92, 0.9); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 2px; }
+.g3-info dd { margin: 0; } .g3-info small { display: block; color: rgba(242, 234, 216, 0.5); font-size: 11.5px; }
+@media (max-width: 760px) { .g3-right { left: 12px; right: 12px; width: auto; top: auto; bottom: calc(var(--g3-foot, 260px) + 8px); max-height: calc(100% - var(--g3-top, 160px) - var(--g3-foot, 260px) - 16px); justify-content: flex-end; }
+  .g3-right:has(.g3-info) .g3-legend { display: none; }
+  .g3-legend { padding: 6px 10px; font-size: 11.5px; } .g3-layers button { padding: 3px 8px; } }
