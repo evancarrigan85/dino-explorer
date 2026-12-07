@@ -753,3 +753,8 @@ shubin2014 | Shubin | 2014 | Pelvic girdle and fin of Tiktaalik roseae | p:devon
 grey2011 | Grey | 2011 | The Joggins Fossil Cliffs UNESCO World Heritage site: a review of recent research | p:carboniferous
 brink2014 | Brink | 2014 | Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon | p:permian, a:Dimetrodon
 raichlen2010 | Raichlen | 2010 | Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics | p:neogene, x:laetoli
+# ── guardrails: when things first appear (content/eras.json; Evan, 7 Dec 2026: "guardrails and reference tables for each period") ──
+gomez2015 | Gomez | 2015 | Montsechia, an ancient aquatic angiosperm | p:cretaceous
+sun2002 | Sun | 2002 | Archaefructaceae, a new basal angiosperm family | p:cretaceous
+harley2006 | Harley | 2006 | A summary of fossil records for Arecaceae | p:cretaceous
+rauhut2018 | Rauhut | 2018 | The oldest Archaeopteryx (Theropoda: Avialiae): a new specimen from the Kimmeridgian/Tithonian boundary of Schamhaupten, Bavaria | p:jurassic

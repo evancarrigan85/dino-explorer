@@ -12756,5 +12756,73 @@
 ],
 "first": "",
 "title_expected": "Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics"
+},
+"gomez2015": {
+"doi": "10.1073/pnas.1509241112",
+"title": "Montsechia, an ancient aquatic angiosperm",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2015,
+"authors": [
+"Gomez",
+"Daviero-Gomez",
+"Coiffard",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:cretaceous"
+],
+"first": "",
+"title_expected": "Montsechia, an ancient aquatic angiosperm"
+},
+"sun2002": {
+"doi": "10.1126/science.1069439",
+"title": "Archaefructaceae, a New Basal Angiosperm Family",
+"journal": "Science",
+"year": 2002,
+"authors": [
+"Sun",
+"Ji",
+"Dilcher",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"p:cretaceous"
+],
+"first": "",
+"title_expected": "Archaefructaceae, a new basal angiosperm family"
+},
+"harley2006": {
+"doi": "10.1111/j.1095-8339.2006.00522.x",
+"title": "A summary of fossil records for Arecaceae",
+"journal": "Botanical Journal of the Linnean Society",
+"year": 2006,
+"authors": [
+"HARLEY"
+],
+"type": "journal-article",
+"targets": [
+"p:cretaceous"
+],
+"first": "",
+"title_expected": "A summary of fossil records for Arecaceae"
+},
+"rauhut2018": {
+"doi": "10.7717/peerj.4191",
+"title": "The oldest Archaeopteryx (Theropoda: Avialiae): a new specimen from the Kimmeridgian/Tithonian boundary of Schamhaupten, Bavaria",
+"journal": "PeerJ",
+"year": 2018,
+"authors": [
+"Rauhut",
+"Foth",
+"Tischlinger"
+],
+"type": "journal-article",
+"targets": [
+"p:jurassic"
+],
+"first": "",
+"title_expected": "The oldest Archaeopteryx (Theropoda: Avialiae): a new specimen from the Kimmeridgian/Tithonian boundary of Schamhaupten, Bavaria"
 }
 }

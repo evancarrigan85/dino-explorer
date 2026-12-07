@@ -67,6 +67,7 @@ def gate(eid, pic=None, quiet=False):
     probs = brief_problems(c)
     cp = copies(pic) if os.path.exists(pic) else []
     if len(cp) > COPY_MAX: probs.append('%d near-identical patch pairs (at most %d), e.g. %s' % (len(cp), COPY_MAX, '; '.join('%.2f,%.2f ≈ %.2f,%.2f (%.2f)' % c for c in cp[:3])))
+    if c.get('t') is not None: probs += key_problems(eid, c['t'])
     if pic.endswith(eid + '.jpg'): probs += review_problems(eid)
     if not quiet: print('  %-24s %s' % (eid, 'passes' if not probs else 'HELD: ' + ' · '.join(probs)))
     return probs
@@ -74,7 +75,22 @@ def gate(eid, pic=None, quiet=False):
 
 # ── the preflight: before any money is spent on a painting (Evan, 3 Dec: "a preflight process prior to generation too") ──
 NEED = ('place', 't', 'at', 'essence', 'sentence', 'moment', 'view', 'focal', 'figure', 'light', 'palette', 'feeling', 'imagined', 'beats', 'sources')
-ERA = [(100, r'\bpalms?\b|palm-like|palm trees?'), (130, r'\bflowers?\b|flowering'), (60, r'\bgrass(es|land)?\b'), (4, r'\bpeople\b|\bhumans?\b|\bperson\b')]
+ERAS = json.load(open(os.path.join(ROOT, 'content', 'eras.json')))['things']   # the guardrails: when each thing first appears, with its source
+ERA = [(t['first'], t['words'].replace('(?<!early )', '(?<!early )'), t) for t in ERAS if t['words']]
+
+
+def anachronisms(text, t):
+    """what a text at time t names that did not exist yet; a clause that says it is absent ("no grass, no palms") is a rule, not a request"""
+    plain = re.sub(r'\b(?:no|not|never|nothing|nor|without|before|yet to)\b[^.;:]*', ' ', text, flags=re.I)
+    plain = re.sub(r'\b(?:nearer|closer|related|kin|cousins?|ancestors?|relatives?|than|mistaken for)\b[^.;:]*', ' ', plain, flags=re.I)   # a comparison is not a depiction
+    return ['%s (%s; the first appear about %s million years ago: %s)' % (m.group(0), e['name'].lower(), e['first'], e['src'])
+            for first, pat, e in ERA if float(t) > first for m in [re.search(pat, plain, re.I)] if m]
+
+
+def key_problems(eid, t):
+    f = os.path.join(ROOT, 'content', 'keys', eid + '.json')
+    if not os.path.exists(f): return []
+    return ['its key names ' + a for a in anachronisms('\n'.join(k['name'] + '. ' + k['text'] for k in json.load(open(f))['key']), t)]
 
 
 def preflight(eid):
@@ -92,9 +108,7 @@ def preflight(eid):
     if not SIZE.search(' '.join(c.get(k, '') for k in ('focal', 'text', 'depth'))): out.append('no size for what it shows (scale)')
     if not c.get('anatomy'): out.append('no "anatomy": one line per animal shown on its body, limbs and feet (bodies and feet)')
     words = ' '.join(str(c.get(k, '')) for k in ('focal', 'depth', 'moment', 'figure', 'view')) + ' ' + ' '.join((c.get('wings') or {}).values())
-    plain = re.sub(r'\b(?:no|not|never|nothing)\b[^.;:]*', ' ', words, flags=re.I)   # "no palms, no grass" is a rule, not a request
-    for before, pat in ERA:
-        if float(c.get('t', 0)) > before and re.search(pat, plain, re.I): out.append('names something its time could not have: ' + re.search(pat, plain, re.I).group(0))
+    if c.get('t') is not None: out += ['names something its time could not have: ' + a for a in anachronisms(words, c['t'])]
     return out
 
 

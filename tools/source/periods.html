@@ -85,6 +85,13 @@ summary{cursor:pointer;color:var(--brass);font-weight:600}
 .ts.slim .ts-bands{height:16px}.ts.slim .ts-band{font-size:10px;line-height:16px}.ts.slim .ts-mark::after{height:24px}.ts.slim .ts-ends{display:none}.ts.slim{margin-top:10px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.card,.ts-mark,.rv{transition:none}.rv{transform:none}}
+/* already here, and not yet: the guardrails each painting is checked against (content/eras.json), shown to the reader */
+.eras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:14px;margin-top:4px}
+.eras h4{margin:6px 0 2px;font:600 13px 'Source Sans 3',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.eras ul{list-style:none;margin:0;padding:0}.eras li{padding:2px 0;border-bottom:1px dotted var(--line)}
+.eras li span{color:var(--soft);font-size:13px}.eras a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(210,166,80,.45)}.eras a:hover{color:var(--brass)}
+.eras .yet a{color:var(--soft)}
+@media(max-width:420px){.eras{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:30px;color:var(--soft);font-size:14px}
 .back{color:var(--brass);text-decoration:none;font-size:14px;font-weight:600}
 </style>
@@ -109,7 +116,15 @@ footer{padding-block:30px;color:var(--soft);font-size:14px}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const when = t => t < 0.1 ? 'about ' + Math.round(t * 1e6).toLocaleString('en') + ' years ago' : 'about ' + (+t.toFixed(1)) + ' million years ago';
 const short = s => s.replace(/^The (\w+):.*/, '$1');
-fetch('periods.json').then(r => r.json()).then(P => {
+const gap = d => d < 1 ? Math.round(d * 1000).toLocaleString('en') + ' thousand years' : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years';
+const cite = (e, txt) => `<a href="https://doi.org/${esc(e.paper.d)}" title="${esc(e.how)}. ${esc(e.paper.a)}${e.paper.n > 1 ? ' et al.' : ''} (${e.paper.y}), ${esc(e.paper.j)}">${txt}</a>`;
+const erasHTML = (E, t) => {
+  const here = E.filter(e => e.first >= t).sort((a, b) => b.first - a.first), yet = E.filter(e => e.first < t).sort((a, b) => b.first - a.first).slice(0, 6);
+  return `<h3>Already here, and not yet</h3><div class="eras"><div><h4>Already here</h4><ul>${here.map(e => `<li>${cite(e, esc(e.name))} <span>${e.first - t < 0.5 ? 'just appearing' : 'for ' + gap(e.first - t)}</span></li>`).join('') || '<li><span>Nothing on this list yet</span></li>'}</ul></div>
+    <div class="yet"><h4>Not yet</h4><ul>${yet.map(e => `<li>${cite(e, esc(e.name))} <span>in ${gap(t - e.first)}</span></li>`).join('') || '<li><span>Everything on this list is here</span></li>'}</ul></div></div>
+    <p class="note">From the oldest known fossils of each; every line links to its paper. The painting is checked against this list before it is made: nothing in it may come before its time.</p>`;
+};
+Promise.all([fetch('periods.json').then(r => r.json()), fetch('eras.json').then(r => r.json()).catch(() => [])]).then(([P, E]) => {
   document.getElementById('nav').innerHTML = P.map(p => `<a href="#${esc(p.id)}">${esc(short(p.title))}</a>`).join('');
   document.getElementById('plates').innerHTML = P.map(p => `<section id="${esc(p.id)}" class="rv">
     <div class="pad"><div class="when">${esc(when(p.t))} · ${esc(p.place)}</div><h2>${esc(p.title)}</h2><p class="sentence">${esc(p.sentence)}</p></div>
@@ -120,7 +135,7 @@ fetch('periods.json').then(r => r.json()).then(P => {
       <div class="cols">
         <div><p><b>The period:</b> ${esc(p.essence)}</p><p>${esc(p.text)}</p>
           ${p.beats.length ? `<h3>Look closer</h3><ol class="beats">${p.beats.map(b => `<li><b>${esc(b.label)}.</b> ${esc(b.text)}</li>`).join('')}</ol>` : ''}</div>
-        <div><h3>In the painting</h3><ol class="glossary">${p.key.map((k, i) => `<li data-i="${i}"><b>${esc(k.name)}.</b> ${esc(k.text)}</li>`).join('')}</ol>
+        <div>${E.length ? erasHTML(E, p.t) : ''}<h3>In the painting</h3><ol class="glossary">${p.key.map((k, i) => `<li data-i="${i}"><b>${esc(k.name)}.</b> ${esc(k.text)}</li>`).join('')}</ol>
           <p class="note">Placed by eye; every name comes from the painting’s research brief.</p>
           <details><summary>Where the painting is the artist’s</summary><p>${esc(p.differs)}</p></details>
           <details><summary>The evidence · ${p.papers.length} papers</summary><ul class="papers">${p.papers.map(r => `<li>${esc(r.a)}${r.n > 1 ? ' et al.' : ''} (${r.y}). ${esc(r.t)}. <i>${esc(r.j)}</i>. <a href="https://doi.org/${esc(r.d)}">doi:${esc(r.d)}</a></li>`).join('')}</ul></details></div>

@@ -87,12 +87,32 @@ export function sizes() {
   }
   return out;
 }
+// the guardrails (content/eras.json, Evan, 7 Dec 2026: “guardrails and reference tables for each period”): no brief, key or plate text
+// at time t names a thing that first appears after t; each line's source must be a verified paper. The same rule as the preflight.
+export const ERAS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/eras.json'), 'utf8')).things;
+export function anachronisms(text, t, simile) {
+  const plain = (simile ? text.replace(/\b(?:like|later|today|now)\b[^.;:]*/gi, ' ') : text).replace(/\b(?:no|not|never|nothing|nor|without|before|yet to)\b[^.;:]*/gi, ' ')
+    .replace(/\b(?:nearer|closer|related|kin|cousins?|ancestors?|relatives?|than|mistaken for)\b[^.;:]*/gi, ' ');   // a comparison is not a depiction
+  return ERAS.filter(e => e.words && t > e.first).map(e => [e, plain.match(new RegExp(e.words, 'i'))]).filter(x => x[1]).map(([e, m]) => `${m[0]} (${e.name.toLowerCase()}: first about ${e.first} million years ago, ${e.src})`);
+}
+export function eras() {
+  const refs = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/source/refs.json'), 'utf8')), out = [];
+  for (const e of ERAS) if (!refs[e.src]) out.push({ file: 'content/eras.json', text: e.id + ': its source ' + e.src + ' is not a verified paper' });
+  for (const f of fs.readdirSync(path.join(ROOT, 'content/compositions'))) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/compositions', f), 'utf8')); if (c.t == null) continue;
+    const kf = path.join(ROOT, 'content/keys', f), key = fs.existsSync(kf) ? JSON.parse(fs.readFileSync(kf, 'utf8')).key.map(k => k.name + '. ' + k.text).join('\n') : '';
+    const brief = ['focal', 'depth', 'moment', 'figure', 'view', 'anatomy'].map(k => c[k] || '').join('\n') + '\n' + Object.values(c.wings || {}).join('\n');
+    for (const [where, text] of [['brief', brief], ['key', key], ['plate text', [c.sentence, c.text].join('\n')]]) for (const a of anachronisms(text, +c.t, where === 'plate text')) out.push({ file: f, text: `${where} at ${c.t} million years ago names ${a}` });
+  }
+  return out;
+}
 export { RULES, FILES };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const hits = scan(), bad = hits.filter(h => !h.excused);
   for (const h of hits) console.log(`${h.excused ? '  excused' : '  EYEROLL'} [${h.rule}] ${h.file}\n      “${h.text}”\n      ${h.excused ? 'why: ' + h.excused : h.why}`);
+  const er = eras(); for (const z of er) console.log(`  TOO SOON ${z.file}: ${z.text}`);
   const sz = sizes(); for (const z of sz) console.log(`  SIZE     ${z.file}: ${z.name} drawn up to ${z.said} m, its card says “${z.card}”\n      “${z.text}”`);
-  console.log(`eyeroll: ${FILES.length} files read, ${RULES.length} rules, ${hits.length} hits, ${bad.length} not excused, ${sz.length} sizes larger than the card`);
-  process.exit(bad.length || sz.length ? 1 : 0);
+  console.log(`eyeroll: ${FILES.length} files read, ${RULES.length} rules, ${hits.length} hits, ${bad.length} not excused, ${sz.length} sizes larger than the card, ${er.length} things before their time`);
+  process.exit(bad.length || sz.length || er.length ? 1 : 0);
 }

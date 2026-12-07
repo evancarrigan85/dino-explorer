@@ -152,7 +152,8 @@ stand either side of the paint (`tools/composition_gate.py`). *Before anything i
 `event-patch`, `event-pano`) the **preflight** holds a brief that lacks any of: its place, time, map position and three verified
 sources; its story (essence, sentence, moment, view, focal, figure, light, palette, feeling, beats, what is imagined); a size for
 what it shows; an `anatomy` line on every animal's body, limbs and feet; both wings for a period; or that names something its time
-could not have (palms before 100 Ma, flowers before 130, grass before 60, people before 4; “no palms” is a rule, not a request).
+could not have, by the guardrails in `content/eras.json` (each thing's oldest known fossil with its paper: palms 90 Ma, flowers 130,
+grass 67, people 2.8, and seventeen more; “no palms” is a rule, not a request, and a comparison is not a depiction). The gate reads the key the same way.
 Every prompt carries `NO_COPY`. *Before a painting is chosen* (`choose-event`) the **gate** holds one whose picture has stamped
 copies (a machine check, free) or whose review did not cover copies, bodies and feet, and sizes. Each can be passed only with a
 reason on the record (`PREFLIGHT_OK`, `GATE_OK`). `composition_gate.py --preflight` and `--all` list what is held.

@@ -752,7 +752,11 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('making: the colophon opens from the header — what we care about first, then the land, life, sources, pictures, checks, teachers and what we do not know', r.hs.length === 8 && /What we care about/.test(r.hs[0]) && /What we do not know/.test(r.hs[7]) && r.care && r.insp, JSON.stringify(r));
   // the eyeroll test (Evan, 7 Dec 2026): no sentence a reader sees makes the classic mistakes of popular deep time, and no brief or key
   // draws an animal bigger than its own card; the rules are tried on sentences that must trip them and sentences that must not
-  { const { scan, sizes, RULES } = await import('./eyeroll.mjs');
+  { const { scan, sizes, RULES, eras, anachronisms } = await import('./eyeroll.mjs');
+    const er = eras();
+    ok('guardrails: no painting brief, key or plate text names a thing before its first known fossil (content/eras.json), and every line there has a verified paper', !er.length, JSON.stringify(er.slice(0, 3)));
+    const g = [anachronisms('A Stegosaurus in the grass beside a palm.', 152).length, anachronisms('No grass, no palms, no flowers.', 152).length, anachronisms('Dimetrodon, nearer to mammals than to dinosaurs.', 285).length, anachronisms('Monkey-puzzle conifers.', 215).length, anachronisms('Small early humans walk.', 3.66).length, anachronisms('Two people walk on the ash.', 3.66).length];
+    ok('guardrails: grass and a palm in the Jurassic are caught, people at Laetoli are caught; “no grass”, a comparison and a monkey-puzzle tree pass', g.join() === '2,0,0,0,0,1', g.join());
     const hits = scan().filter(h => !h.excused), sz = sizes();
     ok('eyeroll: no sentence the reader sees makes a classic deep-time mistake, and no painting brief or key makes an animal bigger than its card', !hits.length && !sz.length, JSON.stringify([hits.slice(0, 3), sz.slice(0, 3)]));
     const trip = (t) => RULES.filter(r => r.re.test(t) && !r.ok.test(t)).map(r => r.id);
@@ -1004,8 +1008,9 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
         document.querySelector('#tsBig .ts-band[data-i="7"]').click(); await new Promise(r => setTimeout(r, 100));
         const mk = document.querySelector('#tsBig .ts-mark').style.left, on = document.querySelector('#tsBig .ts-band.on').dataset.i;
         const w = [...document.querySelectorAll('#tsBig .ts-band')].map(x => parseFloat(x.style.width));
-        return { a, b, c: top(), mk, on, n: document.querySelectorAll('.card').length, cnt: document.getElementById('count').textContent, cam: w[0], quat: w[11], wide: document.documentElement.scrollWidth <= innerWidth }; });
-      ok('periods: a pile of the twelve plates leafs one by one, and the time scale is true to scale (a band picks its plate, the marker moves to its age)', r.n === 12 && r.a === 0 && r.b === 1 && r.c === 7 && r.on === '7' && Math.abs(parseFloat(r.mk) - (539 - 152) / 539 * 100) < 0.1 && r.cnt === '8 of 12' && r.quat < 0.6 && r.cam > 9 && r.wide, JSON.stringify(r));
+        const er = document.querySelector('#period-jurassic .eras')?.innerText || '';
+        return { a, b, c: top(), mk, on, eras: /Dinosaurs/.test(er.split('NOT YET')[0] || '') && /Grasses/.test(er.split(/not yet/i)[1] || '') && document.querySelectorAll('#period-jurassic .eras a[href^="https://doi.org/"]').length >= 10, n: document.querySelectorAll('.card').length, cnt: document.getElementById('count').textContent, cam: w[0], quat: w[11], wide: document.documentElement.scrollWidth <= innerWidth }; });
+      ok('periods: a pile of the twelve plates leafs one by one, and the time scale is true to scale (a band picks its plate, the marker moves to its age), and each plate says what was already here and what was not yet, each line with its paper', r.n === 12 && r.a === 0 && r.b === 1 && r.c === 7 && r.on === '7' && Math.abs(parseFloat(r.mk) - (539 - 152) / 539 * 100) < 0.1 && r.cnt === '8 of 12' && r.quat < 0.6 && r.cam > 9 && r.wide && r.eras, JSON.stringify(r));
       await q.close(); }
     // the nearest real dig (1 Dec): read from tiles/finds; the dig's full record is asked of the database only on a tap (stubbed here)
     { const dg = await p.evaluate(async () => {

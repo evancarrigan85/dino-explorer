@@ -21,5 +21,11 @@ for e in ev:
                     start=PER[e['id'][7:]]['start'], end=0 if e['id'] == 'period-quaternary' else PER[e['id'][7:]]['end'], color=PER[e['id'][7:]]['color'], name=PER[e['id'][7:]]['name'],
                     papers=[dict(a=(p['authors'] or [''])[0], n=len(p['authors']), y=p['year'], t=p['title'], j=p['journal'], d=p['doi']) for p in e['papers']]))
 json.dump(out, open(os.path.join(OUT, 'periods.json'), 'w'), ensure_ascii=False)
+REFS = json.load(open(os.path.join(ROOT, 'tools', 'source', 'refs.json')))   # the guardrails, with their papers, for “Already here, and not yet”
+def paper(k):
+    r = REFS[k]; a = r.get('authors') or ['']
+    return dict(a=a[0] if isinstance(a[0], str) else a[0].get('family', ''), n=len(a), y=r.get('year'), t=r.get('title'), j=r.get('journal'), d=r.get('doi'))
+json.dump([dict(id=t['id'], name=t['name'], first=t['first'], how=t['how'], paper=paper(t['src'])) for t in json.load(open(os.path.join(ROOT, 'content', 'eras.json')))['things']],
+          open(os.path.join(OUT, 'eras.json'), 'w'), ensure_ascii=False)
 shutil.copy(os.path.join(ROOT, 'tools', 'source', 'periods.html'), os.path.join(OUT, 'index.html'))
 print('  periods/: %d plates' % len(out))
