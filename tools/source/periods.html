@@ -120,9 +120,9 @@ const cite = (e, txt) => `<a href="https://doi.org/${esc(e.paper.d)}" title="${e
 const erasHTML = (E, t) => {
   const here = E.filter(e => e.first != null && e.first >= t).sort((a, b) => b.first - a.first), yet = E.filter(e => e.first != null && e.first < t).sort((a, b) => b.first - a.first).slice(0, 6);
   const gone = E.filter(e => e.last != null && e.last > t).sort((a, b) => a.last - b.last).slice(0, 6);
-  return `<h3>Already here, and not yet</h3><div class="eras"><div><h4>Already here</h4><ul>${here.map(e => `<li>${cite(e, esc(e.name))} <span>${e.first - t < 0.5 ? 'just appearing' : 'for ' + gap(e.first - t)}</span></li>`).join('') || '<li><span>Nothing on this list yet</span></li>'}</ul></div>
+  return `<h3>Already here, and not yet</h3><div class="eras"><div><h4>Already here</h4><ul>${here.map(e => `<li>${cite(e, esc(e.name))} <span>${e.first - t < Math.max(t * 0.02, 0.001) ? 'just appearing' : 'for ' + gap(e.first - t)}</span></li>`).join('') || '<li><span>Nothing on this list yet</span></li>'}</ul></div>
     <div class="yet"><h4>Not yet</h4><ul>${yet.map(e => `<li>${cite(e, esc(e.name))} <span>in ${gap(t - e.first)}</span></li>`).join('') || '<li><span>Everything on this list is here</span></li>'}</ul></div>
-    ${gone.length ? `<div class="gone"><h4>Gone</h4><ul>${gone.map(e => `<li>${cite(e, esc(e.name))} <span>${e.last - t < 0.5 ? 'just gone' : 'for ' + gap(e.last - t)}</span></li>`).join('')}</ul></div>` : ''}</div>
+    ${gone.length ? `<div class="gone"><h4>Gone</h4><ul>${gone.map(e => `<li>${cite(e, esc(e.name))} <span>${e.last - t < Math.max(t * 0.02, 0.001) ? 'just gone' : 'for ' + gap(e.last - t)}</span></li>`).join('')}</ul></div>` : ''}</div>
     <p class="note">From the oldest known fossils of each, and the youngest of what died out; every line links to its paper. The painting is checked against this list before it is made: nothing in it may come before its time, or after it.</p>`;
 };
 Promise.all([fetch('periods.json').then(r => r.json()), fetch('eras.json').then(r => r.json()).catch(() => [])]).then(([P, E]) => {
