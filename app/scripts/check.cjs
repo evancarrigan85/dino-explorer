@@ -391,9 +391,35 @@ srv.listen(0, '127.0.0.1', async () => {
       // today's own ridges and valleys (the atlas map's shaded relief) for the last two million years, none at 66 million years ago
       const rel = await p.waitForFunction(() => { const r = window.__globe3d.relief(); return r.loaded && r.w[1] === 1 && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.relief()));
       ok('the living globe shows today’s ridges and valleys from the shaded relief, at full strength today', rel.loaded && rel.w[1] === 1, JSON.stringify(rel));
+      // the waters: today's rivers, lakes, marshes and salt flats, as on the atlas map
+      const wt = await p.evaluate(() => window.__globe3d.marks().waters);
+      ok('the living globe draws today’s rivers, lakes, marshes and salt flats', wt && wt.rivers > 300 && wt.lakes > 100 && wt.marsh > 100 && wt.salt > 10, JSON.stringify(wt));
+      // they ride the plates as the land does: a point on the Murray, 3 million years ago, lay where the plate model puts that ground (about 95 km from
+      // where it is now, in the model's frame)
+      const cr = await p.evaluate(() => { const a = WorldMap.attach(-34.2, 142.2, 0), at = WorldMap.locate(a, 3), c = WorldMap._carry(-34.2, 142.2, 3), still = WorldMap._carry(-34.2, 142.2, 0.01);
+        const km = (x, y) => { const R = Math.PI / 180; return 6371 * Math.acos(Math.min(1, Math.sin(x[1] * R) * Math.sin(y[1] * R) + Math.cos(x[1] * R) * Math.cos(y[1] * R) * Math.cos((x[0] - y[0]) * R))); };
+        return { moved: km(c, [142.2, -34.2]), off: km(c, at), still: km(still, [142.2, -34.2]) }; });
+      ok('the living globe: rivers ride their plates (the Murray, 3 million years ago, moved with Australia; nothing moves in the last 20,000 years)', cr.moved > 50 && cr.off < 30 && cr.still < 0.01, JSON.stringify(cr));
+      // a lake of the past: Lake Mega-Chad in the Green Sahara, named on the globe, and a tap in it says what it was and how we know
+      await p.evaluate(() => { location.hash = '#/globe3d/0.009'; });
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.009, null, { timeout: 240000 }).catch(() => {});
+      await p.evaluate(() => window.__globe3d.view(15.5, 16.5, 2.2)); await p.waitForTimeout(600);
+      const mc = await p.evaluate(() => ({ m: window.__globe3d.marks(), at: window.__globe3d.screenOf(16.0, 17.0) }));
+      if (mc.at) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), mc.at);
+      const lk = await p.locator('.g3-info').innerText().catch(() => '');
+      ok('the living globe: 9,000 years ago Lake Mega-Chad fills the Green Sahara, named, and a tap in it says what it was and gives its papers', mc.m.lakes.includes('Lake Mega-Chad') && mc.m.shown.includes('Lake Mega-Chad')
+        && /Lake Mega-Chad: a freshwater lake/.test(lk) && /Armitage/.test(lk), JSON.stringify({ lakes: mc.m.lakes, at: mc.at }) + ' ' + lk.slice(0, 200));
+      await p.locator('.g3-info .x').click().catch(() => {});
+      // the landscapes of their own time, as on the atlas map: the Green Sahara 9,000 years ago, the Ice Age's vegetation 21,000 years ago, neither 50,000
+      const ls = await p.evaluate(() => { const a = (t, lat, lon) => { const L = WorldMap.globeLayers(t, 720, 360, null, () => '#00ff00'); if (!L.cover) return 0;
+        return L.cover.getContext('2d').getImageData(Math.floor((lon + 180) * 2), Math.floor((90 - lat) * 2), 1, 1).data[3]; };
+        return { sahara: a(0.009, 20, 10), europe: a(0.021, 50, 20), none: a(0.05, 20, 10) + a(0.05, 50, 20) }; });
+      ok('the living globe: the Sahara is green 9,000 years ago and Europe has its Ice Age plants 21,000 years ago, and neither 50,000 years ago', ls.sahara > 100 && ls.europe > 100 && ls.none === 0, JSON.stringify(ls));
+      await p.evaluate(() => { location.hash = '#/globe3d/0'; });
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();

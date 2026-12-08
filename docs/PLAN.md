@@ -24,7 +24,11 @@ and beyond … timelines, branches … a full time scale slider … a zooming di
 today's real shaded relief for the last 2 Myr, mipmapped layers; and life — every animal card pinned at its fossil sites where they lay,
 the life of each moment with its spans, the card with how we know and its papers, and its branch of the family through time. Then the
 climate rocks (Boucot et al. 2013) where they lay, in the legend and the place card, and the switches gathered into one Layers panel.
-Still to come on it, in order: the old map's other layers (rivers and lakes, cities and empires), the climate cartouche
+**8 Dec** (Evan: “let's continue lots of work to do here”): rivers and lakes — the atlas map's waters on the globe, each carried on the
+plate under it (today's rivers back to 3 million years, on across the dry sea floor when the sea was low; today's lakes since the Ice Age;
+marshes and salt flats for recorded history; Lake Mega-Chad, Bonneville, Lahontan and the Chotts named, a tap saying what each was and
+how we know), lying flat and catching the sun.
+Still to come on it, in order: the old map's cities and empires, the climate cartouche
 (temperature, sea level, sea over the continents), a proper family tree (`data_trees.js`) beside the branch chart, the step into a site,
 and a phone speed budget measured on a real phone. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything.
 

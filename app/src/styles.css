@@ -370,7 +370,8 @@ a { color: var(--link); }
 .g3-laybtn[aria-expanded=true], .g3-laybtn:hover { background: rgba(255, 255, 255, 0.08); }
 /* the panel of switches, above the controls (placed by .g3-time): two columns where there is room */
 .g3-layers { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 6; width: min(540px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px;
-  padding: 8px; border-radius: 14px; background: rgba(12, 16, 24, 0.94); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+  padding: 8px; border-radius: 14px; background: rgba(12, 16, 24, 0.94); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  max-height: calc(100svh - var(--g3-foot, 0px) - 22px); overflow-y: auto; overscroll-behavior: contain; }   /* (on a phone: no higher than the room above the time panel; it scrolls) */
 .g3-layers button { display: flex; align-items: center; gap: 10px; text-align: left; font: 13px/1.3 system-ui, sans-serif; color: rgba(239, 230, 210, 0.7); background: none;
   border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; min-height: 40px; }
 .g3-layers button:hover { background: rgba(255, 255, 255, 0.06); }
@@ -416,6 +417,7 @@ a { color: var(--link); }
 .g3-mk.land.big { font-size: 12.5px; letter-spacing: 0.2em; }
 .g3-mk.ocean, .g3-mk.super { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.08em; color: rgba(176, 210, 238, 0.82); }
 .g3-mk.super { font-size: 15px; letter-spacing: 0.16em; }
+.g3-mk.lake { font: italic 400 11px/1 Georgia, serif; letter-spacing: 0.06em; color: rgba(186, 222, 246, 0.9); }
 button.g3-mk { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 3px 7px 3px 0; min-height: 26px; background: none; border: 0; cursor: pointer;
   font: 500 12.5px/1.1 system-ui, sans-serif; color: #fbeed2; }
 button.g3-mk i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f3d79c; box-shadow: 0 0 0 2px rgba(20, 14, 6, 0.8), 0 0 10px 2px rgba(243, 215, 156, 0.7); margin-left: 2px; }

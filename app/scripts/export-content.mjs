@@ -101,7 +101,15 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const cm = rd('app.js').match(/const CITIES = (\([\s\S]*?\))\s*\.split\(';'\)/); if (!cm) { console.error('PROBLEMS: app.js has no CITIES list'); process.exit(1); }
   const towns = new Function('return ' + cm[1])().split(';').map(x => { const [n, a, b] = x.split(','); return [n, +a, +b]; });
   if (towns.some(([n, a, b]) => !n || !(Math.abs(a) <= 90) || !(Math.abs(b) <= 180))) { console.error('PROBLEMS: a town with no name or place'); process.exit(1); }
-  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns }));
+  // the lakes of the past (lakes-past-data.js, tools/build_lakes.py): each with the verified papers that date it, for the place card
+  const lp = rd('lakes-past-data.js'), la = lp.indexOf('[', lp.indexOf('const LAKES_PAST = ')), pastIds = JSON.parse(lp.slice(la, lp.indexOf('];', la) + 1)).map(k => k.id);
+  const LAKE_PAPERS = { megachad: ['armitage2015', 'leblanc2006'], bonneville: ['oviatt2015'], lahontan: ['adams2019'], chotts: ['causse1989', 'causse2003'] };
+  const lakes = {}, lbad = [];
+  for (const id of pastIds) { const ks = LAKE_PAPERS[id] || []; if (!ks.length) lbad.push(id + ' has no papers');
+    lakes[id] = ks.map(key => { const r = refs[key]; if (!r || !(r.targets || []).includes('m:lakes')) { lbad.push(id + ': ' + key + ' is not a verified paper for the lakes'); return null; }
+      return { key, a: r.authors[0], n: r.authors.length, y: r.year, t: r.title, d: r.doi }; }).filter(Boolean); }
+  if (lbad.length) { console.error('PROBLEMS: lakes of the past: ' + lbad.join('; ')); process.exit(1); }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');

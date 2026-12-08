@@ -378,12 +378,17 @@ builds, passes the checks and has been looked at.
   before 405 Ma the land is the maps' own. Heights drawn 22× taller, the fine ridges a painted texture, the sun placed to show the relief
   (not a time of day), no clouds — all said in “How this globe is made”. **A working model** (Evan: “really functioning model with real
   plates and layers … and materials”): layer switches, gathered under one “Layers” button whose panel says what each shows (names, places,
-  life, relief, plates, plate motion, fossil finds, climate rocks, ice, sky); the plates are the model's
+  life, relief, plates, plate motion, fossil finds, climate rocks, rivers and lakes, ice, sky); the plates are the model's
   blocks (`globeCells().fam`), each tinted, a seam where two meet; motion arrows are each block's next million years (`V`, cm a year);
   fossil finds are `pbSlice(t)` placed where they lay; **climate rocks** (`app/public/data/rocks.json`, exported from `rocks-data.js`; Boucot,
   Chen & Scotese 2013) are map symbols — coal a green square, salt a sand diamond, hot-climate clays a red-earth disc, glacial rubble a white
   triangle — each tied to its plate at the middle of its age (as `warmRocks` does), counted in the legend, and the place card lists those within
-  600 km of where the tapped ground lay (`marks().rocks`); ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
+  600 km of where the tapped ground lay (`marks().rocks`); **rivers and lakes** (`WorldMap.globeWaters(t, w, h, col, sizes)`, one premultiplied
+  plate-carrée texture a moment, laid on the ground in the shader, flat and mirroring the sun): the atlas map's waters with its own fades —
+  today's rivers to 3.3 Ma, the shelf rivers when the sea was low, today's lakes since 12,500 years, marshes and salt flats for recorded
+  history, the lakes of the past (named on the globe, `marks().lakes`; the place card says what each was, with its papers, `globe.json`
+  `lakes`) — each carried on the plate under it (`carryGeo`: a line point by point, an outline whole; nothing moves under 20,000 years;
+  `WorldMap._carry` for tests), counted in `marks().waters`; ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
   `setMarks`/`placeMarks`): the continents and oceans of each age from `content/globe.json` (as the home's map), the painted places
