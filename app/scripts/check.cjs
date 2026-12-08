@@ -500,7 +500,10 @@ srv.listen(0, '127.0.0.1', async () => {
       const it = await p.evaluate(() => window.__globe3d.screenOf(42.5, 13)); if (it) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), it);
       const held = await p.locator('.g3-info').innerText().catch(() => '');
       ok('the living globe: a tap on Italy in 27 BCE says the Roman Empire held it, as a sketch and not a surveyed border', /Held by/i.test(held) && /Roman Empire/.test(held) && /rough sketch/.test(held), held.slice(0, 240));
-      await p.locator('.g3-info .x').click().catch(() => {});
+      const dOpen = await p.evaluate(() => window.__globe3d.dist());
+      await p.locator('.g3-info .x').click().catch(() => {}); await p.waitForTimeout(600);
+      const dShut = await p.evaluate(() => window.__globe3d.dist());
+      ok('the living globe: a card opening and closing slides the Earth aside and back, and leaves it as close as the reader had it', Math.abs(dOpen - 2.2) < 0.01 && Math.abs(dShut - 2.2) < 0.01, JSON.stringify({ dOpen, dShut }));
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
       const eoff = await p.evaluate(() => window.__globe3d.marks());
