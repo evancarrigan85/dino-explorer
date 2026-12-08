@@ -378,7 +378,8 @@ builds, passes the checks and has been looked at.
 - **The living globe** (Evan, 7 Dec 2026: “Why can't we leverage threejs” — “need to look amazing though”; the standard view since 8 Dec;
   `app/src/Globe3D.tsx`, `#/globe3d/<Ma>`, and what an empty address opens; its header links to the classic view, `CLASSIC`, and the drawn globe;
   “Step into it” on a site's card (`enter`) turns to where the site lay, comes down close over it and opens `#/site/<id>/from-globe3d`, whose Back
-  returns to the living globe at the site's time; less motion goes straight there): the Earth at one moment in three.js, 540 Ma to today,
+  returns to the living globe at the site's time; less motion goes straight there; a browser without WebGL 2 gets `noGL`, a page saying so with
+  both other views): the Earth at one moment in three.js, 540 Ma to today,
   drawing only the engine's evidence — `WorldMap.globeCells(t)` (the hex map's cells: where each lay on our plates, its height above the
   sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws) and `WorldMap.globeLayers(t, w, h, cover)`
   (the land as the map draws it from today's coasts carried on their plates, the ice of the time, and today's landscapes for recorded

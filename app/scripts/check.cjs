@@ -575,6 +575,14 @@ srv.listen(0, '127.0.0.1', async () => {
     } else ok('the living globe: “Step into it” (the globe was not ready)', false);
     ok('the living globe’s step into a site raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
+  // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
+  { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url); await p.waitForTimeout(2500);
+    const n = await p.evaluate(() => ({ text: (document.querySelector('.g3-nogl') || {}).innerText || '', links: [...document.querySelectorAll('.g3-nogl a')].map(a => a.getAttribute('href')) }));
+    ok('without WebGL the front door says the living globe cannot be drawn here and offers the classic view and the drawn globe', /cannot draw the living globe/.test(n.text)
+      && n.links.includes('../dino-explorer.html') && n.links.includes('#/at/66') && !errs.length, JSON.stringify({ n, errs: errs.slice(0, 2) }));
+    await nb.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 });

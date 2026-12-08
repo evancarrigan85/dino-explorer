@@ -498,11 +498,14 @@ export function Globe3D() {
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
   const setTRef = useRef(setT); setTRef.current = setT;
   useEffect(() => { document.title = 'Before Us — the living globe'; }, []);
+  // a device that cannot draw it (no WebGL 2) is told so, and offered the views that need less (the front door opens here)
+  const [noGL, setNoGL] = useState(false);
 
   useEffect(() => {
     const el = host.current!; let live = true, raf = 0;
     const phone = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    let renderer: THREE.WebGLRenderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { setNoGL(true); return; }
     renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2)); renderer.setClearColor(0x000000, 0);
     el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
@@ -961,6 +964,11 @@ export function Globe3D() {
 
   const moments = <div className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
     onClick={() => { if (playing) togglePlay(); liveRef.current = false; setT(m.t); }}>{m.label}</button>)}</div>;
+  if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
+    <span className="g3-kicker">Before Us · the living globe</span>
+    <h1>This browser cannot draw the living globe</h1>
+    <p>The globe is drawn with WebGL 2, which is turned off or missing here. The same evidence is drawn in the other views.</p>
+    <p className="g3-views"><a className="g3-back" href={CLASSIC}>Classic view</a><a className="g3-back" href={'#/at/' + t}>The drawn globe</a></p></div></div>;
   return <div className="g3">
     <div ref={host} className="g3-host" />
     <header className="g3-head">
