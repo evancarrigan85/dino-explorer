@@ -631,3 +631,6 @@ svg.rk { flex: none; vertical-align: -2px; }
 .tn-mem button.now { color: #f2ead8; border-color: rgba(126, 214, 140, 0.6); }
 .tn-mem button.on { background: rgba(214, 170, 92, 0.2); border-color: rgba(214, 170, 92, 0.85); }
 .tn-mem button:hover { border-color: rgba(126, 214, 140, 0.9); }
+/* the other views (Globe3D.tsx header): the classic atlas page and the drawn globe */
+.g3-views { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+.g3-views .g3-back { padding: 6px 12px; }

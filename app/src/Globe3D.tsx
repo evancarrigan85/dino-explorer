@@ -92,6 +92,8 @@ const during = (s: Spark, t: number) => { const pad = 0.02 * t + 0.0001; return 
 const spanWords = (s: Spark) => { const w = (x: number) => x < 0.0117 ? `${Math.round(x * 1e6).toLocaleString('en')} years ago` : x < 1 ? `${Math.round(x * 1000).toLocaleString('en')} thousand years ago` : `${+x.toFixed(x < 10 ? 2 : 1)} million years ago`;
   return s.from - s.to < 0.0001 ? w((s.from + s.to) / 2) : `From ${w(s.from).replace(/ ago$/, '')} to ${w(s.to)}`; };
 
+// the classic view: the atlas page as it was before the living globe, beside this app on the live site (atlas/ is the built app; tools/source builds the page)
+const CLASSIC = '../dino-explorer.html';
 const GW = 720, GH = 360;
 // the climate rocks (Boucot, Chen & Scotese 2013; app/public/data/rocks.json, from tools/source/rocks-data.js by export-content.mjs): rocks that
 // form in only one kind of climate, each row kind, latitude/cell, longitude/cell, from, to (million years ago). Fetched when first wanted.
@@ -873,12 +875,12 @@ export function Globe3D() {
       U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
     const beliefSel = (id: string | null) => { if (SEL.belief === id) return; SEL.belief = id; if (cur) { setMarks(cur); kick(300); } };
     // “Step into it”: the globe turns to the site where it lay at this moment and comes down close over it, then the site opens without a second
-    // opening of its own (…/from-globe), as from the atlas's globe home. Readers who ask for less motion go straight there.
+    // opening of its own (…/from-globe3d; its Back returns here), as from the drawn globe. Readers who ask for less motion go straight there.
     const enter = (P: Place) => { if (!cur || reduceMotion() || !P.href.startsWith('#/site/')) return false;
       const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), cur.t); if (!ll) return false;
       const v = vOf(ll[0], ll[1]).normalize(); touched.v = true; controls.autoRotate = false; controls.enabled = false; stepping = P.id;
       turn = { a: camera.position.clone().normalize(), b: v, from: performance.now(), dur: 2100, d: camera.position.length(), d1: 1.22,
-        done: () => { setTimeout(() => { location.hash = P.href + '/from-globe'; }, 120); } };
+        done: () => { setTimeout(() => { location.hash = P.href + '/from-globe3d'; }, 120); } };
       kick(2600); return true; };
     api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
@@ -962,8 +964,9 @@ export function Globe3D() {
   return <div className="g3">
     <div ref={host} className="g3-host" />
     <header className="g3-head">
-      <a className="g3-back" href={'#/at/' + t}>← The atlas’s globe</a>
-      <div className="g3-when"><span className="g3-kicker">The living globe · a first look</span>
+      <nav className="g3-views" aria-label="Other views"><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
+        <a className="g3-back" href={'#/at/' + t} title="This moment on the atlas map’s own globe, with its paintings">The drawn globe</a></nav>
+      <div className="g3-when"><span className="g3-kicker">Before Us · the living globe</span>
         <h1>{timeWords(t)}</h1>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
         {clim && clim.T != null && Math.abs(clim.t - t) < 1e-9 && <button className="g3-clim" aria-expanded={climOpen} onClick={() => setClimOpen(o => !o)}>
           {clim.t > 0 ? <>About {Math.round(clim.T)} °C, {warmer(clim.T)}</> : <>About {GLOBE.climate.today} °C on average</>}{clim.sl != null && clim.sl <= -10 ? ` · the sea ${-Math.round(clim.sl)} m lower` : clim.sl != null && clim.sl >= 4 ? ` · the sea ${Math.round(clim.sl)} m higher` : ''}

@@ -1,4 +1,5 @@
-// The new Before Us app (docs/REBUILD.md, Step 3): the globe home, the site scenes and the painted events. Addresses are kept in the hash
+// The new Before Us app (docs/REBUILD.md, Step 3): the living globe (the standard view since 8 Dec 2026; the old atlas page is the classic view),
+// the drawn globe (#/at/<Ma>), the site scenes and the painted events. Addresses are kept in the hash
 // (#/site/kemkem) so the app works from any static host; clean paths come with the hosting decision (Step 4).
 import { useEffect, useState } from 'react';
 import sites from './content/sites.json';
@@ -10,7 +11,7 @@ import { Home } from './Home';
 import { Globe3D } from './Globe3D';
 
 const ALL = sites as unknown as Site[];
-const route = () => { const m = location.hash.match(/^#\/site\/([a-z0-9-]+)/); return m ? m[1] : null; };   // #/site/kemkem (…/from-globe: arrived by the globe's zoom)
+const route = () => { const m = location.hash.match(/^#\/site\/([a-z0-9-]+)/); return m ? m[1] : null; };   // #/site/kemkem (…/from-globe, …/from-globe3d: arrived by a globe's zoom)
 const guideRoute = () => { const m = location.hash.match(/^#\/guide\/([a-z0-9-]+)/); return m ? m[1] : null; };
 
 export function App() {
@@ -19,8 +20,9 @@ export function App() {
   useEffect(() => { const f = () => { setId(route()); setTick(t => t + 1); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const site = ALL.find(s => s.id === id), guide = ALL.find(s => s.id === guideRoute());
   if (guide) return <Guide site={guide} />;
-  if (location.hash.startsWith('#/globe3d')) return <Globe3D />;   // the living globe, a pilot (Globe3D.tsx)
+  if (location.hash.startsWith('#/globe3d') || /^#?\/?$/.test(location.hash)) return <Globe3D />;   // the living globe (Globe3D.tsx): the standard view, and what an empty address opens
   if (location.hash.startsWith('#/events')) return <EventsView onBack={() => { location.hash = ''; }} />;
-  if (site) return <SiteView key={site.id + (/\/3d$/.test(location.hash) ? '/3d' : '')} site={site} onBack={() => { location.hash = ''; }} />;   // the unlisted 3D address opens afresh
-  return <Home />;   // the globe: every moment the app can open, on the Earth of its time
+  // back from a site: to the drawn globe if it came from there, else to the living globe, at the site's own time (the unlisted 3D address opens afresh)
+  if (site) return <SiteView key={site.id + (/\/3d$/.test(location.hash) ? '/3d' : '')} site={site} onBack={() => { location.hash = (/\/from-globe$/.test(location.hash) ? '#/at/' : '#/globe3d/') + site.t; }} />;
+  return <Home />;   // the drawn globe (#/at/<Ma>): every moment the app can open, on the atlas map's Earth of its time
 }

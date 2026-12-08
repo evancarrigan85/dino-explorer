@@ -78,7 +78,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const setUnits = (u: Units) => { setUnitsState(u); saveUnits(u); };
   const [panel, setPanel] = useState(false);
   // the opening: the Earth at that time, zooming in; the scene's own fly-in starts when it ends
-  const [intro, setIntro] = useState(!reduceMotion() && !/\/(from-globe|3d)$/.test(location.hash));   // from the globe home, the live globe has already zoomed in
+  const [intro, setIntro] = useState(!reduceMotion() && !/\/(from-globe|from-globe3d|3d)$/.test(location.hash));   // from either globe, the globe has already zoomed in
   const [goal, setGoal] = useState<View | null>(null);
   const endIntro = useCallback(() => { setIntro(false); if (!reduceMotion()) setGoal(OVERVIEW); }, []);
   const controls = useRef<OrbitImpl | null>(null);

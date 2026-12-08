@@ -770,7 +770,12 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'periods');
     const P = fs.existsSync(path.join(dir, 'periods.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'periods.json'), 'utf8')) : [];
     const imgs = P.every(x => fs.existsSync(path.join(dir, 'img', x.id + '.jpg')) && x.key.length && x.papers.length);
-    ok('periods: the header links to the painted periods, and the gallery has its page, twelve plates, their pictures, keys and papers', href === 'periods/' && fs.existsSync(path.join(dir, 'index.html')) && P.length === 12 && imgs, JSON.stringify({ href, n: P.length, imgs })); }
+    ok('periods: the header links to the painted periods, and the gallery has its page, twelve plates, their pictures, keys and papers', href === 'periods/' && fs.existsSync(path.join(dir, 'index.html')) && P.length === 12 && imgs, JSON.stringify({ href, n: P.length, imgs }));
+    // the standard view (Evan, 8 Dec 2026: “the new standard view with the old atlas as classic view”): the site's front door opens the app in atlas/
+    // (app/scripts/publish.mjs), and this page, the classic view, links to it
+    const nv = await p.evaluate(() => document.getElementById('newViewLink')?.getAttribute('href')), door = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const built = fs.existsSync(path.join(__dirname, '..', 'atlas', 'index.html')), engine = fs.existsSync(path.join(__dirname, '..', 'atlas', 'engine', 'worldmap.js'));
+    ok('the front door opens the living globe (the built app in atlas/), and the classic view links to it', nv === 'atlas/' && /url=atlas\//.test(door) && /dino-explorer\.html/.test(door) && built && engine, JSON.stringify({ nv, built, engine })); }
     ok('making: its counts come from the page itself, and it links both ways with how the map is made', r.nums.every(Boolean) && r.map && r.back, JSON.stringify(r)); }
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');

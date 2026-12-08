@@ -13,7 +13,7 @@ srv.listen(0, '127.0.0.1', async () => {
   for (const [dev, vp, mob] of [['desktop', { width: 1400, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const p = await b.newPage({ viewport: vp, isMobile: mob, hasTouch: mob }); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await p.goto(url); await p.waitForTimeout(3500);
+    await p.goto(url + '#/at/97'); await p.waitForTimeout(3500);   // the drawn globe (an empty address opens the living globe: checked below)
     { const l = await p.locator('a.gh-plates'); const box = await l.boundingBox().catch(() => null);
       ok(dev + ': the home leads plainly to the periods, painted (a link that can be tapped, inside the screen)', await l.count() === 1 && await l.getAttribute('href') === '#/events' && box && box.x >= 0 && box.x + box.width <= vp.width && box.height >= 32, JSON.stringify(box));
       const nb = await p.locator('.gh-note').boundingBox().catch(() => null);
@@ -282,8 +282,11 @@ srv.listen(0, '127.0.0.1', async () => {
   for (const [dev, vp, mob] of [['desktop', { width: 1000, height: 640 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await p.goto(url + '#/globe3d/66');
+    await p.goto(url);   // the standard view: an empty address opens the living globe
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
+    { const v = await p.evaluate(() => ({ hash: location.hash, links: [...document.querySelectorAll('.g3-views a')].map(a => [a.textContent, a.getAttribute('href')]) }));
+      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe one tap away', v.hash === '#/globe3d/66'
+        && JSON.stringify(v.links) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]), JSON.stringify(v)); }
     const pr = ready ? await p.evaluate(() => window.__globe3d.probe()) : null;
     ok(dev + ': the living globe draws the Earth 66 million years ago, lit, in the space between the title and the controls', ready && pr && pr.lit > 0.12 && pr.lit < 0.8 && pr.rgb && pr.rgb.some(v => v > 30),
       JSON.stringify(pr));
@@ -559,12 +562,16 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.g3-pick a.go').click().catch(() => {});
       const st = await p.evaluate(() => window.__globe3d.stepping()), hash0 = await p.evaluate(() => location.hash);
       const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
-      await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe', null, { timeout: 60000 }).catch(() => {});
+      await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
       await p.waitForTimeout(1200);
       const hash = await p.evaluate(() => location.hash);
       ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
-        /Step into it/.test(go) && st === 'kemkem' && hash0 === '#/globe3d/97' && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe' && await p.locator('.earth').count() === 0
+        /Step into it/.test(go) && st === 'kemkem' && hash0 === '#/globe3d/97' && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
           && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hash0, d0, d1, hash }));
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      await p.locator('.bar .back').click().catch(() => {});
+      const back = await p.waitForFunction(() => location.hash === '#/globe3d/97' && document.querySelector('.g3 .g3-host canvas'), null, { timeout: 120000 }).then(() => true, () => false);
+      ok('the living globe: back from the site is the living globe again, at the site’s time', back, await p.evaluate(() => location.hash));
     } else ok('the living globe: “Step into it” (the globe was not ready)', false);
     ok('the living globe’s step into a site raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
