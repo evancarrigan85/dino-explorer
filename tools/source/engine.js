@@ -3862,9 +3862,11 @@ void main() {
        plate carrée (w × h, longitude −180° at the left), to be wrapped round a sphere. With tone (this map's colour, as hex
        without '#', → the colour to draw as #rrggbb), the landscapes of the past join the cover as they do on this map: the Green Sahara
        (Hoelzmann et al. 1998) 11,500–5,500 years ago, in soft patches, and the vegetation at the peak of the last ice age
-       (Ray & Adams 2001) 25,000–15,000 years ago. */
-    globeLayers(t, w, h, cover, tone) {
-      const keep = proj, mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+       (Ray & Adams 2001) 25,000–15,000 years ago. cw: the landscapes' own width, when smaller than w (they are softened anyway, so
+       drawing them smaller costs a quarter as much and looks the same). */
+    globeLayers(t, w, h, cover, tone, cw = w) {
+      const keep = proj, mk = (k = 1) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); return c; }, ck = Math.min(1, cw / w);
+      const mkC = () => { const c = mk(ck); c.getContext('2d').setTransform(ck, 0, 0, ck, 0, 0); return c; };   // (drawn in w's coordinates, shrunk)
       const out = { land: mk(), ice: null, cover: null };
       proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
       try {
@@ -3872,10 +3874,10 @@ void main() {
         const ice = iceAt(t);
         if (ice.length) { out.ice = mk(); const I = out.ice.getContext('2d'); for (const x of ice) { I.globalAlpha = x.w; I.fillStyle = '#fff'; I.fill(geoP(x.s.geo)); } }
         const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
-        if (cover && cf > 0 && COVER_LV.length) { out.cover = mk(); const C = out.cover.getContext('2d'); C.globalAlpha = cf;
+        if (cover && cf > 0 && COVER_LV.length) { out.cover = mkC(); const C = out.cover.getContext('2d'); C.globalAlpha = cf;
           for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoP(lv.geo)); } }
         const ivf = tone && IV ? iceVegFade(t) : 0, gsf = tone && GS ? greenFade(t) : 0;
-        if (ivf > 0 || gsf > 0) { out.cover = out.cover || mk(); const C = out.cover.getContext('2d');
+        if (ivf > 0 || gsf > 0) { out.cover = out.cover || mkC(); const C = out.cover.getContext('2d');
           if (ivf > 0) for (const c of IV) { C.globalAlpha = 0.85 * ivf; C.fillStyle = tone(c.col.slice(1)); C.fill(geoP(c.geo)); }
           if (gsf > 0) { const r = w / 360 * 1.05, spr = new Map(), soft = col => { let s = spr.get(col); if (s) return s;
               s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = tone(col);

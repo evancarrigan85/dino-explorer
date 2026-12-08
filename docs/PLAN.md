@@ -41,7 +41,12 @@ now opens the new app on the living globe (`atlas/`, from `app/scripts/publish.m
 address) and “The drawn globe” at the top, and the classic page's header links back (“The living globe”). Then, at Evan's ask the same day
 (“clicking an icon of a finding should enable an estimated range of the creature”), **where it is known from**: an animal's card shades in
 gold its dig sites in the Paleobiology Database, carried on their plates to the moment, about 250 km round each, and says it is where the
-animal is known from, not where it lived.
+animal is known from, not where it lived. Then, at Evan's word the same evening (“It's pretty slow and unresponsive and pops cover too
+much”), **a lighter globe that shares the screen**: frames only when something changed, a lower resolution while a hand turns it, the
+sphere's corners shared, the land's slope read with its height, the landscapes drawn half as wide (they are softened anyway), the cells
+spread by rows and columns, the dial's quick moments paced to the hand; measured in the test browser (software drawing, so only the
+comparison counts): a frame 1,100 → 650 ms, a card opening 18.8 → 4.3 s, today's moment built in 0.5 s instead of 1.1 s. A card now takes the
+time panel's place at the bottom of a phone, with a handle to raise it, and on a wide screen the globe slides out from under it.
 Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). The ranges come from
 `tiles/finds`, which keeps the first three kinds listed at each dig, so they miss about half of all digs (T. rex: 47 of 82 drawn): **on
 Evan's Mac** (the fossil cache), build `ranges.json` from every kind at every dig and the cards' “not drawn yet” lines go. **Ask Evan** which of the
