@@ -449,7 +449,7 @@ builds, passes the checks and has been looked at.
   creature”): an open card shades in gold the places on the card (where its pins are) and every dig site `tiles/finds` lists for its genus with rock of its time (`app/public/data/ranges.json`,
   from `export-content.mjs`: half-degree cells, each with its rock's age), each tied to its plate at that age and carried to the moment, about
   `RANGE_KM` (250 km) round a lone dig and joined where digs crowd (`setRange`: additive soft discs on a plate-carrée canvas, the edge at one
-  half, drawn by a second pass over the same sphere, `RANGE_FS`, because the ground's shader has no texture unit to spare), only while the
+  half, drawn over the ground on a coarse sphere of its own raised as the land is, `RANGE_VS`/`RANGE_FS`, without a depth test, because the ground's shader has no texture unit to spare), only while the
   animal is alive at the moment; the card says how many digs, that it is where the animal is known from and not where it lived, and how many
   of the database's digs `tiles/finds` misses (it keeps the first three kinds of each dig). Hooks `marks().life`, `lifeSel`, `range`.
   It asks for frames only while something moves; test hooks

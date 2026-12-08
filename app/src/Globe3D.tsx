@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
@@ -175,6 +176,15 @@ const reliefTex = () => RELIEF || (RELIEF = (async () => {
   evenPoles(cv); const t = fine(new THREE.CanvasTexture(cv)); t.needsUpdate = true; return t;
 })());
 const reliefWeight = (t: number) => t <= 0.5 ? 1 : t >= 2 ? 0 : (2 - t) / 1.5;   // as on the atlas's map: today's land, so gone by two million years ago
+// the heights of a moment as a texture: each half-degree's height, and beside it the slope of the land there (east and north, metres per metre,
+// from the land's heights either side; the sea floor counts as flat), so the shader reads the slope with the height instead of four more times
+function heightTex(ef: Float32Array) {
+  const d = new Uint16Array(GW * GH * 4), H = THREE.DataUtils.toHalfFloat, stepM = 6371000 * Math.PI / GH * 2, up = (v: number) => v > 0 ? v : 0;
+  for (let y = 0; y < GH; y++) { const cl = Math.max(0.08, Math.cos(((y + 0.5) / GH - 0.5) * Math.PI)), yn = Math.min(GH - 1, y + 1) * GW, ys = Math.max(0, y - 1) * GW;
+    for (let x = 0; x < GW; x++) { const k = y * GW + x;
+      d[k * 4] = H(ef[k]); d[k * 4 + 1] = H((up(ef[y * GW + (x + 1) % GW]) - up(ef[y * GW + (x + GW - 1) % GW])) / (stepM * cl)); d[k * 4 + 2] = H((up(ef[yn + x]) - up(ef[ys + x])) / stepM); } }
+  return new THREE.DataTexture(d, GW, GH, THREE.RGBAFormat, THREE.HalfFloatType);
+}
 function evenPoles(cv: HTMLCanvasElement) {             // a canvas layer's rows within 1.5° of a pole, each made its own average
   const c = cv.getContext('2d')!, w = cv.width, k = Math.ceil(cv.height / 36);   // 5° from each pole, eased
   for (const top of [true, false]) { const y0 = top ? 0 : cv.height - k, d = c.getImageData(0, y0, w, k), a = d.data;
@@ -211,13 +221,13 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
       for (let x = 0; x < GW; x++) { tmp[y * GW + x] = acc / (2 * r + 1); acc += src[y * GW + ((x + r + 1) % GW)] - src[y * GW + ((x - r + GW) % GW)]; } }
     for (let x = 0; x < GW; x++) for (let y = 0; y < GH; y++) { let acc = 0, n = 0; for (let j = -r; j <= r; j++) { const yy = y + j; if (yy < 0 || yy >= GH) continue; acc += tmp[yy * GW + x]; n++; } o[y * GW + x] = acc / n; }
     return o; };
-  const sh = blur(lf, 1), hd = new Uint16Array(GW * GH), cd = new Uint8Array(GW * GH * 4), bare = hexRGB(d.bare);
+  const sh = blur(lf, 1), hd = new Float32Array(GW * GH), cd = new Uint8Array(GW * GH * 4), bare = hexRGB(d.bare);
   for (let k = 0; k < GW * GH; k++) {
     const y = Math.floor(k / GW), la = Math.abs((y + 0.5) / 2 - 90), warm = Math.max(0, 1 - la / 35);
-    hd[k] = THREE.DataUtils.toHalfFloat(mask[k] ? 120 : -200 - 3600 * Math.pow(1 - Math.min(1, sh[k] * 1.6), 0.6));   // only a thin edge of shallows: no shelf is known
+    hd[k] = (mask[k] ? 120 : -200 - 3600 * Math.pow(1 - Math.min(1, sh[k] * 1.6), 0.6));   // only a thin edge of shallows: no shelf is known
     cd[k * 4] = Math.min(255, bare[0] * (0.92 + 0.14 * warm)); cd[k * 4 + 1] = bare[1] * (0.95 - 0.04 * warm); cd[k * 4 + 2] = bare[2] * (0.9 - 0.08 * warm); cd[k * 4 + 3] = 255;
   }
-  const h = new THREE.DataTexture(hd, GW, GH, THREE.RedFormat, THREE.HalfFloatType), c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  const h = heightTex(hd), c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   const pl = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
   for (const x of [h, c, pl]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const land = fine(new THREE.CanvasTexture(landCv));
@@ -254,7 +264,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     }
   }
   const W0 = 0.35, DEEP = -4300;                         // where no map has ground: the open ocean, at a typical depth
-  const hd = new Uint16Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
+  const hd = new Float32Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
   for (let r = 0; r < 10; r++) for (const row of [r, GH - 1 - r]) {   // the rows within 5° of a pole, eased towards one value (see evenPoles)
     const f = Math.min(1, 1.25 - r / 8);
     const A = [ws, es, lw], M = A.map(X => { let m = 0; for (let x = 0; x < GW; x++) m += X[row * GW + x]; return m / GW; }), C = [0, 0, 0];
@@ -263,13 +273,13 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   }
   for (let k = 0; k < GW * GH; k++) {
     const w = ws[k], e = (es[k] + DEEP * Math.max(0, W0 - w)) / Math.max(w, W0);
-    hd[k] = THREE.DataUtils.toHalfFloat(e);
+    hd[k] = e;
     const l = lw[k];
     if (l > 0) { cd[k * 4] = cr[k * 3] / l; cd[k * 4 + 1] = cr[k * 3 + 1] / l; cd[k * 4 + 2] = cr[k * 3 + 2] / l; }
     else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
     cd[k * 4 + 3] = 255;
   }
-  const h = new THREE.DataTexture(hd, GW, GH, THREE.RedFormat, THREE.HalfFloatType);
+  const h = heightTex(hd);
   const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
@@ -348,7 +358,12 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
   if (drop > 0.5) land = max(land, smoothstep(0.6, 0.9, cl));   // the Ice Age: the sea floor the lower sea left dry
   return land;
 }
-float heightOnly(vec2 uv) { return mix(smoothTex(uH0, uv).r, smoothTex(uH1, uv).r, uMix); }
+// (the heights textures carry the slope of the land beside each height, east and north in metres per metre: worked out once a moment, heightTex)
+float heightAt(vec2 uv, out float land, out vec2 slope) {
+  vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv);
+  land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1), uMix);
+  slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
+}
 float heightAt(vec2 uv, out float land) {
   float e0 = smoothTex(uH0, uv).r, e1 = smoothTex(uH1, uv).r;
   land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1), uMix);
@@ -384,13 +399,9 @@ layout(location = 0) out vec4 o;
 void main() {
   vec3 p = normalize(vP); vec2 uv = uvOf(p);
   gdx = dFdx(uv); gdy = dFdy(uv); gdx.x -= floor(gdx.x + 0.5); gdy.x -= floor(gdy.x + 0.5);   // (no jump where longitude wraps round)
-  float land; float e = heightAt(uv, land);
-  // the slope of the ground, from the heights either side (metres per metre), raised as the heights are
-  float cl = max(0.08, sqrt(1.0 - p.y * p.y));
-  float eE = heightOnly(uv + vec2(uTexel.x, 0.0)), eW = heightOnly(uv - vec2(uTexel.x, 0.0));
-  float eN = heightOnly(uv + vec2(0.0, uTexel.y)), eS = heightOnly(uv - vec2(0.0, uTexel.y));
-  float stepM = 6371000.0 * PI * uTexel.y * 2.0;
-  vec2 g = vec2((max(eE, 0.0) - max(eW, 0.0)) / (stepM * cl), (max(eN, 0.0) - max(eS, 0.0)) / stepM) * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y));
+  float land; vec2 slope; float e = heightAt(uv, land, slope);
+  // the slope of the ground (metres per metre, from the heights either side), raised as the heights are
+  vec2 g = slope * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y));
   vec3 up = p, east = normalize(vec3(-p.z, 0.0, -p.x) + vec3(0.0, 1e-5, 0.0)), north = normalize(cross(east, up));
   east = normalize(cross(up, north));
   // fine ridges and gullies where the maps put high ground: a painted texture, not a map (said on the page)
@@ -466,8 +477,20 @@ void main() {
   o = vec4(pow(col * 1.18, vec3(0.9)), 1.0);
 }`;
 
-// where the chosen animal is known from (a second pass over the same sphere, after the ground: the ground's own shader has no texture unit to
-// spare): a soft area round each of its dig sites, painted on a plate-carrée canvas (setRange), its edge where the canvas reads one half
+// where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area
+// round each of its dig sites, painted on a plate-carrée canvas (setRange), its edge where the canvas reads one half
+// (its own coarse sphere, raised as the land is but from the heights' plain reading, drawn over the ground without a depth test: a tint
+// needs none of the ground's fine shape, so it costs a fraction of the ground's pass)
+const RANGE_VS = `
+uniform sampler2D uH0, uH1; uniform float uMix, uExag;
+out vec3 vP; out vec3 vW;
+const float PI = 3.14159265358979;
+void main() {
+  vec3 p = normalize(position); vec2 uv = vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5);
+  float e = mix(textureLod(uH0, uv, 0.0).r, textureLod(uH1, uv, 0.0).r, uMix);
+  vP = p; vec4 w = modelMatrix * vec4(p * (1.0 + max(e, 0.0) / 6371000.0 * uExag + 0.0015), 1.0); vW = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
 const RANGE_FS = `
 precision highp float;
 uniform sampler2D uRng; uniform vec3 uSun; uniform float uRngA;
@@ -502,7 +525,7 @@ export function Globe3D() {
   const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(T_MAX, +m[1]) : 66; });
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
-    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void } | null>(null);
+    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
@@ -510,6 +533,7 @@ export function Globe3D() {
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
   const onLifeRef = useRef<(x: Life) => void>(() => {});
+  const [sheetUp, setSheetUp] = useState(false);   // on a phone: an open card raised over the globe (otherwise it takes the time panel's place)
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
   const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true, beliefs: true, routes: true, works: true });
   const [rockN, setRockN] = useState<{ n: number[]; src: Paper | null } | null>(null), [pick, setPick] = useState<Pick | null>(null), [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ deep: boolean; plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
@@ -525,7 +549,9 @@ export function Globe3D() {
     const phone = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
     let renderer: THREE.WebGLRenderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { setNoGL(true); return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2)); renderer.setClearColor(0x000000, 0);
+    // the picture's sharpness: full when the globe is still; lighter while a hand turns it or it glides (the full picture follows when it stops)
+    const PR_FULL = Math.min(devicePixelRatio, 2), PR_MOVE = Math.max(0.75, PR_FULL * 0.55);
+    renderer.setPixelRatio(PR_FULL); renderer.setClearColor(0x000000, 0);
     el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     camera.position.set(0, 0.35, 4.3);
@@ -547,15 +573,18 @@ export function Globe3D() {
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 }, uNear: { value: 0 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
     };
-    const earth = new THREE.Mesh(new THREE.IcosahedronGeometry(1, phone ? 72 : 140),
+    // the sphere: each corner shared by the triangles that meet there (an icosahedron as three.js builds it repeats a corner for every triangle,
+    // so the heights under it were read six times over)
+    const sphere = (detail: number) => { const g = new THREE.IcosahedronGeometry(1, detail); g.deleteAttribute('normal'); g.deleteAttribute('uv'); const m = mergeVertices(g, 1e-5); g.dispose(); return m; };
+    const earth = new THREE.Mesh(sphere(phone ? 72 : 140),
       new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3 }));
     earth.visible = false; scene.add(earth);
     // where the chosen animal is known from: the same sphere drawn again over the ground, shaded only round its dig sites (setRange)
     const RW = phone ? 1024 : 2048, RH = RW / 2, rcv = document.createElement('canvas'); rcv.width = RW; rcv.height = RH;
     const rctx = rcv.getContext('2d')!, rtex = fine(new THREE.CanvasTexture(rcv));
-    const rangeMat = new THREE.ShaderMaterial({ uniforms: { ...U, uRng: { value: rtex as THREE.Texture }, uRngA: { value: 1 } }, vertexShader: VS, fragmentShader: RANGE_FS,
-      glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
-    const range = new THREE.Mesh(earth.geometry, rangeMat); range.visible = false; range.renderOrder = 1; scene.add(range);
+    const rangeMat = new THREE.ShaderMaterial({ uniforms: { uH0: U.uH0, uH1: U.uH1, uMix: U.uMix, uExag: U.uExag, uSun: U.uSun, uRng: { value: rtex as THREE.Texture }, uRngA: { value: 1 } },
+      vertexShader: RANGE_VS, fragmentShader: RANGE_FS, glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, depthTest: false });
+    const range = new THREE.Mesh(sphere(phone ? 40 : 64), rangeMat); range.visible = false; range.renderOrder = 1; scene.add(range);
     const AU = { uSun: U.uSun, uCam: U.uCam };
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
@@ -740,22 +769,25 @@ export function Globe3D() {
         for (const x of ln.paths) x.setAttribute('d', d); ln.ticks?.setAttribute('d', ticks);
       }
     };
+    // (each mark's style is written only when it changes: a frame that moves the globe a little rewrites few of them)
+    const vis = (m: Mark, on: boolean) => { const v = on ? 'visible' : 'hidden'; if (m.el.style.visibility !== v) m.el.style.visibility = v; };
+    const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
     const placeMarks = () => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [];
       placeLines(w, h);
       for (const m of marks) {
         const on = m.kind === 'town' || m.kind === 'tick' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
-          : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = m.p.clone().normalize().dot(cam.clone().sub(m.p).normalize());
-        if (!on || facing < 0.15) { m.el.style.visibility = 'hidden'; continue; }
-        const q = m.p.clone().project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
+          : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = on ? MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()) : 0;
+        if (!on || facing < 0.15) { vis(m, false); continue; }
+        const q = MQ.copy(m.p).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
         let x0 = m.pick ? x - 7 : m.life ? x - 11 : x - m.w / 2; const y0 = y - m.h / 2, box = (a: number): [number, number, number, number] => [a - 2, y0 - 1, a + m.w + 2, y0 + m.h + 1];
         const hit = (bb: [number, number, number, number]) => boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
         // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem)
         let bx = box(x0), flip = false; if (hit(bx) && m.pick && m.kind !== 'empire' && !hit(box(x - m.w + 7))) { x0 = x - m.w + 7; bx = box(x0); flip = true; }
-        m.el.classList.toggle('flip', flip);
-        if (!flip && hit(bx)) { m.el.style.visibility = 'hidden'; continue; }
-        boxes.push(bx); m.el.style.visibility = 'visible'; m.el.style.opacity = String(Math.min(1, (facing - 0.15) / 0.3));
-        m.el.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
+        if (m.el.classList.contains('flip') !== flip) m.el.classList.toggle('flip', flip);
+        if (!flip && hit(bx)) { vis(m, false); continue; }
+        boxes.push(bx); vis(m, true); const op = String(Math.round(Math.min(1, (facing - 0.15) / 0.3) * 20) / 20), tf = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
+        if (m.el.style.opacity !== op) m.el.style.opacity = op; if (m.el.style.transform !== tf) m.el.style.transform = tf;
       }
     };
     // the town's path: a dotted line from 540 million years ago to today, gold where it had already been by the moment shown, pale where it was still to go
@@ -797,23 +829,40 @@ export function Globe3D() {
 
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
     const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
-    const frame = (now: number) => {
+    // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, builds: [] as [number, number][] };
+    // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0;
+    const setPR = (x: number) => { if (renderer.getPixelRatio() === x) return; renderer.setPixelRatio(x); for (const m of [findMat, rockMat]) m.uniforms.uScale.value = x; trailMat.uniforms.uSize.value = 2.6 * x; };
+    const frame = (now: number, force = false) => {
       raf = 0; if (!live) return;
+      if (view && view.from && now - view.from < 450) { const k = Math.min(1, (now - view.from) / 450), e = k * k * (3 - 2 * k), w = el.clientWidth, h = el.clientHeight;
+        camera.setViewOffset(w, h, view.x0 + (view.x1 - view.x0) * e, view.y0 + (view.y1 - view.y0) * e, w, h); camera.updateProjectionMatrix(); dirty = true; }
+      else if (view && view.from) { view.from = 0; view.x0 = view.x1; view.y0 = view.y1; const w = el.clientWidth, h = el.clientHeight; camera.setViewOffset(w, h, view.x1, view.y1, w, h); camera.updateProjectionMatrix(); dirty = true; }
+      const anim = !!(fade || turn || (view && view.from));
       if (fade) { const k = Math.min(1, (now - fade.from) / fade.dur); U.uMix.value = k * k * (3 - 2 * k); if (k >= 1) fade = null; }
       if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
         const v = turn.a.clone().lerp(turn.b, e).normalize(), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
         camera.position.copy(v.multiplyScalar(d)); if (k >= 1) { const done = turn.done; turn = null; if (done) done(); } }
-      controls.update();
+      const moved = controls.update(), spin = controls.autoRotate && !held && !anim;
+      if (held || anim || (moved && !spin)) lastMove = now;
+      // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
+      const light = !force && now - lastMove < 200;
+      const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && renderer.getPixelRatio() !== PR_FULL);
+      if (draw) { setPR(light ? PR_MOVE : PR_FULL); dirty = false; lastDraw = now;
       // the sun stays to the upper left of the viewer, so the day side faces you and the relief casts its light and shade
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
       U.uSun.value.copy(f).multiplyScalar(0.42).addScaledVector(r, -0.78).addScaledVector(u, 0.42).normalize();
       U.uCam.value.copy(camera.position); { const d = camera.position.length(); U.uNear.value = phone ? 0 : Math.min(1, Math.max(0, (2.5 - d) / 0.9)); }
-      renderer.render(scene, camera); placeMarks();
-      if (fade || turn || controls.autoRotate || now < until) raf = requestAnimationFrame(frame);
+      const p0 = performance.now(); renderer.render(scene, camera); const p1 = performance.now(); placeMarks();
+      PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; } else PERF.idle++;
+      if (fade || turn || controls.autoRotate || held || now < until || renderer.getPixelRatio() !== PR_FULL) raf = requestAnimationFrame(frame);
     };
-    const kick = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
-    controls.addEventListener('start', () => { touched.v = true; controls.autoRotate = false; kick(); });
-    controls.addEventListener('change', () => kick());
+    const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
+    const kick = (ms = 1200) => { dirty = true; wake(ms); };
+    controls.addEventListener('start', () => { touched.v = true; held = true; controls.autoRotate = false; kick(); });
+    controls.addEventListener('end', () => { held = false; kick(); });
+    controls.addEventListener('change', () => wake());   // (the frame sees the camera moved: no need to mark it changed)
     if (controls.autoRotate) setTimeout(() => { controls.autoRotate = false; }, 45000);   // the slow turn rests after a while
     const size = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
       const D = Math.PI / 180, hv = 16 * D, hh = Math.atan(Math.tan(hv) * w / h);   // far enough that the whole Earth and its sky fit, with a margin
@@ -822,9 +871,21 @@ export function Globe3D() {
       const top = head ? head.offsetTop + head.offsetHeight : 0, bot = foot ? h - foot.offsetTop : 0; el.parentElement?.style.setProperty('--g3-top', top + 'px'); el.parentElement?.style.setProperty('--g3-foot', bot + 'px');
       const tall = w / h < 0.8, room = Math.max(h * 0.4, h - bot - (tall ? top : 0) - 12), hr = Math.atan(Math.tan(hv) * room / h);
       camera.position.setLength(Math.max(1.08 / Math.sin(hr * 0.94), 1.08 / Math.sin(hh * 0.86), 1.08 / Math.sin(hv * 0.76)));
-      const dy = (bot - (tall ? top : 0)) / 2;
-      camera.setViewOffset(w, h, w / h > 1.25 ? -Math.round(Math.min(w * 0.06, 110)) : 0, Math.round(dy), w, h);
-      camera.updateProjectionMatrix(); kick(200); };   // (on a wide screen, a little right of the title)
+      const dy = (bot - (tall ? top : 0)) / 2, wide = w / h > 1.25 && w > 760;
+      // on a wide screen, a little right of the title; with a card open on the right, between the title's column and the card
+      let x = wide ? -Math.round(Math.min(w * 0.06, 110)) : 0;
+      const right = el.parentElement?.querySelector('.g3-right') as HTMLElement | null;
+      if (wide && panelOn && right && right.offsetHeight > 40) { const R = right.offsetLeft - 16;
+        const Lc = [...(el.parentElement?.querySelectorAll('.g3-when, .g3-moments.g3-side') || [])].reduce((m, e) => Math.max(m, (e as HTMLElement).getBoundingClientRect().right - el.getBoundingClientRect().left), 0);
+        x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
+      const y = Math.round(dy);
+      if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }
+      else if (view.x1 !== x || view.y1 !== y) { const k = Math.min(1, (performance.now() - view.from) / 450), e = k * k * (3 - 2 * k);
+        view = { x0: view.x0 + (view.x1 - view.x0) * e, y0: view.y0 + (view.y1 - view.y0) * e, x1: x, y1: y, from: performance.now() }; }
+      else camera.setViewOffset(w, h, view.x1, view.y1, w, h);
+      camera.updateProjectionMatrix(); kick(view.from ? 600 : 200); };
+    let view: { x0: number; y0: number; x1: number; y1: number; from: number } | null = null, panelOn = false;
+    const panel = (on: boolean) => { if (panelOn === on && !on) return; panelOn = on; size(); };
     const ro = new ResizeObserver(size); ro.observe(el); const footEl = el.parentElement?.querySelector('.g3-time'); if (footEl) ro.observe(footEl); size();
 
     let cur: Built | null = null, want = -1, busy = false; const slotT = [0, 0];
@@ -850,7 +911,7 @@ export function Globe3D() {
         if (target <= HIST_T && !HIST.asked) { HIST.asked = true; loadHist().then(d => { if (!live || !d) return; HIST.d = d; setHist(d); if (cur && cur.t <= HIST_T) show(cur.t); }); }
         const b = build(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target));
         if (!b) { setTimeout(go, 120); return; }
-        setMs(Math.round(performance.now() - t0));
+        setMs(Math.round(performance.now() - t0)); PERF.builds.push([target, Math.round(performance.now() - t0)]);
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
         const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setRange(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
@@ -931,7 +992,7 @@ export function Globe3D() {
         done: () => { setTimeout(() => { location.hash = P.href + '/from-globe3d'; }, 120); } };
       kick(2600); return true; };
     const ranges = (d: Ranges) => { RNG.d = d; RNG.key = ''; if (cur) setRange(cur); };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
@@ -954,11 +1015,18 @@ export function Globe3D() {
         if (v.dot(camera.position.clone().normalize()) < 0.2) return null; const q = v.clone().multiplyScalar(lift(e === e ? e : 0)).project(camera); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; },
       tapAt: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(); pickAt(r.left + x, r.top + y); },
       // one frame drawn now and read back: how much of the picture is lit Earth, and its mean colour (0–255)
-      probe: () => { frame(performance.now()); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+      probe: () => { frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
         g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); let n = 0, r = 0, gg = 0, b = 0;
         for (let i = 0; i < px.length; i += 4 * 7) if (px[i + 3] > 200) { n++; r += px[i]; gg += px[i + 1]; b += px[i + 2]; }
         const m = px.length / 4 / 7; return { lit: +(n / m).toFixed(3), rgb: n ? [r / n, gg / n, b / n].map(Math.round) : null, w, h }; },
-      snap: () => { frame(performance.now()); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
+      offset: () => view ? view.x1 : 0,
+      perf: () => ({ ...PERF, builds: PERF.builds.slice(), px: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
+        verts: earth.geometry.getAttribute('position').count }),
+      // n frames drawn now, the globe turning a little each time, and waited for: the time a frame takes, drawing included
+      bench: (n: number) => { const g = renderer.getContext(), px = new Uint8Array(4), a = camera.position.clone(), t0 = performance.now();
+        for (let i = 0; i < n; i++) { camera.position.copy(a).applyAxisAngle(new THREE.Vector3(0, 1, 0), (i + 1) * 0.01); frame(performance.now(), true); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }
+        camera.position.copy(a); kick(100); return (performance.now() - t0) / n; },
+      snap: () => { frame(performance.now(), true); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
     }; })
       .catch(() => setStatus('The globe could not load.'));
     return () => { live = false; cancelAnimationFrame(raf); overlay.remove(); trail.geometry.dispose(); trailMat.dispose(); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); };
@@ -1012,12 +1080,16 @@ export function Globe3D() {
 
   const moments = <div className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
     onClick={() => { if (playing) togglePlay(); liveRef.current = false; setT(m.t); }}>{m.label}</button>)}</div>;
+  // a card is open: on a phone it takes the time panel's place at the bottom (the time panel steps aside), so the globe is covered no more
+  // than before; on a wide screen the globe moves over, out from under it
+  const carded = !!(lv.length || pick || info || townAsk || climOpen || about);
+  useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info]);   // (the globe moves out from under a card)
   if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
     <span className="g3-kicker">Before Us · the living globe</span>
     <h1>This browser cannot draw the living globe</h1>
     <p>The globe is drawn with WebGL 2, which is turned off or missing here. The same evidence is drawn in the other views.</p>
     <p className="g3-views"><a className="g3-back" href={CLASSIC}>Classic view</a><a className="g3-back" href={'#/at/' + t}>The drawn globe</a></p></div></div>;
-  return <div className="g3">
+  return <div className={'g3' + (carded ? ' carded' : '') + (carded && sheetUp ? ' sheet-up' : '')}>
     <div ref={host} className="g3-host" />
     <header className="g3-head">
       <nav className="g3-views" aria-label="Other views"><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
@@ -1046,6 +1118,7 @@ export function Globe3D() {
       <button className="g3-about" onClick={() => setAbout(a => !a)} aria-expanded={about}>How this globe is made</button></div>
     </nav>
     <div className="g3-right">
+    {carded && <button className="g3-grip" onClick={() => setSheetUp(u => !u)} aria-expanded={sheetUp} aria-label={sheetUp ? 'Lower the card' : 'Raise the card'}><i /></button>}
     {top && top.k === 'list' && <LifeList t={t} all={life} onPick={x => openLife(x)} onClose={() => setLv([])} />}
     {top && top.k === 'card' && (() => { const tr = life && trees ? treeOf(top.x, trees, life) : null;
       return <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
@@ -1065,6 +1138,78 @@ export function Globe3D() {
           {ROCK_KINDS.map((r, k) => rockN.n[k] ? <span key={k}><RockGlyph k={k} />{r.name} {rockN.n[k]}</span> : null)}
           {rockN.src && <a href={'https://doi.org/' + rockN.src.d} target="_blank" rel="noopener">{rockN.src.a.split(',')[0]}, Chen &amp; Scotese {rockN.src.y}</a>}</> : 'No climate rocks of this age are mapped.'}</p>}
     </div>}
+    {about && <aside className="g3-card">
+      <h2>How this globe is made</h2>
+      <p><b>Where the land was</b> comes from the plate model this atlas uses everywhere (Merdith et al. 2021), and <b>how high it stood</b> from
+        the elevation maps of Scotese &amp; Wright (2018), one every 5 million years. Mountains and sea floor are drawn {EXAG} times taller than they are,
+        or they would not show at all.</p>
+      <p><b>The coasts</b> are the atlas map’s: today’s coast carried on its plate, except where the maps of the time clearly disagree. Before
+        405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.</p>
+      <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
+        atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
+        on the ground they are tens of kilometres wide, not lines. Two moments have the evidence of their own time instead, as on the atlas’s
+        map. From 11,500 to 5,500 years ago the Sahara and Arabia are green: grassland, savanna and wetlands, as pollen and old lake beds put
+        them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
+        And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
+        preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
+      <p><b>The ridges and valleys</b> of the last two million years are today’s own, from the world shaded relief the atlas’s map uses
+        (Natural Earth, through the open basemap package), fading out further back, where the mountains were different. Before that, the fine
+        ridges on high ground are a painted texture, not a map, and the heights are read smoothly between the maps’ points, about 100 km apart.</p>
+      <p><b>Rivers and lakes</b> are the atlas map’s. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
+        already ran roughly where they run now. Not all: the Thames ran further north until the ice pushed it into its present valley about
+        450,000 years ago (Gibbard 1977), and the globe does not show that. Each river rides the plate under it, like the land. When the sea
+        was low they run on across the dry sea floor: routes traced downhill over today’s sea floor, with the ice as a wall, not channels anyone
+        has mapped. Today’s lakes appear after the last Ice Age, about 12,000 years ago. The great marshes and deltas (the Global Lakes and
+        Wetlands Database, Lehner et al. 2025) and the salt flats are drawn only for recorded history, because many were different before. The
+        lakes of the past are traced from today’s heights, so their shores are approximate: Lake Mega-Chad in the Green Sahara (Armitage et
+        al. 2015), Lakes Bonneville and Lahontan in the Ice Age American West (Oviatt 2015; Adams and Rhodes 2019), and the lake that filled the
+        Chotts of Tunisia (Causse et al. 1989 and 2003). The biggest rivers are drawn more than 10 km wide so that they show; real rivers are
+        far narrower.</p>
+      <p><b>Empires and great cities</b> are the atlas map’s, for the last 5,000 years. Each empire or kingdom is a rough sketch of the land it held,
+        shaded in its own colour; for the biggest there is a sketch at each of a few dates, and the border jumps from one to the next, because nobody
+        surveyed it and nothing here knows where it ran in between. Their sizes and dates follow the historians’ tables (Taagepera 1997; Turchin,
+        Adams and Hall 2006), and each card gives its own papers. The great cities are the counts of the historians Tertius Chandler and George
+        Modelski, 3700 BCE to 1975, as Reba, Reitsma and Seto (2016) mapped them, biggest first. Many counts are rough, and the records hold far
+        fewer cities in the Americas and Africa than in Europe and Asia, because fewer numbers were written down there.</p>
+      <p><b>Beliefs, trade routes and great works</b> are the atlas map’s too. Each belief is marked where it began (the oldest, the spirits and ancestors,
+        began everywhere long before writing, so it has no place); choose one and a dashed line runs to each place it had reached by the year shown, the
+        years being when it arrived, roughly. Every belief is described as its followers see it (“Christians hold that…”), never judged. A trade route joins its main stops with straight
+        hops; real caravans and ships wandered. A great work is a small square at its place, and a wall or a road is drawn along its course through its
+        main points, as historical atlases draw them. Some of these have no checked paper yet, and their cards say so.</p>
+      <p><b>The climate line</b> under the period is the atlas map’s: Earth’s average temperature for every million years back to 540 million years
+        ago (Scotese et al. 2021), which is too coarse to show the Ice Age’s swings, so for the last 2.6 million years it is worked out from the sea level;
+        the sea level of the last 3.6 million years from the published records; and how much of the continents lay under the sea, from the same maps of
+        land and sea as the globe. Tap it for a chart and the papers.</p>
+      <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
+        next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
+        where its rock lay then. Tap any place to see what is known of it.</p>
+      <p><b>Climate rocks</b> are rocks that form in only one kind of climate: coal where swampy forests grew, salt and desert crusts where it
+        was dry, bauxite, laterite and kaolin clays where it was hot and wet, and rubble dropped by glaciers where there was ice. Boucot, Chen and
+        Scotese (2013) gathered them from thousands of sites; each square of this layer is about 2° across, tied to its plate at the middle of its age
+        and carried to where it lay. They are evidence, where the colours of the land are a sketch by latitude: where the two disagree, the rocks are
+        the better guide. A tapped place lists those within 600 km.</p>
+      <p><b>The names</b> are the atlas map’s: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
+        atlas’s paintings, each a real place at its own moment, and the great eruptions and impacts, each with the papers that date it.</p>
+      <p><b>Life</b> is this atlas’s animal cards, the same as on its map: each pin is a place where an animal alive at this moment was found,
+        tied to its plate and carried to where that ground lay. The list puts the best known first (the most finds in the Paleobiology
+        Database for the length of its life), and each card says how we know, what is still argued, and the papers. A branch of the family
+        shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The family trees are the
+        atlas map’s, with the papers they follow listed under each; a branch’s time comes from the animals on it in this atlas, so the
+        branch itself can be older than its oldest card. <b>Where it is known from:</b> an open card shades, in gold, the places on its card and the dig
+        sites the Paleobiology Database lists for its genus with rock of its time, each tied to its plate at its rock’s age and carried to this moment,
+        with about {RANGE_KM} km round each (this atlas’s choice), joined where digs lie close. It is where the animal has been found, not a
+        map of where it lived; this atlas’s copy of the database keeps the first three kinds listed at each dig, so it misses some of the
+        digs of an animal found with many others, and the card says how many. The outlines are from
+        PhyloPic, each credited on its card; some are a relative’s, and the card says so.</p>
+      <p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. Its dotted path is where the plate
+        model puts that ground every million years, measured against the deep Earth as the model sets it out, so the distance it gives is
+        the model’s.</p>
+      <p><b>Water, sand, forest, rock and ice</b> each take the light in their own way: water mirrors the sun and the sky, sand has a soft sheen,
+        forest is dark.</p>
+      <p><b>The light</b> is set to show the shape of the land; it is not a time of day. There are no clouds: nothing tells us where they were.
+        The stars are a backdrop.</p>
+      {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}
+    </aside>}
     {townAsk && <aside className="g3-info g3-town">
       <button className="x" onClick={() => setTownAsk(false)} aria-label="Close">✕</button>
       <h2>Where was my town?</h2>
@@ -1196,77 +1341,5 @@ export function Globe3D() {
       </dl>}
     </aside>}
     </div>
-    {about && <aside className="g3-card">
-      <h2>How this globe is made</h2>
-      <p><b>Where the land was</b> comes from the plate model this atlas uses everywhere (Merdith et al. 2021), and <b>how high it stood</b> from
-        the elevation maps of Scotese &amp; Wright (2018), one every 5 million years. Mountains and sea floor are drawn {EXAG} times taller than they are,
-        or they would not show at all.</p>
-      <p><b>The coasts</b> are the atlas map’s: today’s coast carried on its plate, except where the maps of the time clearly disagree. Before
-        405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.</p>
-      <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
-        atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
-        on the ground they are tens of kilometres wide, not lines. Two moments have the evidence of their own time instead, as on the atlas’s
-        map. From 11,500 to 5,500 years ago the Sahara and Arabia are green: grassland, savanna and wetlands, as pollen and old lake beds put
-        them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
-        And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
-        preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
-      <p><b>The ridges and valleys</b> of the last two million years are today’s own, from the world shaded relief the atlas’s map uses
-        (Natural Earth, through the open basemap package), fading out further back, where the mountains were different. Before that, the fine
-        ridges on high ground are a painted texture, not a map, and the heights are read smoothly between the maps’ points, about 100 km apart.</p>
-      <p><b>Rivers and lakes</b> are the atlas map’s. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
-        already ran roughly where they run now. Not all: the Thames ran further north until the ice pushed it into its present valley about
-        450,000 years ago (Gibbard 1977), and the globe does not show that. Each river rides the plate under it, like the land. When the sea
-        was low they run on across the dry sea floor: routes traced downhill over today’s sea floor, with the ice as a wall, not channels anyone
-        has mapped. Today’s lakes appear after the last Ice Age, about 12,000 years ago. The great marshes and deltas (the Global Lakes and
-        Wetlands Database, Lehner et al. 2025) and the salt flats are drawn only for recorded history, because many were different before. The
-        lakes of the past are traced from today’s heights, so their shores are approximate: Lake Mega-Chad in the Green Sahara (Armitage et
-        al. 2015), Lakes Bonneville and Lahontan in the Ice Age American West (Oviatt 2015; Adams and Rhodes 2019), and the lake that filled the
-        Chotts of Tunisia (Causse et al. 1989 and 2003). The biggest rivers are drawn more than 10 km wide so that they show; real rivers are
-        far narrower.</p>
-      <p><b>Empires and great cities</b> are the atlas map’s, for the last 5,000 years. Each empire or kingdom is a rough sketch of the land it held,
-        shaded in its own colour; for the biggest there is a sketch at each of a few dates, and the border jumps from one to the next, because nobody
-        surveyed it and nothing here knows where it ran in between. Their sizes and dates follow the historians’ tables (Taagepera 1997; Turchin,
-        Adams and Hall 2006), and each card gives its own papers. The great cities are the counts of the historians Tertius Chandler and George
-        Modelski, 3700 BCE to 1975, as Reba, Reitsma and Seto (2016) mapped them, biggest first. Many counts are rough, and the records hold far
-        fewer cities in the Americas and Africa than in Europe and Asia, because fewer numbers were written down there.</p>
-      <p><b>Beliefs, trade routes and great works</b> are the atlas map’s too. Each belief is marked where it began (the oldest, the spirits and ancestors,
-        began everywhere long before writing, so it has no place); choose one and a dashed line runs to each place it had reached by the year shown, the
-        years being when it arrived, roughly. Every belief is described as its followers see it (“Christians hold that…”), never judged. A trade route joins its main stops with straight
-        hops; real caravans and ships wandered. A great work is a small square at its place, and a wall or a road is drawn along its course through its
-        main points, as historical atlases draw them. Some of these have no checked paper yet, and their cards say so.</p>
-      <p><b>The climate line</b> under the period is the atlas map’s: Earth’s average temperature for every million years back to 540 million years
-        ago (Scotese et al. 2021), which is too coarse to show the Ice Age’s swings, so for the last 2.6 million years it is worked out from the sea level;
-        the sea level of the last 3.6 million years from the published records; and how much of the continents lay under the sea, from the same maps of
-        land and sea as the globe. Tap it for a chart and the papers.</p>
-      <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
-        next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
-        where its rock lay then. Tap any place to see what is known of it.</p>
-      <p><b>Climate rocks</b> are rocks that form in only one kind of climate: coal where swampy forests grew, salt and desert crusts where it
-        was dry, bauxite, laterite and kaolin clays where it was hot and wet, and rubble dropped by glaciers where there was ice. Boucot, Chen and
-        Scotese (2013) gathered them from thousands of sites; each square of this layer is about 2° across, tied to its plate at the middle of its age
-        and carried to where it lay. They are evidence, where the colours of the land are a sketch by latitude: where the two disagree, the rocks are
-        the better guide. A tapped place lists those within 600 km.</p>
-      <p><b>The names</b> are the atlas map’s: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
-        atlas’s paintings, each a real place at its own moment, and the great eruptions and impacts, each with the papers that date it.</p>
-      <p><b>Life</b> is this atlas’s animal cards, the same as on its map: each pin is a place where an animal alive at this moment was found,
-        tied to its plate and carried to where that ground lay. The list puts the best known first (the most finds in the Paleobiology
-        Database for the length of its life), and each card says how we know, what is still argued, and the papers. A branch of the family
-        shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The family trees are the
-        atlas map’s, with the papers they follow listed under each; a branch’s time comes from the animals on it in this atlas, so the
-        branch itself can be older than its oldest card. <b>Where it is known from:</b> an open card shades, in gold, the places on its card and the dig
-        sites the Paleobiology Database lists for its genus with rock of its time, each tied to its plate at its rock’s age and carried to this moment,
-        with about {RANGE_KM} km round each (this atlas’s choice), joined where digs lie close. It is where the animal has been found, not a
-        map of where it lived; this atlas’s copy of the database keeps the first three kinds listed at each dig, so it misses some of the
-        digs of an animal found with many others, and the card says how many. The outlines are from
-        PhyloPic, each credited on its card; some are a relative’s, and the card says so.</p>
-      <p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. Its dotted path is where the plate
-        model puts that ground every million years, measured against the deep Earth as the model sets it out, so the distance it gives is
-        the model’s.</p>
-      <p><b>Water, sand, forest, rock and ice</b> each take the light in their own way: water mirrors the sun and the sky, sand has a soft sheen,
-        forest is dark.</p>
-      <p><b>The light</b> is set to show the shape of the land; it is not a time of day. There are no clouds: nothing tells us where they were.
-        The stars are a backdrop.</p>
-      {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}
-    </aside>}
   </div>;
 }

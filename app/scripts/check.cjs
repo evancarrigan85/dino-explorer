@@ -302,6 +302,21 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
     ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));
+    // an open card shares the screen (Evan, 8 Dec 2026: “pops cover too much”): on a phone it takes the time panel's place at the bottom and its
+    // handle raises it; on a wide screen the globe moves out from under it; closing it brings the time panel back
+    { const off0 = await p.evaluate(() => window.__globe3d.offset());
+      await p.locator('.g3-lifebtn').click(); await p.waitForTimeout(800);
+      const sh = await p.evaluate(() => { const r = document.querySelector('.g3-right').getBoundingClientRect(), ts = getComputedStyle(document.querySelector('.g3-time'));
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, timeHidden: ts.opacity === '0' && ts.pointerEvents === 'none', off: window.__globe3d.offset() }; });
+      if (mob) { await p.click('.g3-grip'); await p.waitForTimeout(300); sh.up = Math.round(await p.evaluate(() => document.querySelector('.g3-right').getBoundingClientRect().top)); }
+      await p.locator('.lf-list .x').click(); await p.waitForTimeout(800);
+      sh.back = await p.evaluate(() => getComputedStyle(document.querySelector('.g3-time')).opacity === '1' && !document.querySelector('.g3.carded')); sh.off1 = await p.evaluate(() => window.__globe3d.offset());
+      ok(dev + (mob ? ': an open card takes the time panel’s place at the bottom, its handle raises it, and closing it brings the time panel back'
+        : ': with a card open the globe moves out from under it, and back when it closes'), mob ? sh.timeHidden && sh.bottom > sh.h - 30 && sh.top > sh.h * 0.45 && sh.up < sh.h * 0.2 && sh.back
+        : !sh.timeHidden && sh.off > off0 + 20 && sh.off1 === off0 && sh.back, JSON.stringify({ off0, ...sh })); }
+    // speed: the sphere's corners are shared (each height read once a corner), and nothing is drawn while nothing moves
+    { await p.waitForTimeout(2500); const a = await p.evaluate(() => window.__globe3d.perf()); await p.waitForTimeout(1500); const c = await p.evaluate(() => window.__globe3d.perf());
+      ok(dev + ': the living globe shares its sphere’s corners and draws no frames while nothing moves', a.verts < a.tris && c.frames === a.frames && c.frames > 0, JSON.stringify({ verts: a.verts, tris: a.tris, frames: [a.frames, c.frames], idle: c.idle })); }
     if (dev === 'desktop') {
       const layer = async w => { if (!(await p.locator('.g3-layers').count())) await p.click('.g3-laybtn'); await p.locator('.g3-layers').getByRole('button', { name: w, exact: true }).click(); };
       const ev = await p.evaluate(() => { const W = window.WorldMap, at = (c, lat, lon) => { if (!c) return 0; const d = c.getContext('2d').getImageData(Math.round((lon + 180) * 2), Math.round((90 - lat) * 2), 1, 1).data; return d[3]; };
