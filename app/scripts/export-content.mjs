@@ -90,7 +90,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     parts.join('\n;\n') + '\n;\n' + cr.slice(cr.indexOf('// ===='), cr.indexOf('if (typeof module')).trim() + '\n;\n' + rd('engine.js') + '\nwindow.WorldMap = WorldMap;\n';
   fs.mkdirSync(path.join(PUB, 'engine'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'engine', 'worldmap.js'), bundle);
   fs.mkdirSync(path.join(PUB, 'tiles'), { recursive: true });
-  for (const d of ['dem', 'coast', 'relief', 'fossils']) { const l = path.join(PUB, 'tiles', d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(ROOT, 'tiles', d), l, 'dir'); }
+  for (const d of ['dem', 'coast', 'relief', 'fossils', 'sil']) { const l = path.join(PUB, 'tiles', d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(ROOT, 'tiles', d), l, 'dir'); }
   // the globe's own words and marks, as the old page gives them to the engine: continents and oceans by time (data_periods.js), and
   // the eruptions and impacts (SPARKS, data_you.js), each with its timeline event's verified papers ("every glow is named")
   const { LABELS, OCEANS, SUPEROCEAN } = require(path.join(SRC, 'data_periods.js')), { SPARKS } = require(path.join(SRC, 'data_you.js'));
@@ -105,6 +105,47 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');
+}
+
+// Life on the living globe: every animal card (content/animals) and every member of the human family (data_hominins.js), with what
+// the old page adds at build time (tools/source/assemble.mjs): its silhouette (SILA/SILI, PhyloPic, credited), its fossil record in the
+// Paleobiology Database (content/pbdb_record.json; finds per million years for 'best known first') and its verified papers (refs.json,
+// a:<name> and h:<id>). Fetched by the globe when it opens (app/public/data/life.json), not bundled.
+{
+  const slug = x => String(x).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const silConst = name => { const i = silSrc.indexOf('const ' + name + ' = '); if (i < 0) return {}; const a = silSrc.indexOf('{', i); return JSON.parse(silSrc.slice(a, silSrc.indexOf(';\n', a))); };
+  const SILI = silConst('SILI'), SILA = silConst('SILA'), rj = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
+  const AGES = rj('pbdb_ages.json').cards, REC = rj('pbdb_record.json').cards;
+  const papers = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).sort((x, y) => x[1].year - y[1].year)
+    .map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, y: r.year, t: r.title, j: r.journal, d: r.doi }));
+  const life = [], problems = [];
+  for (const per of JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8'))) {
+    const f = path.join(ROOT, 'content', 'animals', per.id + '.json'); if (!fs.existsSync(f)) continue;
+    for (const c of JSON.parse(fs.readFileSync(f, 'utf8'))) {
+      const x = { id: slug(c.name), n: c.name, e: c.emoji, t: c.t, g: c.g, c: c.c, d: c.diet, sz: c.size, hab: c.habitat, l: c.lived, f: c.fact, k: c.know, db: c.debate,
+        tx: c.taxonomy, dis: c.discovery, s: c.sites, per: per.id };
+      const a = SILA[c.name], i = a && SILI[a[0]]; if (i) x.p = [a[0], a[1], i[0], i[1], i[2], i[3], i[4], i[5]];   // picture, level (0 itself, 1 one of the group, 2 a relative), w, h, artist, licence, shows, PhyloPic id
+      const r = AGES[c.name];
+      if (r && !r[0].startsWith('!')) { x.pn = r[9]; const rec = REC[c.name]; if (rec && rec[0] > 0) x.r = [rec[0], rec[1], rec[2], rec[3], rec[4], r[1].split(' ')[0]]; }
+      x.refs = papers('a:' + c.name);
+      if (!(c.t && c.t[0] >= c.t[1])) problems.push(c.name + ': no time');
+      life.push(x);
+    }
+  }
+  const { HOMININS } = require(path.join(SRC, 'data_hominins.js')), { HOMININ_LINEAGE } = require(path.join(SRC, 'data_class.js'));
+  for (const h of HOMININS) life.push({ id: h.id, n: h.name, nick: h.nick, e: h.emoji, t: h.t, g: 'hominin', c: HOMININ_LINEAGE[h.group], d: h.diet, sz: h.height, hab: h.habitat, l: h.lived,
+    f: h.fact, k: h.know, dis: h.discovery, s: h.sites, hom: true, refs: papers('h:' + h.id) });
+  const ids = new Set(); for (const x of life) { if (ids.has(x.id)) problems.push('two animals with the id ' + x.id); ids.add(x.id);
+    for (const st of x.s || []) if (!(Math.abs(st[0]) <= 90 && Math.abs(st[1]) <= 180)) problems.push(x.n + ': a site with no place'); }
+  // the climate rocks (tools/source/rocks-data.js, from Boucot, Chen & Scotese 2013 by tools/build_rocks.py): each row kind, lat/cell, lon/cell, from, to
+  const rs = fs.readFileSync(path.join(SRC, 'rocks-data.js'), 'utf8'), cell = +(/const ROCK_CELL = (\d+)/.exec(rs) || [])[1], ra = rs.indexOf('[', rs.indexOf('const ROCKS = '));
+  const rows = JSON.parse(rs.slice(ra, rs.indexOf('];', ra) + 1)), rpap = papers('m:rocks');
+  if (!cell || rows.length % 5 || !rpap.length) problems.push('the climate rocks: ' + (!cell ? 'no cell size' : rows.length % 5 ? 'rows not in fives' : 'no verified paper'));
+  if (problems.length) { console.error('PROBLEMS: ' + problems.join('; ')); process.exit(1); }
+  fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'data', 'rocks.json'), JSON.stringify({ cell, rows, papers: rpap }));
+  const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
+  console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
+    + life.filter(x => x.refs.length).length + ' with verified papers');
 }
 
 // the great events, painted (tools/paint.py event / choose-event), each with its verified papers

@@ -377,9 +377,13 @@ builds, passes the checks and has been looked at.
   history, each in plate carrée). The map of the time overrules today's coast only where it clearly differs (as `seaPatches` does);
   before 405 Ma the land is the maps' own. Heights drawn 22× taller, the fine ridges a painted texture, the sun placed to show the relief
   (not a time of day), no clouds — all said in “How this globe is made”. **A working model** (Evan: “really functioning model with real
-  plates and layers … and materials”): layer switches (relief, plates, plate motion, fossil finds, ice, sky); the plates are the model's
+  plates and layers … and materials”): layer switches, gathered under one “Layers” button whose panel says what each shows (names, places,
+  life, relief, plates, plate motion, fossil finds, climate rocks, ice, sky); the plates are the model's
   blocks (`globeCells().fam`), each tinted, a seam where two meet; motion arrows are each block's next million years (`V`, cm a year);
-  fossil finds are `pbSlice(t)` placed where they lay; ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
+  fossil finds are `pbSlice(t)` placed where they lay; **climate rocks** (`app/public/data/rocks.json`, exported from `rocks-data.js`; Boucot,
+  Chen & Scotese 2013) are map symbols — coal a green square, salt a sand diamond, hot-climate clays a red-earth disc, glacial rubble a white
+  triangle — each tied to its plate at the middle of its age (as `warmRocks` does), counted in the legend, and the place card lists those within
+  600 km of where the tapped ground lay (`marks().rocks`); ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
   `setMarks`/`placeMarks`): the continents and oceans of each age from `content/globe.json` (as the home's map), the painted places
@@ -388,8 +392,26 @@ builds, passes the checks and has been looked at.
   moment with `aim` turns to its event (the asteroid to Chicxulub). **Where was my town?** (`setTown`, the towns of `app.js` CITIES exported into
   `globe.json`): a place of today attached at 540 Ma and located every million years — a dotted path, gold where it had been by the moment,
   pale where it was going; the card gives where it lay, the ground there then, and how far the plate has carried it since; any tapped
-  place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`. It asks for frames only while something moves; test hooks
-  `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`. Headless Chromium draws it in software: give checks minutes.
+  place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
+  **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
+  under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
+  life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
+  draw (“the land without its heights” 540–1800 Ma, “no map of the land” before). The moments sit where there is room (`SIDE_MQ`/`ROW_MQ`:
+  under the title on a tall wide screen, beside the dial's zoom on a short one, above the dial on a phone). **All of Earth's history**:
+  before 540 Ma `buildDeep` draws the plate model's land flat and bare with the caps of the time (`WorldMap.globeDeep`; the Snowball Earths
+  whole, two caps overlapping at the equator); before 1,800 Ma only the sea and a banner; before 4,380 Ma dark rock. A new
+  `#/globe3d/<Ma>` address moves the time. **Textures**: heights, colours and the coast mask are read with a cubic B-spline (`smoothTex`, no
+  creases or stair-stepped coasts); canvas layers are mipmapped (`fine()`, read with `textureGrad` and wrapped derivatives, so no seam at the
+  date line); today's landscapes softened (`soften`); for the last 2 Myr today's ridges and valleys come from the map's own shaded-relief
+  tiles (`tiles/relief/z1`, 3600×1800, `reliefTex`, faded out by 2 Ma, `relief()` hook); before that the painted ridges, finer when zoomed
+  (`uNear`). **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
+  family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at
+  the moment (each tied to its plate at the animal's own oldest age, best known first, the six best known and the chosen one named; layer
+  “Life”); “Life then” lists them with each one's span on a strip of time; a card (how we know, the record, still argued, its family as
+  buttons, its sites — a tap turns the globe there — papers, the picture's credit); a branch through time (every member on the cards as a bar
+  on a squeezed axis, narrower branches as chips; a member from another time takes the globe to its time). Hooks `marks().life`, `lifeSel`.
+  It asks for frames only while something moves; test hooks
+  `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`. Headless Chromium draws it in software: give checks minutes.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;
   its code is kept at the unlisted `#/site/<id>/3d`). New site paintings come from the brief alone (`paint.py scene-ref`, with an

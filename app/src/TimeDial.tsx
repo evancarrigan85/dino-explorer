@@ -52,7 +52,7 @@ export function tickWords(v: number) {
 }
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-export interface DialMark { t: number; to?: number; label: string; kind: 'painting' | 'volcano' | 'impact' | 'site' }
+export interface DialMark { t: number; to?: number; label: string; kind: 'painting' | 'volcano' | 'impact' | 'site' | 'life' }
 interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks: DialMark[]; lead?: ReactNode; extra?: ReactNode }
 
 export function TimeDial({ t, onScrub, marks, lead, extra }: Props) {
@@ -102,6 +102,13 @@ export function TimeDial({ t, onScrub, marks, lead, extra }: Props) {
     for (let v = Math.ceil(lo / (step / 5)) * (step / 5); v <= hi + 1e-9; v += step / 5) { const x = Math.round(X(v)) + 0.5; g.beginPath(); g.moveTo(x, TICK_Y); g.lineTo(x, TICK_Y + 3); g.stroke(); }
     // the moments: paintings (gold diamonds), eruptions (ember), impacts (white)
     for (const m of marks) {
+      if (m.kind === 'life') {                         // an animal's life: a green bar across its span, named when there is room
+        const a = Math.max(-2, X(m.t)), b = Math.min(w + 2, X(m.to ?? m.t)); if (b < 0 || a > w) continue; const bw = Math.max(3, b - a);
+        g.fillStyle = 'rgba(126, 214, 140, 0.9)'; g.beginPath(); g.roundRect(a, 5, bw, 9, 4.5); g.fill();
+        const s = m.label, tw = g.measureText(s).width; if (bw > tw + 12) { g.fillStyle = '#0d1a10'; g.fillText(s, a + (bw - tw) / 2, 13); }
+        else { g.fillStyle = 'rgba(160, 230, 170, 0.95)'; const lx = b + 5 + tw < w ? b + 5 : a - 5 - tw; g.fillText(s, Math.max(2, lx), 13); }
+        continue;
+      }
       const x = X(m.t); if (x < -6 || x > w + 6) continue;
       if (m.to != null) { const x1 = X(m.to); if (x1 - x > 3) { g.fillStyle = m.kind === 'impact' ? 'rgba(220,235,255,0.5)' : 'rgba(255,120,60,0.45)'; g.fillRect(x, 9, x1 - x, 4); } }
       g.fillStyle = m.kind === 'painting' ? '#f3d79c' : m.kind === 'impact' ? '#e8f2ff' : m.kind === 'site' ? '#ffcf70' : '#ff7a3c';

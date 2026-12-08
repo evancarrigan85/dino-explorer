@@ -1,0 +1,130 @@
+// Life on the living globe (Evan, 7 Dec 2026: “For animals and species we should see timelines, branches etc”): every animal card of
+// the atlas and every member of the human family (app/public/data/life.json, made by scripts/export-content.mjs from content/animals,
+// data_hominins.js, the silhouettes, the fossil record and the verified papers). The globe pins each one's fossil sites where they lay
+// (Globe3D.tsx); here are the list of life at a moment, each with its span on a strip of time, the card of one animal, and its branch of
+// the family through time. Nothing here is new evidence: it is the old page's cards, said the same way.
+import { timeWords } from './Home';
+
+export interface Paper { key: string; a: string; n: number; y: number; t: string; j: string; d: string }
+export interface Life {
+  id: string; n: string; nick?: string; e: string; t: [number, number]; g: string; c: string; d: string; sz: string; hab?: string; l: string; f: string; k?: string; db?: string;
+  tx?: string; dis?: string; s: [number, number, string][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
+  p?: [string, number, number, number, string, number, string, string];   // picture, level (0 the animal, 1 one of its group, 2 a relative), w, h, artist, licence, shows, PhyloPic id
+  r?: [number, number, string, number, number, string];                 // fossils, dig sites, who named it, oldest and youngest rocks (Ma), its genus there
+}
+let LIFE: Promise<Life[]> | null = null;
+export const loadLife = () => LIFE || (LIFE = fetch(import.meta.env.BASE_URL + 'data/life.json').then(r => { if (!r.ok) throw new Error('life ' + r.status); return r.json() as Promise<Life[]>; })
+  .catch(e => { LIFE = null; throw e; }));
+// alive at a moment, with a little slack (2% of the age; as the old page's timeline allows a few pixels)
+export const alive = (x: Life, t: number) => { const pad = Math.max(0.004, t * 0.02); return t <= x.t[0] + pad && t >= x.t[1] - pad; };
+export const GROUP: Record<string, string> = { dino: 'Dinosaurs', bird: 'Birds', ptero: 'Pterosaurs', marine: 'Sea reptiles', croc: 'Crocodile line', reptile: 'Reptiles',
+  synapsid: 'Proto-mammals', mammal: 'Mammals', hominin: 'Human family', amphib: 'Amphibians', fish: 'Fishes', invert: 'Invertebrates', plant: 'Plants & fungi', micro: 'Microbes' };
+const DIET: Record<string, string> = { unknown: 'How it fed is unknown', sun: 'Makes its own food from sunlight', absorb: 'Breaks down dead matter', herb: 'Plant-eater', carn: 'Meat-eater',
+  omni: 'Eats both', pred: 'Predator', filter: 'Filter feeder' };
+const LIC: [string, string][] = [['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'], ['public domain', 'https://creativecommons.org/publicdomain/mark/1.0/'],
+  ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'], ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/']];
+// (made absolute: a url() inside a CSS variable is read against the stylesheet that uses it, which the built app keeps in assets/)
+export const silUrl = (k: string) => `url(${new URL(import.meta.env.BASE_URL + 'tiles/sil/p/' + k + '.png', document.baseURI).href})`;
+export const ago = (t: number) => t <= 0.00001 ? 'today' : timeWords(t).replace(/ ago$/, '');
+const short = (t: number) => t <= 0.00001 ? 'now' : t < 0.0117 ? Math.round(t * 1e6).toLocaleString('en') + ' yr' : t < 1 ? Math.round(t * 1000) + ' kyr' : (t < 10 ? +t.toFixed(1) : Math.round(t)) + ' Myr';
+export const best = (a: Life, b: Life) => (b.pn || 0) - (a.pn || 0) || a.n.localeCompare(b.n);
+export const pathOf = (x: Life) => x.c.split(' › ');
+
+/** an animal's picture: its PhyloPic silhouette (a mask, so it takes the page's colour), or its emoji */
+export function Sil({ x, size, className }: { x: Life; size: number; className?: string }) {
+  if (!x.p) return <span className={'lf-sil lf-emoji ' + (className || '')} style={{ width: size, height: size, fontSize: size * 0.72 }} role="img" aria-label={x.n}>{x.e}</span>;
+  const [k, , w, h] = x.p, sc = size / Math.max(w, h), u = silUrl(k);
+  return <span className={'lf-sil ' + (className || '')} role="img" aria-label={x.n} style={{ width: size, height: size }}>
+    <i style={{ width: w * sc, height: h * sc, WebkitMaskImage: u, maskImage: u }} /></span>;
+}
+
+/** what the Paleobiology Database holds of it (the old page's recLine, in words) */
+function recWords(x: Life) {
+  const r = x.r; if (!r) return null;
+  const [n, sites, attr, fa, la, g] = r, m = /^(.*?)\s+(\d{4})$/.exec(attr || '');
+  const rocks = la <= 0.0117 ? `in rocks from ${ago(fa)} old up to today` : fa < 1 ? `in rocks ${Math.round(fa * 1000)}–${Math.round(la * 1000)} thousand years old`
+    : `in rocks ${fa < 10 ? +fa.toFixed(1) : Math.round(fa)}–${la < 1 ? Math.round(la * 1000) + ' thousand' : (la < 10 ? +la.toFixed(1) : Math.round(la))} million years old`;
+  return <p className="lf-rec">The Paleobiology Database, where scientists record fossil finds, lists <b>{n === 1 ? 'one fossil' : n.toLocaleString('en') + ' fossils'}</b> of <i>{g}</i> from{' '}
+    <b>{sites === 1 ? 'a single dig site' : sites.toLocaleString('en') + ' dig sites'}</b>, {n >= 5 ? 'most of them ' : ''}{rocks}.
+    {m && <> It was named by {m[1].replace(/ et al\.$/, ' and colleagues')} in {m[2]}.</>}{' '}
+    <a href={`https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=${encodeURIComponent(g)}`} target="_blank" rel="noopener">See the record ↗</a></p>;
+}
+
+/** a strip of time from `from` (older, left) to `to`, with the moment marked: each row is one animal's span, cut where the strip ends */
+function strip(from: number, to: number) { const x = (t: number) => Math.max(0, Math.min(100, (from - t) / (from - to) * 100)); return x; }
+
+export function LifeList({ t, all, onPick, onClose }: { t: number; all: Life[] | null; onPick: (x: Life) => void; onClose: () => void }) {
+  if (!all) return <aside className="g3-info lf"><button className="x" onClick={onClose} aria-label="Close">✕</button><h2>Life at this moment</h2><p className="g3-note">Gathering the animals…</p></aside>;
+  const now = all.filter(x => alive(x, t)).sort(best);
+  const hw = Math.max(t * 0.3, t < 0.05 ? 0.02 : 1), from = t + hw, to = Math.max(0, t - hw), X = strip(from, to);
+  const groups = [...new Set(now.map(x => x.g))];
+  return <aside className="g3-info lf" aria-label="Life at this moment">
+    <button className="x" onClick={onClose} aria-label="Close">✕</button>
+    <h2>Life {t <= 0.00001 ? 'today' : timeWords(t)}</h2>
+    <p className="lf-sub">{now.length ? <>{now.length} of this atlas’s animals and plants lived then{groups.length > 1 ? <>: {groups.map(g => GROUP[g] || g).join(', ').toLowerCase()}</> : null}. Best known first: the most fossils for the length of its life.</> : 'None of this atlas’s animals is known from this moment.'}</p>
+    {now.length > 0 && <div className="lf-axis" aria-hidden="true"><span>{short(from)}</span><span>{short(to)}</span></div>}
+    <ol className="lf-list">{now.map(x => { const a = X(x.t[0]), b = X(x.t[1]);
+      return <li key={x.id}><button onClick={() => onPick(x)} title={x.n + ' — ' + x.l}>
+        <Sil x={x} size={34} /><span className="lf-name">{x.n}<small>{GROUP[x.g] || x.g} · {x.l}</small></span>
+        <span className="lf-track"><span className={'lf-bar' + (x.t[0] > from ? ' more-old' : '') + (x.t[1] < to ? ' more-new' : '')} style={{ left: a + '%', width: Math.max(1.5, b - a) + '%' }} /><span className="lf-now" style={{ left: X(t) + '%' }} /></span>
+      </button></li>; })}</ol>
+    {now.length > 0 && <p className="g3-note">Each bar is when it lived, on a strip from {ago(from)} to {to <= 0.00001 ? 'today' : ago(to)} ago; the line is this moment. Its fossil sites are pinned on the globe where they lay.</p>}
+  </aside>;
+}
+
+export function LifeCard({ x, t, onBranch, onSite, onBack, onClose }: { x: Life; t: number; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void }) {
+  const path = pathOf(x), here = alive(x, t);
+  const lv = x.p ? x.p[1] : 0;
+  return <aside className="g3-info lf lf-card" aria-label={x.n}>
+    <button className="x" onClick={onClose} aria-label="Close">✕</button>
+    {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
+    <div className="lf-hero"><Sil x={x} size={108} /></div>
+    <h2>{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
+    <div className="lf-chips"><span>{GROUP[x.g] || x.g}</span><span>{DIET[x.d] || x.d}</span>{x.per && !x.hom && <span>{x.per[0].toUpperCase() + x.per.slice(1)}</span>}</div>
+    <p className="lf-lived"><b>{x.l}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
+    <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
+    <p>{x.f}</p>
+    {(x.k || x.r) && <><h3>How do we know?</h3>{x.k && <p>{x.k}</p>}{recWords(x)}</>}
+    {x.db && <><h3>Still argued</h3><p>{x.db}</p></>}
+    <h3>Its branch of the family</h3>
+    <nav className="lf-path" aria-label="Its family, from the widest group to the narrowest">{path.map((p, i) => <button key={i} onClick={() => onBranch(path.slice(0, i + 1).join(' › '))}>{p}</button>)}</nav>
+    {x.tx && <p className="g3-note">In the scientists’ terms: {x.tx}</p>}
+    <h3>Where its fossils were found</h3>
+    <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span></li>)}</ul>
+    {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
+    {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{r.a}{r.n > 1 ? (r.n > 2 ? ' et al.' : ' & co.') : ''} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}
+    {x.p && <p className="g3-note lf-credit">{lv === 2 ? <>This is the outline of a relative, <i>{x.p[6]}</i>: there is no free drawing of {x.n} itself yet. </> : lv === 1 ? <>This is one member of the group, <i>{x.p[6]}</i>. </> : null}
+      Silhouette by <a href={'https://www.phylopic.org/images/' + x.p[7]} target="_blank" rel="noopener">{x.p[4] || 'an unnamed artist'}</a>{' '}
+      (<a href={(LIC[x.p[5]] || LIC[0])[1]} target="_blank" rel="noopener">{(LIC[x.p[5]] || LIC[0])[0]}</a>), from PhyloPic.</p>}
+  </aside>;
+}
+
+/** one branch of the family through time: every member in this atlas as a bar, oldest at the top, the moment as a line; its narrower branches below */
+export function Branch({ path, all, t, sel, onPick, onBranch, onBack, onClose }: { path: string; all: Life[]; t: number; sel?: string; onPick: (x: Life) => void; onBranch: (p: string) => void; onBack?: () => void; onClose: () => void }) {
+  const parts = path.split(' › '), list = all.filter(x => x.c === path || x.c.startsWith(path + ' › ')).sort((a, b) => b.t[0] - a.t[0] || b.t[1] - a.t[1]);
+  if (!list.length) return null;
+  const t0 = Math.max(...list.map(x => x.t[0])), t1 = Math.min(...list.map(x => x.t[1])), span = Math.max(t0 - t1, 0.001);
+  // ancient times squeezed, recent ones given room, as on the old page's kin chart (a square root), within this branch's own span
+  const X = (v: number) => 100 * (1 - Math.sqrt(Math.max(0, Math.min(1, (v - t1) / span))));
+  const kids = new Map<string, number>(); for (const x of list) { const q = x.c.split(' › '); if (q.length > parts.length) kids.set(q[parts.length], (kids.get(q[parts.length]) || 0) + 1); }
+  const ticks: number[] = []; for (const v of [t0, 500, 300, 200, 100, 66, 50, 20, 10, 5, 2, 1, 0.1, 0.01, t1]) if (v <= t0 && v >= t1 && (!ticks.length || X(v) - X(ticks[ticks.length - 1]) >= 15)) ticks.push(v);
+  const now = list.filter(x => alive(x, t)).length;
+  return <aside className="g3-info lf lf-branch" aria-label={parts[parts.length - 1] + ' through time'}>
+    <button className="x" onClick={onClose} aria-label="Close">✕</button>
+    {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
+    <nav className="lf-path up" aria-label="Wider branches">{parts.slice(0, -1).map((p, i) => <button key={i} onClick={() => onBranch(parts.slice(0, i + 1).join(' › '))}>{p}</button>)}</nav>
+    <h2>{parts[parts.length - 1]} through time</h2>
+    <p className="lf-sub">{list.length} in this atlas, from {ago(t0)} to {t1 <= 0.00001 ? 'today' : ago(t1) + ' ago'}{now ? ` · ${now} alive at this moment` : ' · none alive at this moment'}. Tap one to go to its time.</p>
+    {kids.size > 0 && <div className="lf-kids" aria-label="Narrower branches">{[...kids].sort((a, b) => b[1] - a[1]).map(([k, n]) => <button key={k} onClick={() => onBranch(path + ' › ' + k)}>{k} <small>{n}</small></button>)}</div>}
+    <div className="lf-chart">
+      <div className="lf-ticks" aria-hidden="true">{ticks.map(v => <i key={v} style={{ left: X(v) + '%' }}>{short(v)}</i>)}</div>
+      <div className="lf-rows">
+        {t <= t0 + 0.02 * t0 && t >= t1 - 0.02 * t0 && <span className="lf-cur" style={{ left: `calc(var(--lf-l) + (100% - var(--lf-l)) * ${X(t) / 100})` }} />}
+        {list.map(x => <button key={x.id} className={(alive(x, t) ? 'now' : '') + (sel === x.id ? ' sel' : '')} onClick={() => onPick(x)} title={x.n + ' — ' + x.l}>
+          <Sil x={x} size={22} /><span className="lf-nm">{x.n}</span>
+          <span className="lf-track"><span className="lf-bar" style={{ left: X(x.t[0]) + '%', width: Math.max(1.2, X(x.t[1]) - X(x.t[0])) + '%' }} /></span></button>)}
+      </div>
+    </div>
+    <p className="g3-note">Oldest at the top. The strip squeezes the deep past so the recent can be read; the gold line is this moment. A branch here is a group on this atlas’s cards, not every animal that ever lived in it.</p>
+  </aside>;
+}

@@ -291,8 +291,16 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': the living globe puts its moments where there is room (beside the dial’s zoom on a short wide screen, above the dial on a phone)', mob
       ? await p.locator('.g3-time > .g3-moments').count() === 1 && await p.locator('.td-mid').count() === 0
       : await p.locator('.td-zoom .td-mid .g3-moments.g3-inrow').count() === 1 && await p.locator('.g3-moments').count() === 1);
+    ok(dev + ': the living globe offers the life of the moment', await p.locator('.g3-lifebtn').isVisible());
+    // the layer switches: one button opens a panel of them, each with a line on what it shows, on screen; Escape closes it
+    await p.click('.g3-laybtn'); await p.waitForTimeout(200);
+    const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('button')];
+      return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks') }; });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
     ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));
     if (dev === 'desktop') {
+      const layer = async w => { if (!(await p.locator('.g3-layers').count())) await p.click('.g3-laybtn'); await p.locator('.g3-layers').getByRole('button', { name: w, exact: true }).click(); };
       const ev = await p.evaluate(() => { const W = window.WorldMap, at = (c, lat, lon) => { if (!c) return 0; const d = c.getContext('2d').getImageData(Math.round((lon + 180) * 2), Math.round((90 - lat) * 2), 1, 1).data; return d[3]; };
         const i21 = W.globeLayers(0.021, 720, 360, null).ice, i0 = W.globeLayers(0, 720, 360, null).ice, c66 = W.globeCells(66);
         return { scand21: at(i21, 64, 15), canada21: at(i21, 58, -90), scand0: at(i0, 64, 15), cells: c66 && c66.n, noCap252: c66 && W.globeCells(66).caps.s === 0 }; });
@@ -305,22 +313,55 @@ srv.listen(0, '127.0.0.1', async () => {
       const pk = await p.locator('.g3-pick').innerText().catch(() => ''), doi = await p.locator('.g3-pick .src a').first().getAttribute('href').catch(() => '');
       ok('the living globe: an impact’s card says what it was, when, and the paper that dates it', /An impact/.test(pk) && /million years ago/.test(pk) && /How we know/.test(pk) && /^https:\/\/doi\.org\/10\./.test(doi || ''), pk.replace(/\s+/g, ' ').slice(0, 200));
       await p.locator('.g3-pick .x').click();
-      await p.locator('.g3-layers button', { hasText: /^Names$/ }).click(); await p.waitForTimeout(300);
+      await layer('Names'); await p.waitForTimeout(300);
       const off = await p.evaluate(() => window.__globe3d.marks());
       ok('the living globe: the Names switch takes the names away and leaves the places', !off.shown.includes('North America') && off.shown.includes('Chicxulub impact'), JSON.stringify(off.shown));
-      await p.locator('.g3-layers button', { hasText: /^Names$/ }).click();
+      await layer('Names'); await p.keyboard.press('Escape');
+      // life: the animals alive at the moment pinned at their fossil sites where they lay; the list (best known first, each with its span), an animal's
+      // card (how we know, the fossil record, its family, where it was found, its picture credited), its branch through time, and a member from another time
+      const lf = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.life.length > 10 && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
+      ok('the living globe pins the fossil sites of the animals alive 66 million years ago, Tyrannosaurus among them', lf.life.length > 10 && lf.life.includes('Tyrannosaurus rex'), JSON.stringify(lf.life.slice(0, 12)));
+      await p.locator('.g3-lifebtn').click();
+      const lrows = await p.locator('.lf-list li').count(), lnames = await p.locator('.lf-list .lf-name').allInnerTexts(), lbars = await p.locator('.lf-list .lf-bar').count();
+      ok('the living globe lists life at the moment, best known first, each with its span on a strip of time', lrows > 10 && lbars === lrows && lnames.some(n => /Tyrannosaurus rex/.test(n)), lnames.slice(0, 5).join(' | '));
+      await p.locator('.lf-list button', { hasText: 'Tyrannosaurus rex' }).click();
+      const lcard = await p.locator('.lf-card').innerText(), lsel = await p.evaluate(() => window.__globe3d.marks().lifeSel);
+      ok('the living globe: an animal’s card says when it lived, how we know (with the fossil record), its family and where it was found, credits its picture, and picks out its pins',
+        /68–66 MYA/.test(lcard) && /How do we know/i.test(lcard) && /Paleobiology Database/.test(lcard) && /Hell Creek/.test(lcard) && /PhyloPic/.test(lcard) && /doi:10\./.test(lcard) && lsel === 'tyrannosaurus-rex'
+        && await p.locator('.lf-path button', { hasText: 'Theropods' }).count() === 1, lcard.slice(0, 160) + ' ' + lsel);
+      await p.locator('.lf-path button', { hasText: 'Theropods' }).click();
+      const lbr = await p.locator('.lf-branch').innerText(), lbrRows = await p.locator('.lf-rows button').count();
+      ok('the living globe: a branch of the family through time, every member on the cards as a bar, and its narrower branches', /Theropods through time/.test(lbr) && lbrRows > 30
+        && await p.locator('.lf-kids button', { hasText: 'Tyrannosaurs' }).count() === 1, lbr.slice(0, 120));
+      await p.locator('.lf-rows button', { hasText: /^Allosaurus$/ }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() > 140, null, { timeout: 240000 }).catch(() => {});
+      const lat = await p.evaluate(() => window.__globe3d.t()), lac = await p.locator('.lf-card h2').innerText().catch(() => '');
+      const lm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.life.includes('Allosaurus') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe: a member of the branch from another time takes the globe to its time, opens its card and pins its sites', lat >= 145 && lat <= 155 && lac === 'Allosaurus' && !!lm
+        && /alive at this moment/.test(await p.locator('.lf-card').innerText()), lat + ' ' + lac);
+      await p.locator('.lf-card .x').click();
+      await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       // a working model: the plate model's blocks, where they were heading, the fossil finds of the moment, and a card for any place
-      for (const w of ['Plates', 'Plate motion', 'Fossil finds']) await p.locator('.g3-layers button', { hasText: new RegExp('^' + w + '$') }).click();
+      for (const w of ['Plates', 'Plate motion', 'Fossil finds', 'Climate rocks']) await layer(w);
+      await p.keyboard.press('Escape');
       const mk = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.finds > 0 && m; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
       const legend = await p.locator('.g3-legend').innerText().catch(() => '');
       ok('the living globe as a model: the plate model’s blocks 66 million years ago, where each was heading (India fastest, over 10 cm a year), the fossil finds of the moment where they lay, each named in the legend',
         mk && mk.plates > 20 && mk.arrows > 100 && mk.fastest > 10 && mk.fastest < 30 && mk.finds > 100 && /blocks of the plate model/.test(legend) && /cm a year/.test(legend) && /Paleobiology Database/.test(legend), JSON.stringify(mk) + ' ' + legend.slice(0, 120));
+      // the climate rocks (Boucot, Chen & Scotese 2013): a symbol at each rock of the moment, where it lay, counted by kind in the legend with its paper
+      const rk = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.rocks > 0 && m.rocks; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => 0);
+      const rleg = await p.locator('.g3-legend .lg-rocks').innerText().catch(() => ''), rdoi = await p.locator('.g3-legend .lg-rocks a').getAttribute('href').catch(() => '');
+      ok('the living globe: the climate rocks of 66 million years ago where they lay, coal and salt counted in the legend, with the paper they come from',
+        rk > 300 && /coal \d+/.test(rleg) && /salt or desert crust \d+/.test(rleg) && /Boucot/.test(rleg) && rdoi === 'https://doi.org/10.2110/sepmcsp.11', rk + ' ' + rleg.replace(/\s+/g, ' ') + ' ' + rdoi);
       const lp = await p.evaluate(() => window.__globe3d.landPoint());
       if (lp) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), lp);
       await p.waitForFunction(() => /Block \d+/.test((document.querySelector('.g3-info') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {});
       const card = await p.locator('.g3-info').innerText().catch(() => '');
       ok('the living globe: a tap on land or shelf says where that ground lay and lies today, its height and source, its plate block and speed, and its fossil finds',
         /today this ground is at/.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
+      ok('the living globe: the place card says what the climate rocks within 600 km of where that ground lay record', /Climate rocks/i.test(card) && /Boucot, Chen & Scotese 2013, within 600 km/.test(card)
+        && (/\(\d+\): /.test(card) || /None of this age mapped within 600 km/.test(card)), card.replace(/\s+/g, ' ').slice(-300));
       // “Where was my town?”: follow the ground just tapped, then choose a town; its pin, its path over 540 million years and its card
       await p.locator('.g3-info .link', { hasText: 'Follow this ground' }).click();
       const fol = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
@@ -352,7 +393,7 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe shows today’s ridges and valleys from the shaded relief, at full strength today', rel.loaded && rel.w[1] === 1, JSON.stringify(rel));
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();

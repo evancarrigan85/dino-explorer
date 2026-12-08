@@ -18,9 +18,15 @@ and a slider, 540 Ma to today. Then a working model (Evan: “really functioning
 switches, the plate model's blocks and seams, where each was heading (cm a year), the fossil finds of the moment, ▶ through time,
 a card for any place tapped, materials by ground. Then (“proceed to build it out”) the atlas's names and places on it: continents and oceans of
 each age, the paintings' real places (each opens its painting), every eruption and impact with its papers. And “Where was my town?”: a town's ground followed back
-over 540 million years, with what lay there and how far the plate carried it. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything. Next, if he
-likes it: labels and pins on it (the engine's names and sites), the step into a site, a phone speed budget measured on a real
-phone, and sharper coasts and colour (the colours are 1° cells spread out; only the coast mask is fine).
+over 540 million years, with what lay there and how far the plate carried it. Then (“make sure the textures are high quality … feature parity
+and beyond … timelines, branches … a full time scale slider … a zooming dial”): the time dial over all 4,567 million years, the globe before
+540 Ma (the plate model's land, flat; Snowball Earth; before 1.8 Ga only the sea, said), smooth cubic reading of heights, colours and coasts,
+today's real shaded relief for the last 2 Myr, mipmapped layers; and life — every animal card pinned at its fossil sites where they lay,
+the life of each moment with its spans, the card with how we know and its papers, and its branch of the family through time. Then the
+climate rocks (Boucot et al. 2013) where they lay, in the legend and the place card, and the switches gathered into one Layers panel.
+Still to come on it, in order: the old map's other layers (rivers and lakes, cities and empires), the climate cartouche
+(temperature, sea level, sea over the continents), a proper family tree (`data_trees.js`) beside the branch chart, the step into a site,
+and a phone speed budget measured on a real phone. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything.
 
 **30 Nov, later: the Denver test and the eyeroll review** (Evan: run the deeper survey “but also consider that view in an
 eyeroll review of the project”). Report: https://claude.ai/artifact/Y4mMMR7tkffgkNpziKArb1. Seven projects (Before Us,

@@ -3,3 +3,4 @@ dist/
 src/content/*.json
 public/sil/
 preview/
+public/data/
