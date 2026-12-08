@@ -337,8 +337,8 @@ srv.listen(0, '127.0.0.1', async () => {
       const rng = await p.waitForFunction(() => window.__globe3d.marks().range, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       const rtx = await p.locator('.lf-range').innerText().catch(() => '');
       ok('the living globe: an animal’s card shades where its fossils have been dug up, carried to this moment, and says what the area is and is not',
-        !!rng && rng.id === 'tyrannosaurus-rex' && rng.t === 66 && rng.placed === rng.cells && rng.cells >= 15 && rng.digs >= 30
-        && new RegExp('gold area on the globe is where its fossils have been dug up: ' + rng.digs + ' dig sites in the Paleobiology Database').test(rtx)
+        !!rng && rng.id === 'tyrannosaurus-rex' && rng.t === 66 && rng.placed === rng.cells + rng.sites && rng.sites === 4 && rng.cells >= 15 && rng.digs >= 30
+        && new RegExp('gold area on the globe is where its fossils have been dug up: the places below and ' + rng.digs + ' dig sites in the Paleobiology Database').test(rtx)
         && /about 250 km round it/.test(rtx) && /not all of where it lived/.test(rtx) && /of the 82 dig sites/.test(rtx), JSON.stringify(rng) + ' ' + rtx.slice(0, 200));
       // the family tree: from the card, the tree it hangs on with its own branch opened and the animal picked out; another tree one tap away; back to the card
       const tgo = await p.waitForSelector('.lf-treego button', { timeout: 30000 }).then(() => p.locator('.lf-treego').innerText(), () => '');
@@ -368,8 +368,8 @@ srv.listen(0, '127.0.0.1', async () => {
         && /alive at this moment/.test(await p.locator('.lf-card').innerText()), lat + ' ' + lac);
       const arng = await p.waitForFunction(() => { const r = window.__globe3d.marks().range; return r && r.id === 'allosaurus' && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.locator('.lf-card .x').click();
-      const gone = await p.waitForFunction(() => window.__globe3d.marks().range === null, null, { timeout: 20000 }).then(() => true, () => false);
-      ok('the living globe: the area follows the chosen animal to its own time, and goes when its card closes', !!arng && arng.t === lat && arng.placed >= 20 && gone, JSON.stringify(arng) + ' ' + gone);
+      const rgone = await p.waitForFunction(() => window.__globe3d.marks().range === null, null, { timeout: 20000 }).then(() => true, () => false);
+      ok('the living globe: the area follows the chosen animal to its own time, and goes when its card closes', !!arng && arng.t === lat && arng.placed >= 20 && rgone, JSON.stringify(arng) + ' ' + rgone);
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       // a working model: the plate model's blocks, where they were heading, the fossil finds of the moment, and a card for any place

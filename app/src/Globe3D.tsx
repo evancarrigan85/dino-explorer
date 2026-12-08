@@ -898,24 +898,26 @@ export function Globe3D() {
     };
     // life: the chosen animal (its pins named and brought forward) and a turn to one of its sites, where it lay at this moment
     const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); setRange(cur); kick(300); } };
-    // where the chosen animal is known from (app/public/data/ranges.json, from tiles/finds: the dig sites that list its genus, in half-degree cells
-    // of today's map): each tied to its plate at its rock's age and carried to this moment, and a soft area painted round it, reaching about
+    // where the chosen animal is known from (the places on its card, and app/public/data/ranges.json, from tiles/finds: the dig sites that list its
+    // genus, in half-degree cells of today's map): each tied to its plate at its rock's age and carried to this moment, and a soft area painted round it, reaching about
     // RANGE_KM from a lone dig, and further, and joined up, where digs lie close together. Drawn only while the animal is alive at the moment.
-    const RNG: { d: Ranges | null; key: string; info: { id: string; t: number; cells: number; placed: number; digs: number } | null } = { d: null, key: '', info: null };
+    const RNG: { d: Ranges | null; key: string; info: { id: string; t: number; sites: number; cells: number; placed: number; digs: number } | null } = { d: null, key: '', info: null };
     const rgrad = rctx.createRadialGradient(0, 0, 0, 0, 0, 1); rgrad.addColorStop(0, 'rgba(255,255,255,1)'); rgrad.addColorStop(1, 'rgba(255,255,255,0)');
     const setRange = (b: Built) => {
       const x = LIFE.sel && LIFE.all ? LIFE.all.find(y => y.id === LIFE.sel) || null : null, r = x && RNG.d ? RNG.d[x.id] : null;
-      if (!x || !r || !alive(x, b.t) || b.t > W.MAXT) { RNG.key = ''; RNG.info = null; if (range.visible) { range.visible = false; kick(200); } return; }
+      if (!x || !RNG.d || !(r || x.s.length) || !alive(x, b.t) || b.t > W.MAXT) { RNG.key = ''; RNG.info = null; if (range.visible) { range.visible = false; kick(200); } return; }
       const key = x.id + '@' + b.t; if (key === RNG.key) return; RNG.key = key;
       rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.globalCompositeOperation = 'source-over'; rctx.fillStyle = '#000'; rctx.fillRect(0, 0, RW, RH);
       rctx.globalCompositeOperation = 'lighter'; rctx.fillStyle = rgrad;
       const K = 2 * RANGE_KM / 111.2 * RH / 180; let placed = 0;   // the gradient's reach, in pixels of latitude: a lone dig reads one half at RANGE_KM
-      r.c.forEach((c, j) => { const ll = W.locate(att('r:' + x.id + ':' + j, c[0], c[1], c[2]), b.t); if (!ll) return; placed++;
+      // the places on its card (where its pins are, tied at its own oldest age) and the database's digs (each at its rock's age)
+      const at = [...x.s.map((st, i) => att('a:' + x.id + ':' + i, st[0], st[1], x.t[0])), ...(r ? r.c.map((c, j) => att('r:' + x.id + ':' + j, c[0], c[1], c[2])) : [])];
+      at.forEach(a => { const ll = W.locate(a, b.t); if (!ll) return; placed++;
         const px = (ll[0] + 180) / 360 * RW, py = (90 - ll[1]) / 180 * RH, sx = 1 / Math.max(0.06, Math.cos(ll[1] * Math.PI / 180));
         for (const ox of [-RW, 0, RW]) { const cx = px + ox; if (cx + K * sx < 0 || cx - K * sx > RW) continue;
           rctx.setTransform(sx * K, 0, 0, K, cx, py); rctx.fillRect(-1, -1, 2, 2); } });   // (an ellipse on the map: a circle on the ground)
       rctx.setTransform(1, 0, 0, 1, 0, 0); rtex.needsUpdate = true;
-      range.visible = placed > 0; RNG.info = { id: x.id, t: b.t, cells: r.c.length, placed, digs: r.n }; kick(300); };
+      range.visible = placed > 0; RNG.info = { id: x.id, t: b.t, sites: x.s.length, cells: r ? r.c.length : 0, placed, digs: r ? r.n : 0 }; kick(300); };
     const lifeSite = (x: Life, i: number) => { if (!cur) return; const st = x.s[i]; if (!st) return; const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), cur.t); if (!ll) return;
       const v = vOf(ll[0], ll[1]); touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: v.clone().add(new THREE.Vector3(0, 0.08, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1200, d: camera.position.length() };
       U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
@@ -1251,8 +1253,8 @@ export function Globe3D() {
         Database for the length of its life), and each card says how we know, what is still argued, and the papers. A branch of the family
         shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The family trees are the
         atlas map’s, with the papers they follow listed under each; a branch’s time comes from the animals on it in this atlas, so the
-        branch itself can be older than its oldest card. <b>Where it is known from:</b> an open card shades, in gold, the dig sites the
-        Paleobiology Database lists for its genus with rock of its time, each tied to its plate at its rock’s age and carried to this moment,
+        branch itself can be older than its oldest card. <b>Where it is known from:</b> an open card shades, in gold, the places on its card and the dig
+        sites the Paleobiology Database lists for its genus with rock of its time, each tied to its plate at its rock’s age and carried to this moment,
         with about {RANGE_KM} km round each (this atlas’s choice), joined where digs lie close. It is where the animal has been found, not a
         map of where it lived; this atlas’s copy of the database keeps the first three kinds listed at each dig, so it misses some of the
         digs of an animal found with many others, and the card says how many. The outlines are from

@@ -94,12 +94,12 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     {tree && onTree && <p className="lf-treego"><button className="link" onClick={onTree}>Its family tree: {tree[1]}, on {tree[0].title.replace(/^The /, 'the ')} →</button></p>}
     {x.tx && <p className="g3-note">In the scientists’ terms: {x.tx}</p>}
     <h3>Where its fossils were found</h3>
-    {range && <p className="lf-range"><i className="lf-swatch" aria-hidden="true" />{here
-      ? <>The gold area on the globe is where its fossils have been dug up: {range.n === 1 ? 'one dig site' : range.n + ' dig sites'} in the Paleobiology Database, each shown where it lay at this moment, with about {rangeKm} km round it.</>
-      : <>At its own time, a gold area on the globe shows where its fossils have been dug up ({range.n === 1 ? 'one dig site' : range.n + ' dig sites'} in the Paleobiology Database).</>}
+    {range !== undefined && x.s.length > 0 && <p className="lf-range"><i className="lf-swatch" aria-hidden="true" />{here
+      ? <>The gold area on the globe is where its fossils have been dug up: {range ? <>the places below and {range.n === 1 ? 'one dig site' : range.n + ' dig sites'} in the Paleobiology Database</> : 'the places below'}, each shown where it lay at this moment, with about {rangeKm} km round it.</>
+      : <>At its own time, a gold area on the globe shows where its fossils have been dug up.</>}
       {' '}That is where it is known from, not all of where it lived: fossils turn up only where rock of its time survived and someone looked. The area takes in land and sea alike.
-      {range.of > range.n && <> {range.of - range.n} more of the {range.of} dig sites the database lists for it are not drawn yet: this atlas’s copy keeps only the first three kinds found at each dig.</>}</p>}
-    {range === null && !x.hom && <p className="lf-range g3-note">No dig site in this atlas’s copy of the Paleobiology Database lists it by name, so no area is drawn for it.</p>}
+      {range && range.of > range.n && <> {range.of - range.n} more of the {range.of} dig sites the database lists for it are not drawn yet: this atlas’s copy keeps only the first three kinds found at each dig.</>}
+      {!range && !x.hom && <> No dig site in this atlas’s copy of the Paleobiology Database lists it by name.</>}</p>}
     <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span></li>)}</ul>
     {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
     {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{r.a}{r.n > 1 ? (r.n > 2 ? ' et al.' : ' & co.') : ''} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}

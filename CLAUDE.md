@@ -446,7 +446,7 @@ builds, passes the checks and has been looked at.
   longest branch path that holds the card's group), the tree opens with that branch unfolded and the animal picked out — the trunk down in gold,
   side branches indented, each branch's new feature (＋), its members' span as a bar with the moment marked (from the cards on it, as the tree
   says), groups no branch names folded under an `auto` branch, links to the other trees; **where it is known from** (Evan, 8 Dec 2026: “clicking an icon of a finding should enable an estimated range of the
-  creature”): an open card shades in gold every dig site `tiles/finds` lists for its genus with rock of its time (`app/public/data/ranges.json`,
+  creature”): an open card shades in gold the places on the card (where its pins are) and every dig site `tiles/finds` lists for its genus with rock of its time (`app/public/data/ranges.json`,
   from `export-content.mjs`: half-degree cells, each with its rock's age), each tied to its plate at that age and carried to the moment, about
   `RANGE_KM` (250 km) round a lone dig and joined where digs crowd (`setRange`: additive soft discs on a plate-carrée canvas, the edge at one
   half, drawn by a second pass over the same sphere, `RANGE_FS`, because the ground's shader has no texture unit to spare), only while the
