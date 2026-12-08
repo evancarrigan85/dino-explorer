@@ -237,32 +237,40 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
     centre: centre.normalize(), t, sl: 0, deep: { mask, mapped: d.mapped }, water: null, lakes: [], wn: null };
 }
 type Region = { polys: [number, number][][]; color: string };
+// how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
+const PARTS: Record<string, number> = {}; let partT = 0;
+const part = (name?: string) => { const now = performance.now(); if (name) PARTS[name] = Math.round(now - partT); partT = now; };
 function build(W: Engine, t: number, mw: number, regions: Region[] | null = null): Built | null {
   if (t > 540) return buildDeep(W, t, mw);
-  const cells = W.globeCells(t); if (!cells) return null;
+  for (const k in PARTS) delete PARTS[k]; part();
+  const cells = W.globeCells(t); if (!cells) return null; part('cells');
   const { n, P, E, look, caps, fam, V, LA, LO, U, finds, slice } = cells as { n: number; P: Float32Array; E: Float32Array; look: (string | null)[]; caps: { s: number; n: number; ss: number; sn: number };
     fam: Int16Array; V: Float32Array; LA: Float32Array; LO: Float32Array; U: Uint8Array; finds: number[][] | undefined | null; slice: number };
   const best = new Float32Array(GW * GH), cellAt = new Int32Array(GW * GH).fill(-1);   // the nearest cell under each grid point
   const ws = new Float32Array(GW * GH), es = new Float32Array(GW * GH), lw = new Float32Array(GW * GH), cr = new Float32Array(GW * GH * 3);
   const S = 0.62, R = 3;                                 // spread of each cell, in grid steps (half degrees)
+  const KH = 2 * S * S * 4, KC = 2 * 1.5 * 1.5, RX = Math.ceil(R / 0.15), EX = new Float64Array(2 * RX + 1), EXC = new Float64Array(2 * RX + 1);
   let cx = 0, cy = 0, cz = 0;
   for (let i = 0; i < n; i++) {
     const e = E[i]; if (e !== e) continue;
     const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
     const lat = Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, lon = Math.atan2(y, x) * 180 / Math.PI;
     const gy = (lat + 90) * 2 - 0.5, gx = (lon + 180) * 2 - 0.5, cl = Math.max(0.15, Math.cos(lat * Math.PI / 180));
-    const rx = Math.ceil(R / cl), col = e >= 0 ? LOOK[look[i] || 'bare'] || LOOK.bare : null;
+    const rx = Math.min(RX, Math.ceil(R / cl)), col = e >= 0 ? LOOK[look[i] || 'bare'] || LOOK.bare : null;
     if (e >= 0) { cx += x; cy += y; cz += z; }
-    for (let dy = -R; dy <= R; dy++) {
-      const yy = Math.round(gy) + dy; if (yy < 0 || yy >= GH) continue;
+    const x0 = Math.round(gx), y0 = Math.round(gy);
+    for (let dx = -rx; dx <= rx; dx++) { const ddx = (x0 + dx - gx) * cl, q = ddx * ddx; EX[dx + RX] = Math.exp(-q / KH); EXC[dx + RX] = Math.exp(-q / KC); }   // (a Gaussian is a row's
+    for (let dy = -R; dy <= R; dy++) {                                                                                                      //  weight times a column's)
+      const yy = y0 + dy; if (yy < 0 || yy >= GH) continue;
+      const ddy = yy - gy, ey = Math.exp(-ddy * ddy / KH), eyc = Math.exp(-ddy * ddy / KC), row = yy * GW;
       for (let dx = -rx; dx <= rx; dx++) {
-        const xr = Math.round(gx) + dx, xx = ((xr % GW) + GW) % GW;
-        const ddx = (xr - gx) * cl, ddy = yy - gy, d2 = ddx * ddx + ddy * ddy, w = Math.exp(-d2 / (2 * S * S * 4)), wc = Math.exp(-d2 / (2 * 1.5 * 1.5));
-        const k = yy * GW + xx; if (w >= 0.01) { ws[k] += w; es[k] += w * e; if (w > best[k]) { best[k] = w; cellAt[k] = i; } }
+        const xx = (((x0 + dx) % GW) + GW) % GW, w = EX[dx + RX] * ey, wc = EXC[dx + RX] * eyc;
+        const k = row + xx; if (w >= 0.01) { ws[k] += w; es[k] += w * e; if (w > best[k]) { best[k] = w; cellAt[k] = i; } }
         if (col && wc >= 0.01) { lw[k] += wc; cr[k * 3] += wc * col[0]; cr[k * 3 + 1] += wc * col[1]; cr[k * 3 + 2] += wc * col[2]; }
       }
     }
   }
+  part('splat');
   const W0 = 0.35, DEEP = -4300;                         // where no map has ground: the open ocean, at a typical depth
   const hd = new Float32Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
   for (let r = 0; r < 10; r++) for (const row of [r, GH - 1 - r]) {   // the rows within 5° of a pole, eased towards one value (see evenPoles)
@@ -295,12 +303,12 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   const pl = new THREE.DataTexture(pd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   pl.wrapS = THREE.RepeatWrapping; pl.magFilter = pl.minFilter = THREE.LinearFilter; pl.generateMipmaps = false; pl.needsUpdate = true;
   // the motion: one arrow for each patch of about 6°, from the cell nearest its middle; mm a year = km per million years
-  const bins = new Map<string, [number, number]>(), arrows: Arrow[] = []; let fastest = 0;
+  const bins = new Map<number, [number, number]>(), arrows: Arrow[] = []; let fastest = 0;
   for (let i = 0; i < n; i++) {
     if (E[i] !== E[i]) continue;
     const z = P[i * 3 + 2], lat = Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, lon = Math.atan2(P[i * 3 + 1], P[i * 3]) * 180 / Math.PI;
     const by = Math.floor((lat + 90) / 6), wl = 6 / Math.max(0.2, Math.cos(((by + 0.5) * 6 - 90) * Math.PI / 180)), bx = Math.floor((lon + 180) / wl);
-    const d = Math.hypot(lat + 90 - (by + 0.5) * 6, (lon + 180 - (bx + 0.5) * wl) * Math.cos(lat * Math.PI / 180)), key = by + ':' + bx, o = bins.get(key);
+    const d = Math.hypot(lat + 90 - (by + 0.5) * 6, (lon + 180 - (bx + 0.5) * wl) * Math.cos(lat * Math.PI / 180)), key = by * 1000 + bx, o = bins.get(key);
     if (!o || d < o[1]) bins.set(key, [i, d]);
   }
   for (const [i] of bins.values()) {
@@ -309,16 +317,22 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     fastest = Math.max(fastest, cm); arrows.push({ p, v, cm, e: E[i] });
   }
   const fm = finds ? new Map<number, Find>(finds.map(([i, nn, sites, sea, coast, land]) => [i, { i, n: nn, sites, sea, coast, land }])) : finds;
-  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined);
+  part('grids');
+  const cw = Math.min(mw, 2048);                         // (the landscapes are softened, so 2,048 wide is all they need)
+  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw);
   // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
-  const cov = L.cover ? soften(L.cover, mw / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
+  part('layers');
+  const cov = L.cover ? soften(L.cover, L.cover.width / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
+  part('cover');
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
   // the waters: the biggest rivers only on a quick frame (the plates playing), down to the middle-sized on a full one (fewer on a phone)
   const wc = W.globeWaters ? W.globeWaters(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
+  part('waters');
   const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
+  part('pw'); const land = tex(L.land)!; part('pl'); const ice = tex(L.ice); part('pi'); const cover = tex(cov); part('pc');
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
-    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land: tex(L.land)!, ice: tex(L.ice), cover: tex(cov), centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
+    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land, ice, cover, centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
     water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist };
 }
 
@@ -876,7 +890,9 @@ export function Globe3D() {
       let x = wide ? -Math.round(Math.min(w * 0.06, 110)) : 0;
       const right = el.parentElement?.querySelector('.g3-right') as HTMLElement | null;
       if (wide && panelOn && right && right.offsetHeight > 40) { const R = right.offsetLeft - 16;
-        const Lc = [...(el.parentElement?.querySelectorAll('.g3-when, .g3-moments.g3-side') || [])].reduce((m, e) => Math.max(m, (e as HTMLElement).getBoundingClientRect().right - el.getBoundingClientRect().left), 0);
+        let Lc = 0; const x0 = el.getBoundingClientRect().left, rg = document.createRange();   // (where the words of the title's column end, not their boxes)
+        for (const e of el.parentElement?.querySelectorAll('.g3-when, .g3-moments.g3-side') || []) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
       const y = Math.round(dy);
       if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }
@@ -903,15 +919,20 @@ export function Globe3D() {
     const laterFinds = (b: Built) => { if (b.finds !== undefined) return; setTimeout(() => { if (!live || cur !== b) return; const c = W.globeCells(b.t); if (!c || c.finds === undefined) { laterFinds(b); return; }
       b.finds = c.finds ? new Map((c.finds as number[][]).map(([i, n, sites, sea, coast, land]) => [i, { i, n, sites, sea, coast, land }])) : null; setFinds(b); summary(b); kick(300); }, 400); };
     let quick = false;
+    // while a hand drags the dial, a quick moment is built at most every 1.5 builds' time, so the dial and the globe keep up with the hand
+    let pend = 0, lastEnd = 0, lastDur = 0;
     const show = (tt: number, q = false) => {
-      want = tt; quick = q; if (busy || !W) return; busy = true;
+      want = tt; quick = q; if (busy || pend || !W) return;
+      const wait = q ? lastEnd + lastDur * 1.5 - performance.now() : 0;
+      if (wait > 0) { pend = window.setTimeout(() => { pend = 0; show(want, quick); }, wait); return; }
+      busy = true;
       const go = () => {
         if (!live) return;
         const target = want, fast = quick, t0 = performance.now();
         if (target <= HIST_T && !HIST.asked) { HIST.asked = true; loadHist().then(d => { if (!live || !d) return; HIST.d = d; setHist(d); if (cur && cur.t <= HIST_T) show(cur.t); }); }
         const b = build(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target));
         if (!b) { setTimeout(go, 120); return; }
-        setMs(Math.round(performance.now() - t0)); PERF.builds.push([target, Math.round(performance.now() - t0)]);
+        lastEnd = performance.now(); lastDur = lastEnd - t0; setMs(Math.round(lastDur)); PERF.builds.push([target, Math.round(lastDur)]);
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
         const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setRange(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
@@ -1020,8 +1041,10 @@ export function Globe3D() {
         for (let i = 0; i < px.length; i += 4 * 7) if (px[i + 3] > 200) { n++; r += px[i]; gg += px[i + 1]; b += px[i + 2]; }
         const m = px.length / 4 / 7; return { lit: +(n / m).toFixed(3), rgb: n ? [r / n, gg / n, b / n].map(Math.round) : null, w, h }; },
       offset: () => view ? view.x1 : 0,
-      perf: () => ({ ...PERF, builds: PERF.builds.slice(), px: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
-        verts: earth.geometry.getAttribute('position').count }),
+      perf: () => ({ ...PERF, builds: PERF.builds.slice(), parts: { ...PARTS }, px: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
+        verts: earth.geometry.getAttribute('position').count, tex: cur ? { land: (cur.land.image as HTMLCanvasElement).width, cover: cur.cover ? (cur.cover.image as HTMLCanvasElement).width : 0 } : null }),
+      // as a hand dragging the dial asks: each moment quickly, one after another (show(t, true)); go(t): one moment in full
+      scrub: (ts: number[]) => { for (const x of ts) show(x, true); }, go: (x: number) => show(x),
       // n frames drawn now, the globe turning a little each time, and waited for: the time a frame takes, drawing included
       bench: (n: number) => { const g = renderer.getContext(), px = new Uint8Array(4), a = camera.position.clone(), t0 = performance.now();
         for (let i = 0; i < n; i++) { camera.position.copy(a).applyAxisAngle(new THREE.Vector3(0, 1, 0), (i + 1) * 0.01); frame(performance.now(), true); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }

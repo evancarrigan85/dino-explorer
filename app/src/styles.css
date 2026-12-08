@@ -654,6 +654,7 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3.carded .g3-right, .g3.carded .g3-right:has(.g3-info) { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); width: auto;
     max-height: clamp(200px, calc(var(--g3-foot, 300px) - 6px), 46%); justify-content: flex-end; gap: 4px; }
   .g3.carded.sheet-up .g3-right, .g3.carded.sheet-up .g3-right:has(.g3-info) { max-height: calc(100% - 56px); }
+  .g3.carded.sheet-up .g3-when { opacity: 0; transition: opacity 0.2s; }   /* (the raised card covers the title: none of it peeks out cut in half) */
   .g3.carded .g3-legend { display: none; }
   .g3-grip { display: block; flex: none; align-self: center; width: 88px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; }
   .g3-grip i { display: block; width: 44px; height: 5px; margin: 0 auto; border-radius: 3px; background: rgba(242, 234, 216, 0.7); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }

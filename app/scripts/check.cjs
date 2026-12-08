@@ -317,6 +317,16 @@ srv.listen(0, '127.0.0.1', async () => {
     // speed: the sphere's corners are shared (each height read once a corner), and nothing is drawn while nothing moves
     { await p.waitForTimeout(2500); const a = await p.evaluate(() => window.__globe3d.perf()); await p.waitForTimeout(1500); const c = await p.evaluate(() => window.__globe3d.perf());
       ok(dev + ': the living globe shares its sphere’s corners and draws no frames while nothing moves', a.verts < a.tris && c.frames === a.frames && c.frames > 0, JSON.stringify({ verts: a.verts, tris: a.tris, frames: [a.frames, c.frames], idle: c.idle })); }
+    // a hand dragging the dial through ten moments: they are not all built one after another (the dial would stall), the last one is, and
+    // letting go builds it in full
+    { const n0 = (await p.evaluate(() => window.__globe3d.perf())).builds.length;
+      await p.evaluate(() => window.__globe3d.scrub([65, 64, 63, 62, 61, 60, 59, 58, 57, 56]));
+      const n1 = (await p.evaluate(() => window.__globe3d.perf())).builds.length;
+      const last = await p.waitForFunction(() => { const b = window.__globe3d.perf().builds; return b[b.length - 1][0] === 56 && b; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
+      await p.evaluate(() => window.__globe3d.go(66));
+      await p.waitForFunction(() => { const b = window.__globe3d.perf().builds; return b[b.length - 1][0] === 66 && window.__globe3d.ready(); }, null, { timeout: 240000 }).catch(() => {});
+      ok(dev + ': dragging the dial through ten moments builds a few of them, not all ten, ending on the last; letting go builds it in full',
+        n1 - n0 <= 2 && last && last.length - n0 < 10 && await p.evaluate(() => window.__globe3d.t() === 66 && window.__globe3d.perf().tex.land >= 2048), JSON.stringify({ n0, n1, built: last && last.slice(n0).map(x => x[0]) })); }
     if (dev === 'desktop') {
       const layer = async w => { if (!(await p.locator('.g3-layers').count())) await p.click('.g3-laybtn'); await p.locator('.g3-layers').getByRole('button', { name: w, exact: true }).click(); };
       const ev = await p.evaluate(() => { const W = window.WorldMap, at = (c, lat, lon) => { if (!c) return 0; const d = c.getContext('2d').getImageData(Math.round((lon + 180) * 2), Math.round((90 - lat) * 2), 1, 1).data; return d[3]; };
@@ -472,6 +482,9 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: no animal after its last fossil — no woolly mammoth in 117 CE', hs.life.length > 0 && !hs.life.includes('Woolly Mammoth'), JSON.stringify(hs.life.slice(0, 12)));
       ok('the living globe: in 117 CE the Roman Empire and the Han are washed on the land and named, with the great cities of the year (Rome the biggest) and the year in the title',
         hs.empires.includes('Roman Empire') && hs.empires.includes('Han dynasty') && hs.washed >= 3 && hs.cities[0] === 'Rome' && hs.cities.length >= 20 && /117 CE/.test(per), JSON.stringify({ e: hs.empires, c: hs.cities.slice(0, 5), w: hs.washed, per }));
+      // speed: the landscapes and the empires' washes are softened, so they are drawn 2,048 wide; the land's coasts keep 4,096
+      { const pf = await p.evaluate(() => window.__globe3d.perf());
+        ok('the living globe draws recorded history’s landscapes 2,048 wide and the coasts 4,096, and times each step of a moment', pf.tex && pf.tex.cover === 2048 && pf.tex.land === 4096 && ['cells', 'splat', 'layers', 'pc'].every(k => pf.parts[k] >= 0), JSON.stringify({ tex: pf.tex, parts: pf.parts })); }
       await p.evaluate(() => [...document.querySelectorAll('.g3-mk.empire')].find(e => e.textContent === 'Roman Empire').click());
       const rc = await p.locator('.g3-pick').innerText().catch(() => '');
       ok('the living globe: the Roman Empire’s card says how its borders moved, that the shading is a sketch, and gives its papers', /How its borders moved/i.test(rc) && /117 CE/.test(rc) && /rough sketch/.test(rc) && /Taagepera/.test(rc), rc.slice(0, 240));
