@@ -402,6 +402,10 @@ builds, passes the checks and has been looked at.
   red-brown) along its course. The lines are an SVG layer over the canvas (`placeLines`, recomputed after every frame from points lifted onto the
   land, hidden on the far side), so they stay sharp and cross the seas; a name whose right side is taken goes to the left of its dot (`flip`).
   Hooks `marks().beliefs`, `routes`, `works`, `spread`, `lines`;
+  **the climate line** under the period (the atlas map's cartouche): Earth's average temperature (`tempAt`, the `climate` curve in `globe.json` from
+  `data_climate.js`, Scotese et al. 2021; in the Ice Age from the sea level, as `globalTemp` in `app.js`), the sea level for the last 3.6 Myr and the share
+  of the continents under the sea (`W.seaShare`); a tap opens its card, the curve through 540 Myr with the moment marked (`TempChart`) and the papers
+  of `m:climate`, `m:sealevel` and `m:seas`; hook `clim()`;
   ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,

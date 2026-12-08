@@ -109,7 +109,12 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     lakes[id] = ks.map(key => { const r = refs[key]; if (!r || !(r.targets || []).includes('m:lakes')) { lbad.push(id + ': ' + key + ' is not a verified paper for the lakes'); return null; }
       return { key, a: r.authors[0], n: r.authors.length, y: r.year, t: r.title, d: r.doi }; }).filter(Boolean); }
   if (lbad.length) { console.error('PROBLEMS: lakes of the past: ' + lbad.join('; ')); process.exit(1); }
-  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes }));
+  // the climate of each moment (the atlas map's cartouche): Earth's average temperature for every million years back to 540 million years ago
+  // (data_climate.js, Scotese et al. 2021), with the papers for it, for the sea level of the last 3.6 million years and for the seas over the continents
+  const { TEMP_MA, TEMP_TODAY } = require(path.join(SRC, 'data_climate.js'));
+  const climate = { temp: TEMP_MA, today: TEMP_TODAY, papers: { temp: papersOf('m:climate'), sea: papersOf('m:sealevel'), seas: papersOf('m:seas') } };
+  if (TEMP_MA.length < 500 || TEMP_MA.some(v => !(v > 50 && v < 400)) || Object.values(climate.papers).some(ps => !ps.length)) { console.error('PROBLEMS: the climate curve or its papers'); process.exit(1); }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');

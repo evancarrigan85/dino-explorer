@@ -55,7 +55,22 @@ interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: numb
 // period, how a landscape was made) and every great eruption and impact, each with its papers — all carried on their plates
 interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
-  superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']> };
+  superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']>;
+  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[] } } };
+// the climate of a moment, as the atlas map's cartouche gives it. Earth's average temperature, °C (null before 540 million years ago, where the curve
+// stops): the curve has one value a million years (Scotese et al. 2021), which hides the Ice Age's swings, so inside the Ice Age the cooling is worked
+// out from the sea level, about 6 °C colder than today when the sea was 125 m down
+const tempAt = (t: number, sea: (t: number) => number) => { const C = GLOBE.climate; if (t > C.temp.length - 1) return null; if (t < 2.58) return C.today + 6.1 * sea(t) / 125;
+  const i = Math.floor(t), k = t - i; return (C.temp[i] * (1 - k) + C.temp[Math.min(C.temp.length - 1, i + 1)] * k) / 10; };
+interface Clim { t: number; T: number | null; sl: number | null; share: { pct: number; high: number; today: number; map: number } | null }
+const warmer = (T: number) => { const d = T - GLOBE.climate.today; return Math.abs(d) < 0.75 ? 'much like today' : Math.round(Math.abs(d)) + '° ' + (d > 0 ? 'warmer' : 'colder') + ' than today'; };
+// the temperature through the last 540 million years, the moment marked: a little chart for the climate card
+const TempChart = ({ t, T }: { t: number; T: number | null }) => { const C = GLOBE.climate, n = C.temp.length - 1, W0 = 300, H0 = 84, x = (a: number) => 8 + (n - a) / n * (W0 - 16), y = (v: number) => 6 + (34 - v) / 25 * (H0 - 22);
+  return <svg className="g3-tc" viewBox={`0 0 ${W0} ${H0}`} role="img" aria-label="Earth’s average temperature over the last 540 million years, with this moment marked">
+    <line x1={8} x2={W0 - 8} y1={y(C.today)} y2={y(C.today)} className="today" /><text x={W0 - 8} y={y(C.today) - 3} textAnchor="end">today</text>
+    <path d={C.temp.map((v, a) => (a ? 'L' : 'M') + x(a).toFixed(1) + ' ' + y(v / 10).toFixed(1)).join('')} />
+    {T != null && <><line x1={x(t)} x2={x(t)} y1={4} y2={H0 - 16} className="now" /><circle cx={x(t)} cy={y(T)} r={3.4} /></>}
+    <text x={8} y={H0 - 3}>540 million years ago</text><text x={W0 - 8} y={H0 - 3} textAnchor="end">now</text></svg>; };
 interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string }
 const PLACES: Place[] = [
   ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where })),
@@ -465,7 +480,7 @@ export function Globe3D() {
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
     life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void } | null>(null);
-  const [hist, setHist] = useState<HistData | null>(null);   // (recorded history, once fetched: a belief's card links its kin)
+  const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
   const [layOpen, setLayOpen] = useState(false), layRef = useRef<HTMLDivElement>(null);
@@ -789,7 +804,8 @@ export function Globe3D() {
       s('uMask').value = b.t <= 405 || b.deep ? 1 : 0; s('uCell').value = b.t >= 4 && !b.deep ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0;
     };
     let W: Engine = null;
-    const summary = (b: Built) => setStats({ deep: !!b.deep, plates: b.plates, fastest: b.fastest, finds: b.finds ? [...b.finds.values()].reduce((a, f) => a + f.n, 0) : b.finds === null ? 0 : null, slice: b.slice });
+    let lastClim: Clim | null = null;
+    const summary = (b: Built) => { lastClim = { t: b.t, T: tempAt(b.t, W.seaLevel), sl: b.t <= 3.6 ? W.seaLevel(b.t) : null, share: W.seaShare(b.t) }; setClim(lastClim); setStats({ deep: !!b.deep, plates: b.plates, fastest: b.fastest, finds: b.finds ? [...b.finds.values()].reduce((a, f) => a + f.n, 0) : b.finds === null ? 0 : null, slice: b.slice }); };
     const laterFinds = (b: Built) => { if (b.finds !== undefined) return; setTimeout(() => { if (!live || cur !== b) return; const c = W.globeCells(b.t); if (!c || c.finds === undefined) { laterFinds(b); return; }
       b.finds = c.finds ? new Map((c.finds as number[][]).map(([i, n, sites, sea, coast, land]) => [i, { i, n, sites, sea, coast, land }])) : null; setFinds(b); summary(b); kick(300); }, 400); };
     let quick = false;
@@ -857,7 +873,7 @@ export function Globe3D() {
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -936,6 +952,9 @@ export function Globe3D() {
       <a className="g3-back" href={'#/at/' + t}>← The atlas’s globe</a>
       <div className="g3-when"><span className="g3-kicker">The living globe · a first look</span>
         <h1>{timeWords(t)}</h1>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
+        {clim && clim.T != null && Math.abs(clim.t - t) < 1e-9 && <button className="g3-clim" aria-expanded={climOpen} onClick={() => setClimOpen(o => !o)}>
+          {clim.t > 0 ? <>About {Math.round(clim.T)} °C, {warmer(clim.T)}</> : <>About {GLOBE.climate.today} °C on average</>}{clim.sl != null && clim.sl <= -10 ? ` · the sea ${-Math.round(clim.sl)} m lower` : clim.sl != null && clim.sl >= 4 ? ` · the sea ${Math.round(clim.sl)} m higher` : ''}
+          {clim.share ? ` · seas over ${Math.round(clim.share.pct)}% of the continents` : ''}</button>}
         {t > 540 && t <= 1800 && <div className="g3-note">No elevation maps reach this far back: the land is drawn flat, where the plate model puts it.</div>}</div>
       {side && moments}
     </header>
@@ -1066,6 +1085,21 @@ export function Globe3D() {
         <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}.</p>
       </>}
     </aside>}
+    {climOpen && clim && clim.T != null && <aside className="g3-info g3-climcard" aria-live="polite">
+      <button className="x" onClick={() => setClimOpen(false)} aria-label="Close">✕</button>
+      <h2>The climate, {timeWords(clim.t).replace(/^Today$/, 'today')}</h2>
+      <p>Earth’s average temperature {clim.t > 0 ? <>was about {Math.round(clim.T)} °C: {warmer(clim.T)} (about {GLOBE.climate.today} °C)</> : <>is about {GLOBE.climate.today} °C</>}.</p>
+      <TempChart t={clim.t} T={clim.T} />
+      {clim.t < 2.58 && clim.t > 0 && <p className="src">In the Ice Age the temperature swung with the ice, faster than this curve can show, so here it is worked out from the sea level:
+        about 6 °C colder than today when the sea was 125 m down.</p>}
+      <p className="src">How we know: {cite(GLOBE.climate.papers.temp)}. Worked out from the chemistry of fossil shells and from the rocks that only form in some climates.</p>
+      {clim.sl != null && clim.t > 0 && <><p>{Math.abs(clim.sl) < 4 ? 'The sea stood about where it stands today.' : `The sea stood about ${Math.abs(Math.round(clim.sl))} m ${clim.sl < 0 ? 'lower' : 'higher'} than today${clim.sl <= -10 ? ': land around today’s coasts, under the sea now, was dry ground' : ''}.`}</p>
+        <p className="src">How we know: {cite(GLOBE.climate.papers.sea)}.</p></>}
+      {clim.share && <><p>About {Math.round(clim.share.pct)}% of the continents lay under the sea, against about {Math.round(clim.share.today)}% today. When the sea rose highest in that time,
+        about {Math.round(clim.share.high)}%.</p>
+        <p className="src">The continents here include their drowned edges, down to about 1,400 m. From the map of the land and sea of about {clim.share.map} million years ago.
+          How we know: {cite(GLOBE.climate.papers.seas)}.</p></>}
+    </aside>}
     {info && <aside className="g3-info" aria-live="polite">
       <button className="x" onClick={() => setInfo(null)} aria-label="Close">✕</button>
       <h2>This place, {timeWords(info.t).replace(/^Today$/, 'today')}</h2>
@@ -1123,6 +1157,10 @@ export function Globe3D() {
         years being when it arrived, roughly. Every belief is described as its followers see it (“Christians hold that…”), never judged. A trade route joins its main stops with straight
         hops; real caravans and ships wandered. A great work is a small square at its place, and a wall or a road is drawn along its course through its
         main points, as historical atlases draw them. Some of these have no checked paper yet, and their cards say so.</p>
+      <p><b>The climate line</b> under the period is the atlas map’s: Earth’s average temperature for every million years back to 540 million years
+        ago (Scotese et al. 2021), which is too coarse to show the Ice Age’s swings, so for the last 2.6 million years it is worked out from the sea level;
+        the sea level of the last 3.6 million years from the published records; and how much of the continents lay under the sea, from the same maps of
+        land and sea as the globe. Tap it for a chart and the papers.</p>
       <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
         next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
         where its rock lay then. Tap any place to see what is known of it.</p>

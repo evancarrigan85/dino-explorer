@@ -336,6 +336,14 @@ a { color: var(--link); }
 .g3-kicker { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #d6aa5c; margin-bottom: 4px; }
 .g3-when h1 { margin: 0; font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
 .g3-per { margin-top: 6px; font: italic 1.15rem Georgia, serif; filter: brightness(1.5) saturate(0.9); }
+/* the climate of the moment, under the period: a line that opens its card (the temperature through 540 million years, the sea, the seas on the land) */
+.g3-clim { display: block; margin-top: 6px; max-width: 420px; padding: 3px 0; text-align: left; font: 13px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.82);
+  background: none; border: 0; cursor: pointer; text-decoration: underline dotted rgba(214, 170, 92, 0.6); text-underline-offset: 4px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+.g3-clim:hover, .g3-clim:focus-visible, .g3-clim[aria-expanded="true"] { color: #fff; text-decoration-color: #d6aa5c; outline: none; }
+.g3-tc { display: block; width: 100%; height: auto; margin: 2px 0 6px; }
+.g3-tc path { fill: none; stroke: #e7a35a; stroke-width: 1.6; stroke-linejoin: round; }
+.g3-tc line.today { stroke: rgba(150, 200, 235, 0.7); stroke-dasharray: 3 3; } .g3-tc line.now { stroke: rgba(255, 255, 255, 0.5); }
+.g3-tc circle { fill: #fff; stroke: #16110a; stroke-width: 1.5; } .g3-tc text { font: 10px system-ui, sans-serif; fill: rgba(242, 234, 216, 0.6); }
 .g3-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: rgba(242, 234, 216, 0.7); font: italic 1.1rem Georgia, serif; }
 .g3-time { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100% - 32px));
   display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border-radius: 18px; background: rgba(10, 14, 22, 0.55);

@@ -487,12 +487,26 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
+      // the climate of the moment, under the period: 21,000 years ago much colder with the sea far down; 66 million years ago a little warmer, with seas on
+      // the continents; its card charts the temperature through 540 million years and gives the papers for each part
+      await p.locator('.g3-moments button', { hasText: 'The Ice Age' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.021, null, { timeout: 240000 }).catch(() => {});
+      const ci = await p.locator('.g3-clim').innerText().catch(() => ''); await p.locator('.g3-clim').click().catch(() => {});
+      const cic = await p.locator('.g3-climcard').innerText().catch(() => '');
+      ok('the living globe: 21,000 years ago the climate line says about 6° colder than today and the sea about 130 m lower, and its card says why and how we know',
+        /About 8 °C, 6° colder than today/.test(ci) && /the sea 13\d m lower/.test(ci) && /dry ground/.test(cic) && /worked out from the sea level/.test(cic) && /Scotese/.test(cic) && /Lambeck/.test(cic), ci + ' | ' + cic.slice(0, 200));
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      const ca = await p.locator('.g3-clim').innerText().catch(() => ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
+      const chart = await p.evaluate(() => { const q = document.querySelector('.g3-tc path'), c = document.querySelector('.g3-tc circle'); return { n: q ? q.getAttribute('d').split('L').length : 0, dot: !!c }; });
+      ok('the living globe: 66 million years ago the climate line and its open card follow the time: a little warmer than today, seas over a fifth of the continents, the curve charted with the moment marked',
+        /About 16 °C, 1° warmer than today/.test(ca) && /seas over 2\d% of the continents/.test(ca) && /66 million years ago/.test(cac) && /drowned edges/.test(cac) && /Kocsis/.test(cac) && chart.n > 500 && chart.dot,
+        ca + ' | ' + JSON.stringify(chart) + ' | ' + cac.slice(0, 160));
+      await p.locator('.g3-climcard .x').click().catch(() => {});
       await p.mouse.move(db.x + db.width / 2, db.y + 58); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(db.x + db.width / 2 + i * 15, db.y + 58); await p.mouse.up();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() > 66, null, { timeout: 240000 }).catch(() => {});
       const dragged = await p.evaluate(() => window.__globe3d.t());
