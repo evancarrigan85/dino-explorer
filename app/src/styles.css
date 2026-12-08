@@ -442,3 +442,19 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 @media (max-width: 600px) { .td-cv { height: 96px; } .g3-moments { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; } .g3-moments button { flex: none; } }
 
 .td-zoom .g3-play { width: 32px; height: 32px; margin-right: 4px; }
+/* the moments, listed under the title on a wide screen (Globe3D SIDE_MQ), like a book's contents */
+.g3-moments.g3-side { align-self: flex-start; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 2px; margin-top: 4px; }
+.g3-moments.g3-side button { position: relative; background: none; border: 0; border-radius: 6px; min-height: 0; padding: 5px 10px 5px 20px;
+  font: 1rem/1.25 Georgia, 'Times New Roman', serif; color: rgba(239, 230, 210, 0.72); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
+.g3-moments.g3-side button::before { content: ''; position: absolute; left: 4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  border: 1px solid rgba(214, 170, 92, 0.6); transition: background .2s; }
+.g3-moments.g3-side button:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.g3-moments.g3-side button[aria-pressed=true] { color: #e6bd72; background: none; }
+.g3-moments.g3-side button[aria-pressed=true]::before { background: #d6aa5c; border-color: #d6aa5c; box-shadow: 0 0 10px rgba(214, 170, 92, 0.7); }
+/* the moments in the dial's zoom row (a wide screen without much height) */
+.td-mid { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.td-mid + button { margin-left: 0; }
+.td-zoom:has(.td-mid) .td-scale { margin-right: 0; min-width: 9.5em; }
+.g3-moments.g3-inrow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding: 0 6px; justify-content: safe center;
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent); }
+.g3-moments.g3-inrow button { flex: none; font: 500 12.5px system-ui, sans-serif; padding: 3px 10px; min-height: 26px; height: 26px; min-width: 0; border-radius: 999px; }
