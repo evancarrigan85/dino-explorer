@@ -481,7 +481,7 @@ export function Globe3D() {
   const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(T_MAX, +m[1]) : 66; });
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
-    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void } | null>(null);
+    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
@@ -765,13 +765,14 @@ export function Globe3D() {
     const applyLayers = (l: Layers) => { const was = L; L = l; if (cur && cur.t <= HIST_T && was.empires !== l.empires) show(cur.t); U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0; U.uWaters.value = l.waters ? 1 : 0;
       atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; rocks.visible = l.rocks; if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
 
-    let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number } | null = null;
-    const touched = { v: false };
+    let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
+    const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
     const frame = (now: number) => {
       raf = 0; if (!live) return;
       if (fade) { const k = Math.min(1, (now - fade.from) / fade.dur); U.uMix.value = k * k * (3 - 2 * k); if (k >= 1) fade = null; }
       if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
-        const v = turn.a.clone().lerp(turn.b, e).normalize(); camera.position.copy(v.multiplyScalar(turn.d)); if (k >= 1) turn = null; }
+        const v = turn.a.clone().lerp(turn.b, e).normalize(), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
+        camera.position.copy(v.multiplyScalar(d)); if (k >= 1) { const done = turn.done; turn = null; if (done) done(); } }
       controls.update();
       // the sun stays to the upper left of the viewer, so the day side faces you and the relief casts its light and shade
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
@@ -871,11 +872,19 @@ export function Globe3D() {
       const v = vOf(ll[0], ll[1]); touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: v.clone().add(new THREE.Vector3(0, 0.08, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1200, d: camera.position.length() };
       U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
     const beliefSel = (id: string | null) => { if (SEL.belief === id) return; SEL.belief = id; if (cur) { setMarks(cur); kick(300); } };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel };
+    // “Step into it”: the globe turns to the site where it lay at this moment and comes down close over it, then the site opens without a second
+    // opening of its own (…/from-globe), as from the atlas's globe home. Readers who ask for less motion go straight there.
+    const enter = (P: Place) => { if (!cur || reduceMotion() || !P.href.startsWith('#/site/')) return false;
+      const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), cur.t); if (!ll) return false;
+      const v = vOf(ll[0], ll[1]).normalize(); touched.v = true; controls.autoRotate = false; controls.enabled = false; stepping = P.id;
+      turn = { a: camera.position.clone().normalize(), b: v, from: performance.now(), dur: 2100, d: camera.position.length(), d1: 1.22,
+        done: () => { setTimeout(() => { location.hash = P.href + '/from-globe'; }, 120); } };
+      kick(2600); return true; };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -1021,7 +1030,7 @@ export function Globe3D() {
         <h2>{pick.place.title}</h2>
         <p className="when">{timeWords(pick.place.t)}{pick.place.where ? ' · ' + pick.place.where : ''}</p>
         <p>{pick.place.text}</p>
-        <a className="go" href={pick.place.href}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
+        <a className="go" href={pick.place.href} onClick={e => { const P = pick.place; if (P.href.startsWith('#/site') && api.current?.enter(P)) { e.preventDefault(); setPick(null); } }}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
       </> : 'empire' in pick ? (() => { const e = pick.empire, now = t <= HIST_T ? stageAt(e, yearOf(t)) : null; return <>
         <h2><i className="g3-sw" style={{ background: e.color }} />{e.name}</h2>
         <p className="when">{e.kind} · {fmtYear(e.from)} to {e.to >= NOW_YEAR ? 'today' : fmtYear(e.to)}</p>

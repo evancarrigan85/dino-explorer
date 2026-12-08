@@ -544,6 +544,30 @@ srv.listen(0, '127.0.0.1', async () => {
     }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
+  // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
+  // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
+  // (it opens with less motion, so the globe does not spin in the software drawing of a headless browser, then allows motion for the tap)
+  { const ctx = await b.newContext({ viewport: { width: 1000, height: 640 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url + '#/globe3d/97');
+    const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
+    if (ready) {
+      const d0 = await p.evaluate(() => window.__globe3d.dist());
+      await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
+      const go = await p.locator('.g3-pick a.go').innerText().catch(() => '');
+      await p.emulateMedia({ reducedMotion: 'no-preference' });
+      await p.locator('.g3-pick a.go').click().catch(() => {});
+      const st = await p.evaluate(() => window.__globe3d.stepping()), hash0 = await p.evaluate(() => location.hash);
+      const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
+      await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe', null, { timeout: 60000 }).catch(() => {});
+      await p.waitForTimeout(1200);
+      const hash = await p.evaluate(() => location.hash);
+      ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
+        /Step into it/.test(go) && st === 'kemkem' && hash0 === '#/globe3d/97' && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe' && await p.locator('.earth').count() === 0
+          && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hash0, d0, d1, hash }));
+    } else ok('the living globe: “Step into it” (the globe was not ready)', false);
+    ok('the living globe’s step into a site raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 });
