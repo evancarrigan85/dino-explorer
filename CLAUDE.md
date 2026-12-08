@@ -445,7 +445,13 @@ builds, passes the checks and has been looked at.
   `app/public/data/trees.json` from `data_trees.js`, fetched when the first card opens): a card names the tree it hangs on (`treeOf`: the
   longest branch path that holds the card's group), the tree opens with that branch unfolded and the animal picked out — the trunk down in gold,
   side branches indented, each branch's new feature (＋), its members' span as a bar with the moment marked (from the cards on it, as the tree
-  says), groups no branch names folded under an `auto` branch, links to the other trees. Hooks `marks().life`, `lifeSel`.
+  says), groups no branch names folded under an `auto` branch, links to the other trees; **where it is known from** (Evan, 8 Dec 2026: “clicking an icon of a finding should enable an estimated range of the
+  creature”): an open card shades in gold every dig site `tiles/finds` lists for its genus with rock of its time (`app/public/data/ranges.json`,
+  from `export-content.mjs`: half-degree cells, each with its rock's age), each tied to its plate at that age and carried to the moment, about
+  `RANGE_KM` (250 km) round a lone dig and joined where digs crowd (`setRange`: additive soft discs on a plate-carrée canvas, the edge at one
+  half, drawn by a second pass over the same sphere, `RANGE_FS`, because the ground's shader has no texture unit to spare), only while the
+  animal is alive at the moment; the card says how many digs, that it is where the animal is known from and not where it lived, and how many
+  of the database's digs `tiles/finds` misses (it keeps the first three kinds of each dig). Hooks `marks().life`, `lifeSel`, `range`.
   It asks for frames only while something moves; test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`. Headless Chromium draws it in software: give checks minutes.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,

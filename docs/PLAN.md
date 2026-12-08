@@ -38,8 +38,13 @@ the trunk straight down, each branch's new feature (＋) and the time its member
 Then “Step into it”: the globe turns to a site where it lay and comes down close over it, and the painting takes over; Back returns to the
 globe at the site's time. **Evan's verdict, 8 Dec: “the new standard view with the old atlas as classic view”** — the live site's front door
 now opens the new app on the living globe (`atlas/`, from `app/scripts/publish.mjs`), with “Classic view” (the old atlas page, at its old
-address) and “The drawn globe” at the top, and the classic page's header links back (“The living globe”).
-Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). **Ask Evan** which of the
+address) and “The drawn globe” at the top, and the classic page's header links back (“The living globe”). Then, at Evan's ask the same day
+(“clicking an icon of a finding should enable an estimated range of the creature”), **where it is known from**: an animal's card shades in
+gold its dig sites in the Paleobiology Database, carried on their plates to the moment, about 250 km round each, and says it is where the
+animal is known from, not where it lived.
+Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). The ranges come from
+`tiles/finds`, which keeps the first three kinds listed at each dig, so they miss about half of all digs (T. rex: 47 of 82 drawn): **on
+Evan's Mac** (the fossil cache), build `ranges.json` from every kind at every dig and the cards' “not drawn yet” lines go. **Ask Evan** which of the
 classic view's parts the living globe has not got yet (the human family, Finds, the quiz, the food webs, the stories) come across first.
 
 **30 Nov, later: the Denver test and the eyeroll review** (Evan: run the deeper survey “but also consider that view in an

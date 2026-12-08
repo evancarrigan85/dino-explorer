@@ -332,6 +332,14 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: an animal’s card says when it lived, how we know (with the fossil record), its family and where it was found, credits its picture, and picks out its pins',
         /68–66 MYA/.test(lcard) && /How do we know/i.test(lcard) && /Paleobiology Database/.test(lcard) && /Hell Creek/.test(lcard) && /PhyloPic/.test(lcard) && /doi:10\./.test(lcard) && lsel === 'tyrannosaurus-rex'
         && await p.locator('.lf-path button', { hasText: 'Theropods' }).count() === 1, lcard.slice(0, 160) + ' ' + lsel);
+      // where it is known from: its dig sites in the fossil database, each carried on its plate to this moment, shaded on the globe; the card says how many,
+      // how far round each, that it is not the whole of where it lived, and how many of the database's digs this atlas's copy misses
+      const rng = await p.waitForFunction(() => window.__globe3d.marks().range, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
+      const rtx = await p.locator('.lf-range').innerText().catch(() => '');
+      ok('the living globe: an animal’s card shades where its fossils have been dug up, carried to this moment, and says what the area is and is not',
+        !!rng && rng.id === 'tyrannosaurus-rex' && rng.t === 66 && rng.placed === rng.cells && rng.cells >= 15 && rng.digs >= 30
+        && new RegExp('gold area on the globe is where its fossils have been dug up: ' + rng.digs + ' dig sites in the Paleobiology Database').test(rtx)
+        && /about 250 km round it/.test(rtx) && /not all of where it lived/.test(rtx) && /of the 82 dig sites/.test(rtx), JSON.stringify(rng) + ' ' + rtx.slice(0, 200));
       // the family tree: from the card, the tree it hangs on with its own branch opened and the animal picked out; another tree one tap away; back to the card
       const tgo = await p.waitForSelector('.lf-treego button', { timeout: 30000 }).then(() => p.locator('.lf-treego').innerText(), () => '');
       ok('the living globe: an animal’s card names the family tree it hangs on', /Tyrannosaurs, on the dinosaur family tree/.test(tgo), tgo);
@@ -358,7 +366,10 @@ srv.listen(0, '127.0.0.1', async () => {
       const lm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.life.includes('Allosaurus') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       ok('the living globe: a member of the branch from another time takes the globe to its time, opens its card and pins its sites', lat >= 145 && lat <= 155 && lac === 'Allosaurus' && !!lm
         && /alive at this moment/.test(await p.locator('.lf-card').innerText()), lat + ' ' + lac);
+      const arng = await p.waitForFunction(() => { const r = window.__globe3d.marks().range; return r && r.id === 'allosaurus' && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.locator('.lf-card .x').click();
+      const gone = await p.waitForFunction(() => window.__globe3d.marks().range === null, null, { timeout: 20000 }).then(() => true, () => false);
+      ok('the living globe: the area follows the chosen animal to its own time, and goes when its card closes', !!arng && arng.t === lat && arng.placed >= 20 && gone, JSON.stringify(arng) + ' ' + gone);
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       // a working model: the plate model's blocks, where they were heading, the fossil finds of the moment, and a card for any place
@@ -506,7 +517,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
