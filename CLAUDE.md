@@ -120,6 +120,7 @@ node tools/review_geometry.js                         # walk the timeline: jumps
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
+node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view
 ```
 
 One-time setup in a fresh container: `npm i -D playwright` is not needed in Claude cloud sessions
@@ -129,7 +130,12 @@ matplotlib` — see `tools/README.md`.
 
 ## Shipping
 
-The live site is GitHub Pages serving `main` (`index.html` redirects to `dino-explorer.html`).
+The live site is GitHub Pages serving `main`. **The standard view is the new app on the living globe** (Evan, 8 Dec 2026:
+“the new standard view with the old atlas as classic view”): `index.html` opens `atlas/`, the built app, which
+`node app/scripts/publish.mjs` copies from `app/dist` (tiles and paintings as files; git keeps one copy of a file however
+many places hold it). `dino-explorer.html` is the **classic view**, at its old address; each links to the other. A release
+that changes the app builds it, passes `node scripts/check.cjs`, then publishes, so `atlas/` is always the checked build;
+`tools/test.js` fails if the front door or `atlas/` is missing.
 Evan has authorised pushing releases straight to `main`: commit on the session branch, push it, then
 `git push origin HEAD:main`. No pull request unless he asks for one. Each release is one commit that
 builds, passes the checks and has been looked at.
@@ -363,14 +369,16 @@ builds, passes the checks and has been looked at.
   published one, its review covered copies, bodies and feet, and sizes and did not fail; `GATE_OK="why"` overrides on the record.
   `composition_gate.py --all` lists what is held. All twelve are held now (reviews predate the checklist; Jurassic and White Sands
   briefs need sourced sizes).
-- **The new app's home is the globe** (`app/src/Home.tsx`; the atlas's continent and ocean names and every eruption and impact,
+- **The drawn globe** (`app/src/Home.tsx`, `#/at/<Ma>`; the new app's home until 8 Dec 2026, when the living globe became the standard view; the atlas's continent and ocean names and every eruption and impact,
   named, tappable for its papers, `content/globe.json`): the old page's map engine moved in whole as one cached script
   (`app/public/engine/worldmap.js`, made by `app/scripts/export-content.mjs` from `tools/source` in the old page's order; its tiles
   are links to `tiles/`), full screen at one moment, the timeline floating on it with every site scene and painted event as a
   thumbnail (`#/at/<Ma>` keeps the time). A site's pin rides its plate; “Step into it” turns the globe, zooms in and opens the site
   (`#/site/<id>/from-globe`, no second opening). Phones open on the globe alone.
-- **The living globe** (a pilot, Evan, 7 Dec 2026: “Why can't we leverage threejs” — “need to look amazing though”; `app/src/Globe3D.tsx`,
-  `#/globe3d/<Ma>`, linked from the home as “See this moment on the living globe”): the Earth at one moment in three.js, 540 Ma to today,
+- **The living globe** (Evan, 7 Dec 2026: “Why can't we leverage threejs” — “need to look amazing though”; the standard view since 8 Dec;
+  `app/src/Globe3D.tsx`, `#/globe3d/<Ma>`, and what an empty address opens; its header links to the classic view, `CLASSIC`, and the drawn globe;
+  “Step into it” on a site's card (`enter`) turns to where the site lay, comes down close over it and opens `#/site/<id>/from-globe3d`, whose Back
+  returns to the living globe at the site's time; less motion goes straight there): the Earth at one moment in three.js, 540 Ma to today,
   drawing only the engine's evidence — `WorldMap.globeCells(t)` (the hex map's cells: where each lay on our plates, its height above the
   sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws) and `WorldMap.globeLayers(t, w, h, cover)`
   (the land as the map draws it from today's coasts carried on their plates, the ice of the time, and today's landscapes for recorded

@@ -35,8 +35,12 @@ great works (walls and roads along their courses), as lines that stay sharp at a
 period (temperature, sea level, sea over the continents), its card charting the temperature through 540 million years. Then the family
 trees beside the branch chart: an animal's card names the tree it hangs on, which opens with its branch unfolded and the animal picked out —
 the trunk straight down, each branch's new feature (＋) and the time its members span, the moment marked, what is argued and the papers.
-Still to come on it, in order: the step into a site,
-and a phone speed budget measured on a real phone. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything.
+Then “Step into it”: the globe turns to a site where it lay and comes down close over it, and the painting takes over; Back returns to the
+globe at the site's time. **Evan's verdict, 8 Dec: “the new standard view with the old atlas as classic view”** — the live site's front door
+now opens the new app on the living globe (`atlas/`, from `app/scripts/publish.mjs`), with “Classic view” (the old atlas page, at its old
+address) and “The drawn globe” at the top, and the classic page's header links back (“The living globe”).
+Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). **Ask Evan** which of the
+classic view's parts the living globe has not got yet (the human family, Finds, the quiz, the food webs, the stories) come across first.
 
 **30 Nov, later: the Denver test and the eyeroll review** (Evan: run the deeper survey “but also consider that view in an
 eyeroll review of the project”). Report: https://claude.ai/artifact/Y4mMMR7tkffgkNpziKArb1. Seven projects (Before Us,
