@@ -114,7 +114,8 @@ const cityNow = (k: CityRaw, rank: number, papers: Paper[]): CityNow => { let pe
 const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>);
 interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean; empires: boolean; cities: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
-  cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null }
+  cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null;
+  held?: { in: { name: string; color: string }[]; of: number } | null }
 const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The continents and seas of the time'], ['places', 'Places', 'Painted places, eruptions and impacts'],
   ['life', 'Life', 'Where the animals of the moment were found'],
   ['empires', 'Empires', 'Kingdoms and empires of the last 5,000 years, sketched'], ['cities', 'Great cities', 'How many lived in them, 3700 BCE to 1975'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The plate model’s blocks'],
@@ -126,7 +127,8 @@ let ANISO = 1;                                          // the graphics chip's b
 const fine = (x: THREE.Texture) => { x.wrapS = THREE.RepeatWrapping; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; x.anisotropy = ANISO; x.colorSpace = THREE.NoColorSpace; return x; };
 function soften(cv: HTMLCanvasElement, px: number) {   // today's landscapes: their mapped edges are tens of kilometres wide, not a knife's
   const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const c = o.getContext('2d')!;
-  c.filter = `blur(${px.toFixed(1)}px)`; for (const dx of [-cv.width, 0, cv.width]) c.drawImage(cv, dx, 0); return o;   // (wrapped east–west)
+  c.filter = `blur(${px.toFixed(1)}px)`; for (const dx of [-cv.width, 0, cv.width]) c.drawImage(cv, dx, 0);   // (wrapped east–west)
+  c.filter = 'none'; return o;   // (what is drawn on it later, the empires' sketches, keeps its edges)
 }
 // today's ridges and valleys as light and shadow (the atlas map's terrain tiles, tiles/relief/z1: 45° a tile, 10 pixels a degree;
 // build_hillshade.py, from Natural Earth's shaded relief via the basemap package): grey 128 is “no change”, the sea plain grey
@@ -773,7 +775,9 @@ export function Globe3D() {
       const east = new THREE.Vector3(-pp.z, 0, -pp.x).normalize(), north = new THREE.Vector3().crossVectors(pp, east).normalize();
       const cm = v.length() * 6371 / 10, ang = Math.atan2(v.dot(east), v.dot(north)) * 180 / Math.PI;
       setInfo({ lat, lon, t: b.t, cell: i, today: [b.LA[i], b.LO[i]], e: b.E[i], unknown: !!b.U[i], fam: b.fam[i], cm, heading: cm < 0.05 ? null : COMPASS[((Math.round(ang / 45) % 8) + 8) % 8],
-        finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice, rocks: rocksNear(b, p), lake: L.waters && b.lakes.length ? W.lakeAt(lat, lon, b.t) : null });
+        finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice, rocks: rocksNear(b, p), lake: L.waters && b.lakes.length ? W.lakeAt(lat, lon, b.t) : null,
+        held: L.empires && HIST.d && b.t <= HIST_T && b.E[i] >= 0 ? { of: HIST.d.empires.length,
+          in: HIST.d.empires.filter(e => { const st = stageAt(e, yearOf(b.t)); return st && W.regionHas(st.polys, lat, lon); }).map(e => ({ name: e.name, color: e.color })) } : null });
     };
     // life: the chosen animal (its pins named and brought forward) and a turn to one of its sites, where it lay at this moment
     const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); kick(300); } };
@@ -956,6 +960,8 @@ export function Globe3D() {
         <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
         {info.lake && <><dt>Water</dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}</small></dd></>}
+        {info.held && <><dt>Held by</dt><dd>{info.held.in.length ? info.held.in.map((h, j) => <span key={h.name}>{j ? ', ' : ''}<i className="g3-sw" style={{ background: h.color }} />{h.name}</span>)
+          : `None of the ${info.held.of} empires and kingdoms on this atlas; other peoples and kingdoms lived here that it does not draw`}<small>A rough sketch of its lands at this date, not a surveyed border</small></dd></>}
         <dt>Its plate</dt><dd>Block {info.fam} of the model{info.cm != null && <>, moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</>}<small>Plate model, Merdith et al. 2021</small></dd>
         {info.today && <><dt /><dd><button className="link" onClick={() => chooseTown({ name: 'This ground', lat: info.today![0], lon: info.today![1] })}>Follow this ground through time →</button></dd></>}
         <dt>Fossils</dt><dd>{info.finds === undefined ? 'Gathering…' : info.finds ? `${info.finds.n.toLocaleString('en')} find${info.finds.n === 1 ? '' : 's'} at ${info.finds.sites} dig${info.finds.sites === 1 ? '' : 's'} in ${sliceWords(info.slice)}` : `None found here in ${sliceWords(info.slice)}`}<small>Paleobiology Database, within about 1° of here</small></dd>

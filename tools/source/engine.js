@@ -3923,18 +3923,25 @@ void main() {
     /* globeRegions(cv, regions): the empires and kingdoms of a moment (the app's sketches, data_history.js) painted onto a plate-carrée canvas
        (longitude −180…180 across, latitude 90…−90 down), washed as this map washes them: each in its colour, with a dashed edge. regions:
        [{ polys: [[[lat, lon], ...], ...], color }]. Nothing here moves on its plate: in 5,000 years the plates move less than a line's width. */
+    // (one sketch as a shape d3 can draw: each outline must run clockwise, so one that would enclose more than half the Earth is turned round,
+    // as the atlas page does)
+    _regionGeo: polys => ({ type: 'MultiPolygon', coordinates: polys.map(poly => { const ring = poly.map(q => [q[1], q[0]]); ring.push(ring[0]); if (d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI) ring.reverse(); return [ring]; }) }),
+    regionHas(polys, lat, lon) { return d3.geoContains(api._regionGeo(polys), [lon, lat]); },   // (the living globe's place card: which sketch a tapped place lies in)
     globeRegions(cv, regions) {
       const c = cv.getContext('2d'), w = cv.width, k = w / 4096;
       const P = d3.geoPath(d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, cv.height / 2]).precision(0.1), c);
-      c.save(); c.lineJoin = c.lineCap = 'round';
+      c.lineJoin = c.lineCap = 'round'; c.filter = 'none';   // (a canvas that was blurred keeps its filter: the sketches' edges must stay sharp)
       for (const R of regions) {
-        // (d3 wants each outline to run clockwise: one that would enclose more than half the Earth is turned round, as the atlas page does)
-        const g = { type: 'MultiPolygon', coordinates: R.polys.map(poly => { const ring = poly.map(q => [q[1], q[0]]); ring.push(ring[0]); if (d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI) ring.reverse(); return [ring]; }) };
-        c.beginPath(); P(g);
-        c.globalAlpha = 0.42; c.fillStyle = R.color; c.fill();
-        c.globalAlpha = 0.95; c.strokeStyle = R.color; c.lineWidth = 2.6 * k; c.setLineDash([9 * k, 5 * k]); c.stroke(); c.setLineDash([]);
+        const g = api._regionGeo(R.polys);
+        const dark = '#' + [1, 3, 5].map(i => Math.round(parseInt(R.color.slice(i, i + 2), 16) * 0.42).toString(16).padStart(2, '0')).join('');
+        // on lit ground a flat wash hides the land, so: a light wash, a band of colour inside the border (as historical atlases ribbon a
+        // frontier), and the border itself dashed in a darker shade
+        c.save(); c.beginPath(); P(g); c.clip();
+        c.globalAlpha = 0.22; c.fillStyle = R.color; c.fill();
+        c.globalAlpha = 0.72; c.strokeStyle = R.color; c.lineWidth = 18 * k; c.stroke(); c.restore();
+        c.save(); c.beginPath(); P(g); c.globalAlpha = 1; c.strokeStyle = dark; c.lineWidth = 4 * k; c.setLineDash([12 * k, 6 * k]); c.stroke(); c.restore();
       }
-      c.restore(); return regions.length;
+      return regions.length;
     },
     citiesAt: (list, Y) => citiesAt(list, Y),   // (the living globe: the great cities at a calendar year, as this map counts them)
     _carry: (lat, lon, t) => carryGeo({ type: 'MultiLineString', coordinates: [[[lon, lat]]] }, t).coordinates[0][0],   // (tests: where a river's point lay)

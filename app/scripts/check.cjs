@@ -387,6 +387,8 @@ srv.listen(0, '127.0.0.1', async () => {
         && /British Columbia/.test(bc) && go === '#/events/period-cambrian', JSON.stringify({ places: cam.places, names: cam.names }) + ' ' + go);
       await p.locator('.g3-moments button', { hasText: 'Today' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
+      const gone = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.life.length > 5 && m.life; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => []);
+      ok('the living globe today: the living animals, and none that died out (no dodo, thylacine, mammoth or passenger pigeon)', gone.length > 5 && !gone.some(n => /Dodo|Thylacine|Mammoth|Passenger Pigeon|Great Auk/.test(n)), JSON.stringify(gone.slice(0, 12)));
       ok('the living globe: a moment turns the clock to it and keeps it in the address', await p.locator('.g3-when h1').innerText() === 'Today' && /#\/globe3d\/0$/.test(await p.evaluate(() => location.hash)));
       // today's own ridges and valleys (the atlas map's shaded relief) for the last two million years, none at 66 million years ago
       const rel = await p.waitForFunction(() => { const r = window.__globe3d.relief(); return r.loaded && r.w[1] === 1 && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.relief()));
@@ -421,6 +423,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.g3-moments button', { hasText: 'Rome and Han China' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001908 && window.__globe3d.marks().washed > 0, null, { timeout: 240000 }).catch(() => {});
       const hs = await p.evaluate(() => window.__globe3d.marks()), per = await p.locator('.g3-per').innerText();
+      ok('the living globe: no animal after its last fossil — no woolly mammoth in 117 CE', hs.life.length > 0 && !hs.life.includes('Woolly Mammoth'), JSON.stringify(hs.life.slice(0, 12)));
       ok('the living globe: in 117 CE the Roman Empire and the Han are washed on the land and named, with the great cities of the year (Rome the biggest) and the year in the title',
         hs.empires.includes('Roman Empire') && hs.empires.includes('Han dynasty') && hs.washed >= 3 && hs.cities[0] === 'Rome' && hs.cities.length >= 20 && /117 CE/.test(per), JSON.stringify({ e: hs.empires, c: hs.cities.slice(0, 5), w: hs.washed, per }));
       await p.evaluate(() => [...document.querySelectorAll('.g3-mk.empire')].find(e => e.textContent === 'Roman Empire').click());
@@ -434,6 +437,11 @@ srv.listen(0, '127.0.0.1', async () => {
       const cc = await p.locator('.g3-pick').innerText().catch(() => '');
       ok('the living globe: a great city’s card gives how many lived there, which count, that the records miss much of the Americas and Africa, and the paper', /About [\d,.]+( million)? people/.test(cc) && /Chandler/.test(cc) && /Americas and Africa/.test(cc) && /Reba/.test(cc), cc.slice(0, 240));
       await p.locator('.g3-pick .x').click().catch(() => {});
+      await p.evaluate(() => window.__globe3d.view(42.5, 13, 2.2)); await p.waitForTimeout(500);
+      const it = await p.evaluate(() => window.__globe3d.screenOf(42.5, 13)); if (it) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), it);
+      const held = await p.locator('.g3-info').innerText().catch(() => '');
+      ok('the living globe: a tap on Italy in 27 BCE says the Roman Empire held it, as a sketch and not a surveyed border', /Held by/.test(held) && /Roman Empire/.test(held) && /rough sketch/.test(held), held.slice(0, 240));
+      await p.locator('.g3-info .x').click().catch(() => {});
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
       const off = await p.evaluate(() => window.__globe3d.marks());
