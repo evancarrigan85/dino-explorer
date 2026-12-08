@@ -388,7 +388,25 @@ builds, passes the checks and has been looked at.
   today's rivers to 3.3 Ma, the shelf rivers when the sea was low, today's lakes since 12,500 years, marshes and salt flats for recorded
   history, the lakes of the past (named on the globe, `marks().lakes`; the place card says what each was, with its papers, `globe.json`
   `lakes`) — each carried on the plate under it (`carryGeo`: a line point by point, an outline whole; nothing moves under 20,000 years;
-  `WorldMap._carry` for tests), counted in `marks().waters`; ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
+  `WorldMap._carry` for tests), counted in `marks().waters`; **empires and great cities** for recorded history (`app/public/data/history.json`,
+  fetched when the globe first reaches the last 5,700 years, made by `export-content.mjs` from `data_history.js` and `cities-data.js` with
+  each one's verified papers): the empires' sketches of the year washed onto the landscapes (`WorldMap.globeRegions(cv, regions)`, the atlas
+  map's wash and dashed edge; the Empires switch rebuilds the moment), each named across its land and opening a card whose dates move the
+  globe and keep the card (the border jumps from sketch to sketch, never drawn moving); the great cities as the atlas map counts them
+  (`WorldMap.citiesAt(list, year)`, the same function its map draws from), the forty biggest as dots, the twelve biggest named, a card with the
+  count, which estimate, the records' gaps and the paper; the calendar year beside the period; hooks `marks().empires`, `cities`, `washed`;
+  **beliefs, trade routes and great works** (the same `history.json`, from `data_history.js` `BELIEFS`, `TRADE`, `WORKS` with their papers): each
+  belief a ring where it began, its card in its followers' own terms (“Christians hold that…”) with a year for each place it reached (a tap moves the globe, the card stays),
+  and while the card is open a dashed violet line to each place reached by the year, named with the year; each trade route named at its middle and
+  drawn dashed in its colour through its main stops; each great work a small square, and a wall (dark, battlement ticks) or a road (cased pale and
+  red-brown) along its course. The lines are an SVG layer over the canvas (`placeLines`, recomputed after every frame from points lifted onto the
+  land, hidden on the far side), so they stay sharp and cross the seas; a name whose right side is taken goes to the left of its dot (`flip`).
+  Hooks `marks().beliefs`, `routes`, `works`, `spread`, `lines`;
+  **the climate line** under the period (the atlas map's cartouche): Earth's average temperature (`tempAt`, the `climate` curve in `globe.json` from
+  `data_climate.js`, Scotese et al. 2021; in the Ice Age from the sea level, as `globalTemp` in `app.js`), the sea level for the last 3.6 Myr and the share
+  of the continents under the sea (`W.seaShare`); a tap opens its card, the curve through 540 Myr with the moment marked (`TempChart`) and the papers
+  of `m:climate`, `m:sealevel` and `m:seas`; hook `clim()`;
+  ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
   `setMarks`/`placeMarks`): the continents and oceans of each age from `content/globe.json` (as the home's map), the painted places

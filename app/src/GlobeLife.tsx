@@ -15,8 +15,9 @@ export interface Life {
 let LIFE: Promise<Life[]> | null = null;
 export const loadLife = () => LIFE || (LIFE = fetch(import.meta.env.BASE_URL + 'data/life.json').then(r => { if (!r.ok) throw new Error('life ' + r.status); return r.json() as Promise<Life[]>; })
   .catch(e => { LIFE = null; throw e; }));
-// alive at a moment, with a little slack (2% of the age; as the old page's timeline allows a few pixels)
-export const alive = (x: Life, t: number) => { const pad = Math.max(0.004, t * 0.02); return t <= x.t[0] + pad && t >= x.t[1] - pad; };
+// alive at a moment, with a little slack (2% of the age; as the old page's timeline allows a few pixels), and never more than 50 years near
+// today: a wider floor put the dodo, the thylacine and the last mammoths on today's globe and mammoths in Roman times
+export const alive = (x: Life, t: number) => { const pad = Math.max(0.00005, t * 0.02); return t <= x.t[0] + pad && t >= x.t[1] - pad; };
 export const GROUP: Record<string, string> = { dino: 'Dinosaurs', bird: 'Birds', ptero: 'Pterosaurs', marine: 'Sea reptiles', croc: 'Crocodile line', reptile: 'Reptiles',
   synapsid: 'Proto-mammals', mammal: 'Mammals', hominin: 'Human family', amphib: 'Amphibians', fish: 'Fishes', invert: 'Invertebrates', plant: 'Plants & fungi', micro: 'Microbes' };
 const DIET: Record<string, string> = { unknown: 'How it fed is unknown', sun: 'Makes its own food from sunlight', absorb: 'Breaks down dead matter', herb: 'Plant-eater', carn: 'Meat-eater',

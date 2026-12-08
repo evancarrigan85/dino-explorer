@@ -387,6 +387,8 @@ srv.listen(0, '127.0.0.1', async () => {
         && /British Columbia/.test(bc) && go === '#/events/period-cambrian', JSON.stringify({ places: cam.places, names: cam.names }) + ' ' + go);
       await p.locator('.g3-moments button', { hasText: 'Today' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
+      const gone = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.life.length > 5 && m.life; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => []);
+      ok('the living globe today: the living animals, and none that died out (no dodo, thylacine, mammoth or passenger pigeon)', gone.length > 5 && !gone.some(n => /Dodo|Thylacine|Mammoth|Passenger Pigeon|Great Auk/.test(n)), JSON.stringify(gone.slice(0, 12)));
       ok('the living globe: a moment turns the clock to it and keeps it in the address', await p.locator('.g3-when h1').innerText() === 'Today' && /#\/globe3d\/0$/.test(await p.evaluate(() => location.hash)));
       // today's own ridges and valleys (the atlas map's shaded relief) for the last two million years, none at 66 million years ago
       const rel = await p.waitForFunction(() => { const r = window.__globe3d.relief(); return r.loaded && r.w[1] === 1 && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.relief()));
@@ -415,16 +417,96 @@ srv.listen(0, '127.0.0.1', async () => {
         return L.cover.getContext('2d').getImageData(Math.floor((lon + 180) * 2), Math.floor((90 - lat) * 2), 1, 1).data[3]; };
         return { sahara: a(0.009, 20, 10), europe: a(0.021, 50, 20), none: a(0.05, 20, 10) + a(0.05, 50, 20) }; });
       ok('the living globe: the Sahara is green 9,000 years ago and Europe has its Ice Age plants 21,000 years ago, and neither 50,000 years ago', ls.sahara > 100 && ls.europe > 100 && ls.none === 0, JSON.stringify(ls));
+      ok('the living globe: no empires, great cities, beliefs, trade routes or great works before recorded history (9,000 years ago)', mc.m.empires.length === 0 && mc.m.cities.length === 0 && mc.m.washed === 0
+        && mc.m.beliefs.length === 0 && mc.m.routes.length === 0 && mc.m.works.length === 0 && mc.m.lines.length === 0, JSON.stringify({ e: mc.m.empires, c: mc.m.cities, b: mc.m.beliefs }));
+      // recorded history: 117 CE, the Roman Empire at its greatest reach and the Han; their lands washed on the globe and named, the great cities of the
+      // year; an empire's card steps through its borders, keeping the card; a city's card gives its count and how we know; the switch takes the washes away
+      await p.locator('.g3-moments button', { hasText: 'Rome and Han China' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001908 && window.__globe3d.marks().washed > 0, null, { timeout: 240000 }).catch(() => {});
+      const hs = await p.evaluate(() => window.__globe3d.marks()), per = await p.locator('.g3-per').innerText();
+      ok('the living globe: no animal after its last fossil — no woolly mammoth in 117 CE', hs.life.length > 0 && !hs.life.includes('Woolly Mammoth'), JSON.stringify(hs.life.slice(0, 12)));
+      ok('the living globe: in 117 CE the Roman Empire and the Han are washed on the land and named, with the great cities of the year (Rome the biggest) and the year in the title',
+        hs.empires.includes('Roman Empire') && hs.empires.includes('Han dynasty') && hs.washed >= 3 && hs.cities[0] === 'Rome' && hs.cities.length >= 20 && /117 CE/.test(per), JSON.stringify({ e: hs.empires, c: hs.cities.slice(0, 5), w: hs.washed, per }));
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.empire')].find(e => e.textContent === 'Roman Empire').click());
+      const rc = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: the Roman Empire’s card says how its borders moved, that the shading is a sketch, and gives its papers', /How its borders moved/i.test(rc) && /117 CE/.test(rc) && /rough sketch/.test(rc) && /Taagepera/.test(rc), rc.slice(0, 240));
+      await p.locator('.g3-stages button', { hasText: '27 BCE' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.002052, null, { timeout: 240000 }).catch(() => {});
+      const on = await p.locator('.g3-stages li.on').innerText().catch(() => '');
+      ok('the living globe: a date in an empire’s card takes the globe there and keeps the card open, that sketch marked', /27 BCE/.test(on) && /Augustus/.test(on) && /27 BCE/.test(await p.locator('.g3-per').innerText()), on);
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.city')].find(e => e.textContent === 'Rome').click());
+      const cc = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: a great city’s card gives how many lived there, which count, that the records miss much of the Americas and Africa, and the paper', /About [\d,.]+( million)? people/.test(cc) && /Chandler/.test(cc) && /Americas and Africa/.test(cc) && /Reba/.test(cc), cc.slice(0, 240));
+      await p.locator('.g3-pick .x').click().catch(() => {});
+      await p.evaluate(() => window.__globe3d.view(42.5, 13, 2.2)); await p.waitForTimeout(500);
+      const it = await p.evaluate(() => window.__globe3d.screenOf(42.5, 13)); if (it) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), it);
+      const held = await p.locator('.g3-info').innerText().catch(() => '');
+      ok('the living globe: a tap on Italy in 27 BCE says the Roman Empire held it, as a sketch and not a surveyed border', /Held by/i.test(held) && /Roman Empire/.test(held) && /rough sketch/.test(held), held.slice(0, 240));
+      await p.locator('.g3-info .x').click().catch(() => {});
+      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
+      const eoff = await p.evaluate(() => window.__globe3d.marks());
+      ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', eoff.washed === 0 && !eoff.shown.includes('Roman Empire') && eoff.cities[0] === 'Rome' && eoff.shown.filter(x => eoff.cities.includes(x)).length >= 4, JSON.stringify({ w: eoff.washed, shown: eoff.shown.slice(0, 8) }));
+      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
+      // beliefs, trade routes and great works in 117 CE: each belief at the place it began, the routes of the year drawn and named, the Roman roads cased
+      // and the Great Wall ticked along their courses; a belief's card draws where it had travelled by the year, and a year in it moves the globe
+      await p.locator('.g3-moments button', { hasText: 'Rome and Han China' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001908 && window.__globe3d.marks().washed > 0, null, { timeout: 240000 }).catch(() => {});
+      await p.evaluate(() => window.__globe3d.view(34, 40, 2.4)); await p.waitForTimeout(600);
+      const bw = await p.evaluate(() => window.__globe3d.marks()), drawn = k => bw.lines.filter(l => l.key.startsWith(k) && l.drawn).length;
+      ok('the living globe: in 117 CE the beliefs of the year are marked where they began (Christianity and Buddhism, not yet Islam), and the trade routes of the year named',
+        ['Judaism', 'Christianity', 'Buddhism', 'Hinduism'].every(x => bw.beliefs.includes(x)) && !bw.beliefs.includes('Islam') && bw.routes.includes('The Silk Roads') && bw.routes.includes('The Incense Route')
+        && !bw.routes.includes('The Cape route') && bw.works.length >= 8, JSON.stringify({ b: bw.beliefs, r: bw.routes, w: bw.works.length }));
+      ok('the living globe: the routes are drawn along their stops, the Roman roads as roads and the Great Wall as a wall', drawn('r:silkroad') > 0 && drawn('r:incense') > 0 && drawn('w:roman-roads') > 0
+        && bw.lines.some(l => l.key === 'w:greatwall' && l.style === 'wall') && !bw.lines.some(l => l.style === 'spread'), JSON.stringify(bw.lines.filter(l => l.drawn).map(l => l.key)));
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.belief')].find(e => e.textContent === 'Christianity').click()); await p.waitForTimeout(400);
+      const cb = await p.evaluate(() => window.__globe3d.marks()), cbt = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: Christianity’s card, as its followers see it, draws a line from Jerusalem to each place it had reached by 117 CE (Antioch, Rome; not yet Ireland)',
+        /Christians hold/.test(cbt) && /How it travelled/i.test(cbt) && /roughly/.test(cbt) && cb.spread.includes('Antioch · 50 CE') && cb.spread.includes('Rome · 60 CE') && !cb.spread.some(x => /Ireland/.test(x))
+        && cb.lines.filter(l => l.style === 'spread').length === 2 && cb.shown.includes('Christianity'), JSON.stringify({ spread: cb.spread, n: cb.lines.filter(l => l.style === 'spread').length }) + ' ' + cbt.slice(0, 160));
+      await p.locator('.g3-stages button', { hasText: '432 CE' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001593, null, { timeout: 240000 }).catch(() => {});
+      const ir = await p.evaluate(() => window.__globe3d.marks()), irc = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: a year in a belief’s card takes the globe there and keeps the card; by 432 CE the line reaches Ireland', ir.spread.some(x => /Ireland · 432 CE/.test(x)) && /Christianity/.test(irc) && /432 CE/.test(await p.locator('.g3-per').innerText()),
+        JSON.stringify(ir.spread));
+      await p.locator('.g3-pick .x').click().catch(() => {}); await p.waitForTimeout(300);
+      ok('the living globe: closing a belief’s card takes its travels away', (await p.evaluate(() => window.__globe3d.marks().spread.length)) === 0);
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.route')].find(e => e.textContent === 'The Silk Roads').click());
+      const sr = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: a trade route’s card gives its years, what it carried, that its line is a sketch of its stops, and its paper', /A trade route/.test(sr) && /130 BCE to 1450 CE/.test(sr) && /carried/i.test(sr) && /straight hops/.test(sr) && /Frachetti/.test(sr), sr.slice(0, 200));
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.work')].find(e => e.textContent === 'Stonehenge').click());
+      const sh = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: a great work’s card says when it was built, where and by whom', /Stonehenge/.test(sh) && /Built from 3000 BCE to 2000 BCE/.test(sh) && /Salisbury Plain/.test(sh), sh.slice(0, 200));
+      await p.locator('.g3-pick .x').click().catch(() => {});
+      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Trade routes"]').click(); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+      const roff = await p.evaluate(() => window.__globe3d.marks());
+      ok('the living globe: switching the trade routes off takes their lines and names away, and leaves the roads', !roff.lines.some(l => l.key.startsWith('r:') && l.drawn) && !roff.shown.includes('The Silk Roads')
+        && roff.lines.some(l => l.key === 'w:roman-roads' && l.drawn), JSON.stringify(roff.lines.filter(l => l.drawn).map(l => l.key)));
+      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Trade routes"]').click(); await p.keyboard.press('Escape');
       await p.evaluate(() => { location.hash = '#/globe3d/0'; });
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
+      // the climate of the moment, under the period: 21,000 years ago much colder with the sea far down; 66 million years ago a little warmer, with seas on
+      // the continents; its card charts the temperature through 540 million years and gives the papers for each part
+      await p.locator('.g3-moments button', { hasText: 'The Ice Age' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.021, null, { timeout: 240000 }).catch(() => {});
+      await p.waitForFunction(() => /°C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ci = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''); await p.evaluate(() => document.querySelector('.g3-clim')?.click()); await p.waitForTimeout(300);
+      const cic = await p.locator('.g3-climcard').innerText().catch(() => '');
+      ok('the living globe: 21,000 years ago the climate line says about 6° colder than today and the sea about 130 m lower, and its card says why and how we know',
+        /About 8 °C, 6° colder than today/.test(ci) && /the sea 13\d m lower/.test(ci) && /dry ground/.test(cic) && /worked out from the sea level/.test(cic) && /Scotese/.test(cic) && /Lambeck/.test(cic), ci + ' | ' + cic.slice(0, 200));
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      await p.waitForFunction(() => /16 °C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
+      const chart = await p.evaluate(() => { const q = document.querySelector('.g3-tc path'), c = document.querySelector('.g3-tc circle'); return { n: q ? q.getAttribute('d').split('L').length : 0, dot: !!c }; });
+      ok('the living globe: 66 million years ago the climate line and its open card follow the time: a little warmer than today, seas over a fifth of the continents, the curve charted with the moment marked',
+        /About 16 °C, 1° warmer than today/.test(ca) && /seas over 2\d% of the continents/.test(ca) && /66 million years ago/.test(cac) && /drowned edges/.test(cac) && /Kocsis/.test(cac) && chart.n > 500 && chart.dot,
+        ca + ' | ' + JSON.stringify(chart) + ' | ' + cac.slice(0, 160));
+      await p.locator('.g3-climcard .x').click().catch(() => {});
       await p.mouse.move(db.x + db.width / 2, db.y + 58); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(db.x + db.width / 2 + i * 15, db.y + 58); await p.mouse.up();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() > 66, null, { timeout: 240000 }).catch(() => {});
       const dragged = await p.evaluate(() => window.__globe3d.t());
