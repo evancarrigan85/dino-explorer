@@ -432,6 +432,22 @@ button.g3-mk.city.bigc i { width: 5px; height: 5px; background: #5a1c0c; box-sha
 button.g3-mk.city span { display: none; } button.g3-mk.city.named span, button.g3-mk.city:hover span, button.g3-mk.city:focus-visible span { display: inline; }
 .g3-sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.5); }
 .g3-sw.city { border-radius: 50%; background: #fff1dc; box-shadow: 0 0 0 2px #5a1c0c; }
+/* beliefs (a ring where each began; the chosen one's travels named), trade routes (named at the middle, beside a dash of their colour), great works (a small
+   square that names itself when touched), and the lines: routes dashed, roads cased, walls with battlement ticks, a belief's travels dashed in violet */
+button.g3-mk.flip { flex-direction: row-reverse; padding: 3px 0 3px 7px; } button.g3-mk.flip i { margin: 0 2px 0 0; }
+button.g3-mk.belief { font: italic 500 11.5px/1 Georgia, serif; color: #f0e2f8; min-height: 22px; gap: 5px; }
+button.g3-mk.belief i { width: 7px; height: 7px; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0, 0 0 0 3.5px rgba(20, 8, 28, 0.8); }
+button.g3-mk.belief.named { font-weight: 700; color: #fff; }
+button.g3-mk.route { font: italic 400 11.5px/1 Georgia, serif; letter-spacing: 0.04em; color: #fbecd2; min-height: 22px; gap: 5px; }
+button.g3-mk.route i { width: 14px; height: 3px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(12, 8, 4, 0.7); }
+button.g3-mk.work { font: 500 11px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
+button.g3-mk.work i { width: 6px; height: 6px; border-radius: 1px; background: #e2c48a; box-shadow: 0 0 0 1.5px #3a2410; }
+button.g3-mk.work span { display: none; } button.g3-mk.work:hover span, button.g3-mk.work:focus-visible span { display: inline; }
+.g3-mk.spread { font: italic 500 11px/1 Georgia, serif; color: #ecd4fa; }
+.g3-sw.bel { border-radius: 50%; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0; }
+.g3-sw.work { background: #e2c48a; box-shadow: 0 0 0 1.5px #3a2410; }
+.g3-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.g3-lines path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .g3-lines path.edge { stroke: rgba(12, 8, 4, 0.5); }
 .g3-stages h3 { margin: 8px 0 4px; font: 600 12px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(214, 170, 92, 0.95); }
 .g3-stages ul { margin: 0 0 8px; padding: 0; list-style: none; } .g3-stages li { margin: 0 0 4px; padding-left: 8px; border-left: 2px solid transparent; }
 .g3-stages li.on { border-left-color: #d6aa5c; color: #fff; }

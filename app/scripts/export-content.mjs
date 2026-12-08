@@ -155,7 +155,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   // date (data_history.js; a sketch holds from its year until the next one's, as on the atlas map) and the great cities' counts (cities-data.js:
   // Chandler's and Modelski's, as Reba, Reitsma & Seto 2016 mapped them), each with its verified papers
   {
-    const { EMPIRES } = require(path.join(SRC, 'data_history.js')), cs = fs.readFileSync(path.join(SRC, 'cities-data.js'), 'utf8'), ca = cs.indexOf('[', cs.indexOf('const CITIES_PAST = '));
+    const { EMPIRES, BELIEFS, BELIEF_FAMILIES, TRADE, WORKS } = require(path.join(SRC, 'data_history.js')), cs = fs.readFileSync(path.join(SRC, 'cities-data.js'), 'utf8'), ca = cs.indexOf('[', cs.indexOf('const CITIES_PAST = '));
     const cities = JSON.parse(cs.slice(ca, cs.lastIndexOf('];') + 1)), hp = [];
     const empires = EMPIRES.map(e => {
       const stages = e.stages ? e.stages.map((st, i) => ({ year: st[0], until: i + 1 < e.stages.length ? e.stages[i + 1][0] : e.to, polys: st[1] || [e.poly], note: st[2] || '' }))
@@ -167,10 +167,24 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     });
     if (cities.some(c => !c[0] || !(Math.abs(c[1]) <= 90 && Math.abs(c[2]) <= 180) || c[4].length % 2 || c[5].length % 2)) hp.push('a great city with no name, place or counts');
     const cityPapers = papers('m:cities'), sketchPapers = papers('m:history'); if (!cityPapers.length || !sketchPapers.length) hp.push('the great cities or the empires’ sizes have no verified paper');
+    // the beliefs (each from where it began, and the places it had reached by each date), the trade routes (their main stops) and the great works
+    // (a place; a wall or a road also its course), as the atlas map's Humans tab has them; a place must be a place
+    const okAt = q => Array.isArray(q) && Math.abs(q[0]) <= 90 && Math.abs(q[1]) <= 180;
+    const beliefs = BELIEFS.map(x => { if ((x.origin && !okAt(x.origin)) || x.spread.some(sp => !okAt(sp.slice(1)) || !sp[3])) hp.push(x.name + ': a place with no position');
+      return { id: x.id, fam: x.fam, name: x.name, year: x.year, end: x.end ?? null, when: x.when, where: x.where, origin: x.origin, who: x.who, idea: x.idea, spread: x.spread,
+        today: x.today || '', know: x.know || '', debate: x.debate || '', grew: x.grew || [], papers: papers('b:' + x.id) }; });
+    const families = BELIEF_FAMILIES.map(([id, name, sub]) => ({ id, name, sub }));
+    const routes = TRADE.map(r => { if (!okAt(r.label) || r.paths.some(pa => pa.length < 2 || pa.some(q => !okAt(q)))) hp.push(r.name + ': a route with no course');
+      return { id: r.id, name: r.name, from: r.from, to: r.to, color: r.color, label: r.label, paths: r.paths, goods: r.goods, story: r.story, legacy: r.legacy || '',
+        know: r.know || '', debate: r.debate || '', papers: papers('r:' + r.id) }; });
+    const works = WORKS.map(w => { if (!okAt(w.at) || (w.paths && w.paths.some(pa => pa.length < 2 || pa.some(q => !okAt(q))))) hp.push(w.name + ': a work with no place');
+      return { id: w.id, name: w.name, year: w.year, done: w.done ?? w.year, end: w.end ?? null, at: w.at, where: w.where, who: w.who, story: w.story, know: w.know || '',
+        debate: w.debate || '', wrong: w.wrong || '', left: w.left || '', legacy: w.legacy || '', line: w.line || null, paths: w.paths || null, papers: papers('w:' + w.id) }; });
     if (hp.length) { console.error('PROBLEMS: recorded history: ' + hp.join('; ')); process.exit(1); }
-    const nop = empires.filter(e => !e.papers.length).map(e => e.name);
-    fs.writeFileSync(path.join(PUB, 'data', 'history.json'), JSON.stringify({ empires, cities, cityPapers, sketchPapers }));
-    console.log('content: recorded history, ' + empires.length + ' empires and kingdoms (' + (empires.length - nop.length) + ' with verified papers; not yet: ' + nop.join(', ') + '), ' + cities.length + ' great cities');
+    const nop = empires.filter(e => !e.papers.length).map(e => e.name), none = (xs, k) => xs.filter(x => !x.papers.length).length;
+    fs.writeFileSync(path.join(PUB, 'data', 'history.json'), JSON.stringify({ empires, cities, cityPapers, sketchPapers, beliefs, families, routes, works }));
+    console.log('content: recorded history, ' + empires.length + ' empires and kingdoms (' + (empires.length - nop.length) + ' with verified papers; not yet: ' + nop.join(', ') + '), ' + cities.length + ' great cities, '
+      + beliefs.length + ' beliefs (' + none(beliefs) + ' without a paper yet), ' + routes.length + ' trade routes (' + none(routes) + '), ' + works.length + ' great works (' + none(works) + ')');
   }
   const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '

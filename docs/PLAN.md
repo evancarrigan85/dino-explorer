@@ -29,8 +29,10 @@ plate under it (today's rivers back to 3 million years, on across the dry sea fl
 marshes and salt flats for recorded history; Lake Mega-Chad, Bonneville, Lahontan and the Chotts named, a tap saying what each was and
 how we know), lying flat and catching the sun. Then recorded history: the empires and kingdoms of each year washed onto the land in their
 colours and named across it, each card stepping through its borders (sketches, and said to be), and the great cities as the atlas map counts
-them, biggest first, each card with its count, which estimate and the records' gaps; a moment for 117 CE (Rome and Han China).
-Still to come on it, in order: the old map's beliefs, trade routes and great works, the climate cartouche
+them, biggest first, each card with its count, which estimate and the records' gaps; a moment for 117 CE (Rome and Han China). Then the
+old map's beliefs (each where it began; its card draws where it had travelled by the year), trade routes (dashed through their main stops) and
+great works (walls and roads along their courses), as lines that stay sharp at any distance and cross the seas.
+Still to come on it, in order: the climate cartouche
 (temperature, sea level, sea over the continents), a proper family tree (`data_trees.js`) beside the branch chart, the step into a site,
 and a phone speed budget measured on a real phone. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything.
 

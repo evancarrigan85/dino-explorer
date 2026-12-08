@@ -395,6 +395,13 @@ builds, passes the checks and has been looked at.
   globe and keep the card (the border jumps from sketch to sketch, never drawn moving); the great cities as the atlas map counts them
   (`WorldMap.citiesAt(list, year)`, the same function its map draws from), the forty biggest as dots, the twelve biggest named, a card with the
   count, which estimate, the records' gaps and the paper; the calendar year beside the period; hooks `marks().empires`, `cities`, `washed`;
+  **beliefs, trade routes and great works** (the same `history.json`, from `data_history.js` `BELIEFS`, `TRADE`, `WORKS` with their papers): each
+  belief a ring where it began, its card in its followers' own terms (“Christians hold that…”) with a year for each place it reached (a tap moves the globe, the card stays),
+  and while the card is open a dashed violet line to each place reached by the year, named with the year; each trade route named at its middle and
+  drawn dashed in its colour through its main stops; each great work a small square, and a wall (dark, battlement ticks) or a road (cased pale and
+  red-brown) along its course. The lines are an SVG layer over the canvas (`placeLines`, recomputed after every frame from points lifted onto the
+  land, hidden on the far side), so they stay sharp and cross the seas; a name whose right side is taken goes to the left of its dot (`flip`).
+  Hooks `marks().beliefs`, `routes`, `works`, `spread`, `lines`;
   ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
