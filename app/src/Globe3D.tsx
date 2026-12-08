@@ -65,12 +65,14 @@ const tempAt = (t: number, sea: (t: number) => number) => { const C = GLOBE.clim
 interface Clim { t: number; T: number | null; sl: number | null; share: { pct: number; high: number; today: number; map: number } | null }
 const warmer = (T: number) => { const d = T - GLOBE.climate.today; return Math.abs(d) < 0.75 ? 'much like today' : Math.round(Math.abs(d)) + '° ' + (d > 0 ? 'warmer' : 'colder') + ' than today'; };
 // the temperature through the last 540 million years, the moment marked: a little chart for the climate card
-const TempChart = ({ t, T }: { t: number; T: number | null }) => { const C = GLOBE.climate, n = C.temp.length - 1, W0 = 300, H0 = 84, x = (a: number) => 8 + (n - a) / n * (W0 - 16), y = (v: number) => 6 + (34 - v) / 25 * (H0 - 22);
+const TempChart = ({ t, T }: { t: number; T: number | null }) => { const C = GLOBE.climate, n = C.temp.length - 1, W0 = 300, H0 = 84, L0 = 30, x = (a: number) => L0 + (n - a) / n * (W0 - L0 - 8), y = (v: number) => 6 + (34 - v) / 25 * (H0 - 22);
   return <svg className="g3-tc" viewBox={`0 0 ${W0} ${H0}`} role="img" aria-label="Earth’s average temperature over the last 540 million years, with this moment marked">
-    <line x1={8} x2={W0 - 8} y1={y(C.today)} y2={y(C.today)} className="today" /><text x={W0 - 8} y={y(C.today) - 3} textAnchor="end">today</text>
+    {[30, 10].map(v => <text key={v} x={L0 - 4} y={y(v) + 3} textAnchor="end">{v} °C</text>)}
+    <line x1={L0} x2={W0 - 8} y1={y(C.today)} y2={y(C.today)} className="today" />
     <path d={C.temp.map((v, a) => (a ? 'L' : 'M') + x(a).toFixed(1) + ' ' + y(v / 10).toFixed(1)).join('')} />
     {T != null && <><line x1={x(t)} x2={x(t)} y1={4} y2={H0 - 16} className="now" /><circle cx={x(t)} cy={y(T)} r={3.4} /></>}
-    <text x={8} y={H0 - 3}>540 million years ago</text><text x={W0 - 8} y={H0 - 3} textAnchor="end">now</text></svg>; };
+    <text x={L0} y={H0 - 3}>540 million years ago</text><line x1={160} x2={176} y1={H0 - 6.5} y2={H0 - 6.5} className="today" /><text x={180} y={H0 - 3}>today’s {C.today} °C</text>
+    <text x={W0 - 8} y={H0 - 3} textAnchor="end">now</text></svg>; };
 interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string }
 const PLACES: Place[] = [
   ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where })),

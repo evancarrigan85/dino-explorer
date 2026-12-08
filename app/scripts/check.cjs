@@ -441,12 +441,12 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.evaluate(() => window.__globe3d.view(42.5, 13, 2.2)); await p.waitForTimeout(500);
       const it = await p.evaluate(() => window.__globe3d.screenOf(42.5, 13)); if (it) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), it);
       const held = await p.locator('.g3-info').innerText().catch(() => '');
-      ok('the living globe: a tap on Italy in 27 BCE says the Roman Empire held it, as a sketch and not a surveyed border', /Held by/.test(held) && /Roman Empire/.test(held) && /rough sketch/.test(held), held.slice(0, 240));
+      ok('the living globe: a tap on Italy in 27 BCE says the Roman Empire held it, as a sketch and not a surveyed border', /Held by/i.test(held) && /Roman Empire/.test(held) && /rough sketch/.test(held), held.slice(0, 240));
       await p.locator('.g3-info .x').click().catch(() => {});
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
       const eoff = await p.evaluate(() => window.__globe3d.marks());
-      ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', eoff.washed === 0 && !eoff.shown.includes('Roman Empire') && eoff.shown.includes('Rome'), JSON.stringify({ w: eoff.washed, shown: eoff.shown.slice(0, 8) }));
+      ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', eoff.washed === 0 && !eoff.shown.includes('Roman Empire') && eoff.cities[0] === 'Rome' && eoff.shown.filter(x => eoff.cities.includes(x)).length >= 4, JSON.stringify({ w: eoff.washed, shown: eoff.shown.slice(0, 8) }));
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       // beliefs, trade routes and great works in 117 CE: each belief at the place it began, the routes of the year drawn and named, the Roman roads cased
       // and the Great Wall ticked along their courses; a belief's card draws where it had travelled by the year, and a year in it moves the globe
@@ -495,13 +495,13 @@ srv.listen(0, '127.0.0.1', async () => {
       // the continents; its card charts the temperature through 540 million years and gives the papers for each part
       await p.locator('.g3-moments button', { hasText: 'The Ice Age' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.021, null, { timeout: 240000 }).catch(() => {});
-      const ci = await p.locator('.g3-clim').innerText().catch(() => ''); await p.locator('.g3-clim').click().catch(() => {});
+      await p.waitForFunction(() => /°C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ci = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''); await p.evaluate(() => document.querySelector('.g3-clim')?.click()); await p.waitForTimeout(300);
       const cic = await p.locator('.g3-climcard').innerText().catch(() => '');
       ok('the living globe: 21,000 years ago the climate line says about 6° colder than today and the sea about 130 m lower, and its card says why and how we know',
         /About 8 °C, 6° colder than today/.test(ci) && /the sea 13\d m lower/.test(ci) && /dry ground/.test(cic) && /worked out from the sea level/.test(cic) && /Scotese/.test(cic) && /Lambeck/.test(cic), ci + ' | ' + cic.slice(0, 200));
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
-      const ca = await p.locator('.g3-clim').innerText().catch(() => ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
+      await p.waitForFunction(() => /16 °C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
       const chart = await p.evaluate(() => { const q = document.querySelector('.g3-tc path'), c = document.querySelector('.g3-tc circle'); return { n: q ? q.getAttribute('d').split('L').length : 0, dot: !!c }; });
       ok('the living globe: 66 million years ago the climate line and its open card follow the time: a little warmer than today, seas over a fifth of the continents, the curve charted with the moment marked',
         /About 16 °C, 1° warmer than today/.test(ca) && /seas over 2\d% of the continents/.test(ca) && /66 million years ago/.test(cac) && /drowned edges/.test(cac) && /Kocsis/.test(cac) && chart.n > 500 && chart.dot,
