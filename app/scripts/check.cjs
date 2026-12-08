@@ -415,11 +415,35 @@ srv.listen(0, '127.0.0.1', async () => {
         return L.cover.getContext('2d').getImageData(Math.floor((lon + 180) * 2), Math.floor((90 - lat) * 2), 1, 1).data[3]; };
         return { sahara: a(0.009, 20, 10), europe: a(0.021, 50, 20), none: a(0.05, 20, 10) + a(0.05, 50, 20) }; });
       ok('the living globe: the Sahara is green 9,000 years ago and Europe has its Ice Age plants 21,000 years ago, and neither 50,000 years ago', ls.sahara > 100 && ls.europe > 100 && ls.none === 0, JSON.stringify(ls));
+      ok('the living globe: no empires or great cities before recorded history (9,000 years ago)', mc.m.empires.length === 0 && mc.m.cities.length === 0 && mc.m.washed === 0, JSON.stringify({ e: mc.m.empires, c: mc.m.cities }));
+      // recorded history: 117 CE, the Roman Empire at its greatest reach and the Han; their lands washed on the globe and named, the great cities of the
+      // year; an empire's card steps through its borders, keeping the card; a city's card gives its count and how we know; the switch takes the washes away
+      await p.locator('.g3-moments button', { hasText: 'Rome and Han China' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001908 && window.__globe3d.marks().washed > 0, null, { timeout: 240000 }).catch(() => {});
+      const hs = await p.evaluate(() => window.__globe3d.marks()), per = await p.locator('.g3-per').innerText();
+      ok('the living globe: in 117 CE the Roman Empire and the Han are washed on the land and named, with the great cities of the year (Rome the biggest) and the year in the title',
+        hs.empires.includes('Roman Empire') && hs.empires.includes('Han dynasty') && hs.washed >= 3 && hs.cities[0] === 'Rome' && hs.cities.length >= 20 && /117 CE/.test(per), JSON.stringify({ e: hs.empires, c: hs.cities.slice(0, 5), w: hs.washed, per }));
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.empire')].find(e => e.textContent === 'Roman Empire').click());
+      const rc = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: the Roman Empire’s card says how its borders moved, that the shading is a sketch, and gives its papers', /How its borders moved/i.test(rc) && /117 CE/.test(rc) && /rough sketch/.test(rc) && /Taagepera/.test(rc), rc.slice(0, 240));
+      await p.locator('.g3-stages button', { hasText: '27 BCE' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.002052, null, { timeout: 240000 }).catch(() => {});
+      const on = await p.locator('.g3-stages li.on').innerText().catch(() => '');
+      ok('the living globe: a date in an empire’s card takes the globe there and keeps the card open, that sketch marked', /27 BCE/.test(on) && /Augustus/.test(on) && /27 BCE/.test(await p.locator('.g3-per').innerText()), on);
+      await p.evaluate(() => [...document.querySelectorAll('.g3-mk.city')].find(e => e.textContent === 'Rome').click());
+      const cc = await p.locator('.g3-pick').innerText().catch(() => '');
+      ok('the living globe: a great city’s card gives how many lived there, which count, that the records miss much of the Americas and Africa, and the paper', /About [\d,.]+( million)? people/.test(cc) && /Chandler/.test(cc) && /Americas and Africa/.test(cc) && /Reba/.test(cc), cc.slice(0, 240));
+      await p.locator('.g3-pick .x').click().catch(() => {});
+      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
+      const off = await p.evaluate(() => window.__globe3d.marks());
+      ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', off.washed === 0 && !off.shown.includes('Roman Empire') && off.shown.includes('Rome'), JSON.stringify({ w: off.washed, shown: off.shown.slice(0, 8) }));
+      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.evaluate(() => { location.hash = '#/globe3d/0'; });
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();

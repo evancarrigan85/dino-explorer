@@ -423,6 +423,18 @@ button.g3-mk { pointer-events: auto; display: flex; align-items: center; gap: 6p
 button.g3-mk i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f3d79c; box-shadow: 0 0 0 2px rgba(20, 14, 6, 0.8), 0 0 10px 2px rgba(243, 215, 156, 0.7); margin-left: 2px; }
 button.g3-mk.spark.volcano i { background: #ff7a3c; box-shadow: 0 0 0 2px rgba(30, 8, 0, 0.8), 0 0 12px 4px rgba(255, 110, 40, 0.75); }
 button.g3-mk.spark.impact i { background: #e8f2ff; box-shadow: 0 0 0 2px rgba(0, 10, 30, 0.8), 0 0 12px 4px rgba(170, 210, 255, 0.8); }
+/* recorded history: an empire's name in its own colour across its land, a great city's dot (ringed for a million people) */
+button.g3-mk.empire { font: 600 10px/1 Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 240, 214, 0.92); }
+button.g3-mk.empire i { width: 9px; height: 9px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(20, 14, 6, 0.85); }
+button.g3-mk.city { font: 500 11.5px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
+button.g3-mk.city i { width: 6px; height: 6px; background: #fff1dc; box-shadow: 0 0 0 1.5px #5a1c0c; }
+button.g3-mk.city.bigc i { width: 5px; height: 5px; background: #5a1c0c; box-shadow: 0 0 0 2px #fff1dc, 0 0 0 3.5px #5a1c0c; }
+button.g3-mk.city span { display: none; } button.g3-mk.city.named span, button.g3-mk.city:hover span, button.g3-mk.city:focus-visible span { display: inline; }
+.g3-sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.5); }
+.g3-sw.city { border-radius: 50%; background: #fff1dc; box-shadow: 0 0 0 2px #5a1c0c; }
+.g3-stages h3 { margin: 8px 0 4px; font: 600 12px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(214, 170, 92, 0.95); }
+.g3-stages ul { margin: 0 0 8px; padding: 0; list-style: none; } .g3-stages li { margin: 0 0 4px; padding-left: 8px; border-left: 2px solid transparent; }
+.g3-stages li.on { border-left-color: #d6aa5c; color: #fff; }
 button.g3-mk:hover, button.g3-mk:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; outline: none; }
 .g3-pick .pic img { display: block; width: calc(100% + 36px); margin: -14px -18px 10px; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px 14px 0 0; }
 .g3-pick .when { margin: -4px 0 6px; color: rgba(214, 170, 92, 0.95); font-size: 12.5px; }

@@ -1054,6 +1054,18 @@ void main() {
     for (let i = 0; i < s.length; i += 2) if (Math.abs(s[i] - Y) <= win) return [s[i + 1] * 1000, s[i]];
     return null;
   }
+  // the great cities at a calendar year, biggest first: each one's people as the mean of the estimates that reach the year (on a log scale:
+  // two counts that differ say “about this many”, not either), from 20,000 people; with the name it had then (Constantinople in 900, not Istanbul)
+  function citiesAt(list, Y) {
+    const now = [];
+    for (const C of list) {
+      const v = [cityAt(C.c, Y), cityAt(C.m, Y)].filter(x => x && x[0] > 0); if (!v.length) continue;
+      const pop = Math.exp(v.reduce((a, x) => a + Math.log(x[0]), 0) / v.length); if (pop < 20000) continue;
+      const was = C.then && C.then.find(([a, b]) => a <= Y && Y < b);
+      now.push({ C, pop, lo: Math.min(...v.map(x => x[0])), hi: Math.max(...v.map(x => x[0])), year: Math.round(Y), at: v.every(x => x[1] != null) ? v[0][1] : null, name: was ? was[2] : C.name });
+    }
+    return now.sort((a, b) => b.pop - a.pop);
+  }
   let citiesShown = [];
   let selected = null, hits = [], rings = [];
   let pal = null;
@@ -3123,14 +3135,7 @@ void main() {
     // after the pins (cityNames below), so no icon covers one
     citiesShown = []; const cityNames = [], cityDots = [];
     if (layers.cities.length && t <= 0.0058) {
-      const Y = 2025 - t * 1e6, now = [];
-      for (const C of layers.cities) {
-        const v = [cityAt(C.c, Y), cityAt(C.m, Y)].filter(x => x && x[0] > 0); if (!v.length) continue;
-        const pop = Math.exp(v.reduce((a, x) => a + Math.log(x[0]), 0) / v.length); if (pop < 20000) continue;
-        const was = C.then && C.then.find(([a, b]) => a <= Y && Y < b);   // the name it had then (Constantinople in 900, not Istanbul)
-        now.push({ C, pop, lo: Math.min(...v.map(x => x[0])), hi: Math.max(...v.map(x => x[0])), year: Math.round(Y), at: v.every(x => x[1] != null) ? v[0][1] : null, name: was ? was[2] : C.name });
-      }
-      now.sort((a, b) => b.pop - a.pop);
+      const now = citiesAt(layers.cities, 2025 - t * 1e6);
       const K = zoom < 1.5 ? 24 : zoom < 3 ? 60 : zoom < 6 ? 150 : 400, named = zoom < 1.5 ? 8 : zoom < 3 ? 18 : 60;
       const ink = '#7a2410', zk = Math.max(0.85, Math.min(1.25, zs));
       now.slice(0, K).forEach((k, rank) => {
@@ -3915,6 +3920,23 @@ void main() {
       c.globalAlpha = 1;
       return Object.assign(cv, { n, lakes });
     },
+    /* globeRegions(cv, regions): the empires and kingdoms of a moment (the app's sketches, data_history.js) painted onto a plate-carrée canvas
+       (longitude −180…180 across, latitude 90…−90 down), washed as this map washes them: each in its colour, with a dashed edge. regions:
+       [{ polys: [[[lat, lon], ...], ...], color }]. Nothing here moves on its plate: in 5,000 years the plates move less than a line's width. */
+    globeRegions(cv, regions) {
+      const c = cv.getContext('2d'), w = cv.width, k = w / 4096;
+      const P = d3.geoPath(d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, cv.height / 2]).precision(0.1), c);
+      c.save(); c.lineJoin = c.lineCap = 'round';
+      for (const R of regions) {
+        // (d3 wants each outline to run clockwise: one that would enclose more than half the Earth is turned round, as the atlas page does)
+        const g = { type: 'MultiPolygon', coordinates: R.polys.map(poly => { const ring = poly.map(q => [q[1], q[0]]); ring.push(ring[0]); if (d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI) ring.reverse(); return [ring]; }) };
+        c.beginPath(); P(g);
+        c.globalAlpha = 0.42; c.fillStyle = R.color; c.fill();
+        c.globalAlpha = 0.95; c.strokeStyle = R.color; c.lineWidth = 2.6 * k; c.setLineDash([9 * k, 5 * k]); c.stroke(); c.setLineDash([]);
+      }
+      c.restore(); return regions.length;
+    },
+    citiesAt: (list, Y) => citiesAt(list, Y),   // (the living globe: the great cities at a calendar year, as this map counts them)
     _carry: (lat, lon, t) => carryGeo({ type: 'MultiLineString', coordinates: [[[lon, lat]]] }, t).coordinates[0][0],   // (tests: where a river's point lay)
     ice: t => iceAt(t).map(x => ({ key: x.s.key, label: x.s.label, w: +x.w.toFixed(3), stand: !!x.stand, src: x.s.src })),
     _rivers: t => ({ rivers: riverFade(t), lakes: lakeFade(t) }),

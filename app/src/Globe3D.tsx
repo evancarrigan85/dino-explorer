@@ -25,6 +25,7 @@ const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(pre
 const EXAG = 22;                                         // heights drawn 22 times taller than they are (said on the page)
 const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }[] = [   // aim: turn to that eruption or impact, where it lay then
   { t: 0, label: 'Today' },
+  { t: 0.001908, label: 'Rome and Han China', at: [36, 60] },   // 117 CE: the Roman Empire at its greatest reach, the Han near theirs
   { t: 0.021, label: 'The Ice Age', at: [50, -35] },
   { t: 66, label: 'The asteroid', aim: 'Chicxulub impact' },
   { t: 200, label: 'Pangaea splits', aim: 'Central Atlantic eruptions' },
@@ -61,7 +62,7 @@ const PLACES: Place[] = [
   ...(eventsJson as unknown as (PaintedEvent & { at?: [number, number]; place?: string })[]).filter(e => e.at && e.kind !== 'extinction')   // an extinction's place is its eruption or impact
     .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
-type Pick = { place: Place } | { spark: Spark } | { town: true };
+type Pick = { place: Place } | { spark: Spark } | { town: true } | { empire: Empire } | { city: CityNow };
 type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string };
 // “Where was my town?”: a place on today's map, carried back on its plate (as the atlas map's pin), its path through time, and what lay there
 interface Town { name: string; lat: number; lon: number }
@@ -88,11 +89,35 @@ const ROCK_KINDS: { name: string; says: string; col: string }[] = [
 const RockGlyph = ({ k }: { k: number }) => <svg className="rk" viewBox="-6 -6 12 12" width="12" height="12" aria-hidden="true" fill={ROCK_KINDS[k].col} stroke="#10161c" strokeWidth="1.3">
   {k === 0 ? <rect x="-4" y="-4" width="8" height="8" /> : k === 1 ? <path d="M0 -5.2L5.2 0L0 5.2L-5.2 0Z" /> : k === 2 ? <circle r="4.4" /> : <path d="M0 -5L5 4L-5 4Z" />}
 </svg>;
-interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean }
+// recorded history (app/public/data/history.json, made by export-content.mjs from the atlas page's data_history.js and cities-data.js): the
+// empires and kingdoms, each sketched at one or more dates, and the great cities' counts. Fetched when the globe first reaches the last 5,700 years.
+interface Stage { year: number; until: number; polys: [number, number][][]; note: string }
+interface Empire { id: string; name: string; icon: string; kind: string; from: number; to: number; peak: number; area: number | null; cap: [number, number, string]; where: string;
+  color: string; story: string; legacy: string; debate: string; staged: boolean; stages: Stage[]; papers: Paper[] }
+interface HistCity { name: string; lat: number; lon: number; sure: number; c: number[]; m: number[]; then: [number, number, string][] }
+interface HistData { empires: Empire[]; cities: HistCity[]; cityPapers: Paper[]; sketchPapers: Paper[] }
+type CityRaw = { C: HistCity; pop: number; lo: number; hi: number; year: number; at: number | null; name: string };   // (WorldMap.citiesAt, as the atlas map counts them)
+interface CityNow { name: string; today: string | null; pop: number; lo: number; hi: number; year: number; at: number | null; sure: number; rank: number; peak: [number, number]; papers: Paper[] }
+const NOW_YEAR = 2025, HIST_T = 0.0058;                  // the atlas page's own reckoning: the great cities' counts begin in 3700 BCE
+const yearOf = (t: number) => NOW_YEAR - t * 1e6, tOfYear = (y: number) => Math.max(0, (NOW_YEAR - y) / 1e6);
+const fmtYear = (y: number) => { y = Math.round(y); return y < 0 ? -y + ' BCE' : y === 0 ? '1 BCE' : y + ' CE'; };
+let histP: Promise<HistData | null> | null = null;
+const loadHist = () => histP || (histP = fetch(import.meta.env.BASE_URL + 'data/history.json').then(r => r.ok ? r.json() : null, () => null)
+  .then((d: (Omit<HistData, 'cities'> & { cities: [string, number, number, number, number[], number[], [number, number, string][]][] }) | null) =>
+    d && { ...d, cities: d.cities.map(([name, lat, lon, sure, c, m, then]) => ({ name, lat, lon, sure, c, m, then })) }));
+// the sketch an empire has at a year: each holds from its own date until the next one's (as on the atlas map: the border jumps, it is never drawn moving)
+const stageAt = (e: Empire, y: number) => y < e.from || y > e.to ? null : e.stages.filter(st => st.year <= y + 0.5 && y <= st.until).pop() || null;
+const peopleWords = (n: number) => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('en') + ' million' : (n >= 1e5 ? Math.round(n / 1e4) * 1e4 : Math.round(n / 1e3) * 1e3).toLocaleString('en');
+const ordinal = (k: number) => k + (['th', 'st', 'nd', 'rd'][k % 10 > 3 || [11, 12, 13].includes(k % 100) ? 0 : k % 10]);
+const cityNow = (k: CityRaw, rank: number, papers: Paper[]): CityNow => { let peak: [number, number] = [0, 0]; for (const s of [k.C.c, k.C.m]) for (let i = 0; i < s.length; i += 2) if (s[i + 1] > peak[1]) peak = [s[i], s[i + 1]];
+  return { name: k.name, today: k.name !== k.C.name ? k.C.name : null, pop: k.pop, lo: k.lo, hi: k.hi, year: k.year, at: k.at, sure: k.C.sure, rank, peak, papers }; };
+const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>);
+interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean; empires: boolean; cities: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
   cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null }
 const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The continents and seas of the time'], ['places', 'Places', 'Painted places, eruptions and impacts'],
-  ['life', 'Life', 'Where the animals of the moment were found'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The plate model’s blocks'],
+  ['life', 'Life', 'Where the animals of the moment were found'],
+  ['empires', 'Empires', 'Kingdoms and empires of the last 5,000 years, sketched'], ['cities', 'Great cities', 'How many lived in them, 3700 BCE to 1975'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The plate model’s blocks'],
   ['motion', 'Plate motion', 'Where each block was heading'], ['fossils', 'Fossil finds', 'Every find dated to the moment'], ['rocks', 'Climate rocks', 'Coal, salt, tropical clays, glacial rubble'],
   ['waters', 'Rivers and lakes', 'Today’s rivers back to 3 million years; the lakes of the past'], ['ice', 'Ice', 'The ice of the time'], ['sky', 'Sky', 'The thin blue air']];
 const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
@@ -128,7 +153,7 @@ interface Arrow { p: THREE.Vector3; v: THREE.Vector3; cm: number; e: number }
 interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32Array; V: Float32Array; fam: Int16Array; LA: Float32Array; LO: Float32Array;
   finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
   caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
-  water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null;
+  water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null; hist?: number;
   deep?: { mask: Uint8Array; mapped: boolean } }
 
 // before the elevation maps (540 million years ago): the land as the plate model carries today's coasts back (to 1,800 million years
@@ -166,7 +191,8 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
     finds: null, slice: 0, arrows: [], fastest: 0, pl, plates: 0, caps: new THREE.Vector4(d.caps.s, d.caps.n, d.caps.ss, d.caps.sn), h, c, land, ice: null, cover: null,
     centre: centre.normalize(), t, sl: 0, deep: { mask, mapped: d.mapped }, water: null, lakes: [], wn: null };
 }
-function build(W: Engine, t: number, mw: number): Built | null {
+type Region = { polys: [number, number][][]; color: string };
+function build(W: Engine, t: number, mw: number, regions: Region[] | null = null): Built | null {
   if (t > 540) return buildDeep(W, t, mw);
   const cells = W.globeCells(t); if (!cells) return null;
   const { n, P, E, look, caps, fam, V, LA, LO, U, finds, slice } = cells as { n: number; P: Float32Array; E: Float32Array; look: (string | null)[]; caps: { s: number; n: number; ss: number; sn: number };
@@ -239,14 +265,16 @@ function build(W: Engine, t: number, mw: number): Built | null {
   }
   const fm = finds ? new Map<number, Find>(finds.map(([i, nn, sites, sea, coast, land]) => [i, { i, n: nn, sites, sea, coast, land }])) : finds;
   const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined);
+  // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
+  const cov = L.cover ? soften(L.cover, mw / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
   // the waters: the biggest rivers only on a quick frame (the plates playing), down to the middle-sized on a full one (fewer on a phone)
   const wc = W.globeWaters ? W.globeWaters(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
   const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
-    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land: tex(L.land)!, ice: tex(L.ice), cover: tex(L.cover && soften(L.cover, mw / 720)), centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
-    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null };
+    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land: tex(L.land)!, ice: tex(L.ice), cover: tex(cov), centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
+    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist };
 }
 
 const NOISE = `
@@ -428,7 +456,7 @@ export function Globe3D() {
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
   const onLifeRef = useRef<(x: Life) => void>(() => {});
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
-  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true });
+  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true });
   const [rockN, setRockN] = useState<{ n: number[]; src: Paper | null } | null>(null), [pick, setPick] = useState<Pick | null>(null), [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ deep: boolean; plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
   const setTRef = useRef(setT); setTRef.current = setT;
@@ -542,9 +570,12 @@ export function Globe3D() {
       for (const r of rocksAt(b)) if (r.v.dot(p) > c) n[r.k]++; return n; };
     // names and places: words and buttons over the canvas, each tied to its plate and placed after every frame
     const overlay = document.createElement('div'); overlay.className = 'g3-marks'; el.appendChild(overlay);
-    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'tick' | 'life'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean };
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'tick' | 'life' | 'empire' | 'city'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     const LIFE: { all: Life[] | null; sel: string | null } = { all: null, sel: null };
+    const HIST: { d: HistData | null; asked: boolean } = { d: null, asked: false };
+    const regionsFor = (tt: number): Region[] | null => { if (!L.empires || tt > HIST_T || !HIST.d) return null; const y = yearOf(tt), out: Region[] = [];
+      for (const e of HIST.d.empires) { const st = stageAt(e, y); if (st) out.push({ polys: st.polys, color: e.color }); } return out; };
     const att = (key: string, lat: number, lon: number, age: number) => { let a = attached.get(key); if (!a) attached.set(key, a = W.attach(lat, lon, age)); return a; };
     const vOf = (lon: number, lat: number) => { const D = Math.PI / 180; return new THREE.Vector3(Math.cos(lat * D) * Math.cos(lon * D), Math.sin(lat * D), -Math.cos(lat * D) * Math.sin(lon * D)); };
     const cellOf = (b: Built, v: THREE.Vector3) => { const lat = Math.asin(Math.max(-1, Math.min(1, v.y))) * 180 / Math.PI, lon = Math.atan2(-v.z, v.x) * 180 / Math.PI;
@@ -570,6 +601,13 @@ export function Globe3D() {
         let k = 0; for (const [r, x] of now.entries()) { if (k > 160) break;
           x.s.forEach((st, i) => { const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), t); if (!ll) return; k++;
             (x.id === LIFE.sel ? list : lifeNow).push({ kind: 'life', text: x.n, p: lifted(vOf(ll[0], ll[1])), life: x, named: x.id === LIFE.sel || (r < 6 && i === 0) }); }); } }
+      // recorded history: each empire or kingdom of the year named across the land its sketch gives it (at its chief city where it has none), and the
+      // great cities as the atlas map counts them, biggest first: the dozen biggest named, the rest a dot that names itself when touched
+      if (HIST.d && t <= HIST_T) { const y = yearOf(t);
+        for (const e of HIST.d.empires) { if (y < e.from || y > e.to) continue; const st = stageAt(e, y); let v = vOf(e.cap[1], e.cap[0]);
+          if (st) { const s = new THREE.Vector3(); for (const poly of st.polys) for (const [la, lo] of poly) s.add(vOf(lo, la)); if (s.lengthSq() > 1e-9) v = s.normalize(); }
+          list.push({ kind: 'empire', text: e.name, p: lifted(v), pick: { empire: e }, col: e.color }); }
+        (W.citiesAt(HIST.d.cities, y) as CityRaw[]).slice(0, 40).forEach((k, r) => list.push({ kind: 'city', text: k.name, p: lifted(vOf(k.C.lon, k.C.lat)), pick: { city: cityNow(k, r + 1, HIST.d!.cityPapers) }, named: r < 12, big: k.pop >= 1e6 })); }
       for (const [text, lat, lon, from, to, size] of GLOBE.labels) { if (t > from || t < to) continue; const ll = W.locate(att('l:' + text + from, lat, lon, from), t); if (!ll) continue;
         const v = vOf(ll[0], ll[1]); if (b.deep ? !deepLand(b, v) : cellOf(b, v) < 0) continue; list.push({ kind: 'land', text, p: lifted(v), size }); }
       for (const [text, a, c, from, to, min, k] of GLOBE.oceans) { if (t > from || t < to) continue;
@@ -584,7 +622,8 @@ export function Globe3D() {
           const pic = document.createElement('i'); if (x.p) { pic.className = 'sil'; pic.style.setProperty('--m', silUrl(x.p[0])); } else pic.textContent = x.e;
           const nm = document.createElement('span'); nm.textContent = x.n; e.append(pic, nm);
           e.addEventListener('click', () => { setInfo(null); setPick(null); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); onLifeRef.current(x); }); }
-        else if (m.pick) { e.innerHTML = '<i></i>'; e.append(m.text); e.setAttribute('aria-label', m.text + ': what is known'); const pk = m.pick;
+        else if (m.pick) { const dot = document.createElement('i'), nm = document.createElement('span'); nm.textContent = m.text; e.append(dot, nm); e.setAttribute('aria-label', m.text + ': what is known'); const pk = m.pick;
+          if (m.col) dot.style.background = m.col; e.classList.toggle('named', !!m.named); e.classList.toggle('bigc', !!m.big);
           e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); }); }
         else e.textContent = m.text;
         e.style.visibility = 'hidden'; overlay.appendChild(e); return { ...m, el: e, w: 0, h: 0 }; });
@@ -593,7 +632,7 @@ export function Globe3D() {
     const placeMarks = () => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [];
       for (const m of marks) {
-        const on = m.kind === 'town' || m.kind === 'tick' || (m.kind === 'life' ? L.life : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = m.p.clone().normalize().dot(cam.clone().sub(m.p).normalize());
+        const on = m.kind === 'town' || m.kind === 'tick' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = m.p.clone().normalize().dot(cam.clone().sub(m.p).normalize());
         if (!on || facing < 0.15) { m.el.style.visibility = 'hidden'; continue; }
         const q = m.p.clone().project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
         const x0 = m.pick ? x - 7 : m.life ? x - 11 : x - m.w / 2, y0 = y - m.h / 2, bx: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + m.w + 2, y0 + m.h + 1];
@@ -635,8 +674,8 @@ export function Globe3D() {
           turn = { a: camera.position.clone().normalize(), b: m.p.clone().normalize().add(new THREE.Vector3(0, 0.1, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1400, d }; } }
       kick(1500);
     };
-    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true };
-    const applyLayers = (l: Layers) => { L = l; U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0; U.uWaters.value = l.waters ? 1 : 0;
+    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true };
+    const applyLayers = (l: Layers) => { const was = L; L = l; if (cur && cur.t <= HIST_T && was.empires !== l.empires) show(cur.t); U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0; U.uWaters.value = l.waters ? 1 : 0;
       atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; rocks.visible = l.rocks; if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
 
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number } | null = null;
@@ -688,12 +727,14 @@ export function Globe3D() {
       want = tt; quick = q; if (busy || !W) return; busy = true;
       const go = () => {
         if (!live) return;
-        const target = want, fast = quick, t0 = performance.now(), b = build(W, target, fast ? 1024 : phone ? 2048 : 4096);
+        const target = want, fast = quick, t0 = performance.now();
+        if (target <= HIST_T && !HIST.asked) { HIST.asked = true; loadHist().then(d => { if (!live || !d) return; HIST.d = d; if (cur && cur.t <= HIST_T) show(cur.t); }); }
+        const b = build(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target));
         if (!b) { setTimeout(go, 120); return; }
         setMs(Math.round(performance.now() - t0));
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
-        const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && 'town' in p ? p : null);
+        const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p) ? p : null);   // (an empire's card stays while its borders are stepped through)
         setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl, old.water]) x?.dispose(); }, 1200);
         // turn to the land of the moment, unless the reader has already taken hold of the globe
         const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6), ll = mo && mo.at, D = Math.PI / 180, toward = (mo && mo.aim && marks.find(m => m.text === mo.aim)) || marks.find(m => m.kind === 'town');
@@ -743,7 +784,8 @@ export function Globe3D() {
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [] }),
+      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+        empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0 }),
       // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
       relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO, near: U.uNear.value }),
       landPoint: () => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(); let best: [number, number] | null = null, bd = 1e9;
@@ -818,7 +860,7 @@ export function Globe3D() {
     <header className="g3-head">
       <a className="g3-back" href={'#/at/' + t}>← The atlas’s globe</a>
       <div className="g3-when"><span className="g3-kicker">The living globe · a first look</span>
-        <h1>{timeWords(t)}</h1>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}</div>}
+        <h1>{timeWords(t)}</h1>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
         {t > 540 && t <= 1800 && <div className="g3-note">No elevation maps reach this far back: the land is drawn flat, where the plate model puts it.</div>}</div>
       {side && moments}
     </header>
@@ -877,7 +919,28 @@ export function Globe3D() {
         <p className="when">{timeWords(pick.place.t)}{pick.place.where ? ' · ' + pick.place.where : ''}</p>
         <p>{pick.place.text}</p>
         <a className="go" href={pick.place.href}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
-      </> : <>
+      </> : 'empire' in pick ? (() => { const e = pick.empire, now = t <= HIST_T ? stageAt(e, yearOf(t)) : null; return <>
+        <h2><i className="g3-sw" style={{ background: e.color }} />{e.name}</h2>
+        <p className="when">{e.kind} · {fmtYear(e.from)} to {e.to >= NOW_YEAR ? 'today' : fmtYear(e.to)}</p>
+        <p>{e.story}</p>
+        <dl><dt>At its height</dt><dd>About {fmtYear(e.peak)}{e.area ? `, about ${e.area} million km²` : ''}</dd><dt>Chief city</dt><dd>{e.cap[2]}</dd><dt>Where</dt><dd>{e.where}</dd></dl>
+        {e.staged && <div className="g3-stages"><h3>How its borders moved</h3><ul>{e.stages.map(st => <li key={st.year} className={st === now ? 'on' : ''}>
+          <button className="link" onClick={() => { if (playing) togglePlay(); liveRef.current = false; setT(roundT(tOfYear(st.year))); }}>{fmtYear(st.year)}</button> {st.note}</li>)}</ul></div>}
+        {e.legacy && <p><b>What it left us.</b> {e.legacy}</p>}
+        {e.debate && <p><b>Still argued.</b> {e.debate}</p>}
+        <p className="src">On the globe: {e.staged ? 'the shaded land is a rough sketch of what it held at each of the dates above. The border jumps from one sketch to the next: nobody surveyed it, and it is not drawn moving in between.'
+          : e.stages.length ? `the shaded land is a rough sketch of its greatest reach, about ${fmtYear(e.peak)}. Real borders were fuzzy and kept moving; it was smaller before and after.`
+          : 'its lands were scattered across the oceans, so only its name is shown, at its chief city.'}</p>
+        <p className="src">{e.papers.length ? <>How we know: {cite(e.papers)}.</> : 'No paper about it has been checked for this atlas yet.'}</p>
+      </>; })() : 'city' in pick ? (() => { const k = pick.city, differ = k.hi > k.lo * 1.15; return <>
+        <h2><i className="g3-sw city" />{k.name}</h2>
+        <p className="when">A great city{k.today ? ', today ' + k.today : ''} · {fmtYear(k.year)}</p>
+        <p>About {differ ? peopleWords(k.lo) + ' to ' + peopleWords(k.hi) : peopleWords(k.pop)} people {k.at != null && k.at !== k.year ? 'in the count for ' + fmtYear(k.at) : 'in ' + fmtYear(k.year)}{differ ? ' (the two estimates differ)' : ''}:
+          the {k.rank === 1 ? 'biggest city' : ordinal(k.rank) + ' biggest'} in these records then. At its biggest in them, about {peopleWords(k.peak[1] * 1000)} in {fmtYear(k.peak[0])}.</p>
+        <p className="src">{k.sure === 1 ? '' : k.sure === 2 ? 'Its place is fairly sure. ' : 'Its place is not sure. '}Counts by the historians Tertius Chandler and George Modelski, gathered from old records of
+          many kinds; many are rough. These records hold far fewer cities in the Americas and Africa than in Europe and Asia: where few numbers were written down, many great places are missing.</p>
+        <p className="src">How we know: {cite(k.papers)}.</p>
+      </>; })() : <>
         <h2>{pick.spark.name}</h2>
         <p className="when">{pick.spark.kind === 'impact' ? 'An impact' : 'An eruption'} · {spanWords(pick.spark)}</p>
         <p>{pick.spark.note}</p>
@@ -928,6 +991,12 @@ export function Globe3D() {
         al. 2015), Lakes Bonneville and Lahontan in the Ice Age American West (Oviatt 2015; Adams and Rhodes 2019), and the lake that filled the
         Chotts of Tunisia (Causse et al. 1989 and 2003). The biggest rivers are drawn more than 10 km wide so that they show; real rivers are
         far narrower.</p>
+      <p><b>Empires and great cities</b> are the atlas map’s, for the last 5,000 years. Each empire or kingdom is a rough sketch of the land it held,
+        shaded in its own colour; for the biggest there is a sketch at each of a few dates, and the border jumps from one to the next, because nobody
+        surveyed it and nothing here knows where it ran in between. Their sizes and dates follow the historians’ tables (Taagepera 1997; Turchin,
+        Adams and Hall 2006), and each card gives its own papers. The great cities are the counts of the historians Tertius Chandler and George
+        Modelski, 3700 BCE to 1975, as Reba, Reitsma and Seto (2016) mapped them, biggest first. Many counts are rough, and the records hold far
+        fewer cities in the Americas and Africa than in Europe and Asia, because fewer numbers were written down there.</p>
       <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
         next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
         where its rock lay then. Tap any place to see what is known of it.</p>

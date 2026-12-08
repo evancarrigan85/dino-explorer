@@ -388,7 +388,14 @@ builds, passes the checks and has been looked at.
   today's rivers to 3.3 Ma, the shelf rivers when the sea was low, today's lakes since 12,500 years, marshes and salt flats for recorded
   history, the lakes of the past (named on the globe, `marks().lakes`; the place card says what each was, with its papers, `globe.json`
   `lakes`) — each carried on the plate under it (`carryGeo`: a line point by point, an outline whole; nothing moves under 20,000 years;
-  `WorldMap._carry` for tests), counted in `marks().waters`; ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
+  `WorldMap._carry` for tests), counted in `marks().waters`; **empires and great cities** for recorded history (`app/public/data/history.json`,
+  fetched when the globe first reaches the last 5,700 years, made by `export-content.mjs` from `data_history.js` and `cities-data.js` with
+  each one's verified papers): the empires' sketches of the year washed onto the landscapes (`WorldMap.globeRegions(cv, regions)`, the atlas
+  map's wash and dashed edge; the Empires switch rebuilds the moment), each named across its land and opening a card whose dates move the
+  globe and keep the card (the border jumps from sketch to sketch, never drawn moving); the great cities as the atlas map counts them
+  (`WorldMap.citiesAt(list, year)`, the same function its map draws from), the forty biggest as dots, the twelve biggest named, a card with the
+  count, which estimate, the records' gaps and the paper; the calendar year beside the period; hooks `marks().empires`, `cities`, `washed`;
+  ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
   `setMarks`/`placeMarks`): the continents and oceans of each age from `content/globe.json` (as the home's map), the painted places

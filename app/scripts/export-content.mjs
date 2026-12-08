@@ -151,6 +151,27 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   if (!cell || rows.length % 5 || !rpap.length) problems.push('the climate rocks: ' + (!cell ? 'no cell size' : rows.length % 5 ? 'rows not in fives' : 'no verified paper'));
   if (problems.length) { console.error('PROBLEMS: ' + problems.join('; ')); process.exit(1); }
   fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'data', 'rocks.json'), JSON.stringify({ cell, rows, papers: rpap }));
+  // recorded history (fetched by the living globe when it first reaches the last 5,700 years): the empires and kingdoms with their sketches by
+  // date (data_history.js; a sketch holds from its year until the next one's, as on the atlas map) and the great cities' counts (cities-data.js:
+  // Chandler's and Modelski's, as Reba, Reitsma & Seto 2016 mapped them), each with its verified papers
+  {
+    const { EMPIRES } = require(path.join(SRC, 'data_history.js')), cs = fs.readFileSync(path.join(SRC, 'cities-data.js'), 'utf8'), ca = cs.indexOf('[', cs.indexOf('const CITIES_PAST = '));
+    const cities = JSON.parse(cs.slice(ca, cs.lastIndexOf('];') + 1)), hp = [];
+    const empires = EMPIRES.map(e => {
+      const stages = e.stages ? e.stages.map((st, i) => ({ year: st[0], until: i + 1 < e.stages.length ? e.stages[i + 1][0] : e.to, polys: st[1] || [e.poly], note: st[2] || '' }))
+        : e.poly ? [{ year: e.from, until: e.to, polys: [e.poly], note: '' }] : [];
+      const pp = papers('k:' + e.id);   // (none for a few: the card says so, as the atlas page shows none)
+      if (stages.some(st => st.polys.some(q => !q || q.length < 3 || q.some(([a, b]) => !(Math.abs(a) <= 90 && Math.abs(b) <= 180))))) hp.push(e.name + ': a sketch with no shape');
+      return { id: e.id, name: e.name, icon: e.icon, kind: e.kind, from: e.from, to: e.to, peak: e.peak, area: e.area || null, cap: e.cap, where: e.where, color: e.color,
+        story: e.story, legacy: e.legacy || '', debate: e.debate || '', staged: !!e.stages, stages, papers: pp };
+    });
+    if (cities.some(c => !c[0] || !(Math.abs(c[1]) <= 90 && Math.abs(c[2]) <= 180) || c[4].length % 2 || c[5].length % 2)) hp.push('a great city with no name, place or counts');
+    const cityPapers = papers('m:cities'), sketchPapers = papers('m:history'); if (!cityPapers.length || !sketchPapers.length) hp.push('the great cities or the empires’ sizes have no verified paper');
+    if (hp.length) { console.error('PROBLEMS: recorded history: ' + hp.join('; ')); process.exit(1); }
+    const nop = empires.filter(e => !e.papers.length).map(e => e.name);
+    fs.writeFileSync(path.join(PUB, 'data', 'history.json'), JSON.stringify({ empires, cities, cityPapers, sketchPapers }));
+    console.log('content: recorded history, ' + empires.length + ' empires and kingdoms (' + (empires.length - nop.length) + ' with verified papers; not yet: ' + nop.join(', ') + '), ' + cities.length + ' great cities');
+  }
   const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
     + life.filter(x => x.refs.length).length + ' with verified papers');

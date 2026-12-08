@@ -27,8 +27,10 @@ climate rocks (Boucot et al. 2013) where they lay, in the legend and the place c
 **8 Dec** (Evan: “let's continue lots of work to do here”): rivers and lakes — the atlas map's waters on the globe, each carried on the
 plate under it (today's rivers back to 3 million years, on across the dry sea floor when the sea was low; today's lakes since the Ice Age;
 marshes and salt flats for recorded history; Lake Mega-Chad, Bonneville, Lahontan and the Chotts named, a tap saying what each was and
-how we know), lying flat and catching the sun.
-Still to come on it, in order: the old map's cities and empires, the climate cartouche
+how we know), lying flat and catching the sun. Then recorded history: the empires and kingdoms of each year washed onto the land in their
+colours and named across it, each card stepping through its borders (sketches, and said to be), and the great cities as the atlas map counts
+them, biggest first, each card with its count, which estimate and the records' gaps; a moment for 117 CE (Rome and Han China).
+Still to come on it, in order: the old map's beliefs, trade routes and great works, the climate cartouche
 (temperature, sea level, sea over the continents), a proper family tree (`data_trees.js`) beside the branch chart, the step into a site,
 and a phone speed budget measured on a real phone. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything.
 
