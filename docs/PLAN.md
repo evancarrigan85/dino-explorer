@@ -32,8 +32,10 @@ colours and named across it, each card stepping through its borders (sketches, a
 them, biggest first, each card with its count, which estimate and the records' gaps; a moment for 117 CE (Rome and Han China). Then the
 old map's beliefs (each where it began; its card draws where it had travelled by the year), trade routes (dashed through their main stops) and
 great works (walls and roads along their courses), as lines that stay sharp at any distance and cross the seas. Then the climate line under the
-period (temperature, sea level, sea over the continents), its card charting the temperature through 540 million years.
-Still to come on it, in order: a proper family tree (`data_trees.js`) beside the branch chart, the step into a site,
+period (temperature, sea level, sea over the continents), its card charting the temperature through 540 million years. Then the family
+trees beside the branch chart: an animal's card names the tree it hangs on, which opens with its branch unfolded and the animal picked out —
+the trunk straight down, each branch's new feature (＋) and the time its members span, the moment marked, what is argued and the papers.
+Still to come on it, in order: the step into a site,
 and a phone speed budget measured on a real phone. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything.
 
 **30 Nov, later: the Denver test and the eyeroll review** (Evan: run the deeper survey “but also consider that view in an

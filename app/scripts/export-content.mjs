@@ -192,6 +192,16 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       + beliefs.length + ' beliefs (' + none(beliefs) + ' without a paper yet), ' + routes.length + ' trade routes (' + none(routes) + '), ' + works.length + ' great works (' + none(works) + ')');
   }
   const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
+  // the family trees (data_trees.js, as on the atlas page's Life tab): each a nest of branches, each with the new feature it added; an animal hangs on
+  // the branch with the longest matching path (worked out by the globe from life.json, as the page does); each tree with its verified papers (t:<id>)
+  {
+    const { TREES } = require(path.join(SRC, 'data_trees.js')), ids = new Set(TREES.map(T => T.id)), tp = [];
+    const walk = (T, b) => { if (!b.n) tp.push(T.id + ': a branch with no name'); if (b.link && !ids.has(b.link)) tp.push(T.id + ': ' + b.n + ' links to no tree'); (b.kids || []).forEach(k => walk(T, k)); };
+    const trees = TREES.map(T => { walk(T, T.root); const ps = papers('t:' + T.id); if (!ps.length) tp.push(T.id + ' has no verified paper'); return { ...T, papers: ps }; });
+    if (tp.length) { console.error('PROBLEMS: family trees: ' + tp.join('; ')); process.exit(1); }
+    fs.writeFileSync(path.join(PUB, 'data', 'trees.json'), JSON.stringify(trees));
+    console.log('content: family trees, ' + trees.map(T => T.title).join(', '));
+  }
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
     + life.filter(x => x.refs.length).length + ' with verified papers');
 }

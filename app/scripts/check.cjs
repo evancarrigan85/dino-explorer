@@ -329,6 +329,22 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: an animal’s card says when it lived, how we know (with the fossil record), its family and where it was found, credits its picture, and picks out its pins',
         /68–66 MYA/.test(lcard) && /How do we know/i.test(lcard) && /Paleobiology Database/.test(lcard) && /Hell Creek/.test(lcard) && /PhyloPic/.test(lcard) && /doi:10\./.test(lcard) && lsel === 'tyrannosaurus-rex'
         && await p.locator('.lf-path button', { hasText: 'Theropods' }).count() === 1, lcard.slice(0, 160) + ' ' + lsel);
+      // the family tree: from the card, the tree it hangs on with its own branch opened and the animal picked out; another tree one tap away; back to the card
+      const tgo = await p.waitForSelector('.lf-treego button', { timeout: 30000 }).then(() => p.locator('.lf-treego').innerText(), () => '');
+      ok('the living globe: an animal’s card names the family tree it hangs on', /Tyrannosaurs, on the dinosaur family tree/.test(tgo), tgo);
+      if (tgo) {
+        await p.locator('.lf-treego button').click();
+        const tv = await p.locator('.lf-tree').innerText(), topen = await p.locator('.tn.open .tn-name').allInnerTexts();
+        const tsel = await p.locator('.tn.open .tn-mem button.on').allInnerTexts(), ttrunk = await p.locator('.tn.trunk').count(), tsteps = await p.locator('.tn-step').count();
+        ok('the living globe: the family tree shows the trunk, each branch’s new feature and time, its own branch open with the animal picked out, what is argued and its papers',
+          /The dinosaur family tree/.test(tv) && ttrunk >= 3 && tsteps >= 10 && topen.some(n => /^Tyrannosaurs/.test(n)) && tsel.some(n => /Tyrannosaurus rex/.test(n))
+          && /Where the experts disagree/i.test(tv) && /doi:10\./.test(tv) && await p.locator('.tn.live').count() > 3, topen.join(' | ') + ' / ' + tsel.join(' | ') + ' ' + ttrunk + ' ' + tsteps);
+        await p.locator('.lf-kids button', { hasText: 'The road to mammals' }).click();
+        const tm = await p.locator('.lf-tree h2').innerText();
+        await p.locator('.lf-tree .lf-back').click();
+        const tback = await p.locator('.lf-card h2').innerText().catch(() => '');
+        ok('the living globe: another family tree is one tap away, and Back returns to the animal’s card', tm === 'The road to mammals' && tback === 'Tyrannosaurus rex', tm + ' / ' + tback);
+      }
       await p.locator('.lf-path button', { hasText: 'Theropods' }).click();
       const lbr = await p.locator('.lf-branch').innerText(), lbrRows = await p.locator('.lf-rows button').count();
       ok('the living globe: a branch of the family through time, every member on the cards as a bar, and its narrower branches', /Theropods through time/.test(lbr) && lbrRows > 30
@@ -487,7 +503,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();

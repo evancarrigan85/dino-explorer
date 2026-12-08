@@ -432,7 +432,11 @@ builds, passes the checks and has been looked at.
   the moment (each tied to its plate at the animal's own oldest age, best known first, the six best known and the chosen one named; layer
   “Life”); “Life then” lists them with each one's span on a strip of time; a card (how we know, the record, still argued, its family as
   buttons, its sites — a tap turns the globe there — papers, the picture's credit); a branch through time (every member on the cards as a bar
-  on a squeezed axis, narrower branches as chips; a member from another time takes the globe to its time). Hooks `marks().life`, `lifeSel`.
+  on a squeezed axis, narrower branches as chips; a member from another time takes the globe to its time); the **family trees** (`TreeView`,
+  `app/public/data/trees.json` from `data_trees.js`, fetched when the first card opens): a card names the tree it hangs on (`treeOf`: the
+  longest branch path that holds the card's group), the tree opens with that branch unfolded and the animal picked out — the trunk down in gold,
+  side branches indented, each branch's new feature (＋), its members' span as a bar with the moment marked (from the cards on it, as the tree
+  says), groups no branch names folded under an `auto` branch, links to the other trees. Hooks `marks().life`, `lifeSel`.
   It asks for frames only while something moves; test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`. Headless Chromium draws it in software: give checks minutes.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,

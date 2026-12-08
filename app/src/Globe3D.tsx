@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
-import { loadLife, alive, best, silUrl, LifeList, LifeCard, Branch, type Life, type Paper } from './GlobeLife';
+import { loadLife, loadTrees, treeOf, alive, best, silUrl, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
@@ -80,7 +80,7 @@ const PLACES: Place[] = [
     .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
 type Pick = { place: Place } | { spark: Spark } | { town: true } | { empire: Empire } | { city: CityNow } | { belief: Belief } | { route: Route } | { work: Work };
-type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string };
+type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string } | { k: 'tree'; id: string; sel?: string };
 // “Where was my town?”: a place on today's map, carried back on its plate (as the atlas map's pin), its path through time, and what lay there
 interface Town { name: string; lat: number; lon: number }
 interface TownCard { name: string; t: number; then: [number, number] | null; today: [number, number]; km: number; ground: string; known: boolean }
@@ -483,7 +483,7 @@ export function Globe3D() {
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
     life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
-  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]);
+  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
   const [layOpen, setLayOpen] = useState(false), layRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
@@ -928,6 +928,8 @@ export function Globe3D() {
   onLifeRef.current = x => openLife(x);
   useEffect(() => { api.current?.life(chosen ? chosen.id : null); }, [chosen]);
   useEffect(() => { if (info || (pick && !('town' in pick))) setLv([]); }, [info, pick]);
+  // the family trees are fetched when the first animal's card opens (the card says which tree it hangs on)
+  useEffect(() => { if (!trees && top && top.k !== 'list') loadTrees().then(setTrees).catch(() => { /* the card works without it */ }); }, [top, trees]);
   const lifeNow = life ? life.filter(x => alive(x, t)).length : null;
   const banner = t > 1800 ? (t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten; there was liquid water by 4.4 billion years ago.']
     : ['Nobody knows where the land was', 'The oldest map of the continents begins 1.8 billion years ago. The globe shows only the sea.']) : null;
@@ -977,8 +979,13 @@ export function Globe3D() {
     </nav>
     <div className="g3-right">
     {top && top.k === 'list' && <LifeList t={t} all={life} onPick={x => openLife(x)} onClose={() => setLv([])} />}
-    {top && top.k === 'card' && <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
-      onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)} />}
+    {top && top.k === 'card' && (() => { const tr = life && trees ? treeOf(top.x, trees, life) : null;
+      return <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
+        tree={tr} onTree={tr ? () => setLv(v => [...v, { k: 'tree', id: tr[0].id, sel: top.x.id }]) : undefined}
+        onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)} />; })()}
+    {top && top.k === 'tree' && life && trees && trees.some(k => k.id === top.id) && <TreeView key={top.id} tree={trees.find(k => k.id === top.id)!} trees={trees} all={life} t={t} sel={top.sel}
+      onTree={id => setLv(v => [...v.slice(0, -1), { k: 'tree', id, sel: top.sel }])} onPick={x => openLife(x)}
+      onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} />}
     {top && top.k === 'branch' && life && <Branch path={top.path} all={life} t={t} sel={lv.slice().reverse().find(v => v.k === 'card') && (lv.slice().reverse().find(v => v.k === 'card') as { x: Life }).x.id}
       onPick={x => openLife(x)} onBranch={path => setLv(v => [...v.slice(0, -1), { k: 'branch', path }])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} />}
     {stats && stats.deep && (layers.plates || layers.motion || layers.fossils || layers.rocks) && <div className="g3-legend"><p>Before 540 million years ago this globe has only the plate model’s land: no plate blocks, motion, fossil finds or climate rocks are drawn.</p></div>}
@@ -1176,7 +1183,9 @@ export function Globe3D() {
       <p><b>Life</b> is this atlas’s animal cards, the same as on its map: each pin is a place where an animal alive at this moment was found,
         tied to its plate and carried to where that ground lay. The list puts the best known first (the most finds in the Paleobiology
         Database for the length of its life), and each card says how we know, what is still argued, and the papers. A branch of the family
-        shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The outlines are from
+        shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The family trees are the
+        atlas map’s, with the papers they follow listed under each; a branch’s time comes from the animals on it in this atlas, so the
+        branch itself can be older than its oldest card. The outlines are from
         PhyloPic, each credited on its card; some are a relative’s, and the card says so.</p>
       <p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. Its dotted path is where the plate
         model puts that ground every million years, measured against the deep Earth as the model sets it out, so the distance it gives is
