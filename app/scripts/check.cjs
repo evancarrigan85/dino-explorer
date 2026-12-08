@@ -346,6 +346,29 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
       ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      await p.locator('.g3-about').click();
+      // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
+      const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
+      await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      await p.mouse.move(db.x + db.width / 2, db.y + 58); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(db.x + db.width / 2 + i * 15, db.y + 58); await p.mouse.up();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() > 66, null, { timeout: 240000 }).catch(() => {});
+      const dragged = await p.evaluate(() => window.__globe3d.t());
+      await p.locator('.td-zoom button[aria-label^="Zoom in"]').click(); const sc1 = await p.locator('.td-scale').innerText();
+      await p.mouse.click(db.x + db.width * 0.5, db.y + 58);
+      await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
+      const vt = await dial.getAttribute('aria-valuetext'), per1 = await p.locator('.g3-per').innerText();
+      ok('the living globe: the time dial moves time by dragging (older to the left), zooms, and fits a period when one is tapped', dragged > 66 && sc0 !== sc1 && /years ago$/.test(vt || '') && per1.length > 2,
+        JSON.stringify({ dragged, sc0, sc1, vt, per1 }));
+      // before the elevation maps: the plate model's land, flat; the Snowball Earths whole; before 1,800 million years ago only the sea, and words
+      await p.locator('.g3-moments button', { hasText: 'Snowball Earth' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 700, null, { timeout: 240000 }).catch(() => {});
+      const sb = await p.evaluate(() => ({ pr: window.__globe3d.probe(), m: window.__globe3d.marks() })), note = await p.locator('.g3-note').innerText().catch(() => '');
+      ok('the living globe: 700 million years ago, Snowball Earth: lit and white, the plate model’s land named, and the page says the land is drawn flat', sb.pr.lit > 0.15 && sb.pr.rgb && Math.min(...sb.pr.rgb) > 110
+        && sb.m.names.includes('Laurentia') && /drawn flat/.test(note), JSON.stringify({ pr: sb.pr, names: sb.m.names, note }));
+      await p.goto(url + '#/globe3d/3000'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
+      const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks());
+      ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
     }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }

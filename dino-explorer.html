@@ -9105,6 +9105,10 @@ void main() {
       const pb = pbSlice(t), finds = pb ? [...pb.entries()].map(([i, o]) => [i, o.n, o.sites, o.sea, o.coast, o.land]) : pb;
       return { n, P: s.P, E: s.E, look: s.look, U: s.U, caps: ice(t), fam: SEA.fam, V, finds, slice: pbK(t) * (PB.have ? PB.have.step : 0), LA: HX.g.LA, LO: HX.g.LO };
     },
+    /* globeDeep(t): for the living globe before the elevation maps begin (540 million years ago): the polar caps of the
+       time (ICE, the Snowball Earths whole), the colour of the land of the time (palette: bare rock before plants), and
+       whether any map says where the land was (MAXT). */
+    globeDeep(t) { const p = palette(t); return { caps: ice(t), land: p.land, bare: p.bare, green: p.green, mapped: t <= MAXT }; },
     /* globeLayers(t, w, h, cover): the land as this map draws it from today's coasts carried on their plates, the ice of
        the time and, for recorded history only, today's landscapes (cover: class → CSS colour), each on its own canvas in
        plate carrée (w × h, longitude −180° at the left), to be wrapped round a sphere. */
