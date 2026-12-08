@@ -452,8 +452,19 @@ builds, passes the checks and has been looked at.
   half, drawn over the ground on a coarse sphere of its own raised as the land is, `RANGE_VS`/`RANGE_FS`, without a depth test, because the ground's shader has no texture unit to spare), only while the
   animal is alive at the moment; the card says how many digs, that it is where the animal is known from and not where it lived, and how many
   of the database's digs `tiles/finds` misses (it keeps the first three kinds of each dig). Hooks `marks().life`, `lifeSel`, `range`.
-  It asks for frames only while something moves; test hooks
-  `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`. Headless Chromium draws it in software: give checks minutes.
+  **Speed and sharing the screen** (Evan, 8 Dec 2026: “It's pretty slow and unresponsive and pops cover too much”): it asks for frames
+  only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); while a hand
+  turns it, it draws at a lower resolution (`PR_MOVE`) and sharp again 200 ms after; the sphere's corners are shared (`mergeVertices`), the
+  slope of the land is stored beside its height (`heightTex`) so the ground's shader reads it once; a moment's build times each step
+  (`PARTS`: cells, splat, grids, layers, cover, waters, and each layer's texture, which is when the browser draws it); the landscapes and the
+  empires' washes are drawn 2,048 wide (they are softened anyway), the coasts 4,096 on a desktop; a hand dragging the dial gets a quick moment
+  at most every one and a half builds' time (`show(t, true)`), the full one when it lets go. An open card or list shares the screen: on a
+  phone it takes the time panel's place at the bottom with a handle to raise it (`carded`, `sheet-up`, `.g3-grip`); on a wide screen the
+  globe slides into the space between the title's words and the card (`panel(on)`, `size()`). Test hooks
+  `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`, `offset()` (the globe's
+  shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),
+  `scrub([t…])` (as a dragging hand asks), `go(t)`. Headless Chromium draws it in software: give checks minutes, and never read its frame
+  times as a phone's (`perf()` counts are what the checks hold).
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;
   its code is kept at the unlisted `#/site/<id>/3d`). New site paintings come from the brief alone (`paint.py scene-ref`, with an
