@@ -131,7 +131,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const AGES = rj('pbdb_ages.json').cards, REC = rj('pbdb_record.json').cards;
   const papers = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).sort((x, y) => x[1].year - y[1].year)
     .map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, y: r.year, t: r.title, j: r.journal, d: r.doi }));
-  const life = [], problems = [];
+  const life = [], problems = [], genOf = new Map();
   for (const per of JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8'))) {
     const f = path.join(ROOT, 'content', 'animals', per.id + '.json'); if (!fs.existsSync(f)) continue;
     for (const c of JSON.parse(fs.readFileSync(f, 'utf8'))) {
@@ -139,7 +139,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
         tx: c.taxonomy, dis: c.discovery, s: c.sites, per: per.id };
       const a = SILA[c.name], i = a && SILI[a[0]]; if (i) x.p = [a[0], a[1], i[0], i[1], i[2], i[3], i[4], i[5]];   // picture, level (0 itself, 1 one of the group, 2 a relative), w, h, artist, licence, shows, PhyloPic id
       const r = AGES[c.name];
-      if (r && !r[0].startsWith('!')) { x.pn = r[9]; const rec = REC[c.name]; if (rec && rec[0] > 0) x.r = [rec[0], rec[1], rec[2], rec[3], rec[4], r[1].split(' ')[0]]; }
+      if (r && !r[0].startsWith('!')) { x.pn = r[9]; const rec = REC[c.name]; if (rec && rec[0] > 0) x.r = [rec[0], rec[1], rec[2], rec[3], rec[4], r[1].split(' ')[0]];
+        genOf.set(x.id, { g: [...new Set([r[0], r[1].split(' ')[0]])], t: c.t, of: rec ? rec[1] : 0 }); }   // its genus in the fossil database, as the build's date check found it (c.pg)
       x.refs = papers('a:' + c.name);
       if (!(c.t && c.t[0] >= c.t[1])) problems.push(c.name + ': no time');
       life.push(x);
@@ -201,6 +202,28 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     if (tp.length) { console.error('PROBLEMS: family trees: ' + tp.join('; ')); process.exit(1); }
     fs.writeFileSync(path.join(PUB, 'data', 'trees.json'), JSON.stringify(trees));
     console.log('content: family trees, ' + trees.map(T => T.title).join(', '));
+  }
+  // where each animal's fossils have been dug up (the living globe's “where it is known from”): every dig site in tiles/finds (tools/build_finds.py,
+  // the Paleobiology Database) that lists the card's genus, its rock dated within the card's life (as the build's date check allows), gathered
+  // into half-degree cells of today's map: [lat, lon, middle of the rock's age, digs]. The globe ties each to its plate at that age and draws the
+  // area round them. tiles/finds keeps the first three kinds listed at each dig, so a kind found with many others is missed at some of its digs:
+  // `of` is how many dig sites the database lists for it in all (content/pbdb_record.json), and the card says how many are drawn.
+  {
+    const zlib = require('node:zlib'), want = new Map();
+    for (const [id, x] of genOf) for (const g of x.g) { if (!want.has(g)) want.set(g, []); want.get(g).push(id); }
+    const cells = new Map(), TD = path.join(ROOT, 'tiles', 'finds');
+    for (const f of fs.readdirSync(TD).filter(f => /^t\d+\.bin$/.test(f))) {
+      const d = JSON.parse(zlib.inflateRawSync(fs.readFileSync(path.join(TD, f))).toString('utf8'));
+      for (const c of d.c) { const [, lat, lon, mx, mn] = c, seen = new Set();
+        for (const gi of c[8]) for (const id of want.get(d.g[gi]) || []) { if (seen.has(id)) continue; seen.add(id);
+          const x = genOf.get(id), tol = Math.max(2, 0.04 * x.t[0]); if (mn > x.t[0] + tol || mx < x.t[1] - tol) continue;
+          const mid = Math.min(x.t[0], Math.max(x.t[1], (mx + mn) / 2)), key = Math.round(lat * 2) + ',' + Math.round(lon * 2);
+          let m = cells.get(id); if (!m) cells.set(id, m = new Map()); const k = m.get(key);
+          if (k) { k[3]++; k[2] = Math.round(((k[2] * (k[3] - 1)) + mid) / k[3] * 10) / 10; } else m.set(key, [Math.round(lat * 4) / 4, Math.round(lon * 4) / 4, Math.round(mid * 10) / 10, 1]); } } }
+    const ranges = {}; let digs = 0;
+    for (const [id, m] of cells) { const c = [...m.values()], n = c.reduce((s, k) => s + k[3], 0); digs += n; ranges[id] = { n, of: Math.max(n, genOf.get(id).of || 0), c }; }
+    const rs = JSON.stringify(ranges); fs.writeFileSync(path.join(PUB, 'data', 'ranges.json'), rs);
+    console.log('content: where each animal is known from, ' + Object.keys(ranges).length + ' animals, ' + digs + ' dig sites (' + Math.round(rs.length / 1024) + ' KB)');
   }
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
     + life.filter(x => x.refs.length).length + ' with verified papers');

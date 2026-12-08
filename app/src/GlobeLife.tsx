@@ -74,7 +74,8 @@ export function LifeList({ t, all, onPick, onClose }: { t: number; all: Life[] |
   </aside>;
 }
 
-export function LifeCard({ x, t, tree, onTree, onBranch, onSite, onBack, onClose }: { x: Life; t: number; tree?: [Tree, string] | null; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void }) {
+export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose }: { x: Life; t: number; tree?: [Tree, string] | null;
+  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void }) {
   const path = pathOf(x), here = alive(x, t);
   const lv = x.p ? x.p[1] : 0;
   return <aside className="g3-info lf lf-card" aria-label={x.n}>
@@ -93,6 +94,12 @@ export function LifeCard({ x, t, tree, onTree, onBranch, onSite, onBack, onClose
     {tree && onTree && <p className="lf-treego"><button className="link" onClick={onTree}>Its family tree: {tree[1]}, on {tree[0].title.replace(/^The /, 'the ')} →</button></p>}
     {x.tx && <p className="g3-note">In the scientists’ terms: {x.tx}</p>}
     <h3>Where its fossils were found</h3>
+    {range !== undefined && x.s.length > 0 && <p className="lf-range"><i className="lf-swatch" aria-hidden="true" />{here
+      ? <>The gold area on the globe is where its fossils have been dug up: {range ? <>the places below and {range.n === 1 ? 'one dig site' : range.n + ' dig sites'} in the Paleobiology Database</> : 'the places below'}, each shown where it lay at this moment, with about {rangeKm} km round it.</>
+      : <>At its own time, a gold area on the globe shows where its fossils have been dug up.</>}
+      {' '}That is where it is known from, not all of where it lived: fossils turn up only where rock of its time survived and someone looked. The area takes in land and sea alike.
+      {range && range.of > range.n && <> {range.of - range.n} more of the {range.of} dig sites the database lists for it are not drawn yet: this atlas’s copy keeps only the first three kinds found at each dig.</>}
+      {!range && !x.hom && <> No dig site in this atlas’s copy of the Paleobiology Database lists it by name.</>}</p>}
     <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span></li>)}</ul>
     {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
     {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{r.a}{r.n > 1 ? (r.n > 2 ? ' et al.' : ' & co.') : ''} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}
@@ -138,6 +145,12 @@ export interface TreeNode { n: string; sci?: string; step?: string; note?: strin
 export interface Tree { id: string; icon: string; title: string; intro: string; debate: string; root: TreeNode; papers: Paper[] }
 interface Node extends TreeNode { id: string; parent: Node | null; depth: number; own: Life[]; all: Life[]; t0: number; t1: number; kids?: Node[] }
 let TREESP: Promise<Tree[]> | null = null;
+// where each animal is known from (app/public/data/ranges.json, from tiles/finds by app/scripts/export-content.mjs): per card, the dig sites drawn
+// (n), how many the database lists in all (of), and the cells: [latitude, longitude today, the middle of the rock's age, digs]
+export type Ranges = Record<string, { n: number; of: number; c: [number, number, number, number][] }>;
+let RANGESP: Promise<Ranges> | null = null;
+export const loadRanges = () => RANGESP || (RANGESP = fetch(import.meta.env.BASE_URL + 'data/ranges.json').then(r => { if (!r.ok) throw new Error('ranges ' + r.status); return r.json() as Promise<Ranges>; })
+  .catch(e => { RANGESP = null; throw e; }));
 export const loadTrees = () => TREESP || (TREESP = fetch(import.meta.env.BASE_URL + 'data/trees.json').then(r => { if (!r.ok) throw new Error('trees ' + r.status); return r.json() as Promise<Tree[]>; })
   .catch(e => { TREESP = null; throw e; }));
 const BUILT = new Map<string, { nodes: Node[]; max: number }>();

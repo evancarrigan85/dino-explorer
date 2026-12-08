@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
-import { loadLife, loadTrees, treeOf, alive, best, silUrl, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree } from './GlobeLife';
+import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
@@ -466,6 +466,25 @@ void main() {
   o = vec4(pow(col * 1.18, vec3(0.9)), 1.0);
 }`;
 
+// where the chosen animal is known from (a second pass over the same sphere, after the ground: the ground's own shader has no texture unit to
+// spare): a soft area round each of its dig sites, painted on a plate-carrée canvas (setRange), its edge where the canvas reads one half
+const RANGE_FS = `
+precision highp float;
+uniform sampler2D uRng; uniform vec3 uSun; uniform float uRngA;
+in vec3 vP; in vec3 vW;
+layout(location = 0) out vec4 o;
+const float PI = 3.14159265358979;
+void main() {
+  vec3 p = normalize(vP); vec2 uv = vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5);
+  vec2 dx = dFdx(uv), dy = dFdy(uv); dx.x -= floor(dx.x + 0.5); dy.x -= floor(dy.x + 0.5);   // (no jump where longitude wraps round)
+  float v = textureGrad(uRng, uv, dx, dy).r, w = max(fwidth(v), 0.002);
+  float inside = smoothstep(0.5 - w, 0.5 + w, v), edge = 1.0 - smoothstep(0.0, 1.6 * w, abs(v - 0.5));
+  float day = 0.5 + 0.5 * smoothstep(-0.2, 0.35, dot(p, normalize(uSun)));
+  o = vec4(vec3(1.0, 0.8, 0.34) * day, (inside * 0.3 + edge * 0.9) * uRngA);
+}`;
+
+const RANGE_KM = 250;   // how far the area reaches round a lone dig site: this atlas's choice, said on the card
+
 const ATMO_VS = `out vec3 vN; out vec3 vW; void main() { vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const ATMO_R = 1.06;
 const ATMO_FS = `precision highp float; uniform vec3 uSun, uCam; in vec3 vN; in vec3 vW; layout(location = 0) out vec4 o;
@@ -483,9 +502,9 @@ export function Globe3D() {
   const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(T_MAX, +m[1]) : 66; });
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
-    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean } | null>(null);
+    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
-  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null);
+  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
   const [layOpen, setLayOpen] = useState(false), layRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
@@ -531,6 +550,12 @@ export function Globe3D() {
     const earth = new THREE.Mesh(new THREE.IcosahedronGeometry(1, phone ? 72 : 140),
       new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3 }));
     earth.visible = false; scene.add(earth);
+    // where the chosen animal is known from: the same sphere drawn again over the ground, shaded only round its dig sites (setRange)
+    const RW = phone ? 1024 : 2048, RH = RW / 2, rcv = document.createElement('canvas'); rcv.width = RW; rcv.height = RH;
+    const rctx = rcv.getContext('2d')!, rtex = fine(new THREE.CanvasTexture(rcv));
+    const rangeMat = new THREE.ShaderMaterial({ uniforms: { ...U, uRng: { value: rtex as THREE.Texture }, uRngA: { value: 1 } }, vertexShader: VS, fragmentShader: RANGE_FS,
+      glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+    const range = new THREE.Mesh(earth.geometry, rangeMat); range.visible = false; range.renderOrder = 1; scene.add(range);
     const AU = { uSun: U.uSun, uCam: U.uCam };
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
@@ -828,7 +853,7 @@ export function Globe3D() {
         setMs(Math.round(performance.now() - t0));
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
-        const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
+        const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setRange(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
         setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl, old.water]) x?.dispose(); }, 1200);
         // turn to the land of the moment, unless the reader has already taken hold of the globe
         const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6), ll = mo && mo.at, D = Math.PI / 180, toward = (mo && mo.aim && marks.find(m => m.text === mo.aim)) || marks.find(m => m.kind === 'town');
@@ -872,7 +897,27 @@ export function Globe3D() {
           in: HIST.d.empires.filter(e => { const st = stageAt(e, yearOf(b.t)); return st && W.regionHas(st.polys, lat, lon); }).map(e => ({ name: e.name, color: e.color })) } : null });
     };
     // life: the chosen animal (its pins named and brought forward) and a turn to one of its sites, where it lay at this moment
-    const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); kick(300); } };
+    const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); setRange(cur); kick(300); } };
+    // where the chosen animal is known from (the places on its card, and app/public/data/ranges.json, from tiles/finds: the dig sites that list its
+    // genus, in half-degree cells of today's map): each tied to its plate at its rock's age and carried to this moment, and a soft area painted round it, reaching about
+    // RANGE_KM from a lone dig, and further, and joined up, where digs lie close together. Drawn only while the animal is alive at the moment.
+    const RNG: { d: Ranges | null; key: string; info: { id: string; t: number; sites: number; cells: number; placed: number; digs: number } | null } = { d: null, key: '', info: null };
+    const rgrad = rctx.createRadialGradient(0, 0, 0, 0, 0, 1); rgrad.addColorStop(0, 'rgba(255,255,255,1)'); rgrad.addColorStop(1, 'rgba(255,255,255,0)');
+    const setRange = (b: Built) => {
+      const x = LIFE.sel && LIFE.all ? LIFE.all.find(y => y.id === LIFE.sel) || null : null, r = x && RNG.d ? RNG.d[x.id] : null;
+      if (!x || !RNG.d || !(r || x.s.length) || !alive(x, b.t) || b.t > W.MAXT) { RNG.key = ''; RNG.info = null; if (range.visible) { range.visible = false; kick(200); } return; }
+      const key = x.id + '@' + b.t; if (key === RNG.key) return; RNG.key = key;
+      rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.globalCompositeOperation = 'source-over'; rctx.fillStyle = '#000'; rctx.fillRect(0, 0, RW, RH);
+      rctx.globalCompositeOperation = 'lighter'; rctx.fillStyle = rgrad;
+      const K = 2 * RANGE_KM / 111.2 * RH / 180; let placed = 0;   // the gradient's reach, in pixels of latitude: a lone dig reads one half at RANGE_KM
+      // the places on its card (where its pins are, tied at its own oldest age) and the database's digs (each at its rock's age)
+      const at = [...x.s.map((st, i) => att('a:' + x.id + ':' + i, st[0], st[1], x.t[0])), ...(r ? r.c.map((c, j) => att('r:' + x.id + ':' + j, c[0], c[1], c[2])) : [])];
+      at.forEach(a => { const ll = W.locate(a, b.t); if (!ll) return; placed++;
+        const px = (ll[0] + 180) / 360 * RW, py = (90 - ll[1]) / 180 * RH, sx = 1 / Math.max(0.06, Math.cos(ll[1] * Math.PI / 180));
+        for (const ox of [-RW, 0, RW]) { const cx = px + ox; if (cx + K * sx < 0 || cx - K * sx > RW) continue;
+          rctx.setTransform(sx * K, 0, 0, K, cx, py); rctx.fillRect(-1, -1, 2, 2); } });   // (an ellipse on the map: a circle on the ground)
+      rctx.setTransform(1, 0, 0, 1, 0, 0); rtex.needsUpdate = true;
+      range.visible = placed > 0; RNG.info = { id: x.id, t: b.t, sites: x.s.length, cells: r ? r.c.length : 0, placed, digs: r ? r.n : 0 }; kick(300); };
     const lifeSite = (x: Life, i: number) => { if (!cur) return; const st = x.s[i]; if (!st) return; const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), cur.t); if (!ll) return;
       const v = vOf(ll[0], ll[1]); touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: v.clone().add(new THREE.Vector3(0, 0.08, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1200, d: camera.position.length() };
       U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
@@ -885,11 +930,12 @@ export function Globe3D() {
       turn = { a: camera.position.clone().normalize(), b: v, from: performance.now(), dur: 2100, d: camera.position.length(), d1: 1.22,
         done: () => { setTimeout(() => { location.hash = P.href + '/from-globe3d'; }, 120); } };
       kick(2600); return true; };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter };
+    const ranges = (d: Ranges) => { RNG.d = d; RNG.key = ''; if (cur) setRange(cur); };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -944,6 +990,8 @@ export function Globe3D() {
   useEffect(() => { if (info || (pick && !('town' in pick))) setLv([]); }, [info, pick]);
   // the family trees are fetched when the first animal's card opens (the card says which tree it hangs on)
   useEffect(() => { if (!trees && top && top.k !== 'list') loadTrees().then(setTrees).catch(() => { /* the card works without it */ }); }, [top, trees]);
+  // where each animal is known from: fetched when the first card opens, then shaded on the globe round the chosen animal's dig sites
+  useEffect(() => { if (!ranges && chosen) loadRanges().then(d => { setRanges(d); api.current?.ranges(d); }).catch(() => { /* the card works without it */ }); }, [chosen, ranges]);
   const lifeNow = life ? life.filter(x => alive(x, t)).length : null;
   const banner = t > 1800 ? (t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten; there was liquid water by 4.4 billion years ago.']
     : ['Nobody knows where the land was', 'The oldest map of the continents begins 1.8 billion years ago. The globe shows only the sea.']) : null;
@@ -1001,7 +1049,7 @@ export function Globe3D() {
     {top && top.k === 'list' && <LifeList t={t} all={life} onPick={x => openLife(x)} onClose={() => setLv([])} />}
     {top && top.k === 'card' && (() => { const tr = life && trees ? treeOf(top.x, trees, life) : null;
       return <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
-        tree={tr} onTree={tr ? () => setLv(v => [...v, { k: 'tree', id: tr[0].id, sel: top.x.id }]) : undefined}
+        tree={tr} range={ranges ? ranges[top.x.id] || null : undefined} rangeKm={RANGE_KM} onTree={tr ? () => setLv(v => [...v, { k: 'tree', id: tr[0].id, sel: top.x.id }]) : undefined}
         onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)} />; })()}
     {top && top.k === 'tree' && life && trees && trees.some(k => k.id === top.id) && <TreeView key={top.id} tree={trees.find(k => k.id === top.id)!} trees={trees} all={life} t={t} sel={top.sel}
       onTree={id => setLv(v => [...v.slice(0, -1), { k: 'tree', id, sel: top.sel }])} onPick={x => openLife(x)}
@@ -1205,7 +1253,11 @@ export function Globe3D() {
         Database for the length of its life), and each card says how we know, what is still argued, and the papers. A branch of the family
         shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The family trees are the
         atlas map’s, with the papers they follow listed under each; a branch’s time comes from the animals on it in this atlas, so the
-        branch itself can be older than its oldest card. The outlines are from
+        branch itself can be older than its oldest card. <b>Where it is known from:</b> an open card shades, in gold, the places on its card and the dig
+        sites the Paleobiology Database lists for its genus with rock of its time, each tied to its plate at its rock’s age and carried to this moment,
+        with about {RANGE_KM} km round each (this atlas’s choice), joined where digs lie close. It is where the animal has been found, not a
+        map of where it lived; this atlas’s copy of the database keeps the first three kinds listed at each dig, so it misses some of the
+        digs of an animal found with many others, and the card says how many. The outlines are from
         PhyloPic, each credited on its card; some are a relative’s, and the card says so.</p>
       <p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. Its dotted path is where the plate
         model puts that ground every million years, measured against the deep Earth as the model sets it out, so the distance it gives is
