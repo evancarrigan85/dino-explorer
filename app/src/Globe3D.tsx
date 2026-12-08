@@ -39,12 +39,22 @@ const LOOK: Record<string, [number, number, number]> = {
 };
 // today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
 const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861', 4: '#d4b27c', 5: '#3a5a2b', 6: '#6f7444', 7: '#2f432c', 8: '#8a8672', 9: '#eef3f6' };
+// the landscapes of the past (the Green Sahara, the Ice Age's vegetation): the atlas map's own colours, made as dark and muted as land
+// seen from far above (its paper-map greens and tans: each channel raised to the power 1.6, a little darker, a little greyer — about the
+// step between its colours of today's landscapes and this globe's)
+const TONE = (hex: string) => { const c = [0, 2, 4].map(i => 0.88 * 255 * Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 1.6)), y = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+  return '#' + c.map(v => Math.round(v + (y - v) * 0.15).toString(16).padStart(2, '0')).join(''); };
+// the atlas map's waters (WorldMap.globeWaters, carried on their plates), as they look from far above: rivers and lakes dark, marshes a
+// darker green, salt flats white
+const WATER = { river: '#1d4b66', lake: '#1b4862', marsh: '#36573f', salt: '#e9e4d6' };
+interface PastLake { id: string; name: string; level: number | string; lon: number; lat: number }
+interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: number; salt: number; past: number }
 
 // the atlas's own names and places: continents and oceans of each age, the painted places (a fossil site, a real place in each
 // period, how a landscape was made) and every great eruption and impact, each with its papers — all carried on their plates
 interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
-  superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][] };
+  superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']> };
 interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string }
 const PLACES: Place[] = [
   ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where })),
@@ -78,13 +88,13 @@ const ROCK_KINDS: { name: string; says: string; col: string }[] = [
 const RockGlyph = ({ k }: { k: number }) => <svg className="rk" viewBox="-6 -6 12 12" width="12" height="12" aria-hidden="true" fill={ROCK_KINDS[k].col} stroke="#10161c" strokeWidth="1.3">
   {k === 0 ? <rect x="-4" y="-4" width="8" height="8" /> : k === 1 ? <path d="M0 -5.2L5.2 0L0 5.2L-5.2 0Z" /> : k === 2 ? <circle r="4.4" /> : <path d="M0 -5L5 4L-5 4Z" />}
 </svg>;
-interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean }
+interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
-  cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null }
+  cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null }
 const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The continents and seas of the time'], ['places', 'Places', 'Painted places, eruptions and impacts'],
   ['life', 'Life', 'Where the animals of the moment were found'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The plate model’s blocks'],
   ['motion', 'Plate motion', 'Where each block was heading'], ['fossils', 'Fossil finds', 'Every find dated to the moment'], ['rocks', 'Climate rocks', 'Coal, salt, tropical clays, glacial rubble'],
-  ['ice', 'Ice', 'The ice of the time'], ['sky', 'Sky', 'The thin blue air']];
+  ['waters', 'Rivers and lakes', 'Today’s rivers back to 3 million years; the lakes of the past'], ['ice', 'Ice', 'The ice of the time'], ['sky', 'Sky', 'The thin blue air']];
 const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 const deg = (v: number, pos: string, neg: string) => Math.abs(Math.round(v)) + '°' + (v >= 0 ? pos : neg);
 let ANISO = 1;                                          // the graphics chip's best sideways filtering (set with the renderer)
@@ -118,6 +128,7 @@ interface Arrow { p: THREE.Vector3; v: THREE.Vector3; cm: number; e: number }
 interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32Array; V: Float32Array; fam: Int16Array; LA: Float32Array; LO: Float32Array;
   finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
   caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
+  water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null;
   deep?: { mask: Uint8Array; mapped: boolean } }
 
 // before the elevation maps (540 million years ago): the land as the plate model carries today's coasts back (to 1,800 million years
@@ -153,7 +164,7 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0.2, 0);
   return { cellAt: new Int32Array(GW * GH).fill(-1), E: new Float32Array(0), U: new Uint8Array(0), P: new Float32Array(0), V: new Float32Array(0), fam: new Int16Array(0), LA: new Float32Array(0), LO: new Float32Array(0),
     finds: null, slice: 0, arrows: [], fastest: 0, pl, plates: 0, caps: new THREE.Vector4(d.caps.s, d.caps.n, d.caps.ss, d.caps.sn), h, c, land, ice: null, cover: null,
-    centre: centre.normalize(), t, sl: 0, deep: { mask, mapped: d.mapped } };
+    centre: centre.normalize(), t, sl: 0, deep: { mask, mapped: d.mapped }, water: null, lakes: [], wn: null };
 }
 function build(W: Engine, t: number, mw: number): Built | null {
   if (t > 540) return buildDeep(W, t, mw);
@@ -227,11 +238,15 @@ function build(W: Engine, t: number, mw: number): Built | null {
     fastest = Math.max(fastest, cm); arrows.push({ p, v, cm, e: E[i] });
   }
   const fm = finds ? new Map<number, Find>(finds.map(([i, nn, sites, sea, coast, land]) => [i, { i, n: nn, sites, sea, coast, land }])) : finds;
-  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null);
+  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined);
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
+  // the waters: the biggest rivers only on a quick frame (the plates playing), down to the middle-sized on a full one (fewer on a phone)
+  const wc = W.globeWaters ? W.globeWaters(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
+  const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
-    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land: tex(L.land)!, ice: tex(L.ice), cover: tex(L.cover && soften(L.cover, mw / 720)), centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0 };
+    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land: tex(L.land)!, ice: tex(L.ice), cover: tex(L.cover && soften(L.cover, mw / 720)), centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
+    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null };
 }
 
 const NOISE = `
@@ -300,6 +315,7 @@ uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uH
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
 uniform sampler2D uPl0, uPl1; uniform float uPlates, uIceOn, uSky, uPick, uDark; uniform vec3 uPickP;
 uniform sampler2D uRel; uniform float uRelW0, uRelW1, uNear;
+uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
 void main() {
@@ -333,6 +349,12 @@ void main() {
   vec4 m1 = vnd(p * 7.0 + 2.0), m2 = vnd(p * 19.0 + 6.0);
   ground *= 0.86 + 0.22 * m1.x + 0.14 * (m2.x - 0.5) + 0.12 * (n1.x - 0.5) * hill + 0.07 * (n3.x - 0.5) * uDetail + 0.06 * (n4.x - 0.5) * uNear;
   ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, m2.x) * 0.5);
+  // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
+  // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
+  vec4 wa = (uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0)) * (1.0 - uMix) + (uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0)) * uMix;
+  wa *= uWaters; float wet = clamp((wa.b - wa.r) * 4.0, 0.0, 1.0);
+  ground = ground * (1.0 - wa.a) + wa.rgb;
+  n = normalize(mix(n, up, wet));
   float ice = mix(uHasI0 > 0.5 ? LTEX(uI0, uv).r : 0.0, uHasI1 > 0.5 ? LTEX(uI1, uv).r : 0.0, uMix);
   // the polar caps, as the atlas's map draws them (approximate extents by age), their edges a little uneven
   // (a cap that reaches the equator overlaps its twin: a Snowball Earth has no seam)
@@ -358,14 +380,14 @@ void main() {
   vec3 V = normalize(uCam - vW), L = normalize(uSun);
   float day = smoothstep(-0.18, 0.32, dot(up, L)), lam = max(dot(n, L), 0.0);
   float shade = 0.12 + 0.95 * lam * (1.0 - 0.12 * veg) + 0.06 * sand * pow(max(dot(V, L), 0.0), 2.0);
-  shade *= max(0.25, 1.0 + hs * 1.7 * relW * (1.0 - 0.85 * ice));
+  shade *= max(0.25, 1.0 + hs * 1.7 * relW * (1.0 - 0.85 * ice) * (1.0 - wet));
   vec3 dusk = vec3(1.0, 0.62, 0.38) * smoothstep(0.32, 0.0, abs(dot(up, L) - 0.06)) * 0.22;
   vec3 col = mix(sea * (0.35 + 0.75 * max(dot(up, L), 0.0)), ground * shade * 1.25, land);
   col = col * day + dusk * day * land * 0.6;
   // sunlight on water, and on ice
   vec3 Hh = normalize(L + V);
   float glint = pow(max(dot(up, Hh), 0.0), 900.0) * 0.45 + pow(max(dot(up, Hh), 0.0), 60.0) * 0.05;
-  col += vec3(1.0, 0.95, 0.85) * glint * (1.0 - land) * day;
+  col += vec3(1.0, 0.95, 0.85) * glint * (1.0 - land * (1.0 - wet * (1.0 - ice))) * day;   // (on the sea, and on lakes and rivers)
   col += vec3(0.9) * pow(max(dot(n, Hh), 0.0), 30.0) * 0.12 * ice * day;
   col += vec3(1.0, 0.92, 0.8) * pow(max(dot(n, Hh), 0.0), 8.0) * 0.035 * sand * land * day;            // a soft sheen on dry sand
   col += vec3(0.42, 0.6, 0.9) * pow(1.0 - max(dot(up, V), 0.0), 5.0) * 0.35 * (1.0 - land) * day * uSky;   // the sky mirrored in the sea, edge-on
@@ -406,7 +428,7 @@ export function Globe3D() {
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
   const onLifeRef = useRef<(x: Life) => void>(() => {});
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
-  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true });
+  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true });
   const [rockN, setRockN] = useState<{ n: number[]; src: Paper | null } | null>(null), [pick, setPick] = useState<Pick | null>(null), [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ deep: boolean; plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
   const setTRef = useRef(setT); setTRef.current = setT;
@@ -428,7 +450,8 @@ export function Globe3D() {
     const U = {
       uH0: { value: blank as THREE.Texture }, uH1: { value: blank as THREE.Texture }, uL0: { value: blank as THREE.Texture }, uL1: { value: blank as THREE.Texture },
       uC0: { value: blank as THREE.Texture }, uC1: { value: blank as THREE.Texture }, uI0: { value: blank as THREE.Texture }, uI1: { value: blank as THREE.Texture },
-      uV0: { value: blank as THREE.Texture }, uV1: { value: blank as THREE.Texture },
+      uV0: { value: blank as THREE.Texture }, uV1: { value: blank as THREE.Texture }, uW0: { value: blank as THREE.Texture }, uW1: { value: blank as THREE.Texture },
+      uHasW0: { value: 0 }, uHasW1: { value: 0 }, uWaters: { value: 1 },
       uCaps0: { value: new THREE.Vector4() }, uCaps1: { value: new THREE.Vector4() },
       uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
       uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
@@ -519,7 +542,7 @@ export function Globe3D() {
       for (const r of rocksAt(b)) if (r.v.dot(p) > c) n[r.k]++; return n; };
     // names and places: words and buttons over the canvas, each tied to its plate and placed after every frame
     const overlay = document.createElement('div'); overlay.className = 'g3-marks'; el.appendChild(overlay);
-    type Mark = { kind: 'land' | 'ocean' | 'super' | 'place' | 'spark' | 'town' | 'tick' | 'life'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean };
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'tick' | 'life'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     const LIFE: { all: Life[] | null; sel: string | null } = { all: null, sel: null };
     const att = (key: string, lat: number, lon: number, age: number) => { let a = attached.get(key); if (!a) attached.set(key, a = W.attach(lat, lon, age)); return a; };
@@ -554,6 +577,7 @@ export function Globe3D() {
         const va = vOf(la[0], la[1]), vc = vOf(lc[0], lc[1]); if (Math.acos(Math.max(-1, Math.min(1, va.dot(vc)))) * 180 / Math.PI < (min || 14)) continue;
         const v = slerp(va, vc, k ?? 0.5).normalize(), i = cellOf(b, v); if (b.deep ? deepLand(b, v) : i >= 0 && b.E[i] > 0) continue; list.push({ kind: 'ocean', text, p: v.multiplyScalar(1.012) }); }
       for (const [text, from, to] of GLOBE.superocean) if (t <= from && t > to) list.push({ kind: 'super', text, p: b.centre.clone().normalize().multiplyScalar(-1.012) });
+      for (const k of b.lakes) list.push({ kind: 'lake', text: k.name, p: lifted(vOf(k.lon, k.lat)) });   // the lakes of the past, at their middles
       list.push(...lifeNow);
       marks = list.map(m => { const e = document.createElement(m.pick || m.life ? 'button' : 'span'); e.className = 'g3-mk ' + m.kind + (m.fx ? ' ' + m.fx : '') + (m.size && m.size >= 15 ? ' big' : '');
         if (m.life) { const x = m.life; e.classList.toggle('named', !!m.named); e.classList.toggle('sel', x.id === LIFE.sel); e.setAttribute('aria-label', x.n + ': its card');
@@ -569,7 +593,7 @@ export function Globe3D() {
     const placeMarks = () => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [];
       for (const m of marks) {
-        const on = m.kind === 'town' || m.kind === 'tick' || (m.kind === 'life' ? L.life : m.pick ? L.places : L.names), facing = m.p.clone().normalize().dot(cam.clone().sub(m.p).normalize());
+        const on = m.kind === 'town' || m.kind === 'tick' || (m.kind === 'life' ? L.life : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = m.p.clone().normalize().dot(cam.clone().sub(m.p).normalize());
         if (!on || facing < 0.15) { m.el.style.visibility = 'hidden'; continue; }
         const q = m.p.clone().project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
         const x0 = m.pick ? x - 7 : m.life ? x - 11 : x - m.w / 2, y0 = y - m.h / 2, bx: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + m.w + 2, y0 + m.h + 1];
@@ -611,8 +635,8 @@ export function Globe3D() {
           turn = { a: camera.position.clone().normalize(), b: m.p.clone().normalize().add(new THREE.Vector3(0, 0.1, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1400, d }; } }
       kick(1500);
     };
-    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true };
-    const applyLayers = (l: Layers) => { L = l; U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0;
+    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true };
+    const applyLayers = (l: Layers) => { L = l; U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0; U.uWaters.value = l.waters ? 1 : 0;
       atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; rocks.visible = l.rocks; if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
 
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number } | null = null;
@@ -651,7 +675,7 @@ export function Globe3D() {
       const s = (x: string) => (U as Record<string, { value: unknown }>)[x + k]; slotT[k] = b.t;
       if (b.t <= 2 && U.uRel.value === flat) reliefTex().then(x => { if (!live || !x) return; U.uRel.value = x; U.uRelW0.value = reliefWeight(slotT[0]); U.uRelW1.value = reliefWeight(slotT[1]); kick(300); });
       s('uPl').value = b.pl; s('uH').value = b.h; s('uC').value = b.c; s('uL').value = b.land; s('uI').value = b.ice || blank; s('uV').value = b.cover || blank;
-      s('uCaps').value = b.caps; s('uHasI').value = b.ice ? 1 : 0; s('uHasV').value = b.cover ? 1 : 0;
+      s('uCaps').value = b.caps; s('uHasI').value = b.ice ? 1 : 0; s('uHasV').value = b.cover ? 1 : 0; s('uW').value = b.water || blank; s('uHasW').value = b.water ? 1 : 0;
       s('uRelW').value = U.uRel.value === flat ? 0 : reliefWeight(b.t);
       s('uMask').value = b.t <= 405 || b.deep ? 1 : 0; s('uCell').value = b.t >= 4 && !b.deep ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0;
     };
@@ -670,7 +694,7 @@ export function Globe3D() {
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
         const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && 'town' in p ? p : null);
-        setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl]) x?.dispose(); }, 1200);
+        setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl, old.water]) x?.dispose(); }, 1200);
         // turn to the land of the moment, unless the reader has already taken hold of the globe
         const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6), ll = mo && mo.at, D = Math.PI / 180, toward = (mo && mo.aim && marks.find(m => m.text === mo.aim)) || marks.find(m => m.kind === 'town');
         const aim = toward ? toward.p.clone().normalize().add(new THREE.Vector3(0, 0.12, 0)) : ll ? new THREE.Vector3(Math.cos(ll[0] * D) * Math.cos(ll[1] * D), Math.sin(ll[0] * D), -Math.cos(ll[0] * D) * Math.sin(ll[1] * D)) : b.centre.clone().add(new THREE.Vector3(0, 0.25, 0));
@@ -708,7 +732,7 @@ export function Globe3D() {
       const east = new THREE.Vector3(-pp.z, 0, -pp.x).normalize(), north = new THREE.Vector3().crossVectors(pp, east).normalize();
       const cm = v.length() * 6371 / 10, ang = Math.atan2(v.dot(east), v.dot(north)) * 180 / Math.PI;
       setInfo({ lat, lon, t: b.t, cell: i, today: [b.LA[i], b.LO[i]], e: b.E[i], unknown: !!b.U[i], fam: b.fam[i], cm, heading: cm < 0.05 ? null : COMPASS[((Math.round(ang / 45) % 8) + 8) % 8],
-        finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice, rocks: rocksNear(b, p) });
+        finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice, rocks: rocksNear(b, p), lake: L.waters && b.lakes.length ? W.lakeAt(lat, lon, b.t) : null });
     };
     // life: the chosen animal (its pins named and brought forward) and a turn to one of its sites, where it lay at this moment
     const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); kick(300); } };
@@ -719,7 +743,7 @@ export function Globe3D() {
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest }),
+      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [] }),
       // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
       relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO, near: U.uNear.value }),
       landPoint: () => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(); let best: [number, number] | null = null, bd = 1e9;
@@ -730,6 +754,9 @@ export function Globe3D() {
       // look at a place (latitude and longitude where it lies at this moment) from a distance in Earth radii, at once
       view: (lat: number, lon: number, dist: number) => { const D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null;
         camera.position.set(Math.cos(lat * D) * Math.cos(lon * D), Math.sin(lat * D), -Math.cos(lat * D) * Math.sin(lon * D)).multiplyScalar(dist); controls.update(); kick(400); },
+      // where a place (latitude and longitude where it lies at this moment) is on the screen, or null if it faces away
+      screenOf: (lat: number, lon: number) => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(), v = vOf(lon, lat), i = cellOf(cur, v), e = i >= 0 ? cur.E[i] : 0;
+        if (v.dot(camera.position.clone().normalize()) < 0.2) return null; const q = v.clone().multiplyScalar(lift(e === e ? e : 0)).project(camera); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; },
       tapAt: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(); pickAt(r.left + x, r.top + y); },
       // one frame drawn now and read back: how much of the picture is lit Earth, and its mean colour (0–255)
       probe: () => { frame(performance.now()); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
@@ -865,6 +892,7 @@ export function Globe3D() {
       : info.cell < 0 ? <p>Open ocean. The plate model carries the continents and the seas near them; the deep ocean floor here is not on this map.</p> : <dl>
         <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
+        {info.lake && <><dt>Water</dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}</small></dd></>}
         <dt>Its plate</dt><dd>Block {info.fam} of the model{info.cm != null && <>, moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</>}<small>Plate model, Merdith et al. 2021</small></dd>
         {info.today && <><dt /><dd><button className="link" onClick={() => chooseTown({ name: 'This ground', lat: info.today![0], lon: info.today![1] })}>Follow this ground through time →</button></dd></>}
         <dt>Fossils</dt><dd>{info.finds === undefined ? 'Gathering…' : info.finds ? `${info.finds.n.toLocaleString('en')} find${info.finds.n === 1 ? '' : 's'} at ${info.finds.sites} dig${info.finds.sites === 1 ? '' : 's'} in ${sliceWords(info.slice)}` : `None found here in ${sliceWords(info.slice)}`}<small>Paleobiology Database, within about 1° of here</small></dd>
@@ -882,10 +910,24 @@ export function Globe3D() {
         405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
         atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
-        on the ground they are tens of kilometres wide, not lines.</p>
+        on the ground they are tens of kilometres wide, not lines. Two moments have the evidence of their own time instead, as on the atlas’s
+        map. From 11,500 to 5,500 years ago the Sahara and Arabia are green: grassland, savanna and wetlands, as pollen and old lake beds put
+        them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
+        And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
+        preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
       <p><b>The ridges and valleys</b> of the last two million years are today’s own, from the world shaded relief the atlas’s map uses
         (Natural Earth, through the open basemap package), fading out further back, where the mountains were different. Before that, the fine
         ridges on high ground are a painted texture, not a map, and the heights are read smoothly between the maps’ points, about 100 km apart.</p>
+      <p><b>Rivers and lakes</b> are the atlas map’s. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
+        already ran roughly where they run now. Not all: the Thames ran further north until the ice pushed it into its present valley about
+        450,000 years ago (Gibbard 1977), and the globe does not show that. Each river rides the plate under it, like the land. When the sea
+        was low they run on across the dry sea floor: routes traced downhill over today’s sea floor, with the ice as a wall, not channels anyone
+        has mapped. Today’s lakes appear after the last Ice Age, about 12,000 years ago. The great marshes and deltas (the Global Lakes and
+        Wetlands Database, Lehner et al. 2025) and the salt flats are drawn only for recorded history, because many were different before. The
+        lakes of the past are traced from today’s heights, so their shores are approximate: Lake Mega-Chad in the Green Sahara (Armitage et
+        al. 2015), Lakes Bonneville and Lahontan in the Ice Age American West (Oviatt 2015; Adams and Rhodes 2019), and the lake that filled the
+        Chotts of Tunisia (Causse et al. 1989 and 2003). The biggest rivers are drawn more than 10 km wide so that they show; real rivers are
+        far narrower.</p>
       <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
         next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
         where its rock lay then. Tap any place to see what is known of it.</p>

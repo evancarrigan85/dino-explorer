@@ -6782,6 +6782,9 @@ void main() {
   })();
   let shelfRvKey = '', shelfRvP = null;
   const lakeFade = t => t <= 0.0095 ? 1 : t >= 0.0125 ? 0 : (0.0125 - t) / 0.003, riverFade = t => t <= 3 ? 1 : t >= 3.3 ? 0 : (3.3 - t) / 0.3;
+  // marshes and deltas, and salt pans: today's, so only for recorded history (deltas grew once the sea stopped rising, about 7,000 years
+  // ago; in the wet millennia before 5,000 years ago many salt pans held water)
+  const marshFade = t => t <= 0.0055 ? 1 : t >= 0.0065 ? 0 : (0.0065 - t) / 0.001, panFade = t => t <= 0.005 ? 1 : t >= 0.006 ? 0 : (0.006 - t) / 0.001;
   function shelfRivers(t, sl, ice) {           // [MultiLineString per width class] for this moment
     if (!SHELF_RV || sl > -5) return null;
     const ka = t * 1000, ids = (ka > 450 ? SHELF_RV.old : SHELF_RV.open).slice();
@@ -6976,6 +6979,24 @@ void main() {
   // ── lakes of the past (tools/build_lakes.py): Lake Mega-Chad, 11,500–4,700 years ago. The lake of the moment is cut out of the
   //    land, so its shore is drawn like any coast (ink, shallow glow, waterlines) and nothing walks or grows on it ──
   const LAKES = typeof LAKES_PAST === 'undefined' ? [] : LAKES_PAST;
+  // For the living globe: today's waters carried with the plate under them, as the land they lie on is carried. A line goes point by
+  // point (a river follows the ground it runs on, across a seam between blocks too), an outline whole, with the plate under its first
+  // point; a point no plate carries (out on the sea floor) keeps the plate of the point before it. Under 20,000 years the plates have
+  // moved too little to matter, and nothing is moved.
+  function carryGeo(g, t) {
+    if (t < 0.02 || !SEA.cell) return g;
+    stamp++;
+    const famAt = (c, f) => { const k = hxCellOf(c[1], c[0]); return k >= 0 && SEA.fam[k] >= 0 ? SEA.fam[k] : f; };
+    const at = (c, f) => { const m = f >= 0 && famRot(f, t); if (!m) return c; const v = toXYZ(c[1], c[0]);
+      const X = m[0] * v[0] + m[1] * v[1] + m[2] * v[2], Y = m[3] * v[0] + m[4] * v[1] + m[5] * v[2], Z = m[6] * v[0] + m[7] * v[1] + m[8] * v[2];
+      return [Math.atan2(Y, X) * R2D, Math.asin(Z > 1 ? 1 : Z < -1 ? -1 : Z) * R2D]; };
+    const line = ls => { let f = -1; return ls.map(c => at(c, f = famAt(c, f))); };
+    const poly = P => { let f = -1; for (const c of P[0]) if ((f = famAt(c, -1)) >= 0) break; return P.map(r => r.map(c => at(c, f))); };
+    if (g.type === 'MultiLineString') return { type: g.type, coordinates: g.coordinates.map(line) };
+    if (g.type === 'Polygon') return { type: g.type, coordinates: poly(g.coordinates) };
+    if (g.type === 'MultiPolygon') return { type: g.type, coordinates: g.coordinates.map(poly) };
+    return g;
+  }
   let lakeP = {};
   function pastLakes(t) {                              // [{ k: the lake, lv: its level now, p: its outline on screen }]
     const out = [];
@@ -8008,11 +8029,9 @@ void main() {
     if (rvf > 0 && RIVERS) {
       if (!riverP) riverP = { lines: [], lakes: geoP(RIVERS.lakes) };
       const rvl = i => riverP.lines[i] || (riverP.lines[i] = geoP(RIVERS.lines[i]));      // each size of river traced only when it is drawn
-      // marshes and deltas, and salt pans: today's, so only for recorded history (deltas grew once the sea stopped rising, about
-      // 7,000 years ago; in the wet millennia before 5,000 years ago many salt pans held water). Drawn as printed atlases draw them:
-      // marsh as tufts of reeds over broken water lines; a salt pan as a pale stippled flat in a dashed shore, ground the water
+      // marshes and deltas, and salt pans (marshFade, panFade), drawn as printed atlases draw them: marsh as tufts of reeds over broken water lines; a salt pan as a pale stippled flat in a dashed shore, ground the water
       // covers only sometimes
-      const mf = t <= 0.0055 ? 1 : t >= 0.0065 ? 0 : (0.0065 - t) / 0.001, pf = t <= 0.005 ? 1 : t >= 0.006 ? 0 : (0.006 - t) / 0.001;
+      const mf = marshFade(t), pf = panFade(t);
       if (t < 0.05) warmWetlands();
       const MARSH = typeof WETLANDS_PACKED === 'undefined' ? RIVERS.marsh : WET;
       if (mf > 0 && MARSH && MARSH.coordinates.length) {
@@ -9109,10 +9128,13 @@ void main() {
        time (ICE, the Snowball Earths whole), the colour of the land of the time (palette: bare rock before plants), and
        whether any map says where the land was (MAXT). */
     globeDeep(t) { const p = palette(t); return { caps: ice(t), land: p.land, bare: p.bare, green: p.green, mapped: t <= MAXT }; },
-    /* globeLayers(t, w, h, cover): the land as this map draws it from today's coasts carried on their plates, the ice of
+    /* globeLayers(t, w, h, cover, tone): the land as this map draws it from today's coasts carried on their plates, the ice of
        the time and, for recorded history only, today's landscapes (cover: class → CSS colour), each on its own canvas in
-       plate carrée (w × h, longitude −180° at the left), to be wrapped round a sphere. */
-    globeLayers(t, w, h, cover) {
+       plate carrée (w × h, longitude −180° at the left), to be wrapped round a sphere. With tone (this map's colour, as hex
+       without '#', → the colour to draw as #rrggbb), the landscapes of the past join the cover as they do on this map: the Green Sahara
+       (Hoelzmann et al. 1998) 11,500–5,500 years ago, in soft patches, and the vegetation at the peak of the last ice age
+       (Ray & Adams 2001) 25,000–15,000 years ago. */
+    globeLayers(t, w, h, cover, tone) {
       const keep = proj, mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
       const out = { land: mk(), ice: null, cover: null };
       proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
@@ -9123,9 +9145,53 @@ void main() {
         const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
         if (cover && cf > 0 && COVER_LV.length) { out.cover = mk(); const C = out.cover.getContext('2d'); C.globalAlpha = cf;
           for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoP(lv.geo)); } }
+        const ivf = tone && IV ? iceVegFade(t) : 0, gsf = tone && GS ? greenFade(t) : 0;
+        if (ivf > 0 || gsf > 0) { out.cover = out.cover || mk(); const C = out.cover.getContext('2d');
+          if (ivf > 0) for (const c of IV) { C.globalAlpha = 0.85 * ivf; C.fillStyle = tone(c.col.slice(1)); C.fill(geoP(c.geo)); }
+          if (gsf > 0) { const r = w / 360 * 1.05, spr = new Map(), soft = col => { let s = spr.get(col); if (s) return s;
+              s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = tone(col);
+              g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); spr.set(col, s); return s; };
+            for (const [lat, lon, col, wet, edge] of GS.cells) { const p = proj([lon, lat]); if (!p) continue; const k = gsf * edge / 100;
+              C.globalAlpha = 0.85 * k; C.drawImage(soft(col), p[0] - r, p[1] - r, 2 * r, 2 * r);
+              if (wet) { C.globalAlpha = 0.55 * k * wet / 100; C.drawImage(soft('6fa9a8'), p[0] - r, p[1] - r, 2 * r, 2 * r); } } }
+          C.globalAlpha = 1; }
       } finally { proj = keep; }
       return out;
     },
+    /* globeWaters(t, w, h, col): the waters this map draws at time t, for the living globe, each carried on the plate under it
+       (carryGeo): today's rivers back to 3 million years ago, biggest first (scale: line width in pixels, 1 for a canvas 4,096 wide;
+       sizes: how many sizes of river), and on across the dry sea floor when the sea was low; today's lakes since the Ice Age; the
+       marshes, swamps and deltas and the salt pans of recorded history; and the lakes of the past (Mega-Chad, Bonneville,
+       Lahontan, the Chotts). col: river, lake, marsh, salt → CSS colour. One canvas in plate carrée (w × h, longitude −180° at the
+       left), or null when this moment has none; .lakes: the lakes of the past drawn, with where their middles lay; .n: how many
+       pieces of each kind were drawn. */
+    globeWaters(t, w, h, col, sizes = 3) {
+      const rvf = RIVERS ? riverFade(t) : 0, lkf = RIVERS ? lakeFade(t) : 0, mf = RIVERS ? marshFade(t) : 0, pf = RIVERS ? panFade(t) : 0;
+      const past = LAKES.map(k => ({ k, s: k.stages.find(s => t <= s[0] && t >= s[1]) })).filter(x => x.s);
+      const shelf = t <= 3.3 && t > 0 ? shelfRivers(t, seaLevel(t), iceAt(t)) : null;
+      if (!rvf && !past.length && !shelf) return null;
+      const keep = proj, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const c = cv.getContext('2d'), n = { rivers: 0, shelf: 0, lakes: 0, marsh: 0, salt: 0, past: 0 }, k = w / 4096, lakes = [];
+      proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
+      try {
+        const fill = (g, a, style) => { if (!g || !g.coordinates.length || a <= 0) return 0; c.globalAlpha = a; c.fillStyle = style; c.fill(geoP(carryGeo(g, t))); return g.coordinates.length; };
+        const MARSH = typeof WETLANDS_PACKED === 'undefined' ? RIVERS && RIVERS.marsh : wetlands();
+        n.marsh = fill(mf > 0 && MARSH, 0.5 * mf, col.marsh);
+        n.salt = fill(pf > 0 && RIVERS.playas, 0.85 * pf, col.salt);
+        n.lakes = fill(lkf > 0 && RIVERS.lakes, 0.95 * lkf, col.lake);
+        for (const { k: L, s } of past) { const g = L.levels[s[2]].geo; n.past += fill(g, 1, col.lake) ? 1 : 0;
+          let x = 0, y = 0, z = 0; const cg = carryGeo(g, t); for (const q of (cg.type === 'Polygon' ? [cg.coordinates] : cg.coordinates).flatMap(P => P[0])) { const v = toXYZ(q[1], q[0]); x += v[0]; y += v[1]; z += v[2]; }   // (its middle: where its shore's points average)
+          lakes.push({ id: L.id, name: L.name, level: s[2], lon: Math.atan2(y, x) * R2D, lat: Math.atan2(z, Math.hypot(x, y)) * R2D }); }
+        c.lineCap = c.lineJoin = 'round'; c.strokeStyle = col.river;
+        const W0 = [1.7, 1.2, 0.85, 0.65], A0 = [0.95, 0.85, 0.7, 0.55];
+        const stroke = (g, i, a) => { if (!g || !g.coordinates.length || a <= 0) return 0; c.globalAlpha = a; c.lineWidth = Math.max(0.6, W0[i] * k); c.stroke(geoP(carryGeo(g, t))); return g.coordinates.length; };
+        for (let i = 0; i < Math.min(sizes, 4); i++) n.rivers += stroke(rvf > 0 && RIVERS.lines[i], i, A0[i] * rvf);
+        if (shelf) shelf.lines.forEach((g, i) => { if (i < sizes) n.shelf += stroke(g, i, A0[i]); });
+      } finally { proj = keep; }
+      c.globalAlpha = 1;
+      return Object.assign(cv, { n, lakes });
+    },
+    _carry: (lat, lon, t) => carryGeo({ type: 'MultiLineString', coordinates: [[[lon, lat]]] }, t).coordinates[0][0],   // (tests: where a river's point lay)
     ice: t => iceAt(t).map(x => ({ key: x.s.key, label: x.s.label, w: +x.w.toFixed(3), stand: !!x.stand, src: x.s.src })),
     _rivers: t => ({ rivers: riverFade(t), lakes: lakeFade(t) }),
     _markers: () => layers.markers.map(m => ({ key: m.key, dim: !!m.dim, tag: m.tag || null, sites: m.sites.length })),
