@@ -444,8 +444,8 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.g3-info .x').click().catch(() => {});
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
-      const off = await p.evaluate(() => window.__globe3d.marks());
-      ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', off.washed === 0 && !off.shown.includes('Roman Empire') && off.shown.includes('Rome'), JSON.stringify({ w: off.washed, shown: off.shown.slice(0, 8) }));
+      const eoff = await p.evaluate(() => window.__globe3d.marks());
+      ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', eoff.washed === 0 && !eoff.shown.includes('Roman Empire') && eoff.shown.includes('Rome'), JSON.stringify({ w: eoff.washed, shown: eoff.shown.slice(0, 8) }));
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.evaluate(() => { location.hash = '#/globe3d/0'; });
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
