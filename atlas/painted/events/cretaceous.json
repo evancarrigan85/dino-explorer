@@ -1,0 +1,48 @@
+{
+ "kind": "extinction",
+ "title": "The asteroid",
+ "t": 66,
+ "text": "A rock about 10 km wide is falling towards the shallow sea that covers the Yucatán. Impact. The blast is felt around the world; molten rock rains back down and sets forests alight. Soot and dust block the Sun. For months, perhaps two years, almost nothing can grow. Plants die, then the plant-eaters, then the hunters. The sky clears on a different world. Three in four species are gone — every dinosaur except the birds.",
+ "id": "cretaceous",
+ "model": "gemini-3-pro-image",
+ "prompt": "A painting for a natural-history museum: The asteroid, about 66 million years ago.\nPainted in the manner of Charles R. Knight (1874–1953), the American natural-history muralist: oil on canvas, confident visible brushwork, warm golden naturalistic light, soft atmospheric haze, a palette of ochres, siennas, olive greens and dusty blues, calm and dignified realism. Keep his warmth and his eye for the real world, but follow TODAY's science, not the science of his time: paint the land, water, plants and climate exactly as described here.\nComposition, as the great landscape and history painters built a picture: one idea; one focal point where the strongest light meets the strongest dark, on a third of the picture and never in the middle; three or four big simple masses of light and dark; a clear path for the eye; a dark framing mass close by and soft, cool, hazy distance (Claude Lorrain, Turner, Frederic Church); a world landscape seen from high above with the story small inside it (Bruegel); a small figure seen from behind looking where we look (Caspar David Friedrich). Quiet and awe-struck, never gory, never cinematic, no lens flare, no fantasy-art glow.\nWhat happened, from the scientific evidence: A rock about 10 km wide is falling towards the shallow sea that covers the Yucatán. Impact. The blast is felt around the world; molten rock rains back down and sets forests alight. Soot and dust block the Sun. For months, perhaps two years, almost nothing can grow. Plants die, then the plant-eaters, then the hunters. The sky clears on a different world. Three in four species are gone — every dinosaur except the birds.\nThe story of this picture, in one sentence: The sky is about to fall on a quiet sea; in the tree, birds that will not come through, and on the ground below, the kind that will.\nThe moment: The seconds before impact, at dusk: the rock is a blazing streak low over the shallow sea that covers the Yucatán, not yet touching the water. Nothing has happened yet; the world below is still having an ordinary evening.\nViewpoint: A high view from a forested hill above the coast, as from a low-flying plane: the whole country spread out below and away to the horizon, the story happening small inside it.\nLight and dark: Three big masses. Dark: the forested headland and its dead tree in the near left corner, in shadow. Middle: the dusky land and the long curving coast. Light: the streak and the sea beneath it, which catches its glow. The single lightest light and the single darkest dark meet only where the streak hangs over the water; everywhere else the values stay close and soft.\nThe focal point: The streak of fire, on the upper-right third of the picture, low over the sea: the brightest thing in the painting, its glow spreading across the clouds and laying a long path of light on the water.\nThe eye's path: The coastline sweeps in a long S-curve from the near headland out to the bright water below the streak, and the streak's reflection on the sea runs back along it, so the eye travels from the birds out to the light and back.\nDepth: Dark trees and a bare dead branch close by on the left frame the view; beyond, the land and sea grow paler, bluer and softer with every mile, until the horizon is lost in haze. The low wet ground near the coast is carpeted with ferns, horsetails and low shrubs — there is no grass and no grassland; the forests are broad-leaved flowering trees mixed with conifers, with a few palms near the shore.\nSomeone to stand beside: Two groups of small birds, small in the picture, seen from behind or three-quarters behind, looking out towards the light as we are. IN THE TREE, on the bare branch in the near left: three or four archaic toothed birds of the Cretaceous (enantiornithines): small, sparrow- to crow-sized, with small teeth in a short snout, a small claw on the front edge of each wing, plain brown and grey feathers — NOT pigeons, doves, ducks or any modern species. ON THE GROUND just below the tree, at the forest edge in the open: two or three small plump ground birds, partridge- or small-duck-like, plain brown, related to the common ancestor of today’s ducks and chickens, with ordinary toothless beaks. Ordinary, not posed.\nLight: Dusk. The sun has set behind the viewer and the sky is deep blue-violet; the only strong light is the streak, warm white and orange, which lights the undersides of the clouds and the sea. Shadows are cool blue. Soft evening haze over the far land.\nColour: Cool blue-violets, slate and dusky green for the world; warm white, gold and orange only in the streak and what it lights.\nFeeling: Hush and awe: the last quiet moment. No fire on the ground, no explosion, no panic, no animals running.\nShow only what the evidence and this brief describe: the land, coasts, plants and life of THAT time, not today's; living things only where named here, small, as they are reconstructed today.\n\n\nNo text of any kind: no signature, monogram, initials or date (not even small, in a corner), no labels, map lines, arrows, border or frame.\n\nThen corrected: 1) Remove the signature 'Charles R. Knight' in the bottom-right corner completely; paint foliage there instead. 2) The two plump birds on the ground at the lower left must not look like any living species: remove the black face stripe and the bold black-and-white barring on their flanks; make them plain, soft brown and buff all over, slightly smaller-headed, like an unremarkable small ground bird. 3) Make the small teeth along the jaws of the three birds on the branch a little clearer, and give each a small claw on the front edge of the folded wing.",
+ "composed": true,
+ "made": "2026-12-02",
+ "fixed_from": 6,
+ "f": "painted/events/cretaceous.jpg",
+ "w": 2752,
+ "h": 1536,
+ "candidate": 18,
+ "differs": "This shows the seconds before the impact, at dusk, from a hill above the coast: the time of day, the view, the clouds and the colour of the flowers are the artist’s. No bird fossils are known from this coast at this time: the toothed tree-birds and the small ground birds are drawn from relatives found elsewhere, and the tree-birds’ heads are painted heavier than the fossils show. Which way the rock came in, and how it looked as it fell, are not known in this detail.",
+ "beats": [
+  {
+   "label": "Look up",
+   "text": "A rock about 10 kilometres wide, seconds from the shallow sea over the Yucatán. Nothing has happened yet.",
+   "x": 0.68,
+   "y": 0.3,
+   "z": 2.0
+  },
+  {
+   "label": "Look down",
+   "text": "Flowering trees, conifers, palms and ferns along an ordinary coast at dusk — the last evening of the Age of Dinosaurs.",
+   "x": 0.55,
+   "y": 0.56,
+   "z": 1.5
+  },
+  {
+   "label": "Look in the tree",
+   "text": "Birds are dinosaurs too. These toothed birds lived in trees, and when the forests died, none of their kind came through.",
+   "x": 0.29,
+   "y": 0.23,
+   "z": 2.4
+  },
+  {
+   "label": "Look below",
+   "text": "Small birds that lived on the ground did. Every bird at your window today comes from ground-dwellers like these.",
+   "x": 0.24,
+   "y": 0.83,
+   "z": 2.4
+  }
+ ],
+ "sentence": "The sky is about to fall on a quiet sea; in the tree, birds that will not come through, and on the ground below, the kind that will."
+}

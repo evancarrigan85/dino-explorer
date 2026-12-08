@@ -1,0 +1,19 @@
+{
+ "f": "painted/kemkem-finds-map.jpg",
+ "w": 1291,
+ "h": 968,
+ "zoom": 9,
+ "box": [
+  29.883300000000002,
+  -6.3855,
+  32.3621,
+  -3.6
+ ],
+ "area": [
+  0.4627,
+  0.4396,
+  0.5378,
+  0.5609
+ ],
+ "made": "this atlas’s own map of today (WorldMap at 0 Ma), app/scripts/capture-finds-map.cjs"
+}

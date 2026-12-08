@@ -13,7 +13,7 @@ srv.listen(0, '127.0.0.1', async () => {
   for (const [dev, vp, mob] of [['desktop', { width: 1400, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const p = await b.newPage({ viewport: vp, isMobile: mob, hasTouch: mob }); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await p.goto(url); await p.waitForTimeout(3500);
+    await p.goto(url + '#/at/97'); await p.waitForTimeout(3500);   // the drawn globe (an empty address opens the living globe: checked below)
     { const l = await p.locator('a.gh-plates'); const box = await l.boundingBox().catch(() => null);
       ok(dev + ': the home leads plainly to the periods, painted (a link that can be tapped, inside the screen)', await l.count() === 1 && await l.getAttribute('href') === '#/events' && box && box.x >= 0 && box.x + box.width <= vp.width && box.height >= 32, JSON.stringify(box));
       const nb = await p.locator('.gh-note').boundingBox().catch(() => null);
@@ -282,8 +282,11 @@ srv.listen(0, '127.0.0.1', async () => {
   for (const [dev, vp, mob] of [['desktop', { width: 1000, height: 640 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await p.goto(url + '#/globe3d/66');
+    await p.goto(url);   // the standard view: an empty address opens the living globe
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
+    { const v = await p.evaluate(() => ({ hash: location.hash, links: [...document.querySelectorAll('.g3-views a')].map(a => [a.textContent, a.getAttribute('href')]) }));
+      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe one tap away', v.hash === '#/globe3d/66'
+        && JSON.stringify(v.links) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]), JSON.stringify(v)); }
     const pr = ready ? await p.evaluate(() => window.__globe3d.probe()) : null;
     ok(dev + ': the living globe draws the Earth 66 million years ago, lit, in the space between the title and the controls', ready && pr && pr.lit > 0.12 && pr.lit < 0.8 && pr.rgb && pr.rgb.some(v => v > 30),
       JSON.stringify(pr));
@@ -329,6 +332,22 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: an animal’s card says when it lived, how we know (with the fossil record), its family and where it was found, credits its picture, and picks out its pins',
         /68–66 MYA/.test(lcard) && /How do we know/i.test(lcard) && /Paleobiology Database/.test(lcard) && /Hell Creek/.test(lcard) && /PhyloPic/.test(lcard) && /doi:10\./.test(lcard) && lsel === 'tyrannosaurus-rex'
         && await p.locator('.lf-path button', { hasText: 'Theropods' }).count() === 1, lcard.slice(0, 160) + ' ' + lsel);
+      // the family tree: from the card, the tree it hangs on with its own branch opened and the animal picked out; another tree one tap away; back to the card
+      const tgo = await p.waitForSelector('.lf-treego button', { timeout: 30000 }).then(() => p.locator('.lf-treego').innerText(), () => '');
+      ok('the living globe: an animal’s card names the family tree it hangs on', /Tyrannosaurs, on the dinosaur family tree/.test(tgo), tgo);
+      if (tgo) {
+        await p.locator('.lf-treego button').click();
+        const tv = await p.locator('.lf-tree').innerText(), topen = await p.locator('.tn.open .tn-name').allInnerTexts();
+        const tsel = await p.locator('.tn.open .tn-mem button.on').allInnerTexts(), ttrunk = await p.locator('.tn.trunk').count(), tsteps = await p.locator('.tn-step').count();
+        ok('the living globe: the family tree shows the trunk, each branch’s new feature and time, its own branch open with the animal picked out, what is argued and its papers',
+          /The dinosaur family tree/.test(tv) && ttrunk >= 3 && tsteps >= 10 && topen.some(n => /^Tyrannosaurs/.test(n)) && tsel.some(n => /Tyrannosaurus rex/.test(n))
+          && /Where the experts disagree/i.test(tv) && /doi:10\./.test(tv) && await p.locator('.tn.live').count() > 3, topen.join(' | ') + ' / ' + tsel.join(' | ') + ' ' + ttrunk + ' ' + tsteps);
+        await p.locator('.lf-kids button', { hasText: 'The road to mammals' }).click();
+        const tm = await p.locator('.lf-tree h2').innerText();
+        await p.locator('.lf-tree .lf-back').click();
+        const tback = await p.locator('.lf-card h2').innerText().catch(() => '');
+        ok('the living globe: another family tree is one tap away, and Back returns to the animal’s card', tm === 'The road to mammals' && tback === 'Tyrannosaurus rex', tm + ' / ' + tback);
+      }
       await p.locator('.lf-path button', { hasText: 'Theropods' }).click();
       const lbr = await p.locator('.lf-branch').innerText(), lbrRows = await p.locator('.lf-rows button').count();
       ok('the living globe: a branch of the family through time, every member on the cards as a bar, and its narrower branches', /Theropods through time/.test(lbr) && lbrRows > 30
@@ -487,7 +506,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
@@ -528,6 +547,42 @@ srv.listen(0, '127.0.0.1', async () => {
     }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
+  // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
+  // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
+  // (it opens with less motion, so the globe does not spin in the software drawing of a headless browser, then allows motion for the tap)
+  { const ctx = await b.newContext({ viewport: { width: 1000, height: 640 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url + '#/globe3d/97');
+    const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
+    if (ready) {
+      const d0 = await p.evaluate(() => window.__globe3d.dist());
+      await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
+      const go = await p.locator('.g3-pick a.go').innerText().catch(() => '');
+      await p.emulateMedia({ reducedMotion: 'no-preference' });
+      await p.locator('.g3-pick a.go').click().catch(() => {});
+      const st = await p.evaluate(() => window.__globe3d.stepping()), hash0 = await p.evaluate(() => location.hash);
+      const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
+      await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
+      await p.waitForTimeout(1200);
+      const hash = await p.evaluate(() => location.hash);
+      ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
+        /Step into it/.test(go) && st === 'kemkem' && hash0 === '#/globe3d/97' && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
+          && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hash0, d0, d1, hash }));
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      await p.locator('.bar .back').click().catch(() => {});
+      const back = await p.waitForFunction(() => location.hash === '#/globe3d/97' && document.querySelector('.g3 .g3-host canvas'), null, { timeout: 120000 }).then(() => true, () => false);
+      ok('the living globe: back from the site is the living globe again, at the site’s time', back, await p.evaluate(() => location.hash));
+    } else ok('the living globe: “Step into it” (the globe was not ready)', false);
+    ok('the living globe’s step into a site raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close(); }
+  // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
+  { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url); await p.waitForTimeout(2500);
+    const n = await p.evaluate(() => ({ text: (document.querySelector('.g3-nogl') || {}).innerText || '', links: [...document.querySelectorAll('.g3-nogl a')].map(a => a.getAttribute('href')) }));
+    ok('without WebGL the front door says the living globe cannot be drawn here and offers the classic view and the drawn globe', /cannot draw the living globe/.test(n.text)
+      && n.links.includes('../dino-explorer.html') && n.links.includes('#/at/66') && !errs.length, JSON.stringify({ n, errs: errs.slice(0, 2) }));
+    await nb.close(); }
   await b.close(); srv.close();
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 });

@@ -592,3 +592,50 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 svg.rk { flex: none; vertical-align: -2px; }
 .g3-info .rk-line { display: flex; gap: 6px; align-items: baseline; }
 .g3-info .rk-line svg.rk { transform: translateY(1px); }
+/* the family tree (TreeView in GlobeLife.tsx): the trunk straight down in gold, side branches indented, each with its new feature (＋)
+   and the time its members span as a bar, the moment as a line */
+.lf-treego { margin: 2px 0 8px; font: 13px/1.4 system-ui, sans-serif; }
+.lf-kids button[aria-pressed='true'] { background: rgba(214, 170, 92, 0.22); border-color: rgba(214, 170, 92, 0.8); color: #fff; }
+.tn-key { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 11px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); margin: 2px 0 10px; }
+.tn-key b { color: #7ed68c; }
+.tn-key i { display: inline-block; vertical-align: -1px; margin-right: 5px; }
+.tn-key .k-trunk { width: 3px; height: 11px; background: #d6aa5c; border-radius: 2px; }
+.tn-key .k-bar { width: 18px; height: 6px; border-radius: 3px; background: #7ed68c; vertical-align: 1px; }
+.tn { position: relative; margin-left: calc(var(--d) * 13px); padding: 1px 0 1px 9px; border-left: 2px solid rgba(255, 255, 255, 0.13); }
+.tn.trunk { border-left: 3px solid #d6aa5c; }
+.tn.twig { border-left-style: dotted; }
+.tn-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; width: 100%; background: none; border: 0; color: #e6dcc2; text-align: left; padding: 4px 4px 3px; border-radius: 6px; cursor: pointer; font: inherit; }
+.tn-head:hover, .tn-head:focus-visible { background: rgba(255, 255, 255, 0.06); }
+.tn-name { font: 600 13px/1.25 system-ui, sans-serif; }
+.tn.trunk > .tn-head .tn-name { color: #f3d79c; }
+.tn-name em { font-weight: 400; font-size: 11px; color: rgba(242, 234, 216, 0.5); margin-left: 4px; }
+.tn-arrow { font-style: normal; color: #d6aa5c; margin-right: 4px; }
+.tn-n { font: 11px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); font-variant-numeric: tabular-nums; align-self: center; background: rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 0 6px; }
+.tn-bar { grid-column: 1 / -1; position: relative; height: 6px; background: rgba(255, 255, 255, 0.05); border-radius: 3px; margin-top: 2px; }
+.tn-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #7ed68c; opacity: 0.45; }
+.tn.live > .tn-head .tn-bar i { opacity: 1; box-shadow: 0 0 5px rgba(126, 214, 140, 0.7); }
+.tn.live > .tn-head .tn-name { color: #fff; }
+.tn.trunk.live > .tn-head .tn-name { color: #fbe9bd; }
+.tn-bar b { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #f3d79c; border-radius: 1px; }
+.tn-step { font: 12px/1.35 system-ui, sans-serif; color: #bfe6c5; padding: 1px 4px 3px; }
+.tn-step b { color: #7ed68c; }
+.tn-link { font: 12px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.75); padding: 2px 4px 6px; }
+.tn-body { padding: 2px 4px 6px; font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
+.g3-info.lf .tn-body p { font: 12.5px/1.45 system-ui, sans-serif; margin: 2px 0 4px; color: rgba(242, 234, 216, 0.85); }
+.g3-info.lf .tn-body p.tn-deb { color: #e3c58a; }
+.g3-info.lf .tn-body p.tn-when { color: rgba(242, 234, 216, 0.55); font-size: 11.5px; }
+.tn-deb { color: #e3c58a; }
+.tn-when { color: rgba(242, 234, 216, 0.55); font-size: 11.5px; }
+.tn-mem { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.tn-mem button { display: inline-flex; align-items: center; gap: 5px; font: 12px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 2px 9px 2px 5px; cursor: pointer; }
+.tn-mem button.now { color: #f2ead8; border-color: rgba(126, 214, 140, 0.6); }
+.tn-mem button.on { background: rgba(214, 170, 92, 0.2); border-color: rgba(214, 170, 92, 0.85); }
+.tn-mem button:hover { border-color: rgba(126, 214, 140, 0.9); }
+/* the other views (Globe3D.tsx header): the classic atlas page and the drawn globe */
+.g3-views { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+.g3-views .g3-back { padding: 6px 12px; }
+/* a browser without WebGL 2: the living globe says so and offers the other views */
+.g3-nogl { display: grid; place-items: center; padding: 24px; }
+.g3-nogl-card { max-width: 30rem; }
+.g3-nogl-card h1 { font: 500 1.9rem/1.15 Georgia, 'Times New Roman', serif; margin: 0 0 12px; }
+.g3-nogl-card p { font: 15px/1.5 system-ui, sans-serif; color: rgba(242, 234, 216, 0.8); }

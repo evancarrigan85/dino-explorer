@@ -3,6 +3,7 @@
 // data_hominins.js, the silhouettes, the fossil record and the verified papers). The globe pins each one's fossil sites where they lay
 // (Globe3D.tsx); here are the list of life at a moment, each with its span on a strip of time, the card of one animal, and its branch of
 // the family through time. Nothing here is new evidence: it is the old page's cards, said the same way.
+import { Fragment, useState, type ReactNode, type CSSProperties } from 'react';
 import { timeWords } from './Home';
 
 export interface Paper { key: string; a: string; n: number; y: number; t: string; j: string; d: string }
@@ -73,7 +74,7 @@ export function LifeList({ t, all, onPick, onClose }: { t: number; all: Life[] |
   </aside>;
 }
 
-export function LifeCard({ x, t, onBranch, onSite, onBack, onClose }: { x: Life; t: number; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void }) {
+export function LifeCard({ x, t, tree, onTree, onBranch, onSite, onBack, onClose }: { x: Life; t: number; tree?: [Tree, string] | null; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void }) {
   const path = pathOf(x), here = alive(x, t);
   const lv = x.p ? x.p[1] : 0;
   return <aside className="g3-info lf lf-card" aria-label={x.n}>
@@ -89,6 +90,7 @@ export function LifeCard({ x, t, onBranch, onSite, onBack, onClose }: { x: Life;
     {x.db && <><h3>Still argued</h3><p>{x.db}</p></>}
     <h3>Its branch of the family</h3>
     <nav className="lf-path" aria-label="Its family, from the widest group to the narrowest">{path.map((p, i) => <button key={i} onClick={() => onBranch(path.slice(0, i + 1).join(' › '))}>{p}</button>)}</nav>
+    {tree && onTree && <p className="lf-treego"><button className="link" onClick={onTree}>Its family tree: {tree[1]}, on {tree[0].title.replace(/^The /, 'the ')} →</button></p>}
     {x.tx && <p className="g3-note">In the scientists’ terms: {x.tx}</p>}
     <h3>Where its fossils were found</h3>
     <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span></li>)}</ul>
@@ -127,5 +129,86 @@ export function Branch({ path, all, t, sel, onPick, onBranch, onBack, onClose }:
       </div>
     </div>
     <p className="g3-note">Oldest at the top. The strip squeezes the deep past so the recent can be read; the gold line is this moment. A branch here is a group on this atlas’s cards, not every animal that ever lived in it.</p>
+  </aside>;
+}
+
+// ── the family trees (app/public/data/trees.json, from the atlas page's data_trees.js): who branched from whom, each branch with the new feature it
+// added; an animal hangs on the branch with the longest matching path, and each branch's time is worked out from the animals on it, as on the page
+export interface TreeNode { n: string; sci?: string; step?: string; note?: string; debate?: string; paths?: string[]; kids?: TreeNode[]; trunk?: boolean; auto?: boolean; link?: string; twig?: boolean }
+export interface Tree { id: string; icon: string; title: string; intro: string; debate: string; root: TreeNode; papers: Paper[] }
+interface Node extends TreeNode { id: string; parent: Node | null; depth: number; own: Life[]; all: Life[]; t0: number; t1: number; kids?: Node[] }
+let TREESP: Promise<Tree[]> | null = null;
+export const loadTrees = () => TREESP || (TREESP = fetch(import.meta.env.BASE_URL + 'data/trees.json').then(r => { if (!r.ok) throw new Error('trees ' + r.status); return r.json() as Promise<Tree[]>; })
+  .catch(e => { TREESP = null; throw e; }));
+const BUILT = new Map<string, { nodes: Node[]; max: number }>();
+export function buildTree(T: Tree, all: Life[]) {
+  const had = BUILT.get(T.id); if (had) return had;
+  const cards = all.filter(x => !x.hom), nodes: Node[] = []; let seq = 0;
+  const allPaths = (n: TreeNode): TreeNode[] => [n].concat((n.kids || []).flatMap(allPaths));
+  const prep = (src: TreeNode, parent: Node | null, depth: number): Node => {
+    const n: Node = { ...src, id: T.id + seq++, parent, depth, own: [], all: [], t0: 0, t1: 0, kids: undefined }; nodes.push(n);
+    let kids = src.kids || [];
+    if (src.auto && src.paths) {   // one folded-away twig for each group under this path that no branch claims
+      const claimed = allPaths(T.root).flatMap(x => x.paths || []), top = src.paths[0];
+      kids = [...new Set(cards.map(pathOf).filter(p => p[0] === top && p[1]).map(p => p[0] + ' › ' + p[1]))].filter(p => !claimed.includes(p)).map(p => ({ n: p.split(' › ')[1], paths: [p], twig: true }));
+    }
+    n.kids = kids.map(k => prep(k, n, k.trunk ? depth : depth + 1));
+    return n;
+  };
+  const root = prep(T.root, null, 0);
+  for (const x of cards) { const ps = x.c; let b: Node | null = null, len = -1;
+    for (const n of nodes) for (const p of n.paths || []) if ((ps === p || ps.startsWith(p + ' › ')) && p.length > len) { b = n; len = p.length; }
+    if (b) b.own.push(x); }
+  const total = (n: Node): Life[] => { n.all = n.own.concat((n.kids || []).flatMap(total)); n.t0 = n.all.length ? Math.max(...n.all.map(x => x.t[0])) : 0; n.t1 = n.all.length ? Math.min(...n.all.map(x => x.t[1])) : 0; return n.all; };
+  total(root);
+  for (const n of nodes) if (n.auto && n.kids) n.kids.sort((a, b) => b.t0 - a.t0);
+  const out = { nodes, max: root.t0 }; BUILT.set(T.id, out); return out;
+}
+/** which tree, and which branch, an animal hangs on (the first tree that has it) */
+export function treeOf(x: Life, trees: Tree[], all: Life[]): [Tree, string] | null {
+  if (x.hom) return null;
+  for (const T of trees) { const n = buildTree(T, all).nodes.find(k => k.own.includes(x)); if (n) return [T, n.n]; }
+  return null;
+}
+/** a family tree: the trunk straight down, side branches indented; each branch its new feature (＋), its time as a bar with the moment marked, and,
+ *  opened, its note, what is argued, and its animals (the chosen one's branch opened) */
+export function TreeView({ tree, trees, all, t, sel, onTree, onPick, onBack, onClose }: { tree: Tree; trees: Tree[]; all: Life[]; t: number; sel?: string;
+  onTree: (id: string) => void; onPick: (x: Life) => void; onBack?: () => void; onClose: () => void }) {
+  const B = buildTree(tree, all), chosen = sel ? all.find(x => x.id === sel) : undefined;
+  const [open, setOpen] = useState<Record<string, boolean>>(() => { const o: Record<string, boolean> = {};
+    for (const n of B.nodes) if (chosen && n.own.includes(chosen)) { o[n.id] = true; for (let p = n.parent; p; p = p.parent) if (p.auto) o[p.id] = true; } return o; });
+  const x = (v: number) => 100 * (1 - v / B.max), pad = Math.max(0.00005, t * 0.02);
+  const row = (n: Node): ReactNode => {
+    if (n.twig && n.parent && !open[n.parent.id]) return null;
+    const live = n.all.length > 0 && t <= n.t0 + pad && t >= n.t1 - pad, isOpen = !!open[n.id], kids = n.kids || [];
+    const members = isOpen ? n.own.slice().sort((a, b) => b.t[0] - a.t[0]) : [];
+    return <Fragment key={n.id}>
+      <div className={'tn' + (n.trunk || !n.parent ? ' trunk' : '') + (n.twig ? ' twig' : '') + (live ? ' live' : '') + (isOpen ? ' open' : '')} style={{ '--d': n.depth + (n.twig ? 1 : 0) } as CSSProperties}>
+        <button className="tn-head" aria-expanded={isOpen} onClick={() => setOpen(o => ({ ...o, [n.id]: !o[n.id] }))}>
+          <span className="tn-name">{n.trunk && <i className="tn-arrow">↓</i>}{n.n}{n.sci && <em>{n.sci}</em>}</span>{!n.link && <span className="tn-n">{n.all.length}</span>}
+          <span className="tn-bar">{n.all.length > 0 && <i style={{ left: x(n.t0) + '%', width: Math.max(1.2, x(n.t1) - x(n.t0)) + '%' }} />}{t <= B.max && <b style={{ left: x(t) + '%' }} />}</span>
+        </button>
+        {n.step && <div className="tn-step"><b>＋</b> {n.step}</div>}
+        {n.link && <div className="tn-link">{n.note ? n.note + ' ' : ''}<button className="link" onClick={() => onTree(n.link!)}>Open {trees.find(k => k.id === n.link)?.title} →</button></div>}
+        {isOpen && <div className="tn-body">{n.note && !n.link && <p>{n.note}</p>}{n.debate && <p className="tn-deb">Still argued: {n.debate}</p>}
+          {n.all.length > 0 && <p className="tn-when">{ago(n.t0)} ago to {n.t1 <= 0.00001 ? 'today' : ago(n.t1) + ' ago'}, going by its {n.all.length} {n.all.length === 1 ? 'animal' : 'animals'} in this atlas</p>}
+          {members.length > 0 && <div className="tn-mem">{members.map(m => <button key={m.id} className={(alive(m, t) ? 'now' : '') + (m.id === sel ? ' on' : '')} onClick={() => onPick(m)}><Sil x={m} size={18} />{m.n}</button>)}</div>}
+          {n.auto ? <p className="tn-when">{kids.length} groups branch from here, listed below.</p> : !members.length && kids.length > 0 ? <p className="tn-when">Its members are on the branches below.</p> : null}</div>}
+      </div>
+      {kids.filter(k => !k.trunk).map(row)}{kids.filter(k => k.trunk).map(row)}
+    </Fragment>;
+  };
+  return <aside className="g3-info lf lf-tree" aria-label={tree.title}>
+    <button className="x" onClick={onClose} aria-label="Close">✕</button>
+    {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
+    <div className="lf-kids" role="group" aria-label="The family trees">{trees.map(k => <button key={k.id} aria-pressed={k.id === tree.id} onClick={() => onTree(k.id)}>{k.title}</button>)}</div>
+    <h2>{tree.title}</h2>
+    <p>{tree.intro}</p>
+    <div className="tn-key"><span><i className="k-trunk" />the main trunk</span><span><b>＋</b> a new feature, inherited by everything below</span>
+      <span><i className="k-bar" />when its members lived, from {Math.round(B.max)} million years ago at the left to today at the right; the gold line is this moment</span><span>the number: its animals in this atlas · tap a branch to open it</span></div>
+    {row(B.nodes[0])}
+    <h3>Where the experts disagree</h3><p>{tree.debate}</p>
+    <h3>How we know</h3><ul className="lf-refs">{tree.papers.map(r => <li key={r.key}>{r.a}{r.n > 1 ? (r.n > 2 ? ' et al.' : ' & co.') : ''} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul>
+    <p className="g3-note">A branch here is a group on this atlas’s cards; the time of each is worked out from the animals on it, not from every animal that ever lived in it.</p>
   </aside>;
 }

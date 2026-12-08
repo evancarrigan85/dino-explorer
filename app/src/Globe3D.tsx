@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
-import { loadLife, alive, best, silUrl, LifeList, LifeCard, Branch, type Life, type Paper } from './GlobeLife';
+import { loadLife, loadTrees, treeOf, alive, best, silUrl, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
@@ -80,7 +80,7 @@ const PLACES: Place[] = [
     .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
 type Pick = { place: Place } | { spark: Spark } | { town: true } | { empire: Empire } | { city: CityNow } | { belief: Belief } | { route: Route } | { work: Work };
-type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string };
+type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string } | { k: 'tree'; id: string; sel?: string };
 // “Where was my town?”: a place on today's map, carried back on its plate (as the atlas map's pin), its path through time, and what lay there
 interface Town { name: string; lat: number; lon: number }
 interface TownCard { name: string; t: number; then: [number, number] | null; today: [number, number]; km: number; ground: string; known: boolean }
@@ -92,6 +92,8 @@ const during = (s: Spark, t: number) => { const pad = 0.02 * t + 0.0001; return 
 const spanWords = (s: Spark) => { const w = (x: number) => x < 0.0117 ? `${Math.round(x * 1e6).toLocaleString('en')} years ago` : x < 1 ? `${Math.round(x * 1000).toLocaleString('en')} thousand years ago` : `${+x.toFixed(x < 10 ? 2 : 1)} million years ago`;
   return s.from - s.to < 0.0001 ? w((s.from + s.to) / 2) : `From ${w(s.from).replace(/ ago$/, '')} to ${w(s.to)}`; };
 
+// the classic view: the atlas page as it was before the living globe, beside this app on the live site (atlas/ is the built app; tools/source builds the page)
+const CLASSIC = '../dino-explorer.html';
 const GW = 720, GH = 360;
 // the climate rocks (Boucot, Chen & Scotese 2013; app/public/data/rocks.json, from tools/source/rocks-data.js by export-content.mjs): rocks that
 // form in only one kind of climate, each row kind, latitude/cell, longitude/cell, from, to (million years ago). Fetched when first wanted.
@@ -481,9 +483,9 @@ export function Globe3D() {
   const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(T_MAX, +m[1]) : 66; });
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
-    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void } | null>(null);
+    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
-  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]);
+  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
   const [layOpen, setLayOpen] = useState(false), layRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
@@ -496,11 +498,14 @@ export function Globe3D() {
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
   const setTRef = useRef(setT); setTRef.current = setT;
   useEffect(() => { document.title = 'Before Us — the living globe'; }, []);
+  // a device that cannot draw it (no WebGL 2) is told so, and offered the views that need less (the front door opens here)
+  const [noGL, setNoGL] = useState(false);
 
   useEffect(() => {
     const el = host.current!; let live = true, raf = 0;
     const phone = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    let renderer: THREE.WebGLRenderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { setNoGL(true); return; }
     renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2)); renderer.setClearColor(0x000000, 0);
     el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
@@ -765,13 +770,14 @@ export function Globe3D() {
     const applyLayers = (l: Layers) => { const was = L; L = l; if (cur && cur.t <= HIST_T && was.empires !== l.empires) show(cur.t); U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0; U.uWaters.value = l.waters ? 1 : 0;
       atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; rocks.visible = l.rocks; if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
 
-    let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number } | null = null;
-    const touched = { v: false };
+    let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
+    const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
     const frame = (now: number) => {
       raf = 0; if (!live) return;
       if (fade) { const k = Math.min(1, (now - fade.from) / fade.dur); U.uMix.value = k * k * (3 - 2 * k); if (k >= 1) fade = null; }
       if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
-        const v = turn.a.clone().lerp(turn.b, e).normalize(); camera.position.copy(v.multiplyScalar(turn.d)); if (k >= 1) turn = null; }
+        const v = turn.a.clone().lerp(turn.b, e).normalize(), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
+        camera.position.copy(v.multiplyScalar(d)); if (k >= 1) { const done = turn.done; turn = null; if (done) done(); } }
       controls.update();
       // the sun stays to the upper left of the viewer, so the day side faces you and the relief casts its light and shade
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
@@ -871,11 +877,19 @@ export function Globe3D() {
       const v = vOf(ll[0], ll[1]); touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: v.clone().add(new THREE.Vector3(0, 0.08, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1200, d: camera.position.length() };
       U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
     const beliefSel = (id: string | null) => { if (SEL.belief === id) return; SEL.belief = id; if (cur) { setMarks(cur); kick(300); } };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel };
+    // “Step into it”: the globe turns to the site where it lay at this moment and comes down close over it, then the site opens without a second
+    // opening of its own (…/from-globe3d; its Back returns here), as from the drawn globe. Readers who ask for less motion go straight there.
+    const enter = (P: Place) => { if (!cur || reduceMotion() || !P.href.startsWith('#/site/')) return false;
+      const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), cur.t); if (!ll) return false;
+      const v = vOf(ll[0], ll[1]).normalize(); touched.v = true; controls.autoRotate = false; controls.enabled = false; stepping = P.id;
+      turn = { a: camera.position.clone().normalize(), b: v, from: performance.now(), dur: 2100, d: camera.position.length(), d1: 1.22,
+        done: () => { setTimeout(() => { location.hash = P.href + '/from-globe3d'; }, 120); } };
+      kick(2600); return true; };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life && m.kind !== 'tick').map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -928,6 +942,8 @@ export function Globe3D() {
   onLifeRef.current = x => openLife(x);
   useEffect(() => { api.current?.life(chosen ? chosen.id : null); }, [chosen]);
   useEffect(() => { if (info || (pick && !('town' in pick))) setLv([]); }, [info, pick]);
+  // the family trees are fetched when the first animal's card opens (the card says which tree it hangs on)
+  useEffect(() => { if (!trees && top && top.k !== 'list') loadTrees().then(setTrees).catch(() => { /* the card works without it */ }); }, [top, trees]);
   const lifeNow = life ? life.filter(x => alive(x, t)).length : null;
   const banner = t > 1800 ? (t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten; there was liquid water by 4.4 billion years ago.']
     : ['Nobody knows where the land was', 'The oldest map of the continents begins 1.8 billion years ago. The globe shows only the sea.']) : null;
@@ -948,11 +964,17 @@ export function Globe3D() {
 
   const moments = <div className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
     onClick={() => { if (playing) togglePlay(); liveRef.current = false; setT(m.t); }}>{m.label}</button>)}</div>;
+  if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
+    <span className="g3-kicker">Before Us · the living globe</span>
+    <h1>This browser cannot draw the living globe</h1>
+    <p>The globe is drawn with WebGL 2, which is turned off or missing here. The same evidence is drawn in the other views.</p>
+    <p className="g3-views"><a className="g3-back" href={CLASSIC}>Classic view</a><a className="g3-back" href={'#/at/' + t}>The drawn globe</a></p></div></div>;
   return <div className="g3">
     <div ref={host} className="g3-host" />
     <header className="g3-head">
-      <a className="g3-back" href={'#/at/' + t}>← The atlas’s globe</a>
-      <div className="g3-when"><span className="g3-kicker">The living globe · a first look</span>
+      <nav className="g3-views" aria-label="Other views"><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
+        <a className="g3-back" href={'#/at/' + t} title="This moment on the atlas map’s own globe, with its paintings">The drawn globe</a></nav>
+      <div className="g3-when"><span className="g3-kicker">Before Us · the living globe</span>
         <h1>{timeWords(t)}</h1>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
         {clim && clim.T != null && Math.abs(clim.t - t) < 1e-9 && <button className="g3-clim" aria-expanded={climOpen} onClick={() => setClimOpen(o => !o)}>
           {clim.t > 0 ? <>About {Math.round(clim.T)} °C, {warmer(clim.T)}</> : <>About {GLOBE.climate.today} °C on average</>}{clim.sl != null && clim.sl <= -10 ? ` · the sea ${-Math.round(clim.sl)} m lower` : clim.sl != null && clim.sl >= 4 ? ` · the sea ${Math.round(clim.sl)} m higher` : ''}
@@ -977,8 +999,13 @@ export function Globe3D() {
     </nav>
     <div className="g3-right">
     {top && top.k === 'list' && <LifeList t={t} all={life} onPick={x => openLife(x)} onClose={() => setLv([])} />}
-    {top && top.k === 'card' && <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
-      onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)} />}
+    {top && top.k === 'card' && (() => { const tr = life && trees ? treeOf(top.x, trees, life) : null;
+      return <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
+        tree={tr} onTree={tr ? () => setLv(v => [...v, { k: 'tree', id: tr[0].id, sel: top.x.id }]) : undefined}
+        onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)} />; })()}
+    {top && top.k === 'tree' && life && trees && trees.some(k => k.id === top.id) && <TreeView key={top.id} tree={trees.find(k => k.id === top.id)!} trees={trees} all={life} t={t} sel={top.sel}
+      onTree={id => setLv(v => [...v.slice(0, -1), { k: 'tree', id, sel: top.sel }])} onPick={x => openLife(x)}
+      onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} />}
     {top && top.k === 'branch' && life && <Branch path={top.path} all={life} t={t} sel={lv.slice().reverse().find(v => v.k === 'card') && (lv.slice().reverse().find(v => v.k === 'card') as { x: Life }).x.id}
       onPick={x => openLife(x)} onBranch={path => setLv(v => [...v.slice(0, -1), { k: 'branch', path }])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} />}
     {stats && stats.deep && (layers.plates || layers.motion || layers.fossils || layers.rocks) && <div className="g3-legend"><p>Before 540 million years ago this globe has only the plate model’s land: no plate blocks, motion, fossil finds or climate rocks are drawn.</p></div>}
@@ -1014,7 +1041,7 @@ export function Globe3D() {
         <h2>{pick.place.title}</h2>
         <p className="when">{timeWords(pick.place.t)}{pick.place.where ? ' · ' + pick.place.where : ''}</p>
         <p>{pick.place.text}</p>
-        <a className="go" href={pick.place.href}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
+        <a className="go" href={pick.place.href} onClick={e => { const P = pick.place; if (P.href.startsWith('#/site') && api.current?.enter(P)) { e.preventDefault(); setPick(null); } }}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
       </> : 'empire' in pick ? (() => { const e = pick.empire, now = t <= HIST_T ? stageAt(e, yearOf(t)) : null; return <>
         <h2><i className="g3-sw" style={{ background: e.color }} />{e.name}</h2>
         <p className="when">{e.kind} · {fmtYear(e.from)} to {e.to >= NOW_YEAR ? 'today' : fmtYear(e.to)}</p>
@@ -1176,7 +1203,9 @@ export function Globe3D() {
       <p><b>Life</b> is this atlas’s animal cards, the same as on its map: each pin is a place where an animal alive at this moment was found,
         tied to its plate and carried to where that ground lay. The list puts the best known first (the most finds in the Paleobiology
         Database for the length of its life), and each card says how we know, what is still argued, and the papers. A branch of the family
-        shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The outlines are from
+        shows every member on the cards against time; it is the atlas’s selection, not every animal that lived. The family trees are the
+        atlas map’s, with the papers they follow listed under each; a branch’s time comes from the animals on it in this atlas, so the
+        branch itself can be older than its oldest card. The outlines are from
         PhyloPic, each credited on its card; some are a relative’s, and the card says so.</p>
       <p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. Its dotted path is where the plate
         model puts that ground every million years, measured against the deep Earth as the model sets it out, so the distance it gives is
