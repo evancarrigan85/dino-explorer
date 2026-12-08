@@ -97,7 +97,11 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const papersOf = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, y: r.year, t: r.title, d: r.doi }));
   const sparks = SPARKS.map(([lat, lon, from, to, kind, r, name, note, ev]) => ({ lat, lon, from, to, kind, r, name, note, ev, papers: papersOf('n:' + ev) }));
   const bad = sparks.filter(s => !s.papers.length).map(s => s.name); if (bad.length) { console.error('PROBLEMS: eruptions or impacts with no verified papers: ' + bad.join(', ')); process.exit(1); }
-  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks }));
+  // the towns of “Where was my town?” (app.js CITIES), so the living globe offers the same places
+  const cm = rd('app.js').match(/const CITIES = (\([\s\S]*?\))\s*\.split\(';'\)/); if (!cm) { console.error('PROBLEMS: app.js has no CITIES list'); process.exit(1); }
+  const towns = new Function('return ' + cm[1])().split(';').map(x => { const [n, a, b] = x.split(','); return [n, +a, +b]; });
+  if (towns.some(([n, a, b]) => !n || !(Math.abs(a) <= 90) || !(Math.abs(b) <= 180))) { console.error('PROBLEMS: a town with no name or place'); process.exit(1); }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');

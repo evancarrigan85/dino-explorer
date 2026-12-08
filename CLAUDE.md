@@ -381,7 +381,14 @@ builds, passes the checks and has been looked at.
   blocks (`globeCells().fam`), each tinted, a seam where two meet; motion arrows are each block's next million years (`V`, cm a year);
   fossil finds are `pbSlice(t)` placed where they lay; ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
-  forest, rock and ice each take the light their own way. It asks for frames only while something moves; test hooks
+  forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
+  `setMarks`/`placeMarks`): the continents and oceans of each age from `content/globe.json` (as the home's map), the painted places
+  (the site scenes and the period paintings with an `at`, within 10% of their age) and every eruption and impact during its span, each
+  attached to its plate with `W.attach` and carried with `W.locate`; a place's card opens its painting, a spark's names its papers. A
+  moment with `aim` turns to its event (the asteroid to Chicxulub). **Where was my town?** (`setTown`, the towns of `app.js` CITIES exported into
+  `globe.json`): a place of today attached at 540 Ma and located every million years — a dotted path, gold where it had been by the moment,
+  pale where it was going; the card gives where it lay, the ground there then, and how far the plate has carried it since; any tapped
+  place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`. It asks for frames only while something moves; test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`. Headless Chromium draws it in software: give checks minutes.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;

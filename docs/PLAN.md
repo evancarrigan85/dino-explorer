@@ -16,7 +16,9 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 sheets and sea level, the polar caps by age, today's measured landscapes for the present, under a sun and a thin sky; six moments
 and a slider, 540 Ma to today. Then a working model (Evan: “really functioning model with real plates and layers … and materials”): layer
 switches, the plate model's blocks and seams, where each was heading (cm a year), the fossil finds of the moment, ▶ through time,
-a card for any place tapped, materials by ground. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything. Next, if he
+a card for any place tapped, materials by ground. Then (“proceed to build it out”) the atlas's names and places on it: continents and oceans of
+each age, the paintings' real places (each opens its painting), every eruption and impact with its papers. And “Where was my town?”: a town's ground followed back
+over 540 million years, with what lay there and how far the plate carried it. Shown to Evan beside the 2D globe for a verdict before it replaces or joins anything. Next, if he
 likes it: labels and pins on it (the engine's names and sites), the step into a site, a phone speed budget measured on a real
 phone, and sharper coasts and colour (the colours are 1° cells spread out; only the coast mask is fine).
 

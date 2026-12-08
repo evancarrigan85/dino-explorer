@@ -294,22 +294,52 @@ srv.listen(0, '127.0.0.1', async () => {
         return { scand21: at(i21, 64, 15), canada21: at(i21, 58, -90), scand0: at(i0, 64, 15), cells: c66 && c66.n, noCap252: c66 && W.globeCells(66).caps.s === 0 }; });
       ev.cap300 = await p.waitForFunction(() => { const c = window.WorldMap.globeCells(300); return c && c.caps.s; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
       ok('the living globe takes its ice from the atlas’s records: the ice sheets over Scandinavia and Canada 21,000 years ago, none on Scandinavia today, no polar cap at 66 million years ago, the Late Paleozoic cap at 300', ev.scand21 > 150 && ev.canada21 > 150 && ev.scand0 === 0 && ev.cells > 10000 && ev.noCap252 && ev.cap300 > 30, JSON.stringify(ev));
+      // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
+      const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
+      ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
+      await p.locator('button.g3-mk', { hasText: 'Chicxulub impact' }).click();
+      const pk = await p.locator('.g3-pick').innerText().catch(() => ''), doi = await p.locator('.g3-pick .src a').first().getAttribute('href').catch(() => '');
+      ok('the living globe: an impact’s card says what it was, when, and the paper that dates it', /An impact/.test(pk) && /million years ago/.test(pk) && /How we know/.test(pk) && /^https:\/\/doi\.org\/10\./.test(doi || ''), pk.replace(/\s+/g, ' ').slice(0, 200));
+      await p.locator('.g3-pick .x').click();
+      await p.locator('.g3-layers button', { hasText: /^Names$/ }).click(); await p.waitForTimeout(300);
+      const off = await p.evaluate(() => window.__globe3d.marks());
+      ok('the living globe: the Names switch takes the names away and leaves the places', !off.shown.includes('North America') && off.shown.includes('Chicxulub impact'), JSON.stringify(off.shown));
+      await p.locator('.g3-layers button', { hasText: /^Names$/ }).click();
       // a working model: the plate model's blocks, where they were heading, the fossil finds of the moment, and a card for any place
       for (const w of ['Plates', 'Plate motion', 'Fossil finds']) await p.locator('.g3-layers button', { hasText: new RegExp('^' + w + '$') }).click();
       const mk = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.finds > 0 && m; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
       const legend = await p.locator('.g3-legend').innerText().catch(() => '');
       ok('the living globe as a model: the plate model’s blocks 66 million years ago, where each was heading (India fastest, over 10 cm a year), the fossil finds of the moment where they lay, each named in the legend',
         mk && mk.plates > 20 && mk.arrows > 100 && mk.fastest > 10 && mk.fastest < 30 && mk.finds > 100 && /blocks of the plate model/.test(legend) && /cm a year/.test(legend) && /Paleobiology Database/.test(legend), JSON.stringify(mk) + ' ' + legend.slice(0, 120));
-      let card = '';
-      for (const [fx, fy] of [[0.58, 0.45], [0.5, 0.4], [0.62, 0.35], [0.55, 0.55], [0.45, 0.5]]) {
-        const bx = await p.locator('.g3-host canvas').boundingBox(); await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), [bx.width * fx, bx.height * fy]);
-        card = await p.locator('.g3-info').innerText({ timeout: 5000 }).catch(() => ''); if (/Block \d+/.test(card)) break; }
+      const lp = await p.evaluate(() => window.__globe3d.landPoint());
+      if (lp) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), lp);
+      await p.waitForFunction(() => /Block \d+/.test((document.querySelector('.g3-info') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {});
+      const card = await p.locator('.g3-info').innerText().catch(() => '');
       ok('the living globe: a tap on land or shelf says where that ground lay and lies today, its height and source, its plate block and speed, and its fossil finds',
         /today this ground is at/.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
+      // “Where was my town?”: follow the ground just tapped, then choose a town; its pin, its path over 540 million years and its card
+      await p.locator('.g3-info .link', { hasText: 'Follow this ground' }).click();
+      const fol = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe: a tapped place’s ground can be followed through time', fol && fol.name === 'This ground' && fol.steps > 400 && /This ground, 66 million years ago/.test(await p.locator('.g3-towncard').innerText().catch(() => '')), JSON.stringify(fol));
+      await p.locator('.g3-townbtn').click(); await p.locator('.g3-town input').fill('Toronto'); await p.keyboard.press('Enter');
+      await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town.name === 'Toronto'; }, null, { timeout: 30000 }).catch(() => {});
+      const tc = await p.locator('.g3-towncard').innerText().catch(() => ''), tm = await p.evaluate(() => window.__globe3d.marks()), kept = await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'));
+      ok('the living globe: Where was my town? puts a pin on Toronto where its ground lay 66 million years ago, draws its path over 540 million years, says how far the plate has carried it and from what evidence, and remembers it on this device',
+        tm.town && tm.town.name === 'Toronto' && tm.town.steps > 500 && tm.places.includes('Toronto') && /Toronto, 66 million years ago/.test(tc) && /Today at 44°N, 79°W/.test(tc) && /carried it about [\d,]+ km/.test(tc)
+        && /Scotese/.test(tc) && /Merdith/.test(tc) && /Toronto/.test(kept || ''), tc.replace(/\s+/g, ' ').slice(0, 300));
+      await p.locator('.g3-townbtn').click(); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click();
+      ok('the living globe: the town’s pin can be taken away, and is forgotten', !(await p.evaluate(() => window.__globe3d.marks())).town && !(await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'))));
       await p.locator('.g3-play').click();
       const moved = await p.waitForFunction(() => window.__globe3d.t() < 65, null, { timeout: 120000 }).then(() => true, () => false);
       await p.locator('.g3-play').click();
       ok('the living globe: ▶ runs the plates towards today, and pauses', moved && await p.locator('.g3-play').getAttribute('aria-pressed') === 'false');
+      await p.locator('.g3-moments button', { hasText: 'The Cambrian' }).click();
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 500, null, { timeout: 240000 }).catch(() => {});
+      const cam = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('the Burgess Shale sea') && m; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
+      await p.locator('button.g3-mk', { hasText: 'the Burgess Shale sea' }).click({ timeout: 10000 }).catch(() => {});
+      const bc = await p.locator('.g3-pick').innerText().catch(() => ''), go = await p.locator('.g3-pick .go').getAttribute('href').catch(() => '');
+      ok('the living globe: the Cambrian painting’s place is on the globe at its time, with the land of the time named, and opens the painting', cam.places.includes('the Burgess Shale sea') && cam.names.includes('Gondwana') && !cam.names.includes('Africa')
+        && /British Columbia/.test(bc) && go === '#/events/period-cambrian', JSON.stringify({ places: cam.places, names: cam.names }) + ' ' + go);
       await p.locator('.g3-moments button', { hasText: 'Today' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       ok('the living globe: a moment turns the clock to it and keeps it in the address', await p.locator('.g3-when h1').innerText() === 'Today' && /#\/globe3d\/0$/.test(await p.evaluate(() => location.hash)));

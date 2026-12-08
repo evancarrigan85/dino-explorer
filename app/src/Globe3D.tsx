@@ -10,18 +10,23 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
+import sitesJson from './content/sites.json';
+import eventsJson from './content/events.json';
+import globeJson from './content/globe.json';
+import type { Site } from './types';
+import type { PaintedEvent } from './EventsView';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EXAG = 22;                                         // heights drawn 22 times taller than they are (said on the page)
-const MOMENTS: { t: number; label: string; at?: [number, number] }[] = [
+const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }[] = [   // aim: turn to that eruption or impact, where it lay then
   { t: 0, label: 'Today' },
   { t: 0.021, label: 'The Ice Age', at: [50, -35] },
-  { t: 66, label: 'The asteroid' },
-  { t: 200, label: 'Pangaea splits' },
+  { t: 66, label: 'The asteroid', aim: 'Chicxulub impact' },
+  { t: 200, label: 'Pangaea splits', aim: 'Central Atlantic eruptions' },
   { t: 252, label: 'Pangaea' },
-  { t: 500, label: 'The Cambrian' },
+  { t: 500, label: 'The Cambrian', aim: 'the Burgess Shale sea' },
 ];
 // land before recorded history: the atlas's sketch of climate belts (engine hxState), in the colours of land seen from space
 const LOOK: Record<string, [number, number, number]> = {
@@ -31,11 +36,34 @@ const LOOK: Record<string, [number, number, number]> = {
 // today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
 const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861', 4: '#d4b27c', 5: '#3a5a2b', 6: '#6f7444', 7: '#2f432c', 8: '#8a8672', 9: '#eef3f6' };
 
+// the atlas's own names and places: continents and oceans of each age, the painted places (a fossil site, a real place in each
+// period, how a landscape was made) and every great eruption and impact, each with its papers — all carried on their plates
+interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
+const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
+  superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][] };
+interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string }
+const PLACES: Place[] = [
+  ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where })),
+  ...(eventsJson as unknown as (PaintedEvent & { at?: [number, number]; place?: string })[]).filter(e => e.at && e.kind !== 'extinction')   // an extinction's place is its eruption or impact
+    .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
+];
+type Pick = { place: Place } | { spark: Spark } | { town: true };
+// “Where was my town?”: a place on today's map, carried back on its plate (as the atlas map's pin), its path through time, and what lay there
+interface Town { name: string; lat: number; lon: number }
+interface TownCard { name: string; t: number; then: [number, number] | null; today: [number, number]; km: number; ground: string; known: boolean }
+const TOWN_KEY = 'beforeus.globe3d.town';
+const savedTown = (): Town | null => { try { const v = JSON.parse(localStorage.getItem(TOWN_KEY) || 'null'); return v && typeof v.lat === 'number' && typeof v.lon === 'number' ? v : null; } catch { return null; } };
+const kmBetween = (a: THREE.Vector3, b: THREE.Vector3) => Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * 6371;
+const near = (P: Place, t: number) => Math.abs(P.t - t) <= Math.max(0.1 * P.t, 0.006);
+const during = (s: Spark, t: number) => { const pad = 0.02 * t + 0.0001; return t <= s.from + pad && t >= s.to - pad; };
+const spanWords = (s: Spark) => { const w = (x: number) => x < 0.0117 ? `${Math.round(x * 1e6).toLocaleString('en')} years ago` : x < 1 ? `${Math.round(x * 1000).toLocaleString('en')} thousand years ago` : `${+x.toFixed(x < 10 ? 2 : 1)} million years ago`;
+  return s.from - s.to < 0.0001 ? w((s.from + s.to) / 2) : `From ${w(s.from).replace(/ ago$/, '')} to ${w(s.to)}`; };
+
 const GW = 720, GH = 360;
-interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; ice: boolean; sky: boolean }
+interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
   cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number }
-const LAYER_WORDS: [keyof Layers, string][] = [['relief', 'Relief'], ['plates', 'Plates'], ['motion', 'Plate motion'], ['fossils', 'Fossil finds'], ['ice', 'Ice'], ['sky', 'Sky']];
+const LAYER_WORDS: [keyof Layers, string][] = [['names', 'Names'], ['places', 'Places'], ['relief', 'Relief'], ['plates', 'Plates'], ['motion', 'Plate motion'], ['fossils', 'Fossil finds'], ['ice', 'Ice'], ['sky', 'Sky']];
 const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 const deg = (v: number, pos: string, neg: string) => Math.abs(Math.round(v)) + '°' + (v >= 0 ? pos : neg);
 function evenPoles(cv: HTMLCanvasElement) {             // a canvas layer's rows within 1.5° of a pole, each made its own average
@@ -270,9 +298,10 @@ export function Globe3D() {
   const host = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(540, +m[1]) : 66; });
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState(false), [ms, setMs] = useState<number | null>(null);
-  const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void } | null>(null);
-  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, ice: true, sky: true });
-  const [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
+  const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void } | null>(null);
+  const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
+  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, ice: true, sky: true, names: true, places: true });
+  const [pick, setPick] = useState<Pick | null>(null), [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
   const setTRef = useRef(setT); setTRef.current = setT;
   useEffect(() => { document.title = 'Before Us — the living globe'; }, []);
@@ -342,16 +371,93 @@ export function Globe3D() {
     const finds = new THREE.Points(new THREE.BufferGeometry(), findMat); finds.visible = false; finds.renderOrder = 3; scene.add(finds);
     const setFinds = (b: Built) => {
       const F = b.finds ? [...b.finds.values()] : [], pos = new Float32Array(F.length * 3), col = new Float32Array(F.length * 3), sz = new Float32Array(F.length);
+      const crowd = Math.max(0.45, Math.min(1, Math.sqrt(1500 / Math.max(1, F.length))));   // many finds: each point smaller, so the land still shows
       F.forEach((f, j) => { const i = f.i, e = b.E[i]; const r = lift(e === e ? e : 0) + 0.002;
         pos.set([b.P[i * 3] * r, b.P[i * 3 + 2] * r, -b.P[i * 3 + 1] * r], j * 3);
         const c = f.sea >= f.coast && f.sea >= f.land ? [0.45, 0.72, 1.0] : f.coast >= f.land ? [0.45, 1.0, 0.78] : [1.0, 0.76, 0.36];
-        col.set(c, j * 3); sz[j] = 3.5 + 4.5 * Math.log10(1 + f.n); });
+        col.set(c, j * 3); sz[j] = (3.5 + 4.5 * Math.log10(1 + f.n)) * crowd; });
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aColor', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
       finds.geometry.dispose(); finds.geometry = g;
     };
-    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, ice: true, sky: true };
+    // names and places: words and buttons over the canvas, each tied to its plate and placed after every frame
+    const overlay = document.createElement('div'); overlay.className = 'g3-marks'; el.appendChild(overlay);
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'place' | 'spark' | 'town' | 'tick'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string };
+    let marks: Mark[] = []; const attached = new Map<string, unknown>();
+    const att = (key: string, lat: number, lon: number, age: number) => { let a = attached.get(key); if (!a) attached.set(key, a = W.attach(lat, lon, age)); return a; };
+    const vOf = (lon: number, lat: number) => { const D = Math.PI / 180; return new THREE.Vector3(Math.cos(lat * D) * Math.cos(lon * D), Math.sin(lat * D), -Math.cos(lat * D) * Math.sin(lon * D)); };
+    const cellOf = (b: Built, v: THREE.Vector3) => { const lat = Math.asin(Math.max(-1, Math.min(1, v.y))) * 180 / Math.PI, lon = Math.atan2(-v.z, v.x) * 180 / Math.PI;
+      return b.cellAt[Math.min(GH - 1, Math.max(0, Math.floor((lat + 90) * 2))) * GW + ((Math.floor((lon + 180) * 2) % GW) + GW) % GW]; };
+    const slerp = (a: THREE.Vector3, c: THREE.Vector3, k: number) => { const w = Math.acos(Math.max(-1, Math.min(1, a.dot(c)))); if (w < 1e-6) return a.clone();
+      return a.clone().multiplyScalar(Math.sin((1 - k) * w) / Math.sin(w)).add(c.clone().multiplyScalar(Math.sin(k * w) / Math.sin(w))); };
+    const setMarks = (b: Built) => {
+      overlay.textContent = ''; const t = b.t, list: Omit<Mark, 'el' | 'w' | 'h'>[] = [];
+      const lifted = (v: THREE.Vector3) => { const i = cellOf(b, v), e = i >= 0 ? b.E[i] : 0; return v.clone().multiplyScalar(lift(e === e ? e : 0) + 0.004); };
+      if (here) { const ll = W.locate(here.at, t); if (ll) list.push({ kind: 'town', text: here.name, p: lifted(vOf(ll[0], ll[1])), pick: { town: true } });
+        for (const [age, v] of here.trail) if (age > 0 && age % 100 === 0 && Math.abs(age - t) > 12) list.push({ kind: 'tick', text: age + ' million years ago', p: v.clone().multiplyScalar(1.012) }); }
+      for (const P of PLACES) if (near(P, t)) { const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), t); if (ll) list.push({ kind: 'place', text: P.title.replace(/^The [A-Z][a-z]+: /, ''), p: lifted(vOf(ll[0], ll[1])), pick: { place: P } }); }
+      GLOBE.sparks.forEach((x, j) => { if (!during(x, t)) return; const ll = W.locate(att('s:' + j, x.lat, x.lon, (x.from + x.to) / 2), t);
+        if (ll) list.push({ kind: 'spark', text: x.name, p: lifted(vOf(ll[0], ll[1])), pick: { spark: x }, fx: x.kind }); });
+      for (const [text, lat, lon, from, to, size] of GLOBE.labels) { if (t > from || t < to) continue; const ll = W.locate(att('l:' + text + from, lat, lon, from), t); if (!ll) continue;
+        const v = vOf(ll[0], ll[1]); if (cellOf(b, v) < 0) continue; list.push({ kind: 'land', text, p: lifted(v), size }); }
+      for (const [text, a, c, from, to, min, k] of GLOBE.oceans) { if (t > from || t < to) continue;
+        const la = W.locate(att('o:' + text + 'a', a[0], a[1], from), t), lc = W.locate(att('o:' + text + 'b', c[0], c[1], from), t); if (!la || !lc) continue;
+        const va = vOf(la[0], la[1]), vc = vOf(lc[0], lc[1]); if (Math.acos(Math.max(-1, Math.min(1, va.dot(vc)))) * 180 / Math.PI < (min || 14)) continue;
+        const v = slerp(va, vc, k ?? 0.5).normalize(), i = cellOf(b, v); if (i >= 0 && b.E[i] > 0) continue; list.push({ kind: 'ocean', text, p: v.multiplyScalar(1.012) }); }
+      for (const [text, from, to] of GLOBE.superocean) if (t <= from && t > to) list.push({ kind: 'super', text, p: b.centre.clone().normalize().multiplyScalar(-1.012) });
+      marks = list.map(m => { const e = document.createElement(m.pick ? 'button' : 'span'); e.className = 'g3-mk ' + m.kind + (m.fx ? ' ' + m.fx : '') + (m.size && m.size >= 15 ? ' big' : '');
+        if (m.pick) { e.innerHTML = '<i></i>'; e.append(m.text); e.setAttribute('aria-label', m.text + ': what is known'); const pk = m.pick;
+          e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); }); }
+        else e.textContent = m.text;
+        e.style.visibility = 'hidden'; overlay.appendChild(e); return { ...m, el: e, w: 0, h: 0 }; });
+      for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
+    };
+    const placeMarks = () => {
+      const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [];
+      for (const m of marks) {
+        const on = m.kind === 'town' || m.kind === 'tick' || (m.pick ? L.places : L.names), facing = m.p.clone().normalize().dot(cam.clone().sub(m.p).normalize());
+        if (!on || facing < 0.15) { m.el.style.visibility = 'hidden'; continue; }
+        const q = m.p.clone().project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
+        const x0 = m.pick ? x - 7 : x - m.w / 2, y0 = y - m.h / 2, bx: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + m.w + 2, y0 + m.h + 1];
+        if (boxes.some(o => bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1])) { m.el.style.visibility = 'hidden'; continue; }
+        boxes.push(bx); m.el.style.visibility = 'visible'; m.el.style.opacity = String(Math.min(1, (facing - 0.15) / 0.3));
+        m.el.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
+      }
+    };
+    // the town's path: a dotted line from 540 million years ago to today, gold where it had already been by the moment shown, pale where it was still to go
+    const trailMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { uT: { value: 0 }, uSize: { value: 2.6 * renderer.getPixelRatio() } },
+      vertexShader: `attribute float aAge; varying float vAge; varying float vFace; uniform float uSize;
+        void main() { vAge = aAge; vec4 wp = modelMatrix * vec4(position, 1.0); vFace = dot(normalize(wp.xyz), normalize(cameraPosition - wp.xyz)); gl_PointSize = uSize; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `varying float vAge; varying float vFace; uniform float uT;
+        void main() { if (vFace < 0.0) discard; vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard;
+          float past = step(uT - 0.001, vAge); vec3 c = mix(vec3(0.7, 0.85, 1.0), vec3(1.0, 0.8, 0.42), past);
+          gl_FragColor = vec4(c, mix(0.4, 0.95, past) * smoothstep(0.0, 0.25, vFace) * smoothstep(1.0, 0.4, r)); }` });
+    const trail = new THREE.Points(new THREE.BufferGeometry(), trailMat); trail.renderOrder = 4; trail.visible = false; scene.add(trail);
+    let here: { name: string; lat: number; lon: number; at: unknown; trail: [number, THREE.Vector3][] } | null = null;
+    const townCardOf = (b: Built) => { if (!here) return null; const ll = W.locate(here.at, b.t); let km = 0, prev: THREE.Vector3 | null = null;
+      for (const [age, v] of here.trail) { if (age > b.t) break; if (prev) km += kmBetween(prev, v); prev = v; }   // the path from now back to the moment, step by step
+      let ground = 'Not on this map', known = false;
+      if (ll) { const v = vOf(ll[0], ll[1]), i = cellOf(b, v); known = i >= 0;
+        if (i < 0) ground = 'Open ocean: the deep sea floor is not on the plates';
+        else { const e = b.E[i]; ground = e !== e ? 'Not known' : b.U[i] ? (e < 0 ? 'Under the sea, depth not known' : 'Land, height not known')
+          : e < 0 ? `Under the sea, about ${Math.abs(Math.round(e / 10) * 10).toLocaleString('en')} m deep` : `Land, about ${Math.round(e / 10) * 10 < 10 ? 'at sea level' : (Math.round(e / 10) * 10).toLocaleString('en') + ' m above the sea of the time'}`; } }
+      return { name: here.name, t: b.t, then: ll ? [ll[1], ll[0]] as [number, number] : null, today: [here.lat, here.lon] as [number, number], km: Math.round(km / 10) * 10, ground, known }; };
+    const setTown = (x: Town | null, turnTo = false) => {
+      if (!x) { here = null; trail.visible = false; setTownCard(null); if (cur) setMarks(cur); kick(200); return; }
+      const at = W.attach(x.lat, x.lon, 540), pts: [number, THREE.Vector3][] = [];
+      for (let age = 0; age <= 540; age += 1) { const ll = W.locate(at, age); if (ll) pts.push([age, vOf(ll[0], ll[1])]); }
+      here = { ...x, at, trail: pts };
+      const pos = new Float32Array(pts.length * 3), ag = new Float32Array(pts.length);
+      pts.forEach(([age, v], j) => { pos.set([v.x * 1.012, v.y * 1.012, v.z * 1.012], j * 3); ag[j] = age; });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aAge', new THREE.BufferAttribute(ag, 1));
+      trail.geometry.dispose(); trail.geometry = g; trail.visible = true;
+      if (cur) { setMarks(cur); setTownCard(townCardOf(cur));
+        const m = marks.find(k => k.kind === 'town'); if (turnTo && m) { controls.autoRotate = false; const d = camera.position.length();
+          turn = { a: camera.position.clone().normalize(), b: m.p.clone().normalize().add(new THREE.Vector3(0, 0.1, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1400, d }; } }
+      kick(1500);
+    };
+    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, ice: true, sky: true, names: true, places: true };
     const applyLayers = (l: Layers) => { L = l; U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0;
-      atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; if (cur) setArrows(cur); kick(300); };
+      atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = l.fossils; if (cur) setArrows(cur); if (!l.places) setPick(null); kick(300); };
 
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number } | null = null;
     const touched = { v: false };
@@ -365,7 +471,7 @@ export function Globe3D() {
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
       U.uSun.value.copy(f).multiplyScalar(0.42).addScaledVector(r, -0.78).addScaledVector(u, 0.42).normalize();
       U.uCam.value.copy(camera.position);
-      renderer.render(scene, camera);
+      renderer.render(scene, camera); placeMarks();
       if (fade || turn || controls.autoRotate || now < until) raf = requestAnimationFrame(frame);
     };
     const kick = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
@@ -405,12 +511,12 @@ export function Globe3D() {
         setMs(Math.round(performance.now() - t0));
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
-        const old = cur; cur = b; setArrows(b); setFinds(b); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null);
+        const old = cur; cur = b; trailMat.uniforms.uT.value = b.t; setArrows(b); setFinds(b); setMarks(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && 'town' in p ? p : null);
         setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl]) x?.dispose(); }, 1200);
         // turn to the land of the moment, unless the reader has already taken hold of the globe
-        const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6 && m.at), ll = mo && mo.at, D = Math.PI / 180;
-        const aim = ll ? new THREE.Vector3(Math.cos(ll[0] * D) * Math.cos(ll[1] * D), Math.sin(ll[0] * D), -Math.cos(ll[0] * D) * Math.sin(ll[1] * D)) : b.centre.clone().add(new THREE.Vector3(0, 0.25, 0));
-        if (!touched.v && !fast) { const d = camera.position.length(), a = camera.position.clone().normalize(), bb = aim.normalize();
+        const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6), ll = mo && mo.at, D = Math.PI / 180, toward = (mo && mo.aim && marks.find(m => m.text === mo.aim)) || marks.find(m => m.kind === 'town');
+        const aim = toward ? toward.p.clone().normalize().add(new THREE.Vector3(0, 0.12, 0)) : ll ? new THREE.Vector3(Math.cos(ll[0] * D) * Math.cos(ll[1] * D), Math.sin(ll[0] * D), -Math.cos(ll[0] * D) * Math.sin(ll[1] * D)) : b.centre.clone().add(new THREE.Vector3(0, 0.25, 0));
+        if ((!touched.v || (toward && toward.kind === 'town')) && !fast) { const d = camera.position.length(), a = camera.position.clone().normalize(), bb = aim.normalize();
           turn = { a, b: bb, from: performance.now(), dur: reduceMotion() ? 1 : 1600, d }; }
         kick(fast ? 400 : 1600);
         busy = false; if (want !== target) show(want, quick);
@@ -428,7 +534,7 @@ export function Globe3D() {
     let down: [number, number, number] | null = null;
     renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
     renderer.domElement.addEventListener('pointerup', e => {
-      if (!down || !cur || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || performance.now() - down[2] > 600) { down = null; return; } down = null; pickAt(e.clientX, e.clientY); });
+      if (!down || !cur || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || performance.now() - down[2] > 600) { down = null; return; } down = null; setPick(null); pickAt(e.clientX, e.clientY); });
     const pickAt = (cx: number, cy: number) => { if (!cur) return;
       const r = renderer.domElement.getBoundingClientRect(), ray = new THREE.Raycaster();
       ray.setFromCamera(new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1), camera);
@@ -445,10 +551,16 @@ export function Globe3D() {
       setInfo({ lat, lon, t: b.t, cell: i, today: [b.LA[i], b.LO[i]], e: b.E[i], unknown: !!b.U[i], fam: b.fam[i], cm, heading: cm < 0.05 ? null : COMPASS[((Math.round(ang / 45) % 8) + 8) % 8],
         finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice });
     };
-    api.current = { show, layers: applyLayers };
+    api.current = { show, layers: applyLayers, town: setTown };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
-    loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, plates: cur?.plates, fastest: cur?.fastest }),
+    loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
+      ready: () => !!cur && !fade, t: () => cur?.t, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && m.kind !== 'tick').map(m => m.text), places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, plates: cur?.plates, fastest: cur?.fastest }),
+      // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
+      landPoint: () => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(); let best: [number, number] | null = null, bd = 1e9;
+        for (let i = 0; i < cur.E.length; i += 3) { if (!(cur.E[i] > 300) || cur.U[i]) continue;
+          const v = new THREE.Vector3(cur.P[i * 3], cur.P[i * 3 + 2], -cur.P[i * 3 + 1]), f = v.dot(camera.position.clone().normalize()); if (f < 0.8) continue;
+          const q = v.clone().multiplyScalar(lift(cur.E[i])).project(camera), x = (q.x + 1) / 2 * r.width, y = (1 - q.y) / 2 * r.height, d = -f; if (d < bd) { bd = d; best = [x, y]; } }
+        return best; },
       tapAt: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(); pickAt(r.left + x, r.top + y); },
       // one frame drawn now and read back: how much of the picture is lit Earth, and its mean colour (0–255)
       probe: () => { frame(performance.now()); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
@@ -458,11 +570,14 @@ export function Globe3D() {
       snap: () => { frame(performance.now()); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
     }; })
       .catch(() => setStatus('The globe could not load.'));
-    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; cancelAnimationFrame(raf); overlay.remove(); trail.geometry.dispose(); trailMat.dispose(); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => { api.current?.layers(layers); }, [layers]);
+  const chooseTown = (x: Town | null) => { setTownState(x); setTownAsk(false); try { if (x) localStorage.setItem(TOWN_KEY, JSON.stringify(x)); else localStorage.removeItem(TOWN_KEY); } catch { /* remembered on this device only, when it can be */ }
+    api.current?.town(x, true); setInfo(null); setPick(x ? { town: true } : null); };
+  const townFrom = (v: string) => { const n = v.trim().toLowerCase(), f = GLOBE.towns.find(([name]) => name.toLowerCase() === n); if (f) chooseTown({ name: f[0], lat: f[1], lon: f[2] }); };
   const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
   useEffect(() => { if (!playRef.current.on) api.current?.show(t); try { history.replaceState(null, '', '#/globe3d/' + t); } catch { /* the address is a convenience */ } }, [t]);
   const sliceWords = (s0: number) => s0 < 3 ? 'the last 2.5 million years' : `rocks ${Math.max(0, s0 - 2.5)}–${s0 + 2.5} million years old`;
@@ -483,6 +598,7 @@ export function Globe3D() {
         <input type="range" min={0} max={540} step={1} value={Math.round(t)} aria-label="Time, in millions of years ago" onChange={e => { if (playing) togglePlay(); setT(+e.target.value); }} style={{ direction: 'rtl' }} />
         <span>Today</span></div>
       <div className="g3-row"><div className="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.map(([k, w]) => <button key={k} aria-pressed={layers[k]} onClick={() => setLayers(l => ({ ...l, [k]: !l[k] }))}>{w}</button>)}</div>
+      <button className="g3-townbtn" onClick={() => setTownAsk(a => !a)} aria-expanded={townAsk}><i />{town ? town.name : 'Where was my town?'}</button>
       <button className="g3-about" onClick={() => setAbout(a => !a)} aria-expanded={about}>How this globe is made</button></div>
     </nav>
     <div className="g3-right">
@@ -491,6 +607,38 @@ export function Globe3D() {
         {layers.motion && <p><i className="sw mo" />Where the plates were heading over the next million years; the fastest here {stats.fastest.toFixed(1)} cm a year. Fingernails grow a few cm a year.</p>}
         {layers.fossils && <p><i className="sw fo" />{stats.finds == null ? 'Gathering the finds…' : stats.finds ? `${stats.finds.toLocaleString('en')} fossil finds in ${sliceWords(stats.slice)}, where they lay then: blue in the sea, green at the shore, gold on land (Paleobiology Database).` : `No finds in ${sliceWords(stats.slice)} in this record.`}</p>}
     </div>}
+    {townAsk && <aside className="g3-info g3-town">
+      <button className="x" onClick={() => setTownAsk(false)} aria-label="Close">✕</button>
+      <h2>Where was my town?</h2>
+      <p>Choose a town, and see where its ground lay at this moment and the path it took to where it is today.</p>
+      <input list="g3-towns" placeholder="Type a town…" aria-label="A town" autoFocus onChange={e => townFrom(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') townFrom((e.target as HTMLInputElement).value); }} />
+      <datalist id="g3-towns">{GLOBE.towns.map(([n]) => <option key={n} value={n} />)}</datalist>
+      <p className="src">Or tap any place on the globe and follow its ground.{town && <> <button className="link" onClick={() => chooseTown(null)}>Take the pin away</button></>}</p>
+    </aside>}
+    {pick && 'town' in pick && townCard && <aside className="g3-info g3-pick g3-towncard" aria-live="polite">
+      <button className="x" onClick={() => setPick(null)} aria-label="Close">✕</button>
+      <h2>{townCard.name}, {timeWords(townCard.t).replace(/^Today$/, 'today')}</h2>
+      {townCard.t < 0.5 ? <p>Pick a time to see where this ground lay; the dotted line is its path over 540 million years.</p> : <dl>
+        <dt>Where it lay</dt><dd>{townCard.then ? <>{deg(townCard.then[0], 'N', 'S')}, {deg(townCard.then[1], 'E', 'W')}</> : 'Not known'}<small>Today at {deg(townCard.today[0], 'N', 'S')}, {deg(townCard.today[1], 'E', 'W')}</small></dd>
+        <dt>The ground</dt><dd>{townCard.ground}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
+        <dt>Since then</dt><dd>The plate has carried it about {townCard.km.toLocaleString('en')} km to where it is now<small>Plate model, Merdith et al. 2021: the dotted line, gold where it had been, pale where it was going</small></dd>
+      </dl>}
+    </aside>}
+    {pick && !('town' in pick) && <aside className="g3-info g3-pick" aria-live="polite">
+      <button className="x" onClick={() => setPick(null)} aria-label="Close">✕</button>
+      {'place' in pick ? <>
+        {pick.place.img && <a href={pick.place.href} className="pic"><img src={pick.place.img} alt="" /></a>}
+        <h2>{pick.place.title}</h2>
+        <p className="when">{timeWords(pick.place.t)}{pick.place.where ? ' · ' + pick.place.where : ''}</p>
+        <p>{pick.place.text}</p>
+        <a className="go" href={pick.place.href}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
+      </> : <>
+        <h2>{pick.spark.name}</h2>
+        <p className="when">{pick.spark.kind === 'impact' ? 'An impact' : 'An eruption'} · {spanWords(pick.spark)}</p>
+        <p>{pick.spark.note}</p>
+        <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}.</p>
+      </>}
+    </aside>}
     {info && <aside className="g3-info" aria-live="polite">
       <button className="x" onClick={() => setInfo(null)} aria-label="Close">✕</button>
       <h2>This place, {timeWords(info.t).replace(/^Today$/, 'today')}</h2>
@@ -498,6 +646,7 @@ export function Globe3D() {
         <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
         <dt>Its plate</dt><dd>Block {info.fam} of the model{info.cm != null && <>, moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</>}<small>Plate model, Merdith et al. 2021</small></dd>
+        {info.today && <><dt /><dd><button className="link" onClick={() => chooseTown({ name: 'This ground', lat: info.today![0], lon: info.today![1] })}>Follow this ground through time →</button></dd></>}
         <dt>Fossils</dt><dd>{info.finds === undefined ? 'Gathering…' : info.finds ? `${info.finds.n.toLocaleString('en')} find${info.finds.n === 1 ? '' : 's'} at ${info.finds.sites} dig${info.finds.sites === 1 ? '' : 's'} in ${sliceWords(info.slice)}` : `None found here in ${sliceWords(info.slice)}`}<small>Paleobiology Database, within about 1° of here</small></dd>
       </dl>}
     </aside>}
@@ -515,6 +664,11 @@ export function Globe3D() {
       <p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
         next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
         where its rock lay then. Tap any place to see what is known of it.</p>
+      <p><b>The names</b> are the atlas map’s: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
+        atlas’s paintings, each a real place at its own moment, and the great eruptions and impacts, each with the papers that date it.</p>
+      <p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. Its dotted path is where the plate
+        model puts that ground every million years, measured against the deep Earth as the model sets it out, so the distance it gives is
+        the model’s.</p>
       <p><b>Water, sand, forest, rock and ice</b> each take the light in their own way: water mirrors the sun and the sky, sand has a soft sheen,
         forest is dark.</p>
       <p><b>The light</b> is set to show the shape of the land; it is not a time of day. There are no clouds: nothing tells us where they were.
