@@ -36,8 +36,8 @@ const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }
 ];
 // land before recorded history: the atlas's sketch of climate belts (engine hxState), in the colours of land seen from space
 const LOOK: Record<string, [number, number, number]> = {
-  rainforest: [34, 62, 28], swamp: [40, 58, 32], forest: [58, 82, 42], boreal: [48, 64, 44], tundra: [118, 112, 92],
-  grassland: [148, 140, 86], scrub: [160, 138, 98], desert: [208, 172, 118], bare: [132, 106, 86], moss: [104, 102, 76], ice: [238, 242, 244],
+  rainforest: [30, 68, 32], swamp: [38, 64, 40], forest: [54, 88, 42], boreal: [44, 70, 48], tundra: [124, 120, 100],
+  grassland: [152, 146, 86], scrub: [168, 146, 102], desert: [216, 182, 126], bare: [140, 114, 90], moss: [100, 110, 78], ice: [238, 242, 244],
 };
 // today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
 const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861', 4: '#d4b27c', 5: '#3a5a2b', 6: '#6f7444', 7: '#2f432c', 8: '#8a8672', 9: '#eef3f6' };
@@ -213,7 +213,7 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
   const g = document.createElement('canvas'); g.width = GW; g.height = GH; const gx = g.getContext('2d', { willReadFrequently: true })!;
   gx.drawImage(landCv, 0, 0, GW, GH); const px = gx.getImageData(0, 0, GW, GH).data, mask = new Uint8Array(GW * GH), lf = new Float32Array(GW * GH);
   let cx = 0, cy = 0, cz = 0;
-  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, a = px[((GH - 1 - y) * GW + x) * 4] / 255; lf[k] = a; mask[k] = a > 0.5 ? 1 : 0;   // (the grid's first row is the south, the canvas's the north)
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, a = px[((GH - 1 - y) * GW + x) * 4 + 3] / 255; lf[k] = a; mask[k] = a > 0.5 ? 1 : 0;   // (the grid's first row is the south, the canvas's the north)
     if (a > 0.5) { const la = (y + 0.5) / 2 - 90, lo = (x + 0.5) / 2 - 180, D = Math.PI / 180; cx += Math.cos(la * D) * Math.cos(lo * D); cy += Math.cos(la * D) * Math.sin(lo * D); cz += Math.sin(la * D); } }
   // the sea shoals only right at each coast (no map says where the shelves were)
   const blur = (src: Float32Array, r: number) => { const o = new Float32Array(src.length), tmp = new Float32Array(src.length);
@@ -249,7 +249,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   const best = new Float32Array(GW * GH), cellAt = new Int32Array(GW * GH).fill(-1);   // the nearest cell under each grid point
   const ws = new Float32Array(GW * GH), es = new Float32Array(GW * GH), lw = new Float32Array(GW * GH), cr = new Float32Array(GW * GH * 3);
   const S = 0.62, R = 3;                                 // spread of each cell, in grid steps (half degrees)
-  const KH = 2 * S * S * 4, KC = 2 * 1.5 * 1.5, RX = Math.ceil(R / 0.15), EX = new Float64Array(2 * RX + 1), EXC = new Float64Array(2 * RX + 1);
+  const KH = 2 * S * S * 4, KC = 2 * 1.1 * 1.1, RX = Math.ceil(R / 0.15), EX = new Float64Array(2 * RX + 1), EXC = new Float64Array(2 * RX + 1);
   let cx = 0, cy = 0, cz = 0;
   for (let i = 0; i < n; i++) {
     const e = E[i]; if (e !== e) continue;
@@ -364,7 +364,8 @@ vec4 smoothTex(sampler2D T, vec2 uv) {
 float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float drop) {
   float cl = smoothstep(-35.0, 35.0, e);
   if (useMask < 0.5) return cl;                        // before 405 Ma the land is the maps' own (as on the atlas's map)
-  float m = smoothstep(0.22, 0.6, smoothTex(L, uv).r), land = m;   // (read smoothly, so a coast seen close is a curve, not a staircase; the faint seams where two blocks meet are not land)
+  float m = smoothstep(0.22, 0.6, smoothTex(L, uv).a), land = m;   // (read smoothly, so a coast seen close is a curve, not a staircase; the faint seams where two blocks meet are not land)
+  // (the canvas's own edge is in its alpha: its colour, unpremultiplied, is white wherever any land touches a pixel, a staircase)
   if (useCells > 0.5) {                                // the map of the time overrules today's coast only where it clearly differs
     land = mix(land, 0.0, smoothstep(0.32, 0.08, cl));   // (fully, so no rim of an overruled island is left)
     land = mix(land, 1.0, smoothstep(0.68, 0.92, cl));
@@ -373,8 +374,10 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
   return land;
 }
 // (the heights textures carry the slope of the land beside each height, east and north in metres per metre: worked out once a moment, heightTex)
-float heightAt(vec2 uv, out float land, out vec2 slope) {
-  vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv);
+// (uvE: where the heights are read; the ground's shader reads them a little unevenly, so a coast the maps alone draw wanders below their
+// degree, while today's coasts, read at uv, stay exactly where they are)
+float heightAt(vec2 uv, vec2 uvE, out float land, out vec2 slope) {
+  vec4 a = smoothTex(uH0, uvE), b = smoothTex(uH1, uvE);
   land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1), uMix);
   slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
 }
@@ -403,92 +406,158 @@ vec2 gdx, gdy;                                         // how fast the map's lon
 ${SAMPLE}
 ${NOISE}
 uniform vec4 uCaps0, uCaps1;
-uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uDetail;
+uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uOct;
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
 uniform sampler2D uPl0, uPl1; uniform float uPlates, uIceOn, uSky, uPick, uDark; uniform vec3 uPickP;
-uniform sampler2D uRel; uniform float uRelW0, uRelW1, uNear;
+uniform sampler2D uRel; uniform float uRelW0, uRelW1;
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
 void main() {
   vec3 p = normalize(vP); vec2 uv = uvOf(p);
   gdx = dFdx(uv); gdy = dFdy(uv); gdx.x -= floor(gdx.x + 0.5); gdy.x -= floor(gdy.x + 0.5);   // (no jump where longitude wraps round)
-  float land; vec2 slope; float e = heightAt(uv, land, slope);
+  // how much of the sphere one pixel spans, and so the finest painted grain worth adding (a grain finer than about two pixels would
+  // only flicker as the globe turns, so a far view adds less, and costs less; an octave is whole once it is four pixels or more)
+  float fp = max(length(fwidth(p)), 1e-6), top = 0.9 / fp, cosl = max(0.2, sqrt(1.0 - p.y * p.y));
+  // BELOW THE MAPS' ONE DEGREE (about 110 km) EVERYTHING IS PAINTED (said on the page). The heights are read a little unevenly, so a coast
+  // that only the maps of the time draw wanders in small bays and headlands instead of tracing a smooth curve (today's coasts, carried on
+  // their plates, stay exactly where they are); the borders of the colours' belts wander more broadly
+  vec4 w1 = vnd(p * 11.0 + 1.7), w2 = vnd(p * 37.0 + 5.1), w3 = top > 257.0 ? vnd(p * 118.0 + 2.3) : vec4(0.5, 0.0, 0.0, 0.0);
+  if (uOct < 0.5) { w1 = vec4(0.5, 0.0, 0.0, 0.0); w2 = w1; w3 = w1; }   // (no octaves: the maps alone, nothing painted, for the check that compares)
+  vec2 wk = vec2(1.0 / cosl, 2.0);
+  vec2 uvE = uv + (w1.yz * 0.0004 + w2.yz * 0.00025 + w3.yz * 0.0001 * smoothstep(257.0, 514.0, top)) * wk;
+  float land; vec2 slope; float e = heightAt(uv, uvE, land, slope);
   // the slope of the ground (metres per metre, from the heights either side), raised as the heights are
   vec2 g = slope * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y));
   vec3 up = p, east = normalize(vec3(-p.z, 0.0, -p.x) + vec3(0.0, 1e-5, 0.0)), north = normalize(cross(east, up));
   east = normalize(cross(up, north));
-  // fine ridges and gullies where the maps put high ground: a painted texture, not a map (said on the page)
   float mtn = smoothstep(250.0, 2600.0, e) * land, hill = smoothstep(30.0, 600.0, e) * land;
-  vec4 n1 = vnd(p * 38.0), n2 = vnd(p * 91.0 + 4.0), n3 = vnd(p * 230.0 + 9.0), n4 = uNear > 0.0 ? vnd(p * 610.0 + 3.0) : vec4(0.5, 0.0, 0.0, 0.0);
-  // today's own ridges and valleys (the atlas map's shaded relief), for the last two million years: they replace most of the painted ridges
-  float relW = mix(uRelW0, uRelW1, uMix), hs = relW > 0.0 ? LTEX(uRel, uv).r - 0.502 : 0.0;
-  vec3 G = (n1.yzw * 0.55 + n2.yzw * 0.32 + n3.yzw * 0.2 * uDetail + n4.yzw * 0.1 * uNear) * (0.06 + 0.1 * hill + 0.85 * mtn) * (1.0 - 0.8 * relW);
-  G -= p * dot(G, p);
-  vec3 n = normalize(up - east * g.x - north * g.y - G * 0.9);
   // the ground's colour: the sketch of climate belts, or today's measured landscapes, then ice where the records put it
-  vec3 c0 = smoothTex(uC0, uv).rgb, c1 = smoothTex(uC1, uv).rgb;
+  vec2 uvC = uv + (w1.yz * 0.0016 + w2.yz * 0.0006 + w3.yz * 0.0007) * wk;
+  vec3 c0 = smoothTex(uC0, uvC).rgb, c1 = smoothTex(uC1, uvC).rgb;
   // (today's landscapes: their mapped edges are some tens of kilometres wide, so they are read a little unevenly, not as straight cuts)
-  vec2 wv = uv + (vnd(p * 46.0 + 7.0).yz * 0.0016 + n2.yz * 0.0006) * vec2(1.0, 2.0);
+  vec2 wv = uv + (w2.yz * 0.0012 + w3.yz * 0.0004) * vec2(1.0, 2.0);
   if (uHasV0 > 0.5) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
   if (uHasV1 > 0.5) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
   vec3 ground = mix(c0, c1, uMix);
+  float vegB = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0), sandB = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r);
+  // the painted relief: a fractal of the noise, ridged on the high ranges and softened where it is already steep (as water and frost wear
+  // land down), strongest where the maps put high ground and faint on the plains; its finer octaves only once they are bigger than a pixel.
+  // Today's own ridges and valleys (the atlas map's shaded relief), for the last two million years, replace most of it
+  float relW = mix(uRelW0, uRelW1, uMix), hs = relW > 0.0 ? LTEX(uRel, uv).r - 0.502 : 0.0;
+  float rough = smoothstep(0.001, 0.012, length(slope)), shoal = smoothstep(-1200.0, -40.0, e) * (1.0 - smoothstep(0.4, 0.6, land));
+  float amp = (0.0012 + 0.0024 * hill + 0.0035 * rough + 0.0075 * mtn) * land * (1.0 - 0.75 * relW) * mix(0.35, 1.0, step(0.5, uExag));
+  // (each octave turned against the last, so the noise's own grid never lines up into stripes; a little sharper at the crests on the high
+  // ranges)
+  vec3 G = vec3(0.0); float pv = 0.0, pf = 0.0, ph = 0.0;
+  if (land > 0.0 || shoal > 0.0) {   // (the shallow sea floor takes the grain too: its banks and channels; and so do the coasts, below)
+    const mat3 M = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
+    float b = 1.0, f = 52.0, dmp = 0.0, fw = 1.0, rg = 0.5 * mtn;
+    mat3 R = M; vec3 pp = M * p;
+    for (int i = 0; i < 7; i++) {
+      if (float(i) >= uOct || f > top) break;
+      float fade = clamp(top / f - 1.0, 0.0, 1.0);
+      vec4 q = vnd(pp * f + vec3(float(i) * 3.17, float(i) * 1.91, float(i) * 2.53));
+      float v = q.x - 0.5, sv = sign(v), k = b * fade / (1.0 + dmp);
+      pv += k * (v * (1.0 - rg) + (0.25 - abs(v)) * rg);
+      G += k * f * (transpose(R) * (q.yzw * (1.0 - rg - sv * rg)));
+      if (i >= 2) { pf += fw * fade * v; fw *= 0.6; }
+      if (i >= 3) ph += fade * v * 0.7;
+      dmp += dot(q.yzw, q.yzw) * 0.35 * b; b *= i < 2 ? 0.4 : 0.5; f *= 2.07; pp = M * pp; R = M * R;
+    }
+  }
+  G -= p * dot(G, p);
+  // where only the maps of the time draw the coast (before 405 million years ago), it takes the grain too: small bays, headlands and islets
+  if (mix(uMask0, uMask1, uMix) < 0.5) land = mix(land, smoothstep(-35.0, 35.0, e + pv * 220.0), smoothstep(0.0, 0.08, land) * smoothstep(1.0, 0.92, land) + shoal);
+  float land0 = land, lw = clamp(fwidth(land), 0.004, 0.5); land = smoothstep(0.5 - lw, 0.5 + lw, land);   // a coast is a line at any distance, not a blur
+  mtn *= land; hill *= land; amp *= land;
+  vec3 n = normalize(up - east * g.x - north * g.y - G * amp);
+  // the ground's grain (painted, like the relief): crests lighter and hollows darker, greener where there is forest; bare rock where the
+  // ground is steep; forest in clumps and clearings; sand in paler drifts
+  float tilt = 1.0 - dot(n, up);
+  ground *= 1.0 + 0.4 * pv * (0.3 + 0.7 * hill);
+  ground = mix(ground, ground * vec3(0.84, 0.97, 0.8), vegB * smoothstep(0.02, -0.18, pv) * 0.55);
+  ground = mix(ground, mix(vec3(0.50, 0.45, 0.39), ground, 0.4), smoothstep(0.06, 0.3, tilt) * land * 0.45);
   ground = mix(ground, ground * vec3(0.92, 0.86, 0.8) + vec3(0.05, 0.04, 0.03), mtn * 0.6);   // bare rock on the high ranges
-  vec4 m1 = vnd(p * 7.0 + 2.0), m2 = vnd(p * 19.0 + 6.0);
-  ground *= 0.86 + 0.22 * m1.x + 0.14 * (m2.x - 0.5) + 0.12 * (n1.x - 0.5) * hill + 0.07 * (n3.x - 0.5) * uDetail + 0.06 * (n4.x - 0.5) * uNear;
-  ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, m2.x) * 0.5);
+  ground *= 1.0 - 0.12 * vegB * smoothstep(-0.3, 0.4, pf);
+  ground = mix(ground, ground * vec3(1.12, 1.05, 0.94), sandB * smoothstep(0.0, 0.25, pf) * 0.6);
+  vec4 m1 = uOct < 0.5 ? vec4(0.5, 0.0, 0.0, 0.0) : vnd(p * 7.0 + 2.0);
+  ground = mix(ground, ground * vec3(1.07, 0.97, 0.88), smoothstep(0.35, 0.75, w2.x) * 0.45 * (1.0 - vegB * 0.5));
+  ground *= 0.96 + 0.07 * m1.x + 0.05 * (w1.x - 0.5);
+  ground *= 1.0 + 0.16 * ph * (1.0 - 0.5 * sandB);
+  ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, w1.x) * 0.5);
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
   vec4 wa = (uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0)) * (1.0 - uMix) + (uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0)) * uMix;
   wa *= uWaters; float wet = clamp((wa.b - wa.r) * 4.0, 0.0, 1.0);
   ground = ground * (1.0 - wa.a) + wa.rgb;
   n = normalize(mix(n, up, wet));
-  float ice = mix(uHasI0 > 0.5 ? LTEX(uI0, uv).r : 0.0, uHasI1 > 0.5 ? LTEX(uI1, uv).r : 0.0, uMix);
+  // (alpha: how much ice, as the map fades it; where two of its ice maps overlap as it moves from one to the next, solid ice)
+  float ice = smoothstep(0.0, 0.6, mix(uHasI0 > 0.5 ? LTEX(uI0, uv).a : 0.0, uHasI1 > 0.5 ? LTEX(uI1, uv).a : 0.0, uMix));
   // the polar caps, as the atlas's map draws them (approximate extents by age), their edges a little uneven
   // (a cap that reaches the equator overlaps its twin: a Snowball Earth has no seam)
   vec4 caps = mix(uCaps0, uCaps1, uMix); caps += step(89.5, caps) * 6.0; float fromS = degrees(asin(clamp(p.y, -1.0, 1.0))) + 90.0, fromN = 180.0 - fromS;
-  float wob = (vnd(p * 9.0).x - 0.5) * 5.0 + (m2.x - 0.5) * 2.0;
+  float wob = (w1.x - 0.5) * 5.0 + (w2.x - 0.5) * 2.0;
   float capL = max(smoothstep(caps.x + 1.0, caps.x - 1.0, fromS + wob) * step(0.5, caps.x), smoothstep(caps.y + 1.0, caps.y - 1.0, fromN + wob) * step(0.5, caps.y));
   float capS = max(smoothstep(caps.z + 1.5, caps.z - 1.5, fromS + wob) * step(0.5, caps.z), smoothstep(caps.w + 1.5, caps.w - 1.5, fromN + wob) * step(0.5, caps.w));
   ice = max(ice, capL * land) * uIceOn; capS *= uIceOn;
-  ground = mix(ground, vec3(0.93, 0.96, 0.98), ice * land);
-  // the sea: pale over the shallows, deepening to the ocean's blue
+  ground = mix(ground, vec3(0.93, 0.96, 0.98) * (1.0 + 0.25 * pv), ice * land);
+  // the sea: pale over the shallows, deepening to the ocean's blue (its shoals and channels a little uneven, painted like the coast)
   float d = max(-e, 0.0); if (land < 0.5) d = max(d, 6.0);
-  vec3 sea = mix(vec3(0.13, 0.40, 0.46), vec3(0.06, 0.24, 0.36), smoothstep(5.0, 120.0, d));
-  sea = mix(sea, vec3(0.018, 0.07, 0.165), smoothstep(120.0, 2600.0, d));
+  d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
+  vec3 sea = mix(vec3(0.09, 0.30, 0.37), vec3(0.045, 0.19, 0.34), smoothstep(5.0, 90.0, d));
+  { float dp = smoothstep(140.0, 1500.0, d), dw = clamp(fwidth(dp) * 3.0, 0.02, 0.5);   // the edge of the shelf, where the sea floor drops away: a few kilometres wide, not a blur
+    sea = mix(sea, vec3(0.02, 0.085, 0.21), mix(dp, smoothstep(0.5 - dw, 0.5 + dw, dp), 0.6)); }
+  sea *= 0.93 + 0.14 * m1.x;
+  sea *= 1.0 + (0.3 * pv + 0.08 * ph) * shoal;   // banks of sand a little paler, channels darker
+  sea = mix(sea, vec3(0.55, 0.66, 0.66), 0.3 * (1.0 - smoothstep(0.0, 2.5 * lw, 0.5 - land0)) * step(land0, 0.5) * (1.0 - ice));   // the surf line along the shore
   sea = mix(sea, vec3(0.86, 0.92, 0.95), ice * (1.0 - land) * 0.85);                         // shelf ice over the sea
   sea = mix(sea, vec3(0.80, 0.87, 0.91), capS * (0.55 + 0.25 * m1.x));                        // sea ice
+  // the sea's surface, close up: a fine chop, so the sun's glitter breaks up as it does on real water
+  vec3 sn = up;
+  if (top > 643.0 && land < 1.0) { vec4 c = vnd(p * 520.0 + 8.0); vec3 cg = c.yzw - up * dot(c.yzw, up); sn = normalize(up + cg * 0.03 * smoothstep(643.0, 1286.0, top)); }
   // the plate layer: each block of the model in its own colour (where a block is), a bright seam where two meet
   vec4 pl = mix(texture(uPl0, uv), texture(uPl1, uv), uMix); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
   vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
   ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
   // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
   float veg = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0) * (1.0 - ice), sand = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r) * (1.0 - ice);
-  // light: a sun to the upper left of the viewer, a soft dusk at its edge, a faint glow of sky on the night side
+  // LIGHT, worked out as light (the colours above are chosen as they look, so they are turned into light first), then finished as film
+  // finishes it: a slope in shadow stays a clean, darker colour instead of going muddy, and the brightest sand and ice do not burn out
+  vec3 gL = pow(max(ground, vec3(0.0)), vec3(2.2)), sL = pow(max(sea, vec3(0.0)), vec3(2.2));
   vec3 V = normalize(uCam - vW), L = normalize(uSun);
-  float day = smoothstep(-0.18, 0.32, dot(up, L)), lam = max(dot(n, L), 0.0);
-  float shade = 0.12 + 0.95 * lam * (1.0 - 0.12 * veg) + 0.06 * sand * pow(max(dot(V, L), 0.0), 2.0);
-  shade *= max(0.25, 1.0 + hs * 1.7 * relW * (1.0 - 0.85 * ice) * (1.0 - wet));
-  vec3 dusk = vec3(1.0, 0.62, 0.38) * smoothstep(0.32, 0.0, abs(dot(up, L) - 0.06)) * 0.22;
-  vec3 col = mix(sea * (0.35 + 0.75 * max(dot(up, L), 0.0)), ground * shade * 1.25, land);
-  col = col * day + dusk * day * land * 0.6;
+  float mu = dot(up, L), day = smoothstep(-0.18, 0.32, mu), sunUp = smoothstep(-0.1, 0.18, mu);
+  // the sun, a little round the slopes (the air scatters it), and the blue sky's own light from above, so a shadow is blue, not black
+  float wrapL = clamp((dot(n, L) + 0.15) / 1.15, 0.0, 1.0);
+  vec3 SUN = vec3(1.0, 0.95, 0.87) * 3.0, SKYL = vec3(0.30, 0.42, 0.62) * 0.6;
+  float rel = max(0.25, 1.0 + hs * 1.7 * relW * (1.0 - 0.85 * ice) * (1.0 - wet));
+  vec3 lit = gL * (SUN * wrapL * (1.0 - 0.1 * veg) * sunUp + SKYL * (0.6 + 0.4 * dot(n, up)) * day) * rel;
+  lit += gL * SUN * 0.05 * sand * pow(max(dot(V, L), 0.0), 2.0) * sunUp;
+  // the sea: its colour lit from above, then the sky mirrored in it, more the flatter you look across it
+  vec3 seaLit = sL * (SUN * (0.3 + 0.7 * max(mu, 0.0)) * sunUp + SKYL * day) * 1.15;
+  float fres = pow(1.0 - max(dot(sn, V), 0.0), 5.0);
+  seaLit = mix(seaLit, vec3(0.16, 0.32, 0.72) * day, (0.03 + 0.6 * fres) * uSky * (1.0 - ice * 0.8));
+  vec3 col = mix(seaLit, lit, land);
+  col += vec3(1.0, 0.45, 0.2) * smoothstep(0.32, 0.0, abs(mu - 0.06)) * 0.05 * day * land;   // a soft dusk at the edge of the day
   // sunlight on water, and on ice
   vec3 Hh = normalize(L + V);
-  float glint = pow(max(dot(up, Hh), 0.0), 900.0) * 0.45 + pow(max(dot(up, Hh), 0.0), 60.0) * 0.05;
-  col += vec3(1.0, 0.95, 0.85) * glint * (1.0 - land * (1.0 - wet * (1.0 - ice))) * day;   // (on the sea, and on lakes and rivers)
-  col += vec3(0.9) * pow(max(dot(n, Hh), 0.0), 30.0) * 0.12 * ice * day;
-  col += vec3(1.0, 0.92, 0.8) * pow(max(dot(n, Hh), 0.0), 8.0) * 0.035 * sand * land * day;            // a soft sheen on dry sand
-  col += vec3(0.42, 0.6, 0.9) * pow(1.0 - max(dot(up, V), 0.0), 5.0) * 0.35 * (1.0 - land) * day * uSky;   // the sky mirrored in the sea, edge-on
+  float sh = max(dot(sn, Hh), 0.0), chop = smoothstep(643.0, 1286.0, top);
+  float glint = pow(sh, 140.0) * 0.05 + pow(sh, 24.0) * 0.006 + pow(sh, 900.0) * 0.4 * chop;
+  col += SUN * glint * (1.0 - land * (1.0 - wet * (1.0 - ice))) * sunUp;   // (on the sea, and on lakes and rivers)
+  col += SUN * pow(max(dot(n, Hh), 0.0), 30.0) * 0.08 * ice * sunUp;
   // the sky seen edge-on: a blue haze towards the rim, warmer near dusk
   float rim = pow(1.0 - max(dot(up, V), 0.0), 2.6);
-  vec3 sky = mix(vec3(0.35, 0.58, 0.95), vec3(0.95, 0.6, 0.4), smoothstep(0.4, 0.0, dot(up, L)) * 0.5);
-  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.6 * day * uSky);
-  col = mix(col, vec3(1.0, 0.85, 0.55), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
+  vec3 sky = mix(vec3(0.10, 0.27, 0.85), vec3(0.85, 0.32, 0.14), smoothstep(0.4, 0.0, mu) * 0.5);
+  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.55 * day * uSky);
+  col = mix(col, vec3(1.6, 1.05, 0.45), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
   // the place a reader tapped: a thin ring, named in its card
-  float pd = distance(p, uPickP); col = mix(col, vec3(1.0, 0.88, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
-  col += vec3(0.008, 0.014, 0.03) * (1.0 - day);
-  col = mix(col, col * vec3(0.55, 0.36, 0.3) * 0.75, uDark);   // before liquid water (said on the page): dark, unmapped rock
-  o = vec4(pow(col * 1.18, vec3(0.9)), 1.0);
+  float pd = distance(p, uPickP); col = mix(col, vec3(1.8, 1.3, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
+  col += vec3(0.002, 0.004, 0.011) * (1.0 - day);
+  col = mix(col, col * vec3(0.3, 0.13, 0.09) * 0.5, uDark);   // before liquid water (said on the page): dark, unmapped rock
+  // the finish: a film's curve (ACES, as Narkowicz fits it), then the screen's own curve
+  col *= 0.62; col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 0.88);   // (the curve deepens colours; a little less, so they stay natural)
+  o = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
 }`;
 
 // where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area
@@ -520,6 +589,9 @@ void main() {
   o = vec4(vec3(1.0, 0.8, 0.34) * day, (inside * 0.3 + edge * 0.9) * uRngA);
 }`;
 
+// how many octaves of painted grain the ground may add below the maps' degree (each about half the size of the last; fewer when the
+// globe is far, see the shader's `top`): seven reach a few kilometres when the globe is as close as it comes; a phone stops at five
+const OCT = 7, OCT_PHONE = 5;
 const RANGE_KM = 250;   // how far the area reaches round a lone dig site: this atlas's choice, said on the card
 
 const ATMO_VS = `out vec3 vN; out vec3 vW; void main() { vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
@@ -582,9 +654,9 @@ export function Globe3D() {
       uCaps0: { value: new THREE.Vector4() }, uCaps1: { value: new THREE.Vector4() },
       uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
       uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
-      uMix: { value: 1 }, uExag: { value: EXAG }, uDetail: { value: phone ? 0 : 1 },
+      uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT },
       uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 }, uDark: { value: 0 },
-      uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 }, uNear: { value: 0 },
+      uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
     };
     // the sphere: each corner shared by the triangles that meet there (an icosahedron as three.js builds it repeats a corner for every triangle,
@@ -868,7 +940,7 @@ export function Globe3D() {
       // the sun stays to the upper left of the viewer, so the day side faces you and the relief casts its light and shade
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
       U.uSun.value.copy(f).multiplyScalar(0.42).addScaledVector(r, -0.78).addScaledVector(u, 0.42).normalize();
-      U.uCam.value.copy(camera.position); { const d = camera.position.length(); U.uNear.value = phone ? 0 : Math.min(1, Math.max(0, (2.5 - d) / 0.9)); }
+      U.uCam.value.copy(camera.position);
       const p0 = performance.now(); renderer.render(scene, camera); const p1 = performance.now(); placeMarks();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; } else PERF.idle++;
       // (the camera's 'change' during controls.update() may already have asked for the next frame: never ask twice, or the frames double each time)
@@ -1025,7 +1097,7 @@ export function Globe3D() {
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
       // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
-      relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO, near: U.uNear.value }),
+      relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO }),
       landPoint: () => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(); let best: [number, number] | null = null, bd = 1e9;
         for (let i = 0; i < cur.E.length; i += 3) { if (!(cur.E[i] > 300) || cur.U[i]) continue;
           const v = new THREE.Vector3(cur.P[i * 3], cur.P[i * 3 + 2], -cur.P[i * 3 + 1]), f = v.dot(camera.position.clone().normalize()); if (f < 0.8) continue;
@@ -1043,6 +1115,23 @@ export function Globe3D() {
         g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); let n = 0, r = 0, gg = 0, b = 0;
         for (let i = 0; i < px.length; i += 4 * 7) if (px[i + 3] > 200) { n++; r += px[i]; gg += px[i + 1]; b += px[i + 2]; }
         const m = px.length / 4 / 7; return { lit: +(n / m).toFixed(3), rgb: n ? [r / n, gg / n, b / n].map(Math.round) : null, w, h }; },
+      // the painted grain below the maps' degree: grain() draws one frame and reads the middle of it back, the mean step in brightness
+      // between pixels two apart (lit pixels only); octaves(k) sets how many octaves the ground may paint (0: the maps alone) and says it
+      grain: () => { frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+        const x0 = Math.round(w * 0.3), y0 = Math.round(h * 0.4), cw = Math.round(w * 0.4), ch = Math.round(h * 0.3), px = new Uint8Array(cw * ch * 4);
+        g.readPixels(x0, y0, cw, ch, g.RGBA, g.UNSIGNED_BYTE, px); let s = 0, n = 0; const lum = (i: number) => px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11;
+        for (let y = 0; y < ch; y++) for (let x = 0; x + 2 < cw; x++) { const i = (y * cw + x) * 4, l = lum(i); if (l < 12) continue; s += Math.abs(l - lum(i + 8)); n++; }
+        return n ? +(s / n).toFixed(2) : 0; },
+      octaves: (k?: number) => { if (k !== undefined) { U.uOct.value = k; kick(100); } return U.uOct.value; },
+      // a place inland on the side facing the reader: of the land the maps put more than 300 m up, the cell with the most land within about
+      // 4° (latitude, longitude at this moment), or null
+      landLL: () => { if (!cur) return null; const c = camera.position.clone().normalize(), D = 180 / Math.PI; let best: [number, number] | null = null, bd = -1;
+        const isLand = (gy: number, gx: number) => { if (gy < 0 || gy >= GH) return 0; const i = cur!.cellAt[gy * GW + ((gx % GW) + GW) % GW]; return i >= 0 && cur!.E[i] >= 0 ? 1 : 0; };
+        for (let i = 0; i < cur.E.length; i++) { if (!(cur.E[i] > 300) || cur.U[i]) continue; const f = cur.P[i * 3] * c.x + cur.P[i * 3 + 2] * c.y - cur.P[i * 3 + 1] * c.z; if (f < 0.5) continue;
+          const lat = Math.asin(Math.max(-1, Math.min(1, cur.P[i * 3 + 2]))) * D, lon = Math.atan2(cur.P[i * 3 + 1], cur.P[i * 3]) * D, gy = Math.round((lat + 90) * 2 - 0.5), gx = Math.round((lon + 180) * 2 - 0.5);
+          let n = 0; for (let dy = -8; dy <= 8; dy += 2) for (let dx = -8; dx <= 8; dx += 2) n += isLand(gy + dy, gx + dx);
+          if (n + f > bd) { bd = n + f; best = [lat, lon]; } }
+        return best; },
       offset: () => view ? view.x1 : 0,
       perf: () => ({ ...PERF, builds: PERF.builds.slice(), parts: { ...PARTS }, px: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
         verts: earth.geometry.getAttribute('position').count, tex: cur ? { land: (cur.land.image as HTMLCanvasElement).width, cover: cur.cover ? (cur.cover.image as HTMLCanvasElement).width : 0 } : null }),
@@ -1101,10 +1190,14 @@ export function Globe3D() {
   useEffect(() => {                                     // the chosen moment in view, where the row of moments scrolls
     const r = document.querySelector('.g3-moments'), b = r && r.querySelector('[aria-pressed="true"]') as HTMLElement | null; if (!r || !b || r.scrollWidth <= r.clientWidth) return;
     const x = b.offsetLeft - (r as HTMLElement).offsetLeft, w = b.offsetWidth; if (x < r.scrollLeft + 12 || x + w > r.scrollLeft + r.clientWidth - 12) r.scrollTo({ left: x - (r.clientWidth - w) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' }); }, [t, place]);
+  // (where the row scrolls, it fades only at an edge that has more beyond it)
+  const momRef = useRef<HTMLDivElement>(null);
+  const momEdges = () => { const r = momRef.current; if (!r) return; r.classList.toggle('at-start', r.scrollLeft < 4); r.classList.toggle('at-end', r.scrollLeft + r.clientWidth > r.scrollWidth - 4); };
+  useEffect(() => { momEdges(); const r = momRef.current; if (!r) return; const ro = new ResizeObserver(momEdges); ro.observe(r); return () => ro.disconnect(); }, [place]);
   const sliceWords = (s0: number) => s0 < 3 ? 'the last 2.5 million years' : `rocks ${Math.max(0, s0 - 2.5)}–${s0 + 2.5} million years old`;
   const per = periodAt(t);
 
-  const moments = <div className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
+  const moments = <div ref={momRef} onScroll={momEdges} className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
     onClick={() => { if (playing) togglePlay(); liveRef.current = false; setT(m.t); }}>{m.label}</button>)}</div>;
   // a card is open: on a phone it takes the time panel's place at the bottom (the time panel steps aside), so the globe is covered no more
   // than before; on a wide screen the globe moves over, out from under it
@@ -1179,8 +1272,15 @@ export function Globe3D() {
         And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
         preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
       <p><b>The ridges and valleys</b> of the last two million years are today’s own, from the world shaded relief the atlas’s map uses
-        (Natural Earth, through the open basemap package), fading out further back, where the mountains were different. Before that, the fine
-        ridges on high ground are a painted texture, not a map, and the heights are read smoothly between the maps’ points, about 100 km apart.</p>
+        (Natural Earth, through the open basemap package), fading out further back, where the mountains were different.</p>
+      <p><b>Everything smaller than the maps’ one degree (about 110 km) is painted, not a map.</b> The maps of the time give one height
+        every degree, so the globe reads them smoothly and paints a grain of its own below that, finer the closer you come. Its ridges
+        and valleys are strongest where the maps put mountains or steep ground and faint on their plains. The colours’ grain follows the
+        sketch’s belts: forest in clumps, sand in drifts, bare rock on steep slopes, and the belts’ borders wander a little. The shallow sea
+        floor has banks and channels. Where only the maps of the time draw the coast (before 405 million years ago, and where they clearly
+        disagree with today’s coast), its small bays, headlands and islets are painted too; today’s coasts, carried on their plates, are not
+        touched. The grain is worked out from the place itself, so it is the same at every visit, never chance. None of it is evidence: the
+        heights, coasts and belts under it are.</p>
       <p><b>Rivers and lakes</b> are the atlas map’s. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
         already ran roughly where they run now. Not all: the Thames ran further north until the ice pushed it into its present valley about
         450,000 years ago (Gibbard 1977), and the globe does not show that. Each river rides the plate under it, like the land. When the sea

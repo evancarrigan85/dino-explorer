@@ -384,7 +384,7 @@ builds, passes the checks and has been looked at.
   sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws) and `WorldMap.globeLayers(t, w, h, cover)`
   (the land as the map draws it from today's coasts carried on their plates, the ice of the time, and today's landscapes for recorded
   history, each in plate carrée). The map of the time overrules today's coast only where it clearly differs (as `seaPatches` does);
-  before 405 Ma the land is the maps' own. Heights drawn 22× taller, the fine ridges a painted texture, the sun placed to show the relief
+  before 405 Ma the land is the maps' own. Heights drawn 22× taller, everything below the maps' degree a painted grain, the sun placed to show the relief
   (not a time of day), no clouds — all said in “How this globe is made”. **A working model** (Evan: “really functioning model with real
   plates and layers … and materials”): layer switches, gathered under one “Layers” button whose panel says what each shows (names, places,
   life, relief, plates, plate motion, fossil finds, climate rocks, rivers and lakes, ice, sky); the plates are the model's
@@ -435,8 +435,24 @@ builds, passes the checks and has been looked at.
   `#/globe3d/<Ma>` address moves the time. **Textures**: heights, colours and the coast mask are read with a cubic B-spline (`smoothTex`, no
   creases or stair-stepped coasts); canvas layers are mipmapped (`fine()`, read with `textureGrad` and wrapped derivatives, so no seam at the
   date line); today's landscapes softened (`soften`); for the last 2 Myr today's ridges and valleys come from the map's own shaded-relief
-  tiles (`tiles/relief/z1`, 3600×1800, `reliefTex`, faded out by 2 Ma, `relief()` hook); before that the painted ridges, finer when zoomed
-  (`uNear`). **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
+  tiles (`tiles/relief/z1`, 3600×1800, `reliefTex`, faded out by 2 Ma, `relief()` hook). **Below the maps' one degree everything is painted,
+  and said so** (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods the lack of detail is pretty bad”): the
+  ground's shader adds a fractal grain (`OCT` octaves, 5 on a phone, `OCT_PHONE`; each turned against the last so the noise grid never shows;
+  an octave only once it is bigger than about two pixels, `top` from `fwidth`, so a far view adds less and never flickers), shaped by the
+  evidence — strong where the maps put mountains or steep ground (`mtn`, `rough` from the slope), faint on their plains, worn down where
+  already steep; the colours' grain follows the sketch's belts (forest clumps, sand drifts, rock on steep slopes, the belts' borders read a
+  little unevenly, `uvC`); the shallow sea floor gets banks and channels (`shoal`) and the shelf edge a few km wide, not a blur; where only
+  the maps of the time draw the coast (before 405 Ma, `uMask` 0) the heights are read unevenly (`uvE`) and the grain moves the shoreline,
+  so it has bays, headlands and islets, while today's coasts carried on their plates (the mask) are never moved; every coast is then made a
+  line at any distance (`fwidth` threshold) with a faint surf line. Masks and ice are read from the canvases' alpha (their colour,
+  unpremultiplied, is a staircase). “How this globe is made” says all of it (“Everything smaller than the maps’ one degree… is painted, not a
+  map”). Hooks `grain()` (fine detail in the middle of a frame), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
+  muddy”): the colours are chosen as they look, turned into light (`pow 2.2`), lit by the sun (wrapped a little round slopes) and the blue
+  sky's fill, the sea mirroring the sky by Fresnel, a broad soft sheen of sun far off and a sharp glitter only once the chop shows, then
+  finished by a filmic curve (ACES, Narkowicz) and the screen's curve. Never add light after the curve, and never brighten a colour to
+  make it read: lighten it in the palette (`LOOK`) or the sea's colours. **The time dial** ends at today with nothing drawn past it, and
+  fades its bands at an edge where they run on; on a phone the moments' row fades only at an edge with more beyond (`at-start`/`at-end`,
+  `momEdges`) and snaps to a whole moment. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at
   the moment (each tied to its plate at the animal's own oldest age, best known first, the six best known and the chosen one named; layer
   “Life”); “Life then” lists them with each one's span on a strip of time; a card (how we know, the record, still argued, its family as
