@@ -470,7 +470,15 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: a moment turns the clock to it and keeps it in the address', await p.locator('.g3-when h1').innerText() === 'Today' && /#\/globe3d\/0$/.test(await p.evaluate(() => location.hash)));
       // today's own ridges and valleys (the atlas map's shaded relief) for the last two million years, none at 66 million years ago
       const rel = await p.waitForFunction(() => { const r = window.__globe3d.relief(); return r.loaded && r.w[1] === 1 && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.relief()));
-      ok('the living globe shows today’s ridges and valleys from the shaded relief, at full strength today', rel.loaded && rel.w[1] === 1, JSON.stringify(rel));
+      ok('the living globe shows today’s ridges and valleys from the shaded relief, at full strength today, at least 4,096 points round the world', rel.loaded && rel.w[1] === 1 && rel.width >= 4096, JSON.stringify(rel));
+      // today's land as satellites saw it, and the sea floor's shape, both at full strength today
+      const sat = await p.waitForFunction(() => { const r = window.__globe3d.sat(); return r.loaded && r.w[1] === 1 && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.sat()));
+      ok('the living globe today: the land in its satellite colours and the ocean floor’s shape, at full strength, at least 4,096 points round', sat.loaded && sat.w[1] === 1 && sat.bath[1] === 1 && sat.width >= 4096, JSON.stringify(sat));
+      // the Caspian is a sea, north and south (the plate data had lost it: tools/cut_plate_seas.py), and the land beside it and the Black Sea are as they were
+      const casp = await p.evaluate(() => [[46, 50], [42, 50.5], [38.5, 51], [48, 40], [43, 34]].map(([a, o]) => +window.__globe3d.landAt(a, o).toFixed(2)));
+      const ic0 = await p.evaluate(() => window.__globe3d.ice());
+      ok('the living globe today: no ice sheet is given a painted height (today’s ice keeps the maps’ own heights)', ic0.max === 0, JSON.stringify(ic0));
+      ok('the living globe today: the Caspian is water, north and south, with land beside it and the Black Sea still sea', casp[0] < 0.2 && casp[1] < 0.2 && casp[2] < 0.2 && casp[3] > 0.8 && casp[4] < 0.2, JSON.stringify(casp));
       // the waters: today's rivers, lakes, marshes and salt flats, as on the atlas map
       const wt = await p.evaluate(() => window.__globe3d.marks().waters);
       ok('the living globe draws today’s rivers, lakes, marshes and salt flats', wt && wt.rivers > 300 && wt.lakes > 100 && wt.marsh > 100 && wt.salt > 10, JSON.stringify(wt));
@@ -484,6 +492,8 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.evaluate(() => { location.hash = '#/globe3d/0.009'; });
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.009, null, { timeout: 240000 }).catch(() => {});
       await p.evaluate(() => window.__globe3d.view(15.5, 16.5, 2.2)); await p.waitForTimeout(600);
+      const sat9 = await p.evaluate(() => window.__globe3d.sat());
+      ok('the living globe 9,000 years ago: the land’s colours are its climate’s again (no satellite picture), the ocean floor’s shape still shown', sat9.w[1] === 0 && sat9.bath[1] === 1, JSON.stringify(sat9));
       const mc = await p.evaluate(() => ({ m: window.__globe3d.marks(), at: window.__globe3d.screenOf(16.0, 17.0) }));
       if (mc.at) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), mc.at);
       const lk = await p.locator('.g3-info').innerText().catch(() => '');
@@ -583,6 +593,10 @@ srv.listen(0, '127.0.0.1', async () => {
       const cic = await p.locator('.g3-climcard').innerText().catch(() => '');
       ok('the living globe: 21,000 years ago the climate line says about 6° colder than today and the sea about 130 m lower, and its card says why and how we know',
         /About 8 °C, 6° colder than today/.test(ci) && /the sea 13\d m lower/.test(ci) && /dry ground/.test(cic) && /worked out from the sea level/.test(cic) && /Scotese/.test(cic) && /Lambeck/.test(cic), ci + ' | ' + cic.slice(0, 200));
+      // the ice sheets' painted height (the profile of an ice sheet on its bed): the North American ice about 4 km at its middle, the European about 3;
+      // with the ice switched off it is gone, and today none is painted (today's ice keeps the maps' heights)
+      const ic = await p.evaluate(() => window.__globe3d.ice());
+      ok('the living globe 21,000 years ago: the ice sheets have height, about 4 km over North America and 3 over northern Europe', ic.america > 3300 && ic.america < 5000 && ic.europe > 2200 && ic.europe < 4000, JSON.stringify(ic));
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       await p.waitForFunction(() => /16 °C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');

@@ -164,26 +164,90 @@ function soften(cv: HTMLCanvasElement, px: number) {   // today's landscapes: th
   c.filter = `blur(${px.toFixed(1)}px)`; for (const dx of [-cv.width, 0, cv.width]) c.drawImage(cv, dx, 0);   // (wrapped east–west)
   c.filter = 'none'; return o;   // (what is drawn on it later, the empires' sketches, keeps its edges)
 }
-// today's ridges and valleys as light and shadow (the atlas map's terrain tiles, tiles/relief/z1: 45° a tile, 10 pixels a degree;
-// build_hillshade.py, from Natural Earth's shaded relief via the basemap package): grey 128 is “no change”, the sea plain grey
-let RELIEF: Promise<THREE.Texture | null> | null = null;
-const reliefTex = () => RELIEF || (RELIEF = (async () => {
-  const cv = document.createElement('canvas'); cv.width = 3600; cv.height = 1800; const c = cv.getContext('2d')!; c.fillStyle = '#808080'; c.fillRect(0, 0, 3600, 1800);
-  const one = (x: number, y: number) => new Promise<boolean>(ok => { const im = new Image(); im.onload = () => { c.drawImage(im, x * 450, y * 450, 450, 450); ok(true); }; im.onerror = () => ok(false);
-    im.src = import.meta.env.BASE_URL + `tiles/relief/z1/${x}_${y}.jpg`; });
-  const got = await Promise.all(Array.from({ length: 32 }, (_, i) => one(i % 8, i >> 3)));
-  if (!got.some(Boolean)) return null;
-  evenPoles(cv); const t = fine(new THREE.CanvasTexture(cv)); t.needsUpdate = true; return t;
-})());
+// TODAY, AS IT IS MEASURED (tools/build_globe_today.py; a desktop whose graphics chip holds pictures 8,192 wide gets the bigger ones):
+// today's ridges and valleys as light and shadow (Natural Earth's shaded relief, made exactly as the atlas map's terrain tiles are: grey 128 is
+// “no change”, the sea plain grey; 8,192 wide, 4,096 on a phone), and NASA's Blue Marble: Next Generation (satellite pictures taken in 2004,
+// the clouds taken out: the land's own colours, and the shape of the ocean floor shaded into the sea; 5,400 wide, 4,096 on a phone)
+let BIG = false;
+const loadTex = (src: string, red: boolean) => new Promise<THREE.Texture | null>(ok => {
+  const im = new Image(); im.onerror = () => ok(null);
+  im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { const t = fine(new THREE.Texture(im)); if (red) t.format = THREE.RedFormat; t.needsUpdate = true; ok(t); }); };
+  im.src = import.meta.env.BASE_URL + src; });
+let RELIEF: Promise<THREE.Texture | null> | null = null, SAT: Promise<THREE.Texture | null> | null = null;
+const reliefTex = () => RELIEF || (RELIEF = loadTex(`earth/today-relief-${BIG ? 8192 : 4096}.jpg`, true));
+const satTex = () => SAT || (SAT = loadTex(`earth/today-color-${BIG ? 5400 : 4096}.jpg`, false));
+// the land as satellites saw it, for the last two or three centuries only (before that there were more forests and fewer fields than the
+// picture shows, so the land's colours come from its climate again); the shape of the sea floor for the last 100,000 years (it has moved
+// too little since to see at this size: about 5 km)
+const satWeight = (t: number) => t <= 0.0001 ? 1 : t >= 0.0003 ? 0 : (0.0003 - t) / 0.0002;
+const bathWeight = (t: number) => t <= 0.1 ? 1 : t >= 0.2 ? 0 : (0.2 - t) / 0.1;
 const reliefWeight = (t: number) => t <= 0.5 ? 1 : t >= 2 ? 0 : (2 - t) / 1.5;   // as on the atlas's map: today's land, so gone by two million years ago
 // the heights of a moment as a texture: each half-degree's height, and beside it the slope of the land there (east and north, metres per metre,
 // from the land's heights either side; the sea floor counts as flat), so the shader reads the slope with the height instead of four more times
-function heightTex(ef: Float32Array) {
+function heightTex(ef: Float32Array, th: Float32Array | null = null) {   // (th: the ice's thickness above its bed, painted, in the fourth channel)
   const d = new Uint16Array(GW * GH * 4), H = THREE.DataUtils.toHalfFloat, stepM = 6371000 * Math.PI / GH * 2, up = (v: number) => v > 0 ? v : 0;
   for (let y = 0; y < GH; y++) { const cl = Math.max(0.08, Math.cos(((y + 0.5) / GH - 0.5) * Math.PI)), yn = Math.min(GH - 1, y + 1) * GW, ys = Math.max(0, y - 1) * GW;
     for (let x = 0; x < GW; x++) { const k = y * GW + x;
-      d[k * 4] = H(ef[k]); d[k * 4 + 1] = H((up(ef[y * GW + (x + 1) % GW]) - up(ef[y * GW + (x + GW - 1) % GW])) / (stepM * cl)); d[k * 4 + 2] = H((up(ef[yn + x]) - up(ef[ys + x])) / stepM); } }
+      d[k * 4] = H(ef[k]); d[k * 4 + 1] = H((up(ef[y * GW + (x + 1) % GW]) - up(ef[y * GW + (x + GW - 1) % GW])) / (stepM * cl)); d[k * 4 + 2] = H((up(ef[yn + x]) - up(ef[ys + x])) / stepM);
+      d[k * 4 + 3] = H(th ? th[k] : 0); } }
   return new THREE.DataTexture(d, GW, GH, THREE.RGBAFormat, THREE.HalfFloatType);
+}
+/* THE ICE SHEETS' SHAPE (painted, and said so on the page). The records give where the ice lay, not how thick it was, so each sheet is given the
+   shape an ice sheet takes on its bed: its height above the bed grows with the square root of the distance from its edge (the classic profile of
+   Nye 1951; here 3.3 √x metres at x metres, for a bed the ice slides on easily, which gives the North American ice about 4 km at its middle, as
+   reconstructions find it; eased in over its first 200 km), over the bed smoothed across a few hundred km (thick ice flows over a valley or a lake's
+   basin without dipping into it), the surface then rounded across about 200 km (a profile from the distance alone has sharp creases along its
+   divides), so a range under the ice rises through it only where it stands higher. The
+   ice still there today is left as the maps have it: their heights are its surface. Only ice on land or on a shallow sea floor (grounded) is
+   raised. Returns the ice's thickness above the maps' height at each grid point, and raises hd where it is. */
+let ICE0: Uint8Array | null = null;                     // today's ice, on the half-degree grid
+function gridAlpha(cv: HTMLCanvasElement) {
+  const g = document.createElement('canvas'); g.width = GW; g.height = GH; const c = g.getContext('2d', { willReadFrequently: true })!;
+  c.imageSmoothingEnabled = true; c.drawImage(cv, 0, 0, GW, GH); const px = c.getImageData(0, 0, GW, GH).data, a = new Uint8Array(GW * GH);
+  for (let k = 0; k < GW * GH; k++) a[k] = px[k * 4 + 3];
+  return a;   // (rows run north to south; the heights' rows run south to north)
+}
+function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement): Float32Array | null {
+  if (!ICE0) { const L0 = W.globeLayers(0, GW, GH, null); ICE0 = L0.ice ? gridAlpha(L0.ice) : new Uint8Array(GW * GH); }
+  const a = gridAlpha(ice), N = GW * GH, D = new Float32Array(N), BIG = 1e9, stepKm = 6371 * Math.PI / GH;
+  const row = (y: number) => GH - 1 - y;                 // a heights row's row in the canvases
+  let any = false;
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, on = a[row(y) * GW + x] > 40; D[k] = on ? BIG : 0; if (on && !ICE0[row(y) * GW + x]) any = true; }
+  if (!any) return null;
+  // the distance from the ice's edge, in km (two sweeps, each step its true length at its latitude; east–west wraps)
+  const cl = (y: number) => Math.max(0.02, Math.cos(((y + 0.5) / GH - 0.5) * Math.PI)) * stepKm;
+  for (let pass = 0; pass < 2; pass++) for (let s = 0; s < 2; s++) {
+    const dir = s ? -1 : 1, y0 = s ? GH - 1 : 0;
+    for (let y = y0; y >= 0 && y < GH; y += dir) { const hx = cl(y), yp = y - dir, dg = Math.hypot(hx, stepKm);
+      for (let i = 0; i < GW * 2; i++) { const x = s ? (GW * 2 - 1 - i) % GW : i % GW, k = y * GW + x; if (D[k] === 0) continue;
+        let d = D[k]; const xp = (x - dir + GW) % GW; d = Math.min(d, D[y * GW + xp] + hx);
+        if (yp >= 0 && yp < GH) { d = Math.min(d, D[yp * GW + x] + stepKm, D[yp * GW + xp] + dg, D[yp * GW + (x + dir + GW) % GW] + dg); }
+        D[k] = d; } } }
+  // the bed, smoothed across a few hundred km (three box blurs, wrapped east–west)
+  // the open sea: deep water joined to the Southern Ocean. Deep water not joined to it (today's great lakes, where the maps have no ground) is
+  // a hole in the land, and the ice covers it as it covers the land
+  const sea = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
+  const seed = Math.round((-60 + 90) * 2 - 0.5) * GW + Math.round(180 * 2 - 0.5); if (hd[seed] < -400) { sea[seed] = 1; q[qt++] = seed; }
+  while (qh < qt) { const k = q[qh++], y = (k / GW) | 0, x = k - y * GW;
+    for (const n of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (n >= 0 && !sea[n] && hd[n] < -400) { sea[n] = 1; q[qt++] = n; } }
+  const B = new Float32Array(N), T = new Float32Array(N); for (let k = 0; k < N; k++) B[k] = hd[k] < -400 && !sea[k] ? 0 : Math.max(-600, hd[k]);
+  const blur = (X: Float32Array, r: number) => { const o = new Float32Array(N);
+    for (let y = 0; y < GH; y++) { let s = 0; for (let dx = -r; dx <= r; dx++) s += X[y * GW + (dx + GW) % GW];
+      for (let x = 0; x < GW; x++) { o[y * GW + x] = s / (2 * r + 1); s += X[y * GW + (x + r + 1) % GW] - X[y * GW + (x - r + GW) % GW]; } }
+    for (let x = 0; x < GW; x++) for (let y = 0; y < GH; y++) { let s = 0, n = 0; for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy >= 0 && yy < GH) { s += o[yy * GW + x]; n++; } } X[y * GW + x] = s / n; } };
+  blur(B, 3); blur(B, 3); blur(B, 3);
+  const th = new Float32Array(N), M = new Float32Array(N);
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const k = y * GW + x, c = row(y) * GW + x; if (!D[k] || ICE0[c] > 40 || sea[k]) continue;
+    const fade = Math.min(1, Math.max(0, (a[c] - 40) / 110));   // (where two of the ice maps blend as one gives way to the next)
+    const dk = Math.min(D[k], 3000), ease = dk >= 200 ? 1 : (dk / 200) * (dk / 200) * (3 - 2 * dk / 200);   // (eased in over its first 200 km: raised 22 times,
+    T[k] = B[k] + 3.3 * Math.sqrt(dk * 1000) * ease * fade; M[k] = 1;                                         //  a bare profile's edge is a cliff, and a small ice cap a pimple)
+  }
+  // (the surface rounded among the ice's own points only, so a range or a sea beside the ice does not pull its edge up or down)
+  const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2);
+  for (let k = 0; k < N; k++) if (M[k]) { const top = TM[k] / Math.max(MM[k], 1e-3); T[k] = top; if (top > hd[k]) th[k] = top - hd[k]; }
+  for (let k = 0; k < N; k++) if (th[k] > 0) hd[k] = T[k];
+  return th;
 }
 function evenPoles(cv: HTMLCanvasElement) {             // a canvas layer's rows within 1.5° of a pole, each made its own average
   const c = cv.getContext('2d')!, w = cv.width, k = Math.ceil(cv.height / 36);   // 5° from each pole, eased
@@ -197,7 +261,7 @@ interface Find { i: number; n: number; sites: number; sea: number; coast: number
 interface Arrow { p: THREE.Vector3; v: THREE.Vector3; cm: number; e: number }
 interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32Array; V: Float32Array; fam: Int16Array; LA: Float32Array; LO: Float32Array;
   finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
-  caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
+  caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; ith?: Float32Array | null; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
   water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null; hist?: number;
   deep?: { mask: Uint8Array; mapped: boolean } }
 
@@ -287,9 +351,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
     cd[k * 4 + 3] = 255;
   }
-  const h = heightTex(hd);
   const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
-  for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
   const pd = new Uint8Array(GW * GH * 4), tint = (f: number) => { const h = (f * 0.61803398875) % 1, c = new THREE.Color().setHSL(h, 0.55, 0.58); return [c.r * 255, c.g * 255, c.b * 255]; };
   const famAt = (k: number) => cellAt[k] >= 0 && best[k] > 0.25 ? fam[cellAt[k]] : -1, used = new Set<number>();
@@ -322,6 +384,8 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw);
   // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
   part('layers');
+  const ith = L.ice ? iceDomes(W, hd, L.ice) : null, h = heightTex(hd, ith); part('ice');
+  for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const cov = L.cover ? soften(L.cover, L.cover.width / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
   part('cover');
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
@@ -332,7 +396,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   part('pw'); const land = tex(L.land)!; part('pl'); const ice = tex(L.ice); part('pi'); const cover = tex(cov); part('pc');
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
-    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land, ice, cover, centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
+    caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land, ice, ith, cover, centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
     water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist };
 }
 
@@ -348,7 +412,7 @@ vec4 vnd(vec3 x) {                                   // value noise and its slop
 }`;
 // one moment's evidence, sampled where a point of the sphere lies: height above the sea, and how much of it is land
 const SAMPLE = `
-uniform sampler2D uH0, uH1, uL0, uL1; uniform float uMix, uMask0, uMask1, uCell0, uCell1, uDrop0, uDrop1;
+uniform sampler2D uH0, uH1, uL0, uL1; uniform float uMix, uMask0, uMask1, uCell0, uCell1, uDrop0, uDrop1, uIceOn;
 const float PI = 3.14159265358979;
 vec2 uvOf(vec3 p) { return vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5); }
 // a smooth (cubic B-spline) reading of a coarse grid, from four filtered reads: no creases between the half-degree points
@@ -376,14 +440,20 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
 // (the heights textures carry the slope of the land beside each height, east and north in metres per metre: worked out once a moment, heightTex)
 // (uvE: where the heights are read; the ground's shader reads them a little unevenly, so a coast the maps alone draw wanders below their
 // degree, while today's coasts, read at uv, stay exactly where they are)
+// (gIce: the ice sheets' painted thickness above their bed, in the heights' fourth channel; with the ice switched off the ground is its bed)
+float gIce = 0.0;
 float heightAt(vec2 uv, vec2 uvE, out float land, out vec2 slope) {
   vec4 a = smoothTex(uH0, uvE), b = smoothTex(uH1, uvE);
+  a.r -= a.a * (1.0 - uIceOn); b.r -= b.a * (1.0 - uIceOn); gIce = mix(a.a, b.a, uMix) * uIceOn;
   land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1), uMix);
+  land = max(land, smoothstep(30.0, 200.0, gIce));   // (an ice sheet covers the lakes of today under it: they are the ice's own work)
   slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
 }
 float heightAt(vec2 uv, out float land) {
-  float e0 = smoothTex(uH0, uv).r, e1 = smoothTex(uH1, uv).r;
+  vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv); float e0 = a.r - a.a * (1.0 - uIceOn), e1 = b.r - b.a * (1.0 - uIceOn);
+  gIce = mix(a.a, b.a, uMix) * uIceOn;
   land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1), uMix);
+  land = max(land, smoothstep(30.0, 200.0, gIce));
   return mix(e0, e1, uMix);
 }`;
 
@@ -408,8 +478,9 @@ ${NOISE}
 uniform vec4 uCaps0, uCaps1;
 uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uOct;
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
-uniform sampler2D uPl0, uPl1; uniform float uPlates, uIceOn, uSky, uPick, uDark; uniform vec3 uPickP;
+uniform sampler2D uPl0, uPl1; uniform float uPlates, uSky, uPick, uDark; uniform vec3 uPickP;
 uniform sampler2D uRel; uniform float uRelW0, uRelW1;
+uniform sampler2D uSat; uniform float uSatW0, uSatW1, uBathW0, uBathW1, uSatLod;
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
@@ -431,7 +502,9 @@ void main() {
   vec2 g = slope * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y));
   vec3 up = p, east = normalize(vec3(-p.z, 0.0, -p.x) + vec3(0.0, 1e-5, 0.0)), north = normalize(cross(east, up));
   east = normalize(cross(up, north));
-  float mtn = smoothstep(250.0, 2600.0, e) * land, hill = smoothstep(30.0, 600.0, e) * land;
+  // (on the ice sheets the ground's own height is its bed's: their smooth domes take no mountains' grain)
+  float iceT = gIce, onIce = smoothstep(30.0, 300.0, iceT);
+  float mtn = smoothstep(250.0, 2600.0, e - iceT) * land * (1.0 - onIce), hill = smoothstep(30.0, 600.0, e - iceT) * land * (1.0 - onIce);
   // the ground's colour: the sketch of climate belts, or today's measured landscapes, then ice where the records put it
   vec2 uvC = uv + (w1.yz * 0.0016 + w2.yz * 0.0006 + w3.yz * 0.0007) * wk;
   vec3 c0 = smoothTex(uC0, uvC).rgb, c1 = smoothTex(uC1, uvC).rgb;
@@ -440,13 +513,19 @@ void main() {
   if (uHasV0 > 0.5) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
   if (uHasV1 > 0.5) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
   vec3 ground = mix(c0, c1, uMix);
+  // today: the land in its own colours as satellites saw it (NASA's Blue Marble), where the picture shows land (its sea, and the blur of its
+  // coast, are left out, so where it and this globe's coast differ a little the land keeps the climate's colour)
+  float satW = mix(uSatW0, uSatW1, uMix), bathW = mix(uBathW0, uBathW1, uMix);
+  vec3 sat = satW + bathW > 0.0 ? LTEX(uSat, uv).rgb : vec3(0.0);
+  float sw = satW * (1.0 - smoothstep(0.02, 0.1, sat.b - max(sat.r, sat.g)));
+  ground = mix(ground, sat, sw);
   float vegB = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0), sandB = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r);
   // the painted relief: a fractal of the noise, ridged on the high ranges and softened where it is already steep (as water and frost wear
   // land down), strongest where the maps put high ground and faint on the plains; its finer octaves only once they are bigger than a pixel.
   // Today's own ridges and valleys (the atlas map's shaded relief), for the last two million years, replace most of it
   float relW = mix(uRelW0, uRelW1, uMix), hs = relW > 0.0 ? LTEX(uRel, uv).r - 0.502 : 0.0;
   float rough = smoothstep(0.001, 0.012, length(slope)), shoal = smoothstep(-1200.0, -40.0, e) * (1.0 - smoothstep(0.4, 0.6, land));
-  float amp = (0.0012 + 0.0024 * hill + 0.0035 * rough + 0.0075 * mtn) * land * (1.0 - 0.75 * relW) * mix(0.35, 1.0, step(0.5, uExag));
+  float amp = (0.0012 + 0.0024 * hill + 0.0035 * rough + 0.0075 * mtn) * land * (1.0 - 0.75 * relW) * mix(0.35, 1.0, step(0.5, uExag)) * (1.0 - 0.85 * onIce);
   // (each octave turned against the last, so the noise's own grid never lines up into stripes; a little sharper at the crests on the high
   // ranges)
   vec3 G = vec3(0.0); float pv = 0.0, pf = 0.0, ph = 0.0;
@@ -471,10 +550,13 @@ void main() {
   if (mix(uMask0, uMask1, uMix) < 0.5) land = mix(land, smoothstep(-35.0, 35.0, e + pv * 220.0), smoothstep(0.0, 0.08, land) * smoothstep(1.0, 0.92, land) + shoal);
   float land0 = land, lw = clamp(fwidth(land), 0.004, 0.5); land = smoothstep(0.5 - lw, 0.5 + lw, land);   // a coast is a line at any distance, not a blur
   mtn *= land; hill *= land; amp *= land;
-  vec3 n = normalize(up - east * g.x - north * g.y - G * amp);
+  // (for the last two million years today's own relief carries the ridges and valleys, so the maps' one-degree slope is eased: raised 22 times
+  // over a degree it laid a broad shadow along the foot of each great range, wider than any real one)
+  vec3 n = normalize(up - (east * g.x + north * g.y) * (1.0 - 0.6 * relW * (1.0 - onIce)) - G * amp);   // (not the ice's own domes: no relief map has them)
   // the ground's grain (painted, like the relief): crests lighter and hollows darker, greener where there is forest; bare rock where the
   // ground is steep; forest in clumps and clearings; sand in paler drifts
   float tilt = 1.0 - dot(n, up);
+  vec3 g0 = ground;
   ground *= 1.0 + 0.4 * pv * (0.3 + 0.7 * hill);
   ground = mix(ground, ground * vec3(0.84, 0.97, 0.8), vegB * smoothstep(0.02, -0.18, pv) * 0.55);
   ground = mix(ground, mix(vec3(0.50, 0.45, 0.39), ground, 0.4), smoothstep(0.06, 0.3, tilt) * land * 0.45);
@@ -486,10 +568,11 @@ void main() {
   ground *= 0.96 + 0.07 * m1.x + 0.05 * (w1.x - 0.5);
   ground *= 1.0 + 0.16 * ph * (1.0 - 0.5 * sandB);
   ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, w1.x) * 0.5);
+  ground = mix(ground, g0 * (1.0 + 0.2 * pv * (0.3 + 0.7 * hill)), sw * 0.85);   // (a satellite's picture needs no painted colours, only a little grain below its 7 km)
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
   vec4 wa = (uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0)) * (1.0 - uMix) + (uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0)) * uMix;
-  wa *= uWaters; float wet = clamp((wa.b - wa.r) * 4.0, 0.0, 1.0);
+  wa *= uWaters * (1.0 - onIce); float wet = clamp((wa.b - wa.r) * 4.0, 0.0, 1.0);
   ground = ground * (1.0 - wa.a) + wa.rgb;
   n = normalize(mix(n, up, wet));
   // (alpha: how much ice, as the map fades it; where two of its ice maps overlap as it moves from one to the next, solid ice)
@@ -501,14 +584,26 @@ void main() {
   float capL = max(smoothstep(caps.x + 1.0, caps.x - 1.0, fromS + wob) * step(0.5, caps.x), smoothstep(caps.y + 1.0, caps.y - 1.0, fromN + wob) * step(0.5, caps.y));
   float capS = max(smoothstep(caps.z + 1.5, caps.z - 1.5, fromS + wob) * step(0.5, caps.z), smoothstep(caps.w + 1.5, caps.w - 1.5, fromN + wob) * step(0.5, caps.w));
   ice = max(ice, capL * land) * uIceOn; capS *= uIceOn;
-  ground = mix(ground, vec3(0.93, 0.96, 0.98) * (1.0 + 0.25 * pv), ice * land);
+  // (a painted ice sheet is a little bluer and greyer near its edge, where it melts in summer and its old ice comes to the surface)
+  vec3 iceC = iceT > 0.5 ? mix(vec3(0.70, 0.79, 0.86), vec3(0.86, 0.90, 0.94), smoothstep(100.0, 1400.0, iceT)) : vec3(0.93, 0.96, 0.98);   // (a little less than
+  ground = mix(ground, iceC * (1.0 + mix(0.25, 0.08, onIce) * pv), ice * land);                                                                       //  white, so its domes show)
   // the sea: pale over the shallows, deepening to the ocean's blue (its shoals and channels a little uneven, painted like the coast)
   float d = max(-e, 0.0); if (land < 0.5) d = max(d, 6.0);
+  // water the maps give no depth (a sea inside the land, the Caspian: their height there is its surface): away from its shore a plain middle
+  // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
+  float unk = 0.0;
+  if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
+    unk = smoothstep(0.4, 0.08, mix(textureLod(uL0, uv, lc).a, textureLod(uL1, uv, lc).a, uMix)); }
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
+  d = mix(d, 45.0, unk);   // (evenly: no banks or channels painted where no depth is known)
   vec3 sea = mix(vec3(0.09, 0.30, 0.37), vec3(0.045, 0.19, 0.34), smoothstep(5.0, 90.0, d));
   { float dp = smoothstep(140.0, 1500.0, d), dw = clamp(fwidth(dp) * 3.0, 0.02, 0.5);   // the edge of the shelf, where the sea floor drops away: a few kilometres wide, not a blur
     sea = mix(sea, vec3(0.02, 0.085, 0.21), mix(dp, smoothstep(0.5 - dw, 0.5 + dw, dp), 0.6)); }
   sea *= 0.93 + 0.14 * m1.x;
+  // the shape of the ocean floor as soundings and satellites measured it (the Blue Marble's shading of its sea, against its own average over
+  // about a degree): ridges, fracture zones, seamounts and trenches, away from the shore
+  if (bathW > 0.0) { vec3 sm = textureLod(uSat, uv, uSatLod).rgb; float rb = (dot(sat, vec3(0.2, 0.3, 0.5)) + 0.012) / (dot(sm, vec3(0.2, 0.3, 0.5)) + 0.012);
+    sea *= mix(1.0, clamp(rb, 0.55, 1.7), bathW * (1.0 - land) * smoothstep(30.0, 400.0, d)); }
   sea *= 1.0 + (0.3 * pv + 0.08 * ph) * shoal;   // banks of sand a little paler, channels darker
   sea = mix(sea, vec3(0.55, 0.66, 0.66), 0.3 * (1.0 - smoothstep(0.0, 2.5 * lw, 0.5 - land0)) * step(land0, 0.5) * (1.0 - ice));   // the surf line along the shore
   sea = mix(sea, vec3(0.86, 0.92, 0.95), ice * (1.0 - land) * 0.85);                         // shelf ice over the sea
@@ -638,7 +733,7 @@ export function Globe3D() {
     // the picture's sharpness: full when the globe is still; lighter while a hand turns it or it glides (the full picture follows when it stops)
     const PR_FULL = Math.min(devicePixelRatio, 2), PR_MOVE = Math.max(0.75, PR_FULL * 0.55);
     renderer.setPixelRatio(PR_FULL); renderer.setClearColor(0x000000, 0);
-    el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy()); BIG = !phone && renderer.capabilities.maxTextureSize >= 8192;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     camera.position.set(0, 0.35, 4.3);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -657,6 +752,7 @@ export function Globe3D() {
       uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT },
       uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 }, uDark: { value: 0 },
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
+      uSat: { value: blank as THREE.Texture }, uSatW0: { value: 0 }, uSatW1: { value: 0 }, uBathW0: { value: 0 }, uBathW1: { value: 0 }, uSatLod: { value: 3.5 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
     };
     // the sphere: each corner shared by the triangles that meet there (an icosahedron as three.js builds it repeats a corner for every triangle,
@@ -986,6 +1082,9 @@ export function Globe3D() {
       s('uPl').value = b.pl; s('uH').value = b.h; s('uC').value = b.c; s('uL').value = b.land; s('uI').value = b.ice || blank; s('uV').value = b.cover || blank;
       s('uCaps').value = b.caps; s('uHasI').value = b.ice ? 1 : 0; s('uHasV').value = b.cover ? 1 : 0; s('uW').value = b.water || blank; s('uHasW').value = b.water ? 1 : 0;
       s('uRelW').value = U.uRel.value === flat ? 0 : reliefWeight(b.t);
+      if ((satWeight(b.t) > 0 || bathWeight(b.t) > 0) && U.uSat.value === blank) satTex().then(x => { if (!live || !x) return; U.uSat.value = x; U.uSatLod.value = Math.log2((x.image as HTMLImageElement).width / 360);
+        for (const k of [0, 1] as const) { (U as Record<string, { value: unknown }>)['uSatW' + k].value = satWeight(slotT[k]); (U as Record<string, { value: unknown }>)['uBathW' + k].value = bathWeight(slotT[k]); } kick(300); });
+      s('uSatW').value = U.uSat.value === blank ? 0 : satWeight(b.t); s('uBathW').value = U.uSat.value === blank ? 0 : bathWeight(b.t);
       s('uMask').value = b.t <= 405 || b.deep ? 1 : 0; s('uCell').value = b.t >= 4 && !b.deep ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0;
     };
     let W: Engine = null;
@@ -1097,7 +1196,20 @@ export function Globe3D() {
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
       // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
-      relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO }),
+      relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO, width: U.uRel.value !== flat ? (U.uRel.value.image as HTMLImageElement).width : 0 }),
+      // today as satellites see it (the Blue Marble's land, and its shading of the sea floor): loaded, and how strongly at the two moments shown
+      sat: () => ({ loaded: U.uSat.value !== blank, w: [U.uSatW0.value, U.uSatW1.value], bath: [U.uBathW0.value, U.uBathW1.value], width: U.uSat.value !== blank ? (U.uSat.value.image as HTMLImageElement).width : 0 }),
+      // the ice sheets' painted thickness (m): the thickest anywhere, and the thickest in North America and in northern Europe
+      ice: (lat?: number, lon?: number) => { const o = { max: 0, america: 0, europe: 0 }; const th = cur?.ith;
+        if (lat !== undefined && lon !== undefined) { const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW;
+          const hh = cur ? THREE.DataUtils.fromHalfFloat((cur.h.image.data as Uint16Array)[k * 4]) : null; return { th: th ? Math.round(th[k]) : 0, h: hh === null ? null : Math.round(hh) }; }
+        if (!th) return o;
+        for (let k = 0; k < th.length; k++) { if (!th[k]) continue; const lat = (Math.floor(k / GW) + 0.5) / 2 - 90, lon = (k % GW + 0.5) / 2 - 180; o.max = Math.max(o.max, th[k]);
+          if (lat > 38 && lat < 80 && lon > -150 && lon < -50) o.america = Math.max(o.america, th[k]); if (lat > 48 && lat < 75 && lon > -10 && lon < 60) o.europe = Math.max(o.europe, th[k]); }
+        for (const k of ['max', 'america', 'europe'] as const) o[k] = Math.round(o[k]); return o; },
+      // the moment's land layer at a place, as the ground's shader reads it (0 sea, 1 land)
+      landAt: (lat: number, lon: number) => { if (!cur) return null; const cv = cur.land.image as HTMLCanvasElement, x = Math.floor((lon + 180) / 360 * cv.width) % cv.width, y = Math.min(cv.height - 1, Math.floor((90 - lat) / 180 * cv.height));
+        return cv.getContext('2d')!.getImageData(x, y, 1, 1).data[3] / 255; },
       landPoint: () => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(); let best: [number, number] | null = null, bd = 1e9;
         for (let i = 0; i < cur.E.length; i += 3) { if (!(cur.E[i] > 300) || cur.U[i]) continue;
           const v = new THREE.Vector3(cur.P[i * 3], cur.P[i * 3 + 2], -cur.P[i * 3 + 1]), f = v.dot(camera.position.clone().normalize()); if (f < 0.8) continue;
@@ -1263,7 +1375,12 @@ export function Globe3D() {
         the elevation maps of Scotese &amp; Wright (2018), one every 5 million years. Mountains and sea floor are drawn {EXAG} times taller than they are,
         or they would not show at all.</p>
       <p><b>The coasts</b> are the atlas map’s: today’s coast carried on its plate, except where the maps of the time clearly disagree. Before
-        405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.</p>
+        405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.
+        Those records say where the ice lay, not how thick it was, so <b>the ice sheets’ height is painted</b>: each is given the shape an ice sheet takes on
+        its bed, rising with the square root of the distance from its edge (Nye 1951). That makes the North American ice about 4 km thick at its
+        middle, close to what reconstructions find (Gowan et al. 2021). Ice that thick flows over a valley or a lake’s basin without dipping into
+        it, so the surface is drawn smooth over a few hundred kilometres; only a range that stands higher rises through it. Its edges are a little bluer and greyer, where it melted each summer. The ice
+        that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
         atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
         on the ground they are tens of kilometres wide, not lines. Two moments have the evidence of their own time instead, as on the atlas’s
@@ -1271,8 +1388,18 @@ export function Globe3D() {
         them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
         And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
         preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
+      <p><b>Today the land has its own colours, as satellites saw it</b>: NASA’s Blue Marble: Next Generation, pictures taken from space over a
+        summer month of 2004 with the clouds taken out, about 7 km a point (NASA Earth Observatory, through the open basemap package). So its
+        snow is one summer’s, and its fields and forests are this century’s. The globe uses it only for the last two or three hundred years;
+        before that there were more forests and fewer fields than it shows, so the land’s colours come from its climate again. Where the picture
+        and the globe’s coast differ by a few kilometres, the land keeps its climate’s colour. The same picture shades <b>the shape of the ocean
+        floor</b> into the sea, as ships’ soundings and satellites measured it: ridges, fracture zones, seamounts and trenches, for the last
+        100,000 years (the floor has moved too little since to see at this size). A sea inside the land that the maps give no depth, like the
+        Caspian, is a plain middle blue: nothing here says how deep it is.</p>
       <p><b>The ridges and valleys</b> of the last two million years are today’s own, from the world shaded relief the atlas’s map uses
-        (Natural Earth, through the open basemap package), fading out further back, where the mountains were different.</p>
+        (Natural Earth, through the open basemap package), 8,192 points round the world on a computer and 4,096 on a phone, fading out
+        further back, where the mountains were different. Over those years they take the place of most of the maps’ own one-degree slope, which,
+        drawn {EXAG} times taller, laid a broad shadow along the foot of each great range.</p>
       <p><b>Everything smaller than the maps’ one degree (about 110 km) is painted, not a map.</b> The maps of the time give one height
         every degree, so the globe reads them smoothly and paints a grain of its own below that, finer the closer you come. Its ridges
         and valleys are strongest where the maps put mountains or steep ground and faint on their plains. The colours’ grain follows the

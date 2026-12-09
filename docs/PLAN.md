@@ -66,6 +66,13 @@ slope in shadow stays a clean, darker colour instead of going grey-brown, and sa
 the big colour blotches are smaller and a fine grain sharper (an octave is whole once it is four pixels or more, not ten). The time dial
 no longer draws a dark block past today, and its bands fade at an edge where they run on; on a phone the row of moments fades only at an
 edge with more beyond it, and settles on a whole moment.
+**Then working back from today, period by period** (Evan: “Work backwards they all need work it's not cutting edge on executiiin and function
+and visuals yet”). **Today** first: the land in its own colours as satellites saw it (NASA's Blue Marble: Next Generation, a summer month of
+2004, for the last two or three hundred years only), the shape of the ocean floor shaded into the sea from the same picture (the last 100,000
+years), today's relief at 8,192 points round the world (4,096 on a phone) with the maps' broad one-degree shadow eased under it, and the
+Caspian back as a sea: the plate data had made it land, because three blocks overlap across it (`tools/cut_plate_seas.py` cuts Natural
+Earth's great enclosed seas back out of today's land; the classic map gets it too). Its depth is not in the maps, so it is an even middle
+blue, and the page says so. **The Ice Age** next: the ice sheets were flat white paint on the ground, so each is given the shape an ice sheet takes on its bed (Nye 1951's profile, square root of the distance from its edge, eased in over 200 km), about 4 km at the middle of the North American ice and 3 km over Scandinavia, as reconstructions find (Gowan et al. 2021); over a bed smoothed across a few hundred km and then rounded, so thick ice does not dip into the Great Lakes' basins or crease along its divides; the lakes and rivers under it are covered; the page says the height is painted. Next, in order: the rest of the Ice Age, the Age of Mammals, the Cretaceous, and on back.
 Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). The ranges come from
 `tiles/finds`, which keeps the first three kinds listed at each dig, so they miss about half of all digs (T. rex: 47 of 82 drawn): **on
 Evan's Mac** (the fossil cache), build `ranges.json` from every kind at every dig and the cards' “not drawn yet” lines go. **Ask Evan** which of the
