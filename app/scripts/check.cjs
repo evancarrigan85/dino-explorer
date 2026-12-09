@@ -306,6 +306,18 @@ srv.listen(0, '127.0.0.1', async () => {
       ? await p.locator('.g3-time > .g3-moments').count() === 1 && await p.locator('.td-mid').count() === 0
       : await p.locator('.td-zoom .td-mid .g3-moments.g3-inrow').count() === 1 && await p.locator('.g3-moments').count() === 1);
     ok(dev + ': the living globe offers the life of the moment', await p.locator('.g3-lifebtn').isVisible());
+    // the time dial: the ruler ends at today, with nothing drawn past it (no dark block), and where its bands run on past the dial's edge
+    // they fade out there; on a phone the row of moments scrolls sideways and fades only at an edge that has more beyond it
+    { const dl = await p.evaluate(() => { const c = document.querySelector('.td-cv'), g = c.getContext('2d'), k = c.width / c.clientWidth, y = Math.round(58 * k);
+        const a = x => g.getImageData(Math.round(x * k), y, 1, 1).data[3]; const w = c.clientWidth;
+        let xn = -1; for (let x = w - 1; x > w * 0.5; x--) if (a(x) > 0) { xn = x; break; }
+        return { past: a(Math.min(w - 2, xn + 6)), edge: a(1), inner: a(40), xn, w }; });
+      ok(dev + ': the time dial ends at today with nothing drawn past it, and its bands fade at an edge where they run on', dl.xn > dl.w * 0.85 && dl.xn < dl.w - 8 && dl.past === 0 && dl.edge < dl.inner * 0.5, JSON.stringify(dl)); }
+    if (mob) { const ms = await p.evaluate(async () => { const r = document.querySelector('.g3-time > .g3-moments'), st = getComputedStyle(r), m = st.maskImage || st.webkitMaskImage;
+        r.scrollLeft = 0; await new Promise(f => setTimeout(f, 150)); const c0 = r.className; r.scrollLeft = r.scrollWidth; await new Promise(f => setTimeout(f, 150));
+        return { scrolls: r.scrollWidth > r.clientWidth, snap: st.scrollSnapType, m, c0, c1: r.className }; });
+      ok(dev + ': on a phone the moments scroll in one row that fades at an edge only where more lie beyond, and settles on a whole moment', ms.scrolls && /gradient/.test(ms.m) && /x/.test(ms.snap)
+        && /at-start/.test(ms.c0) && !/at-end/.test(ms.c0) && /at-end/.test(ms.c1) && !/at-start/.test(ms.c1), JSON.stringify(ms)); }
     // the layer switches: one button opens a panel of them, each with a line on what it shows, on screen; Escape closes it
     await p.click('.g3-laybtn'); await p.waitForTimeout(200);
     const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('button')];

@@ -58,6 +58,13 @@ crisp coasts with a surf line, and bays and islets on the coasts only the maps o
 are never moved). Close over the land the frame holds 4 to 25 times the fine detail of the maps alone (`grain()`), a far frame costs a
 little less than before and a close one about 8% more (test browser). Also fixed: the coast and ice masks were read from the canvas's colour,
 which is all-or-nothing at each pixel, so the oldest plate blocks had saw-toothed coasts and the Ice Age's ice ignored its fading.
+**Then: beautiful, not muddy** (Evan: “This needs to be beautiful high quality not muddy”; “Scroll band is weird too”). The light is now
+worked out as light (the colours turned into light, a sun and a blue sky's fill, the sea mirroring the sky more the flatter you look across
+it, a broad soft sheen of sun on the water far away and a glitter only close up), then finished as film finishes it (a filmic curve), so a
+slope in shadow stays a clean, darker colour instead of going grey-brown, and sand and ice do not burn out. The shallows are a quieter teal;
+the big colour blotches are smaller and a fine grain sharper (an octave is whole once it is four pixels or more, not ten). The time dial
+no longer draws a dark block past today, and its bands fade at an edge where they run on; on a phone the row of moments fades only at an
+edge with more beyond it, and settles on a whole moment.
 Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). The ranges come from
 `tiles/finds`, which keeps the first three kinds listed at each dig, so they miss about half of all digs (T. rex: 47 of 82 drawn): **on
 Evan's Mac** (the fossil cache), build `ranges.json` from every kind at every dig and the cards' “not drawn yet” lines go. **Ask Evan** which of the

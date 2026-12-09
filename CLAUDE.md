@@ -446,7 +446,13 @@ builds, passes the checks and has been looked at.
   so it has bays, headlands and islets, while today's coasts carried on their plates (the mask) are never moved; every coast is then made a
   line at any distance (`fwidth` threshold) with a faint surf line. Masks and ice are read from the canvases' alpha (their colour,
   unpremultiplied, is a staircase). “How this globe is made” says all of it (“Everything smaller than the maps’ one degree… is painted, not a
-  map”). Hooks `grain()` (fine detail in the middle of a frame), `octaves(k)` (0: the maps alone), `landLL()`. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
+  map”). Hooks `grain()` (fine detail in the middle of a frame), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
+  muddy”): the colours are chosen as they look, turned into light (`pow 2.2`), lit by the sun (wrapped a little round slopes) and the blue
+  sky's fill, the sea mirroring the sky by Fresnel, a broad soft sheen of sun far off and a sharp glitter only once the chop shows, then
+  finished by a filmic curve (ACES, Narkowicz) and the screen's curve. Never add light after the curve, and never brighten a colour to
+  make it read: lighten it in the palette (`LOOK`) or the sea's colours. **The time dial** ends at today with nothing drawn past it, and
+  fades its bands at an edge where they run on; on a phone the moments' row fades only at an edge with more beyond (`at-start`/`at-end`,
+  `momEdges`) and snaps to a whole moment. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at
   the moment (each tied to its plate at the animal's own oldest age, best known first, the six best known and the chosen one named; layer
   “Life”); “Life then” lists them with each one's span on a strip of time; a card (how we know, the record, still argued, its family as

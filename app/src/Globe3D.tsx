@@ -36,8 +36,8 @@ const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }
 ];
 // land before recorded history: the atlas's sketch of climate belts (engine hxState), in the colours of land seen from space
 const LOOK: Record<string, [number, number, number]> = {
-  rainforest: [34, 62, 28], swamp: [40, 58, 32], forest: [58, 82, 42], boreal: [48, 64, 44], tundra: [118, 112, 92],
-  grassland: [148, 140, 86], scrub: [160, 138, 98], desert: [208, 172, 118], bare: [132, 106, 86], moss: [104, 102, 76], ice: [238, 242, 244],
+  rainforest: [30, 68, 32], swamp: [38, 64, 40], forest: [54, 88, 42], boreal: [44, 70, 48], tundra: [124, 120, 100],
+  grassland: [152, 146, 86], scrub: [168, 146, 102], desert: [216, 182, 126], bare: [140, 114, 90], moss: [100, 110, 78], ice: [238, 242, 244],
 };
 // today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
 const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861', 4: '#d4b27c', 5: '#3a5a2b', 6: '#6f7444', 7: '#2f432c', 8: '#8a8672', 9: '#eef3f6' };
@@ -417,14 +417,14 @@ void main() {
   vec3 p = normalize(vP); vec2 uv = uvOf(p);
   gdx = dFdx(uv); gdy = dFdy(uv); gdx.x -= floor(gdx.x + 0.5); gdy.x -= floor(gdy.x + 0.5);   // (no jump where longitude wraps round)
   // how much of the sphere one pixel spans, and so the finest painted grain worth adding (a grain finer than about two pixels would
-  // only flicker as the globe turns, so a far view adds less, and costs less)
-  float fp = max(length(fwidth(p)), 1e-6), top = 0.42 / fp, cosl = max(0.2, sqrt(1.0 - p.y * p.y));
+  // only flicker as the globe turns, so a far view adds less, and costs less; an octave is whole once it is four pixels or more)
+  float fp = max(length(fwidth(p)), 1e-6), top = 0.9 / fp, cosl = max(0.2, sqrt(1.0 - p.y * p.y));
   // BELOW THE MAPS' ONE DEGREE (about 110 km) EVERYTHING IS PAINTED (said on the page). The heights are read a little unevenly, so a coast
   // that only the maps of the time draw wanders in small bays and headlands instead of tracing a smooth curve (today's coasts, carried on
   // their plates, stay exactly where they are); the borders of the colours' belts wander more broadly
-  vec4 w1 = vnd(p * 11.0 + 1.7), w2 = vnd(p * 37.0 + 5.1), w3 = top > 120.0 ? vnd(p * 118.0 + 2.3) : vec4(0.5, 0.0, 0.0, 0.0);
+  vec4 w1 = vnd(p * 11.0 + 1.7), w2 = vnd(p * 37.0 + 5.1), w3 = top > 257.0 ? vnd(p * 118.0 + 2.3) : vec4(0.5, 0.0, 0.0, 0.0);
   vec2 wk = vec2(1.0 / cosl, 2.0);
-  vec2 uvE = uv + (w1.yz * 0.0004 + w2.yz * 0.00025 + w3.yz * 0.0001 * smoothstep(120.0, 240.0, top)) * wk;
+  vec2 uvE = uv + (w1.yz * 0.0004 + w2.yz * 0.00025 + w3.yz * 0.0001 * smoothstep(257.0, 514.0, top)) * wk;
   float land; vec2 slope; float e = heightAt(uv, uvE, land, slope);
   // the slope of the ground (metres per metre, from the heights either side), raised as the heights are
   vec2 g = slope * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y));
@@ -448,7 +448,7 @@ void main() {
   float amp = (0.0012 + 0.0024 * hill + 0.0035 * rough + 0.0075 * mtn) * land * (1.0 - 0.75 * relW) * mix(0.35, 1.0, step(0.5, uExag));
   // (each octave turned against the last, so the noise's own grid never lines up into stripes; a little sharper at the crests on the high
   // ranges)
-  vec3 G = vec3(0.0); float pv = 0.0, pf = 0.0;
+  vec3 G = vec3(0.0); float pv = 0.0, pf = 0.0, ph = 0.0;
   if (land > 0.0 || shoal > 0.0) {   // (the shallow sea floor takes the grain too: its banks and channels; and so do the coasts, below)
     const mat3 M = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
     float b = 1.0, f = 52.0, dmp = 0.0, fw = 1.0, rg = 0.5 * mtn;
@@ -461,7 +461,8 @@ void main() {
       pv += k * (v * (1.0 - rg) + (0.25 - abs(v)) * rg);
       G += k * f * (transpose(R) * (q.yzw * (1.0 - rg - sv * rg)));
       if (i >= 2) { pf += fw * fade * v; fw *= 0.6; }
-      dmp += dot(q.yzw, q.yzw) * 0.35 * b; b *= 0.4; f *= 2.07; pp = M * pp; R = M * R;
+      if (i >= 3) ph += fade * v * 0.7;
+      dmp += dot(q.yzw, q.yzw) * 0.35 * b; b *= i < 2 ? 0.4 : 0.5; f *= 2.07; pp = M * pp; R = M * R;
     }
   }
   G -= p * dot(G, p);
@@ -473,15 +474,16 @@ void main() {
   // the ground's grain (painted, like the relief): crests lighter and hollows darker, greener where there is forest; bare rock where the
   // ground is steep; forest in clumps and clearings; sand in paler drifts
   float tilt = 1.0 - dot(n, up);
-  ground *= 1.0 + 0.55 * pv * (0.3 + 0.7 * hill);
+  ground *= 1.0 + 0.4 * pv * (0.3 + 0.7 * hill);
   ground = mix(ground, ground * vec3(0.84, 0.97, 0.8), vegB * smoothstep(0.02, -0.18, pv) * 0.55);
-  ground = mix(ground, mix(vec3(0.40, 0.37, 0.33), ground, 0.35), smoothstep(0.05, 0.28, tilt) * land * 0.55);
+  ground = mix(ground, mix(vec3(0.50, 0.45, 0.39), ground, 0.4), smoothstep(0.06, 0.3, tilt) * land * 0.45);
   ground = mix(ground, ground * vec3(0.92, 0.86, 0.8) + vec3(0.05, 0.04, 0.03), mtn * 0.6);   // bare rock on the high ranges
-  ground *= 1.0 - 0.16 * vegB * smoothstep(-0.15, 0.25, pf);
+  ground *= 1.0 - 0.12 * vegB * smoothstep(-0.3, 0.4, pf);
   ground = mix(ground, ground * vec3(1.12, 1.05, 0.94), sandB * smoothstep(0.0, 0.25, pf) * 0.6);
   vec4 m1 = vnd(p * 7.0 + 2.0);
   ground = mix(ground, ground * vec3(1.07, 0.97, 0.88), smoothstep(0.35, 0.75, w2.x) * 0.45 * (1.0 - vegB * 0.5));
-  ground *= 0.88 + 0.2 * m1.x + 0.12 * (w1.x - 0.5);
+  ground *= 0.96 + 0.07 * m1.x + 0.05 * (w1.x - 0.5);
+  ground *= 1.0 + 0.16 * ph * (1.0 - 0.5 * sandB);
   ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, w1.x) * 0.5);
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
@@ -502,48 +504,59 @@ void main() {
   // the sea: pale over the shallows, deepening to the ocean's blue (its shoals and channels a little uneven, painted like the coast)
   float d = max(-e, 0.0); if (land < 0.5) d = max(d, 6.0);
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
-  vec3 sea = mix(vec3(0.13, 0.40, 0.46), vec3(0.06, 0.24, 0.36), smoothstep(5.0, 120.0, d));
+  vec3 sea = mix(vec3(0.09, 0.30, 0.37), vec3(0.045, 0.19, 0.34), smoothstep(5.0, 90.0, d));
   { float dp = smoothstep(140.0, 1500.0, d), dw = clamp(fwidth(dp) * 3.0, 0.02, 0.5);   // the edge of the shelf, where the sea floor drops away: a few kilometres wide, not a blur
-    sea = mix(sea, vec3(0.018, 0.07, 0.165), mix(dp, smoothstep(0.5 - dw, 0.5 + dw, dp), 0.6)); }
+    sea = mix(sea, vec3(0.02, 0.085, 0.21), mix(dp, smoothstep(0.5 - dw, 0.5 + dw, dp), 0.6)); }
   sea *= 0.93 + 0.14 * m1.x;
-  sea *= 1.0 + (0.6 * pv + 0.2 * pf) * shoal;   // banks of sand a little paler, channels darker
-  sea = mix(sea, sea * 1.35 + vec3(0.02, 0.05, 0.05), (1.0 - smoothstep(0.0, 3.0 * lw, 0.5 - land0)) * step(land0, 0.5) * (1.0 - ice));   // the surf line along the shore
+  sea *= 1.0 + (0.3 * pv + 0.08 * ph) * shoal;   // banks of sand a little paler, channels darker
+  sea = mix(sea, vec3(0.55, 0.66, 0.66), 0.3 * (1.0 - smoothstep(0.0, 2.5 * lw, 0.5 - land0)) * step(land0, 0.5) * (1.0 - ice));   // the surf line along the shore
   sea = mix(sea, vec3(0.86, 0.92, 0.95), ice * (1.0 - land) * 0.85);                         // shelf ice over the sea
   sea = mix(sea, vec3(0.80, 0.87, 0.91), capS * (0.55 + 0.25 * m1.x));                        // sea ice
   // the sea's surface, close up: a fine chop, so the sun's glitter breaks up as it does on real water
   vec3 sn = up;
-  if (top > 300.0 && land < 1.0) { vec4 c = vnd(p * 520.0 + 8.0); vec3 cg = c.yzw - up * dot(c.yzw, up); sn = normalize(up + cg * 0.03 * smoothstep(300.0, 600.0, top)); }
+  if (top > 643.0 && land < 1.0) { vec4 c = vnd(p * 520.0 + 8.0); vec3 cg = c.yzw - up * dot(c.yzw, up); sn = normalize(up + cg * 0.03 * smoothstep(643.0, 1286.0, top)); }
   // the plate layer: each block of the model in its own colour (where a block is), a bright seam where two meet
   vec4 pl = mix(texture(uPl0, uv), texture(uPl1, uv), uMix); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
   vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
   ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
   // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
   float veg = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0) * (1.0 - ice), sand = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r) * (1.0 - ice);
-  // light: a sun to the upper left of the viewer, a soft dusk at its edge, a faint glow of sky on the night side
+  // LIGHT, worked out as light (the colours above are chosen as they look, so they are turned into light first), then finished as film
+  // finishes it: a slope in shadow stays a clean, darker colour instead of going muddy, and the brightest sand and ice do not burn out
+  vec3 gL = pow(max(ground, vec3(0.0)), vec3(2.2)), sL = pow(max(sea, vec3(0.0)), vec3(2.2));
   vec3 V = normalize(uCam - vW), L = normalize(uSun);
-  float day = smoothstep(-0.18, 0.32, dot(up, L)), lam = max(dot(n, L), 0.0);
-  float shade = 0.12 + 0.95 * lam * (1.0 - 0.12 * veg) + 0.06 * sand * pow(max(dot(V, L), 0.0), 2.0);
-  shade *= max(0.25, 1.0 + hs * 1.7 * relW * (1.0 - 0.85 * ice) * (1.0 - wet));
-  vec3 dusk = vec3(1.0, 0.62, 0.38) * smoothstep(0.32, 0.0, abs(dot(up, L) - 0.06)) * 0.22;
-  vec3 col = mix(sea * (0.35 + 0.75 * max(dot(up, L), 0.0)), ground * shade * 1.25, land);
-  col = col * day + dusk * day * land * 0.6;
+  float mu = dot(up, L), day = smoothstep(-0.18, 0.32, mu), sunUp = smoothstep(-0.1, 0.18, mu);
+  // the sun, a little round the slopes (the air scatters it), and the blue sky's own light from above, so a shadow is blue, not black
+  float wrapL = clamp((dot(n, L) + 0.15) / 1.15, 0.0, 1.0);
+  vec3 SUN = vec3(1.0, 0.95, 0.87) * 3.0, SKYL = vec3(0.30, 0.42, 0.62) * 0.6;
+  float rel = max(0.25, 1.0 + hs * 1.7 * relW * (1.0 - 0.85 * ice) * (1.0 - wet));
+  vec3 lit = gL * (SUN * wrapL * (1.0 - 0.1 * veg) * sunUp + SKYL * (0.6 + 0.4 * dot(n, up)) * day) * rel;
+  lit += gL * SUN * 0.05 * sand * pow(max(dot(V, L), 0.0), 2.0) * sunUp;
+  // the sea: its colour lit from above, then the sky mirrored in it, more the flatter you look across it
+  vec3 seaLit = sL * (SUN * (0.3 + 0.7 * max(mu, 0.0)) * sunUp + SKYL * day) * 1.15;
+  float fres = pow(1.0 - max(dot(sn, V), 0.0), 5.0);
+  seaLit = mix(seaLit, vec3(0.16, 0.32, 0.72) * day, (0.03 + 0.6 * fres) * uSky * (1.0 - ice * 0.8));
+  vec3 col = mix(seaLit, lit, land);
+  col += vec3(1.0, 0.45, 0.2) * smoothstep(0.32, 0.0, abs(mu - 0.06)) * 0.05 * day * land;   // a soft dusk at the edge of the day
   // sunlight on water, and on ice
   vec3 Hh = normalize(L + V);
-  float glint = pow(max(dot(sn, Hh), 0.0), 900.0) * 0.45 + pow(max(dot(sn, Hh), 0.0), 60.0) * 0.05;
-  col += vec3(1.0, 0.95, 0.85) * glint * (1.0 - land * (1.0 - wet * (1.0 - ice))) * day;   // (on the sea, and on lakes and rivers)
-  col += vec3(0.9) * pow(max(dot(n, Hh), 0.0), 30.0) * 0.12 * ice * day;
-  col += vec3(1.0, 0.92, 0.8) * pow(max(dot(n, Hh), 0.0), 8.0) * 0.035 * sand * land * day;            // a soft sheen on dry sand
-  col += vec3(0.42, 0.6, 0.9) * pow(1.0 - max(dot(up, V), 0.0), 5.0) * 0.35 * (1.0 - land) * day * uSky;   // the sky mirrored in the sea, edge-on
+  float sh = max(dot(sn, Hh), 0.0), chop = smoothstep(643.0, 1286.0, top);
+  float glint = pow(sh, 140.0) * 0.05 + pow(sh, 24.0) * 0.006 + pow(sh, 900.0) * 0.4 * chop;
+  col += SUN * glint * (1.0 - land * (1.0 - wet * (1.0 - ice))) * sunUp;   // (on the sea, and on lakes and rivers)
+  col += SUN * pow(max(dot(n, Hh), 0.0), 30.0) * 0.08 * ice * sunUp;
   // the sky seen edge-on: a blue haze towards the rim, warmer near dusk
   float rim = pow(1.0 - max(dot(up, V), 0.0), 2.6);
-  vec3 sky = mix(vec3(0.35, 0.58, 0.95), vec3(0.95, 0.6, 0.4), smoothstep(0.4, 0.0, dot(up, L)) * 0.5);
-  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.6 * day * uSky);
-  col = mix(col, vec3(1.0, 0.85, 0.55), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
+  vec3 sky = mix(vec3(0.10, 0.27, 0.85), vec3(0.85, 0.32, 0.14), smoothstep(0.4, 0.0, mu) * 0.5);
+  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.55 * day * uSky);
+  col = mix(col, vec3(1.6, 1.05, 0.45), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
   // the place a reader tapped: a thin ring, named in its card
-  float pd = distance(p, uPickP); col = mix(col, vec3(1.0, 0.88, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
-  col += vec3(0.008, 0.014, 0.03) * (1.0 - day);
-  col = mix(col, col * vec3(0.55, 0.36, 0.3) * 0.75, uDark);   // before liquid water (said on the page): dark, unmapped rock
-  o = vec4(pow(col * 1.18, vec3(0.9)), 1.0);
+  float pd = distance(p, uPickP); col = mix(col, vec3(1.8, 1.3, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
+  col += vec3(0.002, 0.004, 0.011) * (1.0 - day);
+  col = mix(col, col * vec3(0.3, 0.13, 0.09) * 0.5, uDark);   // before liquid water (said on the page): dark, unmapped rock
+  // the finish: a film's curve (ACES, as Narkowicz fits it), then the screen's own curve
+  col *= 0.62; col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 0.88);   // (the curve deepens colours; a little less, so they stay natural)
+  o = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
 }`;
 
 // where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area
@@ -1176,10 +1189,14 @@ export function Globe3D() {
   useEffect(() => {                                     // the chosen moment in view, where the row of moments scrolls
     const r = document.querySelector('.g3-moments'), b = r && r.querySelector('[aria-pressed="true"]') as HTMLElement | null; if (!r || !b || r.scrollWidth <= r.clientWidth) return;
     const x = b.offsetLeft - (r as HTMLElement).offsetLeft, w = b.offsetWidth; if (x < r.scrollLeft + 12 || x + w > r.scrollLeft + r.clientWidth - 12) r.scrollTo({ left: x - (r.clientWidth - w) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' }); }, [t, place]);
+  // (where the row scrolls, it fades only at an edge that has more beyond it)
+  const momRef = useRef<HTMLDivElement>(null);
+  const momEdges = () => { const r = momRef.current; if (!r) return; r.classList.toggle('at-start', r.scrollLeft < 4); r.classList.toggle('at-end', r.scrollLeft + r.clientWidth > r.scrollWidth - 4); };
+  useEffect(() => { momEdges(); const r = momRef.current; if (!r) return; const ro = new ResizeObserver(momEdges); ro.observe(r); return () => ro.disconnect(); }, [place]);
   const sliceWords = (s0: number) => s0 < 3 ? 'the last 2.5 million years' : `rocks ${Math.max(0, s0 - 2.5)}–${s0 + 2.5} million years old`;
   const per = periodAt(t);
 
-  const moments = <div className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
+  const moments = <div ref={momRef} onScroll={momEdges} className={'g3-moments' + (side ? ' g3-side' : place === 'row' ? ' g3-inrow' : '')} role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
     onClick={() => { if (playing) togglePlay(); liveRef.current = false; setT(m.t); }}>{m.label}</button>)}</div>;
   // a card is open: on a phone it takes the time panel's place at the bottom (the time panel steps aside), so the globe is covered no more
   // than before; on a wide screen the globe moves over, out from under it

@@ -89,8 +89,14 @@ export function TimeDial({ t, onScrub, marks, lead, extra }: Props) {
       g.font = 'italic 10px system-ui, sans-serif'; const tw = g.measureText(words).width;
       if (x1 - x0 > tw + 16) { g.fillStyle = 'rgba(214,190,150,0.75)'; g.fillText(words, clamp(x1 - tw - 8, x0 + 6, w - tw - 6), ROWS[3].y + ROWS[3].h - 3); }
     }
-    // the future is blank
-    const xn = X(0); if (xn < w) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(xn, 14, w - xn, H - 14); }
+    // the ruler ends at today (nothing is drawn past it) and at the Earth's birth; where it runs on past an edge of the dial, its bands fade
+    // out there instead of stopping short, so a cut band never looks like the end of time
+    for (const [side, runs] of [[0, X(T_MAX) < -1], [1, X(0) > w + 1]] as [number, boolean][]) {
+      if (!runs) continue; const fw = Math.min(28, w * 0.06), x0 = side ? w - fw : 0, gr = g.createLinearGradient(x0, 0, x0 + fw, 0);
+      gr.addColorStop(side ? 0 : 1, 'rgba(0,0,0,0)'); gr.addColorStop(side ? 1 : 0, 'rgba(0,0,0,1)');
+      g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = gr; g.fillRect(x0, ROWS[0].y, fw, ROWS[3].y + ROWS[3].h - ROWS[0].y); g.restore();
+    }
+    { const xn = X(0); if (xn > 0 && xn < w) { g.fillStyle = 'rgba(243,215,156,0.5)'; g.fillRect(Math.round(xn) - 0.5, ROWS[0].y, 1, ROWS[3].y + ROWS[3].h - ROWS[0].y); } }
     // the ticks, at a step that leaves room for their words
     const step = STEPS.slice().reverse().find(s => s * k >= (w < 500 ? 70 : 88)) || STEPS[0];
     g.strokeStyle = 'rgba(240,225,190,0.45)'; g.fillStyle = 'rgba(240,228,200,0.8)'; g.font = '10.5px system-ui, sans-serif'; g.lineWidth = 1;
