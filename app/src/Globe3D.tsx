@@ -195,7 +195,9 @@ function heightTex(ef: Float32Array, th: Float32Array | null = null) {   // (th:
 /* THE ICE SHEETS' SHAPE (painted, and said so on the page). The records give where the ice lay, not how thick it was, so each sheet is given the
    shape an ice sheet takes on its bed: its height above the bed grows with the square root of the distance from its edge (the classic profile of
    Nye 1951; here 3.3 √x metres at x metres, for a bed the ice slides on easily, which gives the North American ice about 4 km at its middle, as
-   reconstructions find it; eased in over its first 200 km), over the bed smoothed across about 150 km, so a range under the ice rises through it only where it stands higher. The
+   reconstructions find it; eased in over its first 200 km), over the bed smoothed across a few hundred km (thick ice flows over a valley or a lake's
+   basin without dipping into it), the surface then rounded across about 200 km (a profile from the distance alone has sharp creases along its
+   divides), so a range under the ice rises through it only where it stands higher. The
    ice still there today is left as the maps have it: their heights are its surface. Only ice on land or on a shallow sea floor (grounded) is
    raised. Returns the ice's thickness above the maps' height at each grid point, and raises hd where it is. */
 let ICE0: Uint8Array | null = null;                     // today's ice, on the half-degree grid
@@ -221,7 +223,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement): Float32A
         let d = D[k]; const xp = (x - dir + GW) % GW; d = Math.min(d, D[y * GW + xp] + hx);
         if (yp >= 0 && yp < GH) { d = Math.min(d, D[yp * GW + x] + stepKm, D[yp * GW + xp] + dg, D[yp * GW + (x + dir + GW) % GW] + dg); }
         D[k] = d; } } }
-  // the bed, smoothed across about 150 km (two box blurs, wrapped east–west)
+  // the bed, smoothed across a few hundred km (three box blurs, wrapped east–west)
   // the open sea: deep water joined to the Southern Ocean. Deep water not joined to it (today's great lakes, where the maps have no ground) is
   // a hole in the land, and the ice covers it as it covers the land
   const sea = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
@@ -233,15 +235,17 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement): Float32A
     for (let y = 0; y < GH; y++) { let s = 0; for (let dx = -r; dx <= r; dx++) s += X[y * GW + (dx + GW) % GW];
       for (let x = 0; x < GW; x++) { o[y * GW + x] = s / (2 * r + 1); s += X[y * GW + (x + r + 1) % GW] - X[y * GW + (x - r + GW) % GW]; } }
     for (let x = 0; x < GW; x++) for (let y = 0; y < GH; y++) { let s = 0, n = 0; for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy >= 0 && yy < GH) { s += o[yy * GW + x]; n++; } } X[y * GW + x] = s / n; } };
-  blur(B, 1); blur(B, 1);
-  const th = new Float32Array(N);
+  blur(B, 3); blur(B, 3); blur(B, 3);
+  const th = new Float32Array(N), M = new Float32Array(N);
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     const k = y * GW + x, c = row(y) * GW + x; if (!D[k] || ICE0[c] > 40 || sea[k]) continue;
     const fade = Math.min(1, Math.max(0, (a[c] - 40) / 110));   // (where two of the ice maps blend as one gives way to the next)
     const dk = Math.min(D[k], 3000), ease = dk >= 200 ? 1 : (dk / 200) * (dk / 200) * (3 - 2 * dk / 200);   // (eased in over its first 200 km: raised 22 times,
-    const top = B[k] + 3.3 * Math.sqrt(dk * 1000) * ease * fade;                                                 //  a bare profile's edge is a cliff, and a small ice cap a pimple)
-    if (top > hd[k]) { th[k] = top - hd[k]; T[k] = top; }
+    T[k] = B[k] + 3.3 * Math.sqrt(dk * 1000) * ease * fade; M[k] = 1;                                         //  a bare profile's edge is a cliff, and a small ice cap a pimple)
   }
+  // (the surface rounded among the ice's own points only, so a range or a sea beside the ice does not pull its edge up or down)
+  const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2);
+  for (let k = 0; k < N; k++) if (M[k]) { const top = TM[k] / Math.max(MM[k], 1e-3); T[k] = top; if (top > hd[k]) th[k] = top - hd[k]; }
   for (let k = 0; k < N; k++) if (th[k] > 0) hd[k] = T[k];
   return th;
 }
@@ -1374,7 +1378,8 @@ export function Globe3D() {
         405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.
         Those records say where the ice lay, not how thick it was, so <b>the ice sheets’ height is painted</b>: each is given the shape an ice sheet takes on
         its bed, rising with the square root of the distance from its edge (Nye 1951). That makes the North American ice about 4 km thick at its
-        middle, close to what reconstructions find (Gowan et al. 2021). Its edges are a little bluer and greyer, where it melted each summer. The ice
+        middle, close to what reconstructions find (Gowan et al. 2021). Ice that thick flows over a valley or a lake’s basin without dipping into
+        it, so the surface is drawn smooth over a few hundred kilometres; only a range that stands higher rises through it. Its edges are a little bluer and greyer, where it melted each summer. The ice
         that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
         atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
