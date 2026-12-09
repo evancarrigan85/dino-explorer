@@ -164,17 +164,23 @@ function soften(cv: HTMLCanvasElement, px: number) {   // today's landscapes: th
   c.filter = `blur(${px.toFixed(1)}px)`; for (const dx of [-cv.width, 0, cv.width]) c.drawImage(cv, dx, 0);   // (wrapped east–west)
   c.filter = 'none'; return o;   // (what is drawn on it later, the empires' sketches, keeps its edges)
 }
-// today's ridges and valleys as light and shadow (the atlas map's terrain tiles, tiles/relief/z1: 45° a tile, 10 pixels a degree;
-// build_hillshade.py, from Natural Earth's shaded relief via the basemap package): grey 128 is “no change”, the sea plain grey
-let RELIEF: Promise<THREE.Texture | null> | null = null;
-const reliefTex = () => RELIEF || (RELIEF = (async () => {
-  const cv = document.createElement('canvas'); cv.width = 3600; cv.height = 1800; const c = cv.getContext('2d')!; c.fillStyle = '#808080'; c.fillRect(0, 0, 3600, 1800);
-  const one = (x: number, y: number) => new Promise<boolean>(ok => { const im = new Image(); im.onload = () => { c.drawImage(im, x * 450, y * 450, 450, 450); ok(true); }; im.onerror = () => ok(false);
-    im.src = import.meta.env.BASE_URL + `tiles/relief/z1/${x}_${y}.jpg`; });
-  const got = await Promise.all(Array.from({ length: 32 }, (_, i) => one(i % 8, i >> 3)));
-  if (!got.some(Boolean)) return null;
-  evenPoles(cv); const t = fine(new THREE.CanvasTexture(cv)); t.needsUpdate = true; return t;
-})());
+// TODAY, AS IT IS MEASURED (tools/build_globe_today.py; a desktop whose graphics chip holds pictures 8,192 wide gets the bigger ones):
+// today's ridges and valleys as light and shadow (Natural Earth's shaded relief, made exactly as the atlas map's terrain tiles are: grey 128 is
+// “no change”, the sea plain grey; 8,192 wide, 4,096 on a phone), and NASA's Blue Marble: Next Generation (satellite pictures taken in 2004,
+// the clouds taken out: the land's own colours, and the shape of the ocean floor shaded into the sea; 5,400 wide, 4,096 on a phone)
+let BIG = false;
+const loadTex = (src: string, red: boolean) => new Promise<THREE.Texture | null>(ok => {
+  const im = new Image(); im.onerror = () => ok(null);
+  im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { const t = fine(new THREE.Texture(im)); if (red) t.format = THREE.RedFormat; t.needsUpdate = true; ok(t); }); };
+  im.src = import.meta.env.BASE_URL + src; });
+let RELIEF: Promise<THREE.Texture | null> | null = null, SAT: Promise<THREE.Texture | null> | null = null;
+const reliefTex = () => RELIEF || (RELIEF = loadTex(`earth/today-relief-${BIG ? 8192 : 4096}.jpg`, true));
+const satTex = () => SAT || (SAT = loadTex(`earth/today-color-${BIG ? 5400 : 4096}.jpg`, false));
+// the land as satellites saw it, for the last two or three centuries only (before that there were more forests and fewer fields than the
+// picture shows, so the land's colours come from its climate again); the shape of the sea floor for the last 100,000 years (it has moved
+// too little since to see at this size: about 5 km)
+const satWeight = (t: number) => t <= 0.0001 ? 1 : t >= 0.0003 ? 0 : (0.0003 - t) / 0.0002;
+const bathWeight = (t: number) => t <= 0.1 ? 1 : t >= 0.2 ? 0 : (0.2 - t) / 0.1;
 const reliefWeight = (t: number) => t <= 0.5 ? 1 : t >= 2 ? 0 : (2 - t) / 1.5;   // as on the atlas's map: today's land, so gone by two million years ago
 // the heights of a moment as a texture: each half-degree's height, and beside it the slope of the land there (east and north, metres per metre,
 // from the land's heights either side; the sea floor counts as flat), so the shader reads the slope with the height instead of four more times
@@ -410,6 +416,7 @@ uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uH
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
 uniform sampler2D uPl0, uPl1; uniform float uPlates, uIceOn, uSky, uPick, uDark; uniform vec3 uPickP;
 uniform sampler2D uRel; uniform float uRelW0, uRelW1;
+uniform sampler2D uSat; uniform float uSatW0, uSatW1, uBathW0, uBathW1, uSatLod;
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
@@ -440,6 +447,12 @@ void main() {
   if (uHasV0 > 0.5) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
   if (uHasV1 > 0.5) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
   vec3 ground = mix(c0, c1, uMix);
+  // today: the land in its own colours as satellites saw it (NASA's Blue Marble), where the picture shows land (its sea, and the blur of its
+  // coast, are left out, so where it and this globe's coast differ a little the land keeps the climate's colour)
+  float satW = mix(uSatW0, uSatW1, uMix), bathW = mix(uBathW0, uBathW1, uMix);
+  vec3 sat = satW + bathW > 0.0 ? LTEX(uSat, uv).rgb : vec3(0.0);
+  float sw = satW * (1.0 - smoothstep(0.02, 0.1, sat.b - max(sat.r, sat.g)));
+  ground = mix(ground, sat, sw);
   float vegB = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0), sandB = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r);
   // the painted relief: a fractal of the noise, ridged on the high ranges and softened where it is already steep (as water and frost wear
   // land down), strongest where the maps put high ground and faint on the plains; its finer octaves only once they are bigger than a pixel.
@@ -471,10 +484,13 @@ void main() {
   if (mix(uMask0, uMask1, uMix) < 0.5) land = mix(land, smoothstep(-35.0, 35.0, e + pv * 220.0), smoothstep(0.0, 0.08, land) * smoothstep(1.0, 0.92, land) + shoal);
   float land0 = land, lw = clamp(fwidth(land), 0.004, 0.5); land = smoothstep(0.5 - lw, 0.5 + lw, land);   // a coast is a line at any distance, not a blur
   mtn *= land; hill *= land; amp *= land;
-  vec3 n = normalize(up - east * g.x - north * g.y - G * amp);
+  // (for the last two million years today's own relief carries the ridges and valleys, so the maps' one-degree slope is eased: raised 22 times
+  // over a degree it laid a broad shadow along the foot of each great range, wider than any real one)
+  vec3 n = normalize(up - (east * g.x + north * g.y) * (1.0 - 0.6 * relW) - G * amp);
   // the ground's grain (painted, like the relief): crests lighter and hollows darker, greener where there is forest; bare rock where the
   // ground is steep; forest in clumps and clearings; sand in paler drifts
   float tilt = 1.0 - dot(n, up);
+  vec3 g0 = ground;
   ground *= 1.0 + 0.4 * pv * (0.3 + 0.7 * hill);
   ground = mix(ground, ground * vec3(0.84, 0.97, 0.8), vegB * smoothstep(0.02, -0.18, pv) * 0.55);
   ground = mix(ground, mix(vec3(0.50, 0.45, 0.39), ground, 0.4), smoothstep(0.06, 0.3, tilt) * land * 0.45);
@@ -486,6 +502,7 @@ void main() {
   ground *= 0.96 + 0.07 * m1.x + 0.05 * (w1.x - 0.5);
   ground *= 1.0 + 0.16 * ph * (1.0 - 0.5 * sandB);
   ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, w1.x) * 0.5);
+  ground = mix(ground, g0 * (1.0 + 0.2 * pv * (0.3 + 0.7 * hill)), sw * 0.85);   // (a satellite's picture needs no painted colours, only a little grain below its 7 km)
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
   vec4 wa = (uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0)) * (1.0 - uMix) + (uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0)) * uMix;
@@ -504,11 +521,21 @@ void main() {
   ground = mix(ground, vec3(0.93, 0.96, 0.98) * (1.0 + 0.25 * pv), ice * land);
   // the sea: pale over the shallows, deepening to the ocean's blue (its shoals and channels a little uneven, painted like the coast)
   float d = max(-e, 0.0); if (land < 0.5) d = max(d, 6.0);
+  // water the maps give no depth (a sea inside the land, the Caspian: their height there is its surface): away from its shore a plain middle
+  // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
+  float unk = 0.0;
+  if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
+    unk = smoothstep(0.4, 0.08, mix(textureLod(uL0, uv, lc).a, textureLod(uL1, uv, lc).a, uMix)); }
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
+  d = mix(d, 45.0, unk);   // (evenly: no banks or channels painted where no depth is known)
   vec3 sea = mix(vec3(0.09, 0.30, 0.37), vec3(0.045, 0.19, 0.34), smoothstep(5.0, 90.0, d));
   { float dp = smoothstep(140.0, 1500.0, d), dw = clamp(fwidth(dp) * 3.0, 0.02, 0.5);   // the edge of the shelf, where the sea floor drops away: a few kilometres wide, not a blur
     sea = mix(sea, vec3(0.02, 0.085, 0.21), mix(dp, smoothstep(0.5 - dw, 0.5 + dw, dp), 0.6)); }
   sea *= 0.93 + 0.14 * m1.x;
+  // the shape of the ocean floor as soundings and satellites measured it (the Blue Marble's shading of its sea, against its own average over
+  // about a degree): ridges, fracture zones, seamounts and trenches, away from the shore
+  if (bathW > 0.0) { vec3 sm = textureLod(uSat, uv, uSatLod).rgb; float rb = (dot(sat, vec3(0.2, 0.3, 0.5)) + 0.012) / (dot(sm, vec3(0.2, 0.3, 0.5)) + 0.012);
+    sea *= mix(1.0, clamp(rb, 0.55, 1.7), bathW * (1.0 - land) * smoothstep(30.0, 400.0, d)); }
   sea *= 1.0 + (0.3 * pv + 0.08 * ph) * shoal;   // banks of sand a little paler, channels darker
   sea = mix(sea, vec3(0.55, 0.66, 0.66), 0.3 * (1.0 - smoothstep(0.0, 2.5 * lw, 0.5 - land0)) * step(land0, 0.5) * (1.0 - ice));   // the surf line along the shore
   sea = mix(sea, vec3(0.86, 0.92, 0.95), ice * (1.0 - land) * 0.85);                         // shelf ice over the sea
@@ -638,7 +665,7 @@ export function Globe3D() {
     // the picture's sharpness: full when the globe is still; lighter while a hand turns it or it glides (the full picture follows when it stops)
     const PR_FULL = Math.min(devicePixelRatio, 2), PR_MOVE = Math.max(0.75, PR_FULL * 0.55);
     renderer.setPixelRatio(PR_FULL); renderer.setClearColor(0x000000, 0);
-    el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy()); BIG = !phone && renderer.capabilities.maxTextureSize >= 8192;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     camera.position.set(0, 0.35, 4.3);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -657,6 +684,7 @@ export function Globe3D() {
       uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT },
       uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 }, uDark: { value: 0 },
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
+      uSat: { value: blank as THREE.Texture }, uSatW0: { value: 0 }, uSatW1: { value: 0 }, uBathW0: { value: 0 }, uBathW1: { value: 0 }, uSatLod: { value: 3.5 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
     };
     // the sphere: each corner shared by the triangles that meet there (an icosahedron as three.js builds it repeats a corner for every triangle,
@@ -986,6 +1014,9 @@ export function Globe3D() {
       s('uPl').value = b.pl; s('uH').value = b.h; s('uC').value = b.c; s('uL').value = b.land; s('uI').value = b.ice || blank; s('uV').value = b.cover || blank;
       s('uCaps').value = b.caps; s('uHasI').value = b.ice ? 1 : 0; s('uHasV').value = b.cover ? 1 : 0; s('uW').value = b.water || blank; s('uHasW').value = b.water ? 1 : 0;
       s('uRelW').value = U.uRel.value === flat ? 0 : reliefWeight(b.t);
+      if ((satWeight(b.t) > 0 || bathWeight(b.t) > 0) && U.uSat.value === blank) satTex().then(x => { if (!live || !x) return; U.uSat.value = x; U.uSatLod.value = Math.log2((x.image as HTMLImageElement).width / 360);
+        for (const k of [0, 1] as const) { (U as Record<string, { value: unknown }>)['uSatW' + k].value = satWeight(slotT[k]); (U as Record<string, { value: unknown }>)['uBathW' + k].value = bathWeight(slotT[k]); } kick(300); });
+      s('uSatW').value = U.uSat.value === blank ? 0 : satWeight(b.t); s('uBathW').value = U.uSat.value === blank ? 0 : bathWeight(b.t);
       s('uMask').value = b.t <= 405 || b.deep ? 1 : 0; s('uCell').value = b.t >= 4 && !b.deep ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0;
     };
     let W: Engine = null;
@@ -1097,7 +1128,12 @@ export function Globe3D() {
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
       // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
-      relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO }),
+      relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO, width: U.uRel.value !== flat ? (U.uRel.value.image as HTMLImageElement).width : 0 }),
+      // today as satellites see it (the Blue Marble's land, and its shading of the sea floor): loaded, and how strongly at the two moments shown
+      sat: () => ({ loaded: U.uSat.value !== blank, w: [U.uSatW0.value, U.uSatW1.value], bath: [U.uBathW0.value, U.uBathW1.value], width: U.uSat.value !== blank ? (U.uSat.value.image as HTMLImageElement).width : 0 }),
+      // the moment's land layer at a place, as the ground's shader reads it (0 sea, 1 land)
+      landAt: (lat: number, lon: number) => { if (!cur) return null; const cv = cur.land.image as HTMLCanvasElement, x = Math.floor((lon + 180) / 360 * cv.width) % cv.width, y = Math.min(cv.height - 1, Math.floor((90 - lat) / 180 * cv.height));
+        return cv.getContext('2d')!.getImageData(x, y, 1, 1).data[3] / 255; },
       landPoint: () => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(); let best: [number, number] | null = null, bd = 1e9;
         for (let i = 0; i < cur.E.length; i += 3) { if (!(cur.E[i] > 300) || cur.U[i]) continue;
           const v = new THREE.Vector3(cur.P[i * 3], cur.P[i * 3 + 2], -cur.P[i * 3 + 1]), f = v.dot(camera.position.clone().normalize()); if (f < 0.8) continue;
@@ -1271,8 +1307,18 @@ export function Globe3D() {
         them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
         And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
         preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
+      <p><b>Today the land has its own colours, as satellites saw it</b>: NASA’s Blue Marble: Next Generation, pictures taken from space over a
+        summer month of 2004 with the clouds taken out, about 7 km a point (NASA Earth Observatory, through the open basemap package). So its
+        snow is one summer’s, and its fields and forests are this century’s. The globe uses it only for the last two or three hundred years;
+        before that there were more forests and fewer fields than it shows, so the land’s colours come from its climate again. Where the picture
+        and the globe’s coast differ by a few kilometres, the land keeps its climate’s colour. The same picture shades <b>the shape of the ocean
+        floor</b> into the sea, as ships’ soundings and satellites measured it: ridges, fracture zones, seamounts and trenches, for the last
+        100,000 years (the floor has moved too little since to see at this size). A sea inside the land that the maps give no depth, like the
+        Caspian, is a plain middle blue: nothing here says how deep it is.</p>
       <p><b>The ridges and valleys</b> of the last two million years are today’s own, from the world shaded relief the atlas’s map uses
-        (Natural Earth, through the open basemap package), fading out further back, where the mountains were different.</p>
+        (Natural Earth, through the open basemap package), 8,192 points round the world on a computer and 4,096 on a phone, fading out
+        further back, where the mountains were different. Over those years they take the place of most of the maps’ own one-degree slope, which,
+        drawn {EXAG} times taller, laid a broad shadow along the foot of each great range.</p>
       <p><b>Everything smaller than the maps’ one degree (about 110 km) is painted, not a map.</b> The maps of the time give one height
         every degree, so the globe reads them smoothly and paints a grain of its own below that, finer the closer you come. Its ridges
         and valleys are strongest where the maps put mountains or steep ground and faint on their plains. The colours’ grain follows the
