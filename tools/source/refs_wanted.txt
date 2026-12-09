@@ -456,6 +456,7 @@ bos2011 | Bos | 2011 | A draft genome of Yersinia pestis from victims of the Bla
 berends2021 | Berends | 2021 | Reconstructing the evolution of ice sheets, sea level, and atmospheric CO2 during the past 3.6 million years | m:sealevel | 10.5194/cp-17-361-2021
 batchelor2019 | Batchelor | 2019 | The configuration of Northern Hemisphere ice sheets through the Quaternary | m:ice
 gowan2021 | Gowan | 2021 | A new global ice sheet reconstruction for the past 80 000 years | m:ice
+nye1951 | Nye | 1951 | The flow of glaciers and ice-sheets as a problem in plasticity | m:ice
 gupta2017 | Gupta | 2017 | Two-stage opening of the Dover Strait and the origin of island Britain | m:rivers
 toucanne2009 | Toucanne | 2009 | Timing of massive ‘Fleuve Manche’ discharges over the last 350kyr: insights into the European ice-sheet oscillations and the European drainage network from MIS 10 to 2 | m:rivers
 voris2000 | Voris | 2000 | Maps of Pleistocene sea levels in Southeast Asia: shorelines, river systems and time durations | m:rivers
