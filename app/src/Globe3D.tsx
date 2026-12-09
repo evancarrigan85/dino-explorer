@@ -423,6 +423,7 @@ void main() {
   // that only the maps of the time draw wanders in small bays and headlands instead of tracing a smooth curve (today's coasts, carried on
   // their plates, stay exactly where they are); the borders of the colours' belts wander more broadly
   vec4 w1 = vnd(p * 11.0 + 1.7), w2 = vnd(p * 37.0 + 5.1), w3 = top > 257.0 ? vnd(p * 118.0 + 2.3) : vec4(0.5, 0.0, 0.0, 0.0);
+  if (uOct < 0.5) { w1 = vec4(0.5, 0.0, 0.0, 0.0); w2 = w1; w3 = w1; }   // (no octaves: the maps alone, nothing painted, for the check that compares)
   vec2 wk = vec2(1.0 / cosl, 2.0);
   vec2 uvE = uv + (w1.yz * 0.0004 + w2.yz * 0.00025 + w3.yz * 0.0001 * smoothstep(257.0, 514.0, top)) * wk;
   float land; vec2 slope; float e = heightAt(uv, uvE, land, slope);
@@ -480,7 +481,7 @@ void main() {
   ground = mix(ground, ground * vec3(0.92, 0.86, 0.8) + vec3(0.05, 0.04, 0.03), mtn * 0.6);   // bare rock on the high ranges
   ground *= 1.0 - 0.12 * vegB * smoothstep(-0.3, 0.4, pf);
   ground = mix(ground, ground * vec3(1.12, 1.05, 0.94), sandB * smoothstep(0.0, 0.25, pf) * 0.6);
-  vec4 m1 = vnd(p * 7.0 + 2.0);
+  vec4 m1 = uOct < 0.5 ? vec4(0.5, 0.0, 0.0, 0.0) : vnd(p * 7.0 + 2.0);
   ground = mix(ground, ground * vec3(1.07, 0.97, 0.88), smoothstep(0.35, 0.75, w2.x) * 0.45 * (1.0 - vegB * 0.5));
   ground *= 0.96 + 0.07 * m1.x + 0.05 * (w1.x - 0.5);
   ground *= 1.0 + 0.16 * ph * (1.0 - 0.5 * sandB);
