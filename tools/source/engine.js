@@ -1528,14 +1528,26 @@ void main() {
     const key = top && top.w >= 0.5 ? top.s.key : '';
     for (const [m, g] of (key && SHELF_RV.ice[key]) || []) ids[m] = g;
     const out = [[], [], []];
-    ids.forEach((g, m) => {
-      if (g < 0) return;
+    // (each river is traced alone, so across a flat stretch of sea floor neighbours ran side by side: the Rhine, Meuse and Scheldt as three
+    // lines 15 km apart for 150 km. Water that close runs together, so a river that comes within about 20 km of one already drawn joins it
+    // there; the biggest are drawn first, so a smaller river ends in a bigger one)
+    const occ = new Map(), cell = (x, y) => Math.floor(x * 5) + ',' + Math.floor(y * 5), JOIN = 0.2;
+    const near = (x, y, own) => { const cx = Math.floor(x * 5), cy = Math.floor(y * 5), cl = Math.cos(y * Math.PI / 180); let best = null, bd = JOIN;
+      for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) for (const q of occ.get((cx + i) + ',' + (cy + k)) || []) { if (q[2] === own) continue;
+        const d = Math.hypot((q[0] - x) * cl, q[1] - y); if (d < bd) { bd = d; best = q; } }
+      return best; };
+    ids.map((g, m) => [g, m]).filter(([g]) => g >= 0).sort((a, b) => SHELF_RV.rank[a[1]] - SHELF_RV.rank[b[1]] || a[1] - b[1]).forEach(([g, m]) => {
       const p = SHELF_RV.paths[g], line = [[p[0][0], p[0][1]]];
-      for (let j = 1; j < p.length; j++) {
+      let q = near(p[0][0], p[0][1], m);
+      if (q) line.push([q[0], q[1]]);
+      else for (let j = 1; j < p.length; j++) {
         if (p[j][2] <= sl) { const a = p[j - 1], b = p[j], k = (a[2] - sl) / Math.max(1e-6, a[2] - b[2]); line.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); break; }
+        if ((q = near(p[j][0], p[j][1], m))) { line.push([q[0], q[1]]); break; }
         line.push([p[j][0], p[j][1]]);
       }
-      if (line.length > 1) out[SHELF_RV.rank[m]].push(line);
+      if (line.length < 2) return;
+      out[SHELF_RV.rank[m]].push(line);
+      for (const [x, y] of line) { const c = cell(x, y); if (!occ.has(c)) occ.set(c, []); occ.get(c).push([x, y, m]); }
     });
     return { key: key + '|' + (ka > 450 ? 'old' : 'open') + '|' + sl, lines: out.map(ls => ({ type: 'MultiLineString', coordinates: ls })) };
   }
