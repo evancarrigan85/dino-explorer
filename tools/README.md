@@ -43,7 +43,7 @@ Two blocks inside the page are **generated** and marked `GENERATED … do not ed
 | Block | Made by |
 |---|---|
 | d3-geo (map projections, ISC licence) | `npx esbuild tools/d3entry.js --bundle --minify --format=iife --global-name=d3` (after `npm i d3-geo@3 esbuild`); written to `tools/source/d3-geo-bundle.min.js`. `geoProjection` was added for the gravity shape (d3-geo 3.1.2; the rest of the bundle is byte-identical) |
-| `PLATE_DATA` (moving continents) | `build_plates.py` → `encode_plates.mjs` |
+| `PLATE_DATA` (moving continents) | `build_plates.py` → `encode_plates.mjs` → `cut_plate_seas.py` |
 | `SHELF_PACKED` (Ice Age shorelines) | `build_shelf.py` |
 | `RELIEF_PACKED` (today's high ground) | `build_relief.py` |
 | `LANDCOVER_PACKED` (today's landscapes, from measured climate) | `build_landcover.py` |
@@ -68,6 +68,7 @@ Two blocks inside the page are **generated** and marked `GENERATED … do not ed
 | `SHELF_RIVERS` (rivers across the dry sea floor, per ice outline) | `build_shelf_rivers.py` (after `build_quaternary.py` and `build_rivers.py`) |
 | `GEOID` (today’s gravity shape, 2° grid, smoothed; the globe’s “real shape” view) | `build_geoid.py EGM2008_2p5arcmin.nc4 tools/source/geoid-data.js` — the file is in Zenodo 10.5281/zenodo.14537811 (CC BY 4.0); needs `pip install netCDF4` |
 | `HILL_HAVE` + `tiles/relief/` (terrain light and shadow, 3 levels) | `build_hillshade.py` |
+| `app/public/earth/today-*.jpg` (the living globe today: NASA’s Blue Marble land and sea floor; Natural Earth’s shaded relief, 8,192 and 4,096 wide) | `build_globe_today.py` (from the PyPI package basemap-data 2.0.0, MIT; the pictures NASA, public domain, and Natural Earth, public domain) |
 | `COAST_HAVE` + `tiles/coast/` (detailed modern land and coastline) | `build_coast.py` |
 | `SIL` + `tiles/sil/` (animal silhouettes for the site scenes, from PhyloPic, with artist and licence; CC0, public domain or CC BY only) | `build_silhouettes.py` (all of `WANT`), `--only k1,k2` (just those); needs Pillow and the two PhyloPic hosts |
 | `ICONS` (`icons-data.js`: the line icons the page uses) | `node tools/build_icons.mjs <lucide-static 1.70.0>/icon-nodes.json` after changing `icon_map.js` (install the package in any scratch folder with `npm i --ignore-scripts lucide-static@1.70.0`) |
@@ -218,6 +219,8 @@ node -e "const t=require('topojson-client'),w=require('world-atlas/land-50m.json
 python3 tools/build_plates.py gplates-web-service/django/GWS/data/deprecated/MODELS/MERDITH2021 ne_land_50m.json plates_stage1.json 1.8Ga_model_GSF
 # 1.8Ga_model_GSF: Cao et al. 2024, unzipped from https://zenodo.org/records/13628813 (CC BY 4.0). Without it the map stops at 1000 Ma.
 node tools/encode_plates.mjs plates_stage1.json plates-data.js       # MAXT = 1000 in build_plates.py: the model's full reach
+python3 tools/cut_plate_seas.py ne_50m_land.geojson plates-data.js   # the great enclosed seas the cut between plates lost (the Caspian: three
+                                                                    # blocks overlap across it, so no one block's hole shows); idempotent
 # then rebuild the seas and the terrain (build_seas.py, build_dem.py): they are tied to the plate families
 ```
 

@@ -111,6 +111,8 @@ python3 -I tools/build_peoples.py                     # Glottolog CLDF (~/.cache
 python3 -I tools/build_green_sahara.py                # Hoelzmann et al. 1998 → greensahara-data.js (the Green Sahara, 11,500–5,500 years ago)
 python3 -I tools/build_ice_age_veg.py                 # Ray & Adams 2001 → icevegetation-data.js (vegetation at the last glacial peak, 25,000–15,000 years ago)
 python3 -I tools/build_apwp.py                        # Vaes et al. 2023 polar wander path and plate circuit (~/.cache/before-us/vaes2023/: V23_gapwap.xlsx, Euler_poles_plate_circuit.csv) → apwp-data.js
+python3 -I tools/build_globe_today.py <basemap_data dir>   # NASA Blue Marble + Natural Earth shaded relief (PyPI basemap-data) → app/public/earth/today-*.jpg
+python3 -I tools/cut_plate_seas.py <ne_50m_land.geojson> tools/source/plates-data.js   # the great enclosed seas (the Caspian) cut back out of today's land; needs shapely
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
 python3 -I tools/build_record.py [--fetch]               # each card's fossil record (finds, dig sites, who named it) → content/pbdb_record.json
 python3 -I tools/build_site_finds.py kemkem [--fetch]      # the real dig sites of a painting's animals (fossil cache + their records) → content/sitefinds/
@@ -434,8 +436,17 @@ builds, passes the checks and has been looked at.
   whole, two caps overlapping at the equator); before 1,800 Ma only the sea and a banner; before 4,380 Ma dark rock. A new
   `#/globe3d/<Ma>` address moves the time. **Textures**: heights, colours and the coast mask are read with a cubic B-spline (`smoothTex`, no
   creases or stair-stepped coasts); canvas layers are mipmapped (`fine()`, read with `textureGrad` and wrapped derivatives, so no seam at the
-  date line); today's landscapes softened (`soften`); for the last 2 Myr today's ridges and valleys come from the map's own shaded-relief
-  tiles (`tiles/relief/z1`, 3600×1800, `reliefTex`, faded out by 2 Ma, `relief()` hook). **Below the maps' one degree everything is painted,
+  date line); today's landscapes softened (`soften`); for the last 2 Myr today's ridges and valleys come from Natural Earth's shaded relief made
+  as the map's terrain tiles are (`app/public/earth/today-relief-8192.jpg`, 4096 on a phone, `reliefTex`, faded out by 2 Ma, `relief()` hook;
+  under it the maps' one-degree slope is eased, or it lays a broad shadow along each range). **Today as satellites see it** (Evan, 9 Dec 2026:
+  “Work backwards they all need work it's not cutting edge on executiiin and function and visuals yet”): NASA's Blue Marble: Next Generation
+  (a summer month of 2004, clouds out; `today-color-5400.jpg`, 4096 on a phone, both from `tools/build_globe_today.py`) gives the land its
+  colours for the last 100–300 years only (`satWeight`; its water and blurred coast are left out, so the climate's colour stays where its coast
+  and ours differ) and shades the ocean floor's shape into the sea for the last 100,000 years (`bathWeight`: its sea against its own mean over
+  about a degree); a sea the maps give no depth (the Caspian: their height there is its surface) is an even middle blue (`unk`). Hooks `sat()`,
+  `landAt(lat, lon)`. **The Caspian** was land in the plate data (three blocks overlap across it, so no one block's hole could show):
+  `tools/cut_plate_seas.py` cuts Natural Earth's great enclosed seas out of today's pieces (run after `encode_plates.mjs`; idempotent; the
+  families do not change, so the seas and terrain stay valid). **Below the maps' one degree everything is painted,
   and said so** (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods the lack of detail is pretty bad”): the
   ground's shader adds a fractal grain (`OCT` octaves, 5 on a phone, `OCT_PHONE`; each turned against the last so the noise grid never shows;
   an octave only once it is bigger than about two pixels, `top` from `fwidth`, so a far view adds less and never flickers), shaped by the
