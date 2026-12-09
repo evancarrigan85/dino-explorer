@@ -55,8 +55,9 @@ soft smudges, blurred coasts and flat colour, because the maps of the time give 
 smoothed them. Now everything below that degree is painted and the page says so: a fractal grain of ridges and valleys shaped by the maps'
 heights and slopes, the belts' colours in clumps and drifts with rock on steep ground, banks and channels in the shallow seas, a shelf edge,
 crisp coasts with a surf line, and bays and islets on the coasts only the maps of the time draw (today's coasts carried on their plates
-are never moved). Close over the land the frame holds 4 to 25 times the fine detail of the maps alone (`grain()`), a far frame costs a
-little less than before and a close one about 8% more (test browser). Also fixed: the coast and ice masks were read from the canvas's colour,
+are never moved). Close over the land, with the new light, the frame holds 6 to 19 times the fine detail of the maps alone on a desktop and 7 to 50
+times on a phone (`grain()`, inland at 66, 252 and 500 million years ago); a far frame costs about 5% more than before this work and a
+close one the same (test browser). Also fixed: the coast and ice masks were read from the canvas's colour,
 which is all-or-nothing at each pixel, so the oldest plate blocks had saw-toothed coasts and the Ice Age's ice ignored its fading.
 **Then: beautiful, not muddy** (Evan: “This needs to be beautiful high quality not muddy”; “Scroll band is weird too”). The light is now
 worked out as light (the colours turned into light, a sun and a blue sky's fill, the sea mirroring the sky more the flatter you look across

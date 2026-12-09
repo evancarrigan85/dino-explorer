@@ -611,9 +611,10 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
     }
     // the painted grain below the maps' degree (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods”): close over
-    // Pangaea the picture holds at least twice the fine grain of the maps alone; a phone paints fewer octaves of it
+    // Pangaea (inland Africa, the camera turned there first, so the place does not hang on what the checks before left in view) the picture holds
+    // at least twice the fine grain of the maps alone; a phone paints fewer octaves of it
     { await p.goto(url + '#/globe3d/252'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 252, null, { timeout: 240000 }).catch(() => {});
-      const gr = await p.evaluate(async () => { const g = window.__globe3d, ll = g.landLL(); if (!ll) return null; g.view(ll[0], ll[1], 1.5); await new Promise(r => setTimeout(r, 800));
+      const gr = await p.evaluate(async () => { const g = window.__globe3d; g.view(-15, 29, 3); await new Promise(r => setTimeout(r, 600)); const ll = g.landLL(); if (!ll) return null; g.view(ll[0], ll[1], 1.5); await new Promise(r => setTimeout(r, 800));
         const k = g.octaves(), a = g.grain(); g.octaves(0); const b = g.grain(); g.octaves(k); return { ll: ll.map(Math.round), k, painted: a, maps: b }; });
       ok(dev + ': close over the land, the living globe paints a grain below the maps’ one degree (at least twice the fine detail of the maps alone), fewer octaves on a phone',
         gr && gr.painted >= 2 * gr.maps && gr.painted > 0.6 && gr.k === (mob ? 5 : 7), JSON.stringify(gr)); }
