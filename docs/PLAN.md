@@ -46,7 +46,10 @@ much”), **a lighter globe that shares the screen**: frames only when something
 sphere's corners shared, the land's slope read with its height, the landscapes drawn half as wide (they are softened anyway), the cells
 spread by rows and columns, the dial's quick moments paced to the hand; measured in the test browser (software drawing, so only the
 comparison counts): a frame 1,100 → 650 ms, a card opening 18.8 → 4.3 s, today's moment built in 0.5 s instead of 1.1 s. A card now takes the
-time panel's place at the bottom of a phone, with a handle to raise it, and on a wide screen the globe slides out from under it.
+time panel's place at the bottom of a phone, with a handle to raise it, and on a wide screen the globe slides out from under it. That
+release froze on its first load for anyone with motion on (Evan: “It completely freezes on initial load”): while the globe turned by
+itself, each frame asked twice for the next, so they doubled at every refresh. Fixed the same night, with a check that runs with motion on
+(every other check runs with reduced motion, which is why none saw it).
 Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). The ranges come from
 `tiles/finds`, which keeps the first three kinds listed at each dig, so they miss about half of all digs (T. rex: 47 of 82 drawn): **on
 Evan's Mac** (the fossil cache), build `ranges.json` from every kind at every dig and the cards' “not drawn yet” lines go. **Ask Evan** which of the

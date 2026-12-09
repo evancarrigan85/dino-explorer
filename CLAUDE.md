@@ -453,7 +453,10 @@ builds, passes the checks and has been looked at.
   animal is alive at the moment; the card says how many digs, that it is where the animal is known from and not where it lived, and how many
   of the database's digs `tiles/finds` misses (it keeps the first three kinds of each dig). Hooks `marks().life`, `lifeSel`, `range`.
   **Speed and sharing the screen** (Evan, 8 Dec 2026: “It's pretty slow and unresponsive and pops cover too much”): it asks for frames
-  only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); while a hand
+  only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); **a frame
+  never asks for the next one twice** (`raf`: the controls' 'change' during `controls.update()` may already have asked — asking again doubled
+  the frames at every refresh while the globe turned by itself, and the first load froze, 8 Dec; checks run with reduced motion, so one
+  check runs with motion on and counts the loop's runs); while a hand
   turns it, it draws at a lower resolution (`PR_MOVE`) and sharp again 200 ms after; the sphere's corners are shared (`mergeVertices`), the
   slope of the land is stored beside its height (`heightTex`) so the ground's shader reads it once; a moment's build times each step
   (`PARTS`: cells, splat, grids, layers, cover, waters, and each layer's texture, which is when the browser draws it); the landscapes and the
