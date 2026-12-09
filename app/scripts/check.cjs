@@ -559,7 +559,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about) && /smaller than the maps’ one degree \(about 110 km\) is painted, not a map/.test(about) && /today’s coasts, carried on their plates, are not\s+touched/.test(about) && /None of it is evidence/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
@@ -598,6 +598,13 @@ srv.listen(0, '127.0.0.1', async () => {
       const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks());
       ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
     }
+    // the painted grain below the maps' degree (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods”): close over
+    // Pangaea the picture holds at least twice the fine grain of the maps alone; a phone paints fewer octaves of it
+    { await p.goto(url + '#/globe3d/252'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 252, null, { timeout: 240000 }).catch(() => {});
+      const gr = await p.evaluate(async () => { const g = window.__globe3d, ll = g.landLL(); if (!ll) return null; g.view(ll[0], ll[1], 1.5); await new Promise(r => setTimeout(r, 800));
+        const k = g.octaves(), a = g.grain(); g.octaves(0); const b = g.grain(); g.octaves(k); return { ll: ll.map(Math.round), k, painted: a, maps: b }; });
+      ok(dev + ': close over the land, the living globe paints a grain below the maps’ one degree (at least twice the fine detail of the maps alone), fewer octaves on a phone',
+        gr && gr.painted >= 2 * gr.maps && gr.painted > 0.6 && gr.k === (mob ? 5 : 7), JSON.stringify(gr)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the

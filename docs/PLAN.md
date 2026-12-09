@@ -49,7 +49,15 @@ comparison counts): a frame 1,100 → 650 ms, a card opening 18.8 → 4.3 s, tod
 time panel's place at the bottom of a phone, with a handle to raise it, and on a wide screen the globe slides out from under it. That
 release froze on its first load for anyone with motion on (Evan: “It completely freezes on initial load”): while the globe turned by
 itself, each frame asked twice for the next, so they doubled at every refresh. Fixed the same night, with a check that runs with motion on
-(every other check runs with reduced motion, which is why none saw it).
+(every other check runs with reduced motion, which is why none saw it). **9 Dec: detail through the periods** (Evan: “the textures and
+detail needs major work through the time periods the lack of detail is pretty bad”). Close up, every moment before two million years ago was
+soft smudges, blurred coasts and flat colour, because the maps of the time give one height a degree (about 110 km) and the globe only
+smoothed them. Now everything below that degree is painted and the page says so: a fractal grain of ridges and valleys shaped by the maps'
+heights and slopes, the belts' colours in clumps and drifts with rock on steep ground, banks and channels in the shallow seas, a shelf edge,
+crisp coasts with a surf line, and bays and islets on the coasts only the maps of the time draw (today's coasts carried on their plates
+are never moved). Close over the land the frame holds 4 to 25 times the fine detail of the maps alone (`grain()`), a far frame costs a
+little less than before and a close one about 8% more (test browser). Also fixed: the coast and ice masks were read from the canvas's colour,
+which is all-or-nothing at each pixel, so the oldest plate blocks had saw-toothed coasts and the Ice Age's ice ignored its fading.
 Still to come on it: a phone speed budget measured on a real phone (now that it is live, on Evan's own phone). The ranges come from
 `tiles/finds`, which keeps the first three kinds listed at each dig, so they miss about half of all digs (T. rex: 47 of 82 drawn): **on
 Evan's Mac** (the fossil cache), build `ranges.json` from every kind at every dig and the cards' “not drawn yet” lines go. **Ask Evan** which of the
