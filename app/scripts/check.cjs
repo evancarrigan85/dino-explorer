@@ -250,6 +250,17 @@ srv.listen(0, '127.0.0.1', async () => {
     const want = SITE_SCENES[0].cast.flatMap(c => [sizeText(c, 'metric'), sizeText(c, 'imperial')]);
     ok('sizes: every animal has a size, and the app and the old page agree on its words (metric and imperial)', SITE_SCENES.every(s => s.cast.every(c => c.len > 0 && c.sz)) && want.every(w => w && !/not known/.test(w)));
     await p.close(); }
+  // motion on, as most readers have it: the living globe turns slowly by itself, and its loop runs at most once a screen refresh (8 Dec 2026: a
+  // frame that asked twice for the next one doubled them at every refresh, and the first load froze on Evan's phone)
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
+    await p.goto(url + '#/globe3d/66');
+    const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
+    await p.waitForTimeout(2000); const a = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, s0 = Date.now();
+    await p.waitForTimeout(2000); const c = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, ms = Date.now() - s0;
+    const runs = a && c ? c.frames + c.idle - a.frames - a.idle : -1;
+    ok('motion on: the living globe turns by itself, and its loop runs at most once a screen refresh, so the page never freezes', ready && runs > 0 && runs <= ms / 1000 * 90 && c.frames > a.frames,
+      JSON.stringify({ runs, ms, drawn: a && c ? c.frames - a.frames : null }));
+    await ctx.close(); }
   // reduced motion: no fly-in, and the clock stays still
   { const ctx = await b.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     await p.goto(url + '#/site/kemkem'); await p.waitForTimeout(2500);

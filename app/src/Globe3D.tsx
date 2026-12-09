@@ -844,12 +844,13 @@ export function Globe3D() {
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
     const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
-    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, builds: [] as [number, number][] };
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, builds: [] as [number, number][] };   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
     let dirty = true, held = false, lastMove = 0, lastDraw = 0;
     const setPR = (x: number) => { if (renderer.getPixelRatio() === x) return; renderer.setPixelRatio(x); for (const m of [findMat, rockMat]) m.uniforms.uScale.value = x; trailMat.uniforms.uSize.value = 2.6 * x; };
+    // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
     const frame = (now: number, force = false) => {
-      raf = 0; if (!live) return;
+      if (force && raf) cancelAnimationFrame(raf); raf = 0; if (!live) return;
       if (view && view.from && now - view.from < 450) { const k = Math.min(1, (now - view.from) / 450), e = k * k * (3 - 2 * k), w = el.clientWidth, h = el.clientHeight;
         camera.setViewOffset(w, h, view.x0 + (view.x1 - view.x0) * e, view.y0 + (view.y1 - view.y0) * e, w, h); camera.updateProjectionMatrix(); dirty = true; }
       else if (view && view.from) { view.from = 0; view.x0 = view.x1; view.y0 = view.y1; const w = el.clientWidth, h = el.clientHeight; camera.setViewOffset(w, h, view.x1, view.y1, w, h); camera.updateProjectionMatrix(); dirty = true; }
@@ -870,7 +871,8 @@ export function Globe3D() {
       U.uCam.value.copy(camera.position); { const d = camera.position.length(); U.uNear.value = phone ? 0 : Math.min(1, Math.max(0, (2.5 - d) / 0.9)); }
       const p0 = performance.now(); renderer.render(scene, camera); const p1 = performance.now(); placeMarks();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; } else PERF.idle++;
-      if (fade || turn || controls.autoRotate || held || now < until || renderer.getPixelRatio() !== PR_FULL) raf = requestAnimationFrame(frame);
+      // (the camera's 'change' during controls.update() may already have asked for the next frame: never ask twice, or the frames double each time)
+      if (!raf && (fade || turn || controls.autoRotate || held || now < until || renderer.getPixelRatio() !== PR_FULL)) raf = requestAnimationFrame(frame);
     };
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
