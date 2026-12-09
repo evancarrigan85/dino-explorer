@@ -198,9 +198,12 @@ function heightTex(ef: Float32Array, th: Float32Array | null = null) {   // (th:
    reconstructions find it; eased in over its first 200 km), over the bed smoothed across a few hundred km (thick ice flows over a valley or a lake's
    basin without dipping into it), the surface then rounded across about 200 km (a profile from the distance alone has sharp creases along its
    divides), so a range under the ice rises through it only where it stands higher. The
-   ice still there today is left as the maps have it: their heights are its surface. Only ice on land or on a shallow sea floor (grounded) is
-   raised. Returns the ice's thickness above the maps' height at each grid point, and raises hd where it is. */
-let ICE0: Uint8Array | null = null;                     // today's ice, on the half-degree grid
+   ice sheets still there today (Greenland and Antarctica) are left as the maps have them: their heights are their surface. Today's small ice caps
+   (Svalbard, Novaya Zemlya, Iceland) were buried under the bigger sheets, and are domed over like the ground around them. Ice on the sea floor rests on it (the Barents Sea's sheet,
+   its troughs too) wherever it is thick enough not to float: ice is 0.89 times as dense as sea water, so it rests on the floor where it is thicker
+   than 1.12 times the water's depth at the sea level of the moment (sl); nearer its edge over deeper water it floats, and is drawn flat, a shelf.
+   Returns the ice's thickness above the maps' height at each grid point, and raises hd where it is. */
+let ICE0: Uint8Array | null = null;                     // today's great ice sheets (each over 300,000 km²: Greenland, Antarctica), on the half-degree grid
 const ICE_A = 110;                                      // (the ice canvas's alpha where the ground's shader draws the ice's edge, on average: 0.43)
 function gridAlpha(cv: HTMLCanvasElement) {
   const g = document.createElement('canvas'); g.width = GW; g.height = GH; const c = g.getContext('2d', { willReadFrequently: true })!;
@@ -208,9 +211,14 @@ function gridAlpha(cv: HTMLCanvasElement) {
   for (let k = 0; k < GW * GH; k++) a[k] = px[k * 4 + 3];
   return a;   // (rows run north to south; the heights' rows run south to north)
 }
-function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement): Float32Array | null {
-  if (!ICE0) { const L0 = W.globeLayers(0, GW, GH, null); ICE0 = L0.ice ? gridAlpha(L0.ice) : new Uint8Array(GW * GH); }
-  const a = gridAlpha(ice), N = GW * GH, D = new Float32Array(N), BIG = 1e9, stepKm = 6371 * Math.PI / GH;
+function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: number): Float32Array | null {
+  const N = GW * GH, D = new Float32Array(N), BIG = 1e9, stepKm = 6371 * Math.PI / GH;
+  if (!ICE0) { const L0 = W.globeLayers(0, GW, GH, null), i0 = L0.ice ? gridAlpha(L0.ice) : new Uint8Array(N), seen = new Uint8Array(N), st = new Int32Array(N); ICE0 = new Uint8Array(N);
+    for (let k0 = 0; k0 < N; k0++) { if (i0[k0] <= 40 || seen[k0]) continue; let n = 0, area = 0; st[n++] = k0; seen[k0] = 1; const part: number[] = [];
+      while (n) { const k = st[--n], y = (k / GW) | 0, x = k - y * GW; part.push(k); area += stepKm * stepKm * Math.cos(((y + 0.5) / GH - 0.5) * Math.PI);
+        for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && i0[m] > 40) { seen[m] = 1; st[n++] = m; } }
+      if (area > 3e5) for (const k of part) ICE0[k] = i0[k]; } }
+  const a = gridAlpha(ice);
   const row = (y: number) => GH - 1 - y;                 // a heights row's row in the canvases
   let any = false;
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, on = a[row(y) * GW + x] > ICE_A; D[k] = on ? BIG : 0; if (on && !ICE0[row(y) * GW + x]) any = true; }
@@ -239,15 +247,19 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement): Float32A
       for (let x = 0; x < GW; x++) { o[y * GW + x] = s / (2 * rx + 1); s += X[y * GW + (x + rx + 1) % GW] - X[y * GW + (x - rx + GW) % GW]; } }
     for (let x = 0; x < GW; x++) for (let y = 0; y < GH; y++) { let s = 0, n = 0; for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy >= 0 && yy < GH) { s += o[yy * GW + x]; n++; } } X[y * GW + x] = s / n; } };
   blur(B, 3); blur(B, 3); blur(B, 3);
-  const th = new Float32Array(N), M = new Float32Array(N);
+  const th = new Float32Array(N), M = new Float32Array(N), E = new Float32Array(N);
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
-    const k = y * GW + x, c = row(y) * GW + x; if (!D[k] || ICE0[c] > 40 || sea[k]) continue;
-    const dk = Math.min(D[k], 3000), ease = dk >= 200 ? 1 : (dk / 200) * (dk / 200) * (3 - 2 * dk / 200);   // (eased in over its first 200 km: raised 22 times,
-    T[k] = B[k] + 3.3 * Math.sqrt(dk * 1000) * ease; M[k] = 1;                                         //  a bare profile's edge is a cliff, and a small ice cap a pimple)
+    const k = y * GW + x, c = row(y) * GW + x; if (!D[k] || ICE0[c] > 40) continue;
+    const dk = Math.min(Math.max(0, D[k] - 25), 3000), ease = dk >= 200 ? 1 : (dk / 200) * (dk / 200) * (3 - 2 * dk / 200);   // (eased in over its first 200 km: raised 22 times,
+    const z = 3.3 * Math.sqrt(dk * 1000);                                                              //  a bare profile's edge is a cliff, and a small ice cap a pimple)
+    if (sea[k] && z < 1.12 * (sl - hd[k])) continue;   // (afloat: over the open sea's deep water, too thin to rest on its floor)
+    T[k] = B[k] + z * ease; M[k] = 1; E[k] = dk;
   }
   // (the surface rounded among the ice's own points only, so a range or a sea beside the ice does not pull its edge up or down)
   const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2);
-  for (let k = 0; k < N; k++) if (M[k]) { const top = TM[k] / Math.max(MM[k], 1e-3); T[k] = top; if (top > hd[k]) th[k] = top - hd[k]; }
+  // (but not at its edge: rounded there, its outermost points stood as high as those inside them, a wall stepped like the grid; within 150 km
+  // of the edge it keeps its own profile, from the edge's true place half a point out)
+  for (let k = 0; k < N; k++) if (M[k]) { const s = Math.min(1, E[k] / 150), top = T[k] + (TM[k] / Math.max(MM[k], 1e-3) - T[k]) * s * s * (3 - 2 * s); T[k] = top; if (top > hd[k]) th[k] = top - hd[k]; }
   for (let k = 0; k < N; k++) if (th[k] > 0) hd[k] = T[k];
   return th;
 }
@@ -386,7 +398,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw);
   // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
   part('layers');
-  const ith = L.ice ? iceDomes(W, hd, L.ice) : null, h = heightTex(hd, ith); part('ice');
+  const ith = L.ice ? iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null, h = heightTex(hd, ith); part('ice');
   for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const cov = L.cover ? soften(L.cover, L.cover.width / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
   part('cover');
@@ -1402,7 +1414,10 @@ export function Globe3D() {
         Those records say where the ice lay, not how thick it was, so <b>the ice sheets’ height is painted</b>: each is given the shape an ice sheet takes on
         its bed, rising with the square root of the distance from its edge (Nye 1951). That makes the North American ice about 4 km thick at its
         middle, close to what reconstructions find (Gowan et al. 2021). Ice that thick flows over a valley or a lake’s basin without dipping into
-        it, so the surface is drawn smooth over a few hundred kilometres; only a range that stands higher rises through it. Its edges are a little bluer and greyer, where it melted each summer. The ice
+        it, so the surface is drawn smooth over a few hundred kilometres; only a range that stands higher rises through it. Where it lay on the
+        sea floor, as across the Barents Sea, it rests on the floor wherever it was too thick to float; nearer its edge, over deep water, it floats
+        and is drawn flat. Today’s small ice caps, like Svalbard’s, lay buried under it. Its edge is a line where the records put it: between two of
+        their maps, as one gives way to the next, it moves across in lobes. Its edges are a little bluer and greyer, where it melted each summer. The ice
         that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
         atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
@@ -1410,7 +1425,8 @@ export function Globe3D() {
         map. From 11,500 to 5,500 years ago the Sahara and Arabia are green: grassland, savanna and wetlands, as pollen and old lake beds put
         them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
         And from 25,000 to 15,000 years ago the land has what grew at the peak of the last ice age, from a world map its authors call
-        preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert.</p>
+        preliminary and broad (Ray and Adams 2001): forest, steppe, the cold grassland the mammoths grazed, tundra and desert. Where it has open
+        water or ice in West Siberia that the ice records used here do not, the land takes the plants around it.</p>
       <p><b>Today the land has its own colours, as satellites saw it</b>: NASA’s Blue Marble: Next Generation, pictures taken from space over a
         summer month of 2004 with the clouds taken out, about 7 km a point (NASA Earth Observatory, through the open basemap package). So its
         snow is one summer’s, and its fields and forests are this century’s. The globe uses it only for the last two or three hundred years;

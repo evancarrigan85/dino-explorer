@@ -3890,7 +3890,13 @@ void main() {
           for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoP(lv.geo)); } }
         const ivf = tone && IV ? iceVegFade(t) : 0, gsf = tone && GS ? greenFade(t) : 0;
         if (ivf > 0 || gsf > 0) { out.cover = out.cover || mkC(); const C = out.cover.getContext('2d');
-          if (ivf > 0) for (const c of IV) { C.globalAlpha = 0.85 * ivf; C.fillStyle = tone(c.col.slice(1)); C.fill(geoP(c.geo)); }
+          // (Ray & Adams leave out their open water and ice, which the map draws for itself; where they have lakes held back by ice, or ice,
+          // that the ice records used here do not (West Siberia), and where their coast and this map's part, the land takes the plants
+          // around it, not the sketch of today's belts: each class is first drawn wider underneath, then filled)
+          if (ivf > 0) { const V = mkC(), X = V.getContext('2d'), ps = IV.map(c => [geoP(c.geo), tone(c.col.slice(1))]); X.lineJoin = 'round';
+            for (const k of [9, 4]) { X.lineWidth = w / 360 * k; for (const [P, col] of ps) { X.strokeStyle = col; X.stroke(P); } }
+            for (const [P, col] of ps) { X.fillStyle = col; X.fill(P); }
+            C.globalAlpha = 0.85 * ivf; C.drawImage(V, 0, 0, w, h); }
           if (gsf > 0) { const r = w / 360 * 1.05, spr = new Map(), soft = col => { let s = spr.get(col); if (s) return s;
               s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = tone(col);
               g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); spr.set(col, s); return s; };
