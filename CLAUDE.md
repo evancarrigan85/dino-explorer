@@ -427,8 +427,9 @@ builds, passes the checks and has been looked at.
   (the site scenes and the period paintings with an `at`, within 10% of their age) and every eruption and impact during its span, each
   attached to its plate with `W.attach` and carried with `W.locate`; a place's card opens its painting, a spark's names its papers. A
   moment with `aim` turns to its event (the asteroid to Chicxulub). **Where was my town?** (`setTown`, the towns of `app.js` CITIES exported into
-  `globe.json`): a place of today attached at 540 Ma and located every million years — a dotted path, gold where it had been by the moment,
-  pale where it was going; the card gives where it lay, the ground there then, and how far the plate has carried it since; any tapped
+  `globe.json`): a place of today attached at 540 Ma and located every million years, a pin where it lay; the path is worked out, not drawn
+  (Evan, 10 Dec 2026: a dotted line across the globe with a label every 100 Myr was “way too messy”); the card gives where it lay, the ground
+  there then, and how far the plate has carried it since (the path's steps added up); any tapped
   place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
