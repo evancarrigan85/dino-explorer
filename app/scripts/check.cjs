@@ -658,6 +658,20 @@ srv.listen(0, '127.0.0.1', async () => {
         const k = g.octaves(), a = g.grain(); g.octaves(0); const b = g.grain(); g.octaves(k); return { ll: ll.map(Math.round), k, painted: a, maps: b }; });
       ok(dev + ': close over the land, the living globe paints a grain below the maps’ one degree (at least twice the fine detail of the maps alone), fewer octaves on a phone',
         gr && gr.painted >= 2 * gr.maps && gr.painted > 0.6 && gr.k === (mob ? 5 : 7), JSON.stringify(gr)); }
+    // the coasts only the maps of the time draw take the grain too (Evan, 9 Dec 2026: “Work backwards … not cutting edge”): 90 million years ago,
+    // close over Europe, which the Cretaceous sea had mostly covered, the coast with the grain and without it differ a little (bays and headlands,
+    // some tens of kilometres); today, close over the same place, today's coasts are never moved (no difference)
+    if (!mob) { const flip = async t => { await p.goto(url + '#/globe3d/' + t);
+        await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {});
+        return p.evaluate(async () => { const g = window.__globe3d; g.view(48, 12, 1.4); await new Promise(r => setTimeout(r, 800));
+          const k = g.octaves(), a = g.landMask(); g.octaves(0); const b = g.landMask(); g.octaves(k); let n = 0, d = 0, s = 0;
+          for (let i = 0; i < a.length; i++) { if (a[i] === '-' || b[i] === '-') continue; n++; if (a[i] !== b[i]) d++; if (a[i] === 's') s++; }
+          return { n, flip: +(d / Math.max(1, n)).toFixed(4), sea: +(s / Math.max(1, n)).toFixed(3) }; }); };
+      const c90 = await flip(90), c0 = await flip(0);
+      await p.locator('.g3-about').click(); const cAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
+      ok('the living globe 90 million years ago: the coasts the maps of the time draw over Europe take painted bays and headlands; today’s coasts are never moved',
+        c90.n > 1000 && c90.sea > 0.2 && c90.flip > 0.005 && c90.flip < 0.06 && c0.n > 1000 && c0.flip < 0.0005 && /where they clearly\s+disagree with today’s coast/.test(cAbout),
+        JSON.stringify({ c90, c0 })); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the

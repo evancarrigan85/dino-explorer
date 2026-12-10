@@ -6851,7 +6851,7 @@ void main() {
       for (let i = 0; i < np; i++) { const nr = u(), rings = []; for (let r = 0; r < nr; r++) { const ring = pts(); ring.push(ring[0]); rings.push(ring); } if (d3.geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI) rings.forEach(r => r.reverse()); polys.push(rings); }
       const lines = [], nl = u(); for (let i = 0; i < nl; i++) lines.push(pts());
       c.land = { type: 'MultiPolygon', coordinates: polys }; c.coast = { type: 'MultiLineString', coordinates: lines }; c.ok = true;
-      coastKey = ''; dirty = true; schedule();
+      coastKey = ''; arrived();
     }).catch(() => { c.ok = true; c.empty = true; c.failed = true; });
     return c;
   }
@@ -6890,7 +6890,7 @@ void main() {
     if (!h && hillHas && !hillHas[z].has(x + '_' + y)) h = hillImg[k] = { ok: false, bad: true, img: null };   // open sea: no file
     if (!h) {
       h = hillImg[k] = { ok: false, img: new Image() };
-      h.img.onload = () => { h.ok = true; dirty = true; schedule(); };
+      h.img.onload = () => { h.ok = true; arrived(); };
       h.img.onerror = () => { h.bad = true; if (z === 0) hillFail = 1; };
       h.img.src = 'tiles/relief/z' + z + '/' + x + '_' + y + '.jpg';
     }
@@ -7000,6 +7000,9 @@ void main() {
   // While a hand is on the map the frames are light — no terrain shading, dotted coast or soft glow — and the full
   // picture follows 160 ms after it lets go. Only touches, drags, pinches and the wheel do this, never the page itself.
   let lite = false, liteTimer = 0;
+  // detail that arrives while a hand moves the map (light-and-shadow tiles, detailed coast tiles, the waterlines) waits for the proper redraw that follows
+  // the hand: drawn at once, each was a full frame in the middle of a pan, some 300 ms on a slower machine, and the map stuck under the finger
+  function arrived() { if (viewDirty || lite) return; dirty = true; schedule(); }
   function interact() { lite = true; clearTimeout(liteTimer); liteTimer = setTimeout(() => { lite = false; dirty = true; schedule(); }, 160); }
   // waterlines (drawn in the frame below): made once per view and moment, in a sheet of their own. Each line is the coast
   // swollen by its distance, less the coast swollen a little less; the land is cut out at the end, so they lie on water only.
@@ -7916,7 +7919,7 @@ void main() {
       const coast = (sea && sea.snap ? (sea.hyb ? [lp, sea.LP, sea.LC, sea.SP] : [sea.L]) : shelfNow ? [lp, shelfNow] : [lp]).concat(lakeHoles ? [lakeHoles] : []), now = performance.now();
       const wet = sea && sea.snap && sea.hyb ? (lakeHoles ? (() => { const h = new Path2D(sea.SP); h.addPath(lakeHoles); return h; })() : sea.SP) : lakeHoles;
       const key = [vk, t, sea ? sea.snap : '', shelfNow ? 1 : 0, lakesNow.map(l => l.k.id + l.lv).join()].join('|');
-      if (key !== wlSeen) { wlSeen = key; wlSeenAt = now; clearTimeout(wlTimer); wlTimer = setTimeout(() => { dirty = true; schedule(); }, WL_WAIT + 30); }
+      if (key !== wlSeen) { wlSeen = key; wlSeenAt = now; clearTimeout(wlTimer); wlTimer = setTimeout(arrived, WL_WAIT + 30); }   // (not while a hand moves the map: they follow its redraw)
       else if (now - wlSeenAt >= WL_WAIT) {
         const wl = waterlines(coast, key, wet, seams);
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = sea ? 1 - 0.25 * (1 - sea.k) : 1; c.imageSmoothingEnabled = true; c.drawImage(wl, 0, 0, canvas.width, canvas.height); c.restore();

@@ -159,7 +159,8 @@ builds, passes the checks and has been looked at.
   the last finished frame (`drawQuick`; a spin at full size slides each row of latitude by its own amount) and
   redraws properly 140 ms after the hand stops. While a hand is on the map (`interact()`) every frame is light —
   no WebGL terrain, dotted coast, soft glow or hill shading — and decorations never force a redraw; the full
-  picture follows 160 ms after it lets go. A full deep-time frame costs 4× a light one.
+  picture follows 160 ms after it lets go. Detail that arrives meanwhile (light-and-shadow and coast tiles, the waterlines' timer) waits for
+  that redraw (`arrived()`): drawn at once, each was a full frame mid-pan, ~300 ms on a slower machine. A full deep-time frame costs 4× a light one.
 - `engine.js` is `WorldMap`: a canvas map that carries today's coastlines back in time on their
   tectonic plates (Merdith et al. 2021 for the last 1000 Myr; Cao et al. 2024 before, eased in over 1050–1000 Ma
   — `PLATE_DATA.join`, and blocks of the older model never carry a place younger than the join), with Ice Age shorelines, ice, relief, labels, markers and a
@@ -460,7 +461,11 @@ builds, passes the checks and has been looked at.
   already steep; the colours' grain follows the sketch's belts (forest clumps, sand drifts, rock on steep slopes, the belts' borders read a
   little unevenly, `uvC`); the shallow sea floor gets banks and channels (`shoal`) and the shelf edge a few km wide, not a blur; where only
   the maps of the time draw the coast (before 405 Ma, `uMask` 0) the heights are read unevenly (`uvE`) and the grain moves the shoreline,
-  so it has bays, headlands and islets, while today's coasts carried on their plates (the mask) are never moved; every coast is then made a
+  so it has bays, headlands and islets, and so does a coast after 405 Ma where the map of the time overrules today's (`landOf`'s `mc`, how much
+  the maps are in charge there, nil within about half a degree of today's coast; the grain moves the heights by as much as their own slope, so a
+  flat plain just above the sea gets no puddles; `fillColour` gives open-sea points the nearest land's colour, so a raised islet is not tan; a
+  bay the grain cut, and the strip at the foot of a coast's slope, are never the even blue of `unk`), while today's coasts carried on their plates
+  (the mask) are never moved (hook `landMask()`: a frame drawn as the ground's own land and sea, `uLandOut`, every fourth pixel, compared with `octaves(0)`); every coast is then made a
   line at any distance (`fwidth` threshold) with a faint surf line. Masks and ice are read from the canvases' alpha (their colour,
   unpremultiplied, is a staircase). “How this globe is made” says all of it (“Everything smaller than the maps’ one degree… is painted, not a
   map”). Hooks `grain()` (fine detail in the middle of a frame), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
