@@ -632,6 +632,14 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.goto(url + '#/globe3d/3000'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 3000, null, { timeout: 240000 }).catch(() => {});
       const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks());
       ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
+      // the seams of a squeezed range: going back, the plate model's rigid blocks part over Tibet (squeezed shorter since); the gap is filled from
+      // the high ground either side, never where its sides draw apart on the way to today (a young sea: the Gulf of Aden 5 million years ago)
+      await p.goto(url + '#/globe3d/15'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 15, null, { timeout: 240000 }).catch(() => {});
+      const sm15 = await p.evaluate(() => { const g = window.__globe3d, s = g.seams(), tib = s.at.filter(([la, lo]) => la > 24 && la < 36 && lo > 70 && lo < 97); return { n: s.n, tib: tib.length, low: tib.filter(([la, lo]) => g.seams(la, lo) < 1500).length }; });
+      await p.goto(url + '#/globe3d/5'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 5, null, { timeout: 240000 }).catch(() => {});
+      const sm5 = await p.evaluate(() => window.__globe3d.seams().at.filter(([la, lo]) => la > 8 && la < 17 && lo > 40 && lo < 55).length);
+      ok('the living globe 15 million years ago: Tibet’s seams between the plate model’s blocks are high land, filled from either side, and the Gulf of Aden 5 million years ago is left a sea',
+        sm15.n > 300 && sm15.tib > 10 && sm15.low === 0 && sm5 === 0, JSON.stringify({ sm15, sm5 }));
     }
     // the painted grain below the maps' degree (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods”): close over
     // Pangaea (inland Africa, the camera turned there first, so the place does not hang on what the checks before left in view) the picture holds

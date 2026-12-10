@@ -203,7 +203,7 @@ function heightTex(ef: Float32Array, th: Float32Array | null = null) {   // (th:
    its troughs too) wherever it is thick enough not to float: ice is 0.89 times as dense as sea water, so it rests on the floor where it is thicker
    than 1.12 times the water's depth at the sea level of the moment (sl); nearer its edge over deeper water it floats, and is drawn flat, a shelf.
    Returns the ice's thickness above the maps' height at each grid point, and raises hd where it is. */
-let ICE0: Uint8Array | null = null;                     // today's great ice sheets (each over 300,000 km²: Greenland, Antarctica), on the half-degree grid
+let ICE0: Uint8Array | null = null, ICE0A: Uint8Array | null = null;   // today's great ice sheets (each over 300,000 km²: Greenland, Antarctica), and all of today's ice, on the half-degree grid
 const ICE_A = 110;                                      // (the ice canvas's alpha where the ground's shader draws the ice's edge, on average: 0.43)
 function gridAlpha(cv: HTMLCanvasElement) {
   const g = document.createElement('canvas'); g.width = GW; g.height = GH; const c = g.getContext('2d', { willReadFrequently: true })!;
@@ -217,11 +217,19 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
     for (let k0 = 0; k0 < N; k0++) { if (i0[k0] <= 40 || seen[k0]) continue; let n = 0, area = 0; st[n++] = k0; seen[k0] = 1; const part: number[] = [];
       while (n) { const k = st[--n], y = (k / GW) | 0, x = k - y * GW; part.push(k); area += stepKm * stepKm * Math.cos(((y + 0.5) / GH - 0.5) * Math.PI);
         for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && i0[m] > 40) { seen[m] = 1; st[n++] = m; } }
-      if (area > 3e5) for (const k of part) ICE0[k] = i0[k]; } }
-  const a = gridAlpha(ice);
+      if (area > 3e5) for (const k of part) ICE0[k] = i0[k]; }
+    ICE0A = i0; }
+  const a = gridAlpha(ice), i0 = ICE0A!;
   const row = (y: number) => GH - 1 - y;                 // a heights row's row in the canvases
   let any = false;
-  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, on = a[row(y) * GW + x] > ICE_A; D[k] = on ? BIG : 0; if (on && !ICE0[row(y) * GW + x]) any = true; }
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, on = a[row(y) * GW + x] > ICE_A; D[k] = on ? BIG : 0; }
+  // (a body of ice that is mostly today's own ice, a cap still there, keeps the maps' heights however small; one that has buried today's caps
+  // under a bigger sheet is domed)
+  { const seen = new Uint8Array(N), st = new Int32Array(N);
+    for (let k0 = 0; k0 < N; k0++) { if (!D[k0] || seen[k0]) continue; let n = 0, now = 0; st[n++] = k0; seen[k0] = 1; const part: number[] = [];
+      while (n) { const k = st[--n], y = (k / GW) | 0, x = k - y * GW; part.push(k); if (i0[row(y) * GW + x] > 40) now++;
+        for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && D[m]) { seen[m] = 1; st[n++] = m; } }
+      if (now > part.length / 2) for (const k of part) D[k] = 0; else any = true; } }
   if (!any) return null;
   // the distance from the ice's edge, in km (two sweeps, each step its true length at its latitude; east–west wraps)
   const cl = (y: number) => Math.max(0.02, Math.cos(((y + 0.5) / GH - 0.5) * Math.PI)) * stepKm;
@@ -263,6 +271,44 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
   for (let k = 0; k < N; k++) if (th[k] > 0) hd[k] = T[k];
   return th;
 }
+/* THE SEAMS OF A SQUEEZED RANGE (said on the page). The plate model carries today's ground on rigid blocks; where a range has since been
+   squeezed shorter (Tibet, as India pushed into Asia), the blocks part as they go back in time and leave a gap with no ground on any block,
+   which the heights would draw as a trench of deep ocean. The maps of the time have the range there. So a gap no wider than 6° (12 points)
+   with high ground on both sides of it (on average over 500 m), east and west or north and south, and no sea of the time in between, takes
+   the heights and colours either side, weighed by nearness (the narrower crossing wins), if its two sides close on each other on the way to
+   today (the plates' own motion: a squeezed range). A real narrow sea is left: where its floor is on the maps the search meets it and stops,
+   and a young ocean's sides draw apart (the Gulf of Aden, the Red Sea). Returns which grid points were filled. */
+function fillSeams(ws: Float32Array, es: Float32Array, hd: Float32Array, cd: Uint8Array, W0: number, cellAt: Int32Array, P: Float32Array, Vm: Float32Array): Uint8Array {
+  const L = 12, N = GW * GH, V = new Float32Array(N).fill(NaN), C = new Float32Array(N * 3);
+  // the nearest point with ground (all its weight from cells) east, west, north and south of each point, within L (one sweep a row or column)
+  const NE = new Int32Array(N).fill(-1), NW = new Int32Array(N).fill(-1), NN = new Int32Array(N).fill(-1), NS = new Int32Array(N).fill(-1);
+  for (let y = 0; y < GH; y++) { const r = y * GW; let e = -1, w = -1;
+    for (let i = 2 * GW - 1; i >= 0; i--) { const k = r + i % GW; if (i < GW && e >= 0 && e - i <= L) NE[k] = r + e % GW; if (ws[k] >= W0) e = i; }
+    for (let i = 0; i < 2 * GW; i++) { const k = r + i % GW; if (i >= GW && w >= 0 && i - w <= L) NW[k] = r + w % GW; if (ws[k] >= W0) w = i; } }
+  for (let x = 0; x < GW; x++) { let n = -1, s = -1;
+    for (let y = GH - 1; y >= 0; y--) { const k = y * GW + x; if (n >= 0 && n - y <= L) NN[k] = n * GW + x; if (ws[k] >= W0) n = y; }
+    for (let y = 0; y < GH; y++) { const k = y * GW + x; if (s >= 0 && y - s <= L) NS[k] = s * GW + x; if (ws[k] >= W0) s = y; } }
+  const take = (k: number, a: number, b: number, da: number, db: number, span: number) => {   // a crossing from b through k to a
+    if (a < 0 || b < 0 || hd[a] < 0 || hd[b] < 0 || da + db > L || da + db >= span || (hd[a] + hd[b]) / 2 < 500) return span;
+    const i = cellAt[a], j = cellAt[b]; if (i < 0 || j < 0) return span;
+    let d0 = 0, d1 = 0; for (let q = 0; q < 3; q++) { const e = P[i * 3 + q] - P[j * 3 + q]; d0 += e * e; const f = e + Vm[i * 3 + q] - Vm[j * 3 + q]; d1 += f * f; }
+    if (d1 >= d0 * 0.99999) return span;   // (its sides drawing apart on the way to today: a young sea, the Gulf of Aden's, not a squeezed range)
+    const wa = db / (da + db); V[k] = hd[a] * wa + hd[b] * (1 - wa);
+    for (let j = 0; j < 3; j++) C[k * 3 + j] = cd[a * 4 + j] * wa + cd[b * 4 + j] * (1 - wa);
+    return da + db;
+  };
+  for (let k = 0; k < N; k++) {
+    if (ws[k] >= W0) continue; const x = k % GW, y = (k / GW) | 0, a = NE[k], b = NW[k], c = NN[k], d = NS[k];
+    const span = a >= 0 && b >= 0 ? take(k, a, b, (a % GW - x + GW) % GW || GW, (x - b % GW + GW) % GW || GW, 1e9) : 1e9;
+    if (c >= 0 && d >= 0) take(k, c, d, ((c / GW) | 0) - y, y - ((d / GW) | 0), span);
+  }
+  const got = new Uint8Array(N);
+  for (let k = 0; k < N; k++) { const v = V[k]; if (v !== v) continue; got[k] = 1;
+    const w = ws[k], f = Math.max(0, W0 - w) / W0;   // (a point at the gap's edge keeps the share its cells give it)
+    hd[k] = (es[k] + v * (W0 - Math.min(w, W0))) / Math.max(w, W0);
+    for (let j = 0; j < 3; j++) cd[k * 4 + j] = Math.round(cd[k * 4 + j] * (1 - f) + C[k * 3 + j] * f); }
+  return got;
+}
 function evenPoles(cv: HTMLCanvasElement) {             // a canvas layer's rows within 1.5° of a pole, each made its own average
   const c = cv.getContext('2d')!, w = cv.width, k = Math.ceil(cv.height / 36);   // 5° from each pole, eased
   for (const top of [true, false]) { const y0 = top ? 0 : cv.height - k, d = c.getImageData(0, y0, w, k), a = d.data;
@@ -275,7 +321,7 @@ interface Find { i: number; n: number; sites: number; sea: number; coast: number
 interface Arrow { p: THREE.Vector3; v: THREE.Vector3; cm: number; e: number }
 interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32Array; V: Float32Array; fam: Int16Array; LA: Float32Array; LO: Float32Array;
   finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
-  caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; ith?: Float32Array | null; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
+  caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; ith?: Float32Array | null; seams?: Uint8Array; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
   water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null; hist?: number;
   deep?: { mask: Uint8Array; mapped: boolean } }
 
@@ -365,6 +411,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
     cd[k * 4 + 3] = 255;
   }
+  const seams = fillSeams(ws, es, hd, cd, W0, cellAt, P, V); part('seams');
   const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
   const pd = new Uint8Array(GW * GH * 4), tint = (f: number) => { const h = (f * 0.61803398875) % 1, c = new THREE.Color().setHSL(h, 0.55, 0.58); return [c.r * 255, c.g * 255, c.b * 255]; };
@@ -409,7 +456,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
   part('pw'); const land = tex(L.land)!; part('pl'); const ice = tex(L.ice); part('pi'); const cover = tex(cov); part('pc');
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
-  return { cellAt, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
+  return { cellAt, seams, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
     caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land, ice, ith, cover, centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
     water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist };
 }
@@ -1022,7 +1069,7 @@ export function Globe3D() {
       let ground = 'Not on this map', known = false;
       if (ll && b.deep) { known = true; ground = deepLand(b, vOf(ll[0], ll[1])) ? 'Land; no heights are known this far back' : 'Sea'; }
       else if (ll) { const v = vOf(ll[0], ll[1]), i = cellOf(b, v); known = i >= 0;
-        if (i < 0) ground = 'Open ocean: the deep sea floor is not on the plates';
+        if (i < 0) ground = b.seams && b.seams[texel(v)] ? 'Land, in a seam where a range has been squeezed shorter since (its height filled from the ground either side)' : 'Open ocean: the deep sea floor is not on the plates';
         else { const e = b.E[i]; ground = e !== e ? 'Not known' : b.U[i] ? (e < 0 ? 'Under the sea, depth not known' : 'Land, height not known')
           : e < 0 ? `Under the sea, about ${Math.abs(Math.round(e / 10) * 10).toLocaleString('en')} m deep` : `Land, about ${Math.round(e / 10) * 10 < 10 ? 'at sea level' : (Math.round(e / 10) * 10).toLocaleString('en') + ' m above the sea of the time'}`; } }
       return { name: here.name, t: b.t, then: ll ? [ll[1], ll[0]] as [number, number] : null, today: [here.lat, here.lon] as [number, number], km: Math.round(km / 10) * 10, ground, known }; };
@@ -1178,7 +1225,8 @@ export function Globe3D() {
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
       U.uPick.value = 1; U.uPickP.value.copy(p); kick(300);
       if (b.deep) { setInfo({ lat, lon, t: b.t, cell: deepLand(b, p) ? -2 : -3, today: null, e: null, unknown: true, fam: null, cm: null, heading: null, finds: null, slice: 0 }); return; }
-      if (i < 0) { setInfo({ lat, lon, t: b.t, cell: -1, today: null, e: null, unknown: false, fam: null, cm: null, heading: null, finds: null, slice: b.slice, rocks: rocksNear(b, p) }); return; }
+      if (i < 0) { const sm = b.seams && b.seams[k], e = sm ? THREE.DataUtils.fromHalfFloat((b.h.image.data as Uint16Array)[k * 4]) : null;   // (a seam of a squeezed range: fillSeams)
+        setInfo({ lat, lon, t: b.t, cell: sm ? -4 : -1, today: null, e, unknown: false, fam: null, cm: null, heading: null, finds: null, slice: b.slice, rocks: rocksNear(b, p) }); return; }
       const pp = new THREE.Vector3(b.P[i * 3], b.P[i * 3 + 2], -b.P[i * 3 + 1]), v = new THREE.Vector3(b.V[i * 3], b.V[i * 3 + 2], -b.V[i * 3 + 1]); v.addScaledVector(pp, -v.dot(pp));
       const east = new THREE.Vector3(-pp.z, 0, -pp.x).normalize(), north = new THREE.Vector3().crossVectors(pp, east).normalize();
       const cm = v.length() * 6371 / 10, ang = Math.atan2(v.dot(east), v.dot(north)) * 180 / Math.PI;
@@ -1235,6 +1283,13 @@ export function Globe3D() {
       // today as satellites see it (the Blue Marble's land, and its shading of the sea floor): loaded, and how strongly at the two moments shown
       sat: () => ({ loaded: U.uSat.value !== blank, w: [U.uSatW0.value, U.uSatW1.value], bath: [U.uBathW0.value, U.uBathW1.value], width: U.uSat.value !== blank ? (U.uSat.value.image as HTMLImageElement).width : 0 }),
       // the ice sheets' painted thickness (m): the thickest anywhere, and the thickest in North America and in northern Europe
+      // the grid points of the moment's heights filled across the seams of a squeezed range (fillSeams); with a point, its height
+      seams: (lat?: number, lon?: number) => { if (!cur) return null; const sm = cur.seams;
+        if (lat === undefined || lon === undefined) { if (!sm) return { n: 0, at: [] }; const at: number[][] = []; let n = 0;   // (how many, and one point in each 3° box)
+          const box = new Set<number>(); for (let k = 0; k < sm.length; k++) if (sm[k]) { n++; const y = (k / GW) | 0, x = k % GW, b = ((y / 6) | 0) * 1000 + ((x / 6) | 0); if (!box.has(b)) { box.add(b); at.push([(y + 0.5) / 2 - 90, (x + 0.5) / 2 - 180]); } }
+          return { n, at }; }
+        const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW;
+        return Math.round(THREE.DataUtils.fromHalfFloat((cur.h.image.data as Uint16Array)[k * 4])); },
       ice: (lat?: number, lon?: number) => { const o = { max: 0, america: 0, europe: 0 }; const th = cur?.ith;
         if (lat !== undefined && lon !== undefined) { const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW;
           const hh = cur ? THREE.DataUtils.fromHalfFloat((cur.h.image.data as Uint16Array)[k * 4]) : null; return { th: th ? Math.round(th[k]) : 0, h: hh === null ? null : Math.round(hh) }; }
@@ -1408,7 +1463,9 @@ export function Globe3D() {
       <h2>How this globe is made</h2>
       <p><b>Where the land was</b> comes from the plate model this atlas uses everywhere (Merdith et al. 2021), and <b>how high it stood</b> from
         the elevation maps of Scotese &amp; Wright (2018), one every 5 million years. Mountains and sea floor are drawn {EXAG} times taller than they are,
-        or they would not show at all.</p>
+        or they would not show at all. The plate model carries today’s ground on rigid blocks, so where a range has been squeezed shorter since,
+        as Tibet has, its blocks part going back in time. The maps of the time have the range there, so a gap of up to about 600 km between high
+        ground is filled from the heights on either side.</p>
       <p><b>The coasts</b> are the atlas map’s: today’s coast carried on its plate, except where the maps of the time clearly disagree. Before
         405 million years ago they are the maps’ own. The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.
         Those records say where the ice lay, not how thick it was, so <b>the ice sheets’ height is painted</b>: each is given the shape an ice sheet takes on
@@ -1619,6 +1676,8 @@ export function Globe3D() {
       <h2>This place, {timeWords(info.t).replace(/^Today$/, 'today')}</h2>
       {info.cell === -2 || info.cell === -3 ? <><p>{info.cell === -2 ? 'Land' : 'Sea'}, at {deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}, as the plate model carries today’s coasts back (Merdith et al. 2021, and Cao et al. 2024 before 1,000 million years ago).</p>
         <p className="src">No elevation maps or fossil records reach this far back, so the land is drawn flat and bare.</p></>
+      : info.cell === -4 ? <><p>Land, about {(Math.round((info.e || 0) / 100) * 100).toLocaleString('en')} m above the sea of the time, at {deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}: a seam between two blocks of the plate model (Merdith et al. 2021).</p>
+        <p className="src">The model carries today’s ground on rigid blocks, and this range has been squeezed shorter since, so going back in time its blocks part. The elevation maps of the time (Scotese &amp; Wright 2018) have land here; its height is filled from the ground on either side.</p></>
       : info.cell < 0 ? <p>Open ocean. The plate model carries the continents and the seas near them; the deep ocean floor here is not on this map.</p> : <dl>
         <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
