@@ -388,6 +388,15 @@ function spreadColour(lw: Float32Array, cr: Float32Array) {
         lw[b] = (tw[a] + tw[b] + tw[c]) / 3; for (let j = 0; j < 3; j++) cr[b * 3 + j] = (tc[a * 3 + j] + tc[b * 3 + j] + tc[c * 3 + j]) / 3; } }
   }
 }
+// grid points that no land's colour reaches (the open sea) take the colour of the nearest land, breadth first, so an islet the grain raises
+// off a map's coast, or a coast of today the maps have no land for, is coloured like the land beside it, not a default tan
+function fillColour(cd: Uint8Array, lw: Float32Array) {
+  const N = GW * GH, q = new Int32Array(N), seen = new Uint8Array(N); let h = 0, n = 0;
+  for (let k = 0; k < N; k++) if (lw[k] > 0) { seen[k] = 1; q[n++] = k; }
+  const go = (k: number, j: number) => { if (seen[j]) return; seen[j] = 1; cd[j * 4] = cd[k * 4]; cd[j * 4 + 1] = cd[k * 4 + 1]; cd[j * 4 + 2] = cd[k * 4 + 2]; q[n++] = j; };
+  while (h < n) { const k = q[h++], y = (k / GW) | 0, x = k - y * GW, r = y * GW;
+    go(k, r + (x + 1) % GW); go(k, r + (x + GW - 1) % GW); if (y > 0) go(k, k - GW); if (y < GH - 1) go(k, k + GW); }
+}
 type Region = { polys: [number, number][][]; color: string };
 // how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
 const PARTS: Record<string, number> = {}; let partT = 0;
@@ -441,6 +450,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
     cd[k * 4 + 3] = 255;
   }
+  fillColour(cd, lw);
   const seams = fillSeams(ws, es, hd, cd, W0, cellAt, P, V); part('seams');
   const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
@@ -526,15 +536,20 @@ float smoothLod(sampler2D T, vec2 uv, float n) {
   float sx = s.x / (s.x + s.y), sy = s.z / (s.z + s.w);
   return mix(mix(e, d, sx), mix(b, a, sx), sy);
 }
-float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float drop, out float dry) {
-  float cl = smoothstep(-35.0, 35.0, e); dry = 0.0;
+float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float drop, out float dry, out float mc, out float mo) {
+  float cl = smoothstep(-35.0, 35.0, e); dry = 0.0; mc = 1.0; mo = 0.0;
   if (useMask < 0.5) return cl;                        // before 405 Ma the land is the maps' own (as on the atlas's map)
-  float m = smoothstep(0.22, 0.6, smoothTex(L, uv).a), land = m;   // (read smoothly, so a coast seen close is a curve, not a staircase; the faint seams where two blocks meet are not land)
+  float m = smoothstep(0.22, 0.6, smoothTex(L, uv).a), land = m; mo = m;   // (read smoothly, so a coast seen close is a curve, not a staircase; the faint seams where two blocks meet are not land)
   // (the canvas's own edge is in its alpha: its colour, unpremultiplied, is white wherever any land touches a pixel, a staircase)
   if (useCells > 0.5) {                                // the map of the time overrules today's coast only where it clearly differs
     land = mix(land, 0.0, smoothstep(0.32, 0.08, cl));   // (fully, so no rim of an overruled island is left)
     land = mix(land, 1.0, smoothstep(0.68, 0.92, cl));
   }
+  // (mc: how much this ground's land or sea is the map of the time's, not today's coast: there its coast takes the grain, below)
+  mc = useCells > 0.5 ? max(m * smoothstep(0.65, 0.4, cl), (1.0 - m) * smoothstep(0.35, 0.6, cl)) : 0.0;   // (a little either side of its coast, so it gains headlands as well as bays)
+  // (but not within about half a degree of today's coast: there today's coast stands, and the maps' bit of low land beyond it, raised by the
+  // grain, stood as slivers along it)
+  if (mc > 0.0) { float mC = textureLod(L, uv, log2(float(textureSize(L, 0).x) / 720.0)).a; mc *= 1.0 - smoothstep(0.03, 0.2, min(mC, 1.0 - mC)); }
   if (drop > 0.5) { float dl = smoothstep(0.6, 0.9, cl); dry = dl * (1.0 - land); land = max(land, dl); }   // the Ice Age: the sea floor the lower sea left dry
   return land;
 }
@@ -543,18 +558,18 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
 // degree, while today's coasts, read at uv, stay exactly where they are)
 // (gIce: the ice sheets' painted thickness above their bed, in the heights' fourth channel; with the ice switched off the ground is its bed)
 // (gDry: how much of this ground is sea floor the Ice Age's lower sea left dry)
-float gIce = 0.0, gDry = 0.0;
+float gIce = 0.0, gDry = 0.0, gMapC = 0.0, gM = 0.0;
 float heightAt(vec2 uv, vec2 uvE, out float land, out vec2 slope) {
   vec4 a = smoothTex(uH0, uvE), b = smoothTex(uH1, uvE);
   a.r -= a.a * (1.0 - uIceOn); b.r -= b.a * (1.0 - uIceOn); gIce = mix(a.a, b.a, uMix) * uIceOn;
-  float d0, d1; land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1), uMix); gDry = mix(d0, d1, uMix);
+  float d0, d1, m0, m1, o0, o1; land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix); gDry = mix(d0, d1, uMix); gMapC = mix(m0, m1, uMix); gM = mix(o0, o1, uMix);
   land = max(land, smoothstep(30.0, 200.0, gIce));   // (an ice sheet covers the lakes of today under it: they are the ice's own work)
   slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
 }
 float heightAt(vec2 uv, out float land) {
   vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv); float e0 = a.r - a.a * (1.0 - uIceOn), e1 = b.r - b.a * (1.0 - uIceOn);
   gIce = mix(a.a, b.a, uMix) * uIceOn;
-  float d0, d1; land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1), uMix);
+  float d0, d1, m0, m1, o0, o1; land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix);
   land = max(land, smoothstep(30.0, 200.0, gIce));
   return mix(e0, e1, uMix);
 }`;
@@ -580,7 +595,7 @@ ${NOISE}
 uniform vec4 uCaps0, uCaps1;
 uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uOct;
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
-uniform sampler2D uPl0, uPl1; uniform float uPlates, uSky, uPick, uDark; uniform vec3 uPickP;
+uniform sampler2D uPl0, uPl1; uniform float uPlates, uSky, uPick, uDark, uLandOut; uniform vec3 uPickP;
 uniform sampler2D uRel; uniform float uRelW0, uRelW1;
 uniform sampler2D uSat; uniform float uSatW0, uSatW1, uBathW0, uBathW1, uSatLod;
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
@@ -650,7 +665,15 @@ void main() {
   }
   G -= p * dot(G, p);
   // where only the maps of the time draw the coast (before 405 million years ago), it takes the grain too: small bays, headlands and islets
+  // (and after it, wherever the map of the time overrules today's coast, as where the Cretaceous sea covered Europe: its coast would be a
+  // smooth curve drawn from a one-degree grid; today's coasts, carried on their plates, are never moved)
+  float landB = land;   // (the land before the grain moved the coast)
   if (mix(uMask0, uMask1, uMix) < 0.5) land = mix(land, smoothstep(-35.0, 35.0, e + pv * 220.0), smoothstep(0.0, 0.08, land) * smoothstep(1.0, 0.92, land) + shoal);
+  else if (gMapC > 0.01) { float clN = smoothstep(-35.0, 35.0, e + pv * min(160.0, length(slope) * 80000.0) * gMapC);   // (the same rule as
+    // landOf's, its heights moved by the grain, as much as the map of the time is in charge here: one coast, never two blended into a ghost of
+    // the smooth one; by as much as the ground's own slope, so a coast wanders some tens of kilometres, and a wide plain just above the sea is
+    // not dotted with puddles)
+    land = mix(land, mix(mix(gM, 0.0, smoothstep(0.32, 0.08, clN)), 1.0, smoothstep(0.68, 0.92, clN)), smoothstep(0.01, 0.06, gMapC)); }
   float land0 = land, lw = clamp(fwidth(land), 0.004, 0.5); land = smoothstep(0.5 - lw, 0.5 + lw, land);   // a coast is a line at any distance, not a blur
   mtn *= land; hill *= land; amp *= land;
   // (for the last two million years today's own relief carries the ridges and valleys, so the maps' one-degree slope is eased: raised 22 times
@@ -706,7 +729,8 @@ void main() {
   // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
   float unk = 0.0;
   if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
-    unk = smoothstep(0.4, 0.08, mix(textureLod(uL0, uv, lc).a, textureLod(uL1, uv, lc).a, uMix)); }
+    unk = smoothstep(0.4, 0.08, mix(textureLod(uL0, uv, lc).a, textureLod(uL1, uv, lc).a, uMix)) * smoothstep(0.6, 0.4, landB)
+      * smoothstep(0.0012, 0.0004, length(slope)); }   // (not a bay the grain cut, nor the strip of sea at the foot of a coast's slope: those are shallow)
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
   d = mix(d, 45.0, unk);   // (evenly: no banks or channels painted where no depth is known)
   vec3 sea = mix(vec3(0.09, 0.30, 0.37), vec3(0.045, 0.19, 0.34), smoothstep(5.0, 90.0, d));
@@ -766,6 +790,7 @@ void main() {
   col *= 0.62; col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
   col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 0.88);   // (the curve deepens colours; a little less, so they stay natural)
   o = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+  if (uLandOut > 0.5) o = vec4(vec3(step(0.5, land0)), 1.0);   // (for the checks: land white, sea black, landMask())
 }`;
 
 // where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area
@@ -863,7 +888,7 @@ export function Globe3D() {
       uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
       uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
       uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT },
-      uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 }, uDark: { value: 0 },
+      uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 }, uDark: { value: 0 }, uLandOut: { value: 0 },
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
       uSat: { value: blank as THREE.Texture }, uSatW0: { value: 0 }, uSatW1: { value: 0 }, uBathW0: { value: 0 }, uBathW1: { value: 0 }, uSatLod: { value: 3.5 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
@@ -1359,6 +1384,12 @@ export function Globe3D() {
         for (let y = 0; y < ch; y++) for (let x = 0; x + 2 < cw; x++) { const i = (y * cw + x) * 4, l = lum(i); if (l < 12) continue; s += Math.abs(l - lum(i + 8)); n++; }
         return n ? +(s / n).toFixed(2) : 0; },
       octaves: (k?: number) => { if (k !== undefined) { U.uOct.value = k; kick(100); } return U.uOct.value; },
+      // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
+      // - not the Earth (to compare where the coast lies with the painted grain and without it)
+      landMask: () => { U.uLandOut.value = 1; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+        g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); kick(100); let o = '';
+        for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const i = (y * w + x) * 4; o += px[i + 3] < 200 ? '-' : px[i] > 127 ? 'l' : 's'; }
+        return o; },
       // a place inland on the side facing the reader: of the land the maps put more than 300 m up, the cell with the most land within about
       // 4° (latitude, longitude at this moment), or null
       landLL: () => { if (!cur) return null; const c = camera.position.clone().normalize(), D = 180 / Math.PI; let best: [number, number] | null = null, bd = -1;
@@ -1538,8 +1569,8 @@ export function Globe3D() {
         and valleys are strongest where the maps put mountains or steep ground and faint on their plains. The colours’ grain follows the
         sketch’s belts: forest in clumps, sand in drifts, bare rock on steep slopes, and the belts’ borders wander a little. The shallow sea
         floor has banks and channels. Where only the maps of the time draw the coast (before 405 million years ago, and where they clearly
-        disagree with today’s coast), its small bays, headlands and islets are painted too; today’s coasts, carried on their plates, are not
-        touched. The grain is worked out from the place itself, so it is the same at every visit, never chance. None of it is evidence: the
+        disagree with today’s coast), its small bays, headlands and islets are painted too, moving it by some tens of kilometres at most
+        and less where the land rises gently from the sea; today’s coasts, carried on their plates, are not touched. The grain is worked out from the place itself, so it is the same at every visit, never chance. None of it is evidence: the
         heights, coasts and belts under it are.</p>
       <p><b>Rivers and lakes</b> are the atlas map’s. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
         already ran roughly where they run now. Not all: the Thames ran further north until the ice pushed it into its present valley about
