@@ -101,6 +101,7 @@ const inPeriod = (c, p) => c.home === p || (!c.home && c.t[0] > p.end && c.t[1] 
 // ── the clock: everything that follows the time cursor ─────────────
 let lastAliveKey = '', panelTimer = 0, hashTimer = 0, tween = 0, lastSub = '';
 function setTime(t, o = {}) {
+  if (tween && !o.tween) cancelTween();   // a new choice of time stops a glide still on its way (else the glide pulls the clock back)
   t = clamp(tidy(t), 0, T_MAX); S.t = t;
   WorldMap.setTime(t);
   const p = getPeriod(t), ch = getChapter(t), changed = p !== S.period || ch !== S.chapter;
@@ -381,7 +382,7 @@ function goTo(t, done) {
   const step = now => {
     const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     if (k >= 1) { tween = 0; setTime(t); if (done) done(); return; }
-    setTime(storyTime(s0 + (s1 - s0) * e), { fast: true });
+    setTime(storyTime(s0 + (s1 - s0) * e), { fast: true, tween: true });
     tween = requestAnimationFrame(step);
   };
   tween = requestAnimationFrame(step);

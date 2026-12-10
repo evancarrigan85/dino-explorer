@@ -597,6 +597,15 @@ srv.listen(0, '127.0.0.1', async () => {
       // with the ice switched off it is gone, and today none is painted (today's ice keeps the maps' heights)
       const ic = await p.evaluate(() => window.__globe3d.ice());
       ok('the living globe 21,000 years ago: the ice sheets have height, about 4 km over North America and 3 over northern Europe', ic.america > 3300 && ic.america < 5000 && ic.europe > 2200 && ic.europe < 4000, JSON.stringify(ic));
+      // the Barents Sea's ice sheet rests on the sea floor, its deep troughs too (where too thick to float), and buries today's small ice caps;
+      // Greenland, a great sheet still there, keeps the maps' heights. West Siberia, where Ray & Adams drew lakes held back by ice that the ice
+      // records here do not have, takes the plants around it (it showed today's forest through the holes)
+      const ia = await p.evaluate(() => ({ barents: window.__globe3d.ice(76, 40), trough: window.__globe3d.ice(74.5, 22), svalbard: window.__globe3d.ice(78.5, 17), nz: window.__globe3d.ice(75, 58), greenland: window.__globe3d.ice(72, -40) }));
+      ok('the living globe 21,000 years ago: the Barents Sea’s ice rests on its floor, troughs and all, and buries today’s small ice caps; Greenland keeps the maps’ heights',
+        ia.barents.th > 1500 && ia.trough.th > 500 && ia.svalbard.th > 150 && ia.nz.th > 500 && ia.greenland.th === 0, JSON.stringify(ia));
+      const wsib = await p.evaluate(() => { const L = WorldMap.globeLayers(0.021, 720, 360, null, (c) => '#' + c), c = L.cover.getContext('2d');
+        return [[62, 75], [60, 70], [57, 74], [64, 85]].map(([la, lo]) => c.getImageData(Math.floor((lo + 180) * 2), Math.floor((90 - la) * 2), 1, 1).data[3]); });
+      ok('the living globe 21,000 years ago: West Siberia, where the vegetation map has lakes held back by ice, takes the plants around them, not today’s forest', wsib.every((a) => a > 200), JSON.stringify(wsib));
       await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       await p.waitForFunction(() => /16 °C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
@@ -623,6 +632,14 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.goto(url + '#/globe3d/3000'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 3000, null, { timeout: 240000 }).catch(() => {});
       const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks());
       ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
+      // the seams of a squeezed range: going back, the plate model's rigid blocks part over Tibet (squeezed shorter since); the gap is filled from
+      // the high ground either side, never where its sides draw apart on the way to today (a young sea: the Gulf of Aden 5 million years ago)
+      await p.goto(url + '#/globe3d/15'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 15, null, { timeout: 240000 }).catch(() => {});
+      const sm15 = await p.evaluate(() => { const g = window.__globe3d, s = g.seams(), tib = s.at.filter(([la, lo]) => la > 24 && la < 36 && lo > 70 && lo < 97); return { n: s.n, tib: tib.length, low: tib.filter(([la, lo]) => g.seams(la, lo) < 1500).length }; });
+      await p.goto(url + '#/globe3d/5'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 5, null, { timeout: 240000 }).catch(() => {});
+      const sm5 = await p.evaluate(() => window.__globe3d.seams().at.filter(([la, lo]) => la > 8 && la < 17 && lo > 40 && lo < 55).length);
+      ok('the living globe 15 million years ago: Tibet’s seams between the plate model’s blocks are high land, filled from either side, and the Gulf of Aden 5 million years ago is left a sea',
+        sm15.n > 300 && sm15.tib > 10 && sm15.low === 0 && sm5 === 0, JSON.stringify({ sm15, sm5 }));
     }
     // the painted grain below the maps' degree (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods”): close over
     // Pangaea (inland Africa, the camera turned there first, so the place does not hang on what the checks before left in view) the picture holds

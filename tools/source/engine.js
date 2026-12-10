@@ -1527,18 +1527,32 @@ void main() {
     const top = ice.filter(x => x.s.key !== 'pm0' && x.s.key !== 'patlgm').sort((a, b) => b.w - a.w)[0];
     const key = top && top.w >= 0.5 ? top.s.key : '';
     for (const [m, g] of (key && SHELF_RV.ice[key]) || []) ids[m] = g;
+    const ck = key + '|' + (ka > 450 ? 'old' : 'open') + '|' + sl; if (shelfMemo && shelfMemo.key === ck) return shelfMemo;   // (every draw of a moment asks again)
     const out = [[], [], []];
-    ids.forEach((g, m) => {
-      if (g < 0) return;
+    // (each river is traced alone, so across a flat stretch of sea floor neighbours ran side by side: the Rhine, Meuse and Scheldt as three
+    // lines 15 km apart for 150 km. Water that close runs together, so a river that comes within about 20 km of one already drawn joins it
+    // there; the biggest are drawn first, so a smaller river ends in a bigger one)
+    const occ = new Map(), cell = (x, y) => Math.floor(x * 5) + ',' + Math.floor(y * 5), JOIN = 0.2;
+    const near = (x, y, own) => { const cx = Math.floor(x * 5), cy = Math.floor(y * 5), cl = Math.cos(y * Math.PI / 180); let best = null, bd = JOIN;
+      for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) for (const q of occ.get((cx + i) + ',' + (cy + k)) || []) { if (q[2] === own) continue;
+        const d = Math.hypot((q[0] - x) * cl, q[1] - y); if (d < bd) { bd = d; best = q; } }
+      return best; };
+    ids.map((g, m) => [g, m]).filter(([g]) => g >= 0).sort((a, b) => SHELF_RV.rank[a[1]] - SHELF_RV.rank[b[1]] || a[1] - b[1]).forEach(([g, m]) => {
       const p = SHELF_RV.paths[g], line = [[p[0][0], p[0][1]]];
-      for (let j = 1; j < p.length; j++) {
+      let q = near(p[0][0], p[0][1], m);
+      if (q) line.push([q[0], q[1]]);
+      else for (let j = 1; j < p.length; j++) {
         if (p[j][2] <= sl) { const a = p[j - 1], b = p[j], k = (a[2] - sl) / Math.max(1e-6, a[2] - b[2]); line.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); break; }
+        if ((q = near(p[j][0], p[j][1], m))) { line.push([q[0], q[1]]); break; }
         line.push([p[j][0], p[j][1]]);
       }
-      if (line.length > 1) out[SHELF_RV.rank[m]].push(line);
+      if (line.length < 2) return;
+      out[SHELF_RV.rank[m]].push(line);
+      for (const [x, y] of line) { const c = cell(x, y); if (!occ.has(c)) occ.set(c, []); occ.get(c).push([x, y, m]); }
     });
-    return { key: key + '|' + (ka > 450 ? 'old' : 'open') + '|' + sl, lines: out.map(ls => ({ type: 'MultiLineString', coordinates: ls })) };
+    return (shelfMemo = { key: ck, lines: out.map(ls => ({ type: 'MultiLineString', coordinates: ls })) });
   }
+  let shelfMemo = null;
   // Detailed modern land and coastline (build_coast.py), swapped in when zoomed in on the last few thousand
   // years — while the sea stands where it stands now and the plates have not moved enough to matter.
   // (browsers will not fetch files for a page opened straight from disk: then the plate coastline is used)
@@ -3878,7 +3892,13 @@ void main() {
           for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoP(lv.geo)); } }
         const ivf = tone && IV ? iceVegFade(t) : 0, gsf = tone && GS ? greenFade(t) : 0;
         if (ivf > 0 || gsf > 0) { out.cover = out.cover || mkC(); const C = out.cover.getContext('2d');
-          if (ivf > 0) for (const c of IV) { C.globalAlpha = 0.85 * ivf; C.fillStyle = tone(c.col.slice(1)); C.fill(geoP(c.geo)); }
+          // (Ray & Adams leave out their open water and ice, which the map draws for itself; where they have lakes held back by ice, or ice,
+          // that the ice records used here do not (West Siberia), and where their coast and this map's part, the land takes the plants
+          // around it, not the sketch of today's belts: each class is first drawn wider underneath, then filled)
+          if (ivf > 0) { const V = mkC(), X = V.getContext('2d'), ps = IV.map(c => [geoP(c.geo), tone(c.col.slice(1))]); X.lineJoin = 'round';
+            for (const k of [9, 4]) { X.lineWidth = w / 360 * k; for (const [P, col] of ps) { X.strokeStyle = col; X.stroke(P); } }
+            for (const [P, col] of ps) { X.fillStyle = col; X.fill(P); }
+            C.globalAlpha = 0.85 * ivf; C.drawImage(V, 0, 0, w, h); }
           if (gsf > 0) { const r = w / 360 * 1.05, spr = new Map(), soft = col => { let s = spr.get(col); if (s) return s;
               s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = tone(col);
               g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); spr.set(col, s); return s; };
