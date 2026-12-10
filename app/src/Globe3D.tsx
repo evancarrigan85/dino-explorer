@@ -388,6 +388,15 @@ function spreadColour(lw: Float32Array, cr: Float32Array) {
         lw[b] = (tw[a] + tw[b] + tw[c]) / 3; for (let j = 0; j < 3; j++) cr[b * 3 + j] = (tc[a * 3 + j] + tc[b * 3 + j] + tc[c * 3 + j]) / 3; } }
   }
 }
+// grid points that no land's colour reaches (the open sea) take the colour of the nearest land, breadth first, so an islet the grain raises
+// off a map's coast, or a coast of today the maps have no land for, is coloured like the land beside it, not a default tan
+function fillColour(cd: Uint8Array, lw: Float32Array) {
+  const N = GW * GH, q = new Int32Array(N), seen = new Uint8Array(N); let h = 0, n = 0;
+  for (let k = 0; k < N; k++) if (lw[k] > 0) { seen[k] = 1; q[n++] = k; }
+  const go = (k: number, j: number) => { if (seen[j]) return; seen[j] = 1; cd[j * 4] = cd[k * 4]; cd[j * 4 + 1] = cd[k * 4 + 1]; cd[j * 4 + 2] = cd[k * 4 + 2]; q[n++] = j; };
+  while (h < n) { const k = q[h++], y = (k / GW) | 0, x = k - y * GW, r = y * GW;
+    go(k, r + (x + 1) % GW); go(k, r + (x + GW - 1) % GW); if (y > 0) go(k, k - GW); if (y < GH - 1) go(k, k + GW); }
+}
 type Region = { polys: [number, number][][]; color: string };
 // how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
 const PARTS: Record<string, number> = {}; let partT = 0;
@@ -441,6 +450,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
     cd[k * 4 + 3] = 255;
   }
+  fillColour(cd, lw);
   const seams = fillSeams(ws, es, hd, cd, W0, cellAt, P, V); part('seams');
   const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
@@ -526,15 +536,20 @@ float smoothLod(sampler2D T, vec2 uv, float n) {
   float sx = s.x / (s.x + s.y), sy = s.z / (s.z + s.w);
   return mix(mix(e, d, sx), mix(b, a, sx), sy);
 }
-float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float drop, out float dry) {
-  float cl = smoothstep(-35.0, 35.0, e); dry = 0.0;
+float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float drop, out float dry, out float mc, out float mo) {
+  float cl = smoothstep(-35.0, 35.0, e); dry = 0.0; mc = 1.0; mo = 0.0;
   if (useMask < 0.5) return cl;                        // before 405 Ma the land is the maps' own (as on the atlas's map)
-  float m = smoothstep(0.22, 0.6, smoothTex(L, uv).a), land = m;   // (read smoothly, so a coast seen close is a curve, not a staircase; the faint seams where two blocks meet are not land)
+  float m = smoothstep(0.22, 0.6, smoothTex(L, uv).a), land = m; mo = m;   // (read smoothly, so a coast seen close is a curve, not a staircase; the faint seams where two blocks meet are not land)
   // (the canvas's own edge is in its alpha: its colour, unpremultiplied, is white wherever any land touches a pixel, a staircase)
   if (useCells > 0.5) {                                // the map of the time overrules today's coast only where it clearly differs
     land = mix(land, 0.0, smoothstep(0.32, 0.08, cl));   // (fully, so no rim of an overruled island is left)
     land = mix(land, 1.0, smoothstep(0.68, 0.92, cl));
   }
+  // (mc: how much this ground's land or sea is the map of the time's, not today's coast: there its coast takes the grain, below)
+  mc = useCells > 0.5 ? max(m * smoothstep(0.45, 0.2, cl), (1.0 - m) * smoothstep(0.55, 0.8, cl)) : 0.0;
+  // (but not within about half a degree of today's coast: there today's coast stands, and the maps' bit of low land beyond it, raised by the
+  // grain, stood as slivers along it)
+  if (mc > 0.0) { float mC = textureLod(L, uv, log2(float(textureSize(L, 0).x) / 720.0)).a; mc *= 1.0 - smoothstep(0.03, 0.2, min(mC, 1.0 - mC)); }
   if (drop > 0.5) { float dl = smoothstep(0.6, 0.9, cl); dry = dl * (1.0 - land); land = max(land, dl); }   // the Ice Age: the sea floor the lower sea left dry
   return land;
 }
@@ -543,18 +558,18 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
 // degree, while today's coasts, read at uv, stay exactly where they are)
 // (gIce: the ice sheets' painted thickness above their bed, in the heights' fourth channel; with the ice switched off the ground is its bed)
 // (gDry: how much of this ground is sea floor the Ice Age's lower sea left dry)
-float gIce = 0.0, gDry = 0.0;
+float gIce = 0.0, gDry = 0.0, gMapC = 0.0, gM = 0.0;
 float heightAt(vec2 uv, vec2 uvE, out float land, out vec2 slope) {
   vec4 a = smoothTex(uH0, uvE), b = smoothTex(uH1, uvE);
   a.r -= a.a * (1.0 - uIceOn); b.r -= b.a * (1.0 - uIceOn); gIce = mix(a.a, b.a, uMix) * uIceOn;
-  float d0, d1; land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1), uMix); gDry = mix(d0, d1, uMix);
+  float d0, d1, m0, m1, o0, o1; land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix); gDry = mix(d0, d1, uMix); gMapC = mix(m0, m1, uMix); gM = mix(o0, o1, uMix);
   land = max(land, smoothstep(30.0, 200.0, gIce));   // (an ice sheet covers the lakes of today under it: they are the ice's own work)
   slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
 }
 float heightAt(vec2 uv, out float land) {
   vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv); float e0 = a.r - a.a * (1.0 - uIceOn), e1 = b.r - b.a * (1.0 - uIceOn);
   gIce = mix(a.a, b.a, uMix) * uIceOn;
-  float d0, d1; land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1), uMix);
+  float d0, d1, m0, m1, o0, o1; land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix);
   land = max(land, smoothstep(30.0, 200.0, gIce));
   return mix(e0, e1, uMix);
 }`;
@@ -650,7 +665,11 @@ void main() {
   }
   G -= p * dot(G, p);
   // where only the maps of the time draw the coast (before 405 million years ago), it takes the grain too: small bays, headlands and islets
+  // (and after it, wherever the map of the time overrules today's coast, as where the Cretaceous sea covered Europe: its coast would be a
+  // smooth curve drawn from a one-degree grid; today's coasts, carried on their plates, are never moved)
   if (mix(uMask0, uMask1, uMix) < 0.5) land = mix(land, smoothstep(-35.0, 35.0, e + pv * 220.0), smoothstep(0.0, 0.08, land) * smoothstep(1.0, 0.92, land) + shoal);
+  else if (gMapC > 0.01) { float clN = smoothstep(-35.0, 35.0, e + pv * 160.0);   // (the same rule as landOf's, its heights moved by the grain: one coast, no ghost of the smooth one)
+    land = mix(land, mix(mix(gM, 0.0, smoothstep(0.32, 0.08, clN)), 1.0, smoothstep(0.68, 0.92, clN)), gMapC); }
   float land0 = land, lw = clamp(fwidth(land), 0.004, 0.5); land = smoothstep(0.5 - lw, 0.5 + lw, land);   // a coast is a line at any distance, not a blur
   mtn *= land; hill *= land; amp *= land;
   // (for the last two million years today's own relief carries the ridges and valleys, so the maps' one-degree slope is eased: raised 22 times
