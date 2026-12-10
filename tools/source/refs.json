@@ -12893,5 +12893,21 @@
 ],
 "first": "",
 "title_expected": "The flow of glaciers and ice-sheets as a problem in plasticity"
+},
+"korner2004": {
+"doi": "10.1111/j.1365-2699.2003.01043.x",
+"title": "A world‐wide study of high altitude treeline temperatures",
+"journal": "Journal of Biogeography",
+"year": 2004,
+"authors": [
+"Körner",
+"Paulsen"
+],
+"type": "journal-article",
+"targets": [
+"m:landcover"
+],
+"first": "",
+"title_expected": "A world-wide study of high altitude treeline temperatures"
 }
 }

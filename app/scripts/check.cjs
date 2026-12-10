@@ -636,6 +636,15 @@ srv.listen(0, '127.0.0.1', async () => {
       // the high ground either side, never where its sides draw apart on the way to today (a young sea: the Gulf of Aden 5 million years ago)
       await p.goto(url + '#/globe3d/15'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 15, null, { timeout: 240000 }).catch(() => {});
       const sm15 = await p.evaluate(() => { const g = window.__globe3d, s = g.seams(), tib = s.at.filter(([la, lo]) => la > 24 && la < 36 && lo > 70 && lo < 97); return { n: s.n, tib: tib.length, low: tib.filter(([la, lo]) => g.seams(la, lo) < 1500).length }; });
+      // trees stop with height (Körner & Paulsen 2004): the plateau's 6 km is rock and alpine meadow, not the sketch's forest; the Congo's lowland
+      // stays rainforest; and the sketch's colours are blended, so across the savanna belt no half-degree step jumps (its classes used to flip
+      // cell by cell into 100–200 km patches)
+      const tl = await p.evaluate(() => { const g = window.__globe3d, veg = c => c[1] - Math.max(c[0], c[2]), hi = [25, 26, 27, 28, 29, 30].map(la => g.ground(la, 82));
+        let jump = 0, prev = null; for (let lo = -5; lo <= 15; lo += 0.5) { const c = g.ground(12, lo).c; if (prev) jump = Math.max(jump, ...c.map((v, j) => Math.abs(v - prev[j]))); prev = c; }
+        return { hi: hi.map(o => [o.h, veg(o.c)]), congo: veg(g.ground(2, 20).c), jump }; });
+      await p.locator('.g3-about').click(); const tlAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
+      ok('the living globe 15 million years ago: high ground above the treeline is rock and meadow, not forest; the lowland forest stays green; the land’s colours step gently',
+        tl.hi.every(([h, v]) => h > 5000 && v < 3) && tl.congo > 20 && tl.jump <= 10 && /Trees stop with height/.test(tlAbout) && /Körner/.test(tlAbout) && /steeper than about 35°/.test(tlAbout), JSON.stringify(tl));
       await p.goto(url + '#/globe3d/5'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 5, null, { timeout: 240000 }).catch(() => {});
       const sm5 = await p.evaluate(() => window.__globe3d.seams().at.filter(([la, lo]) => la > 8 && la < 17 && lo > 40 && lo < 55).length);
       ok('the living globe 15 million years ago: Tibet’s seams between the plate model’s blocks are high land, filled from either side, and the Gulf of Aden 5 million years ago is left a sea',

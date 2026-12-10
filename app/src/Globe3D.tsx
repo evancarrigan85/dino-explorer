@@ -38,6 +38,7 @@ const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }
 const LOOK: Record<string, [number, number, number]> = {
   rainforest: [30, 68, 32], swamp: [38, 64, 40], forest: [54, 88, 42], boreal: [44, 70, 48], tundra: [124, 120, 100],
   grassland: [152, 146, 86], scrub: [168, 146, 102], desert: [216, 182, 126], bare: [140, 114, 90], moss: [100, 110, 78], ice: [238, 242, 244],
+  alpine: [112, 110, 90], rock: [116, 108, 100],
 };
 // today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
 const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861', 4: '#d4b27c', 5: '#3a5a2b', 6: '#6f7444', 7: '#2f432c', 8: '#8a8672', 9: '#eef3f6' };
@@ -360,6 +361,33 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
     finds: null, slice: 0, arrows: [], fastest: 0, pl, plates: 0, caps: new THREE.Vector4(d.caps.s, d.caps.n, d.caps.ss, d.caps.sn), h, c, land, ice: null, cover: null,
     centre: centre.normalize(), t, sl: 0, deep: { mask, mapped: d.mapped }, water: null, lakes: [], wn: null };
 }
+// trees stop with height (painted, said so): where the growing season averages about 6–7 °C (Körner & Paulsen 2004), today about
+// 4,000 m from the equator to 25°, falling to the sea at about 70°; on a warmer Earth higher and nearer the poles, on a colder one lower
+// (about 160 m and 1.5° for each degree of the world's average). Above it the sketch's forest or grass gives way to alpine meadow over
+// 300 m, and to bare rock from 900 m higher
+const treeline = (lat: number, dT: number) => { const top = Math.min(89, 70 + 1.5 * dT), a = Math.abs(lat);
+  return Math.max(0, 4000 + 160 * dT) * Math.min(1, Math.max(0, (top - a) / Math.max(1, top - 25))); };
+const sstep = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+const HIGH: Record<string, number> = { rainforest: 1, swamp: 1, forest: 1, boreal: 1, grassland: 1, scrub: 1, moss: 1, tundra: 0.6, desert: 0.35, bare: 0.5 };
+function highGround(col: [number, number, number], cls: string, e: number, tl: number): [number, number, number] {
+  const k = HIGH[cls]; if (!k || e < tl - 150) return col;
+  const u = sstep(tl - 150, tl + 300, e) * k, r = sstep(tl + 900, tl + 1700, e) * k, A = LOOK.alpine, R = LOOK.rock;
+  return [0, 1, 2].map(j => { const m = col[j] + (A[j] - col[j]) * u; return m + (R[j] - m) * r; }) as [number, number, number];
+}
+// the sketch picks each one-degree cell's class with a little noise, so neighbouring cells flip between rainforest, forest and swamp; drawn
+// as they are, the land was a camouflage of 100–200 km patches. Its colours are blended a little wider (two passes of a three-point box
+// each way, on the colours times their weights, so a coast keeps its land's colour)
+function spreadColour(lw: Float32Array, cr: Float32Array) {
+  const tw = new Float32Array(GW * GH), tc = new Float32Array(GW * GH * 3);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let y = 0; y < GH; y++) { const r = y * GW;
+      for (let x = 0; x < GW; x++) { const a = r + (x + GW - 1) % GW, b = r + x, c = r + (x + 1) % GW;
+        tw[b] = (lw[a] + lw[b] + lw[c]) / 3; for (let j = 0; j < 3; j++) tc[b * 3 + j] = (cr[a * 3 + j] + cr[b * 3 + j] + cr[c * 3 + j]) / 3; } }
+    for (let y = 0; y < GH; y++) { const ra = Math.max(0, y - 1) * GW, rb = y * GW, rc = Math.min(GH - 1, y + 1) * GW;
+      for (let x = 0; x < GW; x++) { const a = ra + x, b = rb + x, c = rc + x;
+        lw[b] = (tw[a] + tw[b] + tw[c]) / 3; for (let j = 0; j < 3; j++) cr[b * 3 + j] = (tc[a * 3 + j] + tc[b * 3 + j] + tc[c * 3 + j]) / 3; } }
+  }
+}
 type Region = { polys: [number, number][][]; color: string };
 // how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
 const PARTS: Record<string, number> = {}; let partT = 0;
@@ -372,6 +400,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     fam: Int16Array; V: Float32Array; LA: Float32Array; LO: Float32Array; U: Uint8Array; finds: number[][] | undefined | null; slice: number };
   const best = new Float32Array(GW * GH), cellAt = new Int32Array(GW * GH).fill(-1);   // the nearest cell under each grid point
   const ws = new Float32Array(GW * GH), es = new Float32Array(GW * GH), lw = new Float32Array(GW * GH), cr = new Float32Array(GW * GH * 3);
+  const T0 = tempAt(t, W.seaLevel), dT = T0 == null ? 0 : T0 - GLOBE.climate.today;   // the world's warmth, for the treeline
   const S = 0.62, R = 3;                                 // spread of each cell, in grid steps (half degrees)
   const KH = 2 * S * S * 4, KC = 2 * 1.1 * 1.1, RX = Math.ceil(R / 0.15), EX = new Float64Array(2 * RX + 1), EXC = new Float64Array(2 * RX + 1);
   let cx = 0, cy = 0, cz = 0;
@@ -380,7 +409,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
     const lat = Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, lon = Math.atan2(y, x) * 180 / Math.PI;
     const gy = (lat + 90) * 2 - 0.5, gx = (lon + 180) * 2 - 0.5, cl = Math.max(0.15, Math.cos(lat * Math.PI / 180));
-    const rx = Math.min(RX, Math.ceil(R / cl)), col = e >= 0 ? LOOK[look[i] || 'bare'] || LOOK.bare : null;
+    const rx = Math.min(RX, Math.ceil(R / cl)), cls = look[i] || 'bare', col = e >= 0 ? highGround(LOOK[cls] || LOOK.bare, cls, e, treeline(lat, dT)) : null;
     if (e >= 0) { cx += x; cy += y; cz += z; }
     const x0 = Math.round(gx), y0 = Math.round(gy);
     for (let dx = -rx; dx <= rx; dx++) { const ddx = (x0 + dx - gx) * cl, q = ddx * ddx; EX[dx + RX] = Math.exp(-q / KH); EXC[dx + RX] = Math.exp(-q / KC); }   // (a Gaussian is a row's
@@ -395,6 +424,7 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     }
   }
   part('splat');
+  spreadColour(lw, cr); part('blend');
   const W0 = 0.35, DEEP = -4300;                         // where no map has ground: the open ocean, at a typical depth
   const hd = new Float32Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
   for (let r = 0; r < 10; r++) for (const row of [r, GH - 1 - r]) {   // the rows within 5° of a pole, eased towards one value (see evenPoles)
@@ -572,6 +602,7 @@ void main() {
   float land; vec2 slope; float e = heightAt(uv, uvE, land, slope);
   // the slope of the ground (metres per metre, from the heights either side), raised as the heights are
   vec2 g = slope * uExag * 4.5 * land * smoothstep(0.995, 0.96, abs(p.y)) * (1.0 - 0.55 * smoothstep(30.0, 300.0, gIce));   // (less on the ice's smooth domes: raised 22 times and lit as steeply as rock, their edges stood as dark walls)
+  g *= inversesqrt(1.0 + dot(g, g) / 0.5);   // (and never steeper than about 35°: a great range's front, raised 22 times, faced away from the sun as a black wall)
   vec3 up = p, east = normalize(vec3(-p.z, 0.0, -p.x) + vec3(0.0, 1e-5, 0.0)), north = normalize(cross(east, up));
   east = normalize(cross(up, north));
   // (on the ice sheets the ground's own height is its bed's: their smooth domes take no mountains' grain)
@@ -597,7 +628,7 @@ void main() {
   // Today's own ridges and valleys (the atlas map's shaded relief), for the last two million years, replace most of it
   float relW = mix(uRelW0, uRelW1, uMix), hs = relW > 0.0 ? LTEX(uRel, uv).r - 0.502 : 0.0;
   float rough = smoothstep(0.001, 0.012, length(slope)), shoal = smoothstep(-1200.0, -40.0, e) * (1.0 - smoothstep(0.4, 0.6, land));
-  float amp = (0.0012 + 0.0024 * hill + 0.0035 * rough + 0.0075 * mtn) * land * (1.0 - 0.75 * relW) * mix(0.35, 1.0, step(0.5, uExag)) * (1.0 - 0.85 * onIce);
+  float amp = (0.0007 + 0.0029 * hill + 0.0035 * rough + 0.0075 * mtn) * land * (1.0 - 0.75 * relW) * mix(0.35, 1.0, step(0.5, uExag)) * (1.0 - 0.85 * onIce);
   // (each octave turned against the last, so the noise's own grid never lines up into stripes; a little sharper at the crests on the high
   // ranges)
   vec3 G = vec3(0.0); float pv = 0.0, pf = 0.0, ph = 0.0;
@@ -629,17 +660,17 @@ void main() {
   // ground is steep; forest in clumps and clearings; sand in paler drifts
   float tilt = 1.0 - dot(n, up);
   vec3 g0 = ground;
-  ground *= 1.0 + 0.4 * pv * (0.3 + 0.7 * hill);
-  ground = mix(ground, ground * vec3(0.84, 0.97, 0.8), vegB * smoothstep(0.02, -0.18, pv) * 0.55);
+  ground *= 1.0 + 0.4 * pv * (0.12 + 0.88 * hill);
+  ground = mix(ground, ground * vec3(0.84, 0.97, 0.8), vegB * smoothstep(0.0, -0.3, pf) * 0.28);
   ground = mix(ground, mix(vec3(0.50, 0.45, 0.39), ground, 0.4), smoothstep(0.06, 0.3, tilt) * land * 0.45);
   ground = mix(ground, ground * vec3(0.92, 0.86, 0.8) + vec3(0.05, 0.04, 0.03), mtn * 0.6);   // bare rock on the high ranges
   ground *= 1.0 - 0.12 * vegB * smoothstep(-0.3, 0.4, pf);
   ground = mix(ground, ground * vec3(1.12, 1.05, 0.94), sandB * smoothstep(0.0, 0.25, pf) * 0.6);
   vec4 m1 = uOct < 0.5 ? vec4(0.5, 0.0, 0.0, 0.0) : vnd(p * 7.0 + 2.0);
-  ground = mix(ground, ground * vec3(1.07, 0.97, 0.88), smoothstep(0.35, 0.75, w2.x) * 0.45 * (1.0 - vegB * 0.5));
+  ground = mix(ground, ground * vec3(1.07, 0.97, 0.88), smoothstep(0.35, 0.75, w2.x) * 0.2 * (1.0 - vegB * 0.5));
   ground *= 0.96 + 0.07 * m1.x + 0.05 * (w1.x - 0.5);
   ground *= 1.0 + 0.16 * ph * (1.0 - 0.5 * sandB);
-  ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, w1.x) * 0.5);
+  ground = mix(ground, ground * vec3(1.08, 0.98, 0.86), smoothstep(0.55, 0.8, w1.x) * 0.25);
   ground = mix(ground, g0 * (1.0 + 0.2 * pv * (0.3 + 0.7 * hill)), sw * 0.85);   // (a satellite's picture needs no painted colours, only a little grain below its 7 km)
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
@@ -1297,6 +1328,9 @@ export function Globe3D() {
         for (let k = 0; k < th.length; k++) { if (!th[k]) continue; const lat = (Math.floor(k / GW) + 0.5) / 2 - 90, lon = (k % GW + 0.5) / 2 - 180; o.max = Math.max(o.max, th[k]);
           if (lat > 38 && lat < 80 && lon > -150 && lon < -50) o.america = Math.max(o.america, th[k]); if (lat > 48 && lat < 75 && lon > -10 && lon < 60) o.europe = Math.max(o.europe, th[k]); }
         for (const k of ['max', 'america', 'europe'] as const) o[k] = Math.round(o[k]); return o; },
+      // the ground of the moment at a grid point: its height above the sea (m) and its colour as the ground's shader reads it
+      ground: (lat: number, lon: number) => { if (!cur) return null; const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW;
+        const c = cur.c.image.data as Uint8Array; return { h: Math.round(THREE.DataUtils.fromHalfFloat((cur.h.image.data as Uint16Array)[k * 4])), c: [c[k * 4], c[k * 4 + 1], c[k * 4 + 2]] }; },
       // the moment's land layer at a place, as the ground's shader reads it (0 sea, 1 land)
       landAt: (lat: number, lon: number) => { if (!cur) return null; const cv = cur.land.image as HTMLCanvasElement, x = Math.floor((lon + 180) / 360 * cv.width) % cv.width, y = Math.min(cv.height - 1, Math.floor((90 - lat) / 180 * cv.height));
         return cv.getContext('2d')!.getImageData(x, y, 1, 1).data[3] / 255; },
@@ -1463,7 +1497,7 @@ export function Globe3D() {
       <h2>How this globe is made</h2>
       <p><b>Where the land was</b> comes from the plate model this atlas uses everywhere (Merdith et al. 2021), and <b>how high it stood</b> from
         the elevation maps of Scotese &amp; Wright (2018), one every 5 million years. Mountains and sea floor are drawn {EXAG} times taller than they are,
-        or they would not show at all. The plate model carries today’s ground on rigid blocks, so where a range has been squeezed shorter since,
+        or they would not show at all, though never steeper than about 35°: raised that much, the front of a great range faced away from the sun as a black wall. The plate model carries today’s ground on rigid blocks, so where a range has been squeezed shorter since,
         as Tibet has, its blocks part going back in time. The maps of the time have the range there, so a gap of up to about 600 km between high
         ground is filled from the heights on either side.</p>
       <p><b>The coasts</b> are the atlas map’s: today’s coast carried on its plate, except where the maps of the time clearly disagree. Before
@@ -1477,7 +1511,10 @@ export function Globe3D() {
         their maps, as one gives way to the next, it moves across in lobes. Its edges are a little bluer and greyer, where it melted each summer. The ice
         that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
-        atlas’s map. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
+        atlas’s map, blended over a hundred kilometres or so. <b>Trees stop with height</b>: they cannot grow where the growing season averages
+        less than about 6–7 °C (Körner &amp; Paulsen 2004). Today that line is about 4,000 m up near the equator and falls to the sea at about 70°
+        north and south. On a warmer Earth it is drawn higher and nearer the poles, on a colder one lower, about 160 m for each degree of the
+        world’s average: a rule of thumb, not a map. Above it the forest or grass gives way to alpine meadow, and higher still to bare rock. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
         on the ground they are tens of kilometres wide, not lines. Two moments have the evidence of their own time instead, as on the atlas’s
         map. From 11,500 to 5,500 years ago the Sahara and Arabia are green: grassland, savanna and wetlands, as pollen and old lake beds put
         them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).
