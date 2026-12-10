@@ -440,15 +440,17 @@ srv.listen(0, '127.0.0.1', async () => {
         /today this ground is at/.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
       ok('the living globe: the place card says what the climate rocks within 600 km of where that ground lay record', /Climate rocks/i.test(card) && /Boucot, Chen & Scotese 2013, within 600 km/.test(card)
         && (/\(\d+\): /.test(card) || /None of this age mapped within 600 km/.test(card)), card.replace(/\s+/g, ' ').slice(-300));
-      // “Where was my town?”: follow the ground just tapped, then choose a town; its pin, its path over 540 million years and its card
+      // “Where was my town?”: follow the ground just tapped, then choose a town; its pin and its card (its path over 540 million years is worked out
+      // for the distance, and not drawn: Evan, 10 Dec 2026, “way too messy”)
       await p.locator('.g3-info .link', { hasText: 'Follow this ground' }).click();
       const fol = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
       ok('the living globe: a tapped place’s ground can be followed through time', fol && fol.name === 'This ground' && fol.steps > 400 && /This ground, 66 million years ago/.test(await p.locator('.g3-towncard').innerText().catch(() => '')), JSON.stringify(fol));
       await p.locator('.g3-townbtn').click(); await p.locator('.g3-town input').fill('Toronto'); await p.keyboard.press('Enter');
       await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town.name === 'Toronto'; }, null, { timeout: 30000 }).catch(() => {});
       const tc = await p.locator('.g3-towncard').innerText().catch(() => ''), tm = await p.evaluate(() => window.__globe3d.marks()), kept = await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'));
-      ok('the living globe: Where was my town? puts a pin on Toronto where its ground lay 66 million years ago, draws its path over 540 million years, says how far the plate has carried it and from what evidence, and remembers it on this device',
-        tm.town && tm.town.name === 'Toronto' && tm.town.steps > 500 && tm.places.includes('Toronto') && /Toronto, 66 million years ago/.test(tc) && /Today at 44°N, 79°W/.test(tc) && /carried it about [\d,]+ km/.test(tc)
+      const pathDrawn = await p.evaluate(() => document.querySelectorAll('.g3-mk.tick').length + [...document.querySelectorAll('.g3-mk')].filter(e => /^\d+ million years ago$/.test(e.textContent)).length);
+      ok('the living globe: Where was my town? puts a pin on Toronto where its ground lay 66 million years ago, draws no path across the globe, says how far the plate has carried it and from what evidence, and remembers it on this device',
+        tm.town && tm.town.name === 'Toronto' && tm.town.steps > 500 && tm.places.includes('Toronto') && pathDrawn === 0 && !/dotted/.test(tc) && /Toronto, 66 million years ago/.test(tc) && /Today at 44°N, 79°W/.test(tc) && /carried it about [\d,]+ km/.test(tc)
         && /Scotese/.test(tc) && /Merdith/.test(tc) && /Toronto/.test(kept || ''), tc.replace(/\s+/g, ' ').slice(0, 300));
       await p.locator('.g3-townbtn').click(); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click();
       ok('the living globe: the town’s pin can be taken away, and is forgotten', !(await p.evaluate(() => window.__globe3d.marks())).town && !(await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'))));

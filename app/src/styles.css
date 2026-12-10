@@ -466,7 +466,6 @@ button.g3-mk:hover, button.g3-mk:focus-visible { color: #fff; text-decoration: u
 .g3-pick .go { display: inline-block; margin: 2px 0 6px; color: #16110a; background: #d6aa5c; border-radius: 8px; padding: 7px 12px; font-weight: 600; text-decoration: none; }
 .g3-pick:has(.pic) .x { color: #fff; background: rgba(0, 0, 0, 0.45); border-radius: 50%; }
 
-.g3-mk.tick { font: 500 10px/1 system-ui, sans-serif; color: rgba(255, 222, 160, 0.7); letter-spacing: 0.02em; }
 button.g3-mk.town { font-weight: 650; color: #fff3da; }
 button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow: 0 0 0 2px #fff3da, 0 0 14px 4px rgba(255, 90, 74, 0.7); }
 .g3-townbtn { display: inline-flex; align-items: center; gap: 7px; font: 500 13px system-ui, sans-serif; color: #f3d79c; background: none; border: 1px solid rgba(214, 170, 92, 0.55);
