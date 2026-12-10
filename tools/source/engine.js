@@ -1527,6 +1527,7 @@ void main() {
     const top = ice.filter(x => x.s.key !== 'pm0' && x.s.key !== 'patlgm').sort((a, b) => b.w - a.w)[0];
     const key = top && top.w >= 0.5 ? top.s.key : '';
     for (const [m, g] of (key && SHELF_RV.ice[key]) || []) ids[m] = g;
+    const ck = key + '|' + (ka > 450 ? 'old' : 'open') + '|' + sl; if (shelfMemo && shelfMemo.key === ck) return shelfMemo;   // (every draw of a moment asks again)
     const out = [[], [], []];
     // (each river is traced alone, so across a flat stretch of sea floor neighbours ran side by side: the Rhine, Meuse and Scheldt as three
     // lines 15 km apart for 150 km. Water that close runs together, so a river that comes within about 20 km of one already drawn joins it
@@ -1549,8 +1550,9 @@ void main() {
       out[SHELF_RV.rank[m]].push(line);
       for (const [x, y] of line) { const c = cell(x, y); if (!occ.has(c)) occ.set(c, []); occ.get(c).push([x, y, m]); }
     });
-    return { key: key + '|' + (ka > 450 ? 'old' : 'open') + '|' + sl, lines: out.map(ls => ({ type: 'MultiLineString', coordinates: ls })) };
+    return (shelfMemo = { key: ck, lines: out.map(ls => ({ type: 'MultiLineString', coordinates: ls })) });
   }
+  let shelfMemo = null;
   // Detailed modern land and coastline (build_coast.py), swapped in when zoomed in on the last few thousand
   // years — while the sea stands where it stands now and the plates have not moved enough to matter.
   // (browsers will not fetch files for a page opened straight from disk: then the plate coastline is used)
