@@ -655,7 +655,7 @@ vec2 gdx, gdy;                                         // how fast the map's lon
 ${SAMPLE}
 ${NOISE}
 uniform vec4 uCaps0, uCaps1;
-uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uOct;
+uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uOct, uCrisp;
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
 uniform sampler2D uPl0, uPl1; uniform float uPlates, uSky, uPick, uDark, uLandOut; uniform vec3 uPickP;
 uniform sampler2D uRel; uniform float uRelW0, uRelW1;
@@ -704,7 +704,7 @@ void main() {
   // where two belts meet they shaded into each other over a degree or more (the sketch is kept on a half-degree grid and read smoothly);
   // there each point now takes the nearer of the two colours round about, the border moved by the painted noise: forest in clumps out into
   // the scrub, tongues of sand into the forest. An edge is never finer than about a pixel, so a far view is unchanged
-  if (uOct > 0.5) { const mat3 MB = mat3(0.36, 0.48, -0.80, -0.80, 0.60, 0.00, 0.48, 0.64, 0.60);   // (turned, so a threshold never shows the noise's grid)
+  if ((uOct > 0.5 && uCrisp > 0.5) || uCrisp > 1.5) { const mat3 MB = mat3(0.36, 0.48, -0.80, -0.80, 0.60, 0.00, 0.48, 0.64, 0.60);   // (turned, so a threshold never shows the noise's grid; uCrisp 0 or 2 only for the check)
     float nz = (w1.x - 0.5) * 0.45 + (vnd(MB * p * 29.0 + 4.1).x - 0.5) * 0.6 + (vnd(MB * MB * p * 83.0 + 0.7).x - 0.5) * 0.45 * smoothstep(120.0, 300.0, top);
     vec2 o1 = vec2(0.75 / 360.0 / cosl, 0.0), o2 = vec2(0.0, 0.75 / 180.0);   // (read smoothly too, so no border follows the grid's lines)
     if (uMix < 0.999) c0 = crisp(c0, smoothTex(uC0, uvC + o1).rgb, smoothTex(uC0, uvC - o1).rgb, smoothTex(uC0, uvC + o2).rgb, smoothTex(uC0, uvC - o2).rgb, nz);
@@ -1001,7 +1001,7 @@ export function Globe3D() {
       uCaps0: { value: new THREE.Vector4() }, uCaps1: { value: new THREE.Vector4() },
       uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
       uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
-      uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT },
+      uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT }, uCrisp: { value: 1 },
       uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uSky: { value: 1 }, uDark: { value: 0 }, uLandOut: { value: 0 },
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
       uSat: { value: blank as THREE.Texture }, uSatW0: { value: 0 }, uSatW1: { value: 0 }, uBathW0: { value: 0 }, uBathW1: { value: 0 }, uSatLod: { value: 3.5 },
@@ -1506,7 +1506,10 @@ export function Globe3D() {
       // how the belts of colour meet: one frame drawn as the ground's own colour (no light) and its middle read back, the share of land pixels
       // whose brightness lies in the middle fifth between the darkest and the lightest twentieth (lower where belts meet in patches than where they shade into each other)
       belts: () => { U.uLandOut.value = 2; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
-        const x0 = Math.round(w * 0.2), y0 = Math.round(h * 0.25), cw = Math.round(w * 0.6), ch = Math.round(h * 0.5), px = new Uint8Array(cw * ch * 4);
+        // (a window round the ground the camera looks at, wherever the panels have put the Earth on the screen: with the window in the middle of the
+        // screen, a shorter time panel moved the Earth and the window read other ground, Dec 2026)
+        const c = camera.position.clone().normalize().project(camera), cw = Math.round(w * 0.6), ch = Math.round(h * 0.5);
+        const x0 = Math.round(Math.min(w - cw, Math.max(0, (c.x + 1) / 2 * w - cw / 2))), y0 = Math.round(Math.min(h - ch, Math.max(0, (c.y + 1) / 2 * h - ch / 2))), px = new Uint8Array(cw * ch * 4);
         g.readPixels(x0, y0, cw, ch, g.RGBA, g.UNSIGNED_BYTE, px); const L: number[] = [];
         // (the ground's own colour, before any light: the relief, shaded from the upper left over the painted grain, spread the brightness of
         // every belt alike, so a lit frame no longer told patches from a blur, Dec 2026; land only)
@@ -1514,6 +1517,7 @@ export function Globe3D() {
         if (L.length < 100) return null; L.sort((a, b) => a - b); const lo = L[Math.floor(L.length * 0.05)], hi = L[Math.floor(L.length * 0.95)], m = (lo + hi) / 2, r = (hi - lo) * 0.1;
         let n = 0; for (const l of L) if (Math.abs(l - m) <= r) n++; return { mid: +(n / L.length).toFixed(3), lo: Math.round(lo), hi: Math.round(hi), n: L.length }; },
       octaves: (k?: number) => { if (k !== undefined) { U.uOct.value = k; kick(100); } return U.uOct.value; },
+      patches: (k?: number) => { if (k !== undefined) { U.uCrisp.value = k; kick(100); } return U.uCrisp.value; },   // (the belts' patches: 1 as drawn, 0 off, 2 on the maps' own colours with no grain, for the check)
       // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
       // - not the Earth (to compare where the coast lies with the painted grain and without it)
       landMask: () => { U.uLandOut.value = 1; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);

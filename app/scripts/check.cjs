@@ -791,7 +791,10 @@ srv.listen(0, '127.0.0.1', async () => {
       // the painted fossil forest of Arizona stands in forest and Newark, by its salt, in dry ground; and where belts meet they meet in patches:
       // fewer pixels of a close view lie midway between its darkest and lightest than with the maps alone (with no patches it was 0.072 against
       // 0.073, with them 0.055; since the relief light of 13 Dec 2026 spreads every belt's brightness it is read from the ground's own colour,
-      // before light or a layer's tint: 0.076 against 0.094)
+      // before light or a layer's tint). Since 14 Dec it is the maps' own colours with no painted grain, patches off and on (`patches(2)`), in a
+      // window round the ground in view: with the grain the share moved either way from one window to the next (the shorter timeline bar moved
+      // the Earth and the old check failed), without it every place where belts meet shows it (Newark 0.113 → 0.082; Arizona, Australia, India
+      // a quarter fewer; one belt alone, no change)
       await at(215);
       const cellsAt = t => p.waitForFunction(t => !!window.WorldMap.globeCells(t), t, { timeout: 240000, polling: 500 }).catch(() => {});
       const ag = { salt: 0, saltWet: 0, coal: 0, coalDry: 0 };
@@ -813,7 +816,7 @@ srv.listen(0, '127.0.0.1', async () => {
         return { petrified: near(34.9, -109.8), newark: near(40.4, -74.5) }; });
       const nw = await p.evaluate(() => window.WorldMap.locate(window.WorldMap.attach(40.4, -74.5, 0), 215));
       await p.evaluate(ll => window.__globe3d.view(ll[1], ll[0], 1.6), nw); await p.waitForTimeout(3000);
-      const belts = await p.evaluate(() => { const g = window.__globe3d, k = g.octaves(), a = g.belts(); g.octaves(0); const b = g.belts(); g.octaves(k); return { patches: a, maps: b }; });
+      const belts = await p.evaluate(() => { const g = window.__globe3d, k = g.octaves(); g.octaves(0); const b = g.belts(); g.patches(2); const a = g.belts(); g.patches(1); g.octaves(k); return { patches: a, maps: b }; });
       await p.locator('.g3-about').click(); const pAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
       ok('the living globe: in the age of Pangaea the land far from the sea is dry even near the equator; the land at the climate rocks agrees with them in every age; Arizona’s fossil forest stands in forest; belts of colour meet in patches, not a blur',
         ag.salt > 300 && ag.coal > 400 && ag.saltWet / ag.salt < 0.02 && ag.coalDry / ag.coal < 0.02 && pan && pan.n > 1500 && pan.rain < 0.45 && pan.dry > 0.2
