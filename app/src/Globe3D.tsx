@@ -12,6 +12,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
+import { TimeScrub } from './TimeScrub';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
@@ -87,7 +88,7 @@ type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: st
 // “Where was my town?”: a place on today's map, carried back on its plate (as the atlas map's pin), how far it went, and what lay there
 interface Town { name: string; lat: number; lon: number }
 interface TownCard { name: string; t: number; then: [number, number] | null; today: [number, number]; km: number; ground: string; known: boolean }
-const TOWN_KEY = 'beforeus.globe3d.town';
+const TOWN_KEY = 'beforeus.globe3d.town', BAR_KEY = 'beforeus.globe3d.timebar';
 const savedTown = (): Town | null => { try { const v = JSON.parse(localStorage.getItem(TOWN_KEY) || 'null'); return v && typeof v.lat === 'number' && typeof v.lon === 'number' ? v : null; } catch { return null; } };
 const kmBetween = (a: THREE.Vector3, b: THREE.Vector3) => Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * 6371;
 const near = (P: Place, t: number) => Math.abs(P.t - t) <= Math.max(0.1 * P.t, 0.006);
@@ -1548,6 +1549,9 @@ export function Globe3D() {
   const chooseTown = (x: Town | null) => { setTownState(x); setTownAsk(false); try { if (x) localStorage.setItem(TOWN_KEY, JSON.stringify(x)); else localStorage.removeItem(TOWN_KEY); } catch { /* remembered on this device only, when it can be */ }
     api.current?.town(x, true); setInfo(null); setPick(x ? { town: true } : null); };
   const townFrom = (v: string) => { const n = v.trim().toLowerCase(), f = GLOBE.towns.find(([name]) => name.toLowerCase() === n); if (f) chooseTown({ name: f[0], lat: f[1], lon: f[2] }); };
+  // the time control: the timeline bar (TimeScrub) or the zooming dial (TimeDial), the reader's choice remembered on the device
+  const [bar, setBar] = useState<'scrub' | 'ruler'>(() => { try { return localStorage.getItem(BAR_KEY) === 'ruler' ? 'ruler' : 'scrub'; } catch { return 'scrub'; } });
+  const chooseBar = (b: 'scrub' | 'ruler') => { setBar(b); try { localStorage.setItem(BAR_KEY, b); } catch { /* remembered on this device when it can be */ } };
   const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
   const togglePlayRef = useRef(togglePlay); togglePlayRef.current = togglePlay;
   const liveRef = useRef(false), tNow = useRef(t); tNow.current = t;
@@ -1555,8 +1559,8 @@ export function Globe3D() {
   const onScrub = (v: number, live: boolean) => { if (playRef.current.on) { playRef.current.on = false; setPlaying(false); }
     const r = roundT(v); liveRef.current = live; if (r === tNow.current) { if (!live) api.current?.show(r, false); } else setT(r); };
   const top = lv.length ? lv[lv.length - 1] : null, chosen = top && top.k === 'card' ? top.x : null;
-  const dialMarks = useMemo<DialMark[]>(() => [
-    ...PLACES.map(P => ({ t: P.t, label: P.title, kind: (P.href.startsWith('#/site') ? 'site' : 'painting') as DialMark['kind'] })),
+  const dialMarks = useMemo<(DialMark & { img?: string })[]>(() => [
+    ...PLACES.map(P => ({ t: P.t, label: P.title, img: P.img, kind: (P.href.startsWith('#/site') ? 'site' : 'painting') as DialMark['kind'] })),
     ...GLOBE.sparks.map(x => ({ t: (x.from + x.to) / 2, to: x.to, label: x.name, kind: x.kind })),
     ...(chosen ? [{ t: chosen.t[0], to: chosen.t[1], label: chosen.n, kind: 'life' as const }] : []),
   ], [chosen]);
@@ -1621,8 +1625,11 @@ export function Globe3D() {
     {banner && <div className="g3-banner" role="note"><b>{banner[0]}</b><span>{banner[1]}</span></div>}
     <nav className="g3-time">
       {place === 'top' && moments}
-      <TimeDial t={t} onScrub={onScrub} marks={dialMarks} extra={place === 'row' ? moments : undefined}
-        lead={<button className="g3-play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? 'Pause the plates' : 'Watch the plates move, towards today'}>{playing ? '❚❚' : '▶'}</button>} />
+      {(() => { const play = <button className="g3-play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? 'Pause the plates' : 'Watch the plates move, towards today'}>{playing ? '❚❚' : '▶'}</button>;
+        const swap = <button className="g3-swap" onClick={() => chooseBar(bar === 'ruler' ? 'scrub' : 'ruler')}
+          title={bar === 'ruler' ? 'All of time on one bar, dragged like a video' : 'A ruler under a needle that zooms from all of time down to a few centuries'}>{bar === 'ruler' ? 'Timeline bar' : 'Zoom dial'}</button>;
+        return bar === 'ruler' ? <TimeDial t={t} onScrub={onScrub} marks={dialMarks} extra={place === 'row' ? moments : undefined} lead={play} swap={swap} />
+          : <TimeScrub t={t} onScrub={onScrub} marks={dialMarks} extra={place === 'row' ? moments : undefined} lead={play} swap={swap} />; })()}
       <div className="g3-row"><div className="g3-laywrap" ref={layRef}>
         <button className="g3-laybtn" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)}>Layers <b>{LAYER_WORDS.filter(([k]) => layers[k]).length}</b></button>
         {layOpen && <div className="g3-layers" id="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.map(([k, w, note]) =>
@@ -1770,6 +1777,13 @@ export function Globe3D() {
       <p><b>The light</b> is set to show the shape of the land; it is not a time of day. It comes from just over your shoulder, so the whole
         face of the Earth you see is lit, and the mountains are shaded from the upper left whichever way the globe is turned, as on a printed
         map. There are no clouds: nothing tells us where they were. The stars are a backdrop.</p>
+      <p><b>The timeline bar is stretched.</b> At one scale, the first four billion years would fill almost all of it and the last few thousand
+        would be far thinner than a hair, so each great stretch of time has its own share of the bar: the time before the Cambrian, the Paleozoic,
+        the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside each the scale is even, except the Ice Age, which widens
+        towards today, so the last 100,000 years can be found with a finger. “True scale” shows it as it really is. The coloured parts are the
+        periods; diamonds are paintings, ember dots eruptions, white dots impacts. Slide your finger up while you drag for finer steps; let go
+        near a painting, an eruption or an impact and the bar settles on it. “Earth’s history as one day” squeezes all 4,567 million years into
+        24 hours. The zooming dial is one tap away.</p>
       {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}
     </aside>}
     {townAsk && <aside className="g3-info g3-town">

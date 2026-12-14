@@ -53,9 +53,9 @@ export function tickWords(v: number) {
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export interface DialMark { t: number; to?: number; label: string; kind: 'painting' | 'volcano' | 'impact' | 'site' | 'life' }
-interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks: DialMark[]; lead?: ReactNode; extra?: ReactNode }
+interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks: DialMark[]; lead?: ReactNode; extra?: ReactNode; swap?: ReactNode }
 
-export function TimeDial({ t, onScrub, marks, lead, extra }: Props) {
+export function TimeDial({ t, onScrub, marks, lead, extra, swap }: Props) {
   const cv = useRef<HTMLCanvasElement>(null), wrap = useRef<HTMLDivElement>(null);
   const span = useRef(t > 540 ? MAX_SPAN : Math.max(0.05, Math.min(620, t * 3 + 40))), tRef = useRef(t);
   const [, redraw] = useState(0); const [scaleWords, setScaleWords] = useState('');
@@ -191,6 +191,7 @@ export function TimeDial({ t, onScrub, marks, lead, extra }: Props) {
       {extra && <div className="td-mid">{extra}</div>}
       <button onClick={() => zoomTo(span.current / 1.8)} aria-label="Zoom in: less of time, more detail">+</button>
       <button className="td-all" onClick={() => zoomTo(MAX_SPAN)}>All of time</button>
+      {swap}
     </div>
   </div>;
 }
