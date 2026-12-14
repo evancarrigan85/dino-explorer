@@ -483,8 +483,9 @@ builds, passes the checks and has been looked at.
   map”). **Belts meet in patches** (`crisp` in the ground's shader): the sketch's colours shaded into each other over a degree or more, a blur up
   close; where the colours round a point (four smooth reads 0.75° away) differ, it takes the darker or lighter of them, whichever its brightness lies
   nearer past a turned noise (`MB`, so no grid shows), never sharper than about a pixel (a far view unchanged), only with octaves on; costs ~14% of a
-  software frame. Hooks `grain()` (fine detail in the middle of a frame), `belts()` (the share of a frame's pixels midway between its darkest and
-  lightest: 0.055 with patches, 0.072 without, 0.073 the maps alone), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
+  software frame. Hooks `grain()` (fine detail in the middle of a frame), `belts()` (the share of a frame's land pixels midway between its darkest and
+  lightest, read from the ground's own colour before light, `uLandOut` 2, since the relief light spreads every belt's brightness: over Newark
+  215 Ma 0.076 with patches, 0.094 the maps alone), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
   muddy”): the colours are chosen as they look, turned into light (`pow 2.2`), lit by the sun (wrapped a little round slopes) and the blue
   sky's fill, the sea mirroring the sky by Fresnel, only a faint sheen of sun far off and a sharp glitter only once the chop shows, then
   finished by a filmic curve (ACES, Narkowicz) and the screen's curve. Never add light after the curve, and never brighten a colour to

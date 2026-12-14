@@ -902,6 +902,7 @@ void main() {
   col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 0.88);   // (the curve deepens colours; a little less, so they stay natural)
   o = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
   if (uLandOut > 0.5) o = vec4(vec3(step(0.5, land0)), 1.0);   // (for the checks: land white, sea black, landMask())
+  if (uLandOut > 1.5) o = vec4(clamp(ground, 0.0, 1.0) * step(0.5, land0), 1.0);   // (and the ground's own colour before any light, belts())
 }`;
 
 // where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area
@@ -1500,14 +1501,16 @@ export function Globe3D() {
         g.readPixels(x0, y0, cw, ch, g.RGBA, g.UNSIGNED_BYTE, px); let s = 0, n = 0; const lum = (i: number) => px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11;
         for (let y = 0; y < ch; y++) for (let x = 0; x + 2 < cw; x++) { const i = (y * cw + x) * 4, l = lum(i); if (l < 12) continue; s += Math.abs(l - lum(i + 8)); n++; }
         return n ? +(s / n).toFixed(2) : 0; },
-      // how the belts of colour meet: one frame drawn and its middle read back, the share of lit pixels whose brightness lies in the middle
-      // fifth between the darkest and the lightest twentieth (lower where belts meet in patches than where they shade into each other)
-      belts: () => { frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+      // how the belts of colour meet: one frame drawn as the ground's own colour (no light) and its middle read back, the share of land pixels
+      // whose brightness lies in the middle fifth between the darkest and the lightest twentieth (lower where belts meet in patches than where they shade into each other)
+      belts: () => { U.uLandOut.value = 2; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
         const x0 = Math.round(w * 0.2), y0 = Math.round(h * 0.25), cw = Math.round(w * 0.6), ch = Math.round(h * 0.5), px = new Uint8Array(cw * ch * 4);
         g.readPixels(x0, y0, cw, ch, g.RGBA, g.UNSIGNED_BYTE, px); const L: number[] = [];
+        // (the ground's own colour, before any light: the relief, shaded from the upper left over the painted grain, spread the brightness of
+        // every belt alike, so a lit frame no longer told patches from a blur, Dec 2026; land only)
         for (let i = 0; i < px.length; i += 4 * 3) { const l = px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11; if (l >= 12) L.push(l); }
         if (L.length < 100) return null; L.sort((a, b) => a - b); const lo = L[Math.floor(L.length * 0.05)], hi = L[Math.floor(L.length * 0.95)], m = (lo + hi) / 2, r = (hi - lo) * 0.1;
-        let n = 0; for (const l of L) if (Math.abs(l - m) <= r) n++; return { mid: +(n / L.length).toFixed(3), lo: Math.round(lo), hi: Math.round(hi) }; },
+        let n = 0; for (const l of L) if (Math.abs(l - m) <= r) n++; return { mid: +(n / L.length).toFixed(3), lo: Math.round(lo), hi: Math.round(hi), n: L.length }; },
       octaves: (k?: number) => { if (k !== undefined) { U.uOct.value = k; kick(100); } return U.uOct.value; },
       // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
       // - not the Earth (to compare where the coast lies with the painted grain and without it)

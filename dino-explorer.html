@@ -9184,14 +9184,15 @@ void main() {
        without '#', → the colour to draw as #rrggbb), the landscapes of the past join the cover as they do on this map: the Green Sahara
        (Hoelzmann et al. 1998) 11,500–5,500 years ago, in soft patches, and the vegetation at the peak of the last ice age
        (Ray & Adams 2001) 25,000–15,000 years ago. cw: the landscapes' own width, when smaller than w (they are softened anyway, so
-       drawing them smaller costs a quarter as much and looks the same). */
-    globeLayers(t, w, h, cover, tone, cw = w) {
+       drawing them smaller costs a quarter as much and looks the same). withLand: false leaves the land out (the living globe takes
+       its coast from globeCoast). */
+    globeLayers(t, w, h, cover, tone, cw = w, withLand = true) {
       const keep = proj, mk = (k = 1) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); return c; }, ck = Math.min(1, cw / w);
       const mkC = () => { const c = mk(ck); c.getContext('2d').setTransform(ck, 0, 0, ck, 0, 0); return c; };   // (drawn in w's coordinates, shrunk)
-      const out = { land: mk(), ice: null, cover: null };
+      const out = { land: withLand ? mk() : null, ice: null, cover: null };
       proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
       try {
-        const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(landPath(t, true));
+        if (withLand) { const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(landPath(t, true)); }
         const ice = iceAt(t);
         if (ice.length) { out.ice = mk(); const I = out.ice.getContext('2d'); for (const x of ice) { I.globalAlpha = x.w; I.fillStyle = '#fff'; I.fill(geoP(x.s.geo)); } }
         const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
@@ -9215,6 +9216,44 @@ void main() {
           C.globalAlpha = 1; }
       } finally { proj = keep; }
       return out;
+    },
+    /* globeCoast(t, w, h): the coast exactly as this map draws it, for the living globe, so the two never disagree: today's coasts
+       carried on their plates with what the map of the time changes cut in (seaPatches: its seas over today's land, its land over
+       today's sea, its land beside plate boundaries, and from 23 Ma the seams young seas open), or before 405 Ma the map's own land
+       on the plate model's blocks (draw() does the same). One opaque canvas in plate carrée (w × h, longitude −180° at the left):
+       red, the land, its edge antialiased; blue, where the coast is the map of the time's and not today's, about a degree either
+       side of it (the living globe paints small bays and headlands there, and says so); green is left for the globe's own use.
+       .atlas: whether the map of the time is in it (about 540 to 4 million years ago); before and after, today's coasts alone. */
+    globeCoast(t, w, h) {
+      const keep = proj, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const c = cv.getContext('2d'), L = document.createElement('canvas'); L.width = w; L.height = h;
+      const x = L.getContext('2d'); let atlas = false;
+      proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
+      try {
+        const lp = landPath(t, true), sea = t <= MAXT ? seaNow(t) : null;
+        x.fillStyle = '#f00'; x.fill(lp);
+        if (sea && sea.snap && sea.hyb) {
+          atlas = true;
+          if (t >= 23) {                                   // the seams: the map's own land within about 0.4° of today's (2 px on this map)
+            const g = document.createElement('canvas'); g.width = w; g.height = h; const G = g.getContext('2d');
+            G.fillStyle = G.strokeStyle = '#000'; G.lineWidth = w / 360 * 0.8; G.lineJoin = 'round'; G.fill(lp); G.stroke(lp);
+            G.globalCompositeOperation = 'source-in'; G.fillStyle = '#f00'; G.fill(sea.L); x.drawImage(g, 0, 0);
+          }
+          x.fill(sea.LC); x.fill(sea.LP);
+          x.globalCompositeOperation = 'destination-out'; x.fill(sea.SP); x.globalCompositeOperation = 'source-over';
+        } else if (sea && sea.snap) {
+          atlas = true;
+          x.globalCompositeOperation = 'destination-out'; x.fill(sea.M); x.globalCompositeOperation = 'source-over'; x.fill(sea.L);
+        }
+        c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.drawImage(L, 0, 0);
+        if (atlas) {
+          c.globalCompositeOperation = 'lighter';
+          if (sea.hyb) { c.strokeStyle = '#00f'; c.lineWidth = w / 360 * 2; c.lineJoin = 'round'; c.stroke(sea.SP); c.stroke(sea.LP); }
+          else { c.fillStyle = '#00f'; c.fillRect(0, 0, w, h); }
+          c.globalCompositeOperation = 'source-over';
+        }
+      } finally { proj = keep; }
+      cv.atlas = atlas; return cv;
     },
     /* globeWaters(t, w, h, col): the waters this map draws at time t, for the living globe, each carried on the plate under it
        (carryGeo): today's rivers back to 3 million years ago, biggest first (scale: line width in pixels, 1 for a canvas 4,096 wide;
