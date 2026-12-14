@@ -13,11 +13,12 @@ import globeJson from './content/globe.json';
 import type { Site } from './types';
 import { when as whenWords, type PaintedEvent } from './EventsView';
 import { Plate } from './Plate';
+import { authors } from './cite';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
 const SITES = sitesJson as unknown as Site[], EVENTS = eventsJson as unknown as PaintedEvent[];
-interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
+interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; b?: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
   superocean: [string, number, number][]; sparks: Spark[] };
 const PERIODS = periodsJson as { id: string; name: string; start: number; end: number; color: string }[];
@@ -163,7 +164,7 @@ export function Home() {
         <p className="gh-when2">{spark.kind === 'impact' ? whenWords(spark.from) : 'Starting ' + whenWords(spark.from)}</p>
         <p>{spark.note}</p>
         {(() => { const m = MOMENTS.find(x => x.at && Math.abs(x.at[0] - spark.lat) < 0.01 && Math.abs(x.at[1] - spark.lon) < 0.01); return m ? <a className="gh-go" href={m.href}>See the painting →</a> : null; })()}
-        <p className="gh-src">How we know: {spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}.</p>
+        <p className="gh-src">How we know: {spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}.</p>
       </div>
     </aside>}
 

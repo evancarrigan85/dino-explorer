@@ -18,6 +18,7 @@ import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
 import type { Site } from './types';
 import type { PaintedEvent } from './EventsView';
+import { authors } from './cite';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -55,10 +56,10 @@ interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: numb
 
 // the atlas's own names and places: continents and oceans of each age, the painted places (a fossil site, a real place in each
 // period, how a landscape was made) and every great eruption and impact, each with its papers — all carried on their plates
-interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
+interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; b?: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
   superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']>;
-  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; land: Paper[] } } };
+  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; land: Paper[]; pangaea: Paper[] } } };
 // the climate of a moment, as the atlas map's cartouche gives it. Earth's average temperature, °C (null before 540 million years ago, where the curve
 // stops): the curve has one value a million years (Scotese et al. 2021), which hides the Ice Age's swings, so inside the Ice Age the cooling is worked
 // out from the sea level, about 6 °C colder than today when the sea was 125 m down
@@ -144,7 +145,7 @@ const peopleWords = (n: number) => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocal
 const ordinal = (k: number) => k + (['th', 'st', 'nd', 'rd'][k % 10 > 3 || [11, 12, 13].includes(k % 100) ? 0 : k % 10]);
 const cityNow = (k: CityRaw, rank: number, papers: Paper[]): CityNow => { let peak: [number, number] = [0, 0]; for (const s of [k.C.c, k.C.m]) for (let i = 0; i < s.length; i += 2) if (s[i + 1] > peak[1]) peak = [s[i], s[i + 1]];
   return { name: k.name, today: k.name !== k.C.name ? k.C.name : null, pop: k.pop, lo: k.lo, hi: k.hi, year: k.year, at: k.at, sure: k.C.sure, rank, peak, papers }; };
-const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>);
+const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>);
 interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean; empires: boolean; cities: boolean;
   beliefs: boolean; routes: boolean; works: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
@@ -620,6 +621,18 @@ uniform sampler2D uSat; uniform float uSatW0, uSatW1, uBathW0, uBathW1, uSatLod;
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
+// (the darkest and the lightest of a colour and the four round it; the colour is pushed to whichever its brightness lies nearer, past the
+// noise, by as much as the two differ: no change in the middle of a belt)
+float lumC(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
+vec3 crisp(vec3 c, vec3 a, vec3 b, vec3 d, vec3 e, float nz) {
+  vec3 lo = c, hi = c; float l0 = lumC(c), h0 = l0, lc = l0, k;
+  k = lumC(a); if (k < l0) { lo = a; l0 = k; } if (k > h0) { hi = a; h0 = k; }
+  k = lumC(b); if (k < l0) { lo = b; l0 = k; } if (k > h0) { hi = b; h0 = k; }
+  k = lumC(d); if (k < l0) { lo = d; l0 = k; } if (k > h0) { hi = d; h0 = k; }
+  k = lumC(e); if (k < l0) { lo = e; l0 = k; } if (k > h0) { hi = e; h0 = k; }
+  float span = h0 - l0, f = (lc - l0) / max(span, 1e-4) + nz, w = clamp(fwidth(lc) / max(span, 1e-4) * 1.5, 0.13, 0.5);
+  return mix(c, mix(lo, hi, smoothstep(0.5 - w, 0.5 + w, f)), smoothstep(0.02, 0.08, span) * (1.0 - smoothstep(0.3, 0.5, w)));
+}
 void main() {
   vec3 p = normalize(vP); vec2 uv = uvOf(p);
   gdx = dFdx(uv); gdy = dFdy(uv); gdx.x -= floor(gdx.x + 0.5); gdy.x -= floor(gdy.x + 0.5);   // (no jump where longitude wraps round)
@@ -645,6 +658,14 @@ void main() {
   // the ground's colour: the sketch of climate belts, or today's measured landscapes, then ice where the records put it
   vec2 uvC = uv + (w1.yz * 0.0016 + w2.yz * 0.0006 + w3.yz * 0.0007) * wk;
   vec3 c0 = smoothTex(uC0, uvC).rgb, c1 = smoothTex(uC1, uvC).rgb;
+  // where two belts meet they shaded into each other over a degree or more (the sketch is kept on a half-degree grid and read smoothly);
+  // there each point now takes the nearer of the two colours round about, the border moved by the painted noise: forest in clumps out into
+  // the scrub, tongues of sand into the forest. An edge is never finer than about a pixel, so a far view is unchanged
+  if (uOct > 0.5) { const mat3 MB = mat3(0.36, 0.48, -0.80, -0.80, 0.60, 0.00, 0.48, 0.64, 0.60);   // (turned, so a threshold never shows the noise's grid)
+    float nz = (w1.x - 0.5) * 0.45 + (vnd(MB * p * 29.0 + 4.1).x - 0.5) * 0.6 + (vnd(MB * MB * p * 83.0 + 0.7).x - 0.5) * 0.45 * smoothstep(120.0, 300.0, top);
+    vec2 o1 = vec2(0.75 / 360.0 / cosl, 0.0), o2 = vec2(0.0, 0.75 / 180.0);   // (read smoothly too, so no border follows the grid's lines)
+    if (uMix < 0.999) c0 = crisp(c0, smoothTex(uC0, uvC + o1).rgb, smoothTex(uC0, uvC - o1).rgb, smoothTex(uC0, uvC + o2).rgb, smoothTex(uC0, uvC - o2).rgb, nz);
+    if (uMix > 0.001) c1 = crisp(c1, smoothTex(uC1, uvC + o1).rgb, smoothTex(uC1, uvC - o1).rgb, smoothTex(uC1, uvC + o2).rgb, smoothTex(uC1, uvC - o2).rgb, nz); }
   // (today's landscapes: their mapped edges are some tens of kilometres wide, so they are read a little unevenly, not as straight cuts)
   vec2 wv = uv + (w2.yz * 0.0012 + w3.yz * 0.0004) * vec2(1.0, 2.0);
   if (uHasV0 > 0.5) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
@@ -1390,6 +1411,14 @@ export function Globe3D() {
         g.readPixels(x0, y0, cw, ch, g.RGBA, g.UNSIGNED_BYTE, px); let s = 0, n = 0; const lum = (i: number) => px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11;
         for (let y = 0; y < ch; y++) for (let x = 0; x + 2 < cw; x++) { const i = (y * cw + x) * 4, l = lum(i); if (l < 12) continue; s += Math.abs(l - lum(i + 8)); n++; }
         return n ? +(s / n).toFixed(2) : 0; },
+      // how the belts of colour meet: one frame drawn and its middle read back, the share of lit pixels whose brightness lies in the middle
+      // fifth between the darkest and the lightest twentieth (lower where belts meet in patches than where they shade into each other)
+      belts: () => { frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+        const x0 = Math.round(w * 0.2), y0 = Math.round(h * 0.25), cw = Math.round(w * 0.6), ch = Math.round(h * 0.5), px = new Uint8Array(cw * ch * 4);
+        g.readPixels(x0, y0, cw, ch, g.RGBA, g.UNSIGNED_BYTE, px); const L: number[] = [];
+        for (let i = 0; i < px.length; i += 4 * 3) { const l = px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11; if (l >= 12) L.push(l); }
+        if (L.length < 100) return null; L.sort((a, b) => a - b); const lo = L[Math.floor(L.length * 0.05)], hi = L[Math.floor(L.length * 0.95)], m = (lo + hi) / 2, r = (hi - lo) * 0.1;
+        let n = 0; for (const l of L) if (Math.abs(l - m) <= r) n++; return { mid: +(n / L.length).toFixed(3), lo: Math.round(lo), hi: Math.round(hi) }; },
       octaves: (k?: number) => { if (k !== undefined) { U.uOct.value = k; kick(100); } return U.uOct.value; },
       // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
       // - not the Earth (to compare where the coast lies with the painted grain and without it)
@@ -1549,8 +1578,12 @@ export function Globe3D() {
         their maps, as one gives way to the next, it moves across in lobes. Its edges are a little bluer and greyer, where it melted each summer. The ice
         that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
-        atlas’s map, blended over a hundred kilometres or so. They move with the world’s average warmth of the moment (the line under the
-        period’s name): in the warm ages the forests spread towards the poles, in the cold ones tundra comes in around them. Where the rocks
+        atlas’s map, meeting in patches (painted: see below). They move with the world’s average warmth of the moment (the line under the
+        period’s name): in the warm ages the forests spread towards the poles, in the cold ones tundra comes in around them. <b>In the age of
+        Pangaea</b>, about 270 to 190 million years ago, one land stretched almost from pole to pole, and its rains kept to its edges: a model of
+        its climate finds it dry, all year or for part of it, everywhere but its eastern coasts, its tropical western coast and beyond 40° of
+        latitude ({cite(GLOBE.climate.papers.pangaea)}), and the salt in its rocks agrees. So in that age the land far from the sea is drawn dry
+        even near the equator, with forest along the coasts. Where the rocks
         of the time record their climate, the colours follow the rocks (see <b>Climate rocks</b>, below). There are no forests before the oldest
         fossil forest, 385 million years ago: before then the first plants on land were small and kept near water, so the land is drawn with a low
         green where it was wet and bare elsewhere, and before about 470 million years ago it is bare rock. <b>Trees stop with height</b>: they cannot grow where the growing season averages
@@ -1581,7 +1614,8 @@ export function Globe3D() {
       <p><b>Everything smaller than the maps’ one degree (about 110 km) is painted, not a map.</b> The maps of the time give one height
         every degree, so the globe reads them smoothly and paints a grain of its own below that, finer the closer you come. Its ridges
         and valleys are strongest where the maps put mountains or steep ground and faint on their plains. The colours’ grain follows the
-        sketch’s belts: forest in clumps, sand in drifts, bare rock on steep slopes, and the belts’ borders wander a little. The shallow sea
+        sketch’s belts: forest in clumps, sand in drifts, bare rock on steep slopes; where two belts meet, each point takes the nearer of the two,
+        so forest reaches out into the scrub in clumps and tongues of sand run into the forest, and those shapes are painted too. The shallow sea
         floor has banks and channels. Where only the maps of the time draw the coast (before 405 million years ago, and where they clearly
         disagree with today’s coast), its small bays, headlands and islets are painted too, moving it by some tens of kilometres at most
         and less where the land rises gently from the sea; today’s coasts, carried on their plates, are not touched. The grain is worked out from the place itself, so it is the same at every visit, never chance. None of it is evidence: the
@@ -1736,7 +1770,7 @@ export function Globe3D() {
         <h2>{pick.spark.name}</h2>
         <p className="when">{pick.spark.kind === 'impact' ? 'An impact' : 'An eruption'} · {spanWords(pick.spark)}</p>
         <p>{pick.spark.note}</p>
-        <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}.</p>
+        <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}.</p>
       </>}
     </aside>}
     {climOpen && clim && clim.T != null && <aside className="g3-info g3-climcard" aria-live="polite">
@@ -1764,7 +1798,7 @@ export function Globe3D() {
       : info.cell < 0 ? <p>Open ocean. The plate model carries the continents and the seas near them; the deep ocean floor here is not on this map.</p> : <dl>
         <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
-        {info.lake && <><dt>Water</dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}</small></dd></>}
+        {info.lake && <><dt>Water</dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}</small></dd></>}
         {info.held && <><dt>Held by</dt><dd>{info.held.in.length ? info.held.in.map((h, j) => <span key={h.name}>{j ? ', ' : ''}<i className="g3-sw" style={{ background: h.color }} />{h.name}</span>)
           : `None of the ${info.held.of} empires and kingdoms on this atlas; other peoples and kingdoms lived here that it does not draw`}<small>A rough sketch of its lands at this date, not a surveyed border</small></dd></>}
         <dt>Its plate</dt><dd>Block {info.fam} of the model{info.cm != null && <>, moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</>}<small>Plate model, Merdith et al. 2021</small></dd>

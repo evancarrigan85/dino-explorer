@@ -21,6 +21,7 @@ import { Logs } from './scene/Logs';
 import { Look } from './scene/Look';
 import type { Site } from './types';
 import { sizeText, initialUnits, saveUnits, BASIS_WORDS, type Units } from './size';
+import { authorList } from './cite';
 
 // No 3D models for now (Evan, 1 Dec 2026: "no 3d models for now just the high quality, emotive and evocative unified art
 // scene of the dig sites"): the painting is how a site is seen, and no button leads to the 3D scene. Its code stays, at an
@@ -166,7 +167,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
         {sel.look && style !== 'outline' && sel.painted && <p className="basis"><b>{style === 'paint-outline' ? 'Painted in its outline' : 'Painted freely'}:</b> as reconstructed today — {sel.look.text}. By AI in the manner of Charles R. Knight{style === 'paint-outline' && sel.painted.outline?.iou ? `; it fills the scientists’ outline (${Math.round(sel.painted.outline.iou * 100)}% match)` : style === 'paint-free' ? '; its shape is the painter’s, not a scientist’s outline' : ''}.</p>}
         {sel.basis && <p className="basis"><b>{BASIS_WORDS[sel.basis.k]}:</b> {sel.basis.text}{(() => {
           const paper = sel.basis.ref ? site.papers.find(p => p.key === sel.basis!.ref) : undefined;
-          return paper ? <> — <a href={'https://doi.org/' + paper.doi} target="_blank" rel="noopener">{paper.authors[0]}{paper.authors.length > 1 ? ' et al.' : ''} {paper.year}</a></>
+          return paper ? <> — <a href={'https://doi.org/' + paper.doi} target="_blank" rel="noopener">{authorList(paper.authors)} {paper.year}</a></>
             : sel.basis.url ? <> — <a href={sel.basis.url} target="_blank" rel="noopener">source</a></> : null;
         })()}.</p>}
         <p>{sel.note}.</p>
@@ -193,7 +194,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
         {site.ground && <details className="prompt"><summary>What the painter was asked</summary><div>{site.ground.prompt}</div></details>}
         {anyPainted && <p>Some animals can also be shown painted (the “Animals” button), two ways: <b>in outline</b> — painted inside the scientists’ own silhouette and cut to it, so the shape is theirs; or <b>freely</b> — painted from today’s description alone, so the shape is the painter’s guess. Both by AI in Knight’s manner; colours are not known for any of them.</p>}
         <h3>Sources</h3>
-        <ul className="papers">{site.papers.map(p => <li key={p.key}>{p.authors[0]}{p.authors.length > 1 ? ' et al.' : ''} ({p.year}). {p.title}. <i>{p.journal}</i>. <a href={'https://doi.org/' + p.doi} target="_blank" rel="noopener">doi:{p.doi}</a></li>)}</ul>
+        <ul className="papers">{site.papers.map(p => <li key={p.key}>{authorList(p.authors)} ({p.year}). {p.title}. <i>{p.journal}</i>. <a href={'https://doi.org/' + p.doi} target="_blank" rel="noopener">doi:{p.doi}</a></li>)}</ul>
       </section>}
     </aside>}
   </div>;
