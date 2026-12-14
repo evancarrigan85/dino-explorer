@@ -330,12 +330,16 @@ a { color: var(--link); }
 .g3-head { position: absolute; top: 0; left: 0; right: 0; padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
   display: flex; flex-direction: column; gap: 14px; pointer-events: none; }
 .g3-head > * { pointer-events: auto; }
-.g3-back { align-self: flex-start; color: rgba(242, 234, 216, 0.72); text-decoration: none; font-size: 14px; padding: 6px 12px 6px 10px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); }
+/* (the words over the globe keep a dark halo, and its buttons dark glass: over a pale desert, as Pangaea's was, cream on cream vanished) */
+.g3-head { isolation: isolate; }
+@media (max-width: 760px) { .g3-head::before { content: ''; position: absolute; inset: 0 0 -36px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(3, 6, 11, 0.6), rgba(3, 6, 11, 0.32) 62%, rgba(3, 6, 11, 0)); } }
+.g3-back { align-self: flex-start; color: rgba(242, 234, 216, 0.8); text-decoration: none; font-size: 14px; padding: 6px 12px 6px 10px; border-radius: 999px;
+  background: rgba(10, 14, 22, 0.5); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); }
 .g3-back:hover { color: #fff; border-color: rgba(214, 170, 92, 0.6); }
-.g3-kicker { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #d6aa5c; margin-bottom: 4px; }
-.g3-when h1 { margin: 0; font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
-.g3-per { margin-top: 6px; font: italic 1.15rem Georgia, serif; filter: brightness(1.5) saturate(0.9); }
+.g3-kicker { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #d6aa5c; margin-bottom: 4px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+.g3-when h1 { margin: 0; font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 2px 24px rgba(0, 0, 0, 0.6); }
+.g3-per { margin-top: 6px; font: italic 1.15rem Georgia, serif; filter: brightness(1.5) saturate(0.9); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
 /* the climate of the moment, under the period: a line that opens its card (the temperature through 540 million years, the sea, the seas on the land) */
 .g3-clim { display: block; margin-top: 6px; max-width: 420px; padding: 3px 0; text-align: left; font: 13px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.82);
   background: none; border: 0; cursor: pointer; text-decoration: underline dotted rgba(214, 170, 92, 0.6); text-underline-offset: 4px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
