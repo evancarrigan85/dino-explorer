@@ -538,7 +538,8 @@ builds, passes the checks and has been looked at.
   captured kind by kind from the commit that made it, and the moved animals traced on the painting). *How sure*: the brief's
   decisions, through the spots and decisions each part names — never the region file. The pencil drawing is made from the
   painting itself. A new painting needs its regions rebuilt; the export refuses regions traced on another painting.
-- Sources: `refs_wanted.txt` (what we want to cite, and which entries each paper supports) →
+- Sources (a paper with two authors is cited with both names, “Kutzbach & Gallimore 1989”; three or more, the first and “et al.”: `app/src/cite.ts` in the app,
+  the export carrying the second author as `b`): `refs_wanted.txt` (what we want to cite, and which entries each paper supports) →
   `verify_refs.py` → `refs.json` (what Crossref confirmed) → `REFS`/`SRCMAP` in the page.
   Target prefixes: `a:` animal name, `h:` hominin id, `c:` culture id, `d:` drowned site id,
   `p:` period id, `f:` food web, `x:` find id, `t:` family tree id, `j:` journey id, `e:` extinction id, `s:` story id, `k:` empire id, `b:` belief id,
