@@ -12959,5 +12959,21 @@
 ],
 "first": "",
 "title_expected": "Polar amplification of climate change in coupled models"
+},
+"kutzbach1989": {
+"doi": "10.1029/jd094id03p03341",
+"title": "Pangaean climates: Megamonsoons of the megacontinent",
+"journal": "Journal of Geophysical Research: Atmospheres",
+"year": 1989,
+"authors": [
+"Kutzbach",
+"Gallimore"
+],
+"type": "journal-article",
+"targets": [
+"m:landcover"
+],
+"first": "",
+"title_expected": "Pangaean climates: Megamonsoons of the megacontinent"
 }
 }

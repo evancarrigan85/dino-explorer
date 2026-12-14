@@ -114,7 +114,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const { TEMP_MA, TEMP_TODAY } = require(path.join(SRC, 'data_climate.js'));
   const climate = { temp: TEMP_MA, today: TEMP_TODAY, papers: { temp: papersOf('m:climate'), sea: papersOf('m:sealevel'), seas: papersOf('m:seas'),
     // the treeline's rule: Körner & Paulsen 2004 (the growing season's warmth), and why trees reach the poles in the warm ages
-    land: papersOf('m:landcover').filter(p => ['korner2004', 'holland2003', 'spicer1990', 'rees2004'].includes(p.key)) } };
+    land: papersOf('m:landcover').filter(p => ['korner2004', 'holland2003', 'spicer1990', 'rees2004'].includes(p.key)),
+      pangaea: papersOf('m:landcover').filter(p => p.key === 'kutzbach1989') } };
   if (TEMP_MA.length < 500 || TEMP_MA.some(v => !(v > 50 && v < 400)) || Object.values(climate.papers).some(ps => !ps.length)) { console.error('PROBLEMS: the climate curve or its papers'); process.exit(1); }
   fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));

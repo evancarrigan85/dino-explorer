@@ -889,18 +889,19 @@ void main() {
       for (int i = 0; i < 10; i++) { float an = float(i) * 0.6283185 + float(k) * 0.31; vec2 q = uv + vec2(cos(an), sin(an)) * r / uSize;
         if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) continue; ins += texture(uLand, q).a * (k == 0 ? 1.4 : 1.0); cnt += (k == 0 ? 1.4 : 1.0); } }
     float land = cnt > 0.0 ? ins / cnt : 0.6, I = smoothstep(0.62, 0.97, land), coast = 1.0 - smoothstep(0.4, 0.72, land);
-    float green = uB1.x, arid = uB1.y, cont = uB1.z, grass = uB1.w, warm = uB2.x, icy = uB2.y, lush = uB2.z;
+    float green = uB1.x, arid = uB1.y, cont = uB1.z, grass = uB1.w, warm = uB2.x, icy = uB2.y, lush = uB2.z, mega = uB2.w;
     float n = fbm(P * 3.4 + vec3(11.0), 4), n2 = fbm(P * 11.0 + vec3(3.0), 3), n3 = fbm(P * 30.0 + vec3(5.0), 3);
     float sh = warm * 4.0;                             // a warm world pushes the belts toward the poles
     a = clamp(a + (fbm(P * 2.3 + vec3(21.0), 4) - 0.5) * 16.0, 0.0, 90.0);   // belts follow latitude loosely, not as ruled lines
     float wetTrop = 1.0 - smoothstep(9.0 + sh, 16.0 + sh, a);
     float bd = (a - 24.0 - sh * 0.8) / (7.0 + warm * 2.0), dryBelt = exp(-bd * bd);
     float cold = smoothstep(55.0 + warm * 16.0, 72.0 + warm * 16.0, a);
-    float d = clamp(dryBelt * arid + I * cont * (1.0 - wetTrop) * 0.9 - coast * 0.22 - wetTrop * 0.3 + (n - 0.5) * 0.34 + (n2 - 0.5) * 0.22 + (n3 - 0.5) * 0.14, 0.0, 1.0);
+    float wetT = wetTrop * (1.0 - mega * smoothstep(0.5, 0.8, land));   // Pangaea's monsoons: away from the coasts the tropics are dry too (biomeOf)
+    float d = clamp(dryBelt * arid + I * cont * (1.0 - wetTrop * (1.0 - 0.55 * mega)) * 0.9 - coast * 0.22 - wetT * 0.3 + (n - 0.5) * 0.34 + (n2 - 0.5) * 0.22 + (n3 - 0.5) * 0.14, 0.0, 1.0);
     vec3 RAIN = vec3(0.30, 0.45, 0.22), TEMP = vec3(0.39, 0.52, 0.28), BOREAL = vec3(0.31, 0.42, 0.27), TUNDRA = vec3(0.63, 0.62, 0.5);
     vec3 STEPPE = vec3(0.73, 0.67, 0.44), DESERT = vec3(0.86, 0.76, 0.53), GRASS = vec3(0.72, 0.68, 0.39);
     vec3 g = mix(RAIN, TEMP, smoothstep(12.0, 35.0, a)); g = mix(g, BOREAL, smoothstep(45.0, 62.0, a)); g = mix(g, mix(BOREAL, TUNDRA, icy), cold);
-    g = mix(g, RAIN * 0.88, lush * wetTrop * 0.6);    // the coal-age swamp forests
+    g = mix(g, RAIN * 0.88, lush * wetT * 0.6);       // the coal-age swamp forests
     g *= 0.9 + 0.12 * n2 + 0.08 * n3;                  // forest and clearing, at several sizes
     vec3 dry = mix(STEPPE, DESERT, smoothstep(0.55, 0.9, d)); dry = mix(dry, GRASS, grass * (1.0 - smoothstep(0.78, 0.95, d)));
     vec3 c = mix(g, dry, smoothstep(0.3, 0.75, d));
@@ -991,7 +992,11 @@ void main() {
     const warm = Math.max(0, Math.min(1, (T - 15) / 11)), icy = Math.max(0, Math.min(1, (19 - T) / 5));
     const arid = t > 300 ? 0.6 : t > 175 ? 0.95 : t > 145 ? 0.75 : t > 66 ? 0.55 : t > 34 ? 0.3 : 0.45 + 0.3 * (1 - t / 34);
     const cont = t > 300 ? 0.45 : t > 170 ? 0.85 : 0.45, grass = Math.max(0, Math.min(1, (20 - t) / 14)), lush = t <= 360 && t > 300 ? 1 : 0;
-    return { green: greening(t), arid, cont, grass, warm, icy, lush };
+    // the supercontinent's monsoons: a climate model of Pangaea (Kutzbach & Gallimore 1989) finds year-round or seasonal dryness everywhere but
+    // its eastern coasts, its tropical western coast and poleward of 40°, matching the rocks' warmth and dryness of the late Permian and the
+    // Triassic; so in that age the land far from the sea is dry in the tropics too. Eased in over 280–260 Ma and out over 200–180 Ma
+    const mega = t >= 280 ? 0 : t > 260 ? (280 - t) / 20 : t >= 200 ? 1 : t > 180 ? (t - 180) / 20 : 0;
+    return { green: greening(t), arid, cont, grass, warm, icy, lush, mega };
   }
   function finLand(t) {                                // upload the land as it is now (its shape), then colour it
     const gl = finGL(); if (!gl) return null;
@@ -1025,7 +1030,7 @@ void main() {
     if (pass === 2) {                                  // the land's colour needs the age's climate and the land itself
       const ppd = proj.scale() * D2R, cap = 0.6 * Math.max(W, H), B = o.biome;
       gl.uniform3f(U.uRing, Math.min(cap, 4 * ppd), Math.min(cap, 9 * ppd), Math.min(cap, 16 * ppd));
-      gl.uniform4f(U.uB1, B.green, B.arid, B.cont, B.grass); gl.uniform4f(U.uB2, B.warm, B.icy, B.lush, 0);
+      gl.uniform4f(U.uB1, B.green, B.arid, B.cont, B.grass); gl.uniform4f(U.uB2, B.warm, B.icy, B.lush, B.mega || 0);
       gl.uniform3f(U.uBare, ...col(pal.bare)); gl.uniform3f(U.uLandBase, ...col(pal.land));
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
@@ -2214,11 +2219,13 @@ void main() {
       const sh = Bm.warm * 4, a = Math.max(0, Math.min(90, Math.abs(PLAT[i]) + (g.N3[i] - 0.5) * 16 + (rnd(i, 3) - 0.5) * 3));   // the same sketch as the painted land
       const wetTrop = 1 - smooth(9 + sh, 16 + sh, a), bdv = (a - 24 - sh * 0.8) / (7 + Bm.warm * 2), dryBelt = Math.exp(-bdv * bdv);
       const cold = smooth(55 + Bm.warm * 16, 72 + Bm.warm * 16, a), I = smooth(4, 14, dist), coast = 1 - smooth(1.5, 5, dist);
-      let d = Math.max(0, Math.min(1, dryBelt * Bm.arid + I * Bm.cont * (1 - wetTrop) * 0.9 - coast * 0.22 - wetTrop * 0.3 + (g.N1[i] - 0.5) * 0.34 + (g.N2[i] - 0.5) * 0.22 + (rnd(i, 7) - 0.5) * 0.08));
       const rWet = Math.min(1, RK[i * 4] + RK[i * 4 + 2]), rDry = RK[i * 4 + 1], rIce = RK[i * 4 + 3], rHot = RK[i * 4 + 2];
+      // the wet tropics: in the supercontinent's age only within a few hundred km of the sea (Bm.mega), and never beside the salt of the age
+      const wetT = wetTrop * (1 - Bm.mega * smooth(2.5, 8, dist)) * (1 - rDry * (1 - 0.5 * rWet));
+      let d = Math.max(0, Math.min(1, dryBelt * Bm.arid + I * Bm.cont * (1 - wetTrop * (1 - 0.55 * Bm.mega)) * 0.9 - coast * 0.22 - wetT * 0.3 + (g.N1[i] - 0.5) * 0.34 + (g.N2[i] - 0.5) * 0.22 + (rnd(i, 7) - 0.5) * 0.08));
       // (beside salt the land is scrub, or desert where the sketch was dry already; beside coal or bauxite it is forest; pushed, not set, so the
-      // edge of a rock's reach wanders with the sketch's own patches instead of drawing a ring)
-      if (rDry > 0 || rWet > 0) d = Math.max(0, Math.min(1, d + 0.36 * rDry * (1 - 0.6 * rWet) - 0.4 * rWet * (1 - 0.6 * rDry)));
+      // edge of a rock's reach wanders with the sketch's own patches instead of drawing a ring; where both lie near, the nearer weighs more)
+      if (rDry > 0 || rWet > 0) d = Math.max(0, Math.min(1, d + 0.5 * rDry - 0.5 * rWet));
       const ge = Math.max(0, Math.min(1, Bm.green * (1 + coast * 0.7 * (1 - Bm.green)) - I * 0.4 * (1 - Bm.green)));
       let cls;
       if (ge < 0.35) cls = ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
@@ -2227,7 +2234,7 @@ void main() {
       else if (rIce > 0.45 && rIce > rHot) cls = 'tundra';
       else if (cold > 0.55 && rHot < 0.5) cls = Bm.icy > 0.5 ? 'tundra' : 'boreal';
       else if ((cold > 0.2 || a > 48) && rHot < 0.5) cls = 'boreal';
-      else if (wetTrop > 0.5) cls = Bm.lush && e < 300 ? 'swamp' : 'rainforest';
+      else if (wetT > 0.5) cls = Bm.lush && e < 300 ? 'swamp' : 'rainforest';
       else cls = 'forest';
       // no trees before the oldest fossil forest, 385 million years ago (Gilboa: content/eras.json `trees`, Stein et al. 2007): the first plants
       // on land were small and kept near water, so the green is low growth where it is wet and the rest is bare

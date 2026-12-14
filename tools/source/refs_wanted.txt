@@ -461,6 +461,7 @@ korner2004 | Körner | 2004 | A world-wide study of high altitude treeline tempe
 rees2004 | Rees | 2004 | Late Jurassic climates, vegetation, and dinosaur distributions | m:landcover
 spicer1990 | Spicer | 1990 | Climate change and the evolution of high-latitude terrestrial vegetation and floras | m:landcover
 holland2003 | Holland | 2003 | Polar amplification of climate change in coupled models | m:landcover
+kutzbach1989 | Kutzbach | 1989 | Pangaean climates: Megamonsoons of the megacontinent | m:landcover
 gupta2017 | Gupta | 2017 | Two-stage opening of the Dover Strait and the origin of island Britain | m:rivers
 toucanne2009 | Toucanne | 2009 | Timing of massive ‘Fleuve Manche’ discharges over the last 350kyr: insights into the European ice-sheet oscillations and the European drainage network from MIS 10 to 2 | m:rivers
 voris2000 | Voris | 2000 | Maps of Pleistocene sea levels in Southeast Asia: shorelines, river systems and time durations | m:rivers

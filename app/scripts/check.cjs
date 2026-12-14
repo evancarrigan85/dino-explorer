@@ -697,7 +697,41 @@ srv.listen(0, '127.0.0.1', async () => {
         j && j.n > 2000 && j.tundra < 0.15 && /^(scrub|desert)$/.test(j.morrison) && c300 && c300.tundra > 0.3 && c300.trees > 1000 && c400 && c400.trees === 0 && c400.low > 500
         && c400.TREES === firstTrees && jg.low > 20 && jg.green >= 0.6 * jg.low
         && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout),
-        JSON.stringify({ j, c300, c400, firstTrees, jg })); }
+        JSON.stringify({ j, c300, c400, firstTrees, jg }));
+      // the age of Pangaea (Kutzbach & Gallimore 1989: dry, all year or for part of it, everywhere but its eastern coasts, its tropical western
+      // coast and beyond 40°): 230 million years ago the land within 12° of the equator is no longer mostly rainforest (it was 60%, Dec 2026); across
+      // six ages the land at the climate rocks agrees with them (salt on rainforest or swamp, or coal on desert, under 2%: it was 22% for salt);
+      // the painted fossil forest of Arizona stands in forest and Newark, by its salt, in dry ground; and where belts meet they meet in patches:
+      // fewer pixels of a close view lie midway between its darkest and lightest than with the maps alone (with no patches it was 0.072 against
+      // 0.073, with them 0.055)
+      await at(215);
+      const cellsAt = t => p.waitForFunction(t => !!window.WorldMap.globeCells(t), t, { timeout: 240000, polling: 500 }).catch(() => {});
+      const ag = { salt: 0, saltWet: 0, coal: 0, coalDry: 0 };
+      for (const t of [300, 230, 200, 150, 90, 20]) { await cellsAt(t);
+        const r = await p.evaluate(t => { const c = window.WorldMap.globeCells(t); if (!c) return null; const idx = new Map(), o = { salt: 0, saltWet: 0, coal: 0, coalDry: 0 };
+          for (let i = 0; i < c.n; i++) idx.set(Math.round(c.LA[i]) + ',' + Math.round(c.LO[i]), i);
+          for (let j = 0; j < ROCKS.length; j += 5) { if (!(ROCKS[j + 3] >= t && ROCKS[j + 4] <= t) || ROCKS[j] > 1) continue;
+            const i = idx.get(ROCKS[j + 1] * ROCK_CELL + ',' + ROCKS[j + 2] * ROCK_CELL), k = i === undefined ? null : c.look[i]; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue;
+            if (ROCKS[j] === 1) { o.salt++; if (/^(rainforest|swamp)$/.test(k)) o.saltWet++; } else { o.coal++; if (k === 'desert') o.coalDry++; } }
+          return o; }, t);
+        if (r) for (const k in ag) ag[k] += r[k]; }
+      await cellsAt(230);
+      const pan = await p.evaluate(() => { const c = window.WorldMap.globeCells(230); if (!c) return null; let n = 0, rain = 0, dry = 0;
+        for (let i = 0; i < c.n; i++) { if (!(c.E[i] >= 0) || Math.abs(Math.asin(c.P[i * 3 + 2])) > 12 * Math.PI / 180) continue; n++; const k = c.look[i]; if (k === 'rainforest') rain++; if (k === 'scrub' || k === 'desert') dry++; }
+        return { n, rain: +(rain / n).toFixed(3), dry: +(dry / n).toFixed(3) }; });
+      await cellsAt(215);
+      const sites = await p.evaluate(() => { const c = window.WorldMap.globeCells(215); if (!c) return null;
+        const near = (la, lo) => { let b = -1, bd = 9; for (let i = 0; i < c.n; i++) { const d = Math.hypot(c.LA[i] - la, (c.LO[i] - lo) * Math.cos(la * Math.PI / 180)); if (d < bd && c.look[i]) { bd = d; b = i; } } return c.look[b]; };
+        return { petrified: near(34.9, -109.8), newark: near(40.4, -74.5) }; });
+      const nw = await p.evaluate(() => window.WorldMap.locate(window.WorldMap.attach(40.4, -74.5, 0), 215));
+      await p.evaluate(ll => window.__globe3d.view(ll[1], ll[0], 1.6), nw); await p.waitForTimeout(3000);
+      const belts = await p.evaluate(() => { const g = window.__globe3d, k = g.octaves(), a = g.belts(); g.octaves(0); const b = g.belts(); g.octaves(k); return { patches: a, maps: b }; });
+      await p.locator('.g3-about').click(); const pAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
+      ok('the living globe: in the age of Pangaea the land far from the sea is dry even near the equator; the land at the climate rocks agrees with them in every age; Arizona’s fossil forest stands in forest; belts of colour meet in patches, not a blur',
+        ag.salt > 300 && ag.coal > 400 && ag.saltWet / ag.salt < 0.02 && ag.coalDry / ag.coal < 0.02 && pan && pan.n > 1500 && pan.rain < 0.45 && pan.dry > 0.2
+        && sites && /^(forest|rainforest)$/.test(sites.petrified) && /^(scrub|desert)$/.test(sites.newark)
+        && belts.patches && belts.maps && belts.patches.mid < 0.85 * belts.maps.mid && /In the age of\s+Pangaea/.test(pAbout) && /Kutzbach/.test(pAbout) && /meet in patches/.test(pAbout),
+        JSON.stringify({ ag, pan, sites, belts })); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
