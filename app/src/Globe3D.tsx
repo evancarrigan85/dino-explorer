@@ -58,7 +58,7 @@ interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: numb
 interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
   superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']>;
-  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[] } } };
+  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; land: Paper[] } } };
 // the climate of a moment, as the atlas map's cartouche gives it. Earth's average temperature, °C (null before 540 million years ago, where the curve
 // stops): the curve has one value a million years (Scotese et al. 2021), which hides the Ice Age's swings, so inside the Ice Age the cooling is worked
 // out from the sea level, about 6 °C colder than today when the sea was 125 m down
@@ -97,6 +97,7 @@ const spanWords = (s: Spark) => { const w = (x: number) => x < 0.0117 ? `${Math.
 // the classic view: the atlas page as it was before the living globe, beside this app on the live site (atlas/ is the built app; tools/source builds the page)
 const CLASSIC = '../dino-explorer.html';
 const GW = 720, GH = 360;
+const POLE_COS = Float64Array.from({ length: GW }, (_, x) => Math.cos(((x + 0.5) / 2 - 180) * Math.PI / 180)), POLE_SIN = Float64Array.from({ length: GW }, (_, x) => Math.sin(((x + 0.5) / 2 - 180) * Math.PI / 180));
 // the climate rocks (Boucot, Chen & Scotese 2013; app/public/data/rocks.json, from tools/source/rocks-data.js by export-content.mjs): rocks that
 // form in only one kind of climate, each row kind, latitude/cell, longitude/cell, from, to (million years ago). Fetched when first wanted.
 interface RockData { cell: number; rows: number[]; papers: Paper[] }
@@ -362,11 +363,15 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
     centre: centre.normalize(), t, sl: 0, deep: { mask, mapped: d.mapped }, water: null, lakes: [], wn: null };
 }
 // trees stop with height (painted, said so): where the growing season averages about 6–7 °C (Körner & Paulsen 2004), today about
-// 4,000 m from the equator to 25°, falling to the sea at about 70°; on a warmer Earth higher and nearer the poles, on a colder one lower
-// (about 160 m and 1.5° for each degree of the world's average). Above it the sketch's forest or grass gives way to alpine meadow over
-// 300 m, and to bare rock from 900 m higher
-const treeline = (lat: number, dT: number) => { const top = Math.min(89, 70 + 1.5 * dT), a = Math.abs(lat);
-  return Math.max(0, 4000 + 160 * dT) * Math.min(1, Math.max(0, (top - a) / Math.max(1, top - 25))); };
+// 4,000 m from the equator to 25°, falling to the sea at about 70°. On a warmer Earth the line is higher, on a colder one lower: about 160 m
+// for each degree of the world's average near the equator, and more towards the poles, which warm and cool more than the average (polar
+// amplification, Holland & Bitz 2003; taken here as 2.5 times at the poles). So in the warm ages the forests reach the poles at sea level,
+// as fossil forests found there show (Spicer & Chapman 1990; the Late Jurassic, Rees et al. 2004), and only high ground near them is bare;
+// in the cold ages the line comes down to the sea far from the poles. Above it the sketch's forest or grass gives way to alpine meadow
+// over 300 m, and to bare rock from 900 m higher
+const POLAR = 2.5;
+const treeline = (lat: number, dT: number) => { const a = Math.abs(lat), s = Math.min(1, Math.max(0, (a - 25) / 65));
+  return Math.max(0, 4000 * Math.min(1, (70 - a) / 45) + 160 * dT * (1 + (POLAR - 1) * s)); };
 const sstep = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 const HIGH: Record<string, number> = { rainforest: 1, swamp: 1, forest: 1, boreal: 1, grassland: 1, scrub: 1, moss: 1, tundra: 0.6, desert: 0.35, bare: 0.5 };
 function highGround(col: [number, number, number], cls: string, e: number, tl: number): [number, number, number] {
@@ -421,6 +426,20 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     const rx = Math.min(RX, Math.ceil(R / cl)), cls = look[i] || 'bare', col = e >= 0 ? highGround(LOOK[cls] || LOOK.bare, cls, e, treeline(lat, dT)) : null;
     if (e >= 0) { cx += x; cy += y; cz += z; }
     const x0 = Math.round(gx), y0 = Math.round(gy);
+    if (Math.abs(lat) > 80) {                            // near a pole a row's longitudes crowd together, so each grid point is weighed by its
+      for (let dy = -R - 1; dy <= R + 1; dy++) {         // true distance, all the way round (with the rows' own spacing the cells reached only
+        const yy = y0 + dy; if (yy < 0 || yy >= GH) continue;   // a wedge of the last rows, and the pole drew as a hole of deep ocean)
+        const pr = ((yy + 0.5) / 2 - 90) * Math.PI / 180, cp = Math.cos(pr), sp = Math.sin(pr), row = yy * GW;
+        for (let xx = 0; xx < GW; xx++) {
+          const dot = cp * (POLE_COS[xx] * x + POLE_SIN[xx] * y) + sp * z, d = Math.acos(Math.min(1, dot)) * 360 / Math.PI;   // in grid steps
+          if (d > R + 0.5) continue;
+          const w = Math.exp(-d * d / KH), wc = Math.exp(-d * d / KC), k = row + xx;
+          if (w >= 0.01) { ws[k] += w; es[k] += w * e; if (w > best[k]) { best[k] = w; cellAt[k] = i; } }
+          if (col && wc >= 0.01) { lw[k] += wc; cr[k * 3] += wc * col[0]; cr[k * 3 + 1] += wc * col[1]; cr[k * 3 + 2] += wc * col[2]; }
+        }
+      }
+      continue;
+    }
     for (let dx = -rx; dx <= rx; dx++) { const ddx = (x0 + dx - gx) * cl, q = ddx * ddx; EX[dx + RX] = Math.exp(-q / KH); EXC[dx + RX] = Math.exp(-q / KC); }   // (a Gaussian is a row's
     for (let dy = -R; dy <= R; dy++) {                                                                                                      //  weight times a column's)
       const yy = y0 + dy; if (yy < 0 || yy >= GH) continue;
@@ -436,8 +455,8 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
   spreadColour(lw, cr); part('blend');
   const W0 = 0.35, DEEP = -4300;                         // where no map has ground: the open ocean, at a typical depth
   const hd = new Float32Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
-  for (let r = 0; r < 10; r++) for (const row of [r, GH - 1 - r]) {   // the rows within 5° of a pole, eased towards one value (see evenPoles)
-    const f = Math.min(1, 1.25 - r / 8);
+  for (let r = 0; r < 4; r++) for (const row of [r, GH - 1 - r]) {    // the rows within 2° of a pole, eased towards one value (see evenPoles; the
+    const f = 1 - r / 4;                                 // cells near a pole are spread by their true distance, so these rows are nearly even already)
     const A = [ws, es, lw], M = A.map(X => { let m = 0; for (let x = 0; x < GW; x++) m += X[row * GW + x]; return m / GW; }), C = [0, 0, 0];
     for (let x = 0; x < GW; x++) for (let j = 0; j < 3; j++) C[j] += cr[(row * GW + x) * 3 + j] / GW;
     for (let x = 0; x < GW; x++) { const k = row * GW + x; A.forEach((X, j) => { X[k] += (M[j] - X[k]) * f; }); for (let j = 0; j < 3; j++) cr[k * 3 + j] += (C[j] - cr[k * 3 + j]) * f; }
@@ -1530,10 +1549,14 @@ export function Globe3D() {
         their maps, as one gives way to the next, it moves across in lobes. Its edges are a little bluer and greyer, where it melted each summer. The ice
         that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
-        atlas’s map, blended over a hundred kilometres or so. <b>Trees stop with height</b>: they cannot grow where the growing season averages
-        less than about 6–7 °C (Körner &amp; Paulsen 2004). Today that line is about 4,000 m up near the equator and falls to the sea at about 70°
-        north and south. On a warmer Earth it is drawn higher and nearer the poles, on a colder one lower, about 160 m for each degree of the
-        world’s average: a rule of thumb, not a map. Above it the forest or grass gives way to alpine meadow, and higher still to bare rock. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
+        atlas’s map, blended over a hundred kilometres or so. They move with the world’s average warmth of the moment (the line under the
+        period’s name): in the warm ages the forests spread towards the poles, in the cold ones tundra comes in around them. <b>Trees stop with height</b>: they cannot grow where the growing season averages
+        less than about 6–7 °C. Today that line is about 4,000 m up near the equator and falls to the sea at about 70°
+        north and south. On a warmer Earth it is drawn higher, on a colder one lower: about 160 m for each degree of the world’s average near
+        the equator, and more towards the poles, because they warm and cool more than the average does (the globe takes two and a half times
+        as much at the poles). So in the warm ages, like the Jurassic, forests reach the poles at sea level, as fossil forests found near them
+        show, and only high ground there is bare; in the cold ages the line comes down to the sea far from the poles. A rule of thumb, not a
+        map ({cite(GLOBE.climate.papers.land)}). Above it the forest or grass gives way to alpine meadow, and higher still to bare rock. For the last few thousand years they are today’s measured climates instead (Rubel et al. 2017), their borders softened:
         on the ground they are tens of kilometres wide, not lines. Two moments have the evidence of their own time instead, as on the atlas’s
         map. From 11,500 to 5,500 years ago the Sahara and Arabia are green: grassland, savanna and wetlands, as pollen and old lake beds put
         them 6,000 years ago (Hoelzmann et al. 1998). How green is argued over: one review finds a paler, patchier green (Quade et al. 2018).

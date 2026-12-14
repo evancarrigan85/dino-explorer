@@ -12909,5 +12909,55 @@
 ],
 "first": "",
 "title_expected": "A world-wide study of high altitude treeline temperatures"
+},
+"rees2004": {
+"doi": "10.1086/424577",
+"title": "Late Jurassic Climates, Vegetation, and Dinosaur Distributions",
+"journal": "The Journal of Geology",
+"year": 2004,
+"authors": [
+"Rees",
+"Noto",
+"Parrish",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:landcover"
+],
+"first": "",
+"title_expected": "Late Jurassic climates, vegetation, and dinosaur distributions"
+},
+"spicer1990": {
+"doi": "10.1016/0169-5347(90)90081-n",
+"title": "Climate change and the evolution of high-latitude terrestrial vegetation and floras",
+"journal": "Trends in Ecology &amp; Evolution",
+"year": 1990,
+"authors": [
+"Spicer",
+"Chapman"
+],
+"type": "journal-article",
+"targets": [
+"m:landcover"
+],
+"first": "",
+"title_expected": "Climate change and the evolution of high-latitude terrestrial vegetation and floras"
+},
+"holland2003": {
+"doi": "10.1007/s00382-003-0332-6",
+"title": "Polar amplification of climate change in coupled models",
+"journal": "Climate Dynamics",
+"year": 2003,
+"authors": [
+"Holland",
+"Bitz"
+],
+"type": "journal-article",
+"targets": [
+"m:landcover"
+],
+"first": "",
+"title_expected": "Polar amplification of climate change in coupled models"
 }
 }
