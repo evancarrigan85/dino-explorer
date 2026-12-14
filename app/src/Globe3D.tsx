@@ -18,6 +18,7 @@ import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
 import type { Site } from './types';
 import type { PaintedEvent } from './EventsView';
+import { authors } from './cite';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -55,7 +56,7 @@ interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: numb
 
 // the atlas's own names and places: continents and oceans of each age, the painted places (a fossil site, a real place in each
 // period, how a landscape was made) and every great eruption and impact, each with its papers — all carried on their plates
-interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; n: number; y: number; t: string; d: string }[] }
+interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; b?: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
   superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']>;
   climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; land: Paper[]; pangaea: Paper[] } } };
@@ -144,7 +145,7 @@ const peopleWords = (n: number) => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocal
 const ordinal = (k: number) => k + (['th', 'st', 'nd', 'rd'][k % 10 > 3 || [11, 12, 13].includes(k % 100) ? 0 : k % 10]);
 const cityNow = (k: CityRaw, rank: number, papers: Paper[]): CityNow => { let peak: [number, number] = [0, 0]; for (const s of [k.C.c, k.C.m]) for (let i = 0; i < s.length; i += 2) if (s[i + 1] > peak[1]) peak = [s[i], s[i + 1]];
   return { name: k.name, today: k.name !== k.C.name ? k.C.name : null, pop: k.pop, lo: k.lo, hi: k.hi, year: k.year, at: k.at, sure: k.C.sure, rank, peak, papers }; };
-const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>);
+const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>);
 interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean; empires: boolean; cities: boolean;
   beliefs: boolean; routes: boolean; works: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
@@ -1769,7 +1770,7 @@ export function Globe3D() {
         <h2>{pick.spark.name}</h2>
         <p className="when">{pick.spark.kind === 'impact' ? 'An impact' : 'An eruption'} · {spanWords(pick.spark)}</p>
         <p>{pick.spark.note}</p>
-        <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}.</p>
+        <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}.</p>
       </>}
     </aside>}
     {climOpen && clim && clim.T != null && <aside className="g3-info g3-climcard" aria-live="polite">
@@ -1797,7 +1798,7 @@ export function Globe3D() {
       : info.cell < 0 ? <p>Open ocean. The plate model carries the continents and the seas near them; the deep ocean floor here is not on this map.</p> : <dl>
         <dt>Where it lay</dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}</dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
-        {info.lake && <><dt>Water</dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{r.a.split(',')[0]}{r.n > 1 ? ' et al.' : ''} {r.y}</a></span>)}</small></dd></>}
+        {info.lake && <><dt>Water</dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}</small></dd></>}
         {info.held && <><dt>Held by</dt><dd>{info.held.in.length ? info.held.in.map((h, j) => <span key={h.name}>{j ? ', ' : ''}<i className="g3-sw" style={{ background: h.color }} />{h.name}</span>)
           : `None of the ${info.held.of} empires and kingdoms on this atlas; other peoples and kingdoms lived here that it does not draw`}<small>A rough sketch of its lands at this date, not a surveyed border</small></dd></>}
         <dt>Its plate</dt><dd>Block {info.fam} of the model{info.cm != null && <>, moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</>}<small>Plate model, Merdith et al. 2021</small></dd>

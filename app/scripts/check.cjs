@@ -730,7 +730,7 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: in the age of Pangaea the land far from the sea is dry even near the equator; the land at the climate rocks agrees with them in every age; Arizona’s fossil forest stands in forest; belts of colour meet in patches, not a blur',
         ag.salt > 300 && ag.coal > 400 && ag.saltWet / ag.salt < 0.02 && ag.coalDry / ag.coal < 0.02 && pan && pan.n > 1500 && pan.rain < 0.45 && pan.dry > 0.2
         && sites && /^(forest|rainforest)$/.test(sites.petrified) && /^(scrub|desert)$/.test(sites.newark)
-        && belts.patches && belts.maps && belts.patches.mid < 0.85 * belts.maps.mid && /In the age of\s+Pangaea/.test(pAbout) && /Kutzbach/.test(pAbout) && /meet in patches/.test(pAbout),
+        && belts.patches && belts.maps && belts.patches.mid < 0.85 * belts.maps.mid && /In the age of\s+Pangaea/.test(pAbout) && /Kutzbach & Gallimore 1989/.test(pAbout) && /meeting in patches/.test(pAbout),
         JSON.stringify({ ag, pan, sites, belts })); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }

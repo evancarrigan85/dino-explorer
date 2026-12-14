@@ -11,6 +11,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Checked } from './Checked';
 import { when, type PaintedEvent } from './EventsView';
+import { authorList } from './cite';
 
 const reduce = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOLD = 6200, OPEN = 1500;           // ms on each beat; ms for the plate to rise and its light to come up
@@ -144,7 +145,7 @@ export function Plate({ e, onClose }: { e: PaintedEvent; onClose: () => void }) 
         <Checked c={e.check} />
         <p className="credit">Painted by AI ({e.model === 'gemini-3-pro-image' ? 'Google’s Gemini 3 Pro Image' : e.model}) in the manner of Charles R. Knight{e.beats ? ', composed from a brief that sets its story, light and viewpoint' : ''}{pano ? '; its centre was painted first, then widened to each side from the brief’s words for what lay there, each join checked by measure' : ''}, from the words above.</p>
         <details className="prompt"><summary>What the painter was asked</summary><div>{e.prompt}</div></details>
-        {e.papers.length > 0 && <><h3>The evidence</h3><ul className="papers">{e.papers.map(p => <li key={p.key}>{p.authors[0]}{p.authors.length > 1 ? ' et al.' : ''} ({p.year}). {p.title}. <i>{p.journal}</i>. <a href={'https://doi.org/' + p.doi} target="_blank" rel="noopener">doi:{p.doi}</a></li>)}</ul></>}
+        {e.papers.length > 0 && <><h3>The evidence</h3><ul className="papers">{e.papers.map(p => <li key={p.key}>{authorList(p.authors)} ({p.year}). {p.title}. <i>{p.journal}</i>. <a href={'https://doi.org/' + p.doi} target="_blank" rel="noopener">doi:{p.doi}</a></li>)}</ul></>}
       </aside>
     </div>
   </div>;

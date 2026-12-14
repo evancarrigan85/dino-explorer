@@ -5,8 +5,9 @@
 // the family through time. Nothing here is new evidence: it is the old page's cards, said the same way.
 import { Fragment, useState, type ReactNode, type CSSProperties } from 'react';
 import { timeWords } from './Home';
+import { authors } from './cite';
 
-export interface Paper { key: string; a: string; n: number; y: number; t: string; j: string; d: string }
+export interface Paper { key: string; a: string; b?: string; n: number; y: number; t: string; j: string; d: string }
 export interface Life {
   id: string; n: string; nick?: string; e: string; t: [number, number]; g: string; c: string; d: string; sz: string; hab?: string; l: string; f: string; k?: string; db?: string;
   tx?: string; dis?: string; s: [number, number, string][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
@@ -102,7 +103,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
       {!range && !x.hom && <> No dig site in this atlas’s copy of the Paleobiology Database lists it by name.</>}</p>}
     <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span></li>)}</ul>
     {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
-    {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{r.a}{r.n > 1 ? (r.n > 2 ? ' et al.' : ' & co.') : ''} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}
+    {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{authors(r.a, r.n, r.b)} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}
     {x.p && <p className="g3-note lf-credit">{lv === 2 ? <>This is the outline of a relative, <i>{x.p[6]}</i>: there is no free drawing of {x.n} itself yet. </> : lv === 1 ? <>This is one member of the group, <i>{x.p[6]}</i>. </> : null}
       Silhouette by <a href={'https://www.phylopic.org/images/' + x.p[7]} target="_blank" rel="noopener">{x.p[4] || 'an unnamed artist'}</a>{' '}
       (<a href={(LIC[x.p[5]] || LIC[0])[1]} target="_blank" rel="noopener">{(LIC[x.p[5]] || LIC[0])[0]}</a>), from PhyloPic.</p>}
@@ -221,7 +222,7 @@ export function TreeView({ tree, trees, all, t, sel, onTree, onPick, onBack, onC
       <span><i className="k-bar" />when its members lived, from {Math.round(B.max)} million years ago at the left to today at the right; the gold line is this moment</span><span>the number: its animals in this atlas · tap a branch to open it</span></div>
     {row(B.nodes[0])}
     <h3>Where the experts disagree</h3><p>{tree.debate}</p>
-    <h3>How we know</h3><ul className="lf-refs">{tree.papers.map(r => <li key={r.key}>{r.a}{r.n > 1 ? (r.n > 2 ? ' et al.' : ' & co.') : ''} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul>
+    <h3>How we know</h3><ul className="lf-refs">{tree.papers.map(r => <li key={r.key}>{authors(r.a, r.n, r.b)} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul>
     <p className="g3-note">A branch here is a group on this atlas’s cards; the time of each is worked out from the animals on it, not from every animal that ever lived in it.</p>
   </aside>;
 }
