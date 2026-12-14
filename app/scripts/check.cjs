@@ -7,6 +7,10 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', 
 let pass = 0, fail = 0;
 const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; console.log('  FAIL', name, extra); } };
 const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+// every painting the timeline bar can preview has its small copy (tools/build_thumbs.py), so a finger running past one fetches kilobytes, not a megabyte
+{ const want = [...require('../src/content/sites.json').filter(x => x.at && x.painting).map(x => x.painting.f), ...require('../src/content/events.json').filter(e => e.at && e.kind !== 'extinction').map(e => e.f)];
+  const miss = want.filter(f => !fs.existsSync(path.join(ROOT, 'painted', 'thumbs', path.basename(f))) || fs.statSync(path.join(ROOT, 'painted', 'thumbs', path.basename(f))).size > 40000);
+  ok('every painting on the timeline bar has a small copy (under 40 kB) for its preview', want.length > 10 && !miss.length, JSON.stringify(miss)); }
 srv.listen(0, '127.0.0.1', async () => {
   const url = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch({ args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
@@ -307,11 +311,61 @@ srv.listen(0, '127.0.0.1', async () => {
         return { top: Math.round((l.h - l.box[3]) / d), bot: Math.round((l.h - l.box[1]) / d), d: Math.round(2 * l.r / d), head: parseFloat(st.getPropertyValue('--g3-top')),
           foot: innerHeight - parseFloat(st.getPropertyValue('--g3-foot')), w: innerWidth }; });
       ok(dev + ': on a phone the Earth fills most of the width, below the title and above the time panel', lay.d >= 0.72 * lay.w && lay.top >= lay.head - 6 && lay.bot <= lay.foot + 6, JSON.stringify(lay)); }
-    // where the moments are: a wide screen short of height has them beside the dial's zoom, a phone above the dial
-    ok(dev + ': the living globe puts its moments where there is room (beside the dial’s zoom on a short wide screen, above the dial on a phone)', mob
-      ? await p.locator('.g3-time > .g3-moments').count() === 1 && await p.locator('.td-mid').count() === 0
-      : await p.locator('.td-zoom .td-mid .g3-moments.g3-inrow').count() === 1 && await p.locator('.g3-moments').count() === 1);
+    // where the moments are: a wide screen short of height has them beside the timeline bar's controls, a phone above the bar
+    ok(dev + ': the living globe puts its moments where there is room (beside the timeline bar’s controls on a short wide screen, above the bar on a phone)', mob
+      ? await p.locator('.g3-time > .g3-moments').count() === 1 && await p.locator('.ts-mid').count() === 0
+      : await p.locator('.ts-ctl .ts-mid .g3-moments.g3-inrow').count() === 1 && await p.locator('.g3-moments').count() === 1);
     ok(dev + ': the living globe offers the life of the moment', await p.locator('.g3-lifebtn').isVisible());
+    // the timeline bar (Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive”): all of Earth's history on one bar, the
+    // periods its chapters; it is the standard, says it is stretched, and puts each moment where its share of the bar says (66 million years ago
+    // at the start of the Age of Mammals' share, 0.555 of the way along); what has not happened yet is dimmed; the zooming dial is one tap away
+    { const tb = await p.evaluate(() => { const b = document.querySelector('.ts-bar'), r = b.getBoundingClientRect(), k = document.querySelector('.ts-knob').getBoundingClientRect(),
+          a = document.querySelector('.ts-ahead').getBoundingClientRect();
+        return { u: (k.left + k.width / 2 - r.left) / r.width, ahead: Math.abs(a.left - (k.left + k.width / 2)) < 2 && a.right >= r.right - 1, segs: document.querySelectorAll('.ts-seg').length,
+          eras: [...document.querySelectorAll('.ts-eras span')].map(e => e.textContent), on: document.querySelector('.ts-eras span.on')?.textContent,
+          scale: [...document.querySelectorAll('.ts-scale button')].map(x => x.textContent + ':' + x.getAttribute('aria-pressed')), swap: document.querySelector('.ts-ctl .g3-swap')?.textContent,
+          vt: b.getAttribute('aria-valuetext'), role: b.getAttribute('role'), dial: !!document.querySelector('.td-cv') }; });
+      ok(dev + ': the timeline bar is the standard: all of time on one bar, its periods as chapters, 66 million years ago where its share says, the rest of time dimmed, stretched and saying so, the zooming dial a tap away',
+        !tb.dial && tb.role === 'slider' && Math.abs(tb.u - 0.555) < 0.006 && tb.ahead && tb.segs === 16 && tb.eras.length === 6 && tb.eras[0] === 'Precambrian' && tb.on === 'Mesozoic'
+        && JSON.stringify(tb.scale) === JSON.stringify(['Stretched:true', 'True scale:false']) && tb.swap === 'Zoom dial' && tb.vt === '66 million years ago, Cretaceous', JSON.stringify(tb)); }
+    // a hand on the bar: dragging moves time (older to the left); slid up off the bar it moves slower, a tenth as fast at the most; letting go near a
+    // painting settles on it; the bubble over the hand names the moment, its period and its hour of Earth's day, with the painting it is near
+    { const bb = await p.locator('.ts-bar').boundingBox(), y = bb.y + bb.height / 2, kx = async () => p.evaluate(() => { const k = document.querySelector('.ts-knob').getBoundingClientRect(); return k.left + k.width / 2; });
+      const tNow = () => p.evaluate(() => +document.querySelector('.ts-bar').getAttribute('aria-valuenow')), x0 = await kx();
+      await p.mouse.move(x0, y); await p.mouse.down(); for (let i = 1; i <= 5; i++) await p.mouse.move(x0 - i * 8, y); await p.waitForTimeout(60); const t1 = await tNow(), dx1 = x0 - await kx();
+      for (let i = 1; i <= 5; i++) await p.mouse.move(x0 - 40, y - i * 40); await p.waitForTimeout(60); const bub = await p.locator('.ts-bub').innerText().catch(() => '');
+      const x2 = await kx(); await p.mouse.move(x0 - 140, y - 200); await p.waitForTimeout(60); const dx2 = x2 - await kx(); await p.mouse.up();
+      await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
+      // (the Permian painting, 285 million years ago: hovered, then let go of near it)
+      const pm = await p.evaluate(() => { const k = document.querySelector('.ts-mk.painting[data-label^="The Permian"]').getBoundingClientRect(); return k.left + k.width / 2; });
+      let hov = '';
+      if (!mob) { await p.mouse.move(pm, y); await p.waitForTimeout(200); hov = await p.evaluate(() => { const b = document.querySelector('.ts-bub'); return b ? b.innerText + ' | ' + (b.querySelector('img')?.getAttribute('src') || '') : ''; }); }
+      const k2 = await kx(); await p.mouse.move(k2, y); await p.mouse.down(); await p.mouse.move((k2 + pm) / 2, y); await p.mouse.move(pm, y); await p.mouse.up();   // (on a phone the Emeishan eruptions lie 6 px on: let go on the painting itself)
+      await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
+      const t3 = await tNow();
+      ok(dev + ': dragging the timeline bar moves time, older to the left, slower when the hand slides up (a tenth as fast), and the bubble says where and when',
+        t1 > 66 && Math.abs(dx1 - 40) < 3 && dx2 > 8 && dx2 < 14 && /million years ago/.test(bub) && /Earth’s history as one day: \d+:\d\d:\d\d pm/.test(bub) && /tenth/.test(bub), JSON.stringify({ t1, dx1, dx2, bub }));
+      ok(dev + ': letting go of the timeline bar near a painting settles on it' + (mob ? '' : ', and hovering shows it, small, with its time and period'), t3 === 285
+        && (mob || (/The Permian/.test(hov) && /285 million years ago/.test(hov) && /Permian/.test(hov) && /painted\/thumbs\/period-permian\.jpg$/.test(hov))), JSON.stringify({ t3, hov })); }
+    // true scale: the same bar as it really is, the share of each part said in words; the choice is kept on the device
+    { await p.click('.ts-scale button:nth-child(2)'); await p.waitForTimeout(900);
+      const tr = await p.evaluate(() => { const r = document.querySelector('.ts-bar').getBoundingClientRect(), k = document.querySelector('.ts-knob').getBoundingClientRect(),
+          cam = document.querySelector('.ts-seg[data-name="Cambrian"]').getBoundingClientRect();
+        return { u: (k.left + k.width / 2 - r.left) / r.width, t: +document.querySelector('.ts-bar').getAttribute('aria-valuenow'), cam: (cam.left - r.left) / r.width, words: document.querySelector('.ts-eras').innerText, kept: localStorage.getItem('beforeus.globe3d.truescale') }; });
+      await p.click('.ts-scale button:nth-child(1)'); await p.waitForTimeout(900);
+      ok(dev + ': “True scale” shows the bar as it really is (the Cambrian 88% of the way along) and says how thin the last parts are; the choice is kept on the device',
+        Math.abs(tr.u - (4567 - tr.t) / 4567) < 0.004 && Math.abs(tr.cam - 0.882) < 0.008 && /88% of the bar/.test(tr.words) && /last 1\.4%/.test(tr.words) && /1\/[\d,]+ of a pixel/.test(tr.words) && tr.kept === '1'
+        && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.truescale')) === '0', JSON.stringify(tr)); }
+    // the keys: End is today, Home the Earth's birth, Page Down the next chapter (from the Earth's birth, the Archean)
+    { const vn = () => p.evaluate(() => +document.querySelector('.ts-bar').getAttribute('aria-valuenow'));
+      await p.focus('.ts-bar'); await p.keyboard.press('End'); const e0 = await vn(); await p.keyboard.press('Home'); const e1 = await vn();
+      await p.keyboard.press('PageDown'); const e2 = await vn(), vt = await p.locator('.ts-bar').getAttribute('aria-valuetext');
+      ok(dev + ': the timeline bar answers the keys: End today, Home the Earth’s birth, Page Down the next chapter', e0 === 0 && e1 === 4567 && e2 > 4000 && e2 < 4031 && /Eoarchean/.test(vt || ''), JSON.stringify({ e0, e1, e2, vt })); }
+    // the zooming dial, one tap away and remembered on the device
+    await p.evaluate(() => { location.hash = '#/globe3d/66'; }); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+    await p.click('.ts-ctl .g3-swap'); await p.waitForTimeout(400);
+    ok(dev + ': “Zoom dial” swaps the timeline bar for the zooming dial, remembered on the device; the moments go with it', await p.locator('.td-cv').count() === 1 && await p.locator('.ts-bar').count() === 0
+      && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'ruler' && (mob ? await p.locator('.g3-time > .g3-moments').count() === 1 : await p.locator('.td-zoom .td-mid .g3-moments.g3-inrow').count() === 1));
     // the time dial: the ruler ends at today, with nothing drawn past it (no dark block), and where its bands run on past the dial's edge
     // they fade out there; on a phone the row of moments scrolls sideways and fades only at an edge that has more beyond it
     { const dl = await p.evaluate(() => { const c = document.querySelector('.td-cv'), g = c.getContext('2d'), k = c.width / c.clientWidth, y = Math.round(58 * k);
@@ -319,6 +373,8 @@ srv.listen(0, '127.0.0.1', async () => {
         let xn = -1; for (let x = w - 1; x > w * 0.5; x--) if (a(x) > 0) { xn = x; break; }
         return { past: a(Math.min(w - 2, xn + 6)), edge: a(1), inner: a(40), xn, w }; });
       ok(dev + ': the time dial ends at today with nothing drawn past it, and its bands fade at an edge where they run on', dl.xn > dl.w * 0.85 && dl.xn < dl.w - 8 && dl.past === 0 && dl.edge < dl.inner * 0.5, JSON.stringify(dl)); }
+    await p.click('.td-zoom .g3-swap'); await p.waitForTimeout(400);
+    ok(dev + ': “Timeline bar” brings the bar back', await p.locator('.ts-bar').count() === 1 && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'scrub');
     if (mob) { const ms = await p.evaluate(async () => { const r = document.querySelector('.g3-time > .g3-moments'), st = getComputedStyle(r), m = st.maskImage || st.webkitMaskImage;
         r.scrollLeft = 0; await new Promise(f => setTimeout(f, 150)); const c0 = r.className; r.scrollLeft = r.scrollWidth; await new Promise(f => setTimeout(f, 150));
         return { scrolls: r.scrollWidth > r.clientWidth, snap: st.scrollSnapType, m, c0, c1: r.className }; });
@@ -591,9 +647,10 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about) && /smaller than the maps’ one degree \(about 110 km\) is painted, not a map/.test(about) && /today’s coasts, carried on their plates, are not\s+touched/.test(about) && /None of it is evidence/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about) && /smaller than the maps’ one degree \(about 110 km\) is painted, not a map/.test(about) && /today’s coasts, carried on their plates, are not\s+touched/.test(about) && /None of it is evidence/.test(about) && /The timeline bar is stretched/.test(about) && /True scale/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
-      // the time dial: the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
+      // the time dial (the zooming one, a tap away): the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
+      await p.click('.ts-ctl .g3-swap'); await p.waitForTimeout(400);
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
       // the climate of the moment, under the period: 21,000 years ago much colder with the sea far down; 66 million years ago a little warmer, with seas on
       // the continents; its card charts the temperature through 540 million years and gives the papers for each part
@@ -633,6 +690,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const vt = await dial.getAttribute('aria-valuetext'), per1 = await p.locator('.g3-per').innerText();
       ok('the living globe: the time dial moves time by dragging (older to the left), zooms, and fits a period when one is tapped', dragged > 66 && sc0 !== sc1 && /years ago$/.test(vt || '') && per1.length > 2,
         JSON.stringify({ dragged, sc0, sc1, vt, per1 }));
+      await p.click('.td-zoom .g3-swap'); await p.waitForTimeout(400);
       // before the elevation maps: the plate model's land, flat; the Snowball Earths whole; before 1,800 million years ago only the sea, and words
       await p.locator('.g3-moments button', { hasText: 'Snowball Earth' }).click();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 700, null, { timeout: 240000 }).catch(() => {});
@@ -733,7 +791,10 @@ srv.listen(0, '127.0.0.1', async () => {
       // the painted fossil forest of Arizona stands in forest and Newark, by its salt, in dry ground; and where belts meet they meet in patches:
       // fewer pixels of a close view lie midway between its darkest and lightest than with the maps alone (with no patches it was 0.072 against
       // 0.073, with them 0.055; since the relief light of 13 Dec 2026 spreads every belt's brightness it is read from the ground's own colour,
-      // before light or a layer's tint: 0.076 against 0.094)
+      // before light or a layer's tint). Since 14 Dec it is the maps' own colours with no painted grain, patches off and on (`patches(2)`), in a
+      // window round the ground in view: with the grain the share moved either way from one window to the next (the shorter timeline bar moved
+      // the Earth and the old check failed), without it every place where belts meet shows it (Newark 0.113 → 0.082; Arizona, Australia, India
+      // a quarter fewer; one belt alone, no change)
       await at(215);
       const cellsAt = t => p.waitForFunction(t => !!window.WorldMap.globeCells(t), t, { timeout: 240000, polling: 500 }).catch(() => {});
       const ag = { salt: 0, saltWet: 0, coal: 0, coalDry: 0 };
@@ -755,7 +816,7 @@ srv.listen(0, '127.0.0.1', async () => {
         return { petrified: near(34.9, -109.8), newark: near(40.4, -74.5) }; });
       const nw = await p.evaluate(() => window.WorldMap.locate(window.WorldMap.attach(40.4, -74.5, 0), 215));
       await p.evaluate(ll => window.__globe3d.view(ll[1], ll[0], 1.6), nw); await p.waitForTimeout(3000);
-      const belts = await p.evaluate(() => { const g = window.__globe3d, k = g.octaves(), a = g.belts(); g.octaves(0); const b = g.belts(); g.octaves(k); return { patches: a, maps: b }; });
+      const belts = await p.evaluate(() => { const g = window.__globe3d, k = g.octaves(); g.octaves(0); const b = g.belts(); g.patches(2); const a = g.belts(); g.patches(1); g.octaves(k); return { patches: a, maps: b }; });
       await p.locator('.g3-about').click(); const pAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
       ok('the living globe: in the age of Pangaea the land far from the sea is dry even near the equator; the land at the climate rocks agrees with them in every age; Arizona’s fossil forest stands in forest; belts of colour meet in patches, not a blur',
         ag.salt > 300 && ag.coal > 400 && ag.saltWet / ag.salt < 0.02 && ag.coalDry / ag.coal < 0.02 && pan && pan.n > 1500 && pan.rain < 0.45 && pan.dry > 0.2

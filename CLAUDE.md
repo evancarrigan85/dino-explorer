@@ -431,6 +431,15 @@ builds, passes the checks and has been looked at.
   (Evan, 10 Dec 2026: a dotted line across the globe with a label every 100 Myr was “way too messy”); the card gives where it lay, the ground
   there then, and how far the plate has carried it since (the path's steps added up); any tapped
   place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
+  **The timeline bar** (`app/src/TimeScrub.tsx`; Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive … best in class”;
+  the standard, the zooming dial one tap away, `beforeus.globe3d.timebar`): all 4,567 Myr always on one bar, scrubbed like a video. The periods
+  are its chapters (the eons before the Cambrian); it is **stretched, and says so**: each great stretch has its share (`PIECES`: Precambrian 12%,
+  Paleozoic 19%, Mesozoic 24.5%, Age of Mammals 16.5%, Ice Age 14%, Holocene 14%), even inside it, the Ice Age's log so the last 100,000 years can
+  be found; `uOf`/`tOf` convert; “True scale” (`beforeus.globe3d.truescale`) morphs it to one scale and says how thin the last parts are. A hand
+  grabs the handle (or moves it there) and moves it by its own motion, slower the higher it slides above the bar (`SPEEDS`: a half, a quarter, a
+  tenth); letting go at full speed within a few pixels of a painting, eruption or impact settles on it; a bubble names the moment, its period, the
+  hour of Earth's history as one day (`dayClock`) and the painting near it (`painted/thumbs/`, from `tools/build_thumbs.py`; check.cjs holds each
+  under 40 kB); what has not happened yet is dimmed; keys: ←/→, Shift for fine, Page Up/Down a chapter, Home/End.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
   life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
@@ -483,9 +492,10 @@ builds, passes the checks and has been looked at.
   map”). **Belts meet in patches** (`crisp` in the ground's shader): the sketch's colours shaded into each other over a degree or more, a blur up
   close; where the colours round a point (four smooth reads 0.75° away) differ, it takes the darker or lighter of them, whichever its brightness lies
   nearer past a turned noise (`MB`, so no grid shows), never sharper than about a pixel (a far view unchanged), only with octaves on; costs ~14% of a
-  software frame. Hooks `grain()` (fine detail in the middle of a frame), `belts()` (the share of a frame's land pixels midway between its darkest and
-  lightest, read from the ground's own colour before light, `uLandOut` 2, since the relief light spreads every belt's brightness: over Newark
-  215 Ma 0.076 with patches, 0.094 the maps alone), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
+  software frame. Hooks `grain()` (fine detail in the middle of a frame), `belts()` (the share of the land pixels midway between their darkest and
+  lightest in a window round the ground in view, read from the ground's own colour before light, `uLandOut` 2), `patches(k)` (1 as drawn, 0 off,
+  2 the patches on the maps' own colours with no grain: the check compares that with `octaves(0)`, since the painted grain moves the share
+  either way from one window to the next; over Newark 215 Ma 0.082 against 0.113), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
   muddy”): the colours are chosen as they look, turned into light (`pow 2.2`), lit by the sun (wrapped a little round slopes) and the blue
   sky's fill, the sea mirroring the sky by Fresnel, only a faint sheen of sun far off and a sharp glitter only once the chop shows, then
   finished by a filmic curve (ACES, Narkowicz) and the screen's curve. Never add light after the curve, and never brighten a colour to

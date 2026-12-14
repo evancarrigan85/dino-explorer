@@ -693,3 +693,65 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3-laybtn, .g3-lifebtn, .g3-townbtn { font-size: 12.5px; padding: 3px 9px; min-height: 30px; }
   .g3-row .g3-about { font-size: 12.5px; padding: 3px 6px; min-height: 26px; }
 }
+
+/* the timeline bar (TimeScrub.tsx): all of Earth's history on one bar, scrubbed like a video. The periods are its chapters; the handle is
+   dragged (slide up for finer steps); a bubble over the hand names the moment; what has not happened yet is dimmed */
+.ts { position: relative; user-select: none; -webkit-user-select: none; }
+.ts-bar { position: relative; height: 42px; touch-action: none; cursor: pointer; outline: none; border-radius: 8px; margin: 0 9px; }
+.ts-bar:focus-visible { box-shadow: 0 0 0 2px rgba(243, 215, 156, 0.7); }
+.ts.dragging .ts-bar { cursor: grabbing; }
+.ts-marks { position: absolute; left: 0; right: 0; top: 2px; height: 12px; pointer-events: none; }
+.ts-mk { position: absolute; top: 2px; width: 7px; height: 7px; margin-left: -3.5px; background: #f3d79c; transform: rotate(45deg); border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(9, 13, 21, 0.9); }
+.ts-mk.volcano, .ts-mk.impact { border-radius: 50%; transform: none; width: 6px; height: 6px; margin-left: -3px; top: 2.5px; }
+.ts-mk.volcano { background: #ff7a3c; } .ts-mk.impact { background: #e8f2ff; }
+.ts-life { position: absolute; top: 1px; height: 9px; border-radius: 5px; background: rgba(126, 214, 140, 0.9); }
+.ts-track { position: absolute; left: 0; right: 0; top: 19px; height: 8px; transition: top .15s, height .15s; }
+.ts-bar:hover .ts-track, .ts.dragging .ts-track, .ts-bar:focus-visible .ts-track { top: 16px; height: 14px; }
+.ts-seg { position: absolute; top: 0; bottom: 0; border-radius: 2px; opacity: 0.82; }
+.ts-seg.on { opacity: 1; }
+.ts-veil { position: absolute; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(135deg, rgba(6, 9, 16, 0.42) 0 2px, transparent 2px 5px); }
+.ts-veil.far { background: repeating-linear-gradient(135deg, rgba(6, 9, 16, 0.7) 0 2.5px, transparent 2.5px 5px); }
+.ts-ahead { position: absolute; top: -1px; bottom: -1px; right: -1px; background: rgba(9, 13, 21, 0.58); pointer-events: none; }
+.ts-knob { position: absolute; top: 23px; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #f3d79c; pointer-events: none;
+  box-shadow: 0 0 0 3px rgba(9, 13, 21, 0.9), 0 0 14px rgba(243, 215, 156, 0.65); transition: transform .12s; }
+.ts-knob::before { content: ''; position: absolute; left: 8px; top: -21px; width: 2px; height: 14px; border-radius: 1px; background: rgba(243, 215, 156, 0.85); }
+.ts.dragging .ts-knob { transform: scale(1.25); }
+.ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras span {
+  transition: left .7s cubic-bezier(.2, .7, .2, 1), width .7s cubic-bezier(.2, .7, .2, 1); }
+.ts-eras { position: relative; height: 15px; margin: 0 9px; font: 10.5px/15px system-ui, sans-serif; color: rgba(240, 228, 200, 0.55); }
+.ts-eras span { position: absolute; top: 0; text-align: center; white-space: nowrap; }
+.ts-eras span.first { text-align: left; } .ts-eras span.last { text-align: right; }
+.ts-eras span.on { color: #f3d79c; }
+.ts-eras .ts-truth { position: static; display: block; white-space: normal; text-align: center; line-height: 1.35; color: rgba(240, 228, 200, 0.75); }
+.ts.true .ts-eras { height: auto; min-height: 15px; }
+.ts-ctl { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 11.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); }
+.ts-ctl .g3-play { width: 32px; height: 32px; }
+.ts-scale { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; overflow: hidden; flex: none; }
+.ts-scale button { font: 500 11.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.7); background: none; border: 0; padding: 0 9px; height: 26px; cursor: pointer; }
+.ts-scale button[aria-pressed=true] { background: rgba(214, 170, 92, 0.22); color: #f3d79c; }
+.ts-mid { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.ts-ctl .g3-swap { margin-left: auto; }
+.ts-mid + .g3-swap { margin-left: 0; }
+.g3-swap { flex: none; font: 500 11.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: none; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px;
+  padding: 0 9px; height: 26px; cursor: pointer; }
+.g3-swap:hover, .ts-scale button:hover { color: #fff6e2; border-color: rgba(214, 170, 92, 0.6); }
+.td-zoom .g3-swap { margin-left: 4px; font: 500 11.5px system-ui, sans-serif; min-width: 0; }
+/* the bubble over the hand: the moment in words, its period, the hour of Earth's day, and the painting it is near */
+.ts-bub { position: absolute; bottom: calc(100% - 2px); z-index: 7; box-sizing: border-box; padding: 8px 11px 9px; border-radius: 11px; pointer-events: none;
+  background: rgba(12, 17, 26, 0.97); border: 1px solid rgba(214, 170, 92, 0.45); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  display: flex; flex-direction: column; gap: 1px; font: 12px/1.35 system-ui, sans-serif; color: rgba(242, 234, 216, 0.75); }
+.ts-bub img { width: 100%; height: 78px; object-fit: cover; border-radius: 6px; margin-bottom: 5px; background: #1a2230; }
+.ts-bub b { font: 500 1.05rem/1.25 Georgia, serif; color: #fff4dc; }
+.ts-bub-per { font-weight: 600; font-size: 12.5px; }
+.ts-bub-snap { color: #f3d79c; font-weight: 600; }
+.ts-bub-note { font-style: italic; color: rgba(214, 190, 150, 0.8); }
+.ts-bub-day { color: rgba(242, 234, 216, 0.6); font-size: 11.5px; white-space: nowrap; }
+.ts-bub-day b { font: 600 11.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
+.ts-bub-speed { margin-top: 3px; align-self: flex-start; padding: 1px 7px; border-radius: 999px; background: rgba(214, 170, 92, 0.2); color: #f3d79c; font-size: 11px; }
+@media (max-width: 600px) {
+  .ts-bar { height: 40px; margin: 0 7px; }
+  .ts-eras { margin: 0 7px; font-size: 9.5px; }
+  .ts-ctl { margin-top: 4px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .ts-track, .ts-knob, .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras span { transition: none; } }
