@@ -339,8 +339,8 @@ srv.listen(0, '127.0.0.1', async () => {
       // (the Permian painting, 285 million years ago: hovered, then let go of near it)
       const pm = await p.evaluate(() => { const k = document.querySelector('.ts-mk.painting[data-label^="The Permian"]').getBoundingClientRect(); return k.left + k.width / 2; });
       let hov = '';
-      if (!mob) { await p.mouse.move(pm + 3, y); await p.waitForTimeout(200); hov = await p.evaluate(() => { const b = document.querySelector('.ts-bub'); return b ? b.innerText + ' | ' + (b.querySelector('img')?.getAttribute('src') || '') : ''; }); }
-      const k2 = await kx(); await p.mouse.move(k2, y); await p.mouse.down(); await p.mouse.move((k2 + pm + 4) / 2, y); await p.mouse.move(pm + 4, y); await p.mouse.up();
+      if (!mob) { await p.mouse.move(pm, y); await p.waitForTimeout(200); hov = await p.evaluate(() => { const b = document.querySelector('.ts-bub'); return b ? b.innerText + ' | ' + (b.querySelector('img')?.getAttribute('src') || '') : ''; }); }
+      const k2 = await kx(); await p.mouse.move(k2, y); await p.mouse.down(); await p.mouse.move((k2 + pm) / 2, y); await p.mouse.move(pm, y); await p.mouse.up();   // (on a phone the Emeishan eruptions lie 6 px on: let go on the painting itself)
       await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
       const t3 = await tNow();
       ok(dev + ': dragging the timeline bar moves time, older to the left, slower when the hand slides up (a tenth as fast), and the bubble says where and when',
@@ -351,10 +351,10 @@ srv.listen(0, '127.0.0.1', async () => {
     { await p.click('.ts-scale button:nth-child(2)'); await p.waitForTimeout(900);
       const tr = await p.evaluate(() => { const r = document.querySelector('.ts-bar').getBoundingClientRect(), k = document.querySelector('.ts-knob').getBoundingClientRect(),
           cam = document.querySelector('.ts-seg[data-name="Cambrian"]').getBoundingClientRect();
-        return { u: (k.left + k.width / 2 - r.left) / r.width, cam: (cam.left - r.left) / r.width, words: document.querySelector('.ts-eras').innerText, kept: localStorage.getItem('beforeus.globe3d.truescale') }; });
+        return { u: (k.left + k.width / 2 - r.left) / r.width, t: +document.querySelector('.ts-bar').getAttribute('aria-valuenow'), cam: (cam.left - r.left) / r.width, words: document.querySelector('.ts-eras').innerText, kept: localStorage.getItem('beforeus.globe3d.truescale') }; });
       await p.click('.ts-scale button:nth-child(1)'); await p.waitForTimeout(900);
       ok(dev + ': “True scale” shows the bar as it really is (the Cambrian 88% of the way along) and says how thin the last parts are; the choice is kept on the device',
-        Math.abs(tr.u - (4567 - 285) / 4567) < 0.004 && Math.abs(tr.cam - 0.882) < 0.008 && /88% of the bar/.test(tr.words) && /last 1\.4%/.test(tr.words) && /1\/[\d,]+ of a pixel/.test(tr.words) && tr.kept === '1'
+        Math.abs(tr.u - (4567 - tr.t) / 4567) < 0.004 && Math.abs(tr.cam - 0.882) < 0.008 && /88% of the bar/.test(tr.words) && /last 1\.4%/.test(tr.words) && /1\/[\d,]+ of a pixel/.test(tr.words) && tr.kept === '1'
         && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.truescale')) === '0', JSON.stringify(tr)); }
     // the keys: End is today, Home the Earth's birth, Page Down the next chapter (from the Earth's birth, the Archean)
     { const vn = () => p.evaluate(() => +document.querySelector('.ts-bar').getAttribute('aria-valuenow'));
