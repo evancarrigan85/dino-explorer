@@ -2123,8 +2123,7 @@ void main() {
     if (cls === 'ice') return [];
     if (cls === 'tundra') return t > 360 ? [] : ['tundra'];
     if (cls === 'bare') return ['rock'];
-    if (cls === 'moss') return ['moss'];
-    if (t > 420) return ['moss'];
+    if (cls === 'moss' || t > 420) return t > 420 ? ['moss'] : ['tuft'];   // (low growth by the water: before 420 Ma mosses, then small stemmed plants)
     if (t > 385) return ['tuft'];
     const grassy = cls === 'grassland', dry = cls === 'scrub' || grassy;
     if (dry) return t <= 20 && grassy ? ['grass', 'grass'] : t <= 66 ? ['shrub'] : t <= 300 ? ['shrub'] : ['tuft'];
@@ -2144,6 +2143,7 @@ void main() {
   const HX_ROCK = ['#3f8f4a', '#e3c477', '#1f5a2c', '#f4f8fb'];   // coal (wet forest), salt and desert crusts (dry), hot-wet clays, glacial rubble
   /* Everything per cell for time t: where it is (plate model), how high (elevation maps, blended between the two either side,
      with the Ice Age sea level), how far from the sea it lay (for how dry its interior was) and what it looked like. */
+  const TREES_MA = 385;                                  // the oldest fossil forest (content/eras.json `trees`; app/scripts/check.cjs holds them equal)
   function hxState(t) {
     const g = hxGrid(); if (!g) return null;
     const step = TER.have.step, x = Math.max(0, Math.min(TER.have.stages - 1.0001, t / step)), sA = Math.floor(x), sB = Math.min(TER.have.stages - 1, sA + 1), f = x - sA;
@@ -2194,6 +2194,18 @@ void main() {
       let d = Math.min(D[k], D[y * RW + xn] + w); if (yn < RH) d = Math.min(d, D[yn * RW + x0] + 1, D[yn * RW + xp] + 1.2, D[yn * RW + xn] + 1.2);
       D[k] = d;
     }
+    // the climate rocks of the age (ROCKS, Boucot, Chen & Scotese 2013), where there are any: the land within about 400 km of one leans
+    // towards what it says, coal (swamps) and bauxite, laterite and kaolin (hot, wet weathering) wetter, salt and desert crusts drier, stones
+    // left or dropped by ice colder. Measured on today's globe, so the evidence rides its plate with the land beside it
+    const RK = HX.RK || (HX.RK = new Float32Array(n * 4)); RK.fill(0); let rkN = 0;
+    if (typeof ROCKS !== 'undefined') for (let j = 0; j < ROCKS.length; j += 5) {
+      if (!(ROCKS[j + 3] >= t && ROCKS[j + 4] <= t)) continue;
+      const k = ROCKS[j], la = ROCKS[j + 1] * ROCK_CELL, lo = ROCKS[j + 2] * ROCK_CELL, c = Math.max(0.2, Math.cos(la * D2R)), rx = Math.ceil(4 / c); rkN++;
+      for (let dy = -4; dy <= 4; dy++) { const yy = la + dy; if (yy < -90 || yy > 90) continue;
+        for (let dx = -rx; dx <= rx; dx++) { const q = dy * dy + (dx * c) * (dx * c); if (q > 16) continue;
+          const p = hxCellOf(yy, lo + dx); if (p < 0) continue; const w = Math.exp(-q / 6); if (w > RK[p * 4 + k]) RK[p * 4 + k] = w; } }
+    }
+    HX.rkN = rkN;
     const Bm = biomeOf(t), look = HX.look || (HX.look = new Array(n));
     for (let i = 0; i < n; i++) {
       const e = E[i]; if (e !== e) { look[i] = null; continue; }
@@ -2202,16 +2214,24 @@ void main() {
       const sh = Bm.warm * 4, a = Math.max(0, Math.min(90, Math.abs(PLAT[i]) + (g.N3[i] - 0.5) * 16 + (rnd(i, 3) - 0.5) * 3));   // the same sketch as the painted land
       const wetTrop = 1 - smooth(9 + sh, 16 + sh, a), bdv = (a - 24 - sh * 0.8) / (7 + Bm.warm * 2), dryBelt = Math.exp(-bdv * bdv);
       const cold = smooth(55 + Bm.warm * 16, 72 + Bm.warm * 16, a), I = smooth(4, 14, dist), coast = 1 - smooth(1.5, 5, dist);
-      const d = Math.max(0, Math.min(1, dryBelt * Bm.arid + I * Bm.cont * (1 - wetTrop) * 0.9 - coast * 0.22 - wetTrop * 0.3 + (g.N1[i] - 0.5) * 0.34 + (g.N2[i] - 0.5) * 0.22 + (rnd(i, 7) - 0.5) * 0.08));
+      let d = Math.max(0, Math.min(1, dryBelt * Bm.arid + I * Bm.cont * (1 - wetTrop) * 0.9 - coast * 0.22 - wetTrop * 0.3 + (g.N1[i] - 0.5) * 0.34 + (g.N2[i] - 0.5) * 0.22 + (rnd(i, 7) - 0.5) * 0.08));
+      const rWet = Math.min(1, RK[i * 4] + RK[i * 4 + 2]), rDry = RK[i * 4 + 1], rIce = RK[i * 4 + 3], rHot = RK[i * 4 + 2];
+      // (beside salt the land is scrub, or desert where the sketch was dry already; beside coal or bauxite it is forest; pushed, not set, so the
+      // edge of a rock's reach wanders with the sketch's own patches instead of drawing a ring)
+      if (rDry > 0 || rWet > 0) d = Math.max(0, Math.min(1, d + 0.36 * rDry * (1 - 0.6 * rWet) - 0.4 * rWet * (1 - 0.6 * rDry)));
       const ge = Math.max(0, Math.min(1, Bm.green * (1 + coast * 0.7 * (1 - Bm.green)) - I * 0.4 * (1 - Bm.green)));
       let cls;
       if (ge < 0.35) cls = ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
       else if (d > 0.62) cls = 'desert';
       else if (d > 0.38) cls = Bm.grass > 0.5 ? 'grassland' : 'scrub';
-      else if (cold > 0.55) cls = Bm.icy > 0.5 ? 'tundra' : 'boreal';
-      else if (cold > 0.2 || a > 48) cls = 'boreal';
+      else if (rIce > 0.45 && rIce > rHot) cls = 'tundra';
+      else if (cold > 0.55 && rHot < 0.5) cls = Bm.icy > 0.5 ? 'tundra' : 'boreal';
+      else if ((cold > 0.2 || a > 48) && rHot < 0.5) cls = 'boreal';
       else if (wetTrop > 0.5) cls = Bm.lush && e < 300 ? 'swamp' : 'rainforest';
       else cls = 'forest';
+      // no trees before the oldest fossil forest, 385 million years ago (Gilboa: content/eras.json `trees`, Stein et al. 2007): the first plants
+      // on land were small and kept near water, so the green is low growth where it is wet and the rest is bare
+      if (t > TREES_MA && ge >= 0.35 && cls !== 'desert' && cls !== 'tundra') cls = d > 0.38 ? 'bare' : 'moss';
       look[i] = cls;
     }
     HX.t = t; HX.sl = sl;
@@ -3847,7 +3867,7 @@ void main() {
 
   // ── public API ─────────────────────────────────────────────────────
   Object.assign(api, {
-    MAXT, attach, locate, seaLevel,
+    MAXT, TREES_MA, attach, locate, seaLevel,
     // carry any point (a pole, say) with the plate an attached place rides: [lon, lat] at time t, or null
     carry(a, lat, lon, t) { return a ? locate({ f: a.f, v: toXYZ(lat, lon), lat, lon }, t) : null; },
     /* For the living globe (app/src/Globe3D.tsx), which draws this map's own evidence in 3D and adds nothing to it:

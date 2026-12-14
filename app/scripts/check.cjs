@@ -674,6 +674,30 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe 90 million years ago: the coasts the maps of the time draw over Europe take painted bays and headlands; today’s coasts are never moved',
         c90.n > 1000 && c90.sea > 0.2 && c90.flip > 0.005 && c90.flip < 0.06 && c0.n > 1000 && c0.flip < 0.0005 && /where they clearly\s+disagree with today’s coast/.test(cAbout),
         JSON.stringify({ c90, c0 })); }
+    // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
+    // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million
+    // years ago, in the warm Jurassic, the land poleward of 60° is forest, tundra only near the stones dropped by ice in north-east Siberia; 300
+    // million years ago, in the Late Paleozoic ice age, tundra comes in; the Morrison country, ringed by salt and desert crusts, is dry; the
+    // lowlands near the Jurassic North Pole are green (the poles warm more than the average, so the treeline does not come down to the sea there),
+    // and the pole itself is the maps' low ground, not a hole of deep sea
+    if (!mob) { const at = async t => { await p.goto(url + '#/globe3d/' + t);
+        await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {}); };
+      const polar = t => p.evaluate(t => { const c = window.WorldMap.globeCells(t); if (!c) return null; let n = 0, tu = 0, mo = null, trees = 0, low = 0;
+        for (let i = 0; i < c.n; i++) { const k = c.look[i]; if (/^(forest|rainforest|boreal|swamp)$/.test(k)) trees++; if (k === 'moss') low++;
+          if (c.LA[i] === 38 && Math.abs(c.LO[i] + 104) < 1) mo = k; if (!(c.E[i] >= 0) || Math.abs(Math.asin(c.P[i * 3 + 2])) < Math.PI / 3) continue; n++; if (k === 'tundra') tu++; }
+        return { n, tundra: +(tu / Math.max(1, n)).toFixed(3), morrison: mo, trees, low, TREES: window.WorldMap.TREES_MA }; }, t);
+      await at(150); const j = await polar(150);
+      const jg = await p.evaluate(() => { const g = window.__globe3d, pole = [0, 60, 120, 180, 240, 300].map(lo => Math.round(g.ground(89.9, lo - 180).h)); let low = 0, green = 0;
+        for (let la = 78; la <= 88; la += 2) for (let lo = -180; lo < 180; lo += 10) { const q = g.ground(la, lo); if (q.h > 0 && q.h < 300) { low++; if (q.c[1] > q.c[0] + 10) green++; } }
+        return { pole, low, green }; });
+      await at(300); const c300 = await polar(300); await at(400); const c400 = await polar(400);
+      const firstTrees = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'content', 'eras.json'), 'utf8')).things.find(x => x.id === 'trees').first;
+      await p.locator('.g3-about').click(); const rAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
+      ok('the living globe: the land’s colours follow the warmth of their age and the climate rocks of the time — the Jurassic poles forested to their lowlands, the Morrison country dry, tundra in the Late Paleozoic ice age, no forest before the oldest fossil forest; no hole at the pole',
+        j && j.n > 2000 && j.tundra < 0.15 && /^(scrub|desert)$/.test(j.morrison) && c300 && c300.tundra > 0.3 && c300.trees > 1000 && c400 && c400.trees === 0 && c400.low > 500
+        && c400.TREES === firstTrees && jg.low > 20 && jg.green >= 0.6 * jg.low
+        && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout),
+        JSON.stringify({ j, c300, c400, firstTrees, jg })); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the

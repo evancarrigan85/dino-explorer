@@ -37,7 +37,7 @@ const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }
 // land before recorded history: the atlas's sketch of climate belts (engine hxState), in the colours of land seen from space
 const LOOK: Record<string, [number, number, number]> = {
   rainforest: [30, 68, 32], swamp: [38, 64, 40], forest: [54, 88, 42], boreal: [44, 70, 48], tundra: [124, 120, 100],
-  grassland: [152, 146, 86], scrub: [168, 146, 102], desert: [216, 182, 126], bare: [140, 114, 90], moss: [100, 110, 78], ice: [238, 242, 244],
+  grassland: [152, 146, 86], scrub: [146, 134, 90], desert: [216, 182, 126], bare: [140, 114, 90], moss: [100, 110, 78], ice: [238, 242, 244],
   alpine: [112, 110, 90], rock: [116, 108, 100],
 };
 // today's landscapes from measured climate (Köppen–Geiger, Rubel et al. 2017; tools/build_landcover.py), recorded history only
@@ -1550,7 +1550,10 @@ export function Globe3D() {
         that is still there today keeps the maps’ own heights.</p>
       <p><b>The colours of the land</b> are a sketch: belts of forest, grassland and desert by latitude and distance from the sea, as on the
         atlas’s map, blended over a hundred kilometres or so. They move with the world’s average warmth of the moment (the line under the
-        period’s name): in the warm ages the forests spread towards the poles, in the cold ones tundra comes in around them. <b>Trees stop with height</b>: they cannot grow where the growing season averages
+        period’s name): in the warm ages the forests spread towards the poles, in the cold ones tundra comes in around them. Where the rocks
+        of the time record their climate, the colours follow the rocks (see <b>Climate rocks</b>, below). There are no forests before the oldest
+        fossil forest, 385 million years ago: before then the first plants on land were small and kept near water, so the land is drawn with a low
+        green where it was wet and bare elsewhere, and before about 470 million years ago it is bare rock. <b>Trees stop with height</b>: they cannot grow where the growing season averages
         less than about 6–7 °C. Today that line is about 4,000 m up near the equator and falls to the sea at about 70°
         north and south. On a warmer Earth it is drawn higher, on a colder one lower: about 160 m for each degree of the world’s average near
         the equator, and more towards the poles, because they warm and cool more than the average does (the globe takes two and a half times
@@ -1614,8 +1617,9 @@ export function Globe3D() {
       <p><b>Climate rocks</b> are rocks that form in only one kind of climate: coal where swampy forests grew, salt and desert crusts where it
         was dry, bauxite, laterite and kaolin clays where it was hot and wet, and rubble dropped by glaciers where there was ice. Boucot, Chen and
         Scotese (2013) gathered them from thousands of sites; each square of this layer is about 2° across, tied to its plate at the middle of its age
-        and carried to where it lay. They are evidence, where the colours of the land are a sketch by latitude: where the two disagree, the rocks are
-        the better guide. A tapped place lists those within 600 km.</p>
+        and carried to where it lay. They are evidence, and the colours of the land lean on them: within about 400 km of one of the age,
+        coal or the hot, wet clays make the land forest, salt and desert crusts make it dry scrub (or desert, where the belts were dry already),
+        and rubble left by ice makes it tundra. Elsewhere the colours are a sketch by latitude. A tapped place lists the rocks within 600 km.</p>
       <p><b>The names</b> are the atlas map’s: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
         atlas’s paintings, each a real place at its own moment, and the great eruptions and impacts, each with the papers that date it.</p>
       <p><b>Life</b> is this atlas’s animal cards, the same as on its map: each pin is a place where an animal alive at this moment was found,
