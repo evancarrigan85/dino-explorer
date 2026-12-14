@@ -486,9 +486,23 @@ builds, passes the checks and has been looked at.
   software frame. Hooks `grain()` (fine detail in the middle of a frame), `belts()` (the share of a frame's pixels midway between its darkest and
   lightest: 0.055 with patches, 0.072 without, 0.073 the maps alone), `octaves(k)` (0: the maps alone), `landLL()`. **Light, worked out as light** (Evan, 9 Dec: “beautiful high quality not
   muddy”): the colours are chosen as they look, turned into light (`pow 2.2`), lit by the sun (wrapped a little round slopes) and the blue
-  sky's fill, the sea mirroring the sky by Fresnel, a broad soft sheen of sun far off and a sharp glitter only once the chop shows, then
+  sky's fill, the sea mirroring the sky by Fresnel, only a faint sheen of sun far off and a sharp glitter only once the chop shows, then
   finished by a filmic curve (ACES, Narkowicz) and the screen's curve. Never add light after the curve, and never brighten a colour to
-  make it read: lighten it in the palette (`LOOK`) or the sea's colours. **The time dial** ends at today with nothing drawn past it, and
+  make it read: lighten it in the palette (`LOOK`) or the sea's colours. **Drawn as the atlas draws** (Evan, 13 Dec 2026, from a phone: “when you
+  take it as a whole, it doesn't even stand a candle to the older style”; the older views won on an even light, crisp inked coasts, waterlines,
+  pale shelves and a calm steel-blue sea): the coast is the atlas map's own, `W.globeCoast(t, w, h)` (its `draw()`'s composition — today's coasts
+  carried, the seams, `sea.LC`/`LP` less `SP`, or before 405 Ma `lp` less `sea.M` plus `sea.L` — traced in plate carrée by swapping `proj`), one
+  opaque canvas, one texture unit: red the land, blue where the map of the time is in charge (`atlas`; only there the grain moves the coast,
+  `uCell` 0), green the distance to the coast for the waterlines (`waterDist`: an exact separable distance transform on a 2,048 grid, 1,024 on a
+  phone, east–west steps shrunk by latitude, stored as √(d / `WL_MAX`), 480 km; in the Ice Age the dry shelf counts as land). The shader draws the
+  atlas map's six waterlines (`WLD`/`WLA`, the same CSS pixels from the coast and inks as `WL` in `engine.js`, `uDpr`), a pale glow and a fine dark
+  ink line on the coast (from the field when far, the mask's own edge when close). **The light comes from just over the viewer's shoulder**
+  (`uSun`, about 30° off the line of sight, so no night side) and the relief is shaded by a second light from the upper left (`uRelL`), as a
+  printed map is, whichever way the globe turns; the sea is the atlas's steel blue, pale over the shelves. Hooks `coast(lat, lon)` (`atlas`,
+  `wlKm`, `km`), `light()` (the disc's 3 × 3 mean brightness, its box). **On a phone** nothing over the globe has a `backdrop-filter` (iOS Safari
+  can paint ghosts where a blur sits over WebGL: Evan's screenshot showed a red swirl), the time panel is hidden with `visibility` under a card,
+  and under 600 px the title and controls are compact, so the Earth is most of the width (about 340 px on a 430 × 740 screen, from 250).
+  **The time dial** ends at today with nothing drawn past it, and
   fades its bands at an edge where they run on; on a phone the moments' row fades only at an edge with more beyond (`at-start`/`at-end`,
   `momEdges`) and snaps to a whole moment. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at
