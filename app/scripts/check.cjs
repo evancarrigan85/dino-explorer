@@ -776,15 +776,18 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
       const go = await p.locator('.g3-pick a.go').innerText().catch(() => '');
       await p.emulateMedia({ reducedMotion: 'no-preference' });
+      // (how close the camera had come when the address changed, noted as it changes: a frame drawn in software can take long enough for the
+      // whole glide to end between two questions from here, Dec 2026)
+      await p.evaluate(() => { window.__hc = null; addEventListener('hashchange', () => { if (!window.__hc) window.__hc = { hash: location.hash, dist: window.__globe3d.dist() }; }); });
       await p.locator('.g3-pick a.go').click().catch(() => {});
-      const st = await p.evaluate(() => window.__globe3d.stepping()), hash0 = await p.evaluate(() => location.hash);
+      const st = await p.evaluate(() => window.__globe3d.stepping());
       const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
       await p.waitForTimeout(1200);
-      const hash = await p.evaluate(() => location.hash);
+      const hash = await p.evaluate(() => location.hash), hc = await p.evaluate(() => window.__hc);
       ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
-        /Step into it/.test(go) && st === 'kemkem' && hash0 === '#/globe3d/97' && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
-          && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hash0, d0, d1, hash }));
+        /Step into it/.test(go) && st === 'kemkem' && hc && hc.hash === '#/site/kemkem/from-globe3d' && hc.dist < 1.6 && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
+          && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hc, d0, d1, hash }));
       await p.emulateMedia({ reducedMotion: 'reduce' });
       await p.locator('.bar .back').click().catch(() => {});
       const back = await p.waitForFunction(() => location.hash === '#/globe3d/97' && document.querySelector('.g3 .g3-host canvas'), null, { timeout: 120000 }).then(() => true, () => false);
