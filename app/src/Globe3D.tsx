@@ -857,6 +857,7 @@ void main() {
   vec3 sn = up;
   if (top > 643.0 && land < 1.0) { vec4 c = vnd(p * 520.0 + 8.0); vec3 cg = c.yzw - up * dot(c.yzw, up); sn = normalize(up + cg * 0.03 * smoothstep(643.0, 1286.0, top)); }
   // the plate layer: each block of the model in its own colour (where a block is), a bright seam where two meet
+  vec3 groundB = ground;   // (the belts as painted, before any layer's tint: belts())
   vec4 pl = mix(texture(uPl0, uv), texture(uPl1, uv), uMix); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
   vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
   ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
@@ -902,7 +903,7 @@ void main() {
   col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 0.88);   // (the curve deepens colours; a little less, so they stay natural)
   o = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
   if (uLandOut > 0.5) o = vec4(vec3(step(0.5, land0)), 1.0);   // (for the checks: land white, sea black, landMask())
-  if (uLandOut > 1.5) o = vec4(clamp(ground, 0.0, 1.0) * step(0.5, land0), 1.0);   // (and the ground's own colour before any light, belts())
+  if (uLandOut > 1.5) o = vec4(clamp(groundB, 0.0, 1.0) * step(0.5, land0), 1.0);   // (and the ground's own colour before any light or layer's tint, belts())
 }`;
 
 // where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area

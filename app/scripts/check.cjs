@@ -732,7 +732,8 @@ srv.listen(0, '127.0.0.1', async () => {
       // six ages the land at the climate rocks agrees with them (salt on rainforest or swamp, or coal on desert, under 2%: it was 22% for salt);
       // the painted fossil forest of Arizona stands in forest and Newark, by its salt, in dry ground; and where belts meet they meet in patches:
       // fewer pixels of a close view lie midway between its darkest and lightest than with the maps alone (with no patches it was 0.072 against
-      // 0.073, with them 0.055)
+      // 0.073, with them 0.055; since the relief light of 13 Dec 2026 spreads every belt's brightness it is read from the ground's own colour,
+      // before light or a layer's tint: 0.076 against 0.094)
       await at(215);
       const cellsAt = t => p.waitForFunction(t => !!window.WorldMap.globeCells(t), t, { timeout: 240000, polling: 500 }).catch(() => {});
       const ag = { salt: 0, saltWet: 0, coal: 0, coalDry: 0 };
