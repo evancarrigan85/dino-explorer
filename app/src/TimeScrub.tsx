@@ -158,15 +158,15 @@ export function TimeScrub({ t, onScrub, marks, lead, extra, swap }: Props) {
       aria-valuemin={0} aria-valuemax={T_MAX} aria-valuenow={+t.toFixed(4)} aria-valuetext={timeWords(t) + (periodAt(t) ? ', ' + periodAt(t)!.name : '')}
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onKeyDown={onKey}>
       <div className="ts-marks">
-        {life && <i className="ts-life" title={life.label} style={{ left: pct(uOf(life.t, truth)), width: `max(4px, ${pct(uOf(life.to ?? life.t, truth) - uOf(life.t, truth))})` }} />}
-        {pts.map((m, i) => <i key={i} className={'ts-mk ' + m.kind} title={m.label} style={{ left: pct(uOf(m.t, truth)) }} />)}
+        {life && <i className="ts-life" style={{ left: pct(uOf(life.t, truth)), width: `max(4px, ${pct(uOf(life.to ?? life.t, truth) - uOf(life.t, truth))})` }} />}
+        {pts.map((m, i) => <i key={i} className={'ts-mk ' + m.kind} data-label={m.label} style={{ left: pct(uOf(m.t, truth)) }} />)}
       </div>
       <div className="ts-track">
         {CHAPTERS.map(c => { const a = uOf(c.start, truth), b = uOf(c.end, truth), first = PIECES.some(p => p.a === c.start), last = PIECES.some(p => p.b === c.end);
-          return <i key={c.name} className={'ts-seg' + (t <= c.start && t >= c.end ? ' on' : '')} title={c.name}
+          return <i key={c.name} data-name={c.name} className={'ts-seg' + (t <= c.start && t >= c.end ? ' on' : '')}
             style={{ left: `calc(${pct(a)} + ${first ? 2 : 0.5}px)`, width: `max(0px, calc(${pct(b - a)} - ${(first ? 2 : 0.5) + (last ? 2 : 0.5)}px))`, background: c.color }} />; })}
-        <i className="ts-veil far" style={veil(T_MAX, 1800)} title="No map of the land: nobody knows where it was" />
-        <i className="ts-veil" style={veil(1800, 539)} title="The land without its heights: no elevation maps this far back" />
+        <i className="ts-veil far" style={veil(T_MAX, 1800)} />
+        <i className="ts-veil" style={veil(1800, 539)} />
         <i className="ts-ahead" style={{ left: pct(uNow) }} />
       </div>
       <i className="ts-knob" style={{ left: pct(uNow) }} />

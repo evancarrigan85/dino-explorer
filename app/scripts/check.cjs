@@ -337,7 +337,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const x2 = await kx(); await p.mouse.move(x0 - 140, y - 200); await p.waitForTimeout(60); const dx2 = x2 - await kx(); await p.mouse.up();
       await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
       // (the Permian painting, 285 million years ago: hovered, then let go of near it)
-      const pm = await p.evaluate(() => { const k = document.querySelector('.ts-mk.painting[title^="The Permian"]').getBoundingClientRect(); return k.left + k.width / 2; });
+      const pm = await p.evaluate(() => { const k = document.querySelector('.ts-mk.painting[data-label^="The Permian"]').getBoundingClientRect(); return k.left + k.width / 2; });
       let hov = '';
       if (!mob) { await p.mouse.move(pm + 3, y); await p.waitForTimeout(200); hov = await p.evaluate(() => { const b = document.querySelector('.ts-bub'); return b ? b.innerText + ' | ' + (b.querySelector('img')?.getAttribute('src') || '') : ''; }); }
       const k2 = await kx(); await p.mouse.move(k2, y); await p.mouse.down(); await p.mouse.move((k2 + pm + 4) / 2, y); await p.mouse.move(pm + 4, y); await p.mouse.up();
@@ -350,7 +350,7 @@ srv.listen(0, '127.0.0.1', async () => {
     // true scale: the same bar as it really is, the share of each part said in words; the choice is kept on the device
     { await p.click('.ts-scale button:nth-child(2)'); await p.waitForTimeout(900);
       const tr = await p.evaluate(() => { const r = document.querySelector('.ts-bar').getBoundingClientRect(), k = document.querySelector('.ts-knob').getBoundingClientRect(),
-          cam = [...document.querySelectorAll('.ts-seg')].find(e => e.title === 'Cambrian').getBoundingClientRect();
+          cam = document.querySelector('.ts-seg[data-name="Cambrian"]').getBoundingClientRect();
         return { u: (k.left + k.width / 2 - r.left) / r.width, cam: (cam.left - r.left) / r.width, words: document.querySelector('.ts-eras').innerText, kept: localStorage.getItem('beforeus.globe3d.truescale') }; });
       await p.click('.ts-scale button:nth-child(1)'); await p.waitForTimeout(900);
       ok(dev + ': “True scale” shows the bar as it really is (the Cambrian 88% of the way along) and says how thin the last parts are; the choice is kept on the device',

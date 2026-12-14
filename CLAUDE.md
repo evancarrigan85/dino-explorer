@@ -431,6 +431,15 @@ builds, passes the checks and has been looked at.
   (Evan, 10 Dec 2026: a dotted line across the globe with a label every 100 Myr was “way too messy”); the card gives where it lay, the ground
   there then, and how far the plate has carried it since (the path's steps added up); any tapped
   place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
+  **The timeline bar** (`app/src/TimeScrub.tsx`; Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive … best in class”;
+  the standard, the zooming dial one tap away, `beforeus.globe3d.timebar`): all 4,567 Myr always on one bar, scrubbed like a video. The periods
+  are its chapters (the eons before the Cambrian); it is **stretched, and says so**: each great stretch has its share (`PIECES`: Precambrian 12%,
+  Paleozoic 19%, Mesozoic 24.5%, Age of Mammals 16.5%, Ice Age 14%, Holocene 14%), even inside it, the Ice Age's log so the last 100,000 years can
+  be found; `uOf`/`tOf` convert; “True scale” (`beforeus.globe3d.truescale`) morphs it to one scale and says how thin the last parts are. A hand
+  grabs the handle (or moves it there) and moves it by its own motion, slower the higher it slides above the bar (`SPEEDS`: a half, a quarter, a
+  tenth); letting go at full speed within a few pixels of a painting, eruption or impact settles on it; a bubble names the moment, its period, the
+  hour of Earth's history as one day (`dayClock`) and the painting near it (`painted/thumbs/`, from `tools/build_thumbs.py`; check.cjs holds each
+  under 40 kB); what has not happened yet is dimmed; keys: ←/→, Shift for fine, Page Up/Down a chapter, Home/End.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
   life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
