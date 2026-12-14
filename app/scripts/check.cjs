@@ -301,6 +301,12 @@ srv.listen(0, '127.0.0.1', async () => {
     const pr = ready ? await p.evaluate(() => window.__globe3d.probe()) : null;
     ok(dev + ': the living globe draws the Earth 66 million years ago, lit, in the space between the title and the controls', ready && pr && pr.lit > 0.12 && pr.lit < 0.8 && pr.rgb && pr.rgb.some(v => v > 30),
       JSON.stringify(pr));
+    // on a phone the Earth has most of the screen (Evan, 13 Dec 2026, from a phone: “The main view for the 3d globe is pretty bad”; it had 250 px
+    // between a tall title and a tall time panel, and sat under the climate line): most of the width, below the title, above the time panel
+    if (mob && ready) { const lay = await p.evaluate(() => { const l = window.__globe3d.light(), d = window.devicePixelRatio, st = getComputedStyle(document.querySelector('.g3'));
+        return { top: Math.round((l.h - l.box[3]) / d), bot: Math.round((l.h - l.box[1]) / d), d: Math.round(2 * l.r / d), head: parseFloat(st.getPropertyValue('--g3-top')),
+          foot: innerHeight - parseFloat(st.getPropertyValue('--g3-foot')), w: innerWidth }; });
+      ok(dev + ': on a phone the Earth fills most of the width, below the title and above the time panel', lay.d >= 0.72 * lay.w && lay.top >= lay.head - 6 && lay.bot <= lay.foot + 6, JSON.stringify(lay)); }
     // where the moments are: a wide screen short of height has them beside the dial's zoom, a phone above the dial
     ok(dev + ': the living globe puts its moments where there is room (beside the dial’s zoom on a short wide screen, above the dial on a phone)', mob
       ? await p.locator('.g3-time > .g3-moments').count() === 1 && await p.locator('.td-mid').count() === 0
@@ -324,13 +330,15 @@ srv.listen(0, '127.0.0.1', async () => {
       return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks') }; });
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
+    ok(dev + ': nothing over the living globe is blurred through (iOS Safari can paint ghosts where a blur sits over a WebGL canvas: a red swirl on a phone, Dec 2026)',
+      await p.evaluate(() => [...document.querySelectorAll('.g3 *')].every(e => { const st = getComputedStyle(e); return (st.backdropFilter || 'none') === 'none' && (st.webkitBackdropFilter || 'none') === 'none'; })));
     ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));
     // an open card shares the screen (Evan, 8 Dec 2026: “pops cover too much”): on a phone it takes the time panel's place at the bottom and its
     // handle raises it; on a wide screen the globe moves out from under it; closing it brings the time panel back
     { const off0 = await p.evaluate(() => window.__globe3d.offset());
       await p.locator('.g3-lifebtn').click(); await p.waitForTimeout(800);
       const sh = await p.evaluate(() => { const r = document.querySelector('.g3-right').getBoundingClientRect(), ts = getComputedStyle(document.querySelector('.g3-time'));
-        return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, timeHidden: ts.opacity === '0' && ts.pointerEvents === 'none', off: window.__globe3d.offset() }; });
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, timeHidden: ts.opacity === '0' && ts.pointerEvents === 'none' && ts.visibility === 'hidden', off: window.__globe3d.offset() }; });
       if (mob) { await p.click('.g3-grip'); await p.waitForTimeout(300); sh.up = Math.round(await p.evaluate(() => document.querySelector('.g3-right').getBoundingClientRect().top)); }
       await p.locator('.g3-info.lf > .x').first().click(); await p.waitForTimeout(800);
       sh.back = await p.evaluate(() => getComputedStyle(document.querySelector('.g3-time')).opacity === '1' && !document.querySelector('.g3.carded')); sh.off1 = await p.evaluate(() => window.__globe3d.offset());
@@ -674,6 +682,27 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe 90 million years ago: the coasts the maps of the time draw over Europe take painted bays and headlands; today’s coasts are never moved',
         c90.n > 1000 && c90.sea > 0.2 && c90.flip > 0.005 && c90.flip < 0.06 && c0.n > 1000 && c0.flip < 0.0005 && /where they clearly\s+disagree with today’s coast/.test(cAbout),
         JSON.stringify({ c90, c0 })); }
+    // drawn as the atlas draws (Evan, 13 Dec 2026: “when you take it as a whole, it doesn't even stand a candle to the older style”): 120 million
+    // years ago the globe's coast is the atlas map's own (W.globeCoast), so where that map says sea or land, away from its coasts, the globe
+    // agrees; the waterlines' field is a true distance from the coast (never more than the way along the equator to the nearest land, the open
+    // Pacific at its far end); and the Earth is lit evenly, with no night side
+    if (!mob) { await p.goto(url + '#/globe3d/120');
+      await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 120, null, { timeout: 240000 }).catch(() => {});
+      await p.waitForFunction(() => window.WorldMap.seaAt(0, 20, 120) != null, null, { timeout: 120000 }).catch(() => {});
+      const at = await p.evaluate(() => { const W = window.WorldMap, g = window.__globe3d, t = 120; let n = 0, ag = 0;
+        for (let lat = -60; lat <= 75; lat += 4) for (let lon = -180; lon < 180; lon += 4) { const s = W.seaAt(lat, lon, t); if (s !== 'sea' && s !== 'land') continue;
+          if ([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([a, o]) => W.seaAt(lat + a, lon + o, t) !== s)) continue;
+          const ll = W.locate(W.attach(lat, lon, 0), t); if (!ll) continue; n++; if ((g.landAt(ll[1], ll[0]) > 0.5) === (s === 'land')) ag++; }
+        const q = []; for (let lon = -180; lon < 180; lon += 0.5) q.push([g.landAt(0, lon) > 0.5, g.coast(0, lon).km]);
+        let sea = 0, far = 0, band = 0, max = 0; const L = q.length;
+        for (let i = 0; i < L; i++) { if (q[i][0]) continue; sea++; let j = 1; while (j < L && !q[(i + j) % L][0] && !q[(i - j + L) % L][0]) j++;
+          if (q[i][1] > j * 0.5 * 111.2 + 60) far++; if (q[i][1] > 20 && q[i][1] < 400) band++; max = Math.max(max, q[i][1]); }
+        const li = g.light().cells, mid = [li[1], li[3], li[4], li[5], li[7]];
+        return { n, share: +(ag / Math.max(1, n)).toFixed(3), coast: g.coast(), sea, far, band, max, light: li, even: +(Math.min(...mid) / Math.max(...mid)).toFixed(2) }; });
+      await p.locator('.g3-about').click(); const aAbout = await p.locator('.g3-card').innerText(); await p.locator('.g3-about').click();
+      ok('the living globe 120 million years ago is drawn as the atlas map draws it: its coast agrees with the map’s sea and land, its waterlines lie at true distances from the coast, and it is lit evenly, with no night side',
+        at.n > 500 && at.share > 0.96 && at.coast && at.coast.atlas && at.sea > 100 && at.far === 0 && at.band > 10 && at.max === 480 && at.even >= 0.6
+        && /waterlines/.test(aAbout) && /over your shoulder/.test(aAbout), JSON.stringify(at)); }
     // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
     // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million
     // years ago, in the warm Jurassic, the land poleward of 60° is forest, tundra only near the stones dropped by ice in north-east Siberia; 300
@@ -703,7 +732,8 @@ srv.listen(0, '127.0.0.1', async () => {
       // six ages the land at the climate rocks agrees with them (salt on rainforest or swamp, or coal on desert, under 2%: it was 22% for salt);
       // the painted fossil forest of Arizona stands in forest and Newark, by its salt, in dry ground; and where belts meet they meet in patches:
       // fewer pixels of a close view lie midway between its darkest and lightest than with the maps alone (with no patches it was 0.072 against
-      // 0.073, with them 0.055)
+      // 0.073, with them 0.055; since the relief light of 13 Dec 2026 spreads every belt's brightness it is read from the ground's own colour,
+      // before light or a layer's tint: 0.076 against 0.094)
       await at(215);
       const cellsAt = t => p.waitForFunction(t => !!window.WorldMap.globeCells(t), t, { timeout: 240000, polling: 500 }).catch(() => {});
       const ag = { salt: 0, saltWet: 0, coal: 0, coalDry: 0 };
@@ -746,15 +776,18 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
       const go = await p.locator('.g3-pick a.go').innerText().catch(() => '');
       await p.emulateMedia({ reducedMotion: 'no-preference' });
+      // (how close the camera had come when the address changed, noted as it changes: a frame drawn in software can take long enough for the
+      // whole glide to end between two questions from here, Dec 2026)
+      await p.evaluate(() => { window.__hc = null; addEventListener('hashchange', () => { if (!window.__hc) window.__hc = { hash: location.hash, dist: window.__globe3d.dist() }; }); });
       await p.locator('.g3-pick a.go').click().catch(() => {});
-      const st = await p.evaluate(() => window.__globe3d.stepping()), hash0 = await p.evaluate(() => location.hash);
+      const st = await p.evaluate(() => window.__globe3d.stepping());
       const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
       await p.waitForTimeout(1200);
-      const hash = await p.evaluate(() => location.hash);
+      const hash = await p.evaluate(() => location.hash), hc = await p.evaluate(() => window.__hc);
       ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
-        /Step into it/.test(go) && st === 'kemkem' && hash0 === '#/globe3d/97' && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
-          && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hash0, d0, d1, hash }));
+        /Step into it/.test(go) && st === 'kemkem' && hc && hc.hash === '#/site/kemkem/from-globe3d' && hc.dist < 1.6 && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
+          && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hc, d0, d1, hash }));
       await p.emulateMedia({ reducedMotion: 'reduce' });
       await p.locator('.bar .back').click().catch(() => {});
       const back = await p.waitForFunction(() => location.hash === '#/globe3d/97' && document.querySelector('.g3 .g3-host canvas'), null, { timeout: 120000 }).then(() => true, () => false);
