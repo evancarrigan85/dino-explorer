@@ -1185,7 +1185,7 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
         out[t] = seen; }
       return out; });
     ok('hex map: a bare tile says there were no plants on land only before the first land plants, 470 million years ago',
-      Object.keys(bareT[480] || {}).join() === 'no plants on land yet' && Object.keys(bareT[400] || {}).length > 0 && !('no plants on land yet' in bareT[400]), JSON.stringify(bareT));
+      Object.keys(bareT[480] || {}).every(k => k === 'no plants on land yet' || k === 'dry') && 'no plants on land yet' in (bareT[480] || {}) && Object.keys(bareT[400] || {}).length > 0 && !('no plants on land yet' in bareT[400]), JSON.stringify(bareT));
     // this place through time (30 Nov): one tile from 540 million years ago to today
     const ps = await p.evaluate(async () => { closeFact(); setTime(95); const ll = WorldMap.locate(WorldMap.attach(31, -4, 95), 95); WorldMap.lookAtLL(...ll); WorldMap._draw();
       let s = null, T = null;            // the globe turns there first: wait until the place is on screen with its tile and finds

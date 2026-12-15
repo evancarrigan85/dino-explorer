@@ -489,6 +489,22 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe’s Ordovician: the first land plants spread over the wet coasts from their oldest spores over thirty million years; no tundra before the ice; the cap at its greatest over most of the stones the ice left',
         !!ord && ord.first === firstPlants && ord.moss[466] < 0.01 && ord.moss[458] > 0.02 && ord.moss[458] < 0.2 && ord.moss[450] > 0.2 && ord.moss[450] < 0.45 && ord.moss[440] > 0.4
         && ord.tu[466] === 0 && ord.tu[458] === 0 && ord.cap >= 48 && ord.n >= 20 && ord.inCap >= 18, JSON.stringify(ord));
+      // the Cambrian: before plants, dry land (where the sketch would put scrub or desert: the dry belts, beside the salt of the age) is sand, and so is
+      // dry ground the plants had not yet reached in the Devonian; it had all been the same bare brown, and nearly all the salt on land lay on it
+      const camb = await p.waitForFunction(() => { const W = window.WorldMap, out = { sand: {} };
+        for (const t of [500, 440, 380]) { const c = W.globeCells(t); if (!c) return null; let land = 0, sd = 0;
+          for (let i = 0; i < c.n; i++) { const k = c.look[i]; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue; land++; if (k === 'desert') sd++; }
+          out.sand[t] = +(sd / land).toFixed(3);
+          if (t === 500) { let sl = 0, sOn = 0, bl = 0, bOn = 0;
+            for (let j = 0; j < ROCKS.length; j += 5) { const kd = ROCKS[j]; if ((kd !== 1 && kd !== 2) || !(ROCKS[j + 3] >= t && ROCKS[j + 4] <= t)) continue;
+              const la = ROCKS[j + 1] * ROCK_CELL, lo = ROCKS[j + 2] * ROCK_CELL; let bi = -1, bd = 9;
+              for (let i = 0; i < c.n; i++) { const d = Math.abs(c.LA[i] - la) + Math.abs(c.LO[i] - lo) * Math.cos(la * Math.PI / 180); if (d < bd) { bd = d; bi = i; } }
+              const k = bi >= 0 ? c.look[bi] : null; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue;
+              if (kd === 1) { sl++; if (k === 'desert') sOn++; } else { bl++; if (k === 'desert') bOn++; } }
+            Object.assign(out, { saltLand: sl, saltSand: sOn, hotLand: bl, hotSand: bOn }); } }
+        return out; }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe’s Cambrian: dry land with no plants is sand, nearly all the salt on land lies on it, the land beside hot, wet clays is not; dry Devonian ground the plants had not reached is sand too',
+        !!camb && camb.sand[500] > 0.03 && camb.sand[500] < 0.25 && camb.saltLand >= 5 && camb.saltSand >= 0.8 * camb.saltLand && camb.hotSand === 0 && camb.sand[440] > 0.03 && camb.sand[380] > 0.03, JSON.stringify(camb));
       // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
       const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
@@ -902,7 +918,7 @@ srv.listen(0, '127.0.0.1', async () => {
         && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout)
         && /In the Permian the cap follows the stones/.test(rAbout) && /Montañez & Poulsen 2013/.test(rAbout) && /Fielding et al\. 2008/.test(rAbout)
         && /approximate extents\. At the end of the Ordovician, about 445 million years ago, a great ice sheet lay over North Africa/.test(rAbout) && /Le Heron & Dowdeswell 2009/.test(rAbout)
-        && /The first land plants/.test(rAbout) && /Rubinstein et al\. 2010/.test(rAbout) && /In the Silurian the cold that began late in the Ordovician lasted on/.test(rAbout) && /Grahn & Caputo 1992/.test(rAbout) && /Finnegan et al\. 2011/.test(rAbout) && /At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
+        && /The first land plants/.test(rAbout) && /Dry land with no plants/.test(rAbout) && /Rubinstein et al\. 2010/.test(rAbout) && /In the Silurian the cold that began late in the Ordovician lasted on/.test(rAbout) && /Grahn & Caputo 1992/.test(rAbout) && /Finnegan et al\. 2011/.test(rAbout) && /At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
         JSON.stringify({ j, c300, c400, firstTrees, jg }));
       // the age of Pangaea (Kutzbach & Gallimore 1989: dry, all year or for part of it, everywhere but its eastern coasts, its tropical western
       // coast and beyond 40°): 230 million years ago the land within 12° of the equator is no longer mostly rainforest (it was 60%, Dec 2026); across

@@ -494,7 +494,9 @@ builds, passes the checks and has been looked at.
   elsewhere, and cold ground `tundra` only beside the stones ice left, and only while the age has ice (`iceAge`: the sketch's cold rule had come in
   only where the greening passed its threshold, so 14% of the land flicked to tundra at 430 Ma; and the end-Ordovician stones, 470–444 Ma, had made
   it from 470); the first land plants (`LANDPLANTS_MA` 470, = `content/eras.json` `landplants`, Rubinstein et al. 2010) spread over the wet coasts
-  in patches over 30 Myr (`first`, the noise `N2`; it had been bare to about 458, then half the land low green within a few million years);
+  in patches over 30 Myr (`first`, the noise `N2`; it had been bare to about 458, then half the land low green within a few million years); dry
+  land with no plants (where the sketch would put scrub or desert, `d` > 0.38), and dry Devonian ground the forest has not reached, is `desert`, sand
+  (it had all been `bare`, and nearly all the salt on land lay on it);
   check.cjs holds both dates equal to the guardrails), then **the forest climbs from the shore** (Algeo & Scheckler 1998: only the seed plants, at the end of
   the Devonian, left the wet lowlands): its upper edge `HF` rises from the sea at 385 Ma to about 1,300 m at `SEEDS_MA` 359, slowly at first (over
   half the land by 375), dry ground's scrub 400 m behind it, a sketch of the pace; it had been moss to 385 and forest everywhere the next million years. **Trees stop with height** (`treeline`, `highGround`; Körner & Paulsen 2004, a rule of thumb said so on the page): ~4,000 m to

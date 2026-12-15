@@ -57,7 +57,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         the forest is drawn climbing from the shore, a little higher each million years, over half the land by 375 million years ago and all
         of it it could cover by 359, the dry ground last. The order is the fossils’; the pace is ours, a sketch. <b>The first land plants</b>, tiny and
         kept to wet ground, are known from their spores from about 470 million years ago ({cite(c.firstPlants)}): from then they are drawn spreading
-        over the wet coasts in patches for thirty million years, again at a pace of our own. Before that the land is bare rock. <b>Trees stop with height</b>: they cannot grow where the growing season averages
+        over the wet coasts in patches for thirty million years, again at a pace of our own. Before that the land is bare rock. <b>Dry land with no plants</b>, in the dry belts and beside
+        the salt of the time, is drawn as sand, and so is dry ground the plants had not yet reached; nearly all the salt on land lies on it. <b>Trees stop with height</b>: they cannot grow where the growing season averages
         less than about 6–7 °C. Today that line is about 4,000 m up near the equator and falls to the sea at about 70°
         north and south. On a warmer Earth it is drawn higher, on a colder one lower: about 160 m for each degree of the world’s average near
         the equator, and more towards the poles, because they warm and cool more than the average does (the globe takes two and a half times

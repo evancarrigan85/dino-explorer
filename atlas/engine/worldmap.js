@@ -2611,7 +2611,9 @@ void main() {
       // million years (`first`; a sketch of the pace, the patches a noise on today's globe so they ride their plate): it had been bare until the
       // greening passed a threshold about 458 Ma, and then half the land low green within a few million years
       const first = Math.max(0, Math.min(1, (LANDPLANTS_MA - t) / 30)), pat = g.N2[i] + (rnd(i, 13) - 0.5) * 0.15;
-      if (ge < 0.35) cls = rIce > 0.45 && rIce > rWet ? 'tundra' : coast > 0.5 && d <= 0.5 && pat < first * 0.85 ? 'moss' : 'bare';
+      // (and the dry land, where the sketch would put scrub or desert, in the dry belts and beside the salt of the age, is sand: with no plants
+      // to hold it the wind piles it into dunes; it had been the same bare brown as the wettest, and nearly all of the salt on land lay on it)
+      if (ge < 0.35) cls = rIce > 0.45 && rIce > rWet ? 'tundra' : d > 0.38 ? 'desert' : coast > 0.5 && d <= 0.5 && pat < first * 0.85 ? 'moss' : 'bare';
       else if (d > 0.62) cls = 'desert';
       else if (d > 0.38) cls = Bm.grass > 0.5 ? 'grassland' : 'scrub';
       else if (rIce > 0.45 && rIce > rHot && rIce > rWet) cls = 'tundra';     // the nearer of ice-dropped stones and coal weighs more, as salt and coal
@@ -2630,7 +2632,7 @@ void main() {
       if (t > SEEDS_MA && ge >= 0.35 && cls !== 'desert' && !(cls === 'tundra' && (t <= TREES_MA || rIce > 0.45))) {
         const up = e + (rnd(i, 11) - 0.5) * 200, HF = t > TREES_MA ? -Infinity : 1300 * Math.pow((TREES_MA - t) / (TREES_MA - SEEDS_MA), 1.5);   // the edge not a contour line
         const keep = /^(forest|rainforest|swamp|boreal)$/.test(cls) ? up < HF : /^(scrub|grassland)$/.test(cls) && up + 400 < HF;   // dry ground last
-        if (!keep) cls = d > 0.38 || up > UPLAND ? 'bare' : 'moss';
+        if (!keep) cls = d > 0.38 ? 'desert' : up > UPLAND ? 'bare' : 'moss';   // dry ground the plants have not reached is sand, as before them
       }
       look[i] = cls;
     }
