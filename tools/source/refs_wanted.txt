@@ -574,7 +574,7 @@ briggs1996 | Briggs | 1996 | Soft-bodied fossils from a Silurian volcaniclastic 
 brookfield2020 | Brookfield | 2020 | Myriapod divergence times differ between molecular clock and fossil evidence: U/Pb zircon ages of the earliest fossil millipede-bearing sediments and their significance | n:firstland
 dewey2003 | Dewey | 2003 | Changing Silurian-Devonian relative plate motion in the Caledonides: sinistral transpression to sinistral transtension | n:iapetus
 calner2005 | Calner | 2005 | A Late Silurian extinction event and anachronistic period | n:lau | 10.1130/g21185.1
-montanez2013 | Montañez | 2013 | The Late Paleozoic Ice Age: An Evolving Paradigm | n:lpia
+montanez2013 | Montañez | 2013 | The Late Paleozoic Ice Age: An Evolving Paradigm | n:lpia, m:ice
 pineiro2012 | Piñeiro | 2012 | Unusual environmental conditions preserve a Permian mesosaur-bearing Konservat-Lagerstätte from Uruguay | n:mesosaurus
 day2015 | Day | 2015 | When and how did the terrestrial mid-Permian mass extinction occur? Evidence from the tetrapod record of the Karoo Basin, South Africa | n:therapsids, n:capitanian
 wignall2009 | Wignall | 2009 | Volcanism, mass extinction, and carbon isotope fluctuations in the Middle Permian of China | n:capitanian
@@ -768,3 +768,4 @@ rauhut2018 | Rauhut | 2018 | The oldest Archaeopteryx (Theropoda: Avialiae): a n
 fischer2016 | Fischer | 2016 | Extinction of fish-shaped marine reptiles associated with reduced evolutionary rates and global environmental volatility | p:cretaceous
 boessenecker2019 | Boessenecker | 2019 | The Early Pliocene extinction of the mega-toothed shark Otodus megalodon: a view from the eastern North Pacific | p:neogene
 higham2014 | Higham | 2014 | The timing and spatiotemporal patterning of Neanderthal disappearance | p:quaternary
+fielding2008 | Fielding | 2008 | Stratigraphic imprint of the Late Palaeozoic Ice Age in eastern Australia: a record of alternating glacial and nonglacial climate regime | m:ice

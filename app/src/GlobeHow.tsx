@@ -7,7 +7,7 @@ import type { Paper } from './GlobeLife';
 
 export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar';
 export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[] }
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -23,6 +23,10 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         and the sea beside them has the map’s <b>waterlines</b>: a few fine lines following every coast out to sea, closer together near the
         shore. Waterlines are an old mapmakers’ way of drawing water, not soundings: they say where the coast is, not how deep the sea was.</p></>],
     ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.
+        <b>In the Permian</b> the cap follows the stones that ice left in the rocks of the time: they lie all over the south of Gondwana until about
+        290 million years ago, and after that coal, the peat of Glossopteris forests, covers the ground the ice had left. So the cap is gone by then;
+        in eastern Australia glaciers still came and went until about 260 million years ago, too far from the pole for a cap to place, and the sea
+        ice drawn in the far south until then stands in for them ({cite(c.lpia)}).</p><p>
         Those records say where the ice lay, not how thick it was, so <b>the ice sheets’ height is painted</b>: each is given the shape an ice sheet takes on
         its bed, rising with the square root of the distance from its edge (Nye 1951). That makes the North American ice about 4 km thick at its
         middle, close to what reconstructions find (Gowan et al. 2021). Ice that thick flows over a valley or a lake’s basin without dipping into

@@ -115,7 +115,9 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const climate = { temp: TEMP_MA, today: TEMP_TODAY, papers: { temp: papersOf('m:climate'), sea: papersOf('m:sealevel'), seas: papersOf('m:seas'),
     // the treeline's rule: Körner & Paulsen 2004 (the growing season's warmth), and why trees reach the poles in the warm ages
     land: papersOf('m:landcover').filter(p => ['korner2004', 'holland2003', 'spicer1990', 'rees2004'].includes(p.key)),
-      pangaea: papersOf('m:landcover').filter(p => p.key === 'kutzbach1989') } };
+      pangaea: papersOf('m:landcover').filter(p => p.key === 'kutzbach1989'),
+    // the Permian's ice: the ice of the Late Paleozoic ice age as a review sees it, and eastern Australia's glaciers to about 260 million years ago
+      lpia: papersOf('m:ice').filter(p => ['montanez2013', 'fielding2008'].includes(p.key)) } };
   if (TEMP_MA.length < 500 || TEMP_MA.some(v => !(v > 50 && v < 400)) || Object.values(climate.papers).some(ps => !ps.length)) { console.error('PROBLEMS: the climate curve or its papers'); process.exit(1); }
   // the firsts and lasts of life (content/eras.json, the guardrails): when each first appears in the fossil record and when each group that died
   // out was last seen, with its verified paper, so “Take me to…” can go to the first flowers or the last trilobites
