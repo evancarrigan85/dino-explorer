@@ -56,14 +56,14 @@ function recWords(x: Life) {
 /** a strip of time from `from` (older, left) to `to`, with the moment marked: each row is one animal's span, cut where the strip ends */
 function strip(from: number, to: number) { const x = (t: number) => Math.max(0, Math.min(100, (from - t) / (from - to) * 100)); return x; }
 
-export function LifeList({ t, all, onPick, onClose }: { t: number; all: Life[] | null; onPick: (x: Life) => void; onClose: () => void }) {
+export function LifeList({ t, all, onPick, onClose, help }: { t: number; all: Life[] | null; onPick: (x: Life) => void; onClose: () => void; help?: ReactNode }) {
   if (!all) return <aside className="g3-info lf"><button className="x" onClick={onClose} aria-label="Close">✕</button><h2>Life at this moment</h2><p className="g3-note">Gathering the animals…</p></aside>;
   const now = all.filter(x => alive(x, t)).sort(best);
   const hw = Math.max(t * 0.3, t < 0.05 ? 0.02 : 1), from = t + hw, to = Math.max(0, t - hw), X = strip(from, to);
   const groups = [...new Set(now.map(x => x.g))];
   return <aside className="g3-info lf" aria-label="Life at this moment">
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
-    <h2>Life {t <= 0.00001 ? 'today' : timeWords(t)}</h2>
+    <h2>Life {t <= 0.00001 ? 'today' : timeWords(t)}{help}</h2>
     <p className="lf-sub">{now.length ? <>{now.length} of this atlas’s animals and plants lived then{groups.length > 1 ? <>: {groups.map(g => GROUP[g] || g).join(', ').toLowerCase()}</> : null}. Best known first: the most fossils for the length of its life.</> : 'None of this atlas’s animals is known from this moment.'}</p>
     {now.length > 0 && <div className="lf-axis" aria-hidden="true"><span>{short(from)}</span><span>{short(to)}</span></div>}
     <ol className="lf-list">{now.map(x => { const a = X(x.t[0]), b = X(x.t[1]);

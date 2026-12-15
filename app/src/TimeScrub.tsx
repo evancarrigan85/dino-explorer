@@ -7,8 +7,9 @@
 //
 // The bar is stretched, and says so: all of time at one scale would leave the dinosaurs a sliver and the Ice Age a hair, so each great stretch
 // of time has a share of the bar (PIECES), at one even scale inside it, except the Ice Age, which widens towards today (a log scale) so the
-// last 100,000 years are not a single pixel. One tap on “True scale” shows the bar as it really is, and says how thin the last parts become.
-// The zooming dial (TimeDial.tsx) is still here, one tap away (“Zoom dial”), and the reader's choice is remembered on the device.
+// last 100,000 years are not a single pixel. “True scale” shows the bar as it really is, and says how thin the last parts become.
+// Laid out as a video player's (Evan, 15 Dec 2026: “fix the time controls”): play, the bar, and a “?” that says how the bar works and holds
+// its two choices, true scale and the zooming dial (TimeDial.tsx), each remembered on the device (Globe3D keeps them).
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import periodsJson from './content/periods.json';
 import { timeWords, periodAt } from './Home';
@@ -59,14 +60,15 @@ const thumbOf = (img?: string) => img ? 'painted/thumbs/' + img.split('/').pop()
 /** how far a finger has slid up off the bar slows the scrubbing: full speed, a half, a quarter, a tenth */
 const SPEEDS: [number, number, string][] = [[40, 1, 'Slide up for finer steps'], [100, 0.5, 'Half speed'], [160, 0.25, 'Quarter speed'], [Infinity, 0.1, 'Fine: a tenth of the speed']];
 const speedAt = (dy: number) => SPEEDS.find(s => dy < s[0])!;
-const KEY = 'beforeus.globe3d.truescale';
+export const TRUTH_KEY = 'beforeus.globe3d.truescale';
 
-interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks: (DialMark & { img?: string })[]; lead?: ReactNode; extra?: ReactNode; swap?: ReactNode }
+interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks: (DialMark & { img?: string })[]; lead?: ReactNode; help?: ReactNode;
+  truth: boolean; onTruth: (v: boolean) => void }
 
-export function TimeScrub({ t, onScrub, marks, lead, extra, swap }: Props) {
+export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Props) {
   const bar = useRef<HTMLDivElement>(null);
-  const [truth, setTruth] = useState(() => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } });
-  const [morph, setMorph] = useState(false);
+  const [morph, setMorph] = useState(false), first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } setMorph(true); const k = window.setTimeout(() => setMorph(false), 750); return () => clearTimeout(k); }, [truth]);
   const [w, setW] = useState(600);
   // the hand: where it is on the bar while dragging (u), how fast, and where the pointer hovers (desktop)
   const [drag, setDrag] = useState<{ u: number; speed: [number, number, string] } | null>(null);
@@ -74,7 +76,6 @@ export function TimeScrub({ t, onScrub, marks, lead, extra, swap }: Props) {
   const scrubRef = useRef(onScrub); scrubRef.current = onScrub;
   const truthRef = useRef(truth); truthRef.current = truth;
   useEffect(() => { const el = bar.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect(); }, []);
-  const flip = () => { const v = !truth; setTruth(v); setMorph(true); window.setTimeout(() => setMorph(false), 750); try { localStorage.setItem(KEY, v ? '1' : '0'); } catch { /* remembered on this device when it can be */ } };
 
   const pts = useMemo(() => marks.filter(m => m.kind !== 'life'), [marks]);
   const life = marks.find(m => m.kind === 'life');
@@ -138,12 +139,23 @@ export function TimeScrub({ t, onScrub, marks, lead, extra, swap }: Props) {
   const at = drag ? drag.u : hover, tAt = at == null ? null : drag ? tOf(drag.u, truth) : tOf(at, truth);
   const snap = at == null || (drag && drag.speed[1] < 1) ? null : snapAt(at, drag && H.current?.touch ? 10 : 7), tShow = tAt == null ? null : snap && !drag ? snap.t : tAt, pAt = tShow == null ? null : periodAt(tShow);
   const piece = PIECES.find(p => t <= p.a && t >= p.b);
+  // the chapters' names under the bar, each only where it has room: the one the moment is in first, then the widest; one that would touch a
+  // name already placed is left out (a phone's bar is too narrow for all six)
+  const names = useMemo(() => { const fs = w < 520 ? 9.5 : 10.5, cw = fs * 0.56, ok = new Set<number>(), boxes: [number, number][] = [];
+    const label = (p: typeof PIECES[number]) => w < 560 && p.short ? p.short : p.name;
+    const box = (i: number): [number, number] => { const p = PIECES[i], tw = label(p).length * cw; return i === 0 ? [0, tw] : i === PIECES.length - 1 ? [w - tw, w] : [(p.u0 + p.u1) / 2 * w - tw / 2, (p.u0 + p.u1) / 2 * w + tw / 2]; };
+    const order = PIECES.map((_, i) => i).sort((a, b) => (PIECES[a] === piece ? -1 : PIECES[b] === piece ? 1 : (PIECES[b].u1 - PIECES[b].u0) - (PIECES[a].u1 - PIECES[a].u0)));
+    for (const i of order) { const [a, b] = box(i); if (boxes.every(([x, y]) => b + 6 <= x || a >= y + 6)) { boxes.push([a, b]); ok.add(i); } }
+    return { ok, label }; }, [w, piece]);
   // true scale, in words: how much of the bar the last stretches take, and how thin all of written history would be
   const sinceAst = (66 / T_MAX) * 100, histPx = w * 0.005 / T_MAX;
   const BW = Math.min(250, w), bx = at == null ? 0 : clamp(at * w - BW / 2, 0, w - BW);
   const veil = (from: number, to: number) => ({ left: pct(uOf(from, truth)), width: pct(uOf(to, truth) - uOf(from, truth)) });
 
   return <div className={'ts' + (truth ? ' true' : '') + (morph ? ' morph' : '') + (drag ? ' dragging' : '')}>
+    <div className="ts-main">
+    {lead}
+    <div className="ts-col">
     {at != null && tShow != null && <div className="ts-bub" style={{ left: bx, width: BW }} aria-hidden="true">
       {snap && snap.img && <img src={thumbOf(snap.img)} alt="" />}
       {snap && <div className="ts-bub-snap">{drag ? 'Let go for: ' : ''}{snap.label}</div>}
@@ -171,20 +183,13 @@ export function TimeScrub({ t, onScrub, marks, lead, extra, swap }: Props) {
       </div>
       <i className="ts-knob" style={{ left: pct(uNow) }} />
     </div>
-    <div className="ts-eras" aria-hidden="true">
-      {truth ? <span className="ts-truth">At true scale the first four billion years, before the Cambrian, fill {Math.round(100 * (T_MAX - 539) / T_MAX)}% of the bar; everything
+    {truth ? <div className="ts-eras ts-truthrow"><span className="ts-truth">At true scale the first four billion years, before the Cambrian, fill {Math.round(100 * (T_MAX - 539) / T_MAX)}% of the bar; everything
         since the asteroid is the last {sinceAst.toFixed(1)}%, and all of written history would be 1/{Math.round(1 / histPx).toLocaleString('en')} of a pixel wide.</span>
-        : PIECES.map((p, i) => <span key={p.name} className={(piece === p ? 'on' : '') + (i === 0 ? ' first' : i === PIECES.length - 1 ? ' last' : '')}
-          style={{ left: pct(p.u0), width: pct(p.u1 - p.u0) }}>{w < 560 && p.short ? p.short : p.name}</span>)}
+        <button className="link" onClick={() => onTruth(false)}>Back to the stretched bar</button></div>
+      : <div className="ts-eras" aria-hidden="true">{PIECES.map((p, i) => names.ok.has(i) && <span key={p.name} className={(piece === p ? 'on' : '') + (i === 0 ? ' first' : i === PIECES.length - 1 ? ' last' : '')}
+          style={{ left: pct(p.u0), width: pct(p.u1 - p.u0) }}>{names.label(p)}</span>)}</div>}
     </div>
-    <div className="ts-ctl">
-      {lead}
-      <span className="ts-scale" role="group" aria-label="Scale of the bar">
-        <button aria-pressed={!truth} onClick={() => truth && flip()} title="Each great stretch of time has its own share of the bar, so short ones can be seen">Stretched</button>
-        <button aria-pressed={truth} onClick={() => !truth && flip()} title="All of time at one scale">True scale</button>
-      </span>
-      {extra && <div className="ts-mid">{extra}</div>}
-      {swap}
+    {help}
     </div>
   </div>;
 }
