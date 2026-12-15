@@ -121,7 +121,9 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     // the Permian's ice: the ice of the Late Paleozoic ice age as a review sees it, and eastern Australia's glaciers to about 260 million years ago
       lpia: papersOf('m:ice').filter(p => ['montanez2013', 'fielding2008'].includes(p.key)),
     // the ice at the end of the Devonian, before the warm Mississippian
-      devIce: papersOf('m:ice').filter(p => p.key === 'isaacson2008') } };
+      devIce: papersOf('m:ice').filter(p => p.key === 'isaacson2008'),
+    // the Silurian: the cold of the late Ordovician lasting into the Early Silurian, and the ice in Brazil through the Llandovery
+      sil: papersOf('m:ice').filter(p => ['finnegan2011', 'grahn1992'].includes(p.key)) } };
   if (TEMP_MA.length < 500 || TEMP_MA.some(v => !(v > 50 && v < 400)) || Object.values(climate.papers).some(ps => !ps.length)) { console.error('PROBLEMS: the climate curve or its papers'); process.exit(1); }
   // the firsts and lasts of life (content/eras.json, the guardrails): when each first appears in the fossil record and when each group that died
   // out was last seen, with its verified paper, so “Take me to…” can go to the first flowers or the last trilobites

@@ -319,7 +319,7 @@ gong2010 | Gong | 2010 | The birdlike raptor Sinornithosaurus was venomous | a:S
 gianechini2011 | Gianechini | 2011 | A reassessment of the purported venom delivery system of the bird-like raptor Sinornithosaurus | a:Sinornithosaurus
 loron2026 | Loron | 2026 | Prototaxites fossils are structurally and chemically distinct from extinct and extant Fungi | a:Prototaxites
 # ── extinctions ──
-finnegan2011 | Finnegan | 2011 | The magnitude and duration of Late Ordovician–Early Silurian glaciation | e:ordovician
+finnegan2011 | Finnegan | 2011 | The magnitude and duration of Late Ordovician–Early Silurian glaciation | e:ordovician, m:ice
 penn2018 | Penn | 2018 | Temperature-dependent hypoxia explains biogeography and severity of end-Permian marine mass extinction | e:permian
 hull2020 | Hull | 2020 | On impact and volcanism across the Cretaceous-Paleogene boundary | e:cretaceous | 10.1126/science.aay5055
 sandom2014 | Sandom | 2014 | Global late Quaternary megafauna extinctions linked to humans, not climate change | e:quaternary, v:giants
@@ -770,3 +770,4 @@ boessenecker2019 | Boessenecker | 2019 | The Early Pliocene extinction of the me
 higham2014 | Higham | 2014 | The timing and spatiotemporal patterning of Neanderthal disappearance | p:quaternary
 fielding2008 | Fielding | 2008 | Stratigraphic imprint of the Late Palaeozoic Ice Age in eastern Australia: a record of alternating glacial and nonglacial climate regime | m:ice
 isaacson2008 | Isaacson | 2008 | Late Devonian–earliest Mississippian glaciation in Gondwanaland and its biogeographic consequences | m:ice
+grahn1992 | Grahn | 1992 | Early Silurian glaciations in Brazil | m:ice

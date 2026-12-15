@@ -331,6 +331,16 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       const o = { n, sea, cap, caps, c366: WorldMap.globeDeep(366).caps.s, c355: WorldMap.globeDeep(355).caps.s }; window.__devIce = o;
       return n >= 5 && sea >= n - 1 && cap >= 3 && o.c366 === 0 && o.c355 === 0; }),
     await p.evaluate(() => JSON.stringify(window.__devIce)));
+  // the Silurian: the cold that began in the late Ordovician lasted into the Early Silurian (Finnegan et al. 2011), and ice came and went in Brazil
+  // through the Llandovery (Grahn & Caputo 1992), where the climate rocks' stones of 444–419 Ma lie, 48–72° from the equator by 434 Ma: the cap holds
+  // at 26–30° to 434 (it had shrunk to 14° by 436, reaching none of them) and is gone by 431
+  ok('ice: the Silurian cap holds through the Llandovery over the stones ice left in Brazil, and is gone by 431, cited',
+    await p.evaluate(() => { const caps = WorldMap.globeDeep(434).caps; let n = 0, cap = 0;
+      for (let i = 0; i < ROCKS.length; i += 5) if (ROCKS[i] === 3 && 434 <= ROCKS[i + 3] && 434 >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, 434), 434); if (!ll) continue; n++; if (90 + ll[1] < caps.s) cap++; }
+      const o = { n, cap, c436: WorldMap.globeDeep(436).caps.s, c431: WorldMap.globeDeep(431).caps.s }; window.__silIce = o;
+      return n >= 5 && cap >= 3 && o.c436 >= 25 && o.c431 === 0 && ['finnegan2011', 'grahn1992'].every(k => (SRCMAP['m:ice'] || []).includes(k))
+        && /lasted into the Silurian/.test(document.getElementById('mapAbout').innerText); }),
+    await p.evaluate(() => JSON.stringify(window.__silIce)));
   // the Permian's southern ice follows those rocks (Montañez & Poulsen 2013; Fielding et al. 2008): the cap at its greatest about 296 million
   // years ago covers most of the stones ice left in 299–290 Ma; by 288 it is gone, so none of the coal of 290–252 Ma (the Glossopteris swamps
   // on the ground the ice had left) lies under it, as 67 of 188 did at 286 before; sea ice in the far south stands in for eastern Australia's
@@ -1156,6 +1166,17 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     ok('fossil finds: the Burgess Shale’s tile at 505 million years ago holds finds laid down in the sea', !!bg && !!bg.pb && bg.pb.sea > 0 && bg.at === 505, JSON.stringify(bg));
     ok('fossil finds: the Fossils lens credits the database and says counts follow where people looked; How this map is made cites its papers', await p.evaluate(() => { document.querySelector('#lensBar [data-lens=fossils]').click(); const k = document.getElementById('lensKey').textContent; document.querySelector('#lensBar [data-lens=land]').click();
       return /Paleobiology Database/.test(k) && /people have looked/.test(k) && /Paleobiology Database/.test(document.getElementById('tilesNote').textContent) && ['peters2016pbdb', 'raja2022'].every(r => (SRCMAP['m:fossils'] || []).includes(r) && REFS[r]); }));
+    // a bare or mossy tile says there were no plants on land only before the first land plants (470 million years ago): in the Devonian an upland
+    // is bare because the forests had not climbed it yet, not because nothing grew anywhere, which every bare tile had said
+    const bareT = await p.evaluate(async () => { const out = {}; closeFact();
+      for (const t of [480, 400]) { setTime(t); const ll = WorldMap.locate(WorldMap.attach(-20, 20, t), t); WorldMap.lookAtLL(...ll); let seen = {};
+        for (let k = 0; k < 60; k++) { WorldMap._draw(); const c = document.getElementById('mapCanvas').getBoundingClientRect(); let n = 0; seen = {};
+          for (let y = 20; y < c.height; y += 23) for (let x = 20; x < c.width; x += 23) { const T = WorldMap.tileAt(x, y); if (T && T.t === t && T.land) { n++; seen[T.climate] = (seen[T.climate] || 0) + 1; } }
+          if (n > 20) break; await new Promise(r => setTimeout(r, 100)); }
+        out[t] = seen; }
+      return out; });
+    ok('hex map: a bare tile says there were no plants on land only before the first land plants, 470 million years ago',
+      Object.keys(bareT[480] || {}).join() === 'no plants on land yet' && Object.keys(bareT[400] || {}).length > 0 && !('no plants on land yet' in bareT[400]), JSON.stringify(bareT));
     // this place through time (30 Nov): one tile from 540 million years ago to today
     const ps = await p.evaluate(async () => { closeFact(); setTime(95); const ll = WorldMap.locate(WorldMap.attach(31, -4, 95), 95); WorldMap.lookAtLL(...ll); WorldMap._draw();
       let s = null, T = null;            // the globe turns there first: wait until the place is on screen with its tile and finds

@@ -2747,7 +2747,7 @@ function init() {
   $('lensBar').addEventListener('click', e => { const b = e.target.closest('button[data-lens]'); if (!b) return; WorldMap.setLens(b.dataset.lens); setTilesUI(); });
   $('lensKey').addEventListener('click', e => { if (e.target.closest('[data-open-about]')) $('mapAbout').classList.add('show'); });
   const PLANT_WORDS = { conifer: 'conifers', broad: 'broadleaf trees', cycad: 'cycads', fern: 'ferns', lyco: 'scale trees (giant relatives of club moss)', early: 'the first trees (Archaeopteris)',
-    glosso: 'Glossopteris trees', shrub: 'low shrubs', grass: 'grasses', tuft: 'the first low land plants', moss: 'mossy carpets by the water', dune: 'sand dunes, few plants', tundra: 'low tundra plants', rock: 'bare rock and sand — no plants on land yet' };
+    glosso: 'Glossopteris trees', shrub: 'low shrubs', grass: 'grasses', tuft: 'the first low land plants', moss: 'mossy carpets by the water', dune: 'sand dunes, few plants', tundra: 'low tundra plants', rock: 'bare rock and sand' };
   const ROCK_WORDS = ['coal — a swampy forest grew here', 'salt or desert crust — it was dry', 'hot-climate clays (bauxite, kaolin) — hot and wet', 'rubble dropped by glaciers — there was ice'];
   function tileHTML(T) {
     const la = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'N' : 'S'), lo = v => Math.abs(Math.round(v)) + '°' + (v >= 0 ? 'E' : 'W'), h = Math.abs(Math.round(T.height / 100) * 100);

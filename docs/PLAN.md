@@ -39,7 +39,16 @@ climbs from the shore: 3% of the land at 384, 12% at 380, 45% at 375, 65% at 370
 before 385 the uplands over 800 m are bare. The end-Devonian cap had been 14°, reaching none of the stones ice left of 383–359 Ma (55–72° from
 the equator at 360 on our plates: Brazil, Niger, Bolivia); it now reaches past 60° with sea ice to 52° over 362–358, so five of the six lie
 under it (the sixth, in the Appalachians at 30°, is from mountain glaciers). Checked in both the classic page and the globe; said in “How this
-map is made” and the globe's “?”. Next: the Silurian.
+map is made” and the globe's “?”. Shipped 15 Dec (3621137).
+
+**The Silurian on the living globe** (survey 446–420 Ma): the cap had shrunk from 30° at 442 to 14° by 436, so none of the climate rocks' stones
+left by ice of 444–419 Ma (Brazil, and one in Sudan; 37–72° from the equator over 440–434 Ma on our plates) lay under it. The cold that began in the
+late Ordovician lasted into the Early Silurian (Finnegan et al. 2011, now also for `m:ice`) and ice came and went in Brazil through the Llandovery
+(Grahn & Caputo 1992, verified): the cap now holds at 26–30° to 434 Ma (three of the six under it by then) and is gone by 431. And the land's sketch
+had drawn no cold at all until the greening passed its threshold on the coasts about 432 Ma, so at 430 14% of the land flicked to tundra for one dip
+of the temperature curve, while the Hirnantian, 7 °C colder, had none: before the forests cold ground is now tundra only beside the stones the ice
+left (1% of the land through the Silurian). The hex map's climate line said “no plants on land yet” on every bare tile, the Devonian's uplands
+too; now only before 470 Ma. Next: the Ordovician.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
