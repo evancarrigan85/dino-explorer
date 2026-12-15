@@ -24,8 +24,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         shore. Waterlines are an old mapmakers’ way of drawing water, not soundings: they say where the coast is, not how deep the sea was.</p></>],
     ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.{' '}
         <b>At the end of the Ordovician</b>, about 445 million years ago, a great ice sheet lay over North Africa ({cite(c.hirn)}), and the stones the
-        ice left lie across Gondwana, from the Sahara to Arabia and Brazil: so for that moment the cap reaches 40° from the equator, with sea ice
-        beyond.{' '}
+        ice left lie across Gondwana, from the Sahara to Arabia and Brazil: so for that moment the ice on land reaches 40° from the equator, and
+        the sea ice 44°.{' '}
         <b>In the Silurian</b> the cold that began late in the Ordovician lasted on ({cite(c.sil)}): ice came and went in what is now Brazil for the
         Silurian’s first ten million years, so the cap stays until about 431 million years ago.{' '}
         <b>At the end of the Devonian</b>, about 362 to 358 million years ago, ice sheets grew in the south of Gondwana ({cite(c.devIce)}): the

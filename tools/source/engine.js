@@ -1319,10 +1319,11 @@ void main() {
   // Ma (almost all from the Hirnantian, about 445 Ma) lie across Gondwana, from
   // Mauritania and the Sahara, where a great ice sheet lay (Le Heron & Dowdeswell
   // 2009), to Arabia, Eritrea and Brazil, 44–85° from the equator at 445 Ma on
-  // our plates. The cap at its greatest, 445.5–444 Ma, reaches 40° with sea ice
-  // to 34°, so 18 of the 24 lie under it (it had peaked at 40° from the pole for
-  // a moment, reaching 14); the rest, in Bolivia, Nova Scotia, Germany and South
-  // Africa, lie 20–39° from the equator, beside it.
+  // our plates. The cap at its greatest, 445.5–444 Ma, reaches 40° from the
+  // equator on land, so 18 of the 24 lie under it (it had peaked at 40° from the
+  // pole for a moment, reaching 14); the rest, in Bolivia, Nova Scotia, Germany
+  // and South Africa, lie 20–39° from the equator, beside it. Its sea ice stays
+  // at 44° (to 34° it was a white disc over a third of the southern ocean).
   // The Silurian: the long cold that began in the late Ordovician lasted into
   // the Early Silurian (Finnegan et al. 2011), and in what is now Brazil ice
   // came and went through the Llandovery, 444–433 Ma (Grahn & Caputo 1992);
@@ -1351,7 +1352,7 @@ void main() {
   const ICE = [
     [720, 0, 0, 0, 0], [718, 20, 20, 30, 30], [716, 90, 90, 90, 90], [661, 90, 90, 90, 90], [659, 12, 12, 20, 20],
     [652, 10, 10, 15, 15], [649, 90, 90, 90, 90], [636, 90, 90, 90, 90], [634, 8, 8, 12, 12], [630, 0, 0, 0, 0],
-    [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [445.5, 50, 0, 56, 0], [444, 50, 0, 56, 0], [442, 30, 0, 36, 0], [434, 26, 0, 32, 0], [431, 0, 0, 0, 0],
+    [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [445.5, 50, 0, 46, 0], [444, 50, 0, 46, 0], [442, 30, 0, 36, 0], [434, 26, 0, 32, 0], [431, 0, 0, 0, 0],
     [365, 0, 0, 0, 0], [362, 30, 0, 38, 0], [358, 30, 0, 38, 0], [355, 0, 0, 0, 0], [334, 0, 0, 0, 0], [325, 30, 0, 36, 0], [305, 42, 0, 47, 0],
     [296, 47, 0, 52, 0], [292, 38, 0, 44, 0], [290, 0, 0, 28, 0], [278, 0, 0, 20, 0], [268, 0, 0, 12, 0], [260, 0, 0, 0, 0],
     [35, 0, 0, 0, 0], [33.5, 19, 0, 23, 0], [26, 17, 0, 21, 0], [15, 19, 0, 23, 0], [13, 24, 0, 27, 0],

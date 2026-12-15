@@ -56,8 +56,9 @@ the guardrail `landplants`, now also for `m:landcover`), so they now spread over
 at 462, 7% at 458, 33% at 450, 51% at 440). The climate rocks' stones left by ice of 470–444 Ma, almost all from the Hirnantian, had made tundra
 beside them from 470, twenty million years before the ice: before the forests they now make it only while the age has ice. The cap at its
 greatest had reached 40° from the pole for a moment, over 14 of the 24 stones; a great ice sheet lay over North Africa (Le Heron & Dowdeswell 2009,
-verified) and the stones lie across Gondwana, from the Sahara to Arabia and Brazil, so it now reaches 40° from the equator over 445.5–444 Ma, over
-18 of them, the rest beside it in Bolivia, Nova Scotia, Germany and South Africa. Next: the Cambrian.
+verified) and the stones lie across Gondwana, from the Sahara to Arabia and Brazil, so it now reaches 40° from the equator on land over 445.5–444 Ma,
+over 18 of them, the rest beside it in Bolivia, Nova Scotia, Germany and South Africa; its sea ice stays at 44° (to 34° it was a white disc over
+a third of the southern ocean). Next: the Cambrian.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
