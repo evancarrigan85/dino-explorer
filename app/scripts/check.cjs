@@ -267,6 +267,12 @@ srv.listen(0, '127.0.0.1', async () => {
     const runs = a && c ? c.frames + c.idle - a.frames - a.idle : -1;
     ok('motion on: the living globe turns by itself, and its loop runs at most once a screen refresh, so the page never freezes', ready && runs > 0 && runs <= ms / 1000 * 90 && c.frames > a.frames,
       JSON.stringify({ runs, ms, drawn: a && c ? c.frames - a.frames : null }));
+    // its slow turn goes by the time passed, never faster than its rate (0.35 of a turn a minute ÷ 60: about 2° a second), whatever the screen's
+    // refresh; a step a frame had turned it twice as fast on a phone that refreshes 120 times a second
+    { const az = q => Math.atan2(q[0], q[2]), c0 = ready ? await p.evaluate(() => window.__globe3d.cam()) : null, s1 = Date.now(); await p.waitForTimeout(2000);
+      const c1 = ready ? await p.evaluate(() => window.__globe3d.cam()) : null, sec = (Date.now() - s1) / 1000;
+      let d = c0 && c1 ? Math.abs(az(c1) - az(c0)) : -1; if (d > Math.PI) d = 2 * Math.PI - d;
+      ok('motion on: the slow turn goes by the time passed, never faster than about 2° a second', d > 0 && d <= 1.25 * 0.35 * 2 * Math.PI / 60 * sec, JSON.stringify({ deg: +(d * 180 / Math.PI).toFixed(3), sec })); }
     await ctx.close(); }
   // reduced motion: no fly-in, and the clock stays still
   { const ctx = await b.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
@@ -419,7 +425,20 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.evaluate(() => window.__globe3d.go(66));
       await p.waitForFunction(() => { const b = window.__globe3d.perf().builds; return b[b.length - 1][0] === 66 && window.__globe3d.ready(); }, null, { timeout: 240000 }).catch(() => {});
       ok(dev + ': dragging the dial through ten moments builds a few of them, not all ten, ending on the last; letting go builds it in full',
-        n1 - n0 <= 2 && last && last.length - n0 < 10 && await p.evaluate(() => window.__globe3d.t() === 66 && window.__globe3d.perf().tex.land >= 2048), JSON.stringify({ n0, n1, built: last && last.slice(n0).map(x => x[0]) })); }
+        n1 - n0 <= 2 && last && last.length - n0 < 10 && await p.evaluate(() => window.__globe3d.t() === 66 && window.__globe3d.perf().tex.land >= 2048), JSON.stringify({ n0, n1, built: last && last.slice(n0).map(x => x[0]) }));
+      // and each of those moments was made a piece at a time, the globe drawing its frames between (Evan, 15 Dec 2026: “the movement is choppy
+      // too”: made in one go, a moment held the page 0.4–1.2 s at every step of ▶ and the dial, longer on a phone): no piece over 200 ms, the
+      // whole a good deal more than its longest piece, and the maps of the seas traced by the engine's worker, off the page
+      const q = await p.evaluate(() => { const f = window.__globe3d.perf(), s = window.WorldMap._seaWorker(); return { slices: f.slices.slice(-3), cpu: f.builds.slice(-3).map(x => x[1]), piece: f.piece, worker: { on: s.on, made: s.made } }; });
+      ok(dev + ': a moment is made in pieces of a few milliseconds, none over 200 ms, and the maps of the seas are traced off the page', q.slices.length >= 2 && Math.max(...q.slices) <= 200
+        && q.cpu.some((c, i) => c > 2.5 * q.slices[i]) && q.worker.on && q.worker.made > 0, JSON.stringify(q)); }
+    // a hand on the globe: its frames are drawn smaller into a picture of their own and stretched over the canvas, which keeps its size (resizing
+    // it as a touch began and ended had cost ~50 ms each time), in the same colours as a still frame
+    { const L = await p.evaluate(async () => { const g = window.__globe3d, mean = url => new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 64;
+          const x = c.getContext('2d'); x.drawImage(im, 0, 0, 64, 64); const d = x.getImageData(0, 0, 64, 64).data; const m = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) m[j] += d[i + j] / 4096; res(m); }; im.src = url; });
+        const cv = document.querySelector('canvas.g3-canvas'), sharp = await mean(g.snap()), l = g.snapLight(), light = await mean(l.url), f = g.perf();
+        return { px: l.px, full: f.canvasPx, w: l.w, h: l.h, cw: cv.width, ch: cv.height, sharp: sharp.map(Math.round), light: light.map(Math.round) }; });
+      ok(dev + ': a moving frame is drawn lighter and stretched, the canvas keeps its size, and the colours match a still frame', L.px < L.full && L.w === L.cw && L.h === L.ch && L.sharp.every((v, j) => Math.abs(v - L.light[j]) <= 3), JSON.stringify(L)); }
     if (dev === 'desktop') {
       const layer = async w => { if (!(await p.locator('.g3-layers').count())) await p.click('.g3-laybtn'); await p.locator('.g3-layers').getByRole('button', { name: w, exact: true }).click(); };
       const ev = await p.evaluate(() => { const W = window.WorldMap, at = (c, lat, lon) => { if (!c) return 0; const d = c.getContext('2d').getImageData(Math.round((lon + 180) * 2), Math.round((90 - lat) * 2), 1, 1).data; return d[3]; };

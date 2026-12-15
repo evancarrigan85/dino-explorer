@@ -241,14 +241,14 @@ function gridAlpha(cv: HTMLCanvasElement) {
   for (let k = 0; k < GW * GH; k++) a[k] = px[k * 4 + 3];
   return a;   // (rows run north to south; the heights' rows run south to north)
 }
-function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: number): Float32Array | null {
+function* iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: number): Generator<void, Float32Array | null, void> {
   const N = GW * GH, D = new Float32Array(N), BIG = 1e9, stepKm = 6371 * Math.PI / GH;
   if (!ICE0) { const L0 = W.globeLayers(0, GW, GH, null), i0 = L0.ice ? gridAlpha(L0.ice) : new Uint8Array(N), seen = new Uint8Array(N), st = new Int32Array(N); ICE0 = new Uint8Array(N);
     for (let k0 = 0; k0 < N; k0++) { if (i0[k0] <= 40 || seen[k0]) continue; let n = 0, area = 0; st[n++] = k0; seen[k0] = 1; const part: number[] = [];
       while (n) { const k = st[--n], y = (k / GW) | 0, x = k - y * GW; part.push(k); area += stepKm * stepKm * Math.cos(((y + 0.5) / GH - 0.5) * Math.PI);
         for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && i0[m] > 40) { seen[m] = 1; st[n++] = m; } }
       if (area > 3e5) for (const k of part) ICE0[k] = i0[k]; }
-    ICE0A = i0; }
+    ICE0A = i0; yield* pause(); }
   const a = gridAlpha(ice), i0 = ICE0A!;
   const row = (y: number) => GH - 1 - y;                 // a heights row's row in the canvases
   let any = false;
@@ -261,6 +261,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
         for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && D[m]) { seen[m] = 1; st[n++] = m; } }
       if (now > part.length / 2) for (const k of part) D[k] = 0; else any = true; } }
   if (!any) return null;
+  yield* pause();
   // the distance from the ice's edge, in km (two sweeps, each step its true length at its latitude; east–west wraps)
   const cl = (y: number) => Math.max(0.02, Math.cos(((y + 0.5) / GH - 0.5) * Math.PI)) * stepKm;
   for (let pass = 0; pass < 2; pass++) for (let s = 0; s < 2; s++) {
@@ -269,7 +270,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
       for (let i = 0; i < GW * 2; i++) { const x = s ? (GW * 2 - 1 - i) % GW : i % GW, k = y * GW + x; if (D[k] === 0) continue;
         let d = D[k]; const xp = (x - dir + GW) % GW; d = Math.min(d, D[y * GW + xp] + hx);
         if (yp >= 0 && yp < GH) { d = Math.min(d, D[yp * GW + x] + stepKm, D[yp * GW + xp] + dg, D[yp * GW + (x + dir + GW) % GW] + dg); }
-        D[k] = d; } } }
+        D[k] = d; } } yield* pause(); }
   // the bed, smoothed across a few hundred km (three box blurs, wrapped east–west)
   // the open sea: deep water joined to the Southern Ocean. Deep water not joined to it (today's great lakes, where the maps have no ground) is
   // a hole in the land, and the ice covers it as it covers the land
@@ -284,7 +285,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
       for (let dx = -rx; dx <= rx; dx++) s += X[y * GW + (dx + GW) % GW];
       for (let x = 0; x < GW; x++) { o[y * GW + x] = s / (2 * rx + 1); s += X[y * GW + (x + rx + 1) % GW] - X[y * GW + (x - rx + GW) % GW]; } }
     for (let x = 0; x < GW; x++) for (let y = 0; y < GH; y++) { let s = 0, n = 0; for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy >= 0 && yy < GH) { s += o[yy * GW + x]; n++; } } X[y * GW + x] = s / n; } };
-  blur(B, 3); blur(B, 3); blur(B, 3);
+  yield* pause(); blur(B, 3); blur(B, 3); blur(B, 3); yield* pause();
   const th = new Float32Array(N), M = new Float32Array(N), E = new Float32Array(N);
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     const k = y * GW + x, c = row(y) * GW + x; if (!D[k] || ICE0[c] > 40) continue;
@@ -294,7 +295,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
     T[k] = B[k] + z * ease; M[k] = 1; E[k] = dk;
   }
   // (the surface rounded among the ice's own points only, so a range or a sea beside the ice does not pull its edge up or down)
-  const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2);
+  yield* pause(); const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); yield* pause(); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2); yield* pause();
   // (but not at its edge: rounded there, its outermost points stood as high as those inside them, a wall stepped like the grid; within 150 km
   // of the edge it keeps its own profile, from the edge's true place half a point out)
   for (let k = 0; k < N; k++) if (M[k]) { const s = Math.min(1, E[k] / 150), top = T[k] + (TM[k] / Math.max(MM[k], 1e-3) - T[k]) * s * s * (3 - 2 * s); T[k] = top; if (top > hd[k]) th[k] = top - hd[k]; }
@@ -361,7 +362,7 @@ interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32
 // column, Meijster et al. 2000), and kept in its green channel as √(d / WL_MAX), finest near the shore. Land counts where the Ice Age's lower
 // sea left the shelf dry too (the heights, hd), so the lines start from the coast as drawn.
 const WL_MAX = 480;
-function waterDist(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048) {
+function* waterDistJob(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048): Generator<void, void, void> {
   // (on a grid at most `most` wide — 20 km at the equator, finer than the lines are drawn — then laid into the coast canvas's green, scaled up
   // smoothly by the browser: the whole canvas read and written point by point cost four times as much)
   const w = Math.min(cv.width, most), h = w / 2, sm = document.createElement('canvas'); sm.width = w; sm.height = h;
@@ -370,6 +371,7 @@ function waterDist(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048) 
   const ky = 20015 / h, INF = 1e9, g = new Float32Array(w * h);
   for (let y = 0; y < h; y++) { const gy = hd ? GH - 1 - Math.min(GH - 1, Math.floor(y / h * GH)) : 0, r = y * w;
     for (let x = 0; x < w; x++) { let L = a[(r + x) * 4] >= 128; if (!L && hd) L = hd[gy * GW + Math.min(GW - 1, Math.floor(x / w * GW))] > 15; g[r + x] = L ? 0 : INF; } }
+  yield* pause();
   // each row: the distance in points to its nearest land, round the world (each way, twice round)
   for (let y = 0; y < h; y++) { const r = y * w; let first = -1; for (let x = 0; x < w; x++) if (g[r + x] === 0) { first = x; break; } if (first < 0) continue;
     let d = 0; for (let i = 1; i <= w; i++) { const k = r + (first + i) % w; d = g[k] === 0 ? 0 : d + 1; if (d < g[k]) g[k] = d; }
@@ -377,7 +379,9 @@ function waterDist(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048) 
   // each column: the nearest of the rows' answers, in km (the lower envelope of parabolas)
   const kx = new Float32Array(h); for (let y = 0; y < h; y++) kx[y] = 40030 / w * Math.max(0.02, Math.cos(((y + 0.5) / h * 180 - 90) * Math.PI / 180));
   const f = new Float64Array(h), v = new Int32Array(h), z = new Float64Array(h + 1), ky2 = ky * ky, lim = WL_MAX * WL_MAX;
+  yield* pause();
   for (let x = 0; x < w; x++) {
+    if ((x & 255) === 255) yield* pause();
     let n = -1;
     for (let y = 0; y < h; y++) { const q = g[y * w + x]; if (q >= INF) { f[y] = -1; continue; } const e = q * kx[y]; f[y] = e * e;
       if (n < 0) { n = 0; v[0] = y; z[0] = -Infinity; z[1] = Infinity; continue; }
@@ -387,17 +391,18 @@ function waterDist(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048) 
     let k = 0; for (let y = 0; y < h; y++) { while (z[k + 1] < y) k++; const p = v[k], dy = (y - p) * ky, d2 = Math.min(lim, dy * dy + f[p]), o = (y * w + x) * 4;
       a[o] = a[o + 2] = 0; a[o + 1] = Math.round(255 * Math.sqrt(Math.sqrt(d2) / WL_MAX)); a[o + 3] = 255; }
   }
-  c.putImageData(img, 0, 0);
+  yield* pause(); c.putImageData(img, 0, 0);
   const C = cv.getContext('2d')!; C.globalCompositeOperation = 'lighter'; C.imageSmoothingEnabled = true; C.drawImage(sm, 0, 0, cv.width, cv.height); C.globalCompositeOperation = 'source-over';
 }
 // before the elevation maps (540 million years ago): the land as the plate model carries today's coasts back (to 1,800 million years
 // ago, the oldest the model goes), flat, in the bare colour of its time; a shelf round each coast; the caps of the time (the Snowball
 // Earths whole). Before 1,800 million years ago no one knows where the land was, and the globe shows only the sea.
 const hexRGB = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-function buildDeep(W: Engine, t: number, mw: number): Built {
-  const d = W.globeDeep(t) as { caps: { s: number; n: number; ss: number; sn: number }; bare: string; land: string; mapped: boolean };
+function* buildDeep(W: Engine, t: number, mw: number): Generator<void | 'wait', Built, void> {
+  for (const k in PARTS) delete PARTS[k]; part(); PIECE.ms = 0; PIECE.after = ''; lastPart = 'start'; pieceA = performance.now();
+  const d = W.globeDeep(t) as { caps: { s: number; n: number; ss: number; sn: number }; bare: string; land: string; mapped: boolean }; part('cells'); yield* pause();
   let landCv: HTMLCanvasElement;
-  if (d.mapped) { landCv = W.globeCoast(t, mw, mw / 2); waterDist(landCv, null, mw >= 4096 ? 2048 : 1024); }
+  if (d.mapped) { yield* waitFor(() => W.seaWant(t)); landCv = yield* engineJob<HTMLCanvasElement>(W.globeCoastJob(t, mw, mw / 2)); part('coast'); yield* pause(); yield* waterDistJob(landCv, null, mw >= 4096 ? 2048 : 1024); part('wl'); yield* pause(); }
   else { landCv = document.createElement('canvas'); landCv.width = 8; landCv.height = 4; const x = landCv.getContext('2d')!; x.fillStyle = '#00ff00'; x.fillRect(0, 0, 8, 4); }   // (no land: the sea, far from any coast)
   // the land, read back onto the half-degree grid
   const g = document.createElement('canvas'); g.width = GW; g.height = GH; const gx = g.getContext('2d', { willReadFrequently: true })!;
@@ -405,6 +410,7 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
   let cx = 0, cy = 0, cz = 0;
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, a = px[((GH - 1 - y) * GW + x) * 4] / 255; lf[k] = a; mask[k] = a > 0.5 ? 1 : 0;   // (the grid's first row is the south, the canvas's the north)
     if (a > 0.5) { const la = (y + 0.5) / 2 - 90, lo = (x + 0.5) / 2 - 180, D = Math.PI / 180; cx += Math.cos(la * D) * Math.cos(lo * D); cy += Math.cos(la * D) * Math.sin(lo * D); cz += Math.sin(la * D); } }
+  part('grids'); yield* pause();
   // the sea shoals only right at each coast (no map says where the shelves were)
   const blur = (src: Float32Array, r: number) => { const o = new Float32Array(src.length), tmp = new Float32Array(src.length);
     for (let y = 0; y < GH; y++) { let acc = 0; for (let x = -r; x <= r; x++) acc += src[y * GW + ((x + GW) % GW)];
@@ -417,7 +423,7 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
     hd[k] = (mask[k] ? 120 : -200 - 3600 * Math.pow(1 - Math.min(1, sh[k] * 1.6), 0.6));   // only a thin edge of shallows: no shelf is known
     cd[k * 4] = Math.min(255, bare[0] * (0.92 + 0.14 * warm)); cd[k * 4 + 1] = bare[1] * (0.95 - 0.04 * warm); cd[k * 4 + 2] = bare[2] * (0.9 - 0.08 * warm); cd[k * 4 + 3] = 255;
   }
-  const h = heightTex(hd), c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  part('splat'); yield* pause(); const h = heightTex(hd), c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   const pl = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
   for (const x of [h, c, pl]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const land = fine(new THREE.CanvasTexture(landCv));
@@ -446,8 +452,12 @@ function highGround(col: [number, number, number], cls: string, e: number, tl: n
 // the sketch picks each one-degree cell's class with a little noise, so neighbouring cells flip between rainforest, forest and swamp; drawn
 // as they are, the land was a camouflage of 100–200 km patches. Its colours are blended a little wider (two passes of a three-point box
 // each way, on the colours times their weights, so a coast keeps its land's colour)
+// (scratch kept from one build to the next: a few megabytes less for the browser to clear away at each step of ▶, whose collection had held
+// a step 60–90 ms)
+const SCR = { tw: new Float32Array(0), tc: new Float32Array(0), q: new Int32Array(0), seen: new Uint8Array(0) };
 function spreadColour(lw: Float32Array, cr: Float32Array) {
-  const tw = new Float32Array(GW * GH), tc = new Float32Array(GW * GH * 3);
+  if (SCR.tw.length !== GW * GH) { SCR.tw = new Float32Array(GW * GH); SCR.tc = new Float32Array(GW * GH * 3); }
+  const tw = SCR.tw, tc = SCR.tc;   // (every entry is written before it is read)
   for (let pass = 0; pass < 2; pass++) {
     for (let y = 0; y < GH; y++) { const r = y * GW;
       for (let x = 0; x < GW; x++) { const a = r + (x + GW - 1) % GW, b = r + x, c = r + (x + 1) % GW;
@@ -460,7 +470,8 @@ function spreadColour(lw: Float32Array, cr: Float32Array) {
 // grid points that no land's colour reaches (the open sea) take the colour of the nearest land, breadth first, so an islet the grain raises
 // off a map's coast, or a coast of today the maps have no land for, is coloured like the land beside it, not a default tan
 function fillColour(cd: Uint8Array, lw: Float32Array) {
-  const N = GW * GH, q = new Int32Array(N), seen = new Uint8Array(N); let h = 0, n = 0;
+  const N = GW * GH; if (SCR.q.length !== N) { SCR.q = new Int32Array(N); SCR.seen = new Uint8Array(N); }
+  const q = SCR.q, seen = SCR.seen; seen.fill(0); let h = 0, n = 0;
   for (let k = 0; k < N; k++) if (lw[k] > 0) { seen[k] = 1; q[n++] = k; }
   const go = (k: number, j: number) => { if (seen[j]) return; seen[j] = 1; cd[j * 4] = cd[k * 4]; cd[j * 4 + 1] = cd[k * 4 + 1]; cd[j * 4 + 2] = cd[k * 4 + 2]; q[n++] = j; };
   while (h < n) { const k = q[h++], y = (k / GW) | 0, x = k - y * GW, r = y * GW;
@@ -468,21 +479,35 @@ function fillColour(cd: Uint8Array, lw: Float32Array) {
 }
 type Region = { polys: [number, number][][]; color: string };
 // how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
-const PARTS: Record<string, number> = {}; let partT = 0;
-const part = (name?: string) => { const now = performance.now(); if (name) PARTS[name] = Math.round(now - partT); partT = now; };
-function build(W: Engine, t: number, mw: number, regions: Region[] | null = null): Built | null {
-  if (t > 540) return buildDeep(W, t, mw);
-  for (const k in PARTS) delete PARTS[k]; part();
-  const cells = W.globeCells(t); if (!cells) return null; part('cells');
+const PARTS: Record<string, number> = {}; let partT = 0, lastPart = '', pieceA = 0;
+const part = (name?: string) => { const now = performance.now(); if (name) { PARTS[name] = Math.round(now - partT); lastPart = name; } partT = now; };
+// (the longest piece of the last moment's making done without a pause, in ms, and the step it ended in or after: what a frame can be kept waiting by)
+const PIECE = { ms: 0, after: '' };
+// (a pause in a moment's making: the page draws its frames meanwhile; the time away is not counted in the step's time)
+function* pause(): Generator<void, void, void> { const a = performance.now(); if (a - pieceA > PIECE.ms) { PIECE.ms = Math.round(a - pieceA); PIECE.after = lastPart; }
+  yield; const b = performance.now(); partT += b - a; pieceA = b; }
+// (a wait for something made elsewhere — the engine's worker tracing a map of the seas — at most `most` ms; 'wait' asks for a later turn, not the next)
+function* waitFor(ok: () => boolean, most = 4000): Generator<void | 'wait', void, void> { const a = performance.now();
+  while (!ok() && performance.now() - a < most) { const b = performance.now(); yield 'wait'; const e = performance.now(); partT += e - b; pieceA = e; } }
+// (one of the engine's own jobs, run with pauses between its pieces)
+function* engineJob<R>(j: Generator<void, R, void>): Generator<void, R, void> { let r = j.next(); while (!r.done) { yield* pause(); r = j.next(); } return r.value; }
+// a moment's making, a piece at a time: it pauses every few thousand cells and between its steps, so the globe goes on turning while the next
+// moment is made (made in one go, it froze the page for half a second, well over a second on a phone, at every step of ▶ and the dial, Dec 2026)
+function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = null): Generator<void | 'wait', Built | null, void> {
+  if (t > 540) return yield* buildDeep(W, t, mw);
+  for (const k in PARTS) delete PARTS[k]; part(); PIECE.ms = 0; PIECE.after = ''; lastPart = 'start'; pieceA = performance.now();
+  const cells = W.globeCells(t); if (!cells) return null; part('cells'); yield* pause();
   const { n, P, E, look, caps, fam, V, LA, LO, U, finds, slice } = cells as { n: number; P: Float32Array; E: Float32Array; look: (string | null)[]; caps: { s: number; n: number; ss: number; sn: number };
     fam: Int16Array; V: Float32Array; LA: Float32Array; LO: Float32Array; U: Uint8Array; finds: number[][] | undefined | null; slice: number };
   const best = new Float32Array(GW * GH), cellAt = new Int32Array(GW * GH).fill(-1);   // the nearest cell under each grid point
   const ws = new Float32Array(GW * GH), es = new Float32Array(GW * GH), lw = new Float32Array(GW * GH), cr = new Float32Array(GW * GH * 3);
   const T0 = tempAt(t, W.seaLevel), dT = T0 == null ? 0 : T0 - GLOBE.climate.today;   // the world's warmth, for the treeline
   const S = 0.62, R = 3;                                 // spread of each cell, in grid steps (half degrees)
+  const POLE_REACH = Math.cos((R + 0.5) * Math.PI / 360);   // (the farthest a polar cell reaches, as the cosine of its angle)
   const KH = 2 * S * S * 4, KC = 2 * 1.1 * 1.1, RX = Math.ceil(R / 0.15), EX = new Float64Array(2 * RX + 1), EXC = new Float64Array(2 * RX + 1);
   let cx = 0, cy = 0, cz = 0;
   for (let i = 0; i < n; i++) {
+    if ((i & 1023) === 1023) yield* pause();
     const e = E[i]; if (e !== e) continue;
     const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
     const lat = Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, lon = Math.atan2(y, x) * 180 / Math.PI;
@@ -494,7 +519,12 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
       for (let dy = -R - 1; dy <= R + 1; dy++) {         // true distance, all the way round (with the rows' own spacing the cells reached only
         const yy = y0 + dy; if (yy < 0 || yy >= GH) continue;   // a wedge of the last rows, and the pole drew as a hole of deep ocean)
         const pr = ((yy + 0.5) / 2 - 90) * Math.PI / 180, cp = Math.cos(pr), sp = Math.sin(pr), row = yy * GW;
-        for (let xx = 0; xx < GW; xx++) {
+        // (only the longitudes that can lie within reach: cos Δλ ≥ (cos D − sin φ sin φc) / (cos φ cos φc), two columns to spare; the rest are
+        // beyond it and were skipped anyway, one by one, all 720 of every row, most of a moment's build, Dec 2026)
+        const cc = Math.hypot(x, y), m = cp * cc > 1e-9 ? (POLE_REACH - sp * z) / (cp * cc) : -2; if (m > 1) continue;
+        const nw = m <= -1 ? GW : Math.ceil(Math.acos(m) * 360 / Math.PI) + 2, full = 2 * nw + 1 >= GW;
+        for (let j = full ? 0 : -nw; j < (full ? GW : nw + 1); j++) {
+          const xx = full ? j : (((x0 + j) % GW) + GW) % GW;
           const dot = cp * (POLE_COS[xx] * x + POLE_SIN[xx] * y) + sp * z, d = Math.acos(Math.min(1, dot)) * 360 / Math.PI;   // in grid steps
           if (d > R + 0.5) continue;
           const w = Math.exp(-d * d / KH), wc = Math.exp(-d * d / KC), k = row + xx;
@@ -515,8 +545,8 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
       }
     }
   }
-  part('splat');
-  spreadColour(lw, cr); part('blend');
+  part('splat'); yield* pause();
+  spreadColour(lw, cr); part('blend'); yield* pause();
   const W0 = 0.35, DEEP = -4300;                         // where no map has ground: the open ocean, at a typical depth
   const hd = new Float32Array(GW * GH), cd = new Uint8Array(GW * GH * 4);
   for (let r = 0; r < 4; r++) for (const row of [r, GH - 1 - r]) {    // the rows within 2° of a pole, eased towards one value (see evenPoles; the
@@ -533,20 +563,20 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     else { cd[k * 4] = 132; cd[k * 4 + 1] = 112; cd[k * 4 + 2] = 86; }
     cd[k * 4 + 3] = 255;
   }
-  fillColour(cd, lw);
-  const seams = fillSeams(ws, es, hd, cd, W0, cellAt, P, V); part('seams');
+  yield* pause(); fillColour(cd, lw); yield* pause();
+  const seams = fillSeams(ws, es, hd, cd, W0, cellAt, P, V); part('seams'); yield* pause();
   const c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   // the plates: each block of the plate model in its own colour, bright where two blocks meet (the model's own seams)
-  const pd = new Uint8Array(GW * GH * 4), tint = (f: number) => { const h = (f * 0.61803398875) % 1, c = new THREE.Color().setHSL(h, 0.55, 0.58); return [c.r * 255, c.g * 255, c.b * 255]; };
-  const famAt = (k: number) => cellAt[k] >= 0 && best[k] > 0.25 ? fam[cellAt[k]] : -1, used = new Set<number>();
+  const tints = new Map<number, number[]>(), tint = (f: number) => { let t = tints.get(f);   // (one colour a block, worked out once)
+    if (!t) { const c = new THREE.Color().setHSL((f * 0.61803398875) % 1, 0.55, 0.58); t = [c.r * 255, c.g * 255, c.b * 255]; tints.set(f, t); } return t; };
+  const pd = new Uint8Array(GW * GH * 4), famAt = (k: number) => cellAt[k] >= 0 && best[k] > 0.25 ? fam[cellAt[k]] : -1, used = new Set<number>();
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     const k = y * GW + x, f = famAt(k); if (f < 0) continue;
     used.add(f); const c = tint(f); pd[k * 4] = c[0]; pd[k * 4 + 1] = c[1]; pd[k * 4 + 2] = c[2];
-    let edge = 0;
-    for (const [dx, dy] of [[1, 0], [0, 1]]) { const yy = y + dy; if (yy < 0 || yy >= GH) continue; const g = famAt(yy * GW + ((x + dx + GW) % GW)); if (g >= 0 && g !== f) edge = 255; }
-    pd[k * 4 + 3] = edge;
+    const ge = famAt(y * GW + (x + 1) % GW), gn = y + 1 < GH ? famAt(k + GW) : -1;   // (a seam where the block east or north is another)
+    pd[k * 4 + 3] = (ge >= 0 && ge !== f) || (gn >= 0 && gn !== f) ? 255 : 0;
   }
-  const pl = new THREE.DataTexture(pd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  yield* pause(); const pl = new THREE.DataTexture(pd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   pl.wrapS = THREE.RepeatWrapping; pl.magFilter = pl.minFilter = THREE.LinearFilter; pl.generateMipmaps = false; pl.needsUpdate = true;
   // the motion: one arrow for each patch of about 6°, from the cell nearest its middle; mm a year = km per million years
   const bins = new Map<number, [number, number]>(), arrows: Arrow[] = []; let fastest = 0;
@@ -563,23 +593,25 @@ function build(W: Engine, t: number, mw: number, regions: Region[] | null = null
     fastest = Math.max(fastest, cm); arrows.push({ p, v, cm, e: E[i] });
   }
   const fm = finds ? new Map<number, Find>(finds.map(([i, nn, sites, sea, coast, land]) => [i, { i, n: nn, sites, sea, coast, land }])) : finds;
-  part('grids');
+  part('grids'); yield* pause();
   const cw = Math.min(mw, 2048);                         // (the landscapes are softened, so 2,048 wide is all they need)
-  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw, false);
+  const L = yield* engineJob<{ ice: HTMLCanvasElement | null; cover: HTMLCanvasElement | null }>(W.globeLayersJob(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw, false)); part('layersE'); yield* pause();
   // the coast exactly as the atlas map draws it (WorldMap.globeCoast), and how far each point of the sea lies from it (the waterlines)
-  const coast = W.globeCoast(t, mw, mw / 2) as HTMLCanvasElement & { atlas: boolean }; part('coast');
+  // (the map of the seas of the time is traced by the engine's worker meanwhile, W.seaWant: traced here it held the page 40–60 ms more)
+  yield* waitFor(() => W.seaWant(t)); part('seas');
+  const coast = (yield* engineJob<HTMLCanvasElement>(W.globeCoastJob(t, mw, mw / 2))) as HTMLCanvasElement & { atlas: boolean }; part('coast'); yield* pause();
   // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
   part('layers');
-  const ith = L.ice ? iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null, h = heightTex(hd, ith); part('ice');
+  const ith = L.ice ? yield* iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null; yield* pause(); const h = heightTex(hd, ith); part('ice'); yield* pause();
   for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const cov = L.cover ? soften(L.cover, L.cover.width / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
-  part('cover');
+  part('cover'); yield* pause();
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
   // the waters: the biggest rivers only on a quick frame (the plates playing), down to the middle-sized on a full one (fewer on a phone)
-  const wc = W.globeWaters ? W.globeWaters(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
-  part('waters');
+  const wc = W.globeWatersJob ? (yield* engineJob(W.globeWatersJob(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3))) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
+  part('waters'); yield* pause();
   const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
-  const wlw = mw >= 4096 ? 2048 : 1024; waterDist(coast, t <= 3.6 && W.seaLevel(t) < -10 ? hd : null, wlw); part('wl');
+  const wlw = mw >= 4096 ? 2048 : 1024; yield* waterDistJob(coast, t <= 3.6 && W.seaLevel(t) < -10 ? hd : null, wlw); part('wl'); yield* pause();
   part('pw'); const land = tex(coast)!; part('pl'); const ice = tex(L.ice); part('pi'); const cover = tex(cov); part('pc');
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, seams, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
@@ -601,6 +633,11 @@ vec4 vnd(vec3 x) {                                   // value noise and its slop
 const SAMPLE = `
 uniform sampler2D uH0, uH1, uL0, uL1; uniform float uMix, uMask0, uMask1, uCell0, uCell1, uDrop0, uDrop1, uIceOn, uDome;
 const float PI = 3.14159265358979;
+// (two moments are read and blended only while the globe fades from one to the next; the rest of the time, nearly always, uMix is exactly 1
+// and only the moment shown is read: half the texture reads. The selection is evaluated alone, so the other side's reads are skipped)
+#define ONE0 (uMix < 0.999)
+#define ONE1 (uMix > 0.001)
+#define MIX2(A, B) (uMix >= 0.999 ? (B) : uMix <= 0.001 ? (A) : mix((A), (B), uMix))
 vec2 uvOf(vec3 p) { return vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5); }
 // a smooth (cubic B-spline) reading of a coarse grid, from four filtered reads: no creases between the half-degree points
 vec4 cubicW(float v) { vec4 n = vec4(1.0, 2.0, 3.0, 4.0) - v, s = n * n * n; float x = s.x, y = s.y - 4.0 * s.x, z = s.z - 4.0 * s.y + 6.0 * s.x; return vec4(x, y, z, 6.0 - x - y - z) / 6.0; }
@@ -648,18 +685,22 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
 // (gDry: how much of this ground is sea floor the Ice Age's lower sea left dry)
 float gIce = 0.0, gDry = 0.0, gMapC = 0.0, gM = 0.0;
 float heightAt(vec2 uv, vec2 uvE, out float land, out vec2 slope) {
-  vec4 a = smoothTex(uH0, uvE), b = smoothTex(uH1, uvE);
-  a.r -= a.a * (1.0 - uIceOn * uDome); b.r -= b.a * (1.0 - uIceOn * uDome); gIce = mix(a.a, b.a, uMix) * uIceOn * uDome;   // (uDome: the lens takes the painted height away)
-  float d0, d1, m0, m1, o0, o1; land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix); gDry = mix(d0, d1, uMix); gMapC = mix(m0, m1, uMix); gM = mix(o0, o1, uMix);
+  vec4 a = vec4(0.0), b = vec4(0.0); float l0 = 0.0, l1 = 0.0, d0 = 0.0, d1 = 0.0, m0 = 0.0, m1 = 0.0, o0 = 0.0, o1 = 0.0;
+  if (ONE0) { a = smoothTex(uH0, uvE); a.r -= a.a * (1.0 - uIceOn * uDome); l0 = landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0); }   // (uDome: the lens takes the painted height away)
+  if (ONE1) { b = smoothTex(uH1, uvE); b.r -= b.a * (1.0 - uIceOn * uDome); l1 = landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1); }
+  gIce = MIX2(a.a, b.a) * uIceOn * uDome;
+  land = MIX2(l0, l1); gDry = MIX2(d0, d1); gMapC = MIX2(m0, m1); gM = MIX2(o0, o1);
   land = max(land, smoothstep(30.0, 200.0, gIce));   // (an ice sheet covers the lakes of today under it: they are the ice's own work)
-  slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
+  slope = MIX2(a.gb, b.gb); return MIX2(a.r, b.r);
 }
 float heightAt(vec2 uv, out float land) {
-  vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv); float e0 = a.r - a.a * (1.0 - uIceOn * uDome), e1 = b.r - b.a * (1.0 - uIceOn * uDome);
-  gIce = mix(a.a, b.a, uMix) * uIceOn * uDome;
-  float d0, d1, m0, m1, o0, o1; land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix);
+  vec4 a = vec4(0.0), b = vec4(0.0); float e0 = 0.0, e1 = 0.0, l0 = 0.0, l1 = 0.0, d0, d1, m0, m1, o0, o1;
+  if (ONE0) { a = smoothTex(uH0, uv); e0 = a.r - a.a * (1.0 - uIceOn * uDome); l0 = landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0); }
+  if (ONE1) { b = smoothTex(uH1, uv); e1 = b.r - b.a * (1.0 - uIceOn * uDome); l1 = landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1); }
+  gIce = MIX2(a.a, b.a) * uIceOn * uDome;
+  land = MIX2(l0, l1);
   land = max(land, smoothstep(30.0, 200.0, gIce));
-  return mix(e0, e1, uMix);
+  return MIX2(e0, e1);
 }`;
 
 const VS = `
@@ -730,7 +771,7 @@ void main() {
   float mtn = smoothstep(250.0, 2600.0, e - iceT) * land * (1.0 - onIce), hill = smoothstep(30.0, 600.0, e - iceT) * land * (1.0 - onIce);
   // the ground's colour: the sketch of climate belts, or today's measured landscapes, then ice where the records put it
   vec2 uvC = uv + (w1.yz * 0.0016 + w2.yz * 0.0006 + w3.yz * 0.0007) * wk;
-  vec3 c0 = smoothTex(uC0, uvC).rgb, c1 = smoothTex(uC1, uvC).rgb;
+  vec3 c0 = ONE0 ? smoothTex(uC0, uvC).rgb : vec3(0.0), c1 = ONE1 ? smoothTex(uC1, uvC).rgb : vec3(0.0);
   // where two belts meet they shaded into each other over a degree or more (the sketch is kept on a half-degree grid and read smoothly);
   // there each point now takes the nearer of the two colours round about, the border moved by the painted noise: forest in clumps out into
   // the scrub, tongues of sand into the forest. An edge is never finer than about a pixel, so a far view is unchanged
@@ -742,9 +783,9 @@ void main() {
     if (uMix > 0.001) c1 = mix(c1, crisp(c1, smoothTex(uC1, uvC + o1).rgb, smoothTex(uC1, uvC - o1).rgb, smoothTex(uC1, uvC + o2).rgb, smoothTex(uC1, uvC - o2).rgb, nz), pw); }
   // (today's landscapes: their mapped edges are some tens of kilometres wide, so they are read a little unevenly, not as straight cuts)
   vec2 wv = uv + (w2.yz * 0.0012 + w3.yz * 0.0004) * vec2(1.0, 2.0);
-  if (uHasV0 > 0.5) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
-  if (uHasV1 > 0.5) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
-  vec3 ground = mix(c0, c1, uMix);
+  if (uHasV0 > 0.5 && ONE0) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
+  if (uHasV1 > 0.5 && ONE1) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
+  vec3 ground = MIX2(c0, c1);
   // today: the land in its own colours as satellites saw it (NASA's Blue Marble), where the picture shows land (its sea, and the blur of its
   // coast, are left out, so where it and this globe's coast differ a little the land keeps the climate's colour)
   float satW = mix(uSatW0, uSatW1, uMix), bathW = mix(uBathW0, uBathW1, uMix);
@@ -792,8 +833,8 @@ void main() {
   else if (mix(uCell0, uCell1, uMix) < 0.5 && uOct > 0.5) {   // the atlas map's own coast, where the map of the time draws it (the coast
     // canvas's blue, read over a couple of degrees so the change from today's coast is gradual): read a little softly, the grain moving its
     // line by some tens of kilometres, so it has small bays, headlands and islets instead of the smooth curves traced from a one-degree grid
-    float mb = mix(smoothLod4(uL0, uv, 180.0).b, smoothLod4(uL1, uv, 180.0).b, uMix);
-    if (mb > 0.01) { float ms = mix(smoothLod4(uL0, uv, 1440.0).r, smoothLod4(uL1, uv, 1440.0).r, uMix);
+    float mb = MIX2(smoothLod4(uL0, uv, 180.0).b, smoothLod4(uL1, uv, 180.0).b);
+    if (mb > 0.01) { float ms = MIX2(smoothLod4(uL0, uv, 1440.0).r, smoothLod4(uL1, uv, 1440.0).r);
       // (the grain's broad octaves only: its finest would make the line flicker from pixel to pixel when the globe is far)
       float nz = (w2.x - 0.5) * 0.55 + (w3.x - 0.5) * 0.45 * smoothstep(257.0, 514.0, top) + pv * 0.25 * smoothstep(400.0, 1200.0, top);
       land = mix(land, smoothstep(0.42, 0.58, ms + nz), smoothstep(0.02, 0.35, mb) * uPaint); } }
@@ -820,17 +861,17 @@ void main() {
   ground = mix(ground, g0 * (1.0 + 0.2 * pv * (0.3 + 0.7 * hill)), sw * 0.85);   // (a satellite's picture needs no painted colours, only a little grain below its 7 km)
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
-  vec4 wa = (uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0)) * (1.0 - uMix) + (uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0)) * uMix;
+  vec4 wa = MIX2(uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0), uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0));
   wa *= uWaters * (1.0 - onIce); float wet = clamp((wa.b - wa.r) * 4.0, 0.0, 1.0);
   ground = ground * (1.0 - wa.a) + wa.rgb;
   n = normalize(mix(n, up, wet));
   // (alpha: how much ice, as the map fades it; where two of its ice maps overlap as it moves from one to the next, solid ice)
   // (read smoothly at half a degree: the ice maps are traced from grids, so their outlines are staircases, which drawn sharp show as steps)
-  float iA = mix(uHasI0 > 0.5 ? smoothLod(uI0, uv, 720.0) : 0.0, uHasI1 > 0.5 ? smoothLod(uI1, uv, 720.0) : 0.0, uMix);
+  float iA = MIX2(uHasI0 > 0.5 ? smoothLod(uI0, uv, 720.0) : 0.0, uHasI1 > 0.5 ? smoothLod(uI1, uv, 720.0) : 0.0);
   // (the sea floor the lower sea left dry beside the ice is under it: the ice maps and the coast of the time come from different records and
   // part a few kilometres apart, less than the maps' degree, which raised 22 times stood as a bare step between the ice and the sea)
   if (gDry > 0.01) { float lc = log2(float(textureSize(uI0, 0).x) / 360.0);
-    float iB = mix(uHasI0 > 0.5 ? textureLod(uI0, uv, lc).a : 0.0, uHasI1 > 0.5 ? textureLod(uI1, uv, lc).a : 0.0, uMix);
+    float iB = MIX2(uHasI0 > 0.5 ? textureLod(uI0, uv, lc).a : 0.0, uHasI1 > 0.5 ? textureLod(uI1, uv, lc).a : 0.0);
     iA = max(iA, 0.8 * gDry * smoothstep(0.1, 0.25, iB)); }
   // (an ice sheet's edge is a line, not a veil: where two ice maps blend, as one gives way to the next, the edge is drawn where either holds
   // more than about half the weight, a little unevenly between them, so in the years between two maps it moves across in lobes)
@@ -852,7 +893,7 @@ void main() {
   // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
   float unk = 0.0;
   if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
-    unk = smoothstep(0.4, 0.08, mix(textureLod(uL0, uv, lc).r, textureLod(uL1, uv, lc).r, uMix)) * smoothstep(0.6, 0.4, landB)
+    unk = smoothstep(0.4, 0.08, MIX2(textureLod(uL0, uv, lc).r, textureLod(uL1, uv, lc).r)) * smoothstep(0.6, 0.4, landB)
       * smoothstep(0.0012, 0.0004, length(slope)); }   // (not a bay the grain cut, nor the strip of sea at the foot of a coast's slope: those are shallow)
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
   d = mix(d, 45.0, unk);   // (evenly: no banks or channels painted where no depth is known)
@@ -871,7 +912,7 @@ void main() {
   // coast on the screen as on the atlas map (WL, in CSS pixels), until the globe is so close that they would crowd the shore: then they stay
   // on the ground, about 9 to 80 km out. Then a pale glow just off the shore, and the coast itself as a dark line
   vec3 sea0 = sea;   // (the sea before its lines: the lens's pencil keeps the lines)
-  float wlv = (1.0 - land) * (1.0 - ice) * (1.0 - capS), wd = mix(LTEX(uL0, uv).g, LTEX(uL1, uv).g, uMix), dkm = wd * wd * ${WL_MAX}.0;
+  float wlv = (1.0 - land) * (1.0 - ice) * (1.0 - capS), wd = MIX2(LTEX(uL0, uv).g, LTEX(uL1, uv).g), dkm = wd * wd * ${WL_MAX}.0;
   if (wlv > 0.0) {
     // (no nearer the coast than about one and a half of the distances' own points, which are uWLkm apart; closer than that they fade out)
     float fw = max(fwidth(dkm), 1e-3), kpx0 = fp * 6371.0 * uDpr, kfl = uWLkm * 0.7, kpx = max(kpx0, kfl), wl = 0.0;
@@ -892,7 +933,7 @@ void main() {
   if (top > 643.0 && land < 1.0) { vec4 c = vnd(p * 520.0 + 8.0); vec3 cg = c.yzw - up * dot(c.yzw, up); sn = normalize(up + cg * 0.03 * smoothstep(643.0, 1286.0, top) * uPaint); }
   // the plate layer: each block of the model in its own colour (where a block is), a bright seam where two meet
   vec3 groundB = ground;   // (the belts as painted, before any layer's tint: belts())
-  vec4 pl = mix(texture(uPl0, uv), texture(uPl1, uv), uMix); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
+  vec4 pl = MIX2(texture(uPl0, uv), texture(uPl1, uv)); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
   vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
   ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
   // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
@@ -1040,6 +1081,14 @@ export function Globe3D() {
     // the picture's sharpness: full when the globe is still; lighter while a hand turns it or it glides (the full picture follows when it stops)
     const PR_FULL = Math.min(devicePixelRatio, 2), PR_MOVE = Math.max(0.75, PR_FULL * 0.55);
     renderer.setPixelRatio(PR_FULL); renderer.setClearColor(0x000000, 0);
+    // (a lighter frame is drawn smaller into a picture of its own and stretched onto the canvas; the canvas itself keeps its size: resized at the
+    // start and end of every turn, and twice at every change of moment, it reallocated its drawing buffers each time, a visible hitch, Dec 2026)
+    const moveRT = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false });
+    const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), blitScene = new THREE.Scene();
+    blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uT: { value: moveRT.texture } }, glslVersion: THREE.GLSL3,
+      depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+      vertexShader: 'out vec2 vU; void main() { vU = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform sampler2D uT; in vec2 vU; layout(location = 0) out vec4 o; void main() { o = texture(uT, vU); }' })));
     el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy()); BIG = !phone && renderer.capabilities.maxTextureSize >= 8192;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     camera.position.set(0, 0.35, 4.3);
@@ -1078,18 +1127,26 @@ export function Globe3D() {
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
     atmo.visible = false; scene.add(atmo);
+    // (the stars and the arrows write the screen's own colour, as the ground's shaders do: three's own materials write light when they draw into
+    // a picture of their own, so in a lighter frame they would have darkened)
+    const OETF = 'vec3 oetf(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }';
+    const starMat = new THREE.ShaderMaterial({ uniforms: { uScale: { value: PR_FULL } }, glslVersion: THREE.GLSL3, transparent: true, depthWrite: false,
+      vertexShader: 'uniform float uScale; in vec3 color; out vec3 vC; void main() { vC = color; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = 1.4 * uScale; }',
+      fragmentShader: OETF + ' in vec3 vC; layout(location = 0) out vec4 o; void main() { o = vec4(oetf(vC), 0.8); }' });
     // the stars: a fixed field (the same every time), far behind, only a backdrop
     { const N = 1400, pos = new Float32Array(N * 3), col = new Float32Array(N * 3); let s = 7;
       const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), b = 0.25 + Math.pow(rnd(), 3) * 0.75;
         pos.set([r * Math.cos(a) * 40, u * 40, r * Math.sin(a) * 40], i * 3); col.set([b * (0.85 + rnd() * 0.15), b * 0.92, b], i * 3); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.4, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false }))); }
+      scene.add(new THREE.Points(g, starMat)); }
 
     // plate motion: an arrow at each patch of about 6°, along the plate's path, as long as it is fast; pale and slow to amber and fast
     const arrowGeo = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.5, -0.12); sh.lineTo(0.18, -0.12); sh.lineTo(0.18, -0.42); sh.lineTo(0.5, 0); sh.lineTo(0.18, 0.42);
       sh.lineTo(0.18, 0.12); sh.lineTo(-0.5, 0.12); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
-    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide }), 1500);
+    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      vertexShader: 'out vec3 vC; void main() {\n vC = vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\n vC = instanceColor;\n#endif\n gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
+      fragmentShader: OETF + ' in vec3 vC; layout(location = 0) out vec4 o; void main() { o = vec4(oetf(vC), 0.92); }' }), 1500);
     arrows.count = 0; arrows.visible = false; arrows.renderOrder = 2; scene.add(arrows);
     const lift = (e: number) => 1 + Math.max(e, 0) / 6371000 * U.uExag.value + 0.007;
     const setArrows = (b: Built) => {
@@ -1319,10 +1376,11 @@ export function Globe3D() {
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
     const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
-    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, builds: [] as [number, number][] };   // (frames + idle: how often the loop ran)
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0;
-    const setPR = (x: number) => { if (renderer.getPixelRatio() === x) return; renderer.setPixelRatio(x); for (const m of [findMat, rockMat]) m.uniforms.uScale.value = x; };
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0;
+    let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
+    const setPR = (x: number) => { if (drawnPR === x) return; drawnPR = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
     const frame = (now: number, force = false) => {
       if (force && raf) cancelAnimationFrame(raf); raf = 0; if (!live) return;
@@ -1334,22 +1392,28 @@ export function Globe3D() {
       if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
         const v = turn.a.clone().lerp(turn.b, e).normalize(), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
         camera.position.copy(v.multiplyScalar(d)); if (k >= 1) { const done = turn.done; turn = null; if (done) done(); } }
-      const moved = controls.update(), spin = controls.autoRotate && !held && !anim;
+      // (the slow turn by the time passed, not a step a frame: on a screen that refreshes 120 times a second it had turned twice as fast)
+      const dt = now - lastUpd > 100 || now <= lastUpd ? 1 / 60 : (now - lastUpd) / 1000; lastUpd = now;
+      const moved = controls.update(dt), spin = controls.autoRotate && !held && !anim;
       if (held || anim || (moved && !spin)) lastMove = now;
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
-      const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && renderer.getPixelRatio() !== PR_FULL);
+      const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && drawnPR !== PR_FULL);
       if (draw) { setPR(light ? PR_MOVE : PR_FULL); dirty = false; lastDraw = now;
       // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
       // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
-      U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = renderer.getPixelRatio();
+      U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = drawnPR;
       U.uRelL.value.copy(f).multiplyScalar(0.45).addScaledVector(r, -0.63).addScaledVector(u, 0.63).normalize();
       U.uCam.value.copy(camera.position);
-      const p0 = performance.now(); renderer.render(scene, camera); const p1 = performance.now(); placeMarks();
+      const p0 = performance.now();
+      if (drawnPR === PR_FULL) renderer.render(scene, camera);
+      else { const rw = Math.max(1, Math.round(el.clientWidth * drawnPR)), rh = Math.max(1, Math.round(el.clientHeight * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
+        renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
+      const p1 = performance.now(); placeMarks();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; } else PERF.idle++;
       // (the camera's 'change' during controls.update() may already have asked for the next frame: never ask twice, or the frames double each time)
-      if (!raf && (fade || turn || controls.autoRotate || held || now < until || renderer.getPixelRatio() !== PR_FULL)) raf = requestAnimationFrame(frame);
+      if (!raf && (fade || turn || controls.autoRotate || held || now < until || drawnPR !== PR_FULL)) raf = requestAnimationFrame(frame);
     };
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
@@ -1408,6 +1472,10 @@ export function Globe3D() {
     const laterFinds = (b: Built) => { if (b.finds !== undefined) return; setTimeout(() => { if (!live || cur !== b) return; const c = W.globeCells(b.t); if (!c || c.finds === undefined) { laterFinds(b); return; }
       b.finds = c.finds ? new Map((c.finds as number[][]).map(([i, n, sites, sea, coast, land]) => [i, { i, n, sites, sea, coast, land }])) : null; setFinds(b); summary(b); kick(300); }, 400); };
     let quick = false;
+    // (a moment is made in pieces of a few milliseconds, each posted as a task of its own, so the browser draws a frame between them when one is due)
+    const SLICE = 8, mc = new MessageChannel(), jobs: (() => void)[] = [];
+    mc.port1.onmessage = () => { const f = jobs.shift(); if (f) f(); };
+    const later = (f: () => void) => { jobs.push(f); mc.port2.postMessage(0); };
     // while a hand drags the dial, a quick moment is built at most every 1.5 builds' time, so the dial and the globe keep up with the hand
     let pend = 0, lastEnd = 0, lastDur = 0;
     const show = (tt: number, q = false) => {
@@ -1417,11 +1485,25 @@ export function Globe3D() {
       busy = true;
       const go = () => {
         if (!live) return;
-        const target = want, fast = quick, t0 = performance.now();
+        const target = want, fast = quick;
         if (target <= HIST_T && !HIST.asked) { HIST.asked = true; loadHist().then(d => { if (!live || !d) return; HIST.d = d; setHist(d); if (cur && cur.t <= HIST_T) show(cur.t); }); }
-        const b = build(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target));
-        if (!b) { setTimeout(go, 120); return; }
-        lastEnd = performance.now(); lastDur = lastEnd - t0; setMs(Math.round(lastDur)); PERF.builds.push([target, Math.round(lastDur)]);
+        // the moment is made a piece at a time (buildJob), a few milliseconds at a go, the globe drawing its frames between; then its textures go
+        // to the graphics chip one at a time (else the first frame to use them carried them all, a long frame); then it is shown
+        const job = buildJob(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target)); let spent = 0, most = 0;
+        const step = () => {
+          if (!live) return; const a = performance.now(); let r: IteratorResult<void | 'wait', Built | null>;
+          do r = job.next(); while (!r.done && r.value !== 'wait' && performance.now() - a < SLICE);
+          const d = performance.now() - a; spent += d; most = Math.max(most, d); if (!r.done) { if (r.value === 'wait') setTimeout(step, 16); else later(step); return; }
+          if (!r.value) { setTimeout(go, 120); return; }
+          const nb = r.value, ups = [nb.h, nb.c, nb.land, nb.ice, nb.cover, nb.water, nb.pl].filter(Boolean) as THREE.Texture[];
+          const upload = () => { if (!live) return; const a = performance.now(); while (ups.length && performance.now() - a < SLICE) renderer.initTexture(ups.shift()!);
+            const d = performance.now() - a; spent += d; most = Math.max(most, d); if (ups.length) later(upload); else { PERF.slices.push(Math.round(most)); done(nb, spent, fast); } };
+          upload(); };
+        step();
+      };
+      const done = (b: Built, spent: number, fast: boolean) => {
+        const target = b.t;
+        lastEnd = performance.now(); lastDur = spent; setMs(Math.round(lastDur)); PERF.builds.push([target, Math.round(lastDur)]);
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
         const old = cur; cur = b; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setRange(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p || 'fact' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
@@ -1521,7 +1603,7 @@ export function Globe3D() {
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -1622,7 +1704,7 @@ export function Globe3D() {
           if (n + f > bd) { bd = n + f; best = [lat, lon]; } }
         return best; },
       offset: () => view ? view.x1 : 0,
-      perf: () => ({ ...PERF, builds: PERF.builds.slice(), parts: { ...PARTS }, px: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
+      perf: () => ({ ...PERF, builds: PERF.builds.slice(), slices: PERF.slices.slice(), parts: { ...PARTS }, piece: { ...PIECE }, px: drawnPR, canvasPx: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
         verts: earth.geometry.getAttribute('position').count, tex: cur ? { land: (cur.land.image as HTMLCanvasElement).width, cover: cur.cover ? (cur.cover.image as HTMLCanvasElement).width : 0 } : null }),
       // as a hand dragging the dial asks: each moment quickly, one after another (show(t, true)); go(t): one moment in full
       scrub: (ts: number[]) => { for (const x of ts) show(x, true); }, go: (x: number) => show(x),
@@ -1631,9 +1713,13 @@ export function Globe3D() {
         for (let i = 0; i < n; i++) { camera.position.copy(a).applyAxisAngle(new THREE.Vector3(0, 1, 0), (i + 1) * 0.01); frame(performance.now(), true); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }
         camera.position.copy(a); kick(100); return (performance.now() - t0) / n; },
       snap: () => { frame(performance.now(), true); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
+      // one lighter frame, as a turning hand gets (drawn smaller and stretched onto the canvas), read back; the sharp one follows by itself
+      cam: () => camera.position.toArray(),   // (where the camera is: the checks time the slow turn)
+      snapLight: () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; lastMove = performance.now(); frame(performance.now());
+        const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; })
       .catch(() => setStatus('The globe could not load.'));
-    return () => { live = false; cancelAnimationFrame(raf); overlay.remove(); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; cancelAnimationFrame(raf); overlay.remove(); ro.disconnect(); controls.dispose(); mc.port1.close(); moveRT.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

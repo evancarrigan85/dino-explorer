@@ -576,7 +576,20 @@ builds, passes the checks and has been looked at.
   never asks for the next one twice** (`raf`: the controls' 'change' during `controls.update()` may already have asked — asking again doubled
   the frames at every refresh while the globe turned by itself, and the first load froze, 8 Dec; checks run with reduced motion, so one
   check runs with motion on and counts the loop's runs); while a hand
-  turns it, it draws at a lower resolution (`PR_MOVE`) and sharp again 200 ms after; the sphere's corners are shared (`mergeVertices`), the
+  turns it, it draws at a lower resolution (`PR_MOVE`) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
+  the canvas, which keeps its size (resizing it as a touch began and ended had cost ~50 ms each time; the stars, finds, rocks and arrows have small
+  shaders of their own that finish their colours as the canvas does, `oetf`, so a moving frame has a still one's colours); a frame at rest reads
+  only the moment shown (`ONE0`/`ONE1`/`MIX2` in `SAMPLE`: two moments only while they fade, a third cheaper, the same pixels); the slow turn goes
+  by the time passed (`controls.update(dt)`: a step a frame had turned it twice as fast at 120 Hz). **A moment is made a piece at a time**
+  (Evan, 15 Dec 2026: “The movement is choppy too”; made in one go it held the page 0.4–1.2 s at every step of ▶ and the dial, longer on a
+  phone): `buildJob` is a generator that pauses (`pause()`) between its steps and every 1,024 cells; `show()` runs it in slices of `SLICE`
+  (8 ms) posted through a MessageChannel, so frames are drawn between them, then hands its textures to the graphics chip one at a time
+  (`renderer.initTexture`); the engine's own steps are jobs too (`W.globeCoastJob`, `globeLayersJob`, `globeWatersJob`, run by `engineJob`:
+  the projection is swapped only inside a piece, and each piece reads one pixel so it pays for its own drawing); the maps of the seas are traced
+  by the engine's worker (`W.seaWant`; the build waits with `waitFor`), the ice domes pause between their steps, outlines that never move are
+  kept projected by width (`geoPW`), and scratch arrays are kept between builds (`SCR`). `perf().slices` is each build's longest slice and
+  `perf().piece` the longest piece with the step it ended in (most are 30–60 ms in headless Chromium; a garbage collection or the first
+  projection at a new width can make one 80–100 ms). The sphere's corners are shared (`mergeVertices`), the
   slope of the land is stored beside its height (`heightTex`) so the ground's shader reads it once; a moment's build times each step
   (`PARTS`: cells, splat, grids, layers, cover, waters, and each layer's texture, which is when the browser draws it); the landscapes and the
   empires' washes are drawn 2,048 wide (they are softened anyway), the coasts 4,096 on a desktop; a hand dragging the dial gets a quick moment
@@ -586,7 +599,7 @@ builds, passes the checks and has been looked at.
   Earth again only if the reader was not closer in (`fitLen`: the evidence lens's bar, growing the time panel, had thrown a close view away). Test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`, `offset()` (the globe's
   shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),
-  `scrub([t…])` (as a dragging hand asks), `go(t)`. Headless Chromium draws it in software: give checks minutes, and never read its frame
+  `scrub([t…])` (as a dragging hand asks), `go(t)`, `snapLight()` (a moving frame, drawn and read back), `cam()` (the camera's place). Headless Chromium draws it in software: give checks minutes, and never read its frame
   times as a phone's (`perf()` counts are what the checks hold).
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;
