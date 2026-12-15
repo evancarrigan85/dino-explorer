@@ -85,7 +85,7 @@ projected) — in slices of 8 ms with frames drawn between: the longest piece of
 that, 300–1,200 ms) to 30–60 ms, with a garbage collection or a first projection at a new width now and then 80–100 ms. A frame at rest
 reads one moment (a third cheaper, the same pixels); a moving frame is drawn into a picture of its own and stretched, the canvas never
 resized; the slow turn goes by the time passed. Built moments are the same pixels as before (a handful within 2 levels at 120 Ma). A phone
-has not been timed: headless Chromium cannot say how a phone feels, so Evan's eye is the test.
+has not been timed: headless Chromium cannot say how a phone feels, so Evan's eye is the test. Shipped 15 Dec (b49f3da).
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
