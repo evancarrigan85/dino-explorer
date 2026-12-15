@@ -72,7 +72,8 @@ the Ice Age ice sheets' height go (the fine detail at 150 Ma drops as `octaves(0
 coasts, colours, seas and ice turn to pencil (relief shading on paper, the sea a cooler paper with its waterlines), and the fossil finds (37,113 at
 150 Ma) and climate rocks (230) are drawn in colour, inked, with the animals' sites; today stays in colour (satellites, surveys, soundings); before
 540 Ma all the land is pencil. The words say which is which and give the counts, and its “?” says how each is known (Merdith et al. 2021, Scotese
-& Wright 2018, the Paleobiology Database and why its finds map where people dug, Raja et al. 2022). A link carries it (`sure=`). Next: ride the
+& Wright 2018, the Paleobiology Database and why its finds map where people dug, Raja et al. 2022). A link carries it (`sure=`). Checking it found an older fault: the time panel growing (the bar opening) fitted the
+whole Earth again and threw a close view away; now it does so only if the reader was not closer in. Next: ride the
 plate, then and now, the postcard, the tidy-up, if Evan agrees.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new

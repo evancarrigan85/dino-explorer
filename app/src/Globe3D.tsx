@@ -1365,8 +1365,8 @@ export function Globe3D() {
       const head = el.parentElement?.querySelector('.g3-head') as HTMLElement | null, foot = el.parentElement?.querySelector('.g3-time') as HTMLElement | null;
       const top = head ? head.offsetTop + head.offsetHeight : 0, bot = foot ? h - foot.offsetTop : 0; el.parentElement?.style.setProperty('--g3-top', top + 'px'); el.parentElement?.style.setProperty('--g3-foot', bot + 'px');
       const tall = w / h < 0.8, room = Math.max(h * 0.4, h - bot - (tall ? top : 0) - 12), hr = Math.atan(Math.tan(hv) * room / h);
-      // (fitted again only if the reader is not closer in than the whole Earth: the time panel growing, as when the evidence lens's bar opens, or a
-      // phone's address bar coming and going, had thrown the reader's close view away, Dec 2026)
+      // (fitted again only if the reader is not closer in than the whole Earth: the time panel growing, as when the evidence lens's bar opens, had
+      // thrown the reader's close view away, Dec 2026; the window changing size is handled the same way)
       if (fit !== false) { const len = Math.max(1.08 / Math.sin(hr * 0.94), 1.08 / Math.sin(hh * 0.86), 1.08 / Math.sin(hv * 0.76));
         if (!fitLen || camera.position.length() >= fitLen * 0.97) camera.position.setLength(len); fitLen = len; }
       const dy = (bot - (tall ? top : 0)) / 2, wide = w / h > 1.25 && w > 760;
