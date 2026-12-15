@@ -38,7 +38,7 @@ zhu2009 | Zhu | 2009 | The oldest articulated osteichthyan reveals mosaic gnatho
 zhu2013 | Zhu | 2013 | A Silurian placoderm with osteichthyan-like marginal jaw bones | a:Entelognathus, t:fish
 briggs2016 | Briggs | 2016 | Tiny individuals attached to a new Silurian arthropod suggest a unique mode of brood care | a:Aquilonifer
 wells1963 | Wells | 1963 | Coral growth and geochronometry | p:devonian
-algeo1998 | Algeo | 1998 | Terrestrial-marine teleconnections in the Devonian: links between the evolution of land plants, weathering processes, and marine anoxic events | p:devonian, e:devonian
+algeo1998 | Algeo | 1998 | Terrestrial-marine teleconnections in the Devonian: links between the evolution of land plants, weathering processes, and marine anoxic events | p:devonian, e:devonian, m:landcover
 daeschler2006 | Daeschler | 2006 | A Devonian tetrapod-like fish and the evolution of the tetrapod body plan | a:Tiktaalik, x:tiktaalik, j:you, t:fish
 long2008 | Long | 2008 | Live birth in the Devonian period | a:Materpiscis
 niedzwiedzki2010 | Niedźwiedzki | 2010 | Tetrapod trackways from the early Middle Devonian period of Poland | a:Zachełmie trackmaker

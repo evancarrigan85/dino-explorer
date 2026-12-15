@@ -447,6 +447,22 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe takes its ice from the atlas’s records: the ice sheets over Scandinavia and Canada 21,000 years ago, none on Scandinavia today, no polar cap at 66 million years ago, the Late Paleozoic cap at 300, gone by 286 with sea ice in the far south, and no coal of the time under ice or drawn as tundra; a cap about the end of the Devonian, none in the warm Mississippian, and the coal age’s coal on swamp', ev.scand21 > 150 && ev.canada21 > 150 && ev.scand0 === 0 && ev.cells > 10000 && ev.noCap252 && ev.cap300 > 30
         && ev.perm && ev.perm.cap === 0 && ev.perm.sea > 15 && ev.perm.coal > 150 && ev.perm.tundra === 0
         && ev.carb && ev.carb.cap360 > 10 && ev.carb.cap345 === 0 && ev.carb.sea345 === 0 && ev.carb.cap318 > 30 && ev.carb.land > 60 && ev.carb.plain === 0 && ev.carb.wet >= 0.95 * ev.carb.land, JSON.stringify(ev));
+      // the Devonian: no forest before the oldest fossil forest (385 million years ago); then it climbs from the shore, the uplands and dry ground last
+      // (Algeo & Scheckler 1998: only the seed plants, at the end of the Devonian, left the wet lowlands), so the forest's share of the land grows through
+      // the Late Devonian instead of jumping from none to most at 385, and it stands lower than the moss and bare ground beside it; at the end of the
+      // Devonian the cap and its sea ice reach the stones the ice left (Isaacson et al. 2008), which a cap of 14° had missed
+      const dev = await p.waitForFunction(() => { const W = window.WorldMap, out = { f: {} };
+        for (const t of [386, 382, 375, 368, 358]) { const c = W.globeCells(t); if (!c) return null; let land = 0, fo = 0, fe = 0, oe = 0, on = 0;
+          for (let i = 0; i < c.n; i++) { const k = c.look[i]; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue; land++;
+            if (/^(forest|rainforest|swamp|boreal)$/.test(k)) { fo++; fe += c.E[i]; } else if (k === 'moss' || k === 'bare') { on++; oe += c.E[i]; } }
+          out.f[t] = +(fo / land).toFixed(3); if (t === 375) out.up = [Math.round(fe / fo), Math.round(oe / on)]; }
+        const caps = W.globeDeep(360).caps; let n = 0, sea = 0;
+        for (let j = 0; j < ROCKS.length; j += 5) { if (ROCKS[j] !== 3 || !(ROCKS[j + 3] >= 360 && ROCKS[j + 4] <= 360)) continue;
+          const q = W.locate(W.attach(ROCKS[j + 1] * ROCK_CELL, ROCKS[j + 2] * ROCK_CELL, 360), 360); if (!q) continue; n++; if (90 + q[1] < caps.ss) sea++; }
+        return Object.assign(out, { cap: caps.s, ss: caps.ss, n, sea }); }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe’s Devonian: no forest before the oldest fossil forest, then the forest climbs from the shore through the Late Devonian, the uplands last; at its end the ice reaches the stones it left',
+        !!dev && dev.f[386] === 0 && dev.f[382] > 0.01 && dev.f[382] < 0.2 && dev.f[375] > 0.3 && dev.f[375] < 0.65 && dev.f[368] > dev.f[375] && dev.f[358] > 0.8
+        && dev.up[0] < dev.up[1] && dev.cap >= 25 && dev.n >= 5 && dev.sea >= dev.n - 1, JSON.stringify(dev));
       // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
       const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
@@ -859,7 +875,7 @@ srv.listen(0, '127.0.0.1', async () => {
         && c400.TREES === firstTrees && jg.low > 20 && jg.green >= 0.6 * jg.low
         && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout)
         && /In the Permian the cap follows the stones/.test(rAbout) && /Montañez & Poulsen 2013/.test(rAbout) && /Fielding et al\. 2008/.test(rAbout)
-        && /approximate extents\. In the Carboniferous a small cap/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
+        && /approximate extents\. At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
         JSON.stringify({ j, c300, c400, firstTrees, jg }));
       // the age of Pangaea (Kutzbach & Gallimore 1989: dry, all year or for part of it, everywhere but its eastern coasts, its tropical western
       // coast and beyond 40°): 230 million years ago the land within 12° of the equator is no longer mostly rainforest (it was 60%, Dec 2026); across

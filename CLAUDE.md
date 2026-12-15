@@ -386,7 +386,7 @@ builds, passes the checks and has been looked at.
   returns to the living globe at the site's time; less motion goes straight there; a browser without WebGL 2 gets `noGL`, a page saying so with
   both other views): the Earth at one moment in three.js, 540 Ma to today,
   drawing only the engine's evidence — `WorldMap.globeCells(t)` (the hex map's cells: where each lay on our plates, its height above the
-  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws: `ICE` in `engine.js`, approximate extents; **the Carboniferous's** a small cap for the ice about the end of the Devonian (Isaacson et al. 2008), none
+  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws: `ICE` in `engine.js`, approximate extents; **the end of the Devonian's** reaching past 60° with sea ice to 52°, 362–358 Ma, over the stones ice left in Brazil, Niger and Bolivia (Isaacson et al. 2008; it had been 14°, reaching none of them); **the Carboniferous's** none
   355–334 Ma (warm, no stones left by ice near the pole in the climate rocks; it had held at 10–14° through 352–340), then the ice age's growing; **the Permian's** follows the climate rocks — the southern cap over the stones
   ice left until about 290 Ma, gone after, when coal covers that ground, and sea ice in the far south standing in for eastern Australia's glaciers until
   260 Ma, Montañez & Poulsen 2013, Fielding et al. 2008; it had 67 of the 188 coal sites of 290–252 Ma under ice at 286 Ma) and `WorldMap.globeLayers(t, w, h, cover)`
@@ -490,8 +490,10 @@ builds, passes the checks and has been looked at.
   is dry far from the sea even in the tropics **in the age of Pangaea** (`Bm.mega`, 1 from 260 to 200 Ma, eased over 280–260 and 200–180; the wet
   belt only within a few hundred km of the sea, `wetT`; Kutzbach & Gallimore 1989: dry everywhere but the eastern coasts, the tropical western coast
   and beyond 40°; the classic map's shader does the same, `uB2.w`), and draws **no forest
-  before the oldest fossil forest** (`TREES_MA` 385, = `content/eras.json` `trees`; low growth `moss` where wet, `bare` elsewhere; check.cjs holds
-  the two equal). **Trees stop with height** (`treeline`, `highGround`; Körner & Paulsen 2004, a rule of thumb said so on the page): ~4,000 m to
+  before the oldest fossil forest** (`TREES_MA` 385, = `content/eras.json` `trees`; low growth `moss` where wet and below `UPLAND` 800 m, `bare`
+  elsewhere; check.cjs holds the two equal), then **the forest climbs from the shore** (Algeo & Scheckler 1998: only the seed plants, at the end of
+  the Devonian, left the wet lowlands): its upper edge `HF` rises from the sea at 385 Ma to about 1,300 m at `SEEDS_MA` 359, slowly at first (over
+  half the land by 375), dry ground's scrub 400 m behind it, a sketch of the pace; it had been moss to 385 and forest everywhere the next million years. **Trees stop with height** (`treeline`, `highGround`; Körner & Paulsen 2004, a rule of thumb said so on the page): ~4,000 m to
   25°, falling to the sea at ~70° today; ~160 m a degree of the world's warmth near the equator, rising to 2.5× at the poles (`POLAR`; polar
   amplification, Holland & Bitz 2003), so in the warm ages lowland forest reaches the poles (Spicer & Chapman 1990; Rees et al. 2004), and the
   sketch's class gives way to `alpine`, then `rock` 900 m higher; cells within 10° of a pole are spread by their true distance all the way round

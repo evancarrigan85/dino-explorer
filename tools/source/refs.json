@@ -649,13 +649,14 @@
 "Algeo",
 "Scheckler"
 ],
+"type": "journal-article",
 "targets": [
 "p:devonian",
-"e:devonian"
+"e:devonian",
+"m:landcover"
 ],
-"title_expected": "Terrestrial-marine teleconnections in the Devonian: links between the evolution of land plants, weathering processes, and marine anoxic events",
-"type": "journal-article",
-"first": ""
+"first": "",
+"title_expected": "Terrestrial-marine teleconnections in the Devonian: links between the evolution of land plants, weathering processes, and marine anoxic events"
 },
 "daeschler2006": {
 "doi": "10.1038/nature04639",
