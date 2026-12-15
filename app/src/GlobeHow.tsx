@@ -5,9 +5,9 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[] }
+export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?'};
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -148,6 +148,18 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
     ['light', <><p><b>The light</b> is set to show the shape of the land; it is not a time of day. It comes from just over your shoulder, so the whole
         face of the Earth you see is lit, and the mountains are shaded from the upper left whichever way the globe is turned, as on a printed
         map. There are no clouds: nothing tells us where they were. The stars are a backdrop.</p></>],
+    ['sure', <><p><b>How sure are we?</b> slides the globe from all of it to only what was found, as each painting in this atlas can be questioned.
+        First <b>what is painted</b> goes: everything smaller than the maps’ one degree, about 110 km (the bumps of the hills, the small bays and
+        headlands, the patches where one kind of land meets another), and the height of the Ice Age’s ice sheets. Then <b>what is worked out from
+        clues</b> goes to pencil. Where the land lay comes from the plate model, built from the magnetism frozen into old rocks, the ages of the
+        ocean floor, and coasts and mountain belts that match across the oceans (Merdith et al. 2021); how high it stood, and where the sea covered
+        it, from the maps of the time, worked out from the rocks of each age (Scotese &amp; Wright 2018); its colours are a sketch from the climate
+        and its rocks; the polar caps are approximate, and the Ice Age’s ice sheets are drawn between the places where the ice left its marks.
+        <b>What was found</b> stays in colour: the fossil finds of the Paleobiology Database ({cite(c.found)}), the climate rocks (Boucot, Chen and
+        Scotese 2013) and the places on the animals’ cards. Even these are drawn where the plate model puts their rocks, and they are only where
+        people have looked: far more digging has been done in Europe and North America than elsewhere, so an empty stretch of the globe often means
+        nobody has searched it yet, not that nothing lived there. Today almost all of it is measured, by satellites, surveys and soundings, so it
+        stays in colour.</p></>],
     ['bar', <><p><b>The timeline bar is stretched.</b> At one scale, the first four billion years would fill almost all of it and the last few thousand
         would be far thinner than a hair, so each great stretch of time has its own share of the bar: the time before the Cambrian, the Paleozoic,
         the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside each the scale is even, except the Ice Age, which widens

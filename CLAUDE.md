@@ -448,6 +448,14 @@ builds, passes the checks and has been looked at.
   <name>,<lat>,<lon>&open=<kind>:<id>` (place, spark by name, fact, empire, belief, town, life), read once (`readShare`) when the first moment is
   built and the cards it names can be found, or on a hash change in an open tab; its town is shown, never kept on the device. **A pin from “Use
   where I am” is never sent as it is**: the nearest town on the list within 100 km stands in, or “a place near X” rounded to half a degree.
+  **How sure are we?** (`app/src/GlobeSure.tsx`, a button in the tools row; `docs/PLAN.md` 14 Dec idea 1, built 15 Dec 2026): the paintings'
+  evidence slider for the globe, with the same three stops. Over 0 → 1 what is painted fades (`uPaint`: the grain's octaves, the coasts' and belts'
+  uneven reading, the patches, the chop; `uDome`: the ice sheets' painted height; `uOct` 0 at the end, as `octaves(0)`); over 1 → 2 what is worked out
+  from clues goes to pencil (`uPencil`: the land warm paper shaded by its relief against flat ground's light, with a faint tone from its colours; the sea a
+  cooler paper, its waterlines and the coast's ink kept as pencil lines), except what was measured (`satW`, today's land as satellites saw it, so today
+  stays in colour); from the first touch of pencil the fossil finds (inked, normal blending, `uInk`) and the climate rocks are drawn whatever their
+  switches, their counts in its words (`sureWords`; before 540 Ma, all the land in pencil, no finds placed); a phone leaves out the legend that brings
+  (`.g3-legend.bylens`). A link carries it (`sure=`); closing the bar puts the whole globe back. Hooks `lens()`, `probe().chroma`.
   **A “?” beside each thing it explains** (Evan, 15 Dec 2026: “break out the how this globe is made”): “How this globe is made” is cut into its
   parts (`app/src/GlobeHow.tsx`: `howParas`, `HowId`, `HOW_TITLE`, the button `Q`), and each part opens from the “?” beside what it explains —
   every layer switch (`LAYER_HOW`), the climate line, the timeline bar, the life list, the legend, the town, and each line of the place card,
@@ -574,7 +582,8 @@ builds, passes the checks and has been looked at.
   empires' washes are drawn 2,048 wide (they are softened anyway), the coasts 4,096 on a desktop; a hand dragging the dial gets a quick moment
   at most every one and a half builds' time (`show(t, true)`), the full one when it lets go. An open card or list shares the screen: on a
   phone it takes the time panel's place at the bottom with a handle to raise it (`carded`, `sheet-up`, `.g3-grip`); on a wide screen the
-  globe slides into the space between the title's words and the card (`panel(on)`, `size()`). Test hooks
+  globe slides into the space between the title's words and the card (`panel(on)`, `size()`); a panel or the screen changing size fits the whole
+  Earth again only if the reader was not closer in (`fitLen`: the evidence lens's bar, growing the time panel, had thrown a close view away). Test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`, `offset()` (the globe's
   shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),
   `scrub([t…])` (as a dragging hand asks), `go(t)`. Headless Chromium draws it in software: give checks minutes, and never read its frame
