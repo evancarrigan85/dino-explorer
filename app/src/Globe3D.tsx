@@ -601,6 +601,11 @@ vec4 vnd(vec3 x) {                                   // value noise and its slop
 const SAMPLE = `
 uniform sampler2D uH0, uH1, uL0, uL1; uniform float uMix, uMask0, uMask1, uCell0, uCell1, uDrop0, uDrop1, uIceOn, uDome;
 const float PI = 3.14159265358979;
+// (two moments are read and blended only while the globe fades from one to the next; the rest of the time, nearly always, uMix is exactly 1
+// and only the moment shown is read: half the texture reads. The selection is evaluated alone, so the other side's reads are skipped)
+#define ONE0 (uMix < 0.999)
+#define ONE1 (uMix > 0.001)
+#define MIX2(A, B) (uMix >= 0.999 ? (B) : uMix <= 0.001 ? (A) : mix((A), (B), uMix))
 vec2 uvOf(vec3 p) { return vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5); }
 // a smooth (cubic B-spline) reading of a coarse grid, from four filtered reads: no creases between the half-degree points
 vec4 cubicW(float v) { vec4 n = vec4(1.0, 2.0, 3.0, 4.0) - v, s = n * n * n; float x = s.x, y = s.y - 4.0 * s.x, z = s.z - 4.0 * s.y + 6.0 * s.x; return vec4(x, y, z, 6.0 - x - y - z) / 6.0; }
@@ -648,18 +653,22 @@ float landOf(float e, sampler2D L, vec2 uv, float useMask, float useCells, float
 // (gDry: how much of this ground is sea floor the Ice Age's lower sea left dry)
 float gIce = 0.0, gDry = 0.0, gMapC = 0.0, gM = 0.0;
 float heightAt(vec2 uv, vec2 uvE, out float land, out vec2 slope) {
-  vec4 a = smoothTex(uH0, uvE), b = smoothTex(uH1, uvE);
-  a.r -= a.a * (1.0 - uIceOn * uDome); b.r -= b.a * (1.0 - uIceOn * uDome); gIce = mix(a.a, b.a, uMix) * uIceOn * uDome;   // (uDome: the lens takes the painted height away)
-  float d0, d1, m0, m1, o0, o1; land = mix(landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix); gDry = mix(d0, d1, uMix); gMapC = mix(m0, m1, uMix); gM = mix(o0, o1, uMix);
+  vec4 a = vec4(0.0), b = vec4(0.0); float l0 = 0.0, l1 = 0.0, d0 = 0.0, d1 = 0.0, m0 = 0.0, m1 = 0.0, o0 = 0.0, o1 = 0.0;
+  if (ONE0) { a = smoothTex(uH0, uvE); a.r -= a.a * (1.0 - uIceOn * uDome); l0 = landOf(a.r, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0); }   // (uDome: the lens takes the painted height away)
+  if (ONE1) { b = smoothTex(uH1, uvE); b.r -= b.a * (1.0 - uIceOn * uDome); l1 = landOf(b.r, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1); }
+  gIce = MIX2(a.a, b.a) * uIceOn * uDome;
+  land = MIX2(l0, l1); gDry = MIX2(d0, d1); gMapC = MIX2(m0, m1); gM = MIX2(o0, o1);
   land = max(land, smoothstep(30.0, 200.0, gIce));   // (an ice sheet covers the lakes of today under it: they are the ice's own work)
-  slope = mix(a.gb, b.gb, uMix); return mix(a.r, b.r, uMix);
+  slope = MIX2(a.gb, b.gb); return MIX2(a.r, b.r);
 }
 float heightAt(vec2 uv, out float land) {
-  vec4 a = smoothTex(uH0, uv), b = smoothTex(uH1, uv); float e0 = a.r - a.a * (1.0 - uIceOn * uDome), e1 = b.r - b.a * (1.0 - uIceOn * uDome);
-  gIce = mix(a.a, b.a, uMix) * uIceOn * uDome;
-  float d0, d1, m0, m1, o0, o1; land = mix(landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0), landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1), uMix);
+  vec4 a = vec4(0.0), b = vec4(0.0); float e0 = 0.0, e1 = 0.0, l0 = 0.0, l1 = 0.0, d0, d1, m0, m1, o0, o1;
+  if (ONE0) { a = smoothTex(uH0, uv); e0 = a.r - a.a * (1.0 - uIceOn * uDome); l0 = landOf(e0, uL0, uv, uMask0, uCell0, uDrop0, d0, m0, o0); }
+  if (ONE1) { b = smoothTex(uH1, uv); e1 = b.r - b.a * (1.0 - uIceOn * uDome); l1 = landOf(e1, uL1, uv, uMask1, uCell1, uDrop1, d1, m1, o1); }
+  gIce = MIX2(a.a, b.a) * uIceOn * uDome;
+  land = MIX2(l0, l1);
   land = max(land, smoothstep(30.0, 200.0, gIce));
-  return mix(e0, e1, uMix);
+  return MIX2(e0, e1);
 }`;
 
 const VS = `
@@ -730,7 +739,7 @@ void main() {
   float mtn = smoothstep(250.0, 2600.0, e - iceT) * land * (1.0 - onIce), hill = smoothstep(30.0, 600.0, e - iceT) * land * (1.0 - onIce);
   // the ground's colour: the sketch of climate belts, or today's measured landscapes, then ice where the records put it
   vec2 uvC = uv + (w1.yz * 0.0016 + w2.yz * 0.0006 + w3.yz * 0.0007) * wk;
-  vec3 c0 = smoothTex(uC0, uvC).rgb, c1 = smoothTex(uC1, uvC).rgb;
+  vec3 c0 = ONE0 ? smoothTex(uC0, uvC).rgb : vec3(0.0), c1 = ONE1 ? smoothTex(uC1, uvC).rgb : vec3(0.0);
   // where two belts meet they shaded into each other over a degree or more (the sketch is kept on a half-degree grid and read smoothly);
   // there each point now takes the nearer of the two colours round about, the border moved by the painted noise: forest in clumps out into
   // the scrub, tongues of sand into the forest. An edge is never finer than about a pixel, so a far view is unchanged
@@ -742,9 +751,9 @@ void main() {
     if (uMix > 0.001) c1 = mix(c1, crisp(c1, smoothTex(uC1, uvC + o1).rgb, smoothTex(uC1, uvC - o1).rgb, smoothTex(uC1, uvC + o2).rgb, smoothTex(uC1, uvC - o2).rgb, nz), pw); }
   // (today's landscapes: their mapped edges are some tens of kilometres wide, so they are read a little unevenly, not as straight cuts)
   vec2 wv = uv + (w2.yz * 0.0012 + w3.yz * 0.0004) * vec2(1.0, 2.0);
-  if (uHasV0 > 0.5) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
-  if (uHasV1 > 0.5) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
-  vec3 ground = mix(c0, c1, uMix);
+  if (uHasV0 > 0.5 && ONE0) { vec4 v = LTEX(uV0, wv); c0 = mix(c0, v.rgb, v.a); }
+  if (uHasV1 > 0.5 && ONE1) { vec4 v = LTEX(uV1, wv); c1 = mix(c1, v.rgb, v.a); }
+  vec3 ground = MIX2(c0, c1);
   // today: the land in its own colours as satellites saw it (NASA's Blue Marble), where the picture shows land (its sea, and the blur of its
   // coast, are left out, so where it and this globe's coast differ a little the land keeps the climate's colour)
   float satW = mix(uSatW0, uSatW1, uMix), bathW = mix(uBathW0, uBathW1, uMix);
@@ -792,8 +801,8 @@ void main() {
   else if (mix(uCell0, uCell1, uMix) < 0.5 && uOct > 0.5) {   // the atlas map's own coast, where the map of the time draws it (the coast
     // canvas's blue, read over a couple of degrees so the change from today's coast is gradual): read a little softly, the grain moving its
     // line by some tens of kilometres, so it has small bays, headlands and islets instead of the smooth curves traced from a one-degree grid
-    float mb = mix(smoothLod4(uL0, uv, 180.0).b, smoothLod4(uL1, uv, 180.0).b, uMix);
-    if (mb > 0.01) { float ms = mix(smoothLod4(uL0, uv, 1440.0).r, smoothLod4(uL1, uv, 1440.0).r, uMix);
+    float mb = MIX2(smoothLod4(uL0, uv, 180.0).b, smoothLod4(uL1, uv, 180.0).b);
+    if (mb > 0.01) { float ms = MIX2(smoothLod4(uL0, uv, 1440.0).r, smoothLod4(uL1, uv, 1440.0).r);
       // (the grain's broad octaves only: its finest would make the line flicker from pixel to pixel when the globe is far)
       float nz = (w2.x - 0.5) * 0.55 + (w3.x - 0.5) * 0.45 * smoothstep(257.0, 514.0, top) + pv * 0.25 * smoothstep(400.0, 1200.0, top);
       land = mix(land, smoothstep(0.42, 0.58, ms + nz), smoothstep(0.02, 0.35, mb) * uPaint); } }
@@ -820,17 +829,17 @@ void main() {
   ground = mix(ground, g0 * (1.0 + 0.2 * pv * (0.3 + 0.7 * hill)), sw * 0.85);   // (a satellite's picture needs no painted colours, only a little grain below its 7 km)
   // the waters (the atlas map's rivers, lakes, marshes and salt flats, carried on their plates), laid on the ground: open water lies flat,
   // so it takes no slope or ridges and mirrors the sun (premultiplied, so a thin river fades into the ground at its edges)
-  vec4 wa = (uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0)) * (1.0 - uMix) + (uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0)) * uMix;
+  vec4 wa = MIX2(uHasW0 > 0.5 ? LTEX(uW0, uv) : vec4(0.0), uHasW1 > 0.5 ? LTEX(uW1, uv) : vec4(0.0));
   wa *= uWaters * (1.0 - onIce); float wet = clamp((wa.b - wa.r) * 4.0, 0.0, 1.0);
   ground = ground * (1.0 - wa.a) + wa.rgb;
   n = normalize(mix(n, up, wet));
   // (alpha: how much ice, as the map fades it; where two of its ice maps overlap as it moves from one to the next, solid ice)
   // (read smoothly at half a degree: the ice maps are traced from grids, so their outlines are staircases, which drawn sharp show as steps)
-  float iA = mix(uHasI0 > 0.5 ? smoothLod(uI0, uv, 720.0) : 0.0, uHasI1 > 0.5 ? smoothLod(uI1, uv, 720.0) : 0.0, uMix);
+  float iA = MIX2(uHasI0 > 0.5 ? smoothLod(uI0, uv, 720.0) : 0.0, uHasI1 > 0.5 ? smoothLod(uI1, uv, 720.0) : 0.0);
   // (the sea floor the lower sea left dry beside the ice is under it: the ice maps and the coast of the time come from different records and
   // part a few kilometres apart, less than the maps' degree, which raised 22 times stood as a bare step between the ice and the sea)
   if (gDry > 0.01) { float lc = log2(float(textureSize(uI0, 0).x) / 360.0);
-    float iB = mix(uHasI0 > 0.5 ? textureLod(uI0, uv, lc).a : 0.0, uHasI1 > 0.5 ? textureLod(uI1, uv, lc).a : 0.0, uMix);
+    float iB = MIX2(uHasI0 > 0.5 ? textureLod(uI0, uv, lc).a : 0.0, uHasI1 > 0.5 ? textureLod(uI1, uv, lc).a : 0.0);
     iA = max(iA, 0.8 * gDry * smoothstep(0.1, 0.25, iB)); }
   // (an ice sheet's edge is a line, not a veil: where two ice maps blend, as one gives way to the next, the edge is drawn where either holds
   // more than about half the weight, a little unevenly between them, so in the years between two maps it moves across in lobes)
@@ -852,7 +861,7 @@ void main() {
   // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
   float unk = 0.0;
   if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
-    unk = smoothstep(0.4, 0.08, mix(textureLod(uL0, uv, lc).r, textureLod(uL1, uv, lc).r, uMix)) * smoothstep(0.6, 0.4, landB)
+    unk = smoothstep(0.4, 0.08, MIX2(textureLod(uL0, uv, lc).r, textureLod(uL1, uv, lc).r)) * smoothstep(0.6, 0.4, landB)
       * smoothstep(0.0012, 0.0004, length(slope)); }   // (not a bay the grain cut, nor the strip of sea at the foot of a coast's slope: those are shallow)
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
   d = mix(d, 45.0, unk);   // (evenly: no banks or channels painted where no depth is known)
@@ -871,7 +880,7 @@ void main() {
   // coast on the screen as on the atlas map (WL, in CSS pixels), until the globe is so close that they would crowd the shore: then they stay
   // on the ground, about 9 to 80 km out. Then a pale glow just off the shore, and the coast itself as a dark line
   vec3 sea0 = sea;   // (the sea before its lines: the lens's pencil keeps the lines)
-  float wlv = (1.0 - land) * (1.0 - ice) * (1.0 - capS), wd = mix(LTEX(uL0, uv).g, LTEX(uL1, uv).g, uMix), dkm = wd * wd * ${WL_MAX}.0;
+  float wlv = (1.0 - land) * (1.0 - ice) * (1.0 - capS), wd = MIX2(LTEX(uL0, uv).g, LTEX(uL1, uv).g), dkm = wd * wd * ${WL_MAX}.0;
   if (wlv > 0.0) {
     // (no nearer the coast than about one and a half of the distances' own points, which are uWLkm apart; closer than that they fade out)
     float fw = max(fwidth(dkm), 1e-3), kpx0 = fp * 6371.0 * uDpr, kfl = uWLkm * 0.7, kpx = max(kpx0, kfl), wl = 0.0;
@@ -892,7 +901,7 @@ void main() {
   if (top > 643.0 && land < 1.0) { vec4 c = vnd(p * 520.0 + 8.0); vec3 cg = c.yzw - up * dot(c.yzw, up); sn = normalize(up + cg * 0.03 * smoothstep(643.0, 1286.0, top) * uPaint); }
   // the plate layer: each block of the model in its own colour (where a block is), a bright seam where two meet
   vec3 groundB = ground;   // (the belts as painted, before any layer's tint: belts())
-  vec4 pl = mix(texture(uPl0, uv), texture(uPl1, uv), uMix); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
+  vec4 pl = MIX2(texture(uPl0, uv), texture(uPl1, uv)); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
   vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
   ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
   // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
