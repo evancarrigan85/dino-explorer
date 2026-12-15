@@ -29,7 +29,17 @@ temperature curve puts at 19–21 °C, with none of the five stones left by ice 
 ice about the end of the Devonian (Isaacson et al. 2008, verified for `m:ice`), none from 355 to 334, then the ice age's cap grows as before (from
 325 Ma its stones lie in a ring 30–50° from the pole, Argentina, eastern Australia and Arabia, as moderate ice sheets from several centres would).
 And in the coal-forest age the low ground beside coal is swamp: at 306 Ma the coal had been mostly plain forest (45 of its land sites); now it is
-swamp or rainforest, boreal in the cold north. Next: the Devonian.
+swamp or rainforest, boreal in the cold north. Shipped 15 Dec (ca30bad).
+
+**The Devonian on the living globe** (survey 400–358 Ma): the land had been low green to 385 Ma and then forest everywhere it could grow the
+next million years (88% moss, then 62–87% forest). The first forests grew on wet lowlands, and only the seed plants, at the very end of the
+Devonian, left the wet ground for drier uplands (Algeo & Scheckler 1998, verified, now also for `m:landcover`). Measured on the Devonian land,
+the sketch's dryness is nil on most of it; height carries the spread (half the land under 300 m, a tenth over 1,100 m). So the forest now
+climbs from the shore: 3% of the land at 384, 12% at 380, 45% at 375, 65% at 370, 88% at 358, the uplands and the dry ground's scrub last;
+before 385 the uplands over 800 m are bare. The end-Devonian cap had been 14°, reaching none of the stones ice left of 383–359 Ma (55–72° from
+the equator at 360 on our plates: Brazil, Niger, Bolivia); it now reaches past 60° with sea ice to 52° over 362–358, so five of the six lie
+under it (the sixth, in the Appalachians at 30°, is from mountain glaciers). Checked in both the classic page and the globe; said in “How this
+map is made” and the globe's “?”. Next: the Silurian.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;

@@ -320,8 +320,17 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       for (let i = 0; i < ROCKS.length; i += 5) if (ROCKS[i] === 3 && 345 <= ROCKS[i + 3] && 345 >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, 345), 345); if (!ll) continue; n++; if (90 + ll[1] < 20) near++; }
       const o = { n, near, c360: cap(360).s, c345: cap(345), c318: cap(318).s }; window.__carbIce = o;
       return n >= 3 && near === 0 && o.c360 > 10 && o.c345.s === 0 && o.c345.ss === 0 && o.c318 > 30 && (SRCMAP['m:ice'] || []).includes('isaacson2008')
-        && /In the Carboniferous a small cap/.test(document.getElementById('mapAbout').innerText); }),
+        && /At the end of the Devonian, about 362 to 358 million years ago, ice sheets grew/.test(document.getElementById('mapAbout').innerText); }),
     await p.evaluate(() => JSON.stringify(window.__carbIce)));
+  // the end of the Devonian: the stones ice left in 383–359 Ma lie 55–72° from the equator at 360 Ma (Brazil, Niger, Bolivia; one in the Appalachians
+  // at 30°, from mountain glaciers), and Isaacson et al. 2008 date the ice to the very end of the Devonian, so the cap over 362–358 reaches past 60°
+  // with sea ice to 52°; the 14° cap it replaced reached none of them
+  ok('ice: at the end of the Devonian the cap and its sea ice reach the stones the ice left, and are gone again by 355',
+    await p.evaluate(() => { const caps = WorldMap.globeDeep(360).caps; let n = 0, sea = 0, cap = 0;
+      for (let i = 0; i < ROCKS.length; i += 5) if (ROCKS[i] === 3 && 360 <= ROCKS[i + 3] && 360 >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, 360), 360); if (!ll) continue; n++; if (90 + ll[1] < caps.ss) sea++; if (90 + ll[1] < caps.s) cap++; }
+      const o = { n, sea, cap, caps, c366: WorldMap.globeDeep(366).caps.s, c355: WorldMap.globeDeep(355).caps.s }; window.__devIce = o;
+      return n >= 5 && sea >= n - 1 && cap >= 3 && o.c366 === 0 && o.c355 === 0; }),
+    await p.evaluate(() => JSON.stringify(window.__devIce)));
   // the Permian's southern ice follows those rocks (Montañez & Poulsen 2013; Fielding et al. 2008): the cap at its greatest about 296 million
   // years ago covers most of the stones ice left in 299–290 Ma; by 288 it is gone, so none of the coal of 290–252 Ma (the Glossopteris swamps
   // on the ground the ice had left) lies under it, as 67 of 188 did at 286 before; sea ice in the far south stands in for eastern Australia's

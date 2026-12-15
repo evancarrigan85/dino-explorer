@@ -1315,6 +1315,13 @@ void main() {
   // 355 to 334 (it had held at 10–14° through 352–340); the ice age proper
   // grows from the late Mississippian, in eastern Australia from about 327 Ma
   // (Fielding et al. 2008).
+  // The end of the Devonian: the stones ice left in 383–359 Ma (Boucot et al.
+  // 2013) lie in Brazil, Niger and Bolivia, 55–72° from the equator at 360 Ma
+  // on our plates (one more in the Appalachians, at 30°, from mountain
+  // glaciers), and Isaacson et al. 2008 date the ice to the very end of the
+  // Devonian. So a cap to 60° over 362–358 Ma, with sea ice to 52° reaching the
+  // Bolivian stones, which lie on what was then sea floor. It had been a cap of
+  // 14° that reached none of them (Dec 2026).
   // The Permian follows the climate rocks (Boucot, Chen & Scotese 2013): in
   // 299–290 Ma stones left by ice lie all over southern Gondwana; in 290–252
   // only in Australia, a corner of Antarctica and the far north, while coal
@@ -1329,7 +1336,7 @@ void main() {
     [720, 0, 0, 0, 0], [718, 20, 20, 30, 30], [716, 90, 90, 90, 90], [661, 90, 90, 90, 90], [659, 12, 12, 20, 20],
     [652, 10, 10, 15, 15], [649, 90, 90, 90, 90], [636, 90, 90, 90, 90], [634, 8, 8, 12, 12], [630, 0, 0, 0, 0],
     [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [444.5, 40, 0, 46, 0], [442, 30, 0, 36, 0], [436, 14, 0, 20, 0], [428, 0, 0, 0, 0],
-    [366, 0, 0, 0, 0], [361, 14, 0, 20, 0], [358, 14, 0, 20, 0], [355, 0, 0, 0, 0], [334, 0, 0, 0, 0], [325, 30, 0, 36, 0], [305, 42, 0, 47, 0],
+    [365, 0, 0, 0, 0], [362, 30, 0, 38, 0], [358, 30, 0, 38, 0], [355, 0, 0, 0, 0], [334, 0, 0, 0, 0], [325, 30, 0, 36, 0], [305, 42, 0, 47, 0],
     [296, 47, 0, 52, 0], [292, 38, 0, 44, 0], [290, 0, 0, 28, 0], [278, 0, 0, 20, 0], [268, 0, 0, 12, 0], [260, 0, 0, 0, 0],
     [35, 0, 0, 0, 0], [33.5, 19, 0, 23, 0], [26, 17, 0, 21, 0], [15, 19, 0, 23, 0], [13, 24, 0, 27, 0],
     [3.2, 26, 0, 28, 6], [2.6, 26, 0, 30, 14], [0.02, 26, 0, 31, 18], [0, 26, 0, 28, 12],
@@ -2166,6 +2173,7 @@ void main() {
   const HX_ROCK = ['#3f8f4a', '#e3c477', '#1f5a2c', '#f4f8fb'];   // coal (wet forest), salt and desert crusts (dry), hot-wet clays, glacial rubble
   /* Everything per cell for time t: where it is (plate model), how high (elevation maps, blended between the two either side,
      with the Ice Age sea level), how far from the sea it lay (for how dry its interior was) and what it looked like. */
+  const SEEDS_MA = 359, UPLAND = 800;                   // the forest everywhere it can grow by the end of the Devonian; above this, bare before the forests
   const TREES_MA = 385;                                  // the oldest fossil forest (content/eras.json `trees`; app/scripts/check.cjs holds them equal)
   function hxState(t) {
     const g = hxGrid(); if (!g) return null;
@@ -2255,9 +2263,18 @@ void main() {
       // in the coal-forest age (Bm.lush, 360–300 Ma) coal is the peat of a swamp: the low ground beside it is swamp wherever the warmth allows a forest
       else if (wetT > 0.5 || (Bm.lush && RK[i * 4] > 0.5)) cls = Bm.lush && e < 300 ? 'swamp' : 'rainforest';
       else cls = 'forest';
-      // no trees before the oldest fossil forest, 385 million years ago (Gilboa: content/eras.json `trees`, Stein et al. 2007): the first plants
-      // on land were small and kept near water, so the green is low growth where it is wet and the rest is bare
-      if (t > TREES_MA && ge >= 0.35 && cls !== 'desert' && cls !== 'tundra') cls = d > 0.38 ? 'bare' : 'moss';
+      // no trees before the oldest fossil forest, 385 million years ago (Gilboa: content/eras.json `trees`, Stein et al. 2007); and until the seed
+      // plants, land plants depended on moist lowlands (Algeo & Scheckler 1998: the seed habit “freed land plants from reproductive dependence on
+      // moist lowland habitats and allowed colonization of drier upland” areas). Most Devonian land in the maps is low (half of it under 300 m)
+      // and near a sea, so height is what holds the plants back: before 385 Ma low growth on the wet land below about 800 m and the uplands bare;
+      // from 385 the forest climbs from the shore, slowly at first, its upper edge about 100 m by 380, 300 m by 375 (half the land), 900 m by 365
+      // and every upland by the end of the Devonian, the dry ground's scrub last (HF, SEEDS_MA: a sketch of the pace; the order, lowlands first,
+      // is the paper's). It had been moss to 385 and forest everywhere the next million years
+      if (t > SEEDS_MA && ge >= 0.35 && cls !== 'desert' && cls !== 'tundra') {
+        const up = e + (rnd(i, 11) - 0.5) * 200, HF = t > TREES_MA ? -Infinity : 1300 * Math.pow((TREES_MA - t) / (TREES_MA - SEEDS_MA), 1.5);   // the edge not a contour line
+        const keep = /^(forest|rainforest|swamp|boreal)$/.test(cls) ? up < HF : /^(scrub|grassland)$/.test(cls) && up + 400 < HF;   // dry ground last
+        if (!keep) cls = d > 0.38 || up > UPLAND ? 'bare' : 'moss';
+      }
       look[i] = cls;
     }
     HX.t = t; HX.sl = sl;
