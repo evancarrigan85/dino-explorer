@@ -765,8 +765,8 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-layers button.g3-q { min-height: 0; padding: 0; margin: 0 8px 0 4px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.45); color: #f3d79c; font: 700 11px/1 system-ui, sans-serif; display: inline-flex; gap: 0; }
 .g3-layers button.g3-q:hover { background: #d6aa5c; color: #16110a; }
 .g3-legend .g3-q { margin: 0 6px 0 0; vertical-align: -3px; }
-.g3-climrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 6px; max-width: 450px; }   /* (a button cannot flow as words: the “?” sits at the end of its last line) */
-.g3-climrow .g3-clim { margin: 0; min-width: 0; }
+.g3-climrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 6px; max-width: 500px; }   /* (a button cannot flow as words: the “?” sits at the end of its last line) */
+.g3-climrow .g3-clim { margin: 0; min-width: 0; max-width: 468px; }
 .g3-climrow .g3-q { margin: 0 0 4px; }
 .g3-short { display: none; }
 @media (max-width: 600px) { .g3-climrow { margin-top: 2px; } .g3-townbtn .g3-long { display: none; } .g3-townbtn .g3-short { display: inline; } }

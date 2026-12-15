@@ -99,7 +99,7 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         ago (Scotese et al. 2021), which is too coarse to show the Ice Age’s swings, so for the last 2.6 million years it is worked out from the sea level;
         the sea level of the last 3.6 million years from the published records; and how much of the continents lay under the sea, from the same maps of
         land and sea as the globe. Tap it for a chart and the papers.</p></>],
-    ['plates', <><p><b>The plates</b> are the blocks of that model, each in its own colour, and <b>their motion</b> is where the model takes each block over the
+    ['plates', <><p><b>The plates</b> are the blocks of the plate model this atlas uses everywhere (Merdith et al. 2021), each in its own colour, and <b>their motion</b> is where the model takes each block over the
         next million years. <b>Fossil finds</b> are every find the Paleobiology Database dates to within 2.5 million years of the moment, placed
         where its rock lay then. Tap any place to see what is known of it.</p></>],
     ['rocks', <><p><b>Climate rocks</b> are rocks that form in only one kind of climate: coal where swampy forests grew, salt and desert crusts where it

@@ -1637,7 +1637,8 @@ export function Globe3D() {
   useEffect(() => { const f = (e: KeyboardEvent) => { const el = e.target as HTMLElement; if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.isContentEditable) { e.preventDefault(); setFindOpen(true); } };
     addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
   const goTo = (v: number, A?: { text?: string; life?: Life; pick?: Pick }, layer?: keyof Layers) => {
-    if (playing) togglePlay(); liveRef.current = false; setInfo(null); setPick(null); setLv([]); setTownAsk(false); setAbout(false); setClimOpen(false);
+    if (playing) togglePlay(); liveRef.current = false;
+    if (A || layer) { setInfo(null); setPick(null); setLv([]); setTownAsk(false); setAbout(false); setClimOpen(false); }   // (a time alone keeps what is open, as the moments always did: a card follows the time)
     if (layer) setLayers(l => l[layer] ? l : { ...l, [layer]: true });
     const r = roundT(v); if (A) api.current?.aim({ t: r, ...A }); setT(r); };
   const goRef = useRef(goTo); goRef.current = goTo;

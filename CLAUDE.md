@@ -430,12 +430,33 @@ builds, passes the checks and has been looked at.
   `globe.json`): a place of today attached at 540 Ma and located every million years, a pin where it lay; the path is worked out, not drawn
   (Evan, 10 Dec 2026: a dotted line across the globe with a label every 100 Myr was “way too messy”); the card gives where it lay, the ground
   there then, and how far the plate has carried it since (the path's steps added up); any tapped
-  place can be followed (“Follow this ground”); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
+  place can be followed (“Follow this ground”), named by the nearest town on the list (`groundName`: “Ground near Calgary”, else its latitude and
+  longitude; a pin saved as “This ground” is renamed so, `savedTown`; Evan, 15 Dec 2026, found a forgotten pin reading as his town “in India”);
+  the place card's “today this ground is at …” adds “(near X)”; “Use where I am” (`askHere`, the browser's location rounded to 0.01°, “My place
+  (near X)”, said to stay on the device); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
+  **Take me to…** (`app/src/GlobeFind.tsx`; Evan, 15 Dec 2026: “Search and shareable links”; the magnifier in the header, in the tools row on a
+  phone, or “/”): one box over the moments (its first offers, the time panel no longer holds them), the periods, the paintings, the eruptions
+  and impacts, the towns, every animal card, the empires and beliefs (recorded history is fetched when the box opens), and **the firsts and
+  lasts** of `content/eras.json` (“first flowers”, “last trilobites”: exported into `globe.json` `firsts` with their verified papers; the build
+  stops if one is missing; a card says it is the oldest evidence found so far, and that the date moves only with a new paper). Typed words must
+  each begin a word of the name (accents and plurals folded, `fold`/`score`); ↑/↓/Enter/Escape. A result goes to its time (`goTo`), turns the
+  globe to it (`aim`: after the moment is built, `aimNext`) and opens its card; a time alone keeps what is open.
+  **A shared link** (the arrow beside the title: the phone's own share sheet, else copied, `share()`): `#/globe3d/<Ma>?v=<lat>,<lon>,<dist>&town=
+  <name>,<lat>,<lon>&open=<kind>:<id>` (place, spark by name, fact, empire, belief, town, life), read once (`readShare`) when the first moment is
+  built and the cards it names can be found, or on a hash change in an open tab; its town is shown, never kept on the device. **A pin from “Use
+  where I am” is never sent as it is**: the nearest town on the list within 100 km stands in, or “a place near X” rounded to half a degree.
+  **A “?” beside each thing it explains** (Evan, 15 Dec 2026: “break out the how this globe is made”): “How this globe is made” is cut into its
+  parts (`app/src/GlobeHow.tsx`: `howParas`, `HowId`, `HOW_TITLE`, the button `Q`), and each part opens from the “?” beside what it explains —
+  every layer switch (`LAYER_HOW`), the climate line, the timeline bar, the life list, the legend, the town, and each line of the place card,
+  which adds “How it is drawn” (its colours a sketch or as satellites saw them, the coast, the ice, the painted grain). A part hides the other
+  cards until it closes (`.g3-right.howing`) and links to the whole, which the “How this globe is made” button still opens.
   **The timeline bar** (`app/src/TimeScrub.tsx`; Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive … best in class”;
   the standard, the zooming dial one tap away, `beforeus.globe3d.timebar`): all 4,567 Myr always on one bar, scrubbed like a video. The periods
   are its chapters (the eons before the Cambrian); it is **stretched, and says so**: each great stretch has its share (`PIECES`: Precambrian 12%,
   Paleozoic 19%, Mesozoic 24.5%, Age of Mammals 16.5%, Ice Age 14%, Holocene 14%), even inside it, the Ice Age's log so the last 100,000 years can
-  be found; `uOf`/`tOf` convert; “True scale” (`beforeus.globe3d.truescale`) morphs it to one scale and says how thin the last parts are. A hand
+  be found; `uOf`/`tOf` convert; “True scale” (`beforeus.globe3d.truescale`, in the bar's “?” with the zooming dial, so the panel is three rows:
+  ▶, the bar and its “?”; the chapters, named only where they fit, `names`; one row of buttons) morphs it to one scale and says how thin the last
+  parts are, with a way back under it. A hand
   grabs the handle (or moves it there) and moves it by its own motion, slower the higher it slides above the bar (`SPEEDS`: a half, a quarter, a
   tenth); letting go at full speed within a few pixels of a painting, eruption or impact settles on it; a bubble names the moment, its period, the
   hour of Earth's history as one day (`dayClock`) and the painting near it (`painted/thumbs/`, from `tools/build_thumbs.py`; check.cjs holds each
@@ -443,8 +464,8 @@ builds, passes the checks and has been looked at.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
   life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
-  draw (“the land without its heights” 540–1800 Ma, “no map of the land” before). The moments sit where there is room (`SIDE_MQ`/`ROW_MQ`:
-  under the title on a tall wide screen, beside the dial's zoom on a short one, above the dial on a phone). **All of Earth's history**:
+  draw (“the land without its heights” 540–1800 Ma, “no map of the land” before). The moments sit under the title on a tall wide screen
+  (`SIDE_MQ`) and nowhere else: “Take me to…” offers them first. **All of Earth's history**:
   before 540 Ma `buildDeep` draws the plate model's land flat and bare with the caps of the time (`WorldMap.globeDeep`; the Snowball Earths
   whole, two caps overlapping at the equator); before 1,800 Ma only the sea and a banner; before 4,380 Ma dark rock. A new
   `#/globe3d/<Ma>` address moves the time. **Textures**: heights, colours and the coast mask are read with a cubic B-spline (`smoothTex`, no
@@ -514,8 +535,7 @@ builds, passes the checks and has been looked at.
   can paint ghosts where a blur sits over WebGL: Evan's screenshot showed a red swirl), the time panel is hidden with `visibility` under a card,
   and under 600 px the title and controls are compact, so the Earth is most of the width (about 340 px on a 430 × 740 screen, from 250).
   **The time dial** ends at today with nothing drawn past it, and
-  fades its bands at an edge where they run on; on a phone the moments' row fades only at an edge with more beyond (`at-start`/`at-end`,
-  `momEdges`) and snaps to a whole moment. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
+  fades its bands at an edge where they run on. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at
   the moment (each tied to its plate at the animal's own oldest age, best known first, the six best known and the chosen one named; layer
   “Life”); “Life then” lists them with each one's span on a strip of time; a card (how we know, the record, still argued, its family as
