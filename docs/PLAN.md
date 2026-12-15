@@ -64,8 +64,8 @@ a third of the southern ocean). Shipped 15 Dec (0829eb6).
 the land was one bare brown, the dry belts and the ground beside the salt too, so nothing on it said what the rocks say. Now dry land with no plants
 (where the sketch would put scrub or desert) is sand: 7–10% of the land, nearly all the salt on land on it (17 of 17 sites at 530), none of the
 clays; and so is the Devonian's dry ground the forest has not reached, so the sand runs on unbroken (10–13% from 470 to 370 Ma, then scrub as the
-plants arrive). This is the last period with heights; before 540 Ma the globe draws the plate model's land flat. Next: the evidence lens, if Evan
-agrees (see 14 Dec).
+plants arrive). This is the last period with heights; before 540 Ma the globe draws the plate model's land flat. Shipped 15 Dec (b829255). Next: the
+evidence lens, if Evan agrees (see 14 Dec).
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
