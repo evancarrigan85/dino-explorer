@@ -1049,6 +1049,14 @@ export function Globe3D() {
     // the picture's sharpness: full when the globe is still; lighter while a hand turns it or it glides (the full picture follows when it stops)
     const PR_FULL = Math.min(devicePixelRatio, 2), PR_MOVE = Math.max(0.75, PR_FULL * 0.55);
     renderer.setPixelRatio(PR_FULL); renderer.setClearColor(0x000000, 0);
+    // (a lighter frame is drawn smaller into a picture of its own and stretched onto the canvas; the canvas itself keeps its size: resized at the
+    // start and end of every turn, and twice at every change of moment, it reallocated its drawing buffers each time, a visible hitch, Dec 2026)
+    const moveRT = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false });
+    const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), blitScene = new THREE.Scene();
+    blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uT: { value: moveRT.texture } }, glslVersion: THREE.GLSL3,
+      depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+      vertexShader: 'out vec2 vU; void main() { vU = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform sampler2D uT; in vec2 vU; layout(location = 0) out vec4 o; void main() { o = texture(uT, vU); }' })));
     el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy()); BIG = !phone && renderer.capabilities.maxTextureSize >= 8192;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     camera.position.set(0, 0.35, 4.3);
@@ -1087,18 +1095,26 @@ export function Globe3D() {
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
     atmo.visible = false; scene.add(atmo);
+    // (the stars and the arrows write the screen's own colour, as the ground's shaders do: three's own materials write light when they draw into
+    // a picture of their own, so in a lighter frame they would have darkened)
+    const OETF = 'vec3 oetf(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }';
+    const starMat = new THREE.ShaderMaterial({ uniforms: { uScale: { value: PR_FULL } }, glslVersion: THREE.GLSL3, transparent: true, depthWrite: false,
+      vertexShader: 'uniform float uScale; in vec3 color; out vec3 vC; void main() { vC = color; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = 1.4 * uScale; }',
+      fragmentShader: OETF + ' in vec3 vC; layout(location = 0) out vec4 o; void main() { o = vec4(oetf(vC), 0.8); }' });
     // the stars: a fixed field (the same every time), far behind, only a backdrop
     { const N = 1400, pos = new Float32Array(N * 3), col = new Float32Array(N * 3); let s = 7;
       const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), b = 0.25 + Math.pow(rnd(), 3) * 0.75;
         pos.set([r * Math.cos(a) * 40, u * 40, r * Math.sin(a) * 40], i * 3); col.set([b * (0.85 + rnd() * 0.15), b * 0.92, b], i * 3); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.4, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false }))); }
+      scene.add(new THREE.Points(g, starMat)); }
 
     // plate motion: an arrow at each patch of about 6°, along the plate's path, as long as it is fast; pale and slow to amber and fast
     const arrowGeo = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.5, -0.12); sh.lineTo(0.18, -0.12); sh.lineTo(0.18, -0.42); sh.lineTo(0.5, 0); sh.lineTo(0.18, 0.42);
       sh.lineTo(0.18, 0.12); sh.lineTo(-0.5, 0.12); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
-    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide }), 1500);
+    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      vertexShader: 'out vec3 vC; void main() {\n vC = vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\n vC = instanceColor;\n#endif\n gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
+      fragmentShader: OETF + ' in vec3 vC; layout(location = 0) out vec4 o; void main() { o = vec4(oetf(vC), 0.92); }' }), 1500);
     arrows.count = 0; arrows.visible = false; arrows.renderOrder = 2; scene.add(arrows);
     const lift = (e: number) => 1 + Math.max(e, 0) / 6371000 * U.uExag.value + 0.007;
     const setArrows = (b: Built) => {
@@ -1328,10 +1344,11 @@ export function Globe3D() {
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
     const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
-    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, builds: [] as [number, number][] };   // (frames + idle: how often the loop ran)
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][] };   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
     let dirty = true, held = false, lastMove = 0, lastDraw = 0;
-    const setPR = (x: number) => { if (renderer.getPixelRatio() === x) return; renderer.setPixelRatio(x); for (const m of [findMat, rockMat]) m.uniforms.uScale.value = x; };
+    let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
+    const setPR = (x: number) => { if (drawnPR === x) return; drawnPR = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
     const frame = (now: number, force = false) => {
       if (force && raf) cancelAnimationFrame(raf); raf = 0; if (!live) return;
@@ -1347,18 +1364,22 @@ export function Globe3D() {
       if (held || anim || (moved && !spin)) lastMove = now;
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
-      const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && renderer.getPixelRatio() !== PR_FULL);
+      const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && drawnPR !== PR_FULL);
       if (draw) { setPR(light ? PR_MOVE : PR_FULL); dirty = false; lastDraw = now;
       // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
       // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
-      U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = renderer.getPixelRatio();
+      U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = drawnPR;
       U.uRelL.value.copy(f).multiplyScalar(0.45).addScaledVector(r, -0.63).addScaledVector(u, 0.63).normalize();
       U.uCam.value.copy(camera.position);
-      const p0 = performance.now(); renderer.render(scene, camera); const p1 = performance.now(); placeMarks();
+      const p0 = performance.now();
+      if (drawnPR === PR_FULL) renderer.render(scene, camera);
+      else { const rw = Math.max(1, Math.round(el.clientWidth * drawnPR)), rh = Math.max(1, Math.round(el.clientHeight * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
+        renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
+      const p1 = performance.now(); placeMarks();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; } else PERF.idle++;
       // (the camera's 'change' during controls.update() may already have asked for the next frame: never ask twice, or the frames double each time)
-      if (!raf && (fade || turn || controls.autoRotate || held || now < until || renderer.getPixelRatio() !== PR_FULL)) raf = requestAnimationFrame(frame);
+      if (!raf && (fade || turn || controls.autoRotate || held || now < until || drawnPR !== PR_FULL)) raf = requestAnimationFrame(frame);
     };
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
@@ -1631,7 +1652,7 @@ export function Globe3D() {
           if (n + f > bd) { bd = n + f; best = [lat, lon]; } }
         return best; },
       offset: () => view ? view.x1 : 0,
-      perf: () => ({ ...PERF, builds: PERF.builds.slice(), parts: { ...PARTS }, px: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
+      perf: () => ({ ...PERF, builds: PERF.builds.slice(), parts: { ...PARTS }, px: drawnPR, canvasPx: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
         verts: earth.geometry.getAttribute('position').count, tex: cur ? { land: (cur.land.image as HTMLCanvasElement).width, cover: cur.cover ? (cur.cover.image as HTMLCanvasElement).width : 0 } : null }),
       // as a hand dragging the dial asks: each moment quickly, one after another (show(t, true)); go(t): one moment in full
       scrub: (ts: number[]) => { for (const x of ts) show(x, true); }, go: (x: number) => show(x),
@@ -1640,9 +1661,12 @@ export function Globe3D() {
         for (let i = 0; i < n; i++) { camera.position.copy(a).applyAxisAngle(new THREE.Vector3(0, 1, 0), (i + 1) * 0.01); frame(performance.now(), true); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }
         camera.position.copy(a); kick(100); return (performance.now() - t0) / n; },
       snap: () => { frame(performance.now(), true); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
+      // one lighter frame, as a turning hand gets (drawn smaller and stretched onto the canvas), read back; the sharp one follows by itself
+      snapLight: () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; lastMove = performance.now(); frame(performance.now());
+        const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; })
       .catch(() => setStatus('The globe could not load.'));
-    return () => { live = false; cancelAnimationFrame(raf); overlay.remove(); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; cancelAnimationFrame(raf); overlay.remove(); ro.disconnect(); controls.dispose(); moveRT.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
