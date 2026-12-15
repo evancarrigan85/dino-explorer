@@ -331,6 +331,15 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
       const o = { n, sea, cap, caps, c366: WorldMap.globeDeep(366).caps.s, c355: WorldMap.globeDeep(355).caps.s }; window.__devIce = o;
       return n >= 5 && sea >= n - 1 && cap >= 3 && o.c366 === 0 && o.c355 === 0; }),
     await p.evaluate(() => JSON.stringify(window.__devIce)));
+  // the end of the Ordovician: a great ice sheet over North Africa (Le Heron & Dowdeswell 2009); the stones ice left of 470–444 Ma lie 44–85° from the
+  // equator at 445 Ma across Gondwana, so the cap at its greatest reaches 40° from the equator and 18 of the 24 lie under it (a 40° cap had reached 14)
+  ok('ice: at the end of the Ordovician the cap at its greatest lies over most of the stones the ice left, its sea ice no wider than the old cap’s, cited',
+    await p.evaluate(() => { const caps = WorldMap.globeDeep(445).caps; let n = 0, cap = 0;
+      for (let i = 0; i < ROCKS.length; i += 5) if (ROCKS[i] === 3 && 445 <= ROCKS[i + 3] && 445 >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, 445), 445); if (!ll) continue; n++; if (90 + ll[1] < caps.s) cap++; }
+      const o = { n, cap, caps, c456: WorldMap.globeDeep(456).caps.s }; window.__ordIce = o;
+      return n >= 20 && cap >= 18 && caps.s >= 48 && caps.ss <= 46 && o.c456 === 0 && (SRCMAP['m:ice'] || []).includes('leheron2009')
+        && /a great ice sheet lay over North Africa/.test(document.getElementById('mapAbout').innerText); }),
+    await p.evaluate(() => JSON.stringify(window.__ordIce)));
   // the Silurian: the cold that began in the late Ordovician lasted into the Early Silurian (Finnegan et al. 2011), and ice came and went in Brazil
   // through the Llandovery (Grahn & Caputo 1992), where the climate rocks' stones of 444–419 Ma lie, 48–72° from the equator by 434 Ma: the cap holds
   // at 26–30° to 434 (it had shrunk to 14° by 436, reaching none of them) and is gone by 431

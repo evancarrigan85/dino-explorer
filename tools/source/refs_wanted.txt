@@ -659,7 +659,7 @@ lamsdell2010 | Lamsdell | 2010 | Cope's rule and Romer's theory: patterns of div
 briggs1983 | Briggs | 1983 | The conodont animal | a:Conodonts
 donoghue2000 | Donoghue | 2000 | Conodont affinity and chordate phylogeny | a:Conodonts
 ritchie1977 | Ritchie | 1977 | First Ordovician vertebrates from the Southern Hemisphere | a:Arandaspis
-rubinstein2010 | Rubinstein | 2010 | Early Middle Ordovician evidence for land plants in Argentina (eastern Gondwana) | a:Earliest land plants (spores)
+rubinstein2010 | Rubinstein | 2010 | Early Middle Ordovician evidence for land plants in Argentina (eastern Gondwana) | a:Earliest land plants (spores), m:landcover
 gabbott1995 | Gabbott | 1995 | A giant conodont with preserved muscle tissue from the Upper Ordovician of South Africa | a:Promissum
 klug2015 | Klug | 2015 | Normal giants? Temporal and latitudinal shifts of Palaeozoic marine invertebrate gigantism and global change | a:Endoceras, a:Cameroceras
 coxmunk1954 | Cox | 1954 | Measurement of the Roughness of the Sea Surface from Photographs of the Sun's Glitter | m:sky
@@ -771,3 +771,4 @@ higham2014 | Higham | 2014 | The timing and spatiotemporal patterning of Neander
 fielding2008 | Fielding | 2008 | Stratigraphic imprint of the Late Palaeozoic Ice Age in eastern Australia: a record of alternating glacial and nonglacial climate regime | m:ice
 isaacson2008 | Isaacson | 2008 | Late Devonian–earliest Mississippian glaciation in Gondwanaland and its biogeographic consequences | m:ice
 grahn1992 | Grahn | 1992 | Early Silurian glaciations in Brazil | m:ice
+leheron2009 | Le Heron | 2009 | Calculating ice volumes and ice flux to constrain the dimensions of a 440 Ma North African ice sheet | m:ice

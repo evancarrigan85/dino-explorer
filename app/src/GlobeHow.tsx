@@ -7,7 +7,7 @@ import type { Paper } from './GlobeLife';
 
 export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar';
 export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[] }
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -23,6 +23,9 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         and the sea beside them has the map’s <b>waterlines</b>: a few fine lines following every coast out to sea, closer together near the
         shore. Waterlines are an old mapmakers’ way of drawing water, not soundings: they say where the coast is, not how deep the sea was.</p></>],
     ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.{' '}
+        <b>At the end of the Ordovician</b>, about 445 million years ago, a great ice sheet lay over North Africa ({cite(c.hirn)}), and the stones the
+        ice left lie across Gondwana, from the Sahara to Arabia and Brazil: so for that moment the ice on land reaches 40° from the equator, and
+        the sea ice 44°.{' '}
         <b>In the Silurian</b> the cold that began late in the Ordovician lasted on ({cite(c.sil)}): ice came and went in what is now Brazil for the
         Silurian’s first ten million years, so the cap stays until about 431 million years ago.{' '}
         <b>At the end of the Devonian</b>, about 362 to 358 million years ago, ice sheets grew in the south of Gondwana ({cite(c.devIce)}): the
@@ -52,8 +55,9 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         green where it was wet and low, and bare on the uplands and elsewhere. <b>The first forests</b> grew on wet lowlands too: only the seed
         plants, at the very end of the Devonian, could leave the wet ground for drier uplands ({cite(c.seeds)}). So from 385 million years ago
         the forest is drawn climbing from the shore, a little higher each million years, over half the land by 375 million years ago and all
-        of it it could cover by 359, the dry ground last. The order is the fossils’; the pace is ours, a sketch. Before about 470 million years
-        ago the land is bare rock. <b>Trees stop with height</b>: they cannot grow where the growing season averages
+        of it it could cover by 359, the dry ground last. The order is the fossils’; the pace is ours, a sketch. <b>The first land plants</b>, tiny and
+        kept to wet ground, are known from their spores from about 470 million years ago ({cite(c.firstPlants)}): from then they are drawn spreading
+        over the wet coasts in patches for thirty million years, again at a pace of our own. Before that the land is bare rock. <b>Trees stop with height</b>: they cannot grow where the growing season averages
         less than about 6–7 °C. Today that line is about 4,000 m up near the equator and falls to the sea at about 70°
         north and south. On a warmer Earth it is drawn higher, on a colder one lower: about 160 m for each degree of the world’s average near
         the equator, and more towards the poles, because they warm and cool more than the average does (the globe takes two and a half times

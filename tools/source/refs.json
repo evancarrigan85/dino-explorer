@@ -11028,7 +11028,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Earliest land plants (spores)"
+"a:Earliest land plants (spores)",
+"m:landcover"
 ],
 "first": "",
 "title_expected": "Early Middle Ordovician evidence for land plants in Argentina (eastern Gondwana)"
@@ -13030,5 +13031,21 @@
 ],
 "first": "",
 "title_expected": "Early Silurian glaciations in Brazil"
+},
+"leheron2009": {
+"doi": "10.1144/0016-76492008-087",
+"title": "Calculating ice volumes and ice flux to constrain the dimensions of a 440 Ma North African ice sheet",
+"journal": "Journal of the Geological Society",
+"year": 2009,
+"authors": [
+"Le Heron",
+"Dowdeswell"
+],
+"type": "journal-article",
+"targets": [
+"m:ice"
+],
+"first": "",
+"title_expected": "Calculating ice volumes and ice flux to constrain the dimensions of a 440 Ma North African ice sheet"
 }
 }

@@ -386,7 +386,7 @@ builds, passes the checks and has been looked at.
   returns to the living globe at the site's time; less motion goes straight there; a browser without WebGL 2 gets `noGL`, a page saying so with
   both other views): the Earth at one moment in three.js, 540 Ma to today,
   drawing only the engine's evidence — `WorldMap.globeCells(t)` (the hex map's cells: where each lay on our plates, its height above the
-  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws: `ICE` in `engine.js`, approximate extents; **the Silurian's** holding at 26–30° through the Llandovery, gone by 431 Ma (Finnegan et al. 2011; Grahn & Caputo 1992: ice in Brazil; it had shrunk to 14° by 436); **the end of the Devonian's** reaching past 60° with sea ice to 52°, 362–358 Ma, over the stones ice left in Brazil, Niger and Bolivia (Isaacson et al. 2008; it had been 14°, reaching none of them); **the Carboniferous's** none
+  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws: `ICE` in `engine.js`, approximate extents; **the end of the Ordovician's** at its greatest 445.5–444 Ma reaching 40° from the equator on land (its sea ice 44°), over 18 of the 24 stones ice left (a great ice sheet over North Africa, Le Heron & Dowdeswell 2009; it had peaked at 40° from the pole, reaching 14); **the Silurian's** holding at 26–30° through the Llandovery, gone by 431 Ma (Finnegan et al. 2011; Grahn & Caputo 1992: ice in Brazil; it had shrunk to 14° by 436); **the end of the Devonian's** reaching past 60° with sea ice to 52°, 362–358 Ma, over the stones ice left in Brazil, Niger and Bolivia (Isaacson et al. 2008; it had been 14°, reaching none of them); **the Carboniferous's** none
   355–334 Ma (warm, no stones left by ice near the pole in the climate rocks; it had held at 10–14° through 352–340), then the ice age's growing; **the Permian's** follows the climate rocks — the southern cap over the stones
   ice left until about 290 Ma, gone after, when coal covers that ground, and sea ice in the far south standing in for eastern Australia's glaciers until
   260 Ma, Montañez & Poulsen 2013, Fielding et al. 2008; it had 67 of the 188 coal sites of 290–252 Ma under ice at 286 Ma) and `WorldMap.globeLayers(t, w, h, cover)`
@@ -491,8 +491,11 @@ builds, passes the checks and has been looked at.
   belt only within a few hundred km of the sea, `wetT`; Kutzbach & Gallimore 1989: dry everywhere but the eastern coasts, the tropical western coast
   and beyond 40°; the classic map's shader does the same, `uB2.w`), and draws **no forest
   before the oldest fossil forest** (`TREES_MA` 385, = `content/eras.json` `trees`; low growth `moss` where wet and below `UPLAND` 800 m, `bare`
-  elsewhere, and cold ground `tundra` only beside the stones ice left: the sketch's cold rule had come in only where the greening passed its
-  threshold, so 14% of the land flicked to tundra at 430 Ma; check.cjs holds the two equal), then **the forest climbs from the shore** (Algeo & Scheckler 1998: only the seed plants, at the end of
+  elsewhere, and cold ground `tundra` only beside the stones ice left, and only while the age has ice (`iceAge`: the sketch's cold rule had come in
+  only where the greening passed its threshold, so 14% of the land flicked to tundra at 430 Ma; and the end-Ordovician stones, 470–444 Ma, had made
+  it from 470); the first land plants (`LANDPLANTS_MA` 470, = `content/eras.json` `landplants`, Rubinstein et al. 2010) spread over the wet coasts
+  in patches over 30 Myr (`first`, the noise `N2`; it had been bare to about 458, then half the land low green within a few million years);
+  check.cjs holds both dates equal to the guardrails), then **the forest climbs from the shore** (Algeo & Scheckler 1998: only the seed plants, at the end of
   the Devonian, left the wet lowlands): its upper edge `HF` rises from the sea at 385 Ma to about 1,300 m at `SEEDS_MA` 359, slowly at first (over
   half the land by 375), dry ground's scrub 400 m behind it, a sketch of the pace; it had been moss to 385 and forest everywhere the next million years. **Trees stop with height** (`treeline`, `highGround`; Körner & Paulsen 2004, a rule of thumb said so on the page): ~4,000 m to
   25°, falling to the sea at ~70° today; ~160 m a degree of the world's warmth near the equator, rising to 2.5× at the poles (`POLAR`; polar

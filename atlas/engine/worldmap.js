@@ -1644,6 +1644,15 @@ void main() {
   // 355 to 334 (it had held at 10–14° through 352–340); the ice age proper
   // grows from the late Mississippian, in eastern Australia from about 327 Ma
   // (Fielding et al. 2008).
+  // The end of the Ordovician: the climate rocks' stones left by ice of 470–444
+  // Ma (almost all from the Hirnantian, about 445 Ma) lie across Gondwana, from
+  // Mauritania and the Sahara, where a great ice sheet lay (Le Heron & Dowdeswell
+  // 2009), to Arabia, Eritrea and Brazil, 44–85° from the equator at 445 Ma on
+  // our plates. The cap at its greatest, 445.5–444 Ma, reaches 40° from the
+  // equator on land, so 18 of the 24 lie under it (it had peaked at 40° from the
+  // pole for a moment, reaching 14); the rest, in Bolivia, Nova Scotia, Germany
+  // and South Africa, lie 20–39° from the equator, beside it. Its sea ice stays
+  // at 44° (to 34° it was a white disc over a third of the southern ocean).
   // The Silurian: the long cold that began in the late Ordovician lasted into
   // the Early Silurian (Finnegan et al. 2011), and in what is now Brazil ice
   // came and went through the Llandovery, 444–433 Ma (Grahn & Caputo 1992);
@@ -1672,7 +1681,7 @@ void main() {
   const ICE = [
     [720, 0, 0, 0, 0], [718, 20, 20, 30, 30], [716, 90, 90, 90, 90], [661, 90, 90, 90, 90], [659, 12, 12, 20, 20],
     [652, 10, 10, 15, 15], [649, 90, 90, 90, 90], [636, 90, 90, 90, 90], [634, 8, 8, 12, 12], [630, 0, 0, 0, 0],
-    [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [444.5, 40, 0, 46, 0], [442, 30, 0, 36, 0], [434, 26, 0, 32, 0], [431, 0, 0, 0, 0],
+    [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [445.5, 50, 0, 46, 0], [444, 50, 0, 46, 0], [442, 30, 0, 36, 0], [434, 26, 0, 32, 0], [431, 0, 0, 0, 0],
     [365, 0, 0, 0, 0], [362, 30, 0, 38, 0], [358, 30, 0, 38, 0], [355, 0, 0, 0, 0], [334, 0, 0, 0, 0], [325, 30, 0, 36, 0], [305, 42, 0, 47, 0],
     [296, 47, 0, 52, 0], [292, 38, 0, 44, 0], [290, 0, 0, 28, 0], [278, 0, 0, 20, 0], [268, 0, 0, 12, 0], [260, 0, 0, 0, 0],
     [35, 0, 0, 0, 0], [33.5, 19, 0, 23, 0], [26, 17, 0, 21, 0], [15, 19, 0, 23, 0], [13, 24, 0, 27, 0],
@@ -2512,6 +2521,7 @@ void main() {
      with the Ice Age sea level), how far from the sea it lay (for how dry its interior was) and what it looked like. */
   const SEEDS_MA = 359, UPLAND = 800;                   // the forest everywhere it can grow by the end of the Devonian; above this, bare before the forests
   const TREES_MA = 385;                                  // the oldest fossil forest (content/eras.json `trees`; app/scripts/check.cjs holds them equal)
+  const LANDPLANTS_MA = 470;                             // the oldest spores of land plants (content/eras.json `landplants`, Rubinstein et al. 2010; held equal too)
   function hxState(t) {
     const g = hxGrid(); if (!g) return null;
     const step = TER.have.step, x = Math.max(0, Math.min(TER.have.stages - 1.0001, t / step)), sA = Math.floor(x), sB = Math.min(TER.have.stages - 1, sA + 1), f = x - sA;
@@ -2575,6 +2585,9 @@ void main() {
     }
     HX.rkN = rkN;
     const Bm = biomeOf(t), look = HX.look || (HX.look = new Array(n));
+    // before the forests, the stones ice left make cold ground only while the age has ice (the climate rocks' age spans are long: the end-Ordovician
+    // stones, 470–444 Ma, had made tundra from 470, twenty million years before the ice)
+    const IC = ice(t), iceAge = IC.s + IC.n + IC.ss + IC.sn > 0;
     for (let i = 0; i < n; i++) {
       const e = E[i]; if (e !== e) { look[i] = null; continue; }
       if (e < 0) { look[i] = e > -150 ? 'shallow' : e > -1400 ? 'shelf' : 'deep'; continue; }
@@ -2582,7 +2595,7 @@ void main() {
       const sh = Bm.warm * 4, a = Math.max(0, Math.min(90, Math.abs(PLAT[i]) + (g.N3[i] - 0.5) * 16 + (rnd(i, 3) - 0.5) * 3));   // the same sketch as the painted land
       const wetTrop = 1 - smooth(9 + sh, 16 + sh, a), bdv = (a - 24 - sh * 0.8) / (7 + Bm.warm * 2), dryBelt = Math.exp(-bdv * bdv);
       const cold = smooth(55 + Bm.warm * 16, 72 + Bm.warm * 16, a), I = smooth(4, 14, dist), coast = 1 - smooth(1.5, 5, dist);
-      const rWet = Math.min(1, RK[i * 4] + RK[i * 4 + 2]), rDry = RK[i * 4 + 1], rIce = RK[i * 4 + 3], rHot = RK[i * 4 + 2];
+      const rWet = Math.min(1, RK[i * 4] + RK[i * 4 + 2]), rDry = RK[i * 4 + 1], rIce = t > TREES_MA && !iceAge ? 0 : RK[i * 4 + 3], rHot = RK[i * 4 + 2];
       // the wet tropics: in the supercontinent's age only within a few hundred km of the sea (Bm.mega), and never beside the salt of the age
       const wetT = wetTrop * (1 - Bm.mega * smooth(2.5, 8, dist)) * (1 - rDry * (1 - 0.5 * rWet));
       let d = Math.max(0, Math.min(1, dryBelt * Bm.arid + I * Bm.cont * (1 - wetTrop * (1 - 0.55 * Bm.mega)) * 0.9 - coast * 0.22 - wetT * 0.3 + (g.N1[i] - 0.5) * 0.34 + (g.N2[i] - 0.5) * 0.22 + (rnd(i, 7) - 0.5) * 0.08));
@@ -2594,7 +2607,11 @@ void main() {
       // (before the forests, cold ground is drawn as tundra only beside the stones the ice left: the sketch's own cold rule came in only where the
       // greening had passed its threshold, so at 430 Ma 14% of the land flicked to tundra for a dip of the temperature curve, while in the
       // Hirnantian, colder by 7 °C, there was none)
-      if (ge < 0.35) cls = rIce > 0.45 && rIce > rWet ? 'tundra' : ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
+      // the first land plants, tiny and kept to wet ground, from their oldest spores (LANDPLANTS_MA) spread over the wet coasts in patches over 30
+      // million years (`first`; a sketch of the pace, the patches a noise on today's globe so they ride their plate): it had been bare until the
+      // greening passed a threshold about 458 Ma, and then half the land low green within a few million years
+      const first = Math.max(0, Math.min(1, (LANDPLANTS_MA - t) / 30)), pat = g.N2[i] + (rnd(i, 13) - 0.5) * 0.15;
+      if (ge < 0.35) cls = rIce > 0.45 && rIce > rWet ? 'tundra' : coast > 0.5 && d <= 0.5 && pat < first * 0.85 ? 'moss' : 'bare';
       else if (d > 0.62) cls = 'desert';
       else if (d > 0.38) cls = Bm.grass > 0.5 ? 'grassland' : 'scrub';
       else if (rIce > 0.45 && rIce > rHot && rIce > rWet) cls = 'tundra';     // the nearer of ice-dropped stones and coal weighs more, as salt and coal
@@ -4250,7 +4267,7 @@ void main() {
 
   // ── public API ─────────────────────────────────────────────────────
   Object.assign(api, {
-    MAXT, TREES_MA, attach, locate, seaLevel,
+    MAXT, TREES_MA, LANDPLANTS_MA, attach, locate, seaLevel,
     // carry any point (a pole, say) with the plate an attached place rides: [lon, lat] at time t, or null
     carry(a, lat, lon, t) { return a ? locate({ f: a.f, v: toXYZ(lat, lon), lat, lon }, t) : null; },
     /* For the living globe (app/src/Globe3D.tsx), which draws this map's own evidence in 3D and adds nothing to it:
