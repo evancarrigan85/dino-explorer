@@ -554,6 +554,14 @@ builds, passes the checks and has been looked at.
   `wlKm`, `km`), `light()` (the disc's 3 × 3 mean brightness, its box). **On a phone** nothing over the globe has a `backdrop-filter` (iOS Safari
   can paint ghosts where a blur sits over WebGL: Evan's screenshot showed a red swirl), the time panel is hidden with `visibility` under a card,
   and under 600 px the title and controls are compact, so the Earth is most of the width (about 340 px on a 430 × 740 screen, from 250).
+  **Taste and presentation** (Evan, 15 Dec 2026: “I want the taste and presentation to be improved”; nothing removed, arranged better): the other
+  views are quiet words beside the search (`.g3-alt`), the tools under the timeline one set (`.g3-tool`: an icon, a word, a quiet count `.g3-ct`, no
+  badges), on a phone one row of six with a word under each icon; **the names are thinned by how big the Earth is on the screen** (`globeR`, its
+  radius in px; `wantsName` in `placeMarks`): land, seas, paintings, sparks and the town always; faiths and trade routes from 260 px, the four
+  biggest cities and the three best-known animals below 240–260 px, the rest above; a name with no room, or that would run off the screen, steps back
+  to its dot (`.bare`, or `named` off for life and cities; each mark measured with and without its name, `m.dw`), and a touch names it; hooks
+  `marks().named`, `marks().R`, `fitDist()`. The moments are dated, the timeline's marks quiet (`.ts-mk.on` in the handle's stretch), a card's
+  facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075).
   **The time dial** ends at today with nothing drawn past it, and
   fades its bands at an edge where they run on. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at

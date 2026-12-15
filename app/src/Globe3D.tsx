@@ -966,8 +966,8 @@ void main() {
   col += SUN * pow(max(dot(n, Hh), 0.0), 30.0) * 0.08 * ice * sunUp;
   // the sky seen edge-on: a blue haze towards the rim, warmer near dusk
   float rim = pow(1.0 - max(dot(up, V), 0.0), 2.6);
-  vec3 sky = mix(vec3(0.10, 0.27, 0.85), vec3(0.85, 0.32, 0.14), smoothstep(0.4, 0.0, mu) * 0.5);
-  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.55 * day * uSky);
+  vec3 sky = mix(vec3(0.17, 0.32, 0.70), vec3(0.85, 0.36, 0.18), smoothstep(0.4, 0.0, mu) * 0.5);
+  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.45 * day * uSky);
   col = mix(col, vec3(1.6, 1.05, 0.45), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
   // the place a reader tapped: a thin ring, named in its card
   float pd = distance(p, uPickP); col = mix(col, vec3(1.8, 1.3, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
@@ -1033,15 +1033,15 @@ const OCT = 7, OCT_PHONE = 5;
 const RANGE_KM = 250;   // how far the area reaches round a lone dig site: this atlas's choice, said on the card
 
 const ATMO_VS = `out vec3 vN; out vec3 vW; void main() { vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
-const ATMO_R = 1.06;
+const ATMO_R = 1.075;
 const ATMO_FS = `precision highp float; uniform vec3 uSun, uCam; in vec3 vN; in vec3 vW; layout(location = 0) out vec4 o;
 void main() {                                         // the thin sky, seen as a glow beyond the edge of the Earth
   vec3 D = normalize(vW - uCam), q = uCam + D * max(-dot(uCam, D), 0.0);   // the nearest point of the line of sight to the Earth's centre
   float b = length(q); if (b < 1.0) discard;
-  float k = pow(clamp(1.0 - (b - 1.0) / (${ATMO_R} - 1.0), 0.0, 1.0), 2.4);
+  float k = pow(clamp(1.0 - (b - 1.0) / (${ATMO_R} - 1.0), 0.0, 1.0), 2.8);   // (a soft haze, not a neon line round the Earth: paler and wider, Dec 2026)
   float sl = dot(normalize(q), normalize(uSun)), day = smoothstep(-0.4, 0.5, sl);
-  vec3 c = mix(vec3(0.30, 0.55, 1.0), vec3(1.0, 0.55, 0.32), smoothstep(0.35, -0.15, sl) * 0.7);
-  o = vec4(c * k * day * 1.1, 0.0);                  // light added to what lies behind, never a dark disc
+  vec3 c = mix(vec3(0.46, 0.64, 0.98), vec3(1.0, 0.62, 0.40), smoothstep(0.35, -0.15, sl) * 0.6);
+  o = vec4(c * k * day * 0.8, 0.0);                  // light added to what lies behind, never a dark disc
 }`;
 
 export function Globe3D() {
@@ -1216,7 +1216,7 @@ export function Globe3D() {
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'g3-lines'); svg.setAttribute('aria-hidden', 'true'); el.insertBefore(svg, overlay);
     type Line = { pts: THREE.Vector3[]; style: 'route' | 'wall' | 'road' | 'spread'; layer: 'routes' | 'works' | 'beliefs'; paths: SVGPathElement[]; ticks: SVGPathElement | null; key: string };
     let lines: Line[] = []; const SEL: { belief: string | null } = { belief: null };
-    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean };
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     const LIFE: { all: Life[] | null; sel: string | null } = { all: null, sel: null };
     const HIST: { d: HistData | null; asked: boolean } = { d: null, asked: false };
@@ -1245,7 +1245,7 @@ export function Globe3D() {
       if (LIFE.all) { const now = LIFE.all.filter(x => alive(x, t)).sort((a, c) => (a.id === LIFE.sel ? -1 : c.id === LIFE.sel ? 1 : best(a, c)));
         let k = 0; for (const [r, x] of now.entries()) { if (k > 160) break;
           x.s.forEach((st, i) => { const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), t); if (!ll) return; k++;
-            (x.id === LIFE.sel ? list : lifeNow).push({ kind: 'life', text: x.n, p: lifted(vOf(ll[0], ll[1])), life: x, named: x.id === LIFE.sel || (r < 6 && i === 0) }); }); } }
+            (x.id === LIFE.sel ? list : lifeNow).push({ kind: 'life', text: x.n, p: lifted(vOf(ll[0], ll[1])), life: x, named: x.id === LIFE.sel || (r < 6 && i === 0), rank: r }); }); } }
       // recorded history: each empire or kingdom of the year named across the land its sketch gives it (at its chief city where it has none), and the
       // great cities as the atlas map counts them, biggest first: the dozen biggest named, the rest a dot that names itself when touched
       // a line along the ground: each hop a great circle, a point every three-quarters of a degree, each point lifted onto the land as drawn
@@ -1267,7 +1267,7 @@ export function Globe3D() {
         // named at its middle, in its colour; the great works after the cities, at their places
         for (const b of HIST.d.beliefs) if (b.origin && belNow(b, y) && b !== bsel) list.push({ kind: 'belief', text: b.name, p: lifted(vOf(b.origin[1], b.origin[0])), pick: { belief: b } });
         for (const r of HIST.d.routes) if (rtNow(r, y)) list.push({ kind: 'route', text: r.name, p: lifted(vOf(r.label[1], r.label[0])), pick: { route: r }, col: r.color });
-        (W.citiesAt(HIST.d.cities, y) as CityRaw[]).slice(0, 40).forEach((k, r) => list.push({ kind: 'city', text: k.name, p: lifted(vOf(k.C.lon, k.C.lat)), pick: { city: cityNow(k, r + 1, HIST.d!.cityPapers) }, named: r < 12, big: k.pop >= 1e6 }));
+        (W.citiesAt(HIST.d.cities, y) as CityRaw[]).slice(0, 40).forEach((k, r) => list.push({ kind: 'city', text: k.name, p: lifted(vOf(k.C.lon, k.C.lat)), pick: { city: cityNow(k, r + 1, HIST.d!.cityPapers) }, named: r < 12, big: k.pop >= 1e6, rank: r }));
         for (const w of HIST.d.works) if (wkNow(w, y)) list.push({ kind: 'work', text: w.name, p: lifted(vOf(w.at[1], w.at[0])), pick: { work: w } }); }
       // the lines' strokes, in the atlas map's own symbols: a trade route dashed in its colour, a road cased pale and red-brown, a wall dark with
       // battlement ticks; each on a thin dark edge, so it reads on any ground
@@ -1297,8 +1297,25 @@ export function Globe3D() {
           e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); }); }
         else e.textContent = m.text;
         e.style.visibility = 'hidden'; overlay.appendChild(e); return { ...m, el: e, w: 0, h: 0 }; });
-      for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
+      // each mark measured twice: with its name, and as its dot alone (a name the view has no room for steps back to its dot, below)
+      overlay.classList.add('measure'); for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
+      overlay.classList.replace('measure', 'measure-dot'); for (const m of marks) if (m.pick || m.life) m.dw = m.el.offsetWidth; overlay.classList.remove('measure-dot');
     };
+    // THE NAMES, THINNED BY HOW BIG THE EARTH IS ON THE SCREEN (Dec 2026, “taste and presentation”; PLAN.md 14 Dec: “everything named at once on a
+    // phone”): the land, the seas, the paintings, the eruptions and impacts and the town are always named; the lesser names wait until the Earth is
+    // big enough (its radius on the screen, px) — on a phone's whole Earth the faiths and trade routes are their rings and dashes, the cities the four
+    // biggest, the animals the three best known; come closer and the rest are named. A name with no room steps back to its dot; a touch names it
+    const wantsName = (m: Mark, R: number) => {
+      if (m.life) return m.life.id === LIFE.sel || (!!m.named && ((m.rank ?? 9) < 3 || R >= 240));
+      switch (m.kind) {
+        case 'city': return !!m.named && ((m.rank ?? 99) < 4 || R >= 260);
+        case 'belief': return !!m.named || R >= 260;
+        case 'route': return R >= 260;
+        case 'work': return false;
+        default: return true;
+      }
+    };
+    const globeR = (h: number) => { const d = camera.position.length(); return d <= 1 ? 1e4 : (h / 2) * Math.tan(Math.asin(1 / d)) / Math.tan(camera.fov * Math.PI / 360); };
     const placeLines = (w: number, h: number) => {
       const cam = camera.position, q = new THREE.Vector3(), to = new THREE.Vector3();
       for (const ln of lines) {
@@ -1318,20 +1335,29 @@ export function Globe3D() {
     // (each mark's style is written only when it changes: a frame that moves the globe a little rewrites few of them)
     const vis = (m: Mark, on: boolean) => { const v = on ? 'visible' : 'hidden'; if (m.el.style.visibility !== v) m.el.style.visibility = v; };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
+    let lastR = 0;
     const placeMarks = () => {
-      const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [];
+      const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [], R = lastR = globeR(h);
       placeLines(w, h);
       for (const m of marks) {
         const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
           : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = on ? MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()) : 0;
         if (!on || facing < 0.15) { vis(m, false); continue; }
         const q = MQ.copy(m.p).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
-        let x0 = m.pick ? x - 7 : m.life ? x - 11 : x - m.w / 2; const y0 = y - m.h / 2, box = (a: number): [number, number, number, number] => [a - 2, y0 - 1, a + m.w + 2, y0 + m.h + 1];
-        const hit = (bb: [number, number, number, number]) => boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
-        // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem)
-        let bx = box(x0), flip = false; if (hit(bx) && m.pick && m.kind !== 'empire' && !hit(box(x - m.w + 7))) { x0 = x - m.w + 7; bx = box(x0); flip = true; }
+        const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11, y0 = y - m.h / 2;
+        const box = (a: number, wd: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + m.h + 1];
+        // (the screen's edges count as taken: a name is never cut off by them, “Mosasaur…”)
+        const hit = (bb: [number, number, number, number]) => bb[0] < 2 || bb[2] > w - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
+        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, m.w), flip = false, bare = dotted && !wantsName(m, R);
+        if (dotted && !bare && hit(bx)) {
+          // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem);
+          // with no room either side, its dot alone
+          if (m.pick && m.kind !== 'empire' && !hit(box(x - m.w + 7, m.w))) { x0 = x - m.w + 7; bx = box(x0, m.w); flip = true; } else bare = true; }
+        if (bare) { x0 = xa; bx = box(x0, m.dw || 14); }
+        if (hit(bx)) { vis(m, false); continue; }
         if (m.el.classList.contains('flip') !== flip) m.el.classList.toggle('flip', flip);
-        if (!flip && hit(bx)) { vis(m, false); continue; }
+        if (m.life || m.kind === 'city') { if (m.el.classList.contains('named') === bare) m.el.classList.toggle('named', !bare); }
+        else if (dotted && m.el.classList.contains('bare') !== bare) m.el.classList.toggle('bare', bare);
         boxes.push(bx); vis(m, true); const op = String(Math.round(Math.min(1, (facing - 0.15) / 0.3) * 20) / 20), tf = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
         if (m.el.style.opacity !== op) m.el.style.opacity = op; if (m.el.style.transform !== tf) m.el.style.transform = tf;
       }
@@ -1603,7 +1629,7 @@ export function Globe3D() {
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), fitDist: () => fitLen, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -1639,7 +1665,7 @@ export function Globe3D() {
         return best; },
       // look at a place (latitude and longitude where it lies at this moment) from a distance in Earth radii, at once
       view: (lat: number, lon: number, dist: number) => { const D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null;
-        camera.position.set(Math.cos(lat * D) * Math.cos(lon * D), Math.sin(lat * D), -Math.cos(lat * D) * Math.sin(lon * D)).multiplyScalar(dist); controls.update(); kick(400); },
+        camera.position.set(Math.cos(lat * D) * Math.cos(lon * D), Math.sin(lat * D), -Math.cos(lat * D) * Math.sin(lon * D)).multiplyScalar(dist); controls.update(); camera.updateMatrixWorld(); kick(400); },   // (the matrix now: a tap straight after reads this view, not the last frame's)
       // where a place (latitude and longitude where it lies at this moment) is on the screen, or null if it faces away
       screenOf: (lat: number, lon: number) => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(), v = vOf(lon, lat), i = cellOf(cur, v), e = i >= 0 ? cur.E[i] : 0;
         if (v.dot(camera.position.clone().normalize()) < 0.2) return null; const q = v.clone().multiplyScalar(lift(e === e ? e : 0)).project(camera); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; },
@@ -1850,7 +1876,7 @@ export function Globe3D() {
 
   const goMoment = (m: typeof MOMENTS[number]) => { if (playing) togglePlay(); liveRef.current = false; setT(m.t); };
   const moments = <div className="g3-moments g3-side" role="group" aria-label="Moments to visit">{MOMENTS.map(m => <button key={m.t} aria-pressed={Math.abs(m.t - t) < 1e-6}
-    onClick={() => goMoment(m)}>{m.label}</button>)}</div>;
+    onClick={() => goMoment(m)}>{m.label}{m.t > 0 && <small>{m.t <= HIST_T ? fmtYear(yearOf(m.t)) : timeWords(m.t)}</small>}</button>)}</div>;
   // a card is open: on a phone it takes the time panel's place at the bottom (the time panel steps aside), so the globe is covered no more
   // than before; on a wide screen the globe moves over, out from under it
   const carded = !!(lv.length || pick || info || townAsk || climOpen || about);
@@ -1864,8 +1890,8 @@ export function Globe3D() {
     <div ref={host} className="g3-host" />
     <header className="g3-head">
       <nav className="g3-views" aria-label="Other views"><button className="g3-findbtn" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)" aria-expanded={findOpen}>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span>Take me to…</span></button><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
-        <a className="g3-back" href={'#/at/' + t} title="This moment on the atlas map’s own globe, with its paintings">The drawn globe</a></nav>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span>Take me to…</span></button><span className="g3-alt"><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
+        <a className="g3-back" href={'#/at/' + t} title="This moment on the atlas map’s own globe, with its paintings">The drawn globe</a></span></nav>
       <div className="g3-when"><span className="g3-kicker">Before Us<span className="g3-kick2"> · the living globe</span></span>
         <div className="g3-titlerow"><h1>{timeWords(t)}</h1><button className="g3-share" onClick={share} aria-label="Share this moment: a link to this time, this view and the card that is open" title="Share this moment">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-4 4 4" /><path d="M4.5 10v6.5h11V10" /></svg></button></div>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
@@ -1889,18 +1915,18 @@ export function Globe3D() {
         return bar === 'ruler' ? <TimeDial t={t} onScrub={onScrub} marks={dialMarks} lead={play} swap={<><button className="g3-swap" onClick={() => chooseBar('scrub')}
             title="All of time on one bar, dragged like a video">Timeline bar</button>{help}</>} />
           : <TimeScrub t={t} onScrub={onScrub} marks={dialMarks} lead={play} help={help} truth={truth} onTruth={chooseTruth} />; })()}
-      <div className="g3-row"><button className="g3-findbtn g3-inrow" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg></button>
+      <div className="g3-row"><button className="g3-findbtn g3-inrow g3-tool" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span className="g3-lab">Find</span></button>
         <div className="g3-laywrap" ref={layRef}>
-        <button className="g3-laybtn" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)}>Layers <b>{LAYER_WORDS.filter(([k]) => layers[k]).length}</b></button>
+        <button className="g3-laybtn g3-tool" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)} aria-label={'Layers: ' + LAYER_WORDS.filter(([k]) => layers[k]).length + ' of ' + LAYER_WORDS.length + ' shown'}><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 3.6-7 3.6-7-3.6z" /><path d="M3 10.2l7 3.6 7-3.6" /><path d="M3 13.8l7 3.6 7-3.6" /></svg><span className="g3-lab">Layers</span><b className="g3-ct">{LAYER_WORDS.filter(([k]) => layers[k]).length}</b></button>
         {layOpen && <div className="g3-layers" id="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.map(([k, w, note]) => <div key={k} className="g3-layer">
           <button aria-pressed={layers[k]} aria-label={w} onClick={() => setLayers(l => ({ ...l, [k]: !l[k] }))}><i className="tg" /><span><b>{w}</b><small>{note}</small></span></button>
           <Q id={LAYER_HOW[k]} onOpen={id => { setLayOpen(false); openHow(id); }} label={w} /></div>)}</div>}</div>
-      <button className="g3-lifebtn" onClick={() => { setPick(null); setInfo(null); setLv(v => v.length && v[0].k === 'list' ? [] : [{ k: 'list' }]); }} aria-expanded={!!lv.length && lv[0].k === 'list'}>
-        Life then{lifeNow != null && <b>{lifeNow}</b>}</button>
-      <button className="g3-surebtn" onClick={() => sureOpen ? closeSure() : (setSureOpen(true), setLayOpen(false))} aria-expanded={sureOpen} title="How much of this globe was found, how much worked out from clues, and how much is painted">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 3a7 7 0 0 1 0 14z" /></svg><span className="g3-long">How sure are we?</span><span className="g3-short">How sure?</span></button>
-      <button className="g3-townbtn" onClick={() => setTownAsk(a => !a)} aria-expanded={townAsk}><i />{town ? town.name : <><span className="g3-long">Where was my town?</span><span className="g3-short">My town?</span></>}</button>
-      <button className="g3-about" onClick={() => setAbout(a => a === true ? false : true)} aria-expanded={about === true} aria-label="How this globe is made"><span>How this globe is made</span></button></div>
+      <button onClick={() => { setPick(null); setInfo(null); setLv(v => v.length && v[0].k === 'list' ? [] : [{ k: 'list' }]); }} aria-expanded={!!lv.length && lv[0].k === 'list'} className="g3-lifebtn g3-tool">
+        <svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 15.5c0-6 4-10 11-11-.3 7-4.5 11-11 11z" /><path d="M4.5 15.5l6-6" /></svg><span className="g3-lab"><span className="g3-long">Life then</span><span className="g3-short">Life</span></span>{lifeNow != null && <b className="g3-ct">{lifeNow}</b>}</button>
+      <button className="g3-surebtn g3-tool" onClick={() => sureOpen ? closeSure() : (setSureOpen(true), setLayOpen(false))} aria-expanded={sureOpen} title="How much of this globe was found, how much worked out from clues, and how much is painted">
+        <svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 3a7 7 0 0 1 0 14z" /></svg><span className="g3-lab"><span className="g3-long">How sure are we?</span><span className="g3-short">How sure</span></span></button>
+      <button className="g3-townbtn g3-tool" onClick={() => setTownAsk(a => !a)} aria-expanded={townAsk}><i className="ic" /><span className="g3-lab">{town ? town.name : <><span className="g3-long">Where was my town?</span><span className="g3-short">My town</span></>}</span></button>
+      <button className="g3-about g3-tool" onClick={() => setAbout(a => a === true ? false : true)} aria-expanded={about === true} aria-label="How this globe is made"><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.6-.6 5-.3 7 1.2v10.5c-2-1.5-4.4-1.8-7-1.2z" /><path d="M17 4.5c-2.6-.6-5-.3-7 1.2v10.5c2-1.5 4.4-1.8 7-1.2z" /></svg><span className="g3-lab"><span className="g3-long">How this globe is made</span><span className="g3-short">About</span></span></button></div>
     </nav>
     <div className={'g3-right' + (about && about !== true ? ' howing' : '')}>
     {carded && <button className="g3-grip" onClick={() => setSheetUp(u => !u)} aria-expanded={sheetUp} aria-label={sheetUp ? 'Lower the card' : 'Raise the card'}><i /></button>}

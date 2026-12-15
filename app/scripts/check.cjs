@@ -1012,6 +1012,43 @@ srv.listen(0, '127.0.0.1', async () => {
         && sites && /^(forest|rainforest)$/.test(sites.petrified) && /^(scrub|desert)$/.test(sites.newark)
         && belts.patches && belts.maps && belts.patches.mid < 0.85 * belts.maps.mid && /In the age of\s+Pangaea/.test(pAbout) && /Kutzbach & Gallimore 1989/.test(pAbout) && /meeting in patches/.test(pAbout),
         JSON.stringify({ ag, pan, sites, belts })); }
+    // TASTE AND PRESENTATION (Evan, 15 Dec 2026: “I want the taste and presentation to be improved”): the other views are quiet words beside the
+    // search, not pills that compete with the title; the tools under the timeline are one set, each an icon and a word, a count in quiet type (no
+    // coloured badge), all one height; on a phone they are one row, as a phone's own tab bar is
+    if (ready) { await p.keyboard.press('Escape'); await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+      const pr = await p.evaluate(() => { const vis = e => e.offsetParent !== null, cs = e => getComputedStyle(e), clear = c => /^rgba\(0, 0, 0, 0\)$|^transparent$/.test(c);
+        const tools = [...document.querySelectorAll('.g3-time .g3-row button')].filter(vis);
+        return { alt: [...document.querySelectorAll('.g3-views .g3-alt a')].map(a => cs(a).borderTopWidth === '0px' && clear(cs(a).backgroundColor)),
+          all: tools.every(b => b.classList.contains('g3-tool') && !!b.querySelector('svg, i.ic') && !!b.querySelector('.g3-lab')), n: tools.length,
+          rows: new Set(tools.map(b => Math.round(b.getBoundingClientRect().top))).size, heights: new Set(tools.map(b => Math.round(b.getBoundingClientRect().height))).size,
+          badges: [...document.querySelectorAll('.g3-time .g3-ct')].filter(vis).map(c => clear(cs(c).backgroundColor)) }; });
+      ok(dev + ': the other views are quiet words; the tools are one set, an icon and a word each, the counts without badges' + (mob ? ', in one row' : ''),
+        pr.alt.length === 2 && pr.alt.every(Boolean) && pr.all && pr.n === (mob ? 6 : 5) && pr.heights === 1 && (!mob || pr.rows === 1) && pr.badges.length === 2 && pr.badges.every(Boolean), JSON.stringify(pr));
+      // a place card reads down the card: each label over its words, so the words have the card's width (beside the labels they had a third of it)
+      await p.evaluate(() => { window.__globe3d.view(20, 10, 3.2); const c = document.querySelector('canvas.g3-canvas').getBoundingClientRect(); window.__globe3d.tapAt(c.width * 0.5, c.height * 0.45); });
+      await p.waitForSelector('.g3-info dl dd', { timeout: 8000 }).catch(() => {});
+      const st = await p.evaluate(() => { const dl = document.querySelector('.g3-info dl'); if (!dl) return null; const dt = dl.querySelector('dt'), dd = dl.querySelector('dd');
+        return { d: getComputedStyle(dl).display, gap: Math.round(dd.getBoundingClientRect().top - dt.getBoundingClientRect().bottom), w: Math.round(dd.getBoundingClientRect().width), cw: Math.round(dl.getBoundingClientRect().width) }; });
+      ok(dev + ': a place card reads down the card, each label over its words, the words the card’s full width', !!st && st.d === 'block' && st.gap >= -1 && st.w >= st.cw - 2, JSON.stringify(st));
+      await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); }
+    // THE NAMES, THINNED BY HOW BIG THE EARTH IS ON THE SCREEN (PLAN.md 14 Dec: “everything named at once on a phone”): on a phone's whole Earth today
+    // the faiths are their rings and the trade routes their dashes, unnamed, the cities the four biggest at most, the animals three; closer in, the
+    // faiths are named; and whatever the view, no name lies on another or runs off the screen
+    if (ready && mob) {
+      const d0 = await p.evaluate(() => { const g = window.__globe3d, d = g.fitDist ? g.fitDist() : 9.5; g.go(0); g.view(30, 40, d); return d; });
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0 && window.__globe3d.marks().places.includes('Islam'), null, { timeout: 240000 }).catch(() => {});
+      await p.waitForTimeout(600);
+      const names = async () => p.evaluate(() => { const m = window.__globe3d.marks(), cls = k => [...document.querySelectorAll('.g3-mk.' + k)].map(e => e.textContent);
+        const bx = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+        let over = 0, off = 0; bx.forEach((a, i) => { if (a[0] < 0 || a[2] > innerWidth) off++; for (let j = i + 1; j < bx.length; j++) { const c = bx[j]; if (a[0] < c[2] - 1.5 && a[2] > c[0] + 1.5 && a[1] < c[3] - 1.5 && a[3] > c[1] + 1.5) over++; } });
+        const nm = new Set(m.named); return { R: m.R, beliefs: cls('belief').filter(x => nm.has(x)).length, beliefsShown: cls('belief').filter(x => m.shown.includes(x)).length,
+          routes: cls('route').filter(x => nm.has(x)).length, cities: cls('city').filter(x => nm.has(x)).length, life: cls('life').filter(x => nm.has(x)).length, over, off, n: bx.length }; });
+      const far = await names();
+      await p.evaluate(d => window.__globe3d.view(31, 36, d * 0.45), d0); await p.waitForTimeout(900);
+      const near = await names();
+      ok('phone: on the whole Earth the faiths and trade routes are unnamed dots, the cities four at most, the animals three; closer in the faiths are named; no name lies on another or off the screen',
+        far.R < 240 && far.beliefsShown >= 3 && far.beliefs === 0 && far.routes === 0 && far.cities <= 4 && far.life <= 3 && near.R >= 260 && near.beliefs >= 1
+        && far.over === 0 && near.over === 0 && far.off === 0 && near.off === 0, JSON.stringify({ far, near })); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
