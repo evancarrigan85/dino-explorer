@@ -697,6 +697,13 @@ svg.rk { flex: none; vertical-align: -2px; }
 /* the timeline bar (TimeScrub.tsx): all of Earth's history on one bar, scrubbed like a video. The periods are its chapters; the handle is
    dragged (slide up for finer steps); a bubble over the hand names the moment; what has not happened yet is dimmed */
 .ts { position: relative; user-select: none; -webkit-user-select: none; }
+/* laid out as a video player's: play, the bar (with its chapters under it), and a “?” that says how it works and holds its choices */
+.ts-main { display: flex; align-items: flex-start; gap: 4px; }
+.ts-main > .g3-play { width: 34px; height: 34px; margin-top: 6px; }
+.ts-main > .g3-q { margin: 14px 0 0 2px; }
+.ts-col { position: relative; flex: 1; min-width: 0; }
+.ts-truthrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 10px; }
+.ts-truthrow .link { font-size: 11px; }
 .ts-bar { position: relative; height: 42px; touch-action: none; cursor: pointer; outline: none; border-radius: 8px; margin: 0 9px; }
 .ts-bar:focus-visible { box-shadow: 0 0 0 2px rgba(243, 215, 156, 0.7); }
 .ts.dragging .ts-bar { cursor: grabbing; }
@@ -720,22 +727,14 @@ svg.rk { flex: none; vertical-align: -2px; }
 .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras span {
   transition: left .7s cubic-bezier(.2, .7, .2, 1), width .7s cubic-bezier(.2, .7, .2, 1); }
 .ts-eras { position: relative; height: 15px; margin: 0 9px; font: 10.5px/15px system-ui, sans-serif; color: rgba(240, 228, 200, 0.55); }
-.ts-eras span { position: absolute; top: 0; text-align: center; white-space: nowrap; }
-.ts-eras span.first { text-align: left; } .ts-eras span.last { text-align: right; }
+.ts-eras span { position: absolute; top: 0; display: flex; justify-content: center; white-space: nowrap; }   /* (a name wider than its stretch stays centred on it) */
+.ts-eras span.first { justify-content: flex-start; } .ts-eras span.last { justify-content: flex-end; }
 .ts-eras span.on { color: #f3d79c; }
 .ts-eras .ts-truth { position: static; display: block; white-space: normal; text-align: center; line-height: 1.35; color: rgba(240, 228, 200, 0.75); }
 .ts.true .ts-eras { height: auto; min-height: 15px; }
-.ts-ctl { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 11.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); }
-.ts-ctl .g3-play { width: 32px; height: 32px; }
-.ts-scale { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; overflow: hidden; flex: none; }
-.ts-scale button { font: 500 11.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.7); background: none; border: 0; padding: 0 9px; height: 26px; cursor: pointer; }
-.ts-scale button[aria-pressed=true] { background: rgba(214, 170, 92, 0.22); color: #f3d79c; }
-.ts-mid { flex: 1; min-width: 0; display: flex; justify-content: center; }
-.ts-ctl .g3-swap { margin-left: auto; }
-.ts-mid + .g3-swap { margin-left: 0; }
 .g3-swap { flex: none; font: 500 11.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: none; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px;
   padding: 0 9px; height: 26px; cursor: pointer; }
-.g3-swap:hover, .ts-scale button:hover { color: #fff6e2; border-color: rgba(214, 170, 92, 0.6); }
+.g3-swap:hover, .g3-howbtns button:hover { color: #fff6e2; border-color: rgba(214, 170, 92, 0.6); }
 .td-zoom .g3-swap { margin-left: 4px; font: 500 11.5px system-ui, sans-serif; min-width: 0; }
 /* the bubble over the hand: the moment in words, its period, the hour of Earth's day, and the painting it is near */
 .ts-bub { position: absolute; bottom: calc(100% - 2px); z-index: 7; box-sizing: border-box; padding: 8px 11px 9px; border-radius: 11px; pointer-events: none;
@@ -752,6 +751,97 @@ svg.rk { flex: none; vertical-align: -2px; }
 @media (max-width: 600px) {
   .ts-bar { height: 40px; margin: 0 7px; }
   .ts-eras { margin: 0 7px; font-size: 9.5px; }
-  .ts-ctl { margin-top: 4px; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .ts-track, .ts-knob, .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras span { transition: none; } }
+
+/* “How this globe is made”, broken out: a small “?” beside each thing it explains opens that part of the account (GlobeHow.tsx) */
+.g3-q { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 7px; padding: 0;
+  vertical-align: 2px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.55); background: rgba(10, 14, 22, 0.55); color: #f3d79c;
+  font: 700 11px/1 system-ui, sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.g3-q::after { content: ''; position: absolute; inset: -9px; }   /* (a finger's worth to tap) */
+.g3-q:hover, .g3-q:focus-visible { background: #d6aa5c; color: #16110a; border-color: #d6aa5c; outline: none; }
+.g3-layer { display: flex; align-items: center; }
+.g3-layer > button:first-child { flex: 1; min-width: 0; }
+.g3-layers button.g3-q { min-height: 0; padding: 0; margin: 0 8px 0 4px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.45); color: #f3d79c; font: 700 11px/1 system-ui, sans-serif; display: inline-flex; gap: 0; }
+.g3-layers button.g3-q:hover { background: #d6aa5c; color: #16110a; }
+.g3-legend .g3-q { margin: 0 6px 0 0; vertical-align: -3px; }
+.g3-climrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 6px; max-width: 500px; }   /* (a button cannot flow as words: the “?” sits at the end of its last line) */
+.g3-climrow .g3-clim { margin: 0; min-width: 0; max-width: 468px; }
+.g3-climrow .g3-q { margin: 0 0 4px; }
+.g3-short { display: none; }
+@media (max-width: 600px) { .g3-climrow { margin-top: 2px; } .g3-townbtn .g3-long { display: none; } .g3-townbtn .g3-short { display: inline; } }
+.g3-card .x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: rgba(255, 255, 255, 0.6); font-size: 16px; cursor: pointer; min-width: 32px; min-height: 32px; }
+.g3-card h2 { padding-right: 28px; }
+.g3-how.part h2 { margin-top: 2px; }
+.g3-how .src { margin-top: 10px; }
+.g3-howbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.g3-howbtns button { font: 500 13px system-ui, sans-serif; color: #efe6d2; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(214, 170, 92, 0.55); border-radius: 8px;
+  padding: 6px 12px; min-height: 34px; cursor: pointer; }
+.g3-howbtns button[aria-pressed=true] { background: rgba(214, 170, 92, 0.22); color: #f3d79c; }
+/* a part of the account read over a card: the card waits under it, and shows again when it is closed */
+.g3-right.howing > :not(.g3-how):not(.g3-grip) { display: none; }
+.g3-drawn { font-size: 13px; color: rgba(239, 230, 210, 0.8); }
+.g3-drawn .g3-q { margin-left: 4px; }
+.g3-here { font: 500 13px system-ui, sans-serif; color: #f3d79c; background: rgba(214, 170, 92, 0.12); border: 1px solid rgba(214, 170, 92, 0.6); border-radius: 8px;
+  padding: 6px 12px; min-height: 34px; cursor: pointer; }
+.g3-here:disabled { opacity: 0.6; cursor: default; }
+/* on a phone the whole account is the row's last button, a “?” like the others */
+@media (max-width: 600px) {
+  .g3-row .g3-about { width: 30px; height: 30px; min-height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.55); text-decoration: none; color: #f3d79c; font-weight: 700; }
+  .g3-row .g3-about span { display: none; }
+  .g3-row .g3-about::before { content: '?'; }
+  .ts-main > .g3-play { width: 32px; height: 32px; margin-top: 5px; }
+  .ts-main > .g3-q { margin-top: 12px; }
+}
+
+/* “Take me to…” (GlobeFind.tsx): a button in the header, and the box that opens under it */
+.g3-findbtn { display: inline-flex; align-items: center; gap: 8px; font: 14px system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 170, 92, 0.5); border-radius: 999px; padding: 6px 16px 6px 12px; min-width: 190px; cursor: pointer; }
+.g3-findbtn:hover, .g3-findbtn[aria-expanded=true] { border-color: #d6aa5c; color: #fff; background: rgba(255, 255, 255, 0.1); }
+.g3-findbtn svg, .g3-find-box svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #e6bd72; stroke-width: 2; stroke-linecap: round; }
+.g3-find { position: absolute; z-index: 30; left: max(18px, env(safe-area-inset-left)); top: 64px; width: min(460px, calc(100% - 36px)); max-height: calc(100% - 90px);
+  display: flex; flex-direction: column; border-radius: 16px; background: rgba(12, 16, 24, 0.98); border: 1px solid rgba(214, 170, 92, 0.35); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6); overflow: hidden; }
+.g3-find-box { display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.g3-find-box input { flex: 1; min-width: 0; font: 17px system-ui, sans-serif; color: #fff6e2; background: none; border: 0; outline: none; padding: 6px 0; }
+.g3-find-box input::placeholder { color: rgba(239, 230, 210, 0.45); }
+.g3-find-box .x { background: none; border: 0; color: rgba(255, 255, 255, 0.6); font-size: 16px; cursor: pointer; min-width: 36px; min-height: 36px; }
+.g3-find-hint { margin: 10px 16px 2px; font: 12.5px/1.4 system-ui, sans-serif; color: rgba(239, 230, 210, 0.55); }
+.g3-find ul { list-style: none; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; }
+.g3-find-it { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
+.g3-find-it[aria-selected=true] { background: rgba(214, 170, 92, 0.16); }
+.g3-find-it span { min-width: 0; } .g3-find-it b { display: block; font: 500 15px/1.3 Georgia, serif; color: #fff4dc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g3-find-it small { display: block; font: 12px/1.35 system-ui, sans-serif; color: rgba(239, 230, 210, 0.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g3-find-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c, rgba(255, 255, 255, 0.1)) center / cover no-repeat; border: 1px solid rgba(255, 255, 255, 0.14); position: relative; }
+.k-animal .g3-find-ic { background-color: #2a3a2c; background-size: 78%; border-color: rgba(126, 214, 140, 0.5); filter: none; }
+.k-painting .g3-find-ic { border-radius: 6px; border-color: rgba(243, 215, 156, 0.6); }
+.k-moment .g3-find-ic { background: none; border: 2px solid #d6aa5c; width: 14px; height: 14px; margin: 0 8px; }
+.k-town .g3-find-ic { background: #ff5a4a; width: 12px; height: 12px; margin: 0 9px; box-shadow: 0 0 0 2px #fff3da; border: 0; }
+.k-volcano .g3-find-ic { background: #ff7a3c; width: 12px; height: 12px; margin: 0 9px; border: 0; }
+.k-impact .g3-find-ic { background: #e8f2ff; width: 12px; height: 12px; margin: 0 9px; border: 0; }
+.k-period .g3-find-ic, .k-empire .g3-find-ic { border-radius: 6px; }
+.k-belief .g3-find-ic { background: none; border: 3px solid #b892e8; width: 14px; height: 14px; margin: 0 8px; }
+.k-first .g3-find-ic, .k-last .g3-find-ic { background: none; border: 0; width: 30px; }
+.k-first .g3-find-ic::before, .k-last .g3-find-ic::before { content: '✦'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #7ed68c; font-size: 16px; }
+.k-last .g3-find-ic::before { content: '◆'; color: rgba(239, 230, 210, 0.55); font-size: 12px; }
+.g3-find-none { padding: 14px 12px; font: 13px/1.4 system-ui, sans-serif; color: rgba(239, 230, 210, 0.65); }
+@media (max-width: 760px) {
+  .g3-findbtn { min-width: 0; width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; }
+  .g3-findbtn span { display: none; }
+  .g3-find { left: 8px; right: 8px; width: auto; top: max(8px, env(safe-area-inset-top)); max-height: 70svh; }
+  .g3.finding .g3-time { visibility: hidden; }
+}
+
+/* share this moment: an arrow out of a box beside the time; a short note when the link is copied */
+.g3-titlerow { display: flex; align-items: center; gap: 12px; }
+.g3-share { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.5); background: rgba(10, 14, 22, 0.45); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.g3-share svg { width: 17px; height: 17px; fill: none; stroke: #e6bd72; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.g3-share:hover { background: #d6aa5c; } .g3-share:hover svg { stroke: #16110a; }
+.g3-toast { position: absolute; z-index: 40; left: 50%; top: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 9px 16px; border-radius: 999px; background: rgba(12, 16, 24, 0.96);
+  border: 1px solid rgba(214, 170, 92, 0.6); color: #fff4dc; font: 13.5px system-ui, sans-serif; overflow-wrap: anywhere; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.g3-findbtn.g3-inrow { display: none; }
+@media (max-width: 760px) {
+  .g3-views .g3-findbtn { display: none; }
+  .g3-findbtn.g3-inrow { display: inline-flex; width: 30px; height: 30px; }
+  .g3-share { width: 28px; height: 28px; } .g3-share svg { width: 14px; height: 14px; }
+  .g3-titlerow { gap: 8px; }
+}

@@ -6,6 +6,9 @@ const ROOT = path.join(__dirname, '..', 'dist');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
 let pass = 0, fail = 0;
 const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; console.log('  FAIL', name, extra); } };
+// a moment of the living globe, reached as a reader reaches it: “Take me to…”, whose first offers are the moments (Evan, 15 Dec 2026: “Fix the time
+// controls”; they left the time panel, and beside the title only on a tall wide screen)
+const moment = async (p, label) => { await p.locator('.g3-findbtn:visible').first().click(); await p.locator('.g3-find-it', { hasText: label }).first().click(); };
 const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 // every painting the timeline bar can preview has its small copy (tools/build_thumbs.py), so a finger running past one fetches kilobytes, not a megabyte
 { const want = [...require('../src/content/sites.json').filter(x => x.at && x.painting).map(x => x.painting.f), ...require('../src/content/events.json').filter(e => e.at && e.kind !== 'extinction').map(e => e.f)];
@@ -311,10 +314,14 @@ srv.listen(0, '127.0.0.1', async () => {
         return { top: Math.round((l.h - l.box[3]) / d), bot: Math.round((l.h - l.box[1]) / d), d: Math.round(2 * l.r / d), head: parseFloat(st.getPropertyValue('--g3-top')),
           foot: innerHeight - parseFloat(st.getPropertyValue('--g3-foot')), w: innerWidth }; });
       ok(dev + ': on a phone the Earth fills most of the width, below the title and above the time panel', lay.d >= 0.72 * lay.w && lay.top >= lay.head - 6 && lay.bot <= lay.foot + 6, JSON.stringify(lay)); }
-    // where the moments are: a wide screen short of height has them beside the timeline bar's controls, a phone above the bar
-    ok(dev + ': the living globe puts its moments where there is room (beside the timeline bar’s controls on a short wide screen, above the bar on a phone)', mob
-      ? await p.locator('.g3-time > .g3-moments').count() === 1 && await p.locator('.ts-mid').count() === 0
-      : await p.locator('.ts-ctl .ts-mid .g3-moments.g3-inrow').count() === 1 && await p.locator('.g3-moments').count() === 1);
+    // the time panel is three rows (Evan, 15 Dec 2026: “Fix the time controls”): the bar with ▶ and its “?”, the chapters, and one row of buttons;
+    // the moments sit beside the title only on a tall wide screen, and are always the first thing “Take me to…” offers
+    { const tp = await p.evaluate(() => ({ h: Math.round(document.querySelector('.g3-time').getBoundingClientRect().height), side: document.querySelectorAll('.g3-moments').length,
+        rows: new Set([...document.querySelectorAll('.g3-time button')].filter(b => b.offsetParent).map(b => Math.round(b.getBoundingClientRect().top / 8))).size }));
+      await p.locator('.g3-findbtn:visible').first().click(); await p.waitForTimeout(200);
+      tp.offer = (await p.locator('.g3-find-it').allInnerTexts()).map(x => x.split('\n')[0]); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      ok(dev + ': the time panel is small (the bar, its chapters and one row of buttons), and the moments are the first thing “Take me to…” offers', tp.h <= 160 && tp.side === 0
+        && tp.offer.length === 8 && tp.offer[0] === 'Today' && tp.offer.includes('The asteroid') && await p.locator('.g3-find').count() === 0, JSON.stringify(tp)); }
     ok(dev + ': the living globe offers the life of the moment', await p.locator('.g3-lifebtn').isVisible());
     // the timeline bar (Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive”): all of Earth's history on one bar, the
     // periods its chapters; it is the standard, says it is stretched, and puts each moment where its share of the bar says (66 million years ago
@@ -323,11 +330,13 @@ srv.listen(0, '127.0.0.1', async () => {
           a = document.querySelector('.ts-ahead').getBoundingClientRect();
         return { u: (k.left + k.width / 2 - r.left) / r.width, ahead: Math.abs(a.left - (k.left + k.width / 2)) < 2 && a.right >= r.right - 1, segs: document.querySelectorAll('.ts-seg').length,
           eras: [...document.querySelectorAll('.ts-eras span')].map(e => e.textContent), on: document.querySelector('.ts-eras span.on')?.textContent,
-          scale: [...document.querySelectorAll('.ts-scale button')].map(x => x.textContent + ':' + x.getAttribute('aria-pressed')), swap: document.querySelector('.ts-ctl .g3-swap')?.textContent,
+          clash: [...document.querySelectorAll('.ts-eras span')].map(e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return [q.left, q.right]; })
+            .some((q, i, all) => i && q[0] < all[i - 1][1] + 4),
+          help: document.querySelector('.ts-main > .g3-q')?.getAttribute('aria-label'), play: !!document.querySelector('.ts-main > .g3-play, .ts-main > button.g3-play'),
           vt: b.getAttribute('aria-valuetext'), role: b.getAttribute('role'), dial: !!document.querySelector('.td-cv') }; });
-      ok(dev + ': the timeline bar is the standard: all of time on one bar, its periods as chapters, 66 million years ago where its share says, the rest of time dimmed, stretched and saying so, the zooming dial a tap away',
-        !tb.dial && tb.role === 'slider' && Math.abs(tb.u - 0.555) < 0.006 && tb.ahead && tb.segs === 16 && tb.eras.length === 6 && tb.eras[0] === 'Precambrian' && tb.on === 'Mesozoic'
-        && JSON.stringify(tb.scale) === JSON.stringify(['Stretched:true', 'True scale:false']) && tb.swap === 'Zoom dial' && tb.vt === '66 million years ago, Cretaceous', JSON.stringify(tb)); }
+      ok(dev + ': the timeline bar is the standard: all of time on one bar, its periods as chapters (named where there is room, never one name over another), 66 million years ago where its share says, the rest of time dimmed, stretched and saying so, the zooming dial a tap away',
+        !tb.dial && tb.role === 'slider' && Math.abs(tb.u - 0.555) < 0.006 && tb.ahead && tb.segs === 16 && (mob ? tb.eras.length >= 4 : tb.eras.length === 6 && tb.eras[0] === 'Precambrian') && tb.on === 'Mesozoic' && !tb.clash
+        && /^How is this made\? The timeline bar/.test(tb.help || '') && tb.vt === '66 million years ago, Cretaceous', JSON.stringify(tb)); }
     // a hand on the bar: dragging moves time (older to the left); slid up off the bar it moves slower, a tenth as fast at the most; letting go near a
     // painting settles on it; the bubble over the hand names the moment, its period and its hour of Earth's day, with the painting it is near
     { const bb = await p.locator('.ts-bar').boundingBox(), y = bb.y + bb.height / 2, kx = async () => p.evaluate(() => { const k = document.querySelector('.ts-knob').getBoundingClientRect(); return k.left + k.width / 2; });
@@ -348,13 +357,15 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': letting go of the timeline bar near a painting settles on it' + (mob ? '' : ', and hovering shows it, small, with its time and period'), t3 === 285
         && (mob || (/The Permian/.test(hov) && /285 million years ago/.test(hov) && /Permian/.test(hov) && /painted\/thumbs\/period-permian\.jpg$/.test(hov))), JSON.stringify({ t3, hov })); }
     // true scale: the same bar as it really is, the share of each part said in words; the choice is kept on the device
-    { await p.click('.ts-scale button:nth-child(2)'); await p.waitForTimeout(900);
+    { await p.click('.ts-main > .g3-q'); await p.waitForTimeout(200); const part = await p.locator('.g3-how').innerText().catch(() => '');
+      await p.locator('.g3-howbtns button', { hasText: 'True scale' }).click(); await p.waitForTimeout(900);
       const tr = await p.evaluate(() => { const r = document.querySelector('.ts-bar').getBoundingClientRect(), k = document.querySelector('.ts-knob').getBoundingClientRect(),
           cam = document.querySelector('.ts-seg[data-name="Cambrian"]').getBoundingClientRect();
         return { u: (k.left + k.width / 2 - r.left) / r.width, t: +document.querySelector('.ts-bar').getAttribute('aria-valuenow'), cam: (cam.left - r.left) / r.width, words: document.querySelector('.ts-eras').innerText, kept: localStorage.getItem('beforeus.globe3d.truescale') }; });
-      await p.click('.ts-scale button:nth-child(1)'); await p.waitForTimeout(900);
-      ok(dev + ': “True scale” shows the bar as it really is (the Cambrian 88% of the way along) and says how thin the last parts are; the choice is kept on the device',
-        Math.abs(tr.u - (4567 - tr.t) / 4567) < 0.004 && Math.abs(tr.cam - 0.882) < 0.008 && /88% of the bar/.test(tr.words) && /last 1\.4%/.test(tr.words) && /1\/[\d,]+ of a pixel/.test(tr.words) && tr.kept === '1'
+      tr.part = /The timeline bar/.test(part) && /stretched/.test(part) && /The zooming dial/.test(part); tr.closed = await p.locator('.g3-how').count() === 0;
+      await p.locator('.ts-truthrow button.link', { hasText: 'Back to the stretched bar' }).click(); await p.waitForTimeout(900);
+      ok(dev + ': the bar’s “?” opens how the bar is made, with “True scale” in it, which shows the bar as it really is (the Cambrian 88% of the way along) and says how thin the last parts are; the choice is kept on the device',
+        Math.abs(tr.u - (4567 - tr.t) / 4567) < 0.004 && Math.abs(tr.cam - 0.882) < 0.008 && /88% of the bar/.test(tr.words) && /last 1\.4%/.test(tr.words) && /1\/[\d,]+ of a pixel/.test(tr.words) && tr.kept === '1' && tr.part && tr.closed
         && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.truescale')) === '0', JSON.stringify(tr)); }
     // the keys: End is today, Home the Earth's birth, Page Down the next chapter (from the Earth's birth, the Archean)
     { const vn = () => p.evaluate(() => +document.querySelector('.ts-bar').getAttribute('aria-valuenow'));
@@ -363,9 +374,9 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': the timeline bar answers the keys: End today, Home the Earth’s birth, Page Down the next chapter', e0 === 0 && e1 === 4567 && e2 > 4000 && e2 < 4031 && /Eoarchean/.test(vt || ''), JSON.stringify({ e0, e1, e2, vt })); }
     // the zooming dial, one tap away and remembered on the device
     await p.evaluate(() => { location.hash = '#/globe3d/66'; }); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
-    await p.click('.ts-ctl .g3-swap'); await p.waitForTimeout(400);
-    ok(dev + ': “Zoom dial” swaps the timeline bar for the zooming dial, remembered on the device; the moments go with it', await p.locator('.td-cv').count() === 1 && await p.locator('.ts-bar').count() === 0
-      && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'ruler' && (mob ? await p.locator('.g3-time > .g3-moments').count() === 1 : await p.locator('.td-zoom .td-mid .g3-moments.g3-inrow').count() === 1));
+    await p.click('.ts-main > .g3-q'); await p.locator('.g3-howbtns button', { hasText: 'The zooming dial' }).click(); await p.waitForTimeout(400);
+    ok(dev + ': “The zooming dial”, in the bar’s “?”, swaps the timeline bar for the zooming dial, remembered on the device', await p.locator('.td-cv').count() === 1 && await p.locator('.ts-bar').count() === 0
+      && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'ruler');
     // the time dial: the ruler ends at today, with nothing drawn past it (no dark block), and where its bands run on past the dial's edge
     // they fade out there; on a phone the row of moments scrolls sideways and fades only at an edge that has more beyond it
     { const dl = await p.evaluate(() => { const c = document.querySelector('.td-cv'), g = c.getContext('2d'), k = c.width / c.clientWidth, y = Math.round(58 * k);
@@ -375,17 +386,12 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': the time dial ends at today with nothing drawn past it, and its bands fade at an edge where they run on', dl.xn > dl.w * 0.85 && dl.xn < dl.w - 8 && dl.past === 0 && dl.edge < dl.inner * 0.5, JSON.stringify(dl)); }
     await p.click('.td-zoom .g3-swap'); await p.waitForTimeout(400);
     ok(dev + ': “Timeline bar” brings the bar back', await p.locator('.ts-bar').count() === 1 && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'scrub');
-    if (mob) { const ms = await p.evaluate(async () => { const r = document.querySelector('.g3-time > .g3-moments'), st = getComputedStyle(r), m = st.maskImage || st.webkitMaskImage;
-        r.scrollLeft = 0; await new Promise(f => setTimeout(f, 150)); const c0 = r.className; r.scrollLeft = r.scrollWidth; await new Promise(f => setTimeout(f, 150));
-        return { scrolls: r.scrollWidth > r.clientWidth, snap: st.scrollSnapType, m, c0, c1: r.className }; });
-      ok(dev + ': on a phone the moments scroll in one row that fades at an edge only where more lie beyond, and settles on a whole moment', ms.scrolls && /gradient/.test(ms.m) && /x/.test(ms.snap)
-        && /at-start/.test(ms.c0) && !/at-end/.test(ms.c0) && /at-end/.test(ms.c1) && !/at-start/.test(ms.c1), JSON.stringify(ms)); }
     // the layer switches: one button opens a panel of them, each with a line on what it shows, on screen; Escape closes it
     await p.click('.g3-laybtn'); await p.waitForTimeout(200);
-    const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('button')];
-      return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks') }; });
+    const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('.g3-layer > button:not(.g3-q)')], qs = g.querySelectorAll('.g3-layer > .g3-q').length;
+      return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks'), qs }; });
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-    ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
+    ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.qs === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
     ok(dev + ': nothing over the living globe is blurred through (iOS Safari can paint ghosts where a blur sits over a WebGL canvas: a red swirl on a phone, Dec 2026)',
       await p.evaluate(() => [...document.querySelectorAll('.g3 *')].every(e => { const st = getComputedStyle(e); return (st.backdropFilter || 'none') === 'none' && (st.webkitBackdropFilter || 'none') === 'none'; })));
     ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));
@@ -482,7 +488,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.lf-card .x').click();
       const rgone = await p.waitForFunction(() => window.__globe3d.marks().range === null, null, { timeout: 20000 }).then(() => true, () => false);
       ok('the living globe: the area follows the chosen animal to its own time, and goes when its card closes', !!arng && arng.t === lat && arng.placed >= 20 && rgone, JSON.stringify(arng) + ' ' + rgone);
-      await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
+      await moment(p, 'The asteroid');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       // a working model: the plate model's blocks, where they were heading, the fossil finds of the moment, and a card for any place
       for (const w of ['Plates', 'Plate motion', 'Fossil finds', 'Climate rocks']) await layer(w);
@@ -504,11 +510,20 @@ srv.listen(0, '127.0.0.1', async () => {
         /today this ground is at/.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
       ok('the living globe: the place card says what the climate rocks within 600 km of where that ground lay record', /Climate rocks/i.test(card) && /Boucot, Chen & Scotese 2013, within 600 km/.test(card)
         && (/\(\d+\): /.test(card) || /None of this age mapped within 600 km/.test(card)), card.replace(/\s+/g, ' ').slice(-300));
+      // a “?” beside each thing it explains (Evan, 15 Dec 2026: “break out the how this globe is made”): the place card's lines each open their part,
+      // the card stepping aside while the part is open and coming back when it closes
+      { const qn = await p.locator('.g3-info .g3-q').count(), drawn = await p.locator('.g3-info .g3-drawn').innerText().catch(() => '');
+        await p.locator('.g3-info .g3-q[aria-label^="How is this made? The plates"]').first().click(); await p.waitForTimeout(200);
+        const part = await p.locator('.g3-how.part').innerText().catch(() => ''), hid = !(await p.locator('.g3-info').isVisible());
+        await p.locator('.g3-how .x').click(); await p.waitForTimeout(200);
+        ok('the living globe: the place card has a “?” beside each thing it explains; one opens how the plates are drawn, the card stepping aside until it closes',
+          qn >= 6 && /sketch of the climate/.test(drawn) && /painted/.test(drawn) && /The plates/.test(part) && /Merdith/.test(part) && /All of how this globe is made/.test(part) && hid
+          && await p.locator('.g3-info').isVisible() && await p.locator('.g3-how').count() === 0, JSON.stringify({ qn, drawn, part: part.slice(0, 200), hid })); }
       // “Where was my town?”: follow the ground just tapped, then choose a town; its pin and its card (its path over 540 million years is worked out
       // for the distance, and not drawn: Evan, 10 Dec 2026, “way too messy”)
       await p.locator('.g3-info .link', { hasText: 'Follow this ground' }).click();
       const fol = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
-      ok('the living globe: a tapped place’s ground can be followed through time', fol && fol.name === 'This ground' && fol.steps > 400 && /This ground, 66 million years ago/.test(await p.locator('.g3-towncard').innerText().catch(() => '')), JSON.stringify(fol));
+      ok('the living globe: a tapped place’s ground can be followed through time, named by the nearest town (or where it is), so a pin left on the device says what it is', fol && /^Ground (near|at) /.test(fol.name) && fol.steps > 400 && new RegExp(fol.name.replace(/[()°]/g, '.') + ', 66 million years ago').test(await p.locator('.g3-towncard').innerText().catch(() => '')), JSON.stringify(fol));
       await p.locator('.g3-townbtn').click(); await p.locator('.g3-town input').fill('Toronto'); await p.keyboard.press('Enter');
       await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town.name === 'Toronto'; }, null, { timeout: 30000 }).catch(() => {});
       const tc = await p.locator('.g3-towncard').innerText().catch(() => ''), tm = await p.evaluate(() => window.__globe3d.marks()), kept = await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'));
@@ -518,18 +533,32 @@ srv.listen(0, '127.0.0.1', async () => {
         && /Scotese/.test(tc) && /Merdith/.test(tc) && /Toronto/.test(kept || ''), tc.replace(/\s+/g, ' ').slice(0, 300));
       await p.locator('.g3-townbtn').click(); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click();
       ok('the living globe: the town’s pin can be taken away, and is forgotten', !(await p.evaluate(() => window.__globe3d.marks())).town && !(await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'))));
+      // “Use where I am”, said to stay on the device; and a share (Evan, 15 Dec 2026: “Search and shareable links”) never sends that place: it goes as
+      // the nearest town on the atlas's list within 100 km, or, far from any, as a place rounded to half a degree
+      { await p.context().grantPermissions(['clipboard-read', 'clipboard-write', 'geolocation'], { origin: new URL(url).origin });
+        const shareNow = async () => { await p.evaluate(() => navigator.clipboard.writeText('')); await p.locator('.g3-share').click(); await p.waitForTimeout(300); return p.evaluate(() => navigator.clipboard.readText()); };
+        const here = async (latitude, longitude) => { await p.context().setGeolocation({ latitude, longitude }); await p.locator('.g3-townbtn').click(); const d = await p.locator('.g3-town').innerText().catch(() => '');
+          await p.locator('.g3-here').click(); const m = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && /^My place/.test(m.town.name) && m.town; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
+          return { d, m, s: await shareNow(), toast: await p.locator('.g3-toast').innerText().catch(() => '') }; };
+        const away = async () => { await p.locator('.g3-townbtn').click(); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click(); };
+        const a = await here(43.7123, -79.4012); await away(); const c = await here(58.3, -96.2);   // (the pin taken away between, so the second is waited for)
+        ok('the living globe: “Use where I am” pins the reader’s own place, said to stay on this device; a shared link sends the nearest town on the atlas’s list instead, never the place itself',
+          /Use where I am/.test(a.d) && /stays on this device/.test(a.d) && a.m && /^My place \((at|near) Toronto\)$/.test(a.m.name) && /#\/globe3d\/66\?v=-?[\d.]+,-?[\d.]+,[\d.]+&town=Toronto,43\.65,-79\.38(&|$)/.test(a.s)
+          && !/43\.71|79\.4[01]/.test(a.s) && /Link copied/.test(a.toast), JSON.stringify(a));
+        ok('the living globe: far from any town on the list, a shared link sends “a place near” one, rounded to half a degree (about 50 km)', c.m && /&town=A\+place\+[^,&]+,58\.5,-96(&|$)/.test(c.s) && !/58\.3/.test(c.s), JSON.stringify(c));
+        await p.locator('.g3-townbtn').click(); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click(); }
       await p.locator('.g3-play').click();
       const moved = await p.waitForFunction(() => window.__globe3d.t() < 65, null, { timeout: 120000 }).then(() => true, () => false);
       await p.locator('.g3-play').click();
       ok('the living globe: ▶ runs the plates towards today, and pauses', moved && await p.locator('.g3-play').getAttribute('aria-pressed') === 'false');
-      await p.locator('.g3-moments button', { hasText: 'The Cambrian' }).click();
+      await moment(p, 'The Cambrian');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 500, null, { timeout: 240000 }).catch(() => {});
       const cam = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('the Burgess Shale sea') && m; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       await p.locator('button.g3-mk', { hasText: 'the Burgess Shale sea' }).click({ timeout: 10000 }).catch(() => {});
       const bc = await p.locator('.g3-pick').innerText().catch(() => ''), go = await p.locator('.g3-pick .go').getAttribute('href').catch(() => '');
       ok('the living globe: the Cambrian painting’s place is on the globe at its time, with the land of the time named, and opens the painting', cam.places.includes('the Burgess Shale sea') && cam.names.includes('Gondwana') && !cam.names.includes('Africa')
         && /British Columbia/.test(bc) && go === '#/events/period-cambrian', JSON.stringify({ places: cam.places, names: cam.names }) + ' ' + go);
-      await p.locator('.g3-moments button', { hasText: 'Today' }).click();
+      await moment(p, 'Today');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       const gone = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.life.length > 5 && m.life; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => []);
       ok('the living globe today: the living animals, and none that died out (no dodo, thylacine, mammoth or passenger pigeon)', gone.length > 5 && !gone.some(n => /Dodo|Thylacine|Mammoth|Passenger Pigeon|Great Auk/.test(n)), JSON.stringify(gone.slice(0, 12)));
@@ -575,7 +604,7 @@ srv.listen(0, '127.0.0.1', async () => {
         && mc.m.beliefs.length === 0 && mc.m.routes.length === 0 && mc.m.works.length === 0 && mc.m.lines.length === 0, JSON.stringify({ e: mc.m.empires, c: mc.m.cities, b: mc.m.beliefs }));
       // recorded history: 117 CE, the Roman Empire at its greatest reach and the Han; their lands washed on the globe and named, the great cities of the
       // year; an empire's card steps through its borders, keeping the card; a city's card gives its count and how we know; the switch takes the washes away
-      await p.locator('.g3-moments button', { hasText: 'Rome and Han China' }).click();
+      await moment(p, 'Rome and Han China');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001908 && window.__globe3d.marks().washed > 0, null, { timeout: 240000 }).catch(() => {});
       const hs = await p.evaluate(() => window.__globe3d.marks()), per = await p.locator('.g3-per').innerText();
       ok('the living globe: no animal after its last fossil — no woolly mammoth in 117 CE', hs.life.length > 0 && !hs.life.includes('Woolly Mammoth'), JSON.stringify(hs.life.slice(0, 12)));
@@ -610,7 +639,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       // beliefs, trade routes and great works in 117 CE: each belief at the place it began, the routes of the year drawn and named, the Roman roads cased
       // and the Great Wall ticked along their courses; a belief's card draws where it had travelled by the year, and a year in it moves the globe
-      await p.locator('.g3-moments button', { hasText: 'Rome and Han China' }).click();
+      await moment(p, 'Rome and Han China');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.001908 && window.__globe3d.marks().washed > 0, null, { timeout: 240000 }).catch(() => {});
       await p.evaluate(() => window.__globe3d.view(34, 40, 2.4)); await p.waitForTimeout(600);
       const bw = await p.evaluate(() => window.__globe3d.marks()), drawn = k => bw.lines.filter(l => l.key.startsWith(k) && l.drawn).length;
@@ -650,11 +679,11 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about) && /smaller than the maps’ one degree \(about 110 km\) is painted, not a map/.test(about) && /today’s coasts, carried on their plates, are not\s+touched/.test(about) && /None of it is evidence/.test(about) && /The timeline bar is stretched/.test(about) && /True scale/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial (the zooming one, a tap away): the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
-      await p.click('.ts-ctl .g3-swap'); await p.waitForTimeout(400);
+      await p.click('.ts-main > .g3-q'); await p.locator('.g3-howbtns button', { hasText: 'The zooming dial' }).click(); await p.waitForTimeout(400);
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
       // the climate of the moment, under the period: 21,000 years ago much colder with the sea far down; 66 million years ago a little warmer, with seas on
       // the continents; its card charts the temperature through 540 million years and gives the papers for each part
-      await p.locator('.g3-moments button', { hasText: 'The Ice Age' }).click();
+      await moment(p, 'The Ice Age');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.021, null, { timeout: 240000 }).catch(() => {});
       await p.waitForFunction(() => /°C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ci = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''); await p.evaluate(() => document.querySelector('.g3-clim')?.click()); await p.waitForTimeout(300);
       const cic = await p.locator('.g3-climcard').innerText().catch(() => '');
@@ -673,7 +702,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const wsib = await p.evaluate(() => { const L = WorldMap.globeLayers(0.021, 720, 360, null, (c) => '#' + c), c = L.cover.getContext('2d');
         return [[62, 75], [60, 70], [57, 74], [64, 85]].map(([la, lo]) => c.getImageData(Math.floor((lo + 180) * 2), Math.floor((90 - la) * 2), 1, 1).data[3]); });
       ok('the living globe 21,000 years ago: West Siberia, where the vegetation map has lakes held back by ice, takes the plants around them, not today’s forest', wsib.every((a) => a > 200), JSON.stringify(wsib));
-      await p.locator('.g3-moments button', { hasText: 'The asteroid' }).click();
+      await moment(p, 'The asteroid');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
       await p.waitForFunction(() => /16 °C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
       const chart = await p.evaluate(() => { const q = document.querySelector('.g3-tc path'), c = document.querySelector('.g3-tc circle'); return { n: q ? q.getAttribute('d').split('L').length : 0, dot: !!c }; });
@@ -692,7 +721,7 @@ srv.listen(0, '127.0.0.1', async () => {
         JSON.stringify({ dragged, sc0, sc1, vt, per1 }));
       await p.click('.td-zoom .g3-swap'); await p.waitForTimeout(400);
       // before the elevation maps: the plate model's land, flat; the Snowball Earths whole; before 1,800 million years ago only the sea, and words
-      await p.locator('.g3-moments button', { hasText: 'Snowball Earth' }).click();
+      await moment(p, 'Snowball Earth');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 700, null, { timeout: 240000 }).catch(() => {});
       const sb = await p.evaluate(() => ({ pr: window.__globe3d.probe(), m: window.__globe3d.marks() })), note = await p.locator('.g3-note').innerText().catch(() => '');
       ok('the living globe: 700 million years ago, Snowball Earth: lit and white, the plate model’s land named, and the page says the land is drawn flat', sb.pr.lit > 0.12 && sb.pr.rgb && Math.min(...sb.pr.rgb) > 95
@@ -717,6 +746,31 @@ srv.listen(0, '127.0.0.1', async () => {
       const sm5 = await p.evaluate(() => window.__globe3d.seams().at.filter(([la, lo]) => la > 8 && la < 17 && lo > 40 && lo < 55).length);
       ok('the living globe 15 million years ago: Tibet’s seams between the plate model’s blocks are high land, filled from either side, and the Gulf of Aden 5 million years ago is left a sea',
         sm15.n > 300 && sm15.tib > 10 && sm15.low === 0 && sm5 === 0, JSON.stringify({ sm15, sm5 }));
+      // “Take me to…” (Evan, 15 Dec 2026: “Search and shareable links”): an animal from the start of its name, a first, a town; Enter takes the first
+      const find = async q => { await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', q); await p.waitForTimeout(200); return (await p.locator('.g3-find-it').allInnerTexts()).map(x => x.replace(/\s+/g, ' ')); };
+      const f1 = await find('tricera'); await p.keyboard.press('Enter');
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() >= 66 && window.__globe3d.t() <= 68, null, { timeout: 240000 }).catch(() => {});
+      const f1c = await p.locator('.lf-card h2').innerText().catch(() => '');
+      ok('the living globe: “Take me to…” finds an animal from the start of its name and takes the globe to its time with its card open', /^Triceratops/.test(f1[0] || '') && f1c === 'Triceratops', JSON.stringify({ f1: f1.slice(0, 3), f1c }));
+      const f2 = await find('first flowers'); await p.keyboard.press('Enter');
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 130, null, { timeout: 240000 }).catch(() => {});
+      const f2c = await p.locator('aside.g3-info').innerText().catch(() => '');
+      ok('the living globe: “first flowers” finds when the oldest flowering plant is known from, and its card says it is the oldest found so far, with its paper',
+        /^Flowering plants/.test(f2[0] || '') && /First known 130 million years ago/.test(f2c) && /oldest evidence found so far/.test(f2c) && /How we know: \S/.test(f2c), JSON.stringify({ f2: f2.slice(0, 2), f2c: f2c.slice(0, 220) }));
+      const f3 = await find('toron'); await p.fill('.g3-find input', 'qqqzz'); await p.waitForTimeout(200); const f4 = await p.locator('.g3-find-none').innerText().catch(() => ''); await p.keyboard.press('Escape');
+      ok('the living globe: “Take me to…” finds a town, says so when nothing matches, and Escape closes it', /^Toronto/.test(f3[0] || '') && f4.length > 5 && await p.locator('.g3-find').count() === 0, JSON.stringify({ f3: f3.slice(0, 2), f4 }));
+      // a shared link opened afresh: its time, its view, its town (shown, not kept on this device) and its card; shared again, the same link
+      { const link = url + '#/globe3d/250?v=60,95,2.6&town=Toronto,43.65,-79.38&open=spark:Siberian+Traps';
+        await p.goto('about:blank'); await p.goto(link); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 250, null, { timeout: 240000 }).catch(() => {});
+        const got = await p.waitForFunction(() => { const c = document.querySelector('aside.g3-info'), m = window.__globe3d.marks(); return c && /Siberian Traps/.test(c.innerText) && m.town && { card: c.innerText.slice(0, 80), town: m.town.name }; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
+        await p.waitForTimeout(500); await p.evaluate(() => navigator.clipboard.writeText('')); await p.locator('.g3-share').click(); await p.waitForTimeout(300);
+        const again = await p.evaluate(() => navigator.clipboard.readText()), kept = await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'));
+        ok('the living globe: a shared link opens at its time, view, town and card; the town is shown and not kept on this device; shared again it is the same link',
+          got && got.town === 'Toronto' && again === link && !/Toronto/.test(kept || ''), JSON.stringify({ got, again, kept }));
+        // a shared link opened in a tab already showing the globe: an empire, whose card waits for recorded history to be fetched
+        await p.evaluate(() => { location.hash = '#/globe3d/0.002?open=empire:rome'; });
+        const emp = await p.waitForFunction(() => { const c = document.querySelector('aside.g3-info'); return window.__globe3d.t() === 0.002 && c && /Roman Empire/.test(c.innerText) && c.innerText.slice(0, 60); }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
+        ok('the living globe: a shared link opened in a tab already showing the globe moves it and opens the card it names (an empire, once recorded history is fetched)', !!emp, JSON.stringify(emp)); }
     }
     // the painted grain below the maps' degree (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods”): close over
     // Pangaea (inland Africa, the camera turned there first, so the place does not hang on what the checks before left in view) the picture holds

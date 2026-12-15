@@ -117,7 +117,14 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     land: papersOf('m:landcover').filter(p => ['korner2004', 'holland2003', 'spicer1990', 'rees2004'].includes(p.key)),
       pangaea: papersOf('m:landcover').filter(p => p.key === 'kutzbach1989') } };
   if (TEMP_MA.length < 500 || TEMP_MA.some(v => !(v > 50 && v < 400)) || Object.values(climate.papers).some(ps => !ps.length)) { console.error('PROBLEMS: the climate curve or its papers'); process.exit(1); }
-  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate }));
+  // the firsts and lasts of life (content/eras.json, the guardrails): when each first appears in the fossil record and when each group that died
+  // out was last seen, with its verified paper, so “Take me to…” can go to the first flowers or the last trilobites
+  const eras = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'eras.json'), 'utf8')).things, ebad = [];
+  const firsts = eras.map(x => { const r = refs[x.src]; if (!r) { ebad.push(x.id + ': ' + x.src); return null; }
+    return { id: x.id, name: x.name, ...(x.first != null ? { first: x.first } : { last: x.last }), how: x.how,
+      papers: [{ key: x.src, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }] }; }).filter(Boolean);
+  if (ebad.length) { console.error('PROBLEMS: firsts and lasts with no verified paper: ' + ebad.join(', ')); process.exit(1); }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');

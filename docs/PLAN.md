@@ -11,6 +11,14 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**15 Dec 2026: Evan chose** (“I don't really care about this place through time … it was showing I was in like India … Search and shareable
+links. And work through the Permian. And yeah, break out the how this globe is made. A question mark beside each thing it explains. Fix the
+time controls.”). Shipped: **3 Take me to…** (with the firsts and lasts), **9 a link to a moment** (time, view, town, open card; no postcard
+yet), **the “?” parts** of “How this globe is made”, and **the time panel** in three rows (the moments in Take me to…, true scale and the dial in
+the bar's “?”). Idea 2 is dropped. The “India”: not reproduced — every town, tap and pin checked lands where it should; most likely a tapped
+ground followed and left on the device as “This ground”, so a followed ground is now named by its nearest town, and “Use where I am” is there.
+Next: **the Permian on the living globe** (survey 299–252 Ma against the evidence, as the Triassic and Jurassic were).
+
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
 ask Evan which first. Recommended order: 1, 2, 3, then 9.
