@@ -64,13 +64,21 @@ a third of the southern ocean). Shipped 15 Dec (0829eb6).
 the land was one bare brown, the dry belts and the ground beside the salt too, so nothing on it said what the rocks say. Now dry land with no plants
 (where the sketch would put scrub or desert) is sand: 7–10% of the land, nearly all the salt on land on it (17 of 17 sites at 530), none of the
 clays; and so is the Devonian's dry ground the forest has not reached, so the sand runs on unbroken (10–13% from 470 to 370 Ma, then scrub as the
-plants arrive). This is the last period with heights; before 540 Ma the globe draws the plate model's land flat. Shipped 15 Dec (b829255). Next: the
-evidence lens, if Evan agrees (see 14 Dec).
+plants arrive). This is the last period with heights; before 540 Ma the globe draws the plate model's land flat. Shipped 15 Dec (b829255).
+
+**The evidence lens on the globe** (idea 1 of 14 Dec; Evan: “Proceed”): “How sure are we?”, a button beside Layers, opens a bar over the timeline
+with the paintings' three stops. *Without what is painted*: the grain below the maps' degree, the patches, the coasts' uneven reading, the chop and
+the Ice Age ice sheets' height go (the fine detail at 150 Ma drops as `octaves(0)`). *Only what was found*: the plate model's land, its heights,
+coasts, colours, seas and ice turn to pencil (relief shading on paper, the sea a cooler paper with its waterlines), and the fossil finds (37,113 at
+150 Ma) and climate rocks (230) are drawn in colour, inked, with the animals' sites; today stays in colour (satellites, surveys, soundings); before
+540 Ma all the land is pencil. The words say which is which and give the counts, and its “?” says how each is known (Merdith et al. 2021, Scotese
+& Wright 2018, the Paleobiology Database and why its finds map where people dug, Raja et al. 2022). A link carries it (`sure=`). Next: ride the
+plate, then and now, the postcard, the tidy-up, if Evan agrees.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
 ask Evan which first. Recommended order: 1, 2, 3, then 9.
-1. **The evidence lens on the globe.** The atlas's promise is that a picture can be traced back to its evidence, and the paintings have “How sure
+1. **The evidence lens on the globe** (built 15 Dec: “How sure are we?”). The atlas's promise is that a picture can be traced back to its evidence, and the paintings have “How sure
    are we?” — the globe has nothing like it. One slider from *painted* to *evidence only*: the grain goes (`octaves(0)`), the sketch's colours go grey,
    and what is left lit is what was measured or found: the plate model's land, the maps' heights, the climate rocks, the fossil finds, the ice records.
    A child sees, in one move, how much of a beautiful globe is known and how much is painted.

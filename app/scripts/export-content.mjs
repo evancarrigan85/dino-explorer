@@ -127,7 +127,9 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     // the Silurian: the cold of the late Ordovician lasting into the Early Silurian, and the ice in Brazil through the Llandovery
       sil: papersOf('m:ice').filter(p => ['finnegan2011', 'grahn1992'].includes(p.key)),
     // the end of the Ordovician: the North African ice sheet
-      hirn: papersOf('m:ice').filter(p => p.key === 'leheron2009') } };
+      hirn: papersOf('m:ice').filter(p => p.key === 'leheron2009'),
+      // (the fossil record: the database, and why its map of finds is a map of where people have looked; the globe's “How sure are we?”)
+      found: papersOf('m:fossils').filter(p => ['peters2016pbdb', 'raja2022'].includes(p.key)) } };
   if (TEMP_MA.length < 500 || TEMP_MA.some(v => !(v > 50 && v < 400)) || Object.values(climate.papers).some(ps => !ps.length)) { console.error('PROBLEMS: the climate curve or its papers'); process.exit(1); }
   // the firsts and lasts of life (content/eras.json, the guardrails): when each first appears in the fossil record and when each group that died
   // out was last seen, with its verified paper, so “Take me to…” can go to the first flowers or the last trilobites
