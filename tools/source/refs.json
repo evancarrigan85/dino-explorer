@@ -5539,7 +5539,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"e:ordovician"
+"e:ordovician",
+"m:ice"
 ],
 "first": "",
 "title_expected": "The magnitude and duration of Late Ordovician–Early Silurian glaciation"
@@ -13013,5 +13014,21 @@
 ],
 "first": "",
 "title_expected": "Late Devonian–earliest Mississippian glaciation in Gondwanaland and its biogeographic consequences"
+},
+"grahn1992": {
+"doi": "10.1016/0031-0182(92)90003-n",
+"title": "Early Silurian glaciations in Brazil",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 1992,
+"authors": [
+"Grahn",
+"Caputo"
+],
+"type": "journal-article",
+"targets": [
+"m:ice"
+],
+"first": "",
+"title_expected": "Early Silurian glaciations in Brazil"
 }
 }

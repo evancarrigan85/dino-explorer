@@ -1315,6 +1315,14 @@ void main() {
   // 355 to 334 (it had held at 10–14° through 352–340); the ice age proper
   // grows from the late Mississippian, in eastern Australia from about 327 Ma
   // (Fielding et al. 2008).
+  // The Silurian: the long cold that began in the late Ordovician lasted into
+  // the Early Silurian (Finnegan et al. 2011), and in what is now Brazil ice
+  // came and went through the Llandovery, 444–433 Ma (Grahn & Caputo 1992);
+  // the climate rocks' stones of 444–419 Ma lie there (and one in Sudan),
+  // 37–72° from the equator over 440–434 Ma on our plates. So the cap holds at
+  // 26–30° to 434 and is gone by 431; it had shrunk to 14° by 436, reaching
+  // none of them, and the hexes' sketch drew no cold at all until 430, when 14%
+  // of the land flicked to tundra for one dip of the temperature curve (Dec 2026).
   // The end of the Devonian: the stones ice left in 383–359 Ma (Boucot et al.
   // 2013) lie in Brazil, Niger and Bolivia, 55–72° from the equator at 360 Ma
   // on our plates (one more in the Appalachians, at 30°, from mountain
@@ -1335,7 +1343,7 @@ void main() {
   const ICE = [
     [720, 0, 0, 0, 0], [718, 20, 20, 30, 30], [716, 90, 90, 90, 90], [661, 90, 90, 90, 90], [659, 12, 12, 20, 20],
     [652, 10, 10, 15, 15], [649, 90, 90, 90, 90], [636, 90, 90, 90, 90], [634, 8, 8, 12, 12], [630, 0, 0, 0, 0],
-    [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [444.5, 40, 0, 46, 0], [442, 30, 0, 36, 0], [436, 14, 0, 20, 0], [428, 0, 0, 0, 0],
+    [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [444.5, 40, 0, 46, 0], [442, 30, 0, 36, 0], [434, 26, 0, 32, 0], [431, 0, 0, 0, 0],
     [365, 0, 0, 0, 0], [362, 30, 0, 38, 0], [358, 30, 0, 38, 0], [355, 0, 0, 0, 0], [334, 0, 0, 0, 0], [325, 30, 0, 36, 0], [305, 42, 0, 47, 0],
     [296, 47, 0, 52, 0], [292, 38, 0, 44, 0], [290, 0, 0, 28, 0], [278, 0, 0, 20, 0], [268, 0, 0, 12, 0], [260, 0, 0, 0, 0],
     [35, 0, 0, 0, 0], [33.5, 19, 0, 23, 0], [26, 17, 0, 21, 0], [15, 19, 0, 23, 0], [13, 24, 0, 27, 0],
@@ -2169,7 +2177,7 @@ void main() {
     desert: '#ddc68e', swamp: '#4c6c44', ice: '#eef4f6', bare: '#b39d7c', moss: '#a2a07a' };
   const HX_CLIM = { rainforest: ['#2f7d4a', 'hot and wet'], swamp: ['#2f7d4a', 'hot and wet'], forest: ['#8bb05a', 'wet enough for forest'],
     desert: ['#e0b860', 'dry'], scrub: ['#d9c88a', 'dryish'], grassland: ['#d9c88a', 'dryish'], boreal: ['#5f8fa0', 'cool'], tundra: ['#a9c7d6', 'cold'],
-    ice: ['#f4f8fb', 'ice'], bare: ['#b8a58a', 'no plants on land yet'], moss: ['#b8a58a', 'no plants on land yet'] };
+    ice: ['#f4f8fb', 'ice'], bare: ['#b8a58a', 'not sketched where nothing grew'], moss: ['#b8a58a', 'not sketched where only the first low plants grew'] };
   const HX_ROCK = ['#3f8f4a', '#e3c477', '#1f5a2c', '#f4f8fb'];   // coal (wet forest), salt and desert crusts (dry), hot-wet clays, glacial rubble
   /* Everything per cell for time t: where it is (plate model), how high (elevation maps, blended between the two either side,
      with the Ice Age sea level), how far from the sea it lay (for how dry its interior was) and what it looked like. */
@@ -2254,7 +2262,10 @@ void main() {
       if (rDry > 0 || rWet > 0) d = Math.max(0, Math.min(1, d + 0.5 * rDry - 0.5 * rWet));
       const ge = Math.max(0, Math.min(1, Bm.green * (1 + coast * 0.7 * (1 - Bm.green)) - I * 0.4 * (1 - Bm.green)));
       let cls;
-      if (ge < 0.35) cls = ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
+      // (before the forests, cold ground is drawn as tundra only beside the stones the ice left: the sketch's own cold rule came in only where the
+      // greening had passed its threshold, so at 430 Ma 14% of the land flicked to tundra for a dip of the temperature curve, while in the
+      // Hirnantian, colder by 7 °C, there was none)
+      if (ge < 0.35) cls = rIce > 0.45 && rIce > rWet ? 'tundra' : ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
       else if (d > 0.62) cls = 'desert';
       else if (d > 0.38) cls = Bm.grass > 0.5 ? 'grassland' : 'scrub';
       else if (rIce > 0.45 && rIce > rHot && rIce > rWet) cls = 'tundra';     // the nearer of ice-dropped stones and coal weighs more, as salt and coal
@@ -2270,7 +2281,7 @@ void main() {
       // from 385 the forest climbs from the shore, slowly at first, its upper edge about 100 m by 380, 300 m by 375 (half the land), 900 m by 365
       // and every upland by the end of the Devonian, the dry ground's scrub last (HF, SEEDS_MA: a sketch of the pace; the order, lowlands first,
       // is the paper's). It had been moss to 385 and forest everywhere the next million years
-      if (t > SEEDS_MA && ge >= 0.35 && cls !== 'desert' && cls !== 'tundra') {
+      if (t > SEEDS_MA && ge >= 0.35 && cls !== 'desert' && !(cls === 'tundra' && (t <= TREES_MA || rIce > 0.45))) {
         const up = e + (rnd(i, 11) - 0.5) * 200, HF = t > TREES_MA ? -Infinity : 1300 * Math.pow((TREES_MA - t) / (TREES_MA - SEEDS_MA), 1.5);   // the edge not a contour line
         const keep = /^(forest|rainforest|swamp|boreal)$/.test(cls) ? up < HF : /^(scrub|grassland)$/.test(cls) && up + 400 < HF;   // dry ground last
         if (!keep) cls = d > 0.38 || up > UPLAND ? 'bare' : 'moss';
@@ -2550,7 +2561,7 @@ void main() {
     if (best < 0 || Math.sqrt(bd) > Math.max(6, V.r[best] * 1.3)) return null;
     const i = V.i[best], g = HX.g, cls = HX.look[i], e = HX.E[i], t = HX.t;
     return { cell: i, t, x: V.x[best], y: V.y[best], lat: g.LA[i], lon: g.LO[i], plat: HX.PLAT[i], plon: HX.PLON[i], height: Math.round(e), land: e >= 0, cls,
-      climate: e >= 0 ? HX_CLIM[cls][1] : null, plants: e >= 0 ? hxFlora(t, cls, HX.PLAT[i]) : [], finds: (HX.fBin.get(i) || []).map(f => ({ key: f.key, name: f.name })),
+      climate: e >= 0 ? (t >= 470 && (cls === 'bare' || cls === 'moss') ? 'no plants on land yet' : HX_CLIM[cls][1]) : null, plants: e >= 0 ? hxFlora(t, cls, HX.PLAT[i]) : [], finds: (HX.fBin.get(i) || []).map(f => ({ key: f.key, name: f.name })),
       rocks: [0, 1, 2, 3].filter(k => (HX.rBin.get(i) || 0) & (1 << k)), seaLevel: HX.sl, heightKnown: !HX.U[i], ...tilePb(i, e) };
   }
   function tilePb(i, e) {                                // what the fossil database holds for a tile at this moment

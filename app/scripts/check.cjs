@@ -463,6 +463,16 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe’s Devonian: no forest before the oldest fossil forest, then the forest climbs from the shore through the Late Devonian, the uplands last; at its end the ice reaches the stones it left',
         !!dev && dev.f[386] === 0 && dev.f[382] > 0.01 && dev.f[382] < 0.2 && dev.f[375] > 0.3 && dev.f[375] < 0.65 && dev.f[368] > dev.f[375] && dev.f[358] > 0.8
         && dev.up[0] < dev.up[1] && dev.cap >= 25 && dev.n >= 5 && dev.sea >= dev.n - 1, JSON.stringify(dev));
+      // the Silurian: the cap holds through the Llandovery (Finnegan et al. 2011; Grahn & Caputo 1992) and is gone by 431; and before the forests cold
+      // ground is tundra only beside the stones the ice left: the sketch's cold rule came in only where the greening had passed its threshold, so at
+      // 430 Ma 14% of the land flicked to tundra for a dip of the temperature curve, while the Hirnantian, 7 °C colder, had none
+      const sil = await p.waitForFunction(() => { const W = window.WorldMap, out = { tu: {} };
+        for (const t of [436, 432, 430, 426]) { const c = W.globeCells(t); if (!c) return null; let land = 0, tu = 0;
+          for (let i = 0; i < c.n; i++) { const k = c.look[i]; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue; land++; if (k === 'tundra') tu++; }
+          out.tu[t] = +(tu / land).toFixed(3); }
+        return Object.assign(out, { cap436: W.globeDeep(436).caps.s, cap431: W.globeDeep(431).caps.s }); }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe’s Silurian: the cap holds through the Llandovery and is gone by 431; before the forests no land flicks to tundra for a dip of the temperature curve',
+        !!sil && sil.cap436 >= 25 && sil.cap431 === 0 && Object.values(sil.tu).every(v => v < 0.03), JSON.stringify(sil));
       // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
       const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
@@ -875,7 +885,7 @@ srv.listen(0, '127.0.0.1', async () => {
         && c400.TREES === firstTrees && jg.low > 20 && jg.green >= 0.6 * jg.low
         && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout)
         && /In the Permian the cap follows the stones/.test(rAbout) && /Montañez & Poulsen 2013/.test(rAbout) && /Fielding et al\. 2008/.test(rAbout)
-        && /approximate extents\. At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
+        && /approximate extents\. In the Silurian the cold that began late in the Ordovician lasted on/.test(rAbout) && /Grahn & Caputo 1992/.test(rAbout) && /Finnegan et al\. 2011/.test(rAbout) && /At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
         JSON.stringify({ j, c300, c400, firstTrees, jg }));
       // the age of Pangaea (Kutzbach & Gallimore 1989: dry, all year or for part of it, everywhere but its eastern coasts, its tropical western
       // coast and beyond 40°): 230 million years ago the land within 12° of the equator is no longer mostly rainforest (it was 60%, Dec 2026); across

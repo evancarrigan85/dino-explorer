@@ -7,7 +7,7 @@ import type { Paper } from './GlobeLife';
 
 export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar';
 export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[] }
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -23,6 +23,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         and the sea beside them has the map’s <b>waterlines</b>: a few fine lines following every coast out to sea, closer together near the
         shore. Waterlines are an old mapmakers’ way of drawing water, not soundings: they say where the coast is, not how deep the sea was.</p></>],
     ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.{' '}
+        <b>In the Silurian</b> the cold that began late in the Ordovician lasted on ({cite(c.sil)}): ice came and went in what is now Brazil for the
+        Silurian’s first ten million years, so the cap stays until about 431 million years ago.{' '}
         <b>At the end of the Devonian</b>, about 362 to 358 million years ago, ice sheets grew in the south of Gondwana ({cite(c.devIce)}): the
         stones they left lie in Brazil and Niger, and in what was then sea floor in Bolivia, so the cap reaches them, with sea ice beyond.{' '}
         <b>In the Carboniferous</b>, for twenty million years after that, the world was warm and the rocks hold no stones left by ice near the pole, so there is no cap until the great ice age of Gondwana grows from
