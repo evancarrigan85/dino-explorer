@@ -17,7 +17,12 @@ time controls.”). Shipped: **3 Take me to…** (with the firsts and lasts), **
 yet), **the “?” parts** of “How this globe is made”, and **the time panel** in three rows (the moments in Take me to…, true scale and the dial in
 the bar's “?”). Idea 2 is dropped. The “India”: not reproduced — every town, tap and pin checked lands where it should; most likely a tapped
 ground followed and left on the device as “This ground”, so a followed ground is now named by its nearest town, and “Use where I am” is there.
-Next: **the Permian on the living globe** (survey 299–252 Ma against the evidence, as the Triassic and Jurassic were).
+**The Permian on the living globe** (survey 300–252 Ma: each climate rock where it lay, against the drawn cap and the land's colours): the southern
+cap had held at 39–31° through 286–280 Ma, so 67 of the 188 coal sites of 290–252 Ma (the Glossopteris swamps) lay under ice at 286 and the pins
+of Glossopteris with them, though the rocks put stones left by ice all over Gondwana only in 299–290 Ma. Now the cap follows the rocks: at its
+greatest about 296 Ma (57 of 72 of those stones inside it), gone by 290, with sea ice in the far south for eastern Australia's glaciers until 260
+(Montañez & Poulsen 2013; Fielding et al. 2008, now verified for `m:ice`); and coal in the cold is forest, not tundra (23 coal sites at 286 had
+been). Checked in both the classic page and the globe; said in “How this map is made” and the globe's ice “?”. Next: the Carboniferous.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
