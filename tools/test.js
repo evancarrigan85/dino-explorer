@@ -313,6 +313,15 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   ok('rocks: at 300 million years coal lies near the equator and glacial rubble far to the south — the coal forests and the southern ice', await p.evaluate(() => { const at = t => { const o = []; for (let i = 0; i < ROCKS.length; i += 5) if (t <= ROCKS[i + 3] && t >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, t), t); if (ll) o.push([ROCKS[i], ll[1]]); } return o; };
     const r = at(300), coal = r.filter(x => x[0] === 0).map(x => Math.abs(x[1])), ice = r.filter(x => x[0] === 3).map(x => x[1]), mean = a => a.reduce((s, x) => s + x, 0) / a.length;
     return coal.length > 30 && ice.length > 3 && mean(coal) < 25 && mean(ice) < -35; }));
+  // the Carboniferous: a cap for the ice about the end of the Devonian (Isaacson et al. 2008); none in the warm Mississippian, when the climate rocks
+  // hold no stones left by ice within 20° of the pole (it had held at 10–14° through 352–340 Ma); the ice age's cap again by 318
+  ok('ice: a cap about the end of the Devonian, none in the warm Mississippian when no stones left by ice lie near the pole, the ice age’s cap by 318, cited',
+    await p.evaluate(() => { const cap = t => WorldMap.globeDeep(t).caps; let near = 0, n = 0;
+      for (let i = 0; i < ROCKS.length; i += 5) if (ROCKS[i] === 3 && 345 <= ROCKS[i + 3] && 345 >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, 345), 345); if (!ll) continue; n++; if (90 + ll[1] < 20) near++; }
+      const o = { n, near, c360: cap(360).s, c345: cap(345), c318: cap(318).s }; window.__carbIce = o;
+      return n >= 3 && near === 0 && o.c360 > 10 && o.c345.s === 0 && o.c345.ss === 0 && o.c318 > 30 && (SRCMAP['m:ice'] || []).includes('isaacson2008')
+        && /In the Carboniferous a small cap/.test(document.getElementById('mapAbout').innerText); }),
+    await p.evaluate(() => JSON.stringify(window.__carbIce)));
   // the Permian's southern ice follows those rocks (Montañez & Poulsen 2013; Fielding et al. 2008): the cap at its greatest about 296 million
   // years ago covers most of the stones ice left in 299–290 Ma; by 288 it is gone, so none of the coal of 290–252 Ma (the Glossopteris swamps
   // on the ground the ice had left) lies under it, as 67 of 188 did at 286 before; sea ice in the far south stands in for eastern Australia's

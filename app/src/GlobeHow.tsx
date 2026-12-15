@@ -7,7 +7,7 @@ import type { Paper } from './GlobeLife';
 
 export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar';
 export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[] }
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -22,8 +22,10 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         of the time clearly disagree. Before 405 million years ago they are the maps’ own. They are inked as the map inks them, a fine dark line,
         and the sea beside them has the map’s <b>waterlines</b>: a few fine lines following every coast out to sea, closer together near the
         shore. Waterlines are an old mapmakers’ way of drawing water, not soundings: they say where the coast is, not how deep the sea was.</p></>],
-    ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.
-        <b>In the Permian</b> the cap follows the stones that ice left in the rocks of the time: they lie all over the south of Gondwana until about
+    ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.{' '}
+        <b>In the Carboniferous</b> a small cap stands for the ice about the end of the Devonian ({cite(c.devIce)}); then for twenty million years
+        the world was warm and the rocks hold no stones left by ice near the pole, so there is no cap until the great ice age of Gondwana grows from
+        about 334 million years ago. <b>In the Permian</b> the cap follows the stones that ice left in the rocks of the time: they lie all over the south of Gondwana until about
         290 million years ago, and after that coal, the peat of Glossopteris forests, covers the ground the ice had left. So the cap is gone by then;
         in eastern Australia glaciers still came and went until about 260 million years ago, too far from the pole for a cap to place, and the sea
         ice drawn in the far south until then stands in for them ({cite(c.lpia)}).</p><p>
@@ -111,7 +113,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         Scotese (2013) gathered them from thousands of sites; each square of this layer is about 2° across, tied to its plate at the middle of its age
         and carried to where it lay. They are evidence, and the colours of the land lean on them: within about 400 km of one of the age,
         coal or the hot, wet clays make the land forest, salt and desert crusts make it dry scrub (or desert, where the belts were dry already),
-        and rubble left by ice makes it tundra. Elsewhere the colours are a sketch by latitude. A tapped place lists the rocks within 600 km.</p></>],
+        and rubble left by ice makes it tundra, unless coal lies nearer. Coal is the peat of a swamp, so in the coal-forest age, 360 to 300
+        million years ago, the low ground beside it is swamp, and in the cold it is forest, never tundra. Elsewhere the colours are a sketch by latitude. A tapped place lists the rocks within 600 km.</p></>],
     ['names', <><p><b>The names</b> are the atlas map’s: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
         atlas’s paintings, each a real place at its own moment, and the great eruptions and impacts, each with the papers that date it.</p></>],
     ['life', <><p><b>Life</b> is this atlas’s animal cards, the same as on its map: each pin is a place where an animal alive at this moment was found,
