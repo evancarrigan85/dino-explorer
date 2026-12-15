@@ -491,7 +491,7 @@ srv.listen(0, '127.0.0.1', async () => {
         && ord.tu[466] === 0 && ord.tu[458] === 0 && ord.cap >= 48 && ord.n >= 20 && ord.inCap >= 18, JSON.stringify(ord));
       // the Cambrian: before plants, dry land (where the sketch would put scrub or desert: the dry belts, beside the salt of the age) is sand, and so is
       // dry ground the plants had not yet reached in the Devonian; it had all been the same bare brown, and nearly all the salt on land lay on it
-      const cam = await p.waitForFunction(() => { const W = window.WorldMap, out = { sand: {} };
+      const camb = await p.waitForFunction(() => { const W = window.WorldMap, out = { sand: {} };
         for (const t of [500, 440, 380]) { const c = W.globeCells(t); if (!c) return null; let land = 0, sd = 0;
           for (let i = 0; i < c.n; i++) { const k = c.look[i]; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue; land++; if (k === 'desert') sd++; }
           out.sand[t] = +(sd / land).toFixed(3);
@@ -504,7 +504,7 @@ srv.listen(0, '127.0.0.1', async () => {
             Object.assign(out, { saltLand: sl, saltSand: sOn, hotLand: bl, hotSand: bOn }); } }
         return out; }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
       ok('the living globe’s Cambrian: dry land with no plants is sand, nearly all the salt on land lies on it, the land beside hot, wet clays is not; dry Devonian ground the plants had not reached is sand too',
-        !!cam && cam.sand[500] > 0.03 && cam.sand[500] < 0.25 && cam.saltLand >= 5 && cam.saltSand >= 0.8 * cam.saltLand && cam.hotSand === 0 && cam.sand[440] > 0.03 && cam.sand[380] > 0.03, JSON.stringify(cam));
+        !!camb && camb.sand[500] > 0.03 && camb.sand[500] < 0.25 && camb.saltLand >= 5 && camb.saltSand >= 0.8 * camb.saltLand && camb.hotSand === 0 && camb.sand[440] > 0.03 && camb.sand[380] > 0.03, JSON.stringify(camb));
       // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
       const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
