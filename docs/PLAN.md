@@ -48,7 +48,7 @@ late Ordovician lasted into the Early Silurian (Finnegan et al. 2011, now also f
 had drawn no cold at all until the greening passed its threshold on the coasts about 432 Ma, so at 430 14% of the land flicked to tundra for one dip
 of the temperature curve, while the Hirnantian, 7 °C colder, had none: before the forests cold ground is now tundra only beside the stones the ice
 left (1% of the land through the Silurian). The hex map's climate line said “no plants on land yet” on every bare tile, the Devonian's uplands
-too; now only before 470 Ma. Shipped 15 Dec.
+too; now only before 470 Ma. Shipped 15 Dec (6050152).
 
 **The Ordovician on the living globe** (survey 484–440 Ma): the land had been bare until the greening passed a threshold on the coasts about 458 Ma
 and then half of it low green within a few million years; the first land plants are known from spores of about 470 Ma (Rubinstein et al. 2010,
