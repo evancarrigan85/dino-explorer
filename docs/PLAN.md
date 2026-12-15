@@ -76,6 +76,17 @@ coasts, colours, seas and ice turn to pencil (relief shading on paper, the sea a
 whole Earth again and threw a close view away; now it does so only if the reader was not closer in. Shipped 15 Dec (d35aa05). Next: ride the
 plate, then and now, the postcard, the tidy-up, if Evan agrees.
 
+**15 Dec 2026: smooth motion** (Evan: “The movement is choppy too”). Three causes, measured in headless Chromium (software drawing, so as
+relative costs only): every step of ▶ or the dial built its moment in one go on the page, 0.4–1.2 s (a few times that on a phone), and
+nothing moved meanwhile; the ground's shader read both moments' textures in every frame though only one is shown at rest; and each touch
+resized the canvas to draw lighter frames (~50 ms each time, twice a touch). Now a moment is made a piece at a time — the globe's own steps
+and the engine's (coast, layers, waters as jobs; the seas' maps traced by its worker; the ice domes paused; outlines that never move kept
+projected) — in slices of 8 ms with frames drawn between: the longest piece of a step of ▶ fell from 120–230 ms (the whole build before
+that, 300–1,200 ms) to 30–60 ms, with a garbage collection or a first projection at a new width now and then 80–100 ms. A frame at rest
+reads one moment (a third cheaper, the same pixels); a moving frame is drawn into a picture of its own and stretched, the canvas never
+resized; the slow turn goes by the time passed. Built moments are the same pixels as before (a handful within 2 levels at 120 Ma). A phone
+has not been timed: headless Chromium cannot say how a phone feels, so Evan's eye is the test.
+
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
 ask Evan which first. Recommended order: 1, 2, 3, then 9.

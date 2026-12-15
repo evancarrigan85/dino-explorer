@@ -241,14 +241,14 @@ function gridAlpha(cv: HTMLCanvasElement) {
   for (let k = 0; k < GW * GH; k++) a[k] = px[k * 4 + 3];
   return a;   // (rows run north to south; the heights' rows run south to north)
 }
-function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: number): Float32Array | null {
+function* iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: number): Generator<void, Float32Array | null, void> {
   const N = GW * GH, D = new Float32Array(N), BIG = 1e9, stepKm = 6371 * Math.PI / GH;
   if (!ICE0) { const L0 = W.globeLayers(0, GW, GH, null), i0 = L0.ice ? gridAlpha(L0.ice) : new Uint8Array(N), seen = new Uint8Array(N), st = new Int32Array(N); ICE0 = new Uint8Array(N);
     for (let k0 = 0; k0 < N; k0++) { if (i0[k0] <= 40 || seen[k0]) continue; let n = 0, area = 0; st[n++] = k0; seen[k0] = 1; const part: number[] = [];
       while (n) { const k = st[--n], y = (k / GW) | 0, x = k - y * GW; part.push(k); area += stepKm * stepKm * Math.cos(((y + 0.5) / GH - 0.5) * Math.PI);
         for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && i0[m] > 40) { seen[m] = 1; st[n++] = m; } }
       if (area > 3e5) for (const k of part) ICE0[k] = i0[k]; }
-    ICE0A = i0; }
+    ICE0A = i0; yield* pause(); }
   const a = gridAlpha(ice), i0 = ICE0A!;
   const row = (y: number) => GH - 1 - y;                 // a heights row's row in the canvases
   let any = false;
@@ -261,6 +261,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
         for (const m of [y > 0 ? k - GW : -1, y < GH - 1 ? k + GW : -1, y * GW + (x + 1) % GW, y * GW + (x + GW - 1) % GW]) if (m >= 0 && !seen[m] && D[m]) { seen[m] = 1; st[n++] = m; } }
       if (now > part.length / 2) for (const k of part) D[k] = 0; else any = true; } }
   if (!any) return null;
+  yield* pause();
   // the distance from the ice's edge, in km (two sweeps, each step its true length at its latitude; east–west wraps)
   const cl = (y: number) => Math.max(0.02, Math.cos(((y + 0.5) / GH - 0.5) * Math.PI)) * stepKm;
   for (let pass = 0; pass < 2; pass++) for (let s = 0; s < 2; s++) {
@@ -269,7 +270,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
       for (let i = 0; i < GW * 2; i++) { const x = s ? (GW * 2 - 1 - i) % GW : i % GW, k = y * GW + x; if (D[k] === 0) continue;
         let d = D[k]; const xp = (x - dir + GW) % GW; d = Math.min(d, D[y * GW + xp] + hx);
         if (yp >= 0 && yp < GH) { d = Math.min(d, D[yp * GW + x] + stepKm, D[yp * GW + xp] + dg, D[yp * GW + (x + dir + GW) % GW] + dg); }
-        D[k] = d; } } }
+        D[k] = d; } } yield* pause(); }
   // the bed, smoothed across a few hundred km (three box blurs, wrapped east–west)
   // the open sea: deep water joined to the Southern Ocean. Deep water not joined to it (today's great lakes, where the maps have no ground) is
   // a hole in the land, and the ice covers it as it covers the land
@@ -284,7 +285,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
       for (let dx = -rx; dx <= rx; dx++) s += X[y * GW + (dx + GW) % GW];
       for (let x = 0; x < GW; x++) { o[y * GW + x] = s / (2 * rx + 1); s += X[y * GW + (x + rx + 1) % GW] - X[y * GW + (x - rx + GW) % GW]; } }
     for (let x = 0; x < GW; x++) for (let y = 0; y < GH; y++) { let s = 0, n = 0; for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy >= 0 && yy < GH) { s += o[yy * GW + x]; n++; } } X[y * GW + x] = s / n; } };
-  blur(B, 3); blur(B, 3); blur(B, 3);
+  yield* pause(); blur(B, 3); blur(B, 3); blur(B, 3); yield* pause();
   const th = new Float32Array(N), M = new Float32Array(N), E = new Float32Array(N);
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     const k = y * GW + x, c = row(y) * GW + x; if (!D[k] || ICE0[c] > 40) continue;
@@ -294,7 +295,7 @@ function iceDomes(W: Engine, hd: Float32Array, ice: HTMLCanvasElement, sl: numbe
     T[k] = B[k] + z * ease; M[k] = 1; E[k] = dk;
   }
   // (the surface rounded among the ice's own points only, so a range or a sea beside the ice does not pull its edge up or down)
-  const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2);
+  yield* pause(); const TM = T.slice(); blur(TM, 2); blur(TM, 2); blur(TM, 2); yield* pause(); const MM = M.slice(); blur(MM, 2); blur(MM, 2); blur(MM, 2); yield* pause();
   // (but not at its edge: rounded there, its outermost points stood as high as those inside them, a wall stepped like the grid; within 150 km
   // of the edge it keeps its own profile, from the edge's true place half a point out)
   for (let k = 0; k < N; k++) if (M[k]) { const s = Math.min(1, E[k] / 150), top = T[k] + (TM[k] / Math.max(MM[k], 1e-3) - T[k]) * s * s * (3 - 2 * s); T[k] = top; if (top > hd[k]) th[k] = top - hd[k]; }
@@ -361,7 +362,6 @@ interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32
 // column, Meijster et al. 2000), and kept in its green channel as √(d / WL_MAX), finest near the shore. Land counts where the Ice Age's lower
 // sea left the shelf dry too (the heights, hd), so the lines start from the coast as drawn.
 const WL_MAX = 480;
-function waterDist(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048) { const j = waterDistJob(cv, hd, most); while (!j.next().done); }
 function* waterDistJob(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048): Generator<void, void, void> {
   // (on a grid at most `most` wide — 20 km at the equator, finer than the lines are drawn — then laid into the coast canvas's green, scaled up
   // smoothly by the browser: the whole canvas read and written point by point cost four times as much)
@@ -398,10 +398,11 @@ function* waterDistJob(cv: HTMLCanvasElement, hd: Float32Array | null, most = 20
 // ago, the oldest the model goes), flat, in the bare colour of its time; a shelf round each coast; the caps of the time (the Snowball
 // Earths whole). Before 1,800 million years ago no one knows where the land was, and the globe shows only the sea.
 const hexRGB = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-function buildDeep(W: Engine, t: number, mw: number): Built {
-  const d = W.globeDeep(t) as { caps: { s: number; n: number; ss: number; sn: number }; bare: string; land: string; mapped: boolean };
+function* buildDeep(W: Engine, t: number, mw: number): Generator<void | 'wait', Built, void> {
+  for (const k in PARTS) delete PARTS[k]; part(); PIECE.ms = 0; PIECE.after = ''; lastPart = 'start'; pieceA = performance.now();
+  const d = W.globeDeep(t) as { caps: { s: number; n: number; ss: number; sn: number }; bare: string; land: string; mapped: boolean }; part('cells'); yield* pause();
   let landCv: HTMLCanvasElement;
-  if (d.mapped) { landCv = W.globeCoast(t, mw, mw / 2); waterDist(landCv, null, mw >= 4096 ? 2048 : 1024); }
+  if (d.mapped) { yield* waitFor(() => W.seaWant(t)); landCv = yield* engineJob<HTMLCanvasElement>(W.globeCoastJob(t, mw, mw / 2)); part('coast'); yield* pause(); yield* waterDistJob(landCv, null, mw >= 4096 ? 2048 : 1024); part('wl'); yield* pause(); }
   else { landCv = document.createElement('canvas'); landCv.width = 8; landCv.height = 4; const x = landCv.getContext('2d')!; x.fillStyle = '#00ff00'; x.fillRect(0, 0, 8, 4); }   // (no land: the sea, far from any coast)
   // the land, read back onto the half-degree grid
   const g = document.createElement('canvas'); g.width = GW; g.height = GH; const gx = g.getContext('2d', { willReadFrequently: true })!;
@@ -409,6 +410,7 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
   let cx = 0, cy = 0, cz = 0;
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const k = y * GW + x, a = px[((GH - 1 - y) * GW + x) * 4] / 255; lf[k] = a; mask[k] = a > 0.5 ? 1 : 0;   // (the grid's first row is the south, the canvas's the north)
     if (a > 0.5) { const la = (y + 0.5) / 2 - 90, lo = (x + 0.5) / 2 - 180, D = Math.PI / 180; cx += Math.cos(la * D) * Math.cos(lo * D); cy += Math.cos(la * D) * Math.sin(lo * D); cz += Math.sin(la * D); } }
+  part('grids'); yield* pause();
   // the sea shoals only right at each coast (no map says where the shelves were)
   const blur = (src: Float32Array, r: number) => { const o = new Float32Array(src.length), tmp = new Float32Array(src.length);
     for (let y = 0; y < GH; y++) { let acc = 0; for (let x = -r; x <= r; x++) acc += src[y * GW + ((x + GW) % GW)];
@@ -421,7 +423,7 @@ function buildDeep(W: Engine, t: number, mw: number): Built {
     hd[k] = (mask[k] ? 120 : -200 - 3600 * Math.pow(1 - Math.min(1, sh[k] * 1.6), 0.6));   // only a thin edge of shallows: no shelf is known
     cd[k * 4] = Math.min(255, bare[0] * (0.92 + 0.14 * warm)); cd[k * 4 + 1] = bare[1] * (0.95 - 0.04 * warm); cd[k * 4 + 2] = bare[2] * (0.9 - 0.08 * warm); cd[k * 4 + 3] = 255;
   }
-  const h = heightTex(hd), c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  part('splat'); yield* pause(); const h = heightTex(hd), c = new THREE.DataTexture(cd, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
   const pl = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
   for (const x of [h, c, pl]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const land = fine(new THREE.CanvasTexture(landCv));
@@ -450,8 +452,12 @@ function highGround(col: [number, number, number], cls: string, e: number, tl: n
 // the sketch picks each one-degree cell's class with a little noise, so neighbouring cells flip between rainforest, forest and swamp; drawn
 // as they are, the land was a camouflage of 100–200 km patches. Its colours are blended a little wider (two passes of a three-point box
 // each way, on the colours times their weights, so a coast keeps its land's colour)
+// (scratch kept from one build to the next: a few megabytes less for the browser to clear away at each step of ▶, whose collection had held
+// a step 60–90 ms)
+const SCR = { tw: new Float32Array(0), tc: new Float32Array(0), q: new Int32Array(0), seen: new Uint8Array(0) };
 function spreadColour(lw: Float32Array, cr: Float32Array) {
-  const tw = new Float32Array(GW * GH), tc = new Float32Array(GW * GH * 3);
+  if (SCR.tw.length !== GW * GH) { SCR.tw = new Float32Array(GW * GH); SCR.tc = new Float32Array(GW * GH * 3); }
+  const tw = SCR.tw, tc = SCR.tc;   // (every entry is written before it is read)
   for (let pass = 0; pass < 2; pass++) {
     for (let y = 0; y < GH; y++) { const r = y * GW;
       for (let x = 0; x < GW; x++) { const a = r + (x + GW - 1) % GW, b = r + x, c = r + (x + 1) % GW;
@@ -464,7 +470,8 @@ function spreadColour(lw: Float32Array, cr: Float32Array) {
 // grid points that no land's colour reaches (the open sea) take the colour of the nearest land, breadth first, so an islet the grain raises
 // off a map's coast, or a coast of today the maps have no land for, is coloured like the land beside it, not a default tan
 function fillColour(cd: Uint8Array, lw: Float32Array) {
-  const N = GW * GH, q = new Int32Array(N), seen = new Uint8Array(N); let h = 0, n = 0;
+  const N = GW * GH; if (SCR.q.length !== N) { SCR.q = new Int32Array(N); SCR.seen = new Uint8Array(N); }
+  const q = SCR.q, seen = SCR.seen; seen.fill(0); let h = 0, n = 0;
   for (let k = 0; k < N; k++) if (lw[k] > 0) { seen[k] = 1; q[n++] = k; }
   const go = (k: number, j: number) => { if (seen[j]) return; seen[j] = 1; cd[j * 4] = cd[k * 4]; cd[j * 4 + 1] = cd[k * 4 + 1]; cd[j * 4 + 2] = cd[k * 4 + 2]; q[n++] = j; };
   while (h < n) { const k = q[h++], y = (k / GW) | 0, x = k - y * GW, r = y * GW;
@@ -472,15 +479,23 @@ function fillColour(cd: Uint8Array, lw: Float32Array) {
 }
 type Region = { polys: [number, number][][]; color: string };
 // how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
-const PARTS: Record<string, number> = {}; let partT = 0;
-const part = (name?: string) => { const now = performance.now(); if (name) PARTS[name] = Math.round(now - partT); partT = now; };
+const PARTS: Record<string, number> = {}; let partT = 0, lastPart = '', pieceA = 0;
+const part = (name?: string) => { const now = performance.now(); if (name) { PARTS[name] = Math.round(now - partT); lastPart = name; } partT = now; };
+// (the longest piece of the last moment's making done without a pause, in ms, and the step it ended in or after: what a frame can be kept waiting by)
+const PIECE = { ms: 0, after: '' };
 // (a pause in a moment's making: the page draws its frames meanwhile; the time away is not counted in the step's time)
-function* pause(): Generator<void, void, void> { const a = performance.now(); yield; partT += performance.now() - a; }
+function* pause(): Generator<void, void, void> { const a = performance.now(); if (a - pieceA > PIECE.ms) { PIECE.ms = Math.round(a - pieceA); PIECE.after = lastPart; }
+  yield; const b = performance.now(); partT += b - a; pieceA = b; }
+// (a wait for something made elsewhere — the engine's worker tracing a map of the seas — at most `most` ms; 'wait' asks for a later turn, not the next)
+function* waitFor(ok: () => boolean, most = 4000): Generator<void | 'wait', void, void> { const a = performance.now();
+  while (!ok() && performance.now() - a < most) { const b = performance.now(); yield 'wait'; const e = performance.now(); partT += e - b; pieceA = e; } }
+// (one of the engine's own jobs, run with pauses between its pieces)
+function* engineJob<R>(j: Generator<void, R, void>): Generator<void, R, void> { let r = j.next(); while (!r.done) { yield* pause(); r = j.next(); } return r.value; }
 // a moment's making, a piece at a time: it pauses every few thousand cells and between its steps, so the globe goes on turning while the next
 // moment is made (made in one go, it froze the page for half a second, well over a second on a phone, at every step of ▶ and the dial, Dec 2026)
-function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = null): Generator<void, Built | null, void> {
-  if (t > 540) return buildDeep(W, t, mw);
-  for (const k in PARTS) delete PARTS[k]; part();
+function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = null): Generator<void | 'wait', Built | null, void> {
+  if (t > 540) return yield* buildDeep(W, t, mw);
+  for (const k in PARTS) delete PARTS[k]; part(); PIECE.ms = 0; PIECE.after = ''; lastPart = 'start'; pieceA = performance.now();
   const cells = W.globeCells(t); if (!cells) return null; part('cells'); yield* pause();
   const { n, P, E, look, caps, fam, V, LA, LO, U, finds, slice } = cells as { n: number; P: Float32Array; E: Float32Array; look: (string | null)[]; caps: { s: number; n: number; ss: number; sn: number };
     fam: Int16Array; V: Float32Array; LA: Float32Array; LO: Float32Array; U: Uint8Array; finds: number[][] | undefined | null; slice: number };
@@ -580,18 +595,20 @@ function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = 
   const fm = finds ? new Map<number, Find>(finds.map(([i, nn, sites, sea, coast, land]) => [i, { i, n: nn, sites, sea, coast, land }])) : finds;
   part('grids'); yield* pause();
   const cw = Math.min(mw, 2048);                         // (the landscapes are softened, so 2,048 wide is all they need)
-  const L = W.globeLayers(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw, false); part('layersE'); yield* pause();
+  const L = yield* engineJob<{ ice: HTMLCanvasElement | null; cover: HTMLCanvasElement | null }>(W.globeLayersJob(t, mw, mw / 2, t < 0.009 ? COVER : null, t < 0.03 ? TONE : undefined, cw, false)); part('layersE'); yield* pause();
   // the coast exactly as the atlas map draws it (WorldMap.globeCoast), and how far each point of the sea lies from it (the waterlines)
-  const coast = W.globeCoast(t, mw, mw / 2) as HTMLCanvasElement & { atlas: boolean }; part('coast'); yield* pause();
+  // (the map of the seas of the time is traced by the engine's worker meanwhile, W.seaWant: traced here it held the page 40–60 ms more)
+  yield* waitFor(() => W.seaWant(t)); part('seas');
+  const coast = (yield* engineJob<HTMLCanvasElement>(W.globeCoastJob(t, mw, mw / 2))) as HTMLCanvasElement & { atlas: boolean }; part('coast'); yield* pause();
   // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
   part('layers');
-  const ith = L.ice ? iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null; yield* pause(); const h = heightTex(hd, ith); part('ice'); yield* pause();
+  const ith = L.ice ? yield* iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null; yield* pause(); const h = heightTex(hd, ith); part('ice'); yield* pause();
   for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
   const cov = L.cover ? soften(L.cover, L.cover.width / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
   part('cover'); yield* pause();
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
   // the waters: the biggest rivers only on a quick frame (the plates playing), down to the middle-sized on a full one (fewer on a phone)
-  const wc = W.globeWaters ? W.globeWaters(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
+  const wc = W.globeWatersJob ? (yield* engineJob(W.globeWatersJob(t, mw, mw / 2, WATER, mw <= 1024 ? 1 : mw <= 2048 ? 2 : 3))) as (HTMLCanvasElement & { n: WaterCount; lakes: PastLake[] }) | null : null;
   part('waters'); yield* pause();
   const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
   const wlw = mw >= 4096 ? 2048 : 1024; yield* waterDistJob(coast, t <= 3.6 && W.seaLevel(t) < -10 ? hd : null, wlw); part('wl'); yield* pause();
@@ -1359,9 +1376,9 @@ export function Globe3D() {
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
     const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
-    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][] };   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0;
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0;
     let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
     const setPR = (x: number) => { if (drawnPR === x) return; drawnPR = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
@@ -1375,7 +1392,9 @@ export function Globe3D() {
       if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
         const v = turn.a.clone().lerp(turn.b, e).normalize(), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
         camera.position.copy(v.multiplyScalar(d)); if (k >= 1) { const done = turn.done; turn = null; if (done) done(); } }
-      const moved = controls.update(), spin = controls.autoRotate && !held && !anim;
+      // (the slow turn by the time passed, not a step a frame: on a screen that refreshes 120 times a second it had turned twice as fast)
+      const dt = now - lastUpd > 100 || now <= lastUpd ? 1 / 60 : (now - lastUpd) / 1000; lastUpd = now;
+      const moved = controls.update(dt), spin = controls.autoRotate && !held && !anim;
       if (held || anim || (moved && !spin)) lastMove = now;
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
@@ -1470,15 +1489,15 @@ export function Globe3D() {
         if (target <= HIST_T && !HIST.asked) { HIST.asked = true; loadHist().then(d => { if (!live || !d) return; HIST.d = d; setHist(d); if (cur && cur.t <= HIST_T) show(cur.t); }); }
         // the moment is made a piece at a time (buildJob), a few milliseconds at a go, the globe drawing its frames between; then its textures go
         // to the graphics chip one at a time (else the first frame to use them carried them all, a long frame); then it is shown
-        const job = buildJob(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target)); let spent = 0;
+        const job = buildJob(W, target, fast ? 1024 : phone ? 2048 : 4096, regionsFor(target)); let spent = 0, most = 0;
         const step = () => {
-          if (!live) return; const a = performance.now(); let r: IteratorResult<void, Built | null>;
-          do r = job.next(); while (!r.done && performance.now() - a < SLICE);
-          spent += performance.now() - a; if (!r.done) { later(step); return; }
+          if (!live) return; const a = performance.now(); let r: IteratorResult<void | 'wait', Built | null>;
+          do r = job.next(); while (!r.done && r.value !== 'wait' && performance.now() - a < SLICE);
+          const d = performance.now() - a; spent += d; most = Math.max(most, d); if (!r.done) { if (r.value === 'wait') setTimeout(step, 16); else later(step); return; }
           if (!r.value) { setTimeout(go, 120); return; }
           const nb = r.value, ups = [nb.h, nb.c, nb.land, nb.ice, nb.cover, nb.water, nb.pl].filter(Boolean) as THREE.Texture[];
           const upload = () => { if (!live) return; const a = performance.now(); while (ups.length && performance.now() - a < SLICE) renderer.initTexture(ups.shift()!);
-            spent += performance.now() - a; if (ups.length) later(upload); else done(nb, spent, fast); };
+            const d = performance.now() - a; spent += d; most = Math.max(most, d); if (ups.length) later(upload); else { PERF.slices.push(Math.round(most)); done(nb, spent, fast); } };
           upload(); };
         step();
       };
@@ -1685,7 +1704,7 @@ export function Globe3D() {
           if (n + f > bd) { bd = n + f; best = [lat, lon]; } }
         return best; },
       offset: () => view ? view.x1 : 0,
-      perf: () => ({ ...PERF, builds: PERF.builds.slice(), parts: { ...PARTS }, px: drawnPR, canvasPx: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
+      perf: () => ({ ...PERF, builds: PERF.builds.slice(), slices: PERF.slices.slice(), parts: { ...PARTS }, piece: { ...PIECE }, px: drawnPR, canvasPx: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
         verts: earth.geometry.getAttribute('position').count, tex: cur ? { land: (cur.land.image as HTMLCanvasElement).width, cover: cur.cover ? (cur.cover.image as HTMLCanvasElement).width : 0 } : null }),
       // as a hand dragging the dial asks: each moment quickly, one after another (show(t, true)); go(t): one moment in full
       scrub: (ts: number[]) => { for (const x of ts) show(x, true); }, go: (x: number) => show(x),
@@ -1695,6 +1714,7 @@ export function Globe3D() {
         camera.position.copy(a); kick(100); return (performance.now() - t0) / n; },
       snap: () => { frame(performance.now(), true); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
       // one lighter frame, as a turning hand gets (drawn smaller and stretched onto the canvas), read back; the sharp one follows by itself
+      cam: () => camera.position.toArray(),   // (where the camera is: the checks time the slow turn)
       snapLight: () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; lastMove = performance.now(); frame(performance.now());
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; })
