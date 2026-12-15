@@ -434,8 +434,19 @@ srv.listen(0, '127.0.0.1', async () => {
           for (let i = 0; i < c.n; i++) { const d = Math.abs(c.LA[i] - la) + Math.abs(c.LO[i] - lo) * Math.cos(la * Math.PI / 180); if (d < bd) { bd = d; bi = i; } }
           if (bi >= 0 && c.look[bi] === 'tundra') tu++; }
         return { cap: c.caps.s, sea: +c.caps.ss.toFixed(1), coal, tundra: tu }; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
-      ok('the living globe takes its ice from the atlas’s records: the ice sheets over Scandinavia and Canada 21,000 years ago, none on Scandinavia today, no polar cap at 66 million years ago, the Late Paleozoic cap at 300, gone by 286 with sea ice in the far south, and no coal of the time under ice or drawn as tundra', ev.scand21 > 150 && ev.canada21 > 150 && ev.scand0 === 0 && ev.cells > 10000 && ev.noCap252 && ev.cap300 > 30
-        && ev.perm && ev.perm.cap === 0 && ev.perm.sea > 15 && ev.perm.coal > 150 && ev.perm.tundra === 0, JSON.stringify(ev));
+      // the Carboniferous: a cap for the ice about the end of the Devonian (Isaacson et al. 2008), none in the warm Mississippian (it had held at 10–14°
+      // through 352–340 Ma with no stones left by ice near the pole), the ice age's cap again by 318; and in the coal-forest age the low ground beside
+      // coal is swamp (or rainforest higher up, or forest in the cold), never the plain forest it mostly was
+      ev.carb = await p.waitForFunction(() => { const W = window.WorldMap, c = W.globeCells(306); if (!c) return null; let land = 0, wet = 0, plain = 0;
+        for (let j = 0; j < ROCKS.length; j += 5) { if (ROCKS[j] !== 0 || !(ROCKS[j + 3] >= 306 && ROCKS[j + 4] <= 306)) continue;
+          const la = ROCKS[j + 1] * ROCK_CELL, lo = ROCKS[j + 2] * ROCK_CELL; let bi = -1, bd = 9;
+          for (let i = 0; i < c.n; i++) { const d = Math.abs(c.LA[i] - la) + Math.abs(c.LO[i] - lo) * Math.cos(la * Math.PI / 180); if (d < bd) { bd = d; bi = i; } }
+          const k = bi >= 0 ? c.look[bi] : null; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue; land++; if (/^(swamp|rainforest|boreal)$/.test(k)) wet++; if (k === 'forest') plain++; }
+        return { cap360: W.globeDeep(360).caps.s, cap345: W.globeDeep(345).caps.s, sea345: W.globeDeep(345).caps.ss, cap318: W.globeDeep(318).caps.s, land, wet, plain }; },
+        null, { timeout: 120000 }).then(h => h.jsonValue(), () => null);
+      ok('the living globe takes its ice from the atlas’s records: the ice sheets over Scandinavia and Canada 21,000 years ago, none on Scandinavia today, no polar cap at 66 million years ago, the Late Paleozoic cap at 300, gone by 286 with sea ice in the far south, and no coal of the time under ice or drawn as tundra; a cap about the end of the Devonian, none in the warm Mississippian, and the coal age’s coal on swamp', ev.scand21 > 150 && ev.canada21 > 150 && ev.scand0 === 0 && ev.cells > 10000 && ev.noCap252 && ev.cap300 > 30
+        && ev.perm && ev.perm.cap === 0 && ev.perm.sea > 15 && ev.perm.coal > 150 && ev.perm.tundra === 0
+        && ev.carb && ev.carb.cap360 > 10 && ev.carb.cap345 === 0 && ev.carb.sea345 === 0 && ev.carb.cap318 > 30 && ev.carb.land > 60 && ev.carb.plain === 0 && ev.carb.wet >= 0.95 * ev.carb.land, JSON.stringify(ev));
       // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
       const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
@@ -847,7 +858,8 @@ srv.listen(0, '127.0.0.1', async () => {
         j && j.n > 2000 && j.tundra < 0.15 && /^(scrub|desert)$/.test(j.morrison) && c300 && c300.tundra > 0.3 && c300.trees > 1000 && c400 && c400.trees === 0 && c400.low > 500
         && c400.TREES === firstTrees && jg.low > 20 && jg.green >= 0.6 * jg.low
         && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout)
-        && /In the Permian the cap follows the stones/.test(rAbout) && /Montañez & Poulsen 2013/.test(rAbout) && /Fielding et al\. 2008/.test(rAbout),
+        && /In the Permian the cap follows the stones/.test(rAbout) && /Montañez & Poulsen 2013/.test(rAbout) && /Fielding et al\. 2008/.test(rAbout)
+        && /approximate extents\. In the Carboniferous a small cap/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
         JSON.stringify({ j, c300, c400, firstTrees, jg }));
       // the age of Pangaea (Kutzbach & Gallimore 1989: dry, all year or for part of it, everywhere but its eastern coasts, its tropical western
       // coast and beyond 40°): 230 million years ago the land within 12° of the equator is no longer mostly rainforest (it was 60%, Dec 2026); across

@@ -12994,5 +12994,23 @@
 ],
 "first": "",
 "title_expected": "Stratigraphic imprint of the Late Palaeozoic Ice Age in eastern Australia: a record of alternating glacial and nonglacial climate regime"
+},
+"isaacson2008": {
+"doi": "10.1016/j.palaeo.2008.03.047",
+"title": "Late Devonian–earliest Mississippian glaciation in Gondwanaland and its biogeographic consequences",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2008,
+"authors": [
+"Isaacson",
+"Díaz-Martínez",
+"Grader",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:ice"
+],
+"first": "",
+"title_expected": "Late Devonian–earliest Mississippian glaciation in Gondwanaland and its biogeographic consequences"
 }
 }

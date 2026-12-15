@@ -22,7 +22,14 @@ cap had held at 39–31° through 286–280 Ma, so 67 of the 188 coal sites of 2
 of Glossopteris with them, though the rocks put stones left by ice all over Gondwana only in 299–290 Ma. Now the cap follows the rocks: at its
 greatest about 296 Ma (57 of 72 of those stones inside it), gone by 290, with sea ice in the far south for eastern Australia's glaciers until 260
 (Montañez & Poulsen 2013; Fielding et al. 2008, now verified for `m:ice`); and coal in the cold is forest, not tundra (23 coal sites at 286 had
-been). Checked in both the classic page and the globe; said in “How this map is made” and the globe's ice “?”. Next: the Carboniferous.
+been). Checked in both the classic page and the globe; said in “How this map is made” and the globe's ice “?”. Shipped 15 Dec (4a6d91d).
+
+**The Carboniferous on the living globe** (survey 360–300 Ma, the same way): the cap had held at 10–14° through 352–340 Ma, in a Mississippian the
+temperature curve puts at 19–21 °C, with none of the five stones left by ice of 359–331 Ma within 35° of the pole. Now a small cap stands for the
+ice about the end of the Devonian (Isaacson et al. 2008, verified for `m:ice`), none from 355 to 334, then the ice age's cap grows as before (from
+325 Ma its stones lie in a ring 30–50° from the pole, Argentina, eastern Australia and Arabia, as moderate ice sheets from several centres would).
+And in the coal-forest age the low ground beside coal is swamp: at 306 Ma the coal had been mostly plain forest (45 of its land sites); now it is
+swamp or rainforest, boreal in the cold north. Next: the Devonian.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;

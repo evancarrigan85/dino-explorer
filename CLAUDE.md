@@ -386,7 +386,8 @@ builds, passes the checks and has been looked at.
   returns to the living globe at the site's time; less motion goes straight there; a browser without WebGL 2 gets `noGL`, a page saying so with
   both other views): the Earth at one moment in three.js, 540 Ma to today,
   drawing only the engine's evidence — `WorldMap.globeCells(t)` (the hex map's cells: where each lay on our plates, its height above the
-  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws: `ICE` in `engine.js`, approximate extents; **the Permian's** follows the climate rocks — the southern cap over the stones
+  sea of the moment from the PaleoDEMs, its land-colour class, and the polar caps the map draws: `ICE` in `engine.js`, approximate extents; **the Carboniferous's** a small cap for the ice about the end of the Devonian (Isaacson et al. 2008), none
+  355–334 Ma (warm, no stones left by ice near the pole in the climate rocks; it had held at 10–14° through 352–340), then the ice age's growing; **the Permian's** follows the climate rocks — the southern cap over the stones
   ice left until about 290 Ma, gone after, when coal covers that ground, and sea ice in the far south standing in for eastern Australia's glaciers until
   260 Ma, Montañez & Poulsen 2013, Fielding et al. 2008; it had 67 of the 188 coal sites of 290–252 Ma under ice at 286 Ma) and `WorldMap.globeLayers(t, w, h, cover)`
   (the land as the map draws it from today's coasts carried on their plates, the ice of the time, and today's landscapes for recorded
@@ -484,7 +485,8 @@ builds, passes the checks and has been looked at.
   cold belts and the Jurassic poles were tundra; `export-content.mjs` now bundles `data_climate.js` and `rocks-data.js`): `hxState`'s sketch moves
   with `TEMP_MA` (`biomeOf`), leans towards the **climate rocks of the age** within ~400 km on today's globe (`ROCKS`, Boucot et al. 2013: coal and
   bauxite push it wetter, salt and desert crusts drier, ±0.5 × reach, pushed not set so no rings, and salt cancels the wet tropics; glacial rubble
-  makes `tundra` only where it lies nearer than coal, and coal in the cold is `boreal`, never `tundra` (peat under forest, the Glossopteris swamps); `HX.RK`; across the ages salt sits on rainforest or swamp at under 2% of its cells, coal on desert likewise, where salt had been 22%),
+  makes `tundra` only where it lies nearer than coal, and coal in the cold is `boreal`, never `tundra` (peat under forest, the Glossopteris swamps); in the coal-forest age (`Bm.lush`, 360–300 Ma)
+  the low ground beside coal is `swamp` (`rainforest` above 300 m), where it had mostly been plain `forest`; `HX.RK`; across the ages salt sits on rainforest or swamp at under 2% of its cells, coal on desert likewise, where salt had been 22%),
   is dry far from the sea even in the tropics **in the age of Pangaea** (`Bm.mega`, 1 from 260 to 200 Ma, eased over 280–260 and 200–180; the wet
   belt only within a few hundred km of the sea, `wetT`; Kutzbach & Gallimore 1989: dry everywhere but the eastern coasts, the tropical western coast
   and beyond 40°; the classic map's shader does the same, `uB2.w`), and draws **no forest
