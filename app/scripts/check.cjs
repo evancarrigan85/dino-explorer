@@ -862,16 +862,23 @@ srv.listen(0, '127.0.0.1', async () => {
     // painted” takes the grain below the maps' degree away (no octaves; the fine detail drops); “Only what was found” turns the rest to pencil (the
     // colour gone from the land and sea) and draws the fossil finds and the climate rocks, inked, its words giving their count; a phone leaves out
     // the legend the lens brought (it covered the globe); today it stays in colour (measured); a shared link carries it; closing the bar puts the
-    // whole globe back
+    // whole globe back; the bar opening leaves the reader as close as they were (the taller time panel had fitted the whole Earth again)
     { await p.goto(url + '#/globe3d/150?v=20,-30,2.9'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 150, null, { timeout: 240000 }).catch(() => {});
-      await p.waitForTimeout(800);
-      const st = () => p.evaluate(() => { const g = window.__globe3d; return { ...g.lens(), grain: g.grain(), ch: g.probe().chroma }; });
-      await p.locator('.g3-surebtn').click(); await p.waitForTimeout(300);
+      await p.waitForTimeout(800);   // (close over the land, where the grain is: the bar opening must leave the reader as close as they were)
+      const near = await p.evaluate(async () => { const g = window.__globe3d; g.view(20, -30, 2.9); await new Promise(r => setTimeout(r, 600)); const ll = g.landLL(); if (ll) g.view(ll[0], ll[1], 1.5);
+        await new Promise(r => setTimeout(r, 800)); return g.dist(); });
+      const st = () => p.evaluate(() => { const g = window.__globe3d; return { ...g.lens(), grain: g.grain(), ch: g.probe().chroma, dist: +g.dist().toFixed(3) }; });
+      await p.locator('.g3-surebtn').click(); await p.waitForTimeout(600);
       const s0 = await st(), nStops = await p.locator('.g3-sure-stops button').count();
       await p.locator('.g3-sure-stops button').nth(1).click(); await p.waitForTimeout(800); const s1 = await st();
       await p.locator('.g3-sure-stops button').nth(2).click();
       const words = await p.waitForFunction(() => { const e = document.querySelector('.g3-sure p'); return e && /[\d,]+ fossil finds/.test(e.innerText) && e.innerText; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => p.locator('.g3-sure p').innerText());
       await p.waitForTimeout(1000); const s2 = await st();
+      // (the colour read on the whole Earth, where there is colour to lose: close over a desert there is little)
+      const chroma = () => p.evaluate(() => window.__globe3d.probe().chroma);
+      await p.evaluate(() => window.__globe3d.view(20, -30, 3.2)); await p.waitForTimeout(900); const c2 = await chroma();
+      await p.locator('.g3-sure-stops button').nth(0).click(); await p.waitForTimeout(900); const c0 = await chroma();
+      await p.locator('.g3-sure-stops button').nth(2).click(); await p.waitForTimeout(900);
       const leg = await p.evaluate(() => { const e = document.querySelector('.g3-legend'); return e ? { shown: e.getBoundingClientRect().height > 0, text: e.innerText.slice(0, 80) } : null; });
       let link = null; if (!mob) { await p.evaluate(() => navigator.clipboard.writeText('')); await p.locator('.g3-share').click(); await p.waitForTimeout(300); link = await p.evaluate(() => navigator.clipboard.readText()); }
       await p.evaluate(() => { location.hash = '#/globe3d/0?sure=2'; });
@@ -879,13 +886,13 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForTimeout(1500); const t2 = await st(); await p.locator('.g3-sure-stops button').nth(0).click(); await p.waitForTimeout(800); const t0 = await st();
       await p.locator('.g3-sure-stops button').nth(2).click(); await p.waitForTimeout(300); await p.locator('.g3-sure-head .x').click(); await p.waitForTimeout(500);
       const sc = await p.evaluate(() => window.__globe3d.lens()), barGone = await p.locator('.g3-sure').count() === 0, k = mob ? 5 : 7;
-      ok(dev + ': “How sure are we?” takes away what is painted, then turns what is worked out from clues to pencil, leaving the fossil finds and the climate rocks in colour (counted); today stays in colour; a link carries it; closing it puts the whole globe back',
-        nStops === 3 && s0.v === 0 && s0.paint === 1 && s0.oct === k && !s0.finds
+      ok(dev + ': “How sure are we?” takes away what is painted, then turns what is worked out from clues to pencil, leaving the fossil finds and the climate rocks in colour (counted); today stays in colour; a link carries it; closing it puts the whole globe back; opening it keeps the reader as close as they were',
+        nStops === 3 && s0.v === 0 && s0.paint === 1 && s0.oct === k && !s0.finds && Math.abs(s0.dist - near) < 0.01 && Math.abs(s2.dist - near) < 0.01
         && s1.paint === 0 && s1.pencil === 0 && s1.oct === 0 && !s1.finds && s1.grain < 0.8 * s0.grain
-        && s2.pencil === 1 && s2.finds && s2.rocks && s2.ink === 1 && s0.ch > 20 && s2.ch < 0.4 * s0.ch && /fossil finds/.test(words || '')
+        && s2.pencil === 1 && s2.finds && s2.rocks && s2.ink === 1 && c0 > 20 && c2 < 0.4 * c0 && /fossil finds/.test(words || '')
         && (mob ? !!leg && !leg.shown : !!leg && leg.shown && /fossil finds/.test(leg.text)) && (mob || /[?&]sure=2(&|$)/.test(link || ''))
         && t2.v === 2 && t2.ch >= 0.7 * t0.ch && sc.v === 0 && sc.paint === 1 && sc.oct === k && !sc.finds && barGone,
-        JSON.stringify({ nStops, s0, s1, s2, words: (words || '').slice(0, 120), leg, link, t0, t2, sc, barGone })); }
+        JSON.stringify({ near, nStops, s0, s1, s2, c0, c2, words: (words || '').slice(0, 120), leg, link, t0, t2, sc, barGone })); }
     // the coasts only the maps of the time draw take the grain too (Evan, 9 Dec 2026: “Work backwards … not cutting edge”): 90 million years ago,
     // close over Europe, which the Cretaceous sea had mostly covered, the coast with the grain and without it differ a little (bays and headlands,
     // some tens of kilometres); today, close over the same place, today's coasts are never moved (no difference)

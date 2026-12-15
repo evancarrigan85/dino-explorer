@@ -1358,13 +1358,17 @@ export function Globe3D() {
     controls.addEventListener('change', () => wake());   // (the frame sees the camera moved: no need to mark it changed)
     if (controls.autoRotate) setTimeout(() => { controls.autoRotate = false; }, 45000);   // the slow turn rests after a while
     // fit: the screen changed size, so the drawing and the Earth's distance are fitted again; a card opening or closing only slides the Earth
+    let fitLen = 0;
     const size = (fit: unknown = true) => { const w = el.clientWidth, h = el.clientHeight; if (fit !== false) { renderer.setSize(w, h, false); camera.aspect = w / h; }
       const D = Math.PI / 180, hv = 16 * D, hh = Math.atan(Math.tan(hv) * w / h);   // far enough that the whole Earth and its sky fit, with a margin
       // the Earth sits in the space between the title and the time controls, not under them, and fits it
       const head = el.parentElement?.querySelector('.g3-head') as HTMLElement | null, foot = el.parentElement?.querySelector('.g3-time') as HTMLElement | null;
       const top = head ? head.offsetTop + head.offsetHeight : 0, bot = foot ? h - foot.offsetTop : 0; el.parentElement?.style.setProperty('--g3-top', top + 'px'); el.parentElement?.style.setProperty('--g3-foot', bot + 'px');
       const tall = w / h < 0.8, room = Math.max(h * 0.4, h - bot - (tall ? top : 0) - 12), hr = Math.atan(Math.tan(hv) * room / h);
-      if (fit !== false) camera.position.setLength(Math.max(1.08 / Math.sin(hr * 0.94), 1.08 / Math.sin(hh * 0.86), 1.08 / Math.sin(hv * 0.76)));
+      // (fitted again only if the reader is not closer in than the whole Earth: the time panel growing, as when the evidence lens's bar opens, or a
+      // phone's address bar coming and going, had thrown the reader's close view away, Dec 2026)
+      if (fit !== false) { const len = Math.max(1.08 / Math.sin(hr * 0.94), 1.08 / Math.sin(hh * 0.86), 1.08 / Math.sin(hv * 0.76));
+        if (!fitLen || camera.position.length() >= fitLen * 0.97) camera.position.setLength(len); fitLen = len; }
       const dy = (bot - (tall ? top : 0)) / 2, wide = w / h > 1.25 && w > 760;
       // on a wide screen, a little right of the title; with a card open on the right, between the title's column and the card
       let x = wide ? -Math.round(Math.min(w * 0.06, 110)) : 0;
