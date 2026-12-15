@@ -1594,7 +1594,7 @@ export function Globe3D() {
   // where the reader is, if their browser will say (asked only when they tap; kept on this device with the town, rounded to about a kilometre)
   const [locAsk, setLocAsk] = useState<'' | 'asking' | 'no'>('');
   const askHere = () => { setLocAsk('asking'); navigator.geolocation.getCurrentPosition(p => { setLocAsk(''); const lat = +p.coords.latitude.toFixed(2), lon = +p.coords.longitude.toFixed(2);
-    chooseTown({ name: 'My place' + (nearTown(lat, lon) ? ' (' + nearTown(lat, lon) + ')' : ''), lat, lon }); }, () => setLocAsk('no'), { maximumAge: 600000, timeout: 15000 }); };
+    chooseTown({ name: 'My place' + (nearTown(lat, lon) ? ' (' + nearTown(lat, lon) + ')' : ''), lat, lon }); }, () => setLocAsk('no'), { maximumAge: 0, timeout: 15000 }); };   // (where the reader is now, never a place remembered from earlier)
   const townFrom = (v: string) => { const n = v.trim().toLowerCase(), f = GLOBE.towns.find(([name]) => name.toLowerCase() === n); if (f) chooseTown({ name: f[0], lat: f[1], lon: f[2] }); };
   // the time control: the timeline bar (TimeScrub) or the zooming dial (TimeDial), the reader's choice remembered on the device
   const [bar, setBar] = useState<'scrub' | 'ruler'>(() => { try { return localStorage.getItem(BAR_KEY) === 'ruler' ? 'ruler' : 'scrub'; } catch { return 'scrub'; } });
