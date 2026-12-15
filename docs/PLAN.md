@@ -58,7 +58,14 @@ beside them from 470, twenty million years before the ice: before the forests th
 greatest had reached 40° from the pole for a moment, over 14 of the 24 stones; a great ice sheet lay over North Africa (Le Heron & Dowdeswell 2009,
 verified) and the stones lie across Gondwana, from the Sahara to Arabia and Brazil, so it now reaches 40° from the equator on land over 445.5–444 Ma,
 over 18 of them, the rest beside it in Bolivia, Nova Scotia, Germany and South Africa; its sea ice stays at 44° (to 34° it was a white disc over
-a third of the southern ocean). Next: the Cambrian.
+a third of the southern ocean). Shipped 15 Dec (0829eb6).
+
+**The Cambrian on the living globe** (survey 540–485 Ma): no ice, no land plants, 22–25 °C, salt and a few hot-climate clays in the rocks. All of
+the land was one bare brown, the dry belts and the ground beside the salt too, so nothing on it said what the rocks say. Now dry land with no plants
+(where the sketch would put scrub or desert) is sand: 7–10% of the land, nearly all the salt on land on it (17 of 17 sites at 530), none of the
+clays; and so is the Devonian's dry ground the forest has not reached, so the sand runs on unbroken (10–13% from 470 to 370 Ma, then scrub as the
+plants arrive). This is the last period with heights; before 540 Ma the globe draws the plate model's land flat. Next: the evidence lens, if Evan
+agrees (see 14 Dec).
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
