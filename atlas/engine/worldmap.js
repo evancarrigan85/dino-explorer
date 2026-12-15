@@ -2325,6 +2325,14 @@ void main() {
   }
   /* The seas to draw this frame, or null: the sea over the continents (M: everything inside the
      continents' edges) and the land as mapped for that moment (L). */
+  /* The outlines seaNow(t) will make for this view and does not have yet, as jobs to run one at a time (the living globe's coastJob). */
+  function seaTodo(t) {
+    if (seaFade(t) <= 0 || !SEA.P || hideBox || SEA.st !== 'ready') return [];
+    const c = SEA.cache.get(seaStep(t)); if (!c) return [];
+    const pxPerDeg = proj.scale() * D2R * (mode === 'flat' ? 0.86 : 1);
+    const lod = 0.8 * pxPerDeg <= 1.15 ? 2 : 0.3 * pxPerDeg <= 1.15 ? 1 : 0, tol = [0, 0.3, 0.8][lod];
+    return [c.M, c.L, c.R, c.SP, c.LP, c.LC].filter(x => !x[lod]).map(x => () => { if (!x[lod]) x[lod] = lod ? seaThin(x.raw, tol) : seaSmooth(x.raw); });
+  }
   function seaNow(t) {
     const k = seaFade(t);
     if (k <= 0 || !SEA.P || hideBox) return null;
@@ -4268,6 +4276,108 @@ void main() {
   }
 
   // ── public API ─────────────────────────────────────────────────────
+  // (the living globe's plate-carrée outlines of shapes that do not move — today's landscapes, the ice of a time, its plants, the waters of the
+  // last 20,000 years — kept by width: projected again at every moment they had cost 40–90 ms a build in recorded history)
+  const PW = new WeakMap();
+  const geoPW = (g, w, on) => { let m = PW.get(g); if (!m) PW.set(g, m = new Map()); let p = m.get(w); if (!p) m.set(w, p = on(() => geoP(g))); return p; };
+  // the land, ice and landscapes for the living globe, a piece at a time (globeLayersJob; globeLayers runs it in one go)
+  function* layersJob(t, w, h, cover, tone, cw, withLand) {
+    const keep = proj, mk = (k = 1) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); return c; }, ck = Math.min(1, cw / w);
+    const mkC = () => { const c = mk(ck); c.getContext('2d').setTransform(ck, 0, 0, ck, 0, 0); return c; };   // (drawn in w's coordinates, shrunk)
+    const out = { land: withLand ? mk() : null, ice: null, cover: null };
+    const PJ = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
+    const on = f => { proj = PJ; try { return f(); } finally { proj = keep; } };
+    const flush = g => { g.getImageData(0, 0, 1, 1); };   // (as in coastJob: each piece pays for its own drawing)
+    if (withLand) { const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(on(() => landPath(t, true))); flush(L); yield; }
+    const ice = iceAt(t);
+    if (ice.length) { out.ice = mk(); const I = out.ice.getContext('2d'); for (const x of ice) { I.globalAlpha = x.w; I.fillStyle = '#fff'; I.fill(geoPW(x.s.geo, w, on)); } flush(I); yield; }
+    const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
+    if (cover && cf > 0 && COVER_LV.length) { out.cover = mkC(); const C = out.cover.getContext('2d'); C.globalAlpha = cf;
+      for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoPW(lv.geo, w, on)); } flush(C); yield; }
+    const ivf = tone && IV ? iceVegFade(t) : 0, gsf = tone && GS ? greenFade(t) : 0;
+    if (ivf > 0 || gsf > 0) { out.cover = out.cover || mkC(); const C = out.cover.getContext('2d');
+      // (Ray & Adams leave out their open water and ice, which the map draws for itself; where they have lakes held back by ice, or ice,
+      // that the ice records used here do not (West Siberia), and where their coast and this map's part, the land takes the plants
+      // around it, not the sketch of today's belts: each class is first drawn wider underneath, then filled)
+      if (ivf > 0) { const V = mkC(), X = V.getContext('2d'), ps = IV.map(c => [geoPW(c.geo, w, on), tone(c.col.slice(1))]); X.lineJoin = 'round'; yield;
+        for (const k of [9, 4]) { X.lineWidth = w / 360 * k; for (const [P, col] of ps) { X.strokeStyle = col; X.stroke(P); } flush(X); yield; }
+        for (const [P, col] of ps) { X.fillStyle = col; X.fill(P); } flush(X); yield;
+        C.globalAlpha = 0.85 * ivf; C.drawImage(V, 0, 0, w, h); flush(C); yield; }
+      if (gsf > 0) { const r = w / 360 * 1.05, spr = new Map(), soft = col => { let s = spr.get(col); if (s) return s;
+          s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = tone(col);
+          g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); spr.set(col, s); return s; };
+        for (const [lat, lon, col, wet, edge] of GS.cells) { const p = on(() => proj([lon, lat])); if (!p) continue; const k = gsf * edge / 100;
+          C.globalAlpha = 0.85 * k; C.drawImage(soft(col), p[0] - r, p[1] - r, 2 * r, 2 * r);
+          if (wet) { C.globalAlpha = 0.55 * k * wet / 100; C.drawImage(soft('6fa9a8'), p[0] - r, p[1] - r, 2 * r, 2 * r); } } }
+      C.globalAlpha = 1; }
+    return out;
+  }
+  // the waters for the living globe, a piece at a time (globeWatersJob; globeWaters runs it in one go)
+  function* watersJob(t, w, h, col, sizes) {
+    const rvf = RIVERS ? riverFade(t) : 0, lkf = RIVERS ? lakeFade(t) : 0, mf = RIVERS ? marshFade(t) : 0, pf = RIVERS ? panFade(t) : 0;
+    const past = LAKES.map(k => ({ k, s: k.stages.find(s => t <= s[0] && t >= s[1]) })).filter(x => x.s);
+    const shelf = t <= 3.3 && t > 0 ? shelfRivers(t, seaLevel(t), iceAt(t)) : null;
+    if (!rvf && !past.length && !shelf) return null;
+    const keep = proj, PJ = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
+    const on = f => { proj = PJ; try { return f(); } finally { proj = keep; } };
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const c = cv.getContext('2d'), n = { rivers: 0, shelf: 0, lakes: 0, marsh: 0, salt: 0, past: 0 }, k = w / 4096, lakes = [];
+    const flush = () => { c.getImageData(0, 0, 1, 1); };   // (as in coastJob: each piece pays for its own drawing)
+    const fill = (g, a, style) => { if (!g || !g.coordinates.length || a <= 0) return 0; c.globalAlpha = a; c.fillStyle = style; c.fill(t < 0.02 ? geoPW(g, w, on) : on(() => geoP(carryGeo(g, t)))); flush(); return g.coordinates.length; };
+    const MARSH = typeof WETLANDS_PACKED === 'undefined' ? RIVERS && RIVERS.marsh : wetlands();
+    n.marsh = fill(mf > 0 && MARSH, 0.5 * mf, col.marsh); yield;
+    n.salt = fill(pf > 0 && RIVERS.playas, 0.85 * pf, col.salt); yield;
+    n.lakes = fill(lkf > 0 && RIVERS.lakes, 0.95 * lkf, col.lake); yield;
+    for (const { k: L, s } of past) { const g = L.levels[s[2]].geo; n.past += fill(g, 1, col.lake) ? 1 : 0;
+      let x = 0, y = 0, z = 0; const cg = carryGeo(g, t); for (const q of (cg.type === 'Polygon' ? [cg.coordinates] : cg.coordinates).flatMap(P => P[0])) { const v = toXYZ(q[1], q[0]); x += v[0]; y += v[1]; z += v[2]; }   // (its middle: where its shore's points average)
+      lakes.push({ id: L.id, name: L.name, level: s[2], lon: Math.atan2(y, x) * R2D, lat: Math.atan2(z, Math.hypot(x, y)) * R2D }); yield; }
+    c.lineCap = c.lineJoin = 'round'; c.strokeStyle = col.river;
+    const W0 = [1.7, 1.2, 0.85, 0.65], A0 = [0.95, 0.85, 0.7, 0.55];
+    const stroke = (g, i, a) => { if (!g || !g.coordinates.length || a <= 0) return 0; c.globalAlpha = a; c.lineWidth = Math.max(0.6, W0[i] * k); c.stroke(t < 0.02 ? geoPW(g, w, on) : on(() => geoP(carryGeo(g, t)))); flush(); return g.coordinates.length; };
+    for (let i = 0; i < Math.min(sizes, 4); i++) { n.rivers += stroke(rvf > 0 && RIVERS.lines[i], i, A0[i] * rvf); yield; }
+    if (shelf) for (let i = 0; i < Math.min(sizes, shelf.lines.length); i++) { n.shelf += stroke(shelf.lines[i], i, A0[i]); yield; }
+    c.globalAlpha = 1;
+    return Object.assign(cv, { n, lakes });
+  }
+  // the coast for the living globe, a piece at a time (globeCoastJob; globeCoast runs it in one go)
+  function* coastJob(t, w, h) {
+    const keep = proj, P = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
+    const on = f => { proj = P; try { return f(); } finally { proj = keep; } };
+    // (a canvas draws what it was asked to only when something reads it: reading one pixel after each piece makes that piece pay for itself)
+    const flush = g => { g.getImageData(0, 0, 1, 1); };
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const c = cv.getContext('2d'), L = document.createElement('canvas'); L.width = w; L.height = h;
+    const x = L.getContext('2d'); let atlas = false;
+    const lp = on(() => landPath(t, true)); yield;
+    // the seas' outlines at the detail this width needs, one at a time (seaNow makes any missing in one go: 75 ms at 2,048 wide)
+    for (const f of on(() => seaTodo(t))) { f(); yield; }
+    // the seas of the time, and their land (L) carried now if it will be used, while the projection is this one
+    const sea = t <= MAXT ? on(() => { const o = seaNow(t); if (o && o.snap && (!o.hyb || t >= 23)) void o.L; return o; }) : null; yield;
+    x.fillStyle = '#f00'; x.fill(lp); flush(x); yield;
+    if (sea && sea.snap && sea.hyb) {
+      atlas = true;
+      if (t >= 23) {                                   // the seams: the map's own land within about 0.4° of today's (2 px on this map)
+        const g = document.createElement('canvas'); g.width = w; g.height = h; const G = g.getContext('2d');
+        G.fillStyle = G.strokeStyle = '#000'; G.lineWidth = w / 360 * 0.8; G.lineJoin = 'round'; G.fill(lp); G.stroke(lp);
+        G.globalCompositeOperation = 'source-in'; G.fillStyle = '#f00'; G.fill(sea.L); flush(G); yield;
+        x.drawImage(g, 0, 0);
+      }
+      x.fill(sea.LC); x.fill(sea.LP); flush(x); yield;
+      x.globalCompositeOperation = 'destination-out'; x.fill(sea.SP); x.globalCompositeOperation = 'source-over';
+    } else if (sea && sea.snap) {
+      atlas = true;
+      x.globalCompositeOperation = 'destination-out'; x.fill(sea.M); x.globalCompositeOperation = 'source-over'; flush(x); yield; x.fill(sea.L);
+    }
+    flush(x); yield;
+    c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.drawImage(L, 0, 0);
+    if (atlas) {
+      c.globalCompositeOperation = 'lighter';
+      if (sea.hyb) { c.strokeStyle = '#00f'; c.lineWidth = w / 360 * 2; c.lineJoin = 'round'; c.stroke(sea.SP); c.stroke(sea.LP); }
+      else { c.fillStyle = '#00f'; c.fillRect(0, 0, w, h); }
+      c.globalCompositeOperation = 'source-over';
+    }
+    cv.atlas = atlas; return cv;
+  }
   Object.assign(api, {
     MAXT, TREES_MA, LANDPLANTS_MA, attach, locate, seaLevel,
     // carry any point (a pole, say) with the plate an attached place rides: [lon, lat] at time t, or null
@@ -4304,37 +4414,9 @@ void main() {
        (Ray & Adams 2001) 25,000–15,000 years ago. cw: the landscapes' own width, when smaller than w (they are softened anyway, so
        drawing them smaller costs a quarter as much and looks the same). withLand: false leaves the land out (the living globe takes
        its coast from globeCoast). */
-    globeLayers(t, w, h, cover, tone, cw = w, withLand = true) {
-      const keep = proj, mk = (k = 1) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); return c; }, ck = Math.min(1, cw / w);
-      const mkC = () => { const c = mk(ck); c.getContext('2d').setTransform(ck, 0, 0, ck, 0, 0); return c; };   // (drawn in w's coordinates, shrunk)
-      const out = { land: withLand ? mk() : null, ice: null, cover: null };
-      proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
-      try {
-        if (withLand) { const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(landPath(t, true)); }
-        const ice = iceAt(t);
-        if (ice.length) { out.ice = mk(); const I = out.ice.getContext('2d'); for (const x of ice) { I.globalAlpha = x.w; I.fillStyle = '#fff'; I.fill(geoP(x.s.geo)); } }
-        const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
-        if (cover && cf > 0 && COVER_LV.length) { out.cover = mkC(); const C = out.cover.getContext('2d'); C.globalAlpha = cf;
-          for (const lv of COVER_LV) { if (!cover[lv.m]) continue; C.fillStyle = cover[lv.m]; C.fill(geoP(lv.geo)); } }
-        const ivf = tone && IV ? iceVegFade(t) : 0, gsf = tone && GS ? greenFade(t) : 0;
-        if (ivf > 0 || gsf > 0) { out.cover = out.cover || mkC(); const C = out.cover.getContext('2d');
-          // (Ray & Adams leave out their open water and ice, which the map draws for itself; where they have lakes held back by ice, or ice,
-          // that the ice records used here do not (West Siberia), and where their coast and this map's part, the land takes the plants
-          // around it, not the sketch of today's belts: each class is first drawn wider underneath, then filled)
-          if (ivf > 0) { const V = mkC(), X = V.getContext('2d'), ps = IV.map(c => [geoP(c.geo), tone(c.col.slice(1))]); X.lineJoin = 'round';
-            for (const k of [9, 4]) { X.lineWidth = w / 360 * k; for (const [P, col] of ps) { X.strokeStyle = col; X.stroke(P); } }
-            for (const [P, col] of ps) { X.fillStyle = col; X.fill(P); }
-            C.globalAlpha = 0.85 * ivf; C.drawImage(V, 0, 0, w, h); }
-          if (gsf > 0) { const r = w / 360 * 1.05, spr = new Map(), soft = col => { let s = spr.get(col); if (s) return s;
-              s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = tone(col);
-              g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); spr.set(col, s); return s; };
-            for (const [lat, lon, col, wet, edge] of GS.cells) { const p = proj([lon, lat]); if (!p) continue; const k = gsf * edge / 100;
-              C.globalAlpha = 0.85 * k; C.drawImage(soft(col), p[0] - r, p[1] - r, 2 * r, 2 * r);
-              if (wet) { C.globalAlpha = 0.55 * k * wet / 100; C.drawImage(soft('6fa9a8'), p[0] - r, p[1] - r, 2 * r, 2 * r); } } }
-          C.globalAlpha = 1; }
-      } finally { proj = keep; }
-      return out;
-    },
+    globeLayers(t, w, h, cover, tone, cw = w, withLand = true) { const j = layersJob(t, w, h, cover, tone, cw, withLand); let r; do r = j.next(); while (!r.done); return r.value; },
+    // (the same, a piece at a time, as globeCoastJob)
+    globeLayersJob: (t, w, h, cover, tone, cw = w, withLand = true) => layersJob(t, w, h, cover, tone, cw, withLand),
     /* globeCoast(t, w, h): the coast exactly as this map draws it, for the living globe, so the two never disagree: today's coasts
        carried on their plates with what the map of the time changes cut in (seaPatches: its seas over today's land, its land over
        today's sea, its land beside plate boundaries, and from 23 Ma the seams young seas open), or before 405 Ma the map's own land
@@ -4342,36 +4424,19 @@ void main() {
        red, the land, its edge antialiased; blue, where the coast is the map of the time's and not today's, about a degree either
        side of it (the living globe paints small bays and headlands there, and says so); green is left for the globe's own use.
        .atlas: whether the map of the time is in it (about 540 to 4 million years ago); before and after, today's coasts alone. */
-    globeCoast(t, w, h) {
-      const keep = proj, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const c = cv.getContext('2d'), L = document.createElement('canvas'); L.width = w; L.height = h;
-      const x = L.getContext('2d'); let atlas = false;
-      proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
-      try {
-        const lp = landPath(t, true), sea = t <= MAXT ? seaNow(t) : null;
-        x.fillStyle = '#f00'; x.fill(lp);
-        if (sea && sea.snap && sea.hyb) {
-          atlas = true;
-          if (t >= 23) {                                   // the seams: the map's own land within about 0.4° of today's (2 px on this map)
-            const g = document.createElement('canvas'); g.width = w; g.height = h; const G = g.getContext('2d');
-            G.fillStyle = G.strokeStyle = '#000'; G.lineWidth = w / 360 * 0.8; G.lineJoin = 'round'; G.fill(lp); G.stroke(lp);
-            G.globalCompositeOperation = 'source-in'; G.fillStyle = '#f00'; G.fill(sea.L); x.drawImage(g, 0, 0);
-          }
-          x.fill(sea.LC); x.fill(sea.LP);
-          x.globalCompositeOperation = 'destination-out'; x.fill(sea.SP); x.globalCompositeOperation = 'source-over';
-        } else if (sea && sea.snap) {
-          atlas = true;
-          x.globalCompositeOperation = 'destination-out'; x.fill(sea.M); x.globalCompositeOperation = 'source-over'; x.fill(sea.L);
-        }
-        c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.drawImage(L, 0, 0);
-        if (atlas) {
-          c.globalCompositeOperation = 'lighter';
-          if (sea.hyb) { c.strokeStyle = '#00f'; c.lineWidth = w / 360 * 2; c.lineJoin = 'round'; c.stroke(sea.SP); c.stroke(sea.LP); }
-          else { c.fillStyle = '#00f'; c.fillRect(0, 0, w, h); }
-          c.globalCompositeOperation = 'source-over';
-        }
-      } finally { proj = keep; }
-      cv.atlas = atlas; return cv;
+    globeCoast(t, w, h) { const j = coastJob(t, w, h); let r; do r = j.next(); while (!r.done); return r.value; },
+    /* globeCoastJob(t, w, h): the same, a piece at a time — a generator; at each yield the living globe may draw a frame (made in one go it
+       held the page 120–230 ms, longer on a phone, at every step of ▶). The projection is swapped only inside a piece, so nothing that
+       runs between pieces sees it. Returns the canvas. */
+    globeCoastJob: (t, w, h) => coastJob(t, w, h),
+    /* seaWant(t): for the living globe, which makes its moments a piece at a time. True when the map of the seas for time t is traced,
+       or none is needed, or there is no worker to trace it (then the coast traces it on the spot); otherwise it is asked of the
+       background worker (started now if need be), and false until it arrives, so the page never traces it itself. */
+    seaWant(t) {
+      if (t > MAXT || seaFade(t) <= 0 || !SEA.P || SEA.st !== 'ready') return true;
+      const st = seaStep(t); if (SEA.cache.has(st)) return true;
+      if (!seaWorker()) return true;
+      SW.want = st; seaNext(); return false;
     },
     /* globeWaters(t, w, h, col): the waters this map draws at time t, for the living globe, each carried on the plate under it
        (carryGeo): today's rivers back to 3 million years ago, biggest first (scale: line width in pixels, 1 for a canvas 4,096 wide;
@@ -4380,32 +4445,9 @@ void main() {
        Lahontan, the Chotts). col: river, lake, marsh, salt → CSS colour. One canvas in plate carrée (w × h, longitude −180° at the
        left), or null when this moment has none; .lakes: the lakes of the past drawn, with where their middles lay; .n: how many
        pieces of each kind were drawn. */
-    globeWaters(t, w, h, col, sizes = 3) {
-      const rvf = RIVERS ? riverFade(t) : 0, lkf = RIVERS ? lakeFade(t) : 0, mf = RIVERS ? marshFade(t) : 0, pf = RIVERS ? panFade(t) : 0;
-      const past = LAKES.map(k => ({ k, s: k.stages.find(s => t <= s[0] && t >= s[1]) })).filter(x => x.s);
-      const shelf = t <= 3.3 && t > 0 ? shelfRivers(t, seaLevel(t), iceAt(t)) : null;
-      if (!rvf && !past.length && !shelf) return null;
-      const keep = proj, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const c = cv.getContext('2d'), n = { rivers: 0, shelf: 0, lakes: 0, marsh: 0, salt: 0, past: 0 }, k = w / 4096, lakes = [];
-      proj = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
-      try {
-        const fill = (g, a, style) => { if (!g || !g.coordinates.length || a <= 0) return 0; c.globalAlpha = a; c.fillStyle = style; c.fill(geoP(carryGeo(g, t))); return g.coordinates.length; };
-        const MARSH = typeof WETLANDS_PACKED === 'undefined' ? RIVERS && RIVERS.marsh : wetlands();
-        n.marsh = fill(mf > 0 && MARSH, 0.5 * mf, col.marsh);
-        n.salt = fill(pf > 0 && RIVERS.playas, 0.85 * pf, col.salt);
-        n.lakes = fill(lkf > 0 && RIVERS.lakes, 0.95 * lkf, col.lake);
-        for (const { k: L, s } of past) { const g = L.levels[s[2]].geo; n.past += fill(g, 1, col.lake) ? 1 : 0;
-          let x = 0, y = 0, z = 0; const cg = carryGeo(g, t); for (const q of (cg.type === 'Polygon' ? [cg.coordinates] : cg.coordinates).flatMap(P => P[0])) { const v = toXYZ(q[1], q[0]); x += v[0]; y += v[1]; z += v[2]; }   // (its middle: where its shore's points average)
-          lakes.push({ id: L.id, name: L.name, level: s[2], lon: Math.atan2(y, x) * R2D, lat: Math.atan2(z, Math.hypot(x, y)) * R2D }); }
-        c.lineCap = c.lineJoin = 'round'; c.strokeStyle = col.river;
-        const W0 = [1.7, 1.2, 0.85, 0.65], A0 = [0.95, 0.85, 0.7, 0.55];
-        const stroke = (g, i, a) => { if (!g || !g.coordinates.length || a <= 0) return 0; c.globalAlpha = a; c.lineWidth = Math.max(0.6, W0[i] * k); c.stroke(geoP(carryGeo(g, t))); return g.coordinates.length; };
-        for (let i = 0; i < Math.min(sizes, 4); i++) n.rivers += stroke(rvf > 0 && RIVERS.lines[i], i, A0[i] * rvf);
-        if (shelf) shelf.lines.forEach((g, i) => { if (i < sizes) n.shelf += stroke(g, i, A0[i]); });
-      } finally { proj = keep; }
-      c.globalAlpha = 1;
-      return Object.assign(cv, { n, lakes });
-    },
+    globeWaters(t, w, h, col, sizes = 3) { const j = watersJob(t, w, h, col, sizes); let r; do r = j.next(); while (!r.done); return r.value; },
+    // (the same, a piece at a time, as globeCoastJob: one kind of water, one size of river, one lake of the past a piece)
+    globeWatersJob: (t, w, h, col, sizes = 3) => watersJob(t, w, h, col, sizes),
     /* globeRegions(cv, regions): the empires and kingdoms of a moment (the app's sketches, data_history.js) painted onto a plate-carrée canvas
        (longitude −180…180 across, latitude 90…−90 down), washed as this map washes them: each in its colour, with a dashed edge. regions:
        [{ polys: [[[lat, lon], ...], ...], color }]. Nothing here moves on its plate: in 5,000 years the plates move less than a line's width. */
