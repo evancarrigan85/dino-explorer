@@ -473,6 +473,22 @@ srv.listen(0, '127.0.0.1', async () => {
         return Object.assign(out, { cap436: W.globeDeep(436).caps.s, cap431: W.globeDeep(431).caps.s }); }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
       ok('the living globe’s Silurian: the cap holds through the Llandovery and is gone by 431; before the forests no land flicks to tundra for a dip of the temperature curve',
         !!sil && sil.cap436 >= 25 && sil.cap431 === 0 && Object.values(sil.tu).every(v => v < 0.03), JSON.stringify(sil));
+      // the Ordovician: the first land plants (spores from 470 Ma, Rubinstein et al. 2010) spread over the wet coasts in patches over thirty million
+      // years, where the land had been bare until about 458 and then half of it low green within a few million years; no tundra beside the stones
+      // ice left before the age had ice (they had made it from 470, twenty million years early); and the cap at its greatest about 445 Ma (a great
+      // ice sheet over North Africa, Le Heron & Dowdeswell 2009) reaches 40° from the equator, over 18 of the 24 stones (it had reached 14)
+      const ord = await p.waitForFunction(() => { const W = window.WorldMap, out = { moss: {}, tu: {} };
+        for (const t of [466, 458, 450, 440]) { const c = W.globeCells(t); if (!c) return null; let land = 0, mo = 0, tu = 0;
+          for (let i = 0; i < c.n; i++) { const k = c.look[i]; if (!k || /^(shallow|shelf|deep)$/.test(k)) continue; land++; if (k === 'moss') mo++; if (k === 'tundra') tu++; }
+          out.moss[t] = +(mo / land).toFixed(3); out.tu[t] = +(tu / land).toFixed(3); }
+        const caps = W.globeDeep(445).caps; let n = 0, inCap = 0;
+        for (let j = 0; j < ROCKS.length; j += 5) { if (ROCKS[j] !== 3 || !(ROCKS[j + 3] >= 445 && ROCKS[j + 4] <= 445)) continue;
+          const q = W.locate(W.attach(ROCKS[j + 1] * ROCK_CELL, ROCKS[j + 2] * ROCK_CELL, 445), 445); if (!q) continue; n++; if (90 + q[1] < caps.s) inCap++; }
+        return Object.assign(out, { cap: caps.s, ss: caps.ss, n, inCap, first: W.LANDPLANTS_MA }); }, null, { timeout: 240000 }).then(h => h.jsonValue(), () => null);
+      const firstPlants = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'content', 'eras.json'), 'utf8')).things.find(x => x.id === 'landplants').first;
+      ok('the living globe’s Ordovician: the first land plants spread over the wet coasts from their oldest spores over thirty million years; no tundra before the ice; the cap at its greatest over most of the stones the ice left',
+        !!ord && ord.first === firstPlants && ord.moss[466] < 0.01 && ord.moss[458] > 0.02 && ord.moss[458] < 0.2 && ord.moss[450] > 0.2 && ord.moss[450] < 0.45 && ord.moss[440] > 0.4
+        && ord.tu[466] === 0 && ord.tu[458] === 0 && ord.cap >= 48 && ord.n >= 20 && ord.inCap >= 18, JSON.stringify(ord));
       // the atlas's names and places on their plates: the continents and oceans of the time, the asteroid's crater turned to, its card and papers
       const nm = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.shown.includes('Chicxulub impact') && m; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => p.evaluate(() => window.__globe3d.marks()));
       ok('the living globe names the land and seas of the time and turns to the asteroid’s crater, where it lay then', nm.names.includes('North America') && nm.names.includes('Tethys Sea') && nm.places.includes('Chicxulub impact') && nm.shown.includes('Chicxulub impact') && nm.shown.includes('North America'), JSON.stringify({ names: nm.names, shown: nm.shown }));
@@ -885,7 +901,8 @@ srv.listen(0, '127.0.0.1', async () => {
         && c400.TREES === firstTrees && jg.low > 20 && jg.green >= 0.6 * jg.low
         && jg.pole.every(h => h > -200) && Math.max(...jg.pole) - Math.min(...jg.pole) < 60 && /the colours of the land lean on them/.test(rAbout) && /forests reach the poles/.test(rAbout)
         && /In the Permian the cap follows the stones/.test(rAbout) && /Montañez & Poulsen 2013/.test(rAbout) && /Fielding et al\. 2008/.test(rAbout)
-        && /approximate extents\. In the Silurian the cold that began late in the Ordovician lasted on/.test(rAbout) && /Grahn & Caputo 1992/.test(rAbout) && /Finnegan et al\. 2011/.test(rAbout) && /At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
+        && /approximate extents\. At the end of the Ordovician, about 445 million years ago, a great ice sheet lay over North Africa/.test(rAbout) && /Le Heron & Dowdeswell 2009/.test(rAbout)
+        && /The first land plants/.test(rAbout) && /Rubinstein et al\. 2010/.test(rAbout) && /In the Silurian the cold that began late in the Ordovician lasted on/.test(rAbout) && /Grahn & Caputo 1992/.test(rAbout) && /Finnegan et al\. 2011/.test(rAbout) && /At the end of the Devonian/.test(rAbout) && /Algeo & Scheckler 1998/.test(rAbout) && /The first forests grew on wet lowlands/.test(rAbout) && /Isaacson et al\. 2008/.test(rAbout) && /the low ground beside it is swamp/.test(rAbout),
         JSON.stringify({ j, c300, c400, firstTrees, jg }));
       // the age of Pangaea (Kutzbach & Gallimore 1989: dry, all year or for part of it, everywhere but its eastern coasts, its tropical western
       // coast and beyond 40°): 230 million years ago the land within 12° of the equator is no longer mostly rainforest (it was 60%, Dec 2026); across

@@ -48,7 +48,16 @@ late Ordovician lasted into the Early Silurian (Finnegan et al. 2011, now also f
 had drawn no cold at all until the greening passed its threshold on the coasts about 432 Ma, so at 430 14% of the land flicked to tundra for one dip
 of the temperature curve, while the Hirnantian, 7 °C colder, had none: before the forests cold ground is now tundra only beside the stones the ice
 left (1% of the land through the Silurian). The hex map's climate line said “no plants on land yet” on every bare tile, the Devonian's uplands
-too; now only before 470 Ma. Next: the Ordovician.
+too; now only before 470 Ma. Shipped 15 Dec.
+
+**The Ordovician on the living globe** (survey 484–440 Ma): the land had been bare until the greening passed a threshold on the coasts about 458 Ma
+and then half of it low green within a few million years; the first land plants are known from spores of about 470 Ma (Rubinstein et al. 2010,
+the guardrail `landplants`, now also for `m:landcover`), so they now spread over the wet coasts in patches over thirty million years (1% of the land
+at 462, 7% at 458, 33% at 450, 51% at 440). The climate rocks' stones left by ice of 470–444 Ma, almost all from the Hirnantian, had made tundra
+beside them from 470, twenty million years before the ice: before the forests they now make it only while the age has ice. The cap at its
+greatest had reached 40° from the pole for a moment, over 14 of the 24 stones; a great ice sheet lay over North Africa (Le Heron & Dowdeswell 2009,
+verified) and the stones lie across Gondwana, from the Sahara to Arabia and Brazil, so it now reaches 40° from the equator over 445.5–444 Ma, over
+18 of them, the rest beside it in Bolivia, Nova Scotia, Germany and South Africa. Next: the Cambrian.
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;
