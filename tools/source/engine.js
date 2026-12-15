@@ -1307,12 +1307,22 @@ void main() {
   // ~650–635 Ma), the end-Ordovician (Hirnantian) ice age, the Late
   // Paleozoic Ice Age (~335–260 Ma) and the Cenozoic icehouse (Antarctic
   // ice from ~34 Ma, northern ice from ~2.6 Ma). Extents are approximate.
+  // The Permian follows the climate rocks (Boucot, Chen & Scotese 2013): in
+  // 299–290 Ma stones left by ice lie all over southern Gondwana; in 290–252
+  // only in Australia, a corner of Antarctica and the far north, while coal
+  // (the Glossopteris swamps) covers the ground the ice had left. Not one great
+  // ice sheet but moderate ones from several centres (Montañez & Poulsen 2013);
+  // in eastern Australia glaciers came and went until about 260 Ma (Fielding et
+  // al. 2008), 20–30° from the pole, where a cap round the pole cannot put
+  // them: so no land cap after 290, and sea ice in the far south, shrinking,
+  // until 260. The cap of the time had 67 of the 188 coal sites of 290–252 Ma
+  // under ice at 286 Ma (Dec 2026).
   const ICE = [
     [720, 0, 0, 0, 0], [718, 20, 20, 30, 30], [716, 90, 90, 90, 90], [661, 90, 90, 90, 90], [659, 12, 12, 20, 20],
     [652, 10, 10, 15, 15], [649, 90, 90, 90, 90], [636, 90, 90, 90, 90], [634, 8, 8, 12, 12], [630, 0, 0, 0, 0],
     [456, 0, 0, 0, 0], [448, 20, 0, 26, 0], [444.5, 40, 0, 46, 0], [442, 30, 0, 36, 0], [436, 14, 0, 20, 0], [428, 0, 0, 0, 0],
     [366, 0, 0, 0, 0], [360, 14, 0, 20, 0], [352, 10, 0, 16, 0], [340, 14, 0, 20, 0], [325, 30, 0, 36, 0], [305, 42, 0, 47, 0],
-    [296, 47, 0, 52, 0], [288, 42, 0, 48, 0], [278, 28, 0, 34, 0], [268, 16, 0, 22, 0], [258, 0, 0, 0, 0],
+    [296, 47, 0, 52, 0], [292, 38, 0, 44, 0], [290, 0, 0, 28, 0], [278, 0, 0, 20, 0], [268, 0, 0, 12, 0], [260, 0, 0, 0, 0],
     [35, 0, 0, 0, 0], [33.5, 19, 0, 23, 0], [26, 17, 0, 21, 0], [15, 19, 0, 23, 0], [13, 24, 0, 27, 0],
     [3.2, 26, 0, 28, 6], [2.6, 26, 0, 30, 14], [0.02, 26, 0, 31, 18], [0, 26, 0, 28, 12],
   ];
@@ -2231,8 +2241,8 @@ void main() {
       if (ge < 0.35) cls = ge > 0.12 && coast > 0.5 ? 'moss' : 'bare';
       else if (d > 0.62) cls = 'desert';
       else if (d > 0.38) cls = Bm.grass > 0.5 ? 'grassland' : 'scrub';
-      else if (rIce > 0.45 && rIce > rHot) cls = 'tundra';
-      else if (cold > 0.55 && rHot < 0.5) cls = Bm.icy > 0.5 ? 'tundra' : 'boreal';
+      else if (rIce > 0.45 && rIce > rHot && rIce > rWet) cls = 'tundra';     // the nearer of ice-dropped stones and coal weighs more, as salt and coal
+      else if (cold > 0.55 && rHot < 0.5) cls = Bm.icy > 0.5 && rWet < 0.5 ? 'tundra' : 'boreal';   // coal in the cold: peat under forest (Glossopteris), not tundra
       else if ((cold > 0.2 || a > 48) && rHot < 0.5) cls = 'boreal';
       else if (wetT > 0.5) cls = Bm.lush && e < 300 ? 'swamp' : 'rainforest';
       else cls = 'forest';

@@ -313,6 +313,19 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   ok('rocks: at 300 million years coal lies near the equator and glacial rubble far to the south — the coal forests and the southern ice', await p.evaluate(() => { const at = t => { const o = []; for (let i = 0; i < ROCKS.length; i += 5) if (t <= ROCKS[i + 3] && t >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, t), t); if (ll) o.push([ROCKS[i], ll[1]]); } return o; };
     const r = at(300), coal = r.filter(x => x[0] === 0).map(x => Math.abs(x[1])), ice = r.filter(x => x[0] === 3).map(x => x[1]), mean = a => a.reduce((s, x) => s + x, 0) / a.length;
     return coal.length > 30 && ice.length > 3 && mean(coal) < 25 && mean(ice) < -35; }));
+  // the Permian's southern ice follows those rocks (Montañez & Poulsen 2013; Fielding et al. 2008): the cap at its greatest about 296 million
+  // years ago covers most of the stones ice left in 299–290 Ma; by 288 it is gone, so none of the coal of 290–252 Ma (the Glossopteris swamps
+  // on the ground the ice had left) lies under it, as 67 of 188 did at 286 before; sea ice in the far south stands in for eastern Australia's
+  // glaciers until 260
+  ok('ice: the Permian cap follows the climate rocks — over the stones left by ice at 296 Ma, gone by 288 so no coal lies under it; sea ice in the far south until 260, cited',
+    await p.evaluate(() => { const at = t => { const o = []; for (let i = 0; i < ROCKS.length; i += 5) if (t <= ROCKS[i + 3] && t >= ROCKS[i + 4]) { const ll = WorldMap.locate(WorldMap.attach(ROCKS[i + 1] * ROCK_CELL, ROCKS[i + 2] * ROCK_CELL, t), t); if (ll) o.push([ROCKS[i], ll[1]]); } return o; };
+      const cap = t => WorldMap.globeDeep(t).caps, inCap = (r, k, t) => r.filter(x => x[0] === k && 90 + x[1] < cap(t).s).length;
+      const r296 = at(296), g296 = r296.filter(x => x[0] === 3).length, r286 = at(286), c286 = r286.filter(x => x[0] === 0).length;
+      const o = { g296, in296: inCap(r296, 3, 296), c286, in286: inCap(r286, 0, 286), cap286: cap(286), cap262: cap(262), cap258: cap(258) };
+      window.__permIce = o;
+      return g296 > 50 && o.in296 >= 0.75 * g296 && c286 > 150 && o.in286 === 0 && o.cap286.s === 0 && o.cap286.ss > 15 && o.cap262.ss > 0 && o.cap258.ss === 0
+        && ['montanez2013', 'fielding2008'].every(k => (SRCMAP['m:ice'] || []).includes(k)) && /In the Permian/.test(document.getElementById('mapAbout').innerText); }),
+    await p.evaluate(() => JSON.stringify(window.__permIce)));
   // animals arrive and leave
   ok('markers: the map notices arrivals and departures, and a crowded spot shows how many more are there', await p.evaluate(() => { const src = WorldMap.setLayers.toString(); return /born\[m\.key\]/.test(src) && /ghosts\.push/.test(src); }));
   // the front door, rivers, and the second batch of animals

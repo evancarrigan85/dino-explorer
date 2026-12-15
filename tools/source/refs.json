@@ -9583,7 +9583,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"n:lpia"
+"n:lpia",
+"m:ice"
 ],
 "first": "",
 "title_expected": "The Late Paleozoic Ice Age: An Evolving Paradigm"
@@ -12975,5 +12976,23 @@
 ],
 "first": "",
 "title_expected": "Pangaean climates: Megamonsoons of the megacontinent"
+},
+"fielding2008": {
+"doi": "10.1144/0016-76492007-036",
+"title": "Stratigraphic imprint of the Late Palaeozoic Ice Age in eastern Australia: a record of alternating glacial and nonglacial climate regime",
+"journal": "Journal of the Geological Society",
+"year": 2008,
+"authors": [
+"FIELDING",
+"FRANK",
+"BIRGENHEIER",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:ice"
+],
+"first": "",
+"title_expected": "Stratigraphic imprint of the Late Palaeozoic Ice Age in eastern Australia: a record of alternating glacial and nonglacial climate regime"
 }
 }
