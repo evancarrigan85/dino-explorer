@@ -772,3 +772,14 @@ fielding2008 | Fielding | 2008 | Stratigraphic imprint of the Late Palaeozoic Ic
 isaacson2008 | Isaacson | 2008 | Late Devonian–earliest Mississippian glaciation in Gondwanaland and its biogeographic consequences | m:ice
 grahn1992 | Grahn | 1992 | Early Silurian glaciations in Brazil | m:ice
 leheron2009 | Le Heron | 2009 | Calculating ice volumes and ice flux to constrain the dimensions of a 440 Ma North African ice sheet | m:ice
+dziewonski1981 | Dziewonski | 1981 | Preliminary reference Earth model | m:inside | 10.1016/0031-9201(81)90046-7
+oldham1906 | Oldham | 1906 | The constitution of the interior of the Earth, as revealed by earthquakes | m:inside
+herak2007 | Herak | 2007 | Andrija Mohorovičić (1857–1936): On the occasion of the 150th anniversary of his birth | m:inside
+kolblebert2001 | Kölbl-Ebert | 2001 | Inge Lehmann's paper: "P'" (1936) | m:inside
+jeffreys1926 | Jeffreys | 1926 | The rigidity of the Earth's central core | m:inside
+kozlovsky1984 | Kozlovsky | 1984 | The world's deepest well | m:inside
+mooney1998 | Mooney | 1998 | CRUST 5.1: A global crustal model at 5° × 5° | m:inside
+airy1855 | Airy | 1855 | On the computation of the effect of the attraction of mountain-masses, as disturbing the apparent astronomical latitude of stations in geodetic surveys | m:inside
+barrell1914 | Barrell | 1914 | The strength of the Earth's crust | m:inside
+biggin2015 | Biggin | 2015 | Palaeomagnetic field intensity variations suggest Mesoproterozoic inner-core nucleation | m:inside
+bono2019 | Bono | 2019 | Young inner core inferred from Ediacaran ultra-low geomagnetic field intensity | m:inside

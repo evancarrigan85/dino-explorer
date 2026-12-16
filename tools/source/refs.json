@@ -13047,5 +13047,180 @@
 ],
 "first": "",
 "title_expected": "Calculating ice volumes and ice flux to constrain the dimensions of a 440 Ma North African ice sheet"
+},
+"dziewonski1981": {
+"doi": "10.1016/0031-9201(81)90046-7",
+"title": "Preliminary reference Earth model",
+"journal": "Physics of the Earth and Planetary Interiors",
+"year": 1981,
+"authors": [
+"Dziewonski",
+"Anderson"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Preliminary reference Earth model"
+},
+"oldham1906": {
+"doi": "10.1144/gsl.jgs.1906.062.01-04.21",
+"title": "The Constitution of the Interior of the Earth, as Revealed by Earthquakes",
+"journal": "Quarterly Journal of the Geological Society of London",
+"year": 1906,
+"authors": [
+"Oldham"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "The constitution of the interior of the Earth, as revealed by earthquakes"
+},
+"herak2007": {
+"doi": "10.1785/gssrl.78.6.671",
+"title": "Andrija Mohorovicic (1857-1936)--On the occasion of the 150th anniversary of his birth",
+"journal": "Seismological  Research Letters",
+"year": 2007,
+"authors": [
+"Herak",
+"Herak"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Andrija Mohorovičić (1857–1936): On the occasion of the 150th anniversary of his birth"
+},
+"kolblebert2001": {
+"doi": "10.18814/epiiugs/2001/v24i4/007",
+"title": "Inge Lehmann's paper: “P'”(1936)",
+"journal": "Episodes",
+"year": 2001,
+"authors": [
+"Kölbl-Ebert"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Inge Lehmann's paper: \"P'\" (1936)"
+},
+"jeffreys1926": {
+"doi": "10.1111/j.1365-246x.1926.tb05385.x",
+"title": "The Rigidity of the Earth's Central Core.",
+"journal": "Geophysical Journal International",
+"year": 1926,
+"authors": [
+"Jeffreys"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "The rigidity of the Earth's central core"
+},
+"kozlovsky1984": {
+"doi": "10.1038/scientificamerican1284-98",
+"title": "The World's Deepest Well",
+"journal": "Scientific American",
+"year": 1984,
+"authors": [
+"Kozlovsky"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "The world's deepest well"
+},
+"mooney1998": {
+"doi": "10.1029/97jb02122",
+"title": "CRUST 5.1: A global crustal model at 5° × 5°",
+"journal": "Journal of Geophysical Research: Solid Earth",
+"year": 1998,
+"authors": [
+"Mooney",
+"Laske",
+"Masters"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "CRUST 5.1: A global crustal model at 5° × 5°"
+},
+"airy1855": {
+"doi": "10.1098/rstl.1855.0003",
+"title": "On the computation of the effect of the attraction of mountain-masses, as disturbing the apparent astronomical latitude of stations in geodetic surveys",
+"journal": "Philosophical Transactions of the Royal Society of London",
+"year": 1855,
+"authors": [
+"Airy"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "On the computation of the effect of the attraction of mountain-masses, as disturbing the apparent astronomical latitude of stations in geodetic surveys"
+},
+"barrell1914": {
+"doi": "10.1086/622189",
+"title": "The Strength of the Earth's Crust",
+"journal": "The Journal of Geology",
+"year": 1914,
+"authors": [
+"Barrell"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "The strength of the Earth's crust"
+},
+"biggin2015": {
+"doi": "10.1038/nature15523",
+"title": "Palaeomagnetic field intensity variations suggest Mesoproterozoic inner-core nucleation",
+"journal": "Nature",
+"year": 2015,
+"authors": [
+"Biggin",
+"Piispa",
+"Pesonen",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Palaeomagnetic field intensity variations suggest Mesoproterozoic inner-core nucleation"
+},
+"bono2019": {
+"doi": "10.1038/s41561-018-0288-0",
+"title": "Young inner core inferred from Ediacaran ultra-low geomagnetic field intensity",
+"journal": "Nature Geoscience",
+"year": 2019,
+"authors": [
+"Bono",
+"Tarduno",
+"Nimmo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Young inner core inferred from Ediacaran ultra-low geomagnetic field intensity"
 }
 }

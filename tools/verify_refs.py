@@ -28,7 +28,9 @@ SMALL = {'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'o
 def clean_title(t):
     """Registry titles as people should read them: markup out (leaving a space where an italic
     name was glued to its neighbours), whitespace collapsed, old article numbers and shouting removed."""
-    t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t or '')).strip()
+    # (Windows' curly quotes and dashes, stored by a few registry records as the control characters that share their numbers)
+    t = (t or '').translate({0x91: '‘', 0x92: '’', 0x93: '“', 0x94: '”', 0x96: '–', 0x97: '—'})
+    t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).strip()
     t = re.sub(r'\s+([,.;:?!])', r'\1', t)
     t = re.sub(r'^[IVXLCDM]+\.\s+', '', t)
     if t.isupper():
