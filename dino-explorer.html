@@ -9331,7 +9331,10 @@ void main() {
     if (sea && sea.snap) {
       reach = document.createElement('canvas'); reach.width = w; reach.height = h; const r = reach.getContext('2d');
       r.globalAlpha = sea.k; r.fillStyle = '#fff'; r.fill(sea.R); flush(r); yield;
-      for (const [sx, sy, sr] of on(() => fossilAt(t, true))) {
+      // each spot SPOT_DEG of the Earth's surface in radius (fossilAt's own radius is measured along a direction the plates may have
+      // turned east–west, already stretched by the sheet; stretched again it reached ~300 km, over the Siberian Traps at 252 Ma)
+      const sr = SPOT_DEG * h / 180;
+      for (const [sx, sy] of on(() => fossilAt(t, true))) {
         const lat = 90 - sy / h * 180, k = 1 / Math.max(0.1, Math.cos(lat * D2R));   // (plate carrée stretches a spot east–west by 1 / cos(latitude))
         for (const ox of [0, -w, w]) { const x0 = sx + ox; if (x0 + sr * k < 0 || x0 - sr * k > w) continue;
           r.save(); r.translate(x0, sy); r.scale(k, 1);

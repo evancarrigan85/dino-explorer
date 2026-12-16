@@ -67,7 +67,8 @@ for c in C.values():
         elif truth[k]: landAsSea += 1
         else: seaAsLand += 1
         # relief: the picture's texture over the maps' mountains against over their plains, on land, away from the poles
-        if truth[k] and d and p.get('h') is not None and abs(p['plat']) <= 60:
+        # (ground drawn as itself: the ripples of the sea at times are a map symbol, not relief, so they count on neither side)
+        if truth[k] and p['drawn'] == 'l' and p.get('h') is not None and abs(p['plat']) <= 60:
             v = texture(img, p['x'], p['y'])
             if v is not None:
                 if p['h'] > 1500: tex['high'].append(v)
