@@ -476,6 +476,13 @@ builds, passes the checks and has been looked at.
   tenth); letting go at full speed within a few pixels of a painting, eruption or impact settles on it; a bubble names the moment, its period, the
   hour of Earth's history as one day (`dayClock`) and the painting near it (`painted/thumbs/`, from `tools/build_thumbs.py`; check.cjs holds each
   under 40 kB); what has not happened yet is dimmed; keys: ←/→, Shift for fine, Page Up/Down a chapter, Home/End.
+  **The names under the bar zoom it** (Evan, 16 Dec 2026, of the classic view's range chips: “select the different periods to quickly change the
+  range of the slider? That's convenient”): each is a button (`.ts-name`); a tap makes the bar that stretch (`path`, the zoom's levels; `partsOf`:
+  all of time → the six stretches → the Precambrian's eons, the Proterozoic's eras, the Paleozoic's and Mesozoic's periods, the Age of Mammals'
+  epochs, the Ice Age's and the Holocene's ages → a period's epochs, from `content/timescale.json`, the classic's `DIVS` exported, ICS 2024,
+  Cohen et al. 2013 cited in the bar's “?”); the zoom is a window on the same stretched bar (`uIn`/`tIn`), so it glides (the morph) and nothing
+  jumps; “‹” (`.ts-up`, its words where they leave every name room) goes back up, as does Escape; the moment stays if it lies inside, else goes
+  to the middle; moved outside by any other way, the bar zooms out until it fits; the true-scale bar is never zoomed; keys work inside a zoom.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
   life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
