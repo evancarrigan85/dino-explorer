@@ -8,7 +8,7 @@
 // light. No clouds: nothing says where they were.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GlobeControls } from './globeControls';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
@@ -1171,8 +1171,10 @@ export function Globe3D() {
     el.appendChild(renderer.domElement); renderer.domElement.className = 'g3-canvas'; ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy()); BIG = !phone && renderer.capabilities.maxTextureSize >= 8192;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     camera.position.set(0, 0.35, 4.3);
-    const controls = new OrbitControls(camera, renderer.domElement);
-    Object.assign(controls, { enablePan: false, enableDamping: true, dampingFactor: 0.07, rotateSpeed: 0.45, zoomSpeed: 0.7, minDistance: 1.35, maxDistance: 14 });
+    // (the hand holds the Earth: the point under it stays under it, a flick glides on and slows, a pinch or wheel comes closer about the point under it;
+    // globeControls.ts says why it replaced OrbitControls, whose damping left the globe trailing behind the hand)
+    const controls = new GlobeControls(camera, renderer.domElement);
+    Object.assign(controls, { minDistance: 1.35, maxDistance: 14 });
     controls.autoRotate = !reduceMotion(); controls.autoRotateSpeed = 0.35;
     const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
     const flat = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); flat.needsUpdate = true;   // relief: no change
@@ -1547,6 +1549,20 @@ export function Globe3D() {
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
     let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0;
     let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
+    // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
+    // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
+    // drawn sharper, up to the still picture's own (then nothing changes when the hand stops). While it moves the belts' patches are left out (a
+    // fifth of the ground's work; at a moving frame's size they are a pixel or less)
+    // (what this device managed is remembered on it, so the next visit's first turn starts there: beforeus.globe3d.pr)
+    const PR_MIN = Math.max(0.5, PR_FULL * 0.35), PR_KEY = 'beforeus.globe3d.pr', FPS = { ema: 0, min: 1e9, n: 0, prev: 0 };
+    let prMove = (() => { try { const v = +(localStorage.getItem(PR_KEY) || 0); return v >= PR_MIN && v <= PR_FULL ? v : PR_MOVE; } catch { return PR_MOVE; } })(), crispSet = 1;
+    const pace = (now: number) => { const iv = now - FPS.prev; FPS.prev = now; if (iv <= 2 || iv > 250) return;
+      FPS.min = Math.min(FPS.min, Math.max(6.5, iv)); FPS.ema = FPS.ema ? FPS.ema * 0.8 + iv * 0.2 : iv; if (++FPS.n < 8) return; FPS.n = 0;
+      const goal = Math.min(FPS.min, 17.5);
+      const was = prMove;
+      if (FPS.ema > Math.max(goal, 16.7) * 1.35 && prMove > PR_MIN) prMove = Math.max(PR_MIN, prMove * 0.85);
+      else if (FPS.ema < goal * 1.12 && prMove < PR_FULL) prMove = Math.min(PR_FULL, prMove * 1.08 > PR_FULL * 0.96 ? PR_FULL : prMove * 1.08);
+      if (prMove !== was) try { localStorage.setItem(PR_KEY, prMove.toFixed(3)); } catch { /* */ } };
     const setPR = (x: number) => { if (drawnPR === x) return; drawnPR = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
     const frame = (now: number, force = false) => {
@@ -1566,7 +1582,8 @@ export function Globe3D() {
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
       const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && drawnPR !== PR_FULL);
-      if (draw) { setPR(light ? PR_MOVE : PR_FULL); dirty = false; lastDraw = now;
+      if (draw) { if (light && now - lastDraw < 250) pace(now); else FPS.prev = now;
+      setPR(light ? prMove : PR_FULL); dirty = false; lastDraw = now; U.uCrisp.value = drawnPR === PR_FULL || crispSet !== 1 ? crispSet : 0;
       // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
       // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
@@ -1893,7 +1910,7 @@ export function Globe3D() {
       octaves: (k?: number) => { if (k !== undefined) { octSet = k; U.uOct.value = U.uPaint.value > 0 ? k : 0; kick(100); } return U.uOct.value; },
       // the evidence lens as it stands: its value, the share of the paint shown and of the pencil, the grain's octaves, and whether the finds and the rocks are drawn
       lens: () => ({ v: lens, paint: U.uPaint.value, pencil: U.uPencil.value, oct: U.uOct.value, finds: finds.visible, rocks: rocks.visible, ink: findMat.uniforms.uInk.value }),
-      patches: (k?: number) => { if (k !== undefined) { U.uCrisp.value = k; kick(100); } return U.uCrisp.value; },   // (the belts' patches: 1 as drawn, 0 off, 2 on the maps' own colours with no grain, for the check)
+      patches: (k?: number) => { if (k !== undefined) { crispSet = U.uCrisp.value = k; kick(100); } return crispSet; },   // (the belts' patches: 1 as drawn, 0 off, 2 on the maps' own colours with no grain, for the check)
       // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
       // - not the Earth (to compare where the coast lies with the painted grain and without it)
       // the land the sea covered at times as drawn (0–1) at a place of the moment; with no place, whether this moment has any
@@ -1924,6 +1941,9 @@ export function Globe3D() {
       snap: () => { frame(performance.now(), true); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
       // one lighter frame, as a turning hand gets (drawn smaller and stretched onto the canvas), read back; the sharp one follows by itself
       cam: () => camera.position.toArray(),   // (where the camera is: the checks time the slow turn)
+      // (the hand: the point of the Earth under a point of the canvas, as the controls see it, [lat, lon]; their state, and the moving frames' pace)
+      under: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(), v = controls.under({ x: r.left + x, y: r.top + y }); return v ? [+(Math.asin(v.y) * 180 / Math.PI).toFixed(3), +(Math.atan2(-v.z, v.x) * 180 / Math.PI).toFixed(3)] : null; },
+      hand: (stop?: boolean) => { if (stop) controls.stop(); return { ...controls.stats, holding: controls.holding, gliding: controls.gliding, prMove, prFull: PR_FULL, prMin: PR_MIN, fps: FPS.ema ? +(1000 / FPS.ema).toFixed(1) : null, crisp: U.uCrisp.value }; },
       snapLight: () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; lastMove = performance.now(); frame(performance.now());
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; })

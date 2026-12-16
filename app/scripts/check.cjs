@@ -1142,6 +1142,37 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('phone: on the whole Earth the faiths and trade routes are unnamed dots, the cities four at most, the animals three; closer in the faiths are named; no name lies on another or off the screen',
         far.R < 240 && far.beliefsShown >= 3 && far.beliefs === 0 && far.routes === 0 && far.cities <= 4 && far.life <= 3 && near.R >= 260 && near.beliefs >= 1
         && far.over === 0 && near.over === 0 && far.off === 0 && near.off === 0, JSON.stringify({ far, near })); }
+    // the hand (Evan, 16 Dec 2026: “the movement needs to be reactive and buttery smooth”): the point under the finger stays under it at every frame
+    // (OrbitControls' damping had left the globe trailing behind the hand); a flick glides on, slowing; a release after a pause stays put; two fingers
+    // pinch closer (a wheel on a desktop), the point between them, or under the pointer, kept where it is. (Last: a touched globe no longer turns to
+    // the land of a new moment by itself, which checks above rely on)
+    if (ready) { const H = await p.evaluate(async mob => {
+        const g = window.__globe3d, c = document.querySelector('canvas.g3-canvas'), r = c.getBoundingClientRect(), fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+        const ev = (type, id, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', isPrimary: id === 1, clientX: r.left + x, clientY: r.top + y, bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
+        const busy = ms => { const t = performance.now(); while (performance.now() - t < ms); }, deg = (u, v) => u && v ? Math.hypot(u[0] - v[0], (u[1] - v[1]) * Math.cos(u[0] * Math.PI / 180)) : 99;
+        g.view(20, 10, g.fitDist() * 0.8); await fr(); g.hand(true);
+        const x0 = r.width * 0.5, y0 = r.height * (mob ? 0.4 : 0.5), a = g.under(x0, y0), out = { touch: getComputedStyle(c).touchAction, a };
+        // grab and drag, a frame at a time
+        ev('pointerdown', 1, x0, y0); let worst = 0;
+        for (let k = 1; k <= 4; k++) { ev('pointermove', 1, x0 + 14 * k, y0 + 9 * k); await fr(); worst = Math.max(worst, deg(a, g.under(x0 + 14 * k, y0 + 9 * k))); }
+        busy(260); ev('pointerup', 1, x0 + 56, y0 + 36); out.grab = +worst.toFixed(4); out.paused = g.hand().gliding;
+        // a flick: ten moves 8 ms apart, let go while moving
+        const f0 = g.hand().flings, cam = () => g.cam(), ang = (u, v) => Math.acos(Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / Math.hypot(...u) / Math.hypot(...v))) * 180 / Math.PI;
+        ev('pointerdown', 1, x0, y0); for (let k = 1; k <= 10; k++) { busy(8); ev('pointermove', 1, x0 - 18 * k, y0); } ev('pointerup', 1, x0 - 180, y0);
+        const c0 = cam(); await fr(); const c1 = cam(); await fr(); const c2 = cam();
+        out.flick = { flung: g.hand().flings - f0, gliding: g.hand().gliding, step1: +ang(c0, c1).toFixed(3), step2: +ang(c1, c2).toFixed(3) }; g.hand(true);
+        // closer: a pinch on a phone, a wheel on a desktop, about a point off the middle
+        const px = x0 + 40, py = y0 + 20, b = g.under(px, py), d0 = g.dist(); let pin = 0;
+        if (mob) { ev('pointerdown', 1, px - 40, py); ev('pointerdown', 2, px + 40, py);
+          for (let k = 1; k <= 3; k++) { ev('pointermove', 1, px - 40 - 16 * k, py); ev('pointermove', 2, px + 40 + 16 * k, py); await fr(); pin = Math.max(pin, deg(b, g.under(px, py))); }
+          ev('pointerup', 1, px - 88, py); ev('pointerup', 2, px + 88, py); }
+        else { c.dispatchEvent(new WheelEvent('wheel', { deltaY: -300, clientX: r.left + px, clientY: r.top + py, bubbles: true, cancelable: true }));
+          for (let k = 0; k < 3; k++) { await fr(); pin = Math.max(pin, deg(b, g.under(px, py))); } g.hand(true); }
+        out.closer = { d0: +d0.toFixed(3), d1: +g.dist().toFixed(3), kept: +pin.toFixed(4) }; out.hand = g.hand();
+        return out; }, mob);
+      ok(dev + ': the point under the finger stays under it at every frame of a drag (no trailing), and a release after a pause stays put', H.touch === 'none' && H.a && H.grab < 0.05 && !H.paused, JSON.stringify(H));
+      ok(dev + ': a flick glides on after the hand lets go, slowing', H.flick.flung === 1 && H.flick.step1 > 0.05 && H.flick.step2 < H.flick.step1, JSON.stringify(H.flick));
+      ok(dev + (mob ? ': two fingers pinch closer, the point between them kept between them' : ': a wheel comes closer about the point under the pointer'), H.closer.d1 < H.closer.d0 * 0.97 && H.closer.kept < 0.05, JSON.stringify(H.closer)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic

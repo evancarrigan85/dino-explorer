@@ -652,8 +652,17 @@ builds, passes the checks and has been looked at.
   only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); **a frame
   never asks for the next one twice** (`raf`: the controls' 'change' during `controls.update()` may already have asked — asking again doubled
   the frames at every refresh while the globe turned by itself, and the first load froze, 8 Dec; checks run with reduced motion, so one
-  check runs with motion on and counts the loop's runs); while a hand
-  turns it, it draws at a lower resolution (`PR_MOVE`) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
+  check runs with motion on and counts the loop's runs); **the hand holds the Earth** (`app/src/globeControls.ts`, `GlobeControls`; Evan,
+  16 Dec 2026: “the movement needs to be reactive and buttery smooth”): the point under the finger or mouse stays under it at every frame (Newton's
+  method on the camera's two angles, north kept up; OrbitControls' damping had left the globe trailing a quarter of a second behind the hand, and
+  its turn was the same angle per pixel close in as far out); a flick glides on and slows (`glide`, 0.38 s; its speed read from the pointer events'
+  own times, so a busy page does not lose it; a release after a pause stays put); a touch stops a glide, and any turn the page starts takes over from
+  one; two fingers pinch about the point between them, a wheel or trackpad eases about the point under the pointer (`zoomEase`), a double click comes
+  halfway down; a drag that starts off the Earth turns it by its motion; the same 'start', 'change', 'end' and `update(dt)` the page used before;
+  hooks `under(x, y)`, `hand(stop)`. While a hand
+  turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the
+  moving picture is drawn smaller if they come slower than about 44 a second and sharper, up to the still picture's own, if they keep up with the
+  screen, remembered on the device, `beforeus.globe3d.pr`; the belts' patches are left out of a moving frame) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
   the canvas, which keeps its size (resizing it as a touch began and ended had cost ~50 ms each time; the stars, finds, rocks and arrows have small
   shaders of their own that finish their colours as the canvas does, `oetf`, so a moving frame has a still one's colours); a frame at rest reads
   only the moment shown (`ONE0`/`ONE1`/`MIX2` in `SAMPLE`: two moments only while they fade, a third cheaper, the same pixels); the slow turn goes

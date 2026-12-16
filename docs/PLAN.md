@@ -161,6 +161,18 @@ one name, Pliosaurus at 150 Ma over the wash in England, is now just under WCAG'
 pictures again, as `geo.mjs --again` does, so a run can be blessed after looking without drawing it twice. Still open: the Kem Kem's and
 Isotelus's places (the engine's own land and sea, a data question), Chicago just outside the ice, three continents' names over sea. Shipped 16 Dec (fa4a899): look 83.1, geography 13 of 15 sea facts, check.cjs 288, tools/test.js 434.
 
+**16 Dec 2026: the hand holds the Earth** (Evan, 16 Dec 2026: “the movement needs to be reactive and buttery smooth”). OrbitControls is gone from the
+living globe: its damping moved the camera 7% of the way to the hand each frame, so the globe trailed a quarter of a second behind a drag and drifted on
+after it, and it turned the same angle per pixel close in as far out, so near the ground the land ran from the finger. `app/src/globeControls.ts` holds
+the point under the finger under it at every frame (Newton's method on the camera's two angles, north up), glides on after a flick and slows over about
+0.4 s (the speed read from the pointer events' own times), stays put after a release that paused, pinches and wheels about the point under the hand,
+comes halfway down on a double click. The moving frame's sharpness is fitted to the device from the time between moving frames (smaller below about
+44 a second, up to the still picture's own where the device keeps up, so a fast machine shows no change when the hand stops), and a moving frame
+leaves out the belts' patches. Measured in a model of the controls over 3,000 random drags: the point stays within 0.06° of the finger except where
+north-up cannot follow it (grabbing near a pole); in the page, 0.0° after each frame. Checks: grab, flick, pause, pinch (phone), wheel (desktop).
+Still open: scrubbing time is as quick as a moment can be built (a quick moment at most every 1.5 builds' time); keeping the moments a hand has
+passed would make going back over them instant.
+
 **16 Dec 2026: beneath the ground — the crust as a shell** (Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a
 shell”). A layer switch, “Beneath the ground” (and a line in Take me to…): a corner of the Earth is cut away towards the reader, upper right, as a
 geologist's block diagram is cut, and the layers show on its three faces, to scale from PREM (Dziewonski & Anderson 1981): the crust, the stiff lid
