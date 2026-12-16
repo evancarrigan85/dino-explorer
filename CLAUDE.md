@@ -663,7 +663,7 @@ builds, passes the checks and has been looked at.
   directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
   turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the
   moving picture is drawn smaller if they come slower than about 44 a second and sharper, up to the still picture's own, if they keep up with the
-  screen, remembered on the device, `beforeus.globe3d.pr`; the belts' patches are left out of a moving frame) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
+  screen, remembered on the device, `beforeus.globe3d.pr`) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
   the canvas, which keeps its size (resizing it as a touch began and ended had cost ~50 ms each time; the stars, finds, rocks and arrows have small
   shaders of their own that finish their colours as the canvas does, `oetf`, so a moving frame has a still one's colours); a frame at rest reads
   only the moment shown (`ONE0`/`ONE1`/`MIX2` in `SAMPLE`: two moments only while they fade, a third cheaper, the same pixels); the slow turn goes

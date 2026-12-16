@@ -1556,11 +1556,11 @@ export function Globe3D() {
     let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
-    // drawn sharper, up to the still picture's own (then nothing changes when the hand stops). While it moves the belts' patches are left out (a
-    // fifth of the ground's work; at a moving frame's size they are a pixel or less)
+    // drawn sharper, up to the still picture's own (then nothing changes when the hand stops). (The belts' patches are kept in a moving frame: left
+    // out, a fifth less work, the green of a coast faded as the hand moved and came back when it stopped, Dec 2026)
     // (what this device managed is remembered on it, so the next visit's first turn starts there: beforeus.globe3d.pr)
     const PR_MIN = Math.max(0.5, PR_FULL * 0.35), PR_KEY = 'beforeus.globe3d.pr', FPS = { ema: 0, min: 1e9, n: 0, prev: 0 };
-    let prMove = (() => { try { const v = +(localStorage.getItem(PR_KEY) || 0); return v >= PR_MIN && v <= PR_FULL ? v : PR_MOVE; } catch { return PR_MOVE; } })(), crispSet = 1;
+    let prMove = (() => { try { const v = +(localStorage.getItem(PR_KEY) || 0); return v >= PR_MIN && v <= PR_FULL ? v : PR_MOVE; } catch { return PR_MOVE; } })();
     const pace = (now: number) => { const iv = now - FPS.prev; FPS.prev = now; if (iv <= 2 || iv > 250) return;
       FPS.min = Math.min(FPS.min, Math.max(6.5, iv)); FPS.ema = FPS.ema ? FPS.ema * 0.8 + iv * 0.2 : iv; if (++FPS.n < 8) return; FPS.n = 0;
       const goal = Math.min(FPS.min, 17.5);
@@ -1590,7 +1590,7 @@ export function Globe3D() {
       const light = !force && now - lastMove < 200;
       const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && drawnPR !== PR_FULL);
       if (draw) { if (light && now - lastDraw < 250) pace(now); else FPS.prev = now;
-      setPR(light ? prMove : PR_FULL); dirty = false; lastDraw = now; U.uCrisp.value = drawnPR === PR_FULL || crispSet !== 1 ? crispSet : 0;
+      setPR(light ? prMove : PR_FULL); dirty = false; lastDraw = now;
       // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
       // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
@@ -1917,7 +1917,7 @@ export function Globe3D() {
       octaves: (k?: number) => { if (k !== undefined) { octSet = k; U.uOct.value = U.uPaint.value > 0 ? k : 0; kick(100); } return U.uOct.value; },
       // the evidence lens as it stands: its value, the share of the paint shown and of the pencil, the grain's octaves, and whether the finds and the rocks are drawn
       lens: () => ({ v: lens, paint: U.uPaint.value, pencil: U.uPencil.value, oct: U.uOct.value, finds: finds.visible, rocks: rocks.visible, ink: findMat.uniforms.uInk.value }),
-      patches: (k?: number) => { if (k !== undefined) { crispSet = U.uCrisp.value = k; kick(100); } return crispSet; },   // (the belts' patches: 1 as drawn, 0 off, 2 on the maps' own colours with no grain, for the check)
+      patches: (k?: number) => { if (k !== undefined) { U.uCrisp.value = k; kick(100); } return U.uCrisp.value; },   // (the belts' patches: 1 as drawn, 0 off, 2 on the maps' own colours with no grain, for the check)
       // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
       // - not the Earth (to compare where the coast lies with the painted grain and without it)
       // the land the sea covered at times as drawn (0–1) at a place of the moment; with no place, whether this moment has any

@@ -167,8 +167,8 @@ after it, and it turned the same angle per pixel close in as far out, so near th
 the point under the finger under it at every frame (Newton's method on the camera's two angles, north up), glides on after a flick and slows over about
 0.4 s (the speed read from the pointer events' own times), stays put after a release that paused, pinches and wheels about the point under the hand,
 comes halfway down on a double click. The moving frame's sharpness is fitted to the device from the time between moving frames (smaller below about
-44 a second, up to the still picture's own where the device keeps up, so a fast machine shows no change when the hand stops), and a moving frame
-leaves out the belts' patches. Measured in a model of the controls over 3,000 random drags: the point stays within 0.06° of the finger except where
+44 a second, up to the still picture's own where the device keeps up, so a fast machine shows no change when the hand stops; remembered on the
+device). (Leaving the belts' patches out of a moving frame was tried and dropped: a coast's green faded as the hand moved.) Measured in a model of the controls over 3,000 random drags: the point stays within 0.06° of the finger except where
 north-up cannot follow it (grabbing near a pole); in the page, 0.0° after each frame. Checks: grab, flick, pause, pinch (phone), wheel (desktop).
 Still open: scrubbing time is as quick as a moment can be built (a quick moment at most every 1.5 builds' time); keeping the moments a hand has
 passed would make going back over them instant.
