@@ -118,7 +118,7 @@ What to take: *play it after every change* (for us the look and geography evals 
 good looks like* (the measures are calibrated by eye: bless only after looking, and Evan's picks are the reference); parallel agents only
 with separate files and a shared contract, and a fresh reviewer for each; and a budget — an OpenAI Codex developer puts more than two agents at
 once as mostly wasted tokens ([The Decoder](https://the-decoder.com/ai-agent-swarms-are-a-massive-waste-of-tokens-with-zero-quality-gain-says-openai-codex-developer/)).
-Reports of his token bill and of deleted prototypes could not be confirmed and are left out.
+Reports of his token bill and of deleted prototypes could not be confirmed and are left out. Shipped 16 Dec (3f23a37): look 82.97, geography 0.99 coast, check.cjs 285, tools/test.js 434.
 
 **15 Dec 2026: what's out there** (Evan: “do some research too on what's out there … not directly narrowly scoped dinosaur or globe comps but
 other cool things people are doing with AI code”). Read 15 Dec; what to take from each:
