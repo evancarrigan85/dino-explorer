@@ -1173,6 +1173,15 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': the point under the finger stays under it at every frame of a drag (no trailing), and a release after a pause stays put', H.touch === 'none' && H.a && H.grab < 0.05 && !H.paused, JSON.stringify(H));
       ok(dev + ': a flick glides on after the hand lets go, slowing', H.flick.flung === 1 && H.flick.step1 > 0.05 && H.flick.step2 < H.flick.step1, JSON.stringify(H.flick));
       ok(dev + (mob ? ': two fingers pinch closer, the point between them kept between them' : ': a wheel comes closer about the point under the pointer'), H.closer.d1 < H.closer.d0 * 0.97 && H.closer.kept < 0.05, JSON.stringify(H.closer)); }
+    // a glide to a place on the far side of the Earth goes round it along the great circle at an even pace (a straight line between the two
+    // directions, normalised, had rushed through the middle and, to the far side, passed near the centre and flipped)
+    if (ready) { const G = await p.evaluate(async () => { const g = window.__globe3d, fr = () => new Promise(r => requestAnimationFrame(r));
+        g.view(10, 20, 3.5); await fr(); g.turnTo(-10, -160, 4000); const P = []; const t0 = performance.now();
+        while (performance.now() - t0 < 6000 && P.length < 400) { P.push(g.cam()); await fr(); }
+        const len = P.map(v => Math.hypot(...v)), ang = (u, v) => Math.acos(Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / Math.hypot(...u) / Math.hypot(...v))) * 180 / Math.PI;
+        const steps = P.slice(1).map((v, i) => ang(P[i], v)), end = g.cam(), D = Math.PI / 180, want = [Math.cos(-10 * D) * Math.cos(-160 * D), Math.sin(-10 * D), -Math.cos(-10 * D) * Math.sin(-160 * D)];
+        return { n: P.length, dMin: +Math.min(...len).toFixed(3), dMax: +Math.max(...len).toFixed(3), maxStep: +Math.max(...steps).toFixed(2), total: +steps.reduce((a, b) => a + b, 0).toFixed(1), off: +ang(end, want).toFixed(2) }; });
+      ok(dev + ': a glide to the far side of the Earth goes round it at an even distance and ends over the place', G.dMax - G.dMin < 0.01 && G.off < 0.5 && G.total < 185 && G.n >= 3, JSON.stringify(G)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic

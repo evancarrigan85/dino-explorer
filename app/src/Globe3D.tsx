@@ -496,6 +496,11 @@ function fillColour(cd: Uint8Array, lw: Float32Array) {
 }
 type Region = { polys: [number, number][][]; color: string };
 // how long each step of the last moment's build took, in ms (for app/scripts/check.cjs and the speed runs)
+// the direction a fraction e of the way from a to b along the great circle between them (unit vectors; the long way round never taken)
+const slerpDir = (a: THREE.Vector3, b: THREE.Vector3, e: number) => { const A = a.clone().normalize(), B = b.clone().normalize(), c = Math.max(-1, Math.min(1, A.dot(B))), w = Math.acos(c);
+  if (w < 1e-4) return A.lerp(B, e).normalize();
+  if (Math.PI - w < 1e-3) { const ax = new THREE.Vector3(0, 1, 0).cross(A); if (ax.lengthSq() < 1e-8) ax.set(1, 0, 0).cross(A); return A.applyAxisAngle(ax.normalize(), w * e); }
+  const s = Math.sin(w); return A.multiplyScalar(Math.sin((1 - e) * w) / s).addScaledVector(B, Math.sin(e * w) / s); };
 const PARTS: Record<string, number> = {}; let partT = 0, lastPart = '', pieceA = 0;
 const part = (name?: string) => { const now = performance.now(); if (name) { PARTS[name] = Math.round(now - partT); lastPart = name; } partT = now; };
 // (the longest piece of the last moment's making done without a pause, in ms, and the step it ended in or after: what a frame can be kept waiting by)
@@ -1573,7 +1578,9 @@ export function Globe3D() {
       const anim = !!(fade || turn || (view && view.from));
       if (fade) { const k = Math.min(1, (now - fade.from) / fade.dur); U.uMix.value = k * k * (3 - 2 * k); if (k >= 1) fade = null; }
       if (turn) { const k = Math.min(1, (now - turn.from) / turn.dur), e = k * k * (3 - 2 * k);
-        const v = turn.a.clone().lerp(turn.b, e).normalize(), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
+        // (along the great circle, at an even pace eased at both ends: a straight line between the two directions, normalised, had rushed through
+        // the middle of a long turn and, to the far side of the Earth, passed near the centre and flipped)
+        const v = slerpDir(turn.a, turn.b, e), d = turn.d1 == null ? turn.d : turn.d + (turn.d1 - turn.d) * (k * k * k * (k * (6 * k - 15) + 10));
         camera.position.copy(v.multiplyScalar(d)); if (k >= 1) { const done = turn.done; turn = null; if (done) done(); } }
       // (the slow turn by the time passed, not a step a frame: on a screen that refreshes 120 times a second it had turned twice as fast)
       const dt = now - lastUpd > 100 || now <= lastUpd ? 1 / 60 : (now - lastUpd) / 1000; lastUpd = now;
@@ -1941,6 +1948,7 @@ export function Globe3D() {
       snap: () => { frame(performance.now(), true); return renderer.domElement.toDataURL('image/jpeg', 0.9); },
       // one lighter frame, as a turning hand gets (drawn smaller and stretched onto the canvas), read back; the sharp one follows by itself
       cam: () => camera.position.toArray(),   // (where the camera is: the checks time the slow turn)
+      turnTo: (lat: number, lon: number, ms = 1400) => { touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: vOf(lon, lat).normalize(), from: performance.now(), dur: ms, d: camera.position.length() }; kick(ms + 200); },   // (a glide to a place, as Take me to… starts one)
       // (the hand: the point of the Earth under a point of the canvas, as the controls see it, [lat, lon]; their state, and the moving frames' pace)
       under: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(), v = controls.under({ x: r.left + x, y: r.top + y }); return v ? [+(Math.asin(v.y) * 180 / Math.PI).toFixed(3), +(Math.atan2(-v.z, v.x) * 180 / Math.PI).toFixed(3)] : null; },
       hand: (stop?: boolean) => { if (stop) controls.stop(); return { ...controls.stats, holding: controls.holding, gliding: controls.gliding, prMove, prFull: PR_FULL, prMin: PR_MIN, fps: FPS.ema ? +(1000 / FPS.ema).toFixed(1) : null, crisp: U.uCrisp.value }; },

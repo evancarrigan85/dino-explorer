@@ -659,7 +659,8 @@ builds, passes the checks and has been looked at.
   own times, so a busy page does not lose it; a release after a pause stays put); a touch stops a glide, and any turn the page starts takes over from
   one; two fingers pinch about the point between them, a wheel or trackpad eases about the point under the pointer (`zoomEase`), a double click comes
   halfway down; a drag that starts off the Earth turns it by its motion; the same 'start', 'change', 'end' and `update(dt)` the page used before;
-  hooks `under(x, y)`, `hand(stop)`. While a hand
+  a turn the page starts (to a place, a find, a town) goes along the great circle at an even pace (`slerpDir`; a straight line between the two
+  directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
   turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the
   moving picture is drawn smaller if they come slower than about 44 a second and sharper, up to the still picture's own, if they keep up with the
   screen, remembered on the device, `beforeus.globe3d.pr`; the belts' patches are left out of a moving frame) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
