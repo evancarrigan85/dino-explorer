@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "factsDrawn": 0.6667,
+  "factsAgree": 1,
+  "coast": 0.9908,
+  "coastWorst": 0.9782,
+  "relief": 2.631,
+  "layers": 1,
+  "lakes": 1,
+  "ice": 0.9444,
+  "names": 0.9423
+ },
+ "factsOk": [
+  "messel-land",
+  "deccan-on-land",
+  "chicxulub-shallow-sea",
+  "hell-creek-land",
+  "maiasaura-land",
+  "elasmosaurus-seaway",
+  "liaoning-land",
+  "tendaguru-land",
+  "siberian-traps-on-land",
+  "burgess-in-sea"
+ ]
+}
