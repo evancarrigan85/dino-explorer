@@ -1215,7 +1215,7 @@ srv.listen(0, '127.0.0.1', async () => {
         const cb = document.querySelector('.g3-compass'); cb.click(); for (let i = 0; i < 40 && Math.abs(g.hand().roll) > 0.5; i++) await fr();
         const h2 = g.hand(); out.north = { roll: h2.roll, label: h2.compass.label };
         g.view(20, 10, g.fitDist() * 0.6); await fr(); await fr(); out.closeLabel = g.hand().compass.label; cb.click(); for (let i = 0; i < 40 && g.dist() < g.fitDist() * 0.99; i++) await fr(); await fr();
-        out.whole = { d: +g.dist().toFixed(3), fit: +g.fitDist().toFixed(3), label: g.hand().compass.label };
+        await wait(400); out.whole = { d: +g.dist().toFixed(3), fit: +g.fitDist().toFixed(3), label: g.hand().compass.label, shown: g.hand().compass.shown };
         // two fingers twisting on a phone (the turn begins past about 12°), Shift and a drag with the mouse on a desktop: 30° anticlockwise
         g.view(20, 10, g.fitDist() * 0.8); await fr(); g.hand(true); const [mx, my] = g.centre(), m0 = g.under(mx, my), d0 = g.dist();
         if (mob) { const p2 = a => [[mx - 60 * Math.cos(a * D), my + 60 * Math.sin(a * D)], [mx + 60 * Math.cos(a * D), my - 60 * Math.sin(a * D)]];
@@ -1235,8 +1235,8 @@ srv.listen(0, '127.0.0.1', async () => {
         K.off && Math.abs(K.dial.roll + 40) < 1.5 && !K.dial.gliding && K.dial.compass.label === 'Put north back up' && K.dial.compass.turn === '-40.00deg' && K.lightKept < 1e-3, JSON.stringify(K.dial));
       ok(dev + ': with north turned, the point under the finger stays under it and a flick glides the way the hand went',
         K.grab < 0.05 && K.flick.left > 0 && K.flick.drift < K.flick.left, JSON.stringify({ grab: K.grab, flick: K.flick }));
-      ok(dev + ': the compass puts north back up, then brings the whole Earth back',
-        Math.abs(K.north.roll) < 0.6 && K.north.label === 'North is up' && K.closeLabel === 'Back to the whole Earth' && Math.abs(K.whole.d / K.whole.fit - 1) < 0.01, JSON.stringify({ north: K.north, closeLabel: K.closeLabel, whole: K.whole }));
+      ok(dev + ': the compass puts north back up, then brings the whole Earth back, and is gone while there is nothing to put back',
+        K.dial.compass.shown && Math.abs(K.north.roll) < 0.6 && K.north.label === 'North is up' && K.closeLabel === 'Back to the whole Earth' && Math.abs(K.whole.d / K.whole.fit - 1) < 0.01 && K.whole.shown === false, JSON.stringify({ north: K.north, closeLabel: K.closeLabel, whole: K.whole }));
       ok(dev + (mob ? ': two fingers twisting turn the globe with them, about the point between them, without zooming' : ': Shift and a drag turn the globe as a dial, without zooming'),
         (mob ? K.twist.roll <= -12 && K.twist.roll >= -20 && K.twist.kept < 0.05 : Math.abs(K.twist.roll + 30) < 1.5) && Math.abs(K.twist.d - 1) < 0.01, JSON.stringify(K.twist));
       ok(dev + ': a dial let go while it turns turns on a little, slowing', K.spin.flung === 1 && K.spin.rb < K.spin.ra && K.spin.rc < K.spin.rb && K.spin.ra - K.spin.rb > K.spin.rb - K.spin.rc, JSON.stringify(K.spin));

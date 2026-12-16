@@ -1968,7 +1968,7 @@ export function Globe3D() {
       hand: (stop?: boolean) => { if (stop) controls.stop(); const q = camera.quaternion.clone().invert(), sun = U.uSun.value.clone().applyQuaternion(q);
         const cb = compassRef.current;
         return { ...controls.stats, holding: controls.holding, gliding: controls.gliding, prMove, prFull: PR_FULL, prMin: PR_MIN, fps: FPS.ema ? +(1000 / FPS.ema).toFixed(1) : null, crisp: U.uCrisp.value,
-          roll: +(controls.roll * 180 / Math.PI).toFixed(2), sun: sun.toArray().map(x => +x.toFixed(4)), compass: cb ? { label: cb.getAttribute('aria-label'), turn: cb.style.getPropertyValue('--ro') } : null }; },
+          roll: +(controls.roll * 180 / Math.PI).toFixed(2), sun: sun.toArray().map(x => +x.toFixed(4)), compass: cb ? { label: cb.getAttribute('aria-label'), turn: cb.style.getPropertyValue('--ro'), shown: getComputedStyle(cb).visibility !== 'hidden' } : null }; },
       centre: () => { const c = controls.centre(), r = renderer.domElement.getBoundingClientRect(); return [c.x - r.left, c.y - r.top]; },   // (where the Earth's middle is on the canvas)
       snapLight: () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; lastMove = performance.now(); frame(performance.now());
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },

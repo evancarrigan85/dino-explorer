@@ -666,7 +666,7 @@ builds, passes the checks and has been looked at.
   light is worked out from the screen's own across and up (the camera's quaternion), so it stays over the reader's shoulder; **the compass**
   (`.g3-compass`, in the header so on a phone it sits under the title's block, on a wide screen above the time panel at the left; its needle turned
   by the frames, not React, `CMP`) shows where north is, and a tap puts north back up or, north up and closer in, brings the whole Earth back
-  (`compass()`); a shared link carries the turn (`v=<lat>,<lon>,<dist>,<degrees>`); hooks `hand()` (`roll`, `sun` as the screen sees it,
+  (`compass()`); it is hidden at rest, north up and the whole Earth in view (`data-st` 0), as a map's compass is; a shared link carries the turn (`v=<lat>,<lon>,<dist>,<degrees>`); hooks `hand()` (`roll`, `sun` as the screen sees it,
   `compass`), `view(lat, lon, dist, roll)`, `centre()`;
   a turn the page starts (to a place, a find, a town) goes along the great circle at an even pace (`slerpDir`; a straight line between the two
   directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
