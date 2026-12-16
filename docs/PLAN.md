@@ -96,7 +96,7 @@ the same names. *The look eval* (`tools/look/look.mjs`, `analyze.py`): 23 fixed 
 overlapping, cut by the screen's edge, legible at WCAG's 4.5 against the pixels round their letters; cover; the Earth's share; the smallest
 type; the land's colour, contrast and sharpness; drift; sameness), each scored out of 100, ratcheted. Its first finding: the names were
 legible less than half the time (pale letters over sand and ice, blue sea names on blue sea, a ring of half-faded names at the rim). With a
-cartographer's halo, lighter colours and a narrow fade at the rim the score went from 72.77 to 82.69 (legible names 0.36 → 0.71 on today's
+cartographer's halo, lighter colours and a narrow fade at the rim the score went from 72.77 to 82.97 (legible names 0.36 → 0.71 on today's
 desktop, 0.4 → 1 at 66 Ma). Still low: the Ice Age (66–68: pale land and ice under pale names), 150 Ma up close (soft: contrast 1.7), the
 pencil lens (no colour, by design), the phone's 9.5 px type. *The hill climb* (`tools/look/climb.mjs`): moves only presentation settings
 (`LOOK0`: relief shading, colour strength, exposure, the size from which lesser names appear) against six fast scenes, a step at a time,
