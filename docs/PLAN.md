@@ -159,7 +159,7 @@ of the 250 plains points whose texture changed at 300 Ma lie near ripples. The l
 is a little less strong at 66 and 150 Ma, where the wash now covers what the sea had just left (the middle of North America at 66 Ma), and
 one name, Pliosaurus at 150 Ma over the wash in England, is now just under WCAG's 4.5 (4.07). `look.mjs --again` measures the last run's
 pictures again, as `geo.mjs --again` does, so a run can be blessed after looking without drawing it twice. Still open: the Kem Kem's and
-Isotelus's places (the engine's own land and sea, a data question), Chicago just outside the ice, three continents' names over sea.
+Isotelus's places (the engine's own land and sea, a data question), Chicago just outside the ice, three continents' names over sea. Shipped 16 Dec (fa4a899): look 83.1, geography 13 of 15 sea facts, check.cjs 288, tools/test.js 434.
 
 **Next: beneath the ground — the crust as a shell** (Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a
 shell”). The globe opens: a wedge cut out towards the reader, the layers on its faces to scale from PREM (Dziewonski & Anderson 1981): the crust
