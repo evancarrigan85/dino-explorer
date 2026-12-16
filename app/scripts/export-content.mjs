@@ -140,7 +140,15 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     return { id: x.id, name: x.name, ...(x.first != null ? { first: x.first } : { last: x.last }), how: x.how,
       papers: [{ key: x.src, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }] }; }).filter(Boolean);
   if (ebad.length) { console.error('PROBLEMS: firsts and lasts with no verified paper: ' + ebad.join(', ')); process.exit(1); }
-  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts }));
+  // beneath the ground (the “Inside” layer): the layers of the Earth to scale from PREM, the crust's thickness, why mountains have roots, the
+  // plates' stiff shell, and who found each boundary and how; the inner core's age is still argued (two papers that disagree, both shown)
+  const ip = papersOf('m:inside'), ik = ks => ip.filter(p => ks.includes(p.key));
+  const inside = { papers: { prem: ik(['dziewonski1981']), crust: ik(['mooney1998']), roots: ik(['airy1855']), shell: ik(['barrell1914']),
+    moho: ik(['herak2007']), core: ik(['oldham1906']), liquid: ik(['jeffreys1926']), inner: ik(['kolblebert2001']),
+    innerAge: ik(['biggin2015', 'bono2019']), drill: ik(['kozlovsky1984']) } };
+  { const miss = Object.entries(inside.papers).filter(([k, ps]) => !ps.length || (k === 'innerAge' && ps.length < 2)).map(([k]) => k);
+    if (miss.length) { console.error('PROBLEMS: beneath the ground has no verified paper for: ' + miss.join(', ')); process.exit(1); } }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts, inside }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   // the time scale's epochs and ages (rank 1 and 2; ICS 2024, as the classic timeline has them, data_time.js): the timeline bar zooms into them

@@ -6,7 +6,7 @@
 // last few thousand years, today's measured landscapes (WorldMap.globeLayers). What is a sketch says so in “How this
 // globe is made”: the land's colours before recorded history, the fine ridges on the mountains, the height scale and the
 // light. No clouds: nothing says where they were.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -16,6 +16,7 @@ import { TimeScrub, TRUTH_KEY } from './TimeScrub';
 import { howParas, Q, HOW_TITLE, type HowId } from './GlobeHow';
 import { SurePanel, sureWords } from './GlobeSure';
 import { GlobeFind, type FindItem } from './GlobeFind';
+import { FACE_VS, FACE_FS, cutFrame, InsideCard, layerAt, innerAt, drawnOf, trueOf, R_KM, PREM, type LayerId, type InsidePapers } from './GlobeInside';
 import periodsJson from './content/periods.json';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
@@ -68,7 +69,8 @@ interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: numb
 interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; b?: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
   superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']>;
-  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; time: Paper[]; land: Paper[]; pangaea: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[] } }; firsts: First[] };
+  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; time: Paper[]; land: Paper[]; pangaea: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[] } }; firsts: First[];
+  inside: { papers: InsidePapers } };
 // the firsts and lasts of life (content/eras.json): when each first appears in the fossil record, or when a group that died out was last seen
 interface First { id: string; name: string; first?: number; last?: number; how: string; papers: Paper[] }
 // the climate of a moment, as the atlas map's cartouche gives it. Earth's average temperature, °C (null before 540 million years ago, where the curve
@@ -177,7 +179,7 @@ const cityNow = (k: CityRaw, rank: number, papers: Paper[]): CityNow => { let pe
   return { name: k.name, today: k.name !== k.C.name ? k.C.name : null, pop: k.pop, lo: k.lo, hi: k.hi, year: k.year, at: k.at, sure: k.C.sure, rank, peak, papers }; };
 const cite = (ps: Paper[]) => ps.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>);
 interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: boolean; rocks: boolean; ice: boolean; sky: boolean; names: boolean; places: boolean; life: boolean; waters: boolean; empires: boolean; cities: boolean;
-  beliefs: boolean; routes: boolean; works: boolean }
+  beliefs: boolean; routes: boolean; works: boolean; inside: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
   cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null;
   held?: { in: { name: string; color: string }[]; of: number } | null; reach?: { digs: number; kinds: string[] } | false | null }
@@ -187,10 +189,11 @@ const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The c
   ['beliefs', 'Beliefs', 'Where each faith began; choose one to see how it travelled'], ['routes', 'Trade routes', 'The great routes, through their main stops'],
   ['works', 'Great works', 'Monuments, and walls and roads along their course'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The plate model’s blocks'],
   ['motion', 'Plate motion', 'Where each block was heading'], ['fossils', 'Fossil finds', 'Every find dated to the moment'], ['rocks', 'Climate rocks', 'Coal, salt, tropical clays, glacial rubble'],
-  ['waters', 'Rivers and lakes', 'Today’s rivers back to 3 million years; the lakes of the past'], ['ice', 'Ice', 'The ice of the time'], ['sky', 'Sky', 'The thin blue air']];
+  ['waters', 'Rivers and lakes', 'Today’s rivers back to 3 million years; the lakes of the past'], ['ice', 'Ice', 'The ice of the time'], ['sky', 'Sky', 'The thin blue air'],
+  ['inside', 'Beneath the ground', 'The Earth cut open: crust, plates, mantle and core']];
 // which part of “How this globe is made” explains each layer (its “?” in the Layers panel)
 const LAYER_HOW: Record<keyof Layers, HowId> = { names: 'names', places: 'names', life: 'life', empires: 'empires', cities: 'empires', beliefs: 'beliefs', routes: 'beliefs',
-  works: 'beliefs', relief: 'land', plates: 'plates', motion: 'plates', fossils: 'plates', rocks: 'rocks', waters: 'waters', ice: 'ice', sky: 'light' };
+  works: 'beliefs', relief: 'land', plates: 'plates', motion: 'plates', fossils: 'plates', rocks: 'rocks', waters: 'waters', ice: 'ice', sky: 'light', inside: 'inside' };
 const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 const deg = (v: number, pos: string, neg: string) => Math.abs(Math.round(v)) + '°' + (v >= 0 ? pos : neg);
 let ANISO = 1;                                          // the graphics chip's best sideways filtering (set with the renderer)
@@ -720,6 +723,10 @@ float heightAt(vec2 uv, out float land) {
   return MIX2(e0, e1);
 }`;
 
+// beneath the ground (GlobeInside.tsx): a corner of the globe cut away towards the reader; whatever lies in it is not drawn — the ground, the
+// area of an animal, the finds, the climate rocks and the motion arrows (and the names over the canvas, placeMarks)
+const CUT = `uniform vec3 uN[3]; uniform float uCut;
+bool cutAway(vec3 p) { return uCut > 0.5 && dot(p, uN[0]) > 0.0 && dot(p, uN[1]) > 0.0 && dot(p, uN[2]) > 0.0; }`;
 const VS = `
 #define LTEX(T, uv) textureLod(T, uv, 0.0)
 ${SAMPLE}
@@ -738,6 +745,7 @@ vec2 gdx, gdy;                                         // how fast the map's lon
 #define LTEX(T, uv) textureGrad(T, uv, gdx, gdy)
 ${SAMPLE}
 ${NOISE}
+${CUT}
 uniform vec4 uCaps0, uCaps1;
 uniform sampler2D uC0, uC1, uI0, uI1, uV0, uV1; uniform float uHasI0, uHasI1, uHasV0, uHasV1, uExag, uOct, uCrisp;
 uniform vec3 uSun, uCam; uniform vec2 uTexel;
@@ -787,6 +795,7 @@ float ripples(vec2 P, float dpp) {
 }
 void main() {
   vec3 p = normalize(vP); vec2 uv = uvOf(p);
+  if (cutAway(p)) discard;
   gdx = dFdx(uv); gdy = dFdy(uv); gdx.x -= floor(gdx.x + 0.5); gdy.x -= floor(gdy.x + 0.5);   // (no jump where longitude wraps round)
   // how much of the sphere one pixel spans, and so the finest painted grain worth adding (a grain finer than about two pixels would
   // only flicker as the globe turns, so a far view adds less, and costs less; an octave is whole once it is four pixels or more)
@@ -1074,8 +1083,9 @@ uniform sampler2D uRng; uniform vec3 uSun; uniform float uRngA;
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
 const float PI = 3.14159265358979;
+${CUT}
 void main() {
-  vec3 p = normalize(vP); vec2 uv = vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5);
+  vec3 p = normalize(vP); if (cutAway(p)) discard; vec2 uv = vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5);
   vec2 dx = dFdx(uv), dy = dFdy(uv); dx.x -= floor(dx.x + 0.5); dy.x -= floor(dy.x + 0.5);   // (no jump where longitude wraps round)
   float v = textureGrad(uRng, uv, dx, dy).r, w = max(fwidth(v), 0.002);
   float inside = smoothstep(0.5 - w, 0.5 + w, v), edge = 1.0 - smoothstep(0.0, 1.6 * w, abs(v - 0.5));
@@ -1091,8 +1101,13 @@ const RANGE_KM = 250;   // how far the area reaches round a lone dig site: this 
 const ATMO_VS = `out vec3 vN; out vec3 vW; void main() { vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 // THE PRESENTATION'S SETTINGS (tools/look/climb.mjs tunes them against the look eval, tools/look/look.mjs; only how things are shown, never
 // what they mean): the sky's glow beyond the rim, its haze over the rim, the waterlines' ink, the relief's shading, the colours' strength after
-// the film curve, the exposure, and the size of the Earth on the screen (its radius in CSS px) from which the lesser names appear
-const LOOK0 = { atmo: 0.8, rim: 0.45, wl: 0.85, relief: 2.6, sat: 0.88, expo: 1, nameR: 260 };
+// the film curve, the exposure, and the size of the Earth on the screen (its radius in CSS px) from which the lesser names appear.
+// The colours' strength is 1, the palette's own (16 Dec 2026: the climb's first run, 87.5 → 88.7, from 0.88; the pictures looked at side by side)
+const LOOK0 = { atmo: 0.8, rim: 0.45, wl: 0.85, relief: 2.6, sat: 1, expo: 1, nameR: 260 };
+// where the cut of “Beneath the ground” points: its corner to the upper right of the middle of the Earth, as a cut globe is drawn in a book, so the
+// land in the middle stays in view and the cut's edge stands against the sky; turned so one of its edges runs down
+const CUT_AIM = { right: 0.45, up: 0.28, roll: Math.PI };
+const LAYER_ORDER: LayerId[] = ['water', 'crust', 'lid', 'upper', 'lower', 'outer', 'inner'];   // (as the faces' shader numbers them)
 const ATMO_R = 1.075;
 const ATMO_FS = `precision highp float; uniform vec3 uSun, uCam; uniform float uAtmo; in vec3 vN; in vec3 vW; layout(location = 0) out vec4 o;
 void main() {                                         // the thin sky, seen as a glow beyond the edge of the Earth
@@ -1110,7 +1125,7 @@ export function Globe3D() {
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState<false | true | HowId>(false), [ms, setMs] = useState<number | null>(null);
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
     life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
-    aim: (A: Aim) => void; viewNow: () => [number, number, number]; lens: (v: number) => void } | null>(null);
+    aim: (A: Aim) => void; viewNow: () => [number, number, number]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
@@ -1118,13 +1133,17 @@ export function Globe3D() {
   // the evidence lens, “How sure are we?” (GlobeSure.tsx): its value (0 the whole globe … 2 only what was found) and whether its bar is open;
   // closing the bar puts the whole globe back
   const [sure, setSure] = useState(0), [sureOpen, setSureOpen] = useState(false);
+  // beneath the ground (GlobeInside.tsx): its card, the stretch (0 true scale … 1 stretched to see), the layer picked out, and how thick the crust
+  // is drawn on this screen at the moment (for the card's words); a tap into the cut picks its layer and opens the card
+  const [insideOpen, setInsideOpen] = useState(false), [stretch, setStretch] = useState(0), [insideSel, setInsideSel] = useState<LayerId | null>(null), [crustPx, setCrustPx] = useState(0);
+  const onInsideRef = useRef<(id: LayerId) => void>(() => {});
   const closeSure = () => { setSure(0); setSureOpen(false); };
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
   const onLifeRef = useRef<(x: Life) => void>(() => {});
   const [sheetUp, setSheetUp] = useState(false);   // on a phone: an open card raised over the globe (otherwise it takes the time panel's place)
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
-  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true, beliefs: true, routes: true, works: true });
+  const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true, beliefs: true, routes: true, works: true, inside: false });
   const [rockN, setRockN] = useState<{ n: number[]; src: Paper | null } | null>(null), [pick, setPick] = useState<Pick | null>(null), [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ deep: boolean; plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
   useEffect(() => { api.current?.belief(pick && 'belief' in pick ? pick.belief.id : null); }, [pick]);   // (a belief's card draws where it travelled)
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
@@ -1170,6 +1189,7 @@ export function Globe3D() {
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
       uSat: { value: blank as THREE.Texture }, uSatW0: { value: 0 }, uSatW1: { value: 0 }, uBathW0: { value: 0 }, uBathW1: { value: 0 }, uSatLod: { value: 3.5 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
+      uN: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] }, uCut: { value: 0 },   // (beneath the ground: the cut's three directions, and whether it is open)
     };
     // the sphere: each corner shared by the triangles that meet there (an icosahedron as three.js builds it repeats a corner for every triangle,
     // so the heights under it were read six times over)
@@ -1180,9 +1200,21 @@ export function Globe3D() {
     // where the chosen animal is known from: the same sphere drawn again over the ground, shaded only round its dig sites (setRange)
     const RW = phone ? 1024 : 2048, RH = RW / 2, rcv = document.createElement('canvas'); rcv.width = RW; rcv.height = RH;
     const rctx = rcv.getContext('2d')!, rtex = fine(new THREE.CanvasTexture(rcv));
-    const rangeMat = new THREE.ShaderMaterial({ uniforms: { uH0: U.uH0, uH1: U.uH1, uMix: U.uMix, uExag: U.uExag, uSun: U.uSun, uRng: { value: rtex as THREE.Texture }, uRngA: { value: 1 } },
+    const rangeMat = new THREE.ShaderMaterial({ uniforms: { uH0: U.uH0, uH1: U.uH1, uMix: U.uMix, uExag: U.uExag, uSun: U.uSun, uRng: { value: rtex as THREE.Texture }, uRngA: { value: 1 }, uN: U.uN, uCut: U.uCut },
       vertexShader: RANGE_VS, fragmentShader: RANGE_FS, glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, depthTest: false });
     const range = new THREE.Mesh(sphere(phone ? 40 : 64), rangeMat); range.visible = false; range.renderOrder = 1; scene.add(range);
+    // beneath the ground (GlobeInside.tsx): the cut's three faces, each a fan of thin triangles from the centre to the rim, with a shader of their
+    // own (it reads the heights at the rim for the crust and the plates' seams for the cracks: the ground's shader spends none of its texture units)
+    const FN = phone ? 192 : 384, fpos: number[] = [], fidx: number[] = [];
+    for (let f = 0; f < 3; f++) { const c0 = fpos.length / 3; fpos.push(f, 0, 0);
+      for (let k = 0; k <= FN; k++) { fpos.push(f, k / FN * Math.PI / 2, 1); if (k) fidx.push(c0, c0 + k, c0 + k + 1); } }
+    const fgeo = new THREE.BufferGeometry(); fgeo.setAttribute('position', new THREE.Float32BufferAttribute(fpos, 3)); fgeo.setIndex(fidx);
+    const FU = { uStretch: { value: 0 }, uInner: { value: 2 }, uSel: { value: -1 }, uKnown: { value: 1 } };
+    const faces = new THREE.Mesh(fgeo, new THREE.ShaderMaterial({ uniforms: { ...U, ...FU }, vertexShader: FACE_VS(SAMPLE), fragmentShader: FACE_FS(SAMPLE), glslVersion: THREE.GLSL3, side: THREE.DoubleSide }));
+    faces.frustumCulled = false; faces.visible = false; scene.add(faces);
+    const IN = { s: 0, sel: null as LayerId | null };
+    const insideNow = (b: Built | null) => { const on = !!b && L.inside; faces.visible = on; U.uCut.value = on ? 1 : 0;
+      if (b) { FU.uKnown.value = b.deep ? 0 : 1; const st = innerAt(b.t); FU.uInner.value = st === 'there' ? 2 : st === 'argued' ? 1 : 0; } };
     const AU = { uSun: U.uSun, uCam: U.uCam, uAtmo: { value: LOOK0.atmo } };
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
@@ -1204,8 +1236,8 @@ export function Globe3D() {
     // plate motion: an arrow at each patch of about 6°, along the plate's path, as long as it is fast; pale and slow to amber and fast
     const arrowGeo = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.5, -0.12); sh.lineTo(0.18, -0.12); sh.lineTo(0.18, -0.42); sh.lineTo(0.5, 0); sh.lineTo(0.18, 0.42);
       sh.lineTo(0.18, 0.12); sh.lineTo(-0.5, 0.12); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
-    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      vertexShader: 'out vec3 vC; void main() {\n vC = vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\n vC = instanceColor;\n#endif\n gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
+    const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uN: U.uN, uCut: U.uCut },
+      vertexShader: CUT + ' out vec3 vC; void main() {\n vC = vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\n vC = instanceColor;\n#endif\n gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);\n if (cutAway(normalize((instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz))) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); }',
       fragmentShader: OETF + ' in vec3 vC; layout(location = 0) out vec4 o; void main() { o = vec4(oetf(vC), 0.92); }' }), 1500);
     arrows.count = 0; arrows.visible = false; arrows.renderOrder = 2; scene.add(arrows);
     const lift = (e: number) => 1 + Math.max(e, 0) / 6371000 * U.uExag.value + 0.007;
@@ -1220,10 +1252,10 @@ export function Globe3D() {
     };
     // fossil finds: a point of light at each cell with finds in rocks of this slice, sized by how many; blue in the sea, green at the shore, gold on land
     const findMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uScale: { value: renderer.getPixelRatio() }, uInk: { value: 0 } },
-      vertexShader: `attribute float aSize; attribute vec3 aColor; varying vec3 vC; uniform float uScale;
+      uniforms: { uScale: { value: renderer.getPixelRatio() }, uInk: { value: 0 }, uN: U.uN, uCut: U.uCut },
+      vertexShader: `${CUT} attribute float aSize; attribute vec3 aColor; varying vec3 vC; uniform float uScale;
         void main() { vC = aColor; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aSize * uScale * (4.0 / -mv.z); gl_Position = projectionMatrix * mv;
-          vec3 wn = normalize((modelMatrix * vec4(position, 1.0)).xyz); vec3 toCam = normalize(cameraPosition); if (dot(wn, normalize(cameraPosition - (modelMatrix * vec4(position, 1.0)).xyz)) < 0.05) gl_PointSize = 0.0; }`,
+          vec3 wn = normalize((modelMatrix * vec4(position, 1.0)).xyz); vec3 toCam = normalize(cameraPosition); if (dot(wn, normalize(cameraPosition - (modelMatrix * vec4(position, 1.0)).xyz)) < 0.05 || cutAway(wn)) gl_PointSize = 0.0; }`,
       fragmentShader: `varying vec3 vC; uniform float uInk; void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard;
         if (uInk > 0.5) { gl_FragColor = vec4(mix(vC * 0.9, vec3(0.10, 0.08, 0.06), smoothstep(0.3, 0.62, r) * 0.8), 1.0 - smoothstep(0.72, 1.0, r)); return; }   // (on the lens's pencil: a dot of colour, inked)
         float a = smoothstep(1.0, 0.0, r); gl_FragColor = vec4(vC * (0.22 * a + 0.7 * smoothstep(0.35, 0.0, r)), 1.0); }` });
@@ -1239,10 +1271,10 @@ export function Globe3D() {
       finds.geometry.dispose(); finds.geometry = g;
     };
     // the climate rocks of this moment: a map symbol at each, where it lay then (each tied to its plate at the middle of its age, as on the atlas map)
-    const rockMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uScale: { value: renderer.getPixelRatio() } },
-      vertexShader: `attribute float aKind; varying float vKind; varying float vFace; varying float vSize; uniform float uScale;
+    const rockMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uScale: { value: renderer.getPixelRatio() }, uN: U.uN, uCut: U.uCut },
+      vertexShader: `${CUT} attribute float aKind; varying float vKind; varying float vFace; varying float vSize; uniform float uScale;
         void main() { vKind = aKind; vec4 wp = modelMatrix * vec4(position, 1.0); vec4 mv = viewMatrix * wp; vFace = dot(normalize(wp.xyz), normalize(cameraPosition - wp.xyz));
-          vSize = uScale * clamp(38.0 / -mv.z, 7.5, 16.0); gl_PointSize = vFace < 0.05 ? 0.0 : vSize; gl_Position = projectionMatrix * mv; }`,
+          vSize = uScale * clamp(38.0 / -mv.z, 7.5, 16.0); gl_PointSize = vFace < 0.05 || cutAway(normalize(wp.xyz)) ? 0.0 : vSize; gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `varying float vKind; varying float vFace; varying float vSize;
         float tri(vec2 p, float r) { const float k = 1.7320508; p.x = abs(p.x) - r; p.y = p.y + r / k; if (p.x + k * p.y > 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
           p.x -= clamp(p.x, -2.0 * r, 0.0); return -length(p) * sign(p.y); }
@@ -1383,7 +1415,7 @@ export function Globe3D() {
         if (!(ln.layer === 'beliefs' || L[ln.layer])) { for (const x of ln.paths) x.setAttribute('d', ''); ln.ticks?.setAttribute('d', ''); continue; }
         let d = '', ticks = '', pen = false, px = 0, py = 0, carry = 0;
         for (const p of ln.pts) {
-          to.copy(cam).sub(p).normalize(); if (q.copy(p).normalize().dot(to) < 0.03) { pen = false; continue; }   // (the far side, and the very edge)
+          to.copy(cam).sub(p).normalize(); if (q.copy(p).normalize().dot(to) < 0.03 || cutIn(p)) { pen = false; continue; }   // (the far side, and the very edge; and inside the cut)
           q.copy(p).project(camera); const x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
           if (ln.ticks && pen) { const Lh = Math.hypot(x - px, y - py); if (Lh > 0 && Lh < w / 2) { const ux = (x - px) / Lh, uy = (y - py) / Lh;
             for (let s = carry; s < Lh; s += 6) { const a = px + ux * s, b = py + uy * s; ticks += 'M' + a.toFixed(1) + ' ' + b.toFixed(1) + 'l' + (-uy * 3.2).toFixed(1) + ' ' + (ux * 3.2).toFixed(1); }
@@ -1393,17 +1425,57 @@ export function Globe3D() {
         for (const x of ln.paths) x.setAttribute('d', d); ln.ticks?.setAttribute('d', ticks);
       }
     };
+    // beneath the ground: whether a point lies in the cut (its names and lines are not drawn), and the layers' names on the face that faces the
+    // reader most squarely, each at the middle of its band where the band is tall enough for a line of type; a band too thin (the crust and the
+    // plates at true scale) is named at the rim, with a dot, from the side of the hole's middle
+    const cutIn = (p: THREE.Vector3) => U.uCut.value > 0.5 && U.uN.value.every(n => p.dot(n) > 0);
+    const LAYS: [LayerId, string, number, number][] = [['crust', 'Crust', 0, 35], ['lid', 'The plates', 35, PREM.lid], ['upper', 'Upper mantle', PREM.lid, 670],
+      ['lower', 'Lower mantle', 670, 2891], ['outer', 'Outer core: liquid', 2891, 5149.5], ['inner', 'Inner core: solid', 5149.5, R_KM]];
+    const layEl = document.createElement('div'); layEl.className = 'g3-lays'; layEl.setAttribute('aria-hidden', 'true'); el.appendChild(layEl);
+    const layNames = LAYS.map(([id, text]) => { const x = document.createElement('span'); x.className = 'g3-lay'; x.dataset.id = id; x.textContent = text; layEl.appendChild(x); return x; });
+    const INS = { crustPx: 0, said: -1, shown: [] as string[] };
+    const placeInside = (w: number, h: number, boxes: [number, number, number, number][]) => {
+      INS.shown = []; if (!faces.visible) { if (layEl.style.visibility !== 'hidden') layEl.style.visibility = 'hidden'; return; }
+      layEl.style.visibility = 'visible';
+      const N = U.uN.value, f = camera.position.clone().normalize(), Q = new THREE.Vector3();
+      const scr = (v: THREE.Vector3) => { const q = v.project(camera); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
+      const at = (k: number, r: number, th: number) => scr(Q.copy(N[(k + 1) % 3]).multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).multiplyScalar(r));
+      const rOf = (z: number) => 1 - drawnOf(z, IN.s) / R_KM, mid = scr(Q.set(0, 0, 0));
+      const fs = [0, 1, 2].filter(k => N[k].dot(f) > 0.2).sort((a, b) => N[b].dot(f) - N[a].dot(f)), k0 = fs[0] ?? 0;
+      { const p0 = at(k0, 1, Math.PI / 4), p1 = at(k0, rOf(35), Math.PI / 4); INS.crustPx = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]); const c = Math.round(INS.crustPx * 2) / 2; if (c !== INS.said) { INS.said = c; setCrustPx(c); } }
+      const free = (bb: [number, number, number, number]) => !(bb[0] < 2 || bb[2] > w - 2 || bb[1] < 2 || bb[3] > h - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]));
+      LAYS.forEach(([id, , z0, z1], j) => { const x = layNames[j], hide = () => { x.style.visibility = 'hidden'; };
+        if (id === 'inner' && FU.uInner.value < 0.5) return hide();
+        const r0 = rOf(z0), r1 = rOf(z1), rm = (r0 + r1) / 2;
+        // (thick enough for a line of type somewhere? then where its band runs most nearly level, so the name lies along it, on any face that is seen)
+        let thick = false; const cands: { p: number[]; sc: number }[] = [];
+        for (const k of fs) for (let g = 0.1; g < 0.91; g += 0.08) { const th = g * Math.PI / 2, p0 = at(k, r0, th), p1 = at(k, r1, th), band = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]);
+          if (band < 15) continue; thick = true; const pm = at(k, rm, th), pt = at(k, rm, th + 0.02), tx = pt[0] - pm[0], ty = pt[1] - pm[1], lv = Math.abs(tx) / (Math.hypot(tx, ty) || 1);
+          cands.push({ p: pm, sc: lv + 0.2 * Math.min(band, 60) / 60 + 0.1 * N[k].dot(f) - (k === k0 ? 0 : 0.05) }); }
+        const thinCrust = !thick && id === 'crust';
+        if (!thick && !thinCrust) return hide();   // (at true scale the plates are named in the crust's words)
+        const text = thinCrust && IN.s < 0.02 ? 'The crust: this thin' : LAYS[j][1]; if (x.textContent !== text) { x.textContent = text; x.dataset.w = ''; }
+        if (!x.dataset.w) { x.style.visibility = 'visible'; x.dataset.w = String(x.offsetWidth || 80); }   // (measured only when its words change)
+        const tw = +x.dataset.w;
+        if (thinCrust) for (let g = 0.12; g < 0.9; g += 0.1) cands.push({ p: at(k0, 1, g * Math.PI / 2), sc: 1 - Math.abs(g - 0.2) });
+        cands.sort((a, b) => b.sc - a.sc);
+        for (const c of cands) { const p = c.p, left = thinCrust && p[0] > mid[0], x0 = thinCrust ? (left ? p[0] - tw - 8 : p[0] + 8) : p[0] - tw / 2, y0 = p[1] - 8;
+          const bb: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + tw + 2, y0 + 17]; if (!free(bb)) continue;
+          boxes.push(bb); x.style.visibility = 'visible'; INS.shown.push(id); x.classList.toggle('thin', thinCrust); x.classList.toggle('left', left);
+          x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`; x.style.setProperty('--dot', thinCrust ? (left ? tw + 8 : -8) + 'px' : '0'); return; }
+        hide(); });
+    };
     // (each mark's style is written only when it changes: a frame that moves the globe a little rewrites few of them)
     const vis = (m: Mark, on: boolean) => { const v = on ? 'visible' : 'hidden'; if (m.el.style.visibility !== v) m.el.style.visibility = v; };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
     let lastR = 0;
     const placeMarks = () => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [], R = lastR = globeR(h);
-      placeLines(w, h);
+      placeLines(w, h); placeInside(w, h, boxes);
       for (const m of marks) {
         const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
           : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = on ? MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()) : 0;
-        if (!on || facing < 0.15) { vis(m, false); continue; }
+        if (!on || facing < 0.15 || cutIn(m.p)) { vis(m, false); continue; }
         const q = MQ.copy(m.p).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
         const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11, y0 = y - m.h / 2;
         const box = (a: number, wd: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + m.h + 1];
@@ -1448,7 +1520,7 @@ export function Globe3D() {
           turn = { a: camera.position.clone().normalize(), b: m.p.clone().normalize().add(new THREE.Vector3(0, 0.1, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1400, d }; } }
       kick(1500);
     };
-    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true, beliefs: true, routes: true, works: true };
+    let L: Layers = { relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true, beliefs: true, routes: true, works: true, inside: false };
     // THE EVIDENCE LENS (“How sure are we?”, as the paintings have it): v from 0, the whole globe, to 2, only what was found. What is painted
     // fades over 0 → 1 (the grain below the maps' degree, the patches, the coasts' and belts' uneven reading, the ice sheets' painted height, the
     // chop); what is worked out from clues goes to pencil over 1 → 2 (the land's place, heights, coasts, colours, the seas, the ice). From the first
@@ -1461,7 +1533,7 @@ export function Globe3D() {
       if (was !== lens > 1) { finds.visible = findsOn(); rocks.visible = rocksOn(); if (cur) { setFinds(cur); setRocks(cur); } }
       kick(300); };
     const applyLayers = (l: Layers) => { const was = L; L = l; if (cur && cur.t <= HIST_T && was.empires !== l.empires) show(cur.t); U.uExag.value = l.relief ? EXAG : 0; U.uPlates.value = l.plates ? 1 : 0; U.uIceOn.value = l.ice ? 1 : 0; U.uSky.value = l.sky ? 1 : 0; U.uWaters.value = l.waters ? 1 : 0;
-      atmo.visible = !!cur && l.sky; arrows.visible = l.motion; finds.visible = findsOn(); rocks.visible = rocksOn(); if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
+      atmo.visible = !!cur && l.sky; insideNow(cur); arrows.visible = l.motion; finds.visible = findsOn(); rocks.visible = rocksOn(); if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
 
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
     const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
@@ -1495,6 +1567,7 @@ export function Globe3D() {
       const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
       U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = drawnPR;
       U.uRelL.value.copy(f).multiplyScalar(0.45).addScaledVector(r, -0.63).addScaledVector(u, 0.63).normalize();
+      if (L.inside) cutFrame(f, r, u, CUT_AIM).forEach((v, i) => U.uN.value[i].set(v[0], v[1], v[2]));   // (the cut turns with the reader: it always faces them)
       U.uCam.value.copy(camera.position);
       const p0 = performance.now();
       if (drawnPR === PR_FULL) renderer.render(scene, camera);
@@ -1596,7 +1669,7 @@ export function Globe3D() {
         lastEnd = performance.now(); lastDur = spent; setMs(Math.round(lastDur)); PERF.builds.push([target, Math.round(lastDur)]);
         if (cur) { setSlot(0, cur); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : fast ? 220 : 900 }; }
         else { setSlot(0, b); setSlot(1, b); U.uMix.value = 1; earth.visible = true; atmo.visible = L.sky; setStatus(''); }
-        const old = cur; cur = b; U.uDark.value = b.t > 4380 ? 1 : 0; setArrows(b); setFinds(b); setRocks(b); setMarks(b); setRange(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p || 'fact' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
+        const old = cur; cur = b; U.uDark.value = b.t > 4380 ? 1 : 0; insideNow(b); setArrows(b); setFinds(b); setRocks(b); setMarks(b); setRange(b); setTownCard(townCardOf(b)); summary(b); laterFinds(b); U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p || 'fact' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
         setTimeout(() => { if (old && old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl, old.water]) x?.dispose(); }, 1200);
         // something chosen in “Take me to…”: turn to it and open its card, now that its moment is built
         if (aimNext && Math.abs(aimNext.t - b.t) <= Math.max(1e-7, b.t * 1e-4)) { doAim(); kick(1600); busy = false; if (want !== target) show(want, quick); return; }
@@ -1628,6 +1701,11 @@ export function Globe3D() {
       const o = ray.ray.origin, d = ray.ray.direction, bq = o.dot(d), cq = o.lengthSq() - 1, disc = bq * bq - cq;
       if (disc < 0) { U.uPick.value = 0; setInfo(null); kick(200); return; }
       const p = o.clone().addScaledVector(d, -bq - Math.sqrt(disc)).normalize(), b = cur;
+      if (cutIn(p)) {   // beneath the ground: a tap into the cut names the layer it lands on (the nearest face it meets inside its quarter-disc)
+        const N = U.uN.value; let best = Infinity, q: THREE.Vector3 | null = null;
+        for (let i = 0; i < 3; i++) { const dn = d.dot(N[i]); if (Math.abs(dn) < 1e-6) continue; const s = -o.dot(N[i]) / dn; if (s <= 0 || s >= best) continue;
+          const x = o.clone().addScaledVector(d, s); if (x.dot(N[(i + 1) % 3]) >= -1e-6 && x.dot(N[(i + 2) % 3]) >= -1e-6 && x.length() <= 1.05) { best = s; q = x; } }
+        U.uPick.value = 0; setInfo(null); kick(200); if (q) onInsideRef.current(insideLayer(b, q)); return; }
       const lat = Math.asin(p.y) * 180 / Math.PI, lon = Math.atan2(-p.z, p.x) * 180 / Math.PI;
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
       U.uPick.value = 1; U.uPickP.value.copy(p); kick(300);
@@ -1643,6 +1721,12 @@ export function Globe3D() {
         held: L.empires && HIST.d && b.t <= HIST_T && b.E[i] >= 0 ? { of: HIST.d.empires.length,
           in: HIST.d.empires.filter(e => { const st = stageAt(e, yearOf(b.t)); return st && W.regionHas(st.polys, lat, lon); }).map(e => ({ name: e.name, color: e.color })) } : null });
     };
+    // which layer a point inside the Earth lies in, as the faces draw it: its true depth from the stretch, under the ground at the rim above it
+    const insideLayer = (b: Built, q: THREE.Vector3): LayerId => { const r = q.length(), v = q.clone().divideScalar(r), D = (1 - r) * R_KM;
+      const lat = Math.asin(v.y) * 180 / Math.PI, lon = Math.atan2(-v.z, v.x) * 180 / Math.PI;
+      const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.deep ? -1 : b.cellAt[k];
+      const e = b.deep ? NaN : i >= 0 && b.E[i] === b.E[i] ? b.E[i] : -4000;   // (open ocean, off the plates: deep sea)
+      return D <= 0 ? 'crust' : layerAt(trueOf(D, IN.s), e, e >= 0, b.t); };
     // life: the chosen animal (its pins named and brought forward) and a turn to one of its sites, where it lay at this moment
     const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); setRange(cur); kick(300); } };
     // where the chosen animal is known from (the places on its card, and app/public/data/ranges.json, from tiles/finds: the dig sites that list its
@@ -1690,7 +1774,8 @@ export function Globe3D() {
       kick(2600); return true; };
     const ranges = (d: Ranges) => { RNG.d = d; RNG.key = ''; if (cur) setRange(cur); };
     const viewNow = (): [number, number, number] => { const p = camera.position, d = p.length(); return [+(Math.asin(p.y / d) * 180 / Math.PI).toFixed(1), +(Math.atan2(-p.z, p.x) * 180 / Math.PI).toFixed(1), +d.toFixed(2)]; };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens };
+    const insideSet = (sv: number, sel: LayerId | null) => { IN.s = sv; IN.sel = sel; FU.uStretch.value = sv; FU.uSel.value = sel ? LAYER_ORDER.indexOf(sel) : -1; kick(300); };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
@@ -1701,6 +1786,18 @@ export function Globe3D() {
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
+      // beneath the ground: whether the cut is open, its stretch and picked layer, how thick the crust is drawn (px), the layers named, and where on the
+      // screen (CSS px, from the canvas's corner) the middle of a layer lies on the face that faces the reader most, so a check can tap it
+      inside: (id?: LayerId) => { const N = U.uN.value, f = camera.position.clone().normalize(); let k = 0; for (let i = 1; i < 3; i++) if (N[i].dot(f) > N[k].dot(f)) k = i;
+        const L0 = LAYS.find(x => x[0] === id), rOf = (z: number) => 1 - drawnOf(z, IN.s) / R_KM;
+        let at: [number, number] | null = null; if (L0) { const v = N[(k + 1) % 3].clone().add(N[(k + 2) % 3]).normalize().multiplyScalar((rOf(L0[2]) + rOf(L0[3])) / 2).project(camera);
+          at = [(v.x + 1) / 2 * el.clientWidth, (1 - v.y) / 2 * el.clientHeight]; }
+        return { on: faces.visible, cut: U.uCut.value, s: IN.s, sel: IN.sel, crustPx: +INS.crustPx.toFixed(2), shown: INS.shown.slice(), inner: FU.uInner.value, known: FU.uKnown.value,
+          n: N.map(v => v.toArray().map(x => +x.toFixed(4))), at }; },
+      cutAim: (a: Partial<typeof CUT_AIM>) => { Object.assign(CUT_AIM, a); kick(); return { ...CUT_AIM }; },   // (where the cut points: for trying, as tune() is)
+      // the colour drawn at a point of the screen (CSS px from the canvas's corner), from a frame drawn sharp now
+      pixel: (x: number, y: number) => { frame(performance.now(), true); const g = renderer.getContext(), k = g.drawingBufferWidth / el.clientWidth, px = new Uint8Array(4);
+        g.readPixels(Math.round(x * k), Math.round(g.drawingBufferHeight - y * k), 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); return [px[0], px[1], px[2]]; },
       // where on the screen a high piece of land faces the viewer most squarely (so a check can tap land, wherever the globe has turned)
       relief: () => ({ loaded: U.uRel.value !== flat, w: [U.uRelW0.value, U.uRelW1.value], aniso: ANISO, width: U.uRel.value !== flat ? (U.uRel.value.image as HTMLImageElement).width : 0 }),
       // today as satellites see it (the Blue Marble's land, and its shading of the sea floor): loaded, and how strongly at the two moments shown
@@ -1846,7 +1943,8 @@ export function Globe3D() {
   const chooseTruth = (v: boolean) => { setTruth(v); try { localStorage.setItem(TRUTH_KEY, v ? '1' : '0'); } catch { /* remembered on this device when it can be */ } };
   // “How this globe is made”: the whole account, or the part a “?” beside a thing opens (GlobeHow.tsx); a part opened from a card is read over it,
   // and closing it shows the card again
-  const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found }), []);
+  const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found,
+    prem: GLOBE.inside.papers.prem, crust: GLOBE.inside.papers.crust, roots: GLOBE.inside.papers.roots, drill: GLOBE.inside.papers.drill, innerAge: GLOBE.inside.papers.innerAge }), []);
   const openHow = (id: HowId) => setAbout(id);
   const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
   const togglePlayRef = useRef(togglePlay); togglePlayRef.current = togglePlay;
@@ -1916,7 +2014,8 @@ export function Globe3D() {
     const say = (m: string) => { setShareMsg(m); window.setTimeout(() => setShareMsg(''), 4000); };
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url }); } catch { /* the reader closed it */ } return; }
     try { await navigator.clipboard.writeText(url); say('Link copied: paste it to send this moment'); } catch { say(url); } };
-  const findRef = useRef({ openLife, chooseTown }); findRef.current = { openLife, chooseTown };
+  const openInside = () => { setLayers(l => l.inside ? l : { ...l, inside: true }); setInsideOpen(true); setInfo(null); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); setAbout(false); };
+  const findRef = useRef({ openLife, chooseTown, inside: openInside }); findRef.current = { openLife, chooseTown, inside: openInside };
   const span = (a: number, b: number) => b >= 1 ? `${+a.toFixed(a < 10 ? 1 : 0)}–${+b.toFixed(b < 10 ? 1 : 0)} million years ago` : `${timeWords(a)} to ${b > 0 ? timeWords(b).toLowerCase() : 'today'}`;
   const findStart = useMemo<FindItem[]>(() => MOMENTS.map(m => ({ kind: 'moment', label: m.label, sub: timeWords(m.t), go: () => goRef.current(m.t) })), []);
   const findItems = useMemo<FindItem[]>(() => {
@@ -1930,6 +2029,9 @@ export function Globe3D() {
     for (const [n, lat, lon] of GLOBE.towns) out.push({ kind: 'town', label: n, sub: 'where its ground lay', keys: 'town city', go: () => findRef.current.chooseTown({ name: n, lat, lon }) });
     for (const f of GLOBE.firsts) out.push({ kind: f.first != null ? 'first' : 'last', label: f.name, sub: (f.first != null ? 'first known ' : 'last seen ') + timeWords(f.first ?? f.last!).toLowerCase(),
       keys: (f.first != null ? 'first oldest earliest' : 'last extinct died out end') + ' ' + f.how, go: () => goRef.current(f.first ?? f.last!, { pick: { fact: f } }) });
+    // beneath the ground: the Earth cut open (the layer turned on, its card opened; the time stays)
+    out.push({ kind: 'inside', label: 'Beneath the ground', sub: 'the Earth cut open: crust, plates, mantle and core', keys: 'inside layers crust mantle core inner outer moho plates earth centre center earthquake',
+      go: () => findRef.current.inside() });
     if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
       pic: x.p ? silUrl(x.p[0]) : undefined, go: () => { const r = alive(x, tNow.current) ? tNow.current : lifeT(x); api.current?.aim({ t: r, life: x }); findRef.current.openLife(x); } });
     if (hist) {
@@ -1960,7 +2062,13 @@ export function Globe3D() {
     onClick={() => goMoment(m)}>{m.label}{m.t > 0 && <small>{m.t <= HIST_T ? fmtYear(yearOf(m.t)) : timeWords(m.t)}</small>}</button>)}</div>;
   // a card is open: on a phone it takes the time panel's place at the bottom (the time panel steps aside), so the globe is covered no more
   // than before; on a wide screen the globe moves over, out from under it
-  const carded = !!(lv.length || pick || info || townAsk || climOpen || about);
+  // (another card opening closes the inside card; the cut stays open while its layer is on)
+  useEffect(() => { if (lv.length || pick || info || townAsk || climOpen || about) setInsideOpen(false); }, [lv.length, pick, info, townAsk, climOpen, about]);
+  useEffect(() => { if (layers.inside) { setInsideOpen(true); setInfo(null); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); } else { setInsideOpen(false); setInsideSel(null); } }, [layers.inside]);
+  // (before the paint, so the layer picked out on the cut and in the card change in the same frame)
+  useLayoutEffect(() => { api.current?.inside(stretch, insideOpen ? insideSel : null); }, [stretch, insideSel, insideOpen, status]);
+  onInsideRef.current = id => { setInsideSel(id); setInsideOpen(true); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); setAbout(false); };
+  const carded = !!(lv.length || pick || info || townAsk || climOpen || about || (insideOpen && layers.inside));
   useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info]);   // (the globe moves out from under a card)
   if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
     <span className="g3-kicker">Before Us · the living globe</span>
@@ -1990,7 +2098,7 @@ export function Globe3D() {
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}
         words={sureWords(sure, { t, deep: !!stats?.deep, today: t <= 0.0001, iceAge: t >= 0.01 && t <= 2.6, finds: stats && !stats.deep ? stats.finds : null,
-          rocks: rockN ? rockN.n.reduce((a, b) => a + b, 0) : null, life: lifeNow })} />}
+          rocks: rockN ? rockN.n.reduce((a, b) => a + b, 0) : null, life: lifeNow, inside: layers.inside })} />}
       {(() => { const play = <button className="g3-play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? 'Pause the plates' : 'Watch the plates move, towards today'}>{playing ? '❚❚' : '▶'}</button>;
         const help = <Q id="bar" onOpen={openHow} label={bar === 'ruler' ? 'The zooming dial' : 'The timeline bar'} />;
         return bar === 'ruler' ? <TimeDial t={t} onScrub={onScrub} marks={dialMarks} lead={play} swap={<><button className="g3-swap" onClick={() => chooseBar('scrub')}
@@ -2145,6 +2253,8 @@ export function Globe3D() {
         <p className="src">How we know: {pick.spark.papers.map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}.</p>
       </>}
     </aside>}
+    {insideOpen && layers.inside && <InsideCard t={t} s={stretch} onStretch={setStretch} sel={insideSel} onSel={setInsideSel} onClose={() => setInsideOpen(false)}
+      P={GLOBE.inside.papers} cite={cite} crustPx={crustPx} help={<Q id="inside" onOpen={openHow} />} />}
     {climOpen && clim && clim.T != null && <aside className="g3-info g3-climcard" aria-live="polite">
       <button className="x" onClick={() => setClimOpen(false)} aria-label="Close">✕</button>
       <h2>The climate, {timeWords(clim.t).replace(/^Today$/, 'today')}</h2>

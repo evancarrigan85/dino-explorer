@@ -4,11 +4,11 @@
 // which used to be a row of their own in the time panel. Matching is by the start of a word, ignoring case and accents; nothing is sent anywhere.
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
-export type FindKind = 'moment' | 'period' | 'animal' | 'town' | 'volcano' | 'impact' | 'painting' | 'empire' | 'belief' | 'first' | 'last';
+export type FindKind = 'moment' | 'period' | 'animal' | 'town' | 'volcano' | 'impact' | 'painting' | 'empire' | 'belief' | 'first' | 'last' | 'inside';
 export interface FindItem { kind: FindKind; label: string; sub: string; keys?: string; go: () => void; color?: string; pic?: string }
 const KIND: Record<FindKind, [string, number]> = {   // its word in the list, and how it ranks among answers that match as well
   moment: ['Moment', 9], period: ['Period', 8], painting: ['Painting', 7], town: ['Town', 6], animal: ['Animal', 6], volcano: ['Eruption', 5],
-  impact: ['Impact', 5], first: ['First', 5], last: ['Last seen', 5], empire: ['Empire', 4], belief: ['Belief', 4] };
+  impact: ['Impact', 5], first: ['First', 5], last: ['Last seen', 5], empire: ['Empire', 4], belief: ['Belief', 4], inside: ['Layer', 5] };
 /** lower case, no accents, words only */
 export const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 /** how well an answer matches what was typed (0: not at all): every word typed must begin a word of it; the more of its name, the better */

@@ -993,6 +993,51 @@ srv.listen(0, '127.0.0.1', async () => {
           await pc.waitFor({ timeout: 15000 }).catch(() => {}); card = await pc.innerText().catch(() => ''); await pc.locator('.x').first().click().catch(() => {}); } }
       ok('the living globe 120 million years ago draws the land the sea covered at times, as the atlas map does: its wash and ripples where the engine says the sea reached, not on the dry land beside it, and a tap there says so',
         rc.on && rc.n.reached > 10 && rc.n.drawn / rc.n.reached > 0.9 && rc.n.land > 100 && rc.n.dry / rc.n.land > 0.97 && rc.mask > 20 && /the sea at times/i.test(card), JSON.stringify(rc) + ' ' + card.slice(0, 200)); }
+    // BENEATH THE GROUND (Evan, 15 Dec 2026: “How the crust is like a shell”; GlobeInside.tsx): a layer that cuts a corner out of the Earth towards
+    // the reader and draws its layers on the cut's faces, to scale from PREM. Turned on from the Layers panel it opens its card; the names and pins in
+    // the cut are not drawn; at true scale the crust is a line a pixel or two thick, stretched it shows; a tap on a face names its layer; under the
+    // evidence lens it is all pencil; the inner core is drawn as its argued age allows; turned off, the Earth is whole again
+    { await p.goto(url + '#/globe3d/0'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
+      await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click()));
+      await p.evaluate(() => { const g = window.__globe3d; g.view(20, -30, g.fitDist()); });   // (the whole Earth: the check before may have left the view close in)
+      const layer = async () => { await p.click('.g3-laybtn'); await p.click('.g3-layer button[aria-label="Beneath the ground"]'); await p.keyboard.press('Escape'); await p.waitForTimeout(400); };
+      await layer();
+      const st = await p.evaluate(() => { const g = window.__globe3d, I = g.inside('outer'), L = g.inside('lower'), D = Math.PI / 180, N = I.n;
+        const inCut = ([, la, lo]) => { const v = [Math.cos(la * D) * Math.cos(lo * D), Math.sin(la * D), -Math.cos(la * D) * Math.sin(lo * D)]; return N.every(n => n[0] * v[0] + n[1] * v[1] + n[2] * v[2] > 0); };
+        const m = g.marks(), shown = new Set(m.shown), cutNames = m.where.filter(w => shown.has(w[0]) && inCut(w)).map(w => w[0]);
+        return { I, core: I.at ? g.pixel(I.at[0], I.at[1]) : null, mantle: L.at ? g.pixel(L.at[0], L.at[1]) : null, cutNames,
+          card: document.querySelector('.g3-inside')?.innerText || '', first: document.querySelector('.g3-inside h2')?.nextElementSibling?.className || '' }; });
+      ok(dev + ': the living globe opens beneath the ground from the Layers panel: a corner cut away, the outer core drawn orange and the mantle a deeper red where they are, no map name in the cut, and its card, the slider first',
+        st.I.on && st.I.cut === 1 && st.core && st.core[0] > 170 && st.core[0] > st.core[1] && st.core[1] > st.core[2] && st.mantle && st.mantle[0] > st.mantle[1] + 30 && st.mantle[0] < st.core[0]
+          && !st.cutNames.length && /Beneath the ground/.test(st.card) && /earthquake waves/.test(st.card) && /Kozlovsky 1984/.test(st.card) && /Mohorovičić/.test(st.card) && /Lehmann/.test(st.card)
+          && st.first === 'g3-stretch', JSON.stringify({ ...st, card: st.card.slice(0, 120) }));
+      // true scale and stretched: the crust's band on the screen, and the words for each
+      const sc = await p.evaluate(async () => { const g = window.__globe3d, a = g.inside(), w0 = document.querySelector('.g3-stretch p').textContent;
+        document.querySelector('.g3-inside .g3-sure-stops button:last-child').click(); await new Promise(r => setTimeout(r, 400)); g.bench(1);
+        const b = g.inside(), w1 = document.querySelector('.g3-stretch p').textContent; return { t: a.crustPx, s: b.crustPx, w0, w1, named: b.shown }; });
+      ok(dev + ': at true scale the crust is drawn a line under 3 pixels thick, “thinner than the shell” of an egg; stretched to see it is several times thicker, and the card says how many times',
+        sc.t > 0.2 && sc.t < 3 && sc.s > (mob ? 4 : 6) && sc.s / sc.t > 5 && /True scale/.test(sc.w0) && /thinner than the shell/.test(sc.w0) && /Stretched to see: the crust drawn about \d+ times thicker/.test(sc.w1)
+          && sc.named.includes('crust') && sc.named.includes('outer'), JSON.stringify(sc));
+      // a tap on a face names its layer, and the card opens it with how we know
+      const at = await p.evaluate(() => window.__globe3d.inside('lower').at);
+      if (at) await p.evaluate(xy => window.__globe3d.tapAt(xy[0], xy[1]), at); await p.waitForFunction(() => window.__globe3d.inside().sel, null, { timeout: 5000 }).catch(() => {});
+      const tp = await p.evaluate(() => ({ sel: window.__globe3d.inside().sel, on: document.querySelector('.g3-layerlist li.on')?.innerText || '', info: !!document.querySelector('.g3-info dl') }));
+      ok(dev + ': a tap on the cut names the layer it lands on: the lower mantle, opened in the card with how we know, and no place card', tp.sel === 'lower' && /The lower mantle/.test(tp.on) && /How we know/.test(tp.on) && !tp.info, JSON.stringify(tp));
+      if (!mob) {
+        // under the evidence lens all of it is pencil (it is all worked out); the inner core as its argued age allows; and off, the Earth is whole
+        await p.click('.g3-surebtn'); await p.click('.g3-sure .g3-sure-stops button:last-child'); await p.waitForTimeout(500);
+        const pen = await p.evaluate(() => { const g = window.__globe3d, a = g.inside('outer').at; return { c: a ? g.pixel(a[0], a[1]) : null, words: document.querySelector('.g3-sure p')?.textContent || '' }; });
+        await p.click('.g3-sure-head .x'); await p.waitForTimeout(300);
+        const deep = [];
+        for (const t of [300, 1000, 2500]) { await p.evaluate(t => window.__globe3d.go(t), t); await p.waitForFunction(t => window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {});
+          await p.waitForTimeout(300); deep.push(await p.evaluate(() => ({ inner: window.__globe3d.inside().inner, shown: window.__globe3d.inside().shown, card: [...document.querySelectorAll('.g3-layerlist small')].map(x => x.textContent).join('|') }))); }
+        await p.evaluate(() => window.__globe3d.go(0)); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
+        await layer(); const off = await p.evaluate(() => ({ ...window.__globe3d.inside(), card: !!document.querySelector('.g3-inside') }));
+        ok('beneath the ground is all pencil under the lens (its words say so); its inner core is drawn 300 million years ago, dashed 1,000 million years ago when its age is argued, and not drawn 2,500 million years ago; turned off, the Earth is whole again',
+          pen.c && Math.max(...pen.c) - Math.min(...pen.c) < 40 && /Beneath the ground is all pencil/.test(pen.words) && deep[0].inner === 2 && deep[1].inner === 1 && deep[2].inner === 0
+            && deep[0].shown.includes('inner') && !deep[2].shown.includes('inner') && !off.on && off.cut === 0 && !off.card, JSON.stringify({ pen, deep, off: { on: off.on, cut: off.cut, card: off.card } })); }
+      else { await layer(); }
+    }
     // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
     // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million
     // years ago, in the warm Jurassic, the land poleward of 60° is forest, tundra only near the stones dropped by ice in north-east Siberia; 300

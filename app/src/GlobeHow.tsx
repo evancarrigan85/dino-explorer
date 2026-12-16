@@ -5,9 +5,9 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[] }
+export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure' | 'inside';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground'};
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -167,6 +167,18 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         people have looked: far more digging has been done in Europe and North America than elsewhere, so an empty stretch of the globe often means
         nobody has searched it yet, not that nothing lived there. Today almost all of it is measured, by satellites, surveys and soundings, so it
         stays in colour.</p></>],
+    ['inside', <><p><b>Beneath the ground</b> cuts a corner out of the Earth, always the corner facing you, so three faces show its layers. Their depths
+        are PREM’s ({cite(c.prem)}), a model of the whole Earth worked out from how fast earthquake waves cross it at every depth, and from its
+        weight and spin: an average Earth, the same under every place. Nobody has seen any of it. The deepest hole ever drilled reached about 12 km
+        ({cite(c.drill)}). The crust at the rim is a sketch from the heights of the moment: about 7 km of rock under the deep sea floor, about 35 km
+        under land at sea level, and deeper under high ground, about five times as deep as the land is high, because mountains have roots
+        ({cite(c.roots)}; CRUST 5.1 measured it, {cite(c.crust)}), at most 75 km. Mountains at the rim are drawn as tall as the rest of the
+        globe draws them, {EXAG} times taller than they are. At <b>true scale</b> every depth is drawn as it is, so the crust is a line a pixel or
+        two thick. <b>Stretched to see</b> draws the crust and the plates several times thicker and the mantle a little thinner, so every layer shows;
+        the core keeps its true size, and the card says how many times each is stretched. The colours are a key, as atlases colour a cut Earth.
+        The layers are drawn as they are today at every moment, except the solid inner core, whose age is still argued ({cite(c.innerAge)}):
+        drawn dashed where the two studies disagree, and not at all before both put its birth. With the Plates layer on, the plates’ shell is drawn
+        cracked where two of the plate model’s blocks meet at the rim; under the open ocean this globe has no plates’ edges to draw.</p></>],
     ['bar', <><p><b>The timeline bar is stretched.</b> At one scale, the first four billion years would fill almost all of it and the last few thousand
         would be far thinner than a hair, so each great stretch of time has its own share of the bar: the time before the Cambrian, the Paleozoic,
         the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside each the scale is even, except the Ice Age, which widens
