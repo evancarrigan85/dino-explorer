@@ -1051,6 +1051,21 @@ srv.listen(0, '127.0.0.1', async () => {
         && far.over === 0 && near.over === 0 && far.off === 0 && near.off === 0, JSON.stringify({ far, near })); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
+  // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic
+  // systems”): the same moment and view is the same picture whatever came before it. A fresh page, and a page that has been to other moments,
+  // opened a card and come back: the globe's frame identical to the pixel (hash()), the same names shown and named
+  { const look = async (p, t) => { await p.evaluate(t => { location.hash = '#/globe3d/' + t; }, t);
+      await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {});
+      await p.waitForTimeout(800); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
+      return p.evaluate(() => { const g = window.__globe3d; g.view(25, 0, g.fitDist()); g.bench(2); const m = g.marks(); return { ...g.hash(), named: m.named.slice().sort().join('|'), shown: m.shown.length }; }); };
+    const page = async () => { const c = await b.newContext({ viewport: { width: 900, height: 640 }, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(url + '#/globe3d/150'); return [c, p]; };
+    const [c1, p1] = await page(), a = await look(p1, 150); await c1.close();
+    const [c2, p2] = await page(); await look(p2, 66);
+    await p2.evaluate(() => { const c = document.querySelector('canvas.g3-canvas').getBoundingClientRect(); window.__globe3d.tapAt(c.width / 2, c.height / 2); }); await p2.waitForTimeout(400);
+    await p2.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await look(p2, 0.021);
+    const c = await look(p2, 150); await c2.close();
+    ok('never chance, drawn: 150 million years ago from a fresh page, and again after other moments and a card, is the same picture to the pixel with the same names',
+      a.hash && a.hash === c.hash && a.named === c.named && a.shown === c.shown, JSON.stringify({ a, c })); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
   // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
   // (it opens with less motion, so the globe does not spin in the software drawing of a headless browser, then allows motion for the tap)

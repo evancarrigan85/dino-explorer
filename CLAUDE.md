@@ -54,7 +54,7 @@ themselves; and write the code, data and docs with the same care — honest, cre
    (`body.html`, `#mapAbout`). Do not draw something the data cannot support — e.g. today's mountains
    are only drawn for the last 5 million years, on purpose.
 5. **Everything on screen is a function of the data, the timeline position and the clock — never
-   chance.** `Math.random` is used only by the quiz and "Surprise me". Decorative motion on the map
+   chance.** `Math.random` is used only by the quiz and "Surprise me" (`tools/test.js` holds it, for the page's sources and the app's). Decorative motion on the map
    (wakes behind drifting land, light on the water, eruptions and impacts) runs off the clock, stops
    for readers who ask for reduced motion, and is switched off with `WorldMap.setMotion(false)`.
    Motion may decorate; it may not claim anything the data does not hold.
@@ -120,6 +120,8 @@ node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those d
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view
@@ -136,7 +138,8 @@ The live site is GitHub Pages serving `main`. **The standard view is the new app
 “the new standard view with the old atlas as classic view”): `index.html` opens `atlas/`, the built app, which
 `node app/scripts/publish.mjs` copies from `app/dist` (tiles and paintings as files; git keeps one copy of a file however
 many places hold it). `dino-explorer.html` is the **classic view**, at its old address; each links to the other. A release
-that changes the app builds it, passes `node scripts/check.cjs`, then publishes, so `atlas/` is always the checked build;
+that changes the app builds it, passes `node scripts/check.cjs`, then publishes, so `atlas/` is always the checked build (a release that changes how the living globe looks also runs `node tools/look/look.mjs --update`,
+and blesses a worse measure only on purpose, after looking at the pictures);
 `tools/test.js` fails if the front door or `atlas/` is missing.
 Evan has authorised pushing releases straight to `main`: commit on the session branch, push it, then
 `git push origin HEAD:main`. No pull request unless he asks for one. Each release is one commit that
@@ -561,7 +564,23 @@ builds, passes the checks and has been looked at.
   biggest cities and the three best-known animals below 240–260 px, the rest above; a name with no room, or that would run off the screen, steps back
   to its dot (`.bare`, or `named` off for life and cities; each mark measured with and without its name, `m.dw`), and a touch names it; hooks
   `marks().named`, `marks().R`, `fitDist()`. The moments are dated, the timeline's marks quiet (`.ts-mk.on` in the handle's stretch), a card's
-  facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075).
+  facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075). A name's halo is a cartographer's (a tight dark outline at the letters' edges,
+  stacked shadows, then the soft glow) and a name fades in over a narrow band at the rim (`facing` 0.15–0.23), so it is readable or not there.
+  **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
+  thing is there; this says how it looks, the same way every time. 23 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
+  desktop and a phone, the whole Earth and close, a place card, the life list, the pencil lens), each drawn in headless Chromium and measured
+  by `analyze.py` from three pictures (as seen; the globe alone; without the panels) and the page's own boxes: the names (how many, how dense
+  on the disc, none on another or cut by the screen's edge, and how many stand out from the ring of pixels 2 px round their letters at WCAG's
+  4.5), cover (the share of the disc the panels change), share (the Earth's share of the screen), the smallest type, the land's colour (CIELAB
+  chroma), local contrast and sharpness, drift from the blessed picture (a 24 × 16 grid, ΔE) and sameness (four scenes drawn again from a fresh
+  page: the globe's pixels identical, every name and panel in the same place). Each scene scores out of 100 against fixed targets (names 35,
+  screen 25, land 40); `baseline.json` ratchets every measure (`--update` refuses if any got worse; `--bless` only after looking at the pictures
+  in `~/.cache/before-us/look/`); `history.jsonl` keeps every run's scores. The numbers are a guide, not taste. **The hill climb**
+  (`climb.mjs`) moves only presentation settings, `LOOK0` in `Globe3D.tsx` through `__globe3d.tune()` (the sky's glow, its haze over the
+  rim, the waterlines' ink, the relief's shading, the colours' strength, the exposure, the Earth's size from which lesser names appear),
+  a step at a time, kept only if the score rises and nothing gets worse; every step goes to `climb.jsonl`, and its best goes into `LOOK0` by
+  hand after a look. `__globe3d.hash()` fingerprints a frame; check.cjs holds that a moment drawn from a fresh page and after other moments and a
+  card is the same picture.
   **The time dial** ends at today with nothing drawn past it, and
   fades its bands at an edge where they run on. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at

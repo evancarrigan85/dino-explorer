@@ -418,19 +418,21 @@ a { color: var(--link); }
   .g3-legend { padding: 6px 10px; font-size: 11.5px; } }
 
 .g3-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.g3-mk { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6); }
-.g3-mk.land { font: 600 10.5px/1 Georgia, serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 244, 222, 0.86); }
+/* (a name's halo is a cartographer's: a tight dark outline at the letters' edges, then the soft glow, so a name reads over sand, ice and sea alike;
+   the look eval measured most names under WCAG's 4.5 with the glow alone, 16 Dec 2026) */
+.g3-mk { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; text-shadow: 0 0 1px #000, 0 0 2px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5); }
+.g3-mk.land { font: 600 10.5px/1 Georgia, serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 246, 228, 0.96); }
 .g3-mk.land.big { font-size: 12.5px; letter-spacing: 0.2em; }
-.g3-mk.ocean, .g3-mk.super { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.08em; color: rgba(176, 210, 238, 0.82); }
+.g3-mk.ocean, .g3-mk.super { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.08em; color: rgba(204, 228, 248, 0.95); }
 .g3-mk.super { font-size: 15px; letter-spacing: 0.16em; }
-.g3-mk.lake { font: italic 400 11px/1 Georgia, serif; letter-spacing: 0.06em; color: rgba(186, 222, 246, 0.9); }
+.g3-mk.lake { font: italic 400 11px/1 Georgia, serif; letter-spacing: 0.06em; color: rgba(208, 234, 250, 0.96); }
 button.g3-mk { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 3px 7px 3px 0; min-height: 26px; background: none; border: 0; cursor: pointer;
   font: 500 12.5px/1.1 system-ui, sans-serif; color: #fbeed2; }
 button.g3-mk i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f3d79c; box-shadow: 0 0 0 2px rgba(20, 14, 6, 0.8), 0 0 10px 2px rgba(243, 215, 156, 0.7); margin-left: 2px; }
 button.g3-mk.spark.volcano i { background: #ff7a3c; box-shadow: 0 0 0 2px rgba(30, 8, 0, 0.8), 0 0 12px 4px rgba(255, 110, 40, 0.75); }
 button.g3-mk.spark.impact i { background: #e8f2ff; box-shadow: 0 0 0 2px rgba(0, 10, 30, 0.8), 0 0 12px 4px rgba(170, 210, 255, 0.8); }
 /* recorded history: an empire's name in its own colour across its land, a great city's dot (ringed for a million people) */
-button.g3-mk.empire { font: 600 10px/1 Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 240, 214, 0.92); }
+button.g3-mk.empire { font: 600 10px/1 Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; color: #fff2dc; }
 button.g3-mk.empire i { width: 9px; height: 9px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(20, 14, 6, 0.85); }
 button.g3-mk.city { font: 500 11.5px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
 button.g3-mk.city i { width: 6px; height: 6px; background: #fff1dc; box-shadow: 0 0 0 1.5px #5a1c0c; }
@@ -441,7 +443,7 @@ button.g3-mk.city span { display: none; } button.g3-mk.city.named span, button.g
 /* beliefs (a ring where each began; the chosen one's travels named), trade routes (named at the middle, beside a dash of their colour), great works (a small
    square that names itself when touched), and the lines: routes dashed, roads cased, walls with battlement ticks, a belief's travels dashed in violet */
 button.g3-mk.flip { flex-direction: row-reverse; padding: 3px 0 3px 7px; } button.g3-mk.flip i { margin: 0 2px 0 0; }
-button.g3-mk.belief { font: italic 500 11.5px/1 Georgia, serif; color: #f0e2f8; min-height: 22px; gap: 5px; }
+button.g3-mk.belief { font: italic 500 11.5px/1 Georgia, serif; color: #f8eeff; min-height: 22px; gap: 5px; }
 button.g3-mk.belief i { width: 7px; height: 7px; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0, 0 0 0 3.5px rgba(20, 8, 28, 0.8); }
 button.g3-mk.belief.named { font-weight: 700; color: #fff; }
 button.g3-mk.route { font: italic 400 11.5px/1 Georgia, serif; letter-spacing: 0.04em; color: #fbecd2; min-height: 22px; gap: 5px; }

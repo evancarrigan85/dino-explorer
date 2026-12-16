@@ -727,6 +727,7 @@ uniform vec3 uSun, uCam; uniform vec2 uTexel;
 uniform sampler2D uPl0, uPl1; uniform float uPlates, uSky, uPick, uDark, uLandOut; uniform vec3 uPickP;
 uniform sampler2D uRel; uniform float uRelW0, uRelW1;
 uniform sampler2D uSat; uniform float uSatW0, uSatW1, uBathW0, uBathW1, uSatLod;
+uniform vec4 uLook; uniform float uRim;   // (the presentation's settings, LOOK0: the waterlines' ink, the relief's shading, the colours' strength, the exposure; the sky's haze at the rim)
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
 uniform float uDpr, uWLkm; uniform vec3 uRelL;
 uniform float uPaint, uPencil;   // the evidence lens: how much of what is painted is shown (1 all), how much of what is worked out from clues is pencil
@@ -918,7 +919,7 @@ void main() {
     float fw = max(fwidth(dkm), 1e-3), kpx0 = fp * 6371.0 * uDpr, kfl = uWLkm * 0.7, kpx = max(kpx0, kfl), wl = 0.0;
     const float WLD[6] = float[6](2.1, 4.5, 7.3, 10.7, 14.7, 19.5), WLA[6] = float[6](0.46, 0.36, 0.27, 0.2, 0.14, 0.09);
     for (int i = 0; i < 6; i++) { float Di = WLD[i] * kpx; wl = max(wl, WLA[i] * clamp(1.0 - (abs(dkm - Di) - 0.25 * uDpr * fw) / fw, 0.0, 1.0) * (1.0 - smoothstep(0.8, 0.97, Di / ${WL_MAX}.0))); }
-    sea = mix(sea, vec3(0.10, 0.26, 0.38), wl * wlv * 0.85 * smoothstep(0.3, 0.9, kpx0 / kfl));
+    sea = mix(sea, vec3(0.10, 0.26, 0.38), wl * wlv * uLook.x * smoothstep(0.3, 0.9, kpx0 / kfl));
   }
   { // how many CSS pixels out to sea from the coast: from the coast's own edge when the globe is close, from the distance to it (as the
     // waterlines measure it) when a pixel is wider than the coast canvas's own points, where the edge falls inside one pixel and would step
@@ -950,7 +951,7 @@ void main() {
   vec3 lit = gL * (SUN * wrapL * (1.0 - 0.1 * veg) * sunUp + SKYL * (0.6 + 0.4 * dot(n, up)) * day) * rel;
   // and the relief shaded as a cartographer shades it, from the upper left of the page whichever way the globe is turned (uRelL), so the
   // mountains read all across the globe, not only where the light grazes them
-  lit *= clamp(1.0 + 2.6 * (dot(n, uRelL) - dot(up, uRelL)), 0.4, 1.7);
+  lit *= clamp(1.0 + uLook.y * (dot(n, uRelL) - dot(up, uRelL)), 0.4, 1.7);
   lit += gL * SUN * 0.05 * sand * pow(max(dot(V, L), 0.0), 2.0) * sunUp;
   // the sea: its colour lit from above, then the sky mirrored in it, more the flatter you look across it
   vec3 seaLit = sL * (SUN * (0.3 + 0.7 * max(mu, 0.0)) * sunUp + SKYL * day) * 1.15;
@@ -967,15 +968,15 @@ void main() {
   // the sky seen edge-on: a blue haze towards the rim, warmer near dusk
   float rim = pow(1.0 - max(dot(up, V), 0.0), 2.6);
   vec3 sky = mix(vec3(0.17, 0.32, 0.70), vec3(0.85, 0.36, 0.18), smoothstep(0.4, 0.0, mu) * 0.5);
-  col = mix(col, sky * (0.1 + 0.9 * day), rim * 0.45 * day * uSky);
+  col = mix(col, sky * (0.1 + 0.9 * day), rim * uRim * day * uSky);
   col = mix(col, vec3(1.6, 1.05, 0.45), smoothstep(0.3, 0.8, pl.a) * uPlates * 0.6 * (0.35 + 0.65 * day));   // the seams between blocks
   // the place a reader tapped: a thin ring, named in its card
   float pd = distance(p, uPickP); col = mix(col, vec3(1.8, 1.3, 0.6), uPick * smoothstep(0.004, 0.0, abs(pd - 0.022)));
   col += vec3(0.002, 0.004, 0.011) * (1.0 - day);
   col = mix(col, col * vec3(0.3, 0.13, 0.09) * 0.5, uDark);   // before liquid water (said on the page): dark, unmapped rock
   // the finish: a film's curve (ACES, as Narkowicz fits it), then the screen's own curve
-  col *= 0.62; col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
-  col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, 0.88);   // (the curve deepens colours; a little less, so they stay natural)
+  col *= 0.62 * uLook.w; col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, uLook.z);   // (the curve deepens colours; a little less, so they stay natural)
   o = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
   // THE EVIDENCE LENS, its second half: what scientists worked out from clues goes to pencil — where the land lay (the plate model), how high it
   // stood and where its coasts and seas were (the maps of the time), its colours (a sketch), the ice — as the paintings' “How sure are we?” turns
@@ -1033,15 +1034,19 @@ const OCT = 7, OCT_PHONE = 5;
 const RANGE_KM = 250;   // how far the area reaches round a lone dig site: this atlas's choice, said on the card
 
 const ATMO_VS = `out vec3 vN; out vec3 vW; void main() { vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+// THE PRESENTATION'S SETTINGS (tools/look/climb.mjs tunes them against the look eval, tools/look/look.mjs; only how things are shown, never
+// what they mean): the sky's glow beyond the rim, its haze over the rim, the waterlines' ink, the relief's shading, the colours' strength after
+// the film curve, the exposure, and the size of the Earth on the screen (its radius in CSS px) from which the lesser names appear
+const LOOK0 = { atmo: 0.8, rim: 0.45, wl: 0.85, relief: 2.6, sat: 0.88, expo: 1, nameR: 260 };
 const ATMO_R = 1.075;
-const ATMO_FS = `precision highp float; uniform vec3 uSun, uCam; in vec3 vN; in vec3 vW; layout(location = 0) out vec4 o;
+const ATMO_FS = `precision highp float; uniform vec3 uSun, uCam; uniform float uAtmo; in vec3 vN; in vec3 vW; layout(location = 0) out vec4 o;
 void main() {                                         // the thin sky, seen as a glow beyond the edge of the Earth
   vec3 D = normalize(vW - uCam), q = uCam + D * max(-dot(uCam, D), 0.0);   // the nearest point of the line of sight to the Earth's centre
   float b = length(q); if (b < 1.0) discard;
   float k = pow(clamp(1.0 - (b - 1.0) / (${ATMO_R} - 1.0), 0.0, 1.0), 2.8);   // (a soft haze, not a neon line round the Earth: paler and wider, Dec 2026)
   float sl = dot(normalize(q), normalize(uSun)), day = smoothstep(-0.4, 0.5, sl);
   vec3 c = mix(vec3(0.46, 0.64, 0.98), vec3(1.0, 0.62, 0.40), smoothstep(0.35, -0.15, sl) * 0.6);
-  o = vec4(c * k * day * 0.8, 0.0);                  // light added to what lies behind, never a dark disc
+  o = vec4(c * k * day * uAtmo, 0.0);                // light added to what lies behind, never a dark disc
 }`;
 
 export function Globe3D() {
@@ -1106,7 +1111,7 @@ export function Globe3D() {
       uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
       uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
       uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT }, uCrisp: { value: 1 },
-      uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uDome: { value: 1 }, uPaint: { value: 1 }, uPencil: { value: 0 }, uSky: { value: 1 }, uDark: { value: 0 }, uLandOut: { value: 0 },
+      uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uDome: { value: 1 }, uPaint: { value: 1 }, uPencil: { value: 0 }, uSky: { value: 1 }, uLook: { value: new THREE.Vector4(LOOK0.wl, LOOK0.relief, LOOK0.sat, LOOK0.expo) }, uRim: { value: LOOK0.rim }, uDark: { value: 0 }, uLandOut: { value: 0 },
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
       uSat: { value: blank as THREE.Texture }, uSatW0: { value: 0 }, uSatW1: { value: 0 }, uBathW0: { value: 0 }, uBathW1: { value: 0 }, uSatLod: { value: 3.5 },
       uSun: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uTexel: { value: new THREE.Vector2(1 / GW, 1 / GH) },
@@ -1123,7 +1128,7 @@ export function Globe3D() {
     const rangeMat = new THREE.ShaderMaterial({ uniforms: { uH0: U.uH0, uH1: U.uH1, uMix: U.uMix, uExag: U.uExag, uSun: U.uSun, uRng: { value: rtex as THREE.Texture }, uRngA: { value: 1 } },
       vertexShader: RANGE_VS, fragmentShader: RANGE_FS, glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, depthTest: false });
     const range = new THREE.Mesh(sphere(phone ? 40 : 64), rangeMat); range.visible = false; range.renderOrder = 1; scene.add(range);
-    const AU = { uSun: U.uSun, uCam: U.uCam };
+    const AU = { uSun: U.uSun, uCam: U.uCam, uAtmo: { value: LOOK0.atmo } };
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
     atmo.visible = false; scene.add(atmo);
@@ -1305,12 +1310,13 @@ export function Globe3D() {
     // phone”): the land, the seas, the paintings, the eruptions and impacts and the town are always named; the lesser names wait until the Earth is
     // big enough (its radius on the screen, px) — on a phone's whole Earth the faiths and trade routes are their rings and dashes, the cities the four
     // biggest, the animals the three best known; come closer and the rest are named. A name with no room steps back to its dot; a touch names it
+    const SHOW = { ...LOOK0 };   // (the settings as they are now: tune() moves them for the hill climb)
     const wantsName = (m: Mark, R: number) => {
-      if (m.life) return m.life.id === LIFE.sel || (!!m.named && ((m.rank ?? 9) < 3 || R >= 240));
+      if (m.life) return m.life.id === LIFE.sel || (!!m.named && ((m.rank ?? 9) < 3 || R >= SHOW.nameR - 20));
       switch (m.kind) {
-        case 'city': return !!m.named && ((m.rank ?? 99) < 4 || R >= 260);
-        case 'belief': return !!m.named || R >= 260;
-        case 'route': return R >= 260;
+        case 'city': return !!m.named && ((m.rank ?? 99) < 4 || R >= SHOW.nameR);
+        case 'belief': return !!m.named || R >= SHOW.nameR;
+        case 'route': return R >= SHOW.nameR;
         case 'work': return false;
         default: return true;
       }
@@ -1358,7 +1364,8 @@ export function Globe3D() {
         if (m.el.classList.contains('flip') !== flip) m.el.classList.toggle('flip', flip);
         if (m.life || m.kind === 'city') { if (m.el.classList.contains('named') === bare) m.el.classList.toggle('named', !bare); }
         else if (dotted && m.el.classList.contains('bare') !== bare) m.el.classList.toggle('bare', bare);
-        boxes.push(bx); vis(m, true); const op = String(Math.round(Math.min(1, (facing - 0.15) / 0.3) * 20) / 20), tf = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
+        // (a name fades in over a narrow band at the rim, so it is readable or not there: a wide band left a ring of grey half-names)
+        boxes.push(bx); vis(m, true); const op = String(Math.round(Math.min(1, (facing - 0.15) / 0.08) * 20) / 20), tf = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
         if (m.el.style.opacity !== op) m.el.style.opacity = op; if (m.el.style.transform !== tf) m.el.style.transform = tf;
       }
     };
@@ -1629,7 +1636,8 @@ export function Globe3D() {
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
-      ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), fitDist: () => fitLen, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+      ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), fitDist: () => fitLen, tune: (k: Partial<typeof LOOK0>) => { for (const [n, v] of Object.entries(k)) if (n in SHOW && isFinite(v as number)) SHOW[n as keyof typeof LOOK0] = v as number;
+        U.uLook.value.set(SHOW.wl, SHOW.relief, SHOW.sat, SHOW.expo); U.uRim.value = SHOW.rim; AU.uAtmo.value = SHOW.atmo; placeMarks(); kick(); return { ...SHOW }; }, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -1685,6 +1693,10 @@ export function Globe3D() {
         for (let y = y0; y <= y1; y += 2) for (let x = x0; x <= x1; x += 2) { const i = (y * w + x) * 4; if (px[i + 3] < 250 || Math.hypot(x - cx, y - cy) > r * 0.9) continue;
           const k = Math.min(2, Math.floor((x - x0) / (x1 - x0 + 1) * 3)) + 3 * Math.min(2, Math.floor((y - y0) / (y1 - y0 + 1) * 3)); S[k] += px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11; N[k]++; }
         return { cells: S.map((v, k) => N[k] ? Math.round(v / N[k]) : null), r: Math.round(r), box: [x0, y0, x1, y1], h }; },
+      // the whole frame's fingerprint (FNV-1a over its pixels): the same moment, view and settings must give the same one, whatever came before
+      hash: () => { frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+        g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); let a = 0x811c9dc5; for (let i = 0; i < px.length; i++) { a ^= px[i]; a = Math.imul(a, 0x01000193); }
+        return { hash: (a >>> 0).toString(16), w, h }; },
       probe: () => { frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
         g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); let n = 0, r = 0, gg = 0, b = 0; const C: number[] = [];
         for (let i = 0; i < px.length; i += 4 * 7) if (px[i + 3] > 200) { n++; r += px[i]; gg += px[i + 1]; b += px[i + 2]; C.push(Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2])); }
