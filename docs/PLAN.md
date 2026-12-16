@@ -107,9 +107,8 @@ against plains (2.6×); three layers switched (all visible); ten great lakes at 
 and seas' names over their own ground. It found, and this release fixes: the Caspian drawn the palest water on the screen though the page
 calls it a plain middle blue (a slope test switched it off); the Ice Age's polar desert near-white beside the ice, so the ice's edge was lost
 over England, Germany and Alaska; a dot near the rim lettering its name across another land (the Haudenosaunee over the North Atlantic) or
-off the Earth. *Still open*: **the globe never draws the land the sea reached at its highest** (the atlas map's blue ripples, Kocsis &
-Scotese 2021), so Borealopelta, found in sea rocks, and the Gogo reef stand on dry land on the globe (the engine agrees with the papers);
-that layer is the next geography step. Chicago, at the very edge of the ice at 21,000 years, is drawn just outside it (the edge's smoothing).
+off the Earth. *Then open, now drawn (below)*: the globe did not draw the land the sea reached at its highest (the atlas map's blue ripples,
+Kocsis & Scotese 2021), so Borealopelta, found in sea rocks, and the Gogo reef stood on dry land on the globe. Chicago, at the very edge of the ice at 21,000 years, is drawn just outside it (the edge's smoothing).
 Two facts the engine itself misses (Isotelus at Churchill, Spinosaurus's Bahariya site) are the benchmark's targets, not the drawing's.
 *xQc's approach* (16 Dec; the streamer builds a Roblox game, “Rot Run”, live with Claude Code: plain words and sketches, several sessions at
 once on cars, the island, graphics and gameplay, “swarms”, and he plays each change in Roblox Studio —
@@ -142,6 +141,25 @@ other cool things people are doing with AI code”). Read 15 Dec; what to take f
   won at least 13 of 27 Information is Beautiful awards in one year ([an analysis](https://datavizuniverse.substack.com/p/insights-from-the-iib-awards)): guided
   stories on the globe (idea 10, 14 Dec) are the most proven next step. A [GSA Today study](https://www.geosociety.org/gsa-today/september-2023/paleogeographic-maps-audience-insights-on-portrayal-of-ancient-terrain-and)
   asked readers how ancient terrain should be drawn: read it before the next look change.
+
+**16 Dec 2026: the sea at times, and a bar that zooms.** *The sea at times* (the geography eval's open item): the land the sea covered when it
+rose highest (Kocsis & Scotese 2021) and the soft spots where sea creatures' own fossils show a sea both maps leave dry are drawn on the living
+globe as the atlas map draws them, a watery wash and rows of small ripples a pixel or so wide at any distance; the place card says so (“The sea
+at times”, with the digs and kinds where fossils show it) and its “?” says what the ripples mean and that each map stands for 5 million years.
+Making it found a fault of its own: a fossil spot's radius was measured along a direction the plates had turned east–west, stretched twice, so
+near the poles a 220 km spot reached ~300 km and drew the sea over the Siberian Traps; each spot is now its true size. *The bar zooms* (Evan,
+of the classic view's range chips: “select the different periods to quickly change the range of the slider? That's convenient”): the names
+under the timeline bar are buttons; the Mesozoic makes the bar the Mesozoic, its names its periods, the Jurassic its epochs (ICS, as the
+classic timeline has them), “‹” back up; the zoom is a window on the same bar, so it glides and nothing jumps. *Measured*: the app's 288 checks
+pass (one new for each); the geography eval now finds 13 of the 15 named sea facts drawn as the papers have them (10 before: Borealopelta at
+sea, Dunkleosteus and the Gogo reef), every one as its engine says, the sea at times drawn at every point away from its edges and kept off 99.8%
+of the dry land beside it. Blessed on purpose, after looking: the relief measure 2.631 → 2.605 and the coast 0.9908 → 0.9902, because the
+Earth is drawn a pixel higher (the names row under the bar is two pixels taller) and the measures' windows on the rim and coasts moved; only 5
+of the 250 plains points whose texture changed at 300 Ma lie near ripples. The look eval 82.97 → 83.1, blessed on purpose: the land's colour
+is a little less strong at 66 and 150 Ma, where the wash now covers what the sea had just left (the middle of North America at 66 Ma), and
+one name, Pliosaurus at 150 Ma over the wash in England, is now just under WCAG's 4.5 (4.07). `look.mjs --again` measures the last run's
+pictures again, as `geo.mjs --again` does, so a run can be blessed after looking without drawing it twice. Still open: the Kem Kem's and
+Isotelus's places (the engine's own land and sea, a data question), Chicago just outside the ice, three continents' names over sea.
 
 **Next: beneath the ground — the crust as a shell** (Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a
 shell”). The globe opens: a wedge cut out towards the reader, the layers on its faces to scale from PREM (Dziewonski & Anderson 1981): the crust

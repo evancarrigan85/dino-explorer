@@ -1,10 +1,12 @@
 {
  "summary": {
-  "factsDrawn": 0.6667,
+  "factsDrawn": 0.8667,
   "factsAgree": 1,
-  "coast": 0.9908,
-  "coastWorst": 0.9782,
-  "relief": 2.631,
+  "coast": 0.9902,
+  "coastWorst": 0.9761,
+  "reach": 1,
+  "reachDry": 0.9983,
+  "relief": 2.605,
   "layers": 1,
   "lakes": 1,
   "ice": 0.9444,
@@ -17,9 +19,12 @@
   "hell-creek-land",
   "maiasaura-land",
   "elasmosaurus-seaway",
+  "borealopelta-at-sea",
   "liaoning-land",
   "tendaguru-land",
   "siberian-traps-on-land",
+  "dunkleosteus-sea",
+  "gogo-reef",
   "burgess-in-sea"
  ]
 }

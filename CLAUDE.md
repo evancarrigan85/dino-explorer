@@ -120,9 +120,9 @@ node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those d
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
-node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
-node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice]   # the geography eval: the living globe draws what its evidence holds (~25 min)
+node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view

@@ -12,6 +12,7 @@
 // The numbers are a guide and a ratchet, not taste itself: none of them may get worse without saying so (--update refuses, as the benchmark
 // does), and a change that is meant to alter the look is blessed on purpose (--bless, after looking at the pictures in ~/.cache/before-us/look).
 // Usage: node tools/look/look.mjs [--only id,id] [--update] [--bless] [--json out.json] [--dist app/dist|atlas] [--tag name (its own folder of pictures)]
+//        [--again (measure the last run's pictures again, without drawing them: to bless a run after looking at it)]
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import os from 'node:os'; import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
@@ -123,4 +124,8 @@ function report(res, errs) {
   else if (UPDATE) console.log('Not updated: something got worse (bless it on purpose with --bless after looking at the pictures).');
   return worse.length ? 1 : 0;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().then(c => process.exit(c), e => { console.error(e); process.exit(2); });
+// (--again: the pictures and page boxes of the last run in this folder, measured again)
+function again() { const man = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')), res = analyze(OUT, man.scenes);
+  if (arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(res, null, 1));
+  return report(res, []); }
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) (process.argv.includes('--again') ? Promise.resolve().then(again) : main()).then(c => process.exit(c), e => { console.error(e); process.exit(2); });
