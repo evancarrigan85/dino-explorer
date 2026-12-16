@@ -85,7 +85,7 @@ seas, paintings, eruptions, impacts and the town are always named; on a phone's 
 dashes, the cities the four biggest, the animals the three best known; closer in the rest are named; a name with no room (or that would run off
 the screen) steps back to its dot, and a touch names it. The moments beside the title are dated and joined by a thread; the timeline's marks are
 small and quiet, brighter in the stretch the handle is in; a card's facts read down the card, each label over its words (beside the labels the
-words had a third of the card); the sky's rim is a soft haze, not a neon line. Checks: the dock, the place card, the names (phone, far and near).
+words had a third of the card); the sky's rim is a soft haze, not a neon line. Checks: the dock, the place card, the names (phone, far and near). Shipped 16 Dec (b6439df; app 283 passed, page 433 passed).
 
 **15 Dec 2026: what's out there** (Evan: “do some research too on what's out there … not directly narrowly scoped dinosaur or globe comps but
 other cool things people are doing with AI code”). Read 15 Dec; what to take from each:
