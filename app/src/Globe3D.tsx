@@ -30,6 +30,7 @@ import { authors } from './cite';
 type Engine = any;
 const SIDE_MQ = '(min-width: 900px) and (min-height: 820px)';
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NORTH = 0.5 * Math.PI / 180;   // (north turned less than half a degree is north up)
 const EXAG = 22;                                         // heights drawn 22 times taller than they are (said on the page)
 const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }[] = [   // aim: turn to that eruption or impact, where it lay then
   { t: 0, label: 'Today' },
@@ -100,12 +101,12 @@ const PLACES: Place[] = [
 type Pick = { place: Place } | { spark: Spark } | { town: true } | { fact: First } | { empire: Empire } | { city: CityNow } | { belief: Belief } | { route: Route } | { work: Work };
 type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string } | { k: 'tree'; id: string; sel?: string };
 // something to go to once its moment is built: a mark to turn to (by its name), an animal's site, a card to open, or a shared link's view
-interface Aim { t: number; text?: string; life?: Life; pick?: Pick; view?: [number, number, number] }
-// a link to this moment (Evan, 15 Dec 2026: “shareable links”): #/globe3d/<million years ago>?v=<lat>,<lon>,<distance>&town=<name>,<lat>,<lon>&open=<kind>:<id>&sure=<0–2>
+interface Aim { t: number; text?: string; life?: Life; pick?: Pick; view?: number[] }
+// a link to this moment (Evan, 15 Dec 2026: “shareable links”): #/globe3d/<million years ago>?v=<lat>,<lon>,<distance>[,<north's turn, degrees>]&town=<name>,<lat>,<lon>&open=<kind>:<id>&sure=<0–2>
 // — the time, where the globe is turned, the town followed and the card open; read once when the page opens, then the address keeps the time only
-interface Shared { view?: [number, number, number]; town?: Town; open?: [string, string]; sure?: number }
+interface Shared { view?: number[]; town?: Town; open?: [string, string]; sure?: number }
 const readShare = (h: string): Shared => { const q = h.split('?')[1]; if (!q) return {}; const P = new URLSearchParams(q), out: Shared = {};
-  const v = (P.get('v') || '').split(',').map(Number); if (v.length === 3 && v.every(Number.isFinite) && Math.abs(v[0]) <= 90) out.view = v as [number, number, number];
+  const v = (P.get('v') || '').split(',').map(Number); if ((v.length === 3 || v.length === 4) && v.every(Number.isFinite) && Math.abs(v[0]) <= 90) out.view = v;
   const tw = (P.get('town') || '').split(','); if (tw.length >= 3) { const lon = +tw.pop()!, lat = +tw.pop()!, name = tw.join(',').trim().slice(0, 60); if (name && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) out.town = { name, lat, lon }; }
   const o = P.get('open'), k = o ? o.indexOf(':') : -1; if (o && k > 0) out.open = [o.slice(0, k), o.slice(k + 1)];
   const su = +(P.get('sure') || ''); if (su > 0 && su <= 2) out.sure = su;   // (the evidence lens, “How sure are we?”)
@@ -1128,9 +1129,10 @@ export function Globe3D() {
   const host = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(() => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); return m ? Math.min(T_MAX, +m[1]) : 66; });
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState<false | true | HowId>(false), [ms, setMs] = useState<number | null>(null);
+  const compassRef = useRef<HTMLButtonElement>(null);   // (its needle is turned by the frames themselves, not by React)
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
     life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
-    aim: (A: Aim) => void; viewNow: () => [number, number, number]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void } | null>(null);
+    aim: (A: Aim) => void; viewNow: () => number[]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void; compass: () => void } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [climOpen, setClimOpen] = useState(false);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
@@ -1548,7 +1550,8 @@ export function Globe3D() {
       atmo.visible = !!cur && l.sky; insideNow(cur); arrows.visible = l.motion; finds.visible = findsOn(); rocks.visible = rocksOn(); if (cur) { setArrows(cur); setFinds(cur); setRocks(cur); } if (!l.places) setPick(null); kick(300); };
 
     let until = 0, fade: { from: number; dur: number } | null = null, turn: { a: THREE.Vector3; b: THREE.Vector3; from: number; dur: number; d: number; d1?: number; done?: () => void } | null = null;
-    const touched = { v: false }; let stepping: string | null = null;   // (the site being stepped into, for the checks)
+    const touched = { v: false }; let stepping: string | null = null;
+    const CMP = { ro: NaN, st: -1 };   // (what the compass shows now)   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
     const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
@@ -1585,6 +1588,11 @@ export function Globe3D() {
       // (the slow turn by the time passed, not a step a frame: on a screen that refreshes 120 times a second it had turned twice as fast)
       const dt = now - lastUpd > 100 || now <= lastUpd ? 1 / 60 : (now - lastUpd) / 1000; lastUpd = now;
       const moved = controls.update(dt), spin = controls.autoRotate && !held && !anim;
+      // the compass turns with the picture (the needle shows where north is at the middle of the view) and says what a tap will do
+      const cb = compassRef.current;
+      if (cb) { const ro = controls.roll, off = Math.abs(ro) > NORTH, st = off ? 1 : fitLen > 0 && camera.position.length() < fitLen * 0.97 ? 2 : 0;
+        if (!(Math.abs(ro - CMP.ro) <= 1e-4)) { CMP.ro = ro; cb.style.setProperty('--ro', (ro * 180 / Math.PI).toFixed(2) + 'deg'); }
+        if (st !== CMP.st) { CMP.st = st; const w = ['North is up', 'Put north back up', 'Back to the whole Earth'][st]; cb.dataset.st = String(st); cb.setAttribute('aria-label', w); cb.title = w; } }
       if (held || anim || (moved && !spin)) lastMove = now;
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
@@ -1593,7 +1601,7 @@ export function Globe3D() {
       setPR(light ? prMove : PR_FULL); dirty = false; lastDraw = now;
       // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
       // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
-      const f = camera.position.clone().normalize(), r = new THREE.Vector3().crossVectors(camera.up, f).normalize(), u = new THREE.Vector3().crossVectors(f, r);
+      const f = camera.position.clone().normalize(), r = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), u = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);   // (the screen's own across and up, whichever way north is turned)
       U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = drawnPR;
       U.uRelL.value.copy(f).multiplyScalar(0.45).addScaledVector(r, -0.63).addScaledVector(u, 0.63).normalize();
       if (L.inside) cutFrame(f, r, u, CUT_AIM).forEach((v, i) => U.uN.value[i].set(v[0], v[1], v[2]));   // (the cut turns with the reader: it always faces them)
@@ -1785,7 +1793,7 @@ export function Globe3D() {
     // sites, and open its card
     let aimNext: Aim | null = null;
     const doAim = () => { const A = aimNext; aimNext = null; if (!A || !cur) return;
-      if (A.view) { const [la, lo, d] = A.view, D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null;
+      if (A.view) { const [la, lo, d, ro] = A.view, D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null; controls.setRoll((ro || 0) * D);
         camera.position.set(Math.cos(la * D) * Math.cos(lo * D), Math.sin(la * D), -Math.cos(la * D) * Math.sin(lo * D)).multiplyScalar(Math.min(6, Math.max(1.15, d))); controls.update(); kick(600); }
       else if (A.life) { lifeSite(A.life, 0); return; }
       const m = A.text ? marks.find(k => k.text === A.text) : null;
@@ -1802,9 +1810,15 @@ export function Globe3D() {
         done: () => { setTimeout(() => { location.hash = P.href + '/from-globe3d'; }, 120); } };
       kick(2600); return true; };
     const ranges = (d: Ranges) => { RNG.d = d; RNG.key = ''; if (cur) setRange(cur); };
-    const viewNow = (): [number, number, number] => { const p = camera.position, d = p.length(); return [+(Math.asin(p.y / d) * 180 / Math.PI).toFixed(1), +(Math.atan2(-p.z, p.x) * 180 / Math.PI).toFixed(1), +d.toFixed(2)]; };
+    const viewNow = (): number[] => { const p = camera.position, d = p.length(), ro = Math.round(controls.roll * 180 / Math.PI), v = [+(Math.asin(p.y / d) * 180 / Math.PI).toFixed(1), +(Math.atan2(-p.z, p.x) * 180 / Math.PI).toFixed(1), +d.toFixed(2)];
+      return ro ? [...v, ro] : v; };   // (and which way north points, when it is turned)
+    // the compass: north back up if it is turned; if it is up, the whole Earth back in view if the reader has come closer (Evan, 16 Dec 2026:
+    // “a reset orientation button”)
+    const compass = () => { touched.v = true; controls.autoRotate = false;
+      if (Math.abs(controls.roll) > NORTH) { turn = null; controls.northUp(reduceMotion()); kick(900); return; }
+      const d = camera.position.length(); if (fitLen && d < fitLen * 0.97) { const a = camera.position.clone().normalize(); turn = { a, b: a.clone(), from: performance.now(), dur: reduceMotion() ? 1 : 900, d, d1: fitLen }; kick(1100); } };
     const insideSet = (sv: number, sel: LayerId | null) => { IN.s = sv; IN.sel = sel; FU.uStretch.value = sv; FU.uSel.value = sel ? LAYER_ORDER.indexOf(sel) : -1; kick(300); };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet, compass };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
@@ -1858,7 +1872,7 @@ export function Globe3D() {
           const q = v.clone().multiplyScalar(lift(cur.E[i])).project(camera), x = (q.x + 1) / 2 * r.width, y = (1 - q.y) / 2 * r.height, d = -f; if (d < bd) { bd = d; best = [x, y]; } }
         return best; },
       // look at a place (latitude and longitude where it lies at this moment) from a distance in Earth radii, at once
-      view: (lat: number, lon: number, dist: number) => { const D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null;
+      view: (lat: number, lon: number, dist: number, roll = 0) => { const D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null; controls.setRoll(roll * D);
         camera.position.set(Math.cos(lat * D) * Math.cos(lon * D), Math.sin(lat * D), -Math.cos(lat * D) * Math.sin(lon * D)).multiplyScalar(dist); controls.update(); camera.updateMatrixWorld(); kick(400); },   // (the matrix now: a tap straight after reads this view, not the last frame's)
       // where a place (latitude and longitude where it lies at this moment) is on the screen, or null if it faces away
       screenOf: (lat: number, lon: number) => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(), v = vOf(lon, lat), i = cellOf(cur, v), e = i >= 0 ? cur.E[i] : 0;
@@ -1951,7 +1965,11 @@ export function Globe3D() {
       turnTo: (lat: number, lon: number, ms = 1400) => { touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: vOf(lon, lat).normalize(), from: performance.now(), dur: ms, d: camera.position.length() }; kick(ms + 200); },   // (a glide to a place, as Take me to… starts one)
       // (the hand: the point of the Earth under a point of the canvas, as the controls see it, [lat, lon]; their state, and the moving frames' pace)
       under: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(), v = controls.under({ x: r.left + x, y: r.top + y }); return v ? [+(Math.asin(v.y) * 180 / Math.PI).toFixed(3), +(Math.atan2(-v.z, v.x) * 180 / Math.PI).toFixed(3)] : null; },
-      hand: (stop?: boolean) => { if (stop) controls.stop(); return { ...controls.stats, holding: controls.holding, gliding: controls.gliding, prMove, prFull: PR_FULL, prMin: PR_MIN, fps: FPS.ema ? +(1000 / FPS.ema).toFixed(1) : null, crisp: U.uCrisp.value }; },
+      hand: (stop?: boolean) => { if (stop) controls.stop(); const q = camera.quaternion.clone().invert(), sun = U.uSun.value.clone().applyQuaternion(q);
+        const cb = compassRef.current;
+        return { ...controls.stats, holding: controls.holding, gliding: controls.gliding, prMove, prFull: PR_FULL, prMin: PR_MIN, fps: FPS.ema ? +(1000 / FPS.ema).toFixed(1) : null, crisp: U.uCrisp.value,
+          roll: +(controls.roll * 180 / Math.PI).toFixed(2), sun: sun.toArray().map(x => +x.toFixed(4)), compass: cb ? { label: cb.getAttribute('aria-label'), turn: cb.style.getPropertyValue('--ro') } : null }; },
+      centre: () => { const c = controls.centre(), r = renderer.domElement.getBoundingClientRect(); return [c.x - r.left, c.y - r.top]; },   // (where the Earth's middle is on the canvas)
       snapLight: () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; lastMove = performance.now(); frame(performance.now());
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; })
@@ -2122,6 +2140,11 @@ export function Globe3D() {
           {clim.share ? ` · seas over ${Math.round(clim.share.pct)}% of the continents` : ''}</button><Q id="climate" onOpen={openHow} /></div>}
         {t > 540 && t <= 1800 && <div className="g3-note">No elevation maps reach this far back: the land is drawn flat, where the plate model puts it.</div>}</div>
       {side && moments}
+          {/* (in the header: on a phone it sits just under the title's block, whatever its height) */}
+      <button className="g3-compass" ref={compassRef} onClick={() => api.current?.compass()} aria-label="North is up" title="North is up">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle className="ring" cx="20" cy="20" r="16.5" /><text x="20" y="10.2">N</text>
+        <path className="nn" d="M20 12.2l3.3 7.8h-6.6z" /><path className="ns" d="M20 27.8l3.3-7.8h-6.6z" /><circle className="hub" cx="20" cy="20" r="1.3" /></svg>
+      </button>
     </header>
     {findOpen && <GlobeFind items={findItems} start={findStart} onClose={() => setFindOpen(false)} />}
     {status && <div className="g3-status">{status}</div>}

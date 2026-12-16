@@ -939,3 +939,23 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-layerlist b { display: block; font: 600 13px system-ui, sans-serif; color: #fff6e2; }
 .g3-layerlist small { display: block; font-size: 11.5px; color: rgba(242, 234, 216, 0.66); }
 .g3-layerlist li > p { margin: 4px 6px 8px 30px; }
+
+/* the compass (Evan, 16 Dec 2026: “a reset orientation button”): the needle and its N are turned by the frames to where north points at the middle
+   of the view; a tap puts north back up, or, with north up, brings the whole Earth back. Above the time panel at the left on a wide screen;
+   under the title at the right on a phone */
+.g3-compass { position: fixed; z-index: 4; left: max(20px, env(safe-area-inset-left)); bottom: calc(var(--g3-foot, 200px) + 12px); width: 44px; height: 44px; padding: 0;
+  border-radius: 50%; display: grid; place-items: center; background: rgba(9, 13, 21, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); color: #efe6d2;
+  cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); transition: opacity .2s, border-color .2s; }
+.g3-compass svg { width: 36px; height: 36px; transform: rotate(var(--ro, 0deg)); }
+.g3-compass .ring { fill: none; stroke: rgba(239, 230, 210, 0.28); stroke-width: 1; }
+.g3-compass text { font: 600 7.5px system-ui, sans-serif; fill: #efe6d2; text-anchor: middle; }
+.g3-compass .nn { fill: #e0674a; } .g3-compass .ns { fill: rgba(239, 230, 210, 0.5); } .g3-compass .hub { fill: #0b1019; }
+.g3-compass[data-st="0"] { opacity: 0.62; }
+.g3-compass[data-st="1"] { border-color: rgba(224, 103, 74, 0.75); }
+.g3-compass:hover, .g3-compass:focus-visible { opacity: 1; border-color: rgba(214, 170, 92, 0.8); }
+.g3.finding .g3-compass { visibility: hidden; }
+@media (max-width: 760px) {
+  .g3-compass { position: absolute; left: auto; bottom: auto; right: max(12px, env(safe-area-inset-right)); top: calc(100% + 10px); width: 40px; height: 40px; }
+  .g3-compass svg { width: 33px; height: 33px; }
+  .g3.carded.sheet-up .g3-compass { visibility: hidden; }
+}

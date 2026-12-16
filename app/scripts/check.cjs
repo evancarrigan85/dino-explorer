@@ -1182,6 +1182,68 @@ srv.listen(0, '127.0.0.1', async () => {
         const steps = P.slice(1).map((v, i) => ang(P[i], v)), end = g.cam(), D = Math.PI / 180, want = [Math.cos(-10 * D) * Math.cos(-160 * D), Math.sin(-10 * D), -Math.cos(-10 * D) * Math.sin(-160 * D)];
         return { n: P.length, dMin: +Math.min(...len).toFixed(3), dMax: +Math.max(...len).toFixed(3), maxStep: +Math.max(...steps).toFixed(2), total: +steps.reduce((a, b) => a + b, 0).toFixed(1), off: +ang(end, want).toFixed(2) }; });
       ok(dev + ': a glide to the far side of the Earth goes round it at an even distance and ends over the place', G.dMax - G.dMin < 0.01 && G.off < 0.5 && G.total < 185 && G.n >= 3, JSON.stringify(G)); }
+    // turned like a knob (Evan, 16 Dec 2026: “One or two finger control for the knob turn style. And a reset orientation button”): one finger
+    // that starts on the space round the Earth turns it about its middle, as a dial; two fingers twist it on a phone (past about 12°), Shift and a
+    // drag on a desktop; the light stays at the screen's upper left; with north turned the point under the finger still stays under it and a
+    // flick still glides the hand's way; a dial let go while turning turns on and slows; the compass shows north and a tap puts it back up, then
+    // (north up, closer in) brings the whole Earth back; a shared link carries the turn
+    if (ready) { const K = await p.evaluate(async mob => {
+        const g = window.__globe3d, c = document.querySelector('canvas.g3-canvas'), r = c.getBoundingClientRect(), fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+        const ev = (type, id, x, y, o = {}) => c.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: o.mouse ? 'mouse' : 'touch', isPrimary: id === 1, clientX: r.left + x, clientY: r.top + y,
+          bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, shiftKey: !!o.shift }));
+        const busy = ms => { const t = performance.now(); while (performance.now() - t < ms); }, deg = (u, v) => u && v ? Math.hypot(u[0] - v[0], (u[1] - v[1]) * Math.cos(u[0] * Math.PI / 180)) : 99;
+        const D = Math.PI / 180, wait = async ms => { const t = performance.now(); while (performance.now() - t < ms) await fr(); };
+        g.view(20, 10, g.fitDist() * 1.1); await fr(); g.hand(true);
+        const [cx, cy] = g.centre(), sun0 = g.hand().sun, out = { centre: [Math.round(cx), Math.round(cy)] };
+        let rim = 0; while (rim < 2000 && g.under(cx, cy - rim)) rim += 4; const up = cy - rim - 30 > 0, Rd = rim + 30, sg = up ? 1 : -1;
+        const at = a => [cx + Rd * Math.cos(a * D), cy - Rd * Math.sin(a * D)], a0 = up ? 90 : -90;
+        // one finger on the space round the Earth turns it as a dial: 40° anticlockwise, then held still, then let go
+        out.off = !g.under(...at(a0)); ev('pointerdown', 1, ...at(a0));
+        for (let k = 1; k <= 8; k++) { ev('pointermove', 1, ...at(a0 + 5 * k)); await fr(); }
+        busy(260); ev('pointerup', 1, ...at(a0 + 40)); await fr();
+        const h1 = g.hand(); out.dial = { roll: h1.roll, gliding: h1.gliding, compass: h1.compass, sun: h1.sun, sun0 };
+        out.lightKept = Math.max(...h1.sun.map((v, i) => Math.abs(v - sun0[i])));
+        // with north turned, the point under the finger still stays under it
+        const x0 = cx, y0 = cy + (mob ? -20 : 0), a = g.under(x0, y0); ev('pointerdown', 1, x0, y0); let worst = 0;
+        for (let k = 1; k <= 4; k++) { ev('pointermove', 1, x0 + 14 * k, y0 + 9 * k); await fr(); worst = Math.max(worst, deg(a, g.under(x0 + 14 * k, y0 + 9 * k))); }
+        busy(260); ev('pointerup', 1, x0 + 56, y0 + 36); out.grab = +worst.toFixed(4); g.hand(true);
+        // and a flick glides on the way the hand went
+        const L = mob ? 80 : 150, xs = x0 + L / 2; ev('pointerdown', 1, xs, y0); for (let k = 1; k <= 10; k++) { busy(8); ev('pointermove', 1, xs - L / 10 * k, y0); }
+        const q = g.under(xs - L, y0); ev('pointerup', 1, xs - L, y0); await fr(); await fr(); const s = q && g.screenOf(q[0], q[1]);
+        out.flick = { q, s: s && s.map(Math.round), left: s ? xs - L - s[0] : null, drift: s ? Math.abs(s[1] - y0) : null }; g.hand(true);
+        // the compass: north back up; then, north up and closer, the whole Earth back
+        const cb = document.querySelector('.g3-compass'); cb.click(); for (let i = 0; i < 40 && Math.abs(g.hand().roll) > 0.5; i++) await fr();
+        const h2 = g.hand(); out.north = { roll: h2.roll, label: h2.compass.label };
+        g.view(20, 10, g.fitDist() * 0.6); await fr(); await fr(); out.closeLabel = g.hand().compass.label; cb.click(); for (let i = 0; i < 40 && g.dist() < g.fitDist() * 0.99; i++) await fr(); await fr();
+        out.whole = { d: +g.dist().toFixed(3), fit: +g.fitDist().toFixed(3), label: g.hand().compass.label };
+        // two fingers twisting on a phone (the turn begins past about 12°), Shift and a drag with the mouse on a desktop: 30° anticlockwise
+        g.view(20, 10, g.fitDist() * 0.8); await fr(); g.hand(true); const [mx, my] = g.centre(), m0 = g.under(mx, my), d0 = g.dist();
+        if (mob) { const p2 = a => [[mx - 60 * Math.cos(a * D), my + 60 * Math.sin(a * D)], [mx + 60 * Math.cos(a * D), my - 60 * Math.sin(a * D)]];
+          let P = p2(0); ev('pointerdown', 1, ...P[0]); ev('pointerdown', 2, ...P[1]); let kept = 0;
+          for (let k = 1; k <= 10; k++) { P = p2(3 * k); ev('pointermove', 1, ...P[0]); ev('pointermove', 2, ...P[1]); await fr(); kept = Math.max(kept, deg(m0, g.under(mx, my))); }
+          ev('pointerup', 1, ...P[0]); ev('pointerup', 2, ...P[1]); await fr(); out.twist = { roll: g.hand().roll, kept: +kept.toFixed(4), d: +(g.dist() / d0).toFixed(4) }; }
+        else { const pa = a => [mx + 80 * Math.cos(a * D), my - 80 * Math.sin(a * D)]; ev('pointerdown', 1, ...pa(0), { mouse: true, shift: true });
+          for (let k = 1; k <= 6; k++) { ev('pointermove', 1, ...pa(5 * k), { mouse: true, shift: true }); await fr(); }
+          busy(260); ev('pointerup', 1, ...pa(30), { mouse: true }); await fr(); out.twist = { roll: g.hand().roll, d: +(g.dist() / d0).toFixed(4) }; }
+        // a dial let go while it turns turns on a little, slowing
+        g.view(20, 10, g.fitDist() * 1.1); await fr(); g.hand(true); const f0 = g.hand().flings, r0 = g.hand().roll;
+        ev('pointerdown', 1, ...at(a0)); for (let k = 1; k <= 10; k++) { busy(8); ev('pointermove', 1, ...at(a0 + 4 * k)); } ev('pointerup', 1, ...at(a0 + 40));
+        const ra = g.hand().roll; await fr(); const rb = g.hand().roll; await fr(); const rc = g.hand().roll;
+        out.spin = { flung: g.hand().flings - f0, r0, ra, rb, rc }; g.hand(true); g.view(20, 10, g.fitDist());
+        return out; }, mob);
+      ok(dev + ': a drag begun beside the Earth turns it about its middle as a dial, the compass turning with it, the light staying put',
+        K.off && Math.abs(K.dial.roll + 40) < 1.5 && !K.dial.gliding && K.dial.compass.label === 'Put north back up' && K.dial.compass.turn === '-40.00deg' && K.lightKept < 1e-3, JSON.stringify(K.dial));
+      ok(dev + ': with north turned, the point under the finger stays under it and a flick glides the way the hand went',
+        K.grab < 0.05 && K.flick.left > 0 && K.flick.drift < K.flick.left, JSON.stringify({ grab: K.grab, flick: K.flick }));
+      ok(dev + ': the compass puts north back up, then brings the whole Earth back',
+        Math.abs(K.north.roll) < 0.6 && K.north.label === 'North is up' && K.closeLabel === 'Back to the whole Earth' && Math.abs(K.whole.d / K.whole.fit - 1) < 0.01, JSON.stringify({ north: K.north, closeLabel: K.closeLabel, whole: K.whole }));
+      ok(dev + (mob ? ': two fingers twisting turn the globe with them, about the point between them, without zooming' : ': Shift and a drag turn the globe as a dial, without zooming'),
+        (mob ? K.twist.roll <= -12 && K.twist.roll >= -20 && K.twist.kept < 0.05 : Math.abs(K.twist.roll + 30) < 1.5) && Math.abs(K.twist.d - 1) < 0.01, JSON.stringify(K.twist));
+      ok(dev + ': a dial let go while it turns turns on a little, slowing', K.spin.flung === 1 && K.spin.rb < K.spin.ra && K.spin.rc < K.spin.rb && K.spin.ra - K.spin.rb > K.spin.rb - K.spin.rc, JSON.stringify(K.spin));
+      await p.evaluate(() => { location.hash = '#/globe3d/66?v=20,-90,3.2,30'; });
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66 && Math.abs(window.__globe3d.hand().roll - 30) < 0.5, null, { timeout: 240000 }).catch(() => {});
+      const SR = await p.evaluate(() => { const h = window.__globe3d.hand(); return { roll: h.roll, compass: h.compass }; });
+      ok(dev + ': a shared link that turns north opens turned so, the compass saying so', Math.abs(SR.roll - 30) < 0.5 && SR.compass.label === 'Put north back up', JSON.stringify(SR)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic

@@ -154,7 +154,9 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         forest is dark.</p></>],
     ['light', <><p><b>The light</b> is set to show the shape of the land; it is not a time of day. It comes from just over your shoulder, so the whole
         face of the Earth you see is lit, and the mountains are shaded from the upper left whichever way the globe is turned, as on a printed
-        map. There are no clouds: nothing tells us where they were. The stars are a backdrop.</p></>],
+        map. There are no clouds: nothing tells us where they were. The stars are a backdrop.</p>
+        <p><b>North</b> starts at the top. Twist two fingers on the globe, or drag round it from the space beside it (with a mouse: Shift, or the
+        right button), and it turns like a dial; the light stays where it is. The compass shows where north is, and a tap on it puts north back up.</p></>],
     ['sure', <><p><b>How sure are we?</b> slides the globe from all of it to only what was found, as each painting in this atlas can be questioned.
         First <b>what is painted</b> goes: everything smaller than the maps’ one degree, about 110 km (the bumps of the hills, the small bays and
         headlands, the patches where one kind of land meets another), and the height of the Ice Age’s ice sheets. Then <b>what is worked out from

@@ -161,6 +161,17 @@ one name, Pliosaurus at 150 Ma over the wash in England, is now just under WCAG'
 pictures again, as `geo.mjs --again` does, so a run can be blessed after looking without drawing it twice. Still open: the Kem Kem's and
 Isotelus's places (the engine's own land and sea, a data question), Chicago just outside the ice, three continents' names over sea. Shipped 16 Dec (fa4a899): look 83.1, geography 13 of 15 sea facts, check.cjs 288, tools/test.js 434.
 
+**16 Dec 2026: turned like a knob, and a compass** (Evan, 16 Dec 2026: “One or two finger control for the knob turn style. And a reset
+orientation button”). North no longer has to be up: two fingers twist the globe on a phone (about the point between them, once past 12°, so a pinch
+alone never turns it), and one finger, or the mouse, that starts on the space round the Earth turns it about its middle as a dial (Shift or the right
+button anywhere on a desktop); let go while turning and it turns on a little and slows. The grab, the flick, the pinch and the page's own glides all
+keep the turn. The light stays over the reader's shoulder (worked out from the screen's own directions). A compass shows where north is (under the
+title on a phone, above the time panel at the left on a wide screen): a tap puts north back up, and, north up and closer in, brings the whole Earth
+back. A shared link carries the turn. The account's paragraph on the light says how. Checks on both devices: the dial (40°, needle and words), the
+grab and the flick with north turned, the compass's two taps, the twist (phone) or Shift-drag (desktop) without zooming, the dial's spin, a shared
+link's turn. Still to judge on a real phone: whether 12° is the right threshold, and whether a one-finger dial from the space round the Earth is
+found without being told (the compass appears turned the moment it is used, which is the hint).
+
 **16 Dec 2026: the hand holds the Earth** (Evan, 16 Dec 2026: “the movement needs to be reactive and buttery smooth”). OrbitControls is gone from the
 living globe: its damping moved the camera 7% of the way to the hand each frame, so the globe trailed a quarter of a second behind a drag and drifted on
 after it, and it turned the same angle per pixel close in as far out, so near the ground the land ran from the finger. `app/src/globeControls.ts` holds

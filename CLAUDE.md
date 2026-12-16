@@ -658,7 +658,16 @@ builds, passes the checks and has been looked at.
   its turn was the same angle per pixel close in as far out); a flick glides on and slows (`glide`, 0.38 s; its speed read from the pointer events'
   own times, so a busy page does not lose it; a release after a pause stays put); a touch stops a glide, and any turn the page starts takes over from
   one; two fingers pinch about the point between them, a wheel or trackpad eases about the point under the pointer (`zoomEase`), a double click comes
-  halfway down; a drag that starts off the Earth turns it by its motion; the same 'start', 'change', 'end' and `update(dt)` the page used before;
+  halfway down; the same 'start', 'change', 'end' and `update(dt)` the page used before; **it turns like a knob** (Evan, 16 Dec 2026: “One or two
+  finger control for the knob turn style. And a reset orientation button”): `roll`, the camera's turn about its line of sight (0: north up), kept by
+  every move and glide; two fingers that twist turn it about the point between them once past about 12° (`TWIST`, so a pinch alone never turns
+  north), one finger or the mouse begun on the space round the Earth (or with Shift or the right button) turns it about its middle as a dial, adding
+  up the hand's angle round it (`knob`), and a dial let go while turning turns on and slows (`vro`); `northUp()` eases it back the short way; the
+  light is worked out from the screen's own across and up (the camera's quaternion), so it stays over the reader's shoulder; **the compass**
+  (`.g3-compass`, in the header so on a phone it sits under the title's block, on a wide screen above the time panel at the left; its needle turned
+  by the frames, not React, `CMP`) shows where north is, and a tap puts north back up or, north up and closer in, brings the whole Earth back
+  (`compass()`); a shared link carries the turn (`v=<lat>,<lon>,<dist>,<degrees>`); hooks `hand()` (`roll`, `sun` as the screen sees it,
+  `compass`), `view(lat, lon, dist, roll)`, `centre()`;
   a turn the page starts (to a place, a find, a town) goes along the great circle at an even pace (`slerpDir`; a straight line between the two
   directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
   turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the

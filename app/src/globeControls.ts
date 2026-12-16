@@ -3,8 +3,13 @@
 // Grab the Earth: the point under the finger (or the mouse) stays under it while it drags, worked out exactly each frame, with north kept up.
 // Let go while it moves and the globe glides on and slows, as a spun globe does; let go still and it stops where it is. Two fingers pinch to come
 // closer or go further, and the point between them stays between them; a wheel or a trackpad does the same about the point under the pointer,
-// eased over a few frames so a notched wheel does not jump. A drag that starts off the Earth turns it by the drag, the ground at the middle of the
-// disc keeping pace with the hand. A double click comes halfway down to the point clicked.
+// eased over a few frames so a notched wheel does not jump. A double click comes halfway down to the point clicked.
+//
+// Turned like a knob (Evan, 16 Dec 2026: “One or two finger control for the knob turn style. And a reset orientation button”): two fingers that
+// twist turn the globe with them, about the point between them, once they have turned it a little (so a pinch alone never tilts north); one
+// finger, or the mouse, that starts on the space round the Earth turns it about its own middle, as a hand turns a dial (with a right-button drag
+// or Shift held, anywhere); let go while it turns and it turns on a little and slows. Which way is north is then the reader's to choose:
+// northUp() brings it back up, gently. Where north points is `roll`, the camera's turn about its line of sight (0: north up).
 //
 // It replaces three.js's OrbitControls, whose damping made the globe trail behind the hand (it covered 7% of the way to where the hand was each
 // frame, so a turn was still catching up a quarter of a second later) and whose turn was the same angle per pixel close in as far out, so near the
@@ -14,7 +19,9 @@ import * as THREE from 'three';
 
 type Kind = 'start' | 'change' | 'end';
 type Pt = { x: number; y: number };
-const D_EPS = 1e-6, POLE = 0.01, TAU = Math.PI * 2;
+const D_EPS = 1e-6, POLE = 0.01, TAU = Math.PI * 2, TWIST = 12 * Math.PI / 180;
+const wrap = (a: number) => a - TAU * Math.round(a / TAU);   // (an angle brought into −π…π)
+const angleRound = (c: Pt, p: Pt) => Math.atan2(c.y - p.y, p.x - c.x);   // (a point's angle round another on the screen, anticlockwise as the eye sees it)
 
 export class GlobeControls {
   enabled = true;
@@ -31,7 +38,12 @@ export class GlobeControls {
   private ptrs = new Map<number, Pt>();
   private rect: DOMRect | null = null;
   private grab: { a: THREE.Vector3 | null; at: Pt; last: Pt; dirty: boolean } | null = null;   // a: the point held (null while the hand is off the Earth)
-  private pinch: { s0: number; h0: number; a: THREE.Vector3 | null; mid: Pt; last: Pt; s: number } | null = null;
+  private pinch: { s0: number; h0: number; a: THREE.Vector3 | null; mid: Pt; last: Pt; s: number; ang0: number; ang: number; ro0: number; twist: boolean } | null = null;
+  private knob: { c: Pt; last: number; sum: number; ro0: number } | null = null;   // a hand turning the globe about its middle, as a dial (sum: how far, anticlockwise)
+  roll = 0;                   // radians: the camera turned about its line of sight; the picture turns the other way (0: north up)
+  private rollTo: number | null = null;   // (where an eased turn of north is going: northUp())
+  private vro = 0;            // (a knob let go while it turned: radians a second, slowing as a glide does)
+  private ro: [number, number][] = [];    // (the dial's last turns as the hand made them: time, how far it had turned)
   private zoom: { h: number; a: THREE.Vector3 | null; at: Pt } | null = null;
   private vel = { th: 0, ph: 0 };
   private samples: [number, number, number][] = [];   // (the hand's last moves: time, x, y, read as it moves, so a flick's speed does not hang on how fast frames come)
@@ -39,6 +51,7 @@ export class GlobeControls {
   private lastQ = new THREE.Quaternion();
   private placed = new THREE.Vector3(Infinity, 0, 0);   // (where this last put it: if the camera is elsewhere, the page moved it, a turn to a place)
   private tmp = { o: new THREE.Vector3(), d: new THREE.Vector3(), x: new THREE.Vector3(), y: new THREE.Vector3(), z: new THREE.Vector3(), c: new THREE.Vector3() };
+  private hz = new THREE.Vector3();
   private kill: () => void;
   stats = { solves: 0, worst: 0, flings: 0, let: null as null | { n: number; of: number; gap: number; grab: boolean } };   // (for the checks: how many grabs were solved, the largest miss in radians)
 
@@ -57,15 +70,31 @@ export class GlobeControls {
   private emit(k: Kind) { for (const f of this.on[k]) f(); }
   dispose() { this.kill(); this.ptrs.clear(); }
   /** stop any glide or eased zoom (a glide the page starts itself takes over anyway) */
-  stop() { this.vel.th = this.vel.ph = 0; this.zoom = null; }
+  stop() { this.vel.th = this.vel.ph = 0; this.zoom = null; this.vro = 0; this.rollTo = null; }
   get holding() { return this.ptrs.size > 0; }
-  get gliding() { return !!(this.vel.th || this.vel.ph || this.zoom); }
+  get gliding() { return !!(this.vel.th || this.vel.ph || this.zoom || this.vro || this.rollTo !== null); }
+  /** north back up, eased over a fifth of a second or so the short way round (at once if `now`) */
+  northUp(now = false) { this.vel.th = this.vel.ph = 0; this.vro = 0; this.roll = wrap(this.roll); if (now) { this.roll = 0; this.rollTo = null; } else this.rollTo = 0; this.emit('change'); }
+  /** set which way north points (radians, as `roll`), for a shared view */
+  setRoll(r: number) { this.roll = wrap(r); this.rollTo = null; this.vro = 0; this.emit('change'); }
+  /** the camera's two directions across the screen at (th, ph) with the current roll: x to the right, y up */
+  private basis(th: number, ph: number, x: THREE.Vector3, y: THREE.Vector3, z: THREE.Vector3) {
+    const s = Math.sin(ph); z.set(s * Math.sin(th), Math.cos(ph), s * Math.cos(th));
+    x.set(z.z, 0, -z.x); if (x.lengthSq() < 1e-12) x.set(1, 0, 0); x.normalize(); y.crossVectors(z, x);   // (north up: x east, y north)
+    if (this.roll) { const c = Math.cos(this.roll), sn = Math.sin(this.roll), x0 = x.clone(); x.multiplyScalar(c).addScaledVector(y, sn); y.multiplyScalar(c).addScaledVector(x0, -sn); }
+  }
+  /** a move across the screen as it would be with north up (for the turns that follow the hand's motion) */
+  private toNorth(dx: number, dy: number): [number, number] { const c = Math.cos(this.roll), s = Math.sin(this.roll); return [dx * c + dy * s, -dx * s + dy * c]; }
+  /** where the Earth's middle lies on the screen, in CSS pixels */
+  centre(): Pt { const r = this.rect || (this.rect = this.dom.getBoundingClientRect()); this.camera.updateMatrixWorld(); const v = this.target.clone().project(this.camera);
+    return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height }; }
 
   // ── the camera's place as angles round the Earth (as OrbitControls: north up, θ round from +z towards +x, φ down from the north pole) ──
   private angles(p = this.camera.position) { const d = p.length() || 1; return { th: Math.atan2(p.x, p.z), ph: Math.acos(Math.max(-1, Math.min(1, p.y / d))), d }; }
   private put(th: number, ph: number, d: number) {
     ph = Math.max(POLE, Math.min(Math.PI - POLE, ph)); d = Math.max(this.minDistance, Math.min(this.maxDistance, d));
-    const s = Math.sin(ph); this.camera.position.set(d * s * Math.sin(th), d * Math.cos(ph), d * s * Math.cos(th)); this.camera.lookAt(this.target); this.placed.copy(this.camera.position);
+    const s = Math.sin(ph), { x, y, z } = this.tmp; this.camera.position.set(d * s * Math.sin(th), d * Math.cos(ph), d * s * Math.cos(th));
+    this.basis(th, ph, x, y, z); this.camera.up.copy(y); this.camera.lookAt(this.target); this.placed.copy(this.camera.position);
   }
   /** the ray's direction through a point of the screen, in the camera's own frame (its projection, view offset included, does not change in a solve) */
   private rayCam(p: Pt, out: THREE.Vector3) {
@@ -75,9 +104,8 @@ export class GlobeControls {
   }
   /** where the ray through screen point p meets the sphere, for the camera at (th, ph, d); null if it passes the Earth by */
   private hit(dc: THREE.Vector3, th: number, ph: number, d: number, out: THREE.Vector3): THREE.Vector3 | null {
-    const { o, d: dir, x, y, z } = this.tmp, s = Math.sin(ph), R = this.radius;
-    o.set(d * s * Math.sin(th), d * Math.cos(ph), d * s * Math.cos(th));
-    z.copy(o).normalize(); x.set(z.z, 0, -z.x); if (x.lengthSq() < 1e-12) x.set(1, 0, 0); x.normalize(); y.crossVectors(z, x);   // (lookAt with north up)
+    const { o, d: dir, c: x, x: y } = this.tmp, z = this.hz, R = this.radius;
+    this.basis(th, ph, x, y, z); o.copy(z).multiplyScalar(d);   // (as put() places the camera)
     dir.copy(x).multiplyScalar(dc.x).addScaledVector(y, dc.y).addScaledVector(z, dc.z);
     const b = o.dot(dir), c = o.lengthSq() - R * R, disc = b * b - c;
     if (disc < 0) return null;
@@ -121,31 +149,52 @@ export class GlobeControls {
 
   // ── the hand ──
   private down(e: PointerEvent) {
-    if (!this.enabled || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (!this.enabled || (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2)) return;
     try { this.dom.setPointerCapture(e.pointerId); } catch { /* (a synthetic pointer) */ }
     const p = { x: e.clientX, y: e.clientY }; this.ptrs.set(e.pointerId, p);
-    this.rect = this.dom.getBoundingClientRect(); this.stop(); this.samples = [];
-    if (this.ptrs.size === 1) { this.grab = { a: this.under(p), at: { ...p }, last: { ...p }, dirty: false }; this.pinch = null; this.emit('start'); }
+    this.rect = this.dom.getBoundingClientRect(); this.stop(); this.samples = []; this.ro = [];
+    if (this.ptrs.size === 1) {
+      const a = this.under(p);
+      // (begun on the space round the Earth, or with the right button or Shift: the globe turns about its middle with the hand, a dial)
+      if (!a || e.button === 2 || e.shiftKey) { const c = this.centre(); this.knob = { c, last: angleRound(c, p), sum: 0, ro0: this.roll }; this.grab = null; }
+      else { this.grab = { a, at: { ...p }, last: { ...p }, dirty: false }; this.knob = null; }
+      this.pinch = null; this.emit('start');
+    }
     else if (this.ptrs.size === 2) this.startPinch();
   }
   private startPinch() {
-    const [a, b] = [...this.ptrs.values()], mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-    this.pinch = { s0: s, s, h0: this.camera.position.length() - this.radius, a: this.under(mid), mid, last: { ...mid } }; this.grab = null; this.samples = [];
+    const [a, b] = [...this.ptrs.values()], mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s = Math.hypot(a.x - b.x, a.y - b.y) || 1, ang = Math.atan2(a.y - b.y, b.x - a.x);
+    this.pinch = { s0: s, s, h0: this.camera.position.length() - this.radius, a: this.under(mid), mid, last: { ...mid }, ang0: ang, ang, ro0: this.roll, twist: false }; this.grab = null; this.knob = null; this.samples = [];
   }
   private move(e: PointerEvent) {
     const p = this.ptrs.get(e.pointerId); if (!p) return;
     p.x = e.clientX; p.y = e.clientY;
-    if (this.pinch && this.ptrs.size >= 2) { const [a, b] = [...this.ptrs.values()]; this.pinch.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; this.pinch.s = Math.hypot(a.x - b.x, a.y - b.y) || 1; }
+    if (this.pinch && this.ptrs.size >= 2) { const [a, b] = [...this.ptrs.values()], P = this.pinch; P.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; P.s = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      P.ang = P.ang0 + wrap(Math.atan2(a.y - b.y, b.x - a.x) - P.ang0);
+      // (a twist turns the globe once the fingers have turned past about 12°, then from there: a pinch alone never turns north away)
+      if (!P.twist && Math.abs(P.ang - P.ang0) > TWIST) { P.twist = true; P.ang0 = P.ang; P.ro0 = this.roll; } }
+    else if (this.knob) {
+      // (the hand's angle round the Earth's middle, added up move by move; near the middle the angle means nothing, so there it only follows)
+      const K = this.knob, a = angleRound(K.c, p);
+      if (Math.hypot(p.x - K.c.x, p.y - K.c.y) >= 24) { K.sum += wrap(a - K.last); this.ro.push([e.timeStamp || performance.now(), K.sum]); if (this.ro.length > 16) this.ro.shift(); }
+      K.last = a;
+    }
     else if (this.grab) { this.grab.at = { x: p.x, y: p.y }; this.grab.dirty = true; this.samples.push([e.timeStamp || performance.now(), p.x, p.y]); if (this.samples.length > 16) this.samples.shift(); }
     this.emit('change');
   }
   private up(e: PointerEvent) {
     if (!this.ptrs.has(e.pointerId)) return;
     try { this.dom.releasePointerCapture(e.pointerId); } catch { /* */ }
-    if (this.grab && this.grab.dirty) this.step(1 / 60);   // (the last move is taken before the speed is read)
+    if ((this.grab && this.grab.dirty) || this.knob) this.step(0);   // (the last move is taken before the speed is read)
     this.ptrs.delete(e.pointerId);
-    if (this.ptrs.size === 1) { const [p] = [...this.ptrs.values()]; this.pinch = null; this.grab = { a: this.under(p), at: { ...p }, last: { ...p }, dirty: false }; this.samples = []; return; }
+    if (this.ptrs.size === 1) { const [p] = [...this.ptrs.values()]; this.pinch = null; this.knob = null; this.grab = { a: this.under(p), at: { ...p }, last: { ...p }, dirty: false }; this.samples = []; return; }
     if (this.ptrs.size) return;
+    // a dial let go while it turned turns on a little and slows (its speed over its last tenth of a second, if it was still turning)
+    if (this.knob) { const now = e.timeStamp || performance.now(), R = this.ro, n = R.length;
+      if (n >= 2) { const gaps = R.slice(-4).map((s, i, a) => i ? s[0] - a[i - 1][0] : 0).slice(1).sort((x, y) => x - y), sp = gaps[gaps.length >> 1] || 16;
+        const S = R.filter(s => R[n - 1][0] - s[0] <= Math.max(100, 3 * sp)), w = (S[S.length - 1][1] - S[0][1]) / Math.max(0.016, (S[S.length - 1][0] - S[0][0]) / 1000);
+        if (S.length >= 2 && now - R[n - 1][0] < Math.max(60, 1.6 * sp) && Math.abs(w) > 0.6) { this.vro = -Math.max(-12, Math.min(12, w)); this.stats.flings++; } }
+      this.knob = null; this.ro = []; this.rect = null; this.emit('end'); this.emit('change'); return; }
     // a flick: the hand's speed over its last tenth of a second or so, if it was still moving when it let go (not paused longer than its moves came
     // apart), carried on as the turn that keeps the middle of the disc under it. (The events' own times, when the hand made them: a page busy
     // drawing a frame hands them over late)
@@ -158,7 +207,7 @@ export class GlobeControls {
         const dt = Math.max(0.016, (s1[0] - s0[0]) / 1000), A = this.angles(), R = this.pxR(A.d);
         let vx = (s1[1] - s0[1]) / dt, vy = (s1[2] - s0[2]) / dt; const px = Math.hypot(vx, vy);
         if (px > 4000) { vx *= 4000 / px; vy *= 4000 / px; }
-        if (px > 60) { this.vel = { th: -vx / R / Math.max(0.2, Math.sin(A.ph)), ph: -vy / R }; this.stats.flings++; }
+        if (px > 60) { const [nx, ny] = this.toNorth(vx, vy); this.vel = { th: -nx / R / Math.max(0.2, Math.sin(A.ph)), ph: -ny / R }; this.stats.flings++; }
       }
     }
     this.grab = null; this.pinch = null; this.samples = []; this.rect = null; this.emit('end'); this.emit('change');
@@ -187,15 +236,19 @@ export class GlobeControls {
       let ok = false;
       if (!now) g.a = null;   // (off the Earth: when the hand comes back on, it holds the point it comes back to)
       if (g.a && now) { const s = this.solve(g.a, g.at, th, ph, d); if (s) { th = s[0]; ph = s[1]; ok = true; } }
-      if (!ok) {   // (the hand is off the Earth, or began there: turned by its motion, the middle of the disc keeping pace with it)
-        th -= (g.at.x - g.last.x) / R; ph -= (g.at.y - g.last.y) / R;
+      if (!ok) {   // (the hand has slid off the Earth: turned by its motion, the middle of the disc keeping pace with it)
+        const [nx, ny] = this.toNorth(g.at.x - g.last.x, g.at.y - g.last.y); th -= nx / R; ph -= ny / R;
         if (now && !g.a) { this.put(th, ph, d); g.a = this.under(g.at); }   // (back on the Earth: hold the point now under it)
       }
       g.last = { ...g.at };
+    } else if (this.knob) {
+      // (the dial: the picture turns with the hand, by the angle the hand has swept round the Earth's middle since it began)
+      this.roll = wrap(this.knob.ro0 - this.knob.sum);
     } else if (this.pinch) {
       const P = this.pinch; d = this.radius + this.clampH(P.h0 * P.s0 / P.s);
+      if (P.twist) this.roll = P.ro0 - (P.ang - P.ang0);
       const s = P.a && this.solve(P.a, P.mid, th, ph, d);
-      if (s) { th = s[0]; ph = s[1]; } else { const Rn = this.pxR(d); th -= (P.mid.x - P.last.x) / Rn; ph -= (P.mid.y - P.last.y) / Rn; }
+      if (s) { th = s[0]; ph = s[1]; } else { const Rn = this.pxR(d), [nx, ny] = this.toNorth(P.mid.x - P.last.x, P.mid.y - P.last.y); th -= nx / Rn; ph -= ny / Rn; }
       P.last = { ...P.mid };
     } else if (!this.holding) {
       if (this.zoom) {
@@ -203,6 +256,8 @@ export class GlobeControls {
         const end = Math.abs(Z.h - hn) < Z.h * 2e-3; d = this.radius + (end ? Z.h : hn); if (end) { this.zoom = null; this.rect = null; }
         if (Z.a) { const s = this.solve(Z.a, Z.at, th, ph, d); if (s) { th = s[0]; ph = s[1]; } }
       }
+      if (this.vro) { this.roll = wrap(this.roll + this.vro * dt); this.vro *= Math.exp(-dt / this.glide); if (Math.abs(this.vro) * R < 6) this.vro = 0; }
+      if (this.rollTo !== null) { const k = 1 - Math.exp(-dt / 0.09), dr = wrap(this.rollTo - this.roll); this.roll = Math.abs(dr) < 2e-3 ? this.rollTo : this.roll + dr * k; if (this.roll === this.rollTo) this.rollTo = null; }
       if (this.vel.th || this.vel.ph) {
         th += this.vel.th * dt; ph += this.vel.ph * dt; const f = Math.exp(-dt / this.glide); this.vel.th *= f; this.vel.ph *= f;
         if (ph <= POLE || ph >= Math.PI - POLE) this.vel.ph = 0;
