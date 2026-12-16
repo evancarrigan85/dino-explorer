@@ -145,7 +145,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const ip = papersOf('m:inside'), ik = ks => ip.filter(p => ks.includes(p.key));
   const inside = { papers: { prem: ik(['dziewonski1981']), crust: ik(['mooney1998']), roots: ik(['airy1855']), shell: ik(['barrell1914']),
     moho: ik(['herak2007']), core: ik(['oldham1906']), liquid: ik(['jeffreys1926']), inner: ik(['kolblebert2001']),
-    innerAge: ik(['biggin2015', 'bono2019']), drill: ik(['kozlovsky1984']),
+    innerAge: ik(['biggin2015', 'bono2019']), drill: ik(['kozlovsky1984']), slabs: ik(['vandermeer2018']),
     // today's insides as measured (tiles/inside, tools/build_mantle.py and build_litho.py): the mantle's fast and slow rock from earthquake waves,
     // the crust's layers and the plates' depth, the two great slow masses at the mantle's base, and why the colours are the ones they are
     tomo: ik(['ritsema2011']), litho: ik(['pasyanos2014']), llsvp: ik(['garnero2016']), colour: ik(['crameri2020']) } };

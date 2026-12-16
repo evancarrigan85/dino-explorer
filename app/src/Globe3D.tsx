@@ -16,7 +16,8 @@ import { TimeScrub, TRUTH_KEY } from './TimeScrub';
 import { howParas, Q, HOW_TITLE, type HowId } from './GlobeHow';
 import { SurePanel, sureWords } from './GlobeSure';
 import { GlobeFind, type FindItem } from './GlobeFind';
-import { FACE_VS, FACE_FS, cutFrame, InsideCard, layerAt, innerAt, drawnOf, trueOf, R_KM, PREM, type LayerId, type InsidePapers } from './GlobeInside';
+import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM, PREM, loadTomo, loadLitho, tomoWeight, dvsAt, lithoAt, partAt,
+  type LayerId, type InsidePapers, type Here, type Tomo, type Litho } from './GlobeInside';
 import periodsJson from './content/periods.json';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
@@ -1136,7 +1137,10 @@ export function Globe3D() {
   // beneath the ground (GlobeInside.tsx): its card, the stretch (0 true scale … 1 stretched to see), the layer picked out, and how thick the crust
   // is drawn on this screen at the moment (for the card's words); a tap into the cut picks its layer and opens the card
   const [insideOpen, setInsideOpen] = useState(false), [stretch, setStretch] = useState(0), [insideSel, setInsideSel] = useState<LayerId | null>(null), [crustPx, setCrustPx] = useState(0);
-  const onInsideRef = useRef<(id: LayerId) => void>(() => {});
+  const onInsideRef = useRef<(id: LayerId, here: Here | null) => void>(() => {});
+  // (today the cut shows the Earth's insides as measured, tiles/inside: whether they are loaded, and the point tapped in the cut)
+  const [insideHere, setInsideHere] = useState<Here | null>(null), [insideData, setInsideData] = useState<'loading' | 'yes' | 'no'>('loading');
+  const onInsideDataRef = useRef<(d: 'yes' | 'no') => void>(() => {});
   const closeSure = () => { setSure(0); setSureOpen(false); };
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
@@ -1209,12 +1213,29 @@ export function Globe3D() {
     for (let f = 0; f < 3; f++) { const c0 = fpos.length / 3; fpos.push(f, 0, 0);
       for (let k = 0; k <= FN; k++) { fpos.push(f, k / FN * Math.PI / 2, 1); if (k) fidx.push(c0, c0 + k, c0 + k + 1); } }
     const fgeo = new THREE.BufferGeometry(); fgeo.setAttribute('position', new THREE.Float32BufferAttribute(fpos, 3)); fgeo.setIndex(fidx);
-    const FU = { uStretch: { value: 0 }, uInner: { value: 2 }, uSel: { value: -1 }, uKnown: { value: 1 } };
+    // (today, as measured: the mantle's speeds as a 3D texture, the crust's layers and the plates' floor as two maps; blank until loaded)
+    const blank3 = new THREE.Data3DTexture(new Uint8Array([128]), 1, 1, 1); blank3.format = THREE.RedFormat; blank3.needsUpdate = true;
+    const FU = { uStretch: { value: 0 }, uInner: { value: 2 }, uSel: { value: -1 }, uKnown: { value: 1 }, uTomo: { value: 0 }, uStep: { value: 0.06 }, uRulF: { value: -1 }, uRulE: { value: 0 },
+      uMantle: { value: blank3 as THREE.Texture }, uLitho: { value: blank as THREE.Texture }, uLid: { value: blank as THREE.Texture }, uDep: { value: new Float32Array(41) } };
+    const INSD: { p: Promise<void> | null; tomo: Tomo | null; litho: Litho | null } = { p: null, tomo: null, litho: null };
+    const insideLoad = () => INSD.p || (INSD.p = Promise.all([loadTomo(import.meta.env.BASE_URL + 'tiles/inside/mantle.bin'), loadLitho(import.meta.env.BASE_URL + 'tiles/inside/litho.bin')]).then(([T, Li]) => {
+      if (!live) return;
+      if (T && Li && T.nd === 41) { INSD.tomo = T; INSD.litho = Li;
+        const m = new Uint8Array(T.v.length); for (let i = 0; i < m.length; i++) m[i] = T.v[i] + 128;
+        const t3 = new THREE.Data3DTexture(m, T.nlon, T.nlat, T.nd); Object.assign(t3, { format: THREE.RedFormat, type: THREE.UnsignedByteType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+          wrapS: THREE.RepeatWrapping, wrapT: THREE.ClampToEdgeWrapping, wrapR: THREE.ClampToEdgeWrapping, unpackAlignment: 1 }); t3.needsUpdate = true;
+        const n = Li.nlat * Li.nlon, rgba = new Uint8Array(n * 4); for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) rgba[i * 4 + k] = Li.p[k * n + i];
+        const lt = new THREE.DataTexture(rgba, Li.nlon, Li.nlat, THREE.RGBAFormat, THREE.UnsignedByteType), ld = new THREE.DataTexture(Li.p.slice(4 * n), Li.nlon, Li.nlat, THREE.RedFormat, THREE.UnsignedByteType);
+        for (const x of [lt, ld]) { Object.assign(x, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.ClampToEdgeWrapping, unpackAlignment: 1 }); x.needsUpdate = true; }
+        FU.uMantle.value = t3; FU.uLitho.value = lt; FU.uLid.value = ld; FU.uStep.value = T.step; FU.uDep.value = Float32Array.from(T.dep);
+        onInsideDataRef.current('yes'); } else onInsideDataRef.current('no');
+      insideNow(cur); kick(300); }));
     const faces = new THREE.Mesh(fgeo, new THREE.ShaderMaterial({ uniforms: { ...U, ...FU }, vertexShader: FACE_VS(SAMPLE), fragmentShader: FACE_FS(SAMPLE), glslVersion: THREE.GLSL3, side: THREE.DoubleSide }));
     faces.frustumCulled = false; faces.visible = false; scene.add(faces);
     const IN = { s: 0, sel: null as LayerId | null };
-    const insideNow = (b: Built | null) => { const on = !!b && L.inside; faces.visible = on; U.uCut.value = on ? 1 : 0;
-      if (b) { FU.uKnown.value = b.deep ? 0 : 1; const st = innerAt(b.t); FU.uInner.value = st === 'there' ? 2 : st === 'argued' ? 1 : 0; } };
+    const insideNow = (b: Built | null) => { const on = !!b && L.inside; faces.visible = on; U.uCut.value = on ? 1 : 0; if (on) insideLoad();
+      if (b) { FU.uKnown.value = b.deep ? 0 : 1; const st = innerAt(b.t); FU.uInner.value = st === 'there' ? 2 : st === 'argued' ? 1 : 0;
+        FU.uTomo.value = INSD.tomo && !b.deep ? tomoWeight(b.t) : 0; } };
     const AU = { uSun: U.uSun, uCam: U.uCam, uAtmo: { value: LOOK0.atmo } };
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(ATMO_R, 96, 64), new THREE.ShaderMaterial({ uniforms: AU, vertexShader: ATMO_VS, fragmentShader: ATMO_FS,
       glslVersion: THREE.GLSL3, side: THREE.BackSide, blending: THREE.AdditiveBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
@@ -1433,9 +1454,29 @@ export function Globe3D() {
       ['lower', 'Lower mantle', 670, 2891], ['outer', 'Outer core: liquid', 2891, 5149.5], ['inner', 'Inner core: solid', 5149.5, R_KM]];
     const layEl = document.createElement('div'); layEl.className = 'g3-lays'; layEl.setAttribute('aria-hidden', 'true'); el.appendChild(layEl);
     const layNames = LAYS.map(([id, text]) => { const x = document.createElement('span'); x.className = 'g3-lay'; x.dataset.id = id; x.textContent = text; layEl.appendChild(x); return x; });
-    const INS = { crustPx: 0, said: -1, shown: [] as string[] };
+    // today: the two great slow masses at the mantle's base and sinking old ocean floor, named where the cut shows them (the masses under the
+    // name of the ground above them: Garnero et al. 2016; the slabs: van der Meer et al. 2018), and the ruler's numbers, in true km
+    const MASS: [string, string][] = [['africa', 'A slow mass the size of a continent, under Africa'], ['pacific', 'A slow mass the size of a continent, under the Pacific'],
+      ['slab', 'Fast, cold rock: old ocean floor, sinking']];
+    const massNames = MASS.map(([id, text]) => { const x = document.createElement('span'); x.className = 'g3-lay mass'; x.dataset.id = id; x.textContent = text; layEl.appendChild(x); return x; });
+    const RUL = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000, 6000, R_KM];
+    const rulNames = RUL.map(z => { const x = document.createElement('span'); x.className = 'g3-lay rul'; x.textContent = z === R_KM ? R_KM.toLocaleString('en') + ' km: the centre' : z.toLocaleString('en') + ' km'; layEl.appendChild(x); return x; });
+    const INS = { crustPx: 0, said: -1, shown: [] as string[], rul: [-1, 0], rulShown: [] as number[], masses: [] as { id: string; dvs: number; lat: number; lon: number; z: number }[],
+      ui: { at: 0, w: 0, h: 0, b: [] as number[][] } };
+    // (the panels over the globe, in the canvas's own CSS pixels — the title's column by the extent of its words and buttons, not its full-width
+    // blocks, which had pushed names off a face that only the empty right half of the title's row covered; read at most four times a second)
+    const uiBoxes = (w: number, h: number) => { const U0 = INS.ui, now = performance.now(); if (now - U0.at < 250 && U0.w === w && U0.h === h) return U0.b;
+      const root = el.parentElement || document, cr = renderer.domElement.getBoundingClientRect(), out: number[][] = [];
+      const add = (r: DOMRect) => { if (r.width > 0 && r.height > 0) out.push([r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top]); };
+      root.querySelectorAll('.g3-time, .g3-right > *').forEach(e => add(e.getBoundingClientRect()));
+      const head = root.querySelector('.g3-head');
+      if (head) { const rg = document.createRange(), tw = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
+        head.querySelectorAll('button, a, svg').forEach(e => add(e.getBoundingClientRect())); }
+      Object.assign(U0, { at: now, w, h, b: out }); return out; };
     const placeInside = (w: number, h: number, boxes: [number, number, number, number][]) => {
-      INS.shown = []; if (!faces.visible) { if (layEl.style.visibility !== 'hidden') layEl.style.visibility = 'hidden'; return; }
+      INS.shown = []; INS.rulShown = []; INS.masses = [];
+      if (!faces.visible) { if (layEl.style.visibility !== 'hidden') layEl.style.visibility = 'hidden'; if (FU.uRulF.value !== -1) FU.uRulF.value = -1; return; }
       layEl.style.visibility = 'visible';
       const N = U.uN.value, f = camera.position.clone().normalize(), Q = new THREE.Vector3();
       const scr = (v: THREE.Vector3) => { const q = v.project(camera); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
@@ -1443,12 +1484,10 @@ export function Globe3D() {
       const rOf = (z: number) => 1 - drawnOf(z, IN.s) / R_KM, mid = scr(Q.set(0, 0, 0));
       const fs = [0, 1, 2].filter(k => N[k].dot(f) > 0.2).sort((a, b) => N[b].dot(f) - N[a].dot(f)), k0 = fs[0] ?? 0;
       { const p0 = at(k0, 1, Math.PI / 4), p1 = at(k0, rOf(35), Math.PI / 4); INS.crustPx = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]); const c = Math.round(INS.crustPx * 2) / 2; if (c !== INS.said) { INS.said = c; setCrustPx(c); } }
-      // (the panels over the globe, in the canvas's own CSS pixels: close in, a name under the time panel showed faintly through it; read once,
-      // before anything here is written)
-      const cr = renderer.domElement.getBoundingClientRect(), ui = [...(el.parentElement || document).querySelectorAll('.g3-time, .g3-right > *, .g3-views, .g3-when > *, .g3-moments')]
-        .map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0).map(r => [r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top]);
+      const ui = uiBoxes(w, h);
       const hits = (bb: number[], o: number[]) => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1];
       const free = (bb: [number, number, number, number]) => !(bb[0] < 2 || bb[2] > w - 2 || bb[1] < 2 || bb[3] > h - 2 || boxes.some(o => hits(bb, o)) || ui.some(o => hits(bb, o)));
+      const dims = (x: HTMLElement) => { if (!x.dataset.w) { x.style.visibility = 'visible'; x.dataset.w = String(x.offsetWidth || 80); x.dataset.h = String(x.offsetHeight || 16); } return [+x.dataset.w, +x.dataset.h!]; };
       LAYS.forEach(([id, , z0, z1], j) => { const x = layNames[j], hide = () => { x.style.visibility = 'hidden'; };
         if (id === 'inner' && FU.uInner.value < 0.5) return hide();
         const r0 = rOf(z0), r1 = rOf(z1), rm = (r0 + r1) / 2;
@@ -1460,8 +1499,7 @@ export function Globe3D() {
         const thinCrust = !thick && id === 'crust';
         if (!thick && !thinCrust) return hide();   // (at true scale the plates are named in the crust's words)
         const text = thinCrust && IN.s < 0.02 ? 'The crust: this thin' : LAYS[j][1]; if (x.textContent !== text) { x.textContent = text; x.dataset.w = ''; }
-        if (!x.dataset.w) { x.style.visibility = 'visible'; x.dataset.w = String(x.offsetWidth || 80); }   // (measured only when its words change)
-        const tw = +x.dataset.w;
+        const [tw] = dims(x);   // (measured only when its words change)
         if (thinCrust) for (let g = 0.12; g < 0.9; g += 0.1) cands.push({ p: at(k0, 1, g * Math.PI / 2), sc: 1 - Math.abs(g - 0.2) });
         cands.sort((a, b) => b.sc - a.sc);
         for (const c of cands) { const p = c.p, left = thinCrust && p[0] > mid[0], x0 = thinCrust ? (left ? p[0] - tw - 8 : p[0] + 8) : p[0] - tw / 2, y0 = p[1] - 8;
@@ -1469,6 +1507,37 @@ export function Globe3D() {
           boxes.push(bb); x.style.visibility = 'visible'; INS.shown.push(id); x.classList.toggle('thin', thinCrust); x.classList.toggle('left', left);
           x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`; x.style.setProperty('--dot', thinCrust ? (left ? tw + 8 : -8) + 'px' : '0'); return; }
         hide(); });
+      // today: the great slow masses near the mantle's floor, and the fastest rock in the middle of the mantle, where the faces seen show them
+      const T = INSD.tomo, today = !!T && FU.uTomo.value >= 0.5;
+      const dirAt = (k: number, th: number) => Q.copy(N[(k + 1) % 3]).multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).normalize();
+      MASS.forEach(([id], j) => { const x = massNames[j]; let best: { v: number; k: number; th: number; z: number; lat: number; lon: number } | null = null;
+        if (today) for (const k of fs) for (let g = 0.06; g < 0.95; g += 0.04) { const th = g * Math.PI / 2, v3 = dirAt(k, th), lat = Math.asin(v3.y) * 180 / Math.PI, lon = Math.atan2(-v3.z, v3.x) * 180 / Math.PI;
+          for (const z of id === 'slab' ? [900, 1150, 1400] : [2650]) {
+            const ok = id === 'africa' ? lon > -30 && lon < 70 && lat > -55 && lat < 40 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
+            if (!ok) continue; const v = dvsAt(T!, lat, lon, z);
+            if (id === 'slab' ? v > 0.9 && (!best || v > best.v) : v < -1.0 && (!best || v < best.v)) best = { v, k, th, z, lat, lon }; } }
+        if (!best) { x.style.visibility = 'hidden'; return; }
+        const [tw, th2] = dims(x), p = at(best.k, rOf(best.z), best.th), x0 = p[0] - tw / 2, y0 = p[1] - th2 / 2, bb: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + tw + 2, y0 + th2 + 1];
+        if (!free(bb)) { x.style.visibility = 'hidden'; return; }
+        boxes.push(bb); x.style.visibility = 'visible'; x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
+        INS.masses.push({ id, dvs: +best.v.toFixed(2), lat: Math.round(best.lat), lon: Math.round(best.lon), z: best.z }); });
+      // the ruler: along the edge of the cut most nearly upright on the screen, its ticks on the face beside it that faces the reader more (the
+      // shader draws the ticks: uRulF, uRulE), its numbers here, beside the ticks; the smaller numbers only where they have room
+      let ru: [number, number, number] | null = null, sc = -1;   // (edge, face, which side of the face)
+      for (let j = 0; j < 3; j++) { const fa = (j + 2) % 3, fb = (j + 1) % 3, cand = [fa, fb].filter(k => fs.includes(k)); if (!cand.length) continue;
+        const k = cand.sort((a, b) => N[b].dot(f) - N[a].dot(f))[0], p1 = scr(Q.copy(N[j])), dx = p1[0] - mid[0], dy = p1[1] - mid[1], len = Math.hypot(dx, dy);
+        const s1 = Math.abs(dy) / (len || 1) + 0.2 * Math.min(1, len / 200); if (s1 > sc) { sc = s1; ru = [j, k, k === fa ? 0 : 1]; } }
+      if (!ru) { if (FU.uRulF.value !== -1) { FU.uRulF.value = -1; kick(80); } rulNames.forEach(x => { x.style.visibility = 'hidden'; }); }
+      else { const [j, k, side] = ru; if (FU.uRulF.value !== k || FU.uRulE.value !== side) { FU.uRulF.value = k; FU.uRulE.value = side; kick(80); }
+        INS.rul = [j, k];
+        const inward = N[side === 0 ? (k + 2) % 3 : (k + 1) % 3];
+        const tick = (z: number) => { const rr = rOf(z), p0 = scr(Q.copy(N[j]).multiplyScalar(rr)), p1 = scr(Q.copy(N[j]).multiplyScalar(rr).addScaledVector(inward, 0.02)), dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1; return [p0, dx / l, dy / l] as const; };
+        const gap100 = (() => { const a = tick(100)[0], b = tick(200)[0]; return Math.hypot(a[0] - b[0], a[1] - b[1]); })();
+        RUL.forEach((z, i) => { const x = rulNames[i], hide = () => { x.style.visibility = 'hidden'; };
+          if (z < 1000 && !(gap100 >= 24 || (gap100 >= 12 && z % 200 === 0))) return hide();
+          const [p0, ux, uy] = tick(z), [tw] = dims(x), ax = p0[0] + ux * 17, ay = p0[1] + uy * 17, x0 = ux >= 0 ? ax : ax - tw, y0 = ay - 8;
+          const bb: [number, number, number, number] = [x0 - 1, y0, x0 + tw + 1, y0 + 16]; if (!free(bb)) return hide();
+          boxes.push(bb); x.style.visibility = 'visible'; x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`; INS.rulShown.push(z); }); }
     };
     // (each mark's style is written only when it changes: a frame that moves the globe a little rewrites few of them)
     const vis = (m: Mark, on: boolean) => { const v = on ? 'visible' : 'hidden'; if (m.el.style.visibility !== v) m.el.style.visibility = v; };
@@ -1710,7 +1779,7 @@ export function Globe3D() {
         const N = U.uN.value; let best = Infinity, q: THREE.Vector3 | null = null;
         for (let i = 0; i < 3; i++) { const dn = d.dot(N[i]); if (Math.abs(dn) < 1e-6) continue; const s = -o.dot(N[i]) / dn; if (s <= 0 || s >= best) continue;
           const x = o.clone().addScaledVector(d, s); if (x.dot(N[(i + 1) % 3]) >= -1e-6 && x.dot(N[(i + 2) % 3]) >= -1e-6 && x.length() <= 1.05) { best = s; q = x; } }
-        U.uPick.value = 0; setInfo(null); kick(200); if (q) onInsideRef.current(insideLayer(b, q)); return; }
+        U.uPick.value = 0; setInfo(null); kick(200); if (q) { const h = insideHere(b, q); onInsideRef.current(h.id, h); } return; }
       const lat = Math.asin(p.y) * 180 / Math.PI, lon = Math.atan2(-p.z, p.x) * 180 / Math.PI;
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
       U.uPick.value = 1; U.uPickP.value.copy(p); kick(300);
@@ -1726,12 +1795,16 @@ export function Globe3D() {
         held: L.empires && HIST.d && b.t <= HIST_T && b.E[i] >= 0 ? { of: HIST.d.empires.length,
           in: HIST.d.empires.filter(e => { const st = stageAt(e, yearOf(b.t)); return st && W.regionHas(st.polys, lat, lon); }).map(e => ({ name: e.name, color: e.color })) } : null });
     };
-    // which layer a point inside the Earth lies in, as the faces draw it: its true depth from the stretch, under the ground at the rim above it
-    const insideLayer = (b: Built, q: THREE.Vector3): LayerId => { const r = q.length(), v = q.clone().divideScalar(r), D = (1 - r) * R_KM;
+    // a point inside the Earth as the faces draw it: its layer and part, its true depth from the stretch, the place above it, and today (as the
+    // faces draw it: the measured view at least half in) the crust's layers and the plate as LITHO1.0 has them and the mantle's speed there
+    const insideHere = (b: Built, q: THREE.Vector3): Here => { const r = q.length(), v = q.clone().divideScalar(r), D = (1 - r) * R_KM;
       const lat = Math.asin(v.y) * 180 / Math.PI, lon = Math.atan2(-v.z, v.x) * 180 / Math.PI;
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.deep ? -1 : b.cellAt[k];
       const e = b.deep ? NaN : i >= 0 && b.E[i] === b.E[i] ? b.E[i] : -4000;   // (open ocean, off the plates: deep sea)
-      return D <= 0 ? 'crust' : layerAt(trueOf(D, IN.s), e, e >= 0, b.t); };
+      const meas = !!INSD.tomo && !!INSD.litho && !b.deep && tomoWeight(b.t) >= 0.5, z = D <= 0 ? 0 : trueOf(D, IN.s), c = meas ? lithoAt(INSD.litho!, lat, lon) : null;
+      const pa = D <= 0 ? { id: 'crust' as LayerId, part: 'the crust' } : partAt(z, e, e >= 0, b.t, c);
+      const dvs = meas && (pa.id === 'lid' || pa.id === 'upper' || pa.id === 'lower') ? dvsAt(INSD.tomo!, lat, lon, Math.max(z, 25)) : null;
+      return { id: pa.id, part: pa.part, z, lat, lon, dvs, crust: c, t: b.t }; };
     // life: the chosen animal (its pins named and brought forward) and a turn to one of its sites, where it lay at this moment
     const lifeSel = (sel: string | null) => { if (LIFE.sel === sel) return; LIFE.sel = sel; if (cur) { setMarks(cur); setRange(cur); kick(300); } };
     // where the chosen animal is known from (the places on its card, and app/public/data/ranges.json, from tiles/finds: the dig sites that list its
@@ -1798,7 +1871,15 @@ export function Globe3D() {
         let at: [number, number] | null = null; if (L0) { const v = N[(k + 1) % 3].clone().add(N[(k + 2) % 3]).normalize().multiplyScalar((rOf(L0[2]) + rOf(L0[3])) / 2).project(camera);
           at = [(v.x + 1) / 2 * el.clientWidth, (1 - v.y) / 2 * el.clientHeight]; }
         return { on: faces.visible, cut: U.uCut.value, s: IN.s, sel: IN.sel, crustPx: +INS.crustPx.toFixed(2), shown: INS.shown.slice(), inner: FU.uInner.value, known: FU.uKnown.value,
-          n: N.map(v => v.toArray().map(x => +x.toFixed(4))), at }; },
+          n: N.map(v => v.toArray().map(x => +x.toFixed(4))), at, face: k,
+          // (today: whether the measured view is loaded and how much of it shows, the names of the slow masses and slabs shown, the ruler's edge
+          // and face and the numbers it shows)
+          tomo: { loaded: !!INSD.tomo, litho: !!INSD.litho, w: +FU.uTomo.value.toFixed(3) }, masses: INS.masses.slice(), ruler: { edge: INS.rul[0], face: FU.uRulF.value, side: FU.uRulE.value, shown: INS.rulShown.slice() } }; },
+      // a point on a face of the cut (face k, at angle th from its first edge, true depth z km): where it is on the screen, the place above it, its
+      // layer as the faces draw it, and today the mantle's speed there (so a check can look at, or tap, a known place in the mantle)
+      insideAt: (k: number, th: number, z: number) => { if (!cur) return null; const N = U.uN.value, d = N[(k + 1) % 3].clone().multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).normalize();
+        const q = d.clone().multiplyScalar(1 - drawnOf(z, IN.s) / R_KM), v = q.clone().project(camera), hr = insideHere(cur, q);
+        return { x: (v.x + 1) / 2 * el.clientWidth, y: (1 - v.y) / 2 * el.clientHeight, lat: +hr.lat.toFixed(2), lon: +hr.lon.toFixed(2), id: hr.id, part: hr.part, dvs: INSD.tomo ? +dvsAt(INSD.tomo, hr.lat, hr.lon, Math.max(z, 25)).toFixed(3) : null }; },
       cutAim: (a: Partial<typeof CUT_AIM>) => { Object.assign(CUT_AIM, a); kick(); return { ...CUT_AIM }; },   // (where the cut points: for trying, as tune() is)
       // the colour drawn at a point of the screen (CSS px from the canvas's corner), from a frame drawn sharp now
       pixel: (x: number, y: number) => { frame(performance.now(), true); const g = renderer.getContext(), k = g.drawingBufferWidth / el.clientWidth, px = new Uint8Array(4);
@@ -1949,7 +2030,8 @@ export function Globe3D() {
   // “How this globe is made”: the whole account, or the part a “?” beside a thing opens (GlobeHow.tsx); a part opened from a card is read over it,
   // and closing it shows the card again
   const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found,
-    prem: GLOBE.inside.papers.prem, crust: GLOBE.inside.papers.crust, roots: GLOBE.inside.papers.roots, drill: GLOBE.inside.papers.drill, innerAge: GLOBE.inside.papers.innerAge }), []);
+    prem: GLOBE.inside.papers.prem, crust: GLOBE.inside.papers.crust, roots: GLOBE.inside.papers.roots, drill: GLOBE.inside.papers.drill, innerAge: GLOBE.inside.papers.innerAge,
+    tomo: GLOBE.inside.papers.tomo, litho: GLOBE.inside.papers.litho, llsvp: GLOBE.inside.papers.llsvp, colour: GLOBE.inside.papers.colour, slabs: GLOBE.inside.papers.slabs }), []);
   const openHow = (id: HowId) => setAbout(id);
   const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
   const togglePlayRef = useRef(togglePlay); togglePlayRef.current = togglePlay;
@@ -2072,7 +2154,9 @@ export function Globe3D() {
   useEffect(() => { if (layers.inside) { setInsideOpen(true); setInfo(null); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); } else { setInsideOpen(false); setInsideSel(null); } }, [layers.inside]);
   // (before the paint, so the layer picked out on the cut and in the card change in the same frame)
   useLayoutEffect(() => { api.current?.inside(stretch, insideOpen ? insideSel : null); }, [stretch, insideSel, insideOpen, status]);
-  onInsideRef.current = id => { setInsideSel(id); setInsideOpen(true); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); setAbout(false); };
+  onInsideDataRef.current = setInsideData;
+  useEffect(() => { setInsideHere(null); }, [t, layers.inside]);   // (the point tapped belongs to its moment)
+  onInsideRef.current = (id, here) => { setInsideSel(id); setInsideHere(here); setInsideOpen(true); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); setAbout(false); };
   const carded = !!(lv.length || pick || info || townAsk || climOpen || about || (insideOpen && layers.inside));
   useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info]);   // (the globe moves out from under a card)
   if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
@@ -2259,7 +2343,7 @@ export function Globe3D() {
       </>}
     </aside>}
     {insideOpen && layers.inside && <InsideCard t={t} s={stretch} onStretch={setStretch} sel={insideSel} onSel={setInsideSel} onClose={() => setInsideOpen(false)}
-      P={GLOBE.inside.papers} cite={cite} crustPx={crustPx} help={<Q id="inside" onOpen={openHow} />} />}
+      P={GLOBE.inside.papers} cite={cite} crustPx={crustPx} help={<Q id="inside" onOpen={openHow} />} today={insideData === 'yes' && tomoWeight(t) >= 0.5} here={insideHere} data={insideData} />}
     {climOpen && clim && clim.T != null && <aside className="g3-info g3-climcard" aria-live="polite">
       <button className="x" onClick={() => setClimOpen(false)} aria-label="Close">✕</button>
       <h2>The climate, {timeWords(clim.t).replace(/^Today$/, 'today')}</h2>
