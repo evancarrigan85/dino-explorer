@@ -831,7 +831,7 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     // NEVER CHANCE (CLAUDE.md, rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic
     // systems”): Math.random may be used only by the quiz and “Surprise me”, in the classic page's sources and the app's alike (vendored
     // libraries and generated data aside); everything else on screen must be a function of the data, the time and the clock
-    { const rnd = [], walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) return walk(f);
+    { const fs = require('fs'), path = require('path'), rnd = [], walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) return walk(f);
         if (!/\.(m?js|tsx?)$/.test(e.name) || /\.min\.js$|-data\.js$/.test(e.name)) return;
         fs.readFileSync(f, 'utf8').split('\n').forEach((l, n) => { if (/Math\.random/.test(l)) rnd.push(path.relative(path.join(__dirname, '..'), f) + ':' + (n + 1) + ' ' + l.trim().slice(0, 70)); }); });
       walk(path.join(__dirname, 'source')); walk(path.join(__dirname, '..', 'app', 'src'));
