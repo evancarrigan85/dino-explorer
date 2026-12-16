@@ -1,0 +1,421 @@
+{
+ "score": 65.7,
+ "at": "2026-12-16",
+ "dist": ".",
+ "devices": {
+  "phone": {
+   "score": 62.9,
+   "dims": {
+    "purpose": 53.3,
+    "polish": 56.8,
+    "elegance": 70.6,
+    "insight": 60.4,
+    "taste": 73.2
+   },
+   "judged": {
+    "purpose": 55.6,
+    "polish": 49.3,
+    "elegance": 54.9,
+    "insight": 50.7,
+    "taste": 63.2
+   },
+   "measured": {
+    "purpose": 50,
+    "polish": 68.1,
+    "elegance": 94.2,
+    "insight": 75,
+    "taste": 88.1
+   },
+   "facts": {
+    "readyS": 2.1,
+    "errs": 0,
+    "fails": 0,
+    "missing": 1,
+    "overlaps": 0,
+    "overflow": 0,
+    "targets": 280,
+    "tiny": 44,
+    "small": 218,
+    "text": 452,
+    "smallType": 215,
+    "landingWords": 48,
+    "purposeSaid": false,
+    "controls": 18,
+    "jargon": [
+     "MYA",
+     "Myr"
+    ],
+    "emoji": 0,
+    "contrastGood": 96.9
+   }
+  },
+  "laptop": {
+   "score": 68.5,
+   "dims": {
+    "purpose": 54.9,
+    "polish": 72.4,
+    "elegance": 63.2,
+    "insight": 75.4,
+    "taste": 76.4
+   },
+   "judged": {
+    "purpose": 62.5,
+    "polish": 66.7,
+    "elegance": 61.1,
+    "insight": 63.2,
+    "taste": 68.1
+   },
+   "measured": {
+    "purpose": 43.4,
+    "polish": 81,
+    "elegance": 66.4,
+    "insight": 93.8,
+    "taste": 88.8
+   },
+   "facts": {
+    "readyS": 3.4,
+    "errs": 0,
+    "fails": 0,
+    "missing": 1,
+    "overlaps": 0,
+    "overflow": 0,
+    "targets": 543,
+    "tiny": 147,
+    "small": 424,
+    "text": 970,
+    "smallType": 366,
+    "landingWords": 111,
+    "purposeSaid": false,
+    "controls": 28,
+    "jargon": [
+     "MYA",
+     "Myr"
+    ],
+    "emoji": 0,
+    "contrastGood": 97.9
+   }
+  }
+ },
+ "judge": {
+  "phone/landing": {
+   "hash": "a50a8d00ca4061789e847ea0ed21df09e3017c829e08e3a07c40bb8892949696",
+   "purpose": 3,
+   "polish": 6,
+   "elegance": 6,
+   "insight": 5,
+   "taste": 7,
+   "why": "Beautiful globe, but no word says what this is; the globe floats small between empty bands and the climate line leaves “continents” alone on a line.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/time-drag": {
+   "hash": "a38a8a80c94062b89d047f00ebe8dce1e0617c029e08e2c07142ba6092149496",
+   "purpose": 6,
+   "polish": 6,
+   "elegance": 6,
+   "insight": 7,
+   "taste": 7,
+   "why": "The bubble (“Let go for: Karoo–Ferrar eruptions”, Earth’s history as one day) is clear and charming; the globe follows the hand with a softer quick picture.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/time": {
+   "hash": "a38a8280cd4061b89e067a01e081e208e4617c029e08e0e04d80ba68b2109496",
+   "purpose": 5,
+   "polish": 6,
+   "elegance": 6,
+   "insight": 5,
+   "taste": 7,
+   "why": "Snapped to 183 Ma as the bubble promised, but the eruption is an unnamed orange dot at the rim and nothing says what to look at.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/place": {
+   "hash": "a38a8280cd4070f0de043e02f081e008e7617882be046770cb06c842a300d106",
+   "purpose": 5,
+   "polish": 5,
+   "elegance": 5,
+   "insight": 4,
+   "taste": 6,
+   "why": "The visible part of the card is coordinates and a height; the rest is cut off and the tapped spot is a faint ring.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/find": {
+   "hash": "e802a102ad006071de0c3e02f081e008e7617882be04e670fe00fc00f600f400",
+   "purpose": 7,
+   "polish": 5,
+   "elegance": 7,
+   "insight": 5,
+   "taste": 6,
+   "why": "Clear search, but the title ghosts through behind the search box.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/find-go": {
+   "hash": "a50acd008a4062389d047dc1e6b1de30e6007b009c08e300db02b322e480cc82",
+   "purpose": 7,
+   "polish": 5,
+   "elegance": 6,
+   "insight": 5,
+   "taste": 7,
+   "why": "The gold range on the globe is good, but the card shows only a name and “68–66 MYA”; everything worth reading is below the fold.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/painting-card": {
+   "hash": "a50acd008a4070f0df0c7c82f8d1c740e5487942b9840311b58080d8a1c299c0",
+   "purpose": 5,
+   "polish": 4,
+   "elegance": 6,
+   "insight": 4,
+   "taste": 7,
+   "why": "Only the picture shows: its title and the Step-into-it button are cut off below the screen.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/painting": {
+   "hash": "e946a4066101d7d2222c222e19171313932e23c001fcd09f18c518cf2af507f2",
+   "purpose": 6,
+   "polish": 6,
+   "elegance": 7,
+   "insight": 6,
+   "taste": 7,
+   "why": "The painting fills the phone and feels rich; the title block is cramped and the m/ft toggle is odd.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/life": {
+   "hash": "a50acd008a407070cf047c82f161df00dd61f362bf0c6330d306d43089e0907c",
+   "purpose": 6,
+   "polish": 4,
+   "elegance": 5,
+   "insight": 5,
+   "taste": 6,
+   "why": "The list shows one animal; the sheet leaves most of the screen to an unchanged globe.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/animal": {
+   "hash": "a50acd008a407070df047c82f161df00dd61f362bf0c6330cb02cb02f300d392",
+   "purpose": 5,
+   "polish": 4,
+   "elegance": 6,
+   "insight": 4,
+   "taste": 7,
+   "why": "A silhouette and three chips; the facts and the evidence are all below the fold.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/how": {
+   "hash": "a508cd028a427070cf047c82f161df00dd61f362bf0cc730bb06a022c060ccb0",
+   "purpose": 6,
+   "polish": 6,
+   "elegance": 5,
+   "insight": 6,
+   "taste": 5,
+   "why": "A long-sentence explainer in small serif type: honest and sourced, heavy for a child on a phone.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/layers": {
+   "hash": "840282468002a0328286a482b9228042a522a022a902a102a8c29928b314b296",
+   "purpose": 6,
+   "polish": 5,
+   "elegance": 4,
+   "insight": 5,
+   "taste": 6,
+   "why": "Fourteen switches cover the whole screen and the last is cut off.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/sure": {
+   "hash": "a50acd0080705f047c80f161dd00f961f7229f0c64f09806ca0cbb2893149696",
+   "purpose": 6,
+   "polish": 7,
+   "elegance": 7,
+   "insight": 7,
+   "taste": 7,
+   "why": "Plain words, a clear slider, the globe still in view.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/sure-found": {
+   "hash": "a50acd0080385f067d81f989d8e8e960ff02de04a0f0c804c64cb12893149696",
+   "purpose": 7,
+   "polish": 6,
+   "elegance": 6,
+   "insight": 8,
+   "taste": 7,
+   "why": "The pencil globe dotted with finds makes the evidence visible at a glance; the count is in the sheet.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/classic": {
+   "hash": "92ae8312b22ada1cc686d0c168d148c148d14ecd48d1c8e16c810d0982409910",
+   "purpose": 8,
+   "polish": 5,
+   "elegance": 5,
+   "insight": 6,
+   "taste": 6,
+   "why": "The welcome says what it is; behind it a cramped desktop page squeezed onto a phone.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "phone/periods": {
+   "hash": "91119486922c908c6419dbdcd9f4ffbcffecded4f514c030d910c848c08a9b24",
+   "purpose": 8,
+   "polish": 7,
+   "elegance": 8,
+   "insight": 7,
+   "taste": 9,
+   "why": "Framed painting, serif title, a place and a date: museum-grade on a phone too.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/landing": {
+   "hash": "94908388978456a42fe02d822d822d80ae84b644f640fbc8bd90d328db30f6b0",
+   "purpose": 4,
+   "polish": 8,
+   "elegance": 7,
+   "insight": 5,
+   "taste": 8,
+   "why": "Handsome and calm, but nothing says what Before Us is or invites a first step; the moments list hints at a story without telling it.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/time-drag": {
+   "hash": "95909388d78436a42fa0ad822d802d80ae84b644f6c0fb488d90fe68fab0f7a0",
+   "purpose": 6,
+   "polish": 7,
+   "elegance": 7,
+   "insight": 7,
+   "taste": 8,
+   "why": "The bubble names the moment, its period and Earth’s history as one day — a lovely touch; the globe still shows the old moment while dragging.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/time": {
+   "hash": "94909388d38436242e402e02ac802c80af64b624f648fb089db0f268fa30f6a0",
+   "purpose": 5,
+   "polish": 7,
+   "elegance": 7,
+   "insight": 5,
+   "taste": 8,
+   "why": "Pangaea appears, but nothing tells a newcomer what changed or what to look at; the orange eruption mark is unexplained.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/place": {
+   "hash": "95ac938cd70c36642c042c84ac042d84ac44ac6cf64cf310b920d248da10f5a0",
+   "purpose": 5,
+   "polish": 6,
+   "elegance": 5,
+   "insight": 6,
+   "taste": 5,
+   "why": "Rich but dry: coordinates, “Block 90 of the model”, eight ? marks; “near Madrid” and the fossil count are the human parts.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/find": {
+   "hash": "94909b88838496243e402e02ac802c80af64b624f648fb08bdb0d248da10f5a0",
+   "purpose": 7,
+   "polish": 6,
+   "elegance": 7,
+   "insight": 5,
+   "taste": 7,
+   "why": "Clear, quick search; the result row is plain and the dropdown sits over the title.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/find-go": {
+   "hash": "913b971cb78c6f482f001f409f401b48bf08af08ed18f61cbb18d1a8db30f6b0",
+   "purpose": 8,
+   "polish": 7,
+   "elegance": 6,
+   "insight": 9,
+   "taste": 7,
+   "why": "Superb content — the healed T. rex bite, 166 fossils from 161 digs, the gold range on the globe — but “MYA” and a long card that runs off the bottom.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/painting-card": {
+   "hash": "95ac838c964c76242e642cc5ad842d04ad04ae84f648fb90b9a0d348db10f6b0",
+   "purpose": 8,
+   "polish": 8,
+   "elegance": 8,
+   "insight": 7,
+   "taste": 8,
+   "why": "The best card: a picture, one vivid line (“no place on Earth today has so many big meat-eaters”) and one clear button.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/painting": {
+   "hash": "8213e4254f4a348a14c3046e92d840dd021fa30d61c2e071584c19c079a46305",
+   "purpose": 7,
+   "polish": 7,
+   "elegance": 8,
+   "insight": 6,
+   "taste": 8,
+   "why": "The painting owns the screen and is evocative; “Painted by AI in Knight’s manner” is honest; the m/ft toggle and four bottom buttons feel bolted on.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/life": {
+   "hash": "91389318968a6f082d802c80ac602c00af08ac48f408f718bb1ad11adb24f8b0",
+   "purpose": 7,
+   "polish": 7,
+   "elegance": 6,
+   "insight": 7,
+   "taste": 7,
+   "why": "A clear list with silhouettes and life-span bars; “Myr” and “MYA” are jargon and the bars are not explained.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/animal": {
+   "hash": "913b931c968c6f0a2d842c82ac642e00af0aac48f408f718bb18d128db30f8b0",
+   "purpose": 7,
+   "polish": 7,
+   "elegance": 6,
+   "insight": 8,
+   "taste": 7,
+   "why": "The card teaches and shows the evidence (194 fossils, 191 digs, named 1958), in a long, dense column.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/how": {
+   "hash": "91389718b68a6f0a2d863c84bc443e04af00ac48ec08f710bb20d128db10f6a0",
+   "purpose": 6,
+   "polish": 7,
+   "elegance": 6,
+   "insight": 7,
+   "taste": 6,
+   "why": "Honest and sourced, but one 80-word sentence about the climate line is not for a 10-year-old.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/layers": {
+   "hash": "94908388970457842e902932adb22db0adb4ada4eda0ed80a900d938d310f2a0",
+   "purpose": 6,
+   "polish": 7,
+   "elegance": 4,
+   "insight": 5,
+   "taste": 6,
+   "why": "Sixteen switches, each with a ?, over the middle of the globe: a control panel, not an atlas page.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/sure": {
+   "hash": "959083889304568436443624b7043700bb08bb90fca0d924d864d920d330f630",
+   "purpose": 7,
+   "polish": 7,
+   "elegance": 7,
+   "insight": 8,
+   "taste": 7,
+   "why": "A slider from “the whole globe” to “only what was found” — an original idea, plainly worded.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/sure-found": {
+   "hash": "959c838c934c57a436c436a4b7443b48bb88b590d864d924da04d920d230f630",
+   "purpose": 7,
+   "polish": 6,
+   "elegance": 6,
+   "insight": 9,
+   "taste": 7,
+   "why": "The “oh!” moment: the land in pencil, 46,506 fossil finds in colour; the legend card beside it is dense.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/classic": {
+   "hash": "0695a10aa10a86539901d880ca424b6662804a458b6407182ca4222489e490c0",
+   "purpose": 8,
+   "polish": 7,
+   "elegance": 6,
+   "insight": 6,
+   "taste": 6,
+   "why": "Its welcome says what it is in one line and offers six doors, but the card grid and yellow icons read as an app template over a busy page.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  },
+  "laptop/periods": {
+   "hash": "90009000e108818260f9dde9dec9cfc1dfc0ffc0ffc0fe6068a868081582c950",
+   "purpose": 8,
+   "polish": 8,
+   "elegance": 8,
+   "insight": 7,
+   "taste": 9,
+   "why": "The most museum-like page: a framed painting, a place and a date, and a sentence that ties it to us.",
+   "by": "the session that ran the eval (Claude), 16 Dec 2026, against share-rubric.md"
+  }
+ }
+}
