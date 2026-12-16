@@ -1443,7 +1443,12 @@ export function Globe3D() {
       const rOf = (z: number) => 1 - drawnOf(z, IN.s) / R_KM, mid = scr(Q.set(0, 0, 0));
       const fs = [0, 1, 2].filter(k => N[k].dot(f) > 0.2).sort((a, b) => N[b].dot(f) - N[a].dot(f)), k0 = fs[0] ?? 0;
       { const p0 = at(k0, 1, Math.PI / 4), p1 = at(k0, rOf(35), Math.PI / 4); INS.crustPx = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]); const c = Math.round(INS.crustPx * 2) / 2; if (c !== INS.said) { INS.said = c; setCrustPx(c); } }
-      const free = (bb: [number, number, number, number]) => !(bb[0] < 2 || bb[2] > w - 2 || bb[1] < 2 || bb[3] > h - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]));
+      // (the panels over the globe, in the canvas's own CSS pixels: close in, a name under the time panel showed faintly through it; read once,
+      // before anything here is written)
+      const cr = renderer.domElement.getBoundingClientRect(), ui = [...(el.parentElement || document).querySelectorAll('.g3-time, .g3-right > *, .g3-views, .g3-when > *, .g3-moments')]
+        .map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0).map(r => [r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top]);
+      const hits = (bb: number[], o: number[]) => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1];
+      const free = (bb: [number, number, number, number]) => !(bb[0] < 2 || bb[2] > w - 2 || bb[1] < 2 || bb[3] > h - 2 || boxes.some(o => hits(bb, o)) || ui.some(o => hits(bb, o)));
       LAYS.forEach(([id, , z0, z1], j) => { const x = layNames[j], hide = () => { x.style.visibility = 'hidden'; };
         if (id === 'inner' && FU.uInner.value < 0.5) return hide();
         const r0 = rOf(z0), r1 = rOf(z1), rm = (r0 + r1) / 2;

@@ -64,6 +64,7 @@ const hideCss = sel => sel.flatMap(x => [x, x + ' *']).join(', ') + ' { visibili
 const HIDE = hideCss([...UI, ...MK]), HIDE_UI = hideCss(UI);
 async function capture(p, sc, base, file) {
   await p.evaluate(h => { location.hash = h; }, '#/globe3d/' + sc.t + (sc.sure ? '?sure=' + sc.sure : ''));
+  if (!sc.sure) await p.evaluate(() => document.querySelector('.g3-sure-head .x')?.click());   // (a scene before it may have left the evidence lens open)
   await settle(p, sc.t);
   await p.evaluate(([la, lo, z]) => { const g = window.__globe3d; g.view(la, lo, (g.fitDist() || g.dist()) * z); }, [sc.at[0], sc.at[1], sc.zoom || 1]);
   await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(400);
@@ -123,8 +124,9 @@ function report(res, errs) {
   console.log(`look score ${res.score} (baseline ${base.score ?? 'none'})` + (errs.length ? `; page errors: ${errs.slice(0, 2).join(' | ')}` : ''));
   fs.appendFileSync(path.join(ROOT, 'tools/look/history.jsonl'), JSON.stringify({ at: new Date().toISOString(), score: res.score, scenes: Object.fromEntries(Object.entries(res.scenes).map(([k, v]) => [k, v.score])) }) + '\n');
   if (worse.length) { console.log('WORSE THAN THE BASELINE:\n  ' + worse.join('\n  ')); }
-  if ((UPDATE && !worse.length) || BLESS) { const keep = { score: res.score, scenes: {} };
+  if ((UPDATE && !worse.length) || BLESS) { const keep = { score: res.score, scenes: ONLY.length ? { ...base.scenes } : {} };   // (a run of some scenes changes only theirs)
     for (const [id, m] of Object.entries(res.scenes)) { const { same, sameWhy, drift, ...rest } = m; keep.scenes[id] = rest; }
+    if (ONLY.length) { const v = Object.values(keep.scenes); keep.score = +(v.reduce((a, m) => a + m.score, 0) / v.length).toFixed(2); }
     fs.writeFileSync(BASE, JSON.stringify(keep, null, 1)); console.log(BLESS ? 'Blessed: the baseline is now this look.' : 'Baseline updated.'); }
   else if (UPDATE) console.log('Not updated: something got worse (bless it on purpose with --bless after looking at the pictures).');
   return worse.length ? 1 : 0;
