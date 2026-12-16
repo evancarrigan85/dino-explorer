@@ -76,6 +76,50 @@ coasts, colours, seas and ice turn to pencil (relief shading on paper, the sea a
 whole Earth again and threw a close view away; now it does so only if the reader was not closer in. Shipped 15 Dec (d35aa05). Next: ride the
 plate, then and now, the postcard, the tidy-up, if Evan agrees.
 
+**15 Dec 2026: taste and presentation** (Evan: “Skip ride the plate, I want the taste and presentation to be improved”). Nothing removed; arranged
+better (from the 14 Dec list below). The other views are quiet words beside the search (“Classic view · The drawn globe”), not two pills
+competing with the title. The tools under the timeline are one set: each an icon and a word, a count in quiet type instead of a yellow or green
+badge, all one height; on a phone one row of six (Find, Layers, Life, How sure, My town, About) with a word under each icon, as a phone's own tab
+bar is (it had been two rows). **The names are thinned by how big the Earth is on the screen** (`wantsName`, `globeR` in `placeMarks`): the land,
+seas, paintings, eruptions, impacts and the town are always named; on a phone's whole Earth the faiths are their rings and the trade routes their
+dashes, the cities the four biggest, the animals the three best known; closer in the rest are named; a name with no room (or that would run off
+the screen) steps back to its dot, and a touch names it. The moments beside the title are dated and joined by a thread; the timeline's marks are
+small and quiet, brighter in the stretch the handle is in; a card's facts read down the card, each label over its words (beside the labels the
+words had a third of the card); the sky's rim is a soft haze, not a neon line. Checks: the dock, the place card, the names (phone, far and near).
+
+**15 Dec 2026: what's out there** (Evan: “do some research too on what's out there … not directly narrowly scoped dinosaur or globe comps but
+other cool things people are doing with AI code”). Read 15 Dec; what to take from each:
+- *Deep-time globes are now a crowded field*, most on the same data (Scotese's PaleoDEMs): [Atlas of Time](https://github.com/alexvb11/atlas-of-time)
+  (750 Ma, three.js), [Paleo Earth](https://paleo-earth.com/) (540 Ma, with an AI assistant), [WhenEarth](https://whenearth.org/) (717 Ma),
+  [World Evolution](https://github.com/danieltedwards/world-evolution) (4.5 Ga, hatches what is hypothetical, as we do), [Chrono·Earth](https://github.com/hoai2k/earth),
+  [PDMap](https://github.com/andytradewave/pdmap) (fossil localities on globe.gl), [Earth Deep Time](https://github.com/Liber1917/earth-deep-time), and the
+  original [Ancient Earth](https://www.planetary.org/articles/3021) (Ian Webster). *Our difference is the evidence*: every layer sourced and verified,
+  “How sure are we?”, the fossil record per animal, the people who found it, recorded history on the same globe. Theirs is simplicity: one screen,
+  few controls. Keep cutting chrome; never cut the evidence.
+- *The Earth's inside*: [Terrascan](https://github.com/bowd/terrascan) turns the globe inside out with PREM and seismic tomography, and says its
+  lateral features are a synthesis, not a measurement; [Planet interior cutaways](https://freetoolonline.com/space-3d/planet-interior-cutaways.html) marks
+  each layer measured or modelled. Both fit our own rule (say what is measured and what is worked out). See “Beneath the ground” below.
+- *AI-built 3D on the web*: WebGPU and three.js's shading language (TSL) are the year's trend ([Utsubo's 2026 list](https://www.utsubo.com/blog/best-threejs-websites-2026));
+  whole games and worlds are being made with coding agents ([Vibe-Coded Games](https://github.com/delightc123/Vibe-Coded-Games), [webgpu.com showcase](https://www.webgpu.com/tag/showcase/));
+  Gaussian splats now stream in a browser on a phone ([Spark 2.0, World Labs](https://worldlabs.ai/blog/spark-2.0); [Visionary](https://arxiv.org/abs/2512.08478)). For us:
+  WebGPU later, once Safari's is everywhere; a painted site as a splat world you can step into would be *imagined* by a model, so only with the
+  brief's statuses on it and Evan's say (the 1 Dec rule: no 3D models for now).
+- *Explorables*: Bret Victor's [explorable explanations](https://worrydream.com/ExplorableExplanations/) guide the reader's attention to a phenomenon
+  rather than handing over a widget; Nicky Case's [Nutshell](https://blog.ncase.me/archive) makes expandable explanations (our “?” are this); scrollytelling
+  won at least 13 of 27 Information is Beautiful awards in one year ([an analysis](https://datavizuniverse.substack.com/p/insights-from-the-iib-awards)): guided
+  stories on the globe (idea 10, 14 Dec) are the most proven next step. A [GSA Today study](https://www.geosociety.org/gsa-today/september-2023/paleogeographic-maps-audience-insights-on-portrayal-of-ancient-terrain-and)
+  asked readers how ancient terrain should be drawn: read it before the next look change.
+
+**Next: beneath the ground — the crust as a shell** (Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a
+shell”). The globe opens: a wedge cut out towards the reader, the layers on its faces to scale from PREM (Dziewonski & Anderson 1981): the crust
+(about 7 km under the oceans, 35–70 km under continents: on a 300-pixel Earth, one or two pixels — thinner, for its size, than an eggshell), the
+stiff lithosphere it rides on, broken into the plates the globe already draws (the cracked shell), the mantle (solid rock that creeps a few
+centimetres a year), the liquid outer core and the solid inner core; each boundary named with who found it and how (Mohorovičić, the base of the crust,
+from the Kupa valley earthquake of 1909; Gutenberg 1914, the depth of the core; Lehmann 1936, the inner core; earthquake waves, read by seismographs), each paper through
+`verify_refs.py` (a paper Crossref does not hold goes without a source, and the count says so). A slider from true scale to “stretched to see”,
+said on the page; a layer switch and a “?”; the cut faces drawn in the shader (the ground's own, so no texture unit is spent); “How sure are we?”
+puts the layers in pencil where they are worked out (all of them: no drill has gone deeper than about 12 km). Measured vs worked out stated for each.
+
 **15 Dec 2026: smooth motion** (Evan: “The movement is choppy too”). Three causes, measured in headless Chromium (software drawing, so as
 relative costs only): every step of ▶ or the dial built its moment in one go on the page, 0.4–1.2 s (a few times that on a phone), and
 nothing moved meanwhile; the ground's shader read both moments' textures in every frame though only one is shown at rest; and each touch
@@ -85,7 +129,7 @@ projected) — in slices of 8 ms with frames drawn between: the longest piece of
 that, 300–1,200 ms) to 30–60 ms, with a garbage collection or a first projection at a new width now and then 80–100 ms. A frame at rest
 reads one moment (a third cheaper, the same pixels); a moving frame is drawn into a picture of its own and stretched, the canvas never
 resized; the slow turn goes by the time passed. Built moments are the same pixels as before (a handful within 2 levels at 120 Ma). A phone
-has not been timed: headless Chromium cannot say how a phone feels, so Evan's eye is the test.
+has not been timed: headless Chromium cannot say how a phone feels, so Evan's eye is the test. Shipped 15 Dec (b49f3da).
 
 **14 Dec 2026: what we are missing, and what we have overdone** (Evan: “think outside the box … really go off script, like reimagine new
 features. Don't remove anything … What paradigms are we missing? What have we overdone that's just making it a mess?”). Ideas, none built yet;

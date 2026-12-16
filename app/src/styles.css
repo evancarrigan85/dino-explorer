@@ -353,13 +353,12 @@ a { color: var(--link); }
   display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border-radius: 18px; background: rgba(9, 13, 21, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
 .g3-moments { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.g3-moments button, .g3-about { font: 500 14px system-ui, sans-serif; color: #efe6d2; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+.g3-moments button { font: 500 14px system-ui, sans-serif; color: #efe6d2; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px; padding: 7px 14px; cursor: pointer; min-height: 36px; transition: background .2s, border-color .2s, color .2s; }
-.g3-moments button:hover, .g3-about:hover { border-color: rgba(214, 170, 92, 0.7); }
+.g3-moments button:hover { border-color: rgba(214, 170, 92, 0.7); }
 .g3-moments button[aria-pressed=true] { background: #d6aa5c; color: #16110a; border-color: #d6aa5c; }
 .g3-slider { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(242, 234, 216, 0.6); }
 .g3-slider input { flex: 1; accent-color: #d6aa5c; min-width: 0; }
-.g3-about { align-self: center; background: none; border-color: transparent; color: rgba(242, 234, 216, 0.75); text-decoration: underline; text-decoration-color: rgba(214, 170, 92, 0.6); text-underline-offset: 3px; }
 .g3-card { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 90px; width: min(380px, calc(100% - 36px)); max-height: calc(100% - 300px); overflow: auto;
   padding: 18px 20px 8px; border-radius: 16px; background: rgba(12, 16, 24, 0.94); border: 1px solid rgba(255, 255, 255, 0.1);
   font: 15px/1.5 Georgia, serif; color: #e9e1cf; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
@@ -376,10 +375,6 @@ a { color: var(--link); }
   text-decoration: underline; text-decoration-color: rgba(77, 60, 36, 0.5); text-underline-offset: 3px; }
 .gh-3d:hover, .gh-3d:focus-visible { color: #1c140a; text-decoration-color: #2e2112; }
 
-.g3-laybtn { display: inline-flex; align-items: center; gap: 7px; font: 500 13px system-ui, sans-serif; color: #efe6d2; background: none; border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px; padding: 4px 10px; min-height: 30px; cursor: pointer; }
-.g3-laybtn b { font-weight: 600; color: #16110a; background: #d6aa5c; border-radius: 999px; padding: 0 7px; font-size: 12px; line-height: 18px; }
-.g3-laybtn[aria-expanded=true], .g3-laybtn:hover { background: rgba(255, 255, 255, 0.08); }
 /* the panel of switches, above the controls (placed by .g3-time): two columns where there is room */
 .g3-layers { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 6; width: min(540px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px;
   padding: 8px; border-radius: 14px; background: rgba(12, 16, 24, 0.97); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
@@ -401,7 +396,6 @@ a { color: var(--link); }
   display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .g3-right > * { pointer-events: auto; }
 .g3-row { display: flex; align-items: center; justify-content: center; gap: 6px 14px; flex-wrap: wrap; }
-.g3-row .g3-about { margin: 0; }
 .g3-legend { flex: none; padding: 10px 14px; border-radius: 12px; background: rgba(12, 16, 24, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.1); font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.8); }
 .g3-legend p { margin: 2px 0; display: flex; gap: 8px; align-items: baseline; }
@@ -472,9 +466,6 @@ button.g3-mk:hover, button.g3-mk:focus-visible { color: #fff; text-decoration: u
 
 button.g3-mk.town { font-weight: 650; color: #fff3da; }
 button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow: 0 0 0 2px #fff3da, 0 0 14px 4px rgba(255, 90, 74, 0.7); }
-.g3-townbtn { display: inline-flex; align-items: center; gap: 7px; font: 500 13px system-ui, sans-serif; color: #f3d79c; background: none; border: 1px solid rgba(214, 170, 92, 0.55);
-  border-radius: 6px; padding: 4px 10px; min-height: 30px; cursor: pointer; }
-.g3-townbtn i { width: 9px; height: 9px; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 0 1.5px #fff3da; }
 .g3-town input { width: 100%; box-sizing: border-box; font: 15px system-ui, sans-serif; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(214, 170, 92, 0.55);
   background: rgba(0, 0, 0, 0.35); color: #fff6e2; margin: 2px 0 8px; }
 .g3-town p { margin: 0 0 8px; } .g3-town .src, .g3-towncard .src { font-size: 12px; color: rgba(242, 234, 216, 0.65); }
@@ -529,10 +520,6 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .g3-mk.life.named span, .g3-mk.life:hover span, .g3-mk.life:focus-visible span { display: inline; }
 .g3-mk.life:hover i, .g3-mk.life:focus-visible i { border-color: #f3d79c; }
 .g3-mk.life.sel i { border-color: #f3d79c; box-shadow: 0 0 0 3px rgba(243, 215, 156, 0.35), 0 1px 6px rgba(0, 0, 0, 0.6); }
-.g3-lifebtn { display: inline-flex; align-items: center; gap: 7px; font: 500 13px system-ui, sans-serif; color: #bfe8c4; background: none; border: 1px solid rgba(126, 214, 140, 0.5);
-  border-radius: 6px; padding: 4px 10px; cursor: pointer; min-height: 30px; }
-.g3-lifebtn b { font-weight: 600; color: #0d1a10; background: #7ed68c; border-radius: 999px; padding: 0 7px; font-size: 12px; line-height: 18px; }
-.g3-lifebtn[aria-expanded=true], .g3-lifebtn:hover { background: rgba(126, 214, 140, 0.12); }
 .lf-sil { display: inline-grid; place-items: center; flex: none; }
 .lf-sil i { display: block; background: #e6dcc2; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
 .lf-emoji { line-height: 1; }
@@ -690,8 +677,6 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3-moments button { min-height: 30px; padding: 4px 10px; font-size: 12.5px; }
   .td-zoom { margin-top: 2px; }
   .g3-row { gap: 4px 6px; }
-  .g3-laybtn, .g3-lifebtn, .g3-townbtn { font-size: 12.5px; padding: 3px 9px; min-height: 30px; }
-  .g3-row .g3-about { font-size: 12.5px; padding: 3px 6px; min-height: 26px; }
 }
 
 /* the timeline bar (TimeScrub.tsx): all of Earth's history on one bar, scrubbed like a video. The periods are its chapters; the handle is
@@ -769,7 +754,7 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-climrow .g3-clim { margin: 0; min-width: 0; max-width: 468px; }
 .g3-climrow .g3-q { margin: 0 0 4px; }
 .g3-short { display: none; }
-@media (max-width: 600px) { .g3-climrow { margin-top: 2px; } .g3-townbtn .g3-long { display: none; } .g3-townbtn .g3-short { display: inline; } }
+@media (max-width: 600px) { .g3-climrow { margin-top: 2px; } }
 .g3-card .x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: rgba(255, 255, 255, 0.6); font-size: 16px; cursor: pointer; min-width: 32px; min-height: 32px; }
 .g3-card h2 { padding-right: 28px; }
 .g3-how.part h2 { margin-top: 2px; }
@@ -787,9 +772,6 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-here:disabled { opacity: 0.6; cursor: default; }
 /* on a phone the whole account is the row's last button, a “?” like the others */
 @media (max-width: 600px) {
-  .g3-row .g3-about { width: 30px; height: 30px; min-height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.55); text-decoration: none; color: #f3d79c; font-weight: 700; }
-  .g3-row .g3-about span { display: none; }
-  .g3-row .g3-about::before { content: '?'; }
   .ts-main > .g3-play { width: 32px; height: 32px; margin-top: 5px; }
   .ts-main > .g3-q { margin-top: 12px; }
 }
@@ -841,19 +823,12 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-findbtn.g3-inrow { display: none; }
 @media (max-width: 760px) {
   .g3-views .g3-findbtn { display: none; }
-  .g3-findbtn.g3-inrow { display: inline-flex; width: 30px; height: 30px; }
   .g3-share { width: 28px; height: 28px; } .g3-share svg { width: 14px; height: 14px; }
   .g3-titlerow { gap: 8px; }
 }
 
 /* “How sure are we?” (GlobeSure.tsx): the evidence lens. A button in the tools row, and a bar over the timeline: a slider from the whole
    globe to only what was found, its three stops, and the words for where it stands */
-.g3-surebtn { display: inline-flex; align-items: center; gap: 7px; font: 500 13px system-ui, sans-serif; color: #e9e2d2; background: none; border: 1px solid rgba(233, 226, 210, 0.4);
-  border-radius: 6px; padding: 4px 10px; min-height: 30px; cursor: pointer; }
-.g3-surebtn svg { width: 15px; height: 15px; flex: none; }
-.g3-surebtn svg circle { fill: none; stroke: currentColor; stroke-width: 1.6; } .g3-surebtn svg path { fill: currentColor; }
-.g3-surebtn[aria-expanded=true], .g3-surebtn:hover { background: rgba(255, 255, 255, 0.08); border-color: #e9e2d2; }
-.g3-surebtn .g3-short { display: none; }
 .g3-sure { width: min(640px, 100%); margin: 0 auto 2px; padding: 8px 12px 6px; box-sizing: border-box; border-radius: 10px; background: rgba(244, 238, 224, 0.06);
   border: 1px solid rgba(233, 226, 210, 0.28); font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
 .g3-sure-head { display: flex; align-items: center; gap: 8px; }
@@ -867,8 +842,69 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-sure-stops button[aria-pressed=true] { color: #f3d79c; }
 .g3-sure p { margin: 4px 0 2px; min-height: 2.8em; }
 @media (max-width: 600px) {
-  .g3-surebtn { font-size: 12.5px; padding: 3px 9px; }
-  .g3-surebtn .g3-long { display: none; } .g3-surebtn .g3-short { display: inline; }
   .g3-sure { padding: 6px 10px 4px; } .g3-sure p { min-height: 1.4em; font-size: 12px; } .g3-sure-stops button { font-size: 11.5px; }
 }
 @media (max-width: 600px) { .g3-legend.bylens { display: none; } }   /* (on a phone the lens's own words give the counts; its legend covered the globe) */
+
+/* taste and presentation (Evan, 15 Dec 2026: “I want the taste and presentation to be improved”). The other views are quiet words beside the search,
+   not pills that compete with the title; the tools under the timeline are one set, each an icon, a word and a quiet count (no coloured badges); on a
+   phone they are one row of icons with a word under each, as a phone's own tab bar is */
+.g3-views .g3-alt { display: inline-flex; align-items: center; margin-left: 4px; }
+.g3-views .g3-alt .g3-back { border: 0; border-radius: 0; background: none; padding: 4px 10px; font-size: 13px; color: rgba(242, 234, 216, 0.6);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+.g3-views .g3-alt .g3-back + .g3-back { border-left: 1px solid rgba(242, 234, 216, 0.2); }
+.g3-views .g3-alt .g3-back:hover, .g3-views .g3-alt .g3-back:focus-visible { color: #fff6e2; text-decoration: underline; text-decoration-color: rgba(214, 170, 92, 0.7); text-underline-offset: 4px; }
+.g3-time .g3-row { gap: 8px; }
+.g3-time .g3-tool { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 32px; min-height: 0; width: auto; padding: 0 12px 0 10px; box-sizing: border-box;
+  font: 500 13px system-ui, sans-serif; color: rgba(239, 230, 210, 0.86); background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+.g3-time .g3-tool:hover { color: #fff6e2; border-color: rgba(214, 170, 92, 0.55); background: rgba(255, 255, 255, 0.06); }
+.g3-time .g3-tool[aria-expanded=true] { color: #fff6e2; background: rgba(214, 170, 92, 0.16); border-color: rgba(214, 170, 92, 0.7); }
+.g3-time .g3-tool svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.g3-laybtn .ic { color: #e6bd72; } .g3-lifebtn .ic { color: #8fd69a; } .g3-surebtn .ic { color: #e9e2d2; } .g3-about .ic { color: #cdb488; } .g3-findbtn.g3-tool svg { stroke: #e6bd72; }
+.g3-surebtn svg.ic path { fill: currentColor; stroke: none; }
+.g3-townbtn i.ic { flex: none; width: 9px; height: 9px; margin: 0 2px; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 0 1.5px #fff3da; }
+.g3-time .g3-tool b.g3-ct { font: 500 12px system-ui, sans-serif; color: rgba(239, 230, 210, 0.5); font-variant-numeric: tabular-nums; }
+.g3-time .g3-tool .g3-short { display: none; }
+.g3-time .g3-findbtn.g3-tool { display: none; }
+@media (prefers-reduced-motion: reduce) { .g3-time .g3-tool { transition: none; } }
+@media (max-width: 760px) { .g3-time .g3-findbtn.g3-tool { display: inline-flex; } }   /* (the header's search button steps aside here) */
+@media (max-width: 600px) {
+  .g3-views .g3-alt { margin: 0; } .g3-views .g3-alt .g3-back { font-size: 12px; padding: 3px 8px; }
+  .g3-time .g3-row { flex-wrap: nowrap; justify-content: space-between; gap: 2px; margin: 0 -4px -2px; }
+  .g3-time .g3-row > .g3-laywrap { flex: 1 1 0; display: flex; min-width: 0; }
+  .g3-time .g3-tool { flex: 1 1 0; min-width: 0; height: auto; min-height: 46px; flex-direction: column; justify-content: center; gap: 3px; padding: 6px 2px 4px;
+    border: 0; background: none; border-radius: 10px; font-size: 10.5px; color: rgba(239, 230, 210, 0.78); }
+  .g3-time .g3-laywrap > .g3-tool { width: 100%; }
+  .g3-time .g3-tool:hover { background: rgba(255, 255, 255, 0.05); }
+  .g3-time .g3-tool[aria-expanded=true] { background: rgba(214, 170, 92, 0.16); }
+  .g3-time .g3-tool svg { width: 19px; height: 19px; }
+  .g3-time .g3-tool .g3-lab { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .g3-time .g3-tool .g3-long { display: none; } .g3-time .g3-tool .g3-short { display: inline; }
+  .g3-time .g3-tool b.g3-ct { position: absolute; top: 4px; left: calc(50% + 11px); font-size: 9.5px; }
+  .g3-townbtn i.ic { width: 11px; height: 11px; margin: 4px 0; }
+  .g3-time .g3-findbtn.g3-tool { display: flex; }
+}
+/* a name the view has no room for steps back to its dot (Globe3D placeMarks, wantsName); a touch or the keyboard names it. Each mark is measured
+   once with its name and once as its dot alone */
+button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g3-mk.bare:focus-visible span { display: inline; }
+.g3-marks.measure .g3-mk span { display: inline !important; } .g3-marks.measure-dot button.g3-mk span { display: none !important; }
+/* the moments beside the title, dated and joined by a thread, as a book's list of plates */
+.g3-moments.g3-side { position: relative; gap: 0; }
+.g3-moments.g3-side::before { content: ''; position: absolute; left: 7.5px; top: 14px; bottom: 18px; width: 1px; pointer-events: none;
+  background: linear-gradient(rgba(214, 170, 92, 0.38), rgba(214, 170, 92, 0.1)); }
+.g3-moments.g3-side button { display: block; text-align: left; line-height: 1.25; padding: 4px 10px 6px 22px; }
+.g3-moments.g3-side button::before { top: 10px; margin-top: 0; background-color: #0a0f18; }
+.g3-moments.g3-side button small { display: block; margin-top: 1px; font: 11px/1.3 system-ui, sans-serif; letter-spacing: 0.02em; color: rgba(242, 234, 216, 0.42); }
+.g3-moments.g3-side button[aria-pressed=true] small { color: rgba(230, 189, 114, 0.75); }
+/* the timeline's marks: small and quiet, brighter in the stretch of time the handle is in and while a hand is on the bar */
+.ts-mk { top: 3px; width: 5px; height: 5px; margin-left: -2.5px; opacity: 0.5; transition: opacity .2s; }
+.ts-mk.volcano, .ts-mk.impact { top: 3.5px; width: 4px; height: 4px; margin-left: -2px; }
+.ts-mk.on, .ts-bar:hover .ts-mk, .ts.dragging .ts-mk { opacity: 0.95; }
+@media (prefers-reduced-motion: reduce) { .ts-mk { transition: none; } }
+/* a card's facts read down the card, each label over its words, so the words have the card's width (they had a third of it beside the labels) */
+.g3-info dl { display: block; }
+.g3-info dt { display: flex; align-items: center; margin: 11px 0 3px; font-size: 11px; letter-spacing: 0.1em; padding-top: 0; }
+.g3-info dt:first-child { margin-top: 2px; }
+.g3-info dd { margin: 0; line-height: 1.42; }
+.g3-info dt .g3-q { margin-left: 6px; }

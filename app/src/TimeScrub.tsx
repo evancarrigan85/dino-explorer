@@ -171,7 +171,7 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onKeyDown={onKey}>
       <div className="ts-marks">
         {life && <i className="ts-life" style={{ left: pct(uOf(life.t, truth)), width: `max(4px, ${pct(uOf(life.to ?? life.t, truth) - uOf(life.t, truth))})` }} />}
-        {pts.map((m, i) => <i key={i} className={'ts-mk ' + m.kind} data-label={m.label} style={{ left: pct(uOf(m.t, truth)) }} />)}
+        {pts.map((m, i) => <i key={i} className={'ts-mk ' + m.kind + (piece && m.t <= piece.a && m.t >= piece.b ? ' on' : '')} data-label={m.label} style={{ left: pct(uOf(m.t, truth)) }} />)}
       </div>
       <div className="ts-track">
         {CHAPTERS.map(c => { const a = uOf(c.start, truth), b = uOf(c.end, truth), first = PIECES.some(p => p.a === c.start), last = PIECES.some(p => p.b === c.end);
