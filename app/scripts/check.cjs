@@ -671,6 +671,12 @@ srv.listen(0, '127.0.0.1', async () => {
       const ic0 = await p.evaluate(() => window.__globe3d.ice());
       ok('the living globe today: no ice sheet is given a painted height (today’s ice keeps the maps’ own heights)', ic0.max === 0, JSON.stringify(ic0));
       ok('the living globe today: the Caspian is water, north and south, with land beside it and the Black Sea still sea', casp[0] < 0.2 && casp[1] < 0.2 && casp[2] < 0.2 && casp[3] > 0.8 && casp[4] < 0.2, JSON.stringify(casp));
+      // a sea the maps give no depth (the Caspian) is the plain middle blue the page says: darker than the shallows, lighter than the deep (the
+      // geography eval found it the palest water on the screen, read as a shelf, though its south is about 1,000 m deep)
+      const blue = await p.evaluate(() => { const g = window.__globe3d; g.view(42, 45, g.fitDist() * 0.5); g.bench(2); const Y = c => c ? Math.round(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) : null;
+        return { caspian: Y(g.colourAt(41.5, 51.0)), deep: Y(g.colourAt(43.2, 34.0)), shelf: Y(g.colourAt(46.1, 36.8)) }; });
+      ok('the living globe today: the Caspian, whose depth the maps do not give, is a middle blue, darker than the Sea of Azov’s shallows and lighter than the deep Black Sea',
+        blue.caspian != null && blue.deep != null && blue.shelf != null && blue.caspian > blue.deep + 8 && blue.caspian < blue.shelf - 8, JSON.stringify(blue));
       // the waters: today's rivers, lakes, marshes and salt flats, as on the atlas map
       const wt = await p.evaluate(() => window.__globe3d.marks().waters);
       ok('the living globe draws today’s rivers, lakes, marshes and salt flats', wt && wt.rivers > 300 && wt.lakes > 100 && wt.marsh > 100 && wt.salt > 10, JSON.stringify(wt));

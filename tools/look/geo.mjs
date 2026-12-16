@@ -9,10 +9,10 @@
 //   layers   a feature layer (rivers and lakes, ice, relief) switched off and on again: how much of the Earth it changes, and by how much (ΔE)
 //   lakes    the great lakes of today and of the past, at their middles: drawn as water, darker or bluer than the shore round them
 //   ice      at the last glacial peak, places the ice records put under ice drawn pale as ice, places they leave free drawn free
-//   names    the land's names over land, the seas' names over sea
+//   names    the land's names over land (or over its own flooded shelf, less than 200 m down: Laurentia in the Ordovician), the seas' names over sea
 // Everything is read from the globe's own frames and the engine's own answers; geo_analyze.py measures the pictures. The ratchet is
 // tools/look/geo-baseline.json (--update refuses if anything got worse; --bless after looking). Pictures: ~/.cache/before-us/look/<date>-geo.
-// Usage: node tools/look/geo.mjs [--update] [--bless] [--only facts,coast,layers,lakes,ice] [--dist app/dist|atlas] [--json out.json]
+// Usage: node tools/look/geo.mjs [--update] [--bless] [--only facts,coast,layers,lakes,ice] [--dist app/dist|atlas] [--json out.json] [--again]
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module';
 import { DEVICES, serve, settle, HIDE } from './look.mjs';
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
@@ -34,26 +34,27 @@ if (want('layers')) CASES.push(
   { kind: 'layer', id: 'layer-relief-today', t: 0, at: [32, 84], zoom: 0.32, layer: 'Relief', what: 'the Himalaya and Tibet today' },
   { kind: 'layer', id: 'layer-relief-150', t: 150, at: [30, -20], zoom: 0.42, layer: 'Relief', what: 'the land 150 million years ago, close' });
 // the lakes: today's from the coast the globe is given (Natural Earth), the past ones from the engine's lakeAt (each with its papers);
-// `r` how far out the shore is looked at (degrees), beyond the lake's own edge
+// `at` the lake's middle (for the past ones the point of the engine's outline farthest from its shore), `r` how far out the shore is looked
+// at (degrees of latitude), beyond the lake's own edge; a shore point the engine puts in a past lake is left out
 if (want('lakes')) for (const L of [
-  { id: 'superior', name: 'Lake Superior', t: 0, at: [47.6, -87.6], r: 1.6 }, { id: 'victoria', name: 'Lake Victoria', t: 0, at: [-1.1, 33.0], r: 1.9 },
+  { id: 'superior', name: 'Lake Superior', t: 0, at: [47.6, -87.6], r: 3.0 }, { id: 'victoria', name: 'Lake Victoria', t: 0, at: [-1.1, 33.0], r: 1.9 },
   { id: 'baikal', name: 'Lake Baikal', t: 0, at: [53.3, 108.0], r: 1.0 }, { id: 'caspian', name: 'the Caspian Sea', t: 0, at: [42.0, 50.8], r: 5.5 },
   { id: 'titicaca', name: 'Lake Titicaca', t: 0, at: [-15.8, -69.4], r: 0.9 }, { id: 'ladoga', name: 'Lake Ladoga', t: 0, at: [60.85, 31.5], r: 1.4 },
   { id: 'greatbear', name: 'Great Bear Lake', t: 0, at: [66.0, -121.0], r: 2.4 },
-  { id: 'bonneville', name: 'Lake Bonneville', t: 0.017, at: [40.9, -113.0], r: 2.2, past: true }, { id: 'lahontan', name: 'Lake Lahontan', t: 0.0155, at: [40.3, -118.8], r: 1.8, past: true },
-  { id: 'megachad', name: 'Lake Mega-Chad', t: 0.008, at: [16.0, 17.5], r: 6.0, past: true },
+  { id: 'bonneville', name: 'Lake Bonneville', t: 0.017, at: [40.49, -113.56], r: 2.2, past: true }, { id: 'lahontan', name: 'Lake Lahontan', t: 0.0155, at: [39.78, -118.56], r: 1.8, past: true },
+  { id: 'megachad', name: 'Lake Mega-Chad', t: 0.008, at: [12.39, 14.77], r: 6.0, past: true },
 ]) CASES.push({ kind: 'lake', id: 'lake-' + L.id, t: L.t, at: L.at, zoom: L.r > 4 ? 0.5 : 0.3, lake: L });
 // the ice at its last peak (21,000 years ago): the expectation is the engine's own ice record (underIce), the places only where to look
 if (want('ice')) for (const [k, at] of [['america', [55, -95]], ['europe', [57, 15]]]) CASES.push({ kind: 'ice', id: 'ice-' + k, t: 0.021, at, zoom: 0.62, places: {
   america: [['Hudson Bay', 60, -85], ['Chicago', 41.9, -87.6], ['Winnipeg', 49.9, -97.1], ['Fairbanks', 64.8, -147.7], ['Kansas City', 39.1, -94.6], ['Seattle', 47.6, -122.3], ['Anchorage', 61.2, -149.9], ['Nunavut', 66, -95]],
   europe: [['Oslo', 59.9, 10.7], ['Stockholm', 59.3, 18.1], ['Dublin', 53.3, -6.3], ['Edinburgh', 55.95, -3.2], ['Berlin', 52.5, 13.4], ['Paris', 48.85, 2.35], ['London', 51.5, -0.13], ['Moscow', 55.75, 37.6], ['Helsinki', 60.17, 24.94], ['Warsaw', 52.23, 21.0]] }[k] });
 
-// (in the page) carry places of today to the moment, find them on the screen, and read the globe's own land-and-sea frame there
+// (in the page) carry places of today to the moment (each tied to the plate block that existed then, as the globe ties a fossil site), find them on the screen, and read the globe's own land-and-sea frame there
 const PROBE = ({ pts, t }) => {
   const W = window.WorldMap, g = window.__globe3d, cv = document.querySelector('canvas.g3-canvas'), r = cv.getBoundingClientRect(), D = Math.PI / 180;
   const cam = g.cam(), cl = Math.hypot(cam[0], cam[1], cam[2]), mask = g.landMask(), mw = Math.ceil(cv.width / 4), k = cv.height / r.height;
   return pts.map(([lat, lon, extra]) => {
-    const a = W.attach(lat, lon, 0), ll = a && a.f >= 0 ? W.locate(a, t) : null; if (!ll) return { lat, lon, extra, on: false };
+    const a = W.attach(lat, lon, t), ll = a && a.f >= 0 ? W.locate(a, t) : null; if (!ll) return { lat, lon, extra, on: false };
     const plon = ll[0], plat = ll[1], v = [Math.cos(plat * D) * Math.cos(plon * D), Math.sin(plat * D), -Math.cos(plat * D) * Math.sin(plon * D)];
     const facing = (v[0] * cam[0] + v[1] * cam[1] + v[2] * cam[2]) / cl, s = g.screenOf(plat, plon);
     if (!s || facing < 0.45) return { lat, lon, extra, plat, plon, on: false };
@@ -74,7 +75,7 @@ async function layer(p, word, on) {
   await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); await p.evaluate(() => window.__globe3d.bench(3)); }
 const view = (p, at, z) => p.evaluate(([la, lo, z]) => { const g = window.__globe3d; g.view(la, lo, (g.fitDist() || g.dist()) * z); g.bench(3); }, [at[0], at[1], z]);
 // (a case's `at` is where to look at the moment: for a place of today, carried to it first)
-const carried = (p, at, t) => p.evaluate(([la, lo, t]) => { const W = window.WorldMap, a = W.attach(la, lo, 0), ll = a && a.f >= 0 ? W.locate(a, t) : null; return ll ? [ll[1], ll[0]] : [la, lo]; }, [at[0], at[1], t]);
+const carried = (p, at, t) => p.evaluate(([la, lo, t]) => { const W = window.WorldMap, a = W.attach(la, lo, t), ll = a && a.f >= 0 ? W.locate(a, t) : null; return ll ? [ll[1], ll[0]] : [la, lo]; }, [at[0], at[1], t]);
 const around = (at, r) => [0, 45, 90, 135, 180, 225, 270, 315].map(b => { const B = b * Math.PI / 180; return [at[0] + r * Math.cos(B), at[1] + r * Math.sin(B) / Math.cos(at[0] * Math.PI / 180)]; });
 
 async function main() {
@@ -97,7 +98,9 @@ async function main() {
       await view(p, c.at, 1); const pts = []; for (let la = -78; la <= 78; la += 3) for (let lo = -180; lo < 180; lo += 3) pts.push([la, lo]);
       const res = await p.evaluate(PROBE, { pts, t: c.t }), names = await p.evaluate(NAMES); await clean(p, file + '.png');
       const nm = await p.evaluate(({ names, t }) => { const g = window.__globe3d, cv = document.querySelector('canvas.g3-canvas'), r = cv.getBoundingClientRect(), k = cv.height / r.height, mask = g.landMask(), mw = Math.ceil(cv.width / 4);
-        return names.map(n => { const bx = Math.floor((n.x - r.left) * k / 4), by = Math.floor((cv.height - 1 - (n.y - r.top) * k) / 4); return { ...n, drawn: mask[by * mw + bx] || '-' }; }); }, { names, t: c.t });
+        const where = new Map(g.marks().where.map(([n, la, lo]) => [n, [la, lo]]));
+        return names.map(n => { const bx = Math.floor((n.x - r.left) * k / 4), by = Math.floor((cv.height - 1 - (n.y - r.top) * k) / 4), w = where.get(n.text), gr = w ? g.ground(w[0], w[1]) : null;
+          return { ...n, drawn: mask[by * mw + bx] || '-', h: gr ? gr.h : null }; }); }, { names, t: c.t });
       out[c.id] = { ...c, pts: res.filter(q => q.on), names: nm, png: file + '.png' };
     } else if (c.kind === 'layer') {
       const at = await carried(p, c.at, c.t); await view(p, at, c.zoom); await clean(p, file + '-on.png');
@@ -117,6 +120,10 @@ async function main() {
   }
   await b.close(); srv.close();
   const man = path.join(OUT, 'manifest.json'); fs.writeFileSync(man, JSON.stringify({ out: OUT, cases: out }));
+  return measure(man, errs);
+}
+// (--again: measure the last run's pictures and probes again, without drawing them)
+function measure(man, errs) {
   const res = JSON.parse(execFileSync('python3', ['-I', path.join(ROOT, 'tools/look/geo_analyze.py'), man], { maxBuffer: 1 << 28 }).toString());
   if (arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(res, null, 1));
   return report(res, errs);
@@ -141,4 +148,4 @@ function report(res, errs) {
   else if (UPDATE) console.log('Not updated: something got worse.');
   return worse.length ? 1 : 0;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().then(c => process.exit(c), e => { console.error(e); process.exit(2); });
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) (process.argv.includes('--again') ? Promise.resolve().then(() => measure(path.join(OUT, 'manifest.json'), [])) : main()).then(c => process.exit(c), e => { console.error(e); process.exit(2); });

@@ -51,7 +51,11 @@ const COVER: Record<number, string> = { 1: '#223f1c', 2: '#7f8445', 3: '#a39861'
 // the landscapes of the past (the Green Sahara, the Ice Age's vegetation): the atlas map's own colours, made as dark and muted as land
 // seen from far above (its paper-map greens and tans: each channel raised to the power 1.6, a little darker, a little greyer — about the
 // step between its colours of today's landscapes and this globe's)
-const TONE = (hex: string) => { const c = [0, 2, 4].map(i => 0.88 * 255 * Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 1.6)), y = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+// (one class of the Ice Age's plants is drawn its own way here: Ray & Adams's polar and alpine desert, near-white on their map, lit on the globe
+//  came out nearly as white as the ice sheet beside it, so the ice's edge could not be seen over England, Germany or Alaska — the geography
+//  eval found it; it is dry, frost-shattered stone and gravel with little snow, so a stony grey-tan)
+const TONE_OWN: Record<string, string> = { d9d8cf: 'b8ae98' };
+const TONE = (hex: string) => { hex = TONE_OWN[hex] || hex; const c = [0, 2, 4].map(i => 0.88 * 255 * Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 1.6)), y = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
   return '#' + c.map(v => Math.round(v + (y - v) * 0.15).toString(16).padStart(2, '0')).join(''); };
 // the atlas map's waters (WorldMap.globeWaters, carried on their plates), as they look from far above: rivers and lakes dark, marshes a
 // darker green, salt flats white
@@ -894,14 +898,18 @@ void main() {
   // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
   float unk = 0.0;
   if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
+    float wu = MIX2(LTEX(uL0, uv).g, LTEX(uL1, uv).g);
     unk = smoothstep(0.4, 0.08, MIX2(textureLod(uL0, uv, lc).r, textureLod(uL1, uv, lc).r)) * smoothstep(0.6, 0.4, landB)
-      * smoothstep(0.0012, 0.0004, length(slope)); }   // (not a bay the grain cut, nor the strip of sea at the foot of a coast's slope: those are shallow)
+      * smoothstep(12.0, 40.0, wu * wu * ${WL_MAX}.0); }   // (not the strip of sea along a coast, which is shallow: 12–40 km out, by the coast's own distance field.
+                                                         //  It had been a slope under 0.0012, and the maps' heights over the Caspian, its surface, slope enough to turn it off)
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
-  d = mix(d, 45.0, unk);   // (evenly: no banks or channels painted where no depth is known)
+  d = mix(d, 120.0, unk);   // (evenly: no banks or channels painted where no depth is known; past the shelves, short of the deep: at 45 m and never reached,
+                            //  it had read as the palest water on the screen, a shelf, though the south Caspian is about 1,000 m deep; its colour is set below)
   // (the atlas map's sea, not a satellite's: pale over the shelves, a clear middle blue over the deep ocean, as the old atlases painted it)
   vec3 sea = mix(vec3(0.54, 0.68, 0.68), vec3(0.36, 0.49, 0.52), smoothstep(5.0, 90.0, d));
   { float dp = smoothstep(140.0, 1500.0, d), dw = clamp(fwidth(dp) * 3.0, 0.02, 0.5);   // the edge of the shelf, where the sea floor drops away: a few kilometres wide, not a blur
     sea = mix(sea, vec3(0.20, 0.31, 0.35), mix(dp, smoothstep(0.5 - dw, 0.5 + dw, dp), 0.6)); }
+  sea = mix(sea, vec3(0.30, 0.43, 0.46), unk);   // (water of unknown depth: a blue between the shelves' and the deep's, a little past the middle one, which reads pale)
   sea *= 0.93 + 0.14 * m1.x;
   // the shape of the ocean floor as soundings and satellites measured it (the Blue Marble's shading of its sea, against its own average over
   // about a degree): ridges, fracture zones, seamounts and trenches, away from the shore
@@ -1354,7 +1362,9 @@ export function Globe3D() {
         const box = (a: number, wd: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + m.h + 1];
         // (the screen's edges count as taken: a name is never cut off by them, “Mosasaur…”)
         const hit = (bb: [number, number, number, number]) => bb[0] < 2 || bb[2] > w - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
-        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, m.w), flip = false, bare = dotted && !wantsName(m, R);
+        // (a dot near the rim keeps its name back, the dot alone, a touch names it: lettered there, a name ran from its place over another land
+        //  or hung off the Earth over the stars, “Haudenosaunee Confederacy” across the North Atlantic from Labrador, found by the look eval)
+        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, m.w), flip = false, bare = dotted && (!wantsName(m, R) || (facing < 0.5 && m.kind !== 'town' && !(m.life && m.life.id === LIFE.sel)));
         if (dotted && !bare && hit(bx)) {
           // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem);
           // with no room either side, its dot alone
@@ -1637,7 +1647,9 @@ export function Globe3D() {
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
       ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim, stepping: () => stepping, dist: () => camera.position.length(), fitDist: () => fitLen, tune: (k: Partial<typeof LOOK0>) => { for (const [n, v] of Object.entries(k)) if (n in SHOW && isFinite(v as number)) SHOW[n as keyof typeof LOOK0] = v as number;
-        U.uLook.value.set(SHOW.wl, SHOW.relief, SHOW.sat, SHOW.expo); U.uRim.value = SHOW.rim; AU.uAtmo.value = SHOW.atmo; placeMarks(); kick(); return { ...SHOW }; }, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text), life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+        U.uLook.value.set(SHOW.wl, SHOW.relief, SHOW.sat, SHOW.expo); U.uRim.value = SHOW.rim; AU.uAtmo.value = SHOW.atmo; placeMarks(); kick(); return { ...SHOW }; }, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text),
+        where: marks.filter(m => !m.pick && !m.life).map(m => { const v = m.p.clone().normalize(); return [m.text, +(Math.asin(v.y) * 180 / Math.PI).toFixed(2), +(Math.atan2(-v.z, v.x) * 180 / Math.PI).toFixed(2)] as [string, number, number]; }),   // (where each name stands at this moment)
+        life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -1677,6 +1689,12 @@ export function Globe3D() {
       // where a place (latitude and longitude where it lies at this moment) is on the screen, or null if it faces away
       screenOf: (lat: number, lon: number) => { if (!cur) return null; const r = renderer.domElement.getBoundingClientRect(), v = vOf(lon, lat), i = cellOf(cur, v), e = i >= 0 ? cur.E[i] : 0;
         if (v.dot(camera.position.clone().normalize()) < 0.2) return null; const q = v.clone().multiplyScalar(lift(e === e ? e : 0)).project(camera); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; },
+      // the colour drawn at a place (latitude and longitude where it lies at this moment): one frame, the mean of the 5 × 5 pixels round it (0–255), or null if it faces away
+      colourAt: (lat: number, lon: number) => { if (!cur) return null; const v = vOf(lon, lat), i = cellOf(cur, v), e = i >= 0 ? cur.E[i] : 0;
+        if (v.dot(camera.position.clone().normalize()) < 0.2) return null; const q = v.clone().multiplyScalar(lift(e === e ? e : 0)).project(camera);
+        frame(performance.now(), true); const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, x = Math.round((q.x + 1) / 2 * w), y = Math.round((q.y + 1) / 2 * h), px = new Uint8Array(100);
+        if (x < 2 || y < 2 || x > w - 3 || y > h - 3) return null; g.readPixels(x - 2, y - 2, 5, 5, g.RGBA, g.UNSIGNED_BYTE, px); const o = [0, 0, 0];
+        for (let k = 0; k < 25; k++) for (let c = 0; c < 3; c++) o[c] += px[k * 4 + c] / 25; return o.map(Math.round); },
       tapAt: (x: number, y: number) => { const r = renderer.domElement.getBoundingClientRect(); pickAt(r.left + x, r.top + y); },
       // one frame drawn now and read back: how much of the picture is lit Earth, and its mean colour (0–255)
       // the coast as the atlas map draws it (W.globeCoast): atlas, whether the map of the time is in charge of this build's coast; wlKm,
