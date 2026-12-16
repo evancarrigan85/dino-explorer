@@ -54,7 +54,7 @@ themselves; and write the code, data and docs with the same care — honest, cre
    (`body.html`, `#mapAbout`). Do not draw something the data cannot support — e.g. today's mountains
    are only drawn for the last 5 million years, on purpose.
 5. **Everything on screen is a function of the data, the timeline position and the clock — never
-   chance.** `Math.random` is used only by the quiz and "Surprise me". Decorative motion on the map
+   chance.** `Math.random` is used only by the quiz and "Surprise me" (`tools/test.js` holds it, for the page's sources and the app's). Decorative motion on the map
    (wakes behind drifting land, light on the water, eruptions and impacts) runs off the clock, stops
    for readers who ask for reduced motion, and is switched off with `WorldMap.setMotion(false)`.
    Motion may decorate; it may not claim anything the data does not hold.
@@ -120,6 +120,9 @@ node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those d
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
+node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view
@@ -136,7 +139,8 @@ The live site is GitHub Pages serving `main`. **The standard view is the new app
 “the new standard view with the old atlas as classic view”): `index.html` opens `atlas/`, the built app, which
 `node app/scripts/publish.mjs` copies from `app/dist` (tiles and paintings as files; git keeps one copy of a file however
 many places hold it). `dino-explorer.html` is the **classic view**, at its old address; each links to the other. A release
-that changes the app builds it, passes `node scripts/check.cjs`, then publishes, so `atlas/` is always the checked build;
+that changes the app builds it, passes `node scripts/check.cjs`, then publishes, so `atlas/` is always the checked build (a release that changes how the living globe looks also runs `node tools/look/look.mjs --update`,
+and blesses a worse measure only on purpose, after looking at the pictures);
 `tools/test.js` fails if the front door or `atlas/` is missing.
 Evan has authorised pushing releases straight to `main`: commit on the session branch, push it, then
 `git push origin HEAD:main`. No pull request unless he asks for one. Each release is one commit that
@@ -488,7 +492,7 @@ builds, passes the checks and has been looked at.
   (a summer month of 2004, clouds out; `today-color-5400.jpg`, 4096 on a phone, both from `tools/build_globe_today.py`) gives the land its
   colours for the last 100–300 years only (`satWeight`; its water and blurred coast are left out, so the climate's colour stays where its coast
   and ours differ) and shades the ocean floor's shape into the sea for the last 100,000 years (`bathWeight`: its sea against its own mean over
-  about a degree); a sea the maps give no depth (the Caspian: their height there is its surface) is an even middle blue (`unk`). Hooks `sat()`,
+  about a degree); a sea the maps give no depth (the Caspian: their height there is its surface) is an even middle blue (`unk`: where the maps' height is above the sea's but today's coast says water, 12–40 km and more from the shore by the coast's own distance field, a blue a little past the palette's middle; a slope test had turned it off over the whole Caspian, drawn the palest water on the screen, found by the geography eval; check.cjs holds it between the Sea of Azov's and the deep Black Sea's). Hooks `sat()`,
   `landAt(lat, lon)`. **The Ice Age's ice sheets have a height, painted and said so** (`iceDomes`): the records give where the ice lay, not its thickness, so each sheet not still there today takes Nye 1951's profile (a body of ice mostly made of today's own ice, `ICE0A`, keeps the maps' heights whatever its size, so today no ice is painted; inside a bigger Ice Age sheet only today's great sheets, Greenland and Antarctica, over 300,000 km², keep them, `ICE0`, and small caps such as Svalbard's are domed over), 3.3 √x m at x m from its edge (eased in over 200 km), over its bed smoothed across a few hundred km, the surface then rounded among the ice's own points (else the Great Lakes' basins show as blue hollows and the divides as creases); the thickness above the maps' height rides in the heights' fourth channel (`heightTex(hd, th)`, the shader's `gIce`; with the Ice layer off the ground is its bed); deep water not joined to the Southern Ocean under the ice is a hole in the land and is covered; the open sea's floor under the ice (the Barents Sea, its troughs) carries the dome wherever the ice is thicker than 1.12 × the water's depth at the sea level of the moment, and nearer the edge it floats, flat; within 150 km of the edge the dome keeps its own profile (rounded there, the outermost points stood as a stepped wall); rivers are left off the ice. **The ice's edge is a line** (`ICE_A`, the canvas alpha where the shader draws it on average): read with `smoothLod` (a B-spline at half a degree, so the ice maps' grid shows no steps), cut at about 0.43 of the ice canvas's alpha with a little noise (between two ice maps it moves across in lobes), widened over the dry sea floor beside it (`gDry`, so no bare step between ice and sea), and wherever the dome stands; the slope's shading is eased on the domes. **The seams of a squeezed range** (`fillSeams`): the plate model carries today's ground on rigid blocks, so going back in time the blocks part where a range has been squeezed shorter since (Tibet), leaving grid points no cell reaches, which drew as trenches of deep ocean; a gap no wider than 6° with high ground both sides (average over 500 m) and no sea of the time between, whose two sides close on each other on the way to today (`V`, the plates' own motion; a young sea's sides draw apart, so the Gulf of Aden stays sea), takes the heights and colours either side; a tap there says so (`cell -4`); hook `seams()` (`n`, `at`; with a point, its height). The page says so under “Where the land was”. **The land's colours follow their own age** (Dec 2026: the app's copy of the engine had no temperature curve, so every age took today's
   cold belts and the Jurassic poles were tundra; `export-content.mjs` now bundles `data_climate.js` and `rocks-data.js`): `hxState`'s sketch moves
   with `TEMP_MA` (`biomeOf`), leans towards the **climate rocks of the age** within ~400 km on today's globe (`ROCKS`, Boucot et al. 2013: coal and
@@ -513,7 +517,7 @@ builds, passes the checks and has been looked at.
   sketch's class gives way to `alpine`, then `rock` 900 m higher; cells within 10° of a pole are spread by their true distance all the way round
   (else the pole drew as a hole of deep sea), and only the rows within 2° are eased to one value; the sketch's colours are blended (`spreadColour`, premultiplied, so a coast keeps its land's colour); the drawn
   slope is capped at about 35° (`inversesqrt` on `g`: a great range's front faced away from the sun as a black wall); hook `ground(lat, lon)`
-  (height and colour). **The Ice Age's plants** (Ray & Adams 2001) are drawn with each class first stroked wider underneath, so where they have open water or ice that the ice records here do not (West Siberia) the land takes the plants around it, not today's forest. Hook `ice()` (`max`, `america`, `europe`; with a point, its thickness and height). **The Caspian** was land in the plate data (three blocks overlap across it, so no one block's hole could show):
+  (height and colour). **The Ice Age's plants** (Ray & Adams 2001) are drawn with each class first stroked wider underneath, so where they have open water or ice that the ice records here do not (West Siberia) the land takes the plants around it, not today's forest. Their polar and alpine desert is drawn stony grey-tan on the globe (`TONE_OWN`; near-white on their map, it read as the ice beside it, so the ice's edge was lost over England, Germany and Alaska). Hook `ice()` (`max`, `america`, `europe`; with a point, its thickness and height). **The Caspian** was land in the plate data (three blocks overlap across it, so no one block's hole could show):
   `tools/cut_plate_seas.py` cuts Natural Earth's great enclosed seas out of today's pieces (run after `encode_plates.mjs`; idempotent; the
   families do not change, so the seas and terrain stay valid). **Below the maps' one degree everything is painted,
   and said so** (Evan, 9 Dec 2026: “the textures and detail needs major work through the time periods the lack of detail is pretty bad”): the
@@ -559,9 +563,37 @@ builds, passes the checks and has been looked at.
   badges), on a phone one row of six with a word under each icon; **the names are thinned by how big the Earth is on the screen** (`globeR`, its
   radius in px; `wantsName` in `placeMarks`): land, seas, paintings, sparks and the town always; faiths and trade routes from 260 px, the four
   biggest cities and the three best-known animals below 240–260 px, the rest above; a name with no room, or that would run off the screen, steps back
-  to its dot (`.bare`, or `named` off for life and cities; each mark measured with and without its name, `m.dw`), and a touch names it; hooks
+  to its dot (`.bare`, or `named` off for life and cities; each mark measured with and without its name, `m.dw`), and a touch names it; so does
+  a dot near the rim (`facing` under 0.5; the town and the chosen animal keep theirs: lettered there a name ran from its place across another
+  land, “Haudenosaunee Confederacy” over the North Atlantic, or hung off the Earth); `marks().where` gives each land and sea name's place; hooks
   `marks().named`, `marks().R`, `fitDist()`. The moments are dated, the timeline's marks quiet (`.ts-mk.on` in the handle's stretch), a card's
-  facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075).
+  facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075). A name's halo is a cartographer's (a tight dark outline at the letters' edges,
+  stacked shadows, then the soft glow) and a name fades in over a narrow band at the rim (`facing` 0.15–0.23), so it is readable or not there.
+  **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
+  thing is there; this says how it looks, the same way every time. 23 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
+  desktop and a phone, the whole Earth and close, a place card, the life list, the pencil lens), each drawn in headless Chromium and measured
+  by `analyze.py` from three pictures (as seen; the globe alone; without the panels) and the page's own boxes: the names (how many, how dense
+  on the disc, none on another or cut by the screen's edge, and how many stand out from the ring of pixels 2 px round their letters at WCAG's
+  4.5), cover (the share of the disc the panels change), share (the Earth's share of the screen), the smallest type, the land's colour (CIELAB
+  chroma), local contrast and sharpness, drift from the blessed picture (a 24 × 16 grid, ΔE) and sameness (four scenes drawn again from a fresh
+  page: the globe's pixels identical, every name and panel in the same place). Each scene scores out of 100 against fixed targets (names 35,
+  screen 25, land 40); `baseline.json` ratchets every measure (`--update` refuses if any got worse; `--bless` only after looking at the pictures
+  in `~/.cache/before-us/look/`); `history.jsonl` keeps every run's scores. The numbers are a guide, not taste. **The hill climb**
+  (`climb.mjs`) moves only presentation settings, `LOOK0` in `Globe3D.tsx` through `__globe3d.tune()` (`LOOK0` holds the sky's glow, its haze
+  over the rim, the waterlines' ink, the relief's shading, the colours' strength, the exposure and the Earth's size from which lesser names
+  appear; the climb moves the last four, `KNOBS`, and leaves the sky and the waterlines to the eye, since the measures cannot judge them),
+  a step at a time, kept only if the score rises and nothing gets worse; every step goes to `climb.jsonl`, and its best goes into `LOOK0` by
+  hand after a look. `__globe3d.hash()` fingerprints a frame; check.cjs holds that a moment drawn from a fresh page and after other moments and a
+  card is the same picture. **The geography eval** (`tools/look/geo.mjs`, `geo_analyze.py`; Evan, 16 Dec 2026: “run eval on the geography
+  features too”): does the globe *draw* the geography its evidence holds, so a reader can see it? It reads the globe's own land-and-sea frame
+  (`landMask`) and its pictures at: the benchmark's named sea facts (`tools/bench/facts.js`, each place carried to its moment; drawn as the
+  papers say, and as the engine says, which tells a drawing fault from a data fault); a 3° grid of today's Earth carried to eight moments,
+  away from any coast, against the engine's land and sea (`seaAt` 540–3 Ma, else the coast the globe was given); the texture over the maps'
+  mountains against their plains; three feature layers switched off and on (rivers and lakes, ice, relief: how much of the Earth each
+  changes); ten great lakes of today and the past at their middles (drawn as water against their shores; the past ones' middles are the
+  points of the engine's outlines farthest from their shores); ten places at the last glacial peak (pale as ice where `underIce` says so);
+  and the land's and seas' names over their own ground. `geo-baseline.json` ratchets the summary and every fact drawn right; `geo-history.jsonl`
+  keeps runs; pictures in `~/.cache/before-us/look/<date>-geo`. Hook `colourAt(lat, lon)`: the colour drawn at a place of the moment.
   **The time dial** ends at today with nothing drawn past it, and
   fades its bands at an edge where they run on. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human
   family, with silhouette, fossil record, `pn` and verified papers; fetched, not bundled): pins at the fossil sites of the animals alive at

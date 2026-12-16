@@ -828,6 +828,15 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
     const nv = await p.evaluate(() => document.getElementById('newViewLink')?.getAttribute('href')), door = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const built = fs.existsSync(path.join(__dirname, '..', 'atlas', 'index.html')), engine = fs.existsSync(path.join(__dirname, '..', 'atlas', 'engine', 'worldmap.js'));
     ok('the front door opens the living globe (the built app in atlas/), and the classic view links to it', nv === 'atlas/' && /url=atlas\//.test(door) && /dino-explorer\.html/.test(door) && built && engine, JSON.stringify({ nv, built, engine })); }
+    // NEVER CHANCE (CLAUDE.md, rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic
+    // systems”): Math.random may be used only by the quiz and “Surprise me”, in the classic page's sources and the app's alike (vendored
+    // libraries and generated data aside); everything else on screen must be a function of the data, the time and the clock
+    { const fs = require('fs'), path = require('path'), rnd = [], walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) return walk(f);
+        if (!/\.(m?js|tsx?)$/.test(e.name) || /\.min\.js$|-data\.js$/.test(e.name)) return;
+        fs.readFileSync(f, 'utf8').split('\n').forEach((l, n) => { if (/Math\.random/.test(l)) rnd.push(path.relative(path.join(__dirname, '..'), f) + ':' + (n + 1) + ' ' + l.trim().slice(0, 70)); }); });
+      walk(path.join(__dirname, 'source')); walk(path.join(__dirname, '..', 'app', 'src'));
+      const stray = rnd.filter(x => !/^tools\/source\/quiz\.js:/.test(x) && !/^tools\/source\/app\.js:\d+ const c = pool\[Math\.floor\(Math\.random\(\)/.test(x));
+      ok('never chance: Math.random is used only by the quiz and “Surprise me”, in the page and the app', stray.length === 0 && rnd.some(x => /app\.js/.test(x)), stray.join(' | ')); }
     ok('making: its counts come from the page itself, and it links both ways with how the map is made', r.nums.every(Boolean) && r.map && r.back, JSON.stringify(r)); }
   ok('lakes: the map notes explain Mega-Chad, how it is traced and the debate over other Saharan lakes, and the timeline marks it with its papers', await p.evaluate(() => {
     const t = document.getElementById('mapAbout').innerText, ev = EVENTS.find(e => e[5] === 'megachad');

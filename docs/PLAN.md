@@ -85,7 +85,40 @@ seas, paintings, eruptions, impacts and the town are always named; on a phone's 
 dashes, the cities the four biggest, the animals the three best known; closer in the rest are named; a name with no room (or that would run off
 the screen) steps back to its dot, and a touch names it. The moments beside the title are dated and joined by a thread; the timeline's marks are
 small and quiet, brighter in the stretch the handle is in; a card's facts read down the card, each label over its words (beside the labels the
-words had a third of the card); the sky's rim is a soft haze, not a neon line. Checks: the dock, the place card, the names (phone, far and near).
+words had a third of the card); the sky's rim is a soft haze, not a neon line. Checks: the dock, the place card, the names (phone, far and near). Shipped 16 Dec (b6439df; app 283 passed, page 433 passed).
+
+**16 Dec 2026: evals, a hill climb, and the geography eval** (Evan: “do an eyeroll test on the presence, effectiveness and adequacy of the
+deterministic systems … Why haven't you suggested building an eval? Likewise a hill climb” and “run eval on the geography features too”).
+*The deterministic systems, audited*: the rule (everything on screen a function of the data, the moment and the clock) was held only by
+reading; now `tools/test.js` scans the page's and the app's sources for `Math.random` (the quiz and “Surprise me” only), and check.cjs draws
+150 Ma from a fresh page and again after other moments and a card, and holds the two the same picture to the pixel (`__globe3d.hash()`) with
+the same names. *The look eval* (`tools/look/look.mjs`, `analyze.py`): 23 fixed scenes measured the same way every time (names: how many,
+overlapping, cut by the screen's edge, legible at WCAG's 4.5 against the pixels round their letters; cover; the Earth's share; the smallest
+type; the land's colour, contrast and sharpness; drift; sameness), each scored out of 100, ratcheted. Its first finding: the names were
+legible less than half the time (pale letters over sand and ice, blue sea names on blue sea, a ring of half-faded names at the rim). With a
+cartographer's halo, lighter colours and a narrow fade at the rim the score went from 72.77 to 82.97 (legible names 0.36 → 0.71 on today's
+desktop, 0.4 → 1 at 66 Ma). Still low: the Ice Age (66–68: pale land and ice under pale names), 150 Ma up close (soft: contrast 1.7), the
+pencil lens (no colour, by design), the phone's 9.5 px type. *The hill climb* (`tools/look/climb.mjs`): moves only presentation settings
+(`LOOK0`: relief shading, colour strength, exposure, the size from which lesser names appear) against six fast scenes, a step at a time,
+kept only when the score rises and nothing is worse; its best goes in by hand after a look. Not yet run to the end.
+*The geography eval* (`tools/look/geo.mjs`): does the globe draw what its evidence holds, so a reader sees it? The benchmark's named sea
+facts drawn; land and sea on a 3° grid at eight moments against the engine (0.99 agree, away from coasts); relief texture on mountains
+against plains (2.6×); three layers switched (all visible); ten great lakes at their middles; ten places at the last glacial peak; the land's
+and seas' names over their own ground. It found, and this release fixes: the Caspian drawn the palest water on the screen though the page
+calls it a plain middle blue (a slope test switched it off); the Ice Age's polar desert near-white beside the ice, so the ice's edge was lost
+over England, Germany and Alaska; a dot near the rim lettering its name across another land (the Haudenosaunee over the North Atlantic) or
+off the Earth. *Still open*: **the globe never draws the land the sea reached at its highest** (the atlas map's blue ripples, Kocsis &
+Scotese 2021), so Borealopelta, found in sea rocks, and the Gogo reef stand on dry land on the globe (the engine agrees with the papers);
+that layer is the next geography step. Chicago, at the very edge of the ice at 21,000 years, is drawn just outside it (the edge's smoothing).
+Two facts the engine itself misses (Isotelus at Churchill, Spinosaurus's Bahariya site) are the benchmark's targets, not the drawing's.
+*xQc's approach* (16 Dec; the streamer builds a Roblox game, “Rot Run”, live with Claude Code: plain words and sketches, several sessions at
+once on cars, the island, graphics and gameplay, “swarms”, and he plays each change in Roblox Studio —
+[Dexerto, 11 Dec](https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/)).
+What to take: *play it after every change* (for us the look and geography evals are that playtest, run the same way each time); *know what
+good looks like* (the measures are calibrated by eye: bless only after looking, and Evan's picks are the reference); parallel agents only
+with separate files and a shared contract, and a fresh reviewer for each; and a budget — an OpenAI Codex developer puts more than two agents at
+once as mostly wasted tokens ([The Decoder](https://the-decoder.com/ai-agent-swarms-are-a-massive-waste-of-tokens-with-zero-quality-gain-says-openai-codex-developer/)).
+Reports of his token bill and of deleted prototypes could not be confirmed and are left out.
 
 **15 Dec 2026: what's out there** (Evan: “do some research too on what's out there … not directly narrowly scoped dinosaur or globe comps but
 other cool things people are doing with AI code”). Read 15 Dec; what to take from each:
