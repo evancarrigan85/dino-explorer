@@ -711,12 +711,20 @@ svg.rk { flex: none; vertical-align: -2px; }
   box-shadow: 0 0 0 3px rgba(9, 13, 21, 0.9), 0 0 14px rgba(243, 215, 156, 0.65); transition: transform .12s; }
 .ts-knob::before { content: ''; position: absolute; left: 8px; top: -21px; width: 2px; height: 14px; border-radius: 1px; background: rgba(243, 215, 156, 0.85); }
 .ts.dragging .ts-knob { transform: scale(1.25); }
-.ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras span {
+.ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras .ts-name {
   transition: left .7s cubic-bezier(.2, .7, .2, 1), width .7s cubic-bezier(.2, .7, .2, 1); }
-.ts-eras { position: relative; height: 15px; margin: 0 9px; font: 10.5px/15px system-ui, sans-serif; color: rgba(240, 228, 200, 0.55); }
-.ts-eras span { position: absolute; top: 0; display: flex; justify-content: center; white-space: nowrap; }   /* (a name wider than its stretch stays centred on it) */
-.ts-eras span.first { justify-content: flex-start; } .ts-eras span.last { justify-content: flex-end; }
-.ts-eras span.on { color: #f3d79c; }
+.ts-eras { position: relative; height: 18px; margin: 0 9px; font: 10.5px/18px system-ui, sans-serif; color: rgba(240, 228, 200, 0.55); }
+/* the names under the bar zoom it to their stretch: quiet links (the dotted underline the header's climate line uses), each centred on its stretch */
+.ts-eras .ts-name, .ts-eras .ts-up { position: absolute; top: 0; height: 18px; padding: 0 3px; border: 0; background: none; font: inherit; color: inherit; white-space: nowrap;
+  cursor: zoom-in; text-decoration: underline dotted rgba(240, 228, 200, 0.28); text-underline-offset: 3px; }
+.ts-eras .ts-name { transform: translateX(-50%); }
+.ts-eras .ts-name.on { color: #f3d79c; }
+.ts-eras .ts-name:hover, .ts-eras .ts-name:focus-visible { color: #fff6e2; text-decoration-color: rgba(243, 215, 156, 0.7); outline: none; }
+.ts-eras .ts-up { left: 0; padding-left: 0; cursor: zoom-out; color: rgba(243, 215, 156, 0.85); text-decoration: none; }
+.ts-eras .ts-up:hover, .ts-eras .ts-up:focus-visible { color: #fff6e2; outline: none; }
+.ts-eras .ts-up.bare { padding: 0 14px 0 2px; margin-left: -4px; font-size: 1.3em; line-height: 0.9; }
+.ts-eras .ts-here { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; color: #f3d79c; }
+.ts-seg.base { opacity: 0.5; }
 .ts-eras .ts-truth { position: static; display: block; white-space: normal; text-align: center; line-height: 1.35; color: rgba(240, 228, 200, 0.75); }
 .ts.true .ts-eras { height: auto; min-height: 15px; }
 .g3-swap { flex: none; font: 500 11.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: none; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px;
@@ -737,9 +745,10 @@ svg.rk { flex: none; vertical-align: -2px; }
 .ts-bub-speed { margin-top: 3px; align-self: flex-start; padding: 1px 7px; border-radius: 999px; background: rgba(214, 170, 92, 0.2); color: #f3d79c; font-size: 11px; }
 @media (max-width: 600px) {
   .ts-bar { height: 40px; margin: 0 7px; }
-  .ts-eras { margin: 0 7px; font-size: 9.5px; }
+  .ts-eras { margin: 0 7px; font-size: 9.5px; height: 24px; line-height: 24px; }
+  .ts-eras .ts-name, .ts-eras .ts-up { height: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .ts-track, .ts-knob, .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ts-track, .ts-knob, .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras .ts-name { transition: none; } }
 
 /* “How this globe is made”, broken out: a small “?” beside each thing it explains opens that part of the account (GlobeHow.tsx) */
 .g3-q { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 7px; padding: 0;

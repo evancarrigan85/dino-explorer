@@ -10,8 +10,13 @@
 // last 100,000 years are not a single pixel. “True scale” shows the bar as it really is, and says how thin the last parts become.
 // Laid out as a video player's (Evan, 15 Dec 2026: “fix the time controls”): play, the bar, and a “?” that says how the bar works and holds
 // its two choices, true scale and the zooming dial (TimeDial.tsx), each remembered on the device (Globe3D keeps them).
+// The names under the bar zoom it (Evan, 16 Dec 2026, of the classic view: “select the different periods to quickly change the range of the
+// slider? That's convenient”): a tap on “Mesozoic” makes the bar the Mesozoic, its names now its periods; a tap on “Jurassic” the Jurassic,
+// its names its epochs; “‹” goes back up. A zoom is a window on the same bar (the same stretch inside it, so nothing jumps), and the moment
+// stays where it is if it lies inside, else goes to the middle; when the moment moves outside by any other way, the bar zooms out to fit it.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import periodsJson from './content/periods.json';
+import scaleJson from './content/timescale.json';
 import { timeWords, periodAt } from './Home';
 import type { DialMark } from './TimeDial';
 
@@ -35,6 +40,31 @@ const CHAPTERS: { name: string; start: number; end: number; color: string }[] = 
   ...PERIODS.filter(p => p.start <= per('cambrian').start).map(p => ({ name: p.name, start: p.start, end: p.end, color: p.color })),
 ];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+/** a stretch of time the bar can zoom to; kind says what lies inside it */
+export type Span = { name: string; start: number; end: number; color?: string; kind: 'piece' | 'eon' | 'era' | 'period' | 'epoch' | 'age' };
+const DIVS = scaleJson as { name: string; start: number; end: number; rank: number }[];
+const EONS: Span[] = CHAPTERS.slice(0, 3).map(c => ({ ...c, kind: 'eon' }));
+const PRO_ERAS: Span[] = [
+  { name: 'Paleoproterozoic', start: per('siderian').start, end: per('calymmian').start, color: '#7f6fb0', kind: 'era' },
+  { name: 'Mesoproterozoic', start: per('calymmian').start, end: per('tonian').start, color: '#6683b5', kind: 'era' },
+  { name: 'Neoproterozoic', start: per('tonian').start, end: per('cambrian').start, color: '#5d97b8', kind: 'era' },
+];
+const within = (s: { start: number; end: number }) => (c: { start: number; end: number }) => c.start <= s.start + 1e-9 && c.end >= s.end - 1e-9 && (c.start !== s.start || c.end !== s.end);
+const periodsIn = (s: Span): Span[] => PERIODS.filter(within(s)).map(p => ({ name: p.name, start: p.start, end: p.end, color: p.color, kind: 'period' }));
+const divsIn = (s: Span, rank: number, kind: Span['kind']): Span[] => DIVS.filter(d => d.rank === rank).filter(within(s)).map(d => ({ name: d.name, start: d.start, end: d.end, kind }));
+/** what a stretch is made of, oldest first (the names the bar shows when zoomed to it): all of time its great stretches; the Precambrian its
+ *  eons, the Proterozoic its eras; the Paleozoic and Mesozoic their periods, each period its epochs (ICS 2024, as the classic timeline has
+ *  them); the Age of Mammals its epochs; the Ice Age and the Holocene their ages */
+export function partsOf(s: Span | null): Span[] {
+  if (!s) return PIECES.map(p => ({ name: p.name, start: p.a, end: p.b, kind: 'piece' }));
+  if (s.kind === 'piece') return s.name === 'Precambrian' ? EONS : s.name === 'Age of Mammals' ? divsIn(s, 1, 'epoch') : s.name === 'Ice Age' || s.name === 'Holocene' ? divsIn(s, 2, 'age') : periodsIn(s);
+  if (s.kind === 'eon') return s.name === 'Proterozoic' ? PRO_ERAS : periodsIn(s);
+  if (s.kind === 'era') return periodsIn(s);
+  if (s.kind === 'period') return divsIn(s, 1, 'epoch');
+  return [];
+}
+/** a part's colour: its own (eons, eras, periods), else its period's, a little darker every other one so neighbours part */
+const colourOf = (s: Span, i: number) => s.color || `color-mix(in srgb, ${(PERIODS.find(p => (s.start + s.end) / 2 <= p.start && (s.start + s.end) / 2 >= p.end) || PERIODS[0]).color} ${i % 2 ? 66 : 84}%, #0b1020)`;
 /** where a time lies on the bar, 0 (the Earth's birth) to 1 (today) */
 export function uOf(t: number, truth = false) {
   t = clamp(t, 0, T_MAX); if (truth) return (T_MAX - t) / T_MAX;
@@ -67,8 +97,24 @@ interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks:
 
 export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Props) {
   const bar = useRef<HTMLDivElement>(null);
+  // the zoom: the stretches the bar has been zoomed through, the last the one it shows (none: all of time); the true-scale bar is never zoomed
+  const [path, setPath] = useState<Span[]>([]);
+  const range = truth ? null : path[path.length - 1] || null;
   const [morph, setMorph] = useState(false), first = useRef(true);
-  useEffect(() => { if (first.current) { first.current = false; return; } setMorph(true); const k = window.setTimeout(() => setMorph(false), 750); return () => clearTimeout(k); }, [truth]);
+  useEffect(() => { if (first.current) { first.current = false; return; } setMorph(true); const k = window.setTimeout(() => setMorph(false), 750); return () => clearTimeout(k); }, [truth, range]);
+  useEffect(() => { if (truth) setPath([]); }, [truth]);
+  // the window: the zoomed stretch's place on the whole bar, so a zoom keeps the bar's own stretch inside it
+  const W0 = range ? uOf(range.start, truth) : 0, W1 = range ? uOf(range.end, truth) : 1;
+  const uIn = (x: number) => (uOf(x, truth) - W0) / (W1 - W0), tIn = (u: number) => tOf(W0 + clamp(u, 0, 1) * (W1 - W0), truth);
+  const map = useRef({ uIn, tIn }); map.current = { uIn, tIn };
+  const inRange = (x: number, s: Span) => { const e = Math.max(1e-7, (s.start - s.end) * 1e-3); return x <= s.start + e && x >= s.end - e; };
+  // the moment moved outside the zoomed stretch by another way (search, a card, play, a link): zoom out until it fits
+  useEffect(() => { setPath(p => { let k = p.length; while (k > 0 && !inRange(t, p[k - 1])) k--; return k === p.length ? p : p.slice(0, k); }); }, [t]);
+  /** zoom the bar to a stretch (in: one of the names under it; or back up the path); the moment goes to its middle only if it lies outside */
+  const zoomTo = (next: Span[]) => {
+    const s = next[next.length - 1]; setPath(next);
+    if (s && !inRange(t, s)) { const a = uOf(s.start, truth), b = uOf(s.end, truth); onScrub(tOf((a + b) / 2, truth), false); }
+  };
   const [w, setW] = useState(600);
   // the hand: where it is on the bar while dragging (u), how fast, and where the pointer hovers (desktop)
   const [drag, setDrag] = useState<{ u: number; speed: [number, number, string] } | null>(null);
@@ -82,8 +128,8 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
   /** a painting, eruption or impact within a few pixels of a place on the bar (what letting go there settles on), or the ends of time */
   const snapAt = useCallback((u: number, px = 10) => {
     let best: { t: number; label: string; kind: string; img?: string } | null = null, bd = px / Math.max(1, w);
-    for (const m of pts) { const d = Math.abs(uOf(m.t, truthRef.current) - u); if (d < bd) { bd = d; best = m; } }
-    if (!best && u > 1 - px / Math.max(1, w)) best = { t: 0, label: 'Today', kind: 'today' };
+    for (const m of pts) { const d = Math.abs(map.current.uIn(m.t) - u); if (d < bd) { bd = d; best = m; } }
+    if (!best && u > 1 - px / Math.max(1, w) && map.current.tIn(1) < 1e-9) best = { t: 0, label: 'Today', kind: 'today' };
     return best;
   }, [pts, w]);
 
@@ -95,10 +141,10 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
   const uAtX = (x: number) => { const r = bar.current!.getBoundingClientRect(); return clamp((x - r.left) / r.width, 0, 1); };
   const onDown = (e: React.PointerEvent) => {
     if (e.button > 0) return; (e.currentTarget as Element).setPointerCapture(e.pointerId);
-    const u0 = uOf(t, truth), ux = uAtX(e.clientX), grab = Math.abs(ux - u0) * w < 18, u = grab ? u0 : ux;
+    const u0 = uIn(t), ux = uAtX(e.clientX), grab = Math.abs(ux - u0) * w < 18, u = grab ? u0 : ux;
     H.current = { id: e.pointerId, x: e.clientX, u, moved: false, x0: e.clientX, touch: e.pointerType !== 'mouse', sp: 1 };
     setDrag({ u, speed: SPEEDS[0] }); setHover(null);
-    if (!grab) scrubRef.current(tOf(u, truth), true);
+    if (!grab) scrubRef.current(tIn(u), true);
   };
   const onMove = (e: React.PointerEvent) => {
     const h = H.current;
@@ -106,51 +152,63 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
     const r = bar.current!.getBoundingClientRect(), dy = Math.max(0, r.top + r.height / 2 - e.clientY - 12), sp = speedAt(dy);
     if (Math.abs(e.clientX - h.x0) > 3) h.moved = true;
     h.u = clamp(h.u + (e.clientX - h.x) / r.width * sp[1], 0, 1); h.x = e.clientX; h.sp = sp[1];
-    setDrag({ u: h.u, speed: sp }); scrubRef.current(tOf(h.u, truth), true);
+    setDrag({ u: h.u, speed: sp }); scrubRef.current(tIn(h.u), true);
   };
   const onUp = (e: React.PointerEvent) => {
     const h = H.current; if (!h || h.id !== e.pointerId) return; H.current = null; setDrag(null);
     const s = h.sp < 1 ? null : snapAt(h.u, h.touch ? 10 : 7);   // (a hand slowed for fine steps lands where it is)
-    if (s) { vib(); scrubRef.current(s.t, false); } else scrubRef.current(tOf(h.u, truth), false);
+    if (s) { vib(); scrubRef.current(s.t, false); } else scrubRef.current(tIn(h.u), false);
   };
   const onLeave = () => { if (!H.current) setHover(null); };
   // the wheel nudges time along the bar (down or right towards today), and settles when it stops
   const onWheel = useCallback((e: WheelEvent) => {
     e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, k = e.deltaMode ? 30 : 1;
-    const u = clamp(uOf(tNow.current, truthRef.current) + d * k * 0.0001, 0, 1); tNow.current = tOf(u, truthRef.current); scrubRef.current(tNow.current, true);
+    const u = clamp(map.current.uIn(tNow.current) + d * k * 0.0001, 0, 1); tNow.current = map.current.tIn(u); scrubRef.current(tNow.current, true);
     clearTimeout(wheelT.current); wheelT.current = window.setTimeout(() => scrubRef.current(tNow.current, false), 220);
   }, []);
   useEffect(() => { const el = bar.current; if (!el) return; el.addEventListener('wheel', onWheel, { passive: false }); return () => el.removeEventListener('wheel', onWheel); }, [onWheel]);
-  // the keys: ← and → a step older or younger (with Shift, a fine step); Page Up and Page Down the chapter before or after; Home and End the
-  // Earth's birth and today
+  // the keys: ← and → a step older or younger (with Shift, a fine step); Page Up and Page Down the chapter (or part of the zoomed stretch)
+  // before or after; Home and End its ends (the Earth's birth and today); Escape zooms out a step
+  const parts = useMemo(() => partsOf(range), [range]);
   const onKey = (e: React.KeyboardEvent) => {
-    const u = uOf(t, truth), st = e.shiftKey ? 0.0008 : 0.006;
+    const u = uIn(t), st = e.shiftKey ? 0.0008 : 0.006, ch = range ? (parts.length ? parts : [range]) : CHAPTERS;
     const into = (c: { start: number; end: number }) => c.start - Math.min(0.5, (c.start - c.end) * 0.002);
-    const i = CHAPTERS.findIndex(c => t <= c.start && t > c.end);
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') onScrub(tOf(u - st, truth), false);
-    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') onScrub(tOf(u + st, truth), false);
-    else if (e.key === 'PageUp') onScrub(into(CHAPTERS[Math.max(0, i - 1)]), false);
-    else if (e.key === 'PageDown') onScrub(i < CHAPTERS.length - 1 ? into(CHAPTERS[i + 1]) : 0, false);
-    else if (e.key === 'Home') onScrub(T_MAX, false); else if (e.key === 'End') onScrub(0, false); else return;
+    const i = ch.findIndex(c => t <= c.start && t > c.end);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') onScrub(tIn(u - st), false);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') onScrub(tIn(u + st), false);
+    else if (e.key === 'PageUp') onScrub(into(ch[Math.max(0, i - 1)]), false);
+    else if (e.key === 'PageDown') onScrub(i < ch.length - 1 ? into(ch[i + 1]) : tIn(1), false);
+    else if (e.key === 'Home') onScrub(tIn(0), false); else if (e.key === 'End') onScrub(tIn(1), false);
+    else if (e.key === 'Escape' && path.length) zoomTo(path.slice(0, -1)); else return;
     e.preventDefault();
   };
 
-  const uNow = drag ? drag.u : uOf(t, truth), pct = (u: number) => (u * 100).toFixed(4) + '%';
-  const at = drag ? drag.u : hover, tAt = at == null ? null : drag ? tOf(drag.u, truth) : tOf(at, truth);
+  const uNow = drag ? drag.u : clamp(uIn(t), 0, 1), pct = (u: number) => (u * 100).toFixed(4) + '%';
+  const at = drag ? drag.u : hover, tAt = at == null ? null : tIn(drag ? drag.u : at);
   const snap = at == null || (drag && drag.speed[1] < 1) ? null : snapAt(at, drag && H.current?.touch ? 10 : 7), tShow = tAt == null ? null : snap && !drag ? snap.t : tAt, pAt = tShow == null ? null : periodAt(tShow);
-  const piece = PIECES.find(p => t <= p.a && t >= p.b);
-  // the chapters' names under the bar, each only where it has room: the one the moment is in first, then the widest; one that would touch a
-  // name already placed is left out (a phone's bar is too narrow for all six)
-  const names = useMemo(() => { const fs = w < 520 ? 9.5 : 10.5, cw = fs * 0.56, ok = new Set<number>(), boxes: [number, number][] = [];
-    const label = (p: typeof PIECES[number]) => w < 560 && p.short ? p.short : p.name;
-    const box = (i: number): [number, number] => { const p = PIECES[i], tw = label(p).length * cw; return i === 0 ? [0, tw] : i === PIECES.length - 1 ? [w - tw, w] : [(p.u0 + p.u1) / 2 * w - tw / 2, (p.u0 + p.u1) / 2 * w + tw / 2]; };
-    const order = PIECES.map((_, i) => i).sort((a, b) => (PIECES[a] === piece ? -1 : PIECES[b] === piece ? 1 : (PIECES[b].u1 - PIECES[b].u0) - (PIECES[a].u1 - PIECES[a].u0)));
-    for (const i of order) { const [a, b] = box(i); if (boxes.every(([x, y]) => b + 6 <= x || a >= y + 6)) { boxes.push([a, b]); ok.add(i); } }
-    return { ok, label }; }, [w, piece]);
+  // the names under the bar (the great stretches, or the parts of the stretch the bar is zoomed to), each a button that zooms the bar to
+  // it, shown only where it has room: the one the moment is in first, then the widest; one that would touch a name already placed (or the
+  // “‹” back up) is left out (a phone's bar is too narrow for all six)
+  const cur = parts.find(p => t <= p.start && t >= p.end) || null, upTo = path.length ? (path.length > 1 ? path[path.length - 2].name : 'All of time') : '';
+  // (the way back up names where it goes, unless that would push a name out: then it is a bare “‹”, its words in its title)
+  const names = useMemo(() => { const fs = w < 520 ? 9.5 : 10.5, cw = fs * 0.56;
+    const label = (p: Span) => { const P = range ? null : PIECES.find(q => q.name === p.name); return w < 560 && P?.short ? P.short : p.name; };
+    const span = (p: Span) => [clamp(uIn(p.start), 0, 1), clamp(uIn(p.end), 0, 1)];
+    const box = (i: number): [number, number] => { const p = parts[i], tw = label(p).length * cw, [a, b] = span(p);
+      return !range && i === 0 ? [0, tw] : !range && i === parts.length - 1 ? [w - tw, w] : [clamp((a + b) / 2 * w - tw / 2, 0, w - tw), clamp((a + b) / 2 * w + tw / 2, tw, w)]; };
+    const wide = (i: number) => span(parts[i])[1] - span(parts[i])[0];
+    const order = parts.map((_, i) => i).sort((a, b) => (parts[a] === cur ? -1 : parts[b] === cur ? 1 : wide(b) - wide(a)));
+    const lay = (up: string) => { const ok = new Set<number>(), at: Record<number, [number, number]> = {}, boxes: [number, number][] = up ? [[0, up.length * cw + 4]] : [];
+      for (const i of order) { const [a, b] = box(i); if (boxes.every(([x, y]) => b + 6 <= x || a >= y + 6)) { boxes.push([a, b]); ok.add(i); at[i] = [a, b]; } }
+      return { ok, at, up }; };
+    const full = upTo ? lay('‹ ' + upTo) : lay(''), bare = upTo ? lay('‹') : full;
+    return { ...(full.ok.size >= bare.ok.size ? full : bare), label }; }, [w, parts, cur, upTo, range, W0, W1]);
   // true scale, in words: how much of the bar the last stretches take, and how thin all of written history would be
   const sinceAst = (66 / T_MAX) * 100, histPx = w * 0.005 / T_MAX;
   const BW = Math.min(250, w), bx = at == null ? 0 : clamp(at * w - BW / 2, 0, w - BW);
-  const veil = (from: number, to: number) => ({ left: pct(uOf(from, truth)), width: pct(uOf(to, truth) - uOf(from, truth)) });
+  const veil = (from: number, to: number) => { const a = clamp(uIn(from), 0, 1), b = clamp(uIn(to), 0, 1); return { left: pct(a), width: pct(Math.max(0, b - a)) }; };
+  const shown = (x: number) => { const u = uIn(x); return u >= -1e-6 && u <= 1 + 1e-6; };
+  const segs: (Span & { c: string })[] = range ? [{ ...range, c: colourOf(range, 1) }, ...parts.map((p, i) => ({ ...p, c: colourOf(p, i) }))] : CHAPTERS.map(c => ({ ...c, kind: 'eon' as const, c: c.color }));
 
   return <div className={'ts' + (truth ? ' true' : '') + (morph ? ' morph' : '') + (drag ? ' dragging' : '')}>
     <div className="ts-main">
@@ -166,17 +224,19 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
       {drag && H.current?.touch && <span className="ts-bub-speed">{drag.speed[2]}</span>}
       {drag && !H.current?.touch && drag.speed[1] < 1 && <span className="ts-bub-speed">{drag.speed[2]}</span>}
     </div>}
-    <div ref={bar} className="ts-bar" tabIndex={0} role="slider" aria-label="Time: drag along Earth’s history; slide up while dragging for finer steps"
-      aria-valuemin={0} aria-valuemax={T_MAX} aria-valuenow={+t.toFixed(4)} aria-valuetext={timeWords(t) + (periodAt(t) ? ', ' + periodAt(t)!.name : '')}
+    <div ref={bar} className="ts-bar" tabIndex={0} role="slider" aria-label={'Time' + (range ? ', zoomed to the ' + range.name : '') + ': drag along Earth’s history; slide up while dragging for finer steps' + (range ? '; Escape zooms out' : '')}
+      aria-valuemin={range ? range.end : 0} aria-valuemax={range ? range.start : T_MAX} aria-valuenow={+t.toFixed(4)} aria-valuetext={timeWords(t) + (periodAt(t) ? ', ' + periodAt(t)!.name : '')}
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onKeyDown={onKey}>
       <div className="ts-marks">
-        {life && <i className="ts-life" style={{ left: pct(uOf(life.t, truth)), width: `max(4px, ${pct(uOf(life.to ?? life.t, truth) - uOf(life.t, truth))})` }} />}
-        {pts.map((m, i) => <i key={i} className={'ts-mk ' + m.kind + (piece && m.t <= piece.a && m.t >= piece.b ? ' on' : '')} data-label={m.label} style={{ left: pct(uOf(m.t, truth)) }} />)}
+        {life && (shown(life.t) || shown(life.to ?? life.t) || (life.t >= (range?.start ?? T_MAX) && (life.to ?? life.t) <= (range?.end ?? 0))) && <i className="ts-life" style={{ left: pct(clamp(uIn(life.t), 0, 1)),
+          width: `max(4px, ${pct(clamp(uIn(life.to ?? life.t), 0, 1) - clamp(uIn(life.t), 0, 1))})` }} />}
+        {pts.map((m, i) => shown(m.t) && <i key={i} className={'ts-mk ' + m.kind + (cur && m.t <= cur.start && m.t >= cur.end ? ' on' : '')} data-label={m.label} style={{ left: pct(uIn(m.t)) }} />)}
       </div>
       <div className="ts-track">
-        {CHAPTERS.map(c => { const a = uOf(c.start, truth), b = uOf(c.end, truth), first = PIECES.some(p => p.a === c.start), last = PIECES.some(p => p.b === c.end);
-          return <i key={c.name} data-name={c.name} className={'ts-seg' + (t <= c.start && t >= c.end ? ' on' : '')}
-            style={{ left: `calc(${pct(a)} + ${first ? 2 : 0.5}px)`, width: `max(0px, calc(${pct(b - a)} - ${(first ? 2 : 0.5) + (last ? 2 : 0.5)}px))`, background: c.color }} />; })}
+        {segs.map((c, j) => { const a = clamp(uIn(c.start), 0, 1), b = clamp(uIn(c.end), 0, 1), base = range && j === 0;
+          const first = base || (range ? a < 1e-6 : PIECES.some(p => p.a === c.start)), last = base || (range ? b > 1 - 1e-6 : PIECES.some(p => p.b === c.end));
+          return <i key={(base ? 'whole ' : '') + c.name} data-name={c.name} className={'ts-seg' + (base ? ' base' : '') + (!base && t <= c.start && t >= c.end ? ' on' : '')}
+            style={{ left: `calc(${pct(a)} + ${first ? 2 : 0.5}px)`, width: `max(0px, calc(${pct(b - a)} - ${(first ? 2 : 0.5) + (last ? 2 : 0.5)}px))`, background: c.c }} />; })}
         <i className="ts-veil far" style={veil(T_MAX, 1800)} />
         <i className="ts-veil" style={veil(1800, 539)} />
         <i className="ts-ahead" style={{ left: pct(uNow) }} />
@@ -186,8 +246,13 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
     {truth ? <div className="ts-eras ts-truthrow"><span className="ts-truth">At true scale the first four billion years, before the Cambrian, fill {Math.round(100 * (T_MAX - 539) / T_MAX)}% of the bar; everything
         since the asteroid is the last {sinceAst.toFixed(1)}%, and all of written history would be 1/{Math.round(1 / histPx).toLocaleString('en')} of a pixel wide.</span>
         <button className="link" onClick={() => onTruth(false)}>Back to the stretched bar</button></div>
-      : <div className="ts-eras" aria-hidden="true">{PIECES.map((p, i) => names.ok.has(i) && <span key={p.name} className={(piece === p ? 'on' : '') + (i === 0 ? ' first' : i === PIECES.length - 1 ? ' last' : '')}
-          style={{ left: pct(p.u0), width: pct(p.u1 - p.u0) }}>{names.label(p)}</span>)}</div>}
+      : <div className="ts-eras" role="group" aria-label="Zoom the bar to a stretch of time">
+          {upTo && <button className={'ts-up' + (names.up === '‹' ? ' bare' : '')} onClick={() => zoomTo(path.slice(0, -1))} title={'Zoom the bar out to ' + (upTo === 'All of time' ? 'all of time' : 'the ' + upTo)}
+            aria-label={'Zoom the bar out to ' + (upTo === 'All of time' ? 'all of time' : 'the ' + upTo)}>{names.up}</button>}
+          {parts.map((p, i) => names.ok.has(i) && <button key={p.name} className={'ts-name' + (cur === p ? ' on' : '')} onClick={() => zoomTo([...path, p])}
+            title={'Zoom the bar to the ' + p.name} style={{ left: (names.at[i][0] + names.at[i][1]) / 2 }}>{names.label(p)}</button>)}
+          {range && !parts.length && <span className="ts-here">{range.name}</span>}
+        </div>}
     </div>
     {help}
     </div>

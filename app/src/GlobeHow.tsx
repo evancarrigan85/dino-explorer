@@ -7,7 +7,7 @@ import type { Paper } from './GlobeLife';
 
 export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure';
 export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[] }
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -173,7 +173,9 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         towards today, so the last 100,000 years can be found with a finger. “True scale” shows it as it really is. The coloured parts are the
         periods; diamonds are paintings, ember dots eruptions, white dots impacts. Slide your finger up while you drag for finer steps; let go
         near a painting, an eruption or an impact and the bar settles on it. “Earth’s history as one day” squeezes all 4,567 million years into
-        24 hours. The zooming dial is one tap away.</p></>],
+        24 hours. <b>The names under the bar zoom it</b>: tap “Mesozoic” and the bar is the Mesozoic, its names now its periods; tap “Jurassic”
+        and it is the Jurassic, its names its epochs; “‹” goes back up. The names and dates are the International Commission on Stratigraphy’s chart
+        ({cite(c.time)}), as the classic timeline has them. The zooming dial is one tap away.</p></>],
   ];
 }
 

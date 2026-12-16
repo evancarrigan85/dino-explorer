@@ -335,8 +335,8 @@ srv.listen(0, '127.0.0.1', async () => {
     { const tb = await p.evaluate(() => { const b = document.querySelector('.ts-bar'), r = b.getBoundingClientRect(), k = document.querySelector('.ts-knob').getBoundingClientRect(),
           a = document.querySelector('.ts-ahead').getBoundingClientRect();
         return { u: (k.left + k.width / 2 - r.left) / r.width, ahead: Math.abs(a.left - (k.left + k.width / 2)) < 2 && a.right >= r.right - 1, segs: document.querySelectorAll('.ts-seg').length,
-          eras: [...document.querySelectorAll('.ts-eras span')].map(e => e.textContent), on: document.querySelector('.ts-eras span.on')?.textContent,
-          clash: [...document.querySelectorAll('.ts-eras span')].map(e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return [q.left, q.right]; })
+          eras: [...document.querySelectorAll('.ts-eras .ts-name')].map(e => e.textContent), on: document.querySelector('.ts-eras .ts-name.on')?.textContent,
+          clash: [...document.querySelectorAll('.ts-eras .ts-name')].map(e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return [q.left, q.right]; })
             .some((q, i, all) => i && q[0] < all[i - 1][1] + 4),
           help: document.querySelector('.ts-main > .g3-q')?.getAttribute('aria-label'), play: !!document.querySelector('.ts-main > .g3-play, .ts-main > button.g3-play'),
           vt: b.getAttribute('aria-valuetext'), role: b.getAttribute('role'), dial: !!document.querySelector('.td-cv') }; });
@@ -378,6 +378,26 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.focus('.ts-bar'); await p.keyboard.press('End'); const e0 = await vn(); await p.keyboard.press('Home'); const e1 = await vn();
       await p.keyboard.press('PageDown'); const e2 = await vn(), vt = await p.locator('.ts-bar').getAttribute('aria-valuetext');
       ok(dev + ': the timeline bar answers the keys: End today, Home the Earth’s birth, Page Down the next chapter', e0 === 0 && e1 === 4567 && e2 > 4000 && e2 < 4031 && /Eoarchean/.test(vt || ''), JSON.stringify({ e0, e1, e2, vt })); }
+    // the names under the bar zoom it (Evan, 16 Dec 2026, of the classic view's range chips: “select the different periods to quickly change the
+    // range of the slider? That's convenient”): “Mesozoic” makes the bar the Mesozoic, its names its periods, the moment kept where it is; “Jurassic”
+    // its epochs; “‹” back up; a stretch the moment is not in takes it to the stretch's middle; a moment moved outside by another way zooms the bar
+    // out to fit it; in a zoom, Home and End are its ends and Escape zooms out
+    { const go = async t => { await p.evaluate(t => { location.hash = '#/globe3d/' + t; }, t); await p.waitForFunction(t => window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {}); };
+      const rd = () => p.evaluate(() => { const b = document.querySelector('.ts-bar'), k = document.querySelector('.ts-knob').getBoundingClientRect(), r = b.getBoundingClientRect();
+        return { min: +b.getAttribute('aria-valuemin'), max: +b.getAttribute('aria-valuemax'), now: +b.getAttribute('aria-valuenow'), u: +((k.left + k.width / 2 - r.left) / r.width).toFixed(3),
+          names: [...document.querySelectorAll('.ts-eras .ts-name')].map(e => e.textContent), up: document.querySelector('.ts-eras .ts-up')?.textContent || '' }; });
+      const name = async n => { await p.locator('.ts-eras .ts-name', { hasText: new RegExp('^' + n + '$') }).click(); await p.waitForTimeout(800); return rd(); };
+      await go(150); const z0 = await rd(), z1 = await name('Mesozoic'), z2 = await name('Jurassic');
+      await p.click('.ts-eras .ts-up'); await p.waitForTimeout(800); const z3 = await rd(); await p.click('.ts-eras .ts-up'); await p.waitForTimeout(800); const z4 = await rd();
+      const z5 = await name('Paleozoic'); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
+      await go(66); const z6 = await rd(); await name('Mesozoic'); await p.focus('.ts-bar'); await p.keyboard.press('Home'); await p.waitForTimeout(300); const h = await rd();
+      await p.keyboard.press('End'); await p.waitForTimeout(300); const e = await rd(); await p.keyboard.press('Escape'); await p.waitForTimeout(800); const z7 = await rd();
+      const zz = { z0, z1, z2, z3, z4, z5, z6, h: h.now, e: e.now, z7 };
+      ok(dev + ': the names under the timeline bar zoom it: the Mesozoic to its periods, the Jurassic to its epochs, “‹” back up; a stretch the moment is not in takes it there; a moment moved outside zooms the bar out; Home, End and Escape work inside a zoom',
+        z0.min === 0 && z0.max === 4567 && z1.min === 66 && z1.max === 252 && z1.now === 150 && ['Jurassic', 'Cretaceous'].every(n => z1.names.includes(n)) && /^‹/.test(z1.up)
+        && z2.min === 143 && z2.max === 201 && z2.now === 150 && z2.names.includes('Late Jurassic') && Math.abs(z2.u - (201 - 150) / 58) < 0.01
+        && z3.min === 66 && z3.max === 252 && z4.max === 4567 && !z4.up && z5.min === 252 && z5.max === 539 && z5.now < 539 && z5.now > 252 && z5.names.includes('Permian')
+        && z6.max === 4567 && z6.now === 66 && h.now === 252 && e.now === 66 && z7.max === 4567, JSON.stringify(zz)); }
     // the zooming dial, one tap away and remembered on the device
     await p.evaluate(() => { location.hash = '#/globe3d/66'; }); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
     await p.click('.ts-main > .g3-q'); await p.locator('.g3-howbtns button', { hasText: 'The zooming dial' }).click(); await p.waitForTimeout(400);
@@ -972,7 +992,7 @@ srv.listen(0, '127.0.0.1', async () => {
         if (xy) { await p.evaluate(xy => window.__globe3d.tapAt(xy[0], xy[1]), xy); const pc = p.locator('.g3-info', { hasText: 'This place' }).first();
           await pc.waitFor({ timeout: 15000 }).catch(() => {}); card = await pc.innerText().catch(() => ''); await pc.locator('.x').first().click().catch(() => {}); } }
       ok('the living globe 120 million years ago draws the land the sea covered at times, as the atlas map does: its wash and ripples where the engine says the sea reached, not on the dry land beside it, and a tap there says so',
-        rc.on && rc.n.reached > 10 && rc.n.drawn / rc.n.reached > 0.9 && rc.n.land > 100 && rc.n.dry / rc.n.land > 0.97 && rc.mask > 20 && /The sea at times/.test(card), JSON.stringify(rc) + ' ' + card.slice(0, 200)); }
+        rc.on && rc.n.reached > 10 && rc.n.drawn / rc.n.reached > 0.9 && rc.n.land > 100 && rc.n.dry / rc.n.land > 0.97 && rc.mask > 20 && /the sea at times/i.test(card), JSON.stringify(rc) + ' ' + card.slice(0, 200)); }
     // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
     // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million
     // years ago, in the warm Jurassic, the land poleward of 60° is forest, tundra only near the stones dropped by ice in north-east Siberia; 300
