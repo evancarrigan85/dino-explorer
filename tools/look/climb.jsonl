@@ -1,0 +1,15 @@
+{"at":"2026-12-16T12:29:32.110Z","start":{"atmo":0.8,"rim":0.45,"wl":0.85,"relief":2.6,"sat":0.88,"expo":1,"nameR":260},"score":87.52,"worse":[]}
+{"at":"2026-12-16T12:32:06.324Z","k":"relief","v":3,"score":87.28,"keep":false,"worse":["d-300: legible"]}
+{"at":"2026-12-16T12:34:41.612Z","k":"relief","v":2.2,"score":87.17,"keep":false,"worse":["d-66: contrast","d-66: sharp","d-150: contrast","d-150: sharp","d-300: contrast","d-300: sharp","p-150: contrast","p-150: sharp"]}
+{"at":"2026-12-16T12:37:15.943Z","k":"sat","v":0.94,"score":88.3,"keep":true,"worse":[]}
+{"at":"2026-12-16T12:39:52.180Z","k":"expo","v":1.04,"score":86.83,"keep":false,"worse":["d-300: legible","p-150: legible"]}
+{"at":"2026-12-16T12:42:11.937Z","k":"expo","v":0.96,"score":88.33,"keep":false,"worse":[]}
+{"at":"2026-12-16T12:44:36.136Z","k":"nameR","v":290,"score":88.3,"keep":false,"worse":[]}
+{"at":"2026-12-16T12:46:58.028Z","k":"nameR","v":230,"score":88.3,"keep":false,"worse":[]}
+{"at":"2026-12-16T12:49:17.909Z","k":"relief","v":3,"score":88.1,"keep":false,"worse":["d-300: legible"]}
+{"at":"2026-12-16T12:51:31.402Z","k":"relief","v":2.2,"score":87.92,"keep":false,"worse":["d-66: contrast","d-66: sharp","d-150: contrast","d-150: sharp","d-300: contrast","d-300: sharp","p-150: contrast","p-150: sharp"]}
+{"at":"2026-12-16T12:53:46.742Z","k":"sat","v":1,"score":88.65,"keep":true,"worse":[]}
+{"at":"2026-12-16T12:56:07.955Z","k":"expo","v":1.04,"score":87.18,"keep":false,"worse":["d-300: legible","p-150: legible"]}
+{"at":"2026-12-16T12:58:32.461Z","k":"expo","v":0.96,"score":88.68,"keep":false,"worse":[]}
+{"at":"2026-12-16T13:00:53.752Z","k":"nameR","v":290,"score":88.65,"keep":false,"worse":[]}
+{"at":"2026-12-16T13:03:21.239Z","k":"nameR","v":230,"score":88.65,"keep":false,"worse":[]}

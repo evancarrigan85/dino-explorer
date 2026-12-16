@@ -161,15 +161,22 @@ one name, Pliosaurus at 150 Ma over the wash in England, is now just under WCAG'
 pictures again, as `geo.mjs --again` does, so a run can be blessed after looking without drawing it twice. Still open: the Kem Kem's and
 Isotelus's places (the engine's own land and sea, a data question), Chicago just outside the ice, three continents' names over sea. Shipped 16 Dec (fa4a899): look 83.1, geography 13 of 15 sea facts, check.cjs 288, tools/test.js 434.
 
-**Next: beneath the ground — the crust as a shell** (Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a
-shell”). The globe opens: a wedge cut out towards the reader, the layers on its faces to scale from PREM (Dziewonski & Anderson 1981): the crust
-(about 7 km under the oceans, 35–70 km under continents: on a 300-pixel Earth, one or two pixels — thinner, for its size, than an eggshell), the
-stiff lithosphere it rides on, broken into the plates the globe already draws (the cracked shell), the mantle (solid rock that creeps a few
-centimetres a year), the liquid outer core and the solid inner core; each boundary named with who found it and how (Mohorovičić, the base of the crust,
-from the Kupa valley earthquake of 1909; Gutenberg 1914, the depth of the core; Lehmann 1936, the inner core; earthquake waves, read by seismographs), each paper through
-`verify_refs.py` (a paper Crossref does not hold goes without a source, and the count says so). A slider from true scale to “stretched to see”,
-said on the page; a layer switch and a “?”; the cut faces drawn in the shader (the ground's own, so no texture unit is spent); “How sure are we?”
-puts the layers in pencil where they are worked out (all of them: no drill has gone deeper than about 12 km). Measured vs worked out stated for each.
+**16 Dec 2026: beneath the ground — the crust as a shell** (Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a
+shell”). A layer switch, “Beneath the ground” (and a line in Take me to…): a corner of the Earth is cut away towards the reader, upper right, as a
+geologist's block diagram is cut, and the layers show on its three faces, to scale from PREM (Dziewonski & Anderson 1981): the crust, the stiff lid
+of the plates to 80 km, the upper mantle to 670, the lower mantle to 2,891, the liquid outer core and the solid inner core from 5,149.5. The crust
+at the rim is a sketch from the heights of the moment (7 km under the deep ocean, 35 under land at sea level, a root under mountains, Airy 1855).
+A slider from true scale — on a desktop the crust is a line under two pixels, “if the Earth were an egg, its crust would be thinner than the shell”
+— to “stretched to see”, the card saying how many times thicker each part is drawn. A tap on a face names its layer; the card says for each what
+was measured and what was worked out, with papers (11 verified for `m:inside`: Oldham 1906 and Jeffreys 1926 for the core and its liquid, Herak &
+Herak 2007 on Mohorovičić, Kölbl-Ebert 2001 on Lehmann, Mooney et al. 1998 for the crust, Barrell 1914 for the stiff shell, Kozlovsky 1984 for
+the 12-km hole; Gutenberg 1914,
+Lehmann 1936 and Mohorovičić's own paper are not in Crossref and are named without links). The inner core's age is argued (Biggin et al. 2015
+against Bono et al. 2019): drawn from 540 Ma, hatched with a dashed edge 540–1,500 Ma, not drawn before. Under “How sure are we?” it is all pencil.
+Faces are a mesh of their own, so the ground's shader spends no texture unit. Two new look-eval scenes hold how it looks (desktop and phone).
+**The hill climb's first run** (six scenes, 87.5 → 88.7) kept one step: the colours' strength 0.88 → 1, the palette's own; looked at side by side.
+Still open: the plates' cracks show only with the Plates layer on (the model's many small blocks drew cracks along every rim); a phone hides the
+tools under the card, so the layer is turned off by closing the card first.
 
 **15 Dec 2026: smooth motion** (Evan: “The movement is choppy too”). Three causes, measured in headless Chromium (software drawing, so as
 relative costs only): every step of ▶ or the dial built its moment in one go on the page, 0.4–1.2 s (a few times that on a phone), and

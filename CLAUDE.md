@@ -120,7 +120,7 @@ node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those d
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
-node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 25 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
 node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
@@ -460,6 +460,24 @@ builds, passes the checks and has been looked at.
   stays in colour); from the first touch of pencil the fossil finds (inked, normal blending, `uInk`) and the climate rocks are drawn whatever their
   switches, their counts in its words (`sureWords`; before 540 Ma, all the land in pencil, no finds placed); a phone leaves out the legend that brings
   (`.g3-legend.bylens`). A link carries it (`sure=`); closing the bar puts the whole globe back. Hooks `lens()`, `probe().chroma`.
+  **Beneath the ground** (`app/src/GlobeInside.tsx`; Evan, 15 Dec 2026: “We need to cue up the layers underneath. How the crust is like a shell”;
+  a layer switch, “Beneath the ground”, off by default, and a line in Take me to…): a corner of the Earth is cut away towards the reader, as a
+  geologist's block diagram is cut, and the layers show on its three faces. The cut is camera-relative (`cutFrame(f, r, u, CUT_AIM)`, upper right
+  of the disc, three planes `U.uN` set every frame); everything in it is left out (`CUT` GLSL: the ground, the range, finds, rocks and arrows; the
+  names and lines by `cutIn`). The faces are a mesh of their own (`FACE_VS`/`FACE_FS`, three fans), so the ground's shader spends no texture unit;
+  each pixel works out its true depth and its layer: the crust a sketch from the heights of the moment (`mohoAt`: ~7 km below the sea floor
+  in the deep ocean, 35 km under land at sea level with a root 5× the land's height, Airy 1855, at most 75; before 540 Ma, PREM's 24.4), the rest
+  PREM's average Earth (Dziewonski & Anderson 1981: the lid of the plates to 80 km, 400 and 670, the core at 2,891, the inner core at 5,149.5),
+  inked at each boundary; the colours are a key, said so. A slider from true scale (the crust a line a pixel or two thick, “thinner than the
+  shell” of an egg; the card counts its pixels, `crustPx`) to “stretched to see” (knots `KT` → `KS`: the crust and plates several times thicker,
+  the mantle a little thinner, the core true; `drawnOf`/`trueOf`; the card says how many times). The **inner core by age** (`innerAt`): drawn from
+  540 Ma, hatched with a dashed edge 540–1,500 Ma where Biggin et al. 2015 and Bono et al. 2019 disagree, not drawn before. Cracks where the plates
+  meet only with the Plates layer on (the model's blocks are many and small). A tap on a face names its layer in the card (`insideLayer`, the
+  three planes intersected in `pickAt`); the card lists the layers, each with depth, state and how we know (papers `m:inside`, exported as
+  `globe.json` `inside`), and who found the boundaries (Mohorovičić 1909, Oldham 1906, Gutenberg 1914, Jeffreys 1926, Lehmann 1936: the
+  originals not in Crossref are named without links); the deepest hole, about 12 km (Kozlovsky 1984). Under “How sure are we?” it is all pencil
+  (`uPencil`; `sureWords` says so). Hooks `inside(id)` (on, cut, stretch, picked layer, `crustPx`, layers named, the inner core, a layer's middle
+  on the screen), `cutAim(a)`, `pixel(x, y)`.
   **A “?” beside each thing it explains** (Evan, 15 Dec 2026: “break out the how this globe is made”): “How this globe is made” is cut into its
   parts (`app/src/GlobeHow.tsx`: `howParas`, `HowId`, `HOW_TITLE`, the button `Q`), and each part opens from the “?” beside what it explains —
   every layer switch (`LAYER_HOW`), the climate line, the timeline bar, the life list, the legend, the town, and each line of the place card,
@@ -585,8 +603,8 @@ builds, passes the checks and has been looked at.
   facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075). A name's halo is a cartographer's (a tight dark outline at the letters' edges,
   stacked shadows, then the soft glow) and a name fades in over a narrow band at the rim (`facing` 0.15–0.23), so it is readable or not there.
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
-  thing is there; this says how it looks, the same way every time. 23 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
-  desktop and a phone, the whole Earth and close, a place card, the life list, the pencil lens), each drawn in headless Chromium and measured
+  thing is there; this says how it looks, the same way every time. 25 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
+  desktop and a phone, the whole Earth and close, a place card, the life list, the pencil lens, the Earth cut open), each drawn in headless Chromium and measured
   by `analyze.py` from three pictures (as seen; the globe alone; without the panels) and the page's own boxes: the names (how many, how dense
   on the disc, none on another or cut by the screen's edge, and how many stand out from the ring of pixels 2 px round their letters at WCAG's
   4.5), cover (the share of the disc the panels change), share (the Earth's share of the screen), the smallest type, the land's colour (CIELAB
@@ -598,7 +616,8 @@ builds, passes the checks and has been looked at.
   over the rim, the waterlines' ink, the relief's shading, the colours' strength, the exposure and the Earth's size from which lesser names
   appear; the climb moves the last four, `KNOBS`, and leaves the sky and the waterlines to the eye, since the measures cannot judge them),
   a step at a time, kept only if the score rises and nothing gets worse; every step goes to `climb.jsonl`, and its best goes into `LOOK0` by
-  hand after a look. `__globe3d.hash()` fingerprints a frame; check.cjs holds that a moment drawn from a fresh page and after other moments and a
+  hand after a look. Its first run (16 Dec 2026, six scenes) kept one step, the colours' strength 0.88 → 1, the palette's own (87.5 → 88.7);
+  more relief or more exposure made some names over the land harder to read, less relief made the land flatter, less exposure changed nothing. `__globe3d.hash()` fingerprints a frame; check.cjs holds that a moment drawn from a fresh page and after other moments and a
   card is the same picture. **The geography eval** (`tools/look/geo.mjs`, `geo_analyze.py`; Evan, 16 Dec 2026: “run eval on the geography
   features too”): does the globe *draw* the geography its evidence holds, so a reader can see it? It reads the globe's own land-and-sea frame
   (`landMask`) and its pictures at: the benchmark's named sea facts (`tools/bench/facts.js`, each place carried to its moment; drawn as the

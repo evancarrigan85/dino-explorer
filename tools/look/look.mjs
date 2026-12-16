@@ -30,10 +30,11 @@ export const SCENES = [
   { id: 'd-445', dev: 'desktop', t: 445, at: [-35, 20] }, { id: 'd-500', dev: 'desktop', t: 500, at: [-20, 40] }, { id: 'd-700', dev: 'desktop', t: 700, at: [0, 0] },
   { id: 'd-150-close', dev: 'desktop', t: 150, at: [30, -20], zoom: 0.42 }, { id: 'd-today-close', dev: 'desktop', t: 0, at: [46, 10], zoom: 0.3 },
   { id: 'd-66-card', dev: 'desktop', t: 66, at: [28, -80], open: 'place' }, { id: 'd-150-life', dev: 'desktop', t: 150, at: [25, 0], open: 'life' },
-  { id: 'd-150-pencil', dev: 'desktop', t: 150, at: [25, 0], sure: 1.6 },
+  { id: 'd-150-pencil', dev: 'desktop', t: 150, at: [25, 0], sure: 1.6 }, { id: 'd-today-inside', dev: 'desktop', t: 0, at: [30, 10], open: 'inside' },
   { id: 'p-today', dev: 'phone', t: 0, at: [40, 20], same: true }, { id: 'p-iceage', dev: 'phone', t: 0.021, at: [55, -10] }, { id: 'p-66', dev: 'phone', t: 66, at: [28, -80] },
   { id: 'p-150', dev: 'phone', t: 150, at: [25, 0], same: true }, { id: 'p-300', dev: 'phone', t: 300, at: [0, 10] }, { id: 'p-500', dev: 'phone', t: 500, at: [-20, 40] },
   { id: 'p-today-close', dev: 'phone', t: 0, at: [46, 10], zoom: 0.45 }, { id: 'p-150-card', dev: 'phone', t: 150, at: [25, 0], open: 'place' },
+  { id: 'p-today-inside', dev: 'phone', t: 0, at: [30, 10], open: 'inside' },
 ];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.bin': 'application/octet-stream', '.woff2': 'font/woff2' };
 const serve = () => new Promise(res => { const s = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -68,6 +69,9 @@ async function capture(p, sc, base, file) {
   await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(400);
   if (sc.open === 'place') { await p.evaluate(() => { const cv = document.querySelector('canvas.g3-canvas'), c = cv.getBoundingClientRect(), l = window.__globe3d.light(), d = cv.height / c.height;
     window.__globe3d.tapAt((l.box[0] + l.box[2]) / 2 / d, c.height - (l.box[1] + l.box[3]) / 2 / d); });   /* (the middle of the disc, in the canvas's own CSS pixels) */ await p.waitForSelector('.g3-info dl', { timeout: 15000 }).catch(() => {}); }
+  // beneath the ground: the layer turned on from the Layers panel (its card opens with it), and off again after
+  const insideLayer = async () => { await p.click('.g3-laybtn'); await p.click('.g3-layer button[aria-label="Beneath the ground"]'); await p.keyboard.press('Escape'); };
+  if (sc.open === 'inside') { await insideLayer(); await p.waitForSelector('.g3-inside', { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); }
   if (sc.open === 'life') { await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.g3-info.lf', { timeout: 15000 }).catch(() => {}); }
   await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(600);
   const dom = await p.evaluate(domMetrics);
@@ -75,6 +79,7 @@ async function capture(p, sc, base, file) {
   // the globe alone (no panels, no names), and the globe with its names but no panels: what the panels cover is where these two differ
   for (const [css, suf] of [[HIDE, '-clean'], [HIDE_UI, '-nui']]) { const st = await p.addStyleTag({ content: css }); await p.waitForTimeout(150); await p.screenshot({ path: file + suf + '.png' }); await st.evaluate(e => e.remove()); }
   if (sc.open) await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click()));
+  if (sc.open === 'inside') { await insideLayer(); await p.waitForTimeout(300); }
   return dom;
 }
 export { serve, settle, HIDE, HIDE_UI };

@@ -1036,7 +1036,9 @@ srv.listen(0, '127.0.0.1', async () => {
         ok('beneath the ground is all pencil under the lens (its words say so); its inner core is drawn 300 million years ago, dashed 1,000 million years ago when its age is argued, and not drawn 2,500 million years ago; turned off, the Earth is whole again',
           pen.c && Math.max(...pen.c) - Math.min(...pen.c) < 40 && /Beneath the ground is all pencil/.test(pen.words) && deep[0].inner === 2 && deep[1].inner === 1 && deep[2].inner === 0
             && deep[0].shown.includes('inner') && !deep[2].shown.includes('inner') && !off.on && off.cut === 0 && !off.card, JSON.stringify({ pen, deep, off: { on: off.on, cut: off.cut, card: off.card } })); }
-      else { await layer(); }
+      else { await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300); await layer();   // (on a phone the card covers the tools: closed first)
+        const off = await p.evaluate(() => window.__globe3d.inside());
+        ok('phone: closing the card brings back the tools, and the layer turns off from the Layers panel', !off.on && off.cut === 0, JSON.stringify(off)); }
     }
     // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
     // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million
