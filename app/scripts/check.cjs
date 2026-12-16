@@ -320,6 +320,16 @@ srv.listen(0, '127.0.0.1', async () => {
         return { top: Math.round((l.h - l.box[3]) / d), bot: Math.round((l.h - l.box[1]) / d), d: Math.round(2 * l.r / d), head: parseFloat(st.getPropertyValue('--g3-top')),
           foot: innerHeight - parseFloat(st.getPropertyValue('--g3-foot')), w: innerWidth }; });
       ok(dev + ': on a phone the Earth fills most of the width, below the title and above the time panel', lay.d >= 0.72 * lay.w && lay.top >= lay.head - 6 && lay.bot <= lay.foot + 6, JSON.stringify(lay)); }
+    // the first screen says what this is, in a sentence, and what to try first (the share eval, 16 Dec 2026: no word said it); the hint goes at the
+    // first touch, key or wheel, and the sentence folds away with it (a first visit's words), so the Earth keeps the screen; neither lies on the
+    // Earth's controls
+    { const seen = () => p.evaluate(() => { const v = e => !!e && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0.5, i = document.querySelector('.g3-when .g3-intro'), h = document.querySelector('.g3-hint');
+        const hr = h && h.getBoundingClientRect(), tr = document.querySelector('.g3-time').getBoundingClientRect();
+        return { intro: v(i) ? i.textContent : '', hint: v(h) ? h.textContent : '', above: !!hr && hr.bottom <= tr.top - 4, size: i ? parseFloat(getComputedStyle(i).fontSize) : 0 }; });
+      const f0 = await seen(); await p.keyboard.press('Shift'); await p.waitForTimeout(700); const f1 = await seen();
+      const said = s => s.split(/(?<=[.!?:])\s+/).some(x => x.split(/\s+/).length >= 6 && /\b(earth|planet|globe)\b/i.test(x) && /\b(evidence|lived|where)\b/i.test(x));
+      ok(dev + ': the first screen says what this is in a sentence a child can read, and what to try first; the hint goes at the first key or touch, and the sentence folds away',
+        said(f0.intro) && f0.size >= 13 && /Drag the timeline/.test(f0.hint) && /Tap the globe/.test(f0.hint) && f0.above && !f1.hint && !f1.intro, JSON.stringify({ f0, f1 })); }
     // the time panel is three rows (Evan, 15 Dec 2026: “Fix the time controls”): the bar with ▶ and its “?”, the chapters, and one row of buttons;
     // the moments sit beside the title only on a tall wide screen, and are always the first thing “Take me to…” offers
     { const tp = await p.evaluate(() => ({ h: Math.round(document.querySelector('.g3-time').getBoundingClientRect().height), side: document.querySelectorAll('.g3-moments').length,
@@ -328,6 +338,25 @@ srv.listen(0, '127.0.0.1', async () => {
       tp.offer = (await p.locator('.g3-find-it').allInnerTexts()).map(x => x.split('\n')[0]); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
       ok(dev + ': the time panel is small (the bar, its chapters and one row of buttons), and the moments are the first thing “Take me to…” offers', tp.h <= 160 && tp.side === 0
         && tp.offer.length === 8 && tp.offer[0] === 'Today' && tp.offer.includes('The asteroid') && await p.locator('.g3-find').count() === 0, JSON.stringify(tp)); }
+    // a pin and a “?” take a finger's 44 px on a touch screen, unseen round the dot (the share eval: most of a phone's targets were smaller)
+    if (mob && ready) { const hit = await p.evaluate(() => { const b = [...document.querySelectorAll('button.g3-mk')].find(e => e.style.visibility !== 'hidden' && e.querySelector('i'));
+        if (!b) return null; const d = b.querySelector('i').getBoundingClientRect(), cx = (d.left + d.right) / 2, cy = (d.top + d.bottom) / 2, at = (x, y) => { const h = document.elementFromPoint(x, y); return !!h && (h === b || b.contains(h)); };
+        const q = document.querySelector('.g3-q'), qa = q && getComputedStyle(q, '::after');
+        return { coarse: matchMedia('(pointer: coarse)').matches, w: parseFloat(getComputedStyle(b, '::before').width), up: at(cx, cy - 19), down: at(cx, cy + 19), q: q ? q.getBoundingClientRect().width - 2 * parseFloat(qa.left) : 0 }; });
+      ok(dev + ': on a touch screen a pin takes a 44 px tap round its dot, and a “?” 44 px', hit && hit.coarse && hit.w === 44 && hit.up && hit.down && hit.q >= 44, JSON.stringify(hit)); }
+    // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
+    // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
+    if (ready) { const was = await p.evaluate(() => { const c = window.__globe3d.cam(), d = Math.hypot(...c); return { t: window.__globe3d.t(), lat: Math.asin(c[1] / d) * 180 / Math.PI, lon: Math.atan2(-c[2], c[0]) * 180 / Math.PI, d }; });
+      await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'Kem Kem'); await p.waitForTimeout(300); await p.keyboard.press('Enter');
+      await p.waitForSelector('.g3-pick .go', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(900);
+      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .go')), l = window.__globe3d.light(), d = devicePixelRatio;
+        return c && h && g ? { top: Math.round(c.top), h2: Math.round(h.bottom), go: Math.round(g.bottom), vh: innerHeight, earthMid: Math.round((l.h - (l.box[1] + l.box[3]) / 2) / d) } : null; });
+      ok(dev + ': a painting’s card shows its title and “Step into it” without scrolling' + (mob ? ', and the Earth moves up above it' : ''), cd && cd.h2 < cd.vh && cd.go <= cd.vh - 8
+        && (!mob || cd.earthMid < cd.top), JSON.stringify(cd));
+      await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+      // (back to the moment and the view the checks below expect)
+      await p.evaluate(t => window.__globe3d.go(t), was.t); await p.waitForFunction(t => window.__globe3d.ready() && window.__globe3d.t() === t, was.t, { timeout: 240000 }).catch(() => {});
+      await p.evaluate(w => window.__globe3d.view(w.lat, w.lon, w.d), was); await p.waitForTimeout(600); }
     ok(dev + ': the living globe offers the life of the moment', await p.locator('.g3-lifebtn').isVisible());
     // the timeline bar (Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive”): all of Earth's history on one bar, the
     // periods its chapters; it is the standard, says it is stretched, and puts each moment where its share of the bar says (66 million years ago
@@ -414,10 +443,16 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': “Timeline bar” brings the bar back', await p.locator('.ts-bar').count() === 1 && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'scrub');
     // the layer switches: one button opens a panel of them, each with a line on what it shows, on screen; Escape closes it
     await p.click('.g3-laybtn'); await p.waitForTimeout(200);
+    // (grouped: the main switches first, the rest under a quiet “More layers”, which opens them all; the share eval, 16 Dec 2026, found seventeen at once)
+    const main = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); return g ? { n: g.querySelectorAll('.g3-layer').length, more: !!g.querySelector('.g3-laymore'),
+      fits: g.getBoundingClientRect().bottom <= (document.querySelector('.g3-time') || document.body).getBoundingClientRect().top + 2, names: [...g.querySelectorAll('.g3-layer > button')].map(b => b.getAttribute('aria-label')) } : null; });
+    if (main && main.more) { await p.click('.g3-laymore'); await p.waitForTimeout(200); }
     const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('.g3-layer > button:not(.g3-q)')], qs = g.querySelectorAll('.g3-layer > .g3-q').length;
       return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks'), qs }; });
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.qs === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
+    ok(dev + ': the Layers panel opens on its main switches (names, places, life, waters, ice, plates, fossils, beneath the ground), all above the time panel, and “More layers” opens the other nine',
+      main && main.more && main.n === 8 && main.fits && ['Names', 'Life', 'Fossil finds', 'Beneath the ground'].every(w => main.names.includes(w)) && !main.names.includes('Empires') && lay && lay.n === 17, JSON.stringify(main));
     ok(dev + ': nothing over the living globe is blurred through (iOS Safari can paint ghosts where a blur sits over a WebGL canvas: a red swirl on a phone, Dec 2026)',
       await p.evaluate(() => [...document.querySelectorAll('.g3 *')].every(e => { const st = getComputedStyle(e); return (st.backdropFilter || 'none') === 'none' && (st.webkitBackdropFilter || 'none') === 'none'; })));
     ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));
@@ -460,7 +495,9 @@ srv.listen(0, '127.0.0.1', async () => {
         return { px: l.px, full: f.canvasPx, w: l.w, h: l.h, cw: cv.width, ch: cv.height, sharp: sharp.map(Math.round), light: light.map(Math.round) }; });
       ok(dev + ': a moving frame is drawn lighter and stretched, the canvas keeps its size, and the colours match a still frame', L.px < L.full && L.w === L.cw && L.h === L.ch && L.sharp.every((v, j) => Math.abs(v - L.light[j]) <= 3), JSON.stringify(L)); }
     if (dev === 'desktop') {
-      const layer = async w => { if (!(await p.locator('.g3-layers').count())) await p.click('.g3-laybtn'); await p.locator('.g3-layers').getByRole('button', { name: w, exact: true }).click(); };
+      // (a switch under “More layers” is reached by opening it first)
+      const layer = async w => { if (!(await p.locator('.g3-layers').count())) await p.click('.g3-laybtn'); const b = p.locator('.g3-layers').getByRole('button', { name: w, exact: true });
+        if (!(await b.count())) await p.click('.g3-laymore'); await b.click(); };
       const ev = await p.evaluate(() => { const W = window.WorldMap, at = (c, lat, lon) => { if (!c) return 0; const d = c.getContext('2d').getImageData(Math.round((lon + 180) * 2), Math.round((90 - lat) * 2), 1, 1).data; return d[3]; };
         const i21 = W.globeLayers(0.021, 720, 360, null).ice, i0 = W.globeLayers(0, 720, 360, null).ice, c66 = W.globeCells(66);
         return { scand21: at(i21, 64, 15), canada21: at(i21, 58, -90), scand0: at(i0, 64, 15), cells: c66 && c66.n, noCap252: c66 && W.globeCells(66).caps.s === 0 }; });
@@ -565,7 +602,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.lf-list button', { hasText: 'Tyrannosaurus rex' }).click();
       const lcard = await p.locator('.lf-card').innerText(), lsel = await p.evaluate(() => window.__globe3d.marks().lifeSel);
       ok('the living globe: an animal’s card says when it lived, how we know (with the fossil record), its family and where it was found, credits its picture, and picks out its pins',
-        /68–66 MYA/.test(lcard) && /How do we know/i.test(lcard) && /Paleobiology Database/.test(lcard) && /Hell Creek/.test(lcard) && /PhyloPic/.test(lcard) && /doi:10\./.test(lcard) && lsel === 'tyrannosaurus-rex'
+        /68–66 million years ago/.test(lcard) && /How do we know/i.test(lcard) && /Paleobiology Database/.test(lcard) && /Hell Creek/.test(lcard) && /PhyloPic/.test(lcard) && /doi:10\./.test(lcard) && lsel === 'tyrannosaurus-rex'
         && await p.locator('.lf-path button', { hasText: 'Theropods' }).count() === 1, lcard.slice(0, 160) + ' ' + lsel);
       // where it is known from: its dig sites in the fossil database, each carried on its plate to this moment, shaded on the globe; the card says how many,
       // how far round each, that it is not the whole of where it lived, and how many of the database's digs this atlas's copy misses
@@ -621,10 +658,14 @@ srv.listen(0, '127.0.0.1', async () => {
         rk > 300 && /coal \d+/.test(rleg) && /salt or desert crust \d+/.test(rleg) && /Boucot/.test(rleg) && rdoi === 'https://doi.org/10.2110/sepmcsp.11', rk + ' ' + rleg.replace(/\s+/g, ' ') + ' ' + rdoi);
       const lp = await p.evaluate(() => window.__globe3d.landPoint());
       if (lp) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), lp);
-      await p.waitForFunction(() => /Block \d+/.test((document.querySelector('.g3-info') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {});
+      await p.waitForFunction(() => /block \d+/.test((document.querySelector('.g3-info') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {});
       const card = await p.locator('.g3-info').innerText().catch(() => '');
       ok('the living globe: a tap on land or shelf says where that ground lay and lies today, its height and source, its plate block and speed, and its fossil finds',
-        /today this ground is at/.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
+        /[Tt]oday this ground is (at|near) /.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /its block \d+/.test(card) && /cm a year/.test(card) && !/fingernails/.test(card) && !/Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
+      // (it leads with a plain sentence: land or sea and how high or deep, how far from the equator, and where that ground is today)
+      const lead = await p.locator('.g3-info .g3-lead').innerText().catch(() => '');
+      ok('the living globe: a place card leads with a plain sentence — land or sea, how high, how far from the equator, and where that ground is today',
+        /^(Land [\d,]+ m above the sea of the time|Shallow sea, about [\d,]+ m deep|Sea about [\d,]+ m deep|Land of unknown height|Sea of unknown depth), (\d+° (north|south) of the equator|on the equator)\. Today this ground is (near|at) /.test(lead), lead);
       ok('the living globe: the place card says what the climate rocks within 600 km of where that ground lay record', /Climate rocks/i.test(card) && /Boucot, Chen & Scotese 2013, within 600 km/.test(card)
         && (/\(\d+\): /.test(card) || /None of this age mapped within 600 km/.test(card)), card.replace(/\s+/g, ' ').slice(-300));
       // a “?” beside each thing it explains (Evan, 15 Dec 2026: “break out the how this globe is made”): the place card's lines each open their part,
@@ -759,11 +800,11 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.locator('.g3-info .x').click().catch(() => {}); await p.waitForTimeout(600);
       const dShut = await p.evaluate(() => window.__globe3d.dist());
       ok('the living globe: a card opening and closing slides the Earth aside and back, and leaves it as close as the reader had it', Math.abs(dOpen - 2.2) < 0.01 && Math.abs(dShut - 2.2) < 0.01, JSON.stringify({ dOpen, dShut }));
-      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
+      await p.locator('.g3-laybtn').click(); if (!(await p.locator('.g3-layers button[aria-label="Empires"]').count())) await p.locator('.g3-laymore').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().washed === 0, null, { timeout: 240000 }).catch(() => {});
       const eoff = await p.evaluate(() => window.__globe3d.marks());
       ok('the living globe: switching the empires off takes their washes and names away, and leaves the cities', eoff.washed === 0 && !eoff.shown.includes('Roman Empire') && eoff.cities[0] === 'Rome' && eoff.shown.filter(x => eoff.cities.includes(x)).length >= 4, JSON.stringify({ w: eoff.washed, shown: eoff.shown.slice(0, 8) }));
-      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
+      await p.locator('.g3-laybtn').click(); if (!(await p.locator('.g3-layers button[aria-label="Empires"]').count())) await p.locator('.g3-laymore').click(); await p.locator('.g3-layers button[aria-label="Empires"]').click(); await p.keyboard.press('Escape');
       // beliefs, trade routes and great works in 117 CE: each belief at the place it began, the routes of the year drawn and named, the Roman roads cased
       // and the Great Wall ticked along their courses; a belief's card draws where it had travelled by the year, and a year in it moves the globe
       await moment(p, 'Rome and Han China');
@@ -794,11 +835,11 @@ srv.listen(0, '127.0.0.1', async () => {
       const sh = await p.locator('.g3-pick').innerText().catch(() => '');
       ok('the living globe: a great work’s card says when it was built, where and by whom', /Stonehenge/.test(sh) && /Built from 3000 BCE to 2000 BCE/.test(sh) && /Salisbury Plain/.test(sh), sh.slice(0, 200));
       await p.locator('.g3-pick .x').click().catch(() => {});
-      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Trade routes"]').click(); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+      await p.locator('.g3-laybtn').click(); if (!(await p.locator('.g3-layers button[aria-label="Trade routes"]').count())) await p.locator('.g3-laymore').click(); await p.locator('.g3-layers button[aria-label="Trade routes"]').click(); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
       const roff = await p.evaluate(() => window.__globe3d.marks());
       ok('the living globe: switching the trade routes off takes their lines and names away, and leaves the roads', !roff.lines.some(l => l.key.startsWith('r:') && l.drawn) && !roff.shown.includes('The Silk Roads')
         && roff.lines.some(l => l.key === 'w:roman-roads' && l.drawn), JSON.stringify(roff.lines.filter(l => l.drawn).map(l => l.key)));
-      await p.locator('.g3-laybtn').click(); await p.locator('.g3-layers button[aria-label="Trade routes"]').click(); await p.keyboard.press('Escape');
+      await p.locator('.g3-laybtn').click(); if (!(await p.locator('.g3-layers button[aria-label="Trade routes"]').count())) await p.locator('.g3-laymore').click(); await p.locator('.g3-layers button[aria-label="Trade routes"]').click(); await p.keyboard.press('Escape');
       await p.evaluate(() => { location.hash = '#/globe3d/0'; });
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();

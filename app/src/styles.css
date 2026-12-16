@@ -347,7 +347,7 @@ a { color: var(--link); }
 .g3-tc { display: block; width: 100%; height: auto; margin: 2px 0 6px; }
 .g3-tc path { fill: none; stroke: #e7a35a; stroke-width: 1.6; stroke-linejoin: round; }
 .g3-tc line.today { stroke: rgba(150, 200, 235, 0.7); stroke-dasharray: 3 3; } .g3-tc line.now { stroke: rgba(255, 255, 255, 0.5); }
-.g3-tc circle { fill: #fff; stroke: #16110a; stroke-width: 1.5; } .g3-tc text { font: 10px system-ui, sans-serif; fill: rgba(242, 234, 216, 0.6); }
+.g3-tc circle { fill: #fff; stroke: #16110a; stroke-width: 1.5; } .g3-tc text { font: 12px system-ui, sans-serif; fill: rgba(242, 234, 216, 0.6); }
 .g3-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: rgba(242, 234, 216, 0.7); font: italic 1.1rem Georgia, serif; }
 .g3-time { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100% - 32px));
   display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border-radius: 18px; background: rgba(9, 13, 21, 0.86);
@@ -382,7 +382,7 @@ a { color: var(--link); }
 .g3-layers button { display: flex; align-items: center; gap: 10px; text-align: left; font: 13px/1.3 system-ui, sans-serif; color: rgba(239, 230, 210, 0.7); background: none;
   border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; min-height: 40px; }
 .g3-layers button:hover { background: rgba(255, 255, 255, 0.06); }
-.g3-layers button b { display: block; font-weight: 600; color: #efe6d2; } .g3-layers button small { display: block; font-size: 11.5px; color: rgba(239, 230, 210, 0.55); }
+.g3-layers button b { display: block; font-weight: 600; color: #efe6d2; } .g3-layers button small { display: block; font-size: 12px; color: rgba(239, 230, 210, 0.55); }
 .g3-layers .tg { flex: none; width: 26px; height: 15px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); position: relative; transition: background .15s; }
 .g3-layers .tg::after { content: ''; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); transition: transform .15s, background .15s; }
 .g3-layers button[aria-pressed=true] .tg { background: #d6aa5c; } .g3-layers button[aria-pressed=true] .tg::after { transform: translateX(11px); background: #fff6e2; }
@@ -410,31 +410,31 @@ a { color: var(--link); }
 .g3-info .x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: rgba(255, 255, 255, 0.6); font-size: 16px; cursor: pointer; min-width: 32px; min-height: 32px; }
 .g3-info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
 .g3-info dt { color: rgba(214, 170, 92, 0.9); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 2px; }
-.g3-info dd { margin: 0; } .g3-info small { display: block; color: rgba(242, 234, 216, 0.5); font-size: 11.5px; }
+.g3-info dd { margin: 0; } .g3-info small { display: block; color: rgba(242, 234, 216, 0.5); font-size: 12px; }
 @media (max-width: 760px) { .g3-right { left: 12px; right: 12px; width: auto; top: auto; bottom: calc(var(--g3-foot, 260px) + 8px); max-height: calc(100% - var(--g3-top, 160px) - var(--g3-foot, 260px) - 16px); justify-content: flex-end; }
   .g3-right:has(.g3-info) .g3-legend { display: none; }
   .g3-right:has(.g3-info) { top: 10px; bottom: auto; justify-content: flex-start; max-height: min(48%, calc(var(--g3-top, 160px) + 140px)); }
   .g3-info { padding: 11px 14px 8px; font-size: 13.5px; } .g3-info dl { gap: 4px 10px; }
-  .g3-legend { padding: 6px 10px; font-size: 11.5px; } }
+  .g3-legend { padding: 6px 10px; font-size: 12px; } }
 
 .g3-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 /* (a name's halo is a cartographer's: a tight dark outline at the letters' edges, then the soft glow, so a name reads over sand, ice and sea alike;
    the look eval measured most names under WCAG's 4.5 with the glow alone, 16 Dec 2026) */
 .g3-mk { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; text-shadow: 0 0 1px #000, 0 0 2px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5); }
-.g3-mk.land { font: 600 10.5px/1 Georgia, serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 246, 228, 0.96); }
-.g3-mk.land.big { font-size: 12.5px; letter-spacing: 0.2em; }
+.g3-mk.land { font: 600 12px/1 Georgia, serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 246, 228, 0.96); }
+.g3-mk.land.big { font-size: 14px; letter-spacing: 0.2em; }
 .g3-mk.ocean, .g3-mk.super { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.08em; color: rgba(204, 228, 248, 0.95); }
 .g3-mk.super { font-size: 15px; letter-spacing: 0.16em; }
-.g3-mk.lake { font: italic 400 11px/1 Georgia, serif; letter-spacing: 0.06em; color: rgba(208, 234, 250, 0.96); }
+.g3-mk.lake { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.06em; color: rgba(208, 234, 250, 0.96); }
 button.g3-mk { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 3px 7px 3px 0; min-height: 26px; background: none; border: 0; cursor: pointer;
   font: 500 12.5px/1.1 system-ui, sans-serif; color: #fbeed2; }
 button.g3-mk i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f3d79c; box-shadow: 0 0 0 2px rgba(20, 14, 6, 0.8), 0 0 10px 2px rgba(243, 215, 156, 0.7); margin-left: 2px; }
 button.g3-mk.spark.volcano i { background: #ff7a3c; box-shadow: 0 0 0 2px rgba(30, 8, 0, 0.8), 0 0 12px 4px rgba(255, 110, 40, 0.75); }
 button.g3-mk.spark.impact i { background: #e8f2ff; box-shadow: 0 0 0 2px rgba(0, 10, 30, 0.8), 0 0 12px 4px rgba(170, 210, 255, 0.8); }
 /* recorded history: an empire's name in its own colour across its land, a great city's dot (ringed for a million people) */
-button.g3-mk.empire { font: 600 10px/1 Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; color: #fff2dc; }
+button.g3-mk.empire { font: 600 12px/1 Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; color: #fff2dc; }
 button.g3-mk.empire i { width: 9px; height: 9px; border-radius: 2px; box-shadow: 0 0 0 1.5px rgba(20, 14, 6, 0.85); }
-button.g3-mk.city { font: 500 11.5px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
+button.g3-mk.city { font: 500 12px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
 button.g3-mk.city i { width: 6px; height: 6px; background: #fff1dc; box-shadow: 0 0 0 1.5px #5a1c0c; }
 button.g3-mk.city.bigc i { width: 5px; height: 5px; background: #5a1c0c; box-shadow: 0 0 0 2px #fff1dc, 0 0 0 3.5px #5a1c0c; }
 button.g3-mk.city span { display: none; } button.g3-mk.city.named span, button.g3-mk.city:hover span, button.g3-mk.city:focus-visible span { display: inline; }
@@ -443,15 +443,15 @@ button.g3-mk.city span { display: none; } button.g3-mk.city.named span, button.g
 /* beliefs (a ring where each began; the chosen one's travels named), trade routes (named at the middle, beside a dash of their colour), great works (a small
    square that names itself when touched), and the lines: routes dashed, roads cased, walls with battlement ticks, a belief's travels dashed in violet */
 button.g3-mk.flip { flex-direction: row-reverse; padding: 3px 0 3px 7px; } button.g3-mk.flip i { margin: 0 2px 0 0; }
-button.g3-mk.belief { font: italic 500 11.5px/1 Georgia, serif; color: #f8eeff; min-height: 22px; gap: 5px; }
+button.g3-mk.belief { font: italic 500 12px/1 Georgia, serif; color: #f8eeff; min-height: 22px; gap: 5px; }
 button.g3-mk.belief i { width: 7px; height: 7px; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0, 0 0 0 3.5px rgba(20, 8, 28, 0.8); }
 button.g3-mk.belief.named { font-weight: 700; color: #fff; }
-button.g3-mk.route { font: italic 400 11.5px/1 Georgia, serif; letter-spacing: 0.04em; color: #fbecd2; min-height: 22px; gap: 5px; }
+button.g3-mk.route { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.04em; color: #fbecd2; min-height: 22px; gap: 5px; }
 button.g3-mk.route i { width: 14px; height: 3px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(12, 8, 4, 0.7); }
-button.g3-mk.work { font: 500 11px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
+button.g3-mk.work { font: 500 12px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
 button.g3-mk.work i { width: 6px; height: 6px; border-radius: 1px; background: #e2c48a; box-shadow: 0 0 0 1.5px #3a2410; }
 button.g3-mk.work span { display: none; } button.g3-mk.work:hover span, button.g3-mk.work:focus-visible span { display: inline; }
-.g3-mk.spread { font: italic 500 11px/1 Georgia, serif; color: #ecd4fa; }
+.g3-mk.spread { font: italic 500 12px/1 Georgia, serif; color: #ecd4fa; }
 .g3-sw.bel { border-radius: 50%; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0; }
 .g3-sw.work { background: #e2c48a; box-shadow: 0 0 0 1.5px #3a2410; }
 .g3-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
@@ -478,9 +478,9 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .g3-dialrow .td { flex: 1; min-width: 0; }
 .td-cv { display: block; width: 100%; height: 104px; cursor: grab; touch-action: none; border-radius: 8px; outline: none; }
 .td-cv:active { cursor: grabbing; } .td-cv:focus-visible { box-shadow: 0 0 0 2px rgba(243, 215, 156, 0.7); }
-.td-zoom { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 4px; font: 11.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); }
+.td-zoom { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 4px; font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); }
 .td-zoom button { min-width: 30px; height: 26px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05); color: #efe6d2; font: 600 14px system-ui, sans-serif; cursor: pointer; }
-.td-zoom .td-all { font: 500 11.5px system-ui, sans-serif; padding: 0 9px; }
+.td-zoom .td-all { font: 500 12px system-ui, sans-serif; padding: 0 9px; }
 .td-scale { margin-right: auto; padding-left: 4px; }
 .g3-note { margin-top: 6px; max-width: 360px; font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.66); }
 .g3-banner { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); max-width: min(420px, 80vw); text-align: center; pointer-events: none;
@@ -514,7 +514,7 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
   mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent); }
 .g3-moments.g3-inrow button { flex: none; font: 500 12.5px system-ui, sans-serif; padding: 3px 10px; min-height: 26px; height: 26px; min-width: 0; border-radius: 999px; }
 /* life on the living globe (GlobeLife.tsx): pins at the fossil sites, the list, the card, the branch through time */
-.g3-mk.life { display: flex; align-items: center; gap: 5px; padding: 0; background: none; border: 0; cursor: pointer; color: #f2ead8; font: 600 11.5px system-ui, sans-serif; }
+.g3-mk.life { display: flex; align-items: center; gap: 5px; padding: 0; background: none; border: 0; cursor: pointer; color: #f2ead8; font: 600 12px system-ui, sans-serif; }
 .g3-mk.life i { position: relative; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: normal 13px/1 system-ui, sans-serif;
   background: rgba(16, 22, 15, 0.8); border: 1.5px solid rgba(150, 220, 150, 0.85); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .g3-mk.life i.sil::after { content: ''; position: absolute; inset: 3px; background: #eaf5e0; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
@@ -526,20 +526,20 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .lf-sil i { display: block; background: #e6dcc2; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
 .lf-emoji { line-height: 1; }
 .g3-info.lf p { font: 14px/1.5 Georgia, 'Times New Roman', serif; margin: 0 0 8px; color: #e9e1cf; }
-.g3-info.lf .g3-note { font: 11.5px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.55); }
+.g3-info.lf .g3-note { font: 12px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.55); }
 .lf-sub { font: 13px/1.45 system-ui, sans-serif !important; color: rgba(242, 234, 216, 0.7) !important; }
-.lf h3 { font: 600 11.5px system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #d6aa5c; margin: 14px 0 5px; }
+.lf h3 { font: 600 12px system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #d6aa5c; margin: 14px 0 5px; }
 .lf-back { background: none; border: 0; color: rgba(242, 234, 216, 0.7); font: 13px system-ui, sans-serif; padding: 0 0 6px; cursor: pointer; }
 .lf-back:hover { color: #fff; }
 .lf-axis, .lf-list button { display: grid; grid-template-columns: 34px minmax(0, 1fr) 38%; gap: 8px; align-items: center; }
-.lf-axis { font: 10.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.5); margin: 4px 0 2px; }
+.lf-axis { font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.5); margin: 4px 0 2px; }
 .lf-axis span:first-child { grid-column: 3; justify-self: start; } .lf-axis span:nth-child(2) { grid-column: 3; justify-self: center; } .lf-axis span:last-child { grid-column: 3; justify-self: end; }
 .lf-axis span { grid-row: 1; }
 .lf-list { list-style: none; margin: 0 0 6px; padding: 0; }
 .lf-list button { width: 100%; background: none; border: 0; color: inherit; text-align: left; padding: 4px 4px; border-radius: 8px; cursor: pointer; }
 .lf-list button:hover, .lf-list button:focus-visible { background: rgba(255, 255, 255, 0.06); }
 .lf-name { min-width: 0; font: 600 13.5px/1.25 system-ui, sans-serif; color: #f2ead8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lf-name small { display: block; font: 11.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.55); overflow: hidden; text-overflow: ellipsis; }
+.lf-name small { display: block; font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.55); overflow: hidden; text-overflow: ellipsis; }
 .lf-track { position: relative; height: 10px; background: rgba(255, 255, 255, 0.05); border-radius: 5px; }
 .lf-bar { position: absolute; top: 2px; height: 6px; border-radius: 3px; background: #7ed68c; }
 .lf-bar.more-old { border-top-left-radius: 0; border-bottom-left-radius: 0; } .lf-bar.more-new { border-top-right-radius: 0; border-bottom-right-radius: 0; }
@@ -548,7 +548,7 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .lf-hero .lf-sil i { background: #f1e6c8; }
 .lf-nick { font: italic 14px Georgia, serif; color: rgba(242, 234, 216, 0.7); margin: -4px 0 4px; }
 .lf-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
-.lf-chips span { font: 11.5px system-ui, sans-serif; padding: 2px 9px; border-radius: 999px; background: rgba(126, 214, 140, 0.12); color: #c5ebc9; border: 1px solid rgba(126, 214, 140, 0.3); }
+.lf-chips span { font: 12px system-ui, sans-serif; padding: 2px 9px; border-radius: 999px; background: rgba(126, 214, 140, 0.12); color: #c5ebc9; border: 1px solid rgba(126, 214, 140, 0.3); }
 .g3-info.lf .lf-lived b { color: #c5ebc9; }
 .lf-dl { margin-bottom: 8px !important; font: 13px system-ui, sans-serif; }
 .lf-dl dt { color: rgba(242, 234, 216, 0.55); }
@@ -556,18 +556,18 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .lf-path button, .lf-kids button { font: 12.5px system-ui, sans-serif; color: #efe6d2; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 .lf-path button:hover, .lf-kids button:hover { border-color: rgba(126, 214, 140, 0.7); }
 .lf-path:not(.up) button:not(:last-child)::after { content: ' ›'; color: rgba(242, 234, 216, 0.45); }
-.lf-path.up button { font-size: 11.5px; padding: 1px 8px; color: rgba(242, 234, 216, 0.7); }
+.lf-path.up button { font-size: 12px; padding: 1px 8px; color: rgba(242, 234, 216, 0.7); }
 .lf-path.up button::after { content: ' ›'; }
 .lf-kids button { background: rgba(126, 214, 140, 0.08); border-color: rgba(126, 214, 140, 0.3); }
 .lf-kids small { color: #7ed68c; margin-left: 2px; }
 .lf-sites { list-style: none; margin: 0 0 6px; padding: 0; font: 13px system-ui, sans-serif; }
 .lf-sites li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2px 0; }
 .lf-sites button { background: none; border: 0; padding: 0; color: #f3d79c; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(243, 215, 156, 0.4); text-underline-offset: 3px; }
-.lf-sites span { color: rgba(242, 234, 216, 0.5); font-size: 11.5px; white-space: nowrap; }
+.lf-sites span { color: rgba(242, 234, 216, 0.5); font-size: 12px; white-space: nowrap; }
 .lf-refs { margin: 0 0 6px; padding-left: 18px; font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
 .lf-refs li { margin-bottom: 6px; } .lf-refs a, .lf-rec a, .lf-credit a { color: #f3d79c; }
 .lf-chart { --lf-l: 46%; position: relative; margin: 4px 0 8px; }
-.lf-ticks { position: relative; height: 16px; margin-left: var(--lf-l); font: 10px system-ui, sans-serif; color: rgba(242, 234, 216, 0.5); }
+.lf-ticks { position: relative; height: 16px; margin-left: var(--lf-l); font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.5); }
 .lf-ticks i { position: absolute; transform: translateX(-50%); font-style: normal; white-space: nowrap; }
 .lf-ticks i:first-child { transform: none; } .lf-ticks i:last-child:not(:first-child) { transform: translateX(-100%); }
 .lf-rows { position: relative; }
@@ -581,8 +581,8 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .g3-right:has(.lf) { width: 360px; }
 .lf-axis span:last-child { grid-column: 3; justify-self: end; }
 .lf-kids { gap: 3px; }
-.lf-kids button { font-size: 11.5px; padding: 1px 8px; }
-.lf-kids small { display: inline; font-size: 11px; }
+.lf-kids button { font-size: 12px; padding: 1px 8px; }
+.lf-kids small { display: inline; font-size: 12px; }
 @media (max-width: 760px) { .g3-right:has(.lf) { width: auto; } }
 /* the climate rocks: their map symbols in the legend and the place card */
 .g3-legend p.lg-rocks { display: block; line-height: 1.6; }
@@ -596,7 +596,7 @@ svg.rk { flex: none; vertical-align: -2px; }
    and the time its members span as a bar, the moment as a line */
 .lf-treego { margin: 2px 0 8px; font: 13px/1.4 system-ui, sans-serif; }
 .lf-kids button[aria-pressed='true'] { background: rgba(214, 170, 92, 0.22); border-color: rgba(214, 170, 92, 0.8); color: #fff; }
-.tn-key { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 11px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); margin: 2px 0 10px; }
+.tn-key { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 12px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); margin: 2px 0 10px; }
 .tn-key b { color: #7ed68c; }
 .tn-key i { display: inline-block; vertical-align: -1px; margin-right: 5px; }
 .tn-key .k-trunk { width: 3px; height: 11px; background: #d6aa5c; border-radius: 2px; }
@@ -608,9 +608,9 @@ svg.rk { flex: none; vertical-align: -2px; }
 .tn-head:hover, .tn-head:focus-visible { background: rgba(255, 255, 255, 0.06); }
 .tn-name { font: 600 13px/1.25 system-ui, sans-serif; }
 .tn.trunk > .tn-head .tn-name { color: #f3d79c; }
-.tn-name em { font-weight: 400; font-size: 11px; color: rgba(242, 234, 216, 0.5); margin-left: 4px; }
+.tn-name em { font-weight: 400; font-size: 12px; color: rgba(242, 234, 216, 0.5); margin-left: 4px; }
 .tn-arrow { font-style: normal; color: #d6aa5c; margin-right: 4px; }
-.tn-n { font: 11px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); font-variant-numeric: tabular-nums; align-self: center; background: rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 0 6px; }
+.tn-n { font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); font-variant-numeric: tabular-nums; align-self: center; background: rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 0 6px; }
 .tn-bar { grid-column: 1 / -1; position: relative; height: 6px; background: rgba(255, 255, 255, 0.05); border-radius: 3px; margin-top: 2px; }
 .tn-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #7ed68c; opacity: 0.45; }
 .tn.live > .tn-head .tn-bar i { opacity: 1; box-shadow: 0 0 5px rgba(126, 214, 140, 0.7); }
@@ -623,9 +623,9 @@ svg.rk { flex: none; vertical-align: -2px; }
 .tn-body { padding: 2px 4px 6px; font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
 .g3-info.lf .tn-body p { font: 12.5px/1.45 system-ui, sans-serif; margin: 2px 0 4px; color: rgba(242, 234, 216, 0.85); }
 .g3-info.lf .tn-body p.tn-deb { color: #e3c58a; }
-.g3-info.lf .tn-body p.tn-when { color: rgba(242, 234, 216, 0.55); font-size: 11.5px; }
+.g3-info.lf .tn-body p.tn-when { color: rgba(242, 234, 216, 0.55); font-size: 12px; }
 .tn-deb { color: #e3c58a; }
-.tn-when { color: rgba(242, 234, 216, 0.55); font-size: 11.5px; }
+.tn-when { color: rgba(242, 234, 216, 0.55); font-size: 12px; }
 .tn-mem { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
 .tn-mem button { display: inline-flex; align-items: center; gap: 5px; font: 12px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 2px 9px 2px 5px; cursor: pointer; }
 .tn-mem button.now { color: #f2ead8; border-color: rgba(126, 214, 140, 0.6); }
@@ -652,7 +652,10 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3-time { transition: opacity .2s, transform .2s, visibility 0s; }
   .g3.carded .g3-time { opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 16px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
   .g3.carded .g3-right, .g3.carded .g3-right:has(.g3-info) { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); width: auto;
-    max-height: clamp(200px, calc(var(--g3-foot, 300px) - 6px), 46%); justify-content: flex-end; gap: 4px; }
+    max-height: max(200px, min(52%, 470px)); justify-content: flex-end; gap: 4px; }
+  /* (a card opens tall enough to show its title, its first lines and its main action; the share eval, 16 Dec 2026: at 200 px a painting's card
+     showed only its picture, and “Step into it” lay below the fold. The Earth moves up into the room above it, Globe3D size()) */
+  .g3-pick .pic img { aspect-ratio: 3 / 1; }
   .g3.carded.sheet-up .g3-right, .g3.carded.sheet-up .g3-right:has(.g3-info) { max-height: calc(100% - 56px); }
   .g3.carded.sheet-up .g3-when { opacity: 0; transition: opacity 0.2s; }   /* (the raised card covers the title: none of it peeks out cut in half) */
   .g3.carded .g3-legend { display: none; }
@@ -670,7 +673,7 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3-head { gap: 4px; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
   .g3-views { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); gap: 6px; }
   .g3-views .g3-back { font-size: 12.5px; padding: 4px 10px; }
-  .g3-kicker { font-size: 10.5px; letter-spacing: 0.14em; line-height: 22px; margin-bottom: 0; }
+  .g3-kicker { font-size: 12px; letter-spacing: 0.14em; line-height: 22px; margin-bottom: 0; }
   .g3-kick2 { display: none; }
   .g3-when h1 { font-size: 1.75rem; }
   .g3-per { margin-top: 2px; font-size: 1rem; }
@@ -690,7 +693,7 @@ svg.rk { flex: none; vertical-align: -2px; }
 .ts-main > .g3-q { margin: 14px 0 0 2px; }
 .ts-col { position: relative; flex: 1; min-width: 0; }
 .ts-truthrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 10px; }
-.ts-truthrow .link { font-size: 11px; }
+.ts-truthrow .link { font-size: 12px; }
 .ts-bar { position: relative; height: 42px; touch-action: none; cursor: pointer; outline: none; border-radius: 8px; margin: 0 9px; }
 .ts-bar:focus-visible { box-shadow: 0 0 0 2px rgba(243, 215, 156, 0.7); }
 .ts.dragging .ts-bar { cursor: grabbing; }
@@ -713,7 +716,7 @@ svg.rk { flex: none; vertical-align: -2px; }
 .ts.dragging .ts-knob { transform: scale(1.25); }
 .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras .ts-name {
   transition: left .7s cubic-bezier(.2, .7, .2, 1), width .7s cubic-bezier(.2, .7, .2, 1); }
-.ts-eras { position: relative; height: 18px; margin: 0 9px; font: 10.5px/18px system-ui, sans-serif; color: rgba(240, 228, 200, 0.55); }
+.ts-eras { position: relative; height: 18px; margin: 0 9px; font: 12px/18px system-ui, sans-serif; color: rgba(240, 228, 200, 0.55); }
 /* the names under the bar zoom it to their stretch: quiet links (the dotted underline the header's climate line uses), each centred on its stretch */
 .ts-eras .ts-name, .ts-eras .ts-up { position: absolute; top: 0; height: 18px; padding: 0 3px; border: 0; background: none; font: inherit; color: inherit; white-space: nowrap;
   cursor: zoom-in; text-decoration: underline dotted rgba(240, 228, 200, 0.28); text-underline-offset: 3px; }
@@ -727,10 +730,10 @@ svg.rk { flex: none; vertical-align: -2px; }
 .ts-seg.base { opacity: 0.5; }
 .ts-eras .ts-truth { position: static; display: block; white-space: normal; text-align: center; line-height: 1.35; color: rgba(240, 228, 200, 0.75); }
 .ts.true .ts-eras { height: auto; min-height: 15px; }
-.g3-swap { flex: none; font: 500 11.5px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: none; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px;
+.g3-swap { flex: none; font: 500 12px system-ui, sans-serif; color: rgba(239, 230, 210, 0.75); background: none; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px;
   padding: 0 9px; height: 26px; cursor: pointer; }
 .g3-swap:hover, .g3-howbtns button:hover { color: #fff6e2; border-color: rgba(214, 170, 92, 0.6); }
-.td-zoom .g3-swap { margin-left: 4px; font: 500 11.5px system-ui, sans-serif; min-width: 0; }
+.td-zoom .g3-swap { margin-left: 4px; font: 500 12px system-ui, sans-serif; min-width: 0; }
 /* the bubble over the hand: the moment in words, its period, the hour of Earth's day, and the painting it is near */
 .ts-bub { position: absolute; bottom: calc(100% - 2px); z-index: 7; box-sizing: border-box; padding: 8px 11px 9px; border-radius: 11px; pointer-events: none;
   background: rgba(12, 17, 26, 0.97); border: 1px solid rgba(214, 170, 92, 0.45); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
@@ -740,12 +743,12 @@ svg.rk { flex: none; vertical-align: -2px; }
 .ts-bub-per { font-weight: 600; font-size: 12.5px; }
 .ts-bub-snap { color: #f3d79c; font-weight: 600; }
 .ts-bub-note { font-style: italic; color: rgba(214, 190, 150, 0.8); }
-.ts-bub-day { color: rgba(242, 234, 216, 0.6); font-size: 11.5px; white-space: nowrap; }
-.ts-bub-day b { font: 600 11.5px system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
-.ts-bub-speed { margin-top: 3px; align-self: flex-start; padding: 1px 7px; border-radius: 999px; background: rgba(214, 170, 92, 0.2); color: #f3d79c; font-size: 11px; }
+.ts-bub-day { color: rgba(242, 234, 216, 0.6); font-size: 12px; white-space: nowrap; }
+.ts-bub-day b { font: 600 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.85); }
+.ts-bub-speed { margin-top: 3px; align-self: flex-start; padding: 1px 7px; border-radius: 999px; background: rgba(214, 170, 92, 0.2); color: #f3d79c; font-size: 12px; }
 @media (max-width: 600px) {
   .ts-bar { height: 40px; margin: 0 7px; }
-  .ts-eras { margin: 0 7px; font-size: 9.5px; height: 24px; line-height: 24px; }
+  .ts-eras { margin: 0 7px; font-size: 12px; height: 24px; line-height: 24px; }
   .ts-eras .ts-name, .ts-eras .ts-up { height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .ts-track, .ts-knob, .ts.morph .ts-seg, .ts.morph .ts-knob, .ts.morph .ts-mk, .ts.morph .ts-veil, .ts.morph .ts-ahead, .ts.morph .ts-life, .ts.morph .ts-eras .ts-name { transition: none; } }
@@ -758,11 +761,11 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-q:hover, .g3-q:focus-visible { background: #d6aa5c; color: #16110a; border-color: #d6aa5c; outline: none; }
 .g3-layer { display: flex; align-items: center; }
 .g3-layer > button:first-child { flex: 1; min-width: 0; }
-.g3-layers button.g3-q { min-height: 0; padding: 0; margin: 0 8px 0 4px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.45); color: #f3d79c; font: 700 11px/1 system-ui, sans-serif; display: inline-flex; gap: 0; }
+.g3-layers button.g3-q { min-height: 0; padding: 0; margin: 0 8px 0 4px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.45); color: #f3d79c; font: 700 12px/1 system-ui, sans-serif; display: inline-flex; gap: 0; }
 .g3-layers button.g3-q:hover { background: #d6aa5c; color: #16110a; }
 .g3-legend .g3-q { margin: 0 6px 0 0; vertical-align: -3px; }
 .g3-climrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 6px; max-width: 500px; }   /* (a button cannot flow as words: the “?” sits at the end of its last line) */
-.g3-climrow .g3-clim { margin: 0; min-width: 0; max-width: 468px; }
+.g3-climrow .g3-clim { margin: 0; min-width: 0; max-width: 468px; text-wrap: balance; }   /* (balanced: no word left alone on a line, “continents”) */
 .g3-climrow .g3-q { margin: 0 0 4px; }
 .g3-short { display: none; }
 @media (max-width: 600px) { .g3-climrow { margin-top: 2px; } }
@@ -821,7 +824,8 @@ svg.rk { flex: none; vertical-align: -2px; }
 @media (max-width: 760px) {
   .g3-findbtn { min-width: 0; width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; }
   .g3-findbtn span { display: none; }
-  .g3-find { left: 8px; right: 8px; width: auto; top: max(8px, env(safe-area-inset-top)); max-height: 70svh; }
+  .g3-find { left: 8px; right: 8px; width: auto; top: max(8px, env(safe-area-inset-top)); max-height: 70svh; background: #0c1018; }
+  .g3.finding .g3-head { visibility: hidden; }   /* (the box lies over the title: no ghost of it through the box) */
   .g3.finding .g3-time { visibility: hidden; }
 }
 
@@ -854,7 +858,7 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-sure-stops button[aria-pressed=true] { color: #f3d79c; }
 .g3-sure p { margin: 4px 0 2px; min-height: 2.8em; }
 @media (max-width: 600px) {
-  .g3-sure { padding: 6px 10px 4px; } .g3-sure p { min-height: 1.4em; font-size: 12px; } .g3-sure-stops button { font-size: 11.5px; }
+  .g3-sure { padding: 6px 10px 4px; } .g3-sure p { min-height: 1.4em; font-size: 12px; } .g3-sure-stops button { font-size: 12px; }
 }
 @media (max-width: 600px) { .g3-legend.bylens { display: none; } }   /* (on a phone the lens's own words give the counts; its legend covered the globe) */
 
@@ -893,7 +897,7 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3-time .g3-tool svg { width: 19px; height: 19px; }
   .g3-time .g3-tool .g3-lab { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .g3-time .g3-tool .g3-long { display: none; } .g3-time .g3-tool .g3-short { display: inline; }
-  .g3-time .g3-tool b.g3-ct { position: absolute; top: 4px; left: calc(50% + 11px); font-size: 9.5px; }
+  .g3-time .g3-tool b.g3-ct { position: absolute; top: 4px; left: calc(50% + 11px); font-size: 12px; }
   .g3-townbtn i.ic { width: 11px; height: 11px; margin: 4px 0; }
   .g3-time .g3-findbtn.g3-tool { display: flex; }
 }
@@ -907,7 +911,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
   background: linear-gradient(rgba(214, 170, 92, 0.38), rgba(214, 170, 92, 0.1)); }
 .g3-moments.g3-side button { display: block; text-align: left; line-height: 1.25; padding: 4px 10px 6px 22px; }
 .g3-moments.g3-side button::before { top: 10px; margin-top: 0; background-color: #0a0f18; }
-.g3-moments.g3-side button small { display: block; margin-top: 1px; font: 11px/1.3 system-ui, sans-serif; letter-spacing: 0.02em; color: rgba(242, 234, 216, 0.42); }
+.g3-moments.g3-side button small { display: block; margin-top: 1px; font: 12px/1.3 system-ui, sans-serif; letter-spacing: 0.02em; color: rgba(242, 234, 216, 0.42); }
 .g3-moments.g3-side button[aria-pressed=true] small { color: rgba(230, 189, 114, 0.75); }
 /* the timeline's marks: small and quiet, brighter in the stretch of time the handle is in and while a hand is on the bar */
 .ts-mk { top: 3px; width: 5px; height: 5px; margin-left: -2.5px; opacity: 0.5; transition: opacity .2s; }
@@ -916,7 +920,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 @media (prefers-reduced-motion: reduce) { .ts-mk { transition: none; } }
 /* a card's facts read down the card, each label over its words, so the words have the card's width (they had a third of it beside the labels) */
 .g3-info dl { display: block; }
-.g3-info dt { display: flex; align-items: center; margin: 11px 0 3px; font-size: 11px; letter-spacing: 0.1em; padding-top: 0; }
+.g3-info dt { display: flex; align-items: center; margin: 11px 0 3px; font-size: 12px; letter-spacing: 0.1em; padding-top: 0; }
 .g3-info dt:first-child { margin-top: 2px; }
 .g3-info dd { margin: 0; line-height: 1.42; }
 .g3-info dt .g3-q { margin-left: 6px; }
@@ -939,3 +943,51 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-layerlist b { display: block; font: 600 13px system-ui, sans-serif; color: #fff6e2; }
 .g3-layerlist small { display: block; font-size: 11.5px; color: rgba(242, 234, 216, 0.66); }
 .g3-layerlist li > p { margin: 4px 6px 8px 30px; }
+
+/* the first screen says what this is, and what to try first (the share eval, 16 Dec 2026: no word on the first screen said it). The line sits
+   under the title's column on a wide screen and stays; on a phone it sits just under the header, over the empty sky above the Earth, and goes
+   with the hint at the first touch, key or wheel of the visit. Neither moves the Earth: the line on a phone and the hint are laid over it */
+.g3-intro { margin: 10px 0 0; max-width: 400px; font: 14px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.86); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); text-wrap: pretty; }
+/* once the reader has begun (a touch, a key or the wheel), the opener folds away and what was under it glides up: a first visit's words, not a
+   label every screen carries (the share eval counted it on every screen, 16 Dec 2026) */
+.g3-intro { max-height: 7em; overflow: hidden; transition: max-height .6s ease, margin .6s ease, opacity .35s ease; }
+.g3:not(.fresh) .g3-intro { max-height: 0; margin-top: 0; opacity: 0; visibility: hidden; transition: max-height .6s ease, margin .6s ease, opacity .35s ease, visibility 0s .6s; }
+@media (prefers-reduced-motion: reduce) { .g3-intro, .g3:not(.fresh) .g3-intro { transition: none; } }
+.g3-hint { position: absolute; left: 50%; bottom: calc(var(--g3-foot, 200px) + 12px); transform: translateX(-50%); margin: 0; width: max-content; max-width: min(520px, calc(100% - 32px));
+  padding: 7px 14px; border-radius: 999px; background: rgba(10, 14, 22, 0.72); border: 1px solid rgba(214, 170, 92, 0.3); text-align: center;
+  font: 13px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); pointer-events: none; transition: opacity .4s, visibility 0s; text-wrap: balance; }
+.g3:not(.fresh) .g3-hint, .g3.carded .g3-hint, .g3.finding .g3-hint { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+@media (prefers-reduced-motion: reduce) { .g3-hint, .g3:not(.fresh) .g3-hint { transition: none; } }
+@media (max-width: 600px) {
+  .g3-when .g3-intro { position: absolute; top: 100%; left: max(16px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); max-width: none; margin-top: 8px;
+    font-size: 13.5px; line-height: 1.4; pointer-events: none; transition: opacity .4s, visibility 0s; }
+  .g3:not(.fresh) .g3-when .g3-intro, .g3.carded .g3-when .g3-intro { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+  .g3-hint { border-radius: 14px; font-size: 12.5px; padding: 6px 12px; }
+}
+/* the Layers panel: the main switches, then “More layers” (a quiet line across the panel) that opens the rest */
+.g3-layers .g3-laymore { grid-column: 1 / -1; min-height: 40px; justify-content: center; gap: 8px; color: rgba(239, 230, 210, 0.78); font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0 0 8px 8px; margin-top: 2px; }
+.g3-layers .g3-laymore small { display: inline; font-size: 12px; color: rgba(239, 230, 210, 0.55); }
+.g3-layers .g3-laymore::after { content: '›'; font-size: 16px; line-height: 1; color: #d6aa5c; transform: rotate(90deg); }
+.g3-layers .g3-laymore[aria-expanded="true"]::after { transform: rotate(-90deg); }
+
+/* a place card leads with a plain sentence; its lines' “?”s are quiet until a hand comes near (the share eval: eight bright “?” on one card) */
+.g3-info .g3-lead { margin: 2px 0 6px; font: 15px/1.45 system-ui, sans-serif; color: #fff4dc; text-wrap: pretty; }
+.g3-info dt .g3-q, .g3-info .g3-drawn .g3-q { opacity: 0.6; } .g3-info dt .g3-q:hover, .g3-info dt .g3-q:focus-visible, .g3-info .g3-drawn .g3-q:hover, .g3-info .g3-drawn .g3-q:focus-visible { opacity: 1; }
+/* on a touch screen every pin and “?” takes a finger's 44 px, unseen, centred on its dot (WCAG 2.5.5; the share eval found most of a phone's
+   targets smaller): the dot stays as small as the map needs it */
+@media (pointer: coarse) {
+  button.g3-mk::before { content: ''; position: absolute; left: -15px; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; }
+  button.g3-mk.flip::before { left: auto; right: -15px; }
+  .g3-mk.life::before { left: -11px; }
+  .g3-mk.land::before, .g3-mk.ocean::before, .g3-mk.super::before, .g3-mk.lake::before { content: none; }
+  .g3-q::after { inset: -13px; }
+}
+/* the climate line's parts: on a phone one to a line, each begun with a capital, no “·” */
+@media (max-width: 600px) { .g3-clim .cs { display: none; } .g3-clim .cp { display: block; } .g3-clim .cp::first-letter { text-transform: uppercase; } }
+/* a phone with a card open: the title keeps its time and period, and the climate line steps aside with the opener, so less of the header lies
+   on the Earth that has moved up above the card */
+@media (max-width: 600px) { .g3.carded .g3-climrow { display: none; } }
+/* the life list's axis is one line, older → younger, over the bars and as far left as it needs */
+.lf-axis span:only-child { grid-column: 2 / 4; justify-self: end; white-space: nowrap; }
+.g3-moments.g3-side[data-crowd="1"] { visibility: hidden; }

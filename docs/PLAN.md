@@ -11,6 +11,17 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**16 Dec 2026: ready to share, first climb** (branch `share-climb`, not on main or live: Evan's yes first). The share eval (`tools/look/share.mjs`,
+rubric `share-rubric.md`) scored the live build 65.7 (phone 62.9, laptop 68.5); after this climb 74.4 (phone 73.8, laptop 75.0; run
+`~/.cache/before-us/look/2026-12-16-share-c3`). Changed, nothing removed: a one-line opener and a first-step hint
+on the first screen; phone cards tall enough for their title, first line and button, the Earth moved up above them; the Layers panel opens on
+eight with “More layers”; the place card leads with a plain sentence, its plate's speed in plain words; the “How this globe is made” parts
+in short sentences, every claim and source kept; ages in words (no MYA, Myr); no type a reader needs under 12 px; 44 px touch areas on pins and
+“?”; a bigger Earth on a phone with no stranded word on the climate line; the search box opaque; eruptions and impacts named at the rim. Still
+between the site and sharing: an independent judge's re-score (this climb's screens were judged by the session that made them); the phone's
+header is text-heavy on the first screen; the Layers and life panels still cover much of a phone's globe; the place card's height line repeats
+its lead; the classic view on a phone is a desktop page squeezed.
+
 **15 Dec 2026: Evan chose** (“I don't really care about this place through time … it was showing I was in like India … Search and shareable
 links. And work through the Permian. And yeah, break out the how this globe is made. A question mark beside each thing it explains. Fix the
 time controls.”). Shipped: **3 Take me to…** (with the firsts and lasts), **9 a link to a moment** (time, view, town, open card; no postcard

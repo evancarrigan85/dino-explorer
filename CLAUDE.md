@@ -598,11 +598,19 @@ builds, passes the checks and has been looked at.
   radius in px; `wantsName` in `placeMarks`): land, seas, paintings, sparks and the town always; faiths and trade routes from 260 px, the four
   biggest cities and the three best-known animals below 240–260 px, the rest above; a name with no room, or that would run off the screen, steps back
   to its dot (`.bare`, or `named` off for life and cities; each mark measured with and without its name, `m.dw`), and a touch names it; so does
-  a dot near the rim (`facing` under 0.5; the town and the chosen animal keep theirs: lettered there a name ran from its place across another
+  a dot near the rim (`facing` under 0.5; the town, the chosen animal and the eruptions and impacts keep theirs, rule 5: lettered there a name ran from its place across another
   land, “Haudenosaunee Confederacy” over the North Atlantic, or hung off the Earth); `marks().where` gives each land and sea name's place; hooks
   `marks().named`, `marks().R`, `fitDist()`. The moments are dated, the timeline's marks quiet (`.ts-mk.on` in the handle's stretch), a card's
   facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075). A name's halo is a cartographer's (a tight dark outline at the letters' edges,
   stacked shadows, then the soft glow) and a name fades in over a narrow band at the rim (`facing` 0.15–0.23), so it is readable or not there.
+  **Ready to share** (16 Dec 2026, climbed against the share eval, `tools/look/share.mjs`): the first screen says what this is (`INTRO`, under the
+  climate line; on a phone under the header) and what to try first (`HINT`, a pill above the time panel); both go at the first touch, key or wheel
+  (`fresh`), the opener folding away. The Layers panel opens on eight (`LAYER_MAIN`), the rest under “More layers”, the moment's own first. The
+  place card leads with a sentence (`placeLead`: land or sea, its height, how far from the equator, where that ground is today) and gives the
+  plate's speed in cm a year (no comparison: one from memory, a fingernail's growth, came out, rule 3); its “?”s are quieter. A phone's card is up to about half the screen and the Earth moves up into the room above it,
+  never under the title (`size()`, `under`; a card that grows moves it again, `roCard`); with a card open the climate line steps aside. Ages are
+  words, never MYA or Myr (`livedWords`, `short` in `GlobeLife.tsx`); no text a reader needs is under 12 px; on touch every pin and “?” has a
+  44 px hit area (`button.g3-mk::before`, `.g3-q::after`). The side moments hide while the time panel reaches them (`data-crowd`).
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
   thing is there; this says how it looks, the same way every time. 25 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
   desktop and a phone, the whole Earth and close, a place card, the life list, the pencil lens, the Earth cut open), each drawn in headless Chromium and measured

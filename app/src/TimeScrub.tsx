@@ -191,7 +191,7 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
   // “‹” back up) is left out (a phone's bar is too narrow for all six)
   const cur = parts.find(p => t <= p.start && t >= p.end) || null, upTo = path.length ? (path.length > 1 ? path[path.length - 2].name : 'All of time') : '';
   // (the way back up names where it goes, unless that would push a name out: then it is a bare “‹”, its words in its title)
-  const names = useMemo(() => { const fs = w < 520 ? 9.5 : 10.5, cw = fs * 0.56;
+  const names = useMemo(() => { const fs = 12, cw = fs * 0.56;   // (the names' type, 12 px on every screen since the share eval)
     const label = (p: Span) => { const P = range ? null : PIECES.find(q => q.name === p.name); return w < 560 && P?.short ? P.short : p.name; };
     const span = (p: Span) => [clamp(uIn(p.start), 0, 1), clamp(uIn(p.end), 0, 1)];
     const box = (i: number): [number, number] => { const p = parts[i], tw = label(p).length * cw, [a, b] = span(p);
