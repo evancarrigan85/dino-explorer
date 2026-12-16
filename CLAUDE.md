@@ -473,12 +473,30 @@ builds, passes the checks and has been looked at.
   shell” of an egg; the card counts its pixels, `crustPx`) to “stretched to see” (knots `KT` → `KS`: the crust and plates several times thicker,
   the mantle a little thinner, the core true; `drawnOf`/`trueOf`; the card says how many times). The **inner core by age** (`innerAt`): drawn from
   540 Ma, hatched with a dashed edge 540–1,500 Ma where Biggin et al. 2015 and Bono et al. 2019 disagree, not drawn before. Cracks where the plates
-  meet only with the Plates layer on (the model's blocks are many and small). A tap on a face names its layer in the card (`insideLayer`, the
+  meet only with the Plates layer on (the model's blocks are many and small). A tap on a face names its layer in the card (`insideHere`, the
   three planes intersected in `pickAt`); the card lists the layers, each with depth, state and how we know (papers `m:inside`, exported as
   `globe.json` `inside`), and who found the boundaries (Mohorovičić 1909, Oldham 1906, Gutenberg 1914, Jeffreys 1926, Lehmann 1936: the
   originals not in Crossref are named without links); the deepest hole, about 12 km (Kozlovsky 1984). Under “How sure are we?” it is all pencil
-  (`uPencil`; `sureWords` says so). Hooks `inside(id)` (on, cut, stretch, picked layer, `crustPx`, layers named, the inner core, a layer's middle
-  on the screen), `cutAim(a)`, `pixel(x, y)`.
+  (`uPencil`; `sureWords` says so), the measured view too, its lines kept in graphite: it is worked out from waves, not seen.
+  **Today, as measured** (Evan, 16 Dec 2026: “The layers need a much richer generated result … cutting edge principles and methods”): for the
+  last 2 Myr, fading out by 10 Ma (`tomoWeight`), the mantle is coloured by S40RTS (Ritsema et al. 2011; `tiles/inside/mantle.bin`, 251 kB, from
+  `tools/build_mantle.py`, which evaluates the model's degree-40 spherical harmonics and 21 radial splines as ASPECT's reader does, on a 2° grid
+  at 41 depths; a `Data3DTexture`, `uMantle`, read in `FACE_FS`): how much faster or slower than average for its depth earthquake waves cross the
+  rock, in Crameri's vik (Crameri et al. 2020; `VIK`, its darkest tenth left out at both ends, `VIK_END`), one scale for the whole mantle
+  darkest at 1½% (`TOMO_RANGE`; the deep mantle differs by under 1%), lines every ½% and darker every 1%, thinned where they crowd. The crust's
+  own layers (sediments, upper, middle, lower) and the plates' floor are LITHO1.0's (Pasyanos et al. 2014; `tiles/inside/litho.bin`, 185 kB,
+  from `tools/build_litho.py`, 1° grid; `uLitho`, `uLid`); before, PREM and the `mohoAt` sketch, and the card and “?” say which. The two great
+  slow masses at the mantle's floor (under Africa and the Pacific, Garnero et al. 2016) and sinking slabs (van der Meer et al. 2018) are named
+  where a face shows them (`MASS`, set outward of their place so no name lies on the core); a ruler of true km runs along the cut's most upright
+  edge (`uRulF`/`uRulE` ticks in the shader, `RUL` numbers placed beside them, the small ones only where they have room) at any stretch. The
+  faces are lit as a cut block: ambient occlusion in the inner corner and under the rim, the cores a little brighter, a painted grain (`uPaint`)
+  — the card says the light and the grain are painted. A tap on a face gives its part (`partAt`, `insideHere`) and, today, the speed there in
+  words (`hereWords`: “1.1% slower than the average for its depth: likely warmer…”), the Moho and the plate's depth above it, with papers
+  (`.g3-here`). The data load when the layer first turns on (`insideLoad`, inflated with `DecompressionStream`). Names in the cut keep off the
+  panels by the extent of their words (`uiBoxes`: the title's column by its text, not its full-width boxes, which had pushed “Upper mantle” off).
+  Hooks `inside(id)` (on, cut, stretch, picked layer, `crustPx`, layers named, the inner core, a layer's middle on the screen, `face`, `tomo`
+  {loaded, litho, w}, `masses` with their screen points, `ruler`), `insideAt(face, angle, depth)` (a point of a face: screen place, lat/lon,
+  part, dVs), `cutAim(a)`, `pixel(x, y)`.
   **A “?” beside each thing it explains** (Evan, 15 Dec 2026: “break out the how this globe is made”): “How this globe is made” is cut into its
   parts (`app/src/GlobeHow.tsx`: `howParas`, `HowId`, `HOW_TITLE`, the button `Q`), and each part opens from the “?” beside what it explains —
   every layer switch (`LAYER_HOW`), the climate line, the timeline bar, the life list, the legend, the town, and each line of the place card,

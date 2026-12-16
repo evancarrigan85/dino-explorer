@@ -57,16 +57,20 @@ export const LAYER_COL: Record<LayerId, string> = { water: '#3c78a6', crust: '#c
 // mantle's warm and cold rock lay is not known this way)
 export const tomoWeight = (t: number) => { const k = Math.min(1, Math.max(0, (10 - t) / 8)); return k * k * (3 - 2 * k); };
 /** the colour map's ends, ± per cent of the speed (beyond it the colour holds: only the roots of old continents and the young ridges, near the top) */
-export const TOMO_RANGE = 3;
+export const TOMO_RANGE = 1.5;   // (one scale for the whole mantle: the deep mantle differs by under 1% in most places, the top by up to 5%, so the top runs off its ends)
 // vik, one of Fabio Crameri's Scientific colour maps (MIT licence; cmcrameri 2.0.2, vik.txt, every 16th of its 256 colours): equal steps of speed
 // look equal, it reads the same to colour-blind eyes, and its middle is pale, so rock as fast as average is quiet (Crameri et al. 2020)
 export const VIK: [number, number, number][] = [[0.009, 0.038, 0.153], [0.097, 0.171, 0.290], [0.173, 0.288, 0.408], [0.247, 0.400, 0.521], [0.318, 0.506, 0.627],
   [0.450, 0.614, 0.715], [0.623, 0.735, 0.805], [0.811, 0.867, 0.902], [0.968, 0.960, 0.956], [0.908, 0.838, 0.803], [0.826, 0.695, 0.630], [0.750, 0.562, 0.467],
   [0.663, 0.443, 0.339], [0.548, 0.345, 0.267], [0.423, 0.239, 0.192], [0.287, 0.125, 0.111], [0.153, 0.014, 0.032]];
+// (the map's darkest tenth is left out at both ends: its near-black read as holes in the rock; what is used still steps evenly)
+export const VIK_END = 0.45;
 /** where on the map a speed difference (per cent) falls: slower, warmer rock to the red end, faster, colder rock to the blue */
-export const vikT = (v: number) => 0.5 - Math.max(-1, Math.min(1, v / TOMO_RANGE)) * 0.5;
-export const vikCss = (from = 0, to = 1) => 'linear-gradient(90deg, ' + VIK.map((c, i) => [c, i / 16] as const).filter(([, x]) => x >= from - 1e-6 && x <= to + 1e-6)
-  .map(([c, x]) => `rgb(${c.map(v => Math.round(v * 255)).join(',')}) ${((x - from) / (to - from) * 100).toFixed(1)}%`).join(', ') + ')';
+export const vikT = (v: number) => 0.5 - Math.max(-1, Math.min(1, v / TOMO_RANGE)) * VIK_END;
+const vikAt = (t: number) => { const u = Math.max(0, Math.min(1, t)) * 16, i = Math.min(Math.floor(u), 15), f = u - i; return VIK[i].map((c, k) => c + (VIK[i + 1][k] - c) * f); };
+/** the colour map from one point of it to another as a CSS gradient (its ends interpolated, so a trimmed map shows exactly what the rock is drawn in) */
+export const vikCss = (from = 0, to = 1) => 'linear-gradient(90deg, ' + [from, ...VIK.map((_, i) => i / 16).filter(x => x > from + 1e-6 && x < to - 1e-6), to]
+  .map(x => `rgb(${vikAt(x).map(v => Math.round(v * 255)).join(',')}) ${((x - from) / (to - from) * 100).toFixed(1)}%`).join(', ') + ')';
 export interface Tomo { nlat: number; nlon: number; nd: number; step: number; dep: number[]; v: Int8Array }
 export interface Litho { nlat: number; nlon: number; p: Uint8Array }
 /** the floors of the crust's layers and of the plate, km below sea level (LITHO1.0) */
@@ -129,7 +133,7 @@ export function hereWords(h: Here) {
     speed = a < 0.25 ? `Earthquake waves cross the rock here about as fast as the average for its depth (${h.dvs >= 0 ? '+' : '−'}${p}%).`
       : h.dvs < 0 ? `Earthquake waves cross the rock here ${p}% slower than the average for its depth: it is likely warmer than the rock around it${h.z > 2000 ? ', or a different rock (still argued at this depth)' : ''}.`
         : `Earthquake waves cross the rock here ${p}% faster than the average for its depth: it is likely colder than the rock around it${h.z > 300 && h.z < 2000 ? ', perhaps old ocean floor sinking' : h.z <= 300 ? ', perhaps the deep, cold root of an old continent' : ''}.`; }
-  const crust = h.crust ? `Here the crust’s floor, the Moho, is about ${Math.round(h.crust.moho)} km below sea level, and the plate reaches down about ${Math.round(h.crust.lid / 5) * 5} km.` : '';
+  const crust = h.crust ? `${h.z > h.crust.lid ? 'Straight above, at the top, the' : 'Here the'} crust’s floor, the Moho, is about ${Math.round(h.crust.moho)} km below sea level, and the plate reaches down about ${Math.round(h.crust.lid / 5) * 5} km.` : '';
   return { where, speed, crust };
 }
 
@@ -186,9 +190,9 @@ export function stretchWords(s: number, crustPx: number) {
 export function InsideCard({ t, s, onStretch, sel, onSel, onClose, P, cite, crustPx, help, today, here, data }: { t: number; s: number; onStretch: (v: number) => void; sel: LayerId | null;
     onSel: (id: LayerId | null) => void; onClose: () => void; P: InsidePapers; cite: (ps: Paper[]) => ReactNode; crustPx: number; help: ReactNode;
     today: boolean; here: Here | null; data: 'loading' | 'yes' | 'no' }) {
-  const rows = insideRows(P, cite, t, today), inner = innerAt(t), list = useRef<HTMLOListElement>(null), hw = here ? hereWords(here) : null;
+  const rows = insideRows(P, cite, t, today), inner = innerAt(t), list = useRef<HTMLOListElement>(null), hereBox = useRef<HTMLDivElement>(null), hw = here ? hereWords(here) : null;
   // (a layer picked by a tap on the globe is brought into view in the card: on a phone the card is a short sheet)
-  useEffect(() => { if (sel) list.current?.querySelector('li.on')?.scrollIntoView({ block: 'nearest' }); }, [sel, here]);
+  useEffect(() => { const el = here ? hereBox.current : sel ? list.current?.querySelector('li.on') : null; el?.scrollIntoView({ block: 'nearest' }); }, [sel, here]);
   const mantle = (id: LayerId) => today && (id === 'lid' || id === 'upper' || id === 'lower');
   return <aside className="g3-info g3-inside" aria-live="polite">
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
@@ -198,10 +202,11 @@ export function InsideCard({ t, s, onStretch, sel, onSel, onClose, P, cite, crus
       <div className="g3-sure-stops"><button aria-pressed={s < 0.5} onClick={() => onStretch(0)}>True scale</button><button aria-pressed={s >= 0.5} onClick={() => onStretch(1)}>Stretched to see</button></div>
       <p>{stretchWords(s, crustPx)}</p>
     </div>
-    {today && <div className="g3-tomokey" role="img" aria-label={`The mantle’s colours: blue where earthquake waves cross the rock faster than average, up to ${TOMO_RANGE}% faster, likely colder; red where slower, likely warmer`}>
-      <div className="bar" style={{ background: vikCss() }} /><div className="ends"><span>{TOMO_RANGE}% faster: colder</span><span>as average</span><span>{TOMO_RANGE}% slower: warmer</span></div>
-      <p>The mantle as earthquakes see it today ({cite(P.tomo)}). Lines mark every 1% faster or slower. The colours step evenly and read the same to colour-blind eyes ({cite(P.colour)}).</p></div>}
-    {hw && <div className="g3-here"><p><b>{hw.where}</b></p>{hw.speed && <p>{hw.speed}</p>}{hw.crust && <p>{hw.crust}</p>}
+    {today && <div className="g3-tomokey" role="img" aria-label={`The mantle’s colours: blue where earthquake waves cross the rock faster than average, darkest at 1½% faster or more, likely colder; red where slower, likely warmer`}>
+      <div className="g3-tomobar" style={{ background: vikCss(0.5 - VIK_END, 0.5 + VIK_END) }} /><div className="ends"><span>1½% faster or more: colder</span><span>as average</span><span>1½% slower or more: warmer</span></div>
+      <p>The mantle as earthquakes see it today ({cite(P.tomo)}): each place against the average for its depth. Lines mark every ½% faster or slower, the whole
+        per cents darker. The colours step evenly and read the same to colour-blind eyes ({cite(P.colour)}).</p></div>}
+    {hw && <div className="g3-here" ref={hereBox}><p><b>{hw.where}</b></p>{hw.speed && <p>{hw.speed}</p>}{hw.crust && <p>{hw.crust}</p>}
       <p className="src">How we know: {here!.dvs != null ? <>the speeds, S40RTS ({cite(P.tomo)}); </> : null}{here!.crust ? <>the crust and the plate, LITHO1.0 ({cite(P.litho)}). </> : <>the depths are PREM’s ({cite(P.prem)}){here!.id === 'crust' ? ', the crust a sketch from the heights' : ''}. </>}</p></div>}
     <p>A corner of the Earth cut away, so you can see inside. Everything here is worked out from earthquake waves: nobody has drilled deeper than about 12 km ({cite(P.drill)}), less than a five-hundredth of the way to the centre. Tap a layer, or tap the cut.</p>
     <ol className="g3-layerlist" ref={list}>{rows.map(r => <li key={r.id} className={sel === r.id ? 'on' : ''}>
@@ -296,7 +301,7 @@ void main() {
   // (read everywhere above the core, so its contours are smooth across the layers' edges; drawn only in the mantle)
   float dv = tm > 0.0 && z < ${PREM.cmb.toFixed(1)} ? dvsAt(uv, max(z, 25.0)) : 0.0;
   bool mantle = id >= 2 && id <= 4;
-  if (mantle && tm > 0.0) c = mix(c, vik(0.5 - clamp(dv / ${TOMO_RANGE.toFixed(1)}, -1.0, 1.0) * 0.5), tm);
+  if (mantle && tm > 0.0) c = mix(c, vik(0.5 - clamp(dv / ${TOMO_RANGE.toFixed(1)}, -1.0, 1.0) * ${VIK_END.toFixed(2)}), tm);
   vec3 fa = uN[(vF + 1) % 3], fb = uN[(vF + 2) % 3]; float ang = atan(dot(d, fb), dot(d, fa));   // (the angle round the face: its edges at 0 and a right angle)
   if (id == 6 && uInner < 1.5) c = mix(c, vec3(0.95, 0.66, 0.24), 0.35 + 0.4 * step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / 7.0)));   // (argued: hatched)
   // the rock's grain, painted (not measured; “How sure are we?” takes it away first): sediments in beds, the crust's crystals, the mantle's finer
@@ -323,8 +328,12 @@ void main() {
   if (uInner < 1.5) icb *= step(0.5, fract(ang * 6.0));   // (argued: dashed; not yet: none)
   if (uInner < 0.5) icb = 0.0;
   ink = max(ink, icb);
-  // today: contours of the speeds, every 1% faster or slower than average (not the average itself)
-  if (mantle && tm > 0.0) { float fw = max(fwidth(dv), 1e-3), g = abs(fract(dv + 0.5) - 0.5) / fw; ink = max(ink, (1.0 - smoothstep(0.5, 1.5, g)) * step(0.5, abs(dv)) * 0.45 * tm); }
+  // today: contours of the speeds, every ½% faster or slower than average (not the average itself), the whole per cents darker; where they
+  // crowd closer than about 4 pixels (the top of the mantle, at true scale) the half per cents fade, then the whole
+  if (mantle && tm > 0.0) { float fw = max(fwidth(dv), 1e-3), h = abs(fract(dv * 2.0 + 0.5) - 0.5) / (2.0 * fw), g = abs(fract(dv + 0.5) - 0.5) / fw;
+    float lh = (1.0 - smoothstep(0.5, 1.4, h)) * step(0.25, abs(dv)) * 0.30 * (1.0 - smoothstep(0.5 / 5.0, 0.5 / 3.0, fw)),
+      lg = (1.0 - smoothstep(0.5, 1.5, g)) * step(0.5, abs(dv)) * 0.5 * (1.0 - smoothstep(1.0 / 4.0, 1.0 / 2.5, fw));
+    ink = max(ink, max(lh, lg) * tm); }
   // the plates' shell cracked where two of the plate model's blocks meet at the rim, while the Plates layer draws their seams on the ground (the
   // model has many small blocks, most of them old joins, not edges that move today: drawn always, the shell read as shattered)
   if ((id == 1 || id == 2) && uPlates > 0.5) { vec4 pl = MIX2(texture(uPl0, uv), texture(uPl1, uv)); ink = max(ink, smoothstep(0.35, 0.8, pl.a) * 0.55); }   // (with the Plates layer on)

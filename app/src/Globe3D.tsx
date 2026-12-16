@@ -1461,7 +1461,7 @@ export function Globe3D() {
     const massNames = MASS.map(([id, text]) => { const x = document.createElement('span'); x.className = 'g3-lay mass'; x.dataset.id = id; x.textContent = text; layEl.appendChild(x); return x; });
     const RUL = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000, 6000, R_KM];
     const rulNames = RUL.map(z => { const x = document.createElement('span'); x.className = 'g3-lay rul'; x.textContent = z === R_KM ? R_KM.toLocaleString('en') + ' km: the centre' : z.toLocaleString('en') + ' km'; layEl.appendChild(x); return x; });
-    const INS = { crustPx: 0, said: -1, shown: [] as string[], rul: [-1, 0], rulShown: [] as number[], masses: [] as { id: string; dvs: number; lat: number; lon: number; z: number }[],
+    const INS = { crustPx: 0, said: -1, shown: [] as string[], rul: [-1, 0], rulShown: [] as number[], masses: [] as { id: string; dvs: number; lat: number; lon: number; z: number; x: number; y: number }[],
       ui: { at: 0, w: 0, h: 0, b: [] as number[][] } };
     // (the panels over the globe, in the canvas's own CSS pixels — the title's column by the extent of its words and buttons, not its full-width
     // blocks, which had pushed names off a face that only the empty right half of the title's row covered; read at most four times a second)
@@ -1512,15 +1512,18 @@ export function Globe3D() {
       const dirAt = (k: number, th: number) => Q.copy(N[(k + 1) % 3]).multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).normalize();
       MASS.forEach(([id], j) => { const x = massNames[j]; let best: { v: number; k: number; th: number; z: number; lat: number; lon: number } | null = null;
         if (today) for (const k of fs) for (let g = 0.06; g < 0.95; g += 0.04) { const th = g * Math.PI / 2, v3 = dirAt(k, th), lat = Math.asin(v3.y) * 180 / Math.PI, lon = Math.atan2(-v3.z, v3.x) * 180 / Math.PI;
-          for (const z of id === 'slab' ? [900, 1150, 1400] : [2650]) {
-            const ok = id === 'africa' ? lon > -30 && lon < 70 && lat > -55 && lat < 40 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
+          for (const z of id === 'slab' ? [900, 1150, 1400] : [2600, 2750]) {
+            const ok = id === 'africa' ? lon > -20 && lon < 60 && lat > -55 && lat < 25 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
             if (!ok) continue; const v = dvsAt(T!, lat, lon, z);
-            if (id === 'slab' ? v > 0.9 && (!best || v > best.v) : v < -1.0 && (!best || v < best.v)) best = { v, k, th, z, lat, lon }; } }
+            if (id === 'slab' ? v > 0.9 && (!best || v > best.v) : v < -1.2 && (!best || v < best.v)) best = { v, k, th, z, lat, lon }; } }
         if (!best) { x.style.visibility = 'hidden'; return; }
-        const [tw, th2] = dims(x), p = at(best.k, rOf(best.z), best.th), x0 = p[0] - tw / 2, y0 = p[1] - th2 / 2, bb: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + tw + 2, y0 + th2 + 1];
+        // (the name stands on the mantle's side of the place, outwards from it, so a mass at the floor is not lettered over the core)
+        const [tw, th2] = dims(x), p = at(best.k, rOf(best.z), best.th), po = at(best.k, rOf(best.z - 300), best.th), ol = Math.hypot(po[0] - p[0], po[1] - p[1]) || 1;
+        const off = id === 'slab' ? 0 : Math.min(Math.abs((po[0] - p[0]) / ol) * tw / 2 + Math.abs((po[1] - p[1]) / ol) * th2 / 2 + 4, 90);
+        const x0 = p[0] + (po[0] - p[0]) / ol * off - tw / 2, y0 = p[1] + (po[1] - p[1]) / ol * off - th2 / 2, bb: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + tw + 2, y0 + th2 + 1];
         if (!free(bb)) { x.style.visibility = 'hidden'; return; }
         boxes.push(bb); x.style.visibility = 'visible'; x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
-        INS.masses.push({ id, dvs: +best.v.toFixed(2), lat: Math.round(best.lat), lon: Math.round(best.lon), z: best.z }); });
+        INS.masses.push({ id, dvs: +best.v.toFixed(2), lat: Math.round(best.lat), lon: Math.round(best.lon), z: best.z, x: Math.round(p[0]), y: Math.round(p[1]) }); });
       // the ruler: along the edge of the cut most nearly upright on the screen, its ticks on the face beside it that faces the reader more (the
       // shader draws the ticks: uRulF, uRulE), its numbers here, beside the ticks; the smaller numbers only where they have room
       let ru: [number, number, number] | null = null, sc = -1;   // (edge, face, which side of the face)

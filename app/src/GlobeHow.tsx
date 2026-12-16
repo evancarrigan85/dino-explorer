@@ -186,8 +186,10 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         detail down to about 1,000 km across, so a small plume or a thin slab does not show. Slower rock is usually warmer, faster rock colder, but
         not always: the two slow masses as big as continents at the mantle’s floor, under Africa and under the Pacific, may also be made of different
         rock ({cite(c.llsvp)}), and the fast slabs that sink through the mantle are old ocean floor ({cite(c.slabs)}). The colours are vik, one of
-        Fabio Crameri’s maps, chosen because equal steps of speed look equal and colour-blind readers see the same picture ({cite(c.colour)}); the
-        lines are every 1%. The crust’s own layers (sediments, upper, middle and lower crust) and the depth of the plates at each place come from
+        Fabio Crameri’s maps, chosen because equal steps of speed look equal and colour-blind readers see the same picture ({cite(c.colour)}). One
+        scale serves the whole mantle, darkest at 1½% either way: deep down most rock differs from the average by less than 1%, so the top of the
+        mantle, where it differs by up to 5%, runs off the ends of the scale. The lines are every ½%, the whole per cents darker, and where they
+        crowd closer than a few pixels the finer ones are left out. The crust’s own layers (sediments, upper, middle and lower crust) and the depth of the plates at each place come from
         LITHO1.0 ({cite(c.litho)}). The ruler along one edge counts true kilometres, wherever the stretch draws them. Before 2 million years ago the
         mantle of the past cannot be measured this way, so the cut goes back to the average Earth and the sketched crust. The light and shade on the
         faces and the rock’s fine grain are painted, to read as a cut block of rock: they are not measured.</p></>],
