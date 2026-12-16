@@ -52,7 +52,7 @@ if (want('ice')) for (const [k, at] of [['america', [55, -95]], ['europe', [57, 
 // (in the page) carry places of today to the moment (each tied to the plate block that existed then, as the globe ties a fossil site), find them on the screen, and read the globe's own land-and-sea frame there
 const PROBE = ({ pts, t }) => {
   const W = window.WorldMap, g = window.__globe3d, cv = document.querySelector('canvas.g3-canvas'), r = cv.getBoundingClientRect(), D = Math.PI / 180;
-  const cam = g.cam(), cl = Math.hypot(cam[0], cam[1], cam[2]), mask = g.landMask(), mw = Math.ceil(cv.width / 4), k = cv.height / r.height;
+  const cam = g.cam(), cl = Math.hypot(cam[0], cam[1], cam[2]), mask = g.landMask(true), mw = Math.ceil(cv.width / 4), k = cv.height / r.height;
   return pts.map(([lat, lon, extra]) => {
     const a = W.attach(lat, lon, t), ll = a && a.f >= 0 ? W.locate(a, t) : null; if (!ll) return { lat, lon, extra, on: false };
     const plon = ll[0], plat = ll[1], v = [Math.cos(plat * D) * Math.cos(plon * D), Math.sin(plat * D), -Math.cos(plat * D) * Math.sin(plon * D)];
@@ -97,7 +97,7 @@ async function main() {
     } else if (c.kind === 'coast') {
       await view(p, c.at, 1); const pts = []; for (let la = -78; la <= 78; la += 3) for (let lo = -180; lo < 180; lo += 3) pts.push([la, lo]);
       const res = await p.evaluate(PROBE, { pts, t: c.t }), names = await p.evaluate(NAMES); await clean(p, file + '.png');
-      const nm = await p.evaluate(({ names, t }) => { const g = window.__globe3d, cv = document.querySelector('canvas.g3-canvas'), r = cv.getBoundingClientRect(), k = cv.height / r.height, mask = g.landMask(), mw = Math.ceil(cv.width / 4);
+      const nm = await p.evaluate(({ names, t }) => { const g = window.__globe3d, cv = document.querySelector('canvas.g3-canvas'), r = cv.getBoundingClientRect(), k = cv.height / r.height, mask = g.landMask(true), mw = Math.ceil(cv.width / 4);
         const where = new Map(g.marks().where.map(([n, la, lo]) => [n, [la, lo]]));
         return names.map(n => { const bx = Math.floor((n.x - r.left) * k / 4), by = Math.floor((cv.height - 1 - (n.y - r.top) * k) / 4), w = where.get(n.text), gr = w ? g.ground(w[0], w[1]) : null;
           return { ...n, drawn: mask[by * mw + bx] || '-', h: gr ? gr.h : null }; }); }, { names, t: c.t });
@@ -137,7 +137,7 @@ function report(res, errs) {
   for (const f of res.facts.filter(f => !f.drawnOk)) console.log(`  · ${f.id}: ${f.what} — drawn ${f.drawn.join('/')}, the engine says ${f.engine.join('/')}, expected ${f.expect.join(' or ')}`);
   for (const l of res.lakes.filter(l => !l.ok)) console.log(`  · ${l.name}: ${l.why}`);
   for (const i of res.ice.filter(i => !i.ok)) console.log(`  · ${i.name}: the ice record says ${i.under ? 'under ice' : 'free of ice'}, drawn ${i.pale ? 'pale as ice' : 'as ground'}`);
-  for (const n of res.names.filter(n => !n.ok)) console.log(`  · the name “${n.text}” sits over ${n.drawn === 'l' ? 'land' : n.drawn === 's' ? 'sea' : 'nothing'}`);
+  for (const n of res.names.filter(n => !n.ok)) console.log(`  · the name “${n.text}” sits over ${n.drawn === 'l' ? 'land' : n.drawn === 'r' ? 'land the sea covered at times' : n.drawn === 's' ? 'sea' : 'nothing'}`);
   if (base) { for (const [k, v] of Object.entries(S)) if (base.summary[k] != null && v.value < base.summary[k] - 0.005) worse.push(`${k} ${base.summary[k]} → ${v.value}`);
     for (const f of res.facts) if (base.factsOk.includes(f.id) && !f.drawnOk) worse.push(`fact ${f.id} was drawn right, now is not`); }
   fs.appendFileSync(path.join(ROOT, 'tools/look/geo-history.jsonl'), JSON.stringify({ at: new Date().toISOString(), summary: Object.fromEntries(Object.entries(S).map(([k, v]) => [k, v.value])) }) + '\n');

@@ -68,12 +68,14 @@ interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: numb
 interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; b?: string; n: number; y: number; t: string; d: string }[] }
 const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
   superocean: [string, number, number][]; sparks: Spark[]; towns: [string, number, number][]; lakes: Record<string, Spark['papers']>;
-  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; land: Paper[]; pangaea: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[] } }; firsts: First[] };
+  climate: { temp: number[]; today: number; papers: { temp: Paper[]; sea: Paper[]; seas: Paper[]; time: Paper[]; land: Paper[]; pangaea: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[] } }; firsts: First[] };
 // the firsts and lasts of life (content/eras.json): when each first appears in the fossil record, or when a group that died out was last seen
 interface First { id: string; name: string; first?: number; last?: number; how: string; papers: Paper[] }
 // the climate of a moment, as the atlas map's cartouche gives it. Earth's average temperature, °C (null before 540 million years ago, where the curve
 // stops): the curve has one value a million years (Scotese et al. 2021), which hides the Ice Age's swings, so inside the Ice Age the cooling is worked
 // out from the sea level, about 6 °C colder than today when the sea was 125 m down
+// the papers of the sea at times: the coast maps that push the shore out to the sea's fossils, and the database of the fossils themselves
+const REACH_P = GLOBE.climate.papers.seas.filter(p => p.key === 'kocsis2021'), PBDB_P = GLOBE.climate.papers.seas.filter(p => p.key === 'peters2016pbdb');
 const tempAt = (t: number, sea: (t: number) => number) => { const C = GLOBE.climate; if (t > C.temp.length - 1) return null; if (t < 2.58) return C.today + 6.1 * sea(t) / 125;
   const i = Math.floor(t), k = t - i; return (C.temp[i] * (1 - k) + C.temp[Math.min(C.temp.length - 1, i + 1)] * k) / 10; };
 interface Clim { t: number; T: number | null; sl: number | null; share: { pct: number; high: number; today: number; map: number } | null }
@@ -178,7 +180,7 @@ interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: b
   beliefs: boolean; routes: boolean; works: boolean }
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
   cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null;
-  held?: { in: { name: string; color: string }[]; of: number } | null }
+  held?: { in: { name: string; color: string }[]; of: number } | null; reach?: { digs: number; kinds: string[] } | false | null }
 const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The continents and seas of the time'], ['places', 'Places', 'Painted places, eruptions and impacts'],
   ['life', 'Life', 'Where the animals of the moment were found'],
   ['empires', 'Empires', 'Kingdoms and empires of the last 5,000 years, sketched'], ['cities', 'Great cities', 'How many lived in them, 3700 BCE to 1975'],
@@ -344,6 +346,11 @@ function fillSeams(ws: Float32Array, es: Float32Array, hd: Float32Array, cd: Uin
     for (let j = 0; j < 3; j++) cd[k * 4 + j] = Math.round(cd[k * 4 + j] * (1 - f) + C[k * 3 + j] * f); }
   return got;
 }
+// how much the land the sea covered at times is drawn at a place of the moment (0 to 1), from the coast canvas's alpha (REACH_A)
+function reachAt(b: Built, lat: number, lon: number) {
+  if (!b.reach || !b.land) return 0; const cv = b.land.image as HTMLCanvasElement, x = ((Math.floor((lon + 180) / 360 * cv.width) % cv.width) + cv.width) % cv.width, y = Math.max(0, Math.min(cv.height - 1, Math.floor((90 - lat) / 180 * cv.height)));
+  return Math.max(0, Math.min(1, (255 - cv.getContext('2d')!.getImageData(x, y, 1, 1).data[3]) / 255 / REACH_A));
+}
 function evenPoles(cv: HTMLCanvasElement) {             // a canvas layer's rows within 1.5° of a pole, each made its own average
   const c = cv.getContext('2d')!, w = cv.width, k = Math.ceil(cv.height / 36);   // 5° from each pole, eased
   for (const top of [true, false]) { const y0 = top ? 0 : cv.height - k, d = c.getImageData(0, y0, w, k), a = d.data;
@@ -358,7 +365,7 @@ interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32
   finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
   caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; ith?: Float32Array | null; seams?: Uint8Array; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
   water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null; hist?: number;
-  deep?: { mask: Uint8Array; mapped: boolean }; atlas?: boolean; wlKm?: number }
+  deep?: { mask: Uint8Array; mapped: boolean }; atlas?: boolean; wlKm?: number; reach?: number }
 
 // the waterlines (as the atlas map draws them: fine lines following every coast out to sea, closer together near the shore) need, at each
 // point of the sea, how far it is to the nearest land. Worked out once a moment on the coast canvas (red: land), in km, with east–west steps
@@ -366,6 +373,9 @@ interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32
 // column, Meijster et al. 2000), and kept in its green channel as √(d / WL_MAX), finest near the shore. Land counts where the Ice Age's lower
 // sea left the shelf dry too (the heights, hd), so the lines start from the coast as drawn.
 const WL_MAX = 480;
+// how much of the coast canvas's alpha the land the sea covered at times takes away (the alpha left, 1 − REACH_A, is high enough that the
+// canvas's red, green and blue come back from the texture to within a step of what they were)
+const REACH_A = 0.25;
 function* waterDistJob(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048): Generator<void, void, void> {
   // (on a grid at most `most` wide — 20 km at the equator, finer than the lines are drawn — then laid into the coast canvas's green, scaled up
   // smoothly by the browser: the whole canvas read and written point by point cost four times as much)
@@ -603,7 +613,7 @@ function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = 
   // the coast exactly as the atlas map draws it (WorldMap.globeCoast), and how far each point of the sea lies from it (the waterlines)
   // (the map of the seas of the time is traced by the engine's worker meanwhile, W.seaWant: traced here it held the page 40–60 ms more)
   yield* waitFor(() => W.seaWant(t)); part('seas');
-  const coast = (yield* engineJob<HTMLCanvasElement>(W.globeCoastJob(t, mw, mw / 2))) as HTMLCanvasElement & { atlas: boolean }; part('coast'); yield* pause();
+  const coast = (yield* engineJob<HTMLCanvasElement>(W.globeCoastJob(t, mw, mw / 2))) as HTMLCanvasElement & { atlas: boolean; reach: HTMLCanvasElement | null }; part('coast'); yield* pause();
   // the empires and kingdoms of recorded history, washed onto the landscapes as the atlas map washes them (sketches, said on their cards)
   part('layers');
   const ith = L.ice ? yield* iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null; yield* pause(); const h = heightTex(hd, ith); part('ice'); yield* pause();
@@ -616,11 +626,14 @@ function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = 
   part('waters'); yield* pause();
   const water = wc ? tex(wc) : null; if (water) water.premultiplyAlpha = true;   // (premultiplied, so a thin river's edge fades to the ground, not to black)
   const wlw = mw >= 4096 ? 2048 : 1024; yield* waterDistJob(coast, t <= 3.6 && W.seaLevel(t) < -10 ? hd : null, wlw); part('wl'); yield* pause();
+  // the land the sea covered at times (the atlas map's wash and ripples, coast.reach), in the coast canvas's alpha: 1 elsewhere, 1 − REACH_A
+  // where it is whole (the texture is made from the colour as it was before, unpremultiplied, so red, green and blue come through unchanged)
+  if (coast.reach) { const C = coast.getContext('2d')!; C.globalCompositeOperation = 'destination-out'; C.globalAlpha = REACH_A; C.drawImage(coast.reach, 0, 0); C.globalAlpha = 1; C.globalCompositeOperation = 'source-over'; part('reach'); yield* pause(); }
   part('pw'); const land = tex(coast)!; part('pl'); const ice = tex(L.ice); part('pi'); const cover = tex(cov); part('pc');
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, seams, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
     caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land, ice, ith, cover, centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
-    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist, atlas: coast.atlas, wlKm: 40030 / wlw };
+    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist, atlas: coast.atlas, wlKm: 40030 / wlw, reach: coast.reach ? 1 : 0 };
 }
 
 const NOISE = `
@@ -733,7 +746,7 @@ uniform sampler2D uRel; uniform float uRelW0, uRelW1;
 uniform sampler2D uSat; uniform float uSatW0, uSatW1, uBathW0, uBathW1, uSatLod;
 uniform vec4 uLook; uniform float uRim;   // (the presentation's settings, LOOK0: the waterlines' ink, the relief's shading, the colours' strength, the exposure; the sky's haze at the rim)
 uniform sampler2D uW0, uW1; uniform float uHasW0, uHasW1, uWaters;
-uniform float uDpr, uWLkm; uniform vec3 uRelL;
+uniform float uDpr, uWLkm, uRch0, uRch1; uniform vec3 uRelL;
 uniform float uPaint, uPencil;   // the evidence lens: how much of what is painted is shown (1 all), how much of what is worked out from clues is pencil
 in vec3 vP; in vec3 vW;
 layout(location = 0) out vec4 o;
@@ -748,6 +761,29 @@ vec3 crisp(vec3 c, vec3 a, vec3 b, vec3 d, vec3 e, float nz) {
   k = lumC(e); if (k < l0) { lo = e; l0 = k; } if (k > h0) { hi = e; h0 = k; }
   float span = h0 - l0, f = (lc - l0) / max(span, 1e-4) + nz, w = clamp(fwidth(lc) / max(span, 1e-4) * 1.5, 0.13, 0.5);
   return mix(c, mix(lo, hi, smoothstep(0.5 - w, 0.5 + w, f)), smoothstep(0.02, 0.08, span) * (1.0 - smoothstep(0.3, 0.5, w)));
+}
+// the ripples of the sea at times, as the atlas map draws them (a tile 15 of its pixels by 10, three strokes 8 long that rise and fall 1.3):
+// how far q, in the tile's units, lies from the nearest stroke (its own rows, and the row above and below)
+float ripD(vec2 q) {
+  float d = 1e3;
+  for (int i = 0; i < 4; i++) {
+    float x0 = i == 0 || i == 3 ? 1.0 : 8.5, y0 = i == 0 ? 3.0 : i == 1 ? 8.0 : i == 2 ? -2.0 : 13.0;
+    float x = mod(q.x - x0, 15.0), ph = 0.7854 * min(x, 8.0), yc = y0 - 1.3 * sin(ph), sl = 1.0211 * cos(ph);
+    d = min(d, x > 8.0 ? length(vec2(min(x - 8.0, 15.0 - x), q.y - y0)) : abs(q.y - yc) * inversesqrt(1.0 + sl * sl));
+  }
+  return d;
+}
+// the ripples on the ground, about the atlas map's size on the screen at any distance: two sizes a power of two apart, each weighed by how
+// near it is to that size, so they neither swim nor pop as the globe comes closer; on the ground's own degrees (east–west by the latitude's
+// cosine), so they stay on the land as it turns. P: those degrees; dpp: degrees a CSS pixel
+float ripples(vec2 P, float dpp) {
+  float lv = log2(dpp), l0 = floor(lv), f = lv - l0, a = 0.0;
+  for (int i = 0; i < 2; i++) {
+    float S = exp2(l0 + float(i)) * 1.5;                // (degrees a unit of the tile: 0.75 to 3 CSS pixels)
+    float px = ripD(vec2(P.x / S, mod(P.y / S, 10.0))) * S / dpp;
+    a += (i == 0 ? 1.0 - f : f) * (1.0 - smoothstep(0.2, 1.1, px));   // (a stroke about a pixel wide)
+  }
+  return a;
 }
 void main() {
   vec3 p = normalize(vP); vec2 uv = uvOf(p);
@@ -945,6 +981,15 @@ void main() {
   vec4 pl = MIX2(texture(uPl0, uv), texture(uPl1, uv)); float cov = smoothstep(0.03, 0.12, max(pl.r, max(pl.g, pl.b))) * uPlates;
   vec3 tint = pl.rgb / max(0.05, max(pl.r, max(pl.g, pl.b))) * 0.72;
   ground = mix(ground, tint * 0.9, cov * 0.55); sea = mix(sea, tint * 0.5, cov * 0.45);
+  // the land the sea covered at times (Kocsis & Scotese 2021: the sea at its highest; and the spots where sea creatures' own fossils show a
+  // sea both maps leave dry), as the atlas map draws it, as the old sea charts drew ground the tide covers and uncovers: a watery wash and rows
+  // of little ripples, a pixel or so wide at any distance; not on the ice (the coast canvas's alpha, REACH_A, from the engine's coast)
+  float rch = clamp((1.0 - MIX2(uRch0 > 0.5 ? LTEX(uL0, uv).a : 1.0, uRch1 > 0.5 ? LTEX(uL1, uv).a : 1.0)) / ${REACH_A}, 0.0, 1.0) * land * (1.0 - ice), rip = 0.0;
+  if (rch > 0.003) {
+    rip = ripples(vec2((uv.x - 0.5) * 360.0 * cosl, (uv.y - 0.5) * 180.0), fp * 57.29578 * uDpr);
+    ground = mix(ground, vec3(0.435, 0.706, 0.776), 0.34 * rch);
+    ground = mix(ground, vec3(0.07, 0.34, 0.50), 0.57 * rch * rip);
+  }
   // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
   float veg = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0) * (1.0 - ice), sand = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r) * (1.0 - ice);
   // LIGHT, worked out as light (the colours above are chosen as they look, so they are turned into light first), then finished as film
@@ -1001,10 +1046,12 @@ void main() {
     vec3 penL = vec3(0.95, 0.93, 0.88) * tone * clamp(0.25 + 0.75 * shadeL, 0.3, 1.08) * (0.35 + 0.65 * day);
     float lines = clamp(lumC(sea) / max(lumC(sea0), 1e-3), 0.0, 1.0);
     vec3 penS = vec3(0.78, 0.83, 0.86) * mix(0.9, 1.0, smoothstep(0.25, 0.6, lumC(sea0))) * (0.45 + 0.55 * lines) * (0.35 + 0.65 * day);
+    penL = mix(penL, penL * vec3(0.88, 0.92, 0.95), 0.5 * rch) * (1.0 - 0.3 * rch * rip);   // (the sea at times: a cooler paper, its ripples in pencil)
     vec3 pen = mix(penS, penL, land);
     o.rgb = mix(o.rgb, pow(pen, vec3(1.0 / 1.12)), pk); }
   if (uLandOut > 0.5) o = vec4(vec3(step(0.5, land0)), 1.0);   // (for the checks: land white, sea black, landMask())
-  if (uLandOut > 1.5) o = vec4(clamp(groundB, 0.0, 1.0) * step(0.5, land0), 1.0);   // (and the ground's own colour before any light or layer's tint, belts())
+  if (uLandOut > 1.5 && uLandOut < 2.5) o = vec4(clamp(groundB, 0.0, 1.0) * step(0.5, land0), 1.0);   // (and the ground's own colour before any light or layer's tint, belts())
+  if (uLandOut > 2.5) o = vec4(step(0.5, land0), step(0.5, rch), 0.0, 1.0);   // (and the land the sea covered at times in green, landMask(true))
 }`;
 
 // where the chosen animal is known from (drawn after the ground, over it: the ground's own shader has no texture unit to spare): a soft area
@@ -1117,7 +1164,7 @@ export function Globe3D() {
       uHasW0: { value: 0 }, uHasW1: { value: 0 }, uWaters: { value: 1 }, uDpr: { value: 1 }, uWLkm: { value: 20 }, uRelL: { value: new THREE.Vector3(0, 1, 0) },
       uCaps0: { value: new THREE.Vector4() }, uCaps1: { value: new THREE.Vector4() },
       uHasI0: { value: 0 }, uHasI1: { value: 0 }, uHasV0: { value: 0 }, uHasV1: { value: 0 },
-      uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 },
+      uMask0: { value: 1 }, uMask1: { value: 1 }, uCell0: { value: 1 }, uCell1: { value: 1 }, uDrop0: { value: 0 }, uDrop1: { value: 0 }, uRch0: { value: 0 }, uRch1: { value: 0 },
       uMix: { value: 1 }, uExag: { value: EXAG }, uOct: { value: phone ? OCT_PHONE : OCT }, uCrisp: { value: 1 },
       uPl0: { value: blank as THREE.Texture }, uPl1: { value: blank as THREE.Texture }, uPlates: { value: 0 }, uIceOn: { value: 1 }, uDome: { value: 1 }, uPaint: { value: 1 }, uPencil: { value: 0 }, uSky: { value: 1 }, uLook: { value: new THREE.Vector4(LOOK0.wl, LOOK0.relief, LOOK0.sat, LOOK0.expo) }, uRim: { value: LOOK0.rim }, uDark: { value: 0 }, uLandOut: { value: 0 },
       uPick: { value: 0 }, uPickP: { value: new THREE.Vector3() }, uRel: { value: flat as THREE.Texture }, uRelW0: { value: 0 }, uRelW1: { value: 0 },
@@ -1507,7 +1554,7 @@ export function Globe3D() {
       s('uSatW').value = U.uSat.value === blank ? 0 : satWeight(b.t); s('uBathW').value = U.uSat.value === blank ? 0 : bathWeight(b.t);
       // (the coast is the atlas map's own when the map of the time is in it; until its traced seas are in, today's coast with the heights')
       slotK[k] = b.wlKm || 20; U.uWLkm.value = Math.max(slotK[0], slotK[1]);   // (the coarser of the two moments' distances)
-      s('uMask').value = b.atlas || b.t <= 405 || b.deep ? 1 : 0; s('uCell').value = !b.atlas && b.t >= 4 && !b.deep ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0;
+      s('uMask').value = b.atlas || b.t <= 405 || b.deep ? 1 : 0; s('uCell').value = !b.atlas && b.t >= 4 && !b.deep ? 1 : 0; s('uDrop').value = b.sl < -10 ? 1 : 0; s('uRch').value = b.reach || 0;
     };
     let W: Engine = null;
     let lastClim: Clim | null = null;
@@ -1592,6 +1639,7 @@ export function Globe3D() {
       const cm = v.length() * 6371 / 10, ang = Math.atan2(v.dot(east), v.dot(north)) * 180 / Math.PI;
       setInfo({ lat, lon, t: b.t, cell: i, today: [b.LA[i], b.LO[i]], e: b.E[i], unknown: !!b.U[i], fam: b.fam[i], cm, heading: cm < 0.05 ? null : COMPASS[((Math.round(ang / 45) % 8) + 8) % 8],
         finds: b.finds === undefined ? undefined : b.finds ? b.finds.get(i) || null : null, slice: b.slice, rocks: rocksNear(b, p), lake: L.waters && b.lakes.length ? W.lakeAt(lat, lon, b.t) : null,
+        reach: reachAt(b, lat, lon) >= 0.5 && b.E[i] >= 0 ? W.seaFossils(b.LA[i], b.LO[i], b.t) || false : null,
         held: L.empires && HIST.d && b.t <= HIST_T && b.E[i] >= 0 ? { of: HIST.d.empires.length,
           in: HIST.d.empires.filter(e => { const st = stageAt(e, yearOf(b.t)); return st && W.regionHas(st.polys, lat, lon); }).map(e => ({ name: e.name, color: e.color })) } : null });
     };
@@ -1746,9 +1794,12 @@ export function Globe3D() {
       patches: (k?: number) => { if (k !== undefined) { U.uCrisp.value = k; kick(100); } return U.uCrisp.value; },   // (the belts' patches: 1 as drawn, 0 off, 2 on the maps' own colours with no grain, for the check)
       // one frame drawn as the ground's own land and sea (land white, sea black) and read back, every fourth pixel each way: l land, s sea,
       // - not the Earth (to compare where the coast lies with the painted grain and without it)
-      landMask: () => { U.uLandOut.value = 1; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+      // the land the sea covered at times as drawn (0–1) at a place of the moment; with no place, whether this moment has any
+      reach: (lat?: number, lon?: number) => { if (!cur) return null; return lat == null || lon == null ? !!cur.reach : +reachAt(cur, lat, lon).toFixed(3); },
+      landMask: (reach = false) => { U.uLandOut.value = reach ? 3 : 1; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
         g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); kick(100); let o = '';
-        for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const i = (y * w + x) * 4; o += px[i + 3] < 200 ? '-' : px[i] > 127 ? 'l' : 's'; }
+        // (with reach, 'r' for the land the sea covered at times)
+        for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const i = (y * w + x) * 4; o += px[i + 3] < 200 ? '-' : px[i] > 127 ? (reach && px[i + 1] > 127 ? 'r' : 'l') : 's'; }
         return o; },
       // a place inland on the side facing the reader: of the land the maps put more than 300 m up, the cell with the most land within about
       // 4° (latitude, longitude at this moment), or null
@@ -1795,7 +1846,7 @@ export function Globe3D() {
   const chooseTruth = (v: boolean) => { setTruth(v); try { localStorage.setItem(TRUTH_KEY, v ? '1' : '0'); } catch { /* remembered on this device when it can be */ } };
   // “How this globe is made”: the whole account, or the part a “?” beside a thing opens (GlobeHow.tsx); a part opened from a card is read over it,
   // and closing it shows the card again
-  const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, found: GLOBE.climate.papers.found }), []);
+  const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found }), []);
   const openHow = (id: HowId) => setAbout(id);
   const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
   const togglePlayRef = useRef(togglePlay); togglePlayRef.current = togglePlay;
@@ -2119,6 +2170,9 @@ export function Globe3D() {
       : info.cell < 0 ? <p>Open ocean. The plate model carries the continents and the seas near them; the deep ocean floor here is not on this map.</p> : <dl>
         <dt>Where it lay<Q id="land" onOpen={openHow} /></dt><dd>{deg(info.lat, 'N', 'S')}, {deg(info.lon, 'E', 'W')}{info.today && info.t > 0.5 && <> · today this ground is at {deg(info.today[0], 'N', 'S')}, {deg(info.today[1], 'E', 'W')}{nearTown(info.today[0], info.today[1]) ? ' (' + nearTown(info.today[0], info.today[1]) + ')' : ''}</>}</dd>
         <dt>{info.e != null && info.e < 0 ? 'Depth' : 'Height'}<Q id="land" onOpen={openHow} /></dt><dd>{info.e == null || info.e !== info.e ? 'Not known' : info.unknown ? (info.e < 0 ? 'Sea, depth not known' : 'Land, height not known') : `${Math.abs(Math.round(info.e / 10) * 10).toLocaleString('en')} m ${info.e < 0 ? 'below' : 'above'} the sea of the time`}<small>Elevation maps, Scotese &amp; Wright 2018</small></dd>
+        {info.reach != null && <><dt>The sea at times<Q id="reach" onOpen={openHow} /></dt><dd>{info.reach
+          ? <>The maps of ancient coasts keep this ground dry, but {info.reach.digs === 1 ? 'a dig' : info.reach.digs + ' digs'} in the same square of the map, about 100 km across, in rocks of this age, held animals that live only in the sea: {info.reach.kinds.join('; ')}</>
+          : 'Dry land most of the time, but when the sea rose highest in these 5 million years it came over this ground'}<small>{info.reach ? 'Paleobiology Database' : 'Coast maps, Kocsis & Scotese 2021'}</small></dd></>}
         {info.lake && <><dt>Water<Q id="waters" onOpen={openHow} /></dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}</small></dd></>}
         {info.held && <><dt>Held by<Q id="empires" onOpen={openHow} /></dt><dd>{info.held.in.length ? info.held.in.map((h, j) => <span key={h.name}>{j ? ', ' : ''}<i className="g3-sw" style={{ background: h.color }} />{h.name}</span>)
           : `None of the ${info.held.of} empires and kingdoms on this atlas; other peoples and kingdoms lived here that it does not draw`}<small>A rough sketch of its lands at this date, not a surveyed border</small></dd></>}

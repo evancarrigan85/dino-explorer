@@ -29,54 +29,58 @@ def texture(img, x, y, r=4):
     if x < r or y < r or x >= w - r or y >= h - r: return None
     return float(img[y - r:y + r + 1, x - r:x + r + 1, 0].std())
 
+WORD = {'s': 'sea', 'l': 'land', 'r': 'reached'}
 man = json.load(open(sys.argv[1])); C = man['cases']; R = {'facts': [], 'coast': [], 'relief': [], 'layers': [], 'lakes': [], 'ice': [], 'names': []}
 
 # facts: what the globe draws at each of the fact's places (only places facing the reader count)
 for c in C.values():
     if c['kind'] != 'fact': continue
     f, pts = c['fact'], [p for p in c['pts'] if p.get('on')]
-    want = 's' if 'sea' in f['expect'] else 'l'
     drawn = [p['drawn'] for p in pts]; eng = [p['sea'] for p in pts]
     R['facts'].append({'id': f['id'], 'what': f['what'], 'expect': f['expect'], 'n': len(pts), 'drawn': drawn, 'engine': eng,
-        'drawnOk': len(pts) > 0 and all(d == want for d in drawn),
-        # (the globe draws land the sea reached at its highest as land; it agrees with its engine when sea is drawn as sea and the rest as land)
-        'agree': len(pts) > 0 and all((d == 's') == (e == 'sea') for d, e in zip(drawn, eng)),
+        # (drawn: 's' sea, 'l' land, 'r' the land the sea covered at times, the atlas map's ripples)
+        'drawnOk': len(pts) > 0 and all(WORD.get(d) in f['expect'] for d in drawn),
+        'agree': len(pts) > 0 and all(WORD.get(d) == e for d, e in zip(drawn, eng)),
         'engineOk': len(pts) > 0 and all(e in f['expect'] for e in eng),
         'reached': sum(e == 'reached' for e in eng)})
 
 # coast: every grid point that faces the reader, away from the coast (its four neighbours 3° away agree), drawn as the engine has it
 for c in C.values():
     if c['kind'] != 'coast': continue
-    truth = {}
+    truth, kind = {}, {}
     for p in c['pts']:
         if p['drawn'] == '-': continue
         if p.get('sea') == 'none': continue                                                          # (no map there then: today's ocean floor, not yet made)
-        if p.get('sea') is not None: truth[(p['lat'], p['lon'])] = p['sea'] in ('land', 'reached')   # (the maps of the time, as the atlas map draws them)
+        if p.get('sea') is not None: truth[(p['lat'], p['lon'])] = p['sea'] in ('land', 'reached'); kind[(p['lat'], p['lon'])] = p['sea']   # (the maps of the time, as the atlas map draws them)
         elif p.get('given') is not None: truth[(p['lat'], p['lon'])] = p['given'] >= 0.5          # (the coast the globe was given)
-    n = ok = landAsSea = seaAsLand = 0; img = L(c['png']); tex = {'high': [], 'low': []}
+    n = ok = landAsSea = seaAsLand = 0; img = L(c['png']); tex = {'high': [], 'low': []}; rq = {'reached': [0, 0], 'land': [0, 0]}
     for p in c['pts']:
         k = (p['lat'], p['lon'])
         if k not in truth or p['drawn'] == '-': continue
         nb = [truth.get((p['lat'] + a, ((p['lon'] + b + 180) % 360) - 180)) for a, b in ((3, 0), (-3, 0), (0, 3), (0, -3))]
         if any(v is None or v != truth[k] for v in nb): continue
-        n += 1; d = p['drawn'] == 'l'
+        n += 1; d = p['drawn'] in ('l', 'r')
         if d == truth[k]: ok += 1
+        # (the sea at times, where the engine and its four neighbours agree: drawn with the ripples where the engine says reached, and not on its dry land)
+        if kind.get(k) in rq and all(kind.get((p['lat'] + a, ((p['lon'] + b + 180) % 360) - 180)) == kind[k] for a, b in ((3, 0), (-3, 0), (0, 3), (0, -3))):
+            rq[kind[k]][0] += 1; rq[kind[k]][1] += (p['drawn'] == 'r') == (kind[k] == 'reached')
         elif truth[k]: landAsSea += 1
         else: seaAsLand += 1
         # relief: the picture's texture over the maps' mountains against over their plains, on land, away from the poles
-        if truth[k] and d and p.get('h') is not None and abs(p['plat']) <= 60:
+        # (ground drawn as itself: the ripples of the sea at times are a map symbol, not relief, so they count on neither side)
+        if truth[k] and p['drawn'] == 'l' and p.get('h') is not None and abs(p['plat']) <= 60:
             v = texture(img, p['x'], p['y'])
             if v is not None:
                 if p['h'] > 1500: tex['high'].append(v)
                 elif 0 <= p['h'] <= 400: tex['low'].append(v)
-    R['coast'].append({'id': c['id'], 't': c['t'], 'n': n, 'ok': ok, 'share': round(ok / n, 4) if n else None, 'landAsSea': landAsSea, 'seaAsLand': seaAsLand,
+    R['coast'].append({'id': c['id'], 't': c['t'], 'n': n, 'ok': ok, 'share': round(ok / n, 4) if n else None, 'landAsSea': landAsSea, 'seaAsLand': seaAsLand, 'reach': rq,
         'by': 'the maps of the time' if any(p.get('sea') is not None for p in c['pts']) else 'the coast the globe was given'})
     if len(tex['high']) >= 5 and len(tex['low']) >= 5:
         R['relief'].append({'id': c['id'], 't': c['t'], 'high': len(tex['high']), 'low': len(tex['low']),
             'ratio': round(float(np.median(tex['high']) / max(0.3, np.median(tex['low']))), 3)})
     for m in c.get('names', []):
         # (a continent's name over its own flooded shelf, less than 200 m down, is over its continent: Laurentia in the Ordovician)
-        ok = m['drawn'] == 's' if m['sea'] else (m['drawn'] == 'l' or (m.get('h') is not None and m['h'] > -200))
+        ok = m['drawn'] == 's' if m['sea'] else (m['drawn'] in ('l', 'r') or (m.get('h') is not None and m['h'] > -200))
         R['names'].append({'case': c['id'], 'text': m['text'], 'sea': m['sea'], 'drawn': m['drawn'], 'h': m.get('h'), 'ok': ok})
 
 # layers: a layer switched off and on again changes the Earth, visibly
@@ -124,6 +128,8 @@ S = {
   'factsAgree': {'value': share(R['facts'], 'agree'), 'say': 'of them, the share where the drawing agrees with its own engine'},
   'coast': {'value': round(sum(c['ok'] for c in co) / sum(c['n'] for c in co), 4) if co else None, 'say': 'grid points away from any coast drawn land or sea as the engine has them'},
   'coastWorst': {'value': min((c['share'] for c in co), default=None), 'say': 'the worst moment of those'},
+  'reach': {'value': round(sum(c['reach']['reached'][1] for c in co) / sum(c['reach']['reached'][0] for c in co), 4) if co and sum(c['reach']['reached'][0] for c in co) else None, 'say': 'of the land the sea covered at times (away from its edges), the share drawn with its ripples'},
+  'reachDry': {'value': round(sum(c['reach']['land'][1] for c in co) / sum(c['reach']['land'][0] for c in co), 4) if co and sum(c['reach']['land'][0] for c in co) else None, 'say': 'of the dry land beside it, the share drawn without them'},
   'relief': {'value': round(float(np.mean([r['ratio'] for r in R['relief']])), 3) if R['relief'] else None, 'say': 'texture over mountains against over plains (1 = no difference)'},
   'layers': {'value': share(R['layers'], 'visible'), 'say': 'of the feature layers, the share that visibly change the Earth when switched'},
   'lakes': {'value': share(R['lakes']), 'say': 'of the great lakes of today and the past, the share drawn as water at their middles'},

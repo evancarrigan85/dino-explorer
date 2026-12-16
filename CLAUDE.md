@@ -120,9 +120,9 @@ node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those d
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
-node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 23 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
-node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice]   # the geography eval: the living globe draws what its evidence holds (~25 min)
+node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view
@@ -476,6 +476,13 @@ builds, passes the checks and has been looked at.
   tenth); letting go at full speed within a few pixels of a painting, eruption or impact settles on it; a bubble names the moment, its period, the
   hour of Earth's history as one day (`dayClock`) and the painting near it (`painted/thumbs/`, from `tools/build_thumbs.py`; check.cjs holds each
   under 40 kB); what has not happened yet is dimmed; keys: ←/→, Shift for fine, Page Up/Down a chapter, Home/End.
+  **The names under the bar zoom it** (Evan, 16 Dec 2026, of the classic view's range chips: “select the different periods to quickly change the
+  range of the slider? That's convenient”): each is a button (`.ts-name`); a tap makes the bar that stretch (`path`, the zoom's levels; `partsOf`:
+  all of time → the six stretches → the Precambrian's eons, the Proterozoic's eras, the Paleozoic's and Mesozoic's periods, the Age of Mammals'
+  epochs, the Ice Age's and the Holocene's ages → a period's epochs, from `content/timescale.json`, the classic's `DIVS` exported, ICS 2024,
+  Cohen et al. 2013 cited in the bar's “?”); the zoom is a window on the same stretched bar (`uIn`/`tIn`), so it glides (the morph) and nothing
+  jumps; “‹” (`.ts-up`, its words where they leave every name room) goes back up, as does Escape; the moment stays if it lies inside, else goes
+  to the middle; moved outside by any other way, the bar zooms out until it fits; the true-scale bar is never zoomed; keys work inside a zoom.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
   life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
@@ -555,7 +562,15 @@ builds, passes the checks and has been looked at.
   ink line on the coast (from the field when far, the mask's own edge when close). **The light comes from just over the viewer's shoulder**
   (`uSun`, about 30° off the line of sight, so no night side) and the relief is shaded by a second light from the upper left (`uRelL`), as a
   printed map is, whichever way the globe turns; the sea is the atlas's steel blue, pale over the shelves. Hooks `coast(lat, lon)` (`atlas`,
-  `wlKm`, `km`), `light()` (the disc's 3 × 3 mean brightness, its box). **On a phone** nothing over the globe has a `backdrop-filter` (iOS Safari
+  `wlKm`, `km`), `light()` (the disc's 3 × 3 mean brightness, its box). **The sea at times** (16 Dec 2026, found by the geography eval:
+  Borealopelta, found in sea rocks, and the Gogo reef stood on dry land): the land the sea covered when it rose highest (Kocsis & Scotese 2021)
+  and the soft spots where sea creatures' own fossils show a sea both maps leave dry, as the atlas map draws them — a watery wash and rows of
+  little ripples, a pixel or so wide at any distance (`ripples`: two sizes a power of two apart, weighed by how near each is to the atlas
+  map's 15 × 10 px tile, on the ground's own degrees so they stay on the land as it turns; not on the ice; in pencil under the lens). The engine
+  draws it (`globeCoast`'s `.reach`, its `fossilAt(t, true)` spots stretched east–west by 1 / cos latitude); the globe takes `REACH_A` of the
+  coast canvas's alpha away there, after the waterlines, so no texture unit is spent (`uRch0/1`). The place card says so (“The sea at
+  times”, with the digs and kinds where fossils show it), and so does its “?” (`reach`). Hooks `reach(lat, lon)`, `landMask(true)` ('r').
+  **On a phone** nothing over the globe has a `backdrop-filter` (iOS Safari
   can paint ghosts where a blur sits over WebGL: Evan's screenshot showed a red swirl), the time panel is hidden with `visibility` under a card,
   and under 600 px the title and controls are compact, so the Earth is most of the width (about 340 px on a 430 × 740 screen, from 250).
   **Taste and presentation** (Evan, 15 Dec 2026: “I want the taste and presentation to be improved”; nothing removed, arranged better): the other
@@ -592,7 +607,8 @@ builds, passes the checks and has been looked at.
   mountains against their plains; three feature layers switched off and on (rivers and lakes, ice, relief: how much of the Earth each
   changes); ten great lakes of today and the past at their middles (drawn as water against their shores; the past ones' middles are the
   points of the engine's outlines farthest from their shores); ten places at the last glacial peak (pale as ice where `underIce` says so);
-  and the land's and seas' names over their own ground. `geo-baseline.json` ratchets the summary and every fact drawn right; `geo-history.jsonl`
+  and the land's and seas' names over their own ground; and the sea at times, drawn where the engine says the sea reached and not on its
+  dry land. `geo-baseline.json` ratchets the summary and every fact drawn right; `geo-history.jsonl`
   keeps runs; pictures in `~/.cache/before-us/look/<date>-geo`. Hook `colourAt(lat, lon)`: the colour drawn at a place of the moment.
   **The time dial** ends at today with nothing drawn past it, and
   fades its bands at an edge where they run on. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human

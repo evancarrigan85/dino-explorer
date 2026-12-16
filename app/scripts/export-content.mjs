@@ -113,6 +113,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   // (data_climate.js, Scotese et al. 2021), with the papers for it, for the sea level of the last 3.6 million years and for the seas over the continents
   const { TEMP_MA, TEMP_TODAY } = require(path.join(SRC, 'data_climate.js'));
   const climate = { temp: TEMP_MA, today: TEMP_TODAY, papers: { temp: papersOf('m:climate'), sea: papersOf('m:sealevel'), seas: papersOf('m:seas'),
+    // the time scale's names and dates (the timeline bar's zoom): the ICS chart
+    time: papersOf('m:time'),
     // the treeline's rule: Körner & Paulsen 2004 (the growing season's warmth), and why trees reach the poles in the warm ages
     land: papersOf('m:landcover').filter(p => ['korner2004', 'holland2003', 'spicer1990', 'rees2004'].includes(p.key)),
       pangaea: papersOf('m:landcover').filter(p => p.key === 'kutzbach1989'),
@@ -141,6 +143,9 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts }));
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
+  // the time scale's epochs and ages (rank 1 and 2; ICS 2024, as the classic timeline has them, data_time.js): the timeline bar zooms into them
+  const { DIVS } = require(path.join(SRC, 'data_time.js'));
+  fs.writeFileSync(path.join(OUT, 'timescale.json'), JSON.stringify(DIVS.map(([name, start, end, rank]) => ({ name, start, end, rank }))));
   console.log('content: the map engine (' + Math.round(bundle.length / 1024) + ' KB) and ' + periods.length + ' periods');
 }
 
