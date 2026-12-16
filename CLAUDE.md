@@ -468,7 +468,8 @@ builds, passes the checks and has been looked at.
   each pixel works out its true depth and its layer: the crust a sketch from the heights of the moment (`mohoAt`: ~7 km below the sea floor
   in the deep ocean, 35 km under land at sea level with a root 5× the land's height, Airy 1855, at most 75; before 540 Ma, PREM's 24.4), the rest
   PREM's average Earth (Dziewonski & Anderson 1981: the lid of the plates to 80 km, 400 and 670, the core at 2,891, the inner core at 5,149.5),
-  inked at each boundary; the colours are a key, said so. A slider from true scale (the crust a line a pixel or two thick, “thinner than the
+  inked at each boundary; the colours are a key, said so. Each layer is named along the most level run of its band on a face that is seen, never
+  over another name or a panel (a layer with no room goes unnamed). A slider from true scale (the crust a line a pixel or two thick, “thinner than the
   shell” of an egg; the card counts its pixels, `crustPx`) to “stretched to see” (knots `KT` → `KS`: the crust and plates several times thicker,
   the mantle a little thinner, the core true; `drawnOf`/`trueOf`; the card says how many times). The **inner core by age** (`innerAt`): drawn from
   540 Ma, hatched with a dashed edge 540–1,500 Ma where Biggin et al. 2015 and Bono et al. 2019 disagree, not drawn before. Cracks where the plates
@@ -611,7 +612,8 @@ builds, passes the checks and has been looked at.
   chroma), local contrast and sharpness, drift from the blessed picture (a 24 × 16 grid, ΔE) and sameness (four scenes drawn again from a fresh
   page: the globe's pixels identical, every name and panel in the same place). Each scene scores out of 100 against fixed targets (names 35,
   screen 25, land 40); `baseline.json` ratchets every measure (`--update` refuses if any got worse; `--bless` only after looking at the pictures
-  in `~/.cache/before-us/look/`); `history.jsonl` keeps every run's scores. The numbers are a guide, not taste. **The hill climb**
+  in `~/.cache/before-us/look/`; a run of some scenes, `--only`, changes only theirs; a scene without `sure` closes the lens a scene before it left
+  open); `history.jsonl` keeps every run's scores. The numbers are a guide, not taste. **The hill climb**
   (`climb.mjs`) moves only presentation settings, `LOOK0` in `Globe3D.tsx` through `__globe3d.tune()` (`LOOK0` holds the sky's glow, its haze
   over the rim, the waterlines' ink, the relief's shading, the colours' strength, the exposure and the Earth's size from which lesser names
   appear; the climb moves the last four, `KNOBS`, and leaves the sky and the waterlines to the eye, since the measures cannot judge them),
