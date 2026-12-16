@@ -5,9 +5,9 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[] }
+export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?'};
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -22,6 +22,13 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         of the time clearly disagree. Before 405 million years ago they are the maps’ own. They are inked as the map inks them, a fine dark line,
         and the sea beside them has the map’s <b>waterlines</b>: a few fine lines following every coast out to sea, closer together near the
         shore. Waterlines are an old mapmakers’ way of drawing water, not soundings: they say where the coast is, not how deep the sea was.</p></>],
+    ['reach', <><p><b>The sea at times.</b> The sea spread over the continents and drew back again many times. Land that the coast maps call dry, but
+        that the sea covered when it rose highest, has a watery wash and rows of little ripples, as old sea charts drew ground the tide covers and
+        uncovers, and as the atlas map draws it: published coast maps ({cite(c.reach)}) push the shore out to every fossil of a sea creature of
+        that age. Where sea creatures’ own fossils show a sea that both maps leave dry (a sea urchin or sea lily, a lamp shell, an ammonite, a
+        coral, a trilobite: the finds of the Paleobiology Database, {cite(c.pbdb)}), a soft spot of the same ripples lies round each square of
+        about 100 km that holds such a dig, fading out at its edge, because a dig shows the sea was there, not how far it reached. Each map stands for
+        5 million years, so the ripples say the sea reached this ground at some time in them, not that it was there at this moment.</p></>],
     ['ice', <><p>The Ice Age’s lower sea and ice sheets come from the same records as the map’s, and the polar caps of other ages are the map’s approximate extents.{' '}
         <b>At the end of the Ordovician</b>, about 445 million years ago, a great ice sheet lay over North Africa ({cite(c.hirn)}), and the stones the
         ice left lie across Gondwana, from the Sahara to Arabia and Brazil: so for that moment the ice on land reaches 40° from the equator, and

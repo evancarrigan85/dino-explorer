@@ -555,7 +555,15 @@ builds, passes the checks and has been looked at.
   ink line on the coast (from the field when far, the mask's own edge when close). **The light comes from just over the viewer's shoulder**
   (`uSun`, about 30° off the line of sight, so no night side) and the relief is shaded by a second light from the upper left (`uRelL`), as a
   printed map is, whichever way the globe turns; the sea is the atlas's steel blue, pale over the shelves. Hooks `coast(lat, lon)` (`atlas`,
-  `wlKm`, `km`), `light()` (the disc's 3 × 3 mean brightness, its box). **On a phone** nothing over the globe has a `backdrop-filter` (iOS Safari
+  `wlKm`, `km`), `light()` (the disc's 3 × 3 mean brightness, its box). **The sea at times** (16 Dec 2026, found by the geography eval:
+  Borealopelta, found in sea rocks, and the Gogo reef stood on dry land): the land the sea covered when it rose highest (Kocsis & Scotese 2021)
+  and the soft spots where sea creatures' own fossils show a sea both maps leave dry, as the atlas map draws them — a watery wash and rows of
+  little ripples, a pixel or so wide at any distance (`ripples`: two sizes a power of two apart, weighed by how near each is to the atlas
+  map's 15 × 10 px tile, on the ground's own degrees so they stay on the land as it turns; not on the ice; in pencil under the lens). The engine
+  draws it (`globeCoast`'s `.reach`, its `fossilAt(t, true)` spots stretched east–west by 1 / cos latitude); the globe takes `REACH_A` of the
+  coast canvas's alpha away there, after the waterlines, so no texture unit is spent (`uRch0/1`). The place card says so (“The sea at
+  times”, with the digs and kinds where fossils show it), and so does its “?” (`reach`). Hooks `reach(lat, lon)`, `landMask(true)` ('r').
+  **On a phone** nothing over the globe has a `backdrop-filter` (iOS Safari
   can paint ghosts where a blur sits over WebGL: Evan's screenshot showed a red swirl), the time panel is hidden with `visibility` under a card,
   and under 600 px the title and controls are compact, so the Earth is most of the width (about 340 px on a 430 × 740 screen, from 250).
   **Taste and presentation** (Evan, 15 Dec 2026: “I want the taste and presentation to be improved”; nothing removed, arranged better): the other
@@ -592,7 +600,8 @@ builds, passes the checks and has been looked at.
   mountains against their plains; three feature layers switched off and on (rivers and lakes, ice, relief: how much of the Earth each
   changes); ten great lakes of today and the past at their middles (drawn as water against their shores; the past ones' middles are the
   points of the engine's outlines farthest from their shores); ten places at the last glacial peak (pale as ice where `underIce` says so);
-  and the land's and seas' names over their own ground. `geo-baseline.json` ratchets the summary and every fact drawn right; `geo-history.jsonl`
+  and the land's and seas' names over their own ground; and the sea at times, drawn where the engine says the sea reached and not on its
+  dry land. `geo-baseline.json` ratchets the summary and every fact drawn right; `geo-history.jsonl`
   keeps runs; pictures in `~/.cache/before-us/look/<date>-geo`. Hook `colourAt(lat, lon)`: the colour drawn at a place of the moment.
   **The time dial** ends at today with nothing drawn past it, and
   fades its bands at an edge where they run on. **Life** (`app/src/GlobeLife.tsx`, data `app/public/data/life.json` from `export-content.mjs`: every animal card and the human

@@ -957,6 +957,21 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe 120 million years ago is drawn as the atlas map draws it: its coast agrees with the map’s sea and land, its waterlines lie at true distances from the coast, and it is lit evenly, with no night side',
         at.n > 500 && at.share > 0.96 && at.coast && at.coast.atlas && at.sea > 100 && at.far === 0 && at.band > 10 && at.max === 480 && at.even >= 0.6
         && /waterlines/.test(aAbout) && /over your shoulder/.test(aAbout), JSON.stringify(at)); }
+    // the land the sea covered at times (Kocsis & Scotese 2021, and the sea creatures' own fossils), drawn as the atlas map draws it: where the
+    // engine says the sea reached a place (away from the edges of that ground), the globe draws its wash and ripples there; on its dry land, not;
+    // a tap there says so, and today has none (the geography eval found Borealopelta, found in sea rocks, and the Gogo reef standing on dry land)
+    if (!mob) { const rc = await p.evaluate(() => { const W = window.WorldMap, g = window.__globe3d, t = 120; const n = { reached: 0, drawn: 0, land: 0, dry: 0 }; let pick = null;
+        for (let lat = -60; lat <= 75; lat += 2) for (let lon = -180; lon < 180; lon += 2) { const s = W.seaAt(lat, lon, t); if (s !== 'reached' && s !== 'land') continue;
+          if ([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([a, o]) => W.seaAt(lat + a, lon + o, t) !== s)) continue;
+          const ll = W.locate(W.attach(lat, lon, t), t); if (!ll) continue; const r = g.reach(ll[1], ll[0]);
+          if (s === 'reached') { n.reached++; if (r >= 0.5) { n.drawn++; if (!pick) pick = ll; } } else { n.land++; if (r < 0.5) n.dry++; } }
+        let mask = 0; if (pick) { const d = g.fitDist(); g.view(pick[1], pick[0], d * 0.6); g.bench(2); const m = g.landMask(true); for (const c of m) if (c === 'r') mask++; }
+        return { on: g.reach(), n, pick, mask }; });
+      let card = '';
+      if (rc.pick) { const xy = await p.evaluate(ll => { const s = window.__globe3d.screenOf(ll[1], ll[0]); return s ? [s[0], s[1]] : null; }, rc.pick);
+        if (xy) { await p.evaluate(xy => window.__globe3d.tapAt(xy[0], xy[1]), xy); await p.waitForTimeout(400); card = await p.locator('.g3-info').innerText().catch(() => ''); await p.locator('.g3-info .x').click().catch(() => {}); } }
+      ok('the living globe 120 million years ago draws the land the sea covered at times, as the atlas map does: its wash and ripples where the engine says the sea reached, not on the dry land beside it, and a tap there says so',
+        rc.on && rc.n.reached > 20 && rc.n.drawn / rc.n.reached > 0.9 && rc.n.land > 100 && rc.n.dry / rc.n.land > 0.97 && rc.mask > 20 && /The sea at times/.test(card), JSON.stringify(rc) + ' ' + card.slice(0, 200)); }
     // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
     // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million
     // years ago, in the warm Jurassic, the land poleward of 60° is forest, tundra only near the stones dropped by ice in north-east Siberia; 300

@@ -1837,16 +1837,16 @@ void main() {
   // Each such pixel is about 1° across; traced like the maps' own, one alone would shrink to a speck, so each is drawn as a spot
   // of its own about that size (fossilSpots, on the land like the maps' sea-at-times) with the shell at its middle when close.
   let fosMarks = 0;
-  function fossilAt(t) {                                // [x, y, radius in px] of each fossil pixel on screen now
+  function fossilAt(t, all) {                           // [x, y, radius in px] of each fossil pixel on screen now (all: wherever it lies, for the living globe)
     const m = SEA.fos && SEA.fos.get(seaStep(t)); if (!m) return [];
     const ll = SEA.fll || (SEA.fll = new Map()), out = [];
     for (const k of m.keys()) {
       const f = SEA.fam[k], M = f >= 0 && famRot(f, t); if (!M) continue;
       let q = ll.get(k); if (!q) { const a = terPixelLL(k); ll.set(k, q = [toXYZ(a[0], a[1]), toXYZ(a[0] + SPOT_DEG, a[1])]); }
       const at = v => { const X = M[0] * v[0] + M[1] * v[1] + M[2] * v[2], Y = M[3] * v[0] + M[4] * v[1] + M[5] * v[2], Z = M[6] * v[0] + M[7] * v[1] + M[8] * v[2];
-        return project([Math.atan2(Y, X) * R2D, Math.asin(Math.max(-1, Math.min(1, Z))) * R2D]); };
+        return (all ? proj : project)([Math.atan2(Y, X) * R2D, Math.asin(Math.max(-1, Math.min(1, Z))) * R2D]); };   // (all: the whole Earth, in whatever projection is swapped in)
       const p = at(q[0]), e = p && at(q[1]); if (!p || !e) continue;
-      const r = Math.hypot(e[0] - p[0], e[1] - p[1]); if (inView(p[0], p[1], -r)) out.push([p[0], p[1], r]);
+      const r = Math.hypot(e[0] - p[0], e[1] - p[1]); if (all || inView(p[0], p[1], -r)) out.push([p[0], p[1], r]);
     }
     return out;
   }
@@ -4023,7 +4023,7 @@ void main() {
     // the seas' outlines at the detail this width needs, one at a time (seaNow makes any missing in one go: 75 ms at 2,048 wide)
     for (const f of on(() => seaTodo(t))) { f(); yield; }
     // the seas of the time, and their land (L) carried now if it will be used, while the projection is this one
-    const sea = t <= MAXT ? on(() => { const o = seaNow(t); if (o && o.snap && (!o.hyb || t >= 23)) void o.L; return o; }) : null; yield;
+    const sea = t <= MAXT ? on(() => { const o = seaNow(t); if (o && o.snap) { if (!o.hyb || t >= 23) void o.L; void o.R; } return o; }) : null; yield;
     x.fillStyle = '#f00'; x.fill(lp); flush(x); yield;
     if (sea && sea.snap && sea.hyb) {
       atlas = true;
@@ -4047,7 +4047,23 @@ void main() {
       else { c.fillStyle = '#00f'; c.fillRect(0, 0, w, h); }
       c.globalCompositeOperation = 'source-over';
     }
-    cv.atlas = atlas; return cv;
+    // the land the sea covered at times, as this map draws it (Kocsis & Scotese's sea at its highest, and the spots where sea creatures' own
+    // fossils show a sea both maps leave dry, soft-edged: a dig shows the sea was there, not how far it reached), on the land as drawn, faded
+    // with the map of the time; white on its own canvas (.reach), which the living globe turns into the wash and ripples this map draws
+    let reach = null;
+    if (sea && sea.snap) {
+      reach = document.createElement('canvas'); reach.width = w; reach.height = h; const r = reach.getContext('2d');
+      r.globalAlpha = sea.k; r.fillStyle = '#fff'; r.fill(sea.R); flush(r); yield;
+      for (const [sx, sy, sr] of on(() => fossilAt(t, true))) {
+        const lat = 90 - sy / h * 180, k = 1 / Math.max(0.1, Math.cos(lat * D2R));   // (plate carrée stretches a spot east–west by 1 / cos(latitude))
+        for (const ox of [0, -w, w]) { const x0 = sx + ox; if (x0 + sr * k < 0 || x0 - sr * k > w) continue;
+          r.save(); r.translate(x0, sy); r.scale(k, 1);
+          const g = r.createRadialGradient(0, 0, 0, 0, 0, sr); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          r.fillStyle = g; r.beginPath(); r.arc(0, 0, sr, 0, 2 * Math.PI); r.fill(); r.restore(); }
+      }
+      r.globalAlpha = 1; r.globalCompositeOperation = 'destination-in'; r.drawImage(L, 0, 0); r.globalCompositeOperation = 'source-over'; flush(r); yield;
+    }
+    cv.atlas = atlas; cv.reach = reach; return cv;
   }
   Object.assign(api, {
     MAXT, TREES_MA, LANDPLANTS_MA, attach, locate, seaLevel,
@@ -4094,7 +4110,8 @@ void main() {
        on the plate model's blocks (draw() does the same). One opaque canvas in plate carrée (w × h, longitude −180° at the left):
        red, the land, its edge antialiased; blue, where the coast is the map of the time's and not today's, about a degree either
        side of it (the living globe paints small bays and headlands there, and says so); green is left for the globe's own use.
-       .atlas: whether the map of the time is in it (about 540 to 4 million years ago); before and after, today's coasts alone. */
+       .atlas: whether the map of the time is in it (about 540 to 4 million years ago); before and after, today's coasts alone.
+       .reach: where the land the sea covered at times lies (white, on its own canvas; null when there is none), as draw() washes it. */
     globeCoast(t, w, h) { const j = coastJob(t, w, h); let r; do r = j.next(); while (!r.done); return r.value; },
     /* globeCoastJob(t, w, h): the same, a piece at a time — a generator; at each yield the living globe may draw a frame (made in one go it
        held the page 120–230 ms, longer on a phone, at every step of ▶). The projection is swapped only inside a piece, so nothing that
