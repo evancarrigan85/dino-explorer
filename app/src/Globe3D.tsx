@@ -1538,7 +1538,7 @@ export function Globe3D() {
             if (!ok) continue; const v = dvsAt(T!, lat, lon, z);
             if (id === 'slab' ? v > 0.9 : v < -1.2) cands.push({ v, k, th, z, lat, lon }); } }
         cands.sort((a, b) => id === 'slab' ? b.v - a.v : a.v - b.v);
-        const sm = rpx < 260, text = sm ? short : long; if (x.textContent !== text) { x.textContent = text; x.classList.toggle('short', sm); x.dataset.w = ''; }
+        const sm = rpx < 200, text = sm ? short : long; if (x.textContent !== text) { x.textContent = text; x.classList.toggle('short', sm); x.dataset.w = ''; }
         const tried: number[][] = [];
         for (const best of cands) { if (tried.length >= 12) break;
           { const q = at(best.k, rOf(best.z), best.th); if (tried.some(o => Math.hypot(o[0] - q[0], o[1] - q[1]) < 18)) continue; tried.push(q); }   // (places spread out, not one spot tried twelve times)
