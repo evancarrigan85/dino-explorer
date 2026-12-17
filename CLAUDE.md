@@ -717,7 +717,7 @@ builds, passes the checks and has been looked at.
   empires' washes are drawn 2,048 wide (they are softened anyway), the coasts 4,096 on a desktop; a hand dragging the dial gets a quick moment
   at most every one and a half builds' time (`show(t, true)`), the full one when it lets go. An open card or list shares the screen: on a
   phone it takes the time panel's place at the bottom with a handle to raise it (`carded`, `sheet-up`, `.g3-grip`); on a wide screen the
-  globe slides into the space between the title's words and the card (`panel(on)`, `size()`); a panel or the screen changing size fits the whole
+  globe slides into the space between the title's words and the card (`panel(on)`, `size()`) — only words that are there: the opener, folded away at the first touch, and side moments that are hidden are not counted (counted, they left the Earth 70 px further under the card, the cut into it behind the card); a panel or the screen changing size fits the whole
   Earth again only if the reader was not closer in (`fitLen`: the evidence lens's bar, growing the time panel, had thrown a close view away). Test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`, `offset()` (the globe's
   shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),

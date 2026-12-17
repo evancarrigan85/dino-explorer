@@ -209,7 +209,7 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
     const lay = (up: string) => { const ok = new Set<number>(), at: Record<number, [number, number]> = {}, boxes: [number, number][] = up ? [[0, textW(up, up === '‹' ? 15.6 : 12) + 4]] : [];
       for (const i of order) { const [a, b] = box(i), [s0, s1] = span(parts[i]), mid = (s0 + s1) / 2 * w;
         for (let k = 0; k <= 12; k++) { const d = k % 2 ? (k + 1) / 2 : -k / 2, x = a + d, y = b + d;
-          if (x < 0 || y > w || mid < x + 3 || mid > y - 3) continue;
+          if (x < 0 || y > w || (k && (mid < x + 3 || mid > y - 3))) continue;   // (where it stands by rule it always may: the first and last names sit at the bar's ends, which on a wide bar is off their stretch's middle)
           if (boxes.every(([p, q]) => y + 6 <= p || x >= q + 6)) { boxes.push([x, y]); ok.add(i); at[i] = [x, y]; break; } } }
       return { ok, at, up }; };
     const full = upTo ? lay('‹ ' + upTo) : lay(''), bare = upTo ? lay('‹') : full;
