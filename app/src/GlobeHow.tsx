@@ -192,7 +192,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         crowd closer than a few pixels the finer ones are left out. The crust’s own layers (sediments, upper, middle and lower crust) and the depth of the plates at each place come from
         LITHO1.0 ({cite(c.litho)}). The ruler along one edge counts true kilometres, wherever the stretch draws them. Before 2 million years ago the
         mantle of the past cannot be measured this way, so the cut goes back to the average Earth and the sketched crust. The light and shade on the
-        faces and the rock’s fine grain are painted, to read as a cut block of rock: they are not measured.</p></>],
+        faces and the rock’s fine grain are painted, to read as a cut block of rock: they are not measured. Under “How sure are we?” the measured
+        view goes to pencil with the rest, its lines kept in graphite: it is measured, but from the way waves travel, and nobody has seen this rock.</p></>],
     ['bar', <><p><b>The timeline bar is stretched.</b> At one scale, the first four billion years would fill almost all of it and the last few thousand
         would be far thinner than a hair, so each great stretch of time has its own share of the bar: the time before the Cambrian, the Paleozoic,
         the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside each the scale is even, except the Ice Age, which widens

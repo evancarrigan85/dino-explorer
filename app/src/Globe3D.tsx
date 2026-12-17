@@ -1456,8 +1456,9 @@ export function Globe3D() {
     const layNames = LAYS.map(([id, text]) => { const x = document.createElement('span'); x.className = 'g3-lay'; x.dataset.id = id; x.textContent = text; layEl.appendChild(x); return x; });
     // today: the two great slow masses at the mantle's base and sinking old ocean floor, named where the cut shows them (the masses under the
     // name of the ground above them: Garnero et al. 2016; the slabs: van der Meer et al. 2018), and the ruler's numbers, in true km
-    const MASS: [string, string][] = [['africa', 'A slow mass the size of a continent, under Africa'], ['pacific', 'A slow mass the size of a continent, under the Pacific'],
-      ['slab', 'Fast, cold rock: old ocean floor, sinking']];
+    // (each with a shorter name for a small Earth on the screen, where the long one finds no room)
+    const MASS: [string, string, string][] = [['africa', 'A slow mass the size of a continent, under Africa', 'Slow mass under Africa'],
+      ['pacific', 'A slow mass the size of a continent, under the Pacific', 'Slow mass under the Pacific'], ['slab', 'Fast, cold rock: old ocean floor, sinking', 'Old ocean floor, sinking']];
     const massNames = MASS.map(([id, text]) => { const x = document.createElement('span'); x.className = 'g3-lay mass'; x.dataset.id = id; x.textContent = text; layEl.appendChild(x); return x; });
     const RUL = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000, 6000, R_KM];
     const rulNames = RUL.map(z => { const x = document.createElement('span'); x.className = 'g3-lay rul'; x.textContent = z === R_KM ? R_KM.toLocaleString('en') + ' km: the centre' : z.toLocaleString('en') + ' km'; layEl.appendChild(x); return x; });
@@ -1507,23 +1508,6 @@ export function Globe3D() {
           boxes.push(bb); x.style.visibility = 'visible'; INS.shown.push(id); x.classList.toggle('thin', thinCrust); x.classList.toggle('left', left);
           x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`; x.style.setProperty('--dot', thinCrust ? (left ? tw + 8 : -8) + 'px' : '0'); return; }
         hide(); });
-      // today: the great slow masses near the mantle's floor, and the fastest rock in the middle of the mantle, where the faces seen show them
-      const T = INSD.tomo, today = !!T && FU.uTomo.value >= 0.5;
-      const dirAt = (k: number, th: number) => Q.copy(N[(k + 1) % 3]).multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).normalize();
-      MASS.forEach(([id], j) => { const x = massNames[j]; let best: { v: number; k: number; th: number; z: number; lat: number; lon: number } | null = null;
-        if (today) for (const k of fs) for (let g = 0.06; g < 0.95; g += 0.04) { const th = g * Math.PI / 2, v3 = dirAt(k, th), lat = Math.asin(v3.y) * 180 / Math.PI, lon = Math.atan2(-v3.z, v3.x) * 180 / Math.PI;
-          for (const z of id === 'slab' ? [900, 1150, 1400] : [2600, 2750]) {
-            const ok = id === 'africa' ? lon > -20 && lon < 60 && lat > -55 && lat < 25 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
-            if (!ok) continue; const v = dvsAt(T!, lat, lon, z);
-            if (id === 'slab' ? v > 0.9 && (!best || v > best.v) : v < -1.2 && (!best || v < best.v)) best = { v, k, th, z, lat, lon }; } }
-        if (!best) { x.style.visibility = 'hidden'; return; }
-        // (the name stands on the mantle's side of the place, outwards from it, so a mass at the floor is not lettered over the core)
-        const [tw, th2] = dims(x), p = at(best.k, rOf(best.z), best.th), po = at(best.k, rOf(best.z - 300), best.th), ol = Math.hypot(po[0] - p[0], po[1] - p[1]) || 1;
-        const off = id === 'slab' ? 0 : Math.min(Math.abs((po[0] - p[0]) / ol) * tw / 2 + Math.abs((po[1] - p[1]) / ol) * th2 / 2 + 4, 90);
-        const x0 = p[0] + (po[0] - p[0]) / ol * off - tw / 2, y0 = p[1] + (po[1] - p[1]) / ol * off - th2 / 2, bb: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + tw + 2, y0 + th2 + 1];
-        if (!free(bb)) { x.style.visibility = 'hidden'; return; }
-        boxes.push(bb); x.style.visibility = 'visible'; x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
-        INS.masses.push({ id, dvs: +best.v.toFixed(2), lat: Math.round(best.lat), lon: Math.round(best.lon), z: best.z, x: Math.round(p[0]), y: Math.round(p[1]) }); });
       // the ruler: along the edge of the cut most nearly upright on the screen, its ticks on the face beside it that faces the reader more (the
       // shader draws the ticks: uRulF, uRulE), its numbers here, beside the ticks; the smaller numbers only where they have room
       let ru: [number, number, number] | null = null, sc = -1;   // (edge, face, which side of the face)
@@ -1541,6 +1525,29 @@ export function Globe3D() {
           const [p0, ux, uy] = tick(z), [tw] = dims(x), ax = p0[0] + ux * 17, ay = p0[1] + uy * 17, x0 = ux >= 0 ? ax : ax - tw, y0 = ay - 8;
           const bb: [number, number, number, number] = [x0 - 1, y0, x0 + tw + 1, y0 + 16]; if (!free(bb)) return hide();
           boxes.push(bb); x.style.visibility = 'visible'; x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`; INS.rulShown.push(z); }); }
+      // today: the great slow masses near the mantle's floor, and the fastest rock in the middle of the mantle, where the faces seen show them (after
+      // the ruler's numbers, which come first)
+      const T = INSD.tomo, today = !!T && FU.uTomo.value >= 0.5;
+      const dirAt = (k: number, th: number) => Q.copy(N[(k + 1) % 3]).multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).normalize();
+      // (the places that qualify, best first; the first of them with room for the name, the long one where the Earth is big enough, else the short)
+      const rpx = (() => { const a = at(k0, 1, 0); return Math.hypot(a[0] - mid[0], a[1] - mid[1]); })();
+      MASS.forEach(([id, long, short], j) => { const x = massNames[j], cands: { v: number; k: number; th: number; z: number; lat: number; lon: number }[] = [];
+        if (today) for (const k of fs) for (let g = 0.06; g < 0.95; g += 0.04) { const th = g * Math.PI / 2, v3 = dirAt(k, th), lat = Math.asin(v3.y) * 180 / Math.PI, lon = Math.atan2(-v3.z, v3.x) * 180 / Math.PI;
+          for (const z of id === 'slab' ? [900, 1150, 1400] : [2600, 2750]) {
+            const ok = id === 'africa' ? lon > -20 && lon < 60 && lat > -55 && lat < 25 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
+            if (!ok) continue; const v = dvsAt(T!, lat, lon, z);
+            if (id === 'slab' ? v > 0.9 : v < -1.2) cands.push({ v, k, th, z, lat, lon }); } }
+        cands.sort((a, b) => id === 'slab' ? b.v - a.v : a.v - b.v);
+        const text = rpx < 260 ? short : long; if (x.textContent !== text) { x.textContent = text; x.dataset.w = ''; }
+        for (const best of cands.slice(0, 8)) {
+          // (the name stands on the mantle's side of the place, outwards from it, so a mass at the floor is not lettered over the core)
+          const [tw, th2] = dims(x), p = at(best.k, rOf(best.z), best.th), po = at(best.k, rOf(best.z - 300), best.th), ol = Math.hypot(po[0] - p[0], po[1] - p[1]) || 1;
+          const off = id === 'slab' ? 0 : Math.min(Math.abs((po[0] - p[0]) / ol) * tw / 2 + Math.abs((po[1] - p[1]) / ol) * th2 / 2 + 4, 90);
+          const x0 = p[0] + (po[0] - p[0]) / ol * off - tw / 2, y0 = p[1] + (po[1] - p[1]) / ol * off - th2 / 2, bb: [number, number, number, number] = [x0 - 2, y0 - 1, x0 + tw + 2, y0 + th2 + 1];
+          if (!free(bb)) continue;
+          boxes.push(bb); x.style.visibility = 'visible'; x.style.transform = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
+          INS.masses.push({ id, dvs: +best.v.toFixed(2), lat: Math.round(best.lat), lon: Math.round(best.lon), z: best.z, x: Math.round(p[0]), y: Math.round(p[1]) }); return; }
+        x.style.visibility = 'hidden'; });
     };
     // (each mark's style is written only when it changes: a frame that moves the globe a little rewrites few of them)
     const vis = (m: Mark, on: boolean) => { const v = on ? 'visible' : 'hidden'; if (m.el.style.visibility !== v) m.el.style.visibility = v; };
