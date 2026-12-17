@@ -19,6 +19,7 @@ import { GlobeFind, type FindItem } from './GlobeFind';
 import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM, PREM, loadTomo, loadLitho, tomoWeight, dvsAt, lithoAt, partAt,
   type LayerId, type InsidePapers, type Here, type Tomo, type Litho } from './GlobeInside';
 import periodsJson from './content/periods.json';
+import { besideProbe } from './GlobeBeside';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
@@ -1941,6 +1942,7 @@ export function Globe3D() {
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
+      beside: () => besideProbe(),   // you beside them: what the open animal card drew to scale, and the numbers it came from (GlobeBeside.tsx)
       // beneath the ground: whether the cut is open, its stretch and picked layer, how thick the crust is drawn (px), the layers named, and where on the
       // screen (CSS px, from the canvas's corner) the middle of a layer lies on the face that faces the reader most, so a check can tap it
       inside: (id?: LayerId) => { const N = U.uN.value, f = camera.position.clone().normalize(); let k = 0; for (let i = 1; i < 3; i++) if (N[i].dot(f) > N[k].dot(f)) k = i;
@@ -2326,7 +2328,8 @@ export function Globe3D() {
     {top && top.k === 'card' && (() => { const tr = life && trees ? treeOf(top.x, trees, life) : null;
       return <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
         tree={tr} range={ranges ? ranges[top.x.id] || null : undefined} rangeKm={RANGE_KM} onTree={tr ? () => setLv(v => [...v, { k: 'tree', id: tr[0].id, sel: top.x.id }]) : undefined}
-        onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)} />; })()}
+        onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)}
+        help={<Q id="beside" onOpen={openHow} />} />; })()}
     {top && top.k === 'tree' && life && trees && trees.some(k => k.id === top.id) && <TreeView key={top.id} tree={trees.find(k => k.id === top.id)!} trees={trees} all={life} t={t} sel={top.sel}
       onTree={id => setLv(v => [...v.slice(0, -1), { k: 'tree', id, sel: top.sel }])} onPick={x => openLife(x)}
       onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} />}

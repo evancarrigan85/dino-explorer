@@ -5,8 +5,8 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure' | 'inside';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground'};
+export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'beside' | 'town' | 'light' | 'bar' | 'sure' | 'inside';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', beside: 'You beside them', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground'};
 export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[];
   tomo: Paper[]; litho: Paper[]; llsvp: Paper[]; colour: Paper[]; slabs: Paper[] }
 
@@ -168,6 +168,25 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         copy of the database keeps the first three kinds listed at each dig. So it misses some digs of an animal found with many others, and the
         card says how many.</p><p>
         The outlines are from PhyloPic, each credited on its card. Some are a relative’s, and the card says so.</p></>],
+    ['beside', <><p><b>The drawing</b> puts the animal beside a child, both at the same scale. Until you give a height the child is a 10-year-old,
+        about 140 cm tall. Tap “use my height” and type yours in centimetres: the child becomes you, and the sentence is worked out again.
+        <b> Your height stays on this device.</b> It is never sent anywhere. The atlas’s classic view reads the same number.</p><p>
+        <b>The size is the card’s own.</b> Its “Size” line is read once, when the atlas is built, and one measure is kept: the animal’s length,
+        its height, its height at the shoulder, its width or its wingspan, as the card says. A number in brackets is left out. So is the size
+        of a part, such as a skull, a tail or a tusk. Where the card gives a range, the drawing is at the largest and the sentence says “up to”.
+        Where the card says “perhaps”, so does the sentence.</p><p>
+        <b>The outline is laid to that size along the line of its body.</b> A long thin animal is measured along its own line, even when it is
+        drawn on a slant or with its head up. A stocky one is measured by the longer side of its picture. A height at the shoulder is laid to
+        the height of the outline’s back. All this is worked out from the picture, so it is close, not exact. An animal drawn bent is longer
+        than any straight line through it, so it comes out a little big. A relative’s outline has the relative’s shape, and the card says
+        whose it is.</p><p>
+        <b>What is not drawn.</b> A wingspan is a measured line: no free drawing shows the wings spread, and no outline is stretched to fit.
+        One of the human family is a line of its height: no outline of theirs is used until it has been checked against the bones. A coiled
+        snake, or an animal seen from the front, cannot be laid to a length. It gets the line too, and its picture stays small beside its
+        name. An animal under 30 cm is a small mark beside the child, and is drawn again, larger, and labelled so. A card with no length says
+        so and draws nothing to scale.</p><p>
+        <b>The sentence</b> is the animal’s size divided by your height, to the nearest half below three and the nearest whole after. Under
+        12 cm it says the animal would sit in your hand, as the classic view does.</p></>],
     ['town', <><p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. The plate model puts that ground
         somewhere every million years, measured against the deep Earth as the model sets it out. The distance the card gives adds up those steps, so
         it is the model’s.</p></>],

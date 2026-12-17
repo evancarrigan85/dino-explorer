@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { sizeOf, measures } from './size-of.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const SRC = path.join(ROOT, 'tools', 'source'), OUT = path.join(ROOT, 'app', 'src', 'content'), PUB = path.join(ROOT, 'app', 'public');
@@ -169,6 +170,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const silConst = name => { const i = silSrc.indexOf('const ' + name + ' = '); if (i < 0) return {}; const a = silSrc.indexOf('{', i); return JSON.parse(silSrc.slice(a, silSrc.indexOf(';\n', a))); };
   const SILI = silConst('SILI'), SILA = silConst('SILA'), rj = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
   const AGES = rj('pbdb_ages.json').cards, REC = rj('pbdb_record.json').cards;
+  const EXT = rj('sil_extent.json');   // each outline's own length in its pixels, along the line of its body (tools/build_sil_extent.py)
   const papers = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).sort((x, y) => x[1].year - y[1].year)
     .map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, j: r.journal, d: r.doi }));
   const life = [], problems = [], genOf = new Map();
@@ -178,6 +180,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       const x = { id: slug(c.name), n: c.name, e: c.emoji, t: c.t, g: c.g, c: c.c, d: c.diet, sz: c.size, hab: c.habitat, l: c.lived, f: c.fact, k: c.know, db: c.debate,
         tx: c.taxonomy, dis: c.discovery, s: c.sites, per: per.id };
       const a = SILA[c.name], i = a && SILI[a[0]]; if (i) x.p = [a[0], a[1], i[0], i[1], i[2], i[3], i[4], i[5]];   // picture, level (0 itself, 1 one of the group, 2 a relative), w, h, artist, licence, shows, PhyloPic id
+      if (i) { if (EXT[a[0]]) x.p.push(EXT[a[0]]); else problems.push(c.name + ': its outline has no measure (run tools/build_sil_extent.py)'); }   // p[8]: the outline's own length in pixels, upright or not, the ink's box, its back's height
       const r = AGES[c.name];
       if (r && !r[0].startsWith('!')) { x.pn = r[9]; const rec = REC[c.name]; if (rec && rec[0] > 0) x.r = [rec[0], rec[1], rec[2], rec[3], rec[4], r[1].split(' ')[0]];
         genOf.set(x.id, { g: [...new Set([r[0], r[1].split(' ')[0]])], t: c.t, of: rec ? rec[1] : 0 }); }   // its genus in the fossil database, as the build's date check found it (c.pg)
@@ -189,6 +192,16 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const { HOMININS } = require(path.join(SRC, 'data_hominins.js')), { HOMININ_LINEAGE } = require(path.join(SRC, 'data_class.js'));
   for (const h of HOMININS) life.push({ id: h.id, n: h.name, nick: h.nick, e: h.emoji, t: h.t, g: 'hominin', c: HOMININ_LINEAGE[h.group], d: h.diet, sz: h.height, hab: h.habitat, l: h.lived,
     f: h.fact, k: h.know, dis: h.discovery, s: h.sites, hom: true, refs: papers('h:' + h.id) });
+  // "You beside them" (the card's drawing to scale beside the reader, GlobeLife.tsx): the one size each drawing is laid out by, read here from the
+  // card's own words (size-of.mjs) so the app never parses free text — len (metres), lk (what it measures; none: long; 'w': a wingspan, which is drawn
+  // as a measured line and never by stretching an outline), lq (how the card hedges it). Never larger than the largest measure the card gives.
+  const sized = { long: 0, across: 0, wing: 0, tall: 0, shoulder: 0, family: 0, none: 0, outline: 0, line: 0 };
+  for (const x of life) { const e = x.p && x.p[8], hom = !!x.hom || x.g === 'hominin', r = sizeOf(x.sz, { hom, upright: !!e && e[1] === 1 });
+    if (!r) { sized.none++; continue; }
+    if (!(r.len > 0) || r.len > measures(x.sz).reduce((m, q) => Math.max(m, q.v), 0) + 1e-9) problems.push(x.n + ': a size to draw that its card does not give');
+    x.len = r.len; if (r.lk !== 'l') x.lk = r.lk; if (r.lq) x.lq = r.lq;
+    sized[hom ? 'family' : r.lk === 'w' ? 'wing' : r.lk === 't' ? 'tall' : r.lk === 's' ? 'shoulder' : r.lk === 'l' ? 'long' : 'across']++;
+    sized[e && e[0] > 0 && r.lk !== 'w' && !hom ? 'outline' : 'line']++; }
   const ids = new Set(); for (const x of life) { if (ids.has(x.id)) problems.push('two animals with the id ' + x.id); ids.add(x.id);
     for (const st of x.s || []) if (!(Math.abs(st[0]) <= 90 && Math.abs(st[1]) <= 180)) problems.push(x.n + ': a site with no place'); }
   // the climate rocks (tools/source/rocks-data.js, from Boucot, Chen & Scotese 2013 by tools/build_rocks.py): each row kind, lat/cell, lon/cell, from, to
@@ -267,6 +280,9 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   }
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
     + life.filter(x => x.refs.length).length + ' with verified papers');
+  console.log('content: you beside them, of ' + life.length + ' cards ' + (sized.long + sized.across) + ' give a length (' + sized.across + ' of them across, or a shell’s), ' + sized.wing + ' a wingspan, '
+    + (sized.tall + sized.shoulder + sized.family) + ' a height (' + sized.tall + ' tall, ' + sized.shoulder + ' at the shoulder, ' + sized.family + ' of the human family), ' + sized.none + ' nothing to draw to scale; '
+    + sized.outline + ' are drawn as an outline to scale, ' + sized.line + ' as a measured line');
 }
 
 // the great events, painted (tools/paint.py event / choose-event), each with its verified papers

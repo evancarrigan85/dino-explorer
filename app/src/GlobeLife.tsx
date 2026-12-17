@@ -6,12 +6,16 @@
 import { Fragment, useState, type ReactNode, type CSSProperties } from 'react';
 import { timeWords } from './Home';
 import { authors } from './cite';
+import { Beside, besideHasOutline } from './GlobeBeside';
 
 export interface Paper { key: string; a: string; b?: string; n: number; y: number; t: string; j: string; d: string }
 export interface Life {
   id: string; n: string; nick?: string; e: string; t: [number, number]; g: string; c: string; d: string; sz: string; hab?: string; l: string; f: string; k?: string; db?: string;
   tx?: string; dis?: string; s: [number, number, string][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
-  p?: [string, number, number, number, string, number, string, string];   // picture, level (0 the animal, 1 one of its group, 2 a relative), w, h, artist, licence, shows, PhyloPic id
+  p?: [string, number, number, number, string, number, string, string, [number, number, number, number, number, number, number]?];   // picture, level (0 the animal, 1 one of its group, 2 a relative), w, h, artist, licence, shows, PhyloPic id,
+                                                                        // and the outline's own measures (tools/build_sil_extent.py): its length in pixels along the line of its body (0: cannot be laid to a length), upright or not, its ink's box x, y, w, h, its back's height
+  len?: number; lk?: 'w' | 't' | 's' | 'a' | 'sh'; lq?: string;         // the one size its drawing is laid out by, from the card's own words (scripts/size-of.mjs): metres; what it measures (none: long; w: a wingspan);
+                                                                        // how the card hedges it (u up to, o or more, n under, p perhaps)
   r?: [number, number, string, number, number, string];                 // fossils, dig sites, who named it, oldest and youngest rocks (Ma), its genus there
 }
 let LIFE: Promise<Life[]> | null = null;
@@ -89,16 +93,16 @@ export function LifeList({ t, all, onPick, onClose, help }: { t: number; all: Li
   </aside>;
 }
 
-export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose }: { x: Life; t: number; tree?: [Tree, string] | null;
-  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void }) {
+export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose, help }: { x: Life; t: number; tree?: [Tree, string] | null;
+  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode }) {
   const path = pathOf(x), here = alive(x, t);
   const lv = x.p ? x.p[1] : 0;
   return <aside className="g3-info lf lf-card" aria-label={x.n}>
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
     {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
-    <div className="lf-hero"><Sil x={x} size={108} /></div>
-    <h2>{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
-    <div className="lf-chips"><span>{GROUP[x.g] || x.g}</span><span>{DIET[x.d] || x.d}</span>{x.per && !x.hom && <span>{x.per[0].toUpperCase() + x.per.slice(1)}</span>}</div>
+    <h2 className="lf-h2">{!besideHasOutline(x) && <Sil x={x} size={30} className="lf-h2sil" />}{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
+    <Beside key={x.id} x={x} help={help} />
+    <p className="lf-kind">{GROUP[x.g] || x.g}<i aria-hidden="true"> · </i>{DIET[x.d] || x.d}{x.per && !x.hom && <><i aria-hidden="true"> · </i>{x.per[0].toUpperCase() + x.per.slice(1)}</>}</p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
     <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
     <p>{x.f}</p>
