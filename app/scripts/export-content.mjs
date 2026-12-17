@@ -24,6 +24,7 @@ const check = id => { const a = REG[id], r = a.review; return {
   emotion: r.emotion, emotionNotes: r.emotion_notes, hard: a.hard || null }; };
 const withCheck = (id, obj) => obj && shown(id) ? { ...obj, check: check(id) } : null;
 const gated = [];
+let globeOut = null;   // what goes into globe.json (the living globe's names, sparks, towns, climate, firsts, insides, and the reader's own line)
 // the reconstruction brief of a site (content/briefs/): every decision, with the papers it rests on (verified, from refs.json)
 const briefOf = id => {
   const f = path.join(ROOT, 'content', 'briefs', id + '.json'); if (!fs.existsSync(f)) return null;
@@ -151,7 +152,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     tomo: ik(['ritsema2011']), litho: ik(['pasyanos2014']), llsvp: ik(['garnero2016']), colour: ik(['crameri2020']) } };
   { const miss = Object.entries(inside.papers).filter(([k, ps]) => !ps.length || (k === 'innerAge' && ps.length < 2)).map(([k]) => k);
     if (miss.length) { console.error('PROBLEMS: beneath the ground has no verified paper for: ' + miss.join(', ')); process.exit(1); } }
-  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts, inside }));
+  // (written further down, once the animal cards have their ids: the reader's own line names its stand-ins by them)
+  globeOut = { labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts, inside };
   const periods = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')).map(p => ({ id: p.id, name: p.name, start: p.start, end: p.end, color: p.color }));
   fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(periods));
   // the time scale's epochs and ages (rank 1 and 2; ICS 2024, as the classic timeline has them, data_time.js): the timeline bar zooms into them
@@ -195,7 +197,22 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const rs = fs.readFileSync(path.join(SRC, 'rocks-data.js'), 'utf8'), cell = +(/const ROCK_CELL = (\d+)/.exec(rs) || [])[1], ra = rs.indexOf('[', rs.indexOf('const ROCKS = '));
   const rows = JSON.parse(rs.slice(ra, rs.indexOf('];', ra) + 1)), rpap = papers('m:rocks');
   if (!cell || rows.length % 5 || !rpap.length) problems.push('the climate rocks: ' + (!cell ? 'no cell size' : rows.length % 5 ? 'rows not in fives' : 'no verified paper'));
+  // the reader's own line (“Your ancestor, then”; tools/source/data_you.js YOU_LINE): what the reader's ancestors were at each moment, in spans
+  // that cover all of Earth's history with no gap (4,567 million years ago to today; at a shared edge the older span holds, as on the classic
+  // page), each with the card that stands in for it (a close cousin, never the ancestor itself: the real ones are almost never found) by its
+  // id in life.json, and the verified papers of the line (j:you). A stand-in that names no card stops the build.
+  { const { YOU_LINE } = require(path.join(SRC, 'data_you.js')), ypap = papers('j:you');
+    const spans = YOU_LINE.map(y => { const id = y.hom || (y.like ? slug(y.like) : null);
+      if (id && !ids.has(id)) problems.push('the reader’s line: no card for the stand-in “' + (y.hom || y.like) + '” (' + y.from + '–' + y.to + ' million years ago)');
+      if (y.hom && !life.find(x => x.id === id && x.hom)) problems.push('the reader’s line: ' + y.hom + ' is not a card of the human family');
+      if (!y.what || !y.text || !(y.from > y.to) || !(y.at <= y.from && y.at >= y.to)) problems.push('the reader’s line: a span without its words or its time (' + y.from + '–' + y.to + ')');
+      return { from: y.from, to: y.to, at: y.at, what: y.what, text: y.text, id }; });
+    spans.forEach((y, i) => { if (y.from !== (i ? spans[i - 1].to : 4567)) problems.push('the reader’s line: a gap or an overlap at ' + y.from + ' million years ago'); });
+    if (!spans.length || spans[spans.length - 1].to !== 0) problems.push('the reader’s line does not reach today');
+    if (!ypap.length) problems.push('the reader’s line has no verified paper (j:you)');
+    globeOut.you = { spans, papers: ypap }; }
   if (problems.length) { console.error('PROBLEMS: ' + problems.join('; ')); process.exit(1); }
+  fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify(globeOut));
   fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'data', 'rocks.json'), JSON.stringify({ cell, rows, papers: rpap }));
   // recorded history (fetched by the living globe when it first reaches the last 5,700 years): the empires and kingdoms with their sketches by
   // date (data_history.js; a sketch holds from its year until the next one's, as on the atlas map) and the great cities' counts (cities-data.js:
