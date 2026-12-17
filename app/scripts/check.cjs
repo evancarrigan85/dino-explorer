@@ -1207,12 +1207,13 @@ srv.listen(0, '127.0.0.1', async () => {
         const x0 = cx, y0 = cy + (mob ? -20 : 0), a = g.under(x0, y0); ev('pointerdown', 1, x0, y0); let worst = 0;
         for (let k = 1; k <= 4; k++) { ev('pointermove', 1, x0 + 14 * k, y0 + 9 * k); await fr(); worst = Math.max(worst, deg(a, g.under(x0 + 14 * k, y0 + 9 * k))); }
         busy(260); ev('pointerup', 1, x0 + 56, y0 + 36); out.grab = +worst.toFixed(4); g.hand(true);
-        // and a flick glides on the way the hand went
-        const L = mob ? 80 : 150, xs = x0 + L / 2; ev('pointerdown', 1, xs, y0); for (let k = 1; k <= 10; k++) { busy(8); ev('pointermove', 1, xs - L / 10 * k, y0); }
+        // and a flick glides on the way the hand went (a gentle one: its whole glide, which a slow machine's frames may run to the end, keeps the point on
+        // the near side; with reduced motion north comes back at once, so the frames that relabel the compass are waited for)
+        const L = mob ? 60 : 100, xs = x0 + L / 2; ev('pointerdown', 1, xs, y0); for (let k = 1; k <= 10; k++) { busy(30); ev('pointermove', 1, xs - L / 10 * k, y0); }
         const q = g.under(xs - L, y0); ev('pointerup', 1, xs - L, y0); await fr(); await fr(); const s = q && g.screenOf(q[0], q[1]);
         out.flick = { q, s: s && s.map(Math.round), left: s ? xs - L - s[0] : null, drift: s ? Math.abs(s[1] - y0) : null }; g.hand(true);
         // the compass: north back up; then, north up and closer, the whole Earth back
-        const cb = document.querySelector('.g3-compass'); cb.click(); for (let i = 0; i < 40 && Math.abs(g.hand().roll) > 0.5; i++) await fr();
+        const cb = document.querySelector('.g3-compass'); cb.click(); for (let i = 0; i < 40 && Math.abs(g.hand().roll) > 0.5; i++) await fr(); await fr(); await fr();
         const h2 = g.hand(); out.north = { roll: h2.roll, label: h2.compass.label };
         g.view(20, 10, g.fitDist() * 0.6); await fr(); await fr(); out.closeLabel = g.hand().compass.label; cb.click(); for (let i = 0; i < 40 && g.dist() < g.fitDist() * 0.99; i++) await fr(); await fr();
         await wait(400); out.whole = { d: +g.dist().toFixed(3), fit: +g.fitDist().toFixed(3), label: g.hand().compass.label, shown: g.hand().compass.shown };
