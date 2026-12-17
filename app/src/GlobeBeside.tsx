@@ -112,7 +112,7 @@ export function figOf(x: Life, cm: number, u = 1): Fig | null {
       lead: [mx + mw + 3, mh / 2 + 1, ox - 5, Math.min(ih * ke, 26) / 2], larger: true, vert, outline };
   }
   const side = vert ? lab.length * ch + P(14) : 0, kidWm = you * KID, gap = Math.max(0.25, you * 0.2);
-  const mW = kidWm + gap + dw, mH = Math.max(you, dh), kw = (W - side - 2) / mW, k = Math.min(kw, (outline && mH * kw > AH ? AH_TALL : AH) / mH);   // (a tall outline gets a taller stage, so the child beside it is not a speck)
+  const mW = kidWm + gap + dw, mH = Math.max(you, dh), kw = (W - side - 2) / mW, k = Math.min(kw, (outline && dh > you && mH * kw > AH ? AH_TALL : AH) / mH);   // (an outline taller than the child gets a taller stage, so the child beside it is not a speck)
   const off = (W - side - 2 - mW * k) / 2, ax = off + (kidWm + gap) * k, ox = ax + (dw - iw) * k / 2;
   const line = vert ? { v: true, x: outline ? ox + iw * k + 8 : ax + 3, y: 0, len: L * k, lab, dx: 0, k }
     : { v: false, x: ax + (dw - L) * k / 2, y: outline ? ih * k + P(7) : you * k * 0.62, len: L * k, lab, dx: clamp(ax + dw * k / 2, lab.length, outline ? 0 : ax - 6), k };
@@ -131,6 +131,9 @@ function Kid({ style, label }: { style: CSSProperties; label: string }) {
     <path d="M43.5 39 51.5 17" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
   </svg>;
 }
+
+/** “10-year-old” is never broken at its hyphens at a line's end */
+const whole = (t: string): ReactNode[] => t.split(/(10-year-old(?:’s)?|ten-year-olds)/).map((w, i) => i % 2 ? <span key={i} className="bs-nb">{w}</span> : w);
 
 let LAST: Record<string, unknown> | null = null;
 /** for the checks: what was drawn and the numbers it came from, with the drawing's own boxes as the browser laid them out */
@@ -193,7 +196,7 @@ export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
       </form>
       : <div className="bs-you"><i className="bs-dot" aria-hidden="true" /><span className="bs-who">{who}</span><span aria-hidden="true"> · </span>
         <button className="link bs-change" onClick={() => setEdit(true)}>{me.set ? 'change' : 'use my height'}</button>{help}</div>}
-    <p className="bs-say"><b>{s.head}</b>: {s.cmp}.</p>
+    <p className="bs-say"><b>{s.head}</b>: {whole(s.cmp)}.</p>
     {notes.length > 0 && <p className="bs-note g3-note">{notes.map((n, i) => <span key={i}>{i > 0 ? ' ' : ''}{n}</span>)}</p>}
   </figure>;
 }
