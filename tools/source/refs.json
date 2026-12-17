@@ -13222,5 +13222,92 @@
 ],
 "first": "",
 "title_expected": "Young inner core inferred from Ediacaran ultra-low geomagnetic field intensity"
+},
+"ritsema2011": {
+"doi": "10.1111/j.1365-246x.2010.04884.x",
+"title": "S40RTS: a degree-40 shear-velocity model for the mantle from new Rayleigh wave dispersion, teleseismic traveltime and normal-mode splitting function measurements",
+"journal": "Geophysical Journal International",
+"year": 2011,
+"authors": [
+"Ritsema",
+"Deuss",
+"van Heijst",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "S40RTS: a degree-40 shear-velocity model for the mantle from new Rayleigh wave dispersion, teleseismic traveltime and normal-mode splitting function measurements"
+},
+"pasyanos2014": {
+"doi": "10.1002/2013jb010626",
+"title": "LITHO1.0: An updated crust and lithospheric model of the Earth",
+"journal": "Journal of Geophysical Research: Solid Earth",
+"year": 2014,
+"authors": [
+"Pasyanos",
+"Masters",
+"Laske",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "LITHO1.0: An updated crust and lithospheric model of the Earth"
+},
+"garnero2016": {
+"doi": "10.1038/ngeo2733",
+"title": "Continent-sized anomalous zones with low seismic velocity at the base of Earth's mantle",
+"journal": "Nature Geoscience",
+"year": 2016,
+"authors": [
+"Garnero",
+"McNamara",
+"Shim"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Continent-sized anomalous zones with low seismic velocity at the base of Earth's mantle"
+},
+"crameri2020": {
+"doi": "10.1038/s41467-020-19160-7",
+"title": "The misuse of colour in science communication",
+"journal": "Nature Communications",
+"year": 2020,
+"authors": [
+"Crameri",
+"Shephard",
+"Heron"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "The misuse of colour in science communication"
+},
+"vandermeer2018": {
+"doi": "10.1016/j.tecto.2017.10.004",
+"title": "Atlas of the underworld: Slab remnants in the mantle, their sinking history, and a new outlook on lower mantle viscosity",
+"journal": "Tectonophysics",
+"year": 2018,
+"authors": [
+"van der Meer",
+"van Hinsbergen",
+"Spakman"
+],
+"type": "journal-article",
+"targets": [
+"m:inside"
+],
+"first": "",
+"title_expected": "Atlas of the underworld: Slab remnants in the mantle, their sinking history, and a new outlook on lower mantle viscosity"
 }
 }

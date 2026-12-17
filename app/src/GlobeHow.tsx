@@ -7,7 +7,8 @@ import type { Paper } from './GlobeLife';
 
 export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure' | 'inside';
 export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground'};
-export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[] }
+export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[];
+  tomo: Paper[]; litho: Paper[]; llsvp: Paper[]; colour: Paper[]; slabs: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -202,7 +203,24 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         the core keeps its true size, and the card says how many times each is stretched. The colours are a key, as atlases colour a cut Earth.
         The layers are drawn as they are today at every moment, except the solid inner core, whose age is still argued ({cite(c.innerAge)}):
         drawn dashed where the two studies disagree, and not at all before both put its birth. With the Plates layer on, the plates’ shell is drawn
-        cracked where two of the plate model’s blocks meet at the rim; under the open ocean this globe has no plates’ edges to draw.</p></>],
+        cracked where two of the plate model’s blocks meet at the rim; under the open ocean this globe has no plates’ edges to draw.</p>
+        <p><b>Today, as measured.</b> For the last 2 million years (fading out by 10 million) the cut shows the insides as they have been measured.
+        The mantle is coloured by how fast earthquake waves cross it, against the average for its depth. That comes from S40RTS ({cite(c.tomo)}),
+        a model built from three kinds of record: Rayleigh waves, the travel times of waves through the Earth, and the ringing of the whole planet
+        after great earthquakes. Its detail goes down to about 1,000 km across, so a small plume or a thin slab does not show.</p><p>
+        Slower rock is usually warmer and faster rock colder, but not always. The two slow masses as big as continents at the mantle’s floor, under
+        Africa and under the Pacific, may also be made of different rock ({cite(c.llsvp)}). The fast slabs that sink through the mantle are old
+        ocean floor ({cite(c.slabs)}).</p><p>
+        The colours are vik, one of Fabio Crameri’s maps. It was chosen because equal steps of speed look equal, and colour-blind readers see the
+        same picture ({cite(c.colour)}). One scale serves the whole mantle, darkest at 1½% either way. Deep down most rock differs from the average
+        by less than 1%. The top of the mantle differs by up to 5%, so it runs off the ends of the scale. The lines are every ½%, the whole per
+        cents darker. Where they crowd closer than a few pixels the finer ones are left out.</p><p>
+        The crust’s own layers (sediments, upper, middle and lower crust) and the depth of the plates at each place come from LITHO1.0
+        ({cite(c.litho)}). The ruler along one edge counts true kilometres, wherever the stretch draws them.</p><p>
+        Before 2 million years ago the mantle of the past cannot be measured this way. So the cut goes back to the average Earth and the sketched
+        crust. The light and shade on the faces and the rock’s fine grain are painted, to read as a cut block of rock: they are not measured. Under
+        “How sure are we?” the measured view goes to pencil with the rest, its lines kept in graphite. It is measured, but from the way waves
+        travel, and nobody has seen this rock.</p></>],
     ['bar', <><p><b>The timeline bar is stretched.</b> At one scale, the first four billion years would fill almost all of it. The last few thousand
         years would be far thinner than a hair. So each great stretch of time has its own share of the bar: the time before the Cambrian, the
         Paleozoic, the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside each the scale is even. The Ice Age is the one

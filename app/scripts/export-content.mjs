@@ -90,7 +90,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     parts.join('\n;\n') + '\n;\n' + cr.slice(cr.indexOf('// ===='), cr.indexOf('if (typeof module')).trim() + '\n;\n' + rd('engine.js') + '\nwindow.WorldMap = WorldMap;\n';
   fs.mkdirSync(path.join(PUB, 'engine'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'engine', 'worldmap.js'), bundle);
   fs.mkdirSync(path.join(PUB, 'tiles'), { recursive: true });
-  for (const d of ['dem', 'coast', 'relief', 'fossils', 'sil']) { const l = path.join(PUB, 'tiles', d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(ROOT, 'tiles', d), l, 'dir'); }
+  for (const d of ['dem', 'coast', 'relief', 'fossils', 'sil', 'inside']) { const l = path.join(PUB, 'tiles', d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(ROOT, 'tiles', d), l, 'dir'); }
   // the globe's own words and marks, as the old page gives them to the engine: continents and oceans by time (data_periods.js), and
   // the eruptions and impacts (SPARKS, data_you.js), each with its timeline event's verified papers ("every glow is named")
   const { LABELS, OCEANS, SUPEROCEAN } = require(path.join(SRC, 'data_periods.js')), { SPARKS } = require(path.join(SRC, 'data_you.js'));
@@ -145,7 +145,10 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const ip = papersOf('m:inside'), ik = ks => ip.filter(p => ks.includes(p.key));
   const inside = { papers: { prem: ik(['dziewonski1981']), crust: ik(['mooney1998']), roots: ik(['airy1855']), shell: ik(['barrell1914']),
     moho: ik(['herak2007']), core: ik(['oldham1906']), liquid: ik(['jeffreys1926']), inner: ik(['kolblebert2001']),
-    innerAge: ik(['biggin2015', 'bono2019']), drill: ik(['kozlovsky1984']) } };
+    innerAge: ik(['biggin2015', 'bono2019']), drill: ik(['kozlovsky1984']), slabs: ik(['vandermeer2018']),
+    // today's insides as measured (tiles/inside, tools/build_mantle.py and build_litho.py): the mantle's fast and slow rock from earthquake waves,
+    // the crust's layers and the plates' depth, the two great slow masses at the mantle's base, and why the colours are the ones they are
+    tomo: ik(['ritsema2011']), litho: ik(['pasyanos2014']), llsvp: ik(['garnero2016']), colour: ik(['crameri2020']) } };
   { const miss = Object.entries(inside.papers).filter(([k, ps]) => !ps.length || (k === 'innerAge' && ps.length < 2)).map(([k]) => k);
     if (miss.length) { console.error('PROBLEMS: beneath the ground has no verified paper for: ' + miss.join(', ')); process.exit(1); } }
   fs.writeFileSync(path.join(OUT, 'globe.json'), JSON.stringify({ labels: LABELS, oceans: OCEANS, superocean: SUPEROCEAN, sparks, towns, lakes, climate, firsts, inside }));

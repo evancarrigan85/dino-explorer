@@ -211,6 +211,18 @@ Faces are a mesh of their own, so the ground's shader spends no texture unit. Tw
 **The hill climb's first run** (six scenes, 87.5 → 88.7) kept one step: the colours' strength 0.88 → 1, the palette's own; looked at side by side.
 Still open: the plates' cracks show only with the Plates layer on (the model's many small blocks drew cracks along every rim); a phone hides the
 tools under the card, so the layer is turned off by closing the card first.
+**Made rich, as measured** (Evan, 16 Dec: “The layers need a much richer generated result … cutting edge principles and methods”; branch
+`inside-rich`, not shipped). Today the cut shows the insides as seismologists image them, not only the average Earth: the mantle coloured by
+S40RTS (Ritsema et al. 2011; `tools/build_mantle.py` evaluates its spherical harmonics and radial splines as ASPECT does → `tiles/inside/mantle.bin`,
+251 kB, a 3D texture), in Crameri's vik (Crameri et al. 2020), red where earthquake waves are slower than average for their depth, blue where
+faster, one scale darkest at 1½%, lines every ½%; the two great slow masses under Africa and the Pacific (Garnero et al. 2016) and sinking slabs
+(van der Meer et al. 2018) named where a face shows them; the crust's own layers and the plates' floor from LITHO1.0 (Pasyanos et al. 2014;
+`tools/build_litho.py` → `tiles/inside/litho.bin`, 185 kB); a ruler of true km along one edge at any stretch; the faces lit as a cut block (shade
+in the inner corner and under the rim) with a painted grain, said so. It fades out between 2 and 10 Ma: the mantle of the past cannot be
+measured, so the cut goes back to PREM and the sketched crust, and says so. Under the lens it is all pencil (worked out from waves), contours in
+graphite. A tap says the speed there in words. Fixed on the way: the title's full-width boxes had pushed “Upper mantle” off a face (names now keep
+off the panels by the extent of their words), and a global `.bar` style had pulled the key's gradient to the top of the card. Five papers verified.
+Still open: S40RTS resolves ~1,000 km, so plumes and thin slabs do not show; a finer model (e.g. a regional one) would need its own licence check.
 
 **15 Dec 2026: smooth motion** (Evan: “The movement is choppy too”). Three causes, measured in headless Chromium (software drawing, so as
 relative costs only): every step of ▶ or the dial built its moment in one go on the page, 0.4–1.2 s (a few times that on a phone), and

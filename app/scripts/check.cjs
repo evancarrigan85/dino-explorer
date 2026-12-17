@@ -1035,10 +1035,48 @@ srv.listen(0, '127.0.0.1', async () => {
         const m = g.marks(), shown = new Set(m.shown), cutNames = m.where.filter(w => shown.has(w[0]) && inCut(w)).map(w => w[0]);
         return { I, core: I.at ? g.pixel(I.at[0], I.at[1]) : null, mantle: L.at ? g.pixel(L.at[0], L.at[1]) : null, cutNames,
           card: document.querySelector('.g3-inside')?.innerText || '', first: document.querySelector('.g3-inside h2')?.nextElementSibling?.className || '' }; });
-      ok(dev + ': the living globe opens beneath the ground from the Layers panel: a corner cut away, the outer core drawn orange and the mantle a deeper red where they are, no map name in the cut, and its card, the slider first',
-        st.I.on && st.I.cut === 1 && st.core && st.core[0] > 170 && st.core[0] > st.core[1] && st.core[1] > st.core[2] && st.mantle && st.mantle[0] > st.mantle[1] + 30 && st.mantle[0] < st.core[0]
+      ok(dev + ': the living globe opens beneath the ground from the Layers panel: a corner cut away, the outer core drawn orange where it is, no map name in the cut, and its card, the slider first',
+        st.I.on && st.I.cut === 1 && st.core && st.core[0] > 170 && st.core[0] > st.core[1] && st.core[1] > st.core[2] && st.mantle
           && !st.cutNames.length && /Beneath the ground/.test(st.card) && /earthquake waves/.test(st.card) && /Kozlovsky 1984/.test(st.card) && /Mohorovičić/.test(st.card) && /Lehmann/.test(st.card)
           && st.first === 'g3-stretch', JSON.stringify({ ...st, card: st.card.slice(0, 120) }));
+      // TODAY, AS MEASURED (Evan, 16 Dec 2026: “The layers need a much richer generated result”): the mantle in vik's colours from S40RTS, red where
+      // earthquake waves cross it slower than average for its depth, blue where faster; lines every ½%; a ruler of true km on one edge; the crust's
+      // layers and the plates' floor from LITHO1.0; a key in the card; a tap says the speed there in words
+      await p.waitForFunction(() => window.__globe3d.inside().tomo.loaded, null, { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(300);
+      const ms = await p.evaluate(() => { const g = window.__globe3d, I = g.inside(), k = I.face; let slow = null, fast = null;
+        for (let i = 2; i < 19; i++) for (const z of [900, 1400, 2000, 2600]) { const a = g.insideAt(k, i / 20 * Math.PI / 2, z); if (!a || a.dvs == null) continue;
+          if (!slow || a.dvs < slow.dvs) slow = a; if (!fast || a.dvs > fast.dvs) fast = a; }
+        return { tomo: I.tomo, ruler: I.ruler, face: k, slow, fast, cs: slow && g.pixel(slow.x, slow.y), cf: fast && g.pixel(fast.x, fast.y), key: !!document.querySelector('.g3-tomokey .g3-tomobar'),
+          legend: document.querySelector('.g3-tomokey')?.textContent || '' }; });
+      ok(dev + ': today the mantle is drawn as measured (S40RTS): its slowest rock in view drawn red, its fastest blue, a key in the card, and a ruler of true kilometres along one edge of the cut',
+        ms.tomo.loaded && ms.tomo.litho && ms.tomo.w === 1 && ms.slow && ms.slow.dvs < -0.4 && ms.cs && ms.cs[0] > ms.cs[2] + 25 && ms.fast && ms.fast.dvs > 0.3 && ms.cf && ms.cf[2] > ms.cf[0] + 10
+          && ms.key && /1½% faster/.test(ms.legend) && /Ritsema et al\. 2011/.test(ms.legend) && /Crameri et al\. 2020/.test(ms.legend) && ms.ruler.face >= 0 && ms.ruler.shown.length >= 2, JSON.stringify(ms));
+      // the lines: where the speed crosses a whole or half per cent along an arc near the mantle's floor, the drawing is darker than either side
+      const iso = await p.evaluate(() => { const g = window.__globe3d, k = g.inside().face, n = 90, pts = [], L = c => c ? 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] : 0, out = [];
+        for (let i = 0; i <= n; i++) pts.push(g.insideAt(k, (0.12 + 0.76 * i / n) * Math.PI / 2, 2650));
+        for (let i = 1; i <= n && out.length < 6; i++) { const a = pts[i - 1], b = pts[i]; if (!a || !b) continue;
+          for (const c of [-1.5, -1, -0.5, 0.5, 1, 1.5]) if ((a.dvs - c) * (b.dvs - c) < 0) { const f = (c - a.dvs) / (b.dvs - a.dvs), x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+            const l = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / l, uy = (b.y - a.y) / l, at = s => L(g.pixel(Math.round(x + ux * s), Math.round(y + uy * s)));
+            const dark = Math.min(at(-2), at(-1), at(0), at(1), at(2)), side = (at(-7) + at(7)) / 2; out.push({ c, drop: +(side - dark).toFixed(1) }); } }
+        return out; });
+      ok(dev + ': today the mantle carries lines every ½% faster or slower: where its speed crosses one, the drawing is darker than on either side',
+        iso.length >= 2 && iso.filter(o => o.drop > 6).length >= Math.ceil(iso.length / 2), JSON.stringify(iso));
+      // the two great slow masses named where the cut shows them, drawn red there: the globe turned until the cut shows each (and a little closer
+      // in where the whole Earth leaves a small screen's cut no room for the name)
+      const mass = async (id, views) => { for (const [la, lo] of views) for (const k of [1, 0.75]) {
+        await p.evaluate(a => { const g = window.__globe3d; g.view(a[0], a[1], g.fitDist() * a[2]); }, [la, lo, k]); await p.waitForTimeout(500);
+        const r = await p.evaluate(id => { const g = window.__globe3d, m = g.inside().masses.find(x => x.id === id); return { m, c: m && g.pixel(m.x, m.y),
+          el: [...document.querySelectorAll('.g3-lay.mass')].filter(x => x.style.visibility === 'visible').map(x => x.textContent) }; }, id);
+        if (r.m) return { ...r, view: [la, lo, k] }; } return { el: [] }; };
+      const ma = await mass('africa', [[20, -30], [-20, -50], [0, -50]]), mp = await mass('pacific', [[-10, 150], [40, 160], [40, 180], [20, 150]]);
+      ok(dev + ': the great slow masses at the mantle’s floor are named where the cut shows them, under Africa and under the Pacific, and drawn red there',
+        [ma, mp].every(mm => mm.m && mm.m.dvs < -1.2 && mm.c && mm.c[0] > mm.c[2] + 15 && mm.c[0] > mm.c[1]) && ma.el.some(t => /under Africa/.test(t)) && mp.el.some(t => /under the Pacific/.test(t)), JSON.stringify({ ma, mp }));
+      await p.evaluate(() => { const g = window.__globe3d; g.view(20, -30, g.fitDist()); }); await p.waitForTimeout(600);
+      // a tap on the slow rock: the card says, in words, how much slower than average for its depth, what that likely means, and how we know
+      if (ms.slow) await p.evaluate(a => window.__globe3d.tapAt(a.x, a.y), ms.slow); await p.waitForSelector('.g3-here', { timeout: 5000 }).catch(() => {});
+      const hr = await p.evaluate(() => document.querySelector('.g3-here')?.textContent || '');
+      ok(dev + ': a tap on today’s mantle says in words how much slower than average for its depth earthquake waves cross the rock there, what that likely means, and how we know (S40RTS, LITHO1.0)',
+        /slower than the average for its depth/.test(hr) && /likely warmer/.test(hr) && /S40RTS/.test(hr) && /LITHO1\.0/.test(hr) && /Moho/.test(hr), hr);
       // true scale and stretched: the crust's band on the screen, and the words for each
       const sc = await p.evaluate(async () => { const g = window.__globe3d, a = g.inside(), w0 = document.querySelector('.g3-stretch p').textContent;
         document.querySelector('.g3-inside .g3-sure-stops button:last-child').click(); await new Promise(r => setTimeout(r, 400)); g.bench(1);
@@ -1051,6 +1089,15 @@ srv.listen(0, '127.0.0.1', async () => {
       if (at) await p.evaluate(xy => window.__globe3d.tapAt(xy[0], xy[1]), at); await p.waitForFunction(() => window.__globe3d.inside().sel, null, { timeout: 5000 }).catch(() => {});
       const tp = await p.evaluate(() => ({ sel: window.__globe3d.inside().sel, on: document.querySelector('.g3-layerlist li.on')?.innerText || '', info: !!document.querySelector('.g3-info dl') }));
       ok(dev + ': a tap on the cut names the layer it lands on: the lower mantle, opened in the card with how we know, and no place card', tp.sel === 'lower' && /The lower mantle/.test(tp.on) && /How we know/.test(tp.on) && !tp.info, JSON.stringify(tp));
+      // 100 million years ago the mantle cannot be measured: the measured view fades out between 2 and 10 million years ago, and the cut is the
+      // average Earth's again (PREM's layers, the key's colours: the lower mantle a deep red), no slow masses named, no key to the speeds
+      { await p.evaluate(() => { location.hash = '#/globe3d/100'; }); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 100, null, { timeout: 240000 }).catch(() => {});
+        await p.waitForTimeout(400);
+        const past = await p.evaluate(() => { const g = window.__globe3d, I = g.inside(), a = g.insideAt(I.face, Math.PI / 4, 2000);
+          return { w: I.tomo.w, masses: I.masses.length, c: a && g.pixel(a.x, a.y), key: !!document.querySelector('.g3-tomokey'), here: !!document.querySelector('.g3-here'), ruler: I.ruler.shown.length }; });
+        ok(dev + ': 100 million years ago the mantle is not drawn as measured (it cannot be): no speeds, no slow masses named, no key to them; the average Earth’s lower mantle, a deep red, and the ruler stays',
+          past.w === 0 && !past.masses && !past.key && !past.here && past.c && past.c[0] > past.c[2] + 40 && past.c[0] > past.c[1] + 25 && past.ruler >= 2, JSON.stringify(past));
+        await p.evaluate(() => { location.hash = '#/globe3d/0'; }); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {}); }
       if (!mob) {
         // under the evidence lens all of it is pencil (it is all worked out); the inner core as its argued age allows; and off, the Earth is whole
         await p.click('.g3-surebtn'); await p.click('.g3-sure .g3-sure-stops button:last-child'); await p.waitForTimeout(500);

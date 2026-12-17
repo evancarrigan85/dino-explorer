@@ -783,3 +783,8 @@ airy1855 | Airy | 1855 | On the computation of the effect of the attraction of m
 barrell1914 | Barrell | 1914 | The strength of the Earth's crust | m:inside
 biggin2015 | Biggin | 2015 | Palaeomagnetic field intensity variations suggest Mesoproterozoic inner-core nucleation | m:inside
 bono2019 | Bono | 2019 | Young inner core inferred from Ediacaran ultra-low geomagnetic field intensity | m:inside
+ritsema2011 | Ritsema | 2011 | S40RTS: a degree-40 shear-velocity model for the mantle from new Rayleigh wave dispersion, teleseismic traveltime and normal-mode splitting function measurements | m:inside
+pasyanos2014 | Pasyanos | 2014 | LITHO1.0: An updated crust and lithospheric model of the Earth | m:inside
+garnero2016 | Garnero | 2016 | Continent-sized anomalous zones with low seismic velocity at the base of Earth's mantle | m:inside
+crameri2020 | Crameri | 2020 | The misuse of colour in science communication | m:inside
+vandermeer2018 | van der Meer | 2018 | Atlas of the underworld: Slab remnants in the mantle, their sinking history, and a new outlook on lower mantle viscosity | m:inside
