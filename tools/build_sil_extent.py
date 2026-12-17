@@ -47,6 +47,7 @@ PIN = {
     '5ebc3cb4': 'a conodont animal bent in an S',
     '5bdc480d': 'Torosaurus: seen at an angle from the front',
     '4b1f7a58': 'the pygmy giant panda: sitting up',
+    '33165df7': 'Prototaxites: pieces of the fossil as they were found, lying down, not a standing trunk',
 }
 LONG = 5.0   # a shape this many times more spread along its axis than across it has a line of its own
 

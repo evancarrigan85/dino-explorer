@@ -11,7 +11,7 @@
 // height: no outline of theirs has been checked against the bones yet. An outline that is curled or seen at an angle is not laid to a
 // length at all. A card with no usable length says so and draws nothing. The words are templates over the numbers: no chance, no text
 // written by a model, and the card's own hedge (“up to”, “perhaps”, “under”, “or more”) stays inside the sentence.
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
 import { silUrl, type Life } from './GlobeLife';
 
 const KEY = 'beforeus.height';                         // as ENTRY_H in the classic view: the two views share the reader's height
@@ -38,38 +38,43 @@ const FRACS: [number, string][] = [[1 / 3, 'a third'], [1 / 2, 'half'], [2 / 3, 
 const HAND = 0.12;                                     // the classic view's line: under 12 cm, “small enough to sit in your hand”
 
 export interface Said { head: string; cmp: string; n: number | null; how: 'of-you' | 'same' | 'part' | 'of-them' | 'hand' | 'times' | 'cm' }
-/** the one sentence: the card's size with the card's own hedge, then the comparison with the reader (or, until they give a height, a 10-year-old) */
+const isHom = (x: Life) => !!x.hom || x.g === 'hominin';
+/** the one sentence: the card's size with the card's own hedge, then the comparison with the reader (or, until they give a height, a 10-year-old).
+ *  `n` is the number the comparison says (how many of you, how many times, the fraction, the centimetres), for the checks to work out again */
 export function say(x: Life, cm: number, set: boolean): Said | null {
   const L = x.len || 0; if (!(L > 0)) return null;
-  const you = cm / 100, r = L / you, kind = x.lk || 'l', q = x.lq || '', hom = !!x.hom || x.g === 'hominin';
-  const lead = (q.includes('p') ? 'perhaps ' : '') + (q.includes('n') ? 'under' : q.includes('u') ? 'up to about' : 'about');
+  const you = cm / 100, r = L / you, kind = x.lk || 'l', q = x.lq || '', under = q.includes('n'), orMore = q.includes('o');
+  const lead = (q.includes('p') ? 'perhaps ' : '') + (under ? 'under' : q.includes('u') && !orMore ? 'up to about' : 'about');
   const dim = kind === 't' ? 'tall' : kind === 's' ? 'tall at the shoulder' : kind === 'a' ? 'across' : kind === 'w' ? 'from wingtip to wingtip' : 'long';
-  const body = (kind === 'sh' ? 'a shell ' : '') + lead + ' ' + sizeWords(L) + ' ' + dim + (q.includes('o') ? ' or more' : '');
-  const head = body[0].toUpperCase() + body.slice(1);
-  const under = q.includes('n'), more = q.includes('o') ? ', or more' : '';
+  const body = (kind === 'sh' ? 'a shell ' : '') + lead + ' ' + sizeWords(L) + ' ' + dim + (orMore ? ' or more' : '');
+  const head = body[0].toUpperCase() + body.slice(1), more = orMore ? ', or more' : '';
   const who = set ? 'you' : 'a 10-year-old', whose = set ? 'your' : 'a 10-year-old’s', tallAs = set ? 'you are tall' : 'a 10-year-old is tall';
   const frac = () => FRACS.reduce((a, b) => Math.abs(b[0] - r) < Math.abs(a[0] - r) ? b : a);
-  if (hom) {                                           // one of the human family beside the reader: the difference, in centimetres
+  // near the reader's own height: “about as … as” within 7%, else a little more or a little less
+  const near = (as: string, er: string) => Math.abs(r - 1) <= 0.07 ? `about as ${as} as` : r > 1 ? `a little ${er} than` : 'a little shorter than';
+  if (isHom(x)) {                                      // one of the human family beside the reader: the difference, in centimetres
     const d = Math.round(L * 100 - cm);
     return { head, how: 'cm', n: d, cmp: under ? (d <= 0 ? `shorter than ${who}` : `no more than ${d} cm taller than ${who}`)
       : Math.abs(d) < 3 ? `about as tall as ${who}` : `about ${Math.abs(d)} cm ${d > 0 ? 'taller' : 'shorter'} than ${who}` };
   }
   if (kind === 't' || kind === 's') {
     if (r >= 1.25) { const m = many(r); return { head, how: 'times', n: m.n, cmp: `${under ? 'less than' : 'about'} ${m.n === 2 ? 'twice' : m.w + ' times'} as tall as ${who}${more}` }; }
-    if (r >= 0.8) return { head, how: 'same', n: 1, cmp: under ? (L <= you ? `shorter than ${who}` : `about as tall as ${who}, or less`) : `about as tall as ${who}` };
+    if (r >= 0.8) return { head, how: 'same', n: 1, cmp: under ? (L <= you ? `shorter than ${who}` : `about as tall as ${who}, or less`) : `${near('tall', 'taller')} ${who}` };
     if (r >= 0.29) { const f = frac(); return { head, how: 'part', n: f[0], cmp: under ? `shorter than ${who}` : `about ${f[1]} as tall as ${who}` }; }
     const m = many(1 / r); return { head, how: 'of-them', n: m.n, cmp: `${set ? 'you are' : 'a 10-year-old is'} ${under ? 'more than' : 'about'} ${m.w} times as tall` };
   }
   const wide = kind === 'a' || kind === 'w';
-  if (r >= 1.25) { const m = many(r); return { head, how: 'of-you', n: m.n, cmp: `${under ? 'less than' : 'about'} ${m.w} ${set ? 'of you' : '10-year-olds'} lying head to toe${more}` }; }
-  if (r >= 0.8) return { head, how: 'same', n: 1, cmp: under ? (L <= you ? `shorter than ${tallAs}` : `about as ${wide ? 'wide' : 'long'} as ${tallAs}, or less`) : `about as ${wide ? 'wide' : 'long'} as ${tallAs}` };
+  if (r >= 1.25) { const m = many(r); return { head, how: 'of-you', n: m.n, cmp: `${under ? 'less than' : 'about'} ${m.w} ${set ? 'of you' : 'ten-year-olds'} lying head to toe${more}` }; }
+  if (r >= 0.8) return { head, how: 'same', n: 1, cmp: under ? (L <= you ? `shorter than ${tallAs}` : `about as ${wide ? 'wide' : 'long'} as ${tallAs}, or less`) : `${near(wide ? 'wide' : 'long', wide ? 'wider' : 'longer')} ${tallAs}` };
   if (r >= 0.29) { const f = frac(); return { head, how: 'part', n: f[0], cmp: under ? `shorter than ${tallAs}` : `about ${f[1]} as ${wide ? 'wide' : 'long'} as ${tallAs}` }; }
   if (L < HAND && L >= 0.01) return { head, how: 'hand', n: null, cmp: 'small enough to sit in your hand' };
   const m = many(1 / r); return { head, how: 'of-them', n: m.n, cmp: `${under ? 'more than' : 'about'} ${m.w} of them ${wide ? 'side by side' : 'end to end'} would reach ${whose} height` };
 }
 
-// ── the drawing: everything in the stage's own units (340 across), worked out from metres ──
-const W = 340, HEAD = 26, FOOT = 3, AH = 104, AH_TALL = 150, MINH = 46, KID = 0.4, SMALL = 0.3, MARK = 1.5, CH = 6.4;
+// ── the drawing: everything in the stage's own units (340 across), worked out from metres. Only the lettering is in screen pixels (12 px
+//    type does not shrink with a narrow card), so the room it needs is worked out from `u`, the screen pixels in one unit ──
+const W = 340, FOOT = 3, AH = 104, AH_TALL = 150, MINH = 46, KID = 0.4, SMALL = 0.3, MARK = 1.5;
+const CH = 6.7, LABEL = 20, TOP = 2, STAGE_MAX = 380;   // screen px: a letter of a label, the room a label takes above its line, the stage's top margin, its widest
 export interface Fig {
   mode: 'outline' | 'line' | 'small';
   SH: number; k: number;                               // the stage's height; units per metre (the child's scale)
@@ -81,34 +86,37 @@ export interface Fig {
   larger: boolean; vert: boolean; outline: boolean;
 }
 /** where everything goes. `out.k` and `line.k` are the scale each is drawn at: the child's own (`k`), except a small animal drawn again larger */
-export function figOf(x: Life, cm: number): Fig | null {
+export function figOf(x: Life, cm: number, u = 1): Fig | null {
   const L = x.len || 0; if (!(L > 0)) return null;
-  const you = cm / 100, kind = x.lk || 'l', hom = !!x.hom || x.g === 'hominin', e = x.p ? x.p[8] : undefined;
-  const outline = !!x.p && !!e && e[0] > 0 && kind !== 'w' && !hom;   // an outline that can be laid to this size
+  const you = cm / 100, kind = x.lk || 'l', e = x.p ? x.p[8] : undefined;
+  const outline = !!x.p && !!e && e[0] > 0 && kind !== 'w' && !isHom(x);   // an outline that can be laid to this size
   const vert = kind === 't' || kind === 's' || (outline && e![1] === 1);
   const lab = (kind === 'w' ? 'wingspan ' : kind === 's' ? 'shoulder ' : '') + sizeWords(L);
+  const P = (px: number) => px / u, ch = P(CH);        // screen pixels, and a letter, in units
   let s = 0, iw = 0, ih = 0;                           // metres per pixel of the outline; its ink's width and height in metres
   if (outline) { s = L / (kind === 't' ? e![5] : kind === 's' ? e![6] : e![0]); iw = e![4] * s; ih = e![5] * s; }
   const dw = outline ? (vert ? iw : Math.max(iw, L)) : vert ? 0 : L, dh = outline ? (vert ? Math.max(ih, L) : ih) : vert ? L : 0;
   const box = (k: number, x0: number) => ({ x: x0 - e![2] * s * k, w: x.p![2] * s * k, h: x.p![3] * s * k, b: FOOT - (x.p![3] - e![3] - e![5]) * s * k, k });
-  const clamp = (cx: number, chars: number, lo: number) => { const half = chars * CH / 2; return Math.max(lo + half, Math.min(W - half, cx)) - cx; };
+  const clamp = (cx: number, chars: number, lo: number) => { const half = chars * ch / 2; return Math.max(lo + half, Math.min(W - half, cx)) - cx; };
+  const high = (top: number) => P(TOP) + Math.max(MINH, top) + FOOT;   // the stage's height, from the highest thing on it
   if (L < SMALL) {
     // too small to see beside a child: a mark on the ground at the child's scale, and (with an outline) drawn again, larger, and said so
     const kh = 84, k = kh / you, kidW = you * KID * k, mx = kidW + 9, mw = Math.max(MARK, (vert ? 0 : L) * k), mh = Math.max(MARK, (vert ? L : 0) * k);
-    const SH = HEAD + kh + FOOT, mark = { x: mx, w: mw, h: mh, dot: L * k < MARK }, tag = 'drawn larger';
-    if (!outline) return { mode: 'small', SH, k, kid: { x: 0, w: kidW, h: kh }, mark: { ...mark, lab }, larger: false, vert, outline };
-    const side = vert ? Math.max(lab.length, tag.length) * CH + 14 : 0, x0 = mx + mw + 30, room = W - x0 - side - 2, ke = Math.min(room / dw, 62 / dh);
+    const mark = { x: mx, w: mw, h: mh, dot: L * k < MARK }, tag = 'drawn larger';
+    if (!outline) return { mode: 'small', SH: high(kh), k, kid: { x: 0, w: kidW, h: kh }, mark: { ...mark, lab }, larger: false, vert, outline };
+    const side = vert ? Math.max(lab.length, tag.length) * ch + P(14) : 0, x0 = mx + mw + 30, room = W - x0 - side - 2, ke = Math.min(room / dw, 62 / dh);
     const ax = x0 + (room - dw * ke) / 2, ox = ax + (dw - iw) * ke / 2;
     const line = vert ? { v: true, x: ox + iw * ke + 8, y: 0, len: L * ke, lab, tag, dx: 0, k: ke }
-      : { v: false, x: ax + (dw - L) * ke / 2, y: ih * ke + 7, len: L * ke, lab, tag, dx: clamp(ax + dw * ke / 2, lab.length + tag.length + 3, x0 - 24), k: ke };
-    return { mode: 'small', SH, k, kid: { x: 0, w: kidW, h: kh }, mark, out: box(ke, ox), line, lead: [mx + mw + 3, mh / 2 + 1, ox - 5, Math.min(ih * ke, 26) / 2], larger: true, vert, outline };
+      : { v: false, x: ax + (dw - L) * ke / 2, y: ih * ke + P(7), len: L * ke, lab, tag, dx: clamp(ax + dw * ke / 2, lab.length + tag.length + 3, x0 - 24), k: ke };
+    return { mode: 'small', SH: high(Math.max(kh, vert ? L * ke : line.y + P(LABEL))), k, kid: { x: 0, w: kidW, h: kh }, mark, out: box(ke, ox), line,
+      lead: [mx + mw + 3, mh / 2 + 1, ox - 5, Math.min(ih * ke, 26) / 2], larger: true, vert, outline };
   }
-  const side = vert ? lab.length * CH + 14 : 0, kidWm = you * KID, gap = Math.max(0.25, you * 0.2);
+  const side = vert ? lab.length * ch + P(14) : 0, kidWm = you * KID, gap = Math.max(0.25, you * 0.2);
   const mW = kidWm + gap + dw, mH = Math.max(you, dh), kw = (W - side - 2) / mW, k = Math.min(kw, (outline && mH * kw > AH ? AH_TALL : AH) / mH);   // (a tall outline gets a taller stage, so the child beside it is not a speck)
   const off = (W - side - 2 - mW * k) / 2, ax = off + (kidWm + gap) * k, ox = ax + (dw - iw) * k / 2;
   const line = vert ? { v: true, x: outline ? ox + iw * k + 8 : ax + 3, y: 0, len: L * k, lab, dx: 0, k }
-    : { v: false, x: ax + (dw - L) * k / 2, y: outline ? ih * k + 7 : you * k * 0.62, len: L * k, lab, dx: clamp(ax + dw * k / 2, lab.length, outline ? 0 : ax - 6), k };
-  return { mode: outline ? 'outline' : 'line', SH: HEAD + Math.max(MINH, mH * k) + FOOT, k, kid: { x: off, w: kidWm * k, h: you * k }, out: outline ? box(k, ox) : undefined, line,
+    : { v: false, x: ax + (dw - L) * k / 2, y: outline ? ih * k + P(7) : you * k * 0.62, len: L * k, lab, dx: clamp(ax + dw * k / 2, lab.length, outline ? 0 : ax - 6), k };
+  return { mode: outline ? 'outline' : 'line', SH: high(Math.max(mH * k, vert ? L * k : line.y + P(LABEL))), k, kid: { x: off, w: kidWm * k, h: you * k }, out: outline ? box(k, ox) : undefined, line,
     larger: false, vert, outline };
 }
 
@@ -136,41 +144,46 @@ export function besideProbe() {
 }
 
 export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
-  const [me, setMe] = useState(readerCm), [edit, setEdit] = useState(false), [bad, setBad] = useState(false), input = useRef<HTMLInputElement>(null);
+  const [me, setMe] = useState(readerCm), [edit, setEdit] = useState(false), [bad, setBad] = useState(false), [u, setU] = useState(1);
+  const input = useRef<HTMLInputElement>(null), fig = useRef<HTMLElement>(null);
   useEffect(() => { if (edit && input.current) { input.current.focus(); input.current.select(); } }, [edit]);
-  const f = figOf(x, me.cm), s = say(x, me.cm, me.set), lv = x.p ? x.p[1] : 0, kind = x.lk || 'l', hom = !!x.hom || x.g === 'hominin';
+  // the stage's width on this screen: the labels are 12 px whatever it is, so on a narrow card they need more of the stage
+  useLayoutEffect(() => { const el = fig.current; if (!el) return;
+    const fit = () => { const w = Math.min(el.clientWidth, STAGE_MAX); if (w > 0) setU(v => Math.abs(v - w / W) < 0.005 ? v : w / W); };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect(); }, []);
+  const f = figOf(x, me.cm, u), s = say(x, me.cm, me.set), lv = x.p ? x.p[1] : 0, kind = x.lk || 'l', hom = isHom(x);
   LAST = { id: x.id, len: x.len ?? null, lk: kind, lq: x.lq || '', cm: me.cm, set: me.set, mode: f ? f.mode : 'none', m: f ? W / f.k : null, larger: !!f && f.larger, vert: !!f && f.vert,
-    n: s ? s.n : null, how: s ? s.how : null, level: x.p ? lv : null, pic: x.p ? [x.p[2], x.p[3], x.p[8]] : null, outK: f && f.out ? f.out.k : null, lineK: f && f.line ? f.line.k : null, units: W };
-  if (!f || !s) return <figure className="bs bs-none" data-mode="none"><p className="bs-say">No length is known well enough to draw it to scale.</p></figure>;
-  const px = (u: number) => (u / W * 100).toFixed(3) + '%', py = (u: number) => (u / f.SH * 100).toFixed(3) + '%';
+    n: s ? s.n : null, how: s ? s.how : null, level: x.p ? lv : null, pic: x.p ? [x.p[2], x.p[3], x.p[8]] : null, outK: f && f.out ? f.out.k : null, lineK: f && f.line ? f.line.k : null, units: W, u };
+  if (!f || !s) return <figure className="bs bs-none" data-mode="none" ref={fig}><p className="bs-say">No length is known well enough to draw it to scale.</p></figure>;
+  const px = (v: number) => (v / W * 100).toFixed(3) + '%', py = (v: number) => (v / f.SH * 100).toFixed(3) + '%';
   const save = (ev: FormEvent) => { ev.preventDefault(); const raw = input.current ? input.current.value.trim() : '', v = Math.round(+raw);
     if (!raw) { keep(null); setMe({ cm: YOU_DEFAULT, set: false }); setEdit(false); setBad(false); return; }
     if (!(v >= YOU_MIN && v <= YOU_MAX)) { setBad(true); return; }
     keep(v); setMe({ cm: v, set: true }); setEdit(false); setBad(false); };
-  const who = me.set ? `you, ${me.cm} cm` : `a 10-year-old, about ${YOU_DEFAULT} cm`;
-  const u = x.p && f.out ? silUrl(x.p[0]) : '';
-  // what the drawing is, in a line or two right under it: whose outline, what the line measures, what is not to scale
+  const who = me.set ? `you, ${me.cm} cm` : `a 10-year-old, about ${YOU_DEFAULT} cm`, beside = me.set ? 'you' : 'a child';
+  const mask = x.p && f.out ? silUrl(x.p[0]) : '';
+  // what the drawing is, in a line or two right under it: whose outline and who drew it, what the line measures, what is not to scale
   const notes: ReactNode[] = [];
   if (f.out && lv === 2) notes.push(<>The outline is a relative’s, <i>{x.p![6]}</i>, laid to this size.</>);
   else if (f.out && lv === 1) notes.push(<>The outline is one of the group, <i>{x.p![6]}</i>.</>);
   if (kind === 'w') notes.push(<>The line is its wingspan. No free drawing shows its wings spread, so no outline is stretched to fit.</>);
   else if (hom) notes.push(<>The line is its height. The human family has no outlines here yet: each must first be checked against the bones.</>);
-  else if (kind === 's') notes.push(f.out ? <>The line is the height of its shoulder; its head stood above that.</> : <>The line is the height of its shoulder.</>);
-  else if (!f.out && x.p) notes.push(<>{f.mode === 'small' ? 'Its outline is curled or turned, so it is not drawn to scale.' : `The line is its ${kind === 't' ? 'height' : 'length'}. Its outline is curled or turned, so it is not laid to the line.`}</>);
+  else if (kind === 's') notes.push(<>The line is the height of its shoulder.</>);
+  else if (!f.out && x.p) notes.push(<>{f.mode === 'small' ? 'Its outline cannot be measured in a straight line, so it is not drawn to scale.' : `The line is its ${kind === 't' ? 'height' : 'length'}. Its outline cannot be measured in a straight line, so it is not laid to the line.`}</>);
   else if (!f.out) notes.push(<>{f.mode === 'small' ? 'There is no free outline of it yet.' : `The line is its ${kind === 't' ? 'height' : kind === 'a' ? 'width' : 'length'}: there is no free outline of it yet.`}</>);
-  if (f.mode === 'small') notes.push(f.mark && f.mark.dot ? <>Beside {me.set ? 'you' : 'a child'} it would be smaller than the dot{f.larger ? ', so it is drawn again, larger' : ''}.</>
-    : f.larger ? <>The small mark is its size beside {me.set ? 'you' : 'a child'}; it is drawn again, larger, to show its shape.</> : <>The small mark is its size beside {me.set ? 'you' : 'a child'}.</>);
-  else if ((x.lq || '').includes('u') && f.out) notes.push(<>Drawn at the largest size the card gives.</>);
-  return <figure className="bs" data-mode={f.mode}>
+  if (f.mode === 'small') notes.push(f.mark && f.mark.dot ? <>Beside {beside} it would be smaller than the dot{f.larger ? ', so it is drawn again, larger' : ''}.</>
+    : f.larger ? <>The small mark is its size beside {beside}; it is drawn again, larger, to show its shape.</> : <>The small mark is its size beside {beside}.</>);
+  if (f.out) notes.push(<span className="bs-by">Outline by {x.p![4] || 'an unnamed artist'}.</span>);   // (the credit in full, with its licence, is at the foot of the card)
+  return <figure className="bs" data-mode={f.mode} ref={fig}>
     <div className="bs-stage" style={{ aspectRatio: `${W} / ${f.SH.toFixed(2)}` }} data-m={(W / f.k).toFixed(5)} role="img" aria-label={`${x.n} beside ${me.set ? 'you' : 'a 10-year-old'}: ${s.head}, ${s.cmp}.`}>
       <Kid style={{ left: px(f.kid.x), width: px(f.kid.w), height: py(f.kid.h), bottom: py(FOOT) }} label={who} />
       {f.mark && <i className={'bs-mark' + (f.mark.dot ? ' dot' : '')} style={{ left: px(f.mark.x), width: px(f.mark.w), height: py(f.mark.h), bottom: py(FOOT) }}>{f.mark.lab && <b>{f.mark.lab}</b>}</i>}
       {f.lead && <svg className="bs-lead" viewBox={`0 0 ${W} ${f.SH.toFixed(2)}`} preserveAspectRatio="none" aria-hidden="true">
         <path d={`M${f.lead[0].toFixed(1)} ${(f.SH - FOOT - f.lead[1]).toFixed(1)}L${f.lead[2].toFixed(1)} ${(f.SH - FOOT - f.lead[3]).toFixed(1)}`} /></svg>}
-      {f.out && <i className="bs-out" style={{ left: px(f.out.x), width: px(f.out.w), height: py(f.out.h), bottom: py(f.out.b), WebkitMaskImage: u, maskImage: u }} />}
+      {f.out && <i className="bs-out" style={{ left: px(f.out.x), width: px(f.out.w), height: py(f.out.h), bottom: py(f.out.b), WebkitMaskImage: mask, maskImage: mask }} />}
       {f.line && (f.line.v
         ? <i className="bs-line v" style={{ left: px(f.line.x), height: py(f.line.len), bottom: py(FOOT) }}><b>{f.line.lab}{f.line.tag && <small>{f.line.tag}</small>}</b></i>
-        : <i className="bs-line h" style={{ left: px(f.line.x), width: px(f.line.len), bottom: py(FOOT + f.line.y) }}><b style={{ marginLeft: f.line.dx.toFixed(1) + 'px' }}>{f.line.lab}{f.line.tag && <small> · {f.line.tag}</small>}</b></i>)}
+        : <i className="bs-line h" style={{ left: px(f.line.x), width: px(f.line.len), bottom: py(FOOT + f.line.y) }}><b style={{ marginLeft: (f.line.dx * u).toFixed(1) + 'px' }}>{f.line.lab}{f.line.tag && <small> · {f.line.tag}</small>}</b></i>)}
       <i className="bs-ground" style={{ bottom: py(FOOT) }} />
     </div>
     {edit ? <form className="bs-you bs-edit" onSubmit={save}>
