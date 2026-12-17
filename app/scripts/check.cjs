@@ -448,13 +448,19 @@ srv.listen(0, '127.0.0.1', async () => {
     { const off0 = await p.evaluate(() => window.__globe3d.offset());
       await p.locator('.g3-lifebtn').click(); await p.waitForTimeout(800);
       const sh = await p.evaluate(() => { const r = document.querySelector('.g3-right').getBoundingClientRect(), ts = getComputedStyle(document.querySelector('.g3-time'));
-        return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, timeHidden: ts.opacity === '0' && ts.pointerEvents === 'none' && ts.visibility === 'hidden', off: window.__globe3d.offset() }; });
+        // (where the Earth should sit on a wide screen: midway between the end of the title's words that are there and the card. The opener, folded
+        //  away at the first touch, is not there: counted, it had left the Earth 70 px further under the card, the cut into it behind the card)
+        let Lc = 0; const x0 = document.querySelector('canvas.g3-canvas').getBoundingClientRect().left, rg = document.createRange();
+        for (const e of document.querySelectorAll('.g3-when, .g3-moments.g3-side')) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim() || getComputedStyle(n.parentElement).visibility === 'hidden') continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, timeHidden: ts.opacity === '0' && ts.pointerEvents === 'none' && ts.visibility === 'hidden', off: window.__globe3d.offset(),
+          want: Math.round(innerWidth / 2 - (Lc + document.querySelector('.g3-right').offsetLeft - 16) / 2), intro: getComputedStyle(document.querySelector('.g3-intro')).visibility }; });
       if (mob) { await p.click('.g3-grip'); await p.waitForTimeout(300); sh.up = Math.round(await p.evaluate(() => document.querySelector('.g3-right').getBoundingClientRect().top)); }
       await p.locator('.g3-info.lf > .x').first().click(); await p.waitForTimeout(800);
       sh.back = await p.evaluate(() => getComputedStyle(document.querySelector('.g3-time')).opacity === '1' && !document.querySelector('.g3.carded')); sh.off1 = await p.evaluate(() => window.__globe3d.offset());
       ok(dev + (mob ? ': an open card takes the time panel’s place at the bottom, its handle raises it, and closing it brings the time panel back'
-        : ': with a card open the globe moves out from under it, and back when it closes'), mob ? sh.timeHidden && sh.bottom > sh.h - 30 && sh.top > sh.h * 0.45 && sh.up < sh.h * 0.2 && sh.back
-        : !sh.timeHidden && sh.off > off0 + 20 && sh.off1 === off0 && sh.back, JSON.stringify({ off0, ...sh })); }
+        : ': with a card open the globe moves out from under it, midway between the title’s words and the card (the opener, folded away, not counted), and back when it closes'), mob ? sh.timeHidden && sh.bottom > sh.h - 30 && sh.top > sh.h * 0.45 && sh.up < sh.h * 0.2 && sh.back
+        : !sh.timeHidden && sh.off > off0 + 20 && sh.intro === 'hidden' && Math.abs(sh.off - Math.max(off0, sh.want)) <= 2 && sh.off1 === off0 && sh.back, JSON.stringify({ off0, ...sh })); }
     // speed: the sphere's corners are shared (each height read once a corner), and nothing is drawn while nothing moves
     { await p.waitForTimeout(2500); const a = await p.evaluate(() => window.__globe3d.perf()); await p.waitForTimeout(1500); const c = await p.evaluate(() => window.__globe3d.perf());
       ok(dev + ': the living globe shares its sphere’s corners and draws no frames while nothing moves', a.verts < a.tris && c.frames === a.frames && c.frames > 0, JSON.stringify({ verts: a.verts, tris: a.tris, frames: [a.frames, c.frames], idle: c.idle })); }
@@ -1205,7 +1211,9 @@ srv.listen(0, '127.0.0.1', async () => {
     if (ready && mob) {
       const d0 = await p.evaluate(() => { const g = window.__globe3d, d = g.fitDist ? g.fitDist() : 9.5; g.go(0); g.view(30, 40, d); return d; });
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0 && window.__globe3d.marks().places.includes('Islam'), null, { timeout: 240000 }).catch(() => {});
-      await p.waitForTimeout(600);
+      // (the pointer is put aside first: a touch names an unnamed dot, and since each dot's touch area is 44 px a pointer left near one named it,
+      //  “Judaism” over the Bahá’í Faith's ring)
+      await p.mouse.move(1, 1); await p.waitForTimeout(600);
       const names = async () => p.evaluate(() => { const m = window.__globe3d.marks(), cls = k => [...document.querySelectorAll('.g3-mk.' + k)].map(e => e.textContent);
         const bx = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom, e.className.replace('g3-mk ', '') + ':' + e.textContent]; });
         let over = 0, off = 0; const pairs = []; bx.forEach((a, i) => { if (a[0] < 0 || a[2] > innerWidth) off++; for (let j = i + 1; j < bx.length; j++) { const c = bx[j]; if (a[0] < c[2] - 1.5 && a[2] > c[0] + 1.5 && a[1] < c[3] - 1.5 && a[3] > c[1] + 1.5) { over++; pairs.push(a[4] + ' / ' + c[4]); } } });
