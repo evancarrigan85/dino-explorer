@@ -5,10 +5,10 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure' | 'inside';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'The climate line', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground'};
+export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'town' | 'light' | 'bar' | 'sure' | 'inside' | 'then' | 'you';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'Warmth, sea level and the seas', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground', then: 'The Earth, then', you: 'Your ancestor, then'};
 export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[];
-  tomo: Paper[]; litho: Paper[]; llsvp: Paper[]; colour: Paper[]; slabs: Paper[] }
+  tomo: Paper[]; litho: Paper[]; llsvp: Paper[]; colour: Paper[]; slabs: Paper[]; temp: Paper[]; sea: Paper[]; seas: Paper[]; you: Paper[] }
 
 /** the paragraphs of the account, in its own order, each with the part it belongs to */
 export function howParas(c: HowCtx): [HowId, ReactNode][] {
@@ -137,12 +137,30 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         A trade route joins its main stops with straight hops; real caravans and ships wandered. A great work is a small square at its place. A wall or
         a road is drawn along its course through its main points, as historical atlases draw them. Some of these have no checked paper yet, and their
         cards say so.</p></>],
-    ['climate', <><p><b>The climate line</b> under the period is the atlas map’s. It gives three things.</p><p>
-        <b>Earth’s average temperature</b>, for every million years back to 540 million years ago (Scotese et al. 2021). That record is too coarse to
-        show the Ice Age’s swings, so for the last 2.6 million years the temperature is worked out from the sea level.</p><p>
-        <b>The sea level</b> of the last 3.6 million years, from the published records.</p><p>
-        <b>How much of the continents lay under the sea</b>, from the same maps of land and sea as the globe.</p><p>
-        Tap it for a chart and the papers.</p></>],
+    ['then', <><p><b>The Earth, then</b> is the line under the period, and the card it opens. It says the moment in words: the shape of the land,
+        how warm it was against today, the ice, and any great eruption or impact of the moment.</p><p>
+        Nobody wrote these sentences one by one, and no AI did. Each is a fixed pattern filled in from numbers this atlas already holds, so the
+        same moment always gives the same words. A part is left out when the atlas has nothing to fill it with: no temperature before 540
+        million years ago, where the record stops, and no land before 1.8 billion years ago, where the oldest map of the continents begins.</p><p>
+        The lands’ names are the ones lettered on the globe. The ice is said as the map draws it (“the map draws no ice caps”), because the polar
+        caps here are the map’s approximate extents, not a record of every glacier. A cap is called great when it reaches at least 10° farther
+        from its pole than today’s.</p><p>
+        Each figure has today’s beside it, as a yardstick. <b>Already here, not yet and gone</b> come from the oldest known fossil of each kind of
+        life, and the youngest of each that died out. A name opens its paper, and a date moves only with a new paper. The sentence above the
+        curve is counted from the curve itself: how many of its million-year steps were colder than this moment.</p></>],
+    ['climate', <><p><b>Earth’s average temperature</b> is known for every million years back to 540 million years ago ({cite(c.temp)}). It is
+        worked out from the chemistry of fossil shells and from the rocks that only form in some climates. That record is too coarse to show
+        the Ice Age’s swings, so for the last 2.6 million years the temperature is worked out from the sea level.</p><p>
+        <b>The sea level</b> of the last 3.6 million years comes from the published records ({cite(c.sea)}).</p><p>
+        <b>How much of the continents lay under the sea</b> comes from the same maps of land and sea as the globe ({cite(c.seas)}). The
+        continents here include their drowned edges.</p><p>
+        Tap the line under the period for the figures, the curve and the papers.</p></>],
+    ['you', <><p><b>Your ancestor, then</b> follows your own family line back through time. At every moment some animal was your ancestor, and
+        this line says what kind it was.</p><p>
+        The animal shown beside it is a stand-in: a close cousin from the fossil record, never the ancestor itself. The real ancestors have
+        almost certainly never been found, and could not be told apart if they were. A stand-in may come from another time in the same
+        stretch, so its row gives its own age, and its card offers the way to its own time.</p><p>
+        For the oldest stretches there is no card to show, only the words. The line follows {cite(c.you)}.</p></>],
     ['plates', <><p><b>The plates</b> are the blocks of the plate model this atlas uses everywhere (Merdith et al. 2021), each in its own colour.
         <b> Their motion</b> is where the model takes each block over the next million years. <b>Fossil finds</b> are every find the Paleobiology Database
         dates to within 2.5 million years of the moment. Each is placed where its rock lay then. Tap any place to see what is known of it.</p></>],
