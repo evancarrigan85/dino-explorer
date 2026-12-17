@@ -1498,7 +1498,9 @@ export function Globe3D() {
       root.querySelectorAll('.g3-time, .g3-right > *').forEach(e => add(e.getBoundingClientRect()));
       const head = root.querySelector('.g3-head');
       if (head) { const rg = document.createRange(), tw = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);
-        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
+        // (the opener, folded away at the first touch, keeps its words' boxes while it is hidden: they are not there)
+        const gone = !el.parentElement?.classList.contains('fresh');
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim() || (gone && n.parentElement?.closest('.g3-intro'))) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
         head.querySelectorAll('button, a, svg').forEach(e => add(e.getBoundingClientRect())); }
       Object.assign(U0, { at: now, w, h, b: out }); return out; };
     const placeInside = (w: number, h: number, boxes: [number, number, number, number][]) => {
@@ -1746,8 +1748,12 @@ export function Globe3D() {
       let x = wide ? -Math.round(Math.min(w * 0.06, 110)) : 0;
       if (wide && panelOn && right && right.offsetHeight > 40) { const R = right.offsetLeft - 16;
         let Lc = 0; const x0 = el.getBoundingClientRect().left, rg = document.createRange();   // (where the words of the title's column end, not their boxes)
+        // (the opener's words only while it is there: folded away at the first touch it still measured 400 px wide, so the Earth sat 70 px
+        //  further under the card, and the cut into the Earth, in its upper right, lay behind the card with its names)
+        const gone = !el.parentElement?.classList.contains('fresh');
         for (const e of el.parentElement?.querySelectorAll('.g3-when, .g3-moments.g3-side') || []) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
+          if (getComputedStyle(e).visibility === 'hidden') continue;   // (the side moments, hidden while the time panel reaches them)
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim() || (gone && n.parentElement?.closest('.g3-intro'))) continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
       const y = Math.round(dy);
       if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }
@@ -2259,7 +2265,7 @@ export function Globe3D() {
   useEffect(() => { setInsideHere(null); }, [t, layers.inside]);   // (the point tapped belongs to its moment)
   onInsideRef.current = (id, here) => { setInsideSel(id); setInsideHere(here); setInsideOpen(true); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); setAbout(false); };
   const carded = !!(lv.length || pick || info || townAsk || climOpen || about || (insideOpen && layers.inside));
-  useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info]);   // (the globe moves out from under a card)
+  useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info, fresh]);   // (the globe moves out from under a card; again when the opener goes)
   if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
     <span className="g3-kicker">Before Us · the living globe</span>
     <h1>This browser cannot draw the living globe</h1>
