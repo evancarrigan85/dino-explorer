@@ -29,7 +29,21 @@ const LIC: [string, string][] = [['CC0 1.0', 'https://creativecommons.org/public
 // (made absolute: a url() inside a CSS variable is read against the stylesheet that uses it, which the built app keeps in assets/)
 export const silUrl = (k: string) => `url(${new URL(import.meta.env.BASE_URL + 'tiles/sil/p/' + k + '.png', document.baseURI).href})`;
 export const ago = (t: number) => t <= 0.00001 ? 'today' : timeWords(t).replace(/ ago$/, '');
-const short = (t: number) => t <= 0.00001 ? 'now' : t < 0.0117 ? Math.round(t * 1e6).toLocaleString('en') + ' yr' : t < 1 ? Math.round(t * 1000) + ' kyr' : (t < 10 ? +t.toFixed(1) : Math.round(t)) + ' Myr';
+// (ages in words, as the rest of the atlas says them: “MYA” and “Myr” are a scientist's shorthand, and the share eval found them on the cards)
+const short = (t: number, ago = ' ago') => t <= 0.00001 ? 'now' : t < 0.0117 ? Math.round(t * 1e6).toLocaleString('en') + ' years' + ago : t < 1 ? Math.round(t * 1000) + ' thousand years' + ago
+  : (t < 10 ? +t.toFixed(1) : Math.round(t)) + ' million years' + ago;
+const tick = (t: number) => short(t, '').replace(/ years$/, '');
+// (the life list's axis as one line, “126 → 68 million years ago”: two ends in words did not fit beside each other on a phone)
+const span = (a: number, b: number) => { const y = short(b); if (y === 'now') return short(a) + ' → now';
+  const x = tick(a), u = x.match(/ (million|thousand)$/); return (u && y.endsWith(u[0] + ' years ago') ? x.slice(0, -u[0].length) : x) + ' → ' + y; };
+/** a card's “when it lived”, from the cards' shorthand (“~68–66 MYA”) into words (“About 68–66 million years ago”) */
+export const livedWords = (l: string) => {
+  const bn = (x: string) => { const v = +x.replace(/,/g, ''); return v >= 1000 ? String(+(v / 1000).toFixed(2)) : x; };
+  const w = l.replace(/(\d)-(\d)/g, '$1–$2').replace(/^(~?\s*[\d,.]+)–present$/i, '$1 MYA to today').replace(/\s*MYA–present$/i, ' MYA to today').replace(/\s*MYA–/g, ' million–')
+    .replace(/([\d,.]+\+?)(–([\d,.]+))?\s*MYA\b/g, (m, a: string, _b, c?: string) => +a.replace(/,/g, '') >= 1000 && (!c || +c.replace(/,/g, '') >= 1000)
+      ? bn(a) + (c ? '–' + bn(c) : '') + ' billion years ago' : a + (c ? '–' + c : '') + ' million years ago').replace(/~\s*/g, 'about ');
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
 export const best = (a: Life, b: Life) => (b.pn || 0) - (a.pn || 0) || a.n.localeCompare(b.n);
 export const pathOf = (x: Life) => x.c.split(' › ');
 
@@ -65,10 +79,10 @@ export function LifeList({ t, all, onPick, onClose, help }: { t: number; all: Li
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
     <h2>Life {t <= 0.00001 ? 'today' : timeWords(t)}{help}</h2>
     <p className="lf-sub">{now.length ? <>{now.length} of this atlas’s animals and plants lived then{groups.length > 1 ? <>: {groups.map(g => GROUP[g] || g).join(', ').toLowerCase()}</> : null}. Best known first: the most fossils for the length of its life.</> : 'None of this atlas’s animals is known from this moment.'}</p>
-    {now.length > 0 && <div className="lf-axis" aria-hidden="true"><span>{short(from)}</span><span>{short(to)}</span></div>}
+    {now.length > 0 && <div className="lf-axis" aria-hidden="true"><span>{span(from, to)}</span></div>}
     <ol className="lf-list">{now.map(x => { const a = X(x.t[0]), b = X(x.t[1]);
-      return <li key={x.id}><button onClick={() => onPick(x)} title={x.n + ' — ' + x.l}>
-        <Sil x={x} size={34} /><span className="lf-name">{x.n}<small>{GROUP[x.g] || x.g} · {x.l}</small></span>
+      return <li key={x.id}><button onClick={() => onPick(x)} title={x.n + ' — ' + livedWords(x.l)}>
+        <Sil x={x} size={34} /><span className="lf-name">{x.n}<small>{GROUP[x.g] || x.g} · {livedWords(x.l)}</small></span>
         <span className="lf-track"><span className={'lf-bar' + (x.t[0] > from ? ' more-old' : '') + (x.t[1] < to ? ' more-new' : '')} style={{ left: a + '%', width: Math.max(1.5, b - a) + '%' }} /><span className="lf-now" style={{ left: X(t) + '%' }} /></span>
       </button></li>; })}</ol>
     {now.length > 0 && <p className="g3-note">Each bar is when it lived, on a strip from {ago(from)} to {to <= 0.00001 ? 'today' : ago(to)} ago; the line is this moment. Its fossil sites are pinned on the globe where they lay.</p>}
@@ -85,7 +99,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     <div className="lf-hero"><Sil x={x} size={108} /></div>
     <h2>{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
     <div className="lf-chips"><span>{GROUP[x.g] || x.g}</span><span>{DIET[x.d] || x.d}</span>{x.per && !x.hom && <span>{x.per[0].toUpperCase() + x.per.slice(1)}</span>}</div>
-    <p className="lf-lived"><b>{x.l}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
+    <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
     <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
     <p>{x.f}</p>
     {(x.k || x.r) && <><h3>How do we know?</h3>{x.k && <p>{x.k}</p>}{recWords(x)}</>}
@@ -128,10 +142,10 @@ export function Branch({ path, all, t, sel, onPick, onBranch, onBack, onClose }:
     <p className="lf-sub">{list.length} in this atlas, from {ago(t0)} to {t1 <= 0.00001 ? 'today' : ago(t1) + ' ago'}{now ? ` · ${now} alive at this moment` : ' · none alive at this moment'}. Tap one to go to its time.</p>
     {kids.size > 0 && <div className="lf-kids" aria-label="Narrower branches">{[...kids].sort((a, b) => b[1] - a[1]).map(([k, n]) => <button key={k} onClick={() => onBranch(path + ' › ' + k)}>{k} <small>{n}</small></button>)}</div>}
     <div className="lf-chart">
-      <div className="lf-ticks" aria-hidden="true">{ticks.map(v => <i key={v} style={{ left: X(v) + '%' }}>{short(v)}</i>)}</div>
+      <div className="lf-ticks" aria-hidden="true">{ticks.map(v => <i key={v} style={{ left: X(v) + '%' }}>{tick(v)}</i>)}</div>
       <div className="lf-rows">
         {t <= t0 + 0.02 * t0 && t >= t1 - 0.02 * t0 && <span className="lf-cur" style={{ left: `calc(var(--lf-l) + (100% - var(--lf-l)) * ${X(t) / 100})` }} />}
-        {list.map(x => <button key={x.id} className={(alive(x, t) ? 'now' : '') + (sel === x.id ? ' sel' : '')} onClick={() => onPick(x)} title={x.n + ' — ' + x.l}>
+        {list.map(x => <button key={x.id} className={(alive(x, t) ? 'now' : '') + (sel === x.id ? ' sel' : '')} onClick={() => onPick(x)} title={x.n + ' — ' + livedWords(x.l)}>
           <Sil x={x} size={22} /><span className="lf-nm">{x.n}</span>
           <span className="lf-track"><span className="lf-bar" style={{ left: X(x.t[0]) + '%', width: Math.max(1.2, X(x.t[1]) - X(x.t[0])) + '%' }} /></span></button>)}
       </div>

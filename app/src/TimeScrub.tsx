@@ -95,6 +95,12 @@ export const TRUTH_KEY = 'beforeus.globe3d.truescale';
 interface Props { t: number; onScrub: (t: number, live: boolean) => void; marks: (DialMark & { img?: string })[]; lead?: ReactNode; help?: ReactNode;
   truth: boolean; onTruth: (v: boolean) => void }
 
+// the width of a name under the bar as the browser draws it (the type of .ts-eras), kept per text
+const TW = new Map<string, number>(); let twCtx: CanvasRenderingContext2D | null = null;
+const textW = (s: string, px = 12) => { const k = px + '|' + s, v = TW.get(k); if (v != null) return v;
+  twCtx = twCtx || document.createElement('canvas').getContext('2d'); if (!twCtx) return s.length * px * 0.56;
+  twCtx.font = px + 'px system-ui, sans-serif'; const m = Math.ceil(twCtx.measureText(s).width); TW.set(k, m); return m; };
+
 export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Props) {
   const bar = useRef<HTMLDivElement>(null);
   // the zoom: the stretches the bar has been zoomed through, the last the one it shows (none: all of time); the true-scale bar is never zoomed
@@ -191,15 +197,20 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
   // “‹” back up) is left out (a phone's bar is too narrow for all six)
   const cur = parts.find(p => t <= p.start && t >= p.end) || null, upTo = path.length ? (path.length > 1 ? path[path.length - 2].name : 'All of time') : '';
   // (the way back up names where it goes, unless that would push a name out: then it is a bare “‹”, its words in its title)
-  const names = useMemo(() => { const fs = w < 520 ? 9.5 : 10.5, cw = fs * 0.56;
+  const names = useMemo(() => {   // (the names' type, 12 px on every screen since the share eval, measured as the browser draws it)
     const label = (p: Span) => { const P = range ? null : PIECES.find(q => q.name === p.name); return w < 560 && P?.short ? P.short : p.name; };
     const span = (p: Span) => [clamp(uIn(p.start), 0, 1), clamp(uIn(p.end), 0, 1)];
-    const box = (i: number): [number, number] => { const p = parts[i], tw = label(p).length * cw, [a, b] = span(p);
+    const box = (i: number): [number, number] => { const p = parts[i], tw = textW(label(p)), [a, b] = span(p);
       return !range && i === 0 ? [0, tw] : !range && i === parts.length - 1 ? [w - tw, w] : [clamp((a + b) / 2 * w - tw / 2, 0, w - tw), clamp((a + b) / 2 * w + tw / 2, tw, w)]; };
     const wide = (i: number) => span(parts[i])[1] - span(parts[i])[0];
     const order = parts.map((_, i) => i).sort((a, b) => (parts[a] === cur ? -1 : parts[b] === cur ? 1 : wide(b) - wide(a)));
-    const lay = (up: string) => { const ok = new Set<number>(), at: Record<number, [number, number]> = {}, boxes: [number, number][] = up ? [[0, up.length * cw + 4]] : [];
-      for (const i of order) { const [a, b] = box(i); if (boxes.every(([x, y]) => b + 6 <= x || a >= y + 6)) { boxes.push([a, b]); ok.add(i); at[i] = [a, b]; } }
+    // a name with no room where it is centred may step aside a few pixels (at most 6), still covering the middle of its own stretch
+    // (on a phone's bar the Paleozoic's name had been left out by half a pixel; further, a name pushed its neighbour out)
+    const lay = (up: string) => { const ok = new Set<number>(), at: Record<number, [number, number]> = {}, boxes: [number, number][] = up ? [[0, textW(up, up === '‹' ? 15.6 : 12) + 4]] : [];
+      for (const i of order) { const [a, b] = box(i), [s0, s1] = span(parts[i]), mid = (s0 + s1) / 2 * w;
+        for (let k = 0; k <= 12; k++) { const d = k % 2 ? (k + 1) / 2 : -k / 2, x = a + d, y = b + d;
+          if (x < 0 || y > w || mid < x + 3 || mid > y - 3) continue;
+          if (boxes.every(([p, q]) => y + 6 <= p || x >= q + 6)) { boxes.push([x, y]); ok.add(i); at[i] = [x, y]; break; } } }
       return { ok, at, up }; };
     const full = upTo ? lay('‹ ' + upTo) : lay(''), bare = upTo ? lay('‹') : full;
     return { ...(full.ok.size >= bare.ok.size ? full : bare), label }; }, [w, parts, cur, upTo, range, W0, W1]);
