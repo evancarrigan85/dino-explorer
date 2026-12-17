@@ -942,6 +942,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 /* beneath the ground, today as measured (GlobeInside.tsx): the slow masses' and the slabs' names, two lines, a little smaller; the ruler's numbers,
    upright, small; the colour key of the mantle's speeds; the point tapped in the cut */
 .g3-lay.mass { white-space: normal; width: max-content; max-width: 150px; font-size: 11.5px; line-height: 14px; text-align: center; }
+.g3-lay.mass.short { max-width: 84px; }
 .g3-lay.rul { font: 500 10.5px/16px system-ui, sans-serif; letter-spacing: 0.02em; font-style: normal; color: #fbf3e2; }
 .g3-tomokey { margin: 4px 0 10px; }
 .g3-tomobar { height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }

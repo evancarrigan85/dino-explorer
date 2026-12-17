@@ -1532,14 +1532,16 @@ export function Globe3D() {
       // (the places that qualify, best first; the first of them with room for the name, the long one where the Earth is big enough, else the short)
       const rpx = (() => { const a = at(k0, 1, 0); return Math.hypot(a[0] - mid[0], a[1] - mid[1]); })();
       MASS.forEach(([id, long, short], j) => { const x = massNames[j], cands: { v: number; k: number; th: number; z: number; lat: number; lon: number }[] = [];
-        if (today) for (const k of fs) for (let g = 0.06; g < 0.95; g += 0.04) { const th = g * Math.PI / 2, v3 = dirAt(k, th), lat = Math.asin(v3.y) * 180 / Math.PI, lon = Math.atan2(-v3.z, v3.x) * 180 / Math.PI;
+        if (today) for (const k of fs) for (let g = 0.1; g < 0.91; g += 0.04) { const th = g * Math.PI / 2, v3 = dirAt(k, th), lat = Math.asin(v3.y) * 180 / Math.PI, lon = Math.atan2(-v3.z, v3.x) * 180 / Math.PI;
           for (const z of id === 'slab' ? [900, 1150, 1400] : [2600, 2750]) {
-            const ok = id === 'africa' ? lon > -20 && lon < 60 && lat > -55 && lat < 25 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
+            const ok = id === 'africa' ? lon > -20 && lon < 60 && lat > -55 && lat < 15 : id === 'pacific' ? (lon > 120 || lon < -80) && lat > -60 && lat < 45 : true;
             if (!ok) continue; const v = dvsAt(T!, lat, lon, z);
             if (id === 'slab' ? v > 0.9 : v < -1.2) cands.push({ v, k, th, z, lat, lon }); } }
         cands.sort((a, b) => id === 'slab' ? b.v - a.v : a.v - b.v);
-        const text = rpx < 260 ? short : long; if (x.textContent !== text) { x.textContent = text; x.dataset.w = ''; }
-        for (const best of cands.slice(0, 8)) {
+        const sm = rpx < 260, text = sm ? short : long; if (x.textContent !== text) { x.textContent = text; x.classList.toggle('short', sm); x.dataset.w = ''; }
+        const tried: number[][] = [];
+        for (const best of cands) { if (tried.length >= 12) break;
+          { const q = at(best.k, rOf(best.z), best.th); if (tried.some(o => Math.hypot(o[0] - q[0], o[1] - q[1]) < 18)) continue; tried.push(q); }   // (places spread out, not one spot tried twelve times)
           // (the name stands on the mantle's side of the place, outwards from it, so a mass at the floor is not lettered over the core)
           const [tw, th2] = dims(x), p = at(best.k, rOf(best.z), best.th), po = at(best.k, rOf(best.z - 300), best.th), ol = Math.hypot(po[0] - p[0], po[1] - p[1]) || 1;
           const off = id === 'slab' ? 0 : Math.min(Math.abs((po[0] - p[0]) / ol) * tw / 2 + Math.abs((po[1] - p[1]) / ol) * th2 / 2 + 4, 90);
