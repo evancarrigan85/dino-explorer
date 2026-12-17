@@ -344,19 +344,6 @@ srv.listen(0, '127.0.0.1', async () => {
         const q = document.querySelector('.g3-q'), qa = q && getComputedStyle(q, '::after');
         return { coarse: matchMedia('(pointer: coarse)').matches, w: parseFloat(getComputedStyle(b, '::before').width), up: at(cx, cy - 19), down: at(cx, cy + 19), q: q ? q.getBoundingClientRect().width - 2 * parseFloat(qa.left) : 0 }; });
       ok(dev + ': on a touch screen a pin takes a 44 px tap round its dot, and a “?” 44 px', hit && hit.coarse && hit.w === 44 && hit.up && hit.down && hit.q >= 44, JSON.stringify(hit)); }
-    // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
-    // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
-    if (ready) { const was = await p.evaluate(() => { const c = window.__globe3d.cam(), d = Math.hypot(...c); return { t: window.__globe3d.t(), lat: Math.asin(c[1] / d) * 180 / Math.PI, lon: Math.atan2(-c[2], c[0]) * 180 / Math.PI, d }; });
-      await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'Kem Kem'); await p.waitForTimeout(300); await p.keyboard.press('Enter');
-      await p.waitForSelector('.g3-pick .go', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(900);
-      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .go')), l = window.__globe3d.light(), d = devicePixelRatio;
-        return c && h && g ? { top: Math.round(c.top), h2: Math.round(h.bottom), go: Math.round(g.bottom), vh: innerHeight, earthMid: Math.round((l.h - (l.box[1] + l.box[3]) / 2) / d) } : null; });
-      ok(dev + ': a painting’s card shows its title and “Step into it” without scrolling' + (mob ? ', and the Earth moves up above it' : ''), cd && cd.h2 < cd.vh && cd.go <= cd.vh - 8
-        && (!mob || cd.earthMid < cd.top), JSON.stringify(cd));
-      await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
-      // (back to the moment and the view the checks below expect)
-      await p.evaluate(t => window.__globe3d.go(t), was.t); await p.waitForFunction(t => window.__globe3d.ready() && window.__globe3d.t() === t, was.t, { timeout: 240000 }).catch(() => {});
-      await p.evaluate(w => window.__globe3d.view(w.lat, w.lon, w.d), was); await p.waitForTimeout(600); }
     ok(dev + ': the living globe offers the life of the moment', await p.locator('.g3-lifebtn').isVisible());
     // the timeline bar (Evan, 14 Dec 2026: “the slider for the timeline is still kind of not intuitive”): all of Earth's history on one bar, the
     // periods its chapters; it is the standard, says it is stretched, and puts each moment where its share of the bar says (66 million years ago
@@ -1173,16 +1160,26 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0 && window.__globe3d.marks().places.includes('Islam'), null, { timeout: 240000 }).catch(() => {});
       await p.waitForTimeout(600);
       const names = async () => p.evaluate(() => { const m = window.__globe3d.marks(), cls = k => [...document.querySelectorAll('.g3-mk.' + k)].map(e => e.textContent);
-        const bx = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
-        let over = 0, off = 0; bx.forEach((a, i) => { if (a[0] < 0 || a[2] > innerWidth) off++; for (let j = i + 1; j < bx.length; j++) { const c = bx[j]; if (a[0] < c[2] - 1.5 && a[2] > c[0] + 1.5 && a[1] < c[3] - 1.5 && a[3] > c[1] + 1.5) over++; } });
+        const bx = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom, e.className.replace('g3-mk ', '') + ':' + e.textContent]; });
+        let over = 0, off = 0; const pairs = []; bx.forEach((a, i) => { if (a[0] < 0 || a[2] > innerWidth) off++; for (let j = i + 1; j < bx.length; j++) { const c = bx[j]; if (a[0] < c[2] - 1.5 && a[2] > c[0] + 1.5 && a[1] < c[3] - 1.5 && a[3] > c[1] + 1.5) { over++; pairs.push(a[4] + ' / ' + c[4]); } } });
         const nm = new Set(m.named); return { R: m.R, beliefs: cls('belief').filter(x => nm.has(x)).length, beliefsShown: cls('belief').filter(x => m.shown.includes(x)).length,
-          routes: cls('route').filter(x => nm.has(x)).length, cities: cls('city').filter(x => nm.has(x)).length, life: cls('life').filter(x => nm.has(x)).length, over, off, n: bx.length }; });
+          routes: cls('route').filter(x => nm.has(x)).length, cities: cls('city').filter(x => nm.has(x)).length, life: cls('life').filter(x => nm.has(x)).length, over, off, n: bx.length, pairs }; });
       const far = await names();
       await p.evaluate(d => window.__globe3d.view(31, 36, d * 0.45), d0); await p.waitForTimeout(900);
       const near = await names();
       ok('phone: on the whole Earth the faiths and trade routes are unnamed dots, the cities four at most, the animals three; closer in the faiths are named; no name lies on another or off the screen',
         far.R < 240 && far.beliefsShown >= 3 && far.beliefs === 0 && far.routes === 0 && far.cities <= 4 && far.life <= 3 && near.R >= 260 && near.beliefs >= 1
         && far.over === 0 && near.over === 0 && far.off === 0 && near.off === 0, JSON.stringify({ far, near })); }
+    // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
+    // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
+    // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)
+    if (ready) {
+      await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'Kem Kem'); await p.waitForTimeout(300); await p.keyboard.press('Enter');
+      await p.waitForSelector('.g3-pick .go', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(900);
+      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .go')), l = window.__globe3d.light(), d = devicePixelRatio;
+        return c && h && g ? { top: Math.round(c.top), h2: Math.round(h.bottom), go: Math.round(g.bottom), vh: innerHeight, earthMid: Math.round((l.h - (l.box[1] + l.box[3]) / 2) / d) } : null; });
+      ok(dev + ': a painting’s card shows its title and “Step into it” without scrolling' + (mob ? ', and the Earth moves up above it' : ''), cd && cd.h2 < cd.vh && cd.go <= cd.vh - 8
+        && (!mob || cd.earthMid < cd.top), JSON.stringify(cd)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic

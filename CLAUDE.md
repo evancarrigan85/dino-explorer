@@ -489,7 +489,7 @@ builds, passes the checks and has been looked at.
   are its chapters (the eons before the Cambrian); it is **stretched, and says so**: each great stretch has its share (`PIECES`: Precambrian 12%,
   Paleozoic 19%, Mesozoic 24.5%, Age of Mammals 16.5%, Ice Age 14%, Holocene 14%), even inside it, the Ice Age's log so the last 100,000 years can
   be found; `uOf`/`tOf` convert; “True scale” (`beforeus.globe3d.truescale`, in the bar's “?” with the zooming dial, so the panel is three rows:
-  ▶, the bar and its “?”; the chapters, named only where they fit, `names`; one row of buttons) morphs it to one scale and says how thin the last
+  ▶, the bar and its “?”; the chapters, named only where they fit, `names`, measured as the browser draws them, `textW`, a name stepping aside up to 6 px to fit, still covering the middle of its stretch; one row of buttons) morphs it to one scale and says how thin the last
   parts are, with a way back under it. A hand
   grabs the handle (or moves it there) and moves it by its own motion, slower the higher it slides above the bar (`SPEEDS`: a half, a quarter, a
   tenth); letting go at full speed within a few pixels of a painting, eruption or impact settles on it; a bubble names the moment, its period, the
