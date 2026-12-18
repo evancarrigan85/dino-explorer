@@ -340,10 +340,6 @@ a { color: var(--link); }
 .g3-kicker { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #d6aa5c; margin-bottom: 4px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
 .g3-when h1 { margin: 0; font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -0.015em; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 2px 24px rgba(0, 0, 0, 0.6); }
 .g3-per { margin-top: 6px; font: italic 1.15rem Georgia, serif; filter: brightness(1.5) saturate(0.9); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
-/* the climate of the moment, under the period: a line that opens its card (the temperature through 540 million years, the sea, the seas on the land) */
-.g3-clim { display: block; margin-top: 6px; max-width: 420px; padding: 3px 0; text-align: left; font: 13px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.82);
-  background: none; border: 0; cursor: pointer; text-decoration: underline dotted rgba(214, 170, 92, 0.6); text-underline-offset: 4px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
-.g3-clim:hover, .g3-clim:focus-visible, .g3-clim[aria-expanded="true"] { color: #fff; text-decoration-color: #d6aa5c; outline: none; }
 .g3-tc { display: block; width: 100%; height: auto; margin: 2px 0 6px; }
 .g3-tc path { fill: none; stroke: #e7a35a; stroke-width: 1.6; stroke-linejoin: round; }
 .g3-tc line.today { stroke: rgba(150, 200, 235, 0.7); stroke-dasharray: 3 3; } .g3-tc line.now { stroke: rgba(255, 255, 255, 0.5); }
@@ -352,11 +348,6 @@ a { color: var(--link); }
 .g3-time { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100% - 32px));
   display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border-radius: 18px; background: rgba(9, 13, 21, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
-.g3-moments { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.g3-moments button { font: 500 14px system-ui, sans-serif; color: #efe6d2; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px; padding: 7px 14px; cursor: pointer; min-height: 36px; transition: background .2s, border-color .2s, color .2s; }
-.g3-moments button:hover { border-color: rgba(214, 170, 92, 0.7); }
-.g3-moments button[aria-pressed=true] { background: #d6aa5c; color: #16110a; border-color: #d6aa5c; }
 .g3-slider { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(242, 234, 216, 0.6); }
 .g3-slider input { flex: 1; accent-color: #d6aa5c; min-width: 0; }
 .g3-card { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 90px; width: min(380px, calc(100% - 36px)); max-height: calc(100% - 300px); overflow: auto;
@@ -366,7 +357,6 @@ a { color: var(--link); }
 .g3-card b { color: #fff4dc; font-weight: 600; }
 .g3-note { font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.55); }
 @media (max-width: 600px) {
-  .g3-moments button { padding: 6px 10px; font-size: 13px; min-height: 34px; }
   .g3-slider span { display: none; }
   .g3-card { top: auto; bottom: 190px; max-height: 45vh; right: 16px; }
 }
@@ -486,33 +476,13 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .g3-banner { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); max-width: min(420px, 80vw); text-align: center; pointer-events: none;
   font: 14px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.82); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
 .g3-banner b { display: block; font: 500 1.35rem Georgia, serif; color: #f3d79c; margin-bottom: 4px; }
-@media (max-width: 600px) { .td-cv { height: 96px; }
-  /* the moments in one row that scrolls sideways: it fades at an edge where there are more, and settles on a whole moment */
-  .g3-moments { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 18px; padding: 0 2px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent); }
-  .g3-moments::-webkit-scrollbar { display: none; }
-  .g3-moments.at-start { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
-  .g3-moments.at-end { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px); mask-image: linear-gradient(90deg, transparent 0, #000 18px); }
-  .g3-moments.at-start.at-end { -webkit-mask-image: none; mask-image: none; }
-  .g3-moments button { flex: none; scroll-snap-align: start; } }
+@media (max-width: 600px) { .td-cv { height: 96px; } }
 
 .td-zoom .g3-play { width: 32px; height: 32px; margin-right: 4px; }
-/* the moments, listed under the title on a wide screen (Globe3D SIDE_MQ), like a book's contents */
-.g3-moments.g3-side { align-self: flex-start; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 2px; margin-top: 4px; }
-.g3-moments.g3-side button { position: relative; background: none; border: 0; border-radius: 6px; min-height: 0; padding: 5px 10px 5px 20px;
-  font: 1rem/1.25 Georgia, 'Times New Roman', serif; color: rgba(239, 230, 210, 0.72); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
-.g3-moments.g3-side button::before { content: ''; position: absolute; left: 4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
-  border: 1px solid rgba(214, 170, 92, 0.6); transition: background .2s; }
-.g3-moments.g3-side button:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-.g3-moments.g3-side button[aria-pressed=true] { color: #e6bd72; background: none; }
-.g3-moments.g3-side button[aria-pressed=true]::before { background: #d6aa5c; border-color: #d6aa5c; box-shadow: 0 0 10px rgba(214, 170, 92, 0.7); }
 /* the moments in the dial's zoom row (a wide screen without much height) */
 .td-mid { flex: 1; min-width: 0; display: flex; justify-content: center; }
 .td-mid + button { margin-left: 0; }
 .td-zoom:has(.td-mid) .td-scale { margin-right: 0; min-width: 9.5em; }
-.g3-moments.g3-inrow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding: 0 6px; justify-content: safe center;
-  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent); }
-.g3-moments.g3-inrow button { flex: none; font: 500 12.5px system-ui, sans-serif; padding: 3px 10px; min-height: 26px; height: 26px; min-width: 0; border-radius: 999px; }
 /* life on the living globe (GlobeLife.tsx): pins at the fossil sites, the list, the card, the branch through time */
 .g3-mk.life { display: flex; align-items: center; gap: 5px; padding: 0; background: none; border: 0; cursor: pointer; color: #f2ead8; font: 600 12px system-ui, sans-serif; }
 .g3-mk.life i { position: relative; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: normal 13px/1 system-ui, sans-serif;
@@ -677,9 +647,7 @@ svg.rk { flex: none; vertical-align: -2px; }
   .g3-kick2 { display: none; }
   .g3-when h1 { font-size: 1.75rem; }
   .g3-per { margin-top: 2px; font-size: 1rem; }
-  .g3-clim { margin-top: 2px; padding: 1px 0; font-size: 12px; line-height: 1.35; }
   .g3-time { gap: 6px; padding: 8px 10px 8px; width: calc(100% - 16px); border-radius: 14px; bottom: max(8px, env(safe-area-inset-bottom)); }
-  .g3-moments button { min-height: 30px; padding: 4px 10px; font-size: 12.5px; }
   .td-zoom { margin-top: 2px; }
   .g3-row { gap: 4px 6px; }
 }
@@ -764,11 +732,7 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-layers button.g3-q { min-height: 0; padding: 0; margin: 0 8px 0 4px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.45); color: #f3d79c; font: 700 12px/1 system-ui, sans-serif; display: inline-flex; gap: 0; }
 .g3-layers button.g3-q:hover { background: #d6aa5c; color: #16110a; }
 .g3-legend .g3-q { margin: 0 6px 0 0; vertical-align: -3px; }
-.g3-climrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 6px; max-width: 500px; }   /* (a button cannot flow as words: the “?” sits at the end of its last line) */
-.g3-climrow .g3-clim { margin: 0; min-width: 0; max-width: 468px; text-wrap: balance; }   /* (balanced: no word left alone on a line, “continents”) */
-.g3-climrow .g3-q { margin: 0 0 4px; }
 .g3-short { display: none; }
-@media (max-width: 600px) { .g3-climrow { margin-top: 2px; } }
 .g3-card .x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: rgba(255, 255, 255, 0.6); font-size: 16px; cursor: pointer; min-width: 32px; min-height: 32px; }
 .g3-card h2 { padding-right: 28px; }
 .g3-how.part h2 { margin-top: 2px; }
@@ -905,14 +869,6 @@ svg.rk { flex: none; vertical-align: -2px; }
    once with its name and once as its dot alone */
 button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g3-mk.bare:focus-visible span { display: inline; }
 .g3-marks.measure .g3-mk span { display: inline !important; } .g3-marks.measure-dot button.g3-mk span { display: none !important; }
-/* the moments beside the title, dated and joined by a thread, as a book's list of plates */
-.g3-moments.g3-side { position: relative; gap: 0; }
-.g3-moments.g3-side::before { content: ''; position: absolute; left: 7.5px; top: 14px; bottom: 18px; width: 1px; pointer-events: none;
-  background: linear-gradient(rgba(214, 170, 92, 0.38), rgba(214, 170, 92, 0.1)); }
-.g3-moments.g3-side button { display: block; text-align: left; line-height: 1.25; padding: 4px 10px 6px 22px; }
-.g3-moments.g3-side button::before { top: 10px; margin-top: 0; background-color: #0a0f18; }
-.g3-moments.g3-side button small { display: block; margin-top: 1px; font: 12px/1.3 system-ui, sans-serif; letter-spacing: 0.02em; color: rgba(242, 234, 216, 0.42); }
-.g3-moments.g3-side button[aria-pressed=true] small { color: rgba(230, 189, 114, 0.75); }
 /* the timeline's marks: small and quiet, brighter in the stretch of time the handle is in and while a hand is on the bar */
 .ts-mk { top: 3px; width: 5px; height: 5px; margin-left: -2.5px; opacity: 0.5; transition: opacity .2s; }
 .ts-mk.volcano, .ts-mk.impact { top: 3.5px; width: 4px; height: 4px; margin-left: -2px; }
@@ -965,28 +921,18 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
   .g3-compass svg { width: 33px; height: 33px; }
   .g3.carded.sheet-up .g3-compass { visibility: hidden; }
 }
-/* the first screen says what this is, and what to try first (the share eval, 16 Dec 2026: no word on the first screen said it). The line sits
-   under the title's column on a wide screen and stays; on a phone it sits just under the header, over the empty sky above the Earth, and goes
-   with the hint at the first touch, key or wheel of the visit. Neither moves the Earth: the line on a phone and the hint are laid over it */
-.g3-intro { margin: 10px 0 0; max-width: 400px; font: 14px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.86); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); text-wrap: pretty; }
-/* once the reader has begun (a touch, a key or the wheel), the opener folds away and what was under it glides up: a first visit's words, not a
-   label every screen carries (the share eval counted it on every screen, 16 Dec 2026) */
-.g3-intro { max-height: 7em; overflow: hidden; transition: max-height .6s ease, margin .6s ease, opacity .35s ease; }
-.g3:not(.fresh) .g3-intro { max-height: 0; margin-top: 0; opacity: 0; visibility: hidden; transition: max-height .6s ease, margin .6s ease, opacity .35s ease, visibility 0s .6s; }
-@media (prefers-reduced-motion: reduce) { .g3-intro, .g3:not(.fresh) .g3-intro { transition: none; } }
-.g3-hint { position: absolute; left: 50%; bottom: calc(var(--g3-foot, 200px) + 12px); transform: translateX(-50%); margin: 0; width: max-content; max-width: min(520px, calc(100% - 32px));
-  padding: 7px 14px; border-radius: 999px; background: rgba(10, 14, 22, 0.72); border: 1px solid rgba(214, 170, 92, 0.3); text-align: center;
+/* the first screen says what this is, and what to try first (the share eval, 16 Dec 2026: no word on the first screen said it). Both are in one
+   pill above the time panel, laid over the Earth's lower sky, and both go at the first touch, key or wheel of the visit: a first visit's words,
+   not a label every screen carries. Until 17 Dec 2026 the sentence stood under the title; the moment's own line stands there now (`.g3-lede`),
+   from the first frame, so the header never holds two paragraphs and nothing in it changes at the first touch */
+.g3-hint { position: absolute; left: 50%; bottom: calc(var(--g3-foot, 200px) + 12px); transform: translateX(-50%); margin: 0; width: max-content; max-width: min(560px, calc(100% - 32px));
+  padding: 9px 18px 10px; border-radius: 18px; background: rgba(10, 14, 22, 0.78); border: 1px solid rgba(214, 170, 92, 0.3); text-align: center;
   font: 13px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); pointer-events: none; transition: opacity .4s, visibility 0s; text-wrap: balance; }
+.g3-hint .g3-intro { display: block; margin-bottom: 2px; font: 15px/1.35 Georgia, 'Times New Roman', serif; color: #fff4dc; }
+.g3-hint .g3-try { display: block; }
 .g3:not(.fresh) .g3-hint, .g3.carded .g3-hint, .g3.finding .g3-hint { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 @media (prefers-reduced-motion: reduce) { .g3-hint, .g3:not(.fresh) .g3-hint { transition: none; } }
-@media (max-width: 600px) {
-  .g3-when .g3-intro { position: absolute; top: 100%; left: max(16px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); max-width: none; margin-top: 8px;
-    font-size: 13.5px; line-height: 1.4; pointer-events: none; transition: opacity .4s, visibility 0s; }
-  .g3:not(.fresh) .g3-when .g3-intro, .g3.carded .g3-when .g3-intro { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
-  .g3-hint { border-radius: 14px; font-size: 12.5px; padding: 6px 12px; }
-  /* a link that opens with north turned shows the compass at once: the opener keeps clear of it */
-  .g3-head:has(.g3-compass:not([data-st="0"])) .g3-intro { right: 62px; }
-}
+@media (max-width: 600px) { .g3-hint { border-radius: 14px; padding: 7px 12px 8px; } .g3-hint .g3-intro { font-size: 14.5px; } }
 /* the Layers panel: the main switches, then “More layers” (a quiet line across the panel) that opens the rest */
 .g3-layers .g3-laymore { grid-column: 1 / -1; min-height: 40px; justify-content: center; gap: 8px; color: rgba(239, 230, 210, 0.78); font-size: 13px;
   border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0 0 8px 8px; margin-top: 2px; }
@@ -1006,14 +952,8 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
   .g3-mk.land::before, .g3-mk.ocean::before, .g3-mk.super::before, .g3-mk.lake::before { content: none; }
   .g3-q::after { inset: -13px; }
 }
-/* the climate line's parts: on a phone one to a line, each begun with a capital, no “·” */
-@media (max-width: 600px) { .g3-clim .cs { display: none; } .g3-clim .cp { display: block; } .g3-clim .cp::first-letter { text-transform: uppercase; } }
-/* a phone with a card open: the title keeps its time and period, and the climate line steps aside with the opener, so less of the header lies
-   on the Earth that has moved up above the card */
-@media (max-width: 600px) { .g3.carded .g3-climrow { display: none; } }
 /* the life list's axis is one line, older → younger, over the bars and as far left as it needs */
 .lf-axis span:only-child { grid-column: 2 / 4; justify-self: end; white-space: nowrap; }
-.g3-moments.g3-side[data-crowd="1"] { visibility: hidden; }
 /* beneath the ground, today as measured (GlobeInside.tsx): the slow masses' and the slabs' names, two lines, a little smaller; the ruler's numbers,
    upright, small; the colour key of the mantle's speeds; the point tapped in the cut */
 .g3-lay.mass { white-space: normal; width: max-content; max-width: 150px; font-size: 11.5px; line-height: 14px; text-align: center; }
@@ -1025,3 +965,87 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-tomokey p { margin: 6px 0 0; font-size: 12.5px; color: rgba(242, 234, 216, 0.85); }
 .g3-here { margin: 4px 0 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(243, 215, 156, 0.18); }
 .g3-here p { margin: 0 0 6px; } .g3-here p:last-child { margin-bottom: 0; } .g3-here .src { font-size: 12px; color: rgba(242, 234, 216, 0.65); }
+
+/* ── The Earth, then (GlobeThen.tsx; 17 Dec 2026): the moment in a line under the period, and its card ─────────────────────────────────────────
+   The line: the land, its warmth against today, the ice the map draws, the eruption or impact. It is a button (a tap opens the card), set as
+   words, with a gold arrow after its last word (the word's own ::after, so the two never part and the line's text is the lede alone).
+   On a wide screen it is wrapped to the title's column, so that with a card open the Earth still has the room between the words and the card
+   (Globe3D size()); on a phone it has the header's width and a fixed room of three lines, so the Earth does not move as the words change, and it
+   steps aside while a card is open, as the climate line did */
+.g3-ledebox { margin-top: 8px; max-width: 410px; }
+@media (min-width: 761px) { .g3-ledebox { max-width: min(410px, 37vw); } }
+.g3-lede { display: block; width: 100%; margin: 0; padding: 2px 0; text-align: left; background: none; border: 0; border-radius: 4px; cursor: pointer;
+  font: 14.5px/1.46 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 1px 10px rgba(0, 0, 0, 0.85); text-wrap: pretty; }
+.g3-lede-e { white-space: nowrap; }
+.g3-lede-e::after { content: '›'; display: inline-block; margin-left: 7px; font: 600 1.25em/0.8 system-ui, sans-serif; color: #d6aa5c; transition: transform .2s; }
+.g3-lede:hover, .g3-lede:focus-visible, .g3-lede[aria-expanded="true"] { color: #fff; outline: none; }
+.g3-lede:focus-visible { outline: 2px solid rgba(214, 170, 92, 0.85); outline-offset: 3px; }
+.g3-lede[aria-expanded="true"] .g3-lede-e::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .g3-lede-e::after { transition: none; } }
+@media (pointer: coarse) { .g3-lede { min-height: 44px; } }
+@media (max-width: 600px) {
+  .g3-ledebox { margin-top: 3px; max-width: none; height: calc(3 * 1.4 * 13.5px + 6px); }
+  .g3-lede { padding: 3px 0; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
+  .g3.carded .g3-ledebox { display: none; }
+  /* a link that opens with north turned shows the compass at once, under the header at the right: the line's third row, when it has one, keeps clear */
+  .g3-head:has(.g3-compass:not([data-st="0"])) .g3-ledebox { padding-right: 0; }
+}
+/* the card, as a page of an almanac: a small tracked line and a serif headline, a paragraph whose bold values open how each is known, at most
+   three figures between hairlines (a numeral, what it means, today's beside it), what was already here, not yet and gone, then the curve */
+.g3-right:has(.g3-then) { width: 372px; }
+@media (max-width: 760px) { .g3-right:has(.g3-then) { width: auto; } }
+.g3-info.g3-then { padding: 16px 20px 12px; }
+.th-eyebrow { display: flex; align-items: flex-start; gap: 8px; padding-right: 28px; font: 600 12px/1.35 system-ui, sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(242, 234, 216, 0.64); }
+.th-eyebrow i { flex: none; width: 7px; height: 7px; margin-top: 4.5px; border-radius: 50%; background: #d6aa5c; filter: brightness(1.4) saturate(0.9); }
+.g3-info h2.th-head { margin: 7px 0 10px; padding-right: 0; font: 500 1.72rem/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -0.012em; color: #fbf3e0; }
+.th-head .g3-q { vertical-align: 7px; margin-left: 9px; opacity: 0.75; }
+.th-para { margin: 0 0 14px; font: 14.5px/1.6 system-ui, sans-serif; color: rgba(242, 234, 216, 0.86); text-wrap: pretty; }
+.th-v { display: inline; margin: 0; padding: 4px 0; background: none; border: 0; font: inherit; font-weight: 700; color: #fff4dc; text-align: left; cursor: pointer;
+  text-decoration: underline dotted rgba(214, 170, 92, 0.75); text-underline-offset: 3.5px; }
+.th-v:hover, .th-v:focus-visible { color: #fff; text-decoration: underline solid #d6aa5c; outline: none; }
+.th-figs { margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.11); }
+.th-fig { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 11px 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.11); }
+.th-lab { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 7px; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242, 234, 216, 0.64); white-space: nowrap; }
+.th-lab i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #d6aa5c; }
+.th-fig[data-k="warmth"] .th-lab i { background: #e7a35a; } .th-fig[data-k="sea"] .th-lab i, .th-fig[data-k="seas"] .th-lab i { background: #6aa9cf; } .th-fig[data-k="ice"] .th-lab i { background: #eef4f8; }
+.th-lab .g3-q { margin-left: 2px; opacity: 0.6; } .th-lab .g3-q:hover, .th-lab .g3-q:focus-visible { opacity: 1; }
+.th-fig b { grid-column: 1; grid-row: 2; align-self: start; margin-top: 6px; font: 500 1.78rem/1.05 Georgia, 'Times New Roman', serif; letter-spacing: -0.012em; color: #fbf3e0; white-space: nowrap; }
+.th-fig .th-txt { grid-column: 2; grid-row: 1 / 3; align-self: center; display: flex; flex-direction: column; gap: 3px; }
+.th-line { font: 13px/1.42 system-ui, sans-serif; color: rgba(242, 234, 216, 0.86); }
+.th-today { font: 12px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.52); }
+.g3-then .g3-note { margin: 8px 0 0; line-height: 1.45; }
+.th-stage { display: grid; gap: 11px; margin: 14px 0 6px; }
+.th-grp h3 { margin: 0 0 2px; font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: #d6aa5c; }
+.th-grp ul { list-style: none; margin: 0; padding: 0; }
+.th-grp li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.th-n { margin: 0; padding: 3px 0; background: none; border: 0; font: 14px/1.35 system-ui, sans-serif; color: #f2ead8; text-align: left; cursor: pointer;
+  text-decoration: underline dotted rgba(214, 170, 92, 0.6); text-underline-offset: 3.5px; }
+.th-n:hover, .th-n:focus-visible, .th-n[aria-expanded="true"] { color: #fff; text-decoration: underline solid #d6aa5c; outline: none; }
+.th-say { flex: none; font: 12.5px/1.35 system-ui, sans-serif; color: rgba(242, 234, 216, 0.56); white-space: nowrap; }
+p.th-say { margin: 0; white-space: normal; }
+@media (pointer: coarse) { .th-n { padding: 8px 0; } }
+.th-fact { margin: 6px 0 4px; padding: 8px 11px 9px; border-left: 2px solid #d6aa5c; border-radius: 0 8px 8px 0; background: rgba(214, 170, 92, 0.08); font: 13px/1.48 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); }
+.th-fact b { color: #fff4dc; } .th-fact a, .g3-then .src a, .lf-you-note a { color: #f3d79c; }
+.th-eyebrow.th-sub { margin-top: 16px; padding: 13px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.11); }
+.th-read { margin: 6px 0 6px; font: 15.5px/1.38 Georgia, 'Times New Roman', serif; color: #f2ead8; text-wrap: pretty; }
+.g3-then .src { margin: 0 0 8px; font-size: 12px; line-height: 1.48; color: rgba(242, 234, 216, 0.62); }
+@media (max-width: 760px) { .g3-info.g3-then { padding: 12px 16px 10px; } .g3-info h2.th-head { font-size: 1.5rem; margin: 5px 0 8px; } .th-para { font-size: 14px; line-height: 1.55; margin-bottom: 12px; }
+  .th-fig { grid-template-columns: 104px minmax(0, 1fr); padding: 9px 0 10px; } .th-fig b { font-size: 1.62rem; } }
+/* your ancestor, then: the pinned first row of “Life then” (the line, and which card is shown for it: a close cousin, never the ancestor itself),
+   and the note on that card */
+.lf-you { display: flex; align-items: flex-start; gap: 2px; margin: 2px 0 10px; padding: 9px 8px 9px 10px; border-radius: 10px; background: rgba(214, 170, 92, 0.07); border: 1px solid rgba(214, 170, 92, 0.3); }
+.lf-you-b { flex: 1; min-width: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; align-items: start; margin: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; }
+button.lf-you-b { cursor: pointer; } button.lf-you-b:hover .lf-you-what, button.lf-you-b:focus-visible .lf-you-what { color: #fff; text-decoration: underline; text-decoration-color: rgba(214, 170, 92, 0.8); text-underline-offset: 3px; }
+button.lf-you-b:focus-visible { outline: none; }
+.lf-you-pic { display: grid; place-items: center; width: 36px; min-height: 36px; margin-top: 2px; }
+.lf-you-pic .lf-sil i { background: #f1e6c8; }
+.lf-you-dot { display: block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(214, 170, 92, 0.8); }
+.lf-you-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lf-you-k { font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #d6aa5c; }
+.lf-you-what { font: 15.5px/1.3 Georgia, 'Times New Roman', serif; color: #fbf3e0; }
+.lf-you-shown { font: 12.5px/1.42 system-ui, sans-serif; color: rgba(242, 234, 216, 0.66); }
+.lf-you > .g3-q { margin: 0 0 0 2px; opacity: 0.7; }
+.lf-you-note { margin: 10px 0 10px; padding: 10px 12px 4px; border-radius: 10px; background: rgba(214, 170, 92, 0.07); border: 1px solid rgba(214, 170, 92, 0.3); }
+.lf-you-note .th-eyebrow { display: block; padding-right: 0; letter-spacing: 0.1em; color: #d6aa5c; }
+.g3-info.lf .lf-you-note p { margin: 6px 0 7px; }
+.lf-you-go .link { font: 600 13.5px system-ui, sans-serif; }

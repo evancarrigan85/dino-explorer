@@ -90,12 +90,13 @@ type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: st
 // something to go to once its moment is built: a mark to turn to (by its name), an animal's site, a card to open, or a shared link's view
 interface Aim { t: number; text?: string; life?: Life; pick?: Pick; view?: number[] }
 // a link to this moment (Evan, 15 Dec 2026: “shareable links”): #/globe3d/<million years ago>?v=<lat>,<lon>,<distance>[,<north's turn, degrees>]&town=<name>,<lat>,<lon>&open=<kind>:<id>&sure=<0–2>
+// (open=then: “The Earth, then”, the moment in words and figures)
 // — the time, where the globe is turned, the town followed and the card open; read once when the page opens, then the address keeps the time only
 interface Shared { view?: number[]; town?: Town; open?: [string, string]; sure?: number }
 const readShare = (h: string): Shared => { const q = h.split('?')[1]; if (!q) return {}; const P = new URLSearchParams(q), out: Shared = {};
   const v = (P.get('v') || '').split(',').map(Number); if ((v.length === 3 || v.length === 4) && v.every(Number.isFinite) && Math.abs(v[0]) <= 90) out.view = v;
   const tw = (P.get('town') || '').split(','); if (tw.length >= 3) { const lon = +tw.pop()!, lat = +tw.pop()!, name = tw.join(',').trim().slice(0, 60); if (name && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) out.town = { name, lat, lon }; }
-  const o = P.get('open'), k = o ? o.indexOf(':') : -1; if (o && k > 0) out.open = [o.slice(0, k), o.slice(k + 1)];
+  const o = P.get('open'), k = o ? o.indexOf(':') : -1; if (o && k > 0) out.open = [o.slice(0, k), o.slice(k + 1)]; else if (o === 'then') out.open = ['then', ''];   // (“The Earth, then” has no id: the moment is the address's own)
   const su = +(P.get('sure') || ''); if (su > 0 && su <= 2) out.sure = su;   // (the evidence lens, “How sure are we?”)
   return out; };
 // “Where was my town?”: a place on today's map, carried back on its plate (as the atlas map's pin), how far it went, and what lay there
@@ -185,9 +186,10 @@ interface Info { lat: number; lon: number; t: number; cell: number; today: [numb
   cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null;
   held?: { in: { name: string; color: string }[]; of: number } | null; reach?: { digs: number; kinds: string[] } | false | null }
 // what this is, in a sentence, and the first thing to try (the hint goes at the first touch)
-// (17 Dec 2026: the opener and the moment's own line, the lede, share one place under the period. A first visit reads the opener there; at the first
-// touch it gives way to the lede. Today's lede says what this is and what to try by itself, so there the hint keeps only the tap.)
-const INTRO = 'Our Earth as it was, drawn from the evidence: where the land and seas lay, and what lived there.';
+// (17 Dec 2026: the line under the period is the moment's own, the lede of “The Earth, then”, from the first frame. The opener's sentence moved
+// down into the hint's pill, above the time panel, so a first visit reads what this is and what to try in one place, and a phone's header holds
+// one paragraph, never two. Both go at the first touch. Today's lede says “Drag the timeline…” itself, so there the pill keeps only the tap.)
+const INTRO = 'Our Earth as it was, drawn from the evidence.';
 const HINT = 'Drag the timeline to travel back in time. Tap the globe to ask what was there.', HINT_NOW = 'Tap the globe to ask what is there.';
 const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The continents and seas of the time'], ['places', 'Places', 'Painted places, eruptions and impacts'],
   ['life', 'Life', 'Where the animals of the moment were found'],
@@ -1488,10 +1490,9 @@ export function Globe3D() {
       root.querySelectorAll('.g3-time, .g3-right > *').forEach(e => add(e.getBoundingClientRect()));
       const head = root.querySelector('.g3-head');
       if (head) { const rg = document.createRange(), tw = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);
-        // (the opener, folded away at the first touch, keeps its words' boxes while it is hidden: they are not there)
-        const gone = !el.parentElement?.classList.contains('fresh');
-        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim() || (gone && n.parentElement?.closest('.g3-intro'))) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
-        head.querySelectorAll('button, a, svg').forEach(e => add(e.getBoundingClientRect())); }
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
+        // (the moment's line is a button as wide as its column: its words' own boxes, above, stand for it)
+        head.querySelectorAll('button:not(.g3-lede), a, svg').forEach(e => add(e.getBoundingClientRect())); }
       Object.assign(U0, { at: now, w, h, b: out }); return out; };
     const placeInside = (w: number, h: number, boxes: [number, number, number, number][]) => {
       INS.shown = []; INS.rulShown = []; INS.masses = [];
@@ -1739,12 +1740,10 @@ export function Globe3D() {
       let x = wide ? -Math.round(Math.min(w * 0.06, 110)) : 0;
       if (wide && panelOn && right && right.offsetHeight > 40) { const R = right.offsetLeft - 16;
         let Lc = 0; const x0 = el.getBoundingClientRect().left, rg = document.createRange();   // (where the words of the title's column end, not their boxes)
-        // (the opener's words only while it is there: folded away at the first touch it still measured 400 px wide, so the Earth sat 70 px
-        //  further under the card, and the cut into the Earth, in its upper right, lay behind the card with its names)
-        const gone = !el.parentElement?.classList.contains('fresh');
-        for (const e of el.parentElement?.querySelectorAll('.g3-when, .g3-moments.g3-side') || []) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-          if (getComputedStyle(e).visibility === 'hidden') continue;   // (the side moments, hidden while the time panel reaches them)
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim() || (gone && n.parentElement?.closest('.g3-intro'))) continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
+        // (only words that are there, as wide as they are drawn: the moment's line is wrapped to the title's column, `.g3-lede`, so that it never
+        //  pushes the Earth under the card; a first visit's opener, once 400 px wide here, is now in the pill above the time panel)
+        for (const e of el.parentElement?.querySelectorAll('.g3-when') || []) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
       const y = Math.round(dy);
       if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }
@@ -2187,7 +2186,7 @@ export function Globe3D() {
         x = best || { name: 'A place ' + (nearTown(x.lat, x.lon) || 'far from any town on this atlas'), lat: Math.round(x.lat * 2) / 2, lon: Math.round(x.lon * 2) / 2 }; }
       q.push('town=' + encodeURIComponent(x.name).replace(/%20/g, '+') + ',' + x.lat + ',' + x.lon); }
     const open = pick ? ('place' in pick ? 'place:' + pick.place.id : 'spark' in pick ? 'spark:' + pick.spark.name : 'fact' in pick ? 'fact:' + pick.fact.id : 'empire' in pick ? 'empire:' + pick.empire.id
-      : 'belief' in pick ? 'belief:' + pick.belief.id : 'town' in pick ? 'town:1' : '') : chosen ? 'life:' + chosen.id : thenOpen ? 'then:1' : '';
+      : 'belief' in pick ? 'belief:' + pick.belief.id : 'town' in pick ? 'town:1' : '') : chosen ? 'life:' + chosen.id : thenOpen ? 'then' : '';
     if (open) q.push('open=' + encodeURIComponent(open).replace(/%3A/g, ':').replace(/%20/g, '+'));
     if (sure > 0) q.push('sure=' + Math.round(sure * 100) / 100);
     return location.href.split('#')[0] + '#/globe3d/' + t + (q.length ? '?' + q.join('&') : ''); };
@@ -2257,7 +2256,7 @@ export function Globe3D() {
   useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info, fresh]);   // (the globe moves out from under a card; again when the opener goes)
   // “The Earth, then”: the line under the period follows the time as it moves (it needs only the curve, the sea level and the ice tables); the card
   // is of the moment built, with the share of the continents under the sea that the build worked out, and the town where its ground lay then
-  const lede = useMemo(() => eng ? ledeOf(thenIn(eng, t, null)) : '', [eng, t]), opener = fresh && t > 0.00001;
+  const lede = useMemo(() => eng ? ledeOf(thenIn(eng, t, null)) : '', [eng, t]);
   const thenI = useMemo(() => eng && clim ? thenIn(eng, clim.t, clim.share) : null, [eng, clim]);
   const townNow = useMemo(() => eng && clim && townCard && Math.abs(townCard.t - clim.t) < 1e-9 ? townSay(townCard, eng.underIce) : null, [eng, clim, townCard]);
   if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
@@ -2274,10 +2273,13 @@ export function Globe3D() {
       <div className="g3-when"><span className="g3-kicker">Before Us<span className="g3-kick2"> · the living globe</span></span>
         <div className="g3-titlerow"><h1>{timeWords(t)}</h1><button className="g3-share" onClick={share} aria-label="Share this moment: a link to this time, this view and the card that is open" title="Share this moment">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-4 4 4" /><path d="M4.5 10v6.5h11V10" /></svg></button></div>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
-        {/* the moment in a line (GlobeThen.tsx): the land, its warmth, the ice the map draws, the eruption or impact; a tap opens “The Earth, then”.
-            On a first visit the same place says what this is, until the first touch (at Today the line says it itself) */}
-        {(opener || lede) && <button className={'g3-lede' + (opener ? ' g3-intro' : '')} aria-expanded={thenOpen} onClick={() => thenOpen ? setThenOpen(false) : openThen()}
-          title={t <= 0.00001 ? 'The Earth, now: today in words and figures' : 'The Earth, then: this moment in words and figures'}>{opener ? INTRO : lede}</button>}</div>
+        {/* the moment in a line (GlobeThen.tsx): the land, its warmth, the ice the map draws, the eruption or impact; a tap opens “The Earth, then” */}
+        <div className="g3-ledebox">{lede && (() => { const cut = lede.lastIndexOf(' '), now = t <= 0.00001;
+          // (the last word and the arrow after it never part: the arrow is the word's own ::after, so the line's text is the lede and nothing else)
+          return <button className="g3-lede" aria-expanded={thenOpen} onClick={() => thenOpen ? setThenOpen(false) : openThen()}
+            aria-label={lede + (now ? ' Open The Earth, now: today in words and figures.' : ' Open The Earth, then: this moment in words and figures.')}
+            title={now ? 'The Earth, now: today in words and figures' : 'The Earth, then: this moment in words and figures'}>
+            <span className="g3-lede-t">{lede.slice(0, cut + 1)}<span className="g3-lede-e">{lede.slice(cut + 1)}</span></span></button>; })()}</div></div>
           {/* (in the header: on a phone it sits just under the title's block, whatever its height) */}
       <button className="g3-compass" ref={compassRef} onClick={() => api.current?.compass()} aria-label="North is up" title="North is up">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle className="ring" cx="20" cy="20" r="16.5" /><text x="20" y="10.2">N</text>
@@ -2288,7 +2290,8 @@ export function Globe3D() {
     {status && <div className="g3-status">{status}</div>}
     {shareMsg && <div className="g3-toast" role="status">{shareMsg}</div>}
     {banner && <div className="g3-banner" role="note"><b>{banner[0]}</b><span>{banner[1]}</span></div>}
-    <p className="g3-hint" role="note" aria-hidden={!fresh}>{t <= 0.00001 ? HINT_NOW : HINT}</p>
+    {/* a first visit's words, above the time panel: what this is, and what to try first; gone at the first touch, key or wheel */}
+    <p className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span> <span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></p>
     <nav className="g3-time">
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}
