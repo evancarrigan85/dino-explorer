@@ -2288,8 +2288,8 @@ export function Globe3D() {
       {side && moments}
           {/* (in the header: on a phone it sits just under the title's block, whatever its height) */}
       <button className="g3-compass" ref={compassRef} onClick={() => api.current?.compass()} aria-label="North is up" title="North is up">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle className="ring" cx="20" cy="20" r="16.5" /><text x="20" y="10.2">N</text>
-        <path className="nn" d="M20 12.2l3.3 7.8h-6.6z" /><path className="ns" d="M20 27.8l3.3-7.8h-6.6z" /><circle className="hub" cx="20" cy="20" r="1.3" /></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path className="ring" d="M27.4 5.3A16.5 16.5 0 1 1 12.6 5.3" /><text x="20" y="11.6">N</text>
+        <path className="nn" d="M20 14.2l3 6.6h-6z" /><path className="ns" d="M20 29l3-8.2h-6z" /><circle className="hub" cx="20" cy="20.8" r="1.3" /></svg>
       </button>
     </header>
     {findOpen && <GlobeFind items={findItems} start={findStart} onClose={() => setFindOpen(false)} />}

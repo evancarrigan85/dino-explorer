@@ -50,7 +50,8 @@ const domMetrics = () => {
     return { text: e.textContent, named, box: [r.left, r.top, r.right, r.bottom], all: [all.left, all.top, all.right, all.bottom], color: rgb(getComputedStyle(tx).color), size: parseFloat(getComputedStyle(tx).fontSize) }; });
   const ui = [...document.querySelectorAll('.g3-head .g3-views, .g3-head .g3-when > *, .g3-head .g3-moments, .g3-time, .g3-right > *, .g3-find')].filter(vis).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
   let minFont = 99, minAt = ''; for (const e of document.querySelectorAll('.g3 *')) { if (!vis(e) || !e.childNodes.length || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
-    const f = parseFloat(getComputedStyle(e).fontSize); if (f < minFont) { minFont = f; minAt = (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] + ' ' : e.tagName.toLowerCase() + ' ') + e.textContent.trim().slice(0, 24); } }
+    // (a letter in a drawing is as big as the drawing makes it: the compass's N was 7.5 in a drawing shown at nine tenths, under 7 px)
+    const cm = e.getScreenCTM ? e.getScreenCTM() : null, f = parseFloat(getComputedStyle(e).fontSize) * (cm ? Math.hypot(cm.a, cm.b) : 1); if (f < minFont) { minFont = f; minAt = (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] + ' ' : e.tagName.toLowerCase() + ' ') + e.textContent.trim().slice(0, 24); } }
   // (the disc and the land from the canvas's own pixels, read from the bottom up; d is the drawing buffer's pixels per CSS pixel)
   const cv = document.querySelector('canvas.g3-canvas'), cr = cv.getBoundingClientRect(), l = window.__globe3d.light(), d = cv.height / cr.height;
   return { names, ui, minFont, minAt, disc: { cx: cr.left + (l.box[0] + l.box[2]) / 2 / d, cy: cr.top + cr.height - (l.box[1] + l.box[3]) / 2 / d, r: l.r / d }, w: innerWidth, h: innerHeight,
