@@ -944,9 +944,10 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-compass { position: fixed; z-index: 4; left: max(20px, env(safe-area-inset-left)); bottom: calc(var(--g3-foot, 200px) + 12px); width: 44px; height: 44px; padding: 0;
   border-radius: 50%; display: grid; place-items: center; background: rgba(9, 13, 21, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); color: #efe6d2;
   cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); transition: opacity .2s, border-color .2s; }
-.g3-compass svg { width: 36px; height: 36px; transform: rotate(var(--ro, 0deg)); }
+.g3-compass svg { width: 40px; height: 40px; transform: rotate(var(--ro, 0deg)); }
 .g3-compass .ring { fill: none; stroke: rgba(239, 230, 210, 0.28); stroke-width: 1; }
-.g3-compass text { font: 600 7.5px system-ui, sans-serif; fill: #efe6d2; text-anchor: middle; }
+/* (the N is 11 px on the screen, 10 on a phone: at 7.5 in a 36 px drawing it was under 7, found by the look eval) */
+.g3-compass text { font: 700 11px system-ui, sans-serif; fill: #efe6d2; text-anchor: middle; }
 .g3-compass .nn { fill: #e0674a; } .g3-compass .ns { fill: rgba(239, 230, 210, 0.5); } .g3-compass .hub { fill: #0b1019; }
 /* hidden at rest (north up, the whole Earth in view), as a map's compass is: it comes when there is something to put back */
 .g3-compass { transition: opacity 0.25s, visibility 0s; }
@@ -956,7 +957,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3.finding .g3-compass { visibility: hidden; }
 @media (max-width: 760px) {
   .g3-compass { position: absolute; left: auto; bottom: auto; right: max(12px, env(safe-area-inset-right)); top: calc(100% + 10px); width: 40px; height: 40px; }
-  .g3-compass svg { width: 33px; height: 33px; }
+  .g3-compass svg { width: 37px; height: 37px; }
   .g3.carded.sheet-up .g3-compass { visibility: hidden; }
 }
 /* the first screen says what this is, and what to try first (the share eval, 16 Dec 2026: no word on the first screen said it). The line sits

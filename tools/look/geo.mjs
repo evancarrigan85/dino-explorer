@@ -71,6 +71,8 @@ const NAMES = () => [...document.querySelectorAll('.g3-mk.land, .g3-mk.ocean, .g
 async function clean(p, file) { const st = await p.addStyleTag({ content: HIDE }); await p.waitForTimeout(150); await p.screenshot({ path: file }); await st.evaluate(e => e.remove()); }
 async function layer(p, word, on) {
   await p.locator('.g3-laybtn').click(); const b = p.locator(`#g3-layers button[aria-label="${word}"]`);
+  // (a lesser switch waits under “More layers”: open them first)
+  if (!(await b.count())) { const m = p.locator('#g3-layers .g3-laymore[aria-expanded="false"]'); if (await m.count()) await m.click(); }
   if ((await b.getAttribute('aria-pressed')) !== String(on)) await b.click();
   await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); await p.evaluate(() => window.__globe3d.bench(3)); }
 const view = (p, at, z) => p.evaluate(([la, lo, z]) => { const g = window.__globe3d; g.view(la, lo, (g.fitDist() || g.dist()) * z); g.bench(3); }, [at[0], at[1], z]);
