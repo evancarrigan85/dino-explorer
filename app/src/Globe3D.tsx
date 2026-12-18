@@ -1464,9 +1464,11 @@ export function Globe3D() {
     const globeR = (h: number) => { const d = camera.position.length(); return d <= 1 ? 1e4 : (h / 2) * Math.tan(Math.asin(1 / d)) / Math.tan(camera.fov * Math.PI / 360); };
     // THE LINES ARE WRITTEN ONLY WHEN THEY CHANGE (17 Dec 2026; measured: every frame rewrote all 46 paths, an empty string to each one whose
     // layer was switched off, and the browser parsed and painted the whole layer again). Each line keeps the string its paths hold: a layer
-    // switched off is emptied once and then left alone, and a frame in which the view has not moved writes nothing. A point is written to
-    // LINE_Q parts of a pixel, and one that lands where the last did is left out
-    const LINE_Q = 1, LA = new THREE.Vector3(), LB = new THREE.Vector3();
+    // switched off is emptied once and then left alone, and a frame in which the view has not moved writes nothing. A point is written to the
+    // half pixel (LINE_Q parts of one), and one that lands where the last did is left out. (Halves, not whole pixels: looked at on a phone's
+    // screen, three dots to a pixel, whole pixels made a straight sea route a line of small kinks; halves cannot be told from the tenths
+    // written before, and the strings are an eighth shorter)
+    const LINE_Q = 2, LA = new THREE.Vector3(), LB = new THREE.Vector3(), lq = (v: number) => Math.round(v * LINE_Q) / LINE_Q;
     const placeLines = (w: number, h: number) => {
       const cam = camera.position, q = LA, to = LB;
       for (const ln of lines) {
@@ -1476,9 +1478,9 @@ export function Globe3D() {
             to.copy(cam).sub(p).normalize(); if (q.copy(p).normalize().dot(to) < 0.03 || cutIn(p)) { pen = false; continue; }   // (the far side, and the very edge; and inside the cut)
             q.copy(p).project(camera); const x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
             if (ln.ticks && pen) { const Lh = Math.hypot(x - px, y - py); if (Lh > 0 && Lh < w / 2) { const ux = (x - px) / Lh, uy = (y - py) / Lh;
-              for (let s = carry; s < Lh; s += 6) { const a = px + ux * s, b = py + uy * s; ticks += 'M' + a.toFixed(1) + ' ' + b.toFixed(1) + 'l' + (-uy * 3.2).toFixed(1) + ' ' + (ux * 3.2).toFixed(1); }
+              for (let s = carry; s < Lh; s += 6) ticks += 'M' + lq(px + ux * s) + ' ' + lq(py + uy * s) + 'l' + (-uy * 3.2).toFixed(1) + ' ' + (ux * 3.2).toFixed(1);
               carry = ((carry - Lh) % 6 + 6) % 6; } }
-            const rx = Math.round(x * LINE_Q) / LINE_Q, ry = Math.round(y * LINE_Q) / LINE_Q;
+            const rx = lq(x), ry = lq(y);
             if (!pen || rx !== lx || ry !== ly) { d += (pen ? 'L' : 'M') + rx + ' ' + ry; lx = rx; ly = ry; }
             pen = true; px = x; py = y;
           } }
@@ -1599,10 +1601,12 @@ export function Globe3D() {
     // against every other. Now each mark keeps what its element holds (nothing is read back), and the pass that decides which names are shown,
     // and on which side of their dots, runs only on some frames:
     //   in full: when the marks or a layer changed, the screen changed size, a check asks, the cut is open (its names come first), the view
-    //            has jumped (NAME_JUMP px), on every third moving frame once the view has moved NAME_PX px since the last one, and as soon as
-    //            the view has been still for NAME_REST ms (or a frame is drawn with it still), so that the names at rest are always a full pass's;
-    //   carried: on the moving frames between, each shown name is only moved to where its point now is and faded or hidden at the rim, with
-    //            the side and the words the last full pass gave it;
+    //            was put somewhere at one go (not by a hand, a glide or a turn the page makes), it has jumped NAME_JUMP px, on every third
+    //            moving frame once the view has moved NAME_PX px since the last full pass, and as soon as the view has been still for
+    //            NAME_REST ms (or a frame is drawn with it still), so that the names at rest are always a full pass's;
+    //   carried: on the moving frames between, each shown name is only moved to where its point now is (so every name is in its place on
+    //            every frame) and faded or hidden at the rim, with the side and the words the last full pass gave it; a name that comes
+    //            round the rim, or finds room, waits for the next full pass, two frames at most;
     //   not at all: when neither the view nor anything else has changed since the last pass.
     const NAME_PX = 4, NAME_EVERY = 3, NAME_JUMP = 80, NAME_REST = 30;
     const MK = { marks: null as Mark[] | null, L: null as Layers | null, w: 0, h: 0, nameR: 0, n: 0, part: false, cam: new Float64Array(32),
@@ -1614,13 +1618,15 @@ export function Globe3D() {
       if (m.tx !== tx || m.ty !== ty) { m.tx = tx; m.ty = ty; m.st.transform = `translate(${tx}px, ${ty}px)`; } };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
     let lastR = 0;
-    const placeMarks = (force = false) => {
+    // (force: in full whatever has changed; moving: the view is being moved, by a hand, a glide or a turn the page makes)
+    const placeMarks = (force = false, moving = false) => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, R = lastR = globeR(h);
       // has the view moved since the last pass? (the camera's own matrices, which place every name)
       const cw = camera.matrixWorldInverse.elements, cp = camera.projectionMatrix.elements, K = MK.cam; let same = MK.w === w && MK.h === h;
       for (let i = 0; i < 16; i++) { if (K[i] !== cw[i] || K[16 + i] !== cp[i]) same = false; K[i] = cw[i]; K[16 + i] = cp[i]; }
       let full = force || faces.visible || MK.marks !== marks || MK.L !== L || MK.nameR !== SHOW.nameR || MK.w !== w || MK.h !== h;
       if (!full && same) { if (!MK.part) { MK.skip++; return; } full = true; }   // (nothing has moved: nothing to do, unless the names were only carried: they settle)
+      if (!moving) full = true;   // (put somewhere at one go: placed in full at once, so a view a check or a link sets has its names on its first frame)
       if (!full) {   // (moving: how far, in px, since the names were last placed in full; the two points off the middle count double, for a turn of north or a pinch)
         let mv = 0; for (let i = 0; i < 3; i++) { const q = MQ.copy(MK.ref[i]).project(camera), dd = Math.hypot((q.x + 1) / 2 * w - MK.at[i * 2], (1 - q.y) / 2 * h - MK.at[i * 2 + 1]); mv = Math.max(mv, i ? dd * 2 : dd); }
         full = mv > NAME_JUMP || (MK.n >= NAME_EVERY - 1 && mv > NAME_PX); }
@@ -1762,7 +1768,7 @@ export function Globe3D() {
       if (drawnPR === PR_FULL) renderer.render(scene, camera);
       else { const rw = Math.max(1, Math.round(el.clientWidth * drawnPR)), rh = Math.max(1, Math.round(el.clientHeight * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
         renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
-      const p1 = performance.now(); placeMarks(force);
+      const p1 = performance.now(); placeMarks(force, moved || anim);
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; }
       // (nothing drawn and the view still for a moment: names that the last moving frame only carried are placed in full, so what stands at rest
       // is a full pass's; a moment, because on a screen that refreshes faster than the hand reports, every other frame has no motion in it)
