@@ -189,13 +189,14 @@ export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
         : <i className="bs-line h" style={{ left: px(f.line.x), width: px(f.line.len), bottom: py(FOOT + f.line.y) }}><b style={{ marginLeft: (f.line.dx * u).toFixed(1) + 'px' }}>{f.line.lab}{f.line.tag && <small> · {f.line.tag}</small>}</b></i>)}
       <i className="bs-ground" style={{ bottom: py(FOOT) }} />
     </div>
-    {edit ? <form className="bs-you bs-edit" onSubmit={save}>
+    {edit ? <form className="bs-you bs-edit" onSubmit={save} noValidate>{/* (noValidate: a number out of range is answered in the card's own words, not by the browser's bubble, which lay over the sentence) */}
         <label>Your height <input ref={input} type="number" inputMode="numeric" min={YOU_MIN} max={YOU_MAX} step={1} defaultValue={me.set ? me.cm : ''} placeholder={String(YOU_DEFAULT)} aria-label="Your height in centimetres" /> cm</label>
         <button type="submit" className="link">Done</button>
-        <small>{bad ? `Between ${YOU_MIN} and ${YOU_MAX} cm, or leave it empty for a ten-year-old. ` : ''}It stays on this device and is never sent.</small>
+        <small role={bad ? 'alert' : undefined}>{bad ? <b>Between {YOU_MIN} and {YOU_MAX} cm, or leave it empty for a ten-year-old. </b> : null}It stays on this device and is never sent.</small>
       </form>
-      : <div className="bs-you"><i className="bs-dot" aria-hidden="true" /><span className="bs-who">{who}</span><span aria-hidden="true"> · </span>
-        <button className="link bs-change" onClick={() => setEdit(true)}>{me.set ? 'change' : 'use my height'}</button>{help}</div>}
+      : <div className="bs-you bs-read"><span className="bs-row">{/* (who it is, then what can be done about it: on a narrow card the second goes to a line of its own, and the dot between them, drawn in a strip the edge hides, goes with it out of sight) */}
+        <span className="bs-me"><i className="bs-dot" aria-hidden="true" /><span className="bs-who">{who}</span></span>
+        <span className="bs-do"><button className="link bs-change" onClick={() => setEdit(true)}>{me.set ? 'change' : 'use my height'}</button>{help}</span></span></div>}
     <p className="bs-say"><b>{s.head}</b>: {whole(s.cmp)}.</p>
     {notes.length > 0 && <p className="bs-note g3-note">{notes.map((n, i) => <span key={i}>{i > 0 ? ' ' : ''}{n}</span>)}</p>}
   </figure>;

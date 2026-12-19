@@ -1047,6 +1047,10 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .bs-lead { inset: 0; width: 100%; height: 100%; overflow: visible; }
 .bs-lead path { fill: none; stroke: rgba(242, 234, 216, 0.42); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
 .bs-you { display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; margin: 6px 0 0; font: 12.5px/1.5 system-ui, sans-serif; color: rgba(242, 234, 216, 0.8); }
+.bs-you.bs-read { display: block; overflow-x: clip; }
+.bs-row { display: flex; align-items: center; flex-wrap: wrap; margin-left: -1em; }
+.bs-me, .bs-do { position: relative; display: inline-flex; align-items: center; gap: 4px; padding-left: 1em; white-space: nowrap; }
+.bs-do::before { content: '·'; position: absolute; left: 0; width: 1em; text-align: center; }
 .bs-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff8a72; flex: none; margin-right: 3px; }
 .g3-info .bs-you .link { font: inherit; min-height: 24px; }
 .bs-you .g3-q { opacity: 0.6; } .bs-you .g3-q:hover, .bs-you .g3-q:focus-visible { opacity: 1; }
@@ -1054,6 +1058,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .bs-edit input { width: 72px; padding: 3px 6px; font: 16px/1.2 system-ui, sans-serif; color: #f3ead8; background: rgba(255, 255, 255, 0.07); border: 0; border-bottom: 1.5px solid #ff8a72; border-radius: 3px 3px 0 0; }
 .bs-edit input:focus-visible { outline: 2px solid rgba(243, 215, 156, 0.7); outline-offset: 1px; }
 .g3-info .bs-edit small { flex-basis: 100%; font: 12px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.66); }
+.g3-info .bs-edit small b { font-weight: 600; color: #f3d79c; }
 .g3-info.lf p.bs-say { margin: 6px 0 0; font: 15px/1.4 Georgia, 'Times New Roman', serif; color: #f3ead8; }
 .g3-info.lf p.bs-say b { font-weight: 600; color: #f3d79c; } .bs-nb { white-space: nowrap; }
 .g3-info.lf p.bs-note { margin: 4px 0 0; max-width: none; }

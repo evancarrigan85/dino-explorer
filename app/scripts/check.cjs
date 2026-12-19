@@ -1384,12 +1384,15 @@ srv.listen(0, '127.0.0.1', async () => {
       // the reader's own height: one tap, one number; the child becomes “you”, the scale and the sentence are worked out again, and it stays here
       const n0 = sent.length; await p.locator('.bs-change').click(); await p.waitForSelector('.bs-edit input', { timeout: 5000 }).catch(() => {});
       const promise = await p.locator('.bs-edit').innerText().catch(() => ''), fields = await p.locator('.bs-edit input').count();
+      // (a number no person is: the card answers in its own words, keeps the field open and keeps nothing)
+      await p.fill('.bs-edit input', '300').catch(() => {}); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+      const wrong = await p.evaluate(() => ({ says: (document.querySelector('.bs-edit small') || {}).textContent || '', open: !!document.querySelector('.bs-edit input'), kept: localStorage.getItem('beforeus.height'), cm: window.__globe3d.beside().cm }));
       await p.fill('.bs-edit input', '123').catch(() => {}); await p.keyboard.press('Enter');
       const B2 = await p.waitForFunction(() => { const q = window.__globe3d.beside(); return q && q.cm === 123 && !q.editing && q; }, null, { timeout: 10000 }).then(h => h.jsonValue(), () => null), S2 = scale(B2);
-      ok(dev + ': “use my height” opens one number field that says it stays on this device; with 123 cm the child is “you”, the drawing is to scale again and the sentence says eleven of you',
-        fields === 1 && /stays on this device and is never sent/.test(promise) && !!B2 && B2.set && B2.who === 'you, 123 cm' && B2.kept === '123' && fits(S2) && B2.kid.h < 0.95 * B.kid.h
+      ok(dev + ': “use my height” opens one number field that says it stays on this device; 300 is refused in plain words and nothing is kept; with 123 cm the child is “you”, the drawing is to scale again and the sentence says eleven of you',
+        fields === 1 && /stays on this device and is never sent/.test(promise) && /^Between 50 and 230 cm, or leave it empty for a ten-year-old\./.test(wrong.says) && wrong.open && wrong.kept === null && wrong.cm === 140 && !!B2 && B2.set && B2.who === 'you, 123 cm' && B2.kept === '123' && fits(S2) && B2.kid.h < 0.95 * B.kid.h
         && B2.says === 'Up to about 13 m long: about ' + NUM[count(13 / 1.23)] + ' of you lying head to toe.' && B2.n === 11 && await p.locator('.bs-change').innerText() === 'change',
-        JSON.stringify({ promise, fields, S2, kid: B2 && [+B.kid.h.toFixed(1), +B2.kid.h.toFixed(1)], who: B2 && B2.who, kept: B2 && B2.kept, says: B2 && B2.says }));
+        JSON.stringify({ promise, fields, wrong, S2, kid: B2 && [+B.kid.h.toFixed(1), +B2.kid.h.toFixed(1)], who: B2 && B2.who, kept: B2 && B2.kept, says: B2 && B2.says }));
       // a wingspan is a measured line: no outline in the drawing, the small picture beside the name its own shape, and a relative's said so
       const Q = await card('quetzalcoatlus'), HQ = await head();
       ok(dev + ': a wingspan is a measured line as long as the card’s wingspan, to the pixel, with no outline stretched to fit; its small picture keeps its shape beside the name',
