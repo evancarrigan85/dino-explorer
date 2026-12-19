@@ -699,8 +699,8 @@ builds, passes the checks and has been looked at.
   to draw it to scale.” and draws nothing. When the drawing does not show the animal's picture, the picture stays small beside the name
   (`besideHasOutline`). A relative's or a group member's outline says whose it is right under the drawing, with its artist; the credit in full
   stays at the card's foot. **The reader's height** (`readerCm`, `beforeus.height`, the classic view's key, so the two views share it; 50–230 cm;
-  until given, a 10-year-old, about 140 cm, and the card says so): “use my height” (then “change”) opens one number field; the number is kept on
-  the device and sent nowhere (no request, no address, no shared link: `share()` leaves it out); the field left empty gives the 10-year-old back.
+  until given, a ten-year-old, about 140 cm, and the card says so): “use my height” (then “change”) opens one number field; the number is kept on
+  the device and sent nowhere (no request, no address, no shared link: `share()` leaves it out); the field left empty gives the ten-year-old back.
   Its “?” is `beside` in `GlobeHow.tsx`. Hooks `beside()` (the open card: its numbers and the drawing's boxes as the browser laid them out),
   `besideAll(cm, set, u)` (every card's drawing and sentence, none opened).
   **Speed and sharing the screen** (Evan, 8 Dec 2026: “It's pretty slow and unresponsive and pops cover too much”): it asks for frames

@@ -16,7 +16,7 @@ import { silUrl, type Life } from './GlobeLife';
 
 const KEY = 'beforeus.height';                         // as ENTRY_H in the classic view: the two views share the reader's height
 export const YOU_DEFAULT = 140, YOU_MIN = 50, YOU_MAX = 230;
-/** the reader's height in cm, and whether they gave it (else a 10-year-old's, about 140 cm, as the classic view takes) */
+/** the reader's height in cm, and whether they gave it (else a ten-year-old's, about 140 cm, as the classic view takes) */
 export function readerCm(): { cm: number; set: boolean } {
   try { const v = +(localStorage.getItem(KEY) || 0); if (v >= YOU_MIN && v <= YOU_MAX) return { cm: v, set: true }; } catch { /* no storage: the default */ }
   return { cm: YOU_DEFAULT, set: false };
@@ -39,7 +39,7 @@ const HAND = 0.12;                                     // the classic view's lin
 
 export interface Said { head: string; cmp: string; n: number | null; how: 'of-you' | 'same' | 'part' | 'of-them' | 'hand' | 'times' | 'cm' }
 const isHom = (x: Life) => !!x.hom || x.g === 'hominin';
-/** the one sentence: the card's size with the card's own hedge, then the comparison with the reader (or, until they give a height, a 10-year-old).
+/** the one sentence: the card's size with the card's own hedge, then the comparison with the reader (or, until they give a height, a ten-year-old).
  *  `n` is the number the comparison says (how many of you, how many times, the fraction, the centimetres), for the checks to work out again */
 export function say(x: Life, cm: number, set: boolean): Said | null {
   const L = x.len || 0; if (!(L > 0)) return null;
@@ -48,7 +48,7 @@ export function say(x: Life, cm: number, set: boolean): Said | null {
   const dim = kind === 't' ? 'tall' : kind === 's' ? 'tall at the shoulder' : kind === 'a' ? 'across' : kind === 'w' ? 'from wingtip to wingtip' : 'long';
   const body = (kind === 'sh' ? 'a shell ' : '') + lead + ' ' + sizeWords(L) + ' ' + dim + (orMore ? ' or more' : '');
   const head = body[0].toUpperCase() + body.slice(1), more = orMore ? ', or more' : '';
-  const who = set ? 'you' : 'a 10-year-old', whose = set ? 'your' : 'a 10-year-old’s', tallAs = set ? 'you are tall' : 'a 10-year-old is tall';
+  const who = set ? 'you' : 'a ten-year-old', whose = set ? 'your' : 'a ten-year-old’s', tallAs = set ? 'you are tall' : 'a ten-year-old is tall';
   const frac = () => FRACS.reduce((a, b) => Math.abs(b[0] - r) < Math.abs(a[0] - r) ? b : a);
   // near the reader's own height: “about as … as” within 7%, else a little more or a little less
   const near = (as: string, er: string) => Math.abs(r - 1) <= 0.07 ? `about as ${as} as` : r > 1 ? `a little ${er} than` : 'a little shorter than';
@@ -61,7 +61,7 @@ export function say(x: Life, cm: number, set: boolean): Said | null {
     if (r >= 1.25) { const m = many(r); return { head, how: 'times', n: m.n, cmp: `${under ? 'less than' : 'about'} ${m.n === 2 ? 'twice' : m.w + ' times'} as tall as ${who}${more}` }; }
     if (r >= 0.8) return { head, how: 'same', n: 1, cmp: under ? (L <= you ? `shorter than ${who}` : `about as tall as ${who}, or less`) : `${near('tall', 'taller')} ${who}` };
     if (r >= 0.29) { const f = frac(); return { head, how: 'part', n: f[0], cmp: under ? `shorter than ${who}` : `about ${f[1]} as tall as ${who}` }; }
-    const m = many(1 / r); return { head, how: 'of-them', n: m.n, cmp: `${set ? 'you are' : 'a 10-year-old is'} ${under ? 'more than' : 'about'} ${m.w} times as tall` };
+    const m = many(1 / r); return { head, how: 'of-them', n: m.n, cmp: `${set ? 'you are' : 'a ten-year-old is'} ${under ? 'more than' : 'about'} ${m.w} times as tall` };
   }
   const wide = kind === 'a' || kind === 'w';
   if (r >= 1.25) { const m = many(r); return { head, how: 'of-you', n: m.n, cmp: `${under ? 'less than' : 'about'} ${m.w} ${set ? 'of you' : 'ten-year-olds'} lying head to toe${more}` }; }
@@ -132,8 +132,8 @@ function Kid({ style, label }: { style: CSSProperties; label: string }) {
   </svg>;
 }
 
-/** “10-year-old” is never broken at its hyphens at a line's end */
-const whole = (t: string): ReactNode[] => t.split(/(10-year-old(?:’s)?|ten-year-olds)/).map((w, i) => i % 2 ? <span key={i} className="bs-nb">{w}</span> : w);
+/** “ten-year-old” is never broken at its hyphens at a line's end (in words, as the sentence's own numbers are up to twelve: with the digits, “nine 10-year-olds” does not read) */
+const whole = (t: string): ReactNode[] => t.split(/(ten-year-old(?:’s|s)?)/).map((w, i) => i % 2 ? <span key={i} className="bs-nb">{w}</span> : w);
 
 let LAST: Record<string, unknown> | null = null;
 /** for the checks: what was drawn and the numbers it came from, with the drawing's own boxes as the browser laid them out */
@@ -163,7 +163,7 @@ export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
     if (!raw) { keep(null); setMe({ cm: YOU_DEFAULT, set: false }); setEdit(false); setBad(false); return; }
     if (!(v >= YOU_MIN && v <= YOU_MAX)) { setBad(true); return; }
     keep(v); setMe({ cm: v, set: true }); setEdit(false); setBad(false); };
-  const who = me.set ? `you, ${me.cm} cm` : `a 10-year-old, about ${YOU_DEFAULT} cm`, beside = me.set ? 'you' : 'a child';
+  const who = me.set ? `you, ${me.cm} cm` : `a ten-year-old, about ${YOU_DEFAULT} cm`, beside = me.set ? 'you' : 'a child';
   const mask = x.p && f.out ? silUrl(x.p[0]) : '';
   // what the drawing is, in a line or two right under it: whose outline and who drew it, what the line measures, what is not to scale
   const notes: ReactNode[] = [];
@@ -178,7 +178,7 @@ export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
     : f.larger ? <>The small mark is its size beside {beside}; it is drawn again, larger, to show its shape.</> : <>The small mark is its size beside {beside}.</>);
   if (f.out) notes.push(<span className="bs-by">Outline by {x.p![4] || 'an unnamed artist'}.</span>);   // (the credit in full, with its licence, is at the foot of the card)
   return <figure className="bs" data-mode={f.mode} ref={fig}>
-    <div className="bs-stage" style={{ aspectRatio: `${W} / ${f.SH.toFixed(2)}` }} data-m={(W / f.k).toFixed(5)} role="img" aria-label={`${x.n} beside ${me.set ? 'you' : 'a 10-year-old'}: ${s.head}, ${s.cmp}.`}>
+    <div className="bs-stage" style={{ aspectRatio: `${W} / ${f.SH.toFixed(2)}` }} data-m={(W / f.k).toFixed(5)} role="img" aria-label={`${x.n} beside ${me.set ? 'you' : 'a ten-year-old'}: ${s.head}, ${s.cmp}.`}>
       <Kid style={{ left: px(f.kid.x), width: px(f.kid.w), height: py(f.kid.h), bottom: py(FOOT) }} label={who} />
       {f.mark && <i className={'bs-mark' + (f.mark.dot ? ' dot' : '')} style={{ left: px(f.mark.x), width: px(f.mark.w), height: py(f.mark.h), bottom: py(FOOT) }}>{f.mark.lab && <b>{f.mark.lab}</b>}</i>}
       {f.lead && <svg className="bs-lead" viewBox={`0 0 ${W} ${f.SH.toFixed(2)}`} preserveAspectRatio="none" aria-hidden="true">
@@ -192,7 +192,7 @@ export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
     {edit ? <form className="bs-you bs-edit" onSubmit={save}>
         <label>Your height <input ref={input} type="number" inputMode="numeric" min={YOU_MIN} max={YOU_MAX} step={1} defaultValue={me.set ? me.cm : ''} placeholder={String(YOU_DEFAULT)} aria-label="Your height in centimetres" /> cm</label>
         <button type="submit" className="link">Done</button>
-        <small>{bad ? `Between ${YOU_MIN} and ${YOU_MAX} cm, or leave it empty for a 10-year-old. ` : ''}It stays on this device and is never sent.</small>
+        <small>{bad ? `Between ${YOU_MIN} and ${YOU_MAX} cm, or leave it empty for a ten-year-old. ` : ''}It stays on this device and is never sent.</small>
       </form>
       : <div className="bs-you"><i className="bs-dot" aria-hidden="true" /><span className="bs-who">{who}</span><span aria-hidden="true"> · </span>
         <button className="link bs-change" onClick={() => setEdit(true)}>{me.set ? 'change' : 'use my height'}</button>{help}</div>}

@@ -24,7 +24,7 @@ line of its height: no outline of theirs is used until it is checked against the
 body (`tools/build_sil_extent.py`), and eight outlines that cannot be (coiled, curled, seen from the front) get the line instead. A relative's
 outline says whose it is right under the drawing, with its artist. Under 30 cm the animal is a mark beside the child and is drawn again, larger,
 and labelled so; under 12 cm the sentence says it would sit in your hand. A card with no length says so and draws nothing. The child is a
-10-year-old, about 140 cm, until the reader taps “use my height” and types one number; it is kept on the device under the classic view's own key
+ten-year-old, about 140 cm, until the reader taps “use my height” and types one number; it is kept on the device under the classic view's own key
 (the two views share it) and sent nowhere. *The counts* (the export prints them): of 745 cards, 569 give a length (11 of them across, or a
 shell's), 22 a wingspan, 87 a height (44 tall, 27 at the shoulder, 16 of the human family) and 67 nothing to draw to scale (microbes, “duck-sized”,
 a skull alone, 9 of the human family whose height is not known); 536 are drawn as an outline to scale and 142 as a measured line. Against the

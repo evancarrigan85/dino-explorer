@@ -168,7 +168,7 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         copy of the database keeps the first three kinds listed at each dig. So it misses some digs of an animal found with many others, and the
         card says how many.</p><p>
         The outlines are from PhyloPic, each credited on its card. Some are a relative’s, and the card says so.</p></>],
-    ['beside', <><p><b>The drawing</b> puts the animal beside a child, both at the same scale. Until you give a height the child is a 10-year-old,
+    ['beside', <><p><b>The drawing</b> puts the animal beside a child, both at the same scale. Until you give a height the child is a ten-year-old,
         about 140 cm tall. Tap “use my height” and type yours in centimetres: the child becomes you, and the sentence is worked out again.
         <b> Your height stays on this device.</b> It is never sent anywhere. The atlas’s classic view reads the same number.</p><p>
         <b>The size is the card’s own.</b> Its “Size” line is read once, when the atlas is built, and one measure is kept: the animal’s length,

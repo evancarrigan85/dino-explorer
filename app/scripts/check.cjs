@@ -1346,11 +1346,11 @@ srv.listen(0, '127.0.0.1', async () => {
         const k = document.querySelector('.lf-card .lf-kind'), sil = document.querySelector('.lf-card .lf-h2sil i'), sb = sil && sil.getBoundingClientRect();
         return { h2: r('h2'), bs: r('.bs'), kind: r('.lf-kind'), lived: r('.lf-lived'), kindText: k ? [...k.querySelectorAll('b')].map(b => b.textContent).join(' · ') : '', line: k ? parseFloat(getComputedStyle(k).lineHeight) : 0, vh: innerHeight,
           old: document.querySelectorAll('.lf-card .lf-hero, .lf-card .lf-chips').length, sil: sb ? sb.width / sb.height : null, credit: (document.querySelector('.lf-card .lf-credit') || {}).textContent || '' }; });
-      // Tyrannosaurus beside a 10-year-old: an outline of the animal itself, laid to the card's 13 m
+      // Tyrannosaurus beside a ten-year-old: an outline of the animal itself, laid to the card's 13 m
       const B = await card('tyrannosaurus-rex'), H = await head(), scale = q => !!q && !!q.out && !!q.line ? { ink: +(body(q) - q.len * pxm(q)).toFixed(2), line: +(q.line.w - q.len * pxm(q)).toFixed(2), shape: +(q.out.w / q.out.h - q.pic[0] / q.pic[1]).toFixed(4) } : null;
       const S0 = scale(B), fits = s => !!s && Math.abs(s.ink) <= 1 && Math.abs(s.line) <= 1 && Math.abs(s.shape) < 0.01;
-      ok(dev + ': an animal’s card opens with the animal drawn to scale beside a 10-year-old: its outline and its measured line as long as the card’s length, to the pixel, the outline’s shape kept',
-        !!B && B.mode === 'outline' && B.len === 13 && B.cm === 140 && !B.set && fits(S0) && B.label === '13 m' && B.who === 'a 10-year-old, about 140 cm' && B.level === 0 && /^Outline by .+\.$/.test(B.note || ''),
+      ok(dev + ': an animal’s card opens with the animal drawn to scale beside a ten-year-old: its outline and its measured line as long as the card’s length, to the pixel, the outline’s shape kept',
+        !!B && B.mode === 'outline' && B.len === 13 && B.cm === 140 && !B.set && fits(S0) && B.label === '13 m' && B.who === 'a ten-year-old, about 140 cm' && B.level === 0 && /^Outline by .+\.$/.test(B.note || ''),
         JSON.stringify({ S0, pxm: B && +pxm(B).toFixed(2), label: B && B.label, who: B && B.who, note: B && B.note }));
       ok(dev + ': its sentence is worked out from the two numbers (13 m over 1.4 m is nine), and keeps the card’s own “up to”',
         !!B && B.says === 'Up to about 13 m long: about ' + NUM[count(B.len / 1.4)] + ' ten-year-olds lying head to toe.' && B.n === count(B.len / 1.4) && B.n === 9, B && B.says);
@@ -1418,10 +1418,10 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': the reader’s height never leaves the device: no request carries it, nor the address, a cookie or a shared link; one key of this device’s storage holds it',
         carried.length === 0 && !/123|height/i.test(kept.href.replace(/^https?:\/\/[^/]+/, '')) && !/123/.test(kept.cookie) && JSON.stringify(kept.keys) === '["beforeus.height"]' && (mob || (/open=life:tyrannosaurus-rex/.test(link) && !/123|height/i.test(link.replace(/^https?:\/\/[^/]+/, '')))),
         JSON.stringify({ after: sent.length - n0, carried: carried.slice(0, 3), kept, link }));
-      // emptied, the field gives the 10-year-old back and forgets the number
+      // emptied, the field gives the ten-year-old back and forgets the number
       await p.locator('.bs-change').click(); await p.fill('.bs-edit input', '').catch(() => {}); await p.keyboard.press('Enter');
       const B3 = await p.waitForFunction(() => { const q = window.__globe3d.beside(); return q && !q.set && !q.editing && q; }, null, { timeout: 10000 }).then(h => h.jsonValue(), () => null);
-      ok(dev + ': the field left empty gives the 10-year-old back and the device forgets the number', !!B3 && B3.cm === 140 && B3.kept === null && B3.who === 'a 10-year-old, about 140 cm' && /nine ten-year-olds/.test(B3.says), JSON.stringify(B3 && { cm: B3.cm, kept: B3.kept, says: B3.says }));
+      ok(dev + ': the field left empty gives the ten-year-old back and the device forgets the number', !!B3 && B3.cm === 140 && B3.kept === null && B3.who === 'a ten-year-old, about 140 cm' && /nine ten-year-olds/.test(B3.says), JSON.stringify(B3 && { cm: B3.cm, kept: B3.kept, says: B3.says }));
       p.off('request', onReq); await p.locator('.lf-card .x').click().catch(() => {}); await p.waitForTimeout(300); }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
