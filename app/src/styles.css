@@ -149,7 +149,7 @@ a { color: var(--link); }
 .checked .items li.shown span, .checked .items li.consistent span { color: #8fd18f; } .checked .items li.contradicted span { color: #ff9a8a; } .checked .items li.cannot_tell span { color: var(--muted); }
 .checked small { color: var(--muted); } .checked .feel { color: var(--muted); }
 .panel .basis { font-size: 0.82rem; color: var(--ink); background: rgba(255, 255, 255, 0.05); padding: 6px 8px; border-radius: 8px; }
-.bar b { display: block; color: #fff; } .bar span { color: var(--gold); font-size: 0.8rem; } .bar em { display: block; color: var(--muted); font-size: 0.8rem; max-width: 560px; }
+.bar b { display: block; color: #fff; } .bar div > span { color: var(--gold); font-size: 0.8rem; } .bar em { display: block; color: var(--muted); font-size: 0.8rem; max-width: 560px; }
 .back { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: #fff; cursor: pointer; }
 .views { position: absolute; z-index: 40; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(100% - 32px - 84px); }   /* clear of Where on Earth */
 .views button { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
