@@ -3,7 +3,7 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 18 Dec 2026.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 19 Dec 2026, 15:10 UTC.
 
 ## Where it stopped
 
@@ -21,6 +21,21 @@ commits on local branches (this session may push only the branch above, so they 
 | `smooth-1` | `wf_ceaeceae-5af-1` | smooth motion, release 1: turning fixes, the time-scrub plumbing, engine exports | turning fixes begun |
 
 The designs they follow: `docs/PLAN.md`, and in the session's scratch folder the judges' verdicts (features and smooth time).
+
+## 19 Dec, afternoon: restarted after the third stop
+
+The usage limit stopped the builders a third time at about 00:35 UTC. Nothing was lost: each had committed and left its note.
+Restarted at 14:05 UTC with **two builders at a time, not three plus judges** (that is what spent the window before):
+
+- **“You beside them” is merged** into this branch (`864acac`). The lead finished it: its own checks proven alone on a laptop
+  and a phone (28 passed, 0 failed), eyeroll 0 hits, pictures read. The whole suite is running on the merge now
+  (log: the session's scratch folder, `merged/check-beside.log`); until it ends, the last whole-suite result is the one below.
+- `feat-then` (worktree `wf_4e60e25f-11d-1`) and `smooth-1` (worktree `wf_ceaeceae-5af-1`) each have this branch merged in
+  (tsc passes) and a builder running from its note. They merge next, one at a time, each followed by the whole suite.
+- The judges' phone fixes have begun on a local branch `phone-fixes` (worktree `phone-fixes`): the Layers panel on a phone is
+  now a sheet in the time panel's place with the whole Earth above it (checked alone on both devices). Found on the way: a
+  fully opaque sheet makes headless Chromium leave the top half of the Earth undrawn; the sheet's ground is a hair short of
+  opaque and the check reads the page's own picture. Still to do there: P1, P3–P7, P9 of the fix list.
 
 ## Since the note was first written (19 Dec, early)
 
@@ -50,9 +65,9 @@ The look eval's “worse” lines: a phone's card now takes the lower half and t
 meant by the share work); the phone's sharpness a few per cent lower; the compass's N was under 7 px (fixed here: 11 px).
 Bless only after looking at the pictures in `~/.cache/before-us/look/`.
 
-## Checks on the branch (at `b946246`)
+## Checks on the branch
 
-`node scripts/check.cjs` 334 passed, 0 failed · `node tools/test.js` 434 passed, 0 failed · `node tools/eyeroll.mjs` 0 hits ·
+`node scripts/check.cjs` 340 passed, 0 failed at `3364e8a` (334 at `b946246`); the run on `864acac` is under way · `node tools/test.js` 434 passed, 0 failed · `node tools/eyeroll.mjs` 0 hits ·
 `python3 -I tools/verify_refs.py --audit` 760 checked, all published papers.
 
 ## Next, in order
