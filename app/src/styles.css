@@ -194,9 +194,9 @@ a { color: var(--link); }
   .bar > div:nth-child(2) { display: contents; }
   .bar b { flex: 1; min-width: 0; order: 1; } .bar > .units { order: 2; } .bar > div:nth-child(2) > span, .bar em { flex-basis: 100%; order: 3; }
   /* the four ways in, two by two across the screen, with Where on Earth above them */
-  .site:has(.views button:nth-child(4)) .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); right: 16px; max-width: none; }
-  .site:has(.views button:nth-child(4)) .views button { padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
-  .site:has(.views button:nth-child(4)) .where { bottom: calc(16px + 88px + 12px + env(safe-area-inset-bottom)); }
+  .views.pv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); right: 16px; max-width: none; }   /* (the painting's own buttons: two rows) */
+  .views.pv button { padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
+  .site:has(.views.pv) .where { bottom: calc(16px + 88px + 12px + env(safe-area-inset-bottom)); }
   .tag { padding: 2px 7px; border-radius: 12px; }
 }
 @media (prefers-color-scheme: light) { /* the scene is a picture: the frame stays dark in both themes */ }

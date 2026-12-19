@@ -143,7 +143,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
       <div><b>Life at {site.name.replace(/^The /, 'the ')}</b><span>{site.where} · {site.when}</span>{mode === 'painting' ? <em className="ai">{phone ? 'Painted by AI in the manner of Charles R. Knight · see About' : 'A painting by AI in the manner of Charles R. Knight, from this place’s 3D reconstruction · “About this place” says where it differs from the evidence'}</em> : <em>{site.blurb}</em>}</div>
       {unitsInHead && unitsEl}
     </header>
-    <div className="views">
+    <div className={'views' + (mode === 'painting' ? ' pv' : '')}>
       {mode === 'painting' ? <>
         {SHOW_3D && <button onClick={() => { setMode('3d'); setGoal(OVERVIEW); }}>Explore in 3D</button>}
         <button onClick={() => setLook('scene')} aria-pressed={look === 'scene'}>The Scene</button>
