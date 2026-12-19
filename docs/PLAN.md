@@ -11,6 +11,36 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**17 Dec 2026: You beside them** (branch `feat-beside`, not on main or live; the third of the first features judged worth learning from Google
+Earth, Vigil and others — Evan: “consider some features Google earth has or even apps like this one ... We are getting on the right track”; the
+judges' rule 9, *begin where the reader stands*: the reader's own body is the yardstick). At the head of an animal's card on the living globe the
+animal is now drawn to scale beside a child of the reader's height, with one sentence worked out from the two numbers: “Up to about 13 m long:
+about nine ten-year-olds lying head to toe.” It is the classic view's entry figure made again in the app (`app/src/GlobeBeside.tsx`), and it adds
+no chrome: it takes the place of the card's big picture and its three chips, which are one quiet line under it, so on a phone the title, the
+drawing, the sentence and when the animal lived all show without scrolling. *What it holds to.* The size is the card's own, read once in the
+export (`app/scripts/size-of.mjs` → `life.json` `len`, `lk`, `lq`), never typed and never parsed in the app; the card's own “up to”, “or more”,
+“under” and “perhaps” stay in the sentence. A wingspan is a measured line, never an outline stretched to fit. One of the human family is a measured
+line of its height: no outline of theirs is used until it is checked against the bones. An outline is laid to the size along the line of its own
+body (`tools/build_sil_extent.py`), and eight outlines that cannot be (coiled, curled, seen from the front) get the line instead. A relative's
+outline says whose it is right under the drawing, with its artist. Under 30 cm the animal is a mark beside the child and is drawn again, larger,
+and labelled so; under 12 cm the sentence says it would sit in your hand. A card with no length says so and draws nothing. The child is a
+ten-year-old, about 140 cm, until the reader taps “use my height” and types one number; it is kept on the device under the classic view's own key
+(the two views share it) and sent nowhere. *The counts* (the export prints them): of 745 cards, 569 give a length (11 of them across, or a
+shell's), 22 a wingspan, 87 a height (44 tall, 27 at the shoulder, 16 of the human family) and 67 nothing to draw to scale (microbes, “duck-sized”,
+a skull alone, 9 of the human family whose height is not known); 536 are drawn as an outline to scale and 142 as a measured line. Against the
+classic view's `c.len` (the largest number anywhere in the size text): the same on 673 cards, different on 5 (Endoceras 3.5 m not 6, Dunkleosteus
+4 m not 9, Diplodocus 25 m not 30, Giraffatitan 13 m tall not 23 m long because its outline stands, the aye-aye 40 cm without its tail), and 6 get
+no drawing where the classic drew a skull's or a fragment's length as the animal's (Cameroceras, Pneumodesmus, Sinophoneus, Hadrocodium, Vintana,
+the Messel moths). *Checks*: 13 a device in `check.cjs` (the scale to the pixel on a laptop and a phone, measured from the child and from the
+animal separately; the sentence's number worked out again; every card's size one its own words state; no outline stretched or borrowed; the
+height in no request, address, cookie or shared link), and one look-eval scene (`p-66-animal`, the phone's Tyrannosaurus card). *Still to judge
+on a real phone*: beside a sauropod the child is about 5 px tall, and only the dot and the words under the drawing say who it is; whether “use my
+height” is found without being told, and whether the number pad leaves the card in view above it; whether an animal seen from above with its head
+up (trilobites, sea scorpions, ammonites) reads well with an upright line while the sentence says “long” or “across”. *Still open*: the outlines'
+lengths are worked out from the pictures, close but not exact (an animal drawn bent comes out a little big; all 427 were looked at once on
+contact sheets, by the builder, not by Evan or an expert); the classic view still draws by its own `c.len`, so the two views disagree on the 11
+cards above until it takes `len` from the same reading; the human family waits for checked outlines; no postcard carries the drawing yet.
+
 **16 Dec 2026: ready to share, first climb** (branch `share-climb`, not on main or live: Evan's yes first). The share eval (`tools/look/share.mjs`,
 rubric `share-rubric.md`) scored the live build 65.7 (phone 62.9, laptop 68.5); after this climb 74.4 (phone 73.8, laptop 75.0; run
 `~/.cache/before-us/look/2026-12-16-share-c3`). Changed, nothing removed: a one-line opener and a first-step hint

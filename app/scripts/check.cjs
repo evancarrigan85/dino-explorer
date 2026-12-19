@@ -1351,6 +1351,104 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66 && Math.abs(window.__globe3d.hand().roll - 30) < 0.5, null, { timeout: 240000 }).catch(() => {});
       const SR = await p.evaluate(() => { const h = window.__globe3d.hand(); return { roll: h.roll, compass: h.compass }; });
       ok(dev + ': a shared link that turns north opens turned so, the compass saying so', Math.abs(SR.roll - 30) < 0.5 && SR.compass.label === 'Put north back up', JSON.stringify(SR)); }
+    // YOU BESIDE THEM (17 Dec 2026, the first of the features learnt from the best; the classic view's entry figure made again for the living globe,
+    // GlobeBeside.tsx): at the head of an animal's card the animal is drawn to scale beside a child of the reader's height, with one sentence worked
+    // out from the two numbers. It takes the place of the big picture and the three chips, which become one quiet line under it. Held here: the scale
+    // (the child's drawn height and the animal's drawn length give the same pixels to the metre, within 1 px, on a laptop and on a phone); the
+    // sentence's number, worked out again here from the card's length and the height; a size never bigger than the card's own; a wingspan and the
+    // human family as a measured line, no outline stretched or borrowed; a relative's outline named beside the drawing, with its artist; a card with
+    // no length saying so; and the reader's height staying on the device (no request, no address and no shared link carries it)
+    if (ready) {
+      const sent = [], onReq = r => sent.push([r.method(), r.url(), r.postData() || '']); p.on('request', onReq);
+      const card = async id => { await p.evaluate(h => { location.hash = h; }, '#/globe3d/66?open=life:' + id);
+        return p.waitForFunction(id => { const q = window.__globe3d.beside(); return q && q.id === id && q.says && (q.mode === 'none' || (q.stage && q.kid && q.kid.h > 0)) && q; }, id, { timeout: 120000 }).then(h => h.jsonValue(), () => null); };
+      const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], count = r => r < 2.75 ? Math.round(r * 2) / 2 : r < 99.5 ? Math.round(r) : +r.toPrecision(2);
+      const pxm = q => q.kid.h / (q.cm / 100);                               // screen pixels to the metre, from the child alone
+      const body = q => q.pic[2][0] * q.out.w / q.pic[0];                    // the outline's own length along its body (in its picture's pixels), as it is drawn
+      const head = () => p.evaluate(() => { const r = q => { const e = document.querySelector('.lf-card ' + q); if (!e) return null; const b = e.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height) }; };
+        const k = document.querySelector('.lf-card .lf-kind'), sil = document.querySelector('.lf-card .lf-h2sil i'), sb = sil && sil.getBoundingClientRect();
+        return { h2: r('h2'), bs: r('.bs'), kind: r('.lf-kind'), lived: r('.lf-lived'), kindText: k ? [...k.querySelectorAll('b')].map(b => b.textContent).join(' · ') : '', line: k ? parseFloat(getComputedStyle(k).lineHeight) : 0, vh: innerHeight,
+          old: document.querySelectorAll('.lf-card .lf-hero, .lf-card .lf-chips').length, sil: sb ? sb.width / sb.height : null, credit: (document.querySelector('.lf-card .lf-credit') || {}).textContent || '' }; });
+      // Tyrannosaurus beside a ten-year-old: an outline of the animal itself, laid to the card's 13 m
+      const B = await card('tyrannosaurus-rex'), H = await head(), scale = q => !!q && !!q.out && !!q.line ? { ink: +(body(q) - q.len * pxm(q)).toFixed(2), line: +(q.line.w - q.len * pxm(q)).toFixed(2), shape: +(q.out.w / q.out.h - q.pic[0] / q.pic[1]).toFixed(4) } : null;
+      const S0 = scale(B), fits = s => !!s && Math.abs(s.ink) <= 1 && Math.abs(s.line) <= 1 && Math.abs(s.shape) < 0.01;
+      ok(dev + ': an animal’s card opens with the animal drawn to scale beside a ten-year-old: its outline and its measured line as long as the card’s length, to the pixel, the outline’s shape kept',
+        !!B && B.mode === 'outline' && B.len === 13 && B.cm === 140 && !B.set && fits(S0) && B.label === '13 m' && B.who === 'a ten-year-old, about 140 cm' && B.level === 0 && /^Outline by .+\.$/.test(B.note || ''),
+        JSON.stringify({ S0, pxm: B && +pxm(B).toFixed(2), label: B && B.label, who: B && B.who, note: B && B.note }));
+      ok(dev + ': its sentence is worked out from the two numbers (13 m over 1.4 m is nine), and keeps the card’s own “up to”',
+        !!B && B.says === 'Up to about 13 m long: about ' + NUM[count(B.len / 1.4)] + ' ten-year-olds lying head to toe.' && B.n === count(B.len / 1.4) && B.n === 9, B && B.says);
+      ok(dev + ': the drawing takes the place of the big picture and the three chips, which are one quiet line under it' + (mob ? '; on a phone the title, the drawing, the sentence and when it lived show without scrolling' : ''),
+        !!H.h2 && !!H.bs && !!H.kind && !!H.lived && H.old === 0 && H.bs.t >= H.h2.b - 2 && H.kind.t >= H.bs.b - 2 && H.lived.t >= H.kind.b - 2 && H.kindText === 'Dinosaurs · Meat-eater · Cretaceous' && H.kind.h < 1.6 * H.line
+        && (!mob || H.lived.b <= H.vh - 8), JSON.stringify(H));
+      // every card, none opened: what each would draw for the default child at this width (the stage's own pixels to the unit)
+      const all = B ? await p.evaluate(u => window.__globe3d.besideAll(140, false, u), B.u) : [];
+      { const RE = /(\d+(?:\.\d+)?)\s*(?:(?:[–—-]|to)\s*(\d+(?:\.\d+)?)\s*)?(mm|cm|meters?|metres?|m)\b/gi;   // (the classic view's own reading of a card's size: every length its words state)
+        const stated = t => { const out = []; let m; RE.lastIndex = 0; while ((m = RE.exec(t || ''))) { const k = /^mm/i.test(m[3]) ? 0.001 : /^cm/i.test(m[3]) ? 0.01 : 1; out.push(+m[1] * k); if (m[2]) out.push(+m[2] * k); } return out; };
+        const drawn = all.filter(x => x.len != null), near = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, b);
+        const notSaid = drawn.filter(x => !stated(x.sz).some(v => near(x.len, v))).map(x => x.id), bigger = drawn.filter(x => x.len > Math.max(0, ...stated(x.sz)) + 1e-9).map(x => x.id);
+        const noFig = all.filter(x => (x.len != null) !== (!!x.fig && !!x.said)).map(x => x.id);
+        const stretched = all.filter(x => x.fig && x.fig.out && Math.abs(x.fig.out.w / x.fig.out.h - x.pic[0] / x.pic[1]) > 1e-6 * x.pic[0] / x.pic[1]).map(x => x.id);
+        const borrowed = all.filter(x => x.fig && x.fig.out && (x.lk === 'w' || x.hom)).map(x => x.id);
+        const wings = all.filter(x => x.lk === 'w'), family = all.filter(x => x.hom && x.fig), small = all.filter(x => x.fig && x.fig.mode === 'small'), larger = small.filter(x => x.fig.larger);
+        const offScale = all.filter(x => x.fig && x.fig.line && Math.abs(x.fig.line.len - x.len * x.fig.line.k) > 1e-6).concat(all.filter(x => x.fig && x.fig.mode !== 'small' && ((x.fig.line && x.fig.line.k !== x.fig.k) || (x.fig.out && x.fig.out.k !== x.fig.k)))).map(x => x.id);
+        const offStage = all.filter(x => { const f = x.fig; if (!f) return false; const W = x.units, e = 0.51;
+          return f.kid.x < -e || f.kid.x + f.kid.w > W + e || f.kid.h > f.SH + e || (f.line && (f.line.v ? f.line.len > f.SH + e || f.line.x > W + e : f.line.x < -e || f.line.x + f.line.len > W + e)); }).map(x => x.id);
+        const badTag = small.filter(x => (x.len >= 0.3) || (x.fig.larger !== !!(x.fig.out && x.fig.line && x.fig.line.tag === 'drawn larger')) || (x.fig.larger && !(x.fig.out.k > x.fig.k))).map(x => x.id);
+        const wrongN = all.filter(x => { const s = x.said; if (!s) return false; const r = x.len / 1.4;
+          return s.how === 'of-you' || s.how === 'times' ? !(r >= 1.25 && s.n === count(r)) : s.how === 'of-them' ? !(r < 0.29 && s.n === count(1 / r)) : s.how === 'same' ? !(r >= 0.8 && r < 1.25) : s.how === 'part' ? !(r >= 0.29 && r < 0.8 && Math.abs(s.n - r) < 0.1)
+            : s.how === 'hand' ? !(x.len < 0.12) : s.how === 'cm' ? !(x.hom && s.n === Math.round(x.len * 100 - 140)) : true; }).map(x => x.id);
+        ok(dev + ': of every card, the size drawn is a size its own words state and never bigger than the biggest; a card with a size gets a drawing and a sentence, one without gets neither',
+          all.length > 700 && drawn.length > 600 && !notSaid.length && !bigger.length && !noFig.length, JSON.stringify({ cards: all.length, drawn: drawn.length, notSaid: notSaid.slice(0, 6), bigger: bigger.slice(0, 6), noFig: noFig.slice(0, 6) }));
+        ok(dev + ': no outline is stretched (each keeps its picture’s shape), none is drawn for a wingspan or for the human family, and every drawing keeps to its stage at one scale',
+          !stretched.length && !borrowed.length && wings.length >= 10 && wings.every(x => x.fig && (x.fig.mode === 'small' || (x.fig.mode === 'line' && !x.fig.line.v))) && family.length >= 10 && family.every(x => x.fig.mode === 'line' && x.fig.line.v) && !offScale.length && !offStage.length,
+          JSON.stringify({ stretched: stretched.slice(0, 6), borrowed: borrowed.slice(0, 6), wings: wings.length, family: family.length, offScale: offScale.slice(0, 6), offStage: offStage.slice(0, 6) }));
+        ok(dev + ': an animal under 30 cm is a mark beside the child and, where it has an outline, is drawn again larger and labelled so; every sentence’s number is the card’s length over the height',
+          small.length > 50 && larger.length > 30 && !badTag.length && !wrongN.length && all.filter(x => x.said && x.said.how === 'hand').length > 20, JSON.stringify({ small: small.length, larger: larger.length, badTag: badTag.slice(0, 6), wrongN: wrongN.slice(0, 6) })); }
+      // the reader's own height: one tap, one number; the child becomes “you”, the scale and the sentence are worked out again, and it stays here
+      const n0 = sent.length; await p.locator('.bs-change').click(); await p.waitForSelector('.bs-edit input', { timeout: 5000 }).catch(() => {});
+      const promise = await p.locator('.bs-edit').innerText().catch(() => ''), fields = await p.locator('.bs-edit input').count();
+      // (a number no person is: the card answers in its own words, keeps the field open and keeps nothing)
+      await p.fill('.bs-edit input', '300').catch(() => {}); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+      const wrong = await p.evaluate(() => ({ says: (document.querySelector('.bs-edit small') || {}).textContent || '', open: !!document.querySelector('.bs-edit input'), kept: localStorage.getItem('beforeus.height'), cm: window.__globe3d.beside().cm }));
+      await p.fill('.bs-edit input', '123').catch(() => {}); await p.keyboard.press('Enter');
+      const B2 = await p.waitForFunction(() => { const q = window.__globe3d.beside(); return q && q.cm === 123 && !q.editing && q; }, null, { timeout: 10000 }).then(h => h.jsonValue(), () => null), S2 = scale(B2);
+      ok(dev + ': “use my height” opens one number field that says it stays on this device; 300 is refused in plain words and nothing is kept; with 123 cm the child is “you”, the drawing is to scale again and the sentence says eleven of you',
+        fields === 1 && /stays on this device and is never sent/.test(promise) && /^Between 50 and 230 cm, or leave it empty for a ten-year-old\./.test(wrong.says) && wrong.open && wrong.kept === null && wrong.cm === 140 && !!B2 && B2.set && B2.who === 'you, 123 cm' && B2.kept === '123' && fits(S2) && B2.kid.h < 0.95 * B.kid.h
+        && B2.says === 'Up to about 13 m long: about ' + NUM[count(13 / 1.23)] + ' of you lying head to toe.' && B2.n === 11 && await p.locator('.bs-change').innerText() === 'change',
+        JSON.stringify({ promise, fields, wrong, S2, kid: B2 && [+B.kid.h.toFixed(1), +B2.kid.h.toFixed(1)], who: B2 && B2.who, kept: B2 && B2.kept, says: B2 && B2.says }));
+      // a wingspan is a measured line: no outline in the drawing, the small picture beside the name its own shape, and a relative's said so
+      const Q = await card('quetzalcoatlus'), HQ = await head();
+      ok(dev + ': a wingspan is a measured line as long as the card’s wingspan, to the pixel, with no outline stretched to fit; its small picture keeps its shape beside the name',
+        !!Q && Q.mode === 'line' && Q.lk === 'w' && !Q.out && !!Q.line && Math.abs(Q.line.w - Q.len * pxm(Q)) <= 1 && Q.label === 'wingspan 11 m' && /The line is its wingspan\..+no outline is stretched to fit\./.test(Q.note || '')
+        && Q.says === 'Up to about 11 m from wingtip to wingtip: about ' + NUM[count(11 / 1.23)] + ' of you lying head to toe.' && HQ.sil != null && Math.abs(HQ.sil - Q.pic[0] / Q.pic[1]) < 0.03 * Q.pic[0] / Q.pic[1] && /outline of a relative/.test(HQ.credit),
+        JSON.stringify({ mode: Q && Q.mode, d: Q && Q.line && +(Q.line.w - Q.len * pxm(Q)).toFixed(2), says: Q && Q.says, note: Q && Q.note, sil: HQ.sil }));
+      // a relative's outline says whose it is right under the drawing, with its artist; the credit in full stays at the foot of the card
+      const R = await card('pachycephalosaurus'), HR = await head(), SR2 = scale(R);
+      ok(dev + ': a relative’s outline is named right under the drawing with its artist, laid to the card’s length to the pixel, and the card’s foot still credits the picture in full',
+        !!R && R.mode === 'outline' && R.level === 2 && fits(SR2) && /^The outline is a relative’s, .+, laid to this size\. Outline by .+\.$/.test(R.note || '') && /Silhouette by .+, from PhyloPic\./.test(HR.credit) && HR.sil == null,
+        JSON.stringify({ SR2, note: R && R.note, credit: HR.credit.slice(0, 140) }));
+      // a card whose size is not a length (“Duck-sized”) says so and draws nothing to scale; its picture stays small beside its name
+      const V = await card('vegavis'), HV = await head();
+      ok(dev + ': a card with no length says so and draws nothing to scale', !!V && V.mode === 'none' && V.len == null && !V.stage && !V.kid && !V.out && !V.line && V.says === 'No length is known well enough to draw it to scale.' && HV.sil != null,
+        JSON.stringify(V && { mode: V.mode, says: V.says, stage: V.stage }));
+      // the “?” beside the child says how the drawing is made, and that the height stays here
+      await card('tyrannosaurus-rex'); await p.locator('.bs-you .g3-q').click(); await p.waitForTimeout(250);
+      const part = await p.locator('.g3-how.part').innerText().catch(() => ''); await p.locator('.g3-how .x').click().catch(() => {}); await p.waitForTimeout(200);
+      ok(dev + ': the “?” beside the child opens how the drawing is made: whose size, how an outline is laid to it, what is not drawn, and that the height stays on this device',
+        /You beside them/.test(part) && /Your height stays on this device/.test(part) && /The size is the card’s own/.test(part) && /A wingspan is a measured line/.test(part) && await p.locator('.lf-card .bs').count() === 1, part.slice(0, 160));
+      // nothing carried it away: no request since it was typed, no address, no cookie, no shared link; only this device's own storage holds it
+      let link = null; if (!mob) { await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin });
+        await p.evaluate(() => navigator.clipboard.writeText('')); await p.locator('.g3-share').click(); await p.waitForTimeout(300); link = await p.evaluate(() => navigator.clipboard.readText()); }
+      const kept = await p.evaluate(() => ({ href: location.href, cookie: document.cookie, keys: Object.keys(localStorage).filter(k => localStorage.getItem(k) === '123'), session: Object.keys(sessionStorage).length }));
+      const carried = sent.slice(n0).filter(([m, u, body]) => m !== 'GET' || /123|height/i.test(u.replace(/^https?:\/\/[^/]+/, '') + ' ' + body));
+      ok(dev + ': the reader’s height never leaves the device: no request carries it, nor the address, a cookie or a shared link; one key of this device’s storage holds it',
+        carried.length === 0 && !/123|height/i.test(kept.href.replace(/^https?:\/\/[^/]+/, '')) && !/123/.test(kept.cookie) && JSON.stringify(kept.keys) === '["beforeus.height"]' && (mob || (/open=life:tyrannosaurus-rex/.test(link) && !/123|height/i.test(link.replace(/^https?:\/\/[^/]+/, '')))),
+        JSON.stringify({ after: sent.length - n0, carried: carried.slice(0, 3), kept, link }));
+      // emptied, the field gives the ten-year-old back and forgets the number
+      await p.locator('.bs-change').click(); await p.fill('.bs-edit input', '').catch(() => {}); await p.keyboard.press('Enter');
+      const B3 = await p.waitForFunction(() => { const q = window.__globe3d.beside(); return q && !q.set && !q.editing && q; }, null, { timeout: 10000 }).then(h => h.jsonValue(), () => null);
+      ok(dev + ': the field left empty gives the ten-year-old back and the device forgets the number', !!B3 && B3.cm === 140 && B3.kept === null && B3.who === 'a ten-year-old, about 140 cm' && /nine ten-year-olds/.test(B3.says), JSON.stringify(B3 && { cm: B3.cm, kept: B3.kept, says: B3.says }));
+      p.off('request', onReq); await p.locator('.lf-card .x').click().catch(() => {}); await p.waitForTimeout(300); }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
     // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)

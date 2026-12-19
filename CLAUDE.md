@@ -115,12 +115,13 @@ python3 -I tools/build_globe_today.py <basemap_data dir>   # NASA Blue Marble + 
 python3 -I tools/cut_plate_seas.py <ne_50m_land.geojson> tools/source/plates-data.js   # the great enclosed seas (the Caspian) cut back out of today's land; needs shapely
 ~/.venvs/dino/bin/python -I tools/build_regions.py kemkem   # a painting's parts and its pencil drawing, for “How sure are we?” (captures first: see the script's top)
 python3 -I tools/build_record.py [--fetch]               # each card's fossil record (finds, dig sites, who named it) → content/pbdb_record.json
+python3 tools/build_sil_extent.py                     # each card outline's own length in its pixels, along the line of its body → content/sil_extent.json (“You beside them”; not -I: numpy, Pillow)
 python3 -I tools/build_site_finds.py kemkem [--fetch]      # the real dig sites of a painting's animals (fossil cache + their records) → content/sitefinds/
 node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those digs are, from this atlas's own map → app/public/painted/<site>-finds-map.*
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
-node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 25 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 26 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
 node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
@@ -630,8 +631,8 @@ builds, passes the checks and has been looked at.
   words, never MYA or Myr (`livedWords`, `short` in `GlobeLife.tsx`); no text a reader needs is under 12 px; on touch every pin and “?” has a
   44 px hit area (`button.g3-mk::before`, `.g3-q::after`). The side moments hide while the time panel reaches them (`data-crowd`).
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
-  thing is there; this says how it looks, the same way every time. 25 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
-  desktop and a phone, the whole Earth and close, a place card, the life list, the pencil lens, the Earth cut open), each drawn in headless Chromium and measured
+  thing is there; this says how it looks, the same way every time. 26 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
+  desktop and a phone, the whole Earth and close, a place card, the life list, an animal’s card on a phone, the pencil lens, the Earth cut open), each drawn in headless Chromium and measured
   by `analyze.py` from three pictures (as seen; the globe alone; without the panels) and the page's own boxes: the names (how many, how dense
   on the disc, none on another or cut by the screen's edge, and how many stand out from the ring of pixels 2 px round their letters at WCAG's
   4.5), cover (the share of the disc the panels change), share (the Earth's share of the screen), the smallest type, the land's colour (CIELAB
@@ -674,6 +675,34 @@ builds, passes the checks and has been looked at.
   half, drawn over the ground on a coarse sphere of its own raised as the land is, `RANGE_VS`/`RANGE_FS`, without a depth test, because the ground's shader has no texture unit to spare), only while the
   animal is alive at the moment; the card says how many digs, that it is where the animal is known from and not where it lived, and how many
   of the database's digs `tiles/finds` misses (it keeps the first three kinds of each dig). Hooks `marks().life`, `lifeSel`, `range`.
+  **You beside them** (`app/src/GlobeBeside.tsx`; 17 Dec 2026, the first of the features learnt from the best: the classic view's entry figure made
+  again here, not loaded from there): at the head of an animal's card, where the big picture and the three chips were (the chips are one quiet
+  line under it, `.lf-kind`, each word with a dot before it in a strip the line's edge hides, so a line that breaks never starts or ends on a dot),
+  the animal is drawn to scale beside a child of the reader's height, with one sentence worked out from the two numbers (`say`: “Up to about 13 m
+  long: about nine ten-year-olds lying head to toe.”; words to twelve, digits after, halves below three, `many`; near the reader's height “about as
+  long as you are tall”; smaller, “about half as long as”, then “about six of them end to end would reach your height”; under 12 cm “small enough to
+  sit in your hand”, the classic view's line; a height “three times as tall as you”; one of the human family by the difference in centimetres; the
+  card's own hedge stays in the sentence, `lq`: up to, or more, under, perhaps). **The size is the card's own**: `app/scripts/size-of.mjs` reads
+  the card's size once, in the export (`life.json` `len` metres; `lk` what it measures: none long, `t` tall, `s` at the shoulder, `a` across, `sh` a
+  shell, `w` a wingspan; `lq`), so the app never parses free text. The classic view's `c.len` is the largest number anywhere in the text; here words
+  in brackets, a part's measure (a skull, a tail) and a hedged clause beside a plain one are not the animal's size, so 5 cards differ (Dunkleosteus
+  at 4 m, not the 9 m its card calls an older books' figure) and 6 get no drawing (a skull's length alone). The export stops if a size is not one
+  the card states, and prints the counts (of 745 cards: 569 a length, 22 a wingspan, 87 a height, 67 nothing to draw). **An outline is laid to that
+  size along the line of its own body** (`tools/build_sil_extent.py` → `content/sil_extent.json` → `p[8]`: the ink's length along its principal
+  axis in the picture's pixels, upright or not, the ink's box, the height of its back for “at the shoulder”; `PIN`, the eight outlines checked by
+  eye that cannot be laid to a length — coiled, curled, seen from the front — which get a measured line; run it after `build_silhouettes.py` adds a
+  picture: the export stops on an outline with no measure). `figOf(x, cm, u)` places everything in a stage 340 units across (an aspect-ratio box,
+  all in per cent, so the scale holds at any width; only the 12 px lettering is in screen pixels, hence `u`, the stage's pixels to the unit, from a
+  ResizeObserver). **A wingspan is a measured line, never an outline stretched to fit; one of the human family is a measured line of its height**
+  (no outline of theirs is used until it is checked against the bones; their cards keep their emoji). Under 30 cm the animal is a mark at the
+  child's scale and, with an outline, is drawn again larger and labelled “drawn larger”. A card with no size says “No length is known well enough
+  to draw it to scale.” and draws nothing. When the drawing does not show the animal's picture, the picture stays small beside the name
+  (`besideHasOutline`). A relative's or a group member's outline says whose it is right under the drawing, with its artist; the credit in full
+  stays at the card's foot. **The reader's height** (`readerCm`, `beforeus.height`, the classic view's key, so the two views share it; 50–230 cm;
+  until given, a ten-year-old, about 140 cm, and the card says so): “use my height” (then “change”) opens one number field; the number is kept on
+  the device and sent nowhere (no request, no address, no shared link: `share()` leaves it out); the field left empty gives the ten-year-old back.
+  Its “?” is `beside` in `GlobeHow.tsx`. Hooks `beside()` (the open card: its numbers and the drawing's boxes as the browser laid them out),
+  `besideAll(cm, set, u)` (every card's drawing and sentence, none opened).
   **Speed and sharing the screen** (Evan, 8 Dec 2026: “It's pretty slow and unresponsive and pops cover too much”): it asks for frames
   only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); **a frame
   never asks for the next one twice** (`raf`: the controls' 'change' during `controls.update()` may already have asked — asking again doubled
