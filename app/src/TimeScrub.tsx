@@ -227,7 +227,7 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
     <div className="ts-col">
     {at != null && tShow != null && <div className="ts-bub" style={{ left: bx, width: BW }} aria-hidden="true">
       {snap && snap.img && <img src={thumbOf(snap.img)} alt="" />}
-      {snap && <div className="ts-bub-snap">{drag ? 'Let go for: ' : ''}{snap.label}</div>}
+      {snap && <div className="ts-bub-snap">{drag ? 'Let go to stop at: ' : ''}{snap.label}</div>}
       <b>{timeWords(tShow)}</b>
       {pAt && <span className="ts-bub-per" style={{ color: pAt.color }}>{pAt.name}</span>}
       {tShow > 1800 ? <span className="ts-bub-note">No map of the land this far back</span> : tShow > 540 ? <span className="ts-bub-note">The land without its heights</span> : null}
