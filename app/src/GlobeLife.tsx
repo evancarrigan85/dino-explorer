@@ -102,7 +102,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
     <h2 className="lf-h2">{!besideHasOutline(x) && <Sil x={x} size={30} className="lf-h2sil" />}{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
     <Beside key={x.id} x={x} help={help} />
-    <p className="lf-kind">{GROUP[x.g] || x.g}<i aria-hidden="true"> · </i>{DIET[x.d] || x.d}{x.per && !x.hom && <><i aria-hidden="true"> · </i>{x.per[0].toUpperCase() + x.per.slice(1)}</>}</p>
+    <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
     <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
     <p>{x.f}</p>

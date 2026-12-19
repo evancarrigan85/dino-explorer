@@ -1344,7 +1344,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const body = q => q.pic[2][0] * q.out.w / q.pic[0];                    // the outline's own length along its body (in its picture's pixels), as it is drawn
       const head = () => p.evaluate(() => { const r = q => { const e = document.querySelector('.lf-card ' + q); if (!e) return null; const b = e.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height) }; };
         const k = document.querySelector('.lf-card .lf-kind'), sil = document.querySelector('.lf-card .lf-h2sil i'), sb = sil && sil.getBoundingClientRect();
-        return { h2: r('h2'), bs: r('.bs'), kind: r('.lf-kind'), lived: r('.lf-lived'), kindText: k ? k.textContent : '', line: k ? parseFloat(getComputedStyle(k).lineHeight) : 0, vh: innerHeight,
+        return { h2: r('h2'), bs: r('.bs'), kind: r('.lf-kind'), lived: r('.lf-lived'), kindText: k ? [...k.querySelectorAll('b')].map(b => b.textContent).join(' · ') : '', line: k ? parseFloat(getComputedStyle(k).lineHeight) : 0, vh: innerHeight,
           old: document.querySelectorAll('.lf-card .lf-hero, .lf-card .lf-chips').length, sil: sb ? sb.width / sb.height : null, credit: (document.querySelector('.lf-card .lf-credit') || {}).textContent || '' }; });
       // Tyrannosaurus beside a 10-year-old: an outline of the animal itself, laid to the card's 13 m
       const B = await card('tyrannosaurus-rex'), H = await head(), scale = q => !!q && !!q.out && !!q.line ? { ink: +(body(q) - q.len * pxm(q)).toFixed(2), line: +(q.line.w - q.len * pxm(q)).toFixed(2), shape: +(q.out.w / q.out.h - q.pic[0] / q.pic[1]).toFixed(4) } : null;

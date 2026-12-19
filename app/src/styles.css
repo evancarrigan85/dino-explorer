@@ -1058,6 +1058,10 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-info.lf p.bs-say b { font-weight: 600; color: #f3d79c; } .bs-nb { white-space: nowrap; }
 .g3-info.lf p.bs-note { margin: 4px 0 0; max-width: none; }
 .bs-none { margin: 0 0 6px; } .g3-info.lf .bs-none p.bs-say { margin: 0; font-style: italic; color: rgba(242, 234, 216, 0.8); }
-.g3-info.lf p.lf-kind { margin: 9px 0 5px; font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(197, 235, 201, 0.8); }
-.lf-kind i { font-style: normal; opacity: 0.55; }
+/* (what kind of animal, what it ate, its period: the three chips as one quiet line. Each word has a dot before it in a strip the line's own edge
+   hides, so the first word of a line shows none: a long line that breaks never starts or ends on a stray dot) */
+.g3-info.lf p.lf-kind { margin: 9px 0 5px; overflow: hidden; font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(197, 235, 201, 0.8); }
+.lf-kind > span { display: flex; flex-wrap: wrap; margin-left: -1.15em; }
+.g3-info.lf .lf-kind b { position: relative; padding-left: 1.15em; font-weight: inherit; color: inherit; white-space: nowrap; }
+.lf-kind b::before { content: '·'; position: absolute; left: 0; width: 1.15em; text-align: center; letter-spacing: 0; opacity: 0.55; }
 @media (max-width: 760px) { .g3-info.lf p.bs-say { font-size: 14.5px; } .g3-info.lf p.lf-kind { margin: 7px 0 4px; } }
