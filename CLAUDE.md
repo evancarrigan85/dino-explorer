@@ -694,6 +694,24 @@ builds, passes the checks and has been looked at.
   by the frames, not React, `CMP`) shows where north is, and a tap puts north back up or, north up and closer in, brings the whole Earth back
   (`compass()`); it is hidden at rest, north up and the whole Earth in view (`data-st` 0), as a map's compass is; a shared link carries the turn (`v=<lat>,<lon>,<dist>,<degrees>`); hooks `hand()` (`roll`, `sun` as the screen sees it,
   `compass`), `view(lat, lon, dist, roll)`, `centre()`;
+  **a press on a name is a grab too** (17 Dec 2026: a drag that began on a name did nothing, and in recorded history the names cover a tenth
+  of the Earth's disc): the controls listen on the host (`new GlobeControls(camera, canvas, root)`: the canvas, the lines and the names; the
+  page's cards and panels are outside it and never turn the globe); a press on a name waits (`soft`): let go within 6 px (`SLOP`) it was a tap
+  and the name's own click opens its card, as the keyboard's does; once it has moved 6 px the hand has the Earth (`adopt` → `take`: the canvas
+  holds the pointer, the point then under the finger is held as for any grab, Shift makes it the dial), the click that would follow is taken
+  away (`hush`; a click with no pointer, `detail` 0, is never taken) and the name gives back the focus the press gave it; a second finger makes
+  the two a pinch at once, whichever began on a name; the wheel works over a name; hooks `hand().soft` (grabs begun on a name), `hushed`;
+  **a turn writes only what changed** (17 Dec 2026; measured in 1500 CE: every frame rewrote all 46 line paths, an empty string to each one
+  whose layer was off, read every name's style and classes back from the page and tested every name against every other): `placeLines` keeps
+  the string each line holds (`Line.d`, `tk`) and writes only one that changed, a hidden layer's once, each point to the half pixel (`LINE_Q`;
+  whole pixels made a straight sea route a line of kinks on a phone's screen: looked at); each mark keeps what its element holds (`Mark.vis`,
+  `op`, `tx`, `ty`, `cf`, `cn`, `cb`, `dx`; written through `seen` and `stand`), and nothing is read back from the page; `placeMarks(force,
+  moving)` chooses which names are shown, and on which side of their dots, **in full** when the marks, a layer, the screen's size or `nameR`
+  changed, a check asks, the cut is open, the view was put somewhere at one go, it jumped `NAME_JUMP` px, on every third moving frame once the
+  view has moved `NAME_PX` (4) px since the last full pass, and as soon as the view has been still `NAME_REST` ms — so **the names at rest are
+  always a full pass's** (`MK.part` keeps the loop asking for frames until then, and no longer); on the moving frames between, each shown name
+  is only **carried** to where its point now is, with the side and words the last full pass gave it; a frame in which nothing changed does
+  nothing. Hooks `perf().names` (`full`, `carried`, `skipped`), `marks().settled`;
   a turn the page starts (to a place, a find, a town) goes along the great circle at an even pace (`slerpDir`; a straight line between the two
   directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
   turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the

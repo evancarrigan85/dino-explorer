@@ -1424,6 +1424,11 @@ srv.listen(0, '127.0.0.1', async () => {
       // when the hand stops, what stands is a full pass's: the same names, on the same sides, as when every name is placed afresh
       await rest(); const left = await names(); await p.evaluate(() => window.__globe3d.tune({})); const afresh = await names();
       ok(dev + ': when the hand stops the names stand as a full pass places them', left === afresh && left.split('\n').filter(x => !x.startsWith('hidden')).length > 8, JSON.stringify({ shown: left.split('\n').filter(x => !x.startsWith('hidden')).length, same: left === afresh }));
+      // and then the loop rests (rule 5: no frames when nothing moves): names that were only carried keep it asking for frames until a full pass has
+      // placed them, and no longer — within a few seconds there is a second and a half in which it neither draws nor runs at all
+      const quiet = await p.waitForFunction(() => { const g = window.__globe3d, f = g.perf(), n = f.frames + f.idle, now = performance.now(), S = window.__q || (window.__q = { n: -1, at: now });
+        if (n !== S.n) { S.n = n; S.at = now; return false; } return now - S.at >= 1500 && g.marks().settled ? { runs: n, stillMs: Math.round(now - S.at) } : false; }, null, { timeout: 30000, polling: 250 }).then(h => h.jsonValue(), () => null);
+      ok(dev + ': and once the names have settled after a turn the loop asks for no more frames', !!quiet && quiet.stillMs >= 1500, JSON.stringify(quiet));
       // the lines on again: a frame with the view still writes nothing; turning, only the lines drawn are written, each point to the half pixel
       await home(); await sw('Trade routes'); await sw('Great works');
       await p.waitForFunction(() => window.__globe3d.marks().lines.some(l => l.drawn), null, { timeout: 20000 }).catch(() => {}); await rest();
