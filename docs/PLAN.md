@@ -11,6 +11,50 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**17 Dec 2026: The Earth, then · Your ancestor, then** (branch `feat-then`, not on main or live; Evan, sending a screenshot of Vigil: Live
+Earth, an app that says its moment in a headline, a sentence and three figures: “consider some features Google earth has or even apps like this
+one … We are getting on the right track”; the first two features of the judged list in that research, built together because the ancestor closes
+the paragraph and leads the life list). *Built* (`app/src/GlobeThen.tsx`): **one line under the period**, at most 20 words, from fixed templates
+— the shape of the land by the names lettered on the globe, warmth against today, the ice as the map draws it, the eruption or impact of the
+moment — each clause only when its data exists (“No one knows where the land was this far back” before 1.8 billion years ago; no temperature
+before 540 million); a tap opens **the card**: a small tracked line (period · time) and a serif headline, a paragraph of at most 60 words whose
+bold values each open how they are known (a “?” part with its papers, the eruption's own card, the ancestor's stand-in), one clause from the
+reader's town when one is set, at most three figures between hairlines with today's beside each (warmth; the sea level in the last 3.6 million
+years, else the seas over the continents; how far the map's ice reaches), **Already here · Not yet · Gone** from the guardrails' firsts and
+lasts with each one's distance in time and paper, and the temperature's curve under a sentence counted from it. **Your ancestor, then**: the
+classic page's own line (`YOU_LINE`) exported into `globe.json` with its `j:you` papers (the build stops on a gap in time or a stand-in with no
+card); it closes the paragraph and is the pinned first row of “Life then”, with “Shown: X, a close cousin, not the ancestor itself. It lived
+…”; the stand-in's card opens at the reader's moment and offers “Take me to its time”. No AI, no chance: the same moment gives the same
+words. *Replaced, so the chrome is net down*: the climate line and its card (the card's lower half now), the note “the land is drawn flat”
+(a clause of the line now), the opener paragraph in the header, and the laptop's list of moments beside the title (it repeated the bar's marks
+and the first offers of “Take me to…”). A phone's header went from three stacked lines to two (period, line). *Chosen, and why*:
+(1) **the line and the opener on a first visit**: the line is the moment's own from the first frame, at Today too (“Our Earth today, as
+satellites see it. Drag the timeline to go back 4.6 billion years.”), and the opener's sentence (“Our Earth as it was, drawn from the
+evidence.”) moved into the hint's pill above the time panel, with what to try first; so a first screen says what this is and what to do at
+Today *and* on a shared link to another moment (there the line is that moment's, and the pill says what this is, to drag and to tap), and a
+phone's header never holds three paragraphs; the pill goes at the first touch, the line stays. (2) **Beside a card on a wide screen** the line
+is wrapped to the title's column (at most 410 px) and, between 601 and 1,199 px, steps aside while a card is open, as the climate line did on a
+phone: at 1000 × 640 its words would have lain on the Earth, or pushed it under the card (the fault of 16 Dec, when a folded opener's width was
+counted). (3) **The headline is “The Earth, then”** with the period and the time in the line above it, not the time alone as the judge wrote:
+the header already says the time in large type a thumb away. (4) **The figures are rows, not three columns**: each carries its caveat in its
+line (“how far the map draws ice. Approximate.”), which a 105 px column cannot hold on a phone. (5) **Ice is only ever what the map draws**
+(`W.iceReach`, a read-only accessor added to `engine.js`, not a copy of its table): its caps' reach, and of the records' sheets only those of a
+million km² or more (Patagonia's mountain ice had read as “62° from the South Pole”); “great” from 10° past today's. (6) Before 1.8 billion
+years ago the words on the Earth no longer repeat the line (“The globe shows only the sea”, and when the oldest map begins), and they ride on
+the Earth's middle, so a phone's card no longer lies across them. (7) At a shared edge of the reader's line the older span holds, as the classic
+page has it. *Checks*: at twelve fixed moments and every plate check.cjs works out each number in the line, the paragraph, the figures and the
+curve's sentence again from the engine and the exported data, holds the word limits, and hands every rendered sentence and every span of the
+line to the eyeroll test (`read()`); the same words from a fresh page and after other moments; the first screen at Today and on a link; two
+look-eval scenes added (a phone at 252 million years ago with the card open; a small laptop at Today). *Still to judge on a real phone*:
+whether the bold values read as things to tap (a dotted underline, and smaller than a thumb's 44 px inside a paragraph); the gap between a
+one-line header and the Earth (the line keeps three lines' room so the Earth does not jump as the words change); the card at 20 thousand years
+ago, whose third figure starts at the fold of the bottom sheet; `text-wrap: balance` and `:has()` on an older iPhone (the card is readable
+without them, less tidy); the first visit's pill, two lines now, over the Earth's lower rim on a laptop. *For the lead*: the look eval needs its
+baseline for the two new scenes (`--update` after looking), and the share eval's phone/landing and phone/time re-run. *Open question for an
+expert's eye*: the seas figure (16% of the continents under the sea 150 million years ago against 25% today) is the engine's own, from the maps
+of land and sea, and the card says how it is counted (drowned edges to about 1,400 m); a reader may expect more sea over the land in a warm
+age with no ice caps drawn, so it is worth an expert's look now that it is a headline figure and not a line of small type.
+
 **16 Dec 2026: ready to share, first climb** (branch `share-climb`, not on main or live: Evan's yes first). The share eval (`tools/look/share.mjs`,
 rubric `share-rubric.md`) scored the live build 65.7 (phone 62.9, laptop 68.5); after this climb 74.4 (phone 73.8, laptop 75.0; run
 `~/.cache/before-us/look/2026-12-16-share-c3`). Changed, nothing removed: a one-line opener and a first-step hint
