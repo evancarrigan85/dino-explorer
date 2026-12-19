@@ -1377,7 +1377,7 @@ srv.listen(0, '127.0.0.1', async () => {
         if (w.T == null) { if (/°C/.test(all) || fw || !/gives no temperature/.test(th.read)) bad.warmth.push(at + 'a temperature where the record has none'); }
         else if (w.today) { if (!fw || fw.num !== T0 + ' °C' || !para.includes('about ' + T0 + ' °C')) bad.warmth.push(at + JSON.stringify(fw)); }
         else { const num = w.same ? '0 °C' : (w.d > 0 ? '+' : '−') + w.deg + ' °C';
-          if (!fw || fw.num !== num || !fw.today.includes(T0 + ' °C') || (!w.same && !fw.line.includes('about ' + Math.round(w.T) + ' °C on average')) || !lede.toLowerCase().includes(w.warm)
+          if (!fw || fw.num !== num || !fw.today.includes(T0 + ' °C') || (!w.same && !fw.line.includes('about ' + Math.round(w.T) + ' °C on average')) || !lede.toLowerCase().includes(w.warm.toLowerCase())
             || !para.includes(w.same ? 'about as warm as today' : 'about ' + w.deg + ' °C ' + w.dir + ' than today')) bad.warmth.push(at + [num, w.warm, fw && fw.num, lede].join(' ~ ')); }
         // the sea level of the last 3.6 million years, else the share of the continents under the sea, each with today's beside it
         const fl = fig('sea'), fz = fig('seas');
@@ -1414,7 +1414,7 @@ srv.listen(0, '127.0.0.1', async () => {
         // the reader's own line closes the paragraph (not at Today, where the reader is): the span's words, and for a stand-in that it is a cousin, with its own age
         const u = th.you, y = w.you;
         if (w.today ? u : !u || u.what !== y.what || u.id !== y.id || u.from !== y.from || u.to !== y.to || !para.endsWith(': ' + y.what + '.') || !/^Your ancestors? then$/.test(u.lead)
-          || (y.id ? !/close cousin|not the ancestor/.test(u.shown || '') || (u.alive === false && !/It lived about /.test(u.shown)) : u.shown != null)) bad.you.push(at + JSON.stringify(u)); }
+          || (y.id ? !/close cousin|not the ancestor/.test(u.shown || '') || (u.alive === false && !/It lived (about )?[\d.,–]+ (million|thousand)? ?years ago\./.test(u.shown)) : u.shown != null)) bad.you.push(at + JSON.stringify(u)); }
       const no = (name, list) => ok(dev + ': the Earth, then: ' + name, got.length >= 12 && !list.length, list.slice(0, 4).join(' | '));
       no('at twelve fixed moments and every plate the line is at most 20 words, the paragraph at most 60, with at most three figures', bad.words);
       no('the warmth in the line, the paragraph and the figure is the curve’s own, against today’s; before 540 million years ago no temperature is given', bad.warmth);
