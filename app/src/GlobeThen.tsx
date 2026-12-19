@@ -196,8 +196,8 @@ export const figsOf = (I: ThenIn): Fig[] => {
 };
 
 // ── already here, not yet, gone: the guardrails' table (as each plate of “The periods, painted” shows it, in its words), the nearest few of each
-export const gap = (d: number) => d < 1 ? Math.round(d * 1000).toLocaleString('en') + ' thousand years' : d >= 1000 ? +(d / 1000).toFixed(1) + ' billion years'
-  : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years';
+export const gap = (d: number) => { const th = Math.round(d * 1000);   // (999,600 years is “1 million years”, never “1,000 thousand”)
+  return th < 1000 ? th.toLocaleString('en') + ' thousand years' : d >= 1000 ? +(d / 1000).toFixed(1) + ' billion years' : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years'; };
 export interface StageRow { id: string; name: string; say: string; at: number }
 export const stageOf = (t: number) => { const near = (d: number) => d < Math.max(t * 0.02, 0.001), row = (f: First, say: string): StageRow => ({ id: f.id, name: bare(f.name), say, at: (f.first ?? f.last)! });
   return { here: G.firsts.filter(f => f.first != null && f.first >= t).sort((a, b) => a.first! - b.first!).slice(0, 3).map(f => row(f, near(f.first! - t) ? 'just appearing' : 'for ' + gap(f.first! - t))),

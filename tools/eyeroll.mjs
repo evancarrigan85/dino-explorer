@@ -108,6 +108,24 @@ export function eras() {
   }
   return out;
 }
+// Words made at run time from templates (the living globe's “The Earth, then” and “Your ancestor, then”, app/src/GlobeThen.tsx): the files above hold
+// only their patterns, so app/scripts/check.cjs renders them at every plate and at its fixed moments and hands them here, each as { where, text, t }.
+// Every sentence is read with the same rules. One that says what was there at its moment (`t`, million years ago) is also held to the guardrails.
+// `line: true` marks the reader's own line, which names a forerunner by what came after it or by a likeness (“a proto-mammal”, “a mammal forerunner”,
+// “lizard-shaped”): such a name claims no mammal and no lizard, so it is taken out before the guardrails read the rest (“a small furry mammal” stays).
+export function read(list) {
+  const out = [];
+  for (const { where, text, t, line } of list) {
+    for (const sent of text.split(/(?<=[.!?…])\s+|\n/)) for (const r of RULES) {
+      const m = sent.match(r.re); if (!m || r.ok.test(sent)) continue;
+      const s = sent.trim().slice(0, 240), key = r.id + ': ' + s.slice(0, 120); if (!OK[key]) out.push({ where, rule: r.id, why: r.why, text: s });
+    }
+    if (t == null) continue;
+    const said = line ? text.replace(/\bproto-\w+|\b[\w-]+ forerunners?\b|\b\w+-(?:shaped|like|sized)\b/gi, ' ') : text;
+    for (const a of anachronisms(said, t, true)) out.push({ where, rule: 'guardrail', text: `at ${t} million years ago names ${a}` });
+  }
+  return out;
+}
 export { RULES, FILES };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

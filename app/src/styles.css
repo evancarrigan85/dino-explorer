@@ -991,8 +991,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
   .g3-ledebox { margin-top: 3px; max-width: none; height: calc(3 * 1.4 * 13.5px + 6px); }
   .g3-lede { padding: 3px 0; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
   .g3.carded .g3-ledebox { display: none; }
-  /* a link that opens with north turned shows the compass at once, under the header at the right: the line's third row, when it has one, keeps clear */
-  .g3-head:has(.g3-compass:not([data-st="0"])) .g3-ledebox { padding-right: 0; }
+  /* (the compass, when it shows, sits under the header at the right, below this box: the line's three rows keep clear of it) */
 }
 /* the card, as a page of an almanac: a small tracked line and a serif headline, a paragraph whose bold values open how each is known, at most
    three figures between hairlines (a numeral, what it means, today's beside it), what was already here, not yet and gone, then the curve */
