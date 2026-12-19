@@ -19,7 +19,7 @@ import { GlobeFind, type FindItem } from './GlobeFind';
 import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM, PREM, loadTomo, loadLitho, tomoWeight, dvsAt, lithoAt, partAt,
   type LayerId, type InsidePapers, type Here, type Tomo, type Litho } from './GlobeInside';
 import periodsJson from './content/periods.json';
-import { besideProbe } from './GlobeBeside';
+import { besideProbe, besideAll } from './GlobeBeside';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
@@ -1949,6 +1949,7 @@ export function Globe3D() {
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
       beside: () => besideProbe(),   // you beside them: what the open animal card drew to scale, and the numbers it came from (GlobeBeside.tsx)
+      besideAll: (cm?: number, set?: boolean, u?: number) => LIFE.all ? besideAll(LIFE.all, cm, set, u) : null,   // the same for every card, none opened: its drawing and its sentence for a reader of that height
       // beneath the ground: whether the cut is open, its stretch and picked layer, how thick the crust is drawn (px), the layers named, and where on the
       // screen (CSS px, from the canvas's corner) the middle of a layer lies on the face that faces the reader most, so a check can tap it
       inside: (id?: LayerId) => { const N = U.uN.value, f = camera.position.clone().normalize(); let k = 0; for (let i = 1; i < 3; i++) if (N[i].dot(f) > N[k].dot(f)) k = i;

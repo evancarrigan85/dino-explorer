@@ -201,5 +201,9 @@ export function Beside({ x, help }: { x: Life; help?: ReactNode }) {
   </figure>;
 }
 
+/** for the checks: every card's drawing and sentence, worked out for a reader of `cm` on a stage of `u` screen pixels to the unit, with no card opened */
+export const besideAll = (all: Life[], cm = YOU_DEFAULT, set = false, u = 1) => all.map(x => ({ id: x.id, len: x.len ?? null, lk: x.lk || 'l', lq: x.lq || '', sz: x.sz, hom: isHom(x),
+  level: x.p ? x.p[1] : null, pic: x.p ? [x.p[2], x.p[3]] : null, fig: figOf(x, cm, u), said: say(x, cm, set), units: W }));
+
 /** does the card's drawing show the animal's own picture? (when not, the card puts its small picture beside the name) */
 export const besideHasOutline = (x: Life) => { const f = figOf(x, YOU_DEFAULT); return !!f && !!f.out; };
