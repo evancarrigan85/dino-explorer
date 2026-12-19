@@ -711,7 +711,9 @@ builds, passes the checks and has been looked at.
   view has moved `NAME_PX` (4) px since the last full pass, and as soon as the view has been still `NAME_REST` ms — so **the names at rest are
   always a full pass's** (`MK.part` keeps the loop asking for frames until then, and no longer); on the moving frames between, each shown name
   is only **carried** to where its point now is, with the side and words the last full pass gave it; a frame in which nothing changed does
-  nothing. Hooks `perf().names` (`full`, `carried`, `skipped`), `marks().settled`;
+  nothing. Hooks `perf().names` (`full`, `carried`, `skipped`), `marks().settled`. (What this did not buy: with the lines on and the globe
+  turning, every line in view still moves, so it is written and painted again each frame; the browser's painting of that layer, 8–9 ms a
+  frame on a desktop, is as it was. `docs/PLAN.md` › 17 Dec 2026 has the figures.);
   a turn the page starts (to a place, a find, a town) goes along the great circle at an even pace (`slerpDir`; a straight line between the two
   directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
   turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the
