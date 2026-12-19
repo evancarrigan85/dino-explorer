@@ -1490,7 +1490,8 @@ export function Globe3D() {
       root.querySelectorAll('.g3-time, .g3-right > *').forEach(e => add(e.getBoundingClientRect()));
       const head = root.querySelector('.g3-head');
       if (head) { const rg = document.createRange(), tw = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);
-        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim() || !n.parentElement || getComputedStyle(n.parentElement).visibility === 'hidden') continue;   // (words that have stepped aside are not there)
+          rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
         // (the moment's line is a button as wide as its column: its words' own boxes, above, stand for it)
         head.querySelectorAll('button:not(.g3-lede), a, svg').forEach(e => add(e.getBoundingClientRect())); }
       Object.assign(U0, { at: now, w, h, b: out }); return out; };
@@ -1743,7 +1744,8 @@ export function Globe3D() {
         // (only words that are there, as wide as they are drawn: the moment's line is wrapped to the title's column, `.g3-lede`, so that it never
         //  pushes the Earth under the card; a first visit's opener, once 400 px wide here, is now in the pill above the time panel)
         for (const e of el.parentElement?.querySelectorAll('.g3-when') || []) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim()) continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent || !n.textContent.trim() || !n.parentElement || getComputedStyle(n.parentElement).visibility === 'hidden') continue;   // (the line, stepped aside on a narrow desktop, is not there)
+            rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
       const y = Math.round(dy);
       if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }

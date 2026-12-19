@@ -49,6 +49,7 @@ const GREAT = 10;                            // an ice cap is “great” when i
 const SEA_SAME = 5, SEA_NEWS = 10;           // metres: the sea within 5 m of today's is “about where it stands now”; the line under the period speaks of it from 10 m
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const bare = (s: string) => s.replace(/\s*\(.*\)$/, '');
+const NB = '\u00a0', degC = (v: number | string) => v + NB + '°C', metres = (v: number | string) => v + NB + 'm';   // (a number and its unit never part at a line’s end)
 export const isToday = (t: number) => t <= 0.00001;
 export const wordCount = (s: string) => (s.match(/\S+/g) || []).length;
 const listAnd = (a: string[]) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -74,7 +75,7 @@ const landWords = (L: Land) => L.kind === 'one' ? `One great land, ${L.names[0]}
 
 // ── warmth against today
 export const warmthOf = (T: number | null) => { if (T == null) return null; const d = T - G.climate.today, n = Math.round(Math.abs(d)), same = Math.abs(d) < 0.75, dir = d > 0 ? 'warmer' : 'colder';
-  return { T, d, n, same, dir, say: same ? 'about as warm as today' : `about ${n} °C ${dir} than today` }; };
+  return { T, d, n, same, dir, say: same ? 'about as warm as today' : `about ${degC(n)} ${dir} than today` }; };
 
 // ── the ice, as the map draws it
 export interface Ice { k: 'none' | 'sea' | 'land' | 'all'; say: string; pole: 'North' | 'South' | null; reach: number; today: number }
@@ -114,7 +115,7 @@ export const ledeOf = (I: ThenIn): string => {
   const make = (o: { land: boolean; why: boolean; ice: boolean }) => {
     const names = o.land ? landWords(L) : '';
     // (in the Ice Age the sea's fall is the news about the land: the continents are the ones we know)
-    const a = S && S.news ? `The sea stands ${S.a} m ${S.dir}` : flat ? (names ? names + ', drawn flat' : 'The land is drawn flat') + (o.why ? ': no heights are known this far back' : '') : names;
+    const a = S && S.news ? `The sea stands ${metres(S.a)} ${S.dir}` : flat ? (names ? names + ', drawn flat' : 'The land is drawn flat') + (o.why ? ': no heights are known this far back' : '') : names;
     const w = W ? W.say : '', c = o.ice ? 'the map draws ' + C.say : '';
     return [a, w && c ? cap(w) + '; ' + c : cap(w || c), E ? E.pre + E.show + E.now : ''].filter(Boolean).map(s => s + '.').join(' ');
   };
@@ -151,15 +152,15 @@ const landSegs = (L: Land): Seg[] => { const n = L.names.map(x => V(x, 'names'))
     : L.kind === 'ours' ? ['The continents were the ones we know.'] : L.kind === 'shaping' ? ['The continents we know were taking shape.'] : []; };
 export const paraOf = (I: ThenIn, town: TownSay | null): Seg[] => {
   const C = iceOf(I.ice, I.ice0), y = isToday(I.t) ? null : youAt(I.t), you: Seg[] = y ? [youLead(y) + ': ', { v: y.what, you: true }, '.'] : [];
-  if (isToday(I.t)) return ['This is our Earth today, as satellites see it. Its average warmth, about ', V(`${G.climate.today} °C`, 'climate'), ', is the yardstick for every other moment. The map draws ', V(C.say, 'ice'), '.'];
+  if (isToday(I.t)) return ['This is our Earth today, as satellites see it. Its average warmth, about ', V(degC(G.climate.today), 'climate'), ', is the yardstick for every other moment. The map draws ', V(C.say, 'ice'), '.'];
   if (I.t > I.maxt) return ['No one knows where the land was this far back. The oldest map of the continents begins ', V(`${(I.maxt / 1000).toFixed(1)} billion years ago`, 'land'), '. ', ...you];
   const L = landAt(I.t, I.maxt), W = warmthOf(I.T), E = eventAt(I.t), S = seaOf(I), flat = I.t > DEM_MAX;
   const make = (o: { why: boolean; ice: boolean; who: boolean }) => {
     const out: Seg[][] = [], land = landSegs(L);
     if (land.length) out.push(land);
     if (flat) out.push(['The land is ', V('drawn flat', 'land'), o.why ? ': no heights are known this far back.' : '.']);
-    if (S && S.dir !== 'same') out.push(['The sea stood ', V(`${S.a} m ${S.dir}`, 'climate'), ' than today.']);
-    const w: Seg[] = W ? (W.same ? ['Earth was ', V('about as warm', 'climate'), ' as today'] : ['Earth was about ', V(`${W.n} °C ${W.dir}`, 'climate'), ' than today']) : [];
+    if (S && S.dir !== 'same') out.push(['The sea stood ', V(`${metres(S.a)} ${S.dir}`, 'climate'), ' than today.']);
+    const w: Seg[] = W ? (W.same ? ['Earth was ', V('about as warm', 'climate'), ' as today'] : ['Earth was about ', V(`${degC(W.n)} ${W.dir}`, 'climate'), ' than today']) : [];
     const c: Seg[] = o.ice ? [w.length ? ', and the map draws ' : 'The map draws ', V(C.say, 'ice')] : [];
     if (w.length || c.length) out.push([...w, ...c, '.']);
     if (E) out.push([E.pre, { v: E.show, spark: E.name }, E.then + '.']);
@@ -182,9 +183,9 @@ const sign = (v: number) => v > 0 ? '+' : v < 0 ? '−' : '';
 export const figsOf = (I: ThenIn): Fig[] => {
   if (I.t > I.maxt) return [];
   const out: Fig[] = [], W = warmthOf(I.T), C = iceOf(I.ice, I.ice0), T0 = G.climate.today, now = isToday(I.t), S = seaOf(I);
-  if (W) out.push(now ? { k: 'warmth', label: 'Warmth', num: `${T0} °C`, line: 'Earth’s average warmth.', today: '', how: 'climate' }
-    : { k: 'warmth', label: 'Warmth', num: W.same ? '0 °C' : `${sign(W.d)}${W.n} °C`, line: W.same ? 'About as warm as today.' : `${cap(W.dir)} than today: about ${Math.round(W.T)} °C on average.`, today: `Today about ${T0} °C.`, how: 'climate' });
-  if (S) out.push({ k: 'sea', label: 'Sea level', num: `${sign(S.m)}${S.a} m`, line: S.dir === 'same' ? 'About where the sea stands now.' : `The sea stood ${S.dir} than it does now.`, today: 'Measured from today’s sea.', how: 'climate' });
+  if (W) out.push(now ? { k: 'warmth', label: 'Warmth', num: degC(T0), line: 'Earth’s average warmth.', today: '', how: 'climate' }
+    : { k: 'warmth', label: 'Warmth', num: W.same ? degC(0) : sign(W.d) + degC(W.n), line: W.same ? 'About as warm as today.' : `${cap(W.dir)} than today: about ${degC(Math.round(W.T))} on average.`, today: `Today about ${degC(T0)}.`, how: 'climate' });
+  if (S) out.push({ k: 'sea', label: 'Sea level', num: sign(S.m) + metres(S.a), line: S.dir === 'same' ? 'About where the sea stands now.' : `The sea stood ${S.dir} than it does now.`, today: 'Measured from today’s sea.', how: 'climate' });
   else if (now && I.seas0 != null) out.push({ k: 'seas', label: 'Seas', num: `${Math.round(I.seas0)}%`, line: 'of the continents lie under the sea: their drowned edges.', today: '', how: 'climate' });
   else if (I.share) out.push({ k: 'seas', label: 'Seas', num: `${Math.round(I.share.pct)}%`, line: 'of the continents lay under the sea.', today: `Today about ${Math.round(I.share.today)}%.`, how: 'climate' });
   const r0 = Math.round(C.today), today = now ? '' : r0 > 0 ? `Today about ${r0}°.` : 'Today the map draws none there.';
@@ -195,7 +196,8 @@ export const figsOf = (I: ThenIn): Fig[] => {
 };
 
 // ── already here, not yet, gone: the guardrails' table (as each plate of “The periods, painted” shows it, in its words), the nearest few of each
-const gap = (d: number) => d < 1 ? Math.round(d * 1000).toLocaleString('en') + ' thousand years' : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years';
+export const gap = (d: number) => d < 1 ? Math.round(d * 1000).toLocaleString('en') + ' thousand years' : d >= 1000 ? +(d / 1000).toFixed(1) + ' billion years'
+  : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years';
 export interface StageRow { id: string; name: string; say: string; at: number }
 export const stageOf = (t: number) => { const near = (d: number) => d < Math.max(t * 0.02, 0.001), row = (f: First, say: string): StageRow => ({ id: f.id, name: bare(f.name), say, at: (f.first ?? f.last)! });
   return { here: G.firsts.filter(f => f.first != null && f.first >= t).sort((a, b) => a.first! - b.first!).slice(0, 3).map(f => row(f, near(f.first! - t) ? 'just appearing' : 'for ' + gap(f.first! - t))),
@@ -244,10 +246,12 @@ export function ThenCard({ I, town, life, onClose, onHow, onSpark, onLife }: { I
     <div className="th-eyebrow"><i style={{ background: per ? per.color : undefined }} aria-hidden="true" />{per ? per.name + ' · ' : ''}{timeWords(t)}</div>
     <h2 className="th-head">{now ? 'The Earth, now' : 'The Earth, then'}<Q id="then" onOpen={onHow} /></h2>
     {/* (a value in bold opens how it is known: its “?” part with the papers, the eruption's own card, or the card of the ancestor's stand-in) */}
-    <p className="th-para">{para.map((s, i) => typeof s === 'string' ? s : <button key={i} className="th-v" data-opens={s.how || (s.spark ? 'spark' : yx ? 'life' : 'you')}
-      onClick={() => s.how ? onHow(s.how) : s.spark ? onSpark(s.spark) : yx ? onLife(yx) : onHow('you')}>{s.v}</button>)}</p>
+    <p className="th-para">{para.map((s, i) => { if (typeof s === 'string') return s; const go = () => s.how ? onHow(s.how) : s.spark ? onSpark(s.spark) : yx ? onLife(yx) : onHow('you');
+      // (a span, not a button: a button is one box and cannot wrap, so a long value took a line of its own and left its full stop on the next)
+      return <span key={i} role="button" tabIndex={0} className="th-v" data-opens={s.how || (s.spark ? 'spark' : yx ? 'life' : 'you')} onClick={go}
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}>{s.v}</span>; })}</p>
     {figs.length > 0 && <div className="th-figs" data-n={figs.length}>{figs.map(f => <div className="th-fig" key={f.k} data-k={f.k}>
-      <span className="th-lab"><i aria-hidden="true" />{f.label}<Q id={f.how} onOpen={onHow} /></span><b>{f.num}</b><span className="th-line">{f.line}</span>{f.today && <span className="th-today">{f.today}</span>}</div>)}</div>}
+      <span className="th-lab"><i aria-hidden="true" />{f.label}<Q id={f.how} onOpen={onHow} /></span><b>{f.num}</b><span className="th-txt"><span className="th-line">{f.line}</span>{f.today && <span className="th-today">{f.today}</span>}</span></div>)}</div>}
     {now && figs.length > 0 && <p className="g3-note th-yard">These are today’s own. Every other moment is measured against them.</p>}
     <div className="th-stage">{rows('Already here', st.here, 'Nothing on this list yet.')}{rows('Not yet', st.yet, 'Everything on this list is here.')}{st.gone.length > 0 && rows('Gone', st.gone, '')}</div>
     {F && <p className="th-fact" role="status"><b>{bare(F.name)}.</b> {F.first != null ? 'First known ' : 'Last seen '}{low(timeWords(F.first ?? F.last!))}. {F.first != null ? 'The oldest evidence found so far: ' : 'The youngest evidence found so far: '}{F.how}.

@@ -975,6 +975,9 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
    steps aside while a card is open, as the climate line did */
 .g3-ledebox { margin-top: 8px; max-width: 410px; }
 @media (min-width: 761px) { .g3-ledebox { max-width: min(410px, 37vw); } }
+/* on a narrow desktop the Earth, moved out from under an open card, sits where these words are: the line steps aside while a card is open, as it
+   does on a phone (its card says the same in full); it keeps its room, so nothing above or below it moves */
+@media (min-width: 601px) and (max-width: 1199px) { .g3.carded .g3-ledebox { visibility: hidden; } }
 .g3-lede { display: block; width: 100%; margin: 0; padding: 2px 0; text-align: left; background: none; border: 0; border-radius: 4px; cursor: pointer;
   font: 14.5px/1.46 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 1px 10px rgba(0, 0, 0, 0.85); text-wrap: pretty; }
 .g3-lede-e { white-space: nowrap; }
@@ -1001,9 +1004,9 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-info h2.th-head { margin: 7px 0 10px; padding-right: 0; font: 500 1.72rem/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -0.012em; color: #fbf3e0; }
 .th-head .g3-q { vertical-align: 7px; margin-left: 9px; opacity: 0.75; }
 .th-para { margin: 0 0 14px; font: 14.5px/1.6 system-ui, sans-serif; color: rgba(242, 234, 216, 0.86); text-wrap: pretty; }
-.th-v { display: inline; margin: 0; padding: 4px 0; background: none; border: 0; font: inherit; font-weight: 700; color: #fff4dc; text-align: left; cursor: pointer;
-  text-decoration: underline dotted rgba(214, 170, 92, 0.75); text-underline-offset: 3.5px; }
+.th-v { font-weight: 700; color: #fff4dc; cursor: pointer; text-decoration: underline dotted rgba(214, 170, 92, 0.75); text-underline-offset: 3.5px; -webkit-tap-highlight-color: transparent; }
 .th-v:hover, .th-v:focus-visible { color: #fff; text-decoration: underline solid #d6aa5c; outline: none; }
+.th-v:focus-visible { border-radius: 2px; box-shadow: 0 0 0 2px rgba(214, 170, 92, 0.6); }
 .th-figs { margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.11); }
 .th-fig { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 11px 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.11); }
 .th-lab { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 7px; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242, 234, 216, 0.64); white-space: nowrap; }
@@ -1025,7 +1028,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .th-say { flex: none; font: 12.5px/1.35 system-ui, sans-serif; color: rgba(242, 234, 216, 0.56); white-space: nowrap; }
 p.th-say { margin: 0; white-space: normal; }
 @media (pointer: coarse) { .th-n { padding: 8px 0; } }
-.th-fact { margin: 6px 0 4px; padding: 8px 11px 9px; border-left: 2px solid #d6aa5c; border-radius: 0 8px 8px 0; background: rgba(214, 170, 92, 0.08); font: 13px/1.48 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); }
+.th-fact { margin: 8px 0 4px; padding: 1px 0 2px 12px; border-left: 2px solid #d6aa5c; font: 13px/1.48 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); }
 .th-fact b { color: #fff4dc; } .th-fact a, .g3-then .src a, .lf-you-note a { color: #f3d79c; }
 .th-eyebrow.th-sub { margin-top: 16px; padding: 13px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.11); }
 .th-read { margin: 6px 0 6px; font: 15.5px/1.38 Georgia, 'Times New Roman', serif; color: #f2ead8; text-wrap: pretty; }
@@ -1034,7 +1037,8 @@ p.th-say { margin: 0; white-space: normal; }
   .th-fig { grid-template-columns: 104px minmax(0, 1fr); padding: 9px 0 10px; } .th-fig b { font-size: 1.62rem; } }
 /* your ancestor, then: the pinned first row of “Life then” (the line, and which card is shown for it: a close cousin, never the ancestor itself),
    and the note on that card */
-.lf-you { display: flex; align-items: flex-start; gap: 2px; margin: 2px 0 10px; padding: 9px 8px 9px 10px; border-radius: 10px; background: rgba(214, 170, 92, 0.07); border: 1px solid rgba(214, 170, 92, 0.3); }
+/* (rules, not a box: a hairline above and below sets the row apart from the list; no card inside the card) */
+.lf-you { display: flex; align-items: flex-start; gap: 2px; margin: 4px 0 10px; padding: 10px 0 11px; border-top: 1px solid rgba(214, 170, 92, 0.34); border-bottom: 1px solid rgba(214, 170, 92, 0.34); }
 .lf-you-b { flex: 1; min-width: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; align-items: start; margin: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; }
 button.lf-you-b { cursor: pointer; } button.lf-you-b:hover .lf-you-what, button.lf-you-b:focus-visible .lf-you-what { color: #fff; text-decoration: underline; text-decoration-color: rgba(214, 170, 92, 0.8); text-underline-offset: 3px; }
 button.lf-you-b:focus-visible { outline: none; }
@@ -1046,7 +1050,7 @@ button.lf-you-b:focus-visible { outline: none; }
 .lf-you-what { font: 15.5px/1.3 Georgia, 'Times New Roman', serif; color: #fbf3e0; }
 .lf-you-shown { font: 12.5px/1.42 system-ui, sans-serif; color: rgba(242, 234, 216, 0.66); }
 .lf-you > .g3-q { margin: 0 0 0 2px; opacity: 0.7; }
-.lf-you-note { margin: 10px 0 10px; padding: 10px 12px 4px; border-radius: 10px; background: rgba(214, 170, 92, 0.07); border: 1px solid rgba(214, 170, 92, 0.3); }
+.lf-you-note { margin: 10px 0 10px; padding: 10px 0 3px; border-top: 1px solid rgba(214, 170, 92, 0.34); border-bottom: 1px solid rgba(214, 170, 92, 0.34); }
 .lf-you-note .th-eyebrow { display: block; padding-right: 0; letter-spacing: 0.1em; color: #d6aa5c; }
 .g3-info.lf .lf-you-note p { margin: 6px 0 7px; }
 .lf-you-go .link { font: 600 13.5px system-ui, sans-serif; }
