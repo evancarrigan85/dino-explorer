@@ -447,14 +447,50 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.click('.g3-laybtn'); await p.waitForTimeout(200);
     // (grouped: the main switches first, the rest under a quiet “More layers”, which opens them all; the share eval, 16 Dec 2026, found seventeen at once)
     const main = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); return g ? { n: g.querySelectorAll('.g3-layer').length, more: !!g.querySelector('.g3-laymore'),
-      fits: g.getBoundingClientRect().bottom <= (document.querySelector('.g3-time') || document.body).getBoundingClientRect().top + 2, names: [...g.querySelectorAll('.g3-layer > button')].map(b => b.getAttribute('aria-label')) } : null; });
+      // (on a phone the panel is a sheet in the time panel's place, so there it must lie on the screen; on a wide screen, above the time panel)
+      fits: g.closest('.g3-laysheet') ? g.closest('.g3-laysheet').getBoundingClientRect().bottom <= innerHeight && getComputedStyle(document.querySelector('.g3-time')).visibility === 'hidden'
+        : g.getBoundingClientRect().bottom <= (document.querySelector('.g3-time') || document.body).getBoundingClientRect().top + 2, names: [...g.querySelectorAll('.g3-layer > button')].map(b => b.getAttribute('aria-label')) } : null; });
     if (main && main.more) { await p.click('.g3-laymore'); await p.waitForTimeout(200); }
     const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('.g3-layer > button:not(.g3-q)')], qs = g.querySelectorAll('.g3-layer > .g3-q').length;
       return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks'), qs }; });
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     ok(dev + ': the living globe’s layers are one button and a panel of switches, each saying what it shows, on screen, closed by Escape', lay && lay.n >= 10 && lay.notes === lay.n && lay.qs === lay.n && lay.on && lay.rocks && await p.locator('.g3-layers').count() === 0, JSON.stringify(lay));
-    ok(dev + ': the Layers panel opens on its main switches (names, places, life, waters, ice, plates, fossils, beneath the ground), all above the time panel, and “More layers” opens the other nine',
+    ok(dev + ': the Layers panel opens on its main switches (names, places, life, waters, ice, plates, fossils, beneath the ground), all above the time panel (on a phone, in a sheet in its place), and “More layers” opens the other nine',
       main && main.more && main.n === 8 && main.fits && ['Names', 'Life', 'Fossil finds', 'Beneath the ground'].every(w => main.names.includes(w)) && !main.names.includes('Empires') && lay && lay.n === 17, JSON.stringify(main));
+    // the Layers panel on a phone is a sheet (the blind judges, 17 Dec 2026: lying over the Earth it hid what a switch did, and the globe's names showed
+    // through it): titled, saying how many are on in words, closed by its ✕, the Earth whole above it AS THE PAGE SHOWS IT (a fully opaque sheet made
+    // headless Chromium leave the Earth's top half undrawn while the frame read back from the graphics chip was whole, so the page's own picture is read),
+    // and a switch is seen to work while the sheet stays
+    if (mob) { await p.click('.g3-laybtn'); await p.waitForSelector('.g3-laysheet', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(700);
+      const disc = () => p.evaluate(() => { const g = window.__globe3d, l = g.light(), d = devicePixelRatio; return { top: (l.h - l.box[3]) / d, bottom: (l.h - l.box[1]) / d, left: l.box[0] / d, right: l.box[2] / d }; });
+      const sh = await p.evaluate(() => { const s = document.querySelector('.g3-laysheet'); if (!s) return null; const r = s.getBoundingClientRect(), bg = getComputedStyle(s).backgroundColor.match(/[\d.]+/g).map(Number);
+        return { top: r.top, bottom: r.bottom, vh: innerHeight, alpha: bg.length > 3 ? bg[3] : 1, title: s.querySelector('h2').textContent, on: s.querySelector('.g3-layon').textContent, x: !!s.querySelector('button.x'),
+          inTime: document.querySelectorAll('.g3-time .g3-layers').length, head: document.querySelector('.g3-head').getBoundingClientRect().bottom, nOn: s.querySelectorAll('.g3-layer > button[aria-pressed="true"]').length }; });
+      const d1 = await disc();
+      // (the page's own picture: a column of pixels down the Earth's middle, from a screenshot read back inside the page)
+      const lit = async d => { const b64 = (await p.screenshot({ clip: { x: Math.round((d.left + d.right) / 2) - 2, y: Math.round(d.top), width: 4, height: Math.round(d.bottom - d.top) } })).toString('base64');
+        return p.evaluate(async b64 => { const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob()), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+          const x = c.getContext('2d'); x.drawImage(bm, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data; let n = 0, tot = 0;
+          for (let y = 0; y < c.height; y++) { const i = (y * c.width + 1) * 4; tot++; if (px[i] + px[i + 1] + px[i + 2] > 120) n++; } return n / tot; }, b64); };
+      const shown = sh ? await lit(d1) : 0;
+      const names0 = await p.evaluate(() => window.__globe3d.marks().shown.length);
+      await p.click('.g3-laysheet button[aria-label="Names"]'); await p.waitForTimeout(700);
+      const off = await p.evaluate(() => ({ names: window.__globe3d.marks().shown.length, sheet: !!document.querySelector('.g3-laysheet'), on: document.querySelector('.g3-layon') && document.querySelector('.g3-layon').textContent }));
+      await p.click('.g3-laysheet button[aria-label="Names"]'); await p.waitForTimeout(400); const back = await p.evaluate(() => window.__globe3d.marks().shown.length);
+      // (a hand on the Earth turns it and the sheet stays)
+      // (a finger on the canvas itself, as the hand's own checks press it: a press on a pin would open its card, and a card takes the sheet's place)
+      const turned = await p.evaluate(async () => { const g = window.__globe3d, c = document.querySelector('.g3-host canvas'), r = c.getBoundingClientRect(), m = g.centre(), cam0 = g.cam();
+        const ev = (type, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: r.left + x, clientY: r.top + y, bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
+        ev('pointerdown', m[0], m[1]); for (let i = 1; i <= 6; i++) { ev('pointermove', m[0] + i * 8, m[1] + i * 2); await new Promise(f => setTimeout(f, 30)); } ev('pointerup', m[0] + 48, m[1] + 12);
+        await new Promise(f => setTimeout(f, 300)); g.hand(true); const cam1 = g.cam(); return Math.hypot(cam1[0] - cam0[0], cam1[1] - cam0[1], cam1[2] - cam0[2]); });
+      const stays = turned > 0.05 ? await p.locator('.g3-laysheet').count() : 0;
+      await p.click('.g3-laysheet .x'); await p.waitForTimeout(600);
+      const shut = await p.evaluate(() => ({ sheet: !!document.querySelector('.g3-laysheet'), time: getComputedStyle(document.querySelector('.g3-time')).visibility }));
+      ok('phone: the Layers panel is a sheet in the time panel’s place, titled, saying in words how many are on, with the whole Earth shown above it and below the title; a switch is seen to work while it stays, a hand on the Earth leaves it open, and its ✕ brings the time panel back',
+        sh && sh.x && sh.inTime === 0 && sh.title === 'Layers: what the globe shows' && /^\d+ of the 17 are on\./.test(sh.on)
+          && sh.bottom <= sh.vh && d1.bottom <= sh.top + 1 && d1.top >= sh.head - 1 && sh.alpha < 1 && sh.alpha > 0.97 && shown > 0.9
+          && off.sheet && off.names < names0 && parseInt(off.on) === parseInt(sh.on) - 1 && back === names0 && stays === 1 && !shut.sheet && shut.time === 'visible',
+        JSON.stringify({ sh, d1, shown, names0, off, back, turned, stays, shut })); }
     ok(dev + ': nothing over the living globe is blurred through (iOS Safari can paint ghosts where a blur sits over a WebGL canvas: a red swirl on a phone, Dec 2026)',
       await p.evaluate(() => [...document.querySelectorAll('.g3 *')].every(e => { const st = getComputedStyle(e); return (st.backdropFilter || 'none') === 'none' && (st.webkitBackdropFilter || 'none') === 'none'; })));
     ok(dev + ': the living globe fits the screen, and its words say when and which period', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && /^66 million years ago$/.test(await p.locator('.g3-when h1').innerText()) && /Cretaceous/.test(await p.locator('.g3-per').innerText()));

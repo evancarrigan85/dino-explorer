@@ -203,12 +203,13 @@ const LAYER_WORDS: [keyof Layers, string, string][] = [['names', 'Names', 'The c
   ['life', 'Life', 'Where the animals of the moment were found'],
   ['empires', 'Empires', 'Kingdoms and empires of the last 5,000 years, sketched'], ['cities', 'Great cities', 'How many lived in them, 3700 BCE to 1975'],
   ['beliefs', 'Beliefs', 'Where each faith began; choose one to see how it travelled'], ['routes', 'Trade routes', 'The great routes, through their main stops'],
-  ['works', 'Great works', 'Monuments, and walls and roads along their course'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The plate model’s blocks'],
-  ['motion', 'Plate motion', 'Where each block was heading'], ['fossils', 'Fossil finds', 'Every find dated to the moment'], ['rocks', 'Climate rocks', 'Coal, salt, tropical clays, glacial rubble'],
+  ['works', 'Great works', 'Monuments, and walls and roads along their course'], ['relief', 'Relief', `Heights, drawn ${EXAG} times taller`], ['plates', 'Plates', 'The pieces of the Earth’s shell that carry the land'],
+  ['motion', 'Plate motion', 'Where each piece was heading'], ['fossils', 'Fossil finds', 'Every find dated to the moment'], ['rocks', 'Climate rocks', 'Coal, salt, tropical clays, glacial rubble'],
   ['waters', 'Rivers and lakes', 'Today’s rivers back to 3 million years; the lakes of the past'], ['ice', 'Ice', 'The ice of the time'], ['sky', 'Sky', 'The thin blue air'],
   ['inside', 'Beneath the ground', 'The Earth cut open: crust, plates, mantle and core']];
 // the switches most readers want first; the rest wait under “More layers” (the share eval, 16 Dec 2026: seventeen switches at once, the last cut off
 // on a phone). Nothing is taken away, and the panel remembers that it was opened further
+const laySheetNow = () => typeof innerWidth !== 'undefined' && innerWidth <= 760;   // (the width at which a card becomes a sheet at the foot, styles.css)
 const LAYER_MAIN = new Set<keyof Layers>(['names', 'places', 'life', 'waters', 'ice', 'plates', 'fossils', 'inside']);
 // which part of “How this globe is made” explains each layer (its “?” in the Layers panel)
 const LAYER_HOW: Record<keyof Layers, HowId> = { names: 'names', places: 'names', life: 'life', empires: 'empires', cities: 'empires', beliefs: 'beliefs', routes: 'beliefs',
@@ -1166,7 +1167,9 @@ export function Globe3D() {
   const [insideHere, setInsideHere] = useState<Here | null>(null), [insideData, setInsideData] = useState<'loading' | 'yes' | 'no'>('loading');
   const onInsideDataRef = useRef<(d: 'yes' | 'no') => void>(() => {});
   const closeSure = () => { setSure(0); setSureOpen(false); };
-  useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
+  // (on a phone the panel is a sheet at the foot, the Earth whole above it: a hand on the Earth turns it and the sheet stays, so a switch is seen to work;
+  //  it closes by its ✕, by Escape, or when a card takes its place)
+  useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !laySheetNow() && !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
   const onLifeRef = useRef<(x: Life) => void>(() => {});
   const [sheetUp, setSheetUp] = useState(false);   // on a phone: an open card raised over the globe (otherwise it takes the time panel's place)
@@ -2265,13 +2268,26 @@ export function Globe3D() {
   onInsideDataRef.current = setInsideData;
   useEffect(() => { setInsideHere(null); }, [t, layers.inside]);   // (the point tapped belongs to its moment)
   onInsideRef.current = (id, here) => { setInsideSel(id); setInsideHere(here); setInsideOpen(true); setPick(null); setLv([]); setClimOpen(false); setTownAsk(false); setAbout(false); };
-  const carded = !!(lv.length || pick || info || townAsk || climOpen || about || (insideOpen && layers.inside));
+  const laySheet = layOpen && laySheetNow(), otherCard = !!(lv.length || pick || info || townAsk || climOpen || about || (insideOpen && layers.inside));
+  useEffect(() => { if (otherCard && laySheetNow()) setLayOpen(false); }, [otherCard]);   // (one sheet at a time at a phone's foot)
+  const carded = otherCard || laySheet;
   useEffect(() => { if (!carded) setSheetUp(false); api.current?.panel(carded); }, [carded, lv, pick, info, fresh]);   // (the globe moves out from under a card; again when the opener goes)
   if (noGL) return <div className="g3 g3-nogl"><div className="g3-nogl-card">
     <span className="g3-kicker">Before Us · the living globe</span>
     <h1>This browser cannot draw the living globe</h1>
     <p>The globe is drawn with WebGL 2, which is turned off or missing here. The same evidence is drawn in the other views.</p>
     <p className="g3-views"><a className="g3-back" href={CLASSIC}>Classic view</a><a className="g3-back" href={'#/at/' + t}>The drawn globe</a></p></div></div>;
+  // the Layers panel: the main switches, then the rest under “More layers” (the ones of the moment first: in recorded history its empires and cities,
+  // before it the rocks). A popover above its button on a wide screen; on a phone a sheet in the time panel's place (laySheet), the Earth whole above it
+  const layOn = LAYER_WORDS.filter(([k]) => layers[k]).length;
+  const layPanel = () => { const row = ([k, w, note]: [keyof Layers, string, string]) => <div key={k} className="g3-layer">
+      <button aria-pressed={layers[k]} aria-label={w} onClick={() => setLayers(l => ({ ...l, [k]: !l[k] }))}><i className="tg" /><span><b>{w}</b><small>{note}</small></span></button>
+      <Q id={LAYER_HOW[k]} onOpen={id => { setLayOpen(false); openHow(id); }} label={w} /></div>;
+    const hist = (k: keyof Layers) => ['empires', 'cities', 'beliefs', 'routes', 'works'].includes(k);
+    const more = LAYER_WORDS.filter(([k]) => !LAYER_MAIN.has(k)).sort((a, b) => +(hist(a[0]) !== t <= HIST_T) - +(hist(b[0]) !== t <= HIST_T)), moreOn = more.filter(([k]) => layers[k]).length;
+    return <div className="g3-layers" id="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.filter(([k]) => LAYER_MAIN.has(k)).map(row)}
+      <button className="g3-laymore" aria-expanded={layMore} onClick={() => setLayMore(m => !m)}>{layMore ? 'Fewer layers' : <>More layers <small>{more.map(([, w]) => w.toLowerCase()).slice(0, 3).join(', ')}…{moreOn ? ` · ${moreOn} of these ${moreOn === 1 ? 'is' : 'are'} on` : ''}</small></>}</button>
+      {layMore && more.map(row)}</div>; };
   return <div className={'g3' + (carded ? ' carded' : '') + (carded && sheetUp ? ' sheet-up' : '') + (findOpen ? ' finding' : '') + (fresh ? ' fresh' : '')}>
     <div ref={host} className="g3-host" />
     <header className="g3-head">
@@ -2312,16 +2328,8 @@ export function Globe3D() {
           : <TimeScrub t={t} onScrub={onScrub} marks={dialMarks} lead={play} help={help} truth={truth} onTruth={chooseTruth} />; })()}
       <div className="g3-row"><button className="g3-findbtn g3-inrow g3-tool" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span className="g3-lab">Find</span></button>
         <div className="g3-laywrap" ref={layRef}>
-        <button className="g3-laybtn g3-tool" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)} aria-label={'Layers: ' + LAYER_WORDS.filter(([k]) => layers[k]).length + ' of ' + LAYER_WORDS.length + ' shown'}><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 3.6-7 3.6-7-3.6z" /><path d="M3 10.2l7 3.6 7-3.6" /><path d="M3 13.8l7 3.6 7-3.6" /></svg><span className="g3-lab">Layers</span><b className="g3-ct">{LAYER_WORDS.filter(([k]) => layers[k]).length}</b></button>
-        {layOpen && (() => { const row = ([k, w, note]: [keyof Layers, string, string]) => <div key={k} className="g3-layer">
-          <button aria-pressed={layers[k]} aria-label={w} onClick={() => setLayers(l => ({ ...l, [k]: !l[k] }))}><i className="tg" /><span><b>{w}</b><small>{note}</small></span></button>
-          <Q id={LAYER_HOW[k]} onOpen={id => { setLayOpen(false); openHow(id); }} label={w} /></div>;
-          // (the ones of the moment first: in recorded history its empires and cities, before it the rocks)
-          const hist = (k: keyof Layers) => ['empires', 'cities', 'beliefs', 'routes', 'works'].includes(k);
-          const more = LAYER_WORDS.filter(([k]) => !LAYER_MAIN.has(k)).sort((a, b) => +(hist(a[0]) !== t <= HIST_T) - +(hist(b[0]) !== t <= HIST_T)), moreOn = more.filter(([k]) => layers[k]).length;
-          return <div className="g3-layers" id="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.filter(([k]) => LAYER_MAIN.has(k)).map(row)}
-            <button className="g3-laymore" aria-expanded={layMore} onClick={() => setLayMore(m => !m)}>{layMore ? 'Fewer layers' : <>More layers <small>{more.map(([, w]) => w.toLowerCase()).slice(0, 3).join(', ')}…{moreOn ? ` · ${moreOn} on` : ''}</small></>}</button>
-            {layMore && more.map(row)}</div>; })()}</div>
+        <button className="g3-laybtn g3-tool" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)} aria-label={'Layers: ' + layOn + ' of ' + LAYER_WORDS.length + ' shown'}><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 3.6-7 3.6-7-3.6z" /><path d="M3 10.2l7 3.6 7-3.6" /><path d="M3 13.8l7 3.6 7-3.6" /></svg><span className="g3-lab">Layers</span><b className="g3-ct">{layOn}</b></button>
+        {layOpen && !laySheet && layPanel()}</div>
       <button onClick={() => { setPick(null); setInfo(null); setLv(v => v.length && v[0].k === 'list' ? [] : [{ k: 'list' }]); }} aria-expanded={!!lv.length && lv[0].k === 'list'} className="g3-lifebtn g3-tool">
         <svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 15.5c0-6 4-10 11-11-.3 7-4.5 11-11 11z" /><path d="M4.5 15.5l6-6" /></svg><span className="g3-lab"><span className="g3-long">Life then</span><span className="g3-short">Life</span></span>{lifeNow != null && <b className="g3-ct">{lifeNow}</b>}</button>
       <button className="g3-surebtn g3-tool" onClick={() => sureOpen ? closeSure() : (setSureOpen(true), setLayOpen(false))} aria-expanded={sureOpen} title="How much of this globe was found, how much worked out from clues, and how much is painted">
@@ -2331,6 +2339,11 @@ export function Globe3D() {
     </nav>
     <div className={'g3-right' + (about && about !== true ? ' howing' : '')}>
     {carded && <button className="g3-grip" onClick={() => setSheetUp(u => !u)} aria-expanded={sheetUp} aria-label={sheetUp ? 'Lower the card' : 'Raise the card'}><i /></button>}
+    {laySheet && <aside className="g3-info g3-laysheet" aria-label="Layers: what the globe shows">
+      <button className="x" onClick={() => setLayOpen(false)} aria-label="Close">✕</button>
+      <h2>Layers: what the globe shows</h2>
+      <p className="g3-layon">{layOn} of the {LAYER_WORDS.length} {layOn === 1 ? 'is' : 'are'} on. Switch one and watch the Earth above.</p>
+      {layPanel()}</aside>}
     {top && top.k === 'list' && <LifeList t={t} all={life} onPick={x => openLife(x)} onClose={() => setLv([])} help={<Q id="life" onOpen={openHow} />} />}
     {top && top.k === 'card' && (() => { const tr = life && trees ? treeOf(top.x, trees, life) : null;
       return <LifeCard x={top.x} t={t} onClose={() => setLv([])} onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined}
