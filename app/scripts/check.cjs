@@ -1564,7 +1564,9 @@ srv.listen(0, '127.0.0.1', async () => {
   // what this is and to tap; on a link shared at another moment the pill says both. A phone's header holds the title, the period and that one
   // line (three lines' room at most), above the Earth; a link that opens with north turned shows the compass under the header, off the line
   { const first = async hash => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(url + hash);
-      await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && !!document.querySelector('.g3-lede'), null, { timeout: 240000 }).catch(() => {}); await p.waitForTimeout(600);
+      await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && !!document.querySelector('.g3-lede'), null, { timeout: 240000 }).catch(() => {});
+      // (a link's own turn of north is applied once the first moment is built, and the compass fades in)
+      await p.waitForFunction(h => !/[?&]v=/.test(h) || (window.__globe3d.hand().compass.shown && +getComputedStyle(document.querySelector('.g3-compass')).opacity > 0.9), hash, { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(600);
       const r = await p.evaluate(() => { const v = e => !!e && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none' && +getComputedStyle(e).opacity > 0.5, q = s => document.querySelector(s), R = e => e.getBoundingClientRect();
         const tx = e => v(e) ? e.textContent.replace(/\u00a0/g, ' ') : '', g = window.__globe3d.light(), d = devicePixelRatio, lt = R(q('.g3-lede-t')), cp = q('.g3-compass'), cr = R(cp);
         return { title: tx(q('.g3-when h1')), lede: tx(q('.g3-lede')), hook: window.__globe3d.then().lede.replace(/\u00a0/g, ' '), intro: tx(q('.g3-hint .g3-intro')), tryit: tx(q('.g3-hint .g3-try')),
@@ -1578,8 +1580,9 @@ srv.listen(0, '127.0.0.1', async () => {
       now.title === 'Today' && now.lede === 'Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.' && now.lede === now.hook && said(now.intro) && /^Tap the globe/.test(now.tryit) && now.hintFoot <= now.timeTop - 4, JSON.stringify(now));
     ok('phone, a first visit on a link to another moment: the line is that moment’s own, and the pill says what this is, to drag the timeline and to tap the globe',
       link.title === '252 million years ago' && /^One great land, Pangaea\./.test(link.lede) && link.lede === link.hook && said(link.intro) && /Drag the timeline/.test(link.tryit) && /Tap the globe/.test(link.tryit) && link.hintFoot <= link.timeTop - 4, JSON.stringify(link));
-    ok('phone: the header never stacks three paragraphs: the title, the period and one line of at most three lines, inside the screen and above the Earth',
-      [now, link, turned].every(r => JSON.stringify(r.blocks) === BLOCKS && r.lines >= 1 && r.lines <= 3 && r.ledeFoot <= r.headFoot && r.headFoot <= r.earthTop + 2 && r.ledeRight <= r.w - 8), JSON.stringify([now, link, turned].map(r => [r.blocks, r.lines, r.ledeFoot, r.headFoot, r.earthTop])));
+    // (the third link asks for a close view, so there the Earth fills the screen behind the header, as the reader who sent it saw it)
+    ok('phone: the header never stacks three paragraphs: the title, the period and one line of at most three lines, inside the screen and, with the whole Earth in view, above it',
+      [now, link, turned].every(r => JSON.stringify(r.blocks) === BLOCKS && r.lines >= 1 && r.lines <= 3 && r.ledeFoot <= r.headFoot && (r === turned || r.headFoot <= r.earthTop + 2) && r.ledeRight <= r.w - 8), JSON.stringify([now, link, turned].map(r => [r.blocks, r.lines, r.ledeFoot, r.headFoot, r.earthTop])));
     ok('phone: a link that opens with north turned shows the compass under the header, clear of the line', !now.compass && !!turned.compass && turned.compass[1] >= turned.ledeFoot && turned.compass[2] <= turned.w, JSON.stringify({ c: turned.compass, foot: turned.ledeFoot })); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
   // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
