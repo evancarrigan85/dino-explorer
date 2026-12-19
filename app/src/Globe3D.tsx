@@ -2216,7 +2216,7 @@ export function Globe3D() {
     // beneath the ground: the Earth cut open (the layer turned on, its card opened; the time stays)
     out.push({ kind: 'inside', label: 'Beneath the ground', sub: 'the Earth cut open: crust, plates, mantle and core', keys: 'inside layers crust mantle core inner outer moho plates earth centre center earthquake',
       go: () => findRef.current.inside() });
-    if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
+    if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, word: x.g === 'plant' || x.g === 'micro' ? '' : undefined, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
       pic: x.p ? silUrl(x.p[0]) : undefined, go: () => { const r = alive(x, tNow.current) ? tNow.current : lifeT(x); api.current?.aim({ t: r, life: x }); findRef.current.openLife(x); } });
     if (hist) {
       for (const e of hist.empires) out.push({ kind: 'empire', label: e.name, sub: `${fmtYear(e.from)} to ${fmtYear(e.to)}`, keys: e.where, color: e.color,

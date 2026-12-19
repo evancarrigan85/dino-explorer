@@ -5,7 +5,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 export type FindKind = 'moment' | 'period' | 'animal' | 'town' | 'volcano' | 'impact' | 'painting' | 'empire' | 'belief' | 'first' | 'last' | 'inside';
-export interface FindItem { kind: FindKind; label: string; sub: string; keys?: string; go: () => void; color?: string; pic?: string }
+// (word: what kind of thing, where the kind's own word would be wrong: a tree is no “Animal”; '' for none)
+export interface FindItem { kind: FindKind; label: string; sub: string; keys?: string; go: () => void; color?: string; pic?: string; word?: string }
 const KIND: Record<FindKind, [string, number]> = {   // its word in the list, and how it ranks among answers that match as well
   moment: ['Moment', 9], period: ['Period', 8], painting: ['Painting', 7], town: ['Town', 6], animal: ['Animal', 6], volcano: ['Eruption', 5],
   impact: ['Impact', 5], first: ['First', 5], last: ['Last seen', 5], empire: ['Empire', 4], belief: ['Belief', 4], inside: ['Layer', 5] };
@@ -46,8 +47,8 @@ export function GlobeFind({ items, start, onClose }: { items: FindItem[]; start:
     <ul ref={list} id="g3-find-list" role="listbox" aria-label="Places to go">
       {found.map((it, i) => <li key={it.kind + it.label + i} id={'g3-find-' + i} role="option" aria-selected={i === sel} className={'g3-find-it k-' + it.kind}
         onMouseEnter={() => setSel(i)} onClick={() => go(it)}>
-        <i className="g3-find-ic" style={{ ...(it.color ? { '--c': it.color } : {}), ...(it.pic ? { backgroundImage: it.pic } : {}) } as CSSProperties} aria-hidden="true" />
-        <span><b>{it.label}</b><small>{KIND[it.kind][0]} · {it.sub}</small></span></li>)}
+        <i className={'g3-find-ic' + (it.pic && it.kind === 'animal' ? ' sil' : '')} style={{ ...(it.color ? { '--c': it.color } : {}), ...(it.pic ? (it.kind === 'animal' ? { '--pic': it.pic } : { backgroundImage: it.pic }) : {}) } as CSSProperties} aria-hidden="true" />
+        <span><b>{it.label}</b><small>{(it.word ?? KIND[it.kind][0]) ? (it.word ?? KIND[it.kind][0]) + ' · ' : ''}{it.sub}</small></span></li>)}
       {fold(q) && !found.length && <li className="g3-find-none">Nothing on this atlas by that name. Try another word, or the name of a town nearby.</li>}
     </ul>
   </div>;

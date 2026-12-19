@@ -935,6 +935,14 @@ srv.listen(0, '127.0.0.1', async () => {
         /^Flowering plants/.test(f2[0] || '') && /First known 130 million years ago/.test(f2c) && /oldest evidence found so far/.test(f2c) && /How we know: \S/.test(f2c), JSON.stringify({ f2: f2.slice(0, 2), f2c: f2c.slice(0, 220) }));
       const f3 = await find('toron'); await p.fill('.g3-find input', 'qqqzz'); await p.waitForTimeout(200); const f4 = await p.locator('.g3-find-none').innerText().catch(() => ''); await p.keyboard.press('Escape');
       ok('the living globe: “Take me to…” finds a town, says so when nothing matches, and Escape closes it', /^Toronto/.test(f3[0] || '') && f4.length > 5 && await p.locator('.g3-find').count() === 0, JSON.stringify({ f3: f3.slice(0, 2), f4 }));
+      // (the blind judges, 17 Dec 2026: “the result’s silhouette is dark on dark green”; and a tree was listed as an “Animal”, a date cut with an ellipsis)
+      { await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'tr'); await p.waitForTimeout(400);
+        const fr = await p.evaluate(() => [...document.querySelectorAll('.g3-find-it')].map(li => { const i = li.querySelector('.g3-find-ic'), b = getComputedStyle(i, '::before'), sm = li.querySelector('small');
+          const c = (b.backgroundColor.match(/[\d.]+/g) || []).map(Number); return { t: li.querySelector('b').textContent, sub: sm.textContent, sil: i.classList.contains('sil'), light: c.length >= 3 && (c[0] + c[1] + c[2]) / 3 > 180, mask: /url\(/.test(b.maskImage || b.webkitMaskImage || ''), bg: getComputedStyle(i).backgroundImage, cut: sm.scrollWidth > sm.clientWidth + 1 }; }));
+        const sils = fr.filter(r => r.sil), tree = fr.find(r => /Archaeopteris/.test(r.t));
+        ok('the living globe: in “Take me to…” an animal’s outline is drawn light on its dark disc, a tree is not called an animal, and no result’s line is cut short',
+          sils.length >= 3 && sils.every(r => r.light && r.mask && r.bg === 'none') && !!tree && !/Animal/.test(tree.sub) && /^Plants/.test(tree.sub) && fr.some(r => /^Animal · /.test(r.sub)) && fr.every(r => !r.cut), JSON.stringify(fr.slice(0, 9)));
+        await p.keyboard.press('Escape'); }
       // a shared link opened afresh: its time, its view, its town (shown, not kept on this device) and its card; shared again, the same link
       { const link = url + '#/globe3d/250?v=60,95,2.6&town=Toronto,43.65,-79.38&open=spark:Siberian+Traps';
         await p.goto('about:blank'); await p.goto(link); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 250, null, { timeout: 240000 }).catch(() => {});
