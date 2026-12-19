@@ -22,6 +22,18 @@ commits on local branches (this session may push only the branch above, so they 
 
 The designs they follow: `docs/PLAN.md`, and in the session's scratch folder the judges' verdicts (features and smooth time).
 
+## Since the note was first written (19 Dec, early)
+
+- Builders relaunched on the three local branches with a new rule: commit after every step and keep a ten-line note
+  (`HANDOFF.md` in each builder's scratch folder), so a stop strands nothing. Each branch has the session branch merged in.
+- Fixed here, from the blind judges' notes, checked and pushed: the compass's N; a painting on a phone (header on three
+  whole lines, the four buttons two by two, metres or feet beside the lengths); search results (light outlines, a tree
+  not called an animal, no cut lines); plainer words in the time bubble and the lens.
+- The fix list for the rest (the life list's cut dates, the layers panel as a sheet, names off the rim, the landing's
+  stack of words…) is written as ten phone items; it starts once the features are merged, since it shares their files.
+- New checks added to `app/scripts/check.cjs` for each fix were proven alone; the whole suite has not been re-run since
+  `b946246`. Run it after the next merge.
+
 ## Scores
 
 | eval | before (16 Dec live site) | now (branch) | note |
