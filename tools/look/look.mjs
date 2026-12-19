@@ -20,7 +20,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const ONLY = (arg('--only') || '').split(',').filter(Boolean), DIST = arg('--dist') || 'app/dist', UPDATE = process.argv.includes('--update'), BLESS = process.argv.includes('--bless');
 const OUT = path.join(os.homedir(), '.cache/before-us/look', new Date().toISOString().slice(0, 10) + (arg('--tag') ? '-' + arg('--tag') : '')), BASE = path.join(ROOT, 'tools/look/baseline.json');
 fs.mkdirSync(OUT, { recursive: true });
-export const DEVICES = { desktop: { viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } };
+export const DEVICES = { desktop: { viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
+  laptop: { viewport: { width: 1000, height: 640 }, deviceScaleFactor: 1 } };   // (a small laptop: the title's words, the moment's line and a card share 1000 px)
 // the scenes: each moment seen from a fixed place (latitude and longitude where things lie at that moment), at the distance that fits the whole
 // Earth (zoom 1) or closer; `open` opens a card or a list first; `same` draws it twice from fresh pages
 export const SCENES = [
@@ -35,6 +36,8 @@ export const SCENES = [
   { id: 'p-150', dev: 'phone', t: 150, at: [25, 0], same: true }, { id: 'p-300', dev: 'phone', t: 300, at: [0, 10] }, { id: 'p-500', dev: 'phone', t: 500, at: [-20, 40] },
   { id: 'p-today-close', dev: 'phone', t: 0, at: [46, 10], zoom: 0.45 }, { id: 'p-150-card', dev: 'phone', t: 150, at: [25, 0], open: 'place' },
   { id: 'p-today-inside', dev: 'phone', t: 0, at: [30, 10], open: 'inside' },
+  // “The Earth, then” (17 Dec 2026): its card on a phone at the end of the Permian, and the moment’s line under the title on a small laptop
+  { id: 'p-252-then', dev: 'phone', t: 252, at: [5, 10], open: 'then' }, { id: 'l-today', dev: 'laptop', t: 0, at: [40, 20] },
 ];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.bin': 'application/octet-stream', '.woff2': 'font/woff2' };
 const serve = () => new Promise(res => { const s = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -48,7 +51,7 @@ const domMetrics = () => {
   const names = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => {
     const sp = e.querySelector('span'), named = !e.querySelector('span') || (sp && getComputedStyle(sp).display !== 'none'); const tx = named ? (sp || e) : e, r = (sp && named ? sp : e).getBoundingClientRect(), all = e.getBoundingClientRect();
     return { text: e.textContent, named, box: [r.left, r.top, r.right, r.bottom], all: [all.left, all.top, all.right, all.bottom], color: rgb(getComputedStyle(tx).color), size: parseFloat(getComputedStyle(tx).fontSize) }; });
-  const ui = [...document.querySelectorAll('.g3-head .g3-views, .g3-head .g3-when > *, .g3-head .g3-moments, .g3-time, .g3-right > *, .g3-find')].filter(vis).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+  const ui = [...document.querySelectorAll('.g3-head .g3-views, .g3-head .g3-when > *, .g3-time, .g3-right > *, .g3-find')].filter(vis).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
   let minFont = 99, minAt = ''; for (const e of document.querySelectorAll('.g3 *')) { if (!vis(e) || !e.childNodes.length || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     // (a letter in a drawing is as big as the drawing makes it: the compass's N was 7.5 in a drawing shown at nine tenths, under 7 px)
     const cm = e.getScreenCTM ? e.getScreenCTM() : null, f = parseFloat(getComputedStyle(e).fontSize) * (cm ? Math.hypot(cm.a, cm.b) : 1); if (f < minFont) { minFont = f; minAt = (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] + ' ' : e.tagName.toLowerCase() + ' ') + e.textContent.trim().slice(0, 24); } }
@@ -74,6 +77,7 @@ async function capture(p, sc, base, file) {
   // beneath the ground: the layer turned on from the Layers panel (its card opens with it), and off again after
   const insideLayer = async () => { await p.click('.g3-laybtn'); await p.click('.g3-layer button[aria-label="Beneath the ground"]'); await p.keyboard.press('Escape'); };
   if (sc.open === 'inside') { await insideLayer(); await p.waitForSelector('.g3-inside', { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); }
+  if (sc.open === 'then') { await p.locator('.g3-lede').click(); await p.waitForSelector('.g3-then', { timeout: 15000 }).catch(() => {}); }   // (the moment’s line under the title opens its card)
   if (sc.open === 'life') { await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.g3-info.lf', { timeout: 15000 }).catch(() => {}); }
   await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(600);
   const dom = await p.evaluate(domMetrics);
