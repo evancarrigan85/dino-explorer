@@ -104,8 +104,15 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
     id = requestAnimationFrame(go); return () => cancelAnimationFrame(id);
   });
 
+  // (metres or feet: beside a length. On a phone the painting's header has no room for the switch, and nothing there is measured, so it sits
+  // by the lengths in the cards; the blind judges, 17 Dec 2026: “the header wraps into four ragged lines”, “the m/ft switch has nothing to measure”)
+  const unitsEl = <span className="units" role="group" aria-label="Lengths in metres or feet">
+    <button className={units === 'metric' ? 'on' : ''} aria-pressed={units === 'metric'} aria-label="Metres" onClick={() => setUnits('metric')}>m</button>
+    <button className={units === 'imperial' ? 'on' : ''} aria-pressed={units === 'imperial'} aria-label="Feet" onClick={() => setUnits('imperial')}>ft</button>
+  </span>;
+  const unitsInHead = !(mode === 'painting' && typeof window !== 'undefined' && window.innerWidth < 768);   // (by width, as the styles are; `phone` also means a slow computer)
   return <div className="site" style={{ ['--barH' as string]: barH + 'px' }}>
-    {mode === 'painting' && <PaintingView site={site} units={units} look={look} ask={ask}
+    {mode === 'painting' && <PaintingView site={site} units={units} unitsCtl={unitsInHead ? null : unitsEl} look={look} ask={ask}
       onOpen3D={SHOW_3D ? name => { setMode('3d'); setGoal(null); if (name) setPending(name); } : undefined}
       onFinds={site.finds ? name => setFinds({ who: name }) : undefined} />}
     {finds && site.finds && <FindsView site={site} focus={finds.who} onClose={() => setFinds(null)}
@@ -133,18 +140,15 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
 
     <header className="bar" ref={bar}>
       <button className="back" onClick={onBack} aria-label="Back">←</button>
-      <div><b>Life at {site.name.replace(/^The /, 'the ')}</b><span>{site.where} · {site.when}</span>{mode === 'painting' ? <em className="ai">{phone ? 'Painted by AI in Knight’s manner · see About' : 'A painting by AI in the manner of Charles R. Knight, from this place’s 3D reconstruction · “About this place” says where it differs from the evidence'}</em> : <em>{site.blurb}</em>}</div>
-      <div className="units" role="group" aria-label="Units">
-        <button className={units === 'metric' ? 'on' : ''} aria-pressed={units === 'metric'} onClick={() => setUnits('metric')}>m</button>
-        <button className={units === 'imperial' ? 'on' : ''} aria-pressed={units === 'imperial'} onClick={() => setUnits('imperial')}>ft</button>
-      </div>
+      <div><b>Life at {site.name.replace(/^The /, 'the ')}</b><span>{site.where} · {site.when}</span>{mode === 'painting' ? <em className="ai">{phone ? 'Painted by AI in the manner of Charles R. Knight · see About' : 'A painting by AI in the manner of Charles R. Knight, from this place’s 3D reconstruction · “About this place” says where it differs from the evidence'}</em> : <em>{site.blurb}</em>}</div>
+      {unitsInHead && unitsEl}
     </header>
     <div className="views">
       {mode === 'painting' ? <>
         {SHOW_3D && <button onClick={() => { setMode('3d'); setGoal(OVERVIEW); }}>Explore in 3D</button>}
-        {site.finds && <button onClick={() => setFinds({ who: null })}>Where they were found</button>}
         <button onClick={() => setLook('scene')} aria-pressed={look === 'scene'}>The Scene</button>
         <button onClick={() => setLook('evidence')} aria-pressed={look === 'evidence'}>The Evidence</button>
+        {site.finds && <button onClick={() => setFinds({ who: null })}>Where they were found</button>}
         <button onClick={() => setPanel(v => !v)}>{panel ? 'Close' : 'About this place'}</button>
       </> : <>
       {site.painting && site.spots?.length ? <button onClick={() => { setMode('painting'); setSelected(null); }}>Painting</button> : null}
@@ -163,7 +167,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
       {sel ? <section>
         <button className="link" onClick={() => setSelected(null)}>← The place</button>
         <h2>{sel.name}</h2>
-        <p className="size">{sizeText(sel, units)} · drawn to scale</p>
+        <p className="size">{sizeText(sel, units)} · drawn to scale{!unitsInHead && unitsEl}</p>
         {sel.look && style !== 'outline' && sel.painted && <p className="basis"><b>{style === 'paint-outline' ? 'Painted in its outline' : 'Painted freely'}:</b> as reconstructed today — {sel.look.text}. By AI in the manner of Charles R. Knight{style === 'paint-outline' && sel.painted.outline?.iou ? `; it fills the scientists’ outline (${Math.round(sel.painted.outline.iou * 100)}% match)` : style === 'paint-free' ? '; its shape is the painter’s, not a scientist’s outline' : ''}.</p>}
         {sel.basis && <p className="basis"><b>{BASIS_WORDS[sel.basis.k]}:</b> {sel.basis.text}{(() => {
           const paper = sel.basis.ref ? site.papers.find(p => p.key === sel.basis!.ref) : undefined;
@@ -180,7 +184,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
         <h3>The place</h3><p>{site.setting}</p>
         <h3>The rock</h3><p>{site.rock}</p>
         <h3>Plants</h3><p>{site.plants}</p>
-        <h3>Who was found here</h3>
+        <h3>Who was found here{!unitsInHead && unitsEl}</h3>
         <ol className="cast">{site.cast.map(c => <li key={c.name}><button className="link" onClick={() => focus(c.name)}><b>{c.name}</b></button> — {c.note} <i>({sizeText(c, units)}{c.basis ? '; ' + BASIS_WORDS[c.basis.k].toLowerCase() : ''})</i></li>)}</ol>
         <h3>How do we know?</h3><p>{site.know}</p>
         <h3>Still debated</h3><p>{site.debate}</p>

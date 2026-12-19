@@ -113,6 +113,9 @@ a { color: var(--link); }
 .units { margin-left: auto; flex-shrink: 0; display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; align-self: flex-start; }
 .units button { min-width: 44px; height: 36px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer; font-weight: 600; }
 .units button.on { background: var(--gold); color: #2e1a08; }
+/* beside a length in a card (a phone's painting): small, at the line's right */
+.panel .units { float: right; margin: -6px 0 4px 12px; } .panel .units button { height: 32px; }
+.panel h3:has(.units) { display: flex; align-items: center; justify-content: space-between; } .panel h3 .units { float: none; margin: 0; text-transform: none; letter-spacing: 0; }
 .panel .prompt summary { cursor: pointer; color: var(--link); } .panel .prompt div { white-space: pre-wrap; font-size: 0.74rem; color: var(--muted); background: rgba(255,255,255,0.04); padding: 8px; border-radius: 8px; margin-top: 4px; }
 .pview { position: absolute; inset: var(--barH, 96px) 0 0 0; overflow: hidden; touch-action: none; cursor: grab; background: #0b0f18; user-select: none; }
 .pview:active { cursor: grabbing; }
@@ -184,7 +187,16 @@ a { color: var(--link); }
   .panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 55%; border-radius: 16px 16px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   .note { display: none; }
   .bar em { display: none; }
-  .bar em.ai { display: block; font-size: 0.7rem; }
+  .bar em.ai { display: block; font-size: 12px; }
+  /* a phone's header: the title beside Back, then the place and its age whole on a line of their own, then the credit (they had been squeezed
+     between Back and the m/ft switch into four ragged lines; the blind judges, 17 Dec 2026) */
+  .bar { flex-wrap: wrap; row-gap: 3px; }
+  .bar > div:nth-child(2) { display: contents; }
+  .bar b { flex: 1; min-width: 0; order: 1; } .bar > .units { order: 2; } .bar > div:nth-child(2) > span, .bar em { flex-basis: 100%; order: 3; }
+  /* the four ways in, two by two across the screen, with Where on Earth above them */
+  .site:has(.views button:nth-child(4)) .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); right: 16px; max-width: none; }
+  .site:has(.views button:nth-child(4)) .views button { padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
+  .site:has(.views button:nth-child(4)) .where { bottom: calc(16px + 88px + 12px + env(safe-area-inset-bottom)); }
   .tag { padding: 2px 7px; border-radius: 12px; }
 }
 @media (prefers-color-scheme: light) { /* the scene is a picture: the frame stays dark in both themes */ }
