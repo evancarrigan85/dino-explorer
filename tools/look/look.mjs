@@ -34,7 +34,7 @@ export const SCENES = [
   { id: 'p-today', dev: 'phone', t: 0, at: [40, 20], same: true }, { id: 'p-iceage', dev: 'phone', t: 0.021, at: [55, -10] }, { id: 'p-66', dev: 'phone', t: 66, at: [28, -80] },
   { id: 'p-150', dev: 'phone', t: 150, at: [25, 0], same: true }, { id: 'p-300', dev: 'phone', t: 300, at: [0, 10] }, { id: 'p-500', dev: 'phone', t: 500, at: [-20, 40] },
   { id: 'p-today-close', dev: 'phone', t: 0, at: [46, 10], zoom: 0.45 }, { id: 'p-150-card', dev: 'phone', t: 150, at: [25, 0], open: 'place' },
-  { id: 'p-today-inside', dev: 'phone', t: 0, at: [30, 10], open: 'inside' },
+  { id: 'p-today-inside', dev: 'phone', t: 0, at: [30, 10], open: 'inside' }, { id: 'p-66-animal', dev: 'phone', t: 66, at: [28, -80], open: 'animal', life: 'Tyrannosaurus rex' },
 ];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.bin': 'application/octet-stream', '.woff2': 'font/woff2' };
 const serve = () => new Promise(res => { const s = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -75,6 +75,12 @@ async function capture(p, sc, base, file) {
   const insideLayer = async () => { await p.click('.g3-laybtn'); await p.click('.g3-layer button[aria-label="Beneath the ground"]'); await p.keyboard.press('Escape'); };
   if (sc.open === 'inside') { await insideLayer(); await p.waitForSelector('.g3-inside', { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); }
   if (sc.open === 'life') { await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.g3-info.lf', { timeout: 15000 }).catch(() => {}); }
+  // an animal's card, opened as a reader opens it (the Life list, then the animal): its drawing to scale beside the reader at its head (GlobeBeside.tsx),
+  // waited for with the gold area of its digs, so the picture is the same each time
+  if (sc.open === 'animal') { await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.g3-info.lf', { timeout: 15000 }).catch(() => {});
+    await p.locator('.lf-list button', { hasText: sc.life }).first().click({ timeout: 15000 }).catch(() => {});
+    await p.waitForFunction(() => { const g = window.__globe3d, q = g.beside(); return !!q && !!q.says && !!g.marks().range; }, null, { timeout: 60000 }).catch(() => {});
+    await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); }
   await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(600);
   const dom = await p.evaluate(domMetrics);
   await p.screenshot({ path: file + '.png' });
