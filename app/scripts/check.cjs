@@ -1524,7 +1524,24 @@ srv.listen(0, '127.0.0.1', async () => {
         await p.locator('.th-para .th-v[data-opens="spark"]').click().catch(() => {}); await p.waitForTimeout(600);
         const sk = await p.evaluate(() => ({ pick: document.querySelector('.g3-pick h2')?.textContent || '', then: !!document.querySelector('.g3-then') }));
         ok(dev + ': the eruption’s name in the paragraph opens the eruption’s own card', /Siberian Traps/.test(sk.pick) && !sk.then, JSON.stringify(sk));
-        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300); }
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+        // with a town set, one clause speaks from it: how far from the equator its ground lay then (the engine's own answer, worked out again here),
+        // and whether that was land or sea; its bold value opens “Where was my town?”; the paragraph keeps to its 60 words
+        await p.goto(url + '#/globe3d/252?town=Toronto,43.65,-79.38&open=then');
+        await p.waitForFunction(() => { const m = window.__globe3d.marks(); return window.__globe3d.ready() && m.town && m.town.name === 'Toronto' && /Toronto/.test(document.querySelector('.g3-then .th-para')?.textContent || ''); }, null, { timeout: 120000 }).catch(() => {});
+        const tw = await p.evaluate(() => { const c = document.querySelector('.g3-then'), W = window.WorldMap, ll = W.locate(W.attach(43.65, -79.38, W.MAXT), 252), th = window.__globe3d.then(), v = c && c.querySelector('.th-v[data-opens="town"]');
+          return c ? { para: c.querySelector('.th-para').textContent.replace(/\u00a0/g, ' '), same: c.querySelector('.th-para').textContent === th.para, words: th.paraWords, lat: ll && ll[1], bold: v ? v.textContent : null, kept: localStorage.getItem('beforeus.globe3d.town') } : null; });
+        if (tw && tw.bold) { await p.locator('.th-para .th-v[data-opens="town"]').click(); await p.waitForTimeout(300); }
+        const twPart = await p.locator('.g3-how.part').innerText().catch(() => ''); await p.locator('.g3-how.part .x').click().catch(() => {}); await p.waitForTimeout(200);
+        const twWant = tw && tw.lat != null ? Math.round(Math.abs(tw.lat)) + '° ' + (tw.lat > 0 ? 'north' : 'south') : null;
+        // (the link's town is shown, never kept; its pin is taken away again, so the checks after this one see none)
+        await p.evaluate(() => { document.querySelectorAll('.g3-right .x').forEach(x => x.click()); }); await p.waitForTimeout(300);
+        await p.locator('.g3-townbtn:visible').first().click().catch(() => {}); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click().catch(() => {}); await p.waitForTimeout(300);
+        const twGone = await p.evaluate(() => !window.__globe3d.marks().town);
+        ok(dev + ': with a town set, the paragraph says where its ground lay then: as far from the equator as the engine puts it, on land or under the sea; the value opens “Where was my town?”, and the paragraph keeps to 60 words',
+          tw && twWant && tw.same && tw.words <= 60 && tw.bold === twWant && new RegExp('The ground under Toronto lay ' + twWant + ' of the equator, (on land|under the sea)\\. Your ancestor then: ').test(tw.para) && /Where was my town/.test(twPart) && !tw.kept && twGone,
+          JSON.stringify({ tw, twWant, twGone, part: twPart.slice(0, 60) }));
+        await p.evaluate(() => { document.querySelectorAll('.g3-right .x').forEach(x => x.click()); }); await p.waitForTimeout(300); }
       // your ancestor leads the “Life then” list: the line, which card is shown for it (a close cousin, with its own age), and a tap opens that card
       // at the reader's moment, with the way to its own time; the count's sentence is short, to make the row's room
       { await p.goto(url + '#/globe3d/150'); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 150, null, { timeout: 240000 }).catch(() => {});

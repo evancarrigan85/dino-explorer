@@ -1748,8 +1748,10 @@ export function Globe3D() {
             rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
       const y = Math.round(dy);
-      // (where the Earth's middle is on the screen: the words written on it, `.g3-banner`, ride there, so they move up with it above a phone's card)
-      el.parentElement?.style.setProperty('--g3-cx', (w / 2 - x) + 'px'); el.parentElement?.style.setProperty('--g3-cy', (h / 2 - y) + 'px');
+      // (where the Earth's middle is on the screen: the words written on it, `.g3-banner`, ride there, so they move up with it above a phone's card,
+      //  and beside a card on a wide screen they keep to the Earth's width left of the card: at 1000 px they had run on under it)
+      const cx = w / 2 - x, bw = wide && panelOn && right && right.offsetHeight > 40 ? Math.max(150, 2 * (right.offsetLeft - 16 - cx)) : 420;
+      el.parentElement?.style.setProperty('--g3-cx', cx + 'px'); el.parentElement?.style.setProperty('--g3-cy', (h / 2 - y) + 'px'); el.parentElement?.style.setProperty('--g3-bw', Math.round(bw) + 'px');
       if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }
       else if (view.x1 !== x || view.y1 !== y) { const k = Math.min(1, (performance.now() - view.from) / 450), e = k * k * (3 - 2 * k);
         view = { x0: view.x0 + (view.x1 - view.x0) * e, y0: view.y0 + (view.y1 - view.y0) * e, x1: x, y1: y, from: performance.now() }; }

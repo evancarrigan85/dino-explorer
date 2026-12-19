@@ -1,6 +1,6 @@
 // “How this globe is made”, broken out (Evan, 15 Dec 2026: “break out the how this globe is made. A question mark beside each thing it
 // explains”): the whole account, as one card, is still here (the “How this globe is made” button), and each part of it opens on its own from
-// a “?” beside the thing it explains — the timeline bar, the climate line, each layer, each line of a place's card, the town, life. The words
+// a “?” beside the thing it explains — the timeline bar, the line under the period and its card, each layer, each line of a place's card, the town, life. The words
 // are the same in both: a part is the paragraphs of the whole that explain it.
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';

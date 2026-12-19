@@ -432,7 +432,8 @@ builds, passes the checks and has been looked at.
   the ice **as the map draws it** (`iceOf` on `W.iceReach(t)`, a read-only accessor in `engine.js`: how far the table `ICE`'s caps and sea ice, and
   the records' great sheets of a million km² or more, reach from each pole; “the map draws no ice caps”, never “there was no ice”; “great” from 10°
   past today's), and the eruption or impact of the moment (`eventAt`, `globe.json` `sparks`). Before `W.MAXT` it says no one knows where the land
-  was; at Today it says what this is and to drag the timeline. Over 20 words the least news goes first (`tries`). The line follows the time as it
+  was (the words on the Earth, `.g3-banner`, then say what is drawn, “The globe shows only the sea”, and ride on the Earth's middle, `--g3-cx`,
+  `--g3-cy` and `--g3-bw` from `size()`, so a phone's card never lies across them); at Today it says what this is and to drag the timeline. Over 20 words the least news goes first (`tries`). The line follows the time as it
   moves; a tap opens the card of the moment built (`ThenCard`, `thenIn`): an eyebrow (period · time in words) and a serif headline; a paragraph
   (`paraOf`, at most `PARA_MAX` 60 words) whose bold values are buttons (`.th-v`, `data-opens`) to the “?” part that says how each is known, to the
   eruption's own card, or to the ancestor's stand-in; one clause from the reader's town when one is set (`townSay`: its latitude then, land, sea or
