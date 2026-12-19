@@ -15,7 +15,7 @@ export interface SureCtx { t: number; deep: boolean; finds: number | null; rocks
 export function sureWords(v: number, c: SureCtx): { long: string; short: string } {
   const w = sureWords0(v, c); if (!c.inside || v < 1.5) return w;
   // (beneath the ground: the Earth's insides are all worked out, from earthquake waves, so the cut goes to pencil at every moment, today too)
-  return { long: w.long + ' Beneath the ground is all pencil: it is worked out from earthquake waves, and nobody has seen it.', short: w.short + ' The cut: all worked out.' };
+  return { long: w.long + ' Beneath the ground is all pencil: it is worked out from earthquake waves, and nobody has seen it.', short: w.short + ' The Earth’s inside: all worked out, never seen.' };
 }
 function sureWords0(v: number, c: SureCtx): { long: string; short: string } {
   const stop = v < 0.5 ? 0 : v < 1.5 ? 1 : 2;

@@ -78,6 +78,21 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': the opening ends by itself, and Where on Earth brings it back', await p.locator('.earth').count() === 0 && await p.locator('.where').count() === 1);
     // the painting is how a site is seen: spots to find, hover for a name, tap to read and collect
     ok(dev + ': after the opening comes The Scene: the painting alone, nothing competing with it, and the AI note in the title bar', await p.locator('.pview img').count() === 1 && await p.locator('.spot').count() === 0 && await p.locator('.found-btn').count() === 0 && /Painted by AI|A painting by AI/.test(await p.locator('.bar em.ai').innerText()));
+    // (the blind judges of the share eval, 17 Dec 2026, of a phone's painting: “the header wraps into four ragged lines”, “the m/ft switch has
+    // nothing to measure”, “a ragged cluster of four pills”, “Knight’s manner is opaque”)
+    { const h = await p.evaluate(() => { const R = e => e.getBoundingClientRect(), lines = e => { const rg = document.createRange(); rg.selectNodeContents(e); return new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size; };
+        const v = [...document.querySelectorAll('.views button')].map(e => { const r = R(e); return [e.textContent, Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }), w = R(document.querySelector('.where'));
+        return { title: lines(document.querySelector('.bar b')), place: lines(document.querySelector('.bar div > span')), credit: document.querySelector('.bar em.ai').textContent, px: parseFloat(getComputedStyle(document.querySelector('.bar em.ai')).fontSize),
+          units: document.querySelectorAll('.bar .units').length, v, hit: v.some(b => b[1] < w.right && b[1] + b[3] > w.left && b[2] < w.bottom && b[2] + b[4] > w.top) }; });
+      ok(dev + ': a painting’s header gives its title and its place and age each whole on one line, the credit names the painter and is 12 px or more', h.title === 1 && h.place === 1 && /Charles R\. Knight/.test(h.credit) && h.px >= 12, JSON.stringify(h));
+      if (mob) ok('phone: the four ways into a painting lie two by two, all one size, clear of Where on Earth, and the m/ft switch is not in the header (nothing there is measured)',
+        h.units === 0 && h.v.length === 4 && h.v.every(b => b[3] === h.v[0][3] && b[4] === h.v[0][4]) && h.v[0][2] === h.v[1][2] && h.v[2][2] === h.v[3][2] && h.v[0][1] === h.v[2][1] && !h.hit, JSON.stringify(h));
+      else ok('desktop: the m/ft switch is in a painting’s header', h.units === 1, JSON.stringify(h));
+      if (mob) { await p.click('.views button:has-text("About this place")'); await p.waitForTimeout(400);
+        const u = await p.evaluate(() => { const g = document.querySelector('.panel h3 .units'); return g ? { label: g.getAttribute('aria-label'), pressed: [...g.querySelectorAll('button')].map(b => b.getAttribute('aria-pressed')), h3: g.closest('h3').firstChild.textContent } : null; });
+        const before = await p.locator('.panel .cast').innerText(); await p.click('.panel h3 .units button[aria-pressed="false"]'); await p.waitForTimeout(250); const after = await p.locator('.panel .cast').innerText();
+        ok('phone: the switch sits beside the lengths it changes (Who was found here), says what it is and which is chosen, and changes them', !!u && /metres or feet/.test(u.label) && u.pressed.filter(x => x === 'true').length === 1 && /Who was found here/.test(u.h3) && before !== after && /\d m\b/.test(before + after) && /\d ft\b/.test(before + after), JSON.stringify(u) + ' ' + before.slice(0, 60) + ' / ' + after.slice(0, 60));
+        await p.click('.panel h3 .units button[aria-pressed="false"]'); await p.waitForTimeout(150); await p.click('.panel .x'); await p.waitForTimeout(250); } }
     await p.click('.views button:has-text("The Evidence")'); await p.waitForTimeout(300);
     ok(dev + ': The Evidence shows the 13 parts of the picture, each ringed by what it rests on (documented, inferred, imagined), with the three questions', await p.locator('.spot').count() === 13 && await p.locator('.spot.st-documented').count() >= 5 && await p.locator('.spot.st-inferred').count() >= 1 && await p.locator('.pview .questions button').count() === 3);
     ok(dev + ': it opens on the leading animal (Spinosaurus in view)', await p.evaluate(() => { const r = document.querySelector('.spot[aria-label$="Spinosaurus"]').getBoundingClientRect(); return r.left > 0 && r.right < innerWidth && r.top > 0 && r.bottom < innerHeight; }));
@@ -181,7 +196,7 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': every animal of the site is in the scene with a label (13)', await p.locator('.tag').count() === 13, String(await p.locator('.tag').count()));
     { const words = await p.evaluate(() => [...document.querySelectorAll('.tag')].map(t => t.innerText).join(' | '));
       ok(dev + ': no animal is “size not known”', !/not known/.test(words), words.slice(0, 200)); }
-    ok(dev + ': the title says where and when', /Kem Kem/.test(await p.locator('.bar b').innerText()) && /100–95 million years ago/.test(await p.locator('.bar span').innerText()));
+    ok(dev + ': the title says where and when', /Kem Kem/.test(await p.locator('.bar b').innerText()) && /100–95 million years ago/.test(await p.locator('.bar div > span').innerText()));
     await p.click('text=About this place'); await p.waitForTimeout(300);
     const panel = await p.locator('.panel').innerText();
     ok(dev + ': the panel says how the pictures were made: the Earth from the map in Knight’s manner, the ground painted by AI from the scene’s map, the prompt one tap away', /the pictures/i.test(panel) && /Charles R\. Knight/.test(panel) && /painted by AI/.test(panel) && await p.locator('.panel details.prompt').count() >= 2);
@@ -946,6 +961,14 @@ srv.listen(0, '127.0.0.1', async () => {
         /^Flowering plants/.test(f2[0] || '') && /First known 130 million years ago/.test(f2c) && /oldest evidence found so far/.test(f2c) && /How we know: \S/.test(f2c), JSON.stringify({ f2: f2.slice(0, 2), f2c: f2c.slice(0, 220) }));
       const f3 = await find('toron'); await p.fill('.g3-find input', 'qqqzz'); await p.waitForTimeout(200); const f4 = await p.locator('.g3-find-none').innerText().catch(() => ''); await p.keyboard.press('Escape');
       ok('the living globe: “Take me to…” finds a town, says so when nothing matches, and Escape closes it', /^Toronto/.test(f3[0] || '') && f4.length > 5 && await p.locator('.g3-find').count() === 0, JSON.stringify({ f3: f3.slice(0, 2), f4 }));
+      // (the blind judges, 17 Dec 2026: “the result’s silhouette is dark on dark green”; and a tree was listed as an “Animal”, a date cut with an ellipsis)
+      { await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'tr'); await p.waitForTimeout(400);
+        const fr = await p.evaluate(() => [...document.querySelectorAll('.g3-find-it')].map(li => { const i = li.querySelector('.g3-find-ic'), b = getComputedStyle(i, '::before'), sm = li.querySelector('small');
+          const c = (b.backgroundColor.match(/[\d.]+/g) || []).map(Number); return { t: li.querySelector('b').textContent, sub: sm.textContent, sil: i.classList.contains('sil'), light: c.length >= 3 && (c[0] + c[1] + c[2]) / 3 > 180, mask: /url\(/.test(b.maskImage || b.webkitMaskImage || ''), bg: getComputedStyle(i).backgroundImage, cut: sm.scrollWidth > sm.clientWidth + 1 }; }));
+        const sils = fr.filter(r => r.sil), tree = fr.find(r => /Archaeopteris/.test(r.t));
+        ok('the living globe: in “Take me to…” an animal’s outline is drawn light on its dark disc, a tree is not called an animal, and no result’s line is cut short',
+          sils.length >= 3 && sils.every(r => r.light && r.mask && r.bg === 'none') && !!tree && !/Animal/.test(tree.sub) && /^Plants/.test(tree.sub) && fr.some(r => /^Animal · /.test(r.sub)) && fr.every(r => !r.cut), JSON.stringify(fr.slice(0, 9)));
+        await p.keyboard.press('Escape'); }
       // a shared link opened afresh: its time, its view, its town (shown, not kept on this device) and its card; shared again, the same link
       { const link = url + '#/globe3d/250?v=60,95,2.6&town=Toronto,43.65,-79.38&open=spark:Siberian+Traps';
         await p.goto('about:blank'); await p.goto(link); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 250, null, { timeout: 240000 }).catch(() => {});

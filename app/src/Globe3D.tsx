@@ -2220,7 +2220,7 @@ export function Globe3D() {
     // the moment in words and figures, and the reader's own line at it (the time stays)
     out.push({ kind: 'moment', label: 'The Earth, then', sub: 'this moment in words and figures', keys: 'now climate temperature warmth warm cold ice sea level seas summary', go: () => findRef.current.then() });
     out.push({ kind: 'moment', label: 'Your ancestor, then', sub: 'your own line at this moment, first in the life list', keys: 'ancestors family line me you human', go: () => findRef.current.you() });
-    if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
+    if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, word: x.g === 'plant' || x.g === 'micro' ? '' : undefined, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
       pic: x.p ? silUrl(x.p[0]) : undefined, go: () => { const r = alive(x, tNow.current) ? tNow.current : lifeT(x); api.current?.aim({ t: r, life: x }); findRef.current.openLife(x); } });
     if (hist) {
       for (const e of hist.empires) out.push({ kind: 'empire', label: e.name, sub: `${fmtYear(e.from)} to ${fmtYear(e.to)}`, keys: e.where, color: e.color,

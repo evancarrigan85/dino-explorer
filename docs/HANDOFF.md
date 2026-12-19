@@ -22,6 +22,18 @@ commits on local branches (this session may push only the branch above, so they 
 
 The designs they follow: `docs/PLAN.md`, and in the session's scratch folder the judges' verdicts (features and smooth time).
 
+## Since the note was first written (19 Dec, early)
+
+- Builders relaunched on the three local branches with a new rule: commit after every step and keep a ten-line note
+  (`HANDOFF.md` in each builder's scratch folder), so a stop strands nothing. Each branch has the session branch merged in.
+- Fixed here, from the blind judges' notes, checked and pushed: the compass's N; a painting on a phone (header on three
+  whole lines, the four buttons two by two, metres or feet beside the lengths); search results (light outlines, a tree
+  not called an animal, no cut lines); plainer words in the time bubble and the lens.
+- The fix list for the rest (the life list's cut dates, the layers panel as a sheet, names off the rim, the landing's
+  stack of words…) is written as ten phone items; it starts once the features are merged, since it shares their files.
+- New checks added to `app/scripts/check.cjs` for each fix were proven alone; the whole suite has not been re-run since
+  `b946246`. Run it after the next merge.
+
 ## Scores
 
 | eval | before (16 Dec live site) | now (branch) | note |
@@ -29,7 +41,7 @@ The designs they follow: `docs/PLAN.md`, and in the session's scratch folder the
 | share, blind judges, phone (0–10) | 6.05 | 7.07 | two independent judges, pictures unlabelled: 6.05 → 7.03 and 6.04 → 7.10 |
 | share, self-scored (0–100) | 65.7 | 74.3 | 23 of 36 screens still to judge; the laptop's blind judges have not run |
 | look (0–100) | 84.57 (blessed) | 85.32 | worse on some measures, by design or small: see below |
-| geography | — | not finished | its run was cut off twice; run it first |
+| geography | its own baseline | holds on every measure | named sea facts drawn 0.87 (the two misses are the maps' own, the drawing agrees with its engine 1.0); coast 0.990; the sea at times 1.0; lakes 1.0; ice 0.94 (Chicago at the ice's edge drawn as ground); names over their own ground 0.94 |
 
 Weakest screens now, by the blind phone judges: the layers panel (6.3), the life list (6.4), the evidence lens at “found”
 (6.6), the classic view and a painting (6.6), a “?” (6.7), search (6.8), the timeline mid-drag (6.8).
@@ -45,7 +57,7 @@ Bless only after looking at the pictures in `~/.cache/before-us/look/`.
 
 ## Next, in order
 
-1. Run the geography eval (`node tools/look/geo.mjs`), then the look eval, on the branch's build.
+1. (Done 19 Dec: the geography eval holds its baseline.) Run the look eval again after the merges.
 2. Finish and merge `feat-beside`, then `feat-then`, then `smooth-1`: one at a time, each merged, checked (both suites,
    eyeroll, a desktop and a phone screenshot looked at) and pushed before the next.
 3. Fix the weakest screens above; run the evals again; a blind judge on the before and after pictures.

@@ -113,6 +113,9 @@ a { color: var(--link); }
 .units { margin-left: auto; flex-shrink: 0; display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; align-self: flex-start; }
 .units button { min-width: 44px; height: 36px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer; font-weight: 600; }
 .units button.on { background: var(--gold); color: #2e1a08; }
+/* beside a length in a card (a phone's painting): small, at the line's right */
+.panel .units { float: right; margin: -6px 0 4px 12px; } .panel .units button { height: 32px; }
+.panel h3:has(.units) { display: flex; align-items: center; justify-content: space-between; } .panel h3 .units { float: none; margin: 0; text-transform: none; letter-spacing: 0; }
 .panel .prompt summary { cursor: pointer; color: var(--link); } .panel .prompt div { white-space: pre-wrap; font-size: 0.74rem; color: var(--muted); background: rgba(255,255,255,0.04); padding: 8px; border-radius: 8px; margin-top: 4px; }
 .pview { position: absolute; inset: var(--barH, 96px) 0 0 0; overflow: hidden; touch-action: none; cursor: grab; background: #0b0f18; user-select: none; }
 .pview:active { cursor: grabbing; }
@@ -146,7 +149,7 @@ a { color: var(--link); }
 .checked .items li.shown span, .checked .items li.consistent span { color: #8fd18f; } .checked .items li.contradicted span { color: #ff9a8a; } .checked .items li.cannot_tell span { color: var(--muted); }
 .checked small { color: var(--muted); } .checked .feel { color: var(--muted); }
 .panel .basis { font-size: 0.82rem; color: var(--ink); background: rgba(255, 255, 255, 0.05); padding: 6px 8px; border-radius: 8px; }
-.bar b { display: block; color: #fff; } .bar span { color: var(--gold); font-size: 0.8rem; } .bar em { display: block; color: var(--muted); font-size: 0.8rem; max-width: 560px; }
+.bar b { display: block; color: #fff; } .bar div > span { color: var(--gold); font-size: 0.8rem; } .bar em { display: block; color: var(--muted); font-size: 0.8rem; max-width: 560px; }
 .back { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: #fff; cursor: pointer; }
 .views { position: absolute; z-index: 40; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(100% - 32px - 84px); }   /* clear of Where on Earth */
 .views button { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
@@ -184,7 +187,16 @@ a { color: var(--link); }
   .panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 55%; border-radius: 16px 16px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   .note { display: none; }
   .bar em { display: none; }
-  .bar em.ai { display: block; font-size: 0.7rem; }
+  .bar em.ai { display: block; font-size: 12px; }
+  /* a phone's header: the title beside Back, then the place and its age whole on a line of their own, then the credit (they had been squeezed
+     between Back and the m/ft switch into four ragged lines; the blind judges, 17 Dec 2026) */
+  .bar { flex-wrap: wrap; row-gap: 3px; }
+  .bar > div:nth-child(2) { display: contents; }
+  .bar b { flex: 1; min-width: 0; order: 1; } .bar > .units { order: 2; } .bar > div:nth-child(2) > span, .bar em { flex-basis: 100%; order: 3; }
+  /* the four ways in, two by two across the screen, with Where on Earth above them */
+  .views.pv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); right: 16px; max-width: none; }   /* (the painting's own buttons: two rows) */
+  .views.pv button { padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
+  .site:has(.views.pv) .where { bottom: calc(16px + 88px + 12px + env(safe-area-inset-bottom)); }
   .tag { padding: 2px 7px; border-radius: 12px; }
 }
 @media (prefers-color-scheme: light) { /* the scene is a picture: the frame stays dark in both themes */ }
@@ -770,9 +782,11 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-find-it { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
 .g3-find-it[aria-selected=true] { background: rgba(214, 170, 92, 0.16); }
 .g3-find-it span { min-width: 0; } .g3-find-it b { display: block; font: 500 15px/1.3 Georgia, serif; color: #fff4dc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.g3-find-it small { display: block; font: 12px/1.35 system-ui, sans-serif; color: rgba(239, 230, 210, 0.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g3-find-it small { display: block; font: 12px/1.35 system-ui, sans-serif; color: rgba(239, 230, 210, 0.6); }   /* (it wraps: a date is never cut short) */
 .g3-find-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c, rgba(255, 255, 255, 0.1)) center / cover no-repeat; border: 1px solid rgba(255, 255, 255, 0.14); position: relative; }
 .k-animal .g3-find-ic { background-color: #2a3a2c; background-size: 78%; border-color: rgba(126, 214, 140, 0.5); filter: none; }
+/* (an animal's outline is drawn light, as the life list draws it: the picture itself is black, and was lost on the dark green; the blind judges, 17 Dec 2026) */
+.g3-find-ic.sil::before { content: ''; position: absolute; inset: 4px; background: #e6dcc2; -webkit-mask: var(--pic) center / contain no-repeat; mask: var(--pic) center / contain no-repeat; }
 .k-painting .g3-find-ic { border-radius: 6px; border-color: rgba(243, 215, 156, 0.6); }
 .k-moment .g3-find-ic { background: none; border: 2px solid #d6aa5c; width: 14px; height: 14px; margin: 0 8px; }
 .k-town .g3-find-ic { background: #ff5a4a; width: 12px; height: 12px; margin: 0 9px; box-shadow: 0 0 0 2px #fff3da; border: 0; }

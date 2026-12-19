@@ -2,7 +2,7 @@
 // that we look at those sites … hotspots … for collecting everything on the scenes"). Zoom and pan it like a map (wheel,
 // drag, pinch, double-tap); every animal and every part of the place is a spot (site.spots): hover to see its name, tap to
 // read about it and add it to what you have found. What you have found is remembered on this device only.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Site, Spot } from './types';
 import { sizeText, BASIS_WORDS, type Units } from './size';
 import { Badge, DecisionCard, decisionsFor, strongest, QUESTIONS, QuestionPanel, STATUS_WORDS } from './Evidence';
@@ -16,7 +16,7 @@ export function spotTitle(site: Site, s: Spot) { return s.title || (s.cast && s.
 
 // Two views of the same painting (Evan, 25 Nov): The Scene — the painting alone, nothing competing with it; The Evidence —
 // every part of it rests on decisions in the site's reconstruction brief, marked documented, inferred or imagined.
-export function PaintingView({ site, units, onOpen3D, onFinds, ask, look }: { site: Site; units: Units; onOpen3D?: (name?: string) => void; onFinds?: (name: string) => void;
+export function PaintingView({ site, units, unitsCtl, onOpen3D, onFinds, ask, look }: { site: Site; units: Units; unitsCtl?: ReactNode; onOpen3D?: (name?: string) => void; onFinds?: (name: string) => void;
   ask?: { name: string; n: number } | null; look: 'scene' | 'evidence' }) {
   const P = site.painting!, spots = site.spots || [];
   const box = useRef<HTMLDivElement>(null);
@@ -163,7 +163,7 @@ export function PaintingView({ site, units, onOpen3D, onFinds, ask, look }: { si
       {B && (() => { const ds = decisionsFor(B, open.id, open.cast); return ds.length ? <ul className="decisions">{ds.map(d => <DecisionCard key={d.id} d={d} brief={B} />)}</ul> : null; })()}
       {open.cast ? open.cast.map(n => { const c = castOf(n); return <section key={n}>
         <h3>{c.name}</h3>
-        <p className="size">{sizeText(c, units)}</p>
+        <p className="size">{sizeText(c, units)}{unitsCtl}</p>
         <p>{c.note.replace(/^./, x => x.toUpperCase())}.</p>
         {c.look && <p className="basis"><b>As reconstructed today:</b> {c.look.text}.</p>}
         {c.basis && <p className="basis"><b>{BASIS_WORDS[c.basis.k]}:</b> {c.basis.text}.</p>}
