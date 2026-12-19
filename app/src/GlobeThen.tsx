@@ -243,7 +243,10 @@ export function ThenCard({ I, town, life, onClose, onHow, onSpark, onLife }: { I
       : <p className="th-say">{none}</p>}</div>;
   return <aside className="g3-info g3-then" aria-live="polite" aria-label={now ? 'The Earth, now' : 'The Earth, then'}>
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
-    <div className="th-eyebrow"><i style={{ background: per ? per.color : undefined }} aria-hidden="true" />{per ? per.name + ' · ' : ''}{timeWords(t)}</div>
+    {/* (the period and the time each keep to one line: on a narrow card the time goes under the period whole, and the “·” between them shows
+        only while they share a line, so no “AGO” is left alone and no “·” ends a line) */}
+    <div className="th-eyebrow"><i style={{ background: per ? per.color : undefined }} aria-hidden="true" /><span className="th-eb"><span className="th-ebs">
+      {per && <span>{per.name}</span>}<span>{per && <span className="th-sep"> · </span>}{timeWords(t)}</span></span></span></div>
     <h2 className="th-head">{now ? 'The Earth, now' : 'The Earth, then'}<Q id="then" onOpen={onHow} /></h2>
     {/* (a value in bold opens how it is known: its “?” part with the papers, the eruption's own card, or the card of the ancestor's stand-in) */}
     <p className="th-para">{para.map((s, i) => { if (typeof s === 'string') return s; const go = () => s.how ? onHow(s.how) : s.spark ? onSpark(s.spark) : yx ? onLife(yx) : onHow('you');

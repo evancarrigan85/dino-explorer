@@ -1748,6 +1748,8 @@ export function Globe3D() {
             rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         x = Math.max(x, Math.round(w / 2 - (Lc + R) / 2)); }
       const y = Math.round(dy);
+      // (where the Earth's middle is on the screen: the words written on it, `.g3-banner`, ride there, so they move up with it above a phone's card)
+      el.parentElement?.style.setProperty('--g3-cx', (w / 2 - x) + 'px'); el.parentElement?.style.setProperty('--g3-cy', (h / 2 - y) + 'px');
       if (!view || reduceMotion()) { view = { x0: x, y0: y, x1: x, y1: y, from: 0 }; camera.setViewOffset(w, h, x, y, w, h); }
       else if (view.x1 !== x || view.y1 !== y) { const k = Math.min(1, (performance.now() - view.from) / 450), e = k * k * (3 - 2 * k);
         view = { x0: view.x0 + (view.x1 - view.x0) * e, y0: view.y0 + (view.y1 - view.y0) * e, x1: x, y1: y, from: performance.now() }; }
@@ -2230,7 +2232,8 @@ export function Globe3D() {
     }
     return out; }, [findStart, life, hist]);
   const banner = t > 1800 ? (t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten; there was liquid water by 4.4 billion years ago.']
-    : ['Nobody knows where the land was', 'The oldest map of the continents begins 1.8 billion years ago. The globe shows only the sea.']) : null;
+    // (the line under the period says no one knows where the land was: the words on the Earth say what is drawn instead, and from when a map exists)
+    : ['The globe shows only the sea', 'The oldest map of the continents begins 1.8 billion years ago.']) : null;
   useEffect(() => { if (!playRef.current.on) api.current?.show(t, liveRef.current); try { history.replaceState(null, '', '#/globe3d/' + t); } catch { /* the address is a convenience */ } }, [t]);
   useEffect(() => {                                     // a new address typed or followed (not the globe's own, which replaces it quietly)
     const f = () => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); if (m) { const v = Math.min(T_MAX, +m[1]); liveRef.current = false; if (playRef.current.on) togglePlayRef.current(); setT(v);

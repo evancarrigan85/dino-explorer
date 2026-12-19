@@ -485,8 +485,9 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .td-zoom .td-all { font: 500 12px system-ui, sans-serif; padding: 0 9px; }
 .td-scale { margin-right: auto; padding-left: 4px; }
 .g3-note { margin-top: 6px; max-width: 360px; font: 12.5px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.66); }
-.g3-banner { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); max-width: min(420px, 80vw); text-align: center; pointer-events: none;
+.g3-banner { position: absolute; left: var(--g3-cx, 50%); top: var(--g3-cy, 42%); transform: translate(-50%, -50%); max-width: min(420px, 80vw); text-align: center; pointer-events: none; transition: left .45s, top .45s;
   font: 14px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.82); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+@media (prefers-reduced-motion: reduce) { .g3-banner { transition: none; } }
 .g3-banner b { display: block; font: 500 1.35rem Georgia, serif; color: #f3d79c; margin-bottom: 4px; }
 @media (max-width: 600px) { .td-cv { height: 96px; } }
 
@@ -1014,6 +1015,11 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-info.g3-then { padding: 16px 20px 12px; }
 .th-eyebrow { display: flex; align-items: flex-start; gap: 8px; padding-right: 28px; font: 600 12px/1.35 system-ui, sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(242, 234, 216, 0.64); }
 .th-eyebrow i { flex: none; width: 7px; height: 7px; margin-top: 4.5px; border-radius: 50%; background: #d6aa5c; filter: brightness(1.4) saturate(0.9); }
+/* (its parts each keep to one line and wrap whole; the “·” before a part lies in a margin that is cut off at the line's start, so it shows only between two parts on one line) */
+.th-eb { flex: 1; min-width: 0; overflow: hidden; }
+.th-ebs { display: flex; flex-wrap: wrap; margin-left: -1.5em; }
+.th-ebs > span { position: relative; padding-left: 1.5em; white-space: nowrap; }
+.th-sep { position: absolute; left: 0; width: 1.5em; text-align: center; white-space: pre; }
 .g3-info h2.th-head { margin: 7px 0 10px; padding-right: 0; font: 500 1.72rem/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -0.012em; color: #fbf3e0; }
 .th-head .g3-q { vertical-align: 7px; margin-left: 9px; opacity: 0.75; }
 .th-para { margin: 0 0 14px; font: 14.5px/1.6 system-ui, sans-serif; color: rgba(242, 234, 216, 0.86); text-wrap: pretty; }
@@ -1024,6 +1030,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .th-fig { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 11px 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.11); }
 .th-lab { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 7px; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242, 234, 216, 0.64); white-space: nowrap; }
 .th-lab i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #d6aa5c; }
+.th-figs:has(.th-fig[data-k="sea"]) .th-fig { grid-template-columns: 134px minmax(0, 1fr); }   /* (“Sea level” and its “?” need the room: the “?” had touched the words beside it) */
 .th-fig[data-k="warmth"] .th-lab i { background: #e7a35a; } .th-fig[data-k="sea"] .th-lab i, .th-fig[data-k="seas"] .th-lab i { background: #6aa9cf; } .th-fig[data-k="ice"] .th-lab i { background: #eef4f8; }
 .th-lab .g3-q { margin-left: 2px; opacity: 0.6; } .th-lab .g3-q:hover, .th-lab .g3-q:focus-visible { opacity: 1; }
 .th-fig b { grid-column: 1; grid-row: 2; align-self: start; margin-top: 6px; font: 500 1.78rem/1.05 Georgia, 'Times New Roman', serif; letter-spacing: -0.012em; color: #fbf3e0; white-space: nowrap; }
@@ -1047,7 +1054,8 @@ p.th-say { margin: 0; white-space: normal; }
 .th-read { margin: 6px 0 6px; font: 15.5px/1.38 Georgia, 'Times New Roman', serif; color: #f2ead8; text-wrap: pretty; }
 .g3-then .src { margin: 0 0 8px; font-size: 12px; line-height: 1.48; color: rgba(242, 234, 216, 0.62); }
 @media (max-width: 760px) { .g3-info.g3-then { padding: 12px 16px 10px; } .g3-info h2.th-head { font-size: 1.5rem; margin: 5px 0 8px; } .th-para { font-size: 14px; line-height: 1.55; margin-bottom: 12px; }
-  .th-fig { grid-template-columns: 104px minmax(0, 1fr); padding: 9px 0 10px; } .th-fig b { font-size: 1.62rem; } }
+  .th-fig { grid-template-columns: 104px minmax(0, 1fr); padding: 9px 0 10px; } .th-fig b { font-size: 1.62rem; }
+  .th-figs:has(.th-fig[data-k="sea"]) .th-fig { grid-template-columns: 124px minmax(0, 1fr); } }
 /* your ancestor, then: the pinned first row of “Life then” (the line, and which card is shown for it: a close cousin, never the ancestor itself),
    and the note on that card */
 /* (rules, not a box: a hairline above and below sets the row apart from the list; no card inside the card) */
@@ -1064,6 +1072,6 @@ button.lf-you-b:focus-visible { outline: none; }
 .lf-you-shown { font: 12.5px/1.42 system-ui, sans-serif; color: rgba(242, 234, 216, 0.66); }
 .lf-you > .g3-q { margin: 0 0 0 2px; opacity: 0.7; }
 .lf-you-note { margin: 10px 0 10px; padding: 10px 0 3px; border-top: 1px solid rgba(214, 170, 92, 0.34); border-bottom: 1px solid rgba(214, 170, 92, 0.34); }
-.lf-you-note .th-eyebrow { display: block; padding-right: 0; letter-spacing: 0.1em; color: #d6aa5c; }
+.lf-you-note .th-eyebrow { display: block; padding-right: 0; letter-spacing: 0.1em; color: #d6aa5c; text-wrap: balance; }
 .g3-info.lf .lf-you-note p { margin: 6px 0 7px; }
 .lf-you-go .link { font: 600 13.5px system-ui, sans-serif; }

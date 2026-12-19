@@ -925,12 +925,18 @@ srv.listen(0, '127.0.0.1', async () => {
       // before the elevation maps: the plate model's land, flat; the Snowball Earths whole; before 1,800 million years ago only the sea, and words
       await moment(p, 'Snowball Earth');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 700, null, { timeout: 240000 }).catch(() => {});
-      const sb = await p.evaluate(() => ({ pr: window.__globe3d.probe(), m: window.__globe3d.marks() })), note = await p.locator('.g3-note').innerText().catch(() => '');
+      const sb = await p.evaluate(() => ({ pr: window.__globe3d.probe(), m: window.__globe3d.marks() })), note = await ledeNow();   // (the line under the period says it now: the note it had stood in was one more line of the header)
       ok('the living globe: 700 million years ago, Snowball Earth: lit and white, the plate model’s land named, and the page says the land is drawn flat', sb.pr.lit > 0.12 && sb.pr.rgb && Math.min(...sb.pr.rgb) > 95
         && sb.m.names.includes('Laurentia') && /drawn flat/.test(note), JSON.stringify({ pr: sb.pr, names: sb.m.names, note }));
       await p.goto(url + '#/globe3d/3000'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 3000, null, { timeout: 240000 }).catch(() => {});
-      const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks());
-      ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
+      // (the line under the period says no one knows; the words on the Earth say what is drawn and from when a map exists, once, not the same again;
+      //  they lie on the Earth's middle, wherever it sits on the screen)
+      const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks()), l3 = await ledeNow();
+      const b3 = await p.evaluate(() => { const r = document.querySelector('.g3-banner').getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio;
+        return { bx: Math.round((r.left + r.right) / 2), by: Math.round((r.top + r.bottom) / 2), ex: Math.round((g.box[0] + g.box[2]) / 2 / d), ey: Math.round((g.h - (g.box[1] + g.box[3]) / 2) / d) }; });
+      ok('the living globe: 3,000 million years ago the line under the period says no one knows where the land was, the words on the Earth’s middle say the globe shows only the sea and when the oldest map begins, and it draws no land or names',
+        /^No one knows where the land was this far back\.$/.test(l3) && /The globe shows only the sea/.test(bn) && /oldest map of the continents begins 1\.8 billion years ago/.test(bn) && !/knows where the land was/i.test(bn)
+          && Math.abs(b3.bx - b3.ex) <= 12 && Math.abs(b3.by - b3.ey) <= 12 && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), JSON.stringify({ l3, bn, b3 }));
       // the seams of a squeezed range: going back, the plate model's rigid blocks part over Tibet (squeezed shorter since); the gap is filled from
       // the high ground either side, never where its sides draw apart on the way to today (a young sea: the Gulf of Aden 5 million years ago)
       await p.goto(url + '#/globe3d/15'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 15, null, { timeout: 240000 }).catch(() => {});
@@ -1548,6 +1554,22 @@ srv.listen(0, '127.0.0.1', async () => {
           old && !old.button && old.k === 'Your ancestors then' && /Specks of life in the sea/.test(old.text) && /Words only: no card in this atlas stands in this far back/.test(old.text)
             && deep && /drawn flat/.test(deep.lede) && /The map draws ice from pole to pole/.test(deep.lede) && !/°C/.test(deep.lede + deep.text.replace(/30 °C|10 °C|today’s [\d.]+ °C/g, '')) && JSON.stringify(deep.figs) === JSON.stringify(['ice 90°']) && !deep.dot && /gives no temperature/.test(deep.read),
           JSON.stringify({ old, deep: deep && { lede: deep.lede, figs: deep.figs, read: deep.read } }));
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+        // before the oldest map of the land: the card has no figures and says why; the words written on the Earth (“The globe shows only the sea”) ride
+        // on its middle, so with the card open on a phone they move up with it and stay clear of the card (they had stood still, the card's handle across them)
+        await p.goto(url + '#/globe3d/2000'); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 2000, null, { timeout: 240000 }).catch(() => {});
+        await p.waitForFunction(() => !!document.querySelector('.g3-lede'), null, { timeout: 60000 }).catch(() => {});
+        await p.click('.g3-lede'); await p.waitForSelector('.g3-then', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(900);
+        const nomap = await p.evaluate(() => { const c = document.querySelector('.g3-then'), bn = document.querySelector('.g3-banner'); if (!c || !bn) return null; const r = bn.getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio, card = document.querySelector('.g3-right').getBoundingClientRect();
+          const eb = c.querySelector('.th-eyebrow'), parts = [...eb.querySelectorAll('.th-ebs > span')].map(e => e.getBoundingClientRect());
+          return { para: c.querySelector('.th-para').textContent, figs: c.querySelectorAll('.th-fig').length, banner: bn.textContent, bx: Math.round((r.left + r.right) / 2), by: Math.round((r.top + r.bottom) / 2), bFoot: Math.round(r.bottom), bRight: Math.round(r.right),
+            ex: Math.round((g.box[0] + g.box[2]) / 2 / d), ey: Math.round((g.h - (g.box[1] + g.box[3]) / 2) / d), cardTop: Math.round(card.top), cardLeft: Math.round(card.left), eyebrow: eb.textContent,
+            // (each part of the eyebrow on one line of its own height: no word of the time left alone on a second line)
+            whole: parts.every(q => q.height < 1.6 * parseFloat(getComputedStyle(eb).lineHeight)), read: c.querySelector('.th-read').textContent }; });
+        ok(dev + ': 2,000 million years ago: the card says no one knows where the land was and from when a map exists, with no figures and no temperature; the words on the Earth stay on its middle, clear of the card; the eyebrow’s period and time each keep to one line',
+          nomap && /^No one knows where the land was this far back\. The oldest map of the continents begins 1\.8 billion years ago\. Your ancestors then: /.test(nomap.para) && nomap.figs === 0 && /gives no temperature/.test(nomap.read)
+            && /The globe shows only the sea/.test(nomap.banner) && Math.abs(nomap.bx - nomap.ex) <= 12 && Math.abs(nomap.by - nomap.ey) <= 12 && (mob ? nomap.bFoot <= nomap.cardTop - 8 : nomap.bRight <= nomap.cardLeft - 8)
+            && nomap.eyebrow === 'Orosirian · 2,000 million years ago' && nomap.whole, JSON.stringify(nomap));
         await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300); }
     }
     // (the end of “The Earth, then”)
