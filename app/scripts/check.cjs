@@ -2061,6 +2061,113 @@ srv.listen(0, '127.0.0.1', async () => {
     } else ok('the living globe: “Step into it” (the globe was not ready)', false);
     ok('the living globe’s step into a site raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
+  // THE DIORAMA (Diorama.tsx, diorama/scene.ts, diorama/draw.ts; Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites
+  // first … so then they have an idea of the type of environment” · “It's like a diorama view”): a fossil site seen from the sky, drawn in
+  // code, its animals moving by the clock. Held here: what is drawn rests on the site's brief and list; one scale, north up; every animal on
+  // its own ground at every time; the same clock gives the same picture; a tap says what a thing is and how sure it is; a hand can reach all
+  // of it on a phone; readers who ask for less motion get a still picture.
+  { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), S = require('../src/content/sites.json'), bad = [];
+    for (const d of D) { const site = S.find(x => x.id === d.site), dec = d.decisions || {};
+      if (!site) { bad.push(d.id + ': no such site'); continue; }
+      for (const g of d.ground) if (!dec[g.from] || !/^(documented|inferred|imagined)$/.test(dec[g.from].status)) bad.push(d.id + ': ' + g.id + ' rests on no decision');
+      for (const c of d.cast) { const m = site.cast.find(x => x.name === c.name); if (!m) bad.push(d.id + ': ' + c.name + ' is not on the site’s list'); else if (m.len !== c.len_m || m.zone !== c.zone) bad.push(d.id + ': ' + c.name + ' differs from the site’s list'); }
+      for (const m of site.cast) if (!d.cast.some(c => c.name === m.name)) bad.push(d.id + ': ' + m.name + ' is left out');
+      if (!/sketch drawn in code/.test(d.caption) || !/imagined/.test(d.caption)) bad.push(d.id + ': the caption does not say it is a sketch of an imagined moment'); }
+    ok('the diorama: every part of the ground rests on a decision of the site’s brief, every animal of the site is there at the site’s own length, and the caption says it is a sketch of an imagined moment',
+      D.length >= 1 && !bad.length && S.filter(x => x.dio).map(x => x.id).join() === D.map(d => d.id).join(), JSON.stringify(bad.slice(0, 6)));
+    const src = ['Diorama.tsx', 'diorama/scene.ts', 'diorama/draw.ts'].map(f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8')).join('\n');
+    ok('the diorama: nothing in it is left to chance or to the day (no Math.random, no Date in its sources)', !/Math\.random|Date\.now|new Date/.test(src));
+    for (const [dev, vp, mob] of [['desktop', { width: 1400, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
+      const ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob }); const p = await ctx.newPage(), errs = [];
+      p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+      await p.goto(url + '#/diorama/kemkem');
+      const ready = await p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 60000 }).then(() => true, () => false);
+      if (!ready) { ok(dev + ': the diorama opens and draws', false, errs.slice(0, 2).join(' | ')); await ctx.close(); continue; }
+      const tap = (x, y) => mob ? p.touchscreen.tap(x, y) : p.mouse.click(x, y);
+      // it says what it is, where and when, and that it is a sketch; it moves by the clock, at no more than its own pace
+      { const f0 = await p.evaluate(() => window.__diorama.frames()); await p.waitForTimeout(1500); const f1 = await p.evaluate(() => window.__diorama.frames());
+        const w = await p.evaluate(() => ({ h1: document.querySelector('.dio-head h1').textContent, eye: document.querySelector('.dio-eyebrow').textContent, sub: document.querySelector('.dio-sub').textContent,
+          cap: document.querySelector('.dio-cap').textContent, label: document.querySelector('.dio-cv').getAttribute('aria-label'), small: [...document.querySelectorAll('.dio *')].filter(e => e.children.length === 0 && e.textContent.trim() && e.getClientRects().length && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => e.textContent.slice(0, 20)) }));
+        ok(dev + ': the diorama says what it is (the place, where, when, “From above”), that it is a sketch of an imagined moment, in type no smaller than 12 px, and its animals move by the clock',
+          w.h1 === 'The Kem Kem rivers' && /From above/i.test(w.eye) && /Morocco/.test(w.sub) && /million years ago/.test(w.sub) && /sketch drawn in code/.test(w.cap) && /imagined/.test(w.cap) && /seen from above/.test(w.label)
+            && !w.small.length && f1 - f0 >= 8 && f1 - f0 <= 60, JSON.stringify({ w, frames: f1 - f0 })); }
+      // one scale, north up: the bar under the picture is as long as its metres at the picture's scale, at the first view and closer in; a point
+      // further north is higher on the screen and a point further east further right, by the same number of pixels a metre
+      { const m = () => p.evaluate(() => { const D = window.__diorama, v = D.view(), bar = document.querySelector('.dio-bar').getBoundingClientRect(), words = document.querySelector('.dio-scale').textContent, o = D.at(0, 0), n = D.at(0, 10), e = D.at(10, 0);
+          return { ppm: v.ppm, bar: bar.width, m: parseFloat(words), up: (o[1] - n[1]) / 10, right: (e[0] - o[0]) / 10, skew: Math.abs(n[0] - o[0]) + Math.abs(e[1] - o[1]), w: v.w, h: v.h, world: D.world }; });
+        const a = await m(); await p.evaluate(() => window.__diorama.zoom(2.5)); await p.waitForTimeout(150); const c = await m(); await p.evaluate(() => window.__diorama.zoom(1 / 2.5)); await p.waitForTimeout(100);
+        const true1 = x => Math.abs(x.bar - x.m * x.ppm) < 1 && Math.abs(x.up - x.ppm) < 0.01 && Math.abs(x.right - x.ppm) < 0.01 && x.skew < 0.01 && x.bar >= 40 && x.bar <= 170;
+        ok(dev + ': the diorama is drawn to one scale with north up: its bar is its metres at the picture’s scale, at the first view and closer in, and the scene covers the screen with nothing past its edge',
+          true1(a) && true1(c) && Math.abs(c.ppm - 2.5 * a.ppm) < 0.01 && Math.abs(a.ppm - Math.max(a.w / a.world[0], a.h / a.world[1])) < 0.01, JSON.stringify({ a, c })); }
+      // every animal on its own ground at every time tried: the swimmers in the water, the walkers on a bank and dry, the one at the water's
+      // edge in the shallows, each near its own place; and every one of the site's animals is there
+      { const r = await p.evaluate(() => { const D = window.__diorama, bad = [], names = new Set(); let n = 0;
+          for (let t = 0; t <= 600; t += 7.3) for (const a of D.cast(t)) { n++; names.add(a.name);
+            const good = a.ok && (a.zone === 'water' ? a.ground === 'water' && a.wet > 0 : a.zone === 'bank' ? (a.ground === 'west' || a.ground === 'east') && a.wet <= 0 : a.zone === 'sand' ? a.ground === 'sandbank' || a.ground === 'bar' : a.zone === 'edge' ? a.wet > 0 && a.wet < 16 : true) && a.home < 140;
+            if (!good) bad.push([a.name, t, a.ground, +a.wet.toFixed(1), Math.round(a.home)]); }
+          return { n, names: [...names], bad: bad.slice(0, 5), nb: bad.length }; });
+        const want = D.find(d => d.id === 'kemkem').cast.map(c => c.name);
+        ok(dev + ': every animal of the diorama keeps to its own ground at every time tried (swimmers in the water, walkers dry on a bank, the wader in the shallows), near its own place',
+          r.nb === 0 && r.n > 1000 && want.every(nm => r.names.includes(nm)), JSON.stringify(r).slice(0, 400)); }
+      // the same clock gives the same picture, another time another one
+      { const h = await p.evaluate(() => { const D = window.__diorama; D.set(12.5); const a = D.hash(); D.set(40); const b = D.hash(); D.set(12.5); const c = D.hash(); return { a, b, c }; });
+        ok(dev + ': the diorama at the same clock time is the same picture, pixel for pixel, and at another time another', h.a === h.c && h.a !== h.b, JSON.stringify(h)); }
+      // a tap on an animal names it, gives its size, and says what is found, what is worked out and what is imagined; a tap on the water says
+      // what the rocks show, with the paper
+      { await p.evaluate(() => window.__diorama.set(8));
+        const a = await p.evaluate(() => window.__diorama.cast(8).find(x => x.name === 'Spinosaurus')); await tap(a.sx, a.sy); await p.waitForTimeout(300);
+        const card = await p.evaluate(() => { const e = document.querySelector('.dio-card'), r = e && e.getBoundingClientRect(); return e ? { h: e.querySelector('h2').textContent, text: e.innerText, in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight } : null; });
+        await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+        const wpt = await p.evaluate(() => { const D = window.__diorama, v = D.view(), c = D.cast(8); for (let y = -200; y <= 200; y += 12) for (let x = -200; x <= 200; x += 12) { const s = D.at(x, y);
+            if (D.kind(x, y) === 'water' && s[0] > 30 && s[0] < v.w - 30 && s[1] > v.h * 0.3 && s[1] < v.h * 0.7 && c.every(a => Math.hypot(a.x - x, a.y - y) > 40)) return s; } return null; });
+        if (wpt) { await tap(wpt[0], wpt[1]); await p.waitForTimeout(300); }
+        const gc = await p.evaluate(() => { const e = document.querySelector('.dio-card'); return e ? { text: e.innerText, refs: [...e.querySelectorAll('.dio-refs a')].map(x => x.getAttribute('href')) } : null; });
+        await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+        ok(dev + ': a tap on an animal of the diorama names it, gives its size and says what is found in the rocks, what is worked out and what is imagined; a tap on the water says what the rocks show, with its paper',
+          card && card.h === 'Spinosaurus' && /17 m/.test(card.text) && /found in these rocks/.test(card.text) && /imagined/i.test(card.text) && /not known/.test(card.text) && card.in
+            && gc && /documented/i.test(gc.text) && /river/i.test(gc.text) && gc.refs.length >= 1 && gc.refs.every(h => /^https:\/\/doi\.org\/10\./.test(h)), JSON.stringify({ card, wpt, gc }).slice(0, 700)); }
+      // “How sure are we?” sorts the parts of the picture by how they are known
+      { await p.locator('.dio-cap .link').click(); await p.waitForTimeout(200);
+        const s = await p.evaluate(() => [...document.querySelectorAll('.dio-sure section')].map(x => [x.querySelector('h3').innerText, x.querySelectorAll('li').length])); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+        ok(dev + ': the diorama’s “How sure are we?” sorts every part of the picture under found in the rocks, worked out from clues, or imagined', s.length === 3 && /documented/i.test(s[0][0]) && /inferred/i.test(s[1][0]) && /imagined/i.test(s[2][0])
+          && s.every(x => x[1] >= 2) && s[0][1] + s[1][1] + s[2][1] >= 9 + 5, JSON.stringify(s)); }
+      // a hand reaches all of it: at the first view some of the site's animals lie off the screen (four of the big land animals on a phone);
+      // each can be brought onto it, and the picture never shows past the scene's edge; a drag moves the picture with the finger, pixel for
+      // pixel, and opens no card; two fingers pinch about the ground between them; + comes closer
+      { const reach = await p.evaluate(() => { const D = window.__diorama, v0 = D.view(), out = [], seen = a => a.sx >= 12 && a.sx <= v0.w - 12 && a.sy >= 12 && a.sy <= v0.h - 12; D.set(8);
+          const off0 = D.cast(8).filter(a => !seen(a)).map(a => a.name);
+          for (const nm of off0) { D.look(0, 0); const a = D.cast(8).find(x => x.name === nm); D.pan(v0.w / 2 - a.sx, v0.h / 2 - a.sy); const b = D.cast(8).find(x => x.name === nm), v = D.view();
+            out.push([nm, seen(b), Math.abs(v.cx) <= D.world[0] / 2 - v.w / (2 * v.ppm) + 0.01 && Math.abs(v.cy) <= D.world[1] / 2 - v.h / (2 * v.ppm) + 0.01]); }
+          D.look(1e5, 1e5); const e1 = D.view(); D.look(-1e5, -1e5); const e2 = D.view(); D.look(0, 0, 2);
+          return { off0, out, edges: [e1.cx, e1.cy, e2.cx, e2.cy].map(x => +x.toFixed(1)), half: [v0.w / (2 * v0.ppm), v0.h / (2 * v0.ppm)].map(x => +x.toFixed(1)), world: D.world }; });
+        const v0 = await p.evaluate(() => window.__diorama.view()), mid = [v0.w / 2, v0.h / 2];
+        const cdp = mob ? await ctx.newCDPSession(p) : null, touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1, radiusX: 4, radiusY: 4, force: 1 })) });
+        if (!mob) { await p.mouse.move(mid[0], mid[1]); await p.mouse.down(); for (let i = 1; i <= 12; i++) await p.mouse.move(mid[0] - 5 * i, mid[1] + 2 * i); await p.mouse.up(); }
+        else { await touch('touchStart', [mid]); for (let i = 1; i <= 12; i++) await touch('touchMove', [[mid[0] - 5 * i, mid[1] + 2 * i]]); await touch('touchEnd', []); }
+        await p.waitForTimeout(450); const v1 = await p.evaluate(() => ({ v: window.__diorama.view(), card: !!document.querySelector('.dio-card') }));
+        // (a pinch: two fingers 80 px apart drawn to 160 px apart about the screen's middle; the ground under the middle stays there)
+        let v2 = null; if (mob) { const g0 = await p.evaluate(([x, y]) => { const D = window.__diorama, v = D.view(); return [v.cx + (x - v.w / 2) / v.ppm, v.cy - (y - v.h / 2) / v.ppm]; }, mid);
+          await touch('touchStart', [[mid[0] - 40, mid[1]], [mid[0] + 40, mid[1]]]); for (let i = 1; i <= 8; i++) await touch('touchMove', [[mid[0] - 40 - 5 * i, mid[1]], [mid[0] + 40 + 5 * i, mid[1]]]); await touch('touchEnd', []);
+          await p.waitForTimeout(450); v2 = await p.evaluate(([x, y, g]) => { const D = window.__diorama, v = D.view(), s = D.at(g[0], g[1]); return { ppm: v.ppm, off: Math.hypot(s[0] - x, s[1] - y), card: !!document.querySelector('.dio-card') }; }, [mid[0], mid[1], g0]); }
+        const z0 = await p.evaluate(() => window.__diorama.view().ppm); await p.locator('.dio-zoom button').nth(1).click(); await p.waitForTimeout(150); const z1 = await p.evaluate(() => window.__diorama.view().ppm);
+        await p.evaluate(() => window.__diorama.look(0, 0, 1));
+        const edge = (c, half, world) => Math.abs(Math.abs(c) - Math.max(0, world / 2 - half)) < 0.2;
+        ok(dev + ': a hand reaches all of the diorama: every animal off the first screen can be brought onto it, the picture never shows past the scene’s edge, a drag moves it with the finger and opens no card' + (mob ? ', two fingers pinch about the ground between them' : '') + ', and + comes closer',
+          reach.out.every(o => o[1] && o[2]) && reach.off0.length >= (mob ? 4 : 1) && edge(reach.edges[0], reach.half[0], reach.world[0]) && edge(reach.edges[1], reach.half[1], reach.world[1]) && edge(reach.edges[2], reach.half[0], reach.world[0])
+            && Math.abs((v1.v.cx - v0.cx) * v0.ppm - 60) < 1.5 && Math.abs((v1.v.cy - v0.cy) * v0.ppm - 24) < 1.5 && !v1.card && (!mob || (v2 && v2.ppm > v1.v.ppm * 1.7 && v2.ppm < v1.v.ppm * 2.3 && v2.off < 3 && !v2.card)) && z1 > z0 * 1.4,
+          JSON.stringify({ reach, v0, v1, v2, z0, z1 }).slice(0, 900)); }
+      // Back is the living globe at the site's time
+      { await p.locator('.dio-back').click(); const back = await p.waitForFunction(() => location.hash === '#/globe3d/97', null, { timeout: 20000 }).then(() => true, () => false);
+        ok(dev + ': back from the diorama is the living globe at the site’s time', back, await p.evaluate(() => location.hash)); }
+      ok(dev + ': the diorama raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
+      await ctx.close(); }
+    // readers who ask for less motion get a still picture: no frames are asked for while nothing changes
+    { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+      await p.goto(url + '#/diorama/kemkem'); const ready = await p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 60000 }).then(() => true, () => false);
+      const f0 = ready ? await p.evaluate(() => window.__diorama.frames()) : -1; await p.waitForTimeout(1200); const f1 = ready ? await p.evaluate(() => window.__diorama.frames()) : -2;
+      ok('the diorama with less motion asked for is a still picture (no frame is drawn while nothing changes)', ready && f1 === f0 && await p.evaluate(() => window.__diorama.still), JSON.stringify({ f0, f1 }));
+      await ctx.close(); }
+  }
   // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
   { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
     p.on('pageerror', e => errs.push(e.message));

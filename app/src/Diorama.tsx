@@ -60,14 +60,15 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       setPick(g ? { kind: 'ground', p: g } : null); if (still || fixed != null) frame(); };
     // The hand. A press let go within SLOP px of where it began is a tap (it names what is under it); moved further it drags the picture;
     // two fingers pinch about the point between them; the wheel zooms about the pointer; a double tap comes closer. Keys: arrows, + and −.
-    const pts = new Map<number, [number, number]>(); let moved = 0, pinch = 0, lastTap = 0;
+    const pts = new Map<number, [number, number]>(); let moved = 0, pinch = 0, lastTap = 0, held: [number, number] = [0, 0];   // (held: where the picture was last moved to, so the first pixels of a drag are not lost)
     const local = (e: PointerEvent | WheelEvent): [number, number] => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    const down = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.button !== 0) return; c.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); if (pts.size === 1) moved = 0;
+    const down = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.button !== 0) return; try { c.setPointerCapture(e.pointerId); } catch { /* a pointer that is no longer down */ }
+      pts.set(e.pointerId, local(e)); if (pts.size === 1) { moved = 0; held = local(e); }
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = 99; } };
     const move = (e: PointerEvent) => { const was = pts.get(e.pointerId); if (!was) return; const now = local(e); pts.set(e.pointerId, now);
-      if (pts.size === 1) { moved += Math.hypot(now[0] - was[0], now[1] - was[1]); if (moved > SLOP) { panBy(now[0] - was[0], now[1] - was[1]); c.classList.add('held'); } }
+      if (pts.size === 1) { moved += Math.hypot(now[0] - was[0], now[1] - was[1]); if (moved > SLOP) { panBy(now[0] - held[0], now[1] - held[1]); held = now; c.classList.add('held'); } }
       else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch > 0 && d > 0) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; } };
-    const up = (e: PointerEvent) => { const had = pts.delete(e.pointerId); c.classList.remove('held'); if (!had || pts.size) return;
+    const up = (e: PointerEvent) => { const had = pts.delete(e.pointerId); c.classList.remove('held'); if (pts.size === 1) held = [...pts.values()][0]; if (!had || pts.size) return;
       if (moved <= SLOP && e.type === 'pointerup') { const [sx, sy] = local(e), now = performance.now(); if (now - lastTap < 320) { lastTap = 0; zoomAt(2, sx, sy); } else { lastTap = now; setSure(false); tapRef.current(sx, sy); } } };
     const wheel = (e: WheelEvent) => { e.preventDefault(); const [sx, sy] = local(e); zoomAt(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.004), sx, sy); };
     const key = (e: KeyboardEvent) => { const step = 48, k = e.key; if (k === '+' || k === '=') zoomAt(1.4, view.w / 2, view.h / 2); else if (k === '-' || k === '_') zoomAt(1 / 1.4, view.w / 2, view.h / 2);
@@ -77,6 +78,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     zoomRef.current = k => zoomAt(k, view.w / 2, view.h / 2);
     (window as unknown as { __diorama?: unknown }).__diorama = {   // for app/scripts/check.cjs
       zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH],
+      look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
       ready: () => drawn > 0, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
       cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(view, p.x, p.y); return { name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy }; }),
