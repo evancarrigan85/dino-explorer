@@ -343,15 +343,7 @@ srv.listen(0, '127.0.0.1', async () => {
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
     // (the two older views: quiet words in a wide screen's header, one tap away; on a phone, where the judges of 17 Dec 2026 found the words meant
     //  nothing to a newcomer at the head of the screen, they are in About, in a sentence that says what each is)
-    { const v = await p.evaluate(() => ({ hash: location.hash, links: [...document.querySelectorAll('.g3-views a')].map(a => [a.textContent, a.getAttribute('href'), a.getClientRects().length > 0]) }));
-      let inAbout = null;
-      if (ready) { await p.locator('.g3-about').click(); await p.waitForSelector('.g3-how .g3-otherviews', { timeout: 8000 }).catch(() => {});
-        inAbout = await p.evaluate(() => { const o = document.querySelector('.g3-how .g3-otherviews'); return o ? { words: o.textContent, links: [...o.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), first: o.previousElementSibling && o.previousElementSibling.tagName } : null; });
-        await p.locator('.g3-how .x').click(); await p.waitForTimeout(250); }   // (its ✕: on a phone the card stands in the time panel's place, the About button under it)
-      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe ' + (mob ? 'in About, where a sentence says what each is (a phone’s header leaves them out)' : 'one tap away in the header, and in About'), v.hash === '#/globe3d/66'
-        && JSON.stringify(v.links.map(l => l.slice(0, 2))) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]) && v.links.every(l => l[2] === !mob)
-        && inAbout && JSON.stringify(inAbout.links) === JSON.stringify([['classic view', '../dino-explorer.html'], ['the drawn globe', '#/at/66']]) && inAbout.first === 'H2'
-        && /two older views of the same evidence/.test(inAbout.words) && /a flat map with every list and chart/.test(inAbout.words), JSON.stringify({ v, inAbout })); }
+    const v0 = await p.evaluate(() => ({ hash: location.hash, links: [...document.querySelectorAll('.g3-views a')].map(a => [a.textContent, a.getAttribute('href'), a.getClientRects().length > 0]) }));
     const pr = ready ? await p.evaluate(() => window.__globe3d.probe()) : null;
     ok(dev + ': the living globe draws the Earth 66 million years ago, lit, in the space between the title and the controls', ready && pr && pr.lit > 0.12 && pr.lit < 0.8 && pr.rgb && pr.rgb.some(v => v > 30),
       JSON.stringify(pr));
@@ -374,6 +366,16 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': the first screen says what this is in a sentence a child can read, and what to try first, in one pill above the time panel; the pill goes at the first key or touch, and the moment’s own line stays under the period',
         said(f0.intro) && f0.size >= 13 && /Drag the timeline/.test(f0.hint) && /Tap the globe/.test(f0.hint) && f0.above && f0.inside && !f1.hint && !f1.intro
           && /warmer than today/.test(f0.lede) && f1.lede === f0.lede && f0.prose === 0, JSON.stringify({ f0, f1 })); }
+    // (About is opened only here, after the first screen's own check: a click is a first touch, and sends the opener's pill away)
+    { const v = v0;
+      let inAbout = null;
+      if (ready) { await p.locator('.g3-about').click(); await p.waitForSelector('.g3-how .g3-otherviews', { timeout: 8000 }).catch(() => {});
+        inAbout = await p.evaluate(() => { const o = document.querySelector('.g3-how .g3-otherviews'); return o ? { words: o.textContent, links: [...o.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), first: o.previousElementSibling && o.previousElementSibling.tagName } : null; });
+        await p.locator('.g3-how .x').click(); await p.waitForTimeout(250); }   // (its ✕: on a phone the card stands in the time panel's place, the About button under it)
+      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe ' + (mob ? 'in About, where a sentence says what each is (a phone’s header leaves them out)' : 'one tap away in the header, and in About'), v.hash === '#/globe3d/66'
+        && JSON.stringify(v.links.map(l => l.slice(0, 2))) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]) && v.links.every(l => l[2] === !mob)
+        && inAbout && JSON.stringify(inAbout.links) === JSON.stringify([['classic view', '../dino-explorer.html'], ['the drawn globe', '#/at/66']]) && inAbout.first === 'H2'
+        && /two older views of the same evidence/.test(inAbout.words) && /a flat map with every list and chart/.test(inAbout.words), JSON.stringify({ v, inAbout })); }
     // the time panel is three rows (Evan, 15 Dec 2026: “Fix the time controls”): the bar with ▶ and its “?”, the chapters, and one row of buttons;
     // the moments are always the first thing “Take me to…” offers, and sit beside the title on no screen (17 Dec 2026: the moment's own line took
     // their place under the title; they repeated the bar's marks and these first offers)
