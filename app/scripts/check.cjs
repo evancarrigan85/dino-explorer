@@ -1636,6 +1636,8 @@ srv.listen(0, '127.0.0.1', async () => {
           list.length > 150 && !hits.length && trap.length === 4, JSON.stringify({ n: list.length, hits: hits.slice(0, 4), trap: trap.map(h => h.rule) })); }
       // on the screen: the line under the period is the moment's own, and the header holds nothing else in prose (the climate line and the opener's
       // paragraph are gone from it); on a phone it stays in its three lines' room, above the Earth
+      // (the whole Earth first: in the whole run a check before this block leaves the view close in, the Earth then filling the screen behind the header)
+      await p.evaluate(() => { const g = window.__globe3d; g.view(20, -30, g.fitDist()); g.bench(2); }); await p.waitForTimeout(400);
       const head = await p.evaluate(() => { const l = document.querySelector('.g3-lede'), r = e => e.getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio, lr = r(l.querySelector('.g3-lede-t'));
         return { lede: l.textContent, hook: window.__globe3d.then().lede, under: r(l).top >= r(document.querySelector('.g3-per')).bottom - 2, lines: Math.round(lr.height / parseFloat(getComputedStyle(l).lineHeight)), foot: Math.round(lr.bottom),
           right: Math.round(lr.right), w: innerWidth, earthTop: Math.round((g.h - g.box[3]) / d), other: document.querySelectorAll('.g3-when p, .g3-when .g3-climrow, .g3-when .g3-intro, .g3-head .g3-moments').length,
