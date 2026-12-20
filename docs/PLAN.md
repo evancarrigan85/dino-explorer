@@ -11,6 +11,15 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**20 Dec 2026: the blind judges' phone list, P1–P10** (branch only, not on main or live). Four judges were shown phone pictures of the
+16 Dec live site and of the branch, unlabelled, and scored each out of 10 (6.05 → 7.07). Their faults became a list, fixed one at a time,
+each with a check: P1 the life list's dates whole and a key for its strip; P2 Layers as a sheet with the whole Earth above it; P3 the gold on
+an animal's card named; P4 the Earth below the title with a card open, its haze too; P5 a “?” part says which line it explains; P6 no land's
+or sea's name hangs off the Earth (moved in along its own line; before, about a third of the names shown crossed the disc's edge in views
+near the rim); P7 the landing on a phone (no “Classic view | The drawn globe” and no bare counts; the older views lead “How this globe is
+made”); P8–P10 and S1–S3 smaller ones (see `CLAUDE.md` › The blind judges' phone list). What it did not fix: the judges' wish for a more
+painterly close view; that is the next direction (Evan, 20 Dec: a bird's-eye diorama at famous fossil sites).
+
 **17 Dec 2026: You beside them** (branch `feat-beside`, not on main or live; the third of the first features judged worth learning from Google
 Earth, Vigil and others — Evan: “consider some features Google earth has or even apps like this one ... We are getting on the right track”; the
 judges' rule 9, *begin where the reader stands*: the reader's own body is the yardstick). At the head of an animal's card on the living globe the

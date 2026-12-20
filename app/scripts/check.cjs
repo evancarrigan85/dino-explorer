@@ -341,9 +341,17 @@ srv.listen(0, '127.0.0.1', async () => {
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(url);   // the standard view: an empty address opens the living globe
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
-    { const v = await p.evaluate(() => ({ hash: location.hash, links: [...document.querySelectorAll('.g3-views a')].map(a => [a.textContent, a.getAttribute('href')]) }));
-      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe one tap away', v.hash === '#/globe3d/66'
-        && JSON.stringify(v.links) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]), JSON.stringify(v)); }
+    // (the two older views: quiet words in a wide screen's header, one tap away; on a phone, where the judges of 17 Dec 2026 found the words meant
+    //  nothing to a newcomer at the head of the screen, they are in About, in a sentence that says what each is)
+    { const v = await p.evaluate(() => ({ hash: location.hash, links: [...document.querySelectorAll('.g3-views a')].map(a => [a.textContent, a.getAttribute('href'), a.getClientRects().length > 0]) }));
+      let inAbout = null;
+      if (ready) { await p.locator('.g3-about').click(); await p.waitForSelector('.g3-how .g3-otherviews', { timeout: 8000 }).catch(() => {});
+        inAbout = await p.evaluate(() => { const o = document.querySelector('.g3-how .g3-otherviews'); return o ? { words: o.textContent, links: [...o.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), first: o.previousElementSibling && o.previousElementSibling.tagName } : null; });
+        await p.locator('.g3-how .x').click(); await p.waitForTimeout(250); }   // (its ✕: on a phone the card stands in the time panel's place, the About button under it)
+      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe ' + (mob ? 'in About, where a sentence says what each is (a phone’s header leaves them out)' : 'one tap away in the header, and in About'), v.hash === '#/globe3d/66'
+        && JSON.stringify(v.links.map(l => l.slice(0, 2))) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]) && v.links.every(l => l[2] === !mob)
+        && inAbout && JSON.stringify(inAbout.links) === JSON.stringify([['classic view', '../dino-explorer.html'], ['the drawn globe', '#/at/66']]) && inAbout.first === 'H2'
+        && /two older views of the same evidence/.test(inAbout.words) && /a flat map with every list and chart/.test(inAbout.words), JSON.stringify({ v, inAbout })); }
     const pr = ready ? await p.evaluate(() => window.__globe3d.probe()) : null;
     ok(dev + ': the living globe draws the Earth 66 million years ago, lit, in the space between the title and the controls', ready && pr && pr.lit > 0.12 && pr.lit < 0.8 && pr.rgb && pr.rgb.some(v => v > 30),
       JSON.stringify(pr));
@@ -1305,9 +1313,14 @@ srv.listen(0, '127.0.0.1', async () => {
         return { alt: [...document.querySelectorAll('.g3-views .g3-alt a')].map(a => cs(a).borderTopWidth === '0px' && clear(cs(a).backgroundColor)),
           all: tools.every(b => b.classList.contains('g3-tool') && !!b.querySelector('svg, i.ic') && !!b.querySelector('.g3-lab')), n: tools.length,
           rows: new Set(tools.map(b => Math.round(b.getBoundingClientRect().top))).size, heights: new Set(tools.map(b => Math.round(b.getBoundingClientRect().height))).size,
-          badges: [...document.querySelectorAll('.g3-time .g3-ct')].filter(vis).map(c => clear(cs(c).backgroundColor)) }; });
-      ok(dev + ': the other views are quiet words; the tools are one set, an icon and a word each, the counts without badges' + (mob ? ', in one row' : ''),
-        pr.alt.length === 2 && pr.alt.every(Boolean) && pr.all && pr.n === (mob ? 6 : 5) && pr.heights === 1 && (!mob || pr.rows === 1) && pr.badges.length === 2 && pr.badges.every(Boolean), JSON.stringify(pr));
+          badges: [...document.querySelectorAll('.g3-time .g3-ct')].filter(vis).map(c => clear(cs(c).backgroundColor)),
+          says: ['.g3-laybtn', '.g3-lifebtn'].map(q => { const b = document.querySelector(q); return [b.getAttribute('aria-label') || '', b.getAttribute('title') || '']; }) }; });
+      // (the counts beside Layers and Life: quiet numbers on a wide screen; a phone leaves the bare numbers out, the judges of 17 Dec 2026 could
+      //  not tell what “12” and “42” counted; on both, each button's label and its title say what is counted)
+      ok(dev + ': the other views are quiet words; the tools are one set, an icon and a word each, ' + (mob ? 'in one row, with no bare numbers' : 'the counts without badges') + ', and the Layers and Life buttons say what their numbers count',
+        pr.alt.length === 2 && pr.alt.every(Boolean) && pr.all && pr.n === (mob ? 6 : 5) && pr.heights === 1 && (!mob || pr.rows === 1) && pr.badges.length === (mob ? 0 : 2) && pr.badges.every(Boolean)
+          && /^Layers: \d+ of \d+ shown$/.test(pr.says[0][0]) && /^\d+ of the \d+ layers are shown$/.test(pr.says[0][1])
+          && /^Life (then|today): \d+ of this atlas’s animals and plants (lived at this moment|are alive today)$/.test(pr.says[1][0]) && /^\d+ of this atlas’s animals and plants/.test(pr.says[1][1]), JSON.stringify(pr));
       // a place card reads down the card: each label over its words, so the words have the card's width (beside the labels they had a third of it)
       await p.evaluate(() => { window.__globe3d.view(20, 10, 3.2); const c = document.querySelector('canvas.g3-canvas').getBoundingClientRect(); window.__globe3d.tapAt(c.width * 0.5, c.height * 0.45); });
       await p.waitForSelector('.g3-info dl dd', { timeout: 8000 }).catch(() => {});
@@ -1901,6 +1914,27 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('phone: with the life list, an animal’s card or a “?” part open, the Earth’s top, its sky’s haze too, stays below the title’s last line, at the size it had, most of it above the card',
         how === 1 && Object.values(E).every(e => e.haze >= e.head && e.top - e.head <= 30 && Math.abs(e.w - E0.w) <= 2 && e.seen >= 0.8 && e.card > e.head + 200), JSON.stringify({ E0, ...E }));
     }
+    // P6, no land's or sea's name hangs off the Earth, at rest or while a hand turns it (mid-drag “LAURASIA” ran from the rim out over the stars;
+    // measured over 24 views of three moments, a third of the names shown had letters off the disc). A name near the rim is moved in along its own
+    // line, never further than keeps it lying across its own point (so names are not lost: dropping them left a phone's view with no land named)
+    { await p.goto(url + '#/globe3d/66'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      const names = () => p.evaluate(() => { const g = window.__globe3d, l = g.light(), d = devicePixelRatio, cx = (l.box[0] + l.box[2]) / 2 / d, cy = (l.h - (l.box[1] + l.box[3]) / 2) / d, R = (l.box[2] - l.box[0]) / 2 / d, out = [];
+        for (const e of document.querySelectorAll('.g3-mk.land, .g3-mk.ocean, .g3-mk.super, .g3-mk.lake')) { const st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity === 0) continue; const r = e.getBoundingClientRect();
+          out.push([e.textContent, Math.round(Math.hypot(Math.max(cx - r.left, r.right - cx), Math.max(cy - r.top, r.bottom - cy)) - R)]); }
+        return { n: out.length, off: out.filter(o => o[1] > 2), rim: out.filter(o => o[1] > -6).length }; });
+      let shown = 0, rim = 0; const off = [];
+      for (let lon = -180; lon < 180; lon += 45) for (const lat of [-35, 20]) { await p.evaluate(a => { const g = window.__globe3d; g.view(a[0], a[1], g.fitDist()); g.bench(2); }, [lat, lon]); const r = await names(); shown += r.n; rim += r.rim; for (const o of r.off) off.push([lat, lon, ...o]); }
+      // a hand turns it: a real mouse on a desktop, a real finger on a phone; the names are read between its moves
+      const mid = await p.evaluate(() => { const g = window.__globe3d; g.view(20, -60, g.fitDist()); g.bench(2); const l = g.light(), d = devicePixelRatio; return [(l.box[0] + l.box[2]) / 2 / d, (l.h - (l.box[1] + l.box[3]) / 2) / d, (l.box[2] - l.box[0]) / 2 / d]; });
+      const cdp6 = mob ? await ctx.newCDPSession(p) : null, touch6 = (type, pts) => cdp6.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y]) => ({ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 })) });
+      const fr = () => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))), x0 = mid[0] - mid[2] * 0.5, step = mid[2] / 24; let dragN = 0; const dragOff = [];
+      if (mob) await touch6('touchStart', [[x0, mid[1]]]); else { await p.mouse.move(x0, mid[1]); await p.mouse.down(); }
+      for (let i = 1; i <= 24; i++) { const x = x0 + i * step, y = mid[1] + (i % 4); if (mob) await touch6('touchMove', [[x, y]]); else await p.mouse.move(x, y); await fr(); const r = await names(); dragN += r.n; for (const o of r.off) dragOff.push([i, ...o]); }
+      if (mob) await touch6('touchEnd', []); else await p.mouse.up(); await p.waitForTimeout(300);
+      const pn = await p.evaluate(() => { const g = window.__globe3d; g.hand(true); return g.perf().names; });
+      ok(dev + ': no land’s or sea’s name hangs off the Earth, in sixteen views at rest or while a hand turns it; names near the rim are moved in along their own line, not lost',
+        shown >= (mob ? 14 : 18) && off.length === 0 && rim >= 2 && dragN >= 12 && dragOff.length === 0 && pn.carried > 0, JSON.stringify({ shown, rim, off: off.slice(0, 5), dragN, dragOff: dragOff.slice(0, 5), pn }));
+    }
     // P5, a “?” part says which line it explains (the part hides the card that line was on: a judge on a phone could no longer see what he had
     // asked about): a card's row with its label, without the “?”s and the small print; one phrase of a line that holds several; nothing for a
     // heading, whose part's title already says it, or for the whole account. Its closing link is the app's (it had been a browser's blue), inside
@@ -1976,12 +2010,18 @@ srv.listen(0, '127.0.0.1', async () => {
         return { title: tx(q('.g3-when h1')), lede: tx(q('.g3-lede')), hook: window.__globe3d.then().lede.replace(/\u00a0/g, ' '), intro: tx(q('.g3-hint .g3-intro')), tryit: tx(q('.g3-hint .g3-try')),
           blocks: [...q('.g3-when').children].filter(e => v(e) && e.textContent.trim() && R(e).height > 0).map(e => e.className.split(' ')[0]), lines: Math.round(lt.height / parseFloat(getComputedStyle(q('.g3-lede')).lineHeight)),
           headFoot: Math.round(R(q('.g3-when')).bottom), ledeFoot: Math.round(lt.bottom), ledeRight: Math.round(lt.right), earthTop: Math.round((g.h - g.box[3]) / d), hintFoot: Math.round(R(q('.g3-hint')).bottom), timeTop: Math.round(R(q('.g3-time')).top),
-          compass: v(cp) ? [Math.round(cr.left), Math.round(cr.top), Math.round(cr.right), Math.round(cr.bottom)] : null, w: innerWidth }; });
+          compass: v(cp) ? [Math.round(cr.left), Math.round(cr.top), Math.round(cr.right), Math.round(cr.bottom)] : null, w: innerWidth,
+          ground: +((getComputedStyle(q('.g3-hint')).backgroundColor.match(/rgba?\(([^)]+)\)/) || [0, '0,0,0,1'])[1].split(',')[3] || 1), blur: getComputedStyle(q('.g3-hint')).backdropFilter || 'none',
+          alt: [...document.querySelectorAll('.g3-views .g3-alt a')].filter(e => e.getClientRects().length).length, counts: [...document.querySelectorAll('.g3-time .g3-ct')].filter(e => e.getClientRects().length).length }; });
       await c.close(); return r; };
     const said = s => s.split(/\s+/).length >= 6 && /\b(earth|planet|globe)\b/i.test(s) && /\b(evidence|lived|where)\b/i.test(s), BLOCKS = JSON.stringify(['g3-kicker', 'g3-titlerow', 'g3-per', 'g3-ledebox']);
     const now = await first('#/globe3d/0'), link = await first('#/globe3d/252'), turned = await first('#/globe3d/252?v=20,-90,3.2,30');
     ok('phone, a first visit at Today: the line under the title says this is our Earth today and to drag the timeline back 4.6 billion years; the pill says what this is and to tap the globe',
       now.title === 'Today' && now.lede === 'Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.' && now.lede === now.hook && said(now.intro) && /^Tap the globe/.test(now.tryit) && now.hintFoot <= now.timeTop - 4, JSON.stringify(now));
+    // (the judges on a phone, 17 Dec 2026: stars showed through the opener's sentence; “Classic view | The drawn globe” and the bare “12” and “42”
+    //  beside Layers and Life meant nothing to a newcomer)
+    ok('phone, a first visit: the opener’s sentence stands on a quiet dark ground with no blur, and the screen holds no “Classic view | The drawn globe” and no bare numbers beside the tools',
+      [now, link].every(r => r.ground >= 0.9 && r.blur === 'none' && r.alt === 0 && r.counts === 0), JSON.stringify([now, link].map(r => [r.ground, r.blur, r.alt, r.counts])));
     ok('phone, a first visit on a link to another moment: the line is that moment’s own, and the pill says what this is, to drag the timeline and to tap the globe',
       link.title === '252 million years ago' && /^One great land, Pangaea\./.test(link.lede) && link.lede === link.hook && said(link.intro) && /Drag the timeline/.test(link.tryit) && /Tap the globe/.test(link.tryit) && link.hintFoot <= link.timeTop - 4, JSON.stringify(link));
     // (the third link asks for a close view, so there the Earth fills the screen behind the header, as the reader who sent it saw it)

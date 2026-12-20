@@ -658,6 +658,19 @@ builds, passes the checks and has been looked at.
   (on a phone, and on a screen 601–1,199 px wide, where its words would lie on the Earth beside the card). Ages are
   words, never MYA or Myr (`livedWords`, `short` in `GlobeLife.tsx`); no text a reader needs is under 12 px; on touch every pin and “?” has a
   44 px hit area (`button.g3-mk::before`, `.g3-q::after`).
+  **The blind judges' phone list** (20 Dec 2026; four judges shown the 16 Dec live site and the branch unlabelled, their faults fixed one by one,
+  each with its check in check.cjs's “THE JUDGES' PHONE LIST” block): the life list's rows give each animal's dates whole on a line of their own
+  (`.lf-when`) under a key for the strip (`.lf-axis.keyed`, `.lf-key`), and a card with more below fades at its foot (`[data-more]::after`, on
+  `.g3-info` and `.g3-how`; no hover styles on touch); with a card open on a phone the Earth's top, **its sky's haze too**, stays below the
+  title's last line (`size()`: `rpx * ATMO_R`); **a “?” part says which line it explains** (`saidBy(b)` in `GlobeHow.tsx`: the words of the line
+  the “?” sits on, without small print and buttons, one phrase per “?” where a line has several, none for a heading, at most 140 letters;
+  `Q`'s `onOpen(id, said)`, shown as `.g3-asked`: “This explains: …”), and the parts say “the classic view’s map”, never “the atlas map’s”;
+  **no land's or sea's name hangs off the Earth** (`onDisc` in `placeMarks`: a name whose box would cross the disc's edge is moved in along its
+  own line, and hidden only when it could no longer lie across its own point; in the full pass and the carried one; measured on a desktop over
+  24 views each: 13 of 35 names off the disc at 150 Ma, 33 of 96 at 66 Ma, 40 of 105 today, then none); **a phone's landing** holds no “Classic
+  view | The drawn globe” (the two older views are the first lines of “How this globe is made”, `.g3-otherviews`, on every screen; a wide
+  screen keeps the quiet words in the header too) and no bare numbers beside the tools (`.g3-ct` hidden under 600 px; the Life and Layers
+  buttons say their counts in `aria-label` and `title`), and the opener's pill stands on a nearly opaque ground (0.94) with no blur.
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
   thing is there; this says how it looks, the same way every time. 28 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
   desktop and a phone, the whole Earth and close, a place card, the life list, an animal’s card on a phone, the pencil lens, the Earth cut open, the card of “The Earth, then” on a phone, and Today on a small laptop, `DEVICES.laptop`, 1000 × 640), each drawn in headless Chromium and measured

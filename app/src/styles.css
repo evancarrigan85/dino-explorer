@@ -936,7 +936,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
    not a label every screen carries. Until 17 Dec 2026 the sentence stood under the title; the moment's own line stands there now (`.g3-lede`),
    from the first frame, so the header never holds two paragraphs and nothing in it changes at the first touch */
 .g3-hint { position: absolute; left: 50%; bottom: calc(var(--g3-foot, 200px) + 12px); transform: translateX(-50%); margin: 0; width: max-content; max-width: min(560px, calc(100% - 32px));
-  padding: 9px 18px 10px; border-radius: 18px; background: rgba(10, 14, 22, 0.78); border: 1px solid rgba(214, 170, 92, 0.3); text-align: center;
+  padding: 9px 18px 10px; border-radius: 18px; background: rgba(10, 14, 22, 0.94); border: 1px solid rgba(214, 170, 92, 0.3); text-align: center;
   font: 13px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); pointer-events: none; transition: opacity .4s, visibility 0s; text-wrap: balance; }
 .g3-hint .g3-intro { display: block; margin-bottom: 2px; font: 15px/1.35 Georgia, 'Times New Roman', serif; color: #fff4dc; }
 .g3-hint .g3-try { display: block; }
@@ -1163,3 +1163,15 @@ button.lf-you-b:focus-visible { outline: none; }
 .g3-how[data-more]::after { content: ''; display: block; position: sticky; bottom: -8px; height: 40px; margin: -40px -20px -8px; pointer-events: none;
   background: linear-gradient(rgba(12, 16, 24, 0), rgba(12, 16, 24, 0.97) 82%); border-radius: 0 0 15px 15px; }
 @media (max-width: 600px) { .g3-right .g3-how[data-more]::after { bottom: -6px; margin: -40px -14px -6px; } }
+
+/* THE FIRST SCREEN ON A PHONE (the blind judges, 17 Dec 2026). The opener's sentence stands on a quiet dark ground (above: stars had shown
+   through its words; no blur, which iOS Safari can paint as ghosts over WebGL). “Classic view | The drawn globe” mean nothing to a newcomer:
+   on a phone they are in About, as a sentence that says what each is (a wide screen keeps them in the header). The bare numbers beside Layers
+   and Life (“12”, “42”) said nothing of what they count: a phone leaves them out (the panel and the list say them in words), and each button's
+   label says it for a screen reader and on hover */
+.g3-otherviews { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); font: 13.5px/1.45 system-ui, sans-serif; color: rgba(233, 225, 207, 0.86); }
+.g3-otherviews a { color: #f3d79c; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .g3-views .g3-alt { display: none; }
+  .g3-time .g3-tool b.g3-ct { display: none; }
+}

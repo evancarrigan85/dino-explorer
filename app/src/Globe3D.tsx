@@ -1615,6 +1615,16 @@ export function Globe3D() {
       if (m.tx !== tx || m.ty !== ty) { m.tx = tx; m.ty = ty; m.st.transform = `translate(${tx}px, ${ty}px)`; } };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
     let lastR = 0;
+    // (a land's or a sea's name never hangs off the Earth, at rest or while it turns: mid-drag “LAURASIA” had run from the rim out over the stars,
+    //  the judges on a phone, 17 Dec 2026; measured over 24 views of three moments, a third of the names shown had letters off the disc. A name
+    //  near the rim is moved in along its own line by the least that keeps its letters on the disc, and no further than keeps it lying across
+    //  its own point; one that cannot be is not shown. The dots near the rim already keep their names back; a town, the chosen animal and the
+    //  eruptions and impacts keep theirs, rule 5.) Returns the name's left edge, or NaN.
+    const onDisc = (x: number, y0: number, wd: number, ht: number, cx: number, cy: number, R: number) => {
+      const dy = Math.max(cy - y0, y0 + ht - cy), c2 = R * R - dy * dy; if (!(c2 > 0)) return NaN;
+      const c = Math.sqrt(c2), xl = x - wd / 2; if (wd > 2 * c) return NaN;
+      const x0 = Math.min(Math.max(xl, cx - c), cx + c - wd);
+      return Math.abs(x0 - xl) > wd / 2 - 6 ? NaN : x0; };
     // (force: in full whatever has changed; moving: the view is being moved, by a hand, a glide or a turn the page makes)
     const placeMarks = (force = false, moving = false) => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, R = lastR = globeR(h);
@@ -1628,10 +1638,14 @@ export function Globe3D() {
         let mv = 0; for (let i = 0; i < 3; i++) { const q = MQ.copy(MK.ref[i]).project(camera), dd = Math.hypot((q.x + 1) / 2 * w - MK.at[i * 2], (1 - q.y) / 2 * h - MK.at[i * 2 + 1]); mv = Math.max(mv, i ? dd * 2 : dd); }
         full = mv > NAME_JUMP || (MK.n >= NAME_EVERY - 1 && mv > NAME_PX); }
       placeLines(w, h);
+      const c0 = MQ.set(0, 0, 0).project(camera), ecx = (c0.x + 1) / 2 * w, ecy = (1 - c0.y) / 2 * h;   // (the Earth's middle on the screen)
       if (!full) {
         for (const m of marks) { if (!m.vis) continue;
           const facing = MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()); if (facing < 0.15) { seen(m, false); continue; }
-          const q = MQ.copy(m.p).project(camera); stand(m, facing, (q.x + 1) / 2 * w + m.dx, (1 - q.y) / 2 * h - m.h / 2); }
+          const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w, yc = (1 - q.y) / 2 * h - m.h / 2;
+          if (m.pick || m.life) { stand(m, facing, xq + m.dx, yc); continue; }
+          const xf = onDisc(xq, yc, m.w, m.h, ecx, ecy, R - 1); if (xf !== xf) { seen(m, false); continue; }
+          stand(m, facing, xf, yc); }
         MK.n++; MK.part = true; MK.light++; return; }
       const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes);
       for (const m of marks) {
@@ -1653,6 +1667,7 @@ export function Globe3D() {
           // with no room either side, its dot alone
           if (m.pick && m.kind !== 'empire' && !hit(box(x - m.w + 7, m.w))) { x0 = x - m.w + 7; bx = box(x0, m.w); flip = true; } else bare = true; }
         if (bare) { x0 = xa; bx = box(x0, m.dw || 14); }
+        if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) { seen(m, false); continue; } bx = box(x0, m.w); }
         if (hit(bx)) { seen(m, false); continue; }
         if (m.cf !== flip) { m.cf = flip; m.el.classList.toggle('flip', flip); }
         if (m.life || m.kind === 'city') { if (m.cn === bare) { m.cn = !bare; m.el.classList.toggle('named', !bare); } }
@@ -2404,9 +2419,11 @@ export function Globe3D() {
           : <TimeScrub t={t} onScrub={onScrub} marks={dialMarks} lead={play} help={help} truth={truth} onTruth={chooseTruth} />; })()}
       <div className="g3-row"><button className="g3-findbtn g3-inrow g3-tool" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span className="g3-lab">Find</span></button>
         <div className="g3-laywrap" ref={layRef}>
-        <button className="g3-laybtn g3-tool" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)} aria-label={'Layers: ' + layOn + ' of ' + LAYER_WORDS.length + ' shown'}><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 3.6-7 3.6-7-3.6z" /><path d="M3 10.2l7 3.6 7-3.6" /><path d="M3 13.8l7 3.6 7-3.6" /></svg><span className="g3-lab">Layers</span><b className="g3-ct">{layOn}</b></button>
+        <button className="g3-laybtn g3-tool" aria-expanded={layOpen} aria-controls="g3-layers" onClick={() => setLayOpen(o => !o)} aria-label={'Layers: ' + layOn + ' of ' + LAYER_WORDS.length + ' shown'} title={layOn + ' of the ' + LAYER_WORDS.length + ' layers are shown'}><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 3.6-7 3.6-7-3.6z" /><path d="M3 10.2l7 3.6 7-3.6" /><path d="M3 13.8l7 3.6 7-3.6" /></svg><span className="g3-lab">Layers</span><b className="g3-ct">{layOn}</b></button>
         {layOpen && !laySheet && layPanel()}</div>
-      <button onClick={() => { setPick(null); setInfo(null); setLv(v => v.length && v[0].k === 'list' ? [] : [{ k: 'list' }]); }} aria-expanded={!!lv.length && lv[0].k === 'list'} className="g3-lifebtn g3-tool">
+      <button onClick={() => { setPick(null); setInfo(null); setLv(v => v.length && v[0].k === 'list' ? [] : [{ k: 'list' }]); }} aria-expanded={!!lv.length && lv[0].k === 'list'} className="g3-lifebtn g3-tool"
+        aria-label={'Life ' + (t <= 0.00001 ? 'today' : 'then') + (lifeNow != null ? ': ' + lifeNow + ' of this atlas’s animals and plants ' + (t <= 0.00001 ? 'are alive today' : 'lived at this moment') : '')}
+        title={lifeNow != null ? lifeNow + ' of this atlas’s animals and plants ' + (t <= 0.00001 ? 'are alive today' : 'lived at this moment') : undefined}>
         <svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 15.5c0-6 4-10 11-11-.3 7-4.5 11-11 11z" /><path d="M4.5 15.5l6-6" /></svg><span className="g3-lab"><span className="g3-long">Life then</span><span className="g3-short">Life</span></span>{lifeNow != null && <b className="g3-ct">{lifeNow}</b>}</button>
       <button className="g3-surebtn g3-tool" onClick={() => sureOpen ? closeSure() : (setSureOpen(true), setLayOpen(false))} aria-expanded={sureOpen} title="How much of this globe was found, how much worked out from clues, and how much is painted">
         <svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 3a7 7 0 0 1 0 14z" /></svg><span className="g3-lab"><span className="g3-long">How sure are we?</span><span className="g3-short">How sure</span></span></button>
@@ -2444,7 +2461,9 @@ export function Globe3D() {
     </div>}
     {about && <aside className={'g3-card g3-how' + (about === true ? '' : ' part')} aria-live="polite">
       <button className="x" onClick={() => setAbout(false)} aria-label="Close">✕</button>
-      {about === true ? <><h2>How this globe is made</h2>{HOW.map(([id, p], i) => <div key={i} data-how={id}>{p}</div>)}
+      {about === true ? <><h2>How this globe is made</h2>
+        <p className="g3-otherviews">This atlas has two older views of the same evidence: the <a href={CLASSIC}>classic view</a>, a flat map with every list and chart, and <a href={'#/at/' + t}>the drawn globe</a>, with the paintings.</p>
+        {HOW.map(([id, p], i) => <div key={i} data-how={id}>{p}</div>)}
         {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}</>
       : <><span className="g3-kicker">How this globe is made</span><h2>{HOW_TITLE[about]}</h2>
         {asked && <p className="g3-asked">This explains: <q>{asked}</q></p>}
