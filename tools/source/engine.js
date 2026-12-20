@@ -1445,6 +1445,20 @@ void main() {
     if (m < 1) out.push({ s: ICE_PM[ICE_PM.length - 1], w: 1 - m });
     return out;
   }
+  // How far each of a record's great ice sheets reaches from its pole, in degrees (the living globe's “The Earth, then”): the point of its
+  // outline nearest the equator. Only a sheet of a million km² or more counts (North America's, northern Europe's, Greenland's): the ice of a
+  // mountain range is no polar cap, and Patagonia's, a ribbon along the Andes to 28° south, had read as “ice 62° from the South Pole”.
+  // Worked out once for each outline. Approximate, as the outlines are.
+  const SHEET_KM2 = 1e6;
+  const sheetReach = s => {
+    if (s.reach) return s.reach;
+    let n = 0, so = 0;
+    for (const g of (s.geo ? s.geo.geometries : [])) {
+      if (d3.geoArea(g) * 6371 * 6371 < SHEET_KM2) continue;
+      for (const p of g.coordinates[0]) { if (p[1] >= 0) n = Math.max(n, 90 - p[1]); else so = Math.max(so, 90 + p[1]); }
+    }
+    return (s.reach = { n, s: so });
+  };
   let iceP = {};
   // Today's high ground (metres above the sea). Mountains are young, so it is only drawn for the Ice Age and after.
   const RELIEF_LV = typeof RELIEF_PACKED === 'undefined' ? [] : unpackLevels(RELIEF_PACKED);
@@ -4169,6 +4183,15 @@ void main() {
     _markers: () => layers.markers.map(m => ({ key: m.key, dim: !!m.dim, tag: m.tag || null, sites: m.sites.length })),
     shelfRivers: t => { const r = shelfRivers(t, seaLevel(t), iceAt(t)); return r && r.lines.map(g => g.coordinates); },
     underIce: (lat, lon, t) => iceAt(t).reduce((m, x) => Math.max(m, d3.geoContains(x.s.geo, [lon, lat]) ? x.w : 0), 0),
+    /* iceReach(t): how far the ice this map draws reaches from each pole, in degrees (read only; the living globe's “The Earth, then” says it in
+       words and as a figure): s, n the polar caps on land and ss, sn their sea ice (the table ICE, approximate extents); rs, rn the great ice
+       sheets of the records of the last 3.6 million years (a million km² or more), those drawn at half weight or more (0: none; the records
+       hold no Antarctica: the table's southern cap is its ice). */
+    iceReach(t) {
+      const c = ice(t); let rn = 0, rs = 0;
+      for (const x of iceAt(t)) if (x.w >= 0.5) { const q = sheetReach(x.s); rn = Math.max(rn, q.n); rs = Math.max(rs, q.s); }
+      return { s: c.s, n: c.n, ss: c.ss, sn: c.sn, rs, rn };
+    },
     // the plate's scale bar (app.js plateScale): kilometres per CSS pixel across the middle of the map, as drawn now
     kmPerPx() {
       if (!proj || !proj.invert || !W) return null;

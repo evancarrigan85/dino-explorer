@@ -9,6 +9,24 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
 // a moment of the living globe, reached as a reader reaches it: “Take me to…”, whose first offers are the moments (Evan, 15 Dec 2026: “Fix the time
 // controls”; they left the time panel, and beside the title only on a tall wide screen)
 const moment = async (p, label) => { await p.locator('.g3-findbtn:visible').first().click(); await p.locator('.g3-find-it', { hasText: label }).first().click(); };
+// “The Earth, then” and “Your ancestor, then” (GlobeThen.tsx): what their words should say of a moment, worked out here a second time from the
+// exported data (the temperature's curve, the lands' names, the eruptions and impacts, the firsts and lasts, the reader's own line) and from what
+// the engine answers in the page (the sea level, the seas over the continents, how far its ice reaches). The checks hold the page's words to these
+// (the warning is a weather app whose summaries disagreed with their own bars).
+const GJ = require('../src/content/globe.json');
+const thenWant = (t, e) => { const C = GJ.climate, n = C.temp.length - 1, today = t <= 0.00001, i = Math.floor(t), k = t - i;
+  const T = t > n ? null : t < 2.58 ? C.today + 6.1 * e.sl / 125 : (C.temp[i] * (1 - k) + C.temp[Math.min(n, i + 1)] * k) / 10;
+  const d = T == null ? null : T - C.today, deg = d == null ? null : Math.round(Math.abs(d)), same = d != null && Math.abs(d) < 0.75, dir = d > 0 ? 'warmer' : 'colder';
+  const N = Math.max(e.ice.n, e.ice.rn), S = Math.max(e.ice.s, e.ice.rs), seaIce = Math.max(e.ice.sn, e.ice.ss);
+  const sea = t <= 3.6 && !today ? Math.round(e.sl) : null, bare = s => s.replace(/\s*\(.*\)$/, '');
+  return { today, T, d, deg, same, dir, warm: d == null ? null : same ? 'about as warm as today' : 'about ' + deg + ' °C ' + dir + ' than today',
+    ice: N >= 89.5 && S >= 89.5 ? '90°' : N > 0 || S > 0 ? Math.round(Math.max(N, S)) + '°' : seaIce > 0 ? Math.round(seaIce) + '°' : 'None',
+    sea, seas: today ? e.seas0 : sea == null && e.share ? e.share.pct : null, rank: T == null ? null : C.temp.filter(v => v / 10 < T).length / C.temp.length,
+    lands: t > e.maxt ? [] : GJ.labels.filter(l => t <= l[3] && (t > l[4] || l[4] === 0)).map(l => bare(l[0])), sparks: GJ.sparks.filter(s => t <= s.from && t >= s.to).map(s => bare(s.name)),
+    // (the reader's own line: at an edge two spans share, the older one holds)
+    you: GJ.you.spans.find(y => t <= y.from && t >= y.to) }; };
+// (a stretch of time in words, as the card's “for 55 million years”)
+const gapWords = d => { const th = Math.round(d * 1000); return th < 1000 ? th.toLocaleString('en') + ' thousand years' : d >= 1000 ? +(d / 1000).toFixed(1) + ' billion years' : (+(d < 10 ? d.toFixed(1) : Math.round(d))).toLocaleString('en') + ' million years'; };
 const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 // every painting the timeline bar can preview has its small copy (tools/build_thumbs.py), so a finger running past one fetches kilobytes, not a megabyte
 { const want = [...require('../src/content/sites.json').filter(x => x.at && x.painting).map(x => x.painting.f), ...require('../src/content/events.json').filter(e => e.at && e.kind !== 'extinction').map(e => e.f)];
@@ -335,18 +353,22 @@ srv.listen(0, '127.0.0.1', async () => {
         return { top: Math.round((l.h - l.box[3]) / d), bot: Math.round((l.h - l.box[1]) / d), d: Math.round(2 * l.r / d), head: parseFloat(st.getPropertyValue('--g3-top')),
           foot: innerHeight - parseFloat(st.getPropertyValue('--g3-foot')), w: innerWidth }; });
       ok(dev + ': on a phone the Earth fills most of the width, below the title and above the time panel', lay.d >= 0.72 * lay.w && lay.top >= lay.head - 6 && lay.bot <= lay.foot + 6, JSON.stringify(lay)); }
-    // the first screen says what this is, in a sentence, and what to try first (the share eval, 16 Dec 2026: no word said it); the hint goes at the
-    // first touch, key or wheel, and the sentence folds away with it (a first visit's words), so the Earth keeps the screen; neither lies on the
-    // Earth's controls
-    { const seen = () => p.evaluate(() => { const v = e => !!e && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0.5, i = document.querySelector('.g3-when .g3-intro'), h = document.querySelector('.g3-hint');
+    // the first screen says what this is, in a sentence, and what to try first (the share eval, 16 Dec 2026: no word said it). Since 17 Dec 2026
+    // the line under the period is the moment's own (“The Earth, then”), from the first frame, so the sentence that says what this is sits with
+    // the hint in one pill above the time panel: a phone's header holds one paragraph, never two. The pill goes at the first touch, key or wheel
+    // (a first visit's words), so the Earth keeps the screen; the moment's line stays; the pill lies on none of the Earth's controls
+    { const seen = () => p.evaluate(() => { const v = e => !!e && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0.5, i = document.querySelector('.g3-hint .g3-intro'), h = document.querySelector('.g3-hint'), l = document.querySelector('.g3-when .g3-lede');
         const hr = h && h.getBoundingClientRect(), tr = document.querySelector('.g3-time').getBoundingClientRect();
-        return { intro: v(i) ? i.textContent : '', hint: v(h) ? h.textContent : '', above: !!hr && hr.bottom <= tr.top - 4, size: i ? parseFloat(getComputedStyle(i).fontSize) : 0 }; });
+        return { intro: v(i) ? i.textContent : '', hint: v(h) ? h.textContent : '', above: !!hr && hr.bottom <= tr.top - 4, inside: !!hr && hr.left >= 0 && hr.right <= innerWidth, size: i ? parseFloat(getComputedStyle(i).fontSize) : 0,
+          lede: v(l) ? l.textContent : '', prose: document.querySelectorAll('.g3-when p, .g3-when .g3-intro, .g3-when .g3-climrow').length }; });
       const f0 = await seen(); await p.keyboard.press('Shift'); await p.waitForTimeout(700); const f1 = await seen();
       const said = s => s.split(/(?<=[.!?:])\s+/).some(x => x.split(/\s+/).length >= 6 && /\b(earth|planet|globe)\b/i.test(x) && /\b(evidence|lived|where)\b/i.test(x));
-      ok(dev + ': the first screen says what this is in a sentence a child can read, and what to try first; the hint goes at the first key or touch, and the sentence folds away',
-        said(f0.intro) && f0.size >= 13 && /Drag the timeline/.test(f0.hint) && /Tap the globe/.test(f0.hint) && f0.above && !f1.hint && !f1.intro, JSON.stringify({ f0, f1 })); }
+      ok(dev + ': the first screen says what this is in a sentence a child can read, and what to try first, in one pill above the time panel; the pill goes at the first key or touch, and the moment’s own line stays under the period',
+        said(f0.intro) && f0.size >= 13 && /Drag the timeline/.test(f0.hint) && /Tap the globe/.test(f0.hint) && f0.above && f0.inside && !f1.hint && !f1.intro
+          && /warmer than today/.test(f0.lede) && f1.lede === f0.lede && f0.prose === 0, JSON.stringify({ f0, f1 })); }
     // the time panel is three rows (Evan, 15 Dec 2026: “Fix the time controls”): the bar with ▶ and its “?”, the chapters, and one row of buttons;
-    // the moments sit beside the title only on a tall wide screen, and are always the first thing “Take me to…” offers
+    // the moments are always the first thing “Take me to…” offers, and sit beside the title on no screen (17 Dec 2026: the moment's own line took
+    // their place under the title; they repeated the bar's marks and these first offers)
     { const tp = await p.evaluate(() => ({ h: Math.round(document.querySelector('.g3-time').getBoundingClientRect().height), side: document.querySelectorAll('.g3-moments').length,
         rows: new Set([...document.querySelectorAll('.g3-time button')].filter(b => b.offsetParent).map(b => Math.round(b.getBoundingClientRect().top / 8))).size }));
       await p.locator('.g3-findbtn:visible').first().click(); await p.waitForTimeout(200);
@@ -469,13 +491,15 @@ srv.listen(0, '127.0.0.1', async () => {
         for (const e of document.querySelectorAll('.g3-when, .g3-moments.g3-side')) { const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
           for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim() || getComputedStyle(n.parentElement).visibility === 'hidden') continue; rg.selectNodeContents(n); Lc = Math.max(Lc, rg.getBoundingClientRect().right - x0); } }
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, timeHidden: ts.opacity === '0' && ts.pointerEvents === 'none' && ts.visibility === 'hidden', off: window.__globe3d.offset(),
-          want: Math.round(innerWidth / 2 - (Lc + document.querySelector('.g3-right').offsetLeft - 16) / 2), intro: getComputedStyle(document.querySelector('.g3-intro')).visibility }; });
+          want: Math.round(innerWidth / 2 - (Lc + document.querySelector('.g3-right').offsetLeft - 16) / 2), intro: getComputedStyle(document.querySelector('.g3-intro')).visibility,
+          // (the moment's line under the period steps aside beside a card on a narrow desktop, and on a phone: its words are not there to be counted)
+          lede: (b => b.display === 'none' ? 'none' : b.visibility)(getComputedStyle(document.querySelector('.g3-ledebox'))) }; });
       if (mob) { await p.click('.g3-grip'); await p.waitForTimeout(300); sh.up = Math.round(await p.evaluate(() => document.querySelector('.g3-right').getBoundingClientRect().top)); }
       await p.locator('.g3-info.lf > .x').first().click(); await p.waitForTimeout(800);
       sh.back = await p.evaluate(() => getComputedStyle(document.querySelector('.g3-time')).opacity === '1' && !document.querySelector('.g3.carded')); sh.off1 = await p.evaluate(() => window.__globe3d.offset());
       ok(dev + (mob ? ': an open card takes the time panel’s place at the bottom, its handle raises it, and closing it brings the time panel back'
-        : ': with a card open the globe moves out from under it, midway between the title’s words and the card (the opener, folded away, not counted), and back when it closes'), mob ? sh.timeHidden && sh.bottom > sh.h - 30 && sh.top > sh.h * 0.45 && sh.up < sh.h * 0.2 && sh.back
-        : !sh.timeHidden && sh.off > off0 + 20 && sh.intro === 'hidden' && Math.abs(sh.off - Math.max(off0, sh.want)) <= 2 && sh.off1 === off0 && sh.back, JSON.stringify({ off0, ...sh })); }
+        : ': with a card open the globe moves out from under it, midway between the title’s words and the card (the first visit’s words, gone, and the moment’s line, stepped aside, not counted), and back when it closes'), mob ? sh.timeHidden && sh.bottom > sh.h - 30 && sh.top > sh.h * 0.45 && sh.up < sh.h * 0.2 && sh.back && sh.lede === 'none'
+        : !sh.timeHidden && sh.off > off0 + 20 && sh.intro === 'hidden' && sh.lede === 'hidden' && Math.abs(sh.off - Math.max(off0, sh.want)) <= 2 && sh.off1 === off0 && sh.back, JSON.stringify({ off0, ...sh })); }
     // speed: the sphere's corners are shared (each height read once a corner), and nothing is drawn while nothing moves
     { await p.waitForTimeout(2500); const a = await p.evaluate(() => window.__globe3d.perf()); await p.waitForTimeout(1500); const c = await p.evaluate(() => window.__globe3d.perf());
       ok(dev + ': the living globe shares its sphere’s corners and draws no frames while nothing moves', a.verts < a.tris && c.frames === a.frames && c.frames > 0, JSON.stringify({ verts: a.verts, tris: a.tris, frames: [a.frames, c.frames], idle: c.idle })); }
@@ -857,14 +881,16 @@ srv.listen(0, '127.0.0.1', async () => {
       // the time dial (the zooming one, a tap away): the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       await p.click('.ts-main > .g3-q'); await p.locator('.g3-howbtns button', { hasText: 'The zooming dial' }).click(); await p.waitForTimeout(400);
       const dial = p.locator('.td-cv'), db = await dial.boundingBox(), sc0 = await p.locator('.td-scale').innerText();
-      // the climate of the moment, under the period: 21,000 years ago much colder with the sea far down; 66 million years ago a little warmer, with seas on
-      // the continents; its card charts the temperature through 540 million years and gives the papers for each part
+      // the climate of the moment, in the line under the period (“The Earth, then”; until 17 Dec 2026 the climate line): 21,000 years ago much colder
+      // with the sea far down; 66 million years ago a little warmer, with seas on the continents; its card charts the temperature through 540
+      // million years and gives the papers for each part
+      const ledeNow = () => p.evaluate(() => (document.querySelector('.g3-lede')?.textContent || '').replace(/\u00a0/g, ' '));
       await moment(p, 'The Ice Age');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0.021, null, { timeout: 240000 }).catch(() => {});
-      await p.waitForFunction(() => /°C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ci = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''); await p.evaluate(() => document.querySelector('.g3-clim')?.click()); await p.waitForTimeout(300);
-      const cic = await p.locator('.g3-climcard').innerText().catch(() => '');
-      ok('the living globe: 21,000 years ago the climate line says about 6° colder than today and the sea about 130 m lower, and its card says why and how we know',
-        /About 8 °C, 6° colder than today/.test(ci) && /the sea 13\d m lower/.test(ci) && /dry ground/.test(cic) && /worked out from the sea level/.test(cic) && /Scotese/.test(cic) && /Lambeck/.test(cic), ci + ' | ' + cic.slice(0, 200));
+      await p.waitForFunction(() => /°C/.test(document.querySelector('.g3-lede')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ci = await ledeNow(); await p.evaluate(() => document.querySelector('.g3-lede')?.click()); await p.waitForTimeout(300);
+      const cic = (await p.locator('.g3-then').innerText().catch(() => '')).replace(/\u00a0/g, ' ');
+      ok('the living globe: 21,000 years ago the line under the period says about 6 °C colder than today, the sea about 130 m lower and great northern ice sheets drawn, and its card says why and how we know',
+        /About 6 °C colder than today/.test(ci) && /The sea stands 13\d m lower/.test(ci) && /the map draws great northern ice sheets/.test(ci) && /−13\d m/.test(cic) && /dry ground/.test(cic) && /worked out from the sea level/.test(cic) && /Scotese/.test(cic) && /Lambeck/.test(cic), ci + ' | ' + cic.slice(0, 200));
       // the ice sheets' painted height (the profile of an ice sheet on its bed): the North American ice about 4 km at its middle, the European about 3;
       // with the ice switched off it is gone, and today none is painted (today's ice keeps the maps' heights)
       const ic = await p.evaluate(() => window.__globe3d.ice());
@@ -880,12 +906,12 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe 21,000 years ago: West Siberia, where the vegetation map has lakes held back by ice, takes the plants around them, not today’s forest', wsib.every((a) => a > 200), JSON.stringify(wsib));
       await moment(p, 'The asteroid');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
-      await p.waitForFunction(() => /16 °C/.test(document.querySelector('.g3-clim')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await p.evaluate(() => document.querySelector('.g3-clim')?.textContent || ''), cac = await p.locator('.g3-climcard').innerText().catch(() => '');
-      const chart = await p.evaluate(() => { const q = document.querySelector('.g3-tc path'), c = document.querySelector('.g3-tc circle'); return { n: q ? q.getAttribute('d').split('L').length : 0, dot: !!c }; });
-      ok('the living globe: 66 million years ago the climate line and its open card follow the time: a little warmer than today, seas over a fifth of the continents, the curve charted with the moment marked',
-        /About 16 °C, 1° warmer than today/.test(ca) && /seas over 2\d% of the continents/.test(ca) && /66 million years ago/.test(cac) && /drowned edges/.test(cac) && /Kocsis/.test(cac) && chart.n > 500 && chart.dot,
+      await p.waitForFunction(() => /66 million/.test(document.querySelector('.g3-then .th-eyebrow')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); const ca = await ledeNow(), cac = (await p.locator('.g3-then').innerText().catch(() => '')).replace(/\u00a0/g, ' ');
+      const chart = await p.evaluate(() => { const q = document.querySelector('.g3-tc path'), c = document.querySelector('.g3-tc circle'); return { n: q ? q.getAttribute('d').split('L').length : 0, dot: !!c, seas: document.querySelector('.g3-then .th-fig[data-k="seas"] b')?.textContent || '' }; });
+      ok('the living globe: 66 million years ago the line under the period and its open card follow the time: a little warmer than today, the impact named, seas over a fifth of the continents, the curve charted with the moment marked',
+        /About 1 °C warmer than today/.test(ca) && /The Chicxulub impact happens about now/.test(ca) && /^2\d%$/.test(chart.seas) && /about 16 °C on average/.test(cac) && /66 million years ago/i.test(cac) && /drowned edges/.test(cac) && /Kocsis/.test(cac) && chart.n > 500 && chart.dot,
         ca + ' | ' + JSON.stringify(chart) + ' | ' + cac.slice(0, 160));
-      await p.locator('.g3-climcard .x').click().catch(() => {});
+      await p.locator('.g3-then .x').click().catch(() => {});
       await p.mouse.move(db.x + db.width / 2, db.y + 58); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(db.x + db.width / 2 + i * 15, db.y + 58); await p.mouse.up();
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() > 66, null, { timeout: 240000 }).catch(() => {});
       const dragged = await p.evaluate(() => window.__globe3d.t());
@@ -899,12 +925,18 @@ srv.listen(0, '127.0.0.1', async () => {
       // before the elevation maps: the plate model's land, flat; the Snowball Earths whole; before 1,800 million years ago only the sea, and words
       await moment(p, 'Snowball Earth');
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 700, null, { timeout: 240000 }).catch(() => {});
-      const sb = await p.evaluate(() => ({ pr: window.__globe3d.probe(), m: window.__globe3d.marks() })), note = await p.locator('.g3-note').innerText().catch(() => '');
+      const sb = await p.evaluate(() => ({ pr: window.__globe3d.probe(), m: window.__globe3d.marks() })), note = await ledeNow();   // (the line under the period says it now: the note it had stood in was one more line of the header)
       ok('the living globe: 700 million years ago, Snowball Earth: lit and white, the plate model’s land named, and the page says the land is drawn flat', sb.pr.lit > 0.12 && sb.pr.rgb && Math.min(...sb.pr.rgb) > 95
         && sb.m.names.includes('Laurentia') && /drawn flat/.test(note), JSON.stringify({ pr: sb.pr, names: sb.m.names, note }));
       await p.goto(url + '#/globe3d/3000'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 3000, null, { timeout: 240000 }).catch(() => {});
-      const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks());
-      ok('the living globe: 3,000 million years ago it says nobody knows where the land was, and draws no land or names', /Nobody knows where the land was/.test(bn) && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), bn);
+      // (the line under the period says no one knows; the words on the Earth say what is drawn and from when a map exists, once, not the same again;
+      //  they lie on the Earth's middle, wherever it sits on the screen)
+      const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks()), l3 = await ledeNow();
+      const b3 = await p.evaluate(() => { const r = document.querySelector('.g3-banner').getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio;
+        return { bx: Math.round((r.left + r.right) / 2), by: Math.round((r.top + r.bottom) / 2), ex: Math.round((g.box[0] + g.box[2]) / 2 / d), ey: Math.round((g.h - (g.box[1] + g.box[3]) / 2) / d) }; });
+      ok('the living globe: 3,000 million years ago the line under the period says no one knows where the land was, the words on the Earth’s middle say the globe shows only the sea and when the oldest map begins, and it draws no land or names',
+        /^No one knows where the land was this far back\.$/.test(l3) && /The globe shows only the sea/.test(bn) && /oldest map of the continents begins 1\.8 billion years ago/.test(bn) && !/knows where the land was/i.test(bn)
+          && Math.abs(b3.bx - b3.ex) <= 12 && Math.abs(b3.by - b3.ey) <= 12 && !m3.names.length && /Mesoarchean/.test(await p.locator('.g3-per').innerText()), JSON.stringify({ l3, bn, b3 }));
       // the seams of a squeezed range: going back, the plate model's rigid blocks part over Tibet (squeezed shorter since); the gap is filled from
       // the high ground either side, never where its sides draw apart on the way to today (a young sea: the Gulf of Aden 5 million years ago)
       await p.goto(url + '#/globe3d/15'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 15, null, { timeout: 240000 }).catch(() => {});
@@ -1449,6 +1481,213 @@ srv.listen(0, '127.0.0.1', async () => {
       const B3 = await p.waitForFunction(() => { const q = window.__globe3d.beside(); return q && !q.set && !q.editing && q; }, null, { timeout: 10000 }).then(h => h.jsonValue(), () => null);
       ok(dev + ': the field left empty gives the ten-year-old back and the device forgets the number', !!B3 && B3.cm === 140 && B3.kept === null && B3.who === 'a ten-year-old, about 140 cm' && /nine ten-year-olds/.test(B3.says), JSON.stringify(B3 && { cm: B3.cm, kept: B3.kept, says: B3.says }));
       p.off('request', onReq); await p.locator('.lf-card .x').click().catch(() => {}); await p.waitForTimeout(300); }
+    // “THE EARTH, THEN” AND “YOUR ANCESTOR, THEN” (GlobeThen.tsx; Evan, 17 Dec 2026, of an app that says its moment in a headline, a sentence and
+    // three figures: “consider some features Google earth has or even apps like this one”). The line under the period says the moment in words, and
+    // opens a card: a paragraph, at most three figures, what was already here, not yet and gone, and the temperature's curve with a sentence that
+    // reads it. Every word is a template filled from the atlas's own numbers, so at twelve fixed moments and at every plate each number is worked
+    // out again here (thenWant) and the words are held to it
+    if (ready) {
+      const TS = [0, 0.02, 3, 66.1, 150, 252, 300, 445, 540, 700, 1000, 2000], sp = s => String(s == null ? '' : s).replace(/\u00a0/g, ' '), words = s => (s.match(/\S+/g) || []).length;
+      const PL = [...new Set([...require('../src/content/events.json'), ...require('../src/content/sites.json')].map(x => +x.t).filter(x => x > 0 && !TS.includes(x)))];
+      await p.goto(url + '#/globe3d/150');
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 150 && !!(window.__globe3d.then(150).you || {}).shown, null, { timeout: 240000 }).catch(() => {});
+      const got = await p.evaluate(ts => { const W = window.WorldMap, any = W.seaShare(100);
+        return ts.map(t => ({ t, th: window.__globe3d.then(t), e: { sl: W.seaLevel(t), share: W.seaShare(t), ice: W.iceReach(t), ice0: W.iceReach(0), seas0: any ? any.today : null, maxt: W.MAXT } })); }, [...TS, ...PL]);
+      const bad = { words: [], warmth: [], sea: [], ice: [], land: [], event: [], read: [], bold: [], stage: [], you: [] }, esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const LANDS = [...new Set(GJ.labels.map(l => l[0].replace(/\s*\(.*\)$/, '')))], SPARKS = [...new Set(GJ.sparks.map(s => s.name.replace(/\s*\(.*\)$/, '')))], T0 = GJ.climate.today;
+      for (const { t, th, e } of got) { const w = thenWant(t, e), lede = sp(th.lede), para = sp(th.para), at = t + ': ', both = lede + ' ' + para;
+        const figs = th.figs.map(f => ({ k: f.k, num: sp(f.num), line: sp(f.line), today: sp(f.today) })), fig = k => figs.find(f => f.k === k), all = [both, ...figs.map(f => f.num + ' ' + f.line + ' ' + f.today)].join(' ');
+        // a line of at most 20 words, a paragraph of at most 60, at most three figures
+        if (words(lede) > 20 || words(para) > 60 || words(lede) !== th.ledeWords || words(para) !== th.paraWords || figs.length > 3) bad.words.push(at + [words(lede), words(para), figs.length].join('/'));
+        // warmth against today, from the curve (inside the Ice Age from the sea level); no temperature where the record has none
+        const fw = fig('warmth');
+        if (w.T == null) { if (/°C/.test(all) || fw || !/gives no temperature/.test(th.read)) bad.warmth.push(at + 'a temperature where the record has none'); }
+        else if (w.today) { if (!fw || fw.num !== T0 + ' °C' || !para.includes('about ' + T0 + ' °C')) bad.warmth.push(at + JSON.stringify(fw)); }
+        else { const num = w.same ? '0 °C' : (w.d > 0 ? '+' : '−') + w.deg + ' °C';
+          if (!fw || fw.num !== num || !fw.today.includes(T0 + ' °C') || (!w.same && !fw.line.includes('about ' + Math.round(w.T) + ' °C on average')) || !lede.toLowerCase().includes(w.warm.toLowerCase())
+            || !para.includes(w.same ? 'about as warm as today' : 'about ' + w.deg + ' °C ' + w.dir + ' than today')) bad.warmth.push(at + [num, w.warm, fw && fw.num, lede].join(' ~ ')); }
+        // the sea level of the last 3.6 million years, else the share of the continents under the sea, each with today's beside it
+        const fl = fig('sea'), fz = fig('seas');
+        if (w.sea != null) { const a = Math.abs(w.sea), dir = w.sea < 0 ? 'lower' : 'higher';
+          if (!fl || fz || fl.num !== (w.sea > 0 ? '+' : w.sea < 0 ? '−' : '') + a + ' m' || (a >= 10 && !lede.includes('The sea stands ' + a + ' m ' + dir)) || (a >= 5 && !para.includes(a + ' m ' + dir + ' than today'))
+            || (a < 5 && /\d m (lower|higher)/.test(both))) bad.sea.push(at + [w.sea, fl && fl.num, lede].join(' ~ ')); }
+        else if (w.seas != null) { if (fl || !fz || fz.num !== Math.round(w.seas) + '%' || (!w.today && !fz.today.includes('about ' + Math.round(e.share.today) + '%'))) bad.sea.push(at + [w.seas, JSON.stringify(fz)].join(' ~ ')); }
+        else if (fl || fz) bad.sea.push(at + 'a figure for the sea with no record behind it');
+        // the ice as the map draws it: the figure is the engine's reach, and no sentence speaks of ice but as what the map draws
+        const fi = fig('ice'), iceSaid = (both.match(/\bice\b/g) || []).length, iceDrawn = (both.match(/the map draws [^.;]*?\bice\b/gi) || []).length;
+        if ((t > e.maxt ? figs.length > 0 : !fi || fi.num !== w.ice) || iceSaid !== iceDrawn || (w.ice === 'None' && iceSaid && !/the map draws no ice caps/i.test(both)) || (w.ice !== 'None' && /no ice/i.test(both)))
+          bad.ice.push(at + [w.ice, fi && fi.num, iceSaid, iceDrawn].join(' ~ '));
+        // the lands: only names lettered on the globe at that age; drawn flat, and said so, before the elevation maps begin; none before the oldest map
+        const said = LANDS.filter(n => new RegExp('\\b' + esc(n) + '\\b').test(both));
+        if (t > e.maxt ? lede !== 'No one knows where the land was this far back.' || said.length > 0 || !/oldest map of the continents begins 1\.8 billion years ago/.test(para)
+          : said.some(n => !w.lands.includes(n)) || th.raw.land.names.some(n => !w.lands.includes(n)) || (t > 540 && !(/drawn flat/.test(lede) && /drawn flat/.test(para))) || (t <= 540 && /drawn flat/.test(both)))
+          bad.land.push(at + [said.join(','), w.lands.join(',')].join(' ~ '));
+        // the eruption or impact of the moment, by its name on the globe, and none where the data has none
+        const ev = SPARKS.filter(n => both.includes(n));
+        if (w.today || t > e.maxt || !w.sparks.length ? ev.length > 0 : !(ev.length >= 1 && ev.every(n => w.sparks.includes(n)) && lede.includes(ev[0]) && para.includes(ev[0]))) bad.event.push(at + [ev.join(','), w.sparks.join(',')].join(' ~ '));
+        // the sentence that reads the curve, counted from the curve
+        const k = w.rank == null ? 0 : Math.round(w.rank * 10), rd = w.rank == null ? 'The record of Earth’s warmth stops ' + (GJ.climate.temp.length - 1) + ' million years ago.' : w.rank >= 0.95 ? 'Warmer than almost every moment'
+          : w.rank <= 0.05 ? 'Colder than almost every moment' : k === 5 ? 'Near the middle: warmer than about half the moments' : k > 5 ? 'Warmer than about ' + k + ' in 10 moments' : 'Colder than about ' + (10 - k) + ' in 10 moments';
+        if (!th.read.startsWith(rd) || (w.rank != null && !th.read.endsWith('of the last ' + (GJ.climate.temp.length - 1) + ' million years.'))) bad.read.push(at + th.read + ' ~ ' + rd);
+        // every bold value opens how it is known: its “?” part, the eruption's own card, or the card that stands in for the ancestor
+        if (!th.bold.length || !th.bold.every(v => (v.how || v.spark || v.you) && para.includes(sp(v.v)))) bad.bold.push(at + JSON.stringify(th.bold));
+        // already here, not yet, gone: the nearest few of the guardrails' firsts and lasts, each with its distance in time
+        const F = GJ.firsts, near = d => d < Math.max(t * 0.02, 0.001), want = {
+          here: F.filter(f => f.first != null && f.first >= t).sort((a, b) => a.first - b.first).slice(0, 3).map(f => [f.id, near(f.first - t) ? 'just appearing' : 'for ' + gapWords(f.first - t)]),
+          yet: F.filter(f => f.first != null && f.first < t).sort((a, b) => b.first - a.first).slice(0, 2).map(f => [f.id, 'in ' + gapWords(t - f.first)]),
+          gone: F.filter(f => f.last != null && f.last > t).sort((a, b) => a.last - b.last).slice(0, 2).map(f => [f.id, near(f.last - t) ? 'just gone' : 'for ' + gapWords(f.last - t)]) };
+        const have = { here: th.stage.here.map(r => [r.id, r.say]), yet: th.stage.yet.map(r => [r.id, r.say]), gone: th.stage.gone.map(r => [r.id, r.say]) };
+        if (JSON.stringify(want) !== JSON.stringify(have)) bad.stage.push(at + JSON.stringify(have) + ' ~ ' + JSON.stringify(want));
+        // the reader's own line closes the paragraph (not at Today, where the reader is): the span's words, and for a stand-in that it is a cousin, with its own age
+        const u = th.you, y = w.you;
+        if (w.today ? u : !u || u.what !== y.what || u.id !== y.id || u.from !== y.from || u.to !== y.to || !para.endsWith(': ' + y.what + '.') || !/^Your ancestors? then$/.test(u.lead)
+          || (y.id ? !/close cousin|not the ancestor/.test(u.shown || '') || (u.alive === false && !/It lived (about )?[\d.,–]+ (million|thousand)? ?years ago\./.test(u.shown)) : u.shown != null)) bad.you.push(at + JSON.stringify(u)); }
+      const no = (name, list) => ok(dev + ': the Earth, then: ' + name, got.length >= 12 && !list.length, list.slice(0, 4).join(' | '));
+      no('at twelve fixed moments and every plate the line is at most 20 words, the paragraph at most 60, with at most three figures', bad.words);
+      no('the warmth in the line, the paragraph and the figure is the curve’s own, against today’s; before 540 million years ago no temperature is given', bad.warmth);
+      no('the sea level (the last 3.6 million years) or the seas over the continents is the engine’s own figure, with today’s beside it', bad.sea);
+      no('the ice figure is how far the engine’s ice reaches, and ice is only ever spoken of as what the map draws', bad.ice);
+      no('the lands named are the ones lettered on the globe at that age; drawn flat is said before 540 million years ago, and no land before the oldest map', bad.land);
+      no('the eruption or impact of the moment is named, and none where the data has none', bad.event);
+      no('the sentence that reads the temperature’s curve is counted from the curve', bad.read);
+      no('every bold value in the paragraph opens how it is known', bad.bold);
+      no('already here, not yet and gone are the nearest firsts and lasts of the guardrails, each with its distance in time', bad.stage);
+      no('your ancestor closes the paragraph with its span’s words; a stand-in is called a close cousin, and gives its own age when it lived at another time', bad.you);
+      // the reader's own line: every moment of Earth's history lies in exactly one span (at a shared edge the older span holds), with no gap; the page
+      // answers the same at every edge and either side of it; every stand-in is a card of this atlas (a human-family card for the human family)
+      { const S = GJ.you.spans, edges = [...new Set(S.flatMap(y => [y.from, y.to]))], life = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'life.json'), 'utf8'));
+        const probes = [...edges, ...edges.map(x => x + 1e-4), ...edges.map(x => x - 1e-4), ...Array.from({ length: 46 }, (_, i) => i * 100 + 33)].filter(x => x >= 0 && x <= 4567);
+        const one = probes.filter(t => S.filter(y => t >= y.to && (t < y.from || (y === S[0] && t === y.from))).length !== 1), joined = S.every((y, i) => y.from === (i ? S[i - 1].to : 4567) && y.from > y.to) && S[S.length - 1].to === 0;
+        const page = await p.evaluate(ts => ts.map(t => { const u = window.__globe3d.then(t).you; return u ? u.from : null; }), probes.filter(t => t > 0.001));
+        const differ = probes.filter(t => t > 0.001).filter((t, i) => page[i] !== S.find(y => t <= y.from && t >= y.to).from);
+        const cards = S.map(y => y.id ? life.find(x => x.id === y.id) : null), lost = S.filter((y, i) => y.id && !cards[i]).map(y => y.id), early = S.filter(y => !y.id);
+        ok(dev + ': your ancestor: every moment from today to 4,567 million years ago lies in exactly one span of the line (the older span holds a shared edge), and the page answers so',
+          S.length > 20 && joined && !one.length && !differ.length, JSON.stringify({ n: S.length, joined, one, differ }));
+        ok(dev + ': your ancestor: every stand-in is a card of this atlas; only the three oldest spans, before 600 million years ago, have none; the line has its papers',
+          !lost.length && early.length === 3 && early.every(y => y.to >= 600) && GJ.you.papers.length > 0 && GJ.you.papers.every(r => r.d && r.y), JSON.stringify({ lost, early: early.map(y => y.from) })); }
+      // the eyeroll test reads every sentence the templates make (tools/eyeroll.mjs read()): the classic mistakes, and the guardrails at each moment
+      // (nothing named before its first, no group after its last); “Not yet” and “Gone” say what is not there, so they are read for mistakes only
+      { const { read } = await import(require('url').pathToFileURL(path.join(__dirname, '..', '..', 'tools', 'eyeroll.mjs')).href), list = [];
+        for (const { t, th } of got) { const para = sp(th.para), cut = para.search(/Your ancestors? then: /);
+          list.push({ where: t + ' line', text: sp(th.lede), t }, { where: t + ' paragraph', text: cut < 0 ? para : para.slice(0, cut), t }, { where: t + ' figures', text: th.figs.map(f => sp(f.label + ': ' + f.num + ' ' + f.line + ' ' + f.today)).join('\n'), t },
+            { where: t + ' already here', text: th.stage.here.map(r => r.name + ', ' + r.say + '.').join('\n'), t }, { where: t + ' not yet, gone, the curve', text: [...th.stage.yet, ...th.stage.gone].map(r => r.name + ', ' + r.say + '.').join('\n') + '\n' + th.read });
+          if (th.you) list.push({ where: t + ' ancestor', text: th.you.lead + ': ' + th.you.what + '.', t, line: true }, { where: t + ' stand-in', text: th.you.shown || '' }); }
+        for (const y of GJ.you.spans) list.push({ where: 'span from ' + y.from, text: y.what + '.', t: y.from, line: true }, { where: 'span to ' + y.to, text: y.what + '.', t: y.to, line: true }, { where: 'span ' + y.from + '–' + y.to, text: y.text });
+        const hits = read(list), trap = read([{ where: 'x', text: 'The dinosaurs died out.' }, { where: 'x', text: 'Tiktaalik is the ancestor of all land animals.' }, { where: 'x', text: 'Grass covers the plain.', t: 150 }, { where: 'x', text: 'A small furry mammal.', t: 300, line: true },
+          { where: 'x', text: 'An early proto-mammal, lizard-shaped.', t: 330, line: true }, { where: 'x', text: 'The map draws no ice caps.', t: 150 }]);
+        ok(dev + ': the eyeroll test reads every sentence the templates make, at the twelve moments, every plate and every span of the reader’s line: no classic mistake, nothing before its first, no group after its last',
+          list.length > 150 && !hits.length && trap.length === 4, JSON.stringify({ n: list.length, hits: hits.slice(0, 4), trap: trap.map(h => h.rule) })); }
+      // on the screen: the line under the period is the moment's own, and the header holds nothing else in prose (the climate line and the opener's
+      // paragraph are gone from it); on a phone it stays in its three lines' room, above the Earth
+      const head = await p.evaluate(() => { const l = document.querySelector('.g3-lede'), r = e => e.getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio, lr = r(l.querySelector('.g3-lede-t'));
+        return { lede: l.textContent, hook: window.__globe3d.then().lede, under: r(l).top >= r(document.querySelector('.g3-per')).bottom - 2, lines: Math.round(lr.height / parseFloat(getComputedStyle(l).lineHeight)), foot: Math.round(lr.bottom),
+          right: Math.round(lr.right), w: innerWidth, earthTop: Math.round((g.h - g.box[3]) / d), other: document.querySelectorAll('.g3-when p, .g3-when .g3-climrow, .g3-when .g3-intro, .g3-head .g3-moments').length,
+          size: parseFloat(getComputedStyle(l).fontSize), tall: Math.round(r(l).height), label: l.getAttribute('aria-label') || '' }; });
+      ok(dev + ': the line under the period is the moment in words, a button that opens “The Earth, then”; the header holds no other prose' + (mob ? ', and on a phone it keeps to three lines, above the Earth' : ''),
+        head.lede === head.hook && sp(head.lede) === 'Two great lands, Laurasia and Gondwana. About 6 °C warmer than today; the map draws no ice caps.' && head.under && head.other === 0 && head.size >= 13 && head.right <= head.w - 8
+          && /Open The Earth, then/.test(head.label) && (!mob || (head.lines <= 3 && head.foot <= head.earthTop && head.tall >= 44)), JSON.stringify(head));
+      // the card: an eyebrow and a headline, the paragraph with its bold values, the figures between hairlines, the three lists, the curve and its sentence;
+      // each is the hook's own words, so nothing on the card can differ from what was checked above
+      await p.click('.g3-lede'); await p.waitForSelector('.g3-then', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(500);
+      const card = await p.evaluate(() => { const c = document.querySelector('.g3-then'); if (!c) return null; const q = s => [...c.querySelectorAll(s)], tx = e => e ? e.textContent : '', th = window.__globe3d.then(), box = document.querySelector('.g3-ledebox'), bs = getComputedStyle(box);
+        return { eyebrow: tx(c.querySelector('.th-eyebrow')), head: tx(c.querySelector('.th-head')), para: tx(c.querySelector('.th-para')) === th.para, bold: q('.th-para .th-v').map(e => [e.textContent, e.dataset.opens, e.getAttribute('role'), e.tabIndex]), nBold: th.bold.length,
+          figs: JSON.stringify(q('.th-fig').map(f => [f.dataset.k, tx(f.querySelector('b')), tx(f.querySelector('.th-line')), tx(f.querySelector('.th-today'))])) === JSON.stringify(th.figs.map(f => [f.k, f.num, f.line, f.today])), nFigs: q('.th-fig').length,
+          figQ: q('.th-fig').every(f => !!f.querySelector('.g3-q')), serif: /Georgia/.test(getComputedStyle(c.querySelector('.th-fig b')).fontFamily) && /Georgia/.test(getComputedStyle(c.querySelector('.th-head')).fontFamily),
+          groups: q('.th-grp').map(g => [tx(g.querySelector('h3')), [...g.querySelectorAll('.th-n')].map(tx).join('|')]), stage: [th.stage.here, th.stage.yet, th.stage.gone].map(l => l.map(r => r.name).join('|')),
+          read: tx(c.querySelector('.th-read')) === th.read, chart: { n: (c.querySelector('.g3-tc path')?.getAttribute('d') || '').split('L').length, dot: !!c.querySelector('.g3-tc circle') }, rule: /moves only with a new paper/.test(tx(c)),
+          papers: q('.src a[href^="https://doi.org/"]').length, expanded: document.querySelector('.g3-lede').getAttribute('aria-expanded'), ledeAside: bs.display === 'none' || bs.visibility === 'hidden', small: Math.min(...q('p, span, button:not(.g3-q):not(.x), h3').filter(e => e.offsetParent && tx(e).trim()).map(e => parseFloat(getComputedStyle(e).fontSize))) }; });
+      ok(dev + ': the card opens from the line: the period and the time in an eyebrow, a serif headline, the paragraph and the figures as checked, each bold value a button with what it opens, each figure with its “?”',
+        card && card.eyebrow === 'Jurassic · 150 million years ago' && /^The Earth, then/.test(card.head) && card.para && card.bold.length === card.nBold && card.bold.length >= 4 && card.bold.every(v => v[1] && v[2] === 'button' && v[3] === 0)
+          && card.figs && card.nFigs === 3 && card.figQ && card.serif && card.expanded === 'true' && card.small >= 12, JSON.stringify(card));
+      ok(dev + ': the card lists what was already here, not yet and gone, says a date moves only with a new paper, and charts the temperature with the moment marked under the sentence that reads it',
+        card && JSON.stringify(card.groups.map(g => g[0])) === JSON.stringify(['Already here', 'Not yet', 'Gone']) && JSON.stringify(card.groups.map(g => g[1])) === JSON.stringify(card.stage) && /Birds/.test(card.stage[0]) && /Flowering plants/.test(card.stage[1])
+          && card.rule && card.read && card.chart.n > 500 && card.chart.dot && card.papers >= 2, JSON.stringify(card && [card.groups, card.stage, card.chart, card.papers]));
+      ok(dev + (mob ? ': on a phone the line steps aside while a card is open' : ': on a narrow desktop the line steps aside while a card is open, so no words lie on the Earth beside the card'), card && card.ledeAside, JSON.stringify(card && card.ledeAside));
+      // a bold value opens its “?” part with the papers; a name in the lists opens its paper; then the card is back
+      { await p.locator('.th-para .th-v[data-opens="climate"]').first().click(); await p.waitForTimeout(300);
+        const part = await p.locator('.g3-how.part').innerText().catch(() => ''); await p.locator('.g3-how.part .x').click().catch(() => {}); await p.waitForTimeout(200);
+        await p.locator('.th-grp .th-n', { hasText: 'Flowering plants' }).click(); await p.waitForTimeout(200);
+        const fact = await p.evaluate(() => { const f = document.querySelector('.th-fact'); return f ? { text: f.textContent, doi: f.querySelectorAll('a[href^="https://doi.org/"]').length } : null; });
+        ok(dev + ': a bold value opens how it is known, with its papers, and a name in the lists opens its oldest evidence and its paper', /Warmth, sea level and the seas/.test(part) && /Scotese/.test(part) && /540 million years ago/.test(part)
+          && fact && /Flowering plants\. First known 130 million years ago/.test(fact.text) && /oldest evidence found so far/.test(fact.text) && fact.doi >= 1 && await p.locator('.g3-then').isVisible(), part.slice(0, 120) + ' | ' + JSON.stringify(fact)); }
+      // the card follows the time, and a shared link opens it: at the end of the Permian it names Pangaea and the Siberian Traps, whose name opens the eruption's own card
+      { let link = null; if (!mob) { await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin }); await p.evaluate(() => navigator.clipboard.writeText('')).catch(() => {}); await p.locator('.g3-share').click(); await p.waitForTimeout(300); link = await p.evaluate(() => navigator.clipboard.readText()).catch(() => null); }
+        await p.goto(url + '#/globe3d/252?open=then');
+        await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 252 && /252 million/.test(document.querySelector('.g3-then .th-eyebrow')?.textContent || ''), null, { timeout: 240000 }).catch(() => {});
+        const pm = await p.evaluate(() => { const c = document.querySelector('.g3-then'), th = window.__globe3d.then(); return c ? { eyebrow: c.querySelector('.th-eyebrow').textContent, para: c.querySelector('.th-para').textContent, same: c.querySelector('.th-para').textContent === th.para,
+          nums: [...c.querySelectorAll('.th-fig b')].map(b => b.textContent.replace(/\u00a0/g, ' ')), read: c.querySelector('.th-read').textContent } : null; });
+        ok(dev + ': a shared link opens the card at its moment (open=then): 252 million years ago, one great land, Pangaea, about 15 °C warmer, no ice caps drawn, the Siberian Traps erupting',
+          (mob || /[?&]open=then\b/.test(link || '')) && pm && pm.eyebrow === 'Permian · 252 million years ago' && pm.same && /one great land, Pangaea\./.test(pm.para) && /The Siberian Traps were erupting\./.test(pm.para)
+            && JSON.stringify(pm.nums) === JSON.stringify(['+15 °C', '12%', 'None']) && /^Warmer than almost every moment/.test(pm.read), JSON.stringify({ link, pm }));
+        await p.locator('.th-para .th-v[data-opens="spark"]').click().catch(() => {}); await p.waitForTimeout(600);
+        const sk = await p.evaluate(() => ({ pick: document.querySelector('.g3-pick h2')?.textContent || '', then: !!document.querySelector('.g3-then') }));
+        ok(dev + ': the eruption’s name in the paragraph opens the eruption’s own card', /Siberian Traps/.test(sk.pick) && !sk.then, JSON.stringify(sk));
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+        // with a town set, one clause speaks from it: how far from the equator its ground lay then (the engine's own answer, worked out again here),
+        // and whether that was land or sea; its bold value opens “Where was my town?”; the paragraph keeps to its 60 words
+        await p.goto(url + '#/globe3d/252?town=Toronto,43.65,-79.38&open=then');
+        await p.waitForFunction(() => { const m = window.__globe3d.marks(); return window.__globe3d.ready() && m.town && m.town.name === 'Toronto' && /Toronto/.test(document.querySelector('.g3-then .th-para')?.textContent || ''); }, null, { timeout: 120000 }).catch(() => {});
+        const tw = await p.evaluate(() => { const c = document.querySelector('.g3-then'), W = window.WorldMap, ll = W.locate(W.attach(43.65, -79.38, W.MAXT), 252), th = window.__globe3d.then(), v = c && c.querySelector('.th-v[data-opens="town"]');
+          return c ? { para: c.querySelector('.th-para').textContent.replace(/\u00a0/g, ' '), same: c.querySelector('.th-para').textContent === th.para, words: th.paraWords, lat: ll && ll[1], bold: v ? v.textContent : null, kept: localStorage.getItem('beforeus.globe3d.town') } : null; });
+        if (tw && tw.bold) { await p.locator('.th-para .th-v[data-opens="town"]').click(); await p.waitForTimeout(300); }
+        const twPart = await p.locator('.g3-how.part').innerText().catch(() => ''); await p.locator('.g3-how.part .x').click().catch(() => {}); await p.waitForTimeout(200);
+        const twWant = tw && tw.lat != null ? Math.round(Math.abs(tw.lat)) + '° ' + (tw.lat > 0 ? 'north' : 'south') : null;
+        // (the link's town is shown, never kept; its pin is taken away again, so the checks after this one see none)
+        await p.evaluate(() => { document.querySelectorAll('.g3-right .x').forEach(x => x.click()); }); await p.waitForTimeout(300);
+        await p.locator('.g3-townbtn:visible').first().click().catch(() => {}); await p.locator('.g3-town .link', { hasText: 'Take the pin away' }).click().catch(() => {}); await p.waitForTimeout(300);
+        const twGone = await p.evaluate(() => !window.__globe3d.marks().town);
+        ok(dev + ': with a town set, the paragraph says where its ground lay then: as far from the equator as the engine puts it, on land or under the sea; the value opens “Where was my town?”, and the paragraph keeps to 60 words',
+          tw && twWant && tw.same && tw.words <= 60 && tw.bold === twWant && new RegExp('The ground under Toronto lay ' + twWant + ' of the equator, (on land|under the sea)\\. Your ancestor then: ').test(tw.para) && /Where was my town/.test(twPart) && !tw.kept && twGone,
+          JSON.stringify({ tw, twWant, twGone, part: twPart.slice(0, 60) }));
+        await p.evaluate(() => { document.querySelectorAll('.g3-right .x').forEach(x => x.click()); }); await p.waitForTimeout(300); }
+      // your ancestor leads the “Life then” list: the line, which card is shown for it (a close cousin, with its own age), and a tap opens that card
+      // at the reader's moment, with the way to its own time; the count's sentence is short, to make the row's room
+      { await p.goto(url + '#/globe3d/150'); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 150, null, { timeout: 240000 }).catch(() => {});
+        await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.g3-info.lf .lf-you', { timeout: 60000 }).catch(() => {});
+        const row = await p.evaluate(() => { const l = document.querySelector('.g3-info.lf'), y = l && l.querySelector('.lf-you'), list = l && l.querySelector('.lf-list'), tx = s => l.querySelector(s)?.textContent || '', u = window.__globe3d.then().you;
+          return y ? { first: !!list && !!(y.compareDocumentPosition(list) & 4) && !l.querySelector('.lf-list .lf-you'), k: tx('.lf-you-k'), what: tx('.lf-you-what'), shown: tx('.lf-you-shown'), u, pic: !!y.querySelector('.lf-you-pic > *'), button: !!y.querySelector('button.lf-you-b'),
+            q: !!y.querySelector('.g3-q'), sub: tx('.lf-sub'), boxed: getComputedStyle(y).borderLeftWidth !== '0px' || getComputedStyle(y).backgroundColor !== 'rgba(0, 0, 0, 0)' } : null; });
+        ok(dev + ': your ancestor is the first row of “Life then”: the line, an outline, and under it which card is shown, a close cousin and not the ancestor itself, with its own age',
+          row && row.first && row.k === 'Your ancestor then' && row.what === 'A small furry mammal in the dinosaurs’ shadow' && row.shown === row.u.shown && row.shown === 'Shown: Eomaia, a close cousin, not the ancestor itself. It lived about 125 million years ago.'
+            && row.u.alive === false && row.pic && row.button && row.q && !row.boxed && row.sub.split(/\s+/).length <= 12 && /Best known first/.test(row.sub), JSON.stringify(row));
+        await p.locator('button.lf-you-b').click(); await p.waitForSelector('.lf-card .lf-you-note', { timeout: 30000 }).catch(() => {});
+        const note = await p.evaluate(() => { const c = document.querySelector('.lf-card'), n = c && c.querySelector('.lf-you-note'); return n ? { name: c.querySelector('h2').textContent, t: window.__globe3d.t(), text: n.textContent, doi: n.querySelectorAll('a[href^="https://doi.org/"]').length, go: !!n.querySelector('.lf-you-go button') } : null; });
+        await p.locator('.lf-you-go button').click().catch(() => {}); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 125, null, { timeout: 240000 }).catch(() => {}); await p.waitForTimeout(400);
+        const there = await p.evaluate(() => ({ t: window.__globe3d.t(), card: document.querySelector('.lf-card h2')?.textContent || '', go: !!document.querySelector('.lf-you-go button'), note: !!document.querySelector('.lf-you-note') }));
+        ok(dev + ': a tap opens the stand-in’s card at the reader’s moment: the span’s own words, that it is a close cousin and not the ancestor itself, the line’s papers, and “Take me to its time”, which goes there',
+          note && note.name === 'Eomaia' && note.t === 150 && /Your ancestor, 165 to 66 million years ago/i.test(note.text) && /your ancestors stay small/.test(note.text) && /close cousin/.test(note.text) && /not the ancestor itself/.test(note.text) && note.doi >= 1 && note.go
+            && there.t === 125 && there.card === 'Eomaia' && there.note && !there.go, JSON.stringify({ note, there }));
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+        // before 600 million years ago no card stands in: the row is words only, and says so; before 540 the card gives no temperature and one figure, the ice
+        await p.goto(url + '#/globe3d/700'); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 700, null, { timeout: 240000 }).catch(() => {});
+        await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.g3-info.lf .lf-you', { timeout: 60000 }).catch(() => {});
+        const old = await p.evaluate(() => { const y = document.querySelector('.g3-info.lf .lf-you'); return y ? { text: y.textContent, button: !!y.querySelector('button.lf-you-b'), k: y.querySelector('.lf-you-k').textContent } : null; });
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+        await p.click('.g3-lede'); await p.waitForSelector('.g3-then', { timeout: 30000 }).catch(() => {});
+        const deep = await p.evaluate(() => { const c = document.querySelector('.g3-then'); return c ? { lede: document.querySelector('.g3-lede').textContent, text: c.textContent, figs: [...c.querySelectorAll('.th-fig')].map(f => f.dataset.k + ' ' + f.querySelector('b').textContent), dot: !!c.querySelector('.g3-tc circle'), read: c.querySelector('.th-read').textContent } : null; });
+        ok(dev + ': 700 million years ago: your ancestors are words only (no card stands in this far back), the land is drawn flat and said so, the map’s ice is said as the map’s, and no temperature is given',
+          old && !old.button && old.k === 'Your ancestors then' && /Specks of life in the sea/.test(old.text) && /Words only: no card in this atlas stands in this far back/.test(old.text)
+            && deep && /drawn flat/.test(deep.lede) && /The map draws ice from pole to pole/.test(deep.lede) && !/°C/.test(deep.lede + deep.text.replace(/30 °C|10 °C|today’s [\d.]+ °C/g, '')) && JSON.stringify(deep.figs) === JSON.stringify(['ice 90°']) && !deep.dot && /gives no temperature/.test(deep.read),
+          JSON.stringify({ old, deep: deep && { lede: deep.lede, figs: deep.figs, read: deep.read } }));
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300);
+        // before the oldest map of the land: the card has no figures and says why; the words written on the Earth (“The globe shows only the sea”) ride
+        // on its middle, so with the card open on a phone they move up with it and stay clear of the card (they had stood still, the card's handle across them)
+        await p.goto(url + '#/globe3d/2000'); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 2000, null, { timeout: 240000 }).catch(() => {});
+        await p.waitForFunction(() => !!document.querySelector('.g3-lede'), null, { timeout: 60000 }).catch(() => {});
+        await p.click('.g3-lede'); await p.waitForSelector('.g3-then', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(900);
+        const nomap = await p.evaluate(() => { const c = document.querySelector('.g3-then'), bn = document.querySelector('.g3-banner'); if (!c || !bn) return null; const r = bn.getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio, card = document.querySelector('.g3-right').getBoundingClientRect();
+          const eb = c.querySelector('.th-eyebrow'), parts = [...eb.querySelectorAll('.th-ebs > span')].map(e => e.getBoundingClientRect());
+          return { para: c.querySelector('.th-para').textContent, figs: c.querySelectorAll('.th-fig').length, banner: bn.textContent, bx: Math.round((r.left + r.right) / 2), by: Math.round((r.top + r.bottom) / 2), bFoot: Math.round(r.bottom), bRight: Math.round(r.right),
+            ex: Math.round((g.box[0] + g.box[2]) / 2 / d), ey: Math.round((g.h - (g.box[1] + g.box[3]) / 2) / d), cardTop: Math.round(card.top), cardLeft: Math.round(card.left), eyebrow: eb.textContent,
+            // (each part of the eyebrow on one line of its own height: no word of the time left alone on a second line)
+            whole: parts.every(q => q.height < 1.6 * parseFloat(getComputedStyle(eb).lineHeight)), read: c.querySelector('.th-read').textContent }; });
+        ok(dev + ': 2,000 million years ago: the card says no one knows where the land was and from when a map exists, with no figures and no temperature; the words on the Earth stay on its middle, clear of the card; the eyebrow’s period and time each keep to one line',
+          nomap && /^No one knows where the land was this far back\. The oldest map of the continents begins 1\.8 billion years ago\. Your ancestors then: /.test(nomap.para) && nomap.figs === 0 && /gives no temperature/.test(nomap.read)
+            && /The globe shows only the sea/.test(nomap.banner) && Math.abs(nomap.bx - nomap.ex) <= 12 && Math.abs(nomap.by - nomap.ey) <= 12 && (mob ? nomap.bFoot <= nomap.cardTop - 8 : nomap.bRight <= nomap.cardLeft - 8)
+            && nomap.eyebrow === 'Orosirian · 2,000 million years ago' && nomap.whole, JSON.stringify(nomap));
+        await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300); }
+    }
+    // (the end of “The Earth, then”)
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
     // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)
@@ -1463,11 +1702,13 @@ srv.listen(0, '127.0.0.1', async () => {
     await ctx.close(); }
   // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic
   // systems”): the same moment and view is the same picture whatever came before it. A fresh page, and a page that has been to other moments,
-  // opened a card and come back: the globe's frame identical to the pixel (hash()), the same names shown and named
+  // opened a card and come back: the globe's frame identical to the pixel (hash()), the same names shown and named, and the same words: the line
+  // under the period and everything its card says (“The Earth, then”, templates filled from the data: then())
   { const look = async (p, t) => { await p.evaluate(t => { location.hash = '#/globe3d/' + t; }, t);
       await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {});
-      await p.waitForTimeout(800); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {});
-      return p.evaluate(() => { const g = window.__globe3d; g.view(25, 0, g.fitDist()); g.bench(2); const m = g.marks(); return { ...g.hash(), named: m.named.slice().sort().join('|'), shown: m.shown.length }; }); };
+      await p.waitForTimeout(800); await p.waitForFunction(() => window.__globe3d.ready() && !!(window.__globe3d.then().you || {}).shown, null, { timeout: 240000 }).catch(() => {});
+      return p.evaluate(() => { const g = window.__globe3d; g.view(25, 0, g.fitDist()); g.bench(2); const m = g.marks(), th = g.then();
+        return { ...g.hash(), named: m.named.slice().sort().join('|'), shown: m.shown.length, words: JSON.stringify([document.querySelector('.g3-lede').textContent, th.lede, th.para, th.figs, th.stage, th.read, th.you]) }; }); };
     const page = async () => { const c = await b.newContext({ viewport: { width: 900, height: 640 }, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(url + '#/globe3d/150'); return [c, p]; };
     const [c1, p1] = await page(), a = await look(p1, 150); await c1.close();
     const [c2, p2] = await page(); await look(p2, 66);
@@ -1475,7 +1716,34 @@ srv.listen(0, '127.0.0.1', async () => {
     await p2.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await look(p2, 0.021);
     const c = await look(p2, 150); await c2.close();
     ok('never chance, drawn: 150 million years ago from a fresh page, and again after other moments and a card, is the same picture to the pixel with the same names',
-      a.hash && a.hash === c.hash && a.named === c.named && a.shown === c.shown, JSON.stringify({ a, c })); }
+      a.hash && a.hash === c.hash && a.named === c.named && a.shown === c.shown, JSON.stringify({ a: { ...a, words: 0 }, c: { ...c, words: 0 } }));
+    ok('never chance, said: 150 million years ago the line under the period and all its card says are the same words from a fresh page and after other moments and a card',
+      a.words && a.words.length > 600 && a.words === c.words && /Two great lands, Laurasia and Gondwana/.test(a.words) && /Eomaia, a close cousin/.test(a.words), JSON.stringify([a.words, c.words].map(w => (w || '').slice(0, 300)))); }
+  // THE FIRST SCREEN, WHEREVER IT OPENS (17 Dec 2026). The line under the period is the moment's own from the first frame, so a first visit must
+  // still read what this is and what to try first: at Today the line itself says to drag the timeline, and the pill above the time panel says
+  // what this is and to tap; on a link shared at another moment the pill says both. A phone's header holds the title, the period and that one
+  // line (three lines' room at most), above the Earth; a link that opens with north turned shows the compass under the header, off the line
+  { const first = async hash => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(url + hash);
+      await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && !!document.querySelector('.g3-lede'), null, { timeout: 240000 }).catch(() => {});
+      // (a link's own turn of north is applied once the first moment is built, and the compass fades in)
+      await p.waitForFunction(h => !/[?&]v=/.test(h) || (window.__globe3d.hand().compass.shown && +getComputedStyle(document.querySelector('.g3-compass')).opacity > 0.9), hash, { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(600);
+      const r = await p.evaluate(() => { const v = e => !!e && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none' && +getComputedStyle(e).opacity > 0.5, q = s => document.querySelector(s), R = e => e.getBoundingClientRect();
+        const tx = e => v(e) ? e.textContent.replace(/\u00a0/g, ' ') : '', g = window.__globe3d.light(), d = devicePixelRatio, lt = R(q('.g3-lede-t')), cp = q('.g3-compass'), cr = R(cp);
+        return { title: tx(q('.g3-when h1')), lede: tx(q('.g3-lede')), hook: window.__globe3d.then().lede.replace(/\u00a0/g, ' '), intro: tx(q('.g3-hint .g3-intro')), tryit: tx(q('.g3-hint .g3-try')),
+          blocks: [...q('.g3-when').children].filter(e => v(e) && e.textContent.trim() && R(e).height > 0).map(e => e.className.split(' ')[0]), lines: Math.round(lt.height / parseFloat(getComputedStyle(q('.g3-lede')).lineHeight)),
+          headFoot: Math.round(R(q('.g3-when')).bottom), ledeFoot: Math.round(lt.bottom), ledeRight: Math.round(lt.right), earthTop: Math.round((g.h - g.box[3]) / d), hintFoot: Math.round(R(q('.g3-hint')).bottom), timeTop: Math.round(R(q('.g3-time')).top),
+          compass: v(cp) ? [Math.round(cr.left), Math.round(cr.top), Math.round(cr.right), Math.round(cr.bottom)] : null, w: innerWidth }; });
+      await c.close(); return r; };
+    const said = s => s.split(/\s+/).length >= 6 && /\b(earth|planet|globe)\b/i.test(s) && /\b(evidence|lived|where)\b/i.test(s), BLOCKS = JSON.stringify(['g3-kicker', 'g3-titlerow', 'g3-per', 'g3-ledebox']);
+    const now = await first('#/globe3d/0'), link = await first('#/globe3d/252'), turned = await first('#/globe3d/252?v=20,-90,3.2,30');
+    ok('phone, a first visit at Today: the line under the title says this is our Earth today and to drag the timeline back 4.6 billion years; the pill says what this is and to tap the globe',
+      now.title === 'Today' && now.lede === 'Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.' && now.lede === now.hook && said(now.intro) && /^Tap the globe/.test(now.tryit) && now.hintFoot <= now.timeTop - 4, JSON.stringify(now));
+    ok('phone, a first visit on a link to another moment: the line is that moment’s own, and the pill says what this is, to drag the timeline and to tap the globe',
+      link.title === '252 million years ago' && /^One great land, Pangaea\./.test(link.lede) && link.lede === link.hook && said(link.intro) && /Drag the timeline/.test(link.tryit) && /Tap the globe/.test(link.tryit) && link.hintFoot <= link.timeTop - 4, JSON.stringify(link));
+    // (the third link asks for a close view, so there the Earth fills the screen behind the header, as the reader who sent it saw it)
+    ok('phone: the header never stacks three paragraphs: the title, the period and one line of at most three lines, inside the screen and, with the whole Earth in view, above it',
+      [now, link, turned].every(r => JSON.stringify(r.blocks) === BLOCKS && r.lines >= 1 && r.lines <= 3 && r.ledeFoot <= r.headFoot && (r === turned || r.headFoot <= r.earthTop + 2) && r.ledeRight <= r.w - 8), JSON.stringify([now, link, turned].map(r => [r.blocks, r.lines, r.ledeFoot, r.headFoot, r.earthTop])));
+    ok('phone: a link that opens with north turned shows the compass under the header, clear of the line', !now.compass && !!turned.compass && turned.compass[1] >= turned.ledeFoot && turned.compass[2] <= turned.w, JSON.stringify({ c: turned.compass, foot: turned.ledeFoot })); }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
   // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
   // (it opens with less motion, so the globe does not spin in the software drawing of a headless browser, then allows motion for the tap)

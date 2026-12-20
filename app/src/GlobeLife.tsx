@@ -74,7 +74,7 @@ function recWords(x: Life) {
 /** a strip of time from `from` (older, left) to `to`, with the moment marked: each row is one animal's span, cut where the strip ends */
 function strip(from: number, to: number) { const x = (t: number) => Math.max(0, Math.min(100, (from - t) / (from - to) * 100)); return x; }
 
-export function LifeList({ t, all, onPick, onClose, help }: { t: number; all: Life[] | null; onPick: (x: Life) => void; onClose: () => void; help?: ReactNode }) {
+export function LifeList({ t, all, onPick, onClose, help, lead }: { t: number; all: Life[] | null; onPick: (x: Life) => void; onClose: () => void; help?: ReactNode; lead?: ReactNode }) {
   if (!all) return <aside className="g3-info lf"><button className="x" onClick={onClose} aria-label="Close">✕</button><h2>Life at this moment</h2><p className="g3-note">Gathering the animals…</p></aside>;
   const now = all.filter(x => alive(x, t)).sort(best);
   const hw = Math.max(t * 0.3, t < 0.05 ? 0.02 : 1), from = t + hw, to = Math.max(0, t - hw), X = strip(from, to);
@@ -82,7 +82,9 @@ export function LifeList({ t, all, onPick, onClose, help }: { t: number; all: Li
   return <aside className="g3-info lf" aria-label="Life at this moment">
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
     <h2>Life {t <= 0.00001 ? 'today' : timeWords(t)}{help}</h2>
-    <p className="lf-sub">{now.length ? <>{now.length} of this atlas’s animals and plants lived then{groups.length > 1 ? <>: {groups.map(g => GROUP[g] || g).join(', ').toLowerCase()}</> : null}. Best known first: the most fossils for the length of its life.</> : 'None of this atlas’s animals is known from this moment.'}</p>
+    <p className="lf-sub" title={groups.length > 1 ? groups.map(g => GROUP[g] || g).join(', ') : undefined}>{now.length ? <>{now.length} of this atlas’s animals and plants lived then. Best known first.</> : 'None of this atlas’s animals is known from this moment.'}</p>
+    {/* (the reader's own line leads the list, GlobeThen.tsx YouRow; the count's sentence is shorter to make its room, the groups in its tooltip) */}
+    {lead}
     {now.length > 0 && <div className="lf-axis" aria-hidden="true"><span>{span(from, to)}</span></div>}
     <ol className="lf-list">{now.map(x => { const a = X(x.t[0]), b = X(x.t[1]);
       return <li key={x.id}><button onClick={() => onPick(x)} title={x.n + ' — ' + livedWords(x.l)}>
@@ -93,8 +95,8 @@ export function LifeList({ t, all, onPick, onClose, help }: { t: number; all: Li
   </aside>;
 }
 
-export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose, help }: { x: Life; t: number; tree?: [Tree, string] | null;
-  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode }) {
+export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose, help, you }: { x: Life; t: number; tree?: [Tree, string] | null;
+  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode; you?: ReactNode }) {
   const path = pathOf(x), here = alive(x, t);
   const lv = x.p ? x.p[1] : 0;
   return <aside className="g3-info lf lf-card" aria-label={x.n}>
@@ -105,6 +107,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
     <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
+    {you}
     <p>{x.f}</p>
     {(x.k || x.r) && <><h3>How do we know?</h3>{x.k && <p>{x.k}</p>}{recWords(x)}</>}
     {x.db && <><h3>Still argued</h3><p>{x.db}</p></>}

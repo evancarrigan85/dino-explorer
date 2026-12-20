@@ -121,7 +121,7 @@ node app/scripts/capture-finds-map.cjs kemkem           # where on Earth those d
 ~/.venvs/dino/bin/python -I tools/paint.py scene-ref kemkem --ref app/public/painted/scene-kemkem.jpg --n 4 --pro   # a site painting from its brief, no 3D
 node tools/review_geometry.js                         # walk the timeline: jumps, gaps, labels, terrain fit
 node tools/perf/perf.js [--json out.json]             # time load, idle, drag, zoom, scrub, play, tabs (desktop + phone)
-node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 26 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
+node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 28 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
 node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
@@ -424,10 +424,35 @@ builds, passes the checks and has been looked at.
   red-brown) along its course. The lines are an SVG layer over the canvas (`placeLines`, recomputed after every frame from points lifted onto the
   land, hidden on the far side), so they stay sharp and cross the seas; a name whose right side is taken goes to the left of its dot (`flip`).
   Hooks `marks().beliefs`, `routes`, `works`, `spread`, `lines`;
-  **the climate line** under the period (the atlas map's cartouche): Earth's average temperature (`tempAt`, the `climate` curve in `globe.json` from
-  `data_climate.js`, Scotese et al. 2021; in the Ice Age from the sea level, as `globalTemp` in `app.js`), the sea level for the last 3.6 Myr and the share
-  of the continents under the sea (`W.seaShare`); a tap opens its card, the curve through 540 Myr with the moment marked (`TempChart`) and the papers
-  of `m:climate`, `m:sealevel` and `m:seas`; hook `clim()`;
+  **The Earth, then** (`app/src/GlobeThen.tsx`; Evan, 17 Dec 2026, sending a screenshot of an app that says its moment in a headline, a sentence
+  and three figures: “consider some features Google earth has or even apps like this one … We are getting on the right track”; it took the place of
+  the climate line and its card): one line under the period, the lede (`ledeOf`, at most `LEDE_MAX` 20 words; `.g3-ledebox` › `button.g3-lede`),
+  made from fixed templates, each clause only when its data exists: the shape of the land (`landAt`: the names `globe.json` `labels` letters on the
+  globe at that age; “drawn flat” before 540 Ma; in the Ice Age the sea's fall instead, `seaOf`), warmth against today (`warmthOf` on `tempAt`: the
+  `climate` curve from `data_climate.js`, Scotese et al. 2021; in the Ice Age from the sea level, as `globalTemp` in `app.js`; none before 540 Ma),
+  the ice **as the map draws it** (`iceOf` on `W.iceReach(t)`, a read-only accessor in `engine.js`: how far the table `ICE`'s caps and sea ice, and
+  the records' great sheets of a million km² or more, reach from each pole; “the map draws no ice caps”, never “there was no ice”; “great” from 10°
+  past today's), and the eruption or impact of the moment (`eventAt`, `globe.json` `sparks`). Before `W.MAXT` it says no one knows where the land
+  was (the words on the Earth, `.g3-banner`, then say what is drawn, “The globe shows only the sea”, and ride on the Earth's middle, `--g3-cx`,
+  `--g3-cy` and `--g3-bw` from `size()`, so a phone's card never lies across them); at Today it says what this is and to drag the timeline. Over 20 words the least news goes first (`tries`). The line follows the time as it
+  moves; a tap opens the card of the moment built (`ThenCard`, `thenIn`): an eyebrow (period · time in words) and a serif headline; a paragraph
+  (`paraOf`, at most `PARA_MAX` 60 words) whose bold values are buttons (`.th-v`, `data-opens`) to the “?” part that says how each is known, to the
+  eruption's own card, or to the ancestor's stand-in; one clause from the reader's town when one is set (`townSay`: its latitude then, land, sea or
+  under the ice); at most three figures between hairlines (`figsOf`: warmth; the sea level in the last 3.6 Myr, else the share of the continents
+  under the sea, `W.seaShare`; how far the map's ice reaches), each a numeral, a line that says what it means with its caveat, and today's beside
+  it — never a count of the atlas's own cards; **Already here · Not yet · Gone** (`stageOf`: the nearest three, two and two of `globe.json`
+  `firsts`, each with its distance in time, a name opening its oldest evidence and paper); and the curve (`TempChart`) under a sentence counted from
+  it (`readTemp`, `tempRank`: “warmer than about 9 in 10 moments of the last 540 million years”), with the papers of `m:climate`, `m:sealevel` and
+  `m:seas`. No AI and no chance: the same moment gives the same words. `open=then` in a shared link; a line in “Take me to…”; “?” parts `then`
+  and `climate`. **Your ancestor, then** (the classic page's `YOU_LINE`, `tools/source/data_you.js`, exported by `export-content.mjs` as
+  `globe.json` `you`: spans that cover 4,567 Ma to today with no gap, each with its words, the `life.json` id of its stand-in and the `j:you`
+  papers; the build stops on a gap or a stand-in with no card): `youAt(t)` (at a shared edge the older span holds) closes the paragraph and leads
+  “Life then” as a pinned first row (`YouRow`, `.lf-you`; the list's count sentence is shorter to make its room): the span's words, an outline, and
+  “Shown: X, a close cousin, not the ancestor itself. It lived …” (`shownWords`); a tap opens the stand-in's card at the reader's moment
+  (`openLife(x, true, true)`, `YouNote`), which offers “Take me to its time” when it lived at another; the three spans before 600 Ma have no card,
+  words only; human-family stand-ins keep their emoji or monogram. Hooks `then(t?)` (the lede, paragraph, bold values, figures, stage, the curve's
+  sentence, the reader's line and the raw numbers: check.cjs works each out again at twelve fixed moments and every plate, `thenWant`, and hands
+  every rendered sentence to `tools/eyeroll.mjs` `read()`), `clim()`;
   ▶ runs the plates towards today; a tap opens the place card (where it lay and lies
   today, height and source, plate block, speed and heading, finds; open ocean says the deep floor is not on the plates); water, sand,
   forest, rock and ice each take the light their own way. **Names and places** (HTML over the canvas, placed after every frame,
@@ -450,7 +475,7 @@ builds, passes the checks and has been looked at.
   each begin a word of the name (accents and plurals folded, `fold`/`score`); ↑/↓/Enter/Escape. A result goes to its time (`goTo`), turns the
   globe to it (`aim`: after the moment is built, `aimNext`) and opens its card; a time alone keeps what is open.
   **A shared link** (the arrow beside the title: the phone's own share sheet, else copied, `share()`): `#/globe3d/<Ma>?v=<lat>,<lon>,<dist>&town=
-  <name>,<lat>,<lon>&open=<kind>:<id>` (place, spark by name, fact, empire, belief, town, life), read once (`readShare`) when the first moment is
+  <name>,<lat>,<lon>&open=<kind>:<id>` (place, spark by name, fact, empire, belief, town, life; `open=then` alone for “The Earth, then”), read once (`readShare`) when the first moment is
   built and the cards it names can be found, or on a hash change in an open tab; its town is shown, never kept on the device. **A pin from “Use
   where I am” is never sent as it is**: the nearest town on the list within 100 km stands in, or “a place near X” rounded to half a degree.
   **How sure are we?** (`app/src/GlobeSure.tsx`, a button in the tools row; `docs/PLAN.md` 14 Dec idea 1, built 15 Dec 2026): the paintings'
@@ -524,8 +549,8 @@ builds, passes the checks and has been looked at.
   **The time dial** (`app/src/TimeDial.tsx`; Evan: “a full time scale slider … a zooming dial … ui elite”): a canvas ruler of all 4,567 Myr
   under a needle — eons, eras, periods, the epochs of the Age of Mammals; paintings, eruptions and impacts marked, and the chosen animal's
   life as a green bar; drag (with momentum), wheel, pinch or −/+ to zoom, tap a band to fit it, keyboard too; veils name what the globe cannot
-  draw (“the land without its heights” 540–1800 Ma, “no map of the land” before). The moments sit under the title on a tall wide screen
-  (`SIDE_MQ`) and nowhere else: “Take me to…” offers them first. **All of Earth's history**:
+  draw (“the land without its heights” 540–1800 Ma, “no map of the land” before). The moments are the first offers of “Take me to…” and nowhere
+  else (their list beside the title on a tall wide screen came out with “The Earth, then”, 17 Dec 2026: it repeated the bar's marks). **All of Earth's history**:
   before 540 Ma `buildDeep` draws the plate model's land flat and bare with the caps of the time (`WorldMap.globeDeep`; the Snowball Earths
   whole, two caps overlapping at the equator); before 1,800 Ma only the sea and a banner; before 4,380 Ma dark rock. A new
   `#/globe3d/<Ma>` address moves the time. **Textures**: heights, colours and the coast mask are read with a cubic B-spline (`smoothTex`, no
@@ -622,17 +647,19 @@ builds, passes the checks and has been looked at.
   `marks().named`, `marks().R`, `fitDist()`. The moments are dated, the timeline's marks quiet (`.ts-mk.on` in the handle's stretch), a card's
   facts read down the card (`dl` as a block), the sky's rim a soft haze (`ATMO_R` 1.075). A name's halo is a cartographer's (a tight dark outline at the letters' edges,
   stacked shadows, then the soft glow) and a name fades in over a narrow band at the rim (`facing` 0.15–0.23), so it is readable or not there.
-  **Ready to share** (16 Dec 2026, climbed against the share eval, `tools/look/share.mjs`): the first screen says what this is (`INTRO`, under the
-  climate line; on a phone under the header) and what to try first (`HINT`, a pill above the time panel); both go at the first touch, key or wheel
-  (`fresh`), the opener folding away. The Layers panel opens on eight (`LAYER_MAIN`), the rest under “More layers”, the moment's own first. The
+  **Ready to share** (16 Dec 2026, climbed against the share eval, `tools/look/share.mjs`): the first screen says what this is (`INTRO`) and what
+  to try first (`HINT`; at Today `HINT_NOW`, since Today's own line already says to drag the timeline) in one pill above the time panel
+  (`.g3-hint`), gone at the first touch, key or wheel (`fresh`); the header holds the title, the period and the moment's line and no other prose
+  (since “The Earth, then”, 17 Dec 2026: a phone's header never stacks three paragraphs, and a link to another moment still says what this is). The Layers panel opens on eight (`LAYER_MAIN`), the rest under “More layers”, the moment's own first. The
   place card leads with a sentence (`placeLead`: land or sea, its height, how far from the equator, where that ground is today) and gives the
   plate's speed in cm a year (no comparison: one from memory, a fingernail's growth, came out, rule 3); its “?”s are quieter. A phone's card is up to about half the screen and the Earth moves up into the room above it,
-  never under the title (`size()`, `under`; a card that grows moves it again, `roCard`); with a card open the climate line steps aside. Ages are
+  never under the title (`size()`, `under`; a card that grows moves it again, `roCard`); with a card open the moment's line steps aside
+  (on a phone, and on a screen 601–1,199 px wide, where its words would lie on the Earth beside the card). Ages are
   words, never MYA or Myr (`livedWords`, `short` in `GlobeLife.tsx`); no text a reader needs is under 12 px; on touch every pin and “?” has a
-  44 px hit area (`button.g3-mk::before`, `.g3-q::after`). The side moments hide while the time panel reaches them (`data-crowd`).
+  44 px hit area (`button.g3-mk::before`, `.g3-q::after`).
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
-  thing is there; this says how it looks, the same way every time. 26 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
-  desktop and a phone, the whole Earth and close, a place card, the life list, an animal’s card on a phone, the pencil lens, the Earth cut open), each drawn in headless Chromium and measured
+  thing is there; this says how it looks, the same way every time. 28 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
+  desktop and a phone, the whole Earth and close, a place card, the life list, an animal’s card on a phone, the pencil lens, the Earth cut open, the card of “The Earth, then” on a phone, and Today on a small laptop, `DEVICES.laptop`, 1000 × 640), each drawn in headless Chromium and measured
   by `analyze.py` from three pictures (as seen; the globe alone; without the panels) and the page's own boxes: the names (how many, how dense
   on the disc, none on another or cut by the screen's edge, and how many stand out from the ring of pixels 2 px round their letters at WCAG's
   4.5), cover (the share of the disc the panels change), share (the Earth's share of the screen), the smallest type, the land's colour (CIELAB
@@ -746,7 +773,7 @@ builds, passes the checks and has been looked at.
   empires' washes are drawn 2,048 wide (they are softened anyway), the coasts 4,096 on a desktop; a hand dragging the dial gets a quick moment
   at most every one and a half builds' time (`show(t, true)`), the full one when it lets go. An open card or list shares the screen: on a
   phone it takes the time panel's place at the bottom with a handle to raise it (`carded`, `sheet-up`, `.g3-grip`); on a wide screen the
-  globe slides into the space between the title's words and the card (`panel(on)`, `size()`) — only words that are there: the opener, folded away at the first touch, and side moments that are hidden are not counted (counted, they left the Earth 70 px further under the card, the cut into it behind the card); a panel or the screen changing size fits the whole
+  globe slides into the space between the title's words and the card (`panel(on)`, `size()`) — only words that are there (`visibility`): the moment's line is wrapped to the title's column (`.g3-ledebox`, at most 410 px) and, stepped aside, is not counted (a first visit's opener, counted while hidden, had left the Earth 70 px further under the card, the cut into it behind the card); a panel or the screen changing size fits the whole
   Earth again only if the reader was not closer in (`fitLen`: the evidence lens's bar, growing the time panel, had thrown a close view away). Test hooks
   `__globe3d.ready()`, `probe()` (one frame read back), `snap()`, `marks()`, `tapAt(x, y)`, `view(lat, lon, dist)`, `offset()` (the globe's
   shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),
