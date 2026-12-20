@@ -11,6 +11,11 @@
 // or Shift held, anywhere); let go while it turns and it turns on a little and slows. Which way is north is then the reader's to choose:
 // northUp() brings it back up, gently. Where north points is `roll`, the camera's turn about its line of sight (0: north up).
 //
+// A press on a name is a grab too (17 Dec 2026: a drag that began on a name did nothing, and the names cover a tenth of the Earth's disc in
+// recorded history): the hand is listened for on the element that holds the canvas and the names. A press on a name waits; if it lets go within
+// 6 px it was a tap and the name's own click opens its card; once it has moved 6 px the hand has the Earth, holding the point then under it, and
+// the click that would follow is taken away. A second finger makes it a pinch at once, wherever either began.
+//
 // It replaces three.js's OrbitControls, whose damping made the globe trail behind the hand (it covered 7% of the way to where the hand was each
 // frame, so a turn was still catching up a quarter of a second later) and whose turn was the same angle per pixel close in as far out, so near the
 // ground the land ran away from the finger. The rest of the page uses it as it used that: update(dt) each frame (true if the camera moved),
@@ -19,7 +24,7 @@ import * as THREE from 'three';
 
 type Kind = 'start' | 'change' | 'end';
 type Pt = { x: number; y: number };
-const D_EPS = 1e-6, POLE = 0.01, TAU = Math.PI * 2, TWIST = 12 * Math.PI / 180;
+const D_EPS = 1e-6, POLE = 0.01, TAU = Math.PI * 2, TWIST = 12 * Math.PI / 180, SLOP = 6;   // (SLOP, px: a press on a name that moves this far is a grab, not a tap)
 const wrap = (a: number) => a - TAU * Math.round(a / TAU);   // (an angle brought into −π…π)
 const angleRound = (c: Pt, p: Pt) => Math.atan2(c.y - p.y, p.x - c.x);   // (a point's angle round another on the screen, anticlockwise as the eye sees it)
 
@@ -40,6 +45,9 @@ export class GlobeControls {
   private grab: { a: THREE.Vector3 | null; at: Pt; last: Pt; dirty: boolean } | null = null;   // a: the point held (null while the hand is off the Earth)
   private pinch: { s0: number; h0: number; a: THREE.Vector3 | null; mid: Pt; last: Pt; s: number; ang0: number; ang: number; ro0: number; twist: boolean } | null = null;
   private knob: { c: Pt; last: number; sum: number; ro0: number } | null = null;   // a hand turning the globe about its middle, as a dial (sum: how far, anticlockwise)
+  // a press on a name, waiting to be a tap or a grab: where it began, whether Shift was held, and what had the keyboard's focus before it
+  private soft: { id: number; x: number; y: number; dial: boolean; had: Element | null } | null = null;
+  private hush = 0;           // (until when a click is taken away: the one that follows a drag begun on a name; Infinity while that hand is down)
   roll = 0;                   // radians: the camera turned about its line of sight; the picture turns the other way (0: north up)
   private rollTo: number | null = null;   // (where an eased turn of north is going: northUp())
   private vro = 0;            // (a knob let go while it turned: radians a second, slowing as a glide does)
@@ -53,22 +61,30 @@ export class GlobeControls {
   private tmp = { o: new THREE.Vector3(), d: new THREE.Vector3(), x: new THREE.Vector3(), y: new THREE.Vector3(), z: new THREE.Vector3(), c: new THREE.Vector3() };
   private hz = new THREE.Vector3();
   private kill: () => void;
-  stats = { solves: 0, worst: 0, flings: 0, let: null as null | { n: number; of: number; gap: number; grab: boolean } };   // (for the checks: how many grabs were solved, the largest miss in radians)
+  stats = { solves: 0, worst: 0, flings: 0, let: null as null | { n: number; of: number; gap: number; grab: boolean }, soft: 0, hushed: 0 };   // (for the checks: how many grabs were solved, the largest miss in radians; grabs begun on a name, clicks taken away after one)
 
-  constructor(private camera: THREE.PerspectiveCamera, private dom: HTMLElement) {
-    dom.style.touchAction = 'none';
+  /** dom: the canvas (the picture's own box, and what holds the pointer while a hand has the Earth); root: what is listened on, the canvas and
+   *  whatever lies over the Earth and takes the pointer, its names (the page's cards and panels are outside it, and never turn the globe) */
+  constructor(private camera: THREE.PerspectiveCamera, private dom: HTMLElement, private root: HTMLElement = dom) {
+    dom.style.touchAction = 'none'; root.style.touchAction = 'none';   // (the names too: a finger that starts on one is the page's, not the browser's to scroll with)
     const opt = { passive: false } as AddEventListenerOptions;
     const down = (e: PointerEvent) => this.down(e), move = (e: PointerEvent) => this.move(e), up = (e: PointerEvent) => this.up(e);
-    const wheel = (e: WheelEvent) => this.wheel(e), dbl = (e: MouseEvent) => this.dbl(e), menu = (e: Event) => e.preventDefault();
-    dom.addEventListener('pointerdown', down); dom.addEventListener('pointermove', move); dom.addEventListener('pointerup', up); dom.addEventListener('pointercancel', up);
-    dom.addEventListener('wheel', wheel, opt); dom.addEventListener('dblclick', dbl); dom.addEventListener('contextmenu', menu);
-    this.kill = () => { dom.removeEventListener('pointerdown', down); dom.removeEventListener('pointermove', move); dom.removeEventListener('pointerup', up);
-      dom.removeEventListener('pointercancel', up); dom.removeEventListener('wheel', wheel, opt); dom.removeEventListener('dblclick', dbl); dom.removeEventListener('contextmenu', menu); };
+    // (a double click or a right click on a name is the name's own, as it was)
+    const wheel = (e: WheelEvent) => this.wheel(e), dbl = (e: MouseEvent) => { if (e.target === dom) this.dbl(e); }, menu = (e: Event) => { if (e.target === dom) e.preventDefault(); };
+    // the click that follows a drag begun on a name never reaches the name (a tap's does; so does the keyboard's, which has no pointer: detail 0)
+    const click = (e: MouseEvent) => { if (e.detail > 0 && performance.now() < this.hush) { e.stopPropagation(); e.preventDefault(); this.stats.hushed++; } };
+    root.addEventListener('pointerdown', down); root.addEventListener('pointermove', move); root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+    root.addEventListener('wheel', wheel, opt); root.addEventListener('dblclick', dbl); root.addEventListener('contextmenu', menu); root.addEventListener('click', click, true);
+    // (a mouse pressed on a name and let go outside all this, over a panel: the press is over, though nothing here saw it end)
+    const away = (e: PointerEvent) => { if (this.soft && this.soft.id === e.pointerId && !(e.target instanceof Node && root.contains(e.target))) this.soft = null; };
+    window.addEventListener('pointerup', away, true); window.addEventListener('pointercancel', away, true);
+    this.kill = () => { window.removeEventListener('pointerup', away, true); window.removeEventListener('pointercancel', away, true); root.removeEventListener('pointerdown', down); root.removeEventListener('pointermove', move); root.removeEventListener('pointerup', up);
+      root.removeEventListener('pointercancel', up); root.removeEventListener('wheel', wheel, opt); root.removeEventListener('dblclick', dbl); root.removeEventListener('contextmenu', menu); root.removeEventListener('click', click, true); };
   }
   addEventListener(k: Kind, f: () => void) { this.on[k].add(f); }
   removeEventListener(k: Kind, f: () => void) { this.on[k].delete(f); }
   private emit(k: Kind) { for (const f of this.on[k]) f(); }
-  dispose() { this.kill(); this.ptrs.clear(); }
+  dispose() { this.kill(); this.ptrs.clear(); this.soft = null; }
   /** stop any glide or eased zoom (a glide the page starts itself takes over anyway) */
   stop() { this.vel.th = this.vel.ph = 0; this.zoom = null; this.vro = 0; this.rollTo = null; }
   get holding() { return this.ptrs.size > 0; }
@@ -150,23 +166,48 @@ export class GlobeControls {
   // ── the hand ──
   private down(e: PointerEvent) {
     if (!this.enabled || (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2)) return;
-    try { this.dom.setPointerCapture(e.pointerId); } catch { /* (a synthetic pointer) */ }
-    const p = { x: e.clientX, y: e.clientY }; this.ptrs.set(e.pointerId, p);
+    if (!this.ptrs.size) this.hush = 0;
+    // (a finger already waiting on a name, and now another: both take hold, a pinch)
+    if (this.soft) { const s = this.soft; this.soft = null; if (s.id !== e.pointerId) this.adopt(s.id, { x: s.x, y: s.y }, s.dial, s.had); }
+    const p = { x: e.clientX, y: e.clientY };
+    if (e.target !== this.dom) {   // on a name
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      // it waits: a tap is the name's own; a glide stops under it, as under any touch
+      if (!this.ptrs.size) { this.soft = { id: e.pointerId, x: p.x, y: p.y, dial: e.shiftKey, had: document.activeElement }; if (this.gliding) { this.stop(); this.emit('change'); } return; }
+      this.adopt(e.pointerId, p, false, document.activeElement); return;   // (a second finger, the first already holding the Earth: a pinch)
+    }
+    this.take(e.pointerId, p, e.button === 2 || e.shiftKey);
+  }
+  /** a pointer takes hold of the Earth, at p: the first grabs the point under it (or, off the Earth, turns the dial), the second makes a pinch */
+  private take(id: number, p: Pt, dial: boolean) {
+    try { this.dom.setPointerCapture(id); } catch { /* (a synthetic pointer) */ }
+    this.ptrs.set(id, p);
     this.rect = this.dom.getBoundingClientRect(); this.stop(); this.samples = []; this.ro = [];
     if (this.ptrs.size === 1) {
       const a = this.under(p);
       // (begun on the space round the Earth, or with the right button or Shift: the globe turns about its middle with the hand, a dial)
-      if (!a || e.button === 2 || e.shiftKey) { const c = this.centre(); this.knob = { c, last: angleRound(c, p), sum: 0, ro0: this.roll }; this.grab = null; }
+      if (!a || dial) { const c = this.centre(); this.knob = { c, last: angleRound(c, p), sum: 0, ro0: this.roll }; this.grab = null; }
       else { this.grab = { a, at: { ...p }, last: { ...p }, dirty: false }; this.knob = null; }
       this.pinch = null; this.emit('start');
     }
     else if (this.ptrs.size === 2) this.startPinch();
+  }
+  /** a press that began on a name takes hold: the click that would follow it is taken away, and the name gives back the focus the press gave it */
+  private adopt(id: number, p: Pt, dial: boolean, had: Element | null) {
+    this.hush = Infinity; this.stats.soft++; this.dom.style.cursor = 'grabbing';   // (the canvas holds the pointer from here, so its cursor is the one shown: a closed hand, as for any grab)
+    const a = document.activeElement; if (a instanceof HTMLElement && a !== had && this.root.contains(a)) a.blur();
+    this.take(id, p, dial);
   }
   private startPinch() {
     const [a, b] = [...this.ptrs.values()], mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s = Math.hypot(a.x - b.x, a.y - b.y) || 1, ang = Math.atan2(a.y - b.y, b.x - a.x);
     this.pinch = { s0: s, s, h0: this.camera.position.length() - this.radius, a: this.under(mid), mid, last: { ...mid }, ang0: ang, ang, ro0: this.roll, twist: false }; this.grab = null; this.knob = null; this.samples = [];
   }
   private move(e: PointerEvent) {
+    const s = this.soft;
+    if (s && s.id === e.pointerId) {   // a press on a name: a grab once it has moved SLOP px, the point now under it held from here on
+      if (Math.hypot(e.clientX - s.x, e.clientY - s.y) < SLOP) return;
+      this.soft = null; this.adopt(s.id, { x: e.clientX, y: e.clientY }, s.dial, s.had); return;
+    }
     const p = this.ptrs.get(e.pointerId); if (!p) return;
     p.x = e.clientX; p.y = e.clientY;
     if (this.pinch && this.ptrs.size >= 2) { const [a, b] = [...this.ptrs.values()], P = this.pinch; P.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; P.s = Math.hypot(a.x - b.x, a.y - b.y) || 1;
@@ -183,10 +224,12 @@ export class GlobeControls {
     this.emit('change');
   }
   private up(e: PointerEvent) {
+    if (this.soft && this.soft.id === e.pointerId) { this.soft = null; return; }   // (a tap on a name: its click follows)
     if (!this.ptrs.has(e.pointerId)) return;
     try { this.dom.releasePointerCapture(e.pointerId); } catch { /* */ }
     if ((this.grab && this.grab.dirty) || this.knob) this.step(0);   // (the last move is taken before the speed is read)
     this.ptrs.delete(e.pointerId);
+    if (!this.ptrs.size && this.hush === Infinity) { this.hush = performance.now() + 400; this.dom.style.cursor = ''; }   // (the click, if one comes, comes at once)
     if (this.ptrs.size === 1) { const [p] = [...this.ptrs.values()]; this.pinch = null; this.knob = null; this.grab = { a: this.under(p), at: { ...p }, last: { ...p }, dirty: false }; this.samples = []; return; }
     if (this.ptrs.size) return;
     // a dial let go while it turned turns on a little and slows (its speed over its last tenth of a second, if it was still turning)

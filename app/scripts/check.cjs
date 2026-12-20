@@ -1688,6 +1688,119 @@ srv.listen(0, '127.0.0.1', async () => {
         await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300); }
     }
     // (the end of “The Earth, then”)
+    // THE HAND ON A NAME, AND WHAT A TURN WRITES (smooth motion, 17 Dec 2026; Evan: “the movement needs to be reactive and buttery smooth”). In
+    // 1500 CE the names cover a tenth of the Earth's disc, and a drag that began on one did nothing: now a press on a name that moves 6 px is a
+    // grab (a real mouse on a desktop, a real finger on a phone), a tap or the keyboard still opens its card, a drag never does, and the panels
+    // over the Earth still do not turn it. And a turn costs less: a line whose layer is off is not written at all (each had an empty string
+    // written to it on every frame), a line is written only when it changes, to the half pixel; no name's style or classes are read back from
+    // the page; the pass that chooses which names are shown runs on every third moving frame, the names only carried on the two between,
+    // and what stands when the hand stops is a full pass's
+    if (ready) {
+      // (the counters first, so the names of the moment about to be made are born inside them: every read of a name's style or classes is counted)
+      await p.evaluate(() => { const sd = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'style'), cd = Object.getOwnPropertyDescriptor(Element.prototype, 'className'), has = DOMTokenList.prototype.contains,
+          ga = Element.prototype.getAttribute, gcs = window.getComputedStyle, RX = /\bg3-(mk|lay)\b/, mine = e => RX.test(cd.get.call(e)), R = { style: 0, cls: 0, attr: 0, made: 0, what: [] }, px = new WeakMap();
+        Object.defineProperty(HTMLElement.prototype, 'style', { configurable: true, enumerable: true, set: sd.set, get() { const s = sd.get.call(this); if (!mine(this)) return s; let q = px.get(this);
+          if (!q) { R.made++; q = new Proxy(s, { set(t, k, v) { t[k] = v; return true; }, get(t, k) { const v = t[k]; if (typeof v === 'function') return k === 'getPropertyValue' ? (...a) => { R.style++; return v.apply(t, a); } : v.bind(t);
+            if (typeof k === 'string') { R.style++; if (R.what.length < 6) R.what.push(k); } return v; } }); px.set(this, q); } return q; } });
+        DOMTokenList.prototype.contains = function (...a) { if (RX.test(this.value)) R.cls++; return has.apply(this, a); };
+        Object.defineProperty(Element.prototype, 'className', { configurable: true, enumerable: true, set: cd.set, get() { const v = cd.get.call(this); if (typeof v === 'string' && RX.test(v)) R.cls++; return v; } });
+        Element.prototype.getAttribute = function (n) { if ((n === 'style' || n === 'class') && mine(this)) R.attr++; return ga.call(this, n); };
+        window.getComputedStyle = function (e, ...a) { if (e instanceof Element && mine(e)) R.attr++; return gcs.call(window, e, ...a); };
+        window.__rb = { R, off() { Object.defineProperty(HTMLElement.prototype, 'style', sd); Object.defineProperty(Element.prototype, 'className', cd); DOMTokenList.prototype.contains = has; Element.prototype.getAttribute = ga; window.getComputedStyle = gcs; } }; });
+      await p.evaluate(() => { document.querySelectorAll('.g3-right .x').forEach(x => x.click()); window.__globe3d.hand(true); location.hash = '#/globe3d/0.000525'; });
+      await p.waitForFunction(() => { const g = window.__globe3d, m = g.ready() && g.t() === 0.000525 && g.marks(); return m && m.cities.length > 0 && m.lines.length > 0; }, null, { timeout: 240000 }).catch(() => {});
+      await p.mouse.move(1, 1);
+      // (a view is at rest once its frame is drawn and its names placed in full)
+      const fit = await p.evaluate(() => window.__globe3d.fitDist()), cam = () => p.evaluate(() => window.__globe3d.cam()), card = () => p.evaluate(() => (document.querySelector('.g3-pick') || {}).innerText || '');
+      const rest = async () => { await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+        await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.marks().settled && !window.__globe3d.hand().gliding, null, { timeout: 60000 }).catch(() => {}); };
+      const home = async () => { await p.evaluate(d => { const g = window.__globe3d; document.querySelectorAll('.g3-right .x').forEach(x => x.click()); g.hand(true); g.view(25, 60, d); }, fit); await p.waitForTimeout(700); await rest(); };
+      const ang = (u, v) => Math.acos(Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / Math.hypot(...u) / Math.hypot(...v))) * 180 / Math.PI;
+      // a name with a dot, shown in full, nothing over it, near enough the middle that 120 px towards the middle stays on the Earth
+      const nameAt = want => p.evaluate(want => { const g = window.__globe3d, [cx, cy] = g.centre(), c = document.querySelector('canvas.g3-canvas').getBoundingClientRect(), R = g.marks().R; let best = null;
+        for (const e of document.querySelectorAll('button.g3-mk:not(.life)')) { if (e.style.visibility !== 'visible' || +e.style.opacity < 1 || (want && e.textContent !== want)) continue;
+          const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y); if (!top || !e.contains(top)) continue;
+          const dx = c.left + cx - x, dy = c.top + cy - y, d = Math.hypot(dx, dy); if (d > R * 0.45) continue;
+          if (!best || d < best.d) best = { text: e.textContent, x, y, d: Math.round(d), ux: d > 1 ? dx / d : 1, uy: d > 1 ? dy / d : 0 }; }
+        return best; }, want);
+      const cdp = mob ? await ctx.newCDPSession(p) : null, touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y]) => ({ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 })) });
+      // (the hand as the device has it; held still a moment before it lets go, so nothing glides on)
+      const drag = async (x, y, ux, uy) => { if (mob) { await touch('touchStart', [[x, y]]); for (let k = 1; k <= 12; k++) await touch('touchMove', [[x + ux * 10 * k, y + uy * 10 * k]]); await p.waitForTimeout(400); await touch('touchEnd', []); }
+        else { await p.mouse.move(x, y); await p.mouse.down(); for (let k = 1; k <= 12; k++) await p.mouse.move(x + ux * 10 * k, y + uy * 10 * k); await p.waitForTimeout(400); await p.mouse.up(); await p.mouse.move(1, 1); }
+        await p.waitForTimeout(500); await p.evaluate(() => window.__globe3d.hand(true)); };
+      await home(); const n = await nameAt(null), c0 = await cam(), h0 = await p.evaluate(() => window.__globe3d.hand());
+      if (n) await drag(n.x, n.y, n.ux, n.uy);
+      const c1 = await cam(), h1 = await p.evaluate(() => window.__globe3d.hand()), nd = { name: n, turned: +ang(c0, c1).toFixed(2), grabs: h1.soft - h0.soft, card: await card(), focus: await p.evaluate(() => document.activeElement ? document.activeElement.className : '') };
+      ok(dev + ': a drag that begins on a name turns the Earth, 120 px of ' + (mob ? 'a finger' : 'the mouse') + ' more than 5° (it had not moved), opens no card and leaves no name focused',
+        !!n && nd.turned > 5 && nd.grabs === 1 && !nd.card && !/g3-mk/.test(nd.focus), JSON.stringify(nd));
+      // a tap on the same name, and the keyboard on it, still open its card
+      await home(); const n1 = n && await nameAt(n.text);
+      if (n1) { if (mob) await p.touchscreen.tap(n1.x, n1.y); else await p.mouse.click(n1.x, n1.y); await p.waitForSelector('.g3-pick', { timeout: 8000 }).catch(() => {}); }
+      const tapped = await card(); await p.mouse.move(1, 1); await home();
+      if (n) { await p.evaluate(want => { const e = [...document.querySelectorAll('button.g3-mk')].find(e => e.textContent === want && e.style.visibility === 'visible'); if (e) e.focus(); }, n.text); await p.keyboard.press('Enter'); await p.waitForSelector('.g3-pick', { timeout: 8000 }).catch(() => {}); }
+      const keyed = await card();
+      ok(dev + ': a tap on that name still opens its card, and so does the keyboard', !!n && !!n1 && Math.abs(n1.x - n.x) < 1.5 && Math.abs(n1.y - n.y) < 1.5 && tapped.includes(n.text) && keyed.includes(n.text), JSON.stringify({ n, n1, tapped: tapped.slice(0, 60), keyed: keyed.slice(0, 60) }));
+      // the panels over the Earth do not turn it: the same drag begun on the title
+      await home(); const ttl = await p.evaluate(() => { const r = document.querySelector('.g3-when h1').getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2, on: document.elementFromPoint(r.left + Math.min(r.width / 2, 60), r.top + r.height / 2).tagName }; });
+      const c2 = await cam(); await drag(ttl.x, ttl.y, 0.6, 0.8); const c3 = await cam(), h3 = await p.evaluate(() => window.__globe3d.hand());
+      ok(dev + ': a drag that begins on the title, a panel over the Earth, does not turn it', ttl.on === 'H1' && ang(c2, c3) < 0.01 && h3.soft === h1.soft, JSON.stringify({ ttl, turned: ang(c2, c3), grabs: h3.soft - h1.soft }));
+      // a second finger beside one that began on a name: a pinch, at once, and no card
+      if (mob && n) { await home(); const two = await p.evaluate(async want => { const g = window.__globe3d, c = document.querySelector('canvas.g3-canvas'), fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+          const e = [...document.querySelectorAll('button.g3-mk')].find(e => e.textContent === want && e.style.visibility === 'visible'), r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, d0 = g.dist(), s0 = g.hand().soft;
+          const ev = (on, type, id, x, y) => on.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', isPrimary: id === 1, clientX: x, clientY: y, bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
+          ev(e, 'pointerdown', 1, x, y); const waits = g.hand().holding; ev(c, 'pointerdown', 2, x + 60, y); const both = g.hand().holding;
+          for (let k = 1; k <= 3; k++) { ev(e, 'pointermove', 1, x - 14 * k, y); ev(c, 'pointermove', 2, x + 60 + 14 * k, y); await fr(); }
+          ev(e, 'pointerup', 1, x - 42, y); ev(c, 'pointerup', 2, x + 102, y); await fr(); g.hand(true);
+          return { waits, both, d0: +d0.toFixed(3), d1: +g.dist().toFixed(3), grabs: g.hand().soft - s0, card: !!document.querySelector('.g3-pick') }; }, n.text);
+        ok('phone: a finger that began on a name waits; a second finger beside it makes the two a pinch, which comes closer and opens no card', !two.waits && two.both && two.d1 < two.d0 * 0.9 && two.grabs === 1 && !two.card, JSON.stringify(two)); }
+      // what a turn writes: the lines' layers off (as the judge measured: 46 empty strings a frame), a hand turning the Earth for three seconds, a move on every frame
+      const sw = async w => { await p.locator('.g3-laybtn').click(); if (!(await p.locator(`.g3-layers button[aria-label="${w}"]`).count())) await p.locator('.g3-laymore').click(); await p.locator(`.g3-layers button[aria-label="${w}"]`).click(); await p.keyboard.press('Escape'); };
+      const turn = (min, ms) => p.evaluate(async ([min, ms]) => { const g = window.__globe3d, c = document.querySelector('canvas.g3-canvas'), r = c.getBoundingClientRect(), R = window.__rb.R, raf = () => new Promise(res => requestAnimationFrame(res));
+        const ev = (type, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: r.left + x, clientY: r.top + y, bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
+        const M = { d: 0, style: 0, cls: 0, per: [] }, take = l => { for (const x of l) M[x.attributeName === 'd' ? 'd' : x.attributeName === 'style' ? 'style' : 'cls']++; }, mo = new MutationObserver(take);
+        mo.observe(document.querySelector('svg.g3-lines'), { subtree: true, attributes: true, attributeFilter: ['d'] }); mo.observe(document.querySelector('.g3-marks'), { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        const [cx, cy] = g.centre(), A = g.marks().R * 0.3, at = k => [cx + A * Math.sin(k * 0.16), cy + A * 0.5 * Math.sin(k * 0.32)], u = v => { const s = Math.hypot(...v); return v.map(x => x / s); };
+        const c0 = u(g.cam()), f0 = g.perf(), r0 = { ...R }, t0 = performance.now(); let k = 0, far = 0;
+        ev('pointerdown', ...at(0)); await raf();
+        while ((k < min || performance.now() - t0 < ms) && k < 400) { k++; const d0 = M.d; ev('pointermove', ...at(k)); await raf(); take(mo.takeRecords()); M.per.push(M.d - d0);
+          const c1 = u(g.cam()); far = Math.max(far, Math.acos(Math.min(1, c0[0] * c1[0] + c0[1] * c1[1] + c0[2] * c1[2])) * 180 / Math.PI); }
+        const t = performance.now(); while (performance.now() - t < 260); ev('pointerup', ...at(k)); await raf(); take(mo.takeRecords()); mo.disconnect(); const f1 = g.perf(); g.hand(true);
+        return { moves: k, ms: Math.round(performance.now() - t0), turned: +far.toFixed(1), frames: f1.frames - f0.frames, d: M.d, perFrame: Math.max(0, ...M.per), style: M.style, cls: M.cls,
+          read: { style: R.style - r0.style, cls: R.cls - r0.cls, attr: R.attr - r0.attr, what: R.what }, names: { full: f1.names.full - f0.names.full, carried: f1.names.carried - f0.names.carried } }; }, [min, ms]);
+      // (each name as the page holds it: shown or not, its classes, its opacity and its place)
+      const names = () => p.evaluate(() => [...document.querySelectorAll('.g3-mk')].map(e => e.style.visibility === 'visible' ? [e.className, e.textContent, e.style.opacity, e.style.transform].join('~') : 'hidden~' + e.textContent).join('\n'));
+      await home(); await sw('Trade routes'); await sw('Great works');
+      await p.waitForFunction(() => window.__globe3d.marks().lines.every(l => !l.drawn), null, { timeout: 20000 }).catch(() => {}); await rest();
+      // (the counters count: the names were made inside them, and a read made here on purpose is seen)
+      const live = await p.evaluate(() => { const R = window.__rb.R, a = R.style, b = R.cls, e = document.querySelector('.g3-mk'); void e.style.visibility; void e.classList.contains('named'); return { marks: document.querySelectorAll('.g3-mk').length, made: R.made, style: R.style - a, cls: R.cls - b,
+        paths: document.querySelectorAll('svg.g3-lines path').length, drawn: window.__globe3d.marks().lines.filter(l => l.drawn).length }; });
+      const off = await turn(9, 3000);
+      ok(dev + ': a hand turning the Earth with the trade routes and great works switched off writes to no line (each had an empty string written to it on every frame), while the names follow it',
+        live.paths > 20 && live.drawn === 0 && off.moves >= 9 && off.ms >= 3000 && off.frames >= off.moves - 1 && off.turned > 5 && off.d === 0 && off.style > off.moves, JSON.stringify({ live, off }));
+      ok(dev + ': and reads no name’s style or classes back from the page (the counters, which see a read made on purpose, count none)',
+        live.made >= live.marks && live.marks > 60 && live.style === 1 && live.cls === 1 && off.read.style === 0 && off.read.cls === 0 && off.read.attr === 0, JSON.stringify({ live, read: off.read }));
+      ok(dev + ': while it turns, which names are shown is worked out on every third frame and the names only carried on the two between',
+        off.names.carried >= off.names.full && off.names.full >= 2 && off.names.carried >= 4 && off.names.full + off.names.carried >= off.moves - 1, JSON.stringify({ moves: off.moves, frames: off.frames, names: off.names }));
+      // when the hand stops, what stands is a full pass's: the same names, on the same sides, as when every name is placed afresh
+      await rest(); const left = await names(); await p.evaluate(() => window.__globe3d.tune({})); const afresh = await names();
+      ok(dev + ': when the hand stops the names stand as a full pass places them', left === afresh && left.split('\n').filter(x => !x.startsWith('hidden')).length > 8, JSON.stringify({ shown: left.split('\n').filter(x => !x.startsWith('hidden')).length, same: left === afresh }));
+      // and then the loop rests (rule 5: no frames when nothing moves): names that were only carried keep it asking for frames until a full pass has
+      // placed them, and no longer — within a few seconds there is a second and a half in which it neither draws nor runs at all
+      const quiet = await p.waitForFunction(() => { const g = window.__globe3d, f = g.perf(), n = f.frames + f.idle, now = performance.now(), S = window.__q || (window.__q = { n: -1, at: now });
+        if (n !== S.n) { S.n = n; S.at = now; return false; } return now - S.at >= 1500 && g.marks().settled ? { runs: n, stillMs: Math.round(now - S.at) } : false; }, null, { timeout: 30000, polling: 250 }).then(h => h.jsonValue(), () => null);
+      ok(dev + ': and once the names have settled after a turn the loop asks for no more frames', !!quiet && quiet.stillMs >= 1500, JSON.stringify(quiet));
+      // the lines on again: a frame with the view still writes nothing; turning, only the lines drawn are written, each point to the half pixel
+      await home(); await sw('Trade routes'); await sw('Great works');
+      await p.waitForFunction(() => window.__globe3d.marks().lines.some(l => l.drawn), null, { timeout: 20000 }).catch(() => {}); await rest();
+      const still = await p.evaluate(async () => { const g = window.__globe3d; let d = 0, st = 0; const take = l => { for (const x of l) if (x.attributeName === 'd') d++; else st++; }, mo = new MutationObserver(take);
+        mo.observe(document.querySelector('svg.g3-lines'), { subtree: true, attributes: true, attributeFilter: ['d'] }); mo.observe(document.querySelector('.g3-marks'), { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        const f0 = g.perf().frames; for (let i = 0; i < 3; i++) g.pixel(4, 4); g.tune({}); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); take(mo.takeRecords()); mo.disconnect();
+        return { frames: g.perf().frames - f0, d, names: st, drawn: g.marks().lines.filter(l => l.drawn).length }; });
+      const on = await turn(4, 0), halves = await p.evaluate(() => { let n = 0, bad = 0, paths = 0; for (const e of document.querySelectorAll('svg.g3-lines path')) { const d = e.getAttribute('d') || ''; if (d) paths++;
+        d.replace(/[ML](-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => { n += 2; if (!Number.isInteger(+x * 2)) bad++; if (!Number.isInteger(+y * 2)) bad++; return ''; }); } return { n, bad, paths }; });
+      ok(dev + ': with the lines switched on, frames drawn with the view still write to no line and move no name; turning, only the lines in view are written, each point to the half pixel',
+        still.drawn > 0 && still.frames >= 3 && still.d === 0 && still.names === 0 && on.d > 0 && on.perFrame <= halves.paths + 6 && halves.n > 100 && halves.bad === 0, JSON.stringify({ still, on: { d: on.d, perFrame: on.perFrame, moves: on.moves }, halves }));
+      await p.evaluate(() => { window.__rb.off(); delete window.__rb; }); await p.mouse.move(1, 1); }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
     // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)

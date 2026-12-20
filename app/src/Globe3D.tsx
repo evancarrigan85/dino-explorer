@@ -1194,7 +1194,8 @@ export function Globe3D() {
     camera.position.set(0, 0.35, 4.3);
     // (the hand holds the Earth: the point under it stays under it, a flick glides on and slows, a pinch or wheel comes closer about the point under it;
     // globeControls.ts says why it replaced OrbitControls, whose damping left the globe trailing behind the hand)
-    const controls = new GlobeControls(camera, renderer.domElement);
+    // (they listen on the host, which holds the canvas and the names over it: a press on a name that moves is a grab too)
+    const controls = new GlobeControls(camera, renderer.domElement, el);
     Object.assign(controls, { minDistance: 1.35, maxDistance: 14 });
     controls.autoRotate = !reduceMotion(); controls.autoRotateSpeed = 0.35;
     const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
@@ -1346,9 +1347,13 @@ export function Globe3D() {
     // the lines of recorded history (trade routes, walls and roads, a chosen belief's travels): drawn on a layer of their own over the globe, worked out
     // again after every frame from points on the ground, so they stay sharp at any distance and cross the seas
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'g3-lines'); svg.setAttribute('aria-hidden', 'true'); el.insertBefore(svg, overlay);
-    type Line = { pts: THREE.Vector3[]; style: 'route' | 'wall' | 'road' | 'spread'; layer: 'routes' | 'works' | 'beliefs'; paths: SVGPathElement[]; ticks: SVGPathElement | null; key: string };
+    // (d, tk: the strings its paths and its ticks hold now, so a frame that would write the same again writes nothing)
+    type Line = { pts: THREE.Vector3[]; style: 'route' | 'wall' | 'road' | 'spread'; layer: 'routes' | 'works' | 'beliefs'; paths: SVGPathElement[]; ticks: SVGPathElement | null; key: string; d: string; tk: string };
     let lines: Line[] = []; const SEL: { belief: string | null } = { belief: null };
-    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number };
+    // (st: the element's own style; then what the element holds now, kept here and never read back from it: vis, shown or hidden; op, its
+    // opacity in twentieths; tx, ty, where it stands; cf, cn, cb, its flip, named and bare classes; dx, from its point to its box's left edge)
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number;
+      st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     const LIFE: { all: Life[] | null; sel: string | null } = { all: null, sel: null };
     const HIST: { d: HistData | null; asked: boolean } = { d: null, asked: false };
@@ -1364,7 +1369,8 @@ export function Globe3D() {
     const slerp = (a: THREE.Vector3, c: THREE.Vector3, k: number) => { const w = Math.acos(Math.max(-1, Math.min(1, a.dot(c)))); if (w < 1e-6) return a.clone();
       return a.clone().multiplyScalar(Math.sin((1 - k) * w) / Math.sin(w)).add(c.clone().multiplyScalar(Math.sin(k * w) / Math.sin(w))); };
     const setMarks = (b: Built) => {
-      overlay.textContent = ''; const t = b.t, list: Omit<Mark, 'el' | 'w' | 'h'>[] = [];
+      type Raw = Omit<Mark, 'el' | 'w' | 'h' | 'dw' | 'st' | 'vis' | 'op' | 'tx' | 'ty' | 'cf' | 'cn' | 'cb' | 'dx'>;   // (a mark as the data gives it, before it has an element)
+      overlay.textContent = ''; const t = b.t, list: Raw[] = [];
       const lifted = (v: THREE.Vector3) => { const i = cellOf(b, v), e = i >= 0 ? b.E[i] : 0; return v.clone().multiplyScalar(lift(e === e ? e : 0) + 0.004); };
       if (here) { const ll = W.locate(here.at, t); if (ll) list.push({ kind: 'town', text: here.name, p: lifted(vOf(ll[0], ll[1])), pick: { town: true } }); }
       for (const P of PLACES) if (near(P, t)) { const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), t); if (ll) list.push({ kind: 'place', text: P.title.replace(/^The [A-Z][a-z]+: /, ''), p: lifted(vOf(ll[0], ll[1])), pick: { place: P } }); }
@@ -1373,7 +1379,7 @@ export function Globe3D() {
       // life: the fossil sites of the animals alive at this moment, where they lay (each site tied to its plate at the animal's own age, as on the
       // atlas map), the best known first; the chosen animal's always, and named; the six best known named too
       // (the chosen animal's pins come before the names; the rest after them, so the land and seas keep their names)
-      const lifeNow: Omit<Mark, 'el' | 'w' | 'h'>[] = [];
+      const lifeNow: Raw[] = [];
       if (LIFE.all) { const now = LIFE.all.filter(x => alive(x, t)).sort((a, c) => (a.id === LIFE.sel ? -1 : c.id === LIFE.sel ? 1 : best(a, c)));
         let k = 0; for (const [r, x] of now.entries()) { if (k > 160) break;
           x.s.forEach((st, i) => { const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), t); if (!ll) return; k++;
@@ -1384,7 +1390,7 @@ export function Globe3D() {
       const trace = (ll: [number, number][]) => { const out: THREE.Vector3[] = []; let a: THREE.Vector3 | null = null;
         for (const [la, lo] of ll) { const c = vOf(lo, la); if (a) { const n = Math.max(1, Math.ceil(Math.acos(Math.max(-1, Math.min(1, a.dot(c)))) * 180 / Math.PI / 0.75));
           for (let k = 1; k <= n; k++) out.push(lifted(slerp(a, c, k / n).normalize())); } else out.push(lifted(c)); a = c; } return out; };
-      svg.textContent = ''; const draw: Omit<Line, 'paths' | 'ticks'>[] = [];
+      svg.textContent = ''; const draw: Omit<Line, 'paths' | 'ticks' | 'd' | 'tk'>[] = [];
       if (HIST.d && t <= HIST_T) { const y = yearOf(t), bsel = SEL.belief ? HIST.d.beliefs.find(b => b.id === SEL.belief) : null;
         // the chosen belief: a dashed line from where it began to each place it had reached by this year, each named with the year it arrived
         if (bsel && bsel.origin && belNow(bsel, y)) list.push({ kind: 'belief', text: bsel.name, p: lifted(vOf(bsel.origin[1], bsel.origin[0])), pick: { belief: bsel }, named: true });   // (named first: it wins its place)
@@ -1409,7 +1415,7 @@ export function Globe3D() {
           : ln.style === 'road' ? [stroke({ class: 'edge', 'stroke-width': '5' }), stroke({ stroke: 'rgba(250,240,214,0.92)', 'stroke-width': '3.6' }), stroke({ stroke: 'rgba(138,52,26,0.98)', 'stroke-width': '1.6' })]
           : ln.style === 'wall' ? [stroke({ stroke: 'rgba(250,240,214,0.9)', 'stroke-width': '3' }), stroke({ stroke: 'rgba(66,40,18,0.98)', 'stroke-width': '1.8' })]
           : [stroke({ class: 'edge', 'stroke-width': '3.6' }), stroke({ stroke: 'rgba(214,170,240,0.95)', 'stroke-width': '1.8', 'stroke-dasharray': '6 4' })];
-        return { ...ln, paths, ticks: ln.style === 'wall' ? stroke({ stroke: 'rgba(66,40,18,0.98)', 'stroke-width': '1.3' }) : null }; });
+        return { ...ln, paths, ticks: ln.style === 'wall' ? stroke({ stroke: 'rgba(66,40,18,0.98)', 'stroke-width': '1.3' }) : null, d: '', tk: '' }; });
       for (const [text, lat, lon, from, to, size] of GLOBE.labels) { if (t > from || t < to) continue; const ll = W.locate(att('l:' + text + from, lat, lon, from), t); if (!ll) continue;
         const v = vOf(ll[0], ll[1]); if (b.deep ? !deepLand(b, v) : cellOf(b, v) < 0) continue; list.push({ kind: 'land', text, p: lifted(v), size }); }
       for (const [text, a, c, from, to, min, k] of GLOBE.oceans) { if (t > from || t < to) continue;
@@ -1428,7 +1434,8 @@ export function Globe3D() {
           if (m.col) dot.style.background = m.col; e.classList.toggle('named', !!m.named); e.classList.toggle('bigc', !!m.big);
           e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); }); }
         else e.textContent = m.text;
-        e.style.visibility = 'hidden'; overlay.appendChild(e); return { ...m, el: e, w: 0, h: 0 }; });
+        e.style.visibility = 'hidden'; overlay.appendChild(e);
+        return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0 }; });
       // each mark measured twice: with its name, and as its dot alone (a name the view has no room for steps back to its dot, below)
       overlay.classList.add('measure'); for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
       overlay.classList.replace('measure', 'measure-dot'); for (const m of marks) if (m.pick || m.life) m.dw = m.el.offsetWidth; overlay.classList.remove('measure-dot');
@@ -1449,20 +1456,30 @@ export function Globe3D() {
       }
     };
     const globeR = (h: number) => { const d = camera.position.length(); return d <= 1 ? 1e4 : (h / 2) * Math.tan(Math.asin(1 / d)) / Math.tan(camera.fov * Math.PI / 360); };
+    // THE LINES ARE WRITTEN ONLY WHEN THEY CHANGE (17 Dec 2026; measured: every frame rewrote all 46 paths, an empty string to each one whose
+    // layer was switched off, and the browser parsed and painted the whole layer again). Each line keeps the string its paths hold: a layer
+    // switched off is emptied once and then left alone, and a frame in which the view has not moved writes nothing. A point is written to the
+    // half pixel (LINE_Q parts of one), and one that lands where the last did is left out. (Halves, not whole pixels: looked at on a phone's
+    // screen, three dots to a pixel, whole pixels made a straight sea route a line of small kinks; halves cannot be told from the tenths
+    // written before, and the strings are an eighth shorter)
+    const LINE_Q = 2, LA = new THREE.Vector3(), LB = new THREE.Vector3(), lq = (v: number) => Math.round(v * LINE_Q) / LINE_Q;
     const placeLines = (w: number, h: number) => {
-      const cam = camera.position, q = new THREE.Vector3(), to = new THREE.Vector3();
+      const cam = camera.position, q = LA, to = LB;
       for (const ln of lines) {
-        if (!(ln.layer === 'beliefs' || L[ln.layer])) { for (const x of ln.paths) x.setAttribute('d', ''); ln.ticks?.setAttribute('d', ''); continue; }
-        let d = '', ticks = '', pen = false, px = 0, py = 0, carry = 0;
-        for (const p of ln.pts) {
-          to.copy(cam).sub(p).normalize(); if (q.copy(p).normalize().dot(to) < 0.03 || cutIn(p)) { pen = false; continue; }   // (the far side, and the very edge; and inside the cut)
-          q.copy(p).project(camera); const x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
-          if (ln.ticks && pen) { const Lh = Math.hypot(x - px, y - py); if (Lh > 0 && Lh < w / 2) { const ux = (x - px) / Lh, uy = (y - py) / Lh;
-            for (let s = carry; s < Lh; s += 6) { const a = px + ux * s, b = py + uy * s; ticks += 'M' + a.toFixed(1) + ' ' + b.toFixed(1) + 'l' + (-uy * 3.2).toFixed(1) + ' ' + (ux * 3.2).toFixed(1); }
-            carry = ((carry - Lh) % 6 + 6) % 6; } }
-          d += (pen ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); pen = true; px = x; py = y;
-        }
-        for (const x of ln.paths) x.setAttribute('d', d); ln.ticks?.setAttribute('d', ticks);
+        let d = '', ticks = '';
+        if (ln.layer === 'beliefs' || L[ln.layer]) { let pen = false, px = 0, py = 0, carry = 0, lx = 0, ly = 0;
+          for (const p of ln.pts) {
+            to.copy(cam).sub(p).normalize(); if (q.copy(p).normalize().dot(to) < 0.03 || cutIn(p)) { pen = false; continue; }   // (the far side, and the very edge; and inside the cut)
+            q.copy(p).project(camera); const x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
+            if (ln.ticks && pen) { const Lh = Math.hypot(x - px, y - py); if (Lh > 0 && Lh < w / 2) { const ux = (x - px) / Lh, uy = (y - py) / Lh;
+              for (let s = carry; s < Lh; s += 6) ticks += 'M' + lq(px + ux * s) + ' ' + lq(py + uy * s) + 'l' + (-uy * 3.2).toFixed(1) + ' ' + (ux * 3.2).toFixed(1);
+              carry = ((carry - Lh) % 6 + 6) % 6; } }
+            const rx = lq(x), ry = lq(y);
+            if (!pen || rx !== lx || ry !== ly) { d += (pen ? 'L' : 'M') + rx + ' ' + ry; lx = rx; ly = ry; }
+            pen = true; px = x; py = y;
+          } }
+        if (d !== ln.d) { ln.d = d; for (const x of ln.paths) x.setAttribute('d', d); }
+        if (ln.ticks && ticks !== ln.tk) { ln.tk = ticks; ln.ticks.setAttribute('d', ticks); }
       }
     };
     // beneath the ground: whether a point lies in the cut (its names and lines are not drawn), and the layers' names on the face that faces the
@@ -1482,7 +1499,8 @@ export function Globe3D() {
     const RUL = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000, 6000, R_KM];
     const rulNames = RUL.map(z => { const x = document.createElement('span'); x.className = 'g3-lay rul'; x.textContent = z === R_KM ? R_KM.toLocaleString('en') + ' km: the centre' : z.toLocaleString('en') + ' km'; layEl.appendChild(x); return x; });
     const INS = { crustPx: 0, said: -1, shown: [] as string[], rul: [-1, 0], rulShown: [] as number[], masses: [] as { id: string; dvs: number; lat: number; lon: number; z: number; x: number; y: number }[],
-      ui: { at: 0, w: 0, h: 0, b: [] as number[][] } };
+      ui: { at: 0, w: 0, h: 0, b: [] as number[][] }, vis: null as boolean | null };   // (vis: whether the layers' names are shown, kept here, not read back from the page)
+    const laysShown = (on: boolean) => { if (INS.vis !== on) { INS.vis = on; layEl.style.visibility = on ? 'visible' : 'hidden'; } };
     // (the panels over the globe, in the canvas's own CSS pixels — the title's column by the extent of its words and buttons, not its full-width
     // blocks, which had pushed names off a face that only the empty right half of the title's row covered; read at most four times a second)
     const uiBoxes = (w: number, h: number) => { const U0 = INS.ui, now = performance.now(); if (now - U0.at < 250 && U0.w === w && U0.h === h) return U0.b;
@@ -1498,8 +1516,8 @@ export function Globe3D() {
       Object.assign(U0, { at: now, w, h, b: out }); return out; };
     const placeInside = (w: number, h: number, boxes: [number, number, number, number][]) => {
       INS.shown = []; INS.rulShown = []; INS.masses = [];
-      if (!faces.visible) { if (layEl.style.visibility !== 'hidden') layEl.style.visibility = 'hidden'; if (FU.uRulF.value !== -1) FU.uRulF.value = -1; return; }
-      layEl.style.visibility = 'visible';
+      if (!faces.visible) { laysShown(false); if (FU.uRulF.value !== -1) FU.uRulF.value = -1; return; }
+      laysShown(true);
       const N = U.uN.value, f = camera.position.clone().normalize(), Q = new THREE.Vector3();
       const scr = (v: THREE.Vector3) => { const q = v.project(camera); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
       const at = (k: number, r: number, th: number) => scr(Q.copy(N[(k + 1) % 3]).multiplyScalar(Math.cos(th)).addScaledVector(N[(k + 2) % 3], Math.sin(th)).multiplyScalar(r));
@@ -1572,17 +1590,51 @@ export function Globe3D() {
           INS.masses.push({ id, dvs: +best.v.toFixed(2), lat: Math.round(best.lat), lon: Math.round(best.lon), z: best.z, x: Math.round(p[0]), y: Math.round(p[1]) }); return; }
         x.style.visibility = 'hidden'; });
     };
-    // (each mark's style is written only when it changes: a frame that moves the globe a little rewrites few of them)
-    const vis = (m: Mark, on: boolean) => { const v = on ? 'visible' : 'hidden'; if (m.el.style.visibility !== v) m.el.style.visibility = v; };
+    // THE NAMES KEEP UP WITH THE HAND (17 Dec 2026; Evan: “the movement needs to be reactive and buttery smooth”). Measured while a hand turned
+    // the globe in 1500 CE: every frame read each mark's visibility, opacity, transform and classes back from the page, and tested every name
+    // against every other. Now each mark keeps what its element holds (nothing is read back), and the pass that decides which names are shown,
+    // and on which side of their dots, runs only on some frames:
+    //   in full: when the marks or a layer changed, the screen changed size, a check asks, the cut is open (its names come first), the view
+    //            was put somewhere at one go (not by a hand, a glide or a turn the page makes), it has jumped NAME_JUMP px, on every third
+    //            moving frame once the view has moved NAME_PX px since the last full pass, and as soon as the view has been still for
+    //            NAME_REST ms (or a frame is drawn with it still), so that the names at rest are always a full pass's;
+    //   carried: on the moving frames between, each shown name is only moved to where its point now is (so every name is in its place on
+    //            every frame) and faded or hidden at the rim, with the side and the words the last full pass gave it; a name that comes
+    //            round the rim, or finds room, waits for the next full pass, two frames at most;
+    //   not at all: when neither the view nor anything else has changed since the last pass.
+    const NAME_PX = 4, NAME_EVERY = 3, NAME_JUMP = 80, NAME_REST = 30;
+    const MK = { marks: null as Mark[] | null, L: null as Layers | null, w: 0, h: 0, nameR: 0, n: 0, part: false, cam: new Float64Array(32),
+      ref: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], at: new Float64Array(6), full: 0, light: 0, skip: 0 };
+    const seen = (m: Mark, on: boolean) => { if (m.vis !== on) { m.vis = on; m.st.visibility = on ? 'visible' : 'hidden'; } };
+    // (a name fades in over a narrow band at the rim, so it is readable or not there: a wide band left a ring of grey half-names)
+    const stand = (m: Mark, facing: number, x0: number, y0: number) => { const op = Math.round(Math.min(1, (facing - 0.15) / 0.08) * 20), tx = Math.round(x0), ty = Math.round(y0);
+      if (m.op !== op) { m.op = op; m.st.opacity = String(op / 20); }
+      if (m.tx !== tx || m.ty !== ty) { m.tx = tx; m.ty = ty; m.st.transform = `translate(${tx}px, ${ty}px)`; } };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
     let lastR = 0;
-    const placeMarks = () => {
-      const w = el.clientWidth, h = el.clientHeight, cam = camera.position, boxes: [number, number, number, number][] = [], R = lastR = globeR(h);
-      placeLines(w, h); placeInside(w, h, boxes);
+    // (force: in full whatever has changed; moving: the view is being moved, by a hand, a glide or a turn the page makes)
+    const placeMarks = (force = false, moving = false) => {
+      const w = el.clientWidth, h = el.clientHeight, cam = camera.position, R = lastR = globeR(h);
+      // has the view moved since the last pass? (the camera's own matrices, which place every name)
+      const cw = camera.matrixWorldInverse.elements, cp = camera.projectionMatrix.elements, K = MK.cam; let same = MK.w === w && MK.h === h;
+      for (let i = 0; i < 16; i++) { if (K[i] !== cw[i] || K[16 + i] !== cp[i]) same = false; K[i] = cw[i]; K[16 + i] = cp[i]; }
+      let full = force || faces.visible || MK.marks !== marks || MK.L !== L || MK.nameR !== SHOW.nameR || MK.w !== w || MK.h !== h;
+      if (!full && same) { if (!MK.part) { MK.skip++; return; } full = true; }   // (nothing has moved: nothing to do, unless the names were only carried: they settle)
+      if (!moving) full = true;   // (put somewhere at one go: placed in full at once, so a view a check or a link sets has its names on its first frame)
+      if (!full) {   // (moving: how far, in px, since the names were last placed in full; the two points off the middle count double, for a turn of north or a pinch)
+        let mv = 0; for (let i = 0; i < 3; i++) { const q = MQ.copy(MK.ref[i]).project(camera), dd = Math.hypot((q.x + 1) / 2 * w - MK.at[i * 2], (1 - q.y) / 2 * h - MK.at[i * 2 + 1]); mv = Math.max(mv, i ? dd * 2 : dd); }
+        full = mv > NAME_JUMP || (MK.n >= NAME_EVERY - 1 && mv > NAME_PX); }
+      placeLines(w, h);
+      if (!full) {
+        for (const m of marks) { if (!m.vis) continue;
+          const facing = MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()); if (facing < 0.15) { seen(m, false); continue; }
+          const q = MQ.copy(m.p).project(camera); stand(m, facing, (q.x + 1) / 2 * w + m.dx, (1 - q.y) / 2 * h - m.h / 2); }
+        MK.n++; MK.part = true; MK.light++; return; }
+      const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes);
       for (const m of marks) {
         const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
           : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = on ? MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()) : 0;
-        if (!on || facing < 0.15 || cutIn(m.p)) { vis(m, false); continue; }
+        if (!on || facing < 0.15 || cutIn(m.p)) { seen(m, false); continue; }
         const q = MQ.copy(m.p).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
         const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11, y0 = y - m.h / 2;
         const box = (a: number, wd: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + m.h + 1];
@@ -1598,14 +1650,19 @@ export function Globe3D() {
           // with no room either side, its dot alone
           if (m.pick && m.kind !== 'empire' && !hit(box(x - m.w + 7, m.w))) { x0 = x - m.w + 7; bx = box(x0, m.w); flip = true; } else bare = true; }
         if (bare) { x0 = xa; bx = box(x0, m.dw || 14); }
-        if (hit(bx)) { vis(m, false); continue; }
-        if (m.el.classList.contains('flip') !== flip) m.el.classList.toggle('flip', flip);
-        if (m.life || m.kind === 'city') { if (m.el.classList.contains('named') === bare) m.el.classList.toggle('named', !bare); }
-        else if (dotted && m.el.classList.contains('bare') !== bare) m.el.classList.toggle('bare', bare);
-        // (a name fades in over a narrow band at the rim, so it is readable or not there: a wide band left a ring of grey half-names)
-        boxes.push(bx); vis(m, true); const op = String(Math.round(Math.min(1, (facing - 0.15) / 0.08) * 20) / 20), tf = `translate(${Math.round(x0)}px, ${Math.round(y0)}px)`;
-        if (m.el.style.opacity !== op) m.el.style.opacity = op; if (m.el.style.transform !== tf) m.el.style.transform = tf;
+        if (hit(bx)) { seen(m, false); continue; }
+        if (m.cf !== flip) { m.cf = flip; m.el.classList.toggle('flip', flip); }
+        if (m.life || m.kind === 'city') { if (m.cn === bare) { m.cn = !bare; m.el.classList.toggle('named', !bare); } }
+        else if (dotted && m.cb !== bare) { m.cb = bare; m.el.classList.toggle('bare', bare); }
+        boxes.push(bx); seen(m, true); m.dx = x0 - x; stand(m, facing, x0, y0);
       }
+      // (what this pass was made for, and three points of the Earth to measure the view's motion by: the one that faces the reader, and one
+      // half a radian above it and beside it on the screen)
+      MK.marks = marks; MK.L = L; MK.nameR = SHOW.nameR; MK.w = w; MK.h = h; MK.n = 0; MK.part = false; MK.full++;
+      const e = camera.matrixWorld.elements, c = MK.ref[0].copy(cam).normalize();
+      MK.ref[1].set(e[4], e[5], e[6]).multiplyScalar(Math.sin(0.5)).addScaledVector(c, Math.cos(0.5)).normalize();
+      MK.ref[2].set(e[0], e[1], e[2]).multiplyScalar(Math.sin(0.5)).addScaledVector(c, Math.cos(0.5)).normalize();
+      for (let i = 0; i < 3; i++) { const q = MQ.copy(MK.ref[i]).project(camera); MK.at[i * 2] = (q.x + 1) / 2 * w; MK.at[i * 2 + 1] = (1 - q.y) / 2 * h; }
     };
     // the town's ground, located every million years back to 540 million years ago (and every two before): the card adds up the distance
     // its plate carried it, step by step; the path is not drawn (Evan, 10 Dec 2026: a dotted line across the globe was “way too messy”)
@@ -1651,7 +1708,7 @@ export function Globe3D() {
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
     const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0;
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0;   // (lastCam: when the camera last moved)
     let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
@@ -1689,7 +1746,7 @@ export function Globe3D() {
       if (cb) { const ro = controls.roll, off = Math.abs(ro) > NORTH, st = off ? 1 : fitLen > 0 && camera.position.length() < fitLen * 0.97 ? 2 : 0;
         if (!(Math.abs(ro - CMP.ro) <= 1e-4)) { CMP.ro = ro; cb.style.setProperty('--ro', (ro * 180 / Math.PI).toFixed(2) + 'deg'); }
         if (st !== CMP.st) { CMP.st = st; const w = ['North is up', 'Put north back up', 'Back to the whole Earth'][st]; cb.dataset.st = String(st); cb.setAttribute('aria-label', w); cb.title = w; } }
-      if (held || anim || (moved && !spin)) lastMove = now;
+      if (held || anim || (moved && !spin)) lastMove = now; if (moved) lastCam = now;
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
       const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && drawnPR !== PR_FULL);
@@ -1706,10 +1763,13 @@ export function Globe3D() {
       if (drawnPR === PR_FULL) renderer.render(scene, camera);
       else { const rw = Math.max(1, Math.round(el.clientWidth * drawnPR)), rh = Math.max(1, Math.round(el.clientHeight * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
         renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
-      const p1 = performance.now(); placeMarks();
-      PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; } else PERF.idle++;
+      const p1 = performance.now(); placeMarks(force, moved || anim);
+      PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; }
+      // (nothing drawn and the view still for a moment: names that the last moving frame only carried are placed in full, so what stands at rest
+      // is a full pass's; a moment, because on a screen that refreshes faster than the hand reports, every other frame has no motion in it)
+      else { PERF.idle++; if (MK.part && !moved && now - lastCam >= NAME_REST) placeMarks(); }
       // (the camera's 'change' during controls.update() may already have asked for the next frame: never ask twice, or the frames double each time)
-      if (!raf && (fade || turn || controls.autoRotate || held || now < until || drawnPR !== PR_FULL)) raf = requestAnimationFrame(frame);
+      if (!raf && (fade || turn || controls.autoRotate || held || now < until || drawnPR !== PR_FULL || MK.part)) raf = requestAnimationFrame(frame);
     };
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(frame); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
@@ -1942,9 +2002,9 @@ export function Globe3D() {
       // “The Earth, then” at a moment (the one shown, or any other): the lede, the paragraph, the figures, what was here, the curve's sentence and the
       // reader's own line, with the numbers they were made from (the town's clause only for the moment shown)
       then: (tt?: number) => { const t0 = tt ?? (cur ? cur.t : 0); return thenOf(thenIn(W, t0), cur && Math.abs(cur.t - t0) < 1e-9 ? townSay(townCardOf(cur), W.underIce) : null, LIFE.all); }, stepping: () => stepping, dist: () => camera.position.length(), fitDist: () => fitLen, tune: (k: Partial<typeof LOOK0>) => { for (const [n, v] of Object.entries(k)) if (n in SHOW && isFinite(v as number)) SHOW[n as keyof typeof LOOK0] = v as number;
-        U.uLook.value.set(SHOW.wl, SHOW.relief, SHOW.sat, SHOW.expo); U.uRim.value = SHOW.rim; AU.uAtmo.value = SHOW.atmo; placeMarks(); kick(); return { ...SHOW }; }, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text),
+        U.uLook.value.set(SHOW.wl, SHOW.relief, SHOW.sat, SHOW.expo); U.uRim.value = SHOW.rim; AU.uAtmo.value = SHOW.atmo; placeMarks(true); kick(); return { ...SHOW }; }, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text),
         where: marks.filter(m => !m.pick && !m.life).map(m => { const v = m.p.clone().normalize(); return [m.text, +(Math.asin(v.y) * 180 / Math.PI).toFixed(2), +(Math.atan2(-v.z, v.x) * 180 / Math.PI).toFixed(2)] as [string, number, number]; }),   // (where each name stands at this moment)
-        life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
+        life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), settled: !MK.part, arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
@@ -2080,7 +2140,8 @@ export function Globe3D() {
           if (n + f > bd) { bd = n + f; best = [lat, lon]; } }
         return best; },
       offset: () => view ? view.x1 : 0,
-      perf: () => ({ ...PERF, builds: PERF.builds.slice(), slices: PERF.slices.slice(), parts: { ...PARTS }, piece: { ...PIECE }, px: drawnPR, canvasPx: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
+      // (names: the passes over the names so far, in full, carried, and skipped because nothing had changed)
+      perf: () => ({ ...PERF, builds: PERF.builds.slice(), slices: PERF.slices.slice(), parts: { ...PARTS }, piece: { ...PIECE }, names: { full: MK.full, carried: MK.light, skipped: MK.skip }, px: drawnPR, canvasPx: renderer.getPixelRatio(), tris: (earth.geometry.index ? earth.geometry.index.count : earth.geometry.getAttribute('position').count) / 3,
         verts: earth.geometry.getAttribute('position').count, tex: cur ? { land: (cur.land.image as HTMLCanvasElement).width, cover: cur.cover ? (cur.cover.image as HTMLCanvasElement).width : 0 } : null }),
       // as a hand dragging the dial asks: each moment quickly, one after another (show(t, true)); go(t): one moment in full
       scrub: (ts: number[]) => { for (const x of ts) show(x, true); }, go: (x: number) => show(x),

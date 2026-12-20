@@ -85,6 +85,34 @@ expert's eye*: the seas figure (16% of the continents under the sea 150 million 
 of land and sea, and the card says how it is counted (drowned edges to about 1,400 m); a reader may expect more sea over the land in a warm
 age with no ice caps drawn, so it is worth an expert's look now that it is a headline figure and not a line of small type.
 
+**17 Dec 2026: smooth motion 1, turning — a name is a grab, and a turn writes only what changed** (Evan, from his phone: “the movement needs to
+be reactive and buttery smooth … if that requires a new approach then so be it”; branch `smooth-1`, not on main or live). The turn was measured
+with every WebGL draw cut to one pixel, so the page's own work can be timed in headless Chromium by the processor's time, not the clock's; an
+independent judge read the figures and listed nine fixes. These are the first three (`CLAUDE.md` › The living globe names the functions).
+*1. A press on a name is a grab.* A drag that began on a name did nothing (0° turned; in 1500 CE the names cover 11% of the Earth's disc on a
+desktop, 8% on a phone). The controls now listen on the host, which holds the canvas, the lines and the names: a press on a name waits; let go
+within 6 px it is a tap and the card opens, as it does from the keyboard; once it has moved 6 px the hand has the Earth, holding the point then
+under it, and no card opens. A second finger makes a pinch at once. The page's cards and panels are outside the host and never turn the globe.
+*2. The lines* (trade routes, walls, roads, a belief's travels): each of the 46 paths was rewritten on every frame, an empty string to each one
+whose layer was off. A path is now written only when its string changes, a hidden layer's once, each point to the half pixel (whole pixels made
+a straight sea route a line of small kinks on a phone's screen: looked at, `LINE_Q`).
+*3. The names*: nothing is read back from the page (each mark keeps what its element holds), and the pass that chooses which names are shown runs
+on every third moving frame, the names only carried on the two between; what stands when the hand stops is always a full pass's, and then the
+loop rests. *Measured* (median processor ms per drawn frame while a hand turns the globe for 10 s, base → after; phone = 390 × 844 with the
+processor slowed 3×): the page's script, 1500 CE with the lines on, desktop 0.92 → 0.84, phone 3.27 → 2.84; 150 Ma, desktop 0.50 → 0.42, phone
+1.73 → 1.63; 1500 CE with Trade routes and Great works off, desktop 0.53 → 0.46, phone 2.71 → 1.44 (and its style work 2.07 → 1.58, script and
+page work together 7.81 → 5.04); writes to a line's path per frame with those layers off, 46 → 0. *What it did not buy, said plainly*: with the
+lines on and the globe turning, every line in view moves on every frame, so it is still written and painted again: the browser's painting of
+the lines' layer (8–9 ms a frame on the desktop) is as it was, and so is the style work of moving thirty-odd names. That cost needs another way
+of drawing, not fewer writes; the judge's list for later has it (the lines drawn in the globe's own picture as ribbons, the names from one
+sheet of lettering, the buttons kept for the keyboard and the cards).
+*Checks* (`app/scripts/check.cjs`, the block “THE HAND ON A NAME, AND WHAT A TURN WRITES”, 9 on a desktop, 10 on a phone): a 120 px drag of
+a real mouse or finger begun on a name turns the Earth more than 5° and opens no card; a tap and the keyboard still open it; a drag on the
+title turns nothing; a second finger makes a pinch; with the lines' layers off a turn writes to no path; no name's style or class is read back
+(counted by wrapped getters); full passes on every third moving frame; the names at rest equal a fresh full pass; the loop then asks for no
+frames; with the lines on a still frame writes nothing. The picture at rest is unchanged: `hash()` at 150, 66, 20, 0.02 and 800 Ma equals the
+base build's on both devices, and so do the names shown.
+
 **16 Dec 2026: ready to share, first climb** (branch `share-climb`, not on main or live: Evan's yes first). The share eval (`tools/look/share.mjs`,
 rubric `share-rubric.md`) scored the live build 65.7 (phone 62.9, laptop 68.5); after this climb 74.4 (phone 73.8, laptop 75.0; run
 `~/.cache/before-us/look/2026-12-16-share-c3`). Changed, nothing removed: a one-line opener and a first-step hint
