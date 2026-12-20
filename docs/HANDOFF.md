@@ -3,9 +3,39 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 20 Dec 2026, 13:35 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 20 Dec 2026, 13:50 UTC.
 
-## 20 Dec, 13:35 UTC: where it stands now (read this first)
+## 20 Dec, 13:50 UTC: the diorama view's frame is on the branch (read this first)
+
+On the branch since `5c40f1b` (pushed), all of it additive and not on the live site:
+
+- **The scene** `content/dioramas/kemkem.json`: the Kem Kem rivers as nine parts of the ground, each naming the decision of
+  the site's brief it rests on (`from`), and the site's own thirteen animals at their own lengths, each with a home and a
+  zone. `app/scripts/export-content.mjs` refuses a scene that rests on no decision, differs from the site's list or names
+  something its brief rules out, and writes `app/public/data/dioramas.json`; a site with one gets `dio: true` in `sites.json`.
+- **Where everything is** `app/src/diorama/scene.ts`: the river's middle line and banks, the bars, trees and logs, and each
+  animal's closed loop on its own ground (`lay`, `fit`, `pose`); a function of the clock, no chance.
+- **The page** `app/src/Diorama.tsx`, `#/diorama/<id>[/at/<Ma>]`: one scale, north up, a scale bar that follows the zoom,
+  drag, pinch, wheel, + and −, a tap names an animal or a part of the ground and says how sure it is (found in these rocks,
+  worked out, imagined), “How sure are we?”, Escape and Back to the globe at the moment it came from. Hooks `window.__diorama`.
+- **Three ways in from the living globe** (`Globe3D.tsx`): “See it from above →” on the place's card; “Take me to…” (“from
+  above”); and, close over the place (`OVER_DIST`, `OVER_COS`), a pill above the time panel, “You are over the Kem Kem
+  rivers. See it from above →”. Hooks `over()`, `dios()`.
+- **Checks** in `app/scripts/check.cjs`: THE DIORAMA (21, both devices; pass alone) and THE WAY INTO THE DIORAMA FROM THE
+  GLOBE (being proved as this is written).
+- **Not chosen yet: the manner of drawing.** `app/src/diorama/draw.ts` is a plain placeholder (flat grounds, ellipses) that
+  keeps the exports the page needs (`paint`, `toScreen`, `toScene`, `FPS`, `View`). Three candidates are being drawn as
+  standalone pages by a workflow (scratch `diorama/c1` a pixel plate, `c2` a stroke print, `c3` a tilted block; run
+  `wf_f1c94025-3c2`), then judged blind; Evan picks; the pick replaces `draw.ts`. Evan's own picture was never seen by this
+  session: ask him for it or for its colours and stroke.
+- **Then:** docs (`CLAUDE.md`, `docs/PLAN.md`), a second and third site (the Morrison and White Sands have briefs under
+  `content/compositions/period-*.json`), each with its own scene file.
+
+Also in `5c40f1b`'s history: a check-order fix (`0adbbb7`). The whole app run on `7359f09` failed one check on a desktop,
+“the first screen says what this is…”, because the check before it opened About, and a click is a first touch that sends the
+opener's pill away. The header's links are now read first and About is opened after the pill's check.
+
+## 20 Dec, 13:35 UTC: where it stood
 
 Branch tip `7359f09`, pushed. On it: everything below, and **the blind judges' phone list P1–P10, all landed**
 (`CLAUDE.md` › The blind judges' phone list; `docs/PLAN.md` › 20 Dec 2026).

@@ -126,6 +126,7 @@ const groundName = (lat: number, lon: number) => { const n = nearTown(lat, lon);
 const savedTown = (): Town | null => { try { const v = JSON.parse(localStorage.getItem(TOWN_KEY) || 'null'); return v && typeof v.lat === 'number' && typeof v.lon === 'number' ? (v.name === 'This ground' ? { ...v, name: groundName(v.lat, v.lon) } : v) : null; } catch { return null; } };
 const kmBetween = (a: THREE.Vector3, b: THREE.Vector3) => Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * 6371;
 const near = (P: Place, t: number) => Math.abs(P.t - t) <= Math.max(0.1 * P.t, 0.006);
+const OVER_DIST = 1.9, OVER_COS = Math.cos(8 * Math.PI / 180);   // “close over a place”: the camera nearer than this (the Earth's radius is 1), within 8° of the place
 const during = (s: Spark, t: number) => { const pad = 0.02 * t + 0.0001; return t <= s.from + pad && t >= s.to - pad; };
 const spanWords = (s: Spark) => { const w = (x: number) => x < 0.0117 ? `${Math.round(x * 1e6).toLocaleString('en')} years ago` : x < 1 ? `${Math.round(x * 1000).toLocaleString('en')} thousand years ago` : `${+x.toFixed(x < 10 ? 2 : 1)} million years ago`;
   return s.from - s.to < 0.0001 ? w((s.from + s.to) / 2) : `From ${w(s.from).replace(/ ago$/, '')} to ${w(s.to)}`; };
@@ -1744,6 +1745,7 @@ export function Globe3D() {
       if (prMove !== was) try { localStorage.setItem(PR_KEY, prMove.toFixed(3)); } catch { /* */ } };
     const setPR = (x: number) => { if (drawnPR === x) return; drawnPR = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
+    let dioT = NaN, dioV: { P: Place; v: THREE.Vector3 }[] = [], overId = '';   // the places with a diorama, where each lay at the moment shown, and the one the view is over
     const frame = (now: number, force = false) => {
       if (force && raf) cancelAnimationFrame(raf); raf = 0; if (!live) return;
       if (view && view.from && now - view.from < 450) { const k = Math.min(1, (now - view.from) / 450), e = k * k * (3 - 2 * k), w = el.clientWidth, h = el.clientHeight;
@@ -1764,6 +1766,12 @@ export function Globe3D() {
       if (cb) { const ro = controls.roll, off = Math.abs(ro) > NORTH, st = off ? 1 : fitLen > 0 && camera.position.length() < fitLen * 0.97 ? 2 : 0;
         if (!(Math.abs(ro - CMP.ro) <= 1e-4)) { CMP.ro = ro; cb.style.setProperty('--ro', (ro * 180 / Math.PI).toFixed(2) + 'deg'); }
         if (st !== CMP.st) { CMP.st = st; const w = ['North is up', 'Put north back up', 'Back to the whole Earth'][st]; cb.dataset.st = String(st); cb.setAttribute('aria-label', w); cb.title = w; } }
+      // close over a place that has a diorama, the page offers the view from above (Evan, 20 Dec 2026: “for the view of the globe, where
+      // you're like zooming in, and then you can … see a bird's eye view of the ages”): within OVER_DEG of where the place lay at this
+      // moment, nearer than OVER_DIST, and only at a moment near the place's own (as its name on the globe)
+      if (cur) { if (cur.t !== dioT) { const tt = cur.t; dioT = tt; dioV = []; for (const P of PLACES) if (P.dio && near(P, tt)) { const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), tt); if (ll) dioV.push({ P, v: vOf(ll[0], ll[1]) }); } }
+        const len = camera.position.length(), hit = len <= OVER_DIST && !stepping ? dioV.find(o => o.v.dot(camera.position) / len >= OVER_COS) : undefined, id = hit ? hit.P.id : '';
+        if (id !== overId) { overId = id; setOver(hit ? hit.P : null); } }
       if (held || anim || (moved && !spin)) lastMove = now; if (moved) lastCam = now;
       // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
       const light = !force && now - lastMove < 200;
@@ -2020,7 +2028,7 @@ export function Globe3D() {
       ready: () => !!cur && !fade && !busy && !pend, t: () => cur?.t, clim: () => lastClim,
       // “The Earth, then” at a moment (the one shown, or any other): the lede, the paragraph, the figures, what was here, the curve's sentence and the
       // reader's own line, with the numbers they were made from (the town's clause only for the moment shown)
-      then: (tt?: number) => { const t0 = tt ?? (cur ? cur.t : 0); return thenOf(thenIn(W, t0), cur && Math.abs(cur.t - t0) < 1e-9 ? townSay(townCardOf(cur), W.underIce) : null, LIFE.all); }, stepping: () => stepping, dist: () => camera.position.length(), fitDist: () => fitLen, tune: (k: Partial<typeof LOOK0>) => { for (const [n, v] of Object.entries(k)) if (n in SHOW && isFinite(v as number)) SHOW[n as keyof typeof LOOK0] = v as number;
+      then: (tt?: number) => { const t0 = tt ?? (cur ? cur.t : 0); return thenOf(thenIn(W, t0), cur && Math.abs(cur.t - t0) < 1e-9 ? townSay(townCardOf(cur), W.underIce) : null, LIFE.all); }, stepping: () => stepping, over: () => overId, dios: () => dioV.map(o => ({ id: o.P.id, lat: Math.asin(o.v.y) * 180 / Math.PI, lon: Math.atan2(-o.v.z, o.v.x) * 180 / Math.PI })), dist: () => camera.position.length(), fitDist: () => fitLen, tune: (k: Partial<typeof LOOK0>) => { for (const [n, v] of Object.entries(k)) if (n in SHOW && isFinite(v as number)) SHOW[n as keyof typeof LOOK0] = v as number;
         U.uLook.value.set(SHOW.wl, SHOW.relief, SHOW.sat, SHOW.expo); U.uRim.value = SHOW.rim; AU.uAtmo.value = SHOW.atmo; placeMarks(true); kick(); return { ...SHOW }; }, marks: () => ({ town: here ? { name: here.name, steps: here.trail.length } : null, names: marks.filter(m => !m.pick && !m.life).map(m => m.text),
         where: marks.filter(m => !m.pick && !m.life).map(m => { const v = m.p.clone().normalize(); return [m.text, +(Math.asin(v.y) * 180 / Math.PI).toFixed(2), +(Math.atan2(-v.z, v.x) * 180 / Math.PI).toFixed(2)] as [string, number, number]; }),   // (where each name stands at this moment)
         life: marks.filter(m => m.life).map(m => m.text), lifeSel: LIFE.sel, range: RNG.info && range.visible ? RNG.info : null, places: marks.filter(m => m.pick).map(m => m.text), shown: marks.filter(m => m.el.style.visibility === 'visible').map(m => m.text), named: marks.filter(m => m.el.style.visibility === 'visible' && (m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'))).map(m => m.text), R: Math.round(lastR), settled: !MK.part, arrows: arrows.count, finds: (finds.geometry.getAttribute('position')?.count) || 0, rocks: rocks.visible ? (rocks.geometry.getAttribute('position')?.count) || 0 : 0, plates: cur?.plates, fastest: cur?.fastest, waters: cur?.wn || null, lakes: cur ? cur.lakes.map(k => k.name) : [],
@@ -2241,6 +2249,7 @@ export function Globe3D() {
   // a first visit's first step (the share eval, 16 Dec 2026: no word on the first screen said what this is): a line that says it, and what to try
   // first; the hint goes at the first touch, key or wheel, for this visit (on a phone the line goes with it, so the Earth keeps the screen)
   const [fresh, setFresh] = useState(true);
+  const [over, setOver] = useState<Place | null>(null);   // close over a place that has a diorama: the page offers the view from above
   useEffect(() => { if (!fresh) return; const off = () => setFresh(false), o = { capture: true, passive: true };
     addEventListener('pointerdown', off, o); addEventListener('keydown', off, o); addEventListener('wheel', off, o);
     return () => { removeEventListener('pointerdown', off, o); removeEventListener('keydown', off, o); removeEventListener('wheel', off, o); }; }, [fresh]);
@@ -2298,6 +2307,9 @@ export function Globe3D() {
       out.push({ kind: 'period', label: p.name, sub: span(p.start, p.end), color: p.color, go: () => goRef.current((p.start + p.end) / 2) });
     for (const P of PLACES) out.push({ kind: 'painting', label: P.title, sub: timeWords(P.t) + (P.where ? ', ' + P.where : ''), keys: P.where,
       pic: P.img ? `url(${import.meta.env.BASE_URL}painted/thumbs/${P.img.split('/').pop()})` : undefined, go: () => goRef.current(P.t, { text: P.title.replace(/^The [A-Z][a-z]+: /, ''), pick: { place: P } }, 'places') });
+    // (a place with a diorama: the same site seen from the sky, drawn in code; Diorama.tsx)
+    for (const P of PLACES) if (P.dio) out.push({ kind: 'painting', word: 'From above', label: P.title.replace(/^Life at the /, 'The ') + ', from above', sub: timeWords(P.t) + (P.where ? ', ' + P.where : ''),
+      keys: 'diorama bird eye sky above aerial view ' + (P.where || ''), go: () => { location.hash = '#/diorama/' + P.id + '/at/' + P.t; } });
     for (const x of GLOBE.sparks) out.push({ kind: x.kind, label: x.name, sub: span(x.from, x.to), keys: x.kind === 'impact' ? 'asteroid impact crater' : 'volcano eruption lava',
       go: () => goRef.current((x.from + x.to) / 2, { text: x.name, pick: { spark: x } }, 'places') });
     for (const [n, lat, lon] of GLOBE.towns) out.push({ kind: 'town', label: n, sub: 'where its ground lay', keys: 'town city', go: () => findRef.current.chooseTown({ name: n, lat, lon }) });
@@ -2406,6 +2418,7 @@ export function Globe3D() {
     {banner && <div className="g3-banner" role="note"><b>{banner[0]}</b><span>{banner[1]}</span></div>}
     {/* a first visit's words, above the time panel: what this is, and what to try first; gone at the first touch, key or wheel */}
     <p className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span> <span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></p>
+    {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it from above →</b></a>}
     <nav className="g3-time">
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}

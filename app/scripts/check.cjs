@@ -2040,12 +2040,15 @@ srv.listen(0, '127.0.0.1', async () => {
     if (ready) {
       const d0 = await p.evaluate(() => window.__globe3d.dist());
       await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
-      const go = await p.locator('.g3-pick a.go').innerText().catch(() => '');
+      const go = await p.locator('.g3-pick a.go').first().innerText().catch(() => '');
+      // (the card's second way in: the same place from the sky, Diorama.tsx; its address carries the moment, so its Back returns here)
+      { const dio = await p.evaluate(() => { const a = document.querySelector('.g3-pick a.g3-dio'); return a ? [a.textContent, a.getAttribute('href')] : null; });
+        ok('the living globe: the card of a place that has a diorama offers “See it from above”, at the moment shown', dio && /See it from above/.test(dio[0]) && dio[1] === '#/diorama/kemkem/at/97', JSON.stringify(dio)); }
       await p.emulateMedia({ reducedMotion: 'no-preference' });
       // (how close the camera had come when the address changed, noted as it changes: a frame drawn in software can take long enough for the
       // whole glide to end between two questions from here, Dec 2026)
       await p.evaluate(() => { window.__hc = null; addEventListener('hashchange', () => { if (!window.__hc) window.__hc = { hash: location.hash, dist: window.__globe3d.dist() }; }); });
-      await p.locator('.g3-pick a.go').click().catch(() => {});
+      await p.locator('.g3-pick a.go').first().click().catch(() => {});
       const st = await p.evaluate(() => window.__globe3d.stepping());
       const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
@@ -2060,6 +2063,39 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: back from the site is the living globe again, at the site’s time', back, await p.evaluate(() => location.hash));
     } else ok('the living globe: “Step into it” (the globe was not ready)', false);
     ok('the living globe’s step into a site raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
+    await ctx.close(); }
+  // THE WAY INTO THE DIORAMA FROM THE GLOBE (Evan, 20 Dec 2026: “for the view of the globe, where you're like zooming in, and then you can like
+  // look to see a bird's eye view of the ages”): close over a place that has a diorama the globe offers the view from above, and not from far
+  // off, over another place or at another time; “Take me to…” finds it; the offer opens it and its Back returns to the same moment
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url + '#/globe3d/97');
+    const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
+    if (ready) { await p.keyboard.press('Shift'); await p.waitForTimeout(300);
+      const seen = () => p.evaluate(() => { const a = document.querySelector('.g3-over'), r = a && a.getBoundingClientRect(), tp = document.querySelector('.g3-time').getBoundingClientRect();
+        return { over: window.__globe3d.over(), text: a ? a.textContent : '', href: a ? a.getAttribute('href') : '', fits: !r || (r.left >= 0 && r.right <= innerWidth && r.bottom <= tp.top && r.height >= 44) }; });
+      const at = async (lat, lon, dist) => { await p.evaluate(([a, o, d]) => { window.__globe3d.view(a, o, d); return window.__globe3d.bench(2); }, [lat, lon, dist]); await p.waitForTimeout(250); return seen(); };
+      const far = await seen(), K = (await p.evaluate(() => window.__globe3d.dios())).find(d => d.id === 'kemkem');
+      const close = K ? await at(K.lat, K.lon, 1.6) : null, aside = K ? await at(K.lat, K.lon + 30, 1.6) : null, high = K ? await at(K.lat, K.lon, 2.6) : null, again = K ? await at(K.lat, K.lon, 1.6) : null;
+      ok('the living globe: close over a place that has a diorama it offers the view from above (not from far off, nor over another place), in a pill above the time panel that fits a phone',
+        K && !far.over && !far.text && close.over === 'kemkem' && /You are over the Kem Kem rivers/.test(close.text) && /See it from above/.test(close.text) && close.href === '#/diorama/kemkem/at/97' && close.fits
+          && !aside.over && !aside.text && !high.over && again.over === 'kemkem', JSON.stringify({ K, far, close, aside, high }));
+      // “Take me to…” finds it by the words a reader might type
+      await p.locator('.g3-findbtn:visible').first().click(); await p.locator('.g3-find input').fill('from above'); await p.waitForTimeout(250);
+      const offers = (await p.locator('.g3-find-it').allInnerTexts()).map(x => x.replace(/\n/g, ' · ')); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      ok('the living globe: “Take me to…” offers the diorama for “from above”', offers.some(o => /The Kem Kem rivers, from above/.test(o) && /From above/.test(o)), JSON.stringify(offers.slice(0, 4)));
+      // the offer opens the diorama; its Back is the globe at the same moment
+      await p.locator('.g3-over').click().catch(() => {});
+      const opened = await p.waitForFunction(() => window.__diorama && window.__diorama.ready() && location.hash === '#/diorama/kemkem/at/97', null, { timeout: 30000 }).then(() => true, () => false);
+      if (opened) await p.locator('.dio-back').click();
+      const back = opened && await p.waitForFunction(() => location.hash === '#/globe3d/97' && document.querySelector('.g3 .g3-host canvas'), null, { timeout: 120000 }).then(() => true, () => false);
+      ok('the living globe: the offer opens the diorama, and its Back is the living globe at the same moment', opened && back, await p.evaluate(() => location.hash));
+      // at a moment far from the place's own the offer is not made, whatever the view
+      await p.evaluate(() => { location.hash = '#/globe3d/66'; }); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      const other = K ? await at(K.lat, K.lon, 1.6) : null;
+      ok('the living globe: at another moment no diorama is offered over the same ground', other && !other.over && !other.text, JSON.stringify(other));
+    } else ok('the living globe: the way into the diorama (the globe was not ready)', false);
+    ok('the way into the diorama from the globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // THE DIORAMA (Diorama.tsx, diorama/scene.ts, diorama/draw.ts; Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites
   // first … so then they have an idea of the type of environment” · “It's like a diorama view”): a fossil site seen from the sky, drawn in

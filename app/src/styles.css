@@ -944,6 +944,12 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3:not(.fresh) .g3-hint, .g3.carded .g3-hint, .g3.finding .g3-hint { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 @media (prefers-reduced-motion: reduce) { .g3-hint, .g3:not(.fresh) .g3-hint { transition: none; } }
 @media (max-width: 600px) { .g3-hint { border-radius: 14px; padding: 7px 12px 8px; } .g3-hint .g3-intro { font-size: 14.5px; } }
+/* close over a place that has a diorama: the offer of the view from above, where the opener's pill stood (Diorama.tsx) */
+.g3-over { position: absolute; left: 50%; bottom: calc(var(--g3-foot, 200px) + 12px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; min-height: 44px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; padding: 8px 18px; border-radius: 22px; background: rgba(10, 14, 22, 0.94); border: 1px solid rgba(214, 170, 92, 0.55);
+  font: 14px/1.35 system-ui, sans-serif; color: rgba(242, 234, 216, 0.92); text-decoration: none; text-align: center; z-index: 3; }
+.g3-over b { color: #f0c878; font-weight: 600; white-space: nowrap; }
+.g3.carded .g3-over, .g3.finding .g3-over, .g3.fresh .g3-over { display: none; }
 /* the Layers panel: the main switches, then “More layers” (a quiet line across the panel) that opens the rest */
 .g3-layers .g3-laymore { grid-column: 1 / -1; min-height: 40px; justify-content: center; gap: 8px; color: rgba(239, 230, 210, 0.78); font-size: 13px;
   border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0 0 8px 8px; margin-top: 2px; }
