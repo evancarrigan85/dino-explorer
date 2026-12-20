@@ -683,6 +683,14 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the living globe: a member of the branch from another time takes the globe to its time, opens its card and pins its sites', lat >= 145 && lat <= 155 && lac === 'Allosaurus' && !!lm
         && /alive at this moment/.test(await p.locator('.lf-card').innerText()), lat + ' ' + lac);
       const arng = await p.waitForFunction(() => { const r = window.__globe3d.marks().range; return r && r.id === 'allosaurus' && r; }, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
+      // the gold is named on the card itself, in a line under its dates, and only while there is gold to name (the animal alive at the moment): a
+      // judge on a phone, 17 Dec 2026, could not tell what the gold shape on the Earth was without scrolling the card to its sites
+      const gold1 = await p.locator('.lf-gold').innerText().catch(() => '');
+      await p.evaluate(() => { location.hash = '#/globe3d/100'; });
+      await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 100 && /not at this moment/.test(document.querySelector('.lf-lived')?.textContent || ''), null, { timeout: 240000 }).catch(() => {});
+      const gold0 = await p.evaluate(() => ({ gold: !!document.querySelector('.lf-gold'), range: window.__globe3d.marks().range, lived: document.querySelector('.lf-lived')?.textContent || '', card: document.querySelector('.lf-card h2')?.textContent || '' }));
+      ok('the living globe: an animal’s card says what the gold on the globe is, in a line under its dates, and only while the animal is alive at the moment (at another time the card stays, without the line or the gold)',
+        /^Gold on the globe: where its fossils have been found\.$/.test(gold1.trim()) && !gold0.gold && gold0.range === null && /not at this moment/.test(gold0.lived) && gold0.card === 'Allosaurus', gold1 + ' ' + JSON.stringify(gold0));
       await p.locator('.lf-card .x').click();
       const rgone = await p.waitForFunction(() => window.__globe3d.marks().range === null, null, { timeout: 20000 }).then(() => true, () => false);
       ok('the living globe: the area follows the chosen animal to its own time, and goes when its card closes', !!arng && arng.t === lat && arng.placed >= 20 && rgone, JSON.stringify(arng) + ' ' + rgone);
@@ -1012,10 +1020,19 @@ srv.listen(0, '127.0.0.1', async () => {
       const st = () => p.evaluate(() => { const g = window.__globe3d; return { ...g.lens(), grain: g.grain(), ch: g.probe().chroma, dist: +g.dist().toFixed(3) }; });
       await p.locator('.g3-surebtn').click(); await p.waitForTimeout(600);
       const s0 = await st(), nStops = await p.locator('.g3-sure-stops button').count();
-      await p.locator('.g3-sure-stops button').nth(1).click(); await p.waitForTimeout(800); const s1 = await st();
+      await p.locator('.g3-sure-stops button').nth(1).click(); await p.waitForTimeout(800); const s1 = await st(), key1 = await p.locator('.g3-sure-key').count();
       await p.locator('.g3-sure-stops button').nth(2).click();
-      const words = await p.waitForFunction(() => { const e = document.querySelector('.g3-sure p'); return e && /[\d,]+ fossil finds/.test(e.innerText) && e.innerText; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => p.locator('.g3-sure p').innerText());
+      const words = await p.waitForFunction(() => { const e = document.querySelector('.g3-sure p'); return e && /[\d,]+ fossil finds/.test(e.innerText) && e.innerText; }, null, { timeout: 120000 }).then(h => h.jsonValue(), () => p.locator('.g3-sure p:not(.g3-sure-key)').innerText());
       await p.waitForTimeout(1000); const s2 = await st();
+      // the marks it brings are keyed where the reader is looking: on a phone the legend is left out, so the lens's own bar names them (a judge
+      // on a phone, 17 Dec 2026: squares, diamonds and dots over the Earth and nothing saying what they are); on a wide screen the legend does
+      const key2 = await p.evaluate(() => { const k = document.querySelector('.g3-sure-key'), L = document.querySelector('.g3-legend'), bar = document.querySelector('.g3-sure').getBoundingClientRect(), r = k && k.getBoundingClientRect();
+        return { text: k ? k.innerText.replace(/\s+/g, ' ') : null, glyphs: k ? k.querySelectorAll('svg.rk, i.sw').length : 0, inBar: !!r && r.top >= bar.top && r.bottom <= bar.bottom + 1 && r.left >= bar.left && r.right <= bar.right + 1, onScreen: !!r && r.bottom <= innerHeight && r.right <= innerWidth,
+          fs: k ? parseFloat(getComputedStyle(k).fontSize) : 0, legend: !!L && getComputedStyle(L).display !== 'none' && /fossil finds/.test(L.innerText) && L.querySelectorAll('svg.rk').length >= 4 }; });
+      ok(dev + ': “How sure are we?” keys the marks it brings where the reader looks: ' + (mob ? 'on a phone its own bar names the fossil finds’ three colours and the four climate rocks, each with its mark, from the first touch of pencil and not before' : 'on a wide screen the legend does, and the bar adds no second key'),
+        mob ? key1 === 0 && !!key2.text && /a fossil find: blue in the sea, green at the shore, gold on land/.test(key2.text) && /coal/.test(key2.text) && /salt or desert crust/.test(key2.text) && /hot-climate clays/.test(key2.text) && /rubble dropped by glaciers/.test(key2.text)
+          && key2.glyphs === 5 && key2.inBar && key2.onScreen && key2.fs >= 12 && !key2.legend
+          : key1 === 0 && key2.text === null && key2.legend, key1 + ' ' + JSON.stringify(key2));
       // (the colour read on the whole Earth, where there is colour to lose: close over a desert there is little)
       const chroma = () => p.evaluate(() => window.__globe3d.probe().chroma);
       await p.evaluate(() => window.__globe3d.view(20, -30, 3.2)); await p.waitForTimeout(900); const c2 = await chroma();

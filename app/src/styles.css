@@ -1093,3 +1093,8 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-laysheet .g3-layers { position: static; transform: none; width: auto; max-height: none; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 @media (max-width: 760px) { .g3.carded .g3-right:has(.g3-laysheet) { max-height: max(200px, min(40%, 350px)); } }
 @media (hover: none) { .g3-layers button:hover { background: none; } }   /* (a touch leaves no row looking chosen: the switch says what is on) */
+/* an animal's card says near its top what the gold on the globe is; the evidence lens names its marks on a phone (the blind judges, 17 Dec 2026) */
+.g3-info.lf p.lf-gold { margin: 2px 0 8px; font-size: 13px; color: rgba(236, 228, 210, 0.82); }
+.g3-sure p.g3-sure-key { display: flex; flex-wrap: wrap; gap: 2px 12px; min-height: 0; margin: 2px 0 2px; font-size: 12px; color: rgba(242, 234, 216, 0.72); }
+.g3-sure-key span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.g3-sure-key .sw { flex: none; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(#ffd27a, #6fb5ff); }

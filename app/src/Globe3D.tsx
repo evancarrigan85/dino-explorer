@@ -2320,7 +2320,8 @@ export function Globe3D() {
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}
         words={sureWords(sure, { t, deep: !!stats?.deep, today: t <= 0.0001, iceAge: t >= 0.01 && t <= 2.6, finds: stats && !stats.deep ? stats.finds : null,
-          rocks: rockN ? rockN.n.reduce((a, b) => a + b, 0) : null, life: lifeNow, inside: layers.inside })} />}
+          rocks: rockN ? rockN.n.reduce((a, b) => a + b, 0) : null, life: lifeNow, inside: layers.inside })}
+        marks={sure > 1 && stats && !stats.deep ? <><span><i className="sw fo" />a fossil find: blue in the sea, green at the shore, gold on land</span>{ROCK_KINDS.map((r, k) => <span key={k}><RockGlyph k={k} />{r.name}</span>)}</> : null} />}
       {(() => { const play = <button className="g3-play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? 'Pause the plates' : 'Watch the plates move, towards today'}>{playing ? '❚❚' : '▶'}</button>;
         const help = <Q id="bar" onOpen={openHow} label={bar === 'ruler' ? 'The zooming dial' : 'The timeline bar'} />;
         return bar === 'ruler' ? <TimeDial t={t} onScrub={onScrub} marks={dialMarks} lead={play} swap={<><button className="g3-swap" onClick={() => chooseBar('scrub')}
@@ -2358,7 +2359,7 @@ export function Globe3D() {
     {stats && stats.deep && (layers.plates || layers.motion || fossOn || rockOn) && <div className={'g3-legend' + (lensOnly ? ' bylens' : '')}><p>Before 540 million years ago this globe has only the plate model’s land: no plate blocks, motion, fossil finds or climate rocks are drawn.</p></div>}
     {stats && !stats.deep && (layers.plates || layers.motion || fossOn || rockOn) && <div className={'g3-legend' + (lensOnly ? ' bylens' : '')}>
         {layers.plates && <p><Q id="plates" onOpen={openHow} /><i className="sw pl" />{stats.plates} blocks of the plate model carry the land and the seas near it; a bright seam where two meet.</p>}
-        {layers.motion && <p><Q id="plates" onOpen={openHow} /><i className="sw mo" />Where the plates were heading over the next million years; the fastest here {stats.fastest.toFixed(1)} cm a year. Fingernails grow a few cm a year.</p>}
+        {layers.motion && <p><Q id="plates" onOpen={openHow} /><i className="sw mo" />Where the plates were heading over the next million years; the fastest here {stats.fastest.toFixed(1)} cm a year.</p>}
         {fossOn && <p><Q id="plates" onOpen={openHow} /><i className="sw fo" />{stats.finds == null ? 'Gathering the finds…' : stats.finds ? `${stats.finds.toLocaleString('en')} fossil finds in ${sliceWords(stats.slice)}, where they lay then: blue in the sea, green at the shore, gold on land (Paleobiology Database).` : `No finds in ${sliceWords(stats.slice)} in this record.`}</p>}
         {rockOn && <p className="lg-rocks"><Q id="rocks" onOpen={openHow} />{!rockN ? 'Gathering the climate rocks…' : rockN.n.some(Boolean) ? <>Rocks that form in only one kind of climate, dated to this time, where they lay then:
           {ROCK_KINDS.map((r, k) => rockN.n[k] ? <span key={k}><RockGlyph k={k} />{r.name} {rockN.n[k]}</span> : null)}
