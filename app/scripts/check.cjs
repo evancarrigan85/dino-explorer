@@ -1856,6 +1856,30 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': with the lines switched on, frames drawn with the view still write to no line and move no name; turning, only the lines in view are written, each point to the half pixel',
         still.drawn > 0 && still.frames >= 3 && still.d === 0 && still.names === 0 && on.d > 0 && on.perFrame <= halves.paths + 6 && halves.n > 100 && halves.bad === 0, JSON.stringify({ still, on: { d: on.d, perFrame: on.perFrame, moves: on.moves }, halves }));
       await p.evaluate(() => { window.__rb.off(); delete window.__rb; }); await p.mouse.move(1, 1); }
+    // THE JUDGES' PHONE LIST (blind judges on a phone, 17 Dec 2026; the lead's fixes, 20 Dec): what they marked down, each held here.
+    // P1, the life list: a row's kind and dates are a line of their own, never cut (“About 107–73 mil…” was on every row); the key to the bar and
+    // the tick stands above the first row; a card whose words run on fades at its lower edge and not at its end, taking no room; a finger leaves
+    // no hover behind it (a row shaded by the last tap read as chosen); today's list says “are alive today”
+    { await p.goto(url + '#/globe3d/66'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      await p.keyboard.press('Shift'); await p.waitForTimeout(400); await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.lf-list li', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(700);
+      const L1 = await p.evaluate(() => { const c = document.querySelector('.g3-info.lf'), rows = [...c.querySelectorAll('.lf-list button')], key = c.querySelector('.lf-axis .lf-key'), bg = e => e ? getComputedStyle(e).backgroundColor : '';
+        const af = getComputedStyle(c, '::after');
+        return { n: rows.length, cut: rows.filter(r => [...r.querySelectorAll('.lf-when, .lf-name')].some(e => e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).textOverflow === 'ellipsis')).length,
+          whole: rows.filter(r => { const w = r.querySelector('.lf-when'), t = (r.getAttribute('title') || '').split(' — ').pop(); return w && t && w.textContent.endsWith(' · ' + t) && w.getBoundingClientRect().top >= r.querySelector('.lf-name').getBoundingClientRect().bottom - 1; }).length,
+          key: key ? key.textContent : '', keyFirst: !!key && !!(key.compareDocumentPosition(rows[0]) & 4), same: !!key && bg(key.querySelector('.kb')) === bg(rows[0].querySelector('.lf-bar')) && bg(key.querySelector('.kn')) === bg(rows[0].querySelector('.lf-now')),
+          more: c.dataset.more || null, fade: [af.position, af.height, af.pointerEvents].join(' '), sh: c.scrollHeight, ch: c.clientHeight }; });
+      await p.locator('.lf-list li').nth(2).locator('button').hover(); await p.waitForTimeout(200);
+      const hov = await p.evaluate(() => getComputedStyle(document.querySelectorAll('.lf-list button')[2]).backgroundColor);
+      await p.evaluate(() => { const c = document.querySelector('.g3-info.lf'); c.scrollTop = c.scrollHeight; }); await p.waitForTimeout(500);
+      const L2 = await p.evaluate(() => { const c = document.querySelector('.g3-info.lf'); return { more: c.dataset.more || null, sh: c.scrollHeight, end: c.scrollHeight - c.scrollTop - c.clientHeight }; });
+      await p.locator('.g3-info.lf .x').click(); await p.waitForTimeout(300);
+      ok(dev + ': the life list gives every row its kind and dates whole on a line of their own, with the key to the bar and the tick above the first row',
+        L1.n > 10 && L1.cut === 0 && L1.whole === L1.n && L1.key === 'when it livedthis moment' && L1.keyFirst && L1.same, JSON.stringify(L1));
+      ok(dev + ': a card whose words run on fades out at its lower edge (no line cut in half), takes no room for it, and does not fade once read to its end',
+        L1.sh > L1.ch + 40 && L1.more === '1' && L1.fade === 'sticky 40px none' && L2.more === null && L2.end <= 1 && L2.sh === L1.sh, JSON.stringify([L1.more, L1.fade, L1.sh, L1.ch, L2]));
+      ok(dev + (mob ? ': a finger leaves no hover behind it in the life list (a row shaded by the last tap read as chosen)' : ': a pointer over a row of the life list shades it'),
+        mob ? hov === 'rgba(0, 0, 0, 0)' : hov !== 'rgba(0, 0, 0, 0)', hov);
+    }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
     // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)

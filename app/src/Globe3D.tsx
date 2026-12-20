@@ -2326,6 +2326,15 @@ export function Globe3D() {
   useEffect(() => { setInsideHere(null); }, [t, layers.inside]);   // (the point tapped belongs to its moment)
   onInsideRef.current = (id, here) => { setInsideSel(id); setInsideHere(here); setInsideOpen(true); setPick(null); setLv([]); setThenOpen(false); setTownAsk(false); setAbout(false); };
   useEffect(() => { if (lv.length || pick || info || townAsk) setThenOpen(false); }, [lv.length, pick, info, townAsk]);   // (one card at a time)
+  // a card whose words run on below its lower edge says so with a fade there (styles.css, .g3-info[data-more]); none once it is read to its end
+  const rightRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const R = rightRef.current; if (!R) return; let af = 0;
+    const upd = () => { af = 0; for (const c of R.querySelectorAll<HTMLElement>('.g3-info')) { const more = c.scrollHeight - c.scrollTop - c.clientHeight > 8;
+      if ((c.dataset.more === '1') !== more) { if (more) c.dataset.more = '1'; else delete c.dataset.more; } } };
+    const ask = () => { if (!af) af = requestAnimationFrame(upd); };
+    const mo = new MutationObserver(ask), ro = new ResizeObserver(ask); mo.observe(R, { childList: true, subtree: true, characterData: true }); ro.observe(R);
+    R.addEventListener('scroll', ask, { capture: true, passive: true }); addEventListener('resize', ask); ask();
+    return () => { mo.disconnect(); ro.disconnect(); R.removeEventListener('scroll', ask, { capture: true }); removeEventListener('resize', ask); if (af) cancelAnimationFrame(af); }; }, []);
   const laySheet = layOpen && laySheetNow(), otherCard = !!(lv.length || pick || info || townAsk || thenOpen || about || (insideOpen && layers.inside));
   useEffect(() => { if (otherCard && laySheetNow()) setLayOpen(false); }, [otherCard]);   // (one sheet at a time at a phone's foot)
   const carded = otherCard || laySheet;
@@ -2401,7 +2410,7 @@ export function Globe3D() {
       <button className="g3-townbtn g3-tool" onClick={() => setTownAsk(a => !a)} aria-expanded={townAsk}><i className="ic" /><span className="g3-lab">{town ? town.name : <><span className="g3-long">Where was my town?</span><span className="g3-short">My town</span></>}</span></button>
       <button className="g3-about g3-tool" onClick={() => setAbout(a => a === true ? false : true)} aria-expanded={about === true} aria-label="How this globe is made"><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.6-.6 5-.3 7 1.2v10.5c-2-1.5-4.4-1.8-7-1.2z" /><path d="M17 4.5c-2.6-.6-5-.3-7 1.2v10.5c2-1.5 4.4-1.8 7-1.2z" /></svg><span className="g3-lab"><span className="g3-long">How this globe is made</span><span className="g3-short">About</span></span></button></div>
     </nav>
-    <div className={'g3-right' + (about && about !== true ? ' howing' : '')}>
+    <div ref={rightRef} className={'g3-right' + (about && about !== true ? ' howing' : '')}>
     {carded && <button className="g3-grip" onClick={() => setSheetUp(u => !u)} aria-expanded={sheetUp} aria-label={sheetUp ? 'Lower the card' : 'Raise the card'}><i /></button>}
     {laySheet && <aside className="g3-info g3-laysheet" aria-label="Layers: what the globe shows">
       <button className="x" onClick={() => setLayOpen(false)} aria-label="Close">✕</button>

@@ -82,14 +82,18 @@ export function LifeList({ t, all, onPick, onClose, help, lead }: { t: number; a
   return <aside className="g3-info lf" aria-label="Life at this moment">
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
     <h2>Life {t <= 0.00001 ? 'today' : timeWords(t)}{help}</h2>
-    <p className="lf-sub" title={groups.length > 1 ? groups.map(g => GROUP[g] || g).join(', ') : undefined}>{now.length ? <>{now.length} of this atlas’s animals and plants lived then. Best known first.</> : 'None of this atlas’s animals is known from this moment.'}</p>
+    <p className="lf-sub" title={groups.length > 1 ? groups.map(g => GROUP[g] || g).join(', ') : undefined}>{now.length ? <>{now.length} of this atlas’s animals and plants {t <= 0.00001 ? 'are alive today' : 'lived then'}. Best known first.</> : 'None of this atlas’s animals is known from this moment.'}</p>
     {/* (the reader's own line leads the list, GlobeThen.tsx YouRow; the count's sentence is shorter to make its room, the groups in its tooltip) */}
     {lead}
-    {now.length > 0 && <div className="lf-axis" aria-hidden="true"><span>{span(from, to)}</span></div>}
+    {/* (the key to a row's bar and tick stands by the strip's own words, above the first row: at the list's foot, where the note says it in full,
+        nobody had read it; the judges on a phone, 17 Dec 2026) */}
+    {now.length > 0 && <div className="lf-axis keyed"><span className="lf-key"><i className="kb" aria-hidden="true" />when it lived<i className="kn" aria-hidden="true" />this moment</span><span className="lf-axspan">{span(from, to)}</span></div>}
     <ol className="lf-list">{now.map(x => { const a = X(x.t[0]), b = X(x.t[1]);
       return <li key={x.id}><button onClick={() => onPick(x)} title={x.n + ' — ' + livedWords(x.l)}>
-        <Sil x={x} size={34} /><span className="lf-name">{x.n}<small>{GROUP[x.g] || x.g} · {livedWords(x.l)}</small></span>
+        <Sil x={x} size={34} /><span className="lf-name">{x.n}</span>
         <span className="lf-track"><span className={'lf-bar' + (x.t[0] > from ? ' more-old' : '') + (x.t[1] < to ? ' more-new' : '')} style={{ left: a + '%', width: Math.max(1.5, b - a) + '%' }} /><span className="lf-now" style={{ left: X(t) + '%' }} /></span>
+        {/* (a line of its own under the name and the bar, never cut: “Fishes · about 107–73 mil…” told nobody when) */}
+        <small className="lf-when">{GROUP[x.g] || x.g} · {livedWords(x.l)}</small>
       </button></li>; })}</ol>
     {now.length > 0 && <p className="g3-note">Each bar is when it lived, on a strip from {ago(from)} to {to <= 0.00001 ? 'today' : ago(to)} ago; the line is this moment. Its fossil sites are pinned on the globe where they lay.</p>}
   </aside>;
