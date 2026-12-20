@@ -39,13 +39,15 @@ function sureWords0(v: number, c: SureCtx): { long: string; short: string } {
 }
 
 /** the lens's bar: a slider with its three stops, the words for where it stands, a “?” and a way to close it (which puts the whole globe back) */
-export function SurePanel({ v, onChange, onClose, words, help, phone }: { v: number; onChange: (v: number) => void; onClose: () => void; words: { long: string; short: string };
-    help: ReactNode; phone: boolean }) {
+export function SurePanel({ v, onChange, onClose, words, help, phone, marks }: { v: number; onChange: (v: number) => void; onClose: () => void; words: { long: string; short: string };
+    help: ReactNode; phone: boolean; marks?: ReactNode }) {
   return <div className="g3-sure" role="group" aria-label="How sure are we?">
     <div className="g3-sure-head"><b>How sure are we?</b>{help}<button className="x" onClick={onClose} aria-label="Close, and show the whole globe">✕</button></div>
     <input type="range" min={0} max={2} step={0.01} value={v} onChange={e => onChange(+e.target.value)} aria-label="From the whole globe to only what was found"
       aria-valuetext={SURE_STOPS[v < 0.5 ? 0 : v < 1.5 ? 1 : 2]} />
     <div className="g3-sure-stops">{SURE_STOPS.map((w, i) => <button key={i} aria-pressed={Math.abs(v - i) < 0.5} aria-label={w} onClick={() => onChange(i)}>{phone ? SURE_SHORT[i] : w}</button>)}</div>
     <p aria-live="polite">{phone ? words.short : words.long}</p>
+    {/* (a phone leaves out the legend the lens brings, so its marks are named here, in one line; the blind judges, 17 Dec 2026: “the marks have no key”) */}
+    {phone && marks && <p className="g3-sure-key" aria-label="The marks on the globe">{marks}</p>}
   </div>;
 }

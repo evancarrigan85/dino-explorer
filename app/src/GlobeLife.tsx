@@ -106,6 +106,8 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     <Beside key={x.id} x={x} help={help} />
     <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
+    {/* (what the gold on the globe is, said where the card opens, not only far down it; the blind judges, 17 Dec 2026) */}
+    {here && range !== undefined && x.s.length > 0 && <p className="lf-gold"><i className="lf-swatch" aria-hidden="true" />Gold on the globe: where its fossils have been found.</p>}
     <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
     {you}
     <p>{x.f}</p>
