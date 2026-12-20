@@ -3,7 +3,7 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 19 Dec 2026, 15:10 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 20 Dec 2026, 01:25 UTC.
 
 ## Where it stopped
 
@@ -21,6 +21,33 @@ commits on local branches (this session may push only the branch above, so they 
 | `smooth-1` | `wf_ceaeceae-5af-1` | smooth motion, release 1: turning fixes, the time-scrub plumbing, engine exports | turning fixes begun |
 
 The designs they follow: `docs/PLAN.md`, and in the session's scratch folder the judges' verdicts (features and smooth time).
+
+## 20 Dec, 01:25 UTC: everything built so far is merged here (read this first)
+
+The usage limit stopped the builders twice more on 19 Dec (about 14:35 and 20:45 UTC), each time within minutes of a restart:
+other sessions on the account spend the same window. So the lead now **lands first and spends on builders second, one
+builder at a time**.
+
+Merged into this branch and pushed (tip `30fe7ee`), each resolved by hand where two features added at the same place:
+
+- `864acac` **You beside them** (whole suite on it: 366 passed, 0 failed).
+- `edc0d3b` **The Earth, then · Your ancestor, then** (`feat-then` at `2bb4ce4`; its blocks proven alone by its builder: 72 passed, 0 failed).
+  It has **not** had its adversarial review yet: the reviewer was stopped by the limit twice.
+- `735c30d` **Smooth motion 1, turning** (`smooth-1` at `e7e2793`: a press on a name is a grab; a turn writes only what changed; 21 passed alone).
+- `30fe7ee` **Phone fixes from the blind judges** (`phone-fixes`): Layers as a sheet with the whole Earth above it (P2), the gold
+  named on an animal's card (P3), the evidence lens keys its marks in its own bar (P9). Each checked alone on both devices.
+
+On the merge: tsc clean, the app builds, `node tools/eyeroll.mjs` 0 hits, the classic page regenerated with no difference.
+**Running now** (started 01:16 UTC, logs in the session's scratch folder `merged/check-all3.log` and `merged/test-all3.log`):
+`node scripts/check.cjs` and `node tools/test.js` on `30fe7ee`. Until they end, the merge is unproven as a whole.
+
+One builder is running: `smooth-1` (worktree `wf_ceaeceae-5af-1`, this branch merged in at `04f57dc`): the moving-sharpness
+controller (its first edit saved as WIP `e630b9a`), then the time-scrub plumbing, then two reviewers and a fixer. Its notes:
+scratch `move/turnB/HANDOFF.md`.
+
+Still to do, in order: read the two runs and fix what fails; look at a desktop and a phone screenshot of the merge; the
+review of “The Earth, then”; the fix list's P1, P4, P5, P6, P7; the look, geography and share evals again (the look eval has
+three scenes with no baseline: `p-66-animal`, `p-252-then`, `l-today`); a blind judge; the report to Evan.
 
 ## 19 Dec, afternoon: restarted after the third stop
 
@@ -67,7 +94,7 @@ Bless only after looking at the pictures in `~/.cache/before-us/look/`.
 
 ## Checks on the branch
 
-`node scripts/check.cjs` 340 passed, 0 failed at `3364e8a` (334 at `b946246`); the run on `864acac` is under way · `node tools/test.js` 434 passed, 0 failed · `node tools/eyeroll.mjs` 0 hits ·
+`node scripts/check.cjs` 340 passed, 0 failed at `3364e8a` (334 at `b946246`); 366 at `864acac`; the run on `30fe7ee` (all three merged) is under way · `node tools/test.js` 434 passed, 0 failed · `node tools/eyeroll.mjs` 0 hits ·
 `python3 -I tools/verify_refs.py --audit` 760 checked, all published papers.
 
 ## Next, in order
