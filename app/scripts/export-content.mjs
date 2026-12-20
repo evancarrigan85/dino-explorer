@@ -77,7 +77,7 @@ const sites = SITE_SCENES.map(s => {
   // where the fossils of the painting's animals were found (tools/build_site_finds.py) and this atlas's map of the region
   const fj = path.join(ROOT, 'content', 'sitefinds', s.id + '.json'), finds = fs.existsSync(fj) ? JSON.parse(fs.readFileSync(fj, 'utf8')) : null;
   if (finds) { const bad = Object.keys(finds.cast).filter(n => !s.cast.some(c => c.name === n)); if (bad.length) { console.error('PROBLEMS: sitefinds/' + s.id + ' names animals not in the scene: ' + bad.join(', ')); process.exit(1); } }
-  return { ...s, finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
+  return { ...s, dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
 });
 fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
 
@@ -300,6 +300,42 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   console.log('content: you beside them, of ' + life.length + ' cards ' + (sized.long + sized.across) + ' give a length (' + sized.across + ' of them across, or a shell’s), ' + sized.wing + ' a wingspan, '
     + (sized.tall + sized.shoulder + sized.family) + ' a height (' + sized.tall + ' tall, ' + sized.shoulder + ' at the shoulder, ' + sized.family + ' of the human family), ' + sized.none + ' nothing to draw to scale; '
     + sized.outline + ' are drawn as an outline to scale, ' + sized.line + ' as a measured line');
+}
+
+// The dioramas (content/dioramas/; Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites first … It's like a
+// diorama view”): a famous fossil site seen from the sky, drawn in code. Each part of the ground names the decision of the site's
+// reconstruction brief it rests on and takes its status (documented, inferred, imagined) and papers from it; each animal is one the
+// site's own papers list, at the length the site scene draws. A part with no decision, or an animal or a size that is not the site's,
+// stops the build. Fetched by the app when a diorama opens (app/public/data/dioramas.json), not bundled.
+{
+  const dir = path.join(ROOT, 'content', 'dioramas'), list = [], bad = [];
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort() : []) {
+    const D = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), S = SITE_SCENES.find(s => s.id === D.site), B = briefOf(D.site), say = m => bad.push(D.id + ': ' + m);
+    if (!S) { say('no site scene ' + D.site + ' in tools/source/data_sites.js'); continue; }
+    if (!B) { say('no reconstruction brief content/briefs/' + D.site + '.json'); continue; }
+    const dec = Object.fromEntries(Object.entries(B.layers).flatMap(([layer, v]) => v.map(d => [d.id, { ...d, layer }]))), used = new Set();
+    const from = (what, id) => { if (!dec[id]) { say(what + ' rests on no decision of the brief (“' + id + '”)'); return null; } used.add(id); return id; };
+    for (const g of D.ground) from('the ground part ' + g.id, g.from);
+    from('the light', D.light.from); from('what the animals do', D.behaviour.from); from('the animals being together', D.behaviour.together);
+    if (dec[D.light.from] && dec[D.light.from].status !== 'imagined' && !D.light.sun_from) say('the light has no direction');
+    const cast = D.cast.map(c => {
+      const sc = S.cast.find(x => x.name === c.name);
+      if (!sc) { say(c.name + ' is not in the site’s own list of animals'); return c; }
+      if (sc.len !== c.len_m) say(c.name + ' is ' + c.len_m + ' m here and ' + sc.len + ' m in the site scene');
+      if (sc.zone !== c.zone) say(c.name + ' is in “' + c.zone + '” here and “' + sc.zone + '” in the site scene');
+      if (((sc.sz || {}).m === 'wingspan') !== (c.len_is === 'wingspan')) say(c.name + ': a wingspan in one place and a length in the other');
+      if (c.from) from(c.name, c.from);
+      return { ...c, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null };
+    });
+    for (const sc of S.cast) if (!D.cast.some(c => c.name === sc.name)) say('the site lists ' + sc.name + ', which the diorama leaves out without saying so');
+    const words = [D.caption, ...D.ground.flatMap(g => [g.says]), ...D.cast.map(c => c.says)].join(' ').toLowerCase();
+    for (const w of D.never || []) if (new RegExp('\\b' + w + '(s|es)?\\b').test(words.replace(/\bno [^.;:]*/g, '').replace(/\bnot [^.;:]*/g, ''))) say('its words name “' + w + '”, which it says must never be drawn');
+    list.push({ ...D, cast, about: undefined, at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
+      refs: Object.fromEntries([...new Set([...used].flatMap(id => dec[id].refs || []))].map(k => [k, B.refs[k]])) });
+  }
+  if (bad.length) { console.error('PROBLEMS: dioramas: ' + bad.join('; ')); process.exit(1); }
+  fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); const ds = JSON.stringify(list); fs.writeFileSync(path.join(PUB, 'data', 'dioramas.json'), ds);
+  console.log('content: dioramas, ' + list.length + ' (' + list.map(d => d.id + ': ' + d.ground.length + ' parts of the ground, ' + d.cast.length + ' animals').join('; ') + '; ' + Math.round(ds.length / 1024) + ' KB)');
 }
 
 // the great events, painted (tools/paint.py event / choose-event), each with its verified papers

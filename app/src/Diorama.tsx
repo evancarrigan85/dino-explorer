@@ -1,0 +1,141 @@
+// A fossil site seen from the sky, drawn in code, with its animals living in it (Evan, 20 Dec 2026: “for the view of the globe, where
+// you're like zooming in, and then you can like look to see a bird's eye view of the ages. And you could see the animals like doing
+// that. Like maybe just at different fossil sites first … so then they have an idea of the type of environment.” · “It's like a
+// diorama view.” · “A path to a pixel feel but enough accuracy to make it useful for certain view options.”).
+//
+// What is drawn comes from the site's scene file (content/dioramas/<id>.json; the build ties every part of the ground to a decision of
+// the site's reconstruction brief and every animal and size to the site's own list): diorama/scene.ts works out the ground and where
+// each animal is at a clock time, diorama/draw.ts is the manner of drawing. Drawn to one scale, north up, and the page says so. A tap
+// names an animal or a part of the ground and says how sure it is: found in these rocks, worked out from clues, or imagined.
+// Nothing here uses chance: the same clock gives the same picture (the checks fix the clock with __diorama.set).
+import { useEffect, useRef, useState } from 'react';
+import { lay, fit, pose, type Scene, type Cast, type Part, type Status } from './diorama/scene';
+import { paint, toScreen, toScene, FPS, type View } from './diorama/draw';
+import { Badge } from './Evidence';
+import { sizeText, BASIS_WORDS } from './size';
+import type { CastMember } from './types';
+
+let all: Promise<Scene[]> | null = null;
+export const dioramas = (): Promise<Scene[]> => all ||= fetch('data/dioramas.json').then(r => r.json());
+
+export const SURE: Record<Status, string> = { documented: 'The rocks here show it.', inferred: 'Worked out from clues.', imagined: 'Imagined: nobody saw this moment.' };
+type Picked = { kind: 'animal'; c: Cast } | { kind: 'ground'; p: Part } | null;
+const BAR_M = 50;   // the scale bar, in metres
+const ZOOM_MAX = 12;   // the closest view, in pixels a metre: a 1.3 m lungfish is 16 px long
+const SLOP = 6;   // a press that moves less than this many pixels is a tap
+
+export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
+  const [scene, setScene] = useState<Scene | null | undefined>(undefined), [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
+  const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
+  useEffect(() => { let on = true; dioramas().then(a => { if (on) setScene(a.find(d => d.id === id) || null); }, () => { if (on) setScene(null); }); return () => { on = false; }; }, [id]);
+  useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
+  useEffect(() => {
+    const c = cv.current; if (!scene || !c) return;
+    const L = lay(scene), W = fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+    let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0 }, raf = 0, fixed: number | null = null, drawn = 0, last = -1e9, names = /[?&]names=1/.test(location.hash);
+    const clock = () => fixed != null ? fixed : still ? 0 : (performance.now() - t0) / 1000;
+    const frame = () => { paint(c, L, W, view, clock(), { picked: sel.current, names }); drawn++; };
+    // The view: the scene covers the screen at zoom 1 (nothing past its edge is ever shown), a hand drags it and pinches it closer, to ZOOM_MAX
+    // pixels a metre, where the small animals can be seen. One scale both ways, north up, at every zoom; the bar under the picture follows.
+    let zoom = 1, mx = 0, my = 0;
+    const WW = scene.world_m.w, WH = scene.world_m.h;
+    const place = () => { const w = view.w, h = view.h, cover = Math.max(w / WW, h / WH); zoom = Math.max(1, Math.min(Math.max(1, ZOOM_MAX / cover), zoom));
+      const ppm = cover * zoom, hx = w / (2 * ppm), hy = h / (2 * ppm), cl = (v: number, half: number, world: number) => half >= world / 2 ? 0 : Math.max(-world / 2 + half, Math.min(world / 2 - half, v));
+      mx = cl(mx, hx, WW); my = cl(my, hy, WH); view = { ...view, ppm, cx: mx, cy: my }; setBarPx(BAR_M * ppm); };
+    const size = () => { const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      view = { ...view, w, h, dpr }; place(); frame(); };
+    // (zoom about a point of the screen: the ground under it stays under it)
+    const zoomAt = (k: number, sx: number, sy: number) => { const [x, y] = toScene(view, sx, sy); zoom *= k; place(); const [x2, y2] = toScene(view, sx, sy); mx += x - x2; my += y - y2; place(); frame(); };
+    const panBy = (dx: number, dy: number) => { mx -= dx / view.ppm; my += dy / view.ppm; place(); frame(); };
+    const loop = (now: number) => { raf = 0; if (now - last >= 1000 / FPS - 2) { last = now; frame(); } if (!still && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
+    const wake = () => { if (!raf && !still && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
+    const ro = new ResizeObserver(size); ro.observe(c); size(); wake(); document.addEventListener('visibilitychange', wake);
+    // a tap: the nearest animal within reach, else a tree or a log, else the ground under it
+    const ground = (id: string) => scene.ground.find(g => g.id === id) || null;
+    tapRef.current = (sx, sy) => { const [x, y] = toScene(view, sx, sy), t = clock(); let best: Cast | null = null, bd = Infinity;
+      for (const w of W) { const p = pose(w, t), d = Math.hypot(p.x - x, p.y - y), reach = Math.max(w.c.len_m * 0.6, 16 / view.ppm); if (d < reach && d < bd) { bd = d; best = w.c; } }
+      if (best) { setPick({ kind: 'animal', c: best }); return; }
+      const near = (pts: number[][], r: number) => pts.some(p => Math.hypot(p[0] - x, p[1] - y) < r), k = L.kind(x, y), edge = k === 'east' || k === 'west' ? L.near(x, y).d - L.near(x, y).half : 99;
+      const g = near(L.trees, 9) ? ground('conifers') : near(L.logs, 9) ? ground('logs') : edge < 5 ? ground('edge-plants') : ground(k === 'water' ? 'river' : k === 'bar' ? 'pointbar' : k === 'sandbank' ? 'sandbank' : k + '-bank');
+      setPick(g ? { kind: 'ground', p: g } : null); if (still || fixed != null) frame(); };
+    // The hand. A press let go within SLOP px of where it began is a tap (it names what is under it); moved further it drags the picture;
+    // two fingers pinch about the point between them; the wheel zooms about the pointer; a double tap comes closer. Keys: arrows, + and −.
+    const pts = new Map<number, [number, number]>(); let moved = 0, pinch = 0, lastTap = 0;
+    const local = (e: PointerEvent | WheelEvent): [number, number] => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const down = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.button !== 0) return; c.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); if (pts.size === 1) moved = 0;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = 99; } };
+    const move = (e: PointerEvent) => { const was = pts.get(e.pointerId); if (!was) return; const now = local(e); pts.set(e.pointerId, now);
+      if (pts.size === 1) { moved += Math.hypot(now[0] - was[0], now[1] - was[1]); if (moved > SLOP) { panBy(now[0] - was[0], now[1] - was[1]); c.classList.add('held'); } }
+      else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch > 0 && d > 0) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; } };
+    const up = (e: PointerEvent) => { const had = pts.delete(e.pointerId); c.classList.remove('held'); if (!had || pts.size) return;
+      if (moved <= SLOP && e.type === 'pointerup') { const [sx, sy] = local(e), now = performance.now(); if (now - lastTap < 320) { lastTap = 0; zoomAt(2, sx, sy); } else { lastTap = now; setSure(false); tapRef.current(sx, sy); } } };
+    const wheel = (e: WheelEvent) => { e.preventDefault(); const [sx, sy] = local(e); zoomAt(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.004), sx, sy); };
+    const key = (e: KeyboardEvent) => { const step = 48, k = e.key; if (k === '+' || k === '=') zoomAt(1.4, view.w / 2, view.h / 2); else if (k === '-' || k === '_') zoomAt(1 / 1.4, view.w / 2, view.h / 2);
+      else if (k === 'ArrowLeft') panBy(step, 0); else if (k === 'ArrowRight') panBy(-step, 0); else if (k === 'ArrowUp') panBy(0, step); else if (k === 'ArrowDown') panBy(0, -step); else return; e.preventDefault(); };
+    c.addEventListener('pointerdown', down); c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    c.addEventListener('wheel', wheel, { passive: false }); addEventListener('keydown', key);
+    zoomRef.current = k => zoomAt(k, view.w / 2, view.h / 2);
+    (window as unknown as { __diorama?: unknown }).__diorama = {   // for app/scripts/check.cjs
+      zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH],
+      ready: () => drawn > 0, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
+      set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
+      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(view, p.x, p.y); return { name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy }; }),
+      kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y),
+      hash: () => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
+    };
+    return () => { ro.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); delete (window as unknown as { __diorama?: unknown }).__diorama;
+      c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
+      c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); };
+  }, [scene]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack]);
+
+  if (scene === undefined) return <main className="dio"><p className="dio-wait">Drawing the place…</p></main>;
+  if (!scene) return <main className="dio"><p className="dio-wait">This place has no view from above yet. <button className="link" onClick={onBack}>Back to the globe</button></p></main>;
+  const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
+  const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
+  // (the bar: 50 m while it fits, then 20, 10 or 5 m, so it is never wider than about 160 px; its length in pixels is always its metres at the picture's scale)
+  const bar = (() => { const ppm = barPx / BAR_M, m = [50, 20, 10, 5].find(v => v * ppm <= 160) || 5; return { m, px: m * ppm }; })();
+  const byStatus = (s: Status) => scene.ground.filter(g => dec(g.from)?.status === s);
+  return <main className={'dio' + (pick || sure ? ' carded' : '')}>
+    <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + ', seen from above: ' + scene.caption} />
+    <header className="dio-head">
+      <button className="dio-back" onClick={onBack}>‹ The globe</button>
+      <p className="dio-eyebrow">From above</p>
+      <h1>{scene.name}</h1>
+      <p className="dio-sub">{scene.where} · {scene.when}</p>
+    </header>
+    <footer className="dio-foot">
+      <div className="dio-scale" aria-label={'Scale: this bar is ' + bar.m + ' metres. North is up.'}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.m} m</span><span className="dio-n">N ↑</span>
+        <span className="dio-zoom"><button onClick={() => zoomRef.current(1 / 1.6)} aria-label="Move further away">−</button><button onClick={() => zoomRef.current(1.6)} aria-label="Come closer">+</button></span></div>
+      <p className="dio-cap">{scene.caption} <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
+    </footer>
+    {pick && pick.kind === 'animal' && <aside className="dio-card" aria-live="polite">
+      <button className="x" aria-label="Close" onClick={() => setPick(null)}>×</button>
+      <h2>{pick.c.name}</h2>
+      <p>{pick.c.says}</p>
+      <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (pick.c.len_m + ' m')}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
+      <p className="dio-how"><Badge s="documented" /> Its fossils are found in these rocks.</p>
+      {pick.c.from && dec(pick.c.from) && <p className="dio-how"><Badge s={dec(pick.c.from).status} /> {dec(pick.c.from).says} {dec(pick.c.from).why}</p>}
+      <p className="dio-how"><Badge s={dec(scene.behaviour.from).status} /> What it is doing here is imagined. {dec(scene.behaviour.together).says}</p>
+    </aside>}
+    {pick && pick.kind === 'ground' && dec(pick.p.from) && <aside className="dio-card" aria-live="polite">
+      <button className="x" aria-label="Close" onClick={() => setPick(null)}>×</button>
+      <h2>{pick.p.says.split(/[.:]/)[0]}</h2>
+      <p>{pick.p.says}</p>
+      <p className="dio-how"><Badge s={dec(pick.p.from).status} /> {SURE[dec(pick.p.from).status]} {dec(pick.p.from).why}</p>
+      <Papers keys={dec(pick.p.from).refs} />
+    </aside>}
+    {sure && <aside className="dio-card dio-sure" aria-live="polite">
+      <button className="x" aria-label="Close" onClick={() => setSure(false)}>×</button>
+      <h2>How sure are we?</h2>
+      {(['documented', 'inferred', 'imagined'] as Status[]).map(s => <section key={s}>
+        <h3><Badge s={s} /> {SURE[s]}</h3>
+        <ul>{byStatus(s).map(g => <li key={g.id}>{g.says}</li>)}
+          {s === 'documented' && <li>Every animal here: its fossils are found in these rocks, and each is drawn at its own length.</li>}
+          {s === 'inferred' && <li>{dec(scene.behaviour.together).says}</li>}
+          {s === 'imagined' && <><li>{dec(scene.light.from).says}</li><li>{dec(scene.behaviour.from).says}</li><li>Where each animal walks, swims or flies, and the colours of all of it.</li></>}</ul>
+      </section>)}
+      <Papers keys={Object.keys(scene.refs)} />
+    </aside>}
+  </main>;
+}

@@ -25,6 +25,7 @@ export interface Dig { id: number; name: string; lat: number; lng: number; prec:
 export interface SiteFinds { site: string; source: string; fetched: string; group: string; notes: Record<string, string>; digs: Dig[]; cast: Record<string, number[]> }
 export interface Site {
   id: string; name: string; where: string; at: [number, number]; t: number; when: string; blurb: string; setting: string; rock: string; plants: string;
+  dio?: boolean;   // it has a diorama (content/dioramas/<id>.json): the site seen from the sky, drawn in code
   cast: CastMember[]; paint: { land: string; water: string; plants: string; light: string; not: string };
   know: string; debate: string; sil: Record<string, Silhouette>; papers: Paper[];
   ground: { f: string; model: string; made: string; prompt: string; strips: string[]; check?: Check } | null;

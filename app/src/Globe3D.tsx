@@ -80,9 +80,9 @@ const REACH_P = GLOBE.climate.papers.seas.filter(p => p.key === 'kocsis2021'), P
 // the climate of a built moment: Earth's average temperature (null before 540 million years ago), the sea level of the last 3.6 million years, and the
 // share of the continents under the sea
 interface Clim { t: number; T: number | null; sl: number | null; share: Share | null }
-interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string }
+interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string; dio?: boolean }
 const PLACES: Place[] = [
-  ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where })),
+  ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where, dio: !!x.dio })),
   ...(eventsJson as unknown as (PaintedEvent & { at?: [number, number]; place?: string })[]).filter(e => e.at && e.kind !== 'extinction')   // an extinction's place is its eruption or impact
     .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
@@ -2500,6 +2500,8 @@ export function Globe3D() {
         <p className="when">{timeWords(pick.place.t)}{pick.place.where ? ' · ' + pick.place.where : ''}</p>
         <p>{pick.place.text}</p>
         <a className="go" href={pick.place.href} onClick={e => { const P = pick.place; if (P.href.startsWith('#/site') && api.current?.enter(P)) { e.preventDefault(); setPick(null); } }}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
+        {/* the same place from the sky, drawn in code with its animals moving (Diorama.tsx); its Back returns to this moment */}
+        {pick.place.dio && <a className="go g3-dio" href={'#/diorama/' + pick.place.id + '/at/' + t}>See it from above →</a>}
       </> : 'empire' in pick ? (() => { const e = pick.empire, now = t <= HIST_T ? stageAt(e, yearOf(t)) : null; return <>
         <h2><i className="g3-sw" style={{ background: e.color }} />{e.name}</h2>
         <p className="when">{e.kind} · {fmtYear(e.from)} to {e.to >= NOW_YEAR ? 'today' : fmtYear(e.to)}</p>
