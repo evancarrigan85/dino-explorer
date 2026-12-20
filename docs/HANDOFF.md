@@ -3,7 +3,39 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 20 Dec 2026, 01:25 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 20 Dec 2026, 13:35 UTC.
+
+## 20 Dec, 13:35 UTC: where it stands now (read this first)
+
+Branch tip `7359f09`, pushed. On it: everything below, and **the blind judges' phone list P1–P10, all landed**
+(`CLAUDE.md` › The blind judges' phone list; `docs/PLAN.md` › 20 Dec 2026).
+
+Whole runs: on `fa0e921` (one commit back) **app 455 passed, 0 failed; classic 434 passed, 0 failed**. A whole app run on
+`7359f09` started 13:22 UTC (the session's scratch folder, `merged/check-all5.log`); its two new blocks pass alone on both
+devices. `tools/eyeroll.mjs` 0 hits, tsc clean.
+
+**New direction from Evan (20 Dec, relayed from another chat, his words):** “for the view of the globe, where you're like
+zooming in, and then you can like look to see a bird's eye view of the ages. And you could see the animals like doing that.
+Like maybe just at different fossil sites first, for certain famous fossil sites, so then they have an idea of the type of
+environment.” · “It's like a diorama view.” · “A path to a pixel feel but enough accuracy to make it useful for certain view
+options.” He shared a picture this session cannot see (described to it as: an aerial view, few colours, ground built from many
+short strokes, small animals in big space, one bright accent). **Under way:** three style candidates of the Kem Kem rivers,
+each a standalone page drawn in code from one evidence brief (the session's scratch folder, `diorama/shared/brief.md` and
+`scene.json`; candidates `diorama/c1` a pixel plate, `c2` a stroke print, `c3` a tilted diorama block), then three blind
+judges. Next: show Evan the pictures, take his pick, then build it into the living globe (offered when close over a famous
+site), with a scene file per site made from its brief (`content/briefs/`, `content/compositions/period-*.json`), each part
+marked documented, inferred or imagined. Nothing of it is in the repository yet.
+
+**Not done, in order:** (1) the diorama view, above; (2) smooth motion 1's remainder: the moving-sharpness controller and the
+time-scrub plumbing (worktree `wf_ceaeceae-5af-1`, local branch `smooth-1`; its four agents were stopped by the usage limit
+on 20 Dec about 02:00 UTC; relaunch its workflow script with `resumeFromRunId: 'wf_8554474c-a32'`, or do it by hand from its
+note, scratch `move/turnB/HANDOFF.md`); (3) the adversarial review of “The Earth, then” (never ran: the limit, three times);
+(4) the look, geography and share evals on the final build (the look eval has three scenes with no baseline: `p-66-animal`,
+`p-252-then`, `l-today`; bless only after looking at the pictures) and a blind judge of the 16 Dec pictures against the final
+ones; (5) the report to Evan with before and after scores. Scores so far: blind phone judges 6.05 → 7.07 of 10 (16 Dec live
+site → the branch at `b946246`, before the phone list); look 84.57 (blessed) → 85.32; geography holds; share 65.7 → 74.3.
+
+Earlier notes follow, newest first.
 
 ## Where it stopped
 
