@@ -920,7 +920,7 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
       await p.locator('.g3-about').click();
       const about = await p.locator('.g3-card').innerText();
-      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /The climate line/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about) && /smaller than the maps’ one degree \(about 110 km\) is painted, not a map/.test(about) && /today’s coasts, carried on their plates, are not\s+touched/.test(about) && /None of it is evidence/.test(about) && /The timeline bar is stretched/.test(about) && /True scale/.test(about), about.slice(0, 200));
+      ok('the living globe says how it is made: the plates, the heights and their source, how much taller they are drawn, what is a sketch', /Merdith/.test(about) && /Scotese/.test(about) && /22 times taller/.test(about) && /sketch/.test(about) && /not a map/.test(about) && /shaded relief/.test(about) && /Natural Earth/.test(about) && /PhyloPic/.test(about) && /Rivers and lakes/.test(about) && /Mega-Chad/.test(about) && /Hoelzmann/.test(about) && /Ray and Adams/.test(about) && /Chandler/.test(about) && /Taagepera/.test(about) && /as its followers see it/.test(about) && /Earth’s average temperature/.test(about) && /The Earth, then is the line under the period/.test(about) && /family trees are the/.test(about) && /Where it is known from/.test(about) && /not a\s+map of where it lived/.test(about) && /Boucot, Chen and\s+Scotese/.test(about) && /no clouds/i.test(about) && /Paleobiology Database/.test(about) && /next million years/.test(about) && /smaller than the maps’ one degree \(about 110 km\) is painted, not a map/.test(about) && /today’s coasts, carried on their plates, are not\s+touched/.test(about) && /None of it is evidence/.test(about) && /The timeline bar is stretched/.test(about) && /True scale/.test(about), about.slice(0, 200));
       await p.locator('.g3-about').click();
       // the time dial (the zooming one, a tap away): the whole of Earth's history under a needle; a drag moves time, + zooms in, a tap on a band fits it
       await p.click('.ts-main > .g3-q'); await p.locator('.g3-howbtns button', { hasText: 'The zooming dial' }).click(); await p.waitForTimeout(400);
@@ -976,6 +976,8 @@ srv.listen(0, '127.0.0.1', async () => {
       // (the line under the period says no one knows; the words on the Earth say what is drawn and from when a map exists, once, not the same again;
       //  they lie on the Earth's middle, wherever it sits on the screen)
       const bn = await p.locator('.g3-banner').innerText().catch(() => ''), m3 = await p.evaluate(() => window.__globe3d.marks()), l3 = await ledeNow();
+      // (the whole Earth first: a check before this one leaves the view close in, and the lit disc's box, cut by the screen, is then not the Earth's middle)
+      await p.evaluate(() => { const g = window.__globe3d; g.view(20, -30, g.fitDist()); g.bench(2); }); await p.waitForTimeout(600);
       const b3 = await p.evaluate(() => { const r = document.querySelector('.g3-banner').getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio;
         return { bx: Math.round((r.left + r.right) / 2), by: Math.round((r.top + r.bottom) / 2), ex: Math.round((g.box[0] + g.box[2]) / 2 / d), ey: Math.round((g.h - (g.box[1] + g.box[3]) / 2) / d) }; });
       ok('the living globe: 3,000 million years ago the line under the period says no one knows where the land was, the words on the Earth’s middle say the globe shows only the sea and when the oldest map begins, and it draws no land or names',
@@ -1879,6 +1881,21 @@ srv.listen(0, '127.0.0.1', async () => {
         L1.sh > L1.ch + 40 && L1.more === '1' && L1.fade === 'sticky 40px none' && L2.more === null && L2.end <= 1 && L2.sh === L1.sh, JSON.stringify([L1.more, L1.fade, L1.sh, L1.ch, L2]));
       ok(dev + (mob ? ': a finger leaves no hover behind it in the life list (a row shaded by the last tap read as chosen)' : ': a pointer over a row of the life list shades it'),
         mob ? hov === 'rgba(0, 0, 0, 0)' : hov !== 'rgba(0, 0, 0, 0)', hov);
+    }
+    // P4, the Earth and the title: with the life list, an animal's card or a “?” part open, a phone's Earth moves up into the room above the card;
+    // its top, the sky's haze included, stays below the title's last line, at the size it had (it had been let 8 px above the title's foot, the haze
+    // further: the judges saw the Earth's edge and a pin under the title's words)
+    if (mob) {
+      const disc = () => p.evaluate(() => { const g = window.__globe3d; g.bench(2); const l = g.light(), d = devicePixelRatio, r = (l.box[2] - l.box[0]) / 2 / d, hd = document.querySelector('.g3-head').getBoundingClientRect(), rt = document.querySelector('.g3-right').getBoundingClientRect();
+        return { top: +((l.h - l.box[3]) / d).toFixed(1), haze: +((l.h - l.box[3]) / d - r * 0.075).toFixed(1), w: Math.round(2 * r), head: +hd.bottom.toFixed(1), card: Math.round(rt.top), seen: +(((rt.top - (l.h - l.box[3]) / d) / (2 * r))).toFixed(2) }; });
+      const E0 = await disc(), E = {};
+      await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.lf-list li', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(900); E.list = await disc();
+      await p.locator('.lf-list button').first().click(); await p.waitForSelector('.lf-card', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(900); E.animal = await disc();
+      await p.locator('.lf-card .g3-q').first().click(); await p.waitForSelector('.g3-how', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(900); E.how = await disc();
+      const how = await p.locator('.g3-how').count();
+      for (let i = 0; i < 4; i++) { const x = p.locator('.g3-right .x:visible').first(); if (!(await x.count())) break; await x.click(); await p.waitForTimeout(250); }
+      ok('phone: with the life list, an animal’s card or a “?” part open, the Earth’s top, its sky’s haze too, stays below the title’s last line, at the size it had, most of it above the card',
+        how === 1 && Object.values(E).every(e => e.haze >= e.head && e.top - e.head <= 30 && Math.abs(e.w - E0.w) <= 2 && e.seen >= 0.8 && e.card > e.head + 200), JSON.stringify({ E0, ...E }));
     }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)

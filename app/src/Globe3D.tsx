@@ -1798,9 +1798,10 @@ export function Globe3D() {
       // (a phone: an open card stands at the bottom, taller than the time panel, so the Earth moves up into the room above it; its size stays)
       const under = !wide && w <= 760 && panelOn && right && right.offsetHeight > 40 ? Math.max(bot, h - right.offsetTop) : bot;
       let dy = (under - (tall ? top : 0)) / 2;
-      // (but not so far up that the title lies on the Earth: its top stays at the title's foot, and the card covers its bottom instead)
+      // (but not so far up that the title lies on the Earth: its top stays below the title's foot, sky and all, and the card covers its bottom
+      //  instead. It had been let 8 px above the foot: the judges on a phone, 17 Dec 2026, saw its top under the title's words and a pin beside them)
       if (under > bot) { const rpx = (h / 2) * Math.tan(Math.asin(Math.min(1, 1 / camera.position.length()))) / Math.tan(hv);
-        dy = Math.max((bot - (tall ? top : 0)) / 2, Math.min(dy, h / 2 - top - rpx + 8)); }
+        dy = Math.max((bot - (tall ? top : 0)) / 2, Math.min(dy, h / 2 - top - rpx * ATMO_R - 4)); }
       // on a wide screen, a little right of the title; with a card open on the right, between the title's column and the card
       let x = wide ? -Math.round(Math.min(w * 0.06, 110)) : 0;
       if (wide && panelOn && right && right.offsetHeight > 40) { const R = right.offsetLeft - 16;
