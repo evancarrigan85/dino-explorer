@@ -2191,7 +2191,9 @@ export function Globe3D() {
   const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, temp: GLOBE.climate.papers.temp, sea: GLOBE.climate.papers.sea, seas: GLOBE.climate.papers.seas, you: GLOBE.you.papers, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found,
     prem: GLOBE.inside.papers.prem, crust: GLOBE.inside.papers.crust, roots: GLOBE.inside.papers.roots, drill: GLOBE.inside.papers.drill, innerAge: GLOBE.inside.papers.innerAge,
     tomo: GLOBE.inside.papers.tomo, litho: GLOBE.inside.papers.litho, llsvp: GLOBE.inside.papers.llsvp, colour: GLOBE.inside.papers.colour, slabs: GLOBE.inside.papers.slabs }), []);
-  const openHow = (id: HowId) => setAbout(id);
+  // (a “?” hands over the line it sits on, so its part can say what it explains: the part hides the card that line was on)
+  const [asked, setAsked] = useState('');
+  const openHow = (id: HowId, said = '') => { setAsked(said); setAbout(id); };
   const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
   const togglePlayRef = useRef(togglePlay); togglePlayRef.current = togglePlay;
   const liveRef = useRef(false), tNow = useRef(t); tNow.current = t;
@@ -2327,10 +2329,10 @@ export function Globe3D() {
   useEffect(() => { setInsideHere(null); }, [t, layers.inside]);   // (the point tapped belongs to its moment)
   onInsideRef.current = (id, here) => { setInsideSel(id); setInsideHere(here); setInsideOpen(true); setPick(null); setLv([]); setThenOpen(false); setTownAsk(false); setAbout(false); };
   useEffect(() => { if (lv.length || pick || info || townAsk) setThenOpen(false); }, [lv.length, pick, info, townAsk]);   // (one card at a time)
-  // a card whose words run on below its lower edge says so with a fade there (styles.css, .g3-info[data-more]); none once it is read to its end
+  // a card whose words run on below its lower edge says so with a fade there (styles.css, .g3-info[data-more], .g3-how[data-more]); none once it is read to its end
   const rightRef = useRef<HTMLDivElement>(null);
   useEffect(() => { const R = rightRef.current; if (!R) return; let af = 0;
-    const upd = () => { af = 0; for (const c of R.querySelectorAll<HTMLElement>('.g3-info')) { const more = c.scrollHeight - c.scrollTop - c.clientHeight > 8;
+    const upd = () => { af = 0; for (const c of R.querySelectorAll<HTMLElement>('.g3-info, .g3-how')) { const more = c.scrollHeight - c.scrollTop - c.clientHeight > 8;
       if ((c.dataset.more === '1') !== more) { if (more) c.dataset.more = '1'; else delete c.dataset.more; } } };
     const ask = () => { if (!af) af = requestAnimationFrame(upd); };
     const mo = new MutationObserver(ask), ro = new ResizeObserver(ask); mo.observe(R, { childList: true, subtree: true, characterData: true }); ro.observe(R);
@@ -2355,7 +2357,7 @@ export function Globe3D() {
   const layOn = LAYER_WORDS.filter(([k]) => layers[k]).length;
   const layPanel = () => { const row = ([k, w, note]: [keyof Layers, string, string]) => <div key={k} className="g3-layer">
       <button aria-pressed={layers[k]} aria-label={w} onClick={() => setLayers(l => ({ ...l, [k]: !l[k] }))}><i className="tg" /><span><b>{w}</b><small>{note}</small></span></button>
-      <Q id={LAYER_HOW[k]} onOpen={id => { setLayOpen(false); openHow(id); }} label={w} /></div>;
+      <Q id={LAYER_HOW[k]} onOpen={(id, said) => { setLayOpen(false); openHow(id, said); }} label={w} /></div>;
     const hist = (k: keyof Layers) => ['empires', 'cities', 'beliefs', 'routes', 'works'].includes(k);
     const more = LAYER_WORDS.filter(([k]) => !LAYER_MAIN.has(k)).sort((a, b) => +(hist(a[0]) !== t <= HIST_T) - +(hist(b[0]) !== t <= HIST_T)), moreOn = more.filter(([k]) => layers[k]).length;
     return <div className="g3-layers" id="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.filter(([k]) => LAYER_MAIN.has(k)).map(row)}
@@ -2366,7 +2368,7 @@ export function Globe3D() {
     <header className="g3-head">
       <nav className="g3-views" aria-label="Other views"><button className="g3-findbtn" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)" aria-expanded={findOpen}>
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span>Take me to…</span></button><span className="g3-alt"><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
-        <a className="g3-back" href={'#/at/' + t} title="This moment on the atlas map’s own globe, with its paintings">The drawn globe</a></span></nav>
+        <a className="g3-back" href={'#/at/' + t} title="This moment on the globe drawn by the classic view’s map, with its paintings">The drawn globe</a></span></nav>
       <div className="g3-when"><span className="g3-kicker">Before Us<span className="g3-kick2"> · the living globe</span></span>
         <div className="g3-titlerow"><h1>{timeWords(t)}</h1><button className="g3-share" onClick={share} aria-label="Share this moment: a link to this time, this view and the card that is open" title="Share this moment">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-4 4 4" /><path d="M4.5 10v6.5h11V10" /></svg></button></div>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
@@ -2445,6 +2447,7 @@ export function Globe3D() {
       {about === true ? <><h2>How this globe is made</h2>{HOW.map(([id, p], i) => <div key={i} data-how={id}>{p}</div>)}
         {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}</>
       : <><span className="g3-kicker">How this globe is made</span><h2>{HOW_TITLE[about]}</h2>
+        {asked && <p className="g3-asked">This explains: <q>{asked}</q></p>}
         {about === 'bar' && <p className="g3-howbtns">{bar === 'ruler' ? <button onClick={() => { chooseBar('scrub'); setAbout(false); }}>Use the timeline bar</button>
           : <><button aria-pressed={truth} onClick={() => { chooseTruth(!truth); setAbout(false); }}>{truth ? 'Back to the stretched bar' : 'True scale'}</button>
             <button onClick={() => { chooseBar('ruler'); setAbout(false); }}>The zooming dial</button></>}</p>}

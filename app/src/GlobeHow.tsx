@@ -21,14 +21,14 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         The plate model carries today’s ground on rigid blocks. Where a range has been squeezed shorter since, as Tibet has, its blocks part going
         back in time. The maps of the time have the range there. So a gap of up to about 600 km between high ground is filled from the heights on
         either side.</p></>],
-    ['coasts', <><p><b>The coasts</b> are the atlas map’s own, drawn by the same code as its map. They are today’s coast carried on its plate, except
+    ['coasts', <><p><b>The coasts</b> are the same ones the classic view’s map draws, made by the same code. They are today’s coast carried on its plate, except
         where the maps of the time clearly disagree. Before 405 million years ago they are the maps’ own. They are inked as the map inks them, with a
         fine dark line.</p><p>
         The sea beside them has the map’s <b>waterlines</b>: a few fine lines following every coast out to sea, closer together near the shore.
         Waterlines are an old mapmakers’ way of drawing water, not soundings. They say where the coast is, not how deep the sea was.</p></>],
     ['reach', <><p><b>The sea at times.</b> The sea spread over the continents and drew back again many times. Some land the coast maps call dry was
         covered when the sea rose highest. That land has a watery wash and rows of little ripples, as old sea charts drew ground the tide covers and
-        uncovers, and as the atlas map draws it. Those published coast maps ({cite(c.reach)}) push the shore out to every fossil of a sea creature of
+        uncovers, and as this atlas’s classic map draws it. Those published coast maps ({cite(c.reach)}) push the shore out to every fossil of a sea creature of
         that age.</p><p>
         Sometimes sea creatures’ own fossils show a sea that both maps leave dry: a sea urchin or sea lily, a lamp shell, an ammonite, a coral, a
         trilobite. These are the finds of the Paleobiology Database ({cite(c.pbdb)}). Round each square of about 100 km that holds such a dig lies a
@@ -113,7 +113,7 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         and less where the land rises gently from the sea. But today’s coasts, carried on their plates, are not touched.</p><p>
         The grain is worked out from the place itself, so it is the same at every visit, never chance. None of it is evidence: the heights, coasts and
         belts under it are.</p></>],
-    ['waters', <><p><b>Rivers and lakes</b> are the atlas map’s. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
+    ['waters', <><p><b>Rivers and lakes</b> are the same ones the classic view’s map draws. Today’s rivers (Natural Earth) are drawn back to 3 million years ago, when most of them
         already ran roughly where they run now. Not all: the Thames ran further north until the ice pushed it into its present valley about 450,000
         years ago (Gibbard 1977), and the globe does not show that. Each river rides the plate under it, like the land.</p><p>
         When the sea was low, the rivers run on across the dry sea floor. These are routes traced downhill over today’s sea floor, with the ice as a
@@ -124,14 +124,14 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         et al. 2015); Lakes Bonneville and Lahontan in the Ice Age American West (Oviatt 2015; Adams and Rhodes 2019); and the lake that filled the
         Chotts of Tunisia (Causse et al. 1989 and 2003). The biggest rivers are drawn more than 10 km wide so that they show; real rivers are far
         narrower.</p></>],
-    ['empires', <><p><b>Empires and great cities</b> are the atlas map’s, for the last 5,000 years. Each empire or kingdom is a rough sketch of the land it
+    ['empires', <><p><b>Empires and great cities</b> are the same ones the classic view’s map draws, for the last 5,000 years. Each empire or kingdom is a rough sketch of the land it
         held, shaded in its own colour. The biggest have a sketch at each of a few dates. The border jumps from one to the next, because nobody surveyed
         it and nothing here knows where it ran in between. Their sizes and dates follow the historians’ tables (Taagepera 1997; Turchin, Adams and Hall
         2006), and each card gives its own papers.</p><p>
         The great cities are the counts of the historians Tertius Chandler and George Modelski, 3700 BCE to 1975, as Reba, Reitsma and Seto (2016)
         mapped them, biggest first. Many counts are rough. The records hold far fewer cities in the Americas and Africa than in Europe and Asia, because
         fewer numbers were written down there.</p></>],
-    ['beliefs', <><p><b>Beliefs, trade routes and great works</b> are the atlas map’s too. Each belief is marked where it began. The oldest, the spirits
+    ['beliefs', <><p><b>Beliefs, trade routes and great works</b> are the same ones the classic view’s map draws. Each belief is marked where it began. The oldest, the spirits
         and ancestors, began everywhere long before writing, so it has no place. Choose one and a dashed line runs to each place it had reached by the
         year shown; the years are roughly when it arrived. Every belief is described as its followers see it (“Christians hold that…”), never judged.</p><p>
         A trade route joins its main stops with straight hops; real caravans and ships wandered. A great work is a small square at its place. A wall or
@@ -173,13 +173,13 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         forest. Salt and desert crusts make it dry scrub, or desert where the belts were dry already. Rubble left by ice makes it tundra, unless coal
         lies nearer. Coal is the peat of a swamp: so in the coal-forest age, 360 to 300 million years ago, the low ground beside it is swamp, and in
         the cold it is forest, never tundra. Elsewhere the colours are a sketch by latitude. A tapped place lists the rocks within 600 km.</p></>],
-    ['names', <><p><b>The names</b> are the atlas map’s: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
+    ['names', <><p><b>The names</b> are the ones the classic view’s map letters: the continents and oceans of each age, carried on their plates. <b>The places</b> are this
         atlas’s paintings, each a real place at its own moment. The great eruptions and impacts are places too, each with the papers that date it.</p></>],
     ['life', <><p><b>Life</b> is this atlas’s animal cards, the same as on its map. Each pin is a place where an animal alive at this moment was found.
         It is tied to its plate and carried to where that ground lay. The list puts the best known first: the most finds in the Paleobiology Database
         for the length of its life. Each card says how we know, what is still argued, and the papers.</p><p>
         A branch of the family shows every member on the cards against time. It is the atlas’s selection, not every animal that lived. The family
-        trees are the atlas map’s, with the papers they follow listed under each. A branch’s time comes from the animals on it in this atlas, so the
+        trees are the classic view’s own, with the papers they follow listed under each. A branch’s time comes from the animals on it in this atlas, so the
         branch itself can be older than its oldest card.</p><p>
         <b>Where it is known from:</b> an open card shades, in gold, the places on its card and the dig sites the Paleobiology Database lists for its
         genus with rock of its time. Each is tied to its plate at its rock’s age and carried to this moment. About {RANGE_KM} km round each is
@@ -207,7 +207,7 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         length says so and draws nothing to scale.</p><p>
         <b>The sentence</b> is the animal’s size divided by your height, to the nearest half below three and the nearest whole after. Under
         12 cm it says the animal would sit in your hand, as the classic view does.</p></>],
-    ['town', <><p><b>Where was my town?</b> carries a place of today back on its plate, as the atlas map’s pin does. The plate model puts that ground
+    ['town', <><p><b>Where was my town?</b> carries a place of today back on its plate, as the pin on the classic view’s map does. The plate model puts that ground
         somewhere every million years, measured against the deep Earth as the model sets it out. The distance the card gives adds up those steps, so
         it is the model’s.</p></>],
     ['light', <><p><b>Water, sand, forest, rock and ice</b> each take the light in their own way. Water mirrors the sun and the sky, sand has a soft
@@ -273,7 +273,34 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
   ];
 }
 
-/** a small “?” beside a thing, opening the part of the account that explains it */
-export function Q({ id, onOpen, label }: { id: HowId; onOpen: (id: HowId) => void; label?: string }) {
-  return <button type="button" className="g3-q" onClick={e => { e.stopPropagation(); onOpen(id); }} aria-label={'How is this made? ' + (label || HOW_TITLE[id])} title={'How is this made? ' + (label || HOW_TITLE[id])}>?</button>;
+/** the words a “?” sits beside, so the part it opens can say what it explains (a part hides the card its “?” was on; a blind judge on a phone,
+ *  17 Dec 2026, could no longer see the line he had asked about): the line the “?” is on — a card's row with its label, a heading, a legend's
+ *  line, a figure, a layer's switch — read without its “?”s and its other buttons, at most about 140 letters */
+export function saidBy(b: Element): string {
+  const host = b.closest('dt, dd, li, p, h2, h3, .th-fig, .g3-layer, .bs-you, .g3-sure-head');
+  if (!host || /^H\d$/.test(host.tagName)) return '';   // (a heading names its whole card, and the part's own title already says that)
+  // (read in the page's order, without the “?”s, the other buttons and the small print of a source; with `to`, only the words between the “?”
+  //  before it and this one: a line that holds several, “its colours … · the coast · anything under about 110 km is painted”, gives each its own)
+  const read = (root: Element, to?: Element): string => { let s = '', done = false;
+    const walk = (e: Node, top: boolean) => { if (done) return; if (e === to) { done = true; return; }
+      if (e.nodeType === 3) { s += e.textContent || ''; return; } if (e.nodeType !== 1) return; const el = e as Element;
+      if (el.matches('.g3-q')) { if (to) s = ''; return; }
+      if (!top && el.matches('.x, svg, small, [aria-hidden=true], button:not(.th-v), input')) return;
+      s += ' '; for (const c of el.childNodes) walk(c, false); s += ' '; };
+    walk(root, true); return s; };
+  const q = (sel: string) => { const e = host.querySelector(sel); return e ? read(e) : ''; };
+  let s = host.matches('.g3-layer') ? q('b') + ': ' + q('small')
+    : host.matches('.th-fig') ? q('.th-lab') + ': ' + q('b').trim() + (/^[a-z]/.test(q('.th-line').trim()) ? ' ' : '. ') + q('.th-line')   // (“21% of the continents…” is one sentence)
+    : host.tagName === 'DT' && host.nextElementSibling?.tagName === 'DD' ? read(host) + ': ' + read(host.nextElementSibling)
+    : host.tagName === 'DD' && host.previousElementSibling?.tagName === 'DT' ? read(host.previousElementSibling) + ': ' + read(host, host.querySelectorAll('.g3-q').length > 1 ? b : undefined)
+    : read(host, host.querySelectorAll('.g3-q').length > 1 ? b : undefined);
+  s = s.replace(/\s+/g, ' ').replace(/ ([,.;:!?)’”])/g, '$1').replace(/([(“‘]) /g, '$1').replace(/: [\s·,;—–-]+/, ': ').replace(/\.\.$/, '.').trim();
+  if (s.length > 140) s = s.slice(0, 140).replace(/\s+\S*$/, '') + '…';
+  s = s.replace(/^[\s·,;:—–-]+/, '').replace(/[\s,;:·—–-]+(…?)$/, '$1');
+  return s.length >= 3 ? s : '';
+}
+
+/** a small “?” beside a thing, opening the part of the account that explains it (and handing over the line it sits on, saidBy) */
+export function Q({ id, onOpen, label }: { id: HowId; onOpen: (id: HowId, said?: string) => void; label?: string }) {
+  return <button type="button" className="g3-q" onClick={e => { e.stopPropagation(); onOpen(id, saidBy(e.currentTarget)); }} aria-label={'How is this made? ' + (label || HOW_TITLE[id])} title={'How is this made? ' + (label || HOW_TITLE[id])}>?</button>;
 }

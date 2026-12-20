@@ -1731,6 +1731,8 @@ srv.listen(0, '127.0.0.1', async () => {
         // on its middle, so with the card open on a phone they move up with it and stay clear of the card (they had stood still, the card's handle across them)
         await p.goto(url + '#/globe3d/2000'); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 2000, null, { timeout: 240000 }).catch(() => {});
         await p.waitForFunction(() => !!document.querySelector('.g3-lede'), null, { timeout: 60000 }).catch(() => {});
+        // (the whole Earth first: in the whole run a check before this one leaves the view close in, and the lit disc's box, cut by the screen, is then not the Earth's middle)
+        await p.evaluate(() => { const g = window.__globe3d; g.view(20, -30, g.fitDist()); g.bench(2); }); await p.waitForTimeout(400);
         await p.click('.g3-lede'); await p.waitForSelector('.g3-then', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(900);
         const nomap = await p.evaluate(() => { const c = document.querySelector('.g3-then'), bn = document.querySelector('.g3-banner'); if (!c || !bn) return null; const r = bn.getBoundingClientRect(), g = window.__globe3d.light(), d = devicePixelRatio, card = document.querySelector('.g3-right').getBoundingClientRect();
           const eb = c.querySelector('.th-eyebrow'), parts = [...eb.querySelectorAll('.th-ebs > span')].map(e => e.getBoundingClientRect());
@@ -1896,6 +1898,37 @@ srv.listen(0, '127.0.0.1', async () => {
       for (let i = 0; i < 4; i++) { const x = p.locator('.g3-right .x:visible').first(); if (!(await x.count())) break; await x.click(); await p.waitForTimeout(250); }
       ok('phone: with the life list, an animal’s card or a “?” part open, the Earth’s top, its sky’s haze too, stays below the title’s last line, at the size it had, most of it above the card',
         how === 1 && Object.values(E).every(e => e.haze >= e.head && e.top - e.head <= 30 && Math.abs(e.w - E0.w) <= 2 && e.seen >= 0.8 && e.card > e.head + 200), JSON.stringify({ E0, ...E }));
+    }
+    // P5, a “?” part says which line it explains (the part hides the card that line was on: a judge on a phone could no longer see what he had
+    // asked about): a card's row with its label, without the “?”s and the small print; one phrase of a line that holds several; nothing for a
+    // heading, whose part's title already says it, or for the whole account. Its closing link is the app's (it had been a browser's blue), inside
+    // the card; where its words run on it fades at its lower edge; and the account no longer says “the atlas map’s” (insider talk)
+    { const lp = await p.evaluate(() => { const g = window.__globe3d; g.view(35, -100, g.fitDist()); g.bench(2); return g.landPoint(); });
+      if (lp) await p.evaluate(a => window.__globe3d.tapAt(a[0], a[1]), lp); await p.waitForSelector('.g3-info dl', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(500);
+      const row = await p.evaluate(() => { const dt = [...document.querySelectorAll('.g3-info dl dt')].find(d => /^(Height|Depth)/.test(d.textContent)); if (!dt) return null; const dd = dt.nextElementSibling;
+        return { label: dt.childNodes[0].textContent, value: dd.childNodes[0].textContent, small: (dd.querySelector('small') || {}).textContent || '' }; });
+      const part = () => p.evaluate(() => { const c = document.querySelector('.g3-how'); if (!c) return null; const a = c.querySelector('.g3-asked'), l = c.querySelector('.src .link'), cr = c.getBoundingClientRect(), lr = l && l.getBoundingClientRect(), af = getComputedStyle(c, '::after');
+        return { h2: c.querySelector('h2').textContent, said: a ? a.textContent : null, quoted: a ? getComputedStyle(a.querySelector('q')).quotes : '', size: a ? parseFloat(getComputedStyle(a).fontSize) : 0,
+          link: l ? l.textContent : '', colour: l ? getComputedStyle(l).color : '', line: l ? getComputedStyle(l).textDecorationLine : '', inside: !!lr && lr.left >= cr.left && lr.right <= cr.right + 0.5,
+          more: c.dataset.more || null, fade: [af.position, af.height, af.pointerEvents].join(' '), runs: c.scrollHeight > c.clientHeight + 8, cards: [...document.querySelectorAll('.g3-right > .g3-info')].filter(e => e.getClientRects().length).length }; });
+      const open = async sel => { await p.locator(sel).first().click(); await p.waitForSelector('.g3-how', { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(350); const r = await part(); return r; };
+      const shut = async () => { await p.locator('.g3-how .x').click().catch(() => {}); await p.waitForTimeout(250); };
+      const h = await open('.g3-info dl dt .g3-q'); await shut();
+      const coast = await open('.g3-info dd.g3-drawn .g3-q >> nth=1'); await shut();
+      const painted = await open('.g3-info dd.g3-drawn .g3-q >> nth=-1');
+      await p.locator('.g3-how .src .link').click(); await p.waitForTimeout(400);
+      const whole = await p.evaluate(() => { const c = document.querySelector('.g3-how'); return { part: c.classList.contains('part'), asked: !!c.querySelector('.g3-asked'), words: c.innerText }; }); await shut();
+      await p.locator('.g3-right .x:visible').first().click().catch(() => {}); await p.waitForTimeout(250);
+      await p.locator('.g3-lifebtn').click(); await p.waitForSelector('.lf-list li', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(400);
+      const head = await open('.g3-info.lf h2 .g3-q'); await shut(); await p.locator('.g3-info.lf .x').click().catch(() => {}); await p.waitForTimeout(250);
+      ok(dev + ': a “?” part says which line it explains: a card’s row with its label, less the “?” and the source’s small print; one phrase of a line that holds several “?”s; nothing for a heading or for the whole account',
+        row && h && h.said === 'This explains: ' + row.label + ': ' + row.value && row.small.length > 8 && !h.said.includes(row.small) && /“.*”/.test(h.quoted) && h.size >= 12 && h.cards === 0
+          && coast && coast.said === 'This explains: How it is drawn: the coast' && painted && painted.said === 'This explains: How it is drawn: anything under about 110 km is painted'
+          && head && head.said === null && /^Life/.test(head.h2) && !whole.part && !whole.asked, JSON.stringify({ row, h, coast: coast && coast.said, painted: painted && painted.said, head: head && [head.h2, head.said] }));
+      ok(dev + ': a “?” part’s closing link is the app’s own gold, underlined, inside the card; a part whose words run on fades at its lower edge; the account never says “the atlas map’s”',
+        h && h.link === 'All of how this globe is made →' && h.colour === 'rgb(243, 215, 156)' && /underline/.test(h.line) && h.inside && painted.inside
+          && (!h.runs || (h.more === '1' && h.fade === 'sticky 40px none')) && (mob ? h.runs : true) && !/atlas map/i.test(whole.words) && /classic view’s map/.test(whole.words),
+        JSON.stringify({ h, atlas: (whole.words.match(/.{30}atlas map.{20}/i) || [])[0] }));
     }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)

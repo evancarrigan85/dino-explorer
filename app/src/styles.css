@@ -1152,3 +1152,14 @@ button.lf-you-b:focus-visible { outline: none; }
    the fade is the card's own ground, takes no room (its height is taken back by its margin) and no taps */
 .g3-info[data-more]::after { content: ''; display: block; position: sticky; bottom: -10px; height: 40px; margin: -40px -18px -10px; pointer-events: none;
   background: linear-gradient(rgba(12, 16, 24, 0), rgba(12, 16, 24, 0.97) 82%); border-radius: 0 0 13px 13px; }
+
+/* A “?” PART (the blind judges on a phone, 17 Dec 2026): it says which line it explains, since the card that line was on waits under it; its
+   closing link is the app's own (it had the page's light-ground link colour, a browser blue on the dark card) and wraps inside the card; and
+   where its words run on it fades at its lower edge, as a card does */
+.g3-asked { margin: -2px 0 10px; padding: 5px 0 5px 10px; border-left: 2px solid rgba(214, 170, 92, 0.55); font: 13px/1.4 system-ui, sans-serif; color: rgba(233, 225, 207, 0.78); overflow-wrap: anywhere; }
+.g3-asked q { quotes: '“' '”'; color: #efe6d2; }
+.g3-how .link { color: #f3d79c; font: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: normal; text-align: left; overflow-wrap: anywhere; min-height: 28px; }
+.g3-how .src { padding-bottom: 6px; }
+.g3-how[data-more]::after { content: ''; display: block; position: sticky; bottom: -8px; height: 40px; margin: -40px -20px -8px; pointer-events: none;
+  background: linear-gradient(rgba(12, 16, 24, 0), rgba(12, 16, 24, 0.97) 82%); border-radius: 0 0 15px 15px; }
+@media (max-width: 600px) { .g3-right .g3-how[data-more]::after { bottom: -6px; margin: -40px -14px -6px; } }
