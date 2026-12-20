@@ -187,7 +187,7 @@ export const figsOf = (I: ThenIn): Fig[] => {
     : { k: 'warmth', label: 'Warmth', num: W.same ? degC(0) : sign(W.d) + degC(W.n), line: W.same ? 'About as warm as today.' : `${cap(W.dir)} than today: about ${degC(Math.round(W.T))} on average.`, today: `Today about ${degC(T0)}.`, how: 'climate' });
   if (S) out.push({ k: 'sea', label: 'Sea level', num: sign(S.m) + metres(S.a), line: S.dir === 'same' ? 'About where the sea stands now.' : `The sea stood ${S.dir} than it does now.`, today: 'Measured from today’s sea.', how: 'climate' });
   else if (now && I.seas0 != null) out.push({ k: 'seas', label: 'Seas', num: `${Math.round(I.seas0)}%`, line: 'of the continents lie under the sea: their drowned edges.', today: '', how: 'climate' });
-  else if (I.share) out.push({ k: 'seas', label: 'Seas', num: `${Math.round(I.share.pct)}%`, line: 'of the continents lay under the sea.', today: `Today about ${Math.round(I.share.today)}%.`, how: 'climate' });
+  else if (I.share) out.push({ k: 'seas', label: 'Seas', num: `${Math.round(I.share.pct)}%`, line: 'of the continents lay under the sea.', today: 'As the map of that time draws it.', how: 'climate' });
   const r0 = Math.round(C.today), today = now ? '' : r0 > 0 ? `Today about ${r0}°.` : 'Today the map draws none there.';
   out.push(C.k === 'none' ? { k: 'ice', label: 'Ice', num: 'None', line: 'The map draws no ice caps.', today: `Today its ice reaches about ${r0}° from the ${C.pole} Pole.`, how: 'ice' }
     : C.k === 'all' ? { k: 'ice', label: 'Ice', num: '90°', line: 'from each pole: the map draws ice from pole to pole.', today, how: 'ice' }
@@ -268,8 +268,11 @@ export function ThenCard({ I, town, life, onClose, onHow, onSpark, onLife }: { I
       {' '}How we know: {cite(C.papers.temp)}. Worked out from the chemistry of fossil shells and from the rocks that only form in some climates.</p>}
     {S && <p className="src">{S.dir === 'same' ? 'The sea stood about where it stands today.' : `The sea stood about ${S.a} m ${S.dir} than today${S.m <= -SEA_NEWS ? ': land around today’s coasts, under the sea now, was dry ground' : ''}.`}
       {' '}How we know: {cite(C.papers.sea)}.</p>}
-    {I.share && <p className="src">About {Math.round(I.share.pct)}% of the continents lay under the sea, against about {Math.round(I.share.today)}% today. When the sea rose highest in that time, about {Math.round(I.share.high)}%.
-      The continents here include their drowned edges, down to about 1,400 m. From the map of the land and sea of about {I.share.map} million years ago. How we know: {cite(C.papers.seas)}.</p>}
+    {/* (no “today” set beside it: today's map is of the measured sea floor and the older maps are worked out, so the two shares do not count quite the
+        same thing: between today's map and the one of 5 million years ago the share falls from about 25% to about 19%, more than the sea moved) */}
+    {I.share && <p className="src">About {Math.round(I.share.pct)}% of the continents lay under the sea, as the map of that time draws it. When the sea rose highest in that time, about {Math.round(I.share.high)}%.
+      The continents here include their drowned edges, down to about 1,400 m. From the map of the land and sea of about {I.share.map} million years ago.
+      Today’s map, counted the same way, gives about {Math.round(I.share.today)}%, but it is not set beside this number: today’s sea floor is measured and an older one is worked out, so the two maps do not count quite the same thing. How we know: {cite(C.papers.seas)}.</p>}
     {now && I.seas0 != null && <p className="src">About {Math.round(I.seas0)}% of the continents lie under the sea today. The continents here include their drowned edges, down to about 1,400 m. How we know: {cite(C.papers.seas)}.</p>}
   </aside>;
 }

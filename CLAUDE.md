@@ -440,7 +440,8 @@ builds, passes the checks and has been looked at.
   eruption's own card, or to the ancestor's stand-in; one clause from the reader's town when one is set (`townSay`: its latitude then, land, sea or
   under the ice); at most three figures between hairlines (`figsOf`: warmth; the sea level in the last 3.6 Myr, else the share of the continents
   under the sea, `W.seaShare`; how far the map's ice reaches), each a numeral, a line that says what it means with its caveat, and today's beside
-  it — never a count of the atlas's own cards; **Already here · Not yet · Gone** (`stageOf`: the nearest three, two and two of `globe.json`
+  it (but no share of today's beside a past map's share of the continents under the sea: today's sea floor is measured and an older one worked
+  out, and the maps' own step from today to 5 Ma, 25% to 19%, is bigger than the sea's; the small print gives today's number with that reason) — never a count of the atlas's own cards; **Already here · Not yet · Gone** (`stageOf`: the nearest three, two and two of `globe.json`
   `firsts`, each with its distance in time, a name opening its oldest evidence and paper); and the curve (`TempChart`) under a sentence counted from
   it (`readTemp`, `tempRank`: “warmer than about 9 in 10 moments of the last 540 million years”), with the papers of `m:climate`, `m:sealevel` and
   `m:seas`. No AI and no chance: the same moment gives the same words. `open=then` in a shared link; a line in “Take me to…”; “?” parts `then`

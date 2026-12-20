@@ -1559,12 +1559,14 @@ srv.listen(0, '127.0.0.1', async () => {
         else { const num = w.same ? '0 °C' : (w.d > 0 ? '+' : '−') + w.deg + ' °C';
           if (!fw || fw.num !== num || !fw.today.includes(T0 + ' °C') || (!w.same && !fw.line.includes('about ' + Math.round(w.T) + ' °C on average')) || !lede.toLowerCase().includes(w.warm.toLowerCase())
             || !para.includes(w.same ? 'about as warm as today' : 'about ' + w.deg + ' °C ' + w.dir + ' than today')) bad.warmth.push(at + [num, w.warm, fw && fw.num, lede].join(' ~ ')); }
-        // the sea level of the last 3.6 million years, else the share of the continents under the sea, each with today's beside it
+        // the sea level of the last 3.6 million years, measured from today's; else the share of the continents under the sea, as the map of that time
+        // draws it, with no share of today's beside it (the lead, 20 Dec 2026: “21% then, 25% today” at the end of the Cretaceous read as less sea
+        // over the land in a warm age without ice caps; the step from today's map to the one of 5 million years ago, 25% to 19%, is the maps', not the sea's)
         const fl = fig('sea'), fz = fig('seas');
         if (w.sea != null) { const a = Math.abs(w.sea), dir = w.sea < 0 ? 'lower' : 'higher';
           if (!fl || fz || fl.num !== (w.sea > 0 ? '+' : w.sea < 0 ? '−' : '') + a + ' m' || (a >= 10 && !lede.includes('The sea stands ' + a + ' m ' + dir)) || (a >= 5 && !para.includes(a + ' m ' + dir + ' than today'))
             || (a < 5 && /\d m (lower|higher)/.test(both))) bad.sea.push(at + [w.sea, fl && fl.num, lede].join(' ~ ')); }
-        else if (w.seas != null) { if (fl || !fz || fz.num !== Math.round(w.seas) + '%' || (!w.today && !fz.today.includes('about ' + Math.round(e.share.today) + '%'))) bad.sea.push(at + [w.seas, JSON.stringify(fz)].join(' ~ ')); }
+        else if (w.seas != null) { if (fl || !fz || fz.num !== Math.round(w.seas) + '%' || (!w.today && (fz.today !== 'As the map of that time draws it.' || /\d\s*%/.test(fz.today)))) bad.sea.push(at + [w.seas, JSON.stringify(fz)].join(' ~ ')); }
         else if (fl || fz) bad.sea.push(at + 'a figure for the sea with no record behind it');
         // the ice as the map draws it: the figure is the engine's reach, and no sentence speaks of ice but as what the map draws
         const fi = fig('ice'), iceSaid = (both.match(/\bice\b/g) || []).length, iceDrawn = (both.match(/the map draws [^.;]*?\bice\b/gi) || []).length;
@@ -1598,7 +1600,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const no = (name, list) => ok(dev + ': the Earth, then: ' + name, got.length >= 12 && !list.length, list.slice(0, 4).join(' | '));
       no('at twelve fixed moments and every plate the line is at most 20 words, the paragraph at most 60, with at most three figures', bad.words);
       no('the warmth in the line, the paragraph and the figure is the curve’s own, against today’s; before 540 million years ago no temperature is given', bad.warmth);
-      no('the sea level (the last 3.6 million years) or the seas over the continents is the engine’s own figure, with today’s beside it', bad.sea);
+      no('the sea level (the last 3.6 million years) or the seas over the continents is the engine’s own figure; the sea level is measured from today’s, and no share of today’s is set beside a past map’s (today’s map is measured, an older one worked out: the small print says so)', bad.sea);
       no('the ice figure is how far the engine’s ice reaches, and ice is only ever spoken of as what the map draws', bad.ice);
       no('the lands named are the ones lettered on the globe at that age; drawn flat is said before 540 million years ago, and no land before the oldest map', bad.land);
       no('the eruption or impact of the moment is named, and none where the data has none', bad.event);

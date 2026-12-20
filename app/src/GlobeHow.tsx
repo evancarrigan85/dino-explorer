@@ -145,7 +145,7 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         The lands’ names are the ones lettered on the globe. The ice is said as the map draws it (“the map draws no ice caps”), because the polar
         caps here are the map’s approximate extents, not a record of every glacier. A cap is called great when it reaches at least 10° farther
         from its pole than today’s.</p><p>
-        Each figure has today’s beside it, as a yardstick. <b>Already here, not yet and gone</b> come from the oldest known fossil of each kind of
+        The warmth, the sea level and the ice have today’s beside them, as a yardstick. The share of the continents under the sea does not: today’s sea floor is measured and an older one is worked out, so the two maps do not count quite the same thing. <b>Already here, not yet and gone</b> come from the oldest known fossil of each kind of
         life, and the youngest of each that died out. A name opens its paper, and a date moves only with a new paper. The sentence above the
         curve is counted from the curve itself: how many of its million-year steps were colder than this moment.</p></>],
     ['climate', <><p><b>Earth’s average temperature</b> is known for every million years back to 540 million years ago ({cite(c.temp)}). It is
@@ -153,7 +153,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         the Ice Age’s swings, so for the last 2.6 million years the temperature is worked out from the sea level.</p><p>
         <b>The sea level</b> of the last 3.6 million years comes from the published records ({cite(c.sea)}).</p><p>
         <b>How much of the continents lay under the sea</b> comes from the same maps of land and sea as the globe ({cite(c.seas)}). The
-        continents here include their drowned edges.</p><p>
+        continents here include their drowned edges. Each number is the map of its own time’s; today’s map is of the measured sea floor, so its
+        number is not set beside an older map’s.</p><p>
         Tap the line under the period for the figures, the curve and the papers.</p></>],
     ['you', <><p><b>Your ancestor, then</b> follows your own family line back through time. At every moment some animal was your ancestor, and
         this line says what kind it was.</p><p>

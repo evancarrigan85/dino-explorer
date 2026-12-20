@@ -84,6 +84,10 @@ baseline for the two new scenes (`--update` after looking), and the share eval's
 expert's eye*: the seas figure (16% of the continents under the sea 150 million years ago against 25% today) is the engine's own, from the maps
 of land and sea, and the card says how it is counted (drowned edges to about 1,400 m); a reader may expect more sea over the land in a warm
 age with no ice caps drawn, so it is worth an expert's look now that it is a headline figure and not a line of small type.
+*Decided by the lead, 20 Dec 2026*: the figure no longer sets today's share beside a past map's (“21% then, today about 25%” at the end of
+the Cretaceous read as less sea over the land than now). The maps' own numbers show why it is not a fair yardstick: from today's map to the one of
+5 million years ago the share falls from 25% to 19%, more than the sea moved, because today's sea floor is measured and an older one is worked
+out. The figure now reads “as the map of that time draws it”, and the small print gives today's number with that reason. Still worth an expert's look.
 
 **17 Dec 2026: smooth motion 1, turning — a name is a grab, and a turn writes only what changed** (Evan, from his phone: “the movement needs to
 be reactive and buttery smooth … if that requires a new approach then so be it”; branch `smooth-1`, not on main or live). The turn was measured
