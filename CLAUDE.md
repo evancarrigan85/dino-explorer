@@ -124,6 +124,7 @@ node tools/perf/perf.js [--json out.json]             # time load, idle, drag, z
 node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag x] [--again]   # the look eval: 28 fixed scenes of the living globe drawn, measured, ratcheted (~20 min)
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
 node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
+node tools/look/judge.mjs [--dist app/dist] [--tag x] [--again] [--update]   # the design-book judge: ten fixed screens (globe, cards, diorama) photographed for a judge who did not build them; checks in tools/look/rubric.json, the bar in docs/DESIGN.md
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view

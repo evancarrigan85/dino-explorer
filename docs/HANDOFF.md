@@ -5,6 +5,18 @@ It is updated at every milestone. **Branch only: nothing goes to `main` or the l
 
 Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 03:20 UTC.
 
+## 21 Dec, 04:10 UTC: the design book's Before Us section, and its judge
+
+- Evan's design book (the Claude Doc “Evan's design book”) has a new last section, **Before Us: the atlas of deep time**.
+  Its copy for build agents is `docs/DESIGN.md`; its pass/fail checks are `tools/look/rubric.json` (each marked as
+  Evan's own words, a project rule, or inferred: an inferred check never blocks).
+- `node tools/look/judge.mjs` photographs ten fixed screens on a desktop and a phone (the live build `atlas/` by
+  default, tag `before`; `--dist app/dist` for the branch, tag `after`) and writes `judge-todo.json` beside them in
+  `~/.cache/before-us/look/judge-<tag>/`. A judge who did not build the screens writes `judge.json` there;
+  `--again` counts it, `--update` keeps the counts in `tools/look/judge-baseline.json`. No model key is in a cloud
+  session, so the judge is a session or a person, one at a time.
+- Not yet run when this note was written: the first before and after.
+
 ## 21 Dec, 03:20 UTC: the diorama is drawn in the manner of Evan's picture (read this first)
 
 **The direction now** (Evan, relayed 21 Dec 02:34 UTC from his other chat; his words: “the performance of the globe the way it's shown we should
