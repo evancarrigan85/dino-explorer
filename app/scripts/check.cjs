@@ -2326,7 +2326,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const h1 = sp(await p.locator('.lf-card h2').first().innerText()), list2 = await list(); await p.locator('.lf-card .lf-back').click(); await p.waitForTimeout(300); const h2 = sp(await p.locator('.lf-card h2').first().innerText());
       ok(dev + ': a tap on a companion opens its card, which lists this animal in turn; Back returns', /Allosaurus/.test(h1) && list2.some(r => r.n === 'Stegosaurus') && /Stegosaurus/.test(h2), JSON.stringify({ h1, h2, list2: list2.slice(0, 3) }));
       // --- the whole food web: a picture, and the same in words ---
-      await p.locator('.lf-card .lf-meals .lf-treego button').click(); await p.waitForSelector('.lf-webv .wb', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(300);
+      await p.locator('.lf-card .lf-meals .lf-webgo button').click(); await p.waitForSelector('.lf-webv .wb', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(300);
       const webNow = () => p.evaluate(() => { const v = document.querySelector('.lf-webv'); if (!v) return null; const box = v.querySelector('.wb').getBoundingClientRect(), R = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
         const discs = [...v.querySelectorAll('.wb-node')].map(e => ({ n: e.getAttribute('aria-label'), on: e.getAttribute('aria-pressed') === 'true', r: R(e), hit: (() => { const s = getComputedStyle(e, '::before'), r = e.getBoundingClientRect(); return Math.min(r.width - parseFloat(s.left) - parseFloat(s.right), r.height - parseFloat(s.top) - parseFloat(s.bottom)); })() }));
         const names = [...v.querySelectorAll('.wb-name i')].map(e => ({ n: e.textContent, r: R(e), px: parseFloat(getComputedStyle(e).fontSize) })), levels = [...v.querySelectorAll('.wb-level')].map(e => ({ n: e.textContent, r: R(e) }));
@@ -2334,7 +2334,7 @@ srv.listen(0, '127.0.0.1', async () => {
         return { title: v.querySelector('h2').textContent, sub: v.querySelector('.lf-sub').textContent, box: [box.left, box.top, box.right, box.bottom], discs, names, levels, small,
           lines: v.querySelectorAll('.wb svg > path').length, found: v.querySelectorAll('.wb svg > path.found').length, lit: v.querySelectorAll('.wb svg > path.on').length,
           tiers: [...v.querySelectorAll('.wl-tier')].map(s => ({ h: s.querySelector('h3').textContent, rows: [...s.querySelectorAll('.wl > li')].map(li => ({ n: li.querySelector('.wl-n').textContent, lines: [...li.querySelectorAll('.lf-meals li')].map(m => ({ cls: m.className, text: m.textContent })) })) })),
-          papers: [...v.querySelectorAll('.lf-refs li a')].map(a => a.getAttribute('href').replace('https://doi.org/', '')), nopaper: !!v.querySelector('.lm-nopaper'), go: (v.querySelector('.lf-treego') || { textContent: '' }).textContent,
+          papers: [...v.querySelectorAll('.lf-refs li a')].map(a => a.getAttribute('href').replace('https://doi.org/', '')), nopaper: !!v.querySelector('.lm-nopaper'), go: (v.querySelector('.lf-webgo') || { textContent: '' }).textContent,
           key: (v.querySelector('.wb-key') || { textContent: '' }).textContent, nav: [...v.querySelectorAll('.wb-nav button')].map(b => b.textContent), say: (v.querySelector('.wb-say') || { textContent: '' }).textContent }; });
       const TIERS = ['Makes its own food', 'Plant-eaters and filter-feeders', 'Hunters', 'Top hunters'], tierName = (w, t) => t === 1 && w.to >= 600 ? 'Lives off them' : t === 0 && w.nodes.some(n => n.tier === 0 && /\b(dead|dissolved)\b/i.test(n.n)) ? 'Where the food starts' : TIERS[t], hit = (a, b, m) => a[0] < b[2] - m && b[0] < a[2] - m && a[1] < b[3] - m && b[1] < a[3] - m;
       // what is wrong with a web as drawn (nothing, when right): its discs, lines, names, words and papers against the data, and the picture's own geometry
@@ -2369,7 +2369,7 @@ srv.listen(0, '127.0.0.1', async () => {
           seen === WEBS.length && !bad.length && end && end.nav.length === 1 && /←/.test(end.nav[0]) && tierName(WEBS.find(w => w.id === 'tonian'), 1) === 'Lives off them' && tierName(WEBS.find(w => w.id === 'tonian'), 0) === 'Where the food starts'
           && tierName(WEBS.find(w => w.id === 'jurassic'), 1) === TIERS[1] && tierName(WEBS.find(w => w.id === 'jurassic'), 0) === TIERS[0], JSON.stringify(bad.slice(0, 6))); }
       // --- “Take the globe to its time” (the walk ended at today's web, far from 150 million years ago) ---
-      { const WH = WEBS[WEBS.length - 1], g = await webNow(); await p.locator('.lf-webv .lf-treego button').first().click();
+      { const WH = WEBS[WEBS.length - 1], g = await webNow(); await p.locator('.lf-webv .lf-webgo button').first().click();
         const went = await p.waitForFunction(t => Math.abs(window.__globe3d.t() - t) < 1e-6 && window.__globe3d.ready(), WH.at, { timeout: 120000 }).then(() => true, () => false), after = await webNow();
         ok(dev + ': a food web of another time offers “Take the globe to its time”; the globe goes there, the web stays open and the offer is gone', /Take the globe to its time/.test(g.go) && went && !!after && !/Take the globe to its time/.test(after.go) && sp(after.title).includes(WH.title), JSON.stringify({ go: g.go, went, at: WH.at, t: await p.evaluate(() => window.__globe3d.t()) })); }
       // --- a shared link carries the open web; “Take me to…” finds one ---

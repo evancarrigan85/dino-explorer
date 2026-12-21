@@ -574,7 +574,7 @@ svg.rk { flex: none; vertical-align: -2px; }
 .g3-info .rk-line svg.rk { transform: translateY(1px); }
 /* the family tree (TreeView in GlobeLife.tsx): the trunk straight down in gold, side branches indented, each with its new feature (＋)
    and the time its members span as a bar, the moment as a line */
-.lf-treego { margin: 2px 0 8px; font: 13px/1.4 system-ui, sans-serif; }
+.lf-treego, .lf-webgo { margin: 2px 0 8px; font: 13px/1.4 system-ui, sans-serif; }
 .lf-kids button[aria-pressed='true'] { background: rgba(214, 170, 92, 0.22); border-color: rgba(214, 170, 92, 0.8); color: #fff; }
 .tn-key { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 12px/1.4 system-ui, sans-serif; color: rgba(242, 234, 216, 0.6); margin: 2px 0 10px; }
 .tn-key b { color: #7ed68c; }

@@ -3,7 +3,7 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 04:15 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 05:20 UTC.
 
 ## 21 Dec, 04:15 UTC: animals together (read this first)
 
@@ -14,8 +14,10 @@ Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 04:15 UTC.
 - **The eval**: `node tools/together.mjs` (needs `node app/scripts/export-content.mjs` first; `--update` keeps a better baseline, `--list`
   names the food-web pairs no dig or site joins). Now: famous pairs 8 of 8, food-web pairs also joined by digs or sites 31 of 52, food webs
   with a verified paper 20 of 20.
-- **Checked**: the block “ANIMALS TOGETHER” alone, 30 passed, 0 failed; the whole `node scripts/check.cjs` on the commit before this work
-  (06dce6e) was 492 passed, 0 failed. The whole runs on this commit are in the commit message.
+- **Checked** (05:20 UTC, on the build of the commit after 0211c7f): the whole `node scripts/check.cjs`, **522 passed, 0 failed**; the classic
+  page's `node tools/test.js`, **435 passed, 0 failed**; the references audit, 765 checked, 0 not published; the eyeroll test, 0 hits. (The
+  whole app check first stopped on a clash: the food web's links had the family tree's class, `lf-treego`, which an older check addresses as
+  one element. They are `lf-webgo` now.)
 - **Next, in order** (one stream at a time): the design-book judge's first before and after (`node tools/look/judge.mjs`, then
   `--dist app/dist`; see the section below); the look, geography and share evals on the final build; then the before/after report to Evan
   and his yes before anything goes to `main`.

@@ -100,7 +100,7 @@ export function Meals({ x, webs, all, onPick, onWeb, help }: { x: Life; webs: We
         : <p className="g3-note">This food web does not say what it ate, or what ate it.</p>}
       {node.tier > 0 && !ate.length && by.length > 0 && <p className="g3-note">This food web does not say what it ate.</p>}
       {!web.papers.length && <p className="g3-note lm-nopaper">{NO_PAPER}</p>}
-      <p className="lf-treego"><button className="link" onClick={() => onWeb(web.id)}>The whole food web →</button></p>
+      <p className="lf-webgo"><button className="link" onClick={() => onWeb(web.id)}>The whole food web →</button></p>
     </div>)}
     <p className="g3-note lm-key"><b>Evidence found</b>: {KEY_FOUND}. <b>Likely</b>: {KEY_LIKELY}.</p>
   </>;
@@ -175,7 +175,7 @@ export function WebView({ web, webs, all, t, sel, onWeb, onPick, onTime, onBack,
     <h2>Who ate whom: {web.title}{help}</h2>
     <p className="lf-sub">{web.period} · {web.where}</p>
     <p>{web.note}</p>
-    {!inTime && <p className="lf-treego"><button className="link" onClick={() => onTime(web.at)}>Take the globe to its time, {ago(web.at)} ago →</button></p>}
+    {!inTime && <p className="lf-webgo"><button className="link" onClick={() => onTime(web.at)}>Take the globe to its time, {ago(web.at)} ago →</button></p>}
     <Diagram web={web} all={all} focus={focus} onFocus={k => setFocus(v => v === k ? null : k)} />
     <p className="wb-say" aria-live="polite">{f ? <><b>{f.n}</b>{fo ? <> · <button className="link" onClick={() => onPick(fo)}>open its card →</button></> : null}</> : 'Tap a disc to see what it ate and what ate it.'}</p>
     <p className="g3-note wb-key"><i className="k-found" aria-hidden="true" /><b>Solid line: evidence found</b> ({found} of {web.links.length}): {KEY_FOUND}{web.id === 'holocene' ? ', or it is seen today' : ''}.{' '}
