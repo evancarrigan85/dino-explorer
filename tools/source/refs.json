@@ -13417,5 +13417,399 @@
 ],
 "first": "",
 "title_expected": "Calcium isotopes offer clues on resource partitioning among Cretaceous predatory dinosaurs"
+},
+"roberts2026": {
+"doi": "10.1371/journal.pone.0328861",
+"title": "High precision CA-ID-TIMS U-Pb zircon age for the “Dueling Dinosaurs” locality, with implications for regional correlation, basal age and duration of the Hell Creek Formation, Montana",
+"journal": "PLOS One",
+"year": 2026,
+"authors": [
+"Roberts",
+"Hendrix",
+"Ramezani",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "High precision CA-ID-TIMS U-Pb zircon age for the “Dueling Dinosaurs” locality, with implications for regional correlation, basal age and duration of the Hell Creek Formation, Montana"
+},
+"henderson2008": {
+"doi": "10.2979/5139.0",
+"title": "Tyrannosaurus rex, the Tyrant King",
+"journal": "Indiana University Press",
+"year": 2008,
+"authors": [
+"Larson"
+],
+"type": "edited-book",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Tyrannosaurus rex, the Tyrant King"
+},
+"johnson2002": {
+"doi": "10.1130/0-8137-2361-2.329",
+"title": "Megaflora of the Hell Creek and lower Fort Union Formations in the western Dakotas: Vegetational response to climate change, the Cretaceous-Tertiary boundary event, and rapid marine transgression",
+"journal": "The Hell Creek Formation and the Cretaceous-Tertiary boundary in the northern Great Plains: An Integrated continental record of the end of the Cretaceous",
+"year": 2002,
+"authors": [
+"Johnson"
+],
+"type": "book-chapter",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Megaflora of the Hell Creek and lower Fort Union Formations in the western Dakotas: Vegetational response to climate change, the Cretaceous-Tertiary boundary event, and rapid marine transgression"
+},
+"arens2014": {
+"doi": "10.1130/2014.2503(06)",
+"title": "A florule from the base of the Hell Creek Formation in the type area of eastern Montana: Implications for vegetation and climate",
+"journal": "Through the End of the Cretaceous in the Type Locality of the Hell Creek Formation in Montana and Adjacent Areas",
+"year": 2014,
+"authors": [
+"Arens",
+"Allen"
+],
+"type": "book-chapter",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "A florule from the base of the Hell Creek Formation in the type area of eastern Montana: Implications for vegetation and climate"
+},
+"fastovsky1987": {
+"doi": "10.1130/0016-7606(1987)99<66:pstcte>2.0.co;2",
+"title": "Paleosols spanning the Cretaceous-Paleogene transition, eastern Montana and western North Dakota",
+"journal": "Geological Society of America Bulletin",
+"year": 1987,
+"authors": [
+"FASTOVSKY",
+"McSWEENEY"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Paleosols spanning the Cretaceous-Paleogene transition, eastern Montana and western North Dakota"
+},
+"depalma2019": {
+"doi": "10.1073/pnas.1817407116",
+"title": "A seismically induced onshore surge deposit at the KPg boundary, North Dakota",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2019,
+"authors": [
+"DePalma",
+"Smit",
+"Burnham",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "A seismically induced onshore surge deposit at the KPg boundary, North Dakota"
+},
+"weaver2025": {
+"doi": "10.1038/s43247-025-02673-8",
+"title": "Dinosaur extinction can explain continental facies shifts at the Cretaceous-Paleogene boundary",
+"journal": "Communications Earth &amp; Environment",
+"year": 2025,
+"authors": [
+"Weaver",
+"Tobin",
+"Sprain",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Dinosaur extinction can explain continental facies shifts at the Cretaceous-Paleogene boundary"
+},
+"lyson2010": {
+"doi": "10.1098/rspb.2010.1444",
+"title": "Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2011,
+"authors": [
+"Lyson",
+"Longrich"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America"
+},
+"horner2011": {
+"doi": "10.1371/journal.pone.0016574",
+"title": "Dinosaur Census Reveals Abundant Tyrannosaurus and Rare Ontogenetic Stages in the Upper Cretaceous Hell Creek Formation (Maastrichtian), Montana, USA",
+"journal": "PLoS ONE",
+"year": 2011,
+"authors": [
+"Horner",
+"Goodwin",
+"Myhrvold"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Dinosaur Census Reveals Abundant Tyrannosaurus and Rare Ontogenetic Stages in the Upper Cretaceous Hell Creek Formation (Maastrichtian), Montana, USA"
+},
+"erickson1996": {
+"doi": "10.1080/02724634.1996.10011297",
+"title": "Bite marks attributable to Tyrannosaurus rex: Preliminary description and implications",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 1996,
+"authors": [
+"Erickson",
+"Olson"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Bite marks attributable to Tyrannosaurus rex: Preliminary description and implications"
+},
+"wyenberghenzler2026": {
+"doi": "10.7717/peerj.20796",
+"title": "Behavioral implications of an embedded tyrannosaurid tooth and associated tooth marks on an articulated skull of Edmontosaurus from the Hell Creek Formation, Montana",
+"journal": "PeerJ",
+"year": 2026,
+"authors": [
+"Wyenberg-Henzler",
+"Scannella"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Behavioral implications of an embedded tyrannosaurid tooth and associated tooth marks on an articulated skull of Edmontosaurus from the Hell Creek Formation, Montana"
+},
+"nabavizadeh2023": {
+"doi": "10.1002/ar.25196",
+"title": "How Triceratops got its face: An update on the functional evolution of the ceratopsian head",
+"journal": "The Anatomical Record",
+"year": 2023,
+"authors": [
+"Nabavizadeh"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "How Triceratops got its face: An update on the functional evolution of the ceratopsian head"
+},
+"uhl2020": {
+"doi": "10.1127/zdgg/2020/0224",
+"title": "A reappraisal of the “stomach” contents of the Edmontosaurus annectens mummy at the Senckenberg Naturmuseum in Frankfurt/Main (Germany)",
+"journal": "Zeitschrift der Deutschen Gesellschaft für Geowissenschaften",
+"year": 2020,
+"authors": [
+"Uhl"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "A reappraisal of the “stomach” contents of the Edmontosaurus annectens mummy at the Senckenberg Naturmuseum in Frankfurt/Main (Germany)"
+},
+"wosik2022": {
+"doi": "10.1111/joa.13679",
+"title": "Osteohistological and taphonomic life‐history assessment of Edmontosaurus annectens (Ornithischia: Hadrosauridae) from the Late Cretaceous (Maastrichtian) Ruth Mason dinosaur quarry, South Dakota, United States, with implication for ontogenetic segregation between juvenile and adult hadrosaurids",
+"journal": "Journal of Anatomy",
+"year": 2022,
+"authors": [
+"Wosik",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Osteohistological and taphonomic life‐history assessment of Edmontosaurus annectens (Ornithischia: Hadrosauridae) from the Late Cretaceous (Maastrichtian) Ruth Mason dinosaur quarry, South Dakota, United States, with implication for ontogenetic segregation between juvenile and adult hadrosaurids"
+},
+"thomas2024": {
+"doi": "10.1080/02724634.2024.2442476",
+"title": "Infernodrakon hastacollis gen. et sp. nov., a new azhdarchid pterosaur from the Hell Creek Formation of Montana, and the pterosaur diversity of Maastrichtian North America",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2024,
+"authors": [
+"Thomas",
+"Hone",
+"Gomes",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Infernodrakon hastacollis gen. et sp. nov., a new azhdarchid pterosaur from the Hell Creek Formation of Montana, and the pterosaur diversity of Maastrichtian North America"
+},
+"nottrodt2021": {
+"doi": "10.1080/02724634.2021.2019754",
+"title": "First articulated ornithomimid specimens from the upper Maastrichtian Scollard Formation of Alberta, Canada",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2021,
+"authors": [
+"Nottrodt"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "First articulated ornithomimid specimens from the upper Maastrichtian Scollard Formation of Alberta, Canada"
+},
+"button2023": {
+"doi": "10.1038/s41598-023-45658-3",
+"title": "Neuroanatomy of the late Cretaceous Thescelosaurus neglectus (Neornithischia: Thescelosauridae) reveals novel ecological specialisations within Dinosauria",
+"journal": "Scientific Reports",
+"year": 2023,
+"authors": [
+"Button",
+"Zanno"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Neuroanatomy of the late Cretaceous Thescelosaurus neglectus (Neornithischia: Thescelosauridae) reveals novel ecological specialisations within Dinosauria"
+},
+"joyce2026": {
+"doi": "10.3897/sjp.145.189487",
+"title": "A reassessment of the latest Cretaceous (Maastrichtian) pan-trionychid turtle Helopanoplia beecheri comb. nov.",
+"journal": "Swiss Journal of Palaeontology",
+"year": 2026,
+"authors": [
+"Joyce",
+"Girard",
+"Lyson"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "A reassessment of the latest Cretaceous (Maastrichtian) pan-trionychid turtle Helopanoplia beecheri comb. nov."
+},
+"brownstein2022": {
+"doi": "10.1098/rsbl.2022.0118",
+"title": "Giant gar from directly above the Cretaceous–Palaeogene boundary suggests healthy freshwater ecosystems existed within thousands of years of the asteroid impact",
+"journal": "Biology Letters",
+"year": 2022,
+"authors": [
+"Brownstein",
+"Lyson"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Giant gar from directly above the Cretaceous–Palaeogene boundary suggests healthy freshwater ecosystems existed within thousands of years of the asteroid impact"
+},
+"brinkman2014": {
+"doi": "10.1130/2014.2503(09)",
+"title": "Diversity and paleoecology of actinopterygian fish from vertebrate microfossil localities of the Maastrichtian Hell Creek Formation of Montana",
+"journal": "Through the End of the Cretaceous in the Type Locality of the Hell Creek Formation in Montana and Adjacent Areas",
+"year": 2014,
+"authors": [
+"Brinkman",
+"Newbrey",
+"Neuman"
+],
+"type": "book-chapter",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Diversity and paleoecology of actinopterygian fish from vertebrate microfossil localities of the Maastrichtian Hell Creek Formation of Montana"
+},
+"dudgeon2020": {
+"doi": "10.1038/s41598-020-63956-y",
+"title": "The internal cranial anatomy of Champsosaurus (Choristodera: Champsosauridae): Implications for neurosensory function",
+"journal": "Scientific Reports",
+"year": 2020,
+"authors": [
+"Dudgeon",
+"Maddin",
+"Evans",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "The internal cranial anatomy of Champsosaurus (Choristodera: Champsosauridae): Implications for neurosensory function"
+},
+"labandeira2002": {
+"doi": "10.1073/pnas.042492999",
+"title": "Impact of the terminal Cretaceous event on plant–insect associations",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2002,
+"authors": [
+"Labandeira",
+"Johnson",
+"Wilf"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Impact of the terminal Cretaceous event on plant–insect associations"
+},
+"evans2013b": {
+"doi": "10.1007/s00114-013-1107-5",
+"title": "A new dromaeosaurid (Dinosauria: Theropoda) with Asian affinities from the latest Cretaceous of North America",
+"journal": "Naturwissenschaften",
+"year": 2013,
+"authors": [
+"Evans",
+"Larson",
+"Currie"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "A new dromaeosaurid (Dinosauria: Theropoda) with Asian affinities from the latest Cretaceous of North America"
+},
+"zanno2025": {
+"doi": "10.1038/s41586-025-09801-6",
+"title": "Nanotyrannus and Tyrannosaurus coexisted at the close of the Cretaceous",
+"journal": "Nature",
+"year": 2025,
+"authors": [
+"Zanno",
+"Napoli"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Nanotyrannus and Tyrannosaurus coexisted at the close of the Cretaceous"
 }
 }

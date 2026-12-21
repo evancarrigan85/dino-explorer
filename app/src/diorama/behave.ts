@@ -9,8 +9,9 @@
 // No chance (CLAUDE.md rule 5): the choices are worked out in equal steps from the first moment, so the same scene at the same clock time is
 // always in the same state, and a moment already past can be asked for again. Where two choices are equally good, a fixed scramble picks.
 //
-// What it may never do is as important. No animal here chases, eats, fights, herds or nests: a scene that has a fossil of such a thing must say so
-// in its own file and be given its own rule. Watching and giving room are imagined, and the page says so.
+// What it may never do is as important. No animal here chases, eats, fights or nests: a scene that has a fossil of such a thing must say so
+// in its own file and be given its own rule. A `herd` is one such: only where a bone bed or trackway shows a kind together (the export holds the scene
+// to it). Its first animal chooses for all; the others follow to places near it, the young on the side away from what would eat them. Everyone else is alone. Watching and giving room are imagined, and the page says so.
 import { hash, pose0, type Pose, type Walk } from './scene';
 
 export type Doing = 'stand' | 'walk' | 'watch' | 'room';
@@ -34,12 +35,15 @@ export class Minds {
     this.now = this.walkers.map(i => { const p = pose0(W[i], 0); return { x: p.x, y: p.y, h: p.h, gx: p.x, gy: p.y, sx: p.x, sy: p.y, v: 0, gait: 0, phase: 0, doing: 'stand', whom: -1, until: 0.8 + 3.2 * hash(i, 21), walked: 0, n: 0 }; });
     this.snaps.push(this.copy()); }
   private copy() { return this.now.map(m => ({ ...m })); }
-  /** the room two animals leave between their middles */
-  private room(i: number, j: number) { return 0.56 * (this.W[i].c.len_m + this.W[j].c.len_m); }
+  /** the one a herd animal follows (its place among the walkers), or -1 */
+  private lead(k: number) { const w = this.W[this.walkers[k]]; if (w.c.lives !== 'herd' || !w.k) return -1; return this.walkers.findIndex(j => this.W[j].i === w.i && this.W[j].k === 0); }
+  /** the room two animals leave between their middles (closer in a herd) */
+  private room(i: number, j: number) { return (this.W[i].i === this.W[j].i && this.W[i].c.lives === 'herd' ? 0.44 : 0.56) * (this.W[i].c.len_m + this.W[j].c.len_m); }
   // somewhere to go: places round its home, near and far, on its own ground all the way there and clear of where every other one is or is going
   private choose(k: number, T: number) {
-    const i = this.walkers[k], w = this.W[i], m = this.now[k], len = w.c.len_m, reach = Math.min(34, Math.max(5, len * 1.9)); let best = -1e9, at: number[] | null = null, from = -1;
-    for (let a = 0; a < 14; a++) for (const f of [0.3, 0.6, 1]) { const u = (a + hash(i, m.n, 31)) / 14 * TAU, x = w.cx + Math.cos(u) * reach * f, y = w.cy + Math.sin(u) * reach * f, d = Math.hypot(x - m.x, y - m.y); if (d < len * 0.35 || d < 1) continue; if (this.stage && this.stage(w.cx, w.cy, 0) && !this.stage(x, y, len)) continue;
+    const i = this.walkers[k], w = this.W[i], m = this.now[k], len = w.c.len_m, reach = Math.min(34, Math.max(5, len * 1.9)); const l = this.lead(k), L = l < 0 ? null : this.now[l]; let best = -1e9, at: number[] | null = null, from = -1;
+    const hx = L ? L.gx : w.cx, hy = L ? L.gy : w.cy, wide = L ? this.W[this.walkers[l]].c.len_m * 1.9 : reach;   // (a follower's ground is round where its leader is going)
+    for (let a = 0; a < 14; a++) for (const f of [0.3, 0.6, 1]) { const u = (a + hash(i, m.n, 31)) / 14 * TAU, x = hx + Math.cos(u) * wide * f, y = hy + Math.sin(u) * wide * f, d = Math.hypot(x - m.x, y - m.y); if (d < len * 0.35 || d < 1) continue; if (!L && this.stage && this.stage(w.cx, w.cy, 0) && !this.stage(x, y, len)) continue;
       let good = true; const S = Math.max(6, Math.ceil(d / 2)); for (let s = 1; s <= S && good; s++) good = w.ok(m.x + (x - m.x) * s / S, m.y + (y - m.y) * s / S); if (!good) continue;
       let near = 1e9; const mine = [m.x, m.y, x, y];
       for (let q = 0; q < this.now.length && good; q++) { if (q === k) continue; const o = this.now[q], r = this.room(i, this.walkers[q]), g = apart(mine, [o.x, o.y, o.gx, o.gy]), had = Math.hypot(o.x - m.x, o.y - m.y); if (g < Math.min(r, had * 0.98)) good = false;
@@ -48,6 +52,7 @@ export class Minds {
       // (it likes a new view, an easy turn, and not to end beside a bigger animal)
       const score = 0.5 * Math.min(1, d / reach) - 0.35 * off(m.h, Math.atan2(y - m.y, x - m.x)) / Math.PI - 1.4 * Math.max(0, 1 - near / 2.2) + 0.7 * hash(i * 31 + a, m.n, Math.round(f * 10) + 30); if (score > best) { best = score; at = [x, y]; } }
     m.n++; const crowd = from >= 0 && Math.hypot(this.now[from].x - m.x, this.now[from].y - m.y) < (this.eats[this.walkers[from]][i] ? 3.4 : 1.7) * this.room(i, this.walkers[from]);
+    if (at && l < 0 && w.c.lives === 'herd') this.now.forEach((o, q) => { if (this.lead(q) === k && o.v === 0) o.until = Math.min(o.until, T + 0.6 + 3 * hash(this.walkers[q], m.n, 37)); });   // (the leader is off: the others come after it, one by one)
     if (at) { m.sx = m.x; m.sy = m.y; m.gx = at[0]; m.gy = at[1]; m.doing = crowd ? 'room' : 'walk'; m.whom = crowd ? this.walkers[from] : -1; } else m.until = T + 3 + 3 * hash(i, m.n, 35); }
   private tick() { const T = this.step * DT;
     this.now.forEach((m, k) => { const i = this.walkers[k], w = this.W[i], len = w.c.len_m, most = 0.75 * Math.pow(Math.max(0.4, len), 0.22), spin = 1.5 / Math.pow(Math.max(0.5, len), 0.42) * DT;

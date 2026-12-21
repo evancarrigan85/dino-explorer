@@ -2222,6 +2222,21 @@ srv.listen(0, '127.0.0.1', async () => {
   // it opens close, on animals big enough to read; the animals that stand are artists' outlines, each credited on its card; every animal on
   // its own ground at every time, and a walker stands a while between walks; the same clock gives the same picture; a tap says what a thing
   // is and how sure it is; a hand can reach all of it on a phone; readers who ask for less motion get a still picture.
+  // every place drawn from above, Hell Creek and those after it (Evan, 21 Dec 2026: “2 living scenes from each era”, “herds and solitary”): on a phone its first
+  // view shows at least three animals on their own ground; a herd keeps together and nobody else does; nothing touches; the land's play runs and says what
+  // it does; a creature's outline is a body (many tones and an eye), and its name for what it does now is on its card
+  if (run('scenes')) for (const d of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8'))) { const p = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url + '#/diorama/' + d.id + '/at/' + d.t); await p.waitForFunction(() => window.__diorama && window.__diorama.cast, null, { timeout: 60000 }); await p.waitForTimeout(900);
+    const r = await p.evaluate(() => { const D = window.__diorama; D.set(0); const v = D.view(), on = a => a.gx > 0 && a.gx < v.w && a.gy > 60 && a.gy < v.h - 120, at = D.cast(0), seen = new Set(at.filter(on).map(a => a.name)); let gap = 9, still = JSON.stringify(D.cast(41)), spread = {};
+        for (let t = 0; t <= 300; t += 1) { const c = D.cast(t).filter(q => q.doing); c.forEach((q, i) => c.forEach((o, j) => { if (j > i) gap = Math.min(gap, Math.hypot(q.x - o.x, q.y - o.y) / ((q.len + o.len) / 2)); }));
+          for (const n of new Set(c.map(q => q.name))) { const h = c.filter(q => q.name === n); if (h.length > 2) (spread[n] ||= []).push(Math.max(...h.map(q => Math.hypot(q.x - h[0].x, q.y - h[0].y) / h[0].len))); } }
+        const mean = Object.fromEntries(Object.entries(spread).map(([n, s]) => [n, +(s.reduce((a, b) => a + b, 0) / s.length).toFixed(2)])); return { seen: [...seen], gap: +gap.toFixed(2), same: JSON.stringify(D.cast(41)) === still, mean }; });
+    const herds = d.cast.filter(c => c.lives === 'herd');
+    ok('from above, ' + d.id + ': its first view on a phone holds three kinds of animal or more, none ever touches another, and the same moment is always the same', !errs.length && r.seen.length >= 3 && r.gap > 0.8 && r.same, JSON.stringify({ ...r, errs }));
+    if (herds.length) ok('from above, ' + d.id + ': a herd keeps together and follows its first (on average within four body lengths), and rests on a finding with a paper', herds.every(c => r.mean[c.name] < 4 && d.decisions[c.from].status !== 'imagined' && d.decisions[c.from].refs.length > 0), JSON.stringify(r.mean));
+    if (d.acts) { const say = []; for (const a of d.acts) { await p.evaluate(t => window.__diorama.set(t), a.at + 2); await p.waitForFunction(s => (document.querySelector('.dio-land') || {}).textContent === s, a.say, { timeout: 4000 }).catch(() => {}); say.push(await p.locator('.dio-land').innerText().catch(() => '')); }
+      ok('from above, ' + d.id + ': the land goes through its acts, each said in a line that rests on the brief', d.acts.length >= 3 && d.acts.every((a, i) => say[i] === a.say && d.decisions[a.from]), JSON.stringify(say)); }
+    await p.close(); }
   if (run('diorama')) { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), S = require('../src/content/sites.json'), bad = [];
     for (const d of D) { const site = S.find(x => x.id === d.site), dec = d.decisions || {};
       if (!site) { bad.push(d.id + ': no such site'); continue; }

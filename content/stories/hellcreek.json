@@ -1,0 +1,228 @@
+{
+ "site": "hellcreek",
+ "about": "Hell Creek as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "short": "Hell Creek",
+ "from": 67,
+ "to": 66,
+ "say": "In Montana, 66 and a half million years ago, a river looped through a wood of small, leafy trees. Duck-bills lived beside it. Triceratops kept to the wet plain. Tyrannosaurus fed on both: its tooth marks are in their bones. They were among the last big dinosaurs of all. Half a million years later, the asteroid came.",
+ "rests": [
+  "age",
+  "river",
+  "trees",
+  "where-they-lived",
+  "last-million-years",
+  "together"
+ ],
+ "lead": [
+  {
+   "name": "Tyrannosaurus rex",
+   "did": "Bit a duck-bill that got away",
+   "status": "documented",
+   "refs": [
+    "depalma2013",
+    "lyson2010",
+    "horner2011"
+   ],
+   "why": "The tooth is in a tail bone from South Dakota, and bone had grown round it. So the bitten animal lived on. Its skeletons turn up in river sand and in floodplain mud alike."
+  },
+  {
+   "name": "Triceratops",
+   "did": "Kept to land away from the rivers",
+   "status": "inferred",
+   "refs": [
+    "lyson2010",
+    "horner2011"
+   ],
+   "why": "Horned dinosaurs are found mostly in floodplain mud, not river sand. In one count in Montana, 72 of about 180 skeletons were Triceratops."
+  },
+  {
+   "name": "Edmontosaurus annectens",
+   "did": "Lived close to the rivers",
+   "status": "inferred",
+   "refs": [
+    "lyson2010",
+    "wosik2022"
+   ],
+   "why": "Duck-bills are found mostly in river sand. One bonebed in South Dakota holds many, young and grown, that died together."
+  },
+  {
+   "name": "Thescelosaurus",
+   "did": "Lived by the rivers",
+   "status": "inferred",
+   "refs": [
+    "lyson2010",
+    "button2023"
+   ],
+   "why": "Its skeletons are found mostly in river sand. Scans of the inside of its skull show a large smelling part of the brain. Some of its family could dig; whether it did is not known."
+  },
+  {
+   "name": "Infernodrakon",
+   "did": "Known from a single neck bone",
+   "status": "documented",
+   "refs": [
+    "thomas2024",
+    "henderson2008"
+   ],
+   "why": "The bone came out of the river sand at a quarry in Montana. It was first called Quetzalcoatlus, then named as its own animal. The rest of the body is drawn from its relatives."
+  }
+ ],
+ "tie": {
+  "say": "Tyrannosaurus bit duck-bills, and at least one got away.",
+  "how": "A Tyrannosaurus tooth is stuck in a duck-bill’s tail bone from South Dakota, and the bone healed round it. Bone heals only in a living animal.",
+  "status": "documented",
+  "refs": [
+   "depalma2013"
+  ]
+ },
+ "ground": {
+  "from": "then",
+  "say": "Back then this ground lay about 800 km nearer the North Pole. The plates have carried it south since."
+ },
+ "web": {
+  "title": "The Hell Creek rivers",
+  "where": "Montana and the Dakotas, about 66.5 million years ago",
+  "note": "Tyrannosaurus left its teeth and tooth marks in the bones of both big plant-eaters. Insects left holes in the leaves. The other links are worked out from bodies and relatives. No meal is given for the ornithomimid, Infernodrakon or the softshell turtles. The bones here do not say what they ate.",
+  "refs": [
+   "arbour2017",
+   "brinkman2014",
+   "brownstein2022",
+   "depalma2013",
+   "dudgeon2020",
+   "erickson1996",
+   "henderson2008",
+   "johnson2002",
+   "labandeira2002",
+   "lyson2010",
+   "nabavizadeh2023",
+   "uhl2020",
+   "wyenberghenzler2026"
+  ],
+  "nodes": {
+   "pla": [
+    "Broadleaf trees and low plants",
+    "🌿",
+    0
+   ],
+   "ins": [
+    "Leaf-eating insects",
+    "🐛",
+    1
+   ],
+   "fis": [
+    "Small fish",
+    "🐟",
+    1
+   ],
+   "tri": [
+    "Triceratops",
+    "🦕",
+    1
+   ],
+   "edm": [
+    "Edmontosaurus",
+    "🦕",
+    1,
+    "Edmontosaurus annectens"
+   ],
+   "the": [
+    "Thescelosaurus",
+    "🦕",
+    1
+   ],
+   "ank": [
+    "Ankylosaurus",
+    "🦕",
+    1
+   ],
+   "orn": [
+    "An ornithomimid",
+    "🦖",
+    1,
+    "an ornithomimid"
+   ],
+   "tur": [
+    "Softshell turtles",
+    "🐢",
+    1,
+    "softshell turtles"
+   ],
+   "gar": [
+    "Gar",
+    "🐟",
+    2,
+    "gar"
+   ],
+   "cha": [
+    "Champsosaurus",
+    "🐊",
+    2
+   ],
+   "inf": [
+    "Infernodrakon",
+    "🪶",
+    2
+   ],
+   "rex": [
+    "Tyrannosaurus rex",
+    "🦖",
+    3
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "ins",
+    "proof",
+    "Fossil leaves from North Dakota carry many kinds of insect damage."
+   ],
+   [
+    "pla",
+    "tri",
+    "likely",
+    "A plant-eater. What it ate here is not known from a fossil meal."
+   ],
+   [
+    "pla",
+    "edm",
+    "likely",
+    "A plant-eater. A “last meal” in one mummy is now thought to be plants washed in by water."
+   ],
+   [
+    "pla",
+    "the",
+    "likely",
+    "Grouped with the plant-eaters in a study of where these dinosaurs lived."
+   ],
+   [
+    "pla",
+    "ank",
+    "likely",
+    "Worked out from its armoured relatives, which are read as plant-eaters. No fossil meal is known."
+   ],
+   [
+    "tri",
+    "rex",
+    "proof",
+    "A Triceratops hip carries 58 Tyrannosaurus bite marks from feeding. A healed bite on another skull is reported as possible."
+   ],
+   [
+    "edm",
+    "rex",
+    "proof",
+    "A tooth in a healed duck-bill tail, a tooth in an Edmontosaurus face, and bite marks on a toe."
+   ],
+   [
+    "fis",
+    "gar",
+    "likely",
+    "A gar from just above these rocks is called a freshwater hunter. Which prey it took is not known."
+   ],
+   [
+    "fis",
+    "cha",
+    "likely",
+    "A water reptile with a long, narrow snout, like fish-eaters alive today. No meal has been found."
+   ]
+  ]
+ }
+}

@@ -44,7 +44,7 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
   const path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const x = (p[0] * cr + p[1] * sr) * ppm - X0, y = (p[0] * sr - p[1] * cr) * ppm - Y0; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   c.fillStyle = PAL.sand; c.fillRect(0, 0, TILE, TILE);
   path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
-  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL.sand; c.fill(); }
+  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL === SAND ? PAL.sand : PAL.tan; c.fill(); }
   for (const b of L.pools) { path(b); c.fillStyle = PAL.deep; c.fill(); }
   // (the island's upstream end, where the scene puts its gravel)
   let bcx = 0, bcy = 0, blen = 1; if (L.bank.length) { for (const p of L.bank) { bcx += p[0]; bcy += p[1]; } bcx /= L.bank.length; bcy /= L.bank.length; blen = Math.max(...L.bank.map(p => Math.hypot(p[0] - bcx, p[1] - bcy))); }
@@ -139,6 +139,18 @@ function tree(c: CanvasRenderingContext2D, PAL: Pal, v: View, x: number, y: numb
     for (let k = 0; k < n; k++) { const a = Math.PI * (k + hash(seed, i, k)) / n, e = edge(a), px = bx + Math.cos(a) * rr * e, py = yy + ry * 0.3 + Math.sin(a) * ry * e; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.55, py + l * 0.5); } c.stroke(); }
 }
 
+// A tree is drawn once at the size it is seen and kept as a picture; the wind only leans it. While the view is being zoomed it is drawn afresh.
+const TREES = new Map<string, HTMLCanvasElement>(); let treesFor = '';
+function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees'][number], i: number, bx: number, by: number, L: Lay) {
+  const R = tr.crown / 2 * v.ppm, H = tr.tall * v.ppm * UP, side = R * 1.35 + 14, up = H + R * 0.6 + 14, down = R * 0.45 + 14; if (bx + side < 0 || bx - side > v.w || by - up > v.h || by + down < 0) return;
+  const direct = (q: CanvasRenderingContext2D, w: View, x: number, y: number) => { if (tr.form === 'conifer') tree(q, PAL, w, tr.x, tr.y, tr.tall, tr.crown, i); else standing(q, PAL, tr, i, w.ppm, UP, x, y, w.w, w.h); };
+  const size = L.scene.id + '|' + v.ppm + '|' + v.dpr; if (size !== treesFor || side * up * v.dpr * v.dpr > 1.2e6) { direct(c, v, bx, by); return; }
+  const key = String(i); let pic = TREES.get(key);
+  if (!pic) { pic = document.createElement('canvas'); pic.width = Math.ceil(side * 2 * v.dpr); pic.height = Math.ceil((up + down) * v.dpr); const q = pic.getContext('2d')!; q.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
+    // (its foot stands at (side, up) of its own small page)
+    const w: View = { ...v, w: side * 2, h: up + down, rot: 0, cx: tr.x, cy: tr.y + (up - (up + down) / 2) / v.ppm }; direct(q, w, side, up); TREES.set(key, pic); if (TREES.size > 160) TREES.delete(TREES.keys().next().value!); }
+  c.drawImage(pic, bx - side, by - up, side * 2, up + down); }
+
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
@@ -146,7 +158,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   // the flat grounds, under any tile not made yet
   c.fillStyle = PAL.sand; c.fillRect(0, 0, v.w, v.h); path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
-  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL.sand; c.fill(); }
+  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL === SAND ? PAL.sand : PAL.tan; c.fill(); }
   for (const b of L.pools) { path(b); c.fillStyle = PAL.deep; c.fill(); }
   // the tiles
   const cr = Math.cos(v.rot), sr = Math.sin(v.rot), cxr = v.cx * cr + v.cy * sr, cyr = v.cx * sr - v.cy * cr;   // the view's middle on the turned plan
@@ -171,7 +183,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   const M = mood(L, t); onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t);
   // what stands or moves: where each animal is now
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
   for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
   // shadows on the plan: the trees', the logs', the animals'
@@ -190,10 +202,11 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   // trees and animals, those higher up the page first so a nearer one stands in front; fliers over all of it
   const things: { y: number; d: () => void }[] = [];
   L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => { const lean = tr.form === 'stump' ? 0 : gust(M, tr.x, tr.y, t) * 0.07; if (lean) { c.save(); c.transform(1, 0, -lean, 1, lean * by, 0); }   // (the wind bends it over from its foot)
-    if (tr.form === 'conifer') tree(c, PAL, v, tr.x, tr.y, tr.tall, tr.crown, i); else standing(c, PAL, tr, i, v.ppm, UP, bx, by, v.w, v.h); if (lean) c.restore(); } }); });
+    keptTree(c, PAL, v, tr, i, bx, by, L); if (lean) c.restore(); } }); });
   for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
   L.boulders.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) things.push({ y: by, d: () => boulder(c, PAL, bx, by, s, i) }); });
   things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
+  { const size = L.scene.id + '|' + v.ppm + '|' + v.dpr; if (size !== treesFor) { treesFor = size; TREES.clear(); } }
   for (const a of figs) if (a.plan.kind === 'fly') figure(a.plan, a.f);
   overAll(c, L, v, (x, y) => toScreen(v, x, y), M, t);
   // the chosen animal, ringed; and the names, when asked for

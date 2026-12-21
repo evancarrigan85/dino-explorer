@@ -794,3 +794,27 @@ purnell1995 | Purnell | 1995 | Microwear on conodont elements and macrophagy in 
 mccoy2015 | McCoy | 2015 | All the better to see you with: eyes and claws reveal the evolution of divergent ecological roles in giant pterygotid eurypterids | f:silurian
 roopnarine2007 | Roopnarine | 2007 | Trophic network models explain instability of Early Triassic terrestrial communities | f:permian
 drumheller2020 | Drumheller | 2020 | High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem | f:jurassic
+roberts2026 | Roberts | 2026 | High precision CA-ID-TIMS U-Pb zircon age for the “Dueling Dinosaurs” locality, with implications for regional correlation, basal age and duration of the Hell Creek Formation, Montana | n:hellcreek
+henderson2008 | Larson | 2008 | Tyrannosaurus rex, the Tyrant King | n:hellcreek
+johnson2002 | Johnson | 2002 | Megaflora of the Hell Creek and lower Fort Union Formations in the western Dakotas: Vegetational response to climate change, the Cretaceous-Tertiary boundary event, and rapid marine transgression | n:hellcreek
+arens2014 | Arens | 2014 | A florule from the base of the Hell Creek Formation in the type area of eastern Montana: Implications for vegetation and climate | n:hellcreek
+fastovsky1987 | Fastovsky | 1987 | Paleosols spanning the Cretaceous-Paleogene transition, eastern Montana and western North Dakota | n:hellcreek
+depalma2019 | DePalma | 2019 | A seismically induced onshore surge deposit at the KPg boundary, North Dakota | n:hellcreek
+weaver2025 | Weaver | 2025 | Dinosaur extinction can explain continental facies shifts at the Cretaceous-Paleogene boundary | n:hellcreek
+lyson2010 | Lyson | 2010 | Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America | n:hellcreek
+horner2011 | Horner | 2011 | Dinosaur Census Reveals Abundant Tyrannosaurus and Rare Ontogenetic Stages in the Upper Cretaceous Hell Creek Formation (Maastrichtian), Montana, USA | n:hellcreek
+erickson1996 | Erickson | 1996 | Bite marks attributable to Tyrannosaurus rex: Preliminary description and implications | n:hellcreek
+wyenberghenzler2026 | Wyenberg-Henzler | 2026 | Behavioral implications of an embedded tyrannosaurid tooth and associated tooth marks on an articulated skull of Edmontosaurus from the Hell Creek Formation, Montana | n:hellcreek
+nabavizadeh2023 | Nabavizadeh | 2023 | How Triceratops got its face: An update on the functional evolution of the ceratopsian head | n:hellcreek
+uhl2020 | Uhl | 2020 | A reappraisal of the “stomach” contents of the Edmontosaurus annectens mummy at the Senckenberg Naturmuseum in Frankfurt/Main (Germany) | n:hellcreek
+wosik2022 | Wosik | 2022 | Osteohistological and taphonomic life‐history assessment of Edmontosaurus annectens (Ornithischia: Hadrosauridae) from the Late Cretaceous (Maastrichtian) Ruth Mason dinosaur quarry, South Dakota, United States, with implication for ontogenetic segregation between juvenile and adult hadrosaurids | n:hellcreek
+thomas2024 | Thomas | 2024 | Infernodrakon hastacollis gen. et sp. nov., a new azhdarchid pterosaur from the Hell Creek Formation of Montana, and the pterosaur diversity of Maastrichtian North America | n:hellcreek
+nottrodt2021 | Nottrodt | 2021 | First articulated ornithomimid specimens from the upper Maastrichtian Scollard Formation of Alberta, Canada | n:hellcreek
+button2023 | Button | 2023 | Neuroanatomy of the late Cretaceous Thescelosaurus neglectus (Neornithischia: Thescelosauridae) reveals novel ecological specialisations within Dinosauria | n:hellcreek
+joyce2026 | Joyce | 2026 | A reassessment of the latest Cretaceous (Maastrichtian) pan-trionychid turtle Helopanoplia beecheri comb. nov. | n:hellcreek
+brownstein2022 | Brownstein | 2022 | Giant gar from directly above the Cretaceous–Palaeogene boundary suggests healthy freshwater ecosystems existed within thousands of years of the asteroid impact | n:hellcreek
+brinkman2014 | Brinkman | 2014 | Diversity and paleoecology of actinopterygian fish from vertebrate microfossil localities of the Maastrichtian Hell Creek Formation of Montana | n:hellcreek
+dudgeon2020 | Dudgeon | 2020 | The internal cranial anatomy of Champsosaurus (Choristodera: Champsosauridae): Implications for neurosensory function | n:hellcreek
+labandeira2002 | Labandeira | 2002 | Impact of the terminal Cretaceous event on plant–insect associations | n:hellcreek
+evans2013b | Evans | 2013 | A new dromaeosaurid (Dinosauria: Theropoda) with Asian affinities from the latest Cretaceous of North America | n:hellcreek
+zanno2025 | Zanno | 2025 | Nanotyrannus and Tyrannosaurus coexisted at the close of the Cretaceous | n:hellcreek

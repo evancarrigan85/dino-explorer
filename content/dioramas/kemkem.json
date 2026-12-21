@@ -515,7 +515,20 @@
    "start": 0.2,
    "says": "A long, low hunter with a tall sail along its back and a deep, paddle-like tail, at the water’s edge: how much it swam is argued over.",
    "from_above": "long narrow snout, long low body, the sail seen edge-on as a thin ridge along the back whose SHADOW shows its shape, a deep tail",
-   "from": "edge"
+   "from": "edge",
+   "look": {
+    "eye": [
+     0.095,
+     0.24
+    ],
+    "mouth": [
+     0,
+     0.33,
+     0.085,
+     0.31
+    ],
+    "coat": "bands"
+   }
   },
   {
    "name": "Carcharodontosaurus",
@@ -527,7 +540,14 @@
     -19.1
    ],
    "says": "A giant two-legged meat-eater with a long, deep skull.",
-   "start": 0.95
+   "start": 0.95,
+   "look": {
+    "eye": [
+     0.07,
+     0.17
+    ],
+    "coat": "blotch"
+   }
   },
   {
    "name": "Deltadromeus",
@@ -538,7 +558,14 @@
     150,
     24
    ],
-   "says": "A slender, long-legged meat-eater."
+   "says": "A slender, long-legged meat-eater.",
+   "look": {
+    "eye": [
+     0.045,
+     0.07
+    ],
+    "coat": "bands"
+   }
   },
   {
    "name": "an abelisaurid",
@@ -549,7 +576,20 @@
     150,
     -150
    ],
-   "says": "A mid- to large-sized meat-eater; its name is not known."
+   "says": "A mid- to large-sized meat-eater; its name is not known.",
+   "look": {
+    "eye": [
+     0.07,
+     0.15
+    ],
+    "mouth": [
+     0,
+     0.24,
+     0.08,
+     0.25
+    ],
+    "coat": "blotch"
+   }
   },
   {
    "name": "Rebbachisaurus",
@@ -561,7 +601,14 @@
     8
    ],
    "start": 0.2,
-   "says": "A long-necked plant-eater, one of very few plant-eaters found here."
+   "says": "A long-necked plant-eater, one of very few plant-eaters found here.",
+   "look": {
+    "eye": [
+     0.022,
+     0.13
+    ],
+    "coat": "dapple"
+   }
   },
   {
    "name": "side-necked turtles",

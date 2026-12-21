@@ -9,7 +9,7 @@
 import { hash, type Lay, type Spot, type Tree } from './scene';
 
 const TAU = Math.PI * 2;
-export const SAND = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', rust2: '#96573f', rust3: '#d3a07c', pebble: '#857660',
+export const SAND = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', rust2: '#96573f', rust3: '#d3a07c', pebble: '#857660', tan: '#cbb384', tan2: '#dbc79c', tan3: '#b09566',
   deep: '#15314b', water2: '#1e4668', shallow: '#2b6079', shoal: '#5b8f90', fleck: '#dfe9e8', green: '#4a7040', green2: '#7c9c52', pine: '#2c4f36', pine2: '#3f6e42', pine3: '#6d9550', trunk: '#6b5a48', log: '#a98b65', log2: '#7c6348',
   shadow: 'rgba(20,24,46,.2)' };
 export type Pal = typeof SAND;
@@ -38,6 +38,8 @@ const rosette = (P: Pal, e: Cell, big: number, dark = P.green, light = P.green2)
 
 export function ground(L: Lay, P: Pal, e: Cell) {
   const { x, y, s, r, q, k } = e, land = L.scene.land;
+  const over = L.surface(x, y);
+  if (over === 'floating' && s.k === 'water' && k === 0 && r < 0.42) { rosette(P, e, 0.62, P.pine3, P.green2); return; }   // floating plants, on the water
   if (s.k === 'water') { const still = !s.fx && !s.fy, rim = s.shore > (still ? -3 : -6), a = still ? (vn(x / 9, y / 9, 21) - 0.5) * 1.1 : e.flow;
     if (k === 0) { if (r < (rim ? 0.6 : 0.34)) e.put(rim && q < 0.62 ? P.shallow : P.water2, e.X, e.Y, a + (q - 0.5) * 0.5, 7 + 10 * r); }
     else if (r < (rim ? 0.09 : 0.03)) e.put(P.fleck, e.X, e.Y, a + (q - 0.5) * 0.7, 2.2 + 3 * q);
@@ -50,7 +52,11 @@ export function ground(L: Lay, P: Pal, e: Cell) {
     if (k === 1 && r < 0.05 && u < 0.2) { e.put(P.pebble, e.X, e.Y, 0, 0.6 + q); return; }
     e.put(v < 0.3 ? P.sand3 : v > 0.68 ? P.sand2 : P.sand1, e.X, e.Y, across + (vn(x / 14, y / 14, 27) - 0.5) * 0.6 + (q - 0.5) * 0.18, 8 + 5 * q); return; }
   // other ground laid over the land: marsh (wet mud with small still pools and leafy tufts), clay (smooth, pale, cracked where it has dried), gravel
-  const over = L.surface(x, y), [, zx, zy] = L.hills.length ? L.rise(x, y) : [0, 0, 0];
+  // sand laid by the river (a bar, a flood's fan): tan, rippled across the current; or a dry flood way, damp and dark
+  const sw = L.swales.length ? L.swale(x, y) : null;
+  if (s.k === 'bar' || s.k === 'sandbank' || over === 'sandy') { if (s.shore < 1.6) { e.put(P.wet, e.X, e.Y, e.flow + (q - 0.5) * 0.4, 6 + 4 * q); return; } const al = x * s.fx + y * s.fy, rip = vn(al / 1.7 + 40, (x * s.fy - y * s.fx) / 8 + 40, 29); e.put(k === 1 && r < 0.06 ? P.pebble : rip > 0.6 ? P.tan2 : rip < 0.34 ? P.tan3 : P.tan, e.X, e.Y, e.flow + Math.PI / 2 + (q - 0.5) * 0.35, 6 + 4 * q); return; }
+  if (sw && r < 0.8) { e.put(sw.u > 0.82 ? P.sand3 : r < 0.3 ? P.wet : r < 0.5 ? P.rust : P.sand3, e.X, e.Y, e.turn(Math.atan2(sw.fy, sw.fx)) + (q - 0.5) * 0.7, 6 + 4 * q); return; }
+  const [, zx, zy] = L.hills.length ? L.rise(x, y) : [0, 0, 0];
   if (over === 'marsh') { const p = vn(x / 3.4 + 51, y / 2.6 + 23, 81), t = vn(x / 2.1 + 9, y / 2.1 + 2, 83);
     if (p > 0.58) { if (r < 0.5) e.put(p < 0.63 ? P.shallow : P.water2, e.X, e.Y, e.turn(0) + (q - 0.5) * 0.4, 6 + 5 * q); else e.put(P.deep, e.X, e.Y, e.turn(0), 7); return; }
     if (k === 0 && t > 0.5 && r < 0.42) { rosette(P, e, 0.85, P.green, q < 0.5 ? P.green2 : P.pine2); return; }
@@ -70,7 +76,7 @@ export function ground(L: Lay, P: Pal, e: Cell) {
   e.put(v < 0.36 ? P.sand3 : v > 0.66 ? P.sand2 : P.sand1, e.X, e.Y, a, 5 + 4 * q);
 }
 // the palette's stroke widths, in the order they are laid
-export const ORDER = (P: Pal): [string, number][] => [[P.water2, 1.6], [P.shallow, 1.6], [P.shoal, 1.6], [P.fleck, 1.3], [P.sand3, 2], [P.sand1, 2], [P.sand2, 2], [P.wet, 2], [P.rust, 2], [P.rust2, 2], [P.rust3, 2], [P.pebble, 2.2], [P.pine2, 1.9], [P.green, 1.9], [P.green2, 1.7]];
+export const ORDER = (P: Pal): [string, number][] => [[P.water2, 1.6], [P.shallow, 1.6], [P.shoal, 1.6], [P.fleck, 1.3], [P.sand3, 2], [P.sand1, 2], [P.sand2, 2], [P.wet, 2], [P.rust, 2], [P.rust2, 2], [P.rust3, 2], [P.tan3, 2], [P.tan, 2], [P.tan2, 2], [P.pebble, 2.2], [P.pine2, 1.9], [P.green, 1.9], [P.green2, 1.7]];
 
 // ── Trees that stand up the page ───────────────────────────────────────────────────────────────────────────────────────────────
 // Each is made of the ground's own strokes, tied to the tree so they stay put as the picture moves. (bx, by) its foot on the screen; H, its

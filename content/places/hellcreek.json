@@ -1,0 +1,183 @@
+{
+ "id": "hellcreek",
+ "name": "Hell Creek",
+ "where": "Montana and the Dakotas, USA",
+ "at": [
+  47.6,
+  -106.9
+ ],
+ "t": 66.5,
+ "from": 67,
+ "to": 66,
+ "when": "about 67–66 million years ago",
+ "blurb": "A green, wet land of winding rivers and small leafy trees. It was home to Tyrannosaurus rex, Triceratops and some of the last big dinosaurs of all.",
+ "setting": "A low, wet plain by a shrinking inland sea. Rivers wound across it, flooded, and changed course, leaving curved lakes behind.",
+ "rock": "River sand, and mud from floods and wet soils, with thin seams of poor coal.",
+ "plants": "Mostly flowering plants: small to middling trees, many with lobed leaves. Conifers, ginkgo, ferns and cycads were few. Water lettuce filled at least one old river bend.",
+ "know": "Most plant fossils here are the leaves of broadleaf trees. Two kinds of rock tell two stories: river sand holds most of the duck-bills, and floodplain mud holds most of the horned dinosaurs. A Tyrannosaurus tooth in a healed tail shows it bit living animals.",
+ "debate": "How thick was the forest? One team thinks big dinosaurs trampled and browsed it open, and that thick forest came only after they died out. And was a smaller hunter here, Nanotyrannus, a young Tyrannosaurus or its own kind? A study in 2025 says its own kind.",
+ "cast": [
+  {
+   "name": "Infernodrakon",
+   "outline": "Quetzalcoatlus",
+   "zone": "air",
+   "len": 4,
+   "sz": {
+    "k": "range",
+    "a": 3,
+    "b": 4,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://www.sci.news/paleontology/infernodrakon-hastacollis-13755.html",
+    "text": "worked out from one neck bone; other reports of the same study say about 4.2 m or nearly 5 m"
+   },
+   "note": "a middle-sized, long-necked pterosaur"
+  },
+  {
+   "name": "Tyrannosaurus rex",
+   "outline": "Tyrannosaurus rex",
+   "zone": "bank",
+   "len": 12.3,
+   "sz": {
+    "k": "about",
+    "a": 12.3
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://www.skeletaldrawing.com/theropods/tyrannosaurus-rex/sue/",
+    "text": "the skeleton called Sue, one of the largest known"
+   },
+   "note": "the giant meat-eater, found by the rivers and out on the plain"
+  },
+  {
+   "name": "Triceratops",
+   "outline": "Triceratops",
+   "zone": "bank",
+   "len": 9,
+   "sz": {
+    "k": "about",
+    "a": 9
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/Triceratops.html",
+    "text": "the Natural History Museum’s figure; other museums say about 8 m"
+   },
+   "note": "the commonest big dinosaur here"
+  },
+  {
+   "name": "Edmontosaurus annectens",
+   "outline": "Edmontosaurus",
+   "zone": "bank",
+   "len": 12,
+   "sz": {
+    "k": "upto",
+    "a": 13
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/edmontosaurus.html",
+    "text": "the Natural History Museum’s figure for Edmontosaurus; drawn a little smaller, as most skeletons are not of the largest animals"
+   },
+   "note": "a duck-billed plant-eater"
+  },
+  {
+   "name": "Ankylosaurus",
+   "outline": "Ankylosaurus",
+   "zone": "bank",
+   "len": 7,
+   "sz": {
+    "k": "range",
+    "a": 6,
+    "b": 8
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "arbour2017",
+    "text": "one skeleton is put at about 6 to 8 m, and the largest animal at about 8 m"
+   },
+   "note": "an armoured plant-eater with a tail club; rare here"
+  },
+  {
+   "name": "Thescelosaurus",
+   "outline": "Thescelosaurus",
+   "zone": "bank",
+   "len": 3.6,
+   "sz": {
+    "k": "about",
+    "a": 3.6
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.eurekalert.org/news-releases/1007278",
+    "text": "the skeleton called Willo, from the news release for the 2023 brain study"
+   },
+   "note": "a small, sturdy plant-eater on two legs"
+  },
+  {
+   "name": "an ornithomimid",
+   "outline": "Ornithomimus",
+   "zone": "bank",
+   "len": 3.5,
+   "sz": {
+    "k": "range",
+    "a": 3.5,
+    "b": 3.8
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://dimensions.com/element/ornithomimus-ornithomimus-velox",
+    "text": "a figure for Ornithomimus velox; Hell Creek animals may have been larger"
+   },
+   "note": "an “ostrich mimic”; experts are not sure which kind"
+  },
+  {
+   "name": "Champsosaurus",
+   "outline": "Champsosaurus",
+   "zone": "water",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "from a mounted skeleton of a later kind in North Dakota, about 2 m long; no length was found for the kinds here"
+   },
+   "note": "a long-snouted water reptile; not a crocodile"
+  },
+  {
+   "name": "softshell turtles",
+   "zone": "sand",
+   "len": 0.75,
+   "sz": {
+    "k": "upto",
+    "a": 0.75,
+    "m": "shell"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "joyce2026",
+    "text": "the largest kind here, Axestemys infernalis; most others were about 40 cm or less"
+   },
+   "note": "on a sandbar; many kinds of turtle lived here"
+  },
+  {
+   "name": "gar",
+   "zone": "water",
+   "len": 1.5,
+   "sz": {
+    "k": "about",
+    "a": 1.5
+   },
+   "basis": {
+    "k": "relatives",
+    "ref": "brownstein2022",
+    "text": "from a gar found just above the Hell Creek rocks, 1.4 to 1.5 m long; the ones below are known mostly from scales"
+   },
+   "note": "a long, armoured fish; its relatives still live in American rivers"
+  }
+ ]
+}

@@ -433,6 +433,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       if (sc.zone !== c.zone) say(c.name + ' is in “' + c.zone + '” here and “' + sc.zone + '” in the site scene');
       if (((sc.sz || {}).m === 'wingspan') !== (c.len_is === 'wingspan')) say(c.name + ': a wingspan in one place and a length in the other');
       if (c.from) from(c.name, c.from);
+      if ((c.lives === 'herd' || c.lives === 'pair') && !(c.from && dec[c.from] && dec[c.from].status !== 'imagined' && (dec[c.from].refs || []).length)) say(c.name + ' lives as a ' + c.lives + ' with no finding behind it (from: a decision with a paper)');
       return { ...c, card: lifeId.get(c.name) || null, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null,
         art: sc.sil && SIL[sc.sil] ? { by: SIL[sc.sil].by, lic: SIL[sc.sil].lic, licUrl: SIL[sc.sil].licUrl, of: SIL[sc.sil].of, level: SIL[sc.sil].level, img: SIL[sc.sil].img } : null };   // (whose outline it is, for its credit)
     });
@@ -446,6 +447,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       refs: Object.fromEntries([...new Set([...used].flatMap(id => dec[id].refs || []))].map(k => [k, B.refs[k]])) });
   }
   if (bad.length) { console.error('PROBLEMS: dioramas: ' + bad.join('; ')); process.exit(1); }
+  list.sort((a, b) => SITE_SCENES.findIndex(s => s.id === a.site) - SITE_SCENES.findIndex(s => s.id === b.site));   // (in the places' own order)
   fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); const ds = JSON.stringify(list); fs.writeFileSync(path.join(PUB, 'data', 'dioramas.json'), ds);
   console.log('content: dioramas, ' + list.length + ' (' + list.map(d => d.id + ': ' + d.ground.length + ' parts of the ground, ' + d.cast.length + ' animals').join('; ') + '; ' + Math.round(ds.length / 1024) + ' KB)');
 }

@@ -14,6 +14,7 @@
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
 import { hash } from './scene';
+import { vn } from './lands';
 
 export const UP = 0.8;            // how far up the page a metre of height is drawn, as a share of a metre along the ground
 export const ACCENT = '#f2542d';  // the one bright colour: only ever on an animal
@@ -89,7 +90,7 @@ const beads = (p: Plan) => { let f = FINE.get(p); if (!f) { f = fine(p.spine, 4)
 // then it is filled with the animal's tone, lighter along the back, with short strokes of a lighter and a darker tone, and a line of
 // the one bright colour along the top of the head, neck and shoulders, fading out along the back. The outlines all face left; one that walks to the
 // right is turned over.
-export interface Cut { w: number; h: number; x0: number; x1: number; y0: number; y1: number; body: HTMLCanvasElement; dark: HTMLCanvasElement; legs: Leg[]; trunk: [HTMLCanvasElement, HTMLCanvasElement] | null; posed: [HTMLCanvasElement, HTMLCanvasElement] | null }
+export interface Cut { w: number; h: number; x0: number; x1: number; y0: number; y1: number; body: HTMLCanvasElement; dark: HTMLCanvasElement; legs: Leg[]; trunk: [HTMLCanvasElement, HTMLCanvasElement] | null; posed: [HTMLCanvasElement, HTMLCanvasElement] }
 // one leg of an outline: its own picture (body tone and dark), and the joint it swings from
 export interface Leg { px: number; py: number; body: HTMLCanvasElement; dark: HTMLCanvasElement }
 const CUTS = new Map<string, Cut>(), WADE = 0.15;   // (how much of a wader's height is under the water)
@@ -97,22 +98,49 @@ const stands = (p: Plan) => p.kind === 'walk' || p.kind === 'wade';
 export const cutOf = (c: { sil?: string | null; plan?: string; zone: string }): Cut | null => (c.sil && stands(planOf(c)) && CUTS.get(c.sil)) || null;
 // (does this animal stand as a cut-out of an artist's outline? the page asks, to credit the artist)
 export const isCut = (c: { sil?: string | null; plan?: string; zone: string }) => !!c.sil && stands(planOf(c));
-function makeCut(img: HTMLImageElement, tone: string, seed: number): Cut | null {
+// What gives an outline a body (Evan, 21 Dec 2026: “the creatures need more than just a cut out”): `look` in the scene's file. The hide's pattern, the
+// eye and the mouth (as shares of the outline's own box) are this picture's, imagined: no fossil here keeps them, and the page says so.
+export interface Look { eye?: [number, number]; mouth?: [number, number, number, number]; coat?: 'bands' | 'blotch' | 'dapple' | 'armour' | 'plain'; mend?: boolean }
+// (an outline drawn with its bones showing is made whole: gaps up to a few pixels are closed, small holes filled)
+function mend(px: Uint8ClampedArray, w: number, h: number): Uint8ClampedArray { const R = 5; let m: Uint8Array = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) m[i] = px[i * 4 + 3] > 100 ? 1 : 0; const was = m.slice();
+  const pass = (a: Uint8Array, v: number) => { const o = a.slice(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (a[y * w + x] !== v) continue; for (let e = -R; e <= R; e++) for (let f = -R; f <= R; f++) { if (e * e + f * f > R * R) continue; const X = x + e, Y = y + f; if (X >= 0 && Y >= 0 && X < w && Y < h) o[Y * w + X] = v; } } return o; };
+  m = pass(pass(m, 1), 0); const seen = new Uint8Array(w * h); for (let s = 0; s < w * h; s++) { if (m[s] || seen[s]) continue; const st = [s], own: number[] = []; let edge = false; seen[s] = 1; while (st.length) { const q = st.pop()!, x = q % w, y = (q / w) | 0; own.push(q); if (!x || !y || x === w - 1 || y === h - 1) edge = true; for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (a >= 0 && b >= 0 && a < w && b < h && !m[b * w + a] && !seen[b * w + a]) { seen[b * w + a] = 1; st.push(b * w + a); } } if (!edge && own.length < 900) for (const q of own) m[q] = 1; }
+  const out = new Uint8ClampedArray(px); for (let i = 0; i < w * h; i++) if (m[i] || was[i]) out[i * 4 + 3] = was[i] ? px[i * 4 + 3] : 255; return out; }
+// The body in light: the outline is swelled into a rounded form (its depth goes by how far a point lies from the edge), lit from above and a little
+// from the front, and built of short strokes that run along the form; the hide's pattern, a paler belly, then the eye and the mouth.
+function flesh(b: CanvasRenderingContext2D, px: Uint8ClampedArray, w: number, h: number, [x0, x1, y0, y1]: number[], tone: string, seed: number, look?: Look) {
+  const inkAt = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && px[(y * w + x) * 4 + 3] > 100, D = new Float32Array(w * h); let deep = 1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) D[y * w + x] = inkAt(x, y) ? 1 + Math.min(x && y ? D[(y - 1) * w + x - 1] + 0.41 : 0, y ? D[(y - 1) * w + x] : 0, x ? D[y * w + x - 1] : 0, y && x < w - 1 ? D[(y - 1) * w + x + 1] + 0.41 : 0) : 0;
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; if (!D[i]) continue; const f = (a: number, c: number) => a >= 0 && c >= 0 && a < w && c < h ? D[c * w + a] : 0; D[i] = Math.min(D[i], 1 + Math.min(f(x + 1, y), f(x, y + 1), f(x + 1, y + 1) + 0.41, f(x - 1, y + 1) + 0.41)); if (D[i] > deep) deep = D[i]; }
+  let Z = new Float32Array(w * h); for (let i = 0; i < w * h; i++) { const u = Math.min(1, D[i] / deep); Z[i] = D[i] ? deep * 0.95 * Math.sqrt(1 - (1 - u) * (1 - u)) : 0; }
+  for (let n = 0; n < 3; n++) for (const [ax, ay] of [[1, 0], [0, 1]]) { const o = new Float32Array(w * h), R = Math.max(2, Math.round(deep * 0.12)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!D[i]) continue; let s = 0, c = 0; for (let e = -R; e <= R; e++) { const X = x + e * ax, Y = y + e * ay; if (X >= 0 && Y >= 0 && X < w && Y < h) { s += Z[Y * w + X]; c++; } } o[i] = s / c; } Z = o; }
+  const z = (x: number, y: number) => Z[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))], coat = look?.coat || 'plain', L = x1 - x0, G = Math.max(3.4, L / 92), ramp = [-0.55, -0.34, -0.14, 0.06, 0.24, 0.42].map(k => shade(tone, k)), pal = shade(tone, -0.5), B: Record<string, number[]> = {};
+  b.globalCompositeOperation = 'source-atop'; b.lineCap = 'round';
+  for (let n = 0; n < 2; n++) for (let gy = Math.floor(y0 / G) - 1; gy <= y1 / G + 1; gy++) for (let gx = Math.floor(x0 / G) - 1; gx <= x1 / G + 1; gx++) { const x = (gx + hash(gx, gy, seed + n)) * G, y = (gy + hash(gx, gy, seed + 2 + n)) * G, X = Math.round(x), Y = Math.round(y); if (!inkAt(X, Y)) continue;
+      const q = hash(gx, gy, seed + 4 + n), e = 2, sx = (z(X + e, Y) - z(X - e, Y)) / (2 * e), sy = (z(X, Y + e) - z(X, Y - e)) / (2 * e), m = Math.hypot(sx, sy, 1), lit = (sx * 0.22 + sy * 0.86 + 0.46) / m;   // (y runs down: ground that climbs downwards faces up, to the light)
+      const u = (x - x0) / L, up = sy > -0.25, no = vn(x / (L * 0.05) + 9, y / (L * 0.05) + 5, seed + 21); let c = Math.max(0, Math.min(5, Math.floor((lit + 0.45) * 4 + (q - 0.5) * 1.1)));
+      let col = ramp[c]; if (sy < -0.5 && D[Y * w + X] > 2 && deep > 12 && q < 0.5 && y < y0 + 0.75 * (y1 - y0)) col = shade(tone, 0.12);   // (a belly a little paler than its own shade)
+      if (coat === 'bands' && up && Math.sin((u + 0.03 * (no - 0.5)) * 58 + 1.2 * sy) > 0.42 && u > 0.1) col = c > 3 ? ramp[1] : pal;
+      if (coat === 'blotch' && up && no > 0.6) col = c > 3 ? ramp[1] : pal;
+      if (coat === 'dapple' && up && no > 0.66) col = shade(tone, 0.5);
+      const a = Math.atan2(sx, -sy) + (q - 0.5) * 0.5, l = G * (0.7 + 0.7 * q) * (Math.hypot(sx, sy) < 0.12 ? 0.8 : 1.15); (B[col] ||= []).push(x - Math.cos(a) * l, y - Math.sin(a) * l, x + Math.cos(a) * l, y + Math.sin(a) * l); }
+  b.lineWidth = G * 0.95; for (const [col, s] of Object.entries(B)) { b.strokeStyle = col; b.beginPath(); for (let i = 0; i < s.length; i += 4) { b.moveTo(s[i], s[i + 1]); b.lineTo(s[i + 2], s[i + 3]); } b.stroke(); }
+  if (coat === 'armour') for (let r = 0; r < 5; r++) for (let i = 0; i < 26; i++) { const x = x0 + L * (0.12 + 0.72 * (i + (r % 2) * 0.5) / 26); let top = y0; while (top < y1 && !inkAt(Math.round(x), top)) top++; const y = top + deep * (0.2 + 0.3 * r); if (!inkAt(Math.round(x), Math.round(y + 3))) continue; const s = L * (0.0085 - 0.0009 * r); b.fillStyle = pal; b.beginPath(); b.ellipse(x, y + s * 0.5, s * 1.25, s * 1.05, 0, 0, 6.2832); b.fill(); b.fillStyle = ramp[5]; b.beginPath(); b.ellipse(x, y, s, s * 0.75, 0, 0, 6.2832); b.fill(); }   // rows of bony knobs
+  const at = (u: number, v: number): [number, number] => [x0 + u * L, y0 + v * (y1 - y0)];
+  if (look?.mouth) { const [a, c, d, e] = look.mouth; b.strokeStyle = 'rgba(24,18,20,.75)'; b.lineWidth = Math.max(1, L * 0.0035); b.beginPath(); b.moveTo(...at(a, c)); b.quadraticCurveTo(...at((a + d) / 2, Math.max(c, e) + 0.02), ...at(d, e)); b.stroke(); }
+  if (look?.eye) { const [x, y] = at(...look.eye), s = Math.max(1.7, L * 0.0075); b.fillStyle = ramp[0]; b.beginPath(); b.ellipse(x, y, s * 1.9, s * 1.5, 0, 0, 6.2832); b.fill(); b.fillStyle = '#e2b13c'; b.beginPath(); b.arc(x, y, s * 1.05, 0, 6.2832); b.fill(); b.fillStyle = '#14100e'; b.beginPath(); b.ellipse(x, y, s * 0.55, s * 0.85, 0, 0, 6.2832); b.fill(); }
+}
+function makeCut(img: HTMLImageElement, tone: string, seed: number, look?: Look): Cut | null {
   const w = img.naturalWidth, h = img.naturalHeight, mk = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return cv; };
   const dark = mk(), d = dark.getContext('2d')!; d.drawImage(img, 0, 0);
   let px: Uint8ClampedArray; try { px = d.getImageData(0, 0, w, h).data; } catch { return null; }
   let x0 = w, x1 = -1, y0 = h, y1 = -1, ink = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 100) { ink++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 - x0 < 8 || y1 - y0 < 4) return null;
+  if (look?.mend) { px = mend(px, w, h); d.clearRect(0, 0, w, h); d.putImageData(new ImageData(new Uint8ClampedArray(px), w, h), 0, 0); }
   d.globalCompositeOperation = 'source-in'; d.fillStyle = '#1c1e2a'; d.fillRect(0, 0, w, h);
-  const body = mk(), b = body.getContext('2d')!; b.drawImage(img, 0, 0); b.globalCompositeOperation = 'source-in';
-  const g = b.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, shade(tone, 0.2)); g.addColorStop(0.5, tone); g.addColorStop(1, shade(tone, -0.26)); b.fillStyle = g; b.fillRect(0, 0, w, h);
-  b.globalCompositeOperation = 'source-atop'; b.lineCap = 'round'; b.lineWidth = 3.2; const G = 13;
-  for (const k of [0, 1]) { b.strokeStyle = shade(tone, k ? -0.2 : 0.24); b.globalAlpha = 0.7; b.beginPath();
-    for (let gy = Math.floor(y0 / G); gy <= y1 / G; gy++) for (let gx = Math.floor(x0 / G); gx <= x1 / G; gx++) { if (hash(gx, gy, seed + k) > 0.3) continue;
-      const x = (gx + hash(gx, gy, seed + 5 + k)) * G, y = (gy + hash(gx, gy, seed + 7 + k)) * G, a = (hash(gx, gy, seed + 9 + k) - 0.5) * 0.9, l = 6 + 6 * hash(gx, gy, seed + 11 + k); b.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l); b.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); }
-    b.stroke(); }
-  b.globalAlpha = 1;
-  const rim = mk(), r = rim.getContext('2d')!; r.drawImage(img, 0, 0); r.globalCompositeOperation = 'destination-out'; r.drawImage(img, 0, Math.max(4, Math.min(10, 0.2 * ink / (x1 - x0 + 1)))); r.globalCompositeOperation = 'source-in';   // (a fifth of the body's average depth)
+  const body = mk(), b = body.getContext('2d')!; b.drawImage(dark, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = tone; b.fillRect(0, 0, w, h);
+  flesh(b, px, w, h, [x0, x1, y0, y1], tone, seed, look);
+  const rim = mk(), r = rim.getContext('2d')!; r.drawImage(dark, 0, 0); r.globalCompositeOperation = 'destination-out'; r.drawImage(dark, 0, Math.max(3, Math.min(6, 0.1 * ink / (x1 - x0 + 1)))); r.globalCompositeOperation = 'source-in';   // (a thin line: the body under it has its own light)
   const ga = r.createLinearGradient(x0, 0, x1, 0); ga.addColorStop(0, ACCENT); ga.addColorStop(0.36, ACCENT); ga.addColorStop(0.62, 'rgba(242,84,45,0)'); r.fillStyle = ga; r.fillRect(0, 0, w, h);
   b.drawImage(rim, 0, 0);
   // Its legs: below the lowest row that is mostly body, each piece of ink that reaches the ground. Each becomes a picture of its own that swings
@@ -125,18 +153,25 @@ function makeCut(img: HTMLImageElement, tone: string, seed: number): Cut | null 
         k.putImageData(m, 0, 0); k.globalCompositeOperation = 'source-in'; k.drawImage(from, 0, 0); return cv; };
       legs.push({ px: sx / n, py: hip, body: cut(body), dark: cut(dark) }); } }
   const good = legs.length >= 2 && legs.length <= 4, without = (from: HTMLCanvasElement, of: 'body' | 'dark') => { const cv = mk(), k = cv.getContext('2d')!; k.drawImage(from, 0, 0); k.globalCompositeOperation = 'destination-out'; for (const l of legs) k.drawImage(l[of], 0, 0); return cv; };
-  return { w, h, x0, x1, y0, y1, body, dark, legs: good ? legs : [], trunk: good ? [without(body, 'body'), without(dark, 'dark')] : null, posed: good ? [mk(), mk()] : null };
+  return { w, h, x0, x1, y0, y1, body, dark, legs: good ? legs : [], trunk: good ? [without(body, 'body'), without(dark, 'dark')] : null, posed: [mk(), mk()] };
 }
-// The outline in mid step: each leg swung from its joint, opposite ones in turn, a foot lifted a little as it comes forward (the outlines face left).
-const inStep = (cut: Cut, phase: number, gait: number): [HTMLCanvasElement, HTMLCanvasElement] => { if (!cut.trunk || !cut.posed || gait < 0.02) return [cut.body, cut.dark];
-  const n = cut.legs.length; [0, 1].forEach(k => { const cv = cut.posed![k], c = cv.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cut.w, cut.h);
-    cut.legs.forEach((l, i) => { const a = (phase + (n === 4 ? [0, 0.5, 0.25, 0.75][i] : n === 3 ? [0, 0.35, 0.65][i] : i * 0.5)) * 6.2832, s = Math.sin(a) * 0.24 * gait, up = Math.max(0, Math.cos(a)) * 0.035 * (cut.y1 - cut.y0) * gait;
-      c.setTransform(1, 0, 0, 1, 0, 0); c.translate(l.px, l.py - up); c.rotate(s); c.translate(-l.px, -l.py + 2); c.drawImage(k ? l.dark : l.body, 0, 0); });
-    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cut.trunk![k], 0, 0); }); return cut.posed; };
+// The outline alive: each leg swung from its joint as it walks, opposite ones in turn, a foot lifted a little as it comes forward (the outlines face
+// left); the neck and head rise and dip, the tail sways after them, and the chest swells a little as it breathes. The body is laid in upright slices,
+// each moved a little up or down, so the outline stays whole. All of it goes by the clock; still, for a reader who asks for less motion.
+// (it is made at the size it is seen, `fine` of the outline's own pixels to one, so a small animal costs little)
+const inStep = (cut: Cut, phase: number, gait: number, t: number, seed: number, fine: number): [HTMLCanvasElement, HTMLCanvasElement] => { const P = cut.posed, from = cut.trunk || [cut.body, cut.dark] as [HTMLCanvasElement, HTMLCanvasElement];
+  const n = cut.legs.length, L = cut.x1 - cut.x0, H = cut.y1 - cut.y0, N = Math.max(14, Math.min(40, Math.round(L * fine / 7))), W2 = Math.ceil(cut.w * fine), H2 = Math.ceil(cut.h * fine), sw = (L + 8) / N, walk = Math.sin(phase * 12.566), slow = Math.sin(t * 0.55 + seed * 1.7), slower = Math.sin(t * 0.21 + seed * 2.9), breath = Math.sin(t * 1.5 + seed);
+  [0, 1].forEach(k => { const cv = P[k]; if (cv.width !== W2 || cv.height !== H2) { cv.width = W2; cv.height = H2; } const c = cv.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W2, H2);
+    cut.legs.forEach((l, i) => { const a = (phase + (n === 4 ? [0, 0.5, 0.25, 0.75][i] : n === 3 ? [0, 0.35, 0.65][i] : i * 0.5)) * 6.2832, s = Math.sin(a) * 0.24 * gait, up = Math.max(0, Math.cos(a)) * 0.035 * H * gait;
+      c.setTransform(fine, 0, 0, fine, 0, 0); c.translate(l.px, l.py - up); c.rotate(s); c.translate(-l.px, -l.py + 2); c.drawImage(k ? l.dark : l.body, 0, 0); });
+    c.setTransform(fine, 0, 0, fine, 0, 0);
+    for (let i = 0; i < N; i++) { const u = (i + 0.5) / N, x = cut.x0 - 4 + i * sw, head = Math.max(0, 1 - u / 0.3) ** 1.6, tail = Math.max(0, (u - 0.52) / 0.48) ** 1.7;
+      const dy = H * (head * (0.05 * slow * (1 - gait) + 0.045 * slower + 0.022 * walk * gait) + tail * (0.075 * Math.sin(t * 0.8 + seed - u * 5) + 0.03 * Math.sin(phase * 6.2832 - u * 4) * gait)), chest = Math.max(0, 1 - Math.abs(u - 0.36) / 0.18), s = 1 + 0.012 * breath * chest, mid = cut.y0 + H * 0.35;
+      c.drawImage(from[k], x, 0, sw + 1, cut.h, x, dy + mid - mid * s, sw + 1, cut.h * s); } }); return P; };
 // Make ready the outlines of a scene's animals that stand (the others are drawn in code). The answer is how many are ready.
-export function loadCuts(cast: { sil?: string | null; plan?: string; tone?: string; zone: string }[]): Promise<number> {
+export function loadCuts(cast: { sil?: string | null; plan?: string; tone?: string; zone: string; look?: Look }[]): Promise<number> {
   return Promise.all(cast.map((c, i) => { const key = c.sil, plan = planOf(c); if (!key || !stands(plan)) return Promise.resolve(false); if (CUTS.has(key)) return Promise.resolve(true);
-    return new Promise<boolean>(res => { const img = new Image(); img.onload = () => { const cut = makeCut(img, c.tone || plan.tone, i * 13 + 3); if (cut) CUTS.set(key, cut); res(!!cut); }; img.onerror = () => res(false); img.src = key; }); })).then(a => a.filter(Boolean).length);
+    return new Promise<boolean>(res => { const img = new Image(); img.onload = () => { const cut = makeCut(img, c.tone || plan.tone, i * 13 + 3, c.look); if (cut) CUTS.set(key, cut); res(!!cut); }; img.onerror = () => res(false); img.src = key; }); })).then(a => a.filter(Boolean).length);
 }
 // How a cut-out lies on the screen: `k`, screen pixels to one of the outline's own; `xs`, its scale across, below 0 when turned over
 // (as an animal turns to walk up or down the page its cut-out narrows, turns over and widens again, as a card figure would); the
@@ -153,15 +188,15 @@ const SEEN = { a: 0.3 };
 export const seenThrough = (a?: number) => { if (a != null) SEEN.a = a; return SEEN.a; };
 function cutout(p: Plan, f: Fig) {
   const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), ys = k * UP, S = f.len * f.ppm, bob = Math.abs(Math.sin(f.phase * 6.2832)) * 0.006 * S, rock = Math.sin(f.phase * 6.2832) * 0.012 * (xs < 0 ? -1 : 1);
-  const [body, dark] = inStep(cut, f.phase, f.gait || 0);
+  const [body, dark] = inStep(cut, f.phase, f.gait || 0, f.t, f.seed, 2 ** Math.min(0, Math.ceil(Math.log2(k * (f.dpr || 1) * 1.15) * 2) / 2));
   c.save(); c.translate(f.sx, f.sy);
   // (a wader's legs and the low end of its tail are under the water: they are seen through it, faint, as the fish are, so the
   // animal keeps its whole shape; Spinosaurus's deep tail read as a thin one when the water simply cut it off)
-  if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(body, -mid, -feet); c.restore(); }
+  if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore(); }
   if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (above the water it is drawn whole)
   c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
-  if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys); c.globalAlpha = 1; }   // a thin dark line round it
-  c.drawImage(body, -mid, -feet); c.restore();
+  if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
+  c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore();
   if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
     c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
     c.strokeStyle = 'rgba(223,233,232,' + (0.55 + 0.25 * q).toFixed(3) + ')'; c.lineWidth = 1.3; c.beginPath();
@@ -178,7 +213,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null }
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null; dpr?: number }
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
