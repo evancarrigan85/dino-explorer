@@ -16,8 +16,9 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 that Ellesmere Island and the rest of North America stand in, then gave the cast by how each lived (the top land hunters, the ambush hunters in
 the water, the heavy plant-eaters) — and said: “this cohesion is what we want” · “A complete thought”. *What was wrong.* A tap on the globe
 answered with a table of measurements; the animals were on other cards, one at a time. *What is built.* The place card tells the place in that
-order, from the atlas's own data: one paragraph (the warmth of the world then and what the climate rocks nearby say; what fossils the rocks right
-here hold, or that they hold none, “a gap in the rocks, not proof that nothing lived here”; which fossil sites stand in, how far and which way,
+order, from the atlas's own data: two short paragraphs (the warmth of the world then, what the climate rocks nearby say with their counts, and what
+the globe draws the land as, said as the sketch it is — and where the rocks mostly say dry and the sketch draws forest, as at the Morrison 150
+million years ago, the card says “Those rocks say otherwise”; then what fossils the rocks right here hold, or that they hold none, “a gap in the rocks, not proof that nothing lived here”; which fossil sites stand in, how far and which way,
 and that a far site is less sure), then **who lived here** — every animal of the atlas alive at that moment whose nearest fossil site, carried
 back on its plate, lay within 500 km (then 1,000, 2,000, 4,000 until four are found), grouped by how each lived, biggest first, each with its
 size, site and distance — then **how they lived together** (who ate whom in the food web of the time, evidence found or likely; which the same
@@ -29,14 +30,14 @@ read once from the card's habitat, 34 cards pinned by eye), and the eval got the
 given no animal to eat in its web). The second rule found the Gastornis card still calling a plant-eater “a fearsome predator”, against the
 paper already on the card (Angst et al. 2014) and the Paleogene food web; and the Hyaenodon card called a hyaenodont a nimravid that hunted in
 packs. Both are corrected. Where the map draws sea but land animals' sites lie on the spot (La Brea, whose one-degree cell is mostly ocean) the
-card tells it as land and says the maps are drawn to about a degree. *Checks*: 21 in check.cjs's block “A PLACE, TOLD WHOLE” (the cast worked out
-again from the engine alone, five places, both devices, every sentence through the eyeroll test at its own moment), the new rules in
+card tells it as land and says the maps are drawn to about a degree. *Checks*: 22 in check.cjs's block “A PLACE, TOLD WHOLE” (the cast worked out
+again from the engine alone, six places, both devices, every sentence through the eyeroll test at its own moment), the new rules in
 `tools/together.mjs`. *What it does not do, said plainly*: it tells only the atlas's 745 cards. The write-up's own animals are **leads, not
 cards**: the hyaenodonts and oxyaenids, *Machaeroides* as the earliest saber-toothed mammal, *Borealosuchus* and the bite marks on turtle
 shells, and the brontotheres beyond the one on a card (*Megacerops*; *Coryphodon*, *Hyaenodon* and *Gastornis* have cards too) each need a paper matched in Crossref and a date check against the fossil database,
 which a cloud session cannot reach; nothing from the write-up was typed onto a card. Next for this: those cards, from Evan's Mac or once the
-host is allowed; a line of the land's own cover (forest, swamp, desert: the sketch, said as a sketch) in the paragraph; and the same telling as
-the opening of a diorama.
+host is allowed; the sketch itself where the card now shows it at odds with its rocks (the Morrison drawn as forest beside seven salt and
+desert-crust sites: a target for the land's colours, with the geography eval to hold it); and the same telling as the opening of a diorama.
 
 **21 Dec 2026: the design-book judge, climbed** (branch only, not on main or live). Evan, relayed: “the performance of the globe the way it's
 shown we should be doing the same process”. One judge who did not build the screens was shown the 16 Dec live site and the branch unlabelled

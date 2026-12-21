@@ -823,8 +823,17 @@ builds, passes the checks and has been looked at.
   **A place, told whole** (`app/src/GlobePlace.tsx`; Evan, 21 Dec 2026, of a write-up of Eocene eastern Canada that began with a place and a time,
   said what its rocks hold and which sites stand in, then gave the whole cast by how each lived: “this cohesion is what we want” · “A complete
   thought”): the place card (a tap on the globe, `.g3-info.g3-place`) had answered with measurements; it now tells the place as one thought, from
-  the atlas's own data, nothing typed in and nothing by chance. In order: the lead (`placeLead`); **one paragraph** (`.pl-say`): the world's
-  warmth then and what the climate rocks within 600 km say (`weatherSay`; no warmth in the last 11,700 years or before 540 Ma), what fossils the
+  the atlas's own data, nothing typed in and nothing by chance. In order: the lead (`placeLead`); **two short paragraphs** (`.pl-say`). The first
+  (`.pl-weather`, `weatherSay`) is the weather and the land: the world's warmth then (none in the last 11,700 years or before 540 Ma); what the
+  climate rocks within 600 km say, each kind with its count, the commonest first (`rocksSay`: “mostly say” only when one kind outnumbers the rest
+  together, else “say different things”; the rocks are fetched at the first tap, `needRocks`, whether or not their layer is on, and the open card
+  takes them when they arrive); and **what the globe draws the land as** (`landKind` in `Globe3D.tsx`: the commonest of the sketch's kinds among
+  the land cells within about 150 km, high ground as the treeline has it, `drawnClass`; `Built.K`, `dT`; words `LAND_WORD`, none of which names
+  a plant before its time; not under an ice cap or sheet, not in the last 30,000 years, `LAND_T`, where other maps colour the land, and not before
+  540 Ma), **always said as a sketch**: “a sketch from the climate of the time and those rocks, not a record”; with no rocks near, “only a sketch,
+  from how far the place lay from the equator and the sea”; and where the commonest rock says dry over a drawn forest, or wet over drawn desert
+  or scrub (`landOdd`; the Morrison, 150 Ma: salt at 7 places, the sketch draws forest), “Those rocks say otherwise: the globe’s colours are a
+  sketch of the climate, not a record.” The second (`.pl-record`) is what fossils the
   rocks right here hold (`recordSay`: “Fossils have been dug up right here in rocks of this age: N finds at M digs within about 100 km.”, or “No
   fossils are listed here in rocks of this age: a gap in the rocks, not proof that nothing lived here.”; nothing before 540 Ma, where no finds are
   mapped, or where an atlas site lies right here but the tiles list none), **which fossil sites stand in** (`standSay`: how many of the atlas's
@@ -852,13 +861,14 @@ builds, passes the checks and has been looked at.
   cards 487 land, 59 fresh water, 178 sea, 21 air). **Ways through**: each site on an animal's card asks “Who else lived here? →” (`onPlace`:
   the place card of that site at the moment, with “← Back to <animal>”); a row of the cast opens that animal's card with “← Back to the place”
   (`back` state; `pickP`, API `place(x, i)`, `retap`). The “?” beside the cast's heading is `place` in `GlobeHow.tsx`. Hooks `placeAt(lat, lon)`,
-  `place()` (the open card's cast with every distance, the groups in order, each sentence, the ties). **The eval** (`tools/together.mjs`) holds
+  `place()` (the open card's cast with every distance, the groups in order, each sentence, the ties, the rocks' counts and the land's kind). **The eval** (`tools/together.mjs`) holds
   the realm and diet rules for every card: no sea reptile off the sea, no pterosaur off the air, no fish on land, no human-family card off land,
   a plant-eater given no animal to eat in its food web and a meat-eater not given only plants — that last found the Gastornis card still calling
   a plant-eater a hunter against its own paper (Angst et al. 2014) and food web; it and the Hyaenodon card (which called a hyaenodont a nimravid)
-  are corrected. check.cjs's block “A PLACE, TOLD WHOLE” (21 checks) works the cast out again in the page from `WorldMap` alone at Hell Creek on
-  both devices, and on a desktop at a gap in the rocks (where Halifax lay 50 Ma), La Brea, the sea over Kansas at 85 Ma and the Ediacara Hills at
-  560 Ma, and hands every sentence to the eyeroll test at its own moment. **What it does not do**: it tells only the atlas's 745 cards, so a
+  are corrected. check.cjs's block “A PLACE, TOLD WHOLE” (22 checks) works the cast out again in the page from `WorldMap` alone at Hell Creek on
+  both devices, and on a desktop at a gap in the rocks (where Halifax lay 50 Ma), La Brea, the sea over Kansas at 85 Ma, the Morrison at 150 Ma
+  (the rocks and the sketch disagreeing) and the Ediacara Hills at 560 Ma, works the rocks' sentence out again from their counts and the land's
+  kind from the engine's cells, and hands every sentence to the eyeroll test at its own moment. **What it does not do**: it tells only the atlas's 745 cards, so a
   place whose own animals have no card is told by its neighbours; it adds no new animals (the pasted write-up's hyaenodonts, *Machaeroides*,
   *Borealosuchus* and brontotheres are leads, each needing a verified paper and the fossil database's check, which a cloud session cannot run).
   **The bench hook** (`bench(n)`) leaves the view as it was, drawn sharp with its names placed in full, before it returns (the look eval had

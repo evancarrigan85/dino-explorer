@@ -239,7 +239,9 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         <b>How they lived together</b> joins two of them where the food web of the time says one ate the other (evidence found, or likely), or
         where the same digs in the Paleobiology Database list both. Neither says the two met: a dig can gather the bones of thousands of years.</p><p>
         <b>The weather</b> is the world’s warmth then (Scotese et al. 2021) and what the climate rocks of the age within 600 km say (Boucot,
-        Chen &amp; Scotese 2013). <b>The fossils here</b> are the Paleobiology Database’s finds within about a degree, in rocks of this age.
+        Chen &amp; Scotese 2013). <b>The land</b> is what the globe draws the ground round the place as: the commonest kind in its sketch
+        within about 150 km. The sketch is made from the climate of the time and those rocks. It is not a record of what grew there, and
+        the card says so. <b>The fossils here</b> are the Paleobiology Database’s finds within about a degree, in rocks of this age.
         Where it lists none, the card says so: a gap in the rocks is not proof that nothing lived here.</p></>],
     ['town', <><p><b>Where was my town?</b> carries a place of today back on its plate, as the pin on the classic view’s map does. The plate model puts that ground
         somewhere every million years, measured against the deep Earth as the model sets it out. The distance the card gives adds up those steps, so

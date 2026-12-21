@@ -115,14 +115,44 @@ export function edgeSay(cast: Cast, all: Life[], t: number) {
 export const castTitle = (cast: Cast) => !cast.rows.length ? '' : cast.rows[0].km <= HERE_KM ? (cast.reach <= REACH[0] ? 'Who lived here' : cast.reach <= REACH[1] ? 'Who lived here and nearby' : 'Who lived here, and the nearest others')
   : cast.reach <= REACH[1] ? 'Who lived nearby' : 'The nearest known life';
 
-const ROCK_SAY = ['a swampy forest grew nearby (coal)', 'it was dry (salt or desert crust)', 'it was hot and wet (clays that form in the heat)', 'there was ice (rubble dropped by glaciers)'];
-/** the weather of the place, from what the atlas holds: the world's warmth against today, and what the climate rocks of the age within 600 km say */
-export function weatherSay(i: { t: number; land: boolean; warm: string | null; rocks?: number[] | null }) {
-  const out: string[] = [];
+// what each kind of climate rock says, and the rock that says it (Boucot, Chen & Scotese 2013), in the order of Globe3D.tsx ROCK_KINDS
+const ROCK_SAY: [string, string][] = [['a swampy forest grew nearby', 'coal'], ['it was dry', 'salt or desert crust'], ['it was hot and wet', 'clays that form in the heat'], ['there was ice', 'rubble dropped by glaciers']];
+/** the climate rocks within 600 km, as a sentence. 600 km is a wide circle and a rock's age a long time, so they can disagree: the
+ *  commonest is said first, as what they “mostly say” when it outnumbers the rest together, and each kind gives its count */
+export function rocksSay(n: number[]): string {
+  const k = n.map((c, i) => [c, i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]); if (!k.length) return '';
+  const one = (x: number[], first: boolean) => `${ROCK_SAY[x[1]][0]} (${ROCK_SAY[x[1]][1]}, at ${x[0].toLocaleString('en')}${first ? (x[0] === 1 ? ' place' : ' places') : ''})`;
+  if (k.length === 1) return `Rocks of this age within 600 km say ${one(k[0], true)}.`;
+  const rest = k.slice(1).reduce((a, x) => a + x[0], 0);
+  return k[0][0] > rest ? `Rocks of this age within 600 km mostly say ${one(k[0], true)}; others say ${listAnd(k.slice(1).map(x => one(x, false)))}.`
+    : `Rocks of this age within 600 km say different things: ${listAnd(k.map((x, i) => one(x, i === 0)))}.`;
+}
+/** the land as the globe draws it, in words a reader knows (the sketch's classes, Globe3D.tsx `landKind`). No word names a plant before
+ *  its time: the sketch gives forest only after the oldest fossil forest and grassland only once grass had spread, and high ground is
+ *  “open”, not “above the trees”, since it is drawn in ages with no trees too */
+export const LAND_WORD: Record<string, string> = { rainforest: 'wet tropical forest', swamp: 'swamp forest', forest: 'forest', boreal: 'cold-climate forest',
+  tundra: 'cold, treeless ground', grassland: 'open grassland', scrub: 'dry scrub', desert: 'desert', bare: 'bare ground', moss: 'low green growth',
+  alpine: 'high, open ground', rock: 'bare high rock' };
+/** do the rocks and the sketch disagree? Where one kind of climate rock outnumbers the rest together and says dry while the land is drawn as
+ *  a forest, or says wet (coal, hot-climate clays) while it is drawn as desert or scrub, the card says so instead of claiming the sketch
+ *  follows the rocks (the sketch is pushed by the rocks within about 400 km, not set by them: Morrison, Colorado, 150 Ma) */
+export function landOdd(kind: string, n: number[]): boolean {
+  const tot = n.reduce((a, c) => a + c, 0), lead = n.findIndex(c => c > tot - c); if (lead < 0) return false;
+  const wet = /^(rainforest|swamp|forest|boreal)$/.test(kind), dry = /^(desert|scrub)$/.test(kind);
+  return (lead === 1 && wet) || ((lead === 0 || lead === 2) && dry);
+}
+/** the weather and the land of the place, from what the atlas holds: the world's warmth against today, what the climate rocks of the age
+ *  within 600 km say, and what the globe draws the land here as — said as the sketch it is */
+export function weatherSay(i: { t: number; land: boolean; warm: string | null; rocks?: number[] | null; kind?: string | null }) {
+  const out: string[] = [], w = i.land && i.kind ? LAND_WORD[i.kind] : '';
   if (i.warm && i.t >= 0.0117) out.push(`The world was ${i.warm}.`);
-  if (i.rocks) { const says = ROCK_SAY.filter((_, k) => i.rocks![k] > 0);
-    if (says.length) out.push(`Rocks of this age within 600 km say ${listAnd(says)}.`);
-    else if (i.land && i.t >= 0.0117) out.push('No climate rocks of this age are mapped within 600 km, so the colour of the land here is only a sketch.'); }
+  const says = i.rocks ? rocksSay(i.rocks) : '';
+  if (says) out.push(says);
+  if (w && says && landOdd(i.kind!, i.rocks!)) out.push(`The globe draws the land here as ${w}. Those rocks say otherwise: the globe’s colours are a sketch of the climate, not a record.`);
+  else if (w) out.push(says ? `The globe draws the land here as ${w}: a sketch from the climate of the time and those rocks, not a record.`
+    : i.rocks ? `The globe draws the land here as ${w}. That is only a sketch, from how far the place lay from the equator and the sea: no climate rocks of this age are mapped within 600 km.`
+    : `The globe draws the land here as ${w}: a sketch of the climate of the time, not a record.`);
+  else if (i.rocks && !says && i.land && i.t >= 0.0117) out.push('No climate rocks of this age are mapped within 600 km, so the colour of the land here is only a sketch.');
   return out.join(' ');
 }
 
@@ -145,18 +175,19 @@ export function tiesOf(rows: Row[], t: number, together: Together | null, webs: 
 const NOTE = 'Alive at this moment by their cards’ dates, each placed where its nearest fossil site lay then, biggest first. A far site shows the life of the wider region, not of this spot. A shared place and age is not proof that two animals met.';
 
 /** the place as one thought: the weather, what the rocks hold, who stands in, the cast by how each lived, and what joins them */
-export function PlaceStory({ t, land, warm, rocks, finds, cast, all, together, webs, onPick, onWeb, help }: { t: number; land: boolean; warm: string | null; rocks?: number[] | null;
+export function PlaceStory({ t, land, warm, rocks, kind, finds, cast, all, together, webs, onPick, onWeb, help }: { t: number; land: boolean; warm: string | null; rocks?: number[] | null; kind?: string | null;
   finds: { n: number; sites: number } | null | undefined; cast: Cast | null | undefined; all: Life[] | null; together: Together | null; webs: Web[] | null;
   onPick: (x: Life) => void; onWeb: (id: string) => void; help?: ReactNode }) {
   const [more, setMore] = useState(false);
   const hereN = cast && all ? rowsOf(cast, all).filter(r => r.km < SPOT_KM).length : 0;
-  const weather = weatherSay({ t, land, warm, rocks }), record = recordSay(finds, t, hereN);
+  const weather = weatherSay({ t, land, warm, rocks, kind }), record = recordSay(finds, t, hereN);
   const groups = cast && all ? groupsOf(cast, all) : [], rows = cast && all ? rowsOf(cast, all) : [];
   const edge = cast && all ? edgeSay(cast, all, t) : '';
   const { ties, web } = tiesOf(rows, t, together, webs), hidden = groups.reduce((n, g) => n + Math.max(0, g.rows.length - FEW), 0);
   return <div className="pl-story">
-    {(weather || record || (cast && all)) && <p className="pl-say">{weather && <span className="pl-weather">{weather} </span>}
-      <span className="pl-record">{record}{record && cast && all ? ' ' : ''}{cast && all ? standSay(cast, all) : ''}{edge ? ' ' + edge : ''}</span></p>}
+    {/* two short paragraphs, not one long one: the weather and the land, then what the rocks here hold and which sites stand in */}
+    {weather && <p className="pl-say pl-weather">{weather}</p>}
+    {(record || (cast && all)) && <p className="pl-say pl-record">{record}{record && cast && all ? ' ' : ''}{cast && all ? standSay(cast, all) : ''}{edge ? ' ' + edge : ''}</p>}
     {cast && all && groups.length > 0 && <>
       <h3 className="pl-h">{castTitle(cast)}{help}</h3>
       {groups.map(g => <div className="pl-group" key={g.k} data-k={g.k}>

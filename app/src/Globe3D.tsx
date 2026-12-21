@@ -193,7 +193,7 @@ interface Layers { relief: boolean; plates: boolean; motion: boolean; fossils: b
 interface Info { lat: number; lon: number; t: number; cell: number; today: [number, number] | null; e: number | null; unknown: boolean; fam: number | null;
   cm: number | null; heading: string | null; finds: Find | null | undefined; slice: number; rocks?: number[] | null; lake?: { id: string; name: string; say: string } | null;
   held?: { in: { name: string; color: string }[]; of: number } | null; reach?: { digs: number; kinds: string[] } | false | null;
-  cast?: Cast | null; land?: boolean }   // (cast: the atlas's animals of the moment whose fossil sites lay nearest, GlobePlace.tsx; land: whether the place is land)
+  cast?: Cast | null; land?: boolean; kind?: { kind: string; n: number; of: number } | null }   // (cast: the atlas's animals of the moment whose fossil sites lay nearest, GlobePlace.tsx; land: whether the place is land; kind: what the globe draws the land round it as, landKind)
 // what this is, in a sentence, and the first thing to try (the hint goes at the first touch)
 // (17 Dec 2026: the line under the period is the moment's own, the lede of “The Earth, then”, from the first frame. The opener's sentence moved
 // down into the hint's pill, above the time panel, so a first visit reads what this is and what to try in one place, and a phone's header holds
@@ -389,7 +389,8 @@ interface Built { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: Float32
   finds: Map<number, Find> | undefined | null; slice: number; arrows: Arrow[]; fastest: number; pl: THREE.DataTexture; plates: number;
   caps: THREE.Vector4; h: THREE.DataTexture; c: THREE.DataTexture; land: THREE.Texture; ice: THREE.Texture | null; ith?: Float32Array | null; seams?: Uint8Array; cover: THREE.Texture | null; centre: THREE.Vector3; t: number; sl: number;
   water: THREE.Texture | null; lakes: PastLake[]; wn: WaterCount | null; hist?: number;
-  deep?: { mask: Uint8Array; mapped: boolean }; atlas?: boolean; wlKm?: number; reach?: number }
+  deep?: { mask: Uint8Array; mapped: boolean }; atlas?: boolean; wlKm?: number; reach?: number;
+  K?: (string | null)[]; dT?: number }   // (K: the sketch's class of each cell, dT: the world's warmth against today's, for “A place, told whole”)
 
 // the waterlines (as the atlas map draws them: fine lines following every coast out to sea, closer together near the shore) need, at each
 // point of the sea, how far it is to the nearest land. Worked out once a moment on the coast canvas (red: land), in km, with east–west steps
@@ -496,6 +497,24 @@ const treeline = (lat: number, dT: number) => { const a = Math.abs(lat), s = Mat
   return Math.max(0, 4000 * Math.min(1, (70 - a) / 45) + 160 * dT * (1 + (POLAR - 1) * s)); };
 const sstep = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 const HIGH: Record<string, number> = { rainforest: 1, swamp: 1, forest: 1, boreal: 1, grassland: 1, scrub: 1, moss: 1, tundra: 0.6, desert: 0.35, bare: 0.5 };
+// (the same in words, for the place card: the class a cell is mostly drawn as once its height is counted)
+const drawnClass = (cls: string, e: number, tl: number) => { const k = HIGH[cls] || 0; return k >= 0.5 && e > tl + 1300 ? 'rock' : k >= 0.5 && e > tl + 75 ? 'alpine' : cls; };
+// The land round a place as the globe draws it, in one word of the sketch: the commonest class among the land cells within about 150 km
+// (the sketch picks each cell's class with a little noise, and the globe blends its colours wider than a cell, so one cell's own class
+// is not what the eye sees). Only where the sketch is what colours the land: not in the last 30,000 years, where the Ice Age's plant map
+// and then today's measured landscapes are drawn over it. A tie goes to the tapped cell's own class, then to the first by name.
+const LAND_T = 0.03;
+function landKind(b: Built, i: number, lat: number, lon: number): { kind: string; n: number; of: number } | null {
+  if (!b.K || !b.K.length || b.t < LAND_T || b.deep) return null;
+  const n = new Map<string, number>(), seen = new Set<number>(), cl = Math.max(0.2, Math.cos(lat * Math.PI / 180)), dT = b.dT || 0;
+  const of = (j: number) => drawnClass(b.K![j] || 'bare', b.E[j], treeline(Math.asin(Math.max(-1, Math.min(1, b.P[j * 3 + 2]))) * 180 / Math.PI, dT));
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const la = lat + dy * 0.5, lo = lon + dx * 0.5 / cl; if (Math.abs(la) > 89.5) continue;
+    const j = b.cellAt[Math.min(GH - 1, Math.max(0, Math.round((la + 90) * 2 - 0.5))) * GW + ((Math.round((lo + 180) * 2 - 0.5) % GW) + GW) % GW];
+    if (j < 0 || seen.has(j) || !(b.E[j] >= 0)) continue; seen.add(j); const c = of(j); n.set(c, (n.get(c) || 0) + 1); }
+  if (!seen.size) return null; const own = i >= 0 && b.E[i] >= 0 ? of(i) : '';
+  const best = [...n.entries()].sort((a, c) => c[1] - a[1] || (a[0] === own ? -1 : c[0] === own ? 1 : a[0] < c[0] ? -1 : 1))[0];
+  return { kind: best[0], n: best[1], of: seen.size };
+}
 function highGround(col: [number, number, number], cls: string, e: number, tl: number): [number, number, number] {
   const k = HIGH[cls]; if (!k || e < tl - 150) return col;
   const u = sstep(tl - 150, tl + 300, e) * k, r = sstep(tl + 900, tl + 1700, e) * k, A = LOOK.alpine, R = LOOK.rock;
@@ -678,7 +697,7 @@ function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = 
   const centre = new THREE.Vector3(cx, cz, -cy); if (centre.lengthSq() < 1e-6) centre.set(1, 0, 0);
   return { cellAt, seams, E: E.slice(), U: U.slice(), P: P.slice(), V, fam, LA, LO, finds: fm as Map<number, Find> | undefined | null, slice, arrows, fastest, pl, plates: used.size,
     caps: new THREE.Vector4(caps.s, caps.n, caps.ss, caps.sn), h, c, land, ice, ith, cover, centre: centre.normalize(), t, sl: t <= 3.6 ? W.seaLevel(t) : 0,
-    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist, atlas: coast.atlas, wlKm: 40030 / wlw, reach: coast.reach ? 1 : 0 };
+    water, lakes: wc ? wc.lakes : [], wn: wc ? wc.n : null, hist, atlas: coast.atlas, wlKm: 40030 / wlw, reach: coast.reach ? 1 : 0, K: look.slice(), dT };
 }
 
 const NOISE = `
@@ -1361,7 +1380,7 @@ export function Globe3D() {
           float aa = 2.4 / vSize, a = 1.0 - smoothstep(-aa, aa, d), ink = smoothstep(-aa, aa, d + 0.24);
           if (a < 0.01) discard; gl_FragColor = vec4(mix(c, vec3(0.06, 0.08, 0.1), ink * 0.85), a * smoothstep(0.05, 0.3, vFace)); }` });
     const rocks = new THREE.Points(new THREE.BufferGeometry(), rockMat); rocks.visible = false; rocks.renderOrder = 3; scene.add(rocks);
-    const ROCK = { d: null as RockData | null, t: -1, list: [] as { k: number; v: THREE.Vector3 }[] };
+    const ROCK = { d: null as RockData | null, t: -1, list: [] as { k: number; v: THREE.Vector3 }[], want: false };
     const rocksAt = (b: Built) => { if (ROCK.t === b.t) return ROCK.list; ROCK.t = b.t; ROCK.list = []; const d = ROCK.d; if (!d || b.deep) return ROCK.list;
       const R = d.rows, c = d.cell, t = b.t;
       for (let j = 0; j < R.length; j += 5) { if (t > R[j + 3] || t < R[j + 4]) continue;
@@ -2057,7 +2076,12 @@ export function Globe3D() {
         U.uPick.value = 0; setInfo(null); kick(200); if (q) { const h = insideHere(b, q); onInsideRef.current(h.id, h); } return; }
       pickP(p); };
     // the card of a place: the ground at a point of the globe at the moment shown (a tap gives the point; so does one of an animal's fossil sites)
-    const pickP = (p: THREE.Vector3) => { if (!cur) return; const b = cur;
+    // (the place card says what the climate rocks nearby say whether or not their layer is on: they are fetched at the first tap, and the
+    // open card takes them when they arrive)
+    const needRocks = () => { if (ROCK.d || ROCK.want) return; ROCK.want = true;
+      loadRocks().then(d => { if (!live || !d) return; if (!ROCK.d) { ROCK.d = d; ROCK.t = -1; }
+        const i = placeRef.current, b = cur; if (i && b && i.t === b.t && !b.deep && i.rocks === undefined) setInfo({ ...i, rocks: rocksNear(b, vOf(i.lon, i.lat)) }); }); };
+    const pickP = (p: THREE.Vector3) => { if (!cur) return; const b = cur; needRocks();
       const lat = Math.asin(p.y) * 180 / Math.PI, lon = Math.atan2(-p.z, p.x) * 180 / Math.PI;
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
       U.uPick.value = 1; U.uPickP.value.copy(p); TAP.ground = true; kick(300);
@@ -2072,7 +2096,9 @@ export function Globe3D() {
         reach: reachAt(b, lat, lon) >= 0.5 && b.E[i] >= 0 ? W.seaFossils(b.LA[i], b.LO[i], b.t) || false : null,
         held: L.empires && HIST.d && b.t <= HIST_T && b.E[i] >= 0 ? { of: HIST.d.empires.length,
           in: HIST.d.empires.filter(e => { const st = stageAt(e, yearOf(b.t)); return st && W.regionHas(st.polys, lat, lon); }).map(e => ({ name: e.name, color: e.color })) } : null,
-        land: b.E[i] >= 0, cast: castAt(b, p, b.E[i] >= 0) });
+        land: b.E[i] >= 0, cast: castAt(b, p, b.E[i] >= 0),
+        // (what the land round it is drawn as: not where the map draws an ice cap or the records an ice sheet)
+        kind: b.E[i] >= 0 && !((lat < 0 ? 90 + lat < b.caps.x : 90 - lat < b.caps.y) || (b.t <= 3.6 && W.underIce(lat, lon, b.t) >= 0.5)) ? landKind(b, i, lat, lon) : null });
     };
     // “A place, told whole” (GlobePlace.tsx): the atlas's animals alive at the moment, each with the one of its fossil sites that lay nearest the
     // place then (a site is tied to its plate at the animal's own age, as its pin is), nearest first; and, for a land animal seen from a land place,
@@ -2276,7 +2302,7 @@ export function Globe3D() {
         return { lat: i.lat, lon: i.lon, t: i.t, land: !!i.land, cell: i.cell, loaded: !!all, together: !!togRef.current.t, webs: !!togRef.current.w,
           cast: c ? { reach: c.reach, of: c.of, rows: c.rows } : null, title: c ? castTitle(c) : '',
           groups: c && all ? groupsOf(c, all).map(g => ({ k: g.k, title: g.title, rows: g.rows.map(r => ({ id: r.x.id, n: r.x.n, w: r.x.w, d: r.x.d, g: r.x.g, len: r.x.len ?? null, life: r.x.t, si: r.si, km: r.km, dir: r.dir, sea: r.sea, site: siteName(r), where: whereWords(r), size: castSize(r.x) })) })) : [],
-          weather: weatherSay({ t: i.t, land: !!i.land, warm: wm ? wm.say : null, rocks: i.rocks }), record: recordSay(i.cell >= 0 ? i.finds : undefined, i.t, c && all ? rowsOf(c, all).filter(r => r.km < SPOT_KM).length : 0), told: c && all ? landOf(c, all) : !!i.land, stand: c && all ? standSay(c, all) : null, edge: c && all ? edgeSay(c, all, i.t) : '',
+          kind: i.kind || null, rocks: i.rocks === undefined ? null : i.rocks, weather: weatherSay({ t: i.t, land: !!i.land, warm: wm ? wm.say : null, rocks: i.rocks, kind: i.kind ? i.kind.kind : null }), record: recordSay(i.cell >= 0 ? i.finds : undefined, i.t, c && all ? rowsOf(c, all).filter(r => r.km < SPOT_KM).length : 0), told: c && all ? landOf(c, all) : !!i.land, stand: c && all ? standSay(c, all) : null, edge: c && all ? edgeSay(c, all, i.t) : '',
           ties: ties ? ties.ties.map(x => ({ k: x.k, a: x.a.id, b: x.b.id, found: x.found, word: x.word, how: x.how, digs: x.digs })) : [], web: ties && ties.web ? ties.web.id : null }; },
       // one frame drawn now and read back: how much of the picture is lit Earth, and its mean colour (0–255)
       // the coast as the atlas map draws it (W.globeCoast): atlas, whether the map of the time is in charge of this build's coast; wlKm,
@@ -2821,7 +2847,7 @@ export function Globe3D() {
       onLife={x => openLife(x, false, true)} />}
     {info && (() => { const wm = clim && clim.t === info.t ? warmthOf(clim.T) : null, from = back && back.k === 'life' && back.at[0] === info.lat && back.at[1] === info.lon && back.at[2] === info.t ? back.lv : null, was = from && from[from.length - 1];
       // the place as one thought (GlobePlace.tsx): the weather, what the rocks here hold, who stands in, the cast by how each lived, what joins them
-      const story = <PlaceStory key={info.lat + ',' + info.lon + ',' + info.t} t={info.t} land={!!info.land} warm={wm ? wm.say : null} rocks={info.rocks} finds={info.cell >= 0 ? info.finds : undefined}
+      const story = <PlaceStory key={info.lat + ',' + info.lon + ',' + info.t} t={info.t} land={!!info.land} warm={wm ? wm.say : null} rocks={info.rocks} kind={info.kind ? info.kind.kind : null} finds={info.cell >= 0 ? info.finds : undefined}
         cast={info.cast} all={life} together={together} webs={webs} help={<Q id="place" onOpen={openHow} />}
         onPick={x => { const keep = info; openLife(x, false, true); setBack({ k: 'place', info: keep, id: x.id }); }} onWeb={id => { const w = webs && webs.find(q => q.id === id); if (w) openWeb(w); }} />;
       return <aside className="g3-info g3-place" aria-live="polite">
