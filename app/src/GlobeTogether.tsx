@@ -19,7 +19,7 @@ import { Sil, alive, ago, type Life, type Paper } from './GlobeLife';
 export interface Together { km: number; long: number; papers: Paper[]; with: Record<string, [string, number, number][]> }
 export interface WebNode { k: string; n: string; e: string; tier: number; id?: string }
 export type WebLink = [string, string, 0 | 1, string?];
-export interface Web { id: string; period: string; from: number; to: number; at: number; title: string; where: string; note: string; nodes: WebNode[]; links: WebLink[]; papers: Paper[] }
+export interface Web { id: string; period: string; from: number; to: number; at: number; title: string; where: string; note: string; nodes: WebNode[]; links: WebLink[]; papers: Paper[]; site?: string; unknown?: string }
 /** where an animal's fossil sites lay at a moment of its time, and the two that the plates have moved most against each other */
 export interface Moves { t: number; then: ([number, number] | null)[]; far: { i: number; j: number; now: number; was: number } | null }
 
@@ -163,15 +163,15 @@ function Diagram({ web, all, focus, onFocus }: { web: Web; all: Life[]; focus: s
 }
 
 /** a whole food web: its picture, then the same in words, level by level */
-export function WebView({ web, webs, all, t, sel, onWeb, onPick, onTime, onBack, onClose, help }: { web: Web; webs: Web[]; all: Life[]; t: number; sel?: string;
-  onWeb: (id: string) => void; onPick: (x: Life) => void; onTime: (t: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode }) {
+export function WebView({ web, webs, all, t, sel, onWeb, onPick, onTime, onBack, backWord, onClose, help }: { web: Web; webs: Web[]; all: Life[]; t: number; sel?: string;
+  onWeb: (id: string) => void; onPick: (x: Life) => void; onTime: (t: number) => void; onBack?: () => void; backWord?: string; onClose: () => void; help?: ReactNode }) {
   const first = web.nodes.find(n => n.id && n.id === sel), [focus, setFocus] = useState<string | null>(first ? first.k : null);
   const i = webs.indexOf(web), older = webs[i - 1], newer = webs[i + 1], inTime = t <= web.from && t >= web.to;
   const f = focus ? nodeOf(web, focus) : null, fo = f && f.id ? all.find(q => q.id === f.id) : undefined;
   const found = web.links.filter(l => l[2]).length;
   return <aside className="g3-info lf lf-webv" aria-label={'Who ate whom: ' + web.title}>
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
-    {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
+    {onBack && <button className="lf-back" onClick={onBack}>← {backWord || 'Back'}</button>}
     <h2>Who ate whom: {web.title}{help}</h2>
     <p className="lf-sub">{web.period} · {web.where}</p>
     <p>{web.note}</p>
@@ -188,11 +188,12 @@ export function WebView({ web, webs, all, t, sel, onWeb, onPick, onTime, onBack,
               {o ? <button className="link wl-n" onClick={() => onPick(o)}>{n.n}</button> : <b className="wl-n">{n.n}</b>}{o && !alive(o, t) && inTime && <small> · not at this moment</small>}</div>
             {ate.length + by.length > 0 && <ul className="lf-meals in">{ate.map((l, j) => <MealLine key={'a' + j} web={web} l={l} mine={n.k} all={all} onPick={onPick} />)}{by.map((l, j) => <MealLine key={'b' + j} web={web} l={l} mine={n.k} all={all} onPick={onPick} />)}</ul>}
           </li>; })}</ul></section>; })}
+    {web.unknown && <p className="wb-unknown"><b>Not known:</b> {web.unknown}</p>}
     <h3>How we know</h3>
     {web.papers.length > 0 ? <ul className="lf-refs">{web.papers.map(r => <li key={r.key}>{authors(r.a, r.n, r.b)} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul>
       : <p className="lm-nopaper">{NO_PAPER}</p>}
-    <p className="g3-note">This web gathers life of the {web.period}, from the place or places named above; other places and times had other animals. Two animals joined by a line lived at the same time, going by their cards. A food web is never complete: it holds only the links this atlas can say something about.</p>
-    <nav className="wb-nav" aria-label="Other food webs">{older && <button className="link" onClick={() => onWeb(older.id)}>← {older.period}</button>}{newer && <button className="link" onClick={() => onWeb(newer.id)}>{newer.period} →</button>}</nav>
+    <p className="g3-note">{web.site ? 'This web is one place and its thirteen best-known animals.' : 'This web gathers life of the ' + web.period + ', from the place or places named above; other places and times had other animals.'} Two animals joined by a line lived at the same time, going by their cards. A food web is never complete: it holds only the links this atlas can say something about.</p>
+    <nav className="wb-nav" aria-label="Other food webs">{older && <button className="link" onClick={() => onWeb(older.id)}>← {older.site ? older.title : older.period}</button>}{newer && <button className="link" onClick={() => onWeb(newer.id)}>{newer.site ? newer.title : newer.period} →</button>}</nav>
   </aside>;
 }
 

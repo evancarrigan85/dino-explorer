@@ -10,7 +10,7 @@
   { "name": "Onchopristis", "did": "A giant ray with a saw for a snout, probably food for Spinosaurus", "status": "inferred", "refs": ["lang2013", "villalobos2021"], "why": "Its teeth are the commonest fossil here, so there were plenty to catch. That Spinosaurus ate this fish in particular is worked out, not seen." },
   { "name": "Carcharodontosaurus", "did": "Hunted on the banks, with teeth like steak knives", "status": "inferred", "refs": ["ibrahim2020b"], "why": "Its blade-like teeth are found here. They are made for cutting meat; which animals it cut is worked out, not seen." },
   { "name": "Rebbachisaurus", "did": "Ate plants: one of very few here that did", "status": "inferred", "refs": ["wilson2015", "ibrahim2020b"], "why": "Its bones are found here, and its long-necked relatives were all plant-eaters." },
-  { "name": "Alanqa", "did": "Flew over the rivers on wings wider than a car is long", "status": "inferred", "refs": ["ibrahim2010"], "why": "Pieces of its jaws are found here. Most came from animals about 3 to 4 metres across the wings, and one may have reached 6." }
+  { "name": "Alanqa", "did": "Flew over the rivers on wings about as wide as a car is long", "status": "inferred", "refs": ["ibrahim2010"], "why": "Pieces of its jaws are found here. Most came from animals about 3 to 4 metres across the wings, and one may have reached 6." }
  ],
  "tie": { "say": "Spinosaurus probably ate Onchopristis, the giant sawfish-like ray.", "how": "Worked out from its jaws, its teeth and how common the fish were. Nobody has seen the meal.", "status": "inferred", "refs": ["lang2013", "hone2021"] },
  "ground": { "from": "then", "say": "Back then this ground lay about 1,000 km nearer the equator. Africa has carried it north ever since." },

@@ -23,7 +23,12 @@ export interface Regions { f: string; pencil: string; w: number; h: number; list
 export interface Dig { id: number; name: string; lat: number; lng: number; prec: string; formation: string; member: string; group: string; by: string; when: string;
   ref: string; n: number; cast: string[]; others: string[]; more: number }
 export interface SiteFinds { site: string; source: string; fetched: string; group: string; notes: Record<string, string>; digs: Dig[]; cast: Record<string, number[]> }
+export interface StoryPaper { key: string; a: string; b?: string; n: number; y: number; t: string; j: string; d: string }
+/** a place as one complete thought (content/stories/<site>.json; GlobeSite.tsx) */
+export interface Story { from: number; to: number; say: string; rests: string[]; papers: Record<string, StoryPaper>;
+  lead: { name: string; did: string; status: Status; refs: string[]; why: string }[]; tie: { say: string; how: string; status: Status; refs: string[] }; ground: { from: string; say: string } }
 export interface Site {
+  story: Story | null;
   id: string; name: string; where: string; at: [number, number]; t: number; when: string; blurb: string; setting: string; rock: string; plants: string;
   dio?: boolean;   // it has a diorama (content/dioramas/<id>.json): the site seen from the sky, drawn in code
   cast: CastMember[]; paint: { land: string; water: string; plants: string; light: string; not: string };

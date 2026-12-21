@@ -1314,3 +1314,41 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .pl-note { margin: 6px 0 0; line-height: 1.45; }
 .lf-sites .lf-who { flex-basis: 100%; text-align: right; font-size: 12px; margin-top: -1px; }
 @media (pointer: coarse) { .pl-cast button { min-height: 44px; } .pl-story .link, .lf-sites .lf-who { min-height: 28px; display: inline-block; } }
+
+/* ── A famous place as one complete thought (GlobeSite.tsx) ── read aloud first, then its animals, then everything else. Large serif words, quiet
+   silhouettes, no boxes: the card is a page of a book, not a report. */
+.g3-info .ss-eye { margin: 0 34px 1px 0; font: 14px/1.35 system-ui, sans-serif; color: #dcb56c; }
+.g3-info .ss h2 { margin: 0 34px 8px 0; font: 500 1.6rem/1.1 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; letter-spacing: -0.01em; color: #fbf3e0; }
+.g3-info .ss-say { margin: 0 0 12px; font: 17.5px/1.45 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #f6eedb; text-wrap: pretty; }
+.ss-cast { list-style: none; margin: 0; padding: 0; }
+.ss-cast li { border-top: 1px solid rgba(243, 215, 156, 0.16); } .ss-lead li:first-child { border-top-color: rgba(243, 215, 156, 0.34); }
+.ss-cast li > button { width: 100%; min-height: 50px; display: grid; grid-template-columns: 44px 1fr; column-gap: 11px; align-items: center; align-content: center; padding: 5px 0; text-align: left; background: none; border: 0; color: inherit; cursor: pointer; }
+.ss-cast .lf-sil { grid-row: 1 / 3; justify-self: center; } .ss-cast .lf-sil i { background-color: #e9a25a; }
+.ss-cast b { font: 600 15px/1.25 system-ui, sans-serif; color: #fff4dc; align-self: end; } .ss-cast li > button > span:last-child { font: 14px/1.3 system-ui, sans-serif; color: rgba(242, 234, 216, 0.8); align-self: start; text-wrap: pretty; }
+.ss-cast li > button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ss-note { padding: 2px 0 10px 55px; } .g3-info .ss-note p { margin: 0 0 7px; font: 14px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); }
+.g3-info .ss-note small { display: inline; font-size: 14px; color: rgba(242, 234, 216, 0.72); } .g3-info .ss a { color: #f3d79c; }
+.g3-info .ss .ss-go { display: flex; flex-wrap: wrap; gap: 0 18px; } .ss-go .link, .ss-go a { min-height: 44px; display: inline-flex; align-items: center; }
+.g3-info .ss .ss-credit { font-size: 12.5px; color: rgba(242, 234, 216, 0.66); }
+.ss-all { display: block; width: 100%; min-height: 46px; padding: 0; text-align: left; font: 600 15px system-ui, sans-serif; color: #f3d79c; background: none; border: 0; border-top: 1px solid rgba(243, 215, 156, 0.16); cursor: pointer; }
+.ss-ways { display: flex; flex-wrap: wrap; gap: 9px; margin: 10px 0 4px; }
+.g3-info .ss-ways .go, .g3-info .ss-ways .go.g3-dio { flex: 1 1 auto; margin: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0 14px; border-radius: 9px; font: 600 15px system-ui, sans-serif; text-decoration: none; }
+.g3-info .ss-ways .go { color: #16110a; background: #d6aa5c; } .g3-info .ss-ways .go.g3-dio { color: #f3d79c; background: none; box-shadow: inset 0 0 0 1.5px #d6aa5c; }
+.g3-info .ss .pl-h { font-size: 14px; letter-spacing: 0.01em; text-transform: none; margin: 16px 0 5px; }
+.g3-info .ss-p { margin: 0 0 6px; font: 15px/1.5 system-ui, sans-serif; color: rgba(242, 234, 216, 0.92); text-wrap: pretty; } .ss-quiet { color: rgba(242, 234, 216, 0.72); } .ss-p .link { min-height: 44px; text-align: left; }
+.ss-how { width: 100%; min-height: 48px; display: flex; justify-content: space-between; align-items: center; margin: 12px 0 0; padding: 0; font: 600 15px system-ui, sans-serif; color: #f3d79c; background: none; border: 0; border-top: 1px solid rgba(243, 215, 156, 0.34); cursor: pointer; } .ss-how i { font: 400 22px/1 system-ui, sans-serif; }
+.ss-decs { list-style: none; margin: 0; padding: 0; font: 14px/1.45 system-ui, sans-serif; } .g3-info .ss-decs p { margin: 3px 0 0; font-size: 14px; color: rgba(242, 234, 216, 0.75); }
+.ss-known .badge, .ss-note .badge { font-size: 12px; }
+.g3-info .ss-known small { font-size: 13px; }
+.g3-pick .ss p { margin-top: 0; }
+@media (max-width: 760px) {
+  .g3.carded .g3-right:has(.ss), .g3.carded .g3-right:has(.g3-info .ss) { max-height: 74%; }
+  .g3-info:has(.ss) { padding: 14px 18px 8px; }
+  .g3-info:has(.ss) .x { min-width: 44px; min-height: 44px; right: 4px; top: 3px; }
+}
+
+/* the ways from the view from above and the painting to the place's story, and on to an animal's card */
+.dio-story { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; color: #f3d79c; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); text-underline-offset: 3px; }
+.dio-its a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #f3d79c; }
+.panel .sv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-underline-offset: 3px; }
+@media (max-width: 760px) { .dio-head { right: 0; max-width: none; padding-bottom: 30px; background: linear-gradient(180deg, rgba(20, 17, 13, 0.86), rgba(20, 17, 13, 0.72) 62%, rgba(20, 17, 13, 0)); } }   /* (over pale sand, as when it opens on a bank animal, the words had been lost) */

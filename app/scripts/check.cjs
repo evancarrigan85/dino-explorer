@@ -2081,6 +2081,64 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('phone: the header never stacks three paragraphs: the title, the period and one line of at most three lines, inside the screen and, with the whole Earth in view, above it',
       [now, link, turned].every(r => JSON.stringify(r.blocks) === BLOCKS && r.lines >= 1 && r.lines <= 3 && r.ledeFoot <= r.headFoot && (r === turned || r.headFoot <= r.earthTop + 2) && r.ledeRight <= r.w - 8), JSON.stringify([now, link, turned].map(r => [r.blocks, r.lines, r.ledeFoot, r.headFoot, r.earthTop])));
     ok('phone: a link that opens with north turned shows the compass under the header, clear of the line', !now.compass && !!turned.compass && turned.compass[1] >= turned.ledeFoot && turned.compass[2] <= turned.w, JSON.stringify({ c: turned.compass, foot: turned.ledeFoot })); }
+  // A FAMOUS PLACE AS ONE COMPLETE THOUGHT (GlobeSite.tsx, content/stories/; Evan, 21 Dec 2026: “a complete thought” · “this cohesion is what we
+  // want” · “how they live together in the world and how the world moved”). One list of animals, the site's own, feeds the card, the view from
+  // above, the painting's page and the food web: the same names in each, and a way from each to the others. The card opens with words short enough
+  // to read aloud, with no figure of latitude; its first animals are seen before any scrolling; every measurement and doubt is behind “How do we know?”
+  if (run('story')) { const SITES = require('../src/content/sites.json').filter(s => s.story), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), DIO = J('dioramas.json'), WEBS = J('foodwebs.json'), LIFE = J('life.json');
+    const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort()), low = s => s.toLowerCase();
+    ok('a famous place: the Kem Kem has its story', SITES.some(s => s.id === 'kemkem'));
+    for (const s of SITES) { const S = s.story, W = WEBS.find(w => w.site === s.id), D = DIO.find(d => d.site === s.id), names = s.cast.map(c => c.name), words = S.say.split(/\s+/).length;
+      ok(s.id + ': its opening is 60 words or fewer, in two sentences or more, with no coordinates', words <= 60 && !/\d+(\.\d+)?\s*°/.test(S.say) && !/latitude|longitude/i.test(S.say), words + ' words');
+      ok(s.id + ': the food web holds every animal of the place and no other animal', W && same(names.map(low), W.nodes.filter(n => !/plants|small/i.test(n.n)).map(n => low(names.find(q => low(n.n).startsWith(low(q))) || '?' + n.n))), W && W.nodes.map(n => n.n).join(', '));
+      ok(s.id + ': the view from above holds the same animals', !D || same(names, D.cast.map(c => c.name)));
+      ok(s.id + ': it leads with five animals or fewer, all of the place, and none is called found without a paper', S.lead.length <= 5 && S.lead.every(l => names.includes(l.name) && (l.status !== 'documented' || l.refs.length)), ''); }
+    for (const [dev, vp, mob] of [['phone', { width: 390, height: 844 }, true], ['desktop', { width: 1280, height: 800 }, false]]) {
+      const ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+      const s = SITES.find(x => x.id === 'kemkem'), S = s.story, names = s.cast.map(c => c.name), D = DIO.find(d => d.site === s.id), card = s.t + '?open=place:' + s.id;
+      await p.goto(url + '#/globe3d/' + card);
+      const up = await p.waitForSelector('.g3-pick .ss', { timeout: 240000 }).then(() => true, () => false); if (!up) { ok(dev + ': the Kem Kem’s card opens as its story', false, errs.join(' | ')); await ctx.close(); continue; }
+      await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).catch(() => {}); await p.waitForTimeout(1500);
+      const first = await p.evaluate(() => { const c = document.querySelector('.g3-info'), b = c.getBoundingClientRect(), foot = Math.min(b.bottom, innerHeight), vis = e => { const r = e.getBoundingClientRect(); return r.top >= b.top - 1 && r.bottom <= foot + 1; };
+        const m = [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)), r = m && m.getBoundingClientRect();
+        return { say: vis(c.querySelector('.ss-say')) ? c.querySelector('.ss-say').textContent : '', rows: [...c.querySelectorAll('.ss-lead li')].filter(vis).map(e => e.dataset.name), dl: !!c.querySelector('dl, .ss-known'), text: c.innerText, pin: r ? Math.round(r.top) : null, top: Math.round(b.top), left: Math.round(b.left), pinx: r ? Math.round(r.left) : null, pinOn: !!m && getComputedStyle(m).visibility === 'visible' }; });
+      ok(dev + ': the card’s first screen is the opening words and ' + (mob ? 'all five' : 'at least three') + ' of its first animals, unscrolled, and no measurement', first.say === S.say && first.rows.length >= (mob ? S.lead.length : 3) && !first.dl && !/\d°|\bkm²|latitude/i.test(first.text), JSON.stringify({ rows: first.rows, dl: first.dl }));
+      ok(dev + ': the place stands on the globe clear of its card, named', first.pinOn && (mob ? first.pin + 10 < first.top && first.pin > 60 : first.pinx < first.left), JSON.stringify({ pin: first.pin, top: first.top, on: first.pinOn }));
+      const btn = t => p.locator('.ss button', { hasText: t }).first();
+      await btn('Meet all').click(); await p.waitForTimeout(150);
+      const listed = await p.evaluate(() => [...document.querySelectorAll('.ss-cast li')].map(e => e.dataset.name));
+      ok(dev + ': “Meet all” shows every animal of the place, once', same(listed, names) && new Set(listed).size === names.length, listed.join(', '));
+      // every row opens a note: its size, a way to find it from above; and one with a card of its own opens that card, whose Back is this place
+      const bad = []; for (const n of names) { const li = p.locator('.ss-cast li[data-name="' + n + '"]'); await li.locator('button').first().click(); await p.waitForTimeout(40); const t = await li.locator('.ss-note').innerText().catch(() => ''), a = await li.locator('.ss-note a[href*="#/diorama/"]').getAttribute('href').catch(() => ''), has = LIFE.some(x => x.n === n);
+        if (!/Its fossils are found in these rocks/.test(t) || !/\d ?(m|cm|ft|in)\b/.test(t) || a !== '#/diorama/' + s.id + '/at/' + s.t + '?who=' + encodeURIComponent(n) || /Open its card/.test(t) !== has) bad.push(n + ': ' + t.slice(0, 80) + ' ' + a); }
+      ok(dev + ': every animal’s note gives its size and the way to it from above, and those with a card open it', !bad.length, bad.join(' | '));
+      const small = await p.evaluate(mob => { const c = document.querySelector('.ss'), out = []; for (const e of c.querySelectorAll('*')) { if (!e.getClientRects().length) continue; const fs = parseFloat(getComputedStyle(e).fontSize); if ([...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && fs < (e.closest('.ss-credit, .badge') ? 12 : 14)) out.push(e.className + ' ' + fs);
+          if (mob && e.matches('button, .ss-ways a, .ss-go a') && e.getBoundingClientRect().height < 43.5) out.push('low ' + e.textContent.slice(0, 24) + ' ' + Math.round(e.getBoundingClientRect().height)); } return out; }, mob);
+      ok(dev + ': its words are 14 px or more (credits and badges 12)' + (mob ? ', and every button 44 px high' : ''), !small.length, small.slice(0, 5).join(' | '));
+      // everything measured is behind one button, and nothing of the old card is lost: the bones, the debate, the papers, then this ground's own figures
+      await btn('How do we know?').click(); await p.waitForTimeout(200);
+      const kn = await p.locator('.ss-known').innerText().catch(() => '');
+      ok(dev + ': “How do we know?” holds the bones, what is argued over, when, and papers', kn.includes(s.know) && kn.includes(s.debate) && kn.includes(s.when) && await p.locator('.ss-known a[href^="https://doi.org/"]').count() >= 5);
+      const ms = btn('This ground, measured'); if (await ms.count()) { await ms.click(); await p.waitForSelector('.g3-famous dl', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(400); }
+      const dl = await p.evaluate(() => { const c = document.querySelector('.g3-famous'); return c ? { terms: [...c.querySelectorAll('.ss-known dt')].map(e => e.textContent), out: [...c.querySelectorAll('dl')].filter(e => !e.closest('.ss-known')).length } : null; });
+      ok(dev + ': the ground’s own figures open there and nowhere else on the card', dl && dl.out === 0 && dl.terms.length >= 5, JSON.stringify(dl));
+      // the food web, and back
+      await btn('Who ate whom here').click(); await p.waitForSelector('.lf-webv', { timeout: 20000 }).catch(() => {});
+      const wt = await p.locator('.lf-webv').innerText().catch(() => ''); await p.locator('.lf-webv .lf-back').click().catch(() => {}); await p.waitForTimeout(300);
+      ok(dev + ': its food web opens with every animal and says what is not known, and its Back is the place', names.every(n => low(wt).includes(low(n))) && /Not known:/.test(wt) && await p.locator('.ss').count() === 1, wt.slice(0, 120));
+      // from above: the place's own link; an animal's link opens on that animal; and the way back to the story and to an animal's card
+      const dioUp = () => p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 60000 }).then(() => true, () => false);
+      await p.goto(url + '#/diorama/' + s.id + '/at/' + s.t + '?who=' + encodeURIComponent('Carcharodontosaurus')); await p.reload(); await dioUp(); await p.waitForTimeout(300);
+      const who = await p.evaluate(() => { const D = window.__diorama, a = D.cast().find(x => x.name === 'Carcharodontosaurus'), c = document.querySelector('.dio-card'), r = c && c.getBoundingClientRect(), v = D.view(); return { h: c ? c.querySelector('h2').textContent : '', clear: a.sx > 10 && a.sx < v.w - 10 && a.sy > 60 && a.sy < v.h - 10 && !(r && a.sx > r.left && a.sy > r.top && a.sy < r.bottom), its: (document.querySelector('.dio-its a') || { getAttribute() { return ''; } }).getAttribute('href'), story: (document.querySelector('.dio-story') || { getAttribute() { return ''; } }).getAttribute('href') }; });
+      ok(dev + ': an animal found from above is in view, named, clear of its card, with ways on to its card and to the story', who.h === 'Carcharodontosaurus' && who.clear && who.its === '#/globe3d/' + s.t + '?open=life:' + D.cast.find(c => c.name === who.h).card && who.story === '#/globe3d/' + card, JSON.stringify(who));
+      // no two of the big animals ever meet: nothing drawn here can be read as a hunt or a meal (no such moment is known)
+      const gap = await p.evaluate(() => { const D = window.__diorama; let m = [9, '']; const big = n => /^(Spinosaurus|Carcharodontosaurus|Rebbachisaurus|Deltadromeus|an abelisaurid|Onchopristis|Elosuchus)$/.test(n);
+        for (let t = 0; t < 2400; t += 1.5) { const C = D.cast(t).filter(a => big(a.name)); for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) { const k = Math.hypot(C[i].x - C[j].x, C[i].y - C[j].y) / ((C[i].len + C[j].len) / 2); if (k < m[0]) m = [+k.toFixed(2), C[i].name + ' and ' + C[j].name + ' at ' + t]; } } return m; });
+      ok(dev + ': no two of the big animals from above ever come within touching distance', gap[0] > 0.8, gap.join(' '));
+      await p.goto(url + '#/site/' + s.id + '/from-globe'); await p.waitForTimeout(1200); await p.locator('button', { hasText: 'About this place' }).first().click().catch(() => {}); await p.waitForTimeout(300);
+      const sv = await p.evaluate(() => [...document.querySelectorAll('.panel a.sv-link')].map(a => a.getAttribute('href'))), svn = await p.evaluate(() => [...document.querySelectorAll('.panel ol.cast li b')].map(e => e.textContent));
+      ok(dev + ': the painting’s page lists the same animals and leads to the story', sv.includes('#/globe3d/' + card) && same(svn, names), JSON.stringify({ sv, svn }));
+      ok(dev + ': the story raises no errors', !errs.length, errs.slice(0, 3).join(' | ')); await ctx.close(); } }
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
   // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
   // (it opens with less motion, so the globe does not spin in the software drawing of a headless browser, then allows motion for the tap)

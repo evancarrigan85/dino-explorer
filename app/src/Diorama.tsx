@@ -34,7 +34,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     const c = cv.current; if (!scene || !c) return;
     const L = lay(scene), W = fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot));
-    let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
+    let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
     const clock = () => fixed != null ? fixed : still ? 0 : (performance.now() - t0) / 1000;
     // (a still picture is drawn whole at once; a moving one makes the ground it lacks a few tiles a frame, and `whole` says when none is missing)
     const frame = () => { whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all: still || fixed != null }); drawn++; };
@@ -50,7 +50,11 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       view = { ...view, w, h, dpr };
       // (it opens close on the scene's own first view, `open`: the animals are the size of his reference's, and the rest is a drag or a pinch away)
       if (!opened && scene.open) { opened = true; mx = scene.open.x; my = scene.open.y; zoom = Math.min(Math.sqrt(w * h) / scene.open.across_m, w / (scene.open.wide_m || 1)) / Math.max((w * ac + h * as) / WW, (w * as + h * ac) / WH); }
-      place(); frame(); };
+      place();
+      // (…?who=<name>, from the place's card: it opens on that animal, named. On a phone the card takes the lower half, so the animal is set in the upper one.)
+      if (!sought) { sought = true; const who = new URLSearchParams(location.hash.split('?')[1] || '').get('who'), w = who ? W.find(q => q.c.name === who) : undefined;
+        if (w) { const p = pose(w, clock()); mx = p.x; my = p.y; place(); const [sx, sy] = seen(view, w, p), [gx, gy] = toScene(view, sx, sy + (view.w <= 760 ? view.h * 0.17 : 0)); mx = gx; my = gy; place(); setPick({ kind: 'animal', c: w.c }); } }
+      frame(); };
     // (zoom about a point of the screen: the ground under it stays under it)
     const zoomAt = (k: number, sx: number, sy: number) => { const [x, y] = toScene(view, sx, sy); zoom *= k; place(); const [x2, y2] = toScene(view, sx, sy); mx += x - x2; my += y - y2; place(); frame(); };
     const panBy = (dx: number, dy: number) => { [mx, my] = toScene(view, view.w / 2 - dx, view.h / 2 - dy); place(); frame(); };
@@ -115,6 +119,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       <p className="dio-eyebrow">From above</p>
       <h1>{scene.name}</h1>
       <p className="dio-sub">{scene.where} · {scene.when}</p>
+      {scene.story && <a className="dio-story" href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>Its story, and all {scene.cast.length} animals →</a>}
     </header>
     <footer className="dio-foot">
       <div className="dio-scale" aria-label={'Scale: this bar is ' + bar.m + ' metres. ' + (scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.m} m</span><span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>
@@ -126,6 +131,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       <h2>{pick.c.name}</h2>
       <p>{pick.c.says}</p>
       <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (pick.c.len_m + ' m')}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
+      {pick.c.card && <p className="dio-its"><a href={'#/globe3d/' + scene.t + '?open=life:' + pick.c.card}>Its whole card →</a></p>}
       <p className="dio-how"><Badge s="documented" /> Its fossils are found in these rocks.</p>
       {pick.c.from && dec(pick.c.from) && <p className="dio-how"><Badge s={dec(pick.c.from).status} /> {dec(pick.c.from).says} {dec(pick.c.from).why}</p>}
       <p className="dio-how"><Badge s={dec(scene.behaviour.from).status} /> What it is doing here is imagined. {dec(scene.behaviour.together).says}</p>

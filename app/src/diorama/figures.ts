@@ -17,7 +17,7 @@ import { hash } from './scene';
 
 export const UP = 0.8;            // how far up the page a metre of height is drawn, as a share of a metre along the ground
 export const ACCENT = '#f2542d';  // the one bright colour: only ever on an animal
-const SAIL = '#b9683f', INK = 'rgba(30,30,36,.82)', SHADOW = 'rgba(20,24,46,.2)', UNDER = 'rgba(86,146,178,.62)';
+const SAIL = '#b9683f', INK = 'rgba(30,30,36,.82)', SHADOW = 'rgba(20,24,46,.2)', UNDER = 'rgba(140,192,208,.74)';
 
 type Bead = [u: number, z: number, r: number, w?: number];   // along the body (−0.5 the tail's tip, 0.5 the snout), height of its middle, half its depth, half its width
 export interface Plan {

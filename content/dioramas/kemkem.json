@@ -12,10 +12,10 @@
   "h": 480
  },
  "open": {
-  "x": 45,
-  "y": -9.5,
-  "across_m": 62,
-  "wide_m": 48
+  "x": 38,
+  "y": -9,
+  "across_m": 68,
+  "wide_m": 52
  },
  "turn_deg": 60,
  "light": {
@@ -211,16 +211,16 @@
      44
     ],
     [
-     76,
-     9
+     45,
+     13
     ],
     [
-     98,
-     18
+     56,
+     12
     ],
     [
-     104,
-     2
+     62,
+     24
     ]
    ],
    "tall_m": 25,
@@ -270,10 +270,10 @@
    "len_m": 17,
    "zone": "edge",
    "home": [
-    19,
-    -24
+    24,
+    -8
    ],
-   "start": 0.11,
+   "start": 0.2,
    "says": "A long, low hunter with a tall sail along its back and a deep, paddle-like tail, at the water’s edge: how much it swam is argued over.",
    "from_above": "long narrow snout, long low body, the sail seen edge-on as a thin ridge along the back whose SHADOW shows its shape, a deep tail",
    "from": "edge"
@@ -284,10 +284,11 @@
    "len_m": 12.5,
    "zone": "bank",
    "home": [
-    -150,
-    24
+    58,
+    -31
    ],
-   "says": "A giant two-legged meat-eater with a long, deep skull."
+   "says": "A giant two-legged meat-eater with a long, deep skull.",
+   "start": 0.45
   },
   {
    "name": "Deltadromeus",
@@ -295,10 +296,9 @@
    "len_m": 8,
    "zone": "bank",
    "home": [
-    55,
-    -22
+    150,
+    24
    ],
-   "start": 0.7,
    "says": "A slender, long-legged meat-eater."
   },
   {
@@ -318,8 +318,8 @@
    "len_m": 14,
    "zone": "bank",
    "home": [
-    55,
-    1
+    54,
+    8
    ],
    "start": 0.2,
    "says": "A long-necked plant-eater, one of very few plant-eaters found here."
@@ -342,10 +342,11 @@
    "len_m": 7.7,
    "zone": "water",
    "home": [
-    -74,
-    -84
+    -15,
+    -18
    ],
-   "says": "A big, long-snouted, fish-eating relative of crocodiles."
+   "says": "A big, long-snouted, fish-eating relative of crocodiles.",
+   "start": 0.3
   },
   {
    "name": "Onchopristis",
@@ -353,10 +354,10 @@
    "len_m": 3,
    "zone": "water",
    "home": [
-    30,
-    -32
+    10,
+    -7
    ],
-   "start": 0,
+   "start": 0.8,
    "says": "A large sawfish-like ray: its teeth are the commonest fossil here."
   },
   {
@@ -398,11 +399,12 @@
    "len_m": 4,
    "zone": "air",
    "home": [
-    46,
-    58
+    50,
+    78
    ],
    "says": "A large pterosaur, flying over the river.",
-   "len_is": "wingspan"
+   "len_is": "wingspan",
+   "start": 0.62
   },
   {
    "name": "Siroccopteryx",

@@ -1,0 +1,85 @@
+// A famous place as one complete thought (Evan, 21 Dec 2026: “this cohesion is what we want” · “A complete thought” · “how they live together
+// in the world and how the world moved”). Where a tap, or a pin, lands on a site that has a story (content/stories/<site>.json), its card opens
+// with two or three sentences to read aloud: where, when, what it felt like, who ruled it and what joined them. Then up to five animals and what
+// each did there; then everyone. Every measurement, doubt and paper is kept, behind one “How do we know?”.
+//
+// One list feeds it all: the site's own animals (tools/source/data_sites.js, sites.json `cast`), the same the painting, the view from above and
+// the place's food web are made from. An animal with a card of its own opens it; the others open a short note here. Nothing is chance.
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import sitesJson from './content/sites.json';
+import type { Site, CastMember, Status, Story, StoryPaper } from './types';
+import { Badge, DecisionCard } from './Evidence';
+import { sizeText, initialUnits, BASIS_WORDS } from './size';
+import { authors } from './cite';
+import { kmApart } from './GlobeTogether';
+import type { Life } from './GlobeLife';
+
+const SITES = (sitesJson as unknown as Site[]).filter(s => s.story);
+/** a tap this near a site, on today's map, is a tap on it */
+export const SITE_KM = 100;
+export const siteById = (id: string) => SITES.find(s => s.id === id) || null;
+/** the site whose story a place tells: near enough on today's ground, at a moment inside the site's own ages */
+export function siteAt(today: [number, number] | null, t: number): Site | null {
+  if (!today) return null;
+  return SITES.filter(s => t <= s.story!.from && t >= s.story!.to).map(s => ({ s, km: kmApart(today, s.at) })).filter(x => x.km <= SITE_KM).sort((a, b) => a.km - b.km)[0]?.s || null;
+}
+const ZONES: [CastMember['zone'][], string][] = [[['bank', 'edge'], 'On the banks'], [['water', 'sand'], 'In the river and on its sandbanks'], [['air'], 'In the air']];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const HOW: Record<Status, string> = { documented: 'Found in the rocks here.', inferred: 'Worked out, not seen.', imagined: 'Imagined.' };
+
+function Shape({ s, c, size }: { s: Site; c: CastMember; size: number }) {
+  const k = c.sil ? s.sil[c.sil] : null; if (!k) return <span className="lf-sil" style={{ width: size, height: size }} />;
+  const sc = size / Math.max(k.w, k.h), u = `url(${import.meta.env.BASE_URL}${k.f})`;
+  return <span className="lf-sil" role="img" aria-label={c.name} style={{ width: size, height: size }}><i style={{ width: k.w * sc, height: k.h * sc, WebkitMaskImage: u, maskImage: u }} /></span>;
+}
+const Papers = ({ of, keys }: { of: Story['papers']; keys: string[] }) => <>{keys.map((k, i) => { const r: StoryPaper | undefined = of[k];
+  return r ? <span key={k}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span> : null; })}</>;
+
+export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, measured, startHow }: { site: Site; life: Life[] | null; onPick: (x: Life) => void; onWeb: (id: string) => void;
+  onPainting?: () => boolean; onMeasure?: () => void; measured?: ReactNode; startHow?: boolean }) {
+  const S = site.story!, B = site.brief!, decs = Object.values(B.layers).flat(), cardOf = (n: string) => (life || []).find(x => x.n === n);
+  const [open, setOpen] = useState<string | null>(null), [every, setEvery] = useState(false), [how, setHow] = useState(!!startHow), units = initialUnits();
+  const meas = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (startHow) meas.current?.scrollIntoView({ block: 'start' }); }, [startHow]);
+  const lead = S.lead.map(l => ({ l, c: site.cast.find(c => c.name === l.name)! })), rest = site.cast.filter(c => !S.lead.some(l => l.name === c.name));
+  // (a note on an animal: what is known of it here, its size and where that comes from; it opens under its row)
+  const note = (c: CastMember) => { const l = S.lead.find(q => q.name === c.name), x = cardOf(c.name), k = c.sil ? site.sil[c.sil] : null;
+    return <div className="ss-note">
+      <p>{l ? l.why : cap(c.note) + '.'} {l && <span className="ss-refs"><Badge s={l.status} /> <Papers of={S.papers} keys={l.refs} /></span>}</p>
+      <p>Its fossils are found in these rocks. {cap(sizeText(c, units))}{c.basis ? <small> · {BASIS_WORDS[c.basis.k]}: {c.basis.text}</small> : null}</p>
+      <p className="ss-go">{x && <button className="link" onClick={() => onPick(x)}>Open its card →</button>}{site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t + '?who=' + encodeURIComponent(c.name)}>Find it from above →</a>}</p>
+      {k && <p className="ss-credit">Outline{k.level !== 'own' ? (k.level === 'member' ? ' of one of the group' : ' of a relative') : ''} by {k.by} ({k.lic}), PhyloPic</p>}
+    </div>; };
+  const row = (c: CastMember, did: string) => <li key={c.name} data-name={c.name} className={open === c.name ? 'on' : ''}>
+    <button aria-expanded={open === c.name} onClick={() => setOpen(o => o === c.name ? null : c.name)}><Shape s={site} c={c} size={38} /><b>{cap(c.name)}</b><span>{did}</span></button>
+    {open === c.name && note(c)}</li>;
+  return <div className="ss" data-site={site.id}>
+    <p className="ss-eye">{cap(site.where)}</p>
+    <h2>{site.name}</h2>
+    <p className="ss-say">{S.say}</p>
+    <ul className="ss-cast ss-lead">{lead.map(({ l, c }) => row(c, l.did))}</ul>
+    {!every ? <button className="ss-all" onClick={() => setEvery(true)}>Meet all {site.cast.length} →</button>
+      : ZONES.map(([z, title]) => { const cs = rest.filter(c => z.includes(c.zone)); return cs.length ? <section key={title}><h3 className="pl-h">{title}</h3><ul className="ss-cast">{cs.map(c => row(c, cap(c.note)))}</ul></section> : null; })}
+    <div className="ss-ways">
+      {site.dio && <a className="go" href={'#/diorama/' + site.id + '/at/' + site.t}>See it from above →</a>}
+      {site.painting && <a className="go g3-dio" href={'#/site/' + site.id} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}>Step into the painting →</a>}
+    </div>
+    <h3 className="pl-h">How they lived together</h3>
+    <p className="ss-p">{S.tie.say} <span className="ss-quiet">{S.tie.how}</span></p>
+    <p className="ss-p"><button className="link" onClick={() => onWeb(site.id)}>Who ate whom here: all {site.cast.length} →</button></p>
+    <h3 className="pl-h">How this ground moved</h3>
+    <p className="ss-p">{S.ground.say}</p>
+    <button className="ss-how" aria-expanded={how} onClick={() => setHow(h => !h)}>How do we know? <i aria-hidden="true">{how ? '−' : '+'}</i></button>
+    {how && <div className="ss-known">
+      <h3 className="pl-h">What the opening rests on</h3>
+      <ul className="ss-decs">{[...S.rests, S.ground.from].map(k => { const d = decs.find(q => q.id === k); return d ? <DecisionCard key={k} d={d} brief={B} /> : null; })}</ul>
+      <h3 className="pl-h">What each of them did</h3>
+      <ul className="ss-decs">{S.lead.map(l => <li key={l.name} className="decision"><Badge s={l.status} /> <span className="says"><b>{l.name}.</b> {HOW[l.status]}</span><p className="why">{l.why}</p><p className="refs"><Papers of={S.papers} keys={l.refs} /></p></li>)}
+        <li className="decision"><Badge s={S.tie.status} /> <span className="says"><b>Who ate whom.</b> {S.tie.how}</span><p className="refs"><Papers of={S.papers} keys={S.tie.refs} /></p></li></ul>
+      <h3 className="pl-h">The bones</h3><p className="ss-p">These rocks are {site.when} old. {site.know}</p>
+      <h3 className="pl-h">Still argued over</h3><p className="ss-p">{site.debate}</p>
+      {measured && <div ref={meas}>{measured}</div>}
+      {!measured && onMeasure && <p className="ss-p"><button className="link" onClick={onMeasure}>This ground, measured: height, plate, climate rocks and finds →</button></p>}
+    </div>}
+  </div>;
+}
