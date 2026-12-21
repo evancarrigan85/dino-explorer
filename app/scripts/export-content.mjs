@@ -39,7 +39,7 @@ const briefOf = id => {
 };
 // a place as one complete thought (content/stories/; Evan, 21 Dec 2026): what its card says first, who leads, who ate whom there. The animals
 // are the site's own list, never a second one; the story only points into it
-const paperOf = k => { const r = refs[k]; return r && { key: k, a: r.authors[0], b: r.authors.length === 2 ? r.authors[1] : undefined, n: r.authors.length, y: r.year, t: r.title, j: r.journal, d: r.doi }; };
+const paperOf = k => { const r = refs[k]; return r && { key: k, a: r.first || r.authors[0], b: r.authors.length === 2 ? r.authors[1] : undefined, n: r.authors.length, y: r.year, t: r.title, j: r.journal, d: r.doi }; };
 const storyOf = s => {
   const f = path.join(ROOT, 'content', 'stories', s.id + '.json'); if (!fs.existsSync(f)) return null;
   const S = JSON.parse(fs.readFileSync(f, 'utf8')), B = briefOf(s.id), dec = new Set(B ? Object.values(B.layers).flat().map(d => d.id) : []), bad = [], has = n => s.cast.some(c => c.name === n);
@@ -124,7 +124,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   // the globe's own words and marks, as the old page gives them to the engine: continents and oceans by time (data_periods.js), and
   // the eruptions and impacts (SPARKS, data_you.js), each with its timeline event's verified papers ("every glow is named")
   const { LABELS, OCEANS, SUPEROCEAN } = require(path.join(SRC, 'data_periods.js')), { SPARKS } = require(path.join(SRC, 'data_you.js'));
-  const papersOf = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }));
+  const papersOf = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).map(([key, r]) => ({ key, a: r.first || r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }));
   const sparks = SPARKS.map(([lat, lon, from, to, kind, r, name, note, ev]) => ({ lat, lon, from, to, kind, r, name, note, ev, papers: papersOf('n:' + ev) }));
   const bad = sparks.filter(s => !s.papers.length).map(s => s.name); if (bad.length) { console.error('PROBLEMS: eruptions or impacts with no verified papers: ' + bad.join(', ')); process.exit(1); }
   // the towns of “Where was my town?” (app.js CITIES), so the living globe offers the same places
@@ -137,7 +137,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const lakes = {}, lbad = [];
   for (const id of pastIds) { const ks = LAKE_PAPERS[id] || []; if (!ks.length) lbad.push(id + ' has no papers');
     lakes[id] = ks.map(key => { const r = refs[key]; if (!r || !(r.targets || []).includes('m:lakes')) { lbad.push(id + ': ' + key + ' is not a verified paper for the lakes'); return null; }
-      return { key, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }; }).filter(Boolean); }
+      return { key, a: r.first || r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }; }).filter(Boolean); }
   if (lbad.length) { console.error('PROBLEMS: lakes of the past: ' + lbad.join('; ')); process.exit(1); }
   // the climate of each moment (the atlas map's cartouche): Earth's average temperature for every million years back to 540 million years ago
   // (data_climate.js, Scotese et al. 2021), with the papers for it, for the sea level of the last 3.6 million years and for the seas over the continents
@@ -168,7 +168,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const eras = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'eras.json'), 'utf8')).things, ebad = [];
   const firsts = eras.map(x => { const r = refs[x.src]; if (!r) { ebad.push(x.id + ': ' + x.src); return null; }
     return { id: x.id, name: x.name, ...(x.first != null ? { first: x.first } : { last: x.last }), how: x.how,
-      papers: [{ key: x.src, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }] }; }).filter(Boolean);
+      papers: [{ key: x.src, a: r.first || r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, d: r.doi }] }; }).filter(Boolean);
   if (ebad.length) { console.error('PROBLEMS: firsts and lasts with no verified paper: ' + ebad.join(', ')); process.exit(1); }
   // beneath the ground (the “Inside” layer): the layers of the Earth to scale from PREM, the crust's thickness, why mountains have roots, the
   // plates' stiff shell, and who found each boundary and how; the inner core's age is still argued (two papers that disagree, both shown)
@@ -202,7 +202,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const AGES = rj('pbdb_ages.json').cards, REC = rj('pbdb_record.json').cards;
   const EXT = rj('sil_extent.json');   // each outline's own length in its pixels, along the line of its body (tools/build_sil_extent.py)
   const papers = tgt => Object.entries(refs).filter(([, r]) => (r.targets || []).includes(tgt)).sort((x, y) => x[1].year - y[1].year)
-    .map(([key, r]) => ({ key, a: r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, j: r.journal, d: r.doi }));
+    .map(([key, r]) => ({ key, a: r.first || r.authors[0], n: r.authors.length, ...(r.authors.length === 2 ? { b: r.authors[1] } : {}), y: r.year, t: r.title, j: r.journal, d: r.doi }));
   const life = [], problems = [], genOf = new Map();
   for (const per of JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8'))) {
     const f = path.join(ROOT, 'content', 'animals', per.id + '.json'); if (!fs.existsSync(f)) continue;

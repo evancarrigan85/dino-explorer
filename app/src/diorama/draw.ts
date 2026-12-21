@@ -13,8 +13,8 @@
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
-import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, uneven, lightAt } from './lands';
-import { mood, gust, onGround, overAll } from './weather';
+import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, uneven, lightAt } from './lands';
+import { mood, gust, onGround, overAll, seaLight } from './weather';
 import { figure, shadow, spot, planOf, cutOf, UP, ACCENT, type Fig } from './figures';
 
 // CSS pixels; pixels a metre; the scene's point at the screen's middle; and `rot`, how far north is turned clockwise from straight up
@@ -46,6 +46,7 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
   path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
   for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL === SAND ? PAL.sand : PAL.tan; c.fill(); }
   for (const b of L.pools) { path(b); c.fillStyle = PAL.deep; c.fill(); }
+  if (L.reefs.length) { c.fillStyle = PAL.deep; c.fillRect(0, 0, TILE, TILE); for (const b of L.reefs) { path(b); c.lineJoin = 'round'; for (const [m, col] of [[11, PAL.water2], [6.2, PAL.shallow], [2.6, PAL.shoal]] as [number, string][]) for (let q = 3; q >= -3; q--) { c.globalAlpha = 0.3; c.strokeStyle = col; c.lineWidth = Math.max(0.5, m * (1 + q * 0.13)) * 2 * ppm; c.stroke(); } c.globalAlpha = 1; c.fillStyle = PAL.sand; c.fill(); } }
   // (the island's upstream end, where the scene puts its gravel)
   let bcx = 0, bcy = 0, blen = 1; if (L.bank.length) { for (const p of L.bank) { bcx += p[0]; bcy += p[1]; } bcx /= L.bank.length; bcy /= L.bank.length; blen = Math.max(...L.bank.map(p => Math.hypot(p[0] - bcx, p[1] - bcy))); }
   const B: Record<string, number[]> = {}, put = (col: string, x: number, y: number, a: number, len: number) => { const dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2; (B[col] ||= []).push(x - dx, y - dy, x + dx, y + dy); };
@@ -191,6 +192,8 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
     const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
+  L.domes.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) dome(c, PAL, bx, by, s, i); });
+  if (L.reefs.length) seaLight(c, L, v, (x, y) => toScreen(v, x, y), M, t);
   for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
   // shadows on the plan: the trees', the logs', the animals'
   c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';

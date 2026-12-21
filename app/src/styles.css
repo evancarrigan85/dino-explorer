@@ -1364,6 +1364,7 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 @media (max-width: 760px) { .dio-head { right: 0; max-width: none; padding-bottom: 30px; background: linear-gradient(180deg, rgba(20, 17, 13, 0.86), rgba(20, 17, 13, 0.72) 62%, rgba(20, 17, 13, 0)); } }   /* (over pale sand, as when it opens on a bank animal, the words had been lost) */
 /* the view from above, alive, is the card's head (DioramaStrip.tsx), the place's name written on its foot */
 .g3-info .ss-pic { position: relative; overflow: hidden; margin: -14px -18px 10px; padding: 12px 18px 72px; border-radius: 14px 14px 0 0; }
+.g3-info .lf-back ~ .ss .ss-pic { margin-top: 8px; border-radius: 0; }   /* (the way back stands above the picture, never under it) */
 .ss-pic a, .ss-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ss-pic a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(148deg, rgba(12, 15, 22, 0.9), rgba(12, 15, 22, 0.62) 26%, rgba(12, 15, 22, 0) 48%); }
 .ss-pic .ss-eye, .ss-pic h2 { position: relative; pointer-events: none; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75); } .g3-info .ss-pic h2 { margin-bottom: 0; }

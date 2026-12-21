@@ -217,6 +217,10 @@
    "calder2026"
   ]
  },
+ "heads": {
+  "land": "On the forest floor",
+  "water": "In the water"
+ },
  "ground": {
   "from": "then",
   "say": "Back then this ground lay close to the equator, far inside a great continent."

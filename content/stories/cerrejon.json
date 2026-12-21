@@ -180,6 +180,10 @@
    "wing2009"
   ]
  },
+ "heads": {
+  "land": "On the banks",
+  "water": "In the river"
+ },
  "ground": {
   "from": "then",
   "say": "Back then this ground lay even closer to the equator, on a low plain by a warm sea."

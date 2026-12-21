@@ -1,0 +1,169 @@
+{
+ "site": "gogo",
+ "about": "Gogo Reef as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 384,
+ "to": 380,
+ "lead": [
+  {
+   "name": "Materpiscis",
+   "did": "Carried a baby, joined by a cord",
+   "status": "documented",
+   "refs": [
+    "long2008"
+   ],
+   "why": "One fossil holds one unborn baby and its cord, turned to stone. The baby is about a quarter of the mother’s size."
+  },
+  {
+   "name": "Austroptyctodus",
+   "did": "Carried three babies at once",
+   "status": "documented",
+   "refs": [
+    "long2008"
+   ],
+   "why": "The three small bodies inside one fish are read as unborn young."
+  },
+  {
+   "name": "Gogosardina",
+   "did": "Ate conodonts, and may have choked",
+   "status": "documented",
+   "refs": [
+    "choo2009"
+   ],
+   "why": "Four prepared fossils are known. One has conodont parts lodged among the gill bones, a clue to its diet and perhaps to how it died."
+  },
+  {
+   "name": "Compagopiscis",
+   "did": "Left many fossils, small and large",
+   "status": "documented",
+   "refs": [
+    "trinajstic2007"
+   ],
+   "why": "It was collected in high numbers and in different sizes. The smaller ones were once given a name of their own. Many fossils in one rock do not show that they swam together."
+  },
+  {
+   "name": "Montecaris",
+   "did": "The commonest shrimp-like animal here",
+   "status": "documented",
+   "refs": [
+    "briggs2011"
+   ],
+   "why": "More than 600 specimens were counted. That shows it was common, not that it lived in a crowd. Its place in the water is a guess."
+  }
+ ],
+ "web": {
+  "title": "The Gogo reef",
+  "where": "Western Australia, about 380 million years ago",
+  "also": {
+   "Conodont animals": "Tiny eel-like swimmers, known here from bits caught in a fish’s gills.",
+   "Hard-shelled animals": "Food in general, not one kind of animal."
+  },
+  "note": "Bits of conodont animals were found in the gills of a Gogosardina. The lungfish’s meal is worked out from its bite. What the others ate is not drawn, because no paper we could read settles it.",
+  "refs": [
+   "choo2009",
+   "trinajstic2021"
+  ],
+  "nodes": {
+   "pla": [
+    "Tiny floating plants and other small life",
+    "🦠",
+    0
+   ],
+   "con": [
+    "Conodont animals",
+    "🪱",
+    1
+   ],
+   "har": [
+    "Hard-shelled animals",
+    "🐚",
+    1
+   ],
+   "gog": [
+    "Gogosardina",
+    "🐟",
+    2,
+    "Gogosardina"
+   ],
+   "chi": [
+    "Chirodipterus",
+    "🐟",
+    2,
+    "Chirodipterus"
+   ],
+   "x0": [
+    "Onychodus",
+    "🐟",
+    3
+   ],
+   "x1": [
+    "Compagopiscis",
+    "🐟",
+    2
+   ],
+   "x2": [
+    "Incisoscutum",
+    "🐟",
+    2
+   ],
+   "x3": [
+    "Materpiscis",
+    "🐟",
+    1
+   ],
+   "x4": [
+    "Austroptyctodus",
+    "🐟",
+    1
+   ],
+   "x7": [
+    "Montecaris",
+    "🦐",
+    1
+   ],
+   "x8": [
+    "Schugurocaris",
+    "🦐",
+    1
+   ]
+  },
+  "links": [
+   [
+    "con",
+    "gog",
+    "proof",
+    "Conodont parts were lodged among the gill bones of one fish."
+   ],
+   [
+    "har",
+    "chi",
+    "likely",
+    "Listed with the fish that crushed hard food. No fossil meal was found in the sources read."
+   ]
+  ]
+ },
+ "short": "Gogo Reef",
+ "say": "In Western Australia, 380 million years ago, a reef built by sponges rose out of a deep, dark sea. Armoured fish swam along its edge. One of them, Materpiscis, was carrying a baby. Mother and child turned to stone together, still joined by a cord. It is one of the oldest births-to-be ever found.",
+ "rests": [
+  "builders",
+  "reef-shape",
+  "slope",
+  "live-birth",
+  "together"
+ ],
+ "tie": {
+  "say": "The mother and her baby were found joined by a cord, turned to stone.",
+  "how": "The cord and the tiny bones are in the rock itself, inside the mother.",
+  "status": "documented",
+  "refs": [
+   "long2008"
+  ]
+ },
+ "heads": {
+  "land": "On the reef",
+  "water": "By the reef"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The reef still stands. Its rock is a range of rugged hills now, far from the shape of the sea."
+ }
+}

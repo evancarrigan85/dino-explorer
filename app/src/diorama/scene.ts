@@ -21,10 +21,12 @@ export interface Part { id: string; from: string; says: string; look: string; ce
   hills?: number[][];                                           // rising ground: [x, y, how far it reaches, its height], in metres
   boulders?: number[][];                                        // [x, y, how wide], in metres
   dunes?: { to_deg: number; spacing_m: number; tall_m: number; flat_m?: number; steep_deg?: number; foot?: [number, number] };   // (flat_m: level ground between two dunes; steep_deg: the slope of the steep side, which with the height says how wide it is; foot: a point where a steep side ends)
+  reef?: boolean;                                               // a reef's flat top, by its outline: the sea is shallow over it and deep all round (the whole scene is sea)
+  domes?: number[][];                                           // [x, y, how wide], in metres: sponges on the reef's top
   burrows?: number[][];                                         // [x, y, how wide the mouth is, which way it opens in degrees east of north]
   nests?: number[][] }                                          // [x, y, how wide the ring of eggs is], in metres
 export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump';
-export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain';   // which kind of ground a scene is drawn with (lands.ts)
+export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef';   // which kind of ground a scene is drawn with (lands.ts)
 export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string }
 export interface Cast { name: string; card?: string | null; plan?: string; tone?: string; look?: Look; start?: number; lives?: 'alone' | 'pair' | 'herd' | 'shoal' | 'flock'; young?: number;   // (how it lives with its own kind, and how many of a herd are young: behave.ts, fit)
   len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
@@ -62,7 +64,8 @@ export interface Lay {
   surface(x: number, y: number): 'marsh' | 'clay' | 'gravel' | 'rock' | 'sandy' | 'floating' | 'slide' | null;
   swales: number[][][]; swale(x: number, y: number): { u: number; fx: number; fy: number } | null;   // how far from a dry channel's middle (0) to its edge (1), and the way its water ran
   rise(x: number, y: number): [number, number, number];   // the ground's height, and how steeply it climbs east and north
-  hills: number[][]; boulders: number[][]; nests: number[][]; burrows: number[][];
+  hills: number[][]; boulders: number[][]; nests: number[][]; burrows: number[][]; domes: number[][];
+  reefs: number[][][]; reef(x: number, y: number): number;   // metres inside the edge of the reef's top (above 0), or out over its slope and the deep (below 0)
   trees: Tree[]; logs: number[][];
   sun: [number, number];        // which way a shadow falls, as a unit vector, times the scene's shadow length per metre of height
   near(x: number, y: number): { i: number; d: number; side: number; half: number; fx: number; fy: number };
@@ -96,12 +99,13 @@ export function lay(scene: Scene): Lay {
   const edgeD = (poly: number[][], x: number, y: number) => { let m = Infinity; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[j], b = poly[i], vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
   // still water: how far inside a pool a point is (above 0), or how far from the nearest one (below 0)
   const pooled = (x: number, y: number) => { let m = -1e6; pools.forEach((p, i) => { const b = boxes[i], out = Math.max(b[0] - x, x - b[1], b[2] - y, y - b[3]); if (out > 40) { m = Math.max(m, -out); return; } const d = edgeD(p, x, y); m = Math.max(m, inside(p, x, y) ? d : -d); }); return m; };
-  const kind = (x: number, y: number): GroundKind => { if (pools.length && pooled(x, y) > 0) return 'water'; if (bank.length && inside(bank, x, y)) return 'sandbank'; if (bar.length && inside(bar, x, y)) return 'bar'; const n = near(x, y); return n.d < n.half ? 'water' : n.side > 0 ? 'east' : 'west'; };
-  const wet = (x: number, y: number) => { const n = near(x, y), k = kind(x, y); if (k !== 'water') return -1; if (pools.length) { const q = pooled(x, y); if (q > 0) return q; } let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return d; };
+  const reefs = scene.ground.filter(g => g.reef && g.outline).map(g => smooth(g.outline!, 10, true)), sea = reefs.length > 0, reef = (x: number, y: number) => { let m = -1e6; for (const p of reefs) { const d = edgeD(p, x, y); m = Math.max(m, inside(p, x, y) ? d : -d); } return m; };
+  const kind = (x: number, y: number): GroundKind => { if (sea) return 'water'; if (pools.length && pooled(x, y) > 0) return 'water'; if (bank.length && inside(bank, x, y)) return 'sandbank'; if (bar.length && inside(bar, x, y)) return 'bar'; const n = near(x, y); return n.d < n.half ? 'water' : n.side > 0 ? 'east' : 'west'; };
+  const wet = (x: number, y: number) => { if (sea) return 99; const n = near(x, y), k = kind(x, y); if (k !== 'water') return -1; if (pools.length) { const q = pooled(x, y); if (q > 0) return q; } let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return d; };
   // (the bar is joined to the east bank, so only the part of its outline that lies in the channel is a water's edge)
   const barWet: number[][][] = []; for (let i = 0, j = bar.length - 1; i < bar.length; j = i++) { const a = bar[j], b = bar[i], n = near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); if (n.d < n.half - 0.5) barWet.push([a, b]); }
   const segD = (segs: number[][][], x: number, y: number) => { let m = Infinity; for (const [a, b] of segs) { const vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
-  const at = (x: number, y: number): Spot => { const q = pools.length ? pooled(x, y) : -1e6; if (q > 0 && mid.length) { const s = dry(x, y); if (s.k === 'water') return s; }   // (where a creek meets the river it is the river)
+  const at = (x: number, y: number): Spot => { if (sea) return { k: 'water', shore: -99, fx: 0, fy: 0 }; const q = pools.length ? pooled(x, y) : -1e6; if (q > 0 && mid.length) { const s = dry(x, y); if (s.k === 'water') return s; }   // (where a creek meets the river it is the river)
     if (q > 0) { const [fx, fy] = runs(x, y); return { k: 'water', shore: -q, fx, fy }; }   // (still water has no current)
     const s = dry(x, y); if (s.k !== 'water' && -q < s.shore) s.shore = -q; return s; };
   const dry = (x: number, y: number): Spot => { const n = near(x, y), inBank = bank.length > 0 && inside(bank, x, y), inBar = !inBank && bar.length > 0 && inside(bar, x, y);
@@ -121,7 +125,7 @@ export function lay(scene: Scene): Lay {
         if ((sc.clear || []).some(c => Math.hypot(c[0] - x, c[1] - y) < c[2])) continue; const s = at(x, y); if (s.k === 'water' || s.shore < lo || s.shore > hi) continue;
         const z = 0.78 + 0.4 * hash(i, j, gi * 9 + 74); made.push({ x, y, form, tall: tall * z, crown: crown * z, part: g.id }); } }
     return made; });
-  return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), trees, logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
+  return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), domes: scene.ground.flatMap(g => g.domes || []), reefs, reef, trees, logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
     poolAt: (x, y) => { const i = pools.findIndex(p => inside(p, x, y)); return i < 0 ? null : wetParts[i].id; },
     status: id => scene.decisions[part(id)?.from || id]?.status || 'imagined' };
 }
@@ -152,11 +156,11 @@ export function fit(L: Lay): Walk[] {
       : z === 'edge' ? (x: number, y: number) => { const w = L.wet(x, y); return w > 0.5 && w < 14 && L.near(x, y).side > 0; }
       : z === 'sand' ? (x: number, y: number) => (L.kind(x, y) === 'sandbank' || L.kind(x, y) === 'bar') : (x: number, y: number) => { const g = L.kind(x, y); return (g === 'east' || g === 'west' || g === 'bar') && (L.pools.length ? L.at(x, y).shore : L.near(x, y).d - L.near(x, y).half) > len * 0.6 && !nests.some(q => Math.hypot(q[0] - x, q[1] - y) < q[2] * 0.6 + len * 0.45) && !(L.dune && duneAt(L, x, y).f > L.dune.steep - 0.02); };   // (nobody walks the steep side of a dune)
     // (the second and later ones of a kind live round the first, each on the first piece of its own ground the fixed scramble comes to)
-    if (k) { const R = z === 'air' ? (len < 0.5 ? 9 : 60) : Math.max(5, Math.min(46, len * (z === 'sand' ? 14 : 9))); for (let q = 0; q < 40; q++) { const u = hash(i * 17 + k, q, 1) * TAU, d = R * (0.35 + 0.65 * hash(i * 17 + k, q, 2)), x = c.home[0] + Math.cos(u) * d, y = c.home[1] + Math.sin(u) * d; if (ok(x, y) && !(z === 'water' && len >= 1 && L.scene.cast.some(e => e.zone === 'edge' && Math.hypot(e.home[0] - x, e.home[1] - y) < 0.55 * (e.len_m + len) + Math.max(8, len * 3)))) { cx = x; cy = y; break; } } }   // (nor where a wader has its beat)
+    if (k) { const R = z === 'air' ? (len < 0.5 ? 9 : 60) : z === 'water' && L.reefs.length ? 1.9 : Math.max(5, Math.min(46, len * (z === 'sand' ? 14 : 9))); for (let q = 0; q < 40; q++) { const u = hash(i * 17 + k, q, 1) * TAU, d = R * (0.35 + 0.65 * hash(i * 17 + k, q, 2)), x = c.home[0] + Math.cos(u) * d, y = c.home[1] + Math.sin(u) * d; if (ok(x, y) && !(z === 'water' && len >= 1 && L.scene.cast.some(e => e.zone === 'edge' && Math.hypot(e.home[0] - x, e.home[1] - y) < 0.55 * (e.len_m + len) + Math.max(8, len * 3)))) { cx = x; cy = y; break; } } }   // (nor where a wader has its beat)
     // the loop: an ellipse, long along the river for swimmers and the hunter at the edge, rounder for walkers, wide circles for fliers
     const mite = z === 'air' && len < 0.5;   // (an insect flies small rounds, low and slowly; a pterosaur wide ones)
-    let a = mite ? 3 + 2 * hash(i, k, 3) : z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? Math.max(8, len * 3) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
-    let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? Math.max(3, len * 0.9) : z === 'sand' ? 0 : len * (0.5 + 0.25 * hash(i, 5));
+    let a = mite ? 3 + 2 * hash(i, k, 3) : z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? (L.reefs.length ? Math.max(0.9, len * 1.3) : Math.max(8, len * 3)) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
+    let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? (L.reefs.length ? Math.max(0.5, len * 0.7) : Math.max(3, len * 0.9)) : z === 'sand' ? 0 : len * (0.5 + 0.25 * hash(i, 5));
     const tilt = z === 'air' ? hash(i, 6) * TAU : z === 'bank' ? along + (hash(i, 7) - 0.5) * 1.2 : along;
     let px = cx, py = cy;
     if (z === 'edge') { // the middle of its beat is the nearest point of the east shallows, about 6 m into the water
@@ -167,7 +171,7 @@ export function fit(L: Lay): Walk[] {
     // a shoal or a flock goes round together: the same round as its first, a little behind it and to one side
     if (k && first && (c.lives === 'shoal' || c.lives === 'flock')) { const f: Walk = first, side = (k % 2 ? 1 : -1) * Math.ceil(k / 2), gap = len * (c.lives === 'flock' ? 2.2 : 1.5), s = 1 + side * gap * 0.55 / Math.max(f.a, 1);
       out.push({ ...f, c, k, a: f.a * Math.min(s, c.lives === 'shoal' ? 1 : s), b: f.b * Math.min(s, c.lives === 'shoal' ? 1 : s), t0: f.t0 - (Math.ceil(k / 2) * gap + 0.4 * gap * hash(i, k, 13)) / f.round, alt: f.alt + (c.lives === 'flock' ? 1.5 * hash(i, k, 14) : 0) }); continue; }
-    out.push({ c, k, i, cx: px, cy: py, a, b, tilt, period: still ? 1 : round / (mite ? 1.4 : SPEED[z]) / (walks(z) ? WALK : 1), round, t0: k === 0 && c.start != null ? c.start : hash(i, k, 8), alt: mite ? 1.2 + hash(i, k, 9) : z === 'air' ? 10 + 8 * hash(i, 9) : 0, still, ok }); if (!k) first = out[out.length - 1];
+    out.push({ c, k, i, cx: px, cy: py, a, b, tilt, period: still ? 1 : round / (mite ? 1.4 : z === 'water' && L.reefs.length ? 0.16 + 0.1 * len : SPEED[z]) / (walks(z) ? WALK : 1), round, t0: k === 0 && c.start != null ? c.start : hash(i, k, 8), alt: mite ? 1.2 + hash(i, k, 9) : z === 'air' ? 10 + 8 * hash(i, 9) : 0, still, ok }); if (!k) first = out[out.length - 1];
   } });
   const minds = new Minds(out, L.scene.ties || [], stage(L.scene)); for (const i of minds.walkers) { out[i].minds = minds; out[i].at = i; }
   return out;

@@ -24,7 +24,7 @@ export function siteAt(today: [number, number] | null, t: number): Site | null {
   if (!today) return null;
   return SITES.filter(s => t <= s.story!.from && t >= s.story!.to).map(s => ({ s, km: kmApart(today, s.at) })).filter(x => x.km <= SITE_KM).sort((a, b) => a.km - b.km)[0]?.s || null;
 }
-const ZONES: [CastMember['zone'][], string][] = [[['bank', 'edge'], 'On the banks'], [['water', 'sand'], 'In the river and on its sandbanks'], [['air'], 'In the air']];
+const zones = (h: Story['heads'] = {}): [CastMember['zone'][], string][] => [[['bank', 'edge'], h.land || 'On the banks'], [['water', 'sand'], h.water || 'In the river and on its sandbanks'], [['air'], h.air || 'In the air']];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const HOW: Record<Status, string> = { documented: 'Found in the rocks here.', inferred: 'Worked out, not seen.', imagined: 'Imagined.' };
 
@@ -63,7 +63,7 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
     <p className="ss-say">{S.say}</p>
     <ul className="ss-cast ss-lead">{lead.map(({ l, c }) => row(c, l.did))}</ul>
     {!every ? <button className="ss-all" onClick={() => setEvery(true)}>Meet all {site.cast.length} →</button>
-      : ZONES.map(([z, title]) => { const cs = rest.filter(c => z.includes(c.zone)); return cs.length ? <section key={title}><h3 className="pl-h">{title}</h3><ul className="ss-cast">{cs.map(c => row(c, cap(c.note)))}</ul></section> : null; })}
+      : zones(S.heads).map(([z, title]) => { const cs = rest.filter(c => z.includes(c.zone)); return cs.length ? <section key={title}><h3 className="pl-h">{title}</h3><ul className="ss-cast">{cs.map(c => row(c, cap(c.note)))}</ul></section> : null; })}
     <div className="ss-ways">
       {site.dio && <a className="go g3-dio" href={'#/diorama/' + site.id + '/at/' + site.t}>See it from above →</a>}
     </div>

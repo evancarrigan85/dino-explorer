@@ -49,8 +49,9 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     // pixels a metre, where the small animals can be seen. One scale both ways at every zoom; the bar under the picture follows.
     let zoom = 1, mx = 0, my = 0;
     const WW = scene.world_m.w, WH = scene.world_m.h;
+    const zoomMost = Math.max(ZOOM_MAX, 34 / Math.min(...scene.cast.filter(q => q.zone !== 'air' && !(q.len_m < 0.1)).map(q => q.len_m)) * 0.5, scene.open?.wide_m ? 2.2 * 390 / scene.open.wide_m : 0);   // (closer still where the animals are small: a fish as long as a hand can be looked at)
     // (on a turned plan the screen is a slanted box on the ground: `bw`, `bh` are the screen's reach east–west and north–south, in pixels)
-    const place = () => { const w = view.w, h = view.h, bw = w * ac + h * as, bh = w * as + h * ac, cover = Math.max(bw / WW, bh / WH); zoom = Math.max(1, Math.min(Math.max(1, ZOOM_MAX / cover), zoom));
+    const place = () => { const w = view.w, h = view.h, bw = w * ac + h * as, bh = w * as + h * ac, cover = Math.max(bw / WW, bh / WH); zoom = Math.max(1, Math.min(Math.max(1, zoomMost / cover), zoom));
       const ppm = cover * zoom, hx = bw / (2 * ppm), hy = bh / (2 * ppm), cl = (v: number, half: number, world: number) => half >= world / 2 ? 0 : Math.max(-world / 2 + half, Math.min(world / 2 - half, v));
       mx = cl(mx, hx, WW); my = cl(my, hy, WH); view = { ...view, ppm, cx: mx, cy: my }; setBarPx(BAR_M * ppm); };
     const size = () => { const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
@@ -123,7 +124,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (the bar: 50 m while it fits, then 20, 10 or 5 m, so it is never wider than about 160 px; its length in pixels is always its metres at the picture's scale)
-  const bar = (() => { const ppm = barPx / BAR_M, m = [50, 20, 10, 5].find(v => v * ppm <= 160) || 5; return { m, px: m * ppm }; })();
+  const bar = (() => { const ppm = barPx / BAR_M, m = [50, 20, 10, 5, 2, 1, 0.5, 0.2].find(v => v * ppm <= 160) || 0.2; return { m, px: m * ppm }; })();
   const byStatus = (s: Status) => scene.ground.filter(g => dec(g.from)?.status === s);
   return <main className={'dio' + (pick || sure ? ' carded' : '')}>
     <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + ', seen from above: ' + scene.caption} />

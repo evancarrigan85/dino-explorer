@@ -1,0 +1,163 @@
+{
+ "id": "gogo",
+ "name": "Gogo Reef",
+ "where": "Kimberley, Western Australia",
+ "at": [
+  -18.3,
+  125.6
+ ],
+ "t": 380,
+ "from": 384,
+ "to": 380,
+ "when": "about 380 million years ago",
+ "blurb": "A great reef with its top in bright, shallow sea, with a steep drop to dark water beside it. Armoured fish, lungfish and shrimp-like animals lived here, and one mother fish was carrying a baby.",
+ "setting": "Flat-topped limestone reefs grew almost to the surface. Their sides fell steeply to a flat sea floor tens to hundreds of metres below.",
+ "rock": "The reefs are limestone. The fish lie in the mud rocks of the deep water between them, sealed in hard limestone lumps.",
+ "plants": "No land plants are known from the sources read. On the reef, microbes grew in mounds, columns and crusts.",
+ "know": "The fish are kept in the round, some with soft parts. One mother has a baby joined by a cord. Mud with no oxygen at the bottom helped keep them whole.",
+ "debate": "How deep was the water between the reefs? The papers read say tens to hundreds of metres. How big a part did microbes play? One study says they, not sponges, ruled the sheltered water behind the reef.",
+ "cast": [
+  {
+   "name": "Onychodus",
+   "zone": "water",
+   "depth": "mid",
+   "len": 1.5,
+   "sz": {
+    "k": "about",
+    "a": 1.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big lobe-finned hunter with curled rows of tusks at the front of its jaw"
+  },
+  {
+   "name": "Compagopiscis",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.3,
+   "sz": {
+    "k": "about",
+    "a": 0.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small armoured fish, common here",
+   "outline": "Coccosteus"
+  },
+  {
+   "name": "Incisoscutum",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.3,
+   "sz": {
+    "k": "about",
+    "a": 0.3
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Incisoscutum",
+    "text": "an estimated 30.3 cm"
+   },
+   "note": "a small armoured fish",
+   "outline": "Coccosteus"
+  },
+  {
+   "name": "Materpiscis",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://www.news.uwa.edu.au/may-2008/uwa-researcher-helps-discover-worlds-oldest-mother",
+    "text": "the University of Western Australia gives 25 cm; another page says 28 cm"
+   },
+   "note": "a small armoured fish that gave birth to live young",
+   "outline": "Materpiscis"
+  },
+  {
+   "name": "Austroptyctodus",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a relative of Materpiscis",
+   "outline": "Materpiscis"
+  },
+  {
+   "name": "Gogosardina",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.12,
+   "sz": {
+    "k": "about",
+    "a": 0.12
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a slim ray-finned fish with very small scales"
+  },
+  {
+   "name": "Chirodipterus",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.4,
+   "sz": {
+    "k": "about",
+    "a": 0.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a lungfish with a crushing bite"
+  },
+  {
+   "name": "Montecaris",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.24,
+   "sz": {
+    "k": "upto",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Montecaris",
+    "text": "up to 24 cm, and rarely 60 cm"
+   },
+   "note": "a shrimp-like animal with a two-part shell; the commonest of its kind here"
+  },
+  {
+   "name": "Schugurocaris",
+   "zone": "water",
+   "depth": "mid",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "another shrimp-like animal with a shell"
+  }
+ ]
+}

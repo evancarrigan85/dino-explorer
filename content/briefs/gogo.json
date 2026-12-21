@@ -1,0 +1,313 @@
+{
+ "id": "gogo",
+ "site": "gogo",
+ "title": "The Gogo reef",
+ "current_as_of": "2026-12-21",
+ "summary": "A reef built by sponges, microbes and corals in what is now the Kimberley, Western Australia, about 380 million years ago. A bright, shallow top, a steep side, and dark water where dead fish sank and were kept whole.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The old reefs still stand as rugged limestone hills. From the air they look much as they did on the sea floor.",
+    "status": "documented",
+    "why": "The ranges and valleys closely follow the shape of the old sea bed. The belt runs for about 350 km.",
+    "refs": [
+     "playford1979",
+     "playford1980"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 380 million years ago, in the Late Devonian.",
+    "status": "documented",
+    "why": "The age given with the Materpiscis mother.",
+    "refs": [
+     "long2008"
+    ]
+   },
+   {
+    "id": "barrier",
+    "says": "A long belt of reefs along the edge of a sea, with deep water between and beside them.",
+    "status": "documented",
+    "why": "The reefs form a belt on the northern edge of the Canning Basin.",
+    "refs": [
+     "playford1980"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "builders",
+    "says": "Sponges called stromatoporoids, with microbes and corals, built the reef.",
+    "status": "documented",
+    "why": "Two studies of the whole reef belt name stromatoporoids, algae and corals as the builders at this time. Much of what was called algae is now read as microbes.",
+    "refs": [
+     "playford1979",
+     "playford1980",
+     "wood2000"
+    ],
+    "picture": "mostly domes, plates and branching thickets of sponge with lumpy microbe crusts; corals only here and there, not a modern coral garden"
+   },
+   {
+    "id": "reef-shape",
+    "says": "Broad, flat tops with a narrow, broken rim that stood up to the waves.",
+    "status": "documented",
+    "why": "Platform beds lie nearly flat. The reef itself is a narrow, discontinuous, wave-resistant rim.",
+    "refs": [
+     "playford1980"
+    ],
+    "picture": "wide pale platform; a thin knobbly rim with gaps along its seaward edge; no unbroken wall. Rim width is not given"
+   },
+   {
+    "id": "slope",
+    "says": "The side fell away at up to about 35° where it was loose rubble. In places it was a cliff.",
+    "status": "documented",
+    "why": "Loose slopes reached 35°. Slopes bound by microbes and quickly turned to stone were up to vertical.",
+    "refs": [
+     "playford1979"
+    ],
+    "picture": "from above, a narrow band where pale turquoise turns fast to deep blue, with fans of broken rock"
+   },
+   {
+    "id": "basin",
+    "says": "Beside the reef lay a flat sea floor, tens to hundreds of metres lower.",
+    "status": "documented",
+    "why": "Reef tops stood tens to hundreds of metres above the sea floor around them. Basin beds lie nearly flat. A later review, read in excerpts, says several hundred metres.",
+    "refs": [
+     "playford1980",
+     "trinajstic2021"
+    ],
+    "picture": "deep even blue with no bottom showing"
+   },
+   {
+    "id": "no-air-below",
+    "says": "The top water had oxygen. The deep water and the mud had none.",
+    "status": "inferred",
+    "why": "Chemical traces and the few bottom-living animals point to layered water. Most animals here swam or floated instead.",
+    "refs": [
+     "trinajstic2021"
+    ],
+    "picture": "no animals, weed or burrows on the basin floor; it is out of sight in the dark"
+   },
+   {
+    "id": "back-reef",
+    "says": "Behind the rim were thickets of branching sponges, microbe mounds, and single sponges up to 5 m across.",
+    "status": "documented",
+    "why": "Seen in the reef at Windjana Gorge. That part is late Frasnian, younger than the Gogo fish, so it is used here as a guide.",
+    "refs": [
+     "wood2000"
+    ],
+    "picture": "round or layered sponges up to 5 m wide, set apart; low thickets; microbe columns up to 0.3 m high"
+   },
+   {
+    "id": "lagoon",
+    "says": "Sheltered shallows lay behind the reef, with bands of life from the shore outwards.",
+    "status": "documented",
+    "why": "On the sheltered side of an old island, plain layered mud lies nearest the shore. Then come thin branching sponges, then dome-shaped ones. Read in excerpts.",
+    "refs": [
+     "baarli2016"
+    ],
+    "picture": "very pale water near shore, then thin twiggy sponges, then domes; no depth in metres is claimed"
+   },
+   {
+    "id": "land",
+    "says": "Land lay to the north, with rocky islands among the reefs.",
+    "status": "documented",
+    "why": "The sheltered side of the Oscar Range island faced the mainland to the north. Some reef platforms were joined to land. No distance from the Gogo fish beds was found.",
+    "refs": [
+     "baarli2016",
+     "chow2013"
+    ],
+    "picture": "if shown at all, a bare rocky island or low coast at the far northern edge"
+   },
+   {
+    "id": "climate",
+    "says": "The land was dry or fairly dry.",
+    "status": "inferred",
+    "why": "A study of a platform joined to the land describes an arid to semi-arid setting.",
+    "refs": [
+     "chow2013"
+    ]
+   },
+   {
+    "id": "colour",
+    "says": "Clear turquoise over the pale reef top, deep blue over the drop.",
+    "status": "imagined",
+    "why": "No rock records the colour of this water or of living sponges. It is painted like clear shallow seas today.",
+    "refs": [
+     "playford1980"
+    ]
+   },
+   {
+    "id": "event-rockfall",
+    "says": "Parts of the reef edge cracked and fell, sending rubble down the slope.",
+    "status": "documented",
+    "why": "Filled cracks, fallen blocks and debris flows are in the rock. Earthquakes are the probable cause, not a proven one.",
+    "refs": [
+     "playford1979",
+     "playford1980"
+    ],
+    "event": "rockfall and debris flow; rare"
+   },
+   {
+    "id": "event-waves",
+    "says": "Waves broke on the reef rim.",
+    "status": "inferred",
+    "why": "The rim was built and cemented hard enough to stand up to waves.",
+    "refs": [
+     "playford1980"
+    ],
+    "event": "a broken white line along the rim; ordinary days"
+   },
+   {
+    "id": "event-tide",
+    "says": "The tide rose and fell across the shallows.",
+    "status": "inferred",
+    "why": "Beds behind the reef hold signs of tides. The height of the tide is not known. Read in excerpts.",
+    "refs": [
+     "baarli2016"
+    ],
+    "event": "slow change in the paleness of the shallows; daily"
+   },
+   {
+    "id": "event-dry-top",
+    "says": "At times parts of the reef top stood out of the sea.",
+    "status": "documented",
+    "why": "Surfaces that were once above water are found in the Hull platform.",
+    "refs": [
+     "chow2013"
+    ],
+    "event": "bare pale rock flats; over long ages, not in one day"
+   },
+   {
+    "id": "event-flooding",
+    "says": "At times the sea rose over the reef, and its edge stepped back.",
+    "status": "documented",
+    "why": "A major flooding and a step back of the edge are recorded in the Hull platform, as the ground sank along faults.",
+    "refs": [
+     "chow2013"
+    ],
+    "event": "over many thousands of years or more; not weather"
+   },
+   {
+    "id": "left-out",
+    "says": "Things that must not be drawn.",
+    "status": "inferred",
+    "why": "Not supported by the sources read, or from another time.",
+    "refs": [
+     "playford1980",
+     "trinajstic2021",
+     "wood2000"
+    ],
+    "not": [
+     "bright modern branching coral gardens as the main reef",
+     "seagrass, mangroves or palm trees",
+     "sea reptiles, whales, dolphins, turtles, birds or crabs",
+     "animals living on the deep basin floor",
+     "an unbroken reef wall",
+     "forest on the shore",
+     "a named storm or cyclone: no evidence was read",
+     "shoals or herds: no fossil read shows one"
+    ]
+   },
+   {
+    "id": "light",
+    "says": "Bright sun from high up, so the reef top shows through the water.",
+    "status": "imagined",
+    "why": "Chosen so the shape of the reef can be seen from above.",
+    "refs": [
+     "playford1980"
+    ],
+    "picture": "light ripples on the shallows, fading to nothing over the drop"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from the same rock, the Gogo Formation.",
+    "status": "documented",
+    "why": "Each is named from the Gogo Formation. The rock took a long time to form, so they may not all have met.",
+    "refs": [
+     "trinajstic2021",
+     "long2008",
+     "choo2009",
+     "briggs2011",
+     "trinajstic2007"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "where-they-lived",
+    "says": "The fish lived by the reef slope and could swim over the deep water.",
+    "status": "inferred",
+    "why": "A review of the site places them there. Their bodies then sank to mud with no oxygen. Exact depths for each kind are not known.",
+    "refs": [
+     "trinajstic2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "live-birth",
+    "says": "Some armoured fish gave birth to live young.",
+    "status": "documented",
+    "why": "Unborn young lie inside Materpiscis and Austroptyctodus. One is still joined by a cord.",
+    "refs": [
+     "long2008"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "alone",
+    "says": "Each animal is shown alone.",
+    "status": "imagined",
+    "why": "No fossil read shows a group. Large numbers in the rock built up over time.",
+    "refs": [
+     "trinajstic2007",
+     "briggs2011"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A calm, bright day. A Materpiscis moves along the reef edge, carrying her baby. Small armoured fish pass over the drop. An Onychodus waits by the slope.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. The baby and the hunter’s last meal are real fossils. Where each animal swims, and the waiting, are guesses.",
+    "refs": [
+     "long2008",
+     "trinajstic2021"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "mother-2008",
+    "says": "In 2008 scientists named Materpiscis and showed the baby and its cord.",
+    "status": "documented",
+    "why": "The paper describes one unborn baby joined by a cord turned to stone.",
+    "refs": [
+     "long2008"
+    ]
+   },
+   {
+    "id": "gogosardina-2009",
+    "says": "In 2009 Gogosardina was named from four fossils. One still had its food in its gills.",
+    "status": "documented",
+    "why": "Conodont parts lay among the gill bones.",
+    "refs": [
+     "choo2009"
+    ]
+   },
+   {
+    "id": "one-fish-2007",
+    "says": "In 2007 two kinds of armoured fish turned out to be one.",
+    "status": "documented",
+    "why": "The fish called Gogopiscis was joined with Compagopiscis.",
+    "refs": [
+     "trinajstic2007"
+    ]
+   }
+  ]
+ }
+}

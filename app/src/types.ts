@@ -25,7 +25,8 @@ export interface Dig { id: number; name: string; lat: number; lng: number; prec:
 export interface SiteFinds { site: string; source: string; fetched: string; group: string; notes: Record<string, string>; digs: Dig[]; cast: Record<string, number[]> }
 export interface StoryPaper { key: string; a: string; b?: string; n: number; y: number; t: string; j: string; d: string }
 /** a place as one complete thought (content/stories/<site>.json; GlobeSite.tsx) */
-export interface Story { from: number; to: number; say: string; short?: string; rests: string[]; papers: Record<string, StoryPaper>;
+export interface Story { heads?: { land?: string; water?: string; air?: string };   // (what its card calls its ground, water and air, where it is not a river and its banks)
+  from: number; to: number; say: string; short?: string; rests: string[]; papers: Record<string, StoryPaper>;
   lead: { name: string; did: string; status: Status; refs: string[]; why: string }[]; tie: { say: string; how: string; status: Status; refs: string[] }; ground: { from: string; say: string } }
 export interface Site {
   story: Story | null;

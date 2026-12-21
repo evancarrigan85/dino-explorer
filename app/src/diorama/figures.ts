@@ -29,6 +29,7 @@ export interface Plan {
   wing?: [u: number, v: number][];        // one wing's outline, from the shoulder round the tip to the hip (v: out from the body)
   mark: [u0: number, u1: number, where: 'body' | 'top'];   // where the bright colour goes
   tone: string;
+  fish?: { head: number; plates?: boolean; fins: [u: number, l: number, back: number][]; jaw?: boolean; shrimp?: boolean };   // drawn whole, from above (see `fishBody`): how far back its head goes, armour plates, its side fins
   sway: number;                           // how far the tail swings, as a share of the length
 }
 
@@ -58,6 +59,17 @@ export const PLANS: Record<string, Plan> = {
     spine: [[-0.5, 0, 0, 0.012], [-0.43, 0, 0, 0.05], [-0.37, 0, 0, 0.014], [-0.16, 0, 0, 0.032], [0.0, 0, 0, 0.1], [0.09, 0, 0, 0.112], [0.19, 0, 0, 0.05], [0.24, 0, 0, 0.022], [0.5, 0, 0, 0.016]] },
   'fish-stout': { kind: 'swim', tone: UNDER, sway: 0.06, mark: [0, 0, 'body'],
     spine: [[-0.5, 0, 0, 0.05], [-0.43, 0, 0, 0.074], [-0.36, 0, 0, 0.036], [-0.1, 0, 0, 0.09], [0.15, 0, 0, 0.1], [0.35, 0, 0, 0.075], [0.5, 0, 0, 0.022]] },
+  // fish of clear water, seen from above with their own markings
+  armoured: { kind: 'swim', tone: '#8a6f4e', sway: 0.07, mark: [0, 0, 'body'], fish: { head: 0.06, plates: true, fins: [[0.1, 0.15, 0.7], [-0.14, 0.07, 0.6]] },
+    spine: [[-0.5, 0, 0, 0.006], [-0.3, 0, 0, 0.03], [-0.1, 0, 0, 0.075], [0.08, 0, 0, 0.13], [0.26, 0, 0, 0.135], [0.4, 0, 0, 0.1], [0.5, 0, 0, 0.045]] },
+  whiptail: { kind: 'swim', tone: '#7d8464', sway: 0.12, mark: [0, 0, 'body'], fish: { head: 0.2, plates: true, fins: [[0.18, 0.2, 0.75], [-0.02, 0.09, 0.7]] },
+    spine: [[-0.5, 0, 0, 0.003], [-0.3, 0, 0, 0.014], [-0.05, 0, 0, 0.05], [0.16, 0, 0, 0.1], [0.32, 0, 0, 0.1], [0.44, 0, 0, 0.07], [0.5, 0, 0, 0.035]] },
+  'lobe-fin': { kind: 'swim', tone: '#5c6650', sway: 0.07, mark: [0, 0, 'body'], fish: { head: 0.24, jaw: true, fins: [[0.2, 0.12, 0.9], [-0.16, 0.08, 0.9], [-0.3, 0.06, 0.9]] },
+    spine: [[-0.5, 0, 0, 0.01], [-0.36, 0, 0, 0.035], [-0.1, 0, 0, 0.07], [0.12, 0, 0, 0.082], [0.3, 0, 0, 0.078], [0.42, 0, 0, 0.058], [0.5, 0, 0, 0.03]] },
+  'slim-fish': { kind: 'swim', tone: '#9fb3b0', sway: 0.08, mark: [0, 0, 'body'], fish: { head: 0.32, fins: [[0.26, 0.07, 0.8], [-0.1, 0.04, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.005], [-0.3, 0, 0, 0.025], [0.0, 0, 0, 0.05], [0.25, 0, 0, 0.055], [0.42, 0, 0, 0.042], [0.5, 0, 0, 0.018]] },
+  shrimp: { kind: 'swim', tone: '#b98468', sway: 0.03, mark: [0, 0, 'body'], fish: { head: 0.0, shrimp: true, fins: [] },
+    spine: [[-0.5, 0, 0, 0.012], [-0.38, 0, 0, 0.03], [-0.15, 0, 0, 0.055], [0.0, 0, 0, 0.075], [0.12, 0, 0, 0.11], [0.32, 0, 0, 0.1], [0.45, 0, 0, 0.05], [0.5, 0, 0, 0.015]] },
   'fish-eel': { kind: 'swim', tone: UNDER, sway: 0.09, mark: [0, 0, 'body'],
     spine: [[-0.5, 0, 0, 0.006], [-0.3, 0, 0, 0.04], [0.0, 0, 0, 0.07], [0.3, 0, 0, 0.07], [0.45, 0, 0, 0.05], [0.5, 0, 0, 0.02]] },
   'fish-slender': { kind: 'swim', tone: UNDER, sway: 0.07, mark: [0, 0, 'body'],
@@ -274,6 +286,18 @@ function snake(p: Plan, f: Fig) {
   const h = P[0], e = P[Math.max(1, Math.round(N * 0.022))], a = Math.atan2(h[1] - e[1], h[0] - e[0]), hw = S * 0.0135; c.fillStyle = shade(tone, -0.12); c.beginPath(); c.ellipse(e[0], e[1], hw * 1.75, hw, a, 0, 6.2832); c.fill();
   if (S > 70) for (const s of [1, -1]) { const x = e[0] + Math.cos(a) * hw * 0.7 - Math.sin(a) * s * hw * 0.62, y = e[1] + Math.sin(a) * hw * 0.7 + Math.cos(a) * s * hw * 0.62; c.fillStyle = '#e2b13c'; c.beginPath(); c.arc(x, y, Math.max(0.9, hw * 0.24), 0, 6.2832); c.fill(); c.fillStyle = '#14100e'; c.beginPath(); c.arc(x, y, Math.max(0.5, hw * 0.12), 0, 6.2832); c.fill(); }
 }
+// A fish or a shrimp-like animal seen from above through clear water: its shadow on the bottom, its fins sculling, a dark back that pales to the
+// flanks, plates over the head of an armoured one, scales down the back of the others, and two eyes.
+function fishBody(p: Plan, f: Fig, pts: number[][], S: number) { const c = f.c, F = p.fish!, tone = f.tone || p.tone, n = pts.length, dirAt = (u: number): [number[], number, number] => { const a = lerpAt(pts, u - 0.03), b = lerpAt(pts, u + 0.03), m = lerpAt(pts, u), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [m, (b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+  const drop = S * 0.16; hull(c, pts.map(q => [q[0] + drop * 0.8, q[1] + drop, q[2]])); c.fillStyle = 'rgba(6,34,50,.26)'; c.fill();
+  const scull = Math.sin(f.phase * 4.4 + f.seed); for (const [u, l, back] of F.fins) for (const s of [1, -1]) { const [m, dx, dy] = dirAt(u), a = Math.atan2(dy, dx) + s * (Math.PI - (Math.PI / 2) * back * 1.25 + 0.18 * scull), bx = m[0] - dy * s * m[2] * 0.7, by = m[1] + dx * s * m[2] * 0.7, L = l * S * 1.25, w = L * 0.34; c.save(); c.translate(bx, by); c.rotate(a); c.beginPath(); c.moveTo(0, -w * 0.45); c.quadraticCurveTo(L * 0.6, -w, L, 0); c.quadraticCurveTo(L * 0.6, w, 0, w * 0.45); c.closePath(); c.fillStyle = shade(tone, -0.24); c.globalAlpha = 0.88; c.fill(); c.globalAlpha = 1; if (S > 60) { c.strokeStyle = shade(tone, -0.5); c.lineWidth = 0.8; c.beginPath(); for (const k of [-0.4, 0, 0.4]) { c.moveTo(L * 0.15, w * k * 0.6); c.lineTo(L * 0.85, w * k * 0.7); } c.stroke(); } c.restore(); }
+  hull(c, pts.map(q => [q[0], q[1], q[2] + 1])); c.fillStyle = 'rgba(14,22,28,.9)'; c.fill(); hull(c, pts); c.fillStyle = shade(tone, 0.12); c.fill(); hull(c, pts.map(q => [q[0], q[1], q[2] * 0.66])); c.fillStyle = shade(tone, -0.16); c.fill();
+  if (S > 26) { c.strokeStyle = shade(tone, -0.48); c.lineWidth = Math.max(0.8, S * 0.008); c.beginPath(); const across = (u: number, k: number, bow = 0) => { const [m, dx, dy] = dirAt(u), w = m[2] * k; c.moveTo(m[0] - dy * w, m[1] + dx * w); c.quadraticCurveTo(m[0] + dx * bow * S, m[1] + dy * bow * S, m[0] + dy * w, m[1] - dx * w); };
+    if (F.shrimp) for (let u = -0.42; u < 0; u += 0.07) across(u, 0.95, -0.02); else if (F.plates) { across(F.head, 0.98, -0.05); across(F.head + 0.15, 0.98, 0.03); const [a] = dirAt(F.head), [b] = dirAt(F.head + 0.36); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); for (let u = F.head - 0.07; u > -0.4; u -= 0.05) across(u, 0.5, 0.02); } else for (let u = F.head; u > -0.44; u -= 0.045) across(u, 0.72, 0.025); c.stroke();
+    // light along its back
+    c.strokeStyle = shade(tone, 0.5); c.globalAlpha = 0.5; c.lineWidth = Math.max(1, S * 0.014); c.beginPath(); for (let i = Math.round(n * 0.3); i < n - 1; i++) { const q = pts[i]; c.lineTo(q[0] - q[2] * 0.22, q[1] - q[2] * 0.3); } c.stroke(); c.globalAlpha = 1; }
+  if (F.shrimp) { const [m, dx, dy] = dirAt(-0.47), l = S * 0.13; c.strokeStyle = shade(tone, -0.2); c.lineWidth = Math.max(1, S * 0.02); c.beginPath(); for (const s of [0.45, 0, -0.45]) { c.moveTo(m[0], m[1]); c.lineTo(m[0] - (dx * Math.cos(s) - dy * Math.sin(s)) * l, m[1] - (dy * Math.cos(s) + dx * Math.sin(s)) * l); } const [h, hx, hy] = dirAt(0.44); c.moveTo(h[0], h[1]); for (const s of [0.35, -0.35]) { c.moveTo(h[0], h[1]); c.lineTo(h[0] + (hx * Math.cos(s) - hy * Math.sin(s)) * S * 0.2, h[1] + (hy * Math.cos(s) + hx * Math.sin(s)) * S * 0.2); } c.stroke(); }
+  if (S > 16) for (const s of [1, -1]) { const [m, dx, dy] = dirAt(F.jaw ? 0.36 : 0.38), r = Math.max(0.9, S * (p === PLANS.whiptail ? 0.026 : 0.018)), x = m[0] - dy * s * m[2] * 0.78, y = m[1] + dx * s * m[2] * 0.78; c.fillStyle = '#e6d8a4'; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); c.fillStyle = '#0e1216'; c.beginPath(); c.arc(x, y, r * 0.6, 0, 6.2832); c.fill(); } }
 // A turtle seen from above: a domed shell of plates, lit from one side, with a head and four flat limbs that row as it goes. `len` is the shell's.
 function shell(p: Plan, f: Fig) {
   const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, row = f.gait || f.wet ? Math.sin(f.phase * 6.2832) * 0.3 : 0; c.save(); c.translate(f.sx, f.sy); c.rotate(-f.h);
@@ -291,6 +315,7 @@ export function figure(p: Plan, f: Fig) {
   c.lineJoin = 'round'; c.lineCap = 'round';
   if (p.kind === 'snake') { snake(p, f); return; }
   if (p.kind === 'shell' && f.len * f.ppm > 9) { shell(p, f); return; }
+  if (p.fish) { fishBody(p, f, pts, S); return; }
   if (p.kind === 'swim') { hull(c, pts); c.fillStyle = p.tone; c.fill(); return; }
   if (p.kind === 'fly') { const k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), ink = S > 14; c.strokeStyle = INK; c.lineWidth = 0.8;
     wings(c, p, f, k); c.fillStyle = shade(tone, -0.06); c.fill(); if (ink) c.stroke(); hull(c, pts); c.fillStyle = tone; c.fill(); if (ink) c.stroke();
