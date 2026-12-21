@@ -5,3 +5,4 @@
 {"at":"2026-12-16T11:10:04.781Z","summary":{"factsDrawn":0.8667,"factsAgree":1,"coast":0.9902,"coastWorst":0.9761,"reach":1,"reachDry":0.9983,"relief":2.605,"layers":1,"lakes":1,"ice":0.9444,"names":0.9423}}
 {"at":"2026-12-19T00:10:31.949Z","summary":{"factsDrawn":0.8667,"factsAgree":1,"coast":0.9902,"coastWorst":0.9761,"reach":1,"reachDry":0.9983,"relief":2.6,"layers":1,"lakes":1,"ice":0.9444,"names":0.9412}}
 {"at":"2026-12-21T06:24:30.695Z","summary":{"factsDrawn":0.8667,"factsAgree":1,"coast":0.9902,"coastWorst":0.9761,"reach":1,"reachDry":0.9983,"relief":2.6,"layers":1,"lakes":1,"ice":0.9444,"names":0.9524}}
+{"at":"2026-12-21T19:16:32.492Z","summary":{"factsDrawn":0.8667,"factsAgree":0.9333,"coast":0.9885,"coastWorst":0.9755,"reach":1,"reachDry":0.9983,"relief":2.758,"layers":1,"lakes":1,"ice":0.9444,"names":0.9524}}

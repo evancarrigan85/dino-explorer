@@ -1153,14 +1153,30 @@ srv.listen(0, '127.0.0.1', async () => {
           if ([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([a, o]) => W.seaAt(lat + a, lon + o, t) !== s)) continue;
           const ll = W.locate(W.attach(lat, lon, t), t); if (!ll) continue; const r = g.reach(ll[1], ll[0]);
           if (s === 'reached') { n.reached++; if (r >= 0.5) { n.drawn++; if (!pick) pick = ll; } } else { n.land++; if (r < 0.5) n.dry++; } }
+        // and at the edges of that ground: places well inside their own pixel of the map (the same answer 0.3° every way) with a neighbour
+        // pixel that differs (edge), or with at most one neighbour the same (lone: a strip or a single pixel); and dry land with the wash
+        // a pixel or two away, which must stay clear
+        const e = { edge: 0, edgeDrawn: 0, lone: 0, loneDrawn: 0, near: 0, nearClear: 0 }, is = (la, lo) => W.seaAt(la, lo, t);
+        for (let lat = -60; lat <= 75; lat += 1) for (let lon = -180; lon < 180; lon += 1) { const s = is(lat, lon); if (s !== 'reached' && s !== 'land') continue;
+          if ([[0, 0.3], [0, -0.3], [0.3, 0], [-0.3, 0]].some(([a, o]) => is(lat + a, lon + o) !== s)) continue;
+          const nb = [[1, 0], [-1, 0], [0, 1.1], [0, -1.1]].map(([a, o]) => is(lat + a, lon + o)), same = nb.filter(x => x === s).length;
+          if (s === 'reached' ? same === 4 : same < 4) continue;
+          if (s === 'land' && [[2, 0], [-2, 0], [0, 2.2], [0, -2.2], [1, 1.1], [1, -1.1], [-1, 1.1], [-1, -1.1]].every(([a, o]) => is(lat + a, lon + o) === 'land')) continue;
+          const ll = W.locate(W.attach(lat, lon, t), t); if (!ll) continue; const r = g.reach(ll[1], ll[0]);
+          if (s === 'reached') { e.edge++; if (r >= 0.5) e.edgeDrawn++; if (same <= 1) { e.lone++; if (r >= 0.5) e.loneDrawn++; } } else { e.near++; if (r < 0.5) e.nearClear++; } }
         let mask = 0; if (pick) { const d = g.fitDist(); g.view(pick[1], pick[0], d * 0.6); g.bench(2); const m = g.landMask(true); for (const c of m) if (c === 'r') mask++; }
-        return { on: g.reach(), n, pick, mask }; });
+        return { on: g.reach(), n, pick, mask, e }; });
       let card = '';
       if (rc.pick) { const xy = await p.evaluate(ll => { const s = window.__globe3d.screenOf(ll[1], ll[0]); return s ? [s[0], s[1]] : null; }, rc.pick);
         if (xy) { await p.evaluate(xy => window.__globe3d.tapAt(xy[0], xy[1]), xy); const pc = p.locator('.g3-info', { hasText: 'This place' }).first();
           await pc.waitFor({ timeout: 15000 }).catch(() => {}); card = await pc.innerText().catch(() => ''); await pc.locator('.x').first().click().catch(() => {}); } }
       ok('the living globe 120 million years ago draws the land the sea covered at times, as the atlas map does: its wash and ripples where the engine says the sea reached, not on the dry land beside it, and a tap there says so',
-        rc.on && rc.n.reached > 10 && rc.n.drawn / rc.n.reached > 0.9 && rc.n.land > 100 && rc.n.dry / rc.n.land > 0.97 && rc.mask > 20 && /the sea at times/i.test(card), JSON.stringify(rc) + ' ' + card.slice(0, 200)); }
+        rc.on && rc.n.reached > 10 && rc.n.drawn / rc.n.reached > 0.9 && rc.n.land > 100 && rc.n.dry / rc.n.land > 0.97 && rc.mask > 20 && /the sea at times/i.test(card), JSON.stringify(rc) + ' ' + card.slice(0, 200));
+      // (the wash is filled from the map's own pixels, each a quarter bigger, then eased. From the traced outline, which thins a strip one
+      // pixel wide to slivers, the easing had left 59% of the edge pixels drawn and 24% of the lone ones, where the hard-edged wash had 84%
+      // and 75%: the geography eval found Tendaguru, where the map says the sea reached at times, drawn as plain land, 21 Dec 2026)
+      ok('the wash of the sea at times keeps the map’s narrow strips: 120 million years ago most pixels at the edge of that ground are drawn, most of those with at most one neighbour too, and the dry land a pixel or two away stays clear',
+        rc.e.edge > 300 && rc.e.edgeDrawn / rc.e.edge >= 0.8 && rc.e.lone > 100 && rc.e.loneDrawn / rc.e.lone >= 0.75 && rc.e.near > 500 && rc.e.nearClear / rc.e.near >= 0.97, JSON.stringify(rc.e)); }
     // BENEATH THE GROUND (Evan, 15 Dec 2026: “How the crust is like a shell”; GlobeInside.tsx): a layer that cuts a corner out of the Earth towards
     // the reader and draws its layers on the cut's faces, to scale from PREM. Turned on from the Layers panel it opens its card; the names and pins in
     // the cut are not drawn; at true scale the crust is a line a pixel or two thick, stretched it shows; a tap on a face names its layer; under the

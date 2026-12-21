@@ -724,7 +724,14 @@ builds, passes the checks and has been looked at.
   **Three faults of the drawing itself**, each with its check there: the **wash of the sea at times** ended on one point of its canvas, so it
   stood as straight-edged blocks: the engine now eases it to about a degree before masking it by land (`REACH_SOFT` 360 in `globeCoastJob`:
   halved down and drawn back, no `ctx.filter`, which Safari lacks), and the shader lets its drawn edge wander with the painted grain (`rw`;
-  `rch`, which `landMask(true)` reads, is unchanged); **the Ice Age's coast ink** lay as a stepped dark band along the Mediterranean from far
+  `rch`, which `landMask(true)` reads, is unchanged); **and it is filled from the maps' own pixels, not their traced outline** (the
+  geography eval, the same day: Tendaguru, where the map says the sea reached at times, stood as plain land at 150 Ma; the outline is
+  traced for a pen from a smoothed grid, so a strip one pixel wide comes out as slivers, and eased, 59% of the edge pixels of that ground
+  were still drawn at 120 Ma and 24% of the lone ones, where the hard-edged wash had 84% and 75%): `seaReachCells(s)` in `engine.js` gives
+  each reached pixel of the seas grid (the pixels `seaAt` answers from; a pixel only fossils show is left to its soft spot) as its own
+  box, `REACH_GROW` (a quarter) bigger all round so a lone pixel keeps over half its ink through the easing, carried by `seaPath`;
+  now 90% and 87%, the dry land a pixel or two away as clear as before; the “?” says the wash reaches a little past the squares;
+  **the Ice Age's coast ink** lay as a stepped dark band along the Mediterranean from far
   off, because the sea floor the lower sea left dry was read in half-degree cells: `waterDistJob` reads it as a cubic B-spline of the heights
   (land above `DRY_M` 12 m); **the Ice Age's plant map** (Ray & Adams's broad sketch) is eased over more than a degree (`soften(L.cover, width /
   300)` when `t >= 0.009`; today's measured landscapes stay at half a degree), so its zones shade into each other instead of standing as tan

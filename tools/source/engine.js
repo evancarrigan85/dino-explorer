@@ -1867,6 +1867,7 @@ void main() {
   // the spots, as the sea at times (L is the land layer; source-atop keeps them on land), fading out over about 220 km: a dig shows
   // the sea was there, not how far it reached, so the edge is left soft
   const SPOT_DEG = 2;
+  const REACH_GROW = 0.25;   // (and how far, in its own size, each pixel of the mapped sea at times is drawn past its edge before that easing: a lone pixel then keeps over half its ink)
   const REACH_SOFT = 360;   // (the living globe’s wash of the sea at times: how many points round the world its edge is eased to, a degree each)
   function fossilSpots(L, t, a) {
     const S = fossilAt(t); if (!S.length) return;
@@ -1990,6 +1991,28 @@ void main() {
   }
   const geoP = obj => { const p = new Path2D(); d3.geoPath(proj, p)(obj); return p; };
   /* The traced seas of one map, each plate's rings carried to time t, as one path. */
+  /* The land the sea reached at its highest in one map (Kocsis & Scotese 2021), pixel by pixel, for the living globe's wash (coastJob):
+     each such pixel of the maps' own grid (rings a degree apart, about a degree of ground wide: the pixels seaAt answers from, seaPix) as
+     its own box, REACH_GROW of its size bigger all round, by plate, as seaPath carries them. A pixel only sea creatures' fossils show is
+     left to its soft spot (fossilAt). */
+  function seaReachCells(s) {
+    const have = SEA.rc || (SEA.rc = new Map()); let fr = have.get(s); if (fr) return fr;
+    const by = new Map(), e = 0.5 + REACH_GROW, fos = SEA.fos && SEA.fos.get(s), S = SEA.S; let first = 0;
+    SEA.P.rows.forEach((r, i) => {
+      const nn = r >> 1, off = (r & 1) / 2, wd = 360 / nn, lat = 90 - i, n = Math.min(89.9, lat + e), so = Math.max(-89.9, lat - e);
+      if (nn >= 6) for (let q = 0; q < nn; q++) {       // (the one pixel at each pole has no sides)
+        const k = SEA.where[first + q]; if (k < 0 || SEA.val[k * S + s] !== 3 || (fos && fos.has(k))) continue;
+        const f = SEA.fam[k]; if (f < 0) continue;
+        const lon = -180 + (q + off) * wd, ring = new Float32Array(12);
+        // (clockwise from its north-west corner, the inside on the right, as the traced outlines are)
+        [[n, lon - e * wd], [n, lon + e * wd], [so, lon + e * wd], [so, lon - e * wd]].forEach(([la, lo], c) => { const v = toXYZ(la, lo); ring[c * 3] = v[0]; ring[c * 3 + 1] = v[1]; ring[c * 3 + 2] = v[2]; });
+        let a = by.get(f); if (!a) by.set(f, a = []); a.push(ring);
+      }
+      first += nn;
+    });
+    fr = [...by].map(([f, rings]) => ({ f, rings }));
+    if (have.size > 30) have.delete(have.keys().next().value); have.set(s, fr); return fr;
+  }
   function seaPath(fr, t) {
     const path = new Path2D(); sink.p = path;
     const st = proj.stream(sink);
@@ -4039,7 +4062,7 @@ void main() {
     // the seas' outlines at the detail this width needs, one at a time (seaNow makes any missing in one go: 75 ms at 2,048 wide)
     for (const f of on(() => seaTodo(t))) { f(); yield; }
     // the seas of the time, and their land (L) carried now if it will be used, while the projection is this one
-    const sea = t <= MAXT ? on(() => { const o = seaNow(t); if (o && o.snap) { if (!o.hyb || t >= 23) void o.L; void o.R; } return o; }) : null; yield;
+    const sea = t <= MAXT ? on(() => { const o = seaNow(t); if (o && o.snap) { if (!o.hyb || t >= 23) void o.L; } return o; }) : null; yield;
     x.fillStyle = '#f00'; x.fill(lp); flush(x); yield;
     if (sea && sea.snap && sea.hyb) {
       atlas = true;
@@ -4069,7 +4092,13 @@ void main() {
     let reach = null;
     if (sea && sea.snap) {
       reach = document.createElement('canvas'); reach.width = w; reach.height = h; const r = reach.getContext('2d');
-      r.globalAlpha = sea.k; r.fillStyle = '#fff'; r.fill(sea.R); flush(r); yield;
+      // (from the map's own pixels, seaReachCells, not its traced outline: that outline is made for a pen, and a strip of the map one
+      // pixel wide comes out of the tracing as slivers, which the easing below then thinned to nothing. The geography eval found Tendaguru,
+      // where the map says the sea reached at times, drawn as plain land at 150 Ma, 21 Dec 2026. Filled whole, then faded with the map.)
+      const rc = on(() => seaPath(seaReachCells(seaStep(t)), t)); yield;
+      r.fillStyle = '#fff'; r.fill(rc);
+      if (sea.k < 1) { r.globalCompositeOperation = 'destination-in'; r.globalAlpha = sea.k; r.fillRect(0, 0, w, h); r.globalCompositeOperation = 'source-over'; }
+      r.globalAlpha = sea.k; flush(r); yield;
       // each spot SPOT_DEG of the Earth's surface in radius (fossilAt's own radius is measured along a direction the plates may have
       // turned east–west, already stretched by the sheet; stretched again it reached ~300 km, over the Siberian Traps at 252 Ma)
       const sr = SPOT_DEG * h / 180;

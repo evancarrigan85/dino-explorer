@@ -29,7 +29,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
     ['reach', <><p><b>The sea at times.</b> The sea spread over the continents and drew back again many times. Some land the coast maps call dry was
         covered when the sea rose highest. That land has a watery wash and rows of little ripples, as old sea charts drew ground the tide covers and
         uncovers, and as this atlas’s classic map draws it. Those published coast maps ({cite(c.reach)}) push the shore out to every fossil of a sea creature of
-        that age.</p><p>
+        that age. They are drawn in squares of about 100 km, so the wash fades out over about that far at its edge, reaching a little past the
+        squares themselves: where that sea ended is not known more closely than that.</p><p>
         Sometimes sea creatures’ own fossils show a sea that both maps leave dry: a sea urchin or sea lily, a lamp shell, an ammonite, a coral, a
         trilobite. These are the finds of the Paleobiology Database ({cite(c.pbdb)}). Round each square of about 100 km that holds such a dig lies a
         soft spot of the same ripples. It fades out at its edge, because a dig shows the sea was there, not how far it reached. Each map stands for
