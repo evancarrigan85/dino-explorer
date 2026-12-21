@@ -46,6 +46,8 @@ their relationship and how they live together in the world and how the world mov
   into code visualizations.” [Evan, 21 Dec, while the Kem Kem's card was being built with a painting at its head] What a reader
   meets first is drawn in code from the data and moves; a painting is a step further in, called what it is. [Inferred: the
   paintings stay in the app.]
+- **Many places, each its own land.** “More land variation and build out scenes like this for other sites through the time periods and
+  locations.” [Evan, 21 Dec, of the Kem Kem from above] A new scene must differ from the last in its ground, not only its animals.
 - **The hand leads.** “The movement needs to be reactive and buttery smooth”; “if that requires a new approach then so be it”.
   [Evan, 16 Dec]
 - **Taste and presentation.** “I want the taste and presentation to be improved.” [Evan, 15 Dec] Nothing was removed to get

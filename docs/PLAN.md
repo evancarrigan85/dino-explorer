@@ -2,16 +2,30 @@
 
 One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 
-**Live:** `main` (fa4a899, 16 Dec). **Building:** `claude/studio-5-6`, from 4af6536. Everything on `main` is already in this branch's files (its tree matches commit 32d0278). Evan says when anything ships.
+**Live:** `main` (fa4a899, 16 Dec). **Building:** `claude/studio-5-6`; `main` is an ancestor of it. Evan says when anything ships.
 
 ## Now
-See `docs/briefs/lead.md`: steady ground, then the Kem Kem as one complete thought, then carry it to two more famous sites.
+`docs/briefs/lead.md`. Moves 0 and 1 are built. **Next: move 2**, the front door of famous places (Kem Kem, Hell Creek, Morrison).
 
-## Known so far
-- On 4af6536: the coast and wash checks (3) and the design-list checks (49) passed. The classic suite, whole app check, look and geography evals haven't run on it. The last geography run, before the final fix, failed one fact.
-- Stand-in fossil sites carry no age, so an animal can be shown millions of years from when it lived.
+Evan, 21 Dec: use the artwork for inspiration and lookbook, lean into code visualizations. New pictures are drawn in code.
+
+Evan, 21 Dec, after seeing it: “More land variation and build out scenes like this for other sites through the time periods and locations.” So move 3 is no longer one site at his pick: richer ground first, then place after place, each with its own brief, papers and story.
+
+## Waiting on Evan
+- The Kem Kem card's opening words: three sentences' worth (as built), or a shorter opening that shows more Earth. Both rounds of judges found it long.
+
+## Known, not fixed
+- Bench: `gogo-reef`, `isotelus-sea` and `kem-kem-land` fail, all in the baseline already (88.5%).
+- Geography, on 7aa8b3c: one worse than its baseline, `factsAgree` 0.9333 against 1 (`isotelus-sea`: the globe draws sea, its engine says land). The run before it on this branch gave the same figure.
+- The view from above: the animals stand apart, each in profile. All six judges said so. No hunt or herd may be shown, so the answer is in how they are placed and turned.
+- Onchopristis and Alanqa read as small kites at phone size. The dots on the sand are pebbles; nothing says so until they are tapped.
+- Not found in any source reached: an Onchopristis bone stuck in a Spinosaurus jaw. Kept off the screens.
+- Hassler 2018 is cited from its abstract; the full paper was not reachable.
+- Stand-in fossil sites carry no age, so an animal can be shown millions of years from when it lived (move 2).
+
+## Working here
+- Cloud sessions reach Crossref and Zenodo only on the environment named `dino-explorer`; the Default refuses both.
+- `node app/scripts/check.cjs --only story` (a block, under a minute); `--list` names them. `tools/look/phone.mjs` is the walkers' phone.
 
 ## Later
-- Family trees and the food web by site, not by period.
-- More dioramas at famous sites, one Evan picks at a time.
-- Kin through time, events backlog (`docs/EVENTS.md`), the evolution game (only on Evan's word).
+- More dioramas at famous sites, one Evan picks at a time (move 3). Family trees by site. Kin through time, events backlog (`docs/EVENTS.md`), the evolution game (only on Evan's word).

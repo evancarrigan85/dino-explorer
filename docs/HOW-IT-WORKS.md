@@ -970,6 +970,13 @@ builds, passes the checks and has been looked at.
   shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),
   `scrub([t…])` (as a dragging hand asks), `go(t)`, `snapLight()` (a moving frame, drawn and read back), `cam()` (the camera's place). Headless Chromium draws it in software: give checks minutes, and never read its frame
   times as a phone's (`perf()` counts are what the checks hold).
+- **A famous place as one complete thought** (`app/src/GlobeSite.tsx`, `DioramaStrip.tsx`, `content/stories/<site>.json`; Evan, 21 Dec 2026: “a
+  complete thought” · “we need to lean into code visualizations”; first: the Kem Kem). A pin with a story, or a tap within 100 km of the site at a
+  moment inside the story's ages, opens this card. The site's own list of animals (`data_sites.js`) feeds the card, the view from above, the
+  painting's page and the place's food web; the story file only says who leads, what each did, how that is known and which papers say so.
+  `export-content.mjs` stops on an opening over 60 words, a coordinate, an unknown name, decision or paper. The card's head is the view from
+  above itself, small and moving (the scene file's `card` frames it). Everything measured is behind “How do we know?”. `?who=<name>` on the
+  diorama's address opens it on that animal. To add a place: write its story; give it a diorama if it is to have a picture. Check block: `story`.
 - **The diorama: a fossil site from above** (`app/src/Diorama.tsx`, `app/src/diorama/scene.ts`, `draw.ts`, `figures.ts`; `#/diorama/<id>[/at/<Ma>]`;
   Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites first … so then they have an idea of the type of environment” ·
   “It's like a diorama view”; and of a picture he sent, three long-necked dinosaurs on stroke-textured ground cut by deep blue channels: “Something
