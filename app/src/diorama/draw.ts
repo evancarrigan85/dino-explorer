@@ -1,24 +1,159 @@
-// How a diorama is drawn: the manner. PLACEHOLDER until Evan has chosen between the candidates (20 Dec 2026): flat grounds and plain
-// marks, enough to prove the scene, the clock and the checks. The chosen manner replaces this file and keeps its three exports.
-import { pose, type Lay, type Walk } from './scene';
+// How a diorama is drawn: the manner. Evan's pick (20 Dec 2026; the reference and his words are in his design book under Style E):
+// “Something about this art style speaks to me” · “A path to a pixel feel but enough accuracy to make it useful for certain view
+// options.” The picture he sent is an aerial of a few long-necked dinosaurs in grass cut by deep blue water: the ground is thousands
+// of short strokes in two or three colours, the animals are small in a lot of open space, and the only bright colour is on them.
+//
+// So, here: the ground is a true plan (one scale; turned when the scene asks, with an arrow for north) filled with short strokes of one size on the screen, like pixels: a
+// stroke's colour and direction come from what the scene says lies under it (scene.ts `at`): sand in three tones, ripples lying
+// across the current near the water and on the bars, red sandstone showing on the west bank, pebbles on the east, a broken fringe of
+// low plants at the water's edge, deep blue water with pale flecks that drift the way the rocks say the river ran. Trees and animals
+// stand up the page (figures.ts), with their shadows on the plan. The colours are chosen for the picture; the page says no colour
+// here is known. No chance: a stroke's place comes from `hash` of its cell, so the same view is the same picture.
+//
+// The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
+// draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
+import { pose, hash, type Lay, type Walk, type Pose } from './scene';
+import { figure, shadow, spot, planOf, cutOf, UP, ACCENT, type Fig } from './figures';
 
-export interface View { w: number; h: number; dpr: number; ppm: number; cx: number; cy: number }   // CSS pixels; pixels a metre; the scene's point at the screen's middle
-export interface Opts { picked: string | null; names: boolean }
+// CSS pixels; pixels a metre; the scene's point at the screen's middle; and `rot`, how far north is turned clockwise from straight up
+// the page, in radians. A scene whose river runs north is turned (`turn_deg`), so animals walking along it are seen from the side, not
+// end on; the plan stays a plan (one scale, square), and the page's arrow shows where north is.
+export interface View { w: number; h: number; dpr: number; ppm: number; cx: number; cy: number; rot: number }
+export interface Opts { picked: string | null; names: boolean; all?: boolean }
 export const FPS = 30;   // how often a moving picture is drawn again
+export { UP };
 
-export const toScreen = (v: View, x: number, y: number): [number, number] => [v.w / 2 + (x - v.cx) * v.ppm, v.h / 2 - (y - v.cy) * v.ppm];
-export const toScene = (v: View, sx: number, sy: number): [number, number] => [v.cx + (sx - v.w / 2) / v.ppm, v.cy - (sy - v.h / 2) / v.ppm];
+export const toScreen = (v: View, x: number, y: number): [number, number] => { const dx = (x - v.cx) * v.ppm, dy = (y - v.cy) * v.ppm, c = Math.cos(v.rot), s = Math.sin(v.rot); return [v.w / 2 + dx * c + dy * s, v.h / 2 + dx * s - dy * c]; };
+export const toScene = (v: View, sx: number, sy: number): [number, number] => { const X = (sx - v.w / 2) / v.ppm, Y = (sy - v.h / 2) / v.ppm, c = Math.cos(v.rot), s = Math.sin(v.rot); return [v.cx + X * c + Y * s, v.cy + X * s - Y * c]; };
 
-export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts) {
-  const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
-  const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
-  c.fillStyle = '#d9c39a'; c.fillRect(0, 0, v.w, v.h);
-  path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = '#6f8a6e'; c.fill();
-  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = '#e6d6b0'; c.fill(); }
-  for (const tr of L.trees) { const [x, y] = P(tr), r = 5 * v.ppm, [sx, sy] = P([tr[0] + L.sun[0] * 25, tr[1] + L.sun[1] * 25]);
-    c.strokeStyle = 'rgba(40,30,20,.25)'; c.lineWidth = r; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(sx, sy); c.stroke(); c.fillStyle = '#4c6a45'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
-  for (const w of W) { const p = pose(w, t), [x, y] = P([p.x, p.y]), len = Math.max(2, w.c.len_m * v.ppm), a = -p.h;
-    c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = w.c.zone === 'water' ? 'rgba(30,45,40,.55)' : '#5b4630';
-    c.beginPath(); c.ellipse(0, 0, len / 2, Math.max(1, len / (w.c.zone === 'air' ? 1.6 : 7)), 0, 0, 7); c.fill(); c.restore();
-    if (o.picked === w.c.name) { c.strokeStyle = '#ffb300'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, len / 2 + 6, 0, 7); c.stroke(); } }
+// The colours: sand, water, plants. Matte and few; the bright one (figures.ts ACCENT) is kept for the animals.
+export const PAL = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', pebble: '#857660',
+  deep: '#15314b', water2: '#1e4668', shallow: '#2b6079', fleck: '#dfe9e8', green: '#4a7040', green2: '#7c9c52', pine: '#2c4f36', pine2: '#3f6e42', pine3: '#6d9550', trunk: '#6b5a48', log: '#a98b65', log2: '#7c6348',
+  shadow: 'rgba(20,24,46,.2)' };
+const TILE = 256, CELL = 6, PAD = 14, TAU = Math.PI * 2;
+
+// smooth noise from the fixed scramble: the same place gives the same value
+const vn = (x: number, y: number, s: number) => { const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+  return (hash(xi, yi, s) * (1 - a) + hash(xi + 1, yi, s) * a) * (1 - b) + (hash(xi, yi + 1, s) * (1 - a) + hash(xi + 1, yi + 1, s) * a) * b; };
+
+interface Kept { cv: HTMLCanvasElement; use: number }
+const tiles = new Map<string, Kept>(); let tilesOf: Lay | null = null, tick = 0;
+const levelOf = (ppm: number) => Math.round(Math.log2(ppm) * 2), ppmOf = (lv: number) => 2 ** (lv / 2);
+
+// One tile of the ground at one of the fixed scales: flat grounds first, then the strokes, one colour at a time.
+function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: number): HTMLCanvasElement {
+  const ppm = ppmOf(lv), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(TILE * dpr);
+  const c = cv.getContext('2d')!; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const X0 = ix * TILE, Y0 = iy * TILE, cr = Math.cos(rot), sr = Math.sin(rot);   // the tile's corner in this scale's own pixels: X across the page, Y down it, the plan turned by `rot`
+  const path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const x = (p[0] * cr + p[1] * sr) * ppm - X0, y = (p[0] * sr - p[1] * cr) * ppm - Y0; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
+  c.fillStyle = PAL.sand; c.fillRect(0, 0, TILE, TILE);
+  path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
+  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL.sand; c.fill(); }
+  // (the island's upstream end, where the scene puts its gravel)
+  let bcx = 0, bcy = 0, blen = 1; if (L.bank.length) { for (const p of L.bank) { bcx += p[0]; bcy += p[1]; } bcx /= L.bank.length; bcy /= L.bank.length; blen = Math.max(...L.bank.map(p => Math.hypot(p[0] - bcx, p[1] - bcy))); }
+  const B: Record<string, number[]> = {}, put = (col: string, x: number, y: number, a: number, len: number) => { const dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2; (B[col] ||= []).push(x - dx, y - dy, x + dx, y + dy); };
+  const g0 = Math.floor((X0 - PAD) / CELL), g1 = Math.floor((X0 + TILE + PAD) / CELL), h0 = Math.floor((Y0 - PAD) / CELL), h1 = Math.floor((Y0 + TILE + PAD) / CELL), sd = lv * 16;
+  for (let gy = h0; gy <= h1; gy++) for (let gx = g0; gx <= g1; gx++) for (let k = 0; k < 2; k++) {
+    const X = (gx + hash(gx, gy, sd + k)) * CELL, Y = (gy + hash(gx, gy, sd + k + 2)) * CELL, x = (X * cr + Y * sr) / ppm, y = (X * sr - Y * cr) / ppm, s = L.at(x, y), r = hash(gx, gy, sd + k + 4), q = hash(gx, gy, sd + k + 6), sx = X - X0, sy = Y - Y0;
+    const flow = Math.atan2(s.fx * sr - s.fy * cr, s.fx * cr + s.fy * sr);   // the current's direction on the screen
+    if (s.k === 'water') { const rim = s.shore > -7;
+      if (k === 0) { if (r < (rim ? 0.62 : 0.36)) put(rim && q < 0.6 ? PAL.shallow : PAL.water2, sx, sy, flow + (q - 0.5) * 0.5, 7 + 5 * r * 2); }
+      else if (r < (s.shore > -4 ? 0.14 : 0.05)) put(PAL.fleck, sx, sy, flow + (q - 0.5) * 0.9, 2.2 + 3 * q);
+      continue; }
+    // low leafy plants at the water's edge, in a thin broken fringe: each a small rosette of leaves seen from above (never blades in a row: there was no grass)
+    const f = 0.62 * vn(x / 13 + 31, y / 13 + 17, 5) + 0.38 * vn(x / 3.6 + 5, y / 3.6 + 11, 7);
+    if (k === 0 && f > 0.5 && s.shore < 0.6 + 13 * (f - 0.5) && r < Math.min(0.92, 8 / ppm)) { const n = 5 + Math.floor(q * 3), a0 = q * TAU, l = 4.2 + 2.6 * r * 2;
+      for (let j = 0; j < n; j++) { const a = a0 + j * TAU / n + (hash(gx + j, gy, sd + 8) - 0.5) * 0.5; put(j % 3 ? PAL.green : PAL.green2, sx + Math.cos(a) * l * 0.55, sy + Math.sin(a) * l * 0.55, a, l); } continue; }
+    const bars = s.k === 'sandbank' || s.k === 'bar', near = s.shore < 7 || bars, along = x * s.fx + y * s.fy, across = x * s.fy - y * s.fx;
+    const a = near ? flow + Math.PI / 2 + (q - 0.5) * 0.3 : (vn(x / 60, y / 60, 9) - 0.5) * 2.2 + (q - 0.5) * 0.7;
+    // pebbles: on the east shore and the bar, and at the island's upstream end
+    const gravel = s.k === 'sandbank' && ((x - bcx) * s.fx + (y - bcy) * s.fy) < -0.3 * blen;
+    if (k === 1 && r < (gravel ? 0.3 : 0.14) && ((s.k === 'east' || s.k === 'bar') && vn(x / 16 + 3, y / 16 + 9, 19) > 0.56 || gravel)) { put(PAL.pebble, sx, sy, 0, 0.6 + q); continue; }
+    if (s.k === 'west' && r < 0.6 && vn(x / 28 + 7, y / 28 + 3, 17) > 0.6) { put(PAL.rust, sx, sy, a, 7 + 4 * q); continue; }
+    if (s.shore < 2 + 2.6 * vn(x / 9, y / 9, 13)) { put(PAL.wet, sx, sy, a, 7 + 4 * q); continue; }
+    const v = near ? 0.5 + (bars ? 1.1 : 0.7) * (vn(along / 1.7 + 40, across / 9 + 40, 29) - 0.5) + (r - 0.5) * 0.4 : vn(x / 34, y / 34, 11) + (r - 0.5) * 0.55;
+    put(v < 0.37 ? PAL.sand3 : v > 0.62 ? PAL.sand2 : PAL.sand1, sx, sy, a, 7 + 4 * q);
+  }
+  c.lineCap = 'round';
+  for (const [col, w] of [[PAL.water2, 1.6], [PAL.shallow, 1.6], [PAL.fleck, 1.3], [PAL.sand3, 2], [PAL.sand1, 2], [PAL.sand2, 2], [PAL.wet, 2], [PAL.rust, 2], [PAL.pebble, 2.2], [PAL.green, 1.9], [PAL.green2, 1.7]] as [string, number][]) {
+    const a = B[col]; if (!a) continue; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let i = 0; i < a.length; i += 4) { c.moveTo(a[i], a[i + 1]); c.lineTo(a[i + 2], a[i + 3]); } c.stroke(); }
+  return cv;
 }
+
+// A tall conifer, standing up the page: a straight bare trunk and, from half way up, tiers of branches that get shorter towards the
+// top, with the trunk showing between them (the trees here were probably relatives of monkey-puzzle trees: the brief says so and how sure).
+function tree(c: CanvasRenderingContext2D, v: View, x: number, y: number, tall: number, crown: number, seed: number) {
+  const [bx, by] = toScreen(v, x, y), H = tall * v.ppm * UP, R = crown / 2 * v.ppm, N = 7, tw = Math.max(1.2, 0.6 * v.ppm);
+  c.lineCap = 'butt'; c.strokeStyle = PAL.trunk; c.lineWidth = tw; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - H * 0.97); c.stroke();
+  if (tw > 3) { c.strokeStyle = 'rgba(255,240,210,.22)'; c.lineWidth = tw * 0.3; c.beginPath(); c.moveTo(bx - tw * 0.25, by); c.lineTo(bx - tw * 0.25, by - H * 0.97); c.stroke(); }
+  c.fillStyle = 'rgba(20,24,46,.22)'; c.beginPath(); c.ellipse(bx + tw * 0.6, by, tw * 1.5, tw * 0.5, 0, 0, TAU); c.fill();
+  for (let i = 0; i < N; i++) { const f = i / (N - 1), yy = by - H * (0.47 + 0.5 * f), rr = R * (1 - 0.66 * f) * (0.88 + 0.24 * hash(seed, i, 41)), ry = rr * 0.25;
+    c.fillStyle = PAL.pine; c.beginPath(); c.ellipse(bx, yy + ry * 0.35, rr, ry, 0, 0, TAU); c.fill();
+    c.fillStyle = PAL.pine2; c.beginPath(); c.ellipse(bx - rr * 0.05, yy, rr * 0.93, ry * 0.8, 0, 0, TAU); c.fill();
+    const n = Math.max(6, Math.min(26, Math.round(rr / 1.5))), l = Math.max(2, rr * 0.2); c.lineCap = 'round';
+    c.strokeStyle = PAL.pine; c.lineWidth = Math.max(1, Math.min(2, rr / 9)); c.beginPath();   // the branch ends, hanging round the near side
+    for (let k = 0; k < n; k++) { const a = Math.PI * (k + hash(seed, i, k)) / n, px = bx + Math.cos(a) * rr * 0.97, py = yy + Math.sin(a) * ry + ry * 0.3; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.55, py + l * 0.45); } c.stroke();
+    c.strokeStyle = PAL.pine3; c.lineWidth = Math.max(1, Math.min(1.7, rr / 10)); c.beginPath();   // light on the side the sun is on
+    for (let k = 0; k < n; k++) { const h1 = hash(seed + 7, i, k); if (h1 > 0.6) continue; const a = Math.PI * (0.95 + 0.75 * hash(seed + 3, i, k)), d = 0.3 + 0.55 * hash(seed + 5, i, k), px = bx + Math.cos(a) * rr * d, py = yy + Math.sin(a) * ry * d; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.5, py + Math.sin(a) * l * 0.2 - 0.6); } c.stroke(); }
+}
+
+export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
+  const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1;
+  if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
+  const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
+  // the flat grounds, under any tile not made yet
+  c.fillStyle = PAL.sand; c.fillRect(0, 0, v.w, v.h); path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
+  for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL.sand; c.fill(); }
+  // the tiles
+  const cr = Math.cos(v.rot), sr = Math.sin(v.rot), cxr = v.cx * cr + v.cy * sr, cyr = v.cx * sr - v.cy * cr;   // the view's middle on the turned plan
+  const lv = levelOf(v.ppm), lp = ppmOf(lv), sc = v.ppm / lp, xa = (cxr - v.w / 2 / v.ppm) * lp, ya = (cyr - v.h / 2 / v.ppm) * lp, xb = xa + v.w / sc, yb = ya + v.h / sc;
+  const began = performance.now(); let done = true, made = 0; tick++;
+  for (let iy = Math.floor(ya / TILE); iy <= Math.floor(yb / TILE); iy++) for (let ix = Math.floor(xa / TILE); ix <= Math.floor(xb / TILE); ix++) {
+    const key = lv + ':' + ix + ':' + iy + ':' + v.dpr + ':' + v.rot; let k = tiles.get(key);
+    if (!k) { if (!o.all && made > 0 && performance.now() - began > 9) { done = false; continue; } k = { cv: makeTile(L, lv, ix, iy, v.dpr, v.rot), use: tick }; tiles.set(key, k); made++; }
+    k.use = tick; c.drawImage(k.cv, (ix * TILE - xa) * sc, (iy * TILE - ya) * sc, TILE * sc + 0.5, TILE * sc + 0.5); }
+  const keep = Math.max(40, 3 * (Math.ceil(v.w / TILE) + 2) * (Math.ceil(v.h / TILE) + 2));
+  if (tiles.size > keep) { const old = [...tiles.entries()].sort((a, b) => a[1].use - b[1].use); for (let i = 0; i < old.length - keep; i++) tiles.delete(old[i][0]); }
+
+  // pale flecks on the water, drifting the way the current ran (the ripples in the sandstones show it flowed north)
+  { const G = 26, ax = Math.floor((cxr * v.ppm - v.w / 2) / G), bx = Math.ceil((cxr * v.ppm + v.w / 2) / G), ay = Math.floor((cyr * v.ppm - v.h / 2) / G), by = Math.ceil((cyr * v.ppm + v.h / 2) / G), seed = lv * 16 + 9;
+    c.strokeStyle = PAL.fleck; c.lineWidth = 1.3; c.lineCap = 'round';
+    for (let gy = ay; gy <= by; gy++) for (let gx = ax; gx <= bx; gx++) { const r = hash(gx, gy, seed); if (r > 0.42) continue;
+      const U = (gx + hash(gx, gy, seed + 1)) * G / v.ppm, V = (gy + hash(gx, gy, seed + 2)) * G / v.ppm, x0 = U * cr + V * sr, y0 = U * sr - V * cr, s0 = L.at(x0, y0); if (s0.k !== 'water') continue;
+      const ph = (t / (9 + 8 * r) + hash(gx, gy, seed + 3)) % 1, d = (ph - 0.5) * 30 / Math.max(1, v.ppm / 3), x = x0 + s0.fx * d, y = y0 + s0.fy * d; if (L.at(x, y).k !== 'water') continue;
+      const [sx, sy] = toScreen(v, x, y), l = 2.2 + 2 * r * 2, ux = s0.fx * cr + s0.fy * sr, uy = s0.fx * sr - s0.fy * cr; c.globalAlpha = Math.sin(Math.PI * ph) * 0.6; c.beginPath(); c.moveTo(sx - ux * l, sy - uy * l); c.lineTo(sx + ux * l, sy + uy * l); c.stroke(); }
+    c.globalAlpha = 1; }
+
+  // what stands or moves: where each animal is now
+  const part = (id: string) => L.scene.ground.find(g => g.id === id), con = part('conifers'), tall = con?.tall_m || 25, crown = con?.crown_m || 10;
+  const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+  // fish, seen through the water, lie under everything else
+  for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
+  // shadows on the plan: the trees', the logs', the animals'
+  c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';
+  for (const tr of L.trees) { const [x0, y0] = P(tr), [x1, y1] = P([tr[0] + L.sun[0] * tall, tr[1] + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
+    c.lineWidth = Math.max(1.2, 0.8 * v.ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * 0.6, y0 + (y1 - y0) * 0.6); c.stroke();
+    c.beginPath(); c.ellipse(x0 + (x1 - x0) * 0.76, y0 + (y1 - y0) * 0.76, tall * 0.27 * v.ppm, crown * 0.46 * v.ppm, a, 0, TAU); c.fill(); }
+  for (const g of L.logs) { const [x, y] = P([g[0] + L.sun[0] * 0.8, g[1] + L.sun[1] * 0.8]), a = g[3] - v.rot, dx = Math.cos(a) * g[2] / 2 * v.ppm, dy = -Math.sin(a) * g[2] / 2 * v.ppm; c.lineWidth = Math.max(1.5, 1.1 * v.ppm); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
+  for (const a of figs) shadow(a.plan, a.f);
+  // drift logs, lying on the ground
+  for (const g of L.logs) { const [x, y] = P(g), ux = Math.cos(g[3] - v.rot), uy = -Math.sin(g[3] - v.rot), h = g[2] / 2 * v.ppm, wd = Math.max(1.6, 0.9 * v.ppm);
+    c.lineCap = 'round'; c.strokeStyle = PAL.log2; c.lineWidth = wd; c.beginPath(); c.moveTo(x - ux * h, y - uy * h + wd * 0.25); c.lineTo(x + ux * h, y + uy * h + wd * 0.25); c.stroke();
+    c.strokeStyle = PAL.log; c.lineWidth = wd * 0.75; c.beginPath(); c.moveTo(x - ux * h, y - uy * h); c.lineTo(x + ux * h, y + uy * h);
+    for (const s of [0.7, -0.7]) { c.moveTo(x - ux * h, y - uy * h); c.lineTo(x - ux * (h + wd * 1.3) - uy * s * wd * 1.2, y - uy * (h + wd * 1.3) + ux * s * wd * 1.2); } c.stroke(); }
+  // trees and animals, those higher up the page first so a nearer one stands in front; fliers over all of it
+  const things: { y: number; d: () => void }[] = [];
+  L.trees.forEach((tr, i) => things.push({ y: P(tr)[1], d: () => tree(c, v, tr[0], tr[1], tall, crown, i) }));
+  for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
+  things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
+  for (const a of figs) if (a.plan.kind === 'fly') figure(a.plan, a.f);
+  // the chosen animal, ringed; and the names, when asked for
+  for (const a of figs) { const [x, y, r] = spot(a.plan, a.w.c.len_m, v.ppm, a.f.sx, a.f.sy, a.p.alt, a.f.cut);
+    if (o.picked === a.w.c.name) { c.strokeStyle = ACCENT; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, r + 7, Math.max(14, r * 0.62 + 7), 0, 0, TAU); c.stroke(); }
+    if (o.names && a.w.k === 0) { c.font = 'italic 13px Georgia, "Times New Roman", serif'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 3.5; c.strokeStyle = 'rgba(244,236,214,.9)'; c.strokeText(a.w.c.name, x + r + 8, y); c.fillStyle = '#2a2622'; c.fillText(a.w.c.name, x + r + 8, y); } }
+  return done;
+}
+
+// Where an animal is seen on the screen and how near a tap must be: the page asks this for taps and the checks for their aim.
+export function seen(v: View, w: Walk, p: Pose): [number, number, number] { const [sx, sy] = toScreen(v, p.x, p.y); const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, cutOf(c)); }

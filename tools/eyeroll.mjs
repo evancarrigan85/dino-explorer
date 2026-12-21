@@ -106,6 +106,11 @@ export function eras() {
     const brief = ['focal', 'depth', 'moment', 'figure', 'view', 'anatomy'].map(k => c[k] || '').join('\n') + '\n' + Object.values(c.wings || {}).join('\n');
     for (const [where, text] of [['brief', brief], ['key', key], ['plate text', [c.sentence, c.text].join('\n')]]) for (const a of anachronisms(text, +c.t, where === 'plate text')) out.push({ file: f, text: `${where} at ${c.t} million years ago names ${a}` });
   }
+  // the dioramas (content/dioramas): what a reader is told of a scene from above, at the scene's own time
+  const dd = path.join(ROOT, 'content/dioramas');
+  if (fs.existsSync(dd)) for (const f of fs.readdirSync(dd)) { const d = JSON.parse(fs.readFileSync(path.join(dd, f), 'utf8')); if (d.t == null) continue;
+    const said = [d.caption, ...(d.ground || []).flatMap(g => [g.name, g.says]), ...(d.cast || []).map(c => c.says)].filter(Boolean).join('\n');
+    for (const z of anachronisms(said, +d.t, true)) out.push({ file: 'dioramas/' + f, text: `diorama at ${d.t} million years ago names ${z}` }); }
   return out;
 }
 // Words made at run time from templates (the living globe's “The Earth, then” and “Your ancestor, then”, app/src/GlobeThen.tsx): the files above hold

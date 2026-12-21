@@ -1,0 +1,235 @@
+// The animals of a diorama, drawn in code (Evan, 20 Dec 2026: “you could see the animals like doing that”; his reference, kept in his
+// design book under Style E: small animals in a lot of open ground, the only bright colour on them, soft shadows).
+//
+// The ground of a diorama is a plan seen from straight above. An animal seen from straight above is a sliver, so anything with a
+// height is drawn standing up the page: a point `z` metres above the ground is drawn `z × UP` metres further up the screen (mapmakers
+// call this a plan oblique view). An animal's place on the ground, its length along the ground and its shadow stay true to the plan.
+//
+// The animals that walk are cut-outs of the site's own outlines (PhyloPic's, the ones the site's list shows; the page names each
+// artist, and says when an outline is a relative's): as the figures of a museum diorama, an outline keeps its own shape, stands on
+// its place on the plan at the length the site's list gives, faces the way it walks and throws its own shape as a shadow (`Cut`,
+// below). What is seen from straight above or through the water is drawn in code instead: a body is a line of beads from the tail's
+// tip to the snout, each bead with a height, a depth and a width, all as shares of the animal's own length. Those shapes are broad
+// kinds (a fish, a floating crocodile relative, a gliding pterosaur), not portraits, and an outline not yet loaded is drawn that way
+// too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
+// Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
+import { hash } from './scene';
+
+export const UP = 0.8;            // how far up the page a metre of height is drawn, as a share of a metre along the ground
+export const ACCENT = '#f2542d';  // the one bright colour: only ever on an animal
+const SAIL = '#b9683f', INK = 'rgba(30,30,36,.82)', SHADOW = 'rgba(20,24,46,.2)', UNDER = 'rgba(86,146,178,.62)';
+
+type Bead = [u: number, z: number, r: number, w?: number];   // along the body (−0.5 the tail's tip, 0.5 the snout), height of its middle, half its depth, half its width
+export interface Plan {
+  kind: 'walk' | 'wade' | 'float' | 'swim' | 'fly' | 'shell';
+  spine: Bead[];
+  legs?: [u: number, w: number][];        // a pair of legs: where along the body, how far out from its middle line
+  sail?: [u: number, h: number][];        // a sail along the back: its height above the back
+  wing?: [u: number, v: number][];        // one wing's outline, from the shoulder round the tip to the hip (v: out from the body)
+  mark: [u0: number, u1: number, where: 'body' | 'top'];   // where the bright colour goes
+  tone: string;
+  sway: number;                           // how far the tail swings, as a share of the length
+}
+
+// The broad kinds. A scene's animal names one (`plan`), else its zone picks one.
+export const PLANS: Record<string, Plan> = {
+  // a big two-legged meat-eater: the body level over the hips, the tail held off the ground
+  theropod: { kind: 'walk', tone: '#7b6c52', sway: 0.035, mark: [0.385, 0.5, 'body'], legs: [[0.0, 0.05]],
+    spine: [[-0.5, 0.25, 0.004], [-0.34, 0.255, 0.016, 0.012], [-0.16, 0.265, 0.042, 0.03], [0.0, 0.275, 0.07, 0.05], [0.13, 0.28, 0.074, 0.054], [0.25, 0.3, 0.046, 0.034], [0.33, 0.335, 0.034, 0.026], [0.4, 0.345, 0.046, 0.03], [0.5, 0.33, 0.02, 0.014]] },
+  // a slender, long-legged one
+  runner: { kind: 'walk', tone: '#8a7a5c', sway: 0.04, mark: [0.4, 0.5, 'body'], legs: [[0.0, 0.04]],
+    spine: [[-0.5, 0.29, 0.003], [-0.32, 0.295, 0.011, 0.009], [-0.14, 0.3, 0.03, 0.022], [0.0, 0.31, 0.05, 0.036], [0.13, 0.315, 0.05, 0.036], [0.25, 0.335, 0.03, 0.022], [0.35, 0.37, 0.022, 0.018], [0.42, 0.375, 0.03, 0.02], [0.5, 0.36, 0.013, 0.01]] },
+  // a long-necked plant-eater on four legs, the neck held a little above level
+  sauropod: { kind: 'walk', tone: '#7d7866', sway: 0.03, mark: [0.2, 0.47, 'top'], legs: [[0.0, 0.05], [0.185, 0.045]],
+    spine: [[-0.5, 0.07, 0.003], [-0.33, 0.13, 0.011, 0.009], [-0.15, 0.185, 0.034, 0.026], [0.0, 0.21, 0.062, 0.052], [0.11, 0.212, 0.066, 0.056], [0.2, 0.215, 0.05, 0.04], [0.3, 0.25, 0.026, 0.02], [0.4, 0.29, 0.019, 0.015], [0.465, 0.31, 0.02, 0.014], [0.5, 0.305, 0.012, 0.009]] },
+  // a long, low hunter with a sail along its back and a deep tail, wading
+  spinosaur: { kind: 'wade', tone: '#6c7461', sway: 0.05, mark: [-0.1, 0.2, 'top'], legs: [[-0.08, 0.04]],
+    spine: [[-0.5, 0.035, 0.006, 0.003], [-0.38, 0.06, 0.032, 0.007], [-0.23, 0.09, 0.04, 0.014], [-0.08, 0.11, 0.046, 0.036], [0.06, 0.115, 0.05, 0.04], [0.18, 0.12, 0.04, 0.032], [0.28, 0.138, 0.026, 0.02], [0.36, 0.148, 0.023, 0.016], [0.5, 0.13, 0.01, 0.007]],
+    sail: [[-0.14, 0], [-0.07, 0.066], [0.02, 0.098], [0.1, 0.098], [0.17, 0.06], [0.225, 0]] },
+  // a long-snouted relative of crocodiles, afloat: seen from above, only its back out of the water
+  croc: { kind: 'float', tone: '#56604c', sway: 0.06, mark: [0.3, 0.34, 'body'],
+    spine: [[-0.5, 0, 0, 0.004], [-0.3, 0, 0, 0.02], [-0.1, 0, 0, 0.046], [0.05, 0, 0, 0.056], [0.18, 0, 0, 0.046], [0.26, 0, 0, 0.03], [0.32, 0, 0, 0.027], [0.5, 0, 0, 0.011]] },
+  // fish, seen through the water
+  sawfish: { kind: 'swim', tone: UNDER, sway: 0.05, mark: [0, 0, 'body'],
+    spine: [[-0.5, 0, 0, 0.012], [-0.43, 0, 0, 0.05], [-0.37, 0, 0, 0.014], [-0.16, 0, 0, 0.032], [0.0, 0, 0, 0.1], [0.09, 0, 0, 0.112], [0.19, 0, 0, 0.05], [0.24, 0, 0, 0.022], [0.5, 0, 0, 0.016]] },
+  'fish-stout': { kind: 'swim', tone: UNDER, sway: 0.06, mark: [0, 0, 'body'],
+    spine: [[-0.5, 0, 0, 0.05], [-0.43, 0, 0, 0.074], [-0.36, 0, 0, 0.036], [-0.1, 0, 0, 0.09], [0.15, 0, 0, 0.1], [0.35, 0, 0, 0.075], [0.5, 0, 0, 0.022]] },
+  'fish-eel': { kind: 'swim', tone: UNDER, sway: 0.09, mark: [0, 0, 'body'],
+    spine: [[-0.5, 0, 0, 0.006], [-0.3, 0, 0, 0.04], [0.0, 0, 0, 0.07], [0.3, 0, 0, 0.07], [0.45, 0, 0, 0.05], [0.5, 0, 0, 0.02]] },
+  'fish-slender': { kind: 'swim', tone: UNDER, sway: 0.07, mark: [0, 0, 'body'],
+    spine: [[-0.5, 0, 0, 0.03], [-0.44, 0, 0, 0.046], [-0.38, 0, 0, 0.02], [0.0, 0, 0, 0.05], [0.25, 0, 0, 0.045], [0.33, 0, 0, 0.02], [0.5, 0, 0, 0.01]] },
+  // a turtle on the sand: its shell from above
+  turtle: { kind: 'shell', tone: '#6d6a50', sway: 0, mark: [0, 0, 'body'],
+    spine: [[-0.5, 0.05, 0.03, 0.08], [-0.3, 0.08, 0.07, 0.3], [0.0, 0.1, 0.09, 0.38], [0.28, 0.08, 0.07, 0.3], [0.4, 0.05, 0.04, 0.12], [0.5, 0.05, 0.03, 0.06]] },
+  // a pterosaur gliding: `len` is its wingspan, and it is seen from above
+  pterosaur: { kind: 'fly', tone: '#efe7d2', sway: 0, mark: [0.2, 0.31, 'body'],
+    spine: [[-0.2, 0, 0, 0.008], [-0.1, 0, 0, 0.03], [0.05, 0, 0, 0.036], [0.14, 0, 0, 0.018], [0.22, 0, 0, 0.03], [0.42, 0, 0, 0.006]],
+    wing: [[0.1, 0.03], [0.16, 0.24], [-0.02, 0.5], [-0.06, 0.22], [-0.14, 0.03]] },
+};
+const BY_ZONE: Record<string, string> = { bank: 'theropod', edge: 'spinosaur', water: 'fish-slender', sand: 'turtle', air: 'pterosaur' };
+export const planOf = (c: { plan?: string; zone: string }): Plan => PLANS[c.plan || ''] || PLANS[BY_ZONE[c.zone]] || PLANS.theropod;
+
+// a colour made a little lighter (k > 0) or darker (k < 0)
+const shade = (hex: string, k: number) => { if (hex[0] !== '#') return hex; const n = parseInt(hex.slice(1), 16), f = (v: number) => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k));
+  return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
+
+// the spine, with more points between its beads (Catmull–Rom), each [u, z, r, w]
+const fine = (sp: Bead[], per: number) => { const n = sp.length, out: number[][] = [], at = (i: number) => sp[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < n - 1; i++) { const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    for (let k = 0; k < per; k++) { const t = k / per, t2 = t * t, t3 = t2 * t, q: number[] = [];
+      for (let d = 0; d < 4; d++) { const a = p0[d] ?? p0[2], b = p1[d] ?? p1[2], c = p2[d] ?? p2[2], e = p3[d] ?? p3[2]; q.push(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - e) * t2 + (3 * b - a - 3 * c + e) * t3)); }
+      q[2] = Math.max(0, q[2]); q[3] = Math.max(0.002, q[3]); out.push(q); } }
+  const l = sp[n - 1]; out.push([l[0], l[1], l[2], l[3] ?? l[2]]); return out; };
+const FINE = new Map<Plan, number[][]>();
+// (an animal that stands is drawn a little deeper and wider than its bones alone would make it: flesh, and so it reads when small)
+const beads = (p: Plan) => { let f = FINE.get(p); if (!f) { f = fine(p.spine, 4); if (p.kind === 'walk' || p.kind === 'wade') for (const b of f) { b[2] *= 1.4; b[3] *= 1.25; } FINE.set(p, f); } return f; };
+
+// ── The cut-outs ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// An outline is made ready once: its ink's box is measured (the animal's length is the box's width; the feet stand on its lowest row),
+// then it is filled with the animal's tone, lighter along the back, with short strokes of a lighter and a darker tone, and a line of
+// the one bright colour along the top of the head, neck and shoulders, fading out along the back. The outlines all face left; one that walks to the
+// right is turned over.
+export interface Cut { w: number; h: number; x0: number; x1: number; y0: number; y1: number; body: HTMLCanvasElement; dark: HTMLCanvasElement }
+const CUTS = new Map<string, Cut>(), WADE = 0.15;   // (how much of a wader's height is under the water)
+const stands = (p: Plan) => p.kind === 'walk' || p.kind === 'wade';
+export const cutOf = (c: { sil?: string | null; plan?: string; zone: string }): Cut | null => (c.sil && stands(planOf(c)) && CUTS.get(c.sil)) || null;
+// (does this animal stand as a cut-out of an artist's outline? the page asks, to credit the artist)
+export const isCut = (c: { sil?: string | null; plan?: string; zone: string }) => !!c.sil && stands(planOf(c));
+function makeCut(img: HTMLImageElement, tone: string, seed: number): Cut | null {
+  const w = img.naturalWidth, h = img.naturalHeight, mk = () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return cv; };
+  const dark = mk(), d = dark.getContext('2d')!; d.drawImage(img, 0, 0);
+  let px: Uint8ClampedArray; try { px = d.getImageData(0, 0, w, h).data; } catch { return null; }
+  let x0 = w, x1 = -1, y0 = h, y1 = -1, ink = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 100) { ink++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 - x0 < 8 || y1 - y0 < 4) return null;
+  d.globalCompositeOperation = 'source-in'; d.fillStyle = '#1c1e2a'; d.fillRect(0, 0, w, h);
+  const body = mk(), b = body.getContext('2d')!; b.drawImage(img, 0, 0); b.globalCompositeOperation = 'source-in';
+  const g = b.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, shade(tone, 0.2)); g.addColorStop(0.5, tone); g.addColorStop(1, shade(tone, -0.26)); b.fillStyle = g; b.fillRect(0, 0, w, h);
+  b.globalCompositeOperation = 'source-atop'; b.lineCap = 'round'; b.lineWidth = 3.2; const G = 13;
+  for (const k of [0, 1]) { b.strokeStyle = shade(tone, k ? -0.2 : 0.24); b.globalAlpha = 0.7; b.beginPath();
+    for (let gy = Math.floor(y0 / G); gy <= y1 / G; gy++) for (let gx = Math.floor(x0 / G); gx <= x1 / G; gx++) { if (hash(gx, gy, seed + k) > 0.3) continue;
+      const x = (gx + hash(gx, gy, seed + 5 + k)) * G, y = (gy + hash(gx, gy, seed + 7 + k)) * G, a = (hash(gx, gy, seed + 9 + k) - 0.5) * 0.9, l = 6 + 6 * hash(gx, gy, seed + 11 + k); b.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l); b.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); }
+    b.stroke(); }
+  b.globalAlpha = 1;
+  const rim = mk(), r = rim.getContext('2d')!; r.drawImage(img, 0, 0); r.globalCompositeOperation = 'destination-out'; r.drawImage(img, 0, Math.max(4, Math.min(10, 0.2 * ink / (x1 - x0 + 1)))); r.globalCompositeOperation = 'source-in';   // (a fifth of the body's average depth)
+  const ga = r.createLinearGradient(x0, 0, x1, 0); ga.addColorStop(0, ACCENT); ga.addColorStop(0.36, ACCENT); ga.addColorStop(0.62, 'rgba(242,84,45,0)'); r.fillStyle = ga; r.fillRect(0, 0, w, h);
+  b.drawImage(rim, 0, 0);
+  return { w, h, x0, x1, y0, y1, body, dark };
+}
+// Make ready the outlines of a scene's animals that stand (the others are drawn in code). The answer is how many are ready.
+export function loadCuts(cast: { sil?: string | null; plan?: string; zone: string }[]): Promise<number> {
+  return Promise.all(cast.map((c, i) => { const key = c.sil, plan = planOf(c); if (!key || !stands(plan)) return Promise.resolve(false); if (CUTS.has(key)) return Promise.resolve(true);
+    return new Promise<boolean>(res => { const img = new Image(); img.onload = () => { const cut = makeCut(img, plan.tone, i * 13 + 3); if (cut) CUTS.set(key, cut); res(!!cut); }; img.onerror = () => res(false); img.src = key; }); })).then(a => a.filter(Boolean).length);
+}
+// How a cut-out lies on the screen: `k`, screen pixels to one of the outline's own; `xs`, its scale across, below 0 when turned over
+// (as an animal turns to walk up or down the page its cut-out narrows, turns over and widens again, as a card figure would); the
+// middle of its ink; its feet's row; and how many of its rows are under the water.
+function cutLie(p: Plan, f: Fig) { const cut = f.cut!, k = f.len * f.ppm / (cut.x1 - cut.x0 + 1), hx = Math.cos(f.h), s = Math.max(-1, Math.min(1, hx / 0.3));
+  return { cut, k, xs: -(s < 0 ? -1 : 1) * Math.max(0.16, Math.abs(s) ** 0.6) * k, mid: (cut.x0 + cut.x1 + 1) / 2, feet: cut.y1 + 1, under: p.kind === 'wade' && f.wet ? WADE * (cut.y1 - cut.y0) : 0 }; }
+function cutShadow(p: Plan, f: Fig) {
+  const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), top = feet - under, ux = f.sun[0], uy = Math.abs(f.sun[1]) < 0.22 ? (f.sun[1] < 0 ? -0.22 : 0.22) : f.sun[1];
+  if (!under) { const S = f.len * f.ppm; c.fillStyle = 'rgba(20,24,46,.16)'; c.beginPath(); c.ellipse(f.sx, f.sy + 1, S * 0.2 * Math.abs(xs) / k, Math.max(1.5, S * 0.014), 0, 0, 6.2832); c.fill(); }   // where its feet touch the ground
+  c.save(); c.transform(xs, 0, -k * ux, -k * uy, f.sx - mid * xs + top * k * ux, f.sy + top * k * uy); c.globalAlpha = under ? 0.14 : 0.26; c.drawImage(cut.dark, 0, 0, cut.w, top, 0, 0, cut.w, top); c.restore();
+}
+function cutout(p: Plan, f: Fig) {
+  const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), ys = k * UP, S = f.len * f.ppm, bob = Math.abs(Math.sin(f.phase * 6.2832)) * 0.006 * S, rock = Math.sin(f.phase * 6.2832) * 0.012 * (xs < 0 ? -1 : 1);
+  c.save(); c.translate(f.sx, f.sy);
+  if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (what is under the water is not seen)
+  c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
+  if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(cut.dark, -mid + ox / xs, -feet + oy / ys); c.globalAlpha = 1; }   // a thin dark line round it
+  c.drawImage(cut.body, -mid, -feet); c.restore();
+  if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
+    c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
+    c.strokeStyle = 'rgba(223,233,232,' + (0.55 + 0.25 * q).toFixed(3) + ')'; c.lineWidth = 1.3; c.beginPath();
+    for (const e of [-0.22, -0.06, 0.12, 0.3]) { const x = f.sx + e * S * dir, l = (0.03 + 0.012 * q) * S; c.moveTo(x - l, f.sy + 1.5); c.lineTo(x + l, f.sy + 1.5); } c.stroke(); }
+}
+
+// an outline round a row of screen points [x, y, half width]
+function hull(c: CanvasRenderingContext2D, pts: number[][]) {
+  const n = pts.length, Lx: number[] = [], Ly: number[] = [], Rx: number[] = [], Ry: number[] = []; let hx = 0, hy = 0, tx0 = 0, ty0 = 0;
+  for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], p = pts[i]; let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    Lx.push(p[0] - ty * p[2]); Ly.push(p[1] + tx * p[2]); Rx.push(p[0] + ty * p[2]); Ry.push(p[1] - tx * p[2]); if (i === n - 1) { hx = p[0] + tx * p[2]; hy = p[1] + ty * p[2]; } if (i === 0) { tx0 = p[0] - tx * p[2]; ty0 = p[1] - ty * p[2]; } }
+  c.beginPath(); c.moveTo(tx0, ty0); for (let i = 0; i < n; i++) c.lineTo(Lx[i], Ly[i]); c.quadraticCurveTo(hx, hy, Rx[n - 1], Ry[n - 1]); for (let i = n - 2; i >= 0; i--) c.lineTo(Rx[i], Ry[i]); c.closePath();
+}
+
+// (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null }
+
+// Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
+function place(p: Plan, f: Fig) {
+  const S = f.len * f.ppm, fx = Math.cos(f.h), fy = -Math.sin(f.h), lx = -Math.sin(f.h), ly = -Math.cos(f.h), B = beads(p), out: number[][] = [], lift = f.alt * f.ppm * UP;
+  const swim = p.kind === 'swim' || p.kind === 'float';
+  for (const b of B) { const u = b[0], tail = Math.max(0, Math.min(1, (-u - 0.04) / 0.46)), head = Math.max(0, (u - 0.3) / 0.2);
+    const v = p.sway * (swim ? 0.25 + 0.75 * tail : tail * tail - 0.25 * head) * Math.sin(f.phase * 6.2832 * (swim ? 1.4 : 1) - u * (swim ? 7 : 5));
+    out.push([f.sx + S * (u * fx + v * lx), f.sy + S * (u * fy + v * ly) - S * b[1] * UP - lift, 0, u, S * b[1] * UP + lift, S * b[3], S * b[2] * UP, S * v]); }
+  // the half width as the eye sees it: the bead's width across the body and its depth up the page, measured across the drawn line of the body
+  for (let i = 0; i < out.length; i++) { const a = out[Math.max(0, i - 1)], b = out[Math.min(out.length - 1, i + 1)]; let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    const nx = -ty, ny = tx, q = out[i]; q[2] = Math.max(0.5, Math.hypot(q[5] * (lx * nx + ly * ny), q[6] * ny)); }
+  return { pts: out, S, fx, fy, lx, ly };
+}
+const lerpAt = (pts: number[][], u: number) => { let i = 0; while (i < pts.length - 2 && pts[i + 1][3] < u) i++; const a = pts[i], b = pts[i + 1], t = Math.max(0, Math.min(1, (u - a[3]) / ((b[3] - a[3]) || 1))); return a.map((v, k) => v + (b[k] - v) * t); };
+
+// The shadow an animal casts on the ground: its beads dropped to the ground and moved along the light by their height.
+export function shadow(p: Plan, f: Fig) {
+  if (p.kind === 'swim') return;
+  if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
+    const c = f.c, S = f.len * f.ppm, a = -f.h, q = 0.5 + 0.5 * Math.sin(f.phase * 1.3 + f.seed); c.fillStyle = 'rgba(120,176,196,' + (0.16 + 0.06 * q).toFixed(3) + ')';
+    c.beginPath(); c.ellipse(f.sx, f.sy, S * (0.36 + 0.02 * q), S * (p.kind === 'float' ? 0.075 : 0.085), a, 0, 6.2832); c.fill(); if (p.kind === 'float') return; }
+  if (f.cut) { cutShadow(p, f); return; }
+  const c = f.c, S = f.len * f.ppm, fx = Math.cos(f.h), fy = -Math.sin(f.h), B = beads(p), g: number[][] = [], top: number[][] = [];
+  const sun = (z: number): [number, number] => [f.sun[0] * z * f.ppm, f.sun[1] * z * f.ppm];   // (the light's way on the screen, for a height in metres)
+  c.fillStyle = SHADOW;
+  if (p.kind === 'fly') { const [ox, oy] = sun(f.alt), k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), g2 = { ...f, sx: f.sx + ox, sy: f.sy + oy, alt: 0 }; wings(c, p, g2, k); c.fill(); hull(c, place(p, g2).pts); c.fill(); return; }
+  for (const b of B) { const z = b[1] * f.len, [ox, oy] = sun(z); g.push([f.sx + S * b[0] * fx + ox, f.sy + S * b[0] * fy + oy, Math.max(0.8, S * b[3] * 0.95)]); }
+  hull(c, g); c.fill();
+  if (p.sail) { c.beginPath(); p.sail.forEach(([u, h], i) => { const b = lerpBead(B, u), [ox, oy] = sun((b[1] + b[2]) * f.len); const x = f.sx + S * u * fx + ox, y = f.sy + S * u * fy + oy; if (i) c.lineTo(x, y); else c.moveTo(x, y); top.push([u, h, b[1] + b[2]]); });
+    for (let i = top.length - 1; i >= 0; i--) { const [u, h, z0] = top[i], [ox, oy] = sun((z0 + h) * f.len); c.lineTo(f.sx + S * u * fx + ox, f.sy + S * u * fy + oy); } c.closePath(); c.fill(); }
+}
+const lerpBead = (B: number[][], u: number) => { let i = 0; while (i < B.length - 2 && B[i + 1][0] < u) i++; const a = B[i], b = B[i + 1], t = Math.max(0, Math.min(1, (u - a[0]) / ((b[0] - a[0]) || 1))); return a.map((v, k) => v + (b[k] - v) * t); };
+
+// a flier's two wings, seen from above (its body is drawn over where they meet)
+function wings(c: CanvasRenderingContext2D, p: Plan, f: Fig, k: number) {
+  const S = f.len * f.ppm, fx = Math.cos(f.h), fy = -Math.sin(f.h), lx = -Math.sin(f.h), ly = -Math.cos(f.h), lift = f.alt * f.ppm * UP;
+  c.beginPath(); for (const s of [1, -1]) { p.wing!.forEach((w, i) => { const x = f.sx + S * (w[0] * fx + w[1] * k * s * lx), y = f.sy + S * (w[0] * fy + w[1] * k * s * ly) - lift; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); }
+}
+
+// One animal. Its ground place is (sx, sy) on the screen; `h` its heading on the ground (0 east, turning towards north).
+export function figure(p: Plan, f: Fig) {
+  if (f.cut) { cutout(p, f); return; }
+  const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  if (p.kind === 'swim') { hull(c, pts); c.fillStyle = p.tone; c.fill(); return; }
+  if (p.kind === 'fly') { const k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), ink = S > 14; c.strokeStyle = INK; c.lineWidth = 0.8;
+    wings(c, p, f, k); c.fillStyle = shade(tone, -0.06); c.fill(); if (ink) c.stroke(); hull(c, pts); c.fillStyle = tone; c.fill(); if (ink) c.stroke();
+    if (S > 10) { const m = pts.filter(q => q[3] >= p.mark[0] && q[3] <= p.mark[1]); if (m.length > 1) { hull(c, m.map(q => [q[0], q[1], Math.max(0.8, q[2] * 0.8)])); c.fillStyle = ACCENT; c.fill(); } } return; }
+  // legs: a far one before the body, a near one after it; a wader's are under the water
+  const legs: { near: boolean; d: () => void }[] = [];
+  if (p.legs && !small && !(f.wet && p.kind === 'wade')) p.legs.forEach(([u, w], j) => { for (const side of [1, -1]) {
+    const b = lerpAt(pts, u), sw = Math.sin(f.phase * 6.2832 + (side > 0 ? 0 : Math.PI) + j * Math.PI), stride = (p.legs!.length > 1 ? 0.045 : 0.075) * S, up = Math.max(0, Math.cos(f.phase * 6.2832 + (side > 0 ? 0 : Math.PI) + j * Math.PI)) * 0.012 * S;
+    const hipx = b[0] + side * w * S * lx * 0.8, hipy = b[1] + side * w * S * ly * 0.8 + b[6] * 0.2, gx = f.sx + S * (u * fx + side * w * lx) + b[7] * lx + sw * stride * fx, gy = f.sy + S * (u * fy + side * w * ly) + b[7] * ly + sw * stride * fy - up;
+    const kx = (hipx + gx) / 2 + fx * 0.012 * S * (j ? -1 : 1), ky = (hipy + gy) / 2 + fy * 0.012 * S * (j ? -1 : 1), near = side * ly > 0, th = Math.max(1.2, b[5] * (p.legs!.length > 1 ? 0.8 : 0.95));
+    legs.push({ near, d: () => { c.strokeStyle = shade(p.tone, near ? -0.12 : -0.3); c.lineWidth = th; c.beginPath(); c.moveTo(hipx, hipy); c.lineTo(kx, ky); c.stroke(); c.lineWidth = Math.max(0.9, th * 0.62); c.beginPath(); c.moveTo(kx, ky); c.lineTo(gx, gy); c.lineTo(gx + fx * th * 0.7, gy + fy * th * 0.7); c.stroke(); } }); } });
+  for (const l of legs) if (!l.near) l.d();
+  // the sail stands on the back, behind the body's own outline
+  if (p.sail && !small) { const base: number[][] = [], top: number[][] = []; const N = 14, u0 = p.sail[0][0], u1 = p.sail[p.sail.length - 1][0];
+    for (let i = 0; i <= N; i++) { const u = u0 + (u1 - u0) * i / N, b = lerpAt(pts, u); let j = 0; while (j < p.sail.length - 2 && p.sail[j + 1][0] < u) j++; const a = p.sail[j], d = p.sail[j + 1], t = (u - a[0]) / ((d[0] - a[0]) || 1), hgt = (a[1] + (d[1] - a[1]) * t) * (0.9 + 0.1 * Math.sin(i * 1.7)) * S * UP;
+      base.push([b[0], b[1] - b[6] * 0.6]); top.push([b[0], b[1] - b[6] * 0.6 - hgt]); }
+    c.beginPath(); base.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); for (let i = N; i >= 0; i--) c.lineTo(top[i][0], top[i][1]); c.closePath(); c.fillStyle = SAIL; c.fill(); c.strokeStyle = INK; c.lineWidth = 0.8; c.stroke();
+    c.strokeStyle = 'rgba(70,30,20,.45)'; c.lineWidth = 0.7; c.beginPath(); for (let i = 2; i < N - 1; i += 2) { c.moveTo(base[i][0], base[i][1]); c.lineTo(top[i][0], top[i][1]); } c.stroke();
+    c.strokeStyle = ACCENT; c.lineWidth = Math.max(1.4, S * 0.011); c.beginPath(); top.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }
+  // the body: lighter along its back, darker below, a thin line round it
+  hull(c, pts); let y0 = Infinity, y1 = -Infinity; for (const q of pts) { y0 = Math.min(y0, q[1] - q[2]); y1 = Math.max(y1, q[1] + q[2]); }
+  if (small) c.fillStyle = tone; else { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, shade(tone, 0.16)); g.addColorStop(0.55, tone); g.addColorStop(1, shade(tone, -0.2)); c.fillStyle = g; }
+  c.fill(); if (S > 9) { c.strokeStyle = INK; c.lineWidth = S > 40 ? 1 : 0.7; c.stroke(); }
+  // the bright mark
+  if (p.mark[1] > p.mark[0] && S > 8) { const m = pts.filter(q => q[3] >= p.mark[0] && q[3] <= p.mark[1]);
+    if (p.mark[2] === 'body' && m.length > 1) { hull(c, m.map(q => [q[0], q[1] - q[2] * 0.15, Math.max(0.8, q[2] * 0.78)])); c.fillStyle = ACCENT; c.fill(); }
+    else if (p.mark[2] === 'top' && !p.sail && m.length > 1) { c.strokeStyle = ACCENT; c.lineWidth = Math.max(1.3, S * 0.012); c.beginPath(); m.forEach((q, i) => { const y = q[1] - q[2] * 0.78; if (i) c.lineTo(q[0], y); else c.moveTo(q[0], y); }); c.stroke(); } }
+  for (const l of legs) if (l.near) l.d();
+  void lerpAt;
+}
+
+// Where on the screen an animal is seen (its ground place is under it), and how far from there a tap still means it.
+export function spot(p: Plan, len: number, ppm: number, sx: number, sy: number, alt: number, cut?: Cut | null): [number, number, number] {
+  if (cut) { const k = len * ppm / (cut.x1 - cut.x0 + 1); return [sx, sy - (cut.y1 - cut.y0) * k * UP * 0.5, Math.max(len * ppm * 0.4, 16)]; }
+  const B = beads(p), mid = lerpBead(B, 0.05); return [sx, sy - (mid[1] * len + alt) * ppm * UP, Math.max(len * ppm * 0.5, 16)];
+}

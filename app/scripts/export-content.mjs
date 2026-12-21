@@ -325,7 +325,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       if (sc.zone !== c.zone) say(c.name + ' is in “' + c.zone + '” here and “' + sc.zone + '” in the site scene');
       if (((sc.sz || {}).m === 'wingspan') !== (c.len_is === 'wingspan')) say(c.name + ': a wingspan in one place and a length in the other');
       if (c.from) from(c.name, c.from);
-      return { ...c, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null };
+      return { ...c, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null,
+        art: sc.sil && SIL[sc.sil] ? { by: SIL[sc.sil].by, lic: SIL[sc.sil].lic, licUrl: SIL[sc.sil].licUrl, of: SIL[sc.sil].of, level: SIL[sc.sil].level, img: SIL[sc.sil].img } : null };   // (whose outline it is, for its credit)
     });
     for (const sc of S.cast) if (!D.cast.some(c => c.name === sc.name)) say('the site lists ' + sc.name + ', which the diorama leaves out without saying so');
     const words = [D.caption, ...D.ground.flatMap(g => [g.says]), ...D.cast.map(c => c.says)].join(' ').toLowerCase();

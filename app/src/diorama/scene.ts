@@ -9,10 +9,11 @@ export type Status = 'documented' | 'inferred' | 'imagined';
 export type Zone = 'air' | 'bank' | 'edge' | 'sand' | 'water';
 export type GroundKind = 'water' | 'sandbank' | 'bar' | 'west' | 'east';
 export interface Part { id: string; from: string; says: string; look: string; centreline?: number[][]; width_m?: number[]; outline?: number[][]; at?: number[][]; tall_m?: number; crown_m?: number }
-export interface Cast { name: string; len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
-  sz?: { k: string; a: number; b?: number; m?: string } | null; basis?: { k: string; text: string } | null; sil?: string | null }
+export interface Cast { name: string; plan?: string; start?: number; len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
+  sz?: { k: string; a: number; b?: number; m?: string } | null; basis?: { k: string; text: string } | null; sil?: string | null;
+  art?: { by: string; lic: string; licUrl: string; of: string; level: 'own' | 'member' | 'relative'; img: string } | null }
 export interface Decision { says: string; status: Status; why: string; layer: string; refs: string[] }
-export interface Scene { id: string; site: string; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number };
+export interface Scene { id: string; site: string; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; turn_deg?: number;
   light: { from: string; sun_from: string; shadow: number }; ground: Part[]; never: string[]; cast: Cast[]; behaviour: { from: string; together: string; rules: string[] };
   decisions: Record<string, Decision>; refs: Record<string, { a: string; y: number; t: string; j: string; d: string }> }
 
@@ -28,6 +29,9 @@ const smooth = (pts: number[][], per: number, closed: boolean) => {
   if (!closed) out.push(pts[n - 1].slice()); return out; };
 const inside = (poly: number[][], x: number, y: number) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 
+// A point of the ground: its kind; `shore`, how far it is from the water's edge in metres (above 0 on land, below 0 in the water);
+// and which way the current runs past it, as a unit vector.
+export interface Spot { k: GroundKind; shore: number; fx: number; fy: number }
 export interface Lay {
   scene: Scene;
   mid: number[][];              // the river's middle line: [x, y, half width], every few metres, south to north
@@ -38,6 +42,7 @@ export interface Lay {
   near(x: number, y: number): { i: number; d: number; side: number; half: number; fx: number; fy: number };
   kind(x: number, y: number): GroundKind;
   wet(x: number, y: number): number;    // how far inside the water, in metres from its nearest edge (bank, island or bar); below 0 on land
+  at(x: number, y: number): Spot;       // everything a manner of drawing asks of a point, in one call
   status(partId: string): Status;
 }
 
@@ -53,19 +58,32 @@ export function lay(scene: Scene): Lay {
   const edgeD = (poly: number[][], x: number, y: number) => { let m = Infinity; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[j], b = poly[i], vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
   const kind = (x: number, y: number): GroundKind => { if (bank.length && inside(bank, x, y)) return 'sandbank'; if (bar.length && inside(bar, x, y)) return 'bar'; const n = near(x, y); return n.d < n.half ? 'water' : n.side > 0 ? 'east' : 'west'; };
   const wet = (x: number, y: number) => { const n = near(x, y), k = kind(x, y); if (k !== 'water') return -1; let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return d; };
+  // (the bar is joined to the east bank, so only the part of its outline that lies in the channel is a water's edge)
+  const barWet: number[][][] = []; for (let i = 0, j = bar.length - 1; i < bar.length; j = i++) { const a = bar[j], b = bar[i], n = near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); if (n.d < n.half - 0.5) barWet.push([a, b]); }
+  const segD = (segs: number[][][], x: number, y: number) => { let m = Infinity; for (const [a, b] of segs) { const vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
+  const at = (x: number, y: number): Spot => { const n = near(x, y), inBank = bank.length > 0 && inside(bank, x, y), inBar = !inBank && bar.length > 0 && inside(bar, x, y);
+    if (inBank) return { k: 'sandbank', shore: edgeD(bank, x, y), fx: n.fx, fy: n.fy };
+    if (inBar) return { k: 'bar', shore: barWet.length ? segD(barWet, x, y) : 99, fx: n.fx, fy: n.fy };
+    if (n.d < n.half) { let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return { k: 'water', shore: -d, fx: n.fx, fy: n.fy }; }
+    const p = mid[n.i], s = n.side > 0 ? 1 : -1, ex = p[0] + s * n.fy * p[2], ey = p[1] - s * n.fx * p[2];   // the point of this bank's line nearest
+    return { k: n.side > 0 ? 'east' : 'west', shore: bar.length && inside(bar, ex, ey) && barWet.length ? segD(barWet, x, y) : n.d - n.half, fx: n.fx, fy: n.fy }; };
   const from: Record<string, [number, number]> = { 'south-west': [0.7071, 0.7071], 'south-east': [-0.7071, 0.7071], west: [1, 0], south: [0, 1], east: [-1, 0], 'north-west': [0.7071, -0.7071], 'north-east': [-0.7071, -0.7071] };
   const s = from[scene.light.sun_from] || from['south-west'];
-  return { scene, mid, west, east, bank, bar, trees: part('conifers')?.at || [], logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet,
+  return { scene, mid, west, east, bank, bar, trees: part('conifers')?.at || [], logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
     status: id => scene.decisions[part(id)?.from || id]?.status || 'imagined' };
 }
 
 // Where an animal is at a clock time. Each keeps to its own ground on a slow closed loop round its home: a walker on its bank, a
-// swimmer in the channel, the hunter at the water's edge in the shallows, a flier in wide circles over anything. The loop is fitted
+// swimmer in the channel, the hunter at the water's edge in the shallows, a flier in wide circles over anything. A walker walks half
+// its round, stands a while and walks on (`rest`). Where on its round it is when the clock starts is the scene's to say (`start`, a
+// share of the round), else a fixed scramble's. The loop is fitted
 // once (`fit`): shrunk until every point of it lies on the right ground, so no clock time can put an animal where it could not be.
-export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean }
-export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; t0: number; alt: number; still: boolean; ok(x: number, y: number): boolean }
+export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean }
+export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; ok(x: number, y: number): boolean }
 
 const SPEED: Record<Zone, number> = { bank: 1.0, edge: 0.9, water: 0.5, sand: 0, air: 9 };   // metres a second: a slow walk; a drifting fish; a glide
+const WALK = 0.66;   // a walker walks half its round, stands a while, and walks on: the share of each half it spends walking
+const walks = (z: Zone) => z === 'bank' || z === 'edge';
 export function fit(L: Lay): Walk[] {
   const out: Walk[] = [];
   L.scene.cast.forEach((c, i) => { for (let k = 0; k < (c.n || 1); k++) {
@@ -75,8 +93,8 @@ export function fit(L: Lay): Walk[] {
       : z === 'edge' ? (x: number, y: number) => { const w = L.wet(x, y); return w > 0.5 && w < 14 && L.near(x, y).side > 0; }
       : z === 'sand' ? (x: number, y: number) => L.kind(x, y) === 'sandbank' : (x: number, y: number) => { const g = L.kind(x, y); return (g === 'east' || g === 'west') && L.near(x, y).d - L.near(x, y).half > len * 0.6; };
     // the loop: an ellipse, long along the river for swimmers and the hunter at the edge, rounder for walkers, wide circles for fliers
-    let a = z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 2.6 : z === 'water' ? Math.max(8, len * 3) : z === 'sand' ? 0 : len * (2.2 + hash(i, 4));
-    let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? Math.max(3, len * 0.9) : z === 'sand' ? 0 : len * (1.3 + 0.8 * hash(i, 5));
+    let a = z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? Math.max(8, len * 3) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
+    let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? Math.max(3, len * 0.9) : z === 'sand' ? 0 : len * (0.5 + 0.25 * hash(i, 5));
     const tilt = z === 'air' ? hash(i, 6) * TAU : z === 'bank' ? along + (hash(i, 7) - 0.5) * 1.2 : along;
     let px = cx, py = cy;
     if (z === 'edge') { // the middle of its beat is the nearest point of the east shallows, about 6 m into the water
@@ -84,14 +102,16 @@ export function fit(L: Lay): Walk[] {
     const on = (aa: number, bb: number) => { for (let s = 0; s < 48; s++) { const u = s / 48 * TAU, ex = aa * Math.cos(u), ey = bb * Math.sin(u); if (!ok(px + ex * Math.cos(tilt) - ey * Math.sin(tilt), py + ex * Math.sin(tilt) + ey * Math.cos(tilt))) return false; } return true; };
     let tries = 0; while (z !== 'air' && z !== 'sand' && !on(a, b) && tries++ < 40) { a *= 0.88; b *= 0.88; }
     const still = z === 'sand' || (z !== 'air' && !on(a, b)), round = TAU * Math.sqrt((a * a + b * b) / 2) || 1;
-    out.push({ c, k, i, cx: px, cy: py, a, b, tilt, period: still ? 1 : round / SPEED[z], t0: hash(i, k, 8), alt: z === 'air' ? 30 + 20 * hash(i, 9) : 0, still, ok });
+    out.push({ c, k, i, cx: px, cy: py, a, b, tilt, period: still ? 1 : round / SPEED[z] / (walks(z) ? WALK : 1), round, t0: k === 0 && c.start != null ? c.start : hash(i, k, 8), alt: z === 'air' ? 10 + 8 * hash(i, 9) : 0, still, ok });
   } });
   return out;
 }
 
 export function pose(w: Walk, t: number): Pose {
-  if (w.still) return { x: w.cx, y: w.cy, h: hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true };
-  const dirn = hash(w.i, w.k, 11) < 0.5 ? 1 : -1, u = (w.t0 + t / w.period) * TAU * dirn, ex = w.a * Math.cos(u), ey = w.b * Math.sin(u), ct = Math.cos(w.tilt), st = Math.sin(w.tilt);
-  const vx = -w.a * Math.sin(u) * dirn, vy = w.b * Math.cos(u) * dirn, stride = Math.max(0.6, w.c.len_m * 0.45);
-  return { x: w.cx + ex * ct - ey * st, y: w.cy + ex * st + ey * ct, h: Math.atan2(vx * st + vy * ct, vx * ct - vy * st), phase: t * SPEED[w.c.zone] / stride + w.t0, alt: w.alt, still: false };
+  if (w.still) return { x: w.cx, y: w.cy, h: hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true, rest: true };
+  const z = w.c.zone, stride = Math.max(0.6, w.c.len_m * 0.45); let turns = w.t0 + t / w.period, rest = false;
+  if (walks(z)) { const n = Math.floor(turns * 2), f = turns * 2 - n, g = Math.min(1, f / WALK); rest = f >= WALK; turns = (n + g * g * (3 - 2 * g)) / 2; }   // (it sets off and stops gently)
+  const dirn = hash(w.i, w.k, 11) < 0.5 ? 1 : -1, u = turns * TAU * dirn, ex = w.a * Math.cos(u), ey = w.b * Math.sin(u), ct = Math.cos(w.tilt), st = Math.sin(w.tilt);
+  const vx = -w.a * Math.sin(u) * dirn, vy = w.b * Math.cos(u) * dirn;
+  return { x: w.cx + ex * ct - ey * st, y: w.cy + ex * st + ey * ct, h: Math.atan2(vx * st + vy * ct, vx * ct - vy * st), phase: walks(z) ? turns * w.round / stride : t * SPEED[z] / stride + w.t0, alt: w.alt, still: false, rest };
 }

@@ -3,9 +3,33 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 20 Dec 2026, 13:50 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 03:20 UTC.
 
-## 20 Dec, 13:50 UTC: the diorama view's frame is on the branch (read this first)
+## 21 Dec, 03:20 UTC: the diorama is drawn in the manner of Evan's picture (read this first)
+
+**The direction now** (Evan, relayed 21 Dec 02:34 UTC from his other chat; his words: “the performance of the globe the way it's shown we should
+be doing the same process, but also more in depth of animal analysis interesting connections ways to show their relationship and how they live
+together in the world and how the world moved”): Before Us gets the same design-book process Groundwork got. In order, one stream at a time
+(he asked to use usage wisely), branch only, nothing live until he says:
+
+1. **Done here: the diorama in his picture's manner** (his design book's Style E). `app/src/diorama/draw.ts` is no longer a placeholder:
+   stroke-textured ground in cached tiles, a turned plan with an arrow for north, standing cut-outs of the site's PhyloPic outlines for the five
+   dinosaurs (`app/src/diorama/figures.ts`: tone, strokes, one bright line, a sheared shadow, the waterline for the wader), rests in the walkers'
+   rounds, a close first view (`open`), artists credited on each card. `CLAUDE.md` › The diorama says how it all fits. Checks: 33 in the two
+   diorama blocks of `app/scripts/check.cjs`, both devices, pass alone; `tools/eyeroll.mjs` passes and now reads a scene's words against the
+   guardrails. Pictures are taken with scratch scripts, not kept in the repo: open `#/diorama/kemkem` in `npm run dev`.
+2. **Next: a Before Us section of his design book** (the Claude Doc “Evan's design book”; a copy for agents on this branch as `docs/DESIGN.md`
+   with the rubric as `tools/look/rubric.json`): the bar for the globe, the atlas's styles, the dos and don'ts from his dated reactions, and
+   which judge checks apply.
+3. **Then: judge checks in the look eval** (the book's V1–V3, W1, B1, and V8 and X3 for the diorama), run before (the 16 Dec live build) and
+   after (the branch), one judge at a time, then climb what fails.
+4. **Then: animals together** — who ate whom, who shared a place and time, how the world moved under them. Research what the atlas already
+   holds first (food webs, family trees, site lists, the fossil database's digs), keep it on the evidence, label anything guessed, add evals.
+5. Still owed from before: the look, geography and share evals on the final build with a before/after report; `node tools/test.js` on the
+   final tree; the smooth-time work (`smooth-1`); the adversarial review of “The Earth, then”. More diorama sites (the Morrison, White Sands)
+   each need a brief and a scene file.
+
+## 20 Dec, 13:50 UTC: the diorama view's frame is on the branch
 
 On the branch since `5c40f1b` (pushed), all of it additive and not on the live site:
 

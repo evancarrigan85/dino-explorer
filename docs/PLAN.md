@@ -11,6 +11,20 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**21 Dec 2026: the diorama, in the manner of Evan's picture** (branch only, not on main or live). Evan, 20 Dec: “a bird's eye view of the
+ages … at different fossil sites first … so then they have an idea of the type of environment” · “It's like a diorama view”, and of a picture he
+sent (three long-necked dinosaurs on stroke-textured grass cut by deep blue channels): “Something about this art style speaks to me”. The Kem Kem
+rivers are the first site (`#/diorama/kemkem`, three ways in from the living globe). *What is drawn.* A true plan at one scale, turned 60° so the
+river crosses the page (an arrow says where north is), filled with short strokes of one size on the screen; the five dinosaurs stand on it as
+cut-outs of the site's own outlines by PhyloPic's artists (each credited on its card, and said to be a relative's where it is), in a muted tone
+with one bright line along head and neck; they walk, stand a while and walk on; the fish, the crocodile relative, the turtles and the pterosaurs are
+broad shapes drawn in code. It opens close: on a desktop the Spinosaurus is about a fifth of the picture's width, as his picture's animals were.
+*What it holds to.* Every part of the ground rests on a decision of the site's brief; the animals and lengths are the site's own list; the moment
+is imagined and the page says so; no colour is claimed; there is no grass (the plants at the water are leafy rosettes; the guardrails read the
+scene's words at its own time). *Checks*: 33 in check.cjs's two diorama blocks, both devices. *Not done*: the manner has not been judged against
+his design book's rubric yet (that is the next piece: a Before Us section of the book, then judge checks in the look eval); one site only (the
+Morrison and White Sands are next, each needs a brief and its outlines checked by eye); the swimmers are plain shapes; no sound, no day and night.
+
 **20 Dec 2026: the blind judges' phone list, P1–P10** (branch only, not on main or live). Four judges were shown phone pictures of the
 16 Dec live site and of the branch, unlabelled, and scored each out of 10 (6.05 → 7.07). Their faults became a list, fixed one at a time,
 each with a check: P1 the life list's dates whole and a key for its strip; P2 Layers as a sheet with the whole Earth above it; P3 the gold on

@@ -5,23 +5,30 @@
  "where": "south-east Morocco",
  "when": "about 100–95 million years ago",
  "t": 97,
- "about": "A fossil site seen from the sky, drawn in code from its reconstruction brief (content/briefs/kemkem.json): every part of the ground names the decision it rests on (from) and takes its status from it; every animal is one the site’s own papers list (tools/source/data_sites.js), at the length drawn there. Positions are laid out by hand, in metres, north up: x east, y north, from the middle. The build (app/scripts/export-content.mjs) stops if a part names no decision, a status differs from the brief's, or an animal or a size is not the site’s.",
+ "about": "A fossil site seen from the sky, drawn in code from its reconstruction brief (content/briefs/kemkem.json): every part of the ground names the decision it rests on (from) and takes its status from it; every animal is one the site’s own papers list (tools/source/data_sites.js), at the length drawn there. Positions are laid out by hand, in metres: x east, y north, from the middle. The build (app/scripts/export-content.mjs) stops if a part names no decision, a status differs from the brief's, or an animal or a size is not the site’s. Each animal names a broad kind of body (plan: app/src/diorama/figures.ts). An animal that stands (theropod, runner, sauropod, spinosaur) is drawn as a cut-out of the site’s own outline for it (a PhyloPic picture; the export adds its artist, licence and whose outline it is, and the card credits them), laid to the animal’s length, in this picture’s own colours: no fossil here keeps a colour. The others are broad shapes seen from above, drawn in code. home is the middle of an animal’s round; start (0 to 1) is where on that round the first of its kind is when the clock starts, chosen so the first view is composed; a walker walks half its round, stands a while and walks on. open is the first view: its middle (x, y), across_m the side in metres of a square of ground that takes as much room as the screen, and wide_m the most metres a narrow screen may have across its width (a phone comes closer by it). turn_deg turns the plan: north points that many degrees clockwise from straight up the page, so animals walking along a river that runs north are seen from the side; the arrow beside the scale bar is turned by the same. light.shadow is how far a shadow reaches for each metre of height.",
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: whether these animals lived side by side at one moment is not known.",
  "world_m": {
   "w": 480,
   "h": 480
  },
+ "open": {
+  "x": 45,
+  "y": -9.5,
+  "across_m": 62,
+  "wide_m": 48
+ },
+ "turn_deg": 60,
  "light": {
   "from": "light",
   "sun_from": "south-west",
-  "shadow": 1.2
+  "shadow": 0.7
  },
  "ground": [
   {
    "id": "river",
    "from": "river",
    "says": "A vast river system flowing north to a delta on the sea, in wide channels around big sandbanks that moved with every flood.",
-   "look": "broad, shallow, slow, brownish-green water; the current runs north (up)",
+   "look": "broad, shallow and slow; drawn deep blue, as water is from the sky (its real colour is not known); the current runs north (up)",
    "centreline": [
     [
      -40,
@@ -202,6 +209,18 @@
     [
      176,
      44
+    ],
+    [
+     76,
+     9
+    ],
+    [
+     98,
+     18
+    ],
+    [
+     104,
+     2
     ]
    ],
    "tall_m": 25,
@@ -247,18 +266,21 @@
  "cast": [
   {
    "name": "Spinosaurus",
+   "plan": "spinosaur",
    "len_m": 17,
    "zone": "edge",
    "home": [
-    14,
-    -22
+    19,
+    -24
    ],
+   "start": 0.11,
    "says": "A long, low hunter with a tall sail along its back and a deep, paddle-like tail, at the water’s edge: how much it swam is argued over.",
    "from_above": "long narrow snout, long low body, the sail seen edge-on as a thin ridge along the back whose SHADOW shows its shape, a deep tail",
    "from": "edge"
   },
   {
    "name": "Carcharodontosaurus",
+   "plan": "theropod",
    "len_m": 12.5,
    "zone": "bank",
    "home": [
@@ -269,16 +291,19 @@
   },
   {
    "name": "Deltadromeus",
+   "plan": "runner",
    "len_m": 8,
    "zone": "bank",
    "home": [
-    -124,
-    84
+    55,
+    -22
    ],
+   "start": 0.7,
    "says": "A slender, long-legged meat-eater."
   },
   {
    "name": "an abelisaurid",
+   "plan": "theropod",
    "len_m": 9,
    "zone": "bank",
    "home": [
@@ -289,16 +314,19 @@
   },
   {
    "name": "Rebbachisaurus",
+   "plan": "sauropod",
    "len_m": 14,
    "zone": "bank",
    "home": [
-    128,
-    112
+    55,
+    1
    ],
+   "start": 0.2,
    "says": "A long-necked plant-eater, one of very few plant-eaters found here."
   },
   {
    "name": "side-necked turtles",
+   "plan": "turtle",
    "len_m": 0.45,
    "zone": "sand",
    "home": [
@@ -310,6 +338,7 @@
   },
   {
    "name": "Elosuchus",
+   "plan": "croc",
    "len_m": 7.7,
    "zone": "water",
    "home": [
@@ -320,16 +349,19 @@
   },
   {
    "name": "Onchopristis",
+   "plan": "sawfish",
    "len_m": 3,
    "zone": "water",
    "home": [
-    2,
-    72
+    30,
+    -32
    ],
+   "start": 0,
    "says": "A large sawfish-like ray: its teeth are the commonest fossil here."
   },
   {
    "name": "Axelrodichthys",
+   "plan": "fish-stout",
    "len_m": 4,
    "zone": "water",
    "home": [
@@ -340,6 +372,7 @@
   },
   {
    "name": "Neoceratodus",
+   "plan": "fish-eel",
    "len_m": 1.3,
    "zone": "water",
    "home": [
@@ -350,6 +383,7 @@
   },
   {
    "name": "Obaichthys",
+   "plan": "fish-slender",
    "len_m": 1.5,
    "zone": "water",
    "home": [
@@ -360,6 +394,7 @@
   },
   {
    "name": "Alanqa",
+   "plan": "pterosaur",
    "len_m": 4,
    "zone": "air",
    "home": [
@@ -371,6 +406,7 @@
   },
   {
    "name": "Siroccopteryx",
+   "plan": "pterosaur",
    "len_m": 4,
    "zone": "air",
    "home": [

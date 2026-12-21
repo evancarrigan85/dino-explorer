@@ -813,6 +813,37 @@ builds, passes the checks and has been looked at.
   shift), `perf()` (frames drawn and skipped, builds and their steps, triangles, texture widths), `bench(n)` (n frames drawn and waited for),
   `scrub([t…])` (as a dragging hand asks), `go(t)`, `snapLight()` (a moving frame, drawn and read back), `cam()` (the camera's place). Headless Chromium draws it in software: give checks minutes, and never read its frame
   times as a phone's (`perf()` counts are what the checks hold).
+- **The diorama: a fossil site from above** (`app/src/Diorama.tsx`, `app/src/diorama/scene.ts`, `draw.ts`, `figures.ts`; `#/diorama/<id>[/at/<Ma>]`;
+  Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites first … so then they have an idea of the type of environment” ·
+  “It's like a diorama view”; and of a picture he sent, three long-necked dinosaurs on stroke-textured ground cut by deep blue channels: “Something
+  about this art style speaks to me” · “A path to a pixel feel but enough accuracy to make it useful”; **on the branch only until he says**): one
+  site at its own time, drawn in code (no image service), its animals moving by the clock. **The scene** is `content/dioramas/<id>.json` (first:
+  `kemkem`): parts of the ground in metres (x east, y north), each naming the decision of the site's reconstruction brief it rests on (`from`) and
+  taking its status from it; the site's own animals at the site's own lengths (`tools/source/data_sites.js`), each with a zone, a `home` (the middle
+  of its round), a broad kind of body (`plan`) and, where the first view is composed, a `start` (where on its round it is when the clock starts);
+  `open` (the first view: its middle, `across_m` the side of a square of ground that takes as much room as the screen, `wide_m` the most metres a
+  narrow screen has across it); `turn_deg` (north that many degrees clockwise from up the page, so a river that runs north crosses the page and
+  its walkers are seen from the side); `never` (what its brief rules out: no grass, palms or flowers in the Kem Kem). `export-content.mjs` stops on
+  a part with no decision, an animal or size that is not the site's, or a named thing the brief rules out, and adds each standing animal's outline
+  credit (`art`). **Where everything is** (`scene.ts`: `lay`, `fit`, `pose`): each animal has a closed round on its own ground (a swimmer in the
+  channel, a walker dry on a bank, the wader in the east shallows, fliers in wide circles); a walker walks half its round, stands a while and
+  walks on (`WALK`, `rest`); all a function of the clock and `hash`, never chance. **The manner** (`draw.ts`, his reference's): the ground is a
+  true plan at one scale filled with short strokes of a fixed size on the screen (made once into 256 px tiles at scales √2 apart, kept); two
+  sands, one green and one deep blue carry it; no outlines on the land, only soft shadows; the plants at the water's edge are leafy rosettes seen
+  from above, **never blades in a row: there was no grass**; anything tall is drawn standing up the page (`UP` 0.8 of its height) with its shadow
+  on the plan, and standing things are drawn in the order of their feet up the screen. **The animals** (`figures.ts`): the ones that stand (the
+  five dinosaurs) are cut-outs of the site's own PhyloPic outlines (`app/public/sil/`; CC0 or CC BY, the artist and licence on each card, and “a
+  relative’s” or “one member of the group” where the outline is not the animal's own), laid to the animal's length, turned over when it walks the
+  other way, in this picture's own muted tone with stroke texture; **the only bright colour** (`ACCENT`) is a line along head, neck and shoulders,
+  and the card says no fossil here keeps a colour; a wader is cut at the waterline; the swimmers, the turtles and the fliers are broad shapes seen
+  from above, drawn in code, and their cards say so. **The page**: a scale bar that follows the zoom with an arrow for north; drag, pinch, wheel,
+  + and −, arrow keys; a tap names an animal (its size, what was found, what is imagined, whose outline) or a part of the ground (what the rocks
+  show, with its papers); “How sure are we?” sorts every part under found in these rocks, worked out, imagined, and says how it is drawn;
+  less motion gives a still picture; Back is the living globe at the moment it came from. **Ways in** from the living globe: “See it from above →”
+  on the place's card, “Take me to…”, and a pill when the camera is close over the place (`OVER_DIST`, `OVER_COS`). Hooks `__diorama`: `ready()`,
+  `cuts()`, `view()`, `at(x, y)`, `ground(sx, sy)`, `cast(t)` (each animal's place, ground, round and where it is drawn), `set(t)`, `look`, `pan`,
+  `zoom`, `hash()`. check.cjs holds it in two blocks (“THE WAY INTO THE DIORAMA FROM THE GLOBE”, “THE DIORAMA”); `tools/eyeroll.mjs` reads the
+  scene's words against the guardrails at the scene's own time. A new site needs a brief, a scene file and its outlines checked by eye.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;
   its code is kept at the unlisted `#/site/<id>/3d`). New site paintings come from the brief alone (`paint.py scene-ref`, with an
