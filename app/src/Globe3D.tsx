@@ -22,7 +22,7 @@ import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM,
 import periodsJson from './content/periods.json';
 import { besideProbe, besideAll } from './GlobeBeside';
 import { SiteStory, siteAt, siteById } from './GlobeSite';
-import { GlobeDoor } from './GlobeDoor';
+import { SceneRow, sceneHref } from './GlobeDoor';
 import { PlaceStory, castOf, groupsOf, rowsOf, tiesOf, weatherSay, recordSay, standSay, castTitle, whereWords, siteName, castSize, edgeSay, landOf, SPOT_KM, type Cast, type CastRow } from './GlobePlace';
 import { Alongside, Meals, WebView, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, monoOf, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
@@ -95,7 +95,7 @@ const togRef: { current: { t: Together | null; w: Web[] | null } } = { current: 
 const placeRef: { current: Info | null } = { current: null };   // (the open place card, read by the test hook `place()`)   // (found alongside and the food webs, once fetched: read by the test hook)
 type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string } | { k: 'tree'; id: string; sel?: string } | { k: 'web'; id: string; sel?: string };
 // something to go to once its moment is built: a mark to turn to (by its name), an animal's site, a card to open, or a shared link's view
-interface Aim { t: number; text?: string; life?: Life; pick?: Pick; view?: number[] }
+interface Aim { t: number; dive?: Place; text?: string; life?: Life; pick?: Pick; view?: number[] }
 // a link to this moment (Evan, 15 Dec 2026: “shareable links”): #/globe3d/<million years ago>?v=<lat>,<lon>,<distance>[,<north's turn, degrees>]&town=<name>,<lat>,<lon>&open=<kind>:<id>&sure=<0–2>
 // (open=then: “The Earth, then”, the moment in words and figures)
 // — the time, where the globe is turned, the town followed and the card open; read once when the page opens, then the address keeps the time only
@@ -1192,7 +1192,7 @@ export function Globe3D() {
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState<false | true | HowId>(false), [ms, setMs] = useState<number | null>(null);
   const compassRef = useRef<HTMLButtonElement>(null);   // (its needle is turned by the frames themselves, not by React)
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
-    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; chosen: (key: string) => void; untap: () => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
+    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; chosen: (key: string) => void; untap: () => void; enter: (P: Place, href?: string) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
     aim: (A: Aim) => void; viewNow: () => number[]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void; compass: () => void; moved: (x: Life, tt: number) => Moves | null; placeToday: (lat: number, lon: number) => void; place: (x: Life, i: number) => [number, number, number] | null; retap: (lat: number, lon: number) => void } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [thenOpen, setThenOpen] = useState(false), [eng, setEng] = useState<ThenEngine | null>(null);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null), [together, setTogether] = useState<Together | null>(null), [webs, setWebs] = useState<Web[] | null>(null);
@@ -1213,6 +1213,7 @@ export function Globe3D() {
   //  it closes by its ✕, by Escape, or when a card takes its place)
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !laySheetNow() && !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
+  const sceneRef = useRef<(P: Place) => void>(() => {});
   const onLifeRef = useRef<(x: Life) => void>(() => {});
   const [sheetUp, setSheetUp] = useState(false);   // on a phone: an open card raised over the globe (otherwise it takes the time panel's place)
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
@@ -1516,7 +1517,7 @@ export function Globe3D() {
           e.addEventListener('click', () => { setInfo(null); setPick(null); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); onLifeRef.current(x); }); }
         else if (m.pick) { const dot = document.createElement('i'), nm = document.createElement('span'); nm.textContent = m.text; e.append(dot, nm); e.setAttribute('aria-label', m.text + ': what is known'); const pk = m.pick;
           if (m.col) dot.style.background = m.col; e.classList.toggle('named', !!m.named); e.classList.toggle('bigc', !!m.big);
-          e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); }); }
+          e.addEventListener('click', () => { if ('place' in pk && pk.place.dio) { sceneRef.current(pk.place); return; } setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); }); }
         else e.textContent = m.text;
         e.style.visibility = 'hidden'; overlay.appendChild(e);
         return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0, p0: m.p, cv: 0 }; });
@@ -2194,6 +2195,7 @@ export function Globe3D() {
     // sites, and open its card
     let aimNext: Aim | null = null;
     const doAim = () => { const A = aimNext; aimNext = null; if (!A || !cur) return;
+      if (A.dive) { const h = sceneHref(A.dive); if (!enter(A.dive, h)) location.hash = h; return; }
       if (A.view) { const [la, lo, d, ro] = A.view, D = Math.PI / 180; touched.v = true; controls.autoRotate = false; turn = null; controls.setRoll((ro || 0) * D);
         camera.position.set(Math.cos(la * D) * Math.cos(lo * D), Math.sin(la * D), -Math.cos(la * D) * Math.sin(lo * D)).multiplyScalar(Math.min(6, Math.max(1.15, d))); controls.update(); kick(600); }
       else if (A.life) { lifeSite(A.life, 0); return; }
@@ -2207,11 +2209,12 @@ export function Globe3D() {
     const beliefSel = (id: string | null) => { if (SEL.belief === id) return; SEL.belief = id; if (cur) { setMarks(cur); kick(300); } };
     // “Step into it”: the globe turns to the site where it lay at this moment and comes down close over it, then the site opens without a second
     // opening of its own (…/from-globe3d; its Back returns here), as from the drawn globe. Readers who ask for less motion go straight there.
-    const enter = (P: Place) => { if (!cur || reduceMotion() || !P.href.startsWith('#/site/')) return false;
+    // (`href`: a live scene, dived into the same way, faster)
+    const enter = (P: Place, href?: string) => { if (!cur || reduceMotion() || !(href || P.href.startsWith('#/site/'))) return false;
       const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), cur.t); if (!ll) return false;
       const v = vOf(ll[0], ll[1]).normalize(); touched.v = true; controls.autoRotate = false; controls.enabled = false; stepping = P.id;
-      turn = { a: camera.position.clone().normalize(), b: v, from: performance.now(), dur: 2100, d: camera.position.length(), d1: 1.22,
-        done: () => { setTimeout(() => { location.hash = P.href + '/from-globe3d'; }, 120); } };
+      turn = { a: camera.position.clone().normalize(), b: v, from: performance.now(), dur: href ? 1300 : 2100, d: camera.position.length(), d1: href ? 1.12 : 1.22,
+        done: () => { setTimeout(() => { location.hash = href || P.href + '/from-globe3d'; }, href ? 30 : 120); } };
       kick(2600); return true; };
     const ranges = (d: Ranges) => { RNG.d = d; RNG.key = ''; if (cur) setRange(cur); };
     const viewNow = (): number[] => { const p = camera.position, d = p.length(), ro = Math.round(controls.roll * 180 / Math.PI), v = [+(Math.asin(p.y / d) * 180 / Math.PI).toFixed(1), +(Math.atan2(-p.z, p.x) * 180 / Math.PI).toFixed(1), +d.toFixed(2)];
@@ -2511,19 +2514,25 @@ export function Globe3D() {
   // first; the hint goes at the first touch, key or wheel, for this visit (on a phone the line goes with it, so the Earth keeps the screen)
   const [fresh, setFresh] = useState(true);
   const [over, setOver] = useState<Place | null>(null);   // close over a place that has a diorama: the page offers the view from above
-  useEffect(() => { if (!fresh) return; const off = (e: Event) => { if (!(e.target instanceof Element && e.target.closest('.g3-door'))) setFresh(false); }, o = { capture: true, passive: true };   // (a press on the front door is a choice, not a dismissal: its own tap closes it)
+  useEffect(() => { if (!fresh) return; const off = (e: Event) => { if (!(e.target instanceof Element && e.target.closest('.scenes'))) setFresh(false); }, o = { capture: true, passive: true };   // (a press on the front door is a choice, not a dismissal: its own tap closes it)
     addEventListener('pointerdown', off, o); addEventListener('keydown', off, o); addEventListener('wheel', off, o);
     return () => { removeEventListener('pointerdown', off, o); removeEventListener('keydown', off, o); removeEventListener('wheel', off, o); }; }, [fresh]);
   useEffect(() => { if (findOpen && !hist) loadHist().then(d => { if (d) setHist(d); }); }, [findOpen, hist]);
   useEffect(() => { if (findOpen && !webs) loadWebs().then(setWebs).catch(() => { /* the box works without them */ }); }, [findOpen, webs]);
   useEffect(() => { const f = (e: KeyboardEvent) => { const el = e.target as HTMLElement; if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.isContentEditable) { e.preventDefault(); setFindOpen(true); } };
     addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
-  const goTo = (v: number, A?: { text?: string; life?: Life; pick?: Pick }, layer?: keyof Layers) => {
+  const goTo = (v: number, A?: { text?: string; life?: Life; pick?: Pick; dive?: Place }, layer?: keyof Layers) => {
     if (playing) togglePlay(); liveRef.current = false;
     if (A || layer) { setInfo(null); setPick(null); setLv([]); setTownAsk(false); setAbout(false); setThenOpen(false); }   // (a time alone keeps what is open, as the moments always did: a card follows the time)
     if (layer) setLayers(l => l[layer] ? l : { ...l, [layer]: true });
     const r = roundT(v); if (A) api.current?.aim({ t: r, ...A }); setT(r); };
   const goRef = useRef(goTo); goRef.current = goTo;
+  // straight into a live scene (GlobeDoor.tsx): the globe goes to its moment, comes down over its ground, and the scene opens. No card between. If the
+  // moment takes too long to build, or less motion is asked for, the scene opens at once
+  const [diving, setDiving] = useState(false), diveT = useRef(0); useEffect(() => () => clearTimeout(diveT.current), []);
+  const diveTo = (P: Place) => { const h = sceneHref(P); setFresh(false); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.hash = h; return; }
+    setDiving(true); goTo(P.t, { dive: P }); const at = location.hash; clearTimeout(diveT.current); diveT.current = window.setTimeout(() => { if (location.hash === at || location.hash.startsWith('#/globe3d') || !location.hash) location.hash = h; }, 3200); };
+  sceneRef.current = diveTo;
   // a shared link: applied once, when the first moment is built and the cards it names can be found (the animals and recorded history are fetched)
   const shared = useRef<Shared | null>(readShare(location.hash)), [shareTick, setShareTick] = useState(0);
   useEffect(() => { const S = shared.current; if (!S || status) return;
@@ -2670,7 +2679,7 @@ export function Globe3D() {
       {layMore && more.map(row)}
       {/* (a faith's ring, a route and a great work are drawn only where they can be named: said here, so a switch that is on never shows nothing unexplained) */}
       {layMore && t <= HIST_T && <p className="g3-laynote">Faiths, trade routes and great works are drawn once the Earth is big enough on your screen to name them: come closer to see them.</p>}</div>; };
-  return <div className={'g3' + (carded ? ' carded' : '') + (carded && sheetUp ? ' sheet-up' : '') + (findOpen ? ' finding' : '') + (fresh ? ' fresh' : '')}>
+  return <div className={'g3' + (carded ? ' carded' : '') + (carded && sheetUp ? ' sheet-up' : '') + (findOpen ? ' finding' : '') + (fresh ? ' fresh' : '') + (diving ? ' diving' : '')}>
     <div ref={host} className="g3-host" />
     <header className="g3-head">
       <nav className="g3-views" aria-label="Other views"><button className="g3-findbtn" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)" aria-expanded={findOpen}>
@@ -2697,9 +2706,10 @@ export function Globe3D() {
     {shareMsg && <div className="g3-toast" role="status">{shareMsg}</div>}
     {banner && <div className="g3-banner" role="note"><b>{banner[0]}</b><span>{banner[1]}</span></div>}
     {/* a first visit's words, above the time panel: what this is, and what to try first; gone at the first touch, key or wheel */}
-    <div className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span> <GlobeDoor onGo={id => { setFresh(false); const P = PLACES.find(q => q.id === id); if (P) goTo(P.t, { text: P.title.replace(/^The [A-Z][a-z]+: /, ''), pick: { place: P } }, 'places'); }} /> <span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></div>
+    <div className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span><span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></div>
     {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it from above →</b></a>}
     <nav className="g3-time">
+      <SceneRow t={t} onGo={id => { const P = PLACES.find(q => q.id === id); if (!P) return false; sceneRef.current(P); return true; }} />
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}
         words={sureWords(sure, { t, deep: !!stats?.deep, today: t <= 0.0001, iceAge: t >= 0.01 && t <= 2.6, finds: stats && !stats.deep ? stats.finds : null,

@@ -1,13 +1,21 @@
-// The front door (Evan's brief, 21 Dec 2026: “On opening, a few famous sites one tap away, before layers or timeline controls, with the globe
-// turning to each”). A row of the famous places that have a story, oldest first, each a small still piece of its own view from above, drawn in
-// code. A tap turns the globe to the place's moment and opens its card. It stands in the first visit's panel and goes with it; the same places
-// are in “Take me to…”.
+// The live scenes, one tap away (Evan, 21 Dec 2026: “We need easy one tap access to all the nearby live scenes, right now too convoluted” ·
+// “don't need the place card, just zoom to the scene”). One row, oldest first like the timeline, each a small still piece of its own scene. It
+// stands over the timeline on the globe and at the foot of every scene, and slides so the scene nearest the moment shown is in the middle.
+// A tap goes into the scene itself; the place's story is one tap from there.
+import { useEffect, useRef } from 'react';
 import sitesJson from './content/sites.json';
 import type { Site } from './types';
 import { DioramaStrip } from './DioramaStrip';
 
 export const DOORS = (sitesJson as unknown as Site[]).filter(s => s.story && s.dio).sort((a, b) => b.t - a.t);
-export function GlobeDoor({ onGo }: { onGo: (id: string) => void }) {
-  return <ul className="g3-door" aria-label="Famous places, oldest first">{DOORS.map(s => <li key={s.id}>
-    <button data-place={s.id} aria-label={s.name + ', ' + s.t + ' million years ago'} onClick={() => onGo(s.id)}><DioramaStrip id={s.id} label="" still /><b>{s.story!.short || s.name.replace(/^The /, '')}</b><span>{s.t} million</span></button></li>)}</ul>;
+export const sceneHref = (s: { id: string; t: number }) => '#/diorama/' + s.id + '/at/' + s.t;
+const far = (a: number, b: number) => Math.abs(Math.log(Math.max(a, 0.01) / Math.max(b, 0.01)));
+export function SceneRow({ t, here, onGo }: { t: number; here?: string; onGo?: (id: string) => boolean }) {
+  const ul = useRef<HTMLUListElement>(null), next = DOORS.reduce((a, s) => far(s.t, t) < far(a.t, t) ? s : a, DOORS[0]).id;
+  useEffect(() => { const u = ul.current, li = u?.querySelector<HTMLElement>('[data-place="' + next + '"]')?.parentElement; if (!u || !li) return;
+    u.scrollTo({ left: li.offsetLeft - (u.clientWidth - li.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, [next]);
+  return <nav className="scenes" aria-label="Live scenes, oldest first"><b className="scenes-t">Live scenes</b><ul ref={ul}>{DOORS.map(s => <li key={s.id}>
+    <a data-place={s.id} href={sceneHref(s)} className={s.id === next ? 'near' : ''} aria-current={s.id === here ? 'page' : undefined} aria-label={'Go into the scene: ' + s.name + ', ' + s.t + ' million years ago'}
+      onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (onGo && onGo(s.id)) e.preventDefault(); }}>
+      <DioramaStrip id={s.id} label="" still /><b>{(s.story!.short || s.name).replace(/^The /, '')}</b><span>{s.t} million</span></a></li>)}</ul></nav>;
 }

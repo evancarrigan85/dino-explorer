@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { lay, fit, pose, type Scene, type Cast, type Part, type Status } from './diorama/scene';
 import { mood } from './diorama/weather';
 import { duneAt } from './diorama/lands';
+import { SceneRow } from './GlobeDoor';
 import { paint, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { loadCuts, isCut, seenThrough } from './diorama/figures';
 import { Badge } from './Evidence';
@@ -139,7 +140,8 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       <div className="dio-scale" aria-label={'Scale: this bar is ' + bar.m + ' metres. ' + (scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.m} m</span><span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>
         <span className="dio-zoom"><button onClick={() => zoomRef.current(1 / 1.6)} aria-label="Move further away">−</button><button onClick={() => zoomRef.current(1.6)} aria-label="Come closer">+</button></span></div>
       {landSay && <p className="dio-land" aria-live="off">{landSay}</p>}
-      <p className="dio-cap">{scene.caption} <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
+      <SceneRow t={scene.t} here={scene.id} />
+      <p className="dio-cap">A sketch drawn in code. The moment is imagined. <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
     </footer>
     {pick && pick.kind === 'animal' && <aside className="dio-card" aria-live="polite">
       <button className="x" aria-label="Close" onClick={() => setPick(null)}>×</button>
@@ -165,6 +167,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     {sure && <aside className="dio-card dio-sure" aria-live="polite">
       <button className="x" aria-label="Close" onClick={() => setSure(false)}>×</button>
       <h2>How sure are we?</h2>
+      <p>{scene.caption}</p>
       {(['documented', 'inferred', 'imagined'] as Status[]).map(s => <section key={s}>
         <h3><Badge s={s} /> {SURE[s]}</h3>
         <ul>{byStatus(s).map(g => <li key={g.id}>{g.says}</li>)}

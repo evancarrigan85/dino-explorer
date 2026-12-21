@@ -952,13 +952,19 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 .g3-hint .g3-intro { display: block; margin-bottom: 2px; font: 15px/1.35 Georgia, 'Times New Roman', serif; color: #fff4dc; }
 .g3-hint .g3-try { display: block; }
 /* the front door (GlobeDoor.tsx): famous places as small pieces of their own ground */
-.g3-door { display: flex; gap: 8px; justify-content: center; list-style: none; margin: 8px 0 8px; padding: 0; }
-.g3-door li { flex: 0 1 118px; min-width: 0; }
-.g3-door button { display: block; width: 100%; padding: 0 0 4px; border: 1px solid rgba(214, 170, 92, 0.4); border-radius: 12px; overflow: hidden; background: rgba(20, 26, 36, 0.96); color: #fff4dc; text-align: center; cursor: pointer; pointer-events: auto; }
-.g3-door button:hover, .g3-door button:focus-visible { border-color: #f0c878; }
-.g3-door canvas { display: block; width: 100%; height: 54px; }
-.g3-door b { display: block; margin-top: 5px; font: 600 13px/1.2 system-ui, sans-serif; }
-.g3-door span { display: block; font: 12px/1.25 system-ui, sans-serif; color: rgba(242, 234, 216, 0.78); }
+/* the row of live scenes (GlobeDoor.tsx): over the timeline on the globe, and at the foot of every scene */
+.scenes { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; pointer-events: auto; }
+.scenes-t { flex: none; width: 42px; font: 600 12px/1.2 system-ui, sans-serif; color: #dcb56c; }
+.scenes ul { flex: 1; min-width: 0; display: flex; gap: 7px; margin: 0; padding: 2px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; position: relative; }
+.scenes ul::-webkit-scrollbar { display: none; }
+.scenes li { flex: 0 0 88px; margin: 0; } .scenes li:first-child { margin-left: auto; } .scenes li:last-child { margin-right: auto; }
+.scenes a { display: block; padding-bottom: 4px; border: 1px solid rgba(214, 170, 92, 0.35); border-radius: 10px; overflow: hidden; background: rgba(20, 26, 36, 0.94); color: #fff4dc; text-align: center; text-decoration: none; }
+.scenes a:hover, .scenes a:focus-visible, .scenes a.near { border-color: #f0c878; } .scenes a[aria-current] { border-color: #f0c878; box-shadow: 0 0 0 1px #f0c878; }
+.scenes canvas { display: block; width: 100%; height: 42px; background: #26323a; }
+.scenes a b { display: block; margin: 3px 3px 0; font: 600 12px/1.2 system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scenes a span { display: block; font: 12px/1.2 system-ui, sans-serif; color: rgba(242, 234, 216, 0.78); }
+.g3.diving .g3-mk, .g3.diving .g3-hint, .g3.diving .g3-over { opacity: 0; transition: opacity .25s; }
+.dio.carded .scenes { display: none; }
 .g3:not(.fresh) .g3-hint, .g3.carded .g3-hint, .g3.finding .g3-hint { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 @media (prefers-reduced-motion: reduce) { .g3-hint, .g3:not(.fresh) .g3-hint { transition: none; } }
 @media (max-width: 600px) { .g3-hint { border-radius: 14px; padding: 7px 12px 8px; } .g3-hint .g3-intro { font-size: 14.5px; } }
