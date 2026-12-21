@@ -34,6 +34,25 @@ const briefOf = id => {
   const short = a => (a || []).length > 2 ? a[0] + ' et al.' : (a || []).join(' & ');
   return { ...B, refs: Object.fromEntries([...keys].map(k => [k, { a: short(refs[k].authors), y: refs[k].year, t: refs[k].title, j: refs[k].journal, d: refs[k].doi }])) };
 };
+// a place as one complete thought (content/stories/; Evan, 21 Dec 2026): what its card says first, who leads, who ate whom there. The animals
+// are the site's own list, never a second one; the story only points into it
+const paperOf = k => { const r = refs[k]; return r && { key: k, a: r.authors[0], b: r.authors.length === 2 ? r.authors[1] : undefined, n: r.authors.length, y: r.year, t: r.title, j: r.journal, d: r.doi }; };
+const storyOf = s => {
+  const f = path.join(ROOT, 'content', 'stories', s.id + '.json'); if (!fs.existsSync(f)) return null;
+  const S = JSON.parse(fs.readFileSync(f, 'utf8')), B = briefOf(s.id), dec = new Set(B ? Object.values(B.layers).flat().map(d => d.id) : []), bad = [], has = n => s.cast.some(c => c.name === n);
+  const words = S.say.split(/\s+/).length; if (words > 60) bad.push('its opening is ' + words + ' words, 60 at most');
+  if (/\d\s*°|latitude|longitude/i.test(S.say)) bad.push('its opening gives coordinates');
+  if (!(s.t <= S.from && s.t >= S.to)) bad.push('the site’s moment is outside its ages');
+  for (const k of [...S.rests, S.ground.from]) if (!dec.has(k)) bad.push('no decision “' + k + '” in the brief');
+  if (S.lead.length > 5) bad.push('more than five animals lead');
+  for (const l of S.lead) if (!has(l.name)) bad.push(l.name + ' leads but is not in the site’s list');
+  for (const l of [...S.lead, S.tie]) { if (!['documented', 'inferred', 'imagined'].includes(l.status)) bad.push('no status: ' + (l.name || 'the tie')); if (!l.refs.length) bad.push('no paper: ' + (l.name || 'the tie')); }
+  for (const k of [...S.lead, S.tie, S.web].flatMap(l => l.refs)) if (!refs[k]) bad.push('no verified paper ' + k);
+  const named = Object.values(S.web.nodes).map(n => n[3] || n[0]);
+  for (const c of s.cast) if (!named.includes(c.name)) bad.push('its food web leaves out ' + c.name);
+  if (bad.length) { console.error('PROBLEMS: the story of ' + s.id + ': ' + bad.join('; ')); process.exit(1); }
+  const { web, about, ...rest } = S; return { ...rest, papers: Object.fromEntries([...new Set([...S.lead, S.tie].flatMap(l => l.refs))].map(k => [k, paperOf(k)])) };
+};
 const sites = SITE_SCENES.map(s => {
   const sil = {};
   for (const c of s.cast) if (c.sil && SIL[c.sil]) {
@@ -78,7 +97,7 @@ const sites = SITE_SCENES.map(s => {
   // where the fossils of the painting's animals were found (tools/build_site_finds.py) and this atlas's map of the region
   const fj = path.join(ROOT, 'content', 'sitefinds', s.id + '.json'), finds = fs.existsSync(fj) ? JSON.parse(fs.readFileSync(fj, 'utf8')) : null;
   if (finds) { const bad = Object.keys(finds.cast).filter(n => !s.cast.some(c => c.name === n)); if (bad.length) { console.error('PROBLEMS: sitefinds/' + s.id + ' names animals not in the scene: ' + bad.join(', ')); process.exit(1); } }
-  return { ...s, dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
+  return { ...s, story: storyOf(s), dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
 });
 fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
 
@@ -347,7 +366,13 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   {
     const { FOODWEBS } = require(path.join(SRC, 'data_foodweb.js')), pers = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')), wp = [];
     const byName = new Map(life.map(x => [x.n, x])), webs = [];
-    for (const [pid, w] of Object.entries(FOODWEBS)) { const per = pers.find(q => q.id === pid); if (!per) { wp.push(pid + ': no such period'); continue; }
+    // (a site's own food web, from its story, goes among them by its time; a node there may name a site's animal that has no card yet)
+    const all = Object.entries(FOODWEBS).map(([pid, w]) => ({ pid, w, per: pers.find(q => q.id === pid) }));
+    for (const s of SITE_SCENES) { const f = path.join(ROOT, 'content', 'stories', s.id + '.json'); if (!fs.existsSync(f)) continue; const S = JSON.parse(fs.readFileSync(f, 'utf8')), big = pers.find(q => s.t <= q.start && s.t >= q.end);
+      const nodes = Object.fromEntries(Object.entries(S.web.nodes).map(([k, [n, e, tier, who]]) => [k, [n, e, tier, byName.has(who || n) ? who || n : undefined]]));
+      const it = { pid: s.id, w: { ...S.web, nodes }, per: { name: big.name, start: S.from, end: S.to }, at: s.t, site: s.id }, i = all.findIndex(q => q.per && q.per.id && (q.per.start + q.per.end) / 2 < s.t && q.pid !== big.id);
+      const own = all.findIndex(q => q.pid === big.id); all.splice(own >= 0 ? own : i, 0, it); }
+    for (const { pid, w, per, at: fixedAt, site } of all) { if (!per) { wp.push(pid + ': no such period'); continue; }
       const nodes = Object.entries(w.nodes).map(([k, [n, e, tier, card]]) => { const x = card ? byName.get(card) : null; if (card && !x) wp.push(pid + ': no card “' + card + '”');
         if (!(tier >= 0 && tier <= 3)) wp.push(pid + ': ' + n + ' has no tier'); return { k, n, e, tier, ...(x ? { id: x.id } : {}) }; });
       const has = new Set(nodes.map(n => n.k)), tierOf = Object.fromEntries(nodes.map(n => [n.k, n.tier]));
@@ -363,7 +388,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       for (const n of nodes) if (n.id) { const x = life.find(q => q.id === n.id); if (!(Math.min(x.t[0], per.start) - Math.max(x.t[1], per.end) > 0)) wp.push(pid + ': ' + x.n + ' did not live in the ' + per.name); }
       const mids = nodes.filter(n => n.id).map(n => { const x = life.find(q => q.id === n.id); return Math.min(per.start, Math.max(per.end, (x.t[0] + x.t[1]) / 2)); }).sort((p, q) => p - q);
       const m = mids.length ? mids[mids.length >> 1] : (per.start + per.end) / 2, at = m >= 10 ? Math.round(m) : m >= 1 ? +m.toFixed(1) : +m.toFixed(4);
-      webs.push({ id: pid, period: per.name, from: per.start, to: per.end, at, title: w.title, where: w.where, note: w.note, nodes, links, papers: papers('f:' + pid) }); }
+      webs.push({ id: pid, period: per.name, from: per.start, to: per.end, at: fixedAt ?? at, title: w.title, where: w.where, note: w.note, nodes, links, papers: site ? w.refs.map(paperOf) : papers('f:' + pid), ...(site ? { site, unknown: w.unknown } : {}) }); }
     if (wp.length) { console.error('PROBLEMS: food webs: ' + wp.join('; ')); process.exit(1); }
     const ws = JSON.stringify(webs); fs.writeFileSync(path.join(PUB, 'data', 'foodwebs.json'), ws);
     const nl = webs.reduce((s, w) => s + w.links.length, 0), np = webs.reduce((s, w) => s + w.links.filter(l => l[2]).length, 0), bare = webs.filter(w => !w.papers.length).map(w => w.period);
@@ -385,6 +410,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
 // stops the build. Fetched by the app when a diorama opens (app/public/data/dioramas.json), not bundled.
 {
   const dir = path.join(ROOT, 'content', 'dioramas'), list = [], bad = [];
+  const lifeId = new Map(JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'life.json'), 'utf8')).map(x => [x.n, x.id]));   // (an animal with a card of its own links to it)
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort() : []) {
     const D = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), S = SITE_SCENES.find(s => s.id === D.site), B = briefOf(D.site), say = m => bad.push(D.id + ': ' + m);
     if (!S) { say('no site scene ' + D.site + ' in tools/source/data_sites.js'); continue; }
@@ -401,7 +427,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       if (sc.zone !== c.zone) say(c.name + ' is in “' + c.zone + '” here and “' + sc.zone + '” in the site scene');
       if (((sc.sz || {}).m === 'wingspan') !== (c.len_is === 'wingspan')) say(c.name + ': a wingspan in one place and a length in the other');
       if (c.from) from(c.name, c.from);
-      return { ...c, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null,
+      return { ...c, card: lifeId.get(c.name) || null, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null,
         art: sc.sil && SIL[sc.sil] ? { by: SIL[sc.sil].by, lic: SIL[sc.sil].lic, licUrl: SIL[sc.sil].licUrl, of: SIL[sc.sil].of, level: SIL[sc.sil].level, img: SIL[sc.sil].img } : null };   // (whose outline it is, for its credit)
     });
     for (const sc of S.cast) if (!D.cast.some(c => c.name === sc.name)) say('the site lists ' + sc.name + ', which the diorama leaves out without saying so');
