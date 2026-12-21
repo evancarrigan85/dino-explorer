@@ -3,9 +3,20 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, the place card (see the first section).
+Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, the evals on the final build (see the first section).
 
-## 21 Dec, later: a place, told whole; and the judge's climb (read this first)
+## 21 Dec, evening: the checks and evals on the final build (read this first)
+
+- **Checked, on the place card's build** (647dd1f): the whole `node scripts/check.cjs`, 590 passed, 1 failed, the one a check's own timing
+  (it read a phone's time panel at the instant its 0.2 s fade ends; it waits past it now); `node tools/test.js`, **435 passed, 0 failed**.
+- **The look eval, run alone**: 85.45 against the baseline's 84.57. It found one real fault, a name standing faint at the Earth's rim
+  (“Siberian Traps” at 252 Ma). Fixed in the commit after 647dd1f: at rest a mark is whole or not there, and an eruption's name lies wholly
+  on the Earth. The other measures that read worse are changes made on purpose (more names find room; a bigger Earth on a phone; the eased
+  wash and plant map); `docs/PLAN.md` › 21 Dec 2026, later lists each.
+- **Replies sent** to Evan's other chat about the place card (what it says, its checks, the leads and what Crossref lists).
+- **Run evals alone, one at a time.** Nothing else on the machine while one runs.
+
+## 21 Dec, later: a place, told whole; and the judge's climb
 
 - **Built, on the branch** (commit af779d1 and the one after it): the place card on the living globe tells a place as one thought — what the
   rocks there hold, which fossil sites stand in, who lived there grouped by how each lived, how they lived together — and keeps every

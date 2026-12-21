@@ -11,6 +11,20 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**21 Dec 2026, later: the evals on the final build, and what the look eval found** (branch only). The whole app check on the place card's
+build: 590 passed, 1 failed, and the one was the check's own (a phone's time panel goes hidden 0.2 s after the Layers sheet opens, and the check
+read it after exactly 200 ms; it waits 600 ms now); the classic page's suite 435 passed, 0 failed. *The look eval, run alone:* 85.45 against the
+baseline's 84.57, with single measures reading worse. Looked at one by one: (1) **a real fault**: in the plain view of 252 million years ago
+“Siberian Traps” stood at a tenth of its ink at the Earth's rim, its name out over the stars, and on a phone's Today a faint roundel sat on the
+rim. Fixed: at rest a mark is whole or not there, and an eruption's name lies wholly on the Earth in any view (`CLAUDE.md` › At rest a mark is
+whole or not there). (2) *On purpose, so blessed after looking:* more names lettered in recorded history (a name finds room: 17 → 23 over Rome,
+none on another); a phone's Earth is bigger since the judges' phone list (0.226 → 0.276 of the screen), so the same land spreads over more
+pixels and reads a little less sharp per pixel, and a card's shadow touches the Earth's foot (6% of the disc); the sea-at-times wash and the Ice
+Age's plant map were eased on purpose, which the sharpness measure counts as less edge. (3) *Not changed:* a land's name over pale ground
+(“LAURASIA”) stands at 4.2 to 1 against the 4.5 the measure asks; it reads well to the eye, and a heavier halo smudges it.
+*Still open:* in the plain view of 252 Ma the moment's line says the Siberian Traps are erupting while the Earth, as it stands, has them at the
+far rim, so they are not drawn until it turns; a plain moment could turn a little towards the event its line names (only named moments do now).
+
 **21 Dec 2026: a place, told whole** (branch only, not on main or live). Evan, relayed from his other chat, pasted a write-up of eastern Canada
 50 to 40 million years ago — it began with the place and the time, said plainly that Atlantic Canada has almost no land fossils of that age and
 that Ellesmere Island and the rest of North America stand in, then gave the cast by how each lived (the top land hunters, the ambush hunters in

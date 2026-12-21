@@ -703,6 +703,15 @@ builds, passes the checks and has been looked at.
   `Mark.tw` the name's own width, `cv` which way): the Great Pyramid of Giza beside Alexandria's crowd. The Layers panel says, in recorded
   history, that faiths, trade routes and great works are drawn once the Earth is big enough to name them (`.g3-laynote`). `shown()` adds `side`
   (0 beside, 1 under, 2 over), `moved`, and for a name under or over its dot the two boxes `dot` and `nb`.
+  **At rest a mark is whole or not there** (the look eval, run alone, 21 Dec 2026: in the plain view of 252 Ma “Siberian Traps” stood at a
+  tenth of its ink at the Earth's rim, its name out over the stars; a mark caught in the narrow band where names fade in could be neither read
+  nor ignored): in a full names pass with nothing moving (`!moving` in `placeMarks`), a mark under half its ink (`opOf` < 10 twentieths, from
+  how far it faces the reader and how near its dot is to the Earth's edge) is not placed, and every other is drawn whole; while the Earth turns
+  a mark still fades through the band, and the pass that follows the turn settles it. **An eruption's or impact's name lies wholly on the
+  Earth in any view** (a name can cross the edge from well inside the rim: on a phone's Earth a dot a tenth of the way in is 17 px from it):
+  beside its dot, towards the Earth's middle first at the rim, else on its other side, else under or over it; with no such place the mark
+  waits, dot and name together, until the Earth has turned (rule 5: no glow without its name). `shown()` gives each mark's `op`; the check
+  holds both in twenty-one views of three moments on both devices.
   **Three faults of the drawing itself**, each with its check there: the **wash of the sea at times** ended on one point of its canvas, so it
   stood as straight-edged blocks: the engine now eases it to about a degree before masking it by land (`REACH_SOFT` 360 in `globeCoastJob`:
   halved down and drawn back, no `ctx.filter`, which Safari lacks), and the shader lets its drawn edge wander with the painted grain (`rw`;
