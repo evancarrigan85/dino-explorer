@@ -52,6 +52,10 @@ export const best = (a: Life, b: Life) => (b.pn || 0) - (a.pn || 0) || a.n.local
 export const pathOf = (x: Life) => x.c.split(' › ');
 
 /** an animal's picture: its PhyloPic silhouette (a mask, so it takes the page's colour), or its emoji */
+// a pin's letters where an animal has no outline (the classic view's `monogram`): the first letter of its name; for the human family the
+// letters of its genus, as the books' tables abbreviate them. A colour emoji among the white outlines read as another manner of pin.
+const HOM_MARK: Record<string, string> = { Homo: 'H', Australopithecus: 'Au', Paranthropus: 'P', Ardipithecus: 'Ar', Sahelanthropus: 'S', Orrorin: 'O', Kenyanthropus: 'K', Humans: 'H' };
+export const monoOf = (x: Life) => { const g = x.n.replace(/^[^A-Za-z]+/, '').split(/[\s(]/)[0] || '?'; return x.g === 'hominin' ? HOM_MARK[g] || g.charAt(0).toUpperCase() : g.charAt(0).toUpperCase(); };
 export function Sil({ x, size, className }: { x: Life; size: number; className?: string }) {
   if (!x.p) return <span className={'lf-sil lf-emoji ' + (className || '')} style={{ width: size, height: size, fontSize: size * 0.72 }} role="img" aria-label={x.n}>{x.e}</span>;
   const [k, , w, h] = x.p, sc = size / Math.max(w, h), u = silUrl(k);

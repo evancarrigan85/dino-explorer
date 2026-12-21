@@ -1,0 +1,1238 @@
+{
+ "before": {
+  "desktop/globe-first": {
+   "hash": "94909388978456a4afe02d822d922d82ad80be44f6c0fb48bd90d328d390f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A globe is the natural way to show where North America lay 66 million years ago, and the one marked event, the ring lettered ‘Chicxulub impact’ off Yucatán, gives the opening screen its reason."
+    },
+    "V2": {
+     "pass": true,
+     "why": "North America’s coast is a crisp ink line with pale shelves and fine waterlines and no name lies on another; the straight-edged turquoise wash with squiggles across the middle of the continent is the one rough patch."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Each thing has a job: the list at the left jumps to named moments (‘The asteroid, 66 million years ago’), the five buttons under the timeline say what they open, and the one ring on the globe is named."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The line under the title reads ‘About 16 °C, 1° warmer than today · seas over 21% of the continents’ and every moment in the list carries its date in words."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The two animals named, Champsosaurus and Triceratops, both belong at 66 million years ago and nothing later is named."
+    },
+    "T3": {
+     "pass": true,
+     "why": "The only ring on the globe is lettered ‘Chicxulub impact’ beside it."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The title says ‘66 million years ago, Cretaceous’, the Earth shows North America with the impact named, and the list of moments or the ▶ on the timeline is an obvious next thing to try."
+   }
+  },
+  "desktop/globe-jurassic": {
+   "hash": "9490938897c43644aea02cc2ad822d82ac00b624f600fb88bdb0d268d250f6b0",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The globe shows two lands lettered LAURASIA and GONDWANA with the Tethys Sea between them, which is exactly what a globe is for at 150 million years ago."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The far-north islands and sea washes are straight-edged, stepped blocks, the north-east limb is a muddy dark blue-green smear, the small Tethys islands are ringed in thick blobby ink, and the long-neck pin hangs half off the south rim into space."
+    },
+    "V3": {
+     "pass": false,
+     "why": "A gold dot with a dark ring sits on western Laurasia (upper left of the disc) with no name, and a tiny white dashed outline in the sea beside the island between the two lands is also unexplained."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 20 °C, 6° warmer than today · seas over 16% of the continents’ gives numbers with units, and the names on the globe are real ones (Laurasia, Gondwana, Tethys Sea, Pliosaurus)."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Pliosaurus, the one animal named, and the long-neck, pterosaur and shark outlines on the pins all fit 150 million years ago."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on western Laurasia has no label anywhere on the screen."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘150 million years ago, Jurassic’ and the two lettered lands say when and where, and the list of moments at the left offers the next thing to try."
+   }
+  },
+  "desktop/globe-today": {
+   "hash": "91900b88178417842f92af12ae322c60ae64b644f708fb88bd92d27cd274f692",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "Today’s Earth in satellite colours, turned to Europe and Africa, is a clear anchor for the timeline that ends at it."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The Baltic Sea and Hudson Bay are filled in as smooth pale-green land with no coast line on an otherwise satellite-sharp Earth, and a colour emoji person pin on north-west Africa sits among white silhouette pins."
+    },
+    "V3": {
+     "pass": false,
+     "why": "About eight cream squares, a purple square in North America, red-brown lines across Europe and a ticked line in east Asia carry no name, a road fragment lies on the sky haze at the north-east rim, and a faded pin hangs in space below Africa."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 14.5 °C on average’ is a number with its unit and the moments in the list are dated (‘Rome and Han China, 117 CE’)."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing named is out of its time: the rings that are lettered (Hinduism, Zoroastrianism, Judaism, Islam) and the animals on the pins all exist today."
+    },
+    "T3": {
+     "pass": false,
+     "why": "A purple ring on the east-Asian rim has no name while its neighbours are lettered (Hinduism, Zoroastrianism, Judaism, Islam), and none of the squares or lines is named either."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘Today, Holocene’ over a recognisable Europe and Africa says when and where, and the list of older moments under it is the obvious thing to try."
+   }
+  },
+  "desktop/globe-iceage": {
+   "hash": "94908308970426848f802f82af022fe0aec4b644f708fb80bd80d270d2b0f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "White ice sheets over North America and northern Europe on a globe, under the line ‘the sea 127 m lower’, show at a glance why this moment is drawn this way."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The Mediterranean and Black Sea coasts are a thick stair-stepped dark line, tan slivers show along the ice edge round Greenland, two colour emoji person pins sit among white silhouettes, and a half-faded ‘NORTH AMERICA’ hangs in space off the upper-left rim."
+    },
+    "V3": {
+     "pass": false,
+     "why": "A gold dot with a dark ring on the North American ice has no name, and a faded mammoth pin floats at the north-west rim."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 8 °C, 6° colder than today · the sea 127 m lower’ and the named ‘Woolly Mammoth’ and ‘Cyprus Dwarf Hippo’ are all concrete."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Woolly Mammoth and Cyprus Dwarf Hippo are both still alive 20 thousand years ago, and people are already here."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on the North American ice has no label."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘20 thousand years ago, Quaternary’ with the ice plainly white says the moment, and the list of moments at the left invites trying another."
+   }
+  },
+  "desktop/animal-card": {
+   "hash": "913a931c968c2c88ac042c86bd003d80ac00ac4aee88f718b93ad258d254f6b0",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The card tells a small story a child can repeat (‘The plates along its back were probably for show; the spikes on its tail were weapons’) beside the globe the animal is pinned on."
+    },
+    "V2": {
+     "pass": true,
+     "why": "Gold small-caps headings, a serif name and a clean outline read like a museum label; the last line (‘In the scientists’ terms: Dinosauria › …’) is cut at the card’s foot with no fade."
+    },
+    "V3": {
+     "pass": false,
+     "why": "A gold-outlined patch with a dot in it appears on western North America and no word on the card or the globe says what it is."
+    },
+    "W1": {
+     "pass": false,
+     "why": "The card’s date line reads ‘155–148 MYA — alive at this moment’, the engine’s abbreviation, where the title beside it says ‘million years ago’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s gold small caps, serif name and green chips match the title block and time panel beside it."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The story says ‘probably’, and ‘HOW DO WE KNOW?’ on the card gives the Allosaurus tail bone with a hole that fits a tail spike and the Paleobiology Database’s count (86 fossils from 76 dig sites)."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Stegosaurus at 155–148 million years is alive at the 150 million of the title, and the ‘conifers and ferns’ of its home are both old enough."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The title says 150 million years ago, the card names Stegosaurus and the gold-ringed pin shows where; the ‘ITS BRANCH OF THE FAMILY’ chips are an obvious next tap."
+   }
+  },
+  "desktop/place-card": {
+   "hash": "95bc938c96cc2e04aca42c84ad842d84ac04ac44f688f390b920d248d250f6b0",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A tap on the land answering where it lay (‘22°N, 24°E · today this ground is at 41°N, 1°E (near Madrid)’), how high and what was found is a clear reason for a card beside a globe."
+    },
+    "V2": {
+     "pass": true,
+     "why": "Gold small-caps headings, white values and grey source lines are evenly set down the card and nothing overlaps."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The ring that marks the tapped ground is hidden under the dinosaur pin on the small island between the two lands, so nothing shows which place the card is about, and the ringed gold dot on western Laurasia is still unnamed."
+    },
+    "W1": {
+     "pass": false,
+     "why": "‘ITS PLATE: Block 90 of the model, moving 4.8 cm a year…’ leads with the plate model’s block number, which is an id."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s headings, hairline border and ‘?’ buttons are the same as the header’s and the time panel’s."
+    },
+    "T1": {
+     "pass": true,
+     "why": "Each value carries its source (‘Elevation maps, Scotese & Wright 2018’; ‘Plate model, Merdith et al. 2021’) and ‘HOW IT IS DRAWN’ says the colours are a sketch and anything under about 110 km is painted."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing is named out of time: the card says no fossils were found here in rocks 147.5–152.5 million years old."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "Title and card both say 150 million years ago and the card ties the ground to Madrid; ‘Follow this ground through time →’ is the obvious next step."
+   }
+  },
+  "phone/globe-first": {
+   "hash": "a50a8d00ca4061789e847ea0ed21df09e3017c829e08e3a07c40bb8892949696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The globe turned to North America with the ring lettered ‘Chicxulub impact’ gives a phone’s first screen one clear subject."
+    },
+    "V2": {
+     "pass": true,
+     "why": "At phone size North America’s coast is still a crisp ink line with pale shelves, and NORTH AMERICA, SOUTH AMERICA and Atlantic Ocean sit clear of each other."
+    },
+    "V3": {
+     "pass": true,
+     "why": "The six tools under the timeline are each named and the one ring is named; the bare ‘12’ and ‘42’ floating beside Layers and Life and the ‘Classic view | The drawn globe’ links are the least needed things here."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 16 °C, 1° warmer than today · seas over 21% of the continents’ is concrete."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Champsosaurus, the animal named, lived at 66 million years ago, and nothing later is named."
+    },
+    "T3": {
+     "pass": true,
+     "why": "The ring in the Gulf is lettered ‘Chicxulub impact’."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘66 million years ago, Cretaceous’ and the named impact say when and where, and the ▶ at the left of the timeline is the thing to try, though no line says what the page is or what to do."
+   }
+  },
+  "phone/globe-jurassic": {
+   "hash": "a38a8280cd4261389e047ac1e121c109f08179009f08e2605c80bb4892549696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "LAURASIA above GONDWANA with the Tethys Sea opening between them is what a globe should show at 150 million years ago."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The land is a soft smear beside its inked coast, the far-north seas are straight-edged pale blocks, the north-east limb is dark and blotchy, and the shark and long-neck pins hang half off the west and south rims."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Every mark has a job and a name here: the gold dot is lettered ‘giants of the Morrison’ and the pins are animals of the moment."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 20 °C, 6° warmer than today · seas over 16% of the continents’ is concrete, though ‘giants of the Morrison’ leans on a reader knowing what the Morrison is."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The long-neck, pterosaur, shark and sea-reptile outlines on the pins all fit 150 million years ago."
+    },
+    "T3": {
+     "pass": true,
+     "why": "The ringed gold dot on western Laurasia is lettered ‘giants of the Morrison’."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘150 million years ago, Jurassic’ and the lettered lands say when and where, and the named gold dot or the ▶ is the thing to try."
+   }
+  },
+  "phone/globe-today": {
+   "hash": "819a80003c00e2589f867f81ed19d8f9f8417e409988e6607c03bb3c929c9696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "Today’s Earth in satellite colours is the right picture for the end of the timeline."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The Baltic Sea and Hudson Bay are drawn as flat pale-green land, a colour emoji person pin on north-west Africa sits among white silhouettes, and ‘Atlantic Ocean’ starts outside the Earth’s west rim."
+    },
+    "V3": {
+     "pass": false,
+     "why": "Seven purple rings, five cream squares, a purple square, red-brown lines across Europe and a ticked line in east Asia have no names at this size, and a faded pin hangs in space below Africa."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 14.5 °C on average’ is a number with its unit and the lands are named (GREENLAND, ASIA, AFRICA)."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing is named out of its time: the animals on the pins and the lands named all belong to today."
+    },
+    "T3": {
+     "pass": false,
+     "why": "None of the seven purple rings on the globe carries a name."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘Today, Holocene’ over a recognisable Europe and Africa says when and where, and the ▶ beside the timeline is the thing to try, though nothing says so in words."
+   }
+  },
+  "phone/globe-iceage": {
+   "hash": "8b828a80bc40e1989e047c00ef01de21f8c17e029f08f0e07c84bb3092b29696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The white ice over the north of the globe under ‘the sea 127 m lower’ shows why the ice age is drawn on a globe."
+    },
+    "V2": {
+     "pass": false,
+     "why": "A full-colour sloth picture pin and an orange emoji person sit among white silhouette pins, and the names ‘Woolly Mammoth’ and ‘Atlantic Ocean’ run off the Earth’s rim into space."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The gold dot with a dark ring on the North American ice has no name."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘About 8 °C, 6° colder than today · the sea 127 m lower’ and ‘Woolly Mammoth’ are concrete."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Woolly Mammoth is still alive 20 thousand years ago and people are already here."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on the North American ice has no label."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘20 thousand years ago, Quaternary’ with the white ice says the moment, and the ▶ or the named mammoth pin is the thing to try."
+   }
+  },
+  "phone/animal-card": {
+   "hash": "a38a8280cd4270f0df043e8260c1e109ec817902bf04c370db02b322c480e482",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A tap on a pin opening a label for that animal over the globe has a clear reason, though the visible card holds only a small outline, the name, three chips and one line."
+    },
+    "V2": {
+     "pass": true,
+     "why": "The card’s outline, serif name and three even chips are neatly set and nothing overlaps."
+    },
+    "V3": {
+     "pass": false,
+     "why": "A gold-outlined patch appears on western Laurasia round the ‘giants of the Morrison’ dot and no word on the card says what it shows."
+    },
+    "W1": {
+     "pass": false,
+     "why": "‘155–148 MYA — alive at this moment’ uses the engine’s abbreviation."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s serif name, green chips and hairline border match the header above it."
+    },
+    "T1": {
+     "pass": false,
+     "why": "The visible card stops at the date line: no word says how the dates or the gold patch are known, there is no ‘How do we know?’ or ‘?’ on the card, and only a grey grip bar hints that more exists."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Stegosaurus, 155–148 million years, is alive at the 150 million of the title."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘150 million years ago, Jurassic’ and the named Stegosaurus pin say when and what, and the grip above the card or the ✕ is the thing to try."
+   }
+  },
+  "phone/place-card": {
+   "hash": "a38a8280cd4270f0df043e8260e1e129ec817902bf046370ef02c8ccc324a592",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A tap on the land answered with ‘today this ground is at 41°N, 1°E (near Madrid)’ and ‘380 m above the sea of the time’ is a clear reason for the card."
+    },
+    "V2": {
+     "pass": true,
+     "why": "The card’s gold headings, white values and grey source line are cleanly set and nothing overlaps."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The mark for the tapped ground is a hair-thin cream ring about 8 px across on a cream island beside a dinosaur pin, so in practice nothing shows which place ‘This place’ is."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘22°N, 24°E · today this ground is at 41°N, 1°E (near Madrid)’ and ‘380 m above the sea of the time’ are concrete."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s gold small caps and ‘?’ buttons are the header’s own."
+    },
+    "T1": {
+     "pass": true,
+     "why": "‘Elevation maps, Scotese & Wright 2018’ sits under the height and each heading has a ‘?’ one tap away."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The card names no animal or plant, and the pins on the globe fit 150 million years ago."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "Title and card both say 150 million years ago and the card ties the ground to Madrid; the ‘?’ beside ‘WHERE IT LAY’ or the grip above the card is the thing to try."
+   }
+  }
+ },
+ "after": {
+  "desktop/globe-first": {
+   "hash": "94909388978427a42fe0ed82ed92ed82ed80fe44f6c0fb48af80df08d294f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A globe is the natural way to show where North America lay 66 million years ago, and the one marked event, the ring lettered ‘Chicxulub impact’ off Yucatán, gives the opening screen its reason."
+    },
+    "V2": {
+     "pass": true,
+     "why": "North America’s coast is a crisp ink line with pale shelves and fine waterlines and no name lies on another; the straight-edged turquoise wash with squiggles across the middle of the continent is the one rough patch."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Each thing has a job: the pill under the globe says what to do (‘Drag the timeline to travel back in time. Tap the globe to ask what was there.’), the five buttons say what they open, and the one ring is named."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The line under the title reads ‘The continents we know are taking shape. About 1 °C warmer than today. The Chicxulub impact happens about now.’, a number with its unit and a named event."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The two animals named, Champsosaurus and Triceratops, both belong at 66 million years ago and nothing later is named."
+    },
+    "T3": {
+     "pass": true,
+     "why": "The only ring on the globe is lettered ‘Chicxulub impact’ beside it."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The title says ‘66 million years ago, Cretaceous’, the pill says ‘Our Earth as it was, drawn from the evidence’ and tells the reader to drag the timeline or tap the globe."
+   }
+  },
+  "desktop/globe-jurassic": {
+   "hash": "949093889744a644eea0ecc2ed82ed82ec00f664f600fb88bdb0d248da54f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The globe shows two lands lettered LAURASIA and GONDWANA with the Tethys Sea between them, which is exactly what a globe is for at 150 million years ago."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The far-north islands and sea washes are straight-edged, stepped blocks, the north-east limb is a muddy dark blue-green smear, the small Tethys islands are ringed in thick blobby ink, and the long-neck pin hangs half off the south rim into space."
+    },
+    "V3": {
+     "pass": false,
+     "why": "A gold dot with a dark ring sits on western Laurasia (upper left of the disc) with no name, and a tiny white dashed outline in the sea beside the island between the two lands is also unexplained."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘Two great lands, Laurasia and Gondwana. About 6 °C warmer than today; the map draws no ice caps.’ names real lands and a number with its unit."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Pliosaurus, the one animal named, and the long-neck, pterosaur and shark outlines on the pins all fit 150 million years ago."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on western Laurasia has no label anywhere on the screen."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘150 million years ago, Jurassic’ and the line ‘Two great lands, Laurasia and Gondwana’ say when and where, and the › after that line or the ▶ on the timeline is the thing to try."
+   }
+  },
+  "desktop/globe-today": {
+   "hash": "91900b8837849784af92ef12ee32ec60ee64f644f708fb88bd92d27cdaf4f692",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "Today’s Earth in satellite colours, turned to Europe and Africa, is a clear anchor for the timeline that ends at it."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The Baltic Sea and Hudson Bay are filled in as smooth pale-green land with no coast line on an otherwise satellite-sharp Earth, and a colour emoji person pin on north-west Africa sits among white silhouette pins."
+    },
+    "V3": {
+     "pass": false,
+     "why": "About eight cream squares, a purple square in North America, red-brown lines across Europe and a ticked line in east Asia carry no name, a road fragment lies on the sky haze at the north-east rim, and a faded pin hangs in space below Africa."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.’ says plainly what this is and gives a number with its unit."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing named is out of its time: the rings that are lettered (Hinduism, Zoroastrianism, Judaism, Islam) and the animals on the pins all exist today."
+    },
+    "T3": {
+     "pass": false,
+     "why": "A purple ring on the east-Asian rim has no name while its neighbours are lettered (Hinduism, Zoroastrianism, Judaism, Islam), and none of the squares or lines is named either."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘Today, Holocene’ and ‘Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.’ say when, where and what to do next."
+   }
+  },
+  "desktop/globe-iceage": {
+   "hash": "9490830897048684ef80ef82ef02efe0eec4f644f708fb80bd80d270dab0f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "White ice sheets over North America and northern Europe on a globe, under ‘The sea stands 127 m lower’, show at a glance why this moment is drawn this way."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The Mediterranean and Black Sea coasts are a thick stair-stepped dark line, tan slivers show along the ice edge round Greenland and inside the European ice, and two colour emoji person pins sit among white silhouettes."
+    },
+    "V3": {
+     "pass": false,
+     "why": "A gold dot with a dark ring on the North American ice has no name, and a faded mammoth pin floats at the north-west rim."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘The sea stands 127 m lower. About 6 °C colder than today; the map draws great northern ice sheets.’ gives two numbers with their units."
+    },
+    "B1": {
+     "pass": true,
+     "why": "One gold accent, a serif for the title and the lands’ names and one sans for everything else, with the header, time panel and buttons in the same dark-and-hairline manner."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Woolly Mammoth and Cyprus Dwarf Hippo are both still alive 20 thousand years ago, and people are already here."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on the North American ice has no label."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘20 thousand years ago, Quaternary’ with the ice plainly white says the moment, and the › after the line under the title or the ▶ is the thing to try."
+   }
+  },
+  "desktop/then-card": {
+   "hash": "91389318968eac88ed04dc84d906d984fc02ec4aec9af712bb32d248da54f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The card puts the moment into one paragraph a child can follow, ending ‘Your ancestor then: a small furry mammal in the dinosaurs’ shadow’, beside the globe it describes."
+    },
+    "V2": {
+     "pass": true,
+     "why": "Three figures between hairlines (+6 °C, 16%, None), each with a plain line and today’s value, and a tidy ‘ALREADY HERE · NOT YET · GONE’ list read like a printed almanac page."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The gold dot with a dark ring on western Laurasia is still unnamed on the globe, and the line under the title (‘Two great lands, Laurasia and Gondwana…’) repeats the card’s first sentence beside it."
+    },
+    "W1": {
+     "pass": true,
+     "why": "Every line carries a name or a number with its unit: ‘about 20 °C on average’, ‘16% of the continents lay under the sea’, ‘Flowering plants in 20 million years’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s small-caps eyebrow, serif title and hairlines are the header’s own, with gold the only accent."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The card hedges where it should (‘the map draws no ice caps’, ‘As the map of that time draws it’) and every figure has a ‘?’ beside it."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The list agrees with the oldest-fossil dates: birds ‘just appearing’, mammals for 55 million years, dinosaurs for 81, flowering plants not for another 20, palms 60, trilobites gone 102."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The eyebrow says ‘JURASSIC · 150 MILLION YEARS AGO’, the paragraph names Laurasia and Gondwana, and the underlined bold words invite a tap."
+   }
+  },
+  "desktop/animal-card": {
+   "hash": "913b931c968cac8ded02fc84d900dd80fc08ec48ec88f71abb3ad248da54f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "Stegosaurus drawn under a measured ‘9 m’ line beside a ten-year-old, with ‘about six ten-year-olds lying head to toe’, is charming and has an obvious reason."
+    },
+    "V2": {
+     "pass": true,
+     "why": "One clean outline to scale, a measured line with end ticks, a single coral child and a foot that fades where the card runs on would stand beside a museum label."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Each line does a job, down to ‘Gold on the globe: where its fossils have been found’, which names the gold patch; only ‘SIZE ~9 meters, 5 tons’ partly repeats the 9 m above it."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The dates read ‘155–148 million years ago — alive at this moment’ and the size ‘About 9 m long’, both in plain words with units."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s serif name, small-caps line ‘DINOSAURS · PLANT-EATER · JURASSIC’ and gold links match the header and time panel."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The card says ‘About 9 m’, ‘a ten-year-old, about 140 cm’, ‘Outline by artrocriraptor’ and that gold marks ‘where its fossils have been found’, with ‘How do we know?’ under it."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Stegosaurus at 155–148 million years is alive at the 150 million of the title, and the ‘conifers and ferns’ of its home are both old enough."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The title says 150 million years ago, the card names Stegosaurus and shows its size at once, and ‘use my height’ is an inviting next tap."
+   }
+  },
+  "desktop/place-card": {
+   "hash": "95bc938c96ccae04eca4ec84ed04ed84ec04ec4cf68cf791b920d248da54f690",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The card opens with a sentence a child can follow, ‘Land 380 m above the sea of the time, 22° north of the equator. Today this ground is near Madrid.’"
+    },
+    "V2": {
+     "pass": true,
+     "why": "A lead sentence, then gold small-caps headings with white values and grey source lines, evenly set with nothing overlapping."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The ring that marks the tapped ground is hidden under the dinosaur pin on the small island between the two lands, so nothing shows which place the card is about, and the ringed gold dot on western Laurasia is still unnamed."
+    },
+    "W1": {
+     "pass": false,
+     "why": "The small line under ‘ITS PLATE’ reads ‘Plate model, Merdith et al. 2021: its block 90’, which is still the model’s id for a block, though moved out of the main line."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s headings, hairline border and ‘?’ buttons are the same as the header’s and the time panel’s."
+    },
+    "T1": {
+     "pass": true,
+     "why": "Each value carries its source (‘Elevation maps, Scotese & Wright 2018’; ‘Plate model, Merdith et al. 2021’; ‘Paleobiology Database, within about 1° of here’) and ‘HOW IT IS DRAWN’ begins ‘Its colours are a sketch of the climate’ at the card’s foot."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing is named out of time: the card says no fossils were found here in rocks 147.5–152.5 million years old."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "Title and card both say 150 million years ago and the lead sentence ties the ground to Madrid; ‘Follow this ground through time →’ is the obvious next step."
+   }
+  },
+  "desktop/diorama": {
+   "hash": "3afc8fddf7be5bbe5f7f363f6e7e5c7dfc39fc29f809f029e0edc0fd8036b023",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A plan of one river bank with a sail-backed hunter wading, a long-neck and a small hunter on the sand has charm and an obvious reason: one place, seen from above, at one scale."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The tall conifer at the lower right is stacked flat dark-green ellipses on a plain brown rectangle of a trunk, a different manner from the stroke-textured sand and water around it, with a grey round shadow cut by the screen’s right edge."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Everything on the plan is ground, plant or animal, and the only controls are a 5 m bar, ‘N ↗’, − and + and the link ‘How sure are we?’."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The header reads ‘The Kem Kem rivers · south-east Morocco · about 100–95 million years ago’ and the bar is lettered ‘5 m’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘FROM ABOVE’ eyebrow, serif title and the same sans as the rest of the atlas sit on one warm dark panel manner, with the three status pills as its only extra colours."
+    },
+    "V8": {
+     "pass": true,
+     "why": "The bar (5 m = 181 px) puts the sail-backed animal at about 16 m, the long-neck at about 14 m and the small hunter at about 8 m, and north is marked ‘N ↗’, so lengths can be read off."
+    },
+    "X3": {
+     "pass": true,
+     "why": "Deep blue, two sands and green carry the ground, and the only bright colour is the red-orange line along the animals’ heads, backs and feet."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The foot says ‘A sketch drawn in code from what was found in these rocks. The moment is imagined: whether these animals lived side by side at one moment is not known’, with ‘How sure are we?’ under it."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The bank plants are branching rosettes, not blades of grass, the one tree is a conifer, and there are no flowers or palms at 100–95 million years ago."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The header says ‘The Kem Kem rivers, south-east Morocco, about 100–95 million years ago’, and tapping the big sail-backed animal or ‘How sure are we?’ is the thing to try."
+   }
+  },
+  "desktop/diorama-card": {
+   "hash": "3ae58fe5f7a55ba15f2136256e655c65fc29fc39f809f029e0edc0fd8036b023",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A tap on the sail-backed animal names it Spinosaurus and says in one breath what was found, worked out and imagined, which suits a plan of one place."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The flat conifer of stacked ellipses on a rectangle trunk still stands at the lower right in a different manner from the stroked ground, and the card’s corner lies across its top."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Every line of the card does a job: a description, ‘about 17 m’, three labelled statements and the outline’s credit."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The card gives ‘about 17 m’, names Spinosaurus and credits ‘Tasman Dixon (CC0 1.0), PhyloPic’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘FROM ABOVE’ eyebrow, serif title and the same sans as the rest of the atlas sit on one warm dark panel manner, with the three status pills as its only extra colours."
+    },
+    "V8": {
+     "pass": false,
+     "why": "The length holds (about 16 m by the 5 m bar against ‘about 17 m’, the tail tip under the bank plants), but the card says ‘a deep, paddle-like tail’ and the animal is drawn with a thin tapering one."
+    },
+    "X3": {
+     "pass": true,
+     "why": "Blue, two sands and green carry the ground, and the red-orange stays on the animals; the card’s green, amber and violet pills are labels, not scenery."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The card sorts itself: ‘DOCUMENTED Its fossils are found in these rocks’, ‘INFERRED … shown at the water’s edge’, ‘IMAGINED What it is doing here is imagined’, and ‘no fossil here keeps a colour’."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Spinosaurus belongs at 100–95 million years ago, and the plants drawn are rosettes and a conifer, with no grass, flowers or palms."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "Header and card say the Kem Kem rivers, Morocco, 100–95 million years ago, and Spinosaurus; the other two animals on the sand are the obvious next taps."
+   }
+  },
+  "desktop/diorama-sure": {
+   "hash": "3ae58fe1f7a55ba55f2536256e655c65fc21fc25f825f025e0a5c0a58022b03e",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The panel sorts the whole scene into what the rocks show, what is worked out and what is imagined, which is the reason this place is drawn as a plan from evidence."
+    },
+    "V2": {
+     "pass": true,
+     "why": "The stroked sand, deep blue water and small animals hold together and the panel’s words stay legible, though the conifer shows through the panel as a dark ghost behind them."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The second bullet (‘The rivers ran around big sandbanks, which moved with every flood’) repeats the end of the first (‘…around big sandbanks that moved with every flood’), and ‘flowed north’ is said twice."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The bullets name real things: ‘Bars of gravel’, ‘reddish sandstone’, ‘Tall conifers, probably related to monkey-puzzle trees’, ‘petrified wood’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘FROM ABOVE’ eyebrow, serif title and the same sans as the rest of the atlas sit on one warm dark panel manner, with the three status pills as its only extra colours."
+    },
+    "V8": {
+     "pass": true,
+     "why": "The 5 m bar and ‘N ↗’ stay in view at the lower left and the three animals keep the sizes the bar gives them (about 16, 14 and 8 m)."
+    },
+    "X3": {
+     "pass": true,
+     "why": "Blue, two sands and green carry the ground and the red-orange stays on the animals."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The panel is headed ‘DOCUMENTED The rocks here show it’, ‘INFERRED Worked out from clues’ and ‘IMAGINED Imagined: nobody saw this moment’."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The plants named are ‘low leafy plants’, ‘a few ferns’ and conifers ‘related to monkey-puzzle trees’, all old enough for 100–95 million years ago, with no grass, flowers or palms."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The header gives the Kem Kem rivers, Morocco, 100–95 million years ago, and closing the panel to tap an animal is the obvious next step."
+   }
+  },
+  "phone/globe-first": {
+   "hash": "a508a500a40461789e067e81e6b0cf149e0cc3417c82be087452bb8092909696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The globe turned to North America with the ring lettered ‘Chicxulub impact’ gives a phone’s first screen one clear subject."
+    },
+    "V2": {
+     "pass": true,
+     "why": "At phone size North America’s coast is still a crisp ink line with pale shelves, and NORTH AMERICA, SOUTH AMERICA and Atlantic Ocean sit clear of each other."
+    },
+    "V3": {
+     "pass": true,
+     "why": "The pill above the timeline says what to do (‘Drag the timeline to travel back in time. Tap the globe to ask what was there.’), the six tools are each named and the one ring is named."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘The continents we know are taking shape. About 1 °C warmer than today. The Chicxulub impact happens about now.’ gives a number with its unit and a named event."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Champsosaurus, the animal named, lived at 66 million years ago, and nothing later is named."
+    },
+    "T3": {
+     "pass": true,
+     "why": "The ring in the Gulf is lettered ‘Chicxulub impact’."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘66 million years ago, Cretaceous’, ‘Our Earth as it was, drawn from the evidence’ and ‘Drag the timeline… Tap the globe…’ say when, what and what to try."
+   }
+  },
+  "phone/globe-jurassic": {
+   "hash": "a68496889b1060f09f047e81e080e124cd80f06079829e0860e0bb4892109496",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "LAURASIA above GONDWANA with the Tethys Sea opening between them is what a globe should show at 150 million years ago."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The land is a soft smear beside its inked coast, the far-north seas are straight-edged pale blocks, the north-east limb is dark and blotchy, and the shark and long-neck pins hang half off the west and south rims."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The gold dot with a dark ring on western Laurasia has no name."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘Two great lands, Laurasia and Gondwana. About 6 °C warmer than today; the map draws no ice caps.’ names real lands and a number with its unit."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The long-neck, pterosaur, shark and sea-reptile outlines on the pins all fit 150 million years ago."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on western Laurasia has no label."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘150 million years ago, Jurassic’ and ‘Two great lands, Laurasia and Gondwana’ say when and where, and the › after that line or the ▶ is the thing to try."
+   }
+  },
+  "phone/globe-today": {
+   "hash": "8010c620ff0061309e867f81db0ccc1c98f8f8607e4098986643bb3c92949696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "Today’s Earth in satellite colours is the right picture for the end of the timeline."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The Baltic Sea and Hudson Bay are drawn as flat pale-green land and a colour emoji person pin on north-west Africa sits among white silhouettes."
+    },
+    "V3": {
+     "pass": false,
+     "why": "Seven purple rings, five cream squares, a purple square, red-brown lines across Europe and a ticked line in east Asia have no names at this size, and a faded pin hangs in space below Africa."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.’ is plain and gives a number with its unit."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing is named out of its time: the animals on the pins and the lands named all belong to today."
+    },
+    "T3": {
+     "pass": false,
+     "why": "None of the seven purple rings on the globe carries a name."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘Today’ and ‘Our Earth today, as satellites see it. Drag the timeline to go back 4.6 billion years.’ say when, where and what to do."
+   }
+  },
+  "phone/globe-iceage": {
+   "hash": "82868280b69061788e847c01eb10cf349ea0f0c17e029e1860c4bb3292b29696",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The white ice over the north of the globe under ‘The sea stands 127 m lower’ shows why the ice age is drawn on a globe."
+    },
+    "V2": {
+     "pass": false,
+     "why": "Two orange emoji person pins (north-west and east Africa) sit among white silhouette pins, and the name ‘Woolly Mammoth’ runs off the Earth’s rim to within a few pixels of the screen’s edge."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The gold dot with a dark ring on the North American ice has no name."
+    },
+    "W1": {
+     "pass": true,
+     "why": "‘The sea stands 127 m lower. About 6 °C colder than today; the map draws great northern ice sheets.’ gives two numbers with their units."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘BEFORE US’, the serif title, the one sans and the single dark time panel keep to one manner at phone width."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Woolly Mammoth is still alive 20 thousand years ago and people are already here."
+    },
+    "T3": {
+     "pass": false,
+     "why": "The ringed gold dot on the North American ice has no label."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "‘20 thousand years ago, Quaternary’ and ‘The sea stands 127 m lower…’ say the moment, and the › after the line or the ▶ is the thing to try."
+   }
+  },
+  "phone/then-card": {
+   "hash": "a2a89e047e81e080e124cd80f0617b829c8ae4e0cce0cc10c700c688c6108610",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The moment in one paragraph ending ‘Your ancestor then: a small furry mammal in the dinosaurs’ shadow’, under the globe it describes, has charm and a reason."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The card’s pale grip bar lies straight across the ‘NA’ of GONDWANA on the globe, and a long-neck pin shows half-hidden through the card’s top edge."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The gold dot with a dark ring on western Laurasia is unnamed on the globe above the card."
+    },
+    "W1": {
+     "pass": true,
+     "why": "Each figure has its unit and meaning: ‘+6 °C … about 20 °C on average’, ‘16% of the continents lay under the sea’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s small-caps eyebrow, serif title ‘The Earth, then’ and hairlines match the header."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The card says ‘the map draws no ice caps’ and ‘As the map of that time draws it’, and each figure has a ‘?’ beside it."
+    },
+    "T2": {
+     "pass": true,
+     "why": "A small furry mammal as the reader’s ancestor is right for 150 million years ago, 55 million years after the oldest mammal fossils."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The eyebrow says ‘JURASSIC · 150 MILLION YEARS AGO’, the paragraph names Laurasia and Gondwana, and the underlined bold words invite a tap."
+   }
+  },
+  "phone/animal-card": {
+   "hash": "a2a89e047e81e080e184cf80f0217982919e6f82fd208d3cd2d08564e4e29a88",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "Stegosaurus under a measured ‘9 m’ line beside a ten-year-old, with ‘about six ten-year-olds lying head to toe’, is charming and has an obvious reason."
+    },
+    "V2": {
+     "pass": false,
+     "why": "The card itself is museum-label clean, but its pale grip bar lies straight across the ‘NA’ of GONDWANA on the globe and a long-neck pin shows through the card’s top edge."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Each line does a job, down to ‘Gold on the globe: where its fossils have been found’, which names the gold patch above."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The dates read ‘155–148 million years ago — alive at this moment’ and the size ‘About 9 m long’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s serif name, small-caps line ‘DINOSAURS · PLANT-EATER · JURASSIC’ and gold ‘use my height’ match the header."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The card says ‘About 9 m’, ‘a ten-year-old, about 140 cm’, ‘Outline by artrocriraptor’ and that gold marks ‘where its fossils have been found’, with a ‘?’ beside the height."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Stegosaurus, 155–148 million years, is alive at the 150 million of the title."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The title says 150 million years ago, the card names Stegosaurus and shows its size beside a child, and ‘use my height’ is an inviting next tap."
+   }
+  },
+  "phone/place-card": {
+   "hash": "a2a89e047e81e080e124cd80f02179828c88e120c3228912c582c102c2148254",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The card opens with a sentence a child can follow, ‘Land 380 m above the sea of the time, 22° north of the equator. Today this ground is near Madrid.’"
+    },
+    "V2": {
+     "pass": false,
+     "why": "The card’s pale grip bar lies straight across the ‘NA’ of GONDWANA on the globe and a long-neck pin shows through the card’s top edge."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The mark for the tapped ground is a hair-thin cream ring about 8 px across on a cream island beside a dinosaur pin, so nothing shows which place ‘This place’ is, and the ringed gold dot on western Laurasia is unnamed."
+    },
+    "W1": {
+     "pass": false,
+     "why": "The small line under ‘ITS PLATE’ reads ‘Plate model, Merdith et al. 2021: its block 90’, which is the model’s id for a block."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The card’s gold small caps, ‘?’ buttons and underlined gold link are the header’s own."
+    },
+    "T1": {
+     "pass": true,
+     "why": "Each value has its source under it (‘Plate model, Merdith et al. 2021’, ‘Elevation maps, Scotese & Wright 2018’) and a ‘?’ beside the heading."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The card names no animal or plant out of time: ‘None found here in rocks 147.5–152.5 million years old’."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "Title and card both say 150 million years ago and the lead sentence ties the ground to Madrid; ‘Follow this ground through time →’ is the obvious next step."
+   }
+  },
+  "phone/diorama": {
+   "hash": "65fda337ab5f86ff19f7c7cfff1ff83ff133c05300d9014d0da41a5b925c8320",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A sail-backed hunter wading in deep blue water with a long-neck and a small hunter on the sand is a charming plan of one place at one scale."
+    },
+    "V2": {
+     "pass": true,
+     "why": "Stroke-textured sand, deep blue water with white dashes and small muted animals match the reference; the sub-line ‘south-east Morocco · about 100–95 million years ago’ has no backing and a white river stroke runs through its dot."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Everything on the plan is ground, plant or animal, and the controls are just a 10 m bar, ‘N ↗’, − and + and ‘How sure are we?’."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The header reads ‘The Kem Kem rivers · south-east Morocco · about 100–95 million years ago’ and the bar is lettered ‘10 m’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘FROM ABOVE’ eyebrow, serif title and the same sans as the rest of the atlas sit on one warm dark panel manner, with the three status pills as its only extra colours."
+    },
+    "V8": {
+     "pass": true,
+     "why": "The bar (10 m = 162 px) puts the sail-backed animal at about 16.5 m, the long-neck at about 14 m and the small hunter at about 8 m, and north is marked ‘N ↗’."
+    },
+    "X3": {
+     "pass": true,
+     "why": "Deep blue, two sands and one green carry the ground, and the only bright colour is the red-orange line on the three animals."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The foot says ‘A sketch drawn in code from what was found in these rocks. The moment is imagined…’ with ‘How sure are we?’ under it."
+    },
+    "T2": {
+     "pass": true,
+     "why": "The bank plants are branching rosettes, not blades of grass, and there are no flowers or palms at 100–95 million years ago."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The header says the Kem Kem rivers, south-east Morocco, about 100–95 million years ago, and tapping the sail-backed animal or ‘How sure are we?’ is the thing to try."
+   }
+  },
+  "phone/diorama-card": {
+   "hash": "65fda337ab5f86ff19f7c7cfff3e383f42b56d454281402140354741512d494d",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "A tap on the wading animal names it Spinosaurus and says what was found, worked out and imagined, which suits a plan drawn from evidence."
+    },
+    "V2": {
+     "pass": true,
+     "why": "The scene keeps the reference’s manner and the card is cleanly set, though it slices the long-neck at its top edge and the animals under it show through as dark ghosts behind ‘about 17 m’."
+    },
+    "V3": {
+     "pass": true,
+     "why": "Every line of the card does a job: a description, ‘about 17 m’, three labelled statements and the outline’s credit."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The card gives ‘about 17 m’, names Spinosaurus and credits ‘Tasman Dixon (CC0 1.0), PhyloPic’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘FROM ABOVE’ eyebrow, serif title and the same sans as the rest of the atlas sit on one warm dark panel manner, with the three status pills as its only extra colours."
+    },
+    "V8": {
+     "pass": false,
+     "why": "The card covers the scale bar and the north arrow, so its ‘about 17 m’ cannot be checked against anything on screen, and its ‘deep, paddle-like tail’ is drawn as a thin taper."
+    },
+    "X3": {
+     "pass": true,
+     "why": "Blue, two sands and green carry the ground and the red-orange stays on the animals; the card’s green, amber and violet pills are labels, not scenery."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The card sorts itself: ‘DOCUMENTED Its fossils are found in these rocks’, ‘INFERRED … shown at the water’s edge’, ‘IMAGINED What it is doing here is imagined’."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Spinosaurus belongs at 100–95 million years ago, and the plants drawn are rosettes, with no grass, flowers or palms."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "Header and card say the Kem Kem rivers, Morocco, 100–95 million years ago, and Spinosaurus; the ✕ and the other animals are the next things to try."
+   }
+  },
+  "phone/diorama-sure": {
+   "hash": "65fda337ab5f86ff19f7c7cfff1e3cb7c04565895521454565d1782140994449",
+   "checks": {
+    "V1": {
+     "pass": true,
+     "why": "The panel lists what the rocks show under the scene it explains, which is the reason this place is drawn as a plan from evidence."
+    },
+    "V2": {
+     "pass": true,
+     "why": "The river, bank and Spinosaurus above the panel keep the reference’s manner and the panel’s type is clean, though the amber ‘INFERRED’ pill is sliced by the panel’s foot with no fade."
+    },
+    "V3": {
+     "pass": false,
+     "why": "The second bullet (‘The rivers ran around big sandbanks, which moved with every flood’) repeats the end of the first (‘…around big sandbanks that moved with every flood’), and ‘flowed north’ is said twice."
+    },
+    "W1": {
+     "pass": true,
+     "why": "The bullets name real things: ‘Bars of gravel’, ‘reddish sandstone’, ‘sand and small pebbles’."
+    },
+    "B1": {
+     "pass": true,
+     "why": "The gold ‘FROM ABOVE’ eyebrow, serif title and the same sans as the rest of the atlas sit on one warm dark panel manner, with the three status pills as its only extra colours."
+    },
+    "V8": {
+     "pass": false,
+     "why": "The panel covers the scale bar and the north arrow, so with it open nothing on the screen gives a length or a direction, though the last bullet says each animal ‘is drawn at its own length’."
+    },
+    "X3": {
+     "pass": true,
+     "why": "Blue, two sands and green carry what shows of the ground, and the red-orange is only on the Spinosaurus."
+    },
+    "T1": {
+     "pass": true,
+     "why": "The panel is headed ‘DOCUMENTED The rocks here show it’ and each bullet says what the rocks show."
+    },
+    "T2": {
+     "pass": true,
+     "why": "Nothing named is out of its time: rivers, sandbanks, gravel and the animals of these rocks, with rosette plants on the bank and no grass."
+    }
+   },
+   "test30": {
+    "pass": true,
+    "why": "The header gives the Kem Kem rivers, south-east Morocco, 100–95 million years ago, and scrolling the panel or closing it with ✕ is the thing to try."
+   }
+  }
+ }
+}

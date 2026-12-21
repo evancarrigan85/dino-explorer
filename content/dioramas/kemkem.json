@@ -27,7 +27,7 @@
   {
    "id": "river",
    "from": "river",
-   "says": "A vast river system flowing north to a delta on the sea, in wide channels around big sandbanks that moved with every flood.",
+   "says": "A vast river system flowing north to a delta on the sea, in wide channels.",
    "look": "broad, shallow and slow; drawn deep blue, as water is from the sky (its real colour is not known); the current runs north (up)",
    "centreline": [
     [
@@ -67,7 +67,7 @@
   {
    "id": "sandbank",
    "from": "river",
-   "says": "The rivers ran around big sandbanks, which moved with every flood.",
+   "says": "Big sandbanks stood in the channels, and moved with every flood.",
    "look": "a pale sandbank island in mid-channel, long in the direction of the current, with gravel at its upstream (south) end",
    "outline": [
     [
@@ -151,7 +151,7 @@
   {
    "id": "ripples",
    "from": "river",
-   "says": "The sandstones keep the marks of the current that laid them down: they show the water flowed north.",
+   "says": "The sandstones keep the marks of the current that laid them down: that is how its direction is known.",
    "look": "ripple marks on wet sand near the water and on the bars, crests lying across the current (east–west)"
   },
   {

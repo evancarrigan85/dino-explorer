@@ -420,6 +420,10 @@ a { color: var(--link); }
   .g3-legend { padding: 6px 10px; font-size: 12px; } }
 
 .g3-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* the tapped ground: a ring over the names and pins, the same size at any distance (the ring on the ground itself was lost under a pin) */
+.g3-tap { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none; z-index: 3; will-change: transform;
+  border: 2px solid #ffd98a; box-shadow: 0 0 0 1.5px rgba(14, 10, 4, 0.85), inset 0 0 0 1.5px rgba(14, 10, 4, 0.85), 0 0 10px 2px rgba(255, 217, 138, 0.45); }
+.g3-tap::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 0 1.5px rgba(14, 10, 4, 0.85); }
 /* (a name's halo is a cartographer's: a tight dark outline at the letters' edges, then the soft glow, so a name reads over sand, ice and sea alike;
    the look eval measured most names under WCAG's 4.5 with the glow alone, 16 Dec 2026) */
 .g3-mk { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; text-shadow: 0 0 1px #000, 0 0 2px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5); }
@@ -452,7 +456,7 @@ button.g3-mk.route { font: italic 400 12px/1 Georgia, serif; letter-spacing: 0.0
 button.g3-mk.route i { width: 14px; height: 3px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(12, 8, 4, 0.7); }
 button.g3-mk.work { font: 500 12px/1 system-ui, sans-serif; color: #fff1dc; min-height: 22px; gap: 4px; }
 button.g3-mk.work i { width: 6px; height: 6px; border-radius: 1px; background: #e2c48a; box-shadow: 0 0 0 1.5px #3a2410; }
-button.g3-mk.work span { display: none; } button.g3-mk.work:hover span, button.g3-mk.work:focus-visible span { display: inline; }
+/* (a great work's square is lettered like any other mark: its name was shown only under the pointer, so on a touch screen the square said nothing) */
 .g3-mk.spread { font: italic 500 12px/1 Georgia, serif; color: #ecd4fa; }
 .g3-sw.bel { border-radius: 50%; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0; }
 .g3-sw.work { background: #e2c48a; box-shadow: 0 0 0 1.5px #3a2410; }
@@ -501,6 +505,7 @@ button.g3-mk.town i { width: 12px; height: 12px; background: #ff5a4a; box-shadow
 .g3-mk.life { display: flex; align-items: center; gap: 5px; padding: 0; background: none; border: 0; cursor: pointer; color: #f2ead8; font: 600 12px system-ui, sans-serif; }
 .g3-mk.life i { position: relative; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: normal 13px/1 system-ui, sans-serif;
   background: rgba(16, 22, 15, 0.8); border: 1.5px solid rgba(150, 220, 150, 0.85); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+.g3-mk.life i.mono { font: 700 11px/1 Georgia, serif; font-style: normal; color: #eaf5e0; letter-spacing: 0; }
 .g3-mk.life i.sil::after { content: ''; position: absolute; inset: 3px; background: #eaf5e0; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 .g3-mk.life span { display: none; white-space: nowrap; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
 .g3-mk.life.named span, .g3-mk.life:hover span, .g3-mk.life:focus-visible span { display: inline; }
@@ -1040,6 +1045,8 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
    (Globe3D size()); on a phone it has the header's width and a fixed room of three lines, so the Earth does not move as the words change, and it
    steps aside while a card is open, as the climate line did */
 .g3-ledebox { margin-top: 8px; max-width: 410px; }
+/* (while its own card is open the moment's line steps aside: the card's first sentence says the same; the design-book judge, 21 Dec 2026) */
+.g3-ledebox.said { visibility: hidden; }
 @media (min-width: 761px) { .g3-ledebox { max-width: min(410px, 37vw); } }
 /* on a narrow desktop the Earth, moved out from under an open card, sits where these words are: the line steps aside while a card is open, as it
    does on a phone (its card says the same in full); it keeps its room, so nothing above or below it moves */
@@ -1218,7 +1225,10 @@ button.lf-you-b:focus-visible { outline: none; }
 @media (max-width: 600px) {
   .dio-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
   .dio-card { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 52%; }
-  .dio.carded .dio-foot { visibility: hidden; }
+  /* a phone's card stands above the scale bar and north, never over them: a length on the card can be checked against the bar (only the caption steps aside) */
+  .dio.carded .dio-cap { display: none; }
+  .dio.carded .dio-foot { padding-top: 10px; background: none; }
+  .dio.carded .dio-card { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); max-height: 50%; }
 }
 
 /* ── Animals together (GlobeTogether.tsx): found alongside, who ate whom, how the ground moved ── */

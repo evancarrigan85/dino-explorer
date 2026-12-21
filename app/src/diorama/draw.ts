@@ -80,21 +80,47 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
   return cv;
 }
 
-// A tall conifer, standing up the page: a straight bare trunk and, from half way up, tiers of branches that get shorter towards the
-// top, with the trunk showing between them (the trees here were probably relatives of monkey-puzzle trees: the brief says so and how sure).
+// A tall conifer, standing up the page: a bare trunk that narrows upward and, from half way up, tiers of branches that get shorter
+// towards the top (the trees here were probably relatives of monkey-puzzle trees: the brief says so and how sure). It is drawn in the
+// ground's own manner, short strokes of a fixed size on the screen: the bark in strokes up the trunk, each tier's needles in strokes
+// that run out from the trunk, darker underneath and lighter on the side the light comes from, with a ragged edge of branch ends.
+// Nothing here is a smooth shape. The strokes are tied to the tree, so they stay put as the picture moves; their number goes by the
+// tree's size on the screen in steps of √2, as the ground's tiles do.
 function tree(c: CanvasRenderingContext2D, v: View, x: number, y: number, tall: number, crown: number, seed: number) {
-  const [bx, by] = toScreen(v, x, y), H = tall * v.ppm * UP, R = crown / 2 * v.ppm, N = 7, tw = Math.max(1.2, 0.6 * v.ppm);
-  c.lineCap = 'butt'; c.strokeStyle = PAL.trunk; c.lineWidth = tw; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - H * 0.97); c.stroke();
-  if (tw > 3) { c.strokeStyle = 'rgba(255,240,210,.22)'; c.lineWidth = tw * 0.3; c.beginPath(); c.moveTo(bx - tw * 0.25, by); c.lineTo(bx - tw * 0.25, by - H * 0.97); c.stroke(); }
+  const [bx, by] = toScreen(v, x, y), H = tall * v.ppm * UP, R = crown / 2 * v.ppm, N = 7, tw = Math.max(1.4, 0.62 * v.ppm), top = 0.42 * tw;
+  if (bx + R + 4 < 0 || bx - R - 4 > v.w || by - H - 4 > v.h || by + R * 0.3 + 4 < 0) return;   // not in the picture
+  const q = (r: number) => 2 ** (Math.round(Math.log2(Math.max(1, r)) * 2) / 2);                // a size, to the nearest step of √2
+  // the trunk: its shape, then bark
   c.fillStyle = 'rgba(20,24,46,.22)'; c.beginPath(); c.ellipse(bx + tw * 0.6, by, tw * 1.5, tw * 0.5, 0, 0, TAU); c.fill();
+  c.fillStyle = PAL.trunk; c.beginPath(); c.moveTo(bx - tw / 2, by); c.lineTo(bx - top / 2, by - H * 0.97); c.lineTo(bx + top / 2, by - H * 0.97); c.lineTo(bx + tw / 2, by); c.closePath(); c.fill();
+  if (tw > 2.6) { const rows = Math.max(4, Math.round(q(H) / 9)), cols = Math.max(1, Math.round(q(tw) / 3)); c.lineCap = 'round';
+    for (const k of [0, 1]) { c.strokeStyle = k ? 'rgba(255,238,206,.3)' : 'rgba(34,26,22,.34)'; c.lineWidth = Math.max(1, Math.min(2, tw / 5)); c.beginPath();
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const h1 = hash(seed * 31 + i, j, 51 + k); if (h1 > 0.62) continue;
+        const f = (j + hash(seed * 31 + i, j, 53 + k)) / rows * 0.95, wd = tw + (top - tw) * f, u = (i + 0.2 + 0.6 * hash(seed * 31 + i, j, 55 + k)) / cols - 0.5;
+        if (k ? u > 0.05 : u < -0.05) continue;                                               // light on the left, shade on the right
+        const px = bx + u * wd * 0.86, py = by - H * f, l = H / rows * (0.3 + 0.3 * h1); c.moveTo(px, py); c.lineTo(px + (top - tw) * u * l / H, py - l); }
+      c.stroke(); } }
+  // the tiers, the lowest first, so each stands in front of the one below it
   for (let i = 0; i < N; i++) { const f = i / (N - 1), yy = by - H * (0.47 + 0.5 * f), rr = R * (1 - 0.66 * f) * (0.88 + 0.24 * hash(seed, i, 41)), ry = rr * 0.25;
-    c.fillStyle = PAL.pine; c.beginPath(); c.ellipse(bx, yy + ry * 0.35, rr, ry, 0, 0, TAU); c.fill();
-    c.fillStyle = PAL.pine2; c.beginPath(); c.ellipse(bx - rr * 0.05, yy, rr * 0.93, ry * 0.8, 0, 0, TAU); c.fill();
-    const n = Math.max(6, Math.min(26, Math.round(rr / 1.5))), l = Math.max(2, rr * 0.2); c.lineCap = 'round';
-    c.strokeStyle = PAL.pine; c.lineWidth = Math.max(1, Math.min(2, rr / 9)); c.beginPath();   // the branch ends, hanging round the near side
-    for (let k = 0; k < n; k++) { const a = Math.PI * (k + hash(seed, i, k)) / n, px = bx + Math.cos(a) * rr * 0.97, py = yy + Math.sin(a) * ry + ry * 0.3; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.55, py + l * 0.45); } c.stroke();
-    c.strokeStyle = PAL.pine3; c.lineWidth = Math.max(1, Math.min(1.7, rr / 10)); c.beginPath();   // light on the side the sun is on
-    for (let k = 0; k < n; k++) { const h1 = hash(seed + 7, i, k); if (h1 > 0.6) continue; const a = Math.PI * (0.95 + 0.75 * hash(seed + 3, i, k)), d = 0.3 + 0.55 * hash(seed + 5, i, k), px = bx + Math.cos(a) * rr * d, py = yy + Math.sin(a) * ry * d; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.5, py + Math.sin(a) * l * 0.2 - 0.6); } c.stroke(); }
+    const M = 26, edge = (a: number) => { const t = (a / TAU % 1 + 1) % 1 * M, k = Math.floor(t), u = t - k; return 0.84 + 0.2 * (hash(seed * 7 + i, k % M, 43) * (1 - u) + hash(seed * 7 + i, (k + 1) % M, 43) * u); };
+    // its dark underside, a ragged shape of branch ends (never an oval)
+    c.fillStyle = PAL.pine; c.beginPath();
+    for (let k = 0; k < M * 2; k++) { const a = k * TAU / (M * 2), e = edge(a) * (k % 2 ? 0.9 : 1.04), px = bx + Math.cos(a) * rr * e, py = yy + ry * 0.3 + Math.sin(a) * ry * e; if (k) c.lineTo(px, py); else c.moveTo(px, py); }
+    c.closePath(); c.fill();
+    if (rr < 5) continue;
+    // its needles: strokes that run out from the trunk
+    const rq = q(rr), sc = rr / rq, nx = Math.max(4, Math.round(rq * 2 / 4.6)), ny = Math.max(2, Math.round(rq * 0.5 / 3)), B: number[][] = [[], [], []];
+    for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) { const sd = seed * 13 + i, h1 = hash(gx, gy + sd * 64, 61), h2 = hash(gx, gy + sd * 64, 63), h3 = hash(gx, gy + sd * 64, 65);
+      const u = (gx + 0.15 + 0.7 * h1) / nx * 2 - 1, w = (gy + 0.15 + 0.7 * h2) / ny * 2 - 1, d = Math.hypot(u, w), a = Math.atan2(w, u); if (d > edge(a) * 1.02) continue;
+      const lit = -0.55 * u - 0.85 * w + (h3 - 0.5) * 1.1, col = lit > 0.42 ? 2 : lit < -0.5 || d > 0.8 && w > 0 ? 0 : 1;
+      const dx = u * rr, dy = w * ry, n = Math.hypot(dx, dy * 2.2) || 1, l = (2.6 + 2.6 * h3) * sc, px = bx + dx, py = yy + dy - (col === 2 ? ry * 0.12 : 0);
+      B[col].push(px - dx / n * l, py - dy * 2.2 / n * l * 0.5, px + dx / n * l, py + dy * 2.2 / n * l * 0.5 + l * 0.22); }
+    c.lineCap = 'round';
+    for (const [k, col, wd] of [[0, PAL.pine, 2], [1, PAL.pine2, 2], [2, PAL.pine3, 1.7]] as [number, string, number][]) { const b = B[k]; if (!b.length) continue;
+      c.strokeStyle = col; c.lineWidth = wd * Math.min(1.25, Math.max(0.8, sc)); c.beginPath(); for (let j = 0; j < b.length; j += 4) { c.moveTo(b[j], b[j + 1]); c.lineTo(b[j + 2], b[j + 3]); } c.stroke(); }
+    // the branch ends, hanging round the near side
+    const n = Math.max(6, Math.min(30, Math.round(rr / 1.4))), l = Math.max(2, Math.min(9, rr * 0.2)); c.strokeStyle = PAL.pine; c.lineWidth = Math.max(1, Math.min(2, rr / 9)); c.beginPath();
+    for (let k = 0; k < n; k++) { const a = Math.PI * (k + hash(seed, i, k)) / n, e = edge(a), px = bx + Math.cos(a) * rr * e, py = yy + ry * 0.3 + Math.sin(a) * ry * e; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.55, py + l * 0.5); } c.stroke(); }
 }
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {

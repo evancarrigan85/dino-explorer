@@ -130,10 +130,16 @@ function cutShadow(p: Plan, f: Fig) {
   if (!under) { const S = f.len * f.ppm; c.fillStyle = 'rgba(20,24,46,.16)'; c.beginPath(); c.ellipse(f.sx, f.sy + 1, S * 0.2 * Math.abs(xs) / k, Math.max(1.5, S * 0.014), 0, 0, 6.2832); c.fill(); }   // where its feet touch the ground
   c.save(); c.transform(xs, 0, -k * ux, -k * uy, f.sx - mid * xs + top * k * ux, f.sy + top * k * uy); c.globalAlpha = under ? 0.14 : 0.26; c.drawImage(cut.dark, 0, 0, cut.w, top, 0, 0, cut.w, top); c.restore();
 }
+// how strongly a wader's underwater part shows through the water (a check sets it to 0 to compare the two pictures)
+const SEEN = { a: 0.3 };
+export const seenThrough = (a?: number) => { if (a != null) SEEN.a = a; return SEEN.a; };
 function cutout(p: Plan, f: Fig) {
   const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), ys = k * UP, S = f.len * f.ppm, bob = Math.abs(Math.sin(f.phase * 6.2832)) * 0.006 * S, rock = Math.sin(f.phase * 6.2832) * 0.012 * (xs < 0 ? -1 : 1);
   c.save(); c.translate(f.sx, f.sy);
-  if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (what is under the water is not seen)
+  // (a wader's legs and the low end of its tail are under the water: they are seen through it, faint, as the fish are, so the
+  // animal keeps its whole shape; Spinosaurus's deep tail read as a thin one when the water simply cut it off)
+  if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(cut.body, -mid, -feet); c.restore(); }
+  if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (above the water it is drawn whole)
   c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
   if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(cut.dark, -mid + ox / xs, -feet + oy / ys); c.globalAlpha = 1; }   // a thin dark line round it
   c.drawImage(cut.body, -mid, -feet); c.restore();

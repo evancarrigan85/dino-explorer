@@ -747,11 +747,11 @@ srv.listen(0, '127.0.0.1', async () => {
       await p.waitForFunction(() => /block \d+/.test((document.querySelector('.g3-info') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {});
       const card = await p.locator('.g3-info').innerText().catch(() => '');
       ok('the living globe: a tap on land or shelf says where that ground lay and lies today, its height and source, its plate block and speed, and its fossil finds',
-        /[Tt]oday this ground is (at|near) /.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && /its block \d+/.test(card) && /cm a year/.test(card) && !/fingernails/.test(card) && !/Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
+        /[Tt]oday this ground is (at|near) /.test(card) && /(above|below) the sea of the time|not known/.test(card) && /Scotese/.test(card) && !/block \d+/i.test(card) && /cm a year/.test(card) && !/fingernails/.test(card) && !/Block \d+ of the model/.test(card) && /Merdith/.test(card) && /Paleobiology Database/.test(card), card.replace(/\s+/g, ' ').slice(0, 300));
       // (it leads with a plain sentence: land or sea and how high or deep, how far from the equator, and where that ground is today)
       const lead = await p.locator('.g3-info .g3-lead').innerText().catch(() => '');
       ok('the living globe: a place card leads with a plain sentence — land or sea, how high, how far from the equator, and where that ground is today',
-        /^(Land [\d,]+ m above the sea of the time|Shallow sea, about [\d,]+ m deep|Sea about [\d,]+ m deep|Land of unknown height|Sea of unknown depth), (\d+° (north|south) of the equator|on the equator)\. Today this ground is (near|at) /.test(lead), lead);
+        /^(Land [\d,]+ m above the sea of the time|Shallow sea, about [\d,]+ m deep|Sea about [\d,]+ m deep|Land of unknown height|Sea of unknown depth), (\d+° (north|south) of the equator|on the equator)\. Today this ground is (near|at|about [\d,]+ km from) /.test(lead), lead);
       ok('the living globe: the place card says what the climate rocks within 600 km of where that ground lay record', /Climate rocks/i.test(card) && /Boucot, Chen & Scotese 2013, within 600 km/.test(card)
         && (/\(\d+\): /.test(card) || /None of this age mapped within 600 km/.test(card)), card.replace(/\s+/g, ' ').slice(-300));
       // a “?” beside each thing it explains (Evan, 15 Dec 2026: “break out the how this globe is made”): the place card's lines each open their part,
@@ -767,7 +767,7 @@ srv.listen(0, '127.0.0.1', async () => {
       // for the distance, and not drawn: Evan, 10 Dec 2026, “way too messy”)
       await p.locator('.g3-info .link', { hasText: 'Follow this ground' }).click();
       const fol = await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
-      ok('the living globe: a tapped place’s ground can be followed through time, named by the nearest town (or where it is), so a pin left on the device says what it is', fol && /^Ground (near|at) /.test(fol.name) && fol.steps > 400 && new RegExp(fol.name.replace(/[()°]/g, '.') + ', 66 million years ago').test(await p.locator('.g3-towncard').innerText().catch(() => '')), JSON.stringify(fol));
+      ok('the living globe: a tapped place’s ground can be followed through time, named by the nearest town (or where it is), so a pin left on the device says what it is', fol && /^Ground (near|at|about [\d,]+ km from) /.test(fol.name) && fol.steps > 400 && new RegExp(fol.name.replace(/[()°]/g, '.') + ', 66 million years ago').test(await p.locator('.g3-towncard').innerText().catch(() => '')), JSON.stringify(fol));
       await p.locator('.g3-townbtn').click(); await p.locator('.g3-town input').fill('Toronto'); await p.keyboard.press('Enter');
       await p.waitForFunction(() => { const m = window.__globe3d.marks(); return m.town && m.town.name === 'Toronto'; }, null, { timeout: 30000 }).catch(() => {});
       const tc = await p.locator('.g3-towncard').innerText().catch(() => ''), tm = await p.evaluate(() => window.__globe3d.marks()), kept = await p.evaluate(() => localStorage.getItem('beforeus.globe3d.town'));
@@ -2207,7 +2207,7 @@ srv.listen(0, '127.0.0.1', async () => {
         // relative's or one member of the group, and that the colours are the picture's own; an animal drawn in code says it is a broad shape
         const lic = c => c && c.links.length === 2 && /^https:\/\/www\.phylopic\.org\/images\//.test(c.links[0]) && /^https:\/\/creativecommons\.org\//.test(c.links[1]) && /PhyloPic/.test(c.credit) && /no fossil here keeps a colour/.test(c.credit);
         ok(dev + ': each standing animal’s card in the diorama credits the artist of its outline and the licence, says when the outline is a relative’s or one member of the group, and that its colours are the picture’s own; an animal drawn in code says it is a broad shape, not a portrait',
-          lic(card) && /Outline by Tasman Dixon/.test(card.credit) && !/relative|member/.test(card.credit)
+          lic(card) && /Outline by Alessio Ciaffi \(CC BY 4\.0\)/.test(card.credit) && !/relative|member/.test(card.credit)
             && lic(rel) && rel.h === 'Rebbachisaurus' && /a relative’s/.test(rel.credit) && /Limaysaurus tessonei/.test(rel.credit) && /Michael P\. Taylor/.test(rel.credit)
             && lic(mem) && /one member of the group/.test(mem.credit) && /Ekrixinatosaurus novasi/.test(mem.credit)
             && fish && fish.h === 'Onchopristis' && /Drawn in code as a broad shape seen from above, not a portrait/.test(fish.credit) && !fish.links.length,
@@ -2401,6 +2401,114 @@ srv.listen(0, '127.0.0.1', async () => {
         for (const l of w.links) { const a = w.nodes.find(n => n.k === l[0]), z = w.nodes.find(n => n.k === l[1]); list.push({ where: w.id + ' ' + a.n + ' → ' + z.n, text: lineOf(w, l, z.k).text + ' ' + lineOf(w, l, a.k).text, t: w.at }); } }
       const hits = read(list), trap = read([{ where: 'x', text: 'Ate ferns. Likely: this was before the dinosaurs died out.' }, { where: 'x', text: 'Ate grass. Likely.', t: 150 }, { where: 'x', text: 'Ate ferns & horsetails. Likely.', t: 150 }]);
       ok('animals together: the eyeroll test reads every food web’s words and every “Ate … / Eaten by …” line the card can make: each web at its own moment: no classic mistake and nothing before its time (and it does catch each put in its way)', list.length === WEBS.length + WEBS.reduce((n, w) => n + w.links.length, 0) && !hits.length && trap.length === 2, JSON.stringify({ n: list.length, hits: hits.slice(0, 3), trap: trap.length })); }
+  }
+  // THE DESIGN-BOOK JUDGE'S LIST (tools/look/judge.mjs, docs/DESIGN.md; 21 Dec 2026: a judge who did not build it, shown the live site and the
+  // branch unlabelled; each fault it found on the branch is held here). On the globe: Hudson Bay and the Baltic are sea on today's Earth; no
+  // symbol stands without its name (a faith's ring, a great work's square, a route's line, a painting's dot at the rim) and no pin hangs off
+  // the Earth; nothing is lettered under a phone's card; the tapped ground has a mark that goes with its card; a pin with no outline is a
+  // lettered roundel, never an emoji; the moment's line steps aside while its own card is open. In the diorama: the conifer is drawn in
+  // strokes, a wader's legs and tail show through the water, a card keeps off the scale bar, and no line of “How sure are we?” repeats another.
+  for (const [dev, vp] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+    const ctx = await b.newContext({ ...vp, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    const mob = dev === 'phone', own = m => ['place', 'belief', 'work', 'route', 'empire'].includes(m.kind);
+    const go = async h => { await p.evaluate(x => { location.hash = x; }, '#/globe3d/' + h); const t = parseFloat(h);
+      const on = await p.waitForFunction(x => window.__globe3d && window.__globe3d.ready() && Math.abs(window.__globe3d.t() - x) < 1e-9, t, { timeout: 240000 }).then(() => true, () => false);
+      await p.waitForFunction(() => window.__globe3d.marks().settled, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(300); return on; };
+    await p.goto(url + '#/globe3d/0');
+    if (!await go('0')) { ok(dev + ': the judge’s list: the living globe opens at Today', false, 'not ready'); await ctx.close(); continue; }
+    // --- today's seas ---
+    { const sea = await p.evaluate(() => { const g = window.__globe3d; return { hudson: g.landAt(60, -86), baltic: g.landAt(58.5, 19.8), bothnia: g.landAt(62.5, 19.5), finland: g.landAt(62.5, 27), manitoba: g.landAt(55, -100), quebec: g.landAt(53, -72) }; });
+      ok(dev + ': on today’s Earth Hudson Bay and the Baltic are sea, with the land round them land (they are filled only before 2.6 million years ago, as on the classic view’s map)',
+        sea.hudson < 0.2 && sea.baltic < 0.2 && sea.bothnia < 0.2 && sea.finland > 0.8 && sea.manitoba > 0.8 && sea.quebec > 0.8, JSON.stringify(sea)); }
+    // --- no symbol without its name; nothing off the Earth ---
+    const faults = S => { const bare = S.list.filter(m => own(m) && !m.named && S.chosen !== m.kind + ':' + m.text && (m.f < 0.5 || m.kind === 'work' || m.kind === 'route' || m.kind === 'empire')).map(m => m.kind + ':' + m.text);
+      const off = S.list.filter(m => m.dotted && m.kind !== 'town' && m.kind !== 'spark' && Math.hypot(m.x - S.cx, m.y - S.cy) > S.R - (m.life ? 12 : 7) + 1).map(m => m.kind + ':' + m.text);
+      const hang = S.list.filter(m => m.dotted && own(m) && m.named && m.f < 0.5 && [[m.box[0], m.box[1]], [m.box[2], m.box[1]], [m.box[0], m.box[3]], [m.box[2], m.box[3]]].some(([x, y]) => Math.hypot(x - S.cx, y - S.cy) > S.R + 6)).map(m => m.kind + ':' + m.text);
+      const lone = S.lines.filter(l => l.drawn && /^[rw]:/.test(l.key) && !S.list.some(m => m.lk === l.key)).map(l => l.key);
+      return { bare, off, hang, lone }; };
+    { const S = await p.evaluate(() => window.__globe3d.shown()), F = faults(S), small = S.R < S.nameR, k = n => S.list.filter(m => m.kind === n);
+      const M = await p.evaluate(() => { const m = window.__globe3d.marks(); return { works: m.works.length, routes: m.routes.length, beliefs: m.beliefs.length }; });
+      ok(dev + ': today’s Earth has no symbol without its name: no bare ring, square or dot of a faith, a great work, a route, an empire or a painting at the rim; no pin hangs off the Earth; no name of theirs hangs off it; and no road, wall or route is drawn without its own mark',
+        M.works > 0 && M.beliefs > 0 && !F.bare.length && !F.off.length && !F.hang.length && !F.lone.length, JSON.stringify({ R: S.R, M, F }));
+      ok(dev + (small ? ': on a small Earth (under the size at which lesser names appear) no great work, trade route or unnamed faith is drawn at all' : ': on a big Earth the great works are lettered beside their squares'),
+        small ? !k('work').length && !k('route').length && k('belief').every(m => m.named) : k('work').length > 0 && k('work').every(m => m.named), JSON.stringify({ R: S.R, nameR: S.nameR, works: k('work').map(m => m.text + (m.named ? '' : ' (bare)')), routes: k('route').length, beliefs: k('belief').map(m => m.text + (m.named ? '' : ' (bare)')) })); }
+    // the same rule round the Earth: eight views of recorded history and of the Jurassic
+    { const bad = [];
+      for (const [h, views] of [['0.0005', [[30, 0], [30, 90], [30, 180], [30, -90], [-20, 30], [60, 20]]], ['150', [[0, 0], [0, 120], [0, -120], [50, 60]]]]) { if (!await go(h)) { bad.push(h + ': not ready'); continue; }
+        for (const [la, lo] of views) { const S = await p.evaluate(([a, o]) => { const g = window.__globe3d; g.view(a, o, g.fitDist()); return g.shown(); }, [la, lo]), F = faults(S);
+          if (F.bare.length || F.off.length || F.hang.length || F.lone.length) bad.push(h + ' @' + la + ',' + lo + ' ' + JSON.stringify(F)); } }
+      ok(dev + ': turned to ten other views (recorded history and the Jurassic) the same holds: no symbol without its name, no pin or name of theirs off the Earth, no line without its mark', !bad.length, bad.slice(0, 3).join(' | ')); }
+    // --- an open card's own mark is drawn whatever the Earth's size ---
+    { await go('0.002?open=empire:rome'); await p.waitForSelector('.g3-info', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(500);
+      const S = await p.evaluate(() => window.__globe3d.shown()), mine = S.list.find(m => S.chosen === m.kind + ':' + m.text);
+      ok(dev + ': the open card’s own mark is drawn and named (an empire opened from a link)', /^empire:/.test(S.chosen) && !!mine && mine.named, JSON.stringify({ chosen: S.chosen, mine }));
+      if (mob) ok('phone: with a card open, no name or pin lies under the card', S.cardTop != null && S.list.every(m => m.box[3] <= S.cardTop + 2), JSON.stringify({ cardTop: S.cardTop, under: S.list.filter(m => m.box[3] > S.cardTop + 2).map(m => m.text) }));
+      await p.locator('.g3-info .x').first().click(); await p.waitForTimeout(300); await p.waitForFunction(() => !document.querySelector('.g3-info'), null, { timeout: 5000 }).catch(() => {}); }
+    // --- pins with no outline are lettered roundels ---
+    { await go('1.8'); const L = await p.evaluate(() => ({ monos: [...document.querySelectorAll('.g3-mk.life i.mono')].map(e => e.textContent), emoji: [...document.querySelectorAll('.g3-mk.life')].filter(e => /\p{Extended_Pictographic}/u.test(e.textContent)).length, n: document.querySelectorAll('.g3-mk.life').length }));
+      ok(dev + ': at 1.8 million years ago every pin without an outline is a lettered roundel (the human family by its genus: H, Au, P), and no pin is an emoji',
+        L.n > 0 && L.emoji === 0 && L.monos.length > 0 && L.monos.every(s => /^[A-Z][a-z]?$/.test(s)) && L.monos.includes('H'), JSON.stringify({ n: L.n, emoji: L.emoji, monos: [...new Set(L.monos)] })); }
+    // --- the tapped ground's mark ---
+    { await go('150'); await p.evaluate(() => { const g = window.__globe3d; g.view(20, -20, g.fitDist()); }); await p.waitForTimeout(300);
+      const pt = await p.evaluate(() => window.__globe3d.landPoint()), ll0 = pt && await p.evaluate(([x, y]) => window.__globe3d.under(x, y), pt);
+      if (pt) await p.evaluate(([x, y]) => window.__globe3d.tapAt(x, y), pt);
+      const open = await p.waitForSelector('.g3-info dl', { timeout: 30000 }).then(() => true, () => false); await p.waitForTimeout(900);
+      const T = await p.evaluate(() => { const g = window.__globe3d, S = g.shown(), e = document.querySelector('.g3-tap'); return { tap: S.tap, vis: getComputedStyle(e).visibility, cardTop: S.cardTop, ll: S.tap ? g.under(S.tap.x, S.tap.y) : null, card: document.querySelector('.g3-info') ? document.querySelector('.g3-info').innerText : '' }; });
+      const near = T.ll && ll0 && Math.abs(T.ll[0] - ll0[0]) < 1.2 && Math.abs(((T.ll[1] - ll0[1] + 540) % 360) - 180) < 1.2 / Math.max(0.2, Math.cos(ll0[0] * Math.PI / 180));
+      ok(dev + ': a tap on the ground leaves a clear mark on the very ground tapped (a ring 22 px across, following it as the Earth moves aside for the card)' + (mob ? ', or none when that ground is under the card' : ''),
+        open && (T.tap ? T.vis === 'visible' && Math.abs(T.tap.w - 22) < 2 && near && (T.cardTop == null || T.tap.y + 11 <= T.cardTop + 1) : mob && T.vis === 'hidden'), JSON.stringify({ pt, ll0, T: { ...T, card: undefined } }));
+      ok(dev + ': the place card gives its plate’s source and no block number', open && /Plate model, Merdith et al\. 2021/.test(T.card) && !/block \d+/i.test(T.card), T.card.slice(0, 200));
+      await p.locator('.g3-info .x').first().click(); await p.waitForTimeout(500);
+      const gone = await p.evaluate(() => ({ tap: window.__globe3d.shown().tap, vis: getComputedStyle(document.querySelector('.g3-tap')).visibility }));
+      ok(dev + ': the mark goes with its card', !gone.tap && gone.vis === 'hidden', JSON.stringify(gone)); }
+    // --- the moment's line steps aside while “The Earth, then” is open ---
+    { await go('150?open=then'); const open = await p.waitForSelector('.g3-then', { timeout: 30000 }).then(() => true, () => false); await p.waitForTimeout(300);
+      const a = await p.evaluate(() => { const e = document.querySelector('.g3-ledebox'); return e ? { said: e.classList.contains('said'), vis: getComputedStyle(e).visibility } : null; });
+      await p.locator('.g3-then .x').first().click(); await p.waitForTimeout(400);
+      const z = await p.evaluate(() => { const e = document.querySelector('.g3-ledebox'); return e ? { said: e.classList.contains('said'), vis: getComputedStyle(e).visibility, text: e.innerText } : null; });
+      ok(dev + ': while “The Earth, then” is open the moment’s line under the period is not said twice (hidden), and it comes back when the card closes',
+        open && !!a && a.said && a.vis === 'hidden' && !!z && !z.said && z.vis === 'visible' && z.text.length > 20, JSON.stringify({ a, z })); }
+    // --- the diorama ---
+    { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')).find(d => d.id === 'kemkem'), con = D.ground.find(g => g.id === 'conifers'), UP = 0.8;
+      await p.goto(url + '#/diorama/kemkem'); const on = await p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 120000 }).then(() => true, () => false);
+      if (!on) { ok(dev + ': the judge’s list: the diorama opens', false, 'not ready'); await ctx.close(); continue; }
+      // the conifer: strokes, not flat shapes
+      { const r = await p.evaluate(([tall, crown, UP]) => { const d = window.__diorama; d.set(0); const cast = d.cast(0), trees = d.trees();
+          let best = 0, bd = -1; trees.forEach((t, i) => { const m = Math.min(...cast.map(c => Math.hypot(c.x - t[0], c.y - t[1])), ...trees.filter((_, j) => j !== i).map(o => Math.hypot(o[0] - t[0], o[1] - t[1]))); if (m > bd) { bd = m; best = i; } });
+          const t = trees[best]; d.look(t[0], t[1]); const v = d.view(), H = tall * v.ppm * UP, R = crown / 2 * v.ppm; d.pan(0, Math.min(H * 0.6, v.h * 0.3));
+          const [bx, by] = d.at(t[0], t[1]), box = [bx - R * 0.55, by - H * 0.9, R * 1.1, H * 0.36], px = d.pixels(...box), n = px.d.length / 4, cnt = new Map();
+          for (let i = 0; i < px.d.length; i += 4) { const k = (px.d[i] >> 3) << 10 | (px.d[i + 1] >> 3) << 5 | px.d[i + 2] >> 3; cnt.set(k, (cnt.get(k) || 0) + 1); }
+          const top = [...cnt.values()].sort((a, b) => b - a); let green = 0; for (let i = 0; i < px.d.length; i += 4) if (px.d[i + 1] > px.d[i] + 12 && px.d[i + 1] > px.d[i + 2] + 8) green++;
+          return { ppm: v.ppm, R, H, n, most: top[0] / n, kinds: top.filter(c => c / n > 0.04).length, green: green / n }; }, [con.tall_m || 25, con.crown_m || 10, UP]);
+        ok(dev + ': the diorama’s conifer is drawn in strokes as its ground is: across its crown no one colour fills half the pixels, at least three tones each take a share, and it is green',
+          r.n > 400 && r.green > 0.6 && r.most < 0.5 && r.kinds >= 3, JSON.stringify(r)); }
+      // a wader's legs and tail are seen through the water
+      { const r = await p.evaluate(() => { const d = window.__diorama; let T = -1; for (let t = 0; t <= 600 && T < 0; t += 3) { const s = d.cast(t).find(c => c.name === 'Spinosaurus'); if (s && s.ground === 'water') T = t; }
+          if (T < 0) return null; d.set(T); let s = d.cast(T).find(c => c.name === 'Spinosaurus'); d.look(s.x, s.y); const v = d.view(), S = s.len * v.ppm; s = d.cast(T).find(c => c.name === 'Spinosaurus');
+          const below = [s.gx - S * 0.55, s.gy + 1, S * 1.1, S * 0.07], above = [s.gx - S * 0.55, s.gy - S * 0.4, S * 1.1, S * 0.38];
+          d.seenThrough(0.3); const b1 = d.pixels(...below).d, a1 = d.pixels(...above).d; d.seenThrough(0); const b0 = d.pixels(...below).d, a0 = d.pixels(...above).d; d.seenThrough(0.3);
+          const diff = (x, y) => { let n = 0; for (let i = 0; i < x.length; i += 4) if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 12) n++; return n; };
+          d.set(null); return { T, S, below: diff(b1, b0), above: diff(a1, a0), n: b1.length / 4 }; });
+        ok(dev + ': a wading Spinosaurus keeps its whole shape: its legs and the low end of its deep tail are seen faintly through the water (the picture under its waterline changes when that is switched off, the picture above it does not)',
+          !!r && r.below > Math.max(60, r.n * 0.02) && r.above === 0, JSON.stringify(r)); }
+      // a card keeps off the scale bar and north
+      { const boxes = sel => p.evaluate(s => { const q = x => { const e = document.querySelector(x); if (!e) return null; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { l: r.left, t: r.top, r: r.right, b: r.bottom, vis: c.visibility !== 'hidden' && c.display !== 'none' && r.width > 0 }; }; return { card: q(s), scale: q('.dio-scale'), bar: q('.dio-bar'), n: q('.dio-n') }; }, sel);
+        const clear = B => !!B.card && !!B.scale && B.scale.vis && B.bar.vis && B.n.vis && (B.card.b <= B.scale.t + 1 || B.card.t >= B.scale.b - 1 || B.card.l >= B.scale.r - 1 || B.card.r <= B.scale.l + 1);
+        await p.evaluate(() => { const d = window.__diorama; d.set(0); const s = d.cast(0).find(c => c.name === 'Spinosaurus'); d.look(s.x, s.y); });
+        const s = await p.evaluate(() => { const d = window.__diorama, s = d.cast(0).find(c => c.name === 'Spinosaurus'), r = document.querySelector('.dio-cv').getBoundingClientRect(); return [r.left + s.sx, r.top + s.sy]; });
+        await p.mouse.click(s[0], s[1]); const carded = await p.waitForSelector('.dio-card', { timeout: 10000 }).then(() => true, () => false); await p.waitForTimeout(200);
+        const B1 = await boxes('.dio-card'), name = carded ? await p.locator('.dio-card h2').innerText() : '';
+        await p.keyboard.press('Escape'); await p.waitForTimeout(200); await p.evaluate(() => window.__diorama.set(null));
+        await p.locator('.dio-cap button').click(); await p.waitForSelector('.dio-sure', { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(200);
+        const B2 = await boxes('.dio-sure');
+        ok(dev + ': with an animal’s card open, and with “How sure are we?” open, the diorama’s scale bar and its arrow for north stay in view and the card does not lie on them', carded && clear(B1) && clear(B2), JSON.stringify({ name, B1, B2 }));
+        const lis = await p.evaluate(() => [...document.querySelectorAll('.dio-sure li')].map(li => li.innerText.replace(/\s+/g, ' ').trim()));
+        const runs = t => { const w = t.toLowerCase().replace(/[^a-z’' ]+/g, ' ').split(/\s+/).filter(Boolean), o = new Set(); for (let i = 0; i + 5 <= w.length; i++) o.add(w.slice(i, i + 5).join(' ')); return o; };
+        const twice = []; lis.forEach((a, i) => { const A = runs(a); lis.slice(i + 1).forEach(z => { const hit = [...runs(z)].find(x => A.has(x)); if (hit) twice.push(hit); }); });
+        ok(dev + ': no line of “How sure are we?” says again what another has said (no five words in a row in two of them)', lis.length >= 8 && !twice.length, JSON.stringify({ n: lis.length, twice: twice.slice(0, 3) })); }
+    }
+    ok(dev + ': the judge’s list ran without a page error', !errs.length, errs.slice(0, 2).join(' | '));
+    await ctx.close();
   }
   // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
   { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];

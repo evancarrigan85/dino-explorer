@@ -176,6 +176,8 @@ builds, passes the checks and has been looked at.
   Life older than that has no plate, so it is listed without pins. Where no seas map is in charge (before 540 Ma, and
   3–2.6 Ma) `landPath(t, fill)` leaves out today’s lakes and fills Hudson Bay and the Baltic (`PLUGS`, each riding the
   plate under its anchor): they are ice-age features. Big enclosed seas (Black Sea, Caspian) stay until 540 Ma.
+  (`landPath(t, fill, plugs = fill)`: the living globe asks for the fill at every age, and for the plugs only before `FILL_T`, 2.6 Ma; with
+  both it had drawn Hudson Bay and the Baltic as land today.)
   On the globe, for today only, `WorldMap.setGeoid(true)` shows **the real shape**: today’s gravity shape (the geoid,
   `geoid-data.js` from `build_geoid.py`, EGM2008) with every bump drawn taller (10,000× by default; the card’s slider sets it, `WorldMap.setGeoidScale(x)`, 1 = real size). It is a `d3.geoProjection` whose
   points are pushed out or in by their height (`geoidRaw`), so land, labels, pins and taps all follow it; the light-and-
@@ -324,6 +326,8 @@ builds, passes the checks and has been looked at.
   then a relative by the card’s group (`GROUPS`), with `NAMES` for cards without a scientific name and the corrections
   from checking every pick by eye (`~` same animal under another name, `!` no relative, `img=` one drawing, `BAD` never).
   A group whose members look too different gets no relative’s outline at all: the emoji is better than a wrong shape.
+  An outline must show what the card says (Spinosaurus's is Alessio Ciaffi's, CC BY 4.0, since 21 Dec 2026: it has the deep paddle of a tail the
+  card describes, where the earlier one tapered); `--only <key>` redoes one site outline and keeps the cards' part of the data file.
   Human-family cards keep their emoji until each outline is checked against the card (posture, tools).
   `data_survival.js` holds what helped people and what threatened them (“At this time” in the Humans
   tab): each entry has a window in Ma (`t`) or calendar years (`y`) and starts at its oldest evidence.
@@ -468,7 +472,8 @@ builds, passes the checks and has been looked at.
   there then, and how far the plate has carried it since (the path's steps added up); any tapped
   place can be followed (“Follow this ground”), named by the nearest town on the list (`groundName`: “Ground near Calgary”, else its latitude and
   longitude; a pin saved as “This ground” is renamed so, `savedTown`; Evan, 15 Dec 2026, found a forgotten pin reading as his town “in India”);
-  the place card's “today this ground is at …” adds “(near X)”; “Use where I am” (`askHere`, the browser's location rounded to 0.01°, “My place
+  the place card's “today this ground is at …” adds “(near X)”, and says no more than the distance allows (`nearTown`: “at X” under 30 km,
+  “near X” under `NEAR_KM` 150, else “about N km from X” to the nearest 50, to 800 km; 430 km away had read “near Madrid”); “Use where I am” (`askHere`, the browser's location rounded to 0.01°, “My place
   (near X)”, said to stay on the device); remembered on the device (`beforeus.globe3d.town`). Hooks `marks().town`, `landPoint()`.
   **Take me to…** (`app/src/GlobeFind.tsx`; Evan, 15 Dec 2026: “Search and shareable links”; the magnifier in the header, in the tools row on a
   phone, or “/”): one box over the moments (its first offers, the time panel no longer holds them), the periods, the paintings, the eruptions
@@ -673,6 +678,20 @@ builds, passes the checks and has been looked at.
   view | The drawn globe” (the two older views are the first lines of “How this globe is made”, `.g3-otherviews`, on every screen; a wide
   screen keeps the quiet words in the header too) and no bare numbers beside the tools (`.g3-ct` hidden under 600 px; the Life and Layers
   buttons say their counts in `aria-label` and `title`), and the opener's pill stands on a nearly opaque ground (0.94) with no blur.
+  **The design-book judge's list** (21 Dec 2026; `tools/look/judge.mjs`: one judge who did not build the screens, shown the 16 Dec live site and
+  the branch unlabelled; its faults fixed one by one, each with its check in check.cjs's “THE DESIGN-BOOK JUDGE'S LIST” block, both devices):
+  **Hudson Bay and the Baltic are sea** for the last 2.6 Myr (see `landPath` above); **no symbol without its name** (rule 5, on the marks: a
+  faith's ring, a great work's square and a trade route are drawn only once the Earth's radius on the screen reaches `nameR` (260 px), or when
+  theirs is the open card; a great work is lettered from then (a CSS rule had shown its name only under the pointer); a great work, a route or an empire with no
+  room for its name is not drawn; a pin or dot lies wholly on the Earth or is not drawn, `edge`; near the rim a painting's, faith's, work's,
+  route's or empire's name is lettered towards the Earth's middle where it fits wholly on the Earth, `onEarth`, and else the mark waits until
+  the Earth has turned; **a line is drawn only while its own mark is**, `Mark.lk`, `LOWN`, `placeLines` after the marks); **the open card's own
+  mark is always drawn and named** (`CH.key`, kept by the `chosen` API; placed first in the full pass, so no other name takes its room), and on a
+  phone **nothing is lettered under the card** (`cardTop`); **the tapped ground is marked** (`TAP`, `.g3-tap`, `placeTap`: a 22 px gold ring
+  that rides the ground it marks and goes when its card closes, `untap`); the place card's source says the plate model, not the model's block
+  number; the moment's line is hidden while its own card is open (`.g3-ledebox.said`: the card's headline said it twice); **an animal with no
+  outline is a lettered roundel** on the globe (`monoOf`, `i.mono`), never an emoji. Hook `shown()` (every mark as a full pass leaves it: kind,
+  name, whether lettered, which side, its box, how far it faces the reader; the lines drawn; the tap mark; the card's top).
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
   thing is there; this says how it looks, the same way every time. 28 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
   desktop and a phone, the whole Earth and close, a place card, the life list, an animal’s card on a phone, the pencil lens, the Earth cut open, the card of “The Earth, then” on a phone, and Today on a small laptop, `DEVICES.laptop`, 1000 × 640), each drawn in headless Chromium and measured
@@ -868,18 +887,22 @@ builds, passes the checks and has been looked at.
   true plan at one scale filled with short strokes of a fixed size on the screen (made once into 256 px tiles at scales √2 apart, kept); two
   sands, one green and one deep blue carry it; no outlines on the land, only soft shadows; the plants at the water's edge are leafy rosettes seen
   from above, **never blades in a row: there was no grass**; anything tall is drawn standing up the page (`UP` 0.8 of its height) with its shadow
-  on the plan, and standing things are drawn in the order of their feet up the screen. **The animals** (`figures.ts`): the ones that stand (the
+  on the plan, and standing things are drawn in the order of their feet up the screen; **a conifer is made of the ground's own strokes**
+  (`tree()`: a tapered trunk with bark strokes, seven tiers, each a ragged dark underside and needle strokes radiating from the trunk in three
+  greens, lit from the upper left, with hanging strokes at the branch ends; it had been smooth ovals, which the judge read as another manner). **The animals** (`figures.ts`): the ones that stand (the
   five dinosaurs) are cut-outs of the site's own PhyloPic outlines (`app/public/sil/`; CC0 or CC BY, the artist and licence on each card, and “a
   relative’s” or “one member of the group” where the outline is not the animal's own), laid to the animal's length, turned over when it walks the
   other way, in this picture's own muted tone with stroke texture; **the only bright colour** (`ACCENT`) is a line along head, neck and shoulders,
-  and the card says no fossil here keeps a colour; a wader is cut at the waterline; the swimmers, the turtles and the fliers are broad shapes seen
+  and the card says no fossil here keeps a colour; a wader is cut at the waterline, and the part of it under the water is drawn faint
+  (`SEEN.a` 0.3, as the fish are seen: without it Spinosaurus, the wader, showed no tail); the swimmers, the turtles and the fliers are broad shapes seen
   from above, drawn in code, and their cards say so. **The page**: a scale bar that follows the zoom with an arrow for north; drag, pinch, wheel,
   + and −, arrow keys; a tap names an animal (its size, what was found, what is imagined, whose outline) or a part of the ground (what the rocks
   show, with its papers); “How sure are we?” sorts every part under found in these rocks, worked out, imagined, and says how it is drawn;
+  on a phone an open card stands above the scale bar, never over it, and no two lines of “How sure are we?” say the same thing;
   less motion gives a still picture; Back is the living globe at the moment it came from. **Ways in** from the living globe: “See it from above →”
   on the place's card, “Take me to…”, and a pill when the camera is close over the place (`OVER_DIST`, `OVER_COS`). Hooks `__diorama`: `ready()`,
   `cuts()`, `view()`, `at(x, y)`, `ground(sx, sy)`, `cast(t)` (each animal's place, ground, round and where it is drawn), `set(t)`, `look`, `pan`,
-  `zoom`, `hash()`. check.cjs holds it in two blocks (“THE WAY INTO THE DIORAMA FROM THE GLOBE”, “THE DIORAMA”); `tools/eyeroll.mjs` reads the
+  `zoom`, `hash()`, `trees()`, `pixels(x, y, w, h)`, `seenThrough(a?)`. check.cjs holds it in two blocks (“THE WAY INTO THE DIORAMA FROM THE GLOBE”, “THE DIORAMA”); `tools/eyeroll.mjs` reads the
   scene's words against the guardrails at the scene's own time. A new site needs a brief, a scene file and its outlines checked by eye.
 - **No 3D models for now** (Evan, 1 Dec 2026: “just the high quality, emotive and evocative unified art scene of the dig sites,
   and fossil locations identified”): a site is seen as one painting; no button leads to the 3D scene (`SHOW_3D` in `SiteView.tsx`;

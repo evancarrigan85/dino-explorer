@@ -22,7 +22,7 @@ import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM,
 import periodsJson from './content/periods.json';
 import { besideProbe, besideAll } from './GlobeBeside';
 import { Alongside, Meals, WebView, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
-import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
+import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, monoOf, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
@@ -113,7 +113,9 @@ const TOWN_KEY = 'beforeus.globe3d.town', BAR_KEY = 'beforeus.globe3d.timebar';
 // remembered on the device says where it is (Evan, 15 Dec 2026: “it was showing I was in like India” — a ground once followed and kept, named
 // only “This ground”, read as his own town)
 const kmApart = (a1: number, o1: number, a2: number, o2: number) => { const D = Math.PI / 180, h = Math.sin((a2 - a1) * D / 2) ** 2 + Math.cos(a1 * D) * Math.cos(a2 * D) * Math.sin((o2 - o1) * D / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(h))); };
-const nearTown = (lat: number, lon: number) => { let n = '', bd = 800; for (const [name, a, o] of GLOBE.towns) { const d = kmApart(lat, lon, a, o); if (d < bd) { bd = d; n = name; } } return n ? (bd < 30 ? 'at ' : 'near ') + n : ''; };
+const NEAR_KM = 150;
+const nearTown = (lat: number, lon: number) => { let n = '', bd = 800; for (const [name, a, o] of GLOBE.towns) { const d = kmApart(lat, lon, a, o); if (d < bd) { bd = d; n = name; } } return n ? (bd < 30 ? 'at ' + n : bd < NEAR_KM ? 'near ' + n : 'about ' + Math.round(bd / 50) * 50 + ' km from ' + n) : ''; };
+// (“near” only within NEAR_KM: a place 430 km from Madrid, by the sea beside Barcelona, read as “near Madrid”; further off it gives the distance)
 // a place card's first line, in plain words: land or sea and how high or deep, how far from the equator it lay, and where that ground is today
 // (the share eval, 16 Dec 2026: the card had led with degrees and “Block 90 of the model”)
 const placeLead = (i: { lat: number; t: number; e?: number | null; unknown?: boolean; today?: [number, number] | null }) => {
@@ -1146,7 +1148,7 @@ export function Globe3D() {
   const [status, setStatus] = useState('Gathering the maps…'), [about, setAbout] = useState<false | true | HowId>(false), [ms, setMs] = useState<number | null>(null);
   const compassRef = useRef<HTMLButtonElement>(null);   // (its needle is turned by the frames themselves, not by React)
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
-    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
+    life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; chosen: (key: string) => void; untap: () => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
     aim: (A: Aim) => void; viewNow: () => number[]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void; compass: () => void; moved: (x: Life, tt: number) => Moves | null } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [thenOpen, setThenOpen] = useState(false), [eng, setEng] = useState<ThenEngine | null>(null);   // (recorded history, once fetched: a belief's card links its kin)
   const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null), [together, setTogether] = useState<Together | null>(null), [webs, setWebs] = useState<Web[] | null>(null);
@@ -1172,7 +1174,10 @@ export function Globe3D() {
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
   const [layers, setLayers] = useState<Layers>({ relief: true, plates: false, motion: false, fossils: false, rocks: false, ice: true, sky: true, names: true, places: true, life: true, waters: true, empires: true, cities: true, beliefs: true, routes: true, works: true, inside: false });
   const [rockN, setRockN] = useState<{ n: number[]; src: Paper | null } | null>(null), [pick, setPick] = useState<Pick | null>(null), [info, setInfo] = useState<Info | null>(null), [stats, setStats] = useState<{ deep: boolean; plates: number; fastest: number; finds: number | null; slice: number } | null>(null);
-  useEffect(() => { api.current?.belief(pick && 'belief' in pick ? pick.belief.id : null); }, [pick]);   // (a belief's card draws where it travelled)
+  useEffect(() => { api.current?.belief(pick && 'belief' in pick ? pick.belief.id : null);
+    // (the open card's own mark is drawn and named whatever the Earth's size: a great work, a trade route, an empire, a painted place)
+    api.current?.chosen(!pick ? '' : 'work' in pick ? 'work:' + pick.work.name : 'route' in pick ? 'route:' + pick.route.name : 'empire' in pick ? 'empire:' + pick.empire.name : ''); }, [pick]);   // (a belief's card draws where it travelled)
+  useEffect(() => { if (!info) api.current?.untap(); }, [info]);   // (the tapped ground's mark goes with its card)
   const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
   const setTRef = useRef(setT); setTRef.current = setT;
   useEffect(() => { document.title = 'Before Us — the living globe'; }, []);
@@ -1350,6 +1355,7 @@ export function Globe3D() {
       for (const r of rocksAt(b)) if (r.v.dot(p) > c) n[r.k]++; return n; };
     // names and places: words and buttons over the canvas, each tied to its plate and placed after every frame
     const overlay = document.createElement('div'); overlay.className = 'g3-marks'; el.appendChild(overlay);
+    const tapEl = document.createElement('i'); tapEl.className = 'g3-tap'; tapEl.setAttribute('aria-hidden', 'true'); tapEl.style.visibility = 'hidden'; el.appendChild(tapEl);
     // the lines of recorded history (trade routes, walls and roads, a chosen belief's travels): drawn on a layer of their own over the globe, worked out
     // again after every frame from points on the ground, so they stay sharp at any distance and cross the seas
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'g3-lines'); svg.setAttribute('aria-hidden', 'true'); el.insertBefore(svg, overlay);
@@ -1358,9 +1364,17 @@ export function Globe3D() {
     let lines: Line[] = []; const SEL: { belief: string | null } = { belief: null };
     // (st: the element's own style; then what the element holds now, kept here and never read back from it: vis, shown or hidden; op, its
     // opacity in twentieths; tx, ty, where it stands; cf, cn, cb, its flip, named and bare classes; dx, from its point to its box's left edge)
-    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number;
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number; lk?: string;
       st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
+    // (each route's and great work's line, by its key, to the mark that names it: placeLines draws a line only while its mark is drawn)
+    const LOWN = new Map<string, Mark>();
+    // the card that is open, as kind:name (the page says so, `chosen`): its mark is drawn and named at any size
+    const CH = { key: '' };
+    // a phone's open card, handle and all: the screen's y where it begins (names and pins under it are not drawn: the handle lay across a land's name)
+    let cardTop = Infinity;
+    // the tapped ground's mark: a ring over the names and pins (the ring on the ground itself, a pixel or two thick, was lost under a pin)
+    const TAP = { ground: false, tf: '', v: new THREE.Vector3() };
     const LIFE: { all: Life[] | null; sel: string | null } = { all: null, sel: null };
     const HIST: { d: HistData | null; asked: boolean } = { d: null, asked: false };
     const regionsFor = (tt: number): Region[] | null => { if (!L.empires || tt > HIST_T || !HIST.d) return null; const y = yearOf(tt), out: Region[] = [];
@@ -1410,9 +1424,9 @@ export function Globe3D() {
         // each belief of the year at the place it began (the oldest, the spirits and ancestors, began everywhere: it has no place); each trade route
         // named at its middle, in its colour; the great works after the cities, at their places
         for (const b of HIST.d.beliefs) if (b.origin && belNow(b, y) && b !== bsel) list.push({ kind: 'belief', text: b.name, p: lifted(vOf(b.origin[1], b.origin[0])), pick: { belief: b } });
-        for (const r of HIST.d.routes) if (rtNow(r, y)) list.push({ kind: 'route', text: r.name, p: lifted(vOf(r.label[1], r.label[0])), pick: { route: r }, col: r.color });
+        for (const r of HIST.d.routes) if (rtNow(r, y)) list.push({ kind: 'route', text: r.name, p: lifted(vOf(r.label[1], r.label[0])), pick: { route: r }, col: r.color, lk: 'r:' + r.id + ':' + r.color });
         (W.citiesAt(HIST.d.cities, y) as CityRaw[]).slice(0, 40).forEach((k, r) => list.push({ kind: 'city', text: k.name, p: lifted(vOf(k.C.lon, k.C.lat)), pick: { city: cityNow(k, r + 1, HIST.d!.cityPapers) }, named: r < 12, big: k.pop >= 1e6, rank: r }));
-        for (const w of HIST.d.works) if (wkNow(w, y)) list.push({ kind: 'work', text: w.name, p: lifted(vOf(w.at[1], w.at[0])), pick: { work: w } }); }
+        for (const w of HIST.d.works) if (wkNow(w, y)) list.push({ kind: 'work', text: w.name, p: lifted(vOf(w.at[1], w.at[0])), pick: { work: w }, lk: 'w:' + w.id }); }
       // the lines' strokes, in the atlas map's own symbols: a trade route dashed in its colour, a road cased pale and red-brown, a wall dark with
       // battlement ticks; each on a thin dark edge, so it reads on any ground
       const stroke = (d: Record<string, string>) => { const q = document.createElementNS(NS, 'path'); for (const k in d) q.setAttribute(k, d[k]); svg.appendChild(q); return q; };
@@ -1433,16 +1447,17 @@ export function Globe3D() {
       list.push(...lifeNow);
       marks = list.map(m => { const e = document.createElement(m.pick || m.life ? 'button' : 'span'); e.className = 'g3-mk ' + m.kind + (m.fx ? ' ' + m.fx : '') + (m.size && m.size >= 15 ? ' big' : '');
         if (m.life) { const x = m.life; e.classList.toggle('named', !!m.named); e.classList.toggle('sel', x.id === LIFE.sel); e.setAttribute('aria-label', x.n + ': its card');
-          const pic = document.createElement('i'); if (x.p) { pic.className = 'sil'; pic.style.setProperty('--m', silUrl(x.p[0])); } else pic.textContent = x.e;
+          const pic = document.createElement('i'); if (x.p) { pic.className = 'sil'; pic.style.setProperty('--m', silUrl(x.p[0])); } else { pic.className = 'mono'; pic.textContent = monoOf(x); }
           const nm = document.createElement('span'); nm.textContent = x.n; e.append(pic, nm);
-          e.addEventListener('click', () => { setInfo(null); setPick(null); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); onLifeRef.current(x); }); }
+          e.addEventListener('click', () => { setInfo(null); setPick(null); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); onLifeRef.current(x); }); }
         else if (m.pick) { const dot = document.createElement('i'), nm = document.createElement('span'); nm.textContent = m.text; e.append(dot, nm); e.setAttribute('aria-label', m.text + ': what is known'); const pk = m.pick;
           if (m.col) dot.style.background = m.col; e.classList.toggle('named', !!m.named); e.classList.toggle('bigc', !!m.big);
-          e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); kick(300); }); }
+          e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); }); }
         else e.textContent = m.text;
         e.style.visibility = 'hidden'; overlay.appendChild(e);
         return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0 }; });
       // each mark measured twice: with its name, and as its dot alone (a name the view has no room for steps back to its dot, below)
+      LOWN.clear(); for (const m of marks) if (m.lk) LOWN.set(m.lk, m);
       overlay.classList.add('measure'); for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
       overlay.classList.replace('measure', 'measure-dot'); for (const m of marks) if (m.pick || m.life) m.dw = m.el.offsetWidth; overlay.classList.remove('measure-dot');
     };
@@ -1457,7 +1472,7 @@ export function Globe3D() {
         case 'city': return !!m.named && ((m.rank ?? 99) < 4 || R >= SHOW.nameR);
         case 'belief': return !!m.named || R >= SHOW.nameR;
         case 'route': return R >= SHOW.nameR;
-        case 'work': return false;
+        case 'work': return R >= SHOW.nameR;
         default: return true;
       }
     };
@@ -1473,7 +1488,8 @@ export function Globe3D() {
       const cam = camera.position, q = LA, to = LB;
       for (const ln of lines) {
         let d = '', ticks = '';
-        if (ln.layer === 'beliefs' || L[ln.layer]) { let pen = false, px = 0, py = 0, carry = 0, lx = 0, ly = 0;
+        const own = LOWN.get(ln.key);   // (a route's or a great work's line is drawn only while its own mark is: no line without its name)
+        if ((ln.layer === 'beliefs' || L[ln.layer]) && (!own || own.vis)) { let pen = false, px = 0, py = 0, carry = 0, lx = 0, ly = 0;
           for (const p of ln.pts) {
             to.copy(cam).sub(p).normalize(); if (q.copy(p).normalize().dot(to) < 0.03 || cutIn(p)) { pen = false; continue; }   // (the far side, and the very edge; and inside the cut)
             q.copy(p).project(camera); const x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
@@ -1617,6 +1633,13 @@ export function Globe3D() {
       if (m.op !== op) { m.op = op; m.st.opacity = String(op / 20); }
       if (m.tx !== tx || m.ty !== ty) { m.tx = tx; m.ty = ty; m.st.transform = `translate(${tx}px, ${ty}px)`; } };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
+    // (the tapped ground's mark, where that ground is on the screen now; hidden on the far side, in the cut, under a phone's card, and when the
+    //  card is of a pin, which marks itself)
+    const placeTap = () => { let tf = '';
+      if (cur && TAP.ground && U.uPick.value > 0) { const p = TAP.v.copy(U.uPickP.value), i = cur.deep ? -1 : cellOf(cur, p), e = i >= 0 ? cur.E[i] : 0; p.multiplyScalar(lift(e === e ? e : 0) + 0.004);
+        if (MN.copy(p).normalize().dot(MV.copy(camera.position).sub(p).normalize()) > 0.12 && !cutIn(p)) { const q = MQ.copy(p).project(camera), y = (1 - q.y) / 2 * el.clientHeight;
+          if (y + 13 < cardTop) tf = `translate(${Math.round((q.x + 1) / 2 * el.clientWidth)}px, ${Math.round(y)}px)`; } }
+      if (tf !== TAP.tf) { TAP.tf = tf; tapEl.style.visibility = tf ? 'visible' : 'hidden'; if (tf) tapEl.style.transform = tf; } };
     let lastR = 0;
     // (a land's or a sea's name never hangs off the Earth, at rest or while it turns: mid-drag “LAURASIA” had run from the rim out over the stars,
     //  the judges on a phone, 17 Dec 2026; measured over 24 views of three moments, a third of the names shown had letters off the disc. A name
@@ -1628,6 +1651,9 @@ export function Globe3D() {
       const c = Math.sqrt(c2), xl = x - wd / 2; if (wd > 2 * c) return NaN;
       const x0 = Math.min(Math.max(xl, cx - c), cx + c - wd);
       return Math.abs(x0 - xl) > wd / 2 - 6 ? NaN : x0; };
+    // (a name's box wholly on the Earth's disc: its four corners within the radius)
+    const onEarth = (x0: number, y0: number, wd: number, ht: number, cx: number, cy: number, R: number) => {
+      const dx = Math.max(Math.abs(x0 - cx), Math.abs(x0 + wd - cx)), dy = Math.max(Math.abs(y0 - cy), Math.abs(y0 + ht - cy)); return dx * dx + dy * dy <= R * R; };
     // (force: in full whatever has changed; moving: the view is being moved, by a hand, a glide or a turn the page makes)
     const placeMarks = (force = false, moving = false) => {
       const w = el.clientWidth, h = el.clientHeight, cam = camera.position, R = lastR = globeR(h);
@@ -1640,18 +1666,23 @@ export function Globe3D() {
       if (!full) {   // (moving: how far, in px, since the names were last placed in full; the two points off the middle count double, for a turn of north or a pinch)
         let mv = 0; for (let i = 0; i < 3; i++) { const q = MQ.copy(MK.ref[i]).project(camera), dd = Math.hypot((q.x + 1) / 2 * w - MK.at[i * 2], (1 - q.y) / 2 * h - MK.at[i * 2 + 1]); mv = Math.max(mv, i ? dd * 2 : dd); }
         full = mv > NAME_JUMP || (MK.n >= NAME_EVERY - 1 && mv > NAME_PX); }
-      placeLines(w, h);
       const c0 = MQ.set(0, 0, 0).project(camera), ecx = (c0.x + 1) / 2 * w, ecy = (1 - c0.y) / 2 * h;   // (the Earth's middle on the screen)
       if (!full) {
+        placeLines(w, h);
         for (const m of marks) { if (!m.vis) continue;
           const facing = MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()); if (facing < 0.15) { seen(m, false); continue; }
           const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w, yc = (1 - q.y) / 2 * h - m.h / 2;
-          if (m.pick || m.life) { stand(m, facing, xq + m.dx, yc); continue; }
+          if (yc + m.h > cardTop) { seen(m, false); continue; }
+          if (m.pick || m.life) { const edge = R - (m.life ? 12 : 7) - Math.hypot(xq - ecx, yc + m.h / 2 - ecy);
+            if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) { seen(m, false); continue; }
+            stand(m, Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)), xq + m.dx, yc); continue; }
           const xf = onDisc(xq, yc, m.w, m.h, ecx, ecy, R - 1); if (xf !== xf) { seen(m, false); continue; }
           stand(m, facing, xf, yc); }
         MK.n++; MK.part = true; MK.light++; return; }
       const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes);
-      for (const m of marks) {
+      // (the open card's own mark is placed first, so no other name has taken its room: the Roman Empire's card stood open with no name on its land)
+      const mine = CH.key ? marks.filter(m => CH.key === m.kind + ':' + m.text) : [];
+      for (const m of mine.length ? [...mine, ...marks.filter(m => !mine.includes(m))] : marks) {
         const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
           : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = on ? MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()) : 0;
         if (!on || facing < 0.15 || cutIn(m.p)) { seen(m, false); continue; }
@@ -1662,21 +1693,39 @@ export function Globe3D() {
         const hit = (bb: [number, number, number, number]) => bb[0] < 2 || bb[2] > w - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
         // (a dot near the rim keeps its name back, the dot alone, a touch names it: lettered there, a name ran from its place over another land
         //  or hung off the Earth over the stars, “Haudenosaunee Confederacy” across the North Atlantic from Labrador, found by the look eval)
-        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, m.w), flip = false, bare = dotted && (!wantsName(m, R) || (facing < 0.5 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)));
+        // NO SYMBOL WITHOUT ITS NAME (the design-book judge, 21 Dec 2026: seven rings, five squares and the roads' lines stood unnamed on a
+        // phone's Earth, and a painting's gold dot at the rim): a faith's ring, a great work's square and a trade route are drawn only from
+        // the size at which their names are (or when theirs is the open card); `own` are the kinds whose dot says nothing without its name:
+        // at the rim theirs is lettered towards the Earth's middle where it lies wholly on the Earth, and else the mark waits until the
+        // Earth has turned; a great work, a route or an empire with no room for its name is not drawn (a faith or a painting whose name
+        // another has taken keeps its dot beside it: two faiths that began in Jerusalem)
+        const chosen = CH.key === m.kind + ':' + m.text;
+        if (!chosen && R < SHOW.nameR && (m.kind === 'work' || m.kind === 'route' || (m.kind === 'belief' && !m.named))) { seen(m, false); continue; }
+        // (a pin or a dot lies wholly on the Earth, or is not drawn: at the rim half of it hung over the stars)
+        const edge = dotted ? R - (m.life ? 12 : 7) - Math.hypot(x - ecx, y - ecy) : 9;
+        if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) { seen(m, false); continue; }
+        const rim = dotted && facing < 0.5, own = m.kind === 'place' || m.kind === 'belief' || m.kind === 'work' || m.kind === 'route' || m.kind === 'empire';
+        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, m.w), flip = false, bare = dotted && (!(chosen || wantsName(m, R)) || (rim && !own && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)));
         // (an eruption or impact keeps its name even at the rim: every glow on the map is named on the map, CLAUDE.md rule 5; the share eval
         //  found the Karoo-Ferrar's orange dot unnamed at the edge of the Earth)
+        if (dotted && !bare && rim && (own || m.kind === 'spark')) {
+          const left = x > ecx, xs = left ? x - m.w + 7 : xa;
+          if (onEarth(xs, y0, m.w, m.h, ecx, ecy, R - 1)) { if (left) { x0 = xs; bx = box(x0, m.w); flip = true; } }
+          else if (own && !chosen) { seen(m, false); continue; } }
         if (dotted && !bare && hit(bx)) {
           // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem);
           // with no room either side, its dot alone
-          if (m.pick && m.kind !== 'empire' && !hit(box(x - m.w + 7, m.w))) { x0 = x - m.w + 7; bx = box(x0, m.w); flip = true; } else bare = true; }
+          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(x - m.w + 7, m.w))) { x0 = x - m.w + 7; bx = box(x0, m.w); flip = true; } else bare = true; }
+        if (bare && !chosen && (m.kind === 'work' || m.kind === 'route' || m.kind === 'empire' || (rim && own))) { seen(m, false); continue; }
         if (bare) { x0 = xa; bx = box(x0, m.dw || 14); }
         if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) { seen(m, false); continue; } bx = box(x0, m.w); }
-        if (hit(bx)) { seen(m, false); continue; }
+        if (hit(bx) || bx[3] > cardTop) { seen(m, false); continue; }
         if (m.cf !== flip) { m.cf = flip; m.el.classList.toggle('flip', flip); }
         if (m.life || m.kind === 'city') { if (m.cn === bare) { m.cn = !bare; m.el.classList.toggle('named', !bare); } }
         else if (dotted && m.cb !== bare) { m.cb = bare; m.el.classList.toggle('bare', bare); }
-        boxes.push(bx); seen(m, true); m.dx = x0 - x; stand(m, facing, x0, y0);
+        boxes.push(bx); seen(m, true); m.dx = x0 - x; stand(m, dotted ? Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)) : facing, x0, y0);
       }
+      placeLines(w, h);   // (after the marks: a line follows its own mark)
       // (what this pass was made for, and three points of the Earth to measure the view's motion by: the one that faces the reader, and one
       // half a radian above it and beside it on the screen)
       MK.marks = marks; MK.L = L; MK.nameR = SHOW.nameR; MK.w = w; MK.h = h; MK.n = 0; MK.part = false; MK.full++;
@@ -1791,11 +1840,11 @@ export function Globe3D() {
       if (drawnPR === PR_FULL) renderer.render(scene, camera);
       else { const rw = Math.max(1, Math.round(el.clientWidth * drawnPR)), rh = Math.max(1, Math.round(el.clientHeight * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
         renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
-      const p1 = performance.now(); placeMarks(force, moved || anim);
+      const p1 = performance.now(); placeMarks(force, moved || anim); placeTap();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; }
       // (nothing drawn and the view still for a moment: names that the last moving frame only carried are placed in full, so what stands at rest
       // is a full pass's; a moment, because on a screen that refreshes faster than the hand reports, every other frame has no motion in it)
-      else { PERF.idle++; if (MK.part && !moved && now - lastCam >= NAME_REST) placeMarks(); }
+      else { PERF.idle++; if (MK.part && !moved && now - lastCam >= NAME_REST) placeMarks(); placeTap(); }
       // (the camera's 'change' during controls.update() may already have asked for the next frame: never ask twice, or the frames double each time)
       if (!raf && (fade || turn || controls.autoRotate || held || now < until || drawnPR !== PR_FULL || MK.part)) raf = requestAnimationFrame(frame);
     };
@@ -1822,6 +1871,7 @@ export function Globe3D() {
       const wide = w / h > 1.25 && w > 760, right = el.parentElement?.querySelector('.g3-right') as HTMLElement | null;
       // (a phone: an open card stands at the bottom, taller than the time panel, so the Earth moves up into the room above it; its size stays)
       const under = !wide && w <= 760 && panelOn && right && right.offsetHeight > 40 ? Math.max(bot, h - right.offsetTop) : bot;
+      { const ct = under > bot ? h - under - 2 : Infinity; if (ct !== cardTop) { cardTop = ct; MK.w = -1; } }   // (names and pins under the card and its handle are not drawn)
       let dy = (under - (tall ? top : 0)) / 2;
       // (but not so far up that the title lies on the Earth: its top stays below the title's foot, sky and all, and the card covers its bottom
       //  instead. It had been let 8 px above the foot: the judges on a phone, 17 Dec 2026, saw its top under the title's words and a pin beside them)
@@ -1946,7 +1996,7 @@ export function Globe3D() {
         U.uPick.value = 0; setInfo(null); kick(200); if (q) { const h = insideHere(b, q); onInsideRef.current(h.id, h); } return; }
       const lat = Math.asin(p.y) * 180 / Math.PI, lon = Math.atan2(-p.z, p.x) * 180 / Math.PI;
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
-      U.uPick.value = 1; U.uPickP.value.copy(p); kick(300);
+      U.uPick.value = 1; U.uPickP.value.copy(p); TAP.ground = true; kick(300);
       if (b.deep) { setInfo({ lat, lon, t: b.t, cell: deepLand(b, p) ? -2 : -3, today: null, e: null, unknown: true, fam: null, cm: null, heading: null, finds: null, slice: 0 }); return; }
       if (i < 0) { const sm = b.seams && b.seams[k], e = sm ? THREE.DataUtils.fromHalfFloat((b.h.image.data as Uint16Array)[k * 4]) : null;   // (a seam of a squeezed range: fillSeams)
         setInfo({ lat, lon, t: b.t, cell: sm ? -4 : -1, today: null, e, unknown: false, fam: null, cm: null, heading: null, finds: null, slice: b.slice, rocks: rocksNear(b, p) }); return; }
@@ -1993,7 +2043,7 @@ export function Globe3D() {
       range.visible = placed > 0; RNG.info = { id: x.id, t: b.t, sites: x.s.length, cells: r ? r.c.length : 0, placed, digs: r ? r.n : 0 }; kick(300); };
     const lifeSite = (x: Life, i: number) => { if (!cur) return; const st = x.s[i]; if (!st) return; const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), cur.t); if (!ll) return;
       const v = vOf(ll[0], ll[1]); touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: v.clone().add(new THREE.Vector3(0, 0.08, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1200, d: camera.position.length() };
-      U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
+      U.uPick.value = 1; U.uPickP.value.copy(v); TAP.ground = false; kick(1400); };
     // how an animal's ground has moved (GlobeTogether.tsx): where each of its fossil sites lay at a moment of its time, each tied to its plate as
     // its pin is, and the two sites the plates have moved most against each other. Nothing under half a million years: the plates have barely moved.
     const movedOf = (x: Life, tt: number): Moves | null => { if (!W || !x.s.length || !(tt >= 0.5) || !(x.t[0] <= W.MAXT)) return null;
@@ -2028,7 +2078,7 @@ export function Globe3D() {
       if (Math.abs(controls.roll) > NORTH) { turn = null; controls.northUp(reduceMotion()); kick(900); return; }
       const d = camera.position.length(); if (fitLen && d < fitLen * 0.97) { const a = camera.position.clone().normalize(); turn = { a, b: a.clone(), from: performance.now(), dur: reduceMotion() ? 1 : 900, d, d1: fitLen }; kick(1100); } };
     const insideSet = (sv: number, sel: LayerId | null) => { IN.s = sv; IN.sel = sel; FU.uStretch.value = sv; FU.uSel.value = sel ? LAYER_ORDER.indexOf(sel) : -1; kick(300); };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet, compass, moved: movedOf };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, chosen: (key: string) => { if (CH.key !== key) { CH.key = key; MK.w = -1; kick(300); } }, untap: () => { if (TAP.ground) { TAP.ground = false; kick(200); } }, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet, compass, moved: movedOf };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; setEng(E); startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
@@ -2042,6 +2092,17 @@ export function Globe3D() {
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
+      // every mark that is drawn, as it stands on the screen: its kind and words, whether its name shows, its point, the box of all of it;
+      // with the Earth's disc, a phone's card's top, the tapped ground's mark and the open card's own mark (the checks hold: no symbol
+      // without its name, nothing off the Earth, nothing under the card)
+      shown: () => { placeMarks(true); placeTap(); const w = el.clientWidth, h = el.clientHeight, r0 = el.getBoundingClientRect(), c0 = new THREE.Vector3().project(camera), tb = tapEl.getBoundingClientRect();
+        return { R: lastR, nameR: SHOW.nameR, cx: (c0.x + 1) / 2 * w, cy: (1 - c0.y) / 2 * h, cardTop: cardTop === Infinity ? null : cardTop, chosen: CH.key,
+          tap: TAP.tf ? { x: (tb.left + tb.right) / 2 - r0.left, y: (tb.top + tb.bottom) / 2 - r0.top, w: tb.width } : null,
+          lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), drawn: !!l.paths[0].getAttribute('d') })),
+          list: marks.filter(m => m.el.style.visibility === 'visible').map(m => { const q = m.p.clone().project(camera), bb = m.el.getBoundingClientRect();
+            return { kind: m.kind, text: m.text, lk: m.lk ? m.lk.split(':').slice(0, 2).join(':') : null, dotted: !!(m.pick || m.life), life: m.life ? m.life.id : null,
+              named: m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'), flip: m.el.classList.contains('flip'),
+              f: +m.p.clone().normalize().dot(camera.position.clone().sub(m.p).normalize()).toFixed(3), x: (q.x + 1) / 2 * w, y: (1 - q.y) / 2 * h, box: [bb.left - r0.left, bb.top - r0.top, bb.right - r0.left, bb.bottom - r0.top], mono: m.el.querySelector('i.mono')?.textContent ?? null }; }) }; },
       // animals together (GlobeTogether.tsx): for a card (the open one, or by id), who it was found with, its lines in the food webs, where its
       // sites lay at a moment of its time and the sentence on two of them, as the card works them out
       together: (id?: string, tt?: number) => { const all = LIFE.all, D = togRef.current; if (!all) return null; const x = all.find(q => q.id === (id || LIFE.sel)); if (!x) return null;
@@ -2430,7 +2491,7 @@ export function Globe3D() {
         <div className="g3-titlerow"><h1>{timeWords(t)}</h1><button className="g3-share" onClick={share} aria-label="Share this moment: a link to this time, this view and the card that is open" title="Share this moment">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-4 4 4" /><path d="M4.5 10v6.5h11V10" /></svg></button></div>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
         {/* the moment in a line (GlobeThen.tsx): the land, its warmth, the ice the map draws, the eruption or impact; a tap opens “The Earth, then” */}
-        <div className="g3-ledebox">{lede && (() => { const cut = lede.lastIndexOf(' '), now = t <= 0.00001;
+        <div className={'g3-ledebox' + (thenOpen ? ' said' : '')}>{lede && (() => { const cut = lede.lastIndexOf(' '), now = t <= 0.00001;
           // (the last word and the arrow after it never part: the arrow is the word's own ::after, so the line's text is the lede and nothing else)
           return <button className="g3-lede" aria-expanded={thenOpen} onClick={() => thenOpen ? setThenOpen(false) : openThen()}
             aria-label={lede + (now ? ' Open The Earth, now: today in words and figures.' : ' Open The Earth, then: this moment in words and figures.')}
@@ -2653,7 +2714,7 @@ export function Globe3D() {
         {info.lake && <><dt>Water<Q id="waters" onOpen={openHow} /></dt><dd>{info.lake.name}: {info.lake.say}<small>{(GLOBE.lakes[info.lake.id] || []).map((r, i) => <span key={r.key}>{i ? '; ' : ''}<a href={'https://doi.org/' + r.d} target="_blank" rel="noopener" title={r.t}>{authors(r.a, r.n, r.b)} {r.y}</a></span>)}</small></dd></>}
         {info.held && <><dt>Held by<Q id="empires" onOpen={openHow} /></dt><dd>{info.held.in.length ? info.held.in.map((h, j) => <span key={h.name}>{j ? ', ' : ''}<i className="g3-sw" style={{ background: h.color }} />{h.name}</span>)
           : `None of the ${info.held.of} empires and kingdoms on this atlas; other peoples and kingdoms lived here that it does not draw`}<small>A rough sketch of its lands at this date, not a surveyed border</small></dd></>}
-        <dt>Its plate<Q id="plates" onOpen={openHow} /></dt><dd>{info.cm != null ? <>Moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</> : 'Its speed is not known'}<small>Plate model, Merdith et al. 2021: its block {info.fam}</small></dd>
+        <dt>Its plate<Q id="plates" onOpen={openHow} /></dt><dd>{info.cm != null ? <>Moving {info.cm.toFixed(1)} cm a year{info.heading && <> towards the {info.heading}</>}</> : 'Its speed is not known'}<small data-block={info.fam ?? undefined}>Plate model, Merdith et al. 2021</small></dd>
         {info.today && <><dt /><dd><button className="link" onClick={() => chooseTown({ name: groundName(info.today![0], info.today![1]), lat: info.today![0], lon: info.today![1] })}>Follow this ground through time →</button></dd></>}
         <dt>Fossils</dt><dd>{info.finds === undefined ? 'Gathering…' : info.finds ? `${info.finds.n.toLocaleString('en')} find${info.finds.n === 1 ? '' : 's'} at ${info.finds.sites} dig${info.finds.sites === 1 ? '' : 's'} in ${sliceWords(info.slice)}` : `None found here in ${sliceWords(info.slice)}`}<small>Paleobiology Database, within about 1° of here</small></dd>
         {info.rocks && <><dt>Climate rocks<Q id="rocks" onOpen={openHow} /></dt><dd>{info.rocks.some(Boolean) ? ROCK_KINDS.map((r, k) => info.rocks![k] ? <span key={k} className="rk-line"><RockGlyph k={k} />{r.name[0].toUpperCase() + r.name.slice(1)} ({info.rocks![k]}): {r.says.replace(' here', ' nearby')}</span> : null)

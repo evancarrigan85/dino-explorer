@@ -1950,7 +1950,7 @@ void main() {
     return (age <= JOIN ? 'y' : 'n') + lo;
   }
   function plugFam(P, t) { const k = ageKey(t); if (P.tt !== k) { P.tt = k; const a = attach(P.anchor[0], P.anchor[1], t); P.f = a ? a.f : -1; } return P.f; }
-  function landPath(t, fill = false) {
+  function landPath(t, fill = false, plugs = fill) {     // (plugs: Hudson Bay and the Baltic filled too; the living globe asks for the lakes filled and the two seas left open in the last 2.6 Myr)
     const path = new Path2D(); sink.p = path;
     const st = proj.stream(sink);
     // pick the coarsest outline whose error stays under about a pixel — and the further back, the less of today's fine shape is
@@ -1978,7 +1978,7 @@ void main() {
       }
       st.polygonEnd();
     }
-    if (fill) for (const P of PLUGS) {                   // Hudson Bay and the Baltic, filled, on their plates
+    if (plugs) for (const P of PLUGS) {                  // Hudson Bay and the Baltic, filled, on their plates
       const f = plugFam(P, t); if (f < 0) continue;
       const m = famRot(f, t); if (!m) continue;
       st.polygonStart(); st.lineStart();
@@ -3973,7 +3973,7 @@ void main() {
     const PJ = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]).precision(0.2);
     const on = f => { proj = PJ; try { return f(); } finally { proj = keep; } };
     const flush = g => { g.getImageData(0, 0, 1, 1); };   // (as in coastJob: each piece pays for its own drawing)
-    if (withLand) { const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(on(() => landPath(t, true))); flush(L); yield; }
+    if (withLand) { const L = out.land.getContext('2d'); L.fillStyle = '#fff'; L.fill(on(() => landPath(t, true, t > FILL_T))); flush(L); yield; }
     const ice = iceAt(t);
     if (ice.length) { out.ice = mk(); const I = out.ice.getContext('2d'); for (const x of ice) { I.globalAlpha = x.w; I.fillStyle = '#fff'; I.fill(geoPW(x.s.geo, w, on)); } flush(I); yield; }
     const cf = t <= 0.0058 ? 1 : t >= 0.009 ? 0 : (0.009 - t) / 0.0032;
@@ -4033,7 +4033,8 @@ void main() {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const c = cv.getContext('2d'), L = document.createElement('canvas'); L.width = w; L.height = h;
     const x = L.getContext('2d'); let atlas = false;
-    const lp = on(() => landPath(t, true)); yield;
+    // (Hudson Bay and the Baltic are seas for the last 2.6 Myr, as on the classic map: filled always, they were pale land on today's Earth)
+    const lp = on(() => landPath(t, true, t > FILL_T)); yield;
     // the seas' outlines at the detail this width needs, one at a time (seaNow makes any missing in one go: 75 ms at 2,048 wide)
     for (const f of on(() => seaTodo(t))) { f(); yield; }
     // the seas of the time, and their land (L) carried now if it will be used, while the projection is this one
