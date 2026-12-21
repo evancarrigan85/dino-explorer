@@ -99,8 +99,11 @@ export function LifeList({ t, all, onPick, onClose, help, lead }: { t: number; a
   </aside>;
 }
 
-export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose, help, you }: { x: Life; t: number; tree?: [Tree, string] | null;
-  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode; you?: ReactNode }) {
+// (world: “Found alongside” and “What it ate, and what ate it”, GlobeTogether.tsx; siteThen: where each fossil site lay in its time, in words,
+// and moved: the sentence on two sites the plates have carried apart or together, both worked out by Globe3D.tsx from the plate model)
+export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose, help, you, world, siteThen, moved }: { x: Life; t: number; tree?: [Tree, string] | null;
+  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode; you?: ReactNode;
+  world?: ReactNode; siteThen?: (string | null)[] | null; moved?: ReactNode }) {
   const path = pathOf(x), here = alive(x, t);
   const lv = x.p ? x.p[1] : 0;
   return <aside className="g3-info lf lf-card" aria-label={x.n}>
@@ -117,6 +120,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     <p>{x.f}</p>
     {(x.k || x.r) && <><h3>How do we know?</h3>{x.k && <p>{x.k}</p>}{recWords(x)}</>}
     {x.db && <><h3>Still argued</h3><p>{x.db}</p></>}
+    {world}
     <h3>Its branch of the family</h3>
     <nav className="lf-path" aria-label="Its family, from the widest group to the narrowest">{path.map((p, i) => <button key={i} onClick={() => onBranch(path.slice(0, i + 1).join(' › '))}>{p}</button>)}</nav>
     {tree && onTree && <p className="lf-treego"><button className="link" onClick={onTree}>Its family tree: {tree[1]}, on {tree[0].title.replace(/^The /, 'the ')} →</button></p>}
@@ -128,7 +132,9 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
       {' '}That is where it is known from, not all of where it lived: fossils turn up only where rock of its time survived and someone looked. The area takes in land and sea alike.
       {range && range.of > range.n && <> {range.of - range.n} more of the {range.of} dig sites the database lists for it are not drawn yet: this atlas’s copy keeps only the first three kinds found at each dig.</>}
       {!range && !x.hom && <> No dig site in this atlas’s copy of the Paleobiology Database lists it by name.</>}</p>}
-    <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span></li>)}</ul>
+    <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span>
+      {siteThen && siteThen[i] && <em className="lf-then">{siteThen[i]}</em>}</li>)}</ul>
+    {moved}
     {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
     {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{authors(r.a, r.n, r.b)} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}
     {x.p && <p className="g3-note lf-credit">{lv === 2 ? <>This is the outline of a relative, <i>{x.p[6]}</i>: there is no free drawing of {x.n} itself yet. </> : lv === 1 ? <>This is one member of the group, <i>{x.p[6]}</i>. </> : null}

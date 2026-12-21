@@ -5,8 +5,8 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'beside' | 'town' | 'light' | 'bar' | 'sure' | 'inside' | 'then' | 'you';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'Warmth, sea level and the seas', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', beside: 'You beside them', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground', then: 'The Earth, then', you: 'Your ancestor, then'};
+export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'beside' | 'together' | 'town' | 'light' | 'bar' | 'sure' | 'inside' | 'then' | 'you';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'Warmth, sea level and the seas', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', beside: 'You beside them', together: 'Animals together', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground', then: 'The Earth, then', you: 'Your ancestor, then'};
 export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[];
   tomo: Paper[]; litho: Paper[]; llsvp: Paper[]; colour: Paper[]; slabs: Paper[]; temp: Paper[]; sea: Paper[]; seas: Paper[]; you: Paper[] }
 
@@ -207,6 +207,25 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         length says so and draws nothing to scale.</p><p>
         <b>The sentence</b> is the animal’s size divided by your height, to the nearest half below three and the nearest whole after. Under
         12 cm it says the animal would sit in your hand, as the classic view does.</p></>],
+    ['together', <><p><b>Found alongside</b> lists the atlas’s other animals that were dug up with this one. It is worked out two ways, and each
+        row says which.</p><p>
+        <b>“In 13 digs”</b> is found: the Paleobiology Database lists both animals at that many dig sites, in rock of an age both lived in. The
+        number is “at least”. This atlas’s copy keeps the first three kinds listed at each dig, so it misses some. An animal that shares its
+        scientific name with another card (the two mammoths, the hippos) is left out of this count: a dig that lists the name cannot say which
+        card it was.</p><p>
+        <b>“Same fossil site”</b> is worked out: the two cards name fossil sites within 50 km of each other, and their times overlap. A card
+        that covers a whole group through more than 60 million years (the trilobites, the ammonites) is left out, since its sites can be of
+        any age.</p><p>
+        Neither says the two animals met. A dig can gather the bones of thousands of years, sometimes far more. What it shows is a shared place
+        and a shared age of the Earth.</p><p>
+        <b>What it ate, and what ate it</b> comes from the classic view’s food webs: one for each period, gathered from the place or places it
+        names. Two animals are joined only if their cards’ times overlap. <b>Evidence found</b> means
+        the meal left a trace: in a stomach, as bite marks, in droppings or in the chemistry of bones (for living animals, it is seen). The line
+        says what the trace is. <b>Likely</b> means worked out from teeth, size and who lived beside it. A food web is never complete, and a
+        few places cannot stand for every place of their time. Where no paper is tied to a food web yet, the web says so.</p><p>
+        <b>Where a fossil site lay then</b> is the plate model’s answer (Merdith et al. 2021): each site is tied to its plate and carried back
+        to the animal’s time. Where two of its sites were much closer together or farther apart than today, the card gives both distances.
+        They are the model’s, rounded to the nearest hundred km (to the nearest fifty under a thousand).</p></>],
     ['town', <><p><b>Where was my town?</b> carries a place of today back on its plate, as the pin on the classic view’s map does. The plate model puts that ground
         somewhere every million years, measured against the deep Earth as the model sets it out. The distance the card gives adds up those steps, so
         it is the model’s.</p></>],

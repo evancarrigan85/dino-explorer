@@ -2256,6 +2256,152 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('the diorama with less motion asked for is a still picture (no frame is drawn while nothing changes)', ready && f1 === f0 && await p.evaluate(() => window.__diorama.still), JSON.stringify({ f0, f1 }));
       await ctx.close(); }
   }
+  // ANIMALS TOGETHER (GlobeTogether.tsx; Evan, 21 Dec 2026: “more in depth of animal analysis interesting connections ways to show their
+  // relationship and how they live together in the world and how the world moved”): an animal's card says who it was found alongside (the same
+  // digs of the Paleobiology Database, or its card's own sites), what it ate and what ate it (the food webs: each link “evidence found” or
+  // “likely”) and how far the plates have carried its sites; a food web opens as a picture, with the same in words. Every name and number on the
+  // screen is worked out again here from the data, and one dig count is counted again from the dig tiles themselves.
+  { const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), LIFE = J('life.json'), TG = J('together.json'), WEBS = J('foodwebs.json'), byId = new Map(LIFE.map(x => [x.id, x]));
+    const sp = s => String(s || '').replace(/\s+/g, ' ').trim(), REPO = path.join(__dirname, '..', '..');
+    const word = digs => digs ? (digs === 1 ? 'in one dig' : 'in ' + digs.toLocaleString('en') + ' digs') : 'same fossil site';
+    const rowsOf = id => (TG.with[id] || []).map(([o, digs]) => ({ n: byId.get(o).n, word: word(digs) }));
+    const how = (w, l) => l[2] ? (w.id === 'holocene' ? 'Seen' : 'Evidence found') : 'Likely';
+    const lineOf = (w, l, k) => { const ate = l[1] === k, o = w.nodes.find(n => n.k === (ate ? l[0] : l[1])); return { cls: l[2] ? 'found' : 'likely', text: (ate ? 'Ate ' : 'Eaten by ') + o.n + '. ' + how(w, l) + (l[3] ? ': ' + l[3] : '.') }; };
+    const mealsOf = id => WEBS.flatMap(w => w.nodes.filter(n => n.id === id).map(n => ({ where: 'In the food web of ' + w.title + ' (' + w.where + '):', lines: [...w.links.filter(l => l[1] === n.k), ...w.links.filter(l => l[0] === n.k)].map(l => lineOf(w, l, n.k)), nopaper: !w.papers.length })));
+    // the eval (tools/together.mjs): its rules hold, every famous pair is found, and no measure is below its baseline
+    { const { run } = await import(require('url').pathToFileURL(path.join(REPO, 'tools', 'together.mjs')).href), R = run(), base = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'together-baseline.json'), 'utf8')).measures;
+      const low = Object.keys(base).filter(k => !/Of$/.test(k) && R.measures[k] < base[k]);
+      ok('animals together: the eval’s rules all hold (pairs both ways round, lives that overlap, no pair of the classic mistakes, no meal across times that never met), every famous pair is found, every food web has a verified paper and no measure is below its baseline',
+        !R.broken.length && !low.length && R.measures.named === R.measures.namedOf && R.measures.websWithPaper === R.measures.websOf && R.measures.websOf === WEBS.length, JSON.stringify({ broken: R.broken.slice(0, 4), low, m: R.measures })); }
+    // one dig count, counted again from the dig tiles by the rule the page states: a dig lists both, and its rock's age lies within each one's life
+    { const zlib = require('zlib'), TD = path.join(REPO, 'tiles', 'finds'), A = byId.get('stegosaurus'), B = byId.get('allosaurus'), ids = new Set();
+      const within = (x, mx, mn) => { const tol = Math.max(2, 0.04 * x.t[0]); return !(mn > x.t[0] + tol || mx < x.t[1] - tol); };
+      for (const f of fs.readdirSync(TD).filter(f => /^t\d+\.bin$/.test(f))) { const d = JSON.parse(zlib.inflateRawSync(fs.readFileSync(path.join(TD, f))).toString('utf8'));
+        for (const c of d.c) { const g = c[8].map(i => d.g[i]); if (g.includes('Stegosaurus') && g.includes('Allosaurus') && within(A, c[3], c[4]) && within(B, c[3], c[4])) ids.add(c[0]); } }
+      const row = (TG.with.stegosaurus || []).find(r => r[0] === 'allosaurus'), back = (TG.with.allosaurus || []).find(r => r[0] === 'stegosaurus');
+      ok('animals together: the digs Stegosaurus shares with Allosaurus, counted again from the dig tiles, are the number its card gives; the pair stands both ways round and leads the list',
+        ids.size > 1 && !!row && row[1] === ids.size && !!back && back[1] === ids.size && TG.with.stegosaurus[0][0] === 'allosaurus', JSON.stringify({ counted: ids.size, row, back })); }
+    for (const [dev, vp] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+      const ctx = await b.newContext({ ...vp, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+      const mob = dev === 'phone', loaded = id => p.waitForFunction(i => { const g = window.__globe3d, T = g && g.together && g.together(i); return !!T && T.loaded && T.webs > 0 && !!document.querySelector('.lf-card'); }, id, { timeout: 120000 }).then(() => true, () => false);
+      await p.goto(url + '#/globe3d/150?open=life:stegosaurus');
+      const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 150, null, { timeout: 240000 }).then(() => true, () => false) && await loaded('stegosaurus');
+      if (!ready) { ok(dev + ': animals together: the Stegosaurus card opens with its companions and its food web', false, 'not ready'); await ctx.close(); continue; }
+      await p.waitForTimeout(400);
+      // --- found alongside ---
+      const list = () => p.evaluate(() => [...document.querySelectorAll('.lf-card .lf-with li button')].map(b => ({ n: b.querySelector('.lw-n').textContent, word: b.querySelector('small').textContent })));
+      // each row's words lie inside its own button, and a name is never broken inside a word (a class named “site” once sent “same fossil site” to the screen's corner)
+      const rowsFit = () => p.evaluate(() => [...document.querySelectorAll('.lf-card .lf-with li button')].filter(b => { const r = b.getBoundingClientRect(), n = b.querySelector('.lw-n'), lines = Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight));
+        return [n, b.querySelector('small')].some(e => { const q = e.getBoundingClientRect(); return q.left < r.left - 0.5 || q.right > r.right + 0.5 || q.top < r.top - 0.5 || q.bottom > r.bottom + 0.5 || q.width < 4; }) || lines > n.textContent.trim().split(/[\s-]+/).length; }).map(b => b.textContent));
+      const want = rowsOf('stegosaurus'), first = await list(), more = sp(await p.locator('.lf-card .lf-more').innerText().catch(() => ''));
+      await p.locator('.lf-card .lf-more button').click(); await p.waitForTimeout(150); const whole = await list(), unfit = await rowsFit(), note = sp(await p.locator('.lf-card .lf-withnote').innerText());
+      ok(dev + ': a card lists who the animal was found alongside as the data has it, most shared digs first: six, then “Show all”; every row’s words inside its own button, no name broken inside a word; the small print says the count is at least, and that it shows a shared place and age, not that they met',
+        want.length > 6 && JSON.stringify(first) === JSON.stringify(want.slice(0, 6)) && more === 'Show all ' + want.length && JSON.stringify(whole) === JSON.stringify(want) && want[0].n === 'Allosaurus' && /^in \d+ digs$/.test(want[0].word)
+        && /Paleobiology Database/.test(note) && /at least/.test(note) && /not that they met/.test(note) && !unfit.length, JSON.stringify({ first, more, n: whole.length, unfit, note: note.slice(0, 120) }));
+      // --- what it ate, and what ate it ---
+      const meals = () => p.evaluate(() => [...document.querySelectorAll('.lf-card .lf-meals')].map(d => ({ where: d.querySelector('.lm-where').textContent, lines: [...d.querySelectorAll(':scope > ul > li')].map(li => ({ cls: li.className, text: li.textContent })), nopaper: !!d.querySelector('.lm-nopaper') })));
+      const gotM = await meals(), wantM = mealsOf('stegosaurus'), key = sp(await p.locator('.lf-card .lm-key').innerText().catch(() => ''));
+      ok(dev + ': the card says what the animal ate and what ate it, line for line as its food web has it, each line “Evidence found” or “Likely”, with the key that says what each means',
+        wantM.length === 1 && wantM[0].lines.length >= 2 && JSON.stringify(gotM) === JSON.stringify(wantM) && /Evidence found: the meal left a trace/.test(key) && /Likely: worked out from teeth, size and who lived beside it/.test(key), JSON.stringify({ gotM, wantM, key }).slice(0, 900));
+      // --- how the ground has moved: each site's latitude then, and the two sites the plates have moved most, from the plate model itself ---
+      const movedWant = (x, t, here) => p.evaluate(([x, t, here]) => { const W = window.WorldMap, R = Math.PI / 180, km = (a, b) => { const h = Math.sin((b[0] - a[0]) * R / 2) ** 2 + Math.cos(a[0] * R) * Math.cos(b[0] * R) * Math.sin((b[1] - a[1]) * R / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+        const then = x.s.map(s => { const ll = W.locate(W.attach(s[0], s[1], x.t[0]), t); return ll ? [ll[1], ll[0]] : null; }), rk = k => k >= 1000 ? Math.round(k / 100) * 100 : Math.round(k / 50) * 50;
+        let far = null, most = 0; for (let i = 0; i < x.s.length; i++) for (let j = i + 1; j < x.s.length; j++) { if (!then[i] || !then[j]) continue; const now = km(x.s[i], x.s[j]), was = km(then[i], then[j]), ch = Math.abs(now - was); if (ch >= Math.max(300, 0.15 * now) && ch > most) { most = ch; far = { i, j, now, was }; } }
+        const lat = v => { const a = Math.round(Math.abs(v)); return a < 1 ? 'on the equator' : 'about ' + a + '°' + (v >= 0 ? 'N' : 'S'); };
+        const lines = then.map((q, i) => q && Math.abs(q[0] - x.s[i][0]) >= 2 ? (here ? 'at this moment ' : 'in its time ') + lat(q[0]) : null);
+        const say = far && rk(far.now) !== rk(far.was) ? x.s[far.i][2] + ' and ' + x.s[far.j][2] + ' are about ' + rk(far.now).toLocaleString('en') + ' km apart today. At this moment they lay about ' + rk(far.was).toLocaleString('en') + ' km apart: the plates have carried them ' + (far.was < far.now ? 'apart' : 'closer together') + ' since.' : null;
+        return { lines, say, far }; }, [x, t, here]);
+      const movedGot = () => p.evaluate(() => ({ lines: [...document.querySelectorAll('.lf-card .lf-sites li')].map(li => { const e = li.querySelector('.lf-then'); return e ? e.textContent : null; }), say: (document.querySelector('.lf-card .lf-moved') || { textContent: '' }).textContent }));
+      const S = byId.get('stegosaurus'), mW = await movedWant({ s: S.s, t: S.t }, 150, true), mG = await movedGot();
+      ok(dev + ': under an animal’s sites the card says where each lay at this moment and how far apart the plates have carried two of them, as the plate model gives it (Stegosaurus: Colorado and Portugal, thousands of km nearer then); it says this is the plate model’s answer',
+        !!mW.say && JSON.stringify(mG.lines) === JSON.stringify(mW.lines) && mW.lines.filter(Boolean).length >= 2 && sp(mG.say).startsWith(mW.say) && /Where a site lay then is the plate model’s answer\./.test(mG.say) && mW.far.now - mW.far.was > 1000
+        && /Portugal/.test(mW.say) && /carried them apart/.test(mW.say), JSON.stringify({ mW, mG }).slice(0, 900));
+      // --- the “?” beside it says how it is known ---
+      await p.locator('.lf-card h3:has-text("Found alongside") .g3-q').click(); await p.waitForTimeout(250);
+      const howT = sp(await p.locator('.g3-how').innerText().catch(() => '')); await p.locator('.g3-how .x').click(); await p.waitForTimeout(200);
+      ok(dev + ': the “?” beside “Found alongside” opens “Animals together”: the two ways of being found together, that neither says they met, evidence found against likely, and the plate model behind where a site lay',
+        /Animals together/.test(howT) && /Neither says the two animals met/.test(howT) && /Evidence found/i.test(howT) && /likely/i.test(howT) && /Merdith/.test(howT) && /Paleobiology Database/.test(howT), howT.slice(0, 400));
+      // --- a row opens that animal's card, and Back returns ---
+      await p.locator('.lf-card .lf-with li button').first().click(); await p.waitForTimeout(400);
+      const h1 = sp(await p.locator('.lf-card h2').first().innerText()), list2 = await list(); await p.locator('.lf-card .lf-back').click(); await p.waitForTimeout(300); const h2 = sp(await p.locator('.lf-card h2').first().innerText());
+      ok(dev + ': a tap on a companion opens its card, which lists this animal in turn; Back returns', /Allosaurus/.test(h1) && list2.some(r => r.n === 'Stegosaurus') && /Stegosaurus/.test(h2), JSON.stringify({ h1, h2, list2: list2.slice(0, 3) }));
+      // --- the whole food web: a picture, and the same in words ---
+      await p.locator('.lf-card .lf-meals .lf-treego button').click(); await p.waitForSelector('.lf-webv .wb', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(300);
+      const webNow = () => p.evaluate(() => { const v = document.querySelector('.lf-webv'); if (!v) return null; const box = v.querySelector('.wb').getBoundingClientRect(), R = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+        const discs = [...v.querySelectorAll('.wb-node')].map(e => ({ n: e.getAttribute('aria-label'), on: e.getAttribute('aria-pressed') === 'true', r: R(e), hit: (() => { const s = getComputedStyle(e, '::before'), r = e.getBoundingClientRect(); return Math.min(r.width - parseFloat(s.left) - parseFloat(s.right), r.height - parseFloat(s.top) - parseFloat(s.bottom)); })() }));
+        const names = [...v.querySelectorAll('.wb-name i')].map(e => ({ n: e.textContent, r: R(e), px: parseFloat(getComputedStyle(e).fontSize) })), levels = [...v.querySelectorAll('.wb-level')].map(e => ({ n: e.textContent, r: R(e) }));
+        const small = [...v.querySelectorAll('*')].filter(e => !e.closest('.g3-q') && !e.closest('svg') && [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()) && e.getClientRects().length && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => e.className + ':' + e.textContent.trim().slice(0, 20));
+        return { title: v.querySelector('h2').textContent, sub: v.querySelector('.lf-sub').textContent, box: [box.left, box.top, box.right, box.bottom], discs, names, levels, small,
+          lines: v.querySelectorAll('.wb svg > path').length, found: v.querySelectorAll('.wb svg > path.found').length, lit: v.querySelectorAll('.wb svg > path.on').length,
+          tiers: [...v.querySelectorAll('.wl-tier')].map(s => ({ h: s.querySelector('h3').textContent, rows: [...s.querySelectorAll('.wl > li')].map(li => ({ n: li.querySelector('.wl-n').textContent, lines: [...li.querySelectorAll('.lf-meals li')].map(m => ({ cls: m.className, text: m.textContent })) })) })),
+          papers: [...v.querySelectorAll('.lf-refs li a')].map(a => a.getAttribute('href').replace('https://doi.org/', '')), nopaper: !!v.querySelector('.lm-nopaper'), go: (v.querySelector('.lf-treego') || { textContent: '' }).textContent,
+          key: (v.querySelector('.wb-key') || { textContent: '' }).textContent, nav: [...v.querySelectorAll('.wb-nav button')].map(b => b.textContent), say: (v.querySelector('.wb-say') || { textContent: '' }).textContent }; });
+      const TIERS = ['Makes its own food', 'Plant-eaters and filter-feeders', 'Hunters', 'Top hunters'], tierName = (w, t) => t === 1 && w.to >= 600 ? 'Lives off them' : t === 0 && w.nodes.some(n => n.tier === 0 && /\b(dead|dissolved)\b/i.test(n.n)) ? 'Where the food starts' : TIERS[t], hit = (a, b, m) => a[0] < b[2] - m && b[0] < a[2] - m && a[1] < b[3] - m && b[1] < a[3] - m;
+      // what is wrong with a web as drawn (nothing, when right): its discs, lines, names, words and papers against the data, and the picture's own geometry
+      const faults = (w, g) => { const f = []; if (!g) return ['not open'];
+        if (sp(g.title).replace(/\?$/, '') !== 'Who ate whom: ' + w.title) f.push('title ' + g.title); if (sp(g.sub) !== w.period + ' · ' + w.where) f.push('sub ' + g.sub);
+        if (JSON.stringify(g.discs.map(d => d.n).sort()) !== JSON.stringify(w.nodes.map(n => n.n).sort())) f.push('discs'); if (JSON.stringify(g.names.map(d => d.n).sort()) !== JSON.stringify(w.nodes.map(n => n.n).sort())) f.push('names');
+        if (g.lines !== w.links.length || g.found !== w.links.filter(l => l[2]).length) f.push('lines ' + g.lines + '/' + g.found);
+        const wantT = [3, 2, 1, 0].map(t => ({ h: tierName(w, t), rows: w.nodes.filter(n => n.tier === t).map(n => ({ n: n.n, lines: [...w.links.filter(l => l[1] === n.k), ...w.links.filter(l => l[0] === n.k)].map(l => lineOf(w, l, n.k)) })) })).filter(t => t.rows.length);
+        if (JSON.stringify(g.tiers) !== JSON.stringify(wantT)) f.push('the words differ from the data'); if (JSON.stringify(g.levels.map(l => l.n)) !== JSON.stringify(wantT.map(t => t.h))) f.push('levels');
+        if (JSON.stringify(g.papers) !== JSON.stringify(w.papers.map(r => r.d)) || g.nopaper !== !w.papers.length) f.push('papers'); if (!new RegExp('\\(' + w.links.filter(l => l[2]).length + ' of ' + w.links.length + '\\)').test(g.key)) f.push('key ' + g.key.slice(0, 60));
+        for (const d of g.discs) { if (d.r[0] < g.box[0] - 1 || d.r[2] > g.box[2] + 1 || d.r[1] < g.box[1] - 1 || d.r[3] > g.box[3] + 1) f.push(d.n + ': its disc leaves the picture'); if (mob && d.hit < 43.5) f.push(d.n + ': a ' + d.hit.toFixed(0) + ' px target'); }
+        for (const d of g.names) { if (d.r[0] < g.box[0] - 1 || d.r[2] > g.box[2] + 1 || d.r[1] < g.box[1] - 1) f.push(d.n + ': its name leaves the picture'); if (d.px < 12) f.push(d.n + ': ' + d.px + ' px'); }
+        for (let i = 0; i < g.discs.length; i++) for (let j = i + 1; j < g.discs.length; j++) if (hit(g.discs[i].r, g.discs[j].r, 1)) f.push(g.discs[i].n + ' on ' + g.discs[j].n);
+        for (let i = 0; i < g.names.length; i++) for (let j = i + 1; j < g.names.length; j++) if (hit(g.names[i].r, g.names[j].r, 1)) f.push('the name ' + g.names[i].n + ' on ' + g.names[j].n);
+        for (const d of g.names) { for (const o of g.discs) if (o.n !== d.n && hit(d.r, o.r, 2)) f.push('the name ' + d.n + ' on the disc of ' + o.n); for (const l of g.levels) if (hit(d.r, l.r, 1)) f.push('the name ' + d.n + ' on the level’s name ' + l.n); }
+        if (g.small.length) f.push('small type: ' + g.small.slice(0, 3).join(' | ')); return f; };
+      const WJ = WEBS.find(w => w.id === 'jurassic'), gJ = await webNow(), fJ = faults(WJ, gJ), steg = gJ && gJ.discs.find(d => d.n === 'Stegosaurus'), kS = WJ.nodes.find(n => n.id === 'stegosaurus').k, mine = WJ.links.filter(l => l[0] === kS || l[1] === kS).length;
+      ok(dev + ': “The whole food web” opens the Morrison web as a picture: a named disc for each living thing, a line for each link (solid where evidence was found, dashed where it is worked out), the levels named, the animal it was opened from picked out with its own lines lit; then the same in words, and its verified papers',
+        !fJ.length && !!steg && steg.on && gJ.lit === mine && mine > 0 && gJ.papers.length > 0 && /Stegosaurus/.test(gJ.say) && /Solid line: evidence found/.test(gJ.key) && /Dashed line: likely/.test(gJ.key) && /from a meal to its eater/.test(gJ.key), JSON.stringify({ fJ, lit: gJ && gJ.lit, mine, say: gJ && gJ.say }).slice(0, 900));
+      // a tap on another disc picks it out instead; a second tap lets go
+      await p.locator('.lf-webv .wb-node[aria-label="Allosaurus"]').click(); await p.waitForTimeout(150); const g2 = await webNow(), kA = WJ.nodes.find(n => n.id === 'allosaurus').k;
+      await p.locator('.lf-webv .wb-node[aria-label="Allosaurus"]').click(); await p.waitForTimeout(150); const g3 = await webNow();
+      ok(dev + ': a tap on a disc picks that animal out (its lines lit, its name said, a way to its card); a second tap lets go',
+        g2.discs.filter(d => d.on).map(d => d.n).join() === 'Allosaurus' && g2.lit === WJ.links.filter(l => l[0] === kA || l[1] === kA).length && /Allosaurus/.test(g2.say) && /open its card/.test(g2.say) && !g3.discs.some(d => d.on) && g3.lit === 0 && /Tap a disc/.test(g3.say), JSON.stringify({ on: g2.discs.filter(d => d.on).map(d => d.n), lit: g2.lit, say: g2.say, say3: g3.say }));
+      // every food web, walked with the older and newer links: each as its data has it, nothing off the picture, no disc or name on another
+      { const bad = []; let seen = 0, guard = 0;
+        while (guard++ < 30) { const older = p.locator('.lf-webv .wb-nav button', { hasText: '←' }); if (!await older.count()) break; await older.click(); await p.waitForTimeout(120); }
+        for (let i = 0; i < WEBS.length; i++) { const g = await webNow(), f = faults(WEBS[i], g); seen++; if (f.length) bad.push(WEBS[i].id + ': ' + f.slice(0, 3).join('; '));
+          if (i < WEBS.length - 1) { const nx = p.locator('.lf-webv .wb-nav button', { hasText: '→' }); if (!await nx.count()) { bad.push(WEBS[i].id + ': no way on'); break; } await nx.click(); await p.waitForTimeout(120); } }
+        const end = await webNow();
+        ok(dev + ': all ' + WEBS.length + ' food webs, walked from the oldest to today by their own links: each drawn and worded as its data has it, with its papers; before there were animals the second level is “Lives off them”, never plant-eaters; no disc or name leaves the picture or lies on another; no type under 12 px' + (mob ? '; every disc a 44 px target' : ''),
+          seen === WEBS.length && !bad.length && end && end.nav.length === 1 && /←/.test(end.nav[0]) && tierName(WEBS.find(w => w.id === 'tonian'), 1) === 'Lives off them' && tierName(WEBS.find(w => w.id === 'tonian'), 0) === 'Where the food starts'
+          && tierName(WEBS.find(w => w.id === 'jurassic'), 1) === TIERS[1] && tierName(WEBS.find(w => w.id === 'jurassic'), 0) === TIERS[0], JSON.stringify(bad.slice(0, 6))); }
+      // --- “Take the globe to its time” (the walk ended at today's web, far from 150 million years ago) ---
+      { const WH = WEBS[WEBS.length - 1], g = await webNow(); await p.locator('.lf-webv .lf-treego button').first().click();
+        const went = await p.waitForFunction(t => Math.abs(window.__globe3d.t() - t) < 1e-6 && window.__globe3d.ready(), WH.at, { timeout: 120000 }).then(() => true, () => false), after = await webNow();
+        ok(dev + ': a food web of another time offers “Take the globe to its time”; the globe goes there, the web stays open and the offer is gone', /Take the globe to its time/.test(g.go) && went && !!after && !/Take the globe to its time/.test(after.go) && sp(after.title).includes(WH.title), JSON.stringify({ go: g.go, went, at: WH.at, t: await p.evaluate(() => window.__globe3d.t()) })); }
+      // --- a shared link carries the open web; “Take me to…” finds one ---
+      if (!mob) { await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin }); await p.evaluate(() => navigator.clipboard.writeText('')); await p.locator('.g3-share').click(); await p.waitForTimeout(300);
+        const link = await p.evaluate(() => navigator.clipboard.readText()); ok(dev + ': a shared link carries the open food web', new RegExp('open=web:' + WEBS[WEBS.length - 1].id + '\\b').test(link), link); }
+      await p.locator('.lf-webv .x').click(); await p.waitForTimeout(200);
+      await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'who ate hell'); await p.waitForTimeout(300);
+      const found = (await p.locator('.g3-find-it').allInnerTexts()).map(sp), WK = WEBS.find(w => w.id === 'cretaceous'); await p.keyboard.press('Enter');
+      const wentK = await p.waitForFunction(([a, z]) => window.__globe3d.ready() && window.__globe3d.t() <= a && window.__globe3d.t() >= z && !!document.querySelector('.lf-webv'), [WK.from, WK.to], { timeout: 120000 }).then(() => true, () => false), gK = await webNow();
+      ok(dev + ': “Take me to…” finds a food web by its words (“who ate hell” → Hell Creek), goes to its time and opens it', found.length > 0 && /Who ate whom: Hell Creek/.test(found[0]) && wentK && !faults(WK, gK).length, JSON.stringify({ found: found.slice(0, 3), wentK, f: gK && faults(WK, gK).slice(0, 3) }));
+      // --- a web opened by a link alone (no card before it) ---
+      await p.evaluate(h => { location.hash = h; }, '#/globe3d/280?open=life:mesosaurus');
+      const meso = await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 280 && /Mesosaurus/.test((document.querySelector('.lf-card h2') || { textContent: '' }).textContent), null, { timeout: 120000 }).then(() => true, () => false) && await loaded('mesosaurus');
+      await p.waitForTimeout(300);
+      // --- a card with no companions and no food web says nothing of them; its sites still tell how the world moved (Wegener's own evidence) ---
+      { const M = byId.get('mesosaurus'), heads = await p.evaluate(() => [...document.querySelectorAll('.lf-card h3')].map(h => h.textContent)), w = meso ? await movedWant({ s: M.s, t: M.t }, 280, true) : null, g = await movedGot();
+        ok(dev + ': a card with no companion and no food web has neither heading; Mesosaurus’s two sites, in Brazil and Namibia, are thousands of km apart today and were far nearer at its moment, as the plate model gives it',
+          meso && !(TG.with.mesosaurus || []).length && !mealsOf('mesosaurus').length && !heads.some(h => /Found alongside|What it ate/.test(h)) && !!w && !!w.say && sp(g.say).startsWith(w.say) && w.far.now > 5000 && w.far.was < w.far.now / 2 && /carried them apart/.test(w.say), JSON.stringify({ heads, w, say: g.say }).slice(0, 700)); }
+      // --- nothing is said of moving ground for an animal of the last half million years ---
+      { const Y = LIFE.find(x => x.t[0] < 0.4 && x.s && x.s.length > 1 && x.t[1] === 0); await p.evaluate(h => { location.hash = h; }, '#/globe3d/0?open=life:' + Y.id);
+        const there = await p.waitForFunction(n => window.__globe3d.ready() && window.__globe3d.t() === 0 && (document.querySelector('.lf-card h2') || { textContent: '' }).textContent.includes(n), Y.n, { timeout: 120000 }).then(() => true, () => false); await p.waitForTimeout(300);
+        const g = await movedGot(), T = await p.evaluate(i => window.__globe3d.together(i), Y.id);
+        ok(dev + ': for an animal of today (' + Y.n + ') the card says nothing of where its sites lay: the plates have not carried them far enough to tell', there && !g.say && !g.lines.some(Boolean) && T && T.moved === null && T.words === null, JSON.stringify({ there, g, T: T && { moved: T.moved, words: T.words } })); }
+      ok(dev + ': animals together: no page errors', !errs.length, errs.slice(0, 3).join(' / '));
+      await ctx.close(); }
+    // the eyeroll test reads every sentence the food webs and the card's templates make, each web at its own time (tools/eyeroll.mjs read())
+    { const { read } = await import(require('url').pathToFileURL(path.join(REPO, 'tools', 'eyeroll.mjs')).href), list = [];
+      for (const w of WEBS) { list.push({ where: w.id + ' note', text: w.title + '. ' + w.where + '. ' + w.note, t: w.at });
+        for (const l of w.links) { const a = w.nodes.find(n => n.k === l[0]), z = w.nodes.find(n => n.k === l[1]); list.push({ where: w.id + ' ' + a.n + ' → ' + z.n, text: lineOf(w, l, z.k).text + ' ' + lineOf(w, l, a.k).text, t: w.at }); } }
+      const hits = read(list), trap = read([{ where: 'x', text: 'Ate ferns. Likely: this was before the dinosaurs died out.' }, { where: 'x', text: 'Ate grass. Likely.', t: 150 }, { where: 'x', text: 'Ate ferns & horsetails. Likely.', t: 150 }]);
+      ok('animals together: the eyeroll test reads every food web’s words and every “Ate … / Eaten by …” line the card can make: each web at its own moment: no classic mistake and nothing before its time (and it does catch each put in its way)', list.length === WEBS.length + WEBS.reduce((n, w) => n + w.links.length, 0) && !hits.length && trap.length === 2, JSON.stringify({ n: list.length, hits: hits.slice(0, 3), trap: trap.length })); }
+  }
   // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
   { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
     p.on('pageerror', e => errs.push(e.message));

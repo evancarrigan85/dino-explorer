@@ -125,6 +125,7 @@ node tools/look/look.mjs [--update|--bless] [--only id,id] [--dist atlas] [--tag
 node tools/look/climb.mjs [--passes 2] [--scenes id,id]   # the hill climb: the living globe's presentation settings (LOOK0) tuned against the look eval
 node tools/look/geo.mjs [--update|--bless] [--only facts,coast,layers,lakes,ice] [--again]   # the geography eval: the living globe draws what its evidence holds (~25 min)
 node tools/look/judge.mjs [--dist app/dist] [--tag x] [--again] [--update]   # the design-book judge: ten fixed screens (globe, cards, diorama) photographed for a judge who did not build them; checks in tools/look/rubric.json, the bar in docs/DESIGN.md
+node tools/together.mjs [--update] [--list] [--json]     # the animals-together eval: found alongside and who ate whom, their rules and measures (no browser; needs the app's exported data: node app/scripts/export-content.mjs)
 cd app && npm run dev                                 # the new app (Step 3): the globe home at http://localhost:5173/, the Kem Kem at #/site/kemkem
 cd app && npm run build && node scripts/check.cjs     # build it and run its checks
 node app/scripts/publish.mjs                          # copy the checked build into atlas/, the live site's standard view
@@ -745,6 +746,41 @@ builds, passes the checks and has been looked at.
   the device and sent nowhere (no request, no address, no shared link: `share()` leaves it out); the field left empty gives the ten-year-old back.
   Its “?” is `beside` in `GlobeHow.tsx`. Hooks `beside()` (the open card: its numbers and the drawing's boxes as the browser laid them out),
   `besideAll(cm, set, u)` (every card's drawing and sentence, none opened).
+  **Animals together** (`app/src/GlobeTogether.tsx`; Evan, 21 Dec 2026: “more in depth of animal analysis interesting connections ways to show
+  their relationship and how they live together in the world and how the world moved”): three things on an animal's card, each said with how it
+  is known, and a view of a whole food web. **Found alongside** (`app/public/data/together.json`, from `export-content.mjs`): the atlas's other
+  animals dug up with this one, worked out two ways and each row says which — *“in 13 digs”* is found: the dig sites of `tiles/finds` (the
+  Paleobiology Database) that list both, each dig's rock dated within each card's life (tolerance 2 Myr or 4% of its age); the count is “at
+  least” (the tiles keep three kinds a dig), and a scientific name two cards share (the mammoths, the hippos) is left out; *“same fossil
+  site”* is worked out: the cards name sites within 50 km (`SITE_KM`), and neither card covers more than 60 Myr (`LONG`: a whole group's sites
+  can be of any age; Trilobite and a Carboniferous amphibian had met at “Bohemia”). Either way the two lives overlap by more than a shared edge,
+  and the small print says it shows a shared place and age, **not that they met**. Six rows, then “Show all N”; a row opens that animal's card
+  on top of this one (`openLife(…, over)`), so Back returns. 549 of 745 cards have a companion (1,414 pairs: 378 by digs, 1,036 by sites alone).
+  **What it ate, and what ate it** (`foodwebs.json`: the classic view's `FOODWEBS`, `tools/source/data_foodweb.js`, one a period, with the
+  papers of `f:<period>`): each line “Ate X / Eaten by Y”, then **Evidence found** (the meal left a trace, and the line says what; “Seen” for
+  living animals) or **Likely** (worked out from teeth, size and who lived beside it). **The build stops** (`assemble.mjs` and the export) on a
+  proof link that names no evidence, on a link between two carded animals whose cards' times never overlap, and on a carded animal outside its
+  web's period: five such links came out on 21 Dec (Hyneria no longer eats Tiktaalik, 7 Myr its elder), one unnamed “proof” became likely, the
+  Cryogenian's “found” moved to the Tonian web, where its fossils are (Porter 2016: holes drilled in cells of 780–740 Ma), and all 20 webs now
+  have a verified paper (7 had none). **The whole food web** (`WebView`, `#/globe3d/<Ma>?open=web:<period id>`, “Take me to… who ate whom”): a
+  picture (`place`, `Diagram`: the levels as bands, top hunters at the top; a level with more than three takes two rows; each living thing a
+  30 px disc under its name, the names measured as the browser draws them, `textW`, so a row is as tall as its names need; a line from each meal
+  up to its eater, solid where evidence was found, dashed where it is worked out, bent round any other disc in its way; a tap picks one out and
+  dims the rest) and then the same in words, level by level, with the papers and links to the older and newer web. The levels are named per web
+  (`tierName`: before there were animals the second level is “Lives off them”, never plant-eaters; a lowest level with dead or dissolved food is
+  “Where the food starts”). **How the ground has moved** (`movedOf` in `Globe3D.tsx`, `farOf`, `movedWords`): each of the card's sites is tied to
+  its plate at the animal's oldest age and carried to the moment; a site says “at this moment about 36°N” where its latitude changed by 2° or
+  more, and one sentence gives the two sites whose distance changed most (300 km and 15% or more): “Paraná Basin, Brazil and Southern Namibia
+  are about 6,700 km apart today. At this moment they lay about 1,400 km apart: the plates have carried them apart since.” (Mesosaurus, the
+  animal Wegener argued from); nothing under 0.5 Ma; it says this is the plate model's answer. Its “?” is `together` in `GlobeHow.tsx`.
+  **The eval** (`tools/together.mjs`, baseline `tools/together-baseline.json`, as the benchmark's: it only goes up; check.cjs runs it): rules
+  (pairs both ways round with the same count, lives that overlap, no dig count on a shared name, site pairs within the distance and the 60 Myr,
+  none of five classic mistakes such as Stegosaurus with Tyrannosaurus, the food webs' rules above) and measures (eight famous pairs found,
+  each where the atlas itself says so: 8 of 8; food-web pairs the digs or sites also join, 31 of 52; food webs with a verified paper, 20 of 20).
+  Hook `together(id?, t?)` (rows, meals, where the sites lay, the sentence). check.cjs's block “ANIMALS TOGETHER” works every name and number
+  out again, counts one pair's digs again from the tiles, walks all 20 webs on both devices and hands every line to the eyeroll test at each
+  web's own time. **A class is never named `site`** in the globe's cards: the site view's `.site { position: fixed; inset: 0 }` sent “same
+  fossil site” to the screen's corner.
   **Speed and sharing the screen** (Evan, 8 Dec 2026: “It's pretty slow and unresponsive and pops cover too much”): it asks for frames
   only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); **a frame
   never asks for the next one twice** (`raf`: the controls' 'change' during `controls.update()` may already have asked — asking again doubled

@@ -295,6 +295,75 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     const rs = JSON.stringify(ranges); fs.writeFileSync(path.join(PUB, 'data', 'ranges.json'), rs);
     console.log('content: where each animal is known from, ' + Object.keys(ranges).length + ' animals, ' + digs + ' dig sites (' + Math.round(rs.length / 1024) + ' KB)');
   }
+  // Found alongside (GlobeTogether.tsx; Evan, 21 Dec 2026: “more in depth of animal analysis interesting connections ways to show their relationship
+  // and how they live together in the world and how the world moved”): which of the atlas's animals were found with which, two ways, each said on
+  // the card for what it is.
+  //   digs: the dig sites of tiles/finds (the Paleobiology Database) that list both, each one's rock dated within its card's life. FOUND. A genus
+  //         that more than one card shares (the mammoths, the hippos) is left out: a dig that lists it cannot say which card it was. tiles/finds
+  //         keeps the first three kinds of each dig, so the count is “at least”.
+  //   site: the two cards' own fossil sites lie within SITE_KM of each other. WORKED OUT from the cards. A card that covers more than LONG
+  //         million years (a whole group: the trilobites, the ammonites) is left out, since its sites can be of any age within that: the
+  //         trilobites' Bohemia is Cambrian, an amphibian's Bohemia 200 million years younger.
+  // Either way the two lives must overlap by more than a shared edge (so never Stegosaurus with Tyrannosaurus), and neither says they met: a dig
+  // can gather the bones of thousands of years or more. together.json: id → [[other id, digs (0: none), index of this card's site they share (-1: none)], …], most digs first.
+  {
+    const zlib = require('node:zlib'), SITE_KM = 50, LONG = 60, one = new Map(), TD = path.join(ROOT, 'tiles', 'finds');
+    { const by = new Map(); for (const [id, x] of genOf) for (const g of x.g) { if (!by.has(g)) by.set(g, []); by.get(g).push(id); }
+      for (const [g, ids] of by) if (ids.length === 1) one.set(g, ids[0]); }
+    const byId = new Map(life.map(x => [x.id, x])), meet = (a, b) => Math.min(a.t[0], b.t[0]) - Math.max(a.t[1], b.t[1]) > 0, pair = new Map();
+    const put = (a, b) => { const k = a < b ? a + '|' + b : b + '|' + a; let p = pair.get(k); if (!p) pair.set(k, p = { a: a < b ? a : b, b: a < b ? b : a, digs: 0, sa: -1, sb: -1 }); return p; };
+    let both = 0;
+    for (const f of fs.readdirSync(TD).filter(f => /^t\d+\.bin$/.test(f))) {
+      const d = JSON.parse(zlib.inflateRawSync(fs.readFileSync(path.join(TD, f))).toString('utf8'));
+      for (const c of d.c) { const mx = c[3], mn = c[4], here = [];
+        for (const gi of c[8]) { const id = one.get(d.g[gi]); if (!id || here.includes(id)) continue; const x = genOf.get(id), tol = Math.max(2, 0.04 * x.t[0]);
+          if (mn > x.t[0] + tol || mx < x.t[1] - tol) continue; here.push(id); }
+        if (here.length > 1) both++;
+        for (let i = 0; i < here.length; i++) for (let j = i + 1; j < here.length; j++) if (meet(byId.get(here[i]), byId.get(here[j]))) put(here[i], here[j]).digs++; } }
+    const rad = Math.PI / 180, km = (p, q) => { const h = Math.sin((q[0] - p[0]) * rad / 2) ** 2 + Math.cos(p[0] * rad) * Math.cos(q[0] * rad) * Math.sin((q[1] - p[1]) * rad / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+    const brief = x => x.t[0] - x.t[1] <= LONG;
+    for (let i = 0; i < life.length; i++) for (let j = i + 1; j < life.length; j++) { const a = life[i], b = life[j]; if (!a.s || !b.s || !brief(a) || !brief(b) || !meet(a, b)) continue;
+      let best = SITE_KM, sa = -1, sb = -1; a.s.forEach((p, ia) => b.s.forEach((q, ib) => { const d = km(p, q); if (d <= best) { best = d; sa = ia; sb = ib; } }));
+      if (sa < 0) continue; const p = put(a.id, b.id); if (p.a === a.id) { p.sa = sa; p.sb = sb; } else { p.sa = sb; p.sb = sa; } }
+    const together = {}, known = id => byId.get(id).pn || 0;
+    for (const p of pair.values()) { (together[p.a] = together[p.a] || []).push([p.b, p.digs, p.sa]); (together[p.b] = together[p.b] || []).push([p.a, p.digs, p.sb]); }
+    for (const id in together) together[id].sort((x, y) => y[1] - x[1] || (y[2] >= 0) - (x[2] >= 0) || known(y[0]) - known(x[0]) || (x[0] < y[0] ? -1 : 1));
+    const fp = papers('m:fossils').filter(q => q.key === 'peters2016pbdb'); if (!fp.length) { console.error('PROBLEMS: found alongside: the fossil database has no verified paper (m:fossils)'); process.exit(1); }
+    const ts = JSON.stringify({ km: SITE_KM, long: LONG, papers: fp, with: together }); fs.writeFileSync(path.join(PUB, 'data', 'together.json'), ts);
+    const ps = [...pair.values()];
+    console.log('content: found alongside, ' + ps.length + ' pairs of animals (' + ps.filter(p => p.digs).length + ' in the same digs, ' + ps.filter(p => !p.digs).length + ' by their cards’ sites alone), '
+      + Object.keys(together).length + ' of ' + life.length + ' cards; ' + both + ' digs hold two or more (' + Math.round(ts.length / 1024) + ' KB)');
+  }
+  // Who ate whom (GlobeTogether.tsx): the classic view's food webs (tools/source/data_foodweb.js), one real ecosystem a period. A link is 'proof'
+  // (the meal itself was found: stomach contents, bite marks, droppings; or, for living animals, seen today), which must say what the evidence is,
+  // or 'likely' (worked out from teeth, size and who lived beside it). Each web with its verified papers (f:<period>); a web with none says so on
+  // the page. `at`: the moment most of its animals with cards were alive (the middle one of their middles, kept inside the period).
+  {
+    const { FOODWEBS } = require(path.join(SRC, 'data_foodweb.js')), pers = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'periods.json'), 'utf8')), wp = [];
+    const byName = new Map(life.map(x => [x.n, x])), webs = [];
+    for (const [pid, w] of Object.entries(FOODWEBS)) { const per = pers.find(q => q.id === pid); if (!per) { wp.push(pid + ': no such period'); continue; }
+      const nodes = Object.entries(w.nodes).map(([k, [n, e, tier, card]]) => { const x = card ? byName.get(card) : null; if (card && !x) wp.push(pid + ': no card “' + card + '”');
+        if (!(tier >= 0 && tier <= 3)) wp.push(pid + ': ' + n + ' has no tier'); return { k, n, e, tier, ...(x ? { id: x.id } : {}) }; });
+      const has = new Set(nodes.map(n => n.k)), tierOf = Object.fromEntries(nodes.map(n => [n.k, n.tier]));
+      const links = w.links.map(([a, b, kind, note]) => { if (!has.has(a) || !has.has(b) || a === b) wp.push(pid + ': a link to nothing (' + a + ' → ' + b + ')');
+        if (kind !== 'proof' && kind !== 'likely') wp.push(pid + ': ' + a + ' → ' + b + ' is neither proof nor likely');
+        if (kind === 'proof' && !note) wp.push(pid + ': ' + a + ' → ' + b + ' is called proof but does not say what was found');
+        if (tierOf[b] === 0) wp.push(pid + ': ' + b + ' makes its own food but is given a meal');
+        // (two animals with cards are joined only if their cards' times overlap: the Devonian web once had Hyneria eating Tiktaalik, 7 million years its elder)
+        { const A = nodes.find(n => n.k === a), B = nodes.find(n => n.k === b), xa = A && A.id && life.find(q => q.id === A.id), xb = B && B.id && life.find(q => q.id === B.id);
+          if (xa && xb && !(Math.min(xa.t[0], xb.t[0]) - Math.max(xa.t[1], xb.t[1]) > 0)) wp.push(pid + ': ' + B.n + ' is given ' + A.n + ' to eat, but their cards’ times do not overlap (' + xa.t.join('–') + ' and ' + xb.t.join('–') + ' million years ago)'); }
+        if (w.links.filter(q => q[0] === a && q[1] === b).length > 1) wp.push(pid + ': ' + a + ' → ' + b + ' is listed twice');
+        return [a, b, kind === 'proof' ? 1 : 0, ...(note ? [note] : [])]; });
+      for (const n of nodes) if (n.id) { const x = life.find(q => q.id === n.id); if (!(Math.min(x.t[0], per.start) - Math.max(x.t[1], per.end) > 0)) wp.push(pid + ': ' + x.n + ' did not live in the ' + per.name); }
+      const mids = nodes.filter(n => n.id).map(n => { const x = life.find(q => q.id === n.id); return Math.min(per.start, Math.max(per.end, (x.t[0] + x.t[1]) / 2)); }).sort((p, q) => p - q);
+      const m = mids.length ? mids[mids.length >> 1] : (per.start + per.end) / 2, at = m >= 10 ? Math.round(m) : m >= 1 ? +m.toFixed(1) : +m.toFixed(4);
+      webs.push({ id: pid, period: per.name, from: per.start, to: per.end, at, title: w.title, where: w.where, note: w.note, nodes, links, papers: papers('f:' + pid) }); }
+    if (wp.length) { console.error('PROBLEMS: food webs: ' + wp.join('; ')); process.exit(1); }
+    const ws = JSON.stringify(webs); fs.writeFileSync(path.join(PUB, 'data', 'foodwebs.json'), ws);
+    const nl = webs.reduce((s, w) => s + w.links.length, 0), np = webs.reduce((s, w) => s + w.links.filter(l => l[2]).length, 0), bare = webs.filter(w => !w.papers.length).map(w => w.period);
+    console.log('content: who ate whom, ' + webs.length + ' food webs, ' + nl + ' links (' + np + ' with the meal itself found, ' + (nl - np) + ' worked out), ' + webs.reduce((s, w) => s + w.nodes.filter(n => n.id).length, 0)
+      + ' animals with a card; ' + (bare.length ? 'no verified paper yet for ' + bare.join(', ') : 'every web has a verified paper') + ' (' + Math.round(ws.length / 1024) + ' KB)');
+  }
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
     + life.filter(x => x.refs.length).length + ' with verified papers');
   console.log('content: you beside them, of ' + life.length + ' cards ' + (sized.long + sized.across) + ' give a length (' + sized.across + ' of them across, or a shell’s), ' + sized.wing + ' a wingspan, '

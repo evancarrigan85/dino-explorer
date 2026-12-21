@@ -21,6 +21,7 @@ import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM,
   type LayerId, type InsidePapers, type Here, type Tomo, type Litho } from './GlobeInside';
 import periodsJson from './content/periods.json';
 import { besideProbe, besideAll } from './GlobeBeside';
+import { Alongside, Meals, WebView, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
@@ -87,7 +88,8 @@ const PLACES: Place[] = [
     .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
 type Pick = { place: Place } | { spark: Spark } | { town: true } | { fact: First } | { empire: Empire } | { city: CityNow } | { belief: Belief } | { route: Route } | { work: Work };
-type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string } | { k: 'tree'; id: string; sel?: string };
+const togRef: { current: { t: Together | null; w: Web[] | null } } = { current: { t: null, w: null } };   // (found alongside and the food webs, once fetched: read by the test hook)
+type LifeView = { k: 'list' } | { k: 'card'; x: Life } | { k: 'branch'; path: string } | { k: 'tree'; id: string; sel?: string } | { k: 'web'; id: string; sel?: string };
 // something to go to once its moment is built: a mark to turn to (by its name), an animal's site, a card to open, or a shared link's view
 interface Aim { t: number; text?: string; life?: Life; pick?: Pick; view?: number[] }
 // a link to this moment (Evan, 15 Dec 2026: “shareable links”): #/globe3d/<million years ago>?v=<lat>,<lon>,<distance>[,<north's turn, degrees>]&town=<name>,<lat>,<lon>&open=<kind>:<id>&sure=<0–2>
@@ -1145,9 +1147,9 @@ export function Globe3D() {
   const compassRef = useRef<HTMLButtonElement>(null);   // (its needle is turned by the frames themselves, not by React)
   const api = useRef<{ show: (t: number, quick?: boolean) => void; layers: (l: Layers) => void; town: (x: Town | null, turnTo?: boolean) => void;
     life: (sel: string | null) => void; site: (x: Life, i: number) => void; belief: (id: string | null) => void; enter: (P: Place) => boolean; ranges: (d: Ranges) => void; panel: (on: boolean) => void;
-    aim: (A: Aim) => void; viewNow: () => number[]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void; compass: () => void } | null>(null);
+    aim: (A: Aim) => void; viewNow: () => number[]; lens: (v: number) => void; inside: (s: number, sel: LayerId | null) => void; compass: () => void; moved: (x: Life, tt: number) => Moves | null } | null>(null);
   const [hist, setHist] = useState<HistData | null>(null), [clim, setClim] = useState<Clim | null>(null), [thenOpen, setThenOpen] = useState(false), [eng, setEng] = useState<ThenEngine | null>(null);   // (recorded history, once fetched: a belief's card links its kin)
-  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null);
+  const [life, setLife] = useState<Life[] | null>(null), [lv, setLv] = useState<LifeView[]>([]), [trees, setTrees] = useState<Tree[] | null>(null), [ranges, setRanges] = useState<Ranges | null>(null), [together, setTogether] = useState<Together | null>(null), [webs, setWebs] = useState<Web[] | null>(null);
   // the layer switches: one button, a panel above it, closed by Escape or a tap elsewhere
   const [layOpen, setLayOpen] = useState(false), layRef = useRef<HTMLDivElement>(null), [layMore, setLayMore] = useState(false);
   // the evidence lens, “How sure are we?” (GlobeSure.tsx): its value (0 the whole globe … 2 only what was found) and whether its bar is open;
@@ -1992,6 +1994,11 @@ export function Globe3D() {
     const lifeSite = (x: Life, i: number) => { if (!cur) return; const st = x.s[i]; if (!st) return; const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), cur.t); if (!ll) return;
       const v = vOf(ll[0], ll[1]); touched.v = true; controls.autoRotate = false; turn = { a: camera.position.clone().normalize(), b: v.clone().add(new THREE.Vector3(0, 0.08, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1200, d: camera.position.length() };
       U.uPick.value = 1; U.uPickP.value.copy(v); kick(1400); };
+    // how an animal's ground has moved (GlobeTogether.tsx): where each of its fossil sites lay at a moment of its time, each tied to its plate as
+    // its pin is, and the two sites the plates have moved most against each other. Nothing under half a million years: the plates have barely moved.
+    const movedOf = (x: Life, tt: number): Moves | null => { if (!W || !x.s.length || !(tt >= 0.5) || !(x.t[0] <= W.MAXT)) return null;
+      const then = x.s.map((st, i) => { const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), tt); return ll ? [ll[1], ll[0]] as [number, number] : null; });
+      return { t: tt, then, far: farOf(x.s.map(st => [st[0], st[1]] as [number, number]), then) }; };
     // “Take me to…”: once the moment is built, turn to the mark of the thing chosen (an eruption, a painting, an empire) or one of an animal's
     // sites, and open its card
     let aimNext: Aim | null = null;
@@ -2021,7 +2028,7 @@ export function Globe3D() {
       if (Math.abs(controls.roll) > NORTH) { turn = null; controls.northUp(reduceMotion()); kick(900); return; }
       const d = camera.position.length(); if (fitLen && d < fitLen * 0.97) { const a = camera.position.clone().normalize(); turn = { a, b: a.clone(), from: performance.now(), dur: reduceMotion() ? 1 : 900, d, d1: fitLen }; kick(1100); } };
     const insideSet = (sv: number, sel: LayerId | null) => { IN.s = sv; IN.sel = sel; FU.uStretch.value = sv; FU.uSel.value = sel ? LAYER_ORDER.indexOf(sel) : -1; kick(300); };
-    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet, compass };
+    api.current = { show, layers: applyLayers, town: setTown, life: lifeSel, site: lifeSite, belief: beliefSel, enter, ranges, panel, aim: aimAt, viewNow, lens: setLens, inside: insideSet, compass, moved: movedOf };
     (api.current as unknown as { play: (on: boolean, from: number) => void }).play = (on, from) => { const P = playRef.current; P.on = on; P.t = from; P.last = performance.now(); controls.autoRotate = false; if (on) requestAnimationFrame(play); };
     loadLife().then(all => { if (!live) return; LIFE.all = all; setLife(all); if (cur) { setMarks(cur); kick(300); } }).catch(() => { /* the globe works without it */ });
     loadEngine().then(E => { if (!live) return; W = E; setEng(E); startEngine(E); show(want >= 0 ? want : t); const tw = savedTown(); if (tw) { const go = () => { if (!live) return; if (cur) setTown(tw); else setTimeout(go, 200); }; go(); } (window as unknown as { __globe3d?: unknown }).__globe3d = {   // for app/scripts/check.cjs
@@ -2035,6 +2042,14 @@ export function Globe3D() {
         empires: marks.filter(m => m.kind === 'empire').map(m => m.text), cities: marks.filter(m => m.kind === 'city').map(m => m.text), washed: cur?.hist || 0,
         beliefs: marks.filter(m => m.kind === 'belief').map(m => m.text), routes: marks.filter(m => m.kind === 'route').map(m => m.text), works: marks.filter(m => m.kind === 'work').map(m => m.text),
         spread: marks.filter(m => m.kind === 'spread').map(m => m.text), lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), style: l.style, drawn: !!l.paths[0].getAttribute('d') })) }),
+      // animals together (GlobeTogether.tsx): for a card (the open one, or by id), who it was found with, its lines in the food webs, where its
+      // sites lay at a moment of its time and the sentence on two of them, as the card works them out
+      together: (id?: string, tt?: number) => { const all = LIFE.all, D = togRef.current; if (!all) return null; const x = all.find(q => q.id === (id || LIFE.sel)); if (!x) return null;
+        const here = !!cur && alive(x, cur.t), at = tt ?? (here && cur ? cur.t : Math.min(x.t[0], Math.max(x.t[1], (x.t[0] + x.t[1]) / 2))), mv = movedOf(x, at);
+        return { id: x.id, loaded: !!D.t, webs: D.w ? D.w.length : null, rows: withRows(x, D.t, all).map(r => ({ id: r.o.id, n: r.o.n, digs: r.digs, site: r.site, word: withWord(r), t: r.o.t })),
+          meals: mealsOf(x, D.w).map(m => ({ web: m.web.id, papers: m.web.papers.length, ate: m.ate.map(l => ({ n: m.web.nodes.find(n => n.k === l[0])!.n, how: linkWord(m.web, l), note: l[3] || '' })),
+            by: m.by.map(l => ({ n: m.web.nodes.find(n => n.k === l[1])!.n, how: linkWord(m.web, l), note: l[3] || '' })) })),
+          at, moved: mv, words: mv ? movedWords(x, mv, tt == null && here) : null }; },
       beside: () => besideProbe(),   // you beside them: what the open animal card drew to scale, and the numbers it came from (GlobeBeside.tsx)
       besideAll: (cm?: number, set?: boolean, u?: number) => LIFE.all ? besideAll(LIFE.all, cm, set, u) : null,   // the same for every card, none opened: its drawing and its sentence for a reader of that height
       // beneath the ground: whether the cut is open, its stretch and picked layer, how thick the crust is drawn (px), the layers named, and where on the
@@ -2232,9 +2247,12 @@ export function Globe3D() {
   // life: a pin, a row of the list or of a branch opens an animal's card; one not alive at this moment takes the globe to its time (the middle of its span)
   const lifeT = (x: Life) => { const m = (x.t[0] + x.t[1]) / 2, r = m >= 10 ? Math.round(m) : m >= 1 ? +m.toFixed(1) : +m.toFixed(3); return Math.min(x.t[0], Math.max(x.t[1], r)); };
   // (stay: the card of the reader's ancestor's stand-in opens at the reader's moment, and offers the way to its own time)
-  const openLife = (x: Life, push = true, stay = false) => { setPick(null); setInfo(null); setTownAsk(false); setThenOpen(false);
+  // (over: from a card's own companions and meals, the new card goes on top of it, so Back returns; going back and forth between two adds nothing)
+  const openLife = (x: Life, push = true, stay = false, over = false) => { setPick(null); setInfo(null); setTownAsk(false); setThenOpen(false);
     if (!stay && !alive(x, t)) { if (playing) togglePlay(); liveRef.current = false; setT(lifeT(x)); }
-    setLv(v => push && v.length && v[v.length - 1].k !== 'card' ? [...v, { k: 'card', x }] : push && v.length ? [...v.slice(0, -1), { k: 'card', x }] : [{ k: 'card', x }]); };
+    setLv(v => { const top = v[v.length - 1], under = v[v.length - 2];
+      if (over && top && top.k === 'card') return top.x.id === x.id ? v : under && under.k === 'card' && under.x.id === x.id ? v.slice(0, -1) : [...v, { k: 'card', x }];
+      return push && v.length && top.k !== 'card' ? [...v, { k: 'card', x }] : push && v.length ? [...v.slice(0, -1), { k: 'card', x }] : [{ k: 'card', x }]; }); };
   onLifeRef.current = x => openLife(x);
   useEffect(() => { api.current?.life(chosen ? chosen.id : null); }, [chosen]);
   useEffect(() => { if (info || (pick && !('town' in pick))) setLv([]); }, [info, pick]);
@@ -2242,6 +2260,9 @@ export function Globe3D() {
   useEffect(() => { if (!trees && top && top.k !== 'list') loadTrees().then(setTrees).catch(() => { /* the card works without it */ }); }, [top, trees]);
   // where each animal is known from: fetched when the first card opens, then shaded on the globe round the chosen animal's dig sites
   useEffect(() => { if (!ranges && chosen) loadRanges().then(d => { setRanges(d); api.current?.ranges(d); }).catch(() => { /* the card works without it */ }); }, [chosen, ranges]);
+  // animals together (GlobeTogether.tsx): who was found with whom, and the food webs, fetched when the first card or web opens
+  useEffect(() => { if (!together && top && top.k === 'card') loadTogether().then(setTogether).catch(() => { /* the card works without it */ }); }, [top, together]);
+  useEffect(() => { if (!webs && top && (top.k === 'card' || top.k === 'web')) loadWebs().then(setWebs).catch(() => { /* the card works without it */ }); }, [top, webs]);
   const lifeNow = life ? life.filter(x => alive(x, t)).length : null;
   // “Take me to…” (GlobeFind.tsx): everything the globe holds in one box; an answer takes the globe to its time, turns to it and opens its card.
   // Recorded history (empires, beliefs) is fetched when the box first opens.
@@ -2254,6 +2275,7 @@ export function Globe3D() {
     addEventListener('pointerdown', off, o); addEventListener('keydown', off, o); addEventListener('wheel', off, o);
     return () => { removeEventListener('pointerdown', off, o); removeEventListener('keydown', off, o); removeEventListener('wheel', off, o); }; }, [fresh]);
   useEffect(() => { if (findOpen && !hist) loadHist().then(d => { if (d) setHist(d); }); }, [findOpen, hist]);
+  useEffect(() => { if (findOpen && !webs) loadWebs().then(setWebs).catch(() => { /* the box works without them */ }); }, [findOpen, webs]);
   useEffect(() => { const f = (e: KeyboardEvent) => { const el = e.target as HTMLElement; if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.isContentEditable) { e.preventDefault(); setFindOpen(true); } };
     addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
   const goTo = (v: number, A?: { text?: string; life?: Life; pick?: Pick }, layer?: keyof Layers) => {
@@ -2266,7 +2288,8 @@ export function Globe3D() {
   const shared = useRef<Shared | null>(readShare(location.hash)), [shareTick, setShareTick] = useState(0);
   useEffect(() => { const S = shared.current; if (!S || status) return;
     const [k, id] = S.open || ['', ''];
-    if (k === 'life' && !life) return;
+    if ((k === 'life' || k === 'web') && !life) return;
+    if (k === 'web' && !webs) { loadWebs().then(setWebs).catch(() => { shared.current = { ...S, open: undefined }; setShareTick(n => n + 1); }); return; }
     if ((k === 'empire' || k === 'belief') && !hist) { loadHist().then(d => { if (d) setHist(d); else shared.current = { ...S, open: undefined }; }); return; }
     shared.current = null;
     if (S.sure) { setSure(S.sure); setSureOpen(true); }
@@ -2277,7 +2300,8 @@ export function Globe3D() {
     api.current?.aim({ t, view: S.view, pick, text: P ? P.title.replace(/^The [A-Z][a-z]+: /, '') : X ? X.name : E ? E.name : B ? B.name : undefined });
     const L = k === 'life' && life ? life.find(x => x.id === id) : undefined; if (L) openLife(L);
     if (k === 'then') setThenOpen(true);   // (“The Earth, then”, open as it was sent)
-  }, [status, life, hist, shareTick]);
+    if (k === 'web' && webs && webs.some(w => w.id === id)) setLv([{ k: 'web', id }]);   // (a food web, open as it was sent; the time is the link's)
+  }, [status, life, hist, webs, shareTick]);
   // “Share”: a link to this moment as it is on the screen; a phone offers its own ways to send it, a computer copies it. A pin set with “Use where
   // I am” is never sent as it is: the nearest town on this atlas's list within 100 km stands in, or a place half a degree (about 50 km) away
   const [shareMsg, setShareMsg] = useState('');
@@ -2286,7 +2310,7 @@ export function Globe3D() {
         x = best || { name: 'A place ' + (nearTown(x.lat, x.lon) || 'far from any town on this atlas'), lat: Math.round(x.lat * 2) / 2, lon: Math.round(x.lon * 2) / 2 }; }
       q.push('town=' + encodeURIComponent(x.name).replace(/%20/g, '+') + ',' + x.lat + ',' + x.lon); }
     const open = pick ? ('place' in pick ? 'place:' + pick.place.id : 'spark' in pick ? 'spark:' + pick.spark.name : 'fact' in pick ? 'fact:' + pick.fact.id : 'empire' in pick ? 'empire:' + pick.empire.id
-      : 'belief' in pick ? 'belief:' + pick.belief.id : 'town' in pick ? 'town:1' : '') : chosen ? 'life:' + chosen.id : thenOpen ? 'then' : '';
+      : 'belief' in pick ? 'belief:' + pick.belief.id : 'town' in pick ? 'town:1' : '') : chosen ? 'life:' + chosen.id : top && top.k === 'web' ? 'web:' + top.id : thenOpen ? 'then' : '';
     if (open) q.push('open=' + encodeURIComponent(open).replace(/%3A/g, ':').replace(/%20/g, '+'));
     if (sure > 0) q.push('sure=' + Math.round(sure * 100) / 100);
     return location.href.split('#')[0] + '#/globe3d/' + t + (q.length ? '?' + q.join('&') : ''); };
@@ -2298,7 +2322,10 @@ export function Globe3D() {
   // “The Earth, then”: the moment in words and figures (the line under the period opens it; so does a line of “Take me to…” and a shared link)
   const openThen = () => { setInfo(null); setPick(null); setLv([]); setTownAsk(false); setAbout(false); setThenOpen(true); };
   const openYou = () => { setInfo(null); setPick(null); setTownAsk(false); setAbout(false); setThenOpen(false); setLv([{ k: 'list' }]); };
-  const findRef = useRef({ openLife, chooseTown, inside: openInside, then: openThen, you: openYou }); findRef.current = { openLife, chooseTown, inside: openInside, then: openThen, you: openYou };
+  // a food web (GlobeTogether.tsx), from “Take me to…” or a shared link: the globe goes to the web's own time unless it is already in its period
+  const openWeb = (w: Web) => { setPick(null); setInfo(null); setTownAsk(false); setThenOpen(false); if (!(t <= w.from && t >= w.to)) goRef.current(w.at); setLv([{ k: 'web', id: w.id }]); };
+  const findRef = useRef({ openLife, chooseTown, inside: openInside, then: openThen, you: openYou, web: openWeb }); findRef.current = { openLife, chooseTown, inside: openInside, then: openThen, you: openYou, web: openWeb };
+  togRef.current = { t: together, w: webs };
   const span = (a: number, b: number) => b >= 1 ? `${+a.toFixed(a < 10 ? 1 : 0)}–${+b.toFixed(b < 10 ? 1 : 0)} million years ago` : `${timeWords(a)} to ${b > 0 ? timeWords(b).toLowerCase() : 'today'}`;
   const findStart = useMemo<FindItem[]>(() => MOMENTS.map(m => ({ kind: 'moment', label: m.label, sub: timeWords(m.t), go: () => goRef.current(m.t) })), []);
   const findItems = useMemo<FindItem[]>(() => {
@@ -2323,13 +2350,16 @@ export function Globe3D() {
     out.push({ kind: 'moment', label: 'Your ancestor, then', sub: 'your own line at this moment, first in the life list', keys: 'ancestors family line me you human', go: () => findRef.current.you() });
     if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, word: x.g === 'plant' || x.g === 'micro' ? '' : undefined, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
       pic: x.p ? silUrl(x.p[0]) : undefined, go: () => { const r = alive(x, tNow.current) ? tNow.current : lifeT(x); api.current?.aim({ t: r, life: x }); findRef.current.openLife(x); } });
+    // who ate whom: one food web a period (fetched when the box opens)
+    if (webs) for (const w of webs) out.push({ kind: 'period', word: 'Food web', label: 'Who ate whom: ' + w.title, sub: w.period + ' · ' + w.where,
+      keys: 'food web chain eat ate eaten prey hunter predator meal ' + w.period + ' ' + w.nodes.map(n => n.n).join(' '), go: () => findRef.current.web(w) });
     if (hist) {
       for (const e of hist.empires) out.push({ kind: 'empire', label: e.name, sub: `${fmtYear(e.from)} to ${fmtYear(e.to)}`, keys: e.where, color: e.color,
         go: () => goRef.current(Math.min(HIST_T, tOfYear(e.peak)), { text: e.name, pick: { empire: e } }, 'empires') });
       for (const b of hist.beliefs) out.push({ kind: 'belief', label: b.name, sub: `began ${b.year < -3700 ? 'before writing' : fmtYear(b.year)}${b.where ? ', ' + b.where : ''}`, keys: b.where,
         go: () => goRef.current(Math.min(HIST_T, tOfYear(Math.max(b.year, -3700) + (b.spread.length ? Math.min(400, (b.spread[b.spread.length - 1][0] - b.year) * 0.5) : 0))), { text: b.name, pick: { belief: b } }, 'beliefs') });
     }
-    return out; }, [findStart, life, hist]);
+    return out; }, [findStart, life, hist, webs]);
   const banner = t > 1800 ? (t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten; there was liquid water by 4.4 billion years ago.']
     // (the line under the period says no one knows where the land was: the words on the Earth say what is drawn instead, and from when a map exists)
     : ['The globe shows only the sea', 'The oldest map of the continents begins 1.8 billion years ago.']) : null;
@@ -2457,7 +2487,16 @@ export function Globe3D() {
         tree={tr} range={ranges ? ranges[top.x.id] || null : undefined} rangeKm={RANGE_KM} onTree={tr ? () => setLv(v => [...v, { k: 'tree', id: tr[0].id, sel: top.x.id }]) : undefined}
         onBranch={path => setLv(v => [...v, { k: 'branch', path }])} onSite={i => api.current?.site(top.x, i)}
         help={<Q id="beside" onOpen={openHow} />}
-        you={<YouNote x={top.x} t={t} onTime={() => goTo(lifeT(top.x))} help={<Q id="you" onOpen={openHow} />} />} />; })()}
+        you={<YouNote x={top.x} t={t} onTime={() => goTo(lifeT(top.x))} help={<Q id="you" onOpen={openHow} />} />}
+        {...(() => { const X = top.x, here = alive(X, t), mv = api.current ? api.current.moved(X, here ? t : lifeT(X)) : null, say = mv ? movedWords(X, mv, here) : null;
+          // (a site's place then is said only where the plates have moved it: 2° of latitude or more)
+          const then = mv ? mv.then.map((p, i) => p && Math.abs(p[0] - X.s[i][0]) >= 2 ? (here ? 'at this moment ' : 'in its time ') + latWord(p[0]) : null) : null;
+          return { world: <><Alongside x={X} data={together} all={life} onPick={o => openLife(o, true, false, true)} help={<Q id="together" onOpen={openHow} />} />
+              <Meals x={X} webs={webs} all={life} onPick={o => openLife(o, true, false, true)} onWeb={id => setLv(v => [...v, { k: 'web', id, sel: X.id }])} help={<Q id="together" onOpen={openHow} />} /></>,
+            siteThen: then, moved: say || (then && then.some(Boolean)) ? <p className="g3-note lf-moved">{say ? say + ' ' : ''}Where a site lay then is the plate model’s answer.<Q id="together" onOpen={openHow} /></p> : undefined }; })()} />; })()}
+    {top && top.k === 'web' && life && webs && webs.some(w => w.id === top.id) && <WebView key={top.id} web={webs.find(w => w.id === top.id)!} webs={webs} all={life} t={t} sel={top.sel}
+      onWeb={id => setLv(v => [...v.slice(0, -1), { k: 'web', id, sel: top.sel }])} onPick={x => openLife(x)} onTime={v => goTo(v)}
+      onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} help={<Q id="together" onOpen={openHow} />} />}
     {top && top.k === 'tree' && life && trees && trees.some(k => k.id === top.id) && <TreeView key={top.id} tree={trees.find(k => k.id === top.id)!} trees={trees} all={life} t={t} sel={top.sel}
       onTree={id => setLv(v => [...v.slice(0, -1), { k: 'tree', id, sel: top.sel }])} onPick={x => openLife(x)}
       onBack={lv.length > 1 ? () => setLv(v => v.slice(0, -1)) : undefined} onClose={() => setLv([])} />}

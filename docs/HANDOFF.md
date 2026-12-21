@@ -3,9 +3,25 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 03:20 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 04:15 UTC.
 
-## 21 Dec, 04:10 UTC: the design book's Before Us section, and its judge
+## 21 Dec, 04:15 UTC: animals together (read this first)
+
+- **Built, on the branch**: an animal's card on the living globe says who it was found alongside, what it ate and what ate it, and how far
+  the plates have carried its sites; a food web opens as a picture with the same in words (`app/src/GlobeTogether.tsx`; `CLAUDE.md` ›
+  Animals together says how each number is made). `docs/PLAN.md` › 21 Dec 2026: animals together says what was found wrong in the classic food
+  webs on the way, and what this does not do yet.
+- **The eval**: `node tools/together.mjs` (needs `node app/scripts/export-content.mjs` first; `--update` keeps a better baseline, `--list`
+  names the food-web pairs no dig or site joins). Now: famous pairs 8 of 8, food-web pairs also joined by digs or sites 31 of 52, food webs
+  with a verified paper 20 of 20.
+- **Checked**: the block “ANIMALS TOGETHER” alone, 30 passed, 0 failed; the whole `node scripts/check.cjs` on the commit before this work
+  (06dce6e) was 492 passed, 0 failed. The whole runs on this commit are in the commit message.
+- **Next, in order** (one stream at a time): the design-book judge's first before and after (`node tools/look/judge.mjs`, then
+  `--dist app/dist`; see the section below); the look, geography and share evals on the final build; then the before/after report to Evan
+  and his yes before anything goes to `main`.
+
+
+## 21 Dec, 03:30 UTC: the design book's Before Us section, and its judge
 
 - Evan's design book (the Claude Doc “Evan's design book”) has a new last section, **Before Us: the atlas of deep time**.
   Its copy for build agents is `docs/DESIGN.md`; its pass/fail checks are `tools/look/rubric.json` (each marked as

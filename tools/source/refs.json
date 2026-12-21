@@ -107,13 +107,14 @@
 "Stalvies",
 "et al."
 ],
+"type": "journal-article",
 "targets": [
 "a:Earliest Sponges",
-"p:cryogenian"
+"p:cryogenian",
+"f:cryogenian"
 ],
-"title_expected": "Fossil steroids record the appearance of Demospongiae during the Cryogenian period",
-"type": "journal-article",
-"first": ""
+"first": "",
+"title_expected": "Fossil steroids record the appearance of Demospongiae during the Cryogenian period"
 },
 "brain2012": {
 "doi": "10.4102/sajs.v108i1/2.658",
@@ -10629,7 +10630,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Dunkleosteus"
+"a:Dunkleosteus",
+"f:devonian"
 ],
 "first": "",
 "title_expected": "Feeding mechanics and bite force modelling of the skull of Dunkleosteus terrelli, an ancient apex predator"
@@ -10730,7 +10732,8 @@
 "a:Hylonomus",
 "a:Dendrerpeton",
 "a:Sigillaria",
-"a:Calamites"
+"a:Calamites",
+"f:carboniferous"
 ],
 "first": "",
 "title_expected": "The Pennsylvanian tropical biome reconstructed from the Joggins Formation of Nova Scotia, Canada"
@@ -12631,7 +12634,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"p:jurassic"
+"p:jurassic",
+"f:jurassic"
 ],
 "first": "",
 "title_expected": "Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis"
@@ -13309,5 +13313,90 @@
 ],
 "first": "",
 "title_expected": "Atlas of the underworld: Slab remnants in the mantle, their sinking history, and a new outlook on lower mantle viscosity"
+},
+"porter2016": {
+"doi": "10.1098/rspb.2016.0221",
+"title": "Tiny vampires in ancient seas: evidence for predation via perforation in fossils from the 780–740 million-year-old Chuar Group, Grand Canyon, USA",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2016,
+"authors": [
+"Porter"
+],
+"type": "journal-article",
+"targets": [
+"f:cryogenian",
+"f:tonian"
+],
+"first": "",
+"title_expected": "Tiny vampires in ancient seas: evidence for predation via perforation in fossils from the 780–740 million-year-old Chuar Group, Grand Canyon, USA"
+},
+"purnell1995": {
+"doi": "10.1038/374798a0",
+"title": "Microwear on conodont elements and macrophagy in the first vertebrates",
+"journal": "Nature",
+"year": 1995,
+"authors": [
+"Purnell"
+],
+"type": "journal-article",
+"targets": [
+"f:ordovician"
+],
+"first": "",
+"title_expected": "Microwear on conodont elements and macrophagy in the first vertebrates"
+},
+"mccoy2015": {
+"doi": "10.1098/rsbl.2015.0564",
+"title": "All the better to see you with: eyes and claws reveal the evolution of divergent ecological roles in giant pterygotid eurypterids",
+"journal": "Biology Letters",
+"year": 2015,
+"authors": [
+"McCoy",
+"Lamsdell",
+"Poschmann",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"f:silurian"
+],
+"first": "",
+"title_expected": "All the better to see you with: eyes and claws reveal the evolution of divergent ecological roles in giant pterygotid eurypterids"
+},
+"roopnarine2007": {
+"doi": "10.1098/rspb.2007.0515",
+"title": "Trophic network models explain instability of Early Triassic terrestrial communities",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2007,
+"authors": [
+"Roopnarine",
+"Angielczyk",
+"Wang",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"f:permian"
+],
+"first": "",
+"title_expected": "Trophic network models explain instability of Early Triassic terrestrial communities"
+},
+"drumheller2020": {
+"doi": "10.1371/journal.pone.0233115",
+"title": "High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem",
+"journal": "PLOS ONE",
+"year": 2020,
+"authors": [
+"Drumheller",
+"McHugh",
+"Kane",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"f:jurassic"
+],
+"first": "",
+"title_expected": "High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem"
 }
 }

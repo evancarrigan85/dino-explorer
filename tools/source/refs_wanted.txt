@@ -7,7 +7,7 @@ lambeck2014 | Lambeck | 2014 | Sea level and global ice volumes from the Last Gl
 spratt2016 | Spratt | 2016 | A Late Pleistocene sea level stack | m:sealevel | 10.5194/cp-12-1079-2016
 cohen2013 | Cohen | 2013 | The ICS International Chronostratigraphic Chart | m:time
 hoffman1998 | Hoffman | 1998 | A Neoproterozoic Snowball Earth | p:cryogenian, s:snowball
-love2009 | Love | 2009 | Fossil steroids record the appearance of Demospongiae during the Cryogenian period | a:Earliest Sponges, p:cryogenian
+love2009 | Love | 2009 | Fossil steroids record the appearance of Demospongiae during the Cryogenian period | a:Earliest Sponges, p:cryogenian, f:cryogenian
 brain2012 | Brain | 2012 | The first animals: ca. 760-million-year-old sponge-like fossils from Namibia | a:Otavia
 knoll2004 | Knoll | 2004 | A new period for the geologic time scale | p:ediacaran
 bobrovskiy2018 | Bobrovskiy | 2018 | Ancient steroids establish the Ediacaran fossil Dickinsonia as one of the earliest animals | a:Dickinsonia, p:ediacaran, f:ediacaran
@@ -635,13 +635,13 @@ wolff2009 | Wolff | 2009 | Common avian infection plagued the tyrant dinosaurs |
 turner2007 | Turner | 2007 | Feather quill knobs in the dinosaur Velociraptor | a:Velociraptor
 fowler2011 | Fowler | 2011 | The predatory ecology of Deinonychus and the origin of flapping in birds | a:Velociraptor, a:Deinonychus
 bennett1992 | Bennett | 1992 | Sexual dimorphism of Pteranodon and other pterosaurs, with comments on cranial crests | a:Pteranodon
-anderson2007 | Anderson | 2007 | Feeding mechanics and bite force modelling of the skull of Dunkleosteus terrelli, an ancient apex predator | a:Dunkleosteus
+anderson2007 | Anderson | 2007 | Feeding mechanics and bite force modelling of the skull of Dunkleosteus terrelli, an ancient apex predator | a:Dunkleosteus, f:devonian
 andrews1985 | Andrews | 1985 | Rhizodont crossopterygian fish from the Dinantian of Foulden, Berwickshire, Scotland, with a re-evaluation of this group | a:Rhizodus
 clapham2012 | Clapham | 2012 | Environmental and biotic controls on the evolutionary history of insect body size | a:Meganeura
 davies2022 | Davies | 2022 | The largest arthropod in Earth history: insights from newly discovered Arthropleura remains (Serpukhovian Stainmore Formation, Northumberland, England) | a:Arthropleura
 carroll1964 | Carroll | 1964 | The earliest reptiles | a:Hylonomus
 pawley2006 | Pawley | 2006 | The appendicular skeleton of Eryops megacephalus Cope, 1877 (Temnospondyli: Eryopoidea) from the Lower Permian of North America | a:Eryops
-falconlang2006 | Falcon-Lang | 2006 | The Pennsylvanian tropical biome reconstructed from the Joggins Formation of Nova Scotia, Canada | a:Hylonomus, a:Dendrerpeton, a:Sigillaria, a:Calamites
+falconlang2006 | Falcon-Lang | 2006 | The Pennsylvanian tropical biome reconstructed from the Joggins Formation of Nova Scotia, Canada | a:Hylonomus, a:Dendrerpeton, a:Sigillaria, a:Calamites, f:carboniferous
 floudas2012 | Floudas | 2012 | The Paleozoic origin of enzymatic lignin decomposition reconstructed from 31 fungal genomes | a:Lepidodendron
 nelsen2016 | Nelsen | 2016 | Delayed fungal evolution did not cause the Paleozoic peak in coal production | a:Lepidodendron
 smithson1994 | Smithson | 1994 | Westlothiana lizziae from the Viséan of East Kirkton, West Lothian, Scotland, and the amniote stem | a:Westlothiana
@@ -751,7 +751,7 @@ dimichele2006 | DiMichele | 2006 | From wetlands to wet spots: Environmental tra
 parker2010 | Parker | 2010 | The Late Triassic (Norian) Adamanian–Revueltian tetrapod faunal transition in the Chinle Formation of Petrified Forest National Park, Arizona | p:triassic
 ash1992 | Ash | 1992 | Palaeoclimatic interpretation of the wood structures of the trees in the Chinle Formation (Upper Triassic), Petrified Forest National Park, Arizona, USA | p:triassic
 ramezani2011 | Ramezani | 2011 | High-precision U-Pb zircon geochronology of the Late Triassic Chinle Formation, Petrified Forest National Park (Arizona, USA): Temporal constraints on the early evolution of dinosaurs | p:triassic
-turner2004 | Turner | 2004 | Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis | p:jurassic
+turner2004 | Turner | 2004 | Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis | p:jurassic, f:jurassic
 masao2016 | Masao | 2016 | New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins | p:neogene, x:laetoli
 bustos2018 | Bustos | 2018 | Footprints preserve terminal Pleistocene hunt? Human-sloth interactions in North America | p:quaternary, x:whitesands
 zhou2003 | Zhou | 2003 | An exceptionally preserved Lower Cretaceous ecosystem | p:cretaceous
@@ -788,3 +788,8 @@ pasyanos2014 | Pasyanos | 2014 | LITHO1.0: An updated crust and lithospheric mod
 garnero2016 | Garnero | 2016 | Continent-sized anomalous zones with low seismic velocity at the base of Earth's mantle | m:inside
 crameri2020 | Crameri | 2020 | The misuse of colour in science communication | m:inside
 vandermeer2018 | van der Meer | 2018 | Atlas of the underworld: Slab remnants in the mantle, their sinking history, and a new outlook on lower mantle viscosity | m:inside
+porter2016 | Porter | 2016 | Tiny vampires in ancient seas: evidence for predation via perforation in fossils from the 780–740 million-year-old Chuar Group, Grand Canyon, USA | f:cryogenian, f:tonian
+purnell1995 | Purnell | 1995 | Microwear on conodont elements and macrophagy in the first vertebrates | f:ordovician
+mccoy2015 | McCoy | 2015 | All the better to see you with: eyes and claws reveal the evolution of divergent ecological roles in giant pterygotid eurypterids | f:silurian
+roopnarine2007 | Roopnarine | 2007 | Trophic network models explain instability of Early Triassic terrestrial communities | f:permian
+drumheller2020 | Drumheller | 2020 | High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem | f:jurassic

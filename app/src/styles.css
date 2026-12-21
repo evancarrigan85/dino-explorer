@@ -1220,3 +1220,64 @@ button.lf-you-b:focus-visible { outline: none; }
   .dio-card { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 52%; }
   .dio.carded .dio-foot { visibility: hidden; }
 }
+
+/* ── Animals together (GlobeTogether.tsx): found alongside, who ate whom, how the ground moved ── */
+.lf-with { list-style: none; margin: 2px 0 4px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+.lf-with button { width: 100%; display: grid; grid-template-columns: 24px 1fr; grid-template-rows: auto auto; column-gap: 6px; align-items: center; text-align: left;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 5px 6px; min-height: 44px; color: #efe6d2; cursor: pointer; }
+.lf-with button:hover { border-color: rgba(243, 215, 156, 0.6); }
+.lf-with .lf-sil { grid-row: 1 / 3; }
+.lf-with .lw-n { font: 600 12.5px/1.2 system-ui, sans-serif; overflow-wrap: anywhere; }
+.lf-with small { font: 12px/1.2 system-ui, sans-serif; color: rgba(242, 234, 216, 0.62); }
+.lf-with small.lw-dug { color: #f3d79c; }   /* (never a class named “site”: the site view's own rule fixes that to the screen's corner) */
+.lf-more { margin: 2px 0 4px; font: 13px system-ui, sans-serif; }
+.lf-meals { margin: 0 0 6px; }
+.lf-meals .lm-where { font: 13px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.8); margin: 0 0 4px; }
+.lf-meals ul, ul.lf-meals { list-style: none; margin: 0 0 4px; padding: 0; }
+.lf-meals li { display: grid; grid-template-columns: 16px 1fr; column-gap: 6px; align-items: start; font: 13px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); padding: 2px 0; }
+.lf-meals li em { font-style: normal; font-weight: 600; color: rgba(242, 234, 216, 0.75); }
+.lf-meals li.found em { color: #f3d79c; }
+/* (the two kinds of link are told apart by shape as well as colour: a filled disc for evidence found, a ring for likely) */
+.lm-mark { display: block; width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; box-sizing: border-box; border: 2px solid rgba(160, 188, 226, 0.9); }
+.lf-meals li.found .lm-mark { background: #f3a45c; border-color: #f3a45c; }
+.lm-name { font-weight: 600; }
+.lm-nopaper { font: 12.5px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.72); border-left: 2px solid rgba(243, 215, 156, 0.5); padding-left: 8px; margin: 4px 0 6px; }
+.lf-sites li { flex-wrap: wrap; }
+.lf-sites .lf-then { flex-basis: 100%; text-align: right; font: 12px/1.3 system-ui, sans-serif; font-style: normal; color: rgba(243, 215, 156, 0.8); margin-top: -1px; }
+.g3-info.lf .lf-moved { margin: 2px 0 6px; }
+/* the picture of a food web: four bands, the top hunters at the top; a disc for each living thing; solid lines for evidence found, dashed for likely */
+.wb { position: relative; width: 100%; margin: 6px 0 4px; border-radius: 10px; overflow: hidden; background: rgba(8, 14, 22, 0.55); border: 1px solid rgba(255, 255, 255, 0.1); }
+.wb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wb-band { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.wb-band:first-child { border-top: 0; }
+.wb-band.b3 { background: rgba(214, 96, 72, 0.1); } .wb-band.b2 { background: rgba(226, 160, 84, 0.08); } .wb-band.b1 { background: rgba(126, 214, 140, 0.07); } .wb-band.b0 { background: rgba(96, 168, 120, 0.11); }
+.wb-level { position: absolute; left: 6px; margin-top: 5px; padding: 1px 4px; border-radius: 4px; background: rgba(11, 17, 26, 0.84); font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(242, 234, 216, 0.6); pointer-events: none; }
+/* a name stands on its disc, on a plate of the card's own ground, so a line passes behind it */
+.wb-name { position: absolute; transform: translateX(-50%); display: flex; justify-content: center; text-align: center; cursor: pointer; pointer-events: none; }
+.wb-name i { pointer-events: auto; font: normal 12px/1.12 system-ui, sans-serif; color: rgba(242, 234, 216, 0.92); background: rgba(11, 17, 26, 0.84); border-radius: 4px; padding: 1px 3px; overflow-wrap: anywhere; }
+.wb-name.on i { color: #f3d79c; font-weight: 600; } .wb-name.off, .wb-node.off { opacity: 0.32; }
+.wb svg path { fill: none; stroke-width: 1.6; }
+.wb svg path.found { stroke: #f3a45c; } .wb svg path.likely { stroke: rgba(160, 188, 226, 0.75); stroke-dasharray: 4 3; }
+.wb svg path.off { opacity: 0.16; } .wb svg path.on { stroke-width: 2.4; }
+.wb-af { fill: #f3a45c; stroke: none !important; } .wb-al { fill: rgba(160, 188, 226, 0.9); stroke: none !important; }
+.wb-node { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer;
+  background: #1b2633; border: 1.5px solid rgba(242, 234, 216, 0.45); color: #efe6d2; }
+.wb-node::before { content: ''; position: absolute; inset: -7px; }   /* a 44 px touch target round a 30 px disc */
+.wb-node.on { border-color: #f3d79c; box-shadow: 0 0 0 3px rgba(243, 215, 156, 0.35); background: #2a3340; }
+.wb-node .lf-sil { width: 20px !important; height: 20px !important; }
+.wb-e { font-size: 15px; line-height: 1; }
+.wb-say { min-height: 22px; margin: 2px 0 4px; font: 13px/1.45 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); }
+.g3-info.lf .wb-key { margin: 0 0 8px; }
+.wb-key i { display: inline-block; width: 18px; height: 0; margin-right: 5px; vertical-align: 3px; border-top: 2px solid #f3a45c; }
+.wb-key i.k-likely { border-top: 2px dashed rgba(160, 188, 226, 0.85); }
+.wl-tier h3 { margin-bottom: 2px; }
+.wl { list-style: none; margin: 0 0 6px; padding: 0; }
+.wl > li { padding: 5px 6px; border-radius: 8px; border: 1px solid transparent; }
+.wl > li.on { border-color: rgba(243, 215, 156, 0.45); background: rgba(243, 215, 156, 0.06); }
+.wl-head { display: flex; align-items: center; gap: 8px; font: 13.5px/1.3 system-ui, sans-serif; }
+.wl-head small { font: 12px system-ui, sans-serif; color: rgba(242, 234, 216, 0.5); }
+.wl-e { width: 24px; text-align: center; font-size: 17px; }
+.wl-n { font-weight: 600; }
+ul.lf-meals.in { margin: 2px 0 0 32px; }
+.wb-nav { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 2px; font: 13px system-ui, sans-serif; }
+@media (pointer: coarse) { .lf-meals .link, .wl .link, .wb-nav .link, .wb-say .link, .lf-more .link { min-height: 28px; display: inline-block; } }

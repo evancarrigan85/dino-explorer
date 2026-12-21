@@ -98,6 +98,17 @@ const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; consol
   await p.click('#tab-life'); await p.waitForTimeout(150);
   // food webs
   ok('every period from 1.8 billion years on has a food web (before that, life is known only as microbes and traces)', await p.evaluate(() => PERIODS.every(q => q.start > 1800 || (FOODWEBS[q.id] && Object.keys(FOODWEBS[q.id].nodes).length >= 4))));
+  // who ate whom, kept honest (21 Dec 2026): a meal joins two animals with cards only if their cards' times overlap; “fossil proof” says what
+  // was found; every food web has a verified paper. (The living globe's own eval, tools/together.mjs, holds the rest: app/scripts/check.cjs runs it.)
+  { const fw = await p.evaluate(() => { const card = n => ALL.find(c => c.name === n), bad = [], bare = [];
+      for (const [pid, w] of Object.entries(FOODWEBS)) { if (!SRCMAP['f:' + pid] || !SRCMAP['f:' + pid].length) bare.push(pid);
+        for (const l of w.links) { const a = w.nodes[l[0]], z = w.nodes[l[1]], ca = a[3] && card(a[3]), cz = z[3] && card(z[3]);
+          if (l[2] === 'proof' && !l[3]) bad.push(pid + ': ' + a[0] + ' → ' + z[0] + ' names no evidence');
+          if (ca && cz && !(Math.min(ca.t[0], cz.t[0]) - Math.max(ca.t[1], cz.t[1]) > 0)) bad.push(pid + ': ' + a[0] + ' and ' + z[0] + ' never met'); } }
+      const dev = FOODWEBS.devonian, has = (w, a, z) => w.links.some(l => w.nodes[l[0]][3] === a && w.nodes[l[1]][3] === z);
+      return { bad, bare, n: Object.keys(FOODWEBS).length, links: Object.values(FOODWEBS).reduce((n, w) => n + w.links.length, 0), old: has(dev, 'Tiktaalik', 'Hyneria') || has(dev, 'Eusthenopteron', 'Hyneria') }; });
+    ok('food webs: no meal joins two animals whose cards never overlapped in time (Hyneria no longer eats Tiktaalik, 7 million years its elder), every “fossil proof” says what was found, and every web has a verified paper',
+      !fw.bad.length && !fw.bare.length && !fw.old && fw.n === 20 && fw.links > 120, JSON.stringify(fw)); }
   await p.evaluate(() => setTime(67)); await p.click('#tab-insights'); await p.waitForTimeout(250);
   ok('food web drawn with links', await p.evaluate(() => document.querySelectorAll('#pane-insights .fw-node').length >= 8 && document.querySelectorAll('#pane-insights .fw-link.proof').length >= 2));
   await p.click('#pane-insights .fw-node[data-key="tyrannosaurus-rex"]'); await p.waitForTimeout(400);

@@ -40,10 +40,14 @@ const keys = new Set(HOMININS.map(h => h.id));
 const TYPES = ['dino', 'bird', 'ptero', 'marine', 'croc', 'reptile', 'synapsid', 'mammal', 'hominin', 'amphib', 'fish', 'invert', 'plant', 'micro'];
 // sister branches: a family line may hold one of each pair, never both (30 Nov: three cards had Ornithischia inside Saurischia)
 const SISTERS = [['Saurischia', 'Ornithischia'], ['Theropoda', 'Sauropodomorpha'], ['Synapsida', 'Sauropsida'], ['Synapsida', 'Reptilia'], ['Dinosauria', 'Pterosauria']];
+const NOT_SYNAPSID = s => /mammal family tree/i.test(s) || /\b(?:a|an|first|early) (?:[\w-]+ ){0,3}synapsids?\b/i.test(s);
+if (!NOT_SYNAPSID('One of the first synapsids to return to water!') || NOT_SYNAPSID('It hunted the synapsids of its day, the mammals’ distant relatives.')) problems.push('the synapsid check no longer tells its two test sentences apart');
 for (const p of periods) for (const c of p.creatures) {
   const tx = c.taxonomy ? c.taxonomy.split(' › ') : [];
   for (const [a, b] of SISTERS) if (tx.includes(a) && tx.includes(b)) problems.push(`${c.name}: its family line puts ${a} and ${b} in one line, but they are separate branches`);
   const k = slug(c.name); if (keys.has(k)) problems.push('duplicate key ' + k); keys.add(k);
+  // a card filed outside the mammals' side may not call itself one of it (21 Dec 2026: Mesosaurus, a reptile, was “one of the first synapsids … part of the mammal family tree”)
+  if (!['synapsid', 'mammal', 'hominin'].includes(c.g) && NOT_SYNAPSID(c.fact || '')) problems.push(`${c.name}: filed as ${c.g}, but its words call it a synapsid or part of the mammal family tree`);
   for (const f of ['name', 'emoji', 'diet', 'size', 'lived', 't', 'g', 'c', 'fact', 'sites']) if (c[f] === undefined) problems.push(c.name + ' missing ' + f);
   if (c.t && !(c.t[0] >= c.t[1])) problems.push(c.name + ' bad t');
   if (!TYPES.includes(c.g)) problems.push(c.name + ' bad type ' + c.g);
@@ -109,6 +113,20 @@ data += '];\n\n';
 const hsrc = fs.readFileSync(SRC + 'data_hominins.js', 'utf8');
 data += hsrc.slice(0, hsrc.indexOf("if (typeof module")).trim() + '\n';
 const { FOODWEBS } = require('./data_foodweb.js');
+// who ate whom, kept honest (21 Dec 2026: five links joined animals whose cards never overlapped in time, Hyneria and Tiktaalik among them,
+// and one “fossil proof” named no fossil): a link is proof or likely; proof says what was found; two animals with cards are joined only if
+// their cards' times overlap by more than a shared edge; an animal with a card lived in its web's period
+{ const cardOf = new Map(allC.map(c => [c.name, c]));
+  for (const [pid, w] of Object.entries(FOODWEBS)) { const P = byId[pid]; if (!P) continue; const seen = new Set();
+    for (const [k, n] of Object.entries(w.nodes)) { const c = n[3] && cardOf.get(n[3]); if (![0, 1, 2, 3].includes(n[2])) problems.push(`foodweb ${pid}: ${n[0]} has no level`);
+      if (c && !(Math.min(c.t[0], P.start) - Math.max(c.t[1], P.end) > 0)) problems.push(`foodweb ${pid}: ${c.name} [${c.t}] did not live in its period`); }
+    for (const l of w.links) { const a = w.nodes[l[0]], z = w.nodes[l[1]]; if (!a || !z) continue; const name = a[0] + ' → ' + z[0];
+      if (l[2] !== 'proof' && l[2] !== 'likely') problems.push(`foodweb ${pid}: ${name} is neither proof nor likely`);
+      if (l[2] === 'proof' && !l[3]) problems.push(`foodweb ${pid}: ${name} is fossil proof but does not say what was found`);
+      if (z[2] === 0) problems.push(`foodweb ${pid}: ${z[0]} makes its own food but is given a meal`);
+      if (seen.has(l[0] + '>' + l[1])) problems.push(`foodweb ${pid}: ${name} is listed twice`); seen.add(l[0] + '>' + l[1]);
+      const ca = a[3] && cardOf.get(a[3]), cz = z[3] && cardOf.get(z[3]);
+      if (ca && cz && !(Math.min(ca.t[0], cz.t[0]) - Math.max(ca.t[1], cz.t[1]) > 0)) problems.push(`foodweb ${pid}: ${z[0]} is given ${a[0]} to eat, but their cards’ times never overlap ([${ca.t}], [${cz.t}])`); } } }
 for (const [pid, w] of Object.entries(FOODWEBS)) { if (!byId[pid]) problems.push('foodweb: bad period ' + pid); for (const [id, n] of Object.entries(w.nodes)) if (n[3] && !allNames.has(n[3])) problems.push('foodweb ' + pid + ': no animal named ' + n[3]); for (const l of w.links) if (!w.nodes[l[0]] || !w.nodes[l[1]]) problems.push('foodweb ' + pid + ': bad link ' + l.join('>')); }
 const fsrc = fs.readFileSync(SRC + 'data_foodweb.js', 'utf8');
 data += fsrc.slice(fsrc.indexOf('// ===='), fsrc.indexOf("if (typeof module")).trim() + '\n';

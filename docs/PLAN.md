@@ -11,6 +11,29 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**21 Dec 2026: animals together** (branch only, not on main or live). Evan, relayed from his other chat: “more in depth of animal analysis
+interesting connections ways to show their relationship and how they live together in the world and how the world moved”. *Research first.* The
+atlas already held three kinds of evidence that had never been joined: the dig sites of the Paleobiology Database (`tiles/finds`), the cards' own
+fossil sites, and the classic view's twenty food webs. Joining them showed what was wrong before anything was built: five food-web links joined
+animals whose cards never overlapped in time (Hyneria eating Tiktaalik and Eusthenopteron, 7–18 million years its elders; Hylonomus eaten by a
+scorpion 15 million years older and an amphibian 9 million years younger; a seaweed 200 million years older than its eater), one “fossil proof”
+named no fossil, the Cryogenian's one “found” link rested on Tonian fossils, seven of the twenty webs had no verified paper, the Permian's note
+said “proto-mammals … grazed” (no mammals, no grass), and the Mesosaurus card called a reptile “one of the first synapsids … part of the mammal
+family tree”. All are corrected in the classic data, and the build now stops on each kind. *What is built, on the living globe.* An animal's
+card says who it was **found alongside** (the same digs, counted, or the cards' sites within 50 km: 549 of 745 cards, 1,414 pairs; it says this
+shows a shared place and age, not that they met), **what it ate and what ate it** (each line “Evidence found”, with what was found, or “Likely”),
+and **how the ground has moved** under its sites (Mesosaurus: Brazil and Namibia about 6,700 km apart today, about 1,400 km at its moment, by the
+plate model — the animal Wegener argued from). “The whole food web” opens a picture of it (every living thing a named disc, a line from each
+meal up to its eater, solid where evidence was found, dashed where it is worked out) with the same in words and its papers; a link and “Take me
+to…” reach it. *The eval* (`node tools/together.mjs`, ratcheted like the benchmark): rules that must hold and three measures — famous pairs found
+alongside where the atlas itself says so, 8 of 8; food-web pairs the digs or sites also join, 31 of 52; food webs with a verified paper, 20 of 20
+(13 before). *Checks*: 30 in check.cjs's block “ANIMALS TOGETHER” (every name and number worked out again from the data, one dig count counted
+again from the tiles, all 20 webs walked on a desktop and a phone, every line through the eyeroll test at its web's own time), one in
+`tools/test.js`, and the classic build's own. *What it does not do yet*: 21 food-web pairs are joined by no dig or site the atlas holds (two
+places in one web, or digs past the three kinds the tiles keep: `--list` names them); the webs are still one a period, gathered from the place or
+places each names, not one per site; the food web is not drawn on the globe itself; nothing yet says who lived *where* in a habitat (the diorama
+is the place for that); the globe's own motion of the continents is the timeline's ▶, with no trail.
+
 **21 Dec 2026: the diorama, in the manner of Evan's picture** (branch only, not on main or live). Evan, 20 Dec: “a bird's eye view of the
 ages … at different fossil sites first … so then they have an idea of the type of environment” · “It's like a diorama view”, and of a picture he
 sent (three long-necked dinosaurs on stroke-textured grass cut by deep blue channels): “Something about this art style speaks to me”. The Kem Kem

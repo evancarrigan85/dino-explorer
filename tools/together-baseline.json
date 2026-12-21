@@ -1,0 +1,23 @@
+{
+ "about": "The measures of tools/together.mjs: they only go up. Updated with --update, which refuses if anything got worse.",
+ "measures": {
+  "named": 8,
+  "namedOf": 8,
+  "webPairs": 31,
+  "webPairsOf": 52,
+  "scenePairs": 1,
+  "scenePairsOf": 1,
+  "websWithPaper": 20,
+  "websOf": 20
+ },
+ "held": [
+  "stegosaurus+allosaurus",
+  "diplodocus+camarasaurus",
+  "triceratops+tyrannosaurus-rex",
+  "spinosaurus+carcharodontosaurus",
+  "velociraptor+protoceratops",
+  "dimetrodon+edaphosaurus",
+  "anomalocaris+opabinia",
+  "saber-toothed-cat-smilodon+dire-wolf-aenocyon-dirus"
+ ]
+}
