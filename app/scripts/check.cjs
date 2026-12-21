@@ -1836,15 +1836,18 @@ srv.listen(0, '127.0.0.1', async () => {
       const sw = async w => { await p.locator('.g3-laybtn').click(); if (!(await p.locator(`.g3-layers button[aria-label="${w}"]`).count())) await p.locator('.g3-laymore').click(); await p.locator(`.g3-layers button[aria-label="${w}"]`).click(); await p.keyboard.press('Escape'); };
       const turn = (min, ms) => p.evaluate(async ([min, ms]) => { const g = window.__globe3d, c = document.querySelector('canvas.g3-canvas'), r = c.getBoundingClientRect(), R = window.__rb.R, raf = () => new Promise(res => requestAnimationFrame(res));
         const ev = (type, x, y) => c.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: r.left + x, clientY: r.top + y, bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
-        const M = { d: 0, style: 0, cls: 0, per: [] }, take = l => { for (const x of l) M[x.attributeName === 'd' ? 'd' : x.attributeName === 'style' ? 'style' : 'cls']++; }, mo = new MutationObserver(take);
+        const M = { d: 0, style: 0, cls: 0, per: [], over: 0 }, take = l => { for (const x of l) M[x.attributeName === 'd' ? 'd' : x.attributeName === 'style' ? 'style' : 'cls']++; }, mo = new MutationObserver(take);
+        // (the paths that hold a line now: a frame may write to those drawn before it or after it, and to no other)
+        const PATHS = [...document.querySelectorAll('svg.g3-lines path')], held = () => { const h = new Set(); PATHS.forEach((e, i) => { if (e.getAttribute('d')) h.add(i); }); return h; };
         mo.observe(document.querySelector('svg.g3-lines'), { subtree: true, attributes: true, attributeFilter: ['d'] }); mo.observe(document.querySelector('.g3-marks'), { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
         const [cx, cy] = g.centre(), A = g.marks().R * 0.3, at = k => [cx + A * Math.sin(k * 0.16), cy + A * 0.5 * Math.sin(k * 0.32)], u = v => { const s = Math.hypot(...v); return v.map(x => x / s); };
         const c0 = u(g.cam()), f0 = g.perf(), r0 = { ...R }, t0 = performance.now(); let k = 0, far = 0;
         ev('pointerdown', ...at(0)); await raf();
-        while ((k < min || performance.now() - t0 < ms) && k < 400) { k++; const d0 = M.d; ev('pointermove', ...at(k)); await raf(); take(mo.takeRecords()); M.per.push(M.d - d0);
+        while ((k < min || performance.now() - t0 < ms) && k < 400) { k++; const d0 = M.d, h0 = held(); ev('pointermove', ...at(k)); await raf(); take(mo.takeRecords()); M.per.push(M.d - d0);
+          const h1 = held(); let un = h1.size; for (const i of h0) if (!h1.has(i)) un++; M.over = Math.max(M.over, M.d - d0 - un);
           const c1 = u(g.cam()); far = Math.max(far, Math.acos(Math.min(1, c0[0] * c1[0] + c0[1] * c1[1] + c0[2] * c1[2])) * 180 / Math.PI); }
         const t = performance.now(); while (performance.now() - t < 260); ev('pointerup', ...at(k)); await raf(); take(mo.takeRecords()); mo.disconnect(); const f1 = g.perf(); g.hand(true);
-        return { moves: k, ms: Math.round(performance.now() - t0), turned: +far.toFixed(1), frames: f1.frames - f0.frames, d: M.d, perFrame: Math.max(0, ...M.per), style: M.style, cls: M.cls,
+        return { moves: k, ms: Math.round(performance.now() - t0), turned: +far.toFixed(1), frames: f1.frames - f0.frames, d: M.d, perFrame: Math.max(0, ...M.per), over: M.over, style: M.style, cls: M.cls,
           read: { style: R.style - r0.style, cls: R.cls - r0.cls, attr: R.attr - r0.attr, what: R.what }, names: { full: f1.names.full - f0.names.full, carried: f1.names.carried - f0.names.carried } }; }, [min, ms]);
       // (each name as the page holds it: shown or not, its classes, its opacity and its place)
       const names = () => p.evaluate(() => [...document.querySelectorAll('.g3-mk')].map(e => e.style.visibility === 'visible' ? [e.className, e.textContent, e.style.opacity, e.style.transform].join('~') : 'hidden~' + e.textContent).join('\n'));
@@ -1880,7 +1883,11 @@ srv.listen(0, '127.0.0.1', async () => {
       const on = await turn(4, 0), halves = await p.evaluate(() => { let n = 0, bad = 0, paths = 0; for (const e of document.querySelectorAll('svg.g3-lines path')) { const d = e.getAttribute('d') || ''; if (d) paths++;
         d.replace(/[ML](-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => { n += 2; if (!Number.isInteger(+x * 2)) bad++; if (!Number.isInteger(+y * 2)) bad++; return ''; }); } return { n, bad, paths }; });
       ok(dev + ': with the lines switched on, frames drawn with the view still write to no line and move no name; turning, only the lines in view are written, each point to the half pixel',
-        still.drawn > 0 && still.frames >= 3 && still.d === 0 && still.names === 0 && on.d > 0 && on.perFrame <= halves.paths + 6 && halves.n > 100 && halves.bad === 0, JSON.stringify({ still, on: { d: on.d, perFrame: on.perFrame, moves: on.moves }, halves }));
+        // (`over`: the most writes in one frame beyond the paths drawn before it or after it. It had been “no more than the paths drawn at the
+        //  end, and six”: close in, where the lines are now measured, a turn brings lines into view and takes others out, so the count at the
+        //  end is not the count in a frame; what must not happen is a write to a path that holds no line before or after, and that is counted)
+        still.drawn > 0 && still.frames >= 3 && still.d === 0 && still.names === 0 && on.d > 0 && on.over <= 2 && on.perFrame < live.paths && halves.n > 100 && halves.bad === 0, JSON.stringify({ still, on: { d: on.d, perFrame: on.perFrame, over: on.over, moves: on.moves }, paths: live.paths, halves }));
+      await home();   // (the whole Earth again: the checks after this one begin from it)
       await p.evaluate(() => { window.__rb.off(); delete window.__rb; }); await p.mouse.move(1, 1); }
     // THE JUDGES' PHONE LIST (blind judges on a phone, 17 Dec 2026; the lead's fixes, 20 Dec): what they marked down, each held here.
     // P1, the life list: a row's kind and dates are a line of their own, never cut (“About 107–73 mil…” was on every row); the key to the bar and
