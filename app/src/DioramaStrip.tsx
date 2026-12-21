@@ -8,11 +8,12 @@ import { paint, FPS, type View } from './diorama/draw';
 import { loadCuts } from './diorama/figures';
 import { dioramas } from './Diorama';
 
-export function DioramaStrip({ id, label }: { id: string; label: string }) {
+// (`still`: one picture and no movement, for a row of several)
+export function DioramaStrip({ id, label, still: stay }: { id: string; label: string; still?: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => { const c = cv.current; if (!c) return; let on = true, stop = () => {};
     dioramas().then(async all => { const scene = all.find(d => d.id === id); if (!on || !scene || !scene.card) return;
-      const L = lay(scene), W = fit(L), K = scene.card, still = matchMedia('(prefers-reduced-motion: reduce)').matches; await loadCuts(scene.cast); if (!on) return;
+      const L = lay(scene), W = fit(L), K = scene.card, still = !!stay || matchMedia('(prefers-reduced-motion: reduce)').matches; await loadCuts(scene.cast); if (!on) return;
       let raf = 0, last = -1e9, seen = true, v: View | null = null; const t0 = performance.now();
       const draw = () => { if (v) c.dataset.drawn = String(paint(c, L, W, v, still ? 0 : (performance.now() - t0) / 1000, { picked: null, names: false, all: true })); };
       const loop = (now: number) => { raf = 0; if (now - last >= 1000 / FPS - 2) { last = now; draw(); } wake(); };
@@ -23,6 +24,6 @@ export function DioramaStrip({ id, label }: { id: string; label: string }) {
       ro.observe(c); io.observe(c); document.addEventListener('visibilitychange', wake); size(); wake();
       stop = () => { ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); };
     }, () => { /* (without the scene the head is plain) */ });
-    return () => { on = false; stop(); }; }, [id]);
-  return <canvas ref={cv} role="img" aria-label={label} />;
+    return () => { on = false; stop(); }; }, [id, stay]);
+  return <canvas ref={cv} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} />;
 }

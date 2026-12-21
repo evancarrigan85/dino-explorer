@@ -22,6 +22,7 @@ import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM,
 import periodsJson from './content/periods.json';
 import { besideProbe, besideAll } from './GlobeBeside';
 import { SiteStory, siteAt, siteById } from './GlobeSite';
+import { GlobeDoor } from './GlobeDoor';
 import { PlaceStory, castOf, groupsOf, rowsOf, tiesOf, weatherSay, recordSay, standSay, castTitle, whereWords, siteName, castSize, edgeSay, landOf, SPOT_KM, type Cast, type CastRow } from './GlobePlace';
 import { Alongside, Meals, WebView, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
 import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, monoOf, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
@@ -2510,7 +2511,7 @@ export function Globe3D() {
   // first; the hint goes at the first touch, key or wheel, for this visit (on a phone the line goes with it, so the Earth keeps the screen)
   const [fresh, setFresh] = useState(true);
   const [over, setOver] = useState<Place | null>(null);   // close over a place that has a diorama: the page offers the view from above
-  useEffect(() => { if (!fresh) return; const off = () => setFresh(false), o = { capture: true, passive: true };
+  useEffect(() => { if (!fresh) return; const off = (e: Event) => { if (!(e.target instanceof Element && e.target.closest('.g3-door'))) setFresh(false); }, o = { capture: true, passive: true };   // (a press on the front door is a choice, not a dismissal: its own tap closes it)
     addEventListener('pointerdown', off, o); addEventListener('keydown', off, o); addEventListener('wheel', off, o);
     return () => { removeEventListener('pointerdown', off, o); removeEventListener('keydown', off, o); removeEventListener('wheel', off, o); }; }, [fresh]);
   useEffect(() => { if (findOpen && !hist) loadHist().then(d => { if (d) setHist(d); }); }, [findOpen, hist]);
@@ -2696,7 +2697,7 @@ export function Globe3D() {
     {shareMsg && <div className="g3-toast" role="status">{shareMsg}</div>}
     {banner && <div className="g3-banner" role="note"><b>{banner[0]}</b><span>{banner[1]}</span></div>}
     {/* a first visit's words, above the time panel: what this is, and what to try first; gone at the first touch, key or wheel */}
-    <p className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span> <span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></p>
+    <div className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span> <GlobeDoor onGo={id => { setFresh(false); const P = PLACES.find(q => q.id === id); if (P) goTo(P.t, { text: P.title.replace(/^The [A-Z][a-z]+: /, ''), pick: { place: P } }, 'places'); }} /> <span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></div>
     {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it from above →</b></a>}
     <nav className="g3-time">
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
