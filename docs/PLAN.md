@@ -11,6 +11,49 @@ correct anything below that turned out to be wrong. Where a step says **ask Evan
 
 ## Next up (updated 26 Nov 2026 — start here)
 
+**21 Dec 2026: a place, told whole** (branch only, not on main or live). Evan, relayed from his other chat, pasted a write-up of eastern Canada
+50 to 40 million years ago — it began with the place and the time, said plainly that Atlantic Canada has almost no land fossils of that age and
+that Ellesmere Island and the rest of North America stand in, then gave the cast by how each lived (the top land hunters, the ambush hunters in
+the water, the heavy plant-eaters) — and said: “this cohesion is what we want” · “A complete thought”. *What was wrong.* A tap on the globe
+answered with a table of measurements; the animals were on other cards, one at a time. *What is built.* The place card tells the place in that
+order, from the atlas's own data: one paragraph (the warmth of the world then and what the climate rocks nearby say; what fossils the rocks right
+here hold, or that they hold none, “a gap in the rocks, not proof that nothing lived here”; which fossil sites stand in, how far and which way,
+and that a far site is less sure), then **who lived here** — every animal of the atlas alive at that moment whose nearest fossil site, carried
+back on its plate, lay within 500 km (then 1,000, 2,000, 4,000 until four are found), grouped by how each lived, biggest first, each with its
+size, site and distance — then **how they lived together** (who ate whom in the food web of the time, evidence found or likely; which the same
+digs list), then the measurements it always had, under “This ground, measured”. Each animal's site asks “Who else lived here?”, and every step
+has its way back. Where Halifax lay 50 million years ago the card now reads as the write-up did: no fossils listed here, the nearest sites the
+Bighorn Basin about 3,500 km to the north-west and the Red Deer River about 3,700 km, thirteen animals within 4,000 km, “the less sure it is that
+the same animals lived here”. *What it found on the way.* To group the cast every card had to say where it lived (land, fresh water, sea, air:
+read once from the card's habitat, 34 cards pinned by eye), and the eval got the rules that follow (no sea reptile off the sea; a plant-eater
+given no animal to eat in its web). The second rule found the Gastornis card still calling a plant-eater “a fearsome predator”, against the
+paper already on the card (Angst et al. 2014) and the Paleogene food web; and the Hyaenodon card called a hyaenodont a nimravid that hunted in
+packs. Both are corrected. Where the map draws sea but land animals' sites lie on the spot (La Brea, whose one-degree cell is mostly ocean) the
+card tells it as land and says the maps are drawn to about a degree. *Checks*: 21 in check.cjs's block “A PLACE, TOLD WHOLE” (the cast worked out
+again from the engine alone, five places, both devices, every sentence through the eyeroll test at its own moment), the new rules in
+`tools/together.mjs`. *What it does not do, said plainly*: it tells only the atlas's 745 cards. The write-up's own animals are **leads, not
+cards**: the hyaenodonts and oxyaenids, *Machaeroides* as the earliest saber-toothed mammal, *Borealosuchus* and the bite marks on turtle
+shells, and the brontotheres beyond the one on a card (*Megacerops*; *Coryphodon*, *Hyaenodon* and *Gastornis* have cards too) each need a paper matched in Crossref and a date check against the fossil database,
+which a cloud session cannot reach; nothing from the write-up was typed onto a card. Next for this: those cards, from Evan's Mac or once the
+host is allowed; a line of the land's own cover (forest, swamp, desert: the sketch, said as a sketch) in the paragraph; and the same telling as
+the opening of a diorama.
+
+**21 Dec 2026: the design-book judge, climbed** (branch only, not on main or live). Evan, relayed: “the performance of the globe the way it's
+shown we should be doing the same process”. One judge who did not build the screens was shown the 16 Dec live site and the branch unlabelled
+(`tools/look/judge.mjs`, rubric `tools/look/rubric.json`, the bar in `docs/DESIGN.md`). **Before** (the live site, 12 screens): 60 of 84 checks,
+all 12 screens passing the 30-second test. **After the first round of fixes** (20 screens, the diorama's among them): 118 of 152. What it faulted
+was fixed one fault at a time, each with a check (`CLAUDE.md` › The design-book judge's list): Hudson Bay and the Baltic drawn as land today; a
+symbol with no name beside it (rule 5); pins hanging off the Earth; names under a phone's card; no mark where the reader tapped; a block number
+on the place card; an emoji for an animal with no outline; in the diorama, smooth trees in a stroked picture and a wader with no tail. *Then the
+climb went wrong once, and that is recorded*: “no symbol without its name” alone removed things (close over the Mediterranean in 117 CE the Roman
+Empire, the roads of Rome and the Great Wall were not drawn), against Evan's rule to arrange better and never remove; three older checks caught
+it. **A name finds room** now: a course is named at the middle of any of its legs, an empire anywhere well inside its sketch, a dot with neither
+side free under or over it. And three faults of the drawing itself: the wash of the sea at times stood as straight-edged blocks; the Ice Age's
+coast ink lay as a stepped band; the Ice Age's plant map stood as tan polygons beside the ice. *The look eval caught a fault of its own harness*:
+its first run on this build read 84.03 against a baseline of 84.57, “one name runs off the screen”; the name was one a moving frame had only
+carried after the eval's own bench call, on a machine busy with another build. The bench hook now leaves a settled view, names are never placed
+past any edge of the screen, and the evals are run with nothing beside them.
+
 **21 Dec 2026: animals together** (branch only, not on main or live). Evan, relayed from his other chat: “more in depth of animal analysis
 interesting connections ways to show their relationship and how they live together in the world and how the world moved”. *Research first.* The
 atlas already held three kinds of evidence that had never been joined: the dig sites of the Paleobiology Database (`tiles/finds`), the cards' own

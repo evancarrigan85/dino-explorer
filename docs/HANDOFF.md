@@ -3,9 +3,30 @@
 A short note for whoever picks this up next (a person or a session), kept on the branch so a stop loses nothing.
 It is updated at every milestone. **Branch only: nothing goes to `main` or the live site without Evan's yes.**
 
-Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, 05:20 UTC.
+Branch: `claude/latest-before-us-d5vsif`. Last update: 21 Dec 2026, the place card (see the first section).
 
-## 21 Dec, 04:15 UTC: animals together (read this first)
+## 21 Dec, later: a place, told whole; and the judge's climb (read this first)
+
+- **Built, on the branch** (commit af779d1 and the one after it): the place card on the living globe tells a place as one thought — what the
+  rocks there hold, which fossil sites stand in, who lived there grouped by how each lived, how they lived together — and keeps every
+  measurement it had. `CLAUDE.md` › A place, told whole says how each sentence and number is made; `docs/PLAN.md` › 21 Dec 2026: a place, told
+  whole says why, what it found wrong on two cards, and what it does not do.
+- **Evan's words for it** (relayed from his other chat, of a write-up of Eocene eastern Canada he pasted): “this cohesion is what we want” ·
+  “A complete thought”. The write-up's own animals are leads, not cards: nothing from it was typed onto a card. New cards (the hyaenodonts,
+  *Machaeroides*, *Borealosuchus*, more brontotheres) need papers matched in Crossref and the fossil database's date check, which needs Evan's
+  Mac or the host allowed.
+- **The judge's climb** is in `docs/PLAN.md` › 21 Dec 2026: the design-book judge, climbed. The counts so far: before (the live site) 60 of 84
+  checks; after the first round 118 of 152 on 20 screens. The second round's fixes (a name finds room; three faults of the drawing) have not
+  been before a judge yet.
+- **Evals: run them alone.** The look eval read low once because another build was running beside it and its own bench call left names
+  half placed; the hook is fixed, but nothing else should run beside an eval.
+- **Next, in order** (one stream at a time): the whole `node scripts/check.cjs` and `node tools/test.js` on this tree; the look eval
+  (`node tools/look/look.mjs`, then `--update`), the geography eval, the judge again on the branch's build (`node tools/look/judge.mjs --dist
+  app/dist`, a judge who did not build it, `--again --tag after --update`); the share eval; then the before/after report to Evan and his yes
+  before anything goes to `main`.
+
+
+## 21 Dec, 04:15 UTC: animals together
 
 - **Built, on the branch**: an animal's card on the living globe says who it was found alongside, what it ate and what ate it, and how far
   the plates have carried its sites; a food web opens as a picture with the same in words (`app/src/GlobeTogether.tsx`; `CLAUDE.md` ›

@@ -820,6 +820,50 @@ builds, passes the checks and has been looked at.
   out again, counts one pair's digs again from the tiles, walks all 20 webs on both devices and hands every line to the eyeroll test at each
   web's own time. **A class is never named `site`** in the globe's cards: the site view's `.site { position: fixed; inset: 0 }` sent “same
   fossil site” to the screen's corner.
+  **A place, told whole** (`app/src/GlobePlace.tsx`; Evan, 21 Dec 2026, of a write-up of Eocene eastern Canada that began with a place and a time,
+  said what its rocks hold and which sites stand in, then gave the whole cast by how each lived: “this cohesion is what we want” · “A complete
+  thought”): the place card (a tap on the globe, `.g3-info.g3-place`) had answered with measurements; it now tells the place as one thought, from
+  the atlas's own data, nothing typed in and nothing by chance. In order: the lead (`placeLead`); **one paragraph** (`.pl-say`): the world's
+  warmth then and what the climate rocks within 600 km say (`weatherSay`; no warmth in the last 11,700 years or before 540 Ma), what fossils the
+  rocks right here hold (`recordSay`: “Fossils have been dug up right here in rocks of this age: N finds at M digs within about 100 km.”, or “No
+  fossils are listed here in rocks of this age: a gap in the rocks, not proof that nothing lived here.”; nothing before 540 Ma, where no finds are
+  mapped, or where an atlas site lies right here but the tiles list none), **which fossil sites stand in** (`standSay`: how many of the atlas's
+  animals the sites within the reach hold, and where the nearest lie more than 500 km off their two names, how far and which way, with “The
+  farther a site, the less sure it is that the same animals lived here.”), and a sentence where the maps and the fossils disagree (`edgeSay`: sea
+  life on ground drawn as land, “the sea covered this ground at times”; land animals where the map draws sea, “The maps are drawn to about a
+  degree, about 100 km, so the coast was near and this was land.”, La Brea; before 540 Ma, “the globe draws the land without its seas”);
+  **the cast** (`castAt` in `Globe3D.tsx`, `castOf`): every animal of `life.json` alive at the moment by its card's dates, placed where its
+  nearest fossil site lay then (each site tied to its plate at the animal's own oldest age with `W.attach` and carried with `W.locate`, as its pin
+  is; great-circle km, the compass eighth); the reach widens 500, 1,000, 2,000, 4,000 km (`REACH`) until it holds four (`MIN_CAST`), and the
+  heading says how near that is (`castTitle`: “Who lived here” · “Who lived here and nearby” · “Who lived here, and the nearest others” · “Who
+  lived nearby” · “The nearest known life”); **grouped by how each lived** (`groupsOf`: on land The human family, Meat-eaters, Plant-eaters,
+  Others on land, In and by the water, In the air, Growing there, In the sea nearby; over a sea Meat-eaters of the sea, Others in the sea, In the
+  air, On the land nearby), each group biggest first by the card's own size (`len`), then nearest; a row gives the animal's outline, name, size
+  (`castSize`: “up to 13 m long”, “3.8 m wingspan”), its site and “here” (under `SPOT_KM` 60) or “about 3,500 km to the north-west[, across the
+  sea]” (`whereWords`; across the sea only for a land place and a land or freshwater animal 300 km or more off, with the maps' sea at two samples
+  in a row on the straight way there, `SEA_STEP` 150 km); three rows a group (`FEW`) until “Show all N”; **How they lived together** (`tiesOf`): at
+  most three lines of who ate whom from the food web of the time (“Evidence found” first, then “Likely”) and two of pairs the same digs list
+  (`together.json`), each name a button, then the way to the whole web; a note (alive by the cards' dates, the nearest site, “A far site shows
+  the life of the wider region, not of this spot. A shared place and age is not proof that two animals met.”); then **“This ground, measured”**,
+  the card's `dl` as it was, nothing removed. **A place is told as land** where the maps say so, or where more land than sea animals have a site
+  within 60 km (`landOf`). **Where each lived** is the card's own: `app/scripts/realm-of.mjs` reads the card's habitat once, in the export
+  (`life.json` `w`: `l` land, `f` in or by fresh water, `s` sea, `a` air: only pterosaurs and cards that measure wings; `PIN` holds the cards
+  whose words mislead the rule, each checked by eye; the export stops on a fish or sea reptile it would put on land, and prints the counts: of 745
+  cards 487 land, 59 fresh water, 178 sea, 21 air). **Ways through**: each site on an animal's card asks “Who else lived here? →” (`onPlace`:
+  the place card of that site at the moment, with “← Back to <animal>”); a row of the cast opens that animal's card with “← Back to the place”
+  (`back` state; `pickP`, API `place(x, i)`, `retap`). The “?” beside the cast's heading is `place` in `GlobeHow.tsx`. Hooks `placeAt(lat, lon)`,
+  `place()` (the open card's cast with every distance, the groups in order, each sentence, the ties). **The eval** (`tools/together.mjs`) holds
+  the realm and diet rules for every card: no sea reptile off the sea, no pterosaur off the air, no fish on land, no human-family card off land,
+  a plant-eater given no animal to eat in its food web and a meat-eater not given only plants — that last found the Gastornis card still calling
+  a plant-eater a hunter against its own paper (Angst et al. 2014) and food web; it and the Hyaenodon card (which called a hyaenodont a nimravid)
+  are corrected. check.cjs's block “A PLACE, TOLD WHOLE” (21 checks) works the cast out again in the page from `WorldMap` alone at Hell Creek on
+  both devices, and on a desktop at a gap in the rocks (where Halifax lay 50 Ma), La Brea, the sea over Kansas at 85 Ma and the Ediacara Hills at
+  560 Ma, and hands every sentence to the eyeroll test at its own moment. **What it does not do**: it tells only the atlas's 745 cards, so a
+  place whose own animals have no card is told by its neighbours; it adds no new animals (the pasted write-up's hyaenodonts, *Machaeroides*,
+  *Borealosuchus* and brontotheres are leads, each needing a verified paper and the fossil database's check, which a cloud session cannot run).
+  **The bench hook** (`bench(n)`) leaves the view as it was, drawn sharp with its names placed in full, before it returns (the look eval had
+  measured a name that a moving frame only carried, off the screen's edge); **a name is never placed past the top or bottom of the screen**
+  (`hit` in `placeMarks` counts all four edges).
   **Speed and sharing the screen** (Evan, 8 Dec 2026: “It's pretty slow and unresponsive and pops cover too much”): it asks for frames
   only while something moves, and a frame is drawn only when the camera, a fade or the scene changed (`dirty`, `kick`/`wake`); **a frame
   never asks for the next one twice** (`raf`: the controls' 'change' during `controls.update()` may already have asked — asking again doubled
