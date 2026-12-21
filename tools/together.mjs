@@ -8,7 +8,9 @@
 //   RULES   that must hold, or it exits 1: every pair is listed both ways; two animals said to be found alongside lived at the same time; a
 //           dig count never rests on a scientific name two cards share; a same-site pair really has sites that close; the classic mistakes
 //           never appear (Stegosaurus with Tyrannosaurus, a mammoth with a dinosaur); every animal in a food web lived in its period; no hunter
-//           is given a meal its card never overlapped; every “evidence found” link says what was found.
+//           is given a meal its card never overlapped; every “evidence found” link says what was found. Every card says where it lived (land,
+//           fresh water, sea, air), no sea reptile or fish is on land, and a card's diet agrees with its food web (no plant-eater given an
+//           animal to eat, no meat-eater given only plants).
 //   MEASURES that only go up (tools/together-baseline.json, as the benchmark's): the famous pairs it finds, each with where this atlas itself
 //           says so; how many of the food webs' eater-and-eaten pairs the digs or the cards' sites also put together (two parts of the atlas
 //           made apart, checked against each other); how many pairs of a site scene's animals; how many food webs have a verified paper.
@@ -68,12 +70,24 @@ export function run() {
       if (a < b) { pairs++; if (digs) dug++; else site++; } } }
   for (const [a, b, why] of NEVER) { rule(by.has(a) && by.has(b), 'a classic mistake names a card that is gone: ' + a + ', ' + b); rule(!has(a, b), by.get(a)?.n + ' is found alongside ' + by.get(b)?.n + ' (' + why + ')'); }
 
+  // ---- rules: where each lived (life.json `w`, read once from the card by app/scripts/realm-of.mjs: l land, f in or by fresh water, s sea, a air) ----
+  const realms = { l: 0, f: 0, s: 0, a: 0 };
+  for (const x of life) { rule(typeof x.w === 'string' && x.w in realms, x.n + ': its card does not say where it lived (land, fresh water, sea or air)'); if (x.w in realms) realms[x.w]++;
+    rule(!(x.g === 'marine' && x.w !== 's'), x.n + ': a sea reptile that is not in the sea'); rule(!(x.g === 'ptero' && x.w !== 'a'), x.n + ': a pterosaur that is not in the air');
+    rule(!(x.g === 'fish' && (x.w === 'l' || x.w === 'a')), x.n + ': a fish on land or in the air'); rule(!((x.hom || x.g === 'hominin') && x.w !== 'l'), x.n + ': one of the human family that is not on land'); }
+  const PLANTS = /fruit|lea(f|ves)|seed|plant|fern|forest|tree|grass|alga|moss|flower|wood/i;
+
   // ---- rules: who ate whom ----
   let links = 0, found = 0, carded = 0, both = 0, bothAlso = 0; const notAlso = [];
   for (const w of webs) { const node = k => w.nodes.find(n => n.k === k), seen = new Set();
     for (const n of w.nodes) { if (!n.id) continue; const x = by.get(n.id); rule(!!x, w.id + ': ' + n.n + ' names no card'); if (!x) continue; carded++;
       rule(Math.min(x.t[0], w.from) - Math.max(x.t[1], w.to) > 0, w.id + ': ' + x.n + ' did not live in the ' + w.period); }
     rule(w.at <= w.from && w.at >= w.to, w.id + ': its moment is outside its period');
+    // (how each lived: a card's diet and its food web say the same thing. The Gastornis card called the bird a predator while its web, and the
+    //  paper both rest on, had it eating fruit and leaves: found 21 Dec 2026, when the place card first grouped a cast by how each lived)
+    for (const n of w.nodes) { const x = n.id && by.get(n.id); if (!x) continue; const meals = w.links.filter(l => l[1] === n.k).map(l => node(l[0])).filter(Boolean); if (!meals.length) continue;
+      if (x.d === 'herb') rule(meals.every(m => m.tier === 0), w.id + ': ' + x.n + '’s card says it ate plants, but its food web gives it ' + meals.filter(m => m.tier > 0).map(m => m.n).join(', '));
+      if (x.d === 'carn' || x.d === 'pred') rule(!meals.every(m => m.tier === 0 && PLANTS.test(m.n)), w.id + ': ' + x.n + '’s card says it ate meat, but its food web gives it only plants (' + meals.map(m => m.n).join(', ') + ')'); }
     for (const l of w.links) { const a = node(l[0]), b = node(l[1]); links++; rule(!!a && !!b && l[0] !== l[1], w.id + ': a link to nothing'); if (!a || !b) continue;
       rule(!seen.has(l[0] + '>' + l[1]), w.id + ': ' + a.n + ' → ' + b.n + ' twice'); seen.add(l[0] + '>' + l[1]);
       rule(b.tier > 0, w.id + ': ' + b.n + ' makes its own food but is given a meal'); rule(b.tier >= a.tier || a.tier === b.tier, w.id + ': ' + b.n + ' eats ' + a.n + ', a level above it');
@@ -91,7 +105,7 @@ export function run() {
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { sc++; if (has(ids[i], ids[j])) scAlso++; } }
   const withPaper = webs.filter(w => w.papers.length).length;
   const measures = { named: named.filter(f => f.held).length, namedOf: NAMED.length, webPairs: bothAlso, webPairsOf: both, scenePairs: scAlso, scenePairsOf: sc, websWithPaper: withPaper, websOf: webs.length };
-  const info = { pairs, dug, site, cards: Object.keys(T.with).length, cardsOf: life.length, links, found, carded, notAlso, noPaper: webs.filter(w => !w.papers.length).map(w => w.period) };
+  const info = { realms, pairs, dug, site, cards: Object.keys(T.with).length, cardsOf: life.length, links, found, carded, notAlso, noPaper: webs.filter(w => !w.papers.length).map(w => w.period) };
   return { broken, measures, named, info };
 }
 
@@ -102,6 +116,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log('Animals together');
   console.log(`  found alongside   ${i.pairs} pairs (${i.dug} in the same digs, ${i.site} by their cards' sites alone); ${i.cards} of ${i.cardsOf} cards have a companion`);
   console.log(`  who ate whom      ${m.websOf} food webs, ${i.links} links (${i.found} with evidence found), ${i.carded} animals with a card`);
+  console.log(`  how each lived    ${i.realms.l} on land, ${i.realms.f} in or by fresh water, ${i.realms.s} in the sea, ${i.realms.a} in the air`);
   console.log('  measures');
   console.log(`    famous pairs found alongside                     ${m.named} of ${m.namedOf}`);
   for (const f of R.named) console.log(`      ${f.held ? 'ok  ' : 'MISS'} ${f.id}  (${f.say}; ${f.digs ? f.digs + ' digs' : f.site ? 'same site' : 'not found'}${f.basis ? '' : '; THE ATLAS DOES NOT SAY SO WHERE THIS POINTS'})`);

@@ -14,6 +14,7 @@ export interface Life {
   tx?: string; dis?: string; s: [number, number, string][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
   p?: [string, number, number, number, string, number, string, string, [number, number, number, number, number, number, number]?];   // picture, level (0 the animal, 1 one of its group, 2 a relative), w, h, artist, licence, shows, PhyloPic id,
                                                                         // and the outline's own measures (tools/build_sil_extent.py): its length in pixels along the line of its body (0: cannot be laid to a length), upright or not, its ink's box x, y, w, h, its back's height
+  w?: 'l' | 'f' | 's' | 'a';                                            // where it lived, read from its card (scripts/realm-of.mjs): on land, in or by fresh water, in the sea, in the air
   len?: number; lk?: 'w' | 't' | 's' | 'a' | 'sh'; lq?: string;         // the one size its drawing is laid out by, from the card's own words (scripts/size-of.mjs): metres; what it measures (none: long; w: a wingspan);
                                                                         // how the card hedges it (u up to, o or more, n under, p perhaps)
   r?: [number, number, string, number, number, string];                 // fossils, dig sites, who named it, oldest and youngest rocks (Ma), its genus there
@@ -105,14 +106,14 @@ export function LifeList({ t, all, onPick, onClose, help, lead }: { t: number; a
 
 // (world: “Found alongside” and “What it ate, and what ate it”, GlobeTogether.tsx; siteThen: where each fossil site lay in its time, in words,
 // and moved: the sentence on two sites the plates have carried apart or together, both worked out by Globe3D.tsx from the plate model)
-export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onBack, onClose, help, you, world, siteThen, moved }: { x: Life; t: number; tree?: [Tree, string] | null;
-  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onBack?: () => void; onClose: () => void; help?: ReactNode; you?: ReactNode;
+export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite, onPlace, backWord, onBack, onClose, help, you, world, siteThen, moved }: { x: Life; t: number; tree?: [Tree, string] | null;
+  range?: Ranges[string] | null; rangeKm?: number; onTree?: () => void; onBranch: (path: string) => void; onSite: (i: number) => void; onPlace?: (i: number) => void; backWord?: string; onBack?: () => void; onClose: () => void; help?: ReactNode; you?: ReactNode;
   world?: ReactNode; siteThen?: (string | null)[] | null; moved?: ReactNode }) {
   const path = pathOf(x), here = alive(x, t);
   const lv = x.p ? x.p[1] : 0;
   return <aside className="g3-info lf lf-card" aria-label={x.n}>
     <button className="x" onClick={onClose} aria-label="Close">✕</button>
-    {onBack && <button className="lf-back" onClick={onBack}>← Back</button>}
+    {onBack && <button className="lf-back" onClick={onBack}>← {backWord || 'Back'}</button>}
     <h2 className="lf-h2">{!besideHasOutline(x) && <Sil x={x} size={30} className="lf-h2sil" />}{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
     <Beside key={x.id} x={x} help={help} />
     <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
@@ -137,7 +138,8 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
       {range && range.of > range.n && <> {range.of - range.n} more of the {range.of} dig sites the database lists for it are not drawn yet: this atlas’s copy keeps only the first three kinds found at each dig.</>}
       {!range && !x.hom && <> No dig site in this atlas’s copy of the Paleobiology Database lists it by name.</>}</p>}
     <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span>
-      {siteThen && siteThen[i] && <em className="lf-then">{siteThen[i]}</em>}</li>)}</ul>
+      {siteThen && siteThen[i] && <em className="lf-then">{siteThen[i]}</em>}
+      {onPlace && here && <button className="link lf-who" onClick={() => onPlace(i)}>Who else lived here? →</button>}</li>)}</ul>
     {moved}
     {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
     {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{authors(r.a, r.n, r.b)} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { sizeOf, measures } from './size-of.mjs';
+import { realmOf, realmFault, PIN as REALM_PIN } from './realm-of.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const SRC = path.join(ROOT, 'tools', 'source'), OUT = path.join(ROOT, 'app', 'src', 'content'), PUB = path.join(ROOT, 'app', 'public');
@@ -204,6 +205,11 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     x.len = r.len; if (r.lk !== 'l') x.lk = r.lk; if (r.lq) x.lq = r.lq;
     sized[hom ? 'family' : r.lk === 'w' ? 'wing' : r.lk === 't' ? 'tall' : r.lk === 's' ? 'shoulder' : r.lk === 'l' ? 'long' : 'across']++;
     sized[e && e[0] > 0 && r.lk !== 'w' && !hom ? 'outline' : 'line']++; }
+  // “A place, told whole” (GlobePlace.tsx) groups the animals of a place by where each lived: w, read from the card's habitat and group by
+  // realm-of.mjs ('l' land, 'f' in or by fresh water, 's' the sea, 'a' the air), with the cards its rule misreads pinned there by eye
+  const realms = { l: 0, f: 0, s: 0, a: 0 };
+  for (const x of life) { x.w = realmOf(x); realms[x.w]++; const bad = realmFault(x, x.w); if (bad) problems.push(bad); }
+  for (const k of Object.keys(REALM_PIN)) if (!life.some(x => x.id === k)) problems.push('realm-of.mjs pins “' + k + '”, which is no card');
   const ids = new Set(); for (const x of life) { if (ids.has(x.id)) problems.push('two animals with the id ' + x.id); ids.add(x.id);
     for (const st of x.s || []) if (!(Math.abs(st[0]) <= 90 && Math.abs(st[1]) <= 180)) problems.push(x.n + ': a site with no place'); }
   // the climate rocks (tools/source/rocks-data.js, from Boucot, Chen & Scotese 2013 by tools/build_rocks.py): each row kind, lat/cell, lon/cell, from, to
@@ -366,6 +372,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   }
   console.log('content: life on the globe, ' + life.length + ' animals and relatives (' + Math.round(out.length / 1024) + ' KB), ' + life.filter(x => x.p).length + ' with a silhouette, '
     + life.filter(x => x.refs.length).length + ' with verified papers');
+  console.log('content: a place, told whole: of ' + life.length + ' cards ' + realms.l + ' lived on land, ' + realms.f + ' in or by fresh water, ' + realms.s + ' in the sea, ' + realms.a + ' in the air');
   console.log('content: you beside them, of ' + life.length + ' cards ' + (sized.long + sized.across) + ' give a length (' + sized.across + ' of them across, or a shell’s), ' + sized.wing + ' a wingspan, '
     + (sized.tall + sized.shoulder + sized.family) + ' a height (' + sized.tall + ' tall, ' + sized.shoulder + ' at the shoulder, ' + sized.family + ' of the human family), ' + sized.none + ' nothing to draw to scale; '
     + sized.outline + ' are drawn as an outline to scale, ' + sized.line + ' as a measured line');

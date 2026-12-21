@@ -2414,6 +2414,173 @@ srv.listen(0, '127.0.0.1', async () => {
       const hits = read(list), trap = read([{ where: 'x', text: 'Ate ferns. Likely: this was before the dinosaurs died out.' }, { where: 'x', text: 'Ate grass. Likely.', t: 150 }, { where: 'x', text: 'Ate ferns & horsetails. Likely.', t: 150 }]);
       ok('animals together: the eyeroll test reads every food web’s words and every “Ate … / Eaten by …” line the card can make: each web at its own moment: no classic mistake and nothing before its time (and it does catch each put in its way)', list.length === WEBS.length + WEBS.reduce((n, w) => n + w.links.length, 0) && !hits.length && trap.length === 2, JSON.stringify({ n: list.length, hits: hits.slice(0, 3), trap: trap.length })); }
   }
+  // A PLACE, TOLD WHOLE (GlobePlace.tsx, scripts/realm-of.mjs; Evan, 21 Dec 2026, of a write-up of one place and time that he pasted: “this
+  // cohesion is what we want” · “A complete thought”): a tap on the globe says the place as one thought — the land and the weather, what the
+  // rocks here hold, which fossil sites stand in where they hold nothing, the whole cast of the moment grouped by how each lived, and what
+  // joins them. Every animal, distance, group and sentence on the card is worked out again here, from the data and the engine alone: at Hell
+  // Creek on both devices, and at a gap in the rocks, a coast the maps draw as sea, a sea and a moment before 540 million years ago.
+  { const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), LIFE = J('life.json'), TG = J('together.json'), WEBS = J('foodwebs.json'), byId = new Map(LIFE.map(x => [x.id, x]));
+    const REPO = path.join(__dirname, '..', '..'), REACH = [500, 1000, 2000, 4000], MIN = 4, FEW = 3, SPOT = 60, said = [];
+    const alive = (x, t) => { const pad = Math.max(0.00005, t * 0.02); return t <= x.t[0] + pad && t >= x.t[1] - pad; };
+    const fam = x => !!x.hom || x.g === 'hominin', hunts = x => x.d === 'pred' || x.d === 'carn', dryW = x => x.w === 'l' || x.w === 'f';
+    const groupOf = (x, land) => land ? (x.w === 's' ? 'In the sea nearby' : x.w === 'a' ? 'In the air' : x.w === 'f' ? 'In and by the water' : x.g === 'plant' ? 'Growing there' : fam(x) ? 'The human family' : hunts(x) ? 'Meat-eaters' : x.d === 'herb' ? 'Plant-eaters' : 'Others on land')
+      : x.w === 's' ? (hunts(x) ? 'Meat-eaters of the sea' : 'Others in the sea') : x.w === 'a' ? 'In the air' : 'On the land nearby';
+    const ORDER = ['The human family', 'Meat-eaters', 'Plant-eaters', 'Others on land', 'In and by the water', 'In the air', 'Growing there', 'In the sea nearby'], ORDER_SEA = ['Meat-eaters of the sea', 'Others in the sea', 'In the air', 'On the land nearby'];
+    const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], kmW = km => 'about ' + (km < 1000 ? Math.max(50, Math.round(km / 50) * 50) : Math.round(km / 100) * 100).toLocaleString('en') + ' km';
+    const sizeW = L => L >= 1 ? +L.toFixed(2) + ' m' : L >= 0.01 ? +(L * 100).toFixed(1) + ' cm' : +(L * 1000).toFixed(2) + ' mm';
+    const sizeOf = x => { const L = x.len || 0; if (!(L > 0)) return ''; const q = x.lq || '', k = x.lk, dim = k === 't' ? ' tall' : k === 's' ? ' at the shoulder' : k === 'a' ? ' across' : k === 'w' ? ' wingspan' : k === 'sh' ? ' shell' : ' long';
+      return (q.includes('p') ? 'perhaps ' : '') + (q.includes('n') ? 'under ' : q.includes('u') && !q.includes('o') ? 'up to ' : '') + sizeW(L) + dim + (q.includes('o') ? ' or more' : ''); };
+    const how = (w, l) => l[2] ? (w.id === 'holocene' ? 'Seen' : 'Evidence found') : 'Likely';
+    // (in the page) every animal of the moment with a site the plates can carry there, and how far its nearest lay from the place: the engine alone
+    const nearIn = (p, P) => p.evaluate(([la, lo, t, L]) => { const W = window.WorldMap, R = Math.PI / 180, out = [];
+      const km = (a, b) => { const h = Math.sin((b[0] - a[0]) * R / 2) ** 2 + Math.cos(a[0] * R) * Math.cos(b[0] * R) * Math.sin((b[1] - a[1]) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+      for (const [id, t0, sites] of L) { let best = null; sites.forEach((s, i) => { const ll = W.locate(W.attach(s[0], s[1], t0), t); if (!ll) return; const d = km([la, lo], [ll[1], ll[0]]); if (!best || d < best.km) best = { id, si: i, km: d }; }); if (best) out.push(best); }
+      return out.sort((a, b) => a.km - b.km); }, [P.lat, P.lon, P.t, LIFE.filter(x => alive(x, P.t)).map(x => [x.id, x.t[0], x.s])]);
+    const domOf = p => p.evaluate(() => { const c = document.querySelector('.g3-place'); if (!c) return null; const tx = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', h = c.querySelector('.pl-story > .pl-h');
+      const texts = [...c.querySelectorAll('.pl-story *:not(.g3-q)')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length);
+      let broken = 0; for (const e of c.querySelectorAll('.pc-n')) { const t = e.firstChild; if (!t || t.nodeType !== 3) continue; const re = /\S+/g; let m; while ((m = re.exec(t.textContent))) { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); if (r.getClientRects().length > 1) broken++; } }
+      return { h2: tx(c.querySelector('h2')), back: tx(c.querySelector(':scope > .lf-back')), lead: tx(c.querySelector('.g3-lead')), weather: tx(c.querySelector('.pl-weather')), record: tx(c.querySelector('.pl-record')),
+        title: h && h.firstChild ? h.firstChild.textContent.trim() : '', q: !!(h && h.querySelector('.g3-q')),
+        groups: [...c.querySelectorAll('.pl-group')].map(g => ({ title: tx(g.querySelector('h4')), rows: [...g.querySelectorAll('.pl-cast button')].map(b => ({ n: tx(b.querySelector('.pc-n')), at: tx(b.querySelector('.pc-at')), h: b.getBoundingClientRect().height })) })),
+        all: tx(c.querySelector('.pl-all')), ties: [...c.querySelectorAll('.pl-ties li')].map(li => ({ cls: li.className, text: tx(li) })), web: !!c.querySelector('.lf-webgo'), note: tx(c.querySelector('.pl-note')),
+        meas: tx(c.querySelector('.pl-meas')), dl: !!c.querySelector('dl'), fossils: (() => { const dt = [...c.querySelectorAll('dt')].find(d => /^Fossils/.test(d.textContent)); return dt ? tx(dt.nextElementSibling) : ''; })(),
+        small: texts.reduce((a, e) => Math.min(a, parseFloat(getComputedStyle(e).fontSize)), 99), broken, order: (() => { const a = c.querySelector('.g3-lead, p'), st = c.querySelector('.pl-story'), d = c.querySelector('dl'); return !!a && !!st && (!d || (a.compareDocumentPosition(st) & 4) > 0 && (st.compareDocumentPosition(d) & 4) > 0); })() }; });
+    // one place: the card against the data. Returns what went wrong, as words (none: all of it held)
+    const judge = async (p, tag) => { const P = await p.evaluate(() => window.__globe3d.place()), D = await domOf(p), bad = []; if (!P || !D || !P.cast) return { bad: ['no card, or no cast'], P, D };
+      const near = await nearIn(p, P), t = P.t, rows = P.cast.rows, want = byId, eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      // the reach is the smallest that holds MIN, and the cast is every animal of the moment within it, with its distance
+      let reach = REACH[REACH.length - 1]; for (const R of REACH) if (near.filter(r => r.km <= R).length >= MIN) { reach = R; break; }
+      if (P.cast.reach !== reach) bad.push('reach ' + P.cast.reach + ', not ' + reach); if (P.cast.of !== near.length) bad.push('of ' + P.cast.of + ', not ' + near.length);
+      const inn = new Set(rows.map(r => r.id)); for (const r of near) { if (r.km <= reach - 1 && !inn.has(r.id)) bad.push(r.id + ' is within the reach but not in the cast'); if (r.km > reach + 1 && inn.has(r.id)) bad.push(r.id + ' is in the cast from beyond the reach'); }
+      for (const r of rows) { const x = want.get(r.id), n = near.find(q => q.id === r.id); if (!x || !alive(x, t)) bad.push(r.id + ' is not alive at this moment'); if (!n || Math.abs(n.km - r.km) > 1.5 || n.si !== r.si) bad.push(r.id + ': its distance or site differs (' + Math.round(r.km) + ' against ' + (n && Math.round(n.km)) + ')'); }
+      // told as land or as sea: as the maps have it, unless the fossils right here say otherwise
+      const here = rows.filter(r => r.km < SPOT).map(r => want.get(r.id)), told = P.land || here.filter(dryW).length > here.filter(x => x.w === 's').length; if (P.told !== told) bad.push('told as ' + (P.told ? 'land' : 'sea'));
+      // the groups: each animal in the one its card's diet and realm give, the groups in their order, the biggest first
+      const flat = P.groups.flatMap(g => g.rows.map(r => ({ ...r, group: g.title }))); if (flat.length !== rows.length || new Set(flat.map(r => r.id)).size !== rows.length) bad.push('the groups do not hold each animal once');
+      for (const r of flat) { const x = want.get(r.id); if (groupOf(x, told) !== r.group) bad.push(x.n + ' is under “' + r.group + '”, not “' + groupOf(x, told) + '”');
+        const where = r.km < SPOT ? 'here' : kmW(r.km) + ' to the ' + DIRS[r.dir] + (r.sea ? ', across the sea' : ''); if (r.where !== where) bad.push(x.n + ': “' + r.where + '”, not “' + where + '”'); if (r.size !== sizeOf(x)) bad.push(x.n + ': size “' + r.size + '”');
+        if (r.site !== x.s[r.si][2].split(' — ')[0]) bad.push(x.n + ': site “' + r.site + '”'); if (r.sea && !(P.land && dryW(x) && r.km >= 300)) bad.push(x.n + ': “across the sea” where it cannot be said'); }
+      if (!eq(P.groups.map(g => g.title), (P.told ? ORDER : ORDER_SEA).filter(o => P.groups.some(g => g.title === o)))) bad.push('the groups are out of order: ' + P.groups.map(g => g.title).join(', '));
+      for (const g of P.groups) for (let i = 1; i < g.rows.length; i++) if ((g.rows[i].len || 0) > (g.rows[i - 1].len || 0)) bad.push(g.title + ': not biggest first');
+      // the heading says only as much as the nearest site allows
+      const k0 = rows.length ? rows[0].km : 1e9, title = !rows.length ? '' : k0 <= 150 ? (reach <= 500 ? 'Who lived here' : reach <= 1000 ? 'Who lived here and nearby' : 'Who lived here, and the nearest others') : reach <= 1000 ? 'Who lived nearby' : 'The nearest known life';
+      if (P.title !== title) bad.push('heading “' + P.title + '”, not “' + title + '”');
+      // on the screen: the same heading, groups and rows (three a group until “Show all”), the same sentences, in the order of a thought
+      if (rows.length) { if (D.title !== title || !D.q) bad.push('the card’s heading is “' + D.title + '”' + (D.q ? '' : ', with no “?”'));
+        if (!eq(D.groups.map(g => g.title), P.groups.map(g => g.title))) bad.push('the card’s groups differ');
+        P.groups.forEach((g, i) => { const d = D.groups[i]; if (!d) return; const w = g.rows.slice(0, FEW).map(r => ({ n: r.n, at: (r.size ? r.size + ' · ' : '') + r.site + ' · ' + r.where }));
+          if (!eq(d.rows.map(r => ({ n: r.n, at: r.at })), w)) bad.push(g.title + ': the card’s rows differ: ' + JSON.stringify(d.rows.map(r => r.n + ' | ' + r.at)).slice(0, 200)); });
+        const hidden = P.groups.reduce((n, g) => n + Math.max(0, g.rows.length - FEW), 0); if (D.all !== (hidden ? 'Show all ' + rows.length : '')) bad.push('“' + D.all + '” for ' + hidden + ' rows not shown');
+        if (!/not proof that two animals met/.test(D.note) || !/wider region, not of this spot/.test(D.note)) bad.push('the note does not say what a shared place proves'); }
+      const plain = s => (s || '').replace(/\s+/g, ' ').trim(); if (D.weather !== plain(P.weather)) bad.push('weather on the card: “' + D.weather + '”, not “' + plain(P.weather) + '”'); const rec = plain([P.record, P.stand, P.edge].filter(Boolean).join(' ')); if (D.record !== rec) bad.push('record on the card: “' + D.record.slice(0, 80) + '”, not “' + rec.slice(0, 80) + '”');
+      if (!D.order) bad.push('the story does not stand between the lead and the measurements'); if (D.dl && D.meas !== 'This ground, measured') bad.push('the measurements have no heading');
+      if (D.small < 12) bad.push('type of ' + D.small + ' px'); if (D.broken) bad.push(D.broken + ' names broken inside a word');
+      // what the rocks here hold is the card's own count of finds, and a gap is called a gap
+      if (P.record && /dug up right here/.test(P.record)) { const m = D.fossils.match(/^([\d,]+) finds? at ([\d,]+) digs?/), r = P.record.match(/: ([\d,]+) finds? at ([\d,]+) digs?/); if (!m || !r || m[1] !== r[1] || m[2] !== r[2]) bad.push('the finds in the story are not the card’s own: ' + D.fossils); }
+      if (P.record && /No fossils are listed/.test(P.record) && (!/^None found here/.test(D.fossils) || here.length)) bad.push('a gap is claimed where the card has finds, or an atlas site lies right here');
+      // what joins them: each “ate” a link of the food web of the moment between two of the cast, evidence first; each “found together” the digs' own count
+      const webs = WEBS.filter(w => t <= w.from && t >= w.to), ate = [], dug = [];
+      for (const w of webs) for (const l of w.links) { const a = w.nodes.find(n => n.k === l[0]), z = w.nodes.find(n => n.k === l[1]); if (a && z && a.id && z.id && inn.has(a.id) && inn.has(z.id)) ate.push({ a: z.id, b: a.id, found: !!l[2], word: how(w, l), how: l[3] || '' }); }
+      for (const a of inn) for (const [o, digs] of TG.with[a] || []) if (inn.has(o) && digs > 0 && a < o) dug.push({ a, b: o, digs });
+      const pa = P.ties.filter(x => x.k === 'ate'), pd = P.ties.filter(x => x.k === 'dug');
+      if (pa.length !== Math.min(3, ate.length) || pa.filter(x => x.found).length !== Math.min(3, ate.filter(x => x.found).length)) bad.push('“ate” lines: ' + pa.length + ' of ' + ate.length);
+      for (const x of pa) if (!ate.some(q => q.a === x.a && q.b === x.b && q.found === x.found && q.word === x.word && q.how === x.how)) bad.push('an “ate” line that is in no food web of the moment: ' + x.a + ' > ' + x.b);
+      const top = dug.map(q => q.digs).sort((a, b) => b - a).slice(0, 2); if (!eq(pd.map(x => x.digs), top)) bad.push('“found together” lines: ' + JSON.stringify(pd.map(x => x.digs)) + ', not ' + JSON.stringify(top));
+      for (const x of pd) if (!dug.some(q => q.a === x.a && q.b === x.b && q.digs === x.digs)) bad.push('a “found together” line the digs do not hold: ' + x.a + ' + ' + x.b);
+      const lines = P.ties.map(x => x.k === 'ate' ? want.get(x.a).n + ' ate ' + want.get(x.b).n + '. ' + x.word + (x.how ? ': ' + x.how : '.') : want.get(x.a).n + ' and ' + want.get(x.b).n + '. Found together: ' + (x.digs === 1 ? 'one dig lists' : x.digs.toLocaleString('en') + ' digs list') + ' both, at least.');
+      if (!eq(D.ties.map(x => x.text), lines)) bad.push('the lines on the card differ: ' + JSON.stringify(D.ties.map(x => x.text)).slice(0, 200));
+      if (D.ties.some((x, i) => (P.ties[i].k === 'dug') !== /\bdug\b/.test(x.cls) || (P.ties[i].found ? !/\bfound\b/.test(x.cls) : !/\blikely\b/.test(x.cls)))) bad.push('a line’s mark is not its kind');
+      if (D.web !== !!P.web || (P.web && !webs.some(w => w.id === P.web))) bad.push('the way to the whole food web');
+      // (every sentence, for the eyeroll test, at the place's own time)
+      for (const tx of [D.lead, D.weather, D.record, D.note, ...D.groups.flatMap(g => [g.title, ...g.rows.map(r => r.n + ': ' + r.at)]), ...D.ties.map(x => x.text)]) if (tx) said.push({ where: tag, text: tx, t });
+      return { bad, P, D, near, told }; };
+    const sum = R => JSON.stringify({ bad: R.bad.slice(0, 5), title: R.P && R.P.title, reach: R.P && R.P.cast && R.P.cast.reach, n: R.P && R.P.cast && R.P.cast.rows.length, groups: R.P && R.P.groups.map(g => g.title + ' ' + g.rows.length) }).slice(0, 900);
+    for (const [dev, vp] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+      const ctx = await b.newContext({ ...vp, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+      const mob = dev === 'phone', placed = () => p.waitForFunction(() => { const g = window.__globe3d, P = g && g.place && g.place(); return !!P && P.loaded && P.together && P.webs && !!document.querySelector('.g3-place .pl-story'); }, null, { timeout: 120000 }).then(() => true, () => false);
+      const at = async t => { await p.goto(url + '#/globe3d/' + t); return p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t && window.__globe3d.marks().life != null, t, { timeout: 240000 }).then(() => true, () => false); };
+      // the way in from an animal: “Who else lived here?” beside the site of its card, at Hell Creek 66 million years ago
+      await p.goto(url + '#/globe3d/66?open=life:tyrannosaurus-rex');
+      const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 66 && !!document.querySelector('.lf-card .lf-sites .lf-who'), null, { timeout: 240000 }).then(() => true, () => false);
+      if (!ready) { ok(dev + ': a place, told whole: Tyrannosaurus rex’s card offers “Who else lived here?” beside its sites', false, 'not ready'); await ctx.close(); continue; }
+      const who = await p.evaluate(() => { const li = [...document.querySelectorAll('.lf-card .lf-sites li')]; return { n: li.length, with: li.filter(l => l.querySelector('.lf-who')).length, first: li[0].textContent.replace(/\s+/g, ' ').trim(), words: li[0].querySelector('.lf-who').textContent.trim() }; });
+      await p.evaluate(() => document.querySelector('.lf-card .lf-sites .lf-who').click()); const opened = await placed(), H = opened ? await judge(p, dev + ' Hell Creek') : { bad: ['the place did not open'] };
+      const TREX = byId.get('tyrannosaurus-rex'), hc = opened ? await p.evaluate(([s, t0]) => { const W = window.WorldMap, ll = W.locate(W.attach(s[0], s[1], t0), 66), P = window.__globe3d.place(); return { d: Math.hypot(ll[1] - P.lat, (ll[0] - P.lon) * Math.cos(P.lat * Math.PI / 180)), lifeOpen: !!document.querySelector('.lf-card') }; }, [TREX.s[0], TREX.t[0]]) : null;
+      ok(dev + ': a place, told whole: “Who else lived here? →” beside a site on an animal’s card opens the place where that site lay at the moment, with a way back to the animal',
+        who.with >= 1 && /Hell Creek/.test(who.first) && who.words === 'Who else lived here? →' && opened && !!hc && hc.d < 0.05 && !hc.lifeOpen && H.D.back === '← Back to Tyrannosaurus rex' && /^This place, 66 million years ago$/.test(H.D.h2), JSON.stringify({ who, hc, back: H.D && H.D.back, h2: H.D && H.D.h2 }));
+      ok(dev + ': a place, told whole: at Hell Creek the card’s cast is every animal of the moment whose nearest fossil site lay within the reach (the smallest that holds four), each under the group its card’s diet and realm give, biggest first, with its size, site and distance; the sentences and the lines of what joins them are the data’s own (worked out again from life.json, together.json, foodwebs.json and the engine)',
+        opened && !H.bad.length && H.P.title === 'Who lived here' && H.P.cast.reach === 500 && ['tyrannosaurus-rex', 'triceratops', 'edmontosaurus', 'ankylosaurus'].every(id => H.P.cast.rows.some(r => r.id === id && r.km < 60))
+        && H.P.groups[0].title === 'Meat-eaters' && H.P.groups[0].rows[0].id === 'tyrannosaurus-rex' && H.P.groups[1].title === 'Plant-eaters' && H.P.ties.some(x => x.k === 'ate' && x.a === 'tyrannosaurus-rex' && x.b === 'triceratops' && x.found) && /dug up right here/.test(H.P.record), sum(H));
+      if (opened) {
+        // “Show all” gives every row; a row opens the animal over the place, and “Back to the place” returns to the same place
+        const before = H.D.groups.reduce((n, g) => n + g.rows.length, 0); await p.evaluate(() => { const a = document.querySelector('.g3-place .pl-all'); if (a) a.click(); }); await p.waitForTimeout(250);
+        const D2 = await domOf(p), after = D2.groups.reduce((n, g) => n + g.rows.length, 0), minH = Math.min(...D2.groups.flatMap(g => g.rows.map(r => r.h)));
+        ok(dev + ': a place, told whole: three animals a group until “Show all N” is pressed, then the whole cast; ' + (mob ? 'on a phone every row is at least 44 px tall, ' : '') + 'no name is broken inside a word and no type is under 12 px',
+          before < after && after === H.P.cast.rows.length && H.D.groups.every(g => g.rows.length <= FEW) && !D2.all && !D2.broken && D2.small >= 12 && (!mob || minH >= 44), JSON.stringify({ before, after, rows: H.P.cast.rows.length, minH, broken: D2.broken, small: D2.small }));
+        await p.evaluate(() => { const b = [...document.querySelectorAll('.g3-place .pl-cast button')].find(b => /^Triceratops/.test(b.querySelector('.pc-n').textContent)); if (b) b.click(); });
+        const tri = await p.waitForFunction(() => { const c = document.querySelector('.lf-card'); return !!c && /Triceratops/.test(c.querySelector('h2').textContent) && !document.querySelector('.g3-place'); }, null, { timeout: 30000 }).then(() => true, () => false);
+        const bk = tri ? await p.evaluate(() => { const b = document.querySelector('.lf-card .lf-back'); return b ? b.textContent.trim() : ''; }) : '';
+        if (tri) await p.evaluate(() => document.querySelector('.lf-card .lf-back').click()); const again = tri && await placed(), P2 = again ? await p.evaluate(() => window.__globe3d.place()) : null;
+        ok(dev + ': a place, told whole: a row of the cast opens that animal’s card, whose “← Back to the place” returns to the same place and cast',
+          tri && bk === '← Back to the place' && !!P2 && P2.lat === H.P.lat && P2.lon === H.P.lon && JSON.stringify(P2.groups) === JSON.stringify(H.P.groups) && !(await p.evaluate(() => !!document.querySelector('.lf-card'))), JSON.stringify({ tri, bk, same: !!P2 && P2.lat === H.P.lat }));
+        // the “?” beside the heading says how the cast is made; the lines that join two animals open their cards
+        await p.evaluate(() => document.querySelector('.g3-place .pl-story > .pl-h .g3-q').click()); await p.waitForTimeout(300);
+        const howP = await p.evaluate(() => { const h = document.querySelector('.g3-how'); return h ? { t: h.querySelector('h2, h3').textContent.trim(), text: h.textContent.replace(/\s+/g, ' ') } : null; });
+        ok(dev + ': a place, told whole: the “?” beside the cast’s heading says how it is made: alive by the cards’ dates, the nearest site, the reach that widens, and that a far site is not this spot',
+          !!howP && /Who lived here/.test(howP.t) && /nearest fossil site/.test(howP.text) && /then 4,000/.test(howP.text) && /The farther a site, the less sure/.test(howP.text) && /Neither says the two met/.test(howP.text), JSON.stringify(howP).slice(0, 300));
+        await p.keyboard.press('Escape'); await p.evaluate(() => { const x = document.querySelector('.g3-how .x'); if (x) x.click(); }); await p.waitForTimeout(200);
+        // the same place asked twice gives the same card, word for word
+        const twice = await p.evaluate(async P => { const g = window.__globe3d; g.placeAt(P.lat, P.lon); await new Promise(r => setTimeout(r, 400)); const a = JSON.stringify(g.place()); g.placeAt(P.lat, P.lon); await new Promise(r => setTimeout(r, 400)); return a === JSON.stringify(g.place()) && a.length > 500; }, H.P);
+        ok(dev + ': a place, told whole: the same place at the same moment gives the same card, word for word (no chance in it)', twice, '');
+      }
+      if (!mob) {
+        // a gap in the rocks: where Halifax lay 50 million years ago nothing is listed, and the card says which far sites stand in
+        if (await at(50)) { await p.evaluate(() => { const W = window.WorldMap, ll = W.locate(W.attach(44.65, -63.57, 0), 50), g = window.__globe3d; g.view(ll[1], ll[0], g.fitDist()); g.placeAt(ll[1], ll[0]); });
+          const R = await placed() ? await judge(p, 'where Halifax lay, 50 Ma') : { bad: ['the place did not open'] }, P = R.P, far = P && P.cast ? P.cast.rows[0] : null, x = far && byId.get(far.id);
+          ok('a place, told whole: where the rocks hold nothing (where Halifax lay 50 million years ago) the card says so as a gap, “not proof that nothing lived here”, names the nearest fossil sites that stand in with how far and which way, heads the cast “The nearest known life”, and says a far site is less sure',
+            !R.bad.length && /^No fossils are listed here in rocks of this age: a gap in the rocks, not proof that nothing lived here\.$/.test(P.record) && P.title === 'The nearest known life' && P.cast.reach === 4000 && far.km > 1000
+            && P.stand.startsWith('The nearest fossil sites of this age on this atlas stand in for it: ' + x.s[far.si][2].split(' — ')[0] + ', ' + kmW(far.km) + ' to the ' + DIRS[far.dir]) && /The farther a site, the less sure it is that the same animals lived here\.$/.test(P.stand)
+            && P.groups.some(g => g.title === 'Plant-eaters' && g.rows.some(r => r.id === 'coryphodon')) && P.groups.every(g => g.title !== 'Meat-eaters' || !g.rows.some(r => /^gastornis/.test(r.id))), sum(R) + ' ' + (P && P.stand)); }
+        else ok('a place, told whole: a gap in the rocks is said as a gap', false, '50 Ma not ready');
+        // a coast the maps draw as sea: at La Brea the fossils of land animals lie right here, so the place is told as land, and the card says why
+        if (await at(0.02)) { await p.evaluate(() => { const g = window.__globe3d; g.view(34.06, -118.36, g.fitDist()); g.placeAt(34.06, -118.36); });
+          const R = await placed() ? await judge(p, 'La Brea, 20,000 years ago') : { bad: ['the place did not open'] }, P = R.P;
+          ok('a place, told whole: where the maps draw sea but land animals’ fossil sites lie right here (La Brea, 20,000 years ago) the cast is told as on land, and the card says the maps are drawn to about a degree',
+            !R.bad.length && (P.land || (P.told && /^The maps draw this spot as sea, but land animals’ fossil sites lie right here\./.test(P.edge))) && P.groups.some(g => g.title === 'Meat-eaters' && g.rows.some(r => r.id === 'saber-toothed-cat-smilodon' && r.km < 60)) && !P.groups.some(g => g.title === 'On the land nearby'), sum(R) + ' land ' + (P && P.land) + ' ' + (P && P.edge)); }
+        else ok('a place, told whole: a coast the maps draw as sea', false, '0.02 Ma not ready');
+        // a sea: over Kansas 85 million years ago the groups are the sea's, and no land heading is used
+        if (await at(85)) { await p.evaluate(() => { const W = window.WorldMap, ll = W.locate(W.attach(38.8, -100.5, 0), 85), g = window.__globe3d; g.view(ll[1], ll[0], g.fitDist()); g.placeAt(ll[1], ll[0]); });
+          const R = await placed() ? await judge(p, 'the sea over Kansas, 85 Ma') : { bad: ['the place did not open'] }, P = R.P;
+          ok('a place, told whole: over the sea that covered Kansas 85 million years ago the cast is the sea’s: its meat-eaters (Tylosaurus among them) and others, those in the air, and the land nearby; no heading of the land is used',
+            !R.bad.length && !P.land && !P.told && P.groups[0].title === 'Meat-eaters of the sea' && P.groups[0].rows.some(r => r.id === 'tylosaurus') && P.groups.every(g => !['Meat-eaters', 'Plant-eaters', 'Others on land', 'In the sea nearby'].includes(g.title))
+            && P.groups.flatMap(g => g.rows).every(r => (r.w === 's') === /of the sea|in the sea/.test(P.groups.find(g => g.rows.includes(r)).title)), sum(R)); }
+        else ok('a place, told whole: a sea', false, '85 Ma not ready');
+        // before 540 million years ago: no finds are mapped and no warmth is known, so neither is said; the sea life on land drawn without its seas is explained
+        if (await at(560)) { await p.evaluate(() => { const W = window.WorldMap, ll = W.locate(W.attach(-31.3, 138.6, 0), 560), g = window.__globe3d; g.view(ll[1], ll[0], g.fitDist()); g.placeAt(ll[1], ll[0]); });
+          const R = await placed() ? await judge(p, 'the Ediacara Hills, 560 Ma') : { bad: ['the place did not open'] }, P = R.P;
+          ok('a place, told whole: 560 million years ago, where the Ediacara Hills lay, the card claims no gap in the rocks (no finds are mapped this far back) and no weather, lists the sea life found there, and says the globe draws the land without its seas',
+            !R.bad.length && P.record === null && P.weather === '' && /^This far back the globe draws the land without its seas/.test(P.edge) && P.cast.rows.length >= 4 && P.groups.length === 1 && P.groups[0].title === 'In the sea nearby' && P.groups[0].rows.some(r => r.id === 'dickinsonia'), sum(R) + ' ' + JSON.stringify(P && [P.record, P.weather, P.edge])); }
+        else ok('a place, told whole: before 540 million years ago', false, '560 Ma not ready');
+        // the bench hook leaves the view as it was, sharp, its names placed in full (the look eval measured a name a moving frame had only carried, off the screen's edge)
+        if (await at(0)) { const st = await p.evaluate(async () => { const g = window.__globe3d; for (let i = 0; i < 40 && !g.marks().works.length; i++) await new Promise(r => setTimeout(r, 250)); g.view(46, 10, g.fitDist() * 0.3); const c0 = g.cam(), h0 = g.bench(3), settled = g.marks().settled, c1 = g.cam(), W = innerWidth, H = innerHeight;
+            const cut = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => ({ t: e.textContent, r: e.getBoundingClientRect() })).filter(o => (o.r.left < 0 || o.r.right > W || o.r.top < 0 || o.r.bottom > H) && o.r.right > 0 && o.r.left < W && o.r.bottom > 0 && o.r.top < H).map(o => o.t);
+            const past = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible').filter(e => { const r = e.getBoundingClientRect(); return r.bottom < 0 || r.top > H; }).length;
+            return { settled, same: c0.every((v, i) => Math.abs(v - c1[i]) < 1e-9), cut, past, shown: g.marks().shown.length, pr: g.perf().px || null }; });
+          ok('the bench hook leaves the view as it was with its names placed in full: close over Europe today, straight after it, no name is cut by any of the screen’s four edges and none is placed wholly past the top or bottom',
+            st.settled && st.same && !st.cut.length && !st.past && st.shown >= 3, JSON.stringify(st)); }
+        else ok('the bench hook leaves the names placed in full', false, 'Today not ready');
+      }
+      ok(dev + ': a place, told whole: no error on the page', !errs.length, errs.join(' | ').slice(0, 300));
+      await ctx.close(); }
+    // the eyeroll test reads every sentence these cards made, each at its place's own time (tools/eyeroll.mjs read())
+    { const { read } = await import(require('url').pathToFileURL(path.join(REPO, 'tools', 'eyeroll.mjs')).href), hits = read(said), trap = read([{ where: 'x', text: 'Plant-eaters. Grass grew here.', t: 150 }, { where: 'x', text: 'Meat-eaters. Tyrannosaurus rex: up to 13 m long · Morrison, Colorado · here', t: 150 }]);
+      ok('a place, told whole: the eyeroll test reads every sentence of the cards opened here (' + said.length + '), each at its own moment: no classic mistake and nothing before its time (and it does catch one put in its way)', said.length > 60 && !hits.length && trap.length >= 1, JSON.stringify({ n: said.length, hits: hits.slice(0, 3), trap: trap.length })); }
+    // where each lived, and what it ate, are the cards' own (scripts/realm-of.mjs; tools/together.mjs holds the rules for every card)
+    { const g = id => byId.get(id), by = k => LIFE.filter(x => x.w === k).length, gas = LIFE.find(x => /^Gastornis/.test(x.n));
+      ok('a place, told whole: every card says where it lived (land, fresh water, sea, air): Tyrannosaurus on land, Spinosaurus by fresh water, Tylosaurus in the sea, Pteranodon in the air; and Gastornis, long drawn as a hunter, is a plant-eater on its card as in its food web and its paper',
+        LIFE.every(x => 'lfsa'.includes(x.w) && x.w.length === 1) && by('l') + by('f') + by('s') + by('a') === LIFE.length && g('tyrannosaurus-rex').w === 'l' && g('spinosaurus').w === 'f' && g('tylosaurus').w === 's' && g('pteranodon').w === 'a'
+        && !!gas && gas.d === 'herb' && !/predator|crush bone|50 km/.test(gas.f) && gas.refs.some(r => r.key === 'angst2014'), JSON.stringify({ l: by('l'), f: by('f'), s: by('s'), a: by('a'), gas: gas && [gas.d, gas.f.slice(0, 60)] })); }
+  }
   // THE DESIGN-BOOK JUDGE'S LIST (tools/look/judge.mjs, docs/DESIGN.md; 21 Dec 2026: a judge who did not build it, shown the live site and the
   // branch unlabelled; each fault it found on the branch is held here). On the globe: Hudson Bay and the Baltic are sea on today's Earth; no
   // symbol stands without its name (a faith's ring, a great work's square, a route's line, a painting's dot at the rim) and no pin hangs off

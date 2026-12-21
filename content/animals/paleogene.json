@@ -2,14 +2,15 @@
 {
   "name": "Gastornis (Giant Bird)",
   "emoji": "🦅",
-  "diet": "carn",
+  "diet": "herb",
   "size": "~2.1m tall, 175kg",
   "habitat": "Forests and woodlands",
   "lived": "~59–45 MYA",
   "t": [59,45],
   "g": "bird",
   "c": "Birds › Giant flightless birds",
-  "fact": "A giant flightless predator bird! Stood taller than an adult human, ran at 50 km/h, had a bite that could crush bone. For a while, these birds were the top predators on multiple continents.",
+  "fact": "A giant bird that could not fly, taller than a grown-up, with a deep, heavy beak. For more than a hundred years it was drawn as a fearsome hunter. The evidence now points the other way: it most likely ate plants.",
+  "know": "The chemistry of its bones matches plant-eaters, not meat-eaters, and the shape of its beak fits a plant-eater too. Its size and huge beak had suggested a hunter; its bones say otherwise.",
   "sites": [[51.3,11.87,"Geiseltal, Germany"],[49.92,8.76,"Messel Pit, Germany"],[44.4,-108,"Bighorn Basin, Wyoming"],[48.8,2.24,"Meudon, France — first find, 1855"]]
 },
 {
@@ -61,7 +62,7 @@
   "t": [42,23],
   "g": "mammal",
   "c": "Mammals › Early meat-eaters (creodonts)",
-  "fact": "One of the fiercest mammal carnivores ever — a nimravid like a saber-toothed hypercarnivore! Hunted cooperatively like modern wild dogs. Later replaced by true cats and dogs that evolved better hunting tactics.",
+  "fact": "A meat-eater with a long skull and slicing back teeth. Its name means “hyena tooth”, but it was not a hyena, a cat or a dog: it belonged to an older group of meat-eating mammals, the hyaenodonts, which died out and left no descendants.",
   "sites": [[43.75,-102.5,"Badlands, South Dakota"],[45.3,101.6,"Hsanda Gol, Mongolia"],[44.4,1.6,"Quercy, France"]]
 },
 {

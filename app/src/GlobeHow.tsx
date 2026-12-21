@@ -5,8 +5,8 @@
 import type { ReactNode } from 'react';
 import type { Paper } from './GlobeLife';
 
-export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'beside' | 'together' | 'town' | 'light' | 'bar' | 'sure' | 'inside' | 'then' | 'you';
-export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'Warmth, sea level and the seas', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', beside: 'You beside them', together: 'Animals together', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground', then: 'The Earth, then', you: 'Your ancestor, then'};
+export type HowId = 'land' | 'coasts' | 'reach' | 'ice' | 'colours' | 'today' | 'painted' | 'waters' | 'empires' | 'beliefs' | 'climate' | 'plates' | 'rocks' | 'names' | 'life' | 'beside' | 'together' | 'place' | 'town' | 'light' | 'bar' | 'sure' | 'inside' | 'then' | 'you';
+export const HOW_TITLE: Record<HowId, string> = {land: 'Where the land was, and how high', coasts: 'The coasts and the waterlines', reach: 'The sea at times', ice: 'The ice', colours: 'The colours of the land', today: 'Today, as satellites see it', painted: 'What is painted', waters: 'Rivers and lakes', empires: 'Empires and great cities', beliefs: 'Beliefs, trade routes and great works', climate: 'Warmth, sea level and the seas', plates: 'The plates, their motion and the fossil finds', rocks: 'Climate rocks', names: 'Names and places', life: 'Life', beside: 'You beside them', together: 'Animals together', place: 'Who lived here', town: 'Where was my town?', light: 'The light', bar: 'The timeline bar', sure: 'How sure are we?', inside: 'Beneath the ground', then: 'The Earth, then', you: 'Your ancestor, then'};
 export interface HowCtx { exag: number; rangeKm: number; cite: (ps: Paper[]) => ReactNode; pangaea: Paper[]; land: Paper[]; lpia: Paper[]; devIce: Paper[]; seeds: Paper[]; sil: Paper[]; firstPlants: Paper[]; hirn: Paper[]; found: Paper[]; reach: Paper[]; pbdb: Paper[]; time: Paper[]; prem: Paper[]; crust: Paper[]; roots: Paper[]; drill: Paper[]; innerAge: Paper[];
   tomo: Paper[]; litho: Paper[]; llsvp: Paper[]; colour: Paper[]; slabs: Paper[]; temp: Paper[]; sea: Paper[]; seas: Paper[]; you: Paper[] }
 
@@ -226,6 +226,21 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         <b>Where a fossil site lay then</b> is the plate model’s answer (Merdith et al. 2021): each site is tied to its plate and carried back
         to the animal’s time. Where two of its sites were much closer together or farther apart than today, the card gives both distances.
         They are the model’s, rounded to the nearest hundred km (to the nearest fifty under a thousand).</p></>],
+    ['place', <><p><b>Who lived here</b> gathers the atlas’s animals that were alive at this moment, by the dates on their cards, and places each
+        where its nearest fossil site lay then. A site is tied to its plate and carried back, as its pin on the globe is, so the distances are
+        the plate model’s (Merdith et al. 2021).</p><p>
+        <b>How far it looks.</b> It starts within 500 km of the place. If that holds fewer than four animals it looks to 1,000 km, then 2,000,
+        then 4,000, and the card says how far it went. Most ground keeps no fossils, so a place is often told by its nearest sites. The
+        farther a site, the less sure it is that the same animals lived here: read a far site as the life of the wider region.
+        <b>“Across the sea”</b> means the maps of the time (Scotese &amp; Wright 2018) have 300 km or more of water on the straight way there.</p><p>
+        <b>The groups</b> come from the cards. A hunter is a card whose diet is meat or prey; a plant-eater, plants. <b>In and by the water</b>
+        holds the animals whose card puts them in rivers, lakes, swamps or estuaries, or hunting at their edge. <b>In the air</b> holds the
+        pterosaurs, and the animals whose card measures their wings. In each group the biggest comes first, by the size on its card.</p><p>
+        <b>How they lived together</b> joins two of them where the food web of the time says one ate the other (evidence found, or likely), or
+        where the same digs in the Paleobiology Database list both. Neither says the two met: a dig can gather the bones of thousands of years.</p><p>
+        <b>The weather</b> is the world’s warmth then (Scotese et al. 2021) and what the climate rocks of the age within 600 km say (Boucot,
+        Chen &amp; Scotese 2013). <b>The fossils here</b> are the Paleobiology Database’s finds within about a degree, in rocks of this age.
+        Where it lists none, the card says so: a gap in the rocks is not proof that nothing lived here.</p></>],
     ['town', <><p><b>Where was my town?</b> carries a place of today back on its plate, as the pin on the classic view’s map does. The plate model puts that ground
         somewhere every million years, measured against the deep Earth as the model sets it out. The distance the card gives adds up those steps, so
         it is the model’s.</p></>],

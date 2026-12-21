@@ -1296,3 +1296,21 @@ button.lf-you-b:focus-visible { outline: none; }
 ul.lf-meals.in { margin: 2px 0 0 32px; }
 .wb-nav { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 2px; font: 13px system-ui, sans-serif; }
 @media (pointer: coarse) { .lf-meals .link, .wl .link, .wb-nav .link, .wb-say .link, .lf-more .link { min-height: 28px; display: inline-block; } }
+
+/* A place, told whole (GlobePlace.tsx): the place card says the weather, what the rocks hold, who stands in, and the cast by how each lived */
+.pl-story { margin: 0 0 4px; }
+.pl-say { margin: 0 0 7px; font: 13.5px/1.5 system-ui, sans-serif; color: rgba(242, 234, 216, 0.9); text-wrap: pretty; }
+.g3-info .pl-h { font: 600 12px system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #d6aa5c; margin: 14px 0 5px; }
+.pl-group h4 { margin: 8px 0 3px; font: 600 13px/1.3 system-ui, sans-serif; color: #fff4dc; }
+.pl-cast { list-style: none; margin: 0; padding: 0; }
+.pl-cast button { width: 100%; display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(243, 215, 156, 0.16); border-radius: 8px; padding: 5px 8px; margin: 0 0 4px; color: inherit; cursor: pointer; }
+.pl-cast button:hover { border-color: rgba(243, 215, 156, 0.6); }
+.pl-cast .lf-sil { grid-row: 1 / 3; }
+.pl-cast .pc-n { font: 600 13px/1.25 system-ui, sans-serif; overflow-wrap: break-word; min-width: 0; }
+.pl-cast .pc-sz { font-weight: 500; color: rgba(242, 234, 216, 0.82); white-space: nowrap; }
+.pl-cast .pc-at { grid-column: 2; font: 12px/1.3 system-ui, sans-serif; color: rgba(242, 234, 216, 0.62); }
+.pl-ties li.dug .lm-mark { border-radius: 2px; }
+.pl-note { margin: 6px 0 0; line-height: 1.45; }
+.lf-sites .lf-who { flex-basis: 100%; text-align: right; font-size: 12px; margin-top: -1px; }
+@media (pointer: coarse) { .pl-cast button { min-height: 44px; } .pl-story .link, .lf-sites .lf-who { min-height: 28px; display: inline-block; } }
