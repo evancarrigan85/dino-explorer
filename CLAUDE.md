@@ -683,7 +683,7 @@ builds, passes the checks and has been looked at.
   **Hudson Bay and the Baltic are sea** for the last 2.6 Myr (see `landPath` above); **no symbol without its name** (rule 5, on the marks: a
   faith's ring, a great work's square and a trade route are drawn only once the Earth's radius on the screen reaches `nameR` (260 px), or when
   theirs is the open card; a great work is lettered from then (a CSS rule had shown its name only under the pointer); a great work, a route or an empire with no
-  room for its name is not drawn; a pin or dot lies wholly on the Earth or is not drawn, `edge`; near the rim a painting's, faith's, work's,
+  room for its name at any of its places is not drawn; a pin or dot lies wholly on the Earth or is not drawn, `edge`; near the rim a painting's, faith's, work's,
   route's or empire's name is lettered towards the Earth's middle where it fits wholly on the Earth, `onEarth`, and else the mark waits until
   the Earth has turned; **a line is drawn only while its own mark is**, `Mark.lk`, `LOWN`, `placeLines` after the marks); **the open card's own
   mark is always drawn and named** (`CH.key`, kept by the `chosen` API; placed first in the full pass, so no other name takes its room), and on a
@@ -692,6 +692,26 @@ builds, passes the checks and has been looked at.
   number; the moment's line is hidden while its own card is open (`.g3-ledebox.said`: the card's headline said it twice); **an animal with no
   outline is a lettered roundel** on the globe (`monoOf`, `i.mono`), never an emoji. Hook `shown()` (every mark as a full pass leaves it: kind,
   name, whether lettered, which side, its box, how far it faces the reader; the lines drawn; the tap mark; the card's top).
+  **A name finds room** (the same day: with that rule alone a road, a wall, a route or an empire whose name found its one place taken was not
+  drawn at all — close over the Mediterranean in 117 CE the Roman Empire stood unnamed beside Vesuvius, and the roads of Rome and the Great
+  Wall were gone, which three older checks caught; Evan's rule is to arrange better, not to remove): a mark may have other places to stand
+  (`Mark.alt`, tried in order after its first, `p0`, each only if the name can be lettered there, `tryAt(m, P, strict, chosen)`): a route or a
+  great work with a course at the middle of any of its legs, the longest first (`along`), an empire anywhere well inside its sketch (`within`:
+  each piece's middle, its capital, points halfway to its corners, kept only inside it); the first place is always tried first, so the same
+  view gives the same names. A faith, a great work, a route, a painting, an eruption or impact with neither side of its dot free is lettered
+  **under its dot, or over it** (`UNDER` 9 px; `.g3-mk.under`/`.over`, the name hung from the dot's middle so the button keeps its dot's size;
+  `Mark.tw` the name's own width, `cv` which way): the Great Pyramid of Giza beside Alexandria's crowd. The Layers panel says, in recorded
+  history, that faiths, trade routes and great works are drawn once the Earth is big enough to name them (`.g3-laynote`). `shown()` adds `side`
+  (0 beside, 1 under, 2 over), `moved`, and for a name under or over its dot the two boxes `dot` and `nb`.
+  **Three faults of the drawing itself**, each with its check there: the **wash of the sea at times** ended on one point of its canvas, so it
+  stood as straight-edged blocks: the engine now eases it to about a degree before masking it by land (`REACH_SOFT` 360 in `globeCoastJob`:
+  halved down and drawn back, no `ctx.filter`, which Safari lacks), and the shader lets its drawn edge wander with the painted grain (`rw`;
+  `rch`, which `landMask(true)` reads, is unchanged); **the Ice Age's coast ink** lay as a stepped dark band along the Mediterranean from far
+  off, because the sea floor the lower sea left dry was read in half-degree cells: `waterDistJob` reads it as a cubic B-spline of the heights
+  (land above `DRY_M` 12 m); **the Ice Age's plant map** (Ray & Adams's broad sketch) is eased over more than a degree (`soften(L.cover, width /
+  300)` when `t >= 0.009`; today's measured landscapes stay at half a degree), so its zones shade into each other instead of standing as tan
+  polygons beside the ice. Hooks `reachRow(lat)` (the wash along a row of its canvas, and the land there), `coverRow(lat)` (the landscapes
+  layer's pixels along a row).
   **The look eval** (`tools/look/`; Evan, 15 Dec 2026: “Why haven't you suggested building an eval? Likewise a hill climb”): the checks say a
   thing is there; this says how it looks, the same way every time. 28 fixed scenes (`SCENES` in `look.mjs`: moments from today to 700 Ma, a
   desktop and a phone, the whole Earth and close, a place card, the life list, an animal’s card on a phone, the pencil lens, the Earth cut open, the card of “The Earth, then” on a phone, and Today on a small laptop, `DEVICES.laptop`, 1000 × 640), each drawn in headless Chromium and measured

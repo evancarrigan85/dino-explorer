@@ -385,6 +385,7 @@ a { color: var(--link); }
   border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; min-height: 40px; }
 .g3-layers button:hover { background: rgba(255, 255, 255, 0.06); }
 .g3-layers button b { display: block; font-weight: 600; color: #efe6d2; } .g3-layers button small { display: block; font-size: 12px; color: rgba(239, 230, 210, 0.55); }
+.g3-laynote { margin: 6px 4px 2px; font-size: 12px; line-height: 1.4; color: rgba(239, 230, 210, 0.66); }
 .g3-layers .tg { flex: none; width: 26px; height: 15px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); position: relative; transition: background .15s; }
 .g3-layers .tg::after { content: ''; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); transition: transform .15s, background .15s; }
 .g3-layers button[aria-pressed=true] .tg { background: #d6aa5c; } .g3-layers button[aria-pressed=true] .tg::after { transform: translateX(11px); background: #fff6e2; }
@@ -449,6 +450,10 @@ button.g3-mk.city span { display: none; } button.g3-mk.city.named span, button.g
 /* beliefs (a ring where each began; the chosen one's travels named), trade routes (named at the middle, beside a dash of their colour), great works (a small
    square that names itself when touched), and the lines: routes dashed, roads cased, walls with battlement ticks, a belief's travels dashed in violet */
 button.g3-mk.flip { flex-direction: row-reverse; padding: 3px 0 3px 7px; } button.g3-mk.flip i { margin: 0 2px 0 0; }
+/* a name with neither side free stands under its dot, or over it (Globe3D.tsx `tryAt`, UNDER 9 px): the dot stays on its point, and the
+   button keeps its dot's size, so the name hangs from the dot's middle */
+button.g3-mk.under span, button.g3-mk.over span { position: absolute; left: 7px; transform: translateX(-50%); }
+button.g3-mk.under span { top: 50%; margin-top: 9px; } button.g3-mk.over span { bottom: 50%; margin-bottom: 9px; }
 button.g3-mk.belief { font: italic 500 12px/1 Georgia, serif; color: #f8eeff; min-height: 22px; gap: 5px; }
 button.g3-mk.belief i { width: 7px; height: 7px; background: rgba(40, 18, 52, 0.9); box-shadow: 0 0 0 2px #d6aaf0, 0 0 0 3.5px rgba(20, 8, 28, 0.8); }
 button.g3-mk.belief.named { font-weight: 700; color: #fff; }

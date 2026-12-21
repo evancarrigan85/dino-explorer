@@ -1340,15 +1340,18 @@ srv.listen(0, '127.0.0.1', async () => {
       //  “Judaism” over the Bahá’í Faith's ring)
       await p.mouse.move(1, 1); await p.waitForTimeout(600);
       const names = async () => p.evaluate(() => { const m = window.__globe3d.marks(), cls = k => [...document.querySelectorAll('.g3-mk.' + k)].map(e => e.textContent);
-        const bx = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom, e.className.replace('g3-mk ', '') + ':' + e.textContent]; });
+        // (a name that stands under or over its dot is outside its button's own box: its own box is the one that must lie on no other)
+        const bx = [...document.querySelectorAll('.g3-mk')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) > 0.05).map(e => { const r = (/ (under|over)( |$)/.test(e.className) ? e.lastElementChild : e).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom, e.className.replace('g3-mk ', '') + ':' + e.textContent]; });
         let over = 0, off = 0; const pairs = []; bx.forEach((a, i) => { if (a[0] < 0 || a[2] > innerWidth) off++; for (let j = i + 1; j < bx.length; j++) { const c = bx[j]; if (a[0] < c[2] - 1.5 && a[2] > c[0] + 1.5 && a[1] < c[3] - 1.5 && a[3] > c[1] + 1.5) { over++; pairs.push(a[4] + ' / ' + c[4]); } } });
         const nm = new Set(m.named); return { R: m.R, beliefs: cls('belief').filter(x => nm.has(x)).length, beliefsShown: cls('belief').filter(x => m.shown.includes(x)).length,
           routes: cls('route').filter(x => nm.has(x)).length, cities: cls('city').filter(x => nm.has(x)).length, life: cls('life').filter(x => nm.has(x)).length, over, off, n: bx.length, pairs }; });
       const far = await names();
       await p.evaluate(d => window.__globe3d.view(31, 36, d * 0.45), d0); await p.waitForTimeout(900);
       const near = await names();
-      ok('phone: on the whole Earth the faiths and trade routes are unnamed dots, the cities four at most, the animals three; closer in the faiths are named; no name lies on another or off the screen',
-        far.R < 240 && far.beliefsShown >= 3 && far.beliefs === 0 && far.routes === 0 && far.cities <= 4 && far.life <= 3 && near.R >= 260 && near.beliefs >= 1
+      // (21 Dec 2026: this had held three or more faiths as unnamed dots on the whole Earth, the very thing the design-book judge marked down,
+      //  “seven rings … unnamed”; a faith's ring and a trade route now wait for the size at which they can be named)
+      ok('phone: on the whole Earth no faith’s ring and no trade route is drawn (they wait for the size at which they can be named), the cities are four at most, the animals three; closer in the faiths are named; no name lies on another or off the screen',
+        far.R < 240 && far.beliefsShown === 0 && far.beliefs === 0 && far.routes === 0 && far.cities <= 4 && far.life <= 3 && near.R >= 260 && near.beliefs >= 1
         && far.over === 0 && near.over === 0 && far.off === 0 && near.off === 0, JSON.stringify({ far, near })); }
     // the hand (Evan, 16 Dec 2026: “the movement needs to be reactive and buttery smooth”): the point under the finger stays under it at every frame
     // (OrbitControls' damping had left the globe trailing behind the hand); a flick glides on, slowing; a release after a pause stays put; two fingers
@@ -1866,7 +1869,9 @@ srv.listen(0, '127.0.0.1', async () => {
         if (n !== S.n) { S.n = n; S.at = now; return false; } return now - S.at >= 1500 && g.marks().settled ? { runs: n, stillMs: Math.round(now - S.at) } : false; }, null, { timeout: 30000, polling: 250 }).then(h => h.jsonValue(), () => null);
       ok(dev + ': and once the names have settled after a turn the loop asks for no more frames', !!quiet && quiet.stillMs >= 1500, JSON.stringify(quiet));
       // the lines on again: a frame with the view still writes nothing; turning, only the lines drawn are written, each point to the half pixel
-      await home(); await sw('Trade routes'); await sw('Great works');
+      // (closer in: on a whole Earth smaller than the size at which their names are lettered no route or great work is drawn, so a phone's
+      //  whole Earth has no line to measure; at half the distance both devices draw them, 21 Dec 2026)
+      await home(); await sw('Trade routes'); await sw('Great works'); await p.evaluate(d => window.__globe3d.view(25, 60, d * 0.5), fit); await p.waitForTimeout(700);
       await p.waitForFunction(() => window.__globe3d.marks().lines.some(l => l.drawn), null, { timeout: 20000 }).catch(() => {}); await rest();
       const still = await p.evaluate(async () => { const g = window.__globe3d; let d = 0, st = 0; const take = l => { for (const x of l) if (x.attributeName === 'd') d++; else st++; }, mo = new MutationObserver(take);
         mo.observe(document.querySelector('svg.g3-lines'), { subtree: true, attributes: true, attributeFilter: ['d'] }); mo.observe(document.querySelector('.g3-marks'), { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
@@ -2406,7 +2411,8 @@ srv.listen(0, '127.0.0.1', async () => {
   // branch unlabelled; each fault it found on the branch is held here). On the globe: Hudson Bay and the Baltic are sea on today's Earth; no
   // symbol stands without its name (a faith's ring, a great work's square, a route's line, a painting's dot at the rim) and no pin hangs off
   // the Earth; nothing is lettered under a phone's card; the tapped ground has a mark that goes with its card; a pin with no outline is a
-  // lettered roundel, never an emoji; the moment's line steps aside while its own card is open. In the diorama: the conifer is drawn in
+  // lettered roundel, never an emoji; the moment's line steps aside while its own card is open; the wash of the sea at times has a soft edge,
+  // the Ice Age's coast ink lies on the coast as drawn and its plant map's zones shade into each other. In the diorama: the conifer is drawn in
   // strokes, a wader's legs and tail show through the water, a card keeps off the scale bar, and no line of “How sure are we?” repeats another.
   for (const [dev, vp] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     const ctx = await b.newContext({ ...vp, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -2438,6 +2444,43 @@ srv.listen(0, '127.0.0.1', async () => {
         for (const [la, lo] of views) { const S = await p.evaluate(([a, o]) => { const g = window.__globe3d; g.view(a, o, g.fitDist()); return g.shown(); }, [la, lo]), F = faults(S);
           if (F.bare.length || F.off.length || F.hang.length || F.lone.length) bad.push(h + ' @' + la + ',' + lo + ' ' + JSON.stringify(F)); } }
       ok(dev + ': turned to ten other views (recorded history and the Jurassic) the same holds: no symbol without its name, no pin or name of theirs off the Earth, no line without its mark', !bad.length, bad.slice(0, 3).join(' | ')); }
+    // --- a name finds room: the other places of a course or a land, and under or over a crowded dot ---
+    // (with “no symbol without its name” alone, a road, a wall, a route or an empire whose name found its one place taken was not drawn at all:
+    //  close over the Mediterranean in 117 CE the Roman Empire stood unnamed beside Vesuvius and the roads of Rome and the Great Wall were
+    //  gone, which three older checks caught. Now a course may be named at the middle of any of its legs, an empire anywhere well inside its
+    //  sketch, and a faith, a great work, a route, a painting, an eruption or impact under or over its dot when neither side is free)
+    { const at = async (h, la, lo, k) => { if (!await go(h)) return null; await p.mouse.move(1, 1);
+        return p.evaluate(async ([la, lo, k]) => { const g = window.__globe3d; g.view(la, lo, g.fitDist() * k); await new Promise(r => setTimeout(r, 700)); const a = g.shown(), c = g.shown();
+          const key = S => JSON.stringify(S.list.map(m => [m.kind, m.text, m.named, m.flip, m.side, m.moved, Math.round(m.x), Math.round(m.y)]));
+          // (where a great work's or a route's mark stands, its own line passes: the nearest point of that line's path, px)
+          const onLine = S => S.list.filter(m => m.moved && m.lk).map(m => { let d = 1e9; for (const e of document.querySelectorAll('svg.g3-lines path')) { const s = e.getAttribute('d') || ''; if (!s) continue;
+              const pts = [...s.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(q => [+q[1], +q[2]]); for (const q of pts) d = Math.min(d, Math.hypot(q[0] - m.x, q[1] - m.y)); } return [m.text, Math.round(d)]; });
+          return { S: a, same: key(a) === key(c), onLine: onLine(a) }; }, [la, lo, k]); };
+      const named = (S, kind, text) => S.list.some(m => m.kind === kind && m.text === text && m.named), line = (S, key) => S.lines.some(l => l.key === key && l.drawn);
+      const cut = (a, c) => a[0] < c[2] - 1.5 && a[2] > c[0] + 1.5 && a[1] < c[3] - 1.5 && a[3] > c[1] + 1.5, parts = m => m.side ? [m.dot, m.nb] : [m.box];
+      const med = await at('0.001908', 34, 40, 0.47), italy = await at('0.001908', 40, 15, 0.47), china = await at('0.001908', 36, 105, 0.47), egypt = await at('0', 31, 36, 0.45), all = [med, italy, china, egypt].filter(Boolean);
+      ok(dev + ': close over the Mediterranean in 117 CE the Roman Empire is named inside its sketch and the roads of Rome are named on their own course, with their lines drawn; over China the Great Wall likewise (each had lost its one place to a nearer name, and was then not drawn at all)',
+        all.length === 4 && named(med.S, 'empire', 'Roman Empire') && named(med.S, 'work', 'The roads of Rome') && line(med.S, 'w:roman-roads') && named(china.S, 'work', 'The Great Wall of China') && line(china.S, 'w:greatwall') && named(china.S, 'empire', 'Han dynasty'),
+        JSON.stringify(all.length === 4 ? { med: med.S.list.filter(m => m.kind === 'empire' || m.kind === 'work').map(m => m.text + (m.named ? '' : ' (bare)')), lines: med.S.lines.filter(l => l.drawn).map(l => l.key), china: china.S.list.filter(m => m.kind === 'work').map(m => m.text) } : 'not ready'));
+      const moved = all.flatMap(v => v.S.list.filter(m => m.moved)), off = all.flatMap(v => v.onLine.filter(q => q[1] > 12)), F = all.map(v => faults(v.S));
+      ok(dev + ': only an empire, a route or a great work with a course stands at another of its places, a route’s or a work’s mark then lies on its own line, and the rule holds in all four views (no symbol without its name, no line without its mark)',
+        moved.length >= 3 && moved.every(m => m.kind === 'empire' || m.kind === 'route' || m.kind === 'work') && !off.length && F.every(f => !f.bare.length && !f.off.length && !f.hang.length && !f.lone.length),
+        JSON.stringify({ moved: moved.map(m => m.kind + ':' + m.text), off, F: F.filter(f => f.bare.length || f.off.length || f.hang.length || f.lone.length) }));
+      const sides = all.flatMap(v => v.S.list.filter(m => m.side).map(m => { const cx = (m.nb[0] + m.nb[2]) / 2, others = v.S.list.filter(o => o !== m).flatMap(parts);
+        return { text: m.text, side: m.side, kind: m.kind, dx: +(cx - m.x).toFixed(1), gap: +(m.side === 1 ? m.nb[1] - m.y : m.y - m.nb[3]).toFixed(1), on: Math.max(...[[m.nb[0], m.nb[1]], [m.nb[2], m.nb[1]], [m.nb[0], m.nb[3]], [m.nb[2], m.nb[3]]].map(([x, y]) => Math.hypot(x - v.S.cx, y - v.S.cy))) <= v.S.R + 1,
+          hit: others.filter(o => cut(m.nb, o) || cut(m.dot, o)).length, low: v.S.cardTop == null || m.nb[3] <= v.S.cardTop + 2 }; }));
+      ok(dev + ': a name that stands under or over its dot is centred on it, a few pixels clear of it, wholly on the Earth and on no other name or dot' + (mob ? ' (on a phone the Great Pyramid of Giza is lettered under its square, beside Alexandria’s crowd)' : ''),
+        sides.every(q => Math.abs(q.dx) <= 2.5 && q.gap >= 3 && q.gap <= 14 && q.on && !q.hit && q.low && ['belief', 'work', 'route', 'place', 'spark'].includes(q.kind)) && (!mob || sides.some(q => q.text === 'The Great Pyramid of Giza' && q.side === 1)), JSON.stringify(sides));
+      ok(dev + ': placed afresh, every name stands where it stood (the same view gives the same names at the same places)', all.length === 4 && all.every(v => v.same), JSON.stringify(all.map(v => v.same)));
+      // the Layers panel says that these three wait for their names' room, so a switch that is on never shows nothing unexplained
+      await go('0.0005'); await p.locator('.g3-laybtn').click(); if (!(await p.locator('.g3-laynote').count())) await p.locator('.g3-laymore').click(); await p.waitForTimeout(200);
+      const note = await p.locator('.g3-laynote').innerText().catch(() => ''), fs0 = await p.locator('.g3-laynote').evaluate(e => parseFloat(getComputedStyle(e).fontSize)).catch(() => 0);
+      await p.keyboard.press('Escape'); await p.locator('.g3-laysheet .x').click({ timeout: 1500 }).catch(() => {}); await p.waitForTimeout(200);
+      await go('150'); await p.locator('.g3-laybtn').click(); if (!(await p.locator('.g3-layers button[aria-label="Beliefs"]').count())) await p.locator('.g3-laymore').click(); await p.waitForTimeout(200);
+      const noteJ = await p.locator('.g3-laynote').count(); await p.keyboard.press('Escape'); await p.locator('.g3-laysheet .x').click({ timeout: 1500 }).catch(() => {}); await p.waitForTimeout(200);
+      ok(dev + ': in recorded history the Layers panel says that faiths, trade routes and great works are drawn once the Earth is big enough to name them (and says nothing of it in the Jurassic)',
+        /Faiths, trade routes and great works/.test(note) && /come closer/.test(note) && fs0 >= 12 && noteJ === 0, JSON.stringify({ note, fs0, noteJ }));
+      await go('0'); }
     // --- an open card's own mark is drawn whatever the Earth's size ---
     { await go('0.002?open=empire:rome'); await p.waitForSelector('.g3-info', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(500);
       const S = await p.evaluate(() => window.__globe3d.shown()), mine = S.list.find(m => S.chosen === m.kind + ':' + m.text);
@@ -2468,6 +2511,36 @@ srv.listen(0, '127.0.0.1', async () => {
       const z = await p.evaluate(() => { const e = document.querySelector('.g3-ledebox'); return e ? { said: e.classList.contains('said'), vis: getComputedStyle(e).visibility, text: e.innerText } : null; });
       ok(dev + ': while “The Earth, then” is open the moment’s line under the period is not said twice (hidden), and it comes back when the card closes',
         open && !!a && a.said && a.vis === 'hidden' && !!z && !z.said && z.vis === 'visible' && z.text.length > 20, JSON.stringify({ a, z })); }
+    // --- the look of land and sea (the judge, of the globe 150 million years ago: the sea washes in the far north were “straight-edged, stepped
+    // blocks”; and 20,000 years ago: “stepped dark ink” along the Mediterranean's coast and “straight-edged tan polygons” beside the ice) ---
+    { const at150 = await go('150');
+      // along parallels of the coast canvas: from ground wholly in the wash to ground wholly out of it, land all the way, how many degrees it takes
+      const wash = at150 ? await p.evaluate(() => { const g = window.__globe3d, ws = []; let cols = 0;
+        for (let lat = -70; lat <= 80; lat += 2.5) { const R = g.reachRow(lat); if (!R) continue; const n = R.r.length, k = 360 / n; cols = n;
+          for (let x = 0; x + 1 < n; x++) { if (R.r[x] < 0.9 || R.r[x + 1] >= 0.9) continue; let j = x + 1; while (j < n && R.r[j] > 0.1 && R.r[j] < 0.9 && R.land[j]) j++;
+            if (j < n && R.r[j] <= 0.1 && R.land[j]) ws.push(+((j - x - 1) * k).toFixed(2)); } }
+        ws.sort((a, b) => a - b); return { cols, n: ws.length, min: ws[0], p10: ws[Math.floor(ws.length * 0.1)], med: ws[ws.length >> 1] }; }) : null;
+      ok(dev + ': 150 million years ago the wash of the sea at times ends as a wash does: from ground wholly in it to ground wholly out of it, land all the way, it fades over more than half a degree (it had ended on one point of the canvas, as straight-edged blocks)',
+        !!wash && wash.n >= 10 && wash.p10 >= 0.6 && wash.med >= 0.8 && wash.med <= 4, JSON.stringify(wash));
+      const at20k = await go('0.02');
+      // the ground's own land and sea, every fourth pixel of a view of the Mediterranean: open sea (sea at a point and at the eight round it)
+      // must not be shore by the distances the coast's ink and the waterlines follow
+      const ink = at20k ? await p.evaluate(() => { const g = window.__globe3d, cv = document.querySelector('canvas.g3-canvas'); g.view(38, 18, g.fitDist() * 0.35); g.bench(2);
+        const m = g.landMask(), w = cv.width, h = cv.height, cols = Math.ceil(w / 4), rows = Math.ceil(h / 4), dpr = w / cv.getBoundingClientRect().width; let n = 0, bad = 0; const at = [];
+        for (let j = 3; j < rows - 3; j += 2) for (let i = 3; i < cols - 3; i += 2) { let sea = true; for (let a = -1; a <= 1 && sea; a++) for (let c = -1; c <= 1; c++) if (m[(j + a) * cols + i + c] !== 's') { sea = false; break; } if (!sea) continue;
+          const ll = g.under(i * 4 / dpr, (h - 1 - j * 4) / dpr); if (!ll) continue; const km = g.coast(ll[0], ll[1]).km; n++; if (km <= 5) { bad++; if (at.length < 4) at.push(ll); } }
+        g.view(38, 18, g.fitDist()); return { n, bad, share: +(bad / Math.max(1, n)).toFixed(4), at }; }) : null;
+      ok(dev + ': 20,000 years ago the coast’s ink lies on the coast as drawn: no open sea is counted as shore by the distances the ink and the waterlines follow (the sea floor the lower sea left dry was read there in half-degree blocks, and from far off the ink lay as a stepped dark band along the Mediterranean)',
+        !!ink && ink.n > 400 && ink.share < 0.003, JSON.stringify(ink));
+      // the landscapes layer along parallels of Europe and Asia, where it is solid for two degrees either side: the step from one point to the
+      // next, as a share of the whole change across those four degrees (a hard edge softened by half a degree: 0.13 for one in ten, 0.75 the most)
+      const veg = at20k ? await p.evaluate(() => { const g = window.__globe3d, rs = []; let W = 0;
+        for (let lat = 30; lat <= 60; lat += 1) { const R = g.coverRow(lat); if (!R) continue; const n = R.w, d = R.px, K = Math.round(n / 170); W = n; const c = (x, k) => d[((x + n) % n) * 4 + k];
+          for (let x = 0; x < n; x++) { let solid = true; for (let o = -K; o <= K; o++) if (c(x + o, 3) < 205) { solid = false; break; } if (!solid) continue;
+            let R2 = 0, st = 0; for (let k = 0; k < 3; k++) { R2 += Math.abs(c(x + K, k) - c(x - K, k)); st += Math.abs(c(x + 1, k) - c(x, k)); } if (R2 >= 20) rs.push(st / R2); } }
+        rs.sort((a, b) => a - b); return { W, n: rs.length, p90: rs.length ? +rs[Math.floor(rs.length * 0.9)].toFixed(3) : null, max: rs.length ? +rs[rs.length - 1].toFixed(3) : null }; }) : null;
+      ok(dev + ': 20,000 years ago the zones of the Ice Age’s plant map shade into each other over more than a degree (Ray & Adams’s broad sketch: its own straight edges had stood as tan polygons beside the ice)',
+        !!veg && veg.n > 2000 && veg.p90 < 0.1 && veg.max < 0.4, JSON.stringify(veg)); }
     // --- the diorama ---
     { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')).find(d => d.id === 'kemkem'), con = D.ground.find(g => g.id === 'conifers'), UP = 0.8;
       await p.goto(url + '#/diorama/kemkem'); const on = await p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 120000 }).then(() => true, () => false);

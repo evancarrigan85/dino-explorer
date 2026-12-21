@@ -1867,6 +1867,7 @@ void main() {
   // the spots, as the sea at times (L is the land layer; source-atop keeps them on land), fading out over about 220 km: a dig shows
   // the sea was there, not how far it reached, so the edge is left soft
   const SPOT_DEG = 2;
+  const REACH_SOFT = 360;   // (the living globe’s wash of the sea at times: how many points round the world its edge is eased to, a degree each)
   function fossilSpots(L, t, a) {
     const S = fossilAt(t); if (!S.length) return;
     for (const [x, y, r] of S) {
@@ -4079,6 +4080,15 @@ void main() {
           const g = r.createRadialGradient(0, 0, 0, 0, 0, sr); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
           r.fillStyle = g; r.beginPath(); r.arc(0, 0, sr, 0, 2 * Math.PI); r.fill(); r.restore(); }
       }
+      // (the sea at its highest is mapped no finer than a degree: with a hard edge its wash stood on the living globe as straight-edged,
+      // stepped blocks (the design-book judge, 21 Dec 2026). So its edge is eased over about a degree, where it truly is unknown: the picture
+      // halved until it is REACH_SOFT points round the world, each step the mean of four points, then drawn back at full size. A canvas
+      // filter would do it in a line, but not every browser has one. The half-way level stays where the edge was.)
+      { let src = reach, sw = w, sh = h;
+        const small = (nw, nh) => { const s2 = document.createElement('canvas'); s2.width = nw; s2.height = nh; const g2 = s2.getContext('2d'); g2.imageSmoothingEnabled = true; g2.drawImage(src, 0, 0, nw, nh); flush(g2); src = s2; sw = nw; sh = nh; };
+        while (sw > REACH_SOFT * 2) small(sw >> 1, sh >> 1);
+        if (sw > REACH_SOFT) small(REACH_SOFT, REACH_SOFT >> 1);
+        if (src !== reach) { yield; r.globalAlpha = 1; r.globalCompositeOperation = 'copy'; r.imageSmoothingEnabled = true; r.imageSmoothingQuality = 'high'; r.drawImage(src, 0, 0, w, h); r.globalCompositeOperation = 'source-over'; flush(r); yield; } }
       r.globalAlpha = 1; r.globalCompositeOperation = 'destination-in'; r.drawImage(L, 0, 0); r.globalCompositeOperation = 'source-over'; flush(r); yield;
     }
     cv.atlas = atlas; cv.reach = reach; return cv;

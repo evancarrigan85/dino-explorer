@@ -397,6 +397,9 @@ const WL_MAX = 480;
 // how much of the coast canvas's alpha the land the sea covered at times takes away (the alpha left, 1 − REACH_A, is high enough that the
 // canvas's red, green and blue come back from the texture to within a step of what they were)
 const REACH_A = 0.25;
+// (how high above the sea of the moment the Ice Age's dry sea floor counts as land for the waterlines: where landOf's own land, max(mask,
+// smoothstep(0.6, 0.9, smoothstep(-35, 35, e))), crosses one half)
+const DRY_M = 12;
 function* waterDistJob(cv: HTMLCanvasElement, hd: Float32Array | null, most = 2048): Generator<void, void, void> {
   // (on a grid at most `most` wide — 20 km at the equator, finer than the lines are drawn — then laid into the coast canvas's green, scaled up
   // smoothly by the browser: the whole canvas read and written point by point cost four times as much)
@@ -404,8 +407,19 @@ function* waterDistJob(cv: HTMLCanvasElement, hd: Float32Array | null, most = 20
   const c = sm.getContext('2d', { willReadFrequently: true })!; c.imageSmoothingEnabled = true; c.drawImage(cv, 0, 0, w, h);
   const img = c.getImageData(0, 0, w, h), a = img.data;
   const ky = 20015 / h, INF = 1e9, g = new Float32Array(w * h);
-  for (let y = 0; y < h; y++) { const gy = hd ? GH - 1 - Math.min(GH - 1, Math.floor(y / h * GH)) : 0, r = y * w;
-    for (let x = 0; x < w; x++) { let L = a[(r + x) * 4] >= 128; if (!L && hd) L = hd[gy * GW + Math.min(GW - 1, Math.floor(x / w * GW))] > 15; g[r + x] = L ? 0 : INF; } }
+  // (the Ice Age's dry sea floor is land here too, read as the ground's shader reads it, landOf: the heights as a cubic B-spline of the maps'
+  // own points, dry above DRY_M over the sea of the moment. Read point by point at the nearest one, its edge was a staircase half a degree
+  // to a step, and from far off the coast's ink, which follows these distances, lay as a stepped dark band along every coast with a shelf:
+  // the design-book judge, 21 Dec 2026. East–west first, into `rows`, then north–south for the points the coast canvas calls sea.)
+  let rows: Float32Array | null = null; const xi = new Int32Array(w * 4), xw = new Float32Array(w * 4), B = [0, 0, 0, 0];
+  const bsp = (t: number) => { const u = 1 - t; B[0] = u * u * u / 6; B[1] = (3 * t * t * t - 6 * t * t + 4) / 6; B[2] = (-3 * t * t * t + 3 * t * t + 3 * t + 1) / 6; B[3] = t * t * t / 6; };
+  if (hd) { rows = new Float32Array(GH * w);
+    for (let x = 0; x < w; x++) { const fx = (x + 0.5) / w * GW - 0.5, i0 = Math.floor(fx); bsp(fx - i0); for (let k = 0; k < 4; k++) { xi[x * 4 + k] = ((i0 - 1 + k) % GW + GW) % GW; xw[x * 4 + k] = B[k]; } }
+    for (let gy = 0; gy < GH; gy++) { const r = gy * GW, o = gy * w; if ((gy & 63) === 63) yield* pause();
+      for (let x = 0, q = 0; x < w; x++, q += 4) rows[o + x] = hd[r + xi[q]] * xw[q] + hd[r + xi[q + 1]] * xw[q + 1] + hd[r + xi[q + 2]] * xw[q + 2] + hd[r + xi[q + 3]] * xw[q + 3]; } }
+  for (let y = 0; y < h; y++) { const r = y * w; let r0 = 0, r1 = 0, r2 = 0, r3 = 0;
+    if (rows) { const fy = (1 - (y + 0.5) / h) * GH - 0.5, j0 = Math.floor(fy), cl = (j: number) => Math.max(0, Math.min(GH - 1, j)) * w; bsp(fy - j0); r0 = cl(j0 - 1); r1 = cl(j0); r2 = cl(j0 + 1); r3 = cl(j0 + 2); if ((y & 127) === 127) yield* pause(); }
+    for (let x = 0; x < w; x++) { let L = a[(r + x) * 4] >= 128; if (!L && rows) L = rows[r0 + x] * B[0] + rows[r1 + x] * B[1] + rows[r2 + x] * B[2] + rows[r3 + x] * B[3] > DRY_M; g[r + x] = L ? 0 : INF; } }
   yield* pause();
   // each row: the distance in points to its nearest land, round the world (each way, twice round)
   for (let y = 0; y < h; y++) { const r = y * w; let first = -1; for (let x = 0; x < w; x++) if (g[r + x] === 0) { first = x; break; } if (first < 0) continue;
@@ -644,7 +658,9 @@ function* buildJob(W: Engine, t: number, mw: number, regions: Region[] | null = 
   part('layers');
   const ith = L.ice ? yield* iceDomes(W, hd, L.ice, t <= 3.6 ? W.seaLevel(t) : 0) : null; yield* pause(); const h = heightTex(hd, ith); part('ice'); yield* pause();
   for (const x of [h, c]) { x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.magFilter = x.minFilter = THREE.LinearFilter; x.generateMipmaps = false; x.needsUpdate = true; }
-  const cov = L.cover ? soften(L.cover, L.cover.width / 720) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
+  // (today's landscapes are measured, and softened by half a degree; the Ice Age's plants are Ray & Adams's broad sketch, whose own straight
+  // edges stood on the globe as tan polygons beside the ice: eased over more than a degree, where their map does not claim to know better)
+  const cov = L.cover ? soften(L.cover, L.cover.width / (t >= 0.009 ? 300 : 720)) : null, hist = cov && regions && regions.length && W.globeRegions ? W.globeRegions(cov, regions) as number : 0;
   part('cover'); yield* pause();
   const tex = (cv: HTMLCanvasElement | null) => { if (!cv) return null; evenPoles(cv); return fine(new THREE.CanvasTexture(cv)); };
   // the waters: the biggest rivers only on a quick frame (the plates playing), down to the middle-sized on a full one (fewer on a phone)
@@ -1017,10 +1033,14 @@ void main() {
   // sea both maps leave dry), as the atlas map draws it, as the old sea charts drew ground the tide covers and uncovers: a watery wash and rows
   // of little ripples, a pixel or so wide at any distance; not on the ice (the coast canvas's alpha, REACH_A, from the engine's coast)
   float rch = clamp((1.0 - MIX2(uRch0 > 0.5 ? LTEX(uL0, uv).a : 1.0, uRch1 > 0.5 ? LTEX(uL1, uv).a : 1.0)) / ${REACH_A}, 0.0, 1.0) * land * (1.0 - ice), rip = 0.0;
+  // (its edge is eased over about a degree by the engine, where it truly is unknown; drawn, the edge wanders within that with the painted
+  // grain, so the wash ends as a wash does and not along the maps' own squares; rch itself, which landMask(true) reads, is left as it is)
+  float rw = rch;
   if (rch > 0.003) {
+    rw = smoothstep(0.12, 0.88, rch + 4.0 * rch * (1.0 - rch) * ((w1.x - 0.5) * 0.3 + (w2.x - 0.5) * 0.6 + (w3.x - 0.5) * 0.3));
     rip = ripples(vec2((uv.x - 0.5) * 360.0 * cosl, (uv.y - 0.5) * 180.0), fp * 57.29578 * uDpr);
-    ground = mix(ground, vec3(0.435, 0.706, 0.776), 0.34 * rch);
-    ground = mix(ground, vec3(0.07, 0.34, 0.50), 0.57 * rch * rip);
+    ground = mix(ground, vec3(0.435, 0.706, 0.776), 0.34 * rw);
+    ground = mix(ground, vec3(0.07, 0.34, 0.50), 0.57 * rw * rip);
   }
   // materials: how each kind of surface takes the light (water mirrors the sky and the sun, sand scatters, forest swallows, ice shines)
   float veg = clamp((ground.g - max(ground.r, ground.b)) * 6.0, 0.0, 1.0) * (1.0 - ice), sand = clamp((ground.r - ground.b) * 3.0 - 0.25, 0.0, 1.0) * smoothstep(0.35, 0.6, ground.r) * (1.0 - ice);
@@ -1078,7 +1098,7 @@ void main() {
     vec3 penL = vec3(0.95, 0.93, 0.88) * tone * clamp(0.25 + 0.75 * shadeL, 0.3, 1.08) * (0.35 + 0.65 * day);
     float lines = clamp(lumC(sea) / max(lumC(sea0), 1e-3), 0.0, 1.0);
     vec3 penS = vec3(0.78, 0.83, 0.86) * mix(0.9, 1.0, smoothstep(0.25, 0.6, lumC(sea0))) * (0.45 + 0.55 * lines) * (0.35 + 0.65 * day);
-    penL = mix(penL, penL * vec3(0.88, 0.92, 0.95), 0.5 * rch) * (1.0 - 0.3 * rch * rip);   // (the sea at times: a cooler paper, its ripples in pencil)
+    penL = mix(penL, penL * vec3(0.88, 0.92, 0.95), 0.5 * rw) * (1.0 - 0.3 * rw * rip);   // (the sea at times: a cooler paper, its ripples in pencil)
     vec3 pen = mix(penS, penL, land);
     o.rgb = mix(o.rgb, pow(pen, vec3(1.0 / 1.12)), pk); }
   if (uLandOut > 0.5) o = vec4(vec3(step(0.5, land0)), 1.0);   // (for the checks: land white, sea black, landMask())
@@ -1364,7 +1384,7 @@ export function Globe3D() {
     let lines: Line[] = []; const SEL: { belief: string | null } = { belief: null };
     // (st: the element's own style; then what the element holds now, kept here and never read back from it: vis, shown or hidden; op, its
     // opacity in twentieths; tx, ty, where it stands; cf, cn, cb, its flip, named and bare classes; dx, from its point to its box's left edge)
-    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number; lk?: string;
+    type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number; lk?: string; p0: THREE.Vector3; alt?: THREE.Vector3[]; tw?: number; cv: number;
       st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     // (each route's and great work's line, by its key, to the mark that names it: placeLines draws a line only while its mark is drawn)
@@ -1389,7 +1409,7 @@ export function Globe3D() {
     const slerp = (a: THREE.Vector3, c: THREE.Vector3, k: number) => { const w = Math.acos(Math.max(-1, Math.min(1, a.dot(c)))); if (w < 1e-6) return a.clone();
       return a.clone().multiplyScalar(Math.sin((1 - k) * w) / Math.sin(w)).add(c.clone().multiplyScalar(Math.sin(k * w) / Math.sin(w))); };
     const setMarks = (b: Built) => {
-      type Raw = Omit<Mark, 'el' | 'w' | 'h' | 'dw' | 'st' | 'vis' | 'op' | 'tx' | 'ty' | 'cf' | 'cn' | 'cb' | 'dx'>;   // (a mark as the data gives it, before it has an element)
+      type Raw = Omit<Mark, 'el' | 'w' | 'h' | 'dw' | 'st' | 'vis' | 'op' | 'tx' | 'ty' | 'cf' | 'cn' | 'cb' | 'dx' | 'p0' | 'tw' | 'cv'>;   // (a mark as the data gives it, before it has an element)
       overlay.textContent = ''; const t = b.t, list: Raw[] = [];
       const lifted = (v: THREE.Vector3) => { const i = cellOf(b, v), e = i >= 0 ? b.E[i] : 0; return v.clone().multiplyScalar(lift(e === e ? e : 0) + 0.004); };
       if (here) { const ll = W.locate(here.at, t); if (ll) list.push({ kind: 'town', text: here.name, p: lifted(vOf(ll[0], ll[1])), pick: { town: true } }); }
@@ -1410,6 +1430,26 @@ export function Globe3D() {
       const trace = (ll: [number, number][]) => { const out: THREE.Vector3[] = []; let a: THREE.Vector3 | null = null;
         for (const [la, lo] of ll) { const c = vOf(lo, la); if (a) { const n = Math.max(1, Math.ceil(Math.acos(Math.max(-1, Math.min(1, a.dot(c)))) * 180 / Math.PI / 0.75));
           for (let k = 1; k <= n; k++) out.push(lifted(slerp(a, c, k / n).normalize())); } else out.push(lifted(c)); a = c; } return out; };
+      // A NAME FINDS ROOM (21 Dec 2026: with “no symbol without its name” a road, a wall, a route or an empire whose name found its one place
+      // taken was not drawn at all: in 117 CE, close over the Mediterranean, the Roman Empire stood unnamed beside Vesuvius, and the roads of Rome
+      // and the Great Wall were gone). As a cartographer letters a road or a river, a course may be named at the middle of any of its legs (the
+      // longest first), and an empire anywhere well inside its sketch; the first place is tried first, so nothing moves that had room
+      const ALT = 8, along = (paths: [number, number][][]) => { const legs: [number, THREE.Vector3][] = [];
+        for (const pa of paths) for (let i = 1; i < pa.length; i++) { const a = vOf(pa[i - 1][1], pa[i - 1][0]), c = vOf(pa[i][1], pa[i][0]); legs.push([a.dot(c), lifted(slerp(a, c, 0.5).normalize())]); }
+        return legs.sort((p, q) => p[0] - q[0]).slice(0, ALT).map(g => g[1]); };
+      const inPoly = (la: number, lo: number, poly: [number, number][]) => { const l0 = poly[0][1], un = (x: number) => { let d = x - l0; while (d > 180) d -= 360; while (d < -180) d += 360; return d; }, x = un(lo); let c = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const yi = poly[i][0], yj = poly[j][0], xi = un(poly[i][1]), xj = un(poly[j][1]);
+          if ((yi > la) !== (yj > la) && x < (xj - xi) * (la - yi) / (yj - yi) + xi) c = !c; } return c; };
+      const llOf = (v: THREE.Vector3): [number, number] => [Math.asin(Math.max(-1, Math.min(1, v.y))) * 180 / Math.PI, Math.atan2(-v.z, v.x) * 180 / Math.PI];
+      const within = (polys: [number, number][][], cap: THREE.Vector3, first: THREE.Vector3) => { const out: THREE.Vector3[] = [], f = first.clone().normalize();
+        const mid = (poly: [number, number][]) => { const g = new THREE.Vector3(); for (const [la, lo] of poly) g.add(vOf(lo, la)); return g.normalize(); };
+        const size = (poly: [number, number][]) => { let a = 0; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { let d = poly[i][1] - poly[j][1]; while (d > 180) d -= 360; while (d < -180) d += 360;
+          a += d * (poly[i][0] + poly[j][0]) / 2 * Math.cos((poly[i][0] + poly[j][0]) / 2 * Math.PI / 180); } return Math.abs(a); };
+        const ps = polys.filter(p => p.length >= 3).sort((p, q) => size(q) - size(p)), add = (v: THREE.Vector3) => { const [la, lo] = llOf(v);
+          if (out.length < ALT && v.dot(f) < 0.9994 && out.every(o => o.clone().normalize().dot(v) < 0.9994) && ps.some(p => inPoly(la, lo, p))) out.push(lifted(v)); };
+        for (const p of ps) add(mid(p)); add(cap.clone().normalize());
+        if (ps[0]) { const m0 = mid(ps[0]), n = ps[0].length; for (let k = 0; k < 6; k++) { const [la, lo] = ps[0][Math.floor(k * n / 6)]; add(slerp(m0, vOf(lo, la), 0.5).normalize()); } }
+        return out; };
       svg.textContent = ''; const draw: Omit<Line, 'paths' | 'ticks' | 'd' | 'tk'>[] = [];
       if (HIST.d && t <= HIST_T) { const y = yearOf(t), bsel = SEL.belief ? HIST.d.beliefs.find(b => b.id === SEL.belief) : null;
         // the chosen belief: a dashed line from where it began to each place it had reached by this year, each named with the year it arrived
@@ -1420,13 +1460,13 @@ export function Globe3D() {
         for (const w of HIST.d.works) if (w.paths && w.line && wkNow(w, y)) for (const pa of w.paths) draw.push({ pts: trace(pa), style: w.line, layer: 'works', key: 'w:' + w.id });
         for (const e of HIST.d.empires) { if (y < e.from || y > e.to) continue; const st = stageAt(e, y); let v = vOf(e.cap[1], e.cap[0]);
           if (st) { const s = new THREE.Vector3(); for (const poly of st.polys) for (const [la, lo] of poly) s.add(vOf(lo, la)); if (s.lengthSq() > 1e-9) v = s.normalize(); }
-          list.push({ kind: 'empire', text: e.name, p: lifted(v), pick: { empire: e }, col: e.color }); }
+          list.push({ kind: 'empire', text: e.name, p: lifted(v), pick: { empire: e }, col: e.color, alt: st ? within(st.polys, vOf(e.cap[1], e.cap[0]), v) : undefined }); }
         // each belief of the year at the place it began (the oldest, the spirits and ancestors, began everywhere: it has no place); each trade route
         // named at its middle, in its colour; the great works after the cities, at their places
         for (const b of HIST.d.beliefs) if (b.origin && belNow(b, y) && b !== bsel) list.push({ kind: 'belief', text: b.name, p: lifted(vOf(b.origin[1], b.origin[0])), pick: { belief: b } });
-        for (const r of HIST.d.routes) if (rtNow(r, y)) list.push({ kind: 'route', text: r.name, p: lifted(vOf(r.label[1], r.label[0])), pick: { route: r }, col: r.color, lk: 'r:' + r.id + ':' + r.color });
+        for (const r of HIST.d.routes) if (rtNow(r, y)) list.push({ kind: 'route', text: r.name, p: lifted(vOf(r.label[1], r.label[0])), pick: { route: r }, col: r.color, lk: 'r:' + r.id + ':' + r.color, alt: along(r.paths) });
         (W.citiesAt(HIST.d.cities, y) as CityRaw[]).slice(0, 40).forEach((k, r) => list.push({ kind: 'city', text: k.name, p: lifted(vOf(k.C.lon, k.C.lat)), pick: { city: cityNow(k, r + 1, HIST.d!.cityPapers) }, named: r < 12, big: k.pop >= 1e6, rank: r }));
-        for (const w of HIST.d.works) if (wkNow(w, y)) list.push({ kind: 'work', text: w.name, p: lifted(vOf(w.at[1], w.at[0])), pick: { work: w }, lk: 'w:' + w.id }); }
+        for (const w of HIST.d.works) if (wkNow(w, y)) list.push({ kind: 'work', text: w.name, p: lifted(vOf(w.at[1], w.at[0])), pick: { work: w }, lk: 'w:' + w.id, alt: w.paths && w.line ? along(w.paths) : undefined }); }
       // the lines' strokes, in the atlas map's own symbols: a trade route dashed in its colour, a road cased pale and red-brown, a wall dark with
       // battlement ticks; each on a thin dark edge, so it reads on any ground
       const stroke = (d: Record<string, string>) => { const q = document.createElementNS(NS, 'path'); for (const k in d) q.setAttribute(k, d[k]); svg.appendChild(q); return q; };
@@ -1455,10 +1495,10 @@ export function Globe3D() {
           e.addEventListener('click', () => { setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); }); }
         else e.textContent = m.text;
         e.style.visibility = 'hidden'; overlay.appendChild(e);
-        return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0 }; });
+        return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0, p0: m.p, cv: 0 }; });
       // each mark measured twice: with its name, and as its dot alone (a name the view has no room for steps back to its dot, below)
       LOWN.clear(); for (const m of marks) if (m.lk) LOWN.set(m.lk, m);
-      overlay.classList.add('measure'); for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
+      overlay.classList.add('measure'); for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; if (m.pick) m.tw = (m.el.lastElementChild as HTMLElement).offsetWidth; }
       overlay.classList.replace('measure', 'measure-dot'); for (const m of marks) if (m.pick || m.life) m.dw = m.el.offsetWidth; overlay.classList.remove('measure-dot');
     };
     // THE NAMES, THINNED BY HOW BIG THE EARTH IS ON THE SCREEN (Dec 2026, “taste and presentation”; PLAN.md 14 Dec: “everything named at once on a
@@ -1624,7 +1664,7 @@ export function Globe3D() {
     //            every frame) and faded or hidden at the rim, with the side and the words the last full pass gave it; a name that comes
     //            round the rim, or finds room, waits for the next full pass, two frames at most;
     //   not at all: when neither the view nor anything else has changed since the last pass.
-    const NAME_PX = 4, NAME_EVERY = 3, NAME_JUMP = 80, NAME_REST = 30;
+    const NAME_PX = 4, NAME_EVERY = 3, NAME_JUMP = 80, NAME_REST = 30, UNDER = 9;   // (UNDER: a name under or over its dot begins this far from the dot's middle, px; styles.css)
     const MK = { marks: null as Mark[] | null, L: null as Layers | null, w: 0, h: 0, nameR: 0, n: 0, part: false, cam: new Float64Array(32),
       ref: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], at: new Float64Array(6), full: 0, light: 0, skip: 0 };
     const seen = (m: Mark, on: boolean) => { if (m.vis !== on) { m.vis = on; m.st.visibility = on ? 'visible' : 'hidden'; } };
@@ -1672,7 +1712,7 @@ export function Globe3D() {
         for (const m of marks) { if (!m.vis) continue;
           const facing = MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()); if (facing < 0.15) { seen(m, false); continue; }
           const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w, yc = (1 - q.y) / 2 * h - m.h / 2;
-          if (yc + m.h > cardTop) { seen(m, false); continue; }
+          if (yc + m.h + (m.cv === 1 ? UNDER + 2 : 0) > cardTop) { seen(m, false); continue; }
           if (m.pick || m.life) { const edge = R - (m.life ? 12 : 7) - Math.hypot(xq - ecx, yc + m.h / 2 - ecy);
             if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) { seen(m, false); continue; }
             stand(m, Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)), xq + m.dx, yc); continue; }
@@ -1682,48 +1722,66 @@ export function Globe3D() {
       const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes);
       // (the open card's own mark is placed first, so no other name has taken its room: the Roman Empire's card stood open with no name on its land)
       const mine = CH.key ? marks.filter(m => CH.key === m.kind + ':' + m.text) : [];
-      for (const m of mine.length ? [...mine, ...marks.filter(m => !mine.includes(m))] : marks) {
-        const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
-          : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names), facing = on ? MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()) : 0;
-        if (!on || facing < 0.15 || cutIn(m.p)) { seen(m, false); continue; }
-        const q = MQ.copy(m.p).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
+      const box = (a: number, y0: number, wd: number, ht: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + ht + 1];
+      // (the screen's edges count as taken: a name is never cut off by them, “Mosasaur…”)
+      const hit = (bb: [number, number, number, number]) => bb[0] < 2 || bb[2] > w - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
+      // one mark at one of its places. `strict`: only if it can be lettered there (a place of several is being tried, and nothing is written
+      // unless it stands); otherwise as far as it can be shown at all: its name, its dot alone, or nothing
+      const tryAt = (m: Mark, P: THREE.Vector3, strict: boolean, chosen: boolean): boolean => {
+        const no = () => { if (!strict) seen(m, false); return false; };
+        const facing = MN.copy(P).normalize().dot(MV.copy(cam).sub(P).normalize()); if (facing < 0.15 || cutIn(P)) return no();
+        const q = MQ.copy(P).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
         const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11, y0 = y - m.h / 2;
-        const box = (a: number, wd: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + m.h + 1];
-        // (the screen's edges count as taken: a name is never cut off by them, “Mosasaur…”)
-        const hit = (bb: [number, number, number, number]) => bb[0] < 2 || bb[2] > w - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
         // (a dot near the rim keeps its name back, the dot alone, a touch names it: lettered there, a name ran from its place over another land
         //  or hung off the Earth over the stars, “Haudenosaunee Confederacy” across the North Atlantic from Labrador, found by the look eval)
-        // NO SYMBOL WITHOUT ITS NAME (the design-book judge, 21 Dec 2026: seven rings, five squares and the roads' lines stood unnamed on a
-        // phone's Earth, and a painting's gold dot at the rim): a faith's ring, a great work's square and a trade route are drawn only from
-        // the size at which their names are (or when theirs is the open card); `own` are the kinds whose dot says nothing without its name:
-        // at the rim theirs is lettered towards the Earth's middle where it lies wholly on the Earth, and else the mark waits until the
-        // Earth has turned; a great work, a route or an empire with no room for its name is not drawn (a faith or a painting whose name
-        // another has taken keeps its dot beside it: two faiths that began in Jerusalem)
-        const chosen = CH.key === m.kind + ':' + m.text;
-        if (!chosen && R < SHOW.nameR && (m.kind === 'work' || m.kind === 'route' || (m.kind === 'belief' && !m.named))) { seen(m, false); continue; }
         // (a pin or a dot lies wholly on the Earth, or is not drawn: at the rim half of it hung over the stars)
         const edge = dotted ? R - (m.life ? 12 : 7) - Math.hypot(x - ecx, y - ecy) : 9;
-        if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) { seen(m, false); continue; }
+        if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) return no();
         const rim = dotted && facing < 0.5, own = m.kind === 'place' || m.kind === 'belief' || m.kind === 'work' || m.kind === 'route' || m.kind === 'empire';
-        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, m.w), flip = false, bare = dotted && (!(chosen || wantsName(m, R)) || (rim && !own && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)));
+        let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, y0, m.w, m.h), nb: [number, number, number, number] | null = null, flip = false, cv = 0,
+          bare = dotted && (!(chosen || wantsName(m, R)) || (rim && !own && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)));
         // (an eruption or impact keeps its name even at the rim: every glow on the map is named on the map, CLAUDE.md rule 5; the share eval
         //  found the Karoo-Ferrar's orange dot unnamed at the edge of the Earth)
         if (dotted && !bare && rim && (own || m.kind === 'spark')) {
           const left = x > ecx, xs = left ? x - m.w + 7 : xa;
-          if (onEarth(xs, y0, m.w, m.h, ecx, ecy, R - 1)) { if (left) { x0 = xs; bx = box(x0, m.w); flip = true; } }
-          else if (own && !chosen) { seen(m, false); continue; } }
+          if (onEarth(xs, y0, m.w, m.h, ecx, ecy, R - 1)) { if (left) { x0 = xs; bx = box(x0, y0, m.w, m.h); flip = true; } }
+          else if (own && !chosen) return no(); }
         if (dotted && !bare && hit(bx)) {
           // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem);
-          // with no room either side, its dot alone
-          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(x - m.w + 7, m.w))) { x0 = x - m.w + 7; bx = box(x0, m.w); flip = true; } else bare = true; }
-        if (bare && !chosen && (m.kind === 'work' || m.kind === 'route' || m.kind === 'empire' || (rim && own))) { seen(m, false); continue; }
-        if (bare) { x0 = xa; bx = box(x0, m.dw || 14); }
-        if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) { seen(m, false); continue; } bx = box(x0, m.w); }
-        if (hit(bx) || bx[3] > cardTop) { seen(m, false); continue; }
+          // with neither side free, under its dot or over it (a faith, a great work, a route, a painting, an eruption or impact: the Great
+          // Pyramid beside Alexandria and the gods of Egypt); with no room at all, its dot alone
+          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(x - m.w + 7, y0, m.w, m.h))) { x0 = x - m.w + 7; bx = box(x0, y0, m.w, m.h); flip = true; }
+          else { const tw = m.tw || 0, db = box(xa, y0, m.dw || 14, m.h);
+            if (tw && !rim && (own || m.kind === 'spark') && m.kind !== 'empire' && !hit(db)) for (const v of [1, 2]) { const ny = v === 1 ? y + UNDER : y - UNDER - 12, c = box(x - tw / 2, ny, tw, 12);
+              if (!hit(c) && c[3] <= cardTop && onEarth(c[0], c[1], c[2] - c[0], c[3] - c[1], ecx, ecy, R - 1)) { cv = v; nb = c; bx = db; break; } }
+            if (!cv) bare = true; } }
+        if (strict && (bare || !dotted)) return false;
+        if (bare && !chosen && (m.kind === 'work' || m.kind === 'route' || m.kind === 'empire' || (rim && own))) return no();
+        if (bare) { x0 = xa; bx = box(x0, y0, m.dw || 14, m.h); }
+        if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) return no(); bx = box(x0, y0, m.w, m.h); }
+        if (hit(bx) || bx[3] > cardTop) return no();
         if (m.cf !== flip) { m.cf = flip; m.el.classList.toggle('flip', flip); }
+        if (m.cv !== cv) { m.el.classList.toggle('under', cv === 1); m.el.classList.toggle('over', cv === 2); m.cv = cv; }
         if (m.life || m.kind === 'city') { if (m.cn === bare) { m.cn = !bare; m.el.classList.toggle('named', !bare); } }
         else if (dotted && m.cb !== bare) { m.cb = bare; m.el.classList.toggle('bare', bare); }
-        boxes.push(bx); seen(m, true); m.dx = x0 - x; stand(m, dotted ? Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)) : facing, x0, y0);
+        boxes.push(bx); if (nb) boxes.push(nb); seen(m, true); m.p = P; m.dx = x0 - x; stand(m, dotted ? Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)) : facing, x0, y0);
+        return true; };
+      for (const m of mine.length ? [...mine, ...marks.filter(m => !mine.includes(m))] : marks) {
+        const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
+          : m.kind === 'route' ? L.routes : m.kind === 'work' ? L.works : m.pick ? L.places : m.kind === 'lake' ? L.names && L.waters : L.names);
+        if (!on) { seen(m, false); continue; }
+        // NO SYMBOL WITHOUT ITS NAME (the design-book judge, 21 Dec 2026: seven rings, five squares and the roads' lines stood unnamed on a
+        // phone's Earth, and a painting's gold dot at the rim): a faith's ring, a great work's square and a trade route are drawn only from
+        // the size at which their names are (or when theirs is the open card); `own` are the kinds whose dot says nothing without its name:
+        // at the rim theirs is lettered towards the Earth's middle where it lies wholly on the Earth, and else the mark waits until the
+        // Earth has turned; a great work, a route or an empire with no room for its name at any of its places is not drawn (a faith or a
+        // painting whose name another has taken keeps its dot beside it: two faiths that began in Jerusalem)
+        const chosen = CH.key === m.kind + ':' + m.text;
+        if (!chosen && R < SHOW.nameR && (m.kind === 'work' || m.kind === 'route' || (m.kind === 'belief' && !m.named))) { seen(m, false); continue; }
+        // (its first place, then the others it may stand at, each only if it can be lettered there; with none, its first place as far as that goes)
+        let stood = false;
+        if (m.alt && m.alt.length && (chosen || wantsName(m, R))) { stood = tryAt(m, m.p0, true, chosen); for (let i = 0; !stood && i < m.alt.length; i++) stood = tryAt(m, m.alt[i], true, chosen); }
+        if (!stood) { m.p = m.p0; tryAt(m, m.p0, false, chosen); }
       }
       placeLines(w, h);   // (after the marks: a line follows its own mark)
       // (what this pass was made for, and three points of the Earth to measure the view's motion by: the one that faces the reader, and one
@@ -2099,8 +2157,12 @@ export function Globe3D() {
         return { R: lastR, nameR: SHOW.nameR, cx: (c0.x + 1) / 2 * w, cy: (1 - c0.y) / 2 * h, cardTop: cardTop === Infinity ? null : cardTop, chosen: CH.key,
           tap: TAP.tf ? { x: (tb.left + tb.right) / 2 - r0.left, y: (tb.top + tb.bottom) / 2 - r0.top, w: tb.width } : null,
           lines: lines.map(l => ({ key: l.key.split(':').slice(0, 2).join(':'), drawn: !!l.paths[0].getAttribute('d') })),
-          list: marks.filter(m => m.el.style.visibility === 'visible').map(m => { const q = m.p.clone().project(camera), bb = m.el.getBoundingClientRect();
-            return { kind: m.kind, text: m.text, lk: m.lk ? m.lk.split(':').slice(0, 2).join(':') : null, dotted: !!(m.pick || m.life), life: m.life ? m.life.id : null,
+          list: marks.filter(m => m.el.style.visibility === 'visible').map(m => { const q = m.p.clone().project(camera); let bb = m.el.getBoundingClientRect();
+            const dot = [bb.left - r0.left, bb.top - r0.top, bb.right - r0.left, bb.bottom - r0.top]; let nb: number[] | null = null;
+            if (m.cv) { const n = (m.el.lastElementChild as HTMLElement).getBoundingClientRect(); nb = [n.left - r0.left, n.top - r0.top, n.right - r0.left, n.bottom - r0.top];
+              bb = { left: Math.min(bb.left, n.left), top: Math.min(bb.top, n.top), right: Math.max(bb.right, n.right), bottom: Math.max(bb.bottom, n.bottom) } as DOMRect; }
+            // (side: 0 its name beside its dot, 1 under it, 2 over it, then `dot` and `nb` are the two boxes; moved: it stands at another place of its own course or land)
+            return { kind: m.kind, text: m.text, lk: m.lk ? m.lk.split(':').slice(0, 2).join(':') : null, dotted: !!(m.pick || m.life), life: m.life ? m.life.id : null, side: m.cv, moved: m.p !== m.p0, dot, nb,
               named: m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'), flip: m.el.classList.contains('flip'),
               f: +m.p.clone().normalize().dot(camera.position.clone().sub(m.p).normalize()).toFixed(3), x: (q.x + 1) / 2 * w, y: (1 - q.y) / 2 * h, box: [bb.left - r0.left, bb.top - r0.top, bb.right - r0.left, bb.bottom - r0.top], mono: m.el.querySelector('i.mono')?.textContent ?? null }; }) }; },
       // animals together (GlobeTogether.tsx): for a card (the open one, or by id), who it was found with, its lines in the food webs, where its
@@ -2228,6 +2290,14 @@ export function Globe3D() {
       // - not the Earth (to compare where the coast lies with the painted grain and without it)
       // the land the sea covered at times as drawn (0–1) at a place of the moment; with no place, whether this moment has any
       reach: (lat?: number, lon?: number) => { if (!cur) return null; return lat == null || lon == null ? !!cur.reach : +reachAt(cur, lat, lon).toFixed(3); },
+      // (one parallel of it, as the coast canvas holds it: at each of its points how much of the wash is drawn, 0 to 1, and whether the canvas
+      // calls the point land; and one parallel of the landscapes layer, softened: each point's colour and how solid it is)
+      reachRow: (lat: number) => { if (!cur || !cur.reach) return null; const cv = cur.land.image as HTMLCanvasElement, y = Math.max(0, Math.min(cv.height - 1, Math.floor((90 - lat) / 180 * cv.height)));
+        const d = cv.getContext('2d')!.getImageData(0, y, cv.width, 1).data, r: number[] = [], land: number[] = [];
+        for (let x = 0; x < cv.width; x++) { r.push(+Math.max(0, Math.min(1, (255 - d[x * 4 + 3]) / 255 / REACH_A)).toFixed(2)); land.push(d[x * 4] >= 128 ? 1 : 0); }
+        return { r, land }; },
+      coverRow: (lat: number) => { if (!cur || !cur.cover) return null; const cv = cur.cover.image as HTMLCanvasElement, y = Math.max(0, Math.min(cv.height - 1, Math.floor((90 - lat) / 180 * cv.height)));
+        return { w: cv.width, px: Array.from(cv.getContext('2d')!.getImageData(0, y, cv.width, 1).data) }; },
       landMask: (reach = false) => { U.uLandOut.value = reach ? 3 : 1; frame(performance.now(), true); U.uLandOut.value = 0; const g = renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
         g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px); kick(100); let o = '';
         // (with reach, 'r' for the land the sea covered at times)
@@ -2480,7 +2550,9 @@ export function Globe3D() {
     const more = LAYER_WORDS.filter(([k]) => !LAYER_MAIN.has(k)).sort((a, b) => +(hist(a[0]) !== t <= HIST_T) - +(hist(b[0]) !== t <= HIST_T)), moreOn = more.filter(([k]) => layers[k]).length;
     return <div className="g3-layers" id="g3-layers" role="group" aria-label="Layers">{LAYER_WORDS.filter(([k]) => LAYER_MAIN.has(k)).map(row)}
       <button className="g3-laymore" aria-expanded={layMore} onClick={() => setLayMore(m => !m)}>{layMore ? 'Fewer layers' : <>More layers <small>{more.map(([, w]) => w.toLowerCase()).slice(0, 3).join(', ')}…{moreOn ? ` · ${moreOn} of these ${moreOn === 1 ? 'is' : 'are'} on` : ''}</small></>}</button>
-      {layMore && more.map(row)}</div>; };
+      {layMore && more.map(row)}
+      {/* (a faith's ring, a route and a great work are drawn only where they can be named: said here, so a switch that is on never shows nothing unexplained) */}
+      {layMore && t <= HIST_T && <p className="g3-laynote">Faiths, trade routes and great works are drawn once the Earth is big enough on your screen to name them: come closer to see them.</p>}</div>; };
   return <div className={'g3' + (carded ? ' carded' : '') + (carded && sheetUp ? ' sheet-up' : '') + (findOpen ? ' finding' : '') + (fresh ? ' fresh' : '')}>
     <div ref={host} className="g3-host" />
     <header className="g3-head">
