@@ -4,7 +4,7 @@
 //   The look eval counts what a machine can count (names that collide, contrast, the Earth's share of the screen). This one asks what it cannot:
 // does the screen look made with care, and does it keep the project's rules where a reader can see them? It photographs TEN FIXED SCREENS on a
 // desktop and a phone, each from a fresh visit with less motion asked for (so the same build gives the same pictures): the living globe at four
-// moments, three cards over it, and the Kem Kem rivers from above three ways. A screen the build does not have (the diorama, before 21 Dec) is
+// moments (the first being the screen it opens on), three cards over it, and the Kem Kem rivers from above three ways. A screen the build does not have (the diorama, before 21 Dec) is
 // left out and said so.
 //   The judge: there is no model key in the cloud sessions, and the book asks for a judge that did not build the work, so the judge is a session
 // or a person given only the pictures and the rubric. A run writes judge-todo.json in its folder (each screen's picture, what it is, its
@@ -28,13 +28,13 @@ export const RUBRIC = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/look/rub
 export const DEVICES = { desktop: { viewport: { width: 1400, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } };
 // the fixed screens. kind says which checks are asked of it (rubric.json `applies`); `need` is what must be on the page for the picture to count
 export const SCREENS = [
-  { id: 'globe-today', kind: 'globe', what: 'the first screen a new visitor sees: the living globe, today', go: '', cold: true },
+  { id: 'globe-first', kind: 'globe', what: 'the first screen a new visitor sees: the living globe as it opens, 66 million years ago, when the asteroid struck', go: '', cold: true },
   { id: 'globe-jurassic', kind: 'globe', what: 'the living globe 150 million years ago (the Jurassic)', go: '#/globe3d/150' },
-  { id: 'globe-asteroid', kind: 'globe', what: 'the living globe 66 million years ago, when the asteroid struck', go: '#/globe3d/66' },
+  { id: 'globe-today', kind: 'globe', what: 'the living globe today', go: '#/globe3d/0' },
   { id: 'globe-iceage', kind: 'globe', what: 'the living globe 20,000 years ago, at the peak of the last ice age', go: '#/globe3d/0.02' },
   { id: 'then-card', kind: 'card', what: '“The Earth, then” opened 150 million years ago: the moment in words and figures', go: '#/globe3d/150?open=then', need: '.g3-then' },
   { id: 'animal-card', kind: 'card', what: 'an animal’s card (Stegosaurus) 150 million years ago', go: '#/globe3d/150?open=life:stegosaurus', need: '.lf-card' },
-  { id: 'place-card', kind: 'card', what: 'a tap on the land 150 million years ago: the place card', go: '#/globe3d/150', tap: [25, 0], need: '.g3-info dl' },
+  { id: 'place-card', kind: 'card', what: 'a tap on the land 150 million years ago: the place card', go: '#/globe3d/150', tap: true, need: '.g3-info dl' },
   { id: 'diorama', kind: 'diorama', what: 'the Kem Kem rivers of Morocco about 100 to 95 million years ago, from above, as the view opens', go: '#/diorama/kemkem', dio: 'open' },
   { id: 'diorama-card', kind: 'diorama', what: 'the same view with an animal’s card open (Spinosaurus)', go: '#/diorama/kemkem', dio: 'card', need: '.dio-card' },
   { id: 'diorama-sure', kind: 'diorama', what: 'the same view with “How sure are we?” open', go: '#/diorama/kemkem', dio: 'sure', need: '.dio-sure' },
@@ -61,11 +61,12 @@ async function shoot(b, url, dev, sc) {
     } else {
       await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 300000 });
       if (!sc.cold) await p.keyboard.press('Shift');   // (any key sends the first visit's opener away: only the first screen is judged with it)
-      if (sc.tap) { await p.evaluate(([la, lo]) => { const g = window.__globe3d; g.view(la, lo, g.fitDist() || g.dist()); }, sc.tap); await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(400);
-        await p.evaluate(() => { const cv = document.querySelector('canvas.g3-canvas'), c = cv.getBoundingClientRect(), l = window.__globe3d.light(), d = cv.height / c.height; window.__globe3d.tapAt((l.box[0] + l.box[2]) / 2 / d, c.height - (l.box[1] + l.box[3]) / 2 / d); }); }
+      // (the tap: the land most nearly under the eye, as the globe's own hook finds it — the middle of the disc at 150 million years ago is sea)
+      if (sc.tap) { await p.evaluate(() => window.__globe3d.bench(3)); await p.waitForTimeout(400);
+        const at = await p.evaluate(() => { const q = window.__globe3d.landPoint(); if (q) window.__globe3d.tapAt(q[0], q[1]); return q; }); if (!at) return miss('no land in view to tap'); }
       await p.waitForTimeout(1200); await p.waitForFunction(() => window.__globe3d.ready(), null, { timeout: 300000 }); await p.evaluate(() => window.__globe3d.bench && window.__globe3d.bench(2));
     }
-    if (sc.need && !await p.waitForSelector(sc.need, { state: 'visible', timeout: 20000 }).then(() => true, () => false)) return miss('this build does not open it (' + sc.need + ')');
+    if (sc.need && !await p.waitForSelector(sc.need, { state: 'visible', timeout: 20000 }).then(() => true, () => false)) { await p.screenshot({ path: file.replace(/\.png$/, '.missing.png') }).catch(() => {}); return miss('this build does not open it (' + sc.need + ')'); }
     await p.waitForTimeout(700); await p.screenshot({ path: file });
     const words = await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim().slice(0, 4000));
     await ctx.close(); return { file, words, errors: errs };
