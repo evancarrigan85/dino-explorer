@@ -2199,7 +2199,7 @@ export function Globe3D() {
       const m = A.text ? marks.find(k => k.text === A.text) : null;
       if (m && !A.view) { touched.v = true; controls.autoRotate = false; 
         // (a famous place's card fills most of a phone, so the Earth is turned until the place stands in the strip above it, not under it)
-        const lean = el.clientWidth <= 760 && A.pick && 'place' in A.pick && siteById(A.pick.place.id) ? -0.5 : 0.08;
+        const lean = el.clientWidth <= 760 && A.pick && 'place' in A.pick && siteById(A.pick.place.id) ? -0.3 : 0.08;
         turn = { a: camera.position.clone().normalize(), b: m.p.clone().normalize().add(new THREE.Vector3(0, lean, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1400, d: camera.position.length() }; kick(1500); }
       if (A.pick) setPick(A.pick); };
     const aimAt = (A: Aim) => { aimNext = A; if (cur && !busy && Math.abs(cur.t - A.t) <= Math.max(1e-7, A.t * 1e-4)) doAim(); };

@@ -186,6 +186,7 @@ export function WebView({ web, webs, all, t, sel, onWeb, onPick, onTime, onBack,
           return <li key={n.k} className={n.k === focus ? 'on' : ''}>
             <div className="wl-head">{o ? <Sil x={o} size={24} /> : <span className="wl-e" aria-hidden="true">{n.e}</span>}
               {o ? <button className="link wl-n" onClick={() => onPick(o)}>{n.n}</button> : <b className="wl-n">{n.n}</b>}{o && !alive(o, t) && inTime && <small> · not at this moment</small>}</div>
+            {web.site && !(ate.length + by.length) && <p className="g3-note">Not known: too little has been found to say what it ate, or what ate it.</p>}
             {ate.length + by.length > 0 && <ul className="lf-meals in">{ate.map((l, j) => <MealLine key={'a' + j} web={web} l={l} mine={n.k} all={all} onPick={onPick} />)}{by.map((l, j) => <MealLine key={'b' + j} web={web} l={l} mine={n.k} all={all} onPick={onPick} />)}</ul>}
           </li>; })}</ul></section>; })}
     {web.unknown && <p className="wb-unknown"><b>Not known:</b> {web.unknown}</p>}

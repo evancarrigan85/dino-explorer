@@ -146,7 +146,8 @@ function cutout(p: Plan, f: Fig) {
   if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
     c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
     c.strokeStyle = 'rgba(223,233,232,' + (0.55 + 0.25 * q).toFixed(3) + ')'; c.lineWidth = 1.3; c.beginPath();
-    for (const e of [-0.22, -0.06, 0.12, 0.3]) { const x = f.sx + e * S * dir, l = (0.03 + 0.012 * q) * S; c.moveTo(x - l, f.sy + 1.5); c.lineTo(x + l, f.sy + 1.5); } c.stroke(); }
+    // (short curls of different lengths: four even dashes had read as a road marking, the judges, 21 Dec 2026)
+    for (const [e, m] of [[-0.24, 0.6], [-0.05, 1.25], [0.11, 0.75], [0.27, 1]]) { const x = f.sx + e * S * dir, l = (0.034 + 0.012 * q) * S * m; c.moveTo(x - l, f.sy + 0.6); c.quadraticCurveTo(x, f.sy + 1 + 0.03 * S, x + l, f.sy + 0.6); } c.stroke(); }
 }
 
 // an outline round a row of screen points [x, y, half width]

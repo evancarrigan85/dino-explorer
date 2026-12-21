@@ -1269,7 +1269,7 @@ button.lf-you-b:focus-visible { outline: none; }
 .wb-level { position: absolute; left: 6px; margin-top: 5px; padding: 1px 4px; border-radius: 4px; background: rgba(11, 17, 26, 0.84); font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(242, 234, 216, 0.6); pointer-events: none; }
 /* a name stands on its disc, on a plate of the card's own ground, so a line passes behind it */
 .wb-name { position: absolute; transform: translateX(-50%); display: flex; justify-content: center; text-align: center; cursor: pointer; pointer-events: none; }
-.wb-name i { pointer-events: auto; font: normal 12px/1.12 system-ui, sans-serif; color: rgba(242, 234, 216, 0.92); background: rgba(11, 17, 26, 0.84); border-radius: 4px; padding: 1px 3px; overflow-wrap: anywhere; }
+.wb-name i { pointer-events: auto; font: normal 12px/1.12 system-ui, sans-serif; color: rgba(242, 234, 216, 0.92); background: rgba(11, 17, 26, 0.84); border-radius: 4px; padding: 1px 3px; }
 .wb-name.on i { color: #f3d79c; font-weight: 600; } .wb-name.off, .wb-node.off { opacity: 0.32; }
 .wb svg path { fill: none; stroke-width: 1.6; }
 .wb svg path.found { stroke: #f3a45c; } .wb svg path.likely { stroke: rgba(160, 188, 226, 0.75); stroke-dasharray: 4 3; }
@@ -1342,7 +1342,7 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .g3-info .ss-known small { font-size: 13px; }
 .g3-pick .ss p { margin-top: 0; }
 @media (max-width: 760px) {
-  .g3.carded .g3-right:has(.ss), .g3.carded .g3-right:has(.g3-info .ss) { max-height: 76%; }
+  .g3.carded .g3-right:has(.ss), .g3.carded .g3-right:has(.g3-info .ss) { max-height: 65%; }
   .g3-info:has(.ss) { padding: 14px 18px 8px; }
   .g3-info:has(.ss) .x { min-width: 44px; min-height: 44px; right: 4px; top: 3px; }
 }

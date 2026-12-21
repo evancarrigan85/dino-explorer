@@ -13398,5 +13398,24 @@
 ],
 "first": "",
 "title_expected": "High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem"
+},
+"hassler2018": {
+"doi": "10.1098/rspb.2018.0197",
+"title": "Calcium isotopes offer clues on resource partitioning among Cretaceous predatory dinosaurs",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2018,
+"authors": [
+"Hassler",
+"Martin",
+"Amiot",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:kemkem",
+"z:kemkem"
+],
+"first": "",
+"title_expected": "Calcium isotopes offer clues on resource partitioning among Cretaceous predatory dinosaurs"
 }
 }
