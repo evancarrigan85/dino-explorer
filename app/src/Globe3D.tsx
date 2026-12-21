@@ -1691,7 +1691,8 @@ export function Globe3D() {
       ref: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], at: new Float64Array(6), full: 0, light: 0, skip: 0 };
     const seen = (m: Mark, on: boolean) => { if (m.vis !== on) { m.vis = on; m.st.visibility = on ? 'visible' : 'hidden'; } };
     // (a name fades in over a narrow band at the rim, so it is readable or not there: a wide band left a ring of grey half-names)
-    const stand = (m: Mark, facing: number, x0: number, y0: number) => { const op = Math.round(Math.min(1, (facing - 0.15) / 0.08) * 20), tx = Math.round(x0), ty = Math.round(y0);
+    const opOf = (facing: number) => Math.round(Math.min(1, (facing - 0.15) / 0.08) * 20);   // (a mark's opacity, in twentieths)
+    const stand = (m: Mark, facing: number, x0: number, y0: number) => { const op = opOf(facing), tx = Math.round(x0), ty = Math.round(y0);
       if (m.op !== op) { m.op = op; m.st.opacity = String(op / 20); }
       if (m.tx !== tx || m.ty !== ty) { m.tx = tx; m.ty = ty; m.st.transform = `translate(${tx}px, ${ty}px)`; } };
     const MV = new THREE.Vector3(), MN = new THREE.Vector3(), MQ = new THREE.Vector3();
@@ -1759,20 +1760,38 @@ export function Globe3D() {
         // (a pin or a dot lies wholly on the Earth, or is not drawn: at the rim half of it hung over the stars)
         const edge = dotted ? R - (m.life ? 12 : 7) - Math.hypot(x - ecx, y - ecy) : 9;
         if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) return no();
+        // (at rest a mark is whole or not there: one caught in the fade's narrow band at the rim stood as a grey ghost that could be neither read
+        //  nor ignored, “Siberian Traps” faint over the stars in the plain view of 252 Ma, found by the look eval, 21 Dec 2026; while the Earth
+        //  turns a mark still fades through the band, and the pass that follows the turn settles it one way or the other)
+        const fo = dotted ? Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)) : facing;
+        if (!moving && opOf(fo) < 10) return no();
         const rim = dotted && facing < 0.5, own = m.kind === 'place' || m.kind === 'belief' || m.kind === 'work' || m.kind === 'route' || m.kind === 'empire';
         let x0 = dotted ? xa : x - m.w / 2, bx = box(x0, y0, m.w, m.h), nb: [number, number, number, number] | null = null, flip = false, cv = 0,
           bare = dotted && (!(chosen || wantsName(m, R)) || (rim && !own && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)));
         // (an eruption or impact keeps its name even at the rim: every glow on the map is named on the map, CLAUDE.md rule 5; the share eval
         //  found the Karoo-Ferrar's orange dot unnamed at the edge of the Earth)
-        if (dotted && !bare && rim && (own || m.kind === 'spark')) {
-          const left = x > ecx, xs = left ? x - m.w + 7 : xa;
-          if (onEarth(xs, y0, m.w, m.h, ecx, ecy, R - 1)) { if (left) { x0 = xs; bx = box(x0, y0, m.w, m.h); flip = true; } }
-          else if (own && !chosen) return no(); }
-        if (dotted && !bare && hit(bx)) {
+        const fits = (xs: number) => onEarth(xs, y0, m.w, m.h, ecx, ecy, R - 1), xl = x - m.w + 7;
+        if (dotted && !bare && rim && own) {
+          const left = x > ecx, xs = left ? xl : xa;
+          if (fits(xs)) { if (left) { x0 = xs; bx = box(x0, y0, m.w, m.h); flip = true; } }
+          else if (!chosen) return no(); }
+        // (an eruption's or impact's name lies wholly on the Earth, wherever its dot is: beside the dot, towards the Earth's middle first when the
+        //  dot is at the rim, else on its other side, else under the dot or over it; with no such place the mark waits, dot and name together,
+        //  until the Earth has turned: no glow without its name, CLAUDE.md rule 5. A name can cross the Earth's edge from well inside the rim:
+        //  on a phone's Earth, 170 px in radius, a dot a tenth of the way in is 17 px from the edge)
+        if (dotted && !bare && m.kind === 'spark') {
+          const first = rim && x > ecx ? xl : xa, second = first === xa ? xl : xa, to = (xs: number) => { if (xs === xl) { x0 = xl; bx = box(x0, y0, m.w, m.h); flip = true; } };
+          if (fits(first)) to(first);
+          else if (fits(second) && !hit(box(second, y0, m.w, m.h))) to(second);
+          else { const tw = m.tw || 0, db = box(xa, y0, m.dw || 14, m.h);
+            if (tw && !hit(db)) for (const v of [1, 2]) { const ny = v === 1 ? y + UNDER : y - UNDER - 12, c = box(x - tw / 2, ny, tw, 12);
+              if (!hit(c) && c[3] <= cardTop && onEarth(c[0], c[1], c[2] - c[0], c[3] - c[1], ecx, ecy, R - 1)) { cv = v; nb = c; bx = db; break; } }
+            if (!cv && !chosen) return no(); } }
+        if (dotted && !bare && !cv && hit(bx)) {
           // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem);
           // with neither side free, under its dot or over it (a faith, a great work, a route, a painting, an eruption or impact: the Great
           // Pyramid beside Alexandria and the gods of Egypt); with no room at all, its dot alone
-          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(x - m.w + 7, y0, m.w, m.h))) { x0 = x - m.w + 7; bx = box(x0, y0, m.w, m.h); flip = true; }
+          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(xl, y0, m.w, m.h)) && (m.kind !== 'spark' || fits(xl))) { x0 = xl; bx = box(x0, y0, m.w, m.h); flip = true; }
           else { const tw = m.tw || 0, db = box(xa, y0, m.dw || 14, m.h);
             if (tw && !rim && (own || m.kind === 'spark') && m.kind !== 'empire' && !hit(db)) for (const v of [1, 2]) { const ny = v === 1 ? y + UNDER : y - UNDER - 12, c = box(x - tw / 2, ny, tw, 12);
               if (!hit(c) && c[3] <= cardTop && onEarth(c[0], c[1], c[2] - c[0], c[3] - c[1], ecx, ecy, R - 1)) { cv = v; nb = c; bx = db; break; } }
@@ -1786,7 +1805,7 @@ export function Globe3D() {
         if (m.cv !== cv) { m.el.classList.toggle('under', cv === 1); m.el.classList.toggle('over', cv === 2); m.cv = cv; }
         if (m.life || m.kind === 'city') { if (m.cn === bare) { m.cn = !bare; m.el.classList.toggle('named', !bare); } }
         else if (dotted && m.cb !== bare) { m.cb = bare; m.el.classList.toggle('bare', bare); }
-        boxes.push(bx); if (nb) boxes.push(nb); seen(m, true); m.p = P; m.dx = x0 - x; stand(m, dotted ? Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)) : facing, x0, y0);
+        boxes.push(bx); if (nb) boxes.push(nb); seen(m, true); m.p = P; m.dx = x0 - x; stand(m, moving ? fo : 1, x0, y0);
         return true; };
       for (const m of mine.length ? [...mine, ...marks.filter(m => !mine.includes(m))] : marks) {
         const on = m.kind === 'town' || m.kind === 'spread' || (m.kind === 'life' ? L.life : m.kind === 'empire' ? L.empires : m.kind === 'city' ? L.cities : m.kind === 'belief' ? L.beliefs
@@ -2218,7 +2237,7 @@ export function Globe3D() {
             if (m.cv) { const n = (m.el.lastElementChild as HTMLElement).getBoundingClientRect(); nb = [n.left - r0.left, n.top - r0.top, n.right - r0.left, n.bottom - r0.top];
               bb = { left: Math.min(bb.left, n.left), top: Math.min(bb.top, n.top), right: Math.max(bb.right, n.right), bottom: Math.max(bb.bottom, n.bottom) } as DOMRect; }
             // (side: 0 its name beside its dot, 1 under it, 2 over it, then `dot` and `nb` are the two boxes; moved: it stands at another place of its own course or land)
-            return { kind: m.kind, text: m.text, lk: m.lk ? m.lk.split(':').slice(0, 2).join(':') : null, dotted: !!(m.pick || m.life), life: m.life ? m.life.id : null, side: m.cv, moved: m.p !== m.p0, dot, nb,
+            return { kind: m.kind, text: m.text, lk: m.lk ? m.lk.split(':').slice(0, 2).join(':') : null, dotted: !!(m.pick || m.life), life: m.life ? m.life.id : null, side: m.cv, moved: m.p !== m.p0, dot, nb, op: +(m.el.style.opacity || 1),
               named: m.life || m.kind === 'city' ? m.el.classList.contains('named') : !m.el.classList.contains('bare'), flip: m.el.classList.contains('flip'),
               f: +m.p.clone().normalize().dot(camera.position.clone().sub(m.p).normalize()).toFixed(3), x: (q.x + 1) / 2 * w, y: (1 - q.y) / 2 * h, box: [bb.left - r0.left, bb.top - r0.top, bb.right - r0.left, bb.bottom - r0.top], mono: m.el.querySelector('i.mono')?.textContent ?? null }; }) }; },
       // animals together (GlobeTogether.tsx): for a card (the open one, or by id), who it was found with, its lines in the food webs, where its

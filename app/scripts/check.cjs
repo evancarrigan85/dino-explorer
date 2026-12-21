@@ -2650,6 +2650,20 @@ srv.listen(0, '127.0.0.1', async () => {
         for (const [la, lo] of views) { const S = await p.evaluate(([a, o]) => { const g = window.__globe3d; g.view(a, o, g.fitDist()); return g.shown(); }, [la, lo]), F = faults(S);
           if (F.bare.length || F.off.length || F.hang.length || F.lone.length) bad.push(h + ' @' + la + ',' + lo + ' ' + JSON.stringify(F)); } }
       ok(dev + ': turned to ten other views (recorded history and the Jurassic) the same holds: no symbol without its name, no pin or name of theirs off the Earth, no line without its mark', !bad.length, bad.slice(0, 3).join(' | ')); }
+    // --- at rest a mark is whole or not there; an eruption's or impact's name lies on the Earth ---
+    // (the look eval, 21 Dec 2026: in the plain view of 252 million years ago “Siberian Traps” stood at a tenth of its ink at the Earth's rim, its
+    //  name out over the stars: a mark caught in the narrow band where names fade in could be neither read nor ignored. At rest a mark is now whole
+    //  or not there; an eruption or impact at the rim is lettered wholly on the Earth, beside, under or over its dot, or waits until the Earth turns)
+    { const bad = [], traps = [], corners = b => [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]];
+      const hangS = S => S.list.filter(m => m.kind === 'spark' && m.named && S.chosen !== 'spark:' + m.text && (m.side ? [m.dot, m.nb] : [m.box]).some(b => corners(b).some(([x, y]) => Math.hypot(x - S.cx, y - S.cy) > S.R + 6))).map(m => m.text);
+      const ring = la => [0, 60, 120, 180, -120, -60].map(lo => [la, lo]);
+      for (const [h, views] of [['252', [null, ...ring(55), ...ring(20)]], ['66', [null, [20, -90], [0, 60], [-20, 75], [40, 0]]], ['0', [null, [30, 90], [-30, -60]]]]) { if (!await go(h)) { bad.push(h + ': not ready'); continue; }
+        for (const v of views) { const S = await p.evaluate(v => { const g = window.__globe3d; if (v) g.view(v[0], v[1], g.fitDist()); return g.shown(); }, v);
+          const ghost = S.list.filter(m => !(m.op >= 1)).map(m => m.kind + ':' + m.text + ' at ' + m.op), hang = hangS(S);
+          if (ghost.length || hang.length) bad.push(h + ' @' + (v ? v.join(',') : 'plain') + ' ' + JSON.stringify({ ghost, hang }));
+          if (h === '252' && S.list.some(m => m.kind === 'spark' && m.text === 'Siberian Traps' && m.named && m.op >= 1)) traps.push(v ? v.join(',') : 'plain'); } }
+      ok(dev + ': at rest every mark is whole or not there (none half faded at the rim) and no eruption’s or impact’s name hangs off the Earth, in twenty-one views of three moments; turned to face them, the Siberian Traps are drawn whole and named',
+        !bad.length && traps.length > 0, JSON.stringify({ bad: bad.slice(0, 3), traps })); }
     // --- a name finds room: the other places of a course or a land, and under or over a crowded dot ---
     // (with “no symbol without its name” alone, a road, a wall, a route or an empire whose name found its one place taken was not drawn at all:
     //  close over the Mediterranean in 117 CE the Roman Empire stood unnamed beside Vesuvius and the roads of Rome and the Great Wall were
