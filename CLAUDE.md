@@ -707,11 +707,14 @@ builds, passes the checks and has been looked at.
   tenth of its ink at the Earth's rim, its name out over the stars; a mark caught in the narrow band where names fade in could be neither read
   nor ignored): in a full names pass with nothing moving (`!moving` in `placeMarks`), a mark under half its ink (`opOf` < 10 twentieths, from
   how far it faces the reader and how near its dot is to the Earth's edge) is not placed, and every other is drawn whole; while the Earth turns
-  a mark still fades through the band, and the pass that follows the turn settles it. **An eruption's or impact's name lies wholly on the
-  Earth in any view** (a name can cross the edge from well inside the rim: on a phone's Earth a dot a tenth of the way in is 17 px from it):
-  beside its dot, towards the Earth's middle first at the rim, else on its other side, else under or over it; with no such place the mark
-  waits, dot and name together, until the Earth has turned (rule 5: no glow without its name). `shown()` gives each mark's `op`; the check
-  holds both in twenty-one views of three moments on both devices.
+  a mark still fades through the band, and the pass that follows the turn settles it (a full pass made while moving still owes the one at
+  rest, `MK.part = moving`; a frame a hook forces is placed as at rest). **Every name beside a dot lies wholly on the Earth in any view**
+  (a name can cross the edge from well inside the rim: on a phone's Earth a dot a tenth of the way in is 17 px from it; on a desktop's Today
+  “The International Space Station”, its dot in Kazakhstan, ran out over the stars): beside its dot, towards the Earth's middle first at the
+  rim, else on its other side (`fits`, `onEarth`), else under or over it (a painting, faith, great work, route, eruption or impact); with no
+  such place an eruption or impact waits, dot and name together, until the Earth has turned (rule 5: no glow without its name), and any
+  other name steps back to its dot, which a touch names. The open card's own mark, the town and the chosen animal keep their names.
+  `shown()` gives each mark's `op`; the check holds both rules in twenty-one views of three moments on both devices.
   **Three faults of the drawing itself**, each with its check there: the **wash of the sea at times** ended on one point of its canvas, so it
   stood as straight-edged blocks: the engine now eases it to about a degree before masking it by land (`REACH_SOFT` 360 in `globeCoastJob`:
   halved down and drawn back, no `ctx.filter`, which Safari lacks), and the shader lets its drawn edge wander with the painted grain (`rw`;
