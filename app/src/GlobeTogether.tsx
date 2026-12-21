@@ -125,8 +125,11 @@ const linesOf = (name: string, box: number) => { const w = box - PLATE, gap = te
 export function place(web: Web): Lay {
   const pos: Record<string, Spot> = {}, bands: Lay['bands'] = []; let y = 0;
   for (const tier of [3, 2, 1, 0]) { const all = web.nodes.filter(n => n.tier === tier); if (!all.length) continue;
-    const top = y, half = Math.ceil(all.length / 2), rows = all.length <= PER ? [all] : [all.slice(0, half), all.slice(half)]; y += HEAD;
-    rows.forEach((row, ri) => { const even = rows.length > 1 && rows[0].length === rows[1].length, shift = even ? (ri ? 20 : -20) : 0, slot = DW / row.length, w = slot - 6 - Math.abs(shift) * 2;
+    // (one row, or two past three names, and one more whenever a word would not fit its place whole: “Carcharodontosaur-us” broke, 21 Dec 2026)
+    const top = y, cut = (r: number) => { const per = Math.ceil(all.length / r); return Array.from({ length: Math.ceil(all.length / per) }, (_, i) => all.slice(i * per, (i + 1) * per)); };
+    const roomFor = (r: number) => cut(r).every(row => row.every(n => n.n.split(' ').every(q => textW(q) * 1.03 + PLATE <= DW / row.length - 6)));
+    let nr = all.length <= PER ? 1 : 2; while (nr < all.length && !roomFor(nr)) nr++; const rows = cut(nr); y += HEAD;
+    rows.forEach((row, ri) => { const slot = DW / row.length, even = rows.length === 2 && rows[0].length === rows[1].length, long = Math.max(...row.flatMap(n => n.n.split(' ').map(q => textW(q) * 1.03 + PLATE))), shift = even ? Math.max(0, Math.min(20, (slot - 6 - long) / 2)) * (ri ? 1 : -1) : 0, w = slot - 6 - Math.abs(shift) * 2;
       const lines = Math.max(...row.map(n => linesOf(n.n, w)));
       row.forEach((n, i) => { pos[n.k] = { x: slot * (i + 0.5) + shift, y: y + lines * LINE + 3 + DISC, w }; });
       y += lines * LINE + 3 + DISC * 2 + GAP; });

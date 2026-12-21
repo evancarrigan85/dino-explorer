@@ -10,6 +10,7 @@
 // Nothing here uses chance: the same clock gives the same picture (the checks fix the clock with __diorama.set).
 import { useEffect, useRef, useState } from 'react';
 import { lay, fit, pose, type Scene, type Cast, type Part, type Status } from './diorama/scene';
+import { duneAt } from './diorama/lands';
 import { paint, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { loadCuts, isCut, seenThrough } from './diorama/figures';
 import { Badge } from './Evidence';
@@ -68,8 +69,9 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     tapRef.current = (sx, sy) => { const [x, y] = toScene(view, sx, sy), t = clock(); let best: Cast | null = null, bd = Infinity;
       for (const w of W) { const [ax, ay, r] = seen(view, w, pose(w, t)), d = Math.hypot(ax - sx, ay - sy); if (d < r && d < bd) { bd = d; best = w.c; } }   // (an animal is tapped where it is seen: it stands up the page from its place on the ground)
       if (best) { setPick({ kind: 'animal', c: best }); return; }
-      const near = (pts: number[][], r: number) => pts.some(p => Math.hypot(p[0] - x, p[1] - y) < r), k = L.kind(x, y), edge = k === 'east' || k === 'west' ? L.near(x, y).d - L.near(x, y).half : 99;
-      const g = near(L.trees, 9) ? ground('conifers') : near(L.logs, 9) ? ground('logs') : edge < 5 ? ground('edge-plants') : ground(k === 'water' ? 'river' : k === 'bar' ? 'pointbar' : k === 'sandbank' ? 'sandbank' : k + '-bank');
+      const near = (pts: number[][], r: number) => pts.some(p => Math.hypot(p[0] - x, p[1] - y) < r), k = L.kind(x, y);
+      const tree = L.trees.find(q => Math.hypot(q.x - x, q.y - y) < Math.min(9, q.crown)), steep = L.dune && duneAt(L, x, y).f > 0.76 ? ground('steep-sides') : null;
+      const g = tree ? ground(tree.part) : near(L.logs, 9) ? ground('logs') : k !== 'water' && L.at(x, y).shore < 5 && ground('edge-plants') ? ground('edge-plants') : steep ? steep : ground(k === 'water' ? L.poolAt(x, y) || 'river' : k === 'bar' ? 'pointbar' : k === 'sandbank' ? 'sandbank' : k + '-bank') || ground('floor');
       setPick(g ? { kind: 'ground', p: g } : null); if (still || fixed != null) frame(); };
     // The hand. A press let go within SLOP px of where it began is a tap (it names what is under it); moved further it drags the picture;
     // two fingers pinch about the point between them; the wheel zooms about the pointer; a double tap comes closer. Keys: arrows, + and −.
@@ -95,7 +97,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       ready: () => drawn > 0 && whole && cuts >= 0, whole: () => whole, cuts: () => cuts, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
       cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
-      seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, trees: () => L.trees.map(tr => [tr[0], tr[1]]), pixels: (x: number, y: number, w: number, h: number) => { const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
+      seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, trees: () => L.trees.map(tr => [tr.x, tr.y]), pixels: (x: number, y: number, w: number, h: number) => { const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       hash: () => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
     };

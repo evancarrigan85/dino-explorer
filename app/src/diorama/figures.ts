@@ -116,9 +116,9 @@ function makeCut(img: HTMLImageElement, tone: string, seed: number): Cut | null 
   return { w, h, x0, x1, y0, y1, body, dark };
 }
 // Make ready the outlines of a scene's animals that stand (the others are drawn in code). The answer is how many are ready.
-export function loadCuts(cast: { sil?: string | null; plan?: string; zone: string }[]): Promise<number> {
+export function loadCuts(cast: { sil?: string | null; plan?: string; tone?: string; zone: string }[]): Promise<number> {
   return Promise.all(cast.map((c, i) => { const key = c.sil, plan = planOf(c); if (!key || !stands(plan)) return Promise.resolve(false); if (CUTS.has(key)) return Promise.resolve(true);
-    return new Promise<boolean>(res => { const img = new Image(); img.onload = () => { const cut = makeCut(img, plan.tone, i * 13 + 3); if (cut) CUTS.set(key, cut); res(!!cut); }; img.onerror = () => res(false); img.src = key; }); })).then(a => a.filter(Boolean).length);
+    return new Promise<boolean>(res => { const img = new Image(); img.onload = () => { const cut = makeCut(img, c.tone || plan.tone, i * 13 + 3); if (cut) CUTS.set(key, cut); res(!!cut); }; img.onerror = () => res(false); img.src = key; }); })).then(a => a.filter(Boolean).length);
 }
 // How a cut-out lies on the screen: `k`, screen pixels to one of the outline's own; `xs`, its scale across, below 0 when turned over
 // (as an animal turns to walk up or down the page its cut-out narrows, turns over and widens again, as a card figure would); the

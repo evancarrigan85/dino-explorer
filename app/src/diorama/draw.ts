@@ -13,6 +13,7 @@
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
+import { SAND, palOf, vn, ground, standing, ORDER, type Pal } from './lands';
 import { figure, shadow, spot, planOf, cutOf, UP, ACCENT, type Fig } from './figures';
 
 // CSS pixels; pixels a metre; the scene's point at the screen's middle; and `rot`, how far north is turned clockwise from straight up
@@ -27,14 +28,8 @@ export const toScreen = (v: View, x: number, y: number): [number, number] => { c
 export const toScene = (v: View, sx: number, sy: number): [number, number] => { const X = (sx - v.w / 2) / v.ppm, Y = (sy - v.h / 2) / v.ppm, c = Math.cos(v.rot), s = Math.sin(v.rot); return [v.cx + X * c + Y * s, v.cy + X * s - Y * c]; };
 
 // The colours: sand, water, plants. Matte and few; the bright one (figures.ts ACCENT) is kept for the animals.
-export const PAL = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', pebble: '#857660',
-  deep: '#15314b', water2: '#1e4668', shallow: '#2b6079', fleck: '#dfe9e8', green: '#4a7040', green2: '#7c9c52', pine: '#2c4f36', pine2: '#3f6e42', pine3: '#6d9550', trunk: '#6b5a48', log: '#a98b65', log2: '#7c6348',
-  shadow: 'rgba(20,24,46,.2)' };
+// Each land has its own (lands.ts).
 const TILE = 256, CELL = 6, PAD = 14, TAU = Math.PI * 2;
-
-// smooth noise from the fixed scramble: the same place gives the same value
-const vn = (x: number, y: number, s: number) => { const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
-  return (hash(xi, yi, s) * (1 - a) + hash(xi + 1, yi, s) * a) * (1 - b) + (hash(xi, yi + 1, s) * (1 - a) + hash(xi + 1, yi + 1, s) * a) * b; };
 
 interface Kept { cv: HTMLCanvasElement; use: number }
 const tiles = new Map<string, Kept>(); let tilesOf: Lay | null = null, tick = 0;
@@ -42,13 +37,14 @@ const levelOf = (ppm: number) => Math.round(Math.log2(ppm) * 2), ppmOf = (lv: nu
 
 // One tile of the ground at one of the fixed scales: flat grounds first, then the strokes, one colour at a time.
 function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: number): HTMLCanvasElement {
-  const ppm = ppmOf(lv), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(TILE * dpr);
+  const PAL = palOf(L), ppm = ppmOf(lv), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(TILE * dpr);
   const c = cv.getContext('2d')!; c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const X0 = ix * TILE, Y0 = iy * TILE, cr = Math.cos(rot), sr = Math.sin(rot);   // the tile's corner in this scale's own pixels: X across the page, Y down it, the plan turned by `rot`
   const path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const x = (p[0] * cr + p[1] * sr) * ppm - X0, y = (p[0] * sr - p[1] * cr) * ppm - Y0; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   c.fillStyle = PAL.sand; c.fillRect(0, 0, TILE, TILE);
   path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
   for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL.sand; c.fill(); }
+  for (const b of L.pools) { path(b); c.fillStyle = PAL.deep; c.fill(); }
   // (the island's upstream end, where the scene puts its gravel)
   let bcx = 0, bcy = 0, blen = 1; if (L.bank.length) { for (const p of L.bank) { bcx += p[0]; bcy += p[1]; } bcx /= L.bank.length; bcy /= L.bank.length; blen = Math.max(...L.bank.map(p => Math.hypot(p[0] - bcx, p[1] - bcy))); }
   const B: Record<string, number[]> = {}, put = (col: string, x: number, y: number, a: number, len: number) => { const dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2; (B[col] ||= []).push(x - dx, y - dy, x + dx, y + dy); };
@@ -56,6 +52,7 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
   for (let gy = h0; gy <= h1; gy++) for (let gx = g0; gx <= g1; gx++) for (let k = 0; k < 2; k++) {
     const X = (gx + hash(gx, gy, sd + k)) * CELL, Y = (gy + hash(gx, gy, sd + k + 2)) * CELL, x = (X * cr + Y * sr) / ppm, y = (X * sr - Y * cr) / ppm, s = L.at(x, y), r = hash(gx, gy, sd + k + 4), q = hash(gx, gy, sd + k + 6), sx = X - X0, sy = Y - Y0;
     const flow = Math.atan2(s.fx * sr - s.fy * cr, s.fx * cr + s.fy * sr);   // the current's direction on the screen
+    if (PAL !== SAND) { ground(L, PAL, { x, y, X: sx, Y: sy, s, r, q, k, gx, gy, sd, ppm, flow, turn: a => Math.atan2(Math.cos(a) * sr - Math.sin(a) * cr, Math.cos(a) * cr + Math.sin(a) * sr), put }); continue; }
     if (s.k === 'water') { const rim = s.shore > -7;
       if (k === 0) { if (r < (rim ? 0.62 : 0.36)) put(rim && q < 0.6 ? PAL.shallow : PAL.water2, sx, sy, flow + (q - 0.5) * 0.5, 7 + 5 * r * 2); }
       else if (r < (s.shore > -4 ? 0.14 : 0.05)) put(PAL.fleck, sx, sy, flow + (q - 0.5) * 0.9, 2.2 + 3 * q);
@@ -75,7 +72,7 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
     put(v < 0.37 ? PAL.sand3 : v > 0.62 ? PAL.sand2 : PAL.sand1, sx, sy, a, 7 + 4 * q);
   }
   c.lineCap = 'round';
-  for (const [col, w] of [[PAL.water2, 1.6], [PAL.shallow, 1.6], [PAL.fleck, 1.3], [PAL.sand3, 2], [PAL.sand1, 2], [PAL.sand2, 2], [PAL.wet, 2], [PAL.rust, 2], [PAL.pebble, 2.2], [PAL.green, 1.9], [PAL.green2, 1.7]] as [string, number][]) {
+  for (const [col, w] of PAL === SAND ? [[PAL.water2, 1.6], [PAL.shallow, 1.6], [PAL.fleck, 1.3], [PAL.sand3, 2], [PAL.sand1, 2], [PAL.sand2, 2], [PAL.wet, 2], [PAL.rust, 2], [PAL.pebble, 2.2], [PAL.green, 1.9], [PAL.green2, 1.7]] as [string, number][] : ORDER(PAL)) {
     const a = B[col]; if (!a) continue; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let i = 0; i < a.length; i += 4) { c.moveTo(a[i], a[i + 1]); c.lineTo(a[i + 2], a[i + 3]); } c.stroke(); }
   return cv;
 }
@@ -86,7 +83,7 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
 // that run out from the trunk, darker underneath and lighter on the side the light comes from, with a ragged edge of branch ends.
 // Nothing here is a smooth shape. The strokes are tied to the tree, so they stay put as the picture moves; their number goes by the
 // tree's size on the screen in steps of √2, as the ground's tiles do.
-function tree(c: CanvasRenderingContext2D, v: View, x: number, y: number, tall: number, crown: number, seed: number) {
+function tree(c: CanvasRenderingContext2D, PAL: Pal, v: View, x: number, y: number, tall: number, crown: number, seed: number) {
   const [bx, by] = toScreen(v, x, y), H = tall * v.ppm * UP, R = crown / 2 * v.ppm, N = 7, tw = Math.max(1.4, 0.62 * v.ppm), top = 0.42 * tw;
   if (bx + R + 4 < 0 || bx - R - 4 > v.w || by - H - 4 > v.h || by + R * 0.3 + 4 < 0) return;   // not in the picture
   const q = (r: number) => 2 ** (Math.round(Math.log2(Math.max(1, r)) * 2) / 2);                // a size, to the nearest step of √2
@@ -126,10 +123,12 @@ function tree(c: CanvasRenderingContext2D, v: View, x: number, y: number, tall: 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
+  const PAL = palOf(L);
   const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   // the flat grounds, under any tile not made yet
   c.fillStyle = PAL.sand; c.fillRect(0, 0, v.w, v.h); path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
   for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL.sand; c.fill(); }
+  for (const b of L.pools) { path(b); c.fillStyle = PAL.deep; c.fill(); }
   // the tiles
   const cr = Math.cos(v.rot), sr = Math.sin(v.rot), cxr = v.cx * cr + v.cy * sr, cyr = v.cx * sr - v.cy * cr;   // the view's middle on the turned plan
   const lv = levelOf(v.ppm), lp = ppmOf(lv), sc = v.ppm / lp, xa = (cxr - v.w / 2 / v.ppm) * lp, ya = (cyr - v.h / 2 / v.ppm) * lp, xb = xa + v.w / sc, yb = ya + v.h / sc;
@@ -151,14 +150,14 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
     c.globalAlpha = 1; }
 
   // what stands or moves: where each animal is now
-  const part = (id: string) => L.scene.ground.find(g => g.id === id), con = part('conifers'), tall = con?.tall_m || 25, crown = con?.crown_m || 10;
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
     const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
   for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
   // shadows on the plan: the trees', the logs', the animals'
   c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';
-  for (const tr of L.trees) { const [x0, y0] = P(tr), [x1, y1] = P([tr[0] + L.sun[0] * tall, tr[1] + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
+  for (const { x: tx, y: ty, tall, crown } of L.trees) { const [x0, y0] = P([tx, ty]); if (x0 < -crown * v.ppm - tall * v.ppm || x0 > v.w + (crown + tall) * v.ppm || y0 < -(crown + tall) * v.ppm || y0 > v.h + (crown + tall) * v.ppm) continue;
+    const [x1, y1] = P([tx + L.sun[0] * tall, ty + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
     c.lineWidth = Math.max(1.2, 0.8 * v.ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * 0.6, y0 + (y1 - y0) * 0.6); c.stroke();
     c.beginPath(); c.ellipse(x0 + (x1 - x0) * 0.76, y0 + (y1 - y0) * 0.76, tall * 0.27 * v.ppm, crown * 0.46 * v.ppm, a, 0, TAU); c.fill(); }
   for (const g of L.logs) { const [x, y] = P([g[0] + L.sun[0] * 0.8, g[1] + L.sun[1] * 0.8]), a = g[3] - v.rot, dx = Math.cos(a) * g[2] / 2 * v.ppm, dy = -Math.sin(a) * g[2] / 2 * v.ppm; c.lineWidth = Math.max(1.5, 1.1 * v.ppm); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
@@ -170,7 +169,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
     for (const s of [0.7, -0.7]) { c.moveTo(x - ux * h, y - uy * h); c.lineTo(x - ux * (h + wd * 1.3) - uy * s * wd * 1.2, y - uy * (h + wd * 1.3) + ux * s * wd * 1.2); } c.stroke(); }
   // trees and animals, those higher up the page first so a nearer one stands in front; fliers over all of it
   const things: { y: number; d: () => void }[] = [];
-  L.trees.forEach((tr, i) => things.push({ y: P(tr)[1], d: () => tree(c, v, tr[0], tr[1], tall, crown, i) }));
+  L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => tr.form === 'conifer' ? tree(c, PAL, v, tr.x, tr.y, tr.tall, tr.crown, i) : standing(c, PAL, tr, i, v.ppm, UP, bx, by, v.w, v.h) }); });
   for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
   things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
   for (const a of figs) if (a.plan.kind === 'fly') figure(a.plan, a.f);

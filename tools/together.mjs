@@ -18,6 +18,7 @@
 //   node tools/together.mjs            run; exits 1 on a broken rule or a measure below the baseline
 //   node tools/together.mjs --update   keep the measures as the new baseline (refuses if anything got worse)
 //   node tools/together.mjs --json     the whole result as JSON
+import { allSites } from './places.mjs';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), require = createRequire(import.meta.url);
 const DATA = path.join(ROOT, 'app', 'public', 'data'), BASE = path.join(ROOT, 'tools', 'together-baseline.json');
@@ -46,7 +47,7 @@ export const NEVER = [
 
 export function run() {
   const life = rj('life.json'), T = rj('together.json'), webs = rj('foodwebs.json'), by = new Map(life.map(x => [x.id, x]));
-  const { SITE_SCENES } = require(path.join(ROOT, 'tools', 'source', 'data_sites.js'));
+  const SITE_SCENES = allSites();
   const broken = [], rule = (ok, msg) => { if (!ok) broken.push(msg); };
   const overlap = (a, b) => Math.min(a.t[0], b.t[0]) - Math.max(a.t[1], b.t[1]);
   const rad = Math.PI / 180, km = (p, q) => { const h = Math.sin((q[0] - p[0]) * rad / 2) ** 2 + Math.cos(p[0] * rad) * Math.cos(q[0] * rad) * Math.sin((q[1] - p[1]) * rad / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };

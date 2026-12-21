@@ -5,15 +5,18 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { sizeOf, measures } from './size-of.mjs';
 import { realmOf, realmFault, PIN as REALM_PIN } from './realm-of.mjs';
+import { allSites, loadPlaces, outlines } from '../../tools/places.mjs';
+import { loadBriefs, checkBrief } from '../../tools/briefs.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const SRC = path.join(ROOT, 'tools', 'source'), OUT = path.join(ROOT, 'app', 'src', 'content'), PUB = path.join(ROOT, 'app', 'public');
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(path.join(PUB, 'sil'), { recursive: true });
 
-const { SITE_SCENES } = require(path.join(SRC, 'data_sites.js'));
+const SITE_SCENES = allSites();   // (the old page's site scenes, and the places drawn only in code: content/places/, tools/places.mjs)
 // silhouettes-data.js is a browser file of constants: read the SIL object out of it
 const silSrc = fs.readFileSync(path.join(SRC, 'silhouettes-data.js'), 'utf8');
 const silAt = silSrc.indexOf('{', silSrc.indexOf('const SIL = ')), SIL = JSON.parse(silSrc.slice(silAt, silSrc.indexOf(';\n', silAt)));
+Object.assign(SIL, outlines());
 const refs = JSON.parse(fs.readFileSync(path.join(SRC, 'refs.json'), 'utf8'));
 
 // every picture passes the art review (tools/review_art.py, tools/paint/art.json) before a reader sees it: one that was
@@ -53,6 +56,8 @@ const storyOf = s => {
   if (bad.length) { console.error('PROBLEMS: the story of ' + s.id + ': ' + bad.join('; ')); process.exit(1); }
   const { web, about, ...rest } = S; return { ...rest, papers: Object.fromEntries([...new Set([...S.lead, S.tie].flatMap(l => l.refs))].map(k => [k, paperOf(k)])) };
 };
+{ const P = loadPlaces().flatMap(s => { const B = loadBriefs().find(b => b.site === s.id); return B ? checkBrief(B, { refs, site: s }) : ['place ' + s.id + ': no reconstruction brief in content/briefs/']; });   // (the old page's build checks the others)
+  if (P.length) { console.error('PROBLEMS: ' + P.join('; ')); process.exit(1); } }
 const sites = SITE_SCENES.map(s => {
   const sil = {};
   for (const c of s.cast) if (c.sil && SIL[c.sil]) {

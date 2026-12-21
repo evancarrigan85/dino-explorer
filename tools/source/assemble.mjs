@@ -299,8 +299,8 @@ const { CHAPTERS } = require('./data_mammals.js');
   data += msrc.slice(msrc.indexOf('// ===='), msrc.indexOf("if (typeof module")).trim() + '\n';
 }
 { // reconstruction briefs (content/briefs/): every decision with its status, its reason and its verified papers
-  const { loadBriefs, checkBrief } = await import('../briefs.mjs'), refs = JSON.parse(fs.readFileSync(SRC + 'refs.json', 'utf8')), { SITE_SCENES } = require('./data_sites.js');
-  for (const B of loadBriefs()) problems.push(...checkBrief(B, { refs, site: SITE_SCENES.find(s => s.id === B.site) }));
+  const { loadBriefs, checkBrief } = await import('../briefs.mjs'), { loadPlaces } = await import('../places.mjs'), places = loadPlaces(), refs = JSON.parse(fs.readFileSync(SRC + 'refs.json', 'utf8')), { SITE_SCENES } = require('./data_sites.js');
+  for (const B of loadBriefs()) problems.push(...checkBrief(B, { refs, site: [...SITE_SCENES, ...places].find(s => s.id === B.site) }));
   for (const s of SITE_SCENES) if (!loadBriefs().some(B => B.site === s.id)) problems.push('site scene ' + s.id + ': no reconstruction brief in content/briefs/');
 }
 { // life on the map (data_mapfauna.js, drawn by creatures.js): a real card, a plan that exists, and words for any group

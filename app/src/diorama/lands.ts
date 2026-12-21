@@ -1,0 +1,95 @@
+// The kinds of land a diorama can be drawn with (Evan, 21 Dec 2026: “More land variation and build out scenes like this for other sites
+// through the time periods and locations”). The first scene, the Kem Kem, is `sand` and is drawn in draw.ts; the others are here. One hand
+// for all of them: short strokes of one size on the screen, each taking its colour and direction from what the scene says lies under it.
+//   forest  a wet lowland floor: leaf litter, low leafy plants in patches, bare mud by the water
+//   dunes   sand in long ridges: a gentle side combed with ripples, a crest, a steep side in shade
+//   swamp   dark mud and litter between pools, ferny plants, moss-green shallows
+// No land here has grass unless its scene's brief says grass had come: nothing in this file draws blades in a row.
+// The colours are chosen for the picture, near what each brief says of the rock and soil; the page says no colour here is known.
+import { hash, type Lay, type Spot, type Tree } from './scene';
+
+const TAU = Math.PI * 2;
+export const SAND = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', pebble: '#857660',
+  deep: '#15314b', water2: '#1e4668', shallow: '#2b6079', fleck: '#dfe9e8', green: '#4a7040', green2: '#7c9c52', pine: '#2c4f36', pine2: '#3f6e42', pine3: '#6d9550', trunk: '#6b5a48', log: '#a98b65', log2: '#7c6348',
+  shadow: 'rgba(20,24,46,.2)' };
+export type Pal = typeof SAND;
+const PALS: Record<string, Pal> = { sand: SAND,
+  forest: { ...SAND, sand: '#6f7446', sand1: '#667044', sand2: '#87854f', sand3: '#565f3a', wet: '#7d6646', rust: '#8d7148', pebble: '#4b4a33', deep: '#28463f', water2: '#34584c', shallow: '#4f7059', fleck: '#d5dfc6', green: '#3f6a35', green2: '#8aa650', pine: '#264a2c', pine2: '#3f7238', pine3: '#8fae4e', trunk: '#5f4d3b', log: '#8f7452', log2: '#5b4833', shadow: 'rgba(16,26,24,.3)' },
+  dunes: { ...SAND, sand: '#d99a68', sand1: '#d59361', sand2: '#eab482', sand3: '#c27c50', wet: '#a8623f', rust: '#9a5138', pebble: '#7e4a35', deep: '#4d6a6c', water2: '#5d7c7a', shallow: '#7f9484', fleck: '#f0e4cf', green: '#6c7440', green2: '#97965a', log: '#b08c66', log2: '#80593f', shadow: 'rgba(58,20,34,.24)' },
+  swamp: { ...SAND, sand: '#5a5139', sand1: '#524a34', sand2: '#726746', sand3: '#443e2d', wet: '#3b3526', rust: '#6e5232', pebble: '#36382a', deep: '#161f22', water2: '#223032', shallow: '#33453a', fleck: '#aebfae', green: '#456b38', green2: '#83a04c', pine: '#29482c', pine2: '#457339', pine3: '#93b055', trunk: '#6d6150', log: '#85714f', log2: '#4c402e', shadow: 'rgba(8,14,18,.34)' } };
+export const palOf = (L: Lay): Pal => PALS[L.scene.land || 'sand'];
+
+// smooth noise from the fixed scramble: the same place gives the same value
+export const vn = (x: number, y: number, s: number) => { const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+  return (hash(xi, yi, s) * (1 - a) + hash(xi + 1, yi, s) * a) * (1 - b) + (hash(xi, yi + 1, s) * (1 - a) + hash(xi + 1, yi + 1, s) * a) * b; };
+
+// Where on its dune a point lies: 0 to `STEEP` up the gentle side, then down the steep one to 1. The crests bend and break as real ones do.
+const STEEP = 0.76;
+export function duneAt(L: Lay, x: number, y: number): { f: number; n: number } {
+  const d = L.dune!, along = x * d.ux + y * d.uy, across = x * -d.uy + y * d.ux, g = d.gap;
+  const v = along / g + 0.75 * (vn(across / (g * 1.5) + 3, along / (g * 5) + 7, 91) - 0.5) + 0.22 * (vn(across / (g * 0.45) + 9, along / (g * 2) + 1, 93) - 0.5), n = Math.floor(v);
+  return { f: v - n, n }; }
+
+// One stroke cell of the ground: `put` lays a stroke of a palette colour at the cell. `flow` is the current's (or the wind's) direction on the
+// screen, `turn` turns a direction on the plan into one on the screen.
+export interface Cell { x: number; y: number; X: number; Y: number; s: Spot; r: number; q: number; k: number; gx: number; gy: number; sd: number; ppm: number; flow: number; turn(a: number): number; put(col: string, x: number, y: number, a: number, len: number): void }
+const rosette = (P: Pal, e: Cell, big: number, dark = P.green, light = P.green2) => { const n = 5 + Math.floor(e.q * 3), a0 = e.q * TAU, l = big * (4.2 + 2.6 * e.r * 2);
+  for (let j = 0; j < n; j++) { const a = a0 + j * TAU / n + (hash(e.gx + j, e.gy, e.sd + 8) - 0.5) * 0.5; e.put(j % 3 ? dark : light, e.X + Math.cos(a) * l * 0.55, e.Y + Math.sin(a) * l * 0.55, a, l); } };
+
+export function ground(L: Lay, P: Pal, e: Cell) {
+  const { x, y, s, r, q, k } = e, land = L.scene.land;
+  if (s.k === 'water') { const still = !s.fx && !s.fy, rim = s.shore > (still ? -3 : -6), a = still ? (vn(x / 9, y / 9, 21) - 0.5) * 1.1 : e.flow;
+    if (k === 0) { if (r < (rim ? 0.6 : 0.34)) e.put(rim && q < 0.62 ? P.shallow : P.water2, e.X, e.Y, a + (q - 0.5) * 0.5, 7 + 10 * r); }
+    else if (r < (rim ? 0.09 : 0.03)) e.put(P.fleck, e.X, e.Y, a + (q - 0.5) * 0.7, 2.2 + 3 * q);
+    return; }
+  if (land === 'dunes') { const { f } = duneAt(L, x, y), d = L.dune!, w = Math.atan2(d.ux * 0 + d.uy, d.ux), across = e.turn(w + Math.PI / 2), down = e.turn(w), flat = vn(x / 70 + 11, y / 70 + 5, 95);
+    if (s.shore < 5 + 5 * vn(x / 8, y / 8, 13)) { e.put(r < 0.35 ? P.rust : P.wet, e.X, e.Y, (vn(x / 6, y / 6, 14) - 0.5) * 4, 5 + 4 * q); return; }   // drying mud round a pool
+    if (k === 0 && r < 0.11 && f < 0.24 && flat > 0.45) { rosette(P, e, 0.72); return; }                                                       // a few low plants, in the hollows only
+    if (f > STEEP) { const u = (f - STEEP) / (1 - STEEP); e.put(u < 0.1 ? P.sand2 : u < 0.72 ? P.rust : P.wet, e.X, e.Y, u < 0.1 ? across : down + (q - 0.5) * 0.35, 7 + 5 * q); return; }   // the crest, then the steep side in shade
+    const u = f / STEEP, rip = vn((x * d.ux + y * d.uy) / 1.5 + 40, (x * -d.uy + y * d.ux) / 11 + 40, 29), v = 0.18 + 0.62 * u + 0.5 * (rip - 0.5) + (r - 0.5) * 0.35;
+    if (k === 1 && r < 0.05 && u < 0.2) { e.put(P.pebble, e.X, e.Y, 0, 0.6 + q); return; }
+    e.put(v < 0.3 ? P.sand3 : v > 0.68 ? P.sand2 : P.sand1, e.X, e.Y, across + (vn(x / 14, y / 14, 27) - 0.5) * 0.6 + (q - 0.5) * 0.18, 8 + 5 * q); return; }
+  // forest and swamp: litter and mud, with leafy plants in patches
+  const wet = land === 'swamp', patch = 0.6 * vn(x / (wet ? 7 : 19) + 31, y / (wet ? 7 : 19) + 17, 5) + 0.4 * vn(x / (wet ? 2.2 : 5) + 5, y / (wet ? 2.2 : 5) + 11, 7), mud = (wet ? 0.7 : 3.2) * (0.5 + 1.4 * vn(x / (wet ? 3 : 11), y / (wet ? 3 : 11), 13));
+  if (s.shore < mud) { e.put(r < 0.2 ? P.rust : P.wet, e.X, e.Y, s.fx || s.fy ? e.flow + (q - 0.5) * 0.4 : (vn(x / 5, y / 5, 14) - 0.5) * 4, 6 + 4 * q); return; }
+  if (k === 0 && patch > 0.45 && r < Math.min(0.34, 0.05 + 1.5 * (patch - 0.45))) { rosette(P, e, 0.8 + 0.6 * vn(x / 6, y / 6, 15), patch > 0.58 ? P.pine2 : P.green, q < 0.45 ? P.green2 : P.pine2); return; }
+  const v = vn(x / (wet ? 5 : 26), y / (wet ? 5 : 26), 11) + (r - 0.5) * 0.6, a = (vn(x / (wet ? 3 : 9), y / (wet ? 3 : 9), 9) - 0.5) * 5 + (q - 0.5) * 1.6;
+  if (k === 1 && r < 0.12) { e.put(P.rust, e.X, e.Y, a, 3 + 3 * q); return; }   // a fallen leaf or twig
+  e.put(v < 0.36 ? P.sand3 : v > 0.66 ? P.sand2 : P.sand1, e.X, e.Y, a, 5 + 4 * q);
+}
+// the palette's stroke widths, in the order they are laid
+export const ORDER = (P: Pal): [string, number][] => [[P.water2, 1.6], [P.shallow, 1.6], [P.fleck, 1.3], [P.sand3, 2], [P.sand1, 2], [P.sand2, 2], [P.wet, 2], [P.rust, 2], [P.pebble, 2.2], [P.pine2, 1.9], [P.green, 1.9], [P.green2, 1.7]];
+
+// ── Trees that stand up the page ───────────────────────────────────────────────────────────────────────────────────────────────
+// Each is made of the ground's own strokes, tied to the tree so they stay put as the picture moves. (bx, by) its foot on the screen; H, its
+// height and R its crown's reach in screen pixels.
+const q2 = (r: number) => 2 ** (Math.round(Math.log2(Math.max(1, r)) * 2) / 2);
+function trunk(c: CanvasRenderingContext2D, P: Pal, bx: number, by: number, h: number, w0: number, w1: number, seed: number, plates = false) {
+  c.fillStyle = 'rgba(12,18,24,.26)'; c.beginPath(); c.ellipse(bx + w0 * 0.5, by, w0 * 1.3, w0 * 0.42, 0, 0, TAU); c.fill();
+  c.fillStyle = P.trunk; c.beginPath(); c.moveTo(bx - w0 * 0.72, by); c.quadraticCurveTo(bx - w0 / 2, by - w0 * 0.8, bx - w1 / 2, by - h); c.lineTo(bx + w1 / 2, by - h); c.quadraticCurveTo(bx + w0 / 2, by - w0 * 0.8, bx + w0 * 0.72, by); c.closePath(); c.fill();
+  if (w0 < 3) return; const rows = Math.max(3, Math.round(h / (plates ? 6 : 9))), cols = Math.max(2, Math.round(q2(w0) / (plates ? 5 : 3.4))); c.lineCap = 'round';
+  for (const k of [0, 1]) { c.strokeStyle = k ? 'rgba(255,240,206,.26)' : 'rgba(20,18,16,.4)'; c.lineWidth = Math.max(1, Math.min(2.2, w0 / 7)); c.beginPath();
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const h1 = hash(seed * 31 + i, j, 51 + k); if (!plates && h1 > 0.6) continue; const f = (j + (plates ? (i % 2) / 2 : hash(seed * 31 + i, j, 53 + k))) / rows, wd = w0 + (w1 - w0) * f, u = (i + 0.5) / cols - 0.5; if (k ? u > 0 : u < -0.12) continue;
+      const px = bx + u * wd * 0.94, py = by - h * f * 0.98 - 1; if (plates) { const z = Math.min(3, wd / cols * 0.34); c.moveTo(px - z, py); c.lineTo(px, py - z * 1.5); c.lineTo(px + z, py); } else { c.moveTo(px, py); c.lineTo(px, py - h / rows * (0.3 + 0.4 * h1)); } }
+    c.stroke(); } }
+// a clump of leaves: a ragged dark shape, then leaf strokes, lit from the upper left
+function clump(c: CanvasRenderingContext2D, P: Pal, x: number, y: number, rx: number, ry: number, sd: number, droop = 0) {
+  const M = 18; c.fillStyle = P.pine; c.beginPath(); for (let k = 0; k < M * 2; k++) { const a = k * TAU / (M * 2), e = 0.86 + 0.2 * hash(sd, k, 43); c[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rx * e, y + Math.sin(a) * ry * e); } c.closePath(); c.fill();
+  const rq = q2(rx), sc = rx / rq, nx = Math.max(3, Math.round(rq * 2 / 4.4)), ny = Math.max(3, Math.round(rq * 2 * ry / rx / 4)), B: number[][] = [[], [], []];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const h1 = hash(i, j + sd * 64, 61), h2 = hash(i, j + sd * 64, 63), h3 = hash(i, j + sd * 64, 65), u = (i + 0.1 + 0.8 * h1) / nx * 2 - 1, w = (j + 0.1 + 0.8 * h2) / ny * 2 - 1; if (Math.hypot(u, w) > 1.02) continue;
+    const lit = -0.6 * u - 0.9 * w + (h3 - 0.5) * 1.1, col = lit > 0.45 ? 2 : lit < -0.45 ? 0 : 1, a = droop ? Math.PI / 2 + u * 0.9 : Math.atan2(w, u) + (h2 - 0.5) * 2, l = (1.9 + 2.2 * h3) * sc * (droop ? 1.7 : 1), px = x + u * rx, py = y + w * ry; B[col].push(px - Math.cos(a) * l, py - Math.sin(a) * l, px + Math.cos(a) * l, py + Math.sin(a) * l); }
+  c.lineCap = 'round'; for (const [k, col] of [[0, P.pine], [1, P.pine2], [2, P.pine3]] as [number, string][]) { const b = B[k]; c.strokeStyle = col; c.lineWidth = 2.1 * Math.min(1.25, Math.max(0.75, sc)); c.beginPath(); for (let i = 0; i < b.length; i += 4) { c.moveTo(b[i], b[i + 1]); c.lineTo(b[i + 2], b[i + 3]); } c.stroke(); } }
+
+export function standing(c: CanvasRenderingContext2D, P: Pal, tr: Tree, seed: number, ppm: number, UP: number, bx: number, by: number, vw: number, vh: number) {
+  const H = tr.tall * ppm * UP, R = tr.crown / 2 * ppm; if (bx + R + 4 < 0 || bx - R - 4 > vw || by - H - R > vh || by + 6 < 0) return;
+  if (tr.form === 'stump') { // the foot of a dead trunk, broken off and hollow
+    const w = R * 2, top = by - H; trunk(c, P, bx, by, H, w * 1.12, w, seed, true); c.fillStyle = P.log; c.beginPath(); c.ellipse(bx, top, w * 0.5, w * 0.2, 0, 0, TAU); c.fill(); c.fillStyle = 'rgba(10,12,12,.86)'; c.beginPath(); c.ellipse(bx, top, w * 0.37, w * 0.135, 0, 0, TAU); c.fill(); return; }
+  if (tr.form === 'scale-tree') { // a bare pole with a pattern of leaf scars, forking only near its top into a small loose crown
+    const w0 = Math.max(1.6, 0.034 * tr.tall * ppm), w1 = w0 * 0.55, fork = H * 0.8; trunk(c, P, bx, by, fork, w0, w1, seed, true); if (by - fork > vh) return;
+    c.strokeStyle = P.trunk; c.lineCap = 'round'; for (const [lvl, n] of [[0, 2], [1, 4]]) for (let i = 0; i < n; i++) { const u = (i + 0.5) / n * 2 - 1, u0 = lvl ? (Math.floor(i / 2) + 0.5) - 1 : 0; c.lineWidth = w1 * (lvl ? 0.4 : 0.66); c.beginPath(); c.moveTo(bx + u0 * R * 0.62, by - fork - (lvl ? H * 0.08 : 0)); c.lineTo(bx + u * R * (lvl ? 0.8 : 0.62), by - fork - H * (lvl ? 0.15 : 0.08)); c.stroke(); }
+    for (let i = 0; i < 5; i++) { const u = (i + 0.5) / 5 * 2 - 1; clump(c, P, bx + u * R * 0.72, by - H * (0.95 - 0.05 * Math.abs(u)) , R * 0.34, R * (0.3 + 0.08 * hash(seed, i, 47)), seed * 11 + i, 1); } return; }
+  // a broad-leaved tree: a short trunk and a rounded crown of leaf clumps, the far and high ones first
+  const w0 = Math.max(1.4, 0.05 * tr.tall * ppm), cy = by - H + R * 0.78; trunk(c, P, bx, by, Math.max(2, by - cy), w0, w0 * 0.6, seed); const N = 8;
+  const L: [number, number, number][] = [[0, 0, 0.7]]; for (let i = 0; i < N; i++) { const a = (i + 0.7 * hash(seed, i, 41)) * TAU / N; L.push([Math.cos(a) * 0.58, Math.sin(a) * 0.44, 0.36 + 0.16 * hash(seed, i, 45)]); }
+  L.sort((a, b) => b[1] - a[1]); for (let i = 0; i < L.length; i++) { const [u, w, z] = L[i]; clump(c, P, bx + u * R, cy + w * R, z * R, z * R * 0.82, seed * 13 + i); }
+}

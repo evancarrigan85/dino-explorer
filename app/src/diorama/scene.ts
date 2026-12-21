@@ -8,13 +8,18 @@
 export type Status = 'documented' | 'inferred' | 'imagined';
 export type Zone = 'air' | 'bank' | 'edge' | 'sand' | 'water';
 export type GroundKind = 'water' | 'sandbank' | 'bar' | 'west' | 'east';
-export interface Part { id: string; from: string; says: string; look: string; centreline?: number[][]; width_m?: number[]; outline?: number[][]; at?: number[][]; tall_m?: number; crown_m?: number }
-export interface Cast { name: string; card?: string | null; plan?: string; start?: number; len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
+export interface Part { id: string; from: string; says: string; look: string; centreline?: number[][]; width_m?: number[]; outline?: number[][]; at?: number[][]; tall_m?: number; crown_m?: number;
+  form?: TreeForm; scatter?: { gap_m: number; keep: number; shore_m?: [number, number]; clear?: number[][] };   // trees set by a rule (see `plant`), and the open places [x, y, radius] kept clear of them
+  pool?: boolean; dunes?: { to_deg: number; spacing_m: number; tall_m: number } }
+export type TreeForm = 'conifer' | 'broadleaf' | 'scale-tree' | 'stump';
+export type Land = 'sand' | 'forest' | 'dunes' | 'swamp';   // which kind of ground a scene is drawn with (lands.ts)
+export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string }
+export interface Cast { name: string; card?: string | null; plan?: string; tone?: string; start?: number; len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
   sz?: { k: string; a: number; b?: number; m?: string } | null; basis?: { k: string; text: string } | null; sil?: string | null;
   art?: { by: string; lic: string; licUrl: string; of: string; level: 'own' | 'member' | 'relative'; img: string } | null }
 export interface Decision { says: string; status: Status; why: string; layer: string; refs: string[] }
 export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number;
-  light: { from: string; sun_from: string; shadow: number }; ground: Part[]; never: string[]; cast: Cast[]; behaviour: { from: string; together: string; rules: string[] };
+  land?: Land; light: { from: string; sun_from: string; shadow: number }; ground: Part[]; never: string[]; cast: Cast[]; behaviour: { from: string; together: string; rules: string[] };
   decisions: Record<string, Decision>; refs: Record<string, { a: string; y: number; t: string; j: string; d: string }> }
 
 const TAU = Math.PI * 2;
@@ -37,39 +42,58 @@ export interface Lay {
   mid: number[][];              // the river's middle line: [x, y, half width], every few metres, south to north
   west: number[][]; east: number[][];   // its two banks
   bank: number[][]; bar: number[][];    // the sandbank island and the bar joined to the east bank, as smooth outlines
-  trees: number[][]; logs: number[][];
+  pools: number[][][];          // still water: ponds and pools, as smooth outlines
+  dune: { ux: number; uy: number; gap: number; tall: number } | null;   // which way the dunes' steep faces look, the metres from crest to crest, their height
+  trees: Tree[]; logs: number[][];
   sun: [number, number];        // which way a shadow falls, as a unit vector, times the scene's shadow length per metre of height
   near(x: number, y: number): { i: number; d: number; side: number; half: number; fx: number; fy: number };
   kind(x: number, y: number): GroundKind;
   wet(x: number, y: number): number;    // how far inside the water, in metres from its nearest edge (bank, island or bar); below 0 on land
   at(x: number, y: number): Spot;       // everything a manner of drawing asks of a point, in one call
+  poolAt(x: number, y: number): string | null;   // the pool a point is in, by its part's name
   status(partId: string): Status;
 }
 
 export function lay(scene: Scene): Lay {
-  const part = (id: string) => scene.ground.find(g => g.id === id), riv = part('river')!;
-  const mid = smooth(riv.centreline!.map((p, i) => [p[0], p[1], riv.width_m![i] / 2]), 24, false);
+  const part = (id: string) => scene.ground.find(g => g.id === id), riv = part('river');
+  const mid = riv ? smooth(riv.centreline!.map((p, i) => [p[0], p[1], riv.width_m![i] / 2]), 24, false) : [];   // (a land with no river: everything is 'east', far from any bank)
+  const pools = scene.ground.filter(g => g.pool && g.outline).map(g => smooth(g.outline!, 10, true)), boxes = pools.map(p => [Math.min(...p.map(q => q[0])), Math.max(...p.map(q => q[0])), Math.min(...p.map(q => q[1])), Math.max(...p.map(q => q[1]))]);
+  const dp = scene.ground.find(g => g.dunes)?.dunes, da = dp ? dp.to_deg * TAU / 360 : 0, dune = dp ? { ux: Math.sin(da), uy: Math.cos(da), gap: dp.spacing_m, tall: dp.tall_m } : null;
   const dir = (i: number) => { const a = mid[Math.max(0, i - 1)], b = mid[Math.min(mid.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   const west: number[][] = [], east: number[][] = [];
   for (let i = 0; i < mid.length; i++) { const [fx, fy] = dir(i), p = mid[i]; west.push([p[0] - fy * p[2], p[1] + fx * p[2]]); east.push([p[0] + fy * p[2], p[1] - fx * p[2]]); }
   const bank = part('sandbank') ? smooth(part('sandbank')!.outline!, 10, true) : [], bar = part('pointbar') ? smooth(part('pointbar')!.outline!, 10, true) : [];
-  const near = (x: number, y: number) => { let bi = 0, bd = Infinity; for (let i = 0; i < mid.length; i++) { const d = (mid[i][0] - x) ** 2 + (mid[i][1] - y) ** 2; if (d < bd) { bd = d; bi = i; } }
+  const near = (x: number, y: number) => { if (!mid.length) return { i: 0, d: 1e6, side: 1, half: 0, fx: dune ? -dune.uy : 1, fy: dune ? dune.ux : 0 }; let bi = 0, bd = Infinity; for (let i = 0; i < mid.length; i++) { const d = (mid[i][0] - x) ** 2 + (mid[i][1] - y) ** 2; if (d < bd) { bd = d; bi = i; } }
     const [fx, fy] = dir(bi), p = mid[bi]; return { i: bi, d: Math.sqrt(bd), side: (x - p[0]) * fy - (y - p[1]) * fx, half: p[2], fx, fy }; };   // side > 0: east of the middle line
   const edgeD = (poly: number[][], x: number, y: number) => { let m = Infinity; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[j], b = poly[i], vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
-  const kind = (x: number, y: number): GroundKind => { if (bank.length && inside(bank, x, y)) return 'sandbank'; if (bar.length && inside(bar, x, y)) return 'bar'; const n = near(x, y); return n.d < n.half ? 'water' : n.side > 0 ? 'east' : 'west'; };
-  const wet = (x: number, y: number) => { const n = near(x, y), k = kind(x, y); if (k !== 'water') return -1; let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return d; };
+  // still water: how far inside a pool a point is (above 0), or how far from the nearest one (below 0)
+  const pooled = (x: number, y: number) => { let m = -1e6; pools.forEach((p, i) => { const b = boxes[i], out = Math.max(b[0] - x, x - b[1], b[2] - y, y - b[3]); if (out > 40) { m = Math.max(m, -out); return; } const d = edgeD(p, x, y); m = Math.max(m, inside(p, x, y) ? d : -d); }); return m; };
+  const kind = (x: number, y: number): GroundKind => { if (pools.length && pooled(x, y) > 0) return 'water'; if (bank.length && inside(bank, x, y)) return 'sandbank'; if (bar.length && inside(bar, x, y)) return 'bar'; const n = near(x, y); return n.d < n.half ? 'water' : n.side > 0 ? 'east' : 'west'; };
+  const wet = (x: number, y: number) => { const n = near(x, y), k = kind(x, y); if (k !== 'water') return -1; if (pools.length) { const q = pooled(x, y); if (q > 0) return q; } let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return d; };
   // (the bar is joined to the east bank, so only the part of its outline that lies in the channel is a water's edge)
   const barWet: number[][][] = []; for (let i = 0, j = bar.length - 1; i < bar.length; j = i++) { const a = bar[j], b = bar[i], n = near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); if (n.d < n.half - 0.5) barWet.push([a, b]); }
   const segD = (segs: number[][][], x: number, y: number) => { let m = Infinity; for (const [a, b] of segs) { const vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
-  const at = (x: number, y: number): Spot => { const n = near(x, y), inBank = bank.length > 0 && inside(bank, x, y), inBar = !inBank && bar.length > 0 && inside(bar, x, y);
+  const at = (x: number, y: number): Spot => { const q = pools.length ? pooled(x, y) : -1e6; if (q > 0) return { k: 'water', shore: -q, fx: 0, fy: 0 };   // (still water has no current)
+    const s = dry(x, y); if (s.k !== 'water' && -q < s.shore) s.shore = -q; return s; };
+  const dry = (x: number, y: number): Spot => { const n = near(x, y), inBank = bank.length > 0 && inside(bank, x, y), inBar = !inBank && bar.length > 0 && inside(bar, x, y);
     if (inBank) return { k: 'sandbank', shore: edgeD(bank, x, y), fx: n.fx, fy: n.fy };
     if (inBar) return { k: 'bar', shore: barWet.length ? segD(barWet, x, y) : 99, fx: n.fx, fy: n.fy };
     if (n.d < n.half) { let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return { k: 'water', shore: -d, fx: n.fx, fy: n.fy }; }
+    if (!mid.length) return { k: 'east', shore: 1e6, fx: n.fx, fy: n.fy };
     const p = mid[n.i], s = n.side > 0 ? 1 : -1, ex = p[0] + s * n.fy * p[2], ey = p[1] - s * n.fx * p[2];   // the point of this bank's line nearest
     return { k: n.side > 0 ? 'east' : 'west', shore: bar.length && inside(bar, ex, ey) && barWet.length ? segD(barWet, x, y) : n.d - n.half, fx: n.fx, fy: n.fy }; };
   const from: Record<string, [number, number]> = { 'south-west': [0.7071, 0.7071], 'south-east': [-0.7071, 0.7071], west: [1, 0], south: [0, 1], east: [-1, 0], 'north-west': [0.7071, -0.7071], 'north-east': [-0.7071, -0.7071] };
   const s = from[scene.light.sun_from] || from['south-west'];
-  return { scene, mid, west, east, bank, bar, trees: part('conifers')?.at || [], logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
+  // Trees: placed by hand (`at`), or by a rule (`scatter`): one to a square of `gap_m`, moved inside it by the fixed scramble, `keep` of
+  // them kept, on dry land the given metres from water, and none in a clearing. The same scene always has the same wood.
+  const trees: Tree[] = scene.ground.flatMap((g, gi) => { if (!g.tall_m) return []; const form = g.form || 'conifer', tall = g.tall_m, crown = g.crown_m || 10, made = (g.at || []).map(p => ({ x: p[0], y: p[1], form, tall, crown, part: g.id })), sc = g.scatter;
+    if (sc) { const m = Math.ceil(scene.world_m.w / 2 / sc.gap_m), n = Math.ceil(scene.world_m.h / 2 / sc.gap_m), [lo, hi] = sc.shore_m || [2, 1e9];
+      for (let j = -n; j <= n; j++) for (let i = -m; i <= m; i++) { if (hash(i, j, gi * 9 + 71) > sc.keep) continue; const x = (i + 0.8 * (hash(i, j, gi * 9 + 72) - 0.5)) * sc.gap_m, y = (j + 0.8 * (hash(i, j, gi * 9 + 73) - 0.5)) * sc.gap_m;
+        if ((sc.clear || []).some(c => Math.hypot(c[0] - x, c[1] - y) < c[2])) continue; const s = at(x, y); if (s.k === 'water' || s.shore < lo || s.shore > hi) continue;
+        const z = 0.78 + 0.4 * hash(i, j, gi * 9 + 74); made.push({ x, y, form, tall: tall * z, crown: crown * z, part: g.id }); } }
+    return made; });
+  return { scene, mid, west, east, bank, bar, pools, dune, trees, logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
+    poolAt: (x, y) => { const i = pools.findIndex(p => inside(p, x, y)); return i < 0 ? null : scene.ground.filter(g => g.pool && g.outline)[i].id; },
     status: id => scene.decisions[part(id)?.from || id]?.status || 'imagined' };
 }
 
@@ -91,7 +115,7 @@ export function fit(L: Lay): Walk[] {
     const cx = c.home[0] + (k ? (hash(i, k, 1) - 0.5) * 6 * Math.max(1, len) : 0), cy = c.home[1] + (k ? (hash(i, k, 2) - 0.5) * 6 * Math.max(1, len) : 0);
     const ok = z === 'air' ? () => true : z === 'water' ? (x: number, y: number) => L.wet(x, y) > Math.min(6, len * 0.7)
       : z === 'edge' ? (x: number, y: number) => { const w = L.wet(x, y); return w > 0.5 && w < 14 && L.near(x, y).side > 0; }
-      : z === 'sand' ? (x: number, y: number) => L.kind(x, y) === 'sandbank' : (x: number, y: number) => { const g = L.kind(x, y); return (g === 'east' || g === 'west') && L.near(x, y).d - L.near(x, y).half > len * 0.6; };
+      : z === 'sand' ? (x: number, y: number) => L.kind(x, y) === 'sandbank' : (x: number, y: number) => { const g = L.kind(x, y); return (g === 'east' || g === 'west') && (L.pools.length ? L.at(x, y).shore : L.near(x, y).d - L.near(x, y).half) > len * 0.6; };
     // the loop: an ellipse, long along the river for swimmers and the hunter at the edge, rounder for walkers, wide circles for fliers
     let a = z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? Math.max(8, len * 3) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
     let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? Math.max(3, len * 0.9) : z === 'sand' ? 0 : len * (0.5 + 0.25 * hash(i, 5));
