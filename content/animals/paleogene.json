@@ -157,8 +157,8 @@
   "g": "reptile",
   "c": "Reptiles › Snakes",
   "means": "Titanic boa",
-  "fact": "The largest snake ever found — as long as a bus and too thick to fit through a doorway. It hunted giant turtles and crocodile relatives in the first rainforest known.",
-  "know": "Snakes cannot make their own heat, so their maximum size depends on climate. A snake this big implies the tropics averaged about 30–34 °C — several degrees hotter than today, only a few million years after the asteroid.",
+  "fact": "The largest snake ever found — as long as a bus and too thick to fit through a doorway. It shared one of the first rainforests known with giant turtles and crocodile relatives. No fossil shows what it ate.",
+  "know": "Snakes cannot make their own heat, so their maximum size depends on climate. From its size, one team worked out that the tropics averaged about 30–34 °C, hotter than today. Others think a snake makes a poor thermometer.",
   "sites": [[11.1,-72.6,"Cerrejón coal mine, Colombia"]]
 },
 {
@@ -473,7 +473,7 @@
   "t": [61,59],
   "g": "reptile",
   "c": "Reptiles › Turtles",
-  "fact": "A car-tyre-sized turtle with a skull as big as a football and powerful jaws — big enough to eat crocodiles. It shared the swamps with Titanoboa.",
+  "fact": "A car-tyre-sized turtle with a skull as big as a football and powerful jaws. It shared the swamps with Titanoboa.",
   "weird": 1,
   "sites": [[11.1,-72.6,"Cerrejón coal mine, Colombia"]]
 },

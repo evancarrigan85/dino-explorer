@@ -1,0 +1,428 @@
+{
+ "id": "pampas",
+ "site": "pampas",
+ "name": "The Ice Age Pampas",
+ "where": "Buenos Aires, Argentina",
+ "when": "about 1 million years ago",
+ "t": 1.0,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Megatherium gallardoi",
+   "plan": "beast",
+   "len_m": 5.5,
+   "zone": "bank",
+   "home": [
+    -1,
+    -1.5
+   ],
+   "start": 0.1,
+   "says": "A giant ground sloth. The best one was dug up under the city of Buenos Aires.",
+   "tone": "#6d5136"
+  },
+  {
+   "name": "Arctotherium angustidens",
+   "plan": "beast",
+   "len_m": 3,
+   "zone": "bank",
+   "home": [
+    5,
+    -9
+   ],
+   "start": 0.55,
+   "says": "The largest bear known. One old male had healed from bad injuries.",
+   "tone": "#4c3a2c"
+  },
+  {
+   "name": "Glyptodon munizi",
+   "plan": "beast",
+   "len_m": 3.3,
+   "zone": "bank",
+   "home": [
+    -6,
+    -5
+   ],
+   "start": 0.3,
+   "says": "A giant cousin of armadillos, inside a domed shell of bone.",
+   "tone": "#857760"
+  },
+  {
+   "name": "Neosclerocalyptus pseudornatus",
+   "plan": "beast",
+   "len_m": 2,
+   "zone": "bank",
+   "home": [
+    14,
+    -3
+   ],
+   "start": 0.6,
+   "says": "Another armoured animal, from the same family as Glyptodon.",
+   "tone": "#8e7a5e"
+  },
+  {
+   "name": "Mesotherium cristatum",
+   "plan": "beast",
+   "len_m": 1.3,
+   "zone": "bank",
+   "home": [
+    -3,
+    6
+   ],
+   "start": 0.2,
+   "says": "The commonest animal here: about 300 fossils. Its whole family has died out.",
+   "tone": "#836848",
+   "n": 5
+  },
+  {
+   "name": "Theriodictis platensis",
+   "plan": "beast",
+   "len_m": 1.4,
+   "zone": "bank",
+   "home": [
+    -9,
+    -13
+   ],
+   "start": 0.8,
+   "says": "A large wild dog. It ate almost nothing but meat.",
+   "tone": "#8a6a48"
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same beds, not from one known day.",
+ "land": "plain",
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": 1,
+  "y": -2,
+  "across_m": 50,
+  "wide_m": 25
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-east",
+  "shadow": 1.7
+ },
+ "ground": [
+  {
+   "id": "floor",
+   "from": "plain",
+   "says": "A wide, open plain of soft brown dust.",
+   "look": "a broad, nearly level plain, its silt grained by the wind"
+  },
+  {
+   "id": "rises",
+   "from": "low-rises",
+   "says": "A gentle rise in the ground.",
+   "look": "very soft swells, two or three metres high",
+   "hills": [
+    [
+     -16,
+     16,
+     26,
+     3.4
+    ],
+    [
+     26,
+     -24,
+     34,
+     3
+    ],
+    [
+     -34,
+     -40,
+     40,
+     3.2
+    ],
+    [
+     40,
+     40,
+     46,
+     3.6
+    ]
+   ]
+  },
+  {
+   "id": "pool",
+   "from": "water",
+   "says": "A shallow pool, brown with silt.",
+   "look": "a small, silty pool with a trampled rim",
+   "pool": true,
+   "outline": [
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     3.4
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     12.6,
+     9
+    ],
+    [
+     9,
+     11.6
+    ],
+    [
+     5,
+     10.4
+    ],
+    [
+     2.8,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "dry-rim",
+   "from": "event-dry",
+   "says": "Cracked mud. The pool has been shrinking.",
+   "look": "a pale, cracked rim",
+   "surface": "clay",
+   "outline": [
+    [
+     1,
+     4.4
+    ],
+    [
+     5,
+     1.6
+    ],
+    [
+     10,
+     1.4
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     15.4,
+     10
+    ],
+    [
+     10.6,
+     14
+    ],
+    [
+     4,
+     13
+    ],
+    [
+     0.4,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "stream",
+   "from": "water",
+   "says": "A thin stream, winding over the plain.",
+   "look": "a narrow stream; where it ran is imagined",
+   "stream": true,
+   "centreline": [
+    [
+     60,
+     30
+    ],
+    [
+     42,
+     18
+    ],
+    [
+     30,
+     20
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     12,
+     7.4
+    ]
+   ],
+   "width_m": [
+    1.8,
+    1.6,
+    1.9,
+    1.6,
+    2.2
+   ]
+  },
+  {
+   "id": "gully",
+   "from": "event-wearing",
+   "says": "A fresh gully, cut by a rare heavy rain.",
+   "look": "a shallow, raw-edged channel, dry until it rains",
+   "swale": true,
+   "centreline": [
+    [
+     -40,
+     2
+    ],
+    [
+     -26,
+     -3
+    ],
+    [
+     -14,
+     -7
+    ],
+    [
+     -3,
+     -13
+    ],
+    [
+     8,
+     -15
+    ],
+    [
+     24,
+     -22
+    ]
+   ],
+   "width_m": [
+    2.4,
+    2.8,
+    2.6,
+    3,
+    3,
+    3.8
+   ]
+  },
+  {
+   "id": "burrow",
+   "from": "burrows",
+   "says": "The mouth of a huge burrow, about a metre wide. Something big dug it.",
+   "look": "a dark round opening in a low bank with a fan of fresh soil",
+   "burrows": [
+    [
+     -7.4,
+     8.4,
+     1.5,
+     150
+    ],
+    [
+     -13,
+     12,
+     1.1,
+     190
+    ]
+   ]
+  },
+  {
+   "id": "shrubs",
+   "from": "shrubs",
+   "says": "Low bushes. Their kind is not known.",
+   "look": "scattered small, rounded shrubs",
+   "form": "broadleaf",
+   "tall_m": 1.5,
+   "crown_m": 2.4,
+   "scatter": {
+    "gap_m": 11,
+    "keep": 0.36,
+    "shore_m": [
+     2,
+     900
+    ],
+    "clear": [
+     [
+      0,
+      -3,
+      6
+     ],
+     [
+      -7,
+      8,
+      4
+     ],
+     [
+      6,
+      -9,
+      5
+     ]
+    ]
+   }
+  }
+ ],
+ "never": [
+  "forest",
+  "palm",
+  "lawn",
+  "snow",
+  "glacier",
+  "mountain",
+  "volcano",
+  "people",
+  "footprint"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "the big animals are alone: no fossil here shows a group",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 1,
+  "wide_m": 30
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "A cool, clear morning. Long shadows on the plain.",
+   "from": "light",
+   "sun": 0.15,
+   "wind": 0.25
+  },
+  {
+   "at": 38,
+   "say": "The wind gets up. Wind built this land.",
+   "from": "loess",
+   "sun": 0.6,
+   "wind": 0.7,
+   "dust": 0.2
+  },
+  {
+   "at": 70,
+   "say": "A dust storm. This dust, piled up for ages, is the ground itself.",
+   "from": "event-dust",
+   "sun": 0.7,
+   "wind": 1,
+   "dust": 1,
+   "cloud": 0.25
+  },
+  {
+   "at": 102,
+   "say": "A rare rain. The gully runs.",
+   "from": "event-wearing",
+   "sun": 0.7,
+   "wind": 0.45,
+   "cloud": 0.8,
+   "rain": 0.8,
+   "flood": 0.8
+  },
+  {
+   "at": 134,
+   "say": "Calm again. Plants hold the dust, and soil grows.",
+   "from": "event-calm",
+   "sun": 0.2,
+   "wind": 0.12,
+   "cloud": 0.15,
+   "flood": 0.15
+  }
+ ]
+}

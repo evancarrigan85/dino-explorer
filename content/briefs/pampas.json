@@ -1,0 +1,311 @@
+{
+ "id": "pampas",
+ "site": "pampas",
+ "title": "The Ice Age Pampas",
+ "current_as_of": "2026-12-21",
+ "summary": "An open, dry, windy plain where Buenos Aires now stands, about 1 million years ago, with giant ground sloths, glyptodonts and the giant bear Arctotherium angustidens.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The fossils came from the river shore at Buenos Aires, a hard, lumpy bed called the toscas. The city has now covered most of it.",
+    "status": "documented",
+    "why": "The study of the site calls it a fossil bed that is disappearing.",
+    "refs": [
+     "soibelzon2008"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 1 million years ago, in a stage called the Ensenadan.",
+    "status": "documented",
+    "why": "Iron grains in the shore beds point north, as a compass does today. They fit a short spell called the Jaramillo, about 1 million years ago. The rest of the Ensenada Formation covers a longer time.",
+    "refs": [
+     "soibelzon2008",
+     "tonni1999"
+    ]
+   },
+   {
+    "id": "why-this-moment",
+    "says": "Why here: the giant sloth and the giant bear are both recorded in these same shore beds.",
+    "status": "documented",
+    "why": "The shore study lists the bear among animals found only in this stage, and records Megatherium as scarce. So the pair share one place and one stage. No fossil shows them side by side.",
+    "refs": [
+     "soibelzon2008"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "landscape": [
+   {
+    "id": "plain",
+    "says": "A wide, open, nearly flat plain.",
+    "status": "inferred",
+    "why": "Most of the animals point to open country, and the ground is wind-laid silt in broad sheets.",
+    "refs": [
+     "soibelzon2008",
+     "tonni1999"
+    ],
+    "picture": "a broad, level plain to the edge of the picture, seen from above; colour changes, not cliffs"
+   },
+   {
+    "id": "low-rises",
+    "says": "Only the gentlest rises and hollows.",
+    "status": "imagined",
+    "why": "No source read here measures the old land surface. Breaks between the layers show that some ground was worn away before more dust fell.",
+    "refs": [
+     "tonni1999"
+    ],
+    "picture": "very soft swells, a few metres high at most; no real hills"
+   },
+   {
+    "id": "loess",
+    "says": "Fine, wind-blown silt, called loess, lies over everything.",
+    "status": "documented",
+    "why": "A quarry near La Plata shows seven main levels, laid mostly by wind. Each has a soil on it, and a gap before the next.",
+    "refs": [
+     "tonni1999"
+    ],
+    "picture": "soft, dusty brown ground, smooth between plants; bare patches with a faint wind grain"
+   },
+   {
+    "id": "soil-colour",
+    "says": "Brown ground, with reddish old soils and pale, limy lumps.",
+    "status": "inferred",
+    "why": "Descriptions of the Ensenada Formation speak of reddish old soils and layers of lime. These are colours of the rock now, and lime builds up slowly under the ground.",
+    "refs": [
+     "tonni1999"
+    ],
+    "picture": "warm brown silt with some redder patches; a few pale lime crumbs only where the ground is cut or dug"
+   },
+   {
+    "id": "water",
+    "says": "A shallow pool and a small stream.",
+    "status": "imagined",
+    "why": "Big animals need water, but no paper read here gives a lake or stream at this spot, its width or the way it ran.",
+    "refs": [],
+    "picture": "one shallow, silty brown pool with a muddy, trampled rim and one thin, winding stream; keep both small"
+   },
+   {
+    "id": "river-plate",
+    "says": "The great River Plate of today is not drawn.",
+    "status": "inferred",
+    "why": "The fossils were found on its shore, but that is where the rock shows now. No source read here says the wide river was there then.",
+    "refs": [
+     "soibelzon2008"
+    ]
+   },
+   {
+    "id": "grass",
+    "says": "A thin cover of low plants with bare earth between, probably with grass.",
+    "status": "inferred",
+    "why": "No grass fossil was found in anything read for this stage. Grassland is worked out from animals: glyptodonts, a peccary and a ground bird of open and half-open country.",
+    "refs": [
+     "soibelzon2008",
+     "picasso2009"
+    ],
+    "alternatives": "More scrub and less grass.",
+    "picture": "sparse, dull straw-green and grey-green tufts, more bare soil than lawn; never a lush green meadow"
+   },
+   {
+    "id": "shrubs",
+    "says": "A few low bushes.",
+    "status": "inferred",
+    "why": "The ground bird’s study speaks of open and half-open country. No leaf, wood or pollen names the bushes.",
+    "refs": [
+     "picasso2009"
+    ],
+    "picture": "scattered small, rounded shrubs, no species given"
+   },
+   {
+    "id": "climate",
+    "says": "Dry, and probably colder than today.",
+    "status": "inferred",
+    "why": "The animals point to dry, probably colder country. The quarry study reads most of its layers as laid down in half-dry to dry times.",
+    "refs": [
+     "soibelzon2008",
+     "tonni1999"
+    ]
+   },
+   {
+    "id": "burrows",
+    "says": "Big round burrow mouths, 0.7 to 2.1 m wide.",
+    "status": "inferred",
+    "why": "Caves this size are known in rocks of this stage at Mar del Plata, further south. They are said to be dug by the group that holds ground sloths and armadillos. None was confirmed at Buenos Aires.",
+    "refs": [
+     "dondas2009"
+    ],
+    "picture": "one or two dark, rounded openings in a low bank with a fan of fresh brown soil; about 1 m wide; no animal shown digging"
+   },
+   {
+    "id": "event-dust",
+    "says": "Dust storms.",
+    "status": "inferred",
+    "why": "Wind laid most of the ground here. A single storm is the artist’s, but blowing dust is what built the plain.",
+    "refs": [
+     "tonni1999"
+    ],
+    "event": true,
+    "picture": "a low tan haze crossing one side of the scene"
+   },
+   {
+    "id": "event-dry",
+    "says": "Dry spells, when pools shrank.",
+    "status": "inferred",
+    "why": "It follows from the dry climate. No single drought is recorded in the sources read.",
+    "refs": [
+     "soibelzon2008",
+     "tonni1999"
+    ],
+    "event": true,
+    "picture": "a pale, cracked rim around the pool"
+   },
+   {
+    "id": "event-calm",
+    "says": "Long calm times, when plants held the dust still and soil grew.",
+    "status": "documented",
+    "why": "Each of the seven wind-laid levels in the quarry carries a soil.",
+    "refs": [
+     "tonni1999"
+    ],
+    "event": true,
+    "picture": "greener, steadier ground; a slow change over many lifetimes, not weather"
+   },
+   {
+    "id": "event-wearing",
+    "says": "Times when wind or water wore the ground away.",
+    "status": "documented",
+    "why": "There is a break between one level and the next. The sources read do not say which of the two did the work.",
+    "refs": [
+     "tonni1999"
+    ],
+    "event": true,
+    "picture": "a shallow, freshly cut gully edge"
+   },
+   {
+    "id": "left-out",
+    "says": "No forest, no palms, no green lawn, no snow or glaciers, no mountains, no real hills, no wide river or sea, no volcano. No people. No Pehuén Có footprints. No Megatherium americanum, no Doedicurus, no Toxodon, Macrauchenia, horses or elephants’ kin shown as if known here.",
+    "status": "inferred",
+    "why": "There is no evidence for them in what was read, or they belong to a much younger time. Some of the animals may yet prove to be here; they were not confirmed.",
+    "refs": [
+     "soibelzon2008",
+     "soibelzon2010"
+    ],
+    "not": "forest, tall trees, palms, lush lawn, snow, glaciers, mountains, hills, sea, wide estuary, volcano, people, spears, Pehuén Có trackways, Doedicurus, Toxodon, Macrauchenia, horses, gomphotheres, flying birds given names"
+   },
+   {
+    "id": "light",
+    "says": "A cool, clear, windy morning with low sun and a little dust.",
+    "status": "imagined",
+    "why": "The hour and the weather are the artist’s. They fit a dry, probably colder plain.",
+    "refs": [],
+    "picture": "long soft shadows, pale sky light, tan haze far off"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from one stage, and most from one stretch of shore. They did not all stand there on one day.",
+    "status": "inferred",
+    "why": "The bear, both glyptodonts, Mesotherium, the wild dog, the peccary and Megatherium are recorded at the shore. The ground bird is from the same formation further down the coast. The sabre-toothed cat is only tied to the stage.",
+    "refs": [
+     "soibelzon2008",
+     "picasso2009",
+     "prevosti2007"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "alone",
+    "says": "The big animals are drawn one by one.",
+    "status": "inferred",
+    "why": "No herd, pack or flock was found in anything read. Only the bears have been found together.",
+    "refs": [
+     "soibelzon2009"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "bear-family",
+    "says": "A mother bear could have had her young with her.",
+    "status": "inferred",
+    "why": "Three bears were found in one old cave in the province: a grown female and two young. The authors think they were a family. The cave is not at this shore, and one find cannot prove that all three went in together.",
+    "refs": [
+     "soibelzon2009"
+    ],
+    "picture": "if shown, one adult and two smaller bears far from the old male; no cubs in danger",
+    "together": "same-formation"
+   },
+   {
+    "id": "sky-and-trees",
+    "says": "Nothing is named in the air or in trees.",
+    "status": "documented",
+    "why": "The one bird confirmed lives on the ground. No trees are known, so none has an animal in it.",
+    "refs": [
+     "picasso2009"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A giant sloth feeds on low plants. Far off, the old bear noses the air. A glyptodont trudges past a pool, and a small Mesotherium stands by. Nobody is chasing anybody.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. The animals share a stage, and most share the shore.",
+    "refs": [
+     "soibelzon2008",
+     "soibelzon2011"
+    ]
+   },
+   {
+    "id": "not-the-last-ice-age",
+    "says": "This is not the end of the Ice Age. It is about a million years ago.",
+    "status": "documented",
+    "why": "Most famous giants of the Pampas come from much younger layers. By then this giant bear had gone.",
+    "refs": [
+     "soibelzon2008",
+     "soibelzon2014"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "shore",
+    "says": "People gathered fossils from this shore until the growing city hid it.",
+    "status": "documented",
+    "why": "The study looked back over the old finds from the site.",
+    "refs": [
+     "soibelzon2008"
+    ]
+   },
+   {
+    "id": "den-2009",
+    "says": "In 2009 a cave with three giant bears was described, the first find of these bears together.",
+    "status": "documented",
+    "why": "The bears had been uncovered as a quarry was dug.",
+    "refs": [
+     "soibelzon2009"
+    ]
+   },
+   {
+    "id": "bear-2011",
+    "says": "In 2011 scientists described the largest bear known.",
+    "status": "documented",
+    "why": "It was an old male, with serious injuries he had lived through.",
+    "refs": [
+     "soibelzon2011"
+    ]
+   },
+   {
+    "id": "bird-2009",
+    "says": "In 2009 one shoulder bone showed that tinamous lived here too.",
+    "status": "documented",
+    "why": "It was the first of its family from this stage in the province.",
+    "refs": [
+     "picasso2009"
+    ]
+   }
+  ]
+ }
+}

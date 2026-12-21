@@ -53,6 +53,9 @@ const storyOf = s => {
   for (const k of [...S.lead, S.tie, S.web].flatMap(l => l.refs)) if (!refs[k]) bad.push('no verified paper ' + k);
   const named = Object.values(S.web.nodes).map(n => n[3] || n[0]);
   for (const c of s.cast) if (!named.includes(c.name)) bad.push('its food web leaves out ' + c.name);
+  // (anything else in it is a plant, a small thing in general, or named in `also` with why it is not in the site's own list)
+  for (const [k, v] of Object.entries(S.web.also || {})) if (!v || !Object.values(S.web.nodes).some(n => n[0] === k)) bad.push('its food web’s “also” names ' + k + ', which is not in it or has no reason');
+  for (const n of Object.values(S.web.nodes)) if (n[2] > 0 && !/plants|small/i.test(n[0]) && !(S.web.also || {})[n[0]] && !s.cast.some(c => c.name === (n[3] || n[0]))) bad.push('its food web holds ' + n[0] + ', which is not in the site’s list');
   if (bad.length) { console.error('PROBLEMS: the story of ' + s.id + ': ' + bad.join('; ')); process.exit(1); }
   const { web, about, ...rest } = S; return { ...rest, papers: Object.fromEntries([...new Set([...S.lead, S.tie].flatMap(l => l.refs))].map(k => [k, paperOf(k)])) };
 };
@@ -439,6 +442,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     });
     for (const sc of S.cast) if (!D.cast.some(c => c.name === sc.name)) say('the site lists ' + sc.name + ', which the diorama leaves out without saying so');
     const words = [D.caption, ...D.ground.flatMap(g => [g.says]), ...D.cast.map(c => c.says)].join(' ').toLowerCase();
+    // (the small picture on a place's card is framed by these three; one missing drew nothing at all, 21 Dec 2026)
+    if (D.card && !(Number.isFinite(D.card.x) && Number.isFinite(D.card.y) && D.card.wide_m > 0)) say('its card picture needs x, y and wide_m');
     for (const w of D.never || []) if (new RegExp('\\b' + w + '(s|es)?\\b').test(words.replace(/\bno [^.;:]*/g, '').replace(/\bnot [^.;:]*/g, ''))) say('its words name “' + w + '”, which it says must never be drawn');
     // who ate whom here, from the place's own food web: the animals of the view from above decide by it (app/src/diorama/behave.ts)
     const sf = path.join(ROOT, 'content', 'stories', D.site + '.json'), web = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).web : null, nameOf = k => { const n = web.nodes[k]; return (S.cast.find(c => c.name === (n[3] || n[0])) || {}).name; };

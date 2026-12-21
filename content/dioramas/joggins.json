@@ -1,0 +1,524 @@
+{
+ "id": "joggins",
+ "site": "joggins",
+ "name": "The Joggins coal swamp",
+ "where": "Nova Scotia, Canada",
+ "when": "about 315 million years ago",
+ "t": 315,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Brodia",
+   "plan": "pterosaur",
+   "len_m": 0.11,
+   "zone": "air",
+   "home": [
+    5,
+    1
+   ],
+   "start": 0.1,
+   "says": "A slim flying insect from an extinct group, not a dragonfly. Its wing was found in these rocks.",
+   "n": 3,
+   "len_is": "wingspan"
+  },
+  {
+   "name": "Hylonomus",
+   "plan": "sauropod",
+   "len_m": 0.2,
+   "zone": "bank",
+   "home": [
+    1.9,
+    1.3
+   ],
+   "start": 0.2,
+   "says": "A lizard-shaped animal as long as a ruler or less. Its bones were found inside hollow tree stumps here.",
+   "tone": "#8a7a4a",
+   "n": 2
+  },
+  {
+   "name": "Dendrerpeton",
+   "plan": "sauropod",
+   "len_m": 0.4,
+   "zone": "bank",
+   "home": [
+    1.2,
+    -3.4
+   ],
+   "start": 0.2,
+   "says": "A broad-headed early amphibian. It was one of the first animals found in a hollow tree here, in 1852.",
+   "tone": "#7a7a50"
+  },
+  {
+   "name": "Dendropupa",
+   "plan": "sauropod",
+   "len_m": 0.008,
+   "zone": "bank",
+   "home": [
+    3.7,
+    1.8
+   ],
+   "start": 0.2,
+   "says": "A land snail smaller than a fingernail. Its shells lie inside hollow trees with animal bones.",
+   "tone": "#c9b58a",
+   "n": 3
+  },
+  {
+   "name": "Xyloiulus",
+   "plan": "sauropod",
+   "len_m": 0.05,
+   "zone": "bank",
+   "home": [
+    2.4,
+    3.4
+   ],
+   "start": 0.2,
+   "says": "A finger-long millipede. Its fossils come from the hollow trees here.",
+   "tone": "#8a4a34",
+   "n": 2
+  },
+  {
+   "name": "Arthropleura",
+   "plan": "sauropod",
+   "len_m": 1.5,
+   "zone": "bank",
+   "home": [
+    3.4,
+    -6.6
+   ],
+   "start": 0.3,
+   "says": "A giant many-legged animal. Here it left wide tracks across a muddy river bed.",
+   "tone": "#94553a"
+  },
+  {
+   "name": "Calligenethlon",
+   "plan": "sauropod",
+   "len_m": 0.7,
+   "zone": "bank",
+   "home": [
+    -0.2,
+    -5.6
+   ],
+   "start": 0.5,
+   "says": "A large-headed, short-legged hunter with sharp cone-shaped teeth. Skeletons were found here.",
+   "tone": "#5f6b4a"
+  },
+  {
+   "name": "Strepsodus",
+   "plan": "fish-stout",
+   "len_m": 3,
+   "zone": "water",
+   "home": [
+    -9,
+    -6
+   ],
+   "start": 0.2,
+   "says": "A big fish with fleshy fins and curved fangs. Its teeth and scales were found here."
+  },
+  {
+   "name": "Orthacanthus",
+   "plan": "fish-eel",
+   "len_m": 2,
+   "zone": "water",
+   "home": [
+    -10,
+    6
+   ],
+   "start": 0.2,
+   "says": "An eel-shaped shark with a long spine behind its head. Spines were found here."
+  },
+  {
+   "name": "a horseshoe crab",
+   "plan": "turtle",
+   "len_m": 0.03,
+   "zone": "water",
+   "home": [
+    -4,
+    3
+   ],
+   "start": 0.2,
+   "says": "A small horseshoe crab. It left curved digging marks in the mud, some only 7 mm wide.",
+   "tone": "#7a6a48",
+   "n": 2
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "swamp",
+ "world_m": {
+  "w": 300,
+  "h": 300
+ },
+ "open": {
+  "x": 2.4,
+  "y": -2.4,
+  "across_m": 20,
+  "wide_m": 10.4
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "south-east",
+  "shadow": 0.9
+ },
+ "ground": [
+  {
+   "id": "river",
+   "from": "rivers",
+   "says": "A slow, muddy river winding through the swamp.",
+   "look": "one winding channel; brown-grey, its real colour not known",
+   "centreline": [
+    [
+     -30,
+     -170
+    ],
+    [
+     -18,
+     -110
+    ],
+    [
+     -32,
+     -60
+    ],
+    [
+     -12,
+     -18
+    ],
+    [
+     -13,
+     8
+    ],
+    [
+     -28,
+     40
+    ],
+    [
+     -14,
+     90
+    ],
+    [
+     -34,
+     170
+    ]
+   ],
+   "width_m": [
+    24,
+    22,
+    24,
+    21,
+    22,
+    24,
+    22,
+    26
+   ]
+  },
+  {
+   "id": "black-water",
+   "from": "standing-water",
+   "says": "Still, dark water between the trees.",
+   "look": "tea-brown to black, under a moss-green edge",
+   "pool": true,
+   "outline": [
+    [
+     6,
+     3
+    ],
+    [
+     10,
+     1.6
+    ],
+    [
+     14,
+     4
+    ],
+    [
+     13,
+     8.5
+    ],
+    [
+     9.5,
+     10
+    ],
+    [
+     7.4,
+     8
+    ],
+    [
+     5,
+     7.4
+    ]
+   ]
+  },
+  {
+   "id": "back-pool",
+   "from": "standing-water",
+   "says": "Still, dark water between the trees.",
+   "look": "another pool",
+   "pool": true,
+   "outline": [
+    [
+     14,
+     -14
+    ],
+    [
+     20,
+     -16
+    ],
+    [
+     27,
+     -12
+    ],
+    [
+     24,
+     -5
+    ],
+    [
+     17,
+     -6.5
+    ]
+   ]
+  },
+  {
+   "id": "mudbank",
+   "from": "ground",
+   "says": "Wet, grey-green mud.",
+   "look": "bare wet mud beside the river",
+   "surface": "marsh",
+   "outline": [
+    [
+     -3,
+     -12
+    ],
+    [
+     4,
+     -14
+    ],
+    [
+     9,
+     -10
+    ],
+    [
+     7,
+     -5
+    ],
+    [
+     2,
+     -3.6
+    ],
+    [
+     -2,
+     -5
+    ]
+   ]
+  },
+  {
+   "id": "flood-way",
+   "from": "flow",
+   "says": "The way the last flood went.",
+   "look": "a shallow, muddy channel, full only in a flood",
+   "swale": true,
+   "centreline": [
+    [
+     30,
+     -1
+    ],
+    [
+     20,
+     -2
+    ],
+    [
+     12,
+     -1.4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     -2,
+     1.6
+    ]
+   ],
+   "width_m": [
+    3,
+    2.6,
+    2.4,
+    2.8,
+    3.6
+   ]
+  },
+  {
+   "id": "scale-trees",
+   "from": "trees",
+   "says": "Scale trees: tall bare poles with small tufts on top.",
+   "look": "separate, bare trunks, unevenly spaced; the height of the whole tree is borrowed from other places",
+   "form": "scale-tree",
+   "tall_m": 22,
+   "crown_m": 5.5,
+   "scatter": {
+    "gap_m": 7.5,
+    "keep": 0.42,
+    "shore_m": [
+     0.8,
+     900
+    ],
+    "clear": [
+     [
+      2,
+      0,
+      4.2
+     ],
+     [
+      5,
+      -9,
+      4.4
+     ],
+     [
+      1,
+      8,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hollow",
+   "from": "hollow-trees",
+   "says": "A dead tree, broken off and hollow. Animals were found inside ones like this.",
+   "look": "a dark ring with a black hole in the middle",
+   "form": "stump",
+   "tall_m": 1.7,
+   "crown_m": 1.1,
+   "at": [
+    [
+     3.2,
+     2.6
+    ],
+    [
+     7,
+     -7.6
+    ],
+    [
+     -1,
+     -9.5
+    ]
+   ]
+  },
+  {
+   "id": "thickets",
+   "from": "thickets",
+   "says": "Giant horsetails, close together at the water’s edge.",
+   "look": "dense, feathery green clumps on the river’s mud",
+   "form": "broadleaf",
+   "tall_m": 2.6,
+   "crown_m": 1.7,
+   "scatter": {
+    "gap_m": 2.3,
+    "keep": 0.5,
+    "shore_m": [
+     0.3,
+     2.4
+    ],
+    "clear": [
+     [
+      0,
+      -6,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "logs",
+   "from": "standing-water",
+   "says": "A fallen trunk.",
+   "look": "a trunk lying in the mud",
+   "at": [
+    [
+     5.6,
+     -5.6,
+     5,
+     0.5,
+     0.42
+    ],
+    [
+     10.4,
+     0.4,
+     4.4,
+     2.4,
+     0.36
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "grass",
+  "flower",
+  "palm",
+  "conifer",
+  "bird",
+  "dinosaur",
+  "lagoon",
+  "reptile egg"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "no hunting is shown",
+   "Hylonomus is beside a hollow stump, not falling in and not in a nest",
+   "every animal is alone",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 3,
+  "y": 0,
+  "wide_m": 17
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Low mist over black water. It is very quiet.",
+   "from": "light",
+   "sun": 0.18,
+   "mist": 0.95,
+   "wind": 0.05
+  },
+  {
+   "at": 38,
+   "say": "The sun finds gaps between the bare trunks.",
+   "from": "trees",
+   "sun": 0.8,
+   "mist": 0.25,
+   "wind": 0.15
+  },
+  {
+   "at": 70,
+   "say": "The wind turns. A storm is coming in.",
+   "from": "climate",
+   "sun": 0.8,
+   "wind": 0.85,
+   "cloud": 0.8
+  },
+  {
+   "at": 94,
+   "say": "Heavy rain. The river pushes in among the trees.",
+   "from": "rivers",
+   "sun": 0.8,
+   "wind": 0.6,
+   "cloud": 0.95,
+   "rain": 1,
+   "flood": 1
+  },
+  {
+   "at": 130,
+   "say": "Still again. Floods like this buried trees standing up.",
+   "from": "drowned-forests",
+   "sun": 0.15,
+   "mist": 0.5,
+   "wind": 0.08,
+   "cloud": 0.3,
+   "flood": 0.35
+  }
+ ]
+}

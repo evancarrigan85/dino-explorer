@@ -1,0 +1,181 @@
+{
+ "id": "djadokhta",
+ "name": "The Flaming Cliffs",
+ "where": "Bayan Zag, southern Mongolia",
+ "at": [
+  44.14,
+  103.72
+ ],
+ "t": 75,
+ "from": 75,
+ "to": 71,
+ "when": "about 75–71 million years ago",
+ "open": [
+  "Protoceratops",
+  "Oviraptor"
+ ],
+ "blurb": "Red sand dunes as high as a house, or much higher, with pools between them after rain. Here, in 1923, a dinosaur was found lying over its nest of eggs.",
+ "setting": "A field of big sand dunes. Their steep sides faced north-east, so the wind mostly blew from the south-west. Streams ran between the dunes at times and left shallow pools. It was dry, with rain in one season.",
+ "rock": "Reddish-orange sandstone made from dune sand, with thin lenses of brown mud from pools and hard limy layers (the Bayn Dzak Member of the Djadokhta Formation).",
+ "plants": "Only roots are left: some up to 60 cm long, and root shapes in the dune sand itself. So a few tough plants grew on and between the dunes. What they looked like above ground is not known.",
+ "know": "Skeletons lie in sand with no layers in it, not in the layered sand of moving dunes. At Ukhaa Tolgod, geologists read that sand as slides: heavy rain soaked the big dunes and their sides slipped, burying animals quickly.",
+ "debate": "What buried the animals? One team says dunes slid after heavy rain. Others say sandstorms did it, at least at Tugrikin Shireh and in China. It may have been different in different places.",
+ "cast": [
+  {
+   "name": "Protoceratops",
+   "zone": "bank",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/protoceratops.html",
+    "text": "the Natural History Museum’s figure for a grown animal"
+   },
+   "note": "a sheep-sized plant-eater with a beak and a bony frill",
+   "found_at": "Bayan Zag (extremely common), Tugrikin Shireh (abundant), Ukhaa Tolgod",
+   "outline": "Protoceratops"
+  },
+  {
+   "name": "Velociraptor",
+   "zone": "bank",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/velociraptor.html",
+    "text": "the Natural History Museum’s figure, most of it tail"
+   },
+   "note": "a small feathered hunter with a big curved claw on each foot",
+   "found_at": "Bayan Zag (the first skull and a finger); complete skeletons from Tugrikin Shireh and Chimney Buttes near by. At Ukhaa Tolgod the named dromaeosaurid is Tsaagan instead",
+   "outline": "Velociraptor"
+  },
+  {
+   "name": "Oviraptor",
+   "zone": "bank",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/oviraptor.html",
+    "text": "the Natural History Museum’s figure"
+   },
+   "note": "a toothless, beaked dinosaur, found lying over its nest",
+   "found_at": "Bayan Zag only for sure. Ukhaa Tolgod’s nest-sitter is a different animal, Citipati",
+   "outline": "Oviraptor"
+  },
+  {
+   "name": "Saurornithoides",
+   "zone": "bank",
+   "len": 2,
+   "sz": {
+    "k": "range",
+    "a": 2,
+    "b": 3
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/saurornithoides.html",
+    "text": "the Natural History Museum says 3 m; its one skull is only 19 cm long, so it is drawn at 2 m"
+   },
+   "note": "a light, long-legged, bird-like hunter; one skeleton known",
+   "found_at": "Bayan Zag only (the exact spot was never written down). Ukhaa Tolgod’s troodontid is Byronosaurus",
+   "outline": "Stenonychosaurus (Troodon)"
+  },
+  {
+   "name": "Pinacosaurus",
+   "zone": "bank",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nhm.ac.uk/discover/dino-directory/pinacosaurus.html",
+    "text": "the Natural History Museum’s figure for a grown animal"
+   },
+   "note": "an armoured plant-eater with a club on its tail",
+   "found_at": "Bayan Zag (the first skull), Ukhaa Tolgod. The famous groups of young ones are from Alag Teeg, in older rock, and Bayan Mandahu in China",
+   "outline": "Pinacosaurus"
+  },
+  {
+   "name": "Estesia",
+   "zone": "bank",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "relatives",
+    "ref": "yi2013",
+    "text": "a guess from living lizards with the same build; its skull is up to 15 cm long, but no whole body is known"
+   },
+   "note": "a big lizard with grooves in its teeth for venom",
+   "found_at": "Bayan Zag and Ukhaa Tolgod",
+   "outline": "Komodo Dragon"
+  },
+  {
+   "name": "Zalambdalestes",
+   "zone": "bank",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2,
+    "m": "body"
+   },
+   "basis": {
+    "k": "relatives",
+    "ref": "wible2004",
+    "text": "a guess: its skull is nearly 5 cm long, and small mammals are roughly four skulls long without the tail"
+   },
+   "note": "a small, long-legged mammal with a long thin snout",
+   "found_at": "Bayan Zag (the first one named), Tugrikin Shireh and Ukhaa Tolgod",
+   "outline": "Eomaia"
+  },
+  {
+   "name": "Kryptobaatar",
+   "zone": "bank",
+   "len": 0.12,
+   "sz": {
+    "k": "about",
+    "a": 0.12,
+    "m": "body"
+   },
+   "basis": {
+    "k": "relatives",
+    "ref": "wible2000",
+    "text": "a guess: its skull is 2.5 to 3.2 cm long, and small mammals are roughly four skulls long without the tail"
+   },
+   "note": "a mouse-sized mammal from a group that has died out",
+   "found_at": "Bayan Zag (the first one named), Tugrikin Shireh, Ukhaa Tolgod",
+   "outline": "Taeniolabis"
+  },
+  {
+   "name": "Shamosuchus",
+   "zone": "water",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "relatives",
+    "ref": "pol2009",
+    "text": "a guess: only skulls and parts of the body are known, and its snout is short"
+   },
+   "note": "a small, short-snouted relative of crocodiles",
+   "found_at": "Bayan Zag (the first skull) and Ukhaa Tolgod",
+   "outline": "Saltwater Crocodile"
+  }
+ ]
+}

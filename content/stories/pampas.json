@@ -1,0 +1,162 @@
+{
+ "site": "pampas",
+ "about": "The Ice Age Pampas as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 1.1,
+ "to": 0.9,
+ "lead": [
+  {
+   "name": "Megatherium gallardoi",
+   "did": "Rare here, and mostly found in pieces",
+   "status": "documented",
+   "refs": [
+    "soibelzon2008",
+    "soibelzon2010"
+   ],
+   "why": "Megatherium is recorded in these rocks, but it is scarce and mostly broken. The famous Megatherium americanum is common only in much younger layers."
+  },
+  {
+   "name": "Arctotherium angustidens",
+   "did": "Ate meat, and probably plants too",
+   "status": "documented",
+   "refs": [
+    "soibelzon2008",
+    "soibelzon2011",
+    "soibelzon2014"
+   ],
+   "why": "It is found in these rocks and only in rocks of this stage. Its teeth, bones and chemistry point to meat from big animals, much of it perhaps from carcasses, with some plants."
+  },
+  {
+   "name": "Glyptodon munizi",
+   "did": "Lived only in this stage",
+   "status": "documented",
+   "refs": [
+    "soibelzon2008",
+    "soibelzon2010"
+   ],
+   "why": "It is named in the study of this shore as one of the animals found only in this stage."
+  },
+  {
+   "name": "Mesotherium cristatum",
+   "did": "Left 7 in every 10 fossils here",
+   "status": "documented",
+   "refs": [
+    "soibelzon2008"
+   ],
+   "why": "About 300 of its fossils are reported from this shore, some 70 in every 100 collected. It is the marker fossil for this stage."
+  },
+  {
+   "name": "Theriodictis platensis",
+   "did": "A meat-eater of the open plain",
+   "status": "documented",
+   "refs": [
+    "soibelzon2008",
+    "prevosti2010"
+   ],
+   "why": "It is named in the study of this shore. A study of South American dogs counts its genus among the large ones that lived on meat."
+  }
+ ],
+ "web": {
+  "title": "The Ice Age Pampas",
+  "where": "Buenos Aires, about 1 million years ago",
+  "also": {
+   "Carcasses of big plant-eaters": "A meal, not a kind of animal."
+  },
+  "note": "No fossil meal was found for this place. Every link is worked out from teeth, bones and chemistry, or from relatives. The wild dog Theriodictis was a meat-eater, but nothing we could read says which animals it ate here.",
+  "refs": [
+   "soibelzon2011",
+   "soibelzon2014"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants of the plain",
+    "🌾",
+    0
+   ],
+   "meg": [
+    "Megatherium gallardoi, a giant sloth",
+    "🦥",
+    1,
+    "Megatherium gallardoi"
+   ],
+   "gly": [
+    "Glyptodon munizi",
+    "🛡️",
+    1,
+    "Glyptodon munizi"
+   ],
+   "car": [
+    "Carcasses of big plant-eaters",
+    "🦴",
+    1
+   ],
+   "bea": [
+    "Arctotherium angustidens, a giant bear",
+    "🐻",
+    2,
+    "Arctotherium angustidens"
+   ],
+   "x3": [
+    "Neosclerocalyptus pseudornatus",
+    "🛡️",
+    1
+   ],
+   "x4": [
+    "Mesotherium cristatum",
+    "🐾",
+    1
+   ],
+   "x5": [
+    "Theriodictis platensis",
+    "🐺",
+    2
+   ]
+  },
+  "links": [
+   [
+    "car",
+    "bea",
+    "likely",
+    "Its teeth, build and bone chemistry point to meat from big animals, and scavenging was probably common."
+   ],
+   [
+    "pla",
+    "bea",
+    "likely",
+    "The same study finds it also ate plants."
+   ],
+   [
+    "pla",
+    "meg",
+    "likely",
+    "Read as a plant-eater, one of the many here. No fossil meal was found."
+   ],
+   [
+    "pla",
+    "gly",
+    "likely",
+    "Read as a plant-eater, one of the many here. No fossil meal was found."
+   ]
+  ]
+ },
+ "short": "The Pampas",
+ "say": "In Argentina, a million years ago, dust blew over a wide, dry plain. Giant ground sloths longer than a car lived here. So did Arctotherium, the largest bear known, and glyptodonts inside shells of bone. In one cave, a mother bear and two young were found together. No people had come to this land yet.",
+ "rests": [
+  "plain",
+  "loess",
+  "grass",
+  "bear-family",
+  "together"
+ ],
+ "tie": {
+  "say": "Three giant bears were found together in one cave: a grown female and two young.",
+  "how": "The bones lay in a burrow or den elsewhere in the province. A mother with her cubs fits best, but one find cannot prove they went in together.",
+  "status": "inferred",
+  "refs": [
+   "soibelzon2009"
+  ]
+ },
+ "ground": {
+  "from": "age",
+  "say": "A million years is a short time for a continent. This ground lay almost exactly where it does now."
+ }
+}

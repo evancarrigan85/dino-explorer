@@ -1,0 +1,224 @@
+{
+ "site": "joggins",
+ "about": "The Joggins coal swamp as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 318,
+ "to": 314,
+ "lead": [
+  {
+   "name": "Hylonomus",
+   "did": "Sheltered in hollow trees, or fell in",
+   "status": "inferred",
+   "refs": [
+    "calder2026",
+    "reisz2025",
+    "carpenter2015",
+    "dawson1891"
+   ],
+   "why": "The bones come from inside upright fossil trees. Whether it lived in them or was trapped is argued over: a 2026 study favours living in them."
+  },
+  {
+   "name": "Arthropleura",
+   "did": "Crossed a drying river channel",
+   "status": "documented",
+   "refs": [
+    "prescott2014",
+    "davies2022"
+   ],
+   "why": "Large trackways of its kind cross a wrinkled mud surface in an old river channel at Coal Mine Point. Its body length here is not known."
+  },
+  {
+   "name": "Dendrerpeton",
+   "did": "Walked the muddy ground near the trees",
+   "status": "inferred",
+   "refs": [
+    "dawson1854",
+    "dawson1862",
+    "arbez2022",
+    "holmes1998"
+   ],
+   "why": "Bones were found in upright hollow trees with land snails, and Dawson read its home as a peaty, muddy swamp that often flooded. How far it stayed from water is not certain."
+  },
+  {
+   "name": "Strepsodus",
+   "did": "Hunted in the channels and bays",
+   "status": "inferred",
+   "refs": [
+    "carpenter2015",
+    "jeffery2012",
+    "chipman2020"
+   ],
+   "why": "Teeth and scales are listed from Joggins museum drawers. That such fish hunted other fish is worked out from their size and teeth."
+  },
+  {
+   "name": "Brodia",
+   "did": "Flew among the trees on long, thin wings",
+   "status": "inferred",
+   "refs": [
+    "prokop2017"
+   ],
+   "why": "Brodia jogginsensis was named from a wing found here. That it flew among these trees at this moment is worked out, not seen. The outline is a relative with broader wings."
+  }
+ ],
+ "web": {
+  "title": "The Joggins coal swamp",
+  "where": "Nova Scotia, about 315 million years ago",
+  "also": {
+   "Tubeworms": "Tiny tubes, too small to see from above."
+  },
+  "note": "Few meals are proved here. Fossil droppings and teeth show who could hunt. Most links are worked out from body shape, size and place. No link says an animal hunted at this moment.",
+  "refs": [
+   "adams2025",
+   "calder2026",
+   "carpenter2015",
+   "chipman2020",
+   "falconlang2004",
+   "falconlang2006",
+   "grey2011",
+   "ogogain2016",
+   "zaton2014"
+  ],
+  "nodes": {
+   "rot": [
+    "Rotting plants",
+    "🍂",
+    0
+   ],
+   "tub": [
+    "Tubeworms",
+    "🪱",
+    1
+   ],
+   "sna": [
+    "Dendropupa, a land snail",
+    "🐌",
+    1,
+    "Dendropupa"
+   ],
+   "mil": [
+    "Xyloiulus, a millipede",
+    "🐛",
+    1,
+    "Xyloiulus"
+   ],
+   "fis": [
+    "Small fish",
+    "🐟",
+    2
+   ],
+   "hyl": [
+    "Hylonomus",
+    "🦎",
+    2
+   ],
+   "den": [
+    "Dendrerpeton",
+    "🐸",
+    2
+   ],
+   "cal": [
+    "Calligenethlon",
+    "🦎",
+    3
+   ],
+   "ort": [
+    "Orthacanthus, a shark",
+    "🦈",
+    3,
+    "Orthacanthus"
+   ],
+   "str": [
+    "Strepsodus, a big fish",
+    "🐟",
+    3,
+    "Strepsodus"
+   ],
+   "x0": [
+    "Brodia",
+    "🪰",
+    1
+   ],
+   "x5": [
+    "Arthropleura",
+    "🐛",
+    1
+   ],
+   "x9": [
+    "a horseshoe crab",
+    "🦀",
+    1
+   ]
+  },
+  "links": [
+   [
+    "rot",
+    "sna",
+    "likely",
+    "Its shells cluster around dead plant scraps in an old river pool."
+   ],
+   [
+    "rot",
+    "mil",
+    "likely",
+    "Worked out from living millipedes, which mostly eat rotting plants, and from its place in the hollow trees."
+   ],
+   [
+    "mil",
+    "hyl",
+    "likely",
+    "It is the right size to eat millipedes, and lay in the same kind of hollow tree. Bits of small many-legged animals are reported in fossil droppings from four-legged animals here, but nobody knows which animal left them."
+   ],
+   [
+    "mil",
+    "den",
+    "likely",
+    "The same clue: bits of small many-legged animals in droppings whose maker is unknown."
+   ],
+   [
+    "fis",
+    "cal",
+    "likely",
+    "Its cone-shaped teeth and life near water suit fish. Not seen in a fossil meal."
+   ],
+   [
+    "tub",
+    "fis",
+    "proof",
+    "About a third of the tiny tubes had been broken and mended. Something nibbled them, most probably fish. The healed damage is real, but the biter is worked out."
+   ],
+   [
+    "fis",
+    "ort",
+    "likely",
+    "In New Brunswick, somewhat later, droppings thought to be from this shark hold teeth of young sharks. No such meal is known from Joggins."
+   ],
+   [
+    "fis",
+    "str",
+    "likely",
+    "Fossil fish droppings here came from meat-eaters. The biggest are thought to be from large fleshy-finned fish like this one."
+   ]
+  ]
+ },
+ "short": "Joggins",
+ "say": "In Nova Scotia, 315 million years ago, giant scale trees stood in a dark, wet swamp. Again and again the bay drowned the forest, and mud buried the trees standing up. Some rotted hollow. Inside those hollow trunks people found Hylonomus, one of the oldest known relatives of today’s reptiles, birds and mammals.",
+ "rests": [
+  "trees",
+  "hollow-trees",
+  "drowned-forests",
+  "hylonomus",
+  "together"
+ ],
+ "tie": {
+  "say": "The trees are still standing in the cliff, one forest above another.",
+  "how": "The bay flooded the swamp and mud buried the trunks upright. Rivers filled the bay in, and a new forest grew on top. Dozens of levels in the cliff hold standing trees.",
+  "status": "documented",
+  "refs": [
+   "davies2006",
+   "calder2026"
+  ]
+ },
+ "ground": {
+  "from": "then",
+  "say": "Back then this ground lay close to the equator, far inside a great continent."
+ }
+}

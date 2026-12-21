@@ -698,7 +698,7 @@
  "card": {
   "x": 2,
   "y": 0,
-  "across_m": 62
+  "wide_m": 62
  },
  "acts_s": 150,
  "acts": [

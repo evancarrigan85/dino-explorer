@@ -1,0 +1,420 @@
+{
+ "id": "djadokhta",
+ "site": "djadokhta",
+ "name": "The Flaming Cliffs",
+ "where": "Bayan Zag, southern Mongolia",
+ "when": "about 75–71 million years ago",
+ "t": 75,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Protoceratops",
+   "plan": "sauropod",
+   "len_m": 1.8,
+   "zone": "bank",
+   "home": [
+    -1.2,
+    0.2
+   ],
+   "start": 0.2,
+   "says": "Protoceratops, a beaked plant-eater with a bony frill. Its bones are extremely common at the Flaming Cliffs.",
+   "n": 4,
+   "tone": "#8a5a3e"
+  },
+  {
+   "name": "Velociraptor",
+   "plan": "runner",
+   "len_m": 1.8,
+   "zone": "bank",
+   "home": [
+    6.4,
+    -3
+   ],
+   "start": 0.45,
+   "says": "Velociraptor, a feathered hunter. The first one ever named was a skull and a claw from the Flaming Cliffs.",
+   "tone": "#6d5140"
+  },
+  {
+   "name": "Oviraptor",
+   "plan": "runner",
+   "len_m": 2,
+   "zone": "bank",
+   "home": [
+    -3.6,
+    6.6
+   ],
+   "start": 0.1,
+   "says": "Oviraptor, found in 1923 lying over a nest of eggs. It was called an egg thief. The eggs were its own kind.",
+   "tone": "#6b6257"
+  },
+  {
+   "name": "Saurornithoides",
+   "plan": "runner",
+   "len_m": 2,
+   "zone": "bank",
+   "home": [
+    2,
+    13
+   ],
+   "start": 0.6,
+   "says": "Saurornithoides, a bird-like dinosaur. Only one is known for certain, and it came from the Flaming Cliffs.",
+   "tone": "#5d5a58"
+  },
+  {
+   "name": "Pinacosaurus",
+   "plan": "sauropod",
+   "len_m": 5,
+   "zone": "bank",
+   "home": [
+    3,
+    -4.4
+   ],
+   "start": 0.3,
+   "says": "Pinacosaurus, an armoured dinosaur. The first skull ever named came from the Flaming Cliffs.",
+   "tone": "#7d5f49"
+  },
+  {
+   "name": "Estesia",
+   "plan": "sauropod",
+   "len_m": 1,
+   "zone": "bank",
+   "home": [
+    -5,
+    2.6
+   ],
+   "start": 0.7,
+   "says": "Estesia, a big lizard. Its teeth have grooves like those that carry venom in the living Gila monster.",
+   "tone": "#806a4c"
+  },
+  {
+   "name": "Zalambdalestes",
+   "plan": "sauropod",
+   "len_m": 0.2,
+   "zone": "bank",
+   "home": [
+    -2.2,
+    3.6
+   ],
+   "start": 0.2,
+   "says": "Zalambdalestes, a small mammal with a long, thin snout and long back legs, like an elephant shrew.",
+   "tone": "#7a6450"
+  },
+  {
+   "name": "Kryptobaatar",
+   "plan": "sauropod",
+   "len_m": 0.12,
+   "zone": "bank",
+   "home": [
+    1.2,
+    1
+   ],
+   "start": 0.2,
+   "says": "Kryptobaatar, a mouse-sized mammal of a kind that has died out. The first one named came from the Flaming Cliffs.",
+   "tone": "#6d5a48"
+  },
+  {
+   "name": "Shamosuchus",
+   "plan": "croc",
+   "len_m": 1,
+   "zone": "water",
+   "home": [
+    6,
+    4.4
+   ],
+   "start": 0.2,
+   "says": "Shamosuchus, a short-snouted relative of crocodiles. It needed water, so there was some here at times."
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: whether these animals met on one day is not known.",
+ "land": "dunes",
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": 1,
+  "y": -1.5,
+  "across_m": 27,
+  "wide_m": 15.5
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "south-west",
+  "shadow": 2.1
+ },
+ "ground": [
+  {
+   "id": "dunes",
+   "from": "dunes",
+   "says": "Big dunes of red sand. The wind built them.",
+   "look": "long ridges, a gentle south-west side combed with ripples",
+   "dunes": {
+    "to_deg": 28,
+    "spacing_m": 150,
+    "tall_m": 13,
+    "steep_deg": 28,
+    "flat_m": 40,
+    "foot": [
+     -4.5,
+     -7
+    ]
+   }
+  },
+  {
+   "id": "steep-sides",
+   "from": "wind",
+   "says": "The steep side of a dune. It faces away from the wind.",
+   "look": "every steep face looks north-east, in shade; tongues of sand run down it"
+  },
+  {
+   "id": "flat",
+   "from": "flats",
+   "says": "The low flat between two dunes, where rain water stood.",
+   "look": "darker, firmer ground with a skin of blown sand"
+  },
+  {
+   "id": "pool",
+   "from": "water",
+   "says": "A rain pool. It will be gone in a few weeks.",
+   "look": "shallow, muddy; its colour is imagined",
+   "pool": true,
+   "outline": [
+    [
+     1.5,
+     4.2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     8,
+     0.6
+    ],
+    [
+     13,
+     1.5
+    ],
+    [
+     15,
+     4.5
+    ],
+    [
+     11,
+     7.4
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     4.5,
+     9.4
+    ],
+    [
+     1.6,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "mud",
+   "from": "flats",
+   "says": "Mud, cracking as it dries.",
+   "look": "pale, cracked mud on the side of the pool that dried first",
+   "surface": "clay",
+   "outline": [
+    [
+     -1,
+     4
+    ],
+    [
+     2.4,
+     0.4
+    ],
+    [
+     7,
+     -1.4
+    ],
+    [
+     13,
+     -0.5
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     11,
+     9.6
+    ],
+    [
+     6,
+     11.4
+    ],
+    [
+     -0.4,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "slide",
+   "from": "slides",
+   "says": "An old slide. After heavy rain, wet sand slipped down here.",
+   "look": "a fan of sand with lobed toes, at the foot of the steep side",
+   "surface": "slide",
+   "outline": [
+    [
+     -3,
+     -9.5
+    ],
+    [
+     1,
+     -13
+    ],
+    [
+     4,
+     -12.5
+    ],
+    [
+     6,
+     -9
+    ],
+    [
+     4.4,
+     -6
+    ],
+    [
+     1.6,
+     -5.2
+    ],
+    [
+     -1.4,
+     -5.8
+    ]
+   ]
+  },
+  {
+   "id": "shrubs",
+   "from": "plants",
+   "says": "Tough little plants. What they looked like is not known.",
+   "look": "widely spaced low, woody shrubs; their shape is imagined",
+   "form": "broadleaf",
+   "tall_m": 1.1,
+   "crown_m": 2,
+   "scatter": {
+    "gap_m": 9,
+    "keep": 0.34,
+    "shore_m": [
+     2.5,
+     900
+    ],
+    "clear": [
+     [
+      -3,
+      0,
+      4
+     ],
+     [
+      4,
+      -5,
+      3
+     ],
+     [
+      -4,
+      5,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nest",
+   "from": "oviraptor",
+   "says": "A nest: a ring of long eggs, laid in pairs.",
+   "look": "a ring of eggs in a low mound of sand",
+   "nests": [
+    [
+     -4.9,
+     5.2,
+     1.25
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "grass",
+  "grassland",
+  "palm",
+  "forest",
+  "cactus",
+  "camel",
+  "oasis"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "no fight is shown: the fighting pair is from another place",
+   "the Oviraptor keeps close to its nest",
+   "every animal is alone, for no bonebed read about here holds a group",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 1,
+  "y": 0,
+  "wide_m": 18
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Late sun after rain. The dunes throw long shadows.",
+   "from": "light",
+   "sun": 0.12,
+   "wind": 0.12
+  },
+  {
+   "at": 40,
+   "say": "The wind picks up, from the south-west as it mostly did.",
+   "from": "wind",
+   "sun": 0.45,
+   "wind": 0.6,
+   "dust": 0.25,
+   "cloud": 0.15
+  },
+  {
+   "at": 72,
+   "say": "Sand streams off the crests. This is how a dune moves.",
+   "from": "wind",
+   "sun": 0.7,
+   "wind": 1,
+   "dust": 0.85,
+   "cloud": 0.3
+  },
+  {
+   "at": 102,
+   "say": "Rain. Wet sand is heavy, and a steep side can slip.",
+   "from": "slides",
+   "sun": 0.75,
+   "wind": 0.5,
+   "cloud": 0.85,
+   "rain": 0.85
+  },
+  {
+   "at": 128,
+   "say": "It clears. The pools between the dunes fill.",
+   "from": "water",
+   "sun": 0.15,
+   "wind": 0.12,
+   "cloud": 0.2
+  }
+ ]
+}

@@ -1,0 +1,480 @@
+{
+ "id": "joggins",
+ "site": "joggins",
+ "title": "The Joggins coal swamp",
+ "current_as_of": "2026-12-21",
+ "summary": "A tropical coal swamp in what is now Nova Scotia, about 315 million years ago: pole-like scale trees standing in wet, dark ground, winding muddy rivers, a brackish bay close by, and small animals in hollow trunks.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The rocks are in sea cliffs at Joggins, on the Bay of Fundy in Nova Scotia, Canada.",
+    "status": "documented",
+    "why": "Where the fossils are found today.",
+    "refs": [
+     "grey2011",
+     "falconlang2010"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 315 million years ago, in the Late Carboniferous.",
+    "status": "inferred",
+    "why": "The age comes from pollen, spores and links to other rocks, and papers differ by a few million years. The whole formation took less than one million years to build up.",
+    "refs": [
+     "adams2026",
+     "carpenter2015",
+     "falconlang2006"
+    ]
+   },
+   {
+    "id": "then",
+    "says": "Then this place lay in the tropics, far inside a great continent, close to the equator.",
+    "status": "inferred",
+    "why": "The papers call it a tropical ecosystem well inside the land. Almost all Arthropleura fossils and tracks, including those of this region, lie within 10 degrees of the ancient equator.",
+    "refs": [
+     "falconlang2006",
+     "davies2022"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "trees",
+    "says": "From above: many separate, bare, pole-like trunks with small tufted crowns, scattered unevenly over wet ground. The crowns do not join into a roof.",
+    "status": "inferred",
+    "why": "The trunks are upright in the cliffs. A buried forest of nearly the same kind in Indiana had scattered, pole-like Sigillaria, perhaps 10 to 15 m tall, over lower thickets, with no closed roof of leaves. No whole tree with its crown stands at Joggins, so the crowns are worked out.",
+    "refs": [
+     "dawson1854",
+     "dimichele2009",
+     "calder2006"
+    ],
+    "picture": "bare straight grey-brown trunks, each ending in one small brush-like tuft or one simple fork with two tufts; gaps of sky-lit water and mud between them; irregular spacing",
+    "not": "a solid green canopy, spreading branches, trees in rows"
+   },
+   {
+    "id": "tree-size",
+    "says": "Trunks were mostly 0.3 to 0.6 m thick, and the widest was 1.2 m. The tallest standing piece was 4.6 m, with its top broken off.",
+    "status": "documented",
+    "why": "Measured in the cliffs in 1852 and 1853. One fallen trunk was followed for 9 m in the roof of a mine, so living trees were taller than the standing pieces.",
+    "refs": [
+     "dawson1854",
+     "dawson1861",
+     "falconlang1999"
+    ],
+    "picture": "trunk dots 0.3 to 0.6 m across, a few near 1 m, flaring at the base into four main roots"
+   },
+   {
+    "id": "tree-spacing",
+    "says": "Draw the trunks unevenly, about 4 to 10 m apart: some in groves, some alone.",
+    "status": "inferred",
+    "why": "No spacing measured at Joggins could be read. A drowned scale-tree forest in Ohio, several million years younger, had about 573 stumps in a hectare. That works out at about 4 m between trees. Dawson wrote that some Joggins trees formed thick groves and others grew singly on mud flats.",
+    "refs": [
+     "dimichele1996",
+     "dawson1854"
+    ]
+   },
+   {
+    "id": "tree-kinds",
+    "says": "Most standing trees were scale trees, giant relatives of today’s little club mosses: Sigillaria and Lepidodendron.",
+    "status": "documented",
+    "why": "Bark with leaf scars is found on standing and fallen trunks. Which kind each standing tree was is often unsure, because the bark marks near the base are worn away.",
+    "refs": [
+     "dawson1854",
+     "davies2006",
+     "calder2006"
+    ]
+   },
+   {
+    "id": "hollow-trees",
+    "says": "Some trees were dead: broken, open-topped, hollow tubes of bark standing in the swamp.",
+    "status": "documented",
+    "why": "The wood inside rotted before the tough bark did. Sand filled the hollow trunks later. Dawson saw that they must have stood open above the ground for some time.",
+    "refs": [
+     "dawson1854",
+     "rygel2004"
+    ],
+    "picture": "a few broken trunks seen as dark rings with a black hole in the middle, 0.3 to 0.6 m across"
+   },
+   {
+    "id": "thickets",
+    "says": "Dense clumps of Calamites, giant horsetails, on river mud and sandbanks. Stems were up to about 12 cm thick and at least 2.4 m tall.",
+    "status": "documented",
+    "why": "Dawson counted twelve upright stems in 2.4 m of cliff. Their tops were broken off, so they grew taller. They came back quickly after floods buried the ground.",
+    "refs": [
+     "dawson1854",
+     "ielpi2015",
+     "calder2006"
+    ],
+    "picture": "bright, dense, feathery green clumps along channel edges and on bars"
+   },
+   {
+    "id": "small-plants",
+    "says": "Ferns and seed ferns grew among the trees, and cordaites in some places.",
+    "status": "documented",
+    "why": "Leaves and stems are found with the trees. Cordaites were woody trees with strap-shaped leaves. Forests of them mostly covered the drier plain, and a few trees grew in the swamp or by the bay.",
+    "refs": [
+     "falconlang2006",
+     "falconlang2005",
+     "dawson1854"
+    ]
+   },
+   {
+    "id": "standing-water",
+    "says": "Still, shallow, dark brown water lay between the trees, with peat below it.",
+    "status": "inferred",
+    "why": "Coal seams show that thick peat built up in wet ground. Black limestones and shales with coal show still water full of rotting plants. The water’s exact colour and depth are not recorded: brown is the usual look of water stained by peat.",
+    "refs": [
+     "dawson1854",
+     "falconlang2003b"
+    ],
+    "picture": "tea-brown to nearly black still water, reflecting sky, broken by low hummocks, roots and fallen trunks"
+   },
+   {
+    "id": "rivers",
+    "says": "Slow, muddy rivers wound through the swamp. Many old channels are 10 to 50 m wide and 2 to 3 m deep; the deepest was up to 6 m.",
+    "status": "documented",
+    "why": "Channel shapes are cut through in the cliff. The widths are of the sand bodies the rivers left behind, so the water itself may have been narrower. Muddy water is worked out from the mud they laid down.",
+    "refs": [
+     "davies2003",
+     "rygel2006",
+     "ielpi2015"
+    ],
+    "picture": "one winding channel 20 to 40 m wide with opaque grey-brown water, trees leaning in on the outer bank, pale bars on the inner bank"
+   },
+   {
+    "id": "flow",
+    "says": "The flood water around the trees ran mostly to the south-east.",
+    "status": "inferred",
+    "why": "Sand in the hollows scoured around the trunks points that way. Other papers give south, south-west or east-south-east for the larger rivers, so one arrow is too simple.",
+    "refs": [
+     "calder2006"
+    ]
+   },
+   {
+    "id": "bay",
+    "says": "A wide, shallow, slightly salty bay lay close by. The sea came in, but far from the open ocean and mixed with river water.",
+    "status": "documented",
+    "why": "Dark limestones between the forests hold shells and fish. The oldest beds also have sea animals such as echinoderms and brachiopods. Tiny shelled creatures typical of brackish water back this up. The sea’s mark fades higher in the cliffs.",
+    "refs": [
+     "grey2011b",
+     "archer1995",
+     "carpenter2015",
+     "falconlang2006",
+     "davies2006"
+    ],
+    "picture": "a flat edge of dark, still, open water, with small fan-shaped sand lobes up to 100 m wide where a river enters"
+   },
+   {
+    "id": "drowned-forests",
+    "says": "The bay drowned the forest, then rivers filled the bay and a new forest grew. This happened many times.",
+    "status": "documented",
+    "why": "The cliffs hold 14 large cycles of open water, then wet swamp, then drier plain. Land movement, salt moving underground and changing sea level may all have helped.",
+    "refs": [
+     "davies2006",
+     "falconlang2003b",
+     "davies2003"
+    ]
+   },
+   {
+    "id": "ground",
+    "says": "Bare ground was grey to green-grey mud and pale grey sand near the swamp. It was dull red farther up on the drier plain.",
+    "status": "inferred",
+    "why": "These are the colours of the rocks. Dawson worked out that red mud turned grey where rotting plants lay in it. The rock may have changed colour since, so exact shades are a guess.",
+    "refs": [
+     "davies2003",
+     "dawson1854"
+    ],
+    "picture": "wet grey-green mud, pale grey sand bars with ripple marks, dark leaf litter; dull brick-red soil only at a far, higher edge"
+   },
+   {
+    "id": "fire",
+    "says": "Some trees and stumps were burnt. Fires swept the swamp from time to time.",
+    "status": "documented",
+    "why": "Fifteen of 29 hollow stumps in one study had charcoal of their own kind of tree at the base.",
+    "refs": [
+     "falconlang1999",
+     "davies2006"
+    ]
+   },
+   {
+    "id": "climate",
+    "says": "Warm and wet, with heavy rain, floods and drier times of year.",
+    "status": "inferred",
+    "why": "Peat needs wet ground. Growth marks in cordaite wood and drought pools on the drier plain point to seasons.",
+    "refs": [
+     "falconlang2003c",
+     "falconlang2004",
+     "calder2006"
+    ]
+   },
+   {
+    "id": "left-out",
+    "says": "No grass, no flowers, no palms, no broadleaf trees and no pine forest. No birds, no flying reptiles and no dinosaurs. No steep hills, snow, sandy sea beach or blue lagoon.",
+    "status": "inferred",
+    "why": "Flowering plants, palms, grass, birds and dinosaurs came many millions of years later. The place was a low, muddy plain. No giant griffinfly fossil from Joggins turned up in the papers searched, so none is drawn.",
+    "refs": [
+     "falconlang2006",
+     "davies2003",
+     "prokop2017"
+    ],
+    "not": "grass, reeds with flowers, water lilies, palms, tree ferns in the swamp, broadleaf trees, conifers in rows, moss-hung cypress, birds, dragonflies, giant griffinflies, frogs, turtles, crocodiles, beaches, mountains, closed jungle canopy"
+   },
+   {
+    "id": "light",
+    "says": "A warm, hazy morning after rain, with low mist over the water.",
+    "status": "imagined",
+    "why": "The time of day and the weather are the painter’s choice. They fit a warm, wet swamp, but no rock records this morning.",
+    "refs": [],
+    "picture": "soft low light, long thin trunk shadows on dark water, thin mist"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from the same formation, laid down in less than a million years, but not from one spot.",
+    "status": "inferred",
+    "why": "The snail, millipede and small four-legged animals come from hollow trees. The fish come from beds of the bay and river mouths. The giant tracks and the digging marks come from river and shore mud. These places lay side by side and swapped again and again.",
+    "refs": [
+     "falconlang2006",
+     "dawson1854",
+     "prescott2014",
+     "carpenter2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "brodia",
+    "says": "A slim flying insect from an extinct group, not a dragonfly. Its wing was found in these rocks.",
+    "status": "documented",
+    "why": "Brodia jogginsensis was named from a wing found here. That it flew among these trees at this moment is worked out, not seen. The outline is a relative with broader wings.",
+    "refs": [
+     "prokop2017"
+    ],
+    "cast": "Brodia",
+    "together": "same-formation"
+   },
+   {
+    "id": "hylonomus",
+    "says": "A lizard-shaped animal as long as a ruler or less. Its bones were found inside hollow tree stumps here.",
+    "status": "documented",
+    "why": "The bones come from inside upright fossil trees. Whether it lived in them or was trapped is argued over: a 2026 study favours living in them.",
+    "refs": [
+     "calder2026",
+     "reisz2025",
+     "carpenter2015",
+     "dawson1891"
+    ],
+    "cast": "Hylonomus",
+    "together": "same-formation"
+   },
+   {
+    "id": "dendrerpeton",
+    "says": "A broad-headed early amphibian. It was one of the first animals found in a hollow tree here, in 1852.",
+    "status": "documented",
+    "why": "Bones were found in upright hollow trees with land snails, and Dawson read its home as a peaty, muddy swamp that often flooded. How far it stayed from water is not certain.",
+    "refs": [
+     "dawson1854",
+     "dawson1862",
+     "arbez2022",
+     "holmes1998"
+    ],
+    "cast": "Dendrerpeton",
+    "together": "same-formation"
+   },
+   {
+    "id": "dendropupa",
+    "says": "A land snail smaller than a fingernail. Its shells lie inside hollow trees with animal bones.",
+    "status": "documented",
+    "why": "Shells were found in the hollow trees, and in clusters around dead plant scraps in an old river pool. The feeding is worked out from those clusters.",
+    "refs": [
+     "dawson1862",
+     "hebert2004",
+     "falconlang2004"
+    ],
+    "cast": "Dendropupa",
+    "together": "same-formation"
+   },
+   {
+    "id": "xyloiulus",
+    "says": "A finger-long millipede. Its fossils come from the hollow trees here.",
+    "status": "documented",
+    "why": "Millipedes are recorded in the hollow trees with the snails and four-legged animals. What it ate is worked out from living millipedes.",
+    "refs": [
+     "davies2006",
+     "grey2011"
+    ],
+    "cast": "Xyloiulus",
+    "together": "same-formation"
+   },
+   {
+    "id": "arthropleura",
+    "says": "A giant many-legged animal. Here it left wide tracks across a muddy river bed.",
+    "status": "documented",
+    "why": "Large trackways of its kind cross a wrinkled mud surface in an old river channel at Coal Mine Point. Its body length here is not known.",
+    "refs": [
+     "prescott2014",
+     "davies2022"
+    ],
+    "cast": "Arthropleura",
+    "together": "same-formation"
+   },
+   {
+    "id": "calligenethlon",
+    "says": "A large-headed, short-legged hunter with sharp cone-shaped teeth. Skeletons were found here.",
+    "status": "documented",
+    "why": "Several skeletons come from these cliffs. Life at the water’s edge is worked out from its relatives, which lived in and near water. A hip bone from the same rocks belongs to a bigger relative, the largest four-legged animal known here.",
+    "refs": [
+     "adams2025",
+     "adams2026",
+     "holmes2010",
+     "ogogain2016"
+    ],
+    "cast": "Calligenethlon",
+    "together": "same-formation"
+   },
+   {
+    "id": "strepsodus",
+    "says": "A big fish with fleshy fins and curved fangs. Its teeth and scales were found here.",
+    "status": "documented",
+    "why": "Teeth and scales are listed from Joggins museum drawers. That such fish hunted other fish is worked out from their size and teeth.",
+    "refs": [
+     "carpenter2015",
+     "jeffery2012",
+     "chipman2020"
+    ],
+    "cast": "Strepsodus",
+    "together": "same-formation"
+   },
+   {
+    "id": "orthacanthus",
+    "says": "An eel-shaped shark with a long spine behind its head. Spines were found here.",
+    "status": "documented",
+    "why": "Three spines from Joggins are listed under this shark. Chemical signs in the fish fossils, and the rocks they lie in, say these fish lived across fresh, brackish and sea water.",
+    "refs": [
+     "carpenter2015",
+     "ogogain2016"
+    ],
+    "cast": "Orthacanthus",
+    "together": "same-formation"
+   },
+   {
+    "id": "horseshoe-crab",
+    "says": "A small horseshoe crab. It left curved digging marks in the mud, some only 7 mm wide.",
+    "status": "documented",
+    "why": "One hundred digging marks are described from Joggins, some with trackways. No body tells us which kind made them.",
+    "refs": [
+     "buhler2016",
+     "archer1995"
+    ],
+    "cast": "a horseshoe crab",
+    "together": "same-formation"
+   },
+   {
+    "id": "not-shown",
+    "says": "Also found here but not drawn: several more small four-legged animals, including microsaurs; Protoclepsydrops; a bigger relative of Calligenethlon; lungfish; giant freshwater clams; and tiny tubeworms.",
+    "status": "documented",
+    "why": "Left out to keep the picture clear. The giant clams come from a river pool on the drier plain. A jaw once called Baphetes minor may belong to a relative of Calligenethlon, so the name Baphetes is not used.",
+    "refs": [
+     "reisz1996",
+     "reisz2025",
+     "mann2020",
+     "hebert2004",
+     "adams2025",
+     "carpenter2015",
+     "zaton2014"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "An ordinary wet morning. A Hylonomus rests by a hollow stump, a Dendrerpeton crosses the mud, and an Arthropleura walks down a sandy channel edge. Big fish move under the dark river.",
+    "status": "imagined",
+    "why": "The gathering is invented. The fossils show that these animals lived in these kinds of places, but no fossil records them all at one spot at one time.",
+    "refs": [
+     "falconlang2006",
+     "prescott2014",
+     "calder2026"
+    ]
+   },
+   {
+    "id": "stump",
+    "says": "Hylonomus is drawn beside a hollow stump, not falling in and not sitting in a nest.",
+    "status": "inferred",
+    "why": "Bones inside the trees tie it to them. Dens fit best in the newest study, but falling in is not ruled out for every animal, and no nest has been found.",
+    "refs": [
+     "calder2026",
+     "davies2006"
+    ]
+   },
+   {
+    "id": "arthropleura-place",
+    "says": "Arthropleura is on open river mud and sand, not deep in the swamp.",
+    "status": "documented",
+    "why": "Its tracks here cross a river channel. A review of its fossils says it kept to more open, wooded ground and not to thick coal swamp.",
+    "refs": [
+     "prescott2014",
+     "davies2022"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "trees-1852",
+    "says": "In 1852 Charles Lyell and William Dawson found bones and a land snail inside an upright fossil tree here.",
+    "status": "documented",
+    "why": "Dawson described the tree and its bed, and went back in 1853. The bones were named Dendrerpeton.",
+    "refs": [
+     "dawson1854"
+    ]
+   },
+   {
+    "id": "more-trees-1862",
+    "says": "Dawson kept going back, because each year the sea cut the cliff and showed new trees.",
+    "status": "documented",
+    "why": "His 1862 note reports two more trees with animals in the same bed. One held snail shells and the bones of a grown Dendrerpeton.",
+    "refs": [
+     "dawson1862"
+    ]
+   },
+   {
+    "id": "world-heritage-2008",
+    "says": "In 2008 the cliffs became a World Heritage Site.",
+    "status": "documented",
+    "why": "For their fossil forests and land animals.",
+    "refs": [
+     "falconlang2010"
+    ]
+   },
+   {
+    "id": "tracks-2012",
+    "says": "In 2012 scientists described the smallest four-legged animal footprints known. A local fossil hunter, Gloria Melanson, found them on this shore.",
+    "status": "documented",
+    "why": "The paper’s abstract says they were the smallest known in the fossil record. News reports name the finder and say about 30 prints fit in under 5 cm.",
+    "refs": [
+     "stimson2012"
+    ]
+   },
+   {
+    "id": "mats-2014",
+    "says": "In 2014 the giant tracks at Coal Mine Point were described, crossing mud once held together by mats of microbes.",
+    "status": "documented",
+    "why": "Large Arthropleura-type trackways, smaller many-legged trackways and four-legged tracks lie on the surface.",
+    "refs": [
+     "prescott2014"
+    ]
+   },
+   {
+    "id": "dens-2026",
+    "says": "In 2026 a study argued that the hollow trees were dens, and not mainly traps.",
+    "status": "documented",
+    "why": "It compared several explanations and named the animals the oldest known hollow-tree community.",
+    "refs": [
+     "calder2026"
+    ]
+   }
+  ]
+ }
+}

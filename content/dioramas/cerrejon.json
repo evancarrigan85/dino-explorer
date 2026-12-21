@@ -1,0 +1,497 @@
+{
+ "id": "cerrejon",
+ "site": "cerrejon",
+ "name": "Cerrejón",
+ "where": "La Guajira, Colombia",
+ "when": "about 60–58 million years ago",
+ "t": 59,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Titanoboa",
+   "plan": "snake",
+   "len_m": 12.8,
+   "zone": "edge",
+   "home": [
+    8,
+    -4
+   ],
+   "start": 0.02,
+   "says": "A giant snake, about 13 m long. The length is worked out from its huge backbones.",
+   "tone": "#7b7440"
+  },
+  {
+   "name": "Carbonemys",
+   "plan": "turtle",
+   "len_m": 1.72,
+   "zone": "water",
+   "home": [
+    -6,
+    6
+   ],
+   "start": 0.2,
+   "says": "A giant turtle. A shell 1.72 m long is thought to be from this kind.",
+   "tone": "#6a6748"
+  },
+  {
+   "name": "Puentemys",
+   "plan": "turtle",
+   "len_m": 1.51,
+   "zone": "bank",
+   "home": [
+    12.5,
+    6.5
+   ],
+   "start": 0.2,
+   "says": "A big turtle with a low shell, almost as round as a plate.",
+   "tone": "#7a7250",
+   "n": 3
+  },
+  {
+   "name": "Cerrejonisuchus",
+   "plan": "sauropod",
+   "len_m": 2.1,
+   "zone": "bank",
+   "home": [
+    16,
+    -7
+   ],
+   "start": 0.4,
+   "says": "A small crocodile relative. Its snout was short for its family.",
+   "tone": "#6c6a44"
+  },
+  {
+   "name": "Acherontisuchus",
+   "plan": "croc",
+   "len_m": 5.5,
+   "zone": "water",
+   "home": [
+    -12,
+    -20
+   ],
+   "start": 0.2,
+   "says": "A long-snouted crocodile relative, perhaps 5 or 6 m long."
+  },
+  {
+   "name": "Anthracosuchus",
+   "plan": "croc",
+   "len_m": 4.9,
+   "zone": "water",
+   "home": [
+    -14,
+    16
+   ],
+   "start": 0.2,
+   "says": "A crocodile relative with a blunt snout. Marks on turtle shells fit its teeth."
+  },
+  {
+   "name": "lungfish",
+   "plan": "fish-eel",
+   "len_m": 1,
+   "zone": "water",
+   "home": [
+    2,
+    -12
+   ],
+   "start": 0.2,
+   "says": "A lungfish. Lungfish fossils have been found in these rocks.",
+   "n": 3
+  },
+  {
+   "name": "a tarpon or eel relative",
+   "plan": "fish-slender",
+   "len_m": 0.8,
+   "zone": "water",
+   "home": [
+    -4,
+    -2
+   ],
+   "start": 0.2,
+   "says": "A fish from the group that holds tarpons and eels today.",
+   "n": 5
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals lived in the same forest over two million years, not on one known day.",
+ "land": "forest",
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": 6.5,
+  "y": -5,
+  "across_m": 50,
+  "wide_m": 25
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "south-east",
+  "shadow": 0.6
+ },
+ "ground": [
+  {
+   "id": "river",
+   "from": "water",
+   "says": "A slow brown river.",
+   "look": "a slow, dark river; its width and its bends are drawing choices",
+   "centreline": [
+    [
+     -70,
+     -240
+    ],
+    [
+     -40,
+     -150
+    ],
+    [
+     -34,
+     -90
+    ],
+    [
+     -14,
+     -44
+    ],
+    [
+     -10,
+     -6
+    ],
+    [
+     -30,
+     34
+    ],
+    [
+     -16,
+     84
+    ],
+    [
+     20,
+     130
+    ],
+    [
+     30,
+     240
+    ]
+   ],
+   "width_m": [
+    46,
+    44,
+    40,
+    38,
+    36,
+    40,
+    44,
+    42,
+    46
+   ]
+  },
+  {
+   "id": "side-channel",
+   "from": "event-channel",
+   "says": "A side channel, filling up with mud and leaves.",
+   "look": "a narrow creek half blocked by leaf mats",
+   "stream": true,
+   "centreline": [
+    [
+     84,
+     -52
+    ],
+    [
+     62,
+     -38
+    ],
+    [
+     46,
+     -32
+    ],
+    [
+     30,
+     -30
+    ],
+    [
+     18,
+     -24
+    ],
+    [
+     4,
+     -22
+    ]
+   ],
+   "width_m": [
+    5,
+    5.6,
+    5,
+    5.4,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "swamp-pool",
+   "from": "event-peat",
+   "says": "A dark pool, slowly filling with dead leaves. In time this became coal.",
+   "look": "still black water with leaf mats",
+   "pool": true,
+   "outline": [
+    [
+     26,
+     4
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     40,
+     5
+    ],
+    [
+     41,
+     13
+    ],
+    [
+     35,
+     19
+    ],
+    [
+     28,
+     17
+    ],
+    [
+     24,
+     11
+    ]
+   ]
+  },
+  {
+   "id": "leaf-mats",
+   "from": "low-plants",
+   "says": "Leaves floating on the still water.",
+   "look": "mats of leaves on the pool",
+   "surface": "floating",
+   "outline": [
+    [
+     30,
+     3
+    ],
+    [
+     39,
+     6
+    ],
+    [
+     39,
+     13
+    ],
+    [
+     33,
+     11
+    ]
+   ]
+  },
+  {
+   "id": "swamp",
+   "from": "soil",
+   "says": "Black, soggy ground. No soil here ever dries out.",
+   "look": "wet black-brown ground with standing pools",
+   "surface": "marsh",
+   "outline": [
+    [
+     18,
+     -16
+    ],
+    [
+     27,
+     -20
+    ],
+    [
+     36,
+     -14
+    ],
+    [
+     38,
+     -4
+    ],
+    [
+     28,
+     -2
+    ],
+    [
+     20,
+     -6
+    ]
+   ]
+  },
+  {
+   "id": "trees",
+   "from": "trees",
+   "says": "Tall broadleaf trees. This is a rainforest.",
+   "look": "large rounded crowns in many deep greens; how tall they stood is not known",
+   "form": "broadleaf",
+   "tall_m": 19,
+   "crown_m": 14,
+   "scatter": {
+    "gap_m": 11,
+    "keep": 0.8,
+    "shore_m": [
+     5,
+     900
+    ],
+    "clear": [
+     [
+      14,
+      -8,
+      9
+     ],
+     [
+      15,
+      6,
+      8
+     ],
+     [
+      31,
+      10,
+      12
+     ],
+     [
+      10,
+      -34,
+      7
+     ],
+     [
+      20,
+      -26,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "palms",
+   "from": "trees",
+   "says": "Palms, leaning out over the water’s edge.",
+   "look": "palm crowns like stars along the water",
+   "form": "palm",
+   "tall_m": 12,
+   "crown_m": 9,
+   "scatter": {
+    "gap_m": 9,
+    "keep": 0.42,
+    "shore_m": [
+     1,
+     12
+    ],
+    "clear": [
+     [
+      12,
+      -6,
+      5
+     ],
+     [
+      14,
+      5,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "low-plants",
+   "from": "low-plants",
+   "says": "Big-leaved plants in the wet shade.",
+   "look": "clumps of large, simple leaves at the water’s edge"
+  },
+  {
+   "id": "logs",
+   "from": "event-peat",
+   "says": "A fallen tree, rotting in the wet.",
+   "look": "a log half in the mud",
+   "at": [
+    [
+     14.5,
+     1,
+     9,
+     0.7,
+     0.8
+    ],
+    [
+     24,
+     -9,
+     7,
+     2.5,
+     0.7
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "grass",
+  "desert",
+  "beach",
+  "mountain",
+  "cliff",
+  "monkey",
+  "bat",
+  "bird",
+  "coal mine"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "no hunting is shown: no fossil says what Titanoboa ate",
+   "nothing is drawn in the air, for nothing that flew has been found here",
+   "every animal is alone",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 5,
+  "y": -3,
+  "wide_m": 36
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "A hot morning. Mist lies low on the river.",
+   "from": "light",
+   "sun": 0.25,
+   "mist": 0.8,
+   "wind": 0.05
+  },
+  {
+   "at": 36,
+   "say": "The sun burns through. It was hot here all year.",
+   "from": "temperature",
+   "sun": 1,
+   "mist": 0.12,
+   "wind": 0.12
+  },
+  {
+   "at": 72,
+   "say": "Cloud piles up over the forest.",
+   "from": "rain",
+   "sun": 0.75,
+   "wind": 0.5,
+   "cloud": 0.85
+  },
+  {
+   "at": 94,
+   "say": "A downpour. More than two metres of rain fell in a year.",
+   "from": "event-downpour",
+   "sun": 0.7,
+   "wind": 0.65,
+   "cloud": 1,
+   "rain": 1
+  },
+  {
+   "at": 126,
+   "say": "It stops as fast as it came. The forest steams.",
+   "from": "event-downpour",
+   "sun": 0.6,
+   "mist": 0.6,
+   "wind": 0.08,
+   "cloud": 0.2
+  }
+ ]
+}

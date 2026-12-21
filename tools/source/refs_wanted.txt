@@ -818,3 +818,122 @@ dudgeon2020 | Dudgeon | 2020 | The internal cranial anatomy of Champsosaurus (Ch
 labandeira2002 | Labandeira | 2002 | Impact of the terminal Cretaceous event on plant–insect associations | n:hellcreek
 evans2013b | Evans | 2013 | A new dromaeosaurid (Dinosauria: Theropoda) with Asian affinities from the latest Cretaceous of North America | n:hellcreek
 zanno2025 | Zanno | 2025 | Nanotyrannus and Tyrannosaurus coexisted at the close of the Cretaceous | n:hellcreek
+dingus2008 | Dingus | 2008 | The Geology of Ukhaa Tolgod (Djadokhta Formation, Upper Cretaceous, Nemegt Basin, Mongolia) | n:djadokhta
+dashzeveg2005 | Dashzeveg | 2005 | New Stratigraphic Subdivision, Depositional Environment, and Age Estimate for the Upper Cretaceous Djadokhta Formation, Southern Ulan Nur Basin, Mongolia | n:djadokhta
+loope1998 | Loope | 1998 | Life and death in a Late Cretaceous dune field, Nemegt basin, Mongolia | n:djadokhta
+loope1999 | Loope | 1999 | Lethal Sandslides from Eolian Dunes | n:djadokhta
+hasegawa2009 | Hasegawa | 2009 | Lithostratigraphy and depositional environments of the Upper Cretaceous Djadokhta Formation, Ulan Nuur basin, southern Mongolia, and its paleoclimatic implication | n:djadokhta
+naugolnykh2016 | Naugolnykh | 2016 | Upper Cretaceous paleosols of the Bain-Dzak section, southern Mongolia | n:djadokhta
+fastovsky1997 | Fastovsky | 1997 | The paleoenvironments of Tugrikin-Shireh (Gobi Desert, Mongolia) and aspects of the taphonomy and paleoecology of Protoceratops (Dinosauria: Ornithishichia) | n:djadokhta
+jerzykiewicz1993 | Jerzykiewicz | 1993 | Djadokhta Formation correlative strata in Chinese Inner Mongolia: an overview of the stratigraphy, sedimentary geology, and paleontology and comparisons with the type locality in the pre-Altai Gobi | n:djadokhta
+seike2010 | Seike | 2010 | Preferred orientation of the trace fossil Entradichnus meniscus in eolian dune strata (Djadokhta Formation) at Tugrikiin Shiree, southern Mongolia and its paleoecological implications | n:djadokhta
+gao2000 | Keqin | 2000 | Taxonomic composition and systematics of Late Cretaceous lizard assemblages from Ukhaa Tolgod and adjacent localities, Mongolian Gobi Desert | n:djadokhta | 10.1206/0003-0090(2000)249<0001:tcasol>2.0.co;2 | Gao
+turner2012 | Turner | 2012 | A Review of Dromaeosaurid Systematics and Paravian Phylogeny | n:djadokhta
+norell2009 | Norell | 2009 | A Review of the Mongolian Cretaceous Dinosaur Saurornithoides (Troodontidae: Theropoda) | n:djadokhta
+clark2002 | Clark | 2002 | Cranial Anatomy of Citipati osmolskae (Theropoda, Oviraptorosauria), and a Reinterpretation of the Holotype of Oviraptor philoceratops | n:djadokhta
+norell2018 | Norell | 2018 | A Second Specimen of Citipati osmolskae Associated With a Nest of Eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia | n:djadokhta
+hill2003 | Hill | 2003 | A New Specimen of Pinacosaurus grangeri (Dinosauria: Ornithischia) from the Late Cretaceous of Mongolia: Ontogeny and Phylogeny of Ankylosaurs | n:djadokhta
+currie2011 | Currie | 2011 | Hands, Feet, and Behaviour in Pinacosaurus (Dinosauria: Ankylosauridae) | n:djadokhta
+yi2013 | Yi | 2013 | New Materials of Estesia mongoliensis (Squamata: Anguimorpha) and the Evolution of Venom Grooves in Lizards | n:djadokhta
+wible2004 | Wible | 2004 | New data on the skull and dentition in the Mongolian Late Cretaceous eutherian mammal Zalambdalestes | n:djadokhta
+wible2000 | Wible | 2000 | Cranial anatomy of Kryptobaatar dashzevegi (Mammalia, Multituberculata), and its bearing on the evolution of mammalian characters | n:djadokhta
+barsbold2016 | Barsbold | 2016 | “The Fighting Dinosaurs”: The position of their bodies before and after death | n:djadokhta
+fastovsky2011 | Fastovsky | 2011 | A nest of Protoceratops andrewsi (Dinosauria, Ornithischia) | n:djadokhta
+montanari2013 | Montanari | 2013 | Dinosaur eggshell and tooth enamel geochemistry as an indicator of Mongolian Late Cretaceous paleoenvironments | n:djadokhta
+calder2026 | Calder | 2026 | Carboniferous tetrapod fauna of the fossil lycopsid trees at Joggins and the origin of the hollow tree guild | n:joggins
+calder2006 | Calder | 2006 | A fossil lycopsid forest succession in the classic Joggins section of Nova Scotia: Paleoecology of a disturbance-prone Pennsylvanian wetland | n:joggins
+dawson1854 | Dawson | 1854 | On the Coal-Measures of the South Joggins, Nova Scotia | n:joggins
+dawson1861 | Dawson | 1861 | On an Erect Sigillaria from the South Joggins, Nova Scotia | n:joggins
+dawson1862 | Dawson | 1862 | Notice of the Discovery of Additional Remains of Land Animals in the Coal-Measures of the South Joggins, Nova Scotia | n:joggins
+dawson1891 | Dawson | 1891 | IV.—Note on Hylonomus Lyelli , with Photographic Reproduction of Skeleton | n:joggins
+dimichele2009 | DiMichele | 2009 | CATASTROPHICALLY BURIED MIDDLE PENNSYLVANIAN SIGILLARIA AND CALAMITEAN SPHENOPSIDS FROM INDIANA, USA: WHAT KIND OF VEGETATION WAS THIS? | n:joggins
+dimichele1996 | DiMichele | 1996 | A drowned lycopsid forest above the Mahoning coal (Conemaugh Group, Upper Pennsylvanian) in eastern Ohio, U.S.A. | n:joggins
+davies2003 | Davies | 2003 | Architecture of coastal and alluvial deposits in an extensional basin: the Carboniferous Joggins Formation of eastern Canada | n:joggins
+davies2006 | Davies | 2006 | The Pennsylvanian Joggins Formation of Nova Scotia: sedimentological log and stratigraphic framework of the historic fossil cliffs | n:joggins
+rygel2006 | Rygel | 2006 | Natural Geomorphic Variability Recorded in a High-Accommodation Setting: Fluvial Architecture of the Pennsylvanian Joggins Formation of Atlantic Canada | n:joggins
+rygel2004 | Rygel | 2004 | Vegetation‐induced sedimentary structures from fossil forests in the Pennsylvanian Joggins Formation, Nova Scotia | n:joggins
+ielpi2015 | Ielpi | 2015 | Impact of Vegetation On Early Pennsylvanian Fluvial Channels: Insight From the Joggins Formation of Atlantic Canada | n:joggins
+grey2011b | Grey | 2011 | USING MULTIPLE ENVIRONMENTAL PROXIES TO DETERMINE DEGREE OF MARINE INFLUENCE AND PALEOGEOGRAPHICAL POSITION OF THE JOGGINS FOSSIL CLIFFS, UNESCO WORLD HERITAGE SITE | n:joggins
+archer1995 | Archer | 1995 | Invertebrate trace fossils and agglutinated foraminifera as indicators of marine influence within the classic Carboniferous section at Joggins, Nova Scotia, Canada | n:joggins
+falconlang1999 | Falcon-Lang | 1999 | Fire ecology of a Late Carboniferous floodplain, Joggins, Nova Scotia | n:joggins
+falconlang2003b | Falcon-Lang | 2003 | Response of Late Carboniferous tropical vegetation to transgressive–regressive rhythms at Joggins, Nova Scotia | n:joggins
+falconlang2003c | Falcon-Lang | 2003 | Anatomically-preserved cordaitalean trees from Lower Pennsylvanian (Langsettian) dryland alluvial-plain deposits at Joggins, Nova Scotia | n:joggins
+falconlang2004 | Falcon-Lang | 2004 | An early Pennsylvanian waterhole deposit and its fossil biota in a dryland alluvial plain setting, Joggins, Nova Scotia | n:joggins
+falconlang2005 | Falcon-Lang | 2005 | Small cordaitalean trees in a marine-influenced coastal habitat in the Pennsylvanian Joggins Formation, Nova Scotia | n:joggins
+falconlang2010 | Falcon-Lang | 2010 | Joggins, Nova Scotia | n:joggins
+hebert2004 | Hebert | 2004 | On the discovery of a unique terrestrial faunal assemblage in the classic Pennsylvanian section at Joggins, Nova Scotia | n:joggins
+carpenter2015 | Carpenter | 2015 | Early Pennsylvanian (Langsettian) fish assemblages from the Joggins Formation, Canada, and their implications for palaeoecology and palaeogeography | n:joggins
+chipman2020 | Chipman | 2020 | Coprolites from a brackish ecosystem in the Pennsylvanian Joggins Formation, Nova Scotia, Canada and their palaeoecological implications | n:joggins
+zaton2014 | Zatoń | 2014 | Microconchid tubeworms (Class Tentaculita) from the Joggins Formation (Pennsylvanian), Nova Scotia, Canada | n:joggins
+ogogain2016 | Ó Gogáin | 2016 | Fish and tetrapod communities across a marine to brackish salinity gradient in the Pennsylvanian (early Moscovian) Minto Formation of New Brunswick, Canada, and their palaeoecological and palaeogeographical implications | n:joggins
+jeffery2012 | Jeffery | 2012 | Cranial morphology of the Carboniferous rhizodontid Screbinodus ornatus (Osteichthyes: Sarcopterygii) | n:joggins
+prescott2014 | Prescott | 2014 | MICROBIAL MATS AND ICHNOFAUNA OF A FLUVIAL-TIDAL CHANNEL IN THE LOWER PENNSYLVANIAN JOGGINS FORMATION, CANADA | n:joggins
+buhler2016 | Buhler | 2016 | Xiphosuran Digging Traces at the Late Carboniferous Joggins Fossil Cliffs UNESCO World Heritage Site, Nova Scotia, Canada | n:joggins
+prokop2017 | Prokop | 2017 | A remarkable insect from the Pennsylvanian of the Joggins Formation in Nova Scotia, Canada: insights into unusual venation of Brodiidae and nymphs of Megasecoptera | n:joggins
+stimson2012 | Stimson | 2012 | The Smallest Known Tetrapod Footprints: Batrachichnus Salamandroides from the Carboniferous of Joggins, Nova Scotia, Canada | n:joggins
+arbez2022 | Arbez | 2022 | Cranial anatomy and systematics of Dendrerpeton cf. helogenes (Tetrapoda, Temnospondyli) from the Pennsylvanian of Joggins, revisited through micro‐CT scanning | n:joggins
+holmes1998 | Holmes | 1998 | The first articulated skeleton of Dendrerpeton acadianum (Temnospondyli, Dendrerpetontidae) from the Lower Pennsylvanian locality of Joggins, Nova Scotia, and a review of its relationships | n:joggins
+holmes2010 | Holmes | 2010 | An articulated embolomere skeleton (Amphibia: Anthracosauria) from the Lower Pennsylvanian (Bashkirian) of Nova Scotia | n:joggins
+adams2025 | Adams | 2025 | Anatomy and revised diagnosis of the embolomere Calligenethlon watsoni from Joggins, Nova Scotia, based on micro-computed tomography | n:joggins
+adams2026 | Adams | 2026 | A review of the depositional environment and tetrapod fauna of the Upper Carboniferous ‘Hebert beds’ of the Joggins Formation (Nova Scotia) with a description of a new, large embolomere from the locality | n:joggins
+reisz2025 | Reisz | 2025 | Re‐evaluation of the Carboniferous tetrapod Asaphestera platyris with comments on the amniote fauna of the Joggins Formation, Canada | n:joggins
+reisz1996 | Reisz | 1996 | Archerpeton anthracos from the Joggins Formation of Nova Scotia: a microsaur, not a reptile | n:joggins
+mann2020 | Mann | 2020 | Reassessment of historic ‘microsaurs’ from Joggins, Nova Scotia, reveals hidden diversity in the earliest amniote ecosystem | n:joggins
+smith2024 | Smith | 2024 | The biodiversity of the Eocene Messel Pit | n:messel
+lenz2018 | Lenz | 2018 | Changes in Eocene plant diversity and composition of vegetation: the lacustrine archive of Messel (Germany) | n:messel
+joyce2012 | Joyce | 2012 | Caught in the act: the first record of copulating fossil vertebrates | n:messel
+smith2016 | Smith | 2016 | Fossil snake preserving three trophic levels and evidence for an ontogenetic dietary shift | n:messel
+scanferla2020 | Scanferla | 2020 | Exquisitely Preserved Fossil Snakes of Messel: Insight into the Evolution, Biogeography, Habitat Preferences and Sensory Ecology of Early Boas | n:messel
+vullo2024 | Vullo | 2024 | Bat consumption by holostean fishes in the Eocene Lake Messel: insights into the trophic adaptability of extinct gars and bowfins | n:messel
+mayr2014 | Mayr | 2014 | Eocene fossil is earliest evidence of flower-visiting by birds | n:messel
+liesegang2022 | Liesegang | 2022 | Lithogenesis of a phosphatized tephra marker horizon in the Eocene Messel maar lake | n:messel
+springer2026 | Springer | 2026 | Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum | n:whitesands
+holliday2025 | Holliday | 2025 | Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico | n:whitesands
+madsen2022 | Madsen | 2022 | Comment on “Evidence of humans in North America during the Last Glacial Maximum” | n:whitesands
+rachal2022 | Rachal | 2022 | Deep‐water delivery model of Ruppia seeds to a nearshore/terrestrial setting and its chronological implications for Late Pleistocene footprints, Tularosa Basin, New Mexico | n:whitesands
+rachal2024 | Rachal | 2024 | The Pleistocene footprints are younger than we thought: correcting the radiocarbon dates of Ruppia seeds, Tularosa Basin, New Mexico | n:whitesands
+bennett2020 | Bennett | 2020 | Walking in mud: Remarkable Pleistocene human trackways from White Sands National Park (New Mexico) | n:whitesands
+bennett2025 | Bennett | 2025 | The ichnology of White Sands (New Mexico): Linear traces and human footprints, evidence of transport technology? | n:whitesands
+trinajstic2021 | Trinajstic | 2021 | The Gogo Formation Lagerstätte: a view of Australia's first great barrier reef | n:gogo
+playford1979 | Playford | 1979 | The Devonian Great Barrier Reef of the Canning Basin, Western Australia | n:gogo
+playford1980 | Playford | 1980 | Devonian “Great Barrier Reef” of Canning Basin, Western Australia | n:gogo
+wood2000 | Wood | 2000 | Palaeoecology of a Late Devonian Back Reef: Canning Basin, Western Australia | n:gogo
+chow2013 | Chow | 2013 | Stratal architecture and platform evolution of an early Frasnian syn-tectonic carbonate platform, Canning Basin, Australia | n:gogo
+baarli2016 | Baarli | 2016 | Shoal-water dynamics and coastal biozones in a sheltered-island setting: Upper Devonian Pillara Limestone (Western Australia) | n:gogo
+choo2009 | Choo | 2009 | A new genus and species of basal actinopterygian fish from the Upper Devonian Gogo Formation of Western Australia | n:gogo
+trinajstic2007 | Trinajstic | 2007 | Ontogeny, phenotypic variation and phylogenetic implications of arthrodires from the Gogo Formation, Western Australia | n:gogo
+briggs2011 | Briggs | 2011 | Phyllocarid crustaceans from the Upper Devonian Gogo Formation, Western Australia | n:gogo
+wood2003 | Wood | 2003 | Paleoenvironmental analysis of the late Neoproterozoic Mistaken Point and Trepassey formations, southeastern Newfoundland | n:mistakenpoint
+vixseboxse2021 | Vixseboxse | 2021 | Orientations of Mistaken Point Fronds Indicate Morphology Impacted Ability to Survive Turbulence | n:mistakenpoint
+mitchell2018 | Mitchell | 2018 | Spatial analyses of Ediacaran communities at Mistaken Point | n:mistakenpoint
+liu2020 | Liu | 2020 | Filamentous Connections between Ediacaran Fronds | n:mistakenpoint
+gutarra2024 | Gutarra | 2024 | Ediacaran marine animal forests and the ventilation of the oceans | n:mistakenpoint
+darroch2013 | Darroch | 2013 | Population structure of the oldest known macroscopic communities from Mistaken Point, Newfoundland | n:mistakenpoint
+clapham2004 | Clapham | 2004 | Thectardis avalonensis: A new Ediacaran fossil from the Mistaken Point biota, Newfoundland | n:mistakenpoint
+gehling2007 | Gehling | 2007 | Spindle-shaped Ediacara fossils from the Mistaken Point assemblage, Avalon Zone, Newfoundland | n:mistakenpoint
+allwood2007 | Allwood | 2007 | 3.43 billion-year-old stromatolite reef from the Pilbara Craton of Western Australia: Ecosystem-scale insights to early life on Earth | n:strelleypool
+allwood2009 | Allwood | 2009 | Controls on development and diversity of Early Archean stromatolites | n:strelleypool
+vankranendonk2003 | Van Kranendonk | 2003 | Geological and trace element evidence for a marine sedimentary environment of deposition and biogenicity of 3.45 Ga stromatolitic carbonates in the Pilbara Craton, and support for a reducing Archaean atmosphere | n:strelleypool
+wacey2010 | Wacey | 2010 | Stromatolites in the ∼3400 Ma Strelley Pool Formation, Western Australia: Examining Biogenicity from the Macro- to the Nano-Scale | n:strelleypool
+sugitani2015 | Sugitani | 2015 | A Paleoarchean coastal hydrothermal field inhabited by diverse microbial communities: the Strelley Pool Formation, Pilbara Craton, Western Australia | n:strelleypool
+wacey2018 | Wacey | 2018 | Remarkably preserved tephra from the 3430 Ma Strelley Pool Formation, Western Australia: Implications for the interpretation of Precambrian microfossils | n:strelleypool
+eulenfeld2023 | Eulenfeld | 2023 | Constraints on Moon's Orbit 3.2 Billion Years Ago From Tidal Bundle Data | n:strelleypool
+arney2016 | Arney | 2016 | The Pale Orange Dot: The Spectrum and Habitability of Hazy Archean Earth | n:strelleypool
+matsuo2025 | Matsuo | 2025 | Archaean green-light environments drove the evolution of cyanobacteria’s light-harvesting system | n:strelleypool
+jaramillo2007 | Jaramillo | 2007 | The palynology of the Cerrejón Formation (upper Paleocene) of northern Colombia | n:cerrejon
+doria2008 | Doria | 2008 | Menispermaceae from the Cerrejón Formation, middle to late Paleocene, Colombia | n:cerrejon
+makarieva2009 | Makarieva | 2009 | Re-calibrating the snake palaeothermometer | n:cerrejon
+cadena2012 | Cadena | 2012 | New pelomedusoid turtles from the late Palaeocene Cerrejón Formation of Colombia and their implications for phylogeny and body size evolution | n:cerrejon
+cadena2012b | Cadena | 2012 | New bothremydid turtle (Testudines, Pleurodira) from the Paleocene of northeastern Colombia | n:cerrejon
+hastings2010 | Hastings | 2010 | A new small short-snouted dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of northeastern Colombia | n:cerrejon
+hastings2011 | Hastings | 2011 | A new longirostrine dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of north‐eastern Colombia: biogeographic and behavioural implications for New‐World Dyrosauridae | n:cerrejon
+soibelzon2008 | Soibelzon | 2008 | Faunistic analisys of vertebrates from las toscas del Río de La Plata (Buenos Aires, Argentina): a palaeontological site in disappearance | n:pampas
+soibelzon2011 | Soibelzon | 2011 | The largest known bear, Arctotherium angustidens, from the early Pleistocene Pampean region of Argentina: with a discussion of size and diet trends in bears | n:pampas
+soibelzon2014 | Soibelzon | 2014 | South American giant short-faced bear (Arctotherium angustidens) diet: evidence from pathology, morphology, stable isotopes, and biomechanics | n:pampas
+soibelzon2009 | Soibelzon | 2009 | First report of a South American short-faced bears’ den (Arctotherium angustidens): palaeobiological and palaeoecological implications | n:pampas
+soibelzon2010 | Soibelzon | 2014 | Los Xenarthra (Mammalia) del Ensenadense (Pleistoceno inferior a medio) de la Región Pampeana (Argentina) | n:pampas | 10.22201/igc.20072902e.2010.3.286
+tonni1999 | Tonni | 1999 | The Ensenada and Buenos Aires formations (Pleistocene) in a quarry near La Plata, Argentina | n:pampas
+dondas2009 | Dondas | 2009 | Paleocaves exhumed from the Miramar Formation (Ensenadan Stage-age, Pleistocene), Mar del Plata, Argentina | n:pampas
+picasso2009 | Picasso | 2014 | El género Nothura (Aves, Tinamidae) en el Pleistoceno (Formación Ensenada) de la provincia de Buenos Aires, Argentina | n:pampas | 10.22201/igc.20072902e.2009.2.358
+prevosti2007 | Prevosti | 2007 | Systematic review and antiquity of Smilodontidion riggii (Carnivora, Felidae, Machairodontinae) | n:pampas
+prevosti2010 | Prevosti | 2010 | Phylogeny of the large extinct South American Canids (Mammalia, Carnivora, Canidae) using a “total evidence” approach | n:pampas

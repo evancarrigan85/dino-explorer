@@ -81,6 +81,9 @@
  "web": {
   "title": "The Hell Creek rivers",
   "where": "Montana and the Dakotas, about 66.5 million years ago",
+  "also": {
+   "Leaf-eating insects": "Known from the damage they left in leaves; the insects are too small to see from above."
+  },
   "note": "Tyrannosaurus left its teeth and tooth marks in the bones of both big plant-eaters. Insects left holes in the leaves. The other links are worked out from bodies and relatives. No meal is given for the ornithomimid, Infernodrakon or the softshell turtles. The bones here do not say what they ate.",
   "refs": [
    "arbour2017",

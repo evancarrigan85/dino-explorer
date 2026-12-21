@@ -13811,5 +13811,2023 @@
 ],
 "first": "",
 "title_expected": "Nanotyrannus and Tyrannosaurus coexisted at the close of the Cretaceous"
+},
+"dingus2008": {
+"doi": "10.1206/442.1",
+"title": "The Geology of Ukhaa Tolgod (Djadokhta Formation, Upper Cretaceous, Nemegt Basin, Mongolia)",
+"journal": "American Museum Novitates",
+"year": 2008,
+"authors": [
+"Dingus",
+"Loope",
+"Dashzeveg",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "The Geology of Ukhaa Tolgod (Djadokhta Formation, Upper Cretaceous, Nemegt Basin, Mongolia)"
+},
+"dashzeveg2005": {
+"doi": "10.1206/0003-0082(2005)498[0001:nssdea]2.0.co;2",
+"title": "New Stratigraphic Subdivision, Depositional Environment, and Age Estimate for the Upper Cretaceous Djadokhta Formation, Southern Ulan Nur Basin, Mongolia",
+"journal": "American Museum Novitates",
+"year": 2005,
+"authors": [
+"DASHZEVEG",
+"DINGUS",
+"LOOPE",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "New Stratigraphic Subdivision, Depositional Environment, and Age Estimate for the Upper Cretaceous Djadokhta Formation, Southern Ulan Nur Basin, Mongolia"
+},
+"loope1998": {
+"doi": "10.1130/0091-7613(1998)026<0027:ladial>2.3.co;2",
+"title": "Life and death in a Late Cretaceous dune field, Nemegt basin, Mongolia",
+"journal": "Geology",
+"year": 1998,
+"authors": [
+"Loope",
+"Dingus",
+"Swisher",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Life and death in a Late Cretaceous dune field, Nemegt basin, Mongolia"
+},
+"loope1999": {
+"doi": "10.1086/314377",
+"title": "Lethal Sandslides from Eolian Dunes",
+"journal": "The Journal of Geology",
+"year": 1999,
+"authors": [
+"Loope",
+"Mason",
+"Dingus"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Lethal Sandslides from Eolian Dunes"
+},
+"hasegawa2009": {
+"doi": "10.1016/j.jseaes.2008.11.010",
+"title": "Lithostratigraphy and depositional environments of the Upper Cretaceous Djadokhta Formation, Ulan Nuur basin, southern Mongolia, and its paleoclimatic implication",
+"journal": "Journal of Asian Earth Sciences",
+"year": 2009,
+"authors": [
+"Hasegawa",
+"Tada",
+"Ichinnorov",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Lithostratigraphy and depositional environments of the Upper Cretaceous Djadokhta Formation, Ulan Nuur basin, southern Mongolia, and its paleoclimatic implication"
+},
+"naugolnykh2016": {
+"doi": "10.1134/s0031030116120133",
+"title": "Upper Cretaceous paleosols of the Bain-Dzak section, southern Mongolia",
+"journal": "Paleontological Journal",
+"year": 2016,
+"authors": [
+"Naugolnykh"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Upper Cretaceous paleosols of the Bain-Dzak section, southern Mongolia"
+},
+"fastovsky1997": {
+"doi": "10.2307/3515294",
+"title": "The paleoenvironments of Tugrikin-Shireh (Gobi Desert, Mongolia) and aspects of the taphonomy and paleoecology of Protoceratops (Dinosauria; Ornithishichia)",
+"journal": "PALAIOS",
+"year": 1997,
+"authors": [
+"Fastovsky",
+"Badamgarav",
+"Ishimoto",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "The paleoenvironments of Tugrikin-Shireh (Gobi Desert, Mongolia) and aspects of the taphonomy and paleoecology of Protoceratops (Dinosauria: Ornithishichia)"
+},
+"jerzykiewicz1993": {
+"doi": "10.1139/e93-190",
+"title": "Djadokhta Formation correlative strata in Chinese Inner Mongolia: an overview of the stratigraphy, sedimentary geology, and paleontology and comparisons with the type locality in the pre-Altai Gobi",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 1993,
+"authors": [
+"Jerzykiewicz",
+"Currie",
+"Eberth",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Djadokhta Formation correlative strata in Chinese Inner Mongolia: an overview of the stratigraphy, sedimentary geology, and paleontology and comparisons with the type locality in the pre-Altai Gobi"
+},
+"seike2010": {
+"doi": "10.1111/j.1440-1738.2010.00742.x",
+"title": "Preferred orientation of the trace fossil Entradichnus meniscus in eolian dune strata (Djadokhta Formation) at Tugrikiin Shiree, southern Mongolia and its paleoecological implications",
+"journal": "Island Arc",
+"year": 2010,
+"authors": [
+"Seike",
+"Hasegawa",
+"Ichinnorov"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Preferred orientation of the trace fossil Entradichnus meniscus in eolian dune strata (Djadokhta Formation) at Tugrikiin Shiree, southern Mongolia and its paleoecological implications"
+},
+"turner2012": {
+"doi": "10.1206/748.1",
+"title": "A Review of Dromaeosaurid Systematics and Paravian Phylogeny",
+"journal": "Bulletin of the American Museum of Natural History",
+"year": 2012,
+"authors": [
+"Turner",
+"Makovicky",
+"Norell"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A Review of Dromaeosaurid Systematics and Paravian Phylogeny"
+},
+"norell2009": {
+"doi": "10.1206/648.1",
+"title": "A Review of the Mongolian Cretaceous Dinosaur Saurornithoides (Troodontidae: Theropoda)",
+"journal": "American Museum Novitates",
+"year": 2009,
+"authors": [
+"Norell",
+"Makovicky",
+"Bever",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A Review of the Mongolian Cretaceous Dinosaur Saurornithoides (Troodontidae: Theropoda)"
+},
+"clark2002": {
+"doi": "10.1206/0003-0082(2002)364<0001:caocot>2.0.co;2",
+"title": "Cranial Anatomy of Citipati osmolskae (Theropoda, Oviraptorosauria), and a Reinterpretation of the Holotype of Oviraptor philoceratops",
+"journal": "American Museum Novitates",
+"year": 2002,
+"authors": [
+"CLARK",
+"NORELL",
+"ROWE"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Cranial Anatomy of Citipati osmolskae (Theropoda, Oviraptorosauria), and a Reinterpretation of the Holotype of Oviraptor philoceratops"
+},
+"norell2018": {
+"doi": "10.5962/bhl.title.156722",
+"title": "A second specimen of Citipati osmolskae associated with a nest of eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia",
+"journal": "American Museum of Natural History,",
+"year": 2018,
+"authors": [
+"Norell",
+"Balanoff",
+"Barta",
+"et al."
+],
+"type": "monograph",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A Second Specimen of Citipati osmolskae Associated With a Nest of Eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia"
+},
+"hill2003": {
+"doi": "10.1206/0003-0082(2003)395<0001:ansopg>2.0.co;2",
+"title": "A New Specimen of Pinacosaurus grangeri (Dinosauria: Ornithischia) from the Late Cretaceous of Mongolia: Ontogeny and Phylogeny of Ankylosaurs",
+"journal": "American Museum Novitates",
+"year": 2003,
+"authors": [
+"HILL",
+"WITMER",
+"NORELL"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A New Specimen of Pinacosaurus grangeri (Dinosauria: Ornithischia) from the Late Cretaceous of Mongolia: Ontogeny and Phylogeny of Ankylosaurs"
+},
+"currie2011": {
+"doi": "10.4202/app.2010.0055",
+"title": "Hands, Feet, and Behaviour in Pinacosaurus (Dinosauria: Ankylosauridae)",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2011,
+"authors": [
+"Currie",
+"Badamgarav",
+"Koppelhus",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Hands, Feet, and Behaviour in Pinacosaurus (Dinosauria: Ankylosauridae)"
+},
+"yi2013": {
+"doi": "10.1206/3767.2",
+"title": "New Materials of Estesia mongoliensis (Squamata: Anguimorpha) and the Evolution of Venom Grooves in Lizards",
+"journal": "American Museum Novitates",
+"year": 2013,
+"authors": [
+"Yi",
+"Norell"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "New Materials of Estesia mongoliensis (Squamata: Anguimorpha) and the Evolution of Venom Grooves in Lizards"
+},
+"wible2004": {
+"doi": "10.1206/0003-0090(2004)281<0001:ndotsa>2.0.co;2",
+"title": "New Data on the Skull and Dentition in the Mongolian Late Cretaceous Eutherian Mammal Zalambdalestes",
+"journal": "Bulletin of the American Museum of Natural History",
+"year": 2004,
+"authors": [
+"WIBLE",
+"NOVACEK",
+"ROUGIER"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "New data on the skull and dentition in the Mongolian Late Cretaceous eutherian mammal Zalambdalestes"
+},
+"wible2000": {
+"doi": "10.1206/0003-0090(2000)247<0001:caokdm>2.0.co;2",
+"title": "Cranial Anatomy of Kryptobaatar Dashzevegi (mammalia, Multituberculata), and Its Bearing on the Evolution of Mammalian Characters",
+"journal": "Bulletin of the American Museum of Natural History",
+"year": 2000,
+"authors": [
+"WIBLE",
+"ROUGIER"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Cranial anatomy of Kryptobaatar dashzevegi (Mammalia, Multituberculata), and its bearing on the evolution of mammalian characters"
+},
+"barsbold2016": {
+"doi": "10.1134/s0031030116120042",
+"title": "“The Fighting Dinosaurs”: The position of their bodies before and after death",
+"journal": "Paleontological Journal",
+"year": 2016,
+"authors": [
+"Barsbold"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "“The Fighting Dinosaurs”: The position of their bodies before and after death"
+},
+"fastovsky2011": {
+"doi": "10.1666/11-008.1",
+"title": "A nest of Protoceratops andrewsi (Dinosauria, Ornithischia)",
+"journal": "Journal of Paleontology",
+"year": 2011,
+"authors": [
+"Fastovsky",
+"Weishampel",
+"Watabe",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A nest of Protoceratops andrewsi (Dinosauria, Ornithischia)"
+},
+"montanari2013": {
+"doi": "10.1016/j.palaeo.2012.12.004",
+"title": "Dinosaur eggshell and tooth enamel geochemistry as an indicator of Mongolian Late Cretaceous paleoenvironments",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2013,
+"authors": [
+"Montanari",
+"Higgins",
+"Norell"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Dinosaur eggshell and tooth enamel geochemistry as an indicator of Mongolian Late Cretaceous paleoenvironments"
+},
+"calder2026": {
+"doi": "10.1016/j.pgeola.2026.101177",
+"title": "Carboniferous tetrapod fauna of the fossil lycopsid trees at Joggins and the origin of the hollow tree guild",
+"journal": "Proceedings of the Geologists' Association",
+"year": 2026,
+"authors": [
+"Calder",
+"Scott",
+"Hebert",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Carboniferous tetrapod fauna of the fossil lycopsid trees at Joggins and the origin of the hollow tree guild"
+},
+"calder2006": {
+"doi": "10.1130/2006.2399(09)",
+"title": "A fossil lycopsid forest succession in the classic Joggins section of Nova Scotia: Paleoecology of a disturbance-prone Pennsylvanian wetland",
+"journal": "Wetlands through Time",
+"year": 2006,
+"authors": [
+"Calder",
+"Gibling",
+"Scott",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "A fossil lycopsid forest succession in the classic Joggins section of Nova Scotia: Paleoecology of a disturbance-prone Pennsylvanian wetland"
+},
+"dawson1854": {
+"doi": "10.1144/gsl.jgs.1854.010.01-02.04",
+"title": "On the Coal-Measures of the South Joggins, Nova Scotia",
+"journal": "Quarterly Journal of the Geological Society of London",
+"year": 1854,
+"authors": [
+"Dawson"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "On the Coal-Measures of the South Joggins, Nova Scotia"
+},
+"dawson1861": {
+"doi": "10.1144/gsl.jgs.1861.017.01-02.41",
+"title": "On an Erect Sigillaria from the South Joggins, Nova Scotia",
+"journal": "Quarterly Journal of the Geological Society of London",
+"year": 1861,
+"authors": [
+"Dawson"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "On an Erect Sigillaria from the South Joggins, Nova Scotia"
+},
+"dawson1862": {
+"doi": "10.1144/gsl.jgs.1862.018.01-02.10",
+"title": "Notice of the Discovery of Additional Remains of Land Animals in the Coal-Measures of the South Joggins, Nova Scotia",
+"journal": "Quarterly Journal of the Geological Society of London",
+"year": 1862,
+"authors": [
+"Dawson"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Notice of the Discovery of Additional Remains of Land Animals in the Coal-Measures of the South Joggins, Nova Scotia"
+},
+"dawson1891": {
+"doi": "10.1017/s0016756800188788",
+"title": "IV.—Note on Hylonomus Lyelli, with Photographic Reproduction of Skeleton",
+"journal": "Geological Magazine",
+"year": 1891,
+"authors": [
+"Dawson"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "IV.—Note on Hylonomus Lyelli , with Photographic Reproduction of Skeleton"
+},
+"dimichele2009": {
+"doi": "10.2110/palo.2008.p08-051r",
+"title": "Catastrophically Buried Middle Pennsylvanian Sigillaria and Calamitean Sphenopsids from Indiana, Usa: What Kind of Vegetation Was This?",
+"journal": "PALAIOS",
+"year": 2009,
+"authors": [
+"DIMICHELE",
+"NELSON",
+"ELRICK",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "CATASTROPHICALLY BURIED MIDDLE PENNSYLVANIAN SIGILLARIA AND CALAMITEAN SPHENOPSIDS FROM INDIANA, USA: WHAT KIND OF VEGETATION WAS THIS?"
+},
+"dimichele1996": {
+"doi": "10.1016/s0166-5162(96)00019-5",
+"title": "A drowned lycopsid forest above the Mahoning coal (Conemaugh Group, Upper Pennsylvanian) in eastern Ohio, U.S.A.",
+"journal": "International Journal of Coal Geology",
+"year": 1996,
+"authors": [
+"DiMichele",
+"Eble",
+"Chaney"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "A drowned lycopsid forest above the Mahoning coal (Conemaugh Group, Upper Pennsylvanian) in eastern Ohio, U.S.A."
+},
+"davies2003": {
+"doi": "10.1046/j.1365-3091.2003.00553.x",
+"title": "Architecture of coastal and alluvial deposits in an extensional basin: the Carboniferous Joggins Formation of eastern Canada",
+"journal": "Sedimentology",
+"year": 2003,
+"authors": [
+"Davies",
+"Gibling"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Architecture of coastal and alluvial deposits in an extensional basin: the Carboniferous Joggins Formation of eastern Canada"
+},
+"davies2006": {
+"doi": "10.4138/182",
+"title": "The Pennsylvanian Joggins Formation of Nova Scotia: sedimentological log and stratigraphic framework of the historic fossil cliffs",
+"journal": "Atlantic Geology",
+"year": 2006,
+"authors": [
+"Davies",
+"Gibling",
+"Rygel",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "The Pennsylvanian Joggins Formation of Nova Scotia: sedimentological log and stratigraphic framework of the historic fossil cliffs"
+},
+"rygel2006": {
+"doi": "10.2110/jsr.2006.100",
+"title": "Natural Geomorphic Variability Recorded in a High-Accommodation Setting: Fluvial Architecture of the Pennsylvanian Joggins Formation of Atlantic Canada",
+"journal": "Journal of Sedimentary Research",
+"year": 2006,
+"authors": [
+"Rygel",
+"Gibling"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Natural Geomorphic Variability Recorded in a High-Accommodation Setting: Fluvial Architecture of the Pennsylvanian Joggins Formation of Atlantic Canada"
+},
+"rygel2004": {
+"doi": "10.1111/j.1365-3091.2004.00635.x",
+"title": "Vegetation‐induced sedimentary structures from fossil forests in the Pennsylvanian Joggins Formation, Nova Scotia",
+"journal": "Sedimentology",
+"year": 2004,
+"authors": [
+"Rygel",
+"Gibling",
+"Calder"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Vegetation‐induced sedimentary structures from fossil forests in the Pennsylvanian Joggins Formation, Nova Scotia"
+},
+"ielpi2015": {
+"doi": "10.2110/jsr.2015.50",
+"title": "Impact of Vegetation On Early Pennsylvanian Fluvial Channels: Insight From the Joggins Formation of Atlantic Canada",
+"journal": "Journal of Sedimentary Research",
+"year": 2015,
+"authors": [
+"Ielpi",
+"Gibling",
+"Bashforth",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Impact of Vegetation On Early Pennsylvanian Fluvial Channels: Insight From the Joggins Formation of Atlantic Canada"
+},
+"grey2011b": {
+"doi": "10.2110/palo.2010.p10-118r",
+"title": "Using Multiple Environmental Proxies to Determine Degree of Marine Influence and Paleogeographical Position of the Joggins Fossil Cliffs, Unesco World Heritage Site",
+"journal": "PALAIOS",
+"year": 2011,
+"authors": [
+"GREY",
+"PUFAHL",
+"AZIZ"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "USING MULTIPLE ENVIRONMENTAL PROXIES TO DETERMINE DEGREE OF MARINE INFLUENCE AND PALEOGEOGRAPHICAL POSITION OF THE JOGGINS FOSSIL CLIFFS, UNESCO WORLD HERITAGE SITE"
+},
+"archer1995": {
+"doi": "10.1139/e95-156",
+"title": "Invertebrate trace fossils and agglutinated foraminifera as indicators of marine influence within the classic Carboniferous section at Joggins, Nova Scotia, Canada",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 1995,
+"authors": [
+"Archer",
+"Calder",
+"Gibling",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Invertebrate trace fossils and agglutinated foraminifera as indicators of marine influence within the classic Carboniferous section at Joggins, Nova Scotia, Canada"
+},
+"falconlang1999": {
+"doi": "10.1144/gsjgs.156.1.0137",
+"title": "Fire ecology of a Late Carboniferous floodplain, Joggins, Nova Scotia",
+"journal": "Journal of the Geological Society",
+"year": 1999,
+"authors": [
+"FALCON-LANG"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Fire ecology of a Late Carboniferous floodplain, Joggins, Nova Scotia"
+},
+"falconlang2003b": {
+"doi": "10.1144/0016-764902-114",
+"title": "Response of Late Carboniferous tropical vegetation to transgressive–regressive rhythms at Joggins, Nova Scotia",
+"journal": "Journal of the Geological Society",
+"year": 2003,
+"authors": [
+"Falcon-Lang"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Response of Late Carboniferous tropical vegetation to transgressive–regressive rhythms at Joggins, Nova Scotia"
+},
+"falconlang2003c": {
+"doi": "10.4138/1185",
+"title": "Anatomically-preserved cordaitalean trees from Lower Pennsylvanian (Langsettian) dryland alluvial-plain deposits at Joggins, Nova Scotia",
+"journal": "Atlantic Geology",
+"year": 2003,
+"authors": [
+"Falcon-Lang"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Anatomically-preserved cordaitalean trees from Lower Pennsylvanian (Langsettian) dryland alluvial-plain deposits at Joggins, Nova Scotia"
+},
+"falconlang2004": {
+"doi": "10.1144/0016-764903-109",
+"title": "An early Pennsylvanian waterhole deposit and its fossil biota in a dryland alluvial plain setting, Joggins, Nova Scotia",
+"journal": "Journal of the Geological Society",
+"year": 2004,
+"authors": [
+"Falcon-Lang",
+"Rygel",
+"Calder",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "An early Pennsylvanian waterhole deposit and its fossil biota in a dryland alluvial plain setting, Joggins, Nova Scotia"
+},
+"falconlang2005": {
+"doi": "10.1144/0016-764904-080",
+"title": "Small cordaitalean trees in a marine-influenced coastal habitat in the Pennsylvanian Joggins Formation, Nova Scotia",
+"journal": "Journal of the Geological Society",
+"year": 2005,
+"authors": [
+"Falcon-Lang"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Small cordaitalean trees in a marine-influenced coastal habitat in the Pennsylvanian Joggins Formation, Nova Scotia"
+},
+"falconlang2010": {
+"doi": "10.1111/j.1365-2451.2010.00755.x",
+"title": "Joggins, Nova Scotia",
+"journal": "Geology Today",
+"year": 2010,
+"authors": [
+"Falcon‐Lang",
+"Gibling",
+"Grey"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Joggins, Nova Scotia"
+},
+"hebert2004": {
+"doi": "10.1139/e03-096",
+"title": "On the discovery of a unique terrestrial faunal assemblage in the classic Pennsylvanian section at Joggins, Nova Scotia",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2004,
+"authors": [
+"Hebert",
+"Calder"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "On the discovery of a unique terrestrial faunal assemblage in the classic Pennsylvanian section at Joggins, Nova Scotia"
+},
+"carpenter2015": {
+"doi": "10.1111/pala.12164",
+"title": "Early Pennsylvanian (Langsettian) fish assemblages from the Joggins Formation, Canada, and their implications for palaeoecology and palaeogeography",
+"journal": "Palaeontology",
+"year": 2015,
+"authors": [
+"Carpenter",
+"Falcon‐Lang",
+"Benton",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Early Pennsylvanian (Langsettian) fish assemblages from the Joggins Formation, Canada, and their implications for palaeoecology and palaeogeography"
+},
+"chipman2020": {
+"doi": "10.1016/j.palaeo.2019.109407",
+"title": "Coprolites from a brackish ecosystem in the Pennsylvanian Joggins Formation, Nova Scotia, Canada and their palaeoecological implications",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2020,
+"authors": [
+"Chipman",
+"Grey",
+"Pufahl"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Coprolites from a brackish ecosystem in the Pennsylvanian Joggins Formation, Nova Scotia, Canada and their palaeoecological implications"
+},
+"zaton2014": {
+"doi": "10.1139/cjes-2014-0061",
+"title": "Microconchid tubeworms (Class Tentaculita) from the Joggins Formation (Pennsylvanian), Nova Scotia, Canada",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2014,
+"authors": [
+"Zatoń",
+"Grey",
+"Vinn"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Microconchid tubeworms (Class Tentaculita) from the Joggins Formation (Pennsylvanian), Nova Scotia, Canada"
+},
+"ogogain2016": {
+"doi": "10.1111/pala.12249",
+"title": "Fish and tetrapod communities across a marine to brackish salinity gradient in the Pennsylvanian (early Moscovian) Minto Formation of New Brunswick, Canada, and their palaeoecological and palaeogeographical implications",
+"journal": "Palaeontology",
+"year": 2016,
+"authors": [
+"Ó Gogáin",
+"Falcon‐Lang",
+"Carpenter",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Fish and tetrapod communities across a marine to brackish salinity gradient in the Pennsylvanian (early Moscovian) Minto Formation of New Brunswick, Canada, and their palaeoecological and palaeogeographical implications"
+},
+"jeffery2012": {
+"doi": "10.1080/14772019.2011.595961",
+"title": "Cranial morphology of the Carboniferous rhizodontid Screbinodus ornatus (Osteichthyes: Sarcopterygii)",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2012,
+"authors": [
+"Jeffery"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Cranial morphology of the Carboniferous rhizodontid Screbinodus ornatus (Osteichthyes: Sarcopterygii)"
+},
+"prescott2014": {
+"doi": "10.2110/palo.2013.073",
+"title": "Microbial Mats and Ichnofauna of a Fluvial-tidal Channel in the Lower Pennsylvanian Joggins Formation, Canada",
+"journal": "Palaios",
+"year": 2014,
+"authors": [
+"PRESCOTT",
+"STIMSON",
+"DAFOE",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "MICROBIAL MATS AND ICHNOFAUNA OF A FLUVIAL-TIDAL CHANNEL IN THE LOWER PENNSYLVANIAN JOGGINS FORMATION, CANADA"
+},
+"buhler2016": {
+"doi": "10.1080/10420940.2016.1244055",
+"title": "Xiphosuran Digging Traces at the Late Carboniferous Joggins Fossil Cliffs UNESCO World Heritage Site, Nova Scotia, Canada",
+"journal": "Ichnos",
+"year": 2017,
+"authors": [
+"Buhler",
+"Grey"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Xiphosuran Digging Traces at the Late Carboniferous Joggins Fossil Cliffs UNESCO World Heritage Site, Nova Scotia, Canada"
+},
+"prokop2017": {
+"doi": "10.1080/14772019.2017.1283364",
+"title": "A remarkable insect from the Pennsylvanian of the Joggins Formation in Nova Scotia, Canada: insights into unusual venation of Brodiidae and nymphs of Megasecoptera",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2017,
+"authors": [
+"Prokop",
+"Pecharová",
+"Nel",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "A remarkable insect from the Pennsylvanian of the Joggins Formation in Nova Scotia, Canada: insights into unusual venation of Brodiidae and nymphs of Megasecoptera"
+},
+"stimson2012": {
+"doi": "10.1080/10420940.2012.685206",
+"title": "The Smallest Known Tetrapod Footprints: Batrachichnus Salamandroides from the Carboniferous of Joggins, Nova Scotia, Canada",
+"journal": "Ichnos",
+"year": 2012,
+"authors": [
+"Stimson",
+"Lucas",
+"Melanson"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "The Smallest Known Tetrapod Footprints: Batrachichnus Salamandroides from the Carboniferous of Joggins, Nova Scotia, Canada"
+},
+"arbez2022": {
+"doi": "10.1002/spp2.1421",
+"title": "Cranial anatomy and systematics of Dendrerpeton cf. helogenes (Tetrapoda, Temnospondyli) from the Pennsylvanian of Joggins, revisited through micro‐CT scanning",
+"journal": "Papers in Palaeontology",
+"year": 2022,
+"authors": [
+"Arbez",
+"Atkins",
+"Maddin"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Cranial anatomy and systematics of Dendrerpeton cf. helogenes (Tetrapoda, Temnospondyli) from the Pennsylvanian of Joggins, revisited through micro‐CT scanning"
+},
+"holmes1998": {
+"doi": "10.1080/02724634.1998.10011034",
+"title": "The first articulated skeleton of Dendrerpeton acadianum (Temnospondyli, Dendrerpetontidae) from the Lower Pennsylvanian locality of Joggins, Nova Scotia, and a review of its relationships",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 1998,
+"authors": [
+"Holmes",
+"Carroll",
+"Reisz"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "The first articulated skeleton of Dendrerpeton acadianum (Temnospondyli, Dendrerpetontidae) from the Lower Pennsylvanian locality of Joggins, Nova Scotia, and a review of its relationships"
+},
+"holmes2010": {
+"doi": "10.1139/e10-008",
+"title": "An articulated embolomere skeleton (Amphibia: Anthracosauria) from the Lower Pennsylvanian (Bashkirian) of Nova Scotia",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2010,
+"authors": [
+"Holmes",
+"Carroll"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "An articulated embolomere skeleton (Amphibia: Anthracosauria) from the Lower Pennsylvanian (Bashkirian) of Nova Scotia"
+},
+"adams2025": {
+"doi": "10.1093/zoolinnean/zlae178",
+"title": "Anatomy and revised diagnosis of the embolomere Calligenethlon watsoni from Joggins, Nova Scotia, based on micro-computed tomography",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2025,
+"authors": [
+"Adams",
+"Otoo",
+"Bohus",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Anatomy and revised diagnosis of the embolomere Calligenethlon watsoni from Joggins, Nova Scotia, based on micro-computed tomography"
+},
+"adams2026": {
+"doi": "10.1144/gslspecpub2023-197",
+"title": "A review of the depositional environment and tetrapod fauna of the Upper Carboniferous ‘Hebert beds’ of the Joggins Formation (Nova Scotia) with a description of a new, large embolomere from the locality",
+"journal": "Geological Society, London, Special Publications",
+"year": 2027,
+"authors": [
+"Adams",
+"Shawwa",
+"Mann",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "A review of the depositional environment and tetrapod fauna of the Upper Carboniferous ‘Hebert beds’ of the Joggins Formation (Nova Scotia) with a description of a new, large embolomere from the locality"
+},
+"reisz2025": {
+"doi": "10.1002/spp2.70044",
+"title": "Re‐evaluation of the Carboniferous tetrapod Asaphestera platyris with comments on the amniote fauna of the Joggins Formation, Canada",
+"journal": "Papers in Palaeontology",
+"year": 2025,
+"authors": [
+"Reisz",
+"Modesto"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Re‐evaluation of the Carboniferous tetrapod Asaphestera platyris with comments on the amniote fauna of the Joggins Formation, Canada"
+},
+"reisz1996": {
+"doi": "10.1139/e96-053",
+"title": "Archerpeton anthracos from the Joggins Formation of Nova Scotia: a microsaur, not a reptile",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 1996,
+"authors": [
+"Reisz",
+"Modesto"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Archerpeton anthracos from the Joggins Formation of Nova Scotia: a microsaur, not a reptile"
+},
+"mann2020": {
+"doi": "10.1002/spp2.1316",
+"title": "Reassessment of historic ‘microsaurs’ from Joggins, Nova Scotia, reveals hidden diversity in the earliest amniote ecosystem",
+"journal": "Papers in Palaeontology",
+"year": 2020,
+"authors": [
+"Mann",
+"Gee",
+"Pardo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "Reassessment of historic ‘microsaurs’ from Joggins, Nova Scotia, reveals hidden diversity in the earliest amniote ecosystem"
+},
+"smith2024": {
+"doi": "10.1007/s12549-024-00633-2",
+"title": "The biodiversity of the Eocene Messel Pit",
+"journal": "Palaeobiodiversity and Palaeoenvironments",
+"year": 2024,
+"authors": [
+"Smith",
+"Collinson",
+"Folie",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "The biodiversity of the Eocene Messel Pit"
+},
+"lenz2018": {
+"doi": "10.1017/pab.2018.25",
+"title": "Changes in Eocene plant diversity and composition of vegetation: the lacustrine archive of Messel (Germany)",
+"journal": "Paleobiology",
+"year": 2018,
+"authors": [
+"Lenz",
+"Wilde"
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Changes in Eocene plant diversity and composition of vegetation: the lacustrine archive of Messel (Germany)"
+},
+"joyce2012": {
+"doi": "10.1098/rsbl.2012.0361",
+"title": "Caught in the act: the first record of copulating fossil vertebrates",
+"journal": "Biology Letters",
+"year": 2012,
+"authors": [
+"Joyce",
+"Micklich",
+"Schaal",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Caught in the act: the first record of copulating fossil vertebrates"
+},
+"smith2016": {
+"doi": "10.1007/s12549-016-0244-1",
+"title": "Fossil snake preserving three trophic levels and evidence for an ontogenetic dietary shift",
+"journal": "Palaeobiodiversity and Palaeoenvironments",
+"year": 2016,
+"authors": [
+"Smith",
+"Scanferla"
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Fossil snake preserving three trophic levels and evidence for an ontogenetic dietary shift"
+},
+"scanferla2020": {
+"doi": "10.3390/d12030100",
+"title": "Exquisitely Preserved Fossil Snakes of Messel: Insight into the Evolution, Biogeography, Habitat Preferences and Sensory Ecology of Early Boas",
+"journal": "Diversity",
+"year": 2020,
+"authors": [
+"Scanferla",
+"Smith"
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Exquisitely Preserved Fossil Snakes of Messel: Insight into the Evolution, Biogeography, Habitat Preferences and Sensory Ecology of Early Boas"
+},
+"vullo2024": {
+"doi": "10.1098/rsbl.2024.0194",
+"title": "Bat consumption by holostean fishes in the Eocene Lake Messel: insights into the trophic adaptability of extinct gars and bowfins",
+"journal": "Biology Letters",
+"year": 2024,
+"authors": [
+"Vullo",
+"Frey"
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Bat consumption by holostean fishes in the Eocene Lake Messel: insights into the trophic adaptability of extinct gars and bowfins"
+},
+"mayr2014": {
+"doi": "10.1098/rsbl.2014.0223",
+"title": "Eocene fossil is earliest evidence of flower-visiting by birds",
+"journal": "Biology Letters",
+"year": 2014,
+"authors": [
+"Mayr",
+"Wilde"
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Eocene fossil is earliest evidence of flower-visiting by birds"
+},
+"liesegang2022": {
+"doi": "10.1007/s00531-022-02241-x",
+"title": "Lithogenesis of a phosphatized tephra marker horizon in the Eocene Messel maar lake",
+"journal": "International Journal of Earth Sciences",
+"year": 2022,
+"authors": [
+"Liesegang",
+"Wuttke"
+],
+"type": "journal-article",
+"targets": [
+"n:messel"
+],
+"first": "",
+"title_expected": "Lithogenesis of a phosphatized tephra marker horizon in the Eocene Messel maar lake"
+},
+"springer2026": {
+"doi": "10.1126/sciadv.aeh0707",
+"title": "Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum",
+"journal": "Science Advances",
+"year": 2026,
+"authors": [
+"Springer",
+"Pigati",
+"Tierney",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum"
+},
+"holliday2025": {
+"doi": "10.1126/sciadv.adv4951",
+"title": "Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico",
+"journal": "Science Advances",
+"year": 2025,
+"authors": [
+"Holliday",
+"Windingstad",
+"Bright",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico"
+},
+"madsen2022": {
+"doi": "10.1126/science.abm4678",
+"title": "Comment on “Evidence of humans in North America during the Last Glacial Maximum”",
+"journal": "Science",
+"year": 2022,
+"authors": [
+"Madsen",
+"Davis",
+"Rhode",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "Comment on “Evidence of humans in North America during the Last Glacial Maximum”"
+},
+"rachal2022": {
+"doi": "10.1002/gea.21937",
+"title": "Deep‐water delivery model of Ruppia seeds to a nearshore/terrestrial setting and its chronological implications for Late Pleistocene footprints, Tularosa Basin, New Mexico",
+"journal": "Geoarchaeology",
+"year": 2022,
+"authors": [
+"Rachal",
+"Mead",
+"Dello‐Russo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "Deep‐water delivery model of Ruppia seeds to a nearshore/terrestrial setting and its chronological implications for Late Pleistocene footprints, Tularosa Basin, New Mexico"
+},
+"rachal2024": {
+"doi": "10.1017/qua.2023.74",
+"title": "The Pleistocene footprints are younger than we thought: correcting the radiocarbon dates of Ruppia seeds, Tularosa Basin, New Mexico",
+"journal": "Quaternary Research",
+"year": 2024,
+"authors": [
+"Rachal",
+"Dello-Russo",
+"Cuba"
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "The Pleistocene footprints are younger than we thought: correcting the radiocarbon dates of Ruppia seeds, Tularosa Basin, New Mexico"
+},
+"bennett2020": {
+"doi": "10.1016/j.quascirev.2020.106610",
+"title": "Walking in mud: Remarkable Pleistocene human trackways from White Sands National Park (New Mexico)",
+"journal": "Quaternary Science Reviews",
+"year": 2020,
+"authors": [
+"Bennett",
+"Bustos",
+"Odess",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "Walking in mud: Remarkable Pleistocene human trackways from White Sands National Park (New Mexico)"
+},
+"bennett2025": {
+"doi": "10.1016/j.qsa.2025.100274",
+"title": "The ichnology of White Sands (New Mexico): Linear traces and human footprints, evidence of transport technology?",
+"journal": "Quaternary Science Advances",
+"year": 2025,
+"authors": [
+"Bennett",
+"Urban",
+"Bustos",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:whitesands"
+],
+"first": "",
+"title_expected": "The ichnology of White Sands (New Mexico): Linear traces and human footprints, evidence of transport technology?"
+},
+"trinajstic2021": {
+"doi": "10.1144/jgs2021-105",
+"title": "The Gogo Formation Lagerstätte: a view of Australia's first great barrier reef",
+"journal": "Journal of the Geological Society",
+"year": 2022,
+"authors": [
+"Trinajstic",
+"Briggs",
+"Long"
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "The Gogo Formation Lagerstätte: a view of Australia's first great barrier reef"
+},
+"playford1979": {
+"doi": "10.1071/aj78003",
+"title": "The Devonian Great Barrier Reef of the Canning Basin, Western Australia",
+"journal": "The APEA Journal",
+"year": 1979,
+"authors": [
+"Playford"
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "The Devonian Great Barrier Reef of the Canning Basin, Western Australia"
+},
+"playford1980": {
+"doi": "10.1306/2f9193be-16ce-11d7-8645000102c1865d",
+"title": "Devonian “Great Barrier Reef” of Canning Basin, Western Australia",
+"journal": "AAPG Bulletin",
+"year": 1980,
+"authors": [
+"Playford"
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "Devonian “Great Barrier Reef” of Canning Basin, Western Australia"
+},
+"wood2000": {
+"doi": "10.1111/1475-4983.00145",
+"title": "Palaeoecology Of A Late Devonian Back Reef: Canning Basin, Western Australia",
+"journal": "Palaeontology",
+"year": 2000,
+"authors": [
+"Wood"
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "Palaeoecology of a Late Devonian Back Reef: Canning Basin, Western Australia"
+},
+"chow2013": {
+"doi": "10.1111/sed.12041",
+"title": "Stratal architecture and platform evolution of an early Frasnian syn‐tectonic carbonate platform, Canning Basin, Australia",
+"journal": "Sedimentology",
+"year": 2013,
+"authors": [
+"Chow",
+"George",
+"Trinajstic",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "Stratal architecture and platform evolution of an early Frasnian syn-tectonic carbonate platform, Canning Basin, Australia"
+},
+"baarli2016": {
+"doi": "10.1111/let.12162",
+"title": "Shoal-water dynamics and coastal biozones in a sheltered-island setting: Upper Devonian Pillara Limestone (Western Australia)",
+"journal": "Lethaia",
+"year": 2016,
+"authors": [
+"Baarli",
+"Webb",
+"Johnson",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "Shoal-water dynamics and coastal biozones in a sheltered-island setting: Upper Devonian Pillara Limestone (Western Australia)"
+},
+"choo2009": {
+"doi": "10.1111/j.1463-6395.2008.00370.x",
+"title": "A new genus and species of basal actinopterygian fish from the Upper Devonian Gogo Formation of Western Australia",
+"journal": "Acta Zoologica",
+"year": 2009,
+"authors": [
+"Choo",
+"Long",
+"Trinajstic"
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "A new genus and species of basal actinopterygian fish from the Upper Devonian Gogo Formation of Western Australia"
+},
+"trinajstic2007": {
+"doi": "10.1671/0272-4634(2007)27[571:opvapi]2.0.co;2",
+"title": "Ontogeny, phenotypic variation and phylogenetic implications of arthrodires from the Gogo Formation, Western Australia",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2007,
+"authors": [
+"Trinajstic",
+"Hazelton"
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "Ontogeny, phenotypic variation and phylogenetic implications of arthrodires from the Gogo Formation, Western Australia"
+},
+"briggs2011": {
+"doi": "10.1080/14772019.2010.493050",
+"title": "Phyllocarid crustaceans from the Upper Devonian Gogo Formation, Western Australia",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2011,
+"authors": [
+"Briggs",
+"Rolfe",
+"Butler",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:gogo"
+],
+"first": "",
+"title_expected": "Phyllocarid crustaceans from the Upper Devonian Gogo Formation, Western Australia"
+},
+"wood2003": {
+"doi": "10.1139/e03-048",
+"title": "Paleoenvironmental analysis of the late Neoproterozoic Mistaken Point and Trepassey formations, southeastern Newfoundland",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2003,
+"authors": [
+"Wood",
+"Dalrymple",
+"Narbonne",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Paleoenvironmental analysis of the late Neoproterozoic Mistaken Point and Trepassey formations, southeastern Newfoundland"
+},
+"vixseboxse2021": {
+"doi": "10.3389/feart.2021.762824",
+"title": "Orientations of Mistaken Point Fronds Indicate Morphology Impacted Ability to Survive Turbulence",
+"journal": "Frontiers in Earth Science",
+"year": 2021,
+"authors": [
+"Vixseboxse",
+"Kenchington",
+"Dunn",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Orientations of Mistaken Point Fronds Indicate Morphology Impacted Ability to Survive Turbulence"
+},
+"mitchell2018": {
+"doi": "10.1017/pab.2017.35",
+"title": "Spatial analyses of Ediacaran communities at Mistaken Point",
+"journal": "Paleobiology",
+"year": 2018,
+"authors": [
+"Mitchell",
+"Butterfield"
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Spatial analyses of Ediacaran communities at Mistaken Point"
+},
+"liu2020": {
+"doi": "10.1016/j.cub.2020.01.052",
+"title": "Filamentous Connections between Ediacaran Fronds",
+"journal": "Current Biology",
+"year": 2020,
+"authors": [
+"Liu",
+"Dunn"
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Filamentous Connections between Ediacaran Fronds"
+},
+"gutarra2024": {
+"doi": "10.1016/j.cub.2024.04.059",
+"title": "Ediacaran marine animal forests and the ventilation of the oceans",
+"journal": "Current Biology",
+"year": 2024,
+"authors": [
+"Gutarra",
+"Mitchell",
+"Dunn",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Ediacaran marine animal forests and the ventilation of the oceans"
+},
+"darroch2013": {
+"doi": "10.1666/12051",
+"title": "Population structure of the oldest known macroscopic communities from Mistaken Point, Newfoundland",
+"journal": "Paleobiology",
+"year": 2013,
+"authors": [
+"Darroch",
+"Laflamme",
+"Clapham"
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Population structure of the oldest known macroscopic communities from Mistaken Point, Newfoundland"
+},
+"clapham2004": {
+"doi": "10.1666/0022-3360(2004)078<1031:taanef>2.0.co;2",
+"title": "Thectardis Avalonensis: a New Ediacaran Fossil from the Mistaken Point Biota, Newfoundland",
+"journal": "Journal of Paleontology",
+"year": 2004,
+"authors": [
+"CLAPHAM",
+"NARBONNE",
+"GEHLING",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Thectardis avalonensis: A new Ediacaran fossil from the Mistaken Point biota, Newfoundland"
+},
+"gehling2007": {
+"doi": "10.1139/e07-003",
+"title": "Spindle-shaped Ediacara fossils from the Mistaken Point assemblage, Avalon Zone, Newfoundland",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2007,
+"authors": [
+"Gehling",
+"Narbonne"
+],
+"type": "journal-article",
+"targets": [
+"n:mistakenpoint"
+],
+"first": "",
+"title_expected": "Spindle-shaped Ediacara fossils from the Mistaken Point assemblage, Avalon Zone, Newfoundland"
+},
+"allwood2007": {
+"doi": "10.1016/j.precamres.2007.04.013",
+"title": "3.43 billion-year-old stromatolite reef from the Pilbara Craton of Western Australia: Ecosystem-scale insights to early life on Earth",
+"journal": "Precambrian Research",
+"year": 2007,
+"authors": [
+"Allwood",
+"Walter",
+"Burch",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "3.43 billion-year-old stromatolite reef from the Pilbara Craton of Western Australia: Ecosystem-scale insights to early life on Earth"
+},
+"allwood2009": {
+"doi": "10.1073/pnas.0903323106",
+"title": "Controls on development and diversity of Early Archean stromatolites",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2009,
+"authors": [
+"Allwood",
+"Grotzinger",
+"Knoll",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "Controls on development and diversity of Early Archean stromatolites"
+},
+"vankranendonk2003": {
+"doi": "10.1046/j.1472-4669.2003.00014.x",
+"title": "Geological and trace element evidence for a marine sedimentary environment of deposition and biogenicity of 3.45 Ga stromatolitic carbonates in the Pilbara Craton, and support for a reducing Archaean ocean",
+"journal": "Geobiology",
+"year": 2003,
+"authors": [
+"Van Kranendonk",
+"Webb",
+"Kamber"
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "Geological and trace element evidence for a marine sedimentary environment of deposition and biogenicity of 3.45 Ga stromatolitic carbonates in the Pilbara Craton, and support for a reducing Archaean atmosphere"
+},
+"wacey2010": {
+"doi": "10.1089/ast.2009.0423",
+"title": "Stromatolites in the ∼3400 Ma Strelley Pool Formation, Western Australia: Examining Biogenicity from the Macro- to the Nano-Scale",
+"journal": "Astrobiology",
+"year": 2010,
+"authors": [
+"Wacey"
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "Stromatolites in the ∼3400 Ma Strelley Pool Formation, Western Australia: Examining Biogenicity from the Macro- to the Nano-Scale"
+},
+"sugitani2015": {
+"doi": "10.1111/gbi.12150",
+"title": "A Paleoarchean coastal hydrothermal field inhabited by diverse microbial communities: the Strelley Pool Formation, Pilbara Craton, Western Australia",
+"journal": "Geobiology",
+"year": 2015,
+"authors": [
+"Sugitani",
+"Mimura",
+"Takeuchi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "A Paleoarchean coastal hydrothermal field inhabited by diverse microbial communities: the Strelley Pool Formation, Pilbara Craton, Western Australia"
+},
+"wacey2018": {
+"doi": "10.1016/j.epsl.2018.01.021",
+"title": "Remarkably preserved tephra from the 3430 Ma Strelley Pool Formation, Western Australia: Implications for the interpretation of Precambrian microfossils",
+"journal": "Earth and Planetary Science Letters",
+"year": 2018,
+"authors": [
+"Wacey",
+"Saunders",
+"Kong"
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "Remarkably preserved tephra from the 3430 Ma Strelley Pool Formation, Western Australia: Implications for the interpretation of Precambrian microfossils"
+},
+"eulenfeld2023": {
+"doi": "10.1029/2022je007466",
+"title": "Constraints on Moon's Orbit 3.2 Billion Years Ago From Tidal Bundle Data",
+"journal": "Journal of Geophysical Research: Planets",
+"year": 2023,
+"authors": [
+"Eulenfeld",
+"Heubeck"
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "Constraints on Moon's Orbit 3.2 Billion Years Ago From Tidal Bundle Data"
+},
+"arney2016": {
+"doi": "10.1089/ast.2015.1422",
+"title": "The Pale Orange Dot: The Spectrum and Habitability of Hazy Archean Earth",
+"journal": "Astrobiology",
+"year": 2016,
+"authors": [
+"Arney",
+"Domagal-Goldman",
+"Meadows",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "The Pale Orange Dot: The Spectrum and Habitability of Hazy Archean Earth"
+},
+"matsuo2025": {
+"doi": "10.1038/s41559-025-02637-3",
+"title": "Archaean green-light environments drove the evolution of cyanobacteria’s light-harvesting system",
+"journal": "Nature Ecology &amp; Evolution",
+"year": 2025,
+"authors": [
+"Matsuo",
+"Ito-Miwa",
+"Hoshino",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:strelleypool"
+],
+"first": "",
+"title_expected": "Archaean green-light environments drove the evolution of cyanobacteria’s light-harvesting system"
+},
+"jaramillo2007": {
+"doi": "10.1080/01916122.2007.9989641",
+"title": "The palynology of the Cerrejón formation (Upper Paleocene) of northern Colombia",
+"journal": "Palynology",
+"year": 2007,
+"authors": [
+"Jaramillo",
+"Bayona",
+"Pardo‐Trujillo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "The palynology of the Cerrejón Formation (upper Paleocene) of northern Colombia"
+},
+"doria2008": {
+"doi": "10.3732/ajb.2007216",
+"title": "Menispermaceae from the Cerrejón Formation, middle to late Paleocene, Colombia",
+"journal": "American Journal of Botany",
+"year": 2008,
+"authors": [
+"Doria",
+"Jaramillo",
+"Herrera"
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "Menispermaceae from the Cerrejón Formation, middle to late Paleocene, Colombia"
+},
+"makarieva2009": {
+"doi": "10.1038/nature08223",
+"title": "Re-calibrating the snake palaeothermometer",
+"journal": "Nature",
+"year": 2009,
+"authors": [
+"Makarieva",
+"Gorshkov",
+"Li"
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "Re-calibrating the snake palaeothermometer"
+},
+"cadena2012": {
+"doi": "10.1080/14772019.2011.569031",
+"title": "New pelomedusoid turtles from the late Palaeocene Cerrejón Formation of Colombia and their implications for phylogeny and body size evolution",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2012,
+"authors": [
+"Cadena",
+"Ksepka",
+"Jaramillo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "New pelomedusoid turtles from the late Palaeocene Cerrejón Formation of Colombia and their implications for phylogeny and body size evolution"
+},
+"cadena2012b": {
+"doi": "10.1666/11-128r1.1",
+"title": "New bothremydid turtle (Testudines, Pleurodira) from the Paleocene of northeastern Colombia",
+"journal": "Journal of Paleontology",
+"year": 2012,
+"authors": [
+"Cadena",
+"Bloch",
+"Jaramillo"
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "New bothremydid turtle (Testudines, Pleurodira) from the Paleocene of northeastern Colombia"
+},
+"hastings2010": {
+"doi": "10.1080/02724630903409204",
+"title": "A new small short-snouted dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of northeastern Colombia",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2010,
+"authors": [
+"Hastings",
+"Bloch",
+"Cadena",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "A new small short-snouted dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of northeastern Colombia"
+},
+"hastings2011": {
+"doi": "10.1111/j.1475-4983.2011.01092.x",
+"title": "A new longirostrine dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of north‐eastern Colombia: biogeographic and behavioural implications for New‐World Dyrosauridae",
+"journal": "Palaeontology",
+"year": 2011,
+"authors": [
+"HASTINGS",
+"BLOCH",
+"JARAMILLO"
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "A new longirostrine dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of north‐eastern Colombia: biogeographic and behavioural implications for New‐World Dyrosauridae"
+},
+"soibelzon2008": {
+"doi": "10.22179/revmacn.10.284",
+"title": "Faunistic analisys of vertebrates from las toscas del Río de La Plata (Buenos Aires, Argentina): a palaeontological site in disappearance",
+"journal": "Revista  del Museo Argentino de Ciencias Naturales",
+"year": 2008,
+"authors": [
+"Soibelzon",
+"Gasparini",
+"Zurita",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Faunistic analisys of vertebrates from las toscas del Río de La Plata (Buenos Aires, Argentina): a palaeontological site in disappearance"
+},
+"soibelzon2011": {
+"doi": "10.1666/10-037.1",
+"title": "The largest known bear, Arctotherium angustidens, from the early Pleistocene Pampean region of Argentina: with a discussion of size and diet trends in bears",
+"journal": "Journal of Paleontology",
+"year": 2011,
+"authors": [
+"Soibelzon",
+"Schubert"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "The largest known bear, Arctotherium angustidens, from the early Pleistocene Pampean region of Argentina: with a discussion of size and diet trends in bears"
+},
+"soibelzon2014": {
+"doi": "10.1666/13-143",
+"title": "South American giant short-faced bear ( Arctotherium angustidens ) diet: evidence from pathology, morphology, stable isotopes, and biomechanics",
+"journal": "Journal of Paleontology",
+"year": 2014,
+"authors": [
+"Soibelzon",
+"Grinspan",
+"Bocherens",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "South American giant short-faced bear (Arctotherium angustidens) diet: evidence from pathology, morphology, stable isotopes, and biomechanics"
+},
+"soibelzon2009": {
+"doi": "10.1080/03115510902844418",
+"title": "First report of a South American short-faced bears' den ( Arctotherium angustidens ): palaeobiological and palaeoecological implications",
+"journal": "Alcheringa: An Australasian Journal of Palaeontology",
+"year": 2009,
+"authors": [
+"Soibelzon",
+"Pomi",
+"Tonni",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "First report of a South American short-faced bears’ den (Arctotherium angustidens): palaeobiological and palaeoecological implications"
+},
+"tonni1999": {
+"doi": "10.1016/s0895-9811(99)00021-8",
+"title": "The Ensenada and Buenos Aires formations (Pleistocene) in a quarry near La Plata, Argentina",
+"journal": "Journal of South American Earth Sciences",
+"year": 1999,
+"authors": [
+"Tonni",
+"Nabel",
+"Cione",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "The Ensenada and Buenos Aires formations (Pleistocene) in a quarry near La Plata, Argentina"
+},
+"dondas2009": {
+"doi": "10.1016/j.quaint.2009.07.001",
+"title": "Paleocaves exhumed from the Miramar Formation (Ensenadan Stage-age, Pleistocene), Mar del Plata, Argentina",
+"journal": "Quaternary International",
+"year": 2009,
+"authors": [
+"Dondas",
+"Isla",
+"Carballido"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Paleocaves exhumed from the Miramar Formation (Ensenadan Stage-age, Pleistocene), Mar del Plata, Argentina"
+},
+"prevosti2007": {
+"doi": "10.22179/revmacn.9.369",
+"title": "Systematic review and antiquity of Smilodontidion riggii (Carnivora, Felidae, Ma-chairodontinae)",
+"journal": "Revista del Museo Argentino de CIencias Naturales",
+"year": 2007,
+"authors": [
+"Prevosti",
+"Pomi"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Systematic review and antiquity of Smilodontidion riggii (Carnivora, Felidae, Machairodontinae)"
+},
+"prevosti2010": {
+"doi": "10.1111/j.1096-0031.2009.00298.x",
+"title": "Phylogeny of the large extinct South American Canids (Mammalia, Carnivora, Canidae) using a “total evidence” approach",
+"journal": "Cladistics",
+"year": 2010,
+"authors": [
+"Prevosti"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Phylogeny of the large extinct South American Canids (Mammalia, Carnivora, Canidae) using a “total evidence” approach"
+},
+"gao2000": {
+"doi": "10.1206/0003-0090(2000)249<0001:tcasol>2.0.co;2",
+"title": "Taxonomic Composition and Systematics of Late Cretaceous Lizard Assemblages from Ukhaa Tolgod and Adjacent Localities, Mongolian Gobi Desert",
+"journal": "Bulletin of the American Museum of Natural History",
+"year": 2000,
+"authors": [
+"KEQIN",
+"NORELL"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "Gao",
+"title_expected": "Taxonomic composition and systematics of Late Cretaceous lizard assemblages from Ukhaa Tolgod and adjacent localities, Mongolian Gobi Desert"
+},
+"soibelzon2010": {
+"doi": "10.22201/igc.20072902e.2010.3.286",
+"title": "Los Xenarthra (Mammalia) del Ensenadense (Pleistoceno inferior a medio) de la Región Pampeana (Argentina)",
+"journal": "Revista Mexicana de Ciencias Geológicas",
+"year": 2014,
+"authors": [
+"Soibelzon",
+"Miño-Boilini",
+"Zurita",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Los Xenarthra (Mammalia) del Ensenadense (Pleistoceno inferior a medio) de la Región Pampeana (Argentina)"
+},
+"picasso2009": {
+"doi": "10.22201/igc.20072902e.2009.2.358",
+"title": "El género Nothura (Aves, Tinamidae) en el Pleistoceno (Formación Ensenada) de la provincia de Buenos Aires, Argentina",
+"journal": "Revista Mexicana de Ciencias Geológicas",
+"year": 2014,
+"authors": [
+"Picasso"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "El género Nothura (Aves, Tinamidae) en el Pleistoceno (Formación Ensenada) de la provincia de Buenos Aires, Argentina"
 }
 }

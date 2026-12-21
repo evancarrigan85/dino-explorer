@@ -1,0 +1,181 @@
+{
+ "site": "djadokhta",
+ "about": "The Flaming Cliffs as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 75,
+ "to": 71,
+ "lead": [
+  {
+   "name": "Oviraptor",
+   "did": "Sat on its nest of eggs",
+   "status": "inferred",
+   "refs": [
+    "clark2002",
+    "norell1994",
+    "norell2018"
+   ],
+   "why": "The first skeleton lay over the eggs, and a baby inside an egg of the same type proved to be an oviraptorid. That it was sitting on them is worked out from its cousin Citipati, found on its nests at Ukhaa Tolgod."
+  },
+  {
+   "name": "Protoceratops",
+   "did": "Ate plants on and between the dunes",
+   "status": "inferred",
+   "refs": [
+    "gao2000",
+    "fastovsky2011",
+    "montanari2013"
+   ],
+   "why": "Its skeletons are very common here, so it lived among the dunes. The chemistry of its family’s teeth records a diet of plants. Which plants is not known."
+  },
+  {
+   "name": "Velociraptor",
+   "did": "Hunted small and middle-sized animals",
+   "status": "inferred",
+   "refs": [
+    "turner2012",
+    "turner2007",
+    "gao2000"
+   ],
+   "why": "At Tugrikin Shireh, a sister site, one was found locked together with a Protoceratops. What it caught at Bayan Zag is worked out, not seen."
+  },
+  {
+   "name": "Pinacosaurus",
+   "did": "Fed on low plants",
+   "status": "inferred",
+   "refs": [
+    "hill2003",
+    "currie2011"
+   ],
+   "why": "The first skull is from here. That it fed low down is worked out from its low, wide build. No fossil meal has been read about."
+  },
+  {
+   "name": "Shamosuchus",
+   "did": "Kept close to the pools and streams",
+   "status": "inferred",
+   "refs": [
+    "dashzeveg2005"
+   ],
+   "why": "Its living relatives need water. Pond mud and stream beds are found in the same rocks. How it lasted through dry times is not known."
+  }
+ ],
+ "web": {
+  "title": "The Flaming Cliffs",
+  "where": "Mongolia, about 75–71 million years ago",
+  "note": "No fossil of a meal has been read about from the Flaming Cliffs themselves. These links are worked out from teeth, size and sister sites. The famous fighting pair is a fight, not a meal, and comes from Tugrikin Shireh. What Oviraptor, Pinacosaurus and Shamosuchus ate here is not drawn, because no paper we could read settles it.",
+  "refs": [
+   "barsbold2016",
+   "gao2000",
+   "montanari2013",
+   "norell2009",
+   "turner2012",
+   "wible2000",
+   "wible2004",
+   "yi2013"
+  ],
+  "nodes": {
+   "pla": [
+    "Desert plants",
+    "🌿",
+    0
+   ],
+   "pro": [
+    "Protoceratops",
+    "🦕",
+    1
+   ],
+   "zal": [
+    "Zalambdalestes",
+    "🐭",
+    1
+   ],
+   "kry": [
+    "Kryptobaatar",
+    "🐭",
+    1
+   ],
+   "est": [
+    "Estesia",
+    "🦎",
+    2
+   ],
+   "sau": [
+    "Saurornithoides",
+    "🦖",
+    2
+   ],
+   "vel": [
+    "Velociraptor",
+    "🦖",
+    3
+   ],
+   "x2": [
+    "Oviraptor",
+    "🥚",
+    2
+   ],
+   "x4": [
+    "Pinacosaurus",
+    "🛡️",
+    1
+   ],
+   "x8": [
+    "Shamosuchus",
+    "🐊",
+    2
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "pro",
+    "likely",
+    "The chemistry of the teeth of Protoceratops and its close kin records a diet of plants."
+   ],
+   [
+    "pro",
+    "vel",
+    "likely",
+    "The pair locked together at Tugrikin Shireh shows that they fought. A fight is not a meal, and it is not from the Flaming Cliffs."
+   ],
+   [
+    "zal",
+    "vel",
+    "likely",
+    "Small enough for it to catch. No fossil shows it."
+   ],
+   [
+    "kry",
+    "sau",
+    "likely",
+    "Small prey suits its small teeth and narrow snout. No fossil shows it."
+   ],
+   [
+    "kry",
+    "est",
+    "likely",
+    "Grooved, venom-carrying teeth suit biting live prey. The kind of prey is a guess."
+   ]
+  ]
+ },
+ "short": "The Flaming Cliffs",
+ "say": "In Mongolia, 75 million years ago, red dunes stood as high as houses, with rain pools between them. Protoceratops fed on the tough plants. Velociraptor hunted. And an Oviraptor lay over its eggs. When people found it in 1923 they called it an egg thief. The eggs were its own kind.",
+ "rests": [
+  "dunes",
+  "water",
+  "plants",
+  "oviraptor",
+  "together"
+ ],
+ "tie": {
+  "say": "Not far away, a Velociraptor and a Protoceratops were found locked together.",
+  "how": "The two skeletons came from Tugrikin Shireh, another place in the same desert. It shows that they fought. It does not show that one ate the other.",
+  "status": "documented",
+  "refs": [
+   "gao2000",
+   "barsbold2016"
+  ]
+ },
+ "ground": {
+  "from": "one-place",
+  "say": "All of these animals come from one stretch of red rock, now called Bayan Zag."
+ }
+}

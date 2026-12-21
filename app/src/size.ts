@@ -7,11 +7,12 @@ export type Units = 'metric' | 'imperial';
 export function sizeText(c: CastMember, units: Units): string {
   const z = c.sz; if (!z) return c.size || '';
   const imp = units === 'imperial', top = Math.max(z.a, z.b || 0);
-  const unit = imp ? (top * 3.28084 < 3 ? 'in' : 'ft') : (top < 1 ? 'cm' : 'm');
+  const unit = imp ? (top * 3.28084 < 3 ? 'in' : 'ft') : (top < 0.02 ? 'mm' : top < 1 ? 'cm' : 'm');
   const num = (m: number) => {
-    if (unit === 'in') return String(Math.round(m * 39.3701));
+    if (unit === 'in') { const n = m * 39.3701; return String(n < 2 ? Math.max(0.1, Math.round(n * 10) / 10) : Math.round(n)); }
     if (unit === 'ft') { const ft = m * 3.28084; return String(ft < 10 ? Math.round(ft * 2) / 2 : Math.round(ft)); }
-    if (unit === 'cm') return String(Math.round(m * 20) * 5);
+    if (unit === 'mm') return String(Math.round(m * 1000));
+    if (unit === 'cm') return String(top <= 0.15 ? Math.round(m * 100) : Math.round(m * 20) * 5);
     return String(m < 10 ? Math.round(m * 10) / 10 : Math.round(m * 2) / 2);
   };
   const u = ' ' + unit, a = num(z.a) + u;

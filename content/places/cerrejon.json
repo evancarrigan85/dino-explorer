@@ -1,0 +1,149 @@
+{
+ "id": "cerrejon",
+ "name": "Cerrejón",
+ "where": "La Guajira, Colombia",
+ "at": [
+  11.1,
+  -72.6
+ ],
+ "t": 59,
+ "from": 60,
+ "to": 58,
+ "when": "about 60–58 million years ago",
+ "blurb": "A hot, wet forest of rivers and swamps, only a few million years after the great dinosaurs died out. A snake as long as a bus lived here, with giant turtles and crocodile relatives.",
+ "setting": "A low plain by a warm sea. Slow rivers, lakes and swamps lay under tall, wet forest. Near the start the sea’s salt water reached in; later the rivers took over.",
+ "rock": "Sandstone, mudstone and thick coal, about 800 m to 1 km of it. The coal was once swamp plants.",
+ "plants": "Palms and plants of the bean family were common. There were also laurels, mallows, moonseed vines, big-leaved arums and plants of the ginger and banana group.",
+ "know": "This is the oldest rainforest of the American tropics known from leaves and fruits. Three kinds of crocodile relative and more than one kind of giant turtle shared it with Titanoboa.",
+ "debate": "How hot was it? The snake’s size was used to work out a yearly average of 30–34 °C. Other scientists replied that a snake is a poor thermometer, or that the sum should give about half as much extra warmth. The leaves say only that it was above about 25 °C.",
+ "cast": [
+  {
+   "name": "Titanoboa",
+   "zone": "edge",
+   "len": 12.8,
+   "sz": {
+    "k": "range",
+    "a": 10.6,
+    "b": 15
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "head2009",
+    "text": "the published estimate is 12.82 m, give or take 2.18 m, worked out from the width of its backbones and those of living boas"
+   },
+   "note": "a giant snake of the boa family",
+   "outline": "Titanoboa"
+  },
+  {
+   "name": "Carbonemys",
+   "zone": "water",
+   "len": 1.72,
+   "sz": {
+    "k": "about",
+    "a": 1.72,
+    "m": "shell"
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://news.ncsu.edu/2012/05/cadena-turtle/",
+    "text": "the university’s news release for the paper; the big shell was found near the skull and is only thought to be the same kind"
+   },
+   "note": "a giant side-necked turtle",
+   "outline": "Carbonemys"
+  },
+  {
+   "name": "Puentemys",
+   "zone": "bank",
+   "len": 1.51,
+   "sz": {
+    "k": "upto",
+    "a": 1.51,
+    "m": "shell"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "cadena2012b",
+    "text": "the longest shell found; many were smaller"
+   },
+   "note": "a turtle with a low, almost round shell"
+  },
+  {
+   "name": "Cerrejonisuchus",
+   "zone": "bank",
+   "len": 2.1,
+   "sz": {
+    "k": "range",
+    "a": 1.22,
+    "b": 2.22
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "hastings2011",
+    "text": "the range quoted in the 2011 paper on its larger cousin"
+   },
+   "note": "a small crocodile relative with a short snout",
+   "outline": "Anthracosuchus"
+  },
+  {
+   "name": "Acherontisuchus",
+   "zone": "water",
+   "len": 5.5,
+   "sz": {
+    "k": "range",
+    "a": 4.66,
+    "b": 6.46
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "hastings2011",
+    "text": "worked out from incomplete jaws and other bones; drawn near the middle"
+   },
+   "note": "a large, long-snouted crocodile relative"
+  },
+  {
+   "name": "Anthracosuchus",
+   "zone": "water",
+   "len": 4.9,
+   "sz": {
+    "k": "about",
+    "a": 4.9
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.floridamuseum.ufl.edu/science/ancient-crocodilian-named-after-tolkien-creature/",
+    "text": "the Florida Museum gives about 16 feet; the length was not found in the text of the paper that was read"
+   },
+   "note": "a heavy crocodile relative with a short, blunt snout",
+   "outline": "Anthracosuchus"
+  },
+  {
+   "name": "lungfish",
+   "zone": "water",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a fish of the lungfish group; its kind was not given in the sources read",
+   "outline": "Lungfish (Dipnoi)"
+  },
+  {
+   "name": "a tarpon or eel relative",
+   "zone": "water",
+   "len": 0.8,
+   "sz": {
+    "k": "about",
+    "a": 0.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "an elopomorph, the group that holds tarpons and eels; its kind was not given"
+  }
+ ]
+}

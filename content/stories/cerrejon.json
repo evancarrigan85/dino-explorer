@@ -1,0 +1,187 @@
+{
+ "site": "cerrejon",
+ "about": "Cerrejón as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 60,
+ "to": 58,
+ "lead": [
+  {
+   "name": "Titanoboa",
+   "did": "Probably lived like an anaconda",
+   "status": "inferred",
+   "refs": [
+    "head2009"
+   ],
+   "why": "The snake is documented. Its way of life is worked out: the river rocks and the animals found with it suggest it lived much as anacondas do, in and beside the water. No fossil meal was found in the sources read."
+  },
+  {
+   "name": "Carbonemys",
+   "did": "Lived in these rivers",
+   "status": "inferred",
+   "refs": [
+    "cadena2012"
+   ],
+   "why": "Named from fossils in the coal mine. The paper says the big shell “potentially” belongs to it, and that it is the second largest side-necked turtle shell known at that time."
+  },
+  {
+   "name": "Cerrejonisuchus",
+   "did": "The small one of the three",
+   "status": "documented",
+   "refs": [
+    "hastings2010",
+    "hastings2011"
+   ],
+   "why": "A nearly complete skull and a lower jaw were found here. The snout is just over half the length of the skull. It belongs to the dyrosaurs, a family that has died out. It was not a true crocodile."
+  },
+  {
+   "name": "Acherontisuchus",
+   "did": "Lived in quiet rivers",
+   "status": "inferred",
+   "refs": [
+    "hastings2011"
+   ],
+   "why": "Known from jaws, teeth and some body bones. The shape of its body bones suggests calmer river water than most of its family in Africa and Asia lived in."
+  },
+  {
+   "name": "Anthracosuchus",
+   "did": "May have bitten turtles",
+   "status": "inferred",
+   "refs": [
+    "hastings2015"
+   ],
+   "why": "Tooth marks on turtle shells from the same place match its teeth well. That makes it a good suspect. It does not prove which animal bit."
+  }
+ ],
+ "web": {
+  "title": "The Cerrejón river forest",
+  "where": "La Guajira, Colombia, about 59 million years ago",
+  "also": {
+   "Leaf-eating insects": "Known only from the holes they left in leaves; no insect fossil was found."
+  },
+  "note": "Only the insects left sure proof of a meal: holes in leaves. Every other link is worked out from teeth, bodies and living relatives.",
+  "refs": [
+   "cadena2012",
+   "hastings2011",
+   "hastings2015",
+   "head2009",
+   "wing2009"
+  ],
+  "nodes": {
+   "lea": [
+    "Palms, bean plants and other leaves",
+    "🌿",
+    0
+   ],
+   "ins": [
+    "Leaf-eating insects",
+    "🐛",
+    1
+   ],
+   "tur": [
+    "River turtles",
+    "🐢",
+    1,
+    "Puentemys"
+   ],
+   "lun": [
+    "Lungfish",
+    "🐟",
+    1,
+    "lungfish"
+   ],
+   "tar": [
+    "A tarpon or eel relative",
+    "🐟",
+    1,
+    "a tarpon or eel relative"
+   ],
+   "cer": [
+    "Cerrejonisuchus",
+    "🐊",
+    2,
+    "Cerrejonisuchus"
+   ],
+   "ant": [
+    "Anthracosuchus",
+    "🐊",
+    3,
+    "Anthracosuchus"
+   ],
+   "ach": [
+    "Acherontisuchus",
+    "🐊",
+    3,
+    "Acherontisuchus"
+   ],
+   "tit": [
+    "Titanoboa",
+    "🐍",
+    3,
+    "Titanoboa"
+   ],
+   "x1": [
+    "Carbonemys",
+    "🐢",
+    2
+   ]
+  },
+  "links": [
+   [
+    "lea",
+    "ins",
+    "proof",
+    "Fossil leaves here carry plenty of insect damage."
+   ],
+   [
+    "tur",
+    "ant",
+    "likely",
+    "Tooth marks on turtle shells fit its teeth. The biter is not certain, and the marks on one shell never healed."
+   ],
+   [
+    "lun",
+    "ach",
+    "likely",
+    "Its finders think these fish were likely prey. No meal was found."
+   ],
+   [
+    "tar",
+    "ach",
+    "likely",
+    "Its finders think these fish were likely prey. No meal was found."
+   ],
+   [
+    "cer",
+    "tit",
+    "likely",
+    "Only an idea. It may have hunted like an anaconda, and this animal was small enough. No bite or meal was found."
+   ],
+   [
+    "lun",
+    "tit",
+    "likely",
+    "Only an idea. No published paper was found to back it, so no source is given."
+   ]
+  ]
+ },
+ "short": "Cerrejón",
+ "say": "In Colombia, 59 million years ago, seven million years after the asteroid, a hot, wet forest stood by slow brown rivers. A snake as long as a bus lived here: Titanoboa. It shared the water with turtles as big as a table and three kinds of crocodile relative. What it ate, nobody knows yet.",
+ "rests": [
+  "water",
+  "trees",
+  "snake-meal",
+  "three-crocs",
+  "together"
+ ],
+ "tie": {
+  "say": "The oldest rainforest known here had fewer kinds of plant than one today.",
+  "how": "The leaves come from the families that make up the forest there now: palms, bean plants, laurels. But there were fewer kinds of each. The forest may still have been recovering from the asteroid.",
+  "status": "inferred",
+  "refs": [
+   "wing2009"
+  ]
+ },
+ "ground": {
+  "from": "then",
+  "say": "Back then this ground lay even closer to the equator, on a low plain by a warm sea."
+ }
+}

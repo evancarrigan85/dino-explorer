@@ -13,7 +13,7 @@
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
-import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal } from './lands';
+import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, uneven, lightAt } from './lands';
 import { mood, gust, onGround, overAll } from './weather';
 import { figure, shadow, spot, planOf, cutOf, UP, ACCENT, type Fig } from './figures';
 
@@ -93,6 +93,12 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
   c.lineCap = 'round';
   for (const [col, w] of PAL === SAND ? [[PAL.water2, 1.6], [PAL.shallow, 1.6], [PAL.shoal, 1.6], [PAL.fleck, 1.3], [PAL.sand3, 2], [PAL.sand1, 2], [PAL.sand2, 2], [PAL.wet, 2], [PAL.rust, 2], [PAL.rust2, 2], [PAL.rust3, 2], [PAL.pebble, 2.2], [PAL.green, 1.9], [PAL.green2, 1.7]] as [string, number][] : ORDER(PAL)) {
     const a = B[col]; if (!a) continue; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let i = 0; i < a.length; i += 4) { c.moveTo(a[i], a[i + 1]); c.lineTo(a[i + 2], a[i + 3]); } c.stroke(); }
+  // the lie of the land: shade where the ground turns from the sun or stands in a dune's or a hill's shadow, light where it faces it. Worked out on a coarse
+  // grid a cell wider than the tile, and laid over it smoothly (so two tiles meet without a seam)
+  if (uneven(L)) { const st = 4, n = TILE / st + 2, m = document.createElement('canvas'); m.width = m.height = n; const g = m.getContext('2d')!, im = g.createImageData(n, n), top = Math.max(0, ...L.hills.map(q => q[3])) + (L.dune ? L.dune.tall : 0), reach = top * Math.hypot(L.sun[0], L.sun[1]);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const X = X0 + (i - 0.5) * st, Y = Y0 + (j - 0.5) * st, x = (X * cr + Y * sr) / ppm, y = (X * sr - Y * cr) / ppm, wet = L.kind(x, y) === 'water', l = lightAt(L, x, y, reach), o = (j * n + i) * 4, dark = l < 1;
+      im.data[o] = dark ? 46 : 255; im.data[o + 1] = dark ? 18 : 226; im.data[o + 2] = dark ? 52 : 176; im.data[o + 3] = 255 * (dark ? Math.min(0.6, (1 - l) * 0.66) : wet ? 0 : Math.min(0.34, (l - 1) * 0.5)); }
+    g.putImageData(im, 0, 0); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(m, -st, -st, n * st, n * st); }
   return cv;
 }
 
@@ -183,27 +189,34 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   const M = mood(L, t); onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t);
   // what stands or moves: where each animal is now
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
   for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
   // shadows on the plan: the trees', the logs', the animals'
   c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';
-  for (const { x: tx, y: ty, tall, crown } of L.trees) { const [x0, y0] = P([tx, ty]); if (x0 < -crown * v.ppm - tall * v.ppm || x0 > v.w + (crown + tall) * v.ppm || y0 < -(crown + tall) * v.ppm || y0 > v.h + (crown + tall) * v.ppm) continue;
+  L.trees.forEach(({ x: tx, y: ty, tall, crown, form }, ti) => { const [x0, y0] = P([tx, ty]); if (x0 < -crown * v.ppm - tall * v.ppm || x0 > v.w + (crown + tall) * v.ppm || y0 < -(crown + tall) * v.ppm || y0 > v.h + (crown + tall) * v.ppm) return;
     const [x1, y1] = P([tx + L.sun[0] * tall, ty + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
     c.lineWidth = Math.max(1.2, 0.8 * v.ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * 0.6, y0 + (y1 - y0) * 0.6); c.stroke();
-    c.beginPath(); c.ellipse(x0 + (x1 - x0) * 0.76, y0 + (y1 - y0) * 0.76, tall * 0.27 * v.ppm, crown * 0.46 * v.ppm, a, 0, TAU); c.fill(); }
-  for (const g of L.logs) { const [x, y] = P([g[0] + L.sun[0] * 0.8, g[1] + L.sun[1] * 0.8]), a = g[3] - v.rot, dx = Math.cos(a) * g[2] / 2 * v.ppm, dy = -Math.sin(a) * g[2] / 2 * v.ppm; c.lineWidth = Math.max(1.5, 1.1 * v.ppm); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
+    const mx = x0 + (x1 - x0) * 0.76, my = y0 + (y1 - y0) * 0.76, ra = Math.max(tall * 0.27, crown * 0.36) * v.ppm, rb = crown * 0.46 * v.ppm, ca = Math.cos(a), sa = Math.sin(a); c.beginPath();
+    if (form === 'palm') { for (let i = 0; i < 11; i++) { const u = (i + 0.6 * hash(ti, i, 55)) * TAU / 11, ex = Math.cos(u) * ra, ey = Math.sin(u) * rb, n = 0.09 * rb; c.moveTo(mx - Math.sin(u) * n, my + Math.cos(u) * n); c.lineTo(mx + ex * ca - ey * sa, my + ex * sa + ey * ca); c.lineTo(mx + Math.sin(u) * n, my - Math.cos(u) * n); c.closePath(); } }
+    else { const n = 13; for (let i = 0; i <= n; i++) { const u = i / n * TAU, r0 = 0.8 + 0.3 * hash(ti, i % n, 153), r1 = 0.94 + 0.3 * hash(ti, i % n, 155), w = u - Math.PI / n, ex = Math.cos(u) * ra * r0, ey = Math.sin(u) * rb * r0, qx = Math.cos(w) * ra * r1 * 1.12, qy = Math.sin(w) * rb * r1 * 1.12; const X = mx + ex * ca - ey * sa, Y = my + ex * sa + ey * ca; if (i) c.quadraticCurveTo(mx + qx * ca - qy * sa, my + qx * sa + qy * ca, X, Y); else c.moveTo(X, Y); } }   // (the edge of a crown's shadow is lobed, as the crown is)
+    c.fill(); });
+  for (const g of L.logs) { const [x, y] = P([g[0] + L.sun[0] * 0.8, g[1] + L.sun[1] * 0.8]), a = g[3] - v.rot, dx = Math.cos(a) * g[2] / 2 * v.ppm, dy = -Math.sin(a) * g[2] / 2 * v.ppm; c.lineWidth = Math.max(1.5, 1.1 * (g[4] || 0.9) * v.ppm); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
   for (const a of figs) shadow(a.plan, a.f);
   // drift logs, lying on the ground
-  for (const g of L.logs) { const [x, y] = P(g), ux = Math.cos(g[3] - v.rot), uy = -Math.sin(g[3] - v.rot), h = g[2] / 2 * v.ppm, wd = Math.max(1.6, 0.9 * v.ppm);
-    c.lineCap = 'round'; c.strokeStyle = PAL.log2; c.lineWidth = wd; c.beginPath(); c.moveTo(x - ux * h, y - uy * h + wd * 0.25); c.lineTo(x + ux * h, y + uy * h + wd * 0.25); c.stroke();
-    c.strokeStyle = PAL.log; c.lineWidth = wd * 0.75; c.beginPath(); c.moveTo(x - ux * h, y - uy * h); c.lineTo(x + ux * h, y + uy * h);
-    for (const s of [0.7, -0.7]) { c.moveTo(x - ux * h, y - uy * h); c.lineTo(x - ux * (h + wd * 1.3) - uy * s * wd * 1.2, y - uy * (h + wd * 1.3) + ux * s * wd * 1.2); } c.stroke(); }
+  L.logs.forEach((g, i) => { const [x, y] = P(g), ux = Math.cos(g[3] - v.rot), uy = -Math.sin(g[3] - v.rot), h = g[2] / 2 * v.ppm, wd = Math.max(1.6, (g[4] || 0.9) * v.ppm), at = (s: number, o: number): [number, number] => [x + ux * s - uy * o, y + uy * s + ux * o], w = (s: number) => wd * (0.5 - 0.17 * (s / h + 1) / 2) * (0.92 + 0.16 * vn(s / wd + i * 9, 3, 131));   // (g[4]: how thick, in metres; it narrows to its far end)
+    c.fillStyle = PAL.log2; c.beginPath(); for (let k = 0; k <= 10; k++) c.lineTo(...at(-h + 0.2 * h * k, w(-h + 0.2 * h * k))); for (let k = 10; k >= 0; k--) c.lineTo(...at(-h + 0.2 * h * k, -w(-h + 0.2 * h * k))); c.closePath(); c.fill();
+    for (const [s, o, l] of [[-0.35, -1, 0.9], [0.3, 1, 0.7]]) { const [a, b] = at(s * h, 0), [d, e] = at(s * h + wd * l, o * wd * (0.7 + 0.5 * l)); c.strokeStyle = PAL.log2; c.lineCap = 'butt'; c.lineWidth = wd * 0.24; c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }   // stubs of branches
+    const n = Math.max(4, Math.min(90, Math.round(h * wd / 26))); c.lineCap = 'round'; for (const [col, pick] of [[PAL.log, 0], [PAL.sand2, 1], [PAL.log2, 2]] as [string, number][]) { c.strokeStyle = col; c.lineWidth = Math.max(0.8, wd * 0.07); c.globalAlpha = pick === 1 ? 0.55 : 1; c.beginPath();   // bark, along the trunk, paler on top
+      for (let k = 0; k < n; k++) { const s = (hash(i, k, 133) * 1.9 - 0.95) * h, o = hash(i, k, 135) * 1.7 - 0.85; if ((o < -0.25 ? (k % 3 ? 1 : 0) : o < 0.35 ? 0 : 2) !== pick) continue; const l = wd * (0.3 + 0.5 * hash(i, k, 137)), lo = Math.max(-h, s - l), hi = Math.min(h, s + l); c.moveTo(...at(lo, o * w(s))); c.lineTo(...at(hi, o * w(s))); } c.stroke(); } c.globalAlpha = 1;
+    const [ex, ey] = at(-h, 0); c.save(); c.translate(ex, ey); c.rotate(Math.atan2(uy, ux)); c.fillStyle = PAL.log; c.beginPath(); c.ellipse(0, 0, wd * 0.16, w(-h), 0, 0, TAU); c.fill(); c.strokeStyle = PAL.log2; c.lineWidth = Math.max(0.7, wd * 0.05); c.beginPath(); c.ellipse(0, 0, wd * 0.08, w(-h) * 0.5, 0, 0, TAU); c.stroke(); c.restore(); });   // its broken end
   // trees and animals, those higher up the page first so a nearer one stands in front; fliers over all of it
   const things: { y: number; d: () => void }[] = [];
   L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => { const lean = tr.form === 'stump' ? 0 : gust(M, tr.x, tr.y, t) * 0.07; if (lean) { c.save(); c.transform(1, 0, -lean, 1, lean * by, 0); }   // (the wind bends it over from its foot)
     keptTree(c, PAL, v, tr, i, bx, by, L); if (lean) c.restore(); } }); });
   for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
+  L.burrows.forEach(([x, y, w, to], i) => { const [bx, by] = P([x, y]), g = Math.PI / 2 - (to || 0) * TAU / 360 - v.rot; burrow(c, PAL, bx, by, w * v.ppm, -g, i); });
+  L.nests.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]); nest(c, PAL, bx, by, w * v.ppm, i); });   // (on the ground, under everything that stands)
   L.boulders.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) things.push({ y: by, d: () => boulder(c, PAL, bx, by, s, i) }); });
   things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
   { const size = L.scene.id + '|' + v.ppm + '|' + v.dpr; if (size !== treesFor) { treesFor = size; TREES.clear(); } }

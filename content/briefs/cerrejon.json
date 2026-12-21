@@ -1,0 +1,328 @@
+{
+ "id": "cerrejon",
+ "site": "cerrejon",
+ "title": "The Cerrejón river forest",
+ "current_as_of": "2026-12-21",
+ "summary": "A hot, wet lowland in what is now northern Colombia, about 60–58 million years ago: slow rivers, lakes and peat swamps under one of the first rainforests we know, with Titanoboa, giant turtles, crocodile relatives and lungfish.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "A huge open coal mine in the dry north of Colombia.",
+    "status": "documented",
+    "why": "The fossils come from the Cerrejón mine in La Guajira.",
+    "refs": [
+     "head2009",
+     "wing2009"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 60–58 million years ago, in the Paleocene.",
+    "status": "inferred",
+    "why": "Dated by its fossil pollen. The leaves are put at about 58 million years old.",
+    "refs": [
+     "jaramillo2007",
+     "wing2009"
+    ]
+   },
+   {
+    "id": "then",
+    "says": "Then it lay at about 5° north, close to the equator.",
+    "status": "inferred",
+    "why": "The position given in the study of the leaves. Today the mine is at about 11° north.",
+    "refs": [
+     "wing2009"
+    ]
+   },
+   {
+    "id": "coastal-plain",
+    "says": "A low coastal plain facing a warm sea.",
+    "status": "documented",
+    "why": "River, lake and river-mouth beds lie together, with coal between them.",
+    "refs": [
+     "wing2009",
+     "jaramillo2007"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "water",
+    "says": "Slow rivers, with lakes and swamps between them.",
+    "status": "documented",
+    "why": "The rocks are a patchwork of river, lake and river-mouth beds. Leaves were found in six lens-shaped bodies of silt and sand, laid down in slow channels.",
+    "refs": [
+     "wing2009"
+    ],
+    "picture": "a slow, dark river with one or two narrow side channels, a small lake, and flooded forest between them; no rapids and no white water"
+   },
+   {
+    "id": "river-size",
+    "says": "How wide the rivers were, and which way they bent, is not known here.",
+    "status": "imagined",
+    "why": "No width was found in the sources read. The width drawn is a choice, made so that a 13 m snake can lie along the bank.",
+    "refs": [],
+    "picture": "main river about 40 to 60 m wide, side channels 5 to 15 m; a drawing choice, not a measurement"
+   },
+   {
+    "id": "river-way",
+    "says": "The rivers ran out towards a warm sea.",
+    "status": "inferred",
+    "why": "The land was a coastal plain facing the old Tethys Sea. No measured direction of flow was found.",
+    "refs": [
+     "wing2009"
+    ]
+   },
+   {
+    "id": "water-colour",
+    "says": "Brown, tea-dark water in the swamps, cloudier in the river.",
+    "status": "imagined",
+    "why": "No rock records the colour of water. Swamp water full of rotting leaves is often dark today.",
+    "refs": []
+   },
+   {
+    "id": "soil",
+    "says": "Black, soggy peat in the swamps, and grey-brown mud and sand along the rivers.",
+    "status": "inferred",
+    "why": "Thick coal shows that dead plants piled up in wet ground. Mudstone and sandstone lie between the coals. The colours of the fresh ground are the artist’s.",
+    "refs": [
+     "wing2009",
+     "jaramillo2007"
+    ],
+    "picture": "wet black-brown ground and leaf litter with standing pools; small strips of dull sand or mud at the water’s edge; no red earth"
+   },
+   {
+    "id": "trees",
+    "says": "A forest of broadleaf trees and palms, with many plants of the bean family.",
+    "status": "documented",
+    "why": "Leaves and fruits show the families: beans (Fabaceae), palms (Arecaceae), laurels (Lauraceae) and mallows (Malvaceae). Some members of these families are trees and some are not. Three quarters of the leaf types were large with smooth edges.",
+    "refs": [
+     "wing2009"
+    ],
+    "picture": "a closed, uneven roof of large rounded crowns in many deep greens, with palm crowns like stars scattered through it and along the water"
+   },
+   {
+    "id": "vines",
+    "says": "Climbing vines among the trees.",
+    "status": "inferred",
+    "why": "Four kinds of leaf look like the moonseed family (Menispermaceae). Most of that family climb, so the forest probably already had layers.",
+    "refs": [
+     "doria2008",
+     "wing2009"
+    ],
+    "picture": "vines looping over crowns at the river edge"
+   },
+   {
+    "id": "low-plants",
+    "says": "Big-leaved plants in the wet shade: arums, and relatives of ginger and banana.",
+    "status": "inferred",
+    "why": "Leaves of the arum family (Araceae) and the ginger and banana group (Zingiberales) were found. Where each one grew is worked out, not recorded.",
+    "refs": [
+     "wing2009"
+    ],
+    "picture": "clumps of large, simple leaves at the water’s edge"
+   },
+   {
+    "id": "plant-variety",
+    "says": "Fewer kinds of plant than in a rainforest like it today.",
+    "status": "documented",
+    "why": "Counts of pollen and leaves reach 60 to 80 per cent of those from living forests in a similar climate. The forest may still have been young, or still getting over the disaster 66 million years ago.",
+    "refs": [
+     "wing2009"
+    ]
+   },
+   {
+    "id": "temperature",
+    "says": "Hot all year, but how hot is argued over.",
+    "status": "inferred",
+    "why": "The leaves give a yearly average above 25 °C. The snake’s size was used to give 30–34 °C. A reply in the same journal said the extra warmth over today should be about 1.9 to 3.7 °C, not 3.8 to 7.2 °C.",
+    "refs": [
+     "wing2009",
+     "head2009",
+     "makarieva2009"
+    ],
+    "alternatives": "A forest near 26 to 28 °C, much like the hot tropics now, or one several degrees hotter than any rainforest today."
+   },
+   {
+    "id": "rain",
+    "says": "Very wet: more than two and a half metres of rain a year.",
+    "status": "inferred",
+    "why": "Worked out from the size of the fossil leaves. Thick coal beds also need wet ground. The rain in any one month is not known.",
+    "refs": [
+     "wing2009"
+    ]
+   },
+   {
+    "id": "event-downpour",
+    "says": "Weather: heavy tropical rain.",
+    "status": "inferred",
+    "why": "The leaves point to more than 2,500 mm of rain a year. A single storm is the artist’s; no storm bed is claimed.",
+    "refs": [
+     "wing2009"
+    ],
+    "picture": "a short grey downpour that rings the water and then clears"
+   },
+   {
+    "id": "event-peat",
+    "says": "Land: swamps slowly filling with dead leaves and wood.",
+    "status": "documented",
+    "why": "That is what the thick coal beds are made from. Coal samples hold fewer kinds of pollen than the mud between them, so fewer plants grew in the swamps.",
+    "refs": [
+     "jaramillo2007",
+     "wing2009"
+    ],
+    "picture": "dark pools choked with fallen leaves and logs"
+   },
+   {
+    "id": "event-channel",
+    "says": "Land: old channels filling with silt, sand and leaves.",
+    "status": "documented",
+    "why": "The leaf fossils come from lens-shaped channel fills with sloping layers.",
+    "refs": [
+     "wing2009"
+    ],
+    "picture": "a side channel half blocked by mud and leaf mats"
+   },
+   {
+    "id": "event-sea-back",
+    "says": "Land: salt water losing its hold, and rivers taking over.",
+    "status": "inferred",
+    "why": "The lower rocks show a coastal plain touched by river-mouth water. The upper rocks show one ruled by rivers. This took a very long time and could not be watched.",
+    "refs": [
+     "jaramillo2007"
+    ]
+   },
+   {
+    "id": "event-sinking",
+    "says": "Land: the ground slowly sinking as mud piled up.",
+    "status": "inferred",
+    "why": "About 800 m to 1 km of shallow-water and swamp beds are stacked here. That needs ground that kept sinking. How fast is not claimed.",
+    "refs": [
+     "wing2009",
+     "jaramillo2007"
+    ]
+   },
+   {
+    "id": "left-out",
+    "says": "No grass, no flowers drawn as if known, no mountains, cliffs, desert, open plain or beach. No coal mine: that is today’s. No dinosaurs except birds, and no birds, bats or monkeys either.",
+    "status": "inferred",
+    "why": "Grass is not in the list of main plants read for this place. No flying animal was found in the sources read, so the air is left empty. The great dinosaurs were already gone.",
+    "refs": [
+     "wing2009",
+     "head2009"
+    ],
+    "not": "grass, lawns, reeds drawn as grass, savanna, pine trees, snow, cliffs, volcanoes, desert, beach, parrots, monkeys, bats, jaguars, piranhas, modern crocodiles, dinosaurs, coal seams showing"
+   },
+   {
+    "id": "light",
+    "says": "A hot, hazy morning after rain, with mist over the still water.",
+    "status": "imagined",
+    "why": "The hour and the weather are the artist’s. They fit a hot, wet forest.",
+    "refs": [],
+    "picture": "soft, warm light through haze; wet dark greens; thin mist low on the river"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals are found in the same rocks. That covers about two million years, so they did not all share one river on one day.",
+    "status": "inferred",
+    "why": "All come from the Cerrejón Formation. The sources read do not place every kind in the same layer.",
+    "refs": [
+     "head2009",
+     "hastings2011",
+     "cadena2012b",
+     "hastings2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "three-crocs",
+    "says": "Three crocodile relatives, each with a different snout.",
+    "status": "documented",
+    "why": "One small and short-snouted, one large and long-snouted, one heavy and blunt-snouted. Different snouts may mean different food. That part is worked out.",
+    "refs": [
+     "hastings2010",
+     "hastings2011",
+     "hastings2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "snake-meal",
+    "says": "What Titanoboa ate is not known.",
+    "status": "inferred",
+    "why": "It is often shown eating crocodile relatives, and is also said to have eaten fish. No fossil meal was found in the sources read. The fish idea was traced only to a conference summary, which does not count here.",
+    "refs": [
+     "head2009"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "alone",
+    "says": "Every animal is shown alone.",
+    "status": "imagined",
+    "why": "No fossil read shows a group living together. Many shells in the same rocks are not a herd.",
+    "refs": [
+     "cadena2012b"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "An ordinary morning. Titanoboa lies half in the water by the bank. A round-shelled turtle rests at the edge. A long-snouted crocodile relative drifts in the channel. Nothing is being hunted.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. Each animal is put where its rocks and bones suggest it lived.",
+    "refs": [
+     "head2009",
+     "hastings2011",
+     "cadena2012b"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "snake-2009",
+    "says": "In 2009 Titanoboa was named from giant backbones out of the coal mine.",
+    "status": "documented",
+    "why": "The team compared the bones with those of living boas to work out its length.",
+    "refs": [
+     "head2009"
+    ]
+   },
+   {
+    "id": "forest-2009",
+    "says": "In 2009 the leaves were shown to be the oldest known rainforest of the American tropics.",
+    "status": "documented",
+    "why": "Oldest from leaves and fruits, that is. Pollen can tell a longer story.",
+    "refs": [
+     "wing2009"
+    ]
+   },
+   {
+    "id": "crocs",
+    "says": "Three crocodile relatives were named, in 2010, 2011 and 2014.",
+    "status": "documented",
+    "why": "Cerrejonisuchus, Acherontisuchus and Anthracosuchus.",
+    "refs": [
+     "hastings2010",
+     "hastings2011",
+     "hastings2015"
+    ]
+   },
+   {
+    "id": "turtles-2012",
+    "says": "In 2012 two giant turtles were named, Carbonemys and Puentemys.",
+    "status": "documented",
+    "why": "Puentemys has the largest shell known in its family.",
+    "refs": [
+     "cadena2012",
+     "cadena2012b"
+    ]
+   }
+  ]
+ }
+}

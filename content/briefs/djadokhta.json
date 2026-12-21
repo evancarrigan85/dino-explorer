@@ -1,0 +1,365 @@
+{
+ "id": "djadokhta",
+ "site": "djadokhta",
+ "title": "The Flaming Cliffs",
+ "current_as_of": "2026-12-21",
+ "summary": "Red sand dunes with pools between them, in what is now southern Mongolia, about 75–71 million years ago: Protoceratops everywhere, a dinosaur on its nest, and small mammals and lizards in the sand.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The red cliffs of Bayan Zag stand in the Gobi Desert, in southern Mongolia. Explorers named them the Flaming Cliffs because they glow orange at sunset.",
+    "status": "documented",
+    "why": "The best-known place where these rocks are seen, and the place the rock formation was first described from.",
+    "refs": [
+     "gao2000"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 75–71 million years ago, late in the Cretaceous.",
+    "status": "inferred",
+    "why": "The rocks keep a record of flips in Earth’s magnetic field. The pattern suggests this age but does not prove it, and there is no volcanic ash to date.",
+    "refs": [
+     "dashzeveg2005"
+    ]
+   },
+   {
+    "id": "one-place",
+    "says": "This picture shows the Flaming Cliffs. Tugrikin Shireh and Ukhaa Tolgod are sister sites, told beside it.",
+    "status": "documented",
+    "why": "The pale sands of Tugrikin Shireh lie on top of the red sands, so they are younger. Ukhaa Tolgod is in another basin, and whether it is the same age is argued over.",
+    "refs": [
+     "dingus2008",
+     "gao2000"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "dunes",
+    "says": "Big red sand dunes, at least 25 metres high in places, stood in long ridges.",
+    "status": "inferred",
+    "why": "Thick sets of sloping sand layers, the inside of old dunes. The thickness was measured at Ukhaa Tolgod, in the same kind of rock; the dunes were taller than the layers left behind.",
+    "refs": [
+     "dingus2008",
+     "dashzeveg2005"
+    ],
+    "picture": "long, gently curving dune ridges of reddish-orange sand, smooth, with a steep side to the north-east and a long gentle side to the south-west"
+   },
+   {
+    "id": "wind",
+    "says": "The wind mostly blew from the south-west. The steep side of each dune faced north-east.",
+    "status": "inferred",
+    "why": "The sand layers at Bayan Zag tilt down to the north-east, between N 20° E and N 35° E. Sand slides down the side away from the wind.",
+    "refs": [
+     "dashzeveg2005",
+     "fastovsky1997"
+    ],
+    "picture": "every steep face on the same side, shaded; no star dunes"
+   },
+   {
+    "id": "still",
+    "says": "For long spells the dunes stood still. Limy layers hardened inside them and small animals burrowed in them.",
+    "status": "inferred",
+    "why": "Limy sheets and many burrows run through the dune sand at Ukhaa Tolgod. They need hundreds of years or more to form. When it was drier the dunes moved again.",
+    "refs": [
+     "dingus2008",
+     "loope1998"
+    ],
+    "picture": "rounded, settled dunes with softened crests, not knife-sharp ones"
+   },
+   {
+    "id": "sand",
+    "says": "The sand was reddish orange, fading to pale red and orange-pink.",
+    "status": "inferred",
+    "why": "That is the colour of the rock now. The sand was probably reddish then too, but some colour may have come after it was buried.",
+    "refs": [
+     "dashzeveg2005",
+     "dingus2008"
+    ],
+    "picture": "reddish-orange sand, paler on the crests"
+   },
+   {
+    "id": "flats",
+    "says": "Between the dunes were low flats, with brown mud where water had stood.",
+    "status": "inferred",
+    "why": "Lenses of brown mudstone at Bayan Zag are read as the beds of shallow pools between dunes.",
+    "refs": [
+     "dashzeveg2005",
+     "dingus2008"
+    ],
+    "picture": "level strips of darker, reddish-brown ground between the ridges"
+   },
+   {
+    "id": "water",
+    "says": "Pools filled after rain and dried up again. Small streams ran between the dunes at times.",
+    "status": "inferred",
+    "why": "Pool mud and stream-laid beds are found with the dune sand. No paper read gives the width of a stream or pool, or says which way the water ran at Bayan Zag.",
+    "refs": [
+     "dashzeveg2005",
+     "hasegawa2009",
+     "dingus2008"
+    ],
+    "picture": "one or two shallow, muddy pools in the lowest flats and a thin, broken stream bed; drying mud at the edges"
+   },
+   {
+    "id": "climate",
+    "says": "It was dry for most of the year, with rain in one season.",
+    "status": "inferred",
+    "why": "Old soils in the cliffs hold plenty of lime and roots, which fits dry land with a wet season.",
+    "refs": [
+     "naugolnykh2016",
+     "hasegawa2009"
+    ]
+   },
+   {
+    "id": "plants",
+    "says": "A few tough plants grew here and there, on the dunes and in the flats.",
+    "status": "inferred",
+    "why": "Roots up to 60 cm long are found where they grew at Bayan Zag, and root shapes run along the slopes of the old dunes. No leaves or trunks were found in what was read, so their looks are a guess.",
+    "refs": [
+     "naugolnykh2016",
+     "dingus2008"
+    ],
+    "picture": "widely spaced low, woody, grey-green shrubs, thicker near the pools, most ground bare; no plant shown close enough to name"
+   },
+   {
+    "id": "slides",
+    "says": "After very heavy rain, the side of a dune could slip and bury the ground below.",
+    "status": "inferred",
+    "why": "At Ukhaa Tolgod the skeletons lie in sand with no layers, at the foot of old dunes. Others think sandstorms buried animals at some sites.",
+    "refs": [
+     "loope1999",
+     "dingus2008",
+     "fastovsky1997",
+     "jerzykiewicz1993"
+    ],
+    "picture": "one old, smooth, fan-shaped slump at the foot of a steep face; no animal being buried"
+   },
+   {
+    "id": "left-out",
+    "says": "No grass, no palms, no forest, no flowers. No sea, big river or lasting lake. No cliffs: the Flaming Cliffs were cut much later.",
+    "status": "inferred",
+    "why": "None of these is recorded in the rocks of Bayan Zag in what was read. The sand was still loose dunes then; the cliffs are the old dunes, worn away long after.",
+    "refs": [
+     "dashzeveg2005",
+     "naugolnykh2016",
+     "jerzykiewicz1993"
+    ],
+    "not": "grass or grassland, reeds, palm trees, cacti, forest, flowers in bloom, a blue lake, a wide river, the sea, red rock cliffs, mesas, volcanoes, star dunes, camels, snow"
+   },
+   {
+    "id": "light",
+    "says": "A warm late afternoon, a few days after rain.",
+    "status": "imagined",
+    "why": "The hour and the weather are the painter’s choice. Low light shows the shape of the dunes. No rock records an afternoon.",
+    "refs": [],
+    "picture": "low sun from the west, long soft shadows on the north-east faces, clear air"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "All of these animals are found in the red rocks of the Flaming Cliffs. Whether they met on the same day is not known.",
+    "status": "inferred",
+    "why": "Each has been found at Bayan Zag itself. But many were dug up long ago, some without the exact spot written down, and the dunes built up over a long time.",
+    "refs": [
+     "gao2000",
+     "norell2009",
+     "clark2002"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "protoceratops",
+    "says": "Protoceratops, a beaked plant-eater about as long as a tall person.",
+    "status": "documented",
+    "why": "Its bones are extremely common at Bayan Zag.",
+    "refs": [
+     "gao2000"
+    ],
+    "cast": "Protoceratops",
+    "picture": "several, spread out over the flats, not in a herd",
+    "together": "same-formation"
+   },
+   {
+    "id": "velociraptor",
+    "says": "Velociraptor, a slim hunter with feathers on its arms.",
+    "status": "documented",
+    "why": "The first skull and claw are from Bayan Zag. Bumps on an arm bone found elsewhere in Mongolia show where big feathers were fixed.",
+    "refs": [
+     "turner2012",
+     "turner2007"
+    ],
+    "cast": "Velociraptor",
+    "picture": "one, alone, feathered, tail held level",
+    "together": "same-formation"
+   },
+   {
+    "id": "oviraptor",
+    "says": "Oviraptor, beside its ring of long eggs.",
+    "status": "inferred",
+    "why": "The first skeleton lay over a nest at Bayan Zag. The spread-arm pose is taken from Citipati at Ukhaa Tolgod.",
+    "refs": [
+     "clark2002",
+     "norell2018"
+    ],
+    "cast": "Oviraptor",
+    "picture": "a feathered, beaked dinosaur sitting in the middle of a ring of eggs, arms spread round the edge",
+    "together": "same-formation"
+   },
+   {
+    "id": "saurornithoides",
+    "says": "Saurornithoides, a light, bird-like dinosaur.",
+    "status": "documented",
+    "why": "One worn skeleton from Bayan Zag, the only sure one.",
+    "refs": [
+     "norell2009"
+    ],
+    "cast": "Saurornithoides",
+    "together": "same-formation"
+   },
+   {
+    "id": "pinacosaurus",
+    "says": "Pinacosaurus, low, wide and covered in armour.",
+    "status": "documented",
+    "why": "The first skull and some armour are from Bayan Zag. Most whole bodies come from other sites.",
+    "refs": [
+     "hill2003",
+     "currie2011"
+    ],
+    "cast": "Pinacosaurus",
+    "together": "same-formation"
+   },
+   {
+    "id": "small",
+    "says": "Small ones: the big lizard Estesia and two little mammals, Zalambdalestes and Kryptobaatar.",
+    "status": "documented",
+    "why": "All three are found at Bayan Zag, mostly as skulls.",
+    "refs": [
+     "yi2013",
+     "gao2000",
+     "wible2004",
+     "wible2000"
+    ],
+    "cast": "Estesia",
+    "together": "same-formation"
+   },
+   {
+    "id": "shamosuchus",
+    "says": "Shamosuchus, a short-snouted relative of crocodiles, by a pool.",
+    "status": "inferred",
+    "why": "Its first skull is from Bayan Zag. That it stayed by the water is worked out from its living relatives.",
+    "refs": [
+     "dashzeveg2005"
+    ],
+    "cast": "Shamosuchus",
+    "together": "same-formation"
+   },
+   {
+    "id": "not-shown",
+    "says": "Also here, but not in this picture: turtles, ten other kinds of lizard, and a small one-clawed dinosaur of the Shuvuuia family.",
+    "status": "documented",
+    "why": "All are listed from Bayan Zag. The one-clawed dinosaur there is not named to a kind in what was read. Citipati and Shuvuuia itself belong to Ukhaa Tolgod.",
+    "refs": [
+     "gao2000",
+     "dingus2008"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A quiet time after rain. Protoceratops feed in the flat between two dunes. An Oviraptor stands by its nest of eggs, above the wet ground.",
+    "status": "imagined",
+    "why": "No fossil records this day. The nest is real, and so is the crowd of Protoceratops, but putting them side by side is our choice.",
+    "refs": [
+     "clark2002",
+     "gao2000"
+    ]
+   },
+   {
+    "id": "no-fight",
+    "says": "No fight is shown here. The fighting pair was found at Tugrikin Shireh, in younger, paler sand.",
+    "status": "documented",
+    "why": "That fossil belongs to the sister site and is told there.",
+    "refs": [
+     "gao2000",
+     "barsbold2016",
+     "dingus2008"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "cliffs-1922",
+    "says": "In 1922 an American Museum of Natural History team came upon the Flaming Cliffs on the last day of its season.",
+    "status": "documented",
+    "why": "It came back in later years and made large collections.",
+    "refs": [
+     "gao2000"
+    ]
+   },
+   {
+    "id": "oviraptor-1923",
+    "says": "In 1923 a skeleton was found here lying over a nest. In 1924 it was named Oviraptor, the egg thief.",
+    "status": "documented",
+    "why": "The eggs were first thought to belong to another dinosaur.",
+    "refs": [
+     "clark2002"
+    ]
+   },
+   {
+    "id": "embryo-1994",
+    "says": "In 1994 a baby found in the same type of egg turned out to be an oviraptorid. The thief had been a parent.",
+    "status": "documented",
+    "why": "The baby was found at Ukhaa Tolgod.",
+    "refs": [
+     "norell1994",
+     "clark2002"
+    ]
+   },
+   {
+    "id": "nesting-1995",
+    "says": "In 1995 a dinosaur sitting on its eggs, found at Ukhaa Tolgod in 1993, was described. It is now called Citipati.",
+    "status": "documented",
+    "why": "Its arms lie round the ring of eggs. A second one was described in 2018.",
+    "refs": [
+     "norell1995",
+     "norell2018"
+    ]
+   },
+   {
+    "id": "fighting",
+    "says": "At Tugrikin Shireh, a Velociraptor and a Protoceratops were found locked together.",
+    "status": "documented",
+    "why": "A 2016 study worked out how the two bodies shifted after they died. How the fight ended is still argued over.",
+    "refs": [
+     "gao2000",
+     "barsbold2016"
+    ]
+   },
+   {
+    "id": "slides-1998",
+    "says": "In 1998 and 1999 geologists argued that wet dunes, not sandstorms, buried the animals of Ukhaa Tolgod.",
+    "status": "documented",
+    "why": "They found the skeletons only in sand with no layers, beside the old dunes.",
+    "refs": [
+     "loope1998",
+     "loope1999"
+    ]
+   },
+   {
+    "id": "members-2005",
+    "says": "In 2005 the red sands and the pale sands above them were given names of their own.",
+    "status": "documented",
+    "why": "The red Bayn Dzak Member lies below the pale Tugrugyin Member.",
+    "refs": [
+     "dashzeveg2005"
+    ]
+   }
+  ]
+ }
+}

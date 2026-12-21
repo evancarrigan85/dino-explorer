@@ -22,7 +22,7 @@ const SAIL = '#b9683f', INK = 'rgba(30,30,36,.82)', SHADOW = 'rgba(20,24,46,.2)'
 
 type Bead = [u: number, z: number, r: number, w?: number];   // along the body (−0.5 the tail's tip, 0.5 the snout), height of its middle, half its depth, half its width
 export interface Plan {
-  kind: 'walk' | 'wade' | 'float' | 'swim' | 'fly' | 'shell';
+  kind: 'walk' | 'wade' | 'float' | 'swim' | 'fly' | 'shell' | 'snake';
   spine: Bead[];
   legs?: [u: number, w: number][];        // a pair of legs: where along the body, how far out from its middle line
   sail?: [u: number, h: number][];        // a sail along the back: its height above the back
@@ -40,6 +40,9 @@ export const PLANS: Record<string, Plan> = {
   // a slender, long-legged one
   runner: { kind: 'walk', tone: '#8a7a5c', sway: 0.04, mark: [0.4, 0.5, 'body'], legs: [[0.0, 0.04]],
     spine: [[-0.5, 0.29, 0.003], [-0.32, 0.295, 0.011, 0.009], [-0.14, 0.3, 0.03, 0.022], [0.0, 0.31, 0.05, 0.036], [0.13, 0.315, 0.05, 0.036], [0.25, 0.335, 0.03, 0.022], [0.35, 0.37, 0.022, 0.018], [0.42, 0.375, 0.03, 0.02], [0.5, 0.36, 0.013, 0.01]] },
+  // a sturdy, short-necked mammal on four legs, its head carried low
+  beast: { kind: 'walk', tone: '#7a6a50', sway: 0.01, mark: [0, 0, 'body'], legs: [[-0.24, 0.05], [0.2, 0.05]],
+    spine: [[-0.5, 0.2, 0.006, 0.005], [-0.42, 0.27, 0.05, 0.04], [-0.26, 0.29, 0.092, 0.07], [0.0, 0.29, 0.1, 0.078], [0.18, 0.29, 0.088, 0.066], [0.3, 0.28, 0.06, 0.046], [0.42, 0.22, 0.042, 0.034], [0.5, 0.18, 0.022, 0.018]] },
   // a long-necked plant-eater on four legs, the neck held a little above level
   sauropod: { kind: 'walk', tone: '#7d7866', sway: 0.03, mark: [0.2, 0.47, 'top'], legs: [[0.0, 0.05], [0.185, 0.045]],
     spine: [[-0.5, 0.07, 0.003], [-0.33, 0.13, 0.011, 0.009], [-0.15, 0.185, 0.034, 0.026], [0.0, 0.21, 0.062, 0.052], [0.11, 0.212, 0.066, 0.056], [0.2, 0.215, 0.05, 0.04], [0.3, 0.25, 0.026, 0.02], [0.4, 0.29, 0.019, 0.015], [0.465, 0.31, 0.02, 0.014], [0.5, 0.305, 0.012, 0.009]] },
@@ -59,6 +62,8 @@ export const PLANS: Record<string, Plan> = {
     spine: [[-0.5, 0, 0, 0.006], [-0.3, 0, 0, 0.04], [0.0, 0, 0, 0.07], [0.3, 0, 0, 0.07], [0.45, 0, 0, 0.05], [0.5, 0, 0, 0.02]] },
   'fish-slender': { kind: 'swim', tone: UNDER, sway: 0.07, mark: [0, 0, 'body'],
     spine: [[-0.5, 0, 0, 0.03], [-0.44, 0, 0, 0.046], [-0.38, 0, 0, 0.02], [0.0, 0, 0, 0.05], [0.25, 0, 0, 0.045], [0.33, 0, 0, 0.02], [0.5, 0, 0, 0.01]] },
+  // a snake, from above: its body follows its own curves (see `snake`)
+  snake: { kind: 'snake', tone: '#6f6a3c', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.004], [0, 0, 0, 0.022], [0.5, 0, 0, 0.012]] },
   // a turtle on the sand: its shell from above
   turtle: { kind: 'shell', tone: '#6d6a50', sway: 0, mark: [0, 0, 'body'],
     spine: [[-0.5, 0.05, 0.03, 0.08], [-0.3, 0.08, 0.07, 0.3], [0.0, 0.1, 0.09, 0.38], [0.28, 0.08, 0.07, 0.3], [0.4, 0.05, 0.04, 0.12], [0.5, 0.05, 0.03, 0.06]] },
@@ -114,7 +119,7 @@ function flesh(b: CanvasRenderingContext2D, px: Uint8ClampedArray, w: number, h:
   for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; if (!D[i]) continue; const f = (a: number, c: number) => a >= 0 && c >= 0 && a < w && c < h ? D[c * w + a] : 0; D[i] = Math.min(D[i], 1 + Math.min(f(x + 1, y), f(x, y + 1), f(x + 1, y + 1) + 0.41, f(x - 1, y + 1) + 0.41)); if (D[i] > deep) deep = D[i]; }
   let Z = new Float32Array(w * h); for (let i = 0; i < w * h; i++) { const u = Math.min(1, D[i] / deep); Z[i] = D[i] ? deep * 0.95 * Math.sqrt(1 - (1 - u) * (1 - u)) : 0; }
   for (let n = 0; n < 3; n++) for (const [ax, ay] of [[1, 0], [0, 1]]) { const o = new Float32Array(w * h), R = Math.max(2, Math.round(deep * 0.12)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!D[i]) continue; let s = 0, c = 0; for (let e = -R; e <= R; e++) { const X = x + e * ax, Y = y + e * ay; if (X >= 0 && Y >= 0 && X < w && Y < h) { s += Z[Y * w + X]; c++; } } o[i] = s / c; } Z = o; }
-  const z = (x: number, y: number) => Z[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))], coat = look?.coat || 'plain', L = x1 - x0, G = Math.max(3.4, L / 92), ramp = [-0.55, -0.34, -0.14, 0.06, 0.24, 0.42].map(k => shade(tone, k)), pal = shade(tone, -0.5), B: Record<string, number[]> = {};
+  const z = (x: number, y: number) => Z[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))], coat = look?.coat || 'plain', L = x1 - x0, G = Math.max(3.4, L / 92), ramp = [-0.6, -0.42, -0.25, -0.09, 0.06, 0.24].map(k => shade(tone, k)), pal = shade(tone, -0.5), B: Record<string, number[]> = {};
   b.globalCompositeOperation = 'source-atop'; b.lineCap = 'round';
   for (let n = 0; n < 2; n++) for (let gy = Math.floor(y0 / G) - 1; gy <= y1 / G + 1; gy++) for (let gx = Math.floor(x0 / G) - 1; gx <= x1 / G + 1; gx++) { const x = (gx + hash(gx, gy, seed + n)) * G, y = (gy + hash(gx, gy, seed + 2 + n)) * G, X = Math.round(x), Y = Math.round(y); if (!inkAt(X, Y)) continue;
       const q = hash(gx, gy, seed + 4 + n), e = 2, sx = (z(X + e, Y) - z(X - e, Y)) / (2 * e), sy = (z(X, Y + e) - z(X, Y - e)) / (2 * e), m = Math.hypot(sx, sy, 1), lit = (sx * 0.22 + sy * 0.86 + 0.46) / m;   // (y runs down: ground that climbs downwards faces up, to the light)
@@ -160,7 +165,7 @@ function makeCut(img: HTMLImageElement, tone: string, seed: number, look?: Look)
 // each moved a little up or down, so the outline stays whole. All of it goes by the clock; still, for a reader who asks for less motion.
 // (it is made at the size it is seen, `fine` of the outline's own pixels to one, so a small animal costs little)
 const inStep = (cut: Cut, phase: number, gait: number, t: number, seed: number, fine: number): [HTMLCanvasElement, HTMLCanvasElement] => { const P = cut.posed, from = cut.trunk || [cut.body, cut.dark] as [HTMLCanvasElement, HTMLCanvasElement];
-  const n = cut.legs.length, L = cut.x1 - cut.x0, H = cut.y1 - cut.y0, N = Math.max(14, Math.min(40, Math.round(L * fine / 7))), W2 = Math.ceil(cut.w * fine), H2 = Math.ceil(cut.h * fine), sw = (L + 8) / N, walk = Math.sin(phase * 12.566), slow = Math.sin(t * 0.55 + seed * 1.7), slower = Math.sin(t * 0.21 + seed * 2.9), breath = Math.sin(t * 1.5 + seed);
+  const n = cut.legs.length, L = cut.x1 - cut.x0, H = cut.y1 - cut.y0, N = Math.max(14, Math.min(40, Math.round(L * fine / 7))), W2 = Math.max(1, Math.ceil(cut.w * fine)), H2 = Math.max(1, Math.ceil(cut.h * fine)), sw = (L + 8) / N, walk = Math.sin(phase * 12.566), slow = Math.sin(t * 0.55 + seed * 1.7), slower = Math.sin(t * 0.21 + seed * 2.9), breath = Math.sin(t * 1.5 + seed);
   [0, 1].forEach(k => { const cv = P[k]; if (cv.width !== W2 || cv.height !== H2) { cv.width = W2; cv.height = H2; } const c = cv.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W2, H2);
     cut.legs.forEach((l, i) => { const a = (phase + (n === 4 ? [0, 0.5, 0.25, 0.75][i] : n === 3 ? [0, 0.35, 0.65][i] : i * 0.5)) * 6.2832, s = Math.sin(a) * 0.24 * gait, up = Math.max(0, Math.cos(a)) * 0.035 * H * gait;
       c.setTransform(fine, 0, 0, fine, 0, 0); c.translate(l.px, l.py - up); c.rotate(s); c.translate(-l.px, -l.py + 2); c.drawImage(k ? l.dark : l.body, 0, 0); });
@@ -177,7 +182,7 @@ export function loadCuts(cast: { sil?: string | null; plan?: string; tone?: stri
 // (as an animal turns to walk up or down the page its cut-out narrows, turns over and widens again, as a card figure would); the
 // middle of its ink; its feet's row; and how many of its rows are under the water.
 function cutLie(p: Plan, f: Fig) { const cut = f.cut!, k = f.len * f.ppm / (cut.x1 - cut.x0 + 1), hx = Math.cos(f.h), s = Math.max(-1, Math.min(1, hx / 0.3));
-  return { cut, k, xs: -(s < 0 ? -1 : 1) * Math.max(0.16, Math.abs(s) ** 0.6) * k, mid: (cut.x0 + cut.x1 + 1) / 2, feet: cut.y1 + 1, under: p.kind === 'wade' && f.wet ? WADE * (cut.y1 - cut.y0) : 0 }; }
+  return { cut, k, xs: -(s < 0 ? -1 : 1) * Math.max(0.45, Math.abs(s) ** 0.6) * k, mid: (cut.x0 + cut.x1 + 1) / 2, feet: cut.y1 + 1, under: p.kind === 'wade' && f.wet ? WADE * (cut.y1 - cut.y0) : 0 }; }
 function cutShadow(p: Plan, f: Fig) {
   const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), top = feet - under, ux = f.sun[0], uy = Math.abs(f.sun[1]) < 0.22 ? (f.sun[1] < 0 ? -0.22 : 0.22) : f.sun[1];
   if (!under) { const S = f.len * f.ppm; c.fillStyle = 'rgba(20,24,46,.16)'; c.beginPath(); c.ellipse(f.sx, f.sy + 1, S * 0.2 * Math.abs(xs) / k, Math.max(1.5, S * 0.014), 0, 0, 6.2832); c.fill(); }   // where its feet touch the ground
@@ -195,7 +200,7 @@ function cutout(p: Plan, f: Fig) {
   if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore(); }
   if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (above the water it is drawn whole)
   c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
-  if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
+  if (S > 12) { c.globalAlpha = S > 60 ? 0.6 : 0.8; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
   c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore();
   if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
     c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
@@ -213,7 +218,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null; dpr?: number }
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null; dpr?: number; tone?: string }
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -254,10 +259,38 @@ function wings(c: CanvasRenderingContext2D, p: Plan, f: Fig, k: number) {
 }
 
 // One animal. Its ground place is (sx, sy) on the screen; `h` its heading on the ground (0 east, turning towards north).
+// A snake seen from above. It moves as living ones do: every part of the body follows the part before it along the same curves, so the bends stay where
+// they are on the ground as the animal slides through them (`phase` counts body lengths gone). Low in the water, with its back out; a paler flank, dark
+// saddles down the back, a narrow neck, a blunt head. Its colours and pattern are imagined, as every animal's here are.
+function snake(p: Plan, f: Fig) {
+  const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, N = Math.max(24, Math.min(90, Math.round(S / 3))), hx = Math.cos(f.h), hy = -Math.sin(f.h), go = f.phase * 0.45, P: number[][] = [];
+  for (let i = 0; i <= N; i++) { const s = i / N, u = go - s, bend = 0.085 * Math.min(1, 0.25 + s * 3) * Math.sin(u * 9.4 + f.seed) + 0.055 * Math.min(1, s * 2) * Math.sin(u * 4.1 + 1.3 * f.seed), al = 0.42 - s * 0.84;   // s: 0 at the snout, 1 at the tail's tip
+    const w = s < 0.035 ? 0.0095 + 0.13 * s : s < 0.075 ? 0.014 - 0.05 * (s - 0.035) : 0.012 + 0.0145 * Math.sin(Math.PI * Math.min(1, (s - 0.075) / 0.72)) ** 0.8 * 1, tail = s > 0.72 ? 1 - ((s - 0.72) / 0.28) ** 1.4 * 0.93 : 1;
+    P.push([f.sx + S * (al * hx - bend * hy), f.sy + S * (al * hy + bend * hx), Math.max(0.7, S * w * tail * 1.12), s]); }
+  const run = (dx: number, dy: number, grow: number, col: string, k = 1) => { c.fillStyle = col; c.beginPath(); const n = P.length, L: number[][] = [], R: number[][] = []; P.forEach((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ox = -(b[1] - a[1]) / d * (q[2] * k + grow), oy = (b[0] - a[0]) / d * (q[2] * k + grow); L.push([q[0] + ox + dx, q[1] + oy + dy]); R.push([q[0] - ox + dx, q[1] - oy + dy]); }); for (const q of L) c.lineTo(q[0], q[1]); for (const q of R.reverse()) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); };
+  const thick = S * 0.026; if (f.wet) { run(0, thick * 0.35, thick * 0.55, 'rgba(120,150,150,.22)'); } else run(thick * 0.5 * f.sun[0], thick * 0.6, 0, 'rgba(18,16,30,.32)');
+  run(0, 0, 0.9, '#16150f'); run(0, 0, 0, shade(tone, -0.3)); run(-0.12 * thick, -0.2 * thick, 0, shade(tone, 0.02), 0.74); run(-0.2 * thick, -0.34 * thick, 0, shade(tone, 0.26), 0.26);
+  if (S > 40) { const M = 30; for (let j = 2; j < M; j++) { const i = Math.round((j + 0.3 * (hash(f.seed, j, 141) - 0.5)) / M * N), q = P[Math.min(N - 1, i)], n = P[Math.min(N, i + 1)], a = Math.atan2(n[1] - q[1], n[0] - q[0]); c.fillStyle = shade(tone, -0.62); c.beginPath(); c.ellipse(q[0], q[1], q[2] * 0.95, q[2] * 0.62, a, 0, 6.2832); c.fill(); c.fillStyle = shade(tone, -0.36); c.beginPath(); c.ellipse(q[0] - 0.12 * thick, q[1] - 0.16 * thick, q[2] * 0.5, q[2] * 0.26, a, 0, 6.2832); c.fill(); } }
+  const h = P[0], e = P[Math.max(1, Math.round(N * 0.022))], a = Math.atan2(h[1] - e[1], h[0] - e[0]), hw = S * 0.0135; c.fillStyle = shade(tone, -0.12); c.beginPath(); c.ellipse(e[0], e[1], hw * 1.75, hw, a, 0, 6.2832); c.fill();
+  if (S > 70) for (const s of [1, -1]) { const x = e[0] + Math.cos(a) * hw * 0.7 - Math.sin(a) * s * hw * 0.62, y = e[1] + Math.sin(a) * hw * 0.7 + Math.cos(a) * s * hw * 0.62; c.fillStyle = '#e2b13c'; c.beginPath(); c.arc(x, y, Math.max(0.9, hw * 0.24), 0, 6.2832); c.fill(); c.fillStyle = '#14100e'; c.beginPath(); c.arc(x, y, Math.max(0.5, hw * 0.12), 0, 6.2832); c.fill(); }
+}
+// A turtle seen from above: a domed shell of plates, lit from one side, with a head and four flat limbs that row as it goes. `len` is the shell's.
+function shell(p: Plan, f: Fig) {
+  const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, row = f.gait || f.wet ? Math.sin(f.phase * 6.2832) * 0.3 : 0; c.save(); c.translate(f.sx, f.sy); c.rotate(-f.h);
+  if (!f.wet) { c.fillStyle = 'rgba(18,16,30,.3)'; c.beginPath(); c.ellipse(S * 0.05, S * 0.08, S * 0.53, S * 0.45, 0, 0, 6.2832); c.fill(); }
+  const skin = shade(tone, -0.3); for (const [x, y, a, l] of [[0.3, 1, 0.75, 0.24], [-0.32, 1, 2.3, 0.17], [0.3, -1, -0.75, 0.24], [-0.32, -1, -2.3, 0.17]]) { c.save(); c.translate(x * S, y * S * 0.34); c.rotate(a + row * y * (x > 0 ? 1 : -1)); c.fillStyle = skin; c.beginPath(); c.ellipse(S * l * 0.5, 0, S * l * 0.62, S * 0.062, 0, 0, 6.2832); c.fill(); c.restore(); }
+  c.fillStyle = skin; c.beginPath(); c.ellipse(S * 0.56, 0, S * 0.115, S * 0.072, 0, 0, 6.2832); c.fill();
+  c.fillStyle = '#16150f'; c.beginPath(); c.ellipse(0, 0, S * 0.51, S * 0.43, 0, 0, 6.2832); c.fill(); c.fillStyle = shade(tone, -0.12); c.beginPath(); c.ellipse(0, 0, S * 0.495, S * 0.415, 0, 0, 6.2832); c.fill();
+  c.fillStyle = shade(tone, 0.16); c.beginPath(); c.ellipse(-0.02 * S, -0.03 * S, S * 0.38, S * 0.31, 0, 0, 6.2832); c.fill();
+  if (S > 16) { c.strokeStyle = shade(tone, -0.5); c.lineWidth = Math.max(0.7, S * 0.013); c.beginPath(); const X = [-0.36, -0.2, -0.02, 0.17, 0.34], w = [0.05, 0.12, 0.14, 0.12, 0.05]; for (const s of [1, -1]) { X.forEach((x, i) => { const y = s * w[i] * S; if (i) c.lineTo(x * S, y); else c.moveTo(x * S, y); }); for (let i = 1; i < 4; i++) { const e = Math.sqrt(1 - (X[i] * 1.12 / 0.5) ** 2) * 0.41; c.moveTo(X[i] * S, s * w[i] * S); c.lineTo(X[i] * 1.12 * S, s * e * S); } } for (let i = 0; i < 4; i++) { const x = (X[i] + X[i + 1]) / 2, y = (w[i] + w[i + 1]) / 2 * 0.86; c.moveTo(x * S, -y * S); c.lineTo(x * S, y * S); } c.stroke();
+    c.strokeStyle = shade(tone, 0.42); c.lineWidth = Math.max(0.8, S * 0.02); c.lineCap = 'round'; c.globalAlpha = 0.55; c.beginPath(); for (let j = 0; j < 9; j++) { const a = 3.6 + j * 0.24, r = 0.2 + 0.13 * hash(f.seed, j, 151); c.moveTo(Math.cos(a) * r * S, Math.sin(a) * r * 0.84 * S); c.lineTo(Math.cos(a) * (r + 0.07) * S, Math.sin(a) * (r + 0.07) * 0.84 * S); } c.stroke(); c.globalAlpha = 1; }
+  c.restore(); }
 export function figure(p: Plan, f: Fig) {
   if (f.cut) { cutout(p, f); return; }
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;
   c.lineJoin = 'round'; c.lineCap = 'round';
+  if (p.kind === 'snake') { snake(p, f); return; }
+  if (p.kind === 'shell' && f.len * f.ppm > 9) { shell(p, f); return; }
   if (p.kind === 'swim') { hull(c, pts); c.fillStyle = p.tone; c.fill(); return; }
   if (p.kind === 'fly') { const k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), ink = S > 14; c.strokeStyle = INK; c.lineWidth = 0.8;
     wings(c, p, f, k); c.fillStyle = shade(tone, -0.06); c.fill(); if (ink) c.stroke(); hull(c, pts); c.fillStyle = tone; c.fill(); if (ink) c.stroke();

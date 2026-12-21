@@ -1,0 +1,192 @@
+{
+ "id": "joggins",
+ "name": "The Joggins coal swamp",
+ "where": "Nova Scotia, Canada",
+ "at": [
+  45.7,
+  -64.45
+ ],
+ "t": 315,
+ "from": 318,
+ "to": 314,
+ "when": "about 315 million years ago",
+ "blurb": "Giant scale trees stood in wet ground here, and some were buried upright. Inside their hollow trunks lay the bones of some of the oldest known relatives of today’s reptiles, birds and mammals.",
+ "setting": "A low, wet, tropical plain beside a wide, slightly salty bay. Winding rivers ran between swamp forests. Over and over, the bay flooded the forest and the rivers filled it in again.",
+ "rock": "Grey and green-grey mudstone and sandstone of the Joggins Formation, with many thin coal seams, dark limestones full of small shells, and red mudstone from the drier ground.",
+ "plants": "Pole-like scale trees such as Sigillaria and Lepidodendron, thickets of giant horsetails called Calamites, ferns, seed ferns, and cordaites, which were relatives of conifers.",
+ "know": "Trees still stand upright in the cliffs, on dozens of levels, one forest above another. The tallest trunk in the 1854 survey was 4.6 metres, and the widest was 1.2 metres across. About eleven kinds of four-legged animals have been named from inside the trees. Sharks, big fleshy-finned fish and small fish come from the dark limestones between the forests.",
+ "debate": "How did animals get inside the hollow trees? The old idea is that they fell in and could not climb out. In 2026 a team compared the possible stories, including falling in, being washed in, hiding from fire, and making a den. They judged that dens fit best. One tree has a burnt notch at its base that could have been a doorway. They still allow that some animals may have fallen in.",
+ "cast": [
+  {
+   "name": "Brodia",
+   "zone": "air",
+   "len": 0.11,
+   "sz": {
+    "k": "about",
+    "a": 0.11,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "prokop2017",
+    "text": "the paper gives a wingspan of about 11 cm (114 mm), worked out from part of one hind wing"
+   },
+   "note": "a slim, long-winged insect of a group that has died out",
+   "outline": "Mazothairos"
+  },
+  {
+   "name": "Hylonomus",
+   "zone": "bank",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2,
+    "b": 0.25,
+    "m": "nose to tail"
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Hylonomus",
+    "text": "popular sources say 20 to 25 cm with the tail; I found no peer-reviewed length I could read"
+   },
+   "note": "a small animal shaped like a lizard, one of the oldest known of the great group that holds reptiles and mammals",
+   "outline": "Westlothiana"
+  },
+  {
+   "name": "Dendrerpeton",
+   "zone": "bank",
+   "len": 0.4,
+   "sz": {
+    "k": "about",
+    "a": 0.35,
+    "b": 1.0,
+    "m": "nose to tail"
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Dendrerpeton",
+    "text": "the best skeleton is given as about 35 cm with part of the tail missing; some popular sources say 1 m"
+   },
+   "note": "a broad-headed, four-legged early amphibian",
+   "outline": "Seymouria"
+  },
+  {
+   "name": "Dendropupa",
+   "zone": "bank",
+   "len": 0.008,
+   "sz": {
+    "k": "about",
+    "a": 0.008,
+    "m": "shell"
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://factsaboutsnails.com/snail-facts/how-did-the-land-snail-evolve/",
+    "text": "one popular page says about 8 mm; I found no measured size in a paper I could read"
+   },
+   "note": "a tiny land snail with a tall, narrow shell",
+   "outline": "Pulmonate Snail"
+  },
+  {
+   "name": "Xyloiulus",
+   "zone": "bank",
+   "len": 0.05,
+   "sz": {
+    "k": "upto",
+    "a": 0.055
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Xyloiulus",
+    "text": "a popular source says up to about 5.7 cm for the genus"
+   },
+   "note": "a millipede, about as long as a finger",
+   "outline": "Euphoberia"
+  },
+  {
+   "name": "Arthropleura",
+   "zone": "bank",
+   "len": 1.5,
+   "sz": {
+    "k": "upto",
+    "a": 2.6,
+    "m": "elsewhere,"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "davies2022",
+    "text": "a fossil from England is estimated at up to 2.63 m; the Joggins animals are known from tracks, so their length is not known, and it is drawn at 1.5 m"
+   },
+   "note": "a giant relative of millipedes, known here from its tracks",
+   "outline": "Arthropleura"
+  },
+  {
+   "name": "Calligenethlon",
+   "zone": "bank",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.6,
+    "b": 1.2,
+    "m": "nose to tail"
+   },
+   "basis": {
+    "k": "relatives",
+    "ref": "adams2025",
+    "text": "a guess: most skeletons are about half the size of the related Proterogyrinus, and two are nearer its full size; no paper I could read gives a length"
+   },
+   "note": "a large-headed hunter with short legs",
+   "outline": "Proterogyrinus"
+  },
+  {
+   "name": "Strepsodus",
+   "zone": "water",
+   "len": 3,
+   "sz": {
+    "k": "range",
+    "a": 3,
+    "b": 5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "jeffery2012",
+    "text": "possibly 3 to 5 m, worked out from the size of its jaw compared with its body; the Joggins fossils are only teeth, scales and a few backbones"
+   },
+   "note": "a big hunting fish with fleshy fins and curved fangs",
+   "outline": "Rhizodus"
+  },
+  {
+   "name": "Orthacanthus",
+   "zone": "water",
+   "len": 2,
+   "sz": {
+    "k": "upto",
+    "a": 3
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://simple.wikipedia.org/wiki/Orthacanthus",
+    "text": "popular sources say about 3 m; the Joggins fossils are spines, so the size here is not known"
+   },
+   "note": "a long-bodied shark with a spine behind its head",
+   "outline": "Xenacanthus"
+  },
+  {
+   "name": "a horseshoe crab",
+   "zone": "water",
+   "len": 0.03,
+   "sz": {
+    "k": "ormore",
+    "a": 0.007,
+    "m": "width of the digging marks"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "buhler2016",
+    "text": "the smallest digging mark is just 7 mm wide; the drawn length of 3 cm is a guess"
+   },
+   "note": "known from digging marks, not from a body",
+   "outline": "Horseshoe Crab"
+  }
+ ]
+}

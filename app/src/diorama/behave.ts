@@ -29,10 +29,17 @@ export class Minds {
   private now: Mind[]; private step = 0; private snaps: Mind[][] = [];
   readonly walkers: number[];
   private eats: boolean[][];   // eats[i][j]: i ate j
+  private rounds: number[][];   // the rounds the bigger swimmers keep, as points: [x, y, length]
   constructor(private W: Walk[], ties: [string, string, number][], private stage: ((x: number, y: number, len: number) => boolean) | null) {
     this.eats = W.map(a => W.map(b => ties.some(t => t[0] === a.c.name && t[1] === b.c.name)));
+    this.rounds = W.flatMap(w => w.c.zone !== 'water' || w.c.len_m < 1 ? [] : Array.from({ length: 24 }, (_, s) => { const u = s / 24 * TAU, ex = w.still ? 0 : w.a * Math.cos(u), ey = w.still ? 0 : w.b * Math.sin(u); return [w.cx + ex * Math.cos(w.tilt) - ey * Math.sin(w.tilt), w.cy + ex * Math.sin(w.tilt) + ey * Math.cos(w.tilt), w.c.len_m]; }));
     this.walkers = W.flatMap((w, i) => !w.still && (w.c.zone === 'bank' || w.c.zone === 'edge') ? [i] : []);
     this.now = this.walkers.map(i => { const p = pose0(W[i], 0); return { x: p.x, y: p.y, h: p.h, gx: p.x, gy: p.y, sx: p.x, sy: p.y, v: 0, gait: 0, phase: 0, doing: 'stand', whom: -1, until: 0.8 + 3.2 * hash(i, 21), walked: 0, n: 0 }; });
+    // (nobody starts on top of anybody: the first of each kind keep the places the scene gives them, biggest first; whoever is then too close stands on the nearest clear piece of its own ground)
+    const set: number[] = [], clear = (k: number, x: number, y: number, r: number) => set.every(q => Math.hypot(this.now[q].x - x, this.now[q].y - y) >= r * this.room(this.walkers[k], this.walkers[q]));
+    for (const k of this.now.map((_, k) => k).sort((a, b) => { const A = W[this.walkers[a]], B = W[this.walkers[b]]; return Math.min(A.k, 1) - Math.min(B.k, 1) || B.c.len_m - A.c.len_m || a - b; })) { const m = this.now[k], w = W[this.walkers[k]];
+      if (!clear(k, m.x, m.y, 0.85)) { const on = this.stage && this.stage(m.x, m.y, 0); find: for (let r = 1; r < 40; r++) for (let q = 0; q < 16; q++) { const u = (q + hash(k, r, 41)) / 16 * TAU, x = m.x + Math.cos(u) * r * 0.5, y = m.y + Math.sin(u) * r * 0.5; if (!w.ok(x, y) || (on && !this.stage!(x, y, 0)) || !clear(k, x, y, 1)) continue; m.x = m.gx = m.sx = x; m.y = m.gy = m.sy = y; break find; } }
+      set.push(k); }
     this.snaps.push(this.copy()); }
   private copy() { return this.now.map(m => ({ ...m })); }
   /** the one a herd animal follows (its place among the walkers), or -1 */
@@ -45,6 +52,8 @@ export class Minds {
     const hx = L ? L.gx : w.cx, hy = L ? L.gy : w.cy, wide = L ? this.W[this.walkers[l]].c.len_m * 1.9 : reach;   // (a follower's ground is round where its leader is going)
     for (let a = 0; a < 14; a++) for (const f of [0.3, 0.6, 1]) { const u = (a + hash(i, m.n, 31)) / 14 * TAU, x = hx + Math.cos(u) * wide * f, y = hy + Math.sin(u) * wide * f, d = Math.hypot(x - m.x, y - m.y); if (d < len * 0.35 || d < 1) continue; if (!L && this.stage && this.stage(w.cx, w.cy, 0) && !this.stage(x, y, len)) continue;
       let good = true; const S = Math.max(6, Math.ceil(d / 2)); for (let s = 1; s <= S && good; s++) good = w.ok(m.x + (x - m.x) * s / S, m.y + (y - m.y) * s / S); if (!good) continue;
+      // (a wader keeps off the rounds of every swimmer a metre long or more: none is ever trodden on, and no hunt is drawn)
+      if (w.c.zone === 'edge') { for (const [rx, ry, rl] of this.rounds) if (segPt(m.x, m.y, x, y, rx, ry) < Math.min(0.52 * (len + rl), Math.hypot(rx - m.x, ry - m.y) * 0.98)) { good = false; break; } if (!good) continue; }
       let near = 1e9; const mine = [m.x, m.y, x, y];
       for (let q = 0; q < this.now.length && good; q++) { if (q === k) continue; const o = this.now[q], r = this.room(i, this.walkers[q]), g = apart(mine, [o.x, o.y, o.gx, o.gy]), had = Math.hypot(o.x - m.x, o.y - m.y); if (g < Math.min(r, had * 0.98)) good = false;
         const fear = this.eats[this.walkers[q]][i]; if (fear || this.W[this.walkers[q]].c.len_m > len * 1.3) { const e = Math.hypot(o.gx - x, o.gy - y) / r / (fear ? 2 : 1); if (e < near) { near = e; from = q; } } }
