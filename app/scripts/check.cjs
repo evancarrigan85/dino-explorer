@@ -1235,13 +1235,13 @@ srv.listen(0, '127.0.0.1', async () => {
         for (const t of [300, 1000, 2500]) { await p.evaluate(t => window.__globe3d.go(t), t); await p.waitForFunction(t => window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {});
           await p.waitForTimeout(300); deep.push(await p.evaluate(() => ({ inner: window.__globe3d.inside().inner, shown: window.__globe3d.inside().shown, card: [...document.querySelectorAll('.g3-layerlist small')].map(x => x.textContent).join('|') }))); }
         await p.evaluate(() => window.__globe3d.go(0)); await p.waitForFunction(() => window.__globe3d.ready() && window.__globe3d.t() === 0, null, { timeout: 240000 }).catch(() => {});
-        await layer(); const off = await p.evaluate(() => ({ ...window.__globe3d.inside(), card: !!document.querySelector('.g3-inside') }));
-        ok('beneath the ground is all pencil under the lens (its words say so); its inner core is drawn 300 million years ago, dashed 1,000 million years ago when its age is argued, and not drawn 2,500 million years ago; turned off, the Earth is whole again',
+        await layer(); const off = await p.evaluate(() => ({ ...window.__globe3d.inside(), card: !!document.querySelector('.g3-inside'), names: [...document.querySelectorAll('.g3-lay')].filter(x => getComputedStyle(x).visibility === 'visible').map(x => x.textContent) }));
+        ok('beneath the ground is all pencil under the lens (its words say so); its inner core is drawn 300 million years ago, dashed 1,000 million years ago when its age is argued, and not drawn 2,500 million years ago; turned off, the Earth is whole again and none of the cut’s names is left standing on it (each name sets its own visibility, which hiding their parent did not undo: “Upper mantle” and the ruler’s numbers stayed on a whole Earth)',
           pen.c && Math.max(...pen.c) - Math.min(...pen.c) < 40 && /Beneath the ground is all pencil/.test(pen.words) && deep[0].inner === 2 && deep[1].inner === 1 && deep[2].inner === 0
-            && deep[0].shown.includes('inner') && !deep[2].shown.includes('inner') && !off.on && off.cut === 0 && !off.card, JSON.stringify({ pen, deep, off: { on: off.on, cut: off.cut, card: off.card } })); }
+            && deep[0].shown.includes('inner') && !deep[2].shown.includes('inner') && !off.on && off.cut === 0 && !off.card && !off.names.length, JSON.stringify({ pen, deep, off: { on: off.on, cut: off.cut, card: off.card, names: off.names } })); }
       else { await p.evaluate(() => document.querySelectorAll('.g3-right .x').forEach(x => x.click())); await p.waitForTimeout(300); await layer();   // (on a phone the card covers the tools: closed first)
-        const off = await p.evaluate(() => window.__globe3d.inside());
-        ok('phone: closing the card brings back the tools, and the layer turns off from the Layers panel', !off.on && off.cut === 0, JSON.stringify(off)); }
+        const off = await p.evaluate(() => ({ ...window.__globe3d.inside(), names: [...document.querySelectorAll('.g3-lay')].filter(x => getComputedStyle(x).visibility === 'visible').map(x => x.textContent) }));
+        ok('phone: closing the card brings back the tools, the layer turns off from the Layers panel, and none of the cut’s names is left standing on the Earth', !off.on && off.cut === 0 && !off.names.length, JSON.stringify(off)); }
     }
     // the land's colours follow the climate of their own age (Scotese et al. 2021; the app's copy of the map engine lacked the temperature curve,
     // so every age had today's cold one, Dec 2026) and the climate rocks of the time where there are any (Boucot, Chen & Scotese 2013): 150 million

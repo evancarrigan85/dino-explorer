@@ -1584,7 +1584,10 @@ export function Globe3D() {
     const rulNames = RUL.map(z => { const x = document.createElement('span'); x.className = 'g3-lay rul'; x.textContent = z === R_KM ? R_KM.toLocaleString('en') + ' km: the centre' : z.toLocaleString('en') + ' km'; layEl.appendChild(x); return x; });
     const INS = { crustPx: 0, said: -1, shown: [] as string[], rul: [-1, 0], rulShown: [] as number[], masses: [] as { id: string; dvs: number; lat: number; lon: number; z: number; x: number; y: number }[],
       ui: { at: 0, w: 0, h: 0, b: [] as number[][] }, vis: null as boolean | null };   // (vis: whether the layers' names are shown, kept here, not read back from the page)
-    const laysShown = (on: boolean) => { if (INS.vis !== on) { INS.vis = on; layEl.style.visibility = on ? 'visible' : 'hidden'; } };
+    // (each name sets its own visibility, which a hidden parent does not override: with only the parent hidden, the layer turned off left “Upper mantle”,
+    // “5,000 km” and the rest standing on a whole Earth, found on the look eval's pictures, 21 Dec 2026; so every name is hidden with it)
+    const laysShown = (on: boolean) => { if (INS.vis !== on) { INS.vis = on; layEl.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) for (const x of [...layNames, ...massNames, ...rulNames]) x.style.visibility = 'hidden'; } };
     // (the panels over the globe, in the canvas's own CSS pixels — the title's column by the extent of its words and buttons, not its full-width
     // blocks, which had pushed names off a face that only the empty right half of the title's row covered; read at most four times a second)
     const uiBoxes = (w: number, h: number) => { const U0 = INS.ui, now = performance.now(); if (now - U0.at < 250 && U0.w === w && U0.h === h) return U0.b;

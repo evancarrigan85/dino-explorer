@@ -57,7 +57,10 @@ const domMetrics = () => {
     const cm = e.getScreenCTM ? e.getScreenCTM() : null, f = parseFloat(getComputedStyle(e).fontSize) * (cm ? Math.hypot(cm.a, cm.b) : 1); if (f < minFont) { minFont = f; minAt = (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] + ' ' : e.tagName.toLowerCase() + ' ') + e.textContent.trim().slice(0, 24); } }
   // (the disc and the land from the canvas's own pixels, read from the bottom up; d is the drawing buffer's pixels per CSS pixel)
   const cv = document.querySelector('canvas.g3-canvas'), cr = cv.getBoundingClientRect(), l = window.__globe3d.light(), d = cv.height / cr.height;
-  return { names, ui, minFont, minAt, disc: { cx: cr.left + (l.box[0] + l.box[2]) / 2 / d, cy: cr.top + cr.height - (l.box[1] + l.box[3]) / 2 / d, r: l.r / d }, w: innerWidth, h: innerHeight,
+  // (names that belong to something switched off: the cut's own names left standing on a whole Earth, which none of the measures below counted;
+  // they stood through three runs of 21 Dec 2026 before a look at the pictures found them)
+  const ins = window.__globe3d.inside ? window.__globe3d.inside() : null, stray = ins && !ins.on ? [...document.querySelectorAll('.g3-lay')].filter(vis).map(e => e.textContent) : [];
+  return { stray, names, ui, minFont, minAt, disc: { cx: cr.left + (l.box[0] + l.box[2]) / 2 / d, cy: cr.top + cr.height - (l.box[1] + l.box[3]) / 2 / d, r: l.r / d }, w: innerWidth, h: innerHeight,
     cv: [cr.left, cr.top, cr.width, cr.height], mask: window.__globe3d.landMask(), mw: Math.ceil(cv.width / 4), mh: Math.ceil(cv.height / 4) };
 };
 const settle = async (p, t) => { await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && Math.abs(window.__globe3d.t() - t) < 1e-9, t, { timeout: 300000 });
@@ -116,6 +119,7 @@ async function main() {
     await q.goto(url + '#/globe3d/' + sc.t); await settle(q, sc.t); out[sc.id].againDom = await capture(q, sc, null, path.join(OUT, sc.id + '-again')); await c2.close(); out[sc.id].again = path.join(OUT, sc.id + '-again'); }
   await b.close(); srv.close();
   const res = analyze(OUT, out);
+  for (const id of Object.keys(out)) if (res.scenes[id] && out[id].dom.stray && out[id].dom.stray.length) res.scenes[id].stray = out[id].dom.stray;
   if (arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(res, null, 1));
   return report(res, errs);
 }
@@ -127,6 +131,7 @@ function report(res, errs) {
   const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : { scenes: {} }, worse = [], rows = [];
   for (const [id, m] of Object.entries(res.scenes)) { const b0 = base.scenes[id];
     if (m.overlaps || m.off) worse.push(`${id}: ${m.overlaps} names lie on others, ${m.off} run off the screen`);
+    if (m.stray && m.stray.length) worse.push(`${id}: ${m.stray.length} names of a layer that is off still stand (${m.stray.slice(0, 3).join(', ')}…)`);
     if (m.same === false) worse.push(`${id}: drawn twice from fresh pages, they differ (${m.sameWhy})`);
     if (b0) for (const k of Object.keys(TOL)) { if (b0[k] == null || m[k] == null) continue; const d = LOWER.has(k) ? b0[k] - m[k] : m[k] - b0[k]; if (d < -TOL[k]) worse.push(`${id}: ${k} ${b0[k]} → ${m[k]}`); }
     rows.push([id, m.score, m.names, m.density, m.cover, m.share, m.legible, m.minFont, m.vivid, m.contrast, m.sharp, m.drift == null ? '' : m.drift, m.same == null ? '' : m.same ? 'yes' : 'NO']); }
