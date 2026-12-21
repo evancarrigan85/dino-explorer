@@ -1940,7 +1940,8 @@ export function Globe3D() {
       if (drawnPR === PR_FULL) renderer.render(scene, camera);
       else { const rw = Math.max(1, Math.round(el.clientWidth * drawnPR)), rh = Math.max(1, Math.round(el.clientHeight * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
         renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
-      const p1 = performance.now(); placeMarks(force, moved || anim); placeTap();
+      // (a frame a hook forces is the view as it stands: its names are placed as at rest, whatever moved to get there)
+      const p1 = performance.now(); placeMarks(force, !force && (moved || anim)); placeTap();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; }
       // (nothing drawn and the view still for a moment: names that the last moving frame only carried are placed in full, so what stands at rest
       // is a full pass's; a moment, because on a screen that refreshes faster than the hand reports, every other frame has no motion in it)
