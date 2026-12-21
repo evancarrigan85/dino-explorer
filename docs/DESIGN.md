@@ -1,5 +1,7 @@
 # Design: the bar Before Us is held to, and how it is judged
 
+**Judging changed on 21 Dec 2026:** `tools/look/PROTOCOL.md` replaces `judge.mjs`, `rubric.json` and the share eval described below. The words, dos and don'ts and styles here still stand.
+
 Written 21 Dec 2026. This is the build agents' copy of the **Before Us section of Evan's design book** (a document he keeps for
 every product in his studio; this session could reach it, a later one may not, so the section is copied here). Read it before
 drawing a screen or writing a line a reader sees. `CLAUDE.md` and `docs/ART.md` win where they are stricter; Evan's newest words
