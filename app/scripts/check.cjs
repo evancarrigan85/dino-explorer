@@ -213,11 +213,15 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.click('.units button:has-text("m")'); await p.waitForTimeout(150);
     await p.click('.panel .x'); await p.waitForTimeout(200);
     await p.click('text=Overview'); await p.waitForTimeout(3500);               // back to the whole place, so every name is on screen
-    await p.locator('.tag').nth(2).click(); await p.waitForTimeout(2500);        // the third animal's label: Carcharodontosaurus
-    { await p.click('.panel .x'); await p.locator('.tag').nth(4).click(); await p.waitForTimeout(2500);   // the abelisaurid: its size has a paper
+    // (a label rides its animal in the 3D scene. Once, 21 Dec 2026, the third label was “not stable” for the whole 30 s Playwright waits for a still
+    //  target, and the whole run stopped here with nothing checked; a label that will not stand still within 6 s is clicked where it is, and the
+    //  check below still holds that the card it opens is that animal's)
+    const tapTag = async i => { const t = p.locator('.tag').nth(i); await t.click({ timeout: 6000 }).catch(() => t.click({ force: true, timeout: 6000 })); };
+    await tapTag(2); await p.waitForTimeout(2500);        // the third animal's label: Carcharodontosaurus
+    { await p.click('.panel .x'); await tapTag(4); await p.waitForTimeout(2500);   // the abelisaurid: its size has a paper
       const c = await p.locator('.panel').innerText();
       ok(dev + ': an estimated size says where it comes from, with its paper', /From a paper/.test(c) && /Chiarenza/.test(c) && await p.locator('.panel .basis a[href^="https://doi.org/10.7717/peerj.1754"]').count() === 1, c.slice(0, 160));
-      await p.click('.panel .x'); await p.click('text=Overview'); await p.waitForTimeout(3500); await p.locator('.tag').nth(2).click(); await p.waitForTimeout(2500); }
+      await p.click('.panel .x'); await p.click('text=Overview'); await p.waitForTimeout(3500); await tapTag(2); await p.waitForTimeout(2500); }
     ok(dev + ': tapping a name opens that animal’s card (not the place)', (await p.locator('.panel h2').count()) === 1 && /Carcharodontosaurus/.test(await p.locator('.panel h2').innerText()));
     await p.click('.panel .x'); await p.waitForTimeout(200);
     ok(dev + ': the panel closes from its own button', await p.locator('.panel').count() === 0);
