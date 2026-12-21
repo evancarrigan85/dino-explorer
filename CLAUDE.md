@@ -715,6 +715,12 @@ builds, passes the checks and has been looked at.
   such place an eruption or impact waits, dot and name together, until the Earth has turned (rule 5: no glow without its name), and any
   other name steps back to its dot, which a touch names. The open card's own mark, the town and the chosen animal keep their names.
   `shown()` gives each mark's `op`; the check holds both rules in twenty-one views of three moments on both devices.
+  **Turned off, the cut takes its names with it** (found the same day, looking over all 28 of the look eval's pictures before blessing them: on a
+  phone “Upper mantle”, “Outer core: liquid” and the ruler's “5,000 km” stood on a whole Earth in the two scenes after the cut-open one): each of
+  the cut's names sets its own visibility, which a hidden parent does not undo, so `laysShown(false)` hides every one (`layNames`, `massNames`,
+  `rulNames`); the two checks that turn the layer off hold that none is left. The look eval counted only the globe's marks (`.g3-mk`), so its
+  numbers never showed it; it now lists any name of a layer that is off as worse (`stray` in `domMetrics`). **Look at every picture before a
+  bless, not only the scenes whose numbers moved.**
   **Three faults of the drawing itself**, each with its check there: the **wash of the sea at times** ended on one point of its canvas, so it
   stood as straight-edged blocks: the engine now eases it to about a degree before masking it by land (`REACH_SOFT` 360 in `globeCoastJob`:
   halved down and drawn back, no `ctx.filter`, which Safari lacks), and the shader lets its drawn edge wander with the painted grain (`rw`;

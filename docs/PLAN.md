@@ -22,6 +22,17 @@ none on another); a phone's Earth is bigger since the judges' phone list (0.226 
 pixels and reads a little less sharp per pixel, and a card's shadow touches the Earth's foot (6% of the disc); the sea-at-times wash and the Ice
 Age's plant map were eased on purpose, which the sharpness measure counts as less edge. (3) *Not changed:* a land's name over pale ground
 (“LAURASIA”) stands at 4.2 to 1 against the 4.5 the measure asks; it reads well to the eye, and a heavier halo smudges it.
+*Then the whole check found what the fix had left:* a names pass made while the Earth still moved left its fades standing, with no pass at rest
+to follow (two checks), and the bench hook's forced frame counted as moving (one check). Fixed: a full pass made while moving still owes the one
+at rest, and a frame a hook forces is placed as at rest. (4) **A second real fault, from the next look at the pictures**: on a desktop's Today
+“The International Space Station”, its dot in Kazakhstan, ran off the Earth's right edge from well inside the rim. The on-Earth rule now holds
+for every name beside a dot: the other side, under or over, else the name steps back to its dot (an eruption waits with its name). (5) **A third,
+from looking over all 28 pictures before blessing them**: on a phone, the two scenes after the cut-open one (an animal's card; “The Earth, then”)
+had the cut's names, “Upper mantle”, “Outer core: liquid”, “5,000 km”, standing on a whole Earth. Turning “Beneath the ground” off hid only the
+names' parent, and each name sets its own visibility. On the branch since those names were added on 16 Dec, never live; the numbers could not see
+it (the eval counted only the globe's marks, and the stray letters even raised “contrast” and “sharp”). Fixed, with the two checks that turn the
+layer off holding it, and the look eval now lists any name of a layer that is off as worse. *The lesson, kept:* look at every picture before a
+bless, not only the scenes whose numbers moved.
 *Still open:* in the plain view of 252 Ma the moment's line says the Siberian Traps are erupting while the Earth, as it stands, has them at the
 far rim, so they are not drawn until it turns; a plain moment could turn a little towards the event its line names (only named moments do now).
 
