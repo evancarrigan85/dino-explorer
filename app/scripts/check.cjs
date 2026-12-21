@@ -2157,7 +2157,7 @@ srv.listen(0, '127.0.0.1', async () => {
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
     if (ready) {
       const d0 = await p.evaluate(() => window.__globe3d.dist());
-      await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
+      await p.evaluate(() => { location.hash = '#/globe3d/97?open=place:kemkem'; }); await p.reload(); await p.waitForSelector('.g3-pick a[href^="#/site/"]', { timeout: 240000 }).catch(() => {}); await p.waitForTimeout(300);
       const go = await p.locator('.g3-pick a[href^="#/site/"]').first().innerText().catch(() => '');
       // (the card's second way in: the same place from the sky, Diorama.tsx; its address carries the moment, so its Back returns here)
       { const dio = await p.evaluate(() => { const a = document.querySelector('.g3-pick a.g3-dio'); return a ? [a.textContent, a.getAttribute('href')] : null; });
@@ -2215,6 +2215,25 @@ srv.listen(0, '127.0.0.1', async () => {
     } else ok('the living globe: the way into the diorama (the globe was not ready)', false);
     ok('the way into the diorama from the globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
+  // ONE TAP TO EVERY LIVE SCENE (GlobeDoor.tsx; Evan, 21 Dec 2026: “We need easy one tap access to all the nearby live scenes, right now too convoluted” ·
+  // “don't need the place card, just zoom to the scene”). On a phone: the row on the globe holds every scene, the one nearest the moment in the middle and in
+  // view; one tap on it, or on the place's own mark on the globe, comes down into the scene with no card between; the same row stands in the scene and one tap
+  // goes to the next; and Back stays back
+  if (run('scene-row')) { const DIO = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url + '#/globe3d/66'); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 66 && document.querySelector('.scenes a.near'), null, { timeout: 120000 }); await p.waitForTimeout(900);
+    const row = () => p.evaluate(() => { const u = document.querySelector('.scenes ul'), U = u.getBoundingClientRect(), n = u.querySelector('a.near'), N = n && n.getBoundingClientRect(); return { ids: [...u.querySelectorAll('a')].map(a => a.dataset.place), near: n && n.dataset.place, seen: !!N && N.left >= U.left - 2 && N.right <= U.right + 2, h: N && Math.round(N.height), small: Math.min(...[...u.querySelectorAll('b, span')].map(e => parseFloat(getComputedStyle(e).fontSize))), here: (u.querySelector('[aria-current]') || { dataset: {} }).dataset.place }; });
+    const A = await row(); ok('live scenes: the row on the globe holds every scene, oldest first, with the one nearest the moment in view and big enough to tap', JSON.stringify(A.ids) === JSON.stringify(DIO.slice().sort((a, b) => b.t - a.t).map(d => d.id)) && A.near === 'hellcreek' && A.seen && A.h >= 44 && A.small >= 12, JSON.stringify(A));
+    await p.evaluate(() => { window.__cards = 0; new MutationObserver(() => { if (document.querySelector('.g3-pick, .g3-place, .lf-card')) window.__cards++; }).observe(document.body, { childList: true, subtree: true }); });
+    const into = async id => p.waitForFunction(id => location.hash.startsWith('#/diorama/' + id + '/at/') && window.__diorama && window.__diorama.ready() && document.querySelector('.scenes [aria-current]'), id, { timeout: 20000 }).then(() => true, () => false);
+    let t0 = Date.now(); await p.evaluate(() => document.querySelector('.scenes a.near').scrollIntoView({ inline: 'center' })); await p.locator('.scenes a.near').tap(); const one = await into('hellcreek'), ms = Date.now() - t0;
+    ok('live scenes: one tap on the row comes down over the place and opens its scene, with no card between', one && !(await p.evaluate(() => window.__cards)), ms + ' ms');
+    const B = await row(); ok('live scenes: the same row stands in the scene, with this one marked and in view', B.ids.length === DIO.length && B.here === 'hellcreek' && B.seen, JSON.stringify(B));
+    await p.locator('.scenes a[data-place=djadokhta]').tap(); ok('live scenes: from inside a scene one tap opens the next', await into('djadokhta'), await p.evaluate(() => location.hash));
+    await p.locator('.dio-back').tap(); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && document.querySelector('.g3-host canvas') && location.hash.startsWith('#/globe3d/'), null, { timeout: 120000 }); await p.waitForTimeout(3600);
+    ok('live scenes: Back is the globe, and it stays there', (await p.evaluate(() => location.hash)).startsWith('#/globe3d/75'), await p.evaluate(() => location.hash));
+    const mark = await p.evaluate(() => { const m = [...document.querySelectorAll('button.g3-mk.place')].find(e => /Flaming Cliffs|Bayan|Djadokhta/i.test(e.textContent)); if (m) m.click(); return m ? m.textContent : null; });
+    ok('live scenes: a tap on the place’s own mark on the globe goes into its scene too', !!mark && await into('djadokhta'), mark + ' ' + await p.evaluate(() => location.hash));
+    ok('live scenes raise no errors', !errs.length, errs.slice(0, 3).join(' | ')); await ctx.close(); }
   // THE DIORAMA (Diorama.tsx, diorama/scene.ts, diorama/draw.ts, diorama/figures.ts; Evan, 20 Dec 2026: “a bird's eye view of the ages … at
   // different fossil sites first … so then they have an idea of the type of environment” · “It's like a diorama view”; and of the picture he
   // sent, “Something about this art style speaks to me”): a fossil site seen from the sky, drawn in code, its animals moving by the clock.
