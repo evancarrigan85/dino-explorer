@@ -54,15 +54,18 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
     <button aria-expanded={open === c.name} onClick={() => setOpen(o => o === c.name ? null : c.name)}><Shape s={site} c={c} size={38} /><b>{cap(c.name)}</b><span>{did}</span></button>
     {open === c.name && note(c)}</li>;
   return <div className="ss" data-site={site.id}>
-    <p className="ss-eye">{cap(site.where)}</p>
-    <h2>{site.name}</h2>
+    <div className={'ss-head' + (site.painting ? ' ss-pic' : '')}>
+      {site.painting && <a href={'#/site/' + site.id} aria-label={'Step into the painting of ' + site.name.replace(/^The /, 'the ')} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}><img src={import.meta.env.BASE_URL + site.painting.f} alt="" /></a>}
+      <p className="ss-eye">{cap(site.where)}</p>
+      <h2>{site.name}</h2>
+    </div>
     <p className="ss-say">{S.say}</p>
     <ul className="ss-cast ss-lead">{lead.map(({ l, c }) => row(c, l.did))}</ul>
     {!every ? <button className="ss-all" onClick={() => setEvery(true)}>Meet all {site.cast.length} →</button>
       : ZONES.map(([z, title]) => { const cs = rest.filter(c => z.includes(c.zone)); return cs.length ? <section key={title}><h3 className="pl-h">{title}</h3><ul className="ss-cast">{cs.map(c => row(c, cap(c.note)))}</ul></section> : null; })}
     <div className="ss-ways">
-      {site.dio && <a className="go" href={'#/diorama/' + site.id + '/at/' + site.t}>See it from above →</a>}
-      {site.painting && <a className="go g3-dio" href={'#/site/' + site.id} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}>Step into the painting →</a>}
+      {site.dio && <a className="go g3-dio" href={'#/diorama/' + site.id + '/at/' + site.t}>See it from above →</a>}
+      {site.painting && <a className="go ss-paint" href={'#/site/' + site.id} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}>Step into the painting →</a>}
     </div>
     <h3 className="pl-h">How they lived together</h3>
     <p className="ss-p">{S.tie.say} <span className="ss-quiet">{S.tie.how}</span></p>

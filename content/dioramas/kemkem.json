@@ -14,7 +14,7 @@
  "open": {
   "x": 38,
   "y": -9,
-  "across_m": 68,
+  "across_m": 78,
   "wide_m": 52
  },
  "turn_deg": 60,
@@ -288,7 +288,7 @@
     -31
    ],
    "says": "A giant two-legged meat-eater with a long, deep skull.",
-   "start": 0.45
+   "start": 0.95
   },
   {
    "name": "Deltadromeus",
@@ -342,11 +342,10 @@
    "len_m": 7.7,
    "zone": "water",
    "home": [
-    -15,
-    -18
+    -74,
+    -84
    ],
-   "says": "A big, long-snouted, fish-eating relative of crocodiles.",
-   "start": 0.3
+   "says": "A big, long-snouted, fish-eating relative of crocodiles."
   },
   {
    "name": "Onchopristis",
