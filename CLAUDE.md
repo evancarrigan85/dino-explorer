@@ -833,7 +833,7 @@ builds, passes the checks and has been looked at.
   540 Ma), **always said as a sketch**: “a sketch from the climate of the time and those rocks, not a record”; with no rocks near, “only a sketch,
   from how far the place lay from the equator and the sea”; and where the commonest rock says dry over a drawn forest, or wet over drawn desert
   or scrub (`landOdd`; the Morrison, 150 Ma: salt at 7 places, the sketch draws forest), “Those rocks say otherwise: the globe’s colours are a
-  sketch of the climate, not a record.” The second (`.pl-record`) is what fossils the
+  sketch of the climate, not a record.” (“Most of those rocks say otherwise” where several kinds lie near.) The second (`.pl-record`) is what fossils the
   rocks right here hold (`recordSay`: “Fossils have been dug up right here in rocks of this age: N finds at M digs within about 100 km.”, or “No
   fossils are listed here in rocks of this age: a gap in the rocks, not proof that nothing lived here.”; nothing before 540 Ma, where no finds are
   mapped, or where an atlas site lies right here but the tiles list none), **which fossil sites stand in** (`standSay`: how many of the atlas's

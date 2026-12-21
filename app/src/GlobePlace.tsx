@@ -148,7 +148,7 @@ export function weatherSay(i: { t: number; land: boolean; warm: string | null; r
   if (i.warm && i.t >= 0.0117) out.push(`The world was ${i.warm}.`);
   const says = i.rocks ? rocksSay(i.rocks) : '';
   if (says) out.push(says);
-  if (w && says && landOdd(i.kind!, i.rocks!)) out.push(`The globe draws the land here as ${w}. Those rocks say otherwise: the globe’s colours are a sketch of the climate, not a record.`);
+  if (w && says && landOdd(i.kind!, i.rocks!)) out.push(`The globe draws the land here as ${w}. ${i.rocks!.filter(c => c > 0).length > 1 ? 'Most of those rocks say' : 'Those rocks say'} otherwise: the globe’s colours are a sketch of the climate, not a record.`);
   else if (w) out.push(says ? `The globe draws the land here as ${w}: a sketch from the climate of the time and those rocks, not a record.`
     : i.rocks ? `The globe draws the land here as ${w}. That is only a sketch, from how far the place lay from the equator and the sea: no climate rocks of this age are mapped within 600 km.`
     : `The globe draws the land here as ${w}: a sketch of the climate of the time, not a record.`);

@@ -18,7 +18,7 @@ the water, the heavy plant-eaters) — and said: “this cohesion is what we wan
 answered with a table of measurements; the animals were on other cards, one at a time. *What is built.* The place card tells the place in that
 order, from the atlas's own data: two short paragraphs (the warmth of the world then, what the climate rocks nearby say with their counts, and what
 the globe draws the land as, said as the sketch it is — and where the rocks mostly say dry and the sketch draws forest, as at the Morrison 150
-million years ago, the card says “Those rocks say otherwise”; then what fossils the rocks right here hold, or that they hold none, “a gap in the rocks, not proof that nothing lived here”; which fossil sites stand in, how far and which way,
+million years ago, the card says “Those rocks say otherwise” (“Most of those rocks”, where several kinds lie near); then what fossils the rocks right here hold, or that they hold none, “a gap in the rocks, not proof that nothing lived here”; which fossil sites stand in, how far and which way,
 and that a far site is less sure), then **who lived here** — every animal of the atlas alive at that moment whose nearest fossil site, carried
 back on its plate, lay within 500 km (then 1,000, 2,000, 4,000 until four are found), grouped by how each lived, biggest first, each with its
 size, site and distance — then **how they lived together** (who ate whom in the food web of the time, evidence found or likely; which the same
