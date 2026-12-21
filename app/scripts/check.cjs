@@ -477,13 +477,19 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': “Timeline bar” brings the bar back', await p.locator('.ts-bar').count() === 1 && await p.evaluate(() => localStorage.getItem('beforeus.globe3d.timebar')) === 'scrub');
     // the layer switches: one button opens a panel of them, each with a line on what it shows, on screen; Escape closes it
     // (a phone's time panel is hidden 0.2 s after the sheet opens, `visibility 0s .2s`, as it fades: a wait of 200 ms read it at that very instant, and one
-    //  whole run in many failed there, 21 Dec 2026; the wait is now well past the fade)
-    await p.click('.g3-laybtn'); await p.waitForTimeout(600);
+    //  whole run in many failed there, 21 Dec 2026; a wait of 600 ms failed once more the same day, because the page's own clock runs behind the wall's
+    //  when headless frames are slow. So the check waits for the state itself, at most 8 s, and then holds it: the sheet on the screen, the time panel gone)
+    await p.click('.g3-laybtn');
+    await p.waitForFunction(() => { const g = document.querySelector('.g3-layers'); if (!g) return false; const sh = g.closest('.g3-laysheet');
+      return !sh || (sh.getBoundingClientRect().bottom <= innerHeight && getComputedStyle(document.querySelector('.g3-time')).visibility === 'hidden'); }, null, { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(300);
     // (grouped: the main switches first, the rest under a quiet “More layers”, which opens them all; the share eval, 16 Dec 2026, found seventeen at once)
     const main = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); return g ? { n: g.querySelectorAll('.g3-layer').length, more: !!g.querySelector('.g3-laymore'),
       // (on a phone the panel is a sheet in the time panel's place, so there it must lie on the screen; on a wide screen, above the time panel)
       fits: g.closest('.g3-laysheet') ? g.closest('.g3-laysheet').getBoundingClientRect().bottom <= innerHeight && getComputedStyle(document.querySelector('.g3-time')).visibility === 'hidden'
-        : g.getBoundingClientRect().bottom <= (document.querySelector('.g3-time') || document.body).getBoundingClientRect().top + 2, names: [...g.querySelectorAll('.g3-layer > button')].map(b => b.getAttribute('aria-label')) } : null; });
+        : g.getBoundingClientRect().bottom <= (document.querySelector('.g3-time') || document.body).getBoundingClientRect().top + 2,
+      read: g.closest('.g3-laysheet') ? { bottom: Math.round(g.closest('.g3-laysheet').getBoundingClientRect().bottom), screen: innerHeight, time: getComputedStyle(document.querySelector('.g3-time')).visibility } : null,
+      names: [...g.querySelectorAll('.g3-layer > button')].map(b => b.getAttribute('aria-label')) } : null; });
     if (main && main.more) { await p.click('.g3-laymore'); await p.waitForTimeout(200); }
     const lay = await p.evaluate(() => { const g = document.querySelector('.g3-layers'); if (!g) return null; const r = g.getBoundingClientRect(), bs = [...g.querySelectorAll('.g3-layer > button:not(.g3-q)')], qs = g.querySelectorAll('.g3-layer > .g3-q').length;
       return { n: bs.length, notes: bs.filter(b => b.querySelector('small') && b.querySelector('small').textContent.length > 8).length, on: r.left >= 0 && r.right <= innerWidth && r.top >= 0, rocks: bs.some(b => b.getAttribute('aria-label') === 'Climate rocks'), qs }; });
