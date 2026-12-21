@@ -2598,7 +2598,7 @@ export function Globe3D() {
     if (life) for (const x of life) out.push({ kind: 'animal', label: x.n, word: x.g === 'plant' || x.g === 'micro' ? '' : undefined, sub: (GROUP[x.g] ? GROUP[x.g] + ' · ' : '') + span(x.t[0], x.t[1]), keys: [x.nick, x.tx].filter(Boolean).join(' '),
       pic: x.p ? silUrl(x.p[0]) : undefined, go: () => { const r = alive(x, tNow.current) ? tNow.current : lifeT(x); api.current?.aim({ t: r, life: x }); findRef.current.openLife(x); } });
     // who ate whom: one food web a period (fetched when the box opens)
-    if (webs) for (const w of webs) out.push({ kind: 'period', word: 'Food web', label: 'Who ate whom: ' + w.title, sub: w.period + ' · ' + w.where,
+    if (webs) for (const w of webs) out.push({ kind: 'period', word: 'Food web', less: 30, label: 'Who ate whom: ' + w.title, sub: w.period + ' · ' + w.where,
       keys: 'food web chain eat ate eaten prey hunter predator meal ' + w.period + ' ' + w.nodes.map(n => n.n).join(' '), go: () => findRef.current.web(w) });
     if (hist) {
       for (const e of hist.empires) out.push({ kind: 'empire', label: e.name, sub: `${fmtYear(e.from)} to ${fmtYear(e.to)}`, keys: e.where, color: e.color,

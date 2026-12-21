@@ -6,20 +6,21 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 
 export type FindKind = 'moment' | 'period' | 'animal' | 'town' | 'volcano' | 'impact' | 'painting' | 'empire' | 'belief' | 'first' | 'last' | 'inside';
 // (word: what kind of thing, where the kind's own word would be wrong: a tree is no “Animal”; '' for none)
-export interface FindItem { kind: FindKind; label: string; sub: string; keys?: string; go: () => void; color?: string; pic?: string; word?: string }
+export interface FindItem { less?: number;   // (counted down: a place comes before the food web that carries its name)
+  kind: FindKind; label: string; sub: string; keys?: string; go: () => void; color?: string; pic?: string; word?: string }
 const KIND: Record<FindKind, [string, number]> = {   // its word in the list, and how it ranks among answers that match as well
   moment: ['Moment', 9], period: ['Period', 8], painting: ['Painting', 7], town: ['Town', 6], animal: ['Animal', 6], volcano: ['Eruption', 5],
   impact: ['Impact', 5], first: ['First', 5], last: ['Last seen', 5], empire: ['Empire', 4], belief: ['Belief', 4], inside: ['Layer', 5] };
 /** lower case, no accents, words only */
 export const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 /** how well an answer matches what was typed (0: not at all): every word typed must begin a word of it; the more of its name, the better */
-export function score(q: string, it: { label: string; keys?: string; kind: FindKind }) {
+export function score(q: string, it: { label: string; keys?: string; kind: FindKind; less?: number }) {
   // (a plural typed finds the singular: “flowers” finds “Flowering plants”, “trilobites” finds “Trilobites”)
   const words = fold(q).split(' ').filter(Boolean).map(w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w); if (!words.length) return 0;
   const name = fold(it.label), all = ' ' + name + ' ' + fold(it.keys || '') + ' ', qq = words.join(' ');
   if (!words.every(w => all.includes(' ' + w))) return 0;
   const base = name === qq ? 100 : name.startsWith(qq) ? 85 : (' ' + name).includes(' ' + qq) ? 70 : words.every(w => (' ' + name).includes(' ' + w)) ? 55 : 35;
-  return base + KIND[it.kind][1] - Math.min(8, name.length / 12);
+  return base + KIND[it.kind][1] - Math.min(8, name.length / 12) - (it.less || 0);
 }
 
 export function GlobeFind({ items, start, onClose }: { items: FindItem[]; start: FindItem[]; onClose: () => void }) {
