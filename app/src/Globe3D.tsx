@@ -1827,7 +1827,8 @@ export function Globe3D() {
       placeLines(w, h);   // (after the marks: a line follows its own mark)
       // (what this pass was made for, and three points of the Earth to measure the view's motion by: the one that faces the reader, and one
       // half a radian above it and beside it on the screen)
-      MK.marks = marks; MK.L = L; MK.nameR = SHOW.nameR; MK.w = w; MK.h = h; MK.n = 0; MK.part = false; MK.full++;
+      // (a full pass made while the Earth moves still owes the pass at rest, which settles each mark whole or not there)
+      MK.marks = marks; MK.L = L; MK.nameR = SHOW.nameR; MK.w = w; MK.h = h; MK.n = 0; MK.part = moving; MK.full++;
       const e = camera.matrixWorld.elements, c = MK.ref[0].copy(cam).normalize();
       MK.ref[1].set(e[4], e[5], e[6]).multiplyScalar(Math.sin(0.5)).addScaledVector(c, Math.cos(0.5)).normalize();
       MK.ref[2].set(e[0], e[1], e[2]).multiplyScalar(Math.sin(0.5)).addScaledVector(c, Math.cos(0.5)).normalize();
