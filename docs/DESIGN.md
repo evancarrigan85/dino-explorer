@@ -42,6 +42,10 @@ their relationship and how they live together in the world and how the world mov
   principles and methods.” [Evan, 16 Dec]
 - **The whole has to beat the older map.** Of the first 3D globe on his phone: “when you take it as a whole, it doesn't even
   stand a candle to the older style.” [Evan, 13 Dec] New technology earns nothing by itself.
+- **Drawn in code first; the paintings are the lookbook.** “Use some of the artwork for inspiration and lookbook but we need to lean
+  into code visualizations.” [Evan, 21 Dec, while the Kem Kem's card was being built with a painting at its head] What a reader
+  meets first is drawn in code from the data and moves; a painting is a step further in, called what it is. [Inferred: the
+  paintings stay in the app.]
 - **The hand leads.** “The movement needs to be reactive and buttery smooth”; “if that requires a new approach then so be it”.
   [Evan, 16 Dec]
 - **Taste and presentation.** “I want the taste and presentation to be improved.” [Evan, 15 Dec] Nothing was removed to get

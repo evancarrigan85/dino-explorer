@@ -1,0 +1,28 @@
+// The view from above as a small living picture at the head of a famous place's card (Evan, 21 Dec 2026: “use some of the artwork for inspiration
+// and lookbook but we need to lean into code visualizations”). The same scene, the same animals and the same drawing as the Diorama itself
+// (diorama/scene.ts, diorama/draw.ts), framed by the scene file's own `card`: its middle in metres and the metres across. Drawn by the clock alone;
+// a still picture where less motion is asked for, and it rests while it is out of sight.
+import { useEffect, useRef } from 'react';
+import { lay, fit } from './diorama/scene';
+import { paint, FPS, type View } from './diorama/draw';
+import { loadCuts } from './diorama/figures';
+import { dioramas } from './Diorama';
+
+export function DioramaStrip({ id, label }: { id: string; label: string }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { const c = cv.current; if (!c) return; let on = true, stop = () => {};
+    dioramas().then(async all => { const scene = all.find(d => d.id === id); if (!on || !scene || !scene.card) return;
+      const L = lay(scene), W = fit(L), K = scene.card, still = matchMedia('(prefers-reduced-motion: reduce)').matches; await loadCuts(scene.cast); if (!on) return;
+      let raf = 0, last = -1e9, seen = true, v: View | null = null; const t0 = performance.now();
+      const draw = () => { if (v) c.dataset.drawn = String(paint(c, L, W, v, still ? 0 : (performance.now() - t0) / 1000, { picked: null, names: false, all: true })); };
+      const loop = (now: number) => { raf = 0; if (now - last >= 1000 / FPS - 2) { last = now; draw(); } wake(); };
+      const wake = () => { if (!raf && on && seen && !still && !document.hidden) raf = requestAnimationFrame(loop); };
+      const size = () => { const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+        v = { w, h, dpr, ppm: w / K.wide_m, cx: K.x, cy: K.y, rot: (scene.turn_deg || 0) * Math.PI / 180 }; draw(); };
+      const ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); });
+      ro.observe(c); io.observe(c); document.addEventListener('visibilitychange', wake); size(); wake();
+      stop = () => { ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); };
+    }, () => { /* (without the scene the head is plain) */ });
+    return () => { on = false; stop(); }; }, [id]);
+  return <canvas ref={cv} role="img" aria-label={label} />;
+}

@@ -13,7 +13,7 @@ export interface Cast { name: string; card?: string | null; plan?: string; start
   sz?: { k: string; a: number; b?: number; m?: string } | null; basis?: { k: string; text: string } | null; sil?: string | null;
   art?: { by: string; lic: string; licUrl: string; of: string; level: 'own' | 'member' | 'relative'; img: string } | null }
 export interface Decision { says: string; status: Status; why: string; layer: string; refs: string[] }
-export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; turn_deg?: number;
+export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number;
   light: { from: string; sun_from: string; shadow: number }; ground: Part[]; never: string[]; cast: Cast[]; behaviour: { from: string; together: string; rules: string[] };
   decisions: Record<string, Decision>; refs: Record<string, { a: string; y: number; t: string; j: string; d: string }> }
 

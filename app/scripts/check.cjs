@@ -2021,15 +2021,15 @@ srv.listen(0, '127.0.0.1', async () => {
     }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
     // (the share eval: the Kem Kem's card had shown only its picture, everything to read below the fold. Its words and first animals now stand there
-    // instead of “Step into it”, which moved below the animals: its painting, at the card's head, is itself the way in)
+    // instead of “Step into it”, which moved below the animals: the picture at the card's head, drawn in code, is itself a way in)
     // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)
     if (ready) {
       await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'Kem Kem'); await p.waitForTimeout(300); await p.keyboard.press('Enter');
       await p.waitForSelector('.g3-pick .go', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(900);
-      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .ss-lead li')), im = r(document.querySelector('.g3-pick .ss-pic a[href^="#/site/"]')), l = window.__globe3d.light(), d = devicePixelRatio;
+      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .ss-lead li')), im = r(document.querySelector('.g3-pick .ss-pic a[href^="#/diorama/"] canvas[data-drawn="true"]')), l = window.__globe3d.light(), d = devicePixelRatio;
         return c && h && g ? { top: Math.round(c.top), h2: Math.round(h.bottom), go: Math.round(g.bottom), im: im ? Math.round(im.height) : 0, vh: innerHeight, shown: +((c.top - (l.h - Math.max(l.box[1], l.box[3])) / d) / (Math.abs(l.box[3] - l.box[1]) / d)).toFixed(2) } : null; });
       // (its card is taller than an animal's, so the Earth's middle is under it: a third of the Earth or more shows above, with the place's own pin in it, which the story block checks)
-      ok(dev + ': a famous place’s card shows its painting (a way in), its title, its words and its first animal without scrolling' + (mob ? ', and a third of the Earth or more shows above it' : ''), cd && cd.h2 < cd.vh && cd.im >= 60 && cd.go <= cd.vh - 8
+      ok(dev + ': a famous place’s card shows its place from above, drawn in code (a way in), its title, its words and its first animal without scrolling' + (mob ? ', and a third of the Earth or more shows above it' : ''), cd && cd.h2 < cd.vh && cd.im >= 60 && cd.go <= cd.vh - 8
         && (!mob || cd.shown > 0.33), JSON.stringify(cd)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
@@ -2106,6 +2106,11 @@ srv.listen(0, '127.0.0.1', async () => {
         return { say: vis(c.querySelector('.ss-say')) ? c.querySelector('.ss-say').textContent : '', rows: [...c.querySelectorAll('.ss-lead li')].filter(vis).map(e => e.dataset.name), dl: !!c.querySelector('dl, .ss-known'), text: c.innerText, pin: r ? Math.round(r.top) : null, top: Math.round(b.top), left: Math.round(b.left), pinx: r ? Math.round(r.left) : null, pinOn: !!m && getComputedStyle(m).visibility === 'visible' }; });
       ok(dev + ': the card’s first screen is the opening words and ' + (mob ? 'all five' : 'at least three') + ' of its first animals, unscrolled, and no measurement', first.say === S.say && first.rows.length >= (mob ? S.lead.length : 3) && !first.dl && !/\d°|\bkm²|latitude/i.test(first.text), JSON.stringify({ rows: first.rows, dl: first.dl }));
       ok(dev + ': the place stands on the globe clear of its card, named', first.pinOn && (mob ? first.pin + 10 < first.top && first.pin > 60 : first.pinx < first.left), JSON.stringify({ pin: first.pin, top: first.top, on: first.pinOn }));
+      // (Evan, 21 Dec 2026: “lean into code visualizations”: the card's picture is the view from above itself, drawn in code; the painting is a link further down)
+      const strip = async () => p.evaluate(() => { const c = document.querySelector('.ss-pic canvas'); if (!c || c.dataset.drawn !== 'true') return null; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, cols = new Set(); let h = 0; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ (d[i] << 16 | d[i + 1] << 8 | d[i + 2]), 16777619); if (i % 64 === 0) cols.add(d[i] >> 4 << 8 | d[i + 1] >> 4 << 4 | d[i + 2] >> 4); } return { h, cols: cols.size, href: c.closest('a').getAttribute('href'), imgs: document.querySelectorAll('.ss img').length }; });
+      const s0 = await strip(), moved = async want => { for (let i = 0; i < 20; i++) { const s = await strip(); if (s && s.h !== want) return true; await p.waitForTimeout(150); } return false; };
+      ok(dev + ': the card’s head is its place from above, drawn in code, a way in to it, and no painting stands on the card', s0 && s0.cols > 20 && s0.href === '#/diorama/' + s.id + '/at/' + s.t && s0.imgs === 0, JSON.stringify(s0));
+      ok(dev + ': with less motion asked for the card’s picture is still', s0 && !await moved(s0.h));
       const btn = t => p.locator('.ss button', { hasText: t }).first();
       await btn('Meet all').click(); await p.waitForTimeout(150);
       const listed = await p.evaluate(() => [...document.querySelectorAll('.ss-cast li')].map(e => e.dataset.name));
@@ -2115,7 +2120,7 @@ srv.listen(0, '127.0.0.1', async () => {
         if (!/Its fossils are found in these rocks/.test(t) || !/\d ?(m|cm|ft|in)\b/.test(t) || a !== '#/diorama/' + s.id + '/at/' + s.t + '?who=' + encodeURIComponent(n) || /Open its card/.test(t) !== has) bad.push(n + ': ' + t.slice(0, 80) + ' ' + a); }
       ok(dev + ': every animal’s note gives its size and the way to it from above, and those with a card open it', !bad.length, bad.join(' | '));
       const small = await p.evaluate(mob => { const c = document.querySelector('.ss'), out = []; for (const e of c.querySelectorAll('*')) { if (!e.getClientRects().length) continue; const fs = parseFloat(getComputedStyle(e).fontSize); if ([...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && fs < (e.closest('.ss-credit, .badge') ? 12 : 14)) out.push(e.className + ' ' + fs);
-          if (mob && e.matches('button, .ss-ways a, .ss-go a') && e.getBoundingClientRect().height < 43.5) out.push('low ' + e.textContent.slice(0, 24) + ' ' + Math.round(e.getBoundingClientRect().height)); } return out; }, mob);
+          if (mob && e.matches('button, .ss-ways a, .ss-go a, a.ss-paint') && e.getBoundingClientRect().height < 43.5) out.push('low ' + e.textContent.slice(0, 24) + ' ' + Math.round(e.getBoundingClientRect().height)); } return out; }, mob);
       ok(dev + ': its words are 14 px or more (credits and badges 12)' + (mob ? ', and every button 44 px high' : ''), !small.length, small.slice(0, 5).join(' | '));
       // everything measured is behind one button, and nothing of the old card is lost: the bones, the debate, the papers, then this ground's own figures
       await btn('How do we know?').click(); await p.waitForTimeout(200);
@@ -2151,7 +2156,7 @@ srv.listen(0, '127.0.0.1', async () => {
     if (ready) {
       const d0 = await p.evaluate(() => window.__globe3d.dist());
       await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
-      const go = await p.locator('.g3-pick a.go[href^="#/site/"]').first().innerText().catch(() => '');
+      const go = await p.locator('.g3-pick a[href^="#/site/"]').first().innerText().catch(() => '');
       // (the card's second way in: the same place from the sky, Diorama.tsx; its address carries the moment, so its Back returns here)
       { const dio = await p.evaluate(() => { const a = document.querySelector('.g3-pick a.g3-dio'); return a ? [a.textContent, a.getAttribute('href')] : null; });
         ok('the living globe: the card of a place that has a diorama offers “See it from above”, at the moment shown', dio && /See it from above/.test(dio[0]) && dio[1] === '#/diorama/kemkem/at/97', JSON.stringify(dio)); }
@@ -2159,14 +2164,14 @@ srv.listen(0, '127.0.0.1', async () => {
       // (how close the camera had come when the address changed, noted as it changes: a frame drawn in software can take long enough for the
       // whole glide to end between two questions from here, Dec 2026)
       await p.evaluate(() => { window.__hc = null; addEventListener('hashchange', () => { if (!window.__hc) window.__hc = { hash: location.hash, dist: window.__globe3d.dist() }; }); });
-      await p.locator('.g3-pick a.go[href^="#/site/"]').first().click().catch(() => {});
+      await p.locator('.g3-pick a[href^="#/site/"]').first().click().catch(() => {});
       const st = await p.evaluate(() => window.__globe3d.stepping());
       const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
       await p.waitForTimeout(1200);
       const hash = await p.evaluate(() => location.hash), hc = await p.evaluate(() => window.__hc);
       ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
-        /Step into the painting/.test(go) && st === 'kemkem' && hc && hc.hash === '#/site/kemkem/from-globe3d' && hc.dist < 1.6 && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
+        /step into the painting/.test(go) && st === 'kemkem' && hc && hc.hash === '#/site/kemkem/from-globe3d' && hc.dist < 1.6 && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
           && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hc, d0, d1, hash }));
       await p.emulateMedia({ reducedMotion: 'reduce' });
       await p.locator('.bar .back').click().catch(() => {});

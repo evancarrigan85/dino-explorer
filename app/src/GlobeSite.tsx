@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import sitesJson from './content/sites.json';
 import type { Site, CastMember, Status, Story, StoryPaper } from './types';
+import { DioramaStrip } from './DioramaStrip';
 import { Badge, DecisionCard } from './Evidence';
 import { sizeText, initialUnits, BASIS_WORDS } from './size';
 import { authors } from './cite';
@@ -54,8 +55,8 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
     <button aria-expanded={open === c.name} onClick={() => setOpen(o => o === c.name ? null : c.name)}><Shape s={site} c={c} size={38} /><b>{cap(c.name)}</b><span>{did}</span></button>
     {open === c.name && note(c)}</li>;
   return <div className="ss" data-site={site.id}>
-    <div className={'ss-head' + (site.painting ? ' ss-pic' : '')}>
-      {site.painting && <a href={'#/site/' + site.id} aria-label={'Step into the painting of ' + site.name.replace(/^The /, 'the ')} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}><img src={import.meta.env.BASE_URL + site.painting.f} alt="" /></a>}
+    <div className={'ss-head' + (site.dio ? ' ss-pic' : '')}>
+      {site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t} aria-label={'See ' + site.name.replace(/^The /, 'the ') + ' from above'}><DioramaStrip id={site.id} label={site.name + ', seen from above, drawn in code'} /></a>}
       <p className="ss-eye">{cap(site.where)}</p>
       <h2>{site.name}</h2>
     </div>
@@ -65,8 +66,8 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
       : ZONES.map(([z, title]) => { const cs = rest.filter(c => z.includes(c.zone)); return cs.length ? <section key={title}><h3 className="pl-h">{title}</h3><ul className="ss-cast">{cs.map(c => row(c, cap(c.note)))}</ul></section> : null; })}
     <div className="ss-ways">
       {site.dio && <a className="go g3-dio" href={'#/diorama/' + site.id + '/at/' + site.t}>See it from above →</a>}
-      {site.painting && <a className="go ss-paint" href={'#/site/' + site.id} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}>Step into the painting →</a>}
     </div>
+    {site.painting && <p className="ss-p"><a className="ss-paint" href={'#/site/' + site.id} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}>Lookbook: step into the painting →</a></p>}
     <h3 className="pl-h">How they lived together</h3>
     <p className="ss-p">{S.tie.say} <span className="ss-quiet">{S.tie.how}</span></p>
     <p className="ss-p"><button className="link" onClick={() => onWeb(site.id)}>Who ate whom here: all {site.cast.length} →</button></p>

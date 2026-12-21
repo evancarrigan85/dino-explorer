@@ -1333,7 +1333,7 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .ss-all { display: block; width: 100%; min-height: 46px; padding: 0; text-align: left; font: 600 15px system-ui, sans-serif; color: #f3d79c; background: none; border: 0; border-top: 1px solid rgba(243, 215, 156, 0.16); cursor: pointer; }
 .ss-ways { display: flex; flex-wrap: wrap; gap: 9px; margin: 10px 0 4px; }
 .g3-info .ss-ways .go, .g3-info .ss-ways .go.g3-dio { flex: 1 1 auto; margin: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0 14px; border-radius: 9px; font: 600 15px system-ui, sans-serif; text-decoration: none; }
-.g3-info .ss-ways .go, .g3-info .ss-ways .go.g3-dio { color: #16110a; background: #d6aa5c; box-shadow: none; } .g3-info .ss-ways .go.ss-paint { color: #f3d79c; background: none; box-shadow: inset 0 0 0 1.5px #d6aa5c; }
+.g3-info .ss-ways .go, .g3-info .ss-ways .go.g3-dio { color: #16110a; background: #d6aa5c; box-shadow: none; } .ss-paint { min-height: 44px; display: inline-flex; align-items: center; }
 .g3-info .ss .pl-h { font-size: 14px; letter-spacing: 0.01em; text-transform: none; margin: 16px 0 5px; }
 .g3-info .ss-p { margin: 0 0 6px; font: 15px/1.5 system-ui, sans-serif; color: rgba(242, 234, 216, 0.92); text-wrap: pretty; } .ss-quiet { color: rgba(242, 234, 216, 0.72); } .ss-p .link { min-height: 44px; text-align: left; }
 .ss-how { width: 100%; min-height: 48px; display: flex; justify-content: space-between; align-items: center; margin: 12px 0 0; padding: 0; font: 600 15px system-ui, sans-serif; color: #f3d79c; background: none; border: 0; border-top: 1px solid rgba(243, 215, 156, 0.34); cursor: pointer; } .ss-how i { font: 400 22px/1 system-ui, sans-serif; }
@@ -1352,9 +1352,9 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .dio-its a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #f3d79c; }
 .panel .sv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-underline-offset: 3px; }
 @media (max-width: 760px) { .dio-head { right: 0; max-width: none; padding-bottom: 30px; background: linear-gradient(180deg, rgba(20, 17, 13, 0.86), rgba(20, 17, 13, 0.72) 62%, rgba(20, 17, 13, 0)); } }   /* (over pale sand, as when it opens on a bank animal, the words had been lost) */
-/* the painting is the card's head, the place's name written on its foot */
-.g3-info .ss-pic { position: relative; overflow: hidden; margin: -14px -18px 10px; padding: 62px 18px 9px; border-radius: 14px 14px 0 0; }
-.ss-pic a, .ss-pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .ss-pic img { object-fit: cover; object-position: 38% 62%; }
-.ss-pic a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 15, 22, 0) 25%, rgba(12, 15, 22, 0.62) 62%, rgba(12, 15, 22, 0.97)); }
+/* the view from above, alive, is the card's head (DioramaStrip.tsx), the place's name written on its foot */
+.g3-info .ss-pic { position: relative; overflow: hidden; margin: -14px -18px 10px; padding: 12px 18px 72px; border-radius: 14px 14px 0 0; }
+.ss-pic a, .ss-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ss-pic a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(148deg, rgba(12, 15, 22, 0.9), rgba(12, 15, 22, 0.62) 26%, rgba(12, 15, 22, 0) 48%); }
 .ss-pic .ss-eye, .ss-pic h2 { position: relative; pointer-events: none; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75); } .g3-info .ss-pic h2 { margin-bottom: 0; }
 .g3-info:has(.ss-pic) > .x { z-index: 2; color: #fff; background: rgba(12, 15, 22, 0.6); border-radius: 50%; }
