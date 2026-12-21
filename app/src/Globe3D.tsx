@@ -1775,23 +1775,28 @@ export function Globe3D() {
           const left = x > ecx, xs = left ? xl : xa;
           if (fits(xs)) { if (left) { x0 = xs; bx = box(x0, y0, m.w, m.h); flip = true; } }
           else if (!chosen) return no(); }
-        // (an eruption's or impact's name lies wholly on the Earth, wherever its dot is: beside the dot, towards the Earth's middle first when the
-        //  dot is at the rim, else on its other side, else under the dot or over it; with no such place the mark waits, dot and name together,
-        //  until the Earth has turned: no glow without its name, CLAUDE.md rule 5. A name can cross the Earth's edge from well inside the rim:
-        //  on a phone's Earth, 170 px in radius, a dot a tenth of the way in is 17 px from the edge)
-        if (dotted && !bare && m.kind === 'spark') {
-          const first = rim && x > ecx ? xl : xa, second = first === xa ? xl : xa, to = (xs: number) => { if (xs === xl) { x0 = xl; bx = box(x0, y0, m.w, m.h); flip = true; } };
+        // (a name beside a dot lies wholly on the Earth, wherever the dot is: a name can cross the Earth's edge from well inside the rim (on a
+        //  phone's Earth, 170 px in radius, a dot a tenth of the way in is 17 px from the edge; on a desktop's Today “The International Space
+        //  Station” ran from Kazakhstan out over the stars). Beside the dot, towards the Earth's middle first when the dot is at the rim; else on
+        //  its other side; else, for a painting, a faith, a great work, a route, an eruption or impact, under the dot or over it. With no such
+        //  place an eruption or impact waits, dot and name together, until the Earth has turned (no glow without its name, CLAUDE.md rule 5);
+        //  any other name steps back to its dot, and the rules below say which dots may stand alone. The open card's own mark, the reader's
+        //  town and the chosen animal keep their names)
+        if (dotted && !bare && !(rim && own)) {
+          const canFlip = !!m.pick && m.kind !== 'empire', first = canFlip && rim && x > ecx ? xl : xa, second = first === xa ? xl : xa;
+          const to = (xs: number) => { if (xs === xl) { x0 = xl; bx = box(x0, y0, m.w, m.h); flip = true; } };
           if (fits(first)) to(first);
-          else if (fits(second) && !hit(box(second, y0, m.w, m.h))) to(second);
+          else if (canFlip && fits(second) && !hit(box(second, y0, m.w, m.h))) to(second);
           else { const tw = m.tw || 0, db = box(xa, y0, m.dw || 14, m.h);
-            if (tw && !hit(db)) for (const v of [1, 2]) { const ny = v === 1 ? y + UNDER : y - UNDER - 12, c = box(x - tw / 2, ny, tw, 12);
+            if (tw && (own || m.kind === 'spark') && m.kind !== 'empire' && !hit(db)) for (const v of [1, 2]) { const ny = v === 1 ? y + UNDER : y - UNDER - 12, c = box(x - tw / 2, ny, tw, 12);
               if (!hit(c) && c[3] <= cardTop && onEarth(c[0], c[1], c[2] - c[0], c[3] - c[1], ecx, ecy, R - 1)) { cv = v; nb = c; bx = db; break; } }
-            if (!cv && !chosen) return no(); } }
+            if (!cv) { if (m.kind === 'spark') { if (!chosen) return no(); }
+              else if (!chosen && m.kind !== 'town' && !(m.life && m.life.id === LIFE.sel)) bare = true; } } }
         if (dotted && !bare && !cv && hit(bx)) {
           // a name with a dot whose right side is taken goes on its left, as atlases letter a crowded town (two faiths that began in Jerusalem);
           // with neither side free, under its dot or over it (a faith, a great work, a route, a painting, an eruption or impact: the Great
           // Pyramid beside Alexandria and the gods of Egypt); with no room at all, its dot alone
-          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(xl, y0, m.w, m.h)) && (m.kind !== 'spark' || fits(xl))) { x0 = xl; bx = box(x0, y0, m.w, m.h); flip = true; }
+          if (m.pick && m.kind !== 'empire' && !rim && !hit(box(xl, y0, m.w, m.h)) && fits(xl)) { x0 = xl; bx = box(x0, y0, m.w, m.h); flip = true; }
           else { const tw = m.tw || 0, db = box(xa, y0, m.dw || 14, m.h);
             if (tw && !rim && (own || m.kind === 'spark') && m.kind !== 'empire' && !hit(db)) for (const v of [1, 2]) { const ny = v === 1 ? y + UNDER : y - UNDER - 12, c = box(x - tw / 2, ny, tw, 12);
               if (!hit(c) && c[3] <= cardTop && onEarth(c[0], c[1], c[2] - c[0], c[3] - c[1], ecx, ecy, R - 1)) { cv = v; nb = c; bx = db; break; } }

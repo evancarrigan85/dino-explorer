@@ -2653,16 +2653,20 @@ srv.listen(0, '127.0.0.1', async () => {
     // --- at rest a mark is whole or not there; an eruption's or impact's name lies on the Earth ---
     // (the look eval, 21 Dec 2026: in the plain view of 252 million years ago “Siberian Traps” stood at a tenth of its ink at the Earth's rim, its
     //  name out over the stars: a mark caught in the narrow band where names fade in could be neither read nor ignored. At rest a mark is now whole
-    //  or not there; an eruption or impact at the rim is lettered wholly on the Earth, beside, under or over its dot, or waits until the Earth turns)
+    //  or not there; an eruption or impact is lettered wholly on the Earth, beside, under or over its dot, or waits until the Earth turns; and so
+    //  is every other name that stands by a dot, or it steps back to the dot: on a desktop's Today “The International Space Station” ran from
+    //  Kazakhstan out over the stars, well inside the rim)
     { const bad = [], traps = [], corners = b => [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]];
-      const hangS = S => S.list.filter(m => m.kind === 'spark' && m.named && S.chosen !== 'spark:' + m.text && (m.side ? [m.dot, m.nb] : [m.box]).some(b => corners(b).some(([x, y]) => Math.hypot(x - S.cx, y - S.cy) > S.R + 6))).map(m => m.text);
+      // (any name beside, under or over a dot: an eruption's, a painting's, a faith's, a great work's, a route's, an empire's, a city's, an animal's;
+      //  the open card's own mark and the reader's town keep their names wherever they are)
+      const hangS = S => S.list.filter(m => m.dotted && m.named && m.kind !== 'town' && S.chosen !== m.kind + ':' + m.text && (m.side ? [m.dot, m.nb] : [m.box]).some(b => corners(b).some(([x, y]) => Math.hypot(x - S.cx, y - S.cy) > S.R + 6))).map(m => m.kind + ':' + m.text);
       const ring = la => [0, 60, 120, 180, -120, -60].map(lo => [la, lo]);
       for (const [h, views] of [['252', [null, ...ring(55), ...ring(20)]], ['66', [null, [20, -90], [0, 60], [-20, 75], [40, 0]]], ['0', [null, [30, 90], [-30, -60]]]]) { if (!await go(h)) { bad.push(h + ': not ready'); continue; }
         for (const v of views) { const S = await p.evaluate(v => { const g = window.__globe3d; if (v) g.view(v[0], v[1], g.fitDist()); return g.shown(); }, v);
           const ghost = S.list.filter(m => !(m.op >= 1)).map(m => m.kind + ':' + m.text + ' at ' + m.op), hang = hangS(S);
           if (ghost.length || hang.length) bad.push(h + ' @' + (v ? v.join(',') : 'plain') + ' ' + JSON.stringify({ ghost, hang }));
           if (h === '252' && S.list.some(m => m.kind === 'spark' && m.text === 'Siberian Traps' && m.named && m.op >= 1)) traps.push(v ? v.join(',') : 'plain'); } }
-      ok(dev + ': at rest every mark is whole or not there (none half faded at the rim) and no eruption’s or impact’s name hangs off the Earth, in twenty-one views of three moments; turned to face them, the Siberian Traps are drawn whole and named',
+      ok(dev + ': at rest every mark is whole or not there (none half faded at the rim) and no name beside, under or over a dot hangs off the Earth (an eruption’s, a great work’s, a city’s, an animal’s), in twenty-one views of three moments; turned to face them, the Siberian Traps are drawn whole and named',
         !bad.length && traps.length > 0, JSON.stringify({ bad: bad.slice(0, 3), traps })); }
     // --- a name finds room: the other places of a course or a land, and under or over a crowded dot ---
     // (with “no symbol without its name” alone, a road, a wall, a route or an empire whose name found its one place taken was not drawn at all:
