@@ -2020,15 +2020,17 @@ srv.listen(0, '127.0.0.1', async () => {
         JSON.stringify({ h, atlas: (whole.words.match(/.{30}atlas map.{20}/i) || [])[0] }));
     }
     // a card opens high enough to show its title, its first lines and its main action, and on a phone the Earth moves up into the room above it
-    // (the share eval: the Kem Kem's card had shown only its picture, “Step into it” below the fold)
+    // (the share eval: the Kem Kem's card had shown only its picture, everything to read below the fold. Its words and first animals now stand there
+    // instead of “Step into it”, which moved below the animals: its painting, at the card's head, is itself the way in)
     // (last of the device's checks: “Take me to…” turns the globe, as a reader's hand does, so the moments after it would no longer turn to their land)
     if (ready) {
       await p.locator('.g3-findbtn:visible').first().click(); await p.fill('.g3-find input', 'Kem Kem'); await p.waitForTimeout(300); await p.keyboard.press('Enter');
       await p.waitForSelector('.g3-pick .go', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(900);
-      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .go')), l = window.__globe3d.light(), d = devicePixelRatio;
-        return c && h && g ? { top: Math.round(c.top), h2: Math.round(h.bottom), go: Math.round(g.bottom), vh: innerHeight, earthMid: Math.round((l.h - (l.box[1] + l.box[3]) / 2) / d) } : null; });
-      ok(dev + ': a painting’s card shows its title and “Step into it” without scrolling' + (mob ? ', and the Earth moves up above it' : ''), cd && cd.h2 < cd.vh && cd.go <= cd.vh - 8
-        && (!mob || cd.earthMid < cd.top), JSON.stringify(cd)); }
+      const cd = await p.evaluate(() => { const r = e => e && e.getBoundingClientRect(), c = r(document.querySelector('.g3-right')), h = r(document.querySelector('.g3-pick h2')), g = r(document.querySelector('.g3-pick .ss-lead li')), im = r(document.querySelector('.g3-pick .ss-pic a[href^="#/site/"]')), l = window.__globe3d.light(), d = devicePixelRatio;
+        return c && h && g ? { top: Math.round(c.top), h2: Math.round(h.bottom), go: Math.round(g.bottom), im: im ? Math.round(im.height) : 0, vh: innerHeight, shown: +((c.top - (l.h - Math.max(l.box[1], l.box[3])) / d) / (Math.abs(l.box[3] - l.box[1]) / d)).toFixed(2) } : null; });
+      // (its card is taller than an animal's, so the Earth's middle is under it: a third of the Earth or more shows above, with the place's own pin in it, which the story block checks)
+      ok(dev + ': a famous place’s card shows its painting (a way in), its title, its words and its first animal without scrolling' + (mob ? ', and a third of the Earth or more shows above it' : ''), cd && cd.h2 < cd.vh && cd.im >= 60 && cd.go <= cd.vh - 8
+        && (!mob || cd.shown > 0.33), JSON.stringify(cd)); }
     ok(dev + ': the living globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
   // NEVER CHANCE, DRAWN (CLAUDE.md rule 5; Evan, 15 Dec 2026: “an eyeroll test on the presence, effectiveness and adequacy of the deterministic
@@ -2149,7 +2151,7 @@ srv.listen(0, '127.0.0.1', async () => {
     if (ready) {
       const d0 = await p.evaluate(() => window.__globe3d.dist());
       await p.evaluate(() => [...document.querySelectorAll('button.g3-mk')].find(e => /Kem Kem/.test(e.textContent)).click()); await p.waitForTimeout(300);
-      const go = await p.locator('.g3-pick a.go').first().innerText().catch(() => '');
+      const go = await p.locator('.g3-pick a.go[href^="#/site/"]').first().innerText().catch(() => '');
       // (the card's second way in: the same place from the sky, Diorama.tsx; its address carries the moment, so its Back returns here)
       { const dio = await p.evaluate(() => { const a = document.querySelector('.g3-pick a.g3-dio'); return a ? [a.textContent, a.getAttribute('href')] : null; });
         ok('the living globe: the card of a place that has a diorama offers “See it from above”, at the moment shown', dio && /See it from above/.test(dio[0]) && dio[1] === '#/diorama/kemkem/at/97', JSON.stringify(dio)); }
@@ -2157,14 +2159,14 @@ srv.listen(0, '127.0.0.1', async () => {
       // (how close the camera had come when the address changed, noted as it changes: a frame drawn in software can take long enough for the
       // whole glide to end between two questions from here, Dec 2026)
       await p.evaluate(() => { window.__hc = null; addEventListener('hashchange', () => { if (!window.__hc) window.__hc = { hash: location.hash, dist: window.__globe3d.dist() }; }); });
-      await p.locator('.g3-pick a.go').first().click().catch(() => {});
+      await p.locator('.g3-pick a.go[href^="#/site/"]').first().click().catch(() => {});
       const st = await p.evaluate(() => window.__globe3d.stepping());
       const d1 = await p.waitForFunction(() => window.__globe3d.dist() < 1.6 && window.__globe3d.dist(), null, { timeout: 60000 }).then(h => h.jsonValue(), () => null);
       await p.waitForFunction(() => location.hash === '#/site/kemkem/from-globe3d', null, { timeout: 60000 }).catch(() => {});
       await p.waitForTimeout(1200);
       const hash = await p.evaluate(() => location.hash), hc = await p.evaluate(() => window.__hc);
       ok('the living globe: “Step into it” turns to the Kem Kem and comes down over it, then the site’s painting takes over with no second opening',
-        /Step into it/.test(go) && st === 'kemkem' && hc && hc.hash === '#/site/kemkem/from-globe3d' && hc.dist < 1.6 && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
+        /Step into the painting/.test(go) && st === 'kemkem' && hc && hc.hash === '#/site/kemkem/from-globe3d' && hc.dist < 1.6 && d0 > 2.5 && d1 != null && hash === '#/site/kemkem/from-globe3d' && await p.locator('.earth').count() === 0
           && await p.locator('.pview img').count() === 1, JSON.stringify({ go, st, hc, d0, d1, hash }));
       await p.emulateMedia({ reducedMotion: 'reduce' });
       await p.locator('.bar .back').click().catch(() => {});
@@ -2253,10 +2255,10 @@ srv.listen(0, '127.0.0.1', async () => {
       { const K = D.find(d => d.id === 'kemkem'), o = K.open;
         const r = await p.evaluate(() => { const D = window.__diorama; D.set(0); const v = D.view(), box = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
           const words = [...document.querySelectorAll('.dio-head > *, .dio-foot')].map(box), hit = (x, y) => words.some(b => x >= b[0] - 4 && x <= b[2] + 4 && y >= b[1] - 4 && y <= b[3] + 4);
-          return { v, cuts: D.cuts(), cast: D.cast(0).filter(a => /^(Spinosaurus|Rebbachisaurus|Deltadromeus)$/.test(a.name)).map(a => ({ name: a.name, sx: Math.round(a.sx), sy: Math.round(a.sy), px: a.len * v.ppm, on: a.sx > 24 && a.sx < v.w - 24 && a.sy > 24 && a.sy < v.h - 24, clear: !hit(a.sx, a.sy) })) }; });
+          return { v, cuts: D.cuts(), cast: D.cast(0).filter(a => /^(Spinosaurus|Rebbachisaurus|Carcharodontosaurus|Onchopristis|Alanqa)$/.test(a.name)).map(a => ({ name: a.name, sx: Math.round(a.sx), sy: Math.round(a.sy), px: a.len * v.ppm, on: a.sx > 24 && a.sx < v.w - 24 && a.sy > 24 && a.sy < v.h - 24, clear: !hit(a.sx, a.sy) })) }; });
         const want = Math.min(Math.sqrt(r.v.w * r.v.h) / o.across_m, r.v.w / o.wide_m), big = Math.max(...r.cast.map(a => a.px)) / r.v.w;
-        ok(dev + ': the diorama opens close, on the scene’s own first view: three of its dinosaurs are on the screen when the clock starts, clear of the words, the biggest between a sixth and four tenths of the picture’s width, and the five outlines have loaded',
-          Math.abs(r.v.ppm - want) < 0.01 && Math.abs(r.v.cx - o.x) < 0.5 && Math.abs(r.v.cy - o.y) < 0.5 && r.cast.length === 3 && r.cast.every(a => a.on && a.clear) && big > 1 / 6 && big < 0.4 && r.cuts === 5, JSON.stringify({ r, want, big })); }
+        ok(dev + ': the diorama opens close, on the scene’s own first view: the five animals its story leads with are on the screen when the clock starts, clear of the words, the biggest between a sixth and four tenths of the picture’s width, and the five outlines have loaded',
+          Math.abs(r.v.ppm - want) < 0.01 && Math.abs(r.v.cx - o.x) < 0.5 && Math.abs(r.v.cy - o.y) < 0.5 && r.cast.length === 5 && r.cast.every(a => a.on && a.clear) && big > 1 / 6 && big < 0.4 && r.cuts === 5, JSON.stringify({ r, want, big })); }
       // one scale, the plan turned as its arrow says: the bar under the picture is as long as its metres at the picture's scale, at the first view
       // and closer in; ten metres north, east or between are the same number of pixels, north and east at right angles; north on the screen is
       // the scene's `turn_deg` clockwise from straight up, and the arrow beside the bar is turned by the same; nothing past the scene's edge shows
