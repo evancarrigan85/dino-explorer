@@ -9,8 +9,8 @@
 import { hash, type Lay, type Spot, type Tree } from './scene';
 
 const TAU = Math.PI * 2;
-export const SAND = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', pebble: '#857660',
-  deep: '#15314b', water2: '#1e4668', shallow: '#2b6079', fleck: '#dfe9e8', green: '#4a7040', green2: '#7c9c52', pine: '#2c4f36', pine2: '#3f6e42', pine3: '#6d9550', trunk: '#6b5a48', log: '#a98b65', log2: '#7c6348',
+export const SAND = { sand: '#dcc793', sand1: '#d6bf88', sand2: '#eadaae', sand3: '#c6aa74', wet: '#b3976a', rust: '#b9785c', rust2: '#96573f', rust3: '#d3a07c', pebble: '#857660',
+  deep: '#15314b', water2: '#1e4668', shallow: '#2b6079', shoal: '#5b8f90', fleck: '#dfe9e8', green: '#4a7040', green2: '#7c9c52', pine: '#2c4f36', pine2: '#3f6e42', pine3: '#6d9550', trunk: '#6b5a48', log: '#a98b65', log2: '#7c6348',
   shadow: 'rgba(20,24,46,.2)' };
 export type Pal = typeof SAND;
 const PALS: Record<string, Pal> = { sand: SAND,
@@ -49,6 +49,18 @@ export function ground(L: Lay, P: Pal, e: Cell) {
     const u = f / STEEP, rip = vn((x * d.ux + y * d.uy) / 1.5 + 40, (x * -d.uy + y * d.ux) / 11 + 40, 29), v = 0.18 + 0.62 * u + 0.5 * (rip - 0.5) + (r - 0.5) * 0.35;
     if (k === 1 && r < 0.05 && u < 0.2) { e.put(P.pebble, e.X, e.Y, 0, 0.6 + q); return; }
     e.put(v < 0.3 ? P.sand3 : v > 0.68 ? P.sand2 : P.sand1, e.X, e.Y, across + (vn(x / 14, y / 14, 27) - 0.5) * 0.6 + (q - 0.5) * 0.18, 8 + 5 * q); return; }
+  // other ground laid over the land: marsh (wet mud with small still pools and leafy tufts), clay (smooth, pale, cracked where it has dried), gravel
+  const over = L.surface(x, y), [, zx, zy] = L.hills.length ? L.rise(x, y) : [0, 0, 0];
+  if (over === 'marsh') { const p = vn(x / 3.4 + 51, y / 2.6 + 23, 81), t = vn(x / 2.1 + 9, y / 2.1 + 2, 83);
+    if (p > 0.58) { if (r < 0.5) e.put(p < 0.63 ? P.shallow : P.water2, e.X, e.Y, e.turn(0) + (q - 0.5) * 0.4, 6 + 5 * q); else e.put(P.deep, e.X, e.Y, e.turn(0), 7); return; }
+    if (k === 0 && t > 0.5 && r < 0.42) { rosette(P, e, 0.85, P.green, q < 0.5 ? P.green2 : P.pine2); return; }
+    e.put(r < 0.55 ? P.wet : P.sand3, e.X, e.Y, e.turn(0) + (q - 0.5) * 0.9, 5 + 4 * q); return; }
+  if (over === 'clay') { const cx = x / 2.3, cy = y / 2.3, i = Math.floor(cx), j = Math.floor(cy); let a = 9, b = 9; for (let m = -1; m < 2; m++) for (let n = -1; n < 2; n++) { const d = Math.hypot(i + m + hash(i + m, j + n, 85) - cx, j + n + hash(i + m, j + n, 87) - cy); if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+    if (b - a < 0.09 && e.ppm > 2.4) { e.put(P.pebble, e.X, e.Y, (vn(cx, cy, 89) - 0.5) * 6, 3 + 2 * q); return; } e.put(r < 0.45 ? P.wet : r < 0.8 ? P.sand1 : P.sand2, e.X, e.Y, e.turn(0) + (vn(x / 8, y / 8, 88) - 0.5) * 1.2, 7 + 4 * q); return; }
+  if (over === 'gravel') { if (r < 0.62) { e.put(q < 0.4 ? P.pebble : q < 0.75 ? P.sand2 : P.wet, e.X, e.Y, 0, 0.8 + 2 * q); return; } e.put(P.sand1, e.X, e.Y, e.flow + (q - 0.5), 5 + 3 * q); return; }
+  // rising ground: its strokes run down the slope, pale on the side the light is on and dark on the other
+  const slope = Math.hypot(zx, zy); if (slope > 0.05 && r < Math.min(0.8, 1.5 * slope + 0.1)) { const lit = (zx * L.sun[0] + zy * L.sun[1]) / (slope * (Math.hypot(L.sun[0], L.sun[1]) || 1));   // (the light comes the way the shadows go: ground that climbs away from it faces it)
+    e.put(lit > 0.25 ? P.sand2 : lit < -0.25 ? P.wet : P.sand1, e.X, e.Y, e.turn(Math.atan2(-zy, -zx)) + (q - 0.5) * 0.5, 6 + 5 * q); return; }
   // forest and swamp: litter and mud, with leafy plants in patches
   const wet = land === 'swamp', patch = 0.6 * vn(x / (wet ? 7 : 19) + 31, y / (wet ? 7 : 19) + 17, 5) + 0.4 * vn(x / (wet ? 2.2 : 5) + 5, y / (wet ? 2.2 : 5) + 11, 7), mud = (wet ? 0.7 : 3.2) * (0.5 + 1.4 * vn(x / (wet ? 3 : 11), y / (wet ? 3 : 11), 13));
   if (s.shore < mud) { e.put(r < 0.2 ? P.rust : P.wet, e.X, e.Y, s.fx || s.fy ? e.flow + (q - 0.5) * 0.4 : (vn(x / 5, y / 5, 14) - 0.5) * 4, 6 + 4 * q); return; }
@@ -58,7 +70,7 @@ export function ground(L: Lay, P: Pal, e: Cell) {
   e.put(v < 0.36 ? P.sand3 : v > 0.66 ? P.sand2 : P.sand1, e.X, e.Y, a, 5 + 4 * q);
 }
 // the palette's stroke widths, in the order they are laid
-export const ORDER = (P: Pal): [string, number][] => [[P.water2, 1.6], [P.shallow, 1.6], [P.fleck, 1.3], [P.sand3, 2], [P.sand1, 2], [P.sand2, 2], [P.wet, 2], [P.rust, 2], [P.pebble, 2.2], [P.pine2, 1.9], [P.green, 1.9], [P.green2, 1.7]];
+export const ORDER = (P: Pal): [string, number][] => [[P.water2, 1.6], [P.shallow, 1.6], [P.shoal, 1.6], [P.fleck, 1.3], [P.sand3, 2], [P.sand1, 2], [P.sand2, 2], [P.wet, 2], [P.rust, 2], [P.rust2, 2], [P.rust3, 2], [P.pebble, 2.2], [P.pine2, 1.9], [P.green, 1.9], [P.green2, 1.7]];
 
 // ── Trees that stand up the page ───────────────────────────────────────────────────────────────────────────────────────────────
 // Each is made of the ground's own strokes, tied to the tree so they stay put as the picture moves. (bx, by) its foot on the screen; H, its
@@ -79,6 +91,14 @@ function clump(c: CanvasRenderingContext2D, P: Pal, x: number, y: number, rx: nu
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const h1 = hash(i, j + sd * 64, 61), h2 = hash(i, j + sd * 64, 63), h3 = hash(i, j + sd * 64, 65), u = (i + 0.1 + 0.8 * h1) / nx * 2 - 1, w = (j + 0.1 + 0.8 * h2) / ny * 2 - 1; if (Math.hypot(u, w) > 1.02) continue;
     const lit = -0.6 * u - 0.9 * w + (h3 - 0.5) * 1.1, col = lit > 0.45 ? 2 : lit < -0.45 ? 0 : 1, a = droop ? Math.PI / 2 + u * 0.9 : Math.atan2(w, u) + (h2 - 0.5) * 2, l = (1.9 + 2.2 * h3) * sc * (droop ? 1.7 : 1), px = x + u * rx, py = y + w * ry; B[col].push(px - Math.cos(a) * l, py - Math.sin(a) * l, px + Math.cos(a) * l, py + Math.sin(a) * l); }
   c.lineCap = 'round'; for (const [k, col] of [[0, P.pine], [1, P.pine2], [2, P.pine3]] as [number, string][]) { const b = B[k]; c.strokeStyle = col; c.lineWidth = 2.1 * Math.min(1.25, Math.max(0.75, sc)); c.beginPath(); for (let i = 0; i < b.length; i += 4) { c.moveTo(b[i], b[i + 1]); c.lineTo(b[i + 2], b[i + 3]); } c.stroke(); } }
+
+// a boulder: a broken, many-sided stone, its upper left in the light
+export function boulder(c: CanvasRenderingContext2D, P: Pal, bx: number, by: number, w: number, seed: number) {
+  const N = 9, pt = (i: number, k: number) => { const a = i / N * TAU, e = 0.8 + 0.3 * hash(seed, i % N, 97); return [bx + Math.cos(a) * w * 0.5 * e * k, by - w * 0.24 + Math.sin(a) * w * 0.36 * e * k]; }, ring = (k: number, dx: number, dy: number) => { c.beginPath(); for (let i = 0; i < N; i++) { const [x, y] = pt(i, k); c[i ? 'lineTo' : 'moveTo'](x + dx, y + dy); } c.closePath(); };
+  c.fillStyle = P.shadow; c.beginPath(); c.ellipse(bx + w * 0.2, by, w * 0.6, w * 0.24, 0, 0, TAU); c.fill(); c.fillStyle = '#5f5d58'; ring(1, 0, 0); c.fill(); c.save(); c.clip();
+  for (const [col, lo] of [['#7d7a72', 0], ['#a39e92', 1], ['#c4bda9', 2]] as [string, number][]) { c.strokeStyle = col; c.lineWidth = Math.max(1.2, Math.min(2.2, w / 9)); c.lineCap = 'round'; c.beginPath(); const n = Math.max(6, Math.min(70, Math.round(w * 1.1)));
+    for (let i = 0; i < n; i++) { const u = hash(seed * 7 + i, lo, 101) * 2 - 1, v = hash(seed * 7 + i, lo, 103) * 2 - 1; if (-0.6 * u - 0.8 * v + 0.4 * (hash(seed + i, lo, 105) - 0.5) < lo * 0.42 - 0.35) continue; const x = bx + u * w * 0.55, y = by - w * 0.24 + v * w * 0.4, l = Math.min(5, w * 0.12); c.moveTo(x - l, y + l * 0.4); c.lineTo(x + l, y - l * 0.4); } c.stroke(); }
+  c.restore(); c.strokeStyle = 'rgba(24,24,28,.5)'; c.lineWidth = 0.9; ring(1, 0, 0); c.stroke(); }
 
 export function standing(c: CanvasRenderingContext2D, P: Pal, tr: Tree, seed: number, ppm: number, UP: number, bx: number, by: number, vw: number, vh: number) {
   const H = tr.tall * ppm * UP, R = tr.crown / 2 * ppm; if (bx + R + 4 < 0 || bx - R - 4 > vw || by - H - R > vh || by + 6 < 0) return;

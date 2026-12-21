@@ -423,6 +423,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     const dec = Object.fromEntries(Object.entries(B.layers).flatMap(([layer, v]) => v.map(d => [d.id, { ...d, layer }]))), used = new Set();
     const from = (what, id) => { if (!dec[id]) { say(what + ' rests on no decision of the brief (“' + id + '”)'); return null; } used.add(id); return id; };
     for (const g of D.ground) from('the ground part ' + g.id, g.from);
+    for (const a of D.acts || []) from('the land’s act “' + a.say + '”', a.from);
     from('the light', D.light.from); from('what the animals do', D.behaviour.from); from('the animals being together', D.behaviour.together);
     if (dec[D.light.from] && dec[D.light.from].status !== 'imagined' && !D.light.sun_from) say('the light has no direction');
     const cast = D.cast.map(c => {
@@ -438,7 +439,10 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     for (const sc of S.cast) if (!D.cast.some(c => c.name === sc.name)) say('the site lists ' + sc.name + ', which the diorama leaves out without saying so');
     const words = [D.caption, ...D.ground.flatMap(g => [g.says]), ...D.cast.map(c => c.says)].join(' ').toLowerCase();
     for (const w of D.never || []) if (new RegExp('\\b' + w + '(s|es)?\\b').test(words.replace(/\bno [^.;:]*/g, '').replace(/\bnot [^.;:]*/g, ''))) say('its words name “' + w + '”, which it says must never be drawn');
-    list.push({ ...D, cast, about: undefined, story: fs.existsSync(path.join(ROOT, 'content', 'stories', D.site + '.json')), at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
+    // who ate whom here, from the place's own food web: the animals of the view from above decide by it (app/src/diorama/behave.ts)
+    const sf = path.join(ROOT, 'content', 'stories', D.site + '.json'), web = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).web : null, nameOf = k => { const n = web.nodes[k]; return (S.cast.find(c => c.name === (n[3] || n[0])) || {}).name; };
+    const ties = web ? web.links.map(([food, eater, kind]) => [nameOf(eater), nameOf(food), kind === 'proof' ? 1 : 0]).filter(([a, b]) => a && b) : [];
+    list.push({ ...D, cast, ties, about: undefined, story: fs.existsSync(path.join(ROOT, 'content', 'stories', D.site + '.json')), at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
       refs: Object.fromEntries([...new Set([...used].flatMap(id => dec[id].refs || []))].map(k => [k, B.refs[k]])) });
   }
   if (bad.length) { console.error('PROBLEMS: dioramas: ' + bad.join('; ')); process.exit(1); }

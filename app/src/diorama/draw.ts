@@ -13,7 +13,8 @@
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
-import { SAND, palOf, vn, ground, standing, ORDER, type Pal } from './lands';
+import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal } from './lands';
+import { mood, gust, onGround, overAll } from './weather';
 import { figure, shadow, spot, planOf, cutOf, UP, ACCENT, type Fig } from './figures';
 
 // CSS pixels; pixels a metre; the scene's point at the screen's middle; and `rot`, how far north is turned clockwise from straight up
@@ -53,6 +54,10 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
     const X = (gx + hash(gx, gy, sd + k)) * CELL, Y = (gy + hash(gx, gy, sd + k + 2)) * CELL, x = (X * cr + Y * sr) / ppm, y = (X * sr - Y * cr) / ppm, s = L.at(x, y), r = hash(gx, gy, sd + k + 4), q = hash(gx, gy, sd + k + 6), sx = X - X0, sy = Y - Y0;
     const flow = Math.atan2(s.fx * sr - s.fy * cr, s.fx * cr + s.fy * sr);   // the current's direction on the screen
     if (PAL !== SAND) { ground(L, PAL, { x, y, X: sx, Y: sy, s, r, q, k, gx, gy, sd, ppm, flow, turn: a => Math.atan2(Math.cos(a) * sr - Math.sin(a) * cr, Math.cos(a) * cr + Math.sin(a) * sr), put }); continue; }
+    const turn = (a: number) => Math.atan2(Math.cos(a) * sr - Math.sin(a) * cr, Math.cos(a) * cr + Math.sin(a) * sr);
+    // the water shows its depth: a pale shelf along the shore, wide here and narrow there, and sandbars under the surface, long in the current
+    if (s.k === 'water' && k === 0) { const d = -s.shore, shelf = 2 + 11 * vn(x / 24 + 3, y / 24 + 8, 121), al = x * s.fx + y * s.fy, ac = x * s.fy - y * s.fx, under = vn(al / 34 + 60, ac / 8 + 60, 123), pale = Math.max(1 - d / shelf, (under - 0.6) * 3.4);
+      if (pale > 0 && r < 0.25 + pale) { put(pale > 0.62 + 0.3 * (q - 0.5) ? PAL.shoal : PAL.shallow, sx, sy, flow + (q - 0.5) * 0.4, 7 + 7 * q); continue; } }
     if (s.k === 'water') { const rim = s.shore > -7;
       if (k === 0) { if (r < (rim ? 0.62 : 0.36)) put(rim && q < 0.6 ? PAL.shallow : PAL.water2, sx, sy, flow + (q - 0.5) * 0.5, 7 + 5 * r * 2); }
       else if (r < (s.shore > -4 ? 0.14 : 0.05)) put(PAL.fleck, sx, sy, flow + (q - 0.5) * 0.9, 2.2 + 3 * q);
@@ -61,6 +66,20 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
     const f = 0.62 * vn(x / 13 + 31, y / 13 + 17, 5) + 0.38 * vn(x / 3.6 + 5, y / 3.6 + 11, 7);
     if (k === 0 && f > 0.5 && s.shore < 0.6 + 13 * (f - 0.5) && r < Math.min(0.92, 8 / ppm)) { const n = 5 + Math.floor(q * 3), a0 = q * TAU, l = 4.2 + 2.6 * r * 2;
       for (let j = 0; j < n; j++) { const a = a0 + j * TAU / n + (hash(gx + j, gy, sd + 8) - 0.5) * 0.5; put(j % 3 ? PAL.green : PAL.green2, sx + Math.cos(a) * l * 0.55, sy + Math.sin(a) * l * 0.55, a, l); } continue; }
+    // a dry flood channel: a damp, darker floor with ripples lying across the way the water ran, gravel along its middle, a cut edge in shade
+    const sw = L.swales.length ? L.swale(x, y) : null;
+    if (sw) { const f = Math.atan2(sw.fx * sr - sw.fy * cr, sw.fx * cr + sw.fy * sr), rip = vn((x * sw.fx + y * sw.fy) / 1.1 + 70, (x * sw.fy - y * sw.fx) / 7 + 70, 127);
+      if (sw.u > 0.86) { put(q < 0.6 ? PAL.sand3 : PAL.wet, sx, sy, f + (q - 0.5) * 0.3, 7 + 4 * q); continue; }
+      if (k === 1 && sw.u < 0.4 && r < 0.3) { put(PAL.pebble, sx, sy, 0, 0.7 + 1.3 * q); continue; }
+      put(rip > 0.6 ? PAL.sand1 : rip < 0.36 ? PAL.wet : PAL.sand3, sx, sy, f + Math.PI / 2 + (q - 0.5) * 0.25, 7 + 4 * q); continue; }
+    const over = L.surface(x, y);
+    // red sandstone laid bare: level beds seen edge on as bands, each with a pale lip and a dark step below it, and joints across them
+    if (over === 'rock') { const bed = (x * 0.8 - y * 0.6 + 2.6 * vn(x / 9, y / 9, 131)) / 2.4, u = bed - Math.floor(bed), a = turn(Math.atan2(0.8, 0.6) + (vn(x / 9, y / 9, 133) - 0.5) * 0.7) + (q - 0.5) * 0.12, sand = vn(x / 5 + 2, y / 5 + 6, 135) > 0.64;
+      if (sand) { put(q < 0.5 ? PAL.sand1 : PAL.sand2, sx, sy, a, 6 + 4 * q); continue; }
+      put(u < 0.16 ? PAL.rust2 : u < 0.36 ? PAL.rust3 : r < 0.12 ? PAL.rust2 : PAL.rust, sx, sy, a, 7 + 5 * q); continue; }
+    if (over === 'gravel' && r < 0.66) { put(q < 0.45 ? PAL.pebble : q < 0.7 ? PAL.wet : PAL.sand2, sx, sy, 0, 0.8 + 2 * q); continue; }
+    // the shore's own history: long low ridges that follow the water's edge, one for each time the river moved
+    if (s.shore > 7 && s.shore < 60 && !(k === 1 && r < 0.14)) { const lines = (s.shore + 5 * vn(x / 26, y / 26, 137)) / 6.5, u = lines - Math.floor(lines); if (u < 0.2 && r < 0.72) { put(PAL.sand3, sx, sy, flow + (q - 0.5) * 0.3, 8 + 5 * q); continue; } if (u > 0.2 && u < 0.42 && r < 0.72) { put(PAL.sand2, sx, sy, flow + (q - 0.5) * 0.3, 8 + 5 * q); continue; } }
     const bars = s.k === 'sandbank' || s.k === 'bar', near = s.shore < 7 || bars, along = x * s.fx + y * s.fy, across = x * s.fy - y * s.fx;
     const a = near ? flow + Math.PI / 2 + (q - 0.5) * 0.3 : (vn(x / 60, y / 60, 9) - 0.5) * 2.2 + (q - 0.5) * 0.7;
     // pebbles: on the east shore and the bar, and at the island's upstream end
@@ -72,7 +91,7 @@ function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: 
     put(v < 0.37 ? PAL.sand3 : v > 0.62 ? PAL.sand2 : PAL.sand1, sx, sy, a, 7 + 4 * q);
   }
   c.lineCap = 'round';
-  for (const [col, w] of PAL === SAND ? [[PAL.water2, 1.6], [PAL.shallow, 1.6], [PAL.fleck, 1.3], [PAL.sand3, 2], [PAL.sand1, 2], [PAL.sand2, 2], [PAL.wet, 2], [PAL.rust, 2], [PAL.pebble, 2.2], [PAL.green, 1.9], [PAL.green2, 1.7]] as [string, number][] : ORDER(PAL)) {
+  for (const [col, w] of PAL === SAND ? [[PAL.water2, 1.6], [PAL.shallow, 1.6], [PAL.shoal, 1.6], [PAL.fleck, 1.3], [PAL.sand3, 2], [PAL.sand1, 2], [PAL.sand2, 2], [PAL.wet, 2], [PAL.rust, 2], [PAL.rust2, 2], [PAL.rust3, 2], [PAL.pebble, 2.2], [PAL.green, 1.9], [PAL.green2, 1.7]] as [string, number][] : ORDER(PAL)) {
     const a = B[col]; if (!a) continue; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let i = 0; i < a.length; i += 4) { c.moveTo(a[i], a[i + 1]); c.lineTo(a[i + 2], a[i + 3]); } c.stroke(); }
   return cv;
 }
@@ -149,9 +168,10 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
       const [sx, sy] = toScreen(v, x, y), l = 2.2 + 2 * r * 2, ux = s0.fx * cr + s0.fy * sr, uy = s0.fx * sr - s0.fy * cr; c.globalAlpha = Math.sin(Math.PI * ph) * 0.6; c.beginPath(); c.moveTo(sx - ux * l, sy - uy * l); c.lineTo(sx + ux * l, sy + uy * l); c.stroke(); }
     c.globalAlpha = 1; }
 
+  const M = mood(L, t); onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t);
   // what stands or moves: where each animal is now
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
   for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
   // shadows on the plan: the trees', the logs', the animals'
@@ -169,10 +189,13 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
     for (const s of [0.7, -0.7]) { c.moveTo(x - ux * h, y - uy * h); c.lineTo(x - ux * (h + wd * 1.3) - uy * s * wd * 1.2, y - uy * (h + wd * 1.3) + ux * s * wd * 1.2); } c.stroke(); }
   // trees and animals, those higher up the page first so a nearer one stands in front; fliers over all of it
   const things: { y: number; d: () => void }[] = [];
-  L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => tr.form === 'conifer' ? tree(c, PAL, v, tr.x, tr.y, tr.tall, tr.crown, i) : standing(c, PAL, tr, i, v.ppm, UP, bx, by, v.w, v.h) }); });
+  L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => { const lean = tr.form === 'stump' ? 0 : gust(M, tr.x, tr.y, t) * 0.07; if (lean) { c.save(); c.transform(1, 0, -lean, 1, lean * by, 0); }   // (the wind bends it over from its foot)
+    if (tr.form === 'conifer') tree(c, PAL, v, tr.x, tr.y, tr.tall, tr.crown, i); else standing(c, PAL, tr, i, v.ppm, UP, bx, by, v.w, v.h); if (lean) c.restore(); } }); });
   for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
+  L.boulders.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) things.push({ y: by, d: () => boulder(c, PAL, bx, by, s, i) }); });
   things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
   for (const a of figs) if (a.plan.kind === 'fly') figure(a.plan, a.f);
+  overAll(c, L, v, (x, y) => toScreen(v, x, y), M, t);
   // the chosen animal, ringed; and the names, when asked for
   for (const a of figs) { const [x, y, r] = spot(a.plan, a.w.c.len_m, v.ppm, a.f.sx, a.f.sy, a.p.alt, a.f.cut);
     if (o.picked === a.w.c.name) { c.strokeStyle = ACCENT; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, r + 7, Math.max(14, r * 0.62 + 7), 0, 0, TAU); c.stroke(); }

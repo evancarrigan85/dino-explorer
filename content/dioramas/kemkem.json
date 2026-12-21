@@ -249,6 +249,245 @@
      128,
      14,
      2.4
+    ],
+    [
+     43.6,
+     -27.3,
+     9,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "side-channel",
+   "from": "river",
+   "says": "A small side channel, one of many threads of the river.",
+   "look": "a narrow, shallow stream across the sand to the main river; where it lies is imagined",
+   "stream": true,
+   "centreline": [
+    [
+     90.7,
+     70.3
+    ],
+    [
+     81.1,
+     37.7
+    ],
+    [
+     66.7,
+     20.6
+    ],
+    [
+     67.3,
+     1.8
+    ],
+    [
+     68.0,
+     -17.1
+    ],
+    [
+     56.4,
+     -31.2
+    ],
+    [
+     52.8,
+     -45.3
+    ],
+    [
+     40.2,
+     -61.1
+    ]
+   ],
+   "width_m": [
+    4,
+    3.6,
+    4,
+    3.4,
+    4.4,
+    4,
+    5.6,
+    8
+   ]
+  },
+  {
+   "id": "flood-channel",
+   "from": "river",
+   "says": "A dry channel. The next flood will fill it.",
+   "look": "a shallow dry channel, rippled, with gravel along its middle; where it lies is imagined",
+   "swale": true,
+   "centreline": [
+    [
+     43.6,
+     68.6
+    ],
+    [
+     38.9,
+     36.6
+    ],
+    [
+     35.9,
+     15.3
+    ],
+    [
+     39.9,
+     0.3
+    ],
+    [
+     40.8,
+     -14.1
+    ],
+    [
+     35.9,
+     -28.6
+    ],
+    [
+     35.1,
+     -42.0
+    ]
+   ],
+   "width_m": [
+    8,
+    7,
+    6,
+    5.4,
+    6,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "ledge",
+   "from": "banks",
+   "says": "Reddish sandstone, laid bare by the river.",
+   "look": "low red ledges of older sandstone; where they lie is imagined",
+   "surface": "rock",
+   "outline": [
+    [
+     47.0,
+     -1.5
+    ],
+    [
+     47.5,
+     7.5
+    ],
+    [
+     50.9,
+     19.3
+    ],
+    [
+     63.7,
+     31.6
+    ],
+    [
+     70.8,
+     29.8
+    ],
+    [
+     60.2,
+     17.4
+    ],
+    [
+     61.6,
+     3.9
+    ],
+    [
+     54.9,
+     -3.7
+    ]
+   ]
+  },
+  {
+   "id": "gravel",
+   "from": "banks",
+   "says": "Gravel, dropped where the water slowed.",
+   "look": "a bar of small stones at the bend of the side channel",
+   "surface": "gravel",
+   "outline": [
+    [
+     46.8,
+     -41.8
+    ],
+    [
+     49.3,
+     -29.4
+    ],
+    [
+     58.1,
+     -18.3
+    ],
+    [
+     64.7,
+     -12.8
+    ],
+    [
+     63.4,
+     -19.0
+    ],
+    [
+     53.4,
+     -29.4
+    ],
+    [
+     51.2,
+     -42.1
+    ]
+   ]
+  },
+  {
+   "id": "blocks",
+   "from": "banks",
+   "says": "Blocks of the same sandstone, broken from the ledge.",
+   "look": "a few broken blocks, one to two metres across; where they lie is imagined",
+   "boulders": [
+    [
+     55.7,
+     -5.4,
+     1.9
+    ],
+    [
+     58.5,
+     -3.5,
+     1.2
+    ],
+    [
+     51.4,
+     -5.8,
+     1.4
+    ],
+    [
+     63.4,
+     4.0,
+     2.1
+    ]
+   ]
+  },
+  {
+   "id": "young-conifers",
+   "from": "trees",
+   "says": "Younger trees of the same kind.",
+   "look": "smaller conifers beside the tall ones; their places are imagined",
+   "tall_m": 11,
+   "crown_m": 5.5,
+   "at": [
+    [
+     38.7,
+     10.2
+    ],
+    [
+     47.4,
+     13.3
+    ],
+    [
+     55.6,
+     15.5
+    ],
+    [
+     77.6,
+     -6.4
+    ],
+    [
+     63.4,
+     -49.1
     ]
    ]
   }
@@ -284,8 +523,8 @@
    "len_m": 12.5,
    "zone": "bank",
    "home": [
-    58,
-    -31
+    49.5,
+    -19.1
    ],
    "says": "A giant two-legged meat-eater with a long, deep skull.",
    "start": 0.95
@@ -334,7 +573,7 @@
     18
    ],
    "says": "Side-necked turtles on a sandbank.",
-   "n": 2
+   "n": 5
   },
   {
    "name": "Elosuchus",
@@ -357,7 +596,8 @@
     -7
    ],
    "start": 0.8,
-   "says": "A large sawfish-like ray: its teeth are the commonest fossil here."
+   "says": "A large sawfish-like ray: its teeth are the commonest fossil here.",
+   "n": 4
   },
   {
    "name": "Axelrodichthys",
@@ -368,7 +608,8 @@
     -62,
     150
    ],
-   "says": "A giant coelacanth."
+   "says": "A giant coelacanth.",
+   "n": 2
   },
   {
    "name": "Neoceratodus",
@@ -379,7 +620,8 @@
     -8,
     -124
    ],
-   "says": "A lungfish."
+   "says": "A lungfish.",
+   "n": 3
   },
   {
    "name": "Obaichthys",
@@ -390,7 +632,8 @@
     -78,
     22
    ],
-   "says": "A gar."
+   "says": "A gar.",
+   "n": 4
   },
   {
    "name": "Alanqa",
@@ -403,7 +646,8 @@
    ],
    "says": "A large pterosaur, flying over the river.",
    "len_is": "wingspan",
-   "start": 0.62
+   "start": 0.62,
+   "n": 2
   },
   {
    "name": "Siroccopteryx",
@@ -415,7 +659,8 @@
     -118
    ],
    "says": "A big pterosaur, known from its snout.",
-   "len_is": "wingspan"
+   "len_is": "wingspan",
+   "n": 2
   }
  ],
  "behaviour": {
@@ -423,8 +668,9 @@
   "together": "together",
   "rules": [
    "each animal keeps to its zone (bank animals on land, water animals in the channel, Spinosaurus in the shallows along the east edge, fliers over anything)",
-   "each stays within a few body lengths of its home, on a slow loop",
-   "walkers walk at a slow walk (about 1 m a second), fish drift, the crocodile relative floats and turns slowly, pterosaurs glide in wide circles and their shadows cross the ground",
+   "each stays within a few body lengths of its home; the ones whose place is in the first view stay in it",
+   "walkers decide for themselves, step by step, from this place’s own relations (who ate whom): where to walk, when to stand, whom to turn and watch, when to give another room; they walk slowly (about 1 m a second), fish drift, the crocodile relative floats and turns slowly, pterosaurs glide in wide circles and their shadows cross the ground",
+   "several of a kind only where it is small (rays, fish, turtles, pterosaurs): how many were together is imagined; no big animal is shown in a group",
    "no hunting, fighting, feeding or herding: none of that is known from these rocks"
   ]
  },
@@ -432,5 +678,56 @@
   "x": 21,
   "y": -17,
   "wide_m": 73
- }
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Early light. Mist lifts off the river.",
+   "from": "light",
+   "sun": 0.12,
+   "mist": 0.75,
+   "wind": 0.12,
+   "cloud": 0.05
+  },
+  {
+   "at": 34,
+   "say": "The heat builds, and the wind picks up the sand.",
+   "from": "climate",
+   "sun": 1,
+   "wind": 0.7,
+   "dust": 0.42,
+   "cloud": 0.12
+  },
+  {
+   "at": 66,
+   "say": "Cloud comes over. This land swung between harsh dry spells and rain.",
+   "from": "climate",
+   "sun": 0.8,
+   "wind": 0.95,
+   "dust": 0.12,
+   "cloud": 0.8,
+   "flood": 0.0
+  },
+  {
+   "at": 92,
+   "say": "Rain. Floods like this one moved whole sandbanks.",
+   "from": "river",
+   "sun": 0.8,
+   "wind": 0.6,
+   "cloud": 0.9,
+   "rain": 0.95,
+   "flood": 0.9
+  },
+  {
+   "at": 124,
+   "say": "The storm passes. Low gold light on wet sand.",
+   "from": "light",
+   "sun": 0.0,
+   "wind": 0.15,
+   "cloud": 0.18,
+   "mist": 0.25,
+   "flood": 0.35
+  }
+ ]
 }

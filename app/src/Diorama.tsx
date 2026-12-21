@@ -10,6 +10,7 @@
 // Nothing here uses chance: the same clock gives the same picture (the checks fix the clock with __diorama.set).
 import { useEffect, useRef, useState } from 'react';
 import { lay, fit, pose, type Scene, type Cast, type Part, type Status } from './diorama/scene';
+import { mood } from './diorama/weather';
 import { duneAt } from './diorama/lands';
 import { paint, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { loadCuts, isCut, seenThrough } from './diorama/figures';
@@ -30,10 +31,15 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const [scene, setScene] = useState<Scene | null | undefined>(undefined), [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
   const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
   useEffect(() => { let on = true; dioramas().then(a => { if (on) setScene(a.find(d => d.id === id) || null); }, () => { if (on) setScene(null); }); return () => { on = false; }; }, [id]);
+  // what the chosen animal is doing at this moment (behave.ts), said in words twice a second while its card is open
+  const nowRef = useRef<(name: string) => string | null>(() => null), [now, setNow] = useState<string | null>(null);
+  useEffect(() => { if (!pick || pick.kind !== 'animal') { setNow(null); return; } const f = () => setNow(nowRef.current(pick.c.name)); f(); const h = setInterval(f, 500); return () => clearInterval(h); }, [pick]);
+  const landRef = useRef<() => string | null>(() => null), [landSay, setLandSay] = useState<string | null>(null);   // what the land is doing (weather.ts)
+  useEffect(() => { const f = () => setLandSay(landRef.current()); const h = setInterval(f, 500), a = setTimeout(f, 60); return () => { clearInterval(h); clearTimeout(a); }; }, [scene]);
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
   useEffect(() => {
     const c = cv.current; if (!scene || !c) return;
-    const L = lay(scene), W = fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+    const L = lay(scene), W = /[?&]land=only/.test(location.hash) ? [] : fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot));
     let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
     const clock = () => fixed != null ? fixed : still ? 0 : (performance.now() - t0) / 1000;
@@ -64,6 +70,10 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     const ro = new ResizeObserver(size); ro.observe(c); size(); wake(); document.addEventListener('visibilitychange', wake);
     // (the outlines of the animals that stand arrive a moment after the ground; until then those animals are drawn in code)
     let gone = false, cuts = -1; loadCuts(scene.cast).then(n => { if (gone) return; cuts = n; frame(); });
+    landRef.current = () => mood(L, clock())?.act.say || null;
+    nowRef.current = name => { const w = W.find(q => q.c.name === name), p = w && w.minds ? pose(w, clock()) : null; if (!p) return null; const whom = p.whom && scene.cast.find(q => q.name === p.whom), tie = whom && (scene.ties || []).find(q => (q[0] === name && q[1] === whom.name) || (q[1] === name && q[0] === whom.name));
+      const rel = !tie ? '' : tie[0] === name ? (tie[2] ? ', which it ate' : ', which it probably ate') : (tie[2] ? ', which ate its kind' : ', which probably ate its kind');
+      return whom && p.doing === 'watch' ? 'watching ' + whom.name + rel + '.' : whom && p.doing === 'room' ? 'giving ' + whom.name + rel + (rel ? ',' : '') + ' some room.' : p.doing === 'walk' ? 'walking to a new spot.' : 'standing, looking about.'; };
     // a tap: the nearest animal within reach, else a tree or a log, else the ground under it
     const ground = (id: string) => scene.ground.find(g => g.id === id) || null;
     tapRef.current = (sx, sy) => { const [x, y] = toScene(view, sx, sy), t = clock(); let best: Cast | null = null, bd = Infinity;
@@ -96,7 +106,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
       ready: () => drawn > 0 && whole && cuts >= 0, whole: () => whole, cuts: () => cuts, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
-      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
+      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, doing: p.doing || null, whom: p.whom || null, gait: p.gait || 0, a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
       seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, trees: () => L.trees.map(tr => [tr.x, tr.y]), pixels: (x: number, y: number, w: number, h: number) => { const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       hash: () => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
@@ -126,6 +136,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     <footer className="dio-foot">
       <div className="dio-scale" aria-label={'Scale: this bar is ' + bar.m + ' metres. ' + (scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.m} m</span><span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>
         <span className="dio-zoom"><button onClick={() => zoomRef.current(1 / 1.6)} aria-label="Move further away">−</button><button onClick={() => zoomRef.current(1.6)} aria-label="Come closer">+</button></span></div>
+      {landSay && <p className="dio-land" aria-live="off">{landSay}</p>}
       <p className="dio-cap">{scene.caption} <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
     </footer>
     {pick && pick.kind === 'animal' && <aside className="dio-card" aria-live="polite">
@@ -133,6 +144,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       <h2>{pick.c.name}</h2>
       <p>{pick.c.says}</p>
       <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (pick.c.len_m + ' m')}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
+      {now && <p className="dio-now" aria-live="off"><b>Right now:</b> {now} <span>It chooses for itself, step by step, from who ate whom here. The moment is imagined.</span></p>}
       {pick.c.card && <p className="dio-its"><a href={'#/globe3d/' + scene.t + '?open=life:' + pick.c.card}>Its whole card →</a></p>}
       <p className="dio-how"><Badge s="documented" /> Its fossils are found in these rocks.</p>
       {pick.c.from && dec(pick.c.from) && <p className="dio-how"><Badge s={dec(pick.c.from).status} /> {dec(pick.c.from).says} {dec(pick.c.from).why}</p>}

@@ -89,7 +89,9 @@ const beads = (p: Plan) => { let f = FINE.get(p); if (!f) { f = fine(p.spine, 4)
 // then it is filled with the animal's tone, lighter along the back, with short strokes of a lighter and a darker tone, and a line of
 // the one bright colour along the top of the head, neck and shoulders, fading out along the back. The outlines all face left; one that walks to the
 // right is turned over.
-export interface Cut { w: number; h: number; x0: number; x1: number; y0: number; y1: number; body: HTMLCanvasElement; dark: HTMLCanvasElement }
+export interface Cut { w: number; h: number; x0: number; x1: number; y0: number; y1: number; body: HTMLCanvasElement; dark: HTMLCanvasElement; legs: Leg[]; trunk: [HTMLCanvasElement, HTMLCanvasElement] | null; posed: [HTMLCanvasElement, HTMLCanvasElement] | null }
+// one leg of an outline: its own picture (body tone and dark), and the joint it swings from
+export interface Leg { px: number; py: number; body: HTMLCanvasElement; dark: HTMLCanvasElement }
 const CUTS = new Map<string, Cut>(), WADE = 0.15;   // (how much of a wader's height is under the water)
 const stands = (p: Plan) => p.kind === 'walk' || p.kind === 'wade';
 export const cutOf = (c: { sil?: string | null; plan?: string; zone: string }): Cut | null => (c.sil && stands(planOf(c)) && CUTS.get(c.sil)) || null;
@@ -113,8 +115,24 @@ function makeCut(img: HTMLImageElement, tone: string, seed: number): Cut | null 
   const rim = mk(), r = rim.getContext('2d')!; r.drawImage(img, 0, 0); r.globalCompositeOperation = 'destination-out'; r.drawImage(img, 0, Math.max(4, Math.min(10, 0.2 * ink / (x1 - x0 + 1)))); r.globalCompositeOperation = 'source-in';   // (a fifth of the body's average depth)
   const ga = r.createLinearGradient(x0, 0, x1, 0); ga.addColorStop(0, ACCENT); ga.addColorStop(0.36, ACCENT); ga.addColorStop(0.62, 'rgba(242,84,45,0)'); r.fillStyle = ga; r.fillRect(0, 0, w, h);
   b.drawImage(rim, 0, 0);
-  return { w, h, x0, x1, y0, y1, body, dark };
+  // Its legs: below the lowest row that is mostly body, each piece of ink that reaches the ground. Each becomes a picture of its own that swings
+  // from its top as the animal walks; standing, the outline is the artist's, untouched. (An outline whose legs cannot be told apart keeps them still.)
+  const legs: Leg[] = [], H = y1 - y0 + 1, ink1 = (x: number, y: number) => px[(y * w + x) * 4 + 3] > 100; let hip = y1; while (hip > y0) { let n = 0; for (let x = x0; x <= x1; x++) if (ink1(x, hip)) n++; if (n > 0.34 * (x1 - x0)) break; hip--; }
+  if (y1 - hip > 0.12 * H) { const seen = new Uint8Array(w * h);
+    for (let x = x0; x <= x1; x++) for (let y = y1; y > y1 - 0.14 * H; y--) { if (!ink1(x, y) || seen[y * w + x]) continue; const st = [[x, y]], own: number[] = []; let top = y, sx = 0, n = 0; seen[y * w + x] = 1;
+      while (st.length) { const [a, q] = st.pop()!; own.push(q * w + a); if (q < top) top = q; if (q <= hip + 3) { sx += a; n++; } for (const [i, j] of [[a + 1, q], [a - 1, q], [a, q + 1], [a, q - 1]]) if (i >= 0 && i < w && j > hip && j < h && !seen[j * w + i] && ink1(i, j)) { seen[j * w + i] = 1; st.push([i, j]); } }
+      if (own.length < 30 || !n || top > hip + 3) continue; const cut = (from: HTMLCanvasElement) => { const cv = mk(), k = cv.getContext('2d')!, m = k.createImageData(w, h); for (const o of own) m.data[o * 4 + 3] = px[o * 4 + 3];
+        k.putImageData(m, 0, 0); k.globalCompositeOperation = 'source-in'; k.drawImage(from, 0, 0); return cv; };
+      legs.push({ px: sx / n, py: hip, body: cut(body), dark: cut(dark) }); } }
+  const good = legs.length >= 2 && legs.length <= 4, without = (from: HTMLCanvasElement, of: 'body' | 'dark') => { const cv = mk(), k = cv.getContext('2d')!; k.drawImage(from, 0, 0); k.globalCompositeOperation = 'destination-out'; for (const l of legs) k.drawImage(l[of], 0, 0); return cv; };
+  return { w, h, x0, x1, y0, y1, body, dark, legs: good ? legs : [], trunk: good ? [without(body, 'body'), without(dark, 'dark')] : null, posed: good ? [mk(), mk()] : null };
 }
+// The outline in mid step: each leg swung from its joint, opposite ones in turn, a foot lifted a little as it comes forward (the outlines face left).
+const inStep = (cut: Cut, phase: number, gait: number): [HTMLCanvasElement, HTMLCanvasElement] => { if (!cut.trunk || !cut.posed || gait < 0.02) return [cut.body, cut.dark];
+  const n = cut.legs.length; [0, 1].forEach(k => { const cv = cut.posed![k], c = cv.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cut.w, cut.h);
+    cut.legs.forEach((l, i) => { const a = (phase + (n === 4 ? [0, 0.5, 0.25, 0.75][i] : n === 3 ? [0, 0.35, 0.65][i] : i * 0.5)) * 6.2832, s = Math.sin(a) * 0.24 * gait, up = Math.max(0, Math.cos(a)) * 0.035 * (cut.y1 - cut.y0) * gait;
+      c.setTransform(1, 0, 0, 1, 0, 0); c.translate(l.px, l.py - up); c.rotate(s); c.translate(-l.px, -l.py + 2); c.drawImage(k ? l.dark : l.body, 0, 0); });
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cut.trunk![k], 0, 0); }); return cut.posed; };
 // Make ready the outlines of a scene's animals that stand (the others are drawn in code). The answer is how many are ready.
 export function loadCuts(cast: { sil?: string | null; plan?: string; tone?: string; zone: string }[]): Promise<number> {
   return Promise.all(cast.map((c, i) => { const key = c.sil, plan = planOf(c); if (!key || !stands(plan)) return Promise.resolve(false); if (CUTS.has(key)) return Promise.resolve(true);
@@ -135,14 +153,15 @@ const SEEN = { a: 0.3 };
 export const seenThrough = (a?: number) => { if (a != null) SEEN.a = a; return SEEN.a; };
 function cutout(p: Plan, f: Fig) {
   const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), ys = k * UP, S = f.len * f.ppm, bob = Math.abs(Math.sin(f.phase * 6.2832)) * 0.006 * S, rock = Math.sin(f.phase * 6.2832) * 0.012 * (xs < 0 ? -1 : 1);
+  const [body, dark] = inStep(cut, f.phase, f.gait || 0);
   c.save(); c.translate(f.sx, f.sy);
   // (a wader's legs and the low end of its tail are under the water: they are seen through it, faint, as the fish are, so the
   // animal keeps its whole shape; Spinosaurus's deep tail read as a thin one when the water simply cut it off)
-  if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(cut.body, -mid, -feet); c.restore(); }
+  if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(body, -mid, -feet); c.restore(); }
   if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (above the water it is drawn whole)
   c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
-  if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(cut.dark, -mid + ox / xs, -feet + oy / ys); c.globalAlpha = 1; }   // a thin dark line round it
-  c.drawImage(cut.body, -mid, -feet); c.restore();
+  if (S > 26) { c.globalAlpha = 0.55; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys); c.globalAlpha = 1; }   // a thin dark line round it
+  c.drawImage(body, -mid, -feet); c.restore();
   if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
     c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
     c.strokeStyle = 'rgba(223,233,232,' + (0.55 + 0.25 * q).toFixed(3) + ')'; c.lineWidth = 1.3; c.beginPath();
@@ -159,7 +178,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null }
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null }
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {

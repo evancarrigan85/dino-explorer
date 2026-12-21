@@ -2300,6 +2300,17 @@ srv.listen(0, '127.0.0.1', async () => {
           return Object.entries(out).map(([name, o]) => [name, +(o.rest / o.n).toFixed(2), o.slid, +o.fast.toFixed(2)]); });
         ok(dev + ': each dinosaur of the diorama walks, stands a while and walks on: standing between a fifth and a half of the time, still while it stands, never faster than 3 m a second',
           r.length === 5 && r.every(x => x[1] >= 0.2 && x[1] <= 0.5 && x[2] === 0 && x[3] > 0.2 && x[3] <= 3), JSON.stringify(r)); }
+      // the walkers decide for themselves (behave.ts; Evan, 21 Dec 2026: “believable behaviors” from “our systems and relations matrix”): the same moment is
+      // the same state however it is reached; two never touch; the ones whose place is in the first view stay in it; each watches or gives room, and an
+      // animal minds what ate it most of all; nothing it does is a chase
+      { const r = await p.evaluate(() => { const D = window.__diorama, key = t => JSON.stringify(D.cast(t).map(a => [a.name, a.x, a.y, a.h, a.doing, a.whom])), a = key(33.3); key(480); const again = key(33.3) === a, does = {}, who = {}; let gap = 9, chase = 0, prev = null;
+          for (let t = 0; t <= 600; t += 0.5) { const c = D.cast(t).filter(q => q.doing); c.forEach((q, i) => { (does[q.name] ||= new Set()).add(q.doing); if (q.doing === 'watch' && prev && Math.hypot(q.x - prev[i].x, q.y - prev[i].y) > 1e-6 && prev[i].doing === 'watch') chase++; if (q.whom) { const k = who[q.name] ||= {}; k[q.whom] = (k[q.whom] || 0) + 1; }
+            c.forEach((o, j) => { if (j > i) gap = Math.min(gap, Math.hypot(q.x - o.x, q.y - o.y) / ((q.len + o.len) / 2)); }); }); prev = c; }
+          return { again, gap: +gap.toFixed(2), chase, kinds: [...new Set(Object.values(does).flatMap(s => [...s]))].sort(), who }; }), ties = D.find(d => d.id === 'kemkem').ties;
+        ok(dev + ': the walking animals of the diorama decide for themselves, the same way every time: they walk, stand, watch and give room, never touch and never walk at what they watch; Rebbachisaurus minds Carcharodontosaurus, which probably ate it, more than any other',
+          r.again && r.gap > 1 && r.chase === 0 && r.kinds.join() === 'room,stand,walk,watch' && ties.some(t => t[0] === 'Carcharodontosaurus' && t[1] === 'Rebbachisaurus') && Object.entries(r.who.Rebbachisaurus || {}).sort((a, b) => b[1] - a[1])[0][0] === 'Carcharodontosaurus', JSON.stringify(r)); }
+      if (mob) { const out = await p.evaluate(() => { const D = window.__diorama; D.set(0); const v = D.view(), on = a => a.gx > 0 && a.gx < v.w && a.gy > 0 && a.gy < v.h, names = D.cast(0).filter(a => a.doing && on(a)).map(a => a.name), left = new Set(); for (let t = 0; t <= 600; t += 2) for (const a of D.cast(t)) if (a.doing && names.includes(a.name) && !on(a)) left.add(a.name + ' at ' + t); return { names, left: [...left].slice(0, 6) }; });
+        ok(dev + ': the walkers a reader first sees stay in the first view for ten minutes', out.names.length >= 3 && !out.left.length, JSON.stringify(out)); }
       // the same clock gives the same picture, another time another one
       { const h = await p.evaluate(() => { const D = window.__diorama; D.set(12.5); const a = D.hash(); D.set(40); const b = D.hash(); D.set(12.5); const c = D.hash(); return { a, b, c }; });
         ok(dev + ': the diorama at the same clock time is the same picture, pixel for pixel, and at another time another', h.a === h.c && h.a !== h.b, JSON.stringify(h)); }

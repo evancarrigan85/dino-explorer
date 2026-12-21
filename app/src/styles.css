@@ -1357,6 +1357,8 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 
 /* the ways from the view from above and the painting to the place's story, and on to an animal's card */
 .dio-story { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; color: #f3d79c; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); text-underline-offset: 3px; }
+.dio-land { margin: 0 0 6px; font: italic 17px/1.35 Georgia, 'Times New Roman', serif; color: #fff4dc; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+.dio-now { margin: 8px 0 0; } .dio-now span { display: block; font-size: 13px; opacity: .78; }
 .dio-its a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #f3d79c; }
 .panel .sv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-underline-offset: 3px; }
 @media (max-width: 760px) { .dio-head { right: 0; max-width: none; padding-bottom: 30px; background: linear-gradient(180deg, rgba(20, 17, 13, 0.86), rgba(20, 17, 13, 0.72) 62%, rgba(20, 17, 13, 0)); } }   /* (over pale sand, as when it opens on a bank animal, the words had been lost) */
