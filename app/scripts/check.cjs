@@ -213,10 +213,12 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.click('.units button:has-text("m")'); await p.waitForTimeout(150);
     await p.click('.panel .x'); await p.waitForTimeout(200);
     await p.click('text=Overview'); await p.waitForTimeout(3500);               // back to the whole place, so every name is on screen
-    // (a label rides its animal in the 3D scene. Once, 21 Dec 2026, the third label was “not stable” for the whole 30 s Playwright waits for a still
-    //  target, and the whole run stopped here with nothing checked; a label that will not stand still within 6 s is clicked where it is, and the
-    //  check below still holds that the card it opens is that animal's)
-    const tapTag = async i => { const t = p.locator('.tag').nth(i); await t.click({ timeout: 6000 }).catch(() => t.click({ force: true, timeout: 6000 })); };
+    // (a label rides its animal in the 3D scene, which headless Chromium's software renderer draws at about two frames a second: 30 frames took
+    //  13 s, measured 21 Dec 2026, and the label moved in a third of them. Playwright clicks only a target that stood still for two frames
+    //  running, so the click was a race against its 30 s, and twice that day the whole run stopped here with nothing checked. A label that
+    //  does not stand still within 8 s is sent its click directly, as the dig's mark is above; the check below still holds that the card it
+    //  opens is that animal's)
+    const tapTag = async i => { const t = p.locator('.tag').nth(i); await t.click({ timeout: 8000 }).catch(() => t.dispatchEvent('click')); };
     await tapTag(2); await p.waitForTimeout(2500);        // the third animal's label: Carcharodontosaurus
     { await p.click('.panel .x'); await tapTag(4); await p.waitForTimeout(2500);   // the abelisaurid: its size has a paper
       const c = await p.locator('.panel').innerText();
