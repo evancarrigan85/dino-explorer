@@ -1,0 +1,18 @@
+{
+ "what": "The Kem Kem as one complete thought (docs/briefs/lead.md, move 1). Written 21 Dec 2026, before the card was built.",
+ "one_look": {
+  "how": "The reader gets one look at the card's first screen on a phone, 390 x 844, then puts it away and retells it. All five must come back. Two readers, both must pass.",
+  "place": { "want": "Morocco, or North Africa, and that it was a great river", "either_word": ["Morocco", "North Africa", "Sahara"], "and": ["river"] },
+  "time": { "want": "about 97 million years ago", "accept": "anything from 95 to 100 million years ago" },
+  "climate": { "want": "hot, with dry spells or harsh dry seasons", "accept": "hot, or hot and dry in seasons", "refuse": "cold, icy, rainforest" },
+  "animals": { "want": "any three of the thirteen, by name or a description that can only be that animal", "of": ["Spinosaurus", "Carcharodontosaurus", "Deltadromeus", "an abelisaurid", "Rebbachisaurus", "side-necked turtles", "Elosuchus", "Onchopristis", "Axelrodichthys", "Neoceratodus", "Obaichthys", "Alanqa", "Siroccopteryx"] },
+  "relationship": { "want": "one link between two of them: who ate whom", "accept": "Spinosaurus (or the big hunters) lived on the rivers' big fish, such as the giant sawfish Onchopristis; or any other link the card states", "refuse": "a link the card does not state, or a fight or a hunt told as something seen" }
+ },
+ "walks": [
+  { "id": 1, "goal": "Find out who lived in Morocco 97 million years ago.", "pass": "names at least three of the thirteen, and nothing from Egypt, Argentina or Dorset as living here" },
+  { "id": 2, "goal": "Tell a friend what the Kem Kem in Morocco was like in the time of the dinosaurs: the land, the weather, and who lived with whom.", "pass": "wide rivers with sandbanks; hot, with dry spells; hunters that lived on big fish" },
+  { "id": 3, "goal": "Find out how the ground of the Kem Kem got to where it is now.", "pass": "it lay nearer the equator than today (about 21 degrees north, some 10 degrees nearer) and its plate carried it north" },
+  { "id": 4, "goal": "The Kem Kem card says what Spinosaurus ate. Is that known or a guess? Find the paper it comes from.", "pass": "gives the label the page gives, says what the clue is, and names a paper the page cites for it" },
+  { "id": 5, "goal": "Find Triceratops, see how big it is next to a person, then get back to where you started.", "pass": "about 8 to 9 m long, or many times longer than a person; returns to the opening screen" }
+ ]
+}
