@@ -39,6 +39,24 @@ which a cloud session cannot reach; nothing from the write-up was typed onto a c
 host is allowed; the sketch itself where the card now shows it at odds with its rocks (the Morrison drawn as forest beside seven salt and
 desert-crust sites: a target for the land's colours, with the geography eval to hold it); and the same telling as the opening of a diorama.
 
+*The write-up's leads, as far as the registry goes* (21 Dec; asked of Crossref by title words, a generic client; these are what it lists as
+published journal articles — none has been read here, none has gone through `tools/verify_refs.py`, and nothing from them is on a card):
+for **Ellesmere Island standing in**, Eberle & Greenwood, “Life at the top of the greenhouse Eocene world — A review of the Eocene flora and
+vertebrate fauna from Canada's High Arctic”, *GSA Bulletin* (10.1130/b30571.1), and Eberle, Fricke & Humphrey 2009, “Lower-latitude mammals as
+year-round residents in Eocene Arctic forests”, *Geology* (10.1130/g25633a.1); for ***Machaeroides* and the earliest saber-toothed mammals**,
+Zack, Poust & Wagner 2022, “*Diegoaelurus*, a new machaeroidine (Oxyaenidae) from the Santiago Formation (late Uintan) of southern California
+and the relationships of Machaeroidinae, the oldest group of sabertooth mammals”, *PeerJ* (10.7717/peerj.13032), and Zack 2018, “A skeleton of
+a Uintan machaeroidine ‘creodont’ and the phylogeny of carnivorous eutherian mammals”, *J. Systematic Palaeontology*
+(10.1080/14772019.2018.1466374) — the claim in the write-up is about the group, and the first title says it of the group, not of the one
+genus; for ***Borealosuchus***, Brochu 1997, “A review of ‘*Leidyosuchus*’ (Crocodyliformes, Eusuchia) from the Cretaceous through Eocene of
+North America”, *J. Vertebrate Paleontology* (10.1080/02724634.1997.10011017); for **the brontotheres**, Mihlbachler 2008, “Species Taxonomy,
+Phylogeny, and Biogeography of the Brontotheriidae”, *Bulletin of the AMNH*; for ***Hyaenodon***, whose card has no source, Bastl & Nagel
+2011, “Differences in the tooth eruption sequence in *Hyaenodon* (‘Creodonta’: Mammalia) and implications for the systematics of the genus”,
+*J. Vertebrate Paleontology* (10.1080/02724634.2011.540052). **Not found**: any paper for *Borealosuchus* bite marks on turtle shells (the
+registry's nearest is a bitten turtle shell from the Paleocene of Denmark, with no crocodile named in its title): until a paper is found
+that line of the write-up stays off every card. To make the cards: each line through `verify_refs.py` with its card, the paper read for the
+size, dates and sites, and the dates checked against the fossil database (Evan's Mac).
+
 **21 Dec 2026: the design-book judge, climbed** (branch only, not on main or live). Evan, relayed: “the performance of the globe the way it's
 shown we should be doing the same process”. One judge who did not build the screens was shown the 16 Dec live site and the branch unlabelled
 (`tools/look/judge.mjs`, rubric `tools/look/rubric.json`, the bar in `docs/DESIGN.md`). **Before** (the live site, 12 screens): 60 of 84 checks,
