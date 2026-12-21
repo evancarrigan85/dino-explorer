@@ -1,10 +1,19 @@
-// Checks on the built app (app/dist), served over http as it will be: node app/scripts/check.cjs  (after npm run build)
+// Checks on the built app (app/dist), served over http as it will be: node app/scripts/check.cjs [--only place,diorama] [--list]  (after npm run build)
 // Exits 1 on any failure. Uses the Playwright installed at the repository root.
 const { chromium } = require('../../node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'dist');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
 let pass = 0, fail = 0;
+// Named blocks: --only place,diorama runs just those; --list names them all; no option runs everything (each block says how long it took).
+// A block is an “if (run('name'))” at the top level below; the names are read from this file, so the list cannot fall behind.
+const BLOCKS = [...fs.readFileSync(__filename, 'utf8').matchAll(/^  if \(run\('([\w-]+)'\)\)/gm)].map(m => m[1]);
+const ONLY = (() => { const i = process.argv.indexOf('--only'); return i < 0 ? null : (process.argv[i + 1] || '').split(',').filter(Boolean); })();
+if (process.argv.includes('--list')) { console.log(BLOCKS.join('\n')); process.exit(0); }
+if (ONLY && (!ONLY.length || ONLY.some(k => !BLOCKS.includes(k)))) { console.error('no such block: ' + (ONLY.filter(k => !BLOCKS.includes(k)).join(', ') || '(none given)') + '. The blocks: ' + BLOCKS.join(', ')); process.exit(2); }
+let block = null;
+const lap = next => { if (block) console.log('  ' + block.k + ': ' + (pass - block.pass) + ' passed, ' + (fail - block.fail) + ' failed, ' + Math.round((Date.now() - block.at) / 1000) + ' s'); block = next && { k: next, at: Date.now(), pass, fail }; };
+const run = k => { if (ONLY && !ONLY.includes(k)) return false; lap(k); return true; };
 const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; console.log('  FAIL', name, extra); } };
 // a moment of the living globe, reached as a reader reaches it: “Take me to…”, whose first offers are the moments (Evan, 15 Dec 2026: “Fix the time
 // controls”; they left the time panel, and beside the title only on a tall wide screen)
@@ -35,7 +44,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
 srv.listen(0, '127.0.0.1', async () => {
   const url = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch({ args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
-  for (const [dev, vp, mob] of [['desktop', { width: 1400, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
+  if (run('site')) for (const [dev, vp, mob] of [['desktop', { width: 1400, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const p = await b.newPage({ viewport: vp, isMobile: mob, hasTouch: mob }); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(url + '#/at/97'); await p.waitForTimeout(3500);   // the drawn globe (an empty address opens the living globe: checked below)
@@ -255,7 +264,7 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.close();
   }
   // the great events, painted: every one with its own words, what the painting gets wrong, and its papers
-  { const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  if (run('events')) { const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(url + '#/events'); await p.waitForTimeout(1200);
     const n = await p.locator('.ev').count(), groups = await p.locator('.events h2').count();
     const ev = require('../src/content/events.json'), art = require('../src/content/art.json'), evArt = art.filter(a => a.kind === 'event' && !/^event:period-/.test(a.id)), isPer = e => e.kind === 'period';
@@ -291,14 +300,14 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('events: the arrows step through the beats; after the last, the whole painting rests with its numbered marks and its label', new RegExp(ast.beats.length + '\\s*of\\s*' + ast.beats.length, 'i').test(c3) && await p.locator('.plate-mark').count() === ast.beats.length && await p.locator('.plate-frame.done .plate-label').isVisible() && await p.locator('.plate-move').getAttribute('data-z') === '1');
     ok('events: no errors', errs.length === 0, errs.join(' | ')); await p.close(); }
   // the app writes sizes exactly as the data module does (tools/source/data_sites.js sizeText), in both units
-  { const { SITE_SCENES, sizeText } = require('../../tools/source/data_sites.js');
+  if (run('sizes')) { const { SITE_SCENES, sizeText } = require('../../tools/source/data_sites.js');
     const p = await b.newPage(); await p.goto(url + '#/site/kemkem'); await p.waitForTimeout(800);
     const want = SITE_SCENES[0].cast.flatMap(c => [sizeText(c, 'metric'), sizeText(c, 'imperial')]);
     ok('sizes: every animal has a size, and the app and the old page agree on its words (metric and imperial)', SITE_SCENES.every(s => s.cast.every(c => c.len > 0 && c.sz)) && want.every(w => w && !/not known/.test(w)));
     await p.close(); }
   // motion on, as most readers have it: the living globe turns slowly by itself, and its loop runs at most once a screen refresh (8 Dec 2026: a
   // frame that asked twice for the next one doubled them at every refresh, and the first load froze on Evan's phone)
-  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
+  if (run('turn')) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
     await p.goto(url + '#/globe3d/66');
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready(), null, { timeout: 240000 }).then(() => true, () => false);
     await p.waitForTimeout(2000); const a = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, s0 = Date.now();
@@ -314,15 +323,15 @@ srv.listen(0, '127.0.0.1', async () => {
       ok('motion on: the slow turn goes by the time passed, never faster than about 2° a second', d > 0 && d <= 1.25 * 0.35 * 2 * Math.PI / 60 * sec, JSON.stringify({ deg: +(d * 180 / Math.PI).toFixed(3), sec })); }
     await ctx.close(); }
   // reduced motion: no fly-in, and the clock stays still
-  { const ctx = await b.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+  if (run('less-motion')) { const ctx = await b.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     await p.goto(url + '#/site/kemkem'); await p.waitForTimeout(2500);
     const a = await p.screenshot(); await p.waitForTimeout(1200); const c = await p.screenshot();
     ok('reduced motion: the scene holds still', Buffer.compare(a, c) === 0); await ctx.close(); }
-  { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+  if (run('deck')) { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     await p.goto(url + '#/events/cretaceous'); await p.waitForTimeout(1200);
     ok('reduced motion: a painting opens at rest, its beats as numbered marks beside its label', await p.locator('.plate.still .plate-frame.done').count() === 1 && await p.locator('.plate-mark').count() === require('../src/content/events.json').find(e => e.id === 'cretaceous').beats.length && await p.locator('.plate-cap').count() === 0);
     await ctx.close(); }
-  { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), hint = {};   // the periods as panoramas
+  if (run('panoramas')) { const ctx = await b.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), hint = {};   // the periods as panoramas
     for (const [id, want] of [['devonian', 'to the left'], ['permian', 'to the right'], ['triassic', 'both ways']]) {
       await p.goto(url + '#/events/period-' + id); await p.reload(); await p.waitForTimeout(1200);
       hint[id] = (await p.locator('.plate-hint').innerText().catch(() => '')).includes(want) && await p.locator('.plate-frame.pano').count() === 1 && await p.locator('.plate-mini .win').count() === 1; }
@@ -342,7 +351,7 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('periods: “Widen” shows the whole panorama at once', await p.locator('.plate-frame.wide').count() === 1 && await p.locator('.plate.has-wide').count() === 1);
     await ctx.close(); }
   // the living globe (Globe3D.tsx, a pilot): this atlas's own evidence in three.js, at any moment from 540 million years ago
-  for (const [dev, vp, mob] of [['desktop', { width: 1000, height: 640 }, false], ['phone', { width: 390, height: 844 }, true]]) {
+  if (run('globe')) for (const [dev, vp, mob] of [['desktop', { width: 1000, height: 640 }, false], ['phone', { width: 390, height: 844 }, true]]) {
     const ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(url);   // the standard view: an empty address opens the living globe
@@ -2026,7 +2035,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // systems”): the same moment and view is the same picture whatever came before it. A fresh page, and a page that has been to other moments,
   // opened a card and come back: the globe's frame identical to the pixel (hash()), the same names shown and named, and the same words: the line
   // under the period and everything its card says (“The Earth, then”, templates filled from the data: then())
-  { const look = async (p, t) => { await p.evaluate(t => { location.hash = '#/globe3d/' + t; }, t);
+  if (run('same-picture')) { const look = async (p, t) => { await p.evaluate(t => { location.hash = '#/globe3d/' + t; }, t);
       await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t, t, { timeout: 240000 }).catch(() => {});
       await p.waitForTimeout(800); await p.waitForFunction(() => window.__globe3d.ready() && !!(window.__globe3d.then().you || {}).shown, null, { timeout: 240000 }).catch(() => {});
       return p.evaluate(() => { const g = window.__globe3d; g.view(25, 0, g.fitDist()); g.bench(2); const m = g.marks(), th = g.then();
@@ -2045,7 +2054,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // still read what this is and what to try first: at Today the line itself says to drag the timeline, and the pill above the time panel says
   // what this is and to tap; on a link shared at another moment the pill says both. A phone's header holds the title, the period and that one
   // line (three lines' room at most), above the Earth; a link that opens with north turned shows the compass under the header, off the line
-  { const first = async hash => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(url + hash);
+  if (run('first-screen')) { const first = async hash => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(url + hash);
       await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && !!document.querySelector('.g3-lede'), null, { timeout: 240000 }).catch(() => {});
       // (a link's own turn of north is applied once the first moment is built, and the compass fades in)
       await p.waitForFunction(h => !/[?&]v=/.test(h) || (window.__globe3d.hand().compass.shown && +getComputedStyle(document.querySelector('.g3-compass')).opacity > 0.9), hash, { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(600);
@@ -2075,7 +2084,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // “Step into it” from the living globe: the globe turns to the Kem Kem where it lay 97 million years ago and comes down close over it, then the
   // site's painting takes over with no second opening (readers who ask for less motion go straight there, the link's own address)
   // (it opens with less motion, so the globe does not spin in the software drawing of a headless browser, then allows motion for the tap)
-  { const ctx = await b.newContext({ viewport: { width: 1000, height: 640 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
+  if (run('step-in')) { const ctx = await b.newContext({ viewport: { width: 1000, height: 640 }, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(url + '#/globe3d/97');
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
@@ -2109,7 +2118,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // THE WAY INTO THE DIORAMA FROM THE GLOBE (Evan, 20 Dec 2026: “for the view of the globe, where you're like zooming in, and then you can like
   // look to see a bird's eye view of the ages”): close over a place that has a diorama the globe offers the view from above, and not from far
   // off, over another place or at another time; “Take me to…” finds it; the offer opens it and its Back returns to the same moment
-  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
+  if (run('diorama-door')) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }); const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(url + '#/globe3d/97');
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
@@ -2146,7 +2155,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // it opens close, on animals big enough to read; the animals that stand are artists' outlines, each credited on its card; every animal on
   // its own ground at every time, and a walker stands a while between walks; the same clock gives the same picture; a tap says what a thing
   // is and how sure it is; a hand can reach all of it on a phone; readers who ask for less motion get a still picture.
-  { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), S = require('../src/content/sites.json'), bad = [];
+  if (run('diorama')) { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), S = require('../src/content/sites.json'), bad = [];
     for (const d of D) { const site = S.find(x => x.id === d.site), dec = d.decisions || {};
       if (!site) { bad.push(d.id + ': no such site'); continue; }
       for (const g of d.ground) if (!dec[g.from] || !/^(documented|inferred|imagined)$/.test(dec[g.from].status)) bad.push(d.id + ': ' + g.id + ' rests on no decision');
@@ -2303,7 +2312,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // digs of the Paleobiology Database, or its card's own sites), what it ate and what ate it (the food webs: each link “evidence found” or
   // “likely”) and how far the plates have carried its sites; a food web opens as a picture, with the same in words. Every name and number on the
   // screen is worked out again here from the data, and one dig count is counted again from the dig tiles themselves.
-  { const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), LIFE = J('life.json'), TG = J('together.json'), WEBS = J('foodwebs.json'), byId = new Map(LIFE.map(x => [x.id, x]));
+  if (run('together')) { const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), LIFE = J('life.json'), TG = J('together.json'), WEBS = J('foodwebs.json'), byId = new Map(LIFE.map(x => [x.id, x]));
     const sp = s => String(s || '').replace(/\s+/g, ' ').trim(), REPO = path.join(__dirname, '..', '..');
     const word = digs => digs ? (digs === 1 ? 'in one dig' : 'in ' + digs.toLocaleString('en') + ' digs') : 'same fossil site';
     const rowsOf = id => (TG.with[id] || []).map(([o, digs]) => ({ n: byId.get(o).n, word: word(digs) }));
@@ -2449,7 +2458,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // rocks here hold, which fossil sites stand in where they hold nothing, the whole cast of the moment grouped by how each lived, and what
   // joins them. Every animal, distance, group and sentence on the card is worked out again here, from the data and the engine alone: at Hell
   // Creek on both devices, and at a gap in the rocks, a coast the maps draw as sea, a sea and a moment before 540 million years ago.
-  { const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), LIFE = J('life.json'), TG = J('together.json'), WEBS = J('foodwebs.json'), byId = new Map(LIFE.map(x => [x.id, x]));
+  if (run('place')) { const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')), LIFE = J('life.json'), TG = J('together.json'), WEBS = J('foodwebs.json'), byId = new Map(LIFE.map(x => [x.id, x]));
     const REPO = path.join(__dirname, '..', '..'), REACH = [500, 1000, 2000, 4000], MIN = 4, FEW = 3, SPOT = 60, said = [];
     const alive = (x, t) => { const pad = Math.max(0.00005, t * 0.02); return t <= x.t[0] + pad && t >= x.t[1] - pad; };
     const fam = x => !!x.hom || x.g === 'hominin', hunts = x => x.d === 'pred' || x.d === 'carn', dryW = x => x.w === 'l' || x.w === 'f';
@@ -2641,14 +2650,14 @@ srv.listen(0, '127.0.0.1', async () => {
         LIFE.every(x => 'lfsa'.includes(x.w) && x.w.length === 1) && by('l') + by('f') + by('s') + by('a') === LIFE.length && g('tyrannosaurus-rex').w === 'l' && g('spinosaurus').w === 'f' && g('tylosaurus').w === 's' && g('pteranodon').w === 'a'
         && !!gas && gas.d === 'herb' && !/predator|crush bone|50 km/.test(gas.f) && gas.refs.some(r => r.key === 'angst2014'), JSON.stringify({ l: by('l'), f: by('f'), s: by('s'), a: by('a'), gas: gas && [gas.d, gas.f.slice(0, 60)] })); }
   }
-  // THE DESIGN-BOOK JUDGE'S LIST (tools/look/judge.mjs, docs/DESIGN.md; 21 Dec 2026: a judge who did not build it, shown the live site and the
+  // THE DESIGN-BOOK JUDGE'S LIST (docs/DESIGN.md; from 21 Dec 2026 work is judged by tools/look/PROTOCOL.md; a judge who did not build it, shown the live site and the
   // branch unlabelled; each fault it found on the branch is held here). On the globe: Hudson Bay and the Baltic are sea on today's Earth; no
   // symbol stands without its name (a faith's ring, a great work's square, a route's line, a painting's dot at the rim) and no pin hangs off
   // the Earth; nothing is lettered under a phone's card; the tapped ground has a mark that goes with its card; a pin with no outline is a
   // lettered roundel, never an emoji; the moment's line steps aside while its own card is open; the wash of the sea at times has a soft edge,
   // the Ice Age's coast ink lies on the coast as drawn and its plant map's zones shade into each other. In the diorama: the conifer is drawn in
   // strokes, a wader's legs and tail show through the water, a card keeps off the scale bar, and no line of “How sure are we?” repeats another.
-  for (const [dev, vp] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+  if (run('judge-list')) for (const [dev, vp] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     const ctx = await b.newContext({ ...vp, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     const mob = dev === 'phone', own = m => ['place', 'belief', 'work', 'route', 'empire'].includes(m.kind);
     const go = async h => { await p.evaluate(x => { location.hash = x; }, '#/globe3d/' + h); const t = parseFloat(h);
@@ -2836,13 +2845,13 @@ srv.listen(0, '127.0.0.1', async () => {
     await ctx.close();
   }
   // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
-  { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
+  if (run('no-webgl')) { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(2500);
     const n = await p.evaluate(() => ({ text: (document.querySelector('.g3-nogl') || {}).innerText || '', links: [...document.querySelectorAll('.g3-nogl a')].map(a => a.getAttribute('href')) }));
     ok('without WebGL the front door says the living globe cannot be drawn here and offers the classic view and the drawn globe', /cannot draw the living globe/.test(n.text)
       && n.links.includes('../dino-explorer.html') && n.links.includes('#/at/66') && !errs.length, JSON.stringify({ n, errs: errs.slice(0, 2) }));
     await nb.close(); }
-  await b.close(); srv.close();
-  console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
+  lap(null); await b.close(); srv.close();
+  console.log((ONLY ? 'only ' + ONLY.join(', ') + ': ' : '') + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 });

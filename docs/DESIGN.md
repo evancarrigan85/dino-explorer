@@ -1,13 +1,10 @@
 # Design: the bar Before Us is held to, and how it is judged
 
-**Judging changed on 21 Dec 2026:** `tools/look/PROTOCOL.md` replaces `judge.mjs`, `rubric.json` and the share eval described below. The words, dos and don'ts and styles here still stand.
-
 Written 21 Dec 2026. This is the build agents' copy of the **Before Us section of Evan's design book** (a document he keeps for
 every product in his studio; this session could reach it, a later one may not, so the section is copied here). Read it before
 drawing a screen or writing a line a reader sees. `CLAUDE.md` and `docs/ART.md` win where they are stricter; Evan's newest words
 win over everything. `[Evan, date]` marks his own words, which are rules. `[Inferred]` marks a reading of his taste: a proposal
-to confirm, which a judge flags but never fails work on alone. The judge's checks are `tools/look/rubric.json`, run by
-`tools/look/judge.mjs`.
+to confirm, which a judge flags but never fails work on alone. How work is judged is `tools/look/PROTOCOL.md`.
 
 Why it exists (Evan, 21 Dec 2026, of the work his other product's design book had just had): “the performance of the globe the way
 it's shown we should be doing the same process, but also more in depth of animal analysis interesting connections ways to show
@@ -65,8 +62,8 @@ their relationship and how they live together in the world and how the world mov
 | One bar for all of time, scrubbed like a video, with chapters you tap to zoom | A slider that is “not intuitive” | [Evan, 14 and 16 Dec] |
 | A “?” beside each thing it explains | One long page about how it is all made | [Evan, 15 Dec] |
 | Add to what works and arrange it better | Removing a thing people use to make the screen calmer | [Evan, 15 Dec] |
-| Say how each thing is known: found in the rocks, worked out from clues, or imagined | A guess shown like a fact; a colour stated as known | `CLAUDE.md` rule 4 |
-| Name every glow, ring or burst on the map | An unlabelled effect | `CLAUDE.md` rule 5 |
+| Say how each thing is known: found in the rocks, worked out from clues, or imagined | A guess shown like a fact; a colour stated as known | `CLAUDE.md` rule 3 |
+| Name every glow, ring or burst on the map | An unlabelled effect | `CLAUDE.md` rule 6 |
 | Motion from the data and the clock, stopped for readers who ask for less | Anything left to chance | `CLAUDE.md` rule 5 |
 | Credit every borrowed outline where it is shown, and say when it is a relative's | A stretched or uncredited outline; another artist's creature design copied | `CLAUDE.md` rule 10 |
 | In a diorama: short strokes, a few colours, the one bright colour on the animals only | Crude pixel art; a lawn of grass before grass existed | [Evan, 20 Dec]; `content/eras.json` |
@@ -89,7 +86,7 @@ One convention runs through all of them: **colour means found or measured, penci
 - **Deep-Time History Painting** (the period plates and the site paintings; `docs/ART.md`). One real place at one moment, from a
   reconstruction brief whose decisions are documented, inferred or imagined; checked against its evidence before a reader sees
   it. “The high quality, emotive and evocative unified art scene of the dig sites, and fossil locations identified.” [Evan, 1 Dec]
-- **The diorama** (the book's Style E, his pick of 20 Dec; `app/src/Diorama.tsx`, `CLAUDE.md` › The diorama). A fossil site from
+- **The diorama** (the book's Style E, his pick of 20 Dec; `app/src/Diorama.tsx`, `docs/HOW-IT-WORKS.md` › The diorama). A fossil site from
   straight above at true scale. What makes his reference work [Inferred]: two greens and one deep blue carry the whole scene; the
   texture is thousands of short, directional strokes rather than drawn detail; small subjects sit in a lot of open space; the
   only bright colour is on the subjects; there are no outlines on the land, only soft shadows. “Keep the line: crude pixel art
@@ -107,30 +104,20 @@ said the way a person would say it out loud. And: **a sentence never claims more
 | Instead of | Write | Source |
 |---|---|---|
 | 66 MYA; 66 Myr | 66 million years ago | the ready-to-share pass, 16 Dec |
-| There was no ice | The map draws no ice caps | `CLAUDE.md` › The Earth, then |
+| There was no ice | The map draws no ice caps | `docs/HOW-IT-WORKS.md` › The Earth, then |
 | The dinosaurs died out | The dinosaurs other than birds died out | `tools/eyeroll.mjs` |
 | The ancestor of birds | A close cousin, not the ancestor itself | `tools/eyeroll.mjs`; Your ancestor, then |
 | Spinosaurus was grey | Its colours are this picture's: no fossil here keeps a colour | `tools/eyeroll.mjs`; the diorama's cards |
-| Where it lived | Where it is known from: where its fossils were found, not everywhere it lived | `CLAUDE.md`, the range on a card |
-| The plate moved as fast as a fingernail grows | The plate's speed in centimetres a year, from the model | `CLAUDE.md` rule 3 |
+| Where it lived | Where it is known from: where its fossils were found, not everywhere it lived | `docs/HOW-IT-WORKS.md`, the range on a card |
+| The plate moved as fast as a fingernail grows | The plate's speed in centimetres a year, from the model | `CLAUDE.md` rule 2 |
 | 13 m long | Up to about 13 m long: about nine ten-year-olds lying head to toe | You beside them, 17 Dec |
 
 ## How it is judged
 
-A judge that did not build the work is shown fixed screens with no labels and answers pass or fail for each check that applies,
-with one sentence of reason; never a score from 1 to 5. Work reaches Evan only with no fail on his own checks or on the project's
-rules. `[Inferred]` checks are flagged and never block. `node tools/look/judge.mjs` photographs the screens and writes what waits
-for the judge; the judge (a session or a person that did not build the screen) writes its verdicts beside them; `--again` counts
-them. The checks, and how each reads for an atlas, are in `tools/look/rubric.json`:
-
-- From the book: **V1** charm and reason, **V2** craft level, **V3** intention over detail, **W1** concrete, **B1** one brand;
-  for maps and the diorama **V8** accurate enough to use; for the diorama **X3** colour discipline [Inferred].
-- The project's own, which block whatever the judge thinks of the look: **T1** says how sure, **T2** nothing before its time,
-  **T3** every effect named.
-- The 30-second test for an atlas [Inferred]: shown the screen cold, can a new person say what moment and place they are looking
-  at, and one thing they would try next?
-- **Not yet trustworthy.** Evan has marked no Before Us screen pass or fail; the judge's verdicts are advice until it agrees with
-  him on about 20 screens. The measured evals (`look.mjs`, `geo.mjs`, `share.mjs`) stay: they count what a machine can count.
+`tools/look/PROTOCOL.md`: gates by machine on every commit, then a stranger's walk, then a side by side by judges who did not
+build it. It replaced `judge.mjs`, `rubric.json` and the share eval on 21 Dec 2026; their files stay for the record and nothing
+runs them. The rules in `CLAUDE.md` block whatever a judge thinks of the look: say how sure (3), nothing before its time (8),
+every effect named (6). `[Inferred]` readings of Evan's taste are flagged and never block.
 
 ## Still open
 
