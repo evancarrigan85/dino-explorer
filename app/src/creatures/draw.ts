@@ -5,7 +5,8 @@
 // numbers can be checked against a paper. The clock moves it; nothing is chance; `still` holds it.
 export type Pt = [number, number];
 export type Node = [number, number, number];   // x, y (up), radius: shares of the body length
-export interface Look { t: number; still?: boolean; }
+/** the moment: the clock, how much it is walking (0 stands, 1 walks), where in its stride, how far it has come, and how far off its nest lies (shares of its length) */
+export interface Look { t: number; still?: boolean; go?: number; phase?: number; dist?: number; nest?: number; small?: boolean; }
 export interface Sheet {
   id: string; plan: string; len: number;                       // metres, nose to tail
   hip: number;                                                 // hip height, share of the length
@@ -27,7 +28,9 @@ export interface Sheet {
   flipper?: number; flipW?: number; hindflip?: number; fluke?: 'mosasaur' | 'crescent'; fin?: number; dorsal?: number; teeth?: boolean; coils?: number; sweep?: number; bends?: number;
   // the gesture: the back tipped over the hip (down in front, the tail up behind), the head's own tilt, bent knees, wings held out, sitting on a nest;
   // `act`: how far it dips (or lifts) as it looks about
-  bow?: number; tip?: number; squat?: number; spread?: number; nest?: boolean; act?: number; wag?: number;
+  bow?: number; tip?: number; squat?: number; spread?: number; nest?: boolean; act?: number; wag?: number; stride?: number;
+  // the scenes' other animals (cast.ts): a nose horn, horns at the sides, small tusks pointing down, wide cheekbones, a mane, a deeper low head
+  noseHorn?: number; sideHorn?: number; tuskDown?: number; cheekbone?: number; mane?: number; deepHead?: number;
   mood?: 'fierce' | 'curious' | 'calm' | 'cheeky' | 'proud'; gape?: number; step?: number; nod?: number;
 }
 export const hash = (a: number, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };

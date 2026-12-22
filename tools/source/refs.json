@@ -19458,5 +19458,22 @@
 ],
 "first": "",
 "title_expected": "Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius)"
+},
+"vanbijlert2021": {
+"doi": "10.1098/rsos.201441",
+"title": "Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency",
+"journal": "Royal Society Open Science",
+"year": 2021,
+"authors": [
+"van Bijlert",
+"van Soest",
+"Schulp"
+],
+"type": "journal-article",
+"targets": [
+"a:Tyrannosaurus Rex"
+],
+"first": "",
+"title_expected": "Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency"
 }
 }

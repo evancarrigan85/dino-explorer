@@ -1152,3 +1152,4 @@ argot2010 | Argot | 2010 | Morphofunctional analysis of the postcranium of Amphi
 anton2022 | Antón | 2022 | Concealed weapons: A revised reconstruction of the facial anatomy and life appearance of the sabre-toothed cat Homotherium latidens (Felidae, Machairodontinae) | a:Homotherium, a:Saber-toothed Cat (Smilodon) | 10.1016/j.quascirev.2022.107471
 plotnikov2015 | Plotnikov | 2015 | New data on trunk morphology in the woolly mammoth, Mammuthus primigenius (Blumenbach) | a:Woolly Mammoth | 10.1134/s0031030115020070
 workman2011 | Workman | 2011 | Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius) | a:Woolly Mammoth | 10.1016/j.quascirev.2010.08.020
+vanbijlert2021 | van Bijlert | 2021 | Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency | a:Tyrannosaurus Rex | 10.1098/rsos.201441

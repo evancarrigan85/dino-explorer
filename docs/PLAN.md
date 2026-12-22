@@ -5,13 +5,15 @@ One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 **Live:** `main`, released from `claude/studio-5-6` on 22 Dec with Evan’s word (“I want the live update so that it’s posted to the site”): twenty scenes, then the creature library. **Building:** the same branch.
 
 ## Now
-`docs/briefs/lead.md`. Moves 0 and 1 are built, and most of move 3: twenty living scenes, two or more from each era, one tap from the globe. The creature library is under way (`docs/briefs/creatures.md`): 70 animals in ten families, drawn in code, side by side at true size, two taps from the first screen. **Next: more families (amphibians, early reptiles, flyers, fishes, people’s relatives), the drawn animals in food webs and place cards; then finish move 2** (site age ranges, `alive()`, the *Struthiomimus* check, the retelling test).
+`docs/briefs/lead.md`. Moves 0 and 1 are built, and most of move 3: twenty living scenes, two or more from each era, one tap from the globe. The creature library is under way (`docs/briefs/creatures.md`): 70 animals in ten families, drawn in code, side by side at true size, two taps from the first screen. All of them walk, slither or swim, and 53 more walkers now stand in the scenes in place of the outlines. **Next: more families (amphibians, early reptiles, flyers, fishes, people’s relatives), the drawn animals in food webs and place cards; then finish move 2** (site age ranges, `alive()`, the *Struthiomimus* check, the retelling test).
 
 Evan, 21 Dec: use the artwork for inspiration and lookbook, lean into code visualizations. New pictures are drawn in code.
 
 Evan, 21 Dec, after seeing it: “More land variation and build out scenes like this for other sites through the time periods and locations.” So move 3 is no longer one site at his pick: richer ground first, then place after place, each with its own brief, papers and story.
 
 Evan, 21 Dec: “like at least 20 different living scenes”, “that need to be even better than you’ve done”; the land “needs to be its own character”; “easy one tap access to all the nearby live scenes”.
+
+Evan, 22 Dec: all families walk. “It can’t be like a cardboard cutout floating around.” “Really great work people have done figuring out how to do coded animal movement.”
 
 Evan, 22 Dec: “all the outlines of the animals also need to be redone as code … they have to have character … but they also have to be based in science”; “side by side hanging out”; “2 clicks away from the start, to get to the whole family”; “the animals and environments are the star”.
 
@@ -29,7 +31,7 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 
 - The twenty scenes: papers were read as abstracts and registry records, not whole. Sizes marked “about the size of its relatives” are not measured. Held back for thin evidence: Sansan. Left out of their scenes: Stegosaurus and lungfish (Dry Mesa), pareiasaur (Karoo), camel (White Sands), mammoth (La Brea).
 
-- The creature library: papers read as abstracts or search summaries, not whole. Colours, poses and markings are imagined unless a line on the page says how we know. Several members carry one paper only (Kronosaurus, Euoplocephalus, Edmontonia). The Columbian mammoth is left out: no paper checked for its looks. No taste judge has seen the drawings yet.
+- The creature library: papers read as abstracts or search summaries, not whole. Colours, poses and markings are imagined unless a line on the page says how we know. Several members carry one paper only (Kronosaurus, Euoplocephalus, Edmontonia). The Columbian mammoth is left out: no paper checked for its looks. A taste judge has seen the families but not the walk. The scenes’ 53 extra animals follow their kind’s build from general knowledge, with no paper checked for each.
 
 ## Working here
 - Cloud sessions reach Crossref and Zenodo only on the environment named `dino-explorer`; the Default refuses both.

@@ -5,6 +5,7 @@
 // Everything is a function of the scene and the clock: no chance (CLAUDE.md rule 5). Variety comes from `hash`, of an index or a place.
 // Lengths are metres, x east and y north from the middle of the scene; angles are radians, 0 = east, turning towards north.
 
+import { strideM } from '../creatures';
 import { Minds } from './behave';
 import { duneAt } from './lands';
 import type { Act } from './weather';
@@ -195,7 +196,7 @@ export function fit(L: Lay): Walk[] {
 export const pose = (w: Walk, t: number): Pose => w.minds ? w.minds.pose(w.at!, t) : pose0(w, t);
 export function pose0(w: Walk, t: number): Pose {
   if (w.still) return { x: w.cx, y: w.cy, h: w.lie ?? hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true, rest: true };
-  const z = w.c.zone, stride = Math.max(0.6, w.c.len_m * 0.45); let turns = w.t0 + t / w.period, rest = false;
+  const z = w.c.zone, stride = strideM(w.c); let turns = w.t0 + t / w.period, rest = false;
   if (walks(z)) { const n = Math.floor(turns * 2), f = turns * 2 - n, g = Math.min(1, f / WALK); rest = f >= WALK; turns = (n + g * g * (3 - 2 * g)) / 2; }   // (it sets off and stops gently)
   const dirn = hash(w.i, w.c.lives === 'shoal' || w.c.lives === 'flock' ? 0 : w.k, 11) < 0.5 ? 1 : -1, u = turns * TAU * dirn, ex = w.a * Math.cos(u), ey = w.b * Math.sin(u), ct = Math.cos(w.tilt), st = Math.sin(w.tilt);
   const vx = -w.a * Math.sin(u) * dirn, vy = w.b * Math.cos(u) * dirn;

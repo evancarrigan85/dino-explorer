@@ -1050,6 +1050,10 @@ builds, passes the checks and has been looked at.
 
 `content/families/*.json` says who stands with whom, one line about each, and up to three facts with how sure each is and its paper (a key of `refs.json`, matched by `tools/verify_refs.py`). The export stops on an unknown animal or an unverified paper. `own` gives age, size and place to one the atlas has no card for. `FamilyView.tsx` is the page, `#/family/<family>/<animal>`. The ways in: “Animals” beside “Scenes” on the first screen, an animal’s card in a scene, its life card.
 
+They walk (Evan, 22 Dec 2026: “It can’t be like a cardboard cutout floating around”). `gait.ts`: each foot stays planted while the body passes over it, then lifts and swings; two legs half a stride apart, four legs hind-then-front on one side and then the other. Speed follows hip height, set by *T. rex*’s 1.28 m a second (van Bijlert 2021); for the others that is an estimate. A family goes along at one shared speed over passing ground. Snakes slide along their own bends, swimmers beat a tail or row.
+
+In a scene, `cast.ts` says which sheet each animal is drawn from (`DRAWN`; its own sheets start `c-`), and `posed` in `diorama/figures.ts` draws it mid-stride. Finished poses are kept and shared (24 to a stride), because drawing every animal each frame cut the frame rate to a quarter. `strideM` ties steps to ground covered. Only an animal with no sheet falls back to its outline, and only then is an artist credited.
+
 To add one: a sheet, a line in its family’s file, its paper in `refs_wanted.txt`, then `node app/scripts/check.cjs --only family`, which draws every member, looks for a cut edge and compares its length with its card’s.
 
 ## Network

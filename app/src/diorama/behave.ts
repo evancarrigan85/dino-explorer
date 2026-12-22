@@ -12,6 +12,7 @@
 // What it may never do is as important. No animal here chases, eats, fights or nests: a scene that has a fossil of such a thing must say so
 // in its own file and be given its own rule. A `herd` is one such: only where a bone bed or trackway shows a kind together (the export holds the scene
 // to it). Its first animal chooses for all; the others follow to places near it, the young on the side away from what would eat them. Everyone else is alone. Watching and giving room are imagined, and the page says so.
+import { strideM } from '../creatures';
 import { hash, pose0, type Pose, type Walk } from './scene';
 
 export type Doing = 'stand' | 'walk' | 'watch' | 'room';
@@ -66,7 +67,7 @@ export class Minds {
   private tick() { const T = this.step * DT;
     this.now.forEach((m, k) => { const i = this.walkers[k], w = this.W[i], len = w.c.len_m, most = 0.75 * Math.pow(Math.max(0.4, len), 0.22), spin = 1.5 / Math.pow(Math.max(0.5, len), 0.42) * DT;
       if (m.doing === 'walk' || m.doing === 'room') { const dx = m.gx - m.x, dy = m.gy - m.y, d = Math.hypot(dx, dy), to = Math.atan2(dy, dx); m.h = turnTo(m.h, to, spin); const face = Math.max(0, Math.cos(off(m.h, to)));
-        const want = off(m.h, to) > 0.9 ? 0 : most * face * Math.min(1, 0.12 + d / (len * 0.5)); m.v += Math.max(-0.8 * DT, Math.min(0.5 * DT, want - m.v)); const go = Math.min(d, m.v * DT); if (d > 1e-9) { m.x += dx / d * go; m.y += dy / d * go; } m.walked += go; m.phase += go / Math.max(0.6, len * 0.45); m.gait = Math.min(1, m.v / most);
+        const want = off(m.h, to) > 0.9 ? 0 : most * face * Math.min(1, 0.12 + d / (len * 0.5)); m.v += Math.max(-0.8 * DT, Math.min(0.5 * DT, want - m.v)); const go = Math.min(d, m.v * DT); if (d > 1e-9) { m.x += dx / d * go; m.y += dy / d * go; } m.walked += go; m.phase += go / strideM(w.c); m.gait = Math.min(1, m.v / most);
         if (d - go < 0.05) { m.gx = m.x; m.gy = m.y; m.v = 0; m.gait = 0; m.doing = 'stand'; m.whom = -1; m.until = T + Math.min(30, 5 + m.walked / most * (0.35 + 0.4 * hash(i, m.n, 36))); m.walked = 0; }
         return; }
       if (T >= m.until) { this.choose(k, T); return; }
@@ -79,5 +80,5 @@ export class Minds {
   /** what every walker is doing at a clock time */
   private to(t: number) { const want = Math.max(0, Math.floor(t / DT)); if (want < this.step) { const s = Math.min(this.snaps.length - 1, Math.floor(want / SNAP)); this.now = this.snaps[s].map(m => ({ ...m })); this.step = s * SNAP; } while (this.step < want) this.tick(); }
   pose(i: number, t: number): Pose { this.to(t); const m = this.now[this.walkers.indexOf(i)], f = Math.max(0, t / DT - Math.floor(t / DT)), d = Math.min(Math.hypot(m.gx - m.x, m.gy - m.y), m.v * DT * f), a = Math.atan2(m.gy - m.y, m.gx - m.x);
-    return { x: m.x + Math.cos(a) * d, y: m.y + Math.sin(a) * d, h: m.h, phase: m.phase + d / Math.max(0.6, this.W[i].c.len_m * 0.45), alt: 0, still: false, rest: m.v === 0, gait: m.gait, doing: m.doing, whom: m.whom < 0 ? null : this.W[m.whom].c.name }; }
+    return { x: m.x + Math.cos(a) * d, y: m.y + Math.sin(a) * d, h: m.h, phase: m.phase + d / strideM(this.W[i].c), alt: 0, still: false, rest: m.v === 0, gait: m.gait, doing: m.doing, whom: m.whom < 0 ? null : this.W[m.whom].c.name }; }
 }

@@ -5,6 +5,7 @@
 // height is drawn standing up the page: a point `z` metres above the ground is drawn `z × UP` metres further up the screen (mapmakers
 // call this a plan oblique view). An animal's place on the ground, its length along the ground and its shadow stay true to the plan.
 //
+// Since 22 Dec 2026 the animals that walk are drawn afresh in code, mid-stride, from ../creatures (`posed`); what follows holds for any that has no sheet there.
 // The animals that walk are cut-outs of the site's own outlines (PhyloPic's, the ones the site's list shows; the page names each
 // artist, and says when an outline is a relative's): as the figures of a museum diorama, an outline keeps its own shape, stands on
 // its place on the plan at the length the site's list gives, faces the way it walks and throws its own shape as a shadow (`Cut`,
@@ -13,6 +14,7 @@
 // kinds (a fish, a floating crocodile relative, a gliding pterosaur), not portraits, and an outline not yet loaded is drawn that way
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
+import { drawnAs, drawAt, reach, strideOf } from '../creatures';
 import { hash } from './scene';
 import { SUN, vn } from './lands';
 
@@ -175,10 +177,29 @@ export interface Cut { w: number; h: number; x0: number; x1: number; y0: number;
 // one leg of an outline: its own picture (body tone and dark), and the joint it swings from
 export interface Leg { px: number; py: number; body: HTMLCanvasElement; dark: HTMLCanvasElement }
 const CUTS = new Map<string, Cut>(), WADE = 0.15;   // (how much of a wader's height is under the water)
-const stands = (p: Plan) => p.kind === 'walk' || p.kind === 'wade';
-export const cutOf = (c: { sil?: string | null; plan?: string; zone: string }): Cut | null => (c.sil && stands(planOf(c)) && CUTS.get(c.sil)) || null;
+export const stands = (p: Plan) => p.kind === 'walk' || p.kind === 'wade';
+// An animal with a drawn body (creatures/) is not a cut-out at all: each moment it is drawn afresh, joints and all, mid-stride or standing in its own
+// way (Evan, 22 Dec 2026: “It can't be like a cardboard cutout floating around”). It is handed on as a picture facing left, as the outlines are.
+// Finished poses are kept and shared, so a herd costs little: 24 to a stride, and a quiet six seconds of standing, there and back, each animal at its own
+// place in it. The least lately used go first once they fill about 16 million pixels. One seen large is drawn afresh.
+const POSED = new Map<string, Cut>(), KEEP = 16e6, BIG = 330; let kept = 0; const mkCanvas = () => document.createElement('canvas');
+export function posed(name: string, who: number, px: number, phase: number, go: number, t: number): Cut | null { const s = drawnAs(name); if (!s) return null;
+  const S = Math.min(640, Math.max(24, Math.ceil(px / 12) * 12)), big = S > BIG, g4 = Math.round(go * 4) / 4, turns = big ? 64 : 24, ph = g4 ? (((Math.round(phase * turns) % turns) + turns) % turns) / turns : 0, rate = big ? 20 : 4, half = big ? 10 : 6;
+  const at = (t + who * 3.7) % (2 * half), T = g4 === 1 && !big ? 1.3 : Math.round((at > half ? 2 * half - at : at) * rate) / rate, sheet = s.id + ':' + s.len, id = big ? 'big:' + name + ':' + who : [sheet, S, ph, g4, g4 && !big ? 1.3 : T].join();
+  let c = POSED.get(id); if (c && !big) { POSED.delete(id); POSED.set(id, c); return c; }
+  const R = reach(s), w = Math.ceil((R.f + R.b) * S * 1.06) + 6, h = Math.ceil(R.up * S * 1.12) + 8; if (c && c.body.dataset.key === [S, ph, g4, T].join()) return c;
+  if (!c) { const body = mkCanvas(), dark = mkCanvas(); c = { w, h, x0: 0, x1: 0, y0: 0, y1: 0, body, dark, legs: [], trunk: null, posed: [body, dark] }; } else kept -= c.w * c.h * 1.25;
+  c.body.dataset.key = [S, ph, g4, T].join(); c.body.width = w; c.body.height = h; c.dark.width = Math.ceil(w / 2); c.dark.height = Math.ceil(h / 2);
+  const foot = h - 4, mid = (R.f - R.b) / 2 * S, g = c.body.getContext('2d')!; g.setTransform(-1, 0, 0, 1, w, 0); drawAt(g, s, w / 2 - mid, foot, S, { t: g4 && !big ? 1.3 : T, still: false, go: g4, phase: ph, dist: ph * strideOf(s), nest: 9, small: true });
+  const d = c.dark.getContext('2d')!; d.drawImage(c.body, 0, 0, w / 2, h / 2); d.globalCompositeOperation = 'source-in'; d.fillStyle = '#1c1e2a'; d.fillRect(0, 0, w, h);   // (its shadow's picture, at half the size)
+  c.w = w; c.h = h; c.x0 = Math.round((w - S) / 2); c.x1 = c.x0 + S - 1; c.y1 = foot - 1; c.y0 = Math.max(0, Math.round(foot - R.up * S)); POSED.set(id, c); kept += w * h * 1.25;
+  for (const [k, q] of POSED) { if (kept <= KEEP) break; if (k === id) continue; POSED.delete(k); kept -= q.w * q.h * 1.25; }
+  return c; }
+/** the room a drawn animal takes, for where it is seen and tapped (a thousand units to its length) */
+export const boxOf = (name: string): Cut | null => { const s = drawnAs(name); return s ? { x0: 0, x1: 999, y0: 0, y1: reach(s).up * 1000 } as Cut : null; };
+export const cutOf = (c: { name?: string; sil?: string | null; plan?: string; zone: string }): Cut | null => (isCut(c) && c.sil && CUTS.get(c.sil)) || null;
 // (does this animal stand as a cut-out of an artist's outline? the page asks, to credit the artist)
-export const isCut = (c: { sil?: string | null; plan?: string; zone: string }) => !!c.sil && stands(planOf(c));
+export const isCut = (c: { name?: string; sil?: string | null; plan?: string; len_m?: number; zone: string }) => !!c.sil && !planOf(c).form && !((c.len_m ?? 1) < 0.02) && !drawnAs(c.name || '') && stands(planOf(c));
 // What gives an outline a body (Evan, 21 Dec 2026: “the creatures need more than just a cut out”): `look` in the scene's file. The hide's pattern, the
 // eye and the mouth (as shares of the outline's own box) are this picture's, imagined: no fossil here keeps them, and the page says so.
 export interface Look { eye?: [number, number]; mouth?: [number, number, number, number]; coat?: 'bands' | 'blotch' | 'dapple' | 'armour' | 'plain'; mend?: boolean }
@@ -265,21 +286,21 @@ function cutLie(p: Plan, f: Fig) { const cut = f.cut!, k = f.len * f.ppm / (cut.
 function cutShadow(p: Plan, f: Fig) {
   const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), top = feet - under, ux = f.sun[0], uy = Math.abs(f.sun[1]) < 0.22 ? (f.sun[1] < 0 ? -0.22 : 0.22) : f.sun[1];
   if (!under) { const S = f.len * f.ppm; c.fillStyle = 'rgba(20,24,46,.3)'; c.beginPath(); c.ellipse(f.sx, f.sy + 1, S * 0.2 * Math.abs(xs) / k, Math.max(1.5, S * 0.014), 0, 0, 6.2832); c.fill(); }   // where its feet touch the ground
-  c.save(); c.transform(xs, 0, -k * ux, -k * uy, f.sx - mid * xs + top * k * ux, f.sy + top * k * uy); c.globalAlpha = under ? 0.18 : 0.4; c.drawImage(cut.dark, 0, 0, cut.w, top, 0, 0, cut.w, top); c.restore();
+  c.save(); c.transform(xs, 0, -k * ux, -k * uy, f.sx - mid * xs + top * k * ux, f.sy + top * k * uy); c.globalAlpha = under ? 0.18 : 0.4; const dk = cut.posed[0] === cut.body ? 0.5 : 1; c.drawImage(cut.dark, 0, 0, cut.w * dk, top * dk, 0, 0, cut.w, top); c.restore();
 }
 // how strongly a wader's underwater part shows through the water (a check sets it to 0 to compare the two pictures)
 const SEEN = { a: 0.3 };
 export const seenThrough = (a?: number) => { if (a != null) SEEN.a = a; return SEEN.a; };
 function cutout(p: Plan, f: Fig) {
-  const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), ys = k * UP, S = f.len * f.ppm, bob = Math.abs(Math.sin(f.phase * 6.2832)) * 0.006 * S, rock = Math.sin(f.phase * 6.2832) * 0.012 * (xs < 0 ? -1 : 1);
-  const [body, dark] = inStep(cut, f.phase, f.gait || 0, f.t, f.seed, 2 ** Math.min(0, Math.ceil(Math.log2(k * (f.dpr || 1) * 1.15) * 2) / 2));
+  const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), ys = k * UP, S = f.len * f.ppm, own = cut.posed[0] === cut.body, bob = own ? 0 : Math.abs(Math.sin(f.phase * 6.2832)) * 0.006 * S, rock = own ? 0 : Math.sin(f.phase * 6.2832) * 0.012 * (xs < 0 ? -1 : 1);
+  const [body, dark] = !cut.trunk && cut.posed[0] === cut.body ? cut.posed : inStep(cut, f.phase, f.gait || 0, f.t, f.seed, 2 ** Math.min(0, Math.ceil(Math.log2(k * (f.dpr || 1) * 1.15) * 2) / 2));
   c.save(); c.translate(f.sx, f.sy);
   // (a wader's legs and the low end of its tail are under the water: they are seen through it, faint, as the fish are, so the
   // animal keeps its whole shape; Spinosaurus's deep tail read as a thin one when the water simply cut it off)
   if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore(); }
   if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (above the water it is drawn whole)
   c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
-  if (S > 12) { c.globalAlpha = S > 60 ? 0.42 : 0.6; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
+  if (S > 12 && !own) { c.globalAlpha = S > 60 ? 0.42 : 0.6; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
   c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore();
   if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
     c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
