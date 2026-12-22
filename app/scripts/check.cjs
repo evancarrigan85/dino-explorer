@@ -2188,7 +2188,7 @@ srv.listen(0, '127.0.0.1', async () => {
     const ready = await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 97, null, { timeout: 240000 }).then(() => true, () => false);
     if (ready) { await p.keyboard.press('Shift'); await p.waitForTimeout(300);
       const seen = () => p.evaluate(() => { const a = document.querySelector('.g3-over'), r = a && a.getBoundingClientRect(), tp = document.querySelector('.g3-time').getBoundingClientRect();
-        return { over: window.__globe3d.over(), text: a ? a.textContent : '', href: a ? a.getAttribute('href') : '', fits: !r || (r.left >= 0 && r.right <= innerWidth && r.bottom <= tp.top && r.height >= 44) }; });
+        return { over: window.__globe3d.over(), text: a ? a.textContent : '', href: a ? a.getAttribute('href') : '', r: r && [r.left, r.right, r.top, r.bottom, tp.top].map(Math.round), fits: !r || (r.left >= 0 && r.right <= innerWidth && r.bottom <= tp.top && r.height >= 44) }; });
       const at = async (lat, lon, dist) => { await p.evaluate(([a, o, d]) => { window.__globe3d.view(a, o, d); return window.__globe3d.bench(2); }, [lat, lon, dist]); await p.waitForTimeout(250); return seen(); };
       const far = await seen(), K = (await p.evaluate(() => window.__globe3d.dios())).find(d => d.id === 'kemkem');
       const close = K ? await at(K.lat, K.lon, 1.6) : null, aside = K ? await at(K.lat, K.lon + 30, 1.6) : null, high = K ? await at(K.lat, K.lon, 2.6) : null, again = K ? await at(K.lat, K.lon, 1.6) : null;
@@ -2205,10 +2205,13 @@ srv.listen(0, '127.0.0.1', async () => {
       if (opened) await p.locator('.dio-back').click();
       const back = opened && await p.waitForFunction(() => location.hash === '#/globe3d/97' && document.querySelector('.g3 .g3-host canvas'), null, { timeout: 120000 }).then(() => true, () => false);
       ok('the living globe: the offer opens the diorama, and its Back is the living globe at the same moment', opened && back, await p.evaluate(() => location.hash));
-      // at a moment far from the place's own the offer is not made, whatever the view
+      // at a moment far from the place's own the offer is not made, whatever the view. (66 million years ago the Mosasaurus sea lies beside the same ground: that is what is offered then, in its own words)
       await p.evaluate(() => { location.hash = '#/globe3d/66'; }); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 66, null, { timeout: 240000 }).catch(() => {});
+      await p.keyboard.press('Shift'); await p.waitForTimeout(300);   // (the globe just opened keeps its offers back till the reader does something, as above)
       const other = K ? await at(K.lat, K.lon, 1.6) : null;
-      ok('the living globe: at another moment no diorama is offered over the same ground', other && !other.over && !other.text, JSON.stringify(other));
+      ok('the living globe: at another moment the place itself is not offered over the same ground, only one of that moment, in its own words', other && other.over === 'khouribga' && /You are over the Mosasaurus sea/.test(other.text) && /See it from the side/.test(other.text) && other.href === '#/diorama/khouribga/at/66' && other.fits, JSON.stringify(other));
+      await p.evaluate(() => { location.hash = '#/globe3d/150'; }); await p.waitForFunction(() => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === 150, null, { timeout: 240000 }).catch(() => {});
+      const none = K ? await at(K.lat, K.lon, 1.6) : null; ok('the living globe: at a moment with no scene there, none is offered over the same ground', none && !none.over && !none.text, JSON.stringify(none));
     } else ok('the living globe: the way into the diorama (the globe was not ready)', false);
     ok('the way into the diorama from the globe raises no errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close(); }
