@@ -460,7 +460,12 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     // who ate whom here, from the place's own food web: the animals of the view from above decide by it (app/src/diorama/behave.ts)
     const sf = path.join(ROOT, 'content', 'stories', D.site + '.json'), web = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).web : null, nameOf = k => { const n = web.nodes[k]; return (S.cast.find(c => c.name === (n[3] || n[0])) || {}).name; };
     const ties = web ? web.links.map(([food, eater, kind]) => [nameOf(eater), nameOf(food), kind === 'proof' ? 1 : 0]).filter(([a, b]) => a && b) : [];
-    list.push({ ...D, cast, ties, about: undefined, story: fs.existsSync(path.join(ROOT, 'content', 'stories', D.site + '.json')), at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
+    // the behaviour grid (content/behaviours.json), for the scenes that go by it: what each walker spends its time on, and what it does about the others
+    const GRID = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'behaviours.json'), 'utf8')); let grid;
+    if (GRID.scenes.includes(D.id)) { const own = {}; for (const c of D.cast.filter(c => c.zone === 'bank')) { const g = GRID.animals[c.name]; if (!g) say(c.name + ' has no row in the behaviour grid'); else own[c.name] = g; }
+      for (const [k, g] of [...Object.entries(GRID.acts), ...Object.entries(GRID.animals), ...Object.entries(GRID.between)]) { if (!['documented', 'inferred', 'imagined'].includes(g.sure) || !g.why) say('the behaviour grid does not say how sure “' + k + '” is, and why'); for (const q of g.refs || []) if (!refs[q]) say('the behaviour grid cites ' + q + ', which is not verified'); }
+      grid = { acts: GRID.acts, animals: own, between: GRID.between }; }
+    list.push({ ...D, cast, ties, grid, about: undefined, story: fs.existsSync(path.join(ROOT, 'content', 'stories', D.site + '.json')), at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
       refs: Object.fromEntries([...new Set([...used].flatMap(id => dec[id].refs || []))].map(k => [k, B.refs[k]])) });
   }
   if (bad.length) { console.error('PROBLEMS: dioramas: ' + bad.join('; ')); process.exit(1); }

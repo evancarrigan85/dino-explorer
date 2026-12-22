@@ -19475,5 +19475,92 @@
 ],
 "first": "",
 "title_expected": "Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency"
+},
+"williams2009": {
+"doi": "10.1073/pnas.0812631106",
+"title": "Quantitative analysis of dental microwear in hadrosaurid dinosaurs, and the implications for hypotheses of jaw mechanics and feeding",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2009,
+"authors": [
+"Williams",
+"Barrett",
+"Purnell"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Quantitative analysis of dental microwear in hadrosaurid dinosaurs, and the implications for hypotheses of jaw mechanics and feeding"
+},
+"mallon2013": {
+"doi": "10.1186/1472-6785-13-14",
+"title": "Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada",
+"journal": "BMC Ecology",
+"year": 2013,
+"authors": [
+"Mallon",
+"Evans",
+"Ryan",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada"
+},
+"matherne2018": {
+"doi": "10.1242/jeb.178905",
+"title": "Mammals repel mosquitoes with their tails",
+"journal": "Journal of Experimental Biology",
+"year": 2018,
+"authors": [
+"Matherne",
+"Cockerill",
+"Zhou",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Mammals repel mosquitoes with their tails"
+},
+"favreau2010": {
+"doi": "10.1098/rspb.2009.2337",
+"title": "Interactions among social monitoring, anti-predator vigilance and group size in eastern grey kangaroos",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2010,
+"authors": [
+"Favreau",
+"Goldizen",
+"Pays"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Interactions among social monitoring, anti-predator vigilance and group size in eastern grey kangaroos"
+},
+"zelenitsky2008": {
+"doi": "10.1098/rspb.2008.1075",
+"title": "Olfactory acuity in theropods: palaeobiological and evolutionary implications",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2009,
+"authors": [
+"Zelenitsky",
+"Therrien",
+"Kobayashi"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Olfactory acuity in theropods: palaeobiological and evolutionary implications"
 }
 }

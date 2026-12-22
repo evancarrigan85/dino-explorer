@@ -1,0 +1,234 @@
+{
+ "about": "The behaviour grid (Evan, 22 Dec 2026: animals foraging, swatting flies and aware of each other, and “a matrix grid describing behaviors and interactions would be good”). The animals of a scene listed under `scenes` decide by it: app/src/diorama/behave.ts reads these numbers, so what the grid says is what the screen does. node tools/behaviour_grid.mjs writes it out to read: docs/BEHAVIOUR.md. Nobody chases, fights or kills in any scene.",
+ "scenes": [
+  "hellcreek",
+  "labrea"
+ ],
+ "acts": {
+  "graze": {
+   "name": "Crops low plants",
+   "words": "cropping low plants",
+   "sure": "imagined",
+   "why": "What it ate is worked out from its teeth, its height or its living relatives. This mouthful, here, is imagined."
+  },
+  "browse": {
+   "name": "Picks at leaves",
+   "words": "picking at leaves",
+   "sure": "imagined",
+   "why": "As for low plants: the food is worked out, the moment is imagined."
+  },
+  "drink": {
+   "name": "Drinks",
+   "words": "having a drink",
+   "sure": "imagined",
+   "why": "Every land animal this size needs water. Nothing records this drink."
+  },
+  "sniff": {
+   "name": "Noses the ground",
+   "words": "sniffing the ground",
+   "sure": "imagined",
+   "why": "A search with the nose, never a meal: no kill or carcass is shown."
+  },
+  "flick": {
+   "name": "Swishes at flies",
+   "words": "swishing its tail at flies",
+   "sure": "imagined",
+   "why": "Living mammals drive flies off with their tails, and that has been measured. For a dinosaur’s tail it is a guess.",
+   "refs": [
+    "matherne2018"
+   ]
+  },
+  "look": {
+   "name": "Head up, looks about",
+   "words": "looking about",
+   "sure": "inferred",
+   "why": "Living plant-eaters lift their heads between mouthfuls. In a group they watch each other as well as the hunters.",
+   "refs": [
+    "favreau2010"
+   ]
+  }
+ },
+ "animals": {
+  "Tyrannosaurus rex": {
+   "sniff": 3,
+   "drink": 1,
+   "look": 6,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Its skull shows a strong sense of smell. What it smelled here is imagined.",
+   "refs": ["zelenitsky2008"]
+  },
+  "Triceratops": {
+   "graze": 7,
+   "drink": 1,
+   "look": 2,
+   "flick": 2,
+   "sure": "inferred",
+   "why": "Its low head reached only low plants. Worked out from its cousins’ feeding heights.",
+   "refs": [
+    "mallon2013"
+   ]
+  },
+  "Edmontosaurus annectens": {
+   "graze": 6,
+   "drink": 3,
+   "look": 3,
+   "flick": 2,
+   "sure": "inferred",
+   "why": "Scratches on its teeth suggest it cropped plants near the ground.",
+   "refs": [
+    "williams2009"
+   ]
+  },
+  "Ankylosaurus": {
+   "graze": 8,
+   "drink": 1,
+   "look": 1,
+   "flick": 1,
+   "sure": "inferred",
+   "why": "Armoured dinosaurs could feed only about a metre up.",
+   "refs": [
+    "mallon2013"
+   ]
+  },
+  "Thescelosaurus": {
+   "graze": 5,
+   "drink": 2,
+   "look": 5,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "A small plant-eater, low to the ground."
+  },
+  "an ornithomimid": {
+   "graze": 4,
+   "drink": 2,
+   "look": 6,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Toothless and beaked. What it ate is not settled; it is shown pecking."
+  },
+  "Arctodus simus": {
+   "browse": 3,
+   "graze": 2,
+   "sniff": 4,
+   "drink": 1,
+   "look": 2,
+   "flick": 1,
+   "sure": "inferred",
+   "why": "Its worn teeth here say it ate plants as well as meat."
+  },
+  "Smilodon fatalis": {
+   "sniff": 2,
+   "drink": 1,
+   "look": 7,
+   "flick": 2,
+   "sure": "inferred",
+   "why": "A meat-eater that hunted by waiting. Here it only watches."
+  },
+  "Dire wolf": {
+   "sniff": 5,
+   "drink": 2,
+   "look": 5,
+   "flick": 1,
+   "sure": "inferred",
+   "why": "A meat-eater with a dog’s nose."
+  },
+  "Paramylodon harlani": {
+   "graze": 7,
+   "drink": 1,
+   "look": 1,
+   "flick": 1,
+   "sure": "inferred",
+   "why": "A plant-eater that fed on the ground."
+  },
+  "Bison antiquus": {
+   "graze": 7,
+   "drink": 2,
+   "look": 2,
+   "flick": 5,
+   "sure": "inferred",
+   "why": "Living bison graze with their heads down, in a herd."
+  },
+  "Western horse": {
+   "graze": 7,
+   "drink": 1,
+   "look": 3,
+   "flick": 6,
+   "sure": "inferred",
+   "why": "Living horses graze most of the day and swish at flies."
+  },
+  "Cottontail rabbit": {
+   "graze": 6,
+   "look": 6,
+   "flick": 0,
+   "sure": "documented",
+   "why": "The same rabbit lives in California today, and nibbles and freezes there now."
+  }
+ },
+ "between": {
+  "fears": {
+   "name": "It was eaten by that one",
+   "does": "Looks up first and longest. Warns its herd. Moves off if it comes near.",
+   "notice": 2,
+   "stare_s": 7,
+   "leave": 0.4,
+   "room": 2,
+   "sure": "imagined",
+   "why": "Who ate whom is found or worked out for each place. How it acted that day is imagined."
+  },
+  "hunts": {
+   "name": "It ate that one",
+   "does": "Stops and watches. Never goes after it.",
+   "notice": 1.6,
+   "stare_s": 8,
+   "leave": 0,
+   "room": 1,
+   "sure": "imagined",
+   "why": "No fossil here shows a chase, so none is drawn."
+  },
+  "herd": {
+   "name": "Same herd",
+   "does": "Stays close, moves off after the leader, looks up when a neighbour does.",
+   "notice": 0,
+   "stare_s": 0,
+   "leave": 0,
+   "room": 1,
+   "passes_m": 4,
+   "sure": "inferred",
+   "why": "Only for kinds whose fossils were found as a group. Watching each other is known in living groups.",
+   "refs": [
+    "favreau2010"
+   ]
+  },
+  "own": {
+   "name": "Its own kind, not in a herd",
+   "does": "Glances, then carries on.",
+   "notice": 0.7,
+   "stare_s": 3,
+   "leave": 0,
+   "room": 1,
+   "sure": "imagined",
+   "why": "Nothing found says how these met."
+  },
+  "big": {
+   "name": "Much bigger, never ate it",
+   "does": "Glances up, and gives it room.",
+   "notice": 0.9,
+   "stare_s": 3.5,
+   "leave": 0.3,
+   "room": 1.4,
+   "sure": "imagined",
+   "why": "Small animals today step aside for big ones."
+  },
+  "other": {
+   "name": "Smaller, or about its size",
+   "does": "Mostly takes no notice.",
+   "notice": 0.4,
+   "stare_s": 2.5,
+   "leave": 0,
+   "room": 1,
+   "sure": "imagined",
+   "why": "Neighbours that do not eat each other often feed side by side today."
+  }
+ }
+}

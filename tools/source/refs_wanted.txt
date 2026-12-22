@@ -1153,3 +1153,8 @@ anton2022 | Antón | 2022 | Concealed weapons: A revised reconstruction of the f
 plotnikov2015 | Plotnikov | 2015 | New data on trunk morphology in the woolly mammoth, Mammuthus primigenius (Blumenbach) | a:Woolly Mammoth | 10.1134/s0031030115020070
 workman2011 | Workman | 2011 | Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius) | a:Woolly Mammoth | 10.1016/j.quascirev.2010.08.020
 vanbijlert2021 | van Bijlert | 2021 | Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency | a:Tyrannosaurus Rex | 10.1098/rsos.201441
+williams2009 | Williams | 2009 | Quantitative analysis of dental microwear in hadrosaurid dinosaurs, and the implications for hypotheses of jaw mechanics and feeding | x:behaviours | 10.1073/pnas.0812631106
+mallon2013 | Mallon | 2013 | Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada | x:behaviours | 10.1186/1472-6785-13-14
+matherne2018 | Matherne | 2018 | Mammals repel mosquitoes with their tails | x:behaviours
+favreau2010 | Favreau | 2010 | Interactions among social monitoring, anti-predator vigilance and group size in eastern grey kangaroos | x:behaviours | 10.1098/rspb.2009.2337
+zelenitsky2008 | Zelenitsky | 2008 | Olfactory acuity in theropods: palaeobiological and evolutionary implications | x:behaviours | 10.1098/rspb.2008.1075
