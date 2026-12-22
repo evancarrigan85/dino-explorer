@@ -1390,6 +1390,8 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .dio-fam { display: block; position: relative; margin: 0 0 10px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(243, 215, 156, 0.45); text-decoration: none; }
 .dio-fam .creature { height: 168px; }
 .dio-fam b { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; font-size: 15px; color: #1d1712; background: #f3d79c; }
+/* (on a phone, in an animal's own card: a slim row, so its size and when it lived still show without scrolling) */
+@media (max-width: 760px) { .lf-card .dio-fam { display: flex; margin-bottom: 8px; } .lf-card .dio-fam .creature { flex: 1 1 48%; min-width: 0; width: 48%; height: 64px; } .lf-card .dio-fam b { flex: 1 1 52%; padding: 0 8px; font-size: 14px; line-height: 1.25; text-align: center; } }
 .fam { position: fixed; inset: 0; overflow-y: auto; background: #14110d; color: #f3ead8; font: 15px/1.5 system-ui, sans-serif; overscroll-behavior: contain; }
 .fam-head { display: flex; gap: 12px; align-items: flex-start; padding: max(12px, env(safe-area-inset-top)) 16px 10px; max-width: 1100px; margin: 0 auto; box-sizing: border-box; }
 .fam-head h1 { margin: 0; font: 500 24px/1.15 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #f3d79c; } .fam-head p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: rgba(243, 234, 216, 0.82); }
