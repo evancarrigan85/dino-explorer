@@ -110,7 +110,7 @@ export function Meals({ x, webs, all, onPick, onWeb, help }: { x: Life; webs: We
 // to its eater, solid where evidence was found, dashed where it is worked out. Positions are a function of the web and of how wide the browser
 // draws its names (measured, as the timeline bar measures its chapters: a wider font takes more lines, so a row is as tall as its names need):
 // a level with more than three takes two rows, so every name has room; the picture is as tall as its rows need.
-const DW = 340, DISC = 15, HEAD = 27, LINE = 15, CH = 7.4, PER = 3, GAP = 16, NAME_FONT = '12px system-ui, sans-serif', PLATE = 8;
+const DW = 340, DISC = 15, HEAD = 33, LINE = 15, CH = 7.4, PER = 3, GAP = 16, NAME_FONT = '12px system-ui, sans-serif', PLATE = 8;
 let ruler: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 /** how wide the browser draws a word of a name, in px (a wide guess where there is no canvas) */

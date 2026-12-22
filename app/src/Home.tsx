@@ -58,7 +58,7 @@ export const periodAt = (t: number) => PERIODS.find(p => t <= p.start && t >= p.
 interface Moment { id: string; kind: 'site' | PaintedEvent['kind']; t: number; title: string; text: string; img: string; href: string; at?: [number, number]; span?: number }
 const KIND_WORDS: Record<Moment['kind'], string> = { site: 'Life at a fossil site', period: 'A place in its period', extinction: 'A mass extinction', crisis: 'A crisis for life', drift: 'Drifting continents', story: 'How the land was made' };
 const MOMENTS: Moment[] = [
-  ...SITES.map(s => ({ id: s.id, kind: 'site' as const, t: s.t, title: 'Life at ' + s.name.replace(/^The /, 'the '), text: s.blurb, img: s.painting ? s.painting.f : '', href: '#/site/' + s.id + '/from-globe', at: s.at, span: 5 })),
+  ...SITES.filter(s => s.painting).map(s => ({ id: s.id, kind: 'site' as const, t: s.t, title: 'Life at ' + s.name.replace(/^The /, 'the '), text: s.blurb, img: s.painting!.f, href: '#/site/' + s.id + '/from-globe', at: s.at, span: 5 })),
   ...EVENTS.map(e => ({ id: e.id, kind: e.kind, t: e.t, title: e.title, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at })),
 ].sort((a, b) => b.t - a.t);
 const firstMoment = () => { const m = location.hash.match(/^#\/at\/([0-9.]+)/); return m ? Math.min(MAX_T, +m[1]) : SITES[0] ? SITES[0].t : 66; };

@@ -21,6 +21,10 @@ One library of small, charming, code-drawn creatures. Each is drawn once and use
 
 First families: tyrannosaurs, then feathered raptors and Oviraptor. Then the rest by how often they are opened. Until a creature has its drawing it keeps its credited outline.
 
+## The way in
+
+Evan, 22 Dec: “maybe the path is through those little scenes, and then if you click on the animal, it’ll show it, and then you can click right from there … to get to the whole family.” So: first screen → a scene → tap an animal, it comes up large and alive → “Meet the family”. No globe or menu on the way. First cast, in Evan’s words: “especially Titanoboa and its family of creatures, and Mosasaurus and Spinosaurus … Ankylosaurus, Triceratops ones, sauropods, all kinds.”
+
 ## Done when
 
 A kid opens T. rex, meets a character, taps into its family, sees who was big and who was small, and can say one true thing about how they differ.
