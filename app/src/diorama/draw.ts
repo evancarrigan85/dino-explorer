@@ -12,6 +12,7 @@
 //
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
+import { paintSide, seenSide } from './side';
 import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt } from './lands';
@@ -157,6 +158,7 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
 }
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
+  if (L.scene.side) { groundRan.lit = true; return paintSide(cv, L, W, v, t, o, pose); }
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
@@ -236,4 +238,4 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
 }
 
 // Where an animal is seen on the screen and how near a tap must be: the page asks this for taps and the checks for their aim.
-export function seen(v: View, w: Walk, p: Pose): [number, number, number] { const [sx, sy] = toScreen(v, p.x, p.y); const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, stands(planOf(c)) && boxOf(w.c.name) || cutOf(c)); }
+export function seen(v: View, w: Walk, p: Pose, side = false): [number, number, number] { if (side) return seenSide(v, w, p); const [sx, sy] = toScreen(v, p.x, p.y); const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, stands(planOf(c)) && boxOf(w.c.name) || cutOf(c)); }

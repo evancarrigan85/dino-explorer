@@ -1060,6 +1060,20 @@ in `content/dioramas/<id>.json` with the same length and zone, a decision in the
 La Brea a row in `content/behaviours.json`. The notes behind them are in `docs/research/more/`. Sheets can now have a `shell`, a bird's `folded` wing, `earLong` and a
 domed skull. Before the hunt that does not fail, the hunter walks up to a place with a clear run (`stalks` in `behave.ts`). Check blocks: `lands`, `behaviour`.
 
+**Kinds of country in one scene** (22 Dec 2026). A `ground` part with an `outline` and a `biome` ({`soil`: two colours, `leaf`, `plants`, `clump_m`, `edge_m`,
+`lift_m`, `stone`, `rip`}) lays its own soil and plants, fading into its neighbours over `edge_m`. Keep `rip` at 0.15 or less (more shows a grid) and leaf colours
+dull: they come out brighter than given. A `scatter` part with `within: <biome id>` keeps its trees or stones inside one. Tapping bare ground names the country it
+is. `__diorama.country(x, y)` says which it is, for checks. Dry Mesa, Ischigualasto, the Karoo, Agate, the Pampas and La Brea have four or more; the rest do not yet.
+
+**What is drawn, and when** (22 Dec 2026). Only animals in or near the picture are worked out and drawn. A new pose may take 5 ms of each picture in all (`hurry` in
+`figures.ts`); past that an animal keeps the pose it had. `all: true` lifts the limit, for the same-picture check.
+
+**What flies** (`app/src/diorama/flight.ts`, 22 Dec 2026). A flier's `plan` names a look (`FlyLook`): feathers, stretched skin, a bat's wing or an insect's, with its
+beak, neck, crest and tail. The arm beats and the hand follows a moment later; `glide` is how much of the time it only glides. Everything goes by the scene's clock.
+Its shadow is the same drawing, dark, on a sheet of its own. Colours are imagined.
+
+**A sea seen from the side** (`app/src/diorama/side.ts`, 22 Dec 2026). A scene with a `side` block is drawn as a cutaway instead of a plan: `line` and `floor` are heights in metres, `cycle` the length of its day in seconds, `sky`, `water` and `sand` its colours from top to bottom, `bones` old skeletons on the floor, `spit` the second at which a hunter brings up worn bones. `y` is height, not north. Each animal has `swims`: a `path` set moment by moment for the leads, or a round (`homes`, `half`, `lap`), with `breath` for what must come up for air, `lane` for how far behind the glass it is, `school` for a shoal, `shy` for what gives way, `dies` for the one fish that is caught. The leads follow their paths. The shoal and the shy ones steer: their day is swum once when the scene opens, a tenth of a second at a time, then looked up, so one moment is always one picture and the day comes round. The scene needs ground parts named `sky`, `surface`, `bright`, `deep`, `floor`, `layers`, `skeleton`, `worn` (`partAt`). Checks: the block `sea`.
+
 In a scene, `cast.ts` says which sheet each animal is drawn from (`DRAWN`; its own sheets start `c-`), and `posed` in `diorama/figures.ts` draws it mid-stride. Finished poses are kept and shared (24 to a stride), because drawing every animal each frame cut the frame rate to a quarter. `strideM` ties steps to ground covered. Only an animal with no sheet falls back to its outline, and only then is an artist credited.
 
 To add one: a sheet, a line in its family’s file, its paper in `refs_wanted.txt`, then `node app/scripts/check.cjs --only family`, which draws every member, looks for a cut edge and compares its length with its card’s.

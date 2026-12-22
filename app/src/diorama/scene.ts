@@ -37,7 +37,8 @@ export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump'
 export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef' | 'sea' | 'floor' | 'shoals' | 'platform';   // which kind of ground a scene is drawn with (lands.ts)
 const LOW: TreeForm[] = ['bush', 'reeds', 'tussock', 'fern'];
 export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string; tint?: [string, string, string]; v?: number }   // (v: low plants come in eight shapes, each drawn once and used again)
-export interface Cast { name: string; at?: number[][];   // (where each one is, for what does not move about: [x, y, its size as a share of len_m, which way it lies in degrees])
+export interface Cast { name: string; swims?: import('./side').Swims;   // (in a sea seen from the side: how it swims, side.ts)
+  at?: number[][];   // (where each one is, for what does not move about: [x, y, its size as a share of len_m, which way it lies in degrees])
   pockets?: number[][];   // (where the second and later ones of a kind live, when the scene sets it: small groups in different parts of the land)
   groups?: { at: [number, number]; n: number; young?: number }[];   // (more groups of the kind, each living by itself in another part of the land)
   card?: string | null; load?: boolean; child?: boolean;   // (a person who drags a load on poles, or carries a child)
@@ -60,7 +61,8 @@ export interface Bout extends Sure { who: string; kind: 'greet' | 'spar'; share:
 export interface Meets extends Sure { hunter: string; prey: string; cards: Partial<Record<Card, number>> }
 export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off' | 'strike' | 'down' | 'butt' | 'greet' | 'spar';
 export interface Carcass { of: string; at: [number, number]; len_m: number; old: number; dir?: number }
-export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number; reach?: number[];   // (reach: how many phone screens wide and high the reader may roam, 5 by 3 if not said, and how far its middle lies east and north of the opening, in the same screens)
+export interface Scene { side?: import('./side').SideOf;   // (a scene cut away and seen from the side: side.ts)
+  id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number; reach?: number[];   // (reach: how many phone screens wide and high the reader may roam, 5 by 3 if not said, and how far its middle lies east and north of the opening, in the same screens)
   unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
   pal?: Record<string, string>; green?: number;  // colours that differ from its land's own, and how much of the plants its land would have (1 if not said)
   land?: Land; acts?: Act[]; acts_s?: number;   // what the land itself does, and how long before it begins again (weather.ts)
@@ -180,7 +182,7 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
 // share of the round), else a fixed scramble's. The loop is fitted
 // once (`fit`): shrunk until every point of it lies on the right ground, so no clock time can put an animal where it could not be.
 export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: Doing; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number; want?: '' | 'water' | 'food' | 'young' | 'meat'; dead?: { k: number; fall: number; old: number }; meal?: string; lie?: number; brace?: number; run?: number; gape?: number; hurt?: number; hit?: number; jolt?: number; nose?: number }   // (hurt: how badly it limps; hit: the moment of a blow; jolt: a start of fright; nose: reaching to sniff another; gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
-export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number }
+export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number; sea?: { pose(t: number): Pose; mouth(t: number): [number, number] } }
 
 const SPEED: Record<Zone, number> = { bank: 1.0, edge: 0.9, water: 0.5, sand: 0, air: 9 };   // metres a second: a slow walk; a drifting fish; a glide
 const WALK = 0.66;   // a walker walks half its round, stands a while, and walks on: the share of each half it spends walking
@@ -237,7 +239,7 @@ export function fit(L: Lay): Walk[] {
 }
 
 // Where an animal is at a clock time: one that walks has decided for itself (behave.ts); a swimmer or a flier keeps its round.
-export const pose = (w: Walk, t: number): Pose => w.minds ? w.minds.pose(w.at!, t) : pose0(w, t);
+export const pose = (w: Walk, t: number): Pose => w.sea ? w.sea.pose(t) : w.minds ? w.minds.pose(w.at!, t) : pose0(w, t);
 export function pose0(w: Walk, t: number): Pose {
   if (w.still) return { x: w.cx, y: w.cy, h: w.lie ?? hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true, rest: true };
   const z = w.c.zone, stride = strideM(w.c); let turns = w.t0 + t / w.period, rest = false;

@@ -368,7 +368,7 @@
   },
   {
    "name": "Pteranodon",
-   "plan": "pterosaur",
+   "plan": "pteranodon",
    "len_m": 5,
    "zone": "air",
    "home": [
@@ -385,7 +385,7 @@
   },
   {
    "name": "Ichthyornis",
-   "plan": "seabird",
+   "plan": "tern",
    "len_m": 0.6,
    "zone": "air",
    "home": [

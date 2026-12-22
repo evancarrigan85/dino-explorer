@@ -15968,7 +15968,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"n:smokyhill"
+"n:smokyhill",
+"n:khouribga"
 ],
 "first": "",
 "title_expected": "Skin pigmentation provides evidence of convergent melanism in extinct marine reptiles"
@@ -18834,7 +18835,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Mosasaurus"
+"a:Mosasaurus",
+"n:khouribga"
 ],
 "first": "",
 "title_expected": "Soft tissue preservation in a fossil marine lizard with a bilobed tail fin"
@@ -18853,7 +18855,8 @@
 "type": "journal-article",
 "targets": [
 "a:Platecarpus",
-"a:Tylosaurus"
+"a:Tylosaurus",
+"n:khouribga"
 ],
 "first": "",
 "title_expected": "Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur"
@@ -20193,5 +20196,424 @@
 ],
 "first": "",
 "title_expected": "Zangerlia ukhaachelys, New Species, a Nanhsiungchelyid Turtle from the Late Cretaceous of Ukhaa Tolgod, Mongolia"
+},
+"bardet2004": {
+"doi": "10.1016/j.geobios.2003.02.006",
+"title": "Mosasaurus beaugei Arambourg, 1952 (Squamata, Mosasauridae) from the Late Cretaceous phosphates of Morocco",
+"journal": "Geobios",
+"year": 2004,
+"authors": [
+"Bardet",
+"Pereda Suberbiola",
+"Iarochene",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Mosasaurus beaugei Arambourg, 1952 (Squamata, Mosasauridae) from the Late Cretaceous phosphates of Morocco"
+},
+"bardet2005": {
+"doi": "10.1111/j.1096-3642.2005.00152.x",
+"title": "A new species of Halisaurus. from the Late Cretaceous phosphates of Morocco, and the phylogenetical relationships of the Halisaurinae (Squamata: Mosasauridae)",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2005,
+"authors": [
+"BARDET",
+"PEREDA SUBERBIOLA",
+"IAROCHENE",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "A new species of Halisaurus from the Late Cretaceous phosphates of Morocco, and the phylogenetical relationships of the Halisaurinae (Squamata: Mosasauridae)"
+},
+"bardet2013": {
+"doi": "10.1371/journal.pone.0063586",
+"title": "A Giant Chelonioid Turtle from the Late Cretaceous of Morocco with a Suction Feeding Apparatus Unique among Tetrapods",
+"journal": "PLoS ONE",
+"year": 2013,
+"authors": [
+"Bardet",
+"Jalil",
+"de Lapparent de Broin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "A Giant Chelonioid Turtle from the Late Cretaceous of Morocco with a Suction Feeding Apparatus Unique among Tetrapods"
+},
+"bardet2015": {
+"doi": "10.1016/j.gr.2014.08.014",
+"title": "Mosasaurids (Squamata) from the Maastrichtian Phosphates of Morocco: Biodiversity, palaeobiogeography and palaeoecology based on tooth morphoguilds",
+"journal": "Gondwana Research",
+"year": 2015,
+"authors": [
+"Bardet",
+"Houssaye",
+"Vincent",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Mosasaurids (Squamata) from the Maastrichtian Phosphates of Morocco: Biodiversity, palaeobiogeography and palaeoecology based on tooth morphoguilds"
+},
+"bardet2025": {
+"doi": "10.3390/d17020114",
+"title": "Mosasaurids Bare the Teeth: An Extraordinary Ecological Disparity in the Phosphates of Morocco Just Prior to the K/Pg Crisis",
+"journal": "Diversity",
+"year": 2025,
+"authors": [
+"Bardet",
+"Fischer",
+"Jalil",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Mosasaurids Bare the Teeth: An Extraordinary Ecological Disparity in the Phosphates of Morocco Just Prior to the K/Pg Crisis"
+},
+"egli2025": {
+"doi": "10.1017/jpa.2025.10183",
+"title": "Pseudocorax (Chondrichthyes, Lamniformes, Pseudocoracidae) in the Upper Maastrichtian phosphates of Khouribga Province, Morocco",
+"journal": "Journal of Paleontology",
+"year": 2025,
+"authors": [
+"Egli",
+"Goode",
+"Rempert",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Pseudocorax (Chondrichthyes, Lamniformes, Pseudocoracidae) in the Upper Maastrichtian phosphates of Khouribga Province, Morocco"
+},
+"elbamiki2020": {
+"doi": "10.1016/j.sedgeo.2020.105655",
+"title": "The Moroccan High Atlas phosphate-rich sediments: Unraveling the accumulation and differentiation processes",
+"journal": "Sedimentary Geology",
+"year": 2020,
+"authors": [
+"El Bamiki",
+"Séranne",
+"Chellaï",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "The Moroccan High Atlas phosphate-rich sediments: Unraveling the accumulation and differentiation processes"
+},
+"kocsis2014": {
+"doi": "10.1016/j.palaeo.2013.11.002",
+"title": "Comprehensive stable isotope investigation of marine biogenic apatite from the late Cretaceous–early Eocene phosphate series of Morocco",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2014,
+"authors": [
+"Kocsis",
+"Gheerbrant",
+"Mouflih",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Comprehensive stable isotope investigation of marine biogenic apatite from the late Cretaceous–early Eocene phosphate series of Morocco"
+},
+"labita2021": {
+"doi": "10.1016/j.cretres.2020.104679",
+"title": "An articulated pterosaur wing from the Upper Cretaceous (Maastrichtian) phosphates of Morocco",
+"journal": "Cretaceous Research",
+"year": 2021,
+"authors": [
+"Labita",
+"Martill"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "An articulated pterosaur wing from the Upper Cretaceous (Maastrichtian) phosphates of Morocco"
+},
+"longrich2018": {
+"doi": "10.1371/journal.pbio.2001663",
+"title": "Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary",
+"journal": "PLOS Biology",
+"year": 2018,
+"authors": [
+"Longrich",
+"Martill",
+"Andres"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary"
+},
+"longrich2022": {
+"doi": "10.1016/j.cretres.2022.105315",
+"title": "Thalassotitan atrox, a giant predatory mosasaurid (Squamata) from the upper Maastrichtian phosphates of Morocco",
+"journal": "Cretaceous Research",
+"year": 2022,
+"authors": [
+"Longrich",
+"Jalil",
+"Khaldoune",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Thalassotitan atrox, a giant predatory mosasaurid (Squamata) from the upper Maastrichtian phosphates of Morocco"
+},
+"longrich2023": {
+"doi": "10.3390/fossils1010002",
+"title": "Stelladens mysteriosus: A Strange New Mosasaurid (Squamata) from the Maastrichtian (Late Cretaceous) of Morocco",
+"journal": "Fossil Studies",
+"year": 2023,
+"authors": [
+"Longrich",
+"Jalil",
+"Pereda-Suberbiola",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Stelladens mysteriosus: A Strange New Mosasaurid (Squamata) from the Maastrichtian (Late Cretaceous) of Morocco"
+},
+"longrich2024car": {
+"doi": "10.3390/d17010025",
+"title": "A New Species of the Durophagous Mosasaurid Carinodens from the Late Maastrichtian Phosphates of Morocco and Implications for Maastrichtian Mosasaurid Diversity",
+"journal": "Diversity",
+"year": 2024,
+"authors": [
+"Longrich",
+"Pereda-Suberbiola",
+"Jalil",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "A New Species of the Durophagous Mosasaurid Carinodens from the Late Maastrichtian Phosphates of Morocco and Implications for Maastrichtian Mosasaurid Diversity"
+},
+"longrich2026plur": {
+"doi": "10.3390/d18030159",
+"title": "A Giant Halisaurine from the Late Maastrichtian of Morocco",
+"journal": "Diversity",
+"year": 2026,
+"authors": [
+"Longrich",
+"Jalil"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "A Giant Halisaurine from the Late Maastrichtian of Morocco"
+},
+"nelson2026": {
+"doi": "10.1002/ar.70248",
+"title": "Description of large, well‐preserved Enchodus specimens from the Bearpaw Formation of Alberta, Canada",
+"journal": "The Anatomical Record",
+"year": 2026,
+"authors": [
+"Nelson",
+"Murray",
+"Brinkman"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Description of large, well‐preserved Enchodus specimens from the Bearpaw Formation of Alberta, Canada"
+},
+"polcyn2012": {
+"doi": "10.2113/gssgfbull.183.2.123",
+"title": "Description of new specimens of Halisaurus arambourgi Bardet &amp; Pereda Suberbiola, 2005 and the relationships of Halisaurinae",
+"journal": "Bulletin de la Société Géologique de France",
+"year": 2012,
+"authors": [
+"Polcyn",
+"Lindgren",
+"Bardet",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Description of new specimens of Halisaurus arambourgi Bardet & Pereda Suberbiola, 2005 and the relationships of Halisaurinae"
+},
+"rothschild2005": {
+"doi": "10.1017/s0016774600021120",
+"title": "Mosasaur ascending: the phytogeny of bends",
+"journal": "Netherlands Journal of Geosciences",
+"year": 2005,
+"authors": [
+"Rothschild",
+"Martin"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Mosasaur ascending: the phytogeny of bends"
+},
+"schulp2005": {
+"doi": "10.1017/s0016774600021132",
+"title": "Feeding the Mechanical Mosasaur: what did Carinodens eat?",
+"journal": "Netherlands Journal of Geosciences",
+"year": 2005,
+"authors": [
+"Schulp"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Feeding the Mechanical Mosasaur: what did Carinodens eat?"
+},
+"schwimmer1997": {
+"doi": "10.2307/3515295",
+"title": "Scavenging by sharks of the genus Squalicorax in the Late Cretaceous of North America",
+"journal": "PALAIOS",
+"year": 1997,
+"authors": [
+"Schwimmer",
+"Stewart",
+"Williams"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Scavenging by sharks of the genus Squalicorax in the Late Cretaceous of North America"
+},
+"strong2020": {
+"doi": "10.1080/14772019.2020.1818322",
+"title": "A new species of longirostrine plioplatecarpine mosasaur (Squamata: Mosasauridae) from the Late Cretaceous of Morocco, with a re-evaluation of the problematic taxon ‘ Platecarpus ’ ptychodon",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2020,
+"authors": [
+"Strong",
+"Caldwell",
+"Konishi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "A new species of longirostrine plioplatecarpine mosasaur (Squamata: Mosasauridae) from the Late Cretaceous of Morocco, with a re-evaluation of the problematic taxon ‘Platecarpus’ ptychodon"
+},
+"suberbiola2003": {
+"doi": "10.1144/gsl.sp.2003.217.01.08",
+"title": "A new azhdarchid pterosaur from the Late Cretaceous phosphates of Morocco",
+"journal": "Geological Society, London, Special Publications",
+"year": 2003,
+"authors": [
+"Suberbiola",
+"Bardet",
+"Jouve",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "A new azhdarchid pterosaur from the Late Cretaceous phosphates of Morocco"
+},
+"vincent2011": {
+"doi": "10.1016/j.gr.2010.10.005",
+"title": "Zarafasaura oceanis, a new elasmosaurid (Reptilia: Sauropterygia) from the Maastrichtian Phosphates of Morocco and the palaeobiogeography of latest Cretaceous plesiosaurs",
+"journal": "Gondwana Research",
+"year": 2011,
+"authors": [
+"Vincent",
+"Bardet",
+"Pereda Suberbiola",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Zarafasaura oceanis, a new elasmosaurid (Reptilia: Sauropterygia) from the Maastrichtian Phosphates of Morocco and the palaeobiogeography of latest Cretaceous plesiosaurs"
+},
+"sharpe2024": {
+"doi": "10.1002/ar.25612",
+"title": "Reassessment of Xenodens calminechari with a discussion of tooth morphology in mosasaurs",
+"journal": "The Anatomical Record",
+"year": 2025,
+"authors": [
+"Sharpe",
+"Powers",
+"Caldwell"
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "Reassessment of Xenodens calminechari with a discussion of tooth morphology in mosasaurs"
+},
+"longrich2025xen": {
+"doi": "10.3390/d17120819",
+"title": "New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco",
+"journal": "Diversity",
+"year": 2025,
+"authors": [
+"Longrich",
+"Bardet",
+"Jalil",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:khouribga"
+],
+"first": "",
+"title_expected": "New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco"
 }
 }

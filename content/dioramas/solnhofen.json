@@ -151,7 +151,7 @@
   },
   {
    "name": "Pterodactylus",
-   "plan": "pterosaur",
+   "plan": "pterodactyl",
    "len_m": 0.5,
    "zone": "air",
    "home": [
@@ -168,7 +168,7 @@
   },
   {
    "name": "Rhamphorhynchus",
-   "plan": "pterosaur",
+   "plan": "rhamph",
    "len_m": 1,
    "zone": "air",
    "home": [

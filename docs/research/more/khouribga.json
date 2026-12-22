@@ -1,0 +1,1272 @@
+{
+ "site": "khouribga",
+ "checked": "2026-12-22",
+ "how_read": "‘Abstract’ means the abstract was read in Crossref. ‘Search summary’ means a search tool’s summary of the paper or of pages about it: treat those as leads and check them against the paper before they reach a page. No paper was read in full.",
+ "sea": {
+  "read_note": "No paper on the sea itself was read in full. Everything here is from search summaries unless it names a Crossref abstract.",
+  "age": "Upper Couche III: the last million years or so of the Cretaceous, about 67–66 million years ago, dated by shark teeth and by carbon and oxygen isotopes (kocsis2014, longrich2023). Lower Couche III is older by an amount nobody has pinned down.",
+  "bed": "At Sidi Daoui the whole Maastrichtian is squeezed into 2–5 m: a bone bed at the base, a grey lower Couche III and a yellow, fossil-packed upper Couche III (longrich2023). One bed holds up to about a million years, so sharing it means the same sea and age, not the same day.",
+  "depth_m": null,
+  "depth": "Unknown in metres: no figure was found. Sources say only ‘shallow’: a shallow seaway where high sea level let the eastern Atlantic flood much of north-west Africa. The bardet2025 abstract calls it a ‘shallow marine environment’. Print no number.",
+  "floor": {
+   "fact": "Loose phosphate sand made of bone, teeth, scales and fossil droppings.",
+   "status": "documented",
+   "refs": [
+    "longrich2022"
+   ],
+   "paint": "Pale to yellowish sand with scattered teeth and bones. The yellow is the rock’s colour today, so the living colour is inferred."
+  },
+  "upwelling": {
+   "fact": "Nutrient-rich water rising from depth off north-west Africa fed the phosphate; it was well established by the late Cretaceous.",
+   "status": "documented for the region",
+   "refs": [
+    "elbamiki2020"
+   ]
+  },
+  "bottom_life": {
+   "fact": "Clams of the genus Cucullea and the straight-shelled ammonite Baculites are reported as abundant in the Maastrichtian of the Moroccan phosphates; other ammonites are rare. Oysters, sea urchins and nautiloids are listed from phosphate rocks of the wider Moroccan basins.",
+   "status": "documented for the basins; not tied to upper Couche III at Khouribga",
+   "refs": [
+    "elbamiki2020"
+   ],
+   "source_note": "Cucullea and Baculites come from a search summary of a French review, ‘Les phosphates du Maroc : haut-lieu des fossiles du Maastrichtien-Éocène. Les faunes d’Invertébrés’. Its authors, year and DOI were not seen, so it cannot be cited yet.",
+   "paint": "A few clams on sand. No oyster reef: none was found reported here."
+  },
+  "plants": {
+   "fact": "Unknown. No seaweed, seagrass or plant evidence was found.",
+   "status": "unknown",
+   "paint": "Show none. Plankton can tint the water green; that follows from upwelling and is inferred."
+  },
+  "temperature": {
+   "fact": "About 27 °C, from an older oxygen-isotope study of Moroccan fish remains.",
+   "status": "reported in a search summary; site and paper not checked",
+   "refs": []
+  },
+  "coast": {
+   "fact": "Distance unknown. Dinosaur bones show land was within drifting range of a carcass, no more. One reference page calls the setting nearshore; labita2021 is summarised as calling it open marine.",
+   "status": "unknown",
+   "paint": "Open horizon is safest. A shore must be marked imagined."
+  },
+  "others_in_the_bed": "At least 16 kinds of mosasaur in upper Couche III (longrich2024car abstract). Also reported from the basin: the fish Stratodus, rays such as Rhombodus, and the crushing-jawed turtle Alienochelys."
+ },
+ "animals": [
+  {
+   "name": "Mosasaurus",
+   "latin": "Mosasaurus beaugei",
+   "len_was": 9,
+   "len_m": 9,
+   "len_range_m": [
+    8,
+    10
+   ],
+   "len_kind": "estimated by the authors, from unpublished specimens",
+   "len_basis": "About 8–10 m with a skull about 1 m long. Given in a figure caption of bardet2015, which rests it on the authors’ own observations of unpublished specimens. 9 is the middle of that range.",
+   "read": "Search summary of the bardet2015 figure caption. bardet2004 has no abstract in Crossref and was not read.",
+   "shape": [
+    {
+     "part": "skull",
+     "fact": "Long, robust skull about 1 m long.",
+     "status": "documented for this animal",
+     "from": "bardet2015 caption, search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "Large cutting teeth.",
+     "status": "documented for this animal",
+     "from": "sites.json, and the ‘cutter’ and ‘generalist’ groups in the bardet2025 abstract; which group beaugei is in was not read"
+    },
+    {
+     "part": "tail",
+     "fact": "A two-lobed tail fin, lower lobe larger because the backbone bends down into it: an upside-down shark tail.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013: a small mosasaurine from Harrana, Jordan, with the fluke and flipper outline preserved"
+    },
+    {
+     "part": "flippers",
+     "fact": "Four paddle-like flippers with no separate toes showing.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013 abstract as summarised: flipper outlines preserved on the Jordan animal"
+    },
+    {
+     "part": "skin",
+     "fact": "Tiny scales, about 2 to 4 mm across, so the skin reads as smooth from any distance. Some kinds have a keel on each scale, Platecarpus does not.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2010, lindgren2011 and other mosasaur skin papers; no skin was found reported for any Khouribga mosasaur"
+    },
+    {
+     "part": "colour",
+     "fact": "Dark back and paler belly is the best-supported scheme. The dark pigment is real (one mosasaur, about 85 million years old, not from Morocco); the pale belly is an inference, and Lindgren is quoted saying the turtle and mosasaur samples are too small to be sure.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2014 and its press coverage"
+    }
+   ],
+   "food": "Diet of this species: inferred from teeth only. A different species, M. missouriensis from Canada, has stomach contents reported as mostly fish with some squid (holwerda2025, search summary; its abstract confirms stomach contents are preserved in some of the mosasaurs studied).",
+   "eats": [
+    {
+     "who": "Enchodus",
+     "status": "inferred",
+     "why": "Fish-eating is known in another species of the genus. Nothing links beaugei itself to Enchodus."
+    }
+   ],
+   "bed": "Named from a tooth from Couche III; partial skeletons come from upper Couche III. Described as fairly scarce in the basin.",
+   "belongs_together": "yes",
+   "depth": "Unknown for this species. rothschild2005 reports dive-damaged bones in M. lemonnieri and M. conodon and reads them as deep or repeated divers; that reading is an inference and is not about beaugei.",
+   "refs": [
+    "bardet2004",
+    "bardet2015",
+    "bardet2025",
+    "holwerda2025",
+    "rothschild2005",
+    "lindgren2013",
+    "lindgren2014"
+   ]
+  },
+  {
+   "name": "Thalassotitan",
+   "latin": "Thalassotitan atrox",
+   "len_was": 9.5,
+   "len_m": 9,
+   "len_range_m": [
+    9,
+    10
+   ],
+   "len_kind": "estimated by the authors; skull measured",
+   "len_basis": "About 9 m. Longrich, its lead describer, writes ‘nine metres long’ with a 1.3 m head in a popular article. The longrich2026plur abstract gives another mosasaur a 1.25 m skull and about 9 m or more, ‘comparable in size’ to Thalassotitan. The largest skull is reported as about 1.4 m (1,422 mm). Press releases say ‘up to 12 m’: do not use that. The paper’s own body-length wording was not read.",
+   "read": "Search summaries of longrich2022, its press releases and a popular article by its author; longrich2026plur abstract read in Crossref.",
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "Short, wide muzzle and massive jaws.",
+     "status": "documented for this animal",
+     "from": "longrich2022, search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "Big, thick, cone-shaped teeth like a killer whale’s, many broken or worn down.",
+     "status": "documented for this animal",
+     "from": "longrich2022, search summary"
+    },
+    {
+     "part": "scars",
+     "fact": "Healed wounds on the face and jaws are unusually common in this animal: two small craters on one upper jaw, a large oval one near the tip of a lower jaw.",
+     "status": "documented for this animal",
+     "from": "longrich2022, search summary"
+    },
+    {
+     "part": "tail",
+     "fact": "A two-lobed tail fin, lower lobe larger because the backbone bends down into it: an upside-down shark tail.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013: a small mosasaurine from Harrana, Jordan, with the fluke and flipper outline preserved"
+    },
+    {
+     "part": "flippers",
+     "fact": "Four paddle-like flippers with no separate toes showing.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013 abstract as summarised: flipper outlines preserved on the Jordan animal"
+    },
+    {
+     "part": "skin",
+     "fact": "Tiny scales, about 2 to 4 mm across, so the skin reads as smooth from any distance. Some kinds have a keel on each scale, Platecarpus does not.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2010, lindgren2011 and other mosasaur skin papers; no skin was found reported for any Khouribga mosasaur"
+    },
+    {
+     "part": "colour",
+     "fact": "Dark back and paler belly is the best-supported scheme. The dark pigment is real (one mosasaur, about 85 million years old, not from Morocco); the pale belly is an inference, and Lindgren is quoted saying the turtle and mosasaur samples are too small to be sure.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2014 and its press coverage"
+    }
+   ],
+   "food": "Hunter of large, bony prey. The tooth wear is documented; the diet is inferred from it. Acid-worn remains of large fish including Enchodus jaws stripped of enamel, a sea turtle, a plesiosaur head about half a metre long, and jaws of at least three kinds of mosasaur come from the same beds. The authors call Thalassotitan the most likely eater, call the evidence circumstantial, and say other large mosasaurs cannot be ruled out. Some of the damage may have happened after death.",
+   "eats": [
+    {
+     "who": "Enchodus",
+     "status": "inferred, strong",
+     "why": "Acid-worn Enchodus jaws from the same beds."
+    },
+    {
+     "who": "Zarafasaura (or another elasmosaur)",
+     "status": "inferred, strong",
+     "why": "Acid-worn plesiosaur head; the kind is not given in what was read."
+    },
+    {
+     "who": "Gavialimimus",
+     "status": "inferred, strong",
+     "why": "An acid-worn Gavialimimus snout was found near Thalassotitan remains."
+    },
+    {
+     "who": "A sea turtle",
+     "status": "inferred, strong",
+     "why": "Acid-worn turtle bones. Not said to be Ocepechelon."
+    },
+    {
+     "who": "Halisaurus or other small mosasaurs",
+     "status": "inferred",
+     "why": "At least three mosasaur kinds among the acid-worn bones; that Halisaurus is one of them was not confirmed."
+    }
+   ],
+   "bed": "All named specimens are from upper Couche III, at Sidi Chennane and Sidi Daoui.",
+   "belongs_together": "yes",
+   "depth": "Unknown.",
+   "refs": [
+    "longrich2022",
+    "longrich2026plur",
+    "lindgren2013",
+    "lindgren2014"
+   ]
+  },
+  {
+   "name": "Gavialimimus",
+   "latin": "Gavialimimus ptychodon (was G. almaghribensis)",
+   "len_was": 7,
+   "len_m": 6,
+   "len_range_m": [
+    6,
+    8
+   ],
+   "len_kind": "skull measured; body only about the size of relatives",
+   "len_basis": "Skull about 1 m (measured, press reports of strong2020). Body: 6 m appears only in Wikipedia with no named source; one news report says the body size is unclear. bardet2025 calls its whole group ‘medium-size’, with medium meaning under 8 m. Say ‘about 6 m’ and mark it uncertain.",
+   "read": "bardet2025 abstract read in Crossref; strong2020 through search summaries only.",
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "Very long, narrow snout, like a gharial’s.",
+     "status": "documented for this animal",
+     "from": "strong2020, search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "Upper and lower teeth interlock when the mouth is shut.",
+     "status": "documented for this animal",
+     "from": "strong2020, search summary"
+    },
+    {
+     "part": "tail",
+     "fact": "A two-lobed tail fin, lower lobe larger because the backbone bends down into it: an upside-down shark tail.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013: a small mosasaurine from Harrana, Jordan, with the fluke and flipper outline preserved"
+    },
+    {
+     "part": "flippers",
+     "fact": "Four paddle-like flippers with no separate toes showing.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013 abstract as summarised: flipper outlines preserved on the Jordan animal"
+    },
+    {
+     "part": "skin",
+     "fact": "Tiny scales, about 2 to 4 mm across, so the skin reads as smooth from any distance. Some kinds have a keel on each scale, Platecarpus does not.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2010, lindgren2011 and other mosasaur skin papers; no skin was found reported for any Khouribga mosasaur"
+    },
+    {
+     "part": "colour",
+     "fact": "Dark back and paler belly is the best-supported scheme. The dark pigment is real (one mosasaur, about 85 million years old, not from Morocco); the pale belly is an inference, and Lindgren is quoted saying the turtle and mosasaur samples are too small to be sure.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2014 and its press coverage"
+    },
+    {
+     "part": "body",
+     "fact": "Little of the body is known: one skull with scraps of skeleton.",
+     "status": "documented for this animal",
+     "from": "strong2020, search summary"
+    }
+   ],
+   "food": "Fast-moving prey such as fish: inferred from the snout and teeth. No stomach contents.",
+   "eats": [
+    {
+     "who": "Enchodus and other fish",
+     "status": "inferred",
+     "why": "Snout and interlocking teeth."
+    }
+   ],
+   "bed": "Upper Couche III. bardet2025 treats the first skull’s exact origin as uncertain and its level as worked out afterwards.",
+   "belongs_together": "yes, with that caution",
+   "depth": "Unknown.",
+   "refs": [
+    "strong2020",
+    "bardet2025",
+    "longrich2022"
+   ]
+  },
+  {
+   "name": "Halisaurus",
+   "latin": "Halisaurus arambourgi",
+   "len_was": 4,
+   "len_m": 4,
+   "len_range_m": [
+    3,
+    5
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "3–4 m for an adult in the original description (bardet2005); 4–5 m for the genus in the longrich2026plur abstract. 4 satisfies both.",
+   "read": "longrich2026plur and polcyn2012 abstracts read in Crossref; bardet2005 through a search summary of its Zenodo text.",
+   "shape": [
+    {
+     "part": "body",
+     "fact": "Small and slender.",
+     "status": "documented for this animal",
+     "from": "bardet2005, search summary; a nearly complete skull and skeleton is described in polcyn2012"
+    },
+    {
+     "part": "tail",
+     "fact": "Tail bends down and probably carried a crescent-shaped fluke.",
+     "status": "documented for this animal",
+     "from": "polcyn2012 abstract: from the vertebrae of this species; the fin’s outline itself is inferred"
+    },
+    {
+     "part": "teeth",
+     "fact": "Many small hooked teeth, all of the piercing kind.",
+     "status": "documented for this animal",
+     "from": "bardet2025 abstract for its group; search summary for the hooks"
+    },
+    {
+     "part": "eyes",
+     "fact": "A Japanese relative had forward-facing eyes and may have hunted at night. Not known for Halisaurus.",
+     "status": "inferred from relatives",
+     "from": "konishi2015, search summary"
+    },
+    {
+     "part": "flippers",
+     "fact": "Four paddle-like flippers with no separate toes showing.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013 abstract as summarised: flipper outlines preserved on the Jordan animal"
+    },
+    {
+     "part": "skin",
+     "fact": "Tiny scales, about 2 to 4 mm across, so the skin reads as smooth from any distance. Some kinds have a keel on each scale, Platecarpus does not.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2010, lindgren2011 and other mosasaur skin papers; no skin was found reported for any Khouribga mosasaur"
+    },
+    {
+     "part": "colour",
+     "fact": "Dark back and paler belly is the best-supported scheme. The dark pigment is real (one mosasaur, about 85 million years old, not from Morocco); the pale belly is an inference, and Lindgren is quoted saying the turtle and mosasaur samples are too small to be sure.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2014 and its press coverage"
+    }
+   ],
+   "food": "Small fish and squid: inferred from small hooked teeth and small size.",
+   "eats": [
+    {
+     "who": "small fish and squid-like animals",
+     "status": "inferred",
+     "why": "Teeth and size. Do not show it taking a full-sized Enchodus."
+    }
+   ],
+   "bed": "Upper Couche III, Grand Daoui area near Khouribga.",
+   "belongs_together": "yes",
+   "depth": "Weak evidence for shallow habits: rothschild2005 found no dive damage in Halisaurus bones. Inference only, and not on Moroccan bones as far as was read.",
+   "refs": [
+    "bardet2005",
+    "polcyn2012",
+    "longrich2026plur",
+    "rothschild2005",
+    "konishi2015",
+    "bardet2025"
+   ]
+  },
+  {
+   "name": "Carinodens",
+   "latin": "Carinodens belgicus, C. minalmamar and C. acrodon",
+   "len_was": 3,
+   "len_m": 3,
+   "len_range_m": [
+    2.5,
+    3
+   ],
+   "len_kind": "estimated by authors from jaws",
+   "len_basis": "About 2.5–3 m, worked out from a skull thought to be under 40 cm (a 2024–25 Diversity paper on C. belgicus, search summary); about 3 m in an older review. Nothing separate for the two Moroccan species. bardet2025 gives 2 m as the smallest size in its group.",
+   "read": "schulp2005, schulp2009, longrich2024car and bardet2025 abstracts read in Crossref; lengths through a search summary.",
+   "shape": [
+    {
+     "part": "jaws",
+     "fact": "Long, slender lower jaw with 17–18 teeth.",
+     "status": "documented for this animal",
+     "from": "schulp2009 abstract; longrich2024car search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "Low, rectangular teeth flattened from the sides; C. acrodon has taller, three-cornered ones.",
+     "status": "documented for this animal",
+     "from": "longrich2024car abstract"
+    },
+    {
+     "part": "body",
+     "fact": "Known only from jaws and teeth in what was read; draw a plain small mosasaur.",
+     "status": "unknown"
+    },
+    {
+     "part": "tail",
+     "fact": "A two-lobed tail fin, lower lobe larger because the backbone bends down into it: an upside-down shark tail.",
+     "status": "inferred from relatives",
+     "from": "lindgren2013: a small mosasaurine from Harrana, Jordan, with the fluke and flipper outline preserved"
+    },
+    {
+     "part": "skin",
+     "fact": "Tiny scales, about 2 to 4 mm across, so the skin reads as smooth from any distance. Some kinds have a keel on each scale, Platecarpus does not.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2010, lindgren2011 and other mosasaur skin papers; no skin was found reported for any Khouribga mosasaur"
+    },
+    {
+     "part": "colour",
+     "fact": "Dark back and paler belly is the best-supported scheme. The dark pigment is real (one mosasaur, about 85 million years old, not from Morocco); the pale belly is an inference, and Lindgren is quoted saying the turtle and mosasaur samples are too small to be sure.",
+     "status": "inferred from relatives",
+     "from": "search summary of lindgren2014 and its press coverage"
+    }
+   ],
+   "food": "Small shellfish and crab-like animals: tested with a model jaw (schulp2005), so an inference with an experiment behind it. The same paper says its food need not have been only shelled. longrich2024car notes the slim jaws could not take a very hard bite.",
+   "eats": [
+    {
+     "who": "small shellfish and crustaceans",
+     "status": "inferred, tested with a model jaw",
+     "why": "schulp2005"
+    }
+   ],
+   "bed": "Upper Couche III (C. acrodon stated; C. belgicus reported from upper Maastrichtian levels).",
+   "belongs_together": "yes",
+   "depth": "Bottom feeding is inferred from the food, not shown.",
+   "refs": [
+    "schulp2005",
+    "schulp2009",
+    "longrich2024car",
+    "bardet2025"
+   ]
+  },
+  {
+   "name": "Xenodens",
+   "latin": "Xenodens calminechari",
+   "len_was": 1.6,
+   "len_m": 1,
+   "len_range_m": [
+    1,
+    1.6
+   ],
+   "len_kind": "estimated by the authors from one upper jaw",
+   "len_basis": "About 1 m in the 2021 description (search summary), ‘size of a small porpoise’ in its press release. 1.6 m was found only on a popular site. The 2025 paper’s figure, if it gives one, was not read.",
+   "read": "sharpe2024 and longrich2025xen abstracts read in Crossref; longrich2021xen through search summaries.",
+   "shape": [
+    {
+     "part": "teeth",
+     "fact": "Small blade-like teeth packed edge to edge like a saw.",
+     "status": "documented for this animal, but disputed",
+     "from": "longrich2021xen; sharpe2024 argues the teeth were glued into the jaw"
+    },
+    {
+     "part": "body",
+     "fact": "Unknown: two upper jaws only.",
+     "status": "unknown"
+    }
+   ],
+   "food": "Said to slice flesh and bite pieces from larger animals: inferred from the teeth.",
+   "eats": [],
+   "bed": "Upper Couche III, Sidi Chennane; second jaw from Sidi Daoui.",
+   "belongs_together": "same bed, but its identity is disputed",
+   "depth": "Unknown.",
+   "refs": [
+    "longrich2021xen",
+    "sharpe2024",
+    "longrich2025xen"
+   ],
+   "warning": "Dispute still open: sharpe2024 calls it a doubtful name built on a forged fossil; longrich2025xen answers with CT scans and a second jaw; in October 2026 Retraction Watch reported the journal declined to retract sharpe2024. Safest to leave it out of the picture."
+  },
+  {
+   "name": "Zarafasaura",
+   "latin": "Zarafasaura oceanis",
+   "len_was": 6,
+   "len_m": 5,
+   "len_range_m": [
+    5,
+    7
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "About 5 m for the adult first specimen, in the vincent2011 abstract (as summarised); the largest elasmosaur from the same deposits may have been nearer 7 m but is not certainly this species. Popular pages say 7 m; Wikipedia says 3–4 m.",
+   "read": "Search summary of the vincent2011 and lomax2013 abstracts. Crossref holds no abstract.",
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "Short snout and wide palate.",
+     "status": "documented for this animal",
+     "from": "lomax2013, search summary"
+    },
+    {
+     "part": "skull",
+     "fact": "The first skull is crushed; a second is more complete but heavily restored.",
+     "status": "documented for this animal",
+     "from": "vincent2011, lomax2013, search summary"
+    },
+    {
+     "part": "neck",
+     "fact": "Very long neck, small head, as in all elasmosaurs. Number of neck bones for this species not found.",
+     "status": "inferred from relatives"
+    },
+    {
+     "part": "flippers",
+     "fact": "Four long flippers; fore and hind flippers are known in the mounted skeleton.",
+     "status": "documented for this animal",
+     "from": "lomax2013, search summary"
+    },
+    {
+     "part": "neck pose",
+     "fact": "Do not raise the neck like a swan’s. This is general knowledge; no paper on it was read.",
+     "status": "inferred from relatives"
+    },
+    {
+     "part": "teeth",
+     "fact": "Slender interlocking teeth, as in relatives; not confirmed for this species.",
+     "status": "inferred from relatives"
+    },
+    {
+     "part": "colour and tail fin",
+     "fact": "",
+     "status": "unknown"
+    }
+   ],
+   "food": "Unknown for this species. A Kansas elasmosaur has small fish including Enchodus in its stomach; two from Australia had shellfish, snails and crustaceans.",
+   "eats": [
+    {
+     "who": "small Enchodus and other small fish",
+     "status": "inferred from a Kansas relative",
+     "why": "Stomach contents, fish under about 50 cm (search summary)."
+    }
+   ],
+   "bed": "Upper Couche III, Sidi Daoui. lomax2013 argues the first specimen and the second jaw may be put together from more than one animal.",
+   "belongs_together": "yes",
+   "depth": "Unknown. Teeth of elasmosaurs from the Netherlands, not Morocco, give the same chemical signal as mosasaurs there (schulp2016).",
+   "refs": [
+    "vincent2011",
+    "lomax2013",
+    "schulp2016"
+   ]
+  },
+  {
+   "name": "Ocepechelon",
+   "latin": "Ocepechelon bouyai",
+   "len_was": 3,
+   "len_m": 2.4,
+   "len_range_m": [
+    2.4,
+    4
+   ],
+   "len_kind": "skull measured; body only a guess from relatives",
+   "len_basis": "Only the skull is known: 70 cm long, 43 cm wide (measured). 2.4 m total with a 1.3–1.5 m shell is given by Wikipedia without a source in what was read; a popular page says up to 4 m. No length by the authors was found.",
+   "read": "Search summaries of the bardet2013 abstract and text; not read directly.",
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "A bony tube, opening only about 6 cm across, like a pipette or a pipefish’s mouth.",
+     "status": "documented for this animal",
+     "from": "bardet2013, search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "None: it is a turtle.",
+     "status": "documented for this animal"
+    },
+    {
+     "part": "lower jaw",
+     "fact": "Never found.",
+     "status": "unknown"
+    },
+    {
+     "part": "shell",
+     "fact": "Never found. A leathery or a hard shell are both guesses; the leatherback is a close living relative.",
+     "status": "unknown"
+    },
+    {
+     "part": "flippers",
+     "fact": "Long front flippers, as in all sea turtles.",
+     "status": "inferred from relatives"
+    },
+    {
+     "part": "colour",
+     "fact": "A dark back is known in a fossil leatherback relative.",
+     "status": "inferred from relatives",
+     "from": "lindgren2014, search summary"
+    }
+   ],
+   "food": "Sucked in small fish, squid-like animals and perhaps jellyfish: inferred from the snout. No stomach contents.",
+   "eats": [
+    {
+     "who": "small fish, squid-like animals, jellyfish",
+     "status": "inferred",
+     "why": "Mouth only about 6 cm across: it could not swallow an adult Enchodus."
+    }
+   ],
+   "bed": "Upper Couche III, Sidi Chennane.",
+   "belongs_together": "yes",
+   "depth": "Unknown.",
+   "refs": [
+    "bardet2013",
+    "lindgren2014"
+   ]
+  },
+  {
+   "name": "Enchodus",
+   "latin": "Enchodus bursauxi, E. elegans and E. libycus are listed from the basin",
+   "len_was": 1,
+   "len_m": 1,
+   "len_range_m": [
+    0.5,
+    1.5
+   ],
+   "len_kind": "about the size of relatives",
+   "len_basis": "No length found for the Moroccan species. A complete E. petrosus from North America is 0.85 m; the largest skulls suggest 1.5 m (nelson2026).",
+   "read": "nelson2026 abstract read in Crossref; the 0.85 m figure and Moroccan species list through search summaries.",
+   "shape": [
+    {
+     "part": "teeth",
+     "fact": "Long fangs at the front of the mouth, top and bottom.",
+     "status": "documented for this animal",
+     "from": "isolated fangs and jaws are abundant in the basin, search summary"
+    },
+    {
+     "part": "body",
+     "fact": "Slim fish with a forked tail; a tail fin of a relative is described.",
+     "status": "inferred from relatives",
+     "from": "nelson2026 abstract"
+    }
+   ],
+   "food": "Smaller fish and squid: inferred from the fangs.",
+   "eats": [
+    {
+     "who": "smaller fish",
+     "status": "inferred",
+     "why": "Fangs."
+    }
+   ],
+   "bed": "Couche III. Acid-worn Enchodus jaws are reported from the upper Couche III site with Thalassotitan.",
+   "belongs_together": "yes",
+   "depth": "Unknown.",
+   "refs": [
+    "nelson2026",
+    "longrich2022"
+   ],
+   "note": "Living in shoals is an assumption: no evidence for or against was found."
+  },
+  {
+   "name": "Sharks",
+   "latin": "Cretolamna maroccana as the model; Pseudocorax heteroserratus and Squalicorax also present",
+   "len_was": 2.5,
+   "len_m": 2,
+   "len_range_m": [
+    2,
+    3
+   ],
+   "len_kind": "estimated by the authors from a partial skeleton",
+   "len_basis": "About 2 m for a partial skeleton of “Cretalamna” maroccana, a mackerel shark, from Couche III (search summary). Squalicorax elsewhere reaches about 3 m. Pseudocorax: size unknown, teeth only.",
+   "read": "egli2025 abstract read in Crossref; the skeleton paper through a search summary (journal and DOI not found).",
+   "shape": [
+    {
+     "part": "body",
+     "fact": "Backbone of 59 vertebrae, jaws and over 60 teeth known. Outline is that of a general mackerel shark.",
+     "status": "inferred from relatives",
+     "from": "search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "Pseudocorax teeth run from smooth to coarsely saw-edged.",
+     "status": "documented for this animal",
+     "from": "egli2025 abstract"
+    }
+   ],
+   "food": "Fish, and dead animals. In North America Squalicorax fed on carcasses, with a tooth found stuck in a rotted mosasaur backbone (schwimmer1997, search summary). No bitten bone from Khouribga was found in what was read.",
+   "eats": [
+    {
+     "who": "a dead mosasaur or dinosaur",
+     "status": "inferred from North American finds",
+     "why": "schwimmer1997"
+    },
+    {
+     "who": "Enchodus",
+     "status": "imagined",
+     "why": "No evidence read."
+    }
+   ],
+   "bed": "Upper Couche III, Sidi Chennane, for Pseudocorax. The mackerel shark block was bought, then matched to a bone bed 2.65 m below the top of the Maastrichtian at Sidi Chennane; whether that is upper or lower Couche III was not found.",
+   "belongs_together": "yes for Pseudocorax; probably for the mackerel shark",
+   "depth": "Unknown.",
+   "refs": [
+    "egli2025",
+    "schwimmer1997",
+    "cappetta2014"
+   ]
+  },
+  {
+   "name": "Giant pterosaur",
+   "latin": "Phosphatodraco mauritanicus",
+   "len_was": 5,
+   "len_m": 5,
+   "len_range_m": [
+    4,
+    5
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "Wingspan ‘close to 5 m’, by comparing neck bones with relatives. If one neck bone is numbered differently, about 4 m.",
+   "read": "suberbiola2003 abstract read in Crossref; the 4 m alternative through a search summary.",
+   "shape": [
+    {
+     "part": "neck",
+     "fact": "Very long, stiff neck; five neck bones of one animal.",
+     "status": "documented for this animal",
+     "from": "suberbiola2003 abstract"
+    },
+    {
+     "part": "beak",
+     "fact": "Long and toothless, as in relatives.",
+     "status": "inferred from relatives"
+    },
+    {
+     "part": "crest, body, wings",
+     "fact": "A wing named Tethydraco from the same phosphates may be the same animal; disputed.",
+     "status": "unknown",
+     "from": "labita2021, search summary"
+    }
+   ],
+   "food": "Unknown. Relatives are usually pictured hunting on land; labita2021 doubts that because their bones are common in this sea.",
+   "eats": [],
+   "bed": "Upper Couche III, Sidi Daoui.",
+   "belongs_together": "yes",
+   "depth": "Air. Flying over the sea is reasonable; fishing is not shown.",
+   "refs": [
+    "suberbiola2003",
+    "labita2021",
+    "longrich2018"
+   ],
+   "note": "‘Giant’ is too strong at 5 m, about half the wingspan usually given for Quetzalcoatlus. Call it large."
+  },
+  {
+   "name": "Seagoing pterosaurs",
+   "latin": "Alcione elainus as the model; also Simurghia, Barbaridactylus and Tethydraco",
+   "len_was": 2,
+   "len_m": 2,
+   "len_range_m": [
+    1.8,
+    5
+   ],
+   "len_kind": "estimated by the authors from single bones",
+   "len_basis": "Wingspans: Alcione about 1.8–2.4 m; Barbaridactylus, Simurghia and Tethydraco about 5 m (Barbaridactylus also given as 4 m).",
+   "read": "Search summaries of longrich2018 and reference sites; no abstract in Crossref.",
+   "shape": [
+    {
+     "part": "wings",
+     "fact": "Alcione had unusually short outer wings and may have dived for food; others had long, narrow wings.",
+     "status": "documented for this animal; diving is inferred",
+     "from": "longrich2018, search summary"
+    },
+    {
+     "part": "head",
+     "fact": "Unknown for Barbaridactylus and not confirmed for the others. Do not paint a tall antler crest as fact.",
+     "status": "unknown"
+    }
+   ],
+   "food": "Fish: inferred from their family and from living over open sea.",
+   "eats": [
+    {
+     "who": "small fish",
+     "status": "inferred",
+     "why": "Family and setting."
+    }
+   ],
+   "bed": "Couche III, mostly Sidi Daoui, some from the middle of the bed and several from a layer about 2 m below it.",
+   "belongs_together": "close, not exact",
+   "depth": "Air and surface.",
+   "refs": [
+    "longrich2018"
+   ]
+  },
+  {
+   "name": "Titanosaur",
+   "latin": "Phosphatotitan khouribgaensis",
+   "len_was": 12,
+   "len_m": 11,
+   "len_range_m": [
+    10,
+    12
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "About 10–12 m, reported from longrich2026tit by a specialist blog; weight 3.5–4 tonnes in the abstract.",
+   "read": "longrich2026tit abstract read in Crossref; length and bed through search summaries.",
+   "shape": [
+    {
+     "part": "body",
+     "fact": "Back, hip and tail bones and part of the pelvis. No head, neck or legs.",
+     "status": "documented for this animal",
+     "from": "longrich2026tit abstract and search summary"
+    }
+   ],
+   "food": "Plants: general knowledge.",
+   "eats": [],
+   "bed": "LOWER Couche III, Sidi Chennane: a slightly older layer than the others.",
+   "belongs_together": "no",
+   "depth": "Land. Its bones washed in.",
+   "refs": [
+    "longrich2026tit"
+   ],
+   "warning": "Leave out of this scene."
+  },
+  {
+   "name": "Duckbill",
+   "latin": "Minqaria bata",
+   "len_was": 3.5,
+   "len_m": 3.5,
+   "len_range_m": [
+    3.5,
+    3.5
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "About 3.5 m, and full grown. Larger duckbills of about 6 m were also present.",
+   "read": "longrich2024minq abstract read in Crossref.",
+   "shape": [
+    {
+     "part": "head",
+     "fact": "Upper jaw, lower jaw and braincase known. The crest is not preserved in what was read; crests are usual in its family.",
+     "status": "inferred from relatives"
+    },
+    {
+     "part": "body",
+     "fact": "Unknown; draw as a small duckbill.",
+     "status": "unknown"
+    }
+   ],
+   "food": "Plants: inferred from the family’s teeth.",
+   "eats": [],
+   "bed": "Upper Couche III, Sidi Chennane.",
+   "belongs_together": "yes, but as bones washed into the sea",
+   "depth": "Land. How far the shore was is unknown.",
+   "refs": [
+    "longrich2024minq"
+   ],
+   "note": "If shown at all, a tiny far shape on a shore marked as imagined."
+  }
+ ],
+ "best_event": {
+  "what": "A scarred Thalassotitan brings up a pellet of the hard parts of its last meals. Acid-worn Enchodus jaws and turtle bones drift down to the phosphate sand.",
+  "documented": [
+   "Acid-worn Enchodus jaws, turtle bones, a plesiosaur head and mosasaur jaws lie in the same beds as Thalassotitan.",
+   "Thalassotitan teeth are heavily broken and worn.",
+   "Healed wounds are common on Thalassotitan jaws."
+  ],
+  "inferred": [
+   "That stomach acid did the damage.",
+   "That Thalassotitan was the eater: the authors call it most likely, on circumstantial evidence.",
+   "That the remains were coughed up as pellets."
+  ],
+  "imagined": [
+   "The moment itself, the colours and the other animals nearby."
+  ],
+  "why_this_one": "It is the only event found whose evidence comes from this place and this bed, and it needs no gore.",
+  "second_choice": "Two Thalassotitan facing off, both with old scars. The healed wounds are documented; that their own kind made them is inferred.",
+  "refs": [
+   "longrich2022"
+  ]
+ },
+ "refs": [
+  {
+   "key": "bardet2004",
+   "first_author": "Bardet",
+   "year": 2004,
+   "title": "Mosasaurus beaugei Arambourg, 1952 (Squamata, Mosasauridae) from the Late Cretaceous phosphates of Morocco",
+   "doi": "10.1016/j.geobios.2003.02.006",
+   "read": "Title only"
+  },
+  {
+   "key": "bardet2005",
+   "first_author": "Bardet",
+   "year": 2005,
+   "title": "A new species of Halisaurus from the Late Cretaceous phosphates of Morocco, and the phylogenetical relationships of the Halisaurinae (Squamata: Mosasauridae)",
+   "doi": "10.1111/j.1096-3642.2005.00152.x",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "bardet2013",
+   "first_author": "Bardet",
+   "year": 2013,
+   "title": "A Giant Chelonioid Turtle from the Late Cretaceous of Morocco with a Suction Feeding Apparatus Unique among Tetrapods",
+   "doi": "10.1371/journal.pone.0063586",
+   "read": "Search summary only; Crossref record seen, no abstract there"
+  },
+  {
+   "key": "bardet2015",
+   "first_author": "Bardet",
+   "year": 2015,
+   "title": "Mosasaurids (Squamata) from the Maastrichtian Phosphates of Morocco: Biodiversity, palaeobiogeography and palaeoecology based on tooth morphoguilds",
+   "doi": "10.1016/j.gr.2014.08.014",
+   "read": "Search summary only; Crossref record seen, no abstract there"
+  },
+  {
+   "key": "bardet2025",
+   "first_author": "Bardet",
+   "year": 2025,
+   "title": "Mosasaurids Bare the Teeth: An Extraordinary Ecological Disparity in the Phosphates of Morocco Just Prior to the K/Pg Crisis",
+   "doi": "10.3390/d17020114",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "cappetta2014",
+   "first_author": "Cappetta",
+   "year": 2014,
+   "title": "Marine vertebrate faunas from the Maastrichtian phosphates of Benguérir (Ganntour Basin, Morocco): Biostratigraphy, palaeobiogeography and palaeoecology",
+   "doi": "10.1016/j.palaeo.2014.04.020",
+   "read": "Title only"
+  },
+  {
+   "key": "egli2025",
+   "first_author": "Egli",
+   "year": 2025,
+   "title": "Pseudocorax (Chondrichthyes, Lamniformes, Pseudocoracidae) in the Upper Maastrichtian phosphates of Khouribga Province, Morocco",
+   "doi": "10.1017/jpa.2025.10183",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "elbamiki2020",
+   "first_author": "El Bamiki",
+   "year": 2020,
+   "title": "The Moroccan High Atlas phosphate-rich sediments: Unraveling the accumulation and differentiation processes",
+   "doi": "10.1016/j.sedgeo.2020.105655",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "holwerda2025",
+   "first_author": "Holwerda",
+   "year": 2025,
+   "title": "Mosasaur Feeding Ecology from the Campanian Bearpaw Formation, Alberta, Canada: A Preliminary Multi-Proxy Approach",
+   "doi": "10.3390/d17030205",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "kocsis2014",
+   "first_author": "Kocsis",
+   "year": 2014,
+   "title": "Comprehensive stable isotope investigation of marine biogenic apatite from the late Cretaceous–early Eocene phosphate series of Morocco",
+   "doi": "10.1016/j.palaeo.2013.11.002",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "konishi2015",
+   "first_author": "Konishi",
+   "year": 2015,
+   "title": "A new halisaurine mosasaur (Squamata: Halisaurinae) from Japan: the first record in the western Pacific realm and the first documented insights into binocular vision in mosasaurs",
+   "doi": "10.1080/14772019.2015.1113447",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "labita2021",
+   "first_author": "Labita",
+   "year": 2021,
+   "title": "An articulated pterosaur wing from the Upper Cretaceous (Maastrichtian) phosphates of Morocco",
+   "doi": "10.1016/j.cretres.2020.104679",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "lindgren2010",
+   "first_author": "Lindgren",
+   "year": 2010,
+   "title": "Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur",
+   "doi": "10.1371/journal.pone.0011998",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "lindgren2011",
+   "first_author": "Lindgren",
+   "year": 2011,
+   "title": "Three-Dimensionally Preserved Integument Reveals Hydrodynamic Adaptations in the Extinct Marine Lizard Ectenosaurus (Reptilia, Mosasauridae)",
+   "doi": "10.1371/journal.pone.0027343",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "lindgren2013",
+   "first_author": "Lindgren",
+   "year": 2013,
+   "title": "Soft tissue preservation in a fossil marine lizard with a bilobed tail fin",
+   "doi": "10.1038/ncomms3423",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "lindgren2014",
+   "first_author": "Lindgren",
+   "year": 2014,
+   "title": "Skin pigmentation provides evidence of convergent melanism in extinct marine reptiles",
+   "doi": "10.1038/nature12899",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "lomax2013",
+   "first_author": "Lomax",
+   "year": 2013,
+   "title": "A new specimen of the elasmosaurid plesiosaur Zarafasaura oceanis from the Upper Cretaceous (Maastrichtian) of Morocco",
+   "doi": null,
+   "read": "Search summary only. Paludicola 9(2):97–109; not found in Crossref, so verify_refs.py may not match it",
+   "new": true
+  },
+  {
+   "key": "longrich2018",
+   "first_author": "Longrich",
+   "year": 2018,
+   "title": "Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary",
+   "doi": "10.1371/journal.pbio.2001663",
+   "read": "Search summary only; Crossref record seen, no abstract there"
+  },
+  {
+   "key": "longrich2021xen",
+   "first_author": "Longrich",
+   "year": 2021,
+   "title": "Xenodens calminechari gen. et sp. nov., a bizarre mosasaurid (Mosasauridae, Squamata) with shark-like cutting teeth from the upper Maastrichtian of Morocco, North Africa",
+   "doi": "10.1016/j.cretres.2021.104764",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "longrich2022",
+   "first_author": "Longrich",
+   "year": 2022,
+   "title": "Thalassotitan atrox, a giant predatory mosasaurid (Squamata) from the upper Maastrichtian phosphates of Morocco",
+   "doi": "10.1016/j.cretres.2022.105315",
+   "read": "Search summaries of the paper’s text, press releases and the author’s own popular articles; no abstract in Crossref"
+  },
+  {
+   "key": "longrich2023",
+   "first_author": "Longrich",
+   "year": 2023,
+   "title": "Stelladens mysteriosus: A Strange New Mosasaurid (Squamata) from the Maastrichtian (Late Cretaceous) of Morocco",
+   "doi": "10.3390/fossils1010002",
+   "read": "Abstract, in Crossref; bed description through a search summary",
+   "new": true
+  },
+  {
+   "key": "longrich2024car",
+   "first_author": "Longrich",
+   "year": 2024,
+   "title": "A New Species of the Durophagous Mosasaurid Carinodens from the Late Maastrichtian Phosphates of Morocco and Implications for Maastrichtian Mosasaurid Diversity",
+   "doi": "10.3390/d17010025",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "longrich2024minq",
+   "first_author": "Longrich",
+   "year": 2024,
+   "title": "A new small duckbilled dinosaur (Hadrosauridae: Lambeosaurinae) from Morocco and dinosaur diversity in the late Maastrichtian of North Africa",
+   "doi": "10.1038/s41598-024-53447-9",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "longrich2025xen",
+   "first_author": "Longrich",
+   "year": 2025,
+   "title": "New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco",
+   "doi": "10.3390/d17120819",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "longrich2026plur",
+   "first_author": "Longrich",
+   "year": 2026,
+   "title": "A Giant Halisaurine from the Late Maastrichtian of Morocco",
+   "doi": "10.3390/d18030159",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "longrich2026tit",
+   "first_author": "Longrich",
+   "year": 2026,
+   "title": "A Titanosaurian Sauropod with South American Affinities (Lognkosauria: Argentinosauridae) from the Late Maastrichtian of Morocco and Evidence for Dinosaur Endemism in Africa",
+   "doi": "10.3390/d18050241",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "nelson2026",
+   "first_author": "Nelson",
+   "year": 2026,
+   "title": "Description of large, well‐preserved Enchodus specimens from the Bearpaw Formation of Alberta, Canada",
+   "doi": "10.1002/ar.70248",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "polcyn2012",
+   "first_author": "Polcyn",
+   "year": 2012,
+   "title": "Description of new specimens of Halisaurus arambourgi Bardet & Pereda Suberbiola, 2005 and the relationships of Halisaurinae",
+   "doi": "10.2113/gssgfbull.183.2.123",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "rothschild2005",
+   "first_author": "Rothschild",
+   "year": 2005,
+   "title": "Mosasaur ascending: the phytogeny of bends",
+   "doi": "10.1017/s0016774600021120",
+   "read": "Search summary of its abstract",
+   "new": true
+  },
+  {
+   "key": "schulp2005",
+   "first_author": "Schulp",
+   "year": 2005,
+   "title": "Feeding the Mechanical Mosasaur: what did Carinodens eat?",
+   "doi": "10.1017/s0016774600021132",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "schulp2009",
+   "first_author": "Schulp",
+   "year": 2009,
+   "title": "A new species of the durophagous mosasaur Carinodens (Squamata, Mosasauridae) and additional material of Carinodens belgicus from the Maastrichtian phosphates of Morocco",
+   "doi": "10.1017/s0016774600000871",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "schulp2013",
+   "first_author": "Schulp",
+   "year": 2013,
+   "title": "On diving and diet: resource partitioning in type-Maastrichtian mosasaurs",
+   "doi": "10.1017/s001677460000010x",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "schulp2016",
+   "first_author": "Schulp",
+   "year": 2016,
+   "title": "Stable isotopes, niche partitioning and the paucity of elasmosaur remains in the Maastrichtian type area",
+   "doi": "10.1017/njg.2016.20",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "schwimmer1997",
+   "first_author": "Schwimmer",
+   "year": 1997,
+   "title": "Scavenging by sharks of the genus Squalicorax in the Late Cretaceous of North America",
+   "doi": "10.2307/3515295",
+   "read": "Search summary only; Crossref record seen, no abstract there",
+   "new": true
+  },
+  {
+   "key": "sharpe2024",
+   "first_author": "Sharpe",
+   "year": 2024,
+   "title": "Reassessment of Xenodens calminechari with a discussion of tooth morphology in mosasaurs",
+   "doi": "10.1002/ar.25612",
+   "read": "Abstract, in Crossref",
+   "new": true
+  },
+  {
+   "key": "strong2020",
+   "first_author": "Strong",
+   "year": 2020,
+   "title": "A new species of longirostrine plioplatecarpine mosasaur (Squamata: Mosasauridae) from the Late Cretaceous of Morocco, with a re-evaluation of the problematic taxon ‘Platecarpus’ ptychodon",
+   "doi": "10.1080/14772019.2020.1818322",
+   "read": "Search summary only; Crossref record seen, no abstract there"
+  },
+  {
+   "key": "suberbiola2003",
+   "first_author": "Suberbiola",
+   "year": 2003,
+   "title": "A new azhdarchid pterosaur from the Late Cretaceous phosphates of Morocco",
+   "doi": "10.1144/gsl.sp.2003.217.01.08",
+   "read": "Abstract, in Crossref"
+  },
+  {
+   "key": "vincent2011",
+   "first_author": "Vincent",
+   "year": 2011,
+   "title": "Zarafasaura oceanis, a new elasmosaurid (Reptilia: Sauropterygia) from the Maastrichtian Phosphates of Morocco and the palaeobiogeography of latest Cretaceous plesiosaurs",
+   "doi": "10.1016/j.gr.2010.10.005",
+   "read": "Search summary of its abstract; no abstract in Crossref"
+  }
+ ],
+ "conflicts": [
+  {
+   "where": "animals.Titanosaur; habitats ‘Sky and distant shore’",
+   "problem": "Phosphatotitan comes from lower Couche III, an older layer than the rest.",
+   "fix": "Remove it from this scene."
+  },
+  {
+   "where": "animals.Xenodens; danger",
+   "problem": "‘Challenged and then defended’ is right but reads as settled. The dispute was still open in October 2026.",
+   "fix": "Leave it out of the picture. If named, say scientists disagree. If a length is needed, 1 m rather than 1.6 m."
+  },
+  {
+   "where": "animals.Gavialimimus",
+   "problem": "bardet2025 renames it Gavialimimus ptychodon. 7 m has no source.",
+   "fix": "Use ‘Gavialimimus’ alone; about 6 m, marked uncertain."
+  },
+  {
+   "where": "animals.Zarafasaura",
+   "problem": "6 m matches no source found.",
+   "fix": "5 m."
+  },
+  {
+   "where": "animals.Ocepechelon",
+   "problem": "3 m has no source; only a skull is known.",
+   "fix": "About 2.4 m, marked as a guess; shell unknown."
+  },
+  {
+   "where": "animals.Thalassotitan",
+   "problem": "9.5 m is inside the published range but matches no single source; press says up to 12 m.",
+   "fix": "9 m."
+  },
+  {
+   "where": "animals.Sharks",
+   "problem": "2.5 m has no source.",
+   "fix": "2 m, for the mackerel shark known from a partial skeleton."
+  },
+  {
+   "where": "animals.Giant pterosaur",
+   "problem": "‘Giant’ oversells a 5 m wingspan. ‘Crosses the coast’ is imagined.",
+   "fix": "‘Large pterosaur’."
+  },
+  {
+   "where": "animals.Seagoing pterosaurs",
+   "problem": "Several reached about 5 m, so ‘small and middle-sized’ is incomplete, and some come from about 2 m below Couche III.",
+   "fix": "Show Alcione, about 2 m."
+  },
+  {
+   "where": "habitats.Shallows",
+   "problem": "‘Shell beds’, and a separate shallow zone with its own animals, have no evidence behind them in anything read.",
+   "fix": "One sandy sea floor. Carinodens near the bottom is inferred from its food."
+  },
+  {
+   "where": "animals.Enchodus; drama",
+   "problem": "‘Shoals’ is an assumption, and the Moroccan species have no published length that was found.",
+   "fix": "Mark shoaling as imagined."
+  },
+  {
+   "where": "drama",
+   "problem": "All kinds around one shoal at once is a gathering no fossil shows; the bed spans up to about a million years.",
+   "fix": "Fewer animals, spaced out, with one event."
+  },
+  {
+   "where": "landscape",
+   "problem": "‘Land that was not far away’ goes further than the evidence read.",
+   "fix": "‘Dinosaur bones washed in from land.’"
+  },
+  {
+   "where": "danger",
+   "problem": "Mosasaurus hoffmannii is also reported from the Moroccan phosphates (a 2022 paper, title seen in search only).",
+   "fix": "Keep M. beaugei; do not say the giant species was absent."
+  }
+ ],
+ "not_found": [
+  "Full text of every paper. Direct requests to journal, repository and open-archive hosts were refused by this session’s network settings, and the fetch tool could not reach www.mdpi.com, so only Crossref and the search tool were used.",
+  "Water depth in metres; distance to the coast; any plant or algae evidence.",
+  "Species list of bottom animals for upper Couche III at Khouribga.",
+  "Body length as worded by the authors for Thalassotitan, Gavialimimus, Ocepechelon and the Moroccan Enchodus species; any length in the 2025 Xenodens paper.",
+  "Skin, colour or fluke outline for any Khouribga animal.",
+  "Neck-bone count and tooth shape for Zarafasaura.",
+  "Depth preference for any animal here. schulp2013 links carbon isotopes in Dutch mosasaur teeth to body size and food; it gives no Moroccan depth.",
+  "Shark-bitten bones from Khouribga.",
+  "Which bed the 2 m mackerel shark came from, and the journal and DOI of its paper."
+ ]
+}

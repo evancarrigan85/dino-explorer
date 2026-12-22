@@ -1,0 +1,278 @@
+{
+ "id": "khouribga",
+ "site": "khouribga",
+ "title": "The Mosasaurus sea",
+ "current_as_of": "2026-12-22",
+ "summary": "A shallow, food-rich sea over what is now Morocco, in the last million years or so before the asteroid. Its floor was sand made of teeth and bones, and at least sixteen kinds of giant sea lizard hunted above it. The papers here were read as abstracts and summaries, not whole.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is dry land. Huge machines dig the old sea floor for phosphate, a rock used to feed crops.",
+    "status": "documented",
+    "why": "The fossils come from the phosphate mines round Khouribga, in Morocco.",
+    "refs": [
+     "bardet2025",
+     "longrich2023"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 66 and a half million years ago, close to the very end of the Cretaceous.",
+    "status": "documented",
+    "why": "Shark teeth and the chemistry of fossil teeth date this layer to the last million years or so of the Cretaceous.",
+    "refs": [
+     "kocsis2014",
+     "longrich2023"
+    ]
+   },
+   {
+    "id": "one-bed",
+    "says": "The animals come from one layer, called upper Couche III.",
+    "status": "documented",
+    "why": "It is a yellow layer packed with fossils. It may hold up to about a million years, so sharing it means the same sea, not the same day.",
+    "refs": [
+     "longrich2023"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "the-water",
+    "says": "Green-blue water, rich in tiny floating life.",
+    "status": "inferred",
+    "why": "Cold water full of food rose from the deep along this coast. That feeds tiny floating life, which tints a sea green. The colour itself is our guess.",
+    "refs": [
+     "elbamiki2020"
+    ],
+    "look": "teal at the top, going to indigo; drifting specks"
+   },
+   {
+    "id": "the-deep",
+    "says": "Down here the light fades and the water turns dark blue.",
+    "status": "inferred",
+    "why": "It was a shallow sea, but nobody has worked out how many metres deep. The picture’s depth is a guess.",
+    "refs": [
+     "bardet2025"
+    ],
+    "look": "indigo, soft hills of sand lost in it"
+   },
+   {
+    "id": "the-floor",
+    "says": "The sea floor: loose sand made of teeth, bones, scales and fossil droppings.",
+    "status": "documented",
+    "why": "That is what this rock is made of. Mines dig it up today.",
+    "refs": [
+     "longrich2022",
+     "elbamiki2020"
+    ],
+    "look": "pale yellow sand, with teeth and bits of bone lying about"
+   },
+   {
+    "id": "under-the-floor",
+    "says": "Under the sand lies older sand, full of older bones.",
+    "status": "documented",
+    "why": "The rock lies in layers: a yellow one on top, a grey one under it, and a bed of bones at the bottom. How thick they were then is a guess.",
+    "refs": [
+     "longrich2023"
+    ],
+    "look": "the cut face of the sea bed: yellow, grey, then a band of bones"
+   },
+   {
+    "id": "old-bones",
+    "says": "The skeleton of a big sea lizard, half buried.",
+    "status": "inferred",
+    "why": "Many skeletons were found in this rock. This one, and how it lies, is imagined. In America, tooth marks show that sharks fed on dead sea lizards.",
+    "refs": [
+     "bardet2025",
+     "schwimmer1997"
+    ],
+    "look": "a row of ribs standing out of the sand, clean bone"
+   },
+   {
+    "id": "worn-bones",
+    "says": "Teeth and bones worn smooth, as if by the acid of a stomach.",
+    "status": "documented",
+    "why": "Worn bones and teeth like these were found near Thalassotitan. The people who studied it think it may have eaten the animals and spat out the bones.",
+    "refs": [
+     "longrich2022"
+    ],
+    "look": "a small heap of rounded bones"
+   },
+   {
+    "id": "the-top",
+    "says": "The top of the sea. Animals that breathe air must come up here.",
+    "status": "inferred",
+    "why": "Sea lizards, plesiosaurs and turtles all had lungs, as their living relatives do.",
+    "refs": [
+     "bardet2025"
+    ],
+    "look": "a bright wavy line, foam where something breathes"
+   },
+   {
+    "id": "the-sky",
+    "says": "A pink morning sky.",
+    "status": "imagined",
+    "why": "No rock keeps the colour of a sky. The land was too far off, or not far enough, to be sure of, so none is drawn.",
+    "refs": [],
+    "look": "pink to peach, low sun, long thin clouds"
+   },
+   {
+    "id": "light",
+    "says": "The sun is low, and its light slants down through the water.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose.",
+    "refs": [],
+    "look": "slanting shafts, fading with depth"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from the same layer of rock.",
+    "status": "documented",
+    "why": "Nearly all are reported from upper Couche III round Khouribga. Some small pterosaurs came from a little lower down, and it is not clear how high the shark skeleton lay. They shared a sea, but may not have met.",
+    "refs": [
+     "bardet2025",
+     "longrich2023",
+     "longrich2022",
+     "egli2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "many-kinds",
+    "says": "At least sixteen kinds of sea lizard lived in this one sea.",
+    "status": "documented",
+    "why": "Their teeth differ. Some cut, some crush, some pierce. That may be how so many could share one sea.",
+    "refs": [
+     "longrich2024car",
+     "bardet2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "top-hunter",
+    "says": "Thalassotitan hunted big animals.",
+    "status": "inferred",
+    "why": "Its teeth are thick cones, many of them broken or worn down. Worn bones of fish, turtles and other sea reptiles lay near it. The people who studied it call this a clue, not proof.",
+    "refs": [
+     "longrich2022"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "scars",
+    "says": "Thalassotitan had scars on its face and jaws.",
+    "status": "documented",
+    "why": "Healed wounds are common on its bones. Perhaps they fought each other.",
+    "refs": [
+     "longrich2022"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "tail-fins",
+    "says": "The sea lizards had a tail fin like a shark’s, upside down.",
+    "status": "inferred",
+    "why": "The outline of one is kept in a fossil from Jordan. The tail bones of Halisaurus bend the same way.",
+    "refs": [
+     "lindgren2013",
+     "polcyn2012"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "dark-back",
+    "says": "The big hunters have dark backs and pale bellies.",
+    "status": "inferred",
+    "why": "Dark colour was found in the skin of one mosasaur from another place. The pale belly and the markings are guesses.",
+    "refs": [
+     "lindgren2014"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "no-shoal",
+    "says": "The fish swim in a shoal.",
+    "status": "imagined",
+    "why": "Their teeth and jaws are common here, but nothing found shows how they swam together.",
+    "refs": [],
+    "together": "same-formation"
+   },
+   {
+    "id": "tube-mouth",
+    "says": "Ocepechelon sucked in its food through a bony tube.",
+    "status": "inferred",
+    "why": "Its skull is 70 cm long, with a tiny mouth at the end of a tube. No other part was ever found. Its shell is a guess.",
+    "refs": [
+     "bardet2013"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "sizes-guessed",
+    "says": "Some sizes here are guesses from relatives.",
+    "status": "inferred",
+    "why": "Only a skull is known of Ocepechelon and little more of Gavialimimus. The fish’s length comes from its American cousins.",
+    "refs": [
+     "strong2020",
+     "bardet2013",
+     "nelson2026"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A morning in this sea. Mosasaurus goes up for a breath. Thalassotitan rushes a shoal and catches a fish. Later it spits out old bones.",
+    "status": "imagined",
+    "why": "No fossil shows this moment. The worn bones are real. Who left them there, and how, is worked out from clues.",
+    "refs": [
+     "longrich2022"
+    ],
+    "picture": "Mosasaurus large in the light water; the shoal parting; Thalassotitan coming from the dark"
+   }
+  ],
+  "discovery": [
+   {
+    "id": "beaugei-1952",
+    "says": "Camille Arambourg named this Mosasaurus from Morocco in 1952.",
+    "status": "documented",
+    "why": "It was studied again, and described afresh, in 2004.",
+    "refs": [
+     "bardet2004"
+    ]
+   },
+   {
+    "id": "turtle-2013",
+    "says": "In 2013 scientists named a giant turtle with a mouth like a drinking straw.",
+    "status": "documented",
+    "why": "Nothing else with four legs is known to have fed quite like it.",
+    "refs": [
+     "bardet2013"
+    ]
+   },
+   {
+    "id": "titan-2022",
+    "says": "In 2022 scientists named Thalassotitan, a giant with teeth like a killer whale’s.",
+    "status": "documented",
+    "why": "Its broken teeth show that it bit into hard things.",
+    "refs": [
+     "longrich2022"
+    ]
+   },
+   {
+    "id": "disagree-xenodens",
+    "says": "One sea lizard is left out: Xenodens. Scientists disagree about whether its fossil is real.",
+    "status": "documented",
+    "why": "One team says its teeth were glued in. Another answered with scans and a second jaw.",
+    "refs": [
+     "sharpe2024",
+     "longrich2025xen"
+    ]
+   }
+  ]
+ }
+}

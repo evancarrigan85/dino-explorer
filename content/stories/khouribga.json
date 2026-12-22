@@ -1,0 +1,248 @@
+{
+ "site": "khouribga",
+ "about": "The Mosasaurus sea as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 67,
+ "to": 66,
+ "lead": [
+  {
+   "name": "Mosasaurus beaugei",
+   "did": "Cut its food with big teeth",
+   "status": "inferred",
+   "refs": [
+    "bardet2015",
+    "bardet2025"
+   ],
+   "why": "Its teeth are large and have cutting edges. No meal has been found inside this kind."
+  },
+  {
+   "name": "Thalassotitan",
+   "did": "Hunted big animals, and broke its teeth",
+   "status": "inferred",
+   "refs": [
+    "longrich2022"
+   ],
+   "why": "Its broken teeth are fossils. Worn bones of fish, turtles and other sea reptiles lay near it, as if they had been in a stomach. That is a clue, not proof."
+  },
+  {
+   "name": "Halisaurus",
+   "did": "Snapped up small fish with hooked teeth",
+   "status": "inferred",
+   "refs": [
+    "polcyn2012",
+    "bardet2025"
+   ],
+   "why": "Its teeth are small and hooked, made for piercing. Its tail bones bend down, as they do where a tail has a fin."
+  },
+  {
+   "name": "Carinodens",
+   "did": "Crushed its food with flat teeth",
+   "status": "inferred",
+   "refs": [
+    "schulp2005",
+    "longrich2024car"
+   ],
+   "why": "Scientists built a model of its jaw and tested it on food. It could crush small shelled animals."
+  },
+  {
+   "name": "Ocepechelon",
+   "did": "Sucked in food through a tube",
+   "status": "inferred",
+   "refs": [
+    "bardet2013"
+   ],
+   "why": "Its skull is known, with a mouth only about 6 cm across at the end of a bony tube. Nothing else of it has been found."
+  }
+ ],
+ "web": {
+  "title": "The Mosasaurus sea",
+  "where": "Morocco, about 66.5 million years ago",
+  "also": {
+   "Small fish": "Fish in general, not one kind.",
+   "Small shelled animals": "Clams and crab-like animals in general, not one kind.",
+   "Dead sea reptiles": "A meal, not a kind of animal."
+  },
+  "note": "No meal has been found inside any of these animals here. The lines are worked out from teeth, from worn bones and from relatives in other places.",
+  "refs": [
+   "longrich2022",
+   "schulp2005",
+   "schwimmer1997",
+   "bardet2013"
+  ],
+  "nodes": {
+   "pla": [
+    "Tiny floating life",
+    "🦠",
+    0
+   ],
+   "she": [
+    "Small shelled animals",
+    "🦀",
+    1
+   ],
+   "sma": [
+    "Small fish",
+    "🐟",
+    1
+   ],
+   "enc": [
+    "Enchodus",
+    "🐟",
+    1,
+    "Enchodus"
+   ],
+   "oce": [
+    "Ocepechelon",
+    "🐢",
+    2,
+    "Ocepechelon"
+   ],
+   "car": [
+    "Carinodens",
+    "🦎",
+    2,
+    "Carinodens"
+   ],
+   "hal": [
+    "Halisaurus",
+    "🦎",
+    2,
+    "Halisaurus"
+   ],
+   "zar": [
+    "Zarafasaura",
+    "🦕",
+    2,
+    "Zarafasaura"
+   ],
+   "gav": [
+    "Gavialimimus",
+    "🦎",
+    2,
+    "Gavialimimus"
+   ],
+   "mos": [
+    "Mosasaurus beaugei",
+    "🦎",
+    3,
+    "Mosasaurus beaugei"
+   ],
+   "sha": [
+    "Mackerel shark",
+    "🦈",
+    3,
+    "Mackerel shark"
+   ],
+   "dea": [
+    "Dead sea reptiles",
+    "🦴",
+    2
+   ],
+   "tha": [
+    "Thalassotitan",
+    "🦎",
+    3,
+    "Thalassotitan"
+   ],
+   "x1": [
+    "Phosphatodraco",
+    "🪁",
+    2,
+    "Phosphatodraco"
+   ],
+   "x2": [
+    "Alcione",
+    "🪁",
+    2,
+    "Alcione"
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "sma",
+    "likely",
+    "Small fish of the open sea live on tiny floating life today."
+   ],
+   [
+    "sma",
+    "enc",
+    "likely",
+    "Its long fangs could hold on to slippery prey."
+   ],
+   [
+    "sma",
+    "hal",
+    "likely",
+    "Its teeth are small and hooked, right for small fish."
+   ],
+   [
+    "she",
+    "car",
+    "likely",
+    "A model of its jaw could crush small shelled animals."
+   ],
+   [
+    "sma",
+    "oce",
+    "likely",
+    "Its tiny mouth at the end of a tube could only suck in small prey."
+   ],
+   [
+    "sma",
+    "zar",
+    "likely",
+    "A cousin in Kansas had small fish in its stomach."
+   ],
+   [
+    "enc",
+    "gav",
+    "likely",
+    "A long, thin snout with locking teeth is a fish trap."
+   ],
+   [
+    "enc",
+    "mos",
+    "likely",
+    "Another kind of Mosasaurus, in Canada, had fish inside it."
+   ],
+   [
+    "enc",
+    "tha",
+    "likely",
+    "Enchodus jaws worn as if by stomach acid lay near it."
+   ],
+   [
+    "dea",
+    "sha",
+    "likely",
+    "In America, shark tooth marks are found on dead sea lizards."
+   ]
+  ]
+ },
+ "short": "Mosasaurus sea",
+ "say": "This desert was a sea once. Just before the asteroid, at least sixteen kinds of giant sea lizard hunted here together. One was a Mosasaurus as long as a bus. When they died, their teeth and bones sank and became the sand itself. Today people dig up that sand to help crops grow.",
+ "rests": [
+  "today",
+  "the-floor",
+  "many-kinds",
+  "top-hunter",
+  "together"
+ ],
+ "tie": {
+  "say": "The sand of that sea floor, made of teeth and bones, helps grow food today.",
+  "how": "The rock is phosphate, and mines dig it for fertiliser. The fossils turn up in the mines.",
+  "status": "documented",
+  "refs": [
+   "longrich2022",
+   "elbamiki2020"
+  ]
+ },
+ "heads": {
+  "water": "In the water",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "It is dry land now. Giant machines dig the old sea floor in open mines."
+ }
+}

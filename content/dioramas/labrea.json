@@ -310,7 +310,7 @@
   },
   {
    "name": "Teratornis merriami",
-   "plan": "seabird",
+   "plan": "teratorn",
    "len_m": 3.5,
    "zone": "air",
    "home": [
@@ -324,7 +324,7 @@
   },
   {
    "name": "Golden eagle",
-   "plan": "seabird",
+   "plan": "eagle",
    "len_m": 2,
    "zone": "air",
    "home": [

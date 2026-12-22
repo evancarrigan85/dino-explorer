@@ -28,6 +28,7 @@ export interface Sheet {
   fur?: number; skirt?: number; ears?: number; earAt?: [number, number]; tusk?: number; sabre?: number; eyeAt?: [number, number]; eyeR?: number;
   // swimmers and snakes
   flipper?: number; flipW?: number; hindflip?: number; fluke?: 'mosasaur' | 'crescent'; fin?: number; dorsal?: number; teeth?: boolean; coils?: number; sweep?: number; bends?: number;
+  scars?: number;   // healed wounds about the jaws
   // the gesture: the back tipped over the hip (down in front, the tail up behind), the head's own tilt, bent knees, wings held out, sitting on a nest;
   // `act`: how far it dips (or lifts) as it looks about
   bow?: number; tip?: number; squat?: number; spread?: number; nest?: boolean; act?: number; wag?: number; stride?: number;

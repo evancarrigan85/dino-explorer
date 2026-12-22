@@ -1,0 +1,214 @@
+{
+ "id": "khouribga",
+ "name": "The Mosasaurus sea",
+ "where": "Khouribga, Morocco",
+ "at": [
+  32.65,
+  -6.75
+ ],
+ "t": 66.5,
+ "from": 67,
+ "to": 66,
+ "when": "about 66.5 million years ago",
+ "level": "upper Couche III, Oulad Abdoun Basin",
+ "blurb": "One sea, and at least sixteen kinds of giant sea lizard. They hunted here right up to the end of the age of dinosaurs.",
+ "setting": "A shallow sea at the edge of Africa. Water full of food rose from the deep. Nobody knows how many metres deep it was here.",
+ "rock": "Phosphate sand, made of teeth, bones, scales and fossil droppings. People dig it today to help crops grow.",
+ "plants": "No plant or seaweed was found in the papers read, so none is drawn.",
+ "know": "The sea lizards had very different teeth. Some cut, some crushed and some pierced. That may be how so many kinds could share one sea.",
+ "debate": "Who ate whom? Worn bones lay near Thalassotitan, as if they had been in a stomach. The people who found them think it was the eater, but they call it a clue, not proof.",
+ "cast": [
+  {
+   "name": "Mosasaurus beaugei",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 9,
+   "sz": {
+    "k": "about",
+    "a": 9
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "bardet2015",
+    "text": "about 8 to 10 m, from a summary of the paper; its authors worked it out from skeletons not yet described"
+   },
+   "note": "the Moroccan kind of Mosasaurus, a giant sea lizard; not a dinosaur",
+   "outline": "Mosasaurus"
+  },
+  {
+   "name": "Thalassotitan",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 9,
+   "sz": {
+    "k": "about",
+    "a": 9
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "longrich2022",
+    "text": "about 9 m, given by the scientist who named it; its skull is up to about 1.4 m long"
+   },
+   "note": "a giant sea lizard with thick teeth like a killer whale’s",
+   "outline": "Mosasaurus"
+  },
+  {
+   "name": "Gavialimimus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": null,
+   "len": 6,
+   "sz": {
+    "k": "about",
+    "a": 6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only a skull about 1 m long and a few bones are known, so its length is a guess from its relatives"
+   },
+   "note": "a sea lizard with a long, thin snout like a gharial’s",
+   "outline": "Mosasaurus"
+  },
+  {
+   "name": "Halisaurus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Each is drawn by itself. Nothing found shows how they lived with each other.",
+   "len": 4,
+   "sz": {
+    "k": "about",
+    "a": 4
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "bardet2005",
+    "text": "3 to 4 m for a grown one, from a summary of the paper"
+   },
+   "note": "a small, slim sea lizard with many hooked teeth",
+   "outline": "Mosasaurus"
+  },
+  {
+   "name": "Carinodens",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": "Each is drawn by itself.",
+   "len": 3,
+   "sz": {
+    "k": "about",
+    "a": 3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "about 2.5 to 3 m, worked out from its jaws alone"
+   },
+   "note": "a small sea lizard with flat teeth for crushing",
+   "outline": "Mosasaurus"
+  },
+  {
+   "name": "Zarafasaura",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Each is drawn by itself.",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "vincent2011",
+    "text": "about 5 m, from a summary of the paper"
+   },
+   "note": "a plesiosaur with a very long neck and a small head",
+   "outline": "Elasmosaurus"
+  },
+  {
+   "name": "Ocepechelon",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": null,
+   "len": 2.4,
+   "sz": {
+    "k": "about",
+    "a": 2.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only its skull is known, 70 cm long, so its length is a guess"
+   },
+   "note": "a giant sea turtle with a mouth like a drinking straw"
+  },
+  {
+   "name": "Enchodus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "The shoal is imagined.",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "nelson2026",
+    "text": "relatives in North America were about 0.85 to 1.5 m; no length was found for the Moroccan ones"
+   },
+   "note": "a fish with long fangs, also called the sabre-toothed herring, though it was no herring"
+  },
+  {
+   "name": "Mackerel shark",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "Each is drawn by itself.",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "about 2 m for one skeleton from these rocks, read only in a summary"
+   },
+   "note": "a shark of the great white’s wider family",
+   "outline": "Great White Shark"
+  },
+  {
+   "name": "Phosphatodraco",
+   "zone": "air",
+   "depth": "air",
+   "lives_why": null,
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "suberbiola2003",
+    "text": "wings close to 5 m across, worked out from its neck bones"
+   },
+   "note": "a flying reptile with a very long, stiff neck"
+  },
+  {
+   "name": "Alcione",
+   "zone": "air",
+   "depth": "air",
+   "lives_why": "Each flies by itself.",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "longrich2018",
+    "text": "wings about 1.8 to 2.4 m across, from a summary of the paper"
+   },
+   "note": "a flying reptile of the open sea, with short outer wings"
+  }
+ ]
+}

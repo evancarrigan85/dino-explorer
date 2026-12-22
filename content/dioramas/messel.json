@@ -339,7 +339,7 @@
   },
   {
    "name": "Palaeochiropteryx",
-   "plan": "pterosaur",
+   "plan": "bat",
    "len_m": 0.25,
    "zone": "air",
    "home": [
@@ -357,7 +357,7 @@
   },
   {
    "name": "Pumiliornis",
-   "plan": "seabird",
+   "plan": "hummer",
    "len_m": 0.08,
    "zone": "air",
    "home": [

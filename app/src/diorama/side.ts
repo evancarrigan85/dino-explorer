@@ -1,0 +1,162 @@
+// A sea seen from the side, cut away: sky, the waterline, and the water down to the sea floor (Evan, 22 Dec 2026, asked for sea scenes “with a cutaway angle”).
+// x runs along the coast in metres; y is height in metres, with the water's top at `side.line` and its floor near `side.floor`. An animal keeps to a `lane`: 0 is the
+// near one, 1 the far one, where it is drawn smaller and lost in the blue. Where everything is comes from the clock alone, by a formula: the same moment gives the
+// same picture, forwards or backwards. The manner of painting is the other scenes': short strokes of a fixed size on the screen, tied to the place.
+import { hash, type Lay, type Walk, type Pose, type Scene, type Cast } from './scene';
+import type { View } from './draw';
+import { planOf, ACCENT } from './figures';
+import { flier } from './flight';
+import { drawnAs, drawAt, reach, type Sheet } from '../creatures';
+import { mood } from './weather';
+
+export interface SideOf { line: number; floor: number; cycle: number; sky: string[]; water: string[]; sand: string[]; sun: [number, number];
+  bones?: [x: number, long: number, way: number][];   // old skeletons half sunk in the floor
+  spit?: [second: number, who: string] }                // when the great hunter brings up worn bones, which sink to the floor
+/** how one kind swims: by a round of its own (`at`, `half`: the round's middle and half its length and height), or by a path set moment by moment (`path`: [second, x, y]) */
+export interface Swims { lane?: number; at?: [number, number]; homes?: [number, number][]; half?: [number, number]; lap?: number; from?: number; breath?: number; path?: [number, number, number][]; school?: [number, number]; shy?: number; dies?: [second: number, by: string]; bites?: number[] }
+const TAU = Math.PI * 2, cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (a: number, b: number, v: number) => { const u = cl((v - a) / (b - a)); return u * u * (3 - 2 * u); };
+const mix = (a: string, b: string, u: number) => { const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), m = (s: number) => Math.round((p >> s & 255) + ((q >> s & 255) - (p >> s & 255)) * u); return '#' + ((m(16) << 16) | (m(8) << 8) | m(0)).toString(16).padStart(6, '0'); };
+const ramp = (P: string[], u: number) => { const k = cl(u) * (P.length - 1), i = Math.min(P.length - 2, Math.floor(k)); return mix(P[i], P[i + 1], k - i); };
+export const sideOf = (s: Scene) => s.side as SideOf | undefined;
+export const swell = (x: number, t: number) => 0.13 * Math.sin(x * 0.55 + t * 0.8) + 0.07 * Math.sin(x * 1.35 - t * 1.25) + 0.04 * Math.sin(x * 2.9 + t * 2.1);
+export const floorAt = (s: SideOf, x: number) => s.floor + 0.7 * Math.sin(x * 0.11 + 1) + 0.35 * Math.sin(x * 0.29) + 0.1 * Math.sin(x * 1.1);
+const HEAP = 1.6;   // where the worn bones lie
+/** how much smaller a thing in a lane is drawn */
+export const small = (lane: number) => 1 - 0.42 * lane;
+
+// a smooth closed path through moments: [second, x, y], coming round again after `all` seconds
+function along(P: [number, number, number][], all: number, t: number): [number, number] { const u = ((t % all) + all) % all, n = P.length; let i = n - 1; for (let k = 0; k < n; k++) if (P[k][0] <= u) i = k; if (P[0][0] > u) i = n - 1;
+  const at = (k: number) => { const q = P[((k % n) + n) % n], w = Math.floor(k / n); return [q[0] + w * all, q[1], q[2]]; }, U = u < P[0][0] ? u + all : u, a = at(i), b = at(i + 1), z = at(i - 1), d = at(i + 2), h = b[0] - a[0], s = cl((U - a[0]) / h), f = (j: number) => { const m0 = (b[j] - z[j]) / (b[0] - z[0]) * h, m1 = (d[j] - a[j]) / (d[0] - a[0]) * h, s2 = s * s, s3 = s2 * s; return (2 * s3 - 3 * s2 + 1) * a[j] + (s3 - 2 * s2 + s) * m0 + (-2 * s3 + 3 * s2) * b[j] + (s3 - s2) * m1; }; return [f(1), f(2)]; }
+
+class Sea {
+  walks: Walk[] = []; private who: { c: Cast; k: number; i: number; big: boolean }[] = []; private kept: Map<number, Float32Array> | null = null;
+  constructor(public L: Lay, public s: SideOf) {}
+  add(c: Cast, k: number, i: number) { this.who.push({ c, k, i, big: !c.swims?.school && c.zone === 'water' && c.len_m >= 1.2 && !c.swims?.shy }); return this.who.length - 1; }
+  /** its lane's line of travel, before it minds anybody */
+  line(n: number, t: number): [number, number] { const { c, k, i } = this.who[n], w = c.swims || {}, s = this.s, r = (j: number) => hash(i * 31 + k, j, 611);
+    if (w.path && !w.school && !k) return along(w.path, s.cycle, t);
+    const [ax, ay] = w.homes?.[k % w.homes.length] || w.at || c.home, own = w.homes && k < w.homes.length, [hx, hy] = w.half || [Math.max(4, c.len_m * 2), Math.min(2, c.len_m * 0.3)], lap = this.whole((w.lap || 60) * (k && !w.school ? 0.85 + 0.3 * r(1) : 1)), u = TAU * (t / lap + (w.from || 0) + (k && !w.school ? r(2) : 0)), off = k && !w.school && !own ? [(r(3) - 0.5) * hx, (r(4) - 0.5) * hy * 2] : [0, 0];
+    // (fastest through the middle of its round, slowest where it turns)
+    let [x, y] = w.path ? along(w.path, s.cycle, t) : [ax + off[0] + hx * Math.sin(u), ay + off[1] + hy * Math.sin(u * 2 + r(5) * 6)];
+    // one that breathes air goes up for it, stays a moment at the top, and goes down again
+    if (w.breath) { const p = ((t / this.whole(w.breath) + r(6) + (w.from || 0)) % 1 + 1) % 1, up = sm(0.08, 0.3, p) * (1 - sm(0.36, 0.6, p)), top = s.line - c.len_m * 0.035 * small(w.lane || 0); y += (top - y) * up; }
+    if (w.school) { const a = r(7) * TAU, q = Math.sqrt(r(8)), f = (v: number) => TAU / this.whole(TAU / v), sp = 0.75 + 0.25 * Math.sin(t * f(0.23) + 1); x += w.school[0] * q * Math.cos(a) * sp + 0.5 * c.len_m * Math.sin(t * f(0.5 + 0.4 * r(9)) + r(10) * 6); y += w.school[1] * q * Math.sin(a) * sp + 0.3 * c.len_m * Math.sin(t * f(0.6 + 0.4 * r(11)) + r(12) * 6); }
+    return [x, y]; }
+  /** a round that fits a whole number of times into the day, so that the day comes round */
+  private whole(lap: number) { return this.s.cycle / Math.max(1, Math.round(this.s.cycle / lap)); }
+  // The small ones and the shoal steer: each makes for its own place in its round, and swims off to the side of any big body that comes near. Their day is swum
+  // once, a tenth of a second at a time, when the scene opens (half a day first, so that it ends as it began), and kept: after that it is only looked up.
+  private steer(): Map<number, Float32Array> { if (this.kept) return this.kept; const out = this.kept = new Map<number, Float32Array>(), D = 0.1, N = Math.round(this.s.cycle / D), big = this.who.map((q, m) => m).filter(m => this.who[m].big), shy = this.who.map((q, n) => n).filter(n => this.who[n].c.zone === 'water' && (this.who[n].c.swims?.school || this.who[n].c.swims?.shy));
+    const S = shy.map(n => { const t0 = -(N >> 1) * D, [x, y] = this.line(n, t0); out.set(n, new Float32Array(N * 2 + 2)); return { n, x, y, u: 0, v: 0, X: x, Y: y, L: this.who[n].c.len_m, own: this.who[n].c.swims!.shy || 0 }; });
+    for (let i = -(N >> 1); i <= N; i++) { const t = i * D, B = big.map(m => { const p = this.line(m, t), q = this.line(m, t + 0.4), l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return { x: p[0], y: p[1], a: (q[0] - p[0]) / l, b: (q[1] - p[1]) / l, L: this.who[m].c.len_m }; });
+      for (const s of S) { if (i >= 0) out.get(s.n)!.set([s.x, s.y], i * 2); const [X, Y] = this.line(s.n, t + D); let ax = 2.2 * (X - s.x) + 2.6 * ((X - s.X) / D - s.u), ay = 2.2 * (Y - s.y) + 2.6 * ((Y - s.Y) / D - s.v); s.X = X; s.Y = Y;
+        for (const o of B) { if (o.L < s.L * 1.6) continue; const f = cl((s.x - o.x) * o.a + (s.y - o.y) * o.b, -0.45 * o.L, 0.62 * o.L), dx = s.x - o.x - o.a * f, dy = s.y - o.y - o.b * f, d = Math.hypot(dx, dy) || 0.01, R = 0.13 * o.L + 1.5 + s.L * 0.3 + s.own; if (d < R) { const k = 46 * (1 - d / R); /* (mostly aside, off the line it is coming along) */ const n = dx * -o.b + dy * o.a, g = n < 0 ? -1 : 1; ax += k * (dx / d * 0.45 - o.b * g * 0.8); ay += k * (dy / d * 0.45 + o.a * g * 0.8); } }
+        // (and one of a shoal keeps clear of the next: they part as a cloud, not as a rope)
+        if (this.who[s.n].c.swims!.school) for (const o of S) { if (o === s || o.L !== s.L) continue; const dx = s.x - o.x, dy = (s.y - o.y) * 1.8, d = Math.hypot(dx, dy) || 0.01, R = s.L * 0.95; if (d < R) { const k = 16 * (1 - d / R); ax += k * dx / d; ay += k * dy / d; } }
+        s.u += ax * D; s.v += ay * D; const top = Math.max(6, s.L * 2.2), sp = Math.hypot(s.u, s.v); if (sp > top) { s.u *= top / sp; s.v *= top / sp; } s.x += s.u * D; s.y += s.v * D; const lo = floorAt(this.s, s.x) + 0.12 * s.L, hi = this.s.line - s.L * 0.03; if (s.y < lo) { s.y = lo; s.v = Math.max(0, s.v); } if (s.y > hi) { s.y = hi; s.v = Math.min(0, s.v); } } }
+    return out; }
+  /** where it is */
+  private raw(n: number, t: number): [number, number] { const w = this.who[n]; if (w.c.zone !== 'water') return this.line(n, t); const T = this.steer().get(n); let x: number, y: number;
+    if (T) { const u = (((t % this.s.cycle) + this.s.cycle) % this.s.cycle) * 10, i = Math.floor(u), k = u - i; x = T[i * 2] + (T[i * 2 + 2] - T[i * 2]) * k; y = T[i * 2 + 1] + (T[i * 2 + 3] - T[i * 2 + 1]) * k; } else [x, y] = this.line(n, t);
+    // the one that is caught: drawn in to the hunter's jaws over the last moment
+    if (w.c.swims?.dies && !w.k) { const [T, by] = w.c.swims.dies, u = sm(T - 1, T, t % this.s.cycle), e = this.who.findIndex(q => q.c.name === by); if (u > 0 && e >= 0) { const m = this.mouth(e, t); x += (m[0] - x) * u; y += (m[1] - y) * u; } }
+    const lo = floorAt(this.s, x) + 0.09 * w.c.len_m, hi = this.s.line - w.c.len_m * 0.03; return [x, cl(y, lo, hi)]; }
+  mouth(n: number, t: number): [number, number] { const [x, y] = this.line(n, t), b = this.line(n, t + 0.4), l = Math.hypot(b[0] - x, b[1] - y) || 1, L = this.who[n].c.len_m; return [x + (b[0] - x) / l * L * 0.44, y + (b[1] - y) / l * L * 0.44]; }
+  pose(n: number, t: number): Pose { const { c, k, i } = this.who[n], w = c.swims || {}, [x, y] = this.raw(n, t), e = Math.max(0.35, Math.min(1.1, c.len_m * 0.12)), a = this.raw(n, t - e), b = this.raw(n, t + e), vx = (b[0] - a[0]) / 2 / e, vy = (b[1] - a[1]) / 2 / e, go = Math.hypot(vx, vy), dead = !k && w.dies && t % this.s.cycle > w.dies[0];
+    // how far it has come, for its beat: a steady beat for its size, quicker the faster it goes (kept a formula of the clock)
+    const beat = c.zone === 'air' ? 0 : 0.42 / Math.sqrt(Math.max(0.3, c.len_m)), phase = t * beat * 1.5 + hash(i, k, 613);
+    let gape = 0; for (const q of [...(w.bites || []), ...(this.s.spit?.[1] === c.name ? [this.s.spit[0]] : [])]) { const d = Math.abs(t % this.s.cycle - q); gape = Math.max(gape, 1 - sm(0.4, 1.5, d)); }
+    return { x, y, h: Math.atan2(vy, vx), phase, alt: 0, still: false, rest: false, gait: cl(0.35 + go * 0.35), gape, run: go, doing: dead ? 'off' : gape > 0.3 ? 'strike' : 'walk', whom: dead ? w.dies![1] : null, want: c.zone === 'water' && w.breath && y > this.s.line - c.len_m * 0.08 ? 'water' : '' }; }
+}
+export function fitSide(L: Lay): Walk[] { const s = sideOf(L.scene)!, sea = new Sea(L, s), out: Walk[] = [];
+  L.scene.cast.forEach((c, i) => { for (let k = 0; k < (c.n || 1); k++) { const n = sea.add(c, k, i); out.push({ c, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { pose: (t: number) => sea.pose(n, t), mouth: (t: number) => sea.mouth(n, t) } }); } });
+  return out; }
+
+// ------------------------------------------------------------------ painting
+const at = (v: View, x: number, y: number): [number, number] => [v.w / 2 + (x - v.cx) * v.ppm, v.h / 2 - (y - v.cy) * v.ppm];
+let BACK: HTMLCanvasElement | null = null, backFor = '';
+// all that keeps still: the sky, the far coast, the water's own colour, the floor
+function backdrop(L: Lay, s: SideOf, v: View): HTMLCanvasElement { const key = [L.scene.id, v.w, v.h, v.dpr, v.ppm, v.cx, v.cy].join('|'); if (BACK && backFor === key) return BACK; const q = BACK || (BACK = document.createElement('canvas')); backFor = key; q.width = Math.round(v.w * v.dpr); q.height = Math.round(v.h * v.dpr); const c = q.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.lineCap = 'round';
+  const ly = at(v, 0, s.line)[1], hz = s.line + 1.7, hy = at(v, 0, hz)[1], top = L.scene.world_m.h / 2, depth = s.line - s.floor;
+  // strokes on a grid tied to the place: `col` says what colour a stroke at a place has, or none
+  const strokes = (G: number, y0: number, y1: number, long: number, thick: number, seed: number, col: (x: number, y: number, h: number) => string | null, wander = 0) => { const g = G / v.ppm, X0 = Math.floor((v.cx - v.w / 2 / v.ppm) / g) - 1, X1 = Math.ceil((v.cx + v.w / 2 / v.ppm) / g) + 1, Y0 = Math.floor(Math.max(y0, v.cy - v.h / 2 / v.ppm) / g * 2) - 1, Y1 = Math.ceil(Math.min(y1, v.cy + v.h / 2 / v.ppm) / g * 2) + 1; c.lineWidth = thick;
+    for (let j = Y1; j >= Y0; j--) for (let i = X0; i <= X1; i++) { const h = hash(i, j, seed), x = (i + hash(i, j, seed + 1)) * g, y = (j + hash(i, j, seed + 2)) * g / 2; if (y < y0 || y > y1) continue; const k = col(x, y, h); if (!k) continue; const [a, b] = at(v, x, y), l = long * (0.6 + 0.8 * hash(i, j, seed + 3)), z = wander * (hash(i, j, seed + 4) - 0.5); c.strokeStyle = k; c.beginPath(); c.moveTo(a - l / 2, b - z); c.quadraticCurveTo(a, b + z * 0.6, a + l / 2, b + z); c.stroke(); } };
+  const grad = (P: string[], y0: number, y1: number) => { const [, a] = at(v, 0, y0), [, b] = at(v, 0, y1), g = c.createLinearGradient(0, a, 0, b); P.forEach((p, i) => g.addColorStop(i / (P.length - 1), p)); return g; };
+  // the sky, and the sun low over the sea with its glow
+  c.fillStyle = grad(s.sky, top, hz); c.fillRect(0, 0, v.w, Math.max(0, hy + 2)); const [sx, sy] = at(v, s.sun[0], s.sun[1]), sr = 1.15 * v.ppm;
+  if (hy > 0) { const g = c.createRadialGradient(sx, sy, sr * 0.5, sx, sy, sr * 9); g.addColorStop(0, 'rgba(255,240,196,.75)'); g.addColorStop(0.3, 'rgba(255,214,160,.32)'); g.addColorStop(1, 'rgba(255,200,150,0)'); c.fillStyle = g; c.fillRect(0, 0, v.w, hy + 2);
+    // (soft banks of cloud, long and low, lit from under)
+    const cloud = (x: number, y: number) => { const n = Math.sin(x * 0.13 + 1.3 * Math.sin(y * 0.8)) + Math.sin(x * 0.31 + y * 1.9 + 2) * 0.6 + Math.sin(y * 2.3 + 0.5) * 0.7; return n; };
+    strokes(17, hz, top, 30, 6, 21, (x, y, h) => { const n = cloud(x, y), base = ramp(s.sky, (top - y) / (top - hz)); return n > 0.75 ? mix(base, n > 1.35 ? '#fff3e0' : '#f6c3b4', 0.35 + 0.3 * h) : mix(base, h > 0.5 ? '#ffffff' : '#c98a94', 0.09 * h); }, 5);
+    c.fillStyle = '#fff4d2'; c.beginPath(); c.arc(sx, sy, sr, 0, TAU); c.fill(); }
+  // the sea's face, running away to the edge of the sky
+  c.fillStyle = grad(['#8fb7b4', '#3f9a9e'], hz, s.line); c.fillRect(0, hy, v.w, Math.max(0, ly - hy)); strokes(13, s.line - 0.3, hz, 22, 2.6, 71, (x, y, h) => { const u = (hz - y) / (hz - s.line), glow = Math.exp(-(((x - s.sun[0]) / (1.2 + 3.4 * u)) ** 2)); return h < 0.35 + 0.5 * glow ? mix('#ffe6bd', '#9ccac4', 1 - glow * 0.9) : h > 0.8 ? mix('#2f7f88', '#7fb4b2', 1 - u) : null; }, 1);
+  // the water, dark with depth; far hills of sand, lost in it; then the floor
+  c.fillStyle = grad(s.water, s.line, s.floor); c.fillRect(0, ly, v.w, Math.max(0, v.h - ly));
+  strokes(15, s.floor - 3, s.line - 0.1, 24, 5, 91, (x, y, h) => { const u = (s.line - y) / depth, big = 0.5 + 0.5 * Math.sin(x * 0.19 + 2 * Math.sin(y * 0.33 + 1)) * Math.sin(y * 0.5 - x * 0.07); return mix(ramp(s.water, u + (h - 0.5) * 0.14), h > 0.5 ? s.water[0] : s.water[s.water.length - 1], 0.05 + 0.1 * big * (1 - u * 0.6)); }, 4);
+  for (const [lift, amp, z, seed] of [[3.2, 1.5, 0.7, 5], [1.5, 0.9, 0.42, 9]]) { const F = (x: number) => s.floor + lift + amp * Math.sin(x * 0.13 + seed) + amp * 0.4 * Math.sin(x * 0.41 + seed * 2), col = mix(s.sand[1], ramp(s.water, 0.86), z); c.fillStyle = col; c.beginPath(); c.moveTo(0, v.h + 4); for (let a = 0; a <= v.w + 8; a += 8) c.lineTo(a, at(v, 0, F(v.cx + (a - v.w / 2) / v.ppm))[1]); c.lineTo(v.w + 8, v.h + 4); c.closePath(); c.fill(); strokes(12, s.floor - 2, s.floor + lift + amp * 1.5, 16, 3.4, 101 + seed, (x, y, h) => y < F(x) - 0.05 ? mix(col, h > 0.6 ? s.sand[0] : s.water[s.water.length - 1], 0.2 * h * (1 - z * 0.5)) : null, 2); }
+  { const F = (x: number) => floorAt(s, x); c.fillStyle = s.sand[1]; c.beginPath(); c.moveTo(0, v.h + 4); for (let a = 0; a <= v.w + 6; a += 6) c.lineTo(a, at(v, 0, F(v.cx + (a - v.w / 2) / v.ppm))[1]); c.lineTo(v.w + 6, v.h + 4); c.closePath(); c.fill();
+    // (the sheet of glass cuts the floor as well: yellow sand, then older grey sand, then a bed of bones, then what lay under it)
+    const bot = -L.scene.world_m.h / 2, bed = (x: number, d: number) => { const w = 0.16 * Math.sin(x * 0.5) + 0.1 * Math.sin(x * 1.7 + 2); return d < 1.9 + w ? 0 : d < 4.4 + w * 1.6 ? 1 : d < 5.5 + w ? 2 : 3; }, grey = mix(s.sand[1], '#6d7484', 0.62);
+    for (const [d, q] of [[1.95, grey], [4.5, '#7d6450'], [5.5, s.sand[2]]] as [number, string][]) { c.fillStyle = q; c.beginPath(); c.moveTo(0, v.h + 4); for (let a = 0; a <= v.w + 6; a += 6) { const x = v.cx + (a - v.w / 2) / v.ppm; c.lineTo(a, at(v, 0, F(x) - d - 0.16 * Math.sin(x * 0.5) - 0.1 * Math.sin(x * 1.7 + 2))[1]); } c.lineTo(v.w + 6, v.h + 4); c.closePath(); c.fill(); }
+    strokes(10, bot, s.floor + 1.3, 15, 3.4, 131, (x, y, h) => { const d = F(x) - y; if (d < 0.02) return null; const b = bed(x, d + (h - 0.5) * 0.12), lit = Math.sin(x * 2.1 + d * 3.5) > 0.55 && d < 1; if (d < 0.16) return mix(s.sand[0], '#fff3d8', 0.4 * h); return b === 0 ? (lit ? s.sand[0] : mix(s.sand[1], s.sand[0], 0.5 * h - 0.05 * d)) : b === 1 ? mix(grey, h > 0.5 ? '#8a8f98' : '#4c5262', 0.35 * h) : b === 2 ? mix('#8a6f55', h > 0.5 ? '#b59a72' : '#5a4438', 0.5 * h) : mix(s.sand[2], h > 0.5 ? '#5d5a66' : '#33323f', 0.45 * h); }, 2);
+    // what the floor is made of here: teeth, bits of bone and scales, lying on the sand and packed all through it, thickest in the bed of bones
+    const bit = (a: number, b: number, z: number, r: number, k: number, dim: number) => { c.save(); c.translate(a, b); c.rotate(r); const pale = mix('#f3e6c6', '#8c8474', dim), tan = mix('#c9a676', '#6e6458', dim), ink = 'rgba(40,30,26,.62)'; c.fillStyle = k < 0.4 ? pale : tan; c.strokeStyle = ink; c.lineWidth = Math.max(0.6, z * 0.14); c.beginPath();
+      if (k < 0.4) { c.moveTo(-z, z * 0.5); c.quadraticCurveTo(-z * 0.2, -z * 0.2, z * 1.3, -z * 0.5); c.quadraticCurveTo(z * 0.2, z * 0.7, -z, z * 0.5); c.fill(); c.stroke(); } else if (k < 0.62) { c.ellipse(0, 0, z * 1.1, z * 0.75, 0, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.arc(0, 0, z * 0.3, 0, TAU); c.stroke(); }
+      else for (const [w, q] of [[1, ink], [0.6, pale]] as [number, string][]) { c.strokeStyle = q; c.lineWidth = z * w * 0.62; c.beginPath(); c.moveTo(-z * 1.7, z * 0.35); c.quadraticCurveTo(0, -z * 0.75, z * 1.7, z * 0.3); c.stroke(); } c.restore(); };
+    const g = 0.5, a0 = Math.floor((v.cx - v.w / 2 / v.ppm) / g) - 1, a1 = Math.ceil((v.cx + v.w / 2 / v.ppm) / g) + 1; if (v.ppm > 9) for (let i = a0; i <= a1; i++) for (let j = 0; j < 22; j++) { const d = 0.05 + j * 0.42 + 0.3 * hash(i, j, 153), x = (i + hash(i, j, 152)) * g, b = bed(x, d), h = hash(i, j, 151); if (h > [0.24, 0.13, 0.85, 0.05][b]) continue; const [X, Y] = at(v, x, F(x) - d); bit(X, Y, v.ppm * (0.045 + 0.075 * hash(i, j, 154)) * (b === 2 ? 1.25 : 1), hash(i, j, 155) * TAU, hash(i, j, 156), b === 0 ? 0 : b === 2 ? 0.12 : 0.45); }
+    if (s.spit) for (let i = 0; i < 15; i++) { const x = HEAP + (hash(i, 1, 221) - 0.5) * 1.3, [X, Y] = at(v, x, F(x) + 0.05 + 0.2 * hash(i, 2, 221) * (1 - Math.abs(x - HEAP))); bit(X, Y, v.ppm * (0.05 + 0.05 * hash(i, 3, 221)), hash(i, 4, 221) * TAU, hash(i, 5, 221), 0.1); }
+    // an old skeleton: its backbone along the sand, its ribs standing out of it, its long skull at one end
+    for (const [bx, long, way] of s.bones || []) { const Z = (u: number, up: number): [number, number] => { const x = bx + way * (u - 0.5) * long; return at(v, x, F(x) + up); }, bone = (P: [number, number][], w: number) => { for (const [k, q] of [[w + Math.max(1.4, w * 0.35), '#3a2e2a'], [w, '#d8cba8'], [w * 0.4, '#f6ecd0']] as [number, string][]) { c.strokeStyle = q; c.lineWidth = k; c.beginPath(); c.moveTo(...P[0]); if (P.length === 3) c.quadraticCurveTo(...P[1], ...P[2]); else for (const p of P.slice(1)) c.lineTo(...p); c.stroke(); } }, m = v.ppm;
+      for (let i = 0; i < 11; i++) { const u = 0.44 + i * 0.034, tall = 1.25 * Math.sin((i + 1.4) / 12.5 * Math.PI) ** 0.7 * (hash(i, 3, 231) > 0.82 ? 0.5 : 1); bone([Z(u, -0.05), Z(u - 0.035, tall * 0.75), Z(u + 0.02, tall)], m * 0.07); }
+      for (let i = 0; i < 26; i++) { const u = 0.03 + i * 0.032, z = m * (0.05 + 0.1 * Math.min(1, i / 11)); if (hash(i, 5, 231) > 0.9) continue; const [X, Y] = Z(u, 0.06 + 0.05 * hash(i, 6, 231)); bit(X, Y, z, 0.2 * (hash(i, 7, 231) - 0.5), 0.5, 0); }
+      { const sk = [[0.83, 0.02], [0.832, 0.3], [0.86, 0.4], [0.9, 0.31], [0.96, 0.17], [1.0, 0.13], [1.0, 0.05], [0.92, 0.03]].map(q => Z(q[0], q[1])); c.beginPath(); sk.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fillStyle = '#e6d9b6'; c.fill(); c.strokeStyle = '#3a2e2a'; c.lineWidth = Math.max(1, m * 0.045); c.lineJoin = 'round'; c.stroke(); const [ex, ey] = Z(0.862, 0.27); c.fillStyle = '#3a2e2a'; c.beginPath(); c.ellipse(ex, ey, m * 0.12, m * 0.075, 0.3, 0, TAU); c.fill(); c.fillStyle = '#fff6de'; for (let i = 0; i < 7; i++) { const [a, b] = Z(0.905 + i * 0.0135, 0.05); c.beginPath(); c.moveTo(a - m * 0.03, b); c.lineTo(a + m * 0.03, b); c.lineTo(a, b + m * 0.12); c.fill(); } } } }
+  return q; }
+
+// An animal is painted on a small sheet of its own, then the water between it and the reader is laid over it: more the farther and the deeper it is.
+const PICS = new Map<string, { cv: HTMLCanvasElement; ox: number; oy: number; w: number; h: number; t: number }>(); let picsFor = '';
+const STEPS = 12;
+const extent = (sh: Sheet, S: number) => { const R = reach(sh); return { b: R.b * S * 1.05 + 6, f: R.f * S * 1.08 + 6, up: R.up * S * 0.62 + 8 }; };
+const centred = (sh: Sheet, S: number) => { if (sh.plan !== 'swimmer') return 0; const g = sh.girth ?? 0.075, f = sh.fluke ? sh.fin ?? 0.1 : 0, fl = sh.flipper ?? 0.12; return (Math.max(g * 0.5 + fl * 0.92, f * 0.85 + 0.04) + 0.01) * S; };   // (the swimmers' painter stands an animal on its lowest point)
+function picture(key: string, sh: Sheet, S: number, dpr: number, look: Parameters<typeof drawAt>[5], blue: string, haze: number, bright: number, t: number, keep: number) { const had = PICS.get(key); if (had && Math.abs(had.t - t) < keep) return had;
+  const e = extent(sh, S), w = e.b + e.f, h = e.up * 2, cv = had?.cv || document.createElement('canvas'); cv.width = Math.ceil(w * dpr); cv.height = Math.ceil(h * dpr); const g = cv.getContext('2d')!; g.setTransform(dpr, 0, 0, dpr, 0, 0); drawAt(g, sh, e.b, e.up + centred(sh, S), S, look);
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = blue; g.globalAlpha = haze; g.fillRect(0, 0, w, h);
+  if (bright > 0.02 && S > 50) { g.globalAlpha = bright; g.strokeStyle = '#fff3cf'; g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const x = ((i * 0.13 + t * 0.03) % 1.17) * w; g.lineWidth = S * (0.008 + 0.008 * hash(i, 3, 171)); g.beginPath(); g.moveTo(x, e.up - S * 0.16); g.quadraticCurveTo(x + S * 0.05 * Math.sin(t * 0.9 + i), e.up - S * 0.05, x + S * 0.02, e.up + S * 0.015); g.stroke(); } }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const p = { cv, ox: e.b, oy: e.up, w, h, t }; PICS.set(key, p); return p; }
+
+export const sizeIn = (w: Walk) => small(w.c.swims?.lane || 0);
+export function seenSide(v: View, w: Walk, p: Pose): [number, number, number] { const [x, y] = at(v, p.x, p.y); return [x, y, Math.max(16, w.c.len_m * sizeIn(w) * v.ppm * 0.42)]; }
+/** which part of the picture a place is, for a tap on it */
+export const partAt = (s: SideOf, x: number, y: number) => { const f = floorAt(s, x), near = (X: number, w: number) => Math.abs(x - X) < w && y > f - 0.5 && y < f + 1.9; return y > s.line + 1.7 ? 'sky' : y > s.line - 0.3 ? 'surface' : (s.bones || []).some(b => near(b[0], b[1] / 2)) ? 'skeleton' : s.spit && near(HEAP, 0.9) && y < f + 0.8 ? 'worn' : y < f - 1.3 ? 'layers' : y < f + 0.25 ? 'floor' : y < s.floor + (s.line - s.floor) * 0.42 ? 'deep' : 'bright'; };
+
+export function paintSide(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: { picked: string | null; names: boolean; all?: boolean }, poseOf: (w: Walk, t: number) => Pose): boolean {
+  const s = sideOf(L.scene)!, c = cv.getContext('2d')!, M = mood(L, t), sun = M ? M.sun * (1 - M.cloud * 0.8) : 0.8, depth = s.line - s.floor; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; c.drawImage(backdrop(L, s, v), 0, 0, v.w, v.h);
+  const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + o.all; if (size !== picsFor) { PICS.clear(); picsFor = size; }
+  const P = (x: number, y: number) => at(v, x, y), [, ly] = P(0, s.line), x0 = v.cx - v.w / 2 / v.ppm, x1 = v.cx + v.w / 2 / v.ppm; c.lineCap = 'round';
+  // light coming down through the water in slanting shafts that drift and fade
+  if (sun > 0.05 && ly < v.h) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = Math.floor(x0 / 3.4) - 4; i <= x1 / 3.4 + 2; i++) { const a = sun * (0.05 + 0.075 * Math.sin(t * 0.21 + i * 2.4) ** 2) * (0.4 + 0.6 * hash(i, 1, 181)); const wd = 0.5 + 1.5 * hash(i, 2, 181), X = i * 3.4 + 1.6 * hash(i, 3, 181) + 0.5 * Math.sin(t * 0.13 + i), l = depth * (0.5 + 0.45 * hash(i, 4, 181)), sl = 0.42, [ax, ay] = P(X, s.line), [bx, by] = P(X + l * sl, s.line - l), g = c.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, `rgba(190,240,220,${a})`); g.addColorStop(1, 'rgba(120,210,210,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + wd * v.ppm, ay); c.lineTo(bx + wd * 1.9 * v.ppm, by); c.lineTo(bx, by); c.closePath(); c.fill(); } c.restore(); }
+  // the drifting small life of the water, as specks
+  { const g = 1.25, n = v.ppm > 6 ? 1 : 0; c.fillStyle = '#d9f2e2'; if (n) for (let j = Math.floor((v.cy - v.h / 2 / v.ppm) / g) - 1; j <= (Math.min(s.line, v.cy + v.h / 2 / v.ppm)) / g; j++) for (let i = Math.floor(x0 / g) - 1; i <= x1 / g + 1; i++) { const h = hash(i, j, 191); if (h > 0.6) continue; const X = (i + hash(i, j, 192)) * g + 0.3 * Math.sin(t * 0.17 + h * 20), Y = (j + hash(i, j, 193)) * g + 0.25 * Math.sin(t * 0.23 + h * 30); if (Y > s.line - 0.3 || Y < floorAt(s, X) + 0.1) continue; const [a, b] = P(X, Y); c.globalAlpha = 0.16 + 0.3 * h; c.beginPath(); c.arc(a, b, 0.6 + 1.1 * h, 0, TAU); c.fill(); } c.globalAlpha = 1; }
+  // the animals, the far ones first
+  const F = W.map(w => ({ w, p: poseOf(w, t) })).filter(({ w, p }) => { if (p.doing === 'off') return false; const [x, y] = P(p.x, p.y), r = w.c.len_m * v.ppm * 0.75 + 30; return x > -r && x < v.w + r && y > -r && y < v.h + r; }).sort((a, b) => (b.w.c.swims?.lane || 0) - (a.w.c.swims?.lane || 0) || b.w.c.len_m - a.w.c.len_m || a.w.i - b.w.i || a.w.k - b.w.k);
+  let live = 0; const stir: { x: number; l: number; up: number }[] = [];
+  for (const { w, p } of F) { const ln = w.c.swims?.lane || 0, S = w.c.len_m * sizeIn(w) * v.ppm, [x, y] = P(p.x, p.y), sh = drawnAs(w.c.name);
+    if (w.c.zone === 'air') { const f = planOf(w.c as { plan?: string; zone: string }).fly; if (!f) continue; c.save(); c.translate(x, y); c.scale(1, 0.62); flier(c, f, 0, 0, S, Math.cos(p.h) < 0 ? Math.PI - 0.12 : 0.12, t, w.i * 7 + w.k, w.c.len_m, [0.3, -0.6]); c.restore(); continue; }
+    if (!sh) continue; const dir = Math.cos(p.h) < 0 ? -1 : 1, under = cl((s.line - p.y) / depth), haze = cl(0.06 + 0.2 * under + 0.52 * ln, 0, 0.82), blue = ramp(s.water, 0.12 + under * 0.85);
+    // (a turn: it swings away from the reader and back, so it is seen shorter for a moment)
+    const vx = Math.abs(Math.cos(p.h)) * (p.run || 0), turn = cl(vx / (0.1 * Math.max(0.6, w.c.len_m ** 0.5)), 0.5, 1), pitch = cl(Math.atan2(Math.sin(p.h), Math.abs(Math.cos(p.h)) + 0.25), -0.62, 0.62);
+    const tiny = S < 64, ph = tiny ? Math.floor((((p.phase % 1) + 1) % 1) * STEPS) / STEPS : p.phase, hz = tiny ? Math.round(haze * 12) / 12 : haze, key = tiny ? [w.c.name, ph, hz, S.toFixed(1)].join(':') : w.i + ':' + w.k, first = !PICS.has(key);
+    const pic = picture(key, sh, S, v.dpr, { t: tiny ? 0 : t, still: tiny, go: p.gait || 0, phase: ph, gape: (p.gape || 0) * 0.42, small: S < 90 }, tiny ? ramp(s.water, 0.2 + hz * 0.6) : blue, hz, sun * 0.22 * (1 - under * 1.3) * (1 - ln), t, o.all ? 1e-6 : tiny ? Infinity : first ? 0 : live > 3 ? 0.16 : 0.055); if (pic.t === t) live++;
+    c.save(); c.translate(x, y); c.rotate(-pitch * dir); c.scale(dir * turn, 1); c.drawImage(pic.cv, -pic.ox, -pic.oy, pic.w, pic.h); c.restore();
+    if (!ln) { const top = p.y + w.c.len_m * 0.08; if (top > s.line - 0.15) stir.push({ x: p.x + dir * w.c.len_m * 0.32, l: w.c.len_m, up: cl((top - s.line + 0.15) / (w.c.len_m * 0.09)) }); }
+    if (!ln && (p.gape || 0) > 0.4) { c.fillStyle = 'rgba(235,250,244,.75)'; for (let i = 0; i < 14; i++) { const u = (t * 0.6 + hash(i, w.i, 201)) % 1, [a, b] = P(p.x + dir * w.c.len_m * (0.42 + 0.12 * (hash(i, w.i, 202) - 0.5)), p.y + u * 2.4); c.globalAlpha = (1 - u) * (p.gape || 0); c.beginPath(); c.arc(a, b, 1 + 2.4 * hash(i, w.i, 203), 0, TAU); c.fill(); } c.globalAlpha = 1; } }
+  // what the great hunter brings up: worn bones and teeth, turning as they sink to the floor
+  if (s.spit) { const age = t % s.cycle - s.spit[0], w = W.find(q => q.c.name === s.spit![1]); if (w?.sea && age > 0 && age < 30) { const T = t - age, m = w.sea.mouth(T); for (let i = 0; i < 13; i++) { const late = 0.9 * hash(i, 1, 241), a = age - late; if (a <= 0) continue; const x0 = m[0] + 0.3 * (hash(i, 2, 241) - 0.5), X = x0 + (HEAP + 1.1 * (hash(i, 3, 241) - 0.5) - x0) * sm(0, 14, a) + 0.12 * Math.sin(a * 1.7 + i), F = floorAt(s, X) + 0.08, Y = Math.max(F, m[1] - 0.2 - a * (0.42 + 0.22 * hash(i, 4, 241))), [px, py] = P(X, Y), z = v.ppm * (0.08 + 0.08 * hash(i, 5, 241)), fade = 1 - sm(24, 30, age); c.save(); c.globalAlpha = fade; c.translate(px, py); c.rotate(Y > F ? a * (hash(i, 6, 241) - 0.5) * 4 : i); c.fillStyle = i % 3 ? '#f0e3c2' : '#c9a676'; c.strokeStyle = 'rgba(40,30,26,.7)'; c.lineWidth = Math.max(0.6, z * 0.16); c.beginPath(); if (i % 2) { c.moveTo(-z, z * 0.5); c.quadraticCurveTo(0, -z * 0.4, z * 1.2, -z * 0.3); c.quadraticCurveTo(z * 0.2, z * 0.8, -z, z * 0.5); } else c.ellipse(0, 0, z * 1.2, z * 0.6, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); } } }
+  // the cut edge of the sea: the swell, a bright lip, foam where something has come up to breathe
+  if (ly > -40 && ly < v.h + 40) { const Y = (x: number) => { let y = s.line + swell(x, t); for (const q of stir) y += q.up * 0.09 * Math.min(4, q.l * 0.5) * Math.exp(-(((x - q.x) / (0.16 * q.l)) ** 2)); return y; };
+    const run = (d: number) => { c.beginPath(); for (let a = -4; a <= v.w + 4; a += 4) { const [X, Z] = [a, P(0, Y(v.cx + (a - v.w / 2) / v.ppm))[1] + d]; if (a < 0) c.moveTo(X, Z); else c.lineTo(X, Z); } }; run(7); c.strokeStyle = 'rgba(150,232,214,.22)'; c.lineWidth = 14; c.stroke(); run(1.5); c.strokeStyle = 'rgba(30,110,120,.55)'; c.lineWidth = 3.4; c.stroke(); run(0); c.strokeStyle = '#eafbf0'; c.lineWidth = 2; c.stroke();
+    for (const q of stir) for (let i = 0; i < 22; i++) { const h = hash(i, 5, 211), u = (t * (0.5 + 0.4 * h) + hash(i, 6, 211)) % 1, X = q.x + (hash(i, 7, 211) - 0.5) * q.l * (0.3 + 0.5 * u), [a, b] = P(X, Y(X) + (i % 3 ? 0.03 : 0.5 * q.up * Math.sin(u * Math.PI) * Math.min(1, q.l * 0.16))); c.globalAlpha = q.up * (1 - u) * 0.9; c.strokeStyle = '#ffffff'; c.lineWidth = 1.2 + 1.8 * h; c.beginPath(); c.moveTo(a - 3 - 5 * u, b); c.lineTo(a + 3 + 5 * u, b); c.stroke(); } c.globalAlpha = 1; }
+  if (M && M.cloud > 0.02) { c.fillStyle = `rgba(20,30,60,${0.24 * M.cloud})`; c.fillRect(0, 0, v.w, v.h); }
+  for (const { w, p } of F) { const [x, y, r] = seenSide(v, w, p); if (o.picked === w.c.name) { c.strokeStyle = ACCENT; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, r * 1.18 + 7, Math.max(14, r * 0.5 + 7), 0, 0, TAU); c.stroke(); }
+    if (o.names && w.k === 0) { c.font = 'italic 13px Georgia, "Times New Roman", serif'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 3.5; c.strokeStyle = 'rgba(244,236,214,.9)'; c.strokeText(w.c.name, x + r + 8, y); c.fillStyle = '#2a2622'; c.fillText(w.c.name, x + r + 8, y); } }
+  return true; }

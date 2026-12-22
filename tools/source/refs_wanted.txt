@@ -946,7 +946,7 @@ shimada1997 | Shimada | 1997 | Paleoecological relationships of the Late Cretace
 king2019 | King | 2021 | The smallest recorded specimen of Xiphactinus audax from the Niobrara Chalk of Kansas and its implications for juvenile ichthyodectid ecology | n:smokyhill | 10.1080/08912963.2019.1623212
 sternberg1903 | Sternberg | 1903 | Protostega gigas and Other Cretaceous Reptiles and Fishes from the Kansas Chalk | n:smokyhill | 10.2307/3624190
 everhart2011 | Everhart | 2011 | Rediscovery of the Hesperornis regalis Marsh 1871 Holotype Locality Indicates an Earlier Stratigraphic Occurrence | n:smokyhill | 10.1660/062.114.0105
-lindgren2014 | Lindgren | 2014 | Skin pigmentation provides evidence of convergent melanism in extinct marine reptiles | n:smokyhill | 10.1038/nature12899
+lindgren2014 | Lindgren | 2014 | Skin pigmentation provides evidence of convergent melanism in extinct marine reptiles | n:smokyhill, n:khouribga | 10.1038/nature12899
 walliser2018 | Walliser | 2018 | The giant inoceramid Platyceramus platinus as a high-resolution paleoclimate archive for the Late Cretaceous of the Western Interior Seaway | n:smokyhill | 10.1016/j.cretres.2018.01.010
 rogers1992 | Rogers | 1992 | Paleoenvironment and taphonomy of the dinosaur-bearing Ischigualasto Formation (Upper Triassic, Argentina) | n:ischigualasto | 10.1017/s2475262200008091
 rogers1993 | Rogers | 1993 | The Ischigualasto Tetrapod Assemblage (Late Triassic, Argentina) and 40Ar/39Ar Dating of Dinosaur Origins | n:ischigualasto | 10.1126/science.260.5109.794
@@ -1115,8 +1115,8 @@ lamanna2014 | Lamanna | 2014 | A New Large-Bodied Oviraptorosaurian Theropod Din
 rio2017 | Rio | 2017 | The osteology of the giant snake Gigantophis garstini from the upper Eocene of North Africa and its bearing on the phylogenetic relationships and biogeography of Madtsoiidae | a:Gigantophis | 10.1080/02724634.2017.1347179
 rivas2001 | Rivas | 2001 | Understanding sexual size dimorphism in snakes: wearing the snake's shoes | a:Green anaconda | 10.1006/anbe.2001.1755
 linghamsoliar1995 | Lingham-Soliar | 1995 | Anatomy and functional morphology of the largest marine reptile known, Mosasaurus hoffmanni (Mosasauridae, Reptilia) from the Upper Cretaceous, Upper Maastrichtian of The Netherlands | a:Mosasaurus | 10.1098/rstb.1995.0019
-lindgren2013 | Lindgren | 2013 | Soft tissue preservation in a fossil marine lizard with a bilobed tail fin | a:Mosasaurus | 10.1038/ncomms3423
-lindgren2010 | Lindgren | 2010 | Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur | a:Platecarpus, a:Tylosaurus | 10.1371/journal.pone.0011998
+lindgren2013 | Lindgren | 2013 | Soft tissue preservation in a fossil marine lizard with a bilobed tail fin | a:Mosasaurus, n:khouribga | 10.1038/ncomms3423
+lindgren2010 | Lindgren | 2010 | Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur | a:Platecarpus, a:Tylosaurus, n:khouribga | 10.1371/journal.pone.0011998
 sachs2013 | Sachs | 2013 | Revised Vertebral Count in the “Longest-Necked Vertebrate” Elasmosaurus platyurus Cope 1868, and Clarification of the Cervical-Dorsal Transition in Plesiosauria | a:Elasmosaurus | 10.1371/journal.pone.0070877
 marx2025 | Marx | 2025 | Skin, scales, and cells in a Jurassic plesiosaur | a:Elasmosaurus, a:Kronosaurus | 10.1016/j.cub.2025.01.001
 lindgren2025 | Lindgren | 2025 | Adaptations for stealth in the wing-like flippers of a large ichthyosaur | a:Temnodontosaurus | 10.1038/s41586-025-09271-w
@@ -1196,3 +1196,27 @@ xing2023 | Xing | 2023 | A new polyglyphanodontian lizard with a complete lower 
 pol2004 | Pol | 2004 | A New Gobiosuchid Crocodyliform Taxon from the Cretaceous of Mongolia | n:djadokhta | 10.1206/0003-0082(2004)458<0001:angctf>2.0.co;2
 chiappe1998 | Chiappe | 1998 | The skull of a relative of the stem-group bird Mononykus | n:djadokhta | 10.1038/32642
 joyce2005 | Joyce | 2005 | Zangerlia ukhaachelys, New Species, a Nanhsiungchelyid Turtle from the Late Cretaceous of Ukhaa Tolgod, Mongolia | n:djadokhta | 10.1206/0003-0082(2005)481[0001:zunsan]2.0.co;2
+bardet2004 | Bardet | 2004 | Mosasaurus beaugei Arambourg, 1952 (Squamata, Mosasauridae) from the Late Cretaceous phosphates of Morocco | n:khouribga | 10.1016/j.geobios.2003.02.006
+bardet2005 | Bardet | 2005 | A new species of Halisaurus from the Late Cretaceous phosphates of Morocco, and the phylogenetical relationships of the Halisaurinae (Squamata: Mosasauridae) | n:khouribga | 10.1111/j.1096-3642.2005.00152.x
+bardet2013 | Bardet | 2013 | A Giant Chelonioid Turtle from the Late Cretaceous of Morocco with a Suction Feeding Apparatus Unique among Tetrapods | n:khouribga | 10.1371/journal.pone.0063586
+bardet2015 | Bardet | 2015 | Mosasaurids (Squamata) from the Maastrichtian Phosphates of Morocco: Biodiversity, palaeobiogeography and palaeoecology based on tooth morphoguilds | n:khouribga | 10.1016/j.gr.2014.08.014
+bardet2025 | Bardet | 2025 | Mosasaurids Bare the Teeth: An Extraordinary Ecological Disparity in the Phosphates of Morocco Just Prior to the K/Pg Crisis | n:khouribga | 10.3390/d17020114
+egli2025 | Egli | 2025 | Pseudocorax (Chondrichthyes, Lamniformes, Pseudocoracidae) in the Upper Maastrichtian phosphates of Khouribga Province, Morocco | n:khouribga | 10.1017/jpa.2025.10183
+elbamiki2020 | El Bamiki | 2020 | The Moroccan High Atlas phosphate-rich sediments: Unraveling the accumulation and differentiation processes | n:khouribga | 10.1016/j.sedgeo.2020.105655
+kocsis2014 | Kocsis | 2014 | Comprehensive stable isotope investigation of marine biogenic apatite from the late Cretaceous–early Eocene phosphate series of Morocco | n:khouribga | 10.1016/j.palaeo.2013.11.002
+labita2021 | Labita | 2021 | An articulated pterosaur wing from the Upper Cretaceous (Maastrichtian) phosphates of Morocco | n:khouribga | 10.1016/j.cretres.2020.104679
+longrich2018 | Longrich | 2018 | Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary | n:khouribga | 10.1371/journal.pbio.2001663
+longrich2022 | Longrich | 2022 | Thalassotitan atrox, a giant predatory mosasaurid (Squamata) from the upper Maastrichtian phosphates of Morocco | n:khouribga | 10.1016/j.cretres.2022.105315
+longrich2023 | Longrich | 2023 | Stelladens mysteriosus: A Strange New Mosasaurid (Squamata) from the Maastrichtian (Late Cretaceous) of Morocco | n:khouribga | 10.3390/fossils1010002
+longrich2024car | Longrich | 2024 | A New Species of the Durophagous Mosasaurid Carinodens from the Late Maastrichtian Phosphates of Morocco and Implications for Maastrichtian Mosasaurid Diversity | n:khouribga | 10.3390/d17010025
+longrich2026plur | Longrich | 2026 | A Giant Halisaurine from the Late Maastrichtian of Morocco | n:khouribga | 10.3390/d18030159
+nelson2026 | Nelson | 2026 | Description of large, well‐preserved Enchodus specimens from the Bearpaw Formation of Alberta, Canada | n:khouribga | 10.1002/ar.70248
+polcyn2012 | Polcyn | 2012 | Description of new specimens of Halisaurus arambourgi Bardet & Pereda Suberbiola, 2005 and the relationships of Halisaurinae | n:khouribga | 10.2113/gssgfbull.183.2.123
+rothschild2005 | Rothschild | 2005 | Mosasaur ascending: the phytogeny of bends | n:khouribga | 10.1017/s0016774600021120
+schulp2005 | Schulp | 2005 | Feeding the Mechanical Mosasaur: what did Carinodens eat? | n:khouribga | 10.1017/s0016774600021132
+schwimmer1997 | Schwimmer | 1997 | Scavenging by sharks of the genus Squalicorax in the Late Cretaceous of North America | n:khouribga | 10.2307/3515295
+strong2020 | Strong | 2020 | A new species of longirostrine plioplatecarpine mosasaur (Squamata: Mosasauridae) from the Late Cretaceous of Morocco, with a re-evaluation of the problematic taxon ‘Platecarpus’ ptychodon | n:khouribga | 10.1080/14772019.2020.1818322
+suberbiola2003 | Suberbiola | 2003 | A new azhdarchid pterosaur from the Late Cretaceous phosphates of Morocco | n:khouribga | 10.1144/gsl.sp.2003.217.01.08
+vincent2011 | Vincent | 2011 | Zarafasaura oceanis, a new elasmosaurid (Reptilia: Sauropterygia) from the Maastrichtian Phosphates of Morocco and the palaeobiogeography of latest Cretaceous plesiosaurs | n:khouribga | 10.1016/j.gr.2010.10.005
+sharpe2024 | Sharpe | 2024 | Reassessment of Xenodens calminechari with a discussion of tooth morphology in mosasaurs | n:khouribga | 10.1002/ar.25612
+longrich2025xen | Longrich | 2025 | New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco | n:khouribga | 10.3390/d17120819

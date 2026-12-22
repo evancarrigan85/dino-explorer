@@ -4,6 +4,8 @@ Written 25 Nov 2026. Evan: “Why can't the environment be more richly drawn —
 This is the reference for every living scene (`app/`), painting (`tools/paint.py`) and future illustration. Read it with
 `CLAUDE.md` (sources, uncertainty) and `docs/REBUILD.md` › Living scenes (seen from the sky only).
 
+**One exception, the seas (Evan, 22 Dec 2026: sea scenes “with a cutaway angle”).** A sea may be cut away and seen from the side: sky, waterline, water going dark, the sand and the older beds under it. Same hand: short strokes, inked animals, one low sun. What is farther off is smaller and bluer. The page says “Side view”. First one: `khouribga`. A sea scene never gives a depth in metres unless a paper does.
+
 ## Before Us, and its style: Deep-Time History Painting (Evan, 25 Nov)
 
 **The atlas is the reconstruction; the painting is how a reader experiences it.** Paint the ancient world as a place

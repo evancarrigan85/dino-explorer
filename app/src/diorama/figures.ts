@@ -17,6 +17,7 @@
 import { drawnAs, drawAt, reach, strideOf } from '../creatures';
 import { hash } from './scene';
 import { SUN, vn } from './lands';
+import { flier, type FlyLook } from './flight';
 
 export const UP = 0.8;            // how far up the page a metre of height is drawn, as a share of a metre along the ground
 export const ACCENT = '#f2542d';  // the one bright colour: only ever on an animal
@@ -35,6 +36,7 @@ export interface Plan {
   fish?: { head: number; plates?: boolean; fins: [u: number, l: number, back: number][]; jaw?: boolean; shrimp?: boolean; long?: boolean; dorsal?: number; coat?: 'mottle' | 'plain' | 'shell' | 'ribs' | 'rings' | 'scales';
     // the parts some animals have besides: two jointed arms in front; a trunk with a claw; eyes on stalks, or five of them; long horns or spines in pairs [where, how long, how far back]; feelers; a saw; a whale's tail; a spike of a tail
     arms?: number; trunk?: number; stalks?: boolean; five?: boolean; horns?: number[][]; feelers?: number; saw?: number; fluke?: number; spike?: number };   // drawn whole, from above (see `fishBody`): how far back its head goes, armour plates, its side fins
+  fly?: FlyLook;                          // what flies, painted (flight.ts)
   sway: number;                           // how far the tail swings, as a share of the length
 }
 
@@ -86,7 +88,7 @@ export const PLANS: Record<string, Plan> = {
     spine: [[-0.5, 0, 0, 0.012], [-0.4, 0, 0, 0.08], [-0.25, 0, 0, 0.2], [-0.02, 0, 0, 0.27], [0.16, 0, 0, 0.23], [0.25, 0, 0, 0.13], [0.3, 0, 0, 0.066], [0.4, 0, 0, 0.07], [0.5, 0, 0, 0.022]] },
   diver: { kind: 'swim', tone: '#4d5156', sway: 0.02, mark: [0, 0, 'body'], fish: { head: 0.24, coat: 'plain', long: true, fins: [[-0.3, 0.17, 0.96]] },
     spine: [[-0.5, 0, 0, 0.012], [-0.38, 0, 0, 0.06], [-0.2, 0, 0, 0.1], [0.0, 0, 0, 0.09], [0.12, 0, 0, 0.045], [0.24, 0, 0, 0.022], [0.32, 0, 0, 0.026], [0.38, 0, 0, 0.014], [0.5, 0, 0, 0.005]] },
-  seabird: { kind: 'fly', tone: '#f2efe4', sway: 0, mark: [0, 0, 'body'],
+  seabird: { kind: 'fly', tone: '#f2efe4', sway: 0, mark: [0, 0, 'body'], fly: { wing: 'feather', tone: '#cfc8b6', tip: '#3c3a3c', neck: 0.03, head: 0.03, beak: 0.05, beakC: '#d98f3a', tail: 0.12, tailW: 0.35, broad: 0.85, glide: 0.45 },
     spine: [[-0.24, 0, 0, 0.05], [-0.14, 0, 0, 0.03], [0.0, 0, 0, 0.05], [0.12, 0, 0, 0.035], [0.2, 0, 0, 0.028], [0.3, 0, 0, 0.005]], wing: [[0.12, 0.03], [0.17, 0.22], [0.02, 0.5], [-0.05, 0.24], [-0.06, 0.04]] },
   // whales and other big swimmers, from above
   whale: { kind: 'swim', tone: '#56636a', sway: 0.035, mark: [0, 0, 'body'], fish: { head: 0.34, coat: 'mottle', long: true, fluke: 0.085, fins: [[0.27, 0.08, 0.8]] },
@@ -146,11 +148,27 @@ export const PLANS: Record<string, Plan> = {
   turtle: { kind: 'shell', tone: '#6d6a50', sway: 0, mark: [0, 0, 'body'],
     spine: [[-0.5, 0.05, 0.03, 0.08], [-0.3, 0.08, 0.07, 0.3], [0.0, 0.1, 0.09, 0.38], [0.28, 0.08, 0.07, 0.3], [0.4, 0.05, 0.04, 0.12], [0.5, 0.05, 0.03, 0.06]] },
   // a pterosaur gliding: `len` is its wingspan, and it is seen from above
-  pterosaur: { kind: 'fly', tone: '#efe7d2', sway: 0, mark: [0.2, 0.31, 'body'],
+  pterosaur: { kind: 'fly', tone: '#efe7d2', sway: 0, mark: [0.2, 0.31, 'body'], fly: { wing: 'skin', tone: '#b58d62', tip: '#6d4a35', neck: 0.09, head: 0.024, beak: 0.13, beakC: '#e0b45e', crest: 0.05, crestC: '#c8642e', glide: 0.62 },
     spine: [[-0.2, 0, 0, 0.008], [-0.1, 0, 0, 0.03], [0.05, 0, 0, 0.036], [0.14, 0, 0, 0.018], [0.22, 0, 0, 0.03], [0.42, 0, 0, 0.006]],
     wing: [[0.1, 0.03], [0.16, 0.24], [-0.02, 0.5], [-0.06, 0.22], [-0.14, 0.03]] },
 };
+let SHEET: HTMLCanvasElement | null = null;
 const BY_ZONE: Record<string, string> = { bank: 'theropod', edge: 'spinosaur', water: 'fish-slender', sand: 'turtle', air: 'pterosaur' };
+// each flier's own look, from its kind of wing; those with no bones to say otherwise keep to the plain pterosaur or seabird above
+const bird = (fly: Partial<FlyLook>): Plan => ({ ...PLANS.seabird, fly: { ...PLANS.seabird.fly!, ...fly } }), ptero = (fly: Partial<FlyLook>): Plan => ({ ...PLANS.pterosaur, fly: { ...PLANS.pterosaur.fly!, ...fly } });
+Object.assign(PLANS, {
+  teratorn: bird({ tone: '#3f3732', tip: '#1d1a1b', face: '#c98a70', nape: '#d8cdbb', beakC: '#d9c7a0', hook: true, slots: 5, broad: 1.45, tail: 0.11, tailW: 0.45, body: 1.15, neck: 0.03, head: 0.026, beak: 0.035, glide: 0.86 }),
+  eagle: bird({ tone: '#6e4c2c', tip: '#2f2118', face: '#a9793c', nape: '#c9974a', beakC: '#3a332c', hook: true, slots: 5, broad: 1.3, tail: 0.15, tailW: 0.34, body: 1.05, head: 0.027, beak: 0.026, glide: 0.8 }),
+  pelican: bird({ tone: '#d9d2c2', tip: '#35322f', face: '#ece6d8', beakC: '#dba04a', pouch: true, beak: 0.16, neck: 0.05, head: 0.03, broad: 1.25, slots: 3, tail: 0.07, body: 1.35, glide: 0.6 }),
+  tern: bird({ tone: '#d5d6d2', tip: '#4a4c54', face: '#35333a', beakC: '#c9a24a', beak: 0.075, broad: 0.72, tail: 0.12, tailW: 0.24, legs: 0.05, glide: 0.35 }),
+  hummer: bird({ tone: '#3f7f6a', tip: '#2a3b3e', face: '#2f6a5c', beakC: '#2b2622', beak: 0.2, broad: 0.8, tail: 0.18, tailW: 0.3, body: 1.7, head: 0.05, glide: 0 }),
+  bat: ptero({ wing: 'bat', tone: '#7a5c4a', tip: '#3c2b26', neck: 0.03, head: 0.045, beak: 0.012, beakC: '#5a4238', crest: 0, body: 1.5, glide: 0.1 }),
+  insect: ptero({ wing: 'insect', tone: '#c9b487', tip: '#5a3a24', neck: 0.02, head: 0.02, body: 0.9, glide: 0 }),
+  pteranodon: ptero({ tone: '#a7927a', tip: '#5b4a46', crest: 0.13, crestC: '#c65a35', beak: 0.15, beakC: '#d9bd7a', neck: 0.05, glide: 0.8 }),
+  azhdarchid: ptero({ tone: '#b89468', tip: '#5e4636', neck: 0.17, beak: 0.17, crest: 0.03, body: 1.1, legs: 0.08, glide: 0.75 }),
+  rhamph: ptero({ tone: '#8e7a62', tip: '#4d3b34', vane: true, tail: 0.3, crest: 0, neck: 0.03, beak: 0.07, crestC: '#c8743a', glide: 0.4 }),
+  pterodactyl: ptero({ tone: '#a98a5e', tip: '#5b4230', neck: 0.08, beak: 0.1, crest: 0.03, glide: 0.4 }),
+} satisfies Record<string, Plan>);
 export const planOf = (c: { plan?: string; zone: string }): Plan => PLANS[c.plan || ''] || PLANS[BY_ZONE[c.zone]] || PLANS.theropod;
 
 // a colour made a little lighter (k > 0) or darker (k < 0)
@@ -356,6 +374,9 @@ export function shadow(p: Plan, f: Fig) {
   const c = f.c, S = f.len * f.ppm, fx = Math.cos(f.h), fy = -Math.sin(f.h), B = beads(p), g: number[][] = [], top: number[][] = [];
   const sun = (z: number): [number, number] => [f.sun[0] * z * f.ppm, f.sun[1] * z * f.ppm];   // (the light's way on the screen, for a height in metres)
   c.fillStyle = SHADOW;
+  if (p.fly) { const [ox, oy] = sun(f.alt); // (drawn whole and dark on a sheet of its own, then laid down faint, so its feathers' shadows don't add up)
+    const R = Math.ceil(S * 0.8) + 8, X = f.sx + ox, Y = f.sy + oy; if (X < -R || Y < -R || X > c.canvas.width + R || Y > c.canvas.height + R) return; const k = f.dpr || 1, q = SHEET || (SHEET = mkCanvas()), g = q.getContext('2d')!; q.width = q.height = Math.ceil(2 * R * k * 0.5); g.setTransform(k * 0.5, 0, 0, k * 0.5, 0, 0);
+    flier(g, p.fly, R, R, S, f.h, f.t, f.seed, f.len, f.sun, '#1f1a2c'); c.save(); c.globalAlpha = 0.26; c.drawImage(q, X - R, Y - R, 2 * R, 2 * R); c.restore(); return; }
   if (p.kind === 'fly') { const [ox, oy] = sun(f.alt), k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), g2 = { ...f, sx: f.sx + ox, sy: f.sy + oy, alt: 0 }; wings(c, p, g2, k); c.fill(); hull(c, place(p, g2).pts); c.fill(); return; }
   for (const b of B) { const z = b[1] * f.len, [ox, oy] = sun(z); g.push([f.sx + S * b[0] * fx + ox, f.sy + S * b[0] * fy + oy, Math.max(0.8, S * b[3] * 0.95)]); }
   hull(c, g); c.fill();
@@ -501,6 +522,7 @@ export function figure(p: Plan, f: Fig) {
   if (p.kind === 'shell' && f.len * f.ppm > 9) { shell(p, f); return; }
   if (p.fish) { if (S > 20 && !p.fish.shrimp) swimmer(p, f, pts, S); else fishBody(p, f, pts, S); return; }
   if (p.kind === 'swim') { hull(c, pts); c.fillStyle = p.tone; c.fill(); return; }
+  if (p.fly) { flier(c, p.fly, f.sx, f.sy - f.alt * f.ppm * UP, S, f.h, f.t, f.seed, f.len, f.sun); return; }
   if (p.kind === 'fly') { const k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), ink = S > 14; c.strokeStyle = INK; c.lineWidth = 0.8;
     wings(c, p, f, k); c.fillStyle = shade(tone, -0.06); c.fill(); if (ink) c.stroke(); hull(c, pts); c.fillStyle = tone; c.fill(); if (ink) c.stroke();
     if (S > 10) { const m = pts.filter(q => q[3] >= p.mark[0] && q[3] <= p.mark[1]); if (m.length > 1) { hull(c, m.map(q => [q[0], q[1], Math.max(0.8, q[2] * 0.8)])); c.fillStyle = ACCENT; c.fill(); } } return; }

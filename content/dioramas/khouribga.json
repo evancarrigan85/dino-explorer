@@ -1,0 +1,719 @@
+{
+ "id": "khouribga",
+ "site": "khouribga",
+ "name": "The Mosasaurus sea",
+ "where": "Khouribga, Morocco",
+ "when": "about 66.5 million years ago",
+ "t": 66.5,
+ "about": "A sea seen from the side, cut away (app/src/diorama/side.ts). `side`: heights in metres of the water’s top and its floor, the colours from top to bottom, the sun. `swims`: how each kind goes. The other fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Mosasaurus beaugei",
+   "len_m": 9,
+   "zone": "water",
+   "home": [
+    -5,
+    4
+   ],
+   "says": "A giant sea lizard, as long as a bus. It was no dinosaur: its nearest living cousins are lizards and snakes.",
+   "swims": {
+    "breath": 180,
+    "path": [
+     [
+      0,
+      -5,
+      4.6
+     ],
+     [
+      13,
+      4,
+      7.4
+     ],
+     [
+      22,
+      7.5,
+      9.95
+     ],
+     [
+      29,
+      11,
+      9.95
+     ],
+     [
+      40,
+      18,
+      5.5
+     ],
+     [
+      54,
+      23,
+      1
+     ],
+     [
+      70,
+      14,
+      -2.2
+     ],
+     [
+      86,
+      2,
+      -1
+     ],
+     [
+      100,
+      -9,
+      3
+     ],
+     [
+      114,
+      -19,
+      5.4
+     ],
+     [
+      128,
+      -26,
+      4
+     ],
+     [
+      144,
+      -22,
+      2.4
+     ],
+     [
+      162,
+      -14,
+      3
+     ]
+    ]
+   },
+   "from": "dark-back"
+  },
+  {
+   "name": "Thalassotitan",
+   "len_m": 9,
+   "zone": "water",
+   "home": [
+    -28,
+    -1
+   ],
+   "says": "The top hunter of this sea. Its thick teeth are often found broken, and its jaws have healed scars.",
+   "swims": {
+    "breath": 180,
+    "bites": [
+     60.4
+    ],
+    "path": [
+     [
+      0,
+      -30,
+      -0.4
+     ],
+     [
+      24,
+      -25,
+      -1.2
+     ],
+     [
+      42,
+      -16,
+      -1.6
+     ],
+     [
+      54,
+      -8.5,
+      -0.6
+     ],
+     [
+      60.4,
+      1,
+      1.2
+     ],
+     [
+      66,
+      8.5,
+      2.6
+     ],
+     [
+      78,
+      16,
+      6
+     ],
+     [
+      92,
+      23,
+      9.9
+     ],
+     [
+      99,
+      27,
+      9.9
+     ],
+     [
+      112,
+      28,
+      5
+     ],
+     [
+      126,
+      18,
+      2.4
+     ],
+     [
+      139,
+      6,
+      3
+     ],
+     [
+      152,
+      -5,
+      2.2
+     ],
+     [
+      166,
+      -18,
+      0.8
+     ]
+    ]
+   },
+   "from": "scars"
+  },
+  {
+   "name": "Gavialimimus",
+   "len_m": 6,
+   "zone": "water",
+   "home": [
+    16,
+    -1
+   ],
+   "says": "Its snout was long and thin, with teeth that locked together. That is a good trap for fish.",
+   "swims": {
+    "at": [
+     17,
+     -1
+    ],
+    "half": [
+     13,
+     1.5
+    ],
+    "lap": 90,
+    "from": 0.5,
+    "lane": 0.4,
+    "breath": 90
+   },
+   "from": "sizes-guessed"
+  },
+  {
+   "name": "Halisaurus",
+   "len_m": 4,
+   "n": 4,
+   "zone": "water",
+   "home": [
+    -10,
+    3
+   ],
+   "says": "A small, slim sea lizard. Its tail bones show that it carried a fin at the end.",
+   "swims": {
+    "homes": [
+     [
+      -9,
+      2
+     ],
+     [
+      12,
+      0.5
+     ],
+     [
+      -30,
+      4
+     ],
+     [
+      31,
+      3
+     ]
+    ],
+    "half": [
+     8,
+     2.2
+    ],
+    "lap": 60,
+    "breath": 60,
+    "shy": 0.6
+   },
+   "from": "tail-fins"
+  },
+  {
+   "name": "Carinodens",
+   "len_m": 3,
+   "n": 3,
+   "zone": "water",
+   "home": [
+    4,
+    -4
+   ],
+   "says": "Its flat teeth could crush. It may have looked for shelled animals on the bottom.",
+   "swims": {
+    "homes": [
+     [
+      2,
+      -4.1
+     ],
+     [
+      -20,
+      -4
+     ],
+     [
+      25,
+      -4
+     ]
+    ],
+    "half": [
+     6,
+     0.35
+    ],
+    "lap": 60,
+    "breath": 180,
+    "shy": 0.4
+   },
+   "from": "many-kinds"
+  },
+  {
+   "name": "Zarafasaura",
+   "len_m": 5,
+   "n": 2,
+   "zone": "water",
+   "home": [
+    -12,
+    6
+   ],
+   "says": "A plesiosaur. More than half of it was neck and tail, and its head was small.",
+   "swims": {
+    "homes": [
+     [
+      -12,
+      6.5
+     ],
+     [
+      24,
+      7
+     ]
+    ],
+    "half": [
+     11,
+     1.2
+    ],
+    "lap": 90,
+    "from": 0.62,
+    "lane": 0.55,
+    "breath": 90,
+    "shy": 0.3
+   },
+   "from": "many-kinds"
+  },
+  {
+   "name": "Ocepechelon",
+   "len_m": 2.4,
+   "zone": "water",
+   "home": [
+    3,
+    8
+   ],
+   "says": "A giant turtle that sucked in food through a tube, like a straw. Only its skull has been found, so its shell is a guess.",
+   "swims": {
+    "at": [
+     2,
+     7.6
+    ],
+    "half": [
+     11,
+     0.8
+    ],
+    "lap": 180,
+    "from": 0.04,
+    "breath": 60,
+    "shy": 0.6
+   },
+   "from": "tube-mouth"
+  },
+  {
+   "name": "Enchodus",
+   "len_m": 1,
+   "n": 58,
+   "zone": "water",
+   "home": [
+    4,
+    0
+   ],
+   "says": "A fish with fangs. Its teeth and jaws are found all through this rock.",
+   "swims": {
+    "school": [
+     3.6,
+     1.9
+    ],
+    "dies": [
+     60.4,
+     "Thalassotitan"
+    ],
+    "path": [
+     [
+      0,
+      4,
+      0.2
+     ],
+     [
+      20,
+      1.5,
+      1.4
+     ],
+     [
+      40,
+      -1,
+      1
+     ],
+     [
+      54,
+      0,
+      0.8
+     ],
+     [
+      62,
+      2.4,
+      1
+     ],
+     [
+      76,
+      7,
+      2.4
+     ],
+     [
+      96,
+      10,
+      1.6
+     ],
+     [
+      120,
+      6,
+      -0.2
+     ],
+     [
+      146,
+      -1,
+      0.6
+     ],
+     [
+      164,
+      2,
+      -0.4
+     ]
+    ]
+   },
+   "from": "no-shoal"
+  },
+  {
+   "name": "Mackerel shark",
+   "len_m": 2,
+   "n": 4,
+   "zone": "water",
+   "home": [
+    -9,
+    -3
+   ],
+   "says": "A shark about as long as a tall man lying down. A backbone and jaws like this were found here.",
+   "swims": {
+    "homes": [
+     [
+      -9,
+      -2.9
+     ],
+     [
+      -13,
+      -2.4
+     ],
+     [
+      14,
+      -3
+     ],
+     [
+      33,
+      -1
+     ]
+    ],
+    "half": [
+     5,
+     0.9
+    ],
+    "lap": 45,
+    "shy": 0.5
+   },
+   "from": "old-bones"
+  },
+  {
+   "name": "Phosphatodraco",
+   "plan": "azhdarchid",
+   "len_m": 5,
+   "zone": "air",
+   "home": [
+    0,
+    15
+   ],
+   "len_is": "wingspan",
+   "says": "A flying reptile, not a bird. Five bones of its long, stiff neck were found here.",
+   "swims": {
+    "at": [
+     0,
+     14.7
+    ],
+    "half": [
+     26,
+     0.7
+    ],
+    "lap": 90,
+    "lane": 0.5,
+    "from": 0.45
+   }
+  },
+  {
+   "name": "Alcione",
+   "plan": "pterosaur",
+   "tone": "#c9b79a",
+   "len_m": 2,
+   "n": 4,
+   "zone": "air",
+   "home": [
+    4,
+    13.6
+   ],
+   "len_is": "wingspan",
+   "says": "A smaller flying reptile, with short outer wings. It may have dived for its food.",
+   "swims": {
+    "homes": [
+     [
+      2,
+      13.8
+     ],
+     [
+      -14,
+      14.2
+     ],
+     [
+      18,
+      13.5
+     ],
+     [
+      34,
+      14
+     ]
+    ],
+    "half": [
+     12,
+     0.6
+    ],
+    "lap": 45,
+    "lane": 0.4
+   }
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from one layer, which may hold up to a million years, not from one known day.",
+ "land": "sea",
+ "world_m": {
+  "w": 110,
+  "h": 36
+ },
+ "open": {
+  "x": 0,
+  "y": 0,
+  "across_m": 24,
+  "wide_m": 16
+ },
+ "reach": [
+  5,
+  1
+ ],
+ "turn_deg": 0,
+ "side": {
+  "line": 10.5,
+  "floor": -5.6,
+  "cycle": 180,
+  "sky": [
+   "#dfa7a6",
+   "#efb9a2",
+   "#f7d0ab",
+   "#fbe3c0"
+  ],
+  "water": [
+   "#5fc0b4",
+   "#2f9aa0",
+   "#1f6f8c",
+   "#1d4a78",
+   "#1c2f5c"
+  ],
+  "sand": [
+   "#d6c38e",
+   "#a99a74",
+   "#4c4a58"
+  ],
+  "sun": [
+   4.6,
+   13.4
+  ],
+  "bones": [
+   [
+    -5.2,
+    7.4,
+    1
+   ],
+   [
+    27,
+    8,
+    -1
+   ]
+  ],
+  "spit": [
+   139,
+   "Thalassotitan"
+  ]
+ },
+ "light": {
+  "from": "light",
+  "sun_from": "west",
+  "shadow": 0.4
+ },
+ "ground": [
+  {
+   "id": "sky",
+   "from": "the-sky",
+   "says": "A pink morning sky. No land is in sight.",
+   "look": "pink to peach"
+  },
+  {
+   "id": "surface",
+   "from": "the-top",
+   "says": "The top of the sea. Everything with lungs must come up here to breathe.",
+   "look": "a bright wavy line"
+  },
+  {
+   "id": "bright",
+   "from": "the-water",
+   "says": "Bright water near the top. It is green with tiny floating life.",
+   "look": "teal"
+  },
+  {
+   "id": "deep",
+   "from": "the-deep",
+   "says": "Deeper water. The light fades and the blue grows dark.",
+   "look": "indigo"
+  },
+  {
+   "id": "floor",
+   "from": "the-floor",
+   "says": "The sea floor. This sand is made of teeth, bones, scales and droppings.",
+   "look": "pale yellow sand"
+  },
+  {
+   "id": "layers",
+   "from": "under-the-floor",
+   "says": "Older sand under the sea floor, cut open so you can see in. It is full of older bones.",
+   "look": "yellow, grey, then a band of bones"
+  },
+  {
+   "id": "skeleton",
+   "from": "old-bones",
+   "says": "An old skeleton. Its ribs stand up out of the sand.",
+   "look": "clean ribs"
+  },
+  {
+   "id": "worn",
+   "from": "worn-bones",
+   "says": "Worn teeth and bones. Something may have eaten the animals and spat these out.",
+   "look": "a small heap of rounded bones"
+  }
+ ],
+ "never": [
+  "shore",
+  "island",
+  "coral",
+  "seaweed",
+  "ship",
+  "reef",
+  "dolphin"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "one fish is caught; nothing bigger is",
+   "what breathes air goes up for it"
+  ]
+ },
+ "card": {
+  "x": 2,
+  "y": 4,
+  "wide_m": 22
+ },
+ "acts_s": 180,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Morning. The hunters are all awake.",
+   "sun": 0.9,
+   "wind": 0.2,
+   "from": "light"
+  },
+  {
+   "at": 15,
+   "say": "Mosasaurus goes up for a breath.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "the-top"
+  },
+  {
+   "at": 38,
+   "say": "Something big is coming out of the dark.",
+   "sun": 0.9,
+   "wind": 0.2,
+   "from": "the-moment"
+  },
+  {
+   "at": 57,
+   "say": "Thalassotitan rushes the shoal!",
+   "sun": 0.9,
+   "wind": 0.2,
+   "from": "the-moment"
+  },
+  {
+   "at": 70,
+   "say": "The shoal closes up again.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "the-moment"
+  },
+  {
+   "at": 88,
+   "say": "Thalassotitan needs a breath too.",
+   "sun": 1,
+   "wind": 0.3,
+   "from": "the-top"
+  },
+  {
+   "at": 108,
+   "say": "A cloud slides over. The water dims.",
+   "sun": 0.5,
+   "wind": 0.4,
+   "cloud": 0.8,
+   "from": "light"
+  },
+  {
+   "at": 136,
+   "say": "Thalassotitan spits out worn old bones.",
+   "sun": 0.9,
+   "wind": 0.2,
+   "from": "worn-bones"
+  },
+  {
+   "at": 158,
+   "say": "The light comes back.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "light"
+  }
+ ]
+}
