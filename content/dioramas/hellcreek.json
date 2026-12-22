@@ -549,12 +549,12 @@
    "len_m": 12,
    "zone": "bank",
    "home": [
-    -10,
+    -14,
     -6
    ],
    "start": 0.2,
    "says": "A duck-billed plant-eater. Its bones are mostly found in river sand.",
-   "n": 5,
+   "n": 4,
    "young": 2,
    "lives": "herd",
    "tone": "#8e9468",
