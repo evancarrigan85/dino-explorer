@@ -881,7 +881,7 @@
     "plunge": {
      "every": 90,
      "deep": 4.2,
-     "from": 0.36
+     "from": 0.297
     }
    },
    "from": "bird-dive"
@@ -933,8 +933,8 @@
   "mud": true,
   "stone": [
    -0.6,
-   8.5,
-   2.9
+   6.3,
+   2.7
   ],
   "clouds": [
    "#ffffff",
@@ -982,7 +982,7 @@
   {
    "id": "floor",
    "from": "the-floor",
-   "says": "The sea floor. It is soft, fine mud, with clams and the burrows of small animals.",
+   "says": "The sea floor. It is soft, fine mud, with clams, burrows and teeth that sharks have shed.",
    "look": "olive mud"
   },
   {
@@ -1091,7 +1091,7 @@
   },
   {
    "at": 112,
-   "say": "The mud closes over it. One day, people will find a whale like this.",
+   "say": "The mud closes over it, as it once did over the whale below.",
    "sun": 1,
    "wind": 0.2,
    "from": "last-meal"
