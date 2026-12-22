@@ -130,11 +130,13 @@ function tree(c: CanvasRenderingContext2D, PAL: Pal, v: View, x: number, y: numb
 }
 
 // A tree is drawn once at the size it is seen and kept as a picture; the wind only leans it. While the view is being zoomed it is drawn afresh.
+export const groundRan = { lit: false };   // whether the last picture's ground was the lit one (for app/scripts/check.cjs)
 const TREES = new Map<string, HTMLCanvasElement>(); let treesFor = '';
 function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees'][number], i: number, bx: number, by: number, L: Lay, all: boolean) {
   const R = tr.crown / 2 * v.ppm, H = tr.tall * v.ppm * UP, side = R * (tr.form === 'stump' ? 3.6 : 1.35) + 14, up = H + R * 0.6 + 14, down = R * 0.45 + 14; if (bx + side < 0 || bx - side > v.w || by - up > v.h || by + down < 0) return;
   const direct = (q: CanvasRenderingContext2D, w: View, x: number, y: number) => { if (tr.form === 'conifer') tree(q, PAL, w, tr.x, tr.y, tr.tall, tr.crown, i); else standing(q, PAL, tr, i, w.ppm, UP, x, y, w.w, w.h); };
-  const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + all; if (size !== treesFor || side * up * v.dpr * v.dpr > 1.2e6) { direct(c, v, bx, by); return; }
+  const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + all; if (all && size !== treesFor) { TREES.clear(); treesFor = size; }   // (a picture asked for at an exact moment is drawn one way, the first time as every time after)
+  if (size !== treesFor || side * up * v.dpr * v.dpr > 1.2e6) { direct(c, v, bx, by); return; }
   const key = String(i); let pic = TREES.get(key);
   if (!pic) { pic = document.createElement('canvas'); pic.width = Math.ceil(side * 2 * v.dpr); pic.height = Math.ceil((up + down) * v.dpr); const q = pic.getContext('2d')!; q.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
     // (its foot stands at (side, up) of its own small page)
@@ -158,7 +160,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
   const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
-  const M = mood(L, t), land = litGround(L, v, M, t, !!o.all); let done = true; const cr = Math.cos(v.rot), sr = Math.sin(v.rot);
+  const M = mood(L, t), land = litGround(L, v, M, t, !!o.all); groundRan.lit = !!land; let done = true; const cr = Math.cos(v.rot), sr = Math.sin(v.rot);
   if (land) c.drawImage(land, 0, 0, v.w, v.h);   // the lit ground (terrain.ts); without WebGL 2, the plain one that follows
   else {
   // the flat grounds, under any tile not made yet

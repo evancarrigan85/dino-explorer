@@ -1,8 +1,8 @@
 {
  "id": "karoo",
  "site": "karoo",
- "name": "The Karoo before the great dying",
- "where": "Eastern Cape, South Africa",
+ "name": "The Karoo",
+ "where": "South Africa",
  "when": "about 254 million years ago",
  "t": 254,
  "about": "The fields are explained in kemkem.json.",
@@ -60,7 +60,7 @@
     -6.1
    ],
    "start": 0.6,
-   "says": "A sabre-toothed hunter from the wider family that mammals belong to. The biggest hunter here.",
+   "says": "A sabre-toothed hunter from the wider family that one day led to us. The biggest hunter here.",
    "tone": "#6d4a34"
   },
   {
@@ -99,7 +99,7 @@
     -2.4
    ],
    "start": 0.3,
-   "says": "A small, low-slung animal from the group that mammals come from. It was a good swimmer.",
+   "says": "A small, low-slung animal from the group that one day led to us. It was a good swimmer.",
    "tone": "#4e4438"
   }
  ],

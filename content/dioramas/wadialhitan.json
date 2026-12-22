@@ -2,7 +2,7 @@
  "id": "wadialhitan",
  "site": "wadialhitan",
  "name": "Wadi Al-Hitan",
- "where": "Fayum, Western Desert, Egypt",
+ "where": "Egypt",
  "when": "about 37 million years ago",
  "t": 37,
  "about": "The fields are explained in kemkem.json.",
@@ -77,7 +77,7 @@
     18
    ],
    "start": 0.5,
-   "says": "A cousin of today’s lemon shark. Its teeth are the ones people find most in these sands.",
+   "says": "A cousin of today’s lemon shark. Its teeth are the ones found most in these sands.",
    "tone": "#a39a78",
    "roam": [
     8,

@@ -1,7 +1,7 @@
 {
  "id": "whitesands",
  "name": "White Sands",
- "where": "New Mexico, USA",
+ "where": "New Mexico",
  "at": [
   32.8,
   -106.2
@@ -19,7 +19,7 @@
  "cast": [
   {
    "name": "Teenagers",
-   "zone": "sand",
+   "zone": "bank",
    "len": 1.6,
    "sz": {
     "k": "about",
@@ -33,7 +33,7 @@
   },
   {
    "name": "Children",
-   "zone": "sand",
+   "zone": "bank",
    "len": 1.1,
    "sz": {
     "k": "about",
@@ -47,7 +47,7 @@
   },
   {
    "name": "A grown-up pulling a load",
-   "zone": "sand",
+   "zone": "bank",
    "len": 1.6,
    "sz": {
     "k": "about",
@@ -61,7 +61,7 @@
   },
   {
    "name": "Someone carrying a small child",
-   "zone": "sand",
+   "zone": "bank",
    "len": 1.6,
    "sz": {
     "k": "about",
@@ -75,7 +75,7 @@
   },
   {
    "name": "Columbian mammoth",
-   "zone": "sand",
+   "zone": "bank",
    "len": 4.5,
    "sz": {
     "k": "about",
@@ -91,7 +91,7 @@
   },
   {
    "name": "Dire wolf",
-   "zone": "sand",
+   "zone": "bank",
    "len": 1.5,
    "sz": {
     "k": "about",
@@ -106,7 +106,7 @@
   },
   {
    "name": "Giant ground sloth",
-   "zone": "sand",
+   "zone": "bank",
    "len": 3,
    "sz": {
     "k": "about",

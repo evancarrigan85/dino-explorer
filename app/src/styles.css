@@ -1383,3 +1383,5 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .ss-pic a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(148deg, rgba(12, 15, 22, 0.9), rgba(12, 15, 22, 0.62) 26%, rgba(12, 15, 22, 0) 48%); }
 .ss-pic .ss-eye, .ss-pic h2 { position: relative; pointer-events: none; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75); } .g3-info .ss-pic h2 { margin-bottom: 0; }
 .g3-info:has(.ss-pic) > .x { z-index: 2; color: #fff; background: rgba(12, 15, 22, 0.6); border-radius: 50%; }
+/* (a laptop's screen is low, and the row of live scenes stands under the card: the picture and the opening give the first three animals their room) */
+@media (min-width: 761px) and (max-height: 900px) { .g3-info .ss-pic { padding-bottom: 44px; } .g3-info .ss-say { font-size: 16px; line-height: 1.38; margin-bottom: 9px; } }

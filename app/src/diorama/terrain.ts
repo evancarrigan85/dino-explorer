@@ -63,9 +63,9 @@ export function groundAt(L: Lay, C: Cols, x: number, y: number): Ground {
   else if (over === 'rock') { G.rock = 1; mix3(C.rust, C.rust3, 0.4 + small + roll); G.w += 0.9; G.ang = Math.atan2(0.8, 0.6); }
   else if (over === 'gravel') { G.stone = 1; mix3(C.sand2, C.wet, 0.4 + small); }
   else if (over === 'clay') { G.rip = -1; mix3(C.wet, C.sand2, 0.45 + small); G.w = Math.min(G.w, 0.2 + 0.03 * d); }
-  else if (over === 'tar') { const skin = vn(x / 1.3 + 4, y / 1.1, 471); mix3([13, 11, 12], [40, 32, 28], sm(0.45, 0.75, skin)); G.w = 0.03 + 0.02 * skin; G.rip = 0; G.stone = 0; G.ang = (vn(x / 3, y / 3, 473) - 0.5) * 5; return G; }
+  else if (over === 'tar') { const skin = vn(x / 1.3 + 4, y / 1.1, 471); const fold = Math.abs(((skin * 5 + 1.5 * vn(x / 4, y / 4, 475)) % 1 + 1) % 1 - 0.5) * 2; mix3([16, 13, 14], [52, 42, 36], sm(0.45, 0.75, skin)); mix3(G.c, [138, 146, 158], 0.85 * sm(0.72, 1, fold) * sm(0.35, 0.6, vn(x / 2.2 + 8, y / 1.7, 477))); G.w = 0.04 + 0.05 * fold; G.rip = 0; G.stone = 0; G.ang = (vn(x / 3, y / 3, 473) - 0.5) * 5; return G; }
   else if (over === 'marsh') { G.w = 0.1 + 0.62 * (vn(x / 3.4 + 51, y / 2.6 + 23, 81) - 0.56) * -1; mix3(C.wet, C.sand3, 0.4 + small); G.plants = 0.75 * sm(0.4, 0.62, vn(x / 2.4 + 9, y / 2.4 + 2, 83)); }
-  else if (bank || over === 'sandy') { mix3(C.tan3, C.tan2, 0.55 + roll + small); G.ang += Math.PI / 2; G.rip = 0.9; if (s.k === 'sandbank') G.stone = 0.25; }
+  else if (bank || over === 'sandy') { mix3(C.tan3, C.tan2, 0.55 + roll + small); G.ang += Math.PI / 2; G.rip = 0.45; if (s.k === 'sandbank') G.stone = 0.25; }
   else if (land === 'sand') { const red = s.k === 'west' ? sm(0.55, 0.7, vn(x / 28 + 7, y / 28 + 3, 17)) : 0; if (red) mix3(G.c, C.rust, red * 0.7); G.rip = sw ? 0.8 : 0.55 * (1 - far) + 0.2; G.stone = 0.5 * sm(0.5, 0.75, vn(x / 16 + 3, y / 16 + 9, 19)); if (d < 9) G.ang += Math.PI / 2;
     const f = 0.62 * vn(x / 13 + 31, y / 13 + 17, 5) + 0.38 * vn(x / 3.6 + 5, y / 3.6 + 11, 7); G.plants = sm(0.46, 0.6, f) * (1 - sm(3, 3 + 24 * Math.max(0, f - 0.42), d)) * (sw ? 0.2 : 1); }
   else if (land === 'plain') { const red = sm(0.55, 0.72, vn(x / 30 + 7, y / 22 + 2, 165)); mix3(G.c, C.rust, red * 0.6); G.plants = 0.7 * sm(0.4, 0.66, 0.6 * vn(x / 17 + 3, y / 11 + 9, 161) + 0.4 * vn(x / 3.6, y / 3, 163)); G.ang = 0.35 * (vn(x / 40, y / 40, 167) - 0.5); G.rip = 0.3; G.stone = 0.12; }
@@ -86,8 +86,8 @@ ${NOISE}
 vec2 uvOf(vec2 p){ return (p-org)/span; }
 float fade(float m){ return smoothstep(1.6, 5., m*ppm); }                // a feature this many metres wide, once it is wide enough on the page to be seen
 float leaf(vec2 p, float k){ if (k < .02) return 0.; float c = ns(p/tuft), e = ns(p/(tuft*.36)+5.); return smoothstep(1.-k, 1.18-k, c*.72+e*.42)*(.45+.75*e); }
-float hi(vec2 p, vec4 h, vec4 k, float pl){ float a = (k.x-.5)*6.2831853, al = dot(p, vec2(cos(a), sin(a))), ac = dot(p, vec2(-sin(a), cos(a))), z = h.x, r = (k.y-.5)*2.;
-  if (r > .02) z += r*.028*sin(al*11.+5.*ns(vec2(al*.6, ac*.5)))*fade(.5)*step(-.02, h.y) + r*.05*sin(al*2.1+4.*ns(p*.21))*fade(2.);
+float hi(vec2 p, vec4 h, vec4 k, float pl){ float a = (floor(k.x*8.+.5)/8.-.5)*6.2831853, al = dot(p, vec2(cos(a), sin(a))), ac = dot(p, vec2(-sin(a), cos(a))), z = h.x, r = (k.y-.5)*2.;
+  if (r > .02) z += r*.02*sin(al*11.+7.*ns(vec2(al*.5, ac*.4)))*fade(.5)*step(-.02, h.y) + r*.05*sin(al*2.1+4.*ns(p*.21))*fade(2.);
   if (k.w > .02) { float b = dot(p, vec2(.8,-.6))+2.2*ns(p*.11), u = fract(b/2.2); z += k.w*(.75*smoothstep(0.,.13,u)-.75*u+.2*ns(p*1.7)); }
   if (k.z > .02) { float q = ns(p*3.1); z += k.z*.16*smoothstep(.62,.86,q)*fade(.4); }
   z += .1*(fb(p*.9)-.5)*fade(1.) + (sea > .5 ? .16 : .035)*(fb(p*5.)-.5)*fade(.22); return z + pl*tuft*.42; }

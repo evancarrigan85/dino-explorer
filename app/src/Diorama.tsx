@@ -13,7 +13,7 @@ import { lay, fit, pose, inUnits, type Scene, type Cast, type Part, type Status 
 import { mood } from './diorama/weather';
 import { duneAt } from './diorama/lands';
 import { SceneRow } from './GlobeDoor';
-import { paint, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
+import { paint, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { loadCuts, isCut, seenThrough } from './diorama/figures';
 import { Badge } from './Evidence';
 import { sizeText, BASIS_WORDS } from './size';
@@ -110,7 +110,8 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
       ready: () => drawn > 0 && whole && cuts >= 0, whole: () => whole, cuts: () => cuts, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
-      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, doing: p.doing || null, whom: p.whom || null, gait: p.gait || 0, a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
+      lit: () => groundRan.lit,
+      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), over: L.surface(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, doing: p.doing || null, whom: p.whom || null, gait: p.gait || 0, a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
       seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, trees: () => L.trees.map(tr => [tr.x, tr.y]), pixels: (x: number, y: number, w: number, h: number) => { const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       hash: () => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },

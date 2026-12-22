@@ -79,7 +79,7 @@
     -4.2
    ],
    "start": 0.2,
-   "says": "A long, armoured fish with a pointed snout. It hunted smaller fish.",
+   "says": "A long fish in hard, shiny scales with a pointed snout. It hunted smaller fish.",
    "tone": "#8aa39a",
    "deep": 0.15,
    "roam": [
@@ -207,10 +207,10 @@
  "unit_m": 0.2,
  "green": 0.8,
  "pal": {
-  "sand": "#ece2c4",
-  "sand1": "#e2d6b2",
-  "sand2": "#f5eed8",
-  "sand3": "#cfc39e",
+  "sand": "#cfc19a",
+  "sand1": "#c3b48b",
+  "sand2": "#ddd1ae",
+  "sand3": "#ae9f7a",
   "wet": "#c2b48c",
   "deep": "#0f6f86",
   "water2": "#1c8596",
@@ -222,8 +222,8 @@
   "pine": "#3f5a3a",
   "pine2": "#5f7a48",
   "pine3": "#98a866",
-  "tan3": "#cfc0a0",
-  "tan2": "#efe4c8"
+  "tan3": "#b7a783",
+  "tan2": "#d9ccaa"
  },
  "world_m": {
   "w": 260,

@@ -2,7 +2,7 @@
  "id": "agate",
  "site": "agate",
  "name": "The Agate waterhole",
- "where": "Nebraska, United States",
+ "where": "Nebraska",
  "when": "between 23 and 22 million years ago",
  "t": 22.7,
  "about": "The fields are explained in kemkem.json.",
@@ -13,8 +13,8 @@
    "len_m": 1.5,
    "zone": "bank",
    "home": [
-    -4.3,
-    -7.3
+    -5.6,
+    -9.2
    ],
    "start": 0.2,
    "says": "A wolf-sized bear dog that raised its young in a burrow.",
@@ -57,13 +57,13 @@
    "len_m": 1.8,
    "zone": "bank",
    "home": [
-    1.0,
-    -2.6
+    -4.9,
+    -4.6
    ],
    "start": 0.3,
    "says": "A rhino no bigger than a pony. Many hundreds of bones lie here.",
    "tone": "#7d766a",
-   "n": 6,
+   "n": 5,
    "lives": "herd",
    "from": "young-males"
   },
@@ -86,13 +86,13 @@
    "len_m": 1.0,
    "zone": "bank",
    "home": [
-    8.9,
-    -8.6
+    6.3,
+    -12.5
    ],
    "start": 0.5,
    "says": "A small plant-eater, a bit like a sheep. Its family is now gone.",
    "tone": "#a98f64",
-   "n": 5
+   "n": 3
   },
   {
    "name": "Early camel",

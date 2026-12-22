@@ -2,7 +2,7 @@
  "id": "whitesands",
  "site": "whitesands",
  "name": "White Sands",
- "where": "New Mexico, USA",
+ "where": "New Mexico",
  "when": "about 23,000 to 21,000 years ago",
  "t": 0.022,
  "about": "The fields are explained in kemkem.json.",
@@ -11,10 +11,10 @@
    "name": "Teenagers",
    "plan": "person",
    "len_m": 1.6,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    0.3,
-    1.3
+    0.4,
+    1.1
    ],
    "start": 0.1,
    "says": "Many of the first dated footprints here look like those of teenagers. Prints of big adults are fewer.",
@@ -25,10 +25,10 @@
    "name": "Children",
    "plan": "person",
    "len_m": 1.1,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    -1.6,
-    -2.6
+    -1.2,
+    -2.2
    ],
    "start": 0.4,
    "says": "Children walked here too. Their small footprints are in the dated layers.",
@@ -39,10 +39,10 @@
    "name": "A grown-up pulling a load",
    "plan": "person",
    "len_m": 1.6,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    1.7,
-    -5.9
+    1.6,
+    -5.0
    ],
    "start": 0.2,
    "says": "Long lines run beside some footprints. They may be marks from poles, pulled along to carry a load.",
@@ -53,10 +53,10 @@
    "name": "Someone carrying a small child",
    "plan": "person",
    "len_m": 1.6,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    -1.6,
-    5.9
+    -1.2,
+    5.0
    ],
    "start": 0.6,
    "says": "A teenager or small woman walked over 1.5 km and came back, carrying a small child at least one way.",
@@ -67,10 +67,10 @@
    "name": "Columbian mammoth",
    "plan": "beast",
    "len_m": 4.5,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    -6.9,
-    9.2
+    -2.0,
+    8.2
    ],
    "start": 0.3,
    "says": "A huge relative of elephants. Its kind left round footprints in the same layers as people.",
@@ -80,10 +80,10 @@
    "name": "Dire wolf",
    "plan": "beast",
    "len_m": 1.5,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    -5.6,
-    -9.2
+    -2.3,
+    -7.2
    ],
    "start": 0.5,
    "says": "A big wolf-like hunter. Dog-family tracks lie in the same layers as the footprints of people.",
@@ -93,10 +93,10 @@
    "name": "Giant ground sloth",
    "plan": "beast",
    "len_m": 3,
-   "zone": "sand",
+   "zone": "bank",
    "home": [
-    -7.6,
-    -2.0
+    3.8,
+    -9.4
    ],
    "start": 0.8,
    "says": "A big, heavy plant-eater that could rear up tall. Its tracks are found in this lake basin.",
@@ -108,8 +108,8 @@
    "len_m": 0.4,
    "zone": "bank",
    "home": [
-    3.0,
-    4.0
+    2.7,
+    3.3
    ],
    "start": 0.2,
    "says": "Birds left tracks here as well. Nobody has said for sure which birds they were.",
@@ -142,8 +142,8 @@
  "open": {
   "x": 1,
   "y": 0,
-  "across_m": 24,
-  "wide_m": 11
+  "across_m": 20,
+  "wide_m": 8.6
  },
  "turn_deg": 0,
  "light": {
