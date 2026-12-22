@@ -2746,8 +2746,8 @@ srv.listen(0, '127.0.0.1', async () => {
           ok('a place, told whole: where the maps draw sea but land animals’ fossil sites lie right here (La Brea, 20,000 years ago) the cast is told as on land, and the card says the maps are drawn to about a degree',
             !R.bad.length && (P.land || (P.told && /^The maps draw this spot as sea, but land animals’ fossil sites lie right here\./.test(P.edge))) && P.groups.some(g => g.title === 'Meat-eaters' && g.rows.some(r => r.id === 'saber-toothed-cat-smilodon' && r.km < 60)) && !P.groups.some(g => g.title === 'On the land nearby'), sum(R) + ' land ' + (P && P.land) + ' ' + (P && P.edge)); }
         else ok('a place, told whole: a coast the maps draw as sea', false, '0.02 Ma not ready');
-        // a sea: over Kansas 85 million years ago the groups are the sea's, and no land heading is used
-        if (await at(85)) { await p.evaluate(() => { const W = window.WorldMap, ll = W.locate(W.attach(38.8, -100.5, 0), 85), g = window.__globe3d; g.view(ll[1], ll[0], g.fitDist()); g.placeAt(ll[1], ll[0]); });
+        // a sea: over Kansas 85 million years ago the groups are the sea's, and no land heading is used (a little east of the Kansas Sea, a famous place since 22 Dec 2026, whose own card opens within 100 km of it)
+        if (await at(85)) { await p.evaluate(() => { const W = window.WorldMap, ll = W.locate(W.attach(38.8, -99.3, 0), 85), g = window.__globe3d; g.view(ll[1], ll[0], g.fitDist()); g.placeAt(ll[1], ll[0]); });
           const R = await placed() ? await judge(p, 'the sea over Kansas, 85 Ma') : { bad: ['the place did not open'] }, P = R.P;
           ok('a place, told whole: over the sea that covered Kansas 85 million years ago the cast is the sea’s: its meat-eaters (Tylosaurus among them) and others, those in the air, and the land nearby; no heading of the land is used',
             !R.bad.length && !P.land && !P.told && P.groups[0].title === 'Meat-eaters of the sea' && P.groups[0].rows.some(r => r.id === 'tylosaurus') && P.groups.every(g => !['Meat-eaters', 'Plant-eaters', 'Others on land', 'In the sea nearby'].includes(g.title))
