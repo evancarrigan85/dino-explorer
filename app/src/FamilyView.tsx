@@ -10,13 +10,13 @@ import { Creature, sheetOf, room } from './creatures/Creature';
 import { readerCm } from './GlobeBeside';
 
 interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
-interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: { id: string; name: string; t: number; who: string }[] }
-export interface Family { id: string; name: string; short: string; line: string; land: string; members: Member[] }
+interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: { id: string; name: string; t: number; who: string }[]; own?: unknown }
+export interface Family { id: string; name: string; short: string; line: string; land: string; kin?: string; members: Member[] }
 export const FAMILIES = familiesJson as unknown as Family[];
 /** the family an animal is drawn in, if it is */
 export const familyOf = (id: string | null | undefined) => id ? FAMILIES.find(f => f.members.some(m => m.id === id)) : undefined;
 export const familyHref = (id: string) => { const f = familyOf(id); return f ? '#/family/' + f.id + '/' + id : ''; };
-const ago = ([a, b]: [number, number]) => a === b ? a + ' million years ago' : a + ' to ' + b + ' million years ago';
+const near = (x: number) => Math.round(x * 1e6 / 1000) * 1000, ago = ([a, b]: [number, number]) => a === 0 ? 'Alive today' : b < 0.1 && a >= 0.1 ? a + ' million to ' + near(b).toLocaleString('en') + ' years ago' : a === b ? 'About ' + a + ' million years ago' : a + ' to ' + b + ' million years ago';
 
 export function FamilyView({ fam, who }: { fam: string; who?: string }) {
   const F = FAMILIES.find(f => f.id === fam) || FAMILIES[0], [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true);
@@ -36,12 +36,12 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
         <li className="fam-me" style={{ width: Math.max(46, tall * ppm * 0.6) }}><span className="fam-stand"><i style={{ height: tall * ppm }}><svg viewBox="0 0 40 100" aria-hidden="true"><circle cx="20" cy="10" r="9" /><path d="M20 21c-8 0-11 5-11 13l-1 20c0 4 5 4 5 0l1-15 1 58c0 4 6 4 6 0l1-30 1 30c0 4 6 4 6 0l1-58 1 15c0 4 5 4 5 0l-1-20c0-8-3-13-14-13z" /></svg></i></span><b>{me.set ? 'You' : 'A child'}</b><small>{tall.toFixed(1)} m</small></li>
         {F.members.map(q => { const s = sheetOf(q.id)!, r = room(s, ppm); return <li key={q.id} style={{ width: Math.max(52, q.name.length * 7.4 + 8, r.w * 0.86) }}>
           <button data-id={q.id} aria-pressed={q.id === id} aria-label={q.name + ', about ' + s.len + ' metres long'} onClick={() => pick(q.id)}><span className="fam-stand" style={{ width: r.w * 1.2 + 8 }}><Creature id={q.id} ppm={ppm} fps={6} /></span><b>{q.name}</b><small>{s.len} m</small></button></li>; })}</ul>
-      <p className="fam-true">True sizes, side by side. They lived at different times and places, so most never met.</p></section>
+      <p className="fam-true">True sizes, side by side. {F.kin ? F.kin + ' ' : ''}They lived at different times and places, so most never met.</p></section>
     <section className="fam-say" aria-live="polite">
       <h2>{m.name}</h2><p className="fam-when">{ago(m.t)}{m.at ? ' · ' + m.at : ''}</p><p className="fam-one">{m.say}</p>
       {m.scenes.length > 0 && <a className="fam-home" href={'#/diorama/' + m.scenes[0].id + '/at/' + m.scenes[0].t + '?who=' + encodeURIComponent(m.scenes[0].who)}>See it at home, with its neighbours <span aria-hidden="true">→</span></a>}
       <h3>How we know</h3><ul className="fam-how">{m.how.map((h, i) => <li key={i}><Badge s={h.status} /> {h.says} {h.refs.map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</li>)}</ul>
-      <a className="fam-card" href={'#/globe3d/' + m.t[1] + '?open=life:' + m.id}>Everything here about {m.name} <span aria-hidden="true">→</span></a>
+      {!m.own && <a className="fam-card" href={'#/globe3d/' + m.t[1] + '?open=life:' + m.id}>Everything here about {m.name} <span aria-hidden="true">→</span></a>}
       <p className="fam-credit">Drawn in code. Its pose, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life.</p>
       <nav className="fam-more" aria-label="More families"><h3>More families</h3>{others.map(f => <a key={f.id} href={'#/family/' + f.id + '/' + f.members[0].id}><Creature id={f.members[0].id} fps={6} />{f.name}</a>)}</nav>
     </section></main>;

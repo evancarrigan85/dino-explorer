@@ -18774,5 +18774,689 @@
 ],
 "first": "",
 "title_expected": "A New Large-Bodied Oviraptorosaurian Theropod Dinosaur from the Latest Cretaceous of Western North America"
+},
+"rio2017": {
+"doi": "10.1080/02724634.2017.1347179",
+"title": "The osteology of the giant snake Gigantophis garstini from the upper Eocene of North Africa and its bearing on the phylogenetic relationships and biogeography of Madtsoiidae",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2017,
+"authors": [
+"Rio",
+"Mannion"
+],
+"type": "journal-article",
+"targets": [
+"a:Gigantophis"
+],
+"first": "",
+"title_expected": "The osteology of the giant snake Gigantophis garstini from the upper Eocene of North Africa and its bearing on the phylogenetic relationships and biogeography of Madtsoiidae"
+},
+"rivas2001": {
+"doi": "10.1006/anbe.2001.1755",
+"title": "Understanding sexual size dimorphism in snakes: wearing the snake's shoes",
+"journal": "Animal Behaviour",
+"year": 2001,
+"authors": [
+"Rivas",
+"Burghardt"
+],
+"type": "journal-article",
+"targets": [
+"a:Green anaconda"
+],
+"first": "",
+"title_expected": "Understanding sexual size dimorphism in snakes: wearing the snake's shoes"
+},
+"linghamsoliar1995": {
+"doi": "10.1098/rstb.1995.0019",
+"title": "Anatomy and functional morphology of the largest marine reptile known, Mosasaurus hoffmanni (Mosasauridae, Reptilia) from the Upper Cretaceous, Upper Maastrichtian of The Netherlands",
+"journal": "Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences",
+"year": 1995,
+"authors": [
+"Lingham-Soliar"
+],
+"type": "journal-article",
+"targets": [
+"a:Mosasaurus"
+],
+"first": "",
+"title_expected": "Anatomy and functional morphology of the largest marine reptile known, Mosasaurus hoffmanni (Mosasauridae, Reptilia) from the Upper Cretaceous, Upper Maastrichtian of The Netherlands"
+},
+"lindgren2013": {
+"doi": "10.1038/ncomms3423",
+"title": "Soft tissue preservation in a fossil marine lizard with a bilobed tail fin",
+"journal": "Nature Communications",
+"year": 2013,
+"authors": [
+"Lindgren",
+"Kaddumi",
+"Polcyn"
+],
+"type": "journal-article",
+"targets": [
+"a:Mosasaurus"
+],
+"first": "",
+"title_expected": "Soft tissue preservation in a fossil marine lizard with a bilobed tail fin"
+},
+"lindgren2010": {
+"doi": "10.1371/journal.pone.0011998",
+"title": "Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur",
+"journal": "PLoS ONE",
+"year": 2010,
+"authors": [
+"Lindgren",
+"Caldwell",
+"Konishi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Platecarpus",
+"a:Tylosaurus"
+],
+"first": "",
+"title_expected": "Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur"
+},
+"sachs2013": {
+"doi": "10.1371/journal.pone.0070877",
+"title": "Revised Vertebral Count in the “Longest-Necked Vertebrate” Elasmosaurus platyurus Cope 1868, and Clarification of the Cervical-Dorsal Transition in Plesiosauria",
+"journal": "PLoS ONE",
+"year": 2013,
+"authors": [
+"Sachs",
+"Kear",
+"Everhart"
+],
+"type": "journal-article",
+"targets": [
+"a:Elasmosaurus"
+],
+"first": "",
+"title_expected": "Revised Vertebral Count in the “Longest-Necked Vertebrate” Elasmosaurus platyurus Cope 1868, and Clarification of the Cervical-Dorsal Transition in Plesiosauria"
+},
+"marx2025": {
+"doi": "10.1016/j.cub.2025.01.001",
+"title": "Skin, scales, and cells in a Jurassic plesiosaur",
+"journal": "Current Biology",
+"year": 2025,
+"authors": [
+"Marx",
+"Sjövall",
+"Kear",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Elasmosaurus",
+"a:Kronosaurus"
+],
+"first": "",
+"title_expected": "Skin, scales, and cells in a Jurassic plesiosaur"
+},
+"lindgren2025": {
+"doi": "10.1038/s41586-025-09271-w",
+"title": "Adaptations for stealth in the wing-like flippers of a large ichthyosaur",
+"journal": "Nature",
+"year": 2025,
+"authors": [
+"Lindgren",
+"Lomax",
+"Szász",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Temnodontosaurus"
+],
+"first": "",
+"title_expected": "Adaptations for stealth in the wing-like flippers of a large ichthyosaur"
+},
+"mcgowan1999": {
+"doi": "10.1080/02724634.1999.10011121",
+"title": "A reinterpretation of the Upper Triassic ichthyosaur Shonisaurus",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 1999,
+"authors": [
+"Mcgowan",
+"Motani"
+],
+"type": "journal-article",
+"targets": [
+"a:Shonisaurus"
+],
+"first": "",
+"title_expected": "A reinterpretation of the Upper Triassic ichthyosaur Shonisaurus"
+},
+"sereno2026": {
+"doi": "10.1126/science.adx5486",
+"title": "Scimitar-crested Spinosaurus species from the Sahara caps stepwise spinosaurid radiation",
+"journal": "Science",
+"year": 2026,
+"authors": [
+"Sereno",
+"Vidal",
+"Myhrvold",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Spinosaurus mirabilis"
+],
+"first": "",
+"title_expected": "Scimitar-crested Spinosaurus species from the Sahara caps stepwise spinosaurid radiation"
+},
+"sereno1998": {
+"doi": "10.1126/science.282.5392.1298",
+"title": "A Long-Snouted Predatory Dinosaur from Africa and the Evolution of Spinosaurids",
+"journal": "Science",
+"year": 1998,
+"authors": [
+"Sereno",
+"Beck",
+"Dutheil",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Suchomimus"
+],
+"first": "",
+"title_expected": "A Long-Snouted Predatory Dinosaur from Africa and the Evolution of Spinosaurids"
+},
+"charig1986": {
+"doi": "10.1038/324359a0",
+"title": "Baryonyx, a remarkable new theropod dinosaur",
+"journal": "Nature",
+"year": 1986,
+"authors": [
+"Charig",
+"Milner"
+],
+"type": "journal-article",
+"targets": [
+"a:Baryonyx"
+],
+"first": "",
+"title_expected": "Baryonyx, a remarkable new theropod dinosaur"
+},
+"schade2020": {
+"doi": "10.1038/s41598-020-66261-w",
+"title": "Neuroanatomy of the spinosaurid Irritator challengeri (Dinosauria: Theropoda) indicates potential adaptations for piscivory",
+"journal": "Scientific Reports",
+"year": 2020,
+"authors": [
+"Schade",
+"Rauhut",
+"Evers"
+],
+"type": "journal-article",
+"targets": [
+"a:Irritator"
+],
+"first": "",
+"title_expected": "Neuroanatomy of the spinosaurid Irritator challengeri (Dinosauria: Theropoda) indicates potential adaptations for piscivory"
+},
+"carpenter2004": {
+"doi": "10.1139/e04-043",
+"title": "Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2004,
+"authors": [
+"Carpenter"
+],
+"type": "journal-article",
+"targets": [
+"a:Ankylosaurus"
+],
+"first": "",
+"title_expected": "Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America"
+},
+"arbour2022": {
+"doi": "10.1098/rsbl.2022.0404",
+"title": "Palaeopathological evidence for intraspecific combat in ankylosaurid dinosaurs",
+"journal": "Biology Letters",
+"year": 2022,
+"authors": [
+"Arbour",
+"Zanno",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"a:Zuul"
+],
+"first": "",
+"title_expected": "Palaeopathological evidence for intraspecific combat in ankylosaurid dinosaurs"
+},
+"arbour2013": {
+"doi": "10.1371/journal.pone.0062421",
+"title": "Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA",
+"journal": "PLoS ONE",
+"year": 2013,
+"authors": [
+"Arbour",
+"Currie"
+],
+"type": "journal-article",
+"targets": [
+"a:Euoplocephalus"
+],
+"first": "",
+"title_expected": "Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA"
+},
+"carpenter1990": {
+"doi": "10.1017/cbo9780511608377.024",
+"title": "Ankylosaur systematics: example using Panoplosaurus and Edmontonia (Ankylosauria: Nodosauridae)",
+"journal": "Dinosaur Systematics",
+"year": 1990,
+"authors": [
+"Carpenter"
+],
+"type": "book-chapter",
+"targets": [
+"a:Edmontonia"
+],
+"first": "",
+"title_expected": "Ankylosaur systematics: example using Panoplosaurus and Edmontonia (Ankylosauria: Nodosauridae)"
+},
+"carpenter1984": {
+"doi": "10.1139/e84-154",
+"title": "Skeletal reconstruction and life restoration of Sauropelta (Ankylosauria: Nodosauridae) from the Cretaceous of North America",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 1984,
+"authors": [
+"Carpenter"
+],
+"type": "journal-article",
+"targets": [
+"a:Sauropelta"
+],
+"first": "",
+"title_expected": "Skeletal reconstruction and life restoration of Sauropelta (Ankylosauria: Nodosauridae) from the Cretaceous of North America"
+},
+"horner2006": {
+"doi": "10.1098/rspb.2006.3643",
+"title": "Major cranial changes during Triceratops ontogeny",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2006,
+"authors": [
+"Horner",
+"Goodwin"
+],
+"type": "journal-article",
+"targets": [
+"a:Triceratops"
+],
+"first": "",
+"title_expected": "Major cranial changes during Triceratops ontogeny"
+},
+"bell2022": {
+"doi": "10.1038/s42003-022-03749-3",
+"title": "The exquisitely preserved integument of Psittacosaurus and the scaly skin of ceratopsian dinosaurs",
+"journal": "Communications Biology",
+"year": 2022,
+"authors": [
+"Bell",
+"Hendrickx",
+"Pittman",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Protoceratops",
+"a:Torosaurus",
+"a:Triceratops"
+],
+"first": "",
+"title_expected": "The exquisitely preserved integument of Psittacosaurus and the scaly skin of ceratopsian dinosaurs"
+},
+"mallon2022": {
+"doi": "10.1093/zoolinnean/zlab120",
+"title": "The record of Torosaurus (Ornithischia: Ceratopsidae) in Canada and its taxonomic implications",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2022,
+"authors": [
+"Mallon",
+"Holmes",
+"Bamforth",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Torosaurus"
+],
+"first": "",
+"title_expected": "The record of Torosaurus (Ornithischia: Ceratopsidae) in Canada and its taxonomic implications"
+},
+"ryan2007": {
+"doi": "10.1671/0272-4634(2007)27[944:arotlc]2.0.co;2",
+"title": "A revision of the late campanian centrosaurine ceratopsid genus Styracosaurus from the Western Interior of North America",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2007,
+"authors": [
+"Ryan",
+"Holmes",
+"Russell"
+],
+"type": "journal-article",
+"targets": [
+"a:Styracosaurus"
+],
+"first": "",
+"title_expected": "A revision of the late campanian centrosaurine ceratopsid genus Styracosaurus from the Western Interior of North America"
+},
+"hieronymus2009": {
+"doi": "10.1002/ar.20985",
+"title": "The Facial Integument of Centrosaurine Ceratopsids: Morphological and Histological Correlates of Novel Skin Structures",
+"journal": "The Anatomical Record",
+"year": 2009,
+"authors": [
+"Hieronymus",
+"Witmer",
+"Tanke",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Pachyrhinosaurus"
+],
+"first": "",
+"title_expected": "The Facial Integument of Centrosaurine Ceratopsids: Morphological and Histological Correlates of Novel Skin Structures"
+},
+"sampson2013": {
+"doi": "10.1098/rspb.2013.1186",
+"title": "A remarkable short-snouted horned dinosaur from the Late Cretaceous (late Campanian) of southern Laramidia",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2013,
+"authors": [
+"Sampson",
+"Lund",
+"Loewen",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Nasutoceratops"
+],
+"first": "",
+"title_expected": "A remarkable short-snouted horned dinosaur from the Late Cretaceous (late Campanian) of southern Laramidia"
+},
+"lund2016": {
+"doi": "10.1080/02724634.2015.1054936",
+"title": "Nasutoceratops titusi (Ornithischia, Ceratopsidae), a basal centrosaurine ceratopsid from the Kaiparowits Formation, southern Utah",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2016,
+"authors": [
+"Lund",
+"Sampson",
+"Loewen"
+],
+"type": "journal-article",
+"targets": [
+"a:Nasutoceratops"
+],
+"first": "",
+"title_expected": "Nasutoceratops titusi (Ornithischia, Ceratopsidae), a basal centrosaurine ceratopsid from the Kaiparowits Formation, southern Utah"
+},
+"knapp2021": {
+"doi": "10.1098/rspb.2020.2938",
+"title": "Three-dimensional geometric morphometric analysis of the skull of Protoceratops andrewsi supports a socio-sexual signalling role for the ceratopsian frill",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2021,
+"authors": [
+"Knapp",
+"Knell",
+"Hone"
+],
+"type": "journal-article",
+"targets": [
+"a:Protoceratops"
+],
+"first": "",
+"title_expected": "Three-dimensional geometric morphometric analysis of the skull of Protoceratops andrewsi supports a socio-sexual signalling role for the ceratopsian frill"
+},
+"mayr2016": {
+"doi": "10.1111/pala.12257",
+"title": "Structure and homology of Psittacosaurus tail bristles",
+"journal": "Palaeontology",
+"year": 2016,
+"authors": [
+"Mayr",
+"Pittman",
+"Saitta",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Psittacosaurus"
+],
+"first": "",
+"title_expected": "Structure and homology of Psittacosaurus tail bristles"
+},
+"gallagher2021": {
+"doi": "10.7717/peerj.11202",
+"title": "Evidence of integumentary scale diversity in the late Jurassic Sauropod Diplodocus sp. from the Mother’s Day Quarry, Montana",
+"journal": "PeerJ",
+"year": 2021,
+"authors": [
+"Gallagher",
+"Poole",
+"Schein"
+],
+"type": "journal-article",
+"targets": [
+"a:Diplodocus"
+],
+"first": "",
+"title_expected": "Evidence of integumentary scale diversity in the late Jurassic Sauropod Diplodocus sp. from the Mother’s Day Quarry, Montana"
+},
+"gallagher2025": {
+"doi": "10.1098/rsos.251232",
+"title": "Fossilized melanosomes reveal colour patterning of a sauropod dinosaur",
+"journal": "Royal Society Open Science",
+"year": 2025,
+"authors": [
+"Gallagher",
+"Folkes",
+"Pittman",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Diplodocus"
+],
+"first": "",
+"title_expected": "Fossilized melanosomes reveal colour patterning of a sauropod dinosaur"
+},
+"moore2023": {
+"doi": "10.1080/14772019.2023.2171818",
+"title": "Re-assessment of the Late Jurassic eusauropod Mamenchisaurus sinocanadorum Russell and Zheng, 1993, and the evolution of exceptionally long necks in mamenchisaurids",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2023,
+"authors": [
+"Moore",
+"Barrett",
+"Upchurch",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Mamenchisaurus"
+],
+"first": "",
+"title_expected": "Re-assessment of the Late Jurassic eusauropod Mamenchisaurus sinocanadorum Russell and Zheng, 1993, and the evolution of exceptionally long necks in mamenchisaurids"
+},
+"cerda2022": {
+"doi": "10.1111/joa.13659",
+"title": "Osteohistology of the hyperelongate hemispinous processes of Amargasaurus cazaui (Dinosauria: Sauropoda): Implications for soft tissue reconstruction and functional significance",
+"journal": "Journal of Anatomy",
+"year": 2022,
+"authors": [
+"Cerda",
+"Novas",
+"Carballido",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Amargasaurus"
+],
+"first": "",
+"title_expected": "Osteohistology of the hyperelongate hemispinous processes of Amargasaurus cazaui (Dinosauria: Sauropoda): Implications for soft tissue reconstruction and functional significance"
+},
+"cerda2010": {
+"doi": "10.4202/app.2009.1101",
+"title": "Dermal Armor Histology of Saltasaurus loricatus, an Upper Cretaceous Sauropod Dinosaur from Northwest Argentina",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2010,
+"authors": [
+"Cerda",
+"Powell"
+],
+"type": "journal-article",
+"targets": [
+"a:Saltasaurus"
+],
+"first": "",
+"title_expected": "Dermal Armor Histology of Saltasaurus loricatus, an Upper Cretaceous Sauropod Dinosaur from Northwest Argentina"
+},
+"deak2025": {
+"doi": "10.1007/s10914-024-09743-2",
+"title": "Metabolic skinflint or spendthrift? Insights into ground sloth integument and thermophysiology revealed by biophysical modeling and clumped isotope paleothermometry",
+"journal": "Journal of Mammalian Evolution",
+"year": 2025,
+"authors": [
+"Deak",
+"Porter",
+"Mathewson",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Giant Ground Sloth"
+],
+"first": "",
+"title_expected": "Metabolic skinflint or spendthrift? Insights into ground sloth integument and thermophysiology revealed by biophysical modeling and clumped isotope paleothermometry"
+},
+"bargo2006": {
+"doi": "10.1002/jmor.10399",
+"title": "Muzzle of South American Pleistocene ground sloths (Xenarthra, Tardigrada)",
+"journal": "Journal of Morphology",
+"year": 2006,
+"authors": [
+"Bargo",
+"Toledo",
+"Vizcaíno"
+],
+"type": "journal-article",
+"targets": [
+"a:Giant Ground Sloth"
+],
+"first": "",
+"title_expected": "Muzzle of South American Pleistocene ground sloths (Xenarthra, Tardigrada)"
+},
+"lull1929": {
+"doi": "10.5962/bhl.title.5988",
+"title": "A remarkable ground sloth",
+"journal": "Yale University Press",
+"year": 1929,
+"authors": [
+"Lull"
+],
+"type": "monograph",
+"targets": [
+"a:Shasta Ground Sloth"
+],
+"first": "",
+"title_expected": "A remarkable ground sloth"
+},
+"figueirido2010": {
+"doi": "10.1080/02724630903416027",
+"title": "Demythologizing Arctodus simus, the ‘short-faced’ long-legged and predaceous bear that never was",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2010,
+"authors": [
+"Figueirido",
+"Pérez-Claros",
+"Torregrosa",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Arctodus (Short-Faced Bear)"
+],
+"first": "",
+"title_expected": "Demythologizing Arctodus simus, the ‘short-faced’ long-legged and predaceous bear that never was"
+},
+"argot2010": {
+"doi": "10.5252/g2010n1a2",
+"title": "Morphofunctional analysis of the postcranium of Amphicyon major (Mammalia, Carnivora, Amphicyonidae) from the Miocene of Sansan (Gers, France) compared to three extant carnivores: Ursus arctos, Panthera leo, and Canis lupus",
+"journal": "Geodiversitas",
+"year": 2010,
+"authors": [
+"Argot"
+],
+"type": "journal-article",
+"targets": [
+"a:Amphicyon"
+],
+"first": "",
+"title_expected": "Morphofunctional analysis of the postcranium of Amphicyon major (Mammalia, Carnivora, Amphicyonidae) from the Miocene of Sansan (Gers, France) compared to three extant carnivores:Ursus arctos, Panthera leo,andCanis lupus"
+},
+"anton2022": {
+"doi": "10.1016/j.quascirev.2022.107471",
+"title": "Concealed weapons: A revised reconstruction of the facial anatomy and life appearance of the sabre-toothed cat Homotherium latidens (Felidae, Machairodontinae)",
+"journal": "Quaternary Science Reviews",
+"year": 2022,
+"authors": [
+"Antón",
+"Siliceo",
+"Pastor",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Homotherium",
+"a:Saber-toothed Cat (Smilodon)"
+],
+"first": "",
+"title_expected": "Concealed weapons: A revised reconstruction of the facial anatomy and life appearance of the sabre-toothed cat Homotherium latidens (Felidae, Machairodontinae)"
+},
+"plotnikov2015": {
+"doi": "10.1134/s0031030115020070",
+"title": "New data on trunk morphology in the woolly mammoth, Mammuthus primigenius (Blumenbach)",
+"journal": "Paleontological Journal",
+"year": 2015,
+"authors": [
+"Plotnikov",
+"Maschenko",
+"Pavlov",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Woolly Mammoth"
+],
+"first": "",
+"title_expected": "New data on trunk morphology in the woolly mammoth, Mammuthus primigenius (Blumenbach)"
+},
+"workman2011": {
+"doi": "10.1016/j.quascirev.2010.08.020",
+"title": "Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius)",
+"journal": "Quaternary Science Reviews",
+"year": 2011,
+"authors": [
+"Workman",
+"Dalen",
+"Vartanyan",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Woolly Mammoth"
+],
+"first": "",
+"title_expected": "Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius)"
 }
 }

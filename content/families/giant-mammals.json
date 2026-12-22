@@ -1,0 +1,143 @@
+{
+ "id": "giant-mammals",
+ "name": "The giant mammals",
+ "short": "giant mammal",
+ "line": "Sloths, bears, bear dogs, sabre-toothed cats and mammoths. After the big dinosaurs, mammals grew huge.",
+ "land": "cold",
+ "members": [
+  {
+   "id": "giant-ground-sloth",
+   "name": "Megatherium",
+   "say": "A ground sloth as heavy as an elephant.",
+   "how": [
+    {
+     "says": "It probably had thick fur about three centimetres long, worked out from how it kept warm.",
+     "status": "inferred",
+     "refs": [
+      "deak2025"
+     ]
+    },
+    {
+     "says": "It had narrow lips that could grip, a little like a black rhino’s.",
+     "status": "inferred",
+     "refs": [
+      "bargo2006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shasta-ground-sloth",
+   "name": "Shasta ground sloth",
+   "say": "A smaller sloth from the deserts of North America.",
+   "how": [
+    {
+     "says": "One was found with skin and pale yellow hair.",
+     "status": "documented",
+     "refs": [
+      "lull1929"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arctodus-short-faced-bear",
+   "name": "Arctodus",
+   "say": "A very tall bear.",
+   "how": [
+    {
+     "says": "It is called the short-faced bear, but its face was not really short.",
+     "status": "documented",
+     "refs": [
+      "figueirido2010"
+     ]
+    },
+    {
+     "says": "Its legs were not as strangely long as people used to say.",
+     "status": "documented",
+     "refs": [
+      "figueirido2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amphicyon",
+   "name": "Amphicyon",
+   "say": "A bear dog. It was neither a bear nor a dog.",
+   "how": [
+    {
+     "says": "It had a long, heavy tail, like a big cat’s.",
+     "status": "documented",
+     "refs": [
+      "argot2010"
+     ]
+    },
+    {
+     "says": "Its shoulders and ankles were like a bear’s.",
+     "status": "documented",
+     "refs": [
+      "argot2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saber-toothed-cat-smilodon",
+   "name": "Smilodon",
+   "say": "Strong as a bear in front, with teeth as long as a hand.",
+   "how": [
+    {
+     "says": "Its long teeth probably showed even when its mouth was shut.",
+     "status": "inferred",
+     "refs": [
+      "anton2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "homotherium",
+   "name": "Homotherium",
+   "say": "Long front legs and a sloping back. Its long teeth were hidden.",
+   "how": [
+    {
+     "says": "A frozen cub still had its dark fur.",
+     "status": "documented",
+     "refs": [
+      "lopatin2024"
+     ]
+    },
+    {
+     "says": "Its lips probably covered its long teeth.",
+     "status": "inferred",
+     "refs": [
+      "anton2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "woolly-mammoth",
+   "name": "Woolly mammoth",
+   "say": "An elephant in a winter coat.",
+   "how": [
+    {
+     "says": "The end of its trunk was wide, with flaps of skin.",
+     "status": "documented",
+     "refs": [
+      "plotnikov2015"
+     ]
+    },
+    {
+     "says": "Its genes suggest that most were dark. Pale ones were very rare.",
+     "status": "inferred",
+     "refs": [
+      "workman2011"
+     ]
+    }
+   ]
+  }
+ ],
+ "kin": "They belong to several branches of the mammals."
+}

@@ -1112,3 +1112,43 @@ cau2020 | Cau | 2020 | The body plan of Halszkaraptor escuilliei (Dinosauria, Th
 brownstein2019 | Brownstein | 2019 | Halszkaraptor escuilliei and the evolution of the paravian bauplan | a:Halszkaraptor | 10.1038/s41598-019-52867-2
 norell2018b | Norell | 2018 | A Second Specimen of Citipati Osmolskae Associated With a Nest of Eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia | a:Citipati, a:Oviraptor | 10.1206/3899.1
 lamanna2014 | Lamanna | 2014 | A New Large-Bodied Oviraptorosaurian Theropod Dinosaur from the Latest Cretaceous of Western North America | a:Anzu | 10.1371/journal.pone.0092022
+rio2017 | Rio | 2017 | The osteology of the giant snake Gigantophis garstini from the upper Eocene of North Africa and its bearing on the phylogenetic relationships and biogeography of Madtsoiidae | a:Gigantophis | 10.1080/02724634.2017.1347179
+rivas2001 | Rivas | 2001 | Understanding sexual size dimorphism in snakes: wearing the snake's shoes | a:Green anaconda | 10.1006/anbe.2001.1755
+linghamsoliar1995 | Lingham-Soliar | 1995 | Anatomy and functional morphology of the largest marine reptile known, Mosasaurus hoffmanni (Mosasauridae, Reptilia) from the Upper Cretaceous, Upper Maastrichtian of The Netherlands | a:Mosasaurus | 10.1098/rstb.1995.0019
+lindgren2013 | Lindgren | 2013 | Soft tissue preservation in a fossil marine lizard with a bilobed tail fin | a:Mosasaurus | 10.1038/ncomms3423
+lindgren2010 | Lindgren | 2010 | Convergent Evolution in Aquatic Tetrapods: Insights from an Exceptional Fossil Mosasaur | a:Platecarpus, a:Tylosaurus | 10.1371/journal.pone.0011998
+sachs2013 | Sachs | 2013 | Revised Vertebral Count in the “Longest-Necked Vertebrate” Elasmosaurus platyurus Cope 1868, and Clarification of the Cervical-Dorsal Transition in Plesiosauria | a:Elasmosaurus | 10.1371/journal.pone.0070877
+marx2025 | Marx | 2025 | Skin, scales, and cells in a Jurassic plesiosaur | a:Elasmosaurus, a:Kronosaurus | 10.1016/j.cub.2025.01.001
+lindgren2025 | Lindgren | 2025 | Adaptations for stealth in the wing-like flippers of a large ichthyosaur | a:Temnodontosaurus | 10.1038/s41586-025-09271-w
+mcgowan1999 | McGowan | 1999 | A reinterpretation of the Upper Triassic ichthyosaur Shonisaurus | a:Shonisaurus | 10.1080/02724634.1999.10011121
+sereno2026 | Sereno | 2026 | Scimitar-crested Spinosaurus species from the Sahara caps stepwise spinosaurid radiation | a:Spinosaurus mirabilis | 10.1126/science.adx5486
+sereno1998 | Sereno | 1998 | A Long-Snouted Predatory Dinosaur from Africa and the Evolution of Spinosaurids | a:Suchomimus | 10.1126/science.282.5392.1298
+charig1986 | Charig | 1986 | Baryonyx, a remarkable new theropod dinosaur | a:Baryonyx | 10.1038/324359a0
+schade2020 | Schade | 2020 | Neuroanatomy of the spinosaurid Irritator challengeri (Dinosauria: Theropoda) indicates potential adaptations for piscivory | a:Irritator | 10.1038/s41598-020-66261-w
+carpenter2004 | Carpenter | 2004 | Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America | a:Ankylosaurus | 10.1139/e04-043
+arbour2022 | Arbour | 2022 | Palaeopathological evidence for intraspecific combat in ankylosaurid dinosaurs | a:Zuul | 10.1098/rsbl.2022.0404
+arbour2013 | Arbour | 2013 | Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA | a:Euoplocephalus | 10.1371/journal.pone.0062421
+carpenter1990 | Carpenter | 1990 | Ankylosaur systematics: example using Panoplosaurus and Edmontonia (Ankylosauria: Nodosauridae) | a:Edmontonia | 10.1017/cbo9780511608377.024
+carpenter1984 | Carpenter | 1984 | Skeletal reconstruction and life restoration of Sauropelta (Ankylosauria: Nodosauridae) from the Cretaceous of North America | a:Sauropelta | 10.1139/e84-154
+horner2006 | Horner | 2006 | Major cranial changes during Triceratops ontogeny | a:Triceratops | 10.1098/rspb.2006.3643
+bell2022 | Bell | 2022 | The exquisitely preserved integument of Psittacosaurus and the scaly skin of ceratopsian dinosaurs | a:Protoceratops, a:Torosaurus, a:Triceratops | 10.1038/s42003-022-03749-3
+mallon2022 | Mallon | 2022 | The record of Torosaurus (Ornithischia: Ceratopsidae) in Canada and its taxonomic implications | a:Torosaurus | 10.1093/zoolinnean/zlab120
+ryan2007 | Ryan | 2007 | A revision of the late campanian centrosaurine ceratopsid genus Styracosaurus from the Western Interior of North America | a:Styracosaurus | 10.1671/0272-4634(2007)27[944:arotlc]2.0.co;2
+hieronymus2009 | Hieronymus | 2009 | The Facial Integument of Centrosaurine Ceratopsids: Morphological and Histological Correlates of Novel Skin Structures | a:Pachyrhinosaurus | 10.1002/ar.20985
+sampson2013 | Sampson | 2013 | A remarkable short-snouted horned dinosaur from the Late Cretaceous (late Campanian) of southern Laramidia | a:Nasutoceratops | 10.1098/rspb.2013.1186
+lund2016 | Lund | 2016 | Nasutoceratops titusi (Ornithischia, Ceratopsidae), a basal centrosaurine ceratopsid from the Kaiparowits Formation, southern Utah | a:Nasutoceratops | 10.1080/02724634.2015.1054936
+knapp2021 | Knapp | 2021 | Three-dimensional geometric morphometric analysis of the skull of Protoceratops andrewsi supports a socio-sexual signalling role for the ceratopsian frill | a:Protoceratops | 10.1098/rspb.2020.2938
+mayr2016 | Mayr | 2016 | Structure and homology of Psittacosaurus tail bristles | a:Psittacosaurus | 10.1111/pala.12257
+gallagher2021 | Gallagher | 2021 | Evidence of integumentary scale diversity in the late Jurassic Sauropod Diplodocus sp. from the Mother’s Day Quarry, Montana | a:Diplodocus | 10.7717/peerj.11202
+gallagher2025 | Gallagher | 2025 | Fossilized melanosomes reveal colour patterning of a sauropod dinosaur | a:Diplodocus | 10.1098/rsos.251232
+moore2023 | Moore | 2023 | Re-assessment of the Late Jurassic eusauropod Mamenchisaurus sinocanadorum Russell and Zheng, 1993, and the evolution of exceptionally long necks in mamenchisaurids | a:Mamenchisaurus | 10.1080/14772019.2023.2171818
+cerda2022 | Cerda | 2022 | Osteohistology of the hyperelongate hemispinous processes of Amargasaurus cazaui (Dinosauria: Sauropoda): Implications for soft tissue reconstruction and functional significance | a:Amargasaurus | 10.1111/joa.13659
+cerda2010 | Cerda | 2010 | Dermal Armor Histology of Saltasaurus loricatus, an Upper Cretaceous Sauropod Dinosaur from Northwest Argentina | a:Saltasaurus | 10.4202/app.2009.1101
+deak2025 | Deak | 2025 | Metabolic skinflint or spendthrift? Insights into ground sloth integument and thermophysiology revealed by biophysical modeling and clumped isotope paleothermometry | a:Giant Ground Sloth | 10.1007/s10914-024-09743-2
+bargo2006 | Bargo | 2006 | Muzzle of South American Pleistocene ground sloths (Xenarthra, Tardigrada) | a:Giant Ground Sloth | 10.1002/jmor.10399
+lull1929 | Lull | 1929 | A remarkable ground sloth | a:Shasta Ground Sloth | 10.5962/bhl.title.5988
+figueirido2010 | Figueirido | 2010 | Demythologizing Arctodus simus, the ‘short-faced’ long-legged and predaceous bear that never was | a:Arctodus (Short-Faced Bear) | 10.1080/02724630903416027
+argot2010 | Argot | 2010 | Morphofunctional analysis of the postcranium of Amphicyon major (Mammalia, Carnivora, Amphicyonidae) from the Miocene of Sansan (Gers, France) compared to three extant carnivores:Ursus arctos, Panthera leo,andCanis lupus | a:Amphicyon | 10.5252/g2010n1a2
+anton2022 | Antón | 2022 | Concealed weapons: A revised reconstruction of the facial anatomy and life appearance of the sabre-toothed cat Homotherium latidens (Felidae, Machairodontinae) | a:Homotherium, a:Saber-toothed Cat (Smilodon) | 10.1016/j.quascirev.2022.107471
+plotnikov2015 | Plotnikov | 2015 | New data on trunk morphology in the woolly mammoth, Mammuthus primigenius (Blumenbach) | a:Woolly Mammoth | 10.1134/s0031030115020070
+workman2011 | Workman | 2011 | Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius) | a:Woolly Mammoth | 10.1016/j.quascirev.2010.08.020

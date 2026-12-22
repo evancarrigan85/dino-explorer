@@ -1410,7 +1410,7 @@ export function Globe3D() {
     // (st: the element's own style; then what the element holds now, kept here and never read back from it: vis, shown or hidden; op, its
     // opacity in twentieths; tx, ty, where it stands; cf, cn, cb, its flip, named and bare classes; dx, from its point to its box's left edge)
     type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number; lk?: string; p0: THREE.Vector3; alt?: THREE.Vector3[]; tw?: number; cv: number;
-      st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number };
+      st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number; dy: number };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     // (each route's and great work's line, by its key, to the mark that names it: placeLines draws a line only while its mark is drawn)
     const LOWN = new Map<string, Mark>();
@@ -1520,7 +1520,7 @@ export function Globe3D() {
           e.addEventListener('click', () => { if ('place' in pk && pk.place.dio) { sceneRef.current(pk.place); return; } setInfo(null); setPick(pk); U.uPick.value = 1; U.uPickP.value.copy(m.p).normalize(); TAP.ground = false; kick(300); }); }
         else e.textContent = m.text;
         e.style.visibility = 'hidden'; overlay.appendChild(e);
-        return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0, p0: m.p, cv: 0 }; });
+        return { ...m, el: e, w: 0, h: 0, st: e.style, vis: false, op: -1, tx: NaN, ty: NaN, cf: false, cn: !!(m.life || m.pick) && !!m.named, cb: false, dx: 0, dy: 0, p0: m.p, cv: 0 }; });
       // each mark measured twice: with its name, and as its dot alone (a name the view has no room for steps back to its dot, below)
       LOWN.clear(); for (const m of marks) if (m.lk) LOWN.set(m.lk, m);
       overlay.classList.add('measure'); for (const m of marks) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; if (m.pick) m.tw = (m.el.lastElementChild as HTMLElement).offsetWidth; }
@@ -1740,12 +1740,12 @@ export function Globe3D() {
         placeLines(w, h);
         for (const m of marks) { if (!m.vis) continue;
           const facing = MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()); if (facing < 0.15) { seen(m, false); continue; }
-          const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w, yc = (1 - q.y) / 2 * h - m.h / 2;
+          const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w; let yc = (1 - q.y) / 2 * h - m.h / 2;
           if (yc + m.h + (m.cv === 1 ? UNDER + 2 : 0) > cardTop) { seen(m, false); continue; }
           if (m.pick || m.life) { const edge = R - (m.life ? 12 : 7) - Math.hypot(xq - ecx, yc + m.h / 2 - ecy);
             if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) { seen(m, false); continue; }
             stand(m, Math.min(facing, 0.15 + 0.08 * Math.max(0.1, edge / 8)), xq + m.dx, yc); continue; }
-          const xf = onDisc(xq, yc, m.w, m.h, ecx, ecy, R - 1); if (xf !== xf) { seen(m, false); continue; }
+          yc += m.dy; const xf = onDisc(xq, yc, m.w, m.h, ecx, ecy, R - 1); if (xf !== xf) { seen(m, false); continue; }
           stand(m, facing, xf, yc); }
         MK.n++; MK.part = true; MK.light++; return; }
       const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes); const ui = uiBoxes(w, h);
@@ -1762,7 +1762,7 @@ export function Globe3D() {
         const no = () => { if (!strict) seen(m, false); return false; };
         const facing = MN.copy(P).normalize().dot(MV.copy(cam).sub(P).normalize()); if (facing < 0.15 || cutIn(P)) return no();
         const q = MQ.copy(P).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
-        const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11, y0 = y - m.h / 2;
+        const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11; let y0 = y - m.h / 2;
         // (a dot near the rim keeps its name back, the dot alone, a touch names it: lettered there, a name ran from its place over another land
         //  or hung off the Earth over the stars, “Haudenosaunee Confederacy” across the North Atlantic from Labrador, found by the look eval)
         // (a pin or a dot lies wholly on the Earth, or is not drawn: at the rim half of it hung over the stars)
@@ -1812,7 +1812,9 @@ export function Globe3D() {
         if (strict && (bare || !dotted)) return false;
         if (bare && !chosen && (m.kind === 'work' || m.kind === 'route' || m.kind === 'empire' || (rim && own))) return no();
         if (bare) { x0 = xa; bx = box(x0, y0, m.dw || 14, m.h); }
-        if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) return no(); bx = box(x0, y0, m.w, m.h); if (overUi(bx)) return no(); }
+        if (!dotted) {   // (a land's or a sea's name whose middle a pin has taken stands a little above or below it: “North America” had given way to an animal's dot)
+          let ok = false; for (const dy of [0, -18, 18, -36, 36]) { y0 = y - m.h / 2 + dy; x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) continue; bx = box(x0, y0, m.w, m.h); if (!overUi(bx) && !hit(bx) && bx[3] <= cardTop) { m.dy = dy; ok = true; break; } }
+          if (!ok) return no(); }
         if (hit(bx) || bx[3] > cardTop) return no();
         if (m.cf !== flip) { m.cf = flip; m.el.classList.toggle('flip', flip); }
         if (m.cv !== cv) { m.el.classList.toggle('under', cv === 1); m.el.classList.toggle('over', cv === 2); m.cv = cv; }

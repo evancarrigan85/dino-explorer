@@ -342,6 +342,7 @@ a { color: var(--link); }
 .g3-head { position: absolute; top: 0; left: 0; right: 0; padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
   display: flex; flex-direction: column; gap: 14px; pointer-events: none; }
 .g3-head > * { pointer-events: auto; }
+.g3-head > .g3-when { pointer-events: none; } .g3-when button, .g3-when a { pointer-events: auto; }   /* (the empty end of the title's row had covered the asteroid's own pin) */
 /* (the words over the globe keep a dark halo, and its buttons dark glass: over a pale desert, as Pangaea's was, cream on cream vanished) */
 .g3-head { isolation: isolate; }
 @media (max-width: 760px) { .g3-head::before { content: ''; position: absolute; inset: 0 0 -36px 0; z-index: -1; pointer-events: none;

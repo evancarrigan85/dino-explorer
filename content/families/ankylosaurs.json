@@ -1,0 +1,121 @@
+{
+ "id": "ankylosaurs",
+ "name": "Ankylosaurus and the armoured dinosaurs",
+ "short": "armoured dinosaur",
+ "line": "Low, wide plant-eaters, covered in bone. Some carried a club on the tail, some had spikes at the shoulder.",
+ "land": "flood",
+ "members": [
+  {
+   "id": "ankylosaurus",
+   "name": "Ankylosaurus",
+   "say": "The biggest and the last of them. It lived alongside T. rex.",
+   "how": [
+    {
+     "says": "It had a low skull with big horns that pointed sideways.",
+     "status": "documented",
+     "refs": [
+      "carpenter2004"
+     ]
+    },
+    {
+     "says": "It had a large tail club.",
+     "status": "documented",
+     "refs": [
+      "carpenter2004"
+     ]
+    },
+    {
+     "says": "Where each plate sat is drawn from better-kept relatives.",
+     "status": "inferred",
+     "refs": [
+      "arbour2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zuul",
+   "name": "Zuul",
+   "say": "Named after a monster in a film. Its armour carries old wounds.",
+   "how": [
+    {
+     "says": "Its skin and the dark horn over its armour were kept in the rock.",
+     "status": "documented",
+     "refs": [
+      "arbour2017"
+     ]
+    },
+    {
+     "says": "Plates near its hips had been broken and had healed.",
+     "status": "documented",
+     "refs": [
+      "arbour2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "euoplocephalus",
+   "name": "Euoplocephalus",
+   "say": "A round nose and a wide, heavy body.",
+   "how": [
+    {
+     "says": "It had a broad skull with short horns.",
+     "status": "documented",
+     "refs": [
+      "arbour2013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "borealopelta",
+   "name": "Borealopelta",
+   "say": "The best-kept armoured dinosaur of all. It was found by miners.",
+   "how": [
+    {
+     "says": "Nearly every plate still wears its horny cover, and lies where it grew.",
+     "status": "documented",
+     "refs": [
+      "brown2017"
+     ]
+    },
+    {
+     "says": "The spines at its shoulders were the longest.",
+     "status": "documented",
+     "refs": [
+      "brown2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edmontonia",
+   "name": "Edmontonia",
+   "say": "No club on its tail. It faced the world with its shoulder spikes.",
+   "how": [
+    {
+     "says": "The older kind had the larger spines along its sides.",
+     "status": "documented",
+     "refs": [
+      "carpenter1990"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sauropelta",
+   "name": "Sauropelta",
+   "say": "Tall spines on its neck, and a tail half as long as it was.",
+   "how": [
+    {
+     "says": "Several were found with their armour still in place.",
+     "status": "documented",
+     "refs": [
+      "carpenter1984"
+     ]
+    }
+   ]
+  }
+ ]
+}

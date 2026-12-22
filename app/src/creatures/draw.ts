@@ -13,9 +13,18 @@ export interface Sheet {
   snout?: number;                                              // how deep the snout's tip is, share of the skull's depth
   neck?: number; neckUp?: number; body?: number; tail?: number; tailUp?: number; tailR?: number; lean?: number;
   arm?: number; fingers?: number; leg?: number; shin?: number; claw?: number;
-  head?: 'tyrant' | 'raptor' | 'beak'; horn?: number; crest?: string; bumps?: boolean;
+  head?: string; horn?: number; crest?: string; bumps?: boolean;
   coat: 'scales' | 'fuzz' | 'shaggy' | 'feathers'; wing?: number; legwing?: number; fan?: number; streamer?: boolean; two?: boolean;
   tone: string; belly: string; mark: string; face?: string; eye?: string; pattern?: 'bands' | 'saddle' | 'spots' | 'plain' | 'mask' | 'dapple' | 'fanbands'; gloss?: string;
+  // spinosaurs: the back's sail and the tail's fin (heights), and its shape
+  sail?: number; sailShape?: 'one' | 'low'; tailfin?: number; bristles?: number;
+  // four legs (beasts.ts): shoulder height, the body's and the neck's half-depth, the legs' half-width, how far a paw reaches, the head's tilt
+  shoulder?: number; girth?: number; neckR?: number; neckSag?: number; arch?: number; tuck?: number; bend?: number; foreleg?: number; paw?: number; pitch?: number; throat?: number; stub?: number; line?: number; scale?: number; beat?: number;
+  plates?: number; plate?: string; flank?: number; flankTail?: boolean; spikes?: [number, number, number, number][]; club?: number; frond?: boolean; cheek?: number; ridge?: number; sail2?: number;
+  frill?: number; frillW?: number; frillSpikes?: [number, number, number?][]; frillBend?: number; windows?: boolean; studs?: boolean; brow?: number; browA?: number; browBend?: number; hornA?: number; boss?: boolean;
+  fur?: number; skirt?: number; ears?: number; earAt?: [number, number]; tusk?: number; sabre?: number; eyeAt?: [number, number]; eyeR?: number;
+  // swimmers and snakes
+  flipper?: number; flipW?: number; hindflip?: number; fluke?: 'mosasaur' | 'crescent'; fin?: number; dorsal?: number; teeth?: boolean; coils?: number; sweep?: number; bends?: number;
   mood?: 'fierce' | 'curious' | 'calm' | 'cheeky' | 'proud'; gape?: number; step?: number; nod?: number;
 }
 export const hash = (a: number, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };

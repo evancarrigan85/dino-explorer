@@ -1,0 +1,110 @@
+{
+ "id": "snakes",
+ "name": "Titanoboa and the giant snakes",
+ "short": "giant snake",
+ "line": "Titanoboa was as long as a bus, and heavier than any snake alive today.",
+ "land": "swamp",
+ "members": [
+  {
+   "id": "titanoboa",
+   "name": "Titanoboa",
+   "say": "The heaviest snake we know of. It lived in hot swamps after the big dinosaurs were gone.",
+   "how": [
+    {
+     "says": "Its back bones are far bigger than those of any living snake.",
+     "status": "documented",
+     "refs": [
+      "head2009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vasuki",
+   "name": "Vasuki",
+   "say": "Perhaps as long as Titanoboa, but from a different branch of the snakes.",
+   "how": [
+    {
+     "says": "A string of its back bones was found in India, in rocks about 47 million years old.",
+     "status": "documented",
+     "refs": [
+      "datta2024"
+     ]
+    },
+    {
+     "says": "It was probably 11 to 15 metres long. Only part of its back was found.",
+     "status": "inferred",
+     "refs": [
+      "datta2024"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gigantophis",
+   "name": "Gigantophis",
+   "say": "It was once thought to be the longest snake ever. New sums make it about seven metres.",
+   "how": [
+    {
+     "says": "It is known from 20 back bones from Egypt.",
+     "status": "documented",
+     "refs": [
+      "rio2017"
+     ]
+    }
+   ],
+   "own": {
+    "t": [
+     40,
+     35
+    ],
+    "sz": "About 7 m",
+    "at": "Fayum, Egypt"
+   }
+  },
+  {
+   "id": "sanajeh",
+   "name": "Sanajeh",
+   "say": "A nest raider. One was found curled round a dinosaur egg.",
+   "how": [
+    {
+     "says": "It was fossilised beside a crushed egg and a baby dinosaur, in a nest.",
+     "status": "documented",
+     "refs": [
+      "wilson2010"
+     ]
+    },
+    {
+     "says": "Its mouth could not open as wide as a python’s.",
+     "status": "documented",
+     "refs": [
+      "wilson2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "green-anaconda",
+   "name": "Green anaconda",
+   "say": "The heaviest snake alive now. It lives in the rivers of South America.",
+   "how": [
+    {
+     "says": "Females grow much bigger than males.",
+     "status": "documented",
+     "refs": [
+      "rivas2001"
+     ]
+    }
+   ],
+   "own": {
+    "t": [
+     0,
+     0
+    ],
+    "sz": "About 5 m",
+    "at": "South America"
+   }
+  }
+ ],
+ "kin": "They belong to several branches of the snakes."
+}

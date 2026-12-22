@@ -1,0 +1,170 @@
+{
+ "id": "horned",
+ "name": "Triceratops and the horned dinosaurs",
+ "short": "horned dinosaur",
+ "line": "Beaks, frills and horns of every shape. The frills were probably for showing off as well as for shelter.",
+ "land": "flood",
+ "members": [
+  {
+   "id": "triceratops",
+   "name": "Triceratops",
+   "say": "Two long horns over the eyes and a solid frill.",
+   "how": [
+    {
+     "says": "Its brow horns bent forward as it grew up.",
+     "status": "documented",
+     "refs": [
+      "horner2006"
+     ]
+    },
+    {
+     "says": "Skin from its side shows large scales among smaller ones.",
+     "status": "documented",
+     "refs": [
+      "bell2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torosaurus",
+   "name": "Torosaurus",
+   "say": "A neighbour of Triceratops with a much bigger frill.",
+   "how": [
+    {
+     "says": "Some thought it was an old Triceratops. The bones show one still growing, so it was its own kind.",
+     "status": "documented",
+     "refs": [
+      "mallon2022"
+     ]
+    },
+    {
+     "says": "Its skin is drawn from other horned dinosaurs.",
+     "status": "inferred",
+     "refs": [
+      "bell2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "styracosaurus",
+   "name": "Styracosaurus",
+   "say": "A crown of long spikes and one tall horn on its nose.",
+   "how": [
+    {
+     "says": "Long spikes stood along the back of its frill. No two frills were quite alike.",
+     "status": "documented",
+     "refs": [
+      "ryan2007"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pachyrhinosaurus",
+   "name": "Pachyrhinosaurus",
+   "say": "No horn on its nose: a thick, rough pad instead.",
+   "how": [
+    {
+     "says": "A massive pad of rough bone covered its nose.",
+     "status": "documented",
+     "refs": [
+      "hieronymus2009"
+     ]
+    },
+    {
+     "says": "The pad probably wore thick horn, as a musk ox’s forehead does.",
+     "status": "inferred",
+     "refs": [
+      "hieronymus2009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kosmoceratops",
+   "name": "Kosmoceratops",
+   "say": "Fifteen horns. Nobody had more.",
+   "how": [
+    {
+     "says": "Ten hooks curled along the back of its frill.",
+     "status": "documented",
+     "refs": [
+      "sampson2010"
+     ]
+    },
+    {
+     "says": "The horns over its eyes pointed sideways, then down.",
+     "status": "documented",
+     "refs": [
+      "sampson2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nasutoceratops",
+   "name": "Nasutoceratops",
+   "say": "Horns like a bull’s and a very big nose.",
+   "how": [
+    {
+     "says": "Its long horns swept forward and out.",
+     "status": "documented",
+     "refs": [
+      "sampson2013"
+     ]
+    },
+    {
+     "says": "Skin from its left front leg shows many-sided scales.",
+     "status": "documented",
+     "refs": [
+      "lund2016"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "protoceratops",
+   "name": "Protoceratops",
+   "say": "About the size of a sheep, with a big frill and no horns.",
+   "how": [
+    {
+     "says": "Its frill grew very quickly as the animal grew up.",
+     "status": "documented",
+     "refs": [
+      "knapp2021"
+     ]
+    },
+    {
+     "says": "Its scales are drawn from other horned dinosaurs.",
+     "status": "inferred",
+     "refs": [
+      "bell2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psittacosaurus",
+   "name": "Psittacosaurus",
+   "say": "An early cousin on two legs. We know its colours.",
+   "how": [
+    {
+     "says": "It was darker above and paler below, with dark cheeks.",
+     "status": "documented",
+     "refs": [
+      "vinther2016"
+     ]
+    },
+    {
+     "says": "Long bristles stood along the top of its tail.",
+     "status": "documented",
+     "refs": [
+      "mayr2016"
+     ]
+    }
+   ]
+  }
+ ]
+}

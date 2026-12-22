@@ -1,0 +1,165 @@
+{
+ "id": "sea-reptiles",
+ "name": "Mosasaurus and the sea reptiles",
+ "short": "sea reptile",
+ "line": "Lizards, long necks and fish-shapes: three kinds of reptile that went back to the sea. None was a dinosaur.",
+ "land": "sea",
+ "members": [
+  {
+   "id": "mosasaurus",
+   "name": "Mosasaurus",
+   "say": "A lizard as long as a bus, with flippers. It hunted the last seas of the dinosaurs’ time.",
+   "how": [
+    {
+     "says": "It had a massive, tightly built skull and powerful jaws.",
+     "status": "documented",
+     "refs": [
+      "linghamsoliar1995"
+     ]
+    },
+    {
+     "says": "Its tail fin is drawn from a cousin, whose fin left an outline in the rock.",
+     "status": "inferred",
+     "refs": [
+      "lindgren2013"
+     ]
+    },
+    {
+     "says": "A dark back is a fair guess. Another mosasaur’s skin held dark pigment.",
+     "status": "inferred",
+     "refs": [
+      "lindgren2014"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tylosaurus",
+   "name": "Tylosaurus",
+   "say": "A long, slim hunter with a bony bumper on its nose.",
+   "how": [
+    {
+     "says": "Dark pigment was found in mosasaur skin that is thought to be from Tylosaurus.",
+     "status": "inferred",
+     "refs": [
+      "lindgren2014"
+     ]
+    },
+    {
+     "says": "The bend in its tail and the fin come from its relatives.",
+     "status": "inferred",
+     "refs": [
+      "lindgren2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platecarpus",
+   "name": "Platecarpus",
+   "say": "The one that showed us how mosasaurs swam.",
+   "how": [
+    {
+     "says": "Its tail bent down and carried a fin.",
+     "status": "documented",
+     "refs": [
+      "lindgren2010"
+     ]
+    },
+    {
+     "says": "Small scales and part of its outline were kept in the rock.",
+     "status": "documented",
+     "refs": [
+      "lindgren2010"
+     ]
+    },
+    {
+     "says": "Fish were found in its stomach.",
+     "status": "documented",
+     "refs": [
+      "lindgren2010"
+     ]
+    }
+   ],
+   "own": {
+    "t": [
+     86,
+     81
+    ],
+    "sz": "About 5–5.7 m",
+    "at": "Kansas, USA"
+   }
+  },
+  {
+   "id": "elasmosaurus",
+   "name": "Elasmosaurus",
+   "say": "More neck than anything else.",
+   "how": [
+    {
+     "says": "It had 72 bones in its neck. You have seven.",
+     "status": "documented",
+     "refs": [
+      "sachs2013"
+     ]
+    },
+    {
+     "says": "Its smooth skin is drawn from another long-necked sea reptile.",
+     "status": "inferred",
+     "refs": [
+      "marx2025"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kronosaurus",
+   "name": "Kronosaurus",
+   "say": "A short neck, four huge flippers and an enormous head.",
+   "how": [
+    {
+     "says": "Its skin has not been found. It is drawn from another sea reptile’s.",
+     "status": "inferred",
+     "refs": [
+      "marx2025"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temnodontosaurus",
+   "name": "Temnodontosaurus",
+   "say": "A fish-shaped reptile with eyes as big as dinner plates.",
+   "how": [
+    {
+     "says": "A front flipper a metre long was found with its skin. Its back edge was like a saw.",
+     "status": "documented",
+     "refs": [
+      "lindgren2025"
+     ]
+    },
+    {
+     "says": "Dark skin is a fair guess. Another ichthyosaur was dark all over.",
+     "status": "inferred",
+     "refs": [
+      "lindgren2014"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shonisaurus",
+   "name": "Shonisaurus",
+   "say": "One of the first giants of the sea, from the time of the early dinosaurs.",
+   "how": [
+    {
+     "says": "It grew to about 15 metres. Older books said 21.",
+     "status": "documented",
+     "refs": [
+      "mcgowan1999"
+     ]
+    }
+   ]
+  }
+ ],
+ "kin": "They belong to three branches of the reptiles."
+}

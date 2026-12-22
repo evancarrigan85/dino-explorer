@@ -1,0 +1,136 @@
+{
+ "id": "spinosaurs",
+ "name": "Spinosaurus and its family",
+ "short": "spinosaur",
+ "line": "Long jaws like a crocodile’s and big hooked claws. Some of them wore a sail.",
+ "land": "flood",
+ "members": [
+  {
+   "id": "spinosaurus",
+   "name": "Spinosaurus",
+   "say": "As long as T. rex or longer, with a sail taller than a grown-up.",
+   "how": [
+    {
+     "says": "Tall spines on its back held up the sail.",
+     "status": "documented",
+     "refs": [
+      "ibrahim2014"
+     ]
+    },
+    {
+     "says": "It probably walked on two legs and hunted from the water’s edge.",
+     "status": "inferred",
+     "refs": [
+      "sereno2022"
+     ]
+    },
+    {
+     "says": "Its jaws were long and narrow, with teeth like cones.",
+     "status": "documented",
+     "refs": [
+      "sereno2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spinosaurus-mirabilis",
+   "name": "Spinosaurus mirabilis",
+   "say": "The newest one, named in 2026. It had a curved crest like a sword.",
+   "how": [
+    {
+     "says": "A blade of bone rose far above its skull.",
+     "status": "documented",
+     "refs": [
+      "sereno2026"
+     ]
+    },
+    {
+     "says": "A horny cover probably made the crest taller still.",
+     "status": "inferred",
+     "refs": [
+      "sereno2026"
+     ]
+    },
+    {
+     "says": "Its sail and body are drawn from its close cousin.",
+     "status": "inferred",
+     "refs": [
+      "sereno2026"
+     ]
+    }
+   ],
+   "own": {
+    "t": [
+     95,
+     95
+    ],
+    "sz": "Size not yet sure; drawn at 12 m",
+    "at": "Niger"
+   }
+  },
+  {
+   "id": "suchomimus",
+   "name": "Suchomimus",
+   "say": "Its name means “crocodile mimic”.",
+   "how": [
+    {
+     "says": "Its snout was very long and narrow.",
+     "status": "documented",
+     "refs": [
+      "sereno1998"
+     ]
+    },
+    {
+     "says": "Blade-shaped spines made a low sail over its hips.",
+     "status": "documented",
+     "refs": [
+      "sereno1998"
+     ]
+    },
+    {
+     "says": "It had strong arms and a big thumb claw.",
+     "status": "documented",
+     "refs": [
+      "sereno1998"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baryonyx",
+   "name": "Baryonyx",
+   "say": "A fisher from England. Its name means “heavy claw”.",
+   "how": [
+    {
+     "says": "Fish scales were found where its stomach had been.",
+     "status": "documented",
+     "refs": [
+      "charig1986"
+     ]
+    },
+    {
+     "says": "It had a very large, hooked claw.",
+     "status": "documented",
+     "refs": [
+      "charig1986"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "irritator",
+   "name": "Irritator",
+   "say": "Its skull was so hard to clean that the scientists named it for how they felt.",
+   "how": [
+    {
+     "says": "The shape of its inner ear suggests it held its nose pointing down.",
+     "status": "inferred",
+     "refs": [
+      "schade2020"
+     ]
+    }
+   ]
+  }
+ ]
+}
