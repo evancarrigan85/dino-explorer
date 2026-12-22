@@ -192,6 +192,115 @@
    "flick": 0,
    "sure": "documented",
    "why": "The same rabbit lives in California today, and nibbles and freezes there now."
+  },
+  "Pachycephalosaurus": {
+   "graze": 5,
+   "browse": 2,
+   "drink": 1,
+   "look": 5,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Its small leaf-shaped teeth suit soft plants and fruit.",
+   "refs": [
+    "horner2011"
+   ],
+   "rest": 2
+  },
+  "Anzu": {
+   "graze": 3,
+   "browse": 2,
+   "sniff": 3,
+   "drink": 1,
+   "look": 5,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Toothless and beaked. Its relatives’ jaws suit plants and small animals alike.",
+   "refs": [
+    "lamanna2014"
+   ],
+   "rest": 2
+  },
+  "Acheroraptor": {
+   "sniff": 3,
+   "drink": 1,
+   "look": 7,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "A small hunter with a raptor’s teeth. How it spent its day is imagined.",
+   "refs": [
+    "evans2013b"
+   ],
+   "rest": 3,
+   "feed": 3
+  },
+  "Didelphodon": {
+   "sniff": 7,
+   "drink": 2,
+   "look": 3,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Its strong bite suits snails, bones and small animals.",
+   "refs": [
+    "wilson2016"
+   ],
+   "rest": 3
+  },
+  "Basilemys": {
+   "graze": 8,
+   "drink": 1,
+   "look": 1,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "A land turtle. Living tortoises crop low plants for hours.",
+   "refs": [
+    "holroyd2014"
+   ],
+   "rest": 5
+  },
+  "Western camel": {
+   "browse": 3,
+   "graze": 5,
+   "drink": 1,
+   "look": 3,
+   "flick": 3,
+   "sure": "inferred",
+   "why": "Living camels eat both bushes and grass.",
+   "rest": 2
+  },
+  "Coyote": {
+   "sniff": 6,
+   "drink": 1,
+   "look": 5,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Coyotes still live here, and trot about with their noses down.",
+   "refs": [
+    "meachen2012"
+   ],
+   "rest": 3,
+   "feed": 3
+  },
+  "Dwarf pronghorn": {
+   "graze": 4,
+   "browse": 3,
+   "look": 7,
+   "flick": 3,
+   "sure": "inferred",
+   "why": "Small, and on its guard, like small grazers today.",
+   "rest": 1
+  },
+  "California turkey": {
+   "graze": 7,
+   "sniff": 2,
+   "drink": 1,
+   "look": 4,
+   "flick": 0,
+   "sure": "inferred",
+   "why": "Living turkeys walk along slowly, scratching and pecking for seeds.",
+   "refs": [
+    "bochenski2006"
+   ],
+   "rest": 1
   }
  },
  "between": {
@@ -375,6 +484,70 @@
    "refs": [
     "fuller2020"
    ]
+  },
+  {
+   "hunter": "Tyrannosaurus rex",
+   "prey": "Pachycephalosaurus",
+   "cards": {
+    "dash": 4,
+    "freeze": 1
+   },
+   "sure": "imagined",
+   "why": "No fossil shows this one being hunted. Smaller animals today run early from anything that big.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Tyrannosaurus rex",
+   "prey": "Anzu",
+   "cards": {
+    "dash": 5
+   },
+   "sure": "imagined",
+   "why": "No fossil shows it being hunted. Its long legs were built for running.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Dire wolf",
+   "prey": "Western camel",
+   "cards": {
+    "dash": 4,
+    "freeze": 1
+   },
+   "sure": "imagined",
+   "why": "Nothing read here shows it. Animals today run early from a pack.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Coyote",
+   "prey": "Dwarf pronghorn",
+   "cards": {
+    "dash": 5,
+    "freeze": 1
+   },
+   "sure": "imagined",
+   "why": "Nothing read here shows it. Living coyotes chase small grazers, and mostly miss.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Coyote",
+   "prey": "Cottontail rabbit",
+   "cards": {
+    "dash": 5,
+    "freeze": 2
+   },
+   "sure": "imagined",
+   "why": "Living coyotes hunt cottontails. This meeting is imagined.",
+   "refs": [
+    "ydenberg1986"
+   ]
   }
  ],
  "first": {
@@ -387,17 +560,17 @@
    {
     "hunter": "Tyrannosaurus rex",
     "prey": "Edmontosaurus annectens",
+    "card": "chase"
+   },
+   {
+    "hunter": "Tyrannosaurus rex",
+    "prey": "Edmontosaurus annectens",
     "card": "catch"
    },
    {
     "hunter": "Tyrannosaurus rex",
     "prey": "Thescelosaurus",
     "card": "dash"
-   },
-   {
-    "hunter": "Tyrannosaurus rex",
-    "prey": "Edmontosaurus annectens",
-    "card": "chase"
    },
    {
     "hunter": "Tyrannosaurus rex",

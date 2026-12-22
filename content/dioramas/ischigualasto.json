@@ -19,12 +19,42 @@
    "start": 0.1,
    "says": "A stout reptile with a beak. No animal here left more fossils.",
    "tone": "#8d7a4e",
-   "n": 6
+   "n": 6,
+   "groups": [
+    {
+     "at": [
+      9.3,
+      -40.3
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -20.8,
+      50.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -32.8,
+      -10.1
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      46.1,
+      -60.7
+     ],
+     "n": 2
+    }
+   ]
   },
   {
    "name": "Exaeretodon",
    "plan": "beast",
-   "len_m": 2.0,
+   "len_m": 2,
    "zone": "bank",
    "home": [
     -4.8,
@@ -33,7 +63,44 @@
    "start": 0.4,
    "says": "A plant-eater from the wider family that one day led to us.",
    "tone": "#7a5a3e",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      -33.1,
+      36.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -39.5,
+      -45
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      32,
+      10.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -45.7,
+      -3.1
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      47,
+      -42.2
+     ],
+     "n": 3
+    }
+   ]
   },
   {
    "name": "Ischigualastia",
@@ -46,12 +113,35 @@
    ],
    "start": 0.2,
    "says": "A heavy plant-eater with a beak. It was one of the biggest animals here.",
-   "tone": "#6f6658"
+   "tone": "#6f6658",
+   "groups": [
+    {
+     "at": [
+      38.5,
+      -0.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -29,
+      -21.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -33.8,
+      68
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Saurosuchus",
    "plan": "beast",
-   "len_m": 6.0,
+   "len_m": 6,
    "zone": "bank",
    "home": [
     4.5,
@@ -59,12 +149,28 @@
    ],
    "start": 0.65,
    "says": "A giant hunter, closer to crocodiles than to dinosaurs. Its bite was weak for its size.",
-   "tone": "#6a5a3c"
+   "tone": "#6a5a3c",
+   "groups": [
+    {
+     "at": [
+      -10.5,
+      -49.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      46.6,
+      65
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Herrerasaurus",
    "plan": "runner",
-   "len_m": 4.0,
+   "len_m": 4,
    "zone": "bank",
    "home": [
     5.7,
@@ -72,12 +178,28 @@
    ],
    "start": 0.1,
    "says": "A quick hunter on two legs, with short arms made for grasping.",
-   "tone": "#93593a"
+   "tone": "#93593a",
+   "groups": [
+    {
+     "at": [
+      -39.3,
+      15.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      6.2,
+      61.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Sanjuansaurus",
    "plan": "runner",
-   "len_m": 3.0,
+   "len_m": 3,
    "zone": "bank",
    "home": [
     -7.9,
@@ -85,7 +207,23 @@
    ],
    "start": 0.5,
    "says": "Another two-legged hunting dinosaur, a close cousin of Herrerasaurus.",
-   "tone": "#7d6a44"
+   "tone": "#7d6a44",
+   "groups": [
+    {
+     "at": [
+      -51.9,
+      40.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -52,
+      -35.9
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Eoraptor",
@@ -98,7 +236,37 @@
    ],
    "start": 0.3,
    "says": "A dinosaur about as long as a big dog. The long-necked giants came from its side of the family.",
-   "tone": "#5f7050"
+   "tone": "#5f7050",
+   "groups": [
+    {
+     "at": [
+      -29.3,
+      3.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -6,
+      45.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -13.4,
+      -29.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -52.5,
+      -59.3
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Proterochampsa",
@@ -106,12 +274,28 @@
    "len_m": 2.5,
    "zone": "bank",
    "home": [
-    7.0,
+    7,
     1.9
    ],
    "start": 0.8,
    "says": "A flat-headed reptile. Its skull was covered in bumps and ridges.",
-   "tone": "#5f6448"
+   "tone": "#5f6448",
+   "groups": [
+    {
+     "at": [
+      9.2,
+      36.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      56.2,
+      -20.7
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Ecteninion",
@@ -124,7 +308,167 @@
    ],
    "start": 0.1,
    "says": "A small hunter from the wider family that one day led to us. It may have dug burrows.",
-   "tone": "#8a6a4a"
+   "tone": "#8a6a4a",
+   "groups": [
+    {
+     "at": [
+      43.3,
+      25.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -22.4,
+      -31.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      27.8,
+      -20.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -10.1,
+      -71.8
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Aetosauroides",
+   "plan": "beast",
+   "len_m": 1.3,
+   "zone": "bank",
+   "home": [
+    -9,
+    3.3
+   ],
+   "start": 0.74,
+   "says": "A low, armoured animal with a pig-like snout, distantly related to crocodiles.",
+   "tone": "#a08056",
+   "groups": [
+    {
+     "at": [
+      36.4,
+      -68.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      35.6,
+      51.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      7.9,
+      -68
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Panphagia",
+   "plan": "runner",
+   "len_m": 1.3,
+   "zone": "bank",
+   "home": [
+    -12.2,
+    0.3
+   ],
+   "start": 0.02,
+   "says": "A small, two-legged early dinosaur from the branch that led to the long-necks.",
+   "tone": "#76866a",
+   "groups": [
+    {
+     "at": [
+      -45.2,
+      56.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      52.9,
+      9.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      17.4,
+      -69.8
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Eodromaeus",
+   "plan": "runner",
+   "len_m": 1.2,
+   "zone": "bank",
+   "home": [
+    -20.7,
+    0.3
+   ],
+   "start": 0.26,
+   "says": "A slim, fast little dinosaur that hunted on two legs.",
+   "tone": "#b06a40",
+   "groups": [
+    {
+     "at": [
+      32,
+      -41.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -21.2,
+      -67.8
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Sillosuchus",
+   "plan": "runner",
+   "len_m": 3,
+   "zone": "bank",
+   "home": [
+    -18.5,
+    11.5
+   ],
+   "start": 0.32,
+   "says": "A long-necked runner that looked like a dinosaur but belonged to the crocodile branch.",
+   "tone": "#c0a068",
+   "groups": [
+    {
+     "at": [
+      36.1,
+      -30.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      46.1,
+      30
+     ],
+     "n": 1
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
@@ -502,6 +846,275 @@
      ]
     ]
    }
+  },
+  {
+   "id": "green-banks",
+   "from": "plants",
+   "says": "Soft green plants on the river’s damp banks.",
+   "look": "bright green ferns along the water",
+   "outline": [
+    [
+     14,
+     -90
+    ],
+    [
+     36,
+     -90
+    ],
+    [
+     31,
+     -58
+    ],
+    [
+     28,
+     -24
+    ],
+    [
+     28,
+     4
+    ],
+    [
+     34,
+     34
+    ],
+    [
+     32,
+     90
+    ],
+    [
+     8,
+     90
+    ],
+    [
+     11,
+     40
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     8,
+     -26
+    ],
+    [
+     15,
+     -56
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#7a4a32",
+     "#9c6844"
+    ],
+    "leaf": "#6f8f3c",
+    "plants": 0.95,
+    "clump_m": 5,
+    "edge_m": 6
+   }
+  },
+  {
+   "id": "hard-ground",
+   "from": "soil",
+   "says": "Hard ground full of white, limy lumps.",
+   "look": "pale pink crust, white knobs",
+   "outline": [
+    [
+     -70,
+     -90
+    ],
+    [
+     -22,
+     -90
+    ],
+    [
+     -18,
+     -52
+    ],
+    [
+     -26,
+     -34
+    ],
+    [
+     -44,
+     -26
+    ],
+    [
+     -70,
+     -28
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#c08a6c",
+     "#e4b698"
+    ],
+    "leaf": "#9c8c54",
+    "plants": 0.16,
+    "clump_m": 6,
+    "edge_m": 8,
+    "stone": 0.5,
+    "lift_m": 1.5
+   }
+  },
+  {
+   "id": "burnt-ground",
+   "from": "event-fire",
+   "says": "A fire came through here. New shoots are coming up.",
+   "look": "sooty earth with small green points",
+   "outline": [
+    [
+     -70,
+     30
+    ],
+    [
+     -44,
+     32
+    ],
+    [
+     -26,
+     42
+    ],
+    [
+     -18,
+     58
+    ],
+    [
+     -22,
+     90
+    ],
+    [
+     -70,
+     90
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4a332c",
+     "#6d473a"
+    ],
+    "leaf": "#74863e",
+    "plants": 0.35,
+    "clump_m": 4,
+    "edge_m": 7
+   }
+  },
+  {
+   "id": "sand-fan",
+   "from": "banks",
+   "says": "Pale sand, thrown out where the river broke its bank.",
+   "look": "a fan of clean, pale sand",
+   "outline": [
+    [
+     38,
+     -34
+    ],
+    [
+     50,
+     -38
+    ],
+    [
+     72,
+     -26
+    ],
+    [
+     72,
+     22
+    ],
+    [
+     52,
+     20
+    ],
+    [
+     40,
+     6
+    ],
+    [
+     36,
+     -14
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#d39a72",
+     "#f0c79e"
+    ],
+    "leaf": "#a5904e",
+    "plants": 0.2,
+    "clump_m": 7,
+    "edge_m": 8,
+    "rip": 0.12
+   }
+  },
+  {
+   "id": "burnt-stems",
+   "from": "plants",
+   "says": "Low woody plants, growing back.",
+   "look": "thin, dark bushes",
+   "form": "bush",
+   "tall_m": 1.6,
+   "crown_m": 1.8,
+   "tint": [
+    "#33301f",
+    "#55552b",
+    "#8d9148"
+   ],
+   "scatter": {
+    "gap_m": 9,
+    "keep": 0.4,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "burnt-ground"
+   }
+  },
+  {
+   "id": "more-lumps",
+   "from": "soil",
+   "says": "White, limy lumps from the soil.",
+   "look": "white knobs",
+   "boulders": [
+    [
+     -34,
+     -44,
+     1.1
+    ],
+    [
+     -40,
+     -50,
+     0.8
+    ],
+    [
+     -30,
+     -60,
+     1.2
+    ],
+    [
+     -46,
+     -62,
+     0.9
+    ],
+    [
+     -52,
+     -40,
+     1.1
+    ],
+    [
+     -26,
+     -72,
+     0.8
+    ],
+    [
+     -38,
+     -74,
+     1.2
+    ]
+   ]
   }
  ],
  "never": [

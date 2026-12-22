@@ -46,5 +46,5 @@ export function SceneRow({ t, here, onGo }: { t: number; here?: string; onGo?: (
     {b.doors.map(s => <a key={s.id} data-place={s.id} href={sceneHref(s)} className={'door' + (s.id === next ? ' near' : '')} aria-current={s.id === here ? 'page' : undefined} aria-label={'Go into the scene: ' + s.name + ', ' + age(s.t) + (s.t >= 1 ? ' years ago' : ' ago')}
       onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (onGo && onGo(s.id)) e.preventDefault(); }}>
       <img src={import.meta.env.BASE_URL + 'doors/' + s.id + '.webp'} alt="" width={176} height={84} decoding="async" /><i><b>{(s.story!.short || s.name).replace(/^The /, '')}</b><span>{age(s.t)}</span></i></a>)}
-    {b.beasts.map(q => <a key={q.id} data-beast={q.id} href={q.href} className="beast" aria-label={'Meet ' + q.name}><Creature id={q.id} fps={12} /><i><b>{q.name}</b></i></a>)}</div></li>)}</ul></nav>;
+    {b.beasts.map(q => <a key={q.id} data-beast={q.id} href={q.href} className="beast" aria-label={'Meet ' + q.name}><Creature id={q.id} fps={here ? 3 : 12} /><i><b>{q.name}</b></i></a>)}</div></li>)}</ul></nav>;
 }

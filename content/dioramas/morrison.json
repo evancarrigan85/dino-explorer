@@ -18,7 +18,16 @@
    ],
    "start": 0.12,
    "says": "One of the longest animals that ever walked. This is where it was first found.",
-   "tone": "#7a7460"
+   "tone": "#7a7460",
+   "groups": [
+    {
+     "at": [
+      57.1,
+      72
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Camarasaurus",
@@ -34,7 +43,37 @@
    "tone": "#8a7350",
    "n": 2,
    "lives": "pair",
-   "from": "trek"
+   "from": "trek",
+   "groups": [
+    {
+     "at": [
+      -64.1,
+      85.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -111.7,
+      24.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -35.9,
+      -57.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      117.5,
+      120
+     ],
+     "n": 2
+    }
+   ]
   },
   {
    "name": "Allosaurus",
@@ -47,7 +86,23 @@
    ],
    "start": 0.2,
    "says": "The most common big hunter here. Bones of young and old have been found.",
-   "tone": "#8a5f3c"
+   "tone": "#8a5f3c",
+   "groups": [
+    {
+     "at": [
+      2.8,
+      -93
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      76,
+      -156
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Torvosaurus",
@@ -60,7 +115,23 @@
    ],
    "start": 0.7,
    "says": "A rare, heavy hunter with huge teeth.",
-   "tone": "#5f5242"
+   "tone": "#5f5242",
+   "groups": [
+    {
+     "at": [
+      67.2,
+      -88.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -72.4,
+      -8.1
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Mesadactylus",
@@ -85,7 +156,30 @@
     -30
    ],
    "start": 0.3,
-   "says": "A crocodile cousin with a long, flat snout."
+   "says": "A crocodile cousin with a long, flat snout.",
+   "groups": [
+    {
+     "at": [
+      3.8,
+      57.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      33.8,
+      -66.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      35.8,
+      -154.1
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Dinochelys",
@@ -97,7 +191,139 @@
     2
    ],
    "start": 0.5,
-   "says": "A small river turtle. A young one here kept its skull and neck."
+   "says": "A small river turtle. A young one here kept its skull and neck.",
+   "groups": [
+    {
+     "at": [
+      -19.7,
+      86.9
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Apatosaurus",
+   "plan": "sauropod",
+   "len_m": 22,
+   "zone": "bank",
+   "home": [
+    26.9,
+    150.1
+   ],
+   "start": 0.32,
+   "says": "A heavy long-neck with a very thick, wide neck and a whip-thin tail.",
+   "tone": "#6e757a",
+   "groups": [
+    {
+     "at": [
+      -73.1,
+      -136.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -68.6,
+      130.8
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Diplodocus",
+   "plan": "sauropod",
+   "len_m": 25,
+   "zone": "bank",
+   "home": [
+    24.4,
+    94.1
+   ],
+   "start": 0.79,
+   "says": "A long, slim long-neck with peg teeth at the front of its mouth.",
+   "tone": "#7c7a5c",
+   "groups": [
+    {
+     "at": [
+      -34.6,
+      -126
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      98.2,
+      -50.5
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Haplocanthosaurus",
+   "plan": "sauropod",
+   "len_m": 14,
+   "zone": "bank",
+   "home": [
+    -18.3,
+    30.4
+   ],
+   "start": 0,
+   "says": "One of the smaller long-necks here, and a rare find.",
+   "tone": "#a07a44",
+   "groups": [
+    {
+     "at": [
+      70.8,
+      2.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      4.5,
+      -141.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -111.4,
+      126.1
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "A brachiosaur",
+   "plan": "sauropod",
+   "len_m": 22,
+   "zone": "bank",
+   "home": [
+    -86.6,
+    -68.1
+   ],
+   "start": 0.87,
+   "says": "A giant long-neck with high shoulders that could feed in the treetops.",
+   "tone": "#6f7f74",
+   "groups": [
+    {
+     "at": [
+      91.6,
+      -107.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      109.1,
+      43.6
+     ],
+     "n": 1
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
@@ -121,6 +347,10 @@
   "w": 620,
   "h": 620
  },
+ "reach": [
+  4.2,
+  2.6
+ ],
  "open": {
   "x": 4,
   "y": -6,
@@ -469,6 +699,237 @@
      0.6
     ]
    ]
+  },
+  {
+   "id": "river-wood",
+   "from": "river-trees",
+   "says": "Tall conifers with ferns underneath, close to the river.",
+   "look": "a deep green belt of trees",
+   "outline": [
+    [
+     -60,
+     40
+    ],
+    [
+     -36,
+     46
+    ],
+    [
+     -24,
+     66
+    ],
+    [
+     -46,
+     118
+    ],
+    [
+     -20,
+     160
+    ],
+    [
+     -14,
+     200
+    ],
+    [
+     -90,
+     200
+    ],
+    [
+     -96,
+     120
+    ],
+    [
+     -78,
+     70
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4f4a30",
+     "#6d6440"
+    ],
+    "leaf": "#4e6030",
+    "plants": 0.8,
+    "clump_m": 11,
+    "edge_m": 14
+   }
+  },
+  {
+   "id": "red-plain",
+   "from": "open-plain",
+   "says": "Dry red ground. Only low, tough plants grew here.",
+   "look": "rust-red earth, plants in thin patches",
+   "outline": [
+    [
+     -150,
+     -190
+    ],
+    [
+     -44,
+     -190
+    ],
+    [
+     -34,
+     -130
+    ],
+    [
+     -46,
+     -84
+    ],
+    [
+     -78,
+     -66
+    ],
+    [
+     -150,
+     -60
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#a35c3e",
+     "#c98660"
+    ],
+    "leaf": "#8c8a48",
+    "plants": 0.3,
+    "clump_m": 14,
+    "edge_m": 16,
+    "lift_m": 3
+   }
+  },
+  {
+   "id": "fern-flat",
+   "from": "open-plain",
+   "says": "A sea of ferns, waist-high to a grown-up.",
+   "look": "soft green, brushed by the wind",
+   "outline": [
+    [
+     56,
+     24
+    ],
+    [
+     92,
+     30
+    ],
+    [
+     150,
+     24
+    ],
+    [
+     150,
+     130
+    ],
+    [
+     70,
+     132
+    ],
+    [
+     34,
+     96
+    ],
+    [
+     36,
+     54
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#6c6a3c",
+     "#8d8a50"
+    ],
+    "leaf": "#5c6a34",
+    "plants": 0.72,
+    "clump_m": 12,
+    "edge_m": 14
+   }
+  },
+  {
+   "id": "burnt-plain",
+   "from": "event-fire",
+   "says": "Fire crossed here in a dry season. Ferns come back first.",
+   "look": "sooty ground, green points coming through",
+   "outline": [
+    [
+     66,
+     -60
+    ],
+    [
+     104,
+     -52
+    ],
+    [
+     150,
+     -58
+    ],
+    [
+     150,
+     -190
+    ],
+    [
+     64,
+     -190
+    ],
+    [
+     58,
+     -120
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4b3f34",
+     "#6d5846"
+    ],
+    "leaf": "#788c40",
+    "plants": 0.4,
+    "clump_m": 9,
+    "edge_m": 13
+   }
+  },
+  {
+   "id": "tall-wood",
+   "from": "river-trees",
+   "says": "Tall conifers.",
+   "look": "dark, pointed crowns",
+   "form": "conifer",
+   "tall_m": 24,
+   "crown_m": 10,
+   "tint": [
+    "#22361f",
+    "#3c5a30",
+    "#7a9250"
+   ],
+   "scatter": {
+    "gap_m": 15,
+    "keep": 0.55,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "river-wood"
+   }
+  },
+  {
+   "id": "young-ferns",
+   "from": "open-plain",
+   "says": "Tree ferns and cycads, standing above the rest.",
+   "look": "feathery tufts",
+   "form": "bush",
+   "tall_m": 2.4,
+   "crown_m": 3.6,
+   "tint": [
+    "#35501f",
+    "#5d7f33",
+    "#a2b858"
+   ],
+   "scatter": {
+    "gap_m": 15,
+    "keep": 0.42,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "fern-flat"
+   }
   }
  ],
  "never": [

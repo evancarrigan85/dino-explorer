@@ -5,7 +5,11 @@ One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 **Live:** `main`, released from `claude/studio-5-6` on 22 Dec with Evan’s word (“I want the live update so that it’s posted to the site”): twenty scenes, then the creature library. **Building:** the same branch.
 
 ## Now
-`docs/briefs/lead.md`. Moves 0 and 1 are built, and most of move 3: twenty living scenes, two or more from each era, one tap from the globe. The creature library is under way (`docs/briefs/creatures.md`): 70 animals in ten families, drawn in code, side by side at true size, two taps from the first screen. All of them walk, slither or swim, and 53 more walkers now stand in the scenes in place of the outlines. **Next: more families (amphibians, early reptiles, flyers, fishes, people’s relatives), the drawn animals in food webs and place cards; then finish move 2** (site age ranges, `alive()`, the *Struthiomimus* check, the retelling test).
+`docs/briefs/lead.md`. Moves 0 and 1 are live, and most of move 3: twenty living scenes and the creature library (71 animals in ten families, all walking, two taps from the first screen).
+
+**On the branch, not live** (Evan, 22 Dec: “Can the user control one?”; “a few scenes per time”; “we can do like multiple biomes … the WHOLE landscape as its own character”; “interaction animations … neutral, avoidance, impact, injury”; time “needs to slow down considerably” near today; “add more animal types, many times there are like no animals”): be an animal at Hell Creek and La Brea; carcasses; reactions; one hunt that ends in a kill; the time bar slows near today; scenes stacked by period; 39 more kinds of animal in nine scenes; every screen a reader can pan to holds something alive (`populate.mjs`).
+
+**Next, in order:** more than one kind of country in each scene (Agate first); more scenes per period from `docs/research/more/sites.json` (one sea cutaway shown to Evan before the second); caves and dens with animals going in and out; the human family (24 people drawn, on no page yet); the behaviour grid and play mode in more scenes; then the rest of move 2 (site age ranges, `alive()`, *Struthiomimus*).
 
 Evan, 21 Dec: use the artwork for inspiration and lookbook, lean into code visualizations. New pictures are drawn in code.
 
@@ -29,9 +33,12 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 - Hassler 2018 is cited from its abstract; the full paper was not reachable.
 - Stand-in fossil sites carry no age, so an animal can be shown millions of years from when it lived (move 2).
 
-- The twenty scenes: papers were read as abstracts and registry records, not whole. Sizes marked “about the size of its relatives” are not measured. Held back for thin evidence: Sansan. Left out of their scenes: Stegosaurus and lungfish (Dry Mesa), pareiasaur (Karoo), camel (White Sands), mammoth (La Brea).
+- The twenty scenes: papers were read as abstracts and registry records, not whole. Sizes marked “about the size of its relatives” are not measured. Held back for thin evidence: Sansan. Left out of their scenes: Stegosaurus and lungfish (Dry Mesa), camel (White Sands), mammoth (La Brea).
 
 - The creature library: papers read as abstracts or search summaries, not whole. Colours, poses and markings are imagined unless a line on the page says how we know. Several members carry one paper only (Kronosaurus, Euoplocephalus, Edmontonia). The Columbian mammoth is left out: no paper checked for its looks. A taste judge has seen the families but not the walk. The scenes’ 53 extra animals follow their kind’s build from general knowledge, with no paper checked for each.
+
+- The 39 newcomers: most sizes are “about”, from relatives. At Agate the three-toed horse, tortoise and *Blastomeryx* come from the same layer elsewhere in the county and may be a little younger. In the Pampas, *Panochthus*, *Scelidotherium* and the tinamou are not confirmed on the shore itself. Each scene’s brief says so (`newcomers`).
+- At Hell Creek one hunt must end in a kill, and which one is worked out from where everybody stands: adding or moving an animal there can lose it. The `behaviour` check says so at once.
 
 ## Working here
 - Cloud sessions reach Crossref and Zenodo only on the environment named `dino-explorer`; the Default refuses both.

@@ -266,6 +266,22 @@
      "wynd2022"
     ],
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Aetosauroides, Panphagia, Eodromaeus and Sillosuchus come from these rocks too.",
+    "status": "inferred",
+    "why": "They come from the lower part of the same rocks, where the other animals in this scene were found.",
+    "refs": [
+     "paesneto2021",
+     "yanez2021",
+     "taborda2015",
+     "martinez2009",
+     "martinez2012",
+     "martinez2011",
+     "alcober1997"
+    ],
+    "together": "same-formation"
    }
   ],
   "moment": [

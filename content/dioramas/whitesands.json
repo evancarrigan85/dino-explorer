@@ -42,7 +42,7 @@
    "zone": "bank",
    "home": [
     1.6,
-    -5.0
+    -5
    ],
    "start": 0.2,
    "says": "Long lines run beside some footprints. They may be marks from poles, pulled along to carry a load.",
@@ -56,7 +56,7 @@
    "zone": "bank",
    "home": [
     -1.2,
-    5.0
+    5
    ],
    "start": 0.6,
    "says": "A teenager or small woman walked over 1.5 km and came back, carrying a small child at least one way.",
@@ -69,12 +69,28 @@
    "len_m": 4.5,
    "zone": "bank",
    "home": [
-    -2.0,
+    -2,
     8.2
    ],
    "start": 0.3,
    "says": "A huge relative of elephants. Its kind left round footprints in the same layers as people.",
-   "tone": "#5e4632"
+   "tone": "#5e4632",
+   "groups": [
+    {
+     "at": [
+      -16.3,
+      22.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -1,
+      -35.2
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Dire wolf",
@@ -87,7 +103,23 @@
    ],
    "start": 0.5,
    "says": "A big wolf-like hunter. Dog-family tracks lie in the same layers as the footprints of people.",
-   "tone": "#8a8070"
+   "tone": "#8a8070",
+   "groups": [
+    {
+     "at": [
+      -17,
+      37.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -26.7,
+      -16.3
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Giant ground sloth",
@@ -100,7 +132,44 @@
    ],
    "start": 0.8,
    "says": "A big, heavy plant-eater that could rear up tall. Its tracks are found in this lake basin.",
-   "tone": "#7a5c3e"
+   "tone": "#7a5c3e",
+   "groups": [
+    {
+     "at": [
+      -21.9,
+      0
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -19.8,
+      -28.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -6,
+      -25.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -27.9,
+      22.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -27.8,
+      39.3
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Shore bird",
@@ -114,7 +183,93 @@
    "start": 0.2,
    "says": "Birds left tracks here as well. Nobody has said for sure which birds they were.",
    "tone": "#c9c2b0",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      -16.8,
+      -4.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -14.6,
+      22
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      1.5,
+      28.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -17.3,
+      -20.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      4.8,
+      -19.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -27.5,
+      17.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -0.1,
+      21.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      4.4,
+      -19.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -28.8,
+      -2.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      4.8,
+      -28.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -13.2,
+      -20.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      7.6,
+      6.6
+     ],
+     "n": 2
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: the footprints are real, but not one known day. How the people looked is not known.",
@@ -139,6 +294,12 @@
   "w": 420,
   "h": 420
  },
+ "reach": [
+  3.6,
+  3,
+  -0.7,
+  0
+ ],
  "open": {
   "x": 1,
   "y": 0,

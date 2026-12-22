@@ -105,6 +105,42 @@
     "Daeodon",
     "🐗",
     2
+   ],
+   "n0": [
+    "Megalictis",
+    "🦡",
+    3,
+    "Megalictis"
+   ],
+   "n1": [
+    "Three-toed horse",
+    "🐎",
+    1,
+    "Three-toed horse"
+   ],
+   "n2": [
+    "Grouse-like bird",
+    "🐦",
+    2,
+    "Grouse-like bird"
+   ],
+   "n3": [
+    "Land tortoise",
+    "🐢",
+    1,
+    "Land tortoise"
+   ],
+   "n4": [
+    "Blastomeryx",
+    "🦌",
+    1,
+    "Blastomeryx"
+   ],
+   "n5": [
+    "Little shorebird",
+    "🐦",
+    2,
+    "Little shorebird"
    ]
   },
   "links": [
@@ -125,6 +161,24 @@
     "dap",
     "likely",
     "A newborn rhino was found in the dens. Only a baby, not a grown rhino."
+   ],
+   [
+    "pla",
+    "n1",
+    "likely",
+    "Worked out from its teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n3",
+    "likely",
+    "Worked out from living tortoises. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n4",
+    "likely",
+    "Worked out from its relatives’ teeth. No meal was found with it."
    ]
   ]
  },

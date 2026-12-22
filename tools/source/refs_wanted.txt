@@ -1163,3 +1163,36 @@ hutchinson2002 | Hutchinson | 2002 | Tyrannosaurus was not a fast runner | x:beh
 macnulty2007 | MacNulty | 2007 | A Proposed Ethogram of Large-Carnivore Predatory Behavior, Exemplified by the Wolf | x:behaviours
 carbyn1987 | Carbyn | 1987 | Responses of Bison on Their Calving Grounds to Predation by Wolves in Wood Buffalo National Park | x:behaviours
 ydenberg1986 | Ydenberg | 1986 | The Economics of Fleeing from Predators | x:behaviours
+valenciano2016 | Valenciano | 2016 | Megalictis, the Bone-Crushing Giant Mustelid (Carnivora, Mustelidae, Oligobuninae) from the Early Miocene of North America | n:agate | 10.1371/journal.pone.0152430
+wetmore1930 | Wetmore | 1930 | Two Fossil Birds from the Miocene of Nebraska | n:agate | 10.2307/1363447
+peterson1906b | Peterson | 1906 | The Miocene beds of Western Nebraska and Eastern Wyoming and their vertebrate faunae | n:agate | 10.5962/p.328717
+marcus1960 | Marcus | 1960 | A census of the abundant large Pleistocene mammals from Rancho La Brea | n:labrea | 10.5962/p.226856
+meachen2012 | Meachen | 2012 | Evolution in coyotes ( Canis latrans ) in response to the megafaunal extinctions | n:labrea | 10.1073/pnas.1113788109
+stock1929 | Stock | 1929 | A Census of the Pleistocene Mammals of Rancho La Brea, Based on the Collections of the Los Angeles Museum | n:labrea | 10.2307/1374112
+bochenski2006 | Bochenski | 2006 | The extinct California Turkey, Meleagris californica, from Rancho La Brea: comparative osteology and systematics | n:labrea | 10.5962/p.214385
+goodwin2016 | Goodwin | 2016 | The early expression of squamosal horns and parietal ornamentation confirmed by new end-stage juvenile Pachycephalosaurus fossils from the Upper Cretaceous Hell Creek Formation, Montana | n:hellcreek | 10.1080/02724634.2016.1078343
+cullen2020 | Cullen | 2020 | Morphology and osteohistology of a large‐bodied caenagnathid (Theropoda, Oviraptorosauria) from the Hell Creek Formation (Montana): implications for size‐based classifications and growth reconstruction in theropods | n:hellcreek | 10.1002/spp2.1302
+tsujimura2021 | Tsujimura | 2021 | Metatarsals of a large caenagnathid cf. Anzu wyliei (Theropoda: Oviraptorosauria) from the Hell Creek Formation in South Dakota, USA1 | n:hellcreek | 10.1139/cjes-2020-0171
+pearson2002 | Pearson | 2002 | Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota | n:hellcreek | 10.1130/0-8137-2361-2.145
+holroyd2014 | Holroyd | 2014 | Temporal changes within the latest Cretaceous and early Paleogene turtle faunas of northeastern Montana | n:hellcreek | 10.1130/2014.2503(11)
+cruz2010 | Cruz | 2010 | Diagnosis and redescription of Panochthus subintermedius Castellanos (Xenarthra, Glyptodontia) from the Ensenadan (early-middle Pleistocene) of Buenos Aires (Argentina) | n:pampas | 10.1007/s12542-010-0084-7
+zamorano2013 | Zamorano | 2013 | An enigmatic and large-sized specimen of Panochthus (Glyptodontidae, “Panochthini”) from the Ensenadan (Early-Middle Pleistocene) of the Pampean region, Argentina | n:pampas | 10.7550/rmb.33819
+zamorano2021 | Zamorano | 2021 | Giants of the Pampean plains (Argentina) during Early Pleistocene (Ensenadan). The case of Panochthus (Xenarthra, Glyptodontidae): comparative descriptions | n:pampas | 10.1127/njgpa/2021/1017
+minoboilini2009 | Miño-Boilini | 2009 | The Scelidotheriinae Ameghino, 1904 (Phyllophaga, Xenarthra) from the Ensenadan–Lujanian Stage/Ages (Early Pleistocene to Early-Middle Pleistocene–Early Holocene) of Argentina | n:pampas | 10.1016/j.quaint.2009.06.016
+voglino2023 | Voglino | 2023 | Pampean megamammals in Europe: the fossil collections from Santiago Roth | n:pampas | 10.1186/s13358-023-00283-5
+brocklehurst2018 | Brocklehurst | 2018 | Accounting for differences in species frequency distributions when calculating beta diversity in the fossil record | n:karoo | 10.1111/2041-210x.13007
+botha2007b | Botha | 2007 | AN INTEGRATIVE APPROACH TO DISTINGUISHING THE LATE PERMIAN DICYNODONT SPECIES OUDENODON BAINII AND TROPIDOSTOMA MICROTREMA (THERAPSIDA: ANOMODONTIA) | n:karoo | 10.1111/j.1475-4983.2007.00697.x
+evans1987 | Evans | 1987 | The braincase of Youngina capensis (Reptilia: Diapsida; Permian) | n:karoo | 10.1127/njgpm/1987/1987/193
+benoit2024 | Benoit | 2024 | Did gorgonopsians survive the end-Permian “Great Dying”? A re-appraisal of three gorgonopsian specimens (Therapsida, Theriodontia) reported from the Triassic Lystrosaurus declivis Assemblage Zone, Karoo Basin, South Africa | n:karoo | 10.1016/j.palaeo.2024.112044
+paesneto2021 | Neto | 2021 | Skull osteology of Aetosauroides scagliai Casamiquela, 1960 (Archosauria: Aetosauria) from the Late Triassic of Brazil: New insights into the paleobiology of aetosaurs | n:ischigualasto | 10.26879/1120
+yanez2021 | Yáñez | 2021 | An enigmatic new archosauriform from the Carnian-Norian Ischigualasto Formation of Northwestern Argentina | n:ischigualasto | 10.4202/app.00806.2020
+taborda2015 | Taborda | 2015 | Intraspecific Variation in Aetosauroides scagliai Casamiquela (Archosauria: Aetosauria) from the Upper Triassic of Argentina and Brazil: An Example of Sexual Dimorphism? | n:ischigualasto | 10.5710/amgh.05.01.2015.2824
+martinez2009 | Martinez | 2009 | A Basal Sauropodomorph (Dinosauria: Saurischia) from the Ischigualasto Formation (Triassic, Carnian) and the Early Evolution of Sauropodomorpha | n:ischigualasto | 10.1371/journal.pone.0004397
+alcober1997 | Alcober | 1997 | A new poposaurid from the Upper Triassic of Argentina | n:ischigualasto | 10.1080/02724634.1997.10011001
+wings2014 | Wings | 2014 | The rarity of gastroliths in sauropod dinosaurs – a case study in the Late Jurassic Morrison Formation, western USA | n:morrison | 10.5194/fr-18-1-2015
+button2014 | Button | 2014 | Cranial biomechanics underpins high sauropod diversity in resource-poor environments | n:morrison | 10.1098/rspb.2014.2114
+boisvert2025 | Boisvert | 2025 | Census of currently known specimens of the Late Jurassic sauropod Haplocanthosaurus from the Morrison Formation, USA | n:morrison | 10.31711/giw.v12.pp1-23
+xing2023 | Xing | 2023 | A new polyglyphanodontian lizard with a complete lower temporal bar from the Upper Cretaceous of southern China | n:djadokhta | 10.1080/14772019.2023.2281494
+pol2004 | Pol | 2004 | A New Gobiosuchid Crocodyliform Taxon from the Cretaceous of Mongolia | n:djadokhta | 10.1206/0003-0082(2004)458<0001:angctf>2.0.co;2
+chiappe1998 | Chiappe | 1998 | The skull of a relative of the stem-group bird Mononykus | n:djadokhta | 10.1038/32642
+joyce2005 | Joyce | 2005 | Zangerlia ukhaachelys, New Species, a Nanhsiungchelyid Turtle from the Late Cretaceous of Ukhaa Tolgod, Mongolia | n:djadokhta | 10.1206/0003-0082(2005)481[0001:zunsan]2.0.co;2

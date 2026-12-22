@@ -258,6 +258,22 @@
      "kammerer2016"
     ],
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Pareiasaurus, Oudenodon, Youngina and Cyonosaurus lived here too.",
+    "status": "inferred",
+    "why": "Three of them are listed from farms close by, in the same zone of rock. Cyonosaurus is known from this zone, but not from a farm nearby.",
+    "refs": [
+     "brocklehurst2018",
+     "canoville2017",
+     "smithcist2020",
+     "botha2007b",
+     "evans1987",
+     "benoit2024",
+     "kammerer2023"
+    ],
+    "together": "nearby"
    }
   ],
   "moment": [

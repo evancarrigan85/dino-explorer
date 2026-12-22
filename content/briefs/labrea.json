@@ -236,6 +236,22 @@
     ],
     "look": "the bear alone, nosing at bushes, away from the crowd at the seep",
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Camels, coyotes, tiny pronghorns and turkeys were found in the tar pits too.",
+    "status": "inferred",
+    "why": "Coyotes are dated from this seep. The camel, the pronghorn and the turkey come from other pits at Rancho La Brea, so the exact years may not match.",
+    "refs": [
+     "marcus1960",
+     "holden2013",
+     "fuller2020",
+     "meachen2012",
+     "stock1929",
+     "bochenski2006",
+     "howard1930"
+    ],
+    "together": "same-site"
    }
   ],
   "moment": [

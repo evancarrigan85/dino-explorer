@@ -19644,5 +19644,554 @@
 ],
 "first": "",
 "title_expected": "The Economics of Fleeing from Predators"
+},
+"valenciano2016": {
+"doi": "10.1371/journal.pone.0152430",
+"title": "Megalictis, the Bone-Crushing Giant Mustelid (Carnivora, Mustelidae, Oligobuninae) from the Early Miocene of North America",
+"journal": "PLOS ONE",
+"year": 2016,
+"authors": [
+"Valenciano",
+"Baskin",
+"Abella",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:agate"
+],
+"first": "",
+"title_expected": "Megalictis, the Bone-Crushing Giant Mustelid (Carnivora, Mustelidae, Oligobuninae) from the Early Miocene of North America"
+},
+"wetmore1930": {
+"doi": "10.2307/1363447",
+"title": "Two Fossil Birds from the Miocene of Nebraska",
+"journal": "The Condor",
+"year": 1930,
+"authors": [
+"Wetmore"
+],
+"type": "journal-article",
+"targets": [
+"n:agate"
+],
+"first": "",
+"title_expected": "Two Fossil Birds from the Miocene of Nebraska"
+},
+"peterson1906b": {
+"doi": "10.5962/p.328717",
+"title": "The Miocene beds of Western Nebraska and Eastern Wyoming and their vertebrate faunae",
+"journal": "Annals of the Carnegie Museum",
+"year": 1906,
+"authors": [
+"Peterson"
+],
+"type": "journal-article",
+"targets": [
+"n:agate"
+],
+"first": "",
+"title_expected": "The Miocene beds of Western Nebraska and Eastern Wyoming and their vertebrate faunae"
+},
+"marcus1960": {
+"doi": "10.5962/p.226856",
+"title": "A census of the abundant large Pleistocene mammals from Rancho La Brea",
+"journal": "Contributions in science",
+"year": 1960,
+"authors": [
+"Marcus"
+],
+"type": "journal-article",
+"targets": [
+"n:labrea"
+],
+"first": "",
+"title_expected": "A census of the abundant large Pleistocene mammals from Rancho La Brea"
+},
+"meachen2012": {
+"doi": "10.1073/pnas.1113788109",
+"title": "Evolution in coyotes ( Canis latrans ) in response to the megafaunal extinctions",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2012,
+"authors": [
+"Meachen",
+"Samuels"
+],
+"type": "journal-article",
+"targets": [
+"n:labrea"
+],
+"first": "",
+"title_expected": "Evolution in coyotes ( Canis latrans ) in response to the megafaunal extinctions"
+},
+"stock1929": {
+"doi": "10.2307/1374112",
+"title": "A Census of the Pleistocene Mammals of Rancho La Brea, Based on the Collections of the Los Angeles Museum",
+"journal": "Journal of Mammalogy",
+"year": 1929,
+"authors": [
+"Stock"
+],
+"type": "journal-article",
+"targets": [
+"n:labrea"
+],
+"first": "",
+"title_expected": "A Census of the Pleistocene Mammals of Rancho La Brea, Based on the Collections of the Los Angeles Museum"
+},
+"bochenski2006": {
+"doi": "10.5962/p.214385",
+"title": "The extinct California Turkey, Meleagris californica, from Rancho La Brea: comparative osteology and systematics",
+"journal": "Contributions in science",
+"year": 2006,
+"authors": [
+"Bochenski",
+"Campbell"
+],
+"type": "journal-article",
+"targets": [
+"n:labrea"
+],
+"first": "",
+"title_expected": "The extinct California Turkey, Meleagris californica, from Rancho La Brea: comparative osteology and systematics"
+},
+"goodwin2016": {
+"doi": "10.1080/02724634.2016.1078343",
+"title": "The early expression of squamosal horns and parietal ornamentation confirmed by new end-stage juvenile Pachycephalosaurus fossils from the Upper Cretaceous Hell Creek Formation, Montana",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2016,
+"authors": [
+"Goodwin",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "The early expression of squamosal horns and parietal ornamentation confirmed by new end-stage juvenile Pachycephalosaurus fossils from the Upper Cretaceous Hell Creek Formation, Montana"
+},
+"cullen2020": {
+"doi": "10.1002/spp2.1302",
+"title": "Morphology and osteohistology of a large‐bodied caenagnathid (Theropoda, Oviraptorosauria) from the Hell Creek Formation (Montana): implications for size‐based classifications and growth reconstruction in theropods",
+"journal": "Papers in Palaeontology",
+"year": 2021,
+"authors": [
+"Cullen",
+"Simon",
+"Benner",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Morphology and osteohistology of a large‐bodied caenagnathid (Theropoda, Oviraptorosauria) from the Hell Creek Formation (Montana): implications for size‐based classifications and growth reconstruction in theropods"
+},
+"tsujimura2021": {
+"doi": "10.1139/cjes-2020-0171",
+"title": "Metatarsals of a large caenagnathid cf. Anzu wyliei (Theropoda: Oviraptorosauria) from the Hell Creek Formation in South Dakota, USA 1",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2021,
+"authors": [
+"Tsujimura",
+"Manabe",
+"Chiba",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Metatarsals of a large caenagnathid cf. Anzu wyliei (Theropoda: Oviraptorosauria) from the Hell Creek Formation in South Dakota, USA1"
+},
+"pearson2002": {
+"doi": "10.1130/0-8137-2361-2.145",
+"title": "Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota",
+"journal": "The Hell Creek Formation and the Cretaceous-Tertiary boundary in the northern Great Plains: An Integrated continental record of the end of the Cretaceous",
+"year": 2002,
+"authors": [
+"Pearson",
+"Schaefer",
+"Johnson",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota"
+},
+"holroyd2014": {
+"doi": "10.1130/2014.2503(11)",
+"title": "Temporal changes within the latest Cretaceous and early Paleogene turtle faunas of northeastern Montana",
+"journal": "Through the End of the Cretaceous in the Type Locality of the Hell Creek Formation in Montana and Adjacent Areas",
+"year": 2014,
+"authors": [
+"Holroyd",
+"Wilson",
+"Hutchison"
+],
+"type": "book-chapter",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "Temporal changes within the latest Cretaceous and early Paleogene turtle faunas of northeastern Montana"
+},
+"cruz2010": {
+"doi": "10.1007/s12542-010-0084-7",
+"title": "Diagnosis and redescription of Panochthus subintermedius Castellanos (Xenarthra, Glyptodontia) from the Ensenadan (early-middle Pleistocene) of Buenos Aires (Argentina)",
+"journal": "Paläontologische Zeitschrift",
+"year": 2011,
+"authors": [
+"Cruz",
+"Zamorano",
+"Scillato-Yané"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Diagnosis and redescription of Panochthus subintermedius Castellanos (Xenarthra, Glyptodontia) from the Ensenadan (early-middle Pleistocene) of Buenos Aires (Argentina)"
+},
+"zamorano2013": {
+"doi": "10.7550/rmb.33819",
+"title": "An enigmatic and large-sized specimen of Panochthus (Glyptodontidae, “Panochthini”) from the Ensenadan (Early-Middle Pleistocene) of the Pampean region, Argentina",
+"journal": "Revista Mexicana de Biodiversidad",
+"year": 2013,
+"authors": [
+"Zamorano",
+"Scillato-Yané",
+"Zurita"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "An enigmatic and large-sized specimen of Panochthus (Glyptodontidae, “Panochthini”) from the Ensenadan (Early-Middle Pleistocene) of the Pampean region, Argentina"
+},
+"zamorano2021": {
+"doi": "10.1127/njgpa/2021/1017",
+"title": "Giants of the Pampean plains (Argentina) during Early Pleistocene (Ensenadan). The case of Panochthus (Xenarthra, Glyptodontidae): comparative descriptions",
+"journal": "Neues Jahrbuch für Geologie und Paläontologie - Abhandlungen",
+"year": 2021,
+"authors": [
+"Zamorano",
+"Soibelzon",
+"Tonni"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Giants of the Pampean plains (Argentina) during Early Pleistocene (Ensenadan). The case of Panochthus (Xenarthra, Glyptodontidae): comparative descriptions"
+},
+"minoboilini2009": {
+"doi": "10.1016/j.quaint.2009.06.016",
+"title": "The Scelidotheriinae Ameghino, 1904 (Phyllophaga, Xenarthra) from the Ensenadan–Lujanian Stage/Ages (Early Pleistocene to Early-Middle Pleistocene–Early Holocene) of Argentina",
+"journal": "Quaternary International",
+"year": 2009,
+"authors": [
+"Miño-Boilini",
+"Carlini"
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "The Scelidotheriinae Ameghino, 1904 (Phyllophaga, Xenarthra) from the Ensenadan–Lujanian Stage/Ages (Early Pleistocene to Early-Middle Pleistocene–Early Holocene) of Argentina"
+},
+"voglino2023": {
+"doi": "10.1186/s13358-023-00283-5",
+"title": "Pampean megamammals in Europe: the fossil collections from Santiago Roth",
+"journal": "Swiss Journal of Palaeontology",
+"year": 2023,
+"authors": [
+"Voglino",
+"Carrillo-Briceño",
+"Furrer",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pampas"
+],
+"first": "",
+"title_expected": "Pampean megamammals in Europe: the fossil collections from Santiago Roth"
+},
+"brocklehurst2018": {
+"doi": "10.1111/2041-210x.13007",
+"title": "Accounting for differences in species frequency distributions when calculating beta diversity in the fossil record",
+"journal": "Methods in Ecology and Evolution",
+"year": 2018,
+"authors": [
+"Brocklehurst",
+"Day",
+"Fröbisch"
+],
+"type": "journal-article",
+"targets": [
+"n:karoo"
+],
+"first": "",
+"title_expected": "Accounting for differences in species frequency distributions when calculating beta diversity in the fossil record"
+},
+"botha2007b": {
+"doi": "10.1111/j.1475-4983.2007.00697.x",
+"title": "An Integrative Approach to Distinguishing the Late Permian Dicynodont Species Oudenodon Bainii and Tropidostoma Microtrema (therapsida: Anomodontia)",
+"journal": "Palaeontology",
+"year": 2007,
+"authors": [
+"BOTHA",
+"ANGIELCZYK"
+],
+"type": "journal-article",
+"targets": [
+"n:karoo"
+],
+"first": "",
+"title_expected": "AN INTEGRATIVE APPROACH TO DISTINGUISHING THE LATE PERMIAN DICYNODONT SPECIES OUDENODON BAINII AND TROPIDOSTOMA MICROTREMA (THERAPSIDA: ANOMODONTIA)"
+},
+"evans1987": {
+"doi": "10.1127/njgpm/1987/1987/193",
+"title": "The braincase of Youngina capensis (Reptilia: Diapsida; Permian)",
+"journal": "Neues Jahrbuch für Geologie und Paläontologie - Monatshefte",
+"year": 1987,
+"authors": [
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:karoo"
+],
+"first": "",
+"title_expected": "The braincase of Youngina capensis (Reptilia: Diapsida; Permian)"
+},
+"benoit2024": {
+"doi": "10.1016/j.palaeo.2024.112044",
+"title": "Did gorgonopsians survive the end-Permian “Great Dying”? A re-appraisal of three gorgonopsian specimens (Therapsida, Theriodontia) reported from the Triassic Lystrosaurus declivis Assemblage Zone, Karoo Basin, South Africa",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2024,
+"authors": [
+"Benoit",
+"Kammerer",
+"Dollman",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:karoo"
+],
+"first": "",
+"title_expected": "Did gorgonopsians survive the end-Permian “Great Dying”? A re-appraisal of three gorgonopsian specimens (Therapsida, Theriodontia) reported from the Triassic Lystrosaurus declivis Assemblage Zone, Karoo Basin, South Africa"
+},
+"paesneto2021": {
+"doi": "10.26879/1120",
+"title": "Skull osteology of Aetosauroides scagliai Casamiquela, 1960 (Archosauria: Aetosauria) from the Late Triassic of Brazil: New insights into the paleobiology of aetosaurs",
+"journal": "Palaeontologia Electronica",
+"year": 2021,
+"authors": [
+"Paes Neto",
+"Desojo",
+"Brust",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:ischigualasto"
+],
+"first": "",
+"title_expected": "Skull osteology of Aetosauroides scagliai Casamiquela, 1960 (Archosauria: Aetosauria) from the Late Triassic of Brazil: New insights into the paleobiology of aetosaurs"
+},
+"yanez2021": {
+"doi": "10.4202/app.00806.2020",
+"title": "An enigmatic new archosauriform from the Carnian-Norian Ischigualasto Formation of Northwestern Argentina",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2021,
+"authors": [
+"Yáñez",
+"Pol",
+"Leardi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:ischigualasto"
+],
+"first": "",
+"title_expected": "An enigmatic new archosauriform from the Carnian-Norian Ischigualasto Formation of Northwestern Argentina"
+},
+"taborda2015": {
+"doi": "10.5710/amgh.05.01.2015.2824",
+"title": "Intraspecific Variation in Aetosauroides scagliai Casamiquela (Archosauria: Aetosauria) from the Upper Triassic of Argentina and Brazil: An Example of Sexual Dimorphism?",
+"journal": "Ameghiniana",
+"year": 2015,
+"authors": [
+"Taborda",
+"Heckert",
+"Desojo"
+],
+"type": "journal-article",
+"targets": [
+"n:ischigualasto"
+],
+"first": "",
+"title_expected": "Intraspecific Variation in Aetosauroides scagliai Casamiquela (Archosauria: Aetosauria) from the Upper Triassic of Argentina and Brazil: An Example of Sexual Dimorphism?"
+},
+"martinez2009": {
+"doi": "10.1371/journal.pone.0004397",
+"title": "A Basal Sauropodomorph (Dinosauria: Saurischia) from the Ischigualasto Formation (Triassic, Carnian) and the Early Evolution of Sauropodomorpha",
+"journal": "PLoS ONE",
+"year": 2009,
+"authors": [
+"Martinez",
+"Alcober"
+],
+"type": "journal-article",
+"targets": [
+"n:ischigualasto"
+],
+"first": "",
+"title_expected": "A Basal Sauropodomorph (Dinosauria: Saurischia) from the Ischigualasto Formation (Triassic, Carnian) and the Early Evolution of Sauropodomorpha"
+},
+"alcober1997": {
+"doi": "10.1080/02724634.1997.10011001",
+"title": "A new poposaurid from the Upper Triassic of Argentina",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 1997,
+"authors": [
+"Alcober",
+"Parrish"
+],
+"type": "journal-article",
+"targets": [
+"n:ischigualasto"
+],
+"first": "",
+"title_expected": "A new poposaurid from the Upper Triassic of Argentina"
+},
+"wings2014": {
+"doi": "10.5194/fr-18-1-2015",
+"title": "The rarity of gastroliths in sauropod dinosaurs – a case study in the Late Jurassic Morrison Formation, western USA",
+"journal": "Fossil Record",
+"year": 2014,
+"authors": [
+"Wings"
+],
+"type": "journal-article",
+"targets": [
+"n:morrison"
+],
+"first": "",
+"title_expected": "The rarity of gastroliths in sauropod dinosaurs – a case study in the Late Jurassic Morrison Formation, western USA"
+},
+"button2014": {
+"doi": "10.1098/rspb.2014.2114",
+"title": "Cranial biomechanics underpins high sauropod diversity in resource-poor environments",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2014,
+"authors": [
+"Button",
+"Rayfield",
+"Barrett"
+],
+"type": "journal-article",
+"targets": [
+"n:morrison"
+],
+"first": "",
+"title_expected": "Cranial biomechanics underpins high sauropod diversity in resource-poor environments"
+},
+"boisvert2025": {
+"doi": "10.31711/giw.v12.pp1-23",
+"title": "Census of currently known specimens of the Late Jurassic sauropod Haplocanthosaurus from the Morrison Formation, USA",
+"journal": "Geology of the Intermountain West",
+"year": 2025,
+"authors": [
+"Boisvert",
+"Bivens",
+"Curtice",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:morrison"
+],
+"first": "",
+"title_expected": "Census of currently known specimens of the Late Jurassic sauropod Haplocanthosaurus from the Morrison Formation, USA"
+},
+"xing2023": {
+"doi": "10.1080/14772019.2023.2281494",
+"title": "A new polyglyphanodontian lizard with a complete lower temporal bar from the Upper Cretaceous of southern China",
+"journal": "Journal of Systematic Palaeontology",
+"year": 2023,
+"authors": [
+"Xing",
+"Niu",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A new polyglyphanodontian lizard with a complete lower temporal bar from the Upper Cretaceous of southern China"
+},
+"pol2004": {
+"doi": "10.1206/0003-0082(2004)458<0001:angctf>2.0.co;2",
+"title": "A New Gobiosuchid Crocodyliform Taxon from the Cretaceous of Mongolia",
+"journal": "American Museum Novitates",
+"year": 2004,
+"authors": [
+"POL",
+"NORELL"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "A New Gobiosuchid Crocodyliform Taxon from the Cretaceous of Mongolia"
+},
+"chiappe1998": {
+"doi": "10.1038/32642",
+"title": "The skull of a relative of the stem-group bird Mononykus",
+"journal": "Nature",
+"year": 1998,
+"authors": [
+"Chiappe",
+"Norell",
+"Clark"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "The skull of a relative of the stem-group bird Mononykus"
+},
+"joyce2005": {
+"doi": "10.1206/0003-0082(2005)481[0001:zunsan]2.0.co;2",
+"title": "Zangerlia ukhaachelys, New Species, a Nanhsiungchelyid Turtle from the Late Cretaceous of Ukhaa Tolgod, Mongolia",
+"journal": "American Museum Novitates",
+"year": 2005,
+"authors": [
+"JOYCE",
+"NORELL"
+],
+"type": "journal-article",
+"targets": [
+"n:djadokhta"
+],
+"first": "",
+"title_expected": "Zangerlia ukhaachelys, New Species, a Nanhsiungchelyid Turtle from the Late Cretaceous of Ukhaa Tolgod, Mongolia"
 }
 }

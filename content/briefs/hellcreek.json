@@ -284,6 +284,24 @@
      "henderson2008"
     ],
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Pachycephalosaurus, Anzu, Acheroraptor, Didelphodon and Basilemys lived in this land too.",
+    "status": "inferred",
+    "why": "All five come from the same rocks, the Hell Creek Formation, but not from one place or one day.",
+    "refs": [
+     "goodwin2016",
+     "horner2011",
+     "lamanna2014",
+     "cullen2020",
+     "tsujimura2021",
+     "evans2013b",
+     "wilson2016",
+     "pearson2002",
+     "holroyd2014"
+    ],
+    "together": "same-formation"
    }
   ],
   "moment": [

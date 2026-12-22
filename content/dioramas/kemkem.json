@@ -11,6 +11,10 @@
   "w": 480,
   "h": 480
  },
+ "reach": [
+  4.2,
+  2.4
+ ],
  "open": {
   "x": 38,
   "y": -9,
@@ -254,7 +258,7 @@
      30.6,
      -27.3,
      9,
-     2.0
+     2
     ]
    ]
   },
@@ -282,7 +286,7 @@
      1.8
     ],
     [
-     68.0,
+     68,
      -17.1
     ],
     [
@@ -342,7 +346,7 @@
     ],
     [
      35.1,
-     -42.0
+     -42
     ]
    ],
    "width_m": [
@@ -363,7 +367,7 @@
    "surface": "rock",
    "outline": [
     [
-     47.0,
+     47,
      -1.5
     ],
     [
@@ -421,7 +425,7 @@
     ],
     [
      63.4,
-     -19.0
+     -19
     ],
     [
      53.4,
@@ -456,7 +460,7 @@
     ],
     [
      63.4,
-     4.0,
+     4,
      2.1
     ]
    ]
@@ -549,7 +553,16 @@
     ],
     "coat": "blotch"
    },
-   "tone": "#a5653f"
+   "tone": "#a5653f",
+   "groups": [
+    {
+     "at": [
+      64,
+      82
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Deltadromeus",
@@ -576,8 +589,8 @@
    "len_m": 9,
    "zone": "bank",
    "home": [
-    150,
-    -150
+    102.5,
+    52.9
    ],
    "says": "A mid- to large-sized meat-eater; its name is not known.",
    "look": {
@@ -613,7 +626,44 @@
     ],
     "coat": "dapple"
    },
-   "tone": "#8f9a8e"
+   "tone": "#8f9a8e",
+   "groups": [
+    {
+     "at": [
+      68.3,
+      -76.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      102.8,
+      -4.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      102.6,
+      -49.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      106.6,
+      -112.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      150.5,
+      -36.4
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "side-necked turtles",
@@ -625,7 +675,16 @@
     18
    ],
    "says": "Side-necked turtles on a sandbank.",
-   "n": 5
+   "n": 5,
+   "groups": [
+    {
+     "at": [
+      -39.1,
+      -36.2
+     ],
+     "n": 3
+    }
+   ]
   },
   {
    "name": "Elosuchus",
@@ -633,8 +692,8 @@
    "len_m": 7.7,
    "zone": "water",
    "home": [
-    -74,
-    -84
+    -90,
+    -32
    ],
    "says": "A big, long-snouted, fish-eating relative of crocodiles."
   },
@@ -649,7 +708,16 @@
    ],
    "start": 0.8,
    "says": "A large sawfish-like ray: its teeth are the commonest fossil here.",
-   "n": 4
+   "n": 4,
+   "groups": [
+    {
+     "at": [
+      -4.7,
+      94.7
+     ],
+     "n": 3
+    }
+   ]
   },
   {
    "name": "Axelrodichthys",
@@ -657,11 +725,11 @@
    "len_m": 4,
    "zone": "water",
    "home": [
-    -62,
-    150
+    16.9,
+    -50.4
    ],
    "says": "A giant coelacanth.",
-   "n": 2
+   "n": 3
   },
   {
    "name": "Neoceratodus",
@@ -669,11 +737,20 @@
    "len_m": 1.3,
    "zone": "water",
    "home": [
-    -8,
-    -124
+    23.9,
+    -99.5
    ],
    "says": "A lungfish.",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      77.1,
+      32.2
+     ],
+     "n": 2
+    }
+   ]
   },
   {
    "name": "Obaichthys",
@@ -685,7 +762,16 @@
     22
    ],
    "says": "A gar.",
-   "n": 4
+   "n": 4,
+   "groups": [
+    {
+     "at": [
+      14.7,
+      54.2
+     ],
+     "n": 3
+    }
+   ]
   },
   {
    "name": "Alanqa",
@@ -707,8 +793,8 @@
    "len_m": 4,
    "zone": "air",
    "home": [
-    -104,
-    -118
+    -50,
+    60
    ],
    "says": "A big pterosaur, known from its snout.",
    "len_is": "wingspan",
@@ -759,7 +845,7 @@
    "wind": 0.95,
    "dust": 0.12,
    "cloud": 0.8,
-   "flood": 0.0
+   "flood": 0
   },
   {
    "at": 92,
@@ -775,7 +861,7 @@
    "at": 124,
    "say": "The storm passes. Low gold light on wet sand.",
    "from": "light",
-   "sun": 0.0,
+   "sun": 0,
    "wind": 0.15,
    "cloud": 0.18,
    "mist": 0.25,

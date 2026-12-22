@@ -176,6 +176,66 @@
    "note": "a small, short-snouted relative of crocodiles",
    "found_at": "Bayan Zag (the first skull) and Ukhaa Tolgod",
    "outline": "Saltwater Crocodile"
+  },
+  {
+   "name": "Gilmoreteius",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big, plant-eating lizard with many-pointed teeth"
+  },
+  {
+   "name": "Gobiosuchus",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small, long-legged crocodile cousin that lived entirely on land, covered in armour"
+  },
+  {
+   "name": "A one-clawed dinosaur",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.7
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a little, long-legged, feathered dinosaur with one big claw on each hand"
+  },
+  {
+   "name": "A turtle",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.35,
+   "sz": {
+    "k": "about",
+    "a": 0.35
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a turtle that lived where pools stood between the dunes"
   }
  ]
 }

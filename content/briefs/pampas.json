@@ -245,6 +245,22 @@
      "picasso2009"
     ],
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Peccaries, armadillos, a long-headed sloth, a club-tailed glyptodont and a ground bird lived on this plain.",
+    "status": "inferred",
+    "why": "The peccary and the armadillo come from this very shore. The other three come from rocks of the same age elsewhere on the plain.",
+    "refs": [
+     "soibelzon2008",
+     "cruz2010",
+     "zamorano2013",
+     "zamorano2021",
+     "minoboilini2009",
+     "voglino2023",
+     "picasso2009"
+    ],
+    "together": "same-interval"
    }
   ],
   "moment": [

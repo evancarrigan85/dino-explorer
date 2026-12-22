@@ -53,10 +53,10 @@
    "name": "Moropus",
    "zone": "bank",
    "lives_why": "Many skeletons lay close together at the water. Dry weather may have drawn them there, so this does not prove they lived as a herd.",
-   "len": 3.0,
+   "len": 3,
    "sz": {
     "k": "about",
-    "a": 3.0
+    "a": 3
    },
    "basis": {
     "k": "relatives",
@@ -85,10 +85,10 @@
    "name": "Daeodon",
    "zone": "bank",
    "lives_why": "No paper read shows a group.",
-   "len": 3.0,
+   "len": 3,
    "sz": {
     "k": "about",
-    "a": 3.0
+    "a": 3
    },
    "basis": {
     "k": "relatives",
@@ -101,10 +101,10 @@
    "name": "Oreodont",
    "zone": "bank",
    "lives_why": "Drawn as a small group. That is a guess. On the plain their bones lie scattered, one here and one there.",
-   "len": 1.0,
+   "len": 1,
    "sz": {
     "k": "about",
-    "a": 1.0
+    "a": 1
    },
    "basis": {
     "k": "relatives",
@@ -116,10 +116,10 @@
    "name": "Early camel",
    "zone": "bank",
    "lives_why": "Drawn as a small group. That is a guess. On the plain their bones lie scattered.",
-   "len": 2.0,
+   "len": 2,
    "sz": {
     "k": "about",
-    "a": 2.0
+    "a": 2
    },
    "basis": {
     "k": "relatives",
@@ -127,6 +127,96 @@
    },
    "note": "a slim early camel; no hump is known",
    "outline": "Poebrotherium"
+  },
+  {
+   "name": "Megalictis",
+   "zone": "bank",
+   "lives_why": "No group is known. Its big living cousins mostly live alone.",
+   "len": 1.4,
+   "sz": {
+    "k": "about",
+    "a": 1.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a giant cousin of the wolverine, with jaws strong enough to crack bone"
+  },
+  {
+   "name": "Three-toed horse",
+   "zone": "bank",
+   "lives_why": "No herd is known from here. The small group is a guess.",
+   "len": 1.3,
+   "sz": {
+    "k": "about",
+    "a": 1.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a pony-sized horse with three toes on each foot"
+  },
+  {
+   "name": "Grouse-like bird",
+   "zone": "bank",
+   "lives_why": "Nothing is known about how it lived. Drawing two is a guess.",
+   "len": 0.33,
+   "sz": {
+    "k": "about",
+    "a": 0.33
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a plump ground bird, bigger than a quail and smaller than a grouse"
+  },
+  {
+   "name": "Land tortoise",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.5,
+   "sz": {
+    "k": "about",
+    "a": 0.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a tortoise with a high shell, plodding over the open plain"
+  },
+  {
+   "name": "Blastomeryx",
+   "zone": "bank",
+   "lives_why": "Nothing is known from here. Little deer like this often live alone or in twos.",
+   "len": 0.8,
+   "sz": {
+    "k": "about",
+    "a": 0.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small, hornless animal a bit like a little deer"
+  },
+  {
+   "name": "Little shorebird",
+   "zone": "bank",
+   "lives_why": "Nothing is known about how it lived. Drawing two is a guess.",
+   "len": 0.15,
+   "sz": {
+    "k": "about",
+    "a": 0.15
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a tiny wading bird whose leg bone was found in the great bone quarry"
   }
  ]
 }

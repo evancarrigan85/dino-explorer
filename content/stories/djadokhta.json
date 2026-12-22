@@ -121,6 +121,30 @@
     "Shamosuchus",
     "🐊",
     2
+   ],
+   "n0": [
+    "Gilmoreteius",
+    "🦎",
+    1,
+    "Gilmoreteius"
+   ],
+   "n1": [
+    "Gobiosuchus",
+    "🐊",
+    2,
+    "Gobiosuchus"
+   ],
+   "n2": [
+    "A one-clawed dinosaur",
+    "🪶",
+    2,
+    "A one-clawed dinosaur"
+   ],
+   "n3": [
+    "A turtle",
+    "🐢",
+    1,
+    "A turtle"
    ]
   },
   "links": [
@@ -153,6 +177,12 @@
     "est",
     "likely",
     "Grooved, venom-carrying teeth suit biting live prey. The kind of prey is a guess."
+   ],
+   [
+    "pla",
+    "n0",
+    "likely",
+    "Worked out from its many-pointed teeth. No meal was found with it."
    ]
   ]
  },

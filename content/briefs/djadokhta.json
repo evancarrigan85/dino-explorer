@@ -267,6 +267,20 @@
      "dingus2008"
     ],
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "A plant-eating lizard, a small armoured crocodile cousin, a one-clawed dinosaur and turtles are known from Bayan Zag.",
+    "status": "inferred",
+    "why": "A paper on the site lists these groups from the same red rocks. For the last two it gives no sure kind.",
+    "refs": [
+     "gao2000",
+     "xing2023",
+     "pol2004",
+     "chiappe1998",
+     "joyce2005"
+    ],
+    "together": "same-site"
    }
   ],
   "moment": [

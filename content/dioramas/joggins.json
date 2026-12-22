@@ -13,8 +13,8 @@
    "len_m": 0.11,
    "zone": "air",
    "home": [
-    5.0,
-    1.0
+    5,
+    1
    ],
    "start": 0.1,
    "says": "A slim flying insect from an extinct group, not a dragonfly. Its wing was found in these rocks.",
@@ -33,7 +33,51 @@
    "start": 0.2,
    "says": "A lizard-shaped animal as long as a ruler or less. Its bones were found inside hollow tree stumps here.",
    "tone": "#8a7a4a",
-   "n": 2
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      -3.2,
+      -27.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      18.8,
+      -0.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      10.3,
+      -33.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      22.6,
+      -21.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      0,
+      20.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -23.5,
+      -4.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Dendrerpeton",
@@ -46,7 +90,58 @@
    ],
    "start": 0.2,
    "says": "A broad-headed early amphibian. It was one of the first animals found in a hollow tree here, in 1852.",
-   "tone": "#7a7a50"
+   "tone": "#7a7a50",
+   "groups": [
+    {
+     "at": [
+      14.8,
+      -19.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      16.2,
+      11.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -5.3,
+      19.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      16.6,
+      -5.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -1.8,
+      -24.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      8,
+      -8.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      23.5,
+      -15.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Dendropupa",
@@ -60,7 +155,23 @@
    "start": 0.2,
    "says": "A land snail smaller than a fingernail. Its shells lie inside hollow trees with animal bones.",
    "tone": "#c9b58a",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      6.4,
+      21.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      4.8,
+      -24.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Xyloiulus",
@@ -74,7 +185,23 @@
    "start": 0.2,
    "says": "A finger-long millipede. Its fossils come from the hollow trees here.",
    "tone": "#8a4a34",
-   "n": 2
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      24.2,
+      16.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -8.3,
+      -35.3
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Arthropleura",
@@ -87,7 +214,79 @@
    ],
    "start": 0.3,
    "says": "A giant many-legged animal. Here it left wide tracks across a muddy river bed.",
-   "tone": "#a8482c"
+   "tone": "#a8482c",
+   "groups": [
+    {
+     "at": [
+      13.6,
+      -17.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      6.1,
+      11.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      21.3,
+      -2.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      15.7,
+      15.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      14.5,
+      -26.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -1.1,
+      25.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      8.8,
+      -17.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      25.6,
+      27.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      26.1,
+      -16.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      25.7,
+      -36.7
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Calligenethlon",
@@ -100,7 +299,79 @@
    ],
    "start": 0.5,
    "says": "A large-headed, short-legged hunter with sharp cone-shaped teeth. Skeletons were found here.",
-   "tone": "#5f6b4a"
+   "tone": "#5f6b4a",
+   "groups": [
+    {
+     "at": [
+      16.2,
+      6.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      19.9,
+      -20.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      8.7,
+      19.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      0.7,
+      -17
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -6.6,
+      23.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      17.3,
+      21.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      23.6,
+      9.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      12.6,
+      1.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      17.5,
+      -17.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      26.8,
+      -3.5
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Strepsodus",
@@ -109,7 +380,7 @@
    "zone": "water",
    "home": [
     -6.4,
-    -5.0
+    -5
    ],
    "start": 0.2,
    "says": "A big fish with fleshy fins and curved fangs. Its teeth and scales were found here.",
@@ -118,6 +389,22 @@
     4,
     0.8,
     65
+   ],
+   "groups": [
+    {
+     "at": [
+      -18.8,
+      8.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -16.8,
+      -27.4
+     ],
+     "n": 1
+    }
    ]
   },
   {
@@ -126,8 +413,8 @@
    "len_m": 2,
    "zone": "water",
    "home": [
-    -8.0,
-    4.0
+    -8,
+    4
    ],
    "start": 0.6,
    "says": "An eel-shaped shark with a long spine behind its head. Spines were found here.",
@@ -136,6 +423,22 @@
     4,
     1,
     100
+   ],
+   "groups": [
+    {
+     "at": [
+      -16.5,
+      -14.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -14.9,
+      20
+     ],
+     "n": 1
+    }
    ]
   },
   {
@@ -144,13 +447,151 @@
    "len_m": 0.03,
    "zone": "water",
    "home": [
-    -4.0,
-    3.0
+    -4,
+    3
    ],
    "start": 0.2,
    "says": "A small horseshoe crab. It left curved digging marks in the mud, some only 7 mm wide.",
    "tone": "#7a6a48",
-   "n": 2
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      -12.4,
+      -13.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -13.4,
+      -2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -7.8,
+      -20.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -21.3,
+      17.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -8.4,
+      14.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -24.7,
+      -21.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -21.4,
+      21.9
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "A giant embolomere",
+   "plan": "croc",
+   "len_m": 2,
+   "zone": "water",
+   "home": [
+    -14,
+    -1.9
+   ],
+   "start": 0.26,
+   "says": "A long, low water hunter, bigger than any other four-legged animal here.",
+   "tone": "#4a4438",
+   "groups": [
+    {
+     "at": [
+      -20.4,
+      26.9
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Steenerpeton",
+   "plan": "sauropod",
+   "len_m": 0.15,
+   "zone": "bank",
+   "home": [
+    9.8,
+    -4.3
+   ],
+   "start": 0.32,
+   "says": "A small, scaly, lizard-shaped animal that may have been a burrower.",
+   "tone": "#80705a",
+   "groups": [
+    {
+     "at": [
+      -7.6,
+      -36.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -23.2,
+      -7.9
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Protoclepsydrops",
+   "plan": "sauropod",
+   "len_m": 0.3,
+   "zone": "bank",
+   "home": [
+    10.3,
+    -5.5
+   ],
+   "start": 0.18,
+   "says": "A lizard-shaped animal, perhaps an early cousin of the family that led to mammals.",
+   "tone": "#a4623c",
+   "groups": [
+    {
+     "at": [
+      16.4,
+      25
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      26.4,
+      -28.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -24.2,
+      -14.8
+     ],
+     "n": 1
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",

@@ -182,13 +182,18 @@ export const stands = (p: Plan) => p.kind === 'walk' || p.kind === 'wade';
 // way (Evan, 22 Dec 2026: “It can't be like a cardboard cutout floating around”). It is handed on as a picture facing left, as the outlines are.
 // Finished poses are kept and shared, so a herd costs little: 24 to a stride, and a quiet six seconds of standing, there and back, each animal at its own
 // place in it. The least lately used go first once they fill about 16 million pixels. One seen large is drawn afresh.
+// While the clock runs, new poses may take only so much of each picture's time (`hurry`, milliseconds; paint sets it): past that an animal keeps the pose it had
+// a moment ago and gets its new one in the next picture. A picture asked for at an exact moment always has every pose.
+export const hurry = { left: Infinity }; const LAST = new Map<string, Cut>();
 const POSED = new Map<string, Cut>(), KEEP = 16e6, BIG = 330; let kept = 0; const big0 = (px: number) => px > BIG, mkCanvas = () => document.createElement('canvas');
 export function posed(name: string, who: number, px: number, phase: number, go: number, t: number, busy?: { feed?: number; alert?: number; flick?: number; act?: string | null; lie?: number; brace?: number; run?: number; gape?: number; hurt?: number; nose?: number }): Cut | null { const s = drawnAs(name); if (!s) return null;
   const st = big0(px) ? 12 : 5, fd = busy && !go ? Math.round((busy.feed || 0) * st) / st : 0, al = busy && !go ? Math.round((busy.alert || 0) * st) / st : 0, fl = busy ? Math.round((busy.flick || 0) * 12) / 12 : 0, q8 = (v?: number) => Math.round((v || 0) * st * (big0(px) ? 2 : 1)) / st / (big0(px) ? 2 : 1), ly = busy ? q8(busy.lie) : 0, br = busy ? q8(busy.brace) : 0, rn = busy ? q8(busy.run) : 0, gp = busy ? q8(busy.gape) : 0, hu = busy?.hurt ? Math.ceil(busy.hurt * 2) / 2 : 0, no = busy && !go ? q8(busy.nose) : 0, doing = busy ? [fd, al, fl, busy.act === 'browse', ly, br, rn, gp, hu, no].join('/') : '', hi = fd && s.plan === 'theropod' ? (s.tail ?? 0.52) * 0.75 : fl || al ? 0.06 : 0;
   const S = Math.min(640, Math.max(24, Math.ceil(px / 12) * 12)), big = S > BIG, g4 = Math.round(go * 4) / 4, turns = big ? 64 : 24, ph = g4 ? (((Math.round(phase * turns) % turns) + turns) % turns) / turns : 0, rate = big ? 20 : 4, half = big ? 10 : 6;
   const at = (t + who * 3.7) % (2 * half), T = g4 === 1 && !big ? 1.3 : Math.round((at > half ? 2 * half - at : at) * rate) / rate, sheet = s.id + ':' + s.len, id = big ? 'big:' + name + ':' + who : [sheet, S, ph, g4, g4 && !big ? 1.3 : T, doing].join();
-  let c = POSED.get(id); if (c && !big) { POSED.delete(id); POSED.set(id, c); return c; }
+  let c = POSED.get(id); if (c && !big) { POSED.delete(id); POSED.set(id, c); LAST.set(name + ':' + who, c); return c; }
   const R = reach(s), w = Math.ceil((R.f + R.b) * S * 1.06) + 6, h = Math.ceil((R.up * 1.12 + hi) * S) + 8; if (c && c.body.dataset.key === [S, ph, g4, T, doing].join()) return c;
+  const mine = name + ':' + who, was = LAST.get(mine); if (hurry.left <= 0 && was && was.x1 - was.x0 + 1 === S) return was;
+  const began = performance.now();
   if (!c) { const body = mkCanvas(), dark = mkCanvas(); c = { w, h, x0: 0, x1: 0, y0: 0, y1: 0, body, dark, legs: [], trunk: null, posed: [body, dark] }; } else { kept -= c.w * c.h * 1.25; c.w = w; c.h = h; }
   c.body.dataset.key = [S, ph, g4, T, doing].join(); c.body.width = w; c.body.height = h; c.dark.width = Math.ceil(w / 2); c.dark.height = Math.ceil(h / 2);
   const foot = h - 4, mid = (R.f - R.b) / 2 * S, g = c.body.getContext('2d')!; g.setTransform(-1, 0, 0, 1, w, 0); drawAt(g, s, w / 2 - mid, foot, S, { t: g4 && !big ? 1.3 : T, still: false, go: g4, phase: ph, dist: ph * strideOf(s), nest: 9, small: true, ...(busy ? { feed: fd, alert: al, flick: fl, high: busy.act === 'browse', lie: ly, brace: br, run: rn, gape: gp, hurt: hu, nose: no } : {}) });
@@ -196,7 +201,7 @@ export function posed(name: string, who: number, px: number, phase: number, go: 
   const d = c.dark.getContext('2d')!; d.drawImage(c.body, 0, 0, w / 2, h / 2); d.globalCompositeOperation = 'source-in'; d.fillStyle = '#1c1e2a'; d.fillRect(0, 0, w, h);   // (its shadow's picture, at half the size)
   c.w = w; c.h = h; c.x0 = Math.round((w - S) / 2); c.x1 = c.x0 + S - 1; c.y1 = foot - 1; c.y0 = Math.max(0, Math.round(foot - R.up * S)); POSED.set(id, c); kept += w * h * 1.25;
   for (const [k, q] of POSED) { if (kept <= KEEP) break; if (k === id) continue; POSED.delete(k); kept -= q.w * q.h * 1.25; }
-  return c; }
+  LAST.set(mine, c); hurry.left -= performance.now() - began; return c; }
 /** the room a drawn animal takes, for where it is seen and tapped (a thousand units to its length) */
 export const boxOf = (name: string): Cut | null => { const s = drawnAs(name); return s ? { x0: 0, x1: 999, y0: 0, y1: reach(s).up * 1000 } as Cut : null; };
 export const cutOf = (c: { name?: string; sil?: string | null; plan?: string; zone: string }): Cut | null => (isCut(c) && c.sil && CUTS.get(c.sil)) || null;

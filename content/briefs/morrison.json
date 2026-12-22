@@ -253,6 +253,21 @@
     ],
     "picture": "if shown at all: a few pale bones on a sandbar. No wounds, no feeding close-up",
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Four more kinds of long-neck are named from the bone bed at Dry Mesa.",
+    "status": "inferred",
+    "why": "Their bones were washed together by a river. They shared a river and an age, not one day. The brachiosaur’s exact kind is argued about.",
+    "refs": [
+     "wings2014",
+     "boisvert2024",
+     "fiorillo1998",
+     "button2014",
+     "boisvert2025",
+     "taylor2009"
+    ],
+    "together": "same-bed"
    }
   ],
   "moment": [

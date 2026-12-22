@@ -385,6 +385,20 @@
      "zaton2014"
     ],
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Three more four-legged animals are known from these cliffs, each from very few bones.",
+    "status": "inferred",
+    "why": "They come from the same set of rocks. That they shared this one patch of forest is worked out, not seen.",
+    "refs": [
+     "adams2026",
+     "falconlang2004",
+     "mann2020",
+     "reisz2025",
+     "reisz1996"
+    ],
+    "together": "same-formation"
    }
   ],
   "moment": [

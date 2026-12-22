@@ -19,7 +19,30 @@
    "start": 0.2,
    "says": "Protoceratops, a beaked plant-eater with a bony frill. Its bones are extremely common at the Flaming Cliffs.",
    "n": 4,
-   "tone": "#b98a5c"
+   "tone": "#b98a5c",
+   "groups": [
+    {
+     "at": [
+      -17.2,
+      14.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      0.1,
+      25.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      27,
+      7.9
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Velociraptor",
@@ -32,7 +55,16 @@
    ],
    "start": 0.45,
    "says": "Velociraptor, a feathered hunter. The first one ever named was a skull and a claw from the Flaming Cliffs.",
-   "tone": "#8f7a68"
+   "tone": "#8f7a68",
+   "groups": [
+    {
+     "at": [
+      -15,
+      -39.4
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Oviraptor",
@@ -45,7 +77,23 @@
    ],
    "start": 0.1,
    "says": "Oviraptor, found in 1923 lying over a nest of eggs. It was called an egg thief. The eggs were its own kind.",
-   "tone": "#6f8a92"
+   "tone": "#6f8a92",
+   "groups": [
+    {
+     "at": [
+      18,
+      13.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      16.7,
+      -15.9
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Saurornithoides",
@@ -58,7 +106,16 @@
    ],
    "start": 0.6,
    "says": "Saurornithoides, a bird-like dinosaur. Only one is known for certain, and it came from the Flaming Cliffs.",
-   "tone": "#8d8a94"
+   "tone": "#8d8a94",
+   "groups": [
+    {
+     "at": [
+      -17.6,
+      30.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Pinacosaurus",
@@ -71,7 +128,30 @@
    ],
    "start": 0.3,
    "says": "Pinacosaurus, an armoured dinosaur. The first skull ever named came from the Flaming Cliffs.",
-   "tone": "#b0946e"
+   "tone": "#b0946e",
+   "groups": [
+    {
+     "at": [
+      14,
+      30.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -19.9,
+      6.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      24.5,
+      -0.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Estesia",
@@ -84,7 +164,23 @@
    ],
    "start": 0.7,
    "says": "Estesia, a big lizard. Its teeth have grooves like those that carry venom in the living Gila monster.",
-   "tone": "#806a4c"
+   "tone": "#806a4c",
+   "groups": [
+    {
+     "at": [
+      29.3,
+      -21.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -25.4,
+      23.7
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Zalambdalestes",
@@ -97,7 +193,30 @@
    ],
    "start": 0.2,
    "says": "Zalambdalestes, a small mammal with a long, thin snout and long back legs, like an elephant shrew.",
-   "tone": "#7a6450"
+   "tone": "#7a6450",
+   "groups": [
+    {
+     "at": [
+      14.4,
+      1.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      6,
+      17.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      9.9,
+      -13.1
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Kryptobaatar",
@@ -110,7 +229,30 @@
    ],
    "start": 0.2,
    "says": "Kryptobaatar, a mouse-sized mammal of a kind that has died out. The first one named came from the Flaming Cliffs.",
-   "tone": "#6d5a48"
+   "tone": "#6d5a48",
+   "groups": [
+    {
+     "at": [
+      -2.7,
+      -39.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      7.4,
+      35.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -21.9,
+      3.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Shamosuchus",
@@ -123,6 +265,99 @@
    ],
    "start": 0.2,
    "says": "Shamosuchus, a short-snouted relative of crocodiles. It needed water, so there was some here at times."
+  },
+  {
+   "name": "Gilmoreteius",
+   "plan": "sauropod",
+   "len_m": 0.9,
+   "zone": "bank",
+   "home": [
+    -8.2,
+    3.8
+   ],
+   "start": 0.74,
+   "says": "A big, plant-eating lizard with many-pointed teeth.",
+   "tone": "#8c8470",
+   "groups": [
+    {
+     "at": [
+      29.1,
+      29.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -26.5,
+      -27
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Gobiosuchus",
+   "plan": "sauropod",
+   "len_m": 0.6,
+   "zone": "bank",
+   "home": [
+    10.3,
+    -0.6
+   ],
+   "start": 0.02,
+   "says": "A small, long-legged crocodile cousin that lived entirely on land, covered in armour.",
+   "tone": "#ac8c5c",
+   "groups": [
+    {
+     "at": [
+      -5.4,
+      34.9
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "A one-clawed dinosaur",
+   "plan": "runner",
+   "len_m": 0.7,
+   "zone": "bank",
+   "home": [
+    8.1,
+    8.6
+   ],
+   "start": 0.26,
+   "says": "A little, long-legged, feathered dinosaur with one big claw on each hand.",
+   "tone": "#7c5a40",
+   "groups": [
+    {
+     "at": [
+      -12.9,
+      -1.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      29.2,
+      -25.6
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "A turtle",
+   "plan": "beast",
+   "len_m": 0.35,
+   "zone": "bank",
+   "home": [
+    -10.3,
+    -3.4
+   ],
+   "start": 0.32,
+   "says": "A turtle that lived where pools stood between the dunes.",
+   "tone": "#8a7a56"
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: whether these animals met on one day is not known.",
@@ -131,6 +366,10 @@
   "w": 420,
   "h": 420
  },
+ "reach": [
+  4.2,
+  2.6
+ ],
  "open": {
   "x": 1,
   "y": -1.5,

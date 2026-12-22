@@ -17,7 +17,7 @@ import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt } from './lands';
 import { litGround } from './terrain';
 import { mood, gust, onGround, overAll, seaLight } from './weather';
-import { figure, shadow, spot, planOf, cutOf, posed, boxOf, stands, UP, ACCENT, type Fig } from './figures';
+import { figure, shadow, spot, planOf, cutOf, posed, hurry, boxOf, stands, UP, ACCENT, type Fig } from './figures';
 
 // CSS pixels; pixels a metre; the scene's point at the screen's middle; and `rot`, how far north is turned clockwise from straight up
 // the page, in radians. A scene whose river runs north is turned (`turn_deg`), so animals walking along it are seen from the side, not
@@ -190,8 +190,10 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
 
   onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t, !!land);
   // what stands or moves: where each animal is now
-  const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, deep: w.c.deep, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, hurt: p.hurt, hit: p.hit, jolt: p.jolt, ford: w.minds && plan.kind === 'walk' && !p.dead ? Math.max(0, Math.min(1.2, L.wet(p.x, p.y) / 1.1)) : 0, cut: (plan.kind === 'walk' || plan.kind === 'wade') && Math.abs(sx - v.w / 2) < v.w / 2 + 2 * w.c.len_m * v.ppm && Math.abs(sy - v.h / 2) < v.h / 2 + 2 * w.c.len_m * v.ppm && posed(w.c.name, w.i * 7 + w.k, w.c.len_m * v.ppm * (v.dpr || 1), p.phase, p.gait ?? (p.rest ? 0 : 1), t, L.scene.grid && p.doing ? p : undefined) || cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+  // (only those in the picture, or near enough for their shadows to be: a scene may hold a hundred more beyond its edges)
+  hurry.left = o.all ? Infinity : 5;
+  const figs = W.flatMap(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), room = (1.6 * w.c.len_m + 1.6 * (p.alt || 0)) * v.ppm + 40; if (sx < -room || sx > v.w + room || sy < -room || sy > v.h + room) return []; const plan = planOf(w.c as { plan?: string; zone: string });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, deep: w.c.deep, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, hurt: p.hurt, hit: p.hit, jolt: p.jolt, ford: w.minds && plan.kind === 'walk' && !p.dead ? Math.max(0, Math.min(1.2, L.wet(p.x, p.y) / 1.1)) : 0, cut: (plan.kind === 'walk' || plan.kind === 'wade') && Math.abs(sx - v.w / 2) < v.w / 2 + 2 * w.c.len_m * v.ppm && Math.abs(sy - v.h / 2) < v.h / 2 + 2 * w.c.len_m * v.ppm && posed(w.c.name, w.i * 7 + w.k, w.c.len_m * v.ppm * (v.dpr || 1), p.phase, p.gait ?? (p.rest ? 0 : 1), t, L.scene.grid && p.doing ? p : undefined) || cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return [{ w, p, plan, f }]; });
   // fish, seen through the water, lie under everything else
   if (!land) L.domes.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) dome(c, PAL, bx, by, s, i); });
   if (L.reefs.length && !land) seaLight(c, L, v, (x, y) => toScreen(v, x, y), M, t);

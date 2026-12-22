@@ -1052,6 +1052,14 @@ builds, passes the checks and has been looked at.
 
 They walk (Evan, 22 Dec 2026: “It can’t be like a cardboard cutout floating around”). `gait.ts`: each foot stays planted while the body passes over it, then lifts and swings; two legs half a stride apart, four legs hind-then-front on one side and then the other. Speed follows hip height, set by *T. rex*’s 1.28 m a second (van Bijlert 2021); for the others that is an estimate. A family goes along at one shared speed over passing ground. Snakes slide along their own bends, swimmers beat a tail or row.
 
+**More kinds, and no empty screens** (22 Dec 2026). A scene's `reach` ([screens wide, high, shifted east, north], 5 × 3 if unsaid; `reachOf` in `scene.ts`) is how
+far a reader can pan; the camera stops there. `node app/scripts/populate.mjs` says how many opening-sized screens of that ground hold nothing alive, `--map` draws
+which, and `--write <ids>` settles more of the scene's own animals there (`groups`: more places for a kind; never people, hunters rarely). It reads the built
+`dioramas.json`, so build first. A new kind needs: a row in `content/places/<id>.json`, a node (and a link, if its food is worked out) in the story's `web`, a cast row
+in `content/dioramas/<id>.json` with the same length and zone, a decision in the brief (`newcomers`) with verified papers, a sheet in `cast.ts`, and at Hell Creek and
+La Brea a row in `content/behaviours.json`. The notes behind them are in `docs/research/more/`. Sheets can now have a `shell`, a bird's `folded` wing, `earLong` and a
+domed skull. Before the hunt that does not fail, the hunter walks up to a place with a clear run (`stalks` in `behave.ts`). Check blocks: `lands`, `behaviour`.
+
 In a scene, `cast.ts` says which sheet each animal is drawn from (`DRAWN`; its own sheets start `c-`), and `posed` in `diorama/figures.ts` draws it mid-stride. Finished poses are kept and shared (24 to a stride), because drawing every animal each frame cut the frame rate to a quarter. `strideM` ties steps to ground covered. Only an animal with no sheet falls back to its outline, and only then is an artist credited.
 
 To add one: a sheet, a line in its family’s file, its paper in `refs_wanted.txt`, then `node app/scripts/check.cjs --only family`, which draws every member, looks for a cut edge and compares its length with its card’s.

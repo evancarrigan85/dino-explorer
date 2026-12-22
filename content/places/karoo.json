@@ -41,7 +41,7 @@
   {
    "name": "Dicynodon",
    "zone": "bank",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "len": 1.2,
    "sz": {
     "k": "about",
@@ -58,11 +58,11 @@
   {
    "name": "Daptocephalus",
    "zone": "bank",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
-   "len": 2.0,
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
+   "len": 2,
    "sz": {
     "k": "about",
-    "a": 2.0
+    "a": 2
    },
    "basis": {
     "k": "relatives",
@@ -75,7 +75,7 @@
   {
    "name": "Rubidgea",
    "zone": "bank",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "len": 2.7,
    "sz": {
     "k": "about",
@@ -91,7 +91,7 @@
   {
    "name": "Aelurognathus",
    "zone": "bank",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "len": 1.8,
    "sz": {
     "k": "about",
@@ -108,11 +108,11 @@
   {
    "name": "Theriognathus",
    "zone": "bank",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
-   "len": 1.0,
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
+   "len": 1,
    "sz": {
     "k": "about",
-    "a": 1.0
+    "a": 1
    },
    "basis": {
     "k": "relatives",
@@ -125,7 +125,7 @@
   {
    "name": "Procynosuchus",
    "zone": "bank",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "len": 0.6,
    "sz": {
     "k": "about",
@@ -137,6 +137,68 @@
    },
    "note": "one of the earliest cynodonts, the group that mammals come from",
    "outline": "Procynosuchus"
+  },
+  {
+   "name": "Pareiasaurus",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 2.5,
+   "sz": {
+    "k": "about",
+    "a": 2.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a wide, heavy plant-eater with knobbly skin and a frill of cheek bumps"
+  },
+  {
+   "name": "Oudenodon",
+   "zone": "bank",
+   "lives_why": "Many were found near here, but one by one. Two feeding side by side is a guess.",
+   "len": 1.2,
+   "sz": {
+    "k": "about",
+    "a": 1.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a middle-sized plant-eater with a beak and no tusks at all",
+   "outline": "Dicynodon"
+  },
+  {
+   "name": "Youngina",
+   "zone": "bank",
+   "lives_why": "Five young ones were found curled up together in older rocks near here. Drawing two is a guess.",
+   "len": 0.4,
+   "sz": {
+    "k": "about",
+    "a": 0.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a slim, quick reptile that looked much like a lizard but was not one"
+  },
+  {
+   "name": "Cyonosaurus",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 1.1,
+   "sz": {
+    "k": "about",
+    "a": 1.1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small sabre-tooth with a long snout, cousin of the giant Rubidgea",
+   "outline": "Gorgonops"
   }
  ]
 }

@@ -178,6 +178,83 @@
     "text": "from a gar found just above the Hell Creek rocks, 1.4 to 1.5 m long; the ones below are known mostly from scales"
    },
    "note": "a long, armoured fish; its relatives still live in American rivers"
+  },
+  {
+   "name": "Pachycephalosaurus",
+   "zone": "bank",
+   "lives_why": "No group is known. Most finds are single skulls.",
+   "len": 4.5,
+   "sz": {
+    "k": "about",
+    "a": 4.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a two-legged plant-eater with a thick dome of bone on its head"
+  },
+  {
+   "name": "Anzu",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 3.5,
+   "sz": {
+    "k": "about",
+    "a": 3.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a tall, toothless, feathered dinosaur with a crest and long claws",
+   "outline": "Oviraptor"
+  },
+  {
+   "name": "Acheroraptor",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small, feathered hunter, a cousin of Velociraptor",
+   "outline": "Velociraptor"
+  },
+  {
+   "name": "Didelphodon",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.8,
+   "sz": {
+    "k": "about",
+    "a": 0.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "one study works out a weight of about 2 to 5 kilograms; the length is worked out from that"
+   },
+   "note": "a badger-like mammal, big for its time, with a powerful bite"
+  },
+  {
+   "name": "Basilemys",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.8,
+   "sz": {
+    "k": "about",
+    "a": 0.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big land turtle with a heavy shell, built rather like a tortoise"
   }
  ]
 }

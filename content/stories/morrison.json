@@ -109,6 +109,30 @@
     "Dinochelys",
     "🐢",
     1
+   ],
+   "n0": [
+    "Apatosaurus",
+    "🦕",
+    1,
+    "Apatosaurus"
+   ],
+   "n1": [
+    "Diplodocus",
+    "🦕",
+    1,
+    "Diplodocus"
+   ],
+   "n2": [
+    "Haplocanthosaurus",
+    "🦕",
+    1,
+    "Haplocanthosaurus"
+   ],
+   "n3": [
+    "A brachiosaur",
+    "🦕",
+    1,
+    "A brachiosaur"
    ]
   },
   "links": [
@@ -123,6 +147,30 @@
     "cam",
     "likely",
     "Its strong teeth wore differently from those of Diplodocus, so the two ate different plants."
+   ],
+   [
+    "pla",
+    "n0",
+    "likely",
+    "Worked out from its peg-shaped teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n1",
+    "likely",
+    "Worked out from its peg-shaped teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n2",
+    "likely",
+    "Worked out from its relatives’ teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n3",
+    "likely",
+    "Worked out from its high shoulders and long neck. No meal was found with it."
    ]
   ]
  },

@@ -31,7 +31,44 @@
    ],
    "start": 0.2,
    "says": "A giant turtle. A shell 1.72 m long is thought to be from this kind.",
-   "tone": "#6a6748"
+   "tone": "#6a6748",
+   "groups": [
+    {
+     "at": [
+      -36.9,
+      49.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -1.8,
+      -58.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      9.7,
+      85.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -16.5,
+      -90.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      74.6,
+      -46
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Puentemys",
@@ -45,7 +82,65 @@
    "start": 0.2,
    "says": "A big turtle with a low shell, almost as round as a plate.",
    "tone": "#7a7250",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      47.5,
+      -55.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      31.9,
+      63.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -50.9,
+      22
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      49.4,
+      -86.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -54,
+      -53.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -30.8,
+      -17.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      14.5,
+      -90.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      53.2,
+      18
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Cerrejonisuchus",
@@ -58,7 +153,79 @@
    ],
    "start": 0.4,
    "says": "A small crocodile relative. Its snout was short for its family.",
-   "tone": "#6c6a44"
+   "tone": "#6c6a44",
+   "groups": [
+    {
+     "at": [
+      -46.6,
+      -19.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      64.4,
+      0.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      65.4,
+      55.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      21.6,
+      -76.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      68.4,
+      -68.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -0.8,
+      51.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      65.8,
+      76.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -58.9,
+      61.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      72.5,
+      13.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -63.2,
+      -104.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Acherontisuchus",
@@ -70,7 +237,23 @@
     -20
    ],
    "start": 0.2,
-   "says": "A long-snouted crocodile relative, perhaps 5 or 6 m long."
+   "says": "A long-snouted crocodile relative, perhaps 5 or 6 m long.",
+   "groups": [
+    {
+     "at": [
+      -16.4,
+      49.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -8,
+      87.2
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Anthracosuchus",
@@ -82,7 +265,23 @@
     16
    ],
    "start": 0.2,
-   "says": "A crocodile relative with a blunt snout. Marks on turtle shells fit its teeth."
+   "says": "A crocodile relative with a blunt snout. Marks on turtle shells fit its teeth.",
+   "groups": [
+    {
+     "at": [
+      -36.5,
+      -62.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      32.7,
+      10.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "lungfish",
@@ -95,7 +294,16 @@
    ],
    "start": 0.2,
    "says": "A lungfish. Lungfish fossils have been found in these rocks.",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      -44.7,
+      -81.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "a tarpon or eel relative",
@@ -108,7 +316,23 @@
    ],
    "start": 0.2,
    "says": "A fish from the group that holds tarpons and eels today.",
-   "n": 5
+   "n": 5,
+   "groups": [
+    {
+     "at": [
+      -37.7,
+      85
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      24.7,
+      -27.9
+     ],
+     "n": 1
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals lived in the same forest over two million years, not on one known day.",

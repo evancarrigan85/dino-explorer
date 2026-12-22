@@ -124,6 +124,30 @@
     "Theriognathus",
     "🐾",
     2
+   ],
+   "n0": [
+    "Pareiasaurus",
+    "🦎",
+    1,
+    "Pareiasaurus"
+   ],
+   "n1": [
+    "Oudenodon",
+    "🐗",
+    1,
+    "Oudenodon"
+   ],
+   "n2": [
+    "Youngina",
+    "🦎",
+    2,
+    "Youngina"
+   ],
+   "n3": [
+    "Cyonosaurus",
+    "🐾",
+    3,
+    "Cyonosaurus"
    ]
   },
   "links": [
@@ -156,6 +180,24 @@
     "pro",
     "likely",
     "Its teeth suit an insect diet."
+   ],
+   [
+    "pla",
+    "n0",
+    "likely",
+    "Worked out from its leaf-shaped teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n1",
+    "likely",
+    "Worked out from its horny beak. No meal was found with it."
+   ],
+   [
+    "ins",
+    "n2",
+    "likely",
+    "Worked out from its small sharp teeth. No meal was found with it."
    ]
   ]
  },

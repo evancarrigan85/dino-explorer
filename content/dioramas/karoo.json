@@ -21,7 +21,44 @@
    "tone": "#8a7450",
    "n": 4,
    "lives": "pair",
-   "from": "burrows"
+   "from": "burrows",
+   "groups": [
+    {
+     "at": [
+      -14.4,
+      21
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      26.5,
+      19.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      18.3,
+      3.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -1.4,
+      -39.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      8.4,
+      39.5
+     ],
+     "n": 2
+    }
+   ]
   },
   {
    "name": "Dicynodon",
@@ -34,21 +71,88 @@
    ],
    "start": 0.3,
    "says": "A plant-eater with a beak and two tusks. This part of the rock is named after it.",
-   "tone": "#75644a"
+   "tone": "#75644a",
+   "groups": [
+    {
+     "at": [
+      -28.5,
+      1.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -11.6,
+      -34.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -34.9,
+      -28.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -20.9,
+      -23.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Daptocephalus",
    "plan": "beast",
-   "len_m": 2.0,
+   "len_m": 2,
    "zone": "bank",
    "home": [
-    -4.0,
+    -4,
     -2.8
    ],
    "start": 0.1,
    "says": "A big plant-eater with a beak. The whole rock zone is named after it.",
    "tone": "#5e5344",
-   "n": 2
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      25.6,
+      -4.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -26.4,
+      30
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -26.7,
+      -9.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -10.9,
+      -41.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -4.6,
+      -29.5
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Rubidgea",
@@ -61,7 +165,23 @@
    ],
    "start": 0.6,
    "says": "A sabre-toothed hunter from the wider family that one day led to us. The biggest hunter here.",
-   "tone": "#6d4a34"
+   "tone": "#6d4a34",
+   "groups": [
+    {
+     "at": [
+      -3.1,
+      31
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      35.4,
+      -24.9
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Aelurognathus",
@@ -74,12 +194,28 @@
    ],
    "start": 0.4,
    "says": "A smaller sabre-toothed hunter. A new skeleton shows its legs, feet and long tail.",
-   "tone": "#8a6440"
+   "tone": "#8a6440",
+   "groups": [
+    {
+     "at": [
+      2.1,
+      11.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -40.6,
+      4.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Theriognathus",
    "plan": "beast",
-   "len_m": 1.0,
+   "len_m": 1,
    "zone": "bank",
    "home": [
     -6.1,
@@ -87,7 +223,23 @@
    ],
    "start": 0.7,
    "says": "A sharp-toothed hunter. Its skulls run from finger-long to as long as your forearm.",
-   "tone": "#6b5b46"
+   "tone": "#6b5b46",
+   "groups": [
+    {
+     "at": [
+      9.3,
+      -20.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      7,
+      -51.4
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Procynosuchus",
@@ -100,7 +252,190 @@
    ],
    "start": 0.3,
    "says": "A small, low-slung animal from the group that one day led to us. It was a good swimmer.",
-   "tone": "#4e4438"
+   "tone": "#4e4438",
+   "groups": [
+    {
+     "at": [
+      -29.5,
+      -33.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      5,
+      -34.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      27,
+      -11.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      6.9,
+      19.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      13.8,
+      -26.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -19.8,
+      2.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -39,
+      -23
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Pareiasaurus",
+   "plan": "beast",
+   "len_m": 2.5,
+   "zone": "bank",
+   "home": [
+    4,
+    3.1
+   ],
+   "start": 0.02,
+   "says": "A wide, heavy plant-eater with knobbly skin and a frill of cheek bumps.",
+   "tone": "#7c7058",
+   "groups": [
+    {
+     "at": [
+      18,
+      -46.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -5.3,
+      45.5
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Oudenodon",
+   "plan": "beast",
+   "len_m": 1.2,
+   "zone": "bank",
+   "home": [
+    -18.9,
+    -6
+   ],
+   "start": 0.26,
+   "says": "A middle-sized plant-eater with a beak and no tusks at all.",
+   "tone": "#8c6c50",
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      21.3,
+      34.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      25.9,
+      -39
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -34.7,
+      25.9
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "Youngina",
+   "plan": "beast",
+   "len_m": 0.4,
+   "zone": "bank",
+   "home": [
+    -18.8,
+    -1.3
+   ],
+   "start": 0.32,
+   "says": "A slim, quick reptile that looked much like a lizard but was not one.",
+   "tone": "#b0935c",
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      32.1,
+      -39.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      15.9,
+      30.5
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -24.1,
+      -39.8
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Cyonosaurus",
+   "plan": "beast",
+   "len_m": 1.1,
+   "zone": "bank",
+   "home": [
+    8,
+    -9
+   ],
+   "start": 0.18,
+   "says": "A small sabre-tooth with a long snout, cousin of the giant Rubidgea.",
+   "tone": "#b08a54",
+   "groups": [
+    {
+     "at": [
+      -34.4,
+      -54.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -32.1,
+      33.4
+     ],
+     "n": 1
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
@@ -414,6 +749,11 @@
       4,
       -2,
       6
+     ],
+     [
+      -38,
+      -44,
+      26
      ]
     ]
    }
@@ -432,6 +772,216 @@
      0.4
     ]
    ]
+  },
+  {
+   "id": "wet-woods",
+   "from": "woods",
+   "says": "Glossopteris woods, dark and damp underfoot.",
+   "look": "deep olive shade under close trees",
+   "outline": [
+    [
+     -60,
+     18
+    ],
+    [
+     -34,
+     16
+    ],
+    [
+     -20,
+     22
+    ],
+    [
+     -6,
+     20
+    ],
+    [
+     6,
+     26
+    ],
+    [
+     10,
+     44
+    ],
+    [
+     2,
+     70
+    ],
+    [
+     -60,
+     70
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#3d3a24",
+     "#575230"
+    ],
+    "leaf": "#4f6230",
+    "plants": 0.95,
+    "clump_m": 5,
+    "edge_m": 7
+   }
+  },
+  {
+   "id": "reed-swamp",
+   "from": "lakes",
+   "says": "Shallow, muddy ground where horsetails crowd together.",
+   "look": "dark mud and bright green stems",
+   "outline": [
+    [
+     -60,
+     -6
+    ],
+    [
+     -36,
+     -2
+    ],
+    [
+     -22,
+     -7
+    ],
+    [
+     -20,
+     -1
+    ],
+    [
+     -22,
+     8
+    ],
+    [
+     -30,
+     14
+    ],
+    [
+     -60,
+     16
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#2c2c22",
+     "#454333"
+    ],
+    "leaf": "#5c7c34",
+    "plants": 1,
+    "clump_m": 4,
+    "edge_m": 6
+   }
+  },
+  {
+   "id": "dry-ground",
+   "from": "ground",
+   "says": "Higher ground, dry between the floods.",
+   "look": "pale, cracked earth and a few low plants",
+   "outline": [
+    [
+     -60,
+     -70
+    ],
+    [
+     -8,
+     -70
+    ],
+    [
+     -14,
+     -46
+    ],
+    [
+     -20,
+     -30
+    ],
+    [
+     -34,
+     -20
+    ],
+    [
+     -60,
+     -16
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#b28e58",
+     "#dcbd86"
+    ],
+    "leaf": "#8b8a4a",
+    "plants": 0.22,
+    "clump_m": 6,
+    "edge_m": 8,
+    "lift_m": 1.6,
+    "stone": 0.2
+   }
+  },
+  {
+   "id": "flood-mud",
+   "from": "event-flood",
+   "says": "Fresh mud, left by the last flood.",
+   "look": "smooth grey-brown mud, still shining",
+   "outline": [
+    [
+     34,
+     -50
+    ],
+    [
+     60,
+     -60
+    ],
+    [
+     60,
+     30
+    ],
+    [
+     38,
+     36
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     32,
+     -20
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#5c4636",
+     "#7d634c"
+    ],
+    "leaf": "#75803e",
+    "plants": 0.3,
+    "clump_m": 7,
+    "edge_m": 6,
+    "rip": 0.35
+   }
+  },
+  {
+   "id": "close-trees",
+   "from": "woods",
+   "says": "Glossopteris trees, close together.",
+   "look": "yellowing, tongue-leaved crowns",
+   "form": "broadleaf",
+   "tall_m": 9,
+   "crown_m": 5.4,
+   "tint": [
+    "#4c4a1e",
+    "#7a7430",
+    "#b6a950"
+   ],
+   "scatter": {
+    "gap_m": 6.4,
+    "keep": 0.55,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "wet-woods"
+   }
   }
  ],
  "never": [

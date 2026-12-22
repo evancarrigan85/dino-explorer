@@ -59,7 +59,7 @@
    "sz": {
     "k": "about",
     "a": 0.35,
-    "b": 1.0,
+    "b": 1,
     "m": "nose to tail"
    },
    "basis": {
@@ -187,6 +187,52 @@
    },
    "note": "known from digging marks, not from a body",
    "outline": "Horseshoe Crab"
+  },
+  {
+   "name": "A giant embolomere",
+   "zone": "water",
+   "lives_why": "Only one bone is known, so nothing is known about groups.",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "a guess: one hip bone is known, and it is bigger than the same bone in its cousins here"
+   },
+   "note": "a long, low water hunter, bigger than any other four-legged animal here",
+   "outline": "Proterogyrinus"
+  },
+  {
+   "name": "Steenerpeton",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.15,
+   "sz": {
+    "k": "about",
+    "a": 0.15
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small, scaly, lizard-shaped animal that may have been a burrower"
+  },
+  {
+   "name": "Protoclepsydrops",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 0.3,
+   "sz": {
+    "k": "about",
+    "a": 0.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a lizard-shaped animal, perhaps an early cousin of the family that led to mammals"
   }
  ]
 }

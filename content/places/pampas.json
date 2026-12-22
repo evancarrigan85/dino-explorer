@@ -6,7 +6,7 @@
   -34.56,
   -58.43
  ],
- "t": 1.0,
+ "t": 1,
  "from": 1.1,
  "to": 0.9,
  "when": "about 1 million years ago",
@@ -31,7 +31,7 @@
     "text": "a popular figure for its later cousin Megatherium americanum; no whole-body length was found for this older kind"
    },
    "note": "a giant ground sloth, older than the famous Megatherium americanum",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "outline": "Shasta Ground Sloth"
   },
   {
@@ -66,7 +66,7 @@
     "text": "a popular figure for Glyptodon as a whole, not for this kind"
    },
    "note": "a giant armoured relative of armadillos",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "outline": "Glyptodon"
   },
   {
@@ -82,7 +82,7 @@
     "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
    },
    "note": "a smaller kind of glyptodont",
-   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "lives_why": "No fossil read here shows a group, so each is drawn by itself.",
    "needs_size": true,
    "outline": "Glyptodon"
   },
@@ -119,6 +119,83 @@
    "lives_why": "Living dogs often hunt in packs, but no fossil read here shows a pack.",
    "needs_size": true,
    "outline": "Dire Wolf (Aenocyon dirus)"
+  },
+  {
+   "name": "Giant peccary",
+   "zone": "bank",
+   "lives_why": "The bones show no group. Its living cousins go about in small ones.",
+   "len": 1.2,
+   "sz": {
+    "k": "about",
+    "a": 1.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn a little bigger than its largest living cousin"
+   },
+   "note": "a bristly, pig-like animal, larger than the peccaries living today"
+  },
+  {
+   "name": "Three-banded armadillo",
+   "zone": "bank",
+   "lives_why": "Nothing is known from here. Living ones are mostly alone.",
+   "len": 0.3,
+   "sz": {
+    "k": "about",
+    "a": 0.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size of its living cousins"
+   },
+   "note": "a small armadillo; its living cousins can roll up into a ball"
+  },
+  {
+   "name": "Panochthus",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 3,
+   "sz": {
+    "k": "about",
+    "a": 3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a huge armoured animal with a bony tube on the end of its tail",
+   "outline": "Glyptodon"
+  },
+  {
+   "name": "Scelidotherium",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 3,
+   "sz": {
+    "k": "about",
+    "a": 3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a long-headed ground sloth, smaller than its giant cousin Megatherium",
+   "outline": "Shasta Ground Sloth"
+  },
+  {
+   "name": "Tinamou",
+   "zone": "bank",
+   "lives_why": "Nothing is known from here. Drawing two is a guess.",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size of its living cousins"
+   },
+   "note": "a plump, short-tailed ground bird that would rather run than fly"
   }
  ]
 }

@@ -169,6 +169,36 @@
     "Tyrannosaurus rex",
     "🦖",
     3
+   ],
+   "n0": [
+    "Pachycephalosaurus",
+    "🦕",
+    1,
+    "Pachycephalosaurus"
+   ],
+   "n1": [
+    "Anzu",
+    "🪶",
+    2,
+    "Anzu"
+   ],
+   "n2": [
+    "Acheroraptor",
+    "🪶",
+    3,
+    "Acheroraptor"
+   ],
+   "n3": [
+    "Didelphodon",
+    "🦡",
+    2,
+    "Didelphodon"
+   ],
+   "n4": [
+    "Basilemys",
+    "🐢",
+    1,
+    "Basilemys"
    ]
   },
   "links": [
@@ -225,6 +255,18 @@
     "cha",
     "likely",
     "A water reptile with a long, narrow snout, like fish-eaters alive today. No meal has been found."
+   ],
+   [
+    "pla",
+    "n0",
+    "likely",
+    "Worked out from its small leaf-shaped teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n4",
+    "likely",
+    "Worked out from its likeness to living tortoises. No meal was found with it."
    ]
   ]
  }

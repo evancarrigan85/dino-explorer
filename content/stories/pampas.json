@@ -109,6 +109,36 @@
     "Theriodictis platensis",
     "🐺",
     2
+   ],
+   "n0": [
+    "Giant peccary",
+    "🐗",
+    1,
+    "Giant peccary"
+   ],
+   "n1": [
+    "Three-banded armadillo",
+    "🐾",
+    2,
+    "Three-banded armadillo"
+   ],
+   "n2": [
+    "Panochthus",
+    "🛡️",
+    1,
+    "Panochthus"
+   ],
+   "n3": [
+    "Scelidotherium",
+    "🦥",
+    1,
+    "Scelidotherium"
+   ],
+   "n4": [
+    "Tinamou",
+    "🐦",
+    2,
+    "Tinamou"
    ]
   },
   "links": [
@@ -135,6 +165,24 @@
     "gly",
     "likely",
     "Read as a plant-eater, one of the many here. No fossil meal was found."
+   ],
+   [
+    "pla",
+    "n0",
+    "likely",
+    "Worked out from its living cousins. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n2",
+    "likely",
+    "Worked out from its relatives’ teeth. No meal was found with it."
+   ],
+   [
+    "pla",
+    "n3",
+    "likely",
+    "Worked out from its relatives’ teeth. No meal was found with it."
    ]
   ]
  },

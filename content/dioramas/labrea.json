@@ -18,7 +18,23 @@
    ],
    "start": 0.1,
    "says": "The biggest meat-eating land mammal here. At La Brea it ate plants too.",
-   "tone": "#6a4a30"
+   "tone": "#6a4a30",
+   "groups": [
+    {
+     "at": [
+      22.1,
+      -41.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -1.8,
+      -30.5
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Smilodon fatalis",
@@ -38,6 +54,22 @@
      24,
      -22
     ]
+   ],
+   "groups": [
+    {
+     "at": [
+      -29.5,
+      28.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      32.2,
+      -48.8
+     ],
+     "n": 1
+    }
    ]
   },
   {
@@ -66,12 +98,28 @@
      13,
      17
     ]
+   ],
+   "groups": [
+    {
+     "at": [
+      27.3,
+      -33.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -7.3,
+      40.8
+     ],
+     "n": 1
+    }
    ]
   },
   {
    "name": "Paramylodon harlani",
    "plan": "beast",
-   "len_m": 3.0,
+   "len_m": 3,
    "zone": "bank",
    "home": [
     11,
@@ -86,12 +134,56 @@
      -34,
      8
     ]
+   ],
+   "groups": [
+    {
+     "at": [
+      7.8,
+      -22.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -12.6,
+      27.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      6.2,
+      41.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      26.4,
+      3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      11.4,
+      -36.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -29.3,
+      -21.7
+     ],
+     "n": 1
+    }
    ]
   },
   {
    "name": "Bison antiquus",
    "plan": "beast",
-   "len_m": 3.0,
+   "len_m": 3,
    "zone": "bank",
    "home": [
     5,
@@ -103,7 +195,49 @@
    "n": 8,
    "lives": "herd",
    "from": "bison-spring",
-   "young": 3
+   "young": 3,
+   "groups": [
+    {
+     "at": [
+      28.5,
+      21.8
+     ],
+     "n": 5,
+     "young": 1
+    },
+    {
+     "at": [
+      -20.6,
+      -19.7
+     ],
+     "n": 3,
+     "young": 1
+    },
+    {
+     "at": [
+      0.6,
+      -47.8
+     ],
+     "n": 5,
+     "young": 1
+    },
+    {
+     "at": [
+      36.3,
+      -26.6
+     ],
+     "n": 4,
+     "young": 1
+    },
+    {
+     "at": [
+      25.2,
+      40.8
+     ],
+     "n": 3,
+     "young": 1
+    }
+   ]
   },
   {
    "name": "Western horse",
@@ -135,6 +269,43 @@
      -23,
      -33
     ]
+   ],
+   "groups": [
+    {
+     "at": [
+      -19.2,
+      24.1
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      12,
+      -27.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -31.6,
+      -9.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -27.5,
+      15
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      17.9,
+      1.6
+     ],
+     "n": 1
+    }
    ]
   },
   {
@@ -154,7 +325,7 @@
   {
    "name": "Golden eagle",
    "plan": "seabird",
-   "len_m": 2.0,
+   "len_m": 2,
    "zone": "air",
    "home": [
     5.9,
@@ -190,6 +361,170 @@
      27,
      10
     ]
+   ],
+   "groups": [
+    {
+     "at": [
+      11.5,
+      -23.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      3.7,
+      -23.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      20.8,
+      9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -11.6,
+      1.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -27.2,
+      -15.6
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "Western camel",
+   "plan": "beast",
+   "len_m": 3,
+   "zone": "bank",
+   "home": [
+    13.6,
+    -7.3
+   ],
+   "start": 0.02,
+   "says": "A tall camel that roamed wild in California in the Ice Age.",
+   "tone": "#a87c4c",
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      -23.1,
+      -46.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      33.9,
+      41.7
+     ],
+     "n": 3
+    }
+   ]
+  },
+  {
+   "name": "Coyote",
+   "plan": "beast",
+   "len_m": 1.3,
+   "zone": "bank",
+   "home": [
+    1.6,
+    6.3
+   ],
+   "start": 0.26,
+   "says": "A coyote, a little bigger and stronger than the ones living today.",
+   "tone": "#a68e6c",
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      34,
+      -16.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -14.4,
+      -46
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Dwarf pronghorn",
+   "plan": "beast",
+   "len_m": 0.9,
+   "zone": "bank",
+   "home": [
+    -9.9,
+    -6.4
+   ],
+   "start": 0.32,
+   "says": "A tiny pronghorn, no taller than a large dog.",
+   "tone": "#c08c54",
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      12.2,
+      -40.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      10.6,
+      23.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -17.4,
+      20.7
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "California turkey",
+   "plan": "runner",
+   "len_m": 0.95,
+   "zone": "bank",
+   "home": [
+    -5.1,
+    6.2
+   ],
+   "start": 0.18,
+   "says": "A wild turkey, now extinct, that got stuck here in great numbers.",
+   "tone": "#5a4030",
+   "n": 5,
+   "groups": [
+    {
+     "at": [
+      -16.2,
+      -29.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      18.3,
+      29.1
+     ],
+     "n": 4
+    }
    ]
   }
  ],
@@ -507,6 +842,294 @@
      "old": 0.2
     }
    ]
+  },
+  {
+   "id": "stream-side",
+   "from": "streams",
+   "says": "Damp ground by the stream, green for longer than the rest.",
+   "look": "a dark, rich strip along the water",
+   "outline": [
+    [
+     -70,
+     46
+    ],
+    [
+     -40,
+     31
+    ],
+    [
+     -19,
+     27
+    ],
+    [
+     -2,
+     16
+    ],
+    [
+     -4,
+     -1
+    ],
+    [
+     -11,
+     -14
+    ],
+    [
+     -5,
+     -26
+    ],
+    [
+     -12,
+     -62
+    ],
+    [
+     -30,
+     -62
+    ],
+    [
+     -20,
+     -28
+    ],
+    [
+     -26,
+     -14
+    ],
+    [
+     -17,
+     0
+    ],
+    [
+     -15,
+     10
+    ],
+    [
+     -24,
+     14
+    ],
+    [
+     -42,
+     18
+    ],
+    [
+     -70,
+     32
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4d4a2c",
+     "#6d6638"
+    ],
+    "leaf": "#5c7a34",
+    "plants": 0.95,
+    "clump_m": 5,
+    "edge_m": 6
+   }
+  },
+  {
+   "id": "oak-shade",
+   "from": "trees",
+   "says": "Under the oaks: dry leaves, acorns and shade.",
+   "look": "brown leaf litter under round, dark oaks",
+   "outline": [
+    [
+     12,
+     20
+    ],
+    [
+     24,
+     14
+    ],
+    [
+     44,
+     16
+    ],
+    [
+     60,
+     24
+    ],
+    [
+     60,
+     60
+    ],
+    [
+     8,
+     60
+    ],
+    [
+     4,
+     40
+    ],
+    [
+     6,
+     28
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#6b5632",
+     "#8f7444"
+    ],
+    "leaf": "#6f7a38",
+    "plants": 0.45,
+    "clump_m": 6,
+    "edge_m": 7
+   }
+  },
+  {
+   "id": "juniper-rise",
+   "from": "trees",
+   "says": "Dry, stony ground with junipers.",
+   "look": "pale buff ground, grey-green bushes far apart",
+   "outline": [
+    [
+     14,
+     -62
+    ],
+    [
+     60,
+     -62
+    ],
+    [
+     60,
+     -20
+    ],
+    [
+     40,
+     -15
+    ],
+    [
+     25,
+     -22
+    ],
+    [
+     17,
+     -36
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#a8905c",
+     "#d0ba84"
+    ],
+    "leaf": "#8d8e58",
+    "plants": 0.35,
+    "clump_m": 5,
+    "edge_m": 8,
+    "stone": 0.3,
+    "lift_m": 1.4
+   }
+  },
+  {
+   "id": "sand-fan",
+   "from": "flood",
+   "says": "Pale sand, spread here by an old flood.",
+   "look": "a smooth, pale fan with faint streaks",
+   "outline": [
+    [
+     -60,
+     -10
+    ],
+    [
+     -34,
+     -6
+    ],
+    [
+     -27,
+     -16
+    ],
+    [
+     -28,
+     -30
+    ],
+    [
+     -36,
+     -50
+    ],
+    [
+     -60,
+     -56
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#b8a372",
+     "#ddcb9c"
+    ],
+    "leaf": "#a59d5c",
+    "plants": 0.22,
+    "clump_m": 6,
+    "edge_m": 8,
+    "rip": 0.12
+   }
+  },
+  {
+   "id": "grove",
+   "from": "trees",
+   "says": "Oaks, standing closer together here.",
+   "look": "round, dark crowns",
+   "form": "broadleaf",
+   "tall_m": 8,
+   "crown_m": 9,
+   "tint": [
+    "#2f3f1f",
+    "#4c6129",
+    "#86924a"
+   ],
+   "scatter": {
+    "gap_m": 10.5,
+    "keep": 0.5,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "oak-shade"
+   }
+  },
+  {
+   "id": "stream-trees",
+   "from": "streams",
+   "says": "Greener trees with their feet near the water.",
+   "look": "fresh green crowns",
+   "form": "broadleaf",
+   "tall_m": 6,
+   "crown_m": 5.5,
+   "tint": [
+    "#35501f",
+    "#57792d",
+    "#9bb04e"
+   ],
+   "scatter": {
+    "gap_m": 11,
+    "keep": 0.42,
+    "shore_m": [
+     1.2,
+     30
+    ],
+    "within": "stream-side"
+   }
+  },
+  {
+   "id": "juniper-scrub",
+   "from": "trees",
+   "says": "Junipers, blue-green and prickly.",
+   "look": "small dark cones",
+   "form": "conifer",
+   "tall_m": 4,
+   "crown_m": 2.8,
+   "tint": [
+    "#2e4433",
+    "#4b6650",
+    "#8a9f7a"
+   ],
+   "scatter": {
+    "gap_m": 8,
+    "keep": 0.45,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "juniper-rise"
+   }
   }
  ],
  "never": [

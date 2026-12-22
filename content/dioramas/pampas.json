@@ -4,7 +4,7 @@
  "name": "The Ice Age Pampas",
  "where": "Buenos Aires, Argentina",
  "when": "about 1 million years ago",
- "t": 1.0,
+ "t": 1,
  "about": "The fields are explained in kemkem.json.",
  "cast": [
   {
@@ -18,7 +18,58 @@
    ],
    "start": 0.1,
    "says": "A giant ground sloth. The best one was dug up under the city of Buenos Aires.",
-   "tone": "#94673f"
+   "tone": "#94673f",
+   "groups": [
+    {
+     "at": [
+      27.4,
+      42.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      11.7,
+      -59.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -34.9,
+      41.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -62.4,
+      -36.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -21.6,
+      -48.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      30,
+      -29.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      59.9,
+      20.1
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Arctotherium angustidens",
@@ -31,7 +82,23 @@
    ],
    "start": 0.55,
    "says": "The largest bear known. One old male had healed from bad injuries.",
-   "tone": "#6d4a34"
+   "tone": "#6d4a34",
+   "groups": [
+    {
+     "at": [
+      52.8,
+      -23
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -61.9,
+      -56.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Glyptodon munizi",
@@ -44,7 +111,44 @@
    ],
    "start": 0.3,
    "says": "A giant cousin of armadillos, inside a domed shell of bone.",
-   "tone": "#a99470"
+   "tone": "#a99470",
+   "groups": [
+    {
+     "at": [
+      47.4,
+      6.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      42.2,
+      -60.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      9.8,
+      57.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      9.8,
+      22.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -64.1,
+      -3.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Neosclerocalyptus pseudornatus",
@@ -57,7 +161,37 @@
    ],
    "start": 0.6,
    "says": "Another armoured animal, from the same family as Glyptodon.",
-   "tone": "#8e7a5e"
+   "tone": "#8e7a5e",
+   "groups": [
+    {
+     "at": [
+      -37,
+      -15.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -15.6,
+      -64.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      16.1,
+      -40.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      30,
+      14.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Mesotherium cristatum",
@@ -71,7 +205,30 @@
    "start": 0.2,
    "says": "The commonest animal here: about 300 fossils. Its whole family has died out.",
    "tone": "#836848",
-   "n": 5
+   "n": 5,
+   "groups": [
+    {
+     "at": [
+      -47.3,
+      36.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -1.4,
+      -63.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -30.6,
+      -64.6
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Theriodictis platensis",
@@ -84,7 +241,184 @@
    ],
    "start": 0.8,
    "says": "A large wild dog. It ate almost nothing but meat.",
-   "tone": "#8a6a48"
+   "tone": "#8a6a48",
+   "groups": [
+    {
+     "at": [
+      32.6,
+      1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -12.8,
+      56.5
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Giant peccary",
+   "plan": "beast",
+   "len_m": 1.2,
+   "zone": "bank",
+   "home": [
+    -16.2,
+    0.4
+   ],
+   "start": 0.74,
+   "says": "A bristly, pig-like animal, larger than the peccaries living today.",
+   "tone": "#6f6558",
+   "n": 4,
+   "groups": [
+    {
+     "at": [
+      52.1,
+      45.4
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      66,
+      -63.7
+     ],
+     "n": 3
+    }
+   ]
+  },
+  {
+   "name": "Three-banded armadillo",
+   "plan": "beast",
+   "len_m": 0.3,
+   "zone": "bank",
+   "home": [
+    -14.6,
+    -9.2
+   ],
+   "start": 0.02,
+   "says": "A small armadillo; its living cousins can roll up into a ball.",
+   "tone": "#b8975c",
+   "groups": [
+    {
+     "at": [
+      -32.7,
+      67.6
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      11.2,
+      -88.8
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      54.9,
+      -7.4
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Panochthus",
+   "plan": "beast",
+   "len_m": 3,
+   "zone": "bank",
+   "home": [
+    24.3,
+    -4.6
+   ],
+   "start": 0.26,
+   "says": "A huge armoured animal with a bony tube on the end of its tail.",
+   "tone": "#857c6c",
+   "groups": [
+    {
+     "at": [
+      -36.7,
+      75
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -46.5,
+      -62.8
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Scelidotherium",
+   "plan": "beast",
+   "len_m": 3,
+   "zone": "bank",
+   "home": [
+    -28.5,
+    -2.4
+   ],
+   "start": 0.32,
+   "says": "A long-headed ground sloth, smaller than its giant cousin Megatherium.",
+   "tone": "#94714a",
+   "groups": [
+    {
+     "at": [
+      -63,
+      68.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      31.8,
+      79.6
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Tinamou",
+   "plan": "runner",
+   "len_m": 0.25,
+   "zone": "bank",
+   "home": [
+    -5.2,
+    9.2
+   ],
+   "start": 0.18,
+   "says": "A plump, short-tailed ground bird that would rather run than fly.",
+   "tone": "#ac8a58",
+   "n": 2,
+   "groups": [
+    {
+     "at": [
+      31.9,
+      -64.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -57.5,
+      33.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      1,
+      58.7
+     ],
+     "n": 1
+    }
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same beds, not from one known day.",
@@ -96,7 +430,7 @@
  "open": {
   "x": 1,
   "y": -2,
-  "across_m": 44.0,
+  "across_m": 44,
   "wide_m": 22
  },
  "turn_deg": 0,
@@ -352,6 +686,295 @@
      ]
     ]
    }
+  },
+  {
+   "id": "green-hollow",
+   "from": "grass",
+   "says": "A low place that holds the damp. Plants grow thickest here.",
+   "look": "a green-gold ribbon beside the stream",
+   "outline": [
+    [
+     2,
+     -3
+    ],
+    [
+     18,
+     -1
+    ],
+    [
+     36,
+     8
+    ],
+    [
+     60,
+     18
+    ],
+    [
+     90,
+     24
+    ],
+    [
+     90,
+     52
+    ],
+    [
+     56,
+     42
+    ],
+    [
+     34,
+     34
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     -8,
+     10
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#6f6238",
+     "#93824a"
+    ],
+    "leaf": "#7f8a40",
+    "plants": 0.92,
+    "clump_m": 6,
+    "edge_m": 9
+   }
+  },
+  {
+   "id": "red-soil",
+   "from": "soil-colour",
+   "says": "Old, reddish soil with pale limy lumps.",
+   "look": "rust-red ground, white lumps showing",
+   "outline": [
+    [
+     -90,
+     20
+    ],
+    [
+     -52,
+     24
+    ],
+    [
+     -30,
+     34
+    ],
+    [
+     -12,
+     52
+    ],
+    [
+     -8,
+     110
+    ],
+    [
+     -90,
+     110
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#8a4c30",
+     "#b46c44"
+    ],
+    "leaf": "#8c7a42",
+    "plants": 0.35,
+    "clump_m": 9,
+    "edge_m": 10,
+    "stone": 0.45,
+    "lift_m": 1.6
+   }
+  },
+  {
+   "id": "worn-ground",
+   "from": "event-wearing",
+   "says": "Wind and water have worn this ground down to bare silt.",
+   "look": "pale, bare, rippled earth",
+   "outline": [
+    [
+     -90,
+     -24
+    ],
+    [
+     -50,
+     -20
+    ],
+    [
+     -26,
+     -26
+    ],
+    [
+     -16,
+     -42
+    ],
+    [
+     -24,
+     -70
+    ],
+    [
+     -20,
+     -110
+    ],
+    [
+     -90,
+     -110
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#c2a277",
+     "#e3caa0"
+    ],
+    "leaf": "#a59a62",
+    "plants": 0.14,
+    "clump_m": 7,
+    "edge_m": 9,
+    "rip": 0.15
+   }
+  },
+  {
+   "id": "bush-land",
+   "from": "shrubs",
+   "says": "Thorny bushes, close enough to hide in.",
+   "look": "olive bushes on brown earth",
+   "outline": [
+    [
+     26,
+     -34
+    ],
+    [
+     50,
+     -26
+    ],
+    [
+     90,
+     -20
+    ],
+    [
+     90,
+     -110
+    ],
+    [
+     14,
+     -110
+    ],
+    [
+     16,
+     -60
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#7a5c3a",
+     "#9f7d50"
+    ],
+    "leaf": "#75793e",
+    "plants": 0.6,
+    "clump_m": 7,
+    "edge_m": 9
+   }
+  },
+  {
+   "id": "thorn-bushes",
+   "from": "shrubs",
+   "says": "Thorny bushes.",
+   "look": "round, olive bushes",
+   "form": "bush",
+   "tall_m": 2,
+   "crown_m": 3,
+   "tint": [
+    "#3d4522",
+    "#626a33",
+    "#9b9a55"
+   ],
+   "scatter": {
+    "gap_m": 7.5,
+    "keep": 0.5,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "bush-land"
+   }
+  },
+  {
+   "id": "hollow-tufts",
+   "from": "grass",
+   "says": "Tall tufts by the water.",
+   "look": "green-gold tufts",
+   "form": "tussock",
+   "tall_m": 1.4,
+   "crown_m": 2.4,
+   "tint": [
+    "#5d6a30",
+    "#8f9144",
+    "#cfc676"
+   ],
+   "scatter": {
+    "gap_m": 5,
+    "keep": 0.5,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "green-hollow"
+   }
+  },
+  {
+   "id": "lime-lumps",
+   "from": "soil-colour",
+   "says": "Pale, limy lumps from an old soil.",
+   "look": "white, knobbly lumps",
+   "boulders": [
+    [
+     -34,
+     44,
+     1.1
+    ],
+    [
+     -38,
+     47,
+     0.7
+    ],
+    [
+     -46,
+     40,
+     0.9
+    ],
+    [
+     -28,
+     62,
+     1.2
+    ],
+    [
+     -52,
+     66,
+     1
+    ],
+    [
+     -24,
+     70,
+     0.7
+    ],
+    [
+     -60,
+     52,
+     1.2
+    ],
+    [
+     -42,
+     80,
+     1
+    ]
+   ]
   }
  ],
  "never": [

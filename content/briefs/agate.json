@@ -229,6 +229,19 @@
     ],
     "look": "big animals and trails near the pool; small groups on the pale plain",
     "together": "same-formation"
+   },
+   {
+    "id": "newcomers",
+    "says": "Bones or teeth of six more animals come from Agate or from the same layer of rock nearby.",
+    "status": "inferred",
+    "why": "The giant cousin of the wolverine and the two birds were found at Agate itself. The little horse, the tortoise and Blastomeryx are listed from the same layer elsewhere in the county, and may be a little younger.",
+    "refs": [
+     "valenciano2016",
+     "hunt2019",
+     "peterson1906b",
+     "wetmore1930"
+    ],
+    "together": "same-formation"
    }
   ],
   "moment": [

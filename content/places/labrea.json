@@ -69,10 +69,10 @@
    "name": "Paramylodon harlani",
    "zone": "bank",
    "lives_why": "No group was found in what was read.",
-   "len": 3.0,
+   "len": 3,
    "sz": {
     "k": "about",
-    "a": 3.0
+    "a": 3
    },
    "basis": {
     "k": "relatives",
@@ -85,10 +85,10 @@
    "name": "Bison antiquus",
    "zone": "bank",
    "lives_why": "Groups of young of the same age point to herds passing through.",
-   "len": 3.0,
+   "len": 3,
    "sz": {
     "k": "about",
-    "a": 3.0
+    "a": 3
    },
    "basis": {
     "k": "relatives",
@@ -135,10 +135,10 @@
    "name": "Golden eagle",
    "zone": "air",
    "lives_why": "Living golden eagles are mostly seen alone or in pairs.",
-   "len": 2.0,
+   "len": 2,
    "sz": {
     "k": "about",
-    "a": 2.0
+    "a": 2
    },
    "basis": {
     "k": "relatives",
@@ -160,6 +160,66 @@
     "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
    },
    "note": "two kinds that still live in California: the desert cottontail and the brush rabbit"
+  },
+  {
+   "name": "Western camel",
+   "zone": "bank",
+   "lives_why": "No herd is recorded here. Living camels go about in small groups.",
+   "len": 3,
+   "sz": {
+    "k": "about",
+    "a": 3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a tall camel that roamed wild in California in the Ice Age"
+  },
+  {
+   "name": "Coyote",
+   "zone": "bank",
+   "lives_why": "Nothing is known from here. Living coyotes go about in pairs or small families.",
+   "len": 1.3,
+   "sz": {
+    "k": "about",
+    "a": 1.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size of a living coyote; the ones here were a little bigger"
+   },
+   "note": "a coyote, a little bigger and stronger than the ones living today"
+  },
+  {
+   "name": "Dwarf pronghorn",
+   "zone": "bank",
+   "lives_why": "The bones show no groups. Drawing two is a guess.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a tiny pronghorn, no taller than a large dog"
+  },
+  {
+   "name": "California turkey",
+   "zone": "bank",
+   "lives_why": "Birds of every age, down to chicks, were found here. Living turkeys keep in flocks.",
+   "len": 0.95,
+   "sz": {
+    "k": "about",
+    "a": 0.95
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size of a living wild turkey"
+   },
+   "note": "a wild turkey, now extinct, that got stuck here in great numbers"
   }
  ]
 }

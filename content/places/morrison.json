@@ -127,6 +127,66 @@
     "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
    },
    "note": "a freshwater turtle"
+  },
+  {
+   "name": "Apatosaurus",
+   "zone": "bank",
+   "lives_why": "The bones in this quarry are mostly single and mixed up, so nothing shows a group.",
+   "len": 22,
+   "sz": {
+    "k": "about",
+    "a": 22
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a heavy long-neck with a very thick, wide neck and a whip-thin tail"
+  },
+  {
+   "name": "Diplodocus",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 25,
+   "sz": {
+    "k": "about",
+    "a": 25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a long, slim long-neck with peg teeth at the front of its mouth"
+  },
+  {
+   "name": "Haplocanthosaurus",
+   "zone": "bank",
+   "lives_why": "Only one animal is known from this quarry.",
+   "len": 14,
+   "sz": {
+    "k": "about",
+    "a": 14
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "one of the smaller long-necks here"
+  },
+  {
+   "name": "A brachiosaur",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows whether it lived in a group.",
+   "len": 22,
+   "sz": {
+    "k": "about",
+    "a": 22
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a giant long-neck with high shoulders that could feed in the treetops"
   }
  ]
 }

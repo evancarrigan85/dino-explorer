@@ -146,6 +146,24 @@
     "a horseshoe crab",
     "🦀",
     1
+   ],
+   "n0": [
+    "A giant embolomere",
+    "🐊",
+    3,
+    "A giant embolomere"
+   ],
+   "n1": [
+    "Steenerpeton",
+    "🦎",
+    2,
+    "Steenerpeton"
+   ],
+   "n2": [
+    "Protoclepsydrops",
+    "🦎",
+    2,
+    "Protoclepsydrops"
    ]
   },
   "links": [
@@ -196,6 +214,24 @@
     "str",
     "likely",
     "Fossil fish droppings here came from meat-eaters. The biggest are thought to be from large fleshy-finned fish like this one."
+   ],
+   [
+    "fis",
+    "n0",
+    "likely",
+    "Worked out from its relatives, which had long jaws for catching fish."
+   ],
+   [
+    "mil",
+    "n1",
+    "likely",
+    "Worked out from its small size. No meal was found with it."
+   ],
+   [
+    "mil",
+    "n2",
+    "likely",
+    "Worked out from its small size. No meal was found with it."
    ]
   ]
  },

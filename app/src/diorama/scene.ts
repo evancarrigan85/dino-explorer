@@ -60,7 +60,7 @@ export interface Bout extends Sure { who: string; kind: 'greet' | 'spar'; share:
 export interface Meets extends Sure { hunter: string; prey: string; cards: Partial<Record<Card, number>> }
 export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off' | 'strike' | 'down' | 'butt' | 'greet' | 'spar';
 export interface Carcass { of: string; at: [number, number]; len_m: number; old: number; dir?: number }
-export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number;
+export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number; reach?: number[];   // (reach: how many phone screens wide and high the reader may roam, 5 by 3 if not said, and how far its middle lies east and north of the opening, in the same screens)
   unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
   pal?: Record<string, string>; green?: number;  // colours that differ from its land's own, and how much of the plants its land would have (1 if not said)
   land?: Land; acts?: Act[]; acts_s?: number;   // what the land itself does, and how long before it begins again (weather.ts)
@@ -111,6 +111,12 @@ export interface Lay {
 }
 
 // a scene planned in units smaller than a metre: its animals' lengths are brought to the same units (their real sizes stay in `real_m`)
+// How far the reader's view may go: a box round the opening view, square to the screen, so many phone screens (as at the opening) wide and high and never past the plan.
+// (Evan, 22 Dec 2026: “many times there are like no animals”: scenes had been hundreds of screens wide with life on a handful. Inside this box every screen holds something
+// alive; app/scripts/populate.mjs settles it and check.cjs holds it.) `vw`, `vh`: a phone's opening screen, less the strips under the words.
+export function reachOf(s: Scene) { const o = s.open || { x: 0, y: 0, across_m: Math.min(s.world_m.w, s.world_m.h) }, vw = Math.max(o.across_m * 0.68, o.wide_m || 0), vh = vw * 844 / 390, r = (s.turn_deg || 0) * TAU / 360, c = Math.abs(Math.cos(r)), n = Math.abs(Math.sin(r)), [a, b, e = 0, f = 0] = s.reach || [5, 3];
+  let hw = a * vw / 2, hh = b * vh / 2; const W = s.world_m.w / 2 - 1e-6, H = s.world_m.h / 2 - 1e-6, over = Math.max((hw * c + hh * n) / W, (hw * n + hh * c) / H); if (over > 1) { if (c > 0.999) { hw = Math.min(hw, W); hh = Math.min(hh, H); } else { hw /= over; hh /= over; } }
+  const cl = (v: number, half: number, w: number) => Math.max(-w + half, Math.min(w - half, v)); return { x: cl(o.x + e * vw, hw * c + hh * n, W), y: cl(o.y + f * vh, hw * n + hh * c, H), hw, hh, vw, vh: vh * 0.72 }; }
 export const inUnits = (s: Scene): Scene => { const u = s.unit_m; return !u || u === 1 || s.cast.some(c => c.real_m) ? s : { ...s, cast: s.cast.map(c => ({ ...c, real_m: c.len_m, len_m: c.len_m / u })) }; };
 export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
   const part = (id: string) => scene.ground.find(g => g.id === id), riv = part('river');
@@ -202,8 +208,9 @@ export function fit(L: Lay): Walk[] {
       for (let q = 0; q < 40; q++) { const u = hash(i * 17 + k, q, 1) * TAU, d = R * (0.35 + 0.65 * hash(i * 17 + k, q, 2)), x = c.home[0] + Math.cos(u) * d, y = c.home[1] + Math.sin(u) * d; if (ok(x, y) && !(z === 'water' && len >= 1 && L.scene.cast.some(e => e.zone === 'edge' && Math.hypot(e.home[0] - x, e.home[1] - y) < 0.55 * (e.len_m + len) + Math.max(8, len * 3)))) { cx = x; cy = y; break; } } }   // (nor where a wader has its beat)
     if (L.scene.grid && z === 'bank' && !ok(cx, cy)) find: for (let r = 1; r < 24; r++) for (let q = 0; q < 16; q++) { const x = cx + Math.cos(q / 16 * TAU) * r, y = cy + Math.sin(q / 16 * TAU) * r; if (ok(x, y)) { cx = x; cy = y; break find; } }   // (a home a little off its ground moves to the nearest good place)
     // the loop: an ellipse, long along the river for swimmers and the hunter at the edge, rounder for walkers, wide circles for fliers
-    const mite = z === 'air' && len < 0.5;   // (an insect flies small rounds, low and slowly; a pterosaur wide ones)
-    let a = mite ? 3 + 2 * hash(i, k, 3) : z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? (L.reefs.length ? Math.max(0.9, len * 1.3) : Math.max(8, len * 3)) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
+    const mite = z === 'air' && len < 0.5, over = reachOf(L.scene);   // (its rounds keep it over the ground a reader can see, most of the time)
+      // (an insect flies small rounds, low and slowly; a pterosaur wide ones)
+    let a = mite ? 3 + 2 * hash(i, k, 3) : z === 'air' ? Math.min(62 + 20 * hash(i, 3), (0.72 + 0.2 * hash(i, 3)) * Math.min(over.hw, over.hh)) : z === 'edge' ? len * 0.8 : z === 'water' ? (L.reefs.length ? Math.max(0.9, len * 1.3) : Math.max(8, len * 3)) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
     let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? (L.reefs.length ? Math.max(0.5, len * 0.7) : Math.max(3, len * 0.9)) : z === 'sand' ? 0 : len * (0.5 + 0.25 * hash(i, 5));
     if (c.roam) { const m = k ? 0.7 + 0.5 * hash(i, k, 15) : 1; a = c.roam[0] * m; b = c.roam[1] * m; }
     const tilt = c.roam ? c.roam[2] * Math.PI / 180 : z === 'air' ? hash(i, 6) * TAU : z === 'bank' ? along + (hash(i, 7) - 0.5) * 1.2 : along;
@@ -223,7 +230,7 @@ export function fit(L: Lay): Walk[] {
     shore: (x, y) => L.at(x, y).shore,
     // shallow enough for the reader's animal to wade (you.ts): the water's edge, or a small stream from side to side; never the tar, nor off the plan
     ford: (x, y, len) => { const s = L.at(x, y).shore; return s <= len * 0.62 && s > -1.2 - 0.35 * len && Math.abs(x) < L.scene.world_m.w / 2 - len && Math.abs(y) < L.scene.world_m.h / 2 - len && ![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => L.surface(x + a * (0.8 + len * 0.45), y + b * (0.8 + len * 0.45)) === 'tar') && !L.trees.some(q => Math.hypot(q.x - x, q.y - y) < 0.8 + len * 0.1); },
-    drink: (x, y, len) => { const c = Math.cos((L.scene.turn_deg || 0) * Math.PI / 180), s = Math.sin((L.scene.turn_deg || 0) * Math.PI / 180); for (const d of [1, -1]) if (L.kind(x + d * c * len * 0.72, y + d * s * len * 0.72) === 'water') return d; return 0; },
+    drink: (x, y, len) => { const c = Math.cos((L.scene.turn_deg || 0) * Math.PI / 180), s = Math.sin((L.scene.turn_deg || 0) * Math.PI / 180); for (const d of [1, -1]) if ([0, 0.11, -0.11].every(o => L.kind(x + d * (c - o * s) * len * 0.72, y + d * (s + o * c) * len * 0.72) === 'water')) return d; return 0; },
     green: (x, y) => { const k = L.surface(x, y), d = L.at(x, y).shore; return k === 'marsh' ? 1 : k ? 0 : d < 9 ? 0.8 : 0.4; }, dry: (x, y) => { const k = L.surface(x, y); return (!k || k === 'sandy') && L.at(x, y).shore > 3; }, // how much of an animal standing there a nearer tree's crown would hide from the reader (0: none, 1: all): a crown stands up the page from its foot
     hid: (x, y, len) => { const a = (L.scene.turn_deg || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), X = x * c + y * s, Y = x * s - y * c; let most = 0; for (const q of L.trees) { const u = q.x * c + q.y * s - X, v = q.x * s - q.y * c - Y; if (v <= 0 || v > q.tall * 0.8) continue; most = Math.max(most, Math.min(1, Math.max(0, (q.crown / 2 + len * 0.45 - Math.abs(u)) / Math.min(q.crown, len)))); } return most; }, tree: (x, y) => Math.min(99, ...L.trees.map(q => Math.hypot(q.x - x, q.y - y) - q.crown / 2)), turn: (L.scene.turn_deg || 0) * Math.PI / 180, bodies: L.carcasses, mid: L.scene.open ? [L.scene.open.x, L.scene.open.y, Math.min(L.scene.open.wide_m || 99, L.scene.open.across_m)] : undefined }); for (const i of minds.walkers) { out[i].minds = minds; out[i].at = i; }
   return out;

@@ -1458,3 +1458,5 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .pl-pick .creature { display: block; width: 100%; height: 64px; } .pl-pick b { display: block; margin-top: 4px; font-size: 15px; line-height: 1.2; } .pl-pick li span { font-size: 13px; color: #cfc4ad; }
 @media (max-width: 760px) { .dio.carded .pl-pick { max-height: 72%; } .dio-foot .dio-be { align-self: center; } .dio.carded .dio-foot .dio-be { display: none; } }
 @media (max-height: 520px) { .pl-foot { flex-direction: row; justify-content: center; padding-top: 14px; gap: 16px; } .pl-need span { font-size: 12.5px; } .pl-end { max-height: calc(100% - 16px); transform: translate(-50%, -50%); } }
+/* (a tablet's width: the row of scenes takes a line of its own, so no words are squeezed into a column) */
+@media (min-width: 761px) and (max-width: 1180px) { .dio-foot { flex-wrap: wrap; row-gap: 8px; } .dio-foot .scenes { order: 9; flex: 1 1 100%; min-width: 0; } .dio-foot .dio-cap { margin-left: auto; } .dio-foot .dio-be { white-space: nowrap; } }
