@@ -1,0 +1,483 @@
+{
+ "id": "solnhofen",
+ "site": "solnhofen",
+ "name": "The Solnhofen Lagoons",
+ "where": "Bavaria, Germany",
+ "when": "about 150 million years ago",
+ "t": 150,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Archaeopteryx",
+   "plan": "runner",
+   "len_m": 0.45,
+   "zone": "bank",
+   "home": [
+    -7,
+    -3
+   ],
+   "start": 0.1,
+   "says": "A feathered dinosaur the size of a crow, on the way to being a bird.",
+   "tone": "#4a4650"
+  },
+  {
+   "name": "Compsognathus",
+   "plan": "runner",
+   "len_m": 0.9,
+   "zone": "bank",
+   "home": [
+    -8,
+    -15
+   ],
+   "start": 0.3,
+   "says": "A quick little dinosaur. One was found with a lizard inside it.",
+   "tone": "#9a8a4e"
+  },
+  {
+   "name": "Pterodactylus",
+   "plan": "pterosaur",
+   "len_m": 0.5,
+   "zone": "air",
+   "home": [
+    -4,
+    12
+   ],
+   "start": 0.3,
+   "says": "A flying reptile with a short tail. Many found here were young.",
+   "roam": [
+    13,
+    9,
+    20
+   ]
+  },
+  {
+   "name": "Rhamphorhynchus",
+   "plan": "pterosaur",
+   "len_m": 1.0,
+   "zone": "air",
+   "home": [
+    8,
+    2
+   ],
+   "start": 0.05,
+   "says": "A long-tailed flying reptile that ate fish. One had a small fish in its throat.",
+   "roam": [
+    12,
+    8,
+    110
+   ],
+   "n": 2,
+   "len_is": "wingspan"
+  },
+  {
+   "name": "Aspidorhynchus",
+   "plan": "snout-fish",
+   "len_m": 0.6,
+   "zone": "water",
+   "home": [
+    11,
+    -6
+   ],
+   "start": 0.2,
+   "says": "A long, armoured fish with a pointed snout. It hunted smaller fish.",
+   "tone": "#8aa39a",
+   "deep": 0.15,
+   "roam": [
+    9,
+    4,
+    80
+   ]
+  },
+  {
+   "name": "Leptolepides",
+   "plan": "slim-fish",
+   "len_m": 0.08,
+   "zone": "water",
+   "home": [
+    11,
+    8
+   ],
+   "start": 0.2,
+   "says": "A tiny fish, found in crowds.",
+   "tone": "#c9dcd6",
+   "n": 16,
+   "lives": "shoal",
+   "roam": [
+    6,
+    3.5,
+    100
+   ]
+  },
+  {
+   "name": "Tharsis",
+   "plan": "fish-stout",
+   "len_m": 0.25,
+   "zone": "water",
+   "home": [
+    13,
+    -18
+   ],
+   "start": 0.6,
+   "says": "A common fish. Some choked on floating belemnites, squid-like animals with a hard point.",
+   "tone": "#9fb6ac",
+   "n": 4,
+   "roam": [
+    6,
+    3,
+    70
+   ]
+  },
+  {
+   "name": "Mesolimulus",
+   "plan": "horseshoe",
+   "len_m": 0.13,
+   "zone": "water",
+   "home": [
+    8,
+    -13
+   ],
+   "start": 0.2,
+   "says": "A horseshoe crab. One left a trail 9.7 m long and lies at its end.",
+   "tone": "#8d7a50",
+   "at": [
+    [
+     8.4,
+     -14,
+     1.5,
+     60
+    ]
+   ]
+  },
+  {
+   "name": "Subplanites",
+   "plan": "coil",
+   "len_m": 0.12,
+   "zone": "water",
+   "home": [
+    6,
+    6
+   ],
+   "start": 0.2,
+   "says": "An ammonite. After it died its empty shell drifted and drew a line in the mud.",
+   "at": [
+    [
+     8,
+     17,
+     1.6,
+     20
+    ]
+   ]
+  },
+  {
+   "name": "Rhizostomites",
+   "plan": "jelly",
+   "len_m": 0.3,
+   "zone": "water",
+   "home": [
+    14,
+    16
+   ],
+   "start": 0.2,
+   "says": "A big jellyfish. The mud kept its shape.",
+   "tone": "#e4eef2",
+   "at": [
+    [
+     13,
+     14,
+     1,
+     0
+    ],
+    [
+     19,
+     -4,
+     1.2,
+     0
+    ],
+    [
+     17,
+     28,
+     0.9,
+     0
+    ]
+   ]
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same chain of islands, not from one known day.",
+ "land": "sand",
+ "unit_m": 0.2,
+ "green": 0.8,
+ "pal": {
+  "sand": "#ece2c4",
+  "sand1": "#e2d6b2",
+  "sand2": "#f5eed8",
+  "sand3": "#cfc39e",
+  "wet": "#c2b48c",
+  "deep": "#0f6f86",
+  "water2": "#1c8596",
+  "shallow": "#49b0ac",
+  "shoal": "#9adcc8",
+  "rust": "#d9c7a0",
+  "green": "#5f6f42",
+  "green2": "#9aa468",
+  "pine": "#3f5a3a",
+  "pine2": "#5f7a48",
+  "pine3": "#98a866",
+  "tan3": "#cfc0a0",
+  "tan2": "#efe4c8"
+ },
+ "world_m": {
+  "w": 260,
+  "h": 260
+ },
+ "open": {
+  "x": 1,
+  "y": 0,
+  "across_m": 60,
+  "wide_m": 29
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-west",
+  "shadow": 0.8
+ },
+ "ground": [
+  {
+   "id": "lagoon",
+   "from": "lagoon",
+   "says": "A wide lagoon of quiet, warm water.",
+   "look": "broad turquoise water",
+   "pool": true,
+   "outline": [
+    [
+     3,
+     -128
+    ],
+    [
+     128,
+     -128
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     20,
+     128
+    ],
+    [
+     8,
+     60
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     0,
+     -10
+    ],
+    [
+     5,
+     -26
+    ],
+    [
+     -4,
+     -50
+    ],
+    [
+     6,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "beach",
+   "from": "shore",
+   "says": "A beach of pale lime sand.",
+   "look": "a narrow cream rim"
+  },
+  {
+   "id": "cove",
+   "from": "lagoon",
+   "says": "A shallow pool left behind the beach.",
+   "look": "a small, bright pool",
+   "pool": true,
+   "outline": [
+    [
+     -24,
+     20
+    ],
+    [
+     -16,
+     18
+    ],
+    [
+     -11,
+     24
+    ],
+    [
+     -15,
+     30
+    ],
+    [
+     -23,
+     29
+    ]
+   ]
+  },
+  {
+   "id": "scrub",
+   "from": "scrub",
+   "says": "Low bushes, well apart. Not a blade of grass.",
+   "look": "low, dusty green bushes",
+   "form": "broadleaf",
+   "tall_m": 5,
+   "crown_m": 7,
+   "scatter": {
+    "gap_m": 13,
+    "keep": 0.5,
+    "shore_m": [
+     5,
+     900
+    ],
+    "clear": [
+     [
+      -6,
+      0,
+      8
+     ],
+     [
+      -8,
+      -16,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "conifer",
+   "from": "plants",
+   "says": "Small conifers with scaly leaves.",
+   "look": "a few dark, narrow trees",
+   "form": "conifer",
+   "tall_m": 13,
+   "crown_m": 8,
+   "at": [
+    [
+     -17,
+     12
+    ],
+    [
+     -30,
+     -20
+    ],
+    [
+     -40,
+     30
+    ],
+    [
+     -22,
+     -44
+    ]
+   ]
+  },
+  {
+   "id": "drift",
+   "from": "shore",
+   "says": "A piece of driftwood.",
+   "look": "a bleached log",
+   "at": [
+    [
+     -1,
+     -18,
+     8,
+     1.2,
+     0.7
+    ]
+   ],
+   "boulders": [
+    [
+     -3,
+     8,
+     1.6
+    ],
+    [
+     0,
+     20,
+     2
+    ],
+    [
+     -7,
+     -27,
+     2.4
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "flower",
+  "palm",
+  "mountain",
+  "ship",
+  "people",
+  "seagull",
+  "whale"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "no dying animal is shown"
+  ]
+ },
+ "card": {
+  "x": 2,
+  "y": 0,
+  "wide_m": 30
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Hot and still. The lagoon shines like glass.",
+   "from": "event-calm-salt",
+   "sun": 1,
+   "wind": 0.08
+  },
+  {
+   "at": 40,
+   "say": "A breeze from the open sea stirs the bushes.",
+   "from": "light",
+   "sun": 0.9,
+   "wind": 0.5
+  },
+  {
+   "at": 76,
+   "say": "A tropical storm drives over the islands.",
+   "from": "event-storm",
+   "sun": 0.7,
+   "wind": 1,
+   "cloud": 0.95,
+   "rain": 1,
+   "flood": 0.7
+  },
+  {
+   "at": 112,
+   "say": "It passes. Fine white mud will settle on the bottom.",
+   "from": "event-mud",
+   "sun": 0.35,
+   "wind": 0.15,
+   "cloud": 0.2
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "site": "mistakenpoint",
+ "about": "Mistaken Point as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 566,
+ "to": 564,
+ "lead": [
+  {
+   "name": "Fractofusus",
+   "did": "Spread in clusters across the mud",
+   "status": "documented",
+   "refs": [
+    "gehling2007",
+    "darroch2013",
+    "mitchell2015"
+   ],
+   "why": "The size and the clusters are measured. The runners are worked out from the pattern. What kind of living thing it was is still uncertain."
+  },
+  {
+   "name": "Charniodiscus procerus",
+   "did": "Stood on a stem, then was laid flat",
+   "status": "inferred",
+   "refs": [
+    "vixseboxse2021",
+    "gutarra2024"
+   ],
+   "why": "Its fossils lie in one direction, which suggests they stood up in the water until a flow pushed them over."
+  },
+  {
+   "name": "Bradgatia",
+   "did": "Stood like a small frilly bush",
+   "status": "inferred",
+   "refs": [
+    "gutarra2024",
+    "vixseboxse2021"
+   ],
+   "why": "It is known from flattened fossils. The upright bush is worked out from how they were squashed and laid down."
+  },
+  {
+   "name": "Beothukis",
+   "did": "Stood as one paddle-shaped frond",
+   "status": "inferred",
+   "refs": [
+    "darroch2013",
+    "vixseboxse2021"
+   ],
+   "why": "Its size is measured. One study says it stood up in the water because all were felled one way. Another paper calls it a recliner that lay on the mud."
+  },
+  {
+   "name": "Thectardis",
+   "did": "May have stood on its pointed end",
+   "status": "inferred",
+   "refs": [
+    "clapham2004",
+    "mitchell2018",
+    "vixseboxse2021"
+   ],
+   "why": "It is known only as flat triangles. Its finders worked out the cone, and the pointed end stuck in the mat."
+  }
+ ],
+ "noweb": "Nobody knows how any of these eight fed. No meal has been found.",
+ "short": "Mistaken Point",
+ "say": "On a sea cliff in Newfoundland, a piece of sea floor from 565 million years ago lies open to the sky. Soft fronds stood here in the dark, before fish, shells or bones. They were not plants, and nobody is sure they were animals. Then ash from a volcano sank through the water and covered them where they stood.",
+ "rests": [
+  "what-were-they",
+  "light",
+  "event-ash",
+  "nothing-moves",
+  "together"
+ ],
+ "tie": {
+  "say": "The ash that covered this garden is the reason we can see it.",
+  "how": "The ash settled over the fronds and kept their shapes. It also holds tiny crystals that tell its age.",
+  "status": "documented",
+  "refs": [
+   "matthews2020"
+  ]
+ },
+ "heads": {
+  "land": "On the sea floor"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The old sea floor is now cliffs and ledges at the corner of an island."
+ }
+}

@@ -14,8 +14,8 @@
  "open": {
   "x": 38,
   "y": -9,
-  "across_m": 78,
-  "wide_m": 52
+  "across_m": 72,
+  "wide_m": 48
  },
  "turn_deg": 60,
  "light": {
@@ -528,7 +528,8 @@
      0.31
     ],
     "coat": "bands"
-   }
+   },
+   "tone": "#7d7f86"
   },
   {
    "name": "Carcharodontosaurus",
@@ -547,7 +548,8 @@
      0.17
     ],
     "coat": "blotch"
-   }
+   },
+   "tone": "#a5653f"
   },
   {
    "name": "Deltadromeus",
@@ -565,7 +567,8 @@
      0.07
     ],
     "coat": "bands"
-   }
+   },
+   "tone": "#9a7b46"
   },
   {
    "name": "an abelisaurid",
@@ -589,7 +592,8 @@
      0.25
     ],
     "coat": "blotch"
-   }
+   },
+   "tone": "#8c5a4a"
   },
   {
    "name": "Rebbachisaurus",
@@ -608,7 +612,8 @@
      0.13
     ],
     "coat": "dapple"
-   }
+   },
+   "tone": "#8f9a8e"
   },
   {
    "name": "side-necked turtles",

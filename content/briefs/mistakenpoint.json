@@ -1,0 +1,382 @@
+{
+ "id": "mistakenpoint",
+ "site": "mistakenpoint",
+ "title": "The sea floor at Mistaken Point",
+ "current_as_of": "2026-12-21",
+ "summary": "A deep, dark sea floor in what is now Newfoundland, about 565 million years ago: soft fronds, bushes, cones and spindles on a skin of microbes, buried by volcanic ash.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The rocks are sea cliffs and ledges at the south-east corner of Newfoundland, Canada.",
+    "status": "documented",
+    "why": "This is where the fossils are found today.",
+    "refs": [
+     "matthews2020"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 565 million years ago.",
+    "status": "documented",
+    "why": "Zircon crystals in the ash on this surface give 565.00 million years, give or take 0.64 million.",
+    "refs": [
+     "matthews2020"
+    ]
+   },
+   {
+    "id": "one-surface",
+    "says": "The scene shows one real piece of sea floor. Scientists call it the E surface.",
+    "status": "documented",
+    "why": "Every kind shown was measured on it. The rocks around it hold 76 fossil layers, from about 574 to 564 million years old.",
+    "refs": [
+     "matthews2020",
+     "vixseboxse2021"
+    ]
+   },
+   {
+    "id": "setting",
+    "says": "The foot of a long underwater slope, far below the waves.",
+    "status": "inferred",
+    "why": "The mud came down in slides and muddy flows, and there are no ripples made by waves.",
+    "refs": [
+     "wood2003"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "water",
+    "says": "Deep, cold-looking, dark sea water covers everything. There is no shore and no surface in view.",
+    "status": "inferred",
+    "why": "The rocks show a deep slope. The temperature and the colour of the water are not known.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "near-black blue-green; no surface shimmer, no sun rays"
+   },
+   {
+    "id": "depth",
+    "says": "Deeper than storm waves could stir. Nobody has a number we could check.",
+    "status": "inferred",
+    "why": "No marks made by waves are found in these rocks.",
+    "refs": [
+     "wood2003"
+    ],
+    "depth_m": null,
+    "picture": "do not print a depth in metres"
+   },
+   {
+    "id": "light",
+    "says": "No sunlight reached the sea floor. The picture is lit so that you can see.",
+    "status": "inferred",
+    "why": "The sea floor lay below the depth that sunlight reaches, so these were not plants living on light.",
+    "refs": [
+     "gehling2007",
+     "wood2003"
+    ],
+    "picture": "one soft lamp-like pool of light, named on the picture as ours; darkness at every edge"
+   },
+   {
+    "id": "ground",
+    "says": "Fine, soft mud, almost level.",
+    "status": "documented",
+    "why": "The rocks are thin layers of fine mud and silt from muddy flows, with ash between.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "smooth grey-brown mud, no sand ripples; the real colour is not known"
+   },
+   {
+    "id": "mat",
+    "says": "A thin skin of microbes held the top of the mud together.",
+    "status": "inferred",
+    "why": "Thectardis is thought to have stood in mud that was bound by microbes. The skin’s colour and thickness are not known.",
+    "refs": [
+     "clapham2004"
+    ],
+    "picture": "a faint, slightly wrinkled film over the mud, darker than the mud; never bright green"
+   },
+   {
+    "id": "slope",
+    "says": "The sea floor sloped gently down to the south-east, as directions run today.",
+    "status": "documented",
+    "why": "Slumps, slides and the direction of muddy flows all agree.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "no visible hill; a very slight tilt at most. Newfoundland has moved and turned since, so do not add an ancient compass"
+   },
+   {
+    "id": "current",
+    "says": "A steady current ran along the slope. At other times water moved up and down it.",
+    "status": "inferred",
+    "why": "The directions in which the fronds were laid show these currents. They may have brought the food that kept the fronds alive.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "drifting specks moving mostly across the slope; upright fronds all lean the same way"
+   },
+   {
+    "id": "density",
+    "says": "About 30 stood in each square metre. Half were Fractofusus.",
+    "status": "inferred",
+    "why": "Scientists built 25 model squares from the mapped fossils. They hold 14 to 47 each, and 31 on average.",
+    "refs": [
+     "gutarra2024"
+    ],
+    "per_m2": {
+     "mean": 30.9,
+     "low": 14,
+     "high": 47
+    },
+    "picture": "in one square metre: 15 Fractofusus, 6 tall Charniodiscus, 2 small Charniodiscus, 3 Primocandelabrum, 2 Bradgatia, 1 Beothukis, 1 Plumeropriscum, and a Thectardis in one square out of three. Leave plenty of bare mat"
+   },
+   {
+    "id": "height",
+    "says": "This was a low garden. Most of it stood below the top of a coffee mug.",
+    "status": "inferred",
+    "why": "In the model squares most fronds are 2 to 8 centimetres tall. A few reach 20 to 30.",
+    "refs": [
+     "gutarra2024",
+     "darroch2013"
+    ],
+    "picture": "one or two tall fronds per few square metres; everything else ankle-low"
+   },
+   {
+    "id": "clusters",
+    "says": "Small Fractofusus sat round middling ones, and those sat round the biggest.",
+    "status": "documented",
+    "why": "The pattern was measured. It fits runners, like a strawberry plant’s, better than chance.",
+    "refs": [
+     "mitchell2015"
+    ],
+    "picture": "nested clusters at two scales, never even rows"
+   },
+   {
+    "id": "runners",
+    "says": "Thin threads joined some fronds in these rocks.",
+    "status": "documented",
+    "why": "Most threads are 2 to 40 centimetres long and a few reach 4 metres. They are found with at least seven kinds of frond, on many surfaces. We could not check that they are on this one.",
+    "refs": [
+     "liu2020"
+    ],
+    "picture": "a few hair-thin threads on the mud, marked inferred; do not join every frond"
+   },
+   {
+    "id": "remains",
+    "says": "Here and there lay lumpy, rotted remains of fronds that had already died.",
+    "status": "inferred",
+    "why": "Shapeless fossils on this surface match the positions of Fractofusus and Charniodiscus, so they are read as decayed ones.",
+    "refs": [
+     "mitchell2018"
+    ],
+    "picture": "a few blurred, low lumps with no branches"
+   },
+   {
+    "id": "event-ash",
+    "says": "EVENT. Ash from a volcano settled through the water and buried everything where it stood.",
+    "status": "documented",
+    "why": "The fossils lie beneath ash, here and on more than a hundred other surfaces. This one is about 565.0 million years old.",
+    "refs": [
+     "wood2003",
+     "matthews2020"
+    ],
+    "picture": "pale grey flakes sinking, thickening to a blanket; no lava and no fire. The ash colour, depth and time taken are not known to us"
+   },
+   {
+    "id": "event-felling",
+    "says": "EVENT. A flow swept through and laid the fronds down.",
+    "status": "inferred",
+    "why": "Bradgatia and Thectardis fell two ways, as if hit by the rough front of the flow. Stemmed fronds fell one way, as if laid down by its smoother tail.",
+    "refs": [
+     "vixseboxse2021"
+    ],
+    "picture": "stemmed fronds all swing to one side; Bradgatia and Thectardis fall in two directions"
+   },
+   {
+    "id": "event-mud",
+    "says": "EVENT. Now and then a cloud of mud rolled down the slope and left a fresh layer.",
+    "status": "documented",
+    "why": "The rocks are mostly stacks of these flows. The scene is a quiet time between them.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "a low, billowing brown cloud coming down-slope"
+   },
+   {
+    "id": "event-slump",
+    "says": "EVENT. Sometimes part of the slope itself gave way and slid.",
+    "status": "documented",
+    "why": "Slumped and slid layers are found in the rocks, and more often higher up. None is claimed for this surface.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "best told in words, not drawn on this surface"
+   },
+   {
+    "id": "event-current",
+    "says": "EVENT. The current changed direction, from along the slope to up or down it.",
+    "status": "inferred",
+    "why": "Fronds on different surfaces were laid in different directions. Tides or winds far above may have driven the change.",
+    "refs": [
+     "wood2003"
+    ],
+    "picture": "leaning fronds swing slowly round together"
+   },
+   {
+    "id": "ash-dates",
+    "says": "Four layers of ash and ashy rock here date to about 574.2, 567.6, 565.0 and 564.1 million years ago.",
+    "status": "documented",
+    "why": "Each date comes from zircon crystals and is good to about 0.7 million years. The last is a greatest possible age.",
+    "refs": [
+     "matthews2020"
+    ]
+   },
+   {
+    "id": "left-out",
+    "says": "Never draw fish, jellyfish, crabs, worms, shells, corals, seaweed, burrows, sunbeams, waves, sand ripples or bubbles. And never give anything here eyes, a mouth or legs.",
+    "status": "inferred",
+    "why": "None is among the kinds measured on this surface, and light did not reach it.",
+    "refs": [
+     "vixseboxse2021",
+     "gehling2007",
+     "wood2003"
+    ]
+   }
+  ],
+  "life": [
+   {
+    "id": "what-were-they",
+    "says": "Most of these are not known for certain to be animals. They were living things, and they were not plants.",
+    "status": "inferred",
+    "why": "No mouth or gut is described in the work we read. The branching ones may sit near the very start of the animal family tree.",
+    "refs": [
+     "gehling2007"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "together",
+    "says": "These lived side by side. The ash caught them where they stood.",
+    "status": "documented",
+    "why": "All eight kinds were measured on the same surface. This is stronger than sharing a rock layer.",
+    "refs": [
+     "vixseboxse2021",
+     "mitchell2018"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "nothing-moves",
+    "says": "Nothing in this scene swims or walks. The only movement is the water’s.",
+    "status": "inferred",
+    "why": "All eight kinds were fixed or resting in place. Trails made by something that crept are known elsewhere in this reserve, so we do not say nothing on Earth moved.",
+    "refs": [
+     "mitchell2018",
+     "matthews2020"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "spreading",
+    "says": "Fractofusus had two ways to spread: runners nearby, and young that drifted to new places.",
+    "status": "inferred",
+    "why": "The clusters fit runners. The scattered positions of the largest ones fit young carried by water.",
+    "refs": [
+     "mitchell2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "no-season",
+    "says": "They seem to have bred all year round.",
+    "status": "inferred",
+    "why": "Sizes run smoothly from small to large, with no separate year groups. That was checked for Fractofusus and Beothukis here.",
+    "refs": [
+     "darroch2013"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "stirring",
+    "says": "Together the fronds stirred the water passing through them.",
+    "status": "inferred",
+    "why": "This comes from a computer model of the flow. Stirring may have brought them more oxygen and food.",
+    "refs": [
+     "gutarra2024"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A quiet hour in the dark. Fronds lean in a slow current. Specks drift by. Then the first grey flakes of ash begin to sink.",
+    "status": "imagined",
+    "why": "The living things, their numbers and the ash are real. The hour, the drifting specks and the first flakes are ours.",
+    "refs": [
+     "wood2003",
+     "gutarra2024"
+    ]
+   },
+   {
+    "id": "why-we-know",
+    "says": "The ash that ended this garden is the reason we can see it.",
+    "status": "documented",
+    "why": "It covered soft bodies that would normally rot away, and kept their shapes and places.",
+    "refs": [
+     "wood2003",
+     "mitchell2018"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "thectardis-2004",
+    "says": "In 2004 the plain cones were named Thectardis, from more than 200 fossils on two surfaces.",
+    "status": "documented",
+    "why": "One is this surface. The other is about ten million years older.",
+    "refs": [
+     "clapham2004"
+    ]
+   },
+   {
+    "id": "spindles-2007",
+    "says": "In 2007 the spindles, the commonest fossils here, were at last named Fractofusus.",
+    "status": "documented",
+    "why": "Two species were named.",
+    "refs": [
+     "gehling2007"
+    ]
+   },
+   {
+    "id": "clusters-2015",
+    "says": "In 2015 scientists worked out how Fractofusus spread by mapping where each one lay.",
+    "status": "documented",
+    "why": "They compared the real map with patterns made by different ways of spreading.",
+    "refs": [
+     "mitchell2015"
+    ]
+   },
+   {
+    "id": "map-2018",
+    "says": "By 2018 two whole surfaces had been mapped to the millimetre.",
+    "status": "documented",
+    "why": "The map showed which kinds shared patches and which did not.",
+    "refs": [
+     "mitchell2018"
+    ]
+   },
+   {
+    "id": "threads-2020",
+    "says": "In 2020 thin threads were reported running between fronds.",
+    "status": "documented",
+    "why": "Some fronds of one kind seem to be joined directly.",
+    "refs": [
+     "liu2020"
+    ]
+   }
+  ]
+ }
+}

@@ -11,9 +11,9 @@ export const DOORS = (sitesJson as unknown as Site[]).filter(s => s.story && s.d
 export const sceneHref = (s: { id: string; t: number }) => '#/diorama/' + s.id + '/at/' + s.t;
 const far = (a: number, b: number) => Math.abs(Math.log(Math.max(a, 0.01) / Math.max(b, 0.01)));
 export function SceneRow({ t, here, onGo }: { t: number; here?: string; onGo?: (id: string) => boolean }) {
-  const ul = useRef<HTMLUListElement>(null), next = DOORS.reduce((a, s) => far(s.t, t) < far(a.t, t) ? s : a, DOORS[0]).id;
+  const first = useRef(true), ul = useRef<HTMLUListElement>(null), next = DOORS.reduce((a, s) => far(s.t, t) < far(a.t, t) ? s : a, DOORS[0]).id;
   useEffect(() => { const u = ul.current, li = u?.querySelector<HTMLElement>('[data-place="' + next + '"]')?.parentElement; if (!u || !li) return;
-    u.scrollTo({ left: li.offsetLeft - (u.clientWidth - li.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, [next]);
+    u.scrollTo({ left: li.offsetLeft - (u.clientWidth - li.offsetWidth) / 2, behavior: first.current || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); first.current = false; }, [next]);
   return <nav className="scenes" aria-label="Live scenes, oldest first"><b className="scenes-t">Live scenes</b><ul ref={ul}>{DOORS.map(s => <li key={s.id}>
     <a data-place={s.id} href={sceneHref(s)} className={s.id === next ? 'near' : ''} aria-current={s.id === here ? 'page' : undefined} aria-label={'Go into the scene: ' + s.name + ', ' + s.t + ' million years ago'}
       onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (onGo && onGo(s.id)) e.preventDefault(); }}>

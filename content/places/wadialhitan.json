@@ -1,0 +1,190 @@
+{
+ "id": "wadialhitan",
+ "name": "Wadi Al-Hitan",
+ "where": "Fayum, Western Desert, Egypt",
+ "at": [
+  29.27,
+  30.04
+ ],
+ "t": 37,
+ "from": 38,
+ "to": 36,
+ "when": "about 37 million years ago",
+ "level": "Birket Qarun Formation",
+ "blurb": "Whales in the desert. This dry valley was once a warm, shallow sea, where a giant whale hunted the young of a smaller one.",
+ "setting": "A sandy sea floor sloping gently away from the coast, below the breaking waves. Mud lay farther out, in deeper water.",
+ "rock": "Fine sandstone, laid down as sea bed sand, with bands of mud between. It is called the Birket Qarun Formation.",
+ "plants": "No plant is certain in this scene. Famous “mangrove roots” here are now read by many scientists as burrows. Sea plants are likely, since sea cows lived here.",
+ "know": "Hundreds of whale skeletons lie here. Some still have tiny back legs. One big whale has its last meals inside, and young whales have tooth marks on their heads.",
+ "debate": "Was this a nursery where whales had their calves? Some scientists think so, because so many young ones died here. Others say nothing shows that whales gathered here more than anywhere else.",
+ "cast": [
+  {
+   "name": "Basilosaurus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Only grown ones have been found here. No fossil read shows them travelling together.",
+   "len": 16,
+   "sz": {
+    "k": "about",
+    "a": 16
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "fahlke2012",
+    "text": "16 m for one Egyptian skeleton (read in excerpts); other sources give 15 to 18 m"
+   },
+   "note": "a very long, slim whale with big teeth and tiny back legs",
+   "outline": "Basilosaurus"
+  },
+  {
+   "name": "Dorudon",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Drawn as a mother and calf. Grown and young ones lie in the same rocks, but no fossil read shows a pair swimming together.",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "fahlke2012",
+    "text": "5 m for an adult, quoting Uhen 2004 (read in excerpts)"
+   },
+   "note": "a smaller whale, about the size of a big car, shown with a calf",
+   "outline": "Dorudon"
+  },
+  {
+   "name": "Eotheroides",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": null,
+   "len": 2.3,
+   "sz": {
+    "k": "about",
+    "a": 2.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "an early sea cow, a cousin of the dugong",
+   "outline": "Pezosiren"
+  },
+  {
+   "name": "Lemon shark cousin (Negaprion)",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Many teeth in one place are not a school of sharks. One shark sheds thousands.",
+   "len": 2.5,
+   "sz": {
+    "k": "about",
+    "a": 2.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a shark related to today’s lemon shark; the commonest big shark in these sands",
+   "outline": "Great White Shark"
+  },
+  {
+   "name": "Otodus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Its teeth are rare here.",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big shark from the family line of megalodon, rare here",
+   "outline": "Great White Shark"
+  },
+  {
+   "name": "Sawfish",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 4.5,
+   "sz": {
+    "k": "about",
+    "a": 4.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a flat ray with a long, toothed saw for a snout"
+  },
+  {
+   "name": "Qarmoutus",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big sea catfish"
+  },
+  {
+   "name": "Pycnodus",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": null,
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a deep-bodied fish; one was found inside a Basilosaurus"
+  },
+  {
+   "name": "Sea turtle",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": null,
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a sea turtle; which kind is not known from the sources read",
+   "outline": "Archelon"
+  },
+  {
+   "name": "Eopelecanus",
+   "zone": "air",
+   "depth": null,
+   "lives_why": "It is known from one bone.",
+   "len": 1.2,
+   "sz": {
+    "k": "about",
+    "a": 1.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the oldest pelican known"
+  }
+ ]
+}

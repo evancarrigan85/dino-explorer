@@ -14,7 +14,7 @@
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
 import { hash } from './scene';
-import { vn } from './lands';
+import { SUN, vn } from './lands';
 
 export const UP = 0.8;            // how far up the page a metre of height is drawn, as a share of a metre along the ground
 export const ACCENT = '#f2542d';  // the one bright colour: only ever on an animal
@@ -22,14 +22,17 @@ const SAIL = '#b9683f', INK = 'rgba(30,30,36,.82)', SHADOW = 'rgba(20,24,46,.2)'
 
 type Bead = [u: number, z: number, r: number, w?: number];   // along the body (−0.5 the tail's tip, 0.5 the snout), height of its middle, half its depth, half its width
 export interface Plan {
-  kind: 'walk' | 'wade' | 'float' | 'swim' | 'fly' | 'shell' | 'snake';
+  kind: 'walk' | 'wade' | 'float' | 'swim' | 'fly' | 'shell' | 'snake' | 'stand' | 'person';
+  form?: 'leaf' | 'spindle' | 'bush' | 'mop' | 'cone' | 'sponge' | 'coil' | 'jelly' | 'heap';   // what stands or lies in one place (see `standing`)
   spine: Bead[];
   legs?: [u: number, w: number][];        // a pair of legs: where along the body, how far out from its middle line
   sail?: [u: number, h: number][];        // a sail along the back: its height above the back
   wing?: [u: number, v: number][];        // one wing's outline, from the shoulder round the tip to the hip (v: out from the body)
   mark: [u0: number, u1: number, where: 'body' | 'top'];   // where the bright colour goes
   tone: string;
-  fish?: { head: number; plates?: boolean; fins: [u: number, l: number, back: number][]; jaw?: boolean; shrimp?: boolean };   // drawn whole, from above (see `fishBody`): how far back its head goes, armour plates, its side fins
+  fish?: { head: number; plates?: boolean; fins: [u: number, l: number, back: number][]; jaw?: boolean; shrimp?: boolean; long?: boolean; dorsal?: number; coat?: 'mottle' | 'plain' | 'shell' | 'ribs' | 'rings' | 'scales';
+    // the parts some animals have besides: two jointed arms in front; a trunk with a claw; eyes on stalks, or five of them; long horns or spines in pairs [where, how long, how far back]; feelers; a saw; a whale's tail; a spike of a tail
+    arms?: number; trunk?: number; stalks?: boolean; five?: boolean; horns?: number[][]; feelers?: number; saw?: number; fluke?: number; spike?: number };   // drawn whole, from above (see `fishBody`): how far back its head goes, armour plates, its side fins
   sway: number;                           // how far the tail swings, as a share of the length
 }
 
@@ -68,6 +71,66 @@ export const PLANS: Record<string, Plan> = {
     spine: [[-0.5, 0, 0, 0.01], [-0.36, 0, 0, 0.035], [-0.1, 0, 0, 0.07], [0.12, 0, 0, 0.082], [0.3, 0, 0, 0.078], [0.42, 0, 0, 0.058], [0.5, 0, 0, 0.03]] },
   'slim-fish': { kind: 'swim', tone: '#9fb3b0', sway: 0.08, mark: [0, 0, 'body'], fish: { head: 0.32, fins: [[0.26, 0.07, 0.8], [-0.1, 0.04, 0.8]] },
     spine: [[-0.5, 0, 0, 0.005], [-0.3, 0, 0, 0.025], [0.0, 0, 0, 0.05], [0.25, 0, 0, 0.055], [0.42, 0, 0, 0.042], [0.5, 0, 0, 0.018]] },
+  // the big swimmers of the open sea, from above
+  mosasaur: { kind: 'swim', tone: '#4c5a58', sway: 0.1, mark: [0, 0, 'body'], fish: { head: 0.27, coat: 'mottle', long: true, fins: [[0.17, 0.13, 0.85], [-0.12, 0.1, 0.9]] },
+    spine: [[-0.5, 0, 0, 0.004], [-0.42, 0, 0, 0.014], [-0.33, 0, 0, 0.018], [-0.2, 0, 0, 0.03], [-0.05, 0, 0, 0.052], [0.08, 0, 0, 0.062], [0.19, 0, 0, 0.052], [0.27, 0, 0, 0.036], [0.33, 0, 0, 0.041], [0.41, 0, 0, 0.026], [0.47, 0, 0, 0.016], [0.5, 0, 0, 0.007]] },
+  plesiosaur: { kind: 'swim', tone: '#5f6a62', sway: 0.03, mark: [0, 0, 'body'], fish: { head: 0.3, coat: 'plain', long: true, fins: [[0.12, 0.25, 0.62], [-0.2, 0.23, 0.72]] },
+    spine: [[-0.5, 0, 0, 0.006], [-0.38, 0, 0, 0.028], [-0.24, 0, 0, 0.08], [-0.06, 0, 0, 0.112], [0.1, 0, 0, 0.098], [0.2, 0, 0, 0.05], [0.27, 0, 0, 0.034], [0.32, 0, 0, 0.04], [0.4, 0, 0, 0.02], [0.5, 0, 0, 0.008]] },
+  shark: { kind: 'swim', tone: '#667480', sway: 0.09, mark: [0, 0, 'body'], fish: { head: 0.25, coat: 'plain', dorsal: 0.04, fins: [[0.16, 0.2, 0.74], [-0.2, 0.07, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.006], [-0.4, 0, 0, 0.016], [-0.3, 0, 0, 0.022], [-0.12, 0, 0, 0.055], [0.08, 0, 0, 0.08], [0.25, 0, 0, 0.074], [0.38, 0, 0, 0.052], [0.46, 0, 0, 0.028], [0.5, 0, 0, 0.01]] },
+  'big-fish': { kind: 'swim', tone: '#6d8791', sway: 0.08, mark: [0, 0, 'body'], fish: { head: 0.33, coat: 'plain', dorsal: -0.2, fins: [[0.28, 0.1, 0.8], [-0.12, 0.05, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.008], [-0.42, 0, 0, 0.014], [-0.2, 0, 0, 0.036], [0.05, 0, 0, 0.05], [0.28, 0, 0, 0.052], [0.4, 0, 0, 0.042], [0.47, 0, 0, 0.03], [0.5, 0, 0, 0.018]] },
+  'sea-turtle': { kind: 'swim', tone: '#6f6a48', sway: 0.01, mark: [0, 0, 'body'], fish: { head: 0.27, coat: 'shell', fins: [[0.2, 0.42, 0.6], [-0.26, 0.17, 0.86]] },
+    spine: [[-0.5, 0, 0, 0.012], [-0.4, 0, 0, 0.08], [-0.25, 0, 0, 0.2], [-0.02, 0, 0, 0.27], [0.16, 0, 0, 0.23], [0.25, 0, 0, 0.13], [0.3, 0, 0, 0.066], [0.4, 0, 0, 0.07], [0.5, 0, 0, 0.022]] },
+  diver: { kind: 'swim', tone: '#4d5156', sway: 0.02, mark: [0, 0, 'body'], fish: { head: 0.24, coat: 'plain', long: true, fins: [[-0.3, 0.17, 0.96]] },
+    spine: [[-0.5, 0, 0, 0.012], [-0.38, 0, 0, 0.06], [-0.2, 0, 0, 0.1], [0.0, 0, 0, 0.09], [0.12, 0, 0, 0.045], [0.24, 0, 0, 0.022], [0.32, 0, 0, 0.026], [0.38, 0, 0, 0.014], [0.5, 0, 0, 0.005]] },
+  seabird: { kind: 'fly', tone: '#f2efe4', sway: 0, mark: [0, 0, 'body'],
+    spine: [[-0.24, 0, 0, 0.05], [-0.14, 0, 0, 0.03], [0.0, 0, 0, 0.05], [0.12, 0, 0, 0.035], [0.2, 0, 0, 0.028], [0.3, 0, 0, 0.005]], wing: [[0.12, 0.03], [0.17, 0.22], [0.02, 0.5], [-0.05, 0.24], [-0.06, 0.04]] },
+  // whales and other big swimmers, from above
+  whale: { kind: 'swim', tone: '#56636a', sway: 0.035, mark: [0, 0, 'body'], fish: { head: 0.34, coat: 'mottle', long: true, fluke: 0.085, fins: [[0.27, 0.08, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.006], [-0.4, 0, 0, 0.014], [-0.2, 0, 0, 0.03], [0.05, 0, 0, 0.042], [0.22, 0, 0, 0.044], [0.32, 0, 0, 0.034], [0.38, 0, 0, 0.03], [0.44, 0, 0, 0.02], [0.5, 0, 0, 0.007]] },
+  'small-whale': { kind: 'swim', tone: '#6a767a', sway: 0.04, mark: [0, 0, 'body'], fish: { head: 0.28, coat: 'plain', long: true, fluke: 0.11, fins: [[0.19, 0.12, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.008], [-0.38, 0, 0, 0.026], [-0.18, 0, 0, 0.066], [0.05, 0, 0, 0.084], [0.2, 0, 0, 0.076], [0.28, 0, 0, 0.056], [0.34, 0, 0, 0.05], [0.42, 0, 0, 0.032], [0.5, 0, 0, 0.012]] },
+  seacow: { kind: 'swim', tone: '#7a7468', sway: 0.03, mark: [0, 0, 'body'], fish: { head: 0.32, coat: 'plain', fluke: 0.12, fins: [[0.22, 0.13, 0.85], [-0.2, 0.07, 0.9]] },
+    spine: [[-0.5, 0, 0, 0.012], [-0.36, 0, 0, 0.05], [-0.14, 0, 0, 0.12], [0.08, 0, 0, 0.13], [0.24, 0, 0, 0.095], [0.34, 0, 0, 0.06], [0.44, 0, 0, 0.052], [0.5, 0, 0, 0.03]] },
+  sawray: { kind: 'swim', tone: '#8d8560', sway: 0.05, mark: [0, 0, 'body'], fish: { head: 0.16, coat: 'plain', dorsal: -0.2, saw: 0.24, fins: [[0.08, 0.15, 0.6], [-0.14, 0.07, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.008], [-0.4, 0, 0, 0.022], [-0.2, 0, 0, 0.05], [0.0, 0, 0, 0.085], [0.12, 0, 0, 0.088], [0.2, 0, 0, 0.066], [0.26, 0, 0, 0.034], [0.3, 0, 0, 0.018], [0.5, 0, 0, 0.012]] },
+  catfish: { kind: 'swim', tone: '#7b7a62', sway: 0.09, mark: [0, 0, 'body'], fish: { head: 0.24, coat: 'mottle', dorsal: 0.12, feelers: 0.24, fins: [[0.2, 0.13, 0.8], [-0.12, 0.05, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.008], [-0.38, 0, 0, 0.02], [-0.1, 0, 0, 0.055], [0.15, 0, 0, 0.08], [0.34, 0, 0, 0.086], [0.45, 0, 0, 0.066], [0.5, 0, 0, 0.03]] },
+  'snout-fish': { kind: 'swim', tone: '#8fa39c', sway: 0.07, mark: [0, 0, 'body'], fish: { head: 0.24, coat: 'scales', long: true, fins: [[0.18, 0.07, 0.8], [-0.24, 0.05, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.01], [-0.36, 0, 0, 0.028], [-0.1, 0, 0, 0.044], [0.14, 0, 0, 0.046], [0.27, 0, 0, 0.036], [0.35, 0, 0, 0.018], [0.5, 0, 0, 0.004]] },
+  'big-amphibian': { kind: 'swim', tone: '#6c6a4c', sway: 0.12, mark: [0, 0, 'body'], fish: { head: 0.26, coat: 'mottle', fins: [[0.16, 0.12, 0.7], [-0.14, 0.12, 0.8]] },
+    spine: [[-0.5, 0, 0, 0.004], [-0.3, 0, 0, 0.026], [-0.12, 0, 0, 0.07], [0.08, 0, 0, 0.092], [0.22, 0, 0, 0.082], [0.32, 0, 0, 0.1], [0.42, 0, 0, 0.08], [0.5, 0, 0, 0.04]] },
+  horseshoe: { kind: 'swim', tone: '#7c6a48', sway: 0.02, mark: [0, 0, 'body'], fish: { head: 0.1, coat: 'plain', spike: 0.36, fins: [] },
+    spine: [[-0.16, 0, 0, 0.05], [-0.08, 0, 0, 0.13], [0.04, 0, 0, 0.17], [0.12, 0, 0, 0.23], [0.3, 0, 0, 0.24], [0.42, 0, 0, 0.19], [0.5, 0, 0, 0.08]] },
+  // animals of the Cambrian sea floor, from above
+  anomalocaris: { kind: 'swim', tone: '#a0563c', sway: 0.03, mark: [0, 0, 'body'], fish: { head: 0.24, coat: 'rings', arms: 0.26, stalks: true, fins: [[0.2, 0.1, 0.9], [0.13, 0.13, 0.95], [0.06, 0.145, 1], [-0.01, 0.145, 1.02], [-0.08, 0.135, 1.05], [-0.15, 0.115, 1.1], [-0.22, 0.09, 1.15], [-0.36, 0.11, 1.35], [-0.42, 0.1, 1.5]] },
+    spine: [[-0.5, 0, 0, 0.012], [-0.4, 0, 0, 0.03], [-0.2, 0, 0, 0.055], [0.0, 0, 0, 0.075], [0.16, 0, 0, 0.078], [0.26, 0, 0, 0.07], [0.34, 0, 0, 0.05], [0.38, 0, 0, 0.025]] },
+  opabinia: { kind: 'swim', tone: '#8a7a54', sway: 0.04, mark: [0, 0, 'body'], fish: { head: 0.2, coat: 'rings', trunk: 0.26, five: true, fins: [[0.14, 0.09, 0.9], [0.07, 0.1, 0.95], [0, 0.1, 1], [-0.07, 0.095, 1.05], [-0.14, 0.08, 1.1], [-0.3, 0.12, 1.4], [-0.36, 0.11, 1.5]] },
+    spine: [[-0.45, 0, 0, 0.015], [-0.3, 0, 0, 0.04], [-0.1, 0, 0, 0.07], [0.08, 0, 0, 0.075], [0.18, 0, 0, 0.066], [0.27, 0, 0, 0.04], [0.3, 0, 0, 0.02]] },
+  marrella: { kind: 'swim', tone: '#6f5f86', sway: 0.02, mark: [0, 0, 'body'], fish: { head: 0.26, coat: 'rings', feelers: 0.4, horns: [[0.34, 0.62, 1.55], [0.24, 0.5, 1.75]], fins: [[0.14, 0.14, 0.9], [0.02, 0.13, 1], [-0.1, 0.1, 1.1]] },
+    spine: [[-0.42, 0, 0, 0.008], [-0.2, 0, 0, 0.03], [0.05, 0, 0, 0.055], [0.22, 0, 0, 0.07], [0.34, 0, 0, 0.075], [0.42, 0, 0, 0.03]] },
+  hallucigenia: { kind: 'swim', tone: '#8d8a72', sway: 0.05, mark: [0, 0, 'body'], fish: { head: 0.34, coat: 'plain', horns: [[0.18, 0.24, 1.2], [0.08, 0.27, 1.15], [-0.02, 0.27, 1.1], [-0.12, 0.26, 1.05], [-0.22, 0.24, 1.0], [-0.31, 0.2, 0.95]], fins: [] },
+    spine: [[-0.45, 0, 0, 0.012], [-0.3, 0, 0, 0.026], [0, 0, 0, 0.03], [0.22, 0, 0, 0.024], [0.36, 0, 0, 0.03], [0.5, 0, 0, 0.014]] },
+  wiwaxia: { kind: 'swim', tone: '#7f8f8a', sway: 0.01, mark: [0, 0, 'body'], fish: { head: 0.4, coat: 'scales', horns: [[0.2, 0.3, 1.1], [0.05, 0.36, 1.05], [-0.1, 0.36, 1.05], [-0.25, 0.3, 1.15]], fins: [] },
+    spine: [[-0.5, 0, 0, 0.1], [-0.35, 0, 0, 0.23], [0, 0, 0, 0.3], [0.3, 0, 0, 0.24], [0.5, 0, 0, 0.08]] },
+  pikaia: { kind: 'swim', tone: '#a89a8c', sway: 0.13, mark: [0, 0, 'body'], fish: { head: 0.44, coat: 'rings', feelers: 0.06, fins: [] },
+    spine: [[-0.5, 0, 0, 0.008], [-0.3, 0, 0, 0.05], [0, 0, 0, 0.062], [0.3, 0, 0, 0.045], [0.46, 0, 0, 0.018], [0.5, 0, 0, 0.01]] },
+  worm: { kind: 'swim', tone: '#a8695a', sway: 0.14, mark: [0, 0, 'body'], fish: { head: 0.42, coat: 'rings', fins: [] },
+    spine: [[-0.5, 0, 0, 0.03], [-0.2, 0, 0, 0.06], [0.15, 0, 0, 0.062], [0.34, 0, 0, 0.05], [0.44, 0, 0, 0.066], [0.5, 0, 0, 0.03]] },
+  trilobite: { kind: 'swim', tone: '#6b6156', sway: 0.01, mark: [0, 0, 'body'], fish: { head: 0.2, coat: 'ribs', feelers: 0.3, fins: [] },
+    spine: [[-0.48, 0, 0, 0.1], [-0.38, 0, 0, 0.19], [-0.1, 0, 0, 0.25], [0.18, 0, 0, 0.28], [0.34, 0, 0, 0.28], [0.44, 0, 0, 0.2], [0.5, 0, 0, 0.07]] },
+  // what stands or lies in one place
+  leaf: { kind: 'stand', form: 'leaf', tone: '#8d8a78', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.1], [0.5, 0.5, 0, 0.1]] },
+  spindle: { kind: 'stand', form: 'spindle', tone: '#9a8f7a', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.1], [0.5, 0, 0, 0.1]] },
+  bush: { kind: 'stand', form: 'bush', tone: '#93887c', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.3], [0.5, 0.4, 0, 0.3]] },
+  mop: { kind: 'stand', form: 'mop', tone: '#8a8f86', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.1], [0.5, 0.4, 0, 0.1]] },
+  cone: { kind: 'stand', form: 'cone', tone: '#a39a88', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.1], [0.5, 0.4, 0, 0.1]] },
+  sponge: { kind: 'stand', form: 'sponge', tone: '#b08a5c', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.2], [0.5, 0.4, 0, 0.2]] },
+  coil: { kind: 'stand', form: 'coil', tone: '#c9b48c', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.4], [0.5, 0, 0, 0.4]] },
+  jelly: { kind: 'swim', form: 'jelly', tone: '#dfe9ee', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.5], [0.5, 0, 0, 0.5]] },
+  heap: { kind: 'stand', form: 'heap', tone: '#c9bfa4', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.4], [0.5, 0, 0, 0.4]] },   // (drawn by the ground itself: terrain.ts, `cones`)
+  person: { kind: 'person', tone: '#7a5236', sway: 0, mark: [0, 0, 'body'], spine: [[-0.18, 0.5, 0.1, 0.1], [0.18, 0.5, 0.1, 0.1]] },
   shrimp: { kind: 'swim', tone: '#b98468', sway: 0.03, mark: [0, 0, 'body'], fish: { head: 0.0, shrimp: true, fins: [] },
     spine: [[-0.5, 0, 0, 0.012], [-0.38, 0, 0, 0.03], [-0.15, 0, 0, 0.055], [0.0, 0, 0, 0.075], [0.12, 0, 0, 0.11], [0.32, 0, 0, 0.1], [0.45, 0, 0, 0.05], [0.5, 0, 0, 0.015]] },
   'fish-eel': { kind: 'swim', tone: UNDER, sway: 0.09, mark: [0, 0, 'body'],
@@ -125,21 +188,24 @@ function mend(px: Uint8ClampedArray, w: number, h: number): Uint8ClampedArray { 
   const out = new Uint8ClampedArray(px); for (let i = 0; i < w * h; i++) if (m[i] || was[i]) out[i * 4 + 3] = was[i] ? px[i * 4 + 3] : 255; return out; }
 // The body in light: the outline is swelled into a rounded form (its depth goes by how far a point lies from the edge), lit from above and a little
 // from the front, and built of short strokes that run along the form; the hide's pattern, a paler belly, then the eye and the mouth.
+// (its colours as sunlight makes them: towards gold where it faces the sun, towards a cool violet where it turns away; never just paler and darker)
+const mixTo = (hex: string, to: string, u: number) => { if (hex[0] !== '#') return hex; const p = parseInt(hex.slice(1), 16), q = parseInt(to.slice(1), 16), m = (s: number) => Math.round((p >> s & 255) * (1 - u) + (q >> s & 255) * u); return '#' + (m(16) << 16 | m(8) << 8 | m(0)).toString(16).padStart(6, '0'); };
+const COATS = ['bands', 'blotch', 'dapple'] as const;
 function flesh(b: CanvasRenderingContext2D, px: Uint8ClampedArray, w: number, h: number, [x0, x1, y0, y1]: number[], tone: string, seed: number, look?: Look) {
   const inkAt = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && px[(y * w + x) * 4 + 3] > 100, D = new Float32Array(w * h); let deep = 1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) D[y * w + x] = inkAt(x, y) ? 1 + Math.min(x && y ? D[(y - 1) * w + x - 1] + 0.41 : 0, y ? D[(y - 1) * w + x] : 0, x ? D[y * w + x - 1] : 0, y && x < w - 1 ? D[(y - 1) * w + x + 1] + 0.41 : 0) : 0;
   for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; if (!D[i]) continue; const f = (a: number, c: number) => a >= 0 && c >= 0 && a < w && c < h ? D[c * w + a] : 0; D[i] = Math.min(D[i], 1 + Math.min(f(x + 1, y), f(x, y + 1), f(x + 1, y + 1) + 0.41, f(x - 1, y + 1) + 0.41)); if (D[i] > deep) deep = D[i]; }
   let Z = new Float32Array(w * h); for (let i = 0; i < w * h; i++) { const u = Math.min(1, D[i] / deep); Z[i] = D[i] ? deep * 0.95 * Math.sqrt(1 - (1 - u) * (1 - u)) : 0; }
   for (let n = 0; n < 3; n++) for (const [ax, ay] of [[1, 0], [0, 1]]) { const o = new Float32Array(w * h), R = Math.max(2, Math.round(deep * 0.12)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!D[i]) continue; let s = 0, c = 0; for (let e = -R; e <= R; e++) { const X = x + e * ax, Y = y + e * ay; if (X >= 0 && Y >= 0 && X < w && Y < h) { s += Z[Y * w + X]; c++; } } o[i] = s / c; } Z = o; }
-  const z = (x: number, y: number) => Z[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))], coat = look?.coat || 'plain', L = x1 - x0, G = Math.max(3.4, L / 92), ramp = [-0.6, -0.42, -0.25, -0.09, 0.06, 0.24].map(k => shade(tone, k)), pal = shade(tone, -0.5), B: Record<string, number[]> = {};
+  const z = (x: number, y: number) => Z[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))], coat = look?.coat || COATS[seed % 3], L = x1 - x0, G = Math.max(3.4, L / 92), ramp = [mixTo(tone, '#17142c', 0.66), mixTo(tone, '#221d38', 0.46), mixTo(tone, '#352b3c', 0.22), tone, mixTo(tone, '#f5cf8e', 0.34), mixTo(tone, '#ffe9b8', 0.62)], pal = mixTo(tone, '#1a1420', 0.52), B: Record<string, number[]> = {};
   b.globalCompositeOperation = 'source-atop'; b.lineCap = 'round';
   for (let n = 0; n < 2; n++) for (let gy = Math.floor(y0 / G) - 1; gy <= y1 / G + 1; gy++) for (let gx = Math.floor(x0 / G) - 1; gx <= x1 / G + 1; gx++) { const x = (gx + hash(gx, gy, seed + n)) * G, y = (gy + hash(gx, gy, seed + 2 + n)) * G, X = Math.round(x), Y = Math.round(y); if (!inkAt(X, Y)) continue;
-      const q = hash(gx, gy, seed + 4 + n), e = 2, sx = (z(X + e, Y) - z(X - e, Y)) / (2 * e), sy = (z(X, Y + e) - z(X, Y - e)) / (2 * e), m = Math.hypot(sx, sy, 1), lit = (sx * 0.22 + sy * 0.86 + 0.46) / m;   // (y runs down: ground that climbs downwards faces up, to the light)
-      const u = (x - x0) / L, up = sy > -0.25, no = vn(x / (L * 0.05) + 9, y / (L * 0.05) + 5, seed + 21); let c = Math.max(0, Math.min(5, Math.floor((lit + 0.45) * 4 + (q - 0.5) * 1.1)));
+      const q = hash(gx, gy, seed + 4 + n), e = 2, sx = (z(X + e, Y) - z(X - e, Y)) / (2 * e), sy = (z(X, Y + e) - z(X, Y - e)) / (2 * e), m = Math.hypot(sx, sy, 1), lit = (sx * 0.42 + sy * 0.92 + 0.42) / m;   // (y runs down: ground that climbs downwards faces up, to the light)
+      const u = (x - x0) / L, up = sy > -0.25, no = vn(x / (L * 0.05) + 9, y / (L * 0.05) + 5, seed + 21); let c = Math.max(0, Math.min(5, Math.floor((lit + 0.36) * 4.5 + (q - 0.5) * 1.1)));
       let col = ramp[c]; if (sy < -0.5 && D[Y * w + X] > 2 && deep > 12 && q < 0.5 && y < y0 + 0.75 * (y1 - y0)) col = shade(tone, 0.12);   // (a belly a little paler than its own shade)
-      if (coat === 'bands' && up && Math.sin((u + 0.03 * (no - 0.5)) * 58 + 1.2 * sy) > 0.42 && u > 0.1) col = c > 3 ? ramp[1] : pal;
-      if (coat === 'blotch' && up && no > 0.6) col = c > 3 ? ramp[1] : pal;
-      if (coat === 'dapple' && up && no > 0.66) col = shade(tone, 0.5);
+      if (coat === 'bands' && up && Math.sin((u + 0.03 * (no - 0.5)) * 58 + 1.2 * sy) > 0.42 && u > 0.1) col = c > 3 ? ramp[2] : pal;
+      if (coat === 'blotch' && up && no > 0.6) col = c > 3 ? ramp[2] : pal;
+      if (coat === 'dapple' && up && no > 0.66) col = c > 2 ? ramp[5] : ramp[3];
       const a = Math.atan2(sx, -sy) + (q - 0.5) * 0.5, l = G * (0.7 + 0.7 * q) * (Math.hypot(sx, sy) < 0.12 ? 0.8 : 1.15); (B[col] ||= []).push(x - Math.cos(a) * l, y - Math.sin(a) * l, x + Math.cos(a) * l, y + Math.sin(a) * l); }
   b.lineWidth = G * 0.95; for (const [col, s] of Object.entries(B)) { b.strokeStyle = col; b.beginPath(); for (let i = 0; i < s.length; i += 4) { b.moveTo(s[i], s[i + 1]); b.lineTo(s[i + 2], s[i + 3]); } b.stroke(); }
   if (coat === 'armour') for (let r = 0; r < 5; r++) for (let i = 0; i < 26; i++) { const x = x0 + L * (0.12 + 0.72 * (i + (r % 2) * 0.5) / 26); let top = y0; while (top < y1 && !inkAt(Math.round(x), top)) top++; const y = top + deep * (0.2 + 0.3 * r); if (!inkAt(Math.round(x), Math.round(y + 3))) continue; const s = L * (0.0085 - 0.0009 * r); b.fillStyle = pal; b.beginPath(); b.ellipse(x, y + s * 0.5, s * 1.25, s * 1.05, 0, 0, 6.2832); b.fill(); b.fillStyle = ramp[5]; b.beginPath(); b.ellipse(x, y, s, s * 0.75, 0, 0, 6.2832); b.fill(); }   // rows of bony knobs
@@ -158,7 +224,7 @@ function makeCut(img: HTMLImageElement, tone: string, seed: number, look?: Look)
   const body = mk(), b = body.getContext('2d')!; b.drawImage(dark, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = tone; b.fillRect(0, 0, w, h);
   flesh(b, px, w, h, [x0, x1, y0, y1], tone, seed, look);
   const rim = mk(), r = rim.getContext('2d')!; r.drawImage(dark, 0, 0); r.globalCompositeOperation = 'destination-out'; r.drawImage(dark, 0, Math.max(3, Math.min(6, 0.1 * ink / (x1 - x0 + 1)))); r.globalCompositeOperation = 'source-in';   // (a thin line: the body under it has its own light)
-  const ga = r.createLinearGradient(x0, 0, x1, 0); ga.addColorStop(0, ACCENT); ga.addColorStop(0.36, ACCENT); ga.addColorStop(0.62, 'rgba(242,84,45,0)'); r.fillStyle = ga; r.fillRect(0, 0, w, h);
+  const ga = r.createLinearGradient(x0, 0, x1, 0); ga.addColorStop(0, ACCENT); ga.addColorStop(0.14, ACCENT); ga.addColorStop(0.24, 'rgba(255,226,164,.95)'); ga.addColorStop(0.7, 'rgba(255,226,164,.8)'); ga.addColorStop(1, 'rgba(255,226,164,.2)'); r.fillStyle = ga; r.fillRect(0, 0, w, h);
   b.drawImage(rim, 0, 0);
   // Its legs: below the lowest row that is mostly body, each piece of ink that reaches the ground. Each becomes a picture of its own that swings
   // from its top as the animal walks; standing, the outline is the artist's, untouched. (An outline whose legs cannot be told apart keeps them still.)
@@ -197,8 +263,8 @@ function cutLie(p: Plan, f: Fig) { const cut = f.cut!, k = f.len * f.ppm / (cut.
   return { cut, k, xs: -(s < 0 ? -1 : 1) * Math.max(0.45, Math.abs(s) ** 0.6) * k, mid: (cut.x0 + cut.x1 + 1) / 2, feet: cut.y1 + 1, under: p.kind === 'wade' && f.wet ? WADE * (cut.y1 - cut.y0) : 0 }; }
 function cutShadow(p: Plan, f: Fig) {
   const c = f.c, { cut, k, xs, mid, feet, under } = cutLie(p, f), top = feet - under, ux = f.sun[0], uy = Math.abs(f.sun[1]) < 0.22 ? (f.sun[1] < 0 ? -0.22 : 0.22) : f.sun[1];
-  if (!under) { const S = f.len * f.ppm; c.fillStyle = 'rgba(20,24,46,.16)'; c.beginPath(); c.ellipse(f.sx, f.sy + 1, S * 0.2 * Math.abs(xs) / k, Math.max(1.5, S * 0.014), 0, 0, 6.2832); c.fill(); }   // where its feet touch the ground
-  c.save(); c.transform(xs, 0, -k * ux, -k * uy, f.sx - mid * xs + top * k * ux, f.sy + top * k * uy); c.globalAlpha = under ? 0.14 : 0.26; c.drawImage(cut.dark, 0, 0, cut.w, top, 0, 0, cut.w, top); c.restore();
+  if (!under) { const S = f.len * f.ppm; c.fillStyle = 'rgba(20,24,46,.3)'; c.beginPath(); c.ellipse(f.sx, f.sy + 1, S * 0.2 * Math.abs(xs) / k, Math.max(1.5, S * 0.014), 0, 0, 6.2832); c.fill(); }   // where its feet touch the ground
+  c.save(); c.transform(xs, 0, -k * ux, -k * uy, f.sx - mid * xs + top * k * ux, f.sy + top * k * uy); c.globalAlpha = under ? 0.18 : 0.4; c.drawImage(cut.dark, 0, 0, cut.w, top, 0, 0, cut.w, top); c.restore();
 }
 // how strongly a wader's underwater part shows through the water (a check sets it to 0 to compare the two pictures)
 const SEEN = { a: 0.3 };
@@ -212,7 +278,7 @@ function cutout(p: Plan, f: Fig) {
   if (under && SEEN.a > 0) { c.save(); c.beginPath(); c.rect(-S, 0, S * 2, S); c.clip(); c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.globalAlpha = SEEN.a; c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore(); }
   if (under) { c.beginPath(); c.rect(-S, -S * 2, S * 2, S * 2); c.clip(); }   // (above the water it is drawn whole)
   c.translate(0, under * ys - bob); c.rotate(rock); c.transform(xs, 0, 0, ys, 0, 0); c.imageSmoothingQuality = 'high';
-  if (S > 12) { c.globalAlpha = S > 60 ? 0.6 : 0.8; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
+  if (S > 12) { c.globalAlpha = S > 60 ? 0.42 : 0.6; for (const [ox, oy] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) c.drawImage(dark, -mid + ox / xs, -feet + oy / ys, cut.w, cut.h); c.globalAlpha = 1; }   // a thin dark line round it
   c.drawImage(body, -mid, -feet, cut.w, cut.h); c.restore();
   if (under) { const q = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = xs < 0 ? -1 : 1; c.lineCap = 'round';   // where it meets the water: the water stirred pale round its legs and tail, breathing by the clock
     c.fillStyle = 'rgba(120,176,196,' + (0.2 + 0.06 * q).toFixed(3) + ')'; c.beginPath(); c.ellipse(f.sx + 0.06 * S * dir, f.sy + 1, S * (0.34 + 0.015 * q), S * 0.028, 0, 0, 6.2832); c.fill();
@@ -230,7 +296,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; cut?: Cut | null; dpr?: number; tone?: string }
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string }
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -248,6 +314,8 @@ const lerpAt = (pts: number[][], u: number) => { let i = 0; while (i < pts.lengt
 
 // The shadow an animal casts on the ground: its beads dropped to the ground and moved along the light by their height.
 export function shadow(p: Plan, f: Fig) {
+  if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
+  if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
   if (p.kind === 'swim') return;
   if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
     const c = f.c, S = f.len * f.ppm, a = -f.h, q = 0.5 + 0.5 * Math.sin(f.phase * 1.3 + f.seed); c.fillStyle = 'rgba(120,176,196,' + (0.16 + 0.06 * q).toFixed(3) + ')';
@@ -286,6 +354,50 @@ function snake(p: Plan, f: Fig) {
   const h = P[0], e = P[Math.max(1, Math.round(N * 0.022))], a = Math.atan2(h[1] - e[1], h[0] - e[0]), hw = S * 0.0135; c.fillStyle = shade(tone, -0.12); c.beginPath(); c.ellipse(e[0], e[1], hw * 1.75, hw, a, 0, 6.2832); c.fill();
   if (S > 70) for (const s of [1, -1]) { const x = e[0] + Math.cos(a) * hw * 0.7 - Math.sin(a) * s * hw * 0.62, y = e[1] + Math.sin(a) * hw * 0.7 + Math.cos(a) * s * hw * 0.62; c.fillStyle = '#e2b13c'; c.beginPath(); c.arc(x, y, Math.max(0.9, hw * 0.24), 0, 6.2832); c.fill(); c.fillStyle = '#14100e'; c.beginPath(); c.arc(x, y, Math.max(0.5, hw * 0.12), 0, 6.2832); c.fill(); }
 }
+// A swimmer seen from above, painted as a solid thing: its back is a rounded body laid in short strokes, each lit by the way the body turns there to the
+// sun; a dark back that pales to the flanks; its own markings; fins with a lit leading edge. The deeper it swims (`deep`, 0 to 1), the more the water's
+// own colour lies over it. One that is at the top leaves a wake.
+const WATER = '#14496a';
+function swimmer(p: Plan, f: Fig, pts: number[][], S: number) { const c = f.c, F = p.fish!, deep = f.deep || 0, base = f.tone || p.tone, tone = mixTo(base, WATER, 0.72 * deep), seed = f.seed;
+  const at = (u: number) => { const a = lerpAt(pts, u - 0.02), b = lerpAt(pts, u + 0.02), m = lerpAt(pts, u), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [m[0], m[1], m[2], (b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+  const soft = 1 - 0.75 * deep, drop = S * (0.1 + 0.1 * (1 - deep)); c.globalAlpha = 0.24 * soft; hull(c, pts.map(q => [q[0] + drop * 0.8, q[1] + drop, q[2] * 1.05])); c.fillStyle = '#04182c'; c.fill(); c.globalAlpha = 1;
+  // fins
+  const beat = f.phase * 5 + seed; F.fins.forEach(([u, l, back], k) => { for (const s of [1, -1]) { const [x, y, w0, dx, dy] = at(u), sw = 0.24 * Math.sin(beat - k * 1.1), a = Math.atan2(dy, dx) + s * (Math.PI - (Math.PI / 2) * back * 1.25 + sw), L = l * S * 1.22, w = L * (F.coat === 'shell' ? 0.24 : 0.3); c.save(); c.translate(x - dy * s * w0 * 0.66, y + dx * s * w0 * 0.66); c.rotate(a);
+      const lead = -s, shape = (z: number) => { c.beginPath(); c.moveTo(0, lead * w * 0.5 * z); c.bezierCurveTo(L * 0.35, lead * w * 0.95 * z, L * 0.8, lead * w * 0.55 * z, L * z, -lead * w * 0.25); c.bezierCurveTo(L * 0.7, -lead * w * 0.5 * z, L * 0.3, -lead * w * 0.62 * z, 0, -lead * w * 0.5 * z); c.closePath(); };
+      shape(1); c.fillStyle = mixTo(tone, '#14121e', 0.42); c.fill(); c.save(); c.clip(); c.lineCap = 'round'; for (const [col, lo] of [[mixTo(tone, '#14121e', 0.2), 0], [tone, 1], [mixTo(tone, '#ffe6b0', 0.34 * soft), 2]] as [string, number][]) { c.strokeStyle = col; c.lineWidth = Math.max(1.3, L * 0.06); c.beginPath(); const m = Math.min(34, Math.round(L * 0.7)); for (let i = 0; i < m; i++) { const q = hash(seed + i, k, 311 + lo), v = hash(seed + i, k, 314 + lo) * 2 - 1; if (lo === 2 ? v * lead < 0.35 : lo === 1 ? v * lead < -0.3 : false) continue; const X = q * L, Y = v * w * 0.8 * (1 - q * 0.6); c.moveTo(X - L * 0.07, Y); c.lineTo(X + L * 0.07, Y - lead * L * 0.012); } c.stroke(); } c.restore(); c.restore(); } });
+  const edge = mixTo(tone, '#0c1420', 0.62), limb = (P: number[][], w0: number, w1: number) => { c.lineCap = 'round'; for (const [col, k] of [[edge, 1.5], [mixTo(tone, '#e9dcb4', 0.12), 1]] as [string, number][]) { c.strokeStyle = col; for (let i = 1; i < P.length; i++) { c.lineWidth = Math.max(0.7, (w0 + (w1 - w0) * i / P.length) * k + (k > 1 ? 0.8 : 0)); c.beginPath(); c.moveTo(P[i - 1][0], P[i - 1][1]); c.lineTo(P[i][0], P[i][1]); c.stroke(); } } };
+  // (a curved part that leaves the body at `u`, on side `s`: `a0` the way it sets out from the body's own line, `turn` how it bends, `l` its length)
+  const curl = (u: number, s: number, a0: number, turn: number, l: number, off = 0.7) => { const [x, y, w, dx, dy] = at(u), P: number[][] = []; let X = x - dy * s * w * off, Y = y + dx * s * w * off, a = Math.atan2(dy, dx) + s * a0; for (let i = 0; i <= 9; i++) { P.push([X, Y]); X += Math.cos(a) * l * S / 9; Y += Math.sin(a) * l * S / 9; a += s * turn / 9; } return P; };
+  if (F.spike) { const [x, y, , dx, dy] = at(-0.14); limb([[x, y], [x - dx * F.spike * S * 0.5, y - dy * F.spike * S * 0.5], [x - dx * F.spike * S, y - dy * F.spike * S]], S * 0.035, S * 0.006); }
+  if (F.fluke) for (const s of [1, -1]) { const [x, y, , dx, dy] = at(-0.47), l = F.fluke * S * (1 + 0.12 * Math.sin(beat)); c.beginPath(); c.moveTo(x + dx * l * 0.5, y + dy * l * 0.5); c.quadraticCurveTo(x - dy * s * l * 0.7, y + dx * s * l * 0.7, x - dx * l * 0.55 - dy * s * l * 1.35, y - dy * l * 0.55 + dx * s * l * 1.35); c.quadraticCurveTo(x - dx * l * 0.3 - dy * s * l * 0.5, y - dy * l * 0.3 + dx * s * l * 0.5, x - dx * l * 0.22, y - dy * l * 0.22); c.closePath(); c.fillStyle = mixTo(tone, '#1a1830', s * (SUN[0] * -dy + SUN[1] * dx) > 0 ? 0.1 : 0.4); c.fill(); }
+  for (const [u, l, back] of F.horns || []) for (const s of [1, -1]) limb(curl(u, s, back, 0.42, l), S * 0.022, S * 0.004);
+  if (F.feelers) for (const s of [1, -1]) limb(curl(0.42, s, 0.35 + 0.08 * Math.sin(beat * 0.6), 0.7, F.feelers, 0.4), Math.max(0.8, S * 0.008), 0.6);
+  if (F.arms) for (const s of [1, -1]) { const A = curl(0.35, s, 0.55 + 0.1 * Math.sin(beat * 0.5), -1.9, F.arms, 0.5); limb(A, S * 0.034, S * 0.012); c.strokeStyle = edge; c.lineWidth = Math.max(0.6, S * 0.006); c.beginPath(); for (let i = 1; i < 9; i++) { const [x0, y0] = A[i - 1], [x1, y1] = A[i], d = Math.hypot(x1 - x0, y1 - y0) || 1; c.moveTo(x1, y1); c.lineTo(x1 + (y1 - y0) / d * s * S * 0.035, y1 - (x1 - x0) / d * s * S * 0.035); } c.stroke(); }
+  if (F.trunk) { const T = curl(0.28, 1, 0.2 * Math.sin(beat * 0.4), 0.9 * Math.sin(beat * 0.3), F.trunk, 0); limb(T, S * 0.026, S * 0.016); const [x, y] = T[9], a = Math.atan2(y - T[8][1], x - T[8][0]); for (const s of [1, -1]) limb([[x, y], [x + Math.cos(a + s * 0.6) * S * 0.04, y + Math.sin(a + s * 0.6) * S * 0.04]], S * 0.016, S * 0.006); }
+  if (F.saw) { const a = at(0.29), b = at(0.5); c.strokeStyle = edge; c.lineWidth = Math.max(0.8, S * 0.007); c.beginPath(); for (let i = 0; i < 15; i++) { const u = i / 14, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, l = S * 0.024; c.moveTo(x - a[4] * l, y + a[3] * l); c.lineTo(x + a[4] * l, y - a[3] * l); } c.stroke(); }
+  // the back: strokes along the body
+  hull(c, pts.map(q => [q[0], q[1], q[2] + 0.8])); c.fillStyle = mixTo(tone, '#0c1420', 0.62); c.fill();
+  const tones = [mixTo(tone, '#0f1026', 0.6), mixTo(tone, '#1a1830', 0.36), mixTo(tone, '#26222e', 0.14), mixTo(tone, '#d8c79a', 0.14), mixTo(tone, '#f4d9a0', 0.4 * (0.4 + 0.6 * soft)), mixTo(tone, '#fff0c8', 0.68 * (0.3 + 0.7 * soft))], dark = mixTo(tone, '#0d0f1c', 0.52), pale = mixTo(tone, '#e9dcb4', 0.5 * soft), B: Record<string, number[]> = {}, G = Math.max(2.5, S / 74);
+  const rows = Math.round(S / G), sunx = SUN[0], suny = SUN[1]; for (let i = 0; i <= rows; i++) { const u = -0.495 + 0.99 * i / rows, [x, y, w, dx, dy] = at(u), m = Math.max(1, Math.round(w * 2 / G * 1.25)); for (let j = 0; j < m; j++) { const h1 = hash(i, j + seed * 40, 321), h2 = hash(i, j + seed * 40, 323), h3 = hash(i, j + seed * 40, 325), v = ((j + h1) / m) * 2 - 1, nx = -dy * v, ny = dx * v, z = Math.sqrt(Math.max(0, 1 - v * v)); if (w < 1.6 && j) continue;
+      const lit = (nx * sunx + ny * suny) * 0.95 + z * 0.42 - 0.08 + (h3 - 0.5) * 0.42; let k = Math.max(0, Math.min(5, Math.floor((lit + 0.62) * 3.6))), col = tones[k];
+      if (F.coat === 'mottle') { const q = vn(u * 26 + 9, v * 2.4 + 5, seed + 331); if (Math.abs(v) < 0.72 && q > 0.56) col = k > 3 ? tones[2] : dark; else if (Math.abs(v) > 0.7 && k > 1) col = pale; }
+      if (F.coat === 'shell') { const row = Math.abs(v) < 0.36 ? 0 : 0.5, q = (u + 0.5) * 7.5 + row, edge = Math.abs(q - Math.round(q)) < 0.13 || Math.abs(Math.abs(v) - 0.36) < 0.05; if (u < F.head - 0.06) col = edge ? tones[1] : Math.abs(v) > 0.86 ? pale : tones[Math.min(5, k + (hash(Math.round(q - 0.5), Math.sign(v) * (row ? 1 : 0), seed) > 0.55 ? 1 : 0))]; }
+      if (F.coat === 'rings') { const q = u * 24; if (Math.abs(q - Math.round(q)) < 0.2) col = tones[Math.max(0, k - 2)]; }
+      if (F.coat === 'ribs') { const q = u * 19, mid = Math.abs(v) < 0.34; if (Math.abs(Math.abs(v) - 0.36) < 0.05) col = dark; else if (u < F.head && Math.abs(q - Math.round(q)) < 0.22) col = dark; else if (mid) col = tones[Math.min(5, k + 1)]; }
+      if (F.coat === 'scales') { const q = u * 15 + (Math.round(v * 5) % 2 ? 0.5 : 0); if (Math.abs(q - Math.round(q)) < 0.18) col = tones[Math.max(0, k - 2)]; else if (h3 > 0.8) col = tones[Math.min(5, k + 2)]; }
+      const X = x - dy * v * w * 0.93, Y = y + dx * v * w * 0.93, l = G * (0.55 + 0.6 * h2), bend = (h2 - 0.5) * 0.5, ex = dx * Math.cos(bend) - dy * Math.sin(bend), ey = dy * Math.cos(bend) + dx * Math.sin(bend); (B[col] ||= []).push(X - ex * l, Y - ey * l, X + ex * l, Y + ey * l); } }
+  c.lineCap = 'round'; c.lineWidth = G * 1.12; for (const [col, b] of Object.entries(B)) { c.strokeStyle = col; c.beginPath(); for (let i = 0; i < b.length; i += 4) { c.moveTo(b[i], b[i + 1]); c.lineTo(b[i + 2], b[i + 3]); } c.stroke(); }
+  if (F.plates) { c.strokeStyle = mixTo(tone, '#0d0f1c', 0.6); c.lineWidth = Math.max(1, S * 0.009); c.beginPath(); for (const [u, bow] of [[F.head, -0.05], [F.head + 0.15, 0.03]]) { const [x, y, w, dx, dy] = at(u); c.moveTo(x - dy * w * 0.96, y + dx * w * 0.96); c.quadraticCurveTo(x + dx * bow * S, y + dy * bow * S, x + dy * w * 0.96, y - dx * w * 0.96); } const a = at(F.head), b = at(F.head + 0.36); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  // a fin that stands up from its back is seen edge on, a thin blade with its shadow
+  if (F.dorsal != null) { const [x, y, , dx, dy] = at(F.dorsal), l = S * 0.055; c.fillStyle = mixTo(tone, '#0d0f1c', 0.5); c.beginPath(); c.moveTo(x + dx * l, y + dy * l); c.quadraticCurveTo(x - dy * l * 0.2, y + dx * l * 0.2, x - dx * l * 1.3, y - dy * l * 1.3); c.quadraticCurveTo(x + dy * l * 0.34, y - dx * l * 0.34, x + dx * l, y + dy * l); c.fill(); }
+  // the head: a line of the jaw on each side, and its eyes
+  const [ex, ey, ew, hx, hy] = at(F.long ? F.head + 0.085 : 0.38); if (F.long) { c.strokeStyle = mixTo(tone, '#0d0f1c', 0.6); c.lineWidth = Math.max(0.8, S * 0.0045); for (const s of [1, -1]) { c.beginPath(); for (let i = 0; i <= 5; i++) { const [x, y, w, dx, dy] = at(F.head + 0.05 + (0.47 - F.head) * i / 5); c.lineTo(x - dy * s * w * 0.72, y + dx * s * w * 0.72); } c.stroke(); } }
+  if (F.five) { const [x, y, w, dx, dy] = at(0.24); for (const [o, q] of [[0.7, 0], [-0.7, 0], [0.3, 0.05], [-0.3, 0.05], [0, -0.03]]) { const X = x - dy * o * w + dx * q * S, Y = y + dx * o * w + dy * q * S; c.fillStyle = '#12100f'; c.beginPath(); c.arc(X, Y, S * 0.017, 0, 6.2832); c.fill(); c.fillStyle = '#d8b46a'; c.beginPath(); c.arc(X + SUN[0] * S * 0.005, Y + SUN[1] * S * 0.005, S * 0.008, 0, 6.2832); c.fill(); } }
+  if (F.stalks) for (const s of [1, -1]) { const A = curl(0.3, s, 1.1, 0.1, 0.075, 0.8); limb(A, S * 0.02, S * 0.018); const [x, y] = A[9]; c.fillStyle = '#12100f'; c.beginPath(); c.arc(x, y, S * 0.024, 0, 6.2832); c.fill(); c.fillStyle = '#d8b46a'; c.beginPath(); c.arc(x + SUN[0] * S * 0.007, y + SUN[1] * S * 0.007, S * 0.01, 0, 6.2832); c.fill(); }
+  const er = Math.max(1, Math.min(S * 0.011, ew * 0.24)); if (F.coat !== 'rings' && F.coat !== 'scales' || F.long) for (const s of [1, -1]) { const x = ex - hy * s * ew * 0.62, y = ey + hx * s * ew * 0.62; c.fillStyle = '#12100f'; c.beginPath(); c.arc(x, y, er * 1.45, 0, 6.2832); c.fill(); c.fillStyle = mixTo('#e2b13c', WATER, 0.5 * deep); c.beginPath(); c.arc(x, y, er, 0, 6.2832); c.fill(); c.fillStyle = '#12100f'; c.beginPath(); c.arc(x, y, er * 0.5, 0, 6.2832); c.fill(); }
+  if (deep > 0.02) { c.globalAlpha = 0.3 * deep; hull(c, pts.map(q => [q[0], q[1], q[2] + 1.5])); c.fillStyle = WATER; c.fill(); c.globalAlpha = 1; }
+  if (f.top) { // at the top: broken water along its sides and behind it
+    c.strokeStyle = '#eef8f4'; c.lineCap = 'round'; for (const w of [0, 1]) { c.lineWidth = w ? 1.4 : 2.6; c.globalAlpha = w ? 0.8 : 0.42; c.beginPath(); for (let i = 0; i < 64; i++) { const q = (hash(i, w, 341) + f.t * 0.12) % 1, u = 0.36 - q * 1.02, s = i % 2 ? 1 : -1, [x, y, ww, dx, dy] = at(Math.max(-0.49, u)), past = Math.max(0, -0.49 - u), o = ww * 1.06 + S * (0.006 + 0.075 * q * q + 0.02 * hash(i, w, 343)), l = S * 0.014 * (0.4 + hash(i, w, 345)) * Math.sin(Math.PI * q); c.moveTo(x - dy * s * o - dx * (past * S - l), y + dx * s * o - dy * (past * S - l)); c.lineTo(x - dy * s * o - dx * (past * S + l), y + dx * s * o - dy * (past * S + l)); } c.stroke(); } c.globalAlpha = 1; } }
 // A fish or a shrimp-like animal seen from above through clear water: its shadow on the bottom, its fins sculling, a dark back that pales to the
 // flanks, plates over the head of an armoured one, scales down the back of the others, and two eyes.
 function fishBody(p: Plan, f: Fig, pts: number[][], S: number) { const c = f.c, F = p.fish!, tone = f.tone || p.tone, n = pts.length, dirAt = (u: number): [number[], number, number] => { const a = lerpAt(pts, u - 0.03), b = lerpAt(pts, u + 0.03), m = lerpAt(pts, u), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [m, (b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
@@ -309,13 +421,44 @@ function shell(p: Plan, f: Fig) {
   if (S > 16) { c.strokeStyle = shade(tone, -0.5); c.lineWidth = Math.max(0.7, S * 0.013); c.beginPath(); const X = [-0.36, -0.2, -0.02, 0.17, 0.34], w = [0.05, 0.12, 0.14, 0.12, 0.05]; for (const s of [1, -1]) { X.forEach((x, i) => { const y = s * w[i] * S; if (i) c.lineTo(x * S, y); else c.moveTo(x * S, y); }); for (let i = 1; i < 4; i++) { const e = Math.sqrt(1 - (X[i] * 1.12 / 0.5) ** 2) * 0.41; c.moveTo(X[i] * S, s * w[i] * S); c.lineTo(X[i] * 1.12 * S, s * e * S); } } for (let i = 0; i < 4; i++) { const x = (X[i] + X[i + 1]) / 2, y = (w[i] + w[i + 1]) / 2 * 0.86; c.moveTo(x * S, -y * S); c.lineTo(x * S, y * S); } c.stroke();
     c.strokeStyle = shade(tone, 0.42); c.lineWidth = Math.max(0.8, S * 0.02); c.lineCap = 'round'; c.globalAlpha = 0.55; c.beginPath(); for (let j = 0; j < 9; j++) { const a = 3.6 + j * 0.24, r = 0.2 + 0.13 * hash(f.seed, j, 151); c.moveTo(Math.cos(a) * r * S, Math.sin(a) * r * 0.84 * S); c.lineTo(Math.cos(a) * (r + 0.07) * S, Math.sin(a) * (r + 0.07) * 0.84 * S); } c.stroke(); c.globalAlpha = 1; }
   c.restore(); }
+// Something that stands or lies in one place, painted in strokes as the animals are: it leans and sways with the water, all of its kind the same way.
+function rooted(p: Plan, f: Fig) { const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, sd = f.seed * 13 + Math.round(f.sx * 0 + f.len * 1000), x = f.sx, y = f.sy, lean = 0.2 + 0.07 * Math.sin(f.t * 0.7 + f.len * 3 + f.seed), dk = mixTo(tone, '#0c1420', 0.62), lo = mixTo(tone, '#1a1830', 0.36), hi = mixTo(tone, '#fff0c8', 0.42), md = mixTo(tone, '#e9dcb4', 0.12);
+  const blade = (x0: number, y0: number, a: number, l: number, w: number, col: string) => { const X = x0 + Math.cos(a) * l, Y = y0 + Math.sin(a) * l, mx = x0 + Math.cos(a) * l * 0.5, my = y0 + Math.sin(a) * l * 0.5, nx = -Math.sin(a) * w, ny = Math.cos(a) * w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx + nx, my + ny, X, Y); c.quadraticCurveTo(mx - nx, my - ny, x0, y0); c.closePath(); c.fillStyle = col; c.fill(); };
+  // (a frond: a row of side branches on each side of a midline that bends; the side that faces the light is paler)
+  const frond = (x0: number, y0: number, a: number, l: number, w: number, bend: number) => { const n = Math.max(6, Math.min(16, Math.round(l / 5))), Q: number[][] = []; let X = x0, Y = y0, A = a; for (let i = 0; i <= n; i++) { Q.push([X, Y, A]); X += Math.cos(A) * l / n; Y += Math.sin(A) * l / n; A += bend / n; }
+    for (const pass of [0, 1]) for (let i = 0; i <= n; i++) { const u = i / n, L = w * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + 0.88 * u)), 0.7), [qx, qy, qa] = Q[i]; for (const s of [1, -1]) { const b = qa + s * (1.05 - 0.5 * u), sun = Math.cos(b) * SUN[0] + Math.sin(b) * SUN[1]; if (!pass) blade(qx, qy, b, L * 1.14 + 1, l / n * 0.95 + 1, dk); else blade(qx, qy, b, L, l / n * 0.72, sun > 0.25 ? hi : sun > -0.35 ? (i % 2 ? md : tone) : lo); } }
+    c.strokeStyle = dk; c.lineWidth = Math.max(0.7, l * 0.012); c.beginPath(); Q.forEach(([qx, qy], i) => i ? c.lineTo(qx, qy) : c.moveTo(qx, qy)); c.stroke(); };
+  const stem = (l: number, w: number): [number, number, number] => { const X = x + l * lean, Y = y - l; c.lineCap = 'round'; for (const [col, k] of [[dk, 2], [md, 1]] as [string, number][]) { c.strokeStyle = col; c.lineWidth = Math.max(0.8, w * k); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * lean * 0.2, y - l * 0.5, X, Y); c.stroke(); } return [X, Y, -Math.PI / 2 + lean * 1.5]; };
+  if (p.form === 'heap') return;
+  if (p.form === 'jelly') { const q = 0.5 + 0.5 * Math.sin(f.t * 1.3 + f.seed), R = S / 2 * (0.88 + 0.12 * q); c.globalAlpha = 0.2; c.fillStyle = '#0c3040'; c.beginPath(); c.ellipse(x + S * 0.16, y + S * 0.22, R, R * 0.9, 0, 0, 6.2832); c.fill(); c.globalAlpha = 0.34; c.fillStyle = tone; c.beginPath(); for (let i = 0; i <= 32; i++) { const a = i / 32 * 6.2832, k = R * (1 + 0.05 * Math.cos(a * 8)); c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k * 0.92); } c.fill(); c.globalAlpha = 0.6; c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(0.8, S * 0.014); c.stroke(); c.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832; c.moveTo(x + Math.cos(a) * R * 0.42, y + Math.sin(a) * R * 0.38); c.lineTo(x + Math.cos(a) * R * 0.86, y + Math.sin(a) * R * 0.8); } c.stroke(); c.fillStyle = mixTo(tone, '#d8a0b0', 0.6); for (let i = 0; i < 4; i++) { const a = i * 1.5708 + 0.5; c.beginPath(); c.ellipse(x + Math.cos(a) * R * 0.2, y + Math.sin(a) * R * 0.18, R * 0.15, R * 0.1, a, 0, 6.2832); c.fill(); } c.globalAlpha = 1; return; }
+  if (p.form === 'spindle') { const a = -f.h, l = S / 2; c.save(); c.translate(x, y); c.rotate(a); c.scale(1, 0.92); const n = Math.max(7, Math.min(18, Math.round(S / 5))); for (const pass of [0, 1]) for (let i = 0; i <= n; i++) { const u = i / n * 2 - 1, L = S * 0.2 * Math.pow(Math.max(0, 1 - u * u), 0.6) + S * 0.015; for (const s of [1, -1]) { const b = s * (Math.PI / 2 - 0.5 * u), wa = b + a, sun = Math.cos(wa) * SUN[0] + Math.sin(wa) * SUN[1]; blade(u * l * 0.94 + (s > 0 ? S / n * 0.45 : 0), 0, b, pass ? L : L * 1.12 + 1, S / n * (pass ? 0.72 : 0.95) + (pass ? 0 : 0.8), !pass ? dk : sun > 0.2 ? hi : sun > -0.4 ? (i % 2 ? md : tone) : lo); } } c.restore(); return; }
+  if (p.form === 'leaf') { c.fillStyle = dk; c.beginPath(); c.ellipse(x, y, S * 0.1, S * 0.06, 0, 0, 6.2832); c.fill(); c.fillStyle = md; c.beginPath(); c.ellipse(x - 0.5, y - 0.6, S * 0.075, S * 0.04, 0, 0, 6.2832); c.fill(); const [X, Y, a] = stem(S * 0.3, S * 0.026); frond(X, Y, a, S * 0.72, S * 0.21, 0.34 + 0.12 * Math.sin(f.t * 0.7 + f.len * 3)); return; }
+  if (p.form === 'bush') { for (let i = 0; i < 7; i++) { const u = (i * 3 % 7) / 6 * 2 - 1; frond(x + u * S * 0.05, y, -Math.PI / 2 + u * 1.15 + lean * 0.5, S * (0.62 + 0.14 * hash(sd, i, 501)) * (1 - 0.2 * u * u), S * 0.13, u * 0.5); } return; }
+  if (p.form === 'mop') { const [X, Y, a] = stem(S * 0.5, S * 0.03); for (let i = 0; i < 9; i++) { const u = (i * 4 % 9) / 8 * 2 - 1; blade(X, Y, a + u * 1.25, S * 0.5 * (1 - 0.25 * u * u) + 1.5, S * 0.085, dk); blade(X, Y, a + u * 1.25, S * 0.48 * (1 - 0.25 * u * u), S * 0.055, u * SUN[0] > 0.2 ? hi : u * SUN[0] > -0.4 ? md : lo); } return; }
+  if (p.form === 'cone') { const h = S * 0.9, w = S * 0.27, X = x + h * lean * 0.5; for (const [k, col] of [[1.5, dk], [0, tone]] as [number, string][]) { c.fillStyle = col; c.beginPath(); c.moveTo(x, y + k); c.lineTo(X - w - k, y - h); c.ellipse(X, y - h, w + k, w * 0.42 + k, 0, Math.PI, 0, true); c.closePath(); c.fill(); } for (let i = 0; i < 16; i++) { const u = (hash(sd, i, 503) * 2 - 1) * 0.88, a = 0.25 + 0.7 * hash(sd, i, 505), s = -u * (SUN[0] < 0 ? 1 : -1); c.strokeStyle = s > 0.2 ? hi : s > -0.4 ? md : lo; c.lineWidth = Math.max(1, S * 0.035); c.beginPath(); c.moveTo(x + (X - x + u * w) * a, y - h * a); c.lineTo(x + (X - x + u * w) * Math.min(1, a + 0.16), y - h * Math.min(1, a + 0.16)); c.stroke(); } c.fillStyle = hi; c.beginPath(); c.ellipse(X, y - h, w * 0.96, w * 0.38, 0, 0, 6.2832); c.fill(); c.fillStyle = lo; c.beginPath(); c.ellipse(X, y - h, w * 0.6, w * 0.22, 0, 0, 6.2832); c.fill(); return; }
+  if (p.form === 'sponge') { const arm = (x0: number, y0: number, a: number, l: number, w: number, d: number) => { const X = x0 + Math.cos(a) * l, Y = y0 + Math.sin(a) * l; c.lineCap = 'round'; for (const [col, k, o] of [[dk, w + 2.4, 0], [tone, w, 0], [hi, w * 0.36, 0.22]] as [string, number, number][]) { c.strokeStyle = col; c.lineWidth = Math.max(0.8, k); c.beginPath(); c.moveTo(x0 + SUN[0] * w * o, y0 + SUN[1] * w * o); c.lineTo(X + SUN[0] * w * o, Y + SUN[1] * w * o); c.stroke(); } if (d) for (const s of [1, -1]) if (hash(sd, d * 7 + s, Math.round(l)) < 0.85) arm(X, Y, a + s * 0.42 + lean * 0.12, l * 0.74, w * 0.84, d - 1); else { c.fillStyle = dk; c.beginPath(); c.arc(X, Y, w * 0.26, 0, 6.2832); c.fill(); } };
+    for (const s of [-0.5, 0.45, 0]) arm(x, y, -Math.PI / 2 + s + lean * 0.4, S * 0.3, S * 0.085, 2); return; }
+  if (p.form === 'coil') { const R = S / 2; c.fillStyle = 'rgba(8,24,36,.3)'; c.beginPath(); c.ellipse(x + R * 0.2, y + R * 0.24, R, R * 0.92, 0, 0, 6.2832); c.fill(); c.fillStyle = dk; c.beginPath(); c.arc(x, y, R + 0.8, 0, 6.2832); c.fill(); c.lineCap = 'round'; for (let i = 0; i < 62; i++) { const u = i / 62, a = f.h + u * 6.2832 * 2.6, r = R * Math.pow(1 - u, 0.9) * 0.82, w = R * 0.34 * (1 - u * 0.8), X = x + Math.cos(a) * r, Y = y + Math.sin(a) * r, s = Math.cos(a) * SUN[0] + Math.sin(a) * SUN[1]; c.strokeStyle = s > 0.35 ? hi : s > -0.35 ? (i % 2 ? md : tone) : lo; c.lineWidth = Math.max(0.9, R * 0.1); c.beginPath(); c.moveTo(X - Math.cos(a) * w * 0.5, Y - Math.sin(a) * w * 0.5); c.lineTo(X + Math.cos(a) * w * 0.5, Y + Math.sin(a) * w * 0.5); c.stroke(); } } }
+// A person, seen from up on a rise: head, shoulders, arms and legs that walk. What these people wore or how they looked is not known, so nobody is given
+// anything but a plain wrap; `load`, two long poles dragged behind; `child`, a small child on the hip.
+function person(f: Fig, load: boolean, child: boolean) { const c = f.c, S = f.len * f.ppm * UP * 1.12, x = f.sx, y = f.sy, dir = Math.cos(f.h) < 0 ? -1 : 1, g = f.gait || 0, ph = f.phase * 6.2832, sw = Math.sin(ph) * g, skin = ['#7a4e34', '#6b432c', '#8a5a3c'][f.seed % 3], hair = '#1b1512', wrap = f.tone || '#8a7458', w = (k: number) => Math.max(0.9, S * k);
+  const ln = (col: string, k: number, P: number[][]) => { c.strokeStyle = col; c.lineWidth = w(k); c.lineCap = c.lineJoin = 'round'; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(x + q[0] * S * dir, y - q[1] * S) : c.moveTo(x + q[0] * S * dir, y - q[1] * S)); c.stroke(); }, dot = (col: string, X: number, Y: number, k: number, e = 1) => { c.fillStyle = col; c.beginPath(); c.ellipse(x + X * S * dir, y - Y * S, w(k), w(k * e), 0, 0, 6.2832); c.fill(); };
+  if (load) { for (const o of [0, 0.05]) ln('#5a452f', 0.022, [[0.06, 0.52 + o], [-1.15, o * 0.6]]); ln('#6d5638', 0.09, [[-0.5, 0.29], [-0.86, 0.15]]); ln('#a08860', 0.05, [[-0.52, 0.33], [-0.84, 0.2]]); }
+  ln(mixTo(skin, '#1a1830', 0.4), 0.07, [[0, 0.46], [-0.07 * sw + 0.02, 0.24], [-0.17 * sw, 0.02]]); ln(mixTo(skin, '#1a1830', 0.4), 0.05, [[0, 0.77], [0.09 * sw, 0.6], [0.13 * sw + 0.04, 0.46]]);
+  ln(skin, 0.075, [[0, 0.46], [0.07 * sw + 0.02, 0.24], [0.17 * sw, 0.02]]);
+  ln(mixTo(wrap, '#0c1420', 0.6), 0.2, [[0, 0.76], [0, 0.42]]); ln(wrap, 0.17, [[0, 0.76], [0, 0.43]]); ln(mixTo(wrap, '#fff0c8', 0.4), 0.05, [[(SUN[0] * dir) * 0.05, 0.76], [(SUN[0] * dir) * 0.05, 0.46]]);
+  ln(skin, 0.055, load ? [[0, 0.77], [0.09, 0.62], [0.05, 0.54]] : child ? [[0, 0.77], [0.1, 0.64], [0.12, 0.62]] : [[0, 0.77], [-0.09 * sw, 0.6], [-0.13 * sw + 0.04, 0.46]]);
+  dot(hair, -0.01, 0.925, 0.082, 1.05); dot(skin, 0.028, 0.905, 0.058, 1.1); dot(mixTo(skin, '#fff0c8', 0.35), 0.035 + SUN[0] * dir * 0.02, 0.92, 0.022);
+  if (child) { ln('#8f7a5a', 0.13, [[0.1, 0.7], [0.1, 0.58]]); dot(hair, 0.09, 0.79, 0.062); dot(skin, 0.115, 0.775, 0.042); ln(skin, 0.035, [[0.12, 0.56], [0.15, 0.48]]); } }
 export function figure(p: Plan, f: Fig) {
+  if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
+  if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
   if (f.cut) { cutout(p, f); return; }
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;
   c.lineJoin = 'round'; c.lineCap = 'round';
   if (p.kind === 'snake') { snake(p, f); return; }
   if (p.kind === 'shell' && f.len * f.ppm > 9) { shell(p, f); return; }
-  if (p.fish) { fishBody(p, f, pts, S); return; }
+  if (p.fish) { if (S > 20 && !p.fish.shrimp) swimmer(p, f, pts, S); else fishBody(p, f, pts, S); return; }
   if (p.kind === 'swim') { hull(c, pts); c.fillStyle = p.tone; c.fill(); return; }
   if (p.kind === 'fly') { const k = 0.97 + 0.03 * Math.cos(f.phase * 1.9), ink = S > 14; c.strokeStyle = INK; c.lineWidth = 0.8;
     wings(c, p, f, k); c.fillStyle = shade(tone, -0.06); c.fill(); if (ink) c.stroke(); hull(c, pts); c.fillStyle = tone; c.fill(); if (ink) c.stroke();

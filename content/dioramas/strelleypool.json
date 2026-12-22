@@ -1,0 +1,542 @@
+{
+ "id": "strelleypool",
+ "site": "strelleypool",
+ "name": "Strelley Pool",
+ "where": "Pilbara, Western Australia",
+ "when": "about 3,430 million years ago",
+ "t": 3430,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Egg-carton stromatolites",
+   "plan": "heap",
+   "len_m": 0.05,
+   "zone": "sand",
+   "home": [
+    -8,
+    18
+   ],
+   "start": 0.2,
+   "says": "A sheet of small, even cones, set close together like the bumps in an egg box.",
+   "at": [
+    [
+     -8,
+     18,
+     1,
+     0
+    ],
+    [
+     2,
+     12,
+     1,
+     0
+    ],
+    [
+     -16,
+     10,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Small crested cones",
+   "plan": "heap",
+   "len_m": 0.03,
+   "zone": "sand",
+   "home": [
+    14,
+    8
+   ],
+   "start": 0.2,
+   "says": "Little points and crests, joined in rows. They stood only a few centimetres high.",
+   "at": [
+    [
+     14,
+     8,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Large complex cones",
+   "plan": "heap",
+   "len_m": 0.2,
+   "zone": "sand",
+   "home": [
+    16,
+    16
+   ],
+   "start": 0.2,
+   "says": "Bigger cones, with flat layers of sediment between them. Many stood on a high part of the sea floor.",
+   "at": [
+    [
+     16,
+     16,
+     1,
+     0
+    ],
+    [
+     24,
+     22,
+     1,
+     0
+    ],
+    [
+     32,
+     28,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Domes on boulders",
+   "plan": "heap",
+   "len_m": 0.2,
+   "zone": "sand",
+   "home": [
+    -26,
+    -4
+   ],
+   "start": 0.2,
+   "says": "Domed layers that coated the shore’s boulders. They grew wider as they grew up.",
+   "at": [
+    [
+     -26,
+     -4,
+     1,
+     0
+    ],
+    [
+     -20,
+     -12,
+     1,
+     0
+    ],
+    [
+     -28,
+     -15,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cuspate swales",
+   "plan": "heap",
+   "len_m": 0.3,
+   "zone": "sand",
+   "home": [
+    20,
+    -16
+   ],
+   "start": 0.2,
+   "says": "Wide, shallow dips with sharp ridges between them, like a rumpled blanket.",
+   "at": [
+    [
+     20,
+     -16,
+     1,
+     0
+    ],
+    [
+     30,
+     -10,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Wavy layers",
+   "plan": "heap",
+   "len_m": 0.05,
+   "zone": "sand",
+   "home": [
+    -6,
+    -8
+   ],
+   "start": 0.2,
+   "says": "Thin layers with small round or pointed bumps, a few centimetres across.",
+   "at": [
+    [
+     -6,
+     -8,
+     1,
+     0
+    ]
+   ]
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these shapes come from one platform of rock, not all from one day.",
+ "land": "platform",
+ "unit_m": 0.05,
+ "world_m": {
+  "w": 260,
+  "h": 260
+ },
+ "open": {
+  "x": 0,
+  "y": 0,
+  "across_m": 90,
+  "wide_m": 46
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "west",
+  "shadow": 1.5
+ },
+ "ground": [
+  {
+   "id": "floor",
+   "from": "sea",
+   "says": "A very shallow sea over pale rock.",
+   "look": "clear shallows over a cream floor"
+  },
+  {
+   "id": "eggbox",
+   "from": "floor",
+   "says": "Small, even cones, close together like an egg box.",
+   "look": "an even field of small cones",
+   "surface": "eggbox",
+   "outline": [
+    [
+     -24,
+     20
+    ],
+    [
+     -6,
+     30
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     -4,
+     0
+    ],
+    [
+     -20,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "swales",
+   "from": "floor",
+   "says": "Wide dips with sharp ridges between them.",
+   "look": "dips and ridges",
+   "surface": "swales",
+   "outline": [
+    [
+     2,
+     -4
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     44,
+     -6
+    ],
+    [
+     40,
+     -34
+    ],
+    [
+     14,
+     -36
+    ],
+    [
+     0,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "crystals",
+   "from": "crystals",
+   "says": "Crystals that grew where sea water dried up.",
+   "look": "white crusts",
+   "surface": "crystals",
+   "outline": [
+    [
+     -34,
+     -26
+    ],
+    [
+     -20,
+     -20
+    ],
+    [
+     -10,
+     -26
+    ],
+    [
+     -14,
+     -38
+    ],
+    [
+     -32,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "shore",
+   "from": "shore",
+   "says": "The old rocky shore. Nothing green grew on it.",
+   "look": "dark, stepped rock",
+   "surface": "rock",
+   "outline": [
+    [
+     -130,
+     -130
+    ],
+    [
+     -30,
+     -130
+    ],
+    [
+     -30,
+     -52
+    ],
+    [
+     -20,
+     -44
+    ],
+    [
+     -38,
+     -34
+    ],
+    [
+     -34,
+     -10
+    ],
+    [
+     -46,
+     10
+    ],
+    [
+     -36,
+     40
+    ],
+    [
+     -54,
+     130
+    ],
+    [
+     -130,
+     130
+    ]
+   ]
+  },
+  {
+   "id": "cones",
+   "from": "floor",
+   "says": "Bigger cones of layered rock.",
+   "look": "ringed, pointed heaps",
+   "cones": [
+    [
+     16,
+     16,
+     9,
+     2.6
+    ],
+    [
+     24,
+     22,
+     7,
+     2.1
+    ],
+    [
+     19,
+     28,
+     6,
+     1.8
+    ],
+    [
+     27,
+     12,
+     6,
+     1.7
+    ],
+    [
+     32,
+     28,
+     8,
+     2.3
+    ],
+    [
+     10,
+     34,
+     7,
+     2
+    ],
+    [
+     34,
+     18,
+     5,
+     1.5
+    ],
+    [
+     22,
+     36,
+     6,
+     1.7
+    ],
+    [
+     40,
+     38,
+     9,
+     2.4
+    ],
+    [
+     14,
+     -1,
+     5,
+     1.4
+    ],
+    [
+     48,
+     24,
+     7,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "domes",
+   "from": "boulders",
+   "says": "Domed layers that coated the boulders.",
+   "look": "rounded crusts",
+   "domes": [],
+   "cones": [
+    [
+     -26,
+     -4,
+     7,
+     1.3
+    ],
+    [
+     -20,
+     -12,
+     5.5,
+     1.1
+    ],
+    [
+     -28,
+     -15,
+     6,
+     1.2
+    ],
+    [
+     -14,
+     -8,
+     4.4,
+     0.9
+    ],
+    [
+     -23,
+     8,
+     5,
+     1
+    ]
+   ],
+   "boulders": [
+    [
+     -33,
+     -6,
+     5
+    ],
+    [
+     -34,
+     6,
+     4
+    ],
+    [
+     -31,
+     -19,
+     4.6
+    ],
+    [
+     -37,
+     22,
+     6
+    ],
+    [
+     -31,
+     28,
+     3.6
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "animal",
+  "fish",
+  "seaweed",
+  "coral",
+  "grass",
+  "tree",
+  "shell",
+  "volcano"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nothing here swims, crawls or calls",
+   "only the water and the light move"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 4,
+  "wide_m": 50
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Low sun. The tide slides off the cones.",
+   "from": "light",
+   "sun": 0.3,
+   "wind": 0.15
+  },
+  {
+   "at": 38,
+   "say": "High sun. No bird, no insect, no leaf. Only water.",
+   "from": "bare-land",
+   "sun": 1,
+   "wind": 0.25
+  },
+  {
+   "at": 74,
+   "say": "A storm. Waves tear up bits of the floor.",
+   "from": "event-storm",
+   "sun": 0.7,
+   "wind": 1,
+   "cloud": 0.85,
+   "rain": 0.6,
+   "flood": 1
+  },
+  {
+   "at": 112,
+   "say": "Calm again. The days were short: evening comes soon.",
+   "from": "day",
+   "sun": 0.12,
+   "wind": 0.08,
+   "cloud": 0.15
+  }
+ ]
+}

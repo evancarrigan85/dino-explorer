@@ -1,0 +1,379 @@
+{
+ "id": "solnhofen",
+ "site": "solnhofen",
+ "title": "The Solnhofen lagoons",
+ "current_as_of": "2026-12-21",
+ "summary": "Low islands, reefs and lagoons in what is now Bavaria, about 150 million years ago. Life was in the air, on the islands and in the top of the water. The still, salty floor kept what sank there.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "People still split the pale stone by hand in quarries around Solnhofen and Eichstätt.",
+    "status": "documented",
+    "why": "The two towns give their names to the best-known beds.",
+    "refs": [
+     "kolblebert2020"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 150 million years ago, in the Late Jurassic.",
+    "status": "documented",
+    "why": "The main beds are early Tithonian. One recent paper gives about 152 million years, others round to 150.",
+    "refs": [
+     "rauhut2018",
+     "ebertchoke2025"
+    ]
+   },
+   {
+    "id": "archipelago",
+    "says": "This was a chain of islands at the northern edge of a great warm ocean, the Tethys.",
+    "status": "documented",
+    "why": "Geologists call it the Solnhofen Archipelago.",
+    "refs": [
+     "kolblebert2020",
+     "rauhut2019"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "islands",
+    "says": "Small, low islands lay among the lagoons.",
+    "status": "documented",
+    "why": "Land plants, lizards and small dinosaurs came from islands nearby. Exact shapes are not known.",
+    "refs": [
+     "kolblebert2020",
+     "rauhut2018"
+    ],
+    "picture": "a few flat, irregular islands, cream and grey-green, each ringed by a thin pale beach; no mountains, no tall cliffs"
+   },
+   {
+    "id": "lagoon",
+    "says": "Between them were wide basins of quiet water.",
+    "status": "documented",
+    "why": "The limestone filled separate basins, now named after places such as Eichstätt and Solnhofen.",
+    "refs": [
+     "pan2019",
+     "kolblebert2020"
+    ],
+    "picture": "broad, smooth blue-green pools with soft edges, calmer than the open sea"
+   },
+   {
+    "id": "mounds",
+    "says": "Underwater mounds built by sponges and microbes walled the basins.",
+    "status": "documented",
+    "why": "Mounds of sponge and microbes rose between the basins. Some may have become islands.",
+    "refs": [
+     "pan2019",
+     "keupp2007"
+    ],
+    "picture": "pale rounded shoals seen through the water, joined in crooked chains"
+   },
+   {
+    "id": "reefs",
+    "says": "Coral reefs grew towards the open sea.",
+    "status": "documented",
+    "why": "The setting is described as basins among mounds, coral reefs and islands.",
+    "refs": [
+     "kolblebert2020"
+    ],
+    "picture": "a broken line of reef on the seaward side with a thin white line of surf"
+   },
+   {
+    "id": "two-waters",
+    "says": "Fresh sea water lay on top. Below was salty water with little or no oxygen.",
+    "status": "inferred",
+    "why": "The study of the fish slabs explains the beds this way. Hardly any animal lived on the floor.",
+    "refs": [
+     "pan2019"
+    ],
+    "picture": "clear turquoise on top; a darker, hazy layer deeper down with nothing swimming in it"
+   },
+   {
+    "id": "depth",
+    "says": "The basins were probably at least 10 m deep.",
+    "status": "inferred",
+    "why": "Dead fish did not float back up, which needs some depth of water. The top figure is not known.",
+    "refs": [
+     "pan2019"
+    ],
+    "picture": "floor not visible in basin centres; floor scenes need a cut-away or a shallow margin"
+   },
+   {
+    "id": "floor",
+    "says": "The floor was smooth, soft lime mud, perhaps with a skin of microbes.",
+    "status": "inferred",
+    "why": "Trails and drag marks are kept sharp in it.",
+    "refs": [
+     "lomax2017",
+     "lomax2012"
+    ],
+    "picture": "even cream mud, no ripples, no weed; long thin lines across it"
+   },
+   {
+    "id": "shore",
+    "says": "Beaches of lime sand and mud ran round the islands.",
+    "status": "inferred",
+    "why": "Lime sand lay on the basin edges. No source read describes a beach.",
+    "refs": [
+     "kolblebert2020"
+    ],
+    "picture": "narrow white-cream rim, driftwood line"
+   },
+   {
+    "id": "plants",
+    "says": "The islands grew conifers with scaly leaves, cycad-like plants and ferns.",
+    "status": "documented",
+    "why": "Fossil twigs and leaves are found in the beds. At Brunn, a slightly older site, conifers and cycad-like plants were common.",
+    "refs": [
+     "rauhut2018"
+    ],
+    "picture": "low, rounded, dusty green shrubs and small trees with bare pale ground between. NO GRASS, NO FLOWERS, NO PALMS"
+   },
+   {
+    "id": "scrub",
+    "says": "The bushes were probably low and widely spaced.",
+    "status": "inferred",
+    "why": "The plants are tough, dry-country kinds. How tall they grew is argued over.",
+    "refs": [
+     "oconnor2026"
+    ],
+    "picture": "open scrub, thicker in hollows; a few taller conifers at most"
+   },
+   {
+    "id": "climate",
+    "says": "It was warm, with long dry times and sudden storms.",
+    "status": "inferred",
+    "why": "Very salty water needs strong sun and little rain. Storm layers need storms.",
+    "refs": [
+     "pan2019"
+    ]
+   },
+   {
+    "id": "light",
+    "says": "Bright, high sun over pale water.",
+    "status": "imagined",
+    "why": "Worked out from the climate.",
+    "refs": [
+     "pan2019"
+    ],
+    "picture": "strong glitter paths on open water, soft on the lagoons; small sharp island shadows"
+   },
+   {
+    "id": "event-storm",
+    "says": "A tropical storm drove across the islands.",
+    "status": "documented",
+    "why": "Storms are the reason given for the crowds of dead fish and for young pterosaurs in the mud.",
+    "refs": [
+     "pan2019",
+     "smyth2025"
+    ],
+    "picture": "dark cloud band, whitecaps on the open sea, bushes bending; birds and pterosaurs drop to the lee shore",
+    "event": true
+   },
+   {
+    "id": "event-turnover",
+    "says": "Storm waves mixed the bad bottom water into the good water above.",
+    "status": "inferred",
+    "why": "This is how the fish study explains so many fish dying at once.",
+    "refs": [
+     "pan2019"
+    ],
+    "picture": "a cloudy, milky patch spreads up through the blue; the shoal turns and streams away from it. Do not show bodies",
+    "event": true
+   },
+   {
+    "id": "event-mud",
+    "says": "Storms washed clouds of lime mud into the lagoons.",
+    "status": "inferred",
+    "why": "The mud came from the shallows and mound tops, then settled as thin sheets.",
+    "refs": [
+     "pan2019",
+     "keupp2007"
+    ],
+    "picture": "white plumes slide off the shoals, fan out and fade",
+    "event": true
+   },
+   {
+    "id": "event-calm-salt",
+    "says": "In long calm spells the sun dried the lagoons and made them saltier.",
+    "status": "inferred",
+    "why": "Salty water had to build up again after each storm.",
+    "refs": [
+     "pan2019"
+    ],
+    "picture": "glassy water, pale salt-bright edges on the beaches",
+    "event": true
+   },
+   {
+    "id": "event-tide",
+    "says": "Small tides moved across the shallows.",
+    "status": "imagined",
+    "why": "No tide size was found for these lagoons.",
+    "refs": [
+     "kolblebert2020"
+    ],
+    "picture": "shoreline breathes a little; wet sand band widens and narrows",
+    "event": true
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "All ten come from the limestone of the Solnhofen Archipelago.",
+    "status": "inferred",
+    "why": "Most are from the early Tithonian beds round Eichstätt and Solnhofen. The Bavarian Compsognathus is from a slightly different basin and rock unit.",
+    "refs": [
+     "rauhut2018",
+     "frey2012",
+     "pan2019",
+     "lomax2012",
+     "lomax2017",
+     "reisdorf2012",
+     "smyth2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "not-at-home",
+    "says": "Most did not live in the still, deep water. They fell, sank or were washed in.",
+    "status": "inferred",
+    "why": "Bad bottom water kept floor animals away, so few lived where they lie.",
+    "refs": [
+     "pan2019",
+     "smyth2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "fish-in-throat",
+    "says": "One Rhamphorhynchus still had a small fish in its throat.",
+    "status": "documented",
+    "why": "It lies beside a big Aspidorhynchus. It had only just caught its own meal.",
+    "refs": [
+     "frey2012"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "tangle",
+    "says": "A few Rhamphorhynchus lie next to a big Aspidorhynchus, caught at the snout.",
+    "status": "documented",
+    "why": "The study says the fish’s teeth probably snagged in the wing skin. Neither could get free. It was a mistake, not a normal hunt.",
+    "refs": [
+     "frey2012"
+    ],
+    "picture": "a fish leaps or lunges as a pterosaur skims past, and misses. Show the near miss, never the tangle",
+    "together": "same-formation"
+   },
+   {
+    "id": "storm-babies",
+    "says": "Two very young Pterodactylus each had one broken wing bone.",
+    "status": "documented",
+    "why": "Both breaks are clean and slanting, as from a twist in strong wind. It also shows that very young ones could fly.",
+    "refs": [
+     "smyth2025"
+    ],
+    "picture": "small ones fly low and close to shore as the wind gets up",
+    "together": "same-formation"
+   },
+   {
+    "id": "long-walk",
+    "says": "A horseshoe crab walked 9.7 m across the mud, and its trail ends with the animal.",
+    "status": "documented",
+    "why": "The whole trail is kept, from start to end.",
+    "refs": [
+     "lomax2012"
+    ],
+    "picture": "a neat double row of dots with a thin tail line between, seen on the pale floor; the crab still moving at its end",
+    "together": "same-formation"
+   },
+   {
+    "id": "drifting-shell",
+    "says": "An empty ammonite shell drew a line of 8.5 m as it drifted.",
+    "status": "documented",
+    "why": "The ribs of the shell left fine ridges. A gentle current moved it.",
+    "refs": [
+     "lomax2017"
+    ],
+    "picture": "a long, straight, finely ribbed line with a small coiled shell at the end",
+    "together": "same-formation"
+   },
+   {
+    "id": "choking-fish",
+    "says": "Some Tharsis died with a belemnite stuck in the mouth.",
+    "status": "documented",
+    "why": "It happened to several fish in the same way. The belemnites were already dead and floating.",
+    "refs": [
+     "ebertchoke2025"
+    ],
+    "picture": "show Tharsis nosing at floating things; leave out the choking",
+    "together": "same-formation"
+   },
+   {
+    "id": "two-flyers-two-foods",
+    "says": "The two flying reptiles ate different things.",
+    "status": "documented",
+    "why": "Tooth marks point to fish for Rhamphorhynchus and small animals without backbones for Pterodactylus.",
+    "refs": [
+     "bestwick2020"
+    ],
+    "picture": "Rhamphorhynchus over open water, Pterodactylus along the shore",
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A hot, still morning. A Rhamphorhynchus skims the lagoon as tiny fish scatter. An Archaeopteryx flutters between two bushes, and a Compsognathus watches a lizard on the sand. Far out, a storm is building.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. Each animal is real, and so are the lizard meal and the fish-eating.",
+    "refs": [
+     "frey2012",
+     "voeten2018",
+     "conrad2017",
+     "pan2019"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "first-skeleton",
+    "says": "In 1863 Richard Owen described the first skeleton to get wide notice. It had long feathers and a long tail.",
+    "status": "documented",
+    "why": "His paper names a long-tailed animal with feathers from the stone of Solenhofen, an old spelling.",
+    "refs": [
+     "owen1863"
+    ]
+   },
+   {
+    "id": "dark-feather",
+    "says": "One famous feather was probably black.",
+    "status": "documented",
+    "why": "Tiny colour grains in it match those of black feathers in birds today. It is a single feather, so the whole animal’s colours are not known.",
+    "refs": [
+     "carney2012"
+    ]
+   },
+   {
+    "id": "oldest-one",
+    "says": "In 2018 the twelfth skeleton turned out to be the oldest yet.",
+    "status": "documented",
+    "why": "It comes from Schamhaupten, from slightly older rock.",
+    "refs": [
+     "rauhut2018"
+    ]
+   },
+   {
+    "id": "storm-2025",
+    "says": "In 2025 two broken wings, looked at closely, told a storm story.",
+    "status": "documented",
+    "why": "The study says most small pterosaurs here were storm victims, so the fossils do not show the usual mix of ages.",
+    "refs": [
+     "smyth2025"
+    ]
+   }
+  ]
+ }
+}

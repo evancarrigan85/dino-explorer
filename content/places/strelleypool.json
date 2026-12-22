@@ -1,0 +1,128 @@
+{
+ "id": "strelleypool",
+ "name": "Strelley Pool",
+ "where": "Pilbara, Western Australia",
+ "at": [
+  -21.2,
+  119.4
+ ],
+ "t": 3430,
+ "from": 3430,
+ "to": 3350,
+ "when": "about 3,430 million years ago",
+ "blurb": "A shallow sea on a rocky shore, long before animals or plants. On its floor stood cones, domes and egg-box bumps of layered rock, probably built by microbes.",
+ "setting": "A rocky coast slowly drowned by the sea. A broad, shallow platform formed over it, washed by tides and waves and sometimes left dry.",
+ "rock": "Carbonate rock laid down in the sea, much of it now turned to hard chert, on top of a layer of boulders and pebbles.",
+ "plants": "None. There were no plants anywhere. Thin mats of microbes probably coated the sea floor.",
+ "know": "Seven stromatolite shapes were mapped on one platform. The shapes change with the setting, and thin organic layers change with them.",
+ "debate": "Did life build them? Most who study them think so. But the rocks are very old and changed by heat, some cones here were made by hot spring chemistry, and a 2010 review said the case was not settled.",
+ "cast": [
+  {
+   "name": "Egg-carton stromatolites",
+   "zone": "sand",
+   "len": 0.05,
+   "high": 0.05,
+   "wide": 0.05,
+   "sz": {
+    "k": "range",
+    "a": 0.05,
+    "b": 0.2,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "allwood2007",
+    "text": "cones about 5–20 cm high, from a passage quoted in a search result; a 2010 review gives closely spaced cones under 5 cm wide"
+   },
+   "note": "small cones packed close together, like an egg box",
+   "madeByLife": "inferred"
+  },
+  {
+   "name": "Small crested cones",
+   "zone": "sand",
+   "len": 0.03,
+   "high": 0.03,
+   "wide": 0.03,
+   "sz": {
+    "k": "about",
+    "a": 0.03,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "wacey2010",
+    "text": "“only a few centimetres high”; 3 cm is our drawing size, and the width is a guess"
+   },
+   "note": "little linked points and crests",
+   "madeByLife": "inferred"
+  },
+  {
+   "name": "Large complex cones",
+   "zone": "sand",
+   "len": 0.2,
+   "high": 0.2,
+   "wide": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the big cones near the platform’s edge",
+   "madeByLife": "inferred"
+  },
+  {
+   "name": "Domes on boulders",
+   "zone": "sand",
+   "len": 0.2,
+   "high": 0.3,
+   "wide": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "domed layers, widening upwards, that crusted over boulders",
+   "madeByLife": "inferred"
+  },
+  {
+   "name": "Cuspate swales",
+   "zone": "sand",
+   "len": 0.3,
+   "high": 0.05,
+   "wide": 0.3,
+   "sz": {
+    "k": "about",
+    "a": 0.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "wide shallow dips with sharp ridges between",
+   "madeByLife": "inferred"
+  },
+  {
+   "name": "Wavy layers",
+   "zone": "sand",
+   "len": 0.05,
+   "high": 0.02,
+   "wide": 0.05,
+   "sz": {
+    "k": "about",
+    "a": 0.05
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "thin layers with small bumps",
+   "madeByLife": "inferred"
+  }
+ ]
+}

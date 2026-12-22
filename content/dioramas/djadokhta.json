@@ -19,7 +19,7 @@
    "start": 0.2,
    "says": "Protoceratops, a beaked plant-eater with a bony frill. Its bones are extremely common at the Flaming Cliffs.",
    "n": 4,
-   "tone": "#8a5a3e"
+   "tone": "#b98a5c"
   },
   {
    "name": "Velociraptor",
@@ -32,7 +32,7 @@
    ],
    "start": 0.45,
    "says": "Velociraptor, a feathered hunter. The first one ever named was a skull and a claw from the Flaming Cliffs.",
-   "tone": "#6d5140"
+   "tone": "#8f7a68"
   },
   {
    "name": "Oviraptor",
@@ -45,7 +45,7 @@
    ],
    "start": 0.1,
    "says": "Oviraptor, found in 1923 lying over a nest of eggs. It was called an egg thief. The eggs were its own kind.",
-   "tone": "#6b6257"
+   "tone": "#6f8a92"
   },
   {
    "name": "Saurornithoides",
@@ -58,7 +58,7 @@
    ],
    "start": 0.6,
    "says": "Saurornithoides, a bird-like dinosaur. Only one is known for certain, and it came from the Flaming Cliffs.",
-   "tone": "#5d5a58"
+   "tone": "#8d8a94"
   },
   {
    "name": "Pinacosaurus",
@@ -71,7 +71,7 @@
    ],
    "start": 0.3,
    "says": "Pinacosaurus, an armoured dinosaur. The first skull ever named came from the Flaming Cliffs.",
-   "tone": "#7d5f49"
+   "tone": "#b0946e"
   },
   {
    "name": "Estesia",
@@ -134,8 +134,8 @@
  "open": {
   "x": 1,
   "y": -1.5,
-  "across_m": 27,
-  "wide_m": 15.5
+  "across_m": 22.6,
+  "wide_m": 13
  },
  "turn_deg": 0,
  "light": {

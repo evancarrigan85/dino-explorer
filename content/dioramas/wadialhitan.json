@@ -1,0 +1,338 @@
+{
+ "id": "wadialhitan",
+ "site": "wadialhitan",
+ "name": "Wadi Al-Hitan",
+ "where": "Fayum, Western Desert, Egypt",
+ "when": "about 37 million years ago",
+ "t": 37,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Basilosaurus",
+   "plan": "whale",
+   "len_m": 16,
+   "zone": "water",
+   "home": [
+    4,
+    2
+   ],
+   "start": 0.9,
+   "says": "A hunting whale as long as a lorry and trailer, with tiny back legs left over from life on land.",
+   "tone": "#4f5f68",
+   "deep": 0.12,
+   "roam": [
+    15,
+    8,
+    72
+   ]
+  },
+  {
+   "name": "Dorudon",
+   "plan": "small-whale",
+   "len_m": 5,
+   "zone": "water",
+   "home": [
+    -6,
+    -9
+   ],
+   "start": 0.1,
+   "says": "A smaller whale. Many young ones died here, and some have tooth marks on their skulls.",
+   "tone": "#7b888c",
+   "n": 2,
+   "young": 1,
+   "deep": 0.02,
+   "lives": "pair",
+   "roam": [
+    9,
+    5,
+    30
+   ],
+   "from": "nursery"
+  },
+  {
+   "name": "Eotheroides",
+   "plan": "seacow",
+   "len_m": 2.3,
+   "zone": "water",
+   "home": [
+    -7,
+    11
+   ],
+   "start": 0.3,
+   "says": "An early sea cow. It was a plant-eater, a cousin of today’s dugongs.",
+   "tone": "#8d8472",
+   "roam": [
+    4,
+    2.4,
+    100
+   ]
+  },
+  {
+   "name": "Lemon shark cousin (Negaprion)",
+   "plan": "shark",
+   "len_m": 2.5,
+   "zone": "water",
+   "home": [
+    -1,
+    18
+   ],
+   "start": 0.5,
+   "says": "A cousin of today’s lemon shark. Its teeth are the ones people find most in these sands.",
+   "tone": "#a39a78",
+   "roam": [
+    8,
+    4,
+    10
+   ]
+  },
+  {
+   "name": "Otodus",
+   "plan": "shark",
+   "len_m": 5,
+   "zone": "water",
+   "home": [
+    26,
+    -14
+   ],
+   "start": 0.2,
+   "says": "A rare giant shark with saw-edged teeth. It belongs to the family that later gave us megalodon.",
+   "tone": "#66747e",
+   "deep": 0.55,
+   "roam": [
+    12,
+    7,
+    80
+   ]
+  },
+  {
+   "name": "Sawfish",
+   "plan": "sawray",
+   "len_m": 4.5,
+   "zone": "water",
+   "home": [
+    5,
+    -20
+   ],
+   "start": 0.4,
+   "says": "A ray shaped like a shark, with a long saw for a nose. One saw found here is longer than most grown-ups are tall.",
+   "tone": "#a0966a",
+   "roam": [
+    7,
+    4,
+    160
+   ]
+  },
+  {
+   "name": "Qarmoutus",
+   "plan": "catfish",
+   "len_m": 2,
+   "zone": "water",
+   "home": [
+    -9,
+    -1
+   ],
+   "start": 0.7,
+   "says": "A sea catfish as long as a bed. It is the oldest and most complete one of its kind.",
+   "tone": "#86836a",
+   "roam": [
+    5,
+    3,
+    60
+   ]
+  },
+  {
+   "name": "Pycnodus",
+   "plan": "fish-stout",
+   "len_m": 0.6,
+   "zone": "water",
+   "home": [
+    -4,
+    5
+   ],
+   "start": 0.2,
+   "says": "A tall, flat-sided fish. We know it was here because a whale ate one.",
+   "tone": "#c0a060",
+   "n": 5,
+   "roam": [
+    4,
+    2.4,
+    40
+   ]
+  },
+  {
+   "name": "Sea turtle",
+   "plan": "sea-turtle",
+   "len_m": 0.9,
+   "zone": "water",
+   "home": [
+    6,
+    14
+   ],
+   "start": 0.8,
+   "says": "A sea turtle. Its bones are found here, but we could not find out which kind it was.",
+   "tone": "#7f7748",
+   "roam": [
+    5,
+    3,
+    130
+   ]
+  },
+  {
+   "name": "Eopelecanus",
+   "plan": "seabird",
+   "len_m": 1.2,
+   "zone": "air",
+   "home": [
+    0,
+    6
+   ],
+   "start": 0.3,
+   "says": "The oldest pelican we know of. It is known from a single leg bone.",
+   "roam": [
+    13,
+    9,
+    40
+   ]
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same valley and nearly the same time, not from one known day.",
+ "land": "shoals",
+ "world_m": {
+  "w": 320,
+  "h": 320
+ },
+ "open": {
+  "x": 0,
+  "y": -1,
+  "across_m": 56,
+  "wide_m": 25
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-west",
+  "shadow": 0.4
+ },
+ "ground": [
+  {
+   "id": "bank",
+   "from": "sand-bodies",
+   "says": "A great bank of sand under shallow, clear water.",
+   "look": "pale green water over long banks of sand",
+   "reef": true,
+   "outline": [
+    [
+     -159,
+     -159
+    ],
+    [
+     60,
+     -159
+    ],
+    [
+     40,
+     -90
+    ],
+    [
+     22,
+     -50
+    ],
+    [
+     14,
+     -20
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     8,
+     30
+    ],
+    [
+     14,
+     60
+    ],
+    [
+     -6,
+     100
+    ],
+    [
+     10,
+     159
+    ],
+    [
+     -159,
+     159
+    ]
+   ]
+  },
+  {
+   "id": "blue",
+   "from": "deeper",
+   "says": "The bottom slopes away here, and the water turns blue.",
+   "look": "a soft edge into deeper blue"
+  },
+  {
+   "id": "sea-plants",
+   "from": "sea-plants",
+   "says": "Dark patches. Sea plants probably grew here.",
+   "look": "loose dark-green patches"
+  }
+ ],
+ "never": [
+  "mangrove",
+  "beach",
+  "coral",
+  "ship",
+  "penguin",
+  "iceberg"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "the hunting is told in words, not shown"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 0,
+  "wide_m": 28
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "High sun. Light ripples over the sand.",
+   "from": "light",
+   "sun": 1,
+   "wind": 0.15
+  },
+  {
+   "at": 40,
+   "say": "The wind draws lines on the water.",
+   "from": "event-ripples",
+   "sun": 0.9,
+   "wind": 0.6
+  },
+  {
+   "at": 76,
+   "say": "Storm waves stir the sand. The water goes dull.",
+   "from": "event-storm",
+   "sun": 0.7,
+   "wind": 1,
+   "cloud": 0.8,
+   "rain": 0.6
+  },
+  {
+   "at": 112,
+   "say": "It clears. Evening light reaches down to the sand.",
+   "from": "light",
+   "sun": 0.3,
+   "wind": 0.1,
+   "cloud": 0.1
+  }
+ ]
+}

@@ -18,7 +18,7 @@
    ],
    "start": 0.1,
    "says": "A giant ground sloth. The best one was dug up under the city of Buenos Aires.",
-   "tone": "#6d5136"
+   "tone": "#94673f"
   },
   {
    "name": "Arctotherium angustidens",
@@ -31,7 +31,7 @@
    ],
    "start": 0.55,
    "says": "The largest bear known. One old male had healed from bad injuries.",
-   "tone": "#4c3a2c"
+   "tone": "#6d4a34"
   },
   {
    "name": "Glyptodon munizi",
@@ -44,7 +44,7 @@
    ],
    "start": 0.3,
    "says": "A giant cousin of armadillos, inside a domed shell of bone.",
-   "tone": "#857760"
+   "tone": "#a99470"
   },
   {
    "name": "Neosclerocalyptus pseudornatus",
@@ -96,8 +96,8 @@
  "open": {
   "x": 1,
   "y": -2,
-  "across_m": 50,
-  "wide_m": 25
+  "across_m": 44.0,
+  "wide_m": 22
  },
  "turn_deg": 0,
  "light": {

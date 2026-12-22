@@ -1,0 +1,77 @@
+{
+ "site": "strelleypool",
+ "about": "Strelley Pool as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 3430,
+ "to": 3350,
+ "lead": [
+  {
+   "name": "Egg-carton stromatolites",
+   "did": "Covered the sea floor in even bumps",
+   "status": "documented",
+   "refs": [
+    "allwood2006",
+    "allwood2007",
+    "wacey2010"
+   ],
+   "why": "The rock shows round to oval cones, side by side, with layers running on from cone to cone. Most teams who study these outcrops think living mats helped build it. A 2010 review called the evidence not settled, and simple shapes can also form without life."
+  },
+  {
+   "name": "Large complex cones",
+   "did": "Stood along the edge of the shallows",
+   "status": "documented",
+   "refs": [
+    "allwood2006",
+    "allwood2007",
+    "allwood2009",
+    "wacey2010"
+   ],
+   "why": "They are plentiful on Trendall Ridge, which was a high spot, perhaps the rim of the platform. Most teams who study these outcrops think living mats helped build it. A 2010 review called the evidence not settled, and simple shapes can also form without life."
+  },
+  {
+   "name": "Domes on boulders",
+   "did": "Coated the boulders of the old shore",
+   "status": "documented",
+   "refs": [
+    "allwood2006",
+    "allwood2007"
+   ],
+   "why": "The layers wrap the boulders and spread upwards. Where there were no boulders, similar domes grew without them. Most teams who study these outcrops think living mats helped build it. A 2010 review called the evidence not settled, and simple shapes can also form without life."
+  },
+  {
+   "name": "Cuspate swales",
+   "did": "Rippled the calm middle of the shallows",
+   "status": "documented",
+   "refs": [
+    "allwood2006",
+    "allwood2007"
+   ],
+   "why": "They are the main shape inside the platform, away from its edge. Most teams who study these outcrops think living mats helped build it. A 2010 review called the evidence not settled, and simple shapes can also form without life."
+  }
+ ],
+ "noweb": "Only microbes lived here, as far as anybody knows. How they fed is not known for sure.",
+ "short": "Strelley Pool",
+ "say": "Almost three and a half billion years ago, a shallow sea crept over a rocky shore in what is now Australia. There were no plants and no animals anywhere. But on the sea floor stood cones and domes of layered rock, probably built by living mats of microbes. They are some of the oldest signs of life on Earth.",
+ "rests": [
+  "the-living-thing",
+  "argued",
+  "floor",
+  "bare-land",
+  "together"
+ ],
+ "tie": {
+  "say": "You can touch the layers today, in the dry hills of Western Australia.",
+  "how": "The layered cones are still in the rock. People argue about how each kind was made, and most think life helped.",
+  "status": "inferred",
+  "refs": [
+   "allwood2006",
+   "allwood2009"
+  ]
+ },
+ "heads": {
+  "land": "On the floor of the shallows"
+ },
+ "ground": {
+  "from": "today",
+  "say": "Today the rock lies in dry, red hills in the far west of Australia."
+ }
+}

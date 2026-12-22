@@ -1,0 +1,196 @@
+{
+ "id": "burgess",
+ "name": "The Burgess Shale",
+ "where": "Yoho National Park, British Columbia, Canada",
+ "at": [
+  51.44,
+  -116.47
+ ],
+ "t": 505,
+ "from": 506,
+ "to": 505,
+ "when": "about 505 million years ago",
+ "level": "Greater Phyllopod Bed, Walcott Quarry Shale Member",
+ "blurb": "A muddy sea floor at the foot of a huge underwater wall. Most of the animals would fit in your hand, and many look like nothing alive today.",
+ "setting": "A steep limestone wall dropped from a shallow sea to dark mud. The animals lived on that mud and in the water just above it.",
+ "rock": "Thin layers of mudstone, about seven metres thick in all. Each thick layer came down as one rush of mud.",
+ "plants": "No land plants: they had not yet appeared. Sheets of what were probably microbes covered parts of the mud.",
+ "know": "More than 50,000 fossils of 158 kinds have been counted from 26 layers. Even soft bodies, eggs and last meals were kept, because mud buried them fast.",
+ "debate": "Did the animals live just where they were found? One study says they had hardly moved. Another says the mud could have carried them a long way, and mixed animals from more than one place.",
+ "cast": [
+  {
+   "name": "Anomalocaris",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": null,
+   "len": 0.4,
+   "sz": {
+    "k": "upto",
+    "a": 0.5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "whittington1985",
+    "text": "Up to 0.5 m, but that figure also covered a second animal now known as Peytoia. The drawn 0.4 m is a guess below it."
+   },
+   "note": "a fast swimming hunter with two spiny arms at the front",
+   "outline": "Anomalocaris"
+  },
+  {
+   "name": "Opabinia",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": null,
+   "len": 0.06,
+   "sz": {
+    "k": "about",
+    "a": 0.06
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "five eyes, and one long bendy trunk with a claw at the tip",
+   "outline": "Opabinia"
+  },
+  {
+   "name": "Marrella",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "More than 9,000 were collected by one museum, and many whole animals lie in the same beds. That shows a crowd on the sea floor. It does not prove they swam as one shoal.",
+   "len": 0.02,
+   "sz": {
+    "k": "range",
+    "a": 0.0024,
+    "b": 0.0245
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "garcia2006",
+    "text": "2.4 to 24.5 mm"
+   },
+   "note": "a tiny swimmer with long swept-back horns; one of the commonest animals here",
+   "outline": "Marrella"
+  },
+  {
+   "name": "Hallucigenia",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 0.025,
+   "sz": {
+    "k": "about",
+    "a": 0.025
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small soft walker with thin legs and long spines on its back"
+  },
+  {
+   "name": "Wiwaxia",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 0.04,
+   "sz": {
+    "k": "over",
+    "a": 0.05
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "conwaymorris1985",
+    "text": "adults over 50 mm long"
+   },
+   "note": "a slow crawler in a coat of scales with two rows of tall spines",
+   "outline": "Wiwaxia"
+  },
+  {
+   "name": "Pikaia",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": null,
+   "len": 0.04,
+   "sz": {
+    "k": "range",
+    "a": 0.015,
+    "b": 0.06
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "conwaymorris2012",
+    "text": "about 1.5 to 6 cm, with an average near 4 cm (read in excerpts)"
+   },
+   "note": "a flat, ribbon-like swimmer, a distant relation of animals with backbones",
+   "outline": "Pikaia"
+  },
+  {
+   "name": "Ottoia",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 0.08,
+   "sz": {
+    "k": "about",
+    "a": 0.08
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a burrowing worm with a hooked snout it could turn inside out",
+   "outline": "Ottoia"
+  },
+  {
+   "name": "Olenoides",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 0.07,
+   "sz": {
+    "k": "about",
+    "a": 0.07
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a flat, spiny trilobite whose legs are preserved",
+   "outline": "Olenoides"
+  },
+  {
+   "name": "Waptia",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": null,
+   "len": 0.07,
+   "sz": {
+    "k": "about",
+    "a": 0.07
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a shrimp-like swimmer with a two-part shell over its front",
+   "outline": "Waptia"
+  },
+  {
+   "name": "Vauxia",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 0.08,
+   "sz": {
+    "k": "about",
+    "a": 0.08
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a branching sponge fixed to the sea floor"
+  }
+ ]
+}

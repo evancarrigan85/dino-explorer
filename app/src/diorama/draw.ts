@@ -13,7 +13,8 @@
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
-import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, uneven, lightAt } from './lands';
+import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt } from './lands';
+import { litGround } from './terrain';
 import { mood, gust, onGround, overAll, seaLight } from './weather';
 import { figure, shadow, spot, planOf, cutOf, UP, ACCENT, type Fig } from './figures';
 
@@ -123,54 +124,51 @@ function tree(c: CanvasRenderingContext2D, PAL: Pal, v: View, x: number, y: numb
         if (k ? u > 0.05 : u < -0.05) continue;                                               // light on the left, shade on the right
         const px = bx + u * wd * 0.86, py = by - H * f, l = H / rows * (0.3 + 0.3 * h1); c.moveTo(px, py); c.lineTo(px + (top - tw) * u * l / H, py - l); }
       c.stroke(); } }
-  // the tiers, the lowest first, so each stands in front of the one below it
-  for (let i = 0; i < N; i++) { const f = i / (N - 1), yy = by - H * (0.47 + 0.5 * f), rr = R * (1 - 0.66 * f) * (0.88 + 0.24 * hash(seed, i, 41)), ry = rr * 0.25;
-    const M = 26, edge = (a: number) => { const t = (a / TAU % 1 + 1) % 1 * M, k = Math.floor(t), u = t - k; return 0.84 + 0.2 * (hash(seed * 7 + i, k % M, 43) * (1 - u) + hash(seed * 7 + i, (k + 1) % M, 43) * u); };
-    // its dark underside, a ragged shape of branch ends (never an oval)
-    c.fillStyle = PAL.pine; c.beginPath();
-    for (let k = 0; k < M * 2; k++) { const a = k * TAU / (M * 2), e = edge(a) * (k % 2 ? 0.9 : 1.04), px = bx + Math.cos(a) * rr * e, py = yy + ry * 0.3 + Math.sin(a) * ry * e; if (k) c.lineTo(px, py); else c.moveTo(px, py); }
-    c.closePath(); c.fill();
-    if (rr < 5) continue;
-    // its needles: strokes that run out from the trunk
-    const rq = q(rr), sc = rr / rq, nx = Math.max(4, Math.round(rq * 2 / 4.6)), ny = Math.max(2, Math.round(rq * 0.5 / 3)), B: number[][] = [[], [], []];
-    for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) { const sd = seed * 13 + i, h1 = hash(gx, gy + sd * 64, 61), h2 = hash(gx, gy + sd * 64, 63), h3 = hash(gx, gy + sd * 64, 65);
-      const u = (gx + 0.15 + 0.7 * h1) / nx * 2 - 1, w = (gy + 0.15 + 0.7 * h2) / ny * 2 - 1, d = Math.hypot(u, w), a = Math.atan2(w, u); if (d > edge(a) * 1.02) continue;
-      const lit = -0.55 * u - 0.85 * w + (h3 - 0.5) * 1.1, col = lit > 0.42 ? 2 : lit < -0.5 || d > 0.8 && w > 0 ? 0 : 1;
-      const dx = u * rr, dy = w * ry, n = Math.hypot(dx, dy * 2.2) || 1, l = (2.6 + 2.6 * h3) * sc, px = bx + dx, py = yy + dy - (col === 2 ? ry * 0.12 : 0);
-      B[col].push(px - dx / n * l, py - dy * 2.2 / n * l * 0.5, px + dx / n * l, py + dy * 2.2 / n * l * 0.5 + l * 0.22); }
-    c.lineCap = 'round';
-    for (const [k, col, wd] of [[0, PAL.pine, 2], [1, PAL.pine2, 2], [2, PAL.pine3, 1.7]] as [number, string, number][]) { const b = B[k]; if (!b.length) continue;
-      c.strokeStyle = col; c.lineWidth = wd * Math.min(1.25, Math.max(0.8, sc)); c.beginPath(); for (let j = 0; j < b.length; j += 4) { c.moveTo(b[j], b[j + 1]); c.lineTo(b[j + 2], b[j + 3]); } c.stroke(); }
-    // the branch ends, hanging round the near side
-    const n = Math.max(6, Math.min(30, Math.round(rr / 1.4))), l = Math.max(2, Math.min(9, rr * 0.2)); c.strokeStyle = PAL.pine; c.lineWidth = Math.max(1, Math.min(2, rr / 9)); c.beginPath();
-    for (let k = 0; k < n; k++) { const a = Math.PI * (k + hash(seed, i, k)) / n, e = edge(a), px = bx + Math.cos(a) * rr * e, py = yy + ry * 0.3 + Math.sin(a) * ry * e; c.moveTo(px, py); c.lineTo(px + Math.cos(a) * l * 0.55, py + l * 0.5); } c.stroke(); }
+  // the tiers, the lowest first, so each stands in front of the one below it: one heap of flat lobes, lit as every crown is (lands.ts), its needles hanging
+  const lobes: number[][] = []; for (let i = 0; i < N; i++) { const f = i / (N - 1), yy = by - H * (0.47 + 0.5 * f), rr = R * (1 - 0.7 * f) * (0.88 + 0.24 * hash(seed, i, 41)); lobes.push([bx, yy, rr * 0.8, Math.max(rr * 0.3, H * 0.034), f * 2]); for (const s of [-1, 1]) lobes.push([bx + s * rr * 0.62, yy + rr * 0.1, rr * 0.44, Math.max(rr * 0.2, H * 0.024), f * 2 + 0.1 * hash(seed, i, 42 + s)]); }
+  leafy(c, PAL, lobes, seed * 13 + 3, 1.1);
 }
 
 // A tree is drawn once at the size it is seen and kept as a picture; the wind only leans it. While the view is being zoomed it is drawn afresh.
 const TREES = new Map<string, HTMLCanvasElement>(); let treesFor = '';
-function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees'][number], i: number, bx: number, by: number, L: Lay) {
-  const R = tr.crown / 2 * v.ppm, H = tr.tall * v.ppm * UP, side = R * 1.35 + 14, up = H + R * 0.6 + 14, down = R * 0.45 + 14; if (bx + side < 0 || bx - side > v.w || by - up > v.h || by + down < 0) return;
+function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees'][number], i: number, bx: number, by: number, L: Lay, all: boolean) {
+  const R = tr.crown / 2 * v.ppm, H = tr.tall * v.ppm * UP, side = R * (tr.form === 'stump' ? 3.6 : 1.35) + 14, up = H + R * 0.6 + 14, down = R * 0.45 + 14; if (bx + side < 0 || bx - side > v.w || by - up > v.h || by + down < 0) return;
   const direct = (q: CanvasRenderingContext2D, w: View, x: number, y: number) => { if (tr.form === 'conifer') tree(q, PAL, w, tr.x, tr.y, tr.tall, tr.crown, i); else standing(q, PAL, tr, i, w.ppm, UP, x, y, w.w, w.h); };
-  const size = L.scene.id + '|' + v.ppm + '|' + v.dpr; if (size !== treesFor || side * up * v.dpr * v.dpr > 1.2e6) { direct(c, v, bx, by); return; }
+  const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + all; if (size !== treesFor || side * up * v.dpr * v.dpr > 1.2e6) { direct(c, v, bx, by); return; }
   const key = String(i); let pic = TREES.get(key);
   if (!pic) { pic = document.createElement('canvas'); pic.width = Math.ceil(side * 2 * v.dpr); pic.height = Math.ceil((up + down) * v.dpr); const q = pic.getContext('2d')!; q.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
     // (its foot stands at (side, up) of its own small page)
     const w: View = { ...v, w: side * 2, h: up + down, rot: 0, cx: tr.x, cy: tr.y + (up - (up + down) / 2) / v.ppm }; direct(q, w, side, up); TREES.set(key, pic); if (TREES.size > 160) TREES.delete(TREES.keys().next().value!); }
   c.drawImage(pic, bx - side, by - up, side * 2, up + down); }
 
+// The shadows on the plan of what never moves: the trees' and the logs'. The lit ground (terrain.ts) keeps them with the land; the plain one draws them each time.
+export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => number[], ppm: number, box: number[]) { c.lineCap = 'round';
+  L.trees.forEach(({ x: tx, y: ty, tall, crown, form }, ti) => { const [x0, y0] = P([tx, ty]), m = (crown + tall) * ppm; if (x0 < box[0] - m || x0 > box[2] + m || y0 < box[1] - m || y0 > box[3] + m) return;
+    const [x1, y1] = P([tx + L.sun[0] * tall, ty + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
+    c.lineWidth = Math.max(1.2, 0.8 * ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * 0.6, y0 + (y1 - y0) * 0.6); c.stroke();
+    const mx = x0 + (x1 - x0) * 0.76, my = y0 + (y1 - y0) * 0.76, ra = Math.max(tall * 0.27, crown * 0.36) * ppm, rb = crown * 0.46 * ppm, ca = Math.cos(a), sa = Math.sin(a); c.beginPath();
+    if (form === 'palm') { for (let i = 0; i < 11; i++) { const u = (i + 0.6 * hash(ti, i, 55)) * TAU / 11, ex = Math.cos(u) * ra, ey = Math.sin(u) * rb, n = 0.09 * rb; c.moveTo(mx - Math.sin(u) * n, my + Math.cos(u) * n); c.lineTo(mx + ex * ca - ey * sa, my + ex * sa + ey * ca); c.lineTo(mx + Math.sin(u) * n, my - Math.cos(u) * n); c.closePath(); } }
+    else { const n = 13; for (let i = 0; i <= n; i++) { const u = i / n * TAU, r0 = 0.8 + 0.3 * hash(ti, i % n, 153), r1 = 0.94 + 0.3 * hash(ti, i % n, 155), w = u - Math.PI / n, ex = Math.cos(u) * ra * r0, ey = Math.sin(u) * rb * r0, qx = Math.cos(w) * ra * r1 * 1.12, qy = Math.sin(w) * rb * r1 * 1.12; const X = mx + ex * ca - ey * sa, Y = my + ex * sa + ey * ca; if (i) c.quadraticCurveTo(mx + qx * ca - qy * sa, my + qx * sa + qy * ca, X, Y); else c.moveTo(X, Y); } }   // (the edge of a crown's shadow is lobed, as the crown is)
+    c.fill(); });
+  for (const g of L.logs) { const [x, y] = P([g[0] + L.sun[0] * 0.8, g[1] + L.sun[1] * 0.8]), [ex, ey] = P([g[0] + L.sun[0] * 0.8 + Math.cos(g[3]) * g[2] / 2, g[1] + L.sun[1] * 0.8 + Math.sin(g[3]) * g[2] / 2]), dx = ex - x, dy = ey - y; c.lineWidth = Math.max(1.5, 1.1 * (g[4] || 0.9) * ppm); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
+}
+
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
-  const PAL = palOf(L);
+  const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
   const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
+  const M = mood(L, t), land = litGround(L, v, M, t, !!o.all); let done = true; const cr = Math.cos(v.rot), sr = Math.sin(v.rot);
+  if (land) c.drawImage(land, 0, 0, v.w, v.h);   // the lit ground (terrain.ts); without WebGL 2, the plain one that follows
+  else {
   // the flat grounds, under any tile not made yet
   c.fillStyle = PAL.sand; c.fillRect(0, 0, v.w, v.h); path([...L.west, ...L.east.slice().reverse()]); c.fillStyle = PAL.deep; c.fill();
   for (const b of [L.bank, L.bar]) if (b.length) { path(b); c.fillStyle = PAL === SAND ? PAL.sand : PAL.tan; c.fill(); }
   for (const b of L.pools) { path(b); c.fillStyle = PAL.deep; c.fill(); }
   // the tiles
-  const cr = Math.cos(v.rot), sr = Math.sin(v.rot), cxr = v.cx * cr + v.cy * sr, cyr = v.cx * sr - v.cy * cr;   // the view's middle on the turned plan
+  const cxr = v.cx * cr + v.cy * sr, cyr = v.cx * sr - v.cy * cr;   // the view's middle on the turned plan
   const lv = levelOf(v.ppm), lp = ppmOf(lv), sc = v.ppm / lp, xa = (cxr - v.w / 2 / v.ppm) * lp, ya = (cyr - v.h / 2 / v.ppm) * lp, xb = xa + v.w / sc, yb = ya + v.h / sc;
-  const began = performance.now(); let done = true, made = 0; tick++;
+  const began = performance.now(); let made = 0; tick++;
   for (let iy = Math.floor(ya / TILE); iy <= Math.floor(yb / TILE); iy++) for (let ix = Math.floor(xa / TILE); ix <= Math.floor(xb / TILE); ix++) {
     const key = lv + ':' + ix + ':' + iy + ':' + v.dpr + ':' + v.rot; let k = tiles.get(key);
     if (!k) { if (!o.all && made > 0 && performance.now() - began > 9) { done = false; continue; } k = { cv: makeTile(L, lv, ix, iy, v.dpr, v.rot), use: tick }; tiles.set(key, k); made++; }
@@ -185,26 +183,19 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
       const U = (gx + hash(gx, gy, seed + 1)) * G / v.ppm, V = (gy + hash(gx, gy, seed + 2)) * G / v.ppm, x0 = U * cr + V * sr, y0 = U * sr - V * cr, s0 = L.at(x0, y0); if (s0.k !== 'water') continue;
       const ph = (t / (9 + 8 * r) + hash(gx, gy, seed + 3)) % 1, d = (ph - 0.5) * 30 / Math.max(1, v.ppm / 3), x = x0 + s0.fx * d, y = y0 + s0.fy * d; if (L.at(x, y).k !== 'water') continue;
       const [sx, sy] = toScreen(v, x, y), l = 2.2 + 2 * r * 2, ux = s0.fx * cr + s0.fy * sr, uy = s0.fx * sr - s0.fy * cr; c.globalAlpha = Math.sin(Math.PI * ph) * 0.6; c.beginPath(); c.moveTo(sx - ux * l, sy - uy * l); c.lineTo(sx + ux * l, sy + uy * l); c.stroke(); }
-    c.globalAlpha = 1; }
+    c.globalAlpha = 1; } }
 
-  const M = mood(L, t); onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t);
+  onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t, !!land);
   // what stands or moves: where each animal is now
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, deep: w.c.deep, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, cut: cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
-  L.domes.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) dome(c, PAL, bx, by, s, i); });
-  if (L.reefs.length) seaLight(c, L, v, (x, y) => toScreen(v, x, y), M, t);
-  for (const a of figs) if (a.plan.kind === 'swim') figure(a.plan, a.f);
+  if (!land) L.domes.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) dome(c, PAL, bx, by, s, i); });
+  if (L.reefs.length && !land) seaLight(c, L, v, (x, y) => toScreen(v, x, y), M, t);
+  for (const a of figs.filter(q => q.plan.kind === 'swim').sort((p, q) => (q.f.deep || 0) - (p.f.deep || 0))) figure(a.plan, a.f);   // (the deepest first)
   // shadows on the plan: the trees', the logs', the animals'
   c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';
-  L.trees.forEach(({ x: tx, y: ty, tall, crown, form }, ti) => { const [x0, y0] = P([tx, ty]); if (x0 < -crown * v.ppm - tall * v.ppm || x0 > v.w + (crown + tall) * v.ppm || y0 < -(crown + tall) * v.ppm || y0 > v.h + (crown + tall) * v.ppm) return;
-    const [x1, y1] = P([tx + L.sun[0] * tall, ty + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
-    c.lineWidth = Math.max(1.2, 0.8 * v.ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * 0.6, y0 + (y1 - y0) * 0.6); c.stroke();
-    const mx = x0 + (x1 - x0) * 0.76, my = y0 + (y1 - y0) * 0.76, ra = Math.max(tall * 0.27, crown * 0.36) * v.ppm, rb = crown * 0.46 * v.ppm, ca = Math.cos(a), sa = Math.sin(a); c.beginPath();
-    if (form === 'palm') { for (let i = 0; i < 11; i++) { const u = (i + 0.6 * hash(ti, i, 55)) * TAU / 11, ex = Math.cos(u) * ra, ey = Math.sin(u) * rb, n = 0.09 * rb; c.moveTo(mx - Math.sin(u) * n, my + Math.cos(u) * n); c.lineTo(mx + ex * ca - ey * sa, my + ex * sa + ey * ca); c.lineTo(mx + Math.sin(u) * n, my - Math.cos(u) * n); c.closePath(); } }
-    else { const n = 13; for (let i = 0; i <= n; i++) { const u = i / n * TAU, r0 = 0.8 + 0.3 * hash(ti, i % n, 153), r1 = 0.94 + 0.3 * hash(ti, i % n, 155), w = u - Math.PI / n, ex = Math.cos(u) * ra * r0, ey = Math.sin(u) * rb * r0, qx = Math.cos(w) * ra * r1 * 1.12, qy = Math.sin(w) * rb * r1 * 1.12; const X = mx + ex * ca - ey * sa, Y = my + ex * sa + ey * ca; if (i) c.quadraticCurveTo(mx + qx * ca - qy * sa, my + qx * sa + qy * ca, X, Y); else c.moveTo(X, Y); } }   // (the edge of a crown's shadow is lobed, as the crown is)
-    c.fill(); });
-  for (const g of L.logs) { const [x, y] = P([g[0] + L.sun[0] * 0.8, g[1] + L.sun[1] * 0.8]), a = g[3] - v.rot, dx = Math.cos(a) * g[2] / 2 * v.ppm, dy = -Math.sin(a) * g[2] / 2 * v.ppm; c.lineWidth = Math.max(1.5, 1.1 * (g[4] || 0.9) * v.ppm); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
+  if (!land) still(c, L, P, v.ppm, [0, 0, v.w, v.h]);
   for (const a of figs) shadow(a.plan, a.f);
   // drift logs, lying on the ground
   L.logs.forEach((g, i) => { const [x, y] = P(g), ux = Math.cos(g[3] - v.rot), uy = -Math.sin(g[3] - v.rot), h = g[2] / 2 * v.ppm, wd = Math.max(1.6, (g[4] || 0.9) * v.ppm), at = (s: number, o: number): [number, number] => [x + ux * s - uy * o, y + uy * s + ux * o], w = (s: number) => wd * (0.5 - 0.17 * (s / h + 1) / 2) * (0.92 + 0.16 * vn(s / wd + i * 9, 3, 131));   // (g[4]: how thick, in metres; it narrows to its far end)
@@ -216,15 +207,18 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   // trees and animals, those higher up the page first so a nearer one stands in front; fliers over all of it
   const things: { y: number; d: () => void }[] = [];
   L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => { const lean = tr.form === 'stump' ? 0 : gust(M, tr.x, tr.y, t) * 0.07; if (lean) { c.save(); c.transform(1, 0, -lean, 1, lean * by, 0); }   // (the wind bends it over from its foot)
-    keptTree(c, PAL, v, tr, i, bx, by, L); if (lean) c.restore(); } }); });
+    keptTree(c, PAL, v, tr, i, bx, by, L, !!o.all); if (lean) c.restore(); } }); });
   for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
+  // footprints pressed into soft ground: a row of small dark hollows, each with a lit lip on the side away from the sun
+  for (const row of L.prints) { const who = row[0][2] || 0, long = [0.26, 0.5, 0.11][who], apart = [0.55, 1.5, 0.5][who], side = [0.09, 0.42, 0.1][who]; if (long * v.ppm < 2) continue; let left = 1, n = 0; for (let i = 1; i < row.length; i++) { const [ax, ay] = row[i - 1], [bx, by] = row[i], l = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / l, uy = (by - ay) / l; for (let d = apart * 0.5; d < l; d += apart) { left = -left; n++; const x = ax + ux * d - uy * side * left + 0.05 * (hash(n, i, 91) - 0.5), y = ay + uy * d + ux * side * left, [sx, sy] = P([x, y]); if (sx < -20 || sy < -20 || sx > v.w + 20 || sy > v.h + 20) continue;
+    const a = -(Math.atan2(uy, ux) - v.rot), rl = long / 2 * v.ppm, rw = rl * [0.42, 0.95, 0.85][who]; c.fillStyle = 'rgba(255,246,222,.42)'; c.beginPath(); c.ellipse(sx - SUN[0] * 1.1, sy - SUN[1] * 1.1, rl * 1.08, rw * 1.12, a, 0, TAU); c.fill(); c.fillStyle = 'rgba(52,42,46,.62)'; c.beginPath(); c.ellipse(sx, sy, rl, rw, a, 0, TAU); c.fill(); } } }
   L.burrows.forEach(([x, y, w, to], i) => { const [bx, by] = P([x, y]), g = Math.PI / 2 - (to || 0) * TAU / 360 - v.rot; burrow(c, PAL, bx, by, w * v.ppm, -g, i); });
   L.nests.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]); nest(c, PAL, bx, by, w * v.ppm, i); });   // (on the ground, under everything that stands)
   L.boulders.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) things.push({ y: by, d: () => boulder(c, PAL, bx, by, s, i) }); });
   things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
-  { const size = L.scene.id + '|' + v.ppm + '|' + v.dpr; if (size !== treesFor) { treesFor = size; TREES.clear(); } }
+  { const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + !!o.all; if (size !== treesFor) { treesFor = size; TREES.clear(); } }
   for (const a of figs) if (a.plan.kind === 'fly') figure(a.plan, a.f);
-  overAll(c, L, v, (x, y) => toScreen(v, x, y), M, t);
+  overAll(c, L, v, (x, y) => toScreen(v, x, y), M, t, !!land);
   // the chosen animal, ringed; and the names, when asked for
   for (const a of figs) { const [x, y, r] = spot(a.plan, a.w.c.len_m, v.ppm, a.f.sx, a.f.sy, a.p.alt, a.f.cut);
     if (o.picked === a.w.c.name) { c.strokeStyle = ACCENT; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, r + 7, Math.max(14, r * 0.62 + 7), 0, 0, TAU); c.stroke(); }

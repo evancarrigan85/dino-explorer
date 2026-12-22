@@ -937,3 +937,170 @@ dondas2009 | Dondas | 2009 | Paleocaves exhumed from the Miramar Formation (Ense
 picasso2009 | Picasso | 2014 | El género Nothura (Aves, Tinamidae) en el Pleistoceno (Formación Ensenada) de la provincia de Buenos Aires, Argentina | n:pampas | 10.22201/igc.20072902e.2009.2.358
 prevosti2007 | Prevosti | 2007 | Systematic review and antiquity of Smilodontidion riggii (Carnivora, Felidae, Machairodontinae) | n:pampas
 prevosti2010 | Prevosti | 2010 | Phylogeny of the large extinct South American Canids (Mammalia, Carnivora, Canidae) using a “total evidence” approach | n:pampas
+sternberg1919 | Sternberg | 1919 | Explorations of the Permian of Texas and the Chalk of Kansas, 1918 | n:smokyhill | 10.2307/3624047
+everhart2002 | Everhart | 2002 | New Data on Cranial Measurements and Body Length of the Mosasaur, Tylosaurus nepaeolicus (Squamata; Mosasauridae), from the Niobrara Formation of Western Kansas | n:smokyhill | 10.1660/0022-8443(2002)105[0033:ndocma]2.0.co;2
+hattin1982 | Hattin | 1982 | Stratigraphy and Depositional Environment of Smoky Hill Chalk Member, Niobrara Chalk (Upper Cretaceous) of the Type Area, Western Kansas | n:smokyhill | 10.17161/kgsbulletin.no.225.20513
+field2015 | Field | 2015 | Pelagic neonatal fossils support viviparity and precocial life history of Cretaceous mosasaurs | n:smokyhill | 10.1111/pala.12165
+hone2018 | Hone | 2018 | Evidence for the Cretaceous shark Cretoxyrhina mantelli feeding on the pterosaur Pteranodon from the Niobrara Formation | n:smokyhill | 10.7717/peerj.6031
+shimada1997 | Shimada | 1997 | Paleoecological relationships of the Late Cretaceous lamniform shark, Cretoxyrhina mantelli (Agassiz) | n:smokyhill | 10.1017/s002233600003585x
+king2019 | King | 2021 | The smallest recorded specimen of Xiphactinus audax from the Niobrara Chalk of Kansas and its implications for juvenile ichthyodectid ecology | n:smokyhill | 10.1080/08912963.2019.1623212
+sternberg1903 | Sternberg | 1903 | Protostega gigas and Other Cretaceous Reptiles and Fishes from the Kansas Chalk | n:smokyhill | 10.2307/3624190
+everhart2011 | Everhart | 2011 | Rediscovery of the Hesperornis regalis Marsh 1871 Holotype Locality Indicates an Earlier Stratigraphic Occurrence | n:smokyhill | 10.1660/062.114.0105
+lindgren2014 | Lindgren | 2014 | Skin pigmentation provides evidence of convergent melanism in extinct marine reptiles | n:smokyhill | 10.1038/nature12899
+walliser2018 | Walliser | 2018 | The giant inoceramid Platyceramus platinus as a high-resolution paleoclimate archive for the Late Cretaceous of the Western Interior Seaway | n:smokyhill | 10.1016/j.cretres.2018.01.010
+rogers1992 | Rogers | 1992 | Paleoenvironment and taphonomy of the dinosaur-bearing Ischigualasto Formation (Upper Triassic, Argentina) | n:ischigualasto | 10.1017/s2475262200008091
+rogers1993 | Rogers | 1993 | The Ischigualasto Tetrapod Assemblage (Late Triassic, Argentina) and 40Ar/39Ar Dating of Dinosaur Origins | n:ischigualasto | 10.1126/science.260.5109.794
+curryrogers2024 | Curry Rogers | 2024 | Osteohistological insight into the growth dynamics of early dinosaurs and their contemporaries | n:ischigualasto | 10.1371/journal.pone.0298242
+martinez2011 | Martinez | 2011 | A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea | n:ischigualasto | 10.1126/science.1198467
+martinez2012 | Martínez | 2012 | Vertebrate succession in the Ischigualasto Formation | n:ischigualasto | 10.1080/02724634.2013.818546
+colombi2008 | Colombi | 2008 | Late Triassic Environmental Evolution in Southwestern Pangea: Plant Taphonomy of the Ischigualasto Formation | n:ischigualasto | 10.2110/palo.2007.p07-101r
+colombi2012a | Colombi | 2012 | Vertebrate taphonomy of the Ischigualasto Formation | n:ischigualasto | 10.1080/02724634.2013.809285
+colombi2012b | Colombi | 2012 | Large-Diameter Burrows of the Triassic Ischigualasto Basin, NW Argentina: Paleoecological and Paleoenvironmental Implications | n:ischigualasto | 10.1371/journal.pone.0050662
+currie2009 | Currie | 2009 | Stratigraphy and architecture of the Upper Triassic Ischigualasto Formation, Ischigualasto Provincial Park, San Juan, Argentina | n:ischigualasto | 10.1016/j.jsames.2008.10.004
+tabor2006 | Tabor | 2006 | A Late Triassic soil catena: Landscape and climate controls on paleosol morphology and chemistry across the Carnian-age Ischigualasto–Villa Union basin, northwestern Argentina | n:ischigualasto | 10.1130/2006.2416(02)
+gentil2021 | Gentil | 2021 | Skull osteology of the holotype of the rhynchosaur Hyperodapedon sanjuanensis (Sill, 1970) from the Upper Triassic Ischigualasto Formation of Argentina | n:ischigualasto | 10.1002/ar.24771
+wynd2022 | Wynd | 2022 | Ontogenetic growth in the crania of Exaeretodon argentinus (Synapsida: Cynodontia) captures a dietary shift | n:ischigualasto | 10.7717/peerj.14196
+figueiredo2024 | Figueiredo | 2024 | A new cynodont concentration from the Brazilian Triassic: Insights into the genesis and paleobiological significance of a highly productive fossil site | n:ischigualasto | 10.1016/j.jsames.2024.105142
+cox1965 | Cox | 1965 | New Triassic dicynodonts from South America, their origins and relationships | n:ischigualasto | 10.1098/rstb.1965.0005
+fawcett2023 | Fawcett | 2023 | Functional morphology of the Triassic apex predator Saurosuchus galilei (Pseudosuchia: Loricata) and convergence with a post‐Triassic theropod dinosaur | n:ischigualasto | 10.1002/ar.25299
+sereno1992 | Sereno | 1992 | The Complete Skull and Skeleton of an Early Dinosaur | n:ischigualasto | 10.1126/science.258.5085.1137
+sereno1993 | Sereno | 1993 | Primitive dinosaur skeleton from Argentina and the early evolution of Dinosauria | n:ischigualasto | 10.1038/361064a0
+sereno2012 | Sereno | 2012 | Osteology of Eoraptor lunensis (Dinosauria, Sauropodomorpha) | n:ischigualasto | 10.1080/02724634.2013.820113
+martinez2010 | Martínez | 2010 | A new herrerasaurid (Dinosauria, Saurischia) from the Upper Triassic Ischigualasto Formation of northwestern Argentina | n:ischigualasto | 10.3897/zookeys.63.550
+dilkes2012 | Dilkes | 2012 | Proterochampsa barrionuevoi (Archosauriformes: Proterochampsia) from the Late Triassic (Carnian) of Argentina and a phylogenetic analysis of Proterochampsia | n:ischigualasto | 10.1111/j.1475-4983.2012.01170.x
+martinez1996 | Martinez | 1996 | A new carnivorous cynodont from the Ischigualasto Formation (Late Triassic, Argentina), with comments on eucynodont phylogeny | n:ischigualasto | 10.1080/02724634.1996.10011314
+hollocher2005 | Hollocher | 2005 | Carnivore Coprolites from the Upper Triassic Ischigualasto Formation, Argentina: Chemistry, Mineralogy, and Evidence for Rapid Initial Mineralization | n:ischigualasto | 10.2110/palo.2003.p03-98
+viglietti2020 | Viglietti | 2020 | Biostratigraphy of the Daptocephalus Assemblage Zone (Beaufort Group, Karoo Supergroup), South Africa | n:karoo | 10.25131/sajg.123.0014
+viglietti2018 | Viglietti | 2018 | Changing palaeoenvironments and tetrapod populations in the Daptocephalus Assemblage Zone (Karoo Basin, South Africa) indicate early onset of the Permo-Triassic mass extinction | n:karoo | 10.1016/j.jafrearsci.2017.11.010
+viglietti2017 | Viglietti | 2017 | New Late Permian tectonic model for South Africa’s Karoo Basin: foreland tectonics and climate change before the end-Permian crisis | n:karoo | 10.1038/s41598-017-09853-3
+viglietti2021 | Viglietti | 2021 | Evidence from South Africa for a protracted end-Permian extinction on land | n:karoo | 10.1073/pnas.2017045118
+kammerer2023 | Kammerer | 2023 | Rapid turnover of top predators in African terrestrial faunas around the Permian-Triassic mass extinction | n:karoo | 10.1016/j.cub.2023.04.007
+kammerer2011 | Kammerer | 2011 | A comprehensive taxonomic revision of Dicynodon (Therapsida, Anomodontia) and its implications for dicynodont phylogeny, biogeography, and biostratigraphy | n:karoo | 10.1080/02724634.2011.627074
+fordyce2012 | Fordyce | 2012 | Evidence of a therapsid scavenger in the Late Permian Karoo Basin, South Africa | n:karoo | 10.4102/sajs.v108i11/12.1158
+huttenlocker2015 | Huttenlocker | 2015 | Revision of the first therocephalian, Theriognathus Owen (Therapsida: Whaitsiidae), and implications for cranial ontogeny and allometry in nonmammaliaform eutheriodonts | n:karoo | 10.1017/jpa.2015.32
+kemp1979 | Kemp | 1979 | The primitive cynodont Procynosuchus: functional anatomy of the skull and relationships | n:karoo | 10.1098/rstb.1979.0001
+kemp1980 | Kemp | 1980 | The primitive cynodont Procynosuchus: structure, function and evolution of the postcranial skeleton | n:karoo | 10.1098/rstb.1980.0001
+smith1987 | Smith | 1987 | Helical burrow casts of therapsid origin from the Beaufort Group (Permian) of South Africa | n:karoo | 10.1016/0031-0182(87)90030-7
+smith2021 | Smith | 2021 | Neonate aggregation in the Permian dicynodont Diictodon (Therapsida, Anomodontia): Evidence for a reproductive function for burrows? | n:karoo | 10.1016/j.palaeo.2021.110311
+rabe2024 | Rabe | 2024 | Geometric morphometric analysis of an ontogenetic cranial series of the Permian dicynodont Diictodon feliceps | n:karoo | 10.1098/rspb.2024.0626
+groenewald2023 | Groenewald | 2023 | Unique trackway on Permian Karoo shoreline provides evidence of temnospondyl locomotory behaviour | n:karoo | 10.1371/journal.pone.0282354
+marsicano2017 | Marsicano | 2017 | The Rhinesuchidae and early history of the Stereospondyli (Amphibia: Temnospondyli) at the end of the Palaeozoic | n:karoo | 10.1093/zoolinnean/zlw032
+canoville2017 | Canoville | 2017 | Bone Microstructure of Pareiasaurs (Parareptilia) from the Karoo Basin, South Africa: Implications for Growth Strategies and Lifestyle Habits | n:karoo | 10.1002/ar.23534
+smithcist2020 | Smith | 2020 | Biostratigraphy of the Cistecephalus Assemblage Zone (Beaufort Group, Karoo Supergroup), South Africa | n:karoo | 10.25131/sajg.123.0013
+smith1995 | Smith | 1995 | Changing fluvial environments across the Permian-Triassic boundary in the Karoo Basin, South Africa and possible causes of tetrapod extinctions | n:karoo | 10.1016/0031-0182(94)00119-s
+gastaldo2005 | Gastaldo | 2005 | Taphonomic Trends of Macrofloral Assemblages Across the Permian–Triassic Boundary, Karoo Basin, South Africa | n:karoo | 10.2110/palo.2004.p04-62
+gastaldo2020a | Gastaldo | 2020 | The base of the Lystrosaurus Assemblage Zone, Karoo Basin, predates the end-Permian marine extinction | n:karoo | 10.1038/s41467-020-15243-7
+gastaldo2020b | Gastaldo | 2020 | Calcic Vertisols in the upper Daptocephalus Assemblage Zone, Balfour Formation, Karoo Basin, South Africa: Implications for Late Permian Climate | n:karoo | 10.2110/jsr.2020.32
+prevec2009 | Prevec | 2009 | Portrait of a Gondwanan ecosystem: A new late Permian fossil locality from KwaZulu-Natal, South Africa | n:karoo | 10.1016/j.revpalbo.2009.04.012
+anderson2023 | Anderson | 2023 | The Burgess Shale lagerstätte at the Walcott Quarry, Yoho National Park, Canada | n:burgess | 10.1144/sp543-2022-337
+caron2006 | Caron | 2006 | Taphonomy of the Greater Phyllopod Bed community, Burgess Shale | n:burgess | 10.2110/palo.2003.p05-070r
+gabbott2008 | Gabbott | 2008 | Sedimentation of the Phyllopod Bed within the Cambrian Burgess Shale Formation of British Columbia | n:burgess | 10.1144/0016-76492007-023
+bathenright2021 | Bath Enright | 2021 | Flume experiments reveal flows in the Burgess Shale can sample and transport organisms across substantial distances | n:burgess | 10.1038/s43247-021-00176-w
+fletcher1998 | Fletcher | 1998 | The Middle Cambrian Burgess Shale and its relationship to the Stephen Formation in the southern Canadian Rocky Mountains | n:burgess | 10.1139/e97-120
+collom2009 | Collom | 2009 | Reinterpretation of ‘Middle’ Cambrian stratigraphy of the rifted western Laurentian margin: Burgess Shale Formation and contiguous units (Sauk II megasequence), Rocky Mountains, Canada | n:burgess | 10.1016/j.palaeo.2009.02.012
+powell2003 | Powell | 2003 | Geochemical evidence for oxygenated bottom waters during deposition of fossiliferous strata of the Burgess Shale Formation | n:burgess | 10.1016/s0031-0182(03)00612-6
+allison1995 | Allison | 1995 | In situ benthos and paleo-oxygenation in the Middle Cambrian Burgess Shale, British Columbia, Canada | n:burgess | 10.1130/0091-7613(1995)023<1079:isbapo>2.3.co;2
+obrien2015 | O’Brien | 2015 | Paleocommunity Analysis of the Burgess Shale Tulip Beds, Mount Stephen, British Columbia: Comparison with the Walcott Quarry and Implications for Community Variation in the Burgess Shale | n:burgess | 10.1017/pab.2015.17
+bicknell2023 | Bicknell | 2023 | Raptorial appendages of the Cambrian apex predator Anomalocaris canadensis are built for soft prey and speed | n:burgess | 10.1098/rspb.2023.0638
+whittington1985 | Whittington | 1985 | The largest Cambrian animal, Anomalocaris , Burgess Shale, British-Columbia | n:burgess | 10.1098/rstb.1985.0096
+daley2014 | Daley | 2014 | Morphology of Anomalocaris canadensis from the Burgess Shale | n:burgess | 10.1666/13-067
+whittington1975o | Whittington | 1975 | The enigmatic animal Opabinia regalis, middle Cambrian, Burgess Shale, British Columbia | n:burgess | 10.1098/rstb.1975.0033
+garcia2006 | García-Bellido | 2006 | A new study of Marrella splendens (Arthropoda, Marrellomorpha) from the Middle Cambrian Burgess Shale, British Columbia, Canada | n:burgess | 10.1139/e06-012
+garcia2004 | García-Bellido | 2004 | Moulting arthropod caught in the act | n:burgess | 10.1038/429040a
+conwaymorris1985 | Conway Morris | 1985 | The Middle Cambrian metazoan Wiwaxia corrugata (Matthew) from the Burgess Shale and Ogygopsis Shale, British Columbia, Canada | n:burgess | 10.1098/rstb.1985.0005
+conwaymorris2012 | Morris | 2012 | Pikaia gracilens Walcott, a stem-group chordate from the Middle Cambrian of British Columbia | n:burgess | 10.1111/j.1469-185x.2012.00220.x
+mussini2024 | Mussini | 2024 | A new interpretation of Pikaia reveals the origins of the chordate body plan | n:burgess | 10.1016/j.cub.2024.05.026
+whittington1975t | Whittington | 1975 | Trilobites with appendages from the Middle Cambrian, Burgess Shale, British Columbia | n:burgess | 10.18261/8200049639-1975-06
+losso2025 | Losso | 2025 | Quantification of leg mobility in the Burgess Shale Olenoides serratus indicates functional differences between trilobite and xiphosuran appendages | n:burgess | 10.1186/s12915-025-02335-3
+vannier2018 | Vannier | 2018 | Waptia fieldensis Walcott, a mandibulate arthropod from the middle Cambrian Burgess Shale | n:burgess | 10.1098/rsos.172206
+moon2023 | Moon | 2023 | A macroscopic free-swimming medusa from the middle Cambrian Burgess Shale | n:burgess | 10.1098/rspb.2022.2490
+gingerich2023 | Gingerich | 2023 | Wadi Al-Hitan or ‘Valley of Whales’ – an Eocene World Heritage Site in the Western Desert of Egypt | n:wadialhitan | 10.1144/sp543-2022-203
+peters2009 | Peters | 2009 | Sequence stratigraphic control on preservation of late Eocene whales and other vertebrates at Wadi Al-Hitan, Egypt | n:wadialhitan | 10.2110/palo.2008.p08-080r
+king2014 | King | 2014 | Eocene stratigraphy of the Wadi Al-Hitan World Heritage Site and adjacent areas (Fayum, Egypt) | n:wadialhitan | 10.29041/strat.11.3.01
+fahlke2012 | Fahlke | 2012 | Bite marks revisited – evidence for middle-to-late Eocene Basilosaurus isis predation on Dorudon atrox (both Cetacea, Basilosauridae) | n:wadialhitan | 10.26879/341
+snively2015 | Snively | 2015 | Bone-Breaking Bite Force of Basilosaurus isis (Mammalia, Cetacea) from the Late Eocene of Egypt Estimated by Finite Element Analysis | n:wadialhitan | 10.1371/journal.pone.0118380
+gingerich1990 | Gingerich | 1990 | Hind Limbs of Eocene Basilosaurus: Evidence of Feet in Whales | n:wadialhitan | 10.1126/science.249.4965.154
+gingerich2012 | Gingerich | 2012 | Large-scale glaciation and deglaciation of Antarctica during the late Eocene: REPLY | n:wadialhitan | 10.1130/g33046y.1
+clementz2006 | Clementz | 2006 | Isotopic records from early whales and sea cows: contrasting patterns of ecological transition | n:wadialhitan | 10.1671/0272-4634(2006)26[355:irfewa]2.0.co;2
+underwood2011 | Underwood | 2011 | Shark and ray faunas in the Middle and Late Eocene of the Fayum Area, Egypt | n:wadialhitan | 10.1016/j.pgeola.2010.09.004
+elsayed2017 | El-Sayed | 2017 | A new genus and species of marine catfishes (Siluriformes; Ariidae) from the upper Eocene Birket Qarun Formation, Wadi El-Hitan, Egypt | n:wadialhitan | 10.1371/journal.pone.0172409
+eladli2021 | El Adli | 2021 | The earliest recorded fossil pelican, recovered from the late Eocene of Wadi Al-Hitan, Egypt | n:wadialhitan | 10.1080/02724634.2021.1903910
+gee2018 | Gee | 2018 | Fossil burrow assemblage, not mangrove roots: reinterpretation of the main whale-bearing layer in the late Eocene of Wadi Al-Hitan, Egypt | n:wadialhitan | 10.1007/s12549-018-0337-0
+abdelfattah2020 | Abdel-Fattah | 2020 | Origin of compound biogenic sedimentary structures in Eocene strata of Wadi El-Hitan universal heritage area, Fayum, Egypt: Mangrove roots or not? | n:wadialhitan | 10.1016/j.palaeo.2020.110048
+abdelfattah2011 | Abdel-Fattah | 2011 | Significance of hypoburrow nodule formation associated with large biogenic sedimentary structures in open-marine bay siliciclastics of the Upper Eocene Birket Qarun Formation, Wadi El-Hitan, Fayum, Egypt | n:wadialhitan | 10.1016/j.sedgeo.2010.11.001
+elsaadawi2018 | ElSaadawi | 2018 | On the Eocene mangroves of Wadi Al-Hitan World Heritage site, Fayum, Egypt | n:wadialhitan | 10.5455/egyjebb.20180515093213
+ibrahim2025 | Ibrahim | 2025 | Shallow-water whale-fall communities: Evidence from the middle–late Eocene basilosaurid whale bones, Wadi El-Hitan, Fayum, Egypt | n:wadialhitan | 10.1016/j.palwor.2024.06.006
+boisvert2024 | Boisvert | 2024 | Description of a new specimen of Haplocanthosaurus from the Dry Mesa Dinosaur Quarry | n:morrison | 10.1002/ar.25520
+jensen1989 | Jensen | 1989 | Small pterosaurs and dinosaurs from the Uncompahgre fauna (Brushy Basin Member, Morrison Formation: ?Tithonian), Late Jurassic, western Colorado | n:morrison | 10.1017/s0022336000019533
+smith2004 | Smith | 2004 | New material of Mesadactylus ornithosphyos, a primitive pterodactyloid pterosaur from the Upper Jurassic of Colorado | n:morrison | 10.1671/0272-4634(2004)024[0850:nmomoa]2.0.co;2
+smith2010 | Smith | 2010 | A new specimen of Eutretauranosuchus (Crocodyliformes; Goniopholididae) from Dry Mesa, Colorado | n:morrison | 10.1080/02724634.2010.501434
+brinkman2000 | Brinkman | 2000 | New material of Dinochelys whitei Gaffney, 1979, from the Dry Mesa Quarry (Morrison Formation, Jurassic) of Colorado | n:morrison | 10.1671/0272-4634(2000)020[0269:nmodwg]2.0.co;2
+chure2020 | Chure | 2020 | Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America | n:morrison | 10.7717/peerj.7803
+warnercowgill2026 | Warner-Cowgill | 2026 | New cranial material and interpretation of Torvosaurus (Theropoda, Megalosauridae) from the Upper Jurassic Morrison Formation of Colorado, USA | n:morrison | 10.1002/spp2.70132
+maidment2015 | Maidment | 2015 | The Postcranial Skeleton of an Exceptionally Complete Individual of the Plated Dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A. | n:morrison | 10.1371/journal.pone.0138352
+fricke2011 | Fricke | 2011 | Lowland–upland migration of sauropod dinosaurs during the Late Jurassic epoch | n:morrison | 10.1038/nature10570
+fiorillo1998 | Fiorillo | 1998 | Dental micro wear patterns of the sauropod dinosaurs camarasaurus and diplodocus: Evidence for resource partitioning in the late Jurassic of North America | n:morrison | 10.1080/08912969809386568
+parrish2004 | Parrish | 2004 | Jurassic “savannah”—plant taphonomy and climate of the Morrison Formation (Upper Jurassic, Western USA) | n:morrison | 10.1016/j.sedgeo.2004.01.004
+dunagan2004 | Dunagan | 2004 | Regional paleohydrologic and paleoclimatic settings of wetland/lacustrine depositional systems in the Morrison Formation (Upper Jurassic), Western Interior, USA | n:morrison | 10.1016/j.sedgeo.2004.01.007
+gates2005 | Gates | 2005 | The Late Jurassic Cleveland-Lloyd Dinosaur Quarry as a Drought-Induced Assemblage | n:morrison | 10.2110/palo.2003.p03-22
+myers2007 | Myers | 2007 | Taphonomy of the Mother's Day Quarry, Upper Jurassic Morrison Formation, south-central Montana, USA | n:morrison | 10.2110/palo.2005.p05-123r
+mchugh2020 | McHugh | 2020 | Decomposition of dinosaurian remains inferred by invertebrate traces on vertebrate bone reveal new insights into Late Jurassic ecology, decay, and climate in western Colorado | n:morrison | 10.7717/peerj.9510
+schumacher2022 | Schumacher | 2022 | North America’s largest assemblage of Late Jurassic dinosaur trackways, a new look at the Purgatoire Valley dinosaur tracksite (Dinosaur Lake), Morrison Formation, southeastern Colorado, United States | n:morrison | 10.1080/08912963.2022.2081567
+trujillo2015 | Trujillo | 2015 | Recalibrated legacy 40Ar/39Ar ages for the Upper Jurassic Morrison Formation, Western Interior, U.S.A. | n:morrison | 10.31711/giw.v2.pp1-8
+kowallis1991 | Kowallis | 1991 | Age of the Brushy Basin Member of the Morrison Formation, Colorado Plateau, western USA | n:morrison | 10.1016/0195-6671(91)90003-u
+rauhut2019 | Rauhut | 2019 | A non-archaeopterygid avialan theropod from the Late Jurassic of southern Germany | n:solnhofen | 10.7554/elife.43789
+voeten2018 | Voeten | 2018 | Wing bone geometry reveals active flight in Archaeopteryx | n:solnhofen | 10.1038/s41467-018-03296-8
+oconnor2026 | O’Connor | 2026 | The ecology of Archaeopteryx | n:solnhofen | 10.1007/s44396-026-00026-z
+carney2012 | Carney | 2012 | New evidence on the colour and nature of the isolated Archaeopteryx feather | n:solnhofen | 10.1038/ncomms1642
+conrad2017 | Conrad | 2017 | A new lizard (Squamata) was the last meal of Compsognathus (Theropoda: Dinosauria) and is a holotype in a holotype | n:solnhofen | 10.1093/zoolinnean/zlx055
+reisdorf2012 | Reisdorf | 2012 | Re-evaluating Moodie’s Opisthotonic-Posture Hypothesis in Fossil Vertebrates Part I: Reptiles—the taphonomy of the bipedal dinosaurs Compsognathus longipes and Juravenator starki from the Solnhofen Archipelago (Jurassic, Germany) | n:solnhofen | 10.1007/s12549-011-0068-y
+smyth2025 | Smyth | 2025 | Fatal accidents in neonatal pterosaurs and selective sampling in the Solnhofen fossil assemblage | n:solnhofen | 10.1016/j.cub.2025.08.006
+bestwick2020 | Bestwick | 2020 | Dietary diversity and evolution of the earliest flying vertebrates revealed by dental microwear texture analysis | n:solnhofen | 10.1038/s41467-020-19022-2
+frey2012 | Frey | 2012 | The Late Jurassic Pterosaur Rhamphorhynchus, a Frequent Victim of the Ganoid Fish Aspidorhynchus? | n:solnhofen | 10.1371/journal.pone.0031945
+hone2025 | Hone | 2025 | A giant specimen of Rhamphorhynchus muensteri and comments on the ontogeny of rhamphorhynchines | n:solnhofen | 10.7717/peerj.18587
+ebertprey2025 | Ebert | 2025 | Hunted hunters – prey of Aspidorhynchus (Actinopterygii) within isolated gastrointestinal tracts from the late Jurassic of the Solnhofen Archipelago | n:solnhofen | 10.3897/fr.28.169110
+ebertchoke2025 | Ebert | 2025 | Jurassic fish choking on floating belemnites | n:solnhofen | 10.1038/s41598-025-00163-7
+pan2019 | Pan | 2019 | Taphonomy of fish concentrations from the Upper Jurassic Solnhofen Plattenkalk of Southern Germany | n:solnhofen | 10.1127/njgpa/2019/0809
+lomax2012 | Lomax | 2012 | A Long Mortichnial Trackway of Mesolimulus walchi from the Upper Jurassic Solnhofen Lithographic Limestone near Wintershof, Germany | n:solnhofen | 10.1080/10420940.2012.702704
+lomax2017 | Lomax | 2017 | An 8.5 m long ammonite drag mark from the Upper Jurassic Solnhofen Lithographic Limestones, Germany | n:solnhofen | 10.1371/journal.pone.0175426
+gaillard2006 | Gaillard | 2006 | New jellyfish taxa from the Upper Jurassic lithographic limestones of Cerin (France): taphonomy and ecology | n:solnhofen | 10.1111/j.1475-4983.2006.00592.x
+kolblebert2020 | Kölbl-Ebert | 2020 | The Lithographic Limestone of the Solnhofen Archipelago around Eichstätt and Solnhofen | n:solnhofen | 10.1127/jmogv/102/0011
+keupp2007 | Keupp | 2007 | Geological history of the Southern Franconian Alb the area of the Solnhofen Lithographic Limestone | n:solnhofen | 10.1127/0077-7749/2007/0245-0003
+argot2010 | Argot | 2010 | Morphofunctional analysis of the postcranium of Amphicyon major (Mammalia, Carnivora, Amphicyonidae) from the Miocene of Sansan (Gers, France) compared to three extant carnivores: Ursus arctos, Panthera leo, and Canis lupus | n:sansan | 10.5252/g2010n1a2
+aiglstorfer2019 | Aiglstorfer | 2019 | Who killed Micromeryx flourensianus? A case study of taphonomy and predation on ruminants in the middle Miocene of France | n:sansan | 10.1111/let.12322
+becker2014 | Becker | 2014 | Mammals of Sansan (Mammifères de Sansan) | n:sansan | 10.1007/s13358-014-0067-5
+hullot2023 | Hullot | 2023 | Spatio-temporal diversity of dietary preferences and stress sensibilities of early and middle Miocene Rhinocerotidae from Eurasia: impact of climate changes | n:sansan | 10.24072/pcjournal.222
+salesa2011 | Salesa | 2011 | Anatomía funcional del esqueleto post-craneal de Styriofelis lorteti (Carnivora, Felidae, Felinae) del Mioceno Medio (MN 6) de Sansan (Gers, France) | n:sansan | 10.3989/egeol.40590.186
+azanza2011 | Azanza | 2011 | Los apéndices tipo asta del ciervo primitivo Dicrocerus elegans: morfología, ciclo de crecimiento, ontogenia y dimorfismo sexual | n:sansan | 10.3989/egeol.40559.207
+pavia2013 | Pavia | 2013 | The parrots (Aves: Psittaciformes) from the Middle Miocene of Sansan (Gers, Southern France) | n:sansan | 10.1007/s12542-013-0196-y
+zelenkov2018 | Zelenkov | 2018 | The middle Miocene duck Chenoanas (Aves, Anatidae): new species, phylogeny and geographical range | n:sansan | 10.1002/spp2.1107
+rage1981 | Rage | 1981 | Les Colubridae (Reptilia, Serpentes) du Neogene francais. Le probleme des especes du Miocene de Sansan (Gers) | n:sansan | 10.1016/s0016-6995(81)80127-1
+hunt1990 | Hunt | 1990 | Taphonomy and sedimentology of Arikaree (lower Miocene) fluvial, eolian, and lacustrine paleoenvironments, Nebraska and Wyoming; A paleobiota entombed in fine-grained volcaniclastic rocks | n:agate | 10.1130/spe244-p69
+hunt1983 | Hunt | 1983 | Miocene Burrows of Extinct Bear Dogs: Indication of Early Denning Behavior of Large Mammalian Carnivores | n:agate | 10.1126/science.221.4608.364
+hunt2019 | Hunt | 2019 | The Carnivores of Quarry 3, Agate Fossil Beds National Monument | n:agate | 10.32873/unl.dc.zea.1070
+hunt2011 | Hunt | 2011 | Evolution of Large Carnivores During the Mid-Cenozoic of North America: The Temnocyonine Radiation (Mammalia, Amphicyonidae) | n:agate | 10.1206/358.1
+mihlbachler2007 | Mihlbachler | 2007 | Sexual Dimorphism and Mortality Bias in a Small Miocene North American Rhino, Menoceras arikarense: Insights into the Coevolution of Sexual Dimorphism and Sociality in Rhinos | n:agate | 10.1007/s10914-007-9048-4
+stromberg2005 | Strömberg | 2005 | Decoupled taxonomic radiation and ecological expansion of open-habitat grasses in the Cenozoic of North America | n:agate | 10.1073/pnas.0505700102
+kukla2022 | Kukla | 2022 | Drier Winters Drove Cenozoic Open Habitat Expansion in North America | n:agate | 10.1029/2021av000566
+osborn1919 | Osborn | 1919 | Seventeen Skeletons of Moropus; Probable Habits of this Animal | n:agate | 10.1073/pnas.5.7.250
+peterson1906 | Peterson | 1906 | The Agate Spring fossil quarry | n:agate | 10.5962/p.328713
+fuller2020 | Fuller | 2020 | Pleistocene paleoecology and feeding behavior of terrestrial vertebrates recorded in a pre-LGM asphaltic deposit at Rancho La Brea, California | n:labrea | 10.1016/j.palaeo.2019.109383
+figueirido2017 | Figueirido | 2017 | Dental caries in the fossil record: a window to the evolution of dietary plasticity in an extinct bear | n:labrea | 10.1038/s41598-017-18116-0
+donohue2013 | Donohue | 2013 | Was the Giant Short-Faced Bear a Hyper-Scavenger? A New Approach to the Dietary Study of Ursids Using Dental Microwear Textures | n:labrea | 10.1371/journal.pone.0077531
+carbone2008 | Carbone | 2008 | Parallels between playbacks and Pleistocene tar seeps suggest sociality in an extinct sabretooth cat, Smilodon | n:labrea | 10.1098/rsbl.2008.0526
+balisi2021 | Balisi | 2021 | Computed tomography reveals hip dysplasia in the extinct Pleistocene saber-tooth cat Smilodon | n:labrea | 10.1038/s41598-021-99853-1
+jefferson1989 | Jefferson | 1989 | Seasonal Migration of Bison Antiquus from Rancho La Brea, California | n:labrea | 10.1016/0033-5894(89)90089-6
+feranec2009 | Feranec | 2009 | Stable isotopes reveal seasonal competition for resources between late Pleistocene bison (Bison) and horse (Equus) from Rancho La Brea, southern California | n:labrea | 10.1016/j.palaeo.2008.10.005
+holden2013 | Holden | 2013 | Paleoecological and Taphonomic Implications of Insect-Damaged Pleistocene Vertebrate Remains from Rancho La Brea, Southern California | n:labrea | 10.1371/journal.pone.0067119
+holden2016 | Holden | 2016 | Radiocarbon Dating and Stable Isotopic Analysis of Insect Chitin from the Rancho La Brea Tar Pits, Southern California | n:labrea | 10.1017/rdc.2015.9
+holden2017 | Holden | 2017 | A 50,000 year insect record from Rancho La Brea, Southern California: Insights into past climate and fossil deposition | n:labrea | 10.1016/j.quascirev.2017.05.001
+friscia2008 | Friscia | 2008 | Chronology and spatial distribution of large mammal bones in Pit 91, Rancho La Brea | n:labrea | 10.2110/palo.2005.p05-143r
+brown2017tar | Brown | 2017 | An actualistic experiment to determine skeletonization and disarticulation in the La Brea tar seeps | n:labrea | 10.2110/palo.2016.074
+george2024 | George | 2024 | Identification of fossil juniper seeds from Rancho La Brea (California, USA): drought and extirpation in the Late Pleistocene | n:labrea | 10.1111/nph.20324
+campbell1983 | Campbell | 1983 | Size and Locomotion in Teratorns (Aves: Teratornithidae) | n:labrea | 10.1093/auk/100.2.390
+howard1930 | Howard | 1930 | A Census of the Pleistocene Birds of Rancho La Brea from the Collections of the Los Angeles Museum | n:labrea | 10.2307/1363526
+fox2019 | Fox | 2019 | A protocol for differentiating late Quaternary leporids in southern California with remarks on Project 23 lagomorphs at Rancho La Brea, Los Angeles, California, USA | n:labrea | 10.5070/p9361046192
+mcdonald2006 | McDonald | 2006 | Sexual dimorphism in the skull of Harlan's ground sloth | n:labrea | 10.5962/p.226786
+mychajliw2020 | Mychajliw | 2020 | Exceptionally preserved asphaltic coprolites expand the spatiotemporal range of a North American paleoecological proxy | n:labrea | 10.1038/s41598-020-61996-y
+okeefe2023 | O’Keefe | 2023 | Pre–Younger Dryas megafaunal extirpation at Rancho La Brea linked to fire-driven state shift | n:labrea | 10.1126/science.abo3594
+merriam1911 | Merriam | 1911 | The fauna of Rancho La Brea. pt. I-II | n:labrea | 10.5962/bhl.title.61443

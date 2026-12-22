@@ -50,12 +50,14 @@ const storyOf = s => {
   if (S.lead.length > 5) bad.push('more than five animals lead');
   for (const l of S.lead) if (!has(l.name)) bad.push(l.name + ' leads but is not in the site’s list');
   for (const l of [...S.lead, S.tie]) { if (!['documented', 'inferred', 'imagined'].includes(l.status)) bad.push('no status: ' + (l.name || 'the tie')); if (!l.refs.length) bad.push('no paper: ' + (l.name || 'the tie')); }
-  for (const k of [...S.lead, S.tie, S.web].flatMap(l => l.refs)) if (!refs[k]) bad.push('no verified paper ' + k);
-  const named = Object.values(S.web.nodes).map(n => n[3] || n[0]);
+  for (const k of [...S.lead, S.tie, S.web || { refs: [] }].flatMap(l => l.refs)) if (!refs[k]) bad.push('no verified paper ' + k);
+  // (a place where no meal is known has no food web, and its story says so in `noweb`: Mistaken Point, Strelley Pool)
+  if (!S.web && !S.noweb) bad.push('no food web, and no `noweb` to say why');
+  if (S.web) { const named = Object.values(S.web.nodes).map(n => n[3] || n[0]);
   for (const c of s.cast) if (!named.includes(c.name)) bad.push('its food web leaves out ' + c.name);
   // (anything else in it is a plant, a small thing in general, or named in `also` with why it is not in the site's own list)
   for (const [k, v] of Object.entries(S.web.also || {})) if (!v || !Object.values(S.web.nodes).some(n => n[0] === k)) bad.push('its food web’s “also” names ' + k + ', which is not in it or has no reason');
-  for (const n of Object.values(S.web.nodes)) if (n[2] > 0 && !/plants|small/i.test(n[0]) && !(S.web.also || {})[n[0]] && !s.cast.some(c => c.name === (n[3] || n[0]))) bad.push('its food web holds ' + n[0] + ', which is not in the site’s list');
+  for (const n of Object.values(S.web.nodes)) if (n[2] > 0 && !/plants|small/i.test(n[0]) && !(S.web.also || {})[n[0]] && !s.cast.some(c => c.name === (n[3] || n[0]))) bad.push('its food web holds ' + n[0] + ', which is not in the site’s list'); }
   if (bad.length) { console.error('PROBLEMS: the story of ' + s.id + ': ' + bad.join('; ')); process.exit(1); }
   const { web, about, ...rest } = S; return { ...rest, papers: Object.fromEntries([...new Set([...S.lead, S.tie].flatMap(l => l.refs))].map(k => [k, paperOf(k)])) };
 };
@@ -376,7 +378,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     const byName = new Map(life.map(x => [x.n, x])), webs = [];
     // (a site's own food web, from its story, goes among them by its time; a node there may name a site's animal that has no card yet)
     const all = Object.entries(FOODWEBS).map(([pid, w]) => ({ pid, w, per: pers.find(q => q.id === pid) }));
-    for (const s of SITE_SCENES) { const f = path.join(ROOT, 'content', 'stories', s.id + '.json'); if (!fs.existsSync(f)) continue; const S = JSON.parse(fs.readFileSync(f, 'utf8')), big = pers.find(q => s.t <= q.start && s.t >= q.end);
+    for (const s of SITE_SCENES) { const f = path.join(ROOT, 'content', 'stories', s.id + '.json'); if (!fs.existsSync(f)) continue; const S = JSON.parse(fs.readFileSync(f, 'utf8')), big = pers.find(q => s.t <= q.start && s.t >= q.end); if (!S.web) continue;
       const nodes = Object.fromEntries(Object.entries(S.web.nodes).map(([k, [n, e, tier, who]]) => [k, [n, e, tier, byName.has(who || n) ? who || n : undefined]]));
       const it = { pid: s.id, w: { ...S.web, nodes }, per: { name: big.name, start: S.from, end: S.to }, at: s.t, site: s.id }, i = all.findIndex(q => q.per && q.per.id && (q.per.start + q.per.end) / 2 < s.t && q.pid !== big.id);
       const own = all.findIndex(q => q.pid === big.id); all.splice(own >= 0 ? own : i, 0, it); }

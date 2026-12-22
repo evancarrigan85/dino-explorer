@@ -1,0 +1,185 @@
+{
+ "id": "solnhofen",
+ "name": "The Solnhofen Lagoons",
+ "where": "Bavaria, Germany",
+ "at": [
+  48.89,
+  11.18
+ ],
+ "t": 150,
+ "from": 152,
+ "to": 149,
+ "when": "about 150 million years ago",
+ "blurb": "Low, dry islands and bright lagoons at the edge of a warm sea. The top of the water was full of life. The bottom was so salty and still that almost nothing could live there.",
+ "setting": "A scatter of small islands, reefs and sheltered lagoons. Fresh sea water lay on top, with very salty, airless water beneath.",
+ "rock": "Thin, smooth sheets of pale limestone, made from fine lime mud that settled on the lagoon floor.",
+ "plants": "Conifers with small, scaly leaves, plus cycad-like plants and ferns. The islands were probably dry and scrubby.",
+ "know": "The mud kept wings, feathers and even jellyfish. It kept last journeys too: a horseshoe crab’s trail 9.7 m long, with the animal at the end.",
+ "debate": "How well did Archaeopteryx fly? Its wing bones suggest short bursts of flapping. Is it one kind or several? That is not settled.",
+ "cast": [
+  {
+   "name": "Archaeopteryx",
+   "zone": "bank",
+   "lives_why": "They are found one by one.",
+   "len": 0.45,
+   "sz": {
+    "k": "about",
+    "a": 0.45
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the famous early bird, with teeth, claws and a long bony tail",
+   "outline": "Archaeopteryx"
+  },
+  {
+   "name": "Compsognathus",
+   "zone": "bank",
+   "lives_why": "One skeleton is known from Bavaria.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small, slim meat-eating dinosaur",
+   "outline": "Compsognathus"
+  },
+  {
+   "name": "Pterodactylus",
+   "zone": "air",
+   "lives_why": null,
+   "len": 0.5,
+   "sz": {
+    "k": "about",
+    "a": 0.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a short-tailed pterosaur that ate small, shell-less or shelly creatures",
+   "depth": "air",
+   "outline": "Pterodactylus"
+  },
+  {
+   "name": "Rhamphorhynchus",
+   "zone": "air",
+   "lives_why": null,
+   "len": 1.0,
+   "sz": {
+    "k": "about",
+    "a": 1,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "paper",
+    "text": "len is WINGSPAN: adults were typically about 1 m"
+   },
+   "note": "a long-tailed pterosaur with forward-pointing teeth",
+   "depth": "air",
+   "outline": "Rhamphorhynchus"
+  },
+  {
+   "name": "Aspidorhynchus",
+   "zone": "water",
+   "lives_why": "Nothing read shows a shoal.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a slim, fast hunter with a sword-like snout",
+   "depth": "mid"
+  },
+  {
+   "name": "Leptolepides",
+   "zone": "water",
+   "lives_why": "More than a hundred to a square metre are found on some layers. They were killed together, so they probably swam together.",
+   "len": 0.08,
+   "sz": {
+    "k": "about",
+    "a": 0.08
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small silvery fish of the lagoon",
+   "depth": "surface"
+  },
+  {
+   "name": "Tharsis",
+   "zone": "water",
+   "lives_why": null,
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a common fish that sucked food off floating things",
+   "depth": "surface"
+  },
+  {
+   "name": "Mesolimulus",
+   "zone": "water",
+   "lives_why": "The long trail was made by one animal.",
+   "len": 0.13,
+   "sz": {
+    "k": "about",
+    "a": 0.13
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a horseshoe crab, much like those alive today",
+   "outline": "Horseshoe Crab"
+  },
+  {
+   "name": "Subplanites",
+   "zone": "water",
+   "lives_why": "The mark was made by one shell.",
+   "len": 0.12,
+   "sz": {
+    "k": "about",
+    "a": 0.12
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a coiled-shell relative of squid",
+   "outline": "Ammonites"
+  },
+  {
+   "name": "Rhizostomites",
+   "zone": "water",
+   "lives_why": null,
+   "len": 0.3,
+   "sz": {
+    "k": "ormore",
+    "a": 0.5,
+    "m": "across, the large ones"
+   },
+   "basis": {
+    "k": "paper",
+    "text": "large ones 0.5 m or more, by excerpt; smaller ones of 0.17 to 0.2 m are in collections"
+   },
+   "note": "a large jellyfish without long edge-tentacles",
+   "depth": "surface"
+  }
+ ]
+}

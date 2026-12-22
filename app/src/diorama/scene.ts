@@ -17,23 +17,31 @@ export interface Part { id: string; from: string; says: string; look: string; ce
   form?: TreeForm; scatter?: { gap_m: number; keep: number; shore_m?: [number, number]; clear?: number[][] };   // trees set by a rule (see `plant`), and the open places [x, y, radius] kept clear of them
   pool?: boolean; stream?: boolean;                             // still water (an outline); a creek (a centreline and widths) that runs from its first point to its last
   swale?: boolean;                                              // a dry flood channel (a centreline and widths): it fills when the land's play says `flood`
-  surface?: 'marsh' | 'clay' | 'gravel' | 'rock' | 'sandy' | 'floating' | 'slide';              // a patch of other ground, by its outline
+  surface?: 'marsh' | 'clay' | 'gravel' | 'rock' | 'sandy' | 'floating' | 'slide' | 'tar' | 'eggbox' | 'swales' | 'crystals' | 'mat';              // a patch of other ground, by its outline
   hills?: number[][];                                           // rising ground: [x, y, how far it reaches, its height], in metres
   boulders?: number[][];                                        // [x, y, how wide], in metres
   dunes?: { to_deg: number; spacing_m: number; tall_m: number; flat_m?: number; steep_deg?: number; foot?: [number, number] };   // (flat_m: level ground between two dunes; steep_deg: the slope of the steep side, which with the height says how wide it is; foot: a point where a steep side ends)
   reef?: boolean;                                               // a reef's flat top, by its outline: the sea is shallow over it and deep all round (the whole scene is sea)
   domes?: number[][];                                           // [x, y, how wide], in metres: sponges on the reef's top
+  cones?: number[][];                                           // [x, y, how wide, how tall]: pointed heaps of layered rock
+  prints?: number[][][];                                        // lines of footprints, each a row of points; the first number of a line's first point's third place says whose: 0 a person, 1 a mammoth, 2 a wolf
   burrows?: number[][];                                         // [x, y, how wide the mouth is, which way it opens in degrees east of north]
   nests?: number[][] }                                          // [x, y, how wide the ring of eggs is], in metres
 export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump';
-export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef';   // which kind of ground a scene is drawn with (lands.ts)
+export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef' | 'sea' | 'floor' | 'shoals' | 'platform';   // which kind of ground a scene is drawn with (lands.ts)
 export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string }
-export interface Cast { name: string; card?: string | null; plan?: string; tone?: string; look?: Look; start?: number; lives?: 'alone' | 'pair' | 'herd' | 'shoal' | 'flock'; young?: number;   // (how it lives with its own kind, and how many of a herd are young: behave.ts, fit)
-  len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
+export interface Cast { name: string; at?: number[][];   // (where each one is, for what does not move about: [x, y, its size as a share of len_m, which way it lies in degrees])
+  card?: string | null; load?: boolean; child?: boolean;   // (a person who drags a load on poles, or carries a child)
+  plan?: string; tone?: string; look?: Look; start?: number; lives?: 'alone' | 'pair' | 'herd' | 'shoal' | 'flock'; young?: number; deep?: number;                          // how far down it swims in clear water: 0 at the top, 1 almost lost in the blue
+  roam?: [a: number, b: number, turn: number];                       // its round, when the scene sets it: half its length and width in metres, and which way it lies (degrees)
+    // (how it lives with its own kind, and how many of a herd are young: behave.ts, fit)
+  real_m?: number; len_m: number; len_is?: 'wingspan'; zone: Zone; home: [number, number]; says: string; n?: number; from?: string; from_above?: string; note?: string;
   sz?: { k: string; a: number; b?: number; m?: string } | null; basis?: { k: string; text: string } | null; sil?: string | null;
   art?: { by: string; lic: string; licUrl: string; of: string; level: 'own' | 'member' | 'relative'; img: string } | null }
 export interface Decision { says: string; status: Status; why: string; layer: string; refs: string[] }
 export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number;
+  unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
+  pal?: Record<string, string>; green?: number;  // colours that differ from its land's own, and how much of the plants its land would have (1 if not said)
   land?: Land; acts?: Act[]; acts_s?: number;   // what the land itself does, and how long before it begins again (weather.ts)
   light: { from: string; sun_from: string; shadow: number }; ground: Part[]; never: string[]; cast: Cast[]; ties?: [string, string, number][];   // who ate whom: [eater, eaten, 1 when the meal itself was found], from the place's food web
   behaviour: { from: string; together: string; rules: string[] };
@@ -61,10 +69,10 @@ export interface Lay {
   bank: number[][]; bar: number[][];    // the sandbank island and the bar joined to the east bank, as smooth outlines
   pools: number[][][];          // still water: ponds and pools, as smooth outlines
   dune: { ux: number; uy: number; gap: number; tall: number; steep: number; flat: number; foot: [number, number] | null } | null;   // which way the dunes' steep faces look, the metres from crest to crest, their height
-  surface(x: number, y: number): 'marsh' | 'clay' | 'gravel' | 'rock' | 'sandy' | 'floating' | 'slide' | null;
+  surface(x: number, y: number): 'marsh' | 'clay' | 'gravel' | 'rock' | 'sandy' | 'floating' | 'slide' | 'tar' | 'eggbox' | 'swales' | 'crystals' | 'mat' | null;
   swales: number[][][]; swale(x: number, y: number): { u: number; fx: number; fy: number } | null;   // how far from a dry channel's middle (0) to its edge (1), and the way its water ran
   rise(x: number, y: number): [number, number, number];   // the ground's height, and how steeply it climbs east and north
-  hills: number[][]; boulders: number[][]; nests: number[][]; burrows: number[][]; domes: number[][];
+  hills: number[][]; boulders: number[][]; nests: number[][]; burrows: number[][]; domes: number[][]; cones: number[][]; prints: number[][][];
   reefs: number[][][]; reef(x: number, y: number): number;   // metres inside the edge of the reef's top (above 0), or out over its slope and the deep (below 0)
   trees: Tree[]; logs: number[][];
   sun: [number, number];        // which way a shadow falls, as a unit vector, times the scene's shadow length per metre of height
@@ -76,7 +84,9 @@ export interface Lay {
   status(partId: string): Status;
 }
 
-export function lay(scene: Scene): Lay {
+// a scene planned in units smaller than a metre: its animals' lengths are brought to the same units (their real sizes stay in `real_m`)
+export const inUnits = (s: Scene): Scene => { const u = s.unit_m; return !u || u === 1 || s.cast.some(c => c.real_m) ? s : { ...s, cast: s.cast.map(c => ({ ...c, real_m: c.len_m, len_m: c.len_m / u })) }; };
+export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
   const part = (id: string) => scene.ground.find(g => g.id === id), riv = part('river');
   const mid = riv ? smooth(riv.centreline!.map((p, i) => [p[0], p[1], riv.width_m![i] / 2]), 24, false) : [];   // (a land with no river: everything is 'east', far from any bank)
   // (a creek is a long thin pool whose water moves: its outline is made from its middle line)
@@ -99,7 +109,7 @@ export function lay(scene: Scene): Lay {
   const edgeD = (poly: number[][], x: number, y: number) => { let m = Infinity; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[j], b = poly[i], vx = b[0] - a[0], vy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(a[0] + vx * u - x, a[1] + vy * u - y)); } return m; };
   // still water: how far inside a pool a point is (above 0), or how far from the nearest one (below 0)
   const pooled = (x: number, y: number) => { let m = -1e6; pools.forEach((p, i) => { const b = boxes[i], out = Math.max(b[0] - x, x - b[1], b[2] - y, y - b[3]); if (out > 40) { m = Math.max(m, -out); return; } const d = edgeD(p, x, y); m = Math.max(m, inside(p, x, y) ? d : -d); }); return m; };
-  const reefs = scene.ground.filter(g => g.reef && g.outline).map(g => smooth(g.outline!, 10, true)), sea = reefs.length > 0, reef = (x: number, y: number) => { let m = -1e6; for (const p of reefs) { const d = edgeD(p, x, y); m = Math.max(m, inside(p, x, y) ? d : -d); } return m; };
+  const reefs = scene.ground.filter(g => g.reef && g.outline).map(g => smooth(g.outline!, 10, true)), sea = reefs.length > 0 || scene.land === 'sea' || scene.land === 'platform' || scene.land === 'floor', reef = (x: number, y: number) => { let m = -1e6; for (const p of reefs) { const d = edgeD(p, x, y); m = Math.max(m, inside(p, x, y) ? d : -d); } return m; };
   const kind = (x: number, y: number): GroundKind => { if (sea) return 'water'; if (pools.length && pooled(x, y) > 0) return 'water'; if (bank.length && inside(bank, x, y)) return 'sandbank'; if (bar.length && inside(bar, x, y)) return 'bar'; const n = near(x, y); return n.d < n.half ? 'water' : n.side > 0 ? 'east' : 'west'; };
   const wet = (x: number, y: number) => { if (sea) return 99; const n = near(x, y), k = kind(x, y); if (k !== 'water') return -1; if (pools.length) { const q = pooled(x, y); if (q > 0) return q; } let d = n.half - n.d; if (bank.length) d = Math.min(d, edgeD(bank, x, y)); if (bar.length) d = Math.min(d, edgeD(bar, x, y)); return d; };
   // (the bar is joined to the east bank, so only the part of its outline that lies in the channel is a water's edge)
@@ -125,7 +135,7 @@ export function lay(scene: Scene): Lay {
         if ((sc.clear || []).some(c => Math.hypot(c[0] - x, c[1] - y) < c[2])) continue; const s = at(x, y); if (s.k === 'water' || s.shore < lo || s.shore > hi) continue;
         const z = 0.78 + 0.4 * hash(i, j, gi * 9 + 74); made.push({ x, y, form, tall: tall * z, crown: crown * z, part: g.id }); } }
     return made; });
-  return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), domes: scene.ground.flatMap(g => g.domes || []), reefs, reef, trees, logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
+  return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), domes: scene.ground.flatMap(g => g.domes || []), cones: scene.ground.flatMap(g => g.cones || []), prints: scene.ground.flatMap(g => g.prints || []), reefs, reef, trees, logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
     poolAt: (x, y) => { const i = pools.findIndex(p => inside(p, x, y)); return i < 0 ? null : wetParts[i].id; },
     status: id => scene.decisions[part(id)?.from || id]?.status || 'imagined' };
 }
@@ -136,7 +146,7 @@ export function lay(scene: Scene): Lay {
 // share of the round), else a fixed scramble's. The loop is fitted
 // once (`fit`): shrunk until every point of it lies on the right ground, so no clock time can put an animal where it could not be.
 export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: 'stand' | 'walk' | 'watch' | 'room'; whom?: string | null }   // (gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
-export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; ok(x: number, y: number): boolean; minds?: Minds; at?: number }
+export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number }
 
 const SPEED: Record<Zone, number> = { bank: 1.0, edge: 0.9, water: 0.5, sand: 0, air: 9 };   // metres a second: a slow walk; a drifting fish; a glide
 const WALK = 0.66;   // a walker walks half its round, stands a while, and walks on: the share of each half it spends walking
@@ -150,6 +160,7 @@ export function fit(L: Lay): Walk[] {
   L.scene.cast.forEach((c0, i) => { let first: Walk | null = null; for (let k = 0; k < (c0.n || 1); k++) {
     // (the last `young` of a herd are smaller: half to three quarters grown)
     const c = k >= (c0.n || 1) - (c0.young || 0) ? { ...c0, len_m: c0.len_m * (0.45 + 0.25 * hash(i, k, 12)) } : c0;
+    if (c0.at) { c0.at.forEach(([x, y, q, d], j) => out.push({ c: { ...c0, len_m: c0.len_m * (q || 1) }, k: j, i, cx: x, cy: y, a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: hash(i, j, 8), alt: 0, still: true, lie: d == null ? undefined : d * Math.PI / 180, ok: () => true })); break; }
     const len = c.len_m, z = c.zone, n = L.near(c.home[0], c.home[1]), along = Math.atan2(n.fy, n.fx);
     let cx = c.home[0], cy = c.home[1];
     const ok = z === 'air' ? () => true : z === 'water' ? (x: number, y: number) => L.wet(x, y) > Math.min(6, len * 0.7)
@@ -161,7 +172,8 @@ export function fit(L: Lay): Walk[] {
     const mite = z === 'air' && len < 0.5;   // (an insect flies small rounds, low and slowly; a pterosaur wide ones)
     let a = mite ? 3 + 2 * hash(i, k, 3) : z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? (L.reefs.length ? Math.max(0.9, len * 1.3) : Math.max(8, len * 3)) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
     let b = z === 'air' ? a * 0.8 : z === 'edge' ? 2.4 : z === 'water' ? (L.reefs.length ? Math.max(0.5, len * 0.7) : Math.max(3, len * 0.9)) : z === 'sand' ? 0 : len * (0.5 + 0.25 * hash(i, 5));
-    const tilt = z === 'air' ? hash(i, 6) * TAU : z === 'bank' ? along + (hash(i, 7) - 0.5) * 1.2 : along;
+    if (c.roam) { const m = k ? 0.7 + 0.5 * hash(i, k, 15) : 1; a = c.roam[0] * m; b = c.roam[1] * m; }
+    const tilt = c.roam ? c.roam[2] * Math.PI / 180 : z === 'air' ? hash(i, 6) * TAU : z === 'bank' ? along + (hash(i, 7) - 0.5) * 1.2 : along;
     let px = cx, py = cy;
     if (z === 'edge') { // the middle of its beat is the nearest point of the east shallows, about 6 m into the water
       const m = L.mid[n.i]; px = m[0] + n.fy * (m[2] - 6); py = m[1] - n.fx * (m[2] - 6); }
@@ -180,7 +192,7 @@ export function fit(L: Lay): Walk[] {
 // Where an animal is at a clock time: one that walks has decided for itself (behave.ts); a swimmer or a flier keeps its round.
 export const pose = (w: Walk, t: number): Pose => w.minds ? w.minds.pose(w.at!, t) : pose0(w, t);
 export function pose0(w: Walk, t: number): Pose {
-  if (w.still) return { x: w.cx, y: w.cy, h: hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true, rest: true };
+  if (w.still) return { x: w.cx, y: w.cy, h: w.lie ?? hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true, rest: true };
   const z = w.c.zone, stride = Math.max(0.6, w.c.len_m * 0.45); let turns = w.t0 + t / w.period, rest = false;
   if (walks(z)) { const n = Math.floor(turns * 2), f = turns * 2 - n, g = Math.min(1, f / WALK); rest = f >= WALK; turns = (n + g * g * (3 - 2 * g)) / 2; }   // (it sets off and stops gently)
   const dirn = hash(w.i, w.c.lives === 'shoal' || w.c.lives === 'flock' ? 0 : w.k, 11) < 0.5 ? 1 : -1, u = turns * TAU * dirn, ex = w.a * Math.cos(u), ey = w.b * Math.sin(u), ct = Math.cos(w.tilt), st = Math.sin(w.tilt);

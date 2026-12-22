@@ -1,0 +1,211 @@
+{
+ "site": "solnhofen",
+ "about": "The Solnhofen Lagoons as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 152,
+ "to": 149,
+ "lead": [
+  {
+   "name": "Archaeopteryx",
+   "did": "Flapped in short bursts",
+   "status": "documented",
+   "refs": [
+    "rauhut2018",
+    "voeten2018",
+    "oconnor2026"
+   ],
+   "why": "Most of its skeletons are from these beds. Its wing bones match birds that flap over short distances."
+  },
+  {
+   "name": "Rhamphorhynchus",
+   "did": "Caught fish from the lagoon",
+   "status": "documented",
+   "refs": [
+    "frey2012",
+    "bestwick2020",
+    "hone2025"
+   ],
+   "why": "The fish in the throat is a fossil. Marks on its teeth also say fish-eater. Well over 100 have been found."
+  },
+  {
+   "name": "Compsognathus",
+   "did": "Swallowed a lizard whole",
+   "status": "documented",
+   "refs": [
+    "conrad2017",
+    "reisdorf2012"
+   ],
+   "why": "The lizard lies inside the body and is still joined up. It is so well kept that it was named as a new kind."
+  },
+  {
+   "name": "Mesolimulus",
+   "did": "Walked 9.7 metres, then stopped",
+   "status": "documented",
+   "refs": [
+    "lomax2012"
+   ],
+   "why": "The trail is complete, with footprints, tail marks and the animal. It was most likely washed in by a storm."
+  },
+  {
+   "name": "Aspidorhynchus",
+   "did": "Snagged a pterosaur by mistake",
+   "status": "documented",
+   "refs": [
+    "ebertprey2025",
+    "frey2012"
+   ],
+   "why": "Prey fish are found in its mouth and stomach. A few lie tangled with a Rhamphorhynchus, which looks like an accident that ended both."
+  }
+ ],
+ "web": {
+  "title": "The Solnhofen lagoons",
+  "where": "Bavaria, about 150 million years ago",
+  "also": {
+   "Small fish": "Many kinds, not one.",
+   "Lizards": "Several kinds lived here.",
+   "Small animals without backbones": "Insects and the like."
+  },
+  "note": "Three links are real fossil meals. The others come from marks on teeth or the shape of the mouth.",
+  "refs": [
+   "bestwick2020",
+   "conrad2017",
+   "ebertchoke2025",
+   "ebertprey2025",
+   "frey2012"
+  ],
+  "nodes": {
+   "sli": [
+    "Slime and small life on floating things",
+    "🦠",
+    0
+   ],
+   "inv": [
+    "Small animals without backbones",
+    "🪰",
+    1
+   ],
+   "fis": [
+    "Small fish",
+    "🐟",
+    1
+   ],
+   "liz": [
+    "Lizards",
+    "🦎",
+    1
+   ],
+   "tha": [
+    "Tharsis",
+    "🐟",
+    1,
+    "Tharsis"
+   ],
+   "com": [
+    "Compsognathus",
+    "🦖",
+    2,
+    "Compsognathus"
+   ],
+   "asp": [
+    "Aspidorhynchus",
+    "🐟",
+    2,
+    "Aspidorhynchus"
+   ],
+   "pte": [
+    "Pterodactylus",
+    "🪁",
+    2,
+    "Pterodactylus"
+   ],
+   "rha": [
+    "Rhamphorhynchus",
+    "🪁",
+    2,
+    "Rhamphorhynchus"
+   ],
+   "x0": [
+    "Archaeopteryx",
+    "🪶",
+    2
+   ],
+   "x5": [
+    "Leptolepides",
+    "🐟",
+    1
+   ],
+   "x7": [
+    "Mesolimulus",
+    "🦀",
+    1
+   ],
+   "x8": [
+    "Subplanites",
+    "🐚",
+    1
+   ],
+   "x9": [
+    "Rhizostomites",
+    "🪼",
+    1
+   ]
+  },
+  "links": [
+   [
+    "fis",
+    "rha",
+    "proof",
+    "One had a small fish in its throat."
+   ],
+   [
+    "liz",
+    "com",
+    "proof",
+    "One had swallowed a lizard, still joined up inside it."
+   ],
+   [
+    "fis",
+    "asp",
+    "proof",
+    "Fish are found in its mouth, stomach and gut."
+   ],
+   [
+    "inv",
+    "pte",
+    "likely",
+    "Marks on its teeth point to them."
+   ],
+   [
+    "sli",
+    "tha",
+    "likely",
+    "Worked out from the fish that choked on floating belemnites."
+   ]
+  ]
+ },
+ "short": "Solnhofen",
+ "say": "In southern Germany, 150 million years ago, low islands lay in a warm blue sea. Archaeopteryx lived here, a feathered dinosaur on the way to being a bird. The lagoons were lovely, but the water at the bottom was salty and bad. Whatever sank was left alone, and soft white mud kept feathers, wings and even a last walk.",
+ "rests": [
+  "islands",
+  "two-waters",
+  "long-walk",
+  "fish-in-throat",
+  "together"
+ ],
+ "tie": {
+  "say": "A horseshoe crab walked 9.7 metres across the mud, and it is still there at the end of its trail.",
+  "how": "The whole trail was cut out of the rock in one long piece, with the animal at the end.",
+  "status": "documented",
+  "refs": [
+   "lomax2012"
+  ]
+ },
+ "heads": {
+  "land": "On the island",
+  "water": "In the lagoon",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "People still split the pale stone by hand, looking for what the mud kept."
+ }
+}

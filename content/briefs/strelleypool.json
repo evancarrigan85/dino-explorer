@@ -1,0 +1,364 @@
+{
+ "id": "strelleypool",
+ "site": "strelleypool",
+ "title": "The Strelley Pool shore",
+ "current_as_of": "2026-12-21",
+ "summary": "A bare, rocky shore and a shallow sea about 3,430 million years ago, with a floor of stromatolites: layered cones and domes probably built by mats of microbes. No animals and no plants.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The rocks are in the dry hills of the Pilbara, Western Australia.",
+    "status": "documented",
+    "why": "The outcrops are in the Pilbara Craton. The best known is the Trendall locality, near North Pole Dome.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 3,430 million years ago, or up to about 80 million years later.",
+    "status": "inferred",
+    "why": "The rocks lie between volcanic rocks of about 3,430 and about 3,350 million years. The layers do not carry one exact date.",
+    "refs": [
+     "allwood2007",
+     "allwood2009"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "sea",
+    "says": "A very shallow sea lying over a broad, pale platform of carbonate rock. Parts were partly cut off from the open sea.",
+    "status": "documented",
+    "why": "The authors read the rock as a partly restricted platform at tide level. The chemistry of the rock matches sea water without oxygen.",
+    "refs": [
+     "allwood2006",
+     "allwood2007",
+     "vankranendonk2003"
+    ],
+    "picture": "wide, clear shallows, ankle to waist deep (depth is our guess), over a pale cream and grey floor; darker water beyond the platform edge"
+   },
+   {
+    "id": "size",
+    "says": "The remains of the platform run for kilometres.",
+    "status": "documented",
+    "why": "Its remnants are kilometres in size, and the outcrops studied run for about 10 km. The width of the shore was not found in anything read.",
+    "refs": [
+     "allwood2007"
+    ],
+    "picture": "the platform runs out of the frame on both sides"
+   },
+   {
+    "id": "shore",
+    "says": "The sea rose over a rocky coast. It had low steps and a small cliff, about the height of a person or so.",
+    "status": "documented",
+    "why": "The base is read as a high-energy rocky coast, drowned by a rising sea. An old cliff in it is on the scale of metres. “The height of a person” is our picture of that.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ],
+    "picture": "a ragged edge of dark rock with one low step; bare rock behind it"
+   },
+   {
+    "id": "boulders",
+    "says": "Boulders of hard chert lay along the shore, some alone and some in heaps.",
+    "status": "documented",
+    "why": "The lowest layer changes from bedded pebbles to large, separate or clustered boulders. No measured boulder width was read.",
+    "refs": [
+     "allwood2007"
+    ],
+    "picture": "grey, rust and black boulders, rounded and angular; draw most 0.3–1 m wide (a guess); domed crusts on those under water"
+   },
+   {
+    "id": "bare-land",
+    "says": "The land behind was bare rock and rubble. Nothing green grew on it.",
+    "status": "inferred",
+    "why": "Plants are far younger than this. The rock below the shore is altered volcanic rock. Its colour then is not known.",
+    "refs": [
+     "allwood2009"
+    ],
+    "picture": "dark grey and brown volcanic rock, loose stones, no soil and no green"
+   },
+   {
+    "id": "floor",
+    "says": "Different shapes covered different parts of the floor: big cones near the edge, wide dips inside, domes on the boulders.",
+    "status": "documented",
+    "why": "The shapes change with the setting across the platform, and with the sediment.",
+    "refs": [
+     "allwood2006",
+     "allwood2007",
+     "allwood2009"
+    ],
+    "picture": "patches, not a mix: egg-box cones and big cones on the seaward rise, swales in the calm middle, domes at the rocky shore"
+   },
+   {
+    "id": "mats",
+    "says": "A thin living skin of microbes covered the stromatolites.",
+    "status": "inferred",
+    "why": "Thin layers of organic matter change along with the shape of the stromatolites. That fits microbial mats, but the mats themselves are gone. Their colour is not known.",
+    "refs": [
+     "allwood2009",
+     "vankranendonk2003"
+    ],
+    "picture": "a thin matt film, drawn dull olive to brown (imagined); no fronds, no seaweed"
+   },
+   {
+    "id": "crystals",
+    "says": "Crystals grew on the floor where sea water dried up or grew very salty.",
+    "status": "documented",
+    "why": "The rock keeps the shapes of the crystals, now replaced by silica. Which mineral they were is argued.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ],
+    "picture": "pale crystal crusts and small upright blades in the shallowest pools; size not known, so draw them no taller than the small cones"
+   },
+   {
+    "id": "tides",
+    "says": "Tides came and went over the platform.",
+    "status": "inferred",
+    "why": "Flat layers with crystal casts and broken pieces are read as beds between and just above the tides, with tidal channels. No tide height is given.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ],
+    "picture": "shallow channels cut in the flats; a wet band on the rocks; no huge tide wall"
+   },
+   {
+    "id": "waves",
+    "says": "Waves and currents moved loose grains over the floor.",
+    "status": "documented",
+    "why": "Slanted layers are widespread, and flat broken chips are packed on edge in the troughs between stromatolites. Both need moving water.",
+    "refs": [
+     "vankranendonk2003"
+    ],
+    "picture": "small breaking waves at the outer edge; calmer water inside; grains caught between cones"
+   },
+   {
+    "id": "day",
+    "says": "The day was shorter than ours, perhaps about 13 hours.",
+    "status": "inferred",
+    "why": "Tide layers in South Africa, 3,220 million years old, give a day of about 13 hours. This shore is about 200 million years older. No figure was found for its own age.",
+    "refs": [
+     "eulenfeld2023"
+    ],
+    "figure": {
+     "hours": 13,
+     "atMa": 3220
+    }
+   },
+   {
+    "id": "moon",
+    "says": "The Moon was nearer, so it looked bigger: perhaps nearly one and a half times as wide.",
+    "status": "inferred",
+    "why": "The same tide layers put the Moon at about 70% of today’s distance 3,220 million years ago. The width is our sum: 1 divided by 0.7 is about 1.4.",
+    "refs": [
+     "eulenfeld2023"
+    ],
+    "figure": {
+     "distance": 0.7,
+     "width": 1.4,
+     "atMa": 3220
+    },
+    "picture": "if a Moon is shown, 1.4 times today’s width and no more"
+   },
+   {
+    "id": "sea-colour",
+    "says": "The sea is drawn green-blue. Its true colour is not known.",
+    "status": "imagined",
+    "why": "A computer study finds that light under water in this era was probably mostly green, because of rusted iron. That covers a vast span of time, not this shore. Shallow water over a pale floor may have looked clear.",
+    "refs": [
+     "matsuo2025"
+    ],
+    "picture": "soft jade over the pale floor, deeper green offshore; not neon"
+   },
+   {
+    "id": "sky-colour",
+    "says": "The sky is drawn as a pale, warm haze. Its true colour is not known.",
+    "status": "imagined",
+    "why": "A model shows that a thick orange-brown kind of haze was possible between 3,800 and 2,500 million years ago. The rocks here do not show whether there was haze on any day.",
+    "refs": [
+     "arney2016"
+    ],
+    "picture": "a thin peach tint at the horizon; daylight still clear enough to see the floor"
+   },
+   {
+    "id": "event-storm",
+    "says": "Storm: waves rip up pieces of the floor and drop them in the hollows.",
+    "status": "inferred",
+    "why": "Beds of broken chips on the platform are read as storm and tidal channel deposits.",
+    "refs": [
+     "allwood2006",
+     "vankranendonk2003"
+    ],
+    "event": true,
+    "picture": "cloudy water, flat pale chips tumbling between the cones"
+   },
+   {
+    "id": "event-drying",
+    "says": "Drying out: the sea draws back, and crystals spread over the bare flats.",
+    "status": "documented",
+    "why": "One bed of crystal shapes caps the lower layer. The authors read it as the sea retreating and the floor standing dry over a wide area.",
+    "refs": [
+     "allwood2007"
+    ],
+    "event": true,
+    "picture": "shrinking pools with white crystal rims; stromatolites left standing dry"
+   },
+   {
+    "id": "event-ash",
+    "says": "Ash fall: volcanic ash and bits of frothy rock drift down into the water.",
+    "status": "documented",
+    "why": "Volcanic glass, pumice and scoria are kept at two levels in these rocks. They do not show where the volcano stood.",
+    "refs": [
+     "wacey2018"
+    ],
+    "event": true,
+    "picture": "grey ash dulls the light and dusts the floor; no volcano in view"
+   },
+   {
+    "id": "event-hot-water",
+    "says": "Hot springs: warm, mineral-rich water leaks out by the coast.",
+    "status": "inferred",
+    "why": "At another site, about the same age, the chemistry of black cherts fits hot spring water mixing with other water in a shallow coastal place. The stromatolite platform itself shows almost no trace of it.",
+    "refs": [
+     "sugitani2015",
+     "allwood2007"
+    ],
+    "event": true,
+    "picture": "a small patch of cloudy, steaming water by the rocks, well away from the cones; no geyser"
+   },
+   {
+    "id": "event-rising-sea",
+    "says": "Rising sea: water creeps over the rocky coast and covers the boulders.",
+    "status": "documented",
+    "why": "The boulder layer is read as a rocky coast drowned by the sea. Carbonate layers then coat it. This was slow, not a flood in a day.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ],
+    "event": true,
+    "picture": "show as a slow change through time, not as a wave"
+   },
+   {
+    "id": "left-out",
+    "says": "No animals, no plants, no seaweed, no shells, no corals, no grass, no trees, no soil, no blue tropical reef, no erupting volcano, no lava, no giant tides, no meteorite.",
+    "status": "inferred",
+    "why": "None of the big living things existed yet. No rock read here shows an eruption at this spot, lava in the scene or giant tides.",
+    "refs": [
+     "allwood2009",
+     "wacey2018"
+    ],
+    "not": "animals, footprints, burrows, plants, moss, seaweed, shells, corals, fish, grass, trees, green hills, volcano erupting in view, lava flows, geysers on the platform, giant tidal waves, huge Moon, meteorites, today’s red Pilbara hills"
+   },
+   {
+    "id": "light",
+    "says": "Low sun in the middle of a short day, with the tide going out.",
+    "status": "imagined",
+    "why": "The hour and the weather are the artist’s.",
+    "refs": [],
+    "picture": "soft, slanting light so the cones cast short shadows and can be read from above"
+   }
+  ],
+  "life": [
+   {
+    "id": "the-living-thing",
+    "says": "The only living things were microbes, too small to see one by one. Together they made mats.",
+    "status": "inferred",
+    "why": "Layers of organic matter, and grains stuck to steep sides, point to sticky mats. No body fossil of the builders is claimed here.",
+    "refs": [
+     "allwood2009",
+     "vankranendonk2003"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "argued",
+    "says": "Were the stromatolites made by life? Probably, but it is argued.",
+    "status": "inferred",
+    "why": "For: seven shapes that fit their settings, organic layers that change with shape, and grains held on steep sides. Against: rocks this old have been heated and changed, and a 2010 review called the evidence not settled.",
+    "refs": [
+     "allwood2006",
+     "allwood2009",
+     "vankranendonk2003",
+     "wacey2010"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "not-all-cones",
+    "says": "Not every cone in these rocks was made by life.",
+    "status": "inferred",
+    "why": "At another site, some cones up to 3 cm high are thought to be made mostly by hot spring chemistry. Others nearby are read as true stromatolites.",
+    "refs": [
+     "sugitani2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "false-fossils",
+    "says": "Some tiny “fossils” in these rocks may be bubbles in volcanic glass.",
+    "status": "documented",
+    "why": "Some pieces of ash look very like shapes once described as microbes.",
+    "refs": [
+     "wacey2018"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "together",
+    "says": "The shapes come from one platform, but not all from one day. They grew in different places and layers.",
+    "status": "inferred",
+    "why": "Seven shapes were mapped in different parts of the same platform.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "The tide slides off the platform. Cones and domes break the surface, wet and shining. Nothing swims, nothing crawls, nothing calls. The only sound is water.",
+    "status": "imagined",
+    "why": "The shapes and the shallow sea come from the rocks. The moment, the shine and the quiet are ours.",
+    "refs": [
+     "allwood2006",
+     "allwood2007"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "reef-2006",
+    "says": "In 2006 a team led by Abigail Allwood described seven shapes along a kilometres-long reef.",
+    "status": "documented",
+    "why": "They argued that such variety, fitting its settings, points to life.",
+    "refs": [
+     "allwood2006"
+    ]
+   },
+   {
+    "id": "layers-2009",
+    "says": "In 2009 the team found better-kept rock, with thin organic layers that changed with the shapes.",
+    "status": "documented",
+    "why": "They called these the most direct signs of life in the formation.",
+    "refs": [
+     "allwood2009"
+    ]
+   },
+   {
+    "id": "doubt-2010",
+    "says": "In 2010 David Wacey compared two areas and found the case still not settled.",
+    "status": "documented",
+    "why": "Most stromatolites in one area were small, simple cones. The other area had all seven shapes.",
+    "refs": [
+     "wacey2010"
+    ]
+   }
+  ]
+ }
+}

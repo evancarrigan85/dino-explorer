@@ -1,0 +1,366 @@
+{
+ "id": "burgess",
+ "site": "burgess",
+ "title": "The Burgess Shale sea floor",
+ "current_as_of": "2026-12-21",
+ "summary": "A muddy sea floor at the foot of a great underwater wall, in what is now British Columbia, about 505 million years ago. Small, strange animals lived on dark microbe mats until rushes of mud buried them and kept even their soft parts.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today the old sea floor is a quarry high on a mountain ridge in the Canadian Rockies.",
+    "status": "documented",
+    "why": "The quarry was found in 1909 and lies in Yoho National Park.",
+    "refs": [
+     "anderson2023"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 505 million years ago, in the middle of the Cambrian Period.",
+    "status": "documented",
+    "why": "The age given in the 2023 review. News reports of later work say 508 million.",
+    "refs": [
+     "anderson2023"
+    ]
+   },
+   {
+    "id": "one-level",
+    "says": "Everything here comes from one short stack of mud layers, seven metres thick.",
+    "status": "documented",
+    "why": "The layers are called the Greater Phyllopod Bed. They hold 26 separate burials, one on top of another.",
+    "refs": [
+     "caron2006",
+     "caron2008"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "wall",
+    "says": "A great wall of limestone rose beside the mud. It was taller than a 30-storey building.",
+    "status": "documented",
+    "why": "It is called the Cathedral Escarpment. Its height above these beds is put at about 143 m, after squashing by later rock. Other estimates run from 100 to 250 m.",
+    "refs": [
+     "fletcher1998",
+     "collom2009",
+     "powell2003"
+    ],
+    "look": "The main feature. One long, steep, pale edge across the upper side of the scene, with deep shadow at its foot. Uneven, with bays and spurs. It goes up out of sight; no top or beach in frame."
+   },
+   {
+    "id": "platform",
+    "says": "On top of the wall was a wide, shallow, sunlit sea floor of pale limy mud.",
+    "status": "documented",
+    "why": "Different rocks were laid on top of the wall and in front of it. They belong to two separate formations.",
+    "refs": [
+     "fletcher1998"
+    ],
+    "look": "If shown, only a thin band of paler, brighter water at the very top edge, far above the scene."
+   },
+   {
+    "id": "mud",
+    "says": "The floor at the bottom was soft, fine mud.",
+    "status": "documented",
+    "why": "The beds are mudstone, in turn smooth and slightly sandy.",
+    "refs": [
+     "gabbott2008"
+    ],
+    "look": "Smooth grey-brown to olive floor. Very low swells and faint drifts, no big ripples. (Lumps once read as ripples turned out to be minerals grown later.)"
+   },
+   {
+    "id": "mats",
+    "says": "Dark sheets lay over parts of the mud. They were probably mats of microbes.",
+    "status": "documented",
+    "why": "Wide sheets of a fossil called Morania are in most of the layers. It is probably a microbe that lived on the mud, and may have been food and firm footing for animals.",
+    "refs": [
+     "caron2006"
+    ],
+    "look": "Irregular dark blue-green to brown patches with ragged, slightly lifted edges. Between them, bare mud."
+   },
+   {
+    "id": "apron",
+    "says": "Broken rock and mud probably lay in a sloping skirt at the foot of the wall.",
+    "status": "inferred",
+    "why": "A steep wall sheds pieces. No paper read here describes the skirt beside this quarry.",
+    "refs": [
+     "fletcher1998"
+    ],
+    "look": "A few pale blocks close to the wall, thinning out within a short way."
+   },
+   {
+    "id": "depth",
+    "says": "The mud lay deep, perhaps around 100 metres down.",
+    "status": "inferred",
+    "why": "Estimates in the papers differ a lot, from about 50 m near the wall to 300 m.",
+    "refs": [
+     "collom2009",
+     "powell2003"
+    ],
+    "look": "Cool blue-green light, fading towards the lower edge. No surface sparkle and no sharp sun ripples on the floor."
+   },
+   {
+    "id": "air-in-water",
+    "says": "The water had oxygen, but the mud just below it did not.",
+    "status": "inferred",
+    "why": "Chemical clues in the rock point to oxygen in the bottom water. Microbe mats may have helped keep air out of the mud.",
+    "refs": [
+     "powell2003",
+     "allison1995",
+     "caron2006"
+    ],
+    "look": "Animals live on top of the mud. Few burrows, and those small."
+   },
+   {
+    "id": "garden",
+    "says": "Sponges stood here and there on the mud, singly or in small groups.",
+    "status": "inferred",
+    "why": "Animals fixed to the floor and straining the water are a main part of this community. How they were spaced is not recorded in the papers read.",
+    "refs": [
+     "obrien2015",
+     "caron2008"
+    ],
+    "look": "Small upright branching and cup shapes, each with a short soft shadow. Sparse, never a reef or a coral garden."
+   },
+   {
+    "id": "light",
+    "says": "Dim blue light, a little brighter than it would really have been.",
+    "status": "imagined",
+    "why": "Nobody knows how much light reached this mud. One study does picture Anomalocaris hunting in well-lit water above the floor.",
+    "refs": [
+     "bicknell2023"
+    ],
+    "look": "Soft light from the top of the scene. The wall throws the longest shadow."
+   },
+   {
+    "id": "colour",
+    "says": "The colours are a guess.",
+    "status": "imagined",
+    "why": "No colour is recorded in the papers read.",
+    "refs": [
+     "anderson2023"
+    ],
+    "look": "Quiet earth and sea colours; no neon."
+   },
+   {
+    "id": "event-mudflow",
+    "says": "A rush of mud poured along the sea floor and buried everything in its way.",
+    "status": "documented",
+    "why": "The beds were laid by pulsing flows like thick, runny mud. Single flows left layers up to tens of centimetres thick.",
+    "refs": [
+     "gabbott2008",
+     "caron2006"
+    ],
+    "look": "A low brown cloud with a lobed front, rolling out over the floor. It covers the floor gently; animals fade under it. No struggling animals.",
+    "event": "the signature event; sudden, at long intervals"
+   },
+   {
+    "id": "event-settle",
+    "says": "Afterwards the water was cloudy, and fine mud settled slowly.",
+    "status": "inferred",
+    "why": "Fine mud lies above and between the coarser flow layers.",
+    "refs": [
+     "gabbott2008"
+    ],
+    "look": "Haze that thins from the edges; the floor comes back smoother and paler.",
+    "event": "after each mud flow"
+   },
+   {
+    "id": "event-calm",
+    "says": "In quiet times microbe mats spread again and animals came back.",
+    "status": "inferred",
+    "why": "Mats are in most layers, and many kinds of animal appear again and again up the stack. The length of the gaps is not known.",
+    "refs": [
+     "caron2006",
+     "caron2008"
+    ],
+    "look": "Dark patches grow outwards over bare mud. Not in one day.",
+    "event": "months to many years; length unknown"
+   },
+   {
+    "id": "event-rockfall",
+    "says": "Now and then a block may have dropped from the wall.",
+    "status": "imagined",
+    "why": "Likely below any steep wall, but no fallen block is recorded beside this quarry in the papers read.",
+    "refs": [
+     "fletcher1998"
+    ],
+    "look": "One small puff of mud at the foot of the wall. Rare; can be left out.",
+    "event": "rare"
+   },
+   {
+    "id": "event-storm",
+    "says": "Storm waves far above could have stirred mud off the top of the wall.",
+    "status": "imagined",
+    "why": "A possible cause of the mud flows. No paper read here proves what set them off.",
+    "refs": [
+     "gabbott2008"
+    ],
+    "look": "Only a slow dimming of the light and a thin veil of silt over the wall edge. No waves at this depth.",
+    "event": "occasional"
+   },
+   {
+    "id": "left-out",
+    "says": "Things that must not be drawn.",
+    "status": "inferred",
+    "why": "Not supported by the sources read, or from another time or quarry.",
+    "refs": [
+     "fletcher1998",
+     "moon2023",
+     "caron2006"
+    ],
+    "not": [
+     "fish with bones, sharks or squid",
+     "corals, seaweed forests or seagrass",
+     "land plants, a beach or any land animal",
+     "a shoal of Anomalocaris",
+     "Anomalocaris crushing a trilobite",
+     "the big jellyfish Burgessomedusa: it comes from the Raymond Quarry, a different level",
+     "sunbeams on a bright sandy floor",
+     "blood or torn animals"
+    ]
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals all come from one quarry and one set of layers.",
+    "status": "documented",
+    "why": "All ten are known from the Walcott Quarry beds. The beds hold 26 burials, so no single layer is claimed to hold all ten. The list for each layer was not read.",
+    "refs": [
+     "caron2006",
+     "caron2008"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "small",
+    "says": "Most of the animals were smaller than your hand.",
+    "status": "documented",
+    "why": "Marrella grew to 24.5 mm. Even the giant, Anomalocaris, was put at half a metre.",
+    "refs": [
+     "garcia2006",
+     "whittington1985"
+    ],
+    "look": "Scale is the surprise. Draw the scene as a patch a few metres wide, with Marrella as small darts beside one large Anomalocaris.",
+    "together": "same-formation"
+   },
+   {
+    "id": "crowds",
+    "says": "Marrella lived here in great numbers.",
+    "status": "documented",
+    "why": "More than 9,000 were collected by one museum, and it is called the commonest jointed-leg animal in the fauna. A museum page now ranks it second in this quarry.",
+    "refs": [
+     "garcia2006"
+    ],
+    "look": "Loose scatter just above the mud, facing different ways; not a tight shoal.",
+    "together": "same-formation"
+   },
+   {
+    "id": "eggs",
+    "says": "Waptia looked after its eggs.",
+    "status": "documented",
+    "why": "Clusters of eggs lie under the shell in five fossils. This is among the oldest known care for eggs.",
+    "refs": [
+     "caron2016"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "meals",
+    "says": "Ottoia ate many kinds of small animal.",
+    "status": "documented",
+    "why": "The food is still in the gut of some fossils.",
+    "refs": [
+     "vannier2012"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "clean-up",
+    "says": "Dead animals were food too.",
+    "status": "inferred",
+    "why": "Ottoia is found around a dead Sidneyia. Small Hallucigenia are found on a dead comb jelly. Both are read as feeding, though washing together is possible.",
+    "refs": [
+     "vannier2012"
+    ],
+    "look": "One faint, pale, soft shape on the mud with a few tiny Hallucigenia on it. Calm, not gory.",
+    "together": "same-formation"
+   },
+   {
+    "id": "moult",
+    "says": "Marrella and other jointed animals grew by shedding their skins.",
+    "status": "documented",
+    "why": "One fossil Marrella was caught halfway out of its old skin.",
+    "refs": [
+     "garcia2004"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A quiet spell. Marrella dart over the dark mats, and an Ottoia pushes its snout out of the mud. A Waptia passes with eggs under her shell. The shadow of an Anomalocaris slides across them all. Beyond the wall’s foot, a brown cloud is starting to roll.",
+    "status": "imagined",
+    "why": "No fossil records this exact meeting. The eggs, the meals, the mats and the mud flows are real. Where each animal is, and the timing, are guesses.",
+    "refs": [
+     "caron2006",
+     "gabbott2008",
+     "caron2016",
+     "vannier2012",
+     "bicknell2023"
+    ],
+    "look": "Anomalocaris is the largest shape and casts a soft shadow, which shows it is above the floor."
+   }
+  ],
+  "discovery": [
+   {
+    "id": "walcott-1909",
+    "says": "In 1909 Charles Walcott found the quarry. About 250,000 fossils have been collected since.",
+    "status": "documented",
+    "why": "The 2023 review gives the date and the count.",
+    "refs": [
+     "anderson2023"
+    ]
+   },
+   {
+    "id": "five-eyes-1975",
+    "says": "In 1975 Harry Whittington showed that Opabinia had five eyes and a trunk.",
+    "status": "documented",
+    "why": "He studied ten nearly complete specimens.",
+    "refs": [
+     "whittington1975o"
+    ]
+   },
+   {
+    "id": "two-in-one-1985",
+    "says": "In 1985 separate fossils, an arm and a round mouth once called a jellyfish, turned out to be parts of the same kind of animal.",
+    "status": "documented",
+    "why": "The round mouth had its own name, Peytoia. More work since has split the animals again: Peytoia and Anomalocaris are now thought to be two.",
+    "refs": [
+     "whittington1985",
+     "daley2014"
+    ]
+   },
+   {
+    "id": "head-2015",
+    "says": "In 2015 scientists found the true head of Hallucigenia, with eyes and a ring of teeth.",
+    "status": "documented",
+    "why": "The paper is about the head and the mouth parts. Detail read from the title and general reports, not the full text.",
+    "refs": [
+     "smith2015h"
+    ]
+   },
+   {
+    "id": "flume-2021",
+    "says": "In 2021 scientists sent worms round a water tank with mud to see how far a flow could carry them.",
+    "status": "documented",
+    "why": "The worms stood up well to a journey as long as tens of kilometres. So some Burgess animals could have come from farther away.",
+    "refs": [
+     "bathenright2021"
+    ]
+   }
+  ]
+ }
+}

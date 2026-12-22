@@ -1,0 +1,270 @@
+{
+ "id": "mistakenpoint",
+ "name": "Mistaken Point",
+ "where": "Newfoundland, Canada",
+ "at": [
+  46.63,
+  -53.17
+ ],
+ "t": 565,
+ "from": 566,
+ "to": 564,
+ "when": "about 565 million years ago",
+ "blurb": "A dark, deep sea floor covered in small, soft, frond-shaped living things. Volcanic ash buried them where they stood.",
+ "setting": "The foot of an underwater slope, below the reach of sunlight and storm waves. A slow current ran along it.",
+ "rock": "Thin layers of fine mud from flows down the slope, with volcanic ash between them.",
+ "plants": "None. It was too dark. A thin skin of microbes covered the mud.",
+ "know": "One layer of ash kept a whole piece of sea floor in place. About 30 living things stood in each square metre, and half were flat spindles called Fractofusus. Most were smaller than your hand.",
+ "debate": "What were they? They were not plants. The branching ones may be very early animals, but most are not known for certain to be animals at all. How they fed is argued over too.",
+ "cast": [
+  {
+   "name": "Fractofusus",
+   "zone": "sand",
+   "len": 0.09,
+   "sz": {
+    "k": "range",
+    "a": 0.02,
+    "b": 0.4,
+    "m": "length"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "darroch2013",
+    "text": "1,060 measured on this surface: middle one 8.7 cm, nine in ten under about 15 cm, longest 40 cm"
+   },
+   "note": "a low spindle, pointed at both ends, and the commonest thing here",
+   "height_m": {
+    "typical": 0.012,
+    "text": "height above the mud used in the flow model, not measured"
+   },
+   "per_m2": {
+    "mean": 14.9,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Published spatial study: small ones cluster round middling ones, and those round the largest. The authors read this as runners, with new clusters begun by young carried in the water.",
+   "laid": {
+    "way": "measured, result not read; draw at mixed angles",
+    "ref": null
+   }
+  },
+  {
+   "name": "Bradgatia",
+   "zone": "sand",
+   "len": 0.065,
+   "sz": {
+    "k": "range",
+    "a": 0.03,
+    "b": 0.11,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "gutarra2024",
+    "text": "modelled heights for this surface: middle one about 6 cm, tallest about 11 cm"
+   },
+   "note": "a stemless bush of fronds, a bit like a lettuce",
+   "height_m": {
+    "typical": 0.064,
+    "max": 0.11
+   },
+   "per_m2": {
+    "mean": 2.0,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Not found. The paper that mapped it was read in abstract only, and the abstract does not say how this kind was spaced among its own.",
+   "laid": {
+    "way": "two directions",
+    "ref": "vixseboxse2021"
+   }
+  },
+  {
+   "name": "Charniodiscus procerus",
+   "zone": "sand",
+   "len": 0.08,
+   "sz": {
+    "k": "range",
+    "a": 0.02,
+    "b": 0.29,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "gutarra2024",
+    "text": "modelled heights for this surface: middle one 4 cm, nine in ten under about 8 cm, tallest about 29 cm; stem a little over half"
+   },
+   "note": "a leaf-shaped frond on a long stem",
+   "height_m": {
+    "typical": 0.04,
+    "p90": 0.084,
+    "max": 0.29
+   },
+   "per_m2": {
+    "mean": 6.4,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Not found for its own kind. It was mapped as part of Charniodiscus, which tended to share the same patches of sea floor as Plumeropriscum.",
+   "laid": {
+    "way": "one direction",
+    "ref": "vixseboxse2021"
+   }
+  },
+  {
+   "name": "Charniodiscus spinosus",
+   "zone": "sand",
+   "len": 0.04,
+   "sz": {
+    "k": "range",
+    "a": 0.02,
+    "b": 0.1,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "gutarra2024",
+    "text": "modelled heights for this surface: middle one about 3 cm, tallest about 10 cm"
+   },
+   "note": "a smaller cousin of the tall frond",
+   "height_m": {
+    "typical": 0.029,
+    "p90": 0.058,
+    "max": 0.1
+   },
+   "per_m2": {
+    "mean": 2.3,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Not found for its own kind; see Charniodiscus procerus.",
+   "laid": {
+    "way": "one direction",
+    "ref": "vixseboxse2021"
+   }
+  },
+  {
+   "name": "Beothukis",
+   "zone": "sand",
+   "len": 0.08,
+   "sz": {
+    "k": "range",
+    "a": 0.03,
+    "b": 0.21,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "darroch2013",
+    "text": "74 measured on this surface: middle one 8 cm, tallest 21 cm"
+   },
+   "note": "a single paddle-shaped frond",
+   "height_m": {
+    "typical": 0.08,
+    "max": 0.212
+   },
+   "per_m2": {
+    "mean": 0.8,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Not found. The paper that mapped it was read in abstract only, and the abstract does not say how this kind was spaced among its own.",
+   "laid": {
+    "way": "one direction",
+    "ref": "vixseboxse2021"
+   }
+  },
+  {
+   "name": "Primocandelabrum",
+   "zone": "sand",
+   "len": 0.03,
+   "sz": {
+    "k": "range",
+    "a": 0.02,
+    "b": 0.09,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "gutarra2024",
+    "text": "modelled heights for this surface: middle one about 2 cm, tallest about 9 cm"
+   },
+   "note": "a small stemmed frond that opened out at the top",
+   "height_m": {
+    "typical": 0.023,
+    "max": 0.088
+   },
+   "per_m2": {
+    "mean": 3.2,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Not found. The paper that mapped it was read in abstract only, and the abstract does not say how this kind was spaced among its own.",
+   "laid": {
+    "way": "one direction",
+    "ref": "vixseboxse2021"
+   }
+  },
+  {
+   "name": "Plumeropriscum",
+   "zone": "sand",
+   "len": 0.035,
+   "sz": {
+    "k": "range",
+    "a": 0.02,
+    "b": 0.09,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "gutarra2024",
+    "text": "modelled heights for this surface: middle one about 3 cm, tallest about 9 cm"
+   },
+   "note": "a tiny mop on a stem",
+   "height_m": {
+    "typical": 0.033,
+    "max": 0.088
+   },
+   "per_m2": {
+    "mean": 0.9,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Not found among its own kind. It shared patches with Charniodiscus and with Fractofusus.",
+   "laid": {
+    "way": "one direction",
+    "ref": "vixseboxse2021"
+   }
+  },
+  {
+   "name": "Thectardis",
+   "zone": "sand",
+   "len": 0.08,
+   "sz": {
+    "k": "upto",
+    "a": 0.15,
+    "m": "height"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "clapham2004",
+    "text": "over 15 cm at most; 137 from a much older surface nearby have a middle height of 8 cm (darroch2013)"
+   },
+   "note": "a plain cone, perhaps standing on its point",
+   "height_m": {
+    "typical": 0.08,
+    "max": 0.157
+   },
+   "per_m2": {
+    "mean": 0.3,
+    "ref": "gutarra2024",
+    "text": "Modelled from the mapped fossils: average of 25 one-metre squares in the paper’s Zenodo dataset"
+   },
+   "lives_why": "Inferred. Of the commoner kinds it was the only one whose position had no link to any other kind. The abstract does not say how far apart they stood.",
+   "laid": {
+    "way": "two directions",
+    "ref": "vixseboxse2021"
+   }
+  }
+ ]
+}

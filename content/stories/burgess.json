@@ -1,0 +1,219 @@
+{
+ "site": "burgess",
+ "about": "The Burgess Shale as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 506,
+ "to": 505,
+ "lead": [
+  {
+   "name": "Anomalocaris",
+   "did": "Chased soft prey through open water",
+   "status": "inferred",
+   "refs": [
+    "bicknell2023",
+    "whittington1985",
+    "daley2014"
+   ],
+   "why": "Computer models show its arms were built for speed and for soft prey, not for cracking trilobites. No fossil meal was read. It is rare in this quarry. Most good bodies come from the Raymond Quarry just above."
+  },
+  {
+   "name": "Opabinia",
+   "did": "Had five eyes and a clawed trunk",
+   "status": "documented",
+   "refs": [
+    "whittington1975o"
+   ],
+   "why": "Ten nearly complete fossils show the eyes and the trunk. How it fed is worked out from its shape. It is very rare here: a museum page gives 42 known specimens."
+  },
+  {
+   "name": "Marrella",
+   "did": "Rowed along with paddle limbs",
+   "status": "documented",
+   "refs": [
+    "garcia2006"
+   ],
+   "why": "Its second pair of feelers was flat and fringed, which is read as a pair of paddles. Being together in numbers is documented. Swimming in a group is inferred."
+  },
+  {
+   "name": "Waptia",
+   "did": "Carried eggs under its shell",
+   "status": "documented",
+   "refs": [
+    "caron2016",
+    "vannier2018"
+   ],
+   "why": "Five of 1,845 fossils studied have clusters of eggs under the shell, probably up to 24 in all. All came from this quarry. Being a mother is assumed, since the sex of the fossils is not known."
+  },
+  {
+   "name": "Pikaia",
+   "did": "Swam by bending its flat body",
+   "status": "inferred",
+   "refs": [
+    "conwaymorris2012",
+    "mussini2024"
+   ],
+   "why": "Its body has about 100 zigzag muscle blocks, like those of a fish. Its place near our family is widely accepted, but how its inside is arranged is still argued over."
+  }
+ ],
+ "web": {
+  "title": "The Burgess Shale",
+  "where": "British Columbia, about 505 million years ago",
+  "also": {
+   "Dead animals": "What sank to the mud, of any kind.",
+   "Hyoliths and lampshells": "Small animals with shells. Several kinds.",
+   "Soft swimming animals": "Small swimmers in general, not one kind."
+  },
+  "note": "Ottoia’s meals are fossils. Other lines are worked out from bodies and models.",
+  "refs": [
+   "bicknell2023",
+   "caron2006",
+   "conwaymorris1985",
+   "obrien2015",
+   "vannier2012",
+   "vannier2018"
+  ],
+  "nodes": {
+   "mat": [
+    "Microbe mats and other small life",
+    "🦠",
+    0
+   ],
+   "bit": [
+    "Small bits in the water",
+    "💧",
+    0
+   ],
+   "dead": [
+    "Dead animals",
+    "🦴",
+    1
+   ],
+   "hyo": [
+    "Hyoliths and lampshells",
+    "🐚",
+    1
+   ],
+   "soft": [
+    "Soft swimming animals",
+    "🦐",
+    1
+   ],
+   "wiw": [
+    "Wiwaxia",
+    "🛡️",
+    1,
+    "Wiwaxia"
+   ],
+   "vau": [
+    "Vauxia, a sponge",
+    "🧽",
+    1,
+    "Vauxia"
+   ],
+   "wap": [
+    "Waptia",
+    "🦐",
+    2,
+    "Waptia"
+   ],
+   "ott": [
+    "Ottoia, a worm",
+    "🪱",
+    2,
+    "Ottoia"
+   ],
+   "ano": [
+    "Anomalocaris",
+    "🦐",
+    3,
+    "Anomalocaris"
+   ],
+   "x1": [
+    "Opabinia",
+    "🦐",
+    2
+   ],
+   "x2": [
+    "Marrella",
+    "🦐",
+    1
+   ],
+   "x3": [
+    "Hallucigenia",
+    "🪱",
+    1
+   ],
+   "x5": [
+    "Pikaia",
+    "🐟",
+    1
+   ],
+   "x7": [
+    "Olenoides",
+    "🪲",
+    2
+   ]
+  },
+  "links": [
+   [
+    "hyo",
+    "ott",
+    "proof",
+    "Their shells are inside its gut."
+   ],
+   [
+    "dead",
+    "ott",
+    "likely",
+    "Several lie around a dead Sidneyia. That looks like scavenging."
+   ],
+   [
+    "soft",
+    "ano",
+    "likely",
+    "Models of its arms suit soft, quick prey. No fossil meal was read."
+   ],
+   [
+    "soft",
+    "wap",
+    "likely",
+    "Its front limbs suit catching small soft prey."
+   ],
+   [
+    "mat",
+    "wiw",
+    "likely",
+    "Thought to feed on food lying on the mud. Mats are one likely source."
+   ],
+   [
+    "bit",
+    "vau",
+    "likely",
+    "As living sponges do."
+   ]
+  ]
+ },
+ "short": "Burgess Shale",
+ "say": "High in the Rocky Mountains of Canada is a piece of ancient sea floor. It once lay in dim water, at the foot of a giant wall under the sea. Rushes of mud buried the animals so fast that even soft parts were kept. Pikaia is a distant relation of everything with a backbone, and that includes you.",
+ "rests": [
+  "wall",
+  "event-mudflow",
+  "small",
+  "meals",
+  "together"
+ ],
+ "tie": {
+  "say": "Some mothers here carried their eggs tucked under the shell.",
+  "how": "The eggs are still there in the rock, with the mothers who carried them.",
+  "status": "documented",
+  "refs": [
+   "caron2016"
+  ]
+ },
+ "heads": {
+  "water": "On the mud and above it"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The old sea floor is now a quarry high on a mountain ridge."
+ }
+}

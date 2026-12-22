@@ -1,0 +1,468 @@
+{
+ "id": "burgess",
+ "site": "burgess",
+ "name": "The Burgess Shale",
+ "where": "Yoho National Park, British Columbia, Canada",
+ "when": "about 505 million years ago",
+ "t": 505,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Anomalocaris",
+   "plan": "anomalocaris",
+   "len_m": 0.4,
+   "zone": "water",
+   "home": [
+    2,
+    4
+   ],
+   "start": 0.12,
+   "says": "The giant of this sea, though no longer than your arm. It swam with flaps down its sides.",
+   "tone": "#b0603e",
+   "deep": 0.05,
+   "roam": [
+    20,
+    11,
+    64
+   ]
+  },
+  {
+   "name": "Opabinia",
+   "plan": "opabinia",
+   "len_m": 0.06,
+   "zone": "water",
+   "home": [
+    -8,
+    -6
+   ],
+   "start": 0.6,
+   "says": "It had five eyes and a bendy trunk with a spiny claw at the end.",
+   "tone": "#a08a58",
+   "roam": [
+    7,
+    4,
+    20
+   ]
+  },
+  {
+   "name": "Marrella",
+   "plan": "marrella",
+   "len_m": 0.02,
+   "zone": "water",
+   "home": [
+    9,
+    -12
+   ],
+   "start": 0.2,
+   "says": "A tiny animal with swept-back horns. It rowed along with paddle-like limbs.",
+   "tone": "#8b77a8",
+   "n": 9,
+   "lives": "shoal",
+   "roam": [
+    9,
+    5,
+    140
+   ],
+   "from": "crowds"
+  },
+  {
+   "name": "Hallucigenia",
+   "plan": "hallucigenia",
+   "len_m": 0.025,
+   "zone": "water",
+   "home": [
+    -3,
+    -26
+   ],
+   "start": 0.2,
+   "says": "A small walker with thin legs and long spines on its back. It took years to work out which end was the head.",
+   "tone": "#b3a47e",
+   "at": [
+    [
+     -3,
+     -26,
+     1,
+     40
+    ],
+    [
+     1,
+     -28,
+     0.9,
+     120
+    ],
+    [
+     -6,
+     -29,
+     0.8,
+     300
+    ]
+   ]
+  },
+  {
+   "name": "Wiwaxia",
+   "plan": "wiwaxia",
+   "len_m": 0.04,
+   "zone": "water",
+   "home": [
+    -13,
+    9
+   ],
+   "start": 0.2,
+   "says": "It crept over the mud in a coat of scales, with two rows of spines standing up.",
+   "tone": "#8fa39c",
+   "at": [
+    [
+     -13,
+     8,
+     1,
+     30
+    ],
+    [
+     11,
+     17,
+     0.9,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Pikaia",
+   "plan": "pikaia",
+   "len_m": 0.04,
+   "zone": "water",
+   "home": [
+    9,
+    14
+   ],
+   "start": 0.4,
+   "says": "A little flat swimmer. It is a distant relation of every animal with a backbone, and that includes you.",
+   "tone": "#c2b09c",
+   "n": 3,
+   "roam": [
+    8,
+    4,
+    70
+   ]
+  },
+  {
+   "name": "Ottoia",
+   "plan": "worm",
+   "len_m": 0.08,
+   "zone": "water",
+   "home": [
+    -15,
+    -16
+   ],
+   "start": 0.2,
+   "says": "A worm that lived in the mud. Its last meals are still inside it.",
+   "tone": "#b8705c",
+   "at": [
+    [
+     -15,
+     -15,
+     1,
+     60
+    ],
+    [
+     17,
+     1,
+     0.8,
+     330
+    ]
+   ]
+  },
+  {
+   "name": "Olenoides",
+   "plan": "trilobite",
+   "len_m": 0.07,
+   "zone": "water",
+   "home": [
+    12,
+    -3
+   ],
+   "start": 0.7,
+   "says": "A trilobite, with a hard ribbed shell. Here even its legs were kept.",
+   "tone": "#86796a",
+   "roam": [
+    3.4,
+    2,
+    30
+   ]
+  },
+  {
+   "name": "Waptia",
+   "plan": "shrimp",
+   "len_m": 0.07,
+   "zone": "water",
+   "home": [
+    -11,
+    20
+   ],
+   "start": 0.3,
+   "says": "It looked like a shrimp. Some mothers carried their eggs tucked under the shell.",
+   "tone": "#c98a5e",
+   "n": 2,
+   "roam": [
+    8,
+    5,
+    10
+   ]
+  },
+  {
+   "name": "Vauxia",
+   "plan": "sponge",
+   "len_m": 0.08,
+   "zone": "water",
+   "home": [
+    15,
+    -19
+   ],
+   "start": 0.2,
+   "says": "An animal that stayed put. This sponge stood on the mud like a tiny branching bush.",
+   "tone": "#c79a5c",
+   "at": [
+    [
+     16,
+     -18,
+     1,
+     0
+    ],
+    [
+     -18,
+     22,
+     1.2,
+     0
+    ],
+    [
+     20,
+     28,
+     0.9,
+     0
+    ],
+    [
+     -19,
+     -27,
+     1.1,
+     0
+    ],
+    [
+     30,
+     -6,
+     1.3,
+     0
+    ],
+    [
+     -32,
+     4,
+     1,
+     0
+    ],
+    [
+     8,
+     36,
+     0.8,
+     0
+    ]
+   ]
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same few layers of mud, not from one known hour. The pool of light is ours: it was dim down there.",
+ "land": "floor",
+ "unit_m": 0.01,
+ "world_m": {
+  "w": 300,
+  "h": 300
+ },
+ "open": {
+  "x": 0,
+  "y": -1,
+  "across_m": 90,
+  "wide_m": 42
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-west",
+  "shadow": 0.8
+ },
+ "ground": [
+  {
+   "id": "mud",
+   "from": "mud",
+   "says": "Soft, fine mud at the foot of a great underwater wall.",
+   "look": "smooth grey mud"
+  },
+  {
+   "id": "mats",
+   "from": "mats",
+   "says": "Dark, thin sheets. They were probably mats of microbes.",
+   "look": "dark, wrinkled films",
+   "surface": "mat",
+   "outline": [
+    [
+     -22,
+     -6
+    ],
+    [
+     -12,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     10,
+     -8
+    ],
+    [
+     2,
+     -18
+    ],
+    [
+     -14,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "mats2",
+   "from": "mats",
+   "says": "Dark, thin sheets. They were probably mats of microbes.",
+   "look": "dark, wrinkled films",
+   "surface": "mat",
+   "outline": [
+    [
+     6,
+     20
+    ],
+    [
+     20,
+     26
+    ],
+    [
+     34,
+     18
+    ],
+    [
+     28,
+     8
+    ],
+    [
+     14,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "blocks",
+   "from": "apron",
+   "says": "Broken rock from the wall.",
+   "look": "a few blocks",
+   "surface": "rock",
+   "outline": [
+    [
+     -60,
+     30
+    ],
+    [
+     -36,
+     40
+    ],
+    [
+     -20,
+     34
+    ],
+    [
+     -15,
+     42
+    ],
+    [
+     -24,
+     60
+    ],
+    [
+     -60,
+     64
+    ]
+   ],
+   "boulders": [
+    [
+     -14,
+     33,
+     5
+    ],
+    [
+     -9,
+     38,
+     3
+    ],
+    [
+     -19,
+     29,
+     3.4
+    ],
+    [
+     24,
+     -24,
+     3
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "fish",
+  "crab",
+  "coral",
+  "seaweed",
+  "sunbeam",
+  "shark"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "the sponges stand still",
+   "each keeps to its own round"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 0,
+  "wide_m": 46
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Quiet mud, far below the waves.",
+   "from": "event-calm",
+   "sun": 0.75,
+   "wind": 0.1
+  },
+  {
+   "at": 40,
+   "say": "Bits of food drift down from the bright water above.",
+   "from": "light",
+   "sun": 1,
+   "wind": 0.2
+  },
+  {
+   "at": 78,
+   "say": "A rush of mud slides along the sea floor.",
+   "from": "event-mudflow",
+   "sun": 0.4,
+   "wind": 0.9,
+   "mist": 1
+  },
+  {
+   "at": 112,
+   "say": "The water clears, slowly. Mud like this kept them for us.",
+   "from": "event-settle",
+   "sun": 0.6,
+   "wind": 0.12,
+   "mist": 0.4
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "smokyhill",
+ "name": "The Kansas Sea",
+ "where": "Western Kansas, USA",
+ "at": [
+  38.8,
+  -101.0
+ ],
+ "t": 84,
+ "from": 85,
+ "to": 82,
+ "when": "about 84 million years ago",
+ "blurb": "Deep, open sea where Kansas is now. A giant sea lizard called Tylosaurus swam here. One was found with a plesiosaur inside it.",
+ "setting": "Open sea at least 150 to 200 metres deep, over flat, very soft mud. No land in sight.",
+ "rock": "Chalk, made mostly from the tiny shells of drifting plankton, with more than 100 thin layers of volcanic ash.",
+ "plants": "No land plants are drawn. The plants of this sea were tiny drifting ones, too small to see.",
+ "know": "One Tylosaurus died with a plesiosaur inside. A shark’s tooth lies against a Pteranodon’s neck. Newborn mosasaurs are found here too.",
+ "debate": "Was the plesiosaur hunted, or already dead? Did the shark catch the Pteranodon, or find it floating? The fossils cannot say.",
+ "cast": [
+  {
+   "name": "Tylosaurus",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 12,
+   "sz": {
+    "k": "about",
+    "a": 12
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a giant sea lizard, the biggest hunter in this scene",
+   "outline": "Tylosaurus"
+  },
+  {
+   "name": "Newborn Clidastes",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "The two babies are separate finds. Nothing shows a brood or a mother beside them.",
+   "len": 0.66,
+   "sz": {
+    "k": "about",
+    "a": 0.66
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "field2015",
+    "text": "a figure caption in the paper gives the newborn as 0.66 m and an adult as 3 m; press reports give about 0.3 m"
+   },
+   "note": "a newborn of a smaller kind of mosasaur",
+   "outline": "Mosasaurus"
+  },
+  {
+   "name": "Short-necked plesiosaur",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 2.5,
+   "sz": {
+    "k": "about",
+    "a": 2.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a four-flippered swimmer, known here as a mosasaur’s meal"
+  },
+  {
+   "name": "Cretoxyrhina",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big, fast shark of the open sea",
+   "outline": "Cretoxyrhina"
+  },
+  {
+   "name": "Xiphactinus",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 4.5,
+   "sz": {
+    "k": "about",
+    "a": 4.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a huge bony fish with fang-like teeth",
+   "outline": "Xiphactinus"
+  },
+  {
+   "name": "Protostega",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 3,
+   "sz": {
+    "k": "about",
+    "a": 3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big sea turtle",
+   "outline": "Archelon"
+  },
+  {
+   "name": "Hesperornis",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 1.5,
+   "sz": {
+    "k": "about",
+    "a": 1.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a swimming bird with teeth",
+   "outline": "Hesperornis"
+  },
+  {
+   "name": "Pteranodon",
+   "zone": "air",
+   "depth": "air",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a flying reptile; its size here is measured across the wings",
+   "outline": "Pteranodon"
+  },
+  {
+   "name": "Ichthyornis",
+   "zone": "air",
+   "depth": "air",
+   "lives_why": "No fossil read here shows a group, so it is drawn alone.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small seabird with teeth",
+   "outline": "Ichthyornis"
+  }
+ ]
+}

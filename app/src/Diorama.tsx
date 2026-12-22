@@ -9,7 +9,7 @@
 // names an animal or a part of the ground and says how sure it is: found in these rocks, worked out from clues, or imagined.
 // Nothing here uses chance: the same clock gives the same picture (the checks fix the clock with __diorama.set).
 import { useEffect, useRef, useState } from 'react';
-import { lay, fit, pose, type Scene, type Cast, type Part, type Status } from './diorama/scene';
+import { lay, fit, pose, inUnits, type Scene, type Cast, type Part, type Status } from './diorama/scene';
 import { mood } from './diorama/weather';
 import { duneAt } from './diorama/lands';
 import { SceneRow } from './GlobeDoor';
@@ -20,7 +20,8 @@ import { sizeText, BASIS_WORDS } from './size';
 import type { CastMember } from './types';
 
 let all: Promise<Scene[]> | null = null;
-export const dioramas = (): Promise<Scene[]> => all ||= fetch('data/dioramas.json').then(r => r.json());
+const sayLen = (m: number) => m < 1 ? Math.max(1, Math.round(m * 100)) + ' cm' : m + ' m';
+export const dioramas = (): Promise<Scene[]> => all ||= fetch('data/dioramas.json').then(r => r.json()).then((l: Scene[]) => l.map(inUnits));
 
 export const SURE: Record<Status, string> = { documented: 'The rocks here show it.', inferred: 'Worked out from clues.', imagined: 'Imagined: nobody saw this moment.' };
 type Picked = { kind: 'animal'; c: Cast } | { kind: 'ground'; p: Part } | null;
@@ -125,29 +126,30 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (the bar: 50 m while it fits, then 20, 10 or 5 m, so it is never wider than about 160 px; its length in pixels is always its metres at the picture's scale)
-  const bar = (() => { const ppm = barPx / BAR_M, m = [50, 20, 10, 5, 2, 1, 0.5, 0.2].find(v => v * ppm <= 160) || 0.2; return { m, px: m * ppm }; })();
+  const unit = scene.unit_m || 1;
+  const bar = (() => { const ppm = barPx / BAR_M, m = [50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01].find(v => v / unit * ppm <= 160) || 0.01, said = m < 1 ? Math.round(m * 100) + ' cm' : m + ' m'; return { m, said, px: m / unit * ppm }; })();
   const byStatus = (s: Status) => scene.ground.filter(g => dec(g.from)?.status === s);
   return <main className={'dio' + (pick || sure ? ' carded' : '')}>
     <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + ', seen from above: ' + scene.caption} />
     <header className="dio-head">
-      <button className="dio-back" onClick={onBack}>‹ The globe</button>
+      <button className="dio-back" onClick={onBack} aria-label="Back to the globe">‹<span> The globe</span></button>
       <p className="dio-eyebrow">From above</p>
       <h1>{scene.name}</h1>
       <p className="dio-sub">{scene.where} · {scene.when}</p>
-      {scene.story && <a className="dio-story" href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>Its story, and all {scene.cast.length} animals →</a>}
+      {scene.story && <a className="dio-story" href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>Its story<span>, and all {scene.cast.length} animals</span> →</a>}
     </header>
     <footer className="dio-foot">
-      <div className="dio-scale" aria-label={'Scale: this bar is ' + bar.m + ' metres. ' + (scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.m} m</span><span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>
+      <div className="dio-scale" aria-label={'Scale: this bar is ' + (bar.m < 1 ? Math.round(bar.m * 100) + ' centimetres' : bar.m + ' metres') + '. ' + (scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.said}</span><span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>
         <span className="dio-zoom"><button onClick={() => zoomRef.current(1 / 1.6)} aria-label="Move further away">−</button><button onClick={() => zoomRef.current(1.6)} aria-label="Come closer">+</button></span></div>
       {landSay && <p className="dio-land" aria-live="off">{landSay}</p>}
       <SceneRow t={scene.t} here={scene.id} />
-      <p className="dio-cap">A sketch drawn in code. The moment is imagined. <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
+      <p className="dio-cap">A sketch in code; the moment is imagined. <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
     </footer>
     {pick && pick.kind === 'animal' && <aside className="dio-card" aria-live="polite">
       <button className="x" aria-label="Close" onClick={() => setPick(null)}>×</button>
       <h2>{pick.c.name}</h2>
       <p>{pick.c.says}</p>
-      <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (pick.c.len_m + ' m')}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
+      <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (sayLen(pick.c.real_m || pick.c.len_m))}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
       {now && <p className="dio-now" aria-live="off"><b>Right now:</b> {now} <span>It chooses for itself, step by step, from who ate whom here. The moment is imagined.</span></p>}
       {pick.c.card && <p className="dio-its"><a href={'#/globe3d/' + scene.t + '?open=life:' + pick.c.card}>Its whole card →</a></p>}
       <p className="dio-how"><Badge s="documented" /> Its fossils are found in these rocks.</p>

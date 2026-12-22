@@ -1,0 +1,193 @@
+{
+ "site": "wadialhitan",
+ "about": "Wadi Al-Hitan as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 38,
+ "to": 36,
+ "lead": [
+  {
+   "name": "Basilosaurus",
+   "did": "Ate young Dorudon and big fish",
+   "status": "documented",
+   "refs": [
+    "voss2019",
+    "fahlke2012",
+    "gingerich1990",
+    "peters2009"
+   ],
+   "why": "One skeleton was found with bones of young Dorudon and a large fish in the belly area. The small legs, with feet, are fossils too. That skeleton comes from the rock just below this level, but Basilosaurus is found in both."
+  },
+  {
+   "name": "Dorudon",
+   "did": "Lost its young to a bigger whale",
+   "status": "documented",
+   "refs": [
+    "fahlke2012",
+    "voss2019",
+    "peters2009"
+   ],
+   "why": "Bite marks on young skulls match the teeth of Basilosaurus, and young Dorudon were in its belly. The pair swimming together is imagined."
+  },
+  {
+   "name": "Eotheroides",
+   "did": "Grazed on plants in shallow water",
+   "status": "inferred",
+   "refs": [
+    "gingerich2023",
+    "clementz2006",
+    "peters2009"
+   ],
+   "why": "Good skeletons are known from this level. Eating sea plants is worked out from the chemistry of early sea cow teeth and from living cousins."
+  },
+  {
+   "name": "Sawfish",
+   "did": "Carried a saw as long as you",
+   "status": "inferred",
+   "refs": [
+    "underwood2011",
+    "gingerich2023"
+   ],
+   "why": "Sawfish saws and teeth are reported from the site. The exact kind was not found in the sources read."
+  },
+  {
+   "name": "Qarmoutus",
+   "did": "Lived in the sea, not a river",
+   "status": "documented",
+   "refs": [
+    "elsayed2017"
+   ],
+   "why": "One skeleton was found at the base of this very rock level. Living near the bottom is a guess from living catfish."
+  }
+ ],
+ "web": {
+  "title": "The sea of whales",
+  "where": "Egypt, about 37 million years ago",
+  "also": {
+   "Dead whales": "A meal, not a kind of animal."
+  },
+  "note": "The meals of Basilosaurus are fossils. The other lines are worked out from teeth, chemistry and living cousins.",
+  "refs": [
+   "clementz2006",
+   "fahlke2012",
+   "ibrahim2025",
+   "voss2019"
+  ],
+  "nodes": {
+   "pla": [
+    "Sea plants",
+    "🌿",
+    0
+   ],
+   "pyc": [
+    "Pycnodus",
+    "🐟",
+    1,
+    "Pycnodus"
+   ],
+   "cow": [
+    "Eotheroides, a sea cow",
+    "🦭",
+    1,
+    "Eotheroides"
+   ],
+   "dor": [
+    "Dorudon",
+    "🐋",
+    2,
+    "Dorudon"
+   ],
+   "dead": [
+    "Dead whales",
+    "🦴",
+    2
+   ],
+   "neg": [
+    "Lemon shark cousin (Negaprion)",
+    "🦈",
+    3,
+    "Lemon shark cousin (Negaprion)"
+   ],
+   "bas": [
+    "Basilosaurus",
+    "🐋",
+    3,
+    "Basilosaurus"
+   ],
+   "x4": [
+    "Otodus",
+    "🦈",
+    3
+   ],
+   "x5": [
+    "Sawfish",
+    "🐟",
+    2
+   ],
+   "x6": [
+    "Qarmoutus",
+    "🐟",
+    2
+   ],
+   "x8": [
+    "Sea turtle",
+    "🐢",
+    1
+   ],
+   "x9": [
+    "Eopelecanus",
+    "🐦",
+    2
+   ]
+  },
+  "links": [
+   [
+    "dor",
+    "bas",
+    "proof",
+    "Bones of young ones in its belly, and its tooth marks on their skulls."
+   ],
+   [
+    "pyc",
+    "bas",
+    "proof",
+    "Fish remains in the belly of one skeleton."
+   ],
+   [
+    "pla",
+    "cow",
+    "likely",
+    "Tooth chemistry of early sea cows points to sea plants."
+   ],
+   [
+    "dead",
+    "neg",
+    "likely",
+    "Shark teeth lie by whale bones. The kinds of shark were not read, so this line is only a guess for this one."
+   ]
+  ]
+ },
+ "short": "Whale Valley",
+ "say": "In the desert of Egypt there is a valley full of whales. Thirty-seven million years ago it was a warm, shallow sea. A giant whale called Basilosaurus hunted here, and it ate the young of a smaller whale. Both still had tiny back legs, with feet and toes, from ancestors that once walked on land.",
+ "rests": [
+  "sand-floor",
+  "whale-eats-whale",
+  "back-legs",
+  "nursery",
+  "together"
+ ],
+ "tie": {
+  "say": "These whales had tiny back legs, with feet and toes.",
+  "how": "The little leg bones were found with the skeletons, lying in the desert sand.",
+  "status": "documented",
+  "refs": [
+   "gingerich1990"
+  ]
+ },
+ "heads": {
+  "water": "In the shallow sea",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The sea is long gone. Whale bones lie on the sand of a dry desert valley."
+ }
+}

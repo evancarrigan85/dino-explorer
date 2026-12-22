@@ -1367,7 +1367,15 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .dio-now { margin: 8px 0 0; } .dio-now span { display: block; font-size: 13px; opacity: .78; }
 .dio-its a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #f3d79c; }
 .panel .sv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-underline-offset: 3px; }
-@media (max-width: 760px) { .dio-head { right: 0; max-width: none; padding-bottom: 30px; background: linear-gradient(180deg, rgba(20, 17, 13, 0.86), rgba(20, 17, 13, 0.72) 62%, rgba(20, 17, 13, 0)); } }   /* (over pale sand, as when it opens on a bank animal, the words had been lost) */
+@media (max-width: 760px) {   /* a phone: the words keep to one thin band at the top and one at the foot, and the land has the rest */
+  .dio-head { right: 0; max-width: none; display: grid; grid-template-columns: 44px 1fr auto; column-gap: 11px; align-items: center; padding: max(10px, env(safe-area-inset-top)) 12px 26px; background: linear-gradient(180deg, rgba(20, 17, 13, 0.8), rgba(20, 17, 13, 0.6) 58%, rgba(20, 17, 13, 0)); }
+  .dio-back { grid-row: 1 / 3; width: 44px; padding: 0 2px 3px 0; border-radius: 50%; font-size: 24px; line-height: 1; } .dio-back span, .dio-eyebrow, .dio-story span { display: none; }
+  .dio-head h1 { margin: 0; font-size: 21px; } .dio-sub { grid-column: 2 / 4; margin: 1px 0 0; font-size: 12.5px; line-height: 1.3; }
+  .dio-story { grid-column: 3; grid-row: 1; margin: -10px 0; font-size: 14px; white-space: nowrap; }
+  .dio-foot { padding: 22px 12px max(8px, env(safe-area-inset-bottom)); gap: 5px; background: linear-gradient(0deg, rgba(20, 17, 13, 0.84), rgba(20, 17, 13, 0.6) 62%, rgba(20, 17, 13, 0)); }
+  .dio-scale { width: 100%; } .dio-zoom { margin-left: auto; } .dio-land { margin: 0 0 3px; font-size: 16px; } .dio-cap { font-size: 12.5px; }
+  .dio .scenes-t { display: none; } .dio .scenes canvas { height: 34px; }
+}
 /* the view from above, alive, is the card's head (DioramaStrip.tsx), the place's name written on its foot */
 .g3-info .ss-pic { position: relative; overflow: hidden; margin: -14px -18px 10px; padding: 12px 18px 72px; border-radius: 14px 14px 0 0; }
 .g3-info .lf-back ~ .ss .ss-pic { margin-top: 8px; border-radius: 0; }   /* (the way back stands above the picture, never under it) */

@@ -15,8 +15,8 @@
  "open": {
   "x": 2,
   "y": -7,
-  "across_m": 74,
-  "wide_m": 50
+  "across_m": 59.2,
+  "wide_m": 40
  },
  "turn_deg": 0,
  "light": {
@@ -514,7 +514,8 @@
     ],
     "coat": "bands",
     "mend": true
-   }
+   },
+   "tone": "#a0643c"
   },
   {
    "name": "Triceratops",
@@ -527,7 +528,7 @@
    ],
    "start": 0.2,
    "says": "A three-horned plant-eater. It is the commonest dinosaur skeleton found here.",
-   "tone": "#a08a66",
+   "tone": "#b08d57",
    "look": {
     "eye": [
      0.175,
@@ -556,7 +557,7 @@
    "n": 5,
    "young": 2,
    "lives": "herd",
-   "tone": "#8d8468",
+   "tone": "#8e9468",
    "from": "edmontosaurus-group",
    "look": {
     "eye": [
@@ -590,7 +591,8 @@
      0.41
     ],
     "coat": "armour"
-   }
+   },
+   "tone": "#9a6b4c"
   },
   {
    "name": "Thescelosaurus",
@@ -610,7 +612,8 @@
      0.08
     ],
     "coat": "bands"
-   }
+   },
+   "tone": "#a98a4e"
   },
   {
    "name": "an ornithomimid",

@@ -1,0 +1,192 @@
+{
+ "site": "smokyhill",
+ "about": "The Kansas Sea as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 85,
+ "to": 82,
+ "lead": [
+  {
+   "name": "Tylosaurus",
+   "did": "Swallowed a plesiosaur",
+   "status": "documented",
+   "refs": [
+    "sternberg1919",
+    "everhart2002"
+   ],
+   "why": "In 1918 a skeleton was dug from this chalk with half-digested plesiosaur bones between its ribs. The report was read as copied out on a specialist’s web page. The meal does not show whether the plesiosaur was hunted or already dead."
+  },
+  {
+   "name": "Short-necked plesiosaur",
+   "did": "Was eaten by a Tylosaurus",
+   "status": "documented",
+   "refs": [
+    "sternberg1919"
+   ],
+   "why": "The bones lay between the ribs of the Tylosaurus, with stones from the plesiosaur’s own stomach. The short-necked kind is a tentative naming."
+  },
+  {
+   "name": "Newborn Clidastes",
+   "did": "Was probably born far out at sea",
+   "status": "documented",
+   "refs": [
+    "field2015"
+   ],
+   "why": "Parts of the skulls of two newborns are known. The paper says they lived in the open sea and were likely born there. No mother was found with them."
+  },
+  {
+   "name": "Cretoxyrhina",
+   "did": "Bit a Pteranodon and ate big fish",
+   "status": "documented",
+   "refs": [
+    "hone2018",
+    "shimada1997"
+   ],
+   "why": "A tooth is wedged against a Pteranodon neck bone. Other fossils from this chalk suggest it ate bony fish, mosasaurs and possibly plesiosaurs. Some of those meals may have been animals already dead."
+  },
+  {
+   "name": "Pteranodon",
+   "did": "Ate fish, and one met a shark",
+   "status": "documented",
+   "refs": [
+    "hone2018"
+   ],
+   "why": "Fish brought back up lie by the throat of one fossil. Another has a shark tooth against its neck. Nobody can tell whether that shark hunted it or found it dead."
+  }
+ ],
+ "web": {
+  "title": "The Kansas sea",
+  "where": "Western Kansas, about 84 million years ago",
+  "also": {
+   "Bony fish": "Fish in general, not one kind.",
+   "Mosasaurs": "Sea lizards in general. The paper does not say which kind."
+  },
+  "note": "The solid links come from fossils: bones inside a body, a tooth against a bone, or fish by a throat. None shows whether the food was hunted or found dead.",
+  "refs": [
+   "hone2018",
+   "shimada1997",
+   "sternberg1919"
+  ],
+  "nodes": {
+   "pla": [
+    "Tiny floating plants and other small life",
+    "🦠",
+    0
+   ],
+   "fis": [
+    "Bony fish",
+    "🐟",
+    1
+   ],
+   "mos": [
+    "Mosasaurs",
+    "🦎",
+    2
+   ],
+   "ple": [
+    "Short-necked plesiosaur",
+    "🦕",
+    2,
+    "Short-necked plesiosaur"
+   ],
+   "pte": [
+    "Pteranodon",
+    "🪁",
+    2,
+    "Pteranodon"
+   ],
+   "tyl": [
+    "Tylosaurus",
+    "🦎",
+    3,
+    "Tylosaurus"
+   ],
+   "cre": [
+    "Cretoxyrhina",
+    "🦈",
+    3,
+    "Cretoxyrhina"
+   ],
+   "x1": [
+    "Newborn Clidastes",
+    "🦎",
+    1
+   ],
+   "x4": [
+    "Xiphactinus",
+    "🐟",
+    2
+   ],
+   "x5": [
+    "Protostega",
+    "🐢",
+    1
+   ],
+   "x6": [
+    "Hesperornis",
+    "🐦",
+    2
+   ],
+   "x8": [
+    "Ichthyornis",
+    "🐦",
+    2
+   ]
+  },
+  "links": [
+   [
+    "ple",
+    "tyl",
+    "proof",
+    "Half-digested plesiosaur bones lay between the ribs of one Tylosaurus."
+   ],
+   [
+    "pte",
+    "cre",
+    "proof",
+    "A shark tooth is wedged against a neck bone. It may have been feeding on a dead one."
+   ],
+   [
+    "fis",
+    "cre",
+    "proof",
+    "Several fossils from this chalk suggest the shark ate bony fish."
+   ],
+   [
+    "mos",
+    "cre",
+    "proof",
+    "Several fossils suggest it fed on mosasaurs. The summary read does not name the kind."
+   ],
+   [
+    "fis",
+    "pte",
+    "proof",
+    "Fish brought back up lie by the throat of one Pteranodon."
+   ]
+  ]
+ },
+ "short": "The Kansas Sea",
+ "say": "Kansas was once under a deep sea. Eighty-four million years ago a giant sea lizard called Tylosaurus swam here. One of them died with a big meal still inside it. Its bones turned to stone in the mud of the sea floor, with the bones of a plesiosaur between its ribs.",
+ "rests": [
+  "inland-sea",
+  "depth",
+  "real-meal",
+  "born-at-sea",
+  "together"
+ ],
+ "tie": {
+  "say": "A Tylosaurus was found with the bones of a plesiosaur inside it.",
+  "how": "The half-digested bones lay between its ribs, with the stones the plesiosaur had swallowed.",
+  "status": "documented",
+  "refs": [
+   "sternberg1919"
+  ]
+ },
+ "heads": {
+  "water": "In the water",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "It is dry land now. Pale chalk cliffs stand on the plains, a very long way from any sea."
+ }
+}

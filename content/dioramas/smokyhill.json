@@ -1,0 +1,269 @@
+{
+ "id": "smokyhill",
+ "site": "smokyhill",
+ "name": "The Kansas Sea",
+ "where": "Western Kansas, USA",
+ "when": "about 84 million years ago",
+ "t": 84,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Tylosaurus",
+   "plan": "mosasaur",
+   "len_m": 12,
+   "zone": "water",
+   "home": [
+    0,
+    0
+   ],
+   "start": 0.93,
+   "says": "A giant sea lizard called a mosasaur. One was found with a plesiosaur inside its ribs.",
+   "tone": "#4e5f5e",
+   "deep": 0,
+   "roam": [
+    15,
+    7,
+    68
+   ]
+  },
+  {
+   "name": "Short-necked plesiosaur",
+   "plan": "plesiosaur",
+   "len_m": 2.5,
+   "zone": "water",
+   "home": [
+    -3,
+    -11
+   ],
+   "start": 0.3,
+   "says": "A swimmer with four flippers. Its bones were found inside a Tylosaurus.",
+   "tone": "#6f7a66",
+   "deep": 0.3,
+   "roam": [
+    9,
+    5,
+    20
+   ]
+  },
+  {
+   "name": "Newborn Clidastes",
+   "plan": "mosasaur",
+   "len_m": 0.66,
+   "zone": "water",
+   "home": [
+    5,
+    -5
+   ],
+   "start": 0.3,
+   "says": "A newborn sea lizard. Two babies like this were found in rock from the open sea.",
+   "tone": "#6f7a5e",
+   "deep": 0,
+   "roam": [
+    2.4,
+    1.4,
+    0
+   ]
+  },
+  {
+   "name": "Cretoxyrhina",
+   "plan": "shark",
+   "len_m": 5,
+   "zone": "water",
+   "home": [
+    -1,
+    13
+   ],
+   "start": 0.45,
+   "says": "A great shark. One left a tooth beside a Pteranodon’s neck bone.",
+   "tone": "#74828e",
+   "deep": 0.5,
+   "roam": [
+    11,
+    6,
+    150
+   ]
+  },
+  {
+   "name": "Xiphactinus",
+   "plan": "big-fish",
+   "len_m": 4.5,
+   "zone": "water",
+   "home": [
+    5,
+    8
+   ],
+   "start": 0.55,
+   "says": "A giant bony fish. Its fossils come from this same chalk.",
+   "tone": "#7c97a0",
+   "deep": 0.35,
+   "n": 3,
+   "roam": [
+    10,
+    5,
+    100
+   ]
+  },
+  {
+   "name": "Protostega",
+   "plan": "sea-turtle",
+   "len_m": 3,
+   "zone": "water",
+   "home": [
+    -6,
+    -3
+   ],
+   "start": 0.4,
+   "says": "A sea turtle far bigger than any person.",
+   "tone": "#77704a",
+   "deep": 0.12,
+   "roam": [
+    5,
+    3,
+    80
+   ]
+  },
+  {
+   "name": "Hesperornis",
+   "plan": "diver",
+   "len_m": 1.5,
+   "zone": "water",
+   "home": [
+    6,
+    9
+   ],
+   "start": 0.2,
+   "says": "A big swimming bird. The first one named was found by the Smoky Hill River.",
+   "tone": "#565a5e",
+   "deep": 0,
+   "n": 3,
+   "roam": [
+    5,
+    3,
+    40
+   ]
+  },
+  {
+   "name": "Pteranodon",
+   "plan": "pterosaur",
+   "len_m": 5,
+   "zone": "air",
+   "home": [
+    0,
+    4
+   ],
+   "start": 0.02,
+   "says": "A flying reptile, not a bird. One was found with fish still by its throat.",
+   "roam": [
+    13,
+    8,
+    60
+   ]
+  },
+  {
+   "name": "Ichthyornis",
+   "plan": "seabird",
+   "len_m": 0.6,
+   "zone": "air",
+   "home": [
+    4,
+    4
+   ],
+   "start": 0.6,
+   "says": "A small seabird with a beak tip and real teeth.",
+   "roam": [
+    11,
+    7,
+    110
+   ]
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same chalk, not from one known day.",
+ "land": "sea",
+ "world_m": {
+  "w": 320,
+  "h": 320
+ },
+ "open": {
+  "x": 0,
+  "y": -1,
+  "across_m": 52,
+  "wide_m": 23
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-west",
+  "shadow": 0.4
+ },
+ "ground": [
+  {
+   "id": "sea",
+   "from": "open-sea",
+   "says": "Open sea, with no land in sight and no bottom to be seen.",
+   "look": "deep blue water to every edge"
+  },
+  {
+   "id": "pale",
+   "from": "event-bloom",
+   "says": "Paler water, where tiny floating life is thick.",
+   "look": "broad milky turquoise patches"
+  }
+ ],
+ "never": [
+  "land",
+  "beach",
+  "seaweed",
+  "ship",
+  "whale",
+  "ice",
+  "coral",
+  "people"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "each kind is shown alone unless a fossil shows company",
+   "those that breathe air come to the top"
+  ]
+ },
+ "card": {
+  "x": 1,
+  "y": -1,
+  "wide_m": 30
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Long swells roll in. There is no land to break them.",
+   "from": "event-swell",
+   "sun": 1,
+   "wind": 0.42
+  },
+  {
+   "at": 38,
+   "say": "The wind drops. Now you can see down into the blue.",
+   "from": "event-calm",
+   "sun": 0.95,
+   "wind": 0.08
+  },
+  {
+   "at": 74,
+   "say": "Bigger waves arrive from a far-off storm.",
+   "from": "event-swell",
+   "sun": 0.4,
+   "wind": 1,
+   "cloud": 0.7
+  },
+  {
+   "at": 112,
+   "say": "The clouds part. Low light catches every wave.",
+   "from": "light",
+   "sun": 0.45,
+   "wind": 0.45,
+   "cloud": 0.25
+  }
+ ]
+}
