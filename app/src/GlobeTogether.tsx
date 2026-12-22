@@ -110,7 +110,7 @@ export function Meals({ x, webs, all, onPick, onWeb, help }: { x: Life; webs: We
 // to its eater, solid where evidence was found, dashed where it is worked out. Positions are a function of the web and of how wide the browser
 // draws its names (measured, as the timeline bar measures its chapters: a wider font takes more lines, so a row is as tall as its names need):
 // a level with more than three takes two rows, so every name has room; the picture is as tall as its rows need.
-const DW = 340, DISC = 15, HEAD = 34, LINE = 15, CH = 7.4, PER = 3, GAP = 16, NAME_FONT = '12px system-ui, sans-serif', PLATE = 8;
+const DW = 340, DISC = 15, HEAD = 27, LINE = 15, CH = 7.4, PER = 3, GAP = 16, NAME_FONT = '12px system-ui, sans-serif', PLATE = 8;
 let ruler: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 /** how wide the browser draws a word of a name, in px (a wide guess where there is no canvas) */
@@ -130,7 +130,7 @@ export function place(web: Web): Lay {
     const roomFor = (r: number) => cut(r).every(row => row.every(n => n.n.split(' ').every(q => textW(q) * 1.03 + PLATE <= DW / row.length - 6)));
     let nr = all.length <= PER ? 1 : 2; while (nr < all.length && !roomFor(nr)) nr++; const rows = cut(nr); y += HEAD;
     rows.forEach((row, ri) => { const slot = DW / row.length, even = rows.length === 2 && rows[0].length === rows[1].length, long = Math.max(...row.flatMap(n => n.n.split(' ').map(q => textW(q) * 1.03 + PLATE))), shift = even ? Math.max(0, Math.min(20, (slot - 6 - long) / 2)) * (ri ? 1 : -1) : 0, w = slot - 6 - Math.abs(shift) * 2;
-      const lines = Math.max(...row.map(n => linesOf(n.n, w)));
+      const lines = Math.max(...row.map(n => linesOf(n.n, w * 0.88)));
       row.forEach((n, i) => { pos[n.k] = { x: slot * (i + 0.5) + shift, y: y + lines * LINE + 3 + DISC, w }; });
       y += lines * LINE + 3 + DISC * 2 + GAP; });
     bands.push({ tier, top, h: y - top }); }
