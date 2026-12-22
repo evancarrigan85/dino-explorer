@@ -1,0 +1,253 @@
+{
+ "site": "pisco",
+ "about": "The megalodon sea as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 9.5,
+ "to": 8.6,
+ "lead": [
+  {
+   "name": "Megalodon",
+   "did": "Hunted, or found, small whales",
+   "status": "inferred",
+   "refs": [
+    "collareta2017"
+   ],
+   "why": "Bite marks on small whales and a seal from another place in Peru fit its teeth. The marks can’t say if the animal was already dead."
+  },
+  {
+   "name": "Livyatan",
+   "did": "Hunted big animals with giant teeth",
+   "status": "inferred",
+   "refs": [
+    "lambert2010p",
+    "lambert2016"
+   ],
+   "why": "Its teeth are more than 36 cm long, in both jaws. No meal of its own has been found."
+  },
+  {
+   "name": "Messapicetus",
+   "did": "Ate fish like sardines",
+   "status": "documented",
+   "refs": [
+    "lambert2015zip"
+   ],
+   "why": "One was found here with 40 to 60 fish round its head and chest."
+  },
+  {
+   "name": "Small baleen whale",
+   "did": "Ate sardines",
+   "status": "documented",
+   "refs": [
+    "collareta2015"
+   ],
+   "why": "One was found here with fish remains where its stomach had been."
+  },
+  {
+   "name": "Peruvian booby",
+   "did": "Dived into the sea for fish",
+   "status": "inferred",
+   "refs": [
+    "stucchi2016"
+   ],
+   "why": "Boobies dive today, and the bones of one kind found here suggest it did too."
+  }
+ ],
+ "web": {
+  "title": "The megalodon sea",
+  "where": "Peru, about 9 million years ago",
+  "also": {
+   "Shelled animals": "Clams, snails and crabs in general, not one kind."
+  },
+  "note": "Two meals here are real fossils: the fish with the beaked whale, and the fish inside the small baleen whale. The other lines are worked out from teeth, jaws, bite marks and living relatives.",
+  "refs": [
+   "lambert2015zip",
+   "collareta2015",
+   "collareta2017",
+   "bosio2021"
+  ],
+  "nodes": {
+   "pla": [
+    "Tiny floating plants and other small life",
+    "🦠",
+    0
+   ],
+   "she": [
+    "Shelled animals",
+    "🦀",
+    1
+   ],
+   "sar": [
+    "Sardines",
+    "🐟",
+    1,
+    "Sardines"
+   ],
+   "boo": [
+    "Peruvian booby",
+    "🐦",
+    2,
+    "Peruvian booby"
+   ],
+   "dol": [
+    "Brachydelphis",
+    "🐬",
+    2,
+    "Brachydelphis"
+   ],
+   "sea": [
+    "Early seal",
+    "🦭",
+    2,
+    "Early seal"
+   ],
+   "tur": [
+    "Pacifichelys",
+    "🐢",
+    2,
+    "Pacifichelys"
+   ],
+   "mes": [
+    "Messapicetus",
+    "🐋",
+    2,
+    "Messapicetus"
+   ],
+   "bal": [
+    "Small baleen whale",
+    "🐋",
+    2,
+    "Small baleen whale"
+   ],
+   "spe": [
+    "Small sperm whale",
+    "🐋",
+    3,
+    "Small sperm whale"
+   ],
+   "mak": [
+    "Broad-toothed mako",
+    "🦈",
+    3,
+    "Broad-toothed mako"
+   ],
+   "liv": [
+    "Livyatan",
+    "🐋",
+    3,
+    "Livyatan"
+   ],
+   "meg": [
+    "Megalodon",
+    "🦈",
+    3,
+    "Megalodon"
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "sar",
+    "likely",
+    "Sardines live on tiny floating life today."
+   ],
+   [
+    "sar",
+    "mes",
+    "proof",
+    "Found here with 40 to 60 fish round its head and chest."
+   ],
+   [
+    "sar",
+    "bal",
+    "proof",
+    "Found here with fish where its stomach had been."
+   ],
+   [
+    "sar",
+    "boo",
+    "likely",
+    "Boobies dive for fish like these today."
+   ],
+   [
+    "sar",
+    "dol",
+    "likely",
+    "Its nearest living relatives eat small fish."
+   ],
+   [
+    "sar",
+    "sea",
+    "likely",
+    "Most seals eat fish."
+   ],
+   [
+    "she",
+    "tur",
+    "likely",
+    "Its wide jaws were made for crushing."
+   ],
+   [
+    "sar",
+    "spe",
+    "likely",
+    "It had strong teeth in both jaws. Fish is a guess."
+   ],
+   [
+    "dol",
+    "mak",
+    "likely",
+    "A small dolphin from this hill has cuts on its ribs from smooth-edged teeth, like this shark’s."
+   ],
+   [
+    "bal",
+    "meg",
+    "likely",
+    "Small baleen whales from another place in Peru have bite marks that fit it."
+   ],
+   [
+    "sea",
+    "meg",
+    "likely",
+    "A seal bone from that other place has them too."
+   ],
+   [
+    "bal",
+    "liv",
+    "likely",
+    "The people who named it think it hunted whales this size."
+   ],
+   [
+    "mes",
+    "liv",
+    "likely",
+    "It was the right size, but no bitten one has been found."
+   ]
+  ]
+ },
+ "short": "Megalodon",
+ "say": "This desert was a sea once. Nine million years ago, megalodon hunted here, a shark longer than a bus. So did Livyatan, a whale with teeth longer than your forearm. Smaller whales chased sardines. When one died, it sank into soft mud, and stone grew round its bones. The wind is still uncovering them today.",
+ "rests": [
+  "today",
+  "two-giants",
+  "last-meal",
+  "stone-whale",
+  "age",
+  "together"
+ ],
+ "tie": {
+  "say": "Sardines still swim off Peru today, and people there still fish for them.",
+  "how": "The fish with the whale are close to living sardines. The sea off Peru is one of the richest for fish in the world.",
+  "status": "documented",
+  "refs": [
+   "lambert2015zip",
+   "collareta2021"
+  ]
+ },
+ "heads": {
+  "water": "In the water",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "It is a desert now. The wind blows the soft rock away and leaves the whales showing."
+ }
+}

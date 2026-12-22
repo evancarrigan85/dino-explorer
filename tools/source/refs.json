@@ -20615,5 +20615,411 @@
 ],
 "first": "",
 "title_expected": "New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco"
+},
+"bosio2020": {
+"doi": "10.1127/nos/2019/0525",
+"title": "Tephrochronology and chronostratigraphy of the Miocene Chilcatay and Pisco formations (East Pisco Basin, Peru)",
+"journal": "Newsletters on Stratigraphy",
+"year": 2020,
+"authors": [
+"Bosio",
+"Malinverno",
+"Villa",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Tephrochronology and chronostratigraphy of the Miocene Chilcatay and Pisco formations (East Pisco Basin, Peru)"
+},
+"bosio2021panopea": {
+"doi": "10.5852/cr-palevol2021v20a8",
+"title": "Taphonomy of a Panopea Ménard de la Groye, 1807 shell bed from the Pisco Formation (Miocene, Peru)",
+"journal": "Comptes Rendus Palevol",
+"year": 2021,
+"authors": [
+"BOSIO",
+"BRACCHI",
+"MALINVERNO",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Taphonomy of a Panopea Ménard de la Groye, 1807 shell bed from the Pisco Formation (Miocene, Peru)"
+},
+"dicelma2016": {
+"doi": "10.1080/17445647.2015.1047906",
+"title": "Stratigraphic framework of the late Miocene to Pliocene Pisco Formation at Cerro Colorado (Ica Desert, Peru)",
+"journal": "Journal of Maps",
+"year": 2016,
+"authors": [
+"Di Celma",
+"Malinverno",
+"Gariboldi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Stratigraphic framework of the late Miocene to Pliocene Pisco Formation at Cerro Colorado (Ica Desert, Peru)"
+},
+"collareta2021": {
+"doi": "10.3390/jmse9111188",
+"title": "Vertebrate Palaeoecology of the Pisco Formation (Miocene, Peru): Glimpses into the Ancient Humboldt Current Ecosystem",
+"journal": "Journal of Marine Science and Engineering",
+"year": 2021,
+"authors": [
+"Collareta",
+"Lambert",
+"Marx",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Vertebrate Palaeoecology of the Pisco Formation (Miocene, Peru): Glimpses into the Ancient Humboldt Current Ecosystem"
+},
+"gariboldi2015": {
+"doi": "10.1016/j.palaeo.2015.07.047",
+"title": "The dolomite nodules enclosing fossil marine vertebrates in the East Pisco Basin, Peru: Field and petrographic insights into the Lagerstätte formation",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2015,
+"authors": [
+"Gariboldi",
+"Gioncada",
+"Bosio",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "The dolomite nodules enclosing fossil marine vertebrates in the East Pisco Basin, Peru: Field and petrographic insights into the Lagerstätte formation"
+},
+"bosio2021": {
+"doi": "10.1371/journal.pone.0254395",
+"title": "Taphonomy of marine vertebrates of the Pisco Formation (Miocene, Peru): Insights into the origin of an outstanding Fossil-Lagerstätte",
+"journal": "PLOS ONE",
+"year": 2021,
+"authors": [
+"Bosio",
+"Collareta",
+"Di Celma",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Taphonomy of marine vertebrates of the Pisco Formation (Miocene, Peru): Insights into the origin of an outstanding Fossil-Lagerstätte"
+},
+"shimada2025": {
+"doi": "10.26879/1502",
+"title": "Reassessment of the possible size, form, weight, cruising speed, and growth parameters of the extinct megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), and new evolutionary insights into its gigantism, life history strategies, ecology, and extinction",
+"journal": "Palaeontologia Electronica",
+"year": 2025,
+"authors": [
+"Shimada",
+"Motani",
+"Wood",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Reassessment of the possible size, form, weight, cruising speed, and growth parameters of the extinct megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), and new evolutionary insights into its gigantism, life history strategies, ecology, and extinction"
+},
+"cooper2022p": {
+"doi": "10.1126/sciadv.abm9424",
+"title": "The extinct shark Otodus megalodon was a transoceanic superpredator: Inferences from 3D modeling",
+"journal": "Science Advances",
+"year": 2022,
+"authors": [
+"Cooper",
+"Hutchinson",
+"Bernvi",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "The extinct shark Otodus megalodon was a transoceanic superpredator: Inferences from 3D modeling"
+},
+"perez2021": {
+"doi": "10.26879/1140",
+"title": "Body length estimation of Neogene macrophagous lamniform sharks (Carcharodon and Otodus) derived from associated fossil dentitions",
+"journal": "Palaeontologia Electronica",
+"year": 2021,
+"authors": [
+"Perez",
+"Leder",
+"Badaut"
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Body length estimation of Neogene macrophagous lamniform sharks (Carcharodon and Otodus) derived from associated fossil dentitions"
+},
+"collareta2017": {
+"doi": "10.1016/j.palaeo.2017.01.001",
+"title": "Did the giant extinct shark Carcharocles megalodon target small prey? Bite marks on marine mammal remains from the late Miocene of Peru",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2017,
+"authors": [
+"Collareta",
+"Lambert",
+"Landini",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Did the giant extinct shark Carcharocles megalodon target small prey? Bite marks on marine mammal remains from the late Miocene of Peru"
+},
+"stucchi2016": {
+"doi": "10.4202/app.00170.2015",
+"title": "New Miocene sulid birds from Peru and considerations on their Neogene fossil record in the Eastern Pacific Ocean",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2015,
+"authors": [
+"Stucchi",
+"Varas-Malca",
+"Urbina-Schmitt"
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "New Miocene sulid birds from Peru and considerations on their Neogene fossil record in the Eastern Pacific Ocean"
+},
+"lambert2010p": {
+"doi": "10.1038/nature09067",
+"title": "The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru",
+"journal": "Nature",
+"year": 2010,
+"authors": [
+"Lambert",
+"Bianucci",
+"Post",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru"
+},
+"lambert2016": {
+"doi": "10.1111/zoj.12456",
+"title": "Macroraptorial sperm whales (Cetacea, Odontoceti, Physeteroidea) from the Miocene of Peru",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2016,
+"authors": [
+"Lambert",
+"Bianucci",
+"De Muizon"
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Macroraptorial sperm whales (Cetacea, Odontoceti, Physeteroidea) from the Miocene of Peru"
+},
+"lambert2015zip": {
+"doi": "10.1098/rspb.2015.1530",
+"title": "No deep diving: evidence of predation on epipelagic fish for a stem beaked whale from the Late Miocene of Peru",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2015,
+"authors": [
+"Lambert",
+"Collareta",
+"Landini",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "No deep diving: evidence of predation on epipelagic fish for a stem beaked whale from the Late Miocene of Peru"
+},
+"bianucci2010": {
+"doi": "10.1111/j.1475-4983.2010.00995.x",
+"title": "High concentration of long-snouted beaked whales (genus Messapicetus) from the Miocene of Peru",
+"journal": "Palaeontology",
+"year": 2010,
+"authors": [
+"BIANUCCI",
+"LAMBERT",
+"POST"
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "High concentration of long-snouted beaked whales (genus Messapicetus) from the Miocene of Peru"
+},
+"ramassamy2018": {
+"doi": "10.5194/fr-21-11-2018",
+"title": "Description of the skeleton of the fossil beaked whale &amp;lt;i&amp;gt;Messapicetus gregarius&amp;lt;/i&amp;gt;: searching potential proxies for deep-diving abilities",
+"journal": "Fossil Record",
+"year": 2018,
+"authors": [
+"Ramassamy",
+"Lambert",
+"Collareta",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Description of the skeleton of the fossil beaked whale Messapicetus gregarius: searching potential proxies for deep-diving abilities"
+},
+"collareta2015": {
+"doi": "10.1007/s00114-015-1319-y",
+"title": "Piscivory in a Miocene Cetotheriidae of Peru: first record of fossilized stomach content for an extinct baleen-bearing whale",
+"journal": "The Science of Nature",
+"year": 2015,
+"authors": [
+"Collareta",
+"Landini",
+"Lambert",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Piscivory in a Miocene Cetotheriidae of Peru: first record of fossilized stomach content for an extinct baleen-bearing whale"
+},
+"marx2017": {
+"doi": "10.1111/joa.12622",
+"title": "How whales used to filter: exceptionally preserved baleen in a Miocene cetotheriid",
+"journal": "Journal of Anatomy",
+"year": 2017,
+"authors": [
+"Marx",
+"Collareta",
+"Gioncada",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "How whales used to filter: exceptionally preserved baleen in a Miocene cetotheriid"
+},
+"landini2017b": {
+"doi": "10.1016/j.jsames.2017.07.003",
+"title": "A secondary nursery area for the copper shark Carcharhinus brachyurus from the late Miocene of Peru",
+"journal": "Journal of South American Earth Sciences",
+"year": 2017,
+"authors": [
+"Landini",
+"Collareta",
+"Pesci",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "A secondary nursery area for the copper shark Carcharhinus brachyurus from the late Miocene of Peru"
+},
+"bianucci2016cc": {
+"doi": "10.1080/17445647.2015.1048315",
+"title": "Distribution of fossil marine vertebrates in Cerro Colorado, the type locality of the giant raptorial sperm whale Livyatan melvillei (Miocene, Pisco Formation, Peru)",
+"journal": "Journal of Maps",
+"year": 2016,
+"authors": [
+"Bianucci",
+"Di Celma",
+"Landini",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Distribution of fossil marine vertebrates in Cerro Colorado, the type locality of the giant raptorial sperm whale Livyatan melvillei (Miocene, Pisco Formation, Peru)"
+},
+"parham2010": {
+"doi": "10.1666/09-077r.1",
+"title": "New sea turtle from the Miocene of Peru and the iterative evolution of feeding ecomorphologies since the Cretaceous",
+"journal": "Journal of Paleontology",
+"year": 2010,
+"authors": [
+"Parham",
+"Pyenson"
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "New sea turtle from the Miocene of Peru and the iterative evolution of feeding ecomorphologies since the Cretaceous"
+},
+"gioncada2018": {
+"doi": "10.5027/andgeov45n3-3122",
+"title": "Looking for the key to preservation of fossil marine vertebrates in the Pisco Formation of Peru: new insights from a small dolphin skeleton",
+"journal": "Andean Geology",
+"year": 2018,
+"authors": [
+"Gioncada",
+"Gariboldi",
+"Collareta",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Looking for the key to preservation of fossil marine vertebrates in the Pisco Formation of Peru: new insights from a small dolphin skeleton"
+},
+"dewaele2025": {
+"doi": "10.5252/geodiversitas2025v47a11",
+"title": "Icaphoca choristodon n. gen., n. sp., a new monachine seal (Carnivora, Mammalia) from the Neogene of Peru",
+"journal": "Geodiversitas",
+"year": 2025,
+"authors": [
+"Dewaele",
+"de Muizon"
+],
+"type": "journal-article",
+"targets": [
+"n:pisco"
+],
+"first": "",
+"title_expected": "Icaphoca choristodon n. gen., n. sp., a new monachine seal (Carnivora, Mammalia) from the Neogene of Peru"
 }
 }

@@ -160,6 +160,7 @@ Object.assign(PLANS, {
   teratorn: bird({ tone: '#3f3732', tip: '#1d1a1b', face: '#c98a70', nape: '#d8cdbb', beakC: '#d9c7a0', hook: true, slots: 5, broad: 1.45, tail: 0.11, tailW: 0.45, body: 1.15, neck: 0.03, head: 0.026, beak: 0.035, glide: 0.86 }),
   eagle: bird({ tone: '#6e4c2c', tip: '#2f2118', face: '#a9793c', nape: '#c9974a', beakC: '#3a332c', hook: true, slots: 5, broad: 1.3, tail: 0.15, tailW: 0.34, body: 1.05, head: 0.027, beak: 0.026, glide: 0.8 }),
   pelican: bird({ tone: '#d9d2c2', tip: '#35322f', face: '#ece6d8', beakC: '#dba04a', pouch: true, beak: 0.16, neck: 0.05, head: 0.03, broad: 1.25, slots: 3, tail: 0.07, body: 1.35, glide: 0.6 }),
+  booby: bird({ tone: '#e4dfd0', tip: '#3d3230', face: '#efe9da', nape: '#e4dfd0', beakC: '#c9a05a', beak: 0.07, broad: 0.86, tail: 0.13, tailW: 0.2, body: 1.05, glide: 0.62 }),
   tern: bird({ tone: '#d5d6d2', tip: '#4a4c54', face: '#35333a', beakC: '#c9a24a', beak: 0.075, broad: 0.72, tail: 0.12, tailW: 0.24, legs: 0.05, glide: 0.35 }),
   hummer: bird({ tone: '#3f7f6a', tip: '#2a3b3e', face: '#2f6a5c', beakC: '#2b2622', beak: 0.2, broad: 0.8, tail: 0.18, tailW: 0.3, body: 1.7, head: 0.05, glide: 0 }),
   bat: ptero({ wing: 'bat', tone: '#7a5c4a', tip: '#3c2b26', neck: 0.03, head: 0.045, beak: 0.012, beakC: '#5a4238', crest: 0, body: 1.5, glide: 0.1 }),

@@ -1,0 +1,207 @@
+{
+ "id": "pisco",
+ "name": "The megalodon sea",
+ "where": "Cerro Colorado, Peru",
+ "at": [
+  -14.35,
+  -75.88
+ ],
+ "t": 9.2,
+ "from": 9.5,
+ "to": 8.6,
+ "when": "about 9 million years ago",
+ "level": "lower beds of the Pisco Formation",
+ "blurb": "Megalodon and Livyatan, a giant shark and a giant hunting whale, in one sea. Below them the mud was so soft that whales sank into it, and were kept.",
+ "setting": "A shallow bay on the coast of South America. Water full of food fed great shoals of fish, and everything else came for the fish.",
+ "rock": "Mud, silt and sand, with thin lines of volcano ash. Hard stone often grew round the whales’ bones.",
+ "plants": "No plant or seaweed was found in the papers read, so none is drawn.",
+ "know": "One whale was found with 40 to 60 fish round its head and chest. That is how we know what it ate.",
+ "debate": "How big was megalodon? Most scientists say about 14 to 20 metres, and the highest answer is 24. No whole one has been found.",
+ "cast": [
+  {
+   "name": "Megalodon",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 15,
+   "sz": {
+    "k": "about",
+    "a": 15
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "shimada2025",
+    "text": "most estimates run from about 14 to 20 m, and the highest is 24; no whole one is known, and none of these animals was from Peru"
+   },
+   "note": "a giant shark, and the biggest known",
+   "outline": "Megalodon"
+  },
+  {
+   "name": "Livyatan",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Only one has been named from here, so it is drawn alone.",
+   "len": 15,
+   "sz": {
+    "k": "about",
+    "a": 15
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "lambert2010p",
+    "text": "about 13.5 to 17.5 m, worked out from its skull, from a summary of the paper"
+   },
+   "note": "a giant hunting sperm whale with teeth in both jaws"
+  },
+  {
+   "name": "Messapicetus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "At least thirteen were found on this hill. Swimming in a group is a guess.",
+   "len": 4.3,
+   "sz": {
+    "k": "about",
+    "a": 4.3
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "lambert2015zip",
+    "text": "about 4.1 to 4.5 m, from a summary of the paper"
+   },
+   "note": "a small whale with a very long, thin beak"
+  },
+  {
+   "name": "Small baleen whale",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Each is drawn by itself.",
+   "len": 6,
+   "sz": {
+    "k": "about",
+    "a": 6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found for this one, so its size is a guess from its relatives"
+   },
+   "note": "a small whale that strained its food; it has no name yet"
+  },
+  {
+   "name": "Small sperm whale",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Each is drawn by itself.",
+   "len": 3.5,
+   "sz": {
+    "k": "about",
+    "a": 3.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found for this one, so its size is a guess from its relatives"
+   },
+   "note": "a little hunting sperm whale, much like one called Acrophyseter"
+  },
+  {
+   "name": "Brachydelphis",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "A loose group is a guess.",
+   "len": 1.75,
+   "sz": {
+    "k": "about",
+    "a": 1.75
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "gioncada2018",
+    "text": "about 1.75 m for one from another place in Peru, from a summary of the paper"
+   },
+   "note": "a small dolphin"
+  },
+  {
+   "name": "Broad-toothed mako",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "Each is drawn by itself.",
+   "len": 5,
+   "sz": {
+    "k": "about",
+    "a": 5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "perez2021",
+    "text": "about 5 m for one from another place in Peru, worked out from its teeth"
+   },
+   "note": "a big shark of the great white’s family",
+   "outline": "Great White Shark"
+  },
+  {
+   "name": "Early seal",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "Each is drawn by itself.",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found for this one; two others from Peru, of about the same age, were a little over 2 m"
+   },
+   "note": "a true seal, with no name of its own yet"
+  },
+  {
+   "name": "Pacifichelys",
+   "zone": "water",
+   "depth": "bottom",
+   "lives_why": null,
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found, so its size is a guess"
+   },
+   "note": "a sea turtle with jaws for crushing shells"
+  },
+  {
+   "name": "Sardines",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "The fish with the whale were all one size, as if from one shoal.",
+   "len": 0.39,
+   "sz": {
+    "k": "about",
+    "a": 0.39
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "lambert2015zip",
+    "text": "about 39 cm, from a summary of the paper"
+   },
+   "note": "fish like the sardines of today"
+  },
+  {
+   "name": "Peruvian booby",
+   "zone": "air",
+   "depth": "air",
+   "lives_why": "A loose flock is a guess.",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no wingspan was found, so its size follows the big boobies of today"
+   },
+   "note": "a sea bird that dives for fish; its full name is Sula figueroae"
+  }
+ ]
+}

@@ -1220,3 +1220,27 @@ suberbiola2003 | Suberbiola | 2003 | A new azhdarchid pterosaur from the Late Cr
 vincent2011 | Vincent | 2011 | Zarafasaura oceanis, a new elasmosaurid (Reptilia: Sauropterygia) from the Maastrichtian Phosphates of Morocco and the palaeobiogeography of latest Cretaceous plesiosaurs | n:khouribga | 10.1016/j.gr.2010.10.005
 sharpe2024 | Sharpe | 2024 | Reassessment of Xenodens calminechari with a discussion of tooth morphology in mosasaurs | n:khouribga | 10.1002/ar.25612
 longrich2025xen | Longrich | 2025 | New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco | n:khouribga | 10.3390/d17120819
+
+bosio2020 | Bosio | 2020 | Tephrochronology and chronostratigraphy of the Miocene Chilcatay and Pisco formations (East Pisco Basin, Peru) | n:pisco | 10.1127/nos/2019/0525
+bosio2021panopea | Bosio | 2021 | Taphonomy of a Panopea Ménard de la Groye, 1807 shell bed from the Pisco Formation (Miocene, Peru) | n:pisco | 10.5852/cr-palevol2021v20a8
+dicelma2016 | Di Celma | 2015 | Stratigraphic framework of the late Miocene to Pliocene Pisco Formation at Cerro Colorado (Ica Desert, Peru) | n:pisco | 10.1080/17445647.2015.1047906
+collareta2021 | Collareta | 2021 | Vertebrate Palaeoecology of the Pisco Formation (Miocene, Peru): Glimpses into the Ancient Humboldt Current Ecosystem | n:pisco | 10.3390/jmse9111188
+gariboldi2015 | Gariboldi | 2015 | The dolomite nodules enclosing fossil marine vertebrates in the East Pisco Basin, Peru: Field and petrographic insights into the Lagerstätte formation | n:pisco | 10.1016/j.palaeo.2015.07.047
+bosio2021 | Bosio | 2021 | Taphonomy of marine vertebrates of the Pisco Formation (Miocene, Peru): Insights into the origin of an outstanding Fossil-Lagerstätte | n:pisco | 10.1371/journal.pone.0254395
+shimada2025 | Shimada | 2025 | Reassessment of the possible size, form, weight, cruising speed, and growth parameters of the extinct megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), and new evolutionary insights into its gigantism, life history strategies, ecology, and extinction | n:pisco | 10.26879/1502
+cooper2022p | Cooper | 2022 | The extinct shark Otodus megalodon was a transoceanic superpredator: Inferences from 3D modeling | n:pisco | 10.1126/sciadv.abm9424
+perez2021 | Perez | 2021 | Body length estimation of Neogene macrophagous lamniform sharks (Carcharodon and Otodus) derived from associated fossil dentitions | n:pisco | 10.26879/1140
+collareta2017 | Collareta | 2017 | Did the giant extinct shark Carcharocles megalodon target small prey? Bite marks on marine mammal remains from the late Miocene of Peru | n:pisco | 10.1016/j.palaeo.2017.01.001
+stucchi2016 | Stucchi | 2015 | New Miocene sulid birds from Peru and considerations on their Neogene fossil record in the Eastern Pacific Ocean | n:pisco | 10.4202/app.00170.2015
+lambert2010p | Lambert | 2010 | The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru | n:pisco | 10.1038/nature09067
+lambert2016 | Lambert | 2016 | Macroraptorial sperm whales (Cetacea, Odontoceti, Physeteroidea) from the Miocene of Peru | n:pisco | 10.1111/zoj.12456
+lambert2015zip | Lambert | 2015 | No deep diving: evidence of predation on epipelagic fish for a stem beaked whale from the Late Miocene of Peru | n:pisco | 10.1098/rspb.2015.1530
+bianucci2010 | Bianucci | 2010 | High concentration of long-snouted beaked whales (genus Messapicetus) from the Miocene of Peru | n:pisco | 10.1111/j.1475-4983.2010.00995.x
+ramassamy2018 | Ramassamy | 2018 | Description of the skeleton of the fossil beaked whale Messapicetus gregarius: searching potential proxies for deep-diving abilities | n:pisco | 10.5194/fr-21-11-2018
+collareta2015 | Collareta | 2015 | Piscivory in a Miocene Cetotheriidae of Peru: first record of fossilized stomach content for an extinct baleen-bearing whale | n:pisco | 10.1007/s00114-015-1319-y
+marx2017 | Marx | 2017 | How whales used to filter: exceptionally preserved baleen in a Miocene cetotheriid | n:pisco | 10.1111/joa.12622
+landini2017b | Landini | 2017 | A secondary nursery area for the copper shark Carcharhinus brachyurus from the late Miocene of Peru | n:pisco | 10.1016/j.jsames.2017.07.003
+bianucci2016cc | Bianucci | 2015 | Distribution of fossil marine vertebrates in Cerro Colorado, the type locality of the giant raptorial sperm whale Livyatan melvillei (Miocene, Pisco Formation, Peru) | n:pisco | 10.1080/17445647.2015.1048315
+parham2010 | Parham | 2010 | New sea turtle from the Miocene of Peru and the iterative evolution of feeding ecomorphologies since the Cretaceous | n:pisco | 10.1666/09-077r.1
+gioncada2018 | Gioncada | 2018 | Looking for the key to preservation of fossil marine vertebrates in the Pisco Formation of Peru: new insights from a small dolphin skeleton | n:pisco | 10.5027/andgeov45n3-3122
+dewaele2025 | Dewaele | 2025 | Icaphoca choristodon n. gen., n. sp., a new monachine seal (Carnivora, Mammalia) from the Neogene of Peru | n:pisco | 10.5252/geodiversitas2025v47a11

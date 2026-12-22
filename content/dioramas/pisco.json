@@ -1,0 +1,1014 @@
+{
+ "id": "pisco",
+ "site": "pisco",
+ "name": "The megalodon sea",
+ "where": "Cerro Colorado, Peru",
+ "when": "about 9 million years ago",
+ "t": 9.2,
+ "about": "A sea seen from the side, cut away (app/src/diorama/side.ts). `side`: heights in metres of the water’s top and its floor, the colours from top to bottom, the sun, the bed of mud, the older whale in stone and the one that sinks. `swims`: how each kind goes. The other fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Megalodon",
+   "len_m": 15,
+   "zone": "water",
+   "home": [
+    -20,
+    -5
+   ],
+   "says": "A shark about as long as a school bus is, and maybe longer. Peru has only its teeth, so its fins and tail are guesses.",
+   "swims": {
+    "path": [
+     [
+      6,
+      -3,
+      -0.6
+     ],
+     [
+      12,
+      4.4,
+      5.4
+     ],
+     [
+      18,
+      13,
+      7.6
+     ],
+     [
+      28,
+      31,
+      3.4
+     ],
+     [
+      42,
+      58,
+      -2
+     ],
+     [
+      56,
+      78,
+      -5
+     ],
+     [
+      68,
+      72,
+      -6
+     ],
+     [
+      80,
+      46,
+      -4.4
+     ],
+     [
+      92,
+      18,
+      -3.4
+     ],
+     [
+      102,
+      -3,
+      -3
+     ],
+     [
+      113,
+      -28,
+      -3.8
+     ],
+     [
+      124,
+      -58,
+      -6
+     ],
+     [
+      140,
+      -78,
+      -6
+     ],
+     [
+      156,
+      -62,
+      -7
+     ],
+     [
+      170,
+      -24,
+      -6
+     ],
+     [
+      178,
+      -9,
+      -4.6
+     ]
+    ],
+    "bites": [
+     12.4
+    ]
+   },
+   "from": "meg-size"
+  },
+  {
+   "name": "Livyatan",
+   "len_m": 15,
+   "zone": "water",
+   "home": [
+    -6,
+    5
+   ],
+   "says": "A hunting whale, as big as megalodon. Its teeth were longer than your forearm, in both jaws.",
+   "swims": {
+    "at": [
+     -6,
+     3
+    ],
+    "half": [
+     34,
+     2.6
+    ],
+    "lap": 180,
+    "lane": 0.6,
+    "breath": 90,
+    "from": 0.93
+   },
+   "from": "livyatan-head"
+  },
+  {
+   "name": "Messapicetus",
+   "len_m": 4.3,
+   "n": 4,
+   "zone": "water",
+   "home": [
+    0,
+    8
+   ],
+   "says": "A small whale with a long, thin beak. One was found here with its last meal, 40 to 60 fish, still with it.",
+   "swims": {
+    "paths": [
+     [
+      [
+       6,
+       -23,
+       13.3
+      ],
+      [
+       14,
+       -30,
+       13.8
+      ],
+      [
+       22,
+       -29,
+       11
+      ],
+      [
+       30,
+       -23,
+       8
+      ],
+      [
+       38,
+       -12,
+       6.6
+      ],
+      [
+       47,
+       0,
+       7.4
+      ],
+      [
+       55,
+       5,
+       8.4
+      ],
+      [
+       61,
+       6.6,
+       8.2
+      ],
+      [
+       66,
+       6.6,
+       6.6
+      ],
+      [
+       80,
+       5.4,
+       -2
+      ],
+      [
+       96,
+       3.6,
+       -8.6
+      ],
+      [
+       112,
+       3.6,
+       -9.2
+      ],
+      [
+       121,
+       60,
+       6
+      ],
+      [
+       125,
+       67,
+       10
+      ],
+      [
+       136,
+       44,
+       10.4
+      ],
+      [
+       150,
+       20,
+       9.6
+      ],
+      [
+       162,
+       5,
+       9.2
+      ],
+      [
+       170,
+       -6,
+       8.8
+      ],
+      [
+       178,
+       -15,
+       10.6
+      ]
+     ],
+     [
+      [
+       4,
+       -3,
+       11.4
+      ],
+      [
+       12,
+       -9,
+       12.8
+      ],
+      [
+       20,
+       -13,
+       13.85
+      ],
+      [
+       30,
+       -16,
+       12.8
+      ],
+      [
+       44,
+       -20,
+       9
+      ],
+      [
+       60,
+       -17,
+       3.6
+      ],
+      [
+       78,
+       -23,
+       6.6
+      ],
+      [
+       98,
+       -31,
+       9.4
+      ],
+      [
+       116,
+       -25,
+       7
+      ],
+      [
+       132,
+       -16,
+       8
+      ],
+      [
+       144,
+       -4,
+       9.6
+      ],
+      [
+       154,
+       7,
+       6.4
+      ],
+      [
+       164,
+       15,
+       8.6
+      ],
+      [
+       174,
+       8,
+       11.4
+      ]
+     ],
+     [
+      [
+       5,
+       9,
+       9
+      ],
+      [
+       11,
+       20,
+       12
+      ],
+      [
+       18,
+       31,
+       13.85
+      ],
+      [
+       32,
+       45,
+       11
+      ],
+      [
+       50,
+       38,
+       6
+      ],
+      [
+       66,
+       27,
+       3.6
+      ],
+      [
+       84,
+       19,
+       6.4
+      ],
+      [
+       98,
+       28,
+       9.6
+      ],
+      [
+       112,
+       32,
+       12
+      ],
+      [
+       122,
+       27,
+       8.6
+      ],
+      [
+       132,
+       21,
+       6
+      ],
+      [
+       144,
+       13,
+       9.4
+      ],
+      [
+       156,
+       1,
+       10
+      ],
+      [
+       167,
+       -6,
+       4.2
+      ],
+      [
+       176,
+       1,
+       6
+      ]
+     ],
+     [
+      [
+       12,
+       -44,
+       4
+      ],
+      [
+       32,
+       -36,
+       1.6
+      ],
+      [
+       52,
+       -42,
+       6
+      ],
+      [
+       72,
+       -50,
+       13.85
+      ],
+      [
+       92,
+       -46,
+       9
+      ],
+      [
+       112,
+       -40,
+       5
+      ],
+      [
+       132,
+       -36,
+       11
+      ],
+      [
+       150,
+       -46,
+       13.85
+      ],
+      [
+       172,
+       -38,
+       9
+      ]
+     ]
+    ],
+    "bites": [
+     47.6
+    ]
+   },
+   "from": "last-meal"
+  },
+  {
+   "name": "Small baleen whale",
+   "len_m": 6,
+   "n": 2,
+   "zone": "water",
+   "home": [
+    24,
+    4
+   ],
+   "says": "A small whale with no teeth. It strained its food. One from here had eaten sardines.",
+   "swims": {
+    "homes": [
+     [
+      25,
+      2
+     ],
+     [
+      -28,
+      7
+     ]
+    ],
+    "half": [
+     13,
+     2
+    ],
+    "lap": 90,
+    "lane": 0.34,
+    "breath": 90
+   },
+   "from": "sardine-whale"
+  },
+  {
+   "name": "Small sperm whale",
+   "len_m": 3.5,
+   "n": 2,
+   "zone": "water",
+   "home": [
+    14,
+    8
+   ],
+   "says": "A little hunting sperm whale. Only parts of it are known, so its size is a guess.",
+   "swims": {
+    "homes": [
+     [
+      16,
+      9.4
+     ],
+     [
+      -32,
+      9
+     ]
+    ],
+    "half": [
+     9,
+     2
+    ],
+    "lap": 90,
+    "lane": 0.5,
+    "breath": 60
+   },
+   "from": "no-names"
+  },
+  {
+   "name": "Brachydelphis",
+   "len_m": 1.75,
+   "n": 7,
+   "zone": "water",
+   "home": [
+    -8,
+    11
+   ],
+   "says": "A small dolphin, shorter than a tall man. Dolphins this small still live along this coast of South America.",
+   "swims": {
+    "homes": [
+     [
+      -9,
+      11
+     ],
+     [
+      -11.5,
+      10.2
+     ],
+     [
+      -7,
+      9.8
+     ],
+     [
+      12,
+      11.4
+     ],
+     [
+      14.6,
+      10.6
+     ],
+     [
+      30,
+      8
+     ],
+     [
+      -32,
+      10
+     ]
+    ],
+    "half": [
+     7,
+     1.4
+    ],
+    "lap": 60,
+    "breath": 45,
+    "lane": 0.15,
+    "shy": 0.8
+   },
+   "from": "together"
+  },
+  {
+   "name": "Broad-toothed mako",
+   "len_m": 5,
+   "n": 2,
+   "zone": "water",
+   "home": [
+    12,
+    -4
+   ],
+   "says": "A big shark with broad, smooth teeth. Many of the sharks here were young.",
+   "swims": {
+    "homes": [
+     [
+      24,
+      -3.4
+     ],
+     [
+      -31,
+      -2
+     ]
+    ],
+    "half": [
+     12,
+     1.6
+    ],
+    "lap": 90,
+    "lane": 0.36
+   },
+   "from": "young-sharks"
+  },
+  {
+   "name": "Early seal",
+   "len_m": 2,
+   "n": 3,
+   "zone": "water",
+   "home": [
+    -14,
+    12
+   ],
+   "says": "A true seal. It has no name of its own yet, because only a few bones were found.",
+   "swims": {
+    "homes": [
+     [
+      -15,
+      12
+     ],
+     [
+      17,
+      11.6
+     ],
+     [
+      34,
+      11
+     ]
+    ],
+    "half": [
+     6,
+     1.4
+    ],
+    "lap": 60,
+    "breath": 60,
+    "shy": 0.8
+   },
+   "from": "no-names"
+  },
+  {
+   "name": "Pacifichelys",
+   "len_m": 1,
+   "n": 2,
+   "zone": "water",
+   "home": [
+    -6,
+    -6.8
+   ],
+   "says": "A sea turtle with wide jaws for cracking shells. It was named from skulls found on this hill.",
+   "swims": {
+    "homes": [
+     [
+      -7,
+      -6.9
+     ],
+     [
+      16,
+      -6.8
+     ]
+    ],
+    "half": [
+     5,
+     0.3
+    ],
+    "lap": 90,
+    "breath": 180,
+    "shy": 0.5
+   },
+   "from": "turtle-jaws"
+  },
+  {
+   "name": "Sardines",
+   "len_m": 0.39,
+   "n": 92,
+   "zone": "water",
+   "home": [
+    0,
+    8
+   ],
+   "says": "Fish like the sardines we eat today. Whales, birds and dolphins all came for them.",
+   "swims": {
+    "school": [
+     3.5,
+     1.7
+    ],
+    "dies": [
+     47.6,
+     "Messapicetus"
+    ],
+    "path": [
+     [
+      4,
+      2,
+      8.2
+     ],
+     [
+      12,
+      3.6,
+      9
+     ],
+     [
+      20,
+      -1,
+      9.2
+     ],
+     [
+      34,
+      -3,
+      8.4
+     ],
+     [
+      48,
+      1.6,
+      7
+     ],
+     [
+      64,
+      8,
+      7.6
+     ],
+     [
+      82,
+      2,
+      8.6
+     ],
+     [
+      102,
+      -3,
+      8
+     ],
+     [
+      118,
+      0,
+      7.2
+     ],
+     [
+      132,
+      3,
+      7.2
+     ],
+     [
+      152,
+      1,
+      7.8
+     ],
+     [
+      172,
+      0,
+      7.2
+     ]
+    ]
+   },
+   "from": "last-meal"
+  },
+  {
+   "name": "Peruvian booby",
+   "plan": "booby",
+   "len_m": 1.6,
+   "n": 6,
+   "zone": "air",
+   "home": [
+    0,
+    19
+   ],
+   "len_is": "wingspan",
+   "says": "A sea bird. It folds its wings and drops into the sea like a dart, to catch fish.",
+   "swims": {
+    "at": [
+     0,
+     20
+    ],
+    "homes": [
+     [
+      -3,
+      20.2
+     ],
+     [
+      4,
+      21.4
+     ],
+     [
+      -10,
+      19.4
+     ],
+     [
+      9,
+      19.8
+     ],
+     [
+      -20,
+      20.6
+     ],
+     [
+      20,
+      20.4
+     ]
+    ],
+    "half": [
+     9,
+     0.7
+    ],
+    "lap": 60,
+    "lane": 0.12,
+    "plunge": {
+     "every": 90,
+     "deep": 4.2,
+     "from": 0.36
+    }
+   },
+   "from": "bird-dive"
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The day is imagined. All these animals come from the lower beds of one hill, which took up to about a million years to form.",
+ "land": "sea",
+ "world_m": {
+  "w": 130,
+  "h": 52
+ },
+ "open": {
+  "x": 0,
+  "y": 0,
+  "across_m": 36,
+  "wide_m": 23
+ },
+ "reach": [
+  5,
+  1
+ ],
+ "turn_deg": 0,
+ "side": {
+  "line": 14,
+  "floor": -8,
+  "cycle": 180,
+  "sky": [
+   "#93b2bd",
+   "#b6cac9",
+   "#d9dcc9",
+   "#f2e7c8"
+  ],
+  "water": [
+   "#8fd0ae",
+   "#4fa892",
+   "#2d7f7c",
+   "#205f68",
+   "#17404e"
+  ],
+  "sand": [
+   "#b5ad84",
+   "#7f7c62",
+   "#3f4446"
+  ],
+  "sun": [
+   5.4,
+   21.5
+  ],
+  "mud": true,
+  "stone": [
+   -2.5,
+   8.5,
+   3.7
+  ],
+  "clouds": [
+   "#ffffff",
+   "#ece0c6",
+   "#8fa8ae"
+  ],
+  "sinks": {
+   "who": "Messapicetus",
+   "at": 66,
+   "floor": 96,
+   "gone": 122,
+   "back": 125
+  }
+ },
+ "light": {
+  "from": "light",
+  "sun_from": "west",
+  "shadow": 0.4
+ },
+ "ground": [
+  {
+   "id": "sky",
+   "from": "the-sky",
+   "says": "A hazy sky. We don’t know how far off land was, so none is drawn.",
+   "look": "grey-gold"
+  },
+  {
+   "id": "surface",
+   "from": "the-top",
+   "says": "The top of the sea. Whales, seals and turtles must come up here to breathe.",
+   "look": "a bright wavy line"
+  },
+  {
+   "id": "bright",
+   "from": "the-water",
+   "says": "Bright water near the top, green with tiny drifting life. The sardines live on it.",
+   "look": "milky green"
+  },
+  {
+   "id": "deep",
+   "from": "the-deep",
+   "says": "Dim water. A giant can hide down here.",
+   "look": "dark sea green"
+  },
+  {
+   "id": "floor",
+   "from": "the-floor",
+   "says": "The sea floor. It is soft, fine mud, with clams and the burrows of small animals.",
+   "look": "olive mud"
+  },
+  {
+   "id": "layers",
+   "from": "under-the-floor",
+   "says": "Older mud, cut open so you can see in. The pale lines are ash from volcanoes. Real beds are far thicker.",
+   "look": "mud, ash, silt, sand, pebbles"
+  },
+  {
+   "id": "stone",
+   "from": "stone-whale",
+   "says": "A whale from long before. Stone grew round its bones and kept them.",
+   "look": "a pale lump with bones in it"
+  }
+ ],
+ "never": [
+  "shore",
+  "island",
+  "coral",
+  "seaweed",
+  "ship",
+  "reef",
+  "penguin"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "one fish is caught; megalodon misses",
+   "one whale dies, nobody knows why, and is buried whole",
+   "what breathes air goes up for it"
+  ]
+ },
+ "card": {
+  "x": -3,
+  "y": 0.6,
+  "wide_m": 27
+ },
+ "acts_s": 180,
+ "acts": [
+  {
+   "at": 0,
+   "say": "A long shape comes up out of the dark.",
+   "sun": 0.95,
+   "wind": 0.2,
+   "from": "the-moment"
+  },
+  {
+   "at": 8,
+   "say": "Megalodon rushes the whales!",
+   "sun": 0.95,
+   "wind": 0.2,
+   "from": "the-moment"
+  },
+  {
+   "at": 17,
+   "say": "Missed! The whales got away.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "the-moment"
+  },
+  {
+   "at": 30,
+   "say": "Boobies fold up and drop in after the fish.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "bird-dive"
+  },
+  {
+   "at": 45,
+   "say": "A beaked whale snaps up a sardine.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "last-meal"
+  },
+  {
+   "at": 65,
+   "say": "The whale has gone still. Nobody knows why.",
+   "sun": 0.8,
+   "wind": 0.2,
+   "cloud": 0.5,
+   "from": "the-moment"
+  },
+  {
+   "at": 78,
+   "say": "It sinks down and down, to the soft mud.",
+   "sun": 0.7,
+   "wind": 0.2,
+   "cloud": 0.7,
+   "from": "the-moment"
+  },
+  {
+   "at": 97,
+   "say": "Megalodon passes over it, and swims on.",
+   "sun": 0.8,
+   "wind": 0.2,
+   "cloud": 0.4,
+   "from": "the-moment"
+  },
+  {
+   "at": 112,
+   "say": "The mud closes over it. One day, people will find a whale like this.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "last-meal"
+  },
+  {
+   "at": 134,
+   "say": "More whales come in from the open sea.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "many-messapicetus"
+  },
+  {
+   "at": 154,
+   "say": "The shoal swims on.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "the-moment"
+  }
+ ]
+}

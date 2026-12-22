@@ -1,0 +1,300 @@
+{
+ "id": "pisco",
+ "site": "pisco",
+ "title": "The megalodon sea",
+ "current_as_of": "2026-12-22",
+ "summary": "A shallow, food-rich bay over what is now the Ica Desert of Peru, about nine million years ago. Megalodon, the giant hunting whale Livyatan, long-beaked whales, dolphins, seals, sharks and diving birds shared one sea over soft mud. Two of the papers were read in their main parts; most of the others as abstracts or summaries.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is dry desert. Wind has uncovered whole whales lying in the rock.",
+    "status": "documented",
+    "why": "The place is Cerro Colorado, a hill in the Ica Desert of Peru. Its beds hold hundreds of whales, seals, sharks, birds and turtles.",
+    "refs": [
+     "bianucci2016cc",
+     "bosio2021"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About nine million years ago, long after the dinosaurs and long before people.",
+    "status": "documented",
+    "why": "Volcanic ash in these beds can be dated. It gives about 9 and a half to 8 and a half million years for the lower beds, where these animals lie.",
+    "refs": [
+     "bosio2020",
+     "bosio2021panopea"
+    ]
+   },
+   {
+    "id": "one-bed",
+    "says": "The animals come from the lower beds of one hill.",
+    "status": "documented",
+    "why": "Those beds took up to about a million years to pile up. Sharing them means the same sea, not the same day.",
+    "refs": [
+     "stucchi2016",
+     "ramassamy2018",
+     "bianucci2016cc"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "the-water",
+    "says": "Green, cloudy water, full of tiny drifting life.",
+    "status": "inferred",
+    "why": "Cold water full of food probably rose from the deep along this coast, as it does today. That feeds tiny floating life, which tints a sea green. The colour itself is our guess.",
+    "refs": [
+     "collareta2021"
+    ],
+    "look": "milky green at the top, dim green-blue below; drifting specks"
+   },
+   {
+    "id": "the-deep",
+    "says": "Dim water. Things look small and grey down here until they come close.",
+    "status": "inferred",
+    "why": "It was a shallow sea, less than about 100 metres deep, but nobody knows how deep on this spot. The picture’s depth is a guess.",
+    "refs": [
+     "dicelma2016"
+    ],
+    "look": "dark sea green, soft banks of mud lost in it"
+   },
+   {
+    "id": "the-floor",
+    "says": "The sea floor: soft, fine mud, with clams and burrows.",
+    "status": "documented",
+    "why": "The upper part of these beds is fine mud and silt, churned by burrowing animals. Clams of one kind lie all through it.",
+    "refs": [
+     "dicelma2016",
+     "bosio2021panopea"
+    ],
+    "look": "smooth olive mud, a few clams, small burrow mouths"
+   },
+   {
+    "id": "under-the-floor",
+    "says": "Cut open, the floor shows older mud, thin pale lines of volcano ash, silt, sand and pebbles.",
+    "status": "documented",
+    "why": "That is the order of the beds, from the top down. They are squeezed here to fit. The real ones are about 65 metres thick.",
+    "refs": [
+     "dicelma2016",
+     "bosio2021panopea"
+    ],
+    "look": "olive mud, pale mud, grey silt, sand, a line of pebbles, then older tilted rock"
+   },
+   {
+    "id": "stone-whale",
+    "says": "An older whale, down in the mud. Stone has grown round its bones.",
+    "status": "inferred",
+    "why": "Whales in these beds are often wrapped in lumps of hard stone, which grew in the mud round the body. This one, and the spot it lies in, is imagined.",
+    "refs": [
+     "gariboldi2015",
+     "bosio2021"
+    ],
+    "look": "a pale lump of stone, with a long skull, a backbone and ribs in it"
+   },
+   {
+    "id": "the-top",
+    "says": "The top of the sea. Whales, seals and turtles must come up here to breathe.",
+    "status": "inferred",
+    "why": "Every living whale, seal and turtle breathes air, so these did too.",
+    "refs": [
+     "ramassamy2018"
+    ],
+    "look": "a bright wavy line, puffs of breath"
+   },
+   {
+    "id": "the-sky",
+    "says": "A pale, hazy sky.",
+    "status": "imagined",
+    "why": "No rock keeps the look of a sky. How far off land was is not known, so none is drawn.",
+    "refs": [],
+    "look": "grey-gold haze, a white sun"
+   },
+   {
+    "id": "light",
+    "says": "The sun is up behind thin haze, and its light slants down through the water.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose.",
+    "refs": [],
+    "look": "soft slanting shafts, fading with depth"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "All these animals come from the lower beds of one hill.",
+    "status": "documented",
+    "why": "They are all reported from the lower beds at Cerro Colorado. They shared a sea, but may not have met.",
+    "refs": [
+     "stucchi2016",
+     "ramassamy2018",
+     "bianucci2016cc",
+     "parham2010"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "two-giants",
+    "says": "Megalodon and Livyatan hunted the same sea.",
+    "status": "documented",
+    "why": "Megalodon’s teeth and Livyatan’s skull come from the same rocks, though not from the very same layer. Nothing shows that they ever fought.",
+    "refs": [
+     "stucchi2016",
+     "lambert2016",
+     "ramassamy2018"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "meg-size",
+    "says": "Megalodon is drawn 15 metres long.",
+    "status": "inferred",
+    "why": "Scientists have worked out sizes from its teeth and backbones. Most say about 14 to 20 metres, and the highest is 24. No whole one has ever been found.",
+    "refs": [
+     "shimada2025",
+     "cooper2022p",
+     "perez2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "meg-shape",
+    "says": "Nobody knows the true shape of megalodon’s head, fins and tail.",
+    "status": "inferred",
+    "why": "In Peru only its teeth are known. Backbones from other places suggest a long shark, maybe slimmer than a great white. The rest is our guess.",
+    "refs": [
+     "shimada2025",
+     "cooper2022p"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "last-meal",
+    "says": "This whale’s last meal was still with it nine million years later.",
+    "status": "documented",
+    "why": "A skeleton of this very kind was found here with 40 to 60 fish like sardines round its head and chest. They were all of one size, as if from one shoal.",
+    "refs": [
+     "lambert2015zip"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "many-messapicetus",
+    "says": "Messapicetus was common here.",
+    "status": "documented",
+    "why": "At least thirteen were found on this hill, males, females and a young one. Swimming in a group is our guess.",
+    "refs": [
+     "bianucci2010",
+     "ramassamy2018"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "sardine-whale",
+    "says": "Small baleen whales ate sardines too.",
+    "status": "documented",
+    "why": "One was found here with the remains of fish where its stomach had been.",
+    "refs": [
+     "collareta2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "livyatan-head",
+    "says": "Livyatan’s head is known. Its body is a guess.",
+    "status": "inferred",
+    "why": "Its skull is about 3 metres long, with teeth longer than your forearm in both jaws. The rest follows its relatives, the sperm whales.",
+    "refs": [
+     "lambert2010p",
+     "lambert2016"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "bird-dive",
+    "says": "The boobies fold up and drop into the sea for fish.",
+    "status": "inferred",
+    "why": "Two kinds of booby were found here. The bones of one suggest it dived as boobies do today.",
+    "refs": [
+     "stucchi2016"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "young-sharks",
+    "says": "Many of the sharks here were young.",
+    "status": "inferred",
+    "why": "Small shark teeth are very common in one layer of this hill.",
+    "refs": [
+     "landini2017b"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "no-names",
+    "says": "Some animals here have no name of their own yet.",
+    "status": "documented",
+    "why": "The seal, the small baleen whale and the small sperm whale are known from parts that have not been given a name. Their sizes are guesses from relatives.",
+    "refs": [
+     "ramassamy2018",
+     "marx2017",
+     "dewaele2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "turtle-jaws",
+    "says": "This turtle’s jaws were made for crushing.",
+    "status": "documented",
+    "why": "It was named from skulls found here. Wide jaws like these crack shells.",
+    "refs": [
+     "parham2010"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A day in this sea. Megalodon rushes some whales at their fish, and misses. Later, one of the whales dies and sinks into the mud, with its last meal.",
+    "status": "imagined",
+    "why": "The whale with its fish is a real fossil from this hill. Why it died is not known. The rush, the miss and the day are imagined. Bite marks at another place in Peru show that a giant shark fed on small whales.",
+    "refs": [
+     "lambert2015zip",
+     "collareta2017"
+    ],
+    "picture": "Megalodon coming up out of the green under a silver shoal; long-beaked whales scattering"
+   }
+  ],
+  "discovery": [
+   {
+    "id": "livyatan-2010",
+    "says": "Livyatan was named in 2010, after a sea monster and the writer of Moby-Dick.",
+    "status": "documented",
+    "why": "Its full name is Livyatan melvillei. Herman Melville wrote the story of a great white whale.",
+    "refs": [
+     "lambert2010p"
+    ]
+   },
+   {
+    "id": "birds-2015",
+    "says": "Two kinds of booby from this hill were named in 2015.",
+    "status": "documented",
+    "why": "One is called Sula figueroae and the other Sula brandi.",
+    "refs": [
+     "stucchi2016"
+    ]
+   },
+   {
+    "id": "disagree-size",
+    "says": "Scientists still argue about how big megalodon was.",
+    "status": "documented",
+    "why": "Different ways of working from its teeth and backbones give different answers.",
+    "refs": [
+     "perez2021",
+     "shimada2025"
+    ]
+   }
+  ]
+ }
+}
