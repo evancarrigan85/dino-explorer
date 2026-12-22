@@ -1410,7 +1410,7 @@ export function Globe3D() {
     // (st: the element's own style; then what the element holds now, kept here and never read back from it: vis, shown or hidden; op, its
     // opacity in twentieths; tx, ty, where it stands; cf, cn, cb, its flip, named and bare classes; dx, from its point to its box's left edge)
     type Mark = { kind: 'land' | 'ocean' | 'super' | 'lake' | 'place' | 'spark' | 'town' | 'life' | 'empire' | 'city' | 'belief' | 'route' | 'work' | 'spread'; text: string; p: THREE.Vector3; size?: number; pick?: Pick; el: HTMLElement; w: number; h: number; fx?: string; life?: Life; named?: boolean; col?: string; big?: boolean; rank?: number; dw?: number; lk?: string; p0: THREE.Vector3; alt?: THREE.Vector3[]; tw?: number; cv: number;
-      st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number; dy: number };
+      st: CSSStyleDeclaration; vis: boolean; op: number; tx: number; ty: number; cf: boolean; cn: boolean; cb: boolean; dx: number; dy: number; under?: number };
     let marks: Mark[] = []; const attached = new Map<string, unknown>();
     // (each route's and great work's line, by its key, to the mark that names it: placeLines draws a line only while its mark is drawn)
     const LOWN = new Map<string, Mark>();
@@ -1438,7 +1438,7 @@ export function Globe3D() {
       overlay.textContent = ''; const t = b.t, list: Raw[] = [];
       const lifted = (v: THREE.Vector3) => { const i = cellOf(b, v), e = i >= 0 ? b.E[i] : 0; return v.clone().multiplyScalar(lift(e === e ? e : 0) + 0.004); };
       if (here) { const ll = W.locate(here.at, t); if (ll) list.push({ kind: 'town', text: here.name, p: lifted(vOf(ll[0], ll[1])), pick: { town: true } }); }
-      for (const P of PLACES) if (near(P, t)) { const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), t); if (ll) list.push({ kind: 'place', text: P.title.replace(/^The [A-Z][a-z]+: /, ''), p: lifted(vOf(ll[0], ll[1])), pick: { place: P } }); }
+      for (const P of PLACES) if (near(P, t)) { const ll = W.locate(att('p:' + P.id, P.at[0], P.at[1], P.t), t); if (ll) list.push({ kind: 'place', text: P.title.replace(/^The [A-Z][a-z]+: /, ''), p: lifted(vOf(ll[0], ll[1])), pick: { place: P }, under: !P.dio && PLACES.some(q => q.dio && near(q, t) && Math.hypot(q.at[0] - P.at[0], q.at[1] - P.at[1]) < 0.5) ? 34 : 0 }); }   // (a painting of the same spot as a living scene stands just under it: the Burgess Shale's was hidden by the scene's own pin)
       GLOBE.sparks.forEach((x, j) => { if (!during(x, t)) return; const ll = W.locate(att('s:' + j, x.lat, x.lon, (x.from + x.to) / 2), t);
         if (ll) list.push({ kind: 'spark', text: x.name, p: lifted(vOf(ll[0], ll[1])), pick: { spark: x }, fx: x.kind }); });
       // life: the fossil sites of the animals alive at this moment, where they lay (each site tied to its plate at the animal's own age, as on the
@@ -1740,7 +1740,7 @@ export function Globe3D() {
         placeLines(w, h);
         for (const m of marks) { if (!m.vis) continue;
           const facing = MN.copy(m.p).normalize().dot(MV.copy(cam).sub(m.p).normalize()); if (facing < 0.15) { seen(m, false); continue; }
-          const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w; let yc = (1 - q.y) / 2 * h - m.h / 2;
+          const q = MQ.copy(m.p).project(camera), xq = (q.x + 1) / 2 * w; let yc = (1 - q.y) / 2 * h - m.h / 2 + (m.under || 0);
           if (yc + m.h + (m.cv === 1 ? UNDER + 2 : 0) > cardTop) { seen(m, false); continue; }
           if (m.pick || m.life) { const edge = R - (m.life ? 12 : 7) - Math.hypot(xq - ecx, yc + m.h / 2 - ecy);
             if (edge < 0 && m.kind !== 'town' && m.kind !== 'spark' && !(m.life && m.life.id === LIFE.sel)) { seen(m, false); continue; }
@@ -1762,7 +1762,7 @@ export function Globe3D() {
         const no = () => { if (!strict) seen(m, false); return false; };
         const facing = MN.copy(P).normalize().dot(MV.copy(cam).sub(P).normalize()); if (facing < 0.15 || cutIn(P)) return no();
         const q = MQ.copy(P).project(camera), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
-        const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11; let y0 = y - m.h / 2;
+        const dotted = !!(m.pick || m.life), xa = m.pick ? x - 7 : x - 11; let y0 = y - m.h / 2 + (m.under || 0);
         // (a dot near the rim keeps its name back, the dot alone, a touch names it: lettered there, a name ran from its place over another land
         //  or hung off the Earth over the stars, “Haudenosaunee Confederacy” across the North Atlantic from Labrador, found by the look eval)
         // (a pin or a dot lies wholly on the Earth, or is not drawn: at the rim half of it hung over the stars)
