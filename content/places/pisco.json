@@ -6,7 +6,7 @@
   -14.35,
   -75.88
  ],
- "t": 9.2,
+ "t": 9,
  "from": 9.5,
  "to": 8.6,
  "when": "about 9 million years ago",
@@ -71,7 +71,7 @@
    "note": "a small whale with a very long, thin beak"
   },
   {
-   "name": "Small baleen whale",
+   "name": "Little baleen whale",
    "zone": "water",
    "depth": "mid",
    "lives_why": "Each is drawn by itself.",
@@ -87,7 +87,7 @@
    "note": "a small whale that strained its food; it has no name yet"
   },
   {
-   "name": "Small sperm whale",
+   "name": "Little sperm whale",
    "zone": "water",
    "depth": "mid",
    "lives_why": "Each is drawn by itself.",

@@ -33,7 +33,7 @@
    "why": "One was found here with 40 to 60 fish round its head and chest."
   },
   {
-   "name": "Small baleen whale",
+   "name": "Little baleen whale",
    "did": "Ate sardines",
    "status": "documented",
    "refs": [
@@ -112,16 +112,16 @@
     "Messapicetus"
    ],
    "bal": [
-    "Small baleen whale",
+    "Little baleen whale",
     "🐋",
     2,
-    "Small baleen whale"
+    "Little baleen whale"
    ],
    "spe": [
-    "Small sperm whale",
+    "Little sperm whale",
     "🐋",
     3,
-    "Small sperm whale"
+    "Little sperm whale"
    ],
    "mak": [
     "Broad-toothed mako",

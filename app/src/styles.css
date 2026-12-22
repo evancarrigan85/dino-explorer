@@ -1222,7 +1222,8 @@ button.lf-you-b:focus-visible { outline: none; }
 .dio-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 18px max(12px, env(safe-area-inset-bottom)); display: flex; gap: 18px; align-items: flex-end; pointer-events: none;
   background: linear-gradient(0deg, rgba(20, 17, 13, 0.82), rgba(20, 17, 13, 0.55) 60%, rgba(20, 17, 13, 0)); }
 .dio-foot > * { pointer-events: auto; }
-.dio-scale { display: flex; align-items: flex-end; gap: 8px; font-size: 12.5px; color: #f3ead8; white-space: nowrap; }
+.dio-scale { display: flex; align-items: flex-end; gap: 8px; font-size: 12.5px; color: #f3ead8; white-space: nowrap; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75); }
+.dio-n.is-side { color: inherit; opacity: 0.85; }   /* (words, not a link: links are gold) */
 .dio-bar { display: inline-block; height: 7px; border: 1.5px solid #f3ead8; border-top: 0; box-sizing: border-box; }
 .dio-n { margin-left: 6px; color: #f3d79c; }
 .dio-zoom { display: inline-flex; gap: 6px; margin-left: 10px; } .dio-zoom button { width: 36px; height: 36px; font: 600 18px/1 Inter, system-ui, sans-serif; color: #f3ead8; background: rgba(20, 17, 13, 0.72); border: 1px solid rgba(243, 215, 156, 0.5); border-radius: 50%; cursor: pointer; }
