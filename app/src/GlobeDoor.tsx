@@ -33,7 +33,7 @@ export function SceneRow({ t, here, onGo }: { t: number; here?: string; onGo?: (
   const first = useRef(true), ul = useRef<HTMLUListElement>(null), [beasts, setBeasts] = useState(false);
   // the band the moment is in (or the nearest), and in it the nearest scene
   const band = BANDS.find(b => t < b.start && t >= b.end) || BANDS.reduce((a, b) => Math.min(far(b.start, t), far(b.end, t)) < Math.min(far(a.start, t), far(a.end, t)) ? b : a, BANDS[0]);
-  const near = band.doors.length ? band.doors : DOORS, next = near.reduce((a, s) => far(s.t, t) < far(a.t, t) ? s : a, near[0]).id;
+  const near = band.doors.length ? band.doors : DOORS, next = here && near.some(s => s.id === here) ? here : near.reduce((a, s) => far(s.t, t) < far(a.t, t) ? s : a, near[0]).id;
   useEffect(() => { const u = ul.current; if (!u) return; const B = u.querySelector<HTMLElement>('[data-band="' + band.id + '"]'), a = B?.querySelector<HTMLElement>('[data-place="' + next + '"]'); if (!B) return;
     // (a band wider than the row is slid so its nearest scene is in the middle; a narrower one stands in the middle whole)
     const w = B.offsetWidth, x = a && w > u.clientWidth ? Math.max(B.offsetLeft, Math.min(B.offsetLeft + w - u.clientWidth, a.offsetLeft - (u.clientWidth - a.offsetWidth) / 2)) : B.offsetLeft - (u.clientWidth - w) / 2;

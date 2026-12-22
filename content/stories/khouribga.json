@@ -6,13 +6,13 @@
  "lead": [
   {
    "name": "Mosasaurus beaugei",
-   "did": "Cut its food with big teeth",
+   "did": "Bit its food with big, sharp-edged teeth",
    "status": "inferred",
    "refs": [
-    "bardet2015",
+    "bardet2004",
     "bardet2025"
    ],
-   "why": "Its teeth are large and have cutting edges. No meal has been found inside this kind."
+   "why": "Its teeth are large and have two cutting edges. No meal has been found inside this kind."
   },
   {
    "name": "Thalassotitan",
@@ -212,6 +212,18 @@
     "Enchodus jaws worn as if by stomach acid lay near it."
    ],
    [
+    "oce",
+    "tha",
+    "likely",
+    "Worn turtle bones lay near it too, though not known to be this kind of turtle."
+   ],
+   [
+    "zar",
+    "tha",
+    "likely",
+    "Worn plesiosaur bones lay near it too."
+   ],
+   [
     "dea",
     "sha",
     "likely",
@@ -219,8 +231,8 @@
    ]
   ]
  },
- "short": "Mosasaurus sea",
- "say": "This desert was a sea once. Just before the asteroid, at least sixteen kinds of giant sea lizard hunted here together. One was a Mosasaurus as long as a bus. When they died, their teeth and bones sank and became the sand itself. Today people dig up that sand to help crops grow.",
+ "short": "Mosasaur sea",
+ "say": "This desert was a sea once. Not long before the asteroid, at least sixteen kinds of sea lizard hunted here, and some were giants. One was a Mosasaurus as long as a bus. Their teeth and bones sank into sand made of tiny mineral grains. Today people dig up that sand to help crops grow.",
  "rests": [
   "today",
   "the-floor",
@@ -229,7 +241,7 @@
   "together"
  ],
  "tie": {
-  "say": "The sand of that sea floor, made of teeth and bones, helps grow food today.",
+  "say": "The sand of that sea floor, full of teeth and bones, helps grow food today.",
   "how": "The rock is phosphate, and mines dig it for fertiliser. The fossils turn up in the mines.",
   "status": "documented",
   "refs": [

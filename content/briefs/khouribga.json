@@ -3,7 +3,7 @@
  "site": "khouribga",
  "title": "The Mosasaurus sea",
  "current_as_of": "2026-12-22",
- "summary": "A shallow, food-rich sea over what is now Morocco, in the last million years or so before the asteroid. Its floor was sand made of teeth and bones, and at least sixteen kinds of giant sea lizard hunted above it. The papers here were read as abstracts and summaries, not whole.",
+ "summary": "A shallow, food-rich sea over what is now Morocco, in the last million years or so before the asteroid. Its floor was sand mixed with teeth and bones, and at least sixteen kinds of sea lizard, some of them giants, hunted above it. The papers here were read as abstracts and summaries, not whole.",
  "layers": {
   "place": [
    {
@@ -51,7 +51,7 @@
     "id": "the-deep",
     "says": "Down here the light fades and the water turns dark blue.",
     "status": "inferred",
-    "why": "It was a shallow sea, but nobody has worked out how many metres deep. The picture’s depth is a guess.",
+    "why": "It was a shallow sea, but we found no measure of how deep. The picture’s depth is a guess.",
     "refs": [
      "bardet2025"
     ],
@@ -59,9 +59,9 @@
    },
    {
     "id": "the-floor",
-    "says": "The sea floor: loose sand made of teeth, bones, scales and fossil droppings.",
+    "says": "The sea floor: phosphate sand, tiny mineral grains mixed with teeth, bones and droppings.",
     "status": "documented",
-    "why": "That is what this rock is made of. Mines dig it up today.",
+    "why": "Mines dig this rock up today. The grains grew in the mud, and storms sorted them; that was worked out from the same kind of rock farther south in Morocco.",
     "refs": [
      "longrich2022",
      "elbamiki2020"
@@ -103,9 +103,9 @@
     "id": "the-top",
     "says": "The top of the sea. Animals that breathe air must come up here.",
     "status": "inferred",
-    "why": "Sea lizards, plesiosaurs and turtles all had lungs, as their living relatives do.",
+    "why": "One mosasaur fossil from Kansas still shows the tubes that led to its lungs. Turtles breathe air today. Plesiosaurs were reptiles too, so they surely did.",
     "refs": [
-     "bardet2025"
+     "lindgren2010"
     ],
     "look": "a bright wavy line, foam where something breathes"
    },
@@ -113,7 +113,7 @@
     "id": "the-sky",
     "says": "A pink morning sky.",
     "status": "imagined",
-    "why": "No rock keeps the colour of a sky. The land was too far off, or not far enough, to be sure of, so none is drawn.",
+    "why": "No rock keeps the colour of a sky. How far off land was is not known, so none is drawn.",
     "refs": [],
     "look": "pink to peach, low sun, long thin clouds"
    },
@@ -129,9 +129,9 @@
   "life": [
    {
     "id": "together",
-    "says": "These animals come from the same layer of rock.",
+    "says": "Nearly all these animals come from the same layer of rock.",
     "status": "documented",
-    "why": "Nearly all are reported from upper Couche III round Khouribga. Some small pterosaurs came from a little lower down, and it is not clear how high the shark skeleton lay. They shared a sea, but may not have met.",
+    "why": "Nearly all are reported from upper Couche III round Khouribga. Some small pterosaurs came from a little lower down. They shared a sea, but may not have met.",
     "refs": [
      "bardet2025",
      "longrich2023",
@@ -196,8 +196,10 @@
     "id": "no-shoal",
     "says": "The fish swim in a shoal.",
     "status": "imagined",
-    "why": "Their teeth and jaws are common here, but nothing found shows how they swam together.",
-    "refs": [],
+    "why": "Their jaws are found here, but nothing found shows how they swam together.",
+    "refs": [
+     "longrich2022"
+    ],
     "together": "same-formation"
    },
    {
@@ -207,6 +209,26 @@
     "why": "Its skull is 70 cm long, with a tiny mouth at the end of a tube. No other part was ever found. Its shell is a guess.",
     "refs": [
      "bardet2013"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "sharks",
+    "says": "Sharks of the mackerel shark family swam here.",
+    "status": "documented",
+    "why": "Their teeth come from this layer. The shape and size of this one follow its relatives.",
+    "refs": [
+     "egli2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "long-neck",
+    "says": "Zarafasaura was a plesiosaur with a long neck and a small head.",
+    "status": "documented",
+    "why": "It was named from fossils of this rock.",
+    "refs": [
+     "vincent2011"
     ],
     "together": "same-formation"
    },

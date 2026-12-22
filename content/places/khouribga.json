@@ -11,9 +11,9 @@
  "to": 66,
  "when": "about 66.5 million years ago",
  "level": "upper Couche III, Oulad Abdoun Basin",
- "blurb": "One sea, and at least sixteen kinds of giant sea lizard. They hunted here right up to the end of the age of dinosaurs.",
- "setting": "A shallow sea at the edge of Africa. Water full of food rose from the deep. Nobody knows how many metres deep it was here.",
- "rock": "Phosphate sand, made of teeth, bones, scales and fossil droppings. People dig it today to help crops grow.",
+ "blurb": "One sea, and at least sixteen kinds of sea lizard, some of them giants. They hunted here right up to the end of the age of dinosaurs.",
+ "setting": "A shallow sea at the edge of Africa. Water full of food rose from the deep. It was shallow, but we found no measure of how deep.",
+ "rock": "Phosphate sand: tiny mineral grains mixed with teeth, bones and fossil droppings. People dig it today to help crops grow.",
  "plants": "No plant or seaweed was found in the papers read, so none is drawn.",
  "know": "The sea lizards had very different teeth. Some cut, some crushed and some pierced. That may be how so many kinds could share one sea.",
  "debate": "Who ate whom? Worn bones lay near Thalassotitan, as if they had been in a stomach. The people who found them think it was the eater, but they call it a clue, not proof.",
@@ -119,7 +119,7 @@
    "basis": {
     "k": "paper",
     "ref": "vincent2011",
-    "text": "about 5 m, from a summary of the paper"
+    "text": "about 5 m, from a summary of the paper; other estimates differ"
    },
    "note": "a plesiosaur with a very long neck and a small head",
    "outline": "Elasmosaurus"

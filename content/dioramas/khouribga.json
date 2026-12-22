@@ -96,7 +96,7 @@
     -28,
     -1
    ],
-   "says": "The top hunter of this sea. Its thick teeth are often found broken, and its jaws have healed scars.",
+   "says": "One of the top hunters of this sea. Its thick teeth are often found broken, and its jaws have healed scars.",
    "swims": {
     "breath": 180,
     "bites": [
@@ -155,27 +155,37 @@
      ],
      [
       126,
-      18,
-      2.4
-     ],
-     [
-      139,
-      6,
-      3
-     ],
-     [
-      152,
-      -5,
+      15,
       2.2
      ],
      [
+      136,
+      4.6,
+      3.3
+     ],
+     [
+      140,
+      3.2,
+      3.4
+     ],
+     [
+      145,
+      1.4,
+      3.4
+     ],
+     [
+      156,
+      -8,
+      2.8
+     ],
+     [
       166,
-      -18,
+      -20,
       0.8
      ]
     ]
    },
-   "from": "scars"
+   "from": "top-hunter"
   },
   {
    "name": "Gavialimimus",
@@ -211,15 +221,15 @@
     -10,
     3
    ],
-   "says": "A small, slim sea lizard. Its tail bones show that it carried a fin at the end.",
+   "says": "A small, slim sea lizard. Its tail bones bend down, so it probably had a fin at the end.",
    "swims": {
     "homes": [
      [
-      -9,
+      -13,
       2
      ],
      [
-      12,
+      13,
       0.5
      ],
      [
@@ -232,7 +242,7 @@
      ]
     ],
     "half": [
-     8,
+     7,
      2.2
     ],
     "lap": 60,
@@ -285,7 +295,7 @@
     -12,
     6
    ],
-   "says": "A plesiosaur. More than half of it was neck and tail, and its head was small.",
+   "says": "A plesiosaur, not a sea lizard. It had a very long neck and a small head.",
    "swims": {
     "homes": [
      [
@@ -307,7 +317,7 @@
     "breath": 90,
     "shy": 0.3
    },
-   "from": "many-kinds"
+   "from": "long-neck"
   },
   {
    "name": "Ocepechelon",
@@ -343,7 +353,7 @@
     4,
     0
    ],
-   "says": "A fish with fangs. Its teeth and jaws are found all through this rock.",
+   "says": "A fish with fangs. Its jaws are found in this rock. The shoal is a guess.",
    "swims": {
     "school": [
      3.6,
@@ -391,17 +401,22 @@
      ],
      [
       120,
-      6,
-      -0.2
+      13,
+      -1
      ],
      [
-      146,
-      -1,
-      0.6
+      139,
+      14,
+      -1.6
      ],
      [
-      164,
-      2,
+      152,
+      10,
+      -1
+     ],
+     [
+      166,
+      5,
       -0.4
      ]
     ]
@@ -417,7 +432,7 @@
     -9,
     -3
    ],
-   "says": "A shark about as long as a tall man lying down. A backbone and jaws like this were found here.",
+   "says": "A shark about as long as a tall man lying down. Teeth of sharks like this are found here.",
    "swims": {
     "homes": [
      [
@@ -444,7 +459,7 @@
     "lap": 45,
     "shy": 0.5
    },
-   "from": "old-bones"
+   "from": "sharks"
   },
   {
    "name": "Phosphatodraco",
@@ -460,11 +475,11 @@
    "swims": {
     "at": [
      0,
-     14.7
+     13.4
     ],
     "half": [
      26,
-     0.7
+     0.35
     ],
     "lap": 90,
     "lane": 0.5,
@@ -488,31 +503,31 @@
     "homes": [
      [
       2,
-      13.8
+      13
      ],
      [
       -14,
-      14.2
+      13.3
      ],
      [
       18,
-      13.5
+      12.8
      ],
      [
       34,
-      14
+      13.2
      ]
     ],
     "half": [
      12,
-     0.6
+     0.4
     ],
     "lap": 45,
     "lane": 0.4
    }
   }
  ],
- "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from one layer, which may hold up to a million years, not from one known day.",
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: nearly all these animals come from one layer, which may hold up to a million years, not from one known day.",
  "land": "sea",
  "world_m": {
   "w": 110,
@@ -581,7 +596,7 @@
   {
    "id": "sky",
    "from": "the-sky",
-   "says": "A pink morning sky. No land is in sight.",
+   "says": "A pink morning sky. We don’t know how far off land was, so none is drawn.",
    "look": "pink to peach"
   },
   {
@@ -605,7 +620,7 @@
   {
    "id": "floor",
    "from": "the-floor",
-   "says": "The sea floor. This sand is made of teeth, bones, scales and droppings.",
+   "says": "The sea floor. This sand is tiny mineral grains, mixed with teeth, bones and droppings.",
    "look": "pale yellow sand"
   },
   {
@@ -706,7 +721,7 @@
    "say": "Thalassotitan spits out worn old bones.",
    "sun": 0.9,
    "wind": 0.2,
-   "from": "worn-bones"
+   "from": "the-moment"
   },
   {
    "at": 158,
