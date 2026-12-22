@@ -1,0 +1,48 @@
+// A family of animals side by side at their true sizes (Evan, 22 Dec 2026: “like 8 different types of T. rexes … side by side hanging out. So if a
+// kid clicks into one, you can see them all just like there”). #/family/<family>/<animal>: the one picked stands large on its own ground, with one
+// true thing about it and how that is known; the whole family stands under it at one scale, with the reader beside them. From any scene it is two
+// taps: the animal, then “Meet the family”. They did not all live together, and the page says so.
+import { useEffect, useRef, useState } from 'react';
+import familiesJson from './content/families.json';
+import { Badge } from './Evidence';
+import type { Status } from './types';
+import { Creature, sheetOf, room } from './creatures/Creature';
+import { readerCm } from './GlobeBeside';
+
+interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
+interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: { id: string; name: string; t: number; who: string }[] }
+export interface Family { id: string; name: string; short: string; line: string; land: string; members: Member[] }
+export const FAMILIES = familiesJson as unknown as Family[];
+/** the family an animal is drawn in, if it is */
+export const familyOf = (id: string | null | undefined) => id ? FAMILIES.find(f => f.members.some(m => m.id === id)) : undefined;
+export const familyHref = (id: string) => { const f = familyOf(id); return f ? '#/family/' + f.id + '/' + id : ''; };
+const ago = ([a, b]: [number, number]) => a === b ? a + ' million years ago' : a + ' to ' + b + ' million years ago';
+
+export function FamilyView({ fam, who }: { fam: string; who?: string }) {
+  const F = FAMILIES.find(f => f.id === fam) || FAMILIES[0], [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true);
+  useEffect(() => { if (who && F.members.some(q => q.id === who)) setId(who); }, [who, F]);
+  useEffect(() => { const u = row.current, li = u?.querySelector<HTMLElement>('[data-id="' + id + '"]')?.closest('li'); if (u && li) u.scrollTo({ left: li.offsetLeft - (u.clientWidth - li.offsetWidth) / 2, behavior: first.current || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); first.current = false; }, [id]);
+  const pick = (q: string) => { setId(q); try { history.replaceState(null, '', '#/family/' + F.id + '/' + q); } catch { /* the address is a convenience */ } };
+  const back = () => { if (history.length > 1) history.back(); else location.hash = ''; };
+  const step = (d: number) => { const i = F.members.findIndex(q => q.id === id); pick(F.members[(i + d + F.members.length) % F.members.length].id); };
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') back(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
+  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), tall = me.cm / 100, others = FAMILIES.filter(f => f !== F);
+  return <main className="fam">
+    <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
+    <section className="fam-hero"><Creature id={id} scene={F.land} label={m.name + ', drawn in code from the evidence'} className="fam-big" />
+      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button></section>
+    <section className="fam-row" aria-label={F.name + ', side by side at their true sizes'}>
+      <ul ref={row}>
+        <li className="fam-me" style={{ width: Math.max(46, tall * ppm * 0.6) }}><span className="fam-stand"><i style={{ height: tall * ppm }}><svg viewBox="0 0 40 100" aria-hidden="true"><circle cx="20" cy="10" r="9" /><path d="M20 21c-8 0-11 5-11 13l-1 20c0 4 5 4 5 0l1-15 1 58c0 4 6 4 6 0l1-30 1 30c0 4 6 4 6 0l1-58 1 15c0 4 5 4 5 0l-1-20c0-8-3-13-14-13z" /></svg></i></span><b>{me.set ? 'You' : 'A child'}</b><small>{tall.toFixed(1)} m</small></li>
+        {F.members.map(q => { const s = sheetOf(q.id)!, r = room(s, ppm); return <li key={q.id} style={{ width: Math.max(52, q.name.length * 7.4 + 8, r.w * 0.86) }}>
+          <button data-id={q.id} aria-pressed={q.id === id} aria-label={q.name + ', about ' + s.len + ' metres long'} onClick={() => pick(q.id)}><span className="fam-stand" style={{ width: r.w * 1.2 + 8 }}><Creature id={q.id} ppm={ppm} fps={6} /></span><b>{q.name}</b><small>{s.len} m</small></button></li>; })}</ul>
+      <p className="fam-true">True sizes, side by side. They lived at different times and places, so most never met.</p></section>
+    <section className="fam-say" aria-live="polite">
+      <h2>{m.name}</h2><p className="fam-when">{ago(m.t)}{m.at ? ' · ' + m.at : ''}</p><p className="fam-one">{m.say}</p>
+      {m.scenes.length > 0 && <a className="fam-home" href={'#/diorama/' + m.scenes[0].id + '/at/' + m.scenes[0].t + '?who=' + encodeURIComponent(m.scenes[0].who)}>See it at home, with its neighbours <span aria-hidden="true">→</span></a>}
+      <h3>How we know</h3><ul className="fam-how">{m.how.map((h, i) => <li key={i}><Badge s={h.status} /> {h.says} {h.refs.map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</li>)}</ul>
+      <a className="fam-card" href={'#/globe3d/' + m.t[1] + '?open=life:' + m.id}>Everything here about {m.name} <span aria-hidden="true">→</span></a>
+      <p className="fam-credit">Drawn in code. Its pose, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life.</p>
+      <nav className="fam-more" aria-label="More families"><h3>More families</h3>{others.map(f => <a key={f.id} href={'#/family/' + f.id + '/' + f.members[0].id}><Creature id={f.members[0].id} fps={6} />{f.name}</a>)}</nav>
+    </section></main>;
+}

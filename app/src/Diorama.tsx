@@ -13,6 +13,8 @@ import { lay, fit, pose, inUnits, type Scene, type Cast, type Part, type Status 
 import { mood } from './diorama/weather';
 import { duneAt } from './diorama/lands';
 import { SceneRow } from './GlobeDoor';
+import { Creature } from './creatures/Creature';
+import { familyOf, familyHref } from './FamilyView';
 import { paint, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { loadCuts, isCut, seenThrough } from './diorama/figures';
 import { Badge } from './Evidence';
@@ -149,6 +151,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     {pick && pick.kind === 'animal' && <aside className="dio-card" aria-live="polite">
       <button className="x" aria-label="Close" onClick={() => setPick(null)}>×</button>
       <h2>{pick.c.name}</h2>
+      {familyOf(pick.c.card) && <a className="dio-fam" href={familyHref(pick.c.card!)}><Creature id={pick.c.card!} scene={familyOf(pick.c.card)!.land} label={pick.c.name + ', drawn in code'} /><b>Meet the {familyOf(pick.c.card)!.short} family <span aria-hidden="true">→</span></b></a>}
       <p>{pick.c.says}</p>
       <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (sayLen(pick.c.real_m || pick.c.len_m))}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
       {now && <p className="dio-now" aria-live="off"><b>Right now:</b> {now} <span>It chooses for itself, step by step, from who ate whom here. The moment is imagined.</span></p>}

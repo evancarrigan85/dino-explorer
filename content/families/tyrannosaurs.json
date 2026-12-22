@@ -1,0 +1,268 @@
+{
+ "id": "tyrannosaurs",
+ "name": "The tyrannosaurs",
+ "short": "tyrannosaur",
+ "line": "A hundred million years of one family. It began small, with long arms and fuzz. It ended with T. rex.",
+ "land": "flood",
+ "members": [
+  {
+   "id": "tyrannosaurus-rex",
+   "name": "Tyrannosaurus rex",
+   "say": "The biggest and heaviest of them all. Its bite could break bone.",
+   "how": [
+    {
+     "says": "It bit hard enough to break and swallow bone.",
+     "status": "documented",
+     "refs": [
+      "gignac2017"
+     ]
+    },
+    {
+     "says": "Its skull was up to about 1.5 metres long, an eighth of its body.",
+     "status": "documented",
+     "refs": [
+      "brochu2003"
+     ]
+    },
+    {
+     "says": "Tiny pebbly scales were found from its neck, hips and tail. No feathers were.",
+     "status": "documented",
+     "refs": [
+      "bell2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tarbosaurus",
+   "name": "Tarbosaurus",
+   "say": "T. rex’s cousin in Asia, with a narrower head and the tiniest arms of all.",
+   "how": [
+    {
+     "says": "Its arms were shorter than other tyrannosaurs’, with two clawed fingers.",
+     "status": "documented",
+     "refs": [
+      "currie2003"
+     ]
+    },
+    {
+     "says": "Skin prints from its chest show pebbly scales about 2.4 millimetres wide.",
+     "status": "documented",
+     "refs": [
+      "bell2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daspletosaurus",
+   "name": "Daspletosaurus",
+   "say": "Shorter than some of its cousins, but thickset and strong.",
+   "how": [
+    {
+     "says": "Its snout was deep, wide and heavy.",
+     "status": "documented",
+     "refs": [
+      "carr2017"
+     ]
+    },
+    {
+     "says": "It had a puffy horn in front of each eye.",
+     "status": "documented",
+     "refs": [
+      "warshaw2022"
+     ]
+    },
+    {
+     "says": "Bone texture suggests large flat scales and tough, horny patches on the face.",
+     "status": "inferred",
+     "refs": [
+      "carr2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gorgosaurus",
+   "name": "Gorgosaurus",
+   "say": "A lighter tyrannosaur on long legs, with a small horn by each eye.",
+   "how": [
+    {
+     "says": "A young one died with the legs of two baby bird-like dinosaurs in its belly.",
+     "status": "documented",
+     "refs": [
+      "therrien2023"
+     ]
+    },
+    {
+     "says": "Its shins, feet and toes were longer than those of a T. rex-type tyrannosaur of the same size.",
+     "status": "documented",
+     "refs": [
+      "currie2003"
+     ]
+    },
+    {
+     "says": "It was more lightly built than Daspletosaurus.",
+     "status": "documented",
+     "refs": [
+      "currie2003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "albertosaurus",
+   "name": "Albertosaurus",
+   "say": "At least a dozen, young and old, were found lying together.",
+   "how": [
+    {
+     "says": "At least a dozen, young and old, were found in one bonebed.",
+     "status": "documented",
+     "refs": [
+      "currie2010"
+     ]
+    },
+    {
+     "says": "Its skull was a little shorter and lower than in a T. rex-type tyrannosaur of the same size.",
+     "status": "documented",
+     "refs": [
+      "currie2003"
+     ]
+    },
+    {
+     "says": "It had long shins, long feet and long toes for its size.",
+     "status": "documented",
+     "refs": [
+      "currie2003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lythronax",
+   "name": "Lythronax",
+   "say": "A wide head and eyes that faced forward, long before T. rex.",
+   "how": [
+    {
+     "says": "Forward eyes probably helped it judge distance to prey.",
+     "status": "inferred",
+     "refs": [
+      "loewen2013"
+     ]
+    },
+    {
+     "says": "It had a short, narrow snout and a head very wide at the back.",
+     "status": "documented",
+     "refs": [
+      "loewen2013"
+     ]
+    },
+    {
+     "says": "Its eyes faced nearly forward, long before T. rex’s did.",
+     "status": "inferred",
+     "refs": [
+      "loewen2013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nanuqsaurus",
+   "name": "Nanuqsaurus",
+   "say": "It lived in the far north, where winter is dark for months.",
+   "how": [
+    {
+     "says": "No skin has been found. Its relatives had scales; the fluff here is a guess.",
+     "status": "inferred",
+     "refs": [
+      "bell2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qianzhousaurus",
+   "name": "Qianzhousaurus",
+   "say": "A long, thin snout with a row of bumps on top.",
+   "how": [
+    {
+     "says": "Its snout was about 70 percent of its skull. In other big tyrannosaurs it was about 60.",
+     "status": "documented",
+     "refs": [
+      "lu2014"
+     ]
+    },
+    {
+     "says": "A row of small bony bumps runs along the top of the nose.",
+     "status": "documented",
+     "refs": [
+      "lu2014"
+     ]
+    },
+    {
+     "says": "Its slim skull gave it a much weaker bite than its deep-skulled cousins.",
+     "status": "inferred",
+     "refs": [
+      "foster2021"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yutyrannus",
+   "name": "Yutyrannus",
+   "say": "The shaggy one. Its long feathers were found with its bones.",
+   "how": [
+    {
+     "says": "It lived in a cool climate, averaging around 10 degrees, where a coat may have helped.",
+     "status": "inferred",
+     "refs": [
+      "amiot2011"
+     ]
+    },
+    {
+     "says": "Long, shaggy, thread-like feathers were found with three of them.",
+     "status": "documented",
+     "refs": [
+      "xu2012"
+     ]
+    },
+    {
+     "says": "The threads were up to about 20 centimetres long on the neck.",
+     "status": "documented",
+     "refs": [
+      "xu2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guanlong",
+   "name": "Guanlong",
+   "say": "An early one: small, with long arms and a crest as thin as a coin.",
+   "how": [
+    {
+     "says": "The crest was too delicate for fighting, so it was probably for show.",
+     "status": "inferred",
+     "refs": [
+      "xu2006"
+     ]
+    },
+    {
+     "says": "A tall, paper-thin, air-filled crest runs along the top of the snout.",
+     "status": "documented",
+     "refs": [
+      "xu2006"
+     ]
+    },
+    {
+     "says": "The crest bone was only about 1.5 millimetres thick.",
+     "status": "documented",
+     "refs": [
+      "xu2006"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -390,11 +390,11 @@ srv.listen(0, '127.0.0.1', async () => {
     // the time panel is three rows (Evan, 15 Dec 2026: “Fix the time controls”): the bar with ▶ and its “?”, the chapters, and one row of buttons;
     // the moments are always the first thing “Take me to…” offers, and sit beside the title on no screen (17 Dec 2026: the moment's own line took
     // their place under the title; they repeated the bar's marks and these first offers)
-    { const tp = await p.evaluate(() => ({ h: Math.round(document.querySelector('.g3-time').getBoundingClientRect().height), side: document.querySelectorAll('.g3-moments').length,
+    { const tp = await p.evaluate(() => ({ scenes: document.querySelector('.g3-time .scenes').offsetHeight, h: Math.round(document.querySelector('.g3-time').getBoundingClientRect().height - document.querySelector('.g3-time .scenes').offsetHeight), side: document.querySelectorAll('.g3-moments').length,
         rows: new Set([...document.querySelectorAll('.g3-time button')].filter(b => b.offsetParent).map(b => Math.round(b.getBoundingClientRect().top / 8))).size }));
       await p.locator('.g3-findbtn:visible').first().click(); await p.waitForTimeout(200);
       tp.offer = (await p.locator('.g3-find-it').allInnerTexts()).map(x => x.split('\n')[0]); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      ok(dev + ': the time panel is small (the bar, its chapters and one row of buttons), and the moments are the first thing “Take me to…” offers', tp.h <= 160 && tp.side === 0
+      ok(dev + ': the time panel is small (the bar, its chapters and one row of buttons) under the row of live scenes, and the moments are the first thing “Take me to…” offers', tp.h <= 160 && tp.scenes <= 96 && tp.side === 0
         && tp.offer.length === 8 && tp.offer[0] === 'Today' && tp.offer.includes('The asteroid') && await p.locator('.g3-find').count() === 0, JSON.stringify(tp)); }
     // a pin and a “?” take a finger's 44 px on a touch screen, unseen round the dot (the share eval: most of a phone's targets were smaller)
     if (mob && ready) { const hit = await p.evaluate(() => { const b = [...document.querySelectorAll('button.g3-mk')].find(e => e.style.visibility !== 'hidden' && e.querySelector('i'));
@@ -2982,6 +2982,29 @@ srv.listen(0, '127.0.0.1', async () => {
     await ctx.close();
   }
   // a browser that cannot draw WebGL is told so on the front door, and offered the classic view and the drawn globe
+  // A FAMILY SIDE BY SIDE (Evan, 22 Dec 2026: “I want them side by side hanging out. So if a kid clicks into one, you can see them all” · “2 clicks
+  // away”): from a scene, the animal and then its family; every member drawn in code at one scale, at its own card's size; each fact says how sure
+  // it is and names its paper; the page says they did not all live together; and it holds still for people who ask for less motion
+  if (run('family')) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    const F = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'content', 'families.json'), 'utf8')), all = F.flatMap(f => f.members);
+    await p.goto(url + '#/diorama/hellcreek/at/66.5?who=Tyrannosaurus%20rex'); await p.waitForSelector('.dio-fam canvas[data-drawn]', { timeout: 60000 }); await p.locator('.dio-fam').tap(); await p.waitForSelector('.fam-big[data-drawn]', { timeout: 20000 });
+    const one = await p.evaluate(() => ({ hash: location.hash, who: document.querySelector('.fam-say h2').textContent, n: document.querySelectorAll('.fam-row li button').length, wide: document.documentElement.scrollWidth <= innerWidth }));
+    ok('a scene’s animal leads to its whole family in one more tap, at that animal', one.hash === '#/family/tyrannosaurs/tyrannosaurus-rex' && one.who === 'Tyrannosaurus rex' && one.n === F[0].members.length && one.wide, JSON.stringify(one));
+    const bad = []; for (const f of F) { await p.goto(url + '#/family/' + f.id + '/' + f.members[0].id); await p.waitForSelector('.fam-big[data-drawn]');
+      for (const m of f.members) { await p.locator('.fam-row button[data-id="' + m.id + '"]').click(); await p.waitForTimeout(60);
+        const got = await p.evaluate(id => { const ink = c => { const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let n = 0, e = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 200) { n++; if (y < 2 || x < 2 || x > c.width - 3) e++; } return [n, e]; };
+          const li = document.querySelector('.fam-row canvas[data-id="' + id + '"]'), box = document.querySelector('.fam-row button[data-id="' + id + '"]').getBoundingClientRect();
+          return { who: document.querySelector('.fam-say h2').textContent, on: document.querySelectorAll('.fam-row [aria-pressed=true]').length, ink: ink(li), w: box.width, h: box.height, how: document.querySelectorAll('.fam-how .badge').length, papers: document.querySelectorAll('.fam-how a[href^="https://doi.org/"]').length }; }, m.id);
+        if (got.who !== m.name || got.on !== 1 || got.ink[0] < 40 || got.ink[1] > 0 || got.w < 44 || got.h < 44 || got.how !== m.how.length || got.papers < got.how || !got.how) bad.push(m.id + ' ' + JSON.stringify(got)); } }
+    ok('every member of every family (' + all.length + ') is drawn whole in its row, answers a touch, and shows its facts with how sure each is and its paper', !bad.length, bad.slice(0, 4).join(' | '));
+    const say = await p.locator('.fam-true').innerText(), credit = await p.locator('.fam-credit').innerText(); ok('the page says the sizes are true, that most of them never met, and that the colours are imagined', /True sizes/.test(say) && /never met/.test(say) && /imagined/.test(credit), say);
+    const life = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'life.json'), 'utf8')), off = []; await p.goto(url + '#/family/tyrannosaurs');
+    for (const f of F) { await p.goto(url + '#/family/' + f.id); await p.waitForSelector('.fam-row'); for (const m of await p.evaluate(() => [...document.querySelectorAll('.fam-row li button')].map(x => ({ id: x.dataset.id, len: parseFloat(x.querySelector('small').textContent) })))) { const x = life.find(l => l.id === m.id); if (x.len && x.lk !== 't' && x.lk !== 's' && x.lk !== 'w' && Math.abs(x.len / m.len - 1) > 0.2) off.push(m.id + ' ' + m.len + ' drawn, ' + x.len + ' on its card'); } }
+    ok('each is drawn within a fifth of the length on its own card', !off.length, off.join(' | '));
+    const moves = async q => { const s = () => q.evaluate(() => document.querySelector('.fam-big').toDataURL()); const a = await s(); await q.waitForTimeout(1300); return a !== await s(); };
+    const alive = await moves(p); await p.emulateMedia({ reducedMotion: 'reduce' }); await p.goto(url + '#/family/raptors/velociraptor'); await p.reload(); await p.waitForSelector('.fam-big[data-drawn]'); await p.waitForTimeout(300); const held = await moves(p);
+    ok('the creature breathes and looks about, and holds still for people who ask for less motion', alive && !held, JSON.stringify({ alive, held }));
+    ok('the family pages raise no errors', !errs.length, errs.slice(0, 3).join(' | ')); await ctx.close(); }
   if (run('no-webgl')) { const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }); const p = await nb.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(2500);

@@ -18482,5 +18482,297 @@
 ],
 "first": "",
 "title_expected": "The smallest recorded specimen of Xiphactinus audax from the Niobrara Chalk of Kansas and its implications for juvenile ichthyodectid ecology"
+},
+"gignac2017": {
+"doi": "10.1038/s41598-017-02161-w",
+"title": "The Biomechanics Behind Extreme Osteophagy in Tyrannosaurus rex",
+"journal": "Scientific Reports",
+"year": 2017,
+"authors": [
+"Gignac",
+"Erickson"
+],
+"type": "journal-article",
+"targets": [
+"a:Tyrannosaurus rex"
+],
+"first": "",
+"title_expected": "The Biomechanics Behind Extreme Osteophagy in Tyrannosaurus rex"
+},
+"bell2017": {
+"doi": "10.1098/rsbl.2017.0092",
+"title": "Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution",
+"journal": "Biology Letters",
+"year": 2017,
+"authors": [
+"Bell",
+"Campione",
+"Persons",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Nanuqsaurus",
+"a:Tarbosaurus",
+"a:Tyrannosaurus rex"
+],
+"first": "",
+"title_expected": "Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution"
+},
+"currie2003": {
+"doi": "10.1139/e02-083",
+"title": "Allometric growth in tyrannosaurids (Dinosauria: Theropoda) from the Upper Cretaceous of North America and Asia",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2003,
+"authors": [
+"Currie"
+],
+"type": "journal-article",
+"targets": [
+"a:Albertosaurus",
+"a:Gorgosaurus",
+"a:Tarbosaurus"
+],
+"first": "",
+"title_expected": "Allometric growth in tyrannosaurids (Dinosauria: Theropoda) from the Upper Cretaceous of North America and Asia"
+},
+"warshaw2022": {
+"doi": "10.7717/peerj.14461",
+"title": "A transitional species of Daspletosaurus Russell, 1970 from the Judith River Formation of eastern Montana",
+"journal": "PeerJ",
+"year": 2022,
+"authors": [
+"Warshaw",
+"Fowler"
+],
+"type": "journal-article",
+"targets": [
+"a:Daspletosaurus"
+],
+"first": "",
+"title_expected": "A transitional species of Daspletosaurus Russell, 1970 from the Judith River Formation of eastern Montana"
+},
+"currie2010": {
+"doi": "10.1139/e10-072",
+"title": "On gregarious behavior in Albertosaurus This article is one of a series of papers published in this Special Issue on the theme Albertosaurus.",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2010,
+"authors": [
+"Currie",
+"Eberth"
+],
+"type": "journal-article",
+"targets": [
+"a:Albertosaurus"
+],
+"first": "",
+"title_expected": "On gregarious behavior in Albertosaurus"
+},
+"loewen2013": {
+"doi": "10.1371/journal.pone.0079420",
+"title": "Tyrant Dinosaur Evolution Tracks the Rise and Fall of Late Cretaceous Oceans",
+"journal": "PLoS ONE",
+"year": 2013,
+"authors": [
+"Loewen",
+"Irmis",
+"Sertich",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Lythronax"
+],
+"first": "",
+"title_expected": "Tyrant Dinosaur Evolution Tracks the Rise and Fall of Late Cretaceous Oceans"
+},
+"lu2014": {
+"doi": "10.1038/ncomms4788",
+"title": "A new clade of Asian Late Cretaceous long-snouted tyrannosaurids",
+"journal": "Nature Communications",
+"year": 2014,
+"authors": [
+"Lü",
+"Yi",
+"Brusatte",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Qianzhousaurus"
+],
+"first": "",
+"title_expected": "A new clade of Asian Late Cretaceous long-snouted tyrannosaurids"
+},
+"foster2021": {
+"doi": "10.1080/02724634.2021.1999251",
+"title": "The cranial anatomy of the long-snouted tyrannosaurid dinosaur Qianzhousaurus sinensis from the Upper Cretaceous of China",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2021,
+"authors": [
+"Foster",
+"Brusatte",
+"Carr",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Qianzhousaurus"
+],
+"first": "",
+"title_expected": "The cranial anatomy of the long-snouted tyrannosaurid dinosaur Qianzhousaurus sinensis from the Upper Cretaceous of China"
+},
+"amiot2011": {
+"doi": "10.1073/pnas.1011369108",
+"title": "Oxygen isotopes of East Asian dinosaurs reveal exceptionally cold Early Cretaceous climates",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2011,
+"authors": [
+"Amiot",
+"Wang",
+"Zhou",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Yutyrannus"
+],
+"first": "",
+"title_expected": "Oxygen isotopes of East Asian dinosaurs reveal exceptionally cold Early Cretaceous climates"
+},
+"lu2015": {
+"doi": "10.1038/srep11775",
+"title": "A large, short-armed, winged dromaeosaurid (Dinosauria: Theropoda) from the Early Cretaceous of China and its implications for feather evolution",
+"journal": "Scientific Reports",
+"year": 2015,
+"authors": [
+"Lü",
+"Brusatte"
+],
+"type": "journal-article",
+"targets": [
+"a:Dakotaraptor",
+"a:Velociraptor"
+],
+"first": "",
+"title_expected": "A large, short-armed, winged dromaeosaurid (Dinosauria: Theropoda) from the Early Cretaceous of China and its implications for feather evolution"
+},
+"persons2016": {
+"doi": "10.1038/srep19828",
+"title": "An approach to scoring cursorial limb proportions in carnivorous dinosaurs and an attempt to account for allometry",
+"journal": "Scientific Reports",
+"year": 2016,
+"authors": [
+"Persons IV",
+"Currie"
+],
+"type": "journal-article",
+"targets": [
+"a:Deinonychus"
+],
+"first": "",
+"title_expected": "An approach to scoring cursorial limb proportions in carnivorous dinosaurs and an attempt to account for allometry"
+},
+"senter2012": {
+"doi": "10.1371/journal.pone.0036790",
+"title": "New Dromaeosaurids (Dinosauria: Theropoda) from the Lower Cretaceous of Utah, and the Evolution of the Dromaeosaurid Tail",
+"journal": "PLoS ONE",
+"year": 2012,
+"authors": [
+"Senter",
+"Kirkland",
+"DeBlieux",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Utahraptor"
+],
+"first": "",
+"title_expected": "New Dromaeosaurids (Dinosauria: Theropoda) from the Lower Cretaceous of Utah, and the Evolution of the Dromaeosaurid Tail"
+},
+"xu2001": {
+"doi": "10.1038/35065589",
+"title": "Branched integumental structures in Sinornithosaurus and the origin of feathers",
+"journal": "Nature",
+"year": 2001,
+"authors": [
+"Xu",
+"Zhou",
+"Prum"
+],
+"type": "journal-article",
+"targets": [
+"a:Sinornithosaurus"
+],
+"first": "",
+"title_expected": "Branched integumental structures in Sinornithosaurus and the origin of feathers"
+},
+"cau2020": {
+"doi": "10.7717/peerj.8672",
+"title": "The body plan of Halszkaraptor escuilliei (Dinosauria, Theropoda) is not a transitional form along the evolution of dromaeosaurid hypercarnivory",
+"journal": "PeerJ",
+"year": 2020,
+"authors": [
+"Cau"
+],
+"type": "journal-article",
+"targets": [
+"a:Halszkaraptor"
+],
+"first": "",
+"title_expected": "The body plan of Halszkaraptor escuilliei (Dinosauria, Theropoda) is not a transitional form along the evolution of dromaeosaurid hypercarnivory"
+},
+"brownstein2019": {
+"doi": "10.1038/s41598-019-52867-2",
+"title": "Halszkaraptor escuilliei and the evolution of the paravian bauplan",
+"journal": "Scientific Reports",
+"year": 2019,
+"authors": [
+"Brownstein"
+],
+"type": "journal-article",
+"targets": [
+"a:Halszkaraptor"
+],
+"first": "",
+"title_expected": "Halszkaraptor escuilliei and the evolution of the paravian bauplan"
+},
+"norell2018b": {
+"doi": "10.1206/3899.1",
+"title": "A Second Specimen of Citipati Osmolskae Associated With a Nest of Eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia",
+"journal": "American Museum Novitates",
+"year": 2018,
+"authors": [
+"Norell",
+"Balanoff",
+"Barta",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Citipati",
+"a:Oviraptor"
+],
+"first": "",
+"title_expected": "A Second Specimen of Citipati Osmolskae Associated With a Nest of Eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia"
+},
+"lamanna2014": {
+"doi": "10.1371/journal.pone.0092022",
+"title": "A New Large-Bodied Oviraptorosaurian Theropod Dinosaur from the Latest Cretaceous of Western North America",
+"journal": "PLoS ONE",
+"year": 2014,
+"authors": [
+"Lamanna",
+"Sues",
+"Schachner",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Anzu"
+],
+"first": "",
+"title_expected": "A New Large-Bodied Oviraptorosaurian Theropod Dinosaur from the Latest Cretaceous of Western North America"
 }
 }

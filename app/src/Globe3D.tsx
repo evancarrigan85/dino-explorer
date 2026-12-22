@@ -1748,12 +1748,14 @@ export function Globe3D() {
           const xf = onDisc(xq, yc, m.w, m.h, ecx, ecy, R - 1); if (xf !== xf) { seen(m, false); continue; }
           stand(m, facing, xf, yc); }
         MK.n++; MK.part = true; MK.light++; return; }
-      const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes);
+      const boxes: [number, number, number, number][] = []; placeInside(w, h, boxes); const ui = uiBoxes(w, h);
       // (the open card's own mark is placed first, so no other name has taken its room: the Roman Empire's card stood open with no name on its land)
       const mine = CH.key ? marks.filter(m => CH.key === m.kind + ':' + m.text) : [];
       const box = (a: number, y0: number, wd: number, ht: number): [number, number, number, number] => [a - 2, y0 - 1, a + wd + 2, y0 + ht + 1];
       // (the screen's edges count as taken, all four: a name is never cut off by them, “Mosasaur…”; one wholly past an edge is not placed)
       const hit = (bb: [number, number, number, number]) => bb[0] < 2 || bb[2] > w - 2 || bb[1] < 2 || bb[3] > h - 2 || boxes.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
+      // (a land's or a sea's name never runs through the words over the globe: “EURASIA” ran into the header's sentence when the Earth was moved up, 22 Dec 2026)
+      const overUi = (bb: [number, number, number, number]) => ui.some(o => bb[0] < o[2] && bb[2] > o[0] && bb[1] < o[3] && bb[3] > o[1]);
       // one mark at one of its places. `strict`: only if it can be lettered there (a place of several is being tried, and nothing is written
       // unless it stands); otherwise as far as it can be shown at all: its name, its dot alone, or nothing
       const tryAt = (m: Mark, P: THREE.Vector3, strict: boolean, chosen: boolean): boolean => {
@@ -1810,7 +1812,7 @@ export function Globe3D() {
         if (strict && (bare || !dotted)) return false;
         if (bare && !chosen && (m.kind === 'work' || m.kind === 'route' || m.kind === 'empire' || (rim && own))) return no();
         if (bare) { x0 = xa; bx = box(x0, y0, m.dw || 14, m.h); }
-        if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) return no(); bx = box(x0, y0, m.w, m.h); }
+        if (!dotted) { x0 = onDisc(x, y0, m.w, m.h, ecx, ecy, R - 1); if (x0 !== x0) return no(); bx = box(x0, y0, m.w, m.h); if (overUi(bx)) return no(); }
         if (hit(bx) || bx[3] > cardTop) return no();
         if (m.cf !== flip) { m.cf = flip; m.el.classList.toggle('flip', flip); }
         if (m.cv !== cv) { m.el.classList.toggle('under', cv === 1); m.el.classList.toggle('over', cv === 2); m.cv = cv; }

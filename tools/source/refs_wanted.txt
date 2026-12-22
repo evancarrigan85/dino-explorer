@@ -1095,3 +1095,20 @@ mcdonald2006 | McDonald | 2006 | Sexual dimorphism in the skull of Harlan's grou
 mychajliw2020 | Mychajliw | 2020 | Exceptionally preserved asphaltic coprolites expand the spatiotemporal range of a North American paleoecological proxy | n:labrea | 10.1038/s41598-020-61996-y
 okeefe2023 | O’Keefe | 2023 | Pre–Younger Dryas megafaunal extirpation at Rancho La Brea linked to fire-driven state shift | n:labrea | 10.1126/science.abo3594
 merriam1911 | Merriam | 1911 | The fauna of Rancho La Brea. pt. I-II | n:labrea | 10.5962/bhl.title.61443
+gignac2017 | Gignac | 2017 | The Biomechanics Behind Extreme Osteophagy in Tyrannosaurus rex | a:Tyrannosaurus rex | 10.1038/s41598-017-02161-w
+bell2017 | Bell | 2017 | Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution | a:Nanuqsaurus, a:Tarbosaurus, a:Tyrannosaurus rex | 10.1098/rsbl.2017.0092
+currie2003 | Currie | 2003 | Allometric growth in tyrannosaurids (Dinosauria: Theropoda) from the Upper Cretaceous of North America and Asia | a:Albertosaurus, a:Gorgosaurus, a:Tarbosaurus | 10.1139/e02-083
+warshaw2022 | Warshaw | 2022 | A transitional species of Daspletosaurus Russell, 1970 from the Judith River Formation of eastern Montana | a:Daspletosaurus | 10.7717/peerj.14461
+currie2010 | Currie | 2010 | On gregarious behavior in Albertosaurus | a:Albertosaurus | 10.1139/e10-072
+loewen2013 | Loewen | 2013 | Tyrant Dinosaur Evolution Tracks the Rise and Fall of Late Cretaceous Oceans | a:Lythronax | 10.1371/journal.pone.0079420
+lu2014 | Lü | 2014 | A new clade of Asian Late Cretaceous long-snouted tyrannosaurids | a:Qianzhousaurus | 10.1038/ncomms4788
+foster2021 | Foster | 2021 | The cranial anatomy of the long-snouted tyrannosaurid dinosaur Qianzhousaurus sinensis from the Upper Cretaceous of China | a:Qianzhousaurus | 10.1080/02724634.2021.1999251
+amiot2011 | Amiot | 2011 | Oxygen isotopes of East Asian dinosaurs reveal exceptionally cold Early Cretaceous climates | a:Yutyrannus | 10.1073/pnas.1011369108
+lu2015 | Lü | 2015 | A large, short-armed, winged dromaeosaurid (Dinosauria: Theropoda) from the Early Cretaceous of China and its implications for feather evolution | a:Dakotaraptor, a:Velociraptor | 10.1038/srep11775
+persons2016 | Persons IV | 2016 | An approach to scoring cursorial limb proportions in carnivorous dinosaurs and an attempt to account for allometry | a:Deinonychus | 10.1038/srep19828
+senter2012 | Senter | 2012 | New Dromaeosaurids (Dinosauria: Theropoda) from the Lower Cretaceous of Utah, and the Evolution of the Dromaeosaurid Tail | a:Utahraptor | 10.1371/journal.pone.0036790
+xu2001 | Xu | 2001 | Branched integumental structures in Sinornithosaurus and the origin of feathers | a:Sinornithosaurus | 10.1038/35065589
+cau2020 | Cau | 2020 | The body plan of Halszkaraptor escuilliei (Dinosauria, Theropoda) is not a transitional form along the evolution of dromaeosaurid hypercarnivory | a:Halszkaraptor | 10.7717/peerj.8672
+brownstein2019 | Brownstein | 2019 | Halszkaraptor escuilliei and the evolution of the paravian bauplan | a:Halszkaraptor | 10.1038/s41598-019-52867-2
+norell2018b | Norell | 2018 | A Second Specimen of Citipati Osmolskae Associated With a Nest of Eggs from Ukhaa Tolgod, Omnogov Aimag, Mongolia | a:Citipati, a:Oviraptor | 10.1206/3899.1
+lamanna2014 | Lamanna | 2014 | A New Large-Bodied Oviraptorosaurian Theropod Dinosaur from the Latest Cretaceous of Western North America | a:Anzu | 10.1371/journal.pone.0092022

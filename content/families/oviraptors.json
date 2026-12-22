@@ -1,0 +1,149 @@
+{
+ "id": "oviraptors",
+ "name": "Oviraptor and its family",
+ "short": "oviraptor family",
+ "line": "Beaks, feathers and, on some, tall crests. They sat on their nests as birds do.",
+ "land": "dry",
+ "members": [
+  {
+   "id": "oviraptor",
+   "name": "Oviraptor",
+   "say": "Its name means “egg thief”. The eggs near it were probably its own.",
+   "how": [
+    {
+     "says": "It died on a nest, probably its own, not stealing eggs.",
+     "status": "inferred",
+     "refs": [
+      "norell2018b"
+     ]
+    },
+    {
+     "says": "Its only good skull is toothless, short-faced and badly crushed. Its crest here is a guess.",
+     "status": "documented",
+     "refs": [
+      "clark2002"
+     ]
+    },
+    {
+     "says": "Its face was longer and lower than Citipati’s.",
+     "status": "documented",
+     "refs": [
+      "clark2002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "citipati",
+   "name": "Citipati",
+   "say": "Found sitting on its nest, arms spread over the eggs.",
+   "how": [
+    {
+     "says": "Several adults were fossilised sitting on ring-shaped nests of eggs.",
+     "status": "documented",
+     "refs": [
+      "norell2018b"
+     ]
+    },
+    {
+     "says": "It had a short, deep, airy skull and a toothless beak.",
+     "status": "documented",
+     "refs": [
+      "clark2002"
+     ]
+    },
+    {
+     "says": "Its crest rose at the front, over the nostrils.",
+     "status": "documented",
+     "refs": [
+      "clark2002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anzu",
+   "name": "Anzu",
+   "say": "A tall, thin crest and long legs. It lived alongside T. rex.",
+   "how": [
+    {
+     "says": "It probably ate both plants and small animals.",
+     "status": "inferred",
+     "refs": [
+      "lamanna2014"
+     ]
+    },
+    {
+     "says": "It had a tall, thin, rounded crest like a cassowary’s.",
+     "status": "documented",
+     "refs": [
+      "lamanna2014"
+     ]
+    },
+    {
+     "says": "It had a toothless beak on a deep, narrow head.",
+     "status": "documented",
+     "refs": [
+      "lamanna2014"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caudipteryx",
+   "name": "Caudipteryx",
+   "say": "A fan of striped tail feathers, about a metre from beak to tail.",
+   "how": [
+    {
+     "says": "Swallowed stones in the belly helped grind food.",
+     "status": "documented",
+     "refs": [
+      "ji1998"
+     ]
+    },
+    {
+     "says": "A fan of feathers grew at the end of its short tail.",
+     "status": "documented",
+     "refs": [
+      "ji1998"
+     ]
+    },
+    {
+     "says": "Dark and light bands can be seen across the tail feathers.",
+     "status": "documented",
+     "refs": [
+      "ji1998"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gigantoraptor",
+   "name": "Gigantoraptor",
+   "say": "A giant with a beak: about eight metres long.",
+   "how": [
+    {
+     "says": "Its bones show it grew quickly and was about 11 when it died.",
+     "status": "documented",
+     "refs": [
+      "xu2007"
+     ]
+    },
+    {
+     "says": "About eight metres long, hundreds of times heavier than Caudipteryx.",
+     "status": "inferred",
+     "refs": [
+      "xu2007"
+     ]
+    },
+    {
+     "says": "Its legs were long and slender for something so heavy.",
+     "status": "documented",
+     "refs": [
+      "xu2007"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "id": "raptors",
+ "name": "The raptors",
+ "short": "raptor",
+ "line": "Feathered hunters with a curved claw held up on each foot. Some were the size of a crow, some as long as a van.",
+ "land": "dry",
+ "members": [
+  {
+   "id": "velociraptor",
+   "name": "Velociraptor",
+   "say": "About the weight of a turkey, with wings it could not fly with.",
+   "how": [
+    {
+     "says": "Bumps on the forearm show where big wing feathers were anchored.",
+     "status": "documented",
+     "refs": [
+      "turner2007"
+     ]
+    },
+    {
+     "says": "The rest of its feather coat is borrowed from smaller cousins, found with theirs.",
+     "status": "inferred",
+     "refs": [
+      "lu2015"
+     ]
+    },
+    {
+     "says": "Long bony rods stiffened its tail, but it could still curve sideways.",
+     "status": "documented",
+     "refs": [
+      "turner2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "utahraptor",
+   "name": "Utahraptor",
+   "say": "The heavyweight. Built more like a wrestler than a runner.",
+   "how": [
+    {
+     "says": "The rods in its tail were shorter than in most raptors, so it bent more easily.",
+     "status": "documented",
+     "refs": [
+      "senter2012"
+     ]
+    },
+    {
+     "says": "No feathers have been found with it. Its coat and wings are borrowed from relatives.",
+     "status": "inferred",
+     "refs": [
+      "turner2007"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deinonychus",
+   "name": "Deinonychus",
+   "say": "The raptor that changed our minds: dinosaurs could be quick and lively.",
+   "how": [
+    {
+     "says": "Its shins and feet were shorter than a fast runner’s.",
+     "status": "documented",
+     "refs": [
+      "persons2016"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dakotaraptor",
+   "name": "Dakotaraptor",
+   "say": "A big raptor from T. rex’s time, and an argued one. Some of its bones may belong to other animals.",
+   "how": [
+    {
+     "says": "Its body feathers are borrowed from smaller cousins.",
+     "status": "inferred",
+     "refs": [
+      "lu2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "austroraptor",
+   "name": "Austroraptor",
+   "say": "A long, low face and short arms, unlike any other raptor here.",
+   "how": [
+    {
+     "says": "Its skull was very long and low, about 80 centimetres.",
+     "status": "documented",
+     "refs": [
+      "novas2009"
+     ]
+    },
+    {
+     "says": "It had many small cone-shaped teeth, a bit like a fish-eater’s.",
+     "status": "documented",
+     "refs": [
+      "novas2009"
+     ]
+    },
+    {
+     "says": "Its arms were short for a raptor. The upper arm was under half the length of the thigh.",
+     "status": "documented",
+     "refs": [
+      "novas2009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balaur",
+   "name": "Balaur",
+   "say": "Two big claws on each foot, not one. Some scientists think it was a bird.",
+   "how": [
+    {
+     "says": "It lived on an island in what is now Romania.",
+     "status": "documented",
+     "refs": [
+      "csiki2010"
+     ]
+    },
+    {
+     "says": "Two raised sickle claws on each foot instead of one.",
+     "status": "documented",
+     "refs": [
+      "csiki2010"
+     ]
+    },
+    {
+     "says": "Only two fingers of its hand still worked.",
+     "status": "documented",
+     "refs": [
+      "csiki2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sinornithosaurus",
+   "name": "Sinornithosaurus",
+   "say": "Covered in fluff, probably rusty brown and black.",
+   "how": [
+    {
+     "says": "Fluffy, branching feathers were found all round its skeleton.",
+     "status": "documented",
+     "refs": [
+      "xu2001"
+     ]
+    },
+    {
+     "says": "Tiny colour grains in the feathers suggest reddish-brown and black.",
+     "status": "inferred",
+     "refs": [
+      "zhang2010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "microraptor",
+   "name": "Microraptor",
+   "say": "Four wings and glossy black feathers, like a crow’s.",
+   "how": [
+    {
+     "says": "Tiny colour grains in the feathers show glossy black, like a crow.",
+     "status": "documented",
+     "refs": [
+      "li2012"
+     ]
+    },
+    {
+     "says": "Its long tail ended in a narrow fan with two streamers.",
+     "status": "documented",
+     "refs": [
+      "li2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "halszkaraptor",
+   "name": "Halszkaraptor",
+   "say": "A neck like a swan’s and a snout full of tiny teeth.",
+   "how": [
+    {
+     "says": "It may have paddled and caught small water animals, rather like a merganser duck.",
+     "status": "inferred",
+     "refs": [
+      "cau2020"
+     ]
+    },
+    {
+     "says": "Its neck made up half the length from snout to hips.",
+     "status": "documented",
+     "refs": [
+      "cau2017"
+     ]
+    },
+    {
+     "says": "Its flat snout had many small teeth and a rich network of nerves.",
+     "status": "documented",
+     "refs": [
+      "brownstein2019"
+     ]
+    }
+   ]
+  }
+ ]
+}
