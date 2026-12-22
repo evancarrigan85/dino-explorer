@@ -1,0 +1,330 @@
+{
+ "animals": [
+  {
+   "name": "Western camel",
+   "latin": "Camelops hesternus",
+   "what": "A tall camel whose kind walked down to this lake to drink.",
+   "len_m": 3.0,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "One trackway of a single walking camel is described.",
+   "same_place": "Lake Otero Fauna, from about 12 sites on the lake’s western shore. Linked radiocarbon dates run from 19,430 to 31,640 radiocarbon years, so most of it is older than the scene and only the youngest end meets it. A camel trackway also crosses the same lake flat, but it is not dated.",
+   "status": "inferred",
+   "looks": "Long legs, long neck, long narrow head, small ears, two-toed padded feet, thin tail; hump unknown. Sandy-brown shaggy coat (imagined).",
+   "nearest_drawn": "c-camel",
+   "does": "Paces across the damp flat to the water.",
+   "eats": "Leaves, shrubs and grass (inferred)",
+   "eaten_by": [
+    "Dire wolf"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "damp-flat",
+   "refs": [
+    "morgan2002",
+    "lucas2002tracks",
+    "bustos2018"
+   ],
+   "read": "Morgan and Lucas 2002 abstract and later reviews, read as search extracts."
+  },
+  {
+   "name": "Ice age horse",
+   "latin": "Equus sp.",
+   "what": "A wild horse; its kind died out here long ago.",
+   "len_m": 2.2,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "herd",
+   "lives_why": "None is shown here; a small group is a choice.",
+   "same_place": "Lake Otero Fauna, from about 12 sites on the lake’s western shore. Linked radiocarbon dates run from 19,430 to 31,640 radiocarbon years, so most of it is older than the scene and only the youngest end meets it. ",
+   "status": "inferred",
+   "looks": "Stocky pony-like horse, large head, short upright mane, dark tail. Dun coat with a pale belly (imagined).",
+   "nearest_drawn": "c-western-horse",
+   "does": "Grazes on the drier ground behind the marsh.",
+   "eats": "Grass (inferred)",
+   "eaten_by": [
+    "Dire wolf"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "sage-ground",
+   "refs": [
+    "morgan2002"
+   ],
+   "read": "Morgan and Lucas 2002 abstract and later reviews, read as search extracts. Sources disagree on the species, so give none."
+  },
+  {
+   "name": "Muskrat",
+   "latin": "Ondatra zibethicus",
+   "what": "A plump, furry swimmer with a long, flat-sided tail.",
+   "len_m": 0.5,
+   "len_basis": "about, from the living species, with its tail",
+   "zone": "water",
+   "lives": "pair",
+   "lives_why": "None is shown; living muskrats live in families.",
+   "same_place": "Lake Otero Fauna, from about 12 sites on the lake’s western shore. Linked radiocarbon dates run from 19,430 to 31,640 radiocarbon years, so most of it is older than the scene and only the youngest end meets it. It is taken as a sign of lasting water.",
+   "status": "inferred",
+   "looks": "Round furry body, short legs, tiny ears, long scaly tail flattened from side to side. Dark brown (from the living species).",
+   "nearest_drawn": null,
+   "does": "Swims through the reeds with a stem in its mouth.",
+   "eats": "Cattails, reeds and other water plants",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "reed-marsh",
+   "refs": [
+    "morgan2002"
+   ],
+   "read": "Morgan and Lucas 2002 abstract and later reviews, read as search extracts."
+  },
+  {
+   "name": "Vole",
+   "latin": "Microtus sp.",
+   "what": "A small, round, short-tailed mouse-like animal of damp, grassy places.",
+   "len_m": 0.15,
+   "len_basis": "about, from living species",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Lake Otero Fauna, from about 12 sites on the lake’s western shore. Linked radiocarbon dates run from 19,430 to 31,640 radiocarbon years, so most of it is older than the scene and only the youngest end meets it. It is taken as a sign of moister, partly wooded country than today.",
+   "status": "inferred",
+   "looks": "Blunt nose, tiny ears, short tail, chunky body. Grey-brown (from living species).",
+   "nearest_drawn": null,
+   "does": "Runs along little paths under the sedges.",
+   "eats": "Grass, sedge and roots",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "reed-marsh",
+   "refs": [
+    "morgan2002"
+   ],
+   "read": "Morgan and Lucas 2002 abstract and later reviews, read as search extracts."
+  },
+  {
+   "name": "Frog",
+   "latin": "a true frog; kind not checked",
+   "what": "A frog, a sign that the lake edge held lasting water.",
+   "len_m": 0.08,
+   "len_basis": "about, from living species",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "Frogs are said to be common in the fauna, but not how they lived.",
+   "same_place": "Lake Otero Fauna, from about 12 sites on the lake’s western shore. Linked radiocarbon dates run from 19,430 to 31,640 radiocarbon years, so most of it is older than the scene and only the youngest end meets it. Frogs are described as abundant.",
+   "status": "inferred",
+   "looks": "Smooth-skinned frog with long hind legs, large eardrum, webbed toes. Green-brown with dark spots (imagined).",
+   "nearest_drawn": null,
+   "does": "Sits at the edge and jumps in when feet come near.",
+   "eats": "Insects",
+   "eaten_by": [
+    "Shore bird",
+    "Small snake"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "reed-marsh",
+   "refs": [
+    "morgan2002"
+   ],
+   "read": "Morgan and Lucas 2002 abstract and later reviews, read as search extracts."
+  },
+  {
+   "name": "Small snake",
+   "latin": "Colubridae",
+   "what": "A harmless snake of an everyday, slender kind.",
+   "len_m": 0.7,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Lake Otero Fauna, from about 12 sites on the lake’s western shore. Linked radiocarbon dates run from 19,430 to 31,640 radiocarbon years, so most of it is older than the scene and only the youngest end meets it. ",
+   "status": "inferred",
+   "looks": "Slender, smooth, small head. Brown with faint stripes or blotches (imagined).",
+   "nearest_drawn": "sanajeh",
+   "does": "Slips through sedge at the marsh edge.",
+   "eats": "Frogs, voles and insects (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "reed-marsh",
+   "refs": [
+    "morgan2002"
+   ],
+   "read": "Morgan and Lucas 2002 abstract and later reviews, read as search extracts. Its genus was not given in what we read."
+  },
+  {
+   "name": "Bear, perhaps",
+   "latin": "possible ursid",
+   "what": "A track in the dated layers may be a bear’s, but nobody is sure.",
+   "len_m": 1.9,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Locality 2, White Sands: listed as ‘possible ursid’ among the tracks from the dated footprint layers, 23,500–21,700 years ago.",
+   "status": "inferred",
+   "looks": "Bear body, short tail, flat broad feet with five toes. Kind unknown, so keep it far off. Brown (imagined).",
+   "nearest_drawn": "arctodus-short-faced-bear",
+   "does": "Crosses the far flat alone.",
+   "eats": "Unknown",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "damp-flat",
+   "refs": [
+    "springer2026"
+   ],
+   "read": "Abstract and a figure caption read as an extract. Best drawn small and labelled ‘perhaps’, or left as a track."
+  }
+ ],
+ "habitats": [
+  {
+   "id": "lake-shallows",
+   "name": "Lake shallows",
+   "ground": "Still, shallow water over soft gypsum mud.",
+   "plants": "Ditch grass, a thin water plant.",
+   "who": [
+    "Shore bird",
+    "Columbian mammoth"
+   ],
+   "status": "documented",
+   "why": "Its seeds, in the footprint layers, were used to date them.",
+   "refs": [
+    "bennett2021",
+    "pigati2023"
+   ]
+  },
+  {
+   "id": "damp-flat",
+   "name": "Damp mud flat",
+   "ground": "Pale, wet gypsum mud that takes a footprint.",
+   "plants": "Almost none.",
+   "who": [
+    "Teenagers",
+    "Children",
+    "A grown-up pulling a load",
+    "Someone carrying a small child",
+    "Columbian mammoth",
+    "Dire wolf",
+    "Giant ground sloth",
+    "Western camel",
+    "Bear, perhaps"
+   ],
+   "status": "documented",
+   "why": "The tracks were made on this ground. The camel’s are undated.",
+   "refs": [
+    "bennett2021",
+    "bustos2018",
+    "springer2026"
+   ]
+  },
+  {
+   "id": "reed-marsh",
+   "name": "Reed and sedge marsh",
+   "ground": "Dark wet mud in a low hollow.",
+   "plants": "Reeds, cattails and sedges.",
+   "who": [
+    "Muskrat",
+    "Vole",
+    "Frog",
+    "Small snake",
+    "Shore bird"
+   ],
+   "status": "documented",
+   "why": "Wet ground with these plants is read from the layers. The small animals’ bones are from other shore sites, mostly older.",
+   "refs": [
+    "holliday2025",
+    "morgan2002"
+   ]
+  },
+  {
+   "id": "stream-wash",
+   "name": "Small stream and wash",
+   "ground": "Thin water over gypsum and quartz sand from the hills.",
+   "plants": "Thin, along the edges.",
+   "who": [
+    "Giant ground sloth",
+    "Children"
+   ],
+   "status": "inferred",
+   "why": "Stream layers are recorded among the footprint beds; who stood there is imagined.",
+   "refs": [
+    "springer2026",
+    "holliday2025"
+   ]
+  },
+  {
+   "id": "sage-ground",
+   "name": "Drier ground with sagebrush",
+   "ground": "Firm, dry silt above the lake flat.",
+   "plants": "Sagebrush, low plants, a few oaks.",
+   "who": [
+    "Ice age horse",
+    "Western camel",
+    "Giant ground sloth"
+   ],
+   "status": "documented",
+   "why": "A change from conifer country to sagebrush and oak steppe is read from pollen. The animals’ place here is inferred.",
+   "refs": [
+    "springer2026",
+    "pigati2023"
+   ]
+  },
+  {
+   "id": "far-woods",
+   "name": "Woodland on the far slopes",
+   "ground": "Stony hill slopes, well beyond a kilometre: background only.",
+   "plants": "Pinyon pine, juniper and oak.",
+   "who": [],
+   "status": "inferred",
+   "why": "Packrat nests in the Sacramento Mountains record this wood about 18,000–16,000 radiocarbon years ago.",
+   "refs": [
+    "vandevender1984"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Bison or other bovid",
+   "why": "Tracks are reported on the lake flat but are not dated, and no bison bone was confirmed in the fauna."
+  },
+  {
+   "name": "Big cat",
+   "why": "Cat tracks are reported on the lake flat; undated, kind unknown."
+  },
+  {
+   "name": "Mastodon, woodpecker, tiger salamander",
+   "why": "Mentioned on web pages about the lake; no matched paper read gives their age."
+  },
+  {
+   "name": "Pupfish",
+   "why": "It lives in the basin today. Fish scales occur in the lake beds, but the kind was not named in what we read."
+  },
+  {
+   "name": "Pronghorn, dwarf pronghorn, tortoise",
+   "why": "No record from the lake was found."
+  }
+ ],
+ "refs_new": {
+  "morgan2002": {
+   "doi": "10.56577/ffc-53.267",
+   "title": "Pleistocene vertebrates from the White Sands Missile Range, southern New Mexico",
+   "year": 2002,
+   "first_author": "Morgan",
+   "journal": "Geology of White Sands"
+  },
+  "lucas2002tracks": {
+   "doi": "10.56577/ffc-53.285",
+   "title": "Mammal footprints from the upper Pleistocene of the Tularosa Basin, Dona Ana County, New Mexico",
+   "year": 2002,
+   "first_author": "Lucas",
+   "journal": "Geology of White Sands"
+  },
+  "vandevender1984": {
+   "doi": "10.1016/0033-5894(84)90028-0",
+   "title": "Biogeographic Implications of a Packrat Midden Sequence from the Sacramento Mountains, South-Central New Mexico",
+   "year": 1984,
+   "first_author": "Van Devender",
+   "journal": "Quaternary Research"
+  }
+ },
+ "notes": [
+  "Conflict to settle: the scene’s ‘never’ list has ‘camel’. The camel is well recorded at this lake, in bones and in an undated trackway, but not in the dated footprint layers. Remove it from ‘never’ only if ‘inferred’ is acceptable.",
+  "Bustos 2018 dated the sloth-and-human tracks it studied to about 15,600–10,000 years ago, so undated tracks on the flat may be much younger than the scene.",
+  "The story file for this scene has no ‘web’."
+ ]
+}

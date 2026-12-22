@@ -1,0 +1,393 @@
+{
+ "animals": [
+  {
+   "name": "Archanodon",
+   "latin": "Archanodon (giant freshwater clam)",
+   "what": "A giant river clam that sat half-buried in the mud.",
+   "len_m": 0.2,
+   "len_basis": "about; papers read call the clams gigantic but their summaries give no number",
+   "zone": "water",
+   "lives": "flock",
+   "lives_why": "Documented: they occur in large numbers in the waterhole bed, some still in life position. For ‘flock’ read ‘bed’.",
+   "same_place": "Hebert beds, lower Joggins Formation: the bed of a waterhole on the drier plain. Same formation and age as the scene, different level from the hollow-tree swamp. Dendropupa and land animals with backbones are in the same bed.",
+   "status": "documented",
+   "looks": "Long oval shell, thick, dull olive to black-brown, half sunk in mud at a tilt with the hind end up and a slit open to the water. Imagined colour.",
+   "nearest_drawn": null,
+   "does": "Sifts river water for food; lies still in the damp mud when the river stops.",
+   "eats": "Tiny food sifted from the water",
+   "eaten_by": [],
+   "habitat": "waterhole",
+   "refs": [
+    "hebert2004",
+    "falconlang2004"
+   ]
+  },
+  {
+   "name": "A giant embolomere",
+   "latin": "Embolomeri, not named",
+   "what": "A long, low water hunter, bigger than any other four-legged animal here.",
+   "len_m": 2.0,
+   "len_basis": "about, a guess: known from one hip bone, larger than any Calligenethlon hip; no body length given in the summary",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "Only one bone is known, so nothing about groups.",
+   "same_place": "Hebert beds, Joggins Formation: the same waterhole bed as Archanodon. The paper calls it the largest four-legged animal known from the cliffs.",
+   "status": "documented",
+   "looks": "Scale up Calligenethlon: very long body, short weak legs, deep long-jawed head, eel-like tail with a fin. Everything but the hip is borrowed from relatives. Imagined colour: dark brown.",
+   "nearest_drawn": "c-calligenethlon",
+   "does": "Waits in the last deep pool while others come to drink.",
+   "eats": "Fish and smaller animals, by comparison with relatives",
+   "eaten_by": [],
+   "habitat": "waterhole",
+   "refs": [
+    "adams2026",
+    "falconlang2004"
+   ]
+  },
+  {
+   "name": "Andersonerpeton",
+   "latin": "Andersonerpeton longidentatum",
+   "what": "A snake-shaped animal with no legs, related to the first four-legged animals.",
+   "len_m": 0.5,
+   "len_basis": "about, from relatives; only half a lower jaw is known",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "One jaw is known, so nothing about groups.",
+   "same_place": "Joggins Formation; described by Dawson among the hollow-tree animals and re-studied in 2018. A search extract of the paper says it comes from the old forest layer.",
+   "status": "documented",
+   "looks": "Long, thin, legless body like a small snake, slim head with long, thin, back-curved teeth. The jaw is real; the legless body is worked out from its group, the aistopods. Imagined colour: grey-brown rings.",
+   "nearest_drawn": null,
+   "does": "Slides through leaf litter round rotting stumps.",
+   "eats": "Small animals, judging by its teeth",
+   "eaten_by": [
+    "Dendrerpeton",
+    "Calligenethlon"
+   ],
+   "habitat": "stump-forest",
+   "refs": [
+    "pardo2018"
+   ]
+  },
+  {
+   "name": "Steenerpeton",
+   "latin": "Steenerpeton silvae",
+   "what": "A small, scaly, lizard-shaped animal that may have been a burrower.",
+   "len_m": 0.15,
+   "len_basis": "about, from relatives; no measurement read",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Named in 2020 from bones in the classic Joggins collection of small tree-stump animals, Joggins Formation.",
+   "status": "documented",
+   "looks": "Small microsaur: long low body, tiny legs, short tail, blunt solid head, small scales. Imagined colour: dull brown.",
+   "nearest_drawn": "c-hylonomus",
+   "does": "Pushes under bark and litter by the stumps. Its close relatives have digging features; whether it dug is inferred.",
+   "eats": "Insects, millipedes and other tiny animals, inferred",
+   "eaten_by": [
+    "Dendrerpeton"
+   ],
+   "habitat": "stump-forest",
+   "refs": [
+    "mann2020",
+    "reisz2025"
+   ]
+  },
+  {
+   "name": "Protoclepsydrops",
+   "latin": "Protoclepsydrops haplous",
+   "what": "A lizard-shaped animal, perhaps an early cousin of the family that led to mammals.",
+   "len_m": 0.3,
+   "len_basis": "about, from relatives; only a few back and arm bones are known and no size was found",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Joggins Formation. Two papers read in summary (1996 and 2025) list it with Hylonomus as the only two animals of the reptile-and-mammal branch here.",
+   "status": "documented",
+   "looks": "Hylonomus-like but sturdier: slim body, four sprawled legs, long tail, slightly longer head. The head is not known. Imagined colour: rusty brown.",
+   "nearest_drawn": "c-hylonomus",
+   "does": "Hunts on fallen logs and dry hummocks.",
+   "eats": "Insects and other small animals, inferred",
+   "eaten_by": [
+    "Dendrerpeton",
+    "Calligenethlon"
+   ],
+   "habitat": "stump-forest",
+   "refs": [
+    "reisz1996",
+    "reisz2025"
+   ]
+  },
+  {
+   "name": "A tiny amphibian",
+   "latin": "known from its footprints, Batrachichnus salamandroides",
+   "what": "A tiny salamander-like animal. It left the smallest four-legged footprints known.",
+   "len_m": 0.04,
+   "len_basis": "about, a guess from the title ‘the smallest known tetrapod footprints’; no number was read",
+   "zone": "edge",
+   "lives": null,
+   "lives_why": "A single trackway was read about by title only.",
+   "same_place": "Trackway from the Joggins cliffs. The exact bed was not read.",
+   "status": "documented",
+   "looks": "Salamander shape: rounded head, soft body, four short legs, long tail, four toes in front and five behind. The body is worked out from the prints. Imagined colour: dark with pale spots.",
+   "nearest_drawn": "c-dendrerpeton",
+   "does": "Patters over wet mud at the water’s edge, leaving a stitch-like trail.",
+   "eats": "Tiny animals, imagined",
+   "eaten_by": [
+    "Dendrerpeton"
+   ],
+   "habitat": "channel-bank",
+   "refs": [
+    "stimson2012"
+   ]
+  },
+  {
+   "name": "A fin-spined fish",
+   "latin": "Gyracanthidae (family)",
+   "what": "A fish with long, ridged spines in front of its fins.",
+   "len_m": 1.0,
+   "len_basis": "about, from relatives; no measurement read",
+   "zone": "water",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Joggins Formation; listed in the 2015 review of every fish specimen from the cliffs, with Strepsodus’s and Orthacanthus’s groups.",
+   "status": "documented",
+   "looks": "Broad-fronted fish with a blunt head and small eyes, two very long, backswept, ridged spines at the chest fins, shorter spines before the other fins, shark-like upswept tail. Imagined colour: slate grey.",
+   "nearest_drawn": null,
+   "does": "Cruises near the bottom of the bay and river mouth.",
+   "eats": "Not certain; perhaps small food strained from the water",
+   "eaten_by": [
+    "Strepsodus",
+    "Orthacanthus"
+   ],
+   "habitat": "brackish-bay",
+   "refs": [
+    "carpenter2015"
+   ]
+  },
+  {
+   "name": "A lungfish",
+   "latin": "Dipnoi (group; the old Joggins name was dropped)",
+   "what": "A fish that could probably gulp air when the water went stale.",
+   "len_m": 0.5,
+   "len_basis": "about, from relatives; no measurement read",
+   "zone": "water",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Joggins Formation; lungfish are listed in the 2015 review. It says the Joggins kind once named Sagenodus plicatus is not valid.",
+   "status": "documented",
+   "looks": "Long, thick-bodied fish with big round scales, leaf-shaped paired fins, one long fin running round the tail, and crushing tooth plates. Imagined colour: olive-bronze.",
+   "nearest_drawn": null,
+   "does": "Noses through weedy, still channels.",
+   "eats": "Clams, small animals and plant bits crushed with tooth plates, inferred from the group",
+   "eaten_by": [
+    "Strepsodus",
+    "Orthacanthus",
+    "Calligenethlon"
+   ],
+   "habitat": "swamp-pool",
+   "refs": [
+    "carpenter2015"
+   ]
+  },
+  {
+   "name": "Small deep-bodied fish",
+   "latin": "Haplolepidae (family)",
+   "what": "A little fish with thick, shiny scales.",
+   "len_m": 0.07,
+   "len_basis": "about, from relatives; no measurement read",
+   "zone": "water",
+   "lives": "flock",
+   "lives_why": "No shoal is recorded in what I read. Drawing several together is imagined. For ‘flock’ read ‘shoal’.",
+   "same_place": "Joggins Formation; the group is listed in the 2015 review of Joggins fishes.",
+   "status": "documented",
+   "looks": "Thumb-sized, short-snouted, rather deep fish, glossy diamond scales, upswept tail. Imagined colour: bronze.",
+   "nearest_drawn": null,
+   "does": "Flickers in groups between drowned stems.",
+   "eats": "Tiny water animals, inferred",
+   "eaten_by": [
+    "Strepsodus",
+    "Orthacanthus",
+    "Calligenethlon"
+   ],
+   "habitat": "swamp-pool",
+   "refs": [
+    "carpenter2015",
+    "chipman2020"
+   ]
+  },
+  {
+   "name": "Pygocephalus",
+   "latin": "Pygocephalus",
+   "what": "A shrimp-like animal that rested on the sandy bottom of the bay.",
+   "len_m": 0.04,
+   "len_basis": "about, from relatives; no measurement read",
+   "zone": "water",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Upper Joggins Formation: body fossils are called common there, in dark limestones and ironstone lumps, and a resting mark with horseshoe-crab trails lies 876 m above the base. Same formation, a higher level than the hollow-tree beds.",
+   "status": "documented",
+   "looks": "Small, broad shrimp: shield over the front half, jointed belly often tucked under, short feelers, tail fan. Imagined colour: glassy brown.",
+   "nearest_drawn": null,
+   "does": "Rests on rippled sand, then scoots off, leaving a shrimp-shaped dent.",
+   "eats": "Scraps, inferred",
+   "eaten_by": [
+    "Small deep-bodied fish",
+    "A lungfish",
+    "Orthacanthus"
+   ],
+   "habitat": "brackish-bay",
+   "refs": [
+    "malay2024",
+    "carpenter2015"
+   ]
+  }
+ ],
+ "habitats": [
+  {
+   "id": "stump-forest",
+   "name": "Scale-tree swamp with hollow stumps",
+   "ground": "Grey-green mud and peat, with roots, fallen trunks and hummocks.",
+   "plants": "Sigillaria and Lepidodendron, bare trunks with small crowns; ferns and seed ferns below.",
+   "who": [
+    "Hylonomus",
+    "Dendrerpeton",
+    "Dendropupa",
+    "Xyloiulus",
+    "Arthropleura",
+    "Andersonerpeton",
+    "Steenerpeton",
+    "Protoclepsydrops",
+    "Brodia"
+   ],
+   "status": "documented",
+   "why": "Upright trees with land animals inside them are what made the cliffs famous. Which animals lived in the stumps and which fell in is still argued over. Andersonerpeton, Steenerpeton and Protoclepsydrops are placed here by inference from the old collections; Brodia is imagined.",
+   "refs": [
+    "dawson1854",
+    "davies2006",
+    "calder2006",
+    "calder2026"
+   ]
+  },
+  {
+   "id": "swamp-pool",
+   "name": "Still, dark pools between the trees",
+   "ground": "Black-brown water over peat and mud.",
+   "plants": "Fallen trunks, floating leaves, fern fronds at the edge.",
+   "who": [
+    "Calligenethlon",
+    "A lungfish",
+    "Small deep-bodied fish",
+    "Strepsodus"
+   ],
+   "status": "inferred",
+   "why": "Standing water in the coastal forest is well supported. The review says these fish lived in water from salt to fresh, so any of them could be here; exact pools are imagined.",
+   "refs": [
+    "falconlang2003b",
+    "carpenter2015"
+   ]
+  },
+  {
+   "id": "channel-bank",
+   "name": "Muddy river bank and bar",
+   "ground": "Ripple-marked grey sand and wet mud, with a skin of microbes in places.",
+   "plants": "Dense Calamites, giant horsetails, on bars and edges.",
+   "who": [
+    "Arthropleura",
+    "A tiny amphibian",
+    "Dendrerpeton",
+    "Brodia"
+   ],
+   "status": "documented",
+   "why": "At Coal Mine Point big Arthropleura trails and the prints of four-legged animals cross a microbe-covered channel floor. The tiny prints’ own bed was not read.",
+   "refs": [
+    "prescott2014",
+    "ielpi2015",
+    "stimson2012"
+   ]
+  },
+  {
+   "id": "brackish-bay",
+   "name": "Shallow, slightly salty bay",
+   "ground": "Dark mud and rippled sand under flat water, with shell beds.",
+   "plants": "None on the bottom; drifting logs. Small cordaite trees near the shore.",
+   "who": [
+    "a horseshoe crab",
+    "Orthacanthus",
+    "Strepsodus",
+    "A fin-spined fish",
+    "Pygocephalus"
+   ],
+   "status": "documented",
+   "why": "Limestones, horseshoe-crab trails and shrimps record this bay. It came and went, so bay and forest are often different layers at one spot.",
+   "refs": [
+    "grey2011b",
+    "archer1995",
+    "carpenter2015",
+    "malay2024",
+    "falconlang2005"
+   ]
+  },
+  {
+   "id": "waterhole",
+   "name": "Shrinking waterhole on the red plain",
+   "ground": "Dull red earth; a sandy river bed with one last muddy pool.",
+   "plants": "Fire-prone cordaite scrub on the plain; scale trees and horsetails only at the wet edge.",
+   "who": [
+    "Archanodon",
+    "A giant embolomere",
+    "Dendropupa",
+    "Dendrerpeton"
+   ],
+   "status": "documented",
+   "why": "The Hebert beds are read as exactly this: a drought waterhole with giant clams, land snails and four-legged animals. It is another level of the same formation. Dendrerpeton there is inferred: the summary only says ‘tetrapods’.",
+   "refs": [
+    "falconlang2004",
+    "hebert2004",
+    "adams2026",
+    "falconlang2006"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Archerpeton and Asaphestera",
+   "why": "The 2020 and 2025 papers say their fossils cannot be told apart safely from other animals. Not good names to draw."
+  },
+  {
+   "name": "Hylerpeton",
+   "why": "Real and from the stumps, but I found no paper I could read that says what it looked like."
+  },
+  {
+   "name": "Any large plant-eating animal with a backbone",
+   "why": "None is known here at this age. The plant-eaters were millipedes, Arthropleura and snails."
+  },
+  {
+   "name": "Giant griffinflies, spiders, scorpions and sea scorpions",
+   "why": "Named in older or general lists only; no paper I could check puts a named one here. A 1957 survey of the region’s arthropods (10.4095/101505) may settle it."
+  },
+  {
+   "name": "Dromillopus track-maker",
+   "why": "An amphibian at least 20 cm long is known from prints here (10.1139/e96-054), but it may simply be Dendrerpeton."
+  },
+  {
+   "name": "Tubeworms and small clams",
+   "why": "Tubeworms on shells are documented (zaton2014) but too small to draw except in a close-up."
+  }
+ ],
+ "refs_new": {
+  "pardo2018": {
+   "doi": "10.1098/rsos.181056",
+   "title": "A basal aïstopod from the earliest Pennsylvanian of Canada, and the antiquity of the first limbless tetrapod lineage",
+   "year": 2018,
+   "first_author": "Jason D. Pardo",
+   "journal": "Royal Society Open Science"
+  },
+  "malay2024": {
+   "doi": "10.4138/atlgeo.2024.009",
+   "title": "A new cubichnium ichnogenus and ichnospecies, Pygocephalichnium reidi, from the Pennsylvanian UNESCO World Heritage Site at Joggins Fossil Cliffs, Canada, and associated ichnotaxa",
+   "year": 2024,
+   "first_author": "Bailey C. Malay",
+   "journal": "Atlantic Geoscience"
+  }
+ }
+}

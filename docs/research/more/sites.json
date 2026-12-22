@@ -1,0 +1,4770 @@
+{
+ "notes": [
+  "All DOIs were matched in Crossref for this file; keys not in refs_new are already in tools/source/refs.json.",
+  "Crossref records and abstracts were read, and web-search summaries. Full papers were not: the hosts are closed to this session. Claims in ‘landscape’, ‘lives’ and ‘danger’ need checking against the full paper before they reach the page.",
+  "len_basis says whether each length was read in a source or is general knowledge to be checked.",
+  "lat and lon are good to about 0.1 degree.",
+  "Other places looked at, not worked up: Olduvai (lake shore, two hominins), Tendaguru (sauropods by a lagoon, a third Jurassic scene), Cleveland Shale (Dunkleosteus), an Australian marsupial-lion cave.",
+  "The Jurassic stays at two scenes and gains none here.",
+  "No mangrove or desert-oasis site is in this set: nothing in the set should be painted as one."
+ ],
+ "sites": [
+  {
+   "id": "pisco",
+   "name": "Cerro Colorado, the megalodon sea",
+   "where": "Pisco Formation, Ica Desert, southern Peru",
+   "period": "Neogene",
+   "t": 9.2,
+   "age_range": [
+    8.9,
+    9.9
+   ],
+   "age_refs": [
+    "bosio2020",
+    "gariboldi2017",
+    "dicelma2016"
+   ],
+   "lat": -14.35,
+   "lon": -75.88,
+   "why": "Evan’s megalodon sea, and the one place where megalodon and the giant toothed whale Livyatan come from the same beds.",
+   "landscape": "A shallow, food-rich bay on the Pacific coast of South America, with sandy shallows passing out to diatom-rich mud. The sea floor was low in oxygen at times, so carcasses lay undisturbed and were buried whole (bosio2021, dicelma2016). No plants are described from these marine beds; the dry coast behind is inferred and should be left as bare, hazy shore.",
+   "habitats": [
+    {
+     "name": "Open bay, seen from above",
+     "ground": "Green, plankton-rich water over mud",
+     "plants": "none known; plankton blooms",
+     "who": [
+      "Megalodon",
+      "Livyatan",
+      "Small sperm whale",
+      "Beaked whale",
+      "Small baleen whales",
+      "Broad-toothed mako",
+      "Sardines",
+      "Small dolphins",
+      "Little beaked whale"
+     ]
+    },
+    {
+     "name": "Shallows and surf line",
+     "ground": "Sand and shell",
+     "plants": "none known",
+     "who": [
+      "Seals",
+      "Marine crocodile",
+      "Sea turtle",
+      "Seabirds"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Megalodon",
+     "what": "giant toothed shark, Otodus megalodon",
+     "len_m": 16,
+     "zone": "water",
+     "lives": "Cruises alone. Bite marks on small baleen whales from the same formation show what it ate.",
+     "refs": [
+      "landini2017",
+      "collareta2017",
+      "shimada2025",
+      "cooper2022",
+      "perez2021",
+      "shimada2019"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Livyatan",
+     "what": "giant hunting sperm whale with teeth in both jaws",
+     "len_m": 15,
+     "zone": "water",
+     "lives": "Comes up to breathe. Built to bite large prey, probably baleen whales.",
+     "refs": [
+      "lambert2010",
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Small sperm whale",
+     "what": "Acrophyseter-like hunting sperm whale",
+     "len_m": 4.5,
+     "zone": "water",
+     "lives": "Hunts smaller animals near the surface.",
+     "refs": [
+      "lambert2016"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Beaked whale",
+     "what": "Messapicetus gregarius, long-snouted",
+     "len_m": 4.3,
+     "zone": "water",
+     "lives": "Feeds on sardines near the surface, unlike its deep-diving relatives today.",
+     "refs": [
+      "lambert2015zip",
+      "bianucci2010"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Small baleen whales",
+     "what": "cetotheriids",
+     "len_m": 5,
+     "zone": "water",
+     "lives": "Feed on shoaling fish; one was found with fish still in its stomach.",
+     "refs": [
+      "collareta2015",
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Little beaked whale",
+     "what": "Chimuziphius coloradensis",
+     "len_m": 4,
+     "zone": "water",
+     "lives": "A second, rarer beaked whale.",
+     "refs": [
+      "bianucci2016zip"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Small dolphins",
+     "what": "kentriodontid-like dolphins and pontoporiids",
+     "len_m": 2,
+     "zone": "water",
+     "lives": "Surface in small numbers.",
+     "refs": [
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Broad-toothed mako",
+     "what": "Cosmopolitodus hastalis, a big mackerel shark",
+     "len_m": 5,
+     "zone": "water",
+     "lives": "Hunts fish and small whales.",
+     "refs": [
+      "landini2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sardines",
+     "what": "fish close to the living Sardinops",
+     "len_m": 0.33,
+     "zone": "water",
+     "lives": "Great silver shoals at the surface: the food under everything else.",
+     "refs": [
+      "lambert2015zip",
+      "collareta2015"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Seals",
+     "what": "early true seals",
+     "len_m": 2,
+     "zone": "edge",
+     "lives": "In the shallows.",
+     "refs": [
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Marine crocodile",
+     "what": "long-snouted crocodile relative",
+     "len_m": 6,
+     "zone": "edge",
+     "lives": "In warm shallows.",
+     "refs": [
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sea turtle",
+     "what": "marine turtle",
+     "len_m": 1.5,
+     "zone": "water",
+     "lives": "Drifts at the surface.",
+     "refs": [
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Seabirds",
+     "what": "seabirds, rare in these beds",
+     "len_m": 0.7,
+     "zone": "air",
+     "lives": "Gather over the fish.",
+     "refs": [
+      "bianucci2016cc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "A shoal of sardines near the surface with beaked whales and small baleen whales working it: both are preserved with their fish. Megalodon as a long shadow passing below, and Livyatan rising to breathe. Two giants in one sea is documented; a fight between them is not.",
+   "danger": "SIZE, the honest range: about 14 to 15 m from the biggest teeth by one careful method (shimada2019), 15.9 m for one individual rebuilt in 3D (cooper2022), about 20 m by another tooth method (perez2021), 16.4 m for the Belgian backbone and possibly 24.3 m for a Danish one, which its authors call an upper limit (shimada2025). No complete skeleton exists. Draw about 16 m and say “longer than a bus, perhaps as long as two; nobody has found a whole one”. Shape is disputed too: it was probably slimmer than a scaled-up great white. The bite-marked whales came from Aguada de Lomas, not Cerro Colorado (collareta2017). Seagoing sloths (Thalassocnus) come from other, mostly younger Pisco-basin sites; do not add one here (valenzuelatoro2025, amson2015). Leviathan was renamed Livyatan. The 8.9 to 9.9 million year bracket was read in a secondary summary; confirm it in the dating papers.",
+   "refs": [
+    "bianucci2016cc",
+    "landini2017",
+    "lambert2010",
+    "lambert2015zip",
+    "bosio2021",
+    "shimada2025",
+    "shimada2026",
+    "mccormack2022",
+    "dicelma2016",
+    "shimada2019",
+    "cooper2022",
+    "perez2021",
+    "collareta2017",
+    "valenzuelatoro2025",
+    "amson2015"
+   ]
+  },
+  {
+   "id": "denisova",
+   "name": "Denisova Cave",
+   "where": "Anui valley, Altai Mountains, southern Siberia, Russia",
+   "period": "Quaternary",
+   "t": 0.1,
+   "age_range": [
+    0.079,
+    0.15
+   ],
+   "age_refs": [
+    "douka2019",
+    "jacobs2019",
+    "jacobs2025"
+   ],
+   "lat": 51.4,
+   "lon": 84.68,
+   "why": "A cave that people, hyenas, wolves and bears took turns in, and the home of a girl with a Neanderthal mother and a Denisovan father.",
+   "landscape": "A limestone cave with three chambers opening onto a mountain river valley. Open steppe spread around it, with trees mostly along the river and on north-facing slopes (vasiliev2026, bolikhovskaya2026). The cave floor holds charcoal from fires and a great deal of hyena dung (morley2019).",
+   "habitats": [
+    {
+     "name": "Cave mouth and terrace",
+     "ground": "Limestone, trampled earth, ash from hearths",
+     "plants": "bare ground, grasses",
+     "who": [
+      "Neanderthals",
+      "Denisovans",
+      "Cave hyena",
+      "Cave bear",
+      "Wolf"
+     ]
+    },
+    {
+     "name": "River and valley floor",
+     "ground": "Gravel river, meadow",
+     "plants": "strip of trees and shrubs along the water",
+     "who": [
+      "Deer",
+      "Bison or yak",
+      "Woolly mammoth",
+      "Horse"
+     ]
+    },
+    {
+     "name": "Steppe and rocky slopes",
+     "ground": "Dry grass, crags above the cave",
+     "plants": "grassland; forest patches on shaded slopes",
+     "who": [
+      "Horse",
+      "Woolly rhinoceros",
+      "Wild goats and sheep",
+      "Saiga",
+      "Cave lion",
+      "Small mammals"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Neanderthals",
+     "what": "human relatives, Homo neanderthalensis",
+     "len_m": 1.6,
+     "zone": "edge",
+     "lives": "Use the cave for a while and move on. Fire and stone tools.",
+     "refs": [
+      "slon2018",
+      "zavala2021",
+      "jacobs2025"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Denisovans",
+     "what": "human relatives known mostly from DNA",
+     "len_m": 1.6,
+     "zone": "edge",
+     "lives": "Here at some of the same times as Neanderthals; draw as people, faces turned away.",
+     "refs": [
+      "reich2010",
+      "slon2018",
+      "zavala2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Cave hyena",
+     "what": "large Ice Age spotted hyena",
+     "len_m": 1.6,
+     "zone": "edge",
+     "lives": "Dens in the cave when people are away. The main bone-collector.",
+     "refs": [
+      "morley2019",
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Cave bear",
+     "what": "plant-eating giant bear",
+     "len_m": 2.3,
+     "zone": "edge",
+     "lives": "Comes and goes from the cave.",
+     "refs": [
+      "brown2021",
+      "zavala2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Wolf",
+     "what": "grey wolf and relatives",
+     "len_m": 1.3,
+     "zone": "bank",
+     "lives": "Passes the cave mouth.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Cave lion",
+     "what": "larger relative of the lion",
+     "len_m": 2.3,
+     "zone": "bank",
+     "lives": "Rare. Watches from the slope.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Bison or yak",
+     "what": "big wild cattle; the bones cannot always be told apart",
+     "len_m": 2.8,
+     "zone": "bank",
+     "lives": "Graze the valley floor.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Horse",
+     "what": "wild horse",
+     "len_m": 2.1,
+     "zone": "bank",
+     "lives": "Small bands on the steppe.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Woolly rhinoceros",
+     "what": "two-horned, long-haired",
+     "len_m": 3.5,
+     "zone": "bank",
+     "lives": "Alone, grazing.",
+     "refs": [
+      "vasiliev2026",
+      "zavala2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Woolly mammoth",
+     "what": "long-haired elephant",
+     "len_m": 5,
+     "zone": "bank",
+     "lives": "Far down the valley.",
+     "refs": [
+      "vasiliev2026",
+      "zavala2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Wild goats and sheep",
+     "what": "ibex and argali kinds",
+     "len_m": 1.5,
+     "zone": "bank",
+     "lives": "On the crags above the cave.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Deer",
+     "what": "red deer kinds",
+     "len_m": 2,
+     "zone": "bank",
+     "lives": "Along the trees by the river.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Saiga",
+     "what": "steppe antelope",
+     "len_m": 1.3,
+     "zone": "bank",
+     "lives": "In the open grass.",
+     "refs": [
+      "brown2021",
+      "vasiliev2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Small mammals",
+     "what": "voles, pikas and others",
+     "len_m": 0.15,
+     "zone": "bank",
+     "lives": "In the grass; tens of thousands of their bones are in the cave.",
+     "refs": [
+      "agadjanian2025"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "The changeover: smoke at the mouth one season, hyenas carrying bones in the next. Bones were broken first by people with stones and then gnawed by carnivores. Goats on the crag, bison by the river.",
+   "danger": "People and hyenas used the cave in turn, not side by side; use changing seasons or years, not one afternoon. The timing runs over tens of thousands of years, so “at some of the same times” is as close as it gets. The Neanderthal-Denisovan girl is documented by DNA from one bone (slon2018), but nothing shows her daily life. What Denisovans looked like is only partly known. Keep modern humans out: they come much later here (zavala2021). Confirm in vasiliev2026’s tables which species occur in East Chamber layers 11 and 12 before the cast is fixed. The height of the cave above the river needs a source.",
+   "refs": [
+    "zavala2021",
+    "jacobs2025",
+    "vasiliev2026",
+    "brown2021",
+    "morley2019",
+    "slon2018",
+    "reich2010",
+    "bolikhovskaya2026"
+   ]
+  },
+  {
+   "id": "soom",
+   "name": "The Soom Shale ice sea",
+   "where": "Cedarberg Mountains, Western Cape, South Africa",
+   "period": "Ordovician",
+   "t": 444,
+   "age_range": [
+    443,
+    445
+   ],
+   "age_refs": [
+    "vandenbroucke2009",
+    "gabbott2017",
+    "cohen2013"
+   ],
+   "lat": -32.3,
+   "lon": 19.0,
+   "why": "The Ordovician has no scene. This is a cold sea with floating ice just after a great ice age, and its hunter was an eel-shaped conodont with a mouth full of combs.",
+   "landscape": "Cold sea water flooding land that ice sheets had just left. Stones dropped from floating ice lie at the base of the shale, and wind blew glacial dust out over the sea and probably seasonal sea ice (gabbott2017). The bottom water had little or no oxygen for much of the time, with short spells when it did (gabbott2017, whittle2009). Sinking plankton fed tiny animals in the mud (browning2025). No land plants to show: bare rock and gravel.",
+   "habitats": [
+    {
+     "name": "Sea surface and ice edge",
+     "ground": "Broken floating ice, dusty snow",
+     "plants": "plankton blooms only",
+     "who": [
+      "Straight-shelled cephalopods",
+      "Hitch-hiking shellfish",
+      "Swimming ostracods",
+      "Leaf-shaped shrimp-like animals"
+     ]
+    },
+    {
+     "name": "Mid-water",
+     "ground": "Dark, cold, still water",
+     "plants": "none",
+     "who": [
+      "Promissum",
+      "Notiodella",
+      "Jawless fish"
+     ]
+    },
+    {
+     "name": "Quiet sea floor",
+     "ground": "Black mud, mostly airless",
+     "plants": "none",
+     "who": [
+      "Sea scorpion",
+      "Soomaspis",
+      "Keurbos",
+      "Velvet-worm relative",
+      "Trilobites",
+      "Bristle worms"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Promissum",
+     "what": "giant conodont, an eel-shaped early relative of backboned animals",
+     "len_m": 0.4,
+     "zone": "water",
+     "lives": "Swims and grasps soft prey with a mouth of tiny combs.",
+     "refs": [
+      "gabbott1995",
+      "aldridge1995"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Notiodella",
+     "what": "a second, rarer conodont",
+     "len_m": 0.1,
+     "zone": "water",
+     "lives": "Swims in mid-water.",
+     "refs": [
+      "aldridge2013"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Jawless fish",
+     "what": "small fish with no armour and no jaws",
+     "len_m": 0.05,
+     "zone": "water",
+     "lives": "Very rare.",
+     "refs": [
+      "gabbott2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sea scorpion",
+     "what": "Onychopterella augusti",
+     "len_m": 0.14,
+     "zone": "edge",
+     "lives": "Walks and swims near the bottom; its gills are preserved.",
+     "refs": [
+      "braddy1999"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Straight-shelled cephalopods",
+     "what": "orthocones, squid relatives in cone shells",
+     "len_m": 0.25,
+     "zone": "water",
+     "lives": "Jet along above the airless mud.",
+     "refs": [
+      "gabbott1999"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Hitch-hiking shellfish",
+     "what": "small brachiopods living on the cephalopods",
+     "len_m": 0.01,
+     "zone": "water",
+     "lives": "Ride on living shells, away from the bad water below.",
+     "refs": [
+      "gabbott1999"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Swimming ostracods",
+     "what": "myodocopes, seed-sized shelled crustaceans",
+     "len_m": 0.01,
+     "zone": "water",
+     "lives": "Often found with cephalopod shells.",
+     "refs": [
+      "gabbott2003",
+      "gabbott1999"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Leaf-shaped shrimp-like animals",
+     "what": "caryocaridids",
+     "len_m": 0.05,
+     "zone": "water",
+     "lives": "Drift and swim in open water.",
+     "refs": [
+      "whittle2007"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Keurbos",
+     "what": "many-legged armoured animal with 46 body segments",
+     "len_m": 0.45,
+     "zone": "edge",
+     "lives": "New to science in 2025; how it lived is not settled.",
+     "refs": [
+      "gabbott2025"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Soomaspis",
+     "what": "soft-shelled trilobite cousin",
+     "len_m": 0.03,
+     "zone": "edge",
+     "lives": "On the bottom when there was oxygen.",
+     "refs": [
+      "gabbott2017"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Velvet-worm relative",
+     "what": "a lobopodian, soft and stubby-legged",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "Proof that the floor sometimes had oxygen.",
+     "refs": [
+      "whittle2009"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Trilobites",
+     "what": "small, uncommon",
+     "len_m": 0.04,
+     "zone": "edge",
+     "lives": "On the bottom in better times.",
+     "refs": [
+      "gabbott2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Bristle worms",
+     "what": "known from their jaws",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "In the mud.",
+     "refs": [
+      "whittle2008"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "A cephalopod passes under the ice edge with shellfish riding on it: the riders were alive when it was. Promissum follows below. The dust blowing off the land feeds the plankton.",
+   "danger": "Nearly all are hand-sized or smaller, so the scene needs its own scale, as Burgess has. Seasonal sea ice is the authors’ inference from dropstones and wind-blown grains, not a direct find. The age is latest Ordovician but could just touch the earliest Silurian (vandenbroucke2009). Promissum’s 40 cm is scaled up from a much smaller complete relative. I did not confirm the ancient latitude; take it from the plate model.",
+   "refs": [
+    "gabbott2017",
+    "finnegan2011",
+    "browning2025",
+    "aldridge1995",
+    "gabbott1999",
+    "gabbott2025",
+    "vandenbroucke2009",
+    "whittle2009"
+   ]
+  },
+  {
+   "id": "dudley",
+   "name": "The Dudley reefs",
+   "where": "Wren’s Nest, Dudley, England",
+   "period": "Silurian",
+   "t": 428,
+   "age_range": [
+    427.4,
+    430.5
+   ],
+   "age_refs": [
+    "ray2011",
+    "cohen2013"
+   ],
+   "lat": 52.52,
+   "lon": -2.1,
+   "why": "The Silurian has no scene. A bright, shallow, tropical reef in what is now the English Midlands, with a trilobite the miners nicknamed the Dudley Bug.",
+   "landscape": "A warm, shallow shelf sea dotted with small round patch reefs, on average about 12 m across, standing half a metre to 3 m above the sea bed. Corals, sponges called stromatoporoids, moss animals and microbes built them (scoffin1971, kershaw2007). Between them lay crinoid gardens and nodular lime mud, from storm-stirred shallows to deeper, quieter water (ray2007, ratcliffe1999). Volcanic ash fell now and then (ray2011).",
+   "habitats": [
+    {
+     "name": "Patch reef top",
+     "ground": "Living reef in clear, shallow water",
+     "plants": "no true plants; microbes and algae",
+     "who": [
+      "Tabulate corals",
+      "Stromatoporoids",
+      "Horn corals",
+      "Moss animals",
+      "Curved cephalopod"
+     ]
+    },
+    {
+     "name": "Crinoid garden",
+     "ground": "Shell and crinoid gravel",
+     "plants": "none",
+     "who": [
+      "Crinoids",
+      "Moss animals",
+      "Brachiopods",
+      "Chitons"
+     ]
+    },
+    {
+     "name": "Muddy channels",
+     "ground": "Lime mud smothered by storms",
+     "plants": "none",
+     "who": [
+      "Dudley Bug",
+      "Other trilobites",
+      "Brachiopods",
+      "Bristle worms"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Dudley Bug",
+     "what": "Calymene blumenbachii, a trilobite",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "Crawls over mud and rolls into a ball.",
+     "refs": [
+      "siveter1996",
+      "thomas1979"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Other trilobites",
+     "what": "several other kinds, each with its own ground",
+     "len_m": 0.08,
+     "zone": "edge",
+     "lives": "Different kinds on reef, shell gravel and mud.",
+     "refs": [
+      "thomas1979"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Crinoids",
+     "what": "sea lilies, animals on stalks",
+     "len_m": 0.6,
+     "zone": "edge",
+     "lives": "About 40 to a square metre, feeding from 10 cm to 1 m above the floor.",
+     "refs": [
+      "watkins1977"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Tabulate corals",
+     "what": "honeycomb and chain corals",
+     "len_m": 0.5,
+     "zone": "edge",
+     "lives": "Build the reef.",
+     "refs": [
+      "scoffin1971"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Stromatoporoids",
+     "what": "layered reef-building sponges",
+     "len_m": 0.6,
+     "zone": "edge",
+     "lives": "Domes and sheets on the reef.",
+     "refs": [
+      "scoffin1971",
+      "kershaw2007"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Horn corals",
+     "what": "branching rugose corals",
+     "len_m": 0.1,
+     "zone": "edge",
+     "lives": "On and around the reef.",
+     "refs": [
+      "scoffin1971"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Moss animals",
+     "what": "bryozoans, lacy colonies",
+     "len_m": 0.1,
+     "zone": "edge",
+     "lives": "The layer below the crinoids.",
+     "refs": [
+      "watkins1977",
+      "mckinney2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Brachiopods",
+     "what": "two-valved lamp shells",
+     "len_m": 0.03,
+     "zone": "edge",
+     "lives": "In clusters, different kinds by depth.",
+     "refs": [
+      "ratcliffe1991"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Curved cephalopod",
+     "what": "Phragmoceras, a squid relative with a bent shell",
+     "len_m": 0.2,
+     "zone": "water",
+     "lives": "Hovers near the reef, looking for food.",
+     "refs": [
+      "holland2004"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Chitons",
+     "what": "armoured grazing molluscs",
+     "len_m": 0.03,
+     "zone": "edge",
+     "lives": "Graze hard surfaces.",
+     "refs": [
+      "dekoninck1860"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Bristle worms",
+     "what": "worms and their tubes",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "In the mud and on shells.",
+     "refs": [
+      "ray2007"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "A storm rolls in and mud smothers a crinoid garden: that is why whole crinoids and trilobites survive here. Trilobites curl up. Close to, crinoid arms open and close with the current.",
+   "danger": "Nothing here is large; the wonder is the reef pattern from above, then small life close up. No fish are in this cast because I found no paper for one in these beds. The million-year numbers are the usual limits of the Homerian age, not a date measured at Dudley, so say “about 428”. Sites and guidebooks give anything from 420 to 428. Confirm Phragmoceras at Dudley itself in holland2004, which covers Gotland and Britain. Colours are unknown. The reef measurements come from Wenlock Edge, about 50 km away in the same limestone.",
+   "refs": [
+    "ray2007",
+    "scoffin1971",
+    "watkins1977",
+    "ratcliffe1999",
+    "kershaw2007",
+    "thomas1979",
+    "ray2011",
+    "holland2004"
+   ]
+  },
+  {
+   "id": "jehol",
+   "name": "Lake Sihetun, the feathered dinosaurs",
+   "where": "Beipiao, Liaoning, north-east China",
+   "period": "Cretaceous",
+   "t": 125.5,
+   "age_range": [
+    124.1,
+    125.8
+   ],
+   "age_refs": [
+    "zhong2021",
+    "maclennan2024"
+   ],
+   "lat": 41.6,
+   "lon": 120.8,
+   "why": "The place that showed the world dinosaurs with feathers, around a cold lake among volcanoes.",
+   "landscape": "A lake among volcanoes, with ash in its layers and bottom water often short of oxygen (jiang2012, hethke2013). The air was cool: about 10°C on average from bones and teeth (amiot2011), or about 6°C with frozen winters and high ground from soils (zhang2021). Conifer wood of a cool-climate kind grew in the region (amiot2011).",
+   "habitats": [
+    {
+     "name": "Lake and shallows",
+     "ground": "Layered mud and ash",
+     "plants": "water plants at the margin",
+     "who": [
+      "Lycoptera",
+      "Turtle",
+      "Clam shrimps and mayflies"
+     ]
+    },
+    {
+     "name": "Lake shore",
+     "ground": "Mud, ash, driftwood",
+     "plants": "ferns and horsetails, to be confirmed",
+     "who": [
+      "Sinosauropteryx",
+      "Caudipteryx",
+      "Confuciusornis",
+      "Psittacosaurus",
+      "Repenomamus"
+     ]
+    },
+    {
+     "name": "Conifer forest and slopes",
+     "ground": "Volcanic soil, snow in winter",
+     "plants": "conifers",
+     "who": [
+      "Yutyrannus",
+      "Beipiaosaurus",
+      "Sinornithosaurus",
+      "Zhangheotherium",
+      "Dongbeititan"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Yutyrannus",
+     "what": "feathered tyrannosaur relative",
+     "len_m": 9,
+     "zone": "bank",
+     "lives": "The big hunter. Wore long shaggy feathers.",
+     "refs": [
+      "xu2012"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sinosauropteryx",
+     "what": "small hunter with a striped ginger tail",
+     "len_m": 1,
+     "zone": "bank",
+     "lives": "Darts along open ground. Its colours were worked out from the fossil.",
+     "refs": [
+      "chen1998",
+      "smithwick2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Caudipteryx",
+     "what": "long-legged, fan-tailed feathered dinosaur",
+     "len_m": 0.9,
+     "zone": "bank",
+     "lives": "Walks the shore. Could not fly.",
+     "refs": [
+      "ji1998"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sinornithosaurus",
+     "what": "small feathered raptor",
+     "len_m": 1,
+     "zone": "bank",
+     "lives": "In the trees’ shade.",
+     "refs": [
+      "xu1999sino"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Beipiaosaurus",
+     "what": "plant-eating feathered dinosaur with long claws",
+     "len_m": 2.2,
+     "zone": "bank",
+     "lives": "Browses.",
+     "refs": [
+      "xu1999beip"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Psittacosaurus",
+     "what": "parrot-beaked plant-eater with tail bristles",
+     "len_m": 1.6,
+     "zone": "bank",
+     "lives": "Dark back, pale belly: camouflage for woodland light.",
+     "refs": [
+      "vinther2016",
+      "han2023"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Dongbeititan",
+     "what": "long-necked sauropod",
+     "len_m": 15,
+     "zone": "bank",
+     "lives": "Far off among the trees.",
+     "refs": [
+      "wang2007dong"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Confuciusornis",
+     "what": "toothless beaked bird, some with two long tail plumes",
+     "len_m": 0.5,
+     "zone": "air",
+     "lives": "Many together by the lake.",
+     "refs": [
+      "chiappe2008"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Repenomamus",
+     "what": "badger-sized mammal that ate dinosaurs",
+     "len_m": 0.8,
+     "zone": "bank",
+     "lives": "One was found with a young Psittacosaurus in its stomach.",
+     "refs": [
+      "hu2005",
+      "han2023"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Zhangheotherium",
+     "what": "small furry mammal",
+     "len_m": 0.25,
+     "zone": "bank",
+     "lives": "In the undergrowth.",
+     "refs": [
+      "luo2005zh"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Turtle",
+     "what": "Manchurochelys",
+     "len_m": 0.3,
+     "zone": "edge",
+     "lives": "Basks at the edge.",
+     "refs": [
+      "li2022manch"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Lycoptera",
+     "what": "finger-long fish",
+     "len_m": 0.1,
+     "zone": "water",
+     "lives": "Shoals; sometimes died in thousands.",
+     "refs": [
+      "lan2024"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Clam shrimps and mayflies",
+     "what": "Eosestheria and Ephemeropsis larvae",
+     "len_m": 0.03,
+     "zone": "water",
+     "lives": "Crowd the shallows in summer.",
+     "refs": [
+      "jiang2012"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "A flight of Confuciusornis over a grey lake with snow on the cones. Sinosauropteryx with its banded tail. A Repenomamus facing a Psittacosaurus three times its weight: one pair was found locked together (han2023). Imply it; no gore.",
+   "danger": "The “Dinosaur Pompeii” story is now disputed: a 2024 study found the deaths ordinary, in burrows that caved in (maclennan2024), and others answered (emerywetherell2025). Do not show an eruption killing everything. These animals are from several beds and nearby quarries of one formation: Repenomamus and most Psittacosaurus are from the slightly lower Lujiatun beds, Yutyrannus from another quarry. Microraptor is about 5 million years younger; leave it out. How high and how cold the land was is argued over. Confirm the shoreline plants.",
+   "refs": [
+    "zhou2014",
+    "maclennan2024",
+    "emerywetherell2025",
+    "zhong2021",
+    "amiot2011",
+    "zhang2021",
+    "jiang2012",
+    "hethke2013",
+    "smithwick2017",
+    "han2023"
+   ]
+  },
+  {
+   "id": "laetoli",
+   "name": "The footprints at Laetoli",
+   "where": "Laetoli, northern Tanzania",
+   "period": "Neogene",
+   "t": 3.66,
+   "age_range": [
+    3.63,
+    3.85
+   ],
+   "age_refs": [
+    "deino2010",
+    "zaitsev2023"
+   ],
+   "lat": -3.22,
+   "lon": 35.19,
+   "why": "People’s relatives walked across wet volcanic ash, and so did everyone else that week. The nearest thing there is to one real morning.",
+   "landscape": "A dry upland plain of grass, shrubs and woodland, with no lasting lake or river found close by (su2015, su2010, rossouw2010). Thin falls of volcanic ash lay on the ground, were wetted, took footprints and set hard (leakey1979, zaitsev2023). A volcano was near; which one is debated (zaitsev2011).",
+   "habitats": [
+    {
+     "name": "Ash-covered plain",
+     "ground": "Pale grey ash, damp from rain",
+     "plants": "grass tufts poking through",
+     "who": [
+      "Australopithecus afarensis",
+      "The other walker",
+      "Three-toed horse",
+      "Hare",
+      "Guineafowl",
+      "Rhinoceros"
+     ]
+    },
+    {
+     "name": "Open woodland",
+     "ground": "Red-brown soil under ash",
+     "plants": "scattered trees and shrubs",
+     "who": [
+      "Giraffe",
+      "Elephants",
+      "Dik-dik",
+      "Antelopes",
+      "Monkeys"
+     ]
+    },
+    {
+     "name": "Grassland edge",
+     "ground": "Dry grass, termite mounds to be confirmed",
+     "plants": "grasses",
+     "who": [
+      "Ostrich",
+      "Hyenas and big cats",
+      "Antelopes",
+      "Tortoise"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Australopithecus afarensis",
+     "what": "upright-walking human relative",
+     "len_m": 1.3,
+     "zone": "bank",
+     "lives": "At least five walked the same way across the ash, very different in size.",
+     "refs": [
+      "leakey1979",
+      "masao2016",
+      "raichlen2010",
+      "harrison2010"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "The other walker",
+     "what": "a second kind of upright walker, known only from tracks",
+     "len_m": 1.1,
+     "zone": "bank",
+     "lives": "Left a cross-stepping trail nearby.",
+     "refs": [
+      "mcnutt2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Elephants",
+     "what": "early African elephants and relatives",
+     "len_m": 6,
+     "zone": "bank",
+     "lives": "Their tracks cross the ash too.",
+     "refs": [
+      "sanders2010",
+      "leakey1979"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Giraffe",
+     "what": "giraffes, large and small kinds",
+     "len_m": 4,
+     "zone": "bank",
+     "lives": "Browse the trees.",
+     "refs": [
+      "robinson2010"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Three-toed horse",
+     "what": "hipparion",
+     "len_m": 2,
+     "zone": "bank",
+     "lives": "A mare-sized animal and a foal left their gait in the ash.",
+     "refs": [
+      "renders1984"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Rhinoceros",
+     "what": "two-horned rhinoceros",
+     "len_m": 3.5,
+     "zone": "bank",
+     "lives": "Tracks in the ash.",
+     "refs": [
+      "su2010",
+      "leakey1979"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Antelopes",
+     "what": "many kinds, the most common large animals",
+     "len_m": 1.6,
+     "zone": "bank",
+     "lives": "In mixed groups.",
+     "refs": [
+      "gentry2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Dik-dik",
+     "what": "tiny antelope",
+     "len_m": 0.6,
+     "zone": "bank",
+     "lives": "Tracks of this size are among the most common.",
+     "refs": [
+      "musiba2008",
+      "gentry2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Hare",
+     "what": "Serengetilagus",
+     "len_m": 0.45,
+     "zone": "bank",
+     "lives": "Very common.",
+     "refs": [
+      "winkler2015"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Monkeys",
+     "what": "baboon-like and leaf-eating monkeys",
+     "len_m": 0.7,
+     "zone": "bank",
+     "lives": "In and under the trees.",
+     "refs": [
+      "su2015"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Hyenas and big cats",
+     "what": "at least 28 kinds of meat-eater lived here",
+     "len_m": 1.5,
+     "zone": "bank",
+     "lives": "Far off, resting.",
+     "refs": [
+      "werdelin2010"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Ostrich",
+     "what": "known from eggshell",
+     "len_m": 2,
+     "zone": "bank",
+     "lives": "Strides across the open ground.",
+     "refs": [
+      "harrison2005"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Guineafowl",
+     "what": "ground birds and their eggs",
+     "len_m": 0.5,
+     "zone": "bank",
+     "lives": "Scatter and settle.",
+     "refs": [
+      "su2015"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Tortoise",
+     "what": "land tortoise",
+     "len_m": 0.5,
+     "zone": "bank",
+     "lives": "Slow across the ash.",
+     "refs": [
+      "su2015"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "Light rain on fresh ash. Two and then three walkers, the small one keeping pace. A horse and foal cross their line. The scene can draw the trails as they form: the footprints are the evidence.",
+   "danger": "The walkers were not a known family, and nobody knows they were together; the larger track-makers crossed on the same surface and in the same direction. Not everyone agrees there were two species (mcnutt2021). The makers are thought to be Australopithecus afarensis because its bones are in the same beds. No tools here. The animals come from the whole Upper Laetolil Beds, about 200,000 years, so mark which left tracks in this ash: check leakey1979 and musiba2008. The volcano may not have been Sadiman (zaitsev2011).",
+   "refs": [
+    "leakey1979",
+    "masao2016",
+    "mcnutt2021",
+    "su2015",
+    "deino2010",
+    "zaitsev2023",
+    "zaitsev2011",
+    "rossouw2010",
+    "su2010",
+    "musiba2008"
+   ]
+  },
+  {
+   "id": "khouribga",
+   "name": "The Mosasaurus sea",
+   "where": "Oulad Abdoun Basin, Khouribga, Morocco",
+   "period": "Cretaceous",
+   "t": 66.5,
+   "age_range": [
+    66,
+    68
+   ],
+   "age_refs": [
+    "longrich2022",
+    "longrich2024car",
+    "cohen2013"
+   ],
+   "lat": 32.65,
+   "lon": -6.75,
+   "why": "The richest mosasaur sea known: about sixteen kinds together at the very end, at the same moment as Hell Creek across the ocean.",
+   "landscape": "A warm, shallow arm of the Atlantic over the edge of Africa, fed by rising nutrient-rich water, whose floor became phosphate sand full of teeth and bones (bardet2015, cappetta2014). Dinosaur bones washed in from land that was not far away (longrich2017, longrich2026tit).",
+   "habitats": [
+    {
+     "name": "Open water, seen from above",
+     "ground": "Green-blue sea over pale phosphate sand",
+     "plants": "plankton; no plants known",
+     "who": [
+      "Mosasaurus",
+      "Thalassotitan",
+      "Zarafasaura",
+      "Gavialimimus",
+      "Enchodus",
+      "Sharks",
+      "Ocepechelon"
+     ]
+    },
+    {
+     "name": "Shallows",
+     "ground": "Pale sand, shell beds",
+     "plants": "none known",
+     "who": [
+      "Carinodens",
+      "Xenodens",
+      "Halisaurus"
+     ]
+    },
+    {
+     "name": "Sky and distant shore",
+     "ground": "Low coast on the horizon",
+     "plants": "unknown; leave plain",
+     "who": [
+      "Giant pterosaur",
+      "Seagoing pterosaurs",
+      "Titanosaur",
+      "Duckbill"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Mosasaurus",
+     "what": "Mosasaurus beaugei, sea lizard",
+     "len_m": 9,
+     "zone": "water",
+     "lives": "Surfaces to breathe. Teeth for cutting flesh.",
+     "refs": [
+      "bardet2004",
+      "bardet2015",
+      "bardet2025"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Thalassotitan",
+     "what": "massive-toothed top hunter",
+     "len_m": 9.5,
+     "zone": "water",
+     "lives": "Ate other sea reptiles; bones worn by stomach acid may be its leftovers.",
+     "refs": [
+      "longrich2022"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Gavialimimus",
+     "what": "long-snouted fish-catching mosasaur",
+     "len_m": 7,
+     "zone": "water",
+     "lives": "Snaps at fish.",
+     "refs": [
+      "strong2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Halisaurus",
+     "what": "small, slender mosasaur",
+     "len_m": 4,
+     "zone": "water",
+     "lives": "Hunts small prey.",
+     "refs": [
+      "polcyn2012"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Carinodens",
+     "what": "small shell-cracking mosasaur",
+     "len_m": 3,
+     "zone": "water",
+     "lives": "Crushes shellfish on the bottom.",
+     "refs": [
+      "longrich2024car"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Xenodens",
+     "what": "small mosasaur with saw-like teeth",
+     "len_m": 1.6,
+     "zone": "water",
+     "lives": "Teeth edge to edge like a shark’s.",
+     "refs": [
+      "longrich2025xen"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Zarafasaura",
+     "what": "long-necked plesiosaur",
+     "len_m": 6,
+     "zone": "water",
+     "lives": "Glides above the shoals.",
+     "refs": [
+      "vincent2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Ocepechelon",
+     "what": "giant turtle with a tube-like snout",
+     "len_m": 3,
+     "zone": "water",
+     "lives": "Sucked in small prey like a pipefish.",
+     "refs": [
+      "bardet2013"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Enchodus",
+     "what": "sabre-toothed fish",
+     "len_m": 1,
+     "zone": "water",
+     "lives": "Shoals; food for many.",
+     "refs": [
+      "longrich2022"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sharks",
+     "what": "small to middle-sized mackerel sharks",
+     "len_m": 2.5,
+     "zone": "water",
+     "lives": "Common; known from teeth.",
+     "refs": [
+      "egli2025",
+      "cappetta2014"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Giant pterosaur",
+     "what": "Phosphatodraco, long-necked",
+     "len_m": 5,
+     "zone": "air",
+     "lives": "Crosses the coast. The figure is wingspan.",
+     "refs": [
+      "suberbiola2003",
+      "longrich2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Seagoing pterosaurs",
+     "what": "small and middle-sized kinds",
+     "len_m": 2,
+     "zone": "air",
+     "lives": "Fish far from shore. The figure is wingspan.",
+     "refs": [
+      "longrich2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Titanosaur",
+     "what": "Phosphatotitan, small for its kind at about 4 tonnes",
+     "len_m": 12,
+     "zone": "bank",
+     "lives": "A shape on the distant shore.",
+     "refs": [
+      "longrich2026tit"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Duckbill",
+     "what": "Minqaria, a small crested plant-eater",
+     "len_m": 3.5,
+     "zone": "bank",
+     "lives": "Distant shore only.",
+     "refs": [
+      "longrich2024minq"
+     ],
+     "len_basis": "read in a source for this file"
+    }
+   ],
+   "drama": "From above: many shapes of mosasaur, each with its own way of feeding, around a shoal of Enchodus. One surfaces and breathes. Pterosaurs overhead. A sea at its fullest, not long before the asteroid.",
+   "danger": "Mosasaurus is not one size. The giant M. hoffmannii is best known from Maastricht in the Netherlands: older estimates of 17 m are thought too long, and 11 to 13 m is usual now, though I read those figures only in summaries, so verify. Draw the Moroccan species, M. beaugei, smaller. Mosasaurs were lizards, not dinosaurs, and had a tail fluke. Many fossils here were bought from commercial digging, so exact layers can be uncertain, and Xenodens’ jaw was challenged and then defended (longrich2025xen). Dinosaurs are single washed-in finds: keep them small and far off. Sharks in cappetta2014 come from the neighbouring Ganntour Basin.",
+   "refs": [
+    "bardet2015",
+    "bardet2025",
+    "longrich2022",
+    "longrich2024car",
+    "longrich2026plur",
+    "longrich2018",
+    "street2017",
+    "polcyn2014",
+    "cappetta2014",
+    "longrich2017",
+    "longrich2026tit",
+    "longrich2025xen"
+   ]
+  },
+  {
+   "id": "fremouw",
+   "name": "The polar river plain",
+   "where": "Shackleton Glacier, Transantarctic Mountains, Antarctica",
+   "period": "Triassic",
+   "t": 251,
+   "age_range": [
+    250,
+    252
+   ],
+   "age_refs": [
+    "sidor2023",
+    "peecook2018",
+    "cohen2013"
+   ],
+   "lat": -85.2,
+   "lon": -177,
+   "why": "Antarctica, green and unfrozen, just after the worst extinction of all, with animals that slept through the dark.",
+   "landscape": "A plain of sandy, braided rivers and muddy floodplains inside the polar circle: weeks of winter dark and of summer light. Seed plants, probably mostly conifers, had replaced the old glossopterid forests (sidor2023). Many animals dug burrows (sidor2008bur). The famous standing fossil forest here is several million years younger, from the top of the same formation (cuneo2003).",
+   "habitats": [
+    {
+     "name": "River channel and bars",
+     "ground": "Sand and gravel, braided streams",
+     "plants": "bare bars, driftwood",
+     "who": [
+      "Big river amphibian",
+      "Large archosaur relatives"
+     ]
+    },
+    {
+     "name": "Floodplain",
+     "ground": "Mud, shallow pools, burrow mouths",
+     "plants": "low seed plants, ferns to be confirmed",
+     "who": [
+      "Lystrosaurus",
+      "Procolophon",
+      "Micropholis",
+      "Kombuisia",
+      "Thrinaxodon"
+     ]
+    },
+    {
+     "name": "Open woodland",
+     "ground": "Damp soil",
+     "plants": "conifers, scattered",
+     "who": [
+      "Prolacerta",
+      "Antarctanax",
+      "Palacrodon",
+      "Therocephalians"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Lystrosaurus",
+     "what": "tusked, pig-shaped plant-eater",
+     "len_m": 1,
+     "zone": "bank",
+     "lives": "Its tusks record long spells of stress, read as a kind of winter sleep.",
+     "refs": [
+      "whitney2020",
+      "kitching1972"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Kombuisia",
+     "what": "small relative of Lystrosaurus with no tusks",
+     "len_m": 0.5,
+     "zone": "bank",
+     "lives": "Feeds on low plants.",
+     "refs": [
+      "frobisch2010"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Thrinaxodon",
+     "what": "burrowing, probably whiskered relative of mammals",
+     "len_m": 0.45,
+     "zone": "bank",
+     "lives": "In and out of its burrow.",
+     "refs": [
+      "kitching1972",
+      "peecook2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Therocephalians",
+     "what": "small meat-eaters related to mammals",
+     "len_m": 0.4,
+     "zone": "bank",
+     "lives": "Hunt insects and small animals.",
+     "refs": [
+      "huttenlocker2012",
+      "sidor2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Procolophon",
+     "what": "stout lizard-like reptile",
+     "len_m": 0.3,
+     "zone": "bank",
+     "lives": "Near its burrow.",
+     "refs": [
+      "kitching1972",
+      "woolley2026mid"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Prolacerta",
+     "what": "slim, long-necked reptile",
+     "len_m": 1,
+     "zone": "bank",
+     "lives": "Quick hunter; the largest known specimen is from here.",
+     "refs": [
+      "spiekman2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Antarctanax",
+     "what": "iguana-sized early relative of dinosaurs and crocodiles",
+     "len_m": 1.2,
+     "zone": "bank",
+     "lives": "On the forest floor.",
+     "refs": [
+      "peecook2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Palacrodon",
+     "what": "small reptile, perhaps a climber",
+     "len_m": 0.2,
+     "zone": "bank",
+     "lives": "May have climbed and eaten plants.",
+     "refs": [
+      "jenkins2022"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Large archosaur relatives",
+     "what": "big early predators, known from new skull bones",
+     "len_m": 2.5,
+     "zone": "bank",
+     "lives": "Rare. By the river.",
+     "refs": [
+      "woolley2026arch"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Micropholis",
+     "what": "small amphibian",
+     "len_m": 0.2,
+     "zone": "edge",
+     "lives": "By the pools.",
+     "refs": [
+      "gee2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Big river amphibian",
+     "what": "flat-headed temnospondyl such as Austrobrachyops",
+     "len_m": 1.5,
+     "zone": "water",
+     "lives": "Lies in wait in the channel.",
+     "refs": [
+      "cosgriff1984"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "The turn of the polar year: long gold light, then blue dusk, then Lystrosaurus gone to ground. Heads at burrow mouths. It is the only site in the set where the light itself is the story.",
+   "danger": "Do not copy the fossil forest or its Dicroidium trees from the upper beds down into this scene. The winter sleep comes from tusks and is an inference; the authors call it preliminary. No volcanic ash date fixes the age; it rests on matching animals with South Africa, and the oldest beds may be latest Permian. Thrinaxodon’s whiskers and fur are guesses. Which animals made which burrow is unsettled. Published estimates of latitude run from about 66 to 73 degrees south. The 2027-dated taphonomy paper (stupakoff2027) is already registered and online; read it before painting the ground.",
+   "refs": [
+    "sidor2023",
+    "stupakoff2027",
+    "peecook2018",
+    "whitney2020",
+    "sidor2008bur",
+    "woolley2026mid",
+    "cuneo2003"
+   ]
+  },
+  {
+   "id": "waterloofarm",
+   "name": "The Waterloo Farm lagoon",
+   "where": "Makhanda, Eastern Cape, South Africa",
+   "period": "Devonian",
+   "t": 360,
+   "age_range": [
+    359,
+    364
+   ],
+   "age_refs": [
+    "gess2018",
+    "gess2020",
+    "cohen2013"
+   ],
+   "lat": -33.32,
+   "lon": 26.53,
+   "why": "Four-legged animals and young coelacanths in a lagoon near the South Pole, when Africa was there.",
+   "landscape": "A quiet estuary lake behind the coast, close to 70° south but not icy (gess2019, gess2020). Archaeopteris trees stood nearby (anderson1995), and water plants gave cover to small fish. It worked as a fish nursery, much like Swartvlei on the South African coast today (gess2020).",
+   "habitats": [
+    {
+     "name": "Lagoon margin",
+     "ground": "Black mud, weed beds",
+     "plants": "water plants, algae",
+     "who": [
+      "Tutusius and Umzantsia",
+      "Young coelacanths",
+      "Lampreys",
+      "Mussels",
+      "Africanaspis"
+     ]
+    },
+    {
+     "name": "Open lagoon",
+     "ground": "Dark, still, slightly salty water",
+     "plants": "floating weed",
+     "who": [
+      "Hyneria",
+      "Groenlandaspis",
+      "Bothriolepis",
+      "Sharks",
+      "Spiny fish",
+      "Lungfish",
+      "Onychodont"
+     ]
+    },
+    {
+     "name": "Forested bank",
+     "ground": "Leaf litter",
+     "plants": "Archaeopteris trees, smaller spore plants",
+     "who": [
+      "Scorpion"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Hyneria",
+     "what": "giant hunting lobe-finned fish",
+     "len_m": 2.7,
+     "zone": "water",
+     "lives": "The top hunter of the lagoon.",
+     "refs": [
+      "gess2023"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Tutusius and Umzantsia",
+     "what": "two of the first four-legged animals",
+     "len_m": 1,
+     "zone": "edge",
+     "lives": "Lie in the shallows after small fish. Known from a few bones.",
+     "refs": [
+      "gess2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Young coelacanths",
+     "what": "Serenichthys",
+     "len_m": 0.06,
+     "zone": "water",
+     "lives": "Many young ones: this was their nursery.",
+     "refs": [
+      "gess2015co"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Lungfish",
+     "what": "Isityumzi",
+     "len_m": 0.8,
+     "zone": "water",
+     "lives": "Near the bottom.",
+     "refs": [
+      "gess2019"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Onychodont",
+     "what": "lobe-finned fish with coiled front teeth",
+     "len_m": 1.5,
+     "zone": "water",
+     "lives": "Ambushes from weed.",
+     "refs": [
+      "gess2025on"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Bothriolepis",
+     "what": "armoured fish with jointed arm-like fins",
+     "len_m": 0.4,
+     "zone": "water",
+     "lives": "Sifts the mud.",
+     "refs": [
+      "gess2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Groenlandaspis",
+     "what": "armoured fish with a tall back plate",
+     "len_m": 0.4,
+     "zone": "water",
+     "lives": "Common in the lagoon.",
+     "refs": [
+      "gess2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Africanaspis",
+     "what": "small, high-backed armoured fish",
+     "len_m": 0.25,
+     "zone": "water",
+     "lives": "Young and old both known.",
+     "refs": [
+      "gess2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sharks",
+     "what": "early sharks",
+     "len_m": 0.6,
+     "zone": "water",
+     "lives": "Come in from the sea.",
+     "refs": [
+      "gess2015sh"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Spiny fish",
+     "what": "acanthodians",
+     "len_m": 0.3,
+     "zone": "water",
+     "lives": "Small shoals.",
+     "refs": [
+      "gess2025ac"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Lampreys",
+     "what": "Priscomyzon and its young",
+     "len_m": 0.04,
+     "zone": "water",
+     "lives": "Tiny. Young ones already had sucker mouths.",
+     "refs": [
+      "gess2006",
+      "miyashita2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Mussels",
+     "what": "Naiadites",
+     "len_m": 0.03,
+     "zone": "water",
+     "lives": "Hold on to floating weed.",
+     "refs": [
+      "scholze2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Scorpion",
+     "what": "Gondwanascorpio, the oldest land animal known from the southern continents",
+     "len_m": 0.05,
+     "zone": "bank",
+     "lives": "In the leaf litter.",
+     "refs": [
+      "gess2013"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "The long shape of Hyneria slides past the weed bed where hundreds of tiny fish hold still. A flat head with eyes on top at the water’s edge.",
+   "danger": "The four-legged animals are known from shoulder bones and a few others; body shape is borrowed from relatives, so mark them as imagined in outline. Do not show them walking about on land. Hyneria’s 2.7 m is a press figure; the paper says nearly three metres. Polar here means low winter light, not ice. Fossils were rescued from a road cutting, so the lagoon’s size is unknown. The trees may have shed their leaves in winter, but check before painting that.",
+   "refs": [
+    "gess2020",
+    "gess2018",
+    "gess2023",
+    "gess2019",
+    "anderson1995"
+   ]
+  },
+  {
+   "id": "eastkirkton",
+   "name": "The East Kirkton volcano lake",
+   "where": "Bathgate, West Lothian, Scotland",
+   "period": "Carboniferous",
+   "t": 335,
+   "age_range": [
+    331,
+    344
+   ],
+   "age_refs": [
+    "garza2025",
+    "rolfe1993",
+    "cohen2013"
+   ],
+   "lat": 55.91,
+   "lon": -3.62,
+   "why": "A small lake with hot springs between volcanoes, ringed by some of the first animals to live fully on land, and a scorpion as long as a cat.",
+   "landscape": "A shallow lake among volcanic cones a few hundred metres high, thickly planted. Hot springs at times and odd water chemistry kept ordinary fish and shellfish out. The forest of seed ferns and early cone-bearing trees often burned (clarkson1993). Ash was washed in from the slopes, not falling hot; the climate was wet and equatorial (durant1993). The lake lasted a few tens of thousands of years (clarkson1993).",
+   "habitats": [
+    {
+     "name": "Lake and spring mouths",
+     "ground": "White limy mud, warm water",
+     "plants": "microbial mats",
+     "who": [
+      "Sea scorpion on land",
+      "Eucritta",
+      "Silvanerpeton"
+     ]
+    },
+    {
+     "name": "Lake shore",
+     "ground": "Limestone, ash mud, charcoal",
+     "plants": "seed ferns",
+     "who": [
+      "Balanerpeton",
+      "Eldeceeon",
+      "Westlothiana",
+      "Ophiderpeton",
+      "Large embolomere"
+     ]
+    },
+    {
+     "name": "Burnt forest",
+     "ground": "Dark volcanic soil, fallen logs",
+     "plants": "seed ferns and early conifer-like trees, some charred",
+     "who": [
+      "Giant scorpion",
+      "Harvestman",
+      "Millipedes",
+      "Westlothiana"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Balanerpeton",
+     "what": "newt-shaped amphibian relative",
+     "len_m": 0.5,
+     "zone": "edge",
+     "lives": "The most common; in groups at the water’s edge.",
+     "refs": [
+      "milner1993bal"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Westlothiana",
+     "what": "slim, lizard-like early land animal",
+     "len_m": 0.2,
+     "zone": "bank",
+     "lives": "Runs through the litter.",
+     "refs": [
+      "smithson1994"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Silvanerpeton",
+     "what": "small, long-bodied four-legged animal",
+     "len_m": 0.4,
+     "zone": "edge",
+     "lives": "In and near the water.",
+     "refs": [
+      "clack1993"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Eldeceeon",
+     "what": "long-toed runner",
+     "len_m": 0.35,
+     "zone": "bank",
+     "lives": "Big hind feet for quick strides.",
+     "refs": [
+      "ruta2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Eucritta",
+     "what": "mix of early four-legged features",
+     "len_m": 0.25,
+     "zone": "edge",
+     "lives": "At the edge. Its full name means creature from the black lagoon.",
+     "refs": [
+      "clack2001"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Ophiderpeton",
+     "what": "legless, snake-shaped animal",
+     "len_m": 0.7,
+     "zone": "edge",
+     "lives": "Rare.",
+     "refs": [
+      "milner1993op"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Large embolomere",
+     "what": "long-bodied hunter, known from skull bones",
+     "len_m": 2,
+     "zone": "edge",
+     "lives": "The largest backboned animal here. Rare.",
+     "refs": [
+      "clack2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Giant scorpion",
+     "what": "Pulmonoscorpius",
+     "len_m": 0.7,
+     "zone": "bank",
+     "lives": "Breathed air with book lungs. Mostly young ones are found.",
+     "refs": [
+      "jeram1993sc"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sea scorpion on land",
+     "what": "Hibbertopterus, broad and heavy",
+     "len_m": 1.5,
+     "zone": "edge",
+     "lives": "Drags along the shore and shallows.",
+     "refs": [
+      "jeram1993eu"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Harvestman",
+     "what": "the oldest long-legged harvestman of the coal age",
+     "len_m": 0.03,
+     "zone": "bank",
+     "lives": "On fallen wood.",
+     "refs": [
+      "dunlop2005",
+      "clarkson1993"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Millipedes",
+     "what": "several kinds",
+     "len_m": 0.05,
+     "zone": "bank",
+     "lives": "In the litter.",
+     "refs": [
+      "shear1993"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "Steam from a spring, smoke from a far fire, small animals sunning on white rock. The scorpion waits under a log.",
+   "danger": "The age is in dispute: long given as about 332 million years, while 2025 dates give 341 ± 3 as the oldest it can be (garza2025). A “no older than” date does not prove it is that old. Say “about 335” and explain. The volcanoes were mostly quiet while the lake existed: no eruption. Fish arrive only in the late, black-shale stage (clarkson1993, coates1993), so leave them out. The largest scorpion and embolomere are estimated from fragments. Whether Westlothiana is an early reptile is not settled.",
+   "refs": [
+    "clarkson1993",
+    "rolfe1993",
+    "durant1993",
+    "garza2025",
+    "smithson1994",
+    "coates1993"
+   ]
+  },
+  {
+   "id": "bromacker",
+   "name": "The Bromacker valley",
+   "where": "Tambach-Dietharz, Thuringia, Germany",
+   "period": "Permian",
+   "t": 294,
+   "age_range": [
+    293,
+    295
+   ],
+   "age_refs": [
+    "marchetti2026age",
+    "canoville2026"
+   ],
+   "lat": 50.81,
+   "lon": 10.62,
+   "why": "A dry upland valley where plant-eaters outnumbered hunters, with twelve kinds from one quarry, their tracks, their burrows and even one hunter’s meal.",
+   "landscape": "A small enclosed inland basin among hills, far from the sea, with red sand and mud laid by floods and short-lived streams (eberth2000). Hot, with a wet and a dry season; clam shrimps swarmed in pools after rain (pint2026). Large burrows with ramps ran down to chambers (marchetti2026bur). Conifers on drier ground are likely, but confirm them.",
+   "habitats": [
+    {
+     "name": "Flood pans after rain",
+     "ground": "Red mud, shallow pools, mud cracks",
+     "plants": "thin green growth",
+     "who": [
+      "Clam shrimps",
+      "Georgenthalia",
+      "Rotaryus",
+      "Seymouria"
+     ]
+    },
+    {
+     "name": "Valley floor with burrows",
+     "ground": "Red sand, burrow ramps, trackways",
+     "plants": "low seed plants",
+     "who": [
+      "Diadectes",
+      "Orobates",
+      "Martensius",
+      "Thuringothyris",
+      "Burrowing microsaur",
+      "Dimetrodon"
+     ]
+    },
+    {
+     "name": "Slopes",
+     "ground": "Stony ground",
+     "plants": "scattered conifers, to be confirmed",
+     "who": [
+      "Eudibamus",
+      "Tambacarnifex",
+      "Orobates"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Dimetrodon",
+     "what": "Dimetrodon teutonis, the smallest kind, with a sail",
+     "len_m": 1.4,
+     "zone": "bank",
+     "lives": "A slow-growing small hunter. Not a dinosaur: nearer to us.",
+     "refs": [
+      "berman2004dim",
+      "canoville2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Tambacarnifex",
+     "what": "monitor-shaped hunter",
+     "len_m": 1.5,
+     "zone": "bank",
+     "lives": "The other top hunter.",
+     "refs": [
+      "berman2014"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Diadectes",
+     "what": "barrel-bodied plant-eater",
+     "len_m": 1,
+     "zone": "bank",
+     "lives": "One was found lying in a burrow.",
+     "refs": [
+      "klembara2022",
+      "marchetti2026bur",
+      "voigt2007"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Orobates",
+     "what": "slimmer plant-eater",
+     "len_m": 0.85,
+     "zone": "bank",
+     "lives": "Its skeleton and tracks have been matched, so we know its walk.",
+     "refs": [
+      "berman2004oro",
+      "nyakatura2015",
+      "voigt2007"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Martensius",
+     "what": "plant-eating relative of Dimetrodon with strong claws",
+     "len_m": 1.2,
+     "zone": "bank",
+     "lives": "May have dug.",
+     "refs": [
+      "berman2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Eudibamus",
+     "what": "slim reptile, the first known two-legged runner",
+     "len_m": 0.25,
+     "zone": "bank",
+     "lives": "Sprints upright.",
+     "refs": [
+      "berman2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Seymouria",
+     "what": "sturdy, broad-headed animal",
+     "len_m": 0.6,
+     "zone": "bank",
+     "lives": "Two lie side by side in one block.",
+     "refs": [
+      "klembara2005"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Thuringothyris",
+     "what": "small lizard-like reptile",
+     "len_m": 0.2,
+     "zone": "bank",
+     "lives": "Hides near burrows.",
+     "refs": [
+      "muller2006"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Burrowing microsaur",
+     "what": "small, short-legged digger",
+     "len_m": 0.2,
+     "zone": "bank",
+     "lives": "Digs head-first.",
+     "refs": [
+      "henrici2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Georgenthalia",
+     "what": "small amphibian relative",
+     "len_m": 0.15,
+     "zone": "edge",
+     "lives": "By pools.",
+     "refs": [
+      "anderson2008"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Rotaryus",
+     "what": "land-going amphibian relative",
+     "len_m": 0.4,
+     "zone": "edge",
+     "lives": "Near damp ground.",
+     "refs": [
+      "berman2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Clam shrimps",
+     "what": "Lioestheria",
+     "len_m": 0.005,
+     "zone": "water",
+     "lives": "Hatch in thousands in rain pools.",
+     "refs": [
+      "pint2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "After rain: pools, clam shrimps, new tracks crossing. Big plant-eaters going down ramps out of the heat. A sailed shape on the ridge. A coughed-up pellet holds three kinds of prey (rebillard2026): say it in words.",
+   "danger": "Most books, and signs older than 2026, say about 290 million years; the new ash date makes it older (marchetti2026age). I read the 294 in canoville2026 and press reports, not in the dating paper itself. Diadectes lay in the burrow, but who dug it is unknown. Dimetrodon here was small, not the 3 m Texan kind. Skin-print and scale evidence (marchetti2025) is from nearby beds of similar age, so mark it. Do not add fish: this basin has none.",
+   "refs": [
+    "eberth2000",
+    "marchetti2026age",
+    "marchetti2026bur",
+    "canoville2026",
+    "rebillard2026",
+    "marchetti2025",
+    "voigt2007",
+    "pint2026"
+   ]
+  },
+  {
+   "id": "emubay",
+   "name": "The Emu Bay fault coast",
+   "where": "Big Gully, Kangaroo Island, South Australia",
+   "period": "Cambrian",
+   "t": 512,
+   "age_range": [
+    509,
+    514
+   ],
+   "age_refs": [
+    "gaines2024",
+    "paterson2016",
+    "cohen2013"
+   ],
+   "lat": -35.58,
+   "lon": 137.57,
+   "why": "Burgess was deep water. This is the Cambrian close to shore, under steep new hills, in Australia.",
+   "landscape": "A fan of gravel, sand and mud pouring into the sea from land being pushed up along faults. The outer slope was muddy, unstable and short of oxygen, home to only a few specialists; most animals lived in the shallows above and were carried down (gaines2024). No land plants existed: the hills are bare rock.",
+   "habitats": [
+    {
+     "name": "Bare coast and river mouth",
+     "ground": "Boulders and gravel under steep slopes",
+     "plants": "none",
+     "who": [
+      "Eldonioids"
+     ]
+    },
+    {
+     "name": "Shallow fan top",
+     "ground": "Sand and mud, clear between floods",
+     "plants": "algae, to be confirmed",
+     "who": [
+      "Redlichia",
+      "Squamacula",
+      "Emucaris",
+      "Anomalocaris",
+      "Tuzoia",
+      "Oestokerkus"
+     ]
+    },
+    {
+     "name": "Lower muddy slope",
+     "ground": "Fine mud, little oxygen",
+     "plants": "microbes",
+     "who": [
+      "Estaingia",
+      "Echidnacaris",
+      "Isoxys",
+      "Nesonektris"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Anomalocaris",
+     "what": "Anomalocaris daleyae, hunter with grasping arms and huge compound eyes",
+     "len_m": 0.7,
+     "zone": "water",
+     "lives": "Cruises over the bottom.",
+     "refs": [
+      "paterson2023",
+      "daley2013"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Echidnacaris",
+     "what": "cousin with spiny, comb-like arms",
+     "len_m": 0.6,
+     "zone": "water",
+     "lives": "Probably swept up small food.",
+     "refs": [
+      "paterson2023"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Redlichia",
+     "what": "large trilobites, the biggest kind called Redlichia rex",
+     "len_m": 0.25,
+     "zone": "edge",
+     "lives": "Crushed hard prey with spiny legs, perhaps including other trilobites.",
+     "refs": [
+      "holmes2020",
+      "bicknell2022"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Estaingia",
+     "what": "small trilobite",
+     "len_m": 0.02,
+     "zone": "edge",
+     "lives": "The most common animal by far.",
+     "refs": [
+      "drage2023est",
+      "gaines2024"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Isoxys",
+     "what": "free-swimming animal with a two-part shield",
+     "len_m": 0.04,
+     "zone": "water",
+     "lives": "Swims with stalked eyes forward.",
+     "refs": [
+      "garciabellido2009"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Tuzoia",
+     "what": "large, spiny-shielded swimmer",
+     "len_m": 0.12,
+     "zone": "water",
+     "lives": "Swims in open water.",
+     "refs": [
+      "garciabellido2009"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Emucaris",
+     "what": "soft-shelled trilobite cousin",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "Crawls.",
+     "refs": [
+      "paterson2010"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Squamacula",
+     "what": "soft-shelled, rounded arthropod",
+     "len_m": 0.03,
+     "zone": "edge",
+     "lives": "Crawls.",
+     "refs": [
+      "paterson2012"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Oestokerkus",
+     "what": "small hunter with whip-tipped front arms",
+     "len_m": 0.02,
+     "zone": "edge",
+     "lives": "Feels for prey.",
+     "refs": [
+      "edgecombe2011"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Nesonektris",
+     "what": "vetulicolian, a tadpole-shaped swimmer",
+     "len_m": 0.12,
+     "zone": "water",
+     "lives": "A possible distant relative of ours.",
+     "refs": [
+      "garciabellido2014"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Eldonioids",
+     "what": "soft discs",
+     "len_m": 0.08,
+     "zone": "water",
+     "lives": "Rare drifters.",
+     "refs": [
+      "schroeder2018"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "A flood fans brown water across blue. Trilobites in hundreds; one big Redlichia among them. Coprolites with trilobite pieces say someone was eating them.",
+   "danger": "Shallow and deep animals are mixed in the rock by mudslides, so keep them in their own zones. Nesonektris’ link to us is debated. Colours unknown. The Emu Bay Anomalocaris were renamed in 2023; older books call both Anomalocaris. Sixteen thousand lenses per eye is from an earlier paper on one of these species: check which. Body lengths of the big hunters are scaled from arms.",
+   "refs": [
+    "gaines2024",
+    "paterson2016",
+    "paterson2023",
+    "bicknell2022"
+   ]
+  },
+  {
+   "id": "kuanti",
+   "name": "The sea of the first jaws",
+   "where": "Xiaoxiang Reservoir, Qujing, Yunnan, China",
+   "period": "Silurian",
+   "t": 424,
+   "age_range": [
+    423,
+    427
+   ],
+   "age_refs": [
+    "zhao2015",
+    "choo2014",
+    "cui2023",
+    "cohen2013"
+   ],
+   "lat": 25.55,
+   "lon": 103.7,
+   "why": "Where the oldest whole bony fish and the fish that explain our own jaws swam together.",
+   "landscape": "Shallow, well-lit, oxygen-rich coastal sea in the warm, wet tropics, clouded now and then by rivers carrying mud and nutrients (cai2026).",
+   "habitats": [
+    {
+     "name": "River plume",
+     "ground": "Brown, food-rich water over mud",
+     "plants": "perhaps small shore plants; leave off",
+     "who": [
+      "Guiyu",
+      "Sparalepis",
+      "Galeaspid"
+     ]
+    },
+    {
+     "name": "Shallow sea floor",
+     "ground": "Lime mud and shell beds",
+     "plants": "algae, to be confirmed",
+     "who": [
+      "Entelognathus",
+      "Qilinyu",
+      "Silurolepis",
+      "Basal antiarch",
+      "Galeaspid",
+      "Trilobites and shellfish"
+     ]
+    },
+    {
+     "name": "Open shallows",
+     "ground": "Clearer water",
+     "plants": "none",
+     "who": [
+      "Megamastax",
+      "Guiyu",
+      "Conodont animals"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Megamastax",
+     "what": "the largest backboned animal of its time",
+     "len_m": 1,
+     "zone": "water",
+     "lives": "Crushed hard-shelled prey with blunt teeth.",
+     "refs": [
+      "choo2014"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Guiyu",
+     "what": "early bony fish with thick, shining scales",
+     "len_m": 0.35,
+     "zone": "water",
+     "lives": "Small groups.",
+     "refs": [
+      "zhu2009"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Sparalepis",
+     "what": "slim early bony fish",
+     "len_m": 0.2,
+     "zone": "water",
+     "lives": "Quick swimmer.",
+     "refs": [
+      "choo2017"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Entelognathus",
+     "what": "armoured fish with a jaw built like ours",
+     "len_m": 0.2,
+     "zone": "water",
+     "lives": "Near the bottom.",
+     "refs": [
+      "zhu2013",
+      "cui2023"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Qilinyu",
+     "what": "armoured fish, dolphin-shaped in side view",
+     "len_m": 0.2,
+     "zone": "edge",
+     "lives": "Feeds along the floor.",
+     "refs": [
+      "zhu2016q"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Silurolepis",
+     "what": "boxy armoured fish",
+     "len_m": 0.35,
+     "zone": "edge",
+     "lives": "On the bottom.",
+     "refs": [
+      "zhu2019"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Basal antiarch",
+     "what": "early armoured fish with fin spines like arms",
+     "len_m": 0.15,
+     "zone": "edge",
+     "lives": "On the bottom.",
+     "refs": [
+      "zhang2010ant"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Galeaspid",
+     "what": "jawless fish with a wide head shield",
+     "len_m": 0.15,
+     "zone": "edge",
+     "lives": "Noses through mud.",
+     "refs": [
+      "zhao2015"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Conodont animals",
+     "what": "small eel-shaped swimmers",
+     "len_m": 0.05,
+     "zone": "water",
+     "lives": "In shoals, as the published reconstruction shows.",
+     "refs": [
+      "choo2014"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Trilobites and shellfish",
+     "what": "trilobites, molluscs, corals",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "Scattered on shell beds.",
+     "refs": [
+      "choo2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "A metre-long Megamastax comes through, and everything armoured settles. Jaws of many designs in one bay.",
+   "danger": "No fish is known from a shore scene; it is all underwater, so the bird’s-eye view needs clear shallows. Several species rest on one or two specimens. Ages in the papers vary from 423 to 425 million years. The shape of Qilinyu’s and Silurolepis’ back halves is guesswork. Two large sea scorpions come from the younger Yulongsi Formation above, not here: leave them out. Confirm the galeaspid’s name and bed in zhao2015.",
+   "refs": [
+    "cai2026",
+    "zhao2015",
+    "choo2014",
+    "zhu2013",
+    "zhu2016q",
+    "choo2017"
+   ]
+  },
+  {
+   "id": "fezouata",
+   "name": "The Fezouata storm sea",
+   "where": "Zagora, Anti-Atlas, Morocco",
+   "period": "Ordovician",
+   "t": 478,
+   "age_range": [
+    475,
+    480
+   ],
+   "age_refs": [
+    "nowak2016",
+    "vanroy2015jgs",
+    "lustri2024",
+    "cohen2013"
+   ],
+   "lat": 30.5,
+   "lon": -5.9,
+   "why": "A two-metre gentle giant filtering plankton over a sea floor where trilobites walked in single file.",
+   "landscape": "A cool, high-latitude shelf sea off Gondwana, shallow enough that storm waves stirred or smothered the floor again and again. Short-lived crowds of shellfish settled between storms (saleh2018, candela2024). No reefs, no plants.",
+   "habitats": [
+    {
+     "name": "Open water",
+     "ground": "Cool green water",
+     "plants": "plankton",
+     "who": [
+      "Aegirocassis",
+      "Graptolites"
+     ]
+    },
+    {
+     "name": "Quiet mud between storms",
+     "ground": "Soft mud",
+     "plants": "none",
+     "who": [
+      "Ampyx",
+      "Megistaspis",
+      "Setapedites",
+      "Spiny marrellid",
+      "Bottom-feeding radiodont",
+      "Ringed worms"
+     ]
+    },
+    {
+     "name": "Shell and sponge patches",
+     "ground": "Firm mud with shells",
+     "plants": "none",
+     "who": [
+      "Sponges",
+      "Lamp shells and clams",
+      "Solutans"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Aegirocassis",
+     "what": "giant filter-feeding relative of Anomalocaris",
+     "len_m": 2,
+     "zone": "water",
+     "lives": "Sweeps plankton with comb-like arms.",
+     "refs": [
+      "vanroy2015"
+     ],
+     "len_basis": "read in a source for this file"
+    },
+    {
+     "name": "Bottom-feeding radiodont",
+     "what": "smaller hurdiid relative",
+     "len_m": 0.5,
+     "zone": "edge",
+     "lives": "Probably sifted the mud.",
+     "refs": [
+      "potin2026"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Megistaspis",
+     "what": "large trilobite with a long tail spine",
+     "len_m": 0.3,
+     "zone": "edge",
+     "lives": "Ploughs the mud. Its gut and legs are preserved.",
+     "refs": [
+      "gutierrez2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Ampyx",
+     "what": "small blind trilobite with long spines",
+     "len_m": 0.03,
+     "zone": "edge",
+     "lives": "Walks in line, touching the one ahead.",
+     "refs": [
+      "vannier2019"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Setapedites",
+     "what": "tiny early relative of horseshoe crabs and spiders",
+     "len_m": 0.01,
+     "zone": "edge",
+     "lives": "On the mud.",
+     "refs": [
+      "lustri2024"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Spiny marrellid",
+     "what": "horned, feathery-legged arthropod",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "Caught in the act of shedding its skin.",
+     "refs": [
+      "drage2023mar"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Solutans",
+     "what": "lopsided echinoderms with a tail",
+     "len_m": 0.05,
+     "zone": "edge",
+     "lives": "Drag themselves with the tail.",
+     "refs": [
+      "dupichaud2023"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Sponges",
+     "what": "many kinds",
+     "len_m": 0.1,
+     "zone": "edge",
+     "lives": "Fixed to the floor.",
+     "refs": [
+      "botting2016"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Ringed worms",
+     "what": "palaeoscolecids",
+     "len_m": 0.1,
+     "zone": "edge",
+     "lives": "Burrow.",
+     "refs": [
+      "martin2016"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Lamp shells and clams",
+     "what": "small brachiopods and early bivalves",
+     "len_m": 0.01,
+     "zone": "edge",
+     "lives": "Crowded, short-lived beds.",
+     "refs": [
+      "saleh2018",
+      "candela2024"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Graptolites",
+     "what": "drifting colonies",
+     "len_m": 0.1,
+     "zone": "water",
+     "lives": "Float in clusters.",
+     "refs": [
+      "gutierrez2024"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "Files of Ampyx, a dozen or more, feeler to tail, crossing the mud as the light dims before a storm. Aegirocassis passes over like a slow cloud.",
+   "danger": "Why Ampyx walked in lines is open: storm, touch or a journey to breed (vannier2019). The animals come from many levels of a thick formation and are patchy, so a crowded scene overstates any one day. Most Aegirocassis fossils are in concretions, perhaps not the same beds as the small animals. Water depth is debated. Sixteen to thirty centimetre sizes for Megistaspis need checking.",
+   "refs": [
+    "vanroy2010",
+    "vanroy2015jgs",
+    "vanroy2015",
+    "saleh2018",
+    "vannier2019",
+    "servais2010",
+    "candela2024"
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "batallones",
+   "name": "The cat trap at Batallones",
+   "where": "Cerro de los Batallones, Torrejón de Velasco, Madrid, Spain",
+   "period": "Neogene",
+   "t": 9.1,
+   "age_range": [
+    9,
+    9.8
+   ],
+   "age_refs": [
+    "calvo2013",
+    "monescillo2014"
+   ],
+   "lat": 40.18,
+   "lon": -3.72,
+   "why": "Reserve. The best match for “bear dogs” and “caves with animals going in”. Swap it in if the Agate bear dogs (already built, 22.7) are not enough.",
+   "landscape": "A plain pitted with sinkholes: hourglass-shaped holes up to 15 m deep in soft clay and chert, some with ponds on their floors (calvo2013). Meat-eaters went in after water or carrion and could not climb out. Nearly 98% of the mammal bones in Batallones-3 are from carnivores.",
+   "habitats": [
+    {
+     "name": "Sinkhole and pond",
+     "ground": "Slippery green clay walls, pool below",
+     "plants": "bare",
+     "who": [
+      "Magericyon",
+      "Promegantereon",
+      "Machairodus",
+      "Simocyon",
+      "Indarctos",
+      "Ammitocyon",
+      "Marten relative"
+     ]
+    },
+    {
+     "name": "Plain above",
+     "ground": "Pale lime soil",
+     "plants": "grassy woodland",
+     "who": [
+      "Giraffe relative",
+      "Hornless rhinoceros"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "name": "Magericyon",
+     "what": "one of the last bear dogs of western Europe",
+     "len_m": 1.9,
+     "zone": "edge",
+     "lives": "Strong neck, quick eater.",
+     "refs": [
+      "siliceo2017"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Ammitocyon",
+     "what": "short-faced bear dog",
+     "len_m": 1.9,
+     "zone": "edge",
+     "lives": "A second, odder bear dog.",
+     "refs": [
+      "morales2021"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Machairodus",
+     "what": "lion-sized sabre-toothed cat",
+     "len_m": 2.2,
+     "zone": "edge",
+     "lives": "Prowls the rim.",
+     "refs": [
+      "anton2004",
+      "monescillo2014"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Promegantereon",
+     "what": "leopard-sized sabre-toothed cat",
+     "len_m": 1.4,
+     "zone": "edge",
+     "lives": "Common in the trap.",
+     "refs": [
+      "salesa2006"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Indarctos",
+     "what": "large early bear",
+     "len_m": 1.9,
+     "zone": "edge",
+     "lives": "Looks in.",
+     "refs": [
+      "abella2013"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Simocyon",
+     "what": "puma-sized red panda relative",
+     "len_m": 1.3,
+     "zone": "edge",
+     "lives": "A climber.",
+     "refs": [
+      "salesa2008"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Marten relative",
+     "what": "Circamustela",
+     "len_m": 0.4,
+     "zone": "edge",
+     "lives": "Small hunter.",
+     "refs": [
+      "valenciano2020"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Giraffe relative",
+     "what": "Decennatherium, four-horned",
+     "len_m": 3,
+     "zone": "bank",
+     "lives": "Browses above.",
+     "refs": [
+      "rios2019"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    },
+    {
+     "name": "Hornless rhinoceros",
+     "what": "Aceratherium",
+     "len_m": 2.8,
+     "zone": "bank",
+     "lives": "Near the trees.",
+     "refs": [
+      "cerdeno2022"
+     ],
+     "len_basis": "general knowledge; check against the paper before use"
+    }
+   ],
+   "drama": "One cat at the rim, looking down at water. The next frame is not shown.",
+   "danger": "The holes are clay sinkholes, not rock caves. Animals went in and mostly stayed: tell it without distress. Lower-level sites hold meat-eaters, upper ones plant-eaters, so the two groups may be thousands of years apart; confirm before showing both. Batallones-1 and -3 differ in cast; choose one. The 98% figure is from a source about Batallones-3 read in summary.",
+   "refs": [
+    "calvo2013",
+    "domingo2011",
+    "domingo2012",
+    "monescillo2014",
+    "martinperea2021"
+   ]
+  }
+ ],
+ "refs_new": {
+  "abella2013": {
+   "doi": "10.1371/journal.pone.0073711",
+   "title": "On the Socio-Sexual Behaviour of the Extinct Ursid Indarctos arctoides: An Approach Based on Its Baculum Size and Morphology",
+   "year": 2013,
+   "first_author": "Abella",
+   "journal": "PLoS ONE",
+   "type": "journal-article"
+  },
+  "agadjanian2025": {
+   "doi": "10.1134/s0031030125600714",
+   "title": "Small Vertebrates from Pleistocene Deposits of the South Chamber of Denisova Cave",
+   "year": 2025,
+   "first_author": "Agadjanian",
+   "journal": "Paleontological Journal",
+   "type": "journal-article"
+  },
+  "aldridge1995": {
+   "doi": "10.1098/rstb.1995.0027",
+   "title": "The apparatus architecture and function of Promissum pulchrum Kovács-Endrödy (Conodonta, Upper Ordovician) and the prioniodontid plan",
+   "year": 1995,
+   "first_author": "Aldridge",
+   "journal": "Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences",
+   "type": "journal-article"
+  },
+  "aldridge2013": {
+   "doi": "10.1111/j.1475-4983.2012.01194.x",
+   "title": "A 17‐element conodont apparatus from the Soom Shale Lagerstätte (Upper Ordovician), South Africa",
+   "year": 2013,
+   "first_author": "Aldridge",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "anderson1995": {
+   "doi": "10.1111/j.1095-8339.1995.tb02593.x",
+   "title": "Archaeopteris (Progymnospermopsida) from the Devonian of southern Africa",
+   "year": 1995,
+   "first_author": "Anderson",
+   "journal": "Botanical Journal of the Linnean Society",
+   "type": "journal-article"
+  },
+  "anderson2008": {
+   "doi": "10.1671/0272-4634(2008)28[61:gcanga]2.0.co;2",
+   "title": "Georgenthalia clavinasica, a new genus and species of dissorophoid temnospondyl from the Early Permian of Germany, and the relationships of the family Amphibamidae",
+   "year": 2008,
+   "first_author": "Anderson",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "anton2004": {
+   "doi": "10.1671/0272-4634(2004)024[0957:fkcsot]2.0.co;2",
+   "title": "First known complete skulls of the scimitar-toothed catMachairodus aphanistus(Felidae, Carnivora) from the Spanish late Miocene site of Batallones-1",
+   "year": 2004,
+   "first_author": "Anton",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "bardet2004": {
+   "doi": "10.1016/j.geobios.2003.02.006",
+   "title": "Mosasaurus beaugei Arambourg, 1952 (Squamata, Mosasauridae) from the Late Cretaceous phosphates of Morocco",
+   "year": 2004,
+   "first_author": "Bardet",
+   "journal": "Geobios",
+   "type": "journal-article"
+  },
+  "bardet2013": {
+   "doi": "10.1371/journal.pone.0063586",
+   "title": "A Giant Chelonioid Turtle from the Late Cretaceous of Morocco with a Suction Feeding Apparatus Unique among Tetrapods",
+   "year": 2013,
+   "first_author": "Bardet",
+   "journal": "PLoS ONE",
+   "type": "journal-article"
+  },
+  "bardet2015": {
+   "doi": "10.1016/j.gr.2014.08.014",
+   "title": "Mosasaurids (Squamata) from the Maastrichtian Phosphates of Morocco: Biodiversity, palaeobiogeography and palaeoecology based on tooth morphoguilds",
+   "year": 2015,
+   "first_author": "Bardet",
+   "journal": "Gondwana Research",
+   "type": "journal-article"
+  },
+  "bardet2025": {
+   "doi": "10.3390/d17020114",
+   "title": "Mosasaurids Bare the Teeth: An Extraordinary Ecological Disparity in the Phosphates of Morocco Just Prior to the K/Pg Crisis",
+   "year": 2025,
+   "first_author": "Bardet",
+   "journal": "Diversity",
+   "type": "journal-article"
+  },
+  "berman2004dim": {
+   "doi": "10.5962/p.316083",
+   "title": "New materials of Dimetrodon teutonis (Synapsida: Sphenacodontidae) from the Lower Permian of Germany",
+   "year": 2004,
+   "first_author": "Berman",
+   "journal": "Annals of the Carnegie Museum",
+   "type": "journal-article"
+  },
+  "berman2004oro": {
+   "doi": "10.2992/0145-9058(2004)35[1:anddop]2.0.co;2",
+   "title": "A NEW DIADECTID (DIADECTOMORPHA), OROBATES PABSTI, FROM THE EARLY PERMIAN OF CENTRAL GERMANY",
+   "year": 2004,
+   "first_author": "Berman",
+   "journal": "Bulletin of Carnegie Museum of Natural History",
+   "type": "journal-article"
+  },
+  "berman2011": {
+   "doi": "10.2992/007.080.0106",
+   "title": "Rotaryus gothae, a New Trematopid (Temnospondyli: Dissorophoidea) from the Lower Permian of Central Germany",
+   "year": 2011,
+   "first_author": "Berman",
+   "journal": "Annals of Carnegie Museum",
+   "type": "journal-article"
+  },
+  "berman2014": {
+   "doi": "10.1007/978-94-007-6841-3_5",
+   "title": "First European Record of a Varanodontine (Synapsida: Varanopidae): Member of a Unique Early Permian Upland Paleoecosystem, Tambach Basin, Central Germany",
+   "year": 2014,
+   "first_author": "Berman",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "berman2020": {
+   "doi": "10.2992/007.086.0103",
+   "title": "New Primitive Caseid (Synapsida, Caseasauria) from the Early Permian of Germany",
+   "year": 2020,
+   "first_author": "Berman",
+   "journal": "Annals of Carnegie Museum",
+   "type": "journal-article"
+  },
+  "berman2021": {
+   "doi": "10.3389/fevo.2021.674173",
+   "title": "The Early Permian Bolosaurid Eudibamus cursoris: Earliest Reptile to Combine Parasagittal Stride and Digitigrade Posture During Quadrupedal and Bipedal Locomotion",
+   "year": 2021,
+   "first_author": "Berman",
+   "journal": "Frontiers in Ecology and Evolution",
+   "type": "journal-article"
+  },
+  "bianucci2010": {
+   "doi": "10.1111/j.1475-4983.2010.00995.x",
+   "title": "High concentration of long-snouted beaked whales (genus Messapicetus) from the Miocene of Peru",
+   "year": 2010,
+   "first_author": "Bianucci",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "bianucci2016cc": {
+   "doi": "10.1080/17445647.2015.1048315",
+   "title": "Distribution of fossil marine vertebrates in Cerro Colorado, the type locality of the giant raptorial sperm whaleLivyatan melvillei(Miocene, Pisco Formation, Peru)",
+   "year": 2016,
+   "first_author": "Bianucci",
+   "journal": "Journal of Maps",
+   "type": "journal-article"
+  },
+  "bianucci2016zip": {
+   "doi": "10.7717/peerj.2479",
+   "title": "New beaked whales from the late Miocene of Peru and evidence for convergent evolution in stem and crown Ziphiidae (Cetacea, Odontoceti)",
+   "year": 2016,
+   "first_author": "Bianucci",
+   "journal": "PeerJ",
+   "type": "journal-article"
+  },
+  "bicknell2022": {
+   "doi": "10.1016/j.palaeo.2022.110877",
+   "title": "Cambrian carnage: Trilobite predator-prey interactions in the Emu Bay Shale of South Australia",
+   "year": 2022,
+   "first_author": "Bicknell",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "bolikhovskaya2026": {
+   "doi": "10.17746/1563-0110.2026.54.1.003-015",
+   "title": "A Climatostratigraphy of Pleistocene Deposits in the East Chamber of Denisova Cave",
+   "year": 2026,
+   "first_author": "Bolikhovskaya",
+   "journal": "Archaeology, Ethnology & Anthropology of Eurasia",
+   "type": "journal-article"
+  },
+  "bosio2020": {
+   "doi": "10.1127/nos/2019/0525",
+   "title": "Tephrochronology and chronostratigraphy of the Miocene Chilcatay and Pisco formations (East Pisco Basin, Peru)",
+   "year": 2020,
+   "first_author": "Bosio",
+   "journal": "Newsletters on Stratigraphy",
+   "type": "journal-article"
+  },
+  "bosio2021": {
+   "doi": "10.1371/journal.pone.0254395",
+   "title": "Taphonomy of marine vertebrates of the Pisco Formation (Miocene, Peru): Insights into the origin of an outstanding Fossil-Lagerstätte",
+   "year": 2021,
+   "first_author": "Bosio",
+   "journal": "PLOS ONE",
+   "type": "journal-article"
+  },
+  "botting2016": {
+   "doi": "10.1016/j.palaeo.2016.05.018",
+   "title": "Diversity and ecology of sponges in the Early Ordovician Fezouata Biota, Morocco",
+   "year": 2016,
+   "first_author": "Botting",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "braddy1999": {
+   "doi": "10.1111/j.1502-3931.1999.tb00582.x",
+   "title": "Lamellate book‐gills in a late Ordovician eurypterid from the Soom Shale, South Africa: support for a eurypterid‐scorpion clade",
+   "year": 1999,
+   "first_author": "Braddy",
+   "journal": "Lethaia",
+   "type": "journal-article"
+  },
+  "brown2021": {
+   "doi": "10.1038/s41598-021-94731-2",
+   "title": "Zooarchaeology through the lens of collagen fingerprinting at Denisova Cave",
+   "year": 2021,
+   "first_author": "Brown",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "browning2025": {
+   "doi": "10.1038/s41559-025-02923-0",
+   "title": "Marine snow fuels an opportunistic small food web in the Late Ordovician Soom Shale Lagerstätte",
+   "year": 2025,
+   "first_author": "Browning",
+   "journal": "Nature Ecology & Evolution",
+   "type": "journal-article"
+  },
+  "cai2026": {
+   "doi": "10.3389/fevo.2026.1860860",
+   "title": "The late Silurian Xiaoxiang Vertebrate Fauna in South China inhabited a tropical nearshore marine environment",
+   "year": 2026,
+   "first_author": "Cai",
+   "journal": "Frontiers in Ecology and Evolution",
+   "type": "journal-article"
+  },
+  "calvo2013": {
+   "doi": "10.1111/sed.12048",
+   "title": "Pattern of sedimentary infilling of fossil mammal traps formed in pseudokarst at Cerro de los Batallones, Madrid Basin, central Spain",
+   "year": 2013,
+   "first_author": "Calvo",
+   "journal": "Sedimentology",
+   "type": "journal-article"
+  },
+  "candela2024": {
+   "doi": "10.1002/spp2.1592",
+   "title": "The brachiopod faunas from the Fezouata Shale (Lower Ordovician; Tremadocian–Floian) of the Zagora area, Anti‐Atlas, Morocco: evidence for a biodiversity hub in Gondwana",
+   "year": 2024,
+   "first_author": "Candela",
+   "journal": "Papers in Palaeontology",
+   "type": "journal-article"
+  },
+  "canoville2026": {
+   "doi": "10.1038/s41598-026-52199-y",
+   "title": "Contrasting life history in the diminutive Dimetrodon species from North America and Germany",
+   "year": 2026,
+   "first_author": "Canoville",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "cappetta2014": {
+   "doi": "10.1016/j.palaeo.2014.04.020",
+   "title": "Marine vertebrate faunas from the Maastrichtian phosphates of Benguérir (Ganntour Basin, Morocco): Biostratigraphy, palaeobiogeography and palaeoecology",
+   "year": 2014,
+   "first_author": "Cappetta",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "cerdeno2022": {
+   "doi": "10.7203/sjp.23994",
+   "title": "Aceratherium incisivum (Rhinocerotidae) en el Mioceno Superior de Cerro de los Batallones (Madrid)",
+   "year": 2022,
+   "first_author": "Cerdeño Serrano",
+   "journal": "Spanish Journal of Palaeontology",
+   "type": "journal-article"
+  },
+  "chiappe2008": {
+   "doi": "10.1098/rsbl.2008.0409",
+   "title": "Life history of a basal bird: morphometrics of the Early Cretaceous Confuciusornis",
+   "year": 2008,
+   "first_author": "Chiappe",
+   "journal": "Biology Letters",
+   "type": "journal-article"
+  },
+  "choo2017": {
+   "doi": "10.1371/journal.pone.0170929",
+   "title": "A new osteichthyan from the late Silurian of Yunnan, China",
+   "year": 2017,
+   "first_author": "Choo",
+   "journal": "PLOS ONE",
+   "type": "journal-article"
+  },
+  "clack1993": {
+   "doi": "10.1017/s0263593300006179",
+   "title": "Silvanerpeton miripedes, a new anthracosauroid from the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Clack",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "clack2001": {
+   "doi": "10.1017/s0263593300000055",
+   "title": "Eucritta melanolimnetes from the Early Carboniferous of Scotland, a stem tetrapod showing a mosaic of characteristics",
+   "year": 2001,
+   "first_author": "Clack",
+   "journal": "Transactions of the Royal Society of Edinburgh: Earth Sciences",
+   "type": "journal-article"
+  },
+  "clack2020": {
+   "doi": "10.1144/sjg2020-008",
+   "title": "A new large embolomere from East Kirkton",
+   "year": 2020,
+   "first_author": "Clack",
+   "journal": "Scottish Journal of Geology",
+   "type": "journal-article"
+  },
+  "clarkson1993": {
+   "doi": "10.1017/s0263593300006210",
+   "title": "Palaeoecology of the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Clarkson",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "coates1993": {
+   "doi": "10.1017/s0263593300006131",
+   "title": "Actinopterygian and acanthodian fishes from the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Coates",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "collareta2015": {
+   "doi": "10.1007/s00114-015-1319-y",
+   "title": "Piscivory in a Miocene Cetotheriidae of Peru: first record of fossilized stomach content for an extinct baleen-bearing whale",
+   "year": 2015,
+   "first_author": "Collareta",
+   "journal": "The Science of Nature",
+   "type": "journal-article"
+  },
+  "collareta2017": {
+   "doi": "10.1016/j.palaeo.2017.01.001",
+   "title": "Did the giant extinct shark Carcharocles megalodon target small prey? Bite marks on marine mammal remains from the late Miocene of Peru",
+   "year": 2017,
+   "first_author": "Collareta",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "cosgriff1984": {
+   "doi": "10.1080/02724634.1984.10011985",
+   "title": "New material of labyrinthodont amphibians from the Lower Triassic Fremouw Formation of Antarctica",
+   "year": 1984,
+   "first_author": "Cosgriff",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "cui2023": {
+   "doi": "10.1038/s41467-023-43557-9",
+   "title": "Bony-fish-like scales in a Silurian maxillate placoderm",
+   "year": 2023,
+   "first_author": "Cui",
+   "journal": "Nature Communications",
+   "type": "journal-article"
+  },
+  "cuneo2003": {
+   "doi": "10.1016/s0031-0182(03)00468-1",
+   "title": "In situ fossil forest from the upper Fremouw Formation (Triassic) of Antarctica: paleoenvironmental setting and paleoclimate analysis",
+   "year": 2003,
+   "first_author": "Cúneo",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "daley2013": {
+   "doi": "10.1111/pala.12029",
+   "title": "New anatomical information on Anomalocaris from the Cambrian Emu Bay Shale of South Australia and a reassessment of its inferred predatory habits",
+   "year": 2013,
+   "first_author": "Daley",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "deino2010": {
+   "doi": "10.1007/978-90-481-9956-3_4",
+   "title": "40Ar/39Ar Dating of Laetoli, Tanzania",
+   "year": 2011,
+   "first_author": "Deino",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "dekoninck1860": {
+   "doi": "10.1080/00222936008697287",
+   "title": "XV.—Observations on two new species of Chiton from the Upper Silurian ‘Wenlock Limestone’ of Dudley",
+   "year": 1860,
+   "first_author": "De Koninck",
+   "journal": "Annals and Magazine of Natural History",
+   "type": "journal-article"
+  },
+  "dicelma2016": {
+   "doi": "10.1080/17445647.2015.1047906",
+   "title": "Stratigraphic framework of the late Miocene to Pliocene Pisco Formation at Cerro Colorado (Ica Desert, Peru)",
+   "year": 2016,
+   "first_author": "Di Celma",
+   "journal": "Journal of Maps",
+   "type": "journal-article"
+  },
+  "domingo2011": {
+   "doi": "10.2110/palo.2010.p10-047r",
+   "title": "NEW INSIGHTS ON THE TAPHONOMY OF THE EXCEPTIONAL MAMMALIAN FOSSIL SITES OF CERRO DE LOS BATALLONES (LATE MIOCENE, SPAIN) BASED ON RARE EARTH ELEMENT GEOCHEMISTRY",
+   "year": 2011,
+   "first_author": "Domingo",
+   "journal": "PALAIOS",
+   "type": "journal-article"
+  },
+  "domingo2012": {
+   "doi": "10.1127/0077-7749/2012/0251",
+   "title": "Mortality patterns and skeletal physical condition of the carnivorans from the Miocene assemblage of Batallones-1 (Madrid Basin, Spain)",
+   "year": 2012,
+   "first_author": "Domingo",
+   "journal": "Neues Jahrbuch für Geologie und Paläontologie - Abhandlungen",
+   "type": "journal-article"
+  },
+  "douka2019": {
+   "doi": "10.1038/s41586-018-0870-z",
+   "title": "Age estimates for hominin fossils and the onset of the Upper Palaeolithic at Denisova Cave",
+   "year": 2019,
+   "first_author": "Douka",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "drage2023est": {
+   "doi": "10.1111/pala.12651",
+   "title": "Associations between trilobite intraspecific moulting variability and body proportions: Estaingia bilobata from the Cambrian Emu Bay Shale, Australia",
+   "year": 2023,
+   "first_author": "Drage",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "drage2023mar": {
+   "doi": "10.3389/fevo.2023.1226924",
+   "title": "Novel marrellomorph moulting behaviour preserved in the Lower Ordovician Fezouata Shale, Morocco",
+   "year": 2023,
+   "first_author": "Drage",
+   "journal": "Frontiers in Ecology and Evolution",
+   "type": "journal-article"
+  },
+  "dunlop2005": {
+   "doi": "10.1636/04-79.1",
+   "title": "A FOSSIL HARVESTMAN (ARACHNIDA, OPILIONES) FROM THE MISSISSIPPIAN OF EAST KIRKTON, SCOTLAND",
+   "year": 2005,
+   "first_author": "Dunlop",
+   "journal": "Journal of Arachnology",
+   "type": "journal-article"
+  },
+  "dupichaud2023": {
+   "doi": "10.3389/fevo.2023.1290063",
+   "title": "Solutan echinoderms from the Fezouata Shale Lagerstätte (Lower Ordovician, Morocco): diversity, exceptional preservation, and palaeoecological implications",
+   "year": 2023,
+   "first_author": "Dupichaud",
+   "journal": "Frontiers in Ecology and Evolution",
+   "type": "journal-article"
+  },
+  "durant1993": {
+   "doi": "10.1017/s0263593300006015",
+   "title": "Volcanogenic sediments of the East Kirkton Limestone (Viséan) of West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Durant",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "eberth2000": {
+   "doi": "10.1669/0883-1351(2000)015<0293:lptpav>2.0.co;2",
+   "title": "Lower Permian Terrestrial Paleoenvironments and Vertebrate Paleoecology of the Tambach Basin (Thuringia, Central Germany): The Upland Holy Grail",
+   "year": 2000,
+   "first_author": "Eberth",
+   "journal": "PALAIOS",
+   "type": "journal-article"
+  },
+  "edgecombe2011": {
+   "doi": "10.4202/app.2010.0080",
+   "title": "A New Leanchoiliid Megacheiran Arthropod from the Lower Cambrian Emu Bay Shale, South Australia",
+   "year": 2011,
+   "first_author": "Edgecombe",
+   "journal": "Acta Palaeontologica Polonica",
+   "type": "journal-article"
+  },
+  "egli2025": {
+   "doi": "10.1017/jpa.2025.10183",
+   "title": "Pseudocorax (Chondrichthyes, Lamniformes, Pseudocoracidae) in the Upper Maastrichtian phosphates of Khouribga Province, Morocco",
+   "year": 2025,
+   "first_author": "Egli",
+   "journal": "Journal of Paleontology",
+   "type": "journal-article"
+  },
+  "emerywetherell2025": {
+   "doi": "10.1073/pnas.2423019122",
+   "title": "Burrow collapse is not the only explanation for rapid, noncatastrophic preservation of 3D dinosaurs",
+   "year": 2025,
+   "first_author": "Emery-Wetherell",
+   "journal": "Proceedings of the National Academy of Sciences",
+   "type": "journal-article"
+  },
+  "frobisch2010": {
+   "doi": "10.1007/s00114-009-0626-6",
+   "title": "The Triassic dicynodont Kombuisia (Synapsida, Anomodontia) from Antarctica, a refuge from the terrestrial Permian-Triassic mass extinction",
+   "year": 2010,
+   "first_author": "Fröbisch",
+   "journal": "Naturwissenschaften",
+   "type": "journal-article"
+  },
+  "gabbott1999": {
+   "doi": "10.1111/1475-4983.00065",
+   "title": "Orthoconic cephalopods and associated fauna from the late Ordovician Soom Shale Lagersta¨tte, South Africa",
+   "year": 1999,
+   "first_author": "Gabbott",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "gabbott2003": {
+   "doi": "10.1080/00241160310004620",
+   "title": "The earliest myodocopes: ostracodes from the late Ordovician Soom Shale Lagerstätte of South Africa",
+   "year": 2003,
+   "first_author": "Gabbott",
+   "journal": "Lethaia",
+   "type": "journal-article"
+  },
+  "gabbott2017": {
+   "doi": "10.1144/jgs2016-076",
+   "title": "The late Ordovician Soom Shale Lagerstätte: an extraordinary post-glacial fossil and sedimentary record",
+   "year": 2017,
+   "first_author": "Gabbott",
+   "journal": "Journal of the Geological Society",
+   "type": "journal-article"
+  },
+  "gabbott2025": {
+   "doi": "10.1002/spp2.70004",
+   "title": "A new euarthropod from the Soom Shale (Ordovician) Konservat‐Lagerstätte, South Africa, with exceptional preservation of the connective endoskeleton and myoanatomy",
+   "year": 2025,
+   "first_author": "Gabbott",
+   "journal": "Papers in Palaeontology",
+   "type": "journal-article"
+  },
+  "gaines2024": {
+   "doi": "10.1126/sciadv.adp2650",
+   "title": "The Emu Bay Shale: A unique early Cambrian Lagerstätte from a tectonically active basin",
+   "year": 2024,
+   "first_author": "Gaines",
+   "journal": "Science Advances",
+   "type": "journal-article"
+  },
+  "garciabellido2009": {
+   "doi": "10.1111/j.1475-4983.2009.00914.x",
+   "title": "The bivalved arthropods Isoxys and Tuzoia with soft‐part preservation from the Lower Cambrian Emu Bay Shale Lagerstätte (Kangaroo Island, Australia)",
+   "year": 2009,
+   "first_author": "García‐Bellido",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "garciabellido2014": {
+   "doi": "10.1186/s12862-014-0214-z",
+   "title": "A new vetulicolian from Australia and its bearing on the chordate affinities of an enigmatic Cambrian group",
+   "year": 2014,
+   "first_author": "García-Bellido",
+   "journal": "BMC Evolutionary Biology",
+   "type": "journal-article"
+  },
+  "gariboldi2017": {
+   "doi": "10.1127/nos/2017/0345",
+   "title": "Biostratigraphy, geochronology and sedimentation rates of the upper Miocene Pisco Formation at two important marine vertebrate fossil-bearing sites of southern Peru",
+   "year": 2017,
+   "first_author": "Gariboldi",
+   "journal": "Newsletters on Stratigraphy",
+   "type": "journal-article"
+  },
+  "garza2025": {
+   "doi": "10.1371/journal.pone.0321714",
+   "title": "New U-Pb constraints and geochemistry of the East Kirkton Quarry, Scotland: Implications for early tetrapod evolution in the Carboniferous",
+   "year": 2025,
+   "first_author": "Garza",
+   "journal": "PLOS ONE",
+   "type": "journal-article"
+  },
+  "gee2021": {
+   "doi": "10.1080/02724634.2021.1904251",
+   "title": "First record of the amphibamiform Micropholis stowi from the lower Fremouw Formation (Lower Triassic) of Antarctica",
+   "year": 2021,
+   "first_author": "Gee",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "gentry2011": {
+   "doi": "10.1007/978-90-481-9962-4_15",
+   "title": "Bovidae",
+   "year": 2011,
+   "first_author": "Gentry",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "gess2006": {
+   "doi": "10.1038/nature05150",
+   "title": "A lamprey from the Devonian period of South Africa",
+   "year": 2006,
+   "first_author": "Gess",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "gess2013": {
+   "doi": "10.5733/afin.054.0206",
+   "title": "The Earliest Record of Terrestrial Animals in Gondwana: A Scorpion from the Famennian (Late Devonian) Witpoort Formation of South Africa",
+   "year": 2013,
+   "first_author": "Gess",
+   "journal": "African Invertebrates",
+   "type": "journal-article"
+  },
+  "gess2015co": {
+   "doi": "10.1111/zoj.12276",
+   "title": "Fossil juvenile coelacanths from the Devonian of South Africa shed light on the order of character acquisition in actinistians",
+   "year": 2015,
+   "first_author": "Gess",
+   "journal": "Zoological Journal of the Linnean Society",
+   "type": "journal-article"
+  },
+  "gess2015sh": {
+   "doi": "10.1007/s12542-014-0221-9",
+   "title": "High-latitude Chondrichthyans from the Late Devonian (Famennian) Witpoort formation of South Africa",
+   "year": 2015,
+   "first_author": "Gess",
+   "journal": "Paläontologische Zeitschrift",
+   "type": "journal-article"
+  },
+  "gess2017": {
+   "doi": "10.1371/journal.pone.0173169",
+   "title": "New morphological information on, and species of placoderm fish Africanaspis (Arthrodira, Placodermi) from the Late Devonian of South Africa",
+   "year": 2017,
+   "first_author": "Gess",
+   "journal": "PLOS ONE",
+   "type": "journal-article"
+  },
+  "gess2019": {
+   "doi": "10.7717/peerj.8073",
+   "title": "A high latitude Devonian lungfish, from the Famennian of South Africa",
+   "year": 2019,
+   "first_author": "Gess",
+   "journal": "PeerJ",
+   "type": "journal-article"
+  },
+  "gess2020": {
+   "doi": "10.1111/brv.12590",
+   "title": "Estuarine fish and tetrapod evolution: insights from a Late Devonian (Famennian) Gondwanan estuarine lake and a southern African Holocene equivalent",
+   "year": 2020,
+   "first_author": "Gess",
+   "journal": "Biological Reviews",
+   "type": "journal-article"
+  },
+  "gess2023": {
+   "doi": "10.1371/journal.pone.0281333",
+   "title": "A high latitude Gondwanan species of the Late Devonian tristichopterid Hyneria (Osteichthyes: Sarcopterygii)",
+   "year": 2023,
+   "first_author": "Gess",
+   "journal": "PLOS ONE",
+   "type": "journal-article"
+  },
+  "gess2025ac": {
+   "doi": "10.1080/02724634.2025.2526538",
+   "title": "Acanthodian fauna of the Upper Devonian Waterloo Farm Lagerstätte, South Africa",
+   "year": 2025,
+   "first_author": "Gess",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "gess2025on": {
+   "doi": "10.1080/02724634.2025.2576738",
+   "title": "High paleolatitude onychodont and rhizodont remains from the upper Famennian (Upper Devonian) Waterloo Farm lagerstätte of South Africa",
+   "year": 2025,
+   "first_author": "Gess",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "gutierrez2017": {
+   "doi": "10.1038/srep39728",
+   "title": "Digestive and appendicular soft-parts, with behavioural implications, in a large Ordovician trilobite from the Fezouata Lagerstätte, Morocco",
+   "year": 2017,
+   "first_author": "Gutiérrez-Marco",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "gutierrez2024": {
+   "doi": "10.1344/geologicaacta2024.22.4",
+   "title": "Mass occurrence of planktic dendroid graptolite synrhabdosomes (Calyxdendrum) from the Early Ordovician Fezouata biota of Morocco",
+   "year": 2024,
+   "first_author": "Gutiérrez-Marco",
+   "journal": "Geologica Acta",
+   "type": "journal-article"
+  },
+  "han2023": {
+   "doi": "10.1038/s41598-023-37545-8",
+   "title": "An extraordinary fossil captures the struggle for existence during the Mesozoic",
+   "year": 2023,
+   "first_author": "Han",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "harrison2005": {
+   "doi": "10.1016/j.jafrearsci.2005.07.001",
+   "title": "Fossil struthionid eggshells from Laetoli, Tanzania: Taxonomic and biostratigraphic significance",
+   "year": 2005,
+   "first_author": "Harrison",
+   "journal": "Journal of African Earth Sciences",
+   "type": "journal-article"
+  },
+  "harrison2010": {
+   "doi": "10.1007/978-90-481-9962-4_7",
+   "title": "Hominins from the Upper Laetolil and Upper Ndolanya Beds, Laetoli",
+   "year": 2011,
+   "first_author": "Harrison",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "henrici2011": {
+   "doi": "10.1080/02724634.2011.596601",
+   "title": "An ostodolepid ‘microsaur’ (Lepospondyli) from the Lower Permian Tambach Formation of central Germany",
+   "year": 2011,
+   "first_author": "Henrici",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "hethke2013": {
+   "doi": "10.1144/jgs2012-102",
+   "title": "Oxygen deficiency in Lake Sihetun; formation of the Lower Cretaceous Liaoning Fossillagerstätte (China)",
+   "year": 2013,
+   "first_author": "Hethke",
+   "journal": "Journal of the Geological Society",
+   "type": "journal-article"
+  },
+  "holland2004": {
+   "doi": "10.1080/11035890401263301",
+   "title": "Specific representation of the Silurian cephalopod genusPhragmocerasin Gotland and Britain",
+   "year": 2004,
+   "first_author": "Holland",
+   "journal": "GFF",
+   "type": "journal-article"
+  },
+  "holmes2020": {
+   "doi": "10.1080/14772019.2019.1605411",
+   "title": "The trilobite Redlichia from the lower Cambrian Emu Bay Shale Konservat-Lagerstätte of South Australia: systematics, ontogeny and soft-part anatomy",
+   "year": 2020,
+   "first_author": "Holmes",
+   "journal": "Journal of Systematic Palaeontology",
+   "type": "journal-article"
+  },
+  "huttenlocker2012": {
+   "doi": "10.1206/3738.2",
+   "title": "Taxonomic Revision of Therocephalians (Therapsida: Theriodontia) from the Lower Triassic of Antarctica",
+   "year": 2012,
+   "first_author": "Huttenlocker",
+   "journal": "American Museum Novitates",
+   "type": "journal-article"
+  },
+  "jacobs2019": {
+   "doi": "10.1038/s41586-018-0843-2",
+   "title": "Timing of archaic hominin occupation of Denisova Cave in southern Siberia",
+   "year": 2019,
+   "first_author": "Jacobs",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "jacobs2025": {
+   "doi": "10.1038/s41467-025-60140-6",
+   "title": "Pleistocene chronology and history of hominins and fauna at Denisova Cave",
+   "year": 2025,
+   "first_author": "Jacobs",
+   "journal": "Nature Communications",
+   "type": "journal-article"
+  },
+  "jenkins2022": {
+   "doi": "10.1111/joa.13770",
+   "title": "Re‐description of the early Triassic diapsidPalacrodonfrom the lower Fremouw formation of Antarctica",
+   "year": 2022,
+   "first_author": "Jenkins",
+   "journal": "Journal of Anatomy",
+   "type": "journal-article"
+  },
+  "jeram1993eu": {
+   "doi": "10.1017/s0263593300006118",
+   "title": "Eurypterids from the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Jeram",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "jeram1993sc": {
+   "doi": "10.1017/s0263593300006106",
+   "title": "Scorpions from the Viséan of East Kirkton, West Lothian, Scotland, with a revision of the infraorder Mesoscorpionina",
+   "year": 1993,
+   "first_author": "Jeram",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "jiang2012": {
+   "doi": "10.1016/j.sedgeo.2012.02.007",
+   "title": "Depositional evolution of the Early Cretaceous Sihetun Lake and implications for regional climatic and volcanic history in western Liaoning, NE China",
+   "year": 2012,
+   "first_author": "Jiang",
+   "journal": "Sedimentary Geology",
+   "type": "journal-article"
+  },
+  "kershaw2007": {
+   "doi": "10.1144/gsl.sp.2007.275.01.06",
+   "title": "Micritic fabrics define sharp margins of Wenlock patch reefs (middle Silurian) in Gotland and England",
+   "year": 2007,
+   "first_author": "Kershaw",
+   "journal": "Geological Society, London, Special Publications",
+   "type": "journal-article"
+  },
+  "kitching1972": {
+   "doi": "10.1126/science.175.4021.524",
+   "title": "Lystrosaurus Zone (Triassic) Fauna from Antarctica",
+   "year": 1972,
+   "first_author": "Kitching",
+   "journal": "Science",
+   "type": "journal-article"
+  },
+  "klembara2005": {
+   "doi": "10.2992/0097-4463(2005)74[217:nsarot]2.0.co;2",
+   "title": "NEW STRUCTURES AND RECONSTRUCTIONS OF THE SKULL OF THE SEYMOURIAMORPH SEYMOURIA SANJUANENSIS VAUGHN",
+   "year": 2005,
+   "first_author": "Klembara",
+   "journal": "Annals of Carnegie Museum",
+   "type": "journal-article"
+  },
+  "klembara2022": {
+   "doi": "10.1017/s1755691022000160",
+   "title": "Reconstruction of the skull and description of new anatomical features of Diadectes absitus (Diadectidae, Diadectomorpha) from the early Permian of central Germany",
+   "year": 2022,
+   "first_author": "Klembara",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "lambert2015zip": {
+   "doi": "10.1098/rspb.2015.1530",
+   "title": "No deep diving: evidence of predation on epipelagic fish for a stem beaked whale from the Late Miocene of Peru",
+   "year": 2015,
+   "first_author": "Lambert",
+   "journal": "Proceedings of the Royal Society B: Biological Sciences",
+   "type": "journal-article"
+  },
+  "lambert2016": {
+   "doi": "10.1111/zoj.12456",
+   "title": "Macroraptorial sperm whales (Cetacea, Odontoceti, Physeteroidea) from the Miocene of Peru",
+   "year": 2016,
+   "first_author": "Lambert",
+   "journal": "Zoological Journal of the Linnean Society",
+   "type": "journal-article"
+  },
+  "lan2024": {
+   "doi": "10.1007/s12583-023-1922-1",
+   "title": "Taphonomy and Paleoecology of Lycoptera: A Case Study from the Lower Jehol Group in Western Liaoning, Northeastern China",
+   "year": 2024,
+   "first_author": "Lan",
+   "journal": "Journal of Earth Science",
+   "type": "journal-article"
+  },
+  "landini2017": {
+   "doi": "10.1016/j.jsames.2016.12.010",
+   "title": "The late Miocene elasmobranch assemblage from Cerro Colorado (Pisco Formation, Peru)",
+   "year": 2017,
+   "first_author": "Landini",
+   "journal": "Journal of South American Earth Sciences",
+   "type": "journal-article"
+  },
+  "li2022manch": {
+   "doi": "10.1080/08912963.2021.1934834",
+   "title": "The skeletal anatomy of Manchurochelys manchoukuoensis (Pan-Cryptodira: Sinemydidae) from the Lower Cretaceous Yixian Formation",
+   "year": 2022,
+   "first_author": "Li",
+   "journal": "Historical Biology",
+   "type": "journal-article"
+  },
+  "longrich2017": {
+   "doi": "10.1016/j.cretres.2017.03.021",
+   "title": "An abelisaurid from the latest Cretaceous (late Maastrichtian) of Morocco, North Africa",
+   "year": 2017,
+   "first_author": "Longrich",
+   "journal": "Cretaceous Research",
+   "type": "journal-article"
+  },
+  "longrich2018": {
+   "doi": "10.1371/journal.pbio.2001663",
+   "title": "Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary",
+   "year": 2018,
+   "first_author": "Longrich",
+   "journal": "PLOS Biology",
+   "type": "journal-article"
+  },
+  "longrich2022": {
+   "doi": "10.1016/j.cretres.2022.105315",
+   "title": "Thalassotitan atrox, a giant predatory mosasaurid (Squamata) from the upper Maastrichtian phosphates of Morocco",
+   "year": 2022,
+   "first_author": "Longrich",
+   "journal": "Cretaceous Research",
+   "type": "journal-article"
+  },
+  "longrich2024car": {
+   "doi": "10.3390/d17010025",
+   "title": "A New Species of the Durophagous Mosasaurid Carinodens from the Late Maastrichtian Phosphates of Morocco and Implications for Maastrichtian Mosasaurid Diversity",
+   "year": 2024,
+   "first_author": "Longrich",
+   "journal": "Diversity",
+   "type": "journal-article"
+  },
+  "longrich2024minq": {
+   "doi": "10.1038/s41598-024-53447-9",
+   "title": "A new small duckbilled dinosaur (Hadrosauridae: Lambeosaurinae) from Morocco and dinosaur diversity in the late Maastrichtian of North Africa",
+   "year": 2024,
+   "first_author": "Longrich",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "longrich2025xen": {
+   "doi": "10.3390/d17120819",
+   "title": "New Information on the Morphology and Tooth Replacement of Xenodens calminechari (Squamata: Mosasauridae), a Unique Mosasaurid from the Maastrichtian Phosphates of Morocco",
+   "year": 2025,
+   "first_author": "Longrich",
+   "journal": "Diversity",
+   "type": "journal-article"
+  },
+  "longrich2026plur": {
+   "doi": "10.3390/d18030159",
+   "title": "A Giant Halisaurine from the Late Maastrichtian of Morocco",
+   "year": 2026,
+   "first_author": "Longrich",
+   "journal": "Diversity",
+   "type": "journal-article"
+  },
+  "longrich2026tit": {
+   "doi": "10.3390/d18050241",
+   "title": "A Titanosaurian Sauropod with South American Affinities (Lognkosauria: Argentinosauridae) from the Late Maastrichtian of Morocco and Evidence for Dinosaur Endemism in Africa",
+   "year": 2026,
+   "first_author": "Longrich",
+   "journal": "Diversity",
+   "type": "journal-article"
+  },
+  "luo2005zh": {
+   "doi": "10.1007/s10914-005-6958-x",
+   "title": "New Study on Dental and Skeletal Features of the Cretaceous “Symmetrodontan” Mammal Zhangheotherium",
+   "year": 2005,
+   "first_author": "Luo",
+   "journal": "Journal of Mammalian Evolution",
+   "type": "journal-article"
+  },
+  "lustri2024": {
+   "doi": "10.1038/s41467-024-48013-w",
+   "title": "Lower Ordovician synziphosurine reveals early euchelicerate diversity and evolution",
+   "year": 2024,
+   "first_author": "Lustri",
+   "journal": "Nature Communications",
+   "type": "journal-article"
+  },
+  "maclennan2024": {
+   "doi": "10.1073/pnas.2322875121",
+   "title": "Extremely rapid, yet noncatastrophic, preservation of the flattened-feathered and 3D dinosaurs of the Early Cretaceous of China",
+   "year": 2024,
+   "first_author": "MacLennan",
+   "journal": "Proceedings of the National Academy of Sciences",
+   "type": "journal-article"
+  },
+  "marchetti2025": {
+   "doi": "10.1016/j.cub.2025.04.077",
+   "title": "Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior",
+   "year": 2025,
+   "first_author": "Marchetti",
+   "journal": "Current Biology",
+   "type": "journal-article"
+  },
+  "marchetti2026age": {
+   "doi": "10.1016/j.gr.2026.02.005",
+   "title": "First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution",
+   "year": 2026,
+   "first_author": "Marchetti",
+   "journal": "Gondwana Research",
+   "type": "journal-article"
+  },
+  "marchetti2026bur": {
+   "doi": "10.1038/s42003-026-11396-1",
+   "title": "Exceptional taphonomy of a large tetrapod in a burrow and evidence of the earliest secondary occupancy (early Permian, Germany)",
+   "year": 2026,
+   "first_author": "Marchetti",
+   "journal": "Communications Biology",
+   "type": "journal-article"
+  },
+  "martin2016": {
+   "doi": "10.1016/j.palaeo.2016.04.009",
+   "title": "Palaeoscolecid worms from the Lower Ordovician Fezouata Lagerstätte, Morocco: Palaeoecological and palaeogeographical implications",
+   "year": 2016,
+   "first_author": "Martin",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "martinperea2021": {
+   "doi": "10.1016/j.palaeo.2021.110576",
+   "title": "Taphonomic analysis of Batallones-10, a Late Miocene drought-induced mammalian assemblage (Madrid basin, Spain) within the Cerro de los Batallones complex",
+   "year": 2021,
+   "first_author": "Martín-Perea",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "mccormack2022": {
+   "doi": "10.1038/s41467-022-30528-9",
+   "title": "Trophic position of Otodus megalodon and great white sharks through time revealed by zinc isotopes",
+   "year": 2022,
+   "first_author": "McCormack",
+   "journal": "Nature Communications",
+   "type": "journal-article"
+  },
+  "mckinney2011": {
+   "doi": "10.1127/0077-7749/2011/0176",
+   "title": "A new, non-fenestrated fenestrate bryozoan genus from the Much Wenlock Limestone (Lower Silurian) of England",
+   "year": 2011,
+   "first_author": "McKinney",
+   "journal": "Neues Jahrbuch für Geologie und Paläontologie - Abhandlungen",
+   "type": "journal-article"
+  },
+  "mcnutt2021": {
+   "doi": "10.1038/s41586-021-04187-7",
+   "title": "Footprint evidence of early hominin locomotor diversity at Laetoli, Tanzania",
+   "year": 2021,
+   "first_author": "McNutt",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "milner1993bal": {
+   "doi": "10.1017/s0263593300006155",
+   "title": "The temnospondyl amphibians from the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Milner",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "milner1993op": {
+   "doi": "10.1017/s0263593300006167",
+   "title": "The aïstopod amphibian from the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Milner",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "miyashita2021": {
+   "doi": "10.1038/s41586-021-03305-9",
+   "title": "Non-ammocoete larvae of Palaeozoic stem lampreys",
+   "year": 2021,
+   "first_author": "Miyashita",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "monescillo2014": {
+   "doi": "10.1080/02724634.2013.804415",
+   "title": "Machairodus aphanistus(Felidae, Machairodontinae, Homotherini) from the late Miocene (Vallesian, MN 10) site of Batallones-3 (Torrejón de Velasco, Madrid, Spain)",
+   "year": 2014,
+   "first_author": "Monescillo",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "morales2021": {
+   "doi": "10.1080/14772019.2021.1910868",
+   "title": "Ammitocyon kainosgen. et sp. nov., a chimerical amphicyonid (Mammalia, Carnivora) from the late Miocene carnivore traps of Cerro de los Batallones (Madrid, Spain)",
+   "year": 2021,
+   "first_author": "Morales",
+   "journal": "Journal of Systematic Palaeontology",
+   "type": "journal-article"
+  },
+  "morley2019": {
+   "doi": "10.1038/s41598-019-49930-3",
+   "title": "Hominin and animal activities in the microstratigraphic record from Denisova Cave (Altai Mountains, Russia)",
+   "year": 2019,
+   "first_author": "Morley",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "muller2006": {
+   "doi": "10.1666/0022-3360(2006)80[726:tbrtma]2.0.co;2",
+   "title": "THE BASAL REPTILE THURINGOTHYRIS MAHLENDORFFAE (AMNIOTA: EUREPTILIA) FROM THE LOWER PERMIAN OF GERMANY",
+   "year": 2006,
+   "first_author": "Müller",
+   "journal": "Journal of Paleontology",
+   "type": "journal-article"
+  },
+  "musiba2008": {
+   "doi": "10.1080/10420940802470383",
+   "title": "Pliocene Animal Trackways at Laetoli: Research and Conservation Potential",
+   "year": 2008,
+   "first_author": "Musiba",
+   "journal": "Ichnos",
+   "type": "journal-article"
+  },
+  "nowak2016": {
+   "doi": "10.1016/j.palaeo.2016.03.007",
+   "title": "Palynomorphs of the Fezouata Shale (Lower Ordovician, Morocco): Age and environmental constraints of the Fezouata Biota",
+   "year": 2016,
+   "first_author": "Nowak",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "nyakatura2015": {
+   "doi": "10.1371/journal.pone.0137284",
+   "title": "A Three-Dimensional Skeletal Reconstruction of the Stem Amniote Orobates pabsti (Diadectidae): Analyses of Body Mass, Centre of Mass Position, and Joint Mobility",
+   "year": 2015,
+   "first_author": "Nyakatura",
+   "journal": "PLOS ONE",
+   "type": "journal-article"
+  },
+  "paterson2010": {
+   "doi": "10.1111/j.1475-4983.2010.00932.x",
+   "title": "Nektaspid arthropods from the Lower Cambrian Emu Bay Shale Lagerstätte, South Australia, with a reassessment of lamellipedian relationships",
+   "year": 2010,
+   "first_author": "Paterson",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "paterson2012": {
+   "doi": "10.1666/11-077.1",
+   "title": "New artiopodan arthropods from the early Cambrian Emu Bay Shale Konservat-Lagerstätte of South Australia",
+   "year": 2012,
+   "first_author": "Paterson",
+   "journal": "Journal of Paleontology",
+   "type": "journal-article"
+  },
+  "paterson2016": {
+   "doi": "10.1144/jgs2015-083",
+   "title": "The Emu Bay Shale Konservat-Lagerstätte: a view of Cambrian life from East Gondwana",
+   "year": 2016,
+   "first_author": "Paterson",
+   "journal": "Journal of the Geological Society",
+   "type": "journal-article"
+  },
+  "paterson2023": {
+   "doi": "10.1080/14772019.2023.2225066",
+   "title": "The early Cambrian Emu Bay Shale radiodonts revisited: morphology and systematics",
+   "year": 2023,
+   "first_author": "Paterson",
+   "journal": "Journal of Systematic Palaeontology",
+   "type": "journal-article"
+  },
+  "peecook2018": {
+   "doi": "10.1080/02724634.2018.1536664",
+   "title": "A novel archosauromorph from Antarctica and an updated review of a high-latitude vertebrate assemblage in the wake of the end-Permian mass extinction",
+   "year": 2018,
+   "first_author": "Peecook",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "perez2021": {
+   "doi": "10.26879/1140",
+   "title": "Body length estimation of Neogene macrophagous lamniform sharks (Carcharodon and Otodus) derived from associated fossil dentitions",
+   "year": 2021,
+   "first_author": "Perez",
+   "journal": "Palaeontologia Electronica",
+   "type": "journal-article"
+  },
+  "pint2026": {
+   "doi": "10.1007/s12542-026-00778-9",
+   "title": "Early Permian conchostracans from the Fossil-Lagerstätte Bromacker, Thuringian Forest Basin, Germany",
+   "year": 2026,
+   "first_author": "Pint",
+   "journal": "PalZ",
+   "type": "journal-article"
+  },
+  "polcyn2012": {
+   "doi": "10.2113/gssgfbull.183.2.123",
+   "title": "Description of new specimens of Halisaurus arambourgi Bardet & Pereda Suberbiola, 2005 and the relationships of Halisaurinae",
+   "year": 2012,
+   "first_author": "Polcyn",
+   "journal": "Bulletin de la Société Géologique de France",
+   "type": "journal-article"
+  },
+  "potin2026": {
+   "doi": "10.3897/sjp.145.198852",
+   "title": "New anatomical features of radiodont oral cones from the Fezouata Biota (Early Ordovician, Morocco)",
+   "year": 2026,
+   "first_author": "Potin",
+   "journal": "Swiss Journal of Palaeontology",
+   "type": "journal-article"
+  },
+  "ratcliffe1991": {
+   "doi": "10.1016/0031-0182(91)90056-w",
+   "title": "Palaeoecology, taphonomy and distribution of brachiopod assemblages from the Much Wenlock Limestone Formation of England and Wales",
+   "year": 1991,
+   "first_author": "Ratcliffe",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "ratcliffe1999": {
+   "doi": "10.1017/s0016756899002538",
+   "title": "Carbonate depositional environments in the late Wenlock of England and Wales",
+   "year": 1999,
+   "first_author": "Ratcliffe",
+   "journal": "Geological Magazine",
+   "type": "journal-article"
+  },
+  "ray2007": {
+   "doi": "10.1111/j.1475-4983.2006.00607.x",
+   "title": "CARBONATE DEPOSITIONAL ENVIRONMENTS, SEQUENCE STRATIGRAPHY AND EXCEPTIONAL SKELETAL PRESERVATION IN THE MUCH WENLOCK LIMESTONE FORMATION (SILURIAN) OF DUDLEY, ENGLAND",
+   "year": 2007,
+   "first_author": "Ray",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "ray2011": {
+   "doi": "10.1017/s0016756811000288",
+   "title": "Upper Wenlock bentonites from Wren's Nest Hill, Dudley: comparisons with prominent bentonites along Wenlock Edge, Shropshire, England",
+   "year": 2011,
+   "first_author": "Ray",
+   "journal": "Geological Magazine",
+   "type": "journal-article"
+  },
+  "rebillard2026": {
+   "doi": "10.1038/s41598-025-33381-0",
+   "title": "Early Permian terrestrial apex predator regurgitalite indicates opportunistic feeding behaviour",
+   "year": 2026,
+   "first_author": "Rebillard",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "renders1984": {
+   "doi": "10.1038/308179a0",
+   "title": "The gait of Hipparion sp. from fossil footprints in Laetoli, Tanzania",
+   "year": 1984,
+   "first_author": "Renders",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "rios2019": {
+   "doi": "10.26879/965",
+   "title": "A new skull of Decennatherium rex Ríos, Sánchez and Morales, 2017 from Batallones-4 (upper Vallesian, MN10, Madrid, Spain)",
+   "year": 2019,
+   "first_author": "Ríos",
+   "journal": "Palaeontologia Electronica",
+   "type": "journal-article"
+  },
+  "robinson2010": {
+   "doi": "10.1007/978-90-481-9962-4_14",
+   "title": "Giraffidae",
+   "year": 2011,
+   "first_author": "Robinson",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "rolfe1993": {
+   "doi": "10.1017/s0263593300005988",
+   "title": "The East Kirkton Limestone, Viséan, of West Lothian, Scotland: introduction and stratigraphy",
+   "year": 1993,
+   "first_author": "Rolfe",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "rossouw2010": {
+   "doi": "10.1007/978-90-481-9956-3_9",
+   "title": "Phytoliths and Pollen, the Microscopic Plant Remains in Pliocene Volcanic Sediments Around Laetoli, Tanzania",
+   "year": 2011,
+   "first_author": "Rossouw",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "ruta2020": {
+   "doi": "10.1017/s1755691020000079",
+   "title": "A review of the stem amniote Eldeceeon rolfei from the Viséan of East Kirkton, Scotland",
+   "year": 2020,
+   "first_author": "Ruta",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "saleh2018": {
+   "doi": "10.2110/palo.2018.055",
+   "title": "STORM-INDUCED COMMUNITY DYNAMICS IN THE FEZOUATA BIOTA (LOWER ORDOVICIAN, MOROCCO)",
+   "year": 2018,
+   "first_author": "Saleh",
+   "journal": "Palaios",
+   "type": "journal-article"
+  },
+  "salesa2006": {
+   "doi": "10.1111/j.1469-7998.2005.00032.x",
+   "title": "Inferred behaviour and ecology of the primitive sabre‐toothed catParamachairodus ogygia(Felidae, Machairodontinae) from the Late Miocene of Spain",
+   "year": 2006,
+   "first_author": "Salesa",
+   "journal": "Journal of Zoology",
+   "type": "journal-article"
+  },
+  "salesa2008": {
+   "doi": "10.1111/j.1096-3642.2007.00370.x",
+   "title": "Functional anatomy and biomechanics of the postcranial skeleton of Simocyon batalleri (Viret, 1929) (Carnivora, Ailuridae) from the Late Miocene of Spain",
+   "year": 2008,
+   "first_author": "Salesa",
+   "journal": "Zoological Journal of the Linnean Society",
+   "type": "journal-article"
+  },
+  "sanders2010": {
+   "doi": "10.1007/978-90-481-9962-4_9",
+   "title": "Proboscidea",
+   "year": 2011,
+   "first_author": "Sanders",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "scholze2021": {
+   "doi": "10.1016/j.geobios.2021.07.002",
+   "title": "Late Devonian non-marine Naiadites devonicus nov. sp. (Bivalvia: Pteriomorphia) from the Waterloo Farm Lagerstätte in South Africa",
+   "year": 2021,
+   "first_author": "Scholze",
+   "journal": "Geobios",
+   "type": "journal-article"
+  },
+  "schroeder2018": {
+   "doi": "10.1017/jpa.2018.6",
+   "title": "Eldonioids with associated trace fossils from the lower Cambrian Emu Bay Shale Konservat-Lagerstätte of South Australia",
+   "year": 2018,
+   "first_author": "Schroeder",
+   "journal": "Journal of Paleontology",
+   "type": "journal-article"
+  },
+  "scoffin1971": {
+   "doi": "10.1111/j.1365-3091.1971.tb01774.x",
+   "title": "THE CONDITIONS OF GROWTH OF THE WENLOCK REEFS OF SHROPSHIRE (ENGLAND)",
+   "year": 1971,
+   "first_author": "Scoffin",
+   "journal": "Sedimentology",
+   "type": "journal-article"
+  },
+  "shear1993": {
+   "doi": "10.1017/s026359330000612x",
+   "title": "Myriapodous arthropods from the Viséan of East Kirkton, West Lothian, Scotland",
+   "year": 1993,
+   "first_author": "Shear",
+   "journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+   "type": "journal-article"
+  },
+  "shimada2019": {
+   "doi": "10.1080/08912963.2019.1666840",
+   "title": "The size of the megatooth shark,Otodus megalodon(Lamniformes: Otodontidae), revisited",
+   "year": 2021,
+   "first_author": "Shimada",
+   "journal": "Historical Biology",
+   "type": "journal-article"
+  },
+  "shimada2025": {
+   "doi": "10.26879/1502",
+   "title": "Reassessment of the possible size, form, weight, cruising speed, and growth parameters of the extinct megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), and new evolutionary insights into its gigantism, life history strategies, ecology, and extinction",
+   "year": 2025,
+   "first_author": "Shimada",
+   "journal": "Palaeontologia Electronica",
+   "type": "journal-article"
+  },
+  "shimada2026": {
+   "doi": "10.26879/1674",
+   "title": "Rediscovery of the associated gigantic vertebrae of the extinct megatooth shark, Otodus megalodon, from the Upper Miocene Gram Formation in Denmark, and comments on its paleobiological significance and the maximum possible size of the species",
+   "year": 2026,
+   "first_author": "Shimada",
+   "journal": "Palaeontologia Electronica",
+   "type": "journal-article"
+  },
+  "sidor2008bur": {
+   "doi": "10.1671/0272-4634(2008)28[277:tbftto]2.0.co;2",
+   "title": "Tetrapod burrows from the Triassic of Antarctica",
+   "year": 2008,
+   "first_author": "Sidor",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "sidor2021": {
+   "doi": "10.1080/02724634.2021.2081510",
+   "title": "A new bauriamorph therocephalian adds a novel component to the Lower Triassic tetrapod assemblage of the Fremouw Formation (Transantarctic Basin) of Antarctica",
+   "year": 2021,
+   "first_author": "Sidor",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "sidor2023": {
+   "doi": "10.1016/j.earscirev.2023.104587",
+   "title": "The Fremouw Formation of Antarctica: Updated vertebrate fossil record and reevaluation of high-latitude Permian–Triassic paleoenvironments",
+   "year": 2023,
+   "first_author": "Sidor",
+   "journal": "Earth-Science Reviews",
+   "type": "journal-article"
+  },
+  "siliceo2017": {
+   "doi": "10.1111/pala.12286",
+   "title": "Functional anatomy of the cervical region in the late Miocene amphicyonidMagericyon anceps(Carnivora, Amphicyonidae): implications for its feeding behaviour",
+   "year": 2017,
+   "first_author": "Siliceo",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "siveter1996": {
+   "doi": "10.1017/s0263593300006817",
+   "title": "Calymenid trilobites from the Wenlock Series (Silurian) of Britain",
+   "year": 1996,
+   "first_author": "Siveter",
+   "journal": "Transactions of the Royal Society of Edinburgh: Earth Sciences",
+   "type": "journal-article"
+  },
+  "spiekman2018": {
+   "doi": "10.1038/s41598-018-36499-6",
+   "title": "A new specimen of Prolacerta broomi from the lower Fremouw Formation (Early Triassic) of Antarctica, its biogeographical implications and a taxonomic revision",
+   "year": 2018,
+   "first_author": "Spiekman",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "street2017": {
+   "doi": "10.1017/s0016756816000236",
+   "title": "Rediagnosis and redescription of Mosasaurus hoffmannii (Squamata: Mosasauridae) and an assessment of species assigned to the genus Mosasaurus",
+   "year": 2017,
+   "first_author": "Street",
+   "journal": "Geological Magazine",
+   "type": "journal-article"
+  },
+  "strong2020": {
+   "doi": "10.1080/14772019.2020.1818322",
+   "title": "A new species of longirostrine plioplatecarpine mosasaur (Squamata: Mosasauridae) from the Late Cretaceous of Morocco, with a re-evaluation of the problematic taxon ‘ Platecarpus ’ ptychodon",
+   "year": 2020,
+   "first_author": "Strong",
+   "journal": "Journal of Systematic Palaeontology",
+   "type": "journal-article"
+  },
+  "stupakoff2027": {
+   "doi": "10.1016/j.palaeo.2026.114414",
+   "title": "Taphonomic controls on a high-latitude, Early Triassic terrestrial tetrapod assemblage (Fremouw Formation, Antarctica)",
+   "year": 2027,
+   "first_author": "Stupakoff",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "su2010": {
+   "doi": "10.1007/978-90-481-9956-3_19",
+   "title": "Large Mammal Evidence for the Paleoenvironment of the Upper Laetolil and Upper Ndolanya Beds of Laetoli, Tanzania",
+   "year": 2011,
+   "first_author": "Su",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "su2015": {
+   "doi": "10.1016/j.jafrearsci.2014.09.019",
+   "title": "The paleoecology of the Upper Laetolil Beds, Laetoli Tanzania: A review and synthesis",
+   "year": 2015,
+   "first_author": "Su",
+   "journal": "Journal of African Earth Sciences",
+   "type": "journal-article"
+  },
+  "suberbiola2003": {
+   "doi": "10.1144/gsl.sp.2003.217.01.08",
+   "title": "A new azhdarchid pterosaur from the Late Cretaceous phosphates of Morocco",
+   "year": 2003,
+   "first_author": "Suberbiola",
+   "journal": "Geological Society, London, Special Publications",
+   "type": "journal-article"
+  },
+  "thomas1979": {
+   "doi": "10.1144/gsl.sp.1979.008.01.52",
+   "title": "Trilobite associations in the British Wenlock",
+   "year": 1979,
+   "first_author": "Thomas",
+   "journal": "Geological Society, London, Special Publications",
+   "type": "journal-article"
+  },
+  "valenciano2020": {
+   "doi": "10.5252/geodiversitas2020v42a8",
+   "title": "A new hypercarnivorous mustelid (Mammalia, Carnivora, Mustelidae) from Batallones, late Miocene (MN10), Torrejón de Velasco, Madrid, Spain",
+   "year": 2020,
+   "first_author": "Valenciano",
+   "journal": "Geodiversitas",
+   "type": "journal-article"
+  },
+  "valenzuelatoro2025": {
+   "doi": "10.7717/peerj.19897",
+   "title": "Aquatic sloths (Thalassocnus) from the Miocene of Chile and the evolution of marine mammal herbivory in the Pacific Ocean",
+   "year": 2025,
+   "first_author": "Valenzuela-Toro",
+   "journal": "PeerJ",
+   "type": "journal-article"
+  },
+  "vandenbroucke2009": {
+   "doi": "10.1144/jm.28.1.53",
+   "title": "Chitinozoans and the age of the Soom Shale, an Ordovician black shale Lagerstätte, South Africa",
+   "year": 2009,
+   "first_author": "Vandenbroucke",
+   "journal": "Journal of Micropalaeontology",
+   "type": "journal-article"
+  },
+  "vannier2019": {
+   "doi": "10.1038/s41598-019-51012-3",
+   "title": "Collective behaviour in 480-million-year-old trilobite arthropods from Morocco",
+   "year": 2019,
+   "first_author": "Vannier",
+   "journal": "Scientific Reports",
+   "type": "journal-article"
+  },
+  "vanroy2015jgs": {
+   "doi": "10.1144/jgs2015-017",
+   "title": "The Fezouata fossils of Morocco; an extraordinary record of marine life in the Early Ordovician",
+   "year": 2015,
+   "first_author": "Van Roy",
+   "journal": "Journal of the Geological Society",
+   "type": "journal-article"
+  },
+  "vasiliev2026": {
+   "doi": "10.17746/1563-0110.2025.53.4.028-040",
+   "title": "Pleistocene Communities of Large Mammals near Denisova Cave",
+   "year": 2026,
+   "first_author": "Vasiliev",
+   "journal": "Archaeology, Ethnology & Anthropology of Eurasia",
+   "type": "journal-article"
+  },
+  "vincent2011": {
+   "doi": "10.1016/j.gr.2010.10.005",
+   "title": "Zarafasaura oceanis, a new elasmosaurid (Reptilia: Sauropterygia) from the Maastrichtian Phosphates of Morocco and the palaeobiogeography of latest Cretaceous plesiosaurs",
+   "year": 2011,
+   "first_author": "Vincent",
+   "journal": "Gondwana Research",
+   "type": "journal-article"
+  },
+  "voigt2007": {
+   "doi": "10.1671/0272-4634(2007)27[553:fwtaop]2.0.co;2",
+   "title": "First well-established track-trackmaker association of paleozoic tetrapods based onIchniotheriumtrackways and diadectid skeletons from the Lower Permian of Germany",
+   "year": 2007,
+   "first_author": "Voigt",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "wang2007dong": {
+   "doi": "10.1111/j.1755-6724.2007.tb01013.x",
+   "title": "Dongbeititan dongi, the First Sauropod Dinosaur from the Lower Cretaceous Jehol Group of Western Liaoning Province, China",
+   "year": 2007,
+   "first_author": "Xuri",
+   "journal": "Acta Geologica Sinica - English Edition",
+   "type": "journal-article"
+  },
+  "watkins1977": {
+   "doi": "10.1017/s0094837300005273",
+   "title": "Community relations of Silurian crinoids at Dudley, England",
+   "year": 1977,
+   "first_author": "Watkins",
+   "journal": "Paleobiology",
+   "type": "journal-article"
+  },
+  "werdelin2010": {
+   "doi": "10.1007/978-90-481-9962-4_8",
+   "title": "Carnivora",
+   "year": 2011,
+   "first_author": "Werdelin",
+   "journal": "Vertebrate Paleobiology and Paleoanthropology",
+   "type": "book-chapter"
+  },
+  "whitney2020": {
+   "doi": "10.1038/s42003-020-01207-6",
+   "title": "Evidence of torpor in the tusks of Lystrosaurus from the Early Triassic of Antarctica",
+   "year": 2020,
+   "first_author": "Whitney",
+   "journal": "Communications Biology",
+   "type": "journal-article"
+  },
+  "whittle2007": {
+   "doi": "10.1016/j.palaeo.2007.04.006",
+   "title": "Taphonomy and palaeoecology of a Late Ordovician caryocaridid from the Soom Shale Lagerstätte, South Africa",
+   "year": 2007,
+   "first_author": "Whittle",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+   "type": "journal-article"
+  },
+  "whittle2008": {
+   "doi": "10.1144/jm.27.2.147",
+   "title": "Late Ordovician (Hirnantian) scolecodont clusters from the Soom Shale Lagerstätte, South Africa",
+   "year": 2008,
+   "first_author": "Whittle",
+   "journal": "Journal of Micropalaeontology",
+   "type": "journal-article"
+  },
+  "whittle2009": {
+   "doi": "10.1111/j.1475-4983.2009.00860.x",
+   "title": "AN ORDOVICIAN LOBOPODIAN FROM THE SOOM SHALE LAGERSTÄTTE, SOUTH AFRICA",
+   "year": 2009,
+   "first_author": "Whittle",
+   "journal": "Palaeontology",
+   "type": "journal-article"
+  },
+  "winkler2015": {
+   "doi": "10.1080/08912963.2015.1023302",
+   "title": "Forelimb anatomy ofSerengetilagus praecapensis(Mammalia: Lagomorpha): a Pliocene leporid from Laetoli, Tanzania",
+   "year": 2016,
+   "first_author": "Winkler",
+   "journal": "Historical Biology",
+   "type": "journal-article"
+  },
+  "woolley2026arch": {
+   "doi": "10.1080/02724634.2026.2767675",
+   "title": "First cranial remains of large-bodied Archosauriformes from the Lower Triassic Fremouw Formation, Antarctica",
+   "year": 2026,
+   "first_author": "Woolley",
+   "journal": "Journal of Vertebrate Paleontology",
+   "type": "journal-article"
+  },
+  "woolley2026mid": {
+   "doi": "10.1017/s0954102026100613",
+   "title": "First vertebrate assemblage from the middle member of the Fremouw Formation (Lower Triassic) of Antarctica",
+   "year": 2026,
+   "first_author": "Woolley",
+   "journal": "Antarctic Science",
+   "type": "journal-article"
+  },
+  "xu1999beip": {
+   "doi": "10.1038/20670",
+   "title": "A therizinosauroid dinosaur with integumentary structures from China",
+   "year": 1999,
+   "first_author": "Xu",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "xu1999sino": {
+   "doi": "10.1038/45769",
+   "title": "A dromaeosaurid dinosaur with a filamentous integument from the Yixian Formation of China",
+   "year": 1999,
+   "first_author": "Xu",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "zaitsev2011": {
+   "doi": "10.1016/j.jhevol.2011.02.004",
+   "title": "Was Sadiman volcano a source for the Laetoli Footprint Tuff?",
+   "year": 2011,
+   "first_author": "Zaitsev",
+   "journal": "Journal of Human Evolution",
+   "type": "journal-article"
+  },
+  "zaitsev2023": {
+   "doi": "10.2138/gselements.19.2.104",
+   "title": "Laetoli: The Oldest Known Hominin Footprints in Volcanic Ash",
+   "year": 2023,
+   "first_author": "Zaitsev",
+   "journal": "Elements",
+   "type": "journal-article"
+  },
+  "zavala2021": {
+   "doi": "10.1038/s41586-021-03675-0",
+   "title": "Pleistocene sediment DNA reveals hominin and faunal turnovers at Denisova Cave",
+   "year": 2021,
+   "first_author": "Zavala",
+   "journal": "Nature",
+   "type": "journal-article"
+  },
+  "zhang2010ant": {
+   "doi": "10.1016/j.palwor.2009.11.006",
+   "title": "A basal antiarch (placoderm fish) from the Silurian of Qujing, Yunnan, China",
+   "year": 2010,
+   "first_author": "Zhang",
+   "journal": "Palaeoworld",
+   "type": "journal-article"
+  },
+  "zhang2021": {
+   "doi": "10.1029/2021gl094370",
+   "title": "High‐Altitude and Cold Habitat for the Early Cretaceous Feathered Dinosaurs at Sihetun, Western Liaoning, China",
+   "year": 2021,
+   "first_author": "Zhang",
+   "journal": "Geophysical Research Letters",
+   "type": "journal-article"
+  },
+  "zhao2015": {
+   "doi": "10.1016/j.palwor.2015.02.004",
+   "title": "A review of Silurian fishes from Yunnan, China and related biostratigraphy",
+   "year": 2015,
+   "first_author": "Zhao",
+   "journal": "Palaeoworld",
+   "type": "journal-article"
+  },
+  "zhong2021": {
+   "doi": "10.1093/nsr/nwab063",
+   "title": "High-precision geochronological constraints on the duration of ‘Dinosaur Pompeii’ and the Yixian Formation",
+   "year": 2021,
+   "first_author": "Zhong",
+   "journal": "National Science Review",
+   "type": "journal-article"
+  },
+  "zhou2014": {
+   "doi": "10.1093/nsr/nwu055",
+   "title": "The Jehol Biota, an Early Cretaceous terrestrial Lagerstätte: new discoveries and implications",
+   "year": 2014,
+   "first_author": "Zhou",
+   "journal": "National Science Review",
+   "type": "journal-article"
+  },
+  "zhu2019": {
+   "doi": "10.1098/rsos.191181",
+   "title": "Reappraisal of the Silurian placodermSilurolepisand insights into the dermal neck joint evolution",
+   "year": 2019,
+   "first_author": "Zhu",
+   "journal": "Royal Society Open Science",
+   "type": "journal-article"
+  }
+ }
+}

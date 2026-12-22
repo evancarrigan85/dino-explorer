@@ -1,0 +1,423 @@
+{
+ "animals": [
+  {
+   "name": "Giant peccary",
+   "latin": "Catagonus metropolitanus",
+   "what": "A bristly, pig-like animal, larger than the peccaries living today.",
+   "len_m": 1.2,
+   "len_basis": "about, from the living Chacoan peccary",
+   "zone": "edge",
+   "lives": "herd",
+   "lives_why": "None is shown by the bones; living Chacoan peccaries go in small groups.",
+   "same_place": "The toscas on the Río de la Plata shore, Buenos Aires: the scene’s own beds. The shore has given more of these than any other site in Argentina (an extract citing the site study).",
+   "status": "documented",
+   "looks": "Pig-shaped with long thin legs, big wedge head, flat nose disc, small straight tusks, hardly any tail. Coarse grey-brown bristles, pale collar (imagined).",
+   "nearest_drawn": "c-mesotherium",
+   "does": "Trots in a tight group from bush to bush.",
+   "eats": "Tough dry-land plants (inferred)",
+   "eaten_by": [
+    "Theriodictis platensis"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "shrub-rises",
+   "refs": [
+    "soibelzon2008"
+   ],
+   "read": "Abstract and search extracts; the full list was not read."
+  },
+  {
+   "name": "Three-banded armadillo",
+   "latin": "Tolypeutes sp.",
+   "what": "A small armadillo; its living cousins can roll up into a ball.",
+   "len_m": 0.3,
+   "len_basis": "about, from living species",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known; living ones are mostly alone.",
+   "same_place": "The toscas on the Río de la Plata shore, Buenos Aires: the scene’s own beds. The site summary uses this animal and the peccary as signs of open, dry country.",
+   "status": "documented",
+   "looks": "Small domed shell with three moving bands, armoured head plate, stubby armoured tail, walks on the tips of its front claws. Yellow-brown (from living species).",
+   "nearest_drawn": "c-neosclerocalyptus",
+   "does": "Trots about, digging for insects.",
+   "eats": "Ants, termites and other insects (living species)",
+   "eaten_by": [
+    "Theriodictis platensis"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "open-plain",
+   "refs": [
+    "soibelzon2008"
+   ],
+   "read": "Abstract read as an extract."
+  },
+  {
+   "name": "River otter",
+   "latin": "Lontra sp.",
+   "what": "An otter, a sign that there was lasting water nearby.",
+   "len_m": 1.1,
+   "len_basis": "about, from living species, with its tail",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "The toscas on the Río de la Plata shore, Buenos Aires: the scene’s own beds. Named, in a search extract, among three small hunters recorded there; the table itself was not read.",
+   "status": "inferred",
+   "looks": "Long smooth body, short legs, webbed feet, thick tapering tail, flat head with small ears. Dark brown, paler throat (from living species).",
+   "nearest_drawn": null,
+   "does": "Swims in the pool and hauls out on the bank.",
+   "eats": "Fish and other water animals",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "pool-stream",
+   "refs": [
+    "soibelzon2008"
+   ],
+   "read": "Search extract of a study of the city’s Ensenadan beds; the full list was not read."
+  },
+  {
+   "name": "Little weasel",
+   "latin": "Lyncodon sp.",
+   "what": "A small, slim hunter that follows burrowing animals underground.",
+   "len_m": 0.4,
+   "len_basis": "about, from the living Patagonian weasel, with its tail",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "The toscas on the Río de la Plata shore, Buenos Aires: the scene’s own beds. Named, in a search extract, among three small hunters recorded there; the table itself was not read.",
+   "status": "inferred",
+   "looks": "Very long slim body, short legs, small flat head, short bushy tail. Grey-white back, dark legs and underside (from the living species).",
+   "nearest_drawn": null,
+   "does": "Darts between holes on the open ground.",
+   "eats": "Small rodents",
+   "eaten_by": [
+    "Theriodictis platensis"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "burrow-bank",
+   "refs": [
+    "soibelzon2008"
+   ],
+   "read": "Search extract only."
+  },
+  {
+   "name": "Cyonasua",
+   "latin": "Cyonasua sp.",
+   "what": "A stout cousin of the raccoon and the coati.",
+   "len_m": 0.9,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "The toscas on the Río de la Plata shore, Buenos Aires: the scene’s own beds. Named, in a search extract, among three small hunters recorded there; the table itself was not read.",
+   "status": "inferred",
+   "looks": "Raccoon-like: stout body, strong legs, short pointed muzzle, small round ears, thick tail. Grey-brown with faint tail rings (imagined).",
+   "nearest_drawn": null,
+   "does": "Searches along the bank of the stream.",
+   "eats": "Many kinds of food, plant and animal (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "pool-stream",
+   "refs": [
+    "soibelzon2008"
+   ],
+   "read": "Search extract only."
+  },
+  {
+   "name": "Panochthus",
+   "latin": "Panochthus sp.",
+   "what": "A huge armoured animal with a bony tube on the end of its tail.",
+   "len_m": 3.0,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Same Ensenadan age, but another place on the plains of Buenos Aires Province. One Ensenadan kind is described from Buenos Aires. Not confirmed on the shore itself.",
+   "status": "inferred",
+   "looks": "Glyptodont: tall domed shell of small many-sided plates, armoured head cap, short thick legs, tail ending in a long rigid bony tube with rough patches. Grey-brown (imagined).",
+   "nearest_drawn": "c-glyptodon",
+   "does": "Grazes slowly on the plain.",
+   "eats": "Grass and low plants (inferred)",
+   "eaten_by": [
+    "Arctotherium angustidens"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "open-plain",
+   "refs": [
+    "cruz2010",
+    "zamorano2013",
+    "zamorano2021"
+   ],
+   "read": "Zamorano 2013 abstract; the others by title."
+  },
+  {
+   "name": "Scelidotherium",
+   "latin": "Scelidotherium bravardi",
+   "what": "A long-headed ground sloth, smaller than its giant cousin Megatherium.",
+   "len_m": 3.0,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Same Ensenadan age, but another place on the plains of Buenos Aires Province. This species is named from the Ensenadan of the province; not confirmed on the shore itself.",
+   "status": "inferred",
+   "looks": "Ground sloth with a very long narrow head, thick body, strong forearms with big claws, heavy tail. Walks on the sides of its feet. Shaggy brown coat (imagined).",
+   "nearest_drawn": "giant-ground-sloth",
+   "does": "Digs at a bank with its front claws.",
+   "eats": "Low plants and roots (inferred)",
+   "eaten_by": [
+    "Arctotherium angustidens"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "burrow-bank",
+   "refs": [
+    "minoboilini2009",
+    "voglino2023"
+   ],
+   "read": "Abstract extract; and a figure caption that shows it in an early Pleistocene Pampas scene."
+  },
+  {
+   "name": "Screaming hairy armadillo",
+   "latin": "Chaetophractus vellerosus",
+   "what": "A small armadillo with long hairs poking out between its plates.",
+   "len_m": 0.35,
+   "len_basis": "about, from the living species, with its tail",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Same Ensenadan age, but another place on the plains of Buenos Aires Province. Found on the coast of the south-east Pampas.",
+   "status": "inferred",
+   "looks": "Small low armadillo with many bands, large ears, pointed face, long pale bristles from the shell. Tan (from the living species).",
+   "nearest_drawn": "c-neosclerocalyptus",
+   "does": "Pokes its nose into loose soil by its burrow.",
+   "eats": "Insects, small animals and plants (living species)",
+   "eaten_by": [
+    "Theriodictis platensis"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "burrow-bank",
+   "refs": [
+    "soibelzon2007"
+   ],
+   "read": "Title and extract."
+  },
+  {
+   "name": "Tinamou",
+   "latin": "Nothura sp.",
+   "what": "A plump, short-tailed ground bird that would rather run than fly.",
+   "len_m": 0.25,
+   "len_basis": "about, from living species",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "The Ensenada Formation, the same formation as the shore, but farther down the coast.",
+   "status": "inferred",
+   "looks": "Quail-shaped: round body, tiny tail, thin neck, small head, slim bill. Streaked buff and brown (from living species).",
+   "nearest_drawn": null,
+   "does": "Creeps through low plants and freezes.",
+   "eats": "Seeds and insects (living species)",
+   "eaten_by": [
+    "Little weasel"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "open-plain",
+   "refs": [
+    "picasso2009"
+   ],
+   "read": "Abstract read: open and half-open country."
+  },
+  {
+   "name": "Least seedsnipe",
+   "latin": "Thinocorus sp.",
+   "what": "A small, dumpy bird that eats seeds and hugs bare ground.",
+   "len_m": 0.17,
+   "len_basis": "about, from the living species",
+   "zone": "edge",
+   "lives": "pair",
+   "lives_why": "None is known from the fossil; living ones are often in twos or small groups.",
+   "same_place": "Same Ensenadan age, but another place on the plains of Buenos Aires Province. Found at Punta Hermengo, on the coast to the south.",
+   "status": "inferred",
+   "looks": "Sparrow-like bill on a tiny partridge body, short yellowish legs, long pointed wings. Scaly brown and buff, white belly (from the living species).",
+   "nearest_drawn": null,
+   "does": "Shuffles over bare soil, almost invisible.",
+   "eats": "Seeds and leaves (living species)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "bare-ground",
+   "refs": [
+    "picasso2017"
+   ],
+   "read": "Title and extract."
+  }
+ ],
+ "habitats": [
+  {
+   "id": "open-plain",
+   "name": "Open, dry plain",
+   "ground": "Level ground of fine wind-blown silt.",
+   "plants": "Low plants and grasses, thin in places.",
+   "who": [
+    "Glyptodon munizi",
+    "Neosclerocalyptus pseudornatus",
+    "Mesotherium cristatum",
+    "Three-banded armadillo",
+    "Panochthus",
+    "Tinamou"
+   ],
+   "status": "inferred",
+   "why": "The site’s animals point to open, dry and probably cooler country. No plant fossils were read.",
+   "refs": [
+    "soibelzon2008",
+    "tonni1999"
+   ]
+  },
+  {
+   "id": "shrub-rises",
+   "name": "Low rises with shrubs",
+   "ground": "Slightly higher, drier ground.",
+   "plants": "Scattered low bushes.",
+   "who": [
+    "Giant peccary",
+    "Megatherium gallardoi"
+   ],
+   "status": "imagined",
+   "why": "The tinamou points to half-open country; the shrubs are our picture of it.",
+   "refs": [
+    "picasso2009",
+    "soibelzon2008"
+   ]
+  },
+  {
+   "id": "pool-stream",
+   "name": "Pool and small stream",
+   "ground": "Muddy hollow with lasting water.",
+   "plants": "Wet-ground plants at the edge.",
+   "who": [
+    "River otter",
+    "Cyonasua",
+    "Megatherium gallardoi"
+   ],
+   "status": "inferred",
+   "why": "An otter at the site needs lasting water. The size and place of the water are imagined.",
+   "refs": [
+    "soibelzon2008"
+   ]
+  },
+  {
+   "id": "burrow-bank",
+   "name": "Bank with burrows",
+   "ground": "Firm silt cut by a gully, with large and small holes.",
+   "plants": "Little on the cut face.",
+   "who": [
+    "Arctotherium angustidens",
+    "Scelidotherium",
+    "Screaming hairy armadillo",
+    "Little weasel"
+   ],
+   "status": "documented",
+   "why": "Large burrows of this age are recorded on the coast, and a short-faced bear’s den is described. None is from this shore.",
+   "refs": [
+    "dondas2009",
+    "soibelzon2009"
+   ]
+  },
+  {
+   "id": "bare-ground",
+   "name": "Bare, wind-swept ground",
+   "ground": "Pale hard silt and lime crust, dusty.",
+   "plants": "Almost none.",
+   "who": [
+    "Least seedsnipe",
+    "Theriodictis platensis"
+   ],
+   "status": "inferred",
+   "why": "Wind-laid silts and old soils are recorded near La Plata; bare patches between them are inferred.",
+   "refs": [
+    "tonni1999"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Lestodon, Glossotherium",
+   "why": "An extract says large mylodont sloths are reported from the shore, but no kind could be confirmed."
+  },
+  {
+   "name": "Notiomastodon",
+   "why": "One extract puts it on the shore, but garbles its name with that of the glyptodont N. pseudornatus. The brief already leaves it out."
+  },
+  {
+   "name": "Toxodon",
+   "why": "The shore’s toxodont bones are poor and most are lost."
+  },
+  {
+   "name": "Smilodon",
+   "why": "Drawn in a published Pampas reconstruction of this age, but its layer is uncertain and it is not known from the shore."
+  },
+  {
+   "name": "Horses, deer, llamas",
+   "why": "Not confirmed at this shore and age."
+  },
+  {
+   "name": "Tuco-tuco, viscacha, mara",
+   "why": "No matched paper gives them at this place and age."
+  },
+  {
+   "name": "Megatherium americanum, Doedicurus",
+   "why": "Left out in the brief; nothing found changes that."
+  }
+ ],
+ "refs_new": {
+  "cruz2010": {
+   "doi": "10.1007/s12542-010-0084-7",
+   "title": "Diagnosis and redescription of Panochthus subintermedius Castellanos (Xenarthra, Glyptodontia) from the Ensenadan (early-middle Pleistocene) of Buenos Aires (Argentina)",
+   "year": 2010,
+   "first_author": "Cruz",
+   "journal": "Paläontologische Zeitschrift"
+  },
+  "zamorano2013": {
+   "doi": "10.7550/rmb.33819",
+   "title": "An enigmatic and large-sized specimen of Panochthus (Glyptodontidae, “Panochthini”) from the Ensenadan (Early-Middle Pleistocene) of the Pampean region, Argentina",
+   "year": 2013,
+   "first_author": "Zamorano",
+   "journal": "Revista Mexicana de Biodiversidad"
+  },
+  "zamorano2021": {
+   "doi": "10.1127/njgpa/2021/1017",
+   "title": "Giants of the Pampean plains (Argentina) during Early Pleistocene (Ensenadan). The case of Panochthus (Xenarthra, Glyptodontidae): comparative descriptions",
+   "year": 2021,
+   "first_author": "Zamorano",
+   "journal": "Neues Jahrbuch für Geologie und Paläontologie - Abhandlungen"
+  },
+  "minoboilini2009": {
+   "doi": "10.1016/j.quaint.2009.06.016",
+   "title": "The Scelidotheriinae Ameghino, 1904 (Phyllophaga, Xenarthra) from the Ensenadan–Lujanian Stage/Ages (Early Pleistocene to Early-Middle Pleistocene–Early Holocene) of Argentina",
+   "year": 2009,
+   "first_author": "Miño-Boilini",
+   "journal": "Quaternary International"
+  },
+  "voglino2023": {
+   "doi": "10.1186/s13358-023-00283-5",
+   "title": "Pampean megamammals in Europe: the fossil collections from Santiago Roth",
+   "year": 2023,
+   "first_author": "Voglino",
+   "journal": "Swiss Journal of Palaeontology"
+  },
+  "soibelzon2007": {
+   "doi": "10.1127/njgpm/2006/2007/734",
+   "title": "Chaetophractus vellerosus (Mammalia: Dasypodidae) in the Ensenadan (Early - Middle Pleistocene) of the southeastern Pampean region (Argentina). Paleozoogeographical and paleoclimatic aspects",
+   "year": 2007,
+   "first_author": "Soibelzon",
+   "journal": "Neues Jahrbuch für Geologie und Paläontologie - Monatshefte"
+  },
+  "picasso2017": {
+   "doi": "10.1080/08912963.2017.1370647",
+   "title": "A seedsnipe (Aves, Charadriiformes, Thinocoridae) from the Ensenadan Age/Stage (early-middle Pleistocene) of Buenos Aires, Argentina",
+   "year": 2017,
+   "first_author": "Picasso",
+   "journal": "Historical Biology"
+  }
+ },
+ "notes": [
+  "The otter, weasel and Cyonasua rest on one search extract about the shore’s fauna, and which paper it came from is not certain. Check the species table in soibelzon2008 before they go on a page.",
+  "Two entries (peccary, three-banded armadillo) are named in the site paper’s own summary."
+ ]
+}

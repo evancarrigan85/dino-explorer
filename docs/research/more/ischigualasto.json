@@ -1,0 +1,451 @@
+{
+ "animals": [
+  {
+   "name": "Aetosauroides",
+   "latin": "Aetosauroides scagliai",
+   "what": "A low, armoured animal with a pig-like snout, distantly related to crocodiles.",
+   "len_m": 1.3,
+   "len_basis": "about; a search extract gives about 1 to 1.3 m for most and up to 2.4 m for the largest",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Ischigualasto Formation, Cancha de Bochas Member, in the Hyperodapedon–Exaeretodon–Herrerasaurus zone: the scene’s own beds. Stated in the 2021 skull paper, which I read.",
+   "status": "documented",
+   "looks": "Long, low, wide body under rows of close-fitting bony plates on back and tail; small head with a blunt, slightly turned-up snout; short sturdy legs, back legs longer; long tapering tail. No shoulder spikes. Imagined colour: sandy brown with paler plate edges.",
+   "nearest_drawn": "c-proterochampsa",
+   "does": "Roots along the banks with its snout.",
+   "eats": "Probably both plants and small animals: the 2021 paper calls it a likely omnivore",
+   "eaten_by": [
+    "Saurosuchus",
+    "Herrerasaurus"
+   ],
+   "habitat": "levee",
+   "refs": [
+    "paesneto2021",
+    "yanez2021",
+    "taborda2015"
+   ]
+  },
+  {
+   "name": "Panphagia",
+   "latin": "Panphagia protos",
+   "what": "A small, two-legged early dinosaur from the branch that led to the long-necks.",
+   "len_m": 1.3,
+   "len_basis": "measured estimate in the paper’s own summary, for a young animal: about 1.30 m",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Near the base of the Ischigualasto Formation, says an extract of the paper: the same lower part as the scene.",
+   "status": "documented",
+   "looks": "Eoraptor-like: light body on two long back legs, short grasping arms, small head on a slim S-curved neck, long stiff tail. Covering unknown. Imagined colour: grey-green with bars.",
+   "nearest_drawn": "c-eoraptor",
+   "does": "Picks through low bushes and snaps up small things.",
+   "eats": "Probably both plants and small animals",
+   "eaten_by": [
+    "Herrerasaurus",
+    "Sanjuansaurus",
+    "Saurosuchus"
+   ],
+   "habitat": "channel-scrub",
+   "refs": [
+    "martinez2009",
+    "martinez2012"
+   ]
+  },
+  {
+   "name": "Eodromaeus",
+   "latin": "Eodromaeus murphi",
+   "what": "A slim, fast little dinosaur that hunted on two legs.",
+   "len_m": 1.2,
+   "len_basis": "about; a press-release figure seen in a search result",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Lower part of the Ischigualasto Formation; a search extract says every specimen is from the scene’s zone.",
+   "status": "documented",
+   "looks": "Very like Eoraptor but leaner, with a longer low head and blade-like, back-curved teeth; long back legs, short arms, long tail. Imagined colour: rust with a dark back stripe.",
+   "nearest_drawn": "c-eoraptor",
+   "does": "Darts between bushes after small prey.",
+   "eats": "Small animals",
+   "eaten_by": [
+    "Herrerasaurus",
+    "Sanjuansaurus",
+    "Saurosuchus"
+   ],
+   "habitat": "open-plain",
+   "refs": [
+    "martinez2011",
+    "martinez2012"
+   ]
+  },
+  {
+   "name": "Chromogisaurus",
+   "latin": "Chromogisaurus novasi",
+   "what": "A lightly built early dinosaur, a distant cousin of the giant long-necks.",
+   "len_m": 1.7,
+   "len_basis": "about; general references seen in search results disagree, 1.5 or 2 m",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Ischigualasto Formation, Cancha de Bochas Member, in the Hyperodapedon–Exaeretodon–Herrerasaurus zone: the scene’s own beds. The member comes from a search extract, not from the paper itself.",
+   "status": "inferred",
+   "looks": "Panphagia-like, a little bigger; slim neck, long back legs, long tail. The skull is not known. Imagined colour: brown-olive.",
+   "nearest_drawn": "c-eoraptor",
+   "does": "Browses at bush height near the channel.",
+   "eats": "Probably mostly plants, inferred from relatives",
+   "eaten_by": [
+    "Herrerasaurus",
+    "Sanjuansaurus",
+    "Saurosuchus"
+   ],
+   "habitat": "channel-scrub",
+   "refs": [
+    "ezcurra2010",
+    "martinez2012b"
+   ]
+  },
+  {
+   "name": "Trialestes",
+   "latin": "Trialestes romeri",
+   "what": "A long-legged land animal, one of the oldest members of the crocodile branch.",
+   "len_m": 1.5,
+   "len_basis": "about, a guess from hip bones about 9 cm long, measured in a paper read",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Ischigualasto Formation, says its 2016 re-study. I did not find its exact level, so sharing the scene’s lower beds is likely, not shown.",
+   "status": "inferred",
+   "looks": "Not crocodile-shaped: slim body held high on long, straight, thin legs, long narrow snout, long tail, two rows of small plates down the back. Imagined colour: grey-brown.",
+   "nearest_drawn": "c-proterochampsa",
+   "does": "Runs down small animals on open ground.",
+   "eats": "Small animals",
+   "eaten_by": [
+    "Saurosuchus",
+    "Herrerasaurus"
+   ],
+   "habitat": "open-plain",
+   "refs": [
+    "lecuona2016",
+    "ponce2025",
+    "yanez2021"
+   ]
+  },
+  {
+   "name": "Sillosuchus",
+   "latin": "Sillosuchus longicervix",
+   "what": "A long-necked runner that looked like a dinosaur but belonged to the crocodile branch.",
+   "len_m": 3.0,
+   "len_basis": "about, for the original skeleton; search extracts say a stray neck bone hints at a far bigger one",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Ischigualasto Formation, Cancha de Bochas Member, in the Hyperodapedon–Exaeretodon–Herrerasaurus zone: the scene’s own beds. The member comes from a search extract, not from the paper itself.",
+   "status": "inferred",
+   "looks": "Ostrich-like outline: long neck, light body on two strong back legs, small arms, long tail. The head is not known; relatives had toothless beaks, so a beak is imagined. Imagined colour: buff with a dark neck.",
+   "nearest_drawn": "c-ornithomimid",
+   "does": "Strides over the open plain and reaches into bushes.",
+   "eats": "Not known; perhaps plants, from relatives",
+   "eaten_by": [
+    "Saurosuchus"
+   ],
+   "habitat": "open-plain",
+   "refs": [
+    "alcober1997",
+    "yanez2021"
+   ]
+  },
+  {
+   "name": "Pseudochampsa",
+   "latin": "Pseudochampsa ischigualastensis",
+   "what": "A slim, long-snouted reptile, smaller than its cousin Proterochampsa.",
+   "len_m": 0.9,
+   "len_basis": "about; a popular site seen in search gives a 15 cm skull and 0.7 to 0.9 m alive",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Ischigualasto Formation, Cancha de Bochas Member, in the Hyperodapedon–Exaeretodon–Herrerasaurus zone: the scene’s own beds. The member comes from a search extract, not from the paper itself.",
+   "status": "inferred",
+   "looks": "Proterochampsa made slimmer: low flat head with a long narrow snout, longer legs, a single row of small plates down the back, long tail. Imagined colour: dark olive.",
+   "nearest_drawn": "c-proterochampsa",
+   "does": "Waits at the edge of the last pool.",
+   "eats": "Fish and small animals, inferred",
+   "eaten_by": [
+    "Saurosuchus",
+    "Proterochampsa"
+   ],
+   "habitat": "old-channel",
+   "refs": [
+    "trotteyn2014",
+    "trotteyn2012"
+   ]
+  },
+  {
+   "name": "Taytalura",
+   "latin": "Taytalura alcoberi",
+   "what": "A tiny, big-eyed reptile, close to the start of the lizard and tuatara line.",
+   "len_m": 0.15,
+   "len_basis": "about; only the skull is known, about 3.2 cm long in a search extract",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "One skull is known, so nothing about groups. A 2022 study, seen only in a search extract, thinks it may sit elsewhere in the reptile tree.",
+   "same_place": "Ischigualasto Formation, Cancha de Bochas Member, in the Hyperodapedon–Exaeretodon–Herrerasaurus zone: the scene’s own beds. The member comes from a search extract, not from the paper itself.",
+   "status": "inferred",
+   "looks": "Lizard shape: short pointed snout, large eyes, slim body, four sprawled legs, long tail. Everything behind the head is imagined. Imagined colour: speckled tan.",
+   "nearest_drawn": "c-hylonomus",
+   "does": "Hides under bushes and in old burrows. Imagined.",
+   "eats": "Probably insects",
+   "eaten_by": [
+    "Ecteninion",
+    "Eodromaeus",
+    "Eoraptor"
+   ],
+   "habitat": "levee",
+   "refs": [
+    "martinez2021"
+   ]
+  },
+  {
+   "name": "Chiniquodon",
+   "latin": "Chiniquodon sanjuanensis (named Probelesodon in 1996)",
+   "what": "A small, strong-jawed hunter from the wider family that led to mammals.",
+   "len_m": 0.6,
+   "len_basis": "about, scaled from a skull 7.5 cm long measured in a paper read",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Ischigualasto Formation: a paper read describes this skull beside the one that seems to be Ecteninion’s. Its exact level was not read. That the 1992 skull is the animal named in 1996 is my inference.",
+   "status": "inferred",
+   "looks": "Weasel-like Ecteninion with a broader, shorter head and wide cheeks; long body, short legs, slim tail. Fur unknown. Imagined colour: dark brown.",
+   "nearest_drawn": "c-ecteninion",
+   "does": "Hunts at dusk round burrows.",
+   "eats": "Small animals and insects",
+   "eaten_by": [
+    "Herrerasaurus",
+    "Sanjuansaurus",
+    "Saurosuchus"
+   ],
+   "habitat": "levee",
+   "refs": [
+    "martinez1996",
+    "martinez1992"
+   ]
+  }
+ ],
+ "habitats": [
+  {
+   "id": "channel-scrub",
+   "name": "Bushes along the shallow river",
+   "ground": "Pale sand and silt beside threads of water.",
+   "plants": "Low woody plants in broken lines; no tall forest.",
+   "who": [
+    "Hyperodapedon",
+    "Ischigualastia",
+    "Panphagia",
+    "Chromogisaurus"
+   ],
+   "status": "inferred",
+   "why": "Roots of low, woody plants in and by the channels are documented. Which animals fed there is inferred from their food.",
+   "refs": [
+    "colombi2008"
+   ]
+  },
+  {
+   "id": "levee",
+   "name": "Raised bank and flood-sand fan",
+   "ground": "Soft, sandy silt, slightly higher than the plain, good for digging.",
+   "plants": "Thin cover of small, soft, non-woody plants. No grass, no flowers.",
+   "who": [
+    "Exaeretodon",
+    "Aetosauroides",
+    "Chiniquodon",
+    "Ecteninion",
+    "Taytalura",
+    "Eoraptor"
+   ],
+   "status": "inferred",
+   "why": "Roots of soft plants are documented on banks and flood-sand fans, and large burrows are documented in this basin. Who dug them, and who stood here, is inferred or imagined.",
+   "refs": [
+    "colombi2008",
+    "colombi2012b"
+   ]
+  },
+  {
+   "id": "open-plain",
+   "name": "Open red plain",
+   "ground": "Hard, cracked reddish mud with white limy lumps.",
+   "plants": "Very sparse small plants; much bare ground.",
+   "who": [
+    "Herrerasaurus",
+    "Sanjuansaurus",
+    "Saurosuchus",
+    "Eodromaeus",
+    "Trialestes",
+    "Sillosuchus",
+    "Hyperodapedon"
+   ],
+   "status": "inferred",
+   "why": "Limy soils from a dry, seasonal climate are documented. The animals’ choice of open ground is imagined, except that Hyperodapedon’s bones are the commonest of all.",
+   "refs": [
+    "rogers1992",
+    "colombi2008",
+    "tabor2006"
+   ]
+  },
+  {
+   "id": "old-channel",
+   "name": "Abandoned channel with a shrinking pool",
+   "ground": "Dark, fine mud round shallow standing water.",
+   "plants": "Leaves and a few stumps; more plants than on the plain.",
+   "who": [
+    "Proterochampsa",
+    "Pseudochampsa",
+    "Ischigualastia"
+   ],
+   "status": "inferred",
+   "why": "Old channels are documented, but the rich leaf beds and stumps are mostly from higher in the formation. Lakes and water animals are very rare, so keep the pool small.",
+   "refs": [
+    "colombi2008",
+    "rogers1992"
+   ]
+  },
+  {
+   "id": "dry-sandbed",
+   "name": "Dry, sandy river bed",
+   "ground": "Wide, nearly straight ribbon of bare sand with low bars.",
+   "plants": "None on the bars.",
+   "who": [
+    "Saurosuchus",
+    "Exaeretodon"
+   ],
+   "status": "inferred",
+   "why": "Shallow, sandy, low-bend rivers are documented, and a dry season is inferred. Animals crossing it are imagined.",
+   "refs": [
+    "currie2009",
+    "rogers1992"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Incertovenator",
+   "why": "Documented in the middle Cancha de Bochas Member (yanez2021, 10.4202/app.00806.2020), but nobody knows whether it was closer to dinosaurs or crocodiles, or what its head was like. Not drawable."
+  },
+  {
+   "name": "Pelorocephalus, a flat-headed amphibian",
+   "why": "Flat-headed amphibians are listed for the formation, but I could not find the level, and the brief says they are very rare here."
+  },
+  {
+   "name": "Pisanosaurus, Venaticosuchus, Teyumbaita",
+   "why": "From other places or higher levels, or their level is not clear."
+  },
+  {
+   "name": "Ignotosaurus",
+   "why": "A dinosaur relative from this formation, but I could not read its level or a description."
+  },
+  {
+   "name": "Jachaleria and the upper-formation animals",
+   "why": "They come later than the scene."
+  },
+  {
+   "name": "Frenguellisaurus",
+   "why": "Usually treated as Herrerasaurus; it would repeat what is drawn."
+  },
+  {
+   "name": "Insects and turtles",
+   "why": "No paper I could check gives one from these beds. Turtles are not known here at this age."
+  }
+ ],
+ "refs_new": {
+  "yanez2021": {
+   "doi": "10.4202/app.00806.2020",
+   "title": "An enigmatic new archosauriform from the Carnian-Norian Ischigualasto Formation of Northwestern Argentina",
+   "year": 2021,
+   "first_author": "Imanol Yáñez",
+   "journal": "Acta Palaeontologica Polonica"
+  },
+  "paesneto2021": {
+   "doi": "10.26879/1120",
+   "title": "Skull osteology of Aetosauroides scagliai Casamiquela, 1960 (Archosauria: Aetosauria) from the Late Triassic of Brazil: New insights into the paleobiology of aetosaurs",
+   "year": 2021,
+   "first_author": "Voltaire Dutra Paes Neto",
+   "journal": "Palaeontologia Electronica"
+  },
+  "taborda2015": {
+   "doi": "10.5710/amgh.05.01.2015.2824",
+   "title": "Intraspecific Variation in Aetosauroides scagliai Casamiquela (Archosauria: Aetosauria) from the Upper Triassic of Argentina and Brazil: An Example of Sexual Dimorphism?",
+   "year": 2015,
+   "first_author": "Jeremías R. A. Taborda",
+   "journal": "Ameghiniana"
+  },
+  "martinez2009": {
+   "doi": "10.1371/journal.pone.0004397",
+   "title": "A Basal Sauropodomorph (Dinosauria: Saurischia) from the Ischigualasto Formation (Triassic, Carnian) and the Early Evolution of Sauropodomorpha",
+   "year": 2009,
+   "first_author": "Ricardo N. Martinez",
+   "journal": "PLoS ONE"
+  },
+  "ezcurra2010": {
+   "doi": "10.1080/14772019.2010.484650",
+   "title": "A new early dinosaur (Saurischia: Sauropodomorpha) from the Late Triassic of Argentina: a reassessment of dinosaur origin and phylogeny",
+   "year": 2010,
+   "first_author": "Martin D. Ezcurra",
+   "journal": "Journal of Systematic Palaeontology"
+  },
+  "martinez2012b": {
+   "doi": "10.1080/02724634.2013.819361",
+   "title": "Basal sauropodomorphs from the Ischigualasto Formation",
+   "year": 2012,
+   "first_author": "Ricardo N. MartÍnez",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "lecuona2016": {
+   "doi": "10.1002/spp2.1056",
+   "title": "Revision of the early crocodylomorph Trialestes romeri (Archosauria, Suchia) from the lower Upper Triassic Ischigualasto Formation of Argentina: one of the oldest‐known crocodylomorphs",
+   "year": 2016,
+   "first_author": "Agustina Lecuona",
+   "journal": "Papers in Palaeontology"
+  },
+  "ponce2025": {
+   "doi": "10.1111/joa.14230",
+   "title": "A fast start: Evidence of rapid growth in Trialestes romeri, an early Crocodylomorpha from the Upper Triassic continental beds of Argentina based on osteohistological analyses",
+   "year": 2025,
+   "first_author": "Denis A. Ponce",
+   "journal": "Journal of Anatomy"
+  },
+  "alcober1997": {
+   "doi": "10.1080/02724634.1997.10011001",
+   "title": "A new poposaurid from the Upper Triassic of Argentina",
+   "year": 1997,
+   "first_author": "Oscar Alcober",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "trotteyn2014": {
+   "doi": "10.1371/journal.pone.0111388",
+   "title": "Osteology of Pseudochampsa ischigualastensis gen. et comb. nov. (Archosauriformes: Proterochampsidae) from the Early Late Triassic Ischigualasto Formation of Northwestern Argentina",
+   "year": 2014,
+   "first_author": "M. Jimena Trotteyn",
+   "journal": "PLoS ONE"
+  },
+  "trotteyn2012": {
+   "doi": "10.1080/02724634.2012.645975",
+   "title": "A new proterochampsid Chanaresuchus ischigualastensis(Diapsida, Archosauriformes) in the early Late Triassic Ischigualasto Formation, Argentina",
+   "year": 2012,
+   "first_author": "María J. Trotteyn",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "martinez2021": {
+   "doi": "10.1038/s41586-021-03834-3",
+   "title": "A Triassic stem lepidosaur illuminates the origin of lizard-like reptiles",
+   "year": 2021,
+   "first_author": "Ricardo N. Martínez",
+   "journal": "Nature"
+  },
+  "martinez1992": {
+   "doi": "10.1017/s2475262200007620",
+   "title": "Two new carnivorous cynodonts from the Ischigualasto Formation (Upper Triassic) of Argentina",
+   "year": 1992,
+   "first_author": "Ricardo N. Martínez",
+   "journal": "The Paleontological Society Special Publications"
+  }
+ }
+}

@@ -1,0 +1,398 @@
+{
+ "animals": [
+  {
+   "name": "Western camel",
+   "latin": "Camelops hesternus",
+   "what": "A tall camel that lived in California long before people brought camels there.",
+   "len_m": 3.0,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "herd",
+   "lives_why": "No herd is recorded here; living camels go in small groups.",
+   "same_place": "Counted in the big pits at Rancho La Brea; its foot bones are among those with beetle marks. A direct link to the scene’s own seep (Project 23, Deposit 1) was not found.",
+   "status": "inferred",
+   "looks": "Like a large one-humped camel but with longer legs and a longer, narrower head; hump unknown. Long neck, small ears, padded feet, thin tail. Sandy-brown shaggy coat (imagined).",
+   "nearest_drawn": "c-camel",
+   "does": "Browses at the wood’s edge and walks to the stream.",
+   "eats": "Leaves, shrubs and grass (inferred)",
+   "eaten_by": [
+    "Smilodon fatalis",
+    "Dire wolf"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "open-ground",
+   "refs": [
+    "marcus1960",
+    "holden2013",
+    "fuller2020"
+   ],
+   "read": "Marcus 1960 read in full; Holden 2013 and Fuller 2020 abstract and extracts."
+  },
+  {
+   "name": "Coyote",
+   "latin": "Canis latrans orcutti",
+   "what": "A coyote, a little bigger and stronger than the ones living today.",
+   "len_m": 1.3,
+   "len_basis": "about, from living coyotes; the La Brea ones were larger",
+   "zone": "edge",
+   "lives": "pair",
+   "lives_why": "Living coyotes live in pairs or small family groups. Not known here.",
+   "same_place": "Dated and studied from Project 23, Deposit 1, the scene’s own seep.",
+   "status": "documented",
+   "looks": "Lean, wolf-shaped, pointed muzzle, large upright ears, bushy tail carried low. Grey-buff coat, rusty legs (from the living animal).",
+   "nearest_drawn": "c-dire-wolf",
+   "does": "Keeps to the edges, watching the larger hunters.",
+   "eats": "Meat, much as the dire wolf and Smilodon ate",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "open-ground",
+   "refs": [
+    "fuller2020",
+    "meachen2012",
+    "marcus1960"
+   ],
+   "read": "Marcus read in full (he calls it Canis orcutti); Fuller 2020 and Meachen 2012 abstract and extracts."
+  },
+  {
+   "name": "Dwarf pronghorn",
+   "latin": "Capromeryx minor",
+   "what": "A tiny pronghorn, no taller than a large dog.",
+   "len_m": 0.9,
+   "len_basis": "about; a secondary source gives about 60 cm at the shoulder and 10 kg",
+   "zone": "edge",
+   "lives": "pair",
+   "lives_why": "None is known from the bones; two is a choice.",
+   "same_place": "Counted in the big pits at Rancho La Brea (18 or more animals). No dated link to the scene’s own seep was found.",
+   "status": "inferred",
+   "looks": "Very small and slim: thin legs, short tail, large eyes, two short straight prongs close together above each eye. Tan with a white belly (imagined).",
+   "nearest_drawn": null,
+   "does": "Nibbles low plants near cover, ready to bolt.",
+   "eats": "Leaves and some grass (inferred)",
+   "eaten_by": [
+    "Golden eagle",
+    "Coyote",
+    "Dire wolf"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "open-ground",
+   "refs": [
+    "marcus1960",
+    "stock1929"
+   ],
+   "read": "Marcus 1960 read in full (he uses the old name Breameryx minor); Stock 1929 title only."
+  },
+  {
+   "name": "California turkey",
+   "latin": "Meleagris californica",
+   "what": "A wild turkey, now extinct, that got stuck here in great numbers.",
+   "len_m": 0.95,
+   "len_basis": "about, from living turkeys",
+   "zone": "edge",
+   "lives": "flock",
+   "lives_why": "Many ages, down to chicks, were found; living turkeys keep in flocks. The authors infer the same here.",
+   "same_place": "The second most common bird at Rancho La Brea. Most bones are from Pits 4 and 16, which are hard to date.",
+   "status": "inferred",
+   "looks": "Heavy body, long bare neck and small bare head, strong scaly legs, broad fan tail. Dark bronze-brown feathers; head colour unknown (imagined).",
+   "nearest_drawn": null,
+   "does": "Walks in a loose line, scratching at leaf litter for acorns.",
+   "eats": "Acorns, seeds, bulbs and insects",
+   "eaten_by": [
+    "Golden eagle"
+   ],
+   "eaten_by_status": "inferred",
+   "habitat": "oak-juniper",
+   "refs": [
+    "bochenski2006",
+    "howard1930"
+   ],
+   "read": "Bochenski 2006 discussion read in full scan; it argues golden eagles hunted trapped turkeys."
+  },
+  {
+   "name": "Western pond turtle",
+   "latin": "Actinemys marmorata (Clemmys marmorata in the paper)",
+   "what": "A small brown turtle that needs water all year round.",
+   "len_m": 0.18,
+   "len_basis": "about, from the living species",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "None is known here; living ones bask in groups.",
+   "same_place": "Found at Rancho La Brea, but in an older dig (Pit A) whose bones we found no date for. The place is certain; the exact time is not.",
+   "status": "inferred",
+   "looks": "Low, smooth oval shell, webbed feet, short tail, small pointed head. Olive-brown with dark flecks (from the living animal).",
+   "nearest_drawn": null,
+   "does": "Basks on a log and slides into the pool.",
+   "eats": "Insects, tadpoles, plants and carrion (living species)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "stream-bank",
+   "refs": [
+    "brattstrom1953"
+   ],
+   "read": "Read in full (scan text)."
+  },
+  {
+   "name": "Garter snake",
+   "latin": "Thamnophis sp.",
+   "what": "A slim, striped snake that hunts small creatures beside water.",
+   "len_m": 0.7,
+   "len_basis": "about, from living species",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "The commonest snakes in Pit 91: more than two thirds of the snake bones named. Pit 91 is a neighbouring seep at Rancho La Brea, dated about 45,000–35,000 and 26,500–23,000 years ago, so it overlaps the scene in time but is not the same pit.",
+   "status": "inferred",
+   "looks": "Slender snake, head barely wider than the neck. Dark back with one pale stripe down the middle and one on each side (from living species).",
+   "nearest_drawn": "sanajeh",
+   "does": "Glides through wet plants at the pool’s edge.",
+   "eats": "Tadpoles, frogs and small fish (living species)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "stream-bank",
+   "refs": [
+    "laduke1991",
+    "friscia2008"
+   ],
+   "read": "LaDuke 1991 read in full (scan text)."
+  },
+  {
+   "name": "Western toad",
+   "latin": "Anaxyrus boreas (Bufo boreas in the paper)",
+   "what": "A warty toad that hides by day and comes out at dusk.",
+   "len_m": 0.1,
+   "len_basis": "about, from the living species",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Found at Rancho La Brea, but in an older dig (Pit A) whose bones we found no date for. The place is certain; the exact time is not.",
+   "status": "inferred",
+   "looks": "Squat, short legs, dry warty skin, a pale stripe down the back. Grey-green to brown (from the living animal).",
+   "nearest_drawn": null,
+   "does": "Sits in damp leaf litter near the pool.",
+   "eats": "Insects",
+   "eaten_by": [
+    "Garter snake"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "stream-bank",
+   "refs": [
+    "brattstrom1953"
+   ],
+   "read": "Read in full (scan text)."
+  },
+  {
+   "name": "Big-eared woodrat",
+   "latin": "Neotoma macrotis",
+   "what": "A big-eyed rat that heaps up twigs to make its house.",
+   "len_m": 0.38,
+   "len_basis": "about, from the living species, with its tail",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "Living woodrats mostly have one adult to a nest.",
+   "same_place": "Fossil teeth from Rancho La Brea are matched to this species, and preserved droppings from Project 23, about 50,000 years old, are from woodrats: the same place, but older than the scene.",
+   "status": "inferred",
+   "looks": "Soft grey-brown rat with large round ears, big dark eyes, white feet and a long furred tail (from the living animal).",
+   "nearest_drawn": null,
+   "does": "Carries twigs to a heap under an oak or juniper.",
+   "eats": "Leaves, acorns and berries",
+   "eaten_by": [
+    "Golden eagle",
+    "Coyote"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "oak-juniper",
+   "refs": [
+    "fox2025",
+    "mychajliw2020"
+   ],
+   "read": "Abstracts and search extracts only."
+  }
+ ],
+ "habitats": [
+  {
+   "id": "seep-edge",
+   "name": "Edge of the sticky seep",
+   "ground": "Thin sheets and small pools of asphalt under dust, leaves and rainwater.",
+   "plants": "Bare or thinly covered, with blown leaves.",
+   "who": [
+    "Smilodon fatalis",
+    "Dire wolf",
+    "Paramylodon harlani",
+    "Teratornis merriami"
+   ],
+   "status": "documented",
+   "why": "The bones come from such seeps. The scene must not show a tar lake.",
+   "refs": [
+    "fuller2020",
+    "bochenski2006"
+   ]
+  },
+  {
+   "id": "stream-bank",
+   "name": "Stream bank with trees",
+   "ground": "Damp sand and silt laid down by a stream and its floods.",
+   "plants": "Streamside trees and wet low plants.",
+   "who": [
+    "Garter snake",
+    "Western pond turtle",
+    "Western toad",
+    "Western camel"
+   ],
+   "status": "documented",
+   "why": "Stream and flood beds and many water-loving snakes show a stream with streamside woodland by Pit 91. The turtle and toad fit it but their pit is undated.",
+   "refs": [
+    "laduke1991",
+    "brattstrom1953",
+    "friscia2008"
+   ]
+  },
+  {
+   "id": "oak-juniper",
+   "name": "Oak and juniper wood",
+   "ground": "Dry, firm ground under scattered trees.",
+   "plants": "Junipers and oaks, spaced out, with litter below.",
+   "who": [
+    "California turkey",
+    "Big-eared woodrat",
+    "Golden eagle",
+    "Cottontail rabbit"
+   ],
+   "status": "inferred",
+   "why": "Juniper seeds and oak are recorded at Rancho La Brea. Which animal stood under which tree is inferred.",
+   "refs": [
+    "george2024",
+    "brattstrom1953"
+   ]
+  },
+  {
+   "id": "open-ground",
+   "name": "Open ground with grass and low plants",
+   "ground": "Gently sloping, dry plain below the hills.",
+   "plants": "Patches of grass and low leafy plants.",
+   "who": [
+    "Bison antiquus",
+    "Western horse",
+    "Western camel",
+    "Dwarf pronghorn",
+    "Coyote",
+    "Paramylodon harlani",
+    "Arctodus simus"
+   ],
+   "status": "inferred",
+   "why": "Bison and horse teeth record grazing and seasonal plants; some snakes point to open grassland patches nearby.",
+   "refs": [
+    "feranec2009",
+    "laduke1991"
+   ]
+  },
+  {
+   "id": "dry-scrub",
+   "name": "Dry scrub towards the hills",
+   "ground": "Dry, stony slope, probably farther from the seeps.",
+   "plants": "Low, tough sage scrub or chaparral.",
+   "who": [
+    "Cottontail rabbit",
+    "Coyote",
+    "Big-eared woodrat"
+   ],
+   "status": "inferred",
+   "why": "A few snakes of dry country in Pit 91 suggest scrub some way off. The distance is not known.",
+   "refs": [
+    "laduke1991"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Columbian mammoth",
+   "why": "Mostly from Pit 9; not shown at the scene’s time."
+  },
+  {
+   "name": "Mastodon",
+   "why": "Rare, and most common in pits other than the well-counted ones (Marcus 1960)."
+  },
+  {
+   "name": "American lion",
+   "why": "Real at Rancho La Brea, but the scene already has many large hunters and plant-eaters were wanted."
+  },
+  {
+   "name": "Shasta ground sloth",
+   "why": "Uneven between pits; its presence in the scene’s seep is not shown."
+  },
+  {
+   "name": "Spadefoot toad Spea labreae",
+   "why": "A 2026 paper names it, but we could not learn its age.",
+   "refs": [
+    "cruz2026"
+   ]
+  },
+  {
+   "name": "Large extinct bison (Bison latifrons)",
+   "why": "A separate find; no evidence of it at this seep and time."
+  },
+  {
+   "name": "Rabbits and ground squirrels of Project 23",
+   "why": "Rabbits are already drawn. Squirrels are mentioned only in an extract; no paper that names the kind was matched."
+  }
+ ],
+ "refs_new": {
+  "marcus1960": {
+   "doi": "10.5962/p.226856",
+   "title": "A census of the abundant large Pleistocene mammals from Rancho La Brea",
+   "year": 1960,
+   "first_author": "Marcus",
+   "journal": "Contributions in science"
+  },
+  "stock1929": {
+   "doi": "10.2307/1374112",
+   "title": "A Census of the Pleistocene Mammals of Rancho La Brea, Based on the Collections of the Los Angeles Museum",
+   "year": 1929,
+   "first_author": "Stock",
+   "journal": "Journal of Mammalogy"
+  },
+  "bochenski2006": {
+   "doi": "10.5962/p.214385",
+   "title": "The extinct California Turkey, Meleagris californica, from Rancho La Brea: comparative osteology and systematics",
+   "year": 2006,
+   "first_author": "Bochenski",
+   "journal": "Contributions in science"
+  },
+  "laduke1991": {
+   "doi": "10.5962/p.226807",
+   "title": "The fossil snakes of pit 91, Rancho La Brea, California",
+   "year": 1991,
+   "first_author": "LaDuke",
+   "journal": "Contributions in science"
+  },
+  "brattstrom1953": {
+   "doi": "10.5962/bhl.part.28861",
+   "title": "The amphibians and reptiles from Rancho la Brea",
+   "year": 1953,
+   "first_author": "Brattstrom",
+   "journal": "Transactions of the San Diego Society of Natural History."
+  },
+  "fox2025": {
+   "doi": "10.1017/qua.2025.9",
+   "title": "A geometric morphometric approach to identifying recent and fossil woodrat molars with remarks on Late Pleistocene Neotoma macrotis from Rancho La Brea",
+   "year": 2025,
+   "first_author": "Fox",
+   "journal": "Quaternary Research"
+  },
+  "meachen2012": {
+   "doi": "10.1073/pnas.1113788109",
+   "title": "Evolution in coyotes ( Canis latrans ) in response to the megafaunal extinctions",
+   "year": 2012,
+   "first_author": "Meachen",
+   "journal": "Proceedings of the National Academy of Sciences"
+  },
+  "cruz2026": {
+   "doi": "10.1080/02724634.2026.2689465",
+   "title": "A new extinct Pleistocene species of spadefoot toad and comments on the paleoecology and paleobiogeography of anurans from Rancho La Brea, California",
+   "year": 2026,
+   "first_author": "Alberto Cruz",
+   "journal": "Journal of Vertebrate Paleontology"
+  }
+ },
+ "notes": [
+  "Only the coyote is tied to the scene’s own seep. The others are the same site, with ages that overlap or are not known."
+ ]
+}

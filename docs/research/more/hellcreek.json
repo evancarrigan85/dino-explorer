@@ -1,0 +1,477 @@
+{
+ "animals": [
+  {
+   "name": "Pachycephalosaurus",
+   "latin": "Pachycephalosaurus wyomingensis",
+   "what": "A two-legged plant-eater with a thick dome of bone on its head.",
+   "len_m": 4.5,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known; most finds are single skulls.",
+   "same_place": "Hell Creek Formation, Montana and nearby; the same formation, not the same quarry.",
+   "status": "documented",
+   "looks": "Two strong legs, short arms, thick stiff tail, short neck. High smooth dome ringed with knobs and short spikes, small beak. Mottled brown-green (imagined).",
+   "nearest_drawn": null,
+   "does": "Browses low plants under the small trees.",
+   "eats": "Leaves, seeds and fruit (inferred)",
+   "eaten_by": [
+    "Tyrannosaurus rex"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "broadleaf-wood",
+   "refs": [
+    "goodwin2016",
+    "horner2011"
+   ],
+   "read": "Titles and abstract extracts."
+  },
+  {
+   "name": "Anzu",
+   "latin": "Anzu wyliei",
+   "what": "A tall, toothless, feathered dinosaur with a crest and long claws.",
+   "len_m": 3.5,
+   "len_basis": "about; not checked in the paper",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, North and South Dakota and Montana.",
+   "status": "documented",
+   "looks": "Ostrich-like but with a long bony tail: long neck, tall rounded crest, toothless beak, feathered arms with big curved claws, long legs. Grey-brown feathers, coloured crest (imagined).",
+   "nearest_drawn": "anzu",
+   "does": "Picks along the flood plain and the water’s edge.",
+   "eats": "Probably plants and small animals",
+   "eaten_by": [
+    "Tyrannosaurus rex"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "low-herbs",
+   "refs": [
+    "lamanna2014",
+    "cullen2020",
+    "tsujimura2021"
+   ],
+   "read": "Abstracts read for Cullen 2020 and Tsujimura 2021; Lamanna 2014 title only."
+  },
+  {
+   "name": "Acheroraptor",
+   "latin": "Acheroraptor temertyorum",
+   "what": "A small, feathered hunter, a cousin of Velociraptor.",
+   "len_m": 2.0,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, Montana.",
+   "status": "documented",
+   "looks": "Slim two-legged hunter: long low snout, feathered arms and tail fan, large raised claw on the second toe. Dark brown feathers, paler belly (imagined).",
+   "nearest_drawn": "velociraptor",
+   "does": "Slips between the trunks after small animals.",
+   "eats": "Small animals (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "broadleaf-wood",
+   "refs": [
+    "evans2013b"
+   ],
+   "read": "Reference already in the atlas; title and extracts."
+  },
+  {
+   "name": "Didelphodon",
+   "latin": "Didelphodon vorax",
+   "what": "A badger-like mammal, big for its time, with a powerful bite.",
+   "len_m": 0.8,
+   "len_basis": "about; the paper estimates 2.4–5.2 kg",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, North Dakota and Montana.",
+   "status": "documented",
+   "looks": "Stout, low body, short legs, broad short head with strong jaws, small ears, long tail. Dark brown fur, paler throat (imagined).",
+   "nearest_drawn": "c-zalambdalestes",
+   "does": "Snuffles along the bank, cracking shells.",
+   "eats": "Snails, bones, small animals and carrion (inferred from its teeth and skull)",
+   "eaten_by": [
+    "Acheroraptor"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "oxbow-edge",
+   "refs": [
+    "wilson2016"
+   ],
+   "read": "Abstract, and body mass and bite read as extracts. Living partly in water is only a suggestion."
+  },
+  {
+   "name": "Brachychampsa",
+   "latin": "Brachychampsa montana",
+   "what": "A small alligator cousin with a broad, blunt snout.",
+   "len_m": 2.5,
+   "len_basis": "about; popular sources only, no measurement read",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, Montana: the genus was first described from these beds.",
+   "status": "documented",
+   "looks": "Alligator-shaped: broad short snout, bony plates down the back, short legs, deep flat-sided tail. Dark grey-green (imagined).",
+   "nearest_drawn": "c-cerrejonisuchus",
+   "does": "Floats with only eyes and nose showing.",
+   "eats": "Fish, turtles and small animals (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "oxbow-edge",
+   "refs": [
+    "gilmore1911",
+    "allen2025"
+   ],
+   "read": "Allen 2025 abstract; Gilmore 1911 title only."
+  },
+  {
+   "name": "Saxochelys",
+   "latin": "Saxochelys gilberti",
+   "what": "A river turtle with a hard, smooth shell the length of a school ruler.",
+   "len_m": 0.4,
+   "len_basis": "shell 29 cm long, measured in spicher2024; about 40 cm with head and tail",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "None can be shown, although many turtles share one site.",
+   "same_place": "Hell Creek Formation, North Dakota: Turtle Ridge, near Marmarth.",
+   "status": "documented",
+   "looks": "Hard low oval shell without the leathery rim of a softshell, thick head, sturdy legs with webbed toes, short tail. Brown-olive (imagined).",
+   "nearest_drawn": null,
+   "does": "Basks on a log in the river and slips in.",
+   "eats": "Water plants and small animals (inferred)",
+   "eaten_by": [
+    "Brachychampsa"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "river-bar",
+   "refs": [
+    "lyson2019sax",
+    "spicher2024"
+   ],
+   "read": "2024 description read as a treatment (measurements and locality); Lyson 2019 title only."
+  },
+  {
+   "name": "Basilemys",
+   "latin": "Basilemys sp.",
+   "what": "A big land turtle with a heavy shell, built rather like a tortoise.",
+   "len_m": 0.8,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, Montana and the Dakotas.",
+   "status": "documented",
+   "looks": "Broad, low-domed heavy shell with a pitted surface, thick tortoise-like legs, large head. Dull brown (imagined).",
+   "nearest_drawn": null,
+   "does": "Walks slowly through low plants on the flood plain.",
+   "eats": "Low plants (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "low-herbs",
+   "refs": [
+    "pearson2002",
+    "holroyd2014"
+   ],
+   "read": "Presence read as search extracts that cite Pearson 2002; Holroyd 2014 title only. Size not checked."
+  },
+  {
+   "name": "Chamops and other small lizards",
+   "latin": "Chamops and relatives (Chamopsiidae)",
+   "what": "A quick, ground-living lizard, a bit like today’s whiptails.",
+   "len_m": 0.3,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, Montana. Longrich 2012 studied its lizards and snakes; Obamadon gracilis has its type here.",
+   "status": "documented",
+   "looks": "Slender lizard: pointed head, long thin tail, four sprawling legs, small scales. Brown with paler stripes (imagined).",
+   "nearest_drawn": "c-estesia",
+   "does": "Darts over logs and leaf litter in patches of sun.",
+   "eats": "Insects, and plants for some kinds (inferred)",
+   "eaten_by": [
+    "Didelphodon",
+    "Acheroraptor"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "broadleaf-wood",
+   "refs": [
+    "longrich2012"
+   ],
+   "read": "Abstract, and type locality of Obamadon as an extract. ‘Small lizard’ is the safest label."
+  },
+  {
+   "name": "Small water salamander",
+   "latin": "Proteidae (a relative of mudpuppies)",
+   "what": "A soft-skinned salamander that kept to the water all its life.",
+   "len_m": 0.25,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, Montana, described as a new kind from there.",
+   "status": "documented",
+   "looks": "Long body, flat broad head, tiny legs, finned tail, feathery gills behind the head, as in living mudpuppies. Grey-brown (imagined).",
+   "nearest_drawn": "c-dendrerpeton",
+   "does": "Creeps over the muddy bottom under the floating plants.",
+   "eats": "Insects, worms and snails (inferred)",
+   "eaten_by": [
+    "gar",
+    "Champsosaurus"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "oxbow-edge",
+   "refs": [
+    "demar2013"
+   ],
+   "read": "Title only; body shape from living relatives."
+  },
+  {
+   "name": "Avisaurid bird",
+   "latin": "Avisauridae",
+   "what": "A tree bird from an ancient group, with feet that could grip prey.",
+   "len_m": 0.45,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "air",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Hell Creek Formation, Montana region: two new kinds were named or described from it in 2024.",
+   "status": "documented",
+   "looks": "Hawk- or crow-sized bird, strong gripping feet with curved claws, broad wings, short tail. Beak or toothed jaw unknown. Barred brown (imagined).",
+   "nearest_drawn": "c-archaeopteryx",
+   "does": "Sits high in a tree and drops onto small animals.",
+   "eats": "Small animals (inferred from its feet)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "broadleaf-wood",
+   "refs": [
+    "clark2024",
+    "longrich2011"
+   ],
+   "read": "Both abstracts read. Known mostly from leg bones."
+  }
+ ],
+ "habitats": [
+  {
+   "id": "river-bar",
+   "name": "River and sandbar",
+   "ground": "Pale tan sand sloping into a winding river, with drift logs and leaf mats.",
+   "plants": "Few living plants on fresh sand.",
+   "who": [
+    "Champsosaurus",
+    "softshell turtles",
+    "gar",
+    "Saxochelys",
+    "Infernodrakon"
+   ],
+   "status": "documented",
+   "why": "Point bars with wood and leaves are recorded; who stood where is inferred.",
+   "refs": [
+    "henderson2008",
+    "depalma2019"
+   ]
+  },
+  {
+   "id": "oxbow-edge",
+   "name": "Old river bend, half covered with plants",
+   "ground": "Dark still water and soft mud.",
+   "plants": "Floating water lettuce, wet-ground plants at the rim.",
+   "who": [
+    "Brachychampsa",
+    "Small water salamander",
+    "Didelphodon",
+    "gar"
+   ],
+   "status": "documented",
+   "why": "Whole Pistia plants lie in still-water layers above a sandbar. The animals’ place here is inferred.",
+   "refs": [
+    "henderson2008"
+   ]
+  },
+  {
+   "id": "low-herbs",
+   "name": "Low leafy plants by the big channels",
+   "ground": "Fresh, damp silt between sand and trees.",
+   "plants": "Soft-stemmed flowering plants, not grass.",
+   "who": [
+    "Triceratops",
+    "Edmontosaurus annectens",
+    "Basilemys",
+    "Anzu"
+   ],
+   "status": "documented",
+   "why": "Rich low plants are recorded with large channels. The animals’ place here is inferred.",
+   "refs": [
+    "johnson2002"
+   ]
+  },
+  {
+   "id": "broadleaf-wood",
+   "name": "Flood-plain wood of small trees",
+   "ground": "Damp grey-brown soil with leaf litter.",
+   "plants": "Small to middling broadleaf trees, a few conifers and ginkgos.",
+   "who": [
+    "Thescelosaurus",
+    "Pachycephalosaurus",
+    "Acheroraptor",
+    "Chamops and other small lizards",
+    "Avisaurid bird",
+    "Tyrannosaurus rex"
+   ],
+   "status": "documented",
+   "why": "The wood is documented from leaves. The animals’ place in it is inferred.",
+   "refs": [
+    "johnson2002",
+    "arens2014"
+   ]
+  },
+  {
+   "id": "wet-hollow",
+   "name": "Wet hollow",
+   "ground": "Grey, rusty-spotted soil with dark mats of dead plants and shallow pools.",
+   "plants": "Wet-ground plants and litter.",
+   "who": [
+    "Ankylosaurus",
+    "Small water salamander"
+   ],
+   "status": "inferred",
+   "why": "Poorly drained fossil soils show such ground; the animals are imagined there.",
+   "refs": [
+    "fastovsky1987"
+   ]
+  },
+  {
+   "id": "flood-sand",
+   "name": "Fresh flood sand",
+   "ground": "A fan of pale sand spilled through the river bank.",
+   "plants": "Buried stems, seedlings starting.",
+   "who": [
+    "an ornithomimid",
+    "Triceratops"
+   ],
+   "status": "documented",
+   "why": "Flood fans are recorded; the animals crossing them are imagined.",
+   "refs": [
+    "fastovsky1987",
+    "henderson2008"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Leptoceratops",
+   "why": "Reported from the formation in a 2007 book chapter, but Crossref holds no year for it, so it could not be matched in full."
+  },
+  {
+   "name": "Nanotyrannus",
+   "why": "Known, but the scene already has a tyrannosaur and the naming is argued over."
+  },
+  {
+   "name": "Dakotaraptor",
+   "why": "Its bones are disputed; not needed."
+  },
+  {
+   "name": "Borealosuchus",
+   "why": "Real in the formation by several extracts, but no matched paper read that says so on its own. Brachychampsa stands for the crocodilians."
+  },
+  {
+   "name": "Meniscoessus and other multituberculates",
+   "why": "Very likely, but no paper we could read beyond its title names it here."
+  },
+  {
+   "name": "Duck-like shorebirds",
+   "why": "Named birds of this kind come mostly from other formations; not confirmed here."
+  }
+ ],
+ "refs_new": {
+  "goodwin2016": {
+   "doi": "10.1080/02724634.2016.1078343",
+   "title": "The early expression of squamosal horns and parietal ornamentation confirmed by new end-stage juvenile Pachycephalosaurus fossils from the Upper Cretaceous Hell Creek Formation, Montana",
+   "year": 2016,
+   "first_author": "Goodwin",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "cullen2020": {
+   "doi": "10.1002/spp2.1302",
+   "title": "Morphology and osteohistology of a large‐bodied caenagnathid (Theropoda, Oviraptorosauria) from the Hell Creek Formation (Montana): implications for size‐based classifications and growth reconstruction in theropods",
+   "year": 2020,
+   "first_author": "Cullen",
+   "journal": "Papers in Palaeontology"
+  },
+  "tsujimura2021": {
+   "doi": "10.1139/cjes-2020-0171",
+   "title": "Metatarsals of a large caenagnathid cf. Anzu wyliei (Theropoda: Oviraptorosauria) from the Hell Creek Formation in South Dakota, USA1",
+   "year": 2021,
+   "first_author": "Tsujimura",
+   "journal": "Canadian Journal of Earth Sciences"
+  },
+  "gilmore1911": {
+   "doi": "10.5479/si.00963801.41-1860.297",
+   "title": "A new fossil alligator from the Hell Creek beds of Montana",
+   "year": 1911,
+   "first_author": "Gilmore",
+   "journal": "Proceedings of the United States National Museum"
+  },
+  "allen2025": {
+   "doi": "10.1038/s41598-025-90032-0",
+   "title": "Determining whether a phosphatic concretion containing a Cretaceous juvenile crocodylian is a coprolite or a non-fecal concretion",
+   "year": 2025,
+   "first_author": "Allen",
+   "journal": "Scientific Reports"
+  },
+  "lyson2019sax": {
+   "doi": "10.1080/02724634.2019.1662428",
+   "title": "A new baenid turtle,Saxochelys gilberti, gen. et sp. nov., from the uppermost cretaceous (Maastrichtian) Hell Creek Formation: sexual dimorphism and spatial niche partitioning within the most speciose group of Late Cretaceous turtles",
+   "year": 2019,
+   "first_author": "Lyson",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "spicher2024": {
+   "doi": "10.1186/s13358-023-00301-6",
+   "title": "Updated cranial and mandibular description of the Late Cretaceous (Maastrichtian) baenid turtle Saxochelys gilberti based on micro-computed tomography scans and new information on the holotype-shell association",
+   "year": 2024,
+   "first_author": "Spicher",
+   "journal": "Swiss Journal of Palaeontology"
+  },
+  "pearson2002": {
+   "doi": "10.1130/0-8137-2361-2.145",
+   "title": "Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota",
+   "year": 2002,
+   "first_author": "Pearson",
+   "journal": "The Hell Creek Formation and the Cretaceous-Tertiary boundary in the northern Great Plains: An Integrated continental record of the end of the Cretaceous"
+  },
+  "holroyd2014": {
+   "doi": "10.1130/2014.2503(11)",
+   "title": "Temporal changes within the latest Cretaceous and early Paleogene turtle faunas of northeastern Montana",
+   "year": 2014,
+   "first_author": "Holroyd",
+   "journal": "Through the End of the Cretaceous in the Type Locality of the Hell Creek Formation in Montana and Adjacent Areas"
+  },
+  "longrich2012": {
+   "doi": "10.1073/pnas.1211526110",
+   "title": "Mass extinction of lizards and snakes at the Cretaceous–Paleogene boundary",
+   "year": 2012,
+   "first_author": "Longrich",
+   "journal": "Proceedings of the National Academy of Sciences"
+  },
+  "demar2013": {
+   "doi": "10.1080/02724634.2013.734887",
+   "title": "A new fossil salamander (Caudata, Proteidae) from the Upper Cretaceous (Maastrichtian) Hell Creek Formation, Montana, U.S.A.",
+   "year": 2013,
+   "first_author": "Demar",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "clark2024": {
+   "doi": "10.1371/journal.pone.0310686",
+   "title": "New enantiornithine diversity in the Hell Creek Formation and the functional morphology of the avisaurid tarsometatarsus",
+   "year": 2024,
+   "first_author": "Clark",
+   "journal": "PLOS ONE"
+  }
+ },
+ "notes": [
+  "All ten are tied to the formation, not to one quarry; the scene’s own cast is joined the same way.",
+  "If Leptoceratops is wanted, someone must confirm the year of the chapter by hand."
+ ]
+}

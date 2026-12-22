@@ -1,0 +1,274 @@
+{
+ "animals": [
+  {
+   "name": "Apatosaurus",
+   "latin": "Apatosaurus",
+   "what": "A heavy long-neck with a very thick, wide neck and a whip-thin tail.",
+   "len_m": 22,
+   "len_basis": "about, from complete skeletons elsewhere; no measurement from this quarry",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "None known from this quarry; its bones are mostly single and mixed.",
+   "same_place": "Dry Mesa Quarry itself, Brushy Basin Member. wings2014, which I read, names it in the quarry’s list (after a 1997 study that is not in Crossref). Bones were washed together, so they shared a river and an age, not one day.",
+   "status": "documented",
+   "looks": "Diplodocus plan made massive: deep, broad, almost triangular neck held low to middling, thick legs, front legs shorter than back, long tail ending in a whip, long low horse-like head. Imagined colour: slate grey, paler below.",
+   "nearest_drawn": "diplodocus",
+   "does": "Swings its neck over ferns and low trees at the edge of the river wood.",
+   "eats": "Plants, low to middle height",
+   "eaten_by": [
+    "Allosaurus",
+    "Torvosaurus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "wings2014",
+    "boisvert2024"
+   ]
+  },
+  {
+   "name": "Diplodocus",
+   "latin": "Diplodocus",
+   "what": "A long, slim long-neck with peg teeth at the front of its mouth.",
+   "len_m": 25,
+   "len_basis": "about, from complete skeletons elsewhere; no measurement from this quarry",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "None known here. One partly joined-up young animal of the Diplodocus family was found in the quarry, so a young one could be drawn beside it, marked as inferred.",
+   "same_place": "Dry Mesa Quarry itself, Brushy Basin Member. wings2014, which I read, names it in the quarry’s list (after a 1997 study that is not in Crossref). Bones were washed together, so they shared a river and an age, not one day.",
+   "status": "documented",
+   "looks": "Very long low neck and longer whip tail, slender body, back legs longer than front, long flat-fronted snout, narrow spines along the back in some relatives. Imagined colour: tan with darker saddle.",
+   "nearest_drawn": "diplodocus",
+   "does": "Sweeps the open fern ground, strips leaves with its peg teeth.",
+   "eats": "Ferns and other soft plants; tooth-wear studies show it ate differently from Camarasaurus",
+   "eaten_by": [
+    "Allosaurus",
+    "Torvosaurus"
+   ],
+   "habitat": "fern-plain",
+   "refs": [
+    "wings2014",
+    "fiorillo1998",
+    "button2014"
+   ]
+  },
+  {
+   "name": "Barosaurus",
+   "latin": "cf. Barosaurus",
+   "what": "A cousin of Diplodocus with an even longer neck.",
+   "len_m": 25,
+   "len_basis": "about; a search extract gives its neck as about 9 m; whole length is from relatives",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "None known.",
+   "same_place": "Dry Mesa Quarry itself, Brushy Basin Member. wings2014 lists it as ‘cf. Barosaurus’, meaning probably but not surely this kind.",
+   "status": "inferred",
+   "looks": "Diplodocus body with the neck stretched by about a third and the tail a little shorter. Imagined colour: grey-brown.",
+   "nearest_drawn": "diplodocus",
+   "does": "Reaches over wet ground it would rather not step on. Imagined.",
+   "eats": "Plants, low to middle height",
+   "eaten_by": [
+    "Allosaurus",
+    "Torvosaurus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "wings2014"
+   ]
+  },
+  {
+   "name": "Haplocanthosaurus",
+   "latin": "Haplocanthosaurus",
+   "what": "One of the smaller long-necks here, and a rare find.",
+   "len_m": 14,
+   "len_basis": "about, from relatives and other finds; the quarry gave seven back bones and a shin",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "One animal is known from the quarry, so nothing about groups.",
+   "same_place": "Dry Mesa Quarry itself, Brushy Basin Member. The 2024 paper describes seven back bones and a shin from this quarry.",
+   "status": "documented",
+   "looks": "Medium long-neck: neck and tail moderate, no whip as long as Diplodocus’s, body deep, legs nearly equal, back fairly level. The head is not known; copy a small, plain one. Imagined colour: ochre-brown.",
+   "nearest_drawn": "c-camarasaurus",
+   "does": "Feeds at the edge of the trees.",
+   "eats": "Plants",
+   "eaten_by": [
+    "Allosaurus",
+    "Torvosaurus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "boisvert2024",
+    "boisvert2025"
+   ]
+  },
+  {
+   "name": "A brachiosaur",
+   "latin": "Brachiosauridae (listed as Brachiosaurus)",
+   "what": "A giant long-neck with high shoulders that could feed in the treetops.",
+   "len_m": 22,
+   "len_basis": "about, from relatives such as Giraffatitan; not from this quarry",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "None known.",
+   "same_place": "Dry Mesa Quarry itself, Brushy Basin Member. wings2014 lists Brachiosaurus. A 2009 study, seen only in a search extract, says these bones cannot safely be called that kind, so say ‘a brachiosaur’.",
+   "status": "inferred",
+   "looks": "Front legs longer than back, sloping back, neck rising steeply, short tail, rounded nose bump on a small head. Imagined colour: blue-grey.",
+   "nearest_drawn": "giraffatitan",
+   "does": "Stands by tall conifers and feeds high up.",
+   "eats": "Leaves of tall trees",
+   "eaten_by": [
+    "Allosaurus",
+    "Torvosaurus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "wings2014",
+    "taylor2009"
+   ]
+  },
+  {
+   "name": "A small feathered dinosaur",
+   "latin": "small deinonychosaur or bird (a bone once named Palaeopteryx thomsoni)",
+   "what": "A small, feathered animal: a raptor’s cousin or an early bird.",
+   "len_m": 0.6,
+   "len_basis": "about, a guess; known from a wrist-end bone and a small thigh bone",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "Two small bones, so nothing about groups.",
+   "same_place": "Dry Mesa Quarry itself, Brushy Basin Member. The 1989 paper’s summary names the bones from this quarry, cleaned out from round the giants with Mesadactylus.",
+   "status": "documented",
+   "looks": "Crow-to-pheasant sized, long legs, long bony tail, feathered arms, small toothed snout. Feathers are inferred from relatives, and whether it could fly is not known, so keep it on the ground or a low branch. Imagined colour: brown and black.",
+   "nearest_drawn": "c-archaeopteryx",
+   "does": "Chases insects among ferns and over logs at the wood’s edge.",
+   "eats": "Insects and small animals, inferred",
+   "eaten_by": [
+    "Allosaurus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "jensen1989"
+   ]
+  }
+ ],
+ "habitats": [
+  {
+   "id": "river-channel",
+   "name": "Winding river, low in the dry season",
+   "ground": "Pale sand and gravel bars, thin green-brown water, cut-off pools.",
+   "plants": "None on the bars.",
+   "who": [
+    "Eutretauranosuchus",
+    "Dinochelys",
+    "Mesadactylus",
+    "Supersaurus",
+    "Camarasaurus"
+   ],
+   "status": "documented",
+   "why": "The bones lie in river-channel sand in this quarry. One study reads a winding river, another a nearly straight one. Which animals used it, beyond the turtle and crocodile relative, is inferred.",
+   "refs": [
+    "wings2014",
+    "boisvert2024"
+   ]
+  },
+  {
+   "id": "river-wood",
+   "name": "Riverside wood",
+   "ground": "Damp, shaded silt behind low banks.",
+   "plants": "Conifers in a broken ribbon, with layers of lower plants such as ferns below. No flowers.",
+   "who": [
+    "Camarasaurus",
+    "Apatosaurus",
+    "Barosaurus",
+    "Haplocanthosaurus",
+    "A brachiosaur",
+    "A small feathered dinosaur",
+    "Torvosaurus"
+   ],
+   "status": "inferred",
+   "why": "A study of the whole Morrison ecosystem puts the richest plant life along rivers. None of it is drawn from this quarry’s own plants. Who fed where is inferred.",
+   "refs": [
+    "turner2004",
+    "parrish2004"
+   ]
+  },
+  {
+   "id": "fern-plain",
+   "name": "Open fern plain",
+   "ground": "Red-brown to grey mud, cracked when dry.",
+   "plants": "Low ferns, bare patches, a lone conifer here and there. No grass existed here.",
+   "who": [
+    "Diplodocus",
+    "Supersaurus",
+    "Allosaurus"
+   ],
+   "status": "inferred",
+   "why": "One plant study calls the Morrison a ‘Jurassic savannah’ in its title, with open ground away from rivers. The mudstone round the quarry sand is old flood plain.",
+   "refs": [
+    "parrish2004",
+    "turner2004",
+    "wings2014"
+   ]
+  },
+  {
+   "id": "wet-hollow",
+   "name": "Small pond and marshy ground",
+   "ground": "Dark, soft mud with shallow water.",
+   "plants": "Horsetails and ferns round the rim.",
+   "who": [
+    "Dinochelys",
+    "Eutretauranosuchus",
+    "Mesadactylus"
+   ],
+   "status": "inferred",
+   "why": "Ponds and wetlands are common in the formation, but no pond is known within a kilometre of this quarry. One study reads the nearby mud as lake beds.",
+   "refs": [
+    "dunagan2004",
+    "wings2014"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Dryosaurus and Stegosaurus",
+   "why": "Web lists for this quarry name both, and a 1991 abstract counts four plant-eaters of their branch, but I found no paper matched in Crossref that says so. Best next additions if someone checks the quarry’s own list."
+  },
+  {
+   "name": "Ceratosaurus, Marshosaurus and Stokesosaurus",
+   "why": "A search extract mentions a Ceratosaurus from Dry Mesa. No paper I could read confirms it, and the others were not confirmed at all."
+  },
+  {
+   "name": "Lungfish and a mammal",
+   "why": "A web list mentions both for this quarry. No paper I could check describes them."
+  },
+  {
+   "name": "Camptosaurus, Othnielosaurus, ankylosaurs, frogs, lizards",
+   "why": "Known from other Morrison quarries, not shown at this one."
+  },
+  {
+   "name": "Insects",
+   "why": "Bone-eating insect marks (mchugh2020) are from Mygatt-Moore, another quarry. No insect is recorded here in what I read."
+  }
+ ],
+ "refs_new": {
+  "wings2014": {
+   "doi": "10.5194/fr-18-1-2015",
+   "title": "The rarity of gastroliths in sauropod dinosaurs – a case study in the Late Jurassic Morrison Formation, western USA",
+   "year": 2014,
+   "first_author": "O. Wings",
+   "journal": "Fossil Record"
+  },
+  "button2014": {
+   "doi": "10.1098/rspb.2014.2114",
+   "title": "Cranial biomechanics underpins high sauropod diversity in resource-poor environments",
+   "year": 2014,
+   "first_author": "David J. Button",
+   "journal": "Proceedings of the Royal Society B: Biological Sciences"
+  },
+  "boisvert2025": {
+   "doi": "10.31711/giw.v12.pp1-23",
+   "title": "Census of currently known specimens of the Late Jurassic sauropod Haplocanthosaurus from the Morrison Formation, USA",
+   "year": 2025,
+   "first_author": "Colin Boisvert",
+   "journal": "Geology of the Intermountain West"
+  }
+ }
+}

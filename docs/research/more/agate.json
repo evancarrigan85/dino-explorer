@@ -1,0 +1,426 @@
+{
+ "animals": [
+  {
+   "name": "Small raccoon-like dog",
+   "latin": "Phlaocyon annectens",
+   "what": "A small dog, about the size of a fox, that shared the bear dogs’ hillside.",
+   "len_m": 0.8,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "No evidence of group living is known.",
+   "same_place": "Its type came from the same small quarry as the type of the bear dog Daphoenodon, near the Agate Spring Fossil Quarry: the den site now called Quarry 3.",
+   "status": "documented",
+   "looks": "Fox-sized dog: short legs, long low body, long tail, short broad muzzle, small upright ears. Grey-brown coat with a darker back and paler belly (imagined).",
+   "nearest_drawn": "c-delotrochanter",
+   "does": "Trots along the stream bank and sniffs about old burrows.",
+   "eats": "Small animals, eggs, insects and fruit (inferred from its relatives)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "den-bank",
+   "refs": [
+    "peterson1906b",
+    "hunt2019"
+   ],
+   "read": "Peterson 1906b read in full (scan text); Hunt 2019 abstract only. Peterson called it Nothocyon annectens; the change of genus rests on search extracts."
+  },
+  {
+   "name": "Megalictis",
+   "latin": "Megalictis sp.",
+   "what": "A giant cousin of the wolverine, with jaws strong enough to crack bone.",
+   "len_m": 1.4,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known. Giant mustelids’ living relatives mostly live alone.",
+   "same_place": "Remains of this kind are reported from the dens at Agate (Quarry 3) by later authors citing Hunt’s work.",
+   "status": "documented",
+   "looks": "Like a huge wolverine: long heavy body, short strong legs, flat-footed walk, broad blunt head, small round ears, medium bushy tail. Dark brown coat with a paler side stripe (imagined).",
+   "nearest_drawn": "c-delotrochanter",
+   "does": "Noses along the den bank and the edge of the waterhole.",
+   "eats": "Meat and bone",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "den-bank",
+   "refs": [
+    "valenciano2016",
+    "hunt2019"
+   ],
+   "read": "Valenciano 2016 read as search extracts; Hunt 2019 abstract only. Which species of Megalictis lay in the dens is not certain."
+  },
+  {
+   "name": "Little shorebird",
+   "latin": "Paractiornis perpusillus",
+   "what": "A tiny wading bird whose leg bone was found in the great bone quarry.",
+   "len_m": 0.15,
+   "len_basis": "about, from relatives; the paper calls it very small",
+   "zone": "bank",
+   "lives": "pair",
+   "lives_why": "No evidence is known; drawing two is a choice.",
+   "same_place": "Carnegie Hill, Agate Spring Fossil Quarry: the waterhole bonebed itself.",
+   "status": "documented",
+   "looks": "Sparrow-to-plover-sized bird on thin legs, round body, short neck, short straight bill. Sandy back, white belly (imagined).",
+   "nearest_drawn": null,
+   "does": "Runs and stops along the pale mud at the edge of the water.",
+   "eats": "Insects and small water creatures (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "waterhole",
+   "refs": [
+    "wetmore1930"
+   ],
+   "read": "Title checked in Crossref; text read as search extracts. Later authors moved it to the pratincole and courser family."
+  },
+  {
+   "name": "Grouse-like bird",
+   "latin": "Palaealectoris incertus",
+   "what": "A plump ground bird, bigger than a quail and smaller than a grouse.",
+   "len_m": 0.33,
+   "len_basis": "about; the paper’s comparison is between a bobwhite and a spruce grouse",
+   "zone": "bank",
+   "lives": "pair",
+   "lives_why": "No evidence is known; drawing two is a choice.",
+   "same_place": "Agate Spring quarries.",
+   "status": "documented",
+   "looks": "Plump round body, small head, short thick bill, short rounded wings, short tail, strong running legs. Speckled brown and buff (imagined).",
+   "nearest_drawn": null,
+   "does": "Walks and scratches among the low plants, and crouches when anything big goes by.",
+   "eats": "Seeds, shoots and insects (inferred)",
+   "eaten_by": [
+    "Delotrochanter"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "grass-plain",
+   "refs": [
+    "wetmore1930"
+   ],
+   "read": "Text read as search extracts."
+  },
+  {
+   "name": "Small chachalaca-like bird",
+   "latin": "Ortalis tantala",
+   "what": "A slim, long-tailed bird, a distant cousin of today’s chickens and turkeys.",
+   "len_m": 0.45,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "pair",
+   "lives_why": "No evidence is known; drawing two is a choice.",
+   "same_place": "Carnegie Hill, Agate Spring quarry.",
+   "status": "documented",
+   "looks": "Slim hen-like bird: small head, long neck, long broad tail, medium legs. Olive-brown with a paler belly (imagined).",
+   "nearest_drawn": null,
+   "does": "Picks through the few bushes by the stream.",
+   "eats": "Leaves, buds and fruit (inferred)",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "stream-bushes",
+   "refs": [
+    "wetmore1933"
+   ],
+   "read": "Text read as search extracts. Its genus has been questioned; ‘chachalaca-like’ is safer than a genus name on the page."
+  },
+  {
+   "name": "Small three-toed horse",
+   "latin": "Parahippus nebrascensis",
+   "what": "A pony-sized horse with three toes on each foot.",
+   "len_m": 1.3,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "herd",
+   "lives_why": "No herd is known from here. A small loose group is imagined.",
+   "same_place": "Listed from the ‘Upper Harrison’ beds of Sioux County, Nebraska, the same formation as the waterhole and dens (now called Anderson Ranch), but not from the quarry itself. Sources date that formation anywhere from about 23 to 19 million years ago, so it may be somewhat younger than the scene.",
+   "status": "inferred",
+   "looks": "Slim small horse: long legs, middle toe large with a small toe on each side, long narrow face, short neck, thin tail with a tuft. Dun coat, short dark mane (imagined).",
+   "nearest_drawn": "c-western-horse",
+   "does": "Grazes and browses on the open plain, with its head up often.",
+   "eats": "Leaves and some grass (inferred)",
+   "eaten_by": [
+    "Daphoenodon",
+    "Daeodon"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "grass-plain",
+   "refs": [
+    "peterson1906b"
+   ],
+   "read": "Peterson 1906b read in full (scan text)"
+  },
+  {
+   "name": "Blastomeryx",
+   "latin": "Blastomeryx sp.",
+   "what": "A small, hornless animal a bit like a little deer.",
+   "len_m": 0.8,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known; small living deer of this build are often alone or in twos.",
+   "same_place": "Listed from the ‘Upper Harrison’ beds of Sioux County, Nebraska, the same formation as the waterhole and dens (now called Anderson Ranch), but not from the quarry itself. Sources date that formation anywhere from about 23 to 19 million years ago, so it may be somewhat younger than the scene. A small deer-like animal is also reported from the dens at Quarry 3, but we read that only in a secondary source.",
+   "status": "inferred",
+   "looks": "Little deer without antlers: arched back, hindquarters higher than the shoulders, slim legs, short tail, narrow face, long upper canines in some relatives. Red-brown coat, pale throat (imagined).",
+   "nearest_drawn": null,
+   "does": "Stands half hidden in the bushes and slips away along the stream.",
+   "eats": "Leaves and shoots (inferred)",
+   "eaten_by": [
+    "Daphoenodon",
+    "Delotrochanter"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "stream-bushes",
+   "refs": [
+    "peterson1906b"
+   ],
+   "read": "Peterson 1906b read in full (scan text)"
+  },
+  {
+   "name": "Land tortoise",
+   "latin": "Testudo hollandi / Testudo ediae (old names)",
+   "what": "A tortoise with a high shell, plodding over the open plain.",
+   "len_m": 0.5,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "Listed from the ‘Upper Harrison’ beds of Sioux County, Nebraska, the same formation as the waterhole and dens (now called Anderson Ranch), but not from the quarry itself. Sources date that formation anywhere from about 23 to 19 million years ago, so it may be somewhat younger than the scene.",
+   "status": "inferred",
+   "looks": "High domed shell, thick scaly elephant-like legs, short tail, blunt beaked head. Dull brown shell with paler plate centres (imagined).",
+   "nearest_drawn": null,
+   "does": "Walks slowly between low plants, or rests in shade.",
+   "eats": "Low plants",
+   "eaten_by": [],
+   "eaten_by_status": null,
+   "habitat": "grass-plain",
+   "refs": [
+    "peterson1906b"
+   ],
+   "read": "Peterson 1906b read in full (scan text). Two species, named by Hay, are listed; their modern genus was not checked, so use ‘land tortoise’."
+  },
+  {
+   "name": "Small burrowing rodent",
+   "latin": "kin of Meniscomys (early mylagaulid)",
+   "what": "A stout little digging animal, known here from a single tooth.",
+   "len_m": 0.25,
+   "len_basis": "about, from living or fossil relatives; no measurement read",
+   "zone": "edge",
+   "lives": "alone",
+   "lives_why": "None is known.",
+   "same_place": "One tooth from the Upper Harrison beds two miles north of the Agate Spring Fossil Quarry. Sources date that formation anywhere from about 23 to 19 million years ago, so it may be somewhat younger than the scene.",
+   "status": "inferred",
+   "looks": "Gopher-like: tube-shaped body, short legs, strong front claws, small eyes and ears, short tail. Grey-brown fur (imagined).",
+   "nearest_drawn": null,
+   "does": "Pushes up fresh earth on the plain and sits at the hole.",
+   "eats": "Roots, stems and leaves (inferred)",
+   "eaten_by": [
+    "Delotrochanter"
+   ],
+   "eaten_by_status": "imagined",
+   "habitat": "grass-plain",
+   "refs": [
+    "peterson1906b"
+   ],
+   "read": "Peterson 1906b read in full (scan text)"
+  }
+ ],
+ "habitats": [
+  {
+   "id": "waterhole",
+   "name": "Shrinking waterhole",
+   "ground": "Pale lime-rich mud, trampled and cracked at the rim.",
+   "plants": "Stoneworts and tiny algae in the water; bare mud around it.",
+   "who": [
+    "Menoceras",
+    "Moropus",
+    "Daeodon",
+    "Delotrochanter",
+    "Little shorebird"
+   ],
+   "status": "documented",
+   "why": "The pool beds hold ostracods, snails, diatoms and stoneworts, and the bonebed lies in them. Who stood where is inferred.",
+   "refs": [
+    "hunt1990",
+    "peterson1906"
+   ]
+  },
+  {
+   "id": "braided-sand",
+   "name": "Broad, sandy stream bed",
+   "ground": "Loose pale sand with thin threads of water that come and go.",
+   "plants": "Almost none on the moving sand.",
+   "who": [
+    "Moropus",
+    "Menoceras",
+    "Early camel"
+   ],
+   "status": "documented",
+   "why": "Shallow, short-lived braided streams are read from the rocks. The animals on them are imagined.",
+   "refs": [
+    "hunt1990"
+   ]
+  },
+  {
+   "id": "den-bank",
+   "name": "Bank with dens",
+   "ground": "Firm silt and old pool beds on the flood plain, dug with large burrows.",
+   "plants": "Thin low cover.",
+   "who": [
+    "Daphoenodon",
+    "Delotrochanter",
+    "Small raccoon-like dog",
+    "Megalictis"
+   ],
+   "status": "documented",
+   "why": "Carnivore dens were found dug here with the animals’ bones in them.",
+   "refs": [
+    "hunt1983",
+    "hunt2011",
+    "hunt2019"
+   ]
+  },
+  {
+   "id": "grass-plain",
+   "name": "Open plain of low plants and grass",
+   "ground": "Wind-laid ashy silt, level and firm, with soils full of fine root marks.",
+   "plants": "Low plants and some grass, dense enough to root the soil; few or no trees.",
+   "who": [
+    "Oreodont",
+    "Early camel",
+    "Small three-toed horse",
+    "Land tortoise",
+    "Grouse-like bird",
+    "Small burrowing rodent"
+   ],
+   "status": "documented",
+   "why": "The soils and root casts are documented and called level grasslands; how much was grass is argued about. The new animals’ place here is inferred.",
+   "refs": [
+    "hunt1990",
+    "hunt2011",
+    "stromberg2005",
+    "kukla2022"
+   ]
+  },
+  {
+   "id": "stream-bushes",
+   "name": "Bushes by the stream",
+   "ground": "Damp sand and silt beside the channel.",
+   "plants": "Scattered shrubs, kept low and few.",
+   "who": [
+    "Blastomeryx",
+    "Small chachalaca-like bird",
+    "Moropus"
+   ],
+   "status": "imagined",
+   "why": "No bushes are recorded at the quarry. Leaf-eaters such as Moropus needed them somewhere near; Peterson thought the pale beds rule out heavy plant cover.",
+   "refs": [
+    "peterson1906",
+    "hunt1990"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Stenomylus (gazelle-camel)",
+   "why": "Its quarry is in the older Harrison Formation, roughly 12–15 m below a level dated about 22.9 million years (Hunt 2011). Not shown in the scene’s beds.",
+   "refs": [
+    "hunt2011",
+    "peterson1911"
+   ]
+  },
+  {
+   "name": "Syndyoceras",
+   "why": "Peterson lists it in the Harrison beds, below the scene’s formation; its site is with the corkscrew burrows.",
+   "refs": [
+    "peterson1906b",
+    "joeckel1996"
+   ]
+  },
+  {
+   "name": "Palaeocastor and its corkscrew burrows",
+   "why": "The burrows are in the Harrison Formation, below the scene. Not in Peterson’s Upper Harrison list. Left out as the task asked.",
+   "refs": [
+    "martin1977",
+    "peterson1906b"
+   ]
+  },
+  {
+   "name": "Gregorymys and other small Harrison rodents",
+   "why": "Burrows and bones described are from the Harrison Formation, not the scene’s beds.",
+   "refs": [
+    "gobetz2006"
+   ]
+  },
+  {
+   "name": "Oxydactylus",
+   "why": "It is in the Upper Harrison list, but the scene already has an ‘Early camel’."
+  },
+  {
+   "name": "Lizards and frogs",
+   "why": "No published record from these beds was found."
+  },
+  {
+   "name": "An eagle-like bird of prey",
+   "why": "Bird-of-prey bones are mentioned from the quarry but could not be named."
+  }
+ ],
+ "refs_new": {
+  "peterson1906b": {
+   "doi": "10.5962/p.328717",
+   "title": "The Miocene beds of Western Nebraska and Eastern Wyoming and their vertebrate faunae",
+   "year": 1906,
+   "first_author": "Peterson",
+   "journal": "Annals of the Carnegie Museum"
+  },
+  "valenciano2016": {
+   "doi": "10.1371/journal.pone.0152430",
+   "title": "Megalictis, the Bone-Crushing Giant Mustelid (Carnivora, Mustelidae, Oligobuninae) from the Early Miocene of North America",
+   "year": 2016,
+   "first_author": "Valenciano",
+   "journal": "PLOS ONE"
+  },
+  "wetmore1930": {
+   "doi": "10.2307/1363447",
+   "title": "Two Fossil Birds from the Miocene of Nebraska",
+   "year": 1930,
+   "first_author": "Wetmore",
+   "journal": "The Condor"
+  },
+  "wetmore1933": {
+   "doi": "10.2307/1363649",
+   "title": "A Fossil Gallinaceous Bird from the Lower Miocene of Nebraska",
+   "year": 1933,
+   "first_author": "Wetmore",
+   "journal": "The Condor"
+  },
+  "peterson1911": {
+   "doi": "10.5962/p.327041",
+   "title": "Mounted skeleton of Stenomylus hitchcocki, the Stenomylus quarry, and remarks upon the affinities of the genus",
+   "year": 1911,
+   "first_author": "Peterson",
+   "journal": "Annals of the Carnegie Museum"
+  },
+  "martin1977": {
+   "doi": "10.1016/0031-0182(77)90027-x",
+   "title": "The burrows of the miocene beaver palaeocastor, Western Nebraska, U.S.A",
+   "year": 1977,
+   "first_author": "Martin",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology"
+  },
+  "gobetz2006": {
+   "doi": "10.1016/j.palaeo.2005.12.002",
+   "title": "Burrows of a gopher-like rodent, possibly Gregorymys (Geomyoidea: Geomyidae: Entoptychtinae), from the early Miocene Harrison Formation, Nebraska",
+   "year": 2006,
+   "first_author": "Gobetz",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology"
+  },
+  "joeckel1996": {
+   "doi": "10.1080/02724634.1996.10011319",
+   "title": "Basicranial anatomy ofSyndyoceras cooki(Artiodactyla, Protoceratidae) and the need for a reappraisal of tylopod relationships",
+   "year": 1996,
+   "first_author": "Joeckel",
+   "journal": "Journal of Vertebrate Paleontology"
+  }
+ },
+ "notes": [
+  "Hunt 2011 says the dens were dug into the waterhole bonebed, so the denning animals came after the pool deposit. The scene shows both at once; its brief says only that they ‘may differ in age by an unknown amount’.",
+  "The bone-crushing dog Delotrochanter is also known from the waterhole bonebed itself (Hunt 2011).",
+  "peterson1911, martin1977, gobetz2006 and joeckel1996 support only the leave_out list."
+ ]
+}

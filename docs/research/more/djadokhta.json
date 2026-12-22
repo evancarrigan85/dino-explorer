@@ -1,0 +1,431 @@
+{
+ "animals": [
+  {
+   "name": "Gilmoreteius",
+   "latin": "Gilmoreteius ferrugenous (called Macrocephalosaurus in older papers)",
+   "what": "A big, plant-eating lizard with many-pointed teeth.",
+   "len_m": 0.9,
+   "len_basis": "about; a search extract compares its size with a large iguana and gives a skull of about 12 cm",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000, which I read, lists it from this place. The paper says large plant-eating lizards are known from here.",
+   "status": "documented",
+   "looks": "Iguana build without the crest: heavy, deep head, strong jaws, stout body, four sprawled legs with claws, long tail, small scales. Imagined colour: grey-brown with rusty flanks.",
+   "nearest_drawn": "c-estesia",
+   "does": "Basks by shrubs in the morning and chews leaves.",
+   "eats": "Leaves, cut with many-pointed teeth",
+   "eaten_by": [
+    "Velociraptor",
+    "Saurornithoides",
+    "Estesia"
+   ],
+   "habitat": "shrub-flat",
+   "refs": [
+    "gao2000",
+    "xing2023"
+   ]
+  },
+  {
+   "name": "Adamisaurus",
+   "latin": "Adamisaurus magnidentatus",
+   "what": "A stout lizard with big, rounded teeth for crushing.",
+   "len_m": 0.3,
+   "len_basis": "about, from relatives; no measurement noted",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000, which I read, lists it from this place. The first specimen came from here.",
+   "status": "documented",
+   "looks": "Thick-headed, short-snouted lizard with bulging cheeks, solid body, medium tail. Imagined colour: sand with dark freckles.",
+   "nearest_drawn": "c-estesia",
+   "does": "Digs about at the foot of shrubs for hard food.",
+   "eats": "Hard food, perhaps seeds, beetles or snails, inferred from its teeth",
+   "eaten_by": [
+    "Velociraptor",
+    "Saurornithoides",
+    "Estesia"
+   ],
+   "habitat": "shrub-flat",
+   "refs": [
+    "gao2000"
+   ]
+  },
+  {
+   "name": "Mimeosaurus",
+   "latin": "Mimeosaurus crassus",
+   "what": "A short-faced lizard with a pair of fang-like teeth at the front.",
+   "len_m": 0.2,
+   "len_basis": "about, from relatives; no measurement noted",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000, which I read, lists it from this place.",
+   "status": "documented",
+   "looks": "Agama-like: short, deep, triangular head, stout body, longish legs, long tail. Imagined colour: orange-buff to match the sand.",
+   "nearest_drawn": "c-estesia",
+   "does": "Perches on low stems and snaps at insects. The perching is imagined.",
+   "eats": "Probably insects",
+   "eaten_by": [
+    "Saurornithoides",
+    "Estesia",
+    "Deltatheridium"
+   ],
+   "habitat": "shrub-flat",
+   "refs": [
+    "gao2000"
+   ]
+  },
+  {
+   "name": "Globaura",
+   "latin": "Globaura venusta",
+   "what": "A small, smooth, pointed-nosed lizard that may have slipped through loose sand.",
+   "len_m": 0.12,
+   "len_basis": "about, scaled from skulls 14 to 25 mm long, measured in gao2000",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000, which I read, lists it from this place.",
+   "status": "documented",
+   "looks": "Skink-like: small wedge-shaped head running straight into a smooth cylinder body, small legs, tapering tail, glossy scales. Imagined colour: pale gold with a faint stripe.",
+   "nearest_drawn": "c-estesia",
+   "does": "Slips in and out of the soft sand on the dune side.",
+   "eats": "Insects and other tiny animals",
+   "eaten_by": [
+    "Estesia",
+    "Saurornithoides",
+    "Deltatheridium"
+   ],
+   "habitat": "still-dune",
+   "refs": [
+    "gao2000"
+   ]
+  },
+  {
+   "name": "Priscagama",
+   "latin": "Priscagama gobiensis",
+   "what": "A light, slim lizard with a flat head and a pointed snout.",
+   "len_m": 0.2,
+   "len_basis": "about, from relatives; no measurement noted",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000, which I read, lists it from this place.",
+   "status": "documented",
+   "looks": "Slender agama shape: flat, long triangular head, thin body, long legs and toes, very long tail. Imagined colour: pale with dark bands.",
+   "nearest_drawn": "c-estesia",
+   "does": "Sprints over warm sand and stops still. Imagined.",
+   "eats": "Probably insects",
+   "eaten_by": [
+    "Saurornithoides",
+    "Estesia",
+    "Velociraptor"
+   ],
+   "habitat": "still-dune",
+   "refs": [
+    "gao2000"
+   ]
+  },
+  {
+   "name": "Gobiosuchus",
+   "latin": "Gobiosuchus kielanae",
+   "what": "A small, long-legged crocodile cousin that lived entirely on land, covered in armour.",
+   "len_m": 0.6,
+   "len_basis": "about, from general references seen in search results",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. Search extracts of a 1997 study (not in Crossref) say its first fossils are from here; gao2000 lists crocodile relatives from here too. The Crossref paper cited is on a close relative.",
+   "status": "inferred",
+   "looks": "Fox-like stance, not a crawler: slim body held up on long thin legs, long neck, short tall head with big eyes, neat bony plates over back, belly, tail and even legs. Imagined colour: tan with darker plate edges.",
+   "nearest_drawn": "c-proterochampsa",
+   "does": "Trots over the flats at dusk after beetles and small lizards.",
+   "eats": "Probably insects and small animals",
+   "eaten_by": [
+    "Velociraptor",
+    "Saurornithoides"
+   ],
+   "habitat": "dune-foot",
+   "refs": [
+    "pol2004",
+    "gao2000"
+   ]
+  },
+  {
+   "name": "Deltatheridium",
+   "latin": "Deltatheridium pretrituberculare",
+   "what": "A small, sharp-toothed hunter from the wider family of today’s opossums and kangaroos.",
+   "len_m": 0.15,
+   "len_basis": "about, from a museum card and general references seen in search results",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. A 2003 list of the mammals from each Gobi site, read in full but not in Crossref, marks it at Bayan Zag. The Crossref paper cited describes it from Mongolia.",
+   "status": "documented",
+   "looks": "Weasel-meets-opossum: furry, long pointed face with strong canines, short legs, thin tail, small ears. Fur is inferred from its living relatives. Imagined colour: dark fawn.",
+   "nearest_drawn": "c-zalambdalestes",
+   "does": "Hunts at night round roots and burrows.",
+   "eats": "Insects, lizards and smaller mammals such as Kryptobaatar",
+   "eaten_by": [
+    "Saurornithoides",
+    "Velociraptor",
+    "Estesia"
+   ],
+   "habitat": "dune-foot",
+   "refs": [
+    "rougier1998",
+    "rougier2004"
+   ]
+  },
+  {
+   "name": "A one-clawed dinosaur",
+   "latin": "Mononykinae (kind not named)",
+   "what": "A little, long-legged, feathered dinosaur with one big claw on each hand.",
+   "len_m": 0.7,
+   "len_basis": "about, from relatives; no measurement from here",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000 lists remains of this group from here, without a kind. Shuvuuia itself is from Ukhaa Tolgod.",
+   "status": "documented",
+   "looks": "Tiny ostrich-like runner: very long shins, slim neck, small bird-like head with tiny teeth, long tail, arms very short and strong with one stout claw. Downy feathers are inferred from relatives. Imagined colour: brown and white.",
+   "nearest_drawn": "c-ornithomimid",
+   "does": "Runs over the flats and scratches at insect nests; the scratching is inferred from its arms.",
+   "eats": "Probably insects",
+   "eaten_by": [
+    "Velociraptor",
+    "Saurornithoides"
+   ],
+   "habitat": "dune-foot",
+   "refs": [
+    "gao2000",
+    "chiappe1998"
+   ]
+  },
+  {
+   "name": "A small bird",
+   "latin": "bird, known here from an egg",
+   "what": "A small bird that laid its egg here among the dunes.",
+   "len_m": 0.2,
+   "len_basis": "about, a guess; only an egg is described in the title read",
+   "zone": "air",
+   "lives": null,
+   "lives_why": "One egg was read about by title only, so nothing about flocks.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. The title of a 2002 paper reads ‘An avian egg from the Campanian of Bayn Dzak, Mongolia’.",
+   "status": "documented",
+   "looks": "Sparrow-to-thrush sized with a small toothed or beaked head, short tail, ordinary wings. The body is imagined; only the egg is real. Imagined colour: sandy with a dark eye line.",
+   "nearest_drawn": "c-archaeopteryx",
+   "does": "Flutters from shrub to pool, or sits on the sand. Flying is inferred.",
+   "eats": "Seeds or insects, imagined",
+   "eaten_by": [
+    "Saurornithoides",
+    "Velociraptor",
+    "Estesia"
+   ],
+   "habitat": "pool-flat",
+   "refs": [
+    "grellet2002"
+   ]
+  },
+  {
+   "name": "A turtle",
+   "latin": "turtle (kind not checked)",
+   "what": "A turtle that lived where pools stood between the dunes.",
+   "len_m": 0.35,
+   "len_basis": "about, from relatives; no measurement from here",
+   "zone": "edge",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Bayan Zag (Bayn Dzak) itself, red Djadokhta beds. gao2000 says a variety of turtles was collected from here. I could not confirm their names.",
+   "status": "documented",
+   "looks": "Low to medium dome shell with plain plates, sturdy legs with claws, short tail. A land-walking relative is known from Ukhaa Tolgod, so stout, tortoise-like legs are a fair guess. Imagined colour: dusty brown.",
+   "nearest_drawn": null,
+   "does": "Plods from shade to the pool edge.",
+   "eats": "Plants and scraps, imagined",
+   "eaten_by": [],
+   "habitat": "pool-flat",
+   "refs": [
+    "gao2000",
+    "joyce2005"
+   ]
+  }
+ ],
+ "habitats": [
+  {
+   "id": "still-dune",
+   "name": "Settled dune side",
+   "ground": "Firm reddish sand with limy crust in places, many small burrows.",
+   "plants": "A few low shrubs with roots in the sand.",
+   "who": [
+    "Globaura",
+    "Priscagama",
+    "Kryptobaatar",
+    "Zalambdalestes",
+    "Oviraptor"
+   ],
+   "status": "inferred",
+   "why": "Settled dunes with burrows and limy layers are documented at Ukhaa Tolgod, in the same kind of rock, and root marks are known at Bayan Zag. Burrowing Globaura is from its skull shape.",
+   "refs": [
+    "dingus2008",
+    "loope1998",
+    "naugolnykh2016"
+   ]
+  },
+  {
+   "id": "dune-foot",
+   "name": "Foot of the steep dune face",
+   "ground": "Loose sand and old slumps meeting hard flat ground, shaded in the afternoon.",
+   "plants": "Sparse shrubs.",
+   "who": [
+    "Velociraptor",
+    "Saurornithoides",
+    "Gobiosuchus",
+    "Deltatheridium",
+    "A one-clawed dinosaur",
+    "Estesia"
+   ],
+   "status": "inferred",
+   "why": "Sand slides off dune faces are inferred from the rocks and explain many whole skeletons. Which animals hunted there is imagined.",
+   "refs": [
+    "loope1999",
+    "dingus2008",
+    "fastovsky1997"
+   ]
+  },
+  {
+   "id": "shrub-flat",
+   "name": "Shrubby flat between dunes",
+   "ground": "Hard, reddish-brown silt, mostly bare.",
+   "plants": "Widely spaced, tough, woody shrubs. No grass, no reeds.",
+   "who": [
+    "Protoceratops",
+    "Pinacosaurus",
+    "Gilmoreteius",
+    "Adamisaurus",
+    "Mimeosaurus"
+   ],
+   "status": "inferred",
+   "why": "Old soils with roots are described from Bayan Zag. Plant-eaters must have fed where plants grew; that they chose this spot is imagined.",
+   "refs": [
+    "naugolnykh2016",
+    "dashzeveg2005"
+   ]
+  },
+  {
+   "id": "pool-flat",
+   "name": "Muddy rain pool",
+   "ground": "Brown mud, wet after rain and cracked later.",
+   "plants": "Shrubs a little thicker round the edge.",
+   "who": [
+    "Shamosuchus",
+    "A turtle",
+    "A small bird",
+    "Protoceratops"
+   ],
+   "status": "inferred",
+   "why": "Brown mudstone lenses at Bayan Zag are read as pools between dunes. Turtles and crocodile relatives fit there, but that is inferred.",
+   "refs": [
+    "dashzeveg2005",
+    "dingus2008",
+    "hasegawa2009"
+   ]
+  },
+  {
+   "id": "dry-stream",
+   "name": "Dry stream bed",
+   "ground": "Thin ribbon of coarser sand and pebbles between dunes.",
+   "plants": "Almost none; a shrub or two on the edge.",
+   "who": [
+    "Pinacosaurus",
+    "Velociraptor"
+   ],
+   "status": "inferred",
+   "why": "Stream-laid beds occur among the dune sands. No paper read gives their width, and the animals here are imagined.",
+   "refs": [
+    "dashzeveg2005",
+    "hasegawa2009"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Shuvuuia, Citipati, Khaan, Byronosaurus, Tsaagan and Zangerlia ukhaachelys",
+   "why": "From Ukhaa Tolgod, another basin, perhaps another age."
+  },
+  {
+   "name": "Mahakala",
+   "why": "From Tugrikin Shireh, in younger sands."
+  },
+  {
+   "name": "Phrynosomimus and Slavoia",
+   "why": "Lizards not listed from Bayan Zag in gao2000."
+  },
+  {
+   "name": "Frogs",
+   "why": "A Gobi frog is known, but I could not show one from Bayan Zag."
+  },
+  {
+   "name": "Djadochtatherium, Kamptobaatar, Sloanbaatar, Kennalestes",
+   "why": "All listed from Bayan Zag in a 2003 paper I read, but no paper about them in Crossref was found. Good reserves for small mammals once a reference is found."
+  },
+  {
+   "name": "Isodontosaurus, Telmasaurus, Carusia, Bainguis, Conicodontosaurus",
+   "why": "All listed from here in gao2000; sound reserves, but at this size they would look like the lizards already chosen."
+  },
+  {
+   "name": "Named insects",
+   "why": "Burrows made by small animals are known, but no insect body from here was found."
+  }
+ ],
+ "refs_new": {
+  "xing2023": {
+   "doi": "10.1080/14772019.2023.2281494",
+   "title": "A new polyglyphanodontian lizard with a complete lower temporal bar from the Upper Cretaceous of southern China",
+   "year": 2023,
+   "first_author": "Lida Xing",
+   "journal": "Journal of Systematic Palaeontology"
+  },
+  "pol2004": {
+   "doi": "10.1206/0003-0082(2004)458<0001:angctf>2.0.co;2",
+   "title": "A New Gobiosuchid Crocodyliform Taxon from the Cretaceous of Mongolia",
+   "year": 2004,
+   "first_author": "DIEGO POL",
+   "journal": "American Museum Novitates"
+  },
+  "rougier1998": {
+   "doi": "10.1038/24856",
+   "title": "Implications of Deltatheridium specimens for early marsupial history",
+   "year": 1998,
+   "first_author": "Guillermo W. Rougier",
+   "journal": "Nature"
+  },
+  "rougier2004": {
+   "doi": "10.2992/0145-9058(2004)36[245:nsodcm]2.0.co;2",
+   "title": "NEW SPECIMEN OF DELTATHEROIDES CRETACICUS (METATHERIA, DELTATHEROIDA) FROM THE LATE CRETACEOUS OF MONGOLIA",
+   "year": 2004,
+   "first_author": "GUILLERMO W. ROUGIER",
+   "journal": "Bulletin of Carnegie Museum of Natural History"
+  },
+  "chiappe1998": {
+   "doi": "10.1038/32642",
+   "title": "The skull of a relative of the stem-group bird Mononykus",
+   "year": 1998,
+   "first_author": "Luis M. Chiappe",
+   "journal": "Nature"
+  },
+  "grellet2002": {
+   "doi": "10.1671/0272-4634(2002)022[0719:aaeftc]2.0.co;2",
+   "title": "An avian egg from the Campanian of Bayn Dzak, Mongolia",
+   "year": 2002,
+   "first_author": "Gerald Grellet-Tinner",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "joyce2005": {
+   "doi": "10.1206/0003-0082(2005)481[0001:zunsan]2.0.co;2",
+   "title": "Zangerlia ukhaachelys, New Species, a Nanhsiungchelyid Turtle from the Late Cretaceous of Ukhaa Tolgod, Mongolia",
+   "year": 2005,
+   "first_author": "WALTER G. JOYCE",
+   "journal": "American Museum Novitates"
+  }
+ }
+}

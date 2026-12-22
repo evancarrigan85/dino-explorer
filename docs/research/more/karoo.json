@@ -1,0 +1,463 @@
+{
+ "animals": [
+  {
+   "name": "Pareiasaurus",
+   "latin": "Pareiasaurus serridens",
+   "what": "A wide, heavy plant-eater with knobbly skin and a frill of cheek bumps.",
+   "len_m": 2.5,
+   "len_basis": "about, from a general reference seen only in search results; no measurement read in a paper",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 5 specimens, 4 within 40 km of the scene. Two are from the farm Klipfontein, which also gave Dicynodon, Theriognathus and Diictodon. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Barrel body on four thick, pillar-like legs held partly under it; back slopes a little to a short tail. Short, deep, broad head about 0.4 m long with bony cheek flanges and small knobs; no tusks, no beak, no horns. Small round bony studs along the back. Imagined colour: mud grey-brown with paler belly.",
+   "nearest_drawn": "c-ischigualastia",
+   "does": "Plods between the damp woods and the pond edge, cropping plants low down. The bone study says how much time such animals spent in water is unsettled, so keep it on land or at the edge.",
+   "eats": "Plants, cut with leaf-shaped, many-pointed teeth",
+   "eaten_by": [
+    "Rubidgea"
+   ],
+   "habitat": "pond-edge",
+   "refs": [
+    "brocklehurst2018",
+    "canoville2017",
+    "smithcist2020"
+   ]
+  },
+  {
+   "name": "Oudenodon",
+   "latin": "Oudenodon bainii",
+   "what": "A middle-sized plant-eater with a beak and no tusks at all.",
+   "len_m": 1.2,
+   "len_basis": "about, set equal to the scene’s Dicynodon; no body length found in a source read",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "None is known. It is the commonest animal in the farm table (57 specimens), but they were found one by one. A loose few feeding near each other would be imagined.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 57 specimens, 23 within 40 km of the scene, on nine of the same farms as Dicynodon or Theriognathus (Klipfontein, Matjesfontein, Tafelkop and others). A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Dicynodon-like: big head, horny beak, barrel body, sprawling front legs, straighter back legs, short tail. The difference to draw: smooth bony ridges where tusks would be, and no tusks. Imagined colour: warm brown-grey.",
+   "nearest_drawn": "c-dicynodon",
+   "does": "Crops low plants on the open flats and between the trees.",
+   "eats": "Plants, sliced with a horny beak",
+   "eaten_by": [
+    "Rubidgea",
+    "Aelurognathus"
+   ],
+   "habitat": "fern-flat",
+   "refs": [
+    "brocklehurst2018",
+    "botha2007b",
+    "smithcist2020"
+   ]
+  },
+  {
+   "name": "Pelanomodon",
+   "latin": "Pelanomodon moschops",
+   "what": "A stocky plant-eater with a broad, bumpy face and no tusks.",
+   "len_m": 1.3,
+   "len_basis": "about, from its relatives; no measurement found",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 5 specimens, 2 within 40 km; shares the farms Klipfontein, Blaauwater and Caledon Draai with Dicynodon. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Dicynodont body: barrel trunk, short legs, stub tail. Head broad at the back and narrow at the beak, with thick bosses over the nose and eyes. No tusks. The paper on it was read by title only, so check the face against its figures before drawing. Imagined colour: dark olive-brown.",
+   "nearest_drawn": "c-dicynodon",
+   "does": "Browses the edges of the woods by the river.",
+   "eats": "Plants",
+   "eaten_by": [
+    "Rubidgea",
+    "Aelurognathus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "brocklehurst2018",
+    "kammerer2015"
+   ]
+  },
+  {
+   "name": "Dicynodontoides",
+   "latin": "Dicynodontoides recurvidens",
+   "what": "A beaked plant-eater, slimmer than its neighbours.",
+   "len_m": 0.9,
+   "len_basis": "about; one read paper says it is the only one of its group with a skull over 15 cm",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 3 specimens, all within 40 km; shares the farms Rust and Doornkloof with Dicynodon. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Like a larger, leaner Diictodon: long low head with a narrow beak, small tusks in some, longish body, short strong legs, short tail. Imagined colour: grey-buff with a darker back.",
+   "nearest_drawn": "c-diictodon",
+   "does": "Noses along the raised river banks and scrapes at roots; the digging is inferred from its relatives.",
+   "eats": "Plants, perhaps roots and stems",
+   "eaten_by": [
+    "Rubidgea",
+    "Aelurognathus",
+    "Theriognathus"
+   ],
+   "habitat": "river-bank",
+   "refs": [
+    "brocklehurst2018",
+    "angielczyk2009b",
+    "kammerer2015b"
+   ]
+  },
+  {
+   "name": "Pristerodon",
+   "latin": "Pristerodon mackayi",
+   "what": "A cat-sized plant-eater with a beak and small teeth behind it.",
+   "len_m": 0.4,
+   "len_basis": "about; an old description seen in a search result puts one skull at 87 mm",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 3 specimens, all within 40 km; one is from the farm Africanders Kloof, with Dicynodon, Diictodon, Theriognathus and Procynosuchus. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Small, low, rounded body; short legs; big-eyed head with a short, pointed beak; tiny tusks in some; stub tail. Imagined colour: mottled brown.",
+   "nearest_drawn": "c-diictodon",
+   "does": "Feeds under the ferns and darts for cover.",
+   "eats": "Plants",
+   "eaten_by": [
+    "Theriognathus",
+    "Aelurognathus",
+    "Cyonosaurus"
+   ],
+   "habitat": "fern-flat",
+   "refs": [
+    "brocklehurst2018",
+    "smithcist2020"
+   ]
+  },
+  {
+   "name": "Youngina",
+   "latin": "Youngina capensis",
+   "what": "A slim, quick reptile that looked much like a lizard but was not one.",
+   "len_m": 0.4,
+   "len_basis": "about; five young ones measured 87 to 95 mm from snout to hips in a paper read, and adults were bigger",
+   "zone": "bank",
+   "lives": "flock",
+   "lives_why": "Five young ones were found curled up together, perhaps sharing a den in bad weather. That find is from an older zone in the same basin. No group of adults is known. For ‘flock’ read ‘a few young together’.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 6 specimens, all within 40 km; shares the farms Klipfontein and Doornkloof with Dicynodon. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Lizard-shaped: slim body, long thin tail, long back legs (three-quarters of snout-to-hip length in the young), long toes, narrow pointed head, a row of tiny bony plates down the back. Imagined colour: sandy with dark bars.",
+   "nearest_drawn": "c-hylonomus",
+   "does": "Runs over dry banks and logs after insects, and rests at burrow mouths. A paper read calls it agile and fully land-living.",
+   "eats": "Probably insects and other small animals",
+   "eaten_by": [
+    "Theriognathus",
+    "Procynosuchus",
+    "Cynosaurus"
+   ],
+   "habitat": "river-bank",
+   "refs": [
+    "brocklehurst2018",
+    "evans1987"
+   ]
+  },
+  {
+   "name": "Milleretta",
+   "latin": "Milleretta rubidgei",
+   "what": "A small, stout reptile that hunted insects on the ground.",
+   "len_m": 0.5,
+   "len_basis": "about; general references seen in search results say about 0.6 m, while the 2025 paper’s summary calls it small",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 5 specimens, 4 within 40 km; shares the farms Africanders Kloof, Driefontein and Wilgerbosch with Dicynodon. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Lizard-like but thicker, with broad ribs that make the body look wide and flat; short legs; triangular head. In grown ones small bony lumps cover the face. Imagined colour: dull grey-green.",
+   "nearest_drawn": "c-hylonomus",
+   "does": "Pokes through leaf litter under the trees.",
+   "eats": "Probably insects",
+   "eaten_by": [
+    "Theriognathus",
+    "Procynosuchus",
+    "Cyonosaurus"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "brocklehurst2018",
+    "jenkins2025"
+   ]
+  },
+  {
+   "name": "A big flat-headed amphibian",
+   "latin": "Rhinesuchidae (family; kind not named)",
+   "what": "A big water hunter with a flat, wide head, shaped a bit like a crocodile.",
+   "len_m": 1.9,
+   "len_basis": "about; body prints left on a late Permian shore elsewhere in the basin fit an animal about 1.9 m long",
+   "zone": "water",
+   "lives": "alone",
+   "lives_why": "No evidence of groups here. A shore surface elsewhere has seven body prints of this kind of animal; how many animals made them was not in the summary read.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): 6 specimens of the family, all within 40 km; shares the farms Klipfontein, Matjesfontein, Blaauwater and Wilgerbosch with Dicynodon. The family is sure, the exact kind is not. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Salamander-crocodile look: broad, flat, rounded-triangle head with eyes on top, long low body, short weak legs, long tail flattened side to side. Moist skin, no big scales. Imagined colour: olive-brown blotches.",
+   "nearest_drawn": "c-dendrerpeton",
+   "does": "Lies still in the shallows or swims with slow waves of its tail, as the prints elsewhere show.",
+   "eats": "Fish and other water animals; perhaps small animals at the edge",
+   "eaten_by": [],
+   "habitat": "pond-edge",
+   "refs": [
+    "brocklehurst2018",
+    "groenewald2023",
+    "marsicano2017"
+   ]
+  },
+  {
+   "name": "Cyonosaurus",
+   "latin": "Cyonosaurus longiceps",
+   "what": "A small sabre-tooth with a long snout, cousin of the giant Rubidgea.",
+   "len_m": 1.1,
+   "len_basis": "about; a paper read calls it small and long-snouted, and gives no length that I found",
+   "zone": "bank",
+   "lives": "alone",
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "benoit2024 (read in part) says it ranged from the base of the Cistecephalus zone to the top of the Dicynodon–Theriognathus subzone, which is the scene’s slice. Not tied to a farm near the scene.",
+   "status": "documented",
+   "looks": "Aelurognathus shrunk and drawn out: slim dog-like body, longer legs than a dicynodont, long low narrow snout with thin sabre canines, longish tail. Skin bare or sparsely haired is unknown. Imagined colour: tawny with a dark back.",
+   "nearest_drawn": "c-aelurognathus",
+   "does": "Trots along the wood edge after small prey and keeps clear of Rubidgea.",
+   "eats": "Small animals such as Pristerodon and Diictodon",
+   "eaten_by": [
+    "Rubidgea"
+   ],
+   "habitat": "river-wood",
+   "refs": [
+    "benoit2024",
+    "kammerer2023"
+   ]
+  },
+  {
+   "name": "Cynosaurus",
+   "latin": "Cynosaurus suppostus",
+   "what": "A small, sharp-toothed hunter from the family that led to mammals.",
+   "len_m": 0.5,
+   "len_basis": "about, from relatives such as the scene’s Procynosuchus; no measurement found",
+   "zone": "bank",
+   "lives": null,
+   "lives_why": "No evidence about groups is known. Draw one.",
+   "same_place": "Farm table published with brocklehurst2018 (its Zenodo supplement for the Daptocephalus zone, read row by row): only 2 specimens, both within 40 km: one from Klipfontein (with Dicynodon and Theriognathus), one from Kruygers Baaken (with Rubidgea). The second farm also has upper-subzone animals, so the first is the good one. A farm can expose many metres of rock, so this is same place and zone, not proof of the same day.",
+   "status": "documented",
+   "looks": "Like Procynosuchus but with a shorter, broader, stronger face and cheeks. Low body, legs partly sprawled, slim tail. Fur is not known; a thin coat would be imagined. Imagined colour: dark brown.",
+   "nearest_drawn": "c-procynosuchus",
+   "does": "Hunts small animals and insects near burrow banks.",
+   "eats": "Small animals and insects",
+   "eaten_by": [
+    "Rubidgea",
+    "Aelurognathus"
+   ],
+   "habitat": "river-bank",
+   "refs": [
+    "brocklehurst2018",
+    "norton2021"
+   ]
+  }
+ ],
+ "habitats": [
+  {
+   "id": "river-wood",
+   "name": "Riverside wood",
+   "ground": "Damp, dark mud with leaf litter; low raised banks.",
+   "plants": "Glossopteris trees in bands along the river and old bends; ferns and horsetails below.",
+   "who": [
+    "Pelanomodon",
+    "Milleretta",
+    "Cyonosaurus",
+    "Aelurognathus",
+    "Rubidgea",
+    "Daptocephalus"
+   ],
+   "status": "inferred",
+   "why": "A riverside Glossopteris woodland of about this age is documented at Clouston Farm, in KwaZulu-Natal, not here. Insect-chewed leaves are common there. Which animals stood under the trees is imagined.",
+   "refs": [
+    "prevec2009",
+    "mcloughlin2021"
+   ]
+  },
+  {
+   "id": "pond-edge",
+   "name": "Shallow pond and its muddy rim",
+   "ground": "Olive-grey mud, soft, with still water a few feet deep at most.",
+   "plants": "Horsetails in the shallows; drifting Glossopteris leaves.",
+   "who": [
+    "A big flat-headed amphibian",
+    "Pareiasaurus",
+    "Daptocephalus"
+   ],
+   "status": "inferred",
+   "why": "Shallow lake beds are documented in this lower part of the zone. The horsetails are from Clouston Farm. The amphibian must have needed water; Pareiasaurus here is imagined.",
+   "refs": [
+    "viglietti2020",
+    "viglietti2018",
+    "prevec2009"
+   ]
+  },
+  {
+   "id": "river-bank",
+   "name": "Raised, drier river bank",
+   "ground": "Pale, crumbly silt, firm enough to dig in.",
+   "plants": "Few plants; low ferns and roots.",
+   "who": [
+    "Diictodon",
+    "Youngina",
+    "Cynosaurus",
+    "Dicynodontoides",
+    "Procynosuchus",
+    "Theriognathus"
+   ],
+   "status": "inferred",
+   "why": "Diictodon’s corkscrew burrows, some with skeletons inside, are documented in flood-plain rocks of this basin, but lower down. A Youngina den is also from lower down. The rest is imagined.",
+   "refs": [
+    "smith1987",
+    "gastaldo2020b"
+   ]
+  },
+  {
+   "id": "fern-flat",
+   "name": "Open flood plain",
+   "ground": "Brown mud, damp in the wet months and cracked in dry ones.",
+   "plants": "Low ferns and seedling Glossopteris with bare ground between. No grass existed.",
+   "who": [
+    "Oudenodon",
+    "Pristerodon",
+    "Dicynodon",
+    "Rubidgea"
+   ],
+   "status": "inferred",
+   "why": "A wide flood plain between rivers is documented. How bare or green it was here is not known, and placing the animals on it is imagined.",
+   "refs": [
+    "viglietti2017",
+    "smith1995",
+    "gastaldo2020b"
+   ]
+  },
+  {
+   "id": "sand-bend",
+   "name": "Sandy inner bend and cut-off channel",
+   "ground": "Pale sand sloping to slow water; a curved pond where the river once ran.",
+   "plants": "Horsetails on the wet side, little on the sand.",
+   "who": [
+    "Dicynodon",
+    "Theriognathus",
+    "A big flat-headed amphibian"
+   ],
+   "status": "inferred",
+   "why": "Winding rivers and cut-off bends are documented for the late Permian here. The animals’ use of them is imagined.",
+   "refs": [
+    "smith1995",
+    "gastaldo2005"
+   ]
+  }
+ ],
+ "leave_out": [
+  {
+   "name": "Lystrosaurus and Moschorhinus",
+   "why": "They mark the upper part of the zone, after this scene."
+  },
+  {
+   "name": "Cistecephalus, Rhachiocephalus, Endothiodon",
+   "why": "They belong to the older Cistecephalus zone or below."
+  },
+  {
+   "name": "Aulacephalodon",
+   "why": "Two specimens in the farm table come from farms with Dicynodon, but it is mainly an older-zone animal. Possible, not needed."
+  },
+  {
+   "name": "Dinanomodon",
+   "why": "In the farm table (5 specimens) on farms with Dicynodon. Good reserve if another big tusked plant-eater is wanted; it would look much like Daptocephalus."
+  },
+  {
+   "name": "Owenetta",
+   "why": "Only one specimen near the scene, on a farm that spans the zone."
+  },
+  {
+   "name": "Ictidosuchoides, Nanictosaurus, Emydorhinus, Emydops",
+   "why": "All have specimens on farms near the scene; sound reserves for small animals, left out to keep ten."
+  },
+  {
+   "name": "Cradognathus",
+   "why": "A 2025 paper, read in part, puts it in the upper subzone."
+  },
+  {
+   "name": "Vetusodon",
+   "why": "Known from this zone, but I could not confirm the lower subzone."
+  },
+  {
+   "name": "Named insects",
+   "why": "The late Permian insects from Wapadsberg Pass are close to the extinction, too late. At Clouston Farm the evidence read is chewed leaves, in KwaZulu-Natal."
+  }
+ ],
+ "refs_new": {
+  "brocklehurst2018": {
+   "doi": "10.1111/2041-210x.13007",
+   "title": "Accounting for differences in species frequency distributions when calculating beta diversity in the fossil record",
+   "year": 2018,
+   "first_author": "Neil Brocklehurst",
+   "journal": "Methods in Ecology and Evolution"
+  },
+  "botha2007b": {
+   "doi": "10.1111/j.1475-4983.2007.00697.x",
+   "title": "AN INTEGRATIVE APPROACH TO DISTINGUISHING THE LATE PERMIAN DICYNODONT SPECIES OUDENODON BAINII AND TROPIDOSTOMA MICROTREMA (THERAPSIDA: ANOMODONTIA)",
+   "year": 2007,
+   "first_author": "J. BOTHA",
+   "journal": "Palaeontology"
+  },
+  "kammerer2015": {
+   "doi": "10.1080/02724634.2015.1030408",
+   "title": "Redescription of the geikiid Pelanomodon(Therapsida, Dicynodontia), with a reconsideration of ‘Propelanomodon’",
+   "year": 2016,
+   "first_author": "Christian F. Kammerer",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "angielczyk2009b": {
+   "doi": "10.1671/039.029.0427",
+   "title": "Taxonomic revision and new observations on the postcranial skeleton, biogeography, and biostratigraphy of the dicynodont genus Dicynodontoides , the senior subjective synonym of Kingoria (Therapsida, Anomodontia)",
+   "year": 2009,
+   "first_author": "Kenneth D. Angielczyk",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "kammerer2015b": {
+   "doi": "10.5194/fr-18-43-2015",
+   "title": "Redescription of Digalodon rubidgei, an emydopoid dicynodont (Therapsida, Anomodontia) from the Late Permian of South Africa",
+   "year": 2015,
+   "first_author": "C. F. Kammerer",
+   "journal": "Fossil Record"
+  },
+  "evans1987": {
+   "doi": "10.1127/njgpm/1987/1987/193",
+   "title": "The braincase of Youngina capensis (Reptilia: Diapsida; Permian)",
+   "year": 1987,
+   "first_author": "Susan E. Evans",
+   "journal": "Neues Jahrbuch für Geologie und Paläontologie - Monatshefte"
+  },
+  "jenkins2025": {
+   "doi": "10.1093/zoolinnean/zlaf004",
+   "title": "New information on the anatomically derived millerettid Milleretta rubidgei from the latest Permian based on µCT data",
+   "year": 2025,
+   "first_author": "Xavier A Jenkins",
+   "journal": "Zoological Journal of the Linnean Society"
+  },
+  "benoit2024": {
+   "doi": "10.1016/j.palaeo.2024.112044",
+   "title": "Did gorgonopsians survive the end-Permian “Great Dying”? A re-appraisal of three gorgonopsian specimens (Therapsida, Theriodontia) reported from the Triassic Lystrosaurus declivis Assemblage Zone, Karoo Basin, South Africa",
+   "year": 2024,
+   "first_author": "Julien Benoit",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology"
+  },
+  "norton2021": {
+   "doi": "10.1080/02724634.2021.2001650",
+   "title": "Tooth replacement in the non-mammalian cynodont Cynosaurus suppostus (Therapsida) from the late Permian of South Africa",
+   "year": 2021,
+   "first_author": "Luke A. Norton",
+   "journal": "Journal of Vertebrate Paleontology"
+  },
+  "mcloughlin2021": {
+   "doi": "10.54991/jop.2021.11",
+   "title": "Arthropod Interactions With The Permian Glossopteris Flora",
+   "year": 2021,
+   "first_author": "Stephen Mcloughlin",
+   "journal": "The Palaeobotanist"
+  }
+ }
+}
