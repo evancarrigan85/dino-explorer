@@ -1,0 +1,176 @@
+{
+ "id": "messel",
+ "name": "Messel",
+ "where": "Near Darmstadt, Germany",
+ "at": [
+  49.92,
+  8.76
+ ],
+ "t": 48,
+ "from": 48.3,
+ "to": 47,
+ "when": "about 48 million years ago",
+ "blurb": "A deep, still lake in the crater of an old volcano, with warm forest all round. Its mud kept bats, birds, tiny horses and even their last meals.",
+ "setting": "A round crater lake in warm, leafy forest. The top of the water was full of life. The deep water was deadly.",
+ "rock": "Black mudstone, called oil shale, laid down in thin yearly layers on the lake floor.",
+ "plants": "A warm, close-to-tropical forest of many kinds of plant. Experts say it was not a tropical rainforest.",
+ "know": "One snake holds a lizard, and the lizard holds an insect. A bird has a stomach full of pollen. Turtles sank in pairs.",
+ "debate": "Why did so many animals end up in the lake? Fish may have grabbed bats that were already drowning. And how close is Ida to our own branch of the family tree? Experts disagree.",
+ "cast": [
+  {
+   "name": "Pumiliornis",
+   "zone": "air",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 0.08,
+   "sz": {
+    "k": "about",
+    "a": 0.08
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://www.nationalgeographic.com/animals/article/140527-fossil-first-earliest-bird-pollinator",
+    "text": "National Geographic’s figure, about 8 cm long"
+   },
+   "note": "a tiny bird that visited flowers"
+  },
+  {
+   "name": "Palaeochiropteryx",
+   "zone": "air",
+   "lives_why": "Many are found, but not shown to have flown together.",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small bat; many have been found here",
+   "needs_size": true,
+   "outline": "Icaronycteris"
+  },
+  {
+   "name": "Darwinius (“Ida”)",
+   "zone": "bank",
+   "lives_why": "One skeleton is described, so she is drawn alone.",
+   "len": 0.58,
+   "sz": {
+    "k": "about",
+    "a": 0.58
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.amnh.org/exhibitions/extreme-mammals/meet-your-relatives/darwinius-masillae",
+    "text": "the American Museum of Natural History’s figure for the one skeleton, tail included; she was not fully grown"
+   },
+   "note": "a young primate, a distant cousin of lemurs, monkeys and us",
+   "outline": "Darwinius (“Ida”)"
+  },
+  {
+   "name": "Geiseltaliellus",
+   "zone": "bank",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a lizard thought to have lived in trees",
+   "needs_size": true
+  },
+  {
+   "name": "Eoconstrictor",
+   "zone": "bank",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 1.0,
+   "sz": {
+    "k": "range",
+    "a": 1,
+    "b": 2
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://reptilesmagazine.com/researchers-discover-48-million-year-old-snake-that-had-eaten-a-lizard-that-had-eaten-a-bug/",
+    "text": "about 1 m for the young snake with the meal; grown ones over 2 m. Drawn as the young one"
+   },
+   "note": "an early relative of boas",
+   "outline": "Titanoboa"
+  },
+  {
+   "name": "Eurohippus",
+   "zone": "bank",
+   "lives_why": "No herd has been shown here. A mare with her unborn foal is one animal in the drawing.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.3,
+    "m": "at the shoulder"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "franzen2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622040",
+    "text": "the pregnant mare; the paper’s picture caption gives about 30 cm at the shoulder. The drawn body length is our estimate"
+   },
+   "note": "a tiny early horse",
+   "outline": "Eurohippus"
+  },
+  {
+   "name": "Allaeochelys",
+   "zone": "water",
+   "lives_why": "Shown by fossils: male and female pairs preserved together.",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://www.nbcnews.com/id/wbna47884202",
+    "text": "NBC News, on the 2012 study: about 20 cm long"
+   },
+   "note": "a turtle related to today’s pig-nosed turtle"
+  },
+  {
+   "name": "Atractosteus (a gar)",
+   "zone": "water",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.19,
+    "m": "without the tail fin"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "vullo2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371436/",
+    "text": "one nearly grown gar, 188 mm without its tail fin; bigger ones are not ruled out"
+   },
+   "note": "a long, armoured fish; gars still live in America"
+  },
+  {
+   "name": "Cyclurus (a bowfin)",
+   "zone": "water",
+   "lives_why": "No fossil read shows a group, so it is drawn alone.",
+   "len": 0.25,
+   "sz": {
+    "k": "ormore",
+    "a": 0.18,
+    "m": "without the tail fin"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "vullo2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371436/",
+    "text": "the fish studied were each more than 180 mm without the tail fin"
+   },
+   "note": "a hunting fish; one kind of bowfin still lives in America"
+  }
+ ]
+}

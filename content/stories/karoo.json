@@ -1,0 +1,187 @@
+{
+ "site": "karoo",
+ "about": "The Karoo before the great dying as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 255.2,
+ "to": 253,
+ "lead": [
+  {
+   "name": "Diictodon",
+   "did": "Dug burrows shaped like a corkscrew",
+   "status": "documented",
+   "refs": [
+    "smith1987",
+    "smith2021",
+    "viglietti2020"
+   ],
+   "why": "Whole skeletons lay in the end rooms and spirals of three sand-filled burrows. Marks on the walls look like scratches from its claws and beak. Those burrows are from the Karoo, but older than this scene."
+  },
+  {
+   "name": "Rubidgea",
+   "did": "The top hunter on this plain",
+   "status": "inferred",
+   "refs": [
+    "kammerer2016",
+    "kammerer2023"
+   ],
+   "why": "It belongs to the group with the largest gorgonopsians in Africa, and was found in the lower part of this zone. A 2023 study shows it was gone before the great dying, and another giant took its place. Its role is worked out from size and teeth."
+  },
+  {
+   "name": "Daptocephalus",
+   "did": "Was mixed up with Dicynodon for years",
+   "status": "documented",
+   "refs": [
+    "viglietti2020",
+    "kammerer2011"
+   ],
+   "why": "A review of the fossils brought its name back as a separate animal and named this rock zone after it."
+  },
+  {
+   "name": "Aelurognathus",
+   "did": "Probably ate from dead animals too",
+   "status": "inferred",
+   "refs": [
+    "fordyce2012",
+    "kammerer2023"
+   ],
+   "why": "A broken tooth beside a chewed plant-eater’s skeleton, in older Karoo rock, best matches this hunter. It is also known from the lower part of this zone."
+  },
+  {
+   "name": "Theriognathus",
+   "did": "One of the commonest of its kind",
+   "status": "documented",
+   "refs": [
+    "huttenlocker2015",
+    "viglietti2020"
+   ],
+   "why": "A study of all the known skulls found one kind, not five. It was among the most abundant of its group in southern Africa. It is one of the two animals that name the lower part of this zone."
+  }
+ ],
+ "web": {
+  "title": "The Karoo river plain",
+  "where": "South Africa, about 254 million years ago",
+  "also": {
+   "Insects": "Many kinds, not one.",
+   "A big dicynodont, already dead": "A meal, not a kind of animal."
+  },
+  "note": "One link has a tooth and bite holes behind it, from slightly older Karoo rock. The rest are worked out from teeth and beaks.",
+  "refs": [
+   "fordyce2012",
+   "kemp1979",
+   "rabe2024"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants",
+    "🌿",
+    0
+   ],
+   "ins": [
+    "Insects",
+    "🪲",
+    1
+   ],
+   "dii": [
+    "Diictodon",
+    "🦫",
+    1,
+    "Diictodon"
+   ],
+   "dic": [
+    "Dicynodon",
+    "🐗",
+    1,
+    "Dicynodon"
+   ],
+   "dap": [
+    "Daptocephalus",
+    "🐗",
+    1,
+    "Daptocephalus"
+   ],
+   "dead": [
+    "A big dicynodont, already dead",
+    "🦴",
+    1
+   ],
+   "pro": [
+    "Procynosuchus",
+    "🦦",
+    2,
+    "Procynosuchus"
+   ],
+   "ael": [
+    "Aelurognathus",
+    "🐾",
+    3,
+    "Aelurognathus"
+   ],
+   "x3": [
+    "Rubidgea",
+    "🐾",
+    3
+   ],
+   "x5": [
+    "Theriognathus",
+    "🐾",
+    2
+   ]
+  },
+  "links": [
+   [
+    "dead",
+    "ael",
+    "proof",
+    "A broken tooth and bite holes lay with the skeleton. The tooth matches this hunter best. The find is from older Karoo rock."
+   ],
+   [
+    "pla",
+    "dii",
+    "likely",
+    "Beaked dicynodonts are read as plant-eaters. Its skull changed as it grew to handle tougher plants."
+   ],
+   [
+    "pla",
+    "dic",
+    "likely",
+    "Its whole family is read as plant-eating."
+   ],
+   [
+    "pla",
+    "dap",
+    "likely",
+    "Its whole family is read as plant-eating."
+   ],
+   [
+    "ins",
+    "pro",
+    "likely",
+    "Its teeth suit an insect diet."
+   ]
+  ]
+ },
+ "short": "The Karoo",
+ "say": "In South Africa, 254 million years ago, mist lay over a cold river plain. There were no dinosaurs yet. Little Diictodon dug spiral burrows with a room at the bottom, while sabre-toothed Rubidgea walked above. Many of these animals belong to the wider family that led to mammals, and to you. The worst extinction of all was still ahead.",
+ "rests": [
+  "plain",
+  "event-fog",
+  "burrows",
+  "our-family",
+  "before"
+ ],
+ "tie": {
+  "say": "These odd beasts are nearer to you than any dinosaur is.",
+  "how": "Mammals grew out of one branch of this family. Their skulls show the first steps.",
+  "status": "documented",
+  "refs": [
+   "kemp1980",
+   "huttenlocker2015"
+  ]
+ },
+ "heads": {
+  "land": "On the river plain"
+ },
+ "ground": {
+  "from": "gondwana",
+  "say": "Back then South Africa was deep inside a great southern land called Gondwana."
+ }
+}

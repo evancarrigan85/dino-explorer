@@ -13,8 +13,8 @@
    "len_m": 0.45,
    "zone": "bank",
    "home": [
-    -7,
-    -3
+    -4.0,
+    -2.1
    ],
    "start": 0.1,
    "says": "A feathered dinosaur the size of a crow, on the way to being a bird.",
@@ -26,8 +26,8 @@
    "len_m": 0.9,
    "zone": "bank",
    "home": [
-    -8,
-    -15
+    -4.7,
+    -10.5
    ],
    "start": 0.3,
    "says": "A quick little dinosaur. One was found with a lizard inside it.",
@@ -39,8 +39,8 @@
    "len_m": 0.5,
    "zone": "air",
    "home": [
-    -4,
-    12
+    -1.9,
+    8.4
    ],
    "start": 0.3,
    "says": "A flying reptile with a short tail. Many found here were young.",
@@ -56,8 +56,8 @@
    "len_m": 1.0,
    "zone": "air",
    "home": [
-    8,
-    2
+    6.5,
+    1.4
    ],
    "start": 0.05,
    "says": "A long-tailed flying reptile that ate fish. One had a small fish in its throat.",
@@ -75,8 +75,8 @@
    "len_m": 0.6,
    "zone": "water",
    "home": [
-    11,
-    -6
+    8.6,
+    -4.2
    ],
    "start": 0.2,
    "says": "A long, armoured fish with a pointed snout. It hunted smaller fish.",
@@ -94,8 +94,8 @@
    "len_m": 0.08,
    "zone": "water",
    "home": [
-    11,
-    8
+    8.6,
+    5.6
    ],
    "start": 0.2,
    "says": "A tiny fish, found in crowds.",
@@ -114,8 +114,8 @@
    "len_m": 0.25,
    "zone": "water",
    "home": [
-    13,
-    -18
+    10.0,
+    -12.6
    ],
    "start": 0.6,
    "says": "A common fish. Some choked on floating belemnites, squid-like animals with a hard point.",
@@ -133,8 +133,8 @@
    "len_m": 0.13,
    "zone": "water",
    "home": [
-    8,
-    -13
+    6.5,
+    -9.1
    ],
    "start": 0.2,
    "says": "A horseshoe crab. One left a trail 9.7 m long and lies at its end.",
@@ -154,8 +154,8 @@
    "len_m": 0.12,
    "zone": "water",
    "home": [
-    6,
-    6
+    5.1,
+    4.2
    ],
    "start": 0.2,
    "says": "An ammonite. After it died its empty shell drifted and drew a line in the mud.",
@@ -174,8 +174,8 @@
    "len_m": 0.3,
    "zone": "water",
    "home": [
-    14,
-    16
+    10.7,
+    11.2
    ],
    "start": 0.2,
    "says": "A big jellyfish. The mud kept its shape.",
@@ -230,10 +230,10 @@
   "h": 260
  },
  "open": {
-  "x": 1,
+  "x": 3,
   "y": 0,
-  "across_m": 60,
-  "wide_m": 29
+  "across_m": 40,
+  "wide_m": 18
  },
  "turn_deg": 0,
  "light": {

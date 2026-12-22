@@ -1,0 +1,508 @@
+{
+ "id": "karoo",
+ "site": "karoo",
+ "name": "The Karoo before the great dying",
+ "where": "Eastern Cape, South Africa",
+ "when": "about 254 million years ago",
+ "t": 254,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Diictodon",
+   "plan": "beast",
+   "len_m": 0.45,
+   "zone": "bank",
+   "home": [
+    -3.4,
+    -8.2
+   ],
+   "start": 0.2,
+   "says": "A small plant-eater with a beak. It dug corkscrew burrows.",
+   "tone": "#8a7450",
+   "n": 4,
+   "lives": "pair",
+   "from": "burrows"
+  },
+  {
+   "name": "Dicynodon",
+   "plan": "beast",
+   "len_m": 1.2,
+   "zone": "bank",
+   "home": [
+    -0.1,
+    2.6
+   ],
+   "start": 0.3,
+   "says": "A plant-eater with a beak and two tusks. This part of the rock is named after it.",
+   "tone": "#75644a"
+  },
+  {
+   "name": "Daptocephalus",
+   "plan": "beast",
+   "len_m": 2.0,
+   "zone": "bank",
+   "home": [
+    -4.0,
+    -2.8
+   ],
+   "start": 0.1,
+   "says": "A big plant-eater with a beak. The whole rock zone is named after it.",
+   "tone": "#5e5344",
+   "n": 2
+  },
+  {
+   "name": "Rubidgea",
+   "plan": "beast",
+   "len_m": 2.7,
+   "zone": "bank",
+   "home": [
+    1.3,
+    -6.1
+   ],
+   "start": 0.6,
+   "says": "A sabre-toothed hunter from the wider family that mammals belong to. The biggest hunter here.",
+   "tone": "#6d4a34"
+  },
+  {
+   "name": "Aelurognathus",
+   "plan": "beast",
+   "len_m": 1.8,
+   "zone": "bank",
+   "home": [
+    -9.2,
+    -6.1
+   ],
+   "start": 0.4,
+   "says": "A smaller sabre-toothed hunter. A new skeleton shows its legs, feet and long tail.",
+   "tone": "#8a6440"
+  },
+  {
+   "name": "Theriognathus",
+   "plan": "beast",
+   "len_m": 1.0,
+   "zone": "bank",
+   "home": [
+    -6.1,
+    5.9
+   ],
+   "start": 0.7,
+   "says": "A sharp-toothed hunter. Its skulls run from finger-long to as long as your forearm.",
+   "tone": "#6b5b46"
+  },
+  {
+   "name": "Procynosuchus",
+   "plan": "beast",
+   "len_m": 0.6,
+   "zone": "bank",
+   "home": [
+    -5.9,
+    -2.4
+   ],
+   "start": 0.3,
+   "says": "A small, low-slung animal from the group that mammals come from. It was a good swimmer.",
+   "tone": "#4e4438"
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "forest",
+ "green": 0.75,
+ "pal": {
+  "sand": "#8f8a72",
+  "sand1": "#827d68",
+  "sand2": "#aea689",
+  "sand3": "#6a685a",
+  "wet": "#4e4e48",
+  "deep": "#33474a",
+  "water2": "#4a605c",
+  "shallow": "#6e7a6c",
+  "shoal": "#928f78",
+  "green": "#4f5f3c",
+  "green2": "#8c8f58",
+  "pine": "#5a5a30",
+  "pine2": "#8a7c3c",
+  "pine3": "#bca55a"
+ },
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": -3,
+  "y": -3,
+  "across_m": 26,
+  "wide_m": 11.5
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-east",
+  "shadow": 1.6
+ },
+ "ground": [
+  {
+   "id": "river",
+   "from": "rivers",
+   "says": "A winding river, with sand on the inside of each bend.",
+   "look": "a slow, winding, grey-green river",
+   "centreline": [
+    [
+     -60,
+     -210
+    ],
+    [
+     -20,
+     -120
+    ],
+    [
+     -34,
+     -70
+    ],
+    [
+     4,
+     -44
+    ],
+    [
+     24,
+     -24
+    ],
+    [
+     13,
+     -4
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     34,
+     40
+    ],
+    [
+     16,
+     80
+    ],
+    [
+     40,
+     210
+    ]
+   ],
+   "width_m": [
+    12,
+    12,
+    13,
+    12,
+    13,
+    11,
+    12,
+    13,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "pointbar",
+   "from": "rivers",
+   "says": "A bar of clean sand on the inside of the bend.",
+   "look": "pale sand",
+   "surface": "sandy",
+   "outline": [
+    [
+     3,
+     -14
+    ],
+    [
+     9,
+     -13
+    ],
+    [
+     8.4,
+     2
+    ],
+    [
+     9.6,
+     12
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     2.4,
+     -2
+    ]
+   ]
+  },
+  {
+   "id": "pond",
+   "from": "lakes",
+   "says": "A shallow pond, left behind when the river moved.",
+   "look": "a still pond, curved like an old bend",
+   "pool": true,
+   "outline": [
+    [
+     -15,
+     2
+    ],
+    [
+     -10,
+     -1.6
+    ],
+    [
+     -5,
+     1.4
+    ],
+    [
+     -3,
+     7
+    ],
+    [
+     -6,
+     9.6
+    ],
+    [
+     -8.4,
+     5.4
+    ],
+    [
+     -12,
+     5
+    ],
+    [
+     -14,
+     8
+    ],
+    [
+     -17,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "mud",
+   "from": "ground",
+   "says": "Dark, wet mud.",
+   "look": "soft dark ground with small pools",
+   "surface": "marsh",
+   "outline": [
+    [
+     -20,
+     -1
+    ],
+    [
+     -10,
+     -5
+    ],
+    [
+     -2,
+     -1
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     -5,
+     13
+    ],
+    [
+     -15,
+     12
+    ],
+    [
+     -21,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "banks",
+   "from": "ground",
+   "says": "Drier ground, a little higher.",
+   "look": "low swells",
+   "hills": [
+    [
+     -4,
+     -13,
+     12,
+     1.8
+    ],
+    [
+     -24,
+     20,
+     18,
+     2.6
+    ],
+    [
+     -22,
+     -18,
+     16,
+     2.4
+    ],
+    [
+     4,
+     24,
+     12,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "doors",
+   "from": "burrows",
+   "says": "A burrow door. Inside, a tunnel winds down like a corkscrew.",
+   "look": "small dark holes with fresh earth",
+   "burrows": [
+    [
+     -3.4,
+     -10.4,
+     0.42,
+     190
+    ],
+    [
+     -6.2,
+     -12.2,
+     0.38,
+     160
+    ],
+    [
+     -1,
+     -12.6,
+     0.4,
+     230
+    ],
+    [
+     -4.8,
+     -15,
+     0.36,
+     200
+    ],
+    [
+     1.4,
+     -9.4,
+     0.34,
+     220
+    ]
+   ]
+  },
+  {
+   "id": "glossopteris",
+   "from": "woods",
+   "says": "Glossopteris trees, with tongue-shaped leaves.",
+   "look": "loose stands of small, golden-green trees",
+   "form": "broadleaf",
+   "tall_m": 8,
+   "crown_m": 5.6,
+   "scatter": {
+    "gap_m": 7.4,
+    "keep": 0.52,
+    "shore_m": [
+     1.5,
+     26
+    ],
+    "clear": [
+     [
+      -3,
+      -11,
+      7
+     ],
+     [
+      -9,
+      3,
+      8
+     ],
+     [
+      4,
+      -2,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "log",
+   "from": "woods",
+   "says": "A fallen trunk.",
+   "look": "a mossy log",
+   "at": [
+    [
+     -10.6,
+     -6.4,
+     4.6,
+     0.4,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "dinosaur",
+  "flower",
+  "palm",
+  "bird",
+  "grass",
+  "volcano",
+  "people",
+  "glacier"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "Diictodon keep near their burrow doors",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": -4,
+  "y": -3,
+  "wide_m": 22
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "A cold, still morning. Mist over the pond.",
+   "from": "event-fog",
+   "sun": 0.12,
+   "mist": 0.95,
+   "wind": 0.04
+  },
+  {
+   "at": 40,
+   "say": "The sun climbs and the mist thins.",
+   "from": "light",
+   "sun": 0.6,
+   "mist": 0.3,
+   "wind": 0.15
+  },
+  {
+   "at": 74,
+   "say": "A dry wind. In dry years the ponds shrank.",
+   "from": "event-dry",
+   "sun": 1,
+   "wind": 0.7,
+   "dust": 0.25
+  },
+  {
+   "at": 104,
+   "say": "Heavy rain. The river spreads mud over the plain.",
+   "from": "event-flood",
+   "sun": 0.7,
+   "wind": 0.6,
+   "cloud": 0.95,
+   "rain": 1,
+   "flood": 1
+  },
+  {
+   "at": 138,
+   "say": "Quiet again, with new mud on the ground.",
+   "from": "light",
+   "sun": 0.2,
+   "wind": 0.08,
+   "cloud": 0.2,
+   "flood": 0.3,
+   "mist": 0.3
+  }
+ ]
+}

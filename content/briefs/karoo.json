@@ -1,0 +1,305 @@
+{
+ "id": "karoo",
+ "site": "karoo",
+ "title": "The Karoo before the great dying",
+ "current_as_of": "2026-12-21",
+ "summary": "A wet river plain in what is now the Eastern Cape, South Africa, about 254 million years ago: Glossopteris woods, ponds, corkscrew burrows and sabre-toothed hunters, about two million years before the end-Permian extinction.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "A dry, open land of flat-topped hills, where bones weather out of the mudstone.",
+    "status": "inferred",
+    "why": "The fossils come from the bare mudstones of the Karoo. The view of today’s land is general knowledge, not from a paper read.",
+    "refs": [
+     "viglietti2020"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 254 million years ago, near the end of the Permian.",
+    "status": "documented",
+    "why": "This is the lower part of a rock zone called the Daptocephalus Assemblage Zone, put at about 255.2 to 253 million years. An ash bed in its upper part is dated to about 253.5 million.",
+    "refs": [
+     "viglietti2020",
+     "gastaldo2020a",
+     "kammerer2023"
+    ]
+   },
+   {
+    "id": "gondwana",
+    "says": "South Africa was deep inside a great southern land called Gondwana.",
+    "status": "documented",
+    "why": "Studies of the Karoo rocks and plants place them in Gondwana.",
+    "refs": [
+     "smithcist2020",
+     "prevec2009"
+    ]
+   },
+   {
+    "id": "before",
+    "says": "The worst extinction ever was still about two million years away.",
+    "status": "documented",
+    "why": "In the sea it began about 251.9 million years ago. On land here it was drawn out over about a million years.",
+    "refs": [
+     "gastaldo2020a",
+     "viglietti2021"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "plain",
+    "says": "A huge, flat river plain.",
+    "status": "documented",
+    "why": "The rocks are river and flood deposits spread across the whole Karoo Basin.",
+    "refs": [
+     "viglietti2017",
+     "smith1995"
+    ],
+    "picture": "broad green-brown flats; differences of a metre or two only, shown by colour and wetness"
+   },
+   {
+    "id": "mountains",
+    "says": "Mountains stood far to the south, and the rivers came from them.",
+    "status": "documented",
+    "why": "The sand came from high ground on the southern edge. How far away it was is not in what we read.",
+    "refs": [
+     "viglietti2017"
+    ],
+    "picture": "if shown, a faint blue line at the far southern edge; otherwise only the northward run of the rivers"
+   },
+   {
+    "id": "rivers",
+    "says": "Winding rivers with sandy inner bends.",
+    "status": "documented",
+    "why": "Studies describe looping rivers here late in the Permian, and leaves kept in cut-off bends.",
+    "refs": [
+     "smith1995",
+     "gastaldo2005"
+    ],
+    "picture": "wide brown loops, pale sand on each inner bend, a cut bank opposite, one or two cut-off crescent ponds"
+   },
+   {
+    "id": "lakes",
+    "says": "Shallow lakes and ponds lay between the rivers.",
+    "status": "documented",
+    "why": "Lake beds are found in the lower part of this zone and not in the upper part, which was better drained.",
+    "refs": [
+     "viglietti2020",
+     "viglietti2018"
+    ],
+    "picture": "still, shallow sheets with soft muddy edges and reedy horsetail green; small ripples"
+   },
+   {
+    "id": "ground",
+    "says": "Dark, wet mud in the low places, and drier ground on the banks.",
+    "status": "inferred",
+    "why": "Most soils of the last part of the Permian here formed on waterlogged ground, with drier spells between. They were measured higher up in the same zone.",
+    "refs": [
+     "gastaldo2020b"
+    ],
+    "picture": "olive to grey-brown mud; paler, crumbly raised banks where burrows open"
+   },
+   {
+    "id": "woods",
+    "says": "Woods of Glossopteris along the rivers.",
+    "status": "documented",
+    "why": "At Clouston Farm, ten of the eleven commonest plant kinds are Glossopteris and its relatives; the other is a horsetail. The site is in KwaZulu-Natal, of about this age.",
+    "refs": [
+     "prevec2009"
+    ],
+    "picture": "soft, rounded crowns in bands along the river and round old bends, open ground beyond; clumps of upright horsetails in the shallows; fallen leaves drifting on slow water"
+   },
+   {
+    "id": "climate",
+    "says": "Cool in winter and damp for much of the year.",
+    "status": "inferred",
+    "why": "One soil gave a climate that was “seasonally cold and humid”. It is from higher in the same zone, so it is a guide only.",
+    "refs": [
+     "gastaldo2020b"
+    ],
+    "picture": "cool, slightly silver light; greens on the grey side; no desert orange"
+   },
+   {
+    "id": "light",
+    "says": "Low morning sun after a cold night.",
+    "status": "imagined",
+    "why": "The cool season is from a soil study. The hour is the artist’s.",
+    "refs": [
+     "gastaldo2020b"
+    ],
+    "picture": "long soft shadows; pale shine on wet mud"
+   },
+   {
+    "id": "event-flood",
+    "says": "The rivers flooded and spread mud over the plain.",
+    "status": "documented",
+    "why": "The river-wood fossils were buried by floods spilling over the banks of an old channel.",
+    "refs": [
+     "prevec2009"
+    ],
+    "event": "brown water creeps out of the loops, joins the ponds, then drops back and leaves a smooth new skin of mud"
+   },
+   {
+    "id": "event-ash",
+    "says": "Ash from far-off volcanoes sometimes fell.",
+    "status": "inferred",
+    "why": "Ash beds in slightly younger Karoo rock are dated to about 253.5 and 252.2 million years. None was read from this very part.",
+    "refs": [
+     "gastaldo2020a"
+    ],
+    "event": "a thin pale dusting over water and leaves, soon rained away; no volcano shown"
+   },
+   {
+    "id": "event-dry",
+    "says": "Some seasons were dry, and ponds shrank.",
+    "status": "inferred",
+    "why": "The soils show dry spells and wet spells taking turns.",
+    "refs": [
+     "gastaldo2020b"
+    ],
+    "event": "pond edges pull back, leaving rings of cracked mud and tracks"
+   },
+   {
+    "id": "event-fog",
+    "says": "Mist lay over the ponds on cold mornings.",
+    "status": "imagined",
+    "why": "It fits cold seasons and wet ground, but mist leaves no trace in rock.",
+    "refs": [
+     "gastaldo2020b"
+    ],
+    "event": "thin white mist in the low ground at dawn, burning off"
+   },
+   {
+    "id": "event-river-moves",
+    "says": "Rivers cut new paths and left curved ponds behind.",
+    "status": "documented",
+    "why": "Cut-off bends filled with leaves and mud are common in these rocks.",
+    "refs": [
+     "gastaldo2005",
+     "prevec2009"
+    ],
+    "event": "a loop narrows, breaks through, and leaves a crescent pond; over many years"
+   },
+   {
+    "id": "left-out",
+    "says": "Things that must not be drawn.",
+    "status": "inferred",
+    "why": "Not supported by what we read, or from another time.",
+    "refs": [
+     "viglietti2020",
+     "kammerer2023"
+    ],
+    "not": [
+     "dinosaurs, birds, crocodiles or true mammals",
+     "grass, flowers or palm trees",
+     "a red desert or dust storm: that story belongs to the extinction itself and is argued over",
+     "Lystrosaurus or Moschorhinus: they arrive in the upper part",
+     "Inostrancevia: it came after Rubidgea had gone",
+     "Bradysaurus or Moschops: they died out millions of years before",
+     "Cistecephalus as a neighbour: it marks the zone below",
+     "an erupting volcano"
+    ]
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from one slice of rock, the lower Daptocephalus zone.",
+    "status": "inferred",
+    "why": "Dicynodon and Theriognathus name the slice. Rubidgea, Aelurognathus and Procynosuchus are recorded from it. Diictodon lasted from before it until after it. The big amphibian and the pareiasaur are less certain; see the doubts.",
+    "refs": [
+     "viglietti2020",
+     "viglietti2018",
+     "kammerer2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "burrows",
+    "says": "Diictodon’s burrows went down in a spiral to a room at the bottom.",
+    "status": "documented",
+    "why": "The casts go down 0.5 to 0.75 m, with a slope of 10 to 32 degrees. They are from older Karoo rock than this scene.",
+    "refs": [
+     "smith1987"
+    ],
+    "picture": "small round holes on raised, drier banks, each with a fan of paler earth; the spiral shows only in a cut-away view",
+    "together": "same-formation"
+   },
+   {
+    "id": "nursery",
+    "says": "Some burrows were probably nurseries.",
+    "status": "inferred",
+    "why": "Newborn skeletons lay together, and one room held an adult with a baby’s arm bone.",
+    "refs": [
+     "smith2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "beaks-and-sabres",
+    "says": "Beaked plant-eaters fed sabre-toothed hunters.",
+    "status": "inferred",
+    "why": "Bite holes and a broken hunter’s tooth lay with a big plant-eater’s skeleton, in older Karoo rock. It was read as feeding on an animal already dead.",
+    "refs": [
+     "fordyce2012"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "our-family",
+    "says": "Several of these animals are from the family that mammals, and we, belong to.",
+    "status": "documented",
+    "why": "Procynosuchus is an early cynodont. The hunters and the beaked plant-eaters are more distant cousins.",
+    "refs": [
+     "kemp1980",
+     "huttenlocker2015",
+     "kammerer2016"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A cold, still morning. Diictodon sit at their burrow doors. Two big Daptocephalus wade by a pond. On the far bank a Rubidgea walks, and every small head drops out of sight.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. The animals, the burrows and the ponds are from the rocks. The meeting and the hiding are the artist’s.",
+    "refs": [
+     "viglietti2020",
+     "smith1987"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "corkscrews-1987",
+    "says": "In 1987 Roger Smith described the corkscrew burrows, with skeletons still inside.",
+    "status": "documented",
+    "why": "Three sand-filled burrows held Diictodon skeletons.",
+    "refs": [
+     "smith1987"
+    ]
+   },
+   {
+    "id": "babies-2021",
+    "says": "In 2021 X-rays from a huge machine showed newborn Diictodon inside the rock.",
+    "status": "documented",
+    "why": "The scans were made without breaking the burrow casts open.",
+    "refs": [
+     "smith2021"
+    ]
+   },
+   {
+    "id": "predators-2023",
+    "says": "In 2023 a study showed the top hunters changing again and again as the world went wrong.",
+    "status": "documented",
+    "why": "Rubidgea was gone first. Inostrancevia, known before from Russia, then took over in South Africa.",
+    "refs": [
+     "kammerer2023"
+    ]
+   }
+  ]
+ }
+}

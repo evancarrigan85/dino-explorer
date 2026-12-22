@@ -1,0 +1,542 @@
+{
+ "id": "agate",
+ "site": "agate",
+ "name": "The Agate waterhole",
+ "where": "Nebraska, United States",
+ "when": "between 23 and 22 million years ago",
+ "t": 22.7,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Daphoenodon",
+   "plan": "beast",
+   "len_m": 1.5,
+   "zone": "bank",
+   "home": [
+    -4.3,
+    -7.3
+   ],
+   "start": 0.2,
+   "says": "A wolf-sized bear dog that raised its young in a burrow.",
+   "tone": "#9a7a4c",
+   "n": 2,
+   "young": 2,
+   "lives": "pair",
+   "from": "dens"
+  },
+  {
+   "name": "Delotrochanter",
+   "plan": "beast",
+   "len_m": 1.6,
+   "zone": "bank",
+   "home": [
+    -9.6,
+    -4.0
+   ],
+   "start": 0.6,
+   "says": "A long-legged bear dog. One was found inside a burrow.",
+   "tone": "#75593c"
+  },
+  {
+   "name": "Moropus",
+   "plan": "beast",
+   "len_m": 3.0,
+   "zone": "bank",
+   "home": [
+    6.3,
+    -3.0
+   ],
+   "start": 0.1,
+   "says": "A cousin of horses and rhinos with big claws on its feet.",
+   "tone": "#7a5c40",
+   "n": 2
+  },
+  {
+   "name": "Menoceras",
+   "plan": "beast",
+   "len_m": 1.8,
+   "zone": "bank",
+   "home": [
+    1.0,
+    -2.6
+   ],
+   "start": 0.3,
+   "says": "A rhino no bigger than a pony. Many hundreds of bones lie here.",
+   "tone": "#7d766a",
+   "n": 6,
+   "lives": "herd",
+   "from": "young-males"
+  },
+  {
+   "name": "Daeodon",
+   "plan": "beast",
+   "len_m": 3.0,
+   "zone": "bank",
+   "home": [
+    -3.6,
+    4.0
+   ],
+   "start": 0.4,
+   "says": "A bison-sized animal with a huge head. It was not a true pig.",
+   "tone": "#6a5038"
+  },
+  {
+   "name": "Oreodont",
+   "plan": "beast",
+   "len_m": 1.0,
+   "zone": "bank",
+   "home": [
+    8.9,
+    -8.6
+   ],
+   "start": 0.5,
+   "says": "A small plant-eater, a bit like a sheep. Its family is now gone.",
+   "tone": "#a98f64",
+   "n": 5
+  },
+  {
+   "name": "Early camel",
+   "plan": "beast",
+   "len_m": 2.0,
+   "zone": "bank",
+   "home": [
+    9.6,
+    9.2
+   ],
+   "start": 0.2,
+   "says": "Camels began in North America. Slim ones lived on this plain.",
+   "tone": "#b88f56",
+   "n": 3
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "plain",
+ "pal": {
+  "sand": "#b59a6a",
+  "sand1": "#a98f62",
+  "sand2": "#d6bf8c",
+  "sand3": "#8c7a56",
+  "wet": "#7c6a4c",
+  "deep": "#4d6a66",
+  "water2": "#66807a",
+  "shallow": "#94a08a",
+  "shoal": "#c2b890",
+  "green": "#7c7a3c",
+  "green2": "#b5a658"
+ },
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": 1,
+  "y": 0,
+  "across_m": 34,
+  "wide_m": 16
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "south-west",
+  "shadow": 1.5
+ },
+ "ground": [
+  {
+   "id": "waterhole",
+   "from": "waterhole",
+   "says": "A shallow waterhole, shrinking in the drought.",
+   "look": "a shallow pale-brown pool",
+   "pool": true,
+   "outline": [
+    [
+     -3,
+     1
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     8,
+     -1
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     -1,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "mud",
+   "from": "waterhole",
+   "says": "Pale, trampled mud.",
+   "look": "a broad, cracked and trodden rim",
+   "surface": "clay",
+   "outline": [
+    [
+     -9,
+     0
+    ],
+    [
+     -3,
+     -5
+    ],
+    [
+     7,
+     -6
+    ],
+    [
+     16,
+     -1
+    ],
+    [
+     17,
+     9
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     -3,
+     14
+    ],
+    [
+     -9,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "streams",
+   "from": "river",
+   "says": "A thin stream. The river has split into many.",
+   "look": "narrow braided water",
+   "stream": true,
+   "centreline": [
+    [
+     80,
+     -10
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     32,
+     -3
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     11,
+     5
+    ]
+   ],
+   "width_m": [
+    2.2,
+    1.8,
+    2,
+    1.5,
+    2
+   ]
+  },
+  {
+   "id": "stream-two",
+   "from": "river",
+   "says": "Another thin stream over the sand.",
+   "look": "narrow braided water",
+   "stream": true,
+   "centreline": [
+    [
+     90,
+     10
+    ],
+    [
+     60,
+     16
+    ],
+    [
+     38,
+     12
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     4,
+     24
+    ],
+    [
+     -20,
+     19
+    ],
+    [
+     -60,
+     30
+    ]
+   ],
+   "width_m": [
+    2,
+    1.7,
+    1.9,
+    1.6,
+    1.8,
+    1.5,
+    2
+   ]
+  },
+  {
+   "id": "sand",
+   "from": "river",
+   "says": "The wide, sandy bed of the river.",
+   "look": "pale clean sand",
+   "surface": "sandy",
+   "outline": [
+    [
+     100,
+     -14
+    ],
+    [
+     40,
+     -8
+    ],
+    [
+     18,
+     -6
+    ],
+    [
+     18,
+     12
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     -24,
+     14
+    ],
+    [
+     -60,
+     22
+    ],
+    [
+     -60,
+     36
+    ],
+    [
+     -10,
+     30
+    ],
+    [
+     40,
+     28
+    ],
+    [
+     100,
+     26
+    ]
+   ]
+  },
+  {
+   "id": "hill",
+   "from": "bank",
+   "says": "A low hill, just above the river. The bear dogs dug here.",
+   "look": "a low, grassy rise",
+   "hills": [
+    [
+     -13,
+     -13,
+     15,
+     3.4
+    ],
+    [
+     24,
+     -26,
+     24,
+     3
+    ],
+    [
+     -34,
+     8,
+     20,
+     2.6
+    ],
+    [
+     14,
+     44,
+     26,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "dens",
+   "from": "dens",
+   "says": "A den. Bear dogs used this hill again and again.",
+   "look": "dark burrow mouths with fans of fresh earth",
+   "burrows": [
+    [
+     -7,
+     -9.6,
+     1,
+     200
+    ],
+    [
+     -11.6,
+     -7.4,
+     0.9,
+     170
+    ],
+    [
+     -4.4,
+     -13.4,
+     0.85,
+     220
+    ]
+   ]
+  },
+  {
+   "id": "wash",
+   "from": "flood",
+   "says": "The way the water comes after rain.",
+   "look": "a shallow dry wash",
+   "swale": true,
+   "centreline": [
+    [
+     -40,
+     -6
+    ],
+    [
+     -24,
+     -1
+    ],
+    [
+     -12,
+     3
+    ],
+    [
+     -2,
+     4
+    ]
+   ],
+   "width_m": [
+    3,
+    3.4,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bushes",
+   "from": "trees",
+   "says": "A few bushes by the streambed.",
+   "look": "small round bushes",
+   "form": "broadleaf",
+   "tall_m": 2.4,
+   "crown_m": 3.2,
+   "scatter": {
+    "gap_m": 9,
+    "keep": 0.34,
+    "shore_m": [
+     4,
+     22
+    ],
+    "clear": [
+     [
+      -8,
+      -9,
+      6
+     ],
+     [
+      3,
+      3,
+      10
+     ]
+    ]
+   }
+  }
+ ],
+ "never": [
+  "volcano",
+  "mountain",
+  "forest",
+  "snow",
+  "people",
+  "palm"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "the bear dogs keep near their dens",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 0,
+  "wide_m": 28
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "A dry evening. Everyone needs the last water.",
+   "from": "drought",
+   "sun": 0.14,
+   "wind": 0.15
+  },
+  {
+   "at": 40,
+   "say": "Hot sun. The mud cracks a little wider.",
+   "from": "drought",
+   "sun": 1,
+   "wind": 0.3
+  },
+  {
+   "at": 72,
+   "say": "Wind carries fine dust, once ash, over the plain.",
+   "from": "dust",
+   "sun": 0.9,
+   "wind": 1,
+   "dust": 0.9
+  },
+  {
+   "at": 104,
+   "say": "Rain at last. Water races down the sandy river.",
+   "from": "flood",
+   "sun": 0.7,
+   "wind": 0.5,
+   "cloud": 0.9,
+   "rain": 0.9,
+   "flood": 1
+  },
+  {
+   "at": 138,
+   "say": "Calm, and a full pool.",
+   "from": "light",
+   "sun": 0.2,
+   "wind": 0.08,
+   "cloud": 0.1,
+   "flood": 0.5
+  }
+ ]
+}

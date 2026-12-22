@@ -1,0 +1,142 @@
+{
+ "id": "karoo",
+ "name": "The Karoo before the great dying",
+ "where": "Eastern Cape, South Africa",
+ "at": [
+  -31.9,
+  24.6
+ ],
+ "t": 254,
+ "from": 255.2,
+ "to": 253,
+ "when": "about 254 million years ago",
+ "blurb": "A green river plain with ponds and shallow lakes, about two million years before the worst extinction ever. There were no dinosaurs. Beaked plant-eaters, sabre-toothed hunters and early cousins of mammals ran this world.",
+ "setting": "Rivers ran from mountains in the south across a huge, flat plain. In this part of the story the ground was wet, with shallow lakes and ponds between the rivers.",
+ "rock": "River sand and layers of grey, green and red mudstone, with thin beds of volcanic ash.",
+ "plants": "Woods of Glossopteris, a tree with tongue-shaped leaves, lined the rivers. Horsetails grew in the wet places. There was no grass and there were no flowers.",
+ "know": "Hundreds of skulls have been placed bed by bed. Ash beds higher up are dated to about 253.5 and 252.2 million years. Real burrows with skeletons inside have been found in slightly older Karoo rock.",
+ "debate": "Did the land dry out before the extinction? Some studies say yes. Others find wet, waterlogged soils almost to the end. The exact timing on land and in the sea is still argued over.",
+ "cast": [
+  {
+   "name": "Diictodon",
+   "zone": "bank",
+   "lives_why": "Drawn as a grown-up with young, not a mated pair. One burrow room held an adult skeleton and a tiny arm bone from a baby. Others held newborns together.",
+   "len": 0.45,
+   "sz": {
+    "k": "about",
+    "a": 0.45
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small dicynodont with a beak; some had tusks",
+   "lives_status": "inferred",
+   "lives_refs": [
+    "smith2021"
+   ],
+   "needs_size": true,
+   "outline": "Diictodon"
+  },
+  {
+   "name": "Dicynodon",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 1.2,
+   "sz": {
+    "k": "about",
+    "a": 1.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a plant-eater with a beak and two tusks",
+   "needs_size": true,
+   "outline": "Dicynodon"
+  },
+  {
+   "name": "Daptocephalus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 2.0,
+   "sz": {
+    "k": "about",
+    "a": 2.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big dicynodont, once thought to be the same as Dicynodon",
+   "needs_size": true,
+   "outline": "Dicynodon"
+  },
+  {
+   "name": "Rubidgea",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 2.7,
+   "sz": {
+    "k": "about",
+    "a": 2.7
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a gorgonopsian, a sabre-toothed hunter from the wider family of mammals; the largest hunter here",
+   "outline": "Rubidgea"
+  },
+  {
+   "name": "Aelurognathus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a smaller gorgonopsian",
+   "needs_size": true,
+   "outline": "Gorgonops"
+  },
+  {
+   "name": "Theriognathus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 1.0,
+   "sz": {
+    "k": "about",
+    "a": 1.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a therocephalian, another cousin of mammals",
+   "needs_size": true,
+   "outline": "Moschorhinus"
+  },
+  {
+   "name": "Procynosuchus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "one of the earliest cynodonts, the group that mammals come from",
+   "outline": "Procynosuchus"
+  }
+ ]
+}

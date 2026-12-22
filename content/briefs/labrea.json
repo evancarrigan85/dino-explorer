@@ -1,0 +1,287 @@
+{
+ "id": "labrea",
+ "site": "labrea",
+ "title": "Rancho La Brea",
+ "current_as_of": "2026-12-21",
+ "summary": "A grassy, open woodland where Los Angeles now stands, about 36,000 years ago, with small, sticky asphalt seeps. Bison came through in late spring, and a stuck animal drew wolves, sabre-toothed cats and giant birds.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today the seeps are in a city park in Los Angeles, and asphalt still comes up.",
+    "status": "documented",
+    "why": "A recent experiment was done in a working seep there.",
+    "refs": [
+     "brown2017tar"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "This scene is set about 36,000 years ago, in the last Ice Age.",
+    "status": "documented",
+    "why": "It is built on one fossil deposit. Most of its dates fall near 35,000 to 36,000 years, and it was active from about 30,000 to more than 43,000 years ago.",
+    "refs": [
+     "fuller2020"
+    ]
+   },
+   {
+    "id": "no-people",
+    "says": "No people are in this scene.",
+    "status": "inferred",
+    "why": "The papers read name no human remains or tools with these animals at this time.",
+    "refs": [
+     "fuller2020"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "seep",
+    "says": "Asphalt is thick, sticky oil. It rose through the ground and spread in small patches. It was not a deep lake of tar.",
+    "status": "inferred",
+    "why": "The fossils lie in many separate patches and pits. How wide and deep any patch was on a given day was not measured in what was read.",
+    "refs": [
+     "friscia2008",
+     "brown2017tar"
+    ],
+    "look": "a few small, uneven black-brown patches, from a table to a room across, with a dull skin, a glossy wet heart and a few slow bubbles. No big black lake, no steep-sided pit: the pits are holes dug by people"
+   },
+   {
+    "id": "on-and-off",
+    "says": "The seeps came and went. Asphalt flowed for a while, stopped, and flowed again somewhere else.",
+    "status": "documented",
+    "why": "Asphalt flows here stop and start, which mixes fossils of different ages.",
+    "refs": [
+     "holden2016"
+    ],
+    "look": "one fresh patch and two old ones: grey, crusted, dusted with sand, with grass at the rim"
+   },
+   {
+    "id": "warm-sticky",
+    "says": "Warm weather made the asphalt soft and sticky. In the cold it was firmer.",
+    "status": "inferred",
+    "why": "Insect marks on bones show that animals were caught in warmer times. The softness is worked out from that.",
+    "refs": [
+     "holden2013"
+    ],
+    "look": "summer: glossy, creeping edges. Winter: matt, still, with leaves on top"
+   },
+   {
+    "id": "plain",
+    "says": "The land was a gentle plain of sand, silt and clay, flooded now and then.",
+    "status": "imagined",
+    "why": "The studies that describe this could not be checked in the register of papers, so here it is only pictured.",
+    "refs": [],
+    "look": "warm buff ground with faint, fan-shaped streaks sloping away from the hills; shallow, dry stream lines"
+   },
+   {
+    "id": "streams",
+    "says": "Small streams crossed the plain and moved some of the bones.",
+    "status": "imagined",
+    "why": "The studies that describe this could not be checked in the register of papers, so here it is only pictured.",
+    "refs": [],
+    "look": "one thin stream with a sandy bed and a few darker, greener trees; keep it apart from the seep"
+   },
+   {
+    "id": "trees",
+    "says": "Junipers and oaks stood apart, with open ground between them.",
+    "status": "inferred",
+    "why": "Seeds and wood from the asphalt include California juniper and Rocky Mountain juniper, which no longer grows there. The open juniper and oak woodland at this time comes from a conference summary.",
+    "refs": [
+     "george2024"
+    ],
+    "look": "scattered round crowns: blue-green juniper and darker oak, each with its own shadow; well under a third of the ground. No palms"
+   },
+   {
+    "id": "light",
+    "says": "The air was dry and bright in summer.",
+    "status": "inferred",
+    "why": "The beetles found here still live in warm, dry places with mild, wet winters. Pollen from the region has been read as wetter, so this is argued.",
+    "refs": [
+     "holden2017"
+    ],
+    "look": "clear, warm light and crisp shadows; softer and greyer in winter"
+   },
+   {
+    "id": "sinking",
+    "says": "A stuck animal could stay at the top for at least 17 to 20 weeks before it sank.",
+    "status": "documented",
+    "why": "Beetle marks on foot bones of bison, camels and horses show how long the bones stayed uncovered.",
+    "refs": [
+     "holden2013"
+    ],
+    "look": "never show harm: use a still shape far off, birds circling, and the ground slowly closing over",
+    "event": "asphalt"
+   },
+   {
+    "id": "flood",
+    "says": "After heavy rain, brown water could spread a thin sheet of sand across the plain.",
+    "status": "imagined",
+    "why": "The studies that describe this could not be checked in the register of papers, so here it is only pictured.",
+    "refs": [],
+    "look": "a thin brown sheet follows the low lines and leaves a paler fan; it covers part of a seep and hides it",
+    "event": "flood"
+   },
+   {
+    "id": "hidden",
+    "says": "Dust, sand or leaves could hide a sticky patch.",
+    "status": "inferred",
+    "why": "Leaves, seeds and sand are found in the asphalt. That a cover fooled animals is likely but was not tested in what was read.",
+    "refs": [
+     "holden2016",
+     "george2024"
+    ],
+    "look": "a patch almost the colour of the ground, given away only by a dark rim",
+    "event": "cover"
+   },
+   {
+    "id": "drought",
+    "says": "Long droughts came before and after this time.",
+    "status": "documented",
+    "why": "Juniper fossils point to two great droughts: about 48,000 to 44,500 years ago and 29,300 to 25,200 years ago. This scene falls between them.",
+    "refs": [
+     "george2024"
+    ],
+    "look": "do not draw a great drought here; an ordinary dry summer is right",
+    "event": "drought"
+   },
+   {
+    "id": "fog",
+    "says": "Sea fog may have drifted in on some mornings.",
+    "status": "imagined",
+    "why": "Fog is common on this coast today. No fossil evidence for it was found.",
+    "refs": [],
+    "look": "a low, pale sheet from the southwest that thins by mid-morning",
+    "event": "fog"
+   },
+   {
+    "id": "fire",
+    "says": "Great fires came later, near the end of the Ice Age.",
+    "status": "documented",
+    "why": "A study of 172 dates ties large fires to the loss of the big animals here before 12,900 years ago. That is more than 20,000 years after this scene.",
+    "refs": [
+     "okeefe2023"
+    ],
+    "look": "do not draw a great fire in this scene",
+    "event": "fire"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "Most of these animals come from one fossil deposit or from others close by.",
+    "status": "documented",
+    "why": "Smilodon, dire wolf, ground sloth, bison and horse are named in the study of one deposit. The bear, mammoth and birds come from other deposits at the same site, so they are placed here more loosely.",
+    "refs": [
+     "fuller2020",
+     "figueirido2017",
+     "howard1930",
+     "fox2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "the-lure",
+    "says": "One stuck plant-eater could bring many meat-eaters.",
+    "status": "documented",
+    "why": "Meat-eating mammals and birds far outnumber plant-eaters in the asphalt. The same thing happens in Africa when calls of an animal in trouble are played: hunters come.",
+    "refs": [
+     "carbone2008"
+    ],
+    "look": "one calm bison near a patch; wolves in a loose arc; a cat apart in the grass; birds high above. No attack",
+    "together": "same-formation"
+   },
+   {
+    "id": "rare-events",
+    "says": "It was not a trap that worked all day. Bones piled up over thousands of years.",
+    "status": "documented",
+    "why": "In one pit the bones date from at least two long spells, with a gap between them.",
+    "refs": [
+     "friscia2008"
+    ],
+    "look": "most animals walk by safely and keep to trails around the patches",
+    "together": "same-formation"
+   },
+   {
+    "id": "bison-spring",
+    "says": "Bison herds came in late spring.",
+    "status": "documented",
+    "why": "The ages of young bison fall into yearly steps. That fits a visit at the same season each year.",
+    "refs": [
+     "jefferson1989",
+     "feranec2009"
+    ],
+    "look": "in the spring view a herd with calves crosses the plain; in other seasons there are few or none",
+    "together": "same-formation"
+   },
+   {
+    "id": "same-food",
+    "says": "Dire wolves and Smilodon ate much the same prey.",
+    "status": "inferred",
+    "why": "Bone chemistry in this deposit is alike in dire wolves, Smilodon and coyotes. Their likely prey includes young bison and camels.",
+    "refs": [
+     "fuller2020"
+    ],
+    "look": "wolves and cats aware of each other, with space between them",
+    "together": "same-formation"
+   },
+   {
+    "id": "bear-diet",
+    "says": "The giant bear here was not just a meat-eater.",
+    "status": "documented",
+    "why": "Tooth decay and tooth wear both point to plant food as well.",
+    "refs": [
+     "figueirido2017",
+     "donohue2013"
+    ],
+    "look": "the bear alone, nosing at bushes, away from the crowd at the seep",
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "Late spring. A bison herd crosses the green plain and walks around a dark, shining patch. Dire wolves watch. A giant bear feeds among the junipers. High above, a teratorn turns in a slow circle.",
+    "status": "imagined",
+    "why": "The animals, the season for bison and the bear’s plant food come from fossils. The meeting is a guess. The bear’s own dates are a few thousand years younger than most of the deposit.",
+    "refs": [
+     "fuller2020",
+     "jefferson1989",
+     "figueirido2017",
+     "campbell1983"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "merriam",
+    "says": "In 1911 a full study of the animals of Rancho La Brea began to appear.",
+    "status": "documented",
+    "why": "John Merriam’s study of the fauna is dated 1911.",
+    "refs": [
+     "merriam1911"
+    ]
+   },
+   {
+    "id": "project23",
+    "says": "New deposits were found near the park when a building site was dug. They became Project 23.",
+    "status": "documented",
+    "why": "Papers on the rabbits and on the bone chemistry use Project 23 fossils. How it was found comes from museum and news pages.",
+    "refs": [
+     "fox2019",
+     "fuller2020"
+    ]
+   },
+   {
+    "id": "small-things",
+    "says": "Scientists now study the small things too: beetles, seeds and even rat droppings.",
+    "status": "documented",
+    "why": "Woodrat droppings about 50,000 years old were found with their plant food still inside.",
+    "refs": [
+     "mychajliw2020",
+     "holden2017"
+    ]
+   }
+  ]
+ }
+}

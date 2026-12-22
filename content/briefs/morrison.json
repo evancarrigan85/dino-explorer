@@ -1,0 +1,290 @@
+{
+ "id": "morrison",
+ "site": "morrison",
+ "title": "Dry Mesa, in the Morrison Formation",
+ "current_as_of": "2026-12-21",
+ "summary": "A winding river on a wide, seasonally dry plain in western Colorado, about 151 million years ago. One bed of its sand holds giant sauropods, big hunters, turtles, a crocodile relative and small pterosaurs.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "The quarry is on a mesa in the Uncompahgre National Forest, near Delta in Colorado.",
+    "status": "documented",
+    "why": "Papers on the quarry’s fossils give this place.",
+    "refs": [
+     "boisvert2024"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 151 million years ago, in the Late Jurassic.",
+    "status": "inferred",
+    "why": "No date was found for the quarry sand itself. Ash beds in the same rock layer nearby are given as about 150 to 152 million years old.",
+    "refs": [
+     "trujillo2015",
+     "kowallis1991"
+    ]
+   },
+   {
+    "id": "one-bed",
+    "says": "The bones lie in one bed of river sand about 1 m thick.",
+    "status": "documented",
+    "why": "The study of the quarry’s rock says so. It is not in Crossref, so a later paper on the same quarry is cited.",
+    "refs": [
+     "boisvert2024"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "plain",
+    "says": "A broad, low plain with very little slope.",
+    "status": "documented",
+    "why": "The Morrison Formation was laid down on a wide plain with little relief.",
+    "refs": [
+     "myers2007",
+     "turner2004"
+    ],
+    "picture": "flat to every edge; colour and tree lines do the work, not hills"
+   },
+   {
+    "id": "river",
+    "says": "One winding river, slowly shifting sideways across its own sand.",
+    "status": "documented",
+    "why": "The quarry sandstone is stacked in four layers, each left as a bend of the river moved over. It is read from a study not in Crossref.",
+    "refs": [
+     "boisvert2024"
+    ],
+    "picture": "a single looping channel, sand-pale; curved ridges on the inside of each bend, a cut bank on the outside. Quarry sand body: about 121 m wide, 2 m thick"
+   },
+   {
+    "id": "sandbars",
+    "says": "Bare bars of sand and pebbles showed when the water was low.",
+    "status": "inferred",
+    "why": "The sandstone is badly sorted and full of pebbles, as in a river with sudden floods.",
+    "refs": [
+     "boisvert2024"
+    ],
+    "picture": "pale tan crescents with gravel streaks; drying pools behind them"
+   },
+   {
+    "id": "water",
+    "says": "The water rose and fell with the seasons.",
+    "status": "inferred",
+    "why": "Streams from the west ran on and off, and few flowed all year. Much of the basin’s water came up from the ground.",
+    "refs": [
+     "turner2004",
+     "dunagan2004"
+    ],
+    "picture": "thin green-brown thread in the dry season with separate pools; muddy brown and wide in flood"
+   },
+   {
+    "id": "ponds",
+    "says": "Small ponds and wet ground dotted the plain.",
+    "status": "documented",
+    "why": "Lake and wetland beds are common in the Morrison Formation. None is drawn from the quarry itself.",
+    "refs": [
+     "dunagan2004"
+    ],
+    "picture": "small rounded ponds with a green rim, well apart"
+   },
+   {
+    "id": "banks",
+    "says": "Low banks, 1 to 3 m high, edged the river.",
+    "status": "imagined",
+    "why": "No source read measures the banks.",
+    "refs": [
+     "turner2004"
+    ],
+    "picture": "short dark shadow line on the outer bends only"
+   },
+   {
+    "id": "river-trees",
+    "says": "Tall trees and layers of lower plants lined the river.",
+    "status": "documented",
+    "why": "The synthesis of this ecosystem says river edges had a canopy in several layers and the richest life.",
+    "refs": [
+     "turner2004"
+    ],
+    "picture": "a dark green ribbon hugging the water, uneven, with gaps; conifers as dark, narrow or rounded crowns"
+   },
+   {
+    "id": "open-plain",
+    "says": "Away from the water the plants were low, with scattered trees.",
+    "status": "inferred",
+    "why": "The plant study found signs of mostly low, soft plants and little wood. It calls the land a Jurassic “savannah”, but without grass.",
+    "refs": [
+     "parrish2004",
+     "turner2004"
+    ],
+    "picture": "ferny grey-green ground cover with bare red-brown soil between; a lone conifer here and there. NO GRASS, NO FLOWERS"
+   },
+   {
+    "id": "far-hills",
+    "says": "Mountains stood far to the west, hundreds of kilometres away.",
+    "status": "documented",
+    "why": "Rain fell on them before it reached the plain. Camarasaurus teeth suggest trips of about 300 km to high ground.",
+    "refs": [
+     "turner2004",
+     "fricke2011"
+    ],
+    "picture": "never in the frame; at most a haze at the western edge"
+   },
+   {
+    "id": "no-sea",
+    "says": "The sea was a long way off, to the north.",
+    "status": "inferred",
+    "why": "The inland sea had drawn back north as this land spread.",
+    "refs": [
+     "turner2004"
+    ],
+    "picture": "no coast in the picture"
+   },
+   {
+    "id": "light",
+    "says": "Strong, dry sunlight with short shadows.",
+    "status": "imagined",
+    "why": "Worked out from the dry climate only.",
+    "refs": [
+     "turner2004"
+    ],
+    "picture": "warm light; dust haze low over the plain"
+   },
+   {
+    "id": "event-drought",
+    "says": "In long dry spells the river shrank to pools, and animals crowded round them.",
+    "status": "inferred",
+    "why": "Drought is one explanation for this quarry. A study of another Morrison quarry, Cleveland-Lloyd, found drought the best fit there.",
+    "refs": [
+     "gates2005",
+     "turner2004"
+    ],
+    "picture": "river breaks into pools; mud cracks; plants fade to straw; animals drift to the last water",
+    "event": true
+   },
+   {
+    "id": "event-flood",
+    "says": "Then a sudden flood came down the channel and spread sand over the banks.",
+    "status": "inferred",
+    "why": "Bones here were pulled apart, moved and buried by short floods that broke out of the river. This is read from a study not in Crossref.",
+    "refs": [
+     "boisvert2024"
+    ],
+    "picture": "brown water fills the channel from one end, spills in fans through gaps in the bank, leaves fresh pale sand",
+    "event": true
+   },
+   {
+    "id": "event-fire",
+    "says": "Wildfire crossed the plain in dry times.",
+    "status": "inferred",
+    "why": "At a Supersaurus site in Wyoming, charcoal and a mudflow point to fire, then rain. That paper is not in Crossref. Nothing read shows fire at Dry Mesa.",
+    "refs": [
+     "turner2004"
+    ],
+    "picture": "distant thread of smoke and a dark burnt patch; animals well clear",
+    "event": true
+   },
+   {
+    "id": "event-dust",
+    "says": "Wind lifted dust from the dry plain.",
+    "status": "imagined",
+    "why": "It fits a dry plain. No paper read describes it here.",
+    "refs": [
+     "turner2004"
+    ],
+    "picture": "low tan streaks drifting with the wind",
+    "event": true
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "All seven come from the lists for one quarry, and most from its single bed of bones.",
+    "status": "inferred",
+    "why": "Seven are named in papers or the quarry’s own studies. Stegosaurus and the lungfish come from general lists only. A flood gathered the bones, over up to about 10,000 years by one estimate.",
+    "refs": [
+     "boisvert2024",
+     "jensen1989",
+     "smith2010",
+     "brinkman2000"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "six-giants",
+    "says": "At least six kinds of long-necked dinosaur are found here, a world record for one place.",
+    "status": "documented",
+    "why": "The 2024 paper says so. It adds Haplocanthosaurus to the list.",
+    "refs": [
+     "boisvert2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "trek",
+    "says": "Camarasaurus may have walked about 300 km to the hills in the dry season.",
+    "status": "inferred",
+    "why": "Oxygen in its teeth matches mountain water. The teeth are not from this quarry, and not every sauropod need have done it.",
+    "refs": [
+     "fricke2011"
+    ],
+    "picture": "a broad trodden track leading off to the west",
+    "together": "same-formation"
+   },
+   {
+    "id": "side-by-side",
+    "says": "At another Morrison site in Colorado, sauropod trackways run side by side.",
+    "status": "documented",
+    "why": "Purgatoire Valley has the biggest set of Late Jurassic dinosaur tracks in North America. It is older than Dry Mesa and far to the south-east.",
+    "refs": [
+     "schumacher2022"
+    ],
+    "picture": "two adults may walk level, about a body-width apart",
+    "together": "same-formation"
+   },
+   {
+    "id": "clean-up-crew",
+    "says": "Meat-eaters and insects cleaned up what was left when big animals died.",
+    "status": "documented",
+    "why": "Bite marks and insect marks are common on bones at Mygatt-Moore, another quarry in the same rock layer in western Colorado.",
+    "refs": [
+     "drumheller2020",
+     "mchugh2020"
+    ],
+    "picture": "if shown at all: a few pale bones on a sandbar. No wounds, no feeding close-up",
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "Late in the dry season, a Supersaurus walks beside the last long pool. Two Camarasaurus come down the bank. An Allosaurus keeps to the far side.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. The animals share a quarry. The drought and flood are the usual reading of it.",
+    "refs": [
+     "boisvert2024"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "small-bones-1989",
+    "says": "In 1989 tiny bones cleaned from the rock round the giants gave a new pterosaur, Mesadactylus.",
+    "status": "documented",
+    "why": "The paper says the small bones came from the rock around the giant ones.",
+    "refs": [
+     "jensen1989"
+    ]
+   },
+   {
+    "id": "new-2024",
+    "says": "In 2024 seven back bones and a shin bone were shown to be Haplocanthosaurus.",
+    "status": "documented",
+    "why": "It may be the youngest of its kind known on the Colorado Plateau.",
+    "refs": [
+     "boisvert2024"
+    ]
+   }
+  ]
+ }
+}

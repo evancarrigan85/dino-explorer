@@ -1,0 +1,201 @@
+{
+ "site": "messel",
+ "about": "Messel as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 48.3,
+ "to": 47,
+ "lead": [
+  {
+   "name": "Darwinius (“Ida”)",
+   "did": "Climbed in the trees",
+   "status": "inferred",
+   "refs": [
+    "franzen2009"
+   ],
+   "why": "Her skeleton is that of an all-round climber. She was a weaned female who died in her first year. How close she is to our own branch is argued over."
+  },
+  {
+   "name": "Eurohippus",
+   "did": "Carried one foal at a time",
+   "status": "documented",
+   "refs": [
+    "franzen2015"
+   ],
+   "why": "One mare still has the wrinkled wall of the womb round her foal. The foal lay as it should, so its birth was probably not what killed her."
+  },
+  {
+   "name": "Eoconstrictor",
+   "did": "Ate a lizard",
+   "status": "documented",
+   "refs": [
+    "smith2016",
+    "scanferla2020"
+   ],
+   "why": "Three animals, one inside the next. The 2016 paper calls the snake Palaeopython; a 2020 study gave it the name Eoconstrictor and says it lived on the ground."
+  },
+  {
+   "name": "Allaeochelys",
+   "did": "Paired up in the lake",
+   "status": "documented",
+   "refs": [
+    "joyce2012"
+   ],
+   "why": "Males have longer tails, so each couple can be told apart as male and female. They met in safe water near the top and sank into poisonous water below."
+  },
+  {
+   "name": "Palaeochiropteryx",
+   "did": "Flew by the lake; some fell in",
+   "status": "documented",
+   "refs": [
+    "vullo2024"
+   ],
+   "why": "Bats are unusually common in this lake’s rocks. Many bats in the rock does not mean a flock: they fell in over a very long time."
+  }
+ ],
+ "web": {
+  "title": "The Messel crater lake",
+  "where": "Germany, about 48 million years ago",
+  "also": {
+   "An insect": "Seen as scraps. Its kind is not known."
+  },
+  "note": "Every link here rests on a fossil: food in a stomach, or a bat at a fish’s jaws.",
+  "refs": [
+   "franzen2009",
+   "mayr2014",
+   "smith2016",
+   "vullo2024"
+  ],
+  "nodes": {
+   "flo": [
+    "Flowers and their plants",
+    "🌸",
+    0
+   ],
+   "fru": [
+    "Fruit and leaves",
+    "🍃",
+    0
+   ],
+   "ins": [
+    "An insect",
+    "🪲",
+    1
+   ],
+   "bat": [
+    "Palaeochiropteryx, a bat",
+    "🦇",
+    2,
+    "Palaeochiropteryx"
+   ],
+   "pum": [
+    "Pumiliornis",
+    "🐦",
+    1,
+    "Pumiliornis"
+   ],
+   "ida": [
+    "Darwinius (“Ida”)",
+    "🐒",
+    1,
+    "Darwinius (“Ida”)"
+   ],
+   "liz": [
+    "Geiseltaliellus, a lizard",
+    "🦎",
+    2,
+    "Geiseltaliellus"
+   ],
+   "gar": [
+    "Atractosteus (a gar)",
+    "🐟",
+    3,
+    "Atractosteus (a gar)"
+   ],
+   "bow": [
+    "Cyclurus (a bowfin)",
+    "🐟",
+    3,
+    "Cyclurus (a bowfin)"
+   ],
+   "sna": [
+    "Eoconstrictor, a snake",
+    "🐍",
+    3,
+    "Eoconstrictor"
+   ],
+   "x5": [
+    "Eurohippus",
+    "🐴",
+    1
+   ],
+   "x6": [
+    "Allaeochelys",
+    "🐢",
+    1
+   ]
+  },
+  "links": [
+   [
+    "liz",
+    "sna",
+    "proof",
+    "A lizard lies in the stomach of a young snake."
+   ],
+   [
+    "ins",
+    "liz",
+    "proof",
+    "Scraps of an insect lie inside that same lizard."
+   ],
+   [
+    "flo",
+    "pum",
+    "proof",
+    "Pollen fills the stomach of one bird. It probably came for nectar."
+   ],
+   [
+    "bat",
+    "gar",
+    "proof",
+    "One gar was found with a bat at its jaws. It seems to have died trying to swallow it. The bat was not in its stomach."
+   ],
+   [
+    "bat",
+    "bow",
+    "proof",
+    "Two bowfins were found with bats at their jaws. Hunted or already dead, nobody can say."
+   ],
+   [
+    "fru",
+    "ida",
+    "proof",
+    "Remains of her last food are still in her gut. The museum in New York names them as fruit and leaves."
+   ]
+  ]
+ },
+ "short": "Messel",
+ "say": "In Germany, 48 million years ago, warm forest grew round a deep, still lake in an old volcano’s crater. The bottom of the lake had no air, so nothing there disturbed what sank. The mud kept fur, feathers and last meals. In one young snake lies a lizard, and in that lizard lies an insect: three meals, one stone.",
+ "rests": [
+  "lake",
+  "two-waters",
+  "trees",
+  "together",
+  "turtle-pairs"
+ ],
+ "tie": {
+  "say": "Ida had hands that could grip, with nails like yours.",
+  "how": "Her whole skeleton is kept, down to the fingertips. She was a young primate, of our own wide family.",
+  "status": "documented",
+  "refs": [
+   "franzen2009"
+  ]
+ },
+ "heads": {
+  "land": "In the forest",
+  "water": "In the lake",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The lake is now a pit in the ground, where people still find its animals."
+ }
+}

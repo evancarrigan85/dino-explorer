@@ -1,0 +1,82 @@
+{
+ "site": "whitesands",
+ "about": "White Sands as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 0.0235,
+ "to": 0.021,
+ "lead": [
+  {
+   "name": "Teenagers",
+   "did": "Crossed the soft ground on foot",
+   "status": "documented",
+   "refs": [
+    "bennett2021",
+    "springer2026"
+   ],
+   "why": "The footprints are in layers of mud and sand at one place, called Locality 2. That the walkers were teenagers is worked out from print size, so it is likely, not certain."
+  },
+  {
+   "name": "Children",
+   "did": "Left small footprints in the mud",
+   "status": "documented",
+   "refs": [
+    "bennett2021",
+    "bennett2025"
+   ],
+   "why": "Small prints were found with the teenagers’ prints at Locality 2. Ages are judged from size."
+  },
+  {
+   "name": "Someone carrying a small child",
+   "did": "Carried a child, and set the child down",
+   "status": "documented",
+   "refs": [
+    "bennett2020"
+   ],
+   "why": "The long double trackway is at another spot in the park. Small prints join the big ones where the child was set down. News reports give an age of more than 10,000 years. It must not be drawn as part of the 22,000-year-old scene."
+  },
+  {
+   "name": "A grown-up pulling a load",
+   "did": "May have pulled a load on poles",
+   "status": "inferred",
+   "refs": [
+    "bennett2025",
+    "springer2026"
+   ],
+   "why": "The team tested other causes and dragged poles over mud themselves. Poles pulled by people fitted best. No pole has been found. Children’s prints are reported near some of the lines."
+  },
+  {
+   "name": "Columbian mammoth",
+   "did": "Walked the same shore as people",
+   "status": "documented",
+   "refs": [
+    "bennett2021",
+    "springer2026"
+   ],
+   "why": "Tracks of the elephant group are reported at every level at Locality 2. The park names the maker as the Columbian mammoth, but a track alone cannot prove the species."
+  }
+ ],
+ "noweb": "Footprints show who walked here. They do not show what anybody ate.",
+ "short": "White Sands",
+ "say": "In New Mexico, about 22,000 years ago, people walked barefoot by a wide, shallow lake. We know because their footprints are still there. Many look like the feet of teenagers and children. A relative of elephants walked the same shore. We do not know their names, or what they wore. We know which way they went.",
+ "rests": [
+  "lake",
+  "people-prints",
+  "together",
+  "people-looks",
+  "ground"
+ ],
+ "tie": {
+  "say": "Someone carried a small child across the mud, set the child down, and picked the child up again.",
+  "how": "In places the small footprints join the bigger ones, then stop. That track is at another spot nearby, and its age is less sure.",
+  "status": "documented",
+  "refs": [
+   "bennett2020"
+  ]
+ },
+ "heads": {
+  "land": "On the lake shore"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The lake is gone. White dunes blow beside a dry, bare flat."
+ }
+}

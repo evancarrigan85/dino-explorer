@@ -1,0 +1,204 @@
+{
+ "site": "labrea",
+ "about": "Rancho La Brea as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 0.043,
+ "to": 0.03,
+ "lead": [
+  {
+   "name": "Smilodon fatalis",
+   "did": "One lived for years with a bad hip",
+   "status": "documented",
+   "refs": [
+    "balisi2021",
+    "carbone2008",
+    "fuller2020"
+   ],
+   "why": "A cat born with a bad hip still grew up, though it could not have hunted well. It probably had help. That supports group life but does not prove it."
+  },
+  {
+   "name": "Dire wolf",
+   "did": "Came to stuck animals in great numbers",
+   "status": "documented",
+   "refs": [
+    "carbone2008",
+    "fuller2020"
+   ],
+   "why": "About half of the meat-eaters counted in one study are dire wolves. Its bones are in the deposit this scene is built on."
+  },
+  {
+   "name": "Bison antiquus",
+   "did": "Came back late each spring",
+   "status": "documented",
+   "refs": [
+    "jefferson1989",
+    "feranec2009",
+    "fuller2020"
+   ],
+   "why": "The young bison here fall into neat yearly age groups. That fits herds that came for only part of each year, in late spring."
+  },
+  {
+   "name": "Arctodus simus",
+   "did": "Ate plants too, and got tooth decay",
+   "status": "documented",
+   "refs": [
+    "figueirido2017",
+    "donohue2013"
+   ],
+   "why": "Bears from this site had holes in their teeth, which points to sugary or starchy plant food. Fine scratches on the teeth do not look like bone-crunching."
+  },
+  {
+   "name": "Teratornis merriami",
+   "did": "Soared like a condor, then stalked on foot",
+   "status": "inferred",
+   "refs": [
+    "campbell1983",
+    "howard1930"
+   ],
+   "why": "Its wing bones are like a condor’s. Its legs suit walking and stalking. More than 100 have been counted here."
+  }
+ ],
+ "web": {
+  "title": "Rancho La Brea",
+  "where": "Los Angeles, about 36,000 years ago",
+  "note": "Bone chemistry shows which animals had similar food. It does not catch anyone eating. All these links are worked out.",
+  "refs": [
+   "donohue2013",
+   "feranec2009",
+   "figueirido2017",
+   "fuller2020"
+  ],
+  "nodes": {
+   "gra": [
+    "Grasses and small plants",
+    "🌾",
+    0
+   ],
+   "fru": [
+    "Fruits, leaves or other plants",
+    "🌿",
+    0
+   ],
+   "bis": [
+    "Bison antiquus",
+    "🦬",
+    1,
+    "Bison antiquus"
+   ],
+   "hor": [
+    "Western horse",
+    "🐎",
+    1,
+    "Western horse"
+   ],
+   "slo": [
+    "Paramylodon harlani, a ground sloth",
+    "🦥",
+    1,
+    "Paramylodon harlani"
+   ],
+   "bea": [
+    "Arctodus simus, a giant bear",
+    "🐻",
+    2,
+    "Arctodus simus"
+   ],
+   "dir": [
+    "Dire wolf",
+    "🐺",
+    3,
+    "Dire wolf"
+   ],
+   "smi": [
+    "Smilodon fatalis",
+    "🐯",
+    3,
+    "Smilodon fatalis"
+   ],
+   "x6": [
+    "Teratornis merriami",
+    "🦅",
+    2
+   ],
+   "x7": [
+    "Golden eagle",
+    "🦅",
+    2
+   ],
+   "x8": [
+    "Cottontail rabbit",
+    "🐇",
+    1
+   ]
+  },
+  "links": [
+   [
+    "bis",
+    "smi",
+    "likely",
+    "Bone chemistry in this deposit fits young bison among its prey."
+   ],
+   [
+    "bis",
+    "dir",
+    "likely",
+    "Bone chemistry in this deposit fits young bison among its prey."
+   ],
+   [
+    "slo",
+    "smi",
+    "likely",
+    "Possibly. The study lists the ground sloth as a possible prey."
+   ],
+   [
+    "hor",
+    "dir",
+    "likely",
+    "One dire wolf had chemistry that could fit horse."
+   ],
+   [
+    "gra",
+    "bis",
+    "likely",
+    "Tooth chemistry shows mostly cool-season plants, with more warm-season ones in part of the year."
+   ],
+   [
+    "gra",
+    "hor",
+    "likely",
+    "Tooth chemistry shows mostly cool-season plants."
+   ],
+   [
+    "fru",
+    "bea",
+    "likely",
+    "Holes and fine marks in its teeth point to plant food."
+   ]
+  ]
+ },
+ "short": "La Brea",
+ "say": "Under the streets of Los Angeles, sticky black asphalt still oozes from the ground. About 36,000 years ago it lay among oaks and junipers, thinly hidden by dust and leaves. A bison might step in and stick, and its trouble would call dire wolves and sabre-toothed cats. It did not happen often. But it went on for thousands of years.",
+ "rests": [
+  "seep",
+  "hidden",
+  "trees",
+  "the-lure",
+  "rare-events"
+ ],
+ "tie": {
+  "say": "Bison herds came through here in late spring, year after year.",
+  "how": "Young bison teeth from the asphalt stopped growing at the same few ages. That shows a season.",
+  "status": "documented",
+  "refs": [
+   "jefferson1989",
+   "feranec2009"
+  ]
+ },
+ "heads": {
+  "land": "On the plain",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "Today it is a city park, and the asphalt still comes up."
+ }
+}

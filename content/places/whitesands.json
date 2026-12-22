@@ -1,0 +1,139 @@
+{
+ "id": "whitesands",
+ "name": "White Sands",
+ "where": "New Mexico, USA",
+ "at": [
+  32.8,
+  -106.2
+ ],
+ "t": 0.022,
+ "from": 0.0235,
+ "to": 0.021,
+ "when": "about 23,000 to 21,000 years ago",
+ "blurb": "Before the white dunes there was a lake. People, mammoths and other Ice Age animals walked on its soft, damp shore, and their footprints are still there.",
+ "setting": "A wide, flat basin with mountains on the skyline. A shallow, salty lake had drawn back, leaving wet mud, small streams and open ground.",
+ "rock": "Clay full of gypsum, a soft white mineral, with gypsum sand, silt and mud washed over it by streams.",
+ "plants": "Ditch grass, a water plant that is not a true grass, grew in the shallows. Pine pollen blew in from the hills. Sagebrush and oak pollen show drier ground with shrubs and trees. How much true grass grew is not settled here.",
+ "know": "People walked here again and again: a 2026 study counts 20 layers with human footprints. Many of the first prints dated were made by teenagers and children. Mammoths left tracks in the same layers.",
+ "debate": "How old are the prints? The first dates came from seeds of a water plant, which can seem too old. Pine pollen, buried sand grains and lake mud were then tested, and all fit about 23,000 to 21,000 years. Some scientists have still argued that the prints are thousands of years younger.",
+ "cast": [
+  {
+   "name": "Teenagers",
+   "zone": "sand",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "many of the first 61 dated footprints"
+  },
+  {
+   "name": "Children",
+   "zone": "sand",
+   "len": 1.1,
+   "sz": {
+    "k": "about",
+    "a": 1.1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "smaller prints in the same dated layers"
+  },
+  {
+   "name": "A grown-up pulling a load",
+   "zone": "sand",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "footprints beside long drag marks"
+  },
+  {
+   "name": "Someone carrying a small child",
+   "zone": "sand",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a different trackway, not dated to 22,000 years ago"
+  },
+  {
+   "name": "Columbian mammoth",
+   "zone": "sand",
+   "len": 4.5,
+   "sz": {
+    "k": "about",
+    "a": 4,
+    "m": "at the shoulder"
+   },
+   "basis": {
+    "k": "popular",
+    "text": "the size on the atlas’s own card; not checked again for this place, and not measured from these tracks"
+   },
+   "note": "mammoth-kind tracks are at the dated place",
+   "outline": "Columbian Mammoth"
+  },
+  {
+   "name": "Dire wolf",
+   "zone": "sand",
+   "len": 1.5,
+   "sz": {
+    "k": "about",
+    "a": 1.5
+   },
+   "basis": {
+    "k": "popular",
+    "text": "the size on the atlas’s own card; not checked again for this place, and not measured from these tracks"
+   },
+   "note": "dog-family tracks are at the dated place",
+   "outline": "Dire Wolf (Aenocyon dirus)"
+  },
+  {
+   "name": "Giant ground sloth",
+   "zone": "sand",
+   "len": 3,
+   "sz": {
+    "k": "about",
+    "a": 3,
+    "m": "tall when upright"
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.nps.gov/whsa/learn/nature/paleontology.htm",
+    "text": "the park’s figure of about 10 feet for Harlan’s ground sloth"
+   },
+   "note": "known here from tracks; the dated link is weaker",
+   "outline": "Shasta Ground Sloth"
+  },
+  {
+   "name": "Shore bird",
+   "zone": "bank",
+   "len": 0.4,
+   "sz": {
+    "k": "about",
+    "a": 0.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "bird tracks are reported, with no kind named"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "id": "ischigualasto",
+ "name": "Ischigualasto",
+ "where": "San Juan, Argentina",
+ "at": [
+  -30.1,
+  -67.9
+ ],
+ "t": 230,
+ "from": 230.8,
+ "to": 228.9,
+ "when": "about 230 million years ago",
+ "blurb": "A wide, dry plain crossed by shallow rivers. Some of the oldest dinosaurs known lived here, but they were not in charge. A beaked reptile was the commonest animal, and a giant cousin of crocodiles was the biggest hunter.",
+ "setting": "A low, gently sloping plain of mud and sand inside a sinking valley. Shallow rivers crossed it. The year had a wet season and a long dry one.",
+ "rock": "River sand and floodplain mud, with old soils full of limy lumps, and thin layers of volcanic ash.",
+ "plants": "Low woody plants grew by the rivers, with soft, non-woody plants on the banks. Bigger trees are known mostly from younger layers. There was no grass.",
+ "know": "The ash gives a date. More than 800 fossils have been counted, bed by bed. Dinosaurs were a small part of the crowd. They grew fast, but so did their neighbours.",
+ "debate": "Why did dinosaurs win in the end? Fast growth alone does not explain it, because many of their neighbours grew fast too. Who dug the burrows? The best guess is a small cousin of mammals.",
+ "cast": [
+  {
+   "name": "Hyperodapedon",
+   "zone": "bank",
+   "lives_why": "It was common, but many fossils are not a herd. No fossil read here shows a group, so one is drawn.",
+   "len": 1.3,
+   "sz": {
+    "k": "about",
+    "a": 1.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a rhynchosaur, a stout plant-eating reptile with a beak",
+   "outline": "Hyperodapedon"
+  },
+  {
+   "name": "Exaeretodon",
+   "zone": "bank",
+   "lives_why": "Worked out from a relative. A crowded fossil site in Brazil suggests its cousin Exaeretodon riograndensis lived in groups. No group was read of from Argentina.",
+   "len": 2.0,
+   "sz": {
+    "k": "about",
+    "a": 2.0
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "wynd2022",
+    "text": "about 2 m long, from the abstract"
+   },
+   "note": "a plant-eating cynodont, from the wider family that mammals belong to",
+   "lives_status": "inferred",
+   "lives_refs": [
+    "figueiredo2024"
+   ],
+   "outline": "Exaeretodon"
+  },
+  {
+   "name": "Ischigualastia",
+   "zone": "bank",
+   "lives_why": "The 1965 study thought dicynodonts may well have lived in herds, but that was an idea, not a fossil herd. One is drawn.",
+   "len": 3.5,
+   "sz": {
+    "k": "about",
+    "a": 3.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a dicynodont: a big, heavy plant-eater with a beak; draw a Placerias-like body with no tusks shown as certain",
+   "outline": "Placerias"
+  },
+  {
+   "name": "Saurosuchus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 6.0,
+   "sz": {
+    "k": "about",
+    "a": 6.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big hunter from the crocodile side of the family tree; not a dinosaur",
+   "outline": "Saurosuchus"
+  },
+  {
+   "name": "Herrerasaurus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 4.0,
+   "sz": {
+    "k": "about",
+    "a": 4.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "one of the oldest dinosaurs known, and a hunter",
+   "outline": "Herrerasaurus"
+  },
+  {
+   "name": "Sanjuansaurus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 3.0,
+   "sz": {
+    "k": "about",
+    "a": 3.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a close cousin of Herrerasaurus",
+   "needs_size": true,
+   "outline": "Herrerasaurus"
+  },
+  {
+   "name": "Eoraptor",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 1.2,
+   "sz": {
+    "k": "about",
+    "a": 1.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small early dinosaur, now placed near the start of the long-necked giants’ line",
+   "outline": "Eoraptor"
+  },
+  {
+   "name": "Proterochampsa",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 2.5,
+   "sz": {
+    "k": "about",
+    "a": 2.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a flat-headed cousin of the crocodile and dinosaur family; crocodile-like in shape, not a crocodile",
+   "needs_size": true,
+   "outline": "Parasuchus"
+  },
+  {
+   "name": "Ecteninion",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group, so one is drawn.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small meat-eating cynodont; draw a low, dog-like body with short legs",
+   "needs_size": true,
+   "outline": "Thrinaxodon"
+  }
+ ]
+}

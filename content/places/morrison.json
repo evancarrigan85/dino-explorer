@@ -1,0 +1,132 @@
+{
+ "id": "morrison",
+ "name": "Dry Mesa",
+ "where": "Western Colorado, USA",
+ "at": [
+  38.58,
+  -108.4
+ ],
+ "t": 151,
+ "from": 152,
+ "to": 150,
+ "when": "about 151 million years ago",
+ "blurb": "A river crossed a wide, dry plain. Long-necked giants, big meat-eaters, turtles and small flying reptiles all left their bones in one bed of its sand.",
+ "setting": "A winding river on a broad, low plain with a long dry season. Trees grew thickest along the water.",
+ "rock": "The Brushy Basin part of the Morrison Formation: river sandstone, with mudstone full of old volcanic ash.",
+ "plants": "Conifers, ferns, cycads, ginkgos and horsetails are known from the Morrison Formation. Low plants covered the open plain.",
+ "know": "Thousands of bones lie in one layer of river sand about 1 m thick. At least six kinds of long-necked dinosaur are there, more than at any other single place known.",
+ "debate": "What killed so many animals? A long drought is one idea, with a flood sweeping up the bones after. How long was Supersaurus? Estimates run from 33 to over 40 metres.",
+ "cast": [
+  {
+   "name": "Supersaurus",
+   "zone": "bank",
+   "lives_why": "No fossil read here shows a group.",
+   "len": 34,
+   "sz": {
+    "k": "about",
+    "a": 34
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a giant relative of Diplodocus, named from this quarry",
+   "outline": "Supersaurus"
+  },
+  {
+   "name": "Camarasaurus",
+   "zone": "bank",
+   "lives_why": "Drawn as two. Sauropod trackways side by side at another Morrison site suggest some moved together, but the maker is not known.",
+   "len": 15,
+   "sz": {
+    "k": "about",
+    "a": 15
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a common, sturdy sauropod with strong teeth",
+   "outline": "Camarasaurus"
+  },
+  {
+   "name": "Allosaurus",
+   "zone": "bank",
+   "lives_why": "Thirteen or more are reported from the quarry, but bones washed together do not show a pack.",
+   "len": 8.5,
+   "sz": {
+    "k": "about",
+    "a": 8.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a large meat-eater, the commonest at this quarry",
+   "outline": "Allosaurus"
+  },
+  {
+   "name": "Torvosaurus",
+   "zone": "bank",
+   "lives_why": "Only about two are counted from the quarry.",
+   "len": 9,
+   "sz": {
+    "k": "about",
+    "a": 9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a big, rare meat-eater, bulkier in the jaw than Allosaurus",
+   "outline": "Torvosaurus"
+  },
+  {
+   "name": "Mesadactylus",
+   "zone": "air",
+   "lives_why": "Many small bones were found, but nothing shows a flock.",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.7
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small pterosaur known from scattered bones",
+   "depth": "air",
+   "outline": "Pterodactylus"
+  },
+  {
+   "name": "Eutretauranosuchus",
+   "zone": "edge",
+   "lives_why": "One skull is described from the quarry.",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a goniopholidid, a crocodile relative the length of a tall person"
+  },
+  {
+   "name": "Dinochelys",
+   "zone": "edge",
+   "lives_why": "Nothing read shows a group.",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a freshwater turtle"
+  }
+ ]
+}

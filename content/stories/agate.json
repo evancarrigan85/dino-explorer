@@ -1,0 +1,156 @@
+{
+ "site": "agate",
+ "about": "The Agate waterhole as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 23,
+ "to": 22,
+ "lead": [
+  {
+   "name": "Daphoenodon",
+   "did": "Raised its young in a den",
+   "status": "documented",
+   "refs": [
+    "hunt1983",
+    "hunt2019"
+   ],
+   "why": "In one den were a grown female and her young male. At least nine of these animals were found, young, grown and old."
+  },
+  {
+   "name": "Moropus",
+   "did": "Came to the waterhole and died there",
+   "status": "documented",
+   "refs": [
+    "hunt1990",
+    "osborn1919"
+   ],
+   "why": "Its bones are common in the waterhole beds. A 1919 paper describes 17 skeletons."
+  },
+  {
+   "name": "Menoceras",
+   "did": "Lost many males as young adults",
+   "status": "documented",
+   "refs": [
+    "mihlbachler2007",
+    "hunt1990"
+   ],
+   "why": "A study of the Agate rhinos found that males often died soon after growing up. Rhinos are common in the waterhole beds."
+  },
+  {
+   "name": "Daeodon",
+   "did": "Left its bones by the waterhole",
+   "status": "documented",
+   "refs": [
+    "hunt1990"
+   ],
+   "why": "Bones of its family, the entelodonts, are common in the waterhole beds and river sands."
+  },
+  {
+   "name": "Delotrochanter",
+   "did": "Used a burrow on the same hill",
+   "status": "documented",
+   "refs": [
+    "hunt2011"
+   ],
+   "why": "Its species name, oryktes, means digger, because one of its fossils lay in a burrow on Beardog Hill at Agate. Its front legs were long, like a wolf’s."
+  }
+ ],
+ "web": {
+  "title": "The Agate waterhole",
+  "where": "Nebraska, between 23 and 22 million years ago",
+  "note": "Remains found in the dens show that oreodonts, camels and a baby rhino were food for den animals. They do not show which hunter ate which, so those links are worked out, not proven.",
+  "refs": [
+   "hunt1983",
+   "hunt2019"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants of the plain",
+    "🌾",
+    0
+   ],
+   "men": [
+    "Menoceras, a small rhino",
+    "🦏",
+    1,
+    "Menoceras"
+   ],
+   "ore": [
+    "Oreodont",
+    "🐑",
+    1,
+    "Oreodont"
+   ],
+   "cam": [
+    "Early camel",
+    "🐪",
+    1,
+    "Early camel"
+   ],
+   "dap": [
+    "Daphoenodon, a bear dog",
+    "🐕",
+    3,
+    "Daphoenodon"
+   ],
+   "x1": [
+    "Delotrochanter",
+    "🐕",
+    3
+   ],
+   "x2": [
+    "Moropus",
+    "🐴",
+    1
+   ],
+   "x4": [
+    "Daeodon",
+    "🐗",
+    2
+   ]
+  },
+  "links": [
+   [
+    "ore",
+    "dap",
+    "likely",
+    "Oreodont remains lay in the dens, and this bear dog was the main animal living there."
+   ],
+   [
+    "cam",
+    "dap",
+    "likely",
+    "Camel remains lay in the dens too."
+   ],
+   [
+    "men",
+    "dap",
+    "likely",
+    "A newborn rhino was found in the dens. Only a baby, not a grown rhino."
+   ]
+  ]
+ },
+ "short": "Agate",
+ "say": "In Nebraska, between 23 and 22 million years ago, a waterhole shrank in a long drought. Small rhinos crowded in, with clawed Moropus and huge-headed Daeodon. On a hill beside the river, bear dogs raised their young in burrows. When scientists went back to an old quarry in 1981, they saw that the bones were lying in dens.",
+ "rests": [
+  "drought",
+  "waterhole",
+  "dens",
+  "who-walked-where",
+  "dens-found"
+ ],
+ "tie": {
+  "say": "Bear dogs came back to the same low hill, again and again, to dig their dens.",
+  "how": "The burrows are filled with later sand, and bones lie on their floors.",
+  "status": "documented",
+  "refs": [
+   "hunt1983",
+   "hunt2019"
+  ]
+ },
+ "heads": {
+  "land": "Round the waterhole"
+ },
+ "ground": {
+  "from": "today",
+  "say": "Today this is dry, short-grass country beside a little river."
+ }
+}

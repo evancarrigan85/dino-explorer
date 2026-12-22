@@ -1,0 +1,165 @@
+{
+ "id": "labrea",
+ "name": "Rancho La Brea",
+ "where": "Los Angeles, California",
+ "at": [
+  34.063,
+  -118.356
+ ],
+ "t": 0.036,
+ "from": 0.043,
+ "to": 0.03,
+ "when": "about 36,000 years ago",
+ "blurb": "Grass, junipers and oaks on the plain where Los Angeles now stands. Here and there, sticky asphalt seeps up out of the ground. One stuck bison could bring wolves, cats and giant birds.",
+ "setting": "A gently sloping plain below the Santa Monica Mountains, flooded now and then. Oil rose from deep below and reached the top as small, sticky patches of asphalt.",
+ "rock": "Sand, silt and clay washed from the hills, soaked in places with natural asphalt. Bones, wood, seeds and insects are kept in it.",
+ "plants": "An open woodland of juniper and oak, with grasses and many small plants between.",
+ "know": "Meat-eaters far outnumber plant-eaters. Bison came in late spring. A stuck animal could stay at the surface for four months or more before it sank.",
+ "debate": "Did every animal get stuck? Many did, but some bones were also moved by water or by the asphalt itself. Did Smilodon live in groups? Most of the studies read lean to yes, but it is still argued.",
+ "cast": [
+  {
+   "name": "Arctodus simus",
+   "zone": "bank",
+   "lives_why": "Animals known to live alone are rare here, and so are these bears. That is a hint, not proof.",
+   "len": 2.5,
+   "sz": {
+    "k": "about",
+    "a": 2.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the giant short-faced bear",
+   "outline": "Arctodus (Short-Faced Bear)"
+  },
+  {
+   "name": "Smilodon fatalis",
+   "zone": "bank",
+   "lives_why": "It is the second most common hunter here, like the group-living hunters that come to calls in Africa today. This is argued, not settled.",
+   "len": 1.7,
+   "sz": {
+    "k": "about",
+    "a": 1.7
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the sabre-toothed cat",
+   "outline": "Saber-toothed Cat (Smilodon)"
+  },
+  {
+   "name": "Dire wolf",
+   "zone": "bank",
+   "lives_why": "It is so common here that scientists think packs came. That is worked out, not seen.",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "Aenocyon dirus, called Canis dirus in older papers",
+   "outline": "Dire Wolf (Aenocyon dirus)"
+  },
+  {
+   "name": "Paramylodon harlani",
+   "zone": "bank",
+   "lives_why": "No group was found in what was read.",
+   "len": 3.0,
+   "sz": {
+    "k": "about",
+    "a": 3.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "Harlan’s ground sloth",
+   "outline": "Shasta Ground Sloth"
+  },
+  {
+   "name": "Bison antiquus",
+   "zone": "bank",
+   "lives_why": "Groups of young of the same age point to herds passing through.",
+   "len": 3.0,
+   "sz": {
+    "k": "about",
+    "a": 3.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the ancient bison",
+   "outline": "Bison latifrons"
+  },
+  {
+   "name": "Western horse",
+   "zone": "bank",
+   "lives_why": "Living wild horses form bands. No fossil proof was found in what was read.",
+   "len": 2.3,
+   "sz": {
+    "k": "about",
+    "a": 2.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "Equus occidentalis, a horse of Ice Age California",
+   "outline": "Quagga"
+  },
+  {
+   "name": "Teratornis merriami",
+   "zone": "air",
+   "lives_why": "Many have been found, but that builds up over thousands of years. It does not show flocks.",
+   "len": 3.5,
+   "sz": {
+    "k": "range",
+    "a": 3,
+    "b": 4,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "paper",
+    "text": "Wingspan, not body length. Later papers quote 3 to 4 m and about 14 kg.",
+    "ref": "campbell1983"
+   },
+   "note": "a giant bird related to condors and vultures"
+  },
+  {
+   "name": "Golden eagle",
+   "zone": "air",
+   "lives_why": "Living golden eagles are mostly seen alone or in pairs.",
+   "len": 2.0,
+   "sz": {
+    "k": "about",
+    "a": 2.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "the same kind of eagle that lives today"
+  },
+  {
+   "name": "Cottontail rabbit",
+   "zone": "bank",
+   "lives_why": "No group is shown by the fossils.",
+   "len": 0.4,
+   "sz": {
+    "k": "about",
+    "a": 0.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "two kinds that still live in California: the desert cottontail and the brush rabbit"
+  }
+ ]
+}

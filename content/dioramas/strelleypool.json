@@ -178,10 +178,10 @@
   "h": 260
  },
  "open": {
-  "x": 0,
-  "y": 0,
-  "across_m": 90,
-  "wide_m": 46
+  "x": 4,
+  "y": 6,
+  "across_m": 80,
+  "wide_m": 36
  },
  "turn_deg": 0,
  "light": {

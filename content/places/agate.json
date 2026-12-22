@@ -1,0 +1,132 @@
+{
+ "id": "agate",
+ "name": "The Agate waterhole",
+ "where": "Nebraska, United States",
+ "at": [
+  42.42,
+  -103.73
+ ],
+ "t": 22.7,
+ "from": 23,
+ "to": 22,
+ "when": "between 23 and 22 million years ago",
+ "blurb": "A shrinking waterhole in a wide, sandy river valley. Small rhinos and clawed Moropus came to drink. On the bank close by, bear dogs raised their young in burrows.",
+ "setting": "A dry, open plain cut by a wide, shallow valley. The river ran only for part of the time, in many small, shifting streams. Waterholes stood in the valley or beside it.",
+ "rock": "Sand and silt made mostly of volcanic ash, washed by streams or dropped by the wind. The big bone bed is in the ashy, limy mud of a waterhole.",
+ "plants": "Grass was spreading across this region at about this time. Stoneworts, which are water plants, grew in the waterhole. No tree fossils from Agate were found in what was read.",
+ "know": "Bear dogs denned here. One den held a mother and her young male. Rhinos, Moropus and entelodonts died in great numbers at the waterhole.",
+ "debate": "Did dry weather kill the animals at the waterhole? That is the usual reading, but hunger or illness are also possible. Were the dens and the waterhole in use at the same time? They are close in age, but no paper read shows they shared a year.",
+ "cast": [
+  {
+   "name": "Daphoenodon",
+   "zone": "bank",
+   "lives_why": "A mother and her young shared one den. Nothing read shows a pack.",
+   "len": 1.5,
+   "sz": {
+    "k": "about",
+    "a": 1.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a bear dog the size of a wolf, neither a bear nor a dog",
+   "outline": "Amphicyon"
+  },
+  {
+   "name": "Delotrochanter",
+   "zone": "bank",
+   "lives_why": "One animal is reported from the burrow.",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "another bear dog, with long front legs like a wolf’s",
+   "outline": "Amphicyon"
+  },
+  {
+   "name": "Moropus",
+   "zone": "bank",
+   "lives_why": "Many skeletons lay close together at the water. Dry weather may have drawn them there, so this does not prove they lived as a herd.",
+   "len": 3.0,
+   "sz": {
+    "k": "about",
+    "a": 3.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a horse-faced plant-eater with claws instead of hooves",
+   "outline": "Chalicothere"
+  },
+  {
+   "name": "Menoceras",
+   "zone": "bank",
+   "lives_why": "Many died near one another. The study says living in groups is possible but not shown.",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a small rhino; males had a pair of horns side by side on the nose",
+   "outline": "Teleoceras"
+  },
+  {
+   "name": "Daeodon",
+   "zone": "bank",
+   "lives_why": "No paper read shows a group.",
+   "len": 3.0,
+   "sz": {
+    "k": "about",
+    "a": 3.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a giant hoofed animal, once called Dinohyus or terrible pig, but not a true pig",
+   "outline": "Daeodon"
+  },
+  {
+   "name": "Oreodont",
+   "zone": "bank",
+   "lives_why": "Drawn as a small group. That is a guess. On the plain their bones lie scattered, one here and one there.",
+   "len": 1.0,
+   "sz": {
+    "k": "about",
+    "a": 1.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a sheep-sized plant-eater from a family with no living members"
+  },
+  {
+   "name": "Early camel",
+   "zone": "bank",
+   "lives_why": "Drawn as a small group. That is a guess. On the plain their bones lie scattered.",
+   "len": 2.0,
+   "sz": {
+    "k": "about",
+    "a": 2.0
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size for it was found in a paper we could read, so it is drawn at about the size of its relatives"
+   },
+   "note": "a slim early camel; no hump is known",
+   "outline": "Poebrotherium"
+  }
+ ]
+}

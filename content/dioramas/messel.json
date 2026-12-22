@@ -1,0 +1,506 @@
+{
+ "id": "messel",
+ "site": "messel",
+ "name": "Messel",
+ "where": "Near Darmstadt, Germany",
+ "when": "about 48 million years ago",
+ "t": 48,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Darwinius (“Ida”)",
+   "plan": "beast",
+   "len_m": 0.58,
+   "zone": "bank",
+   "home": [
+    2.5,
+    -0.8
+   ],
+   "start": 0.2,
+   "says": "A young climber with nails, not claws. Scientists call her Ida.",
+   "tone": "#8a6a44",
+   "at": [
+    [
+     3,
+     -1.2,
+     1,
+     20
+    ]
+   ]
+  },
+  {
+   "name": "Eurohippus",
+   "plan": "beast",
+   "len_m": 0.6,
+   "zone": "bank",
+   "home": [
+    -4.4,
+    -2.4
+   ],
+   "start": 0.2,
+   "says": "A horse not much taller than a school ruler is long. Two mares died with a foal still inside.",
+   "tone": "#8c6844"
+  },
+  {
+   "name": "Eoconstrictor",
+   "plan": "snake",
+   "len_m": 1.0,
+   "zone": "bank",
+   "home": [
+    -2.0,
+    6.4
+   ],
+   "start": 0.3,
+   "says": "A young snake that swallowed a lizard that had swallowed an insect.",
+   "tone": "#6b6236"
+  },
+  {
+   "name": "Geiseltaliellus",
+   "plan": "sauropod",
+   "len_m": 0.2,
+   "zone": "bank",
+   "home": [
+    -5.2,
+    2.4
+   ],
+   "start": 0.2,
+   "says": "A tree lizard. One was found inside a snake, with an insect inside it.",
+   "tone": "#6f8a4a",
+   "at": [
+    [
+     -6.6,
+     3.2,
+     1.4,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Allaeochelys",
+   "plan": "sea-turtle",
+   "len_m": 0.2,
+   "zone": "water",
+   "home": [
+    6.8,
+    -4.8
+   ],
+   "start": 0.2,
+   "says": "A small turtle. Several pairs sank together and were kept in the rock as couples.",
+   "tone": "#6d6a44",
+   "n": 2,
+   "lives": "pair",
+   "roam": [
+    4,
+    2.4,
+    20
+   ],
+   "from": "turtle-pairs"
+  },
+  {
+   "name": "Atractosteus (a gar)",
+   "plan": "snout-fish",
+   "len_m": 0.25,
+   "zone": "water",
+   "home": [
+    9.2,
+    4.8
+   ],
+   "start": 0.5,
+   "says": "A long-snouted fish. One died with a bat caught at its jaws.",
+   "tone": "#7f8a68",
+   "deep": 0.12,
+   "roam": [
+    4,
+    2.4,
+    100
+   ]
+  },
+  {
+   "name": "Cyclurus (a bowfin)",
+   "plan": "lobe-fin",
+   "len_m": 0.25,
+   "zone": "water",
+   "home": [
+    7.6,
+    -12.8
+   ],
+   "start": 0.3,
+   "says": "A hunting fish. Two have been found with a bat at their jaws.",
+   "tone": "#6d6a48",
+   "deep": 0.12,
+   "roam": [
+    4,
+    2,
+    50
+   ]
+  },
+  {
+   "name": "Palaeochiropteryx",
+   "plan": "pterosaur",
+   "len_m": 0.25,
+   "zone": "air",
+   "home": [
+    5.2,
+    1.6
+   ],
+   "start": 0.1,
+   "says": "A small bat. Two kinds of big fish died with one of these bats at their jaws.",
+   "tone": "#6a5648",
+   "roam": [
+    9,
+    6,
+    50
+   ]
+  },
+  {
+   "name": "Pumiliornis",
+   "plan": "seabird",
+   "len_m": 0.08,
+   "zone": "air",
+   "home": [
+    -2.0,
+    10.4
+   ],
+   "start": 0.4,
+   "says": "A tiny bird that died with a stomach full of pollen.",
+   "tone": "#c8703a",
+   "roam": [
+    3.4,
+    2.4,
+    10
+   ]
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "forest",
+ "unit_m": 0.2,
+ "pal": {
+  "deep": "#0f3a34",
+  "water2": "#1d5146",
+  "shallow": "#3f7358",
+  "shoal": "#6f8f62",
+  "wet": "#3c3a2a"
+ },
+ "world_m": {
+  "w": 320,
+  "h": 320
+ },
+ "open": {
+  "x": 2,
+  "y": 0,
+  "across_m": 36,
+  "wide_m": 16
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "west",
+  "shadow": 0.9
+ },
+ "ground": [
+  {
+   "id": "lake",
+   "from": "lake",
+   "says": "A deep, still lake in the bowl of an old volcano.",
+   "look": "dark green water, darker toward the middle",
+   "pool": true,
+   "outline": [
+    [
+     4,
+     -158
+    ],
+    [
+     158,
+     -158
+    ],
+    [
+     158,
+     158
+    ],
+    [
+     10,
+     158
+    ],
+    [
+     2,
+     70
+    ],
+    [
+     8,
+     34
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     1,
+     -8
+    ],
+    [
+     5,
+     -22
+    ],
+    [
+     -2,
+     -44
+    ],
+    [
+     6,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "shore",
+   "from": "shore",
+   "says": "Damp ground at the edge of the lake, under the trees.",
+   "look": "soft dark mud",
+   "surface": "marsh",
+   "outline": [
+    [
+     -3,
+     -30
+    ],
+    [
+     3,
+     -24
+    ],
+    [
+     0,
+     -10
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     -3,
+     16
+    ],
+    [
+     -2,
+     2
+    ],
+    [
+     -5,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "lilies",
+   "from": "water-colour",
+   "says": "Green water, with leaves floating near the edge.",
+   "look": "floating leaves",
+   "surface": "floating",
+   "outline": [
+    [
+     5,
+     14
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     9,
+     28
+    ],
+    [
+     4,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "forest",
+   "from": "trees",
+   "says": "Warm, leafy forest.",
+   "look": "crowns of broad leaves",
+   "form": "broadleaf",
+   "tall_m": 26,
+   "crown_m": 17,
+   "at": [
+    [
+     -17,
+     10
+    ],
+    [
+     -22,
+     -9
+    ],
+    [
+     -13,
+     30
+    ],
+    [
+     -15,
+     -27
+    ],
+    [
+     -34,
+     2
+    ],
+    [
+     -32,
+     24
+    ],
+    [
+     -34,
+     -24
+    ],
+    [
+     -20,
+     48
+    ],
+    [
+     -22,
+     -48
+    ],
+    [
+     -46,
+     12
+    ],
+    [
+     -46,
+     -12
+    ],
+    [
+     -10,
+     62
+    ],
+    [
+     -12,
+     -66
+    ]
+   ]
+  },
+  {
+   "id": "undergrowth",
+   "from": "flowers",
+   "says": "Plants with flowers that birds visited.",
+   "look": "lower plants at the water’s edge",
+   "form": "broadleaf",
+   "tall_m": 5,
+   "crown_m": 6,
+   "at": [
+    [
+     -4,
+     12
+    ],
+    [
+     -8,
+     -14
+    ],
+    [
+     -5.4,
+     -19
+    ],
+    [
+     -9,
+     19
+    ],
+    [
+     -4,
+     28
+    ],
+    [
+     -2,
+     -34
+    ]
+   ]
+  },
+  {
+   "id": "branch",
+   "from": "trees",
+   "says": "A fallen branch, leaning out over the water.",
+   "look": "a mossy branch",
+   "at": [
+    [
+     1,
+     -1.6,
+     13,
+     0.35,
+     1.3
+    ],
+    [
+     -8,
+     3,
+     8,
+     1.9,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "eruption",
+  "lava",
+  "snow",
+  "people",
+  "grassland",
+  "dinosaur",
+  "crocodile"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is caught or eaten in this scene",
+   "no herds, flocks or shoals"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 0,
+  "wide_m": 25
+ },
+ "acts_s": 150,
+ "acts": [
+  {
+   "at": 0,
+   "say": "A warm evening. The lake is quite still.",
+   "from": "light",
+   "sun": 0.22,
+   "wind": 0.04
+  },
+  {
+   "at": 40,
+   "say": "Mist gathers over the water.",
+   "from": "light",
+   "sun": 0.12,
+   "mist": 0.7,
+   "wind": 0.03
+  },
+  {
+   "at": 76,
+   "say": "Warm rain rings the lake.",
+   "from": "rain",
+   "sun": 0.6,
+   "cloud": 0.8,
+   "rain": 0.8,
+   "wind": 0.3
+  },
+  {
+   "at": 112,
+   "say": "The rain stops. Gold light on wet leaves.",
+   "from": "light",
+   "sun": 0.3,
+   "cloud": 0.15,
+   "wind": 0.1
+  }
+ ]
+}

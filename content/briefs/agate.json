@@ -1,0 +1,279 @@
+{
+ "id": "agate",
+ "site": "agate",
+ "title": "The Agate waterhole",
+ "current_as_of": "2026-12-21",
+ "summary": "A shrinking waterhole in a wide, dry river valley in Nebraska, between 23 and 22 million years ago. Rhinos and clawed Moropus drank there, and bear dogs raised young in dens close by.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today this is dry, short-grass country by the little Niobrara River in Nebraska.",
+    "status": "documented",
+    "why": "The book on the dens describes the park as shortgrass prairie in the upper Niobrara valley.",
+    "refs": [
+     "hunt2019"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "The animals lived between about 23 and 22 million years ago, early in the Miocene.",
+    "status": "documented",
+    "why": "The 2019 book gives this age. An older paper from 1983 says 20 million, before the newer dates.",
+    "refs": [
+     "hunt2019",
+     "hunt1983"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "river",
+    "says": "The river was wide, sandy and shallow. It split into many small streams, and at times it stopped flowing.",
+    "status": "documented",
+    "why": "The rocks show sandy streams that ran only now and then, in wide, shallow valleys.",
+    "refs": [
+     "hunt1990",
+     "hunt1983"
+    ],
+    "look": "a broad pale ribbon of sand with thin, plaited threads of water; most of the bed dry; many low bars; never one deep blue river"
+   },
+   {
+    "id": "waterhole",
+    "says": "A shallow waterhole lay in the valley, with pale mud around it.",
+    "status": "documented",
+    "why": "Waterholes stood in or beside the valleys and filled with ash and limy mud. The great bone beds are in that mud.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "an irregular pool, milky green in the middle, with rings of cream and grey mud where the water has drawn back. Its size is not given"
+   },
+   {
+    "id": "water-life",
+    "says": "Water plants, snails and tiny shelled creatures lived in the pool.",
+    "status": "documented",
+    "why": "The mud holds stoneworts, algae called diatoms, pond snails and ostracods.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "soft green clouds under the water at the edge; a few snail specks close up. No fish: none is reported from the waterhole in the abstract"
+   },
+   {
+    "id": "bank",
+    "says": "The bear dogs dug their dens in the flat ground beside the river.",
+    "status": "documented",
+    "why": "The dens were dug in the floodplain of a stream that split and shifted.",
+    "refs": [
+     "hunt1983"
+    ],
+    "look": "a low, firm bank a little above the sand, with a few dark burrow mouths about as wide as a wolf or hyena den and a fan of fresh pale soil below each. The spacing is a guess"
+   },
+   {
+    "id": "plain",
+    "says": "Between the valleys lay wide, almost level plains covered in wind-blown ash dust.",
+    "status": "documented",
+    "why": "Nearly nine-tenths of the rock is ashy silt that fell from the air, with old soils in it.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "broad buff and grey-brown ground with soft wind streaks and darker patches of old soil; gentle swells only"
+   },
+   {
+    "id": "relief",
+    "says": "There were no mountains close by. The valley was wide with low sides.",
+    "status": "inferred",
+    "why": "The rocks describe wide, shallow valleys. How far away any hills stood was not found.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "very soft shadows; the valley shows by its colour and its low lip, not by cliffs. The bluffs seen in the park today were cut much later: leave them out"
+   },
+   {
+    "id": "grass",
+    "says": "Grass grew here, with open ground between.",
+    "status": "inferred",
+    "why": "Tiny plant grains in rocks from Nebraska and nearby states show that open-country grasses took over 27 to 23 million years ago or a little later. That is a picture of the region, not of this one pool.",
+    "refs": [
+     "stromberg2005"
+    ],
+    "look": "thin, tufted, straw and sage-green grass with bare soil showing; not a lawn and not tall modern prairie"
+   },
+   {
+    "id": "trees",
+    "says": "A few bushes and small trees may have stood by the streambed.",
+    "status": "imagined",
+    "why": "No plant fossil from Agate was found in what was read. Moropus is thought to have eaten leaves, which is a weak clue.",
+    "refs": [],
+    "look": "sparse grey-green dots along the valley only; keep them few and do not name a kind"
+   },
+   {
+    "id": "light",
+    "says": "The sky was often clear and the light strong.",
+    "status": "imagined",
+    "why": "The climate was half dry, with seasons. Cloud and light leave no fossil.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "warm, slightly hazy light; long shadows at the start and end of the day; dust in the air near the animals’ feet"
+   },
+   {
+    "id": "drought",
+    "says": "In dry times the streams stopped and the waterhole shrank.",
+    "status": "documented",
+    "why": "The rocks show streams that stopped and lakes that dried out. That dry weather caused the deaths at this pool is the usual reading, not a proven fact.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "over a minute the pool pulls inward and leaves new mud rings and cracks; the stream threads fade to damp sand",
+    "event": "drought"
+   },
+   {
+    "id": "dust",
+    "says": "Wind carried fine volcanic ash and laid it over the plain.",
+    "status": "documented",
+    "why": "Dust-like volcanic ash fell from the air and covered both valleys and plains.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "thin tan veils sliding across the plain, all one way; a pale film settles on the grass. The wind’s direction is not known",
+    "event": "dust"
+   },
+   {
+    "id": "ash",
+    "says": "Ash came from volcanoes far away.",
+    "status": "inferred",
+    "why": "The ash was carried into the middle of the continent by wind. Whether any one day had a visible ash fall is not shown, and the volcanoes were not named in what was read.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "if used: a dull grey sky and a slow, even greying of the ground. No volcano in view",
+    "event": "ash"
+   },
+   {
+    "id": "flood",
+    "says": "After rain, water could rush down the sandy river again.",
+    "status": "inferred",
+    "why": "The streams ran only at times and carried ashy sand. A single flood day is a guess.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "brown water fills the thin threads first, then joins them across the bars; it does not reach the den mouths",
+    "event": "flood"
+   },
+   {
+    "id": "dry-winter",
+    "says": "Winters may have been drier than before.",
+    "status": "inferred",
+    "why": "Chemistry in old clays and soils across the region fits less winter rain between 26 and 15 million years ago.",
+    "refs": [
+     "kukla2022"
+    ],
+    "look": "for a winter view: bleached grass, low sun and bare sand. No snow: none is reported",
+    "event": "season"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from the river, waterhole and plain beds around Agate.",
+    "status": "documented",
+    "why": "Rhinos, Moropus and entelodonts share the waterhole and river beds. Oreodonts and camels lived on the plains and were found in the dens. The dens and pool may differ in age by an unknown amount.",
+    "refs": [
+     "hunt1990",
+     "hunt1983",
+     "hunt2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "dens",
+    "says": "Bear dogs used burrows on one low hill again and again.",
+    "status": "documented",
+    "why": "In all, six kinds of meat-eater used the dens over time. Bear dogs were the main ones. When they were found, these were the oldest known dens of large meat-eating mammals.",
+    "refs": [
+     "hunt1983",
+     "hunt2019"
+    ],
+    "look": "one or two bear dogs resting at a burrow mouth, with one smaller young one; at most a mother and young together",
+    "together": "same-formation"
+   },
+   {
+    "id": "den-food",
+    "says": "The dens held remains of oreodonts, camels and a newborn rhino.",
+    "status": "documented",
+    "why": "These are read as traces of prey. Which den animal brought each one is not known.",
+    "refs": [
+     "hunt2019"
+    ],
+    "look": "do not draw a hunt or remains; have the grazing animals keep their distance from the bank",
+    "together": "same-formation"
+   },
+   {
+    "id": "young-males",
+    "says": "Young grown-up male rhinos died more often than other rhinos.",
+    "status": "documented",
+    "why": "Counts by age show a jump in male deaths early in adult life. Fighting between males is one possible reason.",
+    "refs": [
+     "mihlbachler2007"
+    ],
+    "look": "most rhinos near one another at the pool, with a young male or two off to the side. That spacing is imagined",
+    "together": "same-formation"
+   },
+   {
+    "id": "who-walked-where",
+    "says": "Rhinos, Moropus and Daeodon used the valley. Oreodonts and camels were mostly out on the plain.",
+    "status": "inferred",
+    "why": "That is where their bones are most common. Bones show where animals died, and they moved about in life.",
+    "refs": [
+     "hunt1990"
+    ],
+    "look": "big animals and trails near the pool; small groups on the pale plain",
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "It is a dry evening. Small rhinos stand at the edge of the shrinking pool. A Moropus wades in to drink. Across the sand, a mother bear dog comes out of her den, and her young one follows.",
+    "status": "imagined",
+    "why": "The pool, the animals, and the mother and young are all known from fossils. That they were there on one evening is a guess.",
+    "refs": [
+     "hunt1990",
+     "hunt1983",
+     "hunt2019"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "cook",
+    "says": "A rancher, James Cook, noticed bones here in the 1880s.",
+    "status": "documented",
+    "why": "The book on the dens tells the story of Cook and the scientists who came later.",
+    "refs": [
+     "hunt2019"
+    ]
+   },
+   {
+    "id": "early-digs",
+    "says": "In the early 1900s museums dug whole skeletons from two small hills.",
+    "status": "documented",
+    "why": "Digging went on for about twenty years. Peterson wrote about the quarry in 1906.",
+    "refs": [
+     "hunt2019",
+     "peterson1906"
+    ]
+   },
+   {
+    "id": "dens-found",
+    "says": "In 1981 scientists went back to an old quarry and saw what others had missed: the bones lay in dens.",
+    "status": "documented",
+    "why": "University of Nebraska scientists reopened the quarry and reported the dens in 1983.",
+    "refs": [
+     "hunt1983",
+     "hunt2019"
+    ]
+   }
+  ]
+ }
+}

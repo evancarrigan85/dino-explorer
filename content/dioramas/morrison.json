@@ -1,0 +1,541 @@
+{
+ "id": "morrison",
+ "site": "morrison",
+ "name": "Dry Mesa",
+ "where": "Western Colorado, USA",
+ "when": "about 151 million years ago",
+ "t": 151,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Supersaurus",
+   "plan": "sauropod",
+   "len_m": 34,
+   "zone": "bank",
+   "home": [
+    12,
+    -7
+   ],
+   "start": 0.12,
+   "says": "One of the longest animals that ever walked. This is where it was first found.",
+   "tone": "#7a7460"
+  },
+  {
+   "name": "Camarasaurus",
+   "plan": "sauropod",
+   "len_m": 15,
+   "zone": "bank",
+   "home": [
+    18,
+    -26
+   ],
+   "start": 0.3,
+   "says": "A sturdy long-neck. Its teeth show it drank water from far-off mountains.",
+   "tone": "#8a7350",
+   "n": 2,
+   "lives": "pair",
+   "from": "trek"
+  },
+  {
+   "name": "Allosaurus",
+   "plan": "theropod",
+   "len_m": 8.5,
+   "zone": "bank",
+   "home": [
+    -26,
+    2
+   ],
+   "start": 0.2,
+   "says": "The most common big hunter here. Bones of young and old have been found.",
+   "tone": "#8a5f3c"
+  },
+  {
+   "name": "Torvosaurus",
+   "plan": "theropod",
+   "len_m": 9,
+   "zone": "bank",
+   "home": [
+    20,
+    14
+   ],
+   "start": 0.7,
+   "says": "A rare, heavy hunter with huge teeth.",
+   "tone": "#5f5242"
+  },
+  {
+   "name": "Mesadactylus",
+   "plan": "pterosaur",
+   "len_m": 0.7,
+   "zone": "air",
+   "home": [
+    -2,
+    -10
+   ],
+   "start": 0.2,
+   "says": "A small flying reptile, named from this quarry.",
+   "n": 2
+  },
+  {
+   "name": "Eutretauranosuchus",
+   "plan": "croc",
+   "len_m": 1.8,
+   "zone": "edge",
+   "home": [
+    -8,
+    -30
+   ],
+   "start": 0.3,
+   "says": "A crocodile cousin with a long, flat snout."
+  },
+  {
+   "name": "Dinochelys",
+   "plan": "turtle",
+   "len_m": 0.25,
+   "zone": "edge",
+   "home": [
+    -6,
+    2
+   ],
+   "start": 0.5,
+   "says": "A small river turtle. A young one here kept its skull and neck."
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "plain",
+ "green": 0.9,
+ "pal": {
+  "sand": "#a8805c",
+  "sand1": "#9c7654",
+  "sand2": "#cdaa7c",
+  "sand3": "#7c6a56",
+  "wet": "#6b5444",
+  "deep": "#355650",
+  "water2": "#4e6e62",
+  "shallow": "#7c8a70",
+  "shoal": "#b0a27c",
+  "green": "#5a6a38",
+  "green2": "#96954e",
+  "rust": "#8c5a42"
+ },
+ "world_m": {
+  "w": 620,
+  "h": 620
+ },
+ "open": {
+  "x": 4,
+  "y": -6,
+  "across_m": 92,
+  "wide_m": 46
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "north-west",
+  "shadow": 0.8
+ },
+ "ground": [
+  {
+   "id": "river",
+   "from": "river",
+   "says": "A winding river, low in the dry season.",
+   "look": "a wide sandy bed with a thin green channel",
+   "centreline": [
+    [
+     70,
+     -310
+    ],
+    [
+     34,
+     -170
+    ],
+    [
+     46,
+     -110
+    ],
+    [
+     22,
+     -66
+    ],
+    [
+     -10,
+     -44
+    ],
+    [
+     -17,
+     -14
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     12,
+     38
+    ],
+    [
+     -12,
+     70
+    ],
+    [
+     -30,
+     120
+    ],
+    [
+     10,
+     310
+    ]
+   ],
+   "width_m": [
+    24,
+    22,
+    24,
+    22,
+    20,
+    22,
+    20,
+    22,
+    24,
+    22,
+    26
+   ]
+  },
+  {
+   "id": "bars",
+   "from": "sandbars",
+   "says": "A bare bar of sand and pebbles. The water is low.",
+   "look": "pale sand on the inside of the bend",
+   "surface": "sandy",
+   "outline": [
+    [
+     -5,
+     -32
+    ],
+    [
+     6,
+     -36
+    ],
+    [
+     14,
+     -20
+    ],
+    [
+     14,
+     -4
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     -2,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "stones",
+   "from": "sandbars",
+   "says": "Pebbles the last flood dropped.",
+   "look": "a tongue of gravel",
+   "surface": "gravel",
+   "outline": [
+    [
+     6,
+     -34
+    ],
+    [
+     16,
+     -38
+    ],
+    [
+     22,
+     -26
+    ],
+    [
+     16,
+     -18
+    ],
+    [
+     10,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pond",
+   "from": "ponds",
+   "says": "A small pond on the plain.",
+   "look": "a green pond with wet ground round it",
+   "pool": true,
+   "outline": [
+    [
+     28,
+     6
+    ],
+    [
+     36,
+     2
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     34,
+     18
+    ],
+    [
+     27,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "wet-ground",
+   "from": "ponds",
+   "says": "Wet ground round the pond.",
+   "look": "soft dark ground",
+   "surface": "marsh",
+   "outline": [
+    [
+     22,
+     2
+    ],
+    [
+     36,
+     -4
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     50,
+     20
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     22,
+     18
+    ]
+   ]
+  },
+  {
+   "id": "banks",
+   "from": "banks",
+   "says": "A low bank.",
+   "look": "cut banks and soft swells",
+   "hills": [
+    [
+     -40,
+     10,
+     30,
+     4
+    ],
+    [
+     30,
+     40,
+     34,
+     4.4
+    ],
+    [
+     34,
+     -50,
+     30,
+     3.6
+    ],
+    [
+     -44,
+     -60,
+     34,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "flood-way",
+   "from": "event-flood",
+   "says": "The way the last flood spread over the bank.",
+   "look": "a dry, sandy cut",
+   "swale": true,
+   "centreline": [
+    [
+     -22,
+     -20
+    ],
+    [
+     -32,
+     -26
+    ],
+    [
+     -46,
+     -24
+    ],
+    [
+     -70,
+     -34
+    ]
+   ],
+   "width_m": [
+    5,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "trees",
+   "from": "river-trees",
+   "says": "Tall trees along the river.",
+   "look": "dark, narrow conifers near the water",
+   "form": "conifer",
+   "tall_m": 22,
+   "crown_m": 9,
+   "scatter": {
+    "gap_m": 15,
+    "keep": 0.5,
+    "shore_m": [
+     3,
+     20
+    ],
+    "clear": [
+     [
+      8,
+      -14,
+      16
+     ],
+     [
+      14,
+      6,
+      12
+     ],
+     [
+      -26,
+      -6,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "shrubs",
+   "from": "open-plain",
+   "says": "Low plants, and a tree here and there.",
+   "look": "small, dusty bushes",
+   "form": "broadleaf",
+   "tall_m": 2.4,
+   "crown_m": 3.6,
+   "scatter": {
+    "gap_m": 14,
+    "keep": 0.4,
+    "shore_m": [
+     8,
+     900
+    ],
+    "clear": [
+     [
+      14,
+      -6,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "id": "logs",
+   "from": "river-trees",
+   "says": "A trunk the river left behind.",
+   "look": "bleached logs on the bar",
+   "at": [
+    [
+     4,
+     -27,
+     9,
+     0.5,
+     0.8
+    ],
+    [
+     10,
+     -12,
+     7,
+     2.2,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "grass",
+  "flower",
+  "palm",
+  "snow",
+  "people",
+  "bird",
+  "lake shore"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is chasing anybody",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 4,
+  "y": -4,
+  "wide_m": 64
+ },
+ "acts_s": 170,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Dry heat. The river is a string of pools.",
+   "from": "event-drought",
+   "sun": 1,
+   "wind": 0.2
+  },
+  {
+   "at": 40,
+   "say": "Wind lifts dust from the plain.",
+   "from": "event-dust",
+   "sun": 0.9,
+   "wind": 0.9,
+   "dust": 0.7
+  },
+  {
+   "at": 76,
+   "say": "Far off, rain has fallen.",
+   "from": "far-hills",
+   "sun": 0.7,
+   "wind": 0.5,
+   "cloud": 0.7
+  },
+  {
+   "at": 102,
+   "say": "The flood comes down the channel.",
+   "from": "event-flood",
+   "sun": 0.7,
+   "wind": 0.6,
+   "cloud": 0.9,
+   "rain": 0.7,
+   "flood": 1
+  },
+  {
+   "at": 140,
+   "say": "It drops its sand and goes. Evening on the bars.",
+   "from": "event-flood",
+   "sun": 0.12,
+   "wind": 0.1,
+   "cloud": 0.2,
+   "flood": 0.35
+  }
+ ]
+}

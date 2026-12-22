@@ -1,0 +1,327 @@
+{
+ "id": "messel",
+ "site": "messel",
+ "title": "The Messel crater lake",
+ "current_as_of": "2026-12-21",
+ "summary": "A deep lake in an old volcanic crater in what is now Germany, about 48 million years ago, ringed by warm forest: a flower-visiting bird, bats, a young primate, a tiny horse, a snake with its last meal, and turtles in pairs.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "A pit between Darmstadt and Frankfurt in Germany.",
+    "status": "documented",
+    "why": "The turtle paper puts it between Darmstadt and Frankfurt. The pit is a UNESCO World Heritage Site.",
+    "refs": [
+     "joyce2012",
+     "smith2024"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 48 million years ago, in the Eocene.",
+    "status": "documented",
+    "why": "Papers read say 47 or 48 million years. The lake’s place is near the join between the early and middle Eocene.",
+    "refs": [
+     "franzen2009",
+     "smith2024",
+     "franzen2015"
+    ]
+   },
+   {
+    "id": "how-long",
+    "says": "The fine lake mud built up, layer on layer, for about 640,000 years.",
+    "status": "documented",
+    "why": "Counted from thin yearly layers in the rock.",
+    "refs": [
+     "liesegang2022",
+     "lenz2018"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "lake",
+    "says": "One deep, still lake in the bowl of an old volcano: a maar.",
+    "status": "documented",
+    "why": "Hot rock met water underground and blew out a pit. The pit filled with water. The papers call it a volcanic maar lake.",
+    "refs": [
+     "joyce2012",
+     "smith2024"
+    ],
+    "picture": "one lake, roughly round, filling most of the frame; dark centre; no river running through"
+   },
+   {
+    "id": "two-waters",
+    "says": "Living water on top. Below it, still water with no fish, where nothing rotted quickly.",
+    "status": "documented",
+    "why": "The turtles paired in safe water near the top and died when they sank into poisonous layers.",
+    "refs": [
+     "joyce2012"
+    ],
+    "picture": "only the top is seen from above; deep water simply reads darker"
+   },
+   {
+    "id": "hills",
+    "says": "Beyond the ring, more forest.",
+    "status": "imagined",
+    "why": "The land was forested, but the shape of the hills farther off was not found. Keep them low and plain.",
+    "refs": [
+     "smith2024"
+    ],
+    "picture": "rolling green, fading at the edges"
+   },
+   {
+    "id": "shore",
+    "says": "A narrow, shady edge where the trees come close to the water.",
+    "status": "imagined",
+    "why": "The steep bowl suggests little beach. No paper we could read describes the shore.",
+    "refs": [],
+    "picture": "overhanging crowns, fallen leaves, a few wet logs; a thin line of dark mud; no wide sand"
+   },
+   {
+    "id": "ground",
+    "says": "Dark, damp ground under the trees, covered with fallen leaves.",
+    "status": "imagined",
+    "why": "The black rock is lake mud, not forest soil. The colour of the soil is not recorded in anything we read.",
+    "refs": [],
+    "picture": "dark brown leaf litter with a few gaps"
+   },
+   {
+    "id": "water-colour",
+    "says": "Green-tinted water, darker toward the middle.",
+    "status": "imagined",
+    "why": "The mud holds layers rich in algae and bacteria, so a green tint is reasonable. No rock records the colour itself.",
+    "refs": [
+     "liesegang2022"
+    ],
+    "picture": "soft bottle green at the edge to near black in the middle"
+   },
+   {
+    "id": "trees",
+    "says": "Warm, leafy forest, close to a tropical one but not a tropical rainforest.",
+    "status": "documented",
+    "why": "Experts call it “paratropical”. A 2024 count of life here says there is no evidence that it was a tropical rainforest.",
+    "refs": [
+     "smith2024"
+    ],
+    "picture": "a closed, many-toned canopy of broad crowns; different sizes, no single repeated tree"
+   },
+   {
+    "id": "flowers",
+    "says": "Some plants had flowers that birds visited.",
+    "status": "documented",
+    "why": "Pollen of a flowering plant was found in a bird’s stomach. Which plant, and the colour of its flowers, is not known.",
+    "refs": [
+     "mayr2014"
+    ],
+    "picture": "a few small pale blossoms near the bird; no named flower"
+   },
+   {
+    "id": "regrowth",
+    "says": "The blast flattened the land. Plants came back within decades, and at last a full forest grew inside the crater too.",
+    "status": "documented",
+    "why": "Pollen from 680 samples of a drill core shows the return, step by step.",
+    "refs": [
+     "lenz2018"
+    ],
+    "picture": "for the building sequence: bare ring, then low green, then full forest, then animals"
+   },
+   {
+    "id": "left-out",
+    "says": "No erupting volcano, lava or smoke. No grassland, desert, sea, snow or great river. No palm beach. No pit or diggers: those are today’s.",
+    "status": "inferred",
+    "why": "The volcano had made the lake long before this scene. The papers describe a forest lake. Palms may well have grown here, but we read no paper that shows it.",
+    "refs": [
+     "smith2024",
+     "lenz2018"
+    ],
+    "not": "active volcano, lava, smoke plume, bare cinder cone, grass plains, reeds drawn as grass, desert, sea, beach, waterfall, large river, cliffs, snow, named palms, dinosaurs, whales, big horses, herds, open-pit mine"
+   },
+   {
+    "id": "light",
+    "says": "A warm, damp evening, with low gold light on the trees.",
+    "status": "imagined",
+    "why": "The hour is chosen so that a bird and a bat can both be in the air. No fossil gives a time of day.",
+    "refs": [],
+    "picture": "long soft shadows from the west rim; the lake still bright"
+   }
+  ],
+  "weather": [
+   {
+    "id": "blast",
+    "says": "Steam and rock burst from the ground and make the crater.",
+    "status": "documented",
+    "why": "This made the lake basin. It came before the scene, so use it only to build the land.",
+    "refs": [
+     "joyce2012",
+     "lenz2018"
+    ],
+    "kind": "land",
+    "when": "before the scene"
+   },
+   {
+    "id": "ash-fall",
+    "says": "A thin fall of ash settles on the lake.",
+    "status": "inferred",
+    "why": "One marker layer in the mud is best explained as volcanic ash from outside the lake. How it looked as it fell is imagined.",
+    "refs": [
+     "liesegang2022"
+    ],
+    "kind": "land",
+    "when": "rare, once in a very long time",
+    "picture": "a faint grey veil and a dull skin on the water; no fire"
+   },
+   {
+    "id": "algae",
+    "says": "The water turns greener as algae grow.",
+    "status": "inferred",
+    "why": "Layers rich in algae and bacteria are found round the ash layer. The mud is layered year by year. The season of the green is not claimed here.",
+    "refs": [
+     "liesegang2022"
+    ],
+    "kind": "water",
+    "when": "came and went"
+   },
+   {
+    "id": "wetter-times",
+    "says": "Over thousands of years, times a little warmer and wetter came and went.",
+    "status": "documented",
+    "why": "The mix of plants in the pollen record grew richer in the warmer, wetter times.",
+    "refs": [
+     "lenz2018"
+    ],
+    "kind": "climate",
+    "when": "over thousands of years, not one day"
+   },
+   {
+    "id": "rain",
+    "says": "Warm rain falls on the lake.",
+    "status": "imagined",
+    "why": "Rain fell here, or the forest could not have grown. A single shower is the artist’s.",
+    "refs": [
+     "lenz2018"
+    ],
+    "kind": "weather",
+    "when": "any time",
+    "picture": "rings on the water, darker leaves, thin mist after; no storm damage"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals are all from the same lake rocks. The lake lasted hundreds of thousands of years, so they did not all meet on one evening.",
+    "status": "inferred",
+    "why": "Some links are direct: snake, lizard and insect in one fossil; bats with two kinds of fish. The rest share the place.",
+    "refs": [
+     "smith2016",
+     "vullo2024",
+     "liesegang2022"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "turtle-pairs",
+    "says": "Two turtles swim side by side near the top of the lake.",
+    "status": "documented",
+    "why": "Male and female pairs are preserved together. Swimming in open view is the artist’s choice.",
+    "refs": [
+     "joyce2012"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "no-herds",
+    "says": "No herds, flocks or shoals are drawn.",
+    "status": "inferred",
+    "why": "We read no fossil evidence for a group at Messel. Many bats in the same rocks are not a flock.",
+    "refs": [
+     "vullo2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "small-horses",
+    "says": "One tiny horse at the forest edge.",
+    "status": "imagined",
+    "why": "The horse is real. Where it stood is the artist’s choice.",
+    "refs": [
+     "franzen2015"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "not-shown",
+    "says": "Many more living things were found here than can be drawn: the list has 1,409 entries.",
+    "status": "documented",
+    "why": "The 2024 list has 1,409 entries, from tiny fossils to mammals. It is a list of names, so the true number of species is smaller.",
+    "refs": [
+     "smith2024"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A quiet evening. Two turtles swim near the top of the lake. A bat dips over the water, and a gar hangs below. Ida sits on a branch over the lake. A tiny horse stands at the forest edge.",
+    "status": "imagined",
+    "why": "Each animal is real and from this lake. The meeting is not recorded by any fossil.",
+    "refs": [
+     "joyce2012",
+     "vullo2024",
+     "mayr2014",
+     "franzen2009",
+     "smith2016"
+    ]
+   },
+   {
+    "id": "no-catching",
+    "says": "The meals are told on the cards, not acted out.",
+    "status": "imagined",
+    "why": "The fossils show what was eaten. They do not show the chase.",
+    "refs": [
+     "smith2016",
+     "vullo2024"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "ida-2009",
+    "says": "In 2009 scientists described Ida, a nearly whole young primate.",
+    "status": "documented",
+    "why": "Her skeleton, the outline of her body and her last food were kept in the rock.",
+    "refs": [
+     "franzen2009"
+    ]
+   },
+   {
+    "id": "turtles-2012",
+    "says": "In 2012 a team showed that the turtle pairs were couples.",
+    "status": "documented",
+    "why": "It was the first record of its kind for any fossil animal with a backbone.",
+    "refs": [
+     "joyce2012"
+    ]
+   },
+   {
+    "id": "foal-2015",
+    "says": "In 2015 scientists described a foal still inside its mother.",
+    "status": "documented",
+    "why": "X-rays showed a nearly complete little skeleton.",
+    "refs": [
+     "franzen2015"
+    ]
+   },
+   {
+    "id": "snake-2016",
+    "says": "In 2016 two scientists described the insect in the lizard in the snake.",
+    "status": "documented",
+    "why": "It was only the second fossil of animals with backbones to show three steps of a food chain at once.",
+    "refs": [
+     "smith2016"
+    ]
+   }
+  ]
+ }
+}

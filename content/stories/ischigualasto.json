@@ -1,0 +1,202 @@
+{
+ "site": "ischigualasto",
+ "about": "Ischigualasto as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 230.8,
+ "to": 228.9,
+ "lead": [
+  {
+   "name": "Eoraptor",
+   "did": "Darted about on two legs",
+   "status": "documented",
+   "refs": [
+    "sereno1993",
+    "sereno2012"
+   ],
+   "why": "Its skeleton was first described in 1993. A full study in 2012 placed it at the base of the long-necked dinosaurs. Its two-legged walk is read from its skeleton; the darting is the artist’s."
+  },
+  {
+   "name": "Herrerasaurus",
+   "did": "Grasped and raked with its hands",
+   "status": "documented",
+   "refs": [
+    "sereno1992",
+    "rogers1992"
+   ],
+   "why": "A complete skull and skeleton from these rocks show a nimble animal that ran on two legs, with short arms built to grasp and rake."
+  },
+  {
+   "name": "Hyperodapedon",
+   "did": "The commonest animal of the plain",
+   "status": "documented",
+   "refs": [
+    "gentil2021",
+    "rogers1992"
+   ],
+   "why": "A study of its skull calls Hyperodapedon sanjuanensis the most abundant four-legged animal in these rocks. Rhynchosaurs lead the count in the lower half."
+  },
+  {
+   "name": "Saurosuchus",
+   "did": "Probably ate the soft parts of its food",
+   "status": "inferred",
+   "refs": [
+    "fawcett2023"
+   ],
+   "why": "A computer model of a young skull gave a weak bite, about like a living gharial’s. The study thinks it kept its teeth off bone. That it lived here is documented."
+  },
+  {
+   "name": "Exaeretodon",
+   "did": "Changed its diet as it grew up",
+   "status": "inferred",
+   "refs": [
+    "wynd2022",
+    "rogers1992"
+   ],
+   "why": "Skulls of many ages show it. Small ones crushed their food and may have eaten animals. Big ones chewed plants. That it lived here is documented; the change of diet is worked out from skulls."
+  }
+ ],
+ "web": {
+  "title": "The plain at Ischigualasto",
+  "where": "Argentina, about 230 million years ago",
+  "also": {
+   "Bones": "A meal, not a kind of animal.",
+   "An unknown bone-eating hunter": "Known only from its droppings.",
+   "Soft meat": "A kind of food, not one animal."
+  },
+  "note": "Fossil droppings here hold bits of bone, so some hunter could digest it. We don’t know which one. The other links are worked out from teeth and skulls.",
+  "refs": [
+   "cox1965",
+   "fawcett2023",
+   "gentil2021",
+   "hollocher2005",
+   "wynd2022"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants",
+    "🌿",
+    0
+   ],
+   "hyp": [
+    "Hyperodapedon",
+    "🦎",
+    1,
+    "Hyperodapedon"
+   ],
+   "exa": [
+    "Exaeretodon",
+    "🐾",
+    1,
+    "Exaeretodon"
+   ],
+   "isc": [
+    "Ischigualastia",
+    "🐗",
+    1,
+    "Ischigualastia"
+   ],
+   "bon": [
+    "Bones",
+    "🦴",
+    1
+   ],
+   "mea": [
+    "Soft meat",
+    "🥩",
+    1
+   ],
+   "unk": [
+    "An unknown bone-eating hunter",
+    "❔",
+    3
+   ],
+   "sau": [
+    "Saurosuchus",
+    "🐊",
+    3,
+    "Saurosuchus"
+   ],
+   "x4": [
+    "Herrerasaurus",
+    "🦖",
+    3
+   ],
+   "x5": [
+    "Sanjuansaurus",
+    "🦖",
+    3
+   ],
+   "x6": [
+    "Eoraptor",
+    "🦖",
+    1
+   ],
+   "x7": [
+    "Proterochampsa",
+    "🐊",
+    2
+   ],
+   "x8": [
+    "Ecteninion",
+    "🐾",
+    1
+   ]
+  },
+  "links": [
+   [
+    "bon",
+    "unk",
+    "proof",
+    "Fossil droppings from low in these rocks hold a few pieces of bone."
+   ],
+   [
+    "pla",
+    "hyp",
+    "likely",
+    "Rhynchosaurs had a beak and grinding tooth plates."
+   ],
+   [
+    "pla",
+    "exa",
+    "likely",
+    "Grown animals chewed plants, from the shape of their skulls. Young ones may have eaten small animals."
+   ],
+   [
+    "pla",
+    "isc",
+    "likely",
+    "Its whole family is read as plant-eating."
+   ],
+   [
+    "mea",
+    "sau",
+    "likely",
+    "A weak bite suggests it ate the softer parts."
+   ]
+  ]
+ },
+ "short": "Ischigualasto",
+ "say": "In Argentina, 230 million years ago, some of the first dinosaurs ran across a hot, red plain. They were not in charge. Beaked plant-eaters called Hyperodapedon crowded the riverbanks, and the biggest hunter was Saurosuchus, a cousin of crocodiles. Dinosaurs were only a small part of the crowd. Nobody watching would have guessed what came next.",
+ "rests": [
+  "plain",
+  "rivers",
+  "few-dinosaurs",
+  "fast-growth",
+  "together"
+ ],
+ "tie": {
+  "say": "Here the dinosaurs were the newcomers, and the crowd belonged to others.",
+  "how": "Scientists logged where hundreds of fossils came from. Dinosaurs were a small share of them.",
+  "status": "documented",
+  "refs": [
+   "curryrogers2024",
+   "rogers1993"
+  ]
+ },
+ "heads": {
+  "land": "On the plain"
+ },
+ "ground": {
+  "from": "pangaea",
+  "say": "Back then all the big lands were joined in one. This was its south-west."
+ }
+}

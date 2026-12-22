@@ -1,0 +1,155 @@
+{
+ "site": "morrison",
+ "about": "Dry Mesa as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 152,
+ "to": 150,
+ "lead": [
+  {
+   "name": "Supersaurus",
+   "did": "Grew longer than three buses",
+   "status": "documented",
+   "refs": [
+    "jensen1989"
+   ],
+   "why": "It was named from bones dug here. The quarry’s other giant names, Ultrasaurus and Dystylosaurus, are now mostly put down to the same animal."
+  },
+  {
+   "name": "Camarasaurus",
+   "did": "Walked to the hills and back",
+   "status": "documented",
+   "refs": [
+    "fricke2011"
+   ],
+   "why": "It is on the lists for this quarry. The travel story comes from teeth found at other Morrison sites."
+  },
+  {
+   "name": "Allosaurus",
+   "did": "Was the commonest hunter here",
+   "status": "documented",
+   "refs": [
+    "chure2020"
+   ],
+   "why": "A count of the quarry’s meat-eaters found at least 13 Allosaurus of many ages. The count is a meeting abstract that is not in Crossref."
+  },
+  {
+   "name": "Torvosaurus",
+   "did": "Had a skull over a metre long",
+   "status": "documented",
+   "refs": [
+    "warnercowgill2026"
+   ],
+   "why": "Its bones are known from this quarry. A better skull from the same rocks in north-west Colorado was about 1.2 m long."
+  },
+  {
+   "name": "Mesadactylus",
+   "did": "Flew over the river on skin wings",
+   "status": "documented",
+   "refs": [
+    "jensen1989",
+    "smith2004"
+   ],
+   "why": "It was named from hip bones found packed around the giant sauropod bones. Which family it belongs to is not settled."
+  }
+ ],
+ "web": {
+  "title": "Dry Mesa",
+  "where": "Western Colorado, about 151 million years ago",
+  "also": {
+   "Carcasses of big dinosaurs": "A meal, not a kind of animal."
+  },
+  "note": "No fossil meal has been found in this quarry. Both links are worked out, from teeth and from bite marks at another quarry in the same rock.",
+  "refs": [
+   "drumheller2020",
+   "fiorillo1998"
+  ],
+  "nodes": {
+   "pla": [
+    "Trees, ferns and other plants",
+    "🌲",
+    0
+   ],
+   "cam": [
+    "Camarasaurus",
+    "🦕",
+    1,
+    "Camarasaurus"
+   ],
+   "car": [
+    "Carcasses of big dinosaurs",
+    "🦴",
+    2
+   ],
+   "all": [
+    "Allosaurus",
+    "🦖",
+    3,
+    "Allosaurus"
+   ],
+   "x0": [
+    "Supersaurus",
+    "🦕",
+    1
+   ],
+   "x3": [
+    "Torvosaurus",
+    "🦖",
+    3
+   ],
+   "x4": [
+    "Mesadactylus",
+    "🪁",
+    2
+   ],
+   "x5": [
+    "Eutretauranosuchus",
+    "🐊",
+    2
+   ],
+   "x6": [
+    "Dinochelys",
+    "🐢",
+    1
+   ]
+  },
+  "links": [
+   [
+    "car",
+    "all",
+    "likely",
+    "Bite marks at another quarry in the same rock layer show big meat-eaters fed on dead dinosaurs."
+   ],
+   [
+    "pla",
+    "cam",
+    "likely",
+    "Its strong teeth wore differently from those of Diplodocus, so the two ate different plants."
+   ]
+  ]
+ },
+ "short": "Dry Mesa",
+ "say": "In Colorado, 151 million years ago, a long dry season drew giants to a shrinking river. Supersaurus was longer than three buses. At least six kinds of long-necked dinosaur are found in this one quarry, a world record. Allosaurus and Torvosaurus hunted here too. In the end, river sand covered the bones.",
+ "rests": [
+  "river",
+  "event-drought",
+  "six-giants",
+  "one-bed",
+  "together"
+ ],
+ "tie": {
+  "say": "People are still finding new giants in the bones from here.",
+  "how": "In 2024, seven back bones and a shin bone were shown to be Haplocanthosaurus, yet another long-neck.",
+  "status": "documented",
+  "refs": [
+   "boisvert2024"
+  ]
+ },
+ "heads": {
+  "land": "By the river",
+  "water": "In the shallows",
+  "air": "In the air"
+ },
+ "ground": {
+  "from": "today",
+  "say": "The old river bed is now high on a dry mesa."
+ }
+}

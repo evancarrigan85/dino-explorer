@@ -1,0 +1,501 @@
+{
+ "id": "labrea",
+ "site": "labrea",
+ "name": "Rancho La Brea",
+ "where": "Los Angeles, California",
+ "when": "about 36,000 years ago",
+ "t": 0.036,
+ "about": "The fields are explained in kemkem.json.",
+ "cast": [
+  {
+   "name": "Arctodus simus",
+   "plan": "beast",
+   "len_m": 2.5,
+   "zone": "bank",
+   "home": [
+    8.0,
+    -6.3
+   ],
+   "start": 0.1,
+   "says": "The biggest meat-eating land mammal here. At La Brea it ate plants too.",
+   "tone": "#6a4a30"
+  },
+  {
+   "name": "Smilodon fatalis",
+   "plan": "beast",
+   "len_m": 1.7,
+   "zone": "bank",
+   "home": [
+    -5.3,
+    -3.5
+   ],
+   "start": 0.3,
+   "says": "A strong cat with long, curved teeth. It may have lived in groups.",
+   "tone": "#b08a50",
+   "n": 2
+  },
+  {
+   "name": "Dire wolf",
+   "plan": "beast",
+   "len_m": 1.6,
+   "zone": "bank",
+   "home": [
+    -1.8,
+    -9.1
+   ],
+   "start": 0.6,
+   "says": "The most common large animal found here.",
+   "tone": "#8a7a64",
+   "n": 4
+  },
+  {
+   "name": "Paramylodon harlani",
+   "plan": "beast",
+   "len_m": 3.0,
+   "zone": "bank",
+   "home": [
+    9.4,
+    2.1
+   ],
+   "start": 0.2,
+   "says": "A big, slow plant-eater related to today’s tree sloths. It lived on the ground.",
+   "tone": "#7d5e3e"
+  },
+  {
+   "name": "Bison antiquus",
+   "plan": "beast",
+   "len_m": 3.0,
+   "zone": "bank",
+   "home": [
+    1.7,
+    -5.6
+   ],
+   "start": 0.1,
+   "says": "A big bison that visited in late spring.",
+   "tone": "#5c3e28",
+   "n": 7,
+   "lives": "herd",
+   "from": "bison-spring"
+  },
+  {
+   "name": "Western horse",
+   "plan": "beast",
+   "len_m": 2.3,
+   "zone": "bank",
+   "home": [
+    3.1,
+    9.8
+   ],
+   "start": 0.4,
+   "says": "A wild horse. It seems to have moved around less than the bison.",
+   "tone": "#a5774a",
+   "n": 3
+  },
+  {
+   "name": "Teratornis merriami",
+   "plan": "seabird",
+   "len_m": 3.5,
+   "zone": "air",
+   "home": [
+    0.3,
+    1.4
+   ],
+   "start": 0.2,
+   "says": "A huge soaring bird with wings about 3 to 4 metres across.",
+   "tone": "#3c3834",
+   "len_is": "wingspan"
+  },
+  {
+   "name": "Golden eagle",
+   "plan": "seabird",
+   "len_m": 2.0,
+   "zone": "air",
+   "home": [
+    5.9,
+    5.6
+   ],
+   "start": 0.6,
+   "says": "The most common bird found here. It still flies over California.",
+   "tone": "#6a4a2c"
+  },
+  {
+   "name": "Cottontail rabbit",
+   "plan": "beast",
+   "len_m": 0.4,
+   "zone": "bank",
+   "home": [
+    -3.9,
+    4.9
+   ],
+   "start": 0.3,
+   "says": "A small rabbit, the same kind that hops through California today.",
+   "tone": "#a89070",
+   "n": 2
+  }
+ ],
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "plain",
+ "green": 1.25,
+ "pal": {
+  "sand": "#a08a58",
+  "sand1": "#948052",
+  "sand2": "#c4ad74",
+  "sand3": "#74683f",
+  "wet": "#5c5236",
+  "green": "#6a7a38",
+  "green2": "#a8a650"
+ },
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": 1,
+  "y": 0,
+  "across_m": 34,
+  "wide_m": 17
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "south-west",
+  "shadow": 1.3
+ },
+ "ground": [
+  {
+   "id": "seep",
+   "from": "seep",
+   "says": "Asphalt: thick, sticky oil from deep down. Do not step here.",
+   "look": "a shining black patch with a dull skin",
+   "surface": "tar",
+   "outline": [
+    [
+     -3,
+     -1
+    ],
+    [
+     1.6,
+     -3
+    ],
+    [
+     6,
+     -1.6
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     4,
+     4.8
+    ],
+    [
+     -0.6,
+     4
+    ],
+    [
+     -3.6,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "seep-two",
+   "from": "on-and-off",
+   "says": "A smaller seep. These came and went.",
+   "look": "a small black patch",
+   "surface": "tar",
+   "outline": [
+    [
+     10,
+     9
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     14.4,
+     10.4
+    ],
+    [
+     12,
+     12.4
+    ],
+    [
+     9.6,
+     11.4
+    ]
+   ]
+  },
+  {
+   "id": "seep-three",
+   "from": "hidden",
+   "says": "Dust and leaves can hide a sticky patch.",
+   "look": "half hidden by dust",
+   "surface": "tar",
+   "outline": [
+    [
+     -12.4,
+     -10.6
+    ],
+    [
+     -10,
+     -12
+    ],
+    [
+     -8.4,
+     -10.6
+    ],
+    [
+     -9.8,
+     -8.6
+    ]
+   ]
+  },
+  {
+   "id": "stream",
+   "from": "streams",
+   "says": "A small stream.",
+   "look": "a narrow clear stream over sand",
+   "stream": true,
+   "centreline": [
+    [
+     -70,
+     40
+    ],
+    [
+     -40,
+     24
+    ],
+    [
+     -20,
+     20
+    ],
+    [
+     -8,
+     12
+    ],
+    [
+     -10,
+     -1
+    ],
+    [
+     -18,
+     -14
+    ],
+    [
+     -12,
+     -26
+    ],
+    [
+     -20,
+     -60
+    ]
+   ],
+   "width_m": [
+    2,
+    1.8,
+    2.1,
+    1.7,
+    1.9,
+    1.7,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "flood-way",
+   "from": "flood",
+   "says": "The way brown water spreads after heavy rain.",
+   "look": "a shallow sandy channel",
+   "swale": true,
+   "centreline": [
+    [
+     -9,
+     6
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     18,
+     3
+    ],
+    [
+     34,
+     8
+    ]
+   ],
+   "width_m": [
+    3,
+    3,
+    3.6,
+    4
+   ]
+  },
+  {
+   "id": "swells",
+   "from": "plain",
+   "says": "A gentle plain of sand, silt and clay.",
+   "look": "very soft swells",
+   "hills": [
+    [
+     18,
+     -18,
+     22,
+     2.6
+    ],
+    [
+     -26,
+     4,
+     18,
+     2.2
+    ],
+    [
+     12,
+     30,
+     24,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "oaks",
+   "from": "trees",
+   "says": "Oaks, standing apart.",
+   "look": "round, dark crowns",
+   "form": "broadleaf",
+   "tall_m": 7,
+   "crown_m": 8,
+   "scatter": {
+    "gap_m": 14,
+    "keep": 0.5,
+    "shore_m": [
+     2,
+     900
+    ],
+    "clear": [
+     [
+      2,
+      1,
+      10
+     ],
+     [
+      6,
+      -10,
+      8
+     ],
+     [
+      -4,
+      -12,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "junipers",
+   "from": "trees",
+   "says": "Junipers.",
+   "look": "small, dark, pointed trees",
+   "form": "conifer",
+   "tall_m": 5,
+   "crown_m": 3.4,
+   "at": [
+    [
+     13,
+     -4
+    ],
+    [
+     15,
+     -7
+    ],
+    [
+     -14,
+     8
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     -16,
+     -18
+    ],
+    [
+     20,
+     14
+    ]
+   ]
+  }
+ ],
+ "never": [
+  "people",
+  "palm",
+  "cactus",
+  "snow",
+  "volcano",
+  "tar lake",
+  "house"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "nobody is stuck in this scene, and nobody is chasing anybody",
+   "everybody walks round the black patches",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 1,
+  "y": 0,
+  "wide_m": 29
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Late spring. The bison herd comes through.",
+   "from": "bison-spring",
+   "sun": 0.4,
+   "wind": 0.2
+  },
+  {
+   "at": 40,
+   "say": "Hot noon. The asphalt goes soft and sticky.",
+   "from": "warm-sticky",
+   "sun": 1,
+   "wind": 0.1
+  },
+  {
+   "at": 72,
+   "say": "A dry wind blows dust over the black patch and hides it.",
+   "from": "hidden",
+   "sun": 0.9,
+   "wind": 0.9,
+   "dust": 0.7
+  },
+  {
+   "at": 104,
+   "say": "Rain. A thin sheet of brown water crosses the plain.",
+   "from": "flood",
+   "sun": 0.6,
+   "wind": 0.5,
+   "cloud": 0.9,
+   "rain": 0.9,
+   "flood": 1
+  },
+  {
+   "at": 136,
+   "say": "Evening. Something calls, a long way off.",
+   "from": "light",
+   "sun": 0.12,
+   "wind": 0.1,
+   "cloud": 0.2,
+   "flood": 0.2
+  }
+ ]
+}
