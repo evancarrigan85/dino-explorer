@@ -9,7 +9,7 @@ One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 
 **On the branch, not live** (Evan, 22 Dec: “Can the user control one?”; “a few scenes per time”; “we can do like multiple biomes … the WHOLE landscape as its own character”; “interaction animations … neutral, avoidance, impact, injury”; time “needs to slow down considerably” near today; “add more animal types, many times there are like no animals”): be an animal at Hell Creek and La Brea; carcasses; reactions; one hunt that ends in a kill; the time bar slows near today; scenes stacked by period; 39 more kinds of animal in nine scenes; every screen a reader can pan to holds something alive (`populate.mjs`); four or more kinds of country in six scenes; fliers painted with beating wings (`flight.ts`); a 21st scene, the Mosasaurus sea at Khouribga, cut away and seen from the side (`side.ts`; Evan: “Wee need a great mosasaurus scene too”).
 
-**Next, in order:** more than one kind of country in the scenes that lack it (six have it; Hell Creek, Kem Kem, Joggins, the Flaming Cliffs, Cerrejón, Messel and White Sands do not); more scenes per period from `docs/research/more/sites.json` (the Mosasaurus sea goes to Evan before the second cutaway, megalodon at Pisco); caves and dens with animals going in and out; the human family (24 people drawn, on no page yet); the behaviour grid and play mode in more scenes; then the rest of move 2 (site age ranges, `alive()`, *Struthiomimus*).
+**Next, in order:** more than one kind of country in the scenes that lack it (six have it; Hell Creek, Kem Kem, Joggins, the Flaming Cliffs, Cerrejón, Messel and White Sands do not); more scenes per period from `docs/research/more/sites.json` (megalodon at Cerro Colorado, Peru, is researched in `docs/research/more/pisco.json`, read its `do_not_show` first; Evan has been shown the Mosasaurus sea and asked whether megalodon should be a side view too); caves and dens with animals going in and out; the human family (24 people drawn, on no page yet); the behaviour grid and play mode in more scenes; then the rest of move 2 (site age ranges, `alive()`, *Struthiomimus*).
 
 Evan, 21 Dec: use the artwork for inspiration and lookbook, lean into code visualizations. New pictures are drawn in code.
 
@@ -39,6 +39,8 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 
 - The 39 newcomers: most sizes are “about”, from relatives. At Agate the three-toed horse, tortoise and *Blastomeryx* come from the same layer elsewhere in the county and may be a little younger. In the Pampas, *Panochthus*, *Scelidotherium* and the tinamou are not confirmed on the shore itself. Each scene’s brief says so (`newcomers`).
 - Khouribga: papers read as abstracts and summaries, not whole. The shoal, the turtle’s shell, the sizes of *Gavialimimus* and *Ocepechelon* and the depth of the water are guesses and say so. *Xenodens* is left out (disputed).
+- Seas, 22 Dec: a judge saw the first Mosasaurus sea and the Kansas Sea and passed neither; both were reworked after, and no judge has seen the new versions. Still open from that report: the Kansas Sea has no main event, and its smallest animals are specks. The globe draws land at Khouribga (its card says so).
+- Not run since the seas were added: the whole app check in one go, the classic suite, bench, geography.
 - At Hell Creek one hunt must end in a kill, and which one is worked out from where everybody stands: adding or moving an animal there can lose it. The `behaviour` check says so at once.
 
 ## Working here
