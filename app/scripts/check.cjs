@@ -2385,13 +2385,11 @@ srv.listen(0, '127.0.0.1', async () => {
         ok(dev + ': a tap on an animal of the diorama names it, gives its size and says what is found in the rocks, what is worked out and what is imagined; a tap on the water says what the rocks show, with its paper',
           card && card.h === 'Spinosaurus' && /17 m/.test(card.text) && /found in these rocks/.test(card.text) && /imagined/i.test(card.text) && /not known/.test(card.text) && card.in
             && gc && /documented/i.test(gc.text) && /river/i.test(gc.text) && gc.refs.length >= 1 && gc.refs.every(h => /^https:\/\/doi\.org\/10\./.test(h)), JSON.stringify({ card, wpt, gc }).slice(0, 700));
-        // whose picture it is: a standing animal's card names the artist of its outline and the licence, with links, says when the outline is a
-        // relative's or one member of the group, and that the colours are the picture's own; an animal drawn in code says it is a broad shape
-        const lic = c => c && c.links.length === 2 && /^https:\/\/www\.phylopic\.org\/images\//.test(c.links[0]) && /^https:\/\/creativecommons\.org\//.test(c.links[1]) && /PhyloPic/.test(c.credit) && /no fossil here keeps a colour/.test(c.credit);
-        ok(dev + ': each standing animal’s card in the diorama credits the artist of its outline and the licence, says when the outline is a relative’s or one member of the group, and that its colours are the picture’s own; an animal drawn in code says it is a broad shape, not a portrait',
-          lic(card) && /Outline by Alessio Ciaffi \(CC BY 4\.0\)/.test(card.credit) && !/relative|member/.test(card.credit)
-            && lic(rel) && rel.h === 'Rebbachisaurus' && /a relative’s/.test(rel.credit) && /Limaysaurus tessonei/.test(rel.credit) && /Michael P\. Taylor/.test(rel.credit)
-            && lic(mem) && /one member of the group/.test(mem.credit) && /Ekrixinatosaurus novasi/.test(mem.credit)
+        // how it was drawn: until 22 Dec 2026 the animals that stand were cut from artists' outlines and each card credited its artist. They are drawn in
+        // code now (Evan: “It can't be like a cardboard cutout floating around”), so the card says that, and credits nobody for a picture that is not there
+        const own = c => c && !c.links.length && /Drawn in code, joint by joint/.test(c.credit) && /no fossil here keeps a colour/.test(c.credit) && !/Outline by/.test(c.credit);
+        ok(dev + ': each standing animal’s card in the diorama says it is drawn in code, joint by joint, that its walk is worked out from living animals and that its colours are the picture’s own; a swimmer’s says it is a broad shape, not a portrait',
+          own(card) && own(rel) && rel.h === 'Rebbachisaurus' && own(mem) && /its walk is worked out from living animals/.test(card.credit)
             && fish && fish.h === 'Onchopristis' && /Drawn in code as a broad shape seen from above, not a portrait/.test(fish.credit) && !fish.links.length,
           JSON.stringify({ card: card && [card.credit, card.links], rel: rel && [rel.h, rel.credit], mem: mem && [mem.h, mem.credit], fish: fish && [fish.h, fish.credit] }).slice(0, 900)); }
       // “How sure are we?” sorts the parts of the picture by how they are known
