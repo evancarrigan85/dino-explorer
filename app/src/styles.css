@@ -1202,8 +1202,6 @@ button.lf-you-b:focus-visible { outline: none; }
    on a phone they are in About, as a sentence that says what each is (a wide screen keeps them in the header). The bare numbers beside Layers
    and Life (“12”, “42”) said nothing of what they count: a phone leaves them out (the panel and the list say them in words), and each button's
    label says it for a screen reader and on hover */
-.g3-otherviews { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); font: 13.5px/1.45 system-ui, sans-serif; color: rgba(233, 225, 207, 0.86); }
-.g3-otherviews a { color: #f3d79c; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .g3-views .g3-alt { display: none; }
   .g3-time .g3-tool b.g3-ct { display: none; }

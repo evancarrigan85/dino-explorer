@@ -381,16 +381,12 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(dev + ': the first screen says what this is in a sentence a child can read, and what to try first, in one pill above the time panel; the pill goes at the first key or touch, and the moment’s own line stays under the period',
         said(f0.intro) && f0.size >= 13 && /Drag the timeline/.test(f0.hint) && /Tap the globe/.test(f0.hint) && f0.above && f0.inside && !f1.hint && !f1.intro
           && /warmer than today/.test(f0.lede) && f1.lede === f0.lede && f0.prose === 0, JSON.stringify({ f0, f1 })); }
-    // (About is opened only here, after the first screen's own check: a click is a first touch, and sends the opener's pill away)
-    { const v = v0;
-      let inAbout = null;
-      if (ready) { await p.locator('.g3-about').click(); await p.waitForSelector('.g3-how .g3-otherviews', { timeout: 8000 }).catch(() => {});
-        inAbout = await p.evaluate(() => { const o = document.querySelector('.g3-how .g3-otherviews'); return o ? { words: o.textContent, links: [...o.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), first: o.previousElementSibling && o.previousElementSibling.tagName } : null; });
+    // (Evan, 22 Dec 2026: “Why is … the old globe still accessible”: no way to the classic view or the drawn globe is offered, in the header or in
+    //  About; a browser that cannot draw the living globe is still offered them, checked below. About is opened after the first screen's own check)
+    { let old = null; if (ready) { await p.locator('.g3-about').click(); await p.waitForSelector('.g3-how [data-how]', { timeout: 8000 }).catch(() => {});
+        old = await p.evaluate(() => [...document.querySelectorAll('a')].map(a => a.getAttribute('href') || '').filter(h => /dino-explorer\.html|^#\/at\//.test(h)));
         await p.locator('.g3-how .x').click(); await p.waitForTimeout(250); }   // (its ✕: on a phone the card stands in the time panel's place, the About button under it)
-      ok(dev + ': the site opens on the living globe, 66 million years ago, with the classic view and the drawn globe ' + (mob ? 'in About, where a sentence says what each is (a phone’s header leaves them out)' : 'one tap away in the header, and in About'), v.hash === '#/globe3d/66'
-        && JSON.stringify(v.links.map(l => l.slice(0, 2))) === JSON.stringify([['Classic view', '../dino-explorer.html'], ['The drawn globe', '#/at/66']]) && v.links.every(l => l[2] === !mob)
-        && inAbout && JSON.stringify(inAbout.links) === JSON.stringify([['classic view', '../dino-explorer.html'], ['the drawn globe', '#/at/66']]) && inAbout.first === 'H2'
-        && /two older views of the same evidence/.test(inAbout.words) && /a flat map with every list and chart/.test(inAbout.words), JSON.stringify({ v, inAbout })); }
+      ok(dev + ': the site opens on the living globe, 66 million years ago, and nothing leads to the older views, in the header or in About', v0.hash === '#/globe3d/66' && !v0.links.length && old && !old.length, JSON.stringify({ v0, old })); }
     // the time panel is three rows (Evan, 15 Dec 2026: “Fix the time controls”): the bar with ▶ and its “?”, the chapters, and one row of buttons;
     // the moments are always the first thing “Take me to…” offers, and sit beside the title on no screen (17 Dec 2026: the moment's own line took
     // their place under the title; they repeated the bar's marks and these first offers)
@@ -1359,7 +1355,7 @@ srv.listen(0, '127.0.0.1', async () => {
       // (the counts beside Layers and Life: quiet numbers on a wide screen; a phone leaves the bare numbers out, the judges of 17 Dec 2026 could
       //  not tell what “12” and “42” counted; on both, each button's label and its title say what is counted)
       ok(dev + ': the other views are quiet words; the tools are one set, an icon and a word each, ' + (mob ? 'in one row, with no bare numbers' : 'the counts without badges') + ', and the Layers and Life buttons say what their numbers count',
-        pr.alt.length === 2 && pr.alt.every(Boolean) && pr.all && pr.n === (mob ? 6 : 5) && pr.heights === 1 && (!mob || pr.rows === 1) && pr.badges.length === (mob ? 0 : 2) && pr.badges.every(Boolean)
+        !pr.alt.length && pr.all && pr.n === (mob ? 6 : 5) && pr.heights === 1 && (!mob || pr.rows === 1) && pr.badges.length === (mob ? 0 : 2) && pr.badges.every(Boolean)
           && /^Layers: \d+ of \d+ shown$/.test(pr.says[0][0]) && /^\d+ of the \d+ layers are shown$/.test(pr.says[0][1])
           && /^Life (then|today): \d+ of this atlas’s animals and plants (lived at this moment|are alive today)$/.test(pr.says[1][0]) && /^\d+ of this atlas’s animals and plants/.test(pr.says[1][1]), JSON.stringify(pr));
       // a place card reads down the card: each label over its words, so the words have the card's width (beside the labels they had a third of it)

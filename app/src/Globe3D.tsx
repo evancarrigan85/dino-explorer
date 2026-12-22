@@ -2683,8 +2683,7 @@ export function Globe3D() {
     <div ref={host} className="g3-host" />
     <header className="g3-head">
       <nav className="g3-views" aria-label="Other views"><button className="g3-findbtn" onClick={() => setFindOpen(true)} aria-label="Take me to… (an animal, a town, a time)" aria-expanded={findOpen}>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span>Take me to…</span></button><span className="g3-alt"><a className="g3-back" href={CLASSIC} title="The atlas as it was before the living globe: the flat map, the tabs of life, people and finds">Classic view</a>
-        <a className="g3-back" href={'#/at/' + t} title="This moment on the globe drawn by the classic view’s map, with its paintings">The drawn globe</a></span></nav>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg><span>Take me to…</span></button></nav>
       <div className="g3-when"><span className="g3-kicker">Before Us<span className="g3-kick2"> · the living globe</span></span>
         <div className="g3-titlerow"><h1>{timeWords(t)}</h1><button className="g3-share" onClick={share} aria-label="Share this moment: a link to this time, this view and the card that is open" title="Share this moment">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-4 4 4" /><path d="M4.5 10v6.5h11V10" /></svg></button></div>{per && <div className="g3-per" style={{ color: per.color }}>{per.name}{t > 0 && t <= HIST_T ? ' · ' + fmtYear(yearOf(t)) : ''}</div>}
@@ -2776,7 +2775,6 @@ export function Globe3D() {
     {about && <aside className={'g3-card g3-how' + (about === true ? '' : ' part')} aria-live="polite">
       <button className="x" onClick={() => setAbout(false)} aria-label="Close">✕</button>
       {about === true ? <><h2>How this globe is made</h2>
-        <p className="g3-otherviews">This atlas has two older views of the same evidence: the <a href={CLASSIC}>classic view</a>, a flat map with every list and chart, and <a href={'#/at/' + t}>the drawn globe</a>, with the paintings.</p>
         {HOW.map(([id, p], i) => <div key={i} data-how={id}>{p}</div>)}
         {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}</>
       : <><span className="g3-kicker">How this globe is made</span><h2>{HOW_TITLE[about]}</h2>
