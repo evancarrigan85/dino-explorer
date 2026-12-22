@@ -19,7 +19,7 @@ export interface Sheet {
   // spinosaurs: the back's sail and the tail's fin (heights), and its shape
   sail?: number; sailShape?: 'one' | 'low'; tailfin?: number; bristles?: number;
   // four legs (beasts.ts): shoulder height, the body's and the neck's half-depth, the legs' half-width, how far a paw reaches, the head's tilt
-  shoulder?: number; girth?: number; neckR?: number; neckSag?: number; arch?: number; tuck?: number; bend?: number; foreleg?: number; paw?: number; pitch?: number; throat?: number; stub?: number; line?: number; scale?: number; beat?: number;
+  shoulder?: number; girth?: number; neckR?: number; neckSag?: number; arch?: number; tuck?: number; chest?: number; rear?: boolean; bend?: number; foreleg?: number; paw?: number; pitch?: number; throat?: number; stub?: number; line?: number; scale?: number; beat?: number;
   plates?: number; plate?: string; flank?: number; flankTail?: boolean; spikes?: [number, number, number, number][]; club?: number; frond?: boolean; cheek?: number; ridge?: number; sail2?: number;
   frill?: number; frillW?: number; frillSpikes?: [number, number, number?][]; frillBend?: number; windows?: boolean; studs?: boolean; brow?: number; browA?: number; browBend?: number; hornA?: number; boss?: boolean;
   fur?: number; skirt?: number; ears?: number; earAt?: [number, number]; tusk?: number; sabre?: number; eyeAt?: [number, number]; eyeR?: number;

@@ -3,7 +3,7 @@
  "name": "Spinosaurus and its family",
  "short": "spinosaur",
  "line": "Long jaws like a crocodile’s and big hooked claws. Some of them wore a sail.",
- "land": "flood",
+ "land": "river",
  "members": [
   {
    "id": "spinosaurus",

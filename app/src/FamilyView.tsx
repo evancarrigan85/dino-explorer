@@ -34,9 +34,9 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
     <section className="fam-row" aria-label={F.name + ', side by side at their true sizes'}>
       <ul ref={row}>
         <li className="fam-me" style={{ width: Math.max(46, tall * ppm * 0.6) }}><span className="fam-stand"><i style={{ height: tall * ppm }}><svg viewBox="0 0 40 100" aria-hidden="true"><circle cx="20" cy="10" r="9" /><path d="M20 21c-8 0-11 5-11 13l-1 20c0 4 5 4 5 0l1-15 1 58c0 4 6 4 6 0l1-30 1 30c0 4 6 4 6 0l1-58 1 15c0 4 5 4 5 0l-1-20c0-8-3-13-14-13z" /></svg></i></span><b>{me.set ? 'You' : 'A child'}</b><small>{tall.toFixed(1)} m</small></li>
-        {F.members.map(q => { const s = sheetOf(q.id)!, r = room(s, ppm); return <li key={q.id} style={{ width: Math.max(52, q.name.length * 7.4 + 8, r.w * 0.86) }}>
+        {F.members.map(q => { const s = sheetOf(q.id)!, r = room(s, ppm); return <li key={q.id} style={{ width: Math.max(52, q.name.length * 7.6 + 18, r.w * 1.04 + 6) }}>
           <button data-id={q.id} aria-pressed={q.id === id} aria-label={q.name + ', about ' + s.len + ' metres long'} onClick={() => pick(q.id)}><span className="fam-stand" style={{ width: r.w * 1.2 + 8 }}><Creature id={q.id} ppm={ppm} fps={6} /></span><b>{q.name}</b><small>{s.len} m</small></button></li>; })}</ul>
-      <p className="fam-true">True sizes, side by side. {F.kin ? F.kin + ' ' : ''}They lived at different times and places, so most never met.</p></section>
+      <p className="fam-true">True sizes, side by side{F.id === 'snakes' ? ' (the longest are curled up)' : ''}. {F.kin ? F.kin + ' ' : ''}They lived at different times and places, so most never met.</p></section>
     <section className="fam-say" aria-live="polite">
       <h2>{m.name}</h2><p className="fam-when">{ago(m.t)}{m.at ? ' · ' + m.at : ''}</p><p className="fam-one">{m.say}</p>
       {m.scenes.length > 0 && <a className="fam-home" href={'#/diorama/' + m.scenes[0].id + '/at/' + m.scenes[0].t + '?who=' + encodeURIComponent(m.scenes[0].who)}>See it at home, with its neighbours <span aria-hidden="true">→</span></a>}

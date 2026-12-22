@@ -1044,6 +1044,14 @@ builds, passes the checks and has been looked at.
   sixth element of an `EVENTS` entry; its papers show in the event’s popup, and the build refuses an id with no source), `m:` map layer
   (`plates|seas|terrain|sealevel|ice|rivers|lakes|wetlands|climate|rocks|landcover|history|cities|peoples|time|checks|sound|geoid|sky|fossils`).
 
+## The creature library (22 Dec 2026)
+
+`app/src/creatures/`. Each animal is a sheet of proportions (`sheets.ts`: shares of its length, colours, pattern, mood). A plan turns the sheet into joints and tubes: `theropod.ts` (two legs, with sails and crocodile heads), `beasts.ts` (`quad`, `swimmer`, `serpent`). `draw.ts` holds the hand: ink line, dabs, feathers, fur, the eye. Everything is a function of the sheet and the clock; `still` holds it. `Creature.tsx` is the canvas on a page; with `ppm` it draws at a true scale. `backdrop.ts` is the ground behind the large one.
+
+`content/families/*.json` says who stands with whom, one line about each, and up to three facts with how sure each is and its paper (a key of `refs.json`, matched by `tools/verify_refs.py`). The export stops on an unknown animal or an unverified paper. `own` gives age, size and place to one the atlas has no card for. `FamilyView.tsx` is the page, `#/family/<family>/<animal>`. The ways in: “Animals” beside “Scenes” on the first screen, an animal’s card in a scene, its life card.
+
+To add one: a sheet, a line in its family’s file, its paper in `refs_wanted.txt`, then `node app/scripts/check.cjs --only family`, which draws every member, looks for a cut edge and compares its length with its card’s.
+
 ## Network
 
 This environment reaches GitHub, npm, PyPI, Crossref, `zenodo.org` (allowed 17 Nov 2026),
