@@ -2259,7 +2259,7 @@ srv.listen(0, '127.0.0.1', async () => {
       ok(d.id + ': no walking animal is a cut-out, and its feet cover the ground it covers', !w.cut.length && !w.slip.length, JSON.stringify(w)); }
     const r = await p.evaluate(() => { const D = window.__diorama; D.set(0); const v = D.view(), on = a => a.gx > 0 && a.gx < v.w && a.gy > 60 && a.gy < v.h - 120, at = D.cast(0), seen = new Set(at.filter(on).map(a => a.name)); let gap = 9, still = JSON.stringify(D.cast(41)), spread = {};
         for (let t = 0; t <= 300; t += 1) { const c = D.cast(t).filter(q => q.doing && !q.dead && !['strike', 'butt'].includes(q.doing) && q.hurt < 0.9); c.forEach((q, i) => c.forEach((o, j) => { if (j > i) gap = Math.min(gap, Math.hypot(q.x - o.x, q.y - o.y) / ((q.len + o.len) / 2)); }));
-          for (const n of new Set(c.map(q => q.name))) { const h = c.filter(q => q.name === n); if (h.length > 2) (spread[n] ||= []).push(Math.max(...h.map(q => Math.hypot(q.x - h[0].x, q.y - h[0].y) / h[0].len))); } }
+          for (const n of new Set(c.map(q => q.name))) { const f = c.find(q => q.name === n), h = c.filter(q => q.name === n && q.i === f.i);   /* (a scene may hold several herds of a kind: the first is measured) */ if (h.length > 2) (spread[n] ||= []).push(Math.max(...h.map(q => Math.hypot(q.x - h[0].x, q.y - h[0].y) / h[0].len))); } }
         const mean = Object.fromEntries(Object.entries(spread).map(([n, s]) => [n, +(s.reduce((a, b) => a + b, 0) / s.length).toFixed(2)])); return { seen: [...seen], gap: +gap.toFixed(2), same: JSON.stringify(D.cast(41)) === still, mean }; });
     const bar = await p.evaluate(() => { const b = document.querySelector('.dio-bar'), z = [...document.querySelectorAll('.dio-zoom button')].map(q => q.getBoundingClientRect()); if (!b || z.length < 2) return null; const r = b.getBoundingClientRect(); return { w: Math.round(r.width), clear: r.right <= innerWidth && z.every(q => q.left >= 0 && q.right <= innerWidth && (q.left >= r.right || q.right <= r.left || q.top >= r.bottom || q.bottom <= r.top)) }; });
     ok('from above, ' + d.id + ': at its first view the scale bar fits, clear of the zoom buttons, and both buttons are on the screen', !!bar && bar.clear, JSON.stringify(bar));
@@ -2417,12 +2417,12 @@ srv.listen(0, '127.0.0.1', async () => {
       // the same state however it is reached; two never touch; the ones whose place is in the first view stay in it; each watches or gives room, and an
       // animal minds what ate it most of all; nothing it does is a chase
       { const r = await p.evaluate(() => { const D = window.__diorama, key = t => JSON.stringify(D.cast(t).map(a => [a.name, a.x, a.y, a.h, a.doing, a.whom])), a = key(33.3); key(480); const again = key(33.3) === a, does = {}, who = {}; let gap = 9, chase = 0, prev = null;
-          for (let t = 0; t <= 600; t += 0.5) { const c = D.cast(t).filter(q => q.doing); c.forEach((q, i) => { (does[q.name] ||= new Set()).add(q.doing); if (q.doing === 'watch' && prev && Math.hypot(q.x - prev[i].x, q.y - prev[i].y) > 1e-6 && prev[i].doing === 'watch') chase++; if (q.whom) { const k = who[q.name] ||= {}; k[q.whom] = (k[q.whom] || 0) + 1; }
+          for (let t = 0; t <= 600; t += 0.5) { const c = D.cast(t).filter(q => q.doing); c.forEach((q, i) => { const one = c.findIndex(o => o.name === q.name) === i; (does[q.name] ||= new Set()).add(q.doing); if (q.doing === 'watch' && prev && Math.hypot(q.x - prev[i].x, q.y - prev[i].y) > 1e-6 && prev[i].doing === 'watch') chase++; if (q.whom && one) { const k = who[q.name] ||= {}; k[q.whom] = (k[q.whom] || 0) + 1; }
             c.forEach((o, j) => { if (j > i) gap = Math.min(gap, Math.hypot(q.x - o.x, q.y - o.y) / ((q.len + o.len) / 2)); }); }); prev = c; }
           return { again, gap: +gap.toFixed(2), chase, kinds: [...new Set(Object.values(does).flatMap(s => [...s]))].sort(), who }; }), ties = D.find(d => d.id === 'kemkem').ties;
         ok(dev + ': the walking animals of the diorama decide for themselves, the same way every time: they walk, stand, watch and give room, never touch and never walk at what they watch; Rebbachisaurus minds Carcharodontosaurus, which probably ate it, more than any other',
           r.again && r.gap > 1 && r.chase === 0 && r.kinds.join() === 'room,stand,walk,watch' && ties.some(t => t[0] === 'Carcharodontosaurus' && t[1] === 'Rebbachisaurus') && Object.entries(r.who.Rebbachisaurus || {}).sort((a, b) => b[1] - a[1])[0][0] === 'Carcharodontosaurus', JSON.stringify(r)); }
-      if (mob) { const out = await p.evaluate(() => { const D = window.__diorama; D.set(0); const v = D.view(), on = a => a.gx > 0 && a.gx < v.w && a.gy > 0 && a.gy < v.h, names = D.cast(0).filter(a => a.doing && on(a)).map(a => a.name), left = new Set(); for (let t = 0; t <= 600; t += 2) for (const a of D.cast(t)) if (a.doing && names.includes(a.name) && !on(a)) left.add(a.name + ' at ' + t); return { names, left: [...left].slice(0, 6) }; });
+      if (mob) { const out = await p.evaluate(() => { const D = window.__diorama; D.set(0); const v = D.view(), on = a => a.gx > 0 && a.gx < v.w && a.gy > 0 && a.gy < v.h, mine = D.cast(0).map((a, i) => a.doing && on(a) ? i : -1).filter(i => i >= 0), names = mine.map(i => D.cast(0)[i].name), left = new Set(); for (let t = 0; t <= 600; t += 2) { const c = D.cast(t); for (const i of mine) if (!on(c[i])) left.add(c[i].name + ' at ' + t); } return { names, left: [...left].slice(0, 6) }; });
         ok(dev + ': the walkers a reader first sees stay in the first view for ten minutes', out.names.length >= 3 && !out.left.length, JSON.stringify(out)); }
       // the same clock gives the same picture, another time another one
       { const h = await p.evaluate(() => { const D = window.__diorama; D.set(12.5); const a = D.hash(); D.set(40); const b = D.hash(); D.set(12.5); const c = D.hash(); return { a, b, c }; });
@@ -2459,15 +2459,16 @@ srv.listen(0, '127.0.0.1', async () => {
           && s.every(x => x[1] >= 2) && s[0][1] + s[1][1] + s[2][1] >= 9 + 5, JSON.stringify(s)); }
       // a hand reaches all of it: at the first view most of the site's animals lie off the screen; each can be brought onto it, and the picture
       // never shows past the scene's edge (every corner of the screen is ground of the scene, wherever the view is pushed); pushed as far as it
-      // goes, the screen's corners touch the scene's four edges; a drag moves the picture with the finger, pixel for pixel, and opens no card;
+      // goes, the screen's corners touch the four edges of its lived-in part (`reach`; Evan, 22 Dec 2026: “many times there are like no animals”); a drag moves the picture with the finger, pixel for pixel, and opens no card;
       // two fingers pinch about the ground between them; + comes closer
       { const reach = await p.evaluate(() => { const D = window.__diorama, v0 = D.view(), out = [], seen = a => a.sx >= 12 && a.sx <= v0.w - 12 && a.sy >= 12 && a.sy <= v0.h - 12; D.set(8);
           const corners = () => [[0, 0], [v0.w, 0], [0, v0.h], [v0.w, v0.h]].map(c => D.ground(c[0], c[1])), inside = () => corners().every(g => Math.abs(g[0]) <= D.world[0] / 2 + 0.01 && Math.abs(g[1]) <= D.world[1] / 2 + 0.01);
-          D.look(0, 0); const off0 = D.cast(8).filter(a => !seen(a)).map(a => a.name);
-          for (const nm of off0) { D.look(0, 0); const a = D.cast(8).find(x => x.name === nm); D.pan(v0.w / 2 - a.sx, v0.h / 2 - a.sy); const b = D.cast(8).find(x => x.name === nm); out.push([nm, seen(b), inside()]); }
-          const far = (x, y) => { D.look(x, y); const c = corners(); return [Math.max(...c.map(g => g[0])), Math.min(...c.map(g => g[0])), Math.max(...c.map(g => g[1])), Math.min(...c.map(g => g[1])), inside()]; };
-          const ne = far(1e5, 1e5), sw = far(-1e5, -1e5); D.look(0, 0, 2);
-          return { off0, out, edges: [ne[0], ne[2], sw[1], sw[3]].map(x => +x.toFixed(1)), in: ne[4] && sw[4], world: D.world }; });
+          D.look(0, 0); const off0 = D.cast(8).map((a, i) => seen(a) || a.zone === 'air' ? -1 : i).filter(i => i >= 0);   // (one that flies comes and goes)
+          for (const i of off0) { D.look(0, 0); const a = D.cast(8)[i]; D.pan(v0.w / 2 - a.sx, v0.h / 2 - a.sy); const b = D.cast(8)[i]; out.push([a.name + ' ' + i, seen(b), inside()]); }
+          // (the lived-in part of it, `reach`, square to the screen: across and up the page from its middle)
+          const R = D.reach, cr = Math.cos(v0.rot), sr = Math.sin(v0.rot), far = d => { D.pan(d * 1e5, d * 1e5); const c = corners().map(g => [(g[0] - R.x) * cr + (g[1] - R.y) * sr, (g[0] - R.x) * sr - (g[1] - R.y) * cr]); return [Math.max(...c.map(g => g[0])), Math.min(...c.map(g => g[0])), Math.max(...c.map(g => g[1])), Math.min(...c.map(g => g[1])), inside()]; };
+          const ne = far(-1), sw = far(1); D.look(0, 0, 2);
+          return { off0, out, edges: [ne[0], ne[2], sw[1], sw[3]].map(x => +x.toFixed(1)), in: ne[4] && sw[4], half: [R.hw, R.hh] }; });
         const v0 = await p.evaluate(() => window.__diorama.view()), mid = [v0.w / 2, v0.h / 2], g0 = await p.evaluate(([x, y]) => window.__diorama.ground(x, y), mid);
         const cdp = mob ? await ctx.newCDPSession(p) : null, touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1, radiusX: 4, radiusY: 4, force: 1 })) });
         if (!mob) { await p.mouse.move(mid[0], mid[1]); await p.mouse.down(); for (let i = 1; i <= 12; i++) await p.mouse.move(mid[0] - 5 * i, mid[1] + 2 * i); await p.mouse.up(); }
@@ -2479,8 +2480,8 @@ srv.listen(0, '127.0.0.1', async () => {
           await p.waitForTimeout(450); v2 = await p.evaluate(([x, y, g]) => { const D = window.__diorama, v = D.view(), s = D.at(g[0], g[1]); return { ppm: v.ppm, off: Math.hypot(s[0] - x, s[1] - y), card: !!document.querySelector('.dio-card') }; }, [mid[0], mid[1], g1]); }
         const z0 = await p.evaluate(() => window.__diorama.view().ppm); await p.locator('.dio-zoom button').nth(1).click(); await p.waitForTimeout(150); const z1 = await p.evaluate(() => window.__diorama.view().ppm);
         await p.evaluate(() => window.__diorama.look(0, 0, 1));
-        const W2 = reach.world[0] / 2, H2 = reach.world[1] / 2;
-        ok(dev + ': a hand reaches all of the diorama: every animal off the first screen can be brought onto it, the picture reaches the scene’s four edges and never shows past them, a drag moves it with the finger and opens no card' + (mob ? ', two fingers pinch about the ground between them' : '') + ', and + comes closer',
+        const W2 = reach.half[0], H2 = reach.half[1];
+        ok(dev + ': a hand reaches all of the diorama: every animal off the first screen can be brought onto it, the picture reaches the four edges of the scene’s lived-in part and never shows past them, a drag moves it with the finger and opens no card' + (mob ? ', two fingers pinch about the ground between them' : '') + ', and + comes closer',
           reach.out.every(o => o[1] && o[2]) && reach.off0.length >= 6 && reach.in && Math.abs(reach.edges[0] - W2) < 0.2 && Math.abs(reach.edges[1] - H2) < 0.2 && Math.abs(reach.edges[2] + W2) < 0.2 && Math.abs(reach.edges[3] + H2) < 0.2
             && Math.abs(v1.at[0] - (mid[0] - 60)) < 1.5 && Math.abs(v1.at[1] - (mid[1] + 24)) < 1.5 && !v1.card && (!mob || (v2 && v2.ppm > v1.v.ppm * 1.7 && v2.ppm < v1.v.ppm * 2.3 && v2.off < 3 && !v2.card)) && z1 > z0 * 1.4,
           JSON.stringify({ reach, v0, v1, v2, z0, z1 }).slice(0, 900)); }
@@ -3006,8 +3007,8 @@ srv.listen(0, '127.0.0.1', async () => {
       if (!on) { ok(dev + ': the judge’s list: the diorama opens', false, 'not ready'); await ctx.close(); continue; }
       // the conifer: strokes, not flat shapes
       { const r = await p.evaluate(([tall, crown, UP]) => { const d = window.__diorama; d.set(0); const cast = d.cast(0), trees = d.trees();
-          let best = 0, bd = -1; trees.forEach((t, i) => { const m = Math.min(...cast.map(c => Math.hypot(c.x - t[0], c.y - t[1])), ...trees.filter((_, j) => j !== i).map(o => Math.hypot(o[0] - t[0], o[1] - t[1]))); if (m > bd) { bd = m; best = i; } });
-          const t = trees[best]; d.look(t[0], t[1]); const v = d.view(), H = tall * v.ppm * UP, R = crown / 2 * v.ppm; d.pan(0, Math.min(H * 0.6, v.h * 0.3));
+          let best = 0, bd = -1; trees.forEach((t, i) => { d.look(t[0], t[1]); const w = d.view(); if (Math.hypot(w.cx - t[0], w.cy - t[1]) > 1) return; const m = Math.min(...cast.map(c => Math.hypot(c.x - t[0], c.y - t[1])), ...trees.filter((_, j) => j !== i).map(o => Math.hypot(o[0] - t[0], o[1] - t[1]))); if (m > bd) { bd = m; best = i; } });
+          const t = trees[best]; tall = t[2]; crown = t[3]; d.look(t[0], t[1]); const v = d.view(), H = tall * v.ppm * UP, R = crown / 2 * v.ppm; d.pan(0, Math.min(H * 0.6, v.h * 0.3));
           const [bx, by] = d.at(t[0], t[1]), box = [bx - R * 0.55, by - H * 0.9, R * 1.1, H * 0.36], px = d.pixels(...box), n = px.d.length / 4, cnt = new Map();
           for (let i = 0; i < px.d.length; i += 4) { const k = (px.d[i] >> 3) << 10 | (px.d[i + 1] >> 3) << 5 | px.d[i + 2] >> 3; cnt.set(k, (cnt.get(k) || 0) + 1); }
           const top = [...cnt.values()].sort((a, b) => b - a); let green = 0; for (let i = 0; i < px.d.length; i += 4) if (px.d[i + 1] > px.d[i] + 12 && px.d[i + 1] > px.d[i + 2] + 8) green++;
