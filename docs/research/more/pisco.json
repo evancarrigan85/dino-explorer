@@ -1,0 +1,1636 @@
+{
+ "site": "pisco",
+ "checked": "2026-12-22",
+ "how_read": "‘Full text’ means the key sections of an open copy were read. ‘Abstract’ means the abstract was read in Crossref. ‘Search summary’ means a search tool’s summary of the paper or of pages about it: treat those as leads and check them against the paper before they reach a page. ‘CC’ below is short for Cerro Colorado. ‘We found no figure’ means exactly that; it never means nobody knows.",
+ "headline": [
+  "Set the scene in the lower of the two rock units at CC (called P1, or the lower allomember), about 9.5 to 8.6 million years ago. Livyatan, the beaked whale with its fish, the sardine-eating baleen whale and the boobies all come from it.",
+  "The best level to build on is about 60 m up in P1. stucchi2016 (full text) lists together from that one level: megalodon’s genus, the broad-toothed mako, eagle rays, bony fish, two boobies, long-snouted crocodiles, small dolphins, Messapicetus, baleen whales of two families and a small sperm whale.",
+  "Livyatan is not on that list. It comes from the same unit, at about 65 m in another published column. Say ‘the same rocks’. Do not say ‘the same layer’, ‘the same day’ or ‘the only place’ for megalodon with Livyatan.",
+  "Megalodon is known in Peru, as far as we found, from teeth and from bite marks it is blamed for. The famous bitten whale is from Aguada de Lomas, a younger site, not CC.",
+  "The best fossil here is a beaked whale with 40 to 60 sardine-like fish around its head and chest."
+ ],
+ "sea": {
+  "read_note": "Read in full text for age and rock types (bosio2021panopea, collareta2020, ramassamy2018, stucchi2016). Preservation is from the bosio2021 abstract. Depth, dolomite and the bone counts are from search summaries.",
+  "age": "Lower unit (P1): about 9.5 to 8.6 million years (bosio2021panopea); collareta2020 gives 9.5 to 8.9. Volcanic ash in P1 elsewhere in the basin is dated 9.46, 9.31, 9.00 and 8.60 million years. The 9.9 to 8.9 bracket in sites.json is the older estimate for CC, based on a diatom’s known time range and an ash layer (ramassamy2018). Safe words: ‘about 9 million years ago’. The scene’s 9.2 stands.",
+  "bed": "CC shows about 200 m of rock in two units, split by a gently tilted break. Lower unit P1: about 75 m. Upper unit P2: more than 125 m, about 8.4 to 6.7 million years old. The scene is P1. One count puts 88% of the bones between 40 and 75 m up from the base; the upper unit was reported to lack bones of reptiles, seabirds, bony fish and sharks (bianucci2016cc, search summary).",
+  "depth_m": [
+   0,
+   100
+  ],
+  "depth": {
+   "fact": "Between 0 and 100 m, inner to middle shelf, read from structures in the sediment. This is one broad range for CC and Cerro Los Quesos together, over the whole time the rocks were laid down. We found no single depth for the Livyatan level.",
+   "status": "inferred by the authors; read in a search summary",
+   "refs": [
+    "gariboldi2015"
+   ],
+   "paint": "Draw a shallow shelf sea, not an abyss. Do not print one number. If a number is wanted: ‘less than about 100 metres deep’."
+  },
+  "floor": {
+   "fact": "At the base, near the old shore: pebble beds and fine sand. Higher up, further out: burrowed sandy silt, then mud, some of it full of the glassy shells of diatoms (tiny drifting algae), with thin volcanic ash and dolomite layers. The published column puts Livyatan about 65 m up, in the finer upper part.",
+   "status": "documented",
+   "refs": [
+    "ramassamy2018",
+    "dicelma2016",
+    "lambert2016"
+   ],
+   "paint": "Smooth, soft, fine mud with no reef, no kelp and no boulders. Its colour on the day is a guess."
+  },
+  "beneath": {
+   "fact": "Below the mud: older mud and silt with thin ash layers, then sand and pebbles, then a tilted break, and under it the older Chilcatay Formation, or in places hard crystalline basement rock. The lower unit is reported to hold six ash layers 10 to 20 cm thick.",
+   "status": "documented; the ash count is from a search summary",
+   "refs": [
+    "bosio2021panopea",
+    "dicelma2016",
+    "lambert2016"
+   ],
+   "paint": "From the top down: soft mud, fine grey ash lines, silt, sand, pebbles, then older beds at a slightly different tilt, cut off flat. All this is about 65 m of rock below Livyatan’s level, so mark it ‘not to scale’ if it is squeezed. The volcanoes were off the picture: ash proves eruptions somewhere, not a smoking cone on the skyline.",
+   "caution": "Layers laid after the scene must not be drawn beneath it. The dolomite layer beside Livyatan formed inside the mud, probably later."
+  },
+  "preservation": {
+   "fact": "No single cause. The authors point to a mix: low oxygen at the sea floor with seasonal spells of none, minerals growing early around the bones, quick burial in soupy mud or by currents scouring under the carcass so it sank in, and simply a great many animals.",
+   "status": "inferred by the authors from 890 fossils at 16 places across the Pisco Formation; not CC alone",
+   "refs": [
+    "bosio2021"
+   ],
+   "detail": "Bent layers under some skeletons at CC and Cerro Los Quesos suggest carcasses settled into soft mud (search summary of bosio2021). Many skeletons are also scattered or incomplete, so ‘buried whole’ is too strong.",
+   "words": "‘The mud here was so soft that some whales seem to have sunk right in.’"
+  },
+  "dolomite": {
+   "fact": "Hard lumps of a mineral called dolomite often wrap the skeletons. They grew inside the mud, soon after the soft parts rotted, helped by microbes.",
+   "status": "documented that nodules and skeletons go together; how they formed is inferred",
+   "refs": [
+    "gariboldi2015",
+    "gioncada2018"
+   ],
+   "paint": "Never on the living sea floor. It may be shown below the mud line as a pale rind around an older, already buried skeleton. How many years a rind took to grow: we found no figure.",
+   "caution": "The dolphin skeleton in gioncada2018 is from Pampa Corre Viento, not CC. The continuous 10 to 50 cm dolomite layers in malinverno2023 are from Cerro Los Quesos."
+  },
+  "water": {
+   "fact": "Food-rich water, fed by cold water welling up from below. The collareta2021 abstract links the older Pisco animals to high productivity and strong upwelling, with sardines at the base of the food web.",
+   "status": "inferred by the authors",
+   "refs": [
+    "collareta2021",
+    "malinverno2025egu"
+   ],
+   "disagreement": "gariboldi2023 reads diatom layers at Cerro Los Quesos as a sign of weakened upwelling. Those beds are younger (P2), so it does not overturn the picture for P1, but do not write ‘just like today’s Humboldt Current’.",
+   "paint": "Green, slightly cloudy, bright at the top and dim towards the floor. The green and the haze are inferred from the plankton; no fossil records the colour of the water."
+  },
+  "shape_of_the_bay": {
+   "fact": "A shallow, partly sheltered bay, with a chain of rocky islands on its ocean side.",
+   "status": "inferred by the authors from the buried basement rock",
+   "refs": [
+    "bosio2021panopea"
+   ],
+   "paint": "A low, far-off rocky island is allowed if marked inferred. Which way the view faces must then be chosen: the islands were on the ocean side."
+  },
+  "bottom_life": {
+   "fact": "Burrowing animals churned the sandy silt. Clams called Dosinia form beds of that one kind that are ‘ubiquitous’ in P1 at CC (bosio2021panopea, citing an earlier field study).",
+   "status": "documented",
+   "refs": [
+    "bosio2021panopea"
+   ],
+   "source_note": "bosio2021panopea describes a bed 6 km south-east of CC, at the base of P1: giant burrowing clams (Panopea), cockles and barnacles moved by a storm. That is nearer shore and older than the Livyatan level.",
+   "paint": "A few Dosinia clams and burrow openings are safe. Sparse is better than lush, since oxygen ran low at times. No deep-sea whale-fall worms: we found no evidence of them here."
+  },
+  "season": {
+   "fact": "Seasons are suggested by spells without oxygen (bosio2021) and by diatom layers at Cerro Los Quesos (gariboldi2023). We found nothing that gives the season of any CC fossil.",
+   "status": "inferred, and not from CC",
+   "refs": [
+    "bosio2021",
+    "gariboldi2023"
+   ],
+   "paint": "Do not name a season or month."
+  },
+  "temperature": {
+   "fact": "We found no temperature for CC in P1. Studies of other Pisco sites and ages disagree by many degrees.",
+   "status": "no usable figure found",
+   "refs": [
+    "amiot2008"
+   ],
+   "paint": "Print no number."
+  },
+  "coast": {
+   "fact": "Nearshore at the base of the unit, further out higher up. We found no distance to the shore for the Livyatan level.",
+   "status": "documented as a trend; distance not found",
+   "refs": [
+    "ramassamy2018",
+    "dicelma2016"
+   ],
+   "paint": "Open water, with at most a thin hazy line of land marked imagined."
+  },
+  "plants": {
+   "fact": "Leaves, wood and pollen from the Pisco Formation are read as dry forest and a greener coast in the late Miocene than today’s desert.",
+   "status": "documented for the formation; a search summary dates it 8 to 6 million years, younger than this scene",
+   "refs": [
+    "ochoa2025",
+    "ochoa2025egu"
+   ],
+   "paint": "Do not paint a bare desert shore as fact, and do not paint a forest either. Leave the land too far off to tell."
+  },
+  "others_in_the_bed": "At least 21 kinds of shark and ray at CC, from 3,586 loose teeth in three levels, mostly small young animals (landini2017, search summary). Many are young copper sharks, a kind still alive today (landini2017b). Eagle-ray relatives, larger bony fish and cormorant bones are also reported."
+ },
+ "animals": [
+  {
+   "name": "Megalodon",
+   "latin": "Otodus megalodon (older papers: Carcharocles megalodon)",
+   "len_was": 16,
+   "len_m": 15,
+   "len_range_m": [
+    14,
+    24.3
+   ],
+   "len_kind": "estimated by the authors; no complete skeleton is known",
+   "len_basis": "Draw about 15 to 16 m. Who says what: 14 to 15 m from teeth (shimada2019, as given in sites.json); at least 15 m (sternes2024); 15.9 m for one Belgian animal rebuilt in 3D (cooper2022); 16.4 m for the same animal (shimada2025); about 20 m from the largest tooth, with a possible spread of 17.4 to 24.2 m (perez2021); up to 24.3 m scaled from backbones in Denmark, which the authors call the largest reasonable estimate (shimada2025, shimada2026). The same Belgian animal was once put at 9.2 m (gottfried1996), which shows how much the method matters. None of these animals is from Peru. For Peru, herraiz2020 is summarised as finding mostly large animals, with the commonest estimates near 11 m.",
+   "at_cerro_colorado": {
+    "reported": "yes",
+    "unit": "Lower unit, P1",
+    "evidence": "Loose teeth. stucchi2016 (full text) lists the genus, as Carcharocles, from the level between two marker beds about 60 m up. ramassamy2018 names the species as present at CC. bianucci2016cc is summarised as finding big teeth of this shark through the studied beds.",
+    "more_than_teeth": "We found no backbone or matched set of teeth of megalodon published from Peru. One figure caption, seen only in a search summary, may mention backbones from Cerro Los Quesos; the owner of those bones was unclear."
+   },
+   "shape": [
+    {
+     "part": "body",
+     "fact": "Probably longer and slimmer than a scaled-up great white. shimada2025 is summarised as likening it to a lemon shark. cooper2022 used a great white’s body to fill out its model.",
+     "status": "inferred; disputed",
+     "from": "sternes2024 full text; shimada2025 and cooper2022 search summaries"
+    },
+    {
+     "part": "head, fins and tail",
+     "fact": "Not known. sternes2024 says plainly that the amount of stretching, the head shape and the fins’ shape and place are unknown. shimada2025 estimates a head about 1.8 m and a tail about 3.6 m long for a 16.4 m animal, from the proportions of other sharks.",
+     "status": "inferred",
+     "from": "sternes2024 full text; shimada2025 search summary"
+    },
+    {
+     "part": "teeth",
+     "fact": "Very large, broad triangles with fine saw edges.",
+     "status": "documented for this animal",
+     "from": "general description in the megalodon papers read"
+    },
+    {
+     "part": "skin and speed",
+     "fact": "Tiny scales suggest a steady cruiser, slower than living makos and great whites.",
+     "status": "inferred",
+     "from": "shimada2023 as summarised in sternes2024"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Top predator. Tooth chemistry puts megatooth sharks extremely high in the food web (kast2022), or about level with great whites by a different method (mccormack2022). Those teeth are not from CC. Bite marks from Peru show a big shark bit small baleen whales and seals; hunting or scavenging cannot be told apart.",
+   "eats": [
+    {
+     "who": "Small baleen whale",
+     "status": "bite marks, but not at CC",
+     "why": "Bitten Piscobalaena bones from Aguada de Lomas, thought to be about 7 million years old. The authors blame megalodon; the marks do not carry a name."
+    },
+    {
+     "who": "Seal",
+     "status": "bite marks, but not at CC",
+     "why": "Same paper, same site."
+    },
+    {
+     "who": "Messapicetus",
+     "status": "inferred",
+     "why": "ramassamy2018 lists megalodon as a possible predator at CC. No bitten Messapicetus was found reported."
+    }
+   ],
+   "bed": "P1 at CC. Teeth also occur in younger Pisco beds.",
+   "belongs_together": "yes, same rock unit",
+   "depth": "We found no figure.",
+   "refs": [
+    "landini2017",
+    "bianucci2016cc",
+    "stucchi2016",
+    "ramassamy2018",
+    "collareta2017",
+    "shimada2019",
+    "shimada2023",
+    "shimada2025",
+    "shimada2026",
+    "sternes2024",
+    "perez2021",
+    "cooper2022",
+    "gottfried1996",
+    "kast2022",
+    "mccormack2022",
+    "mccormack2025",
+    "herraiz2020"
+   ],
+   "words": "‘Scientists have found teeth, and a few backbones in other countries, but never a whole megalodon. So its exact shape is still a puzzle.’"
+  },
+  {
+   "name": "Livyatan",
+   "latin": "Livyatan melvillei",
+   "len_was": 15,
+   "len_m": 15,
+   "len_range_m": [
+    11.5,
+    17.5
+   ],
+   "len_kind": "estimated; the skull is measured",
+   "len_basis": "About 3 m of skull, 1.9 m wide. The describers estimated 13.5 to 17.5 m by comparing it with other sperm whales (lambert2010). A 2025 equation gives about 11.5 to 13.4 m and is itself said to run low (paolucci2025). Both were read in search summaries. The 15 m in sites.json is a fair middle of the first range.",
+   "at_cerro_colorado": {
+    "reported": "yes",
+    "unit": "Lower unit, P1, about 65 m up in the published column",
+    "evidence": "One animal: skull, lower jaws and teeth. It is the specimen that defines the species."
+   },
+   "shape": [
+    {
+     "part": "head",
+     "fact": "Huge, with teeth in both upper and lower jaws and a very big opening for jaw muscles.",
+     "status": "documented for this animal",
+     "from": "lambert2016 figures seen"
+    },
+    {
+     "part": "teeth",
+     "fact": "More than 36 cm long and about 12 cm thick.",
+     "status": "documented for this animal",
+     "from": "lambert2010, search summary"
+    },
+    {
+     "part": "forehead",
+     "fact": "A basin on the skull shows it carried a sperm whale’s fatty nose organ. Its outer shape is a guess.",
+     "status": "inferred",
+     "from": "general sperm whale anatomy; check in lambert2010"
+    },
+    {
+     "part": "body, fin and tail",
+     "fact": "Only the head is known. Draw a sperm-whale-like body, level tail flukes, small flippers and a low hump or small back fin.",
+     "status": "inferred from relatives",
+     "from": "lambert2016 restorations, which are art and not evidence"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Hunter of large animals, judged from the teeth and jaws. No stomach contents and no bite marks named as Livyatan’s were found reported.",
+   "eats": [
+    {
+     "who": "Baleen whales",
+     "status": "inferred",
+     "why": "lambert2010 suggests medium-sized baleen whales. No fossil shows it."
+    },
+    {
+     "who": "Messapicetus",
+     "status": "inferred",
+     "why": "ramassamy2018 lists Livyatan as a possible predator; lambert2016 paints it."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "It breathed air, so it came to the surface: certain. How deep it dived: we found no figure.",
+   "refs": [
+    "lambert2010",
+    "lambert2010err",
+    "lambert2016",
+    "paolucci2025",
+    "ramassamy2018",
+    "bianucci2016cc"
+   ]
+  },
+  {
+   "name": "Small sperm whale",
+   "latin": "cf. Acrophyseter sp.",
+   "len_was": 4.5,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no author confirmed",
+   "len_basis": "About 4 to 4.5 m is widely repeated for Acrophyseter, but we could not trace it to an author we read. If drawn, keep it between the dolphins and Messapicetus in size and print no number.",
+   "at_cerro_colorado": {
+    "reported": "yes, but not to species",
+    "unit": "Lower unit, P1",
+    "evidence": "Listed as ‘cf. Acrophyseter’ (stucchi2016) and ‘aff. Acrophyseter sp.’ (ramassamy2018). The named species come from other sites: Sud-Sacaco and Cerro la Bruja (lambert2016 captions)."
+   },
+   "shape": [
+    {
+     "part": "head",
+     "fact": "In Acrophyseter from other sites, a short skull with strong teeth in both jaws.",
+     "status": "inferred from relatives",
+     "from": "lambert2016 figures seen"
+    },
+    {
+     "part": "body",
+     "fact": "Only guesswork: a small, blunt-headed toothed whale.",
+     "status": "inferred from relatives",
+     "from": "our reading"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Strong biter. Bony growths on Acrophyseter jaws support hard biting (lambert2014, title only). What the CC animal ate: we found nothing.",
+   "eats": [
+    {
+     "who": "Fish, or smaller sea animals",
+     "status": "inferred",
+     "why": "From jaws of relatives at other sites."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes, as ‘a small sperm whale’",
+   "depth": "We found no figure.",
+   "refs": [
+    "stucchi2016",
+    "ramassamy2018",
+    "lambert2016",
+    "lambert2014",
+    "benites2022"
+   ],
+   "extra": "benites2022: several kinds of shark bit the fatty foreheads of Pisco Formation sperm whales. The abstract does not name the sharks or place the bitten skulls at CC."
+  },
+  {
+   "name": "Beaked whale",
+   "latin": "Messapicetus gregarius",
+   "len_was": 4.3,
+   "len_m": 4.3,
+   "len_range_m": [
+    4.1,
+    4.5
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "4.1 to 4.5 m (lambert2015zip, read in a search summary).",
+   "at_cerro_colorado": {
+    "reported": "yes; this is its home site",
+    "unit": "Lower unit, P1",
+    "evidence": "At least 13 specimens, the commonest beaked whale there: grown males, grown females and a calf (ramassamy2018, full text)."
+   },
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "Extremely long and thin, about three quarters of the skull’s length.",
+     "status": "documented for this animal",
+     "from": "ramassamy2018 full text"
+    },
+    {
+     "part": "tusks",
+     "fact": "One pair of tusks near the tip of the lower jaw, bigger in males.",
+     "status": "documented for this animal",
+     "from": "ramassamy2018 full text, after bianucci2010"
+    },
+    {
+     "part": "body, fin and tail",
+     "fact": "A slim small-whale body, small back fin set well back, level flukes with no notch.",
+     "status": "inferred from relatives",
+     "from": "living beaked whales"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Fish. One skeleton has 40 to 60 joined-up sardine-like fish around its head and chest. The fish are one size and show no sign of digestion, so the authors think they came from a single shoal and the whale died soon after. Poisoned fish are offered only as a possibility. ramassamy2018 describes the fish as brought back up.",
+   "eats": [
+    {
+     "who": "Sardine-like fish",
+     "status": "documented as a fossil",
+     "why": "The fish are preserved with the skeleton at CC (lambert2015zip)."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "Feeding near the surface is inferred from the fish. ramassamy2018 leaves open that it could dive deep too.",
+   "refs": [
+    "lambert2015zip",
+    "ramassamy2018",
+    "bianucci2010"
+   ]
+  },
+  {
+   "name": "Small baleen whale",
+   "latin": "an unnamed cetotheriid",
+   "len_was": 5,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no figure found",
+   "len_basis": "We found no published length for the Cerro Colorado animal. That is a gap in what we could open, not proof that nobody has measured it. marx2017 calls it larger than Piscobalaena but similar in form. Piscobalaena from Cerro Ballena has a skull 1.18 m long. Draw it longer than Messapicetus and much shorter than megalodon.",
+   "at_cerro_colorado": {
+    "reported": "yes, unnamed",
+    "unit": "Lower unit, P1",
+    "evidence": "A skeleton with fish inside it (collareta2015). Cetotheriids and rorqual relatives are both listed from CC (ramassamy2018).",
+    "not_this": "Piscobalaena nana. The specimens we could place are from Cerro Ballena (about 7 million years, P2) and Aguada de Lomas. Incakujira is also from Aguada de Lomas (marx2016)."
+   },
+   "shape": [
+    {
+     "part": "baleen",
+     "fact": "Baleen plates, no teeth. Real baleen is preserved in other Pisco whales.",
+     "status": "inferred from relatives",
+     "from": "marx2017 full text; gioncada2016 abstract"
+    },
+    {
+     "part": "body",
+     "fact": "A small, slim baleen whale with level flukes.",
+     "status": "inferred from relatives",
+     "from": "marx2017 restoration of Piscobalaena, which is art"
+    },
+    {
+     "part": "throat grooves",
+     "fact": "Do not draw deep rorqual pleats. Whether cetotheriids gulped like rorquals is argued over: collareta2015 suggests some may have; marx2017 doubts it for Piscobalaena.",
+     "status": "disputed",
+     "from": "collareta2015 search summary; marx2017 full text"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Fish, for this animal: sardines were found where its forestomach was.",
+   "eats": [
+    {
+     "who": "Sardines (Sardinops)",
+     "status": "documented as a fossil",
+     "why": "Stomach contents, checked with CT scans (collareta2015)."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "Near the surface, inferred from the sardines.",
+   "refs": [
+    "collareta2015",
+    "marx2017",
+    "marx2016",
+    "gioncada2016",
+    "ramassamy2018"
+   ]
+  },
+  {
+   "name": "Little beaked whale",
+   "latin": "Chimuziphius coloradensis",
+   "len_was": 4,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no figure found",
+   "len_basis": "We found no published length for the Cerro Colorado animal. That is a gap in what we could open, not proof that nobody has measured it. The describers call it small. 4 m has no author behind it.",
+   "at_cerro_colorado": {
+    "reported": "yes; this is its home site",
+    "unit": "Lower unit, P1, about 61.5 m up (search summary)",
+    "evidence": "A partial skull."
+   },
+   "shape": [
+    {
+     "part": "whole animal",
+     "fact": "Only part of a skull is known. Any outline would be Messapicetus with another name.",
+     "status": "inferred from relatives",
+     "from": "bianucci2016zip abstract"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "We found no diet evidence.",
+   "eats": [],
+   "bed": "P1 at CC",
+   "belongs_together": "yes, but leave it out: it adds nothing a child could see",
+   "depth": "We found no figure.",
+   "refs": [
+    "bianucci2016zip",
+    "ramassamy2018"
+   ]
+  },
+  {
+   "name": "Small dolphin",
+   "latin": "Brachydelphis mazeasi",
+   "len_was": 2,
+   "len_m": 1.75,
+   "len_range_m": [
+    1.75,
+    1.75
+   ],
+   "len_kind": "one estimate, for an animal from another site",
+   "len_basis": "About 1.75 m for one skeleton from Pampa Corre Viento, scaled from the living La Plata dolphin (gioncada2018, search summary). Not measured at CC.",
+   "at_cerro_colorado": {
+    "reported": "yes",
+    "unit": "Lower unit, P1",
+    "evidence": "Named from CC in ramassamy2018; stucchi2016 lists the genus. Undescribed kentriodontid-like dolphins are there too."
+   },
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "Short for its family.",
+     "status": "documented for this animal",
+     "from": "search summary"
+    },
+    {
+     "part": "body, fin and tail",
+     "fact": "Small dolphin with a low back fin and level flukes.",
+     "status": "inferred from relatives",
+     "from": "the living La Plata dolphin"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Fish is a fair guess. We found no stomach contents.",
+   "eats": [
+    {
+     "who": "Small fish",
+     "status": "inferred",
+     "why": "From living relatives."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "We found no figure. The bay was shallow.",
+   "refs": [
+    "ramassamy2018",
+    "stucchi2016",
+    "gioncada2018"
+   ],
+   "extra": "A nearly complete kentriodontid-like dolphin at CC has shark bites on its ribs, made by smooth-edged teeth. The authors point to a big mackerel shark such as the broad-toothed mako (bosio2021, search summary). This is the only named-site shark bite we found for CC."
+  },
+  {
+   "name": "Broad-toothed mako",
+   "latin": "Cosmopolitodus hastalis (also called Carcharodon hastalis)",
+   "len_was": 5,
+   "len_m": 5.2,
+   "len_range_m": [
+    4.6,
+    7.8
+   ],
+   "len_kind": "estimated by the authors",
+   "len_basis": "About 5.2 m, range 4.6 to 7.8 m, for a matched set of teeth from Sacaco, Peru (perez2021, full text). Not a CC animal; landini2017b is summarised as finding mostly young ones at CC.",
+   "at_cerro_colorado": {
+    "reported": "yes",
+    "unit": "Lower unit, P1",
+    "evidence": "Loose teeth, listed in stucchi2016 (genus) and common in bianucci2016cc (search summary)."
+   },
+   "shape": [
+    {
+     "part": "teeth",
+     "fact": "Broad, smooth-edged triangles, no saw teeth.",
+     "status": "documented for this animal",
+     "from": "bosio2021 search summary"
+    },
+    {
+     "part": "body, fin and tail",
+     "fact": "A great-white or mako shape with a crescent tail.",
+     "status": "inferred from relatives",
+     "from": "living mackerel sharks"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Fish and, at least sometimes, sea mammals. A bitten dolphin at CC fits it.",
+   "eats": [
+    {
+     "who": "Small dolphin",
+     "status": "bite marks at CC; the biter is inferred",
+     "why": "Smooth-edged cuts on ribs (bosio2021). Hunting or scavenging is not settled."
+    },
+    {
+     "who": "Sardines",
+     "status": "inferred here",
+     "why": "A skeleton with fish remains inside is reported from Peru, but from another site, and its paper was not found in Crossref, so it cannot be cited."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "We found no figure.",
+   "refs": [
+    "perez2021",
+    "landini2017",
+    "landini2017b",
+    "stucchi2016",
+    "bianucci2016cc",
+    "bosio2021"
+   ]
+  },
+  {
+   "name": "Copper shark (new candidate)",
+   "latin": "Carcharhinus brachyurus",
+   "len_was": null,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no figure found",
+   "len_basis": "Reported as small young animals from tooth size (landini2017b, search summary). We noted no length.",
+   "at_cerro_colorado": {
+    "reported": "yes",
+    "unit": "CC; P1 is likely but the level was not confirmed",
+    "evidence": "The commonest teeth in one tooth-rich level. Read as a place where young ones gathered, though not newborns."
+   },
+   "shape": [
+    {
+     "part": "whole animal",
+     "fact": "Still alive today, so its outline and bronze-grey back are known from life.",
+     "status": "documented from the living species",
+     "from": "general knowledge; no paper read"
+    }
+   ],
+   "food": "Fish. The living species is known for following sardines.",
+   "eats": [
+    {
+     "who": "Sardines",
+     "status": "inferred",
+     "why": "From living copper sharks; general knowledge, find a source before printing."
+    }
+   ],
+   "bed": "CC, level not confirmed",
+   "belongs_together": "likely; confirm the level first",
+   "depth": "Shallow coastal water, as the authors read it.",
+   "refs": [
+    "landini2017b",
+    "landini2017"
+   ],
+   "why_it_is_good": "A shark a child could meet today, swimming in megalodon’s sea."
+  },
+  {
+   "name": "Sardines",
+   "latin": "Sardinops or a close relative",
+   "len_was": 0.33,
+   "len_m": 0.39,
+   "len_range_m": null,
+   "len_kind": "measured on fossils; read in a search summary",
+   "len_basis": "The fish with the Messapicetus skeleton average 38.8 cm (lambert2015zip, search summary). That is large for a sardine, so check the paper before printing it.",
+   "at_cerro_colorado": {
+    "reported": "yes",
+    "unit": "Lower unit, P1",
+    "evidence": "Found with one beaked whale and inside one baleen whale.",
+    "not_this": "Sardinops humboldti. That 2026 species is from Las Antenas, in the younger unit (carnevale2026)."
+   },
+   "shape": [
+    {
+     "part": "whole animal",
+     "fact": "A slim, silvery shoaling fish with a forked tail.",
+     "status": "inferred from relatives",
+     "from": "living Sardinops"
+    }
+   ],
+   "food": "Plankton.",
+   "eats": [
+    {
+     "who": "Plankton",
+     "status": "inferred",
+     "why": "From living sardines."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "Near the surface, inferred from living sardines.",
+   "refs": [
+    "lambert2015zip",
+    "collareta2015",
+    "carnevale2026",
+    "collareta2021"
+   ]
+  },
+  {
+   "name": "Seal",
+   "latin": "an unnamed early true seal",
+   "len_was": 2,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no figure found",
+   "len_basis": "We found no published length for the Cerro Colorado animal. That is a gap in what we could open, not proof that nobody has measured it. Two seals from Cerro la Bruja, of roughly this age, are estimated at 2.24 m (Icaphoca, dewaele2025) and 2.23 m (Magophoca, dewaele2024). Two metres is reasonable if marked as borrowed.",
+   "at_cerro_colorado": {
+    "reported": "yes, unnamed",
+    "unit": "Lower unit, P1",
+    "evidence": "A few bones, about 4% of the animals that are not whales (bianucci2016cc, search summary).",
+    "not_this": "Icaphoca or Magophoca by name."
+   },
+   "shape": [
+    {
+     "part": "whole animal",
+     "fact": "An ordinary true-seal outline: no ear flaps, back flippers trailing.",
+     "status": "inferred from relatives",
+     "from": "dewaele2025"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Fish is a fair guess.",
+   "eats": [
+    {
+     "who": "Fish",
+     "status": "inferred",
+     "why": "From relatives."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes, as ‘a seal’",
+   "depth": "That it kept to the shallows is a guess.",
+   "refs": [
+    "bianucci2016cc",
+    "ramassamy2018",
+    "dewaele2025",
+    "dewaele2024"
+   ]
+  },
+  {
+   "name": "Booby",
+   "latin": "Sula figueroae and Sula brandi",
+   "len_was": 0.7,
+   "len_m": 0.8,
+   "len_range_m": [
+    0.7,
+    0.85
+   ],
+   "len_kind": "borrowed from living boobies",
+   "len_basis": "Living boobies are about 70 to 85 cm long (search summary of an animal reference site). Sula figueroae matches the big living boobies in most measurements but had a much shorter, sturdier upper arm bone. Sula brandi’s jaw matches the medium ones (stucchi2016, full text).",
+   "at_cerro_colorado": {
+    "reported": "yes; this is their home site",
+    "unit": "Lower unit, P1, about 60 m up",
+    "evidence": "Skulls for both, and wing, chest and leg bones for S. figueroae. The best-named birds here."
+   },
+   "shape": [
+    {
+     "part": "head",
+     "fact": "Cone-shaped, dagger-billed skull; flatter than living boobies in S. brandi.",
+     "status": "documented for this animal",
+     "from": "stucchi2016 full text"
+    },
+    {
+     "part": "wing",
+     "fact": "S. figueroae had a shorter upper arm bone than living boobies its size.",
+     "status": "documented for this animal",
+     "from": "stucchi2016 full text"
+    },
+    {
+     "part": "colour",
+     "fact": "Not known. White and brown would copy living boobies.",
+     "status": "imagined",
+     "from": "our choice"
+    }
+   ],
+   "food": "Fish. The authors infer that Sula brandi fed like living boobies, which fold up and plunge from high above the sea, reaching about 8 m down.",
+   "eats": [
+    {
+     "who": "Sardines",
+     "status": "inferred",
+     "why": "Plunge-diving fish-eaters today; no stomach contents found."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "Down to about 8 m in living boobies.",
+   "refs": [
+    "stucchi2016"
+   ],
+   "extra": "Cormorant bones are also reported from CC. We could not confirm a penguin there."
+  },
+  {
+   "name": "Marine crocodile",
+   "latin": "an unnamed long-snouted crocodile relative",
+   "len_was": 6,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no figure found",
+   "len_basis": "We found no published length for the Cerro Colorado animal. That is a gap in what we could open, not proof that nobody has measured it. 6 m has no author behind it.",
+   "at_cerro_colorado": {
+    "reported": "yes, unnamed",
+    "unit": "Lower unit, P1",
+    "evidence": "Long-snouted crocodile remains, about 1% of the animals that are not whales (stucchi2016 full text; bianucci2016cc search summary).",
+    "not_this": "Piscogavialis by name; we could not place it at CC (kraus1998)."
+   },
+   "shape": [
+    {
+     "part": "snout",
+     "fact": "Long and narrow.",
+     "status": "documented for this animal",
+     "from": "stucchi2016 full text"
+    },
+    {
+     "part": "body",
+     "fact": "A gharial-like outline.",
+     "status": "inferred from relatives",
+     "from": "kraus1998, title only"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Fish is likely for a narrow snout.",
+   "eats": [
+    {
+     "who": "Fish",
+     "status": "inferred",
+     "why": "From the snout shape."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes, but rare",
+   "depth": "‘In warm shallows’ is a guess.",
+   "refs": [
+    "stucchi2016",
+    "bianucci2016cc",
+    "kraus1998"
+   ]
+  },
+  {
+   "name": "Sea turtle",
+   "latin": "Pacifichelys urbinai",
+   "len_was": 1.5,
+   "len_m": null,
+   "len_range_m": null,
+   "len_kind": "no figure found",
+   "len_basis": "We found no published length for the Cerro Colorado animal. That is a gap in what we could open, not proof that nobody has measured it. 1.5 m has no author behind it.",
+   "at_cerro_colorado": {
+    "reported": "yes; CC is given as its home site",
+    "unit": "ramassamy2018 lists turtles, citing parham2010, in the lower unit",
+    "evidence": "Skulls and other bones. parham2010 gave an older, Middle Miocene age; the dating of CC has moved since."
+   },
+   "shape": [
+    {
+     "part": "jaws",
+     "fact": "Broad crushing jaws.",
+     "status": "documented for this animal",
+     "from": "parham2010 abstract"
+    },
+    {
+     "part": "body",
+     "fact": "A hard-shelled sea turtle with long front flippers.",
+     "status": "inferred from relatives",
+     "from": "living loggerheads"
+    },
+    {
+     "part": "colour",
+     "fact": "No colour is known. A darker back and paler belly is a common pattern in living sea animals and is a safe guess.",
+     "status": "imagined",
+     "from": "our choice; nothing found in what was read"
+    }
+   ],
+   "food": "Hard-shelled animals, judged from the jaws.",
+   "eats": [
+    {
+     "who": "Clams, snails or crabs",
+     "status": "inferred",
+     "why": "From the crushing jaws. That it ate Dosinia clams would be a further guess."
+    }
+   ],
+   "bed": "P1 at CC",
+   "belongs_together": "yes",
+   "depth": "The food suggests it visited the sea floor. ‘Drifts at the surface’ misses that.",
+   "refs": [
+    "parham2010",
+    "ramassamy2018",
+    "collareta2022"
+   ],
+   "extra": "collareta2022: a turtle shell from the Pisco Formation has scars left by barnacles. The abstract does not place it at CC."
+  }
+ ],
+ "together": {
+  "question": "Did megalodon and Livyatan live in the same place at the same time?",
+  "answer": "Same place and same rock unit: yes. stucchi2016 lists megalodon’s genus about 60 m up in P1; lambert2016 places Livyatan about 65 m up. ramassamy2018 names both as possible predators at CC, and collareta2021 names both as the top predators of the older Pisco sea. Same bed: not shown. We found no statement of how many years lie between those levels. The heights come from different columns, so the 5 m is approximate.",
+  "status": "documented for the unit; inferred for the moment",
+  "say": "‘Both hunted this sea. Their fossils come from the same rocks.’",
+  "do_not_say": [
+   "‘the same layer’",
+   "‘the only place in the world’",
+   "‘they fought’",
+   "‘they shared the whales between them’"
+  ],
+  "refs": [
+   "stucchi2016",
+   "lambert2016",
+   "ramassamy2018",
+   "collareta2021"
+  ]
+ },
+ "moments": [
+  {
+   "rank": 1,
+   "name": "The whale and the silver shoal",
+   "what": "Messapicetus works through a sardine shoal near the surface while megalodon passes far below as a long, dim shape. Later in the day one Messapicetus, its catch still with it, settles into soft mud. Beneath, an older whale already lies wrapped in stone.",
+   "cutaway": "Uses every part of the picture: sky (boobies), waterline (a breath), water (shoal and whale), floor (settling), beds (the older skeleton).",
+   "documented": [
+    "A Messapicetus skeleton at CC, in P1, with 40 to 60 sardine-like fish around its head and chest, in a dolomite lump.",
+    "The fish are one size and show no sign of digestion.",
+    "At least 13 Messapicetus at CC, with males, females and a calf.",
+    "Boobies and megalodon’s genus come from the same unit.",
+    "Dolomite lumps and skeletons go together in these rocks."
+   ],
+   "inferred": [
+    "That the fish came from one shoal, taken near the surface.",
+    "That the whale died soon after feeding.",
+    "That some carcasses sank into soupy mud.",
+    "That stone grew around bones inside the mud.",
+    "That whales fed as a group: many skeletons at one site do not prove it."
+   ],
+   "imagined": [
+    "This day, this whale, and the time between feeding and dying.",
+    "Megalodon being near.",
+    "The older skeleton lying right below.",
+    "All colours."
+   ],
+   "unknown": "Why the whale died. Poisoned fish are one idea in the paper. Say ‘we don’t know why’.",
+   "words": "‘This whale’s last meal is still with it, nine million years later.’",
+   "refs": [
+    "lambert2015zip",
+    "ramassamy2018",
+    "bosio2021",
+    "gariboldi2015",
+    "stucchi2016"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "The sea-floor visitor",
+   "what": "A small dolphin lies on the mud. A broad-toothed mako circles in and takes a turn at it. A megalodon passes higher up and does not stop. Show clean bones and drifting silt, no wound.",
+   "cutaway": "Strong on floor and beds; weak on sky and waterline.",
+   "documented": [
+    "A nearly complete kentriodontid-like dolphin from P1 at CC with shark bites on its ribs (search summary).",
+    "The cuts were made by smooth-edged teeth. Megalodon’s teeth had saw edges.",
+    "Shark teeth are often found near whale and seal bones at CC (search summary)."
+   ],
+   "inferred": [
+    "That the biter was a big mackerel shark such as the broad-toothed mako.",
+    "That it was feeding on a body already dead. The marks could also be from a hunt."
+   ],
+   "imagined": [
+    "The order of events, megalodon passing, all colours."
+   ],
+   "unknown": "Whether the shark killed the dolphin.",
+   "words": "‘The cuts are smooth. Megalodon’s teeth had edges like a saw, so this was probably somebody else.’",
+   "refs": [
+    "bosio2021",
+    "bianucci2016cc",
+    "stucchi2016"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Everyone after sardines",
+   "what": "A small baleen whale takes a mouthful of sardines, boobies plunge in from above, and Livyatan rises beyond to breathe.",
+   "cutaway": "Strong on sky, waterline and water; says nothing about floor or beds.",
+   "documented": [
+    "Sardines inside a cetotheriid baleen whale from P1 at CC.",
+    "Two kinds of booby from P1 at CC.",
+    "Livyatan from P1 at CC."
+   ],
+   "inferred": [
+    "That the boobies plunge-dived.",
+    "How the baleen whale caught fish: gulping is suggested and argued over.",
+    "That Livyatan ate baleen whales.",
+    "That Livyatan came up to breathe: certain, since it was a whale."
+   ],
+   "imagined": [
+    "All of them together at one shoal, and all colours."
+   ],
+   "unknown": "Which animals actually fed side by side.",
+   "words": "‘Big whale, small bird, same lunch.’",
+   "refs": [
+    "collareta2015",
+    "stucchi2016",
+    "lambert2010",
+    "marx2017"
+   ]
+  }
+ ],
+ "best_event": {
+  "what": "Moment 1, the whale and the silver shoal.",
+  "documented": [
+   "The skeleton with its fish, from this place and this rock unit."
+  ],
+  "inferred": [
+   "One shoal, near the surface, death soon after."
+  ],
+  "imagined": [
+   "The day itself, megalodon passing, the older skeleton placed below, the colours."
+  ],
+  "why_this_one": "The evidence is a fossil from CC itself, it needs no gore, and it is the only one that uses the whole cutaway from sky to stone. It also answers the question a child will ask: how do you know?",
+  "second_choice": "Moment 2, which has a nice detective turn. Its key fossil was read only in a search summary, so read bosio2021 first.",
+  "refs": [
+   "lambert2015zip",
+   "ramassamy2018",
+   "bosio2021"
+  ]
+ },
+ "do_not_show": [
+  {
+   "what": "Megalodon fighting Livyatan, or either eating the other",
+   "why": "No evidence found. Sharing a rock unit is all that is documented."
+  },
+  {
+   "what": "Megalodon as a giant great white, or its fins and tail stated as known",
+   "why": "sternes2024 says head, fins and degree of stretching are unknown."
+  },
+  {
+   "what": "Megalodon biting Piscobalaena here",
+   "why": "The bitten bones are from Aguada de Lomas and thought younger (collareta2017)."
+  },
+  {
+   "what": "Piscobalaena, Incakujira, Icaphoca, Magophoca, Piscogavialis, Sardinops humboldti or a named species of Acrophyseter",
+   "why": "We could not place any of them at CC in the lower unit."
+  },
+  {
+   "what": "Seagoing sloths (Thalassocnus)",
+   "why": "Not reported from CC in anything read; they come from other sites (amson2015, valenzuelatoro2025)."
+  },
+  {
+   "what": "A megalodon nursery or baby megalodons",
+   "why": "Pisco is not among the five nurseries in herraiz2020, which is summarised as finding mostly large animals there. The CC nursery is for copper sharks."
+  },
+  {
+   "what": "Penguins",
+   "why": "Not confirmed at CC in the lower unit."
+  },
+  {
+   "what": "Orcas, humpbacks, modern dolphins or modern sea lions",
+   "why": "Not reported from these beds."
+  },
+  {
+   "what": "Stone lumps lying on the living sea floor",
+   "why": "The dolomite grew inside the mud."
+  },
+  {
+   "what": "Coral reef, kelp forest or seagrass meadow",
+   "why": "No evidence found; the floor was fine mud."
+  },
+  {
+   "what": "Whale-fall worms or a lush crowd on the carcass",
+   "why": "No evidence found here, and oxygen ran low at times."
+  },
+  {
+   "what": "A desert shore, a forest shore or a smoking volcano",
+   "why": "The shore’s distance and look are not known for this level; ash shows eruptions somewhere only."
+  },
+  {
+   "what": "Poisoned sardines as the cause of death",
+   "why": "One idea in lambert2015zip, not a finding."
+  },
+  {
+   "what": "A single depth, a temperature, a season or a month",
+   "why": "No figure for this level was found."
+  },
+  {
+   "what": "Blood, wounds or a struggling animal",
+   "why": "House rule: wonder, never gore."
+  }
+ ],
+ "refs": [
+  {
+   "key": "bosio2020",
+   "first_author": "Bosio",
+   "year": 2020,
+   "title": "Tephrochronology and chronostratigraphy of the Miocene Chilcatay and Pisco formations (East Pisco Basin, Peru)",
+   "doi": "10.1127/nos/2019/0525",
+   "read": "Title only; its dates were read as quoted in bosio2021panopea and collareta2020"
+  },
+  {
+   "key": "gariboldi2017",
+   "first_author": "Gariboldi",
+   "year": 2017,
+   "title": "Biostratigraphy, geochronology and sedimentation rates of the upper Miocene Pisco Formation at two important marine vertebrate fossil-bearing sites of southern Peru",
+   "doi": "10.1127/nos/2017/0345",
+   "read": "Title only; quoted in ramassamy2018"
+  },
+  {
+   "key": "dicelma2016",
+   "first_author": "Di Celma",
+   "year": 2015,
+   "title": "Stratigraphic framework of the late Miocene to Pliocene Pisco Formation at Cerro Colorado (Ica Desert, Peru)",
+   "doi": "10.1080/17445647.2015.1047906",
+   "read": "Search summary; also as quoted in ramassamy2018 and bosio2021panopea"
+  },
+  {
+   "key": "bosio2021",
+   "first_author": "Bosio",
+   "year": 2021,
+   "title": "Taphonomy of marine vertebrates of the Pisco Formation (Miocene, Peru): Insights into the origin of an outstanding Fossil-Lagerstätte",
+   "doi": "10.1371/journal.pone.0254395",
+   "read": "Abstract, plus search summaries of the text"
+  },
+  {
+   "key": "bosio2021panopea",
+   "first_author": "Bosio",
+   "year": 2021,
+   "title": "Taphonomy of a Panopea Ménard de la Groye, 1807 shell bed from the Pisco Formation (Miocene, Peru)",
+   "doi": "10.5852/cr-palevol2021v20a8",
+   "read": "Full text read in its key sections (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "gariboldi2015",
+   "first_author": "Gariboldi",
+   "year": 2015,
+   "title": "The dolomite nodules enclosing fossil marine vertebrates in the East Pisco Basin, Peru: Field and petrographic insights into the Lagerstätte formation",
+   "doi": "10.1016/j.palaeo.2015.07.047",
+   "read": "Search summary only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "malinverno2023",
+   "first_author": "Malinverno",
+   "year": 2023,
+   "title": "Laterally-continuous dolomite layers of the Miocene Pisco Formation (East Pisco Basin, Peru): A window into past cyclical changes of the diagenetic environment",
+   "doi": "10.1016/j.marpetgeo.2022.105977",
+   "read": "Abstract of its preprint",
+   "new": true
+  },
+  {
+   "key": "gariboldi2023",
+   "first_author": "Gariboldi",
+   "year": 2023,
+   "title": "Paleoceanographic Implications of Diatom Seasonal Laminations in the Upper Miocene Pisco Formation (Ica Desert, Peru) and Their Clues on the Development of the Pisco Fossil‐Lagerstätte",
+   "doi": "10.1029/2022pa004566",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "malinverno2025egu",
+   "first_author": "Malinverno",
+   "year": 2025,
+   "title": "Integrated biostratigraphy and paleoenvironmental setting of the initial deposits of the Pisco Formation (Peru): Middle Miocene to early Late Miocene",
+   "doi": "10.5194/egusphere-egu24-4374",
+   "read": "Abstract, read in Crossref. A conference abstract, not a full paper",
+   "new": true
+  },
+  {
+   "key": "collareta2021",
+   "first_author": "Collareta",
+   "year": 2021,
+   "title": "Vertebrate Palaeoecology of the Pisco Formation (Miocene, Peru): Glimpses into the Ancient Humboldt Current Ecosystem",
+   "doi": "10.3390/jmse9111188",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "collareta2020",
+   "first_author": "Collareta",
+   "year": 2020,
+   "title": "A new physeteroid from the late Miocene of Peru expands the diversity of extinct dwarf and pygmy sperm whales (Cetacea: Odontoceti: Kogiidae)",
+   "doi": "10.5852/cr-palevol2020v19a5",
+   "read": "Full text read for its geology (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "bianucci2016cc",
+   "first_author": "Bianucci",
+   "year": 2015,
+   "title": "Distribution of fossil marine vertebrates in Cerro Colorado, the type locality of the giant raptorial sperm whale Livyatan melvillei (Miocene, Pisco Formation, Peru)",
+   "doi": "10.1080/17445647.2015.1048315",
+   "read": "Search summary only; Crossref record seen"
+  },
+  {
+   "key": "landini2017",
+   "first_author": "Landini",
+   "year": 2017,
+   "title": "The late Miocene elasmobranch assemblage from Cerro Colorado (Pisco Formation, Peru)",
+   "doi": "10.1016/j.jsames.2016.12.010",
+   "read": "Search summary only; Crossref record seen"
+  },
+  {
+   "key": "landini2017b",
+   "first_author": "Landini",
+   "year": 2017,
+   "title": "A secondary nursery area for the copper shark Carcharhinus brachyurus from the late Miocene of Peru",
+   "doi": "10.1016/j.jsames.2017.07.003",
+   "read": "Search summary only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "collareta2017",
+   "first_author": "Collareta",
+   "year": 2017,
+   "title": "Did the giant extinct shark Carcharocles megalodon target small prey? Bite marks on marine mammal remains from the late Miocene of Peru",
+   "doi": "10.1016/j.palaeo.2017.01.001",
+   "read": "Search summary only; Crossref record seen"
+  },
+  {
+   "key": "shimada2019",
+   "first_author": "Shimada",
+   "year": 2019,
+   "title": "The size of the megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), revisited",
+   "doi": "10.1080/08912963.2019.1666840",
+   "read": "Title only; its length is the one given in sites.json and was not re-read"
+  },
+  {
+   "key": "shimada2023",
+   "first_author": "Shimada",
+   "year": 2023,
+   "title": "Tessellated calcified cartilage and placoid scales of the Neogene megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), offer new insights into its biology and the evolution of regional endothermy and gigantism in the otodontid clade",
+   "doi": "10.1080/08912963.2023.2211597",
+   "read": "Title only; summarised in sternes2024",
+   "new": true
+  },
+  {
+   "key": "shimada2025",
+   "first_author": "Shimada",
+   "year": 2025,
+   "title": "Reassessment of the possible size, form, weight, cruising speed, and growth parameters of the extinct megatooth shark, Otodus megalodon (Lamniformes: Otodontidae), and new evolutionary insights into its gigantism, life history strategies, ecology, and extinction",
+   "doi": "10.26879/1502",
+   "read": "Search summary only; Crossref record seen"
+  },
+  {
+   "key": "shimada2026",
+   "first_author": "Shimada",
+   "year": 2026,
+   "title": "Rediscovery of the associated gigantic vertebrae of the extinct megatooth shark, Otodus megalodon, from the Upper Miocene Gram Formation in Denmark, and comments on its paleobiological significance and the maximum possible size of the species",
+   "doi": "10.26879/1674",
+   "read": "Search summary only; Crossref record seen"
+  },
+  {
+   "key": "sternes2024",
+   "first_author": "Sternes",
+   "year": 2024,
+   "title": "White shark comparison reveals a slender body for the extinct megatooth shark, Otodus megalodon (Lamniformes: Otodontidae)",
+   "doi": "10.26879/1345",
+   "read": "Full text read in its key sections (open copy on Zenodo). Crossref lists the first author without a family name; Sternes is taken from the paper",
+   "new": true
+  },
+  {
+   "key": "perez2021",
+   "first_author": "Perez",
+   "year": 2021,
+   "title": "Body length estimation of Neogene macrophagous lamniform sharks (Carcharodon and Otodus) derived from associated fossil dentitions",
+   "doi": "10.26879/1140",
+   "read": "Full text read in its key sections (open copy on Zenodo)"
+  },
+  {
+   "key": "cooper2022",
+   "first_author": "Cooper",
+   "year": 2022,
+   "title": "The extinct shark Otodus megalodon was a transoceanic superpredator: Inferences from 3D modeling",
+   "doi": "10.1126/sciadv.abm9424",
+   "read": "Abstract, plus a search summary; its length is also quoted in sternes2024",
+   "new": true
+  },
+  {
+   "key": "gottfried1996",
+   "first_author": "Gottfried",
+   "year": 1996,
+   "title": "Size and Skeletal Anatomy of the Giant “Megatooth” Shark Carcharodon megalodon",
+   "doi": "10.1016/b978-012415031-7/50008-2",
+   "read": "Title only; its length is quoted in sternes2024",
+   "new": true
+  },
+  {
+   "key": "kast2022",
+   "first_author": "Kast",
+   "year": 2022,
+   "title": "Cenozoic megatooth sharks occupied extremely high trophic positions",
+   "doi": "10.1126/sciadv.abl6529",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "mccormack2022",
+   "first_author": "McCormack",
+   "year": 2022,
+   "title": "Trophic position of Otodus megalodon and great white sharks through time revealed by zinc isotopes",
+   "doi": "10.1038/s41467-022-30528-9",
+   "read": "Abstract, read in Crossref"
+  },
+  {
+   "key": "mccormack2025",
+   "first_author": "McCormack",
+   "year": 2025,
+   "title": "Miocene marine vertebrate trophic ecology reveals megatooth sharks as opportunistic supercarnivores",
+   "doi": "10.1016/j.epsl.2025.119392",
+   "read": "Title only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "herraiz2020",
+   "first_author": "Herraiz",
+   "year": 2020,
+   "title": "Use of nursery areas by the extinct megatooth shark Otodus megalodon (Chondrichthyes: Lamniformes)",
+   "doi": "10.1098/rsbl.2020.0746",
+   "read": "Abstract, plus a search summary of the text",
+   "new": true
+  },
+  {
+   "key": "lambert2010",
+   "first_author": "Lambert",
+   "year": 2010,
+   "title": "The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru",
+   "doi": "10.1038/nature09067",
+   "read": "Search summary only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "lambert2010err",
+   "first_author": "Lambert",
+   "year": 2010,
+   "title": "Erratum: The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru",
+   "doi": "10.1038/nature09381",
+   "read": "Title only. This is the notice that goes with the renaming",
+   "new": true
+  },
+  {
+   "key": "lambert2016",
+   "first_author": "Lambert",
+   "year": 2016,
+   "title": "Macroraptorial sperm whales (Cetacea, Odontoceti, Physeteroidea) from the Miocene of Peru",
+   "doi": "10.1111/zoj.12456",
+   "read": "Figures and captions seen on Zenodo, plus a search summary; the text is restricted"
+  },
+  {
+   "key": "lambert2014",
+   "first_author": "Lambert",
+   "year": 2014,
+   "title": "Bony outgrowths on the jaws of an extinct sperm whale support macroraptorial feeding in several stem physeteroids",
+   "doi": "10.1007/s00114-014-1182-2",
+   "read": "Title only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "paolucci2025",
+   "first_author": "Paolucci",
+   "year": 2025,
+   "title": "Awakening Patagonia's sleeping sperm whale: a new description of the Early Miocene Idiorophus patagonicus (Odontoceti, Physeteroidea)",
+   "doi": "10.1002/spp2.70007",
+   "read": "Abstract, which does not mention Livyatan; the Livyatan figure comes from search summaries",
+   "new": true
+  },
+  {
+   "key": "benites2022",
+   "first_author": "Benites-Palomino",
+   "year": 2022,
+   "title": "Sperm whales (Physeteroidea) from the Pisco Formation, Peru, and their trophic role as fat sources for late Miocene sharks",
+   "doi": "10.1098/rspb.2022.0774",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "lambert2015zip",
+   "first_author": "Lambert",
+   "year": 2015,
+   "title": "No deep diving: evidence of predation on epipelagic fish for a stem beaked whale from the Late Miocene of Peru",
+   "doi": "10.1098/rspb.2015.1530",
+   "read": "Abstract, plus a search summary for the numbers"
+  },
+  {
+   "key": "bianucci2010",
+   "first_author": "Bianucci",
+   "year": 2010,
+   "title": "High concentration of long-snouted beaked whales (genus Messapicetus) from the Miocene of Peru",
+   "doi": "10.1111/j.1475-4983.2010.00995.x",
+   "read": "Search summary; also as quoted in ramassamy2018"
+  },
+  {
+   "key": "ramassamy2018",
+   "first_author": "Ramassamy",
+   "year": 2018,
+   "title": "Description of the skeleton of the fossil beaked whale Messapicetus gregarius: searching potential proxies for deep-diving abilities",
+   "doi": "10.5194/fr-21-11-2018",
+   "read": "Full text read in its key sections (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "bianucci2016zip",
+   "first_author": "Bianucci",
+   "year": 2016,
+   "title": "New beaked whales from the late Miocene of Peru and evidence for convergent evolution in stem and crown Ziphiidae (Cetacea, Odontoceti)",
+   "doi": "10.7717/peerj.2479",
+   "read": "Abstract, plus a search summary"
+  },
+  {
+   "key": "collareta2015",
+   "first_author": "Collareta",
+   "year": 2015,
+   "title": "Piscivory in a Miocene Cetotheriidae of Peru: first record of fossilized stomach content for an extinct baleen-bearing whale",
+   "doi": "10.1007/s00114-015-1319-y",
+   "read": "Search summary; also as quoted in marx2017"
+  },
+  {
+   "key": "marx2017",
+   "first_author": "Marx",
+   "year": 2017,
+   "title": "How whales used to filter: exceptionally preserved baleen in a Miocene cetotheriid",
+   "doi": "10.1111/joa.12622",
+   "read": "Full text read in its key sections (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "marx2016",
+   "first_author": "Marx",
+   "year": 2016,
+   "title": "A new Miocene baleen whale from the Peruvian desert",
+   "doi": "10.1098/rsos.160542",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "gioncada2016",
+   "first_author": "Gioncada",
+   "year": 2016,
+   "title": "Inside baleen: Exceptional microstructure preservation in a late Miocene whale skeleton from Peru",
+   "doi": "10.1130/g38216.1",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "gioncada2018",
+   "first_author": "Gioncada",
+   "year": 2018,
+   "title": "Looking for the key to preservation of fossil marine vertebrates in the Pisco Formation of Peru: new insights from a small dolphin skeleton",
+   "doi": "10.5027/andgeov45n3-3122",
+   "read": "Abstract, plus a search summary for the length",
+   "new": true
+  },
+  {
+   "key": "stucchi2016",
+   "first_author": "Stucchi",
+   "year": 2015,
+   "title": "New Miocene sulid birds from Peru and considerations on their Neogene fossil record in the Eastern Pacific Ocean",
+   "doi": "10.4202/app.00170.2015",
+   "read": "Full text read in its key sections (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "dewaele2025",
+   "first_author": "Dewaele",
+   "year": 2025,
+   "title": "Icaphoca choristodon n. gen., n. sp., a new monachine seal (Carnivora, Mammalia) from the Neogene of Peru",
+   "doi": "10.5252/geodiversitas2025v47a11",
+   "read": "Full text read in its key sections (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "dewaele2024",
+   "first_author": "Dewaele",
+   "year": 2024,
+   "title": "A new monachine seal (Monachinae, Phocidae, Mammalia) from the Miocene of Cerro La Bruja (Ica department, Peru)",
+   "doi": "10.5252/geodiversitas2024v46a3",
+   "read": "Full text read in its key sections (open copy on Zenodo)",
+   "new": true
+  },
+  {
+   "key": "parham2010",
+   "first_author": "Parham",
+   "year": 2010,
+   "title": "New sea turtle from the Miocene of Peru and the iterative evolution of feeding ecomorphologies since the Cretaceous",
+   "doi": "10.1666/09-077r.1",
+   "read": "Abstract, plus a search summary",
+   "new": true
+  },
+  {
+   "key": "collareta2022",
+   "first_author": "Collareta",
+   "year": 2022,
+   "title": "Ghosts of the Holobiont: Borings on a Miocene Turtle Carapace from the Pisco Formation (Peru) as Witnesses of Ancient Symbiosis",
+   "doi": "10.3390/jmse11010045",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  },
+  {
+   "key": "kraus1998",
+   "first_author": "Kraus",
+   "year": 1998,
+   "title": "The cranium of Piscogavialis jugaliperforatus n.gen., n.sp. (Gavialidae, Crocodylia) from the Miocene of Peru",
+   "doi": "10.1007/bf02988368",
+   "read": "Title only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "carnevale2026",
+   "first_author": "Carnevale",
+   "year": 2026,
+   "title": "Fossil sardines from the Pisco Formation (Miocene), Peru: Taxonomy, taphonomy, and paleoecology",
+   "doi": "10.1016/j.palwor.2025.201049",
+   "read": "Search summary only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "ochoa2025",
+   "first_author": "Ochoa",
+   "year": 2025,
+   "title": "Late Miocene greening of the Peruvian Desert",
+   "doi": "10.1038/s43247-025-02322-0",
+   "read": "Search summary only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "ochoa2025egu",
+   "first_author": "Ochoa",
+   "year": 2025,
+   "title": "A Late Miocene paleobotanical record from the Peruvian Pisco Formation",
+   "doi": "10.5194/egusphere-egu25-15553",
+   "read": "Abstract, read in Crossref. A conference abstract, not a full paper",
+   "new": true
+  },
+  {
+   "key": "amiot2008",
+   "first_author": "Amiot",
+   "year": 2008,
+   "title": "Oxygen isotope compositions of phosphate from Middle Miocene–Early Pliocene marine vertebrates of Peru",
+   "doi": "10.1016/j.palaeo.2008.04.001",
+   "read": "Search summary only; Crossref record seen",
+   "new": true
+  },
+  {
+   "key": "valenzuelatoro2025",
+   "first_author": "Valenzuela-Toro",
+   "year": 2025,
+   "title": "Aquatic sloths (Thalassocnus) from the Miocene of Chile and the evolution of marine mammal herbivory in the Pacific Ocean",
+   "doi": "10.7717/peerj.19897",
+   "read": "Abstract, read in Crossref"
+  },
+  {
+   "key": "amson2015",
+   "first_author": "Amson",
+   "year": 2014,
+   "title": "Gradual adaptation of bone structure to aquatic lifestyle in extinct sloths from Peru",
+   "doi": "10.1098/rspb.2014.0192",
+   "read": "Abstract, read in Crossref",
+   "new": true
+  }
+ ],
+ "conflicts": [
+  {
+   "where": "why",
+   "problem": "‘The one place where megalodon and Livyatan come from the same beds’ claims more than was found.",
+   "fix": "‘Where megalodon and the giant toothed whale Livyatan are found in the same rocks.’"
+  },
+  {
+   "where": "age_range; danger",
+   "problem": "8.9 to 9.9 is the older bracket. The dates quoted since are 9.5 to 8.6, or 9.5 to 8.9 (bosio2020 and gariboldi2017, as quoted in later papers).",
+   "fix": "Use 8.6 to 9.5. Keep t at 9.2. Say ‘about 9 million years ago’."
+  },
+  {
+   "where": "landscape",
+   "problem": "‘Carcasses lay undisturbed and were buried whole’ is too tidy, and low oxygen is only one of several causes.",
+   "fix": "‘Some carcasses sank into soft mud and were buried quickly. Others fell apart first.’"
+  },
+  {
+   "where": "landscape; coast",
+   "problem": "‘No plants are described’ and ‘dry coast’. Plant fossils from the formation suggest a greener coast, though in younger beds.",
+   "fix": "Leave the land too far off to tell; drop ‘dry’ and ‘bare’."
+  },
+  {
+   "where": "animals.Megalodon.lives",
+   "problem": "‘Bite marks… show what it ate’ and ‘cruises alone’. The bites are from another site and cannot separate hunting from scavenging; nothing found says it was solitary.",
+   "fix": "‘Bite marks at another site in Peru show a giant shark fed on small whales.’"
+  },
+  {
+   "where": "danger, megalodon length",
+   "problem": "‘Perhaps as long as two buses’ leans on the 24.3 m upper limit.",
+   "fix": "‘About 15 metres, maybe more.’"
+  },
+  {
+   "where": "animals.Seals 2 m, Marine crocodile 6 m, Sea turtle 1.5 m, Little beaked whale 4 m, Small baleen whales 5 m, Small sperm whale 4.5 m",
+   "problem": "No author found for any of these at CC.",
+   "fix": "Print no number. Draw to a sensible size and call it our estimate."
+  },
+  {
+   "where": "animals.Small dolphins 2 m",
+   "problem": "The only estimate found is 1.75 m, for another site.",
+   "fix": "‘Under 2 metres.’"
+  },
+  {
+   "where": "animals.Sardines 0.33 m",
+   "problem": "The fish with the whale are reported to average 38.8 cm.",
+   "fix": "Check lambert2015zip, then use about 0.39 m, or say ‘as long as your forearm’."
+  },
+  {
+   "where": "animals.Seabirds",
+   "problem": "Unnamed and called rare, though two boobies were named from this site.",
+   "fix": "Call them boobies, Sula figueroae and Sula brandi; cite stucchi2016."
+  },
+  {
+   "where": "animals.Sea turtle",
+   "problem": "Unnamed; ‘drifts at the surface’.",
+   "fix": "Pacifichelys urbinai, a shell-crusher; cite parham2010."
+  },
+  {
+   "where": "animals.Beaked whale",
+   "problem": "‘Unlike its deep-diving relatives’ is stated as fact.",
+   "fix": "‘This one was catching sardines, probably near the surface.’ ramassamy2018 leaves deep diving open."
+  },
+  {
+   "where": "habitats ‘Shallows and surf line’",
+   "problem": "Seals, crocodile and turtle are put inshore with no evidence for the split; their bones come from the same unit as the whales.",
+   "fix": "Drop the split. One sea, one floor."
+  }
+ ],
+ "not_found": [
+  "Hosts that could not be opened and were not worked around: PLOS, PeerJ, Palaeontologia Electronica, PubMed Central, Europe PMC, Nature, Science, Taylor & Francis, the Royal Society, MDPI and the University of Pisa archive. Full texts read came from Zenodo.",
+  "Papers to read first if a machine can reach them: bosio2021 (the bitten dolphin, and burial at CC), lambert2015zip (fish count and size), bianucci2016cc (which animal at which level) and shimada2025 (megalodon’s shape).",
+  "Lengths for the CC cetotheriid, Chimuziphius, seal, crocodile, turtle and small sperm whale.",
+  "A depth, temperature, season or distance to shore for the Livyatan level.",
+  "How many years separate the Livyatan level from the levels with megalodon teeth, or from the Messapicetus with fish.",
+  "Any megalodon fossil from Peru other than teeth. One possible mention of backbones is unresolved.",
+  "How long a dolomite lump took to form.",
+  "Not matched in Crossref, so not cited: the 2017 Pisco rock-sequence paper (Di Celma), the mako skeleton with fish inside (Collareta 2017) and the 2022 review of Pisco Basin whales (Bianucci and Collareta).",
+  "Whether the copper-shark tooth level at CC is in the lower unit."
+ ]
+}
