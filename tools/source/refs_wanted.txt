@@ -1066,15 +1066,6 @@ lomax2017 | Lomax | 2017 | An 8.5 m long ammonite drag mark from the Upper Juras
 gaillard2006 | Gaillard | 2006 | New jellyfish taxa from the Upper Jurassic lithographic limestones of Cerin (France): taphonomy and ecology | n:solnhofen | 10.1111/j.1475-4983.2006.00592.x
 kolblebert2020 | Kölbl-Ebert | 2020 | The Lithographic Limestone of the Solnhofen Archipelago around Eichstätt and Solnhofen | n:solnhofen | 10.1127/jmogv/102/0011
 keupp2007 | Keupp | 2007 | Geological history of the Southern Franconian Alb the area of the Solnhofen Lithographic Limestone | n:solnhofen | 10.1127/0077-7749/2007/0245-0003
-argot2010 | Argot | 2010 | Morphofunctional analysis of the postcranium of Amphicyon major (Mammalia, Carnivora, Amphicyonidae) from the Miocene of Sansan (Gers, France) compared to three extant carnivores: Ursus arctos, Panthera leo, and Canis lupus | n:sansan | 10.5252/g2010n1a2
-aiglstorfer2019 | Aiglstorfer | 2019 | Who killed Micromeryx flourensianus? A case study of taphonomy and predation on ruminants in the middle Miocene of France | n:sansan | 10.1111/let.12322
-becker2014 | Becker | 2014 | Mammals of Sansan (Mammifères de Sansan) | n:sansan | 10.1007/s13358-014-0067-5
-hullot2023 | Hullot | 2023 | Spatio-temporal diversity of dietary preferences and stress sensibilities of early and middle Miocene Rhinocerotidae from Eurasia: impact of climate changes | n:sansan | 10.24072/pcjournal.222
-salesa2011 | Salesa | 2011 | Anatomía funcional del esqueleto post-craneal de Styriofelis lorteti (Carnivora, Felidae, Felinae) del Mioceno Medio (MN 6) de Sansan (Gers, France) | n:sansan | 10.3989/egeol.40590.186
-azanza2011 | Azanza | 2011 | Los apéndices tipo asta del ciervo primitivo Dicrocerus elegans: morfología, ciclo de crecimiento, ontogenia y dimorfismo sexual | n:sansan | 10.3989/egeol.40559.207
-pavia2013 | Pavia | 2013 | The parrots (Aves: Psittaciformes) from the Middle Miocene of Sansan (Gers, Southern France) | n:sansan | 10.1007/s12542-013-0196-y
-zelenkov2018 | Zelenkov | 2018 | The middle Miocene duck Chenoanas (Aves, Anatidae): new species, phylogeny and geographical range | n:sansan | 10.1002/spp2.1107
-rage1981 | Rage | 1981 | Les Colubridae (Reptilia, Serpentes) du Neogene francais. Le probleme des especes du Miocene de Sansan (Gers) | n:sansan | 10.1016/s0016-6995(81)80127-1
 hunt1990 | Hunt | 1990 | Taphonomy and sedimentology of Arikaree (lower Miocene) fluvial, eolian, and lacustrine paleoenvironments, Nebraska and Wyoming; A paleobiota entombed in fine-grained volcaniclastic rocks | n:agate | 10.1130/spe244-p69
 hunt1983 | Hunt | 1983 | Miocene Burrows of Extinct Bear Dogs: Indication of Early Denning Behavior of Large Mammalian Carnivores | n:agate | 10.1126/science.221.4608.364
 hunt2019 | Hunt | 2019 | The Carnivores of Quarry 3, Agate Fossil Beds National Monument | n:agate | 10.32873/unl.dc.zea.1070

@@ -330,6 +330,7 @@ for (const [k, r] of Object.entries(RAW)) {
   REFS[k] = { a: names.length ? names.join(', ').replace(', et al.', ' et al.') : '', y: r.year, t: r.title, j: r.journal, d: r.doi };
   for (const t of r.targets) {
     const [kind, ...rest] = t.split(':'), id = rest.join(':');
+    if (kind === 'n' && !(okTarget.n && okTarget.n(id)) && fs.existsSync(SRC + '../../content/briefs/' + id + '.json')) continue;   // (a place only the app shows: its brief is there, this page has nothing to hang the paper on)
     if (!okTarget[kind] || !okTarget[kind](id)) { problems.push('source ' + k + ': unknown target ' + t); continue; }
     (SRCMAP[t] = SRCMAP[t] || []).push(k);
   }
