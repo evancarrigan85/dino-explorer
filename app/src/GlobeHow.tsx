@@ -299,8 +299,8 @@ export function howParas(c: HowCtx): [HowId, ReactNode][] {
         travel, and nobody has seen this rock.</p></>],
     ['bar', <><p><b>The timeline bar is stretched.</b> At one scale, the first four billion years would fill almost all of it. The last few thousand
         years would be far thinner than a hair. So each great stretch of time has its own share of the bar: the time before the Cambrian, the
-        Paleozoic, the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside each the scale is even. The Ice Age is the one
-        exception: it widens towards today, so the last 100,000 years can be found with a finger. “True scale” shows the bar as time really is.</p><p>
+        Paleozoic, the Mesozoic, the Age of Mammals, the Ice Age and the last 11,700 years. Inside most of them the scale is even. The Age of
+        Mammals and the Ice Age widen towards today, so the last 100,000 years can be found with a finger. The play button slows down in the same way. “True scale” shows the bar as time really is.</p><p>
         The coloured parts are the periods. Diamonds are paintings, ember dots eruptions, white dots impacts. Slide your finger up while you drag for
         finer steps. Let go near a painting, an eruption or an impact and the bar settles on it. “Earth’s history as one day” squeezes all 4,567
         million years into 24 hours.</p><p>

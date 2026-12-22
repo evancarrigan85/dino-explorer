@@ -17,8 +17,9 @@ const sm = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 
 // How a point of the land is made: its height above the water beside it (below 0: the bed), its colour, and what lies on it.
-interface Ground { w: number; hill: number; c: [number, number, number]; plants: number; ang: number; rip: number; stone: number; rock: number; fx: number; fy: number }
-const G: Ground = { w: 0, hill: 0, c: [0, 0, 0], plants: 0, ang: 0, rip: 0, stone: 0, rock: 0, fx: 0, fy: 0 };
+interface Ground { w: number; hill: number; c: [number, number, number]; plants: number; ang: number; rip: number; stone: number; rock: number; fx: number; fy: number; leaf: [number, number, number]; lw: number }
+const G: Ground = { w: 0, hill: 0, c: [0, 0, 0], plants: 0, ang: 0, rip: 0, stone: 0, rock: 0, fx: 0, fy: 0, leaf: [0, 0, 0], lw: 0 };
+const HEX = new Map<string, [number, number, number]>(), hex = (h: string) => { let c = HEX.get(h); if (!c) HEX.set(h, c = rgb(h)); return c; };
 const mix3 = (a: number[], b: number[], u: number) => { for (let i = 0; i < 3; i++) G.c[i] = lerp(a[i], b[i], u); };
 type Cols = Record<keyof Pal, [number, number, number]>;
 // pointed heaps of layered rock (stromatolites) that stand up from the floor: ringed, lit on one side, dark at the foot
@@ -26,7 +27,7 @@ function cones(L: Lay, C: Cols, x: number, y: number) { L.cones.forEach(([cx, cy
   const ring = 0.5 + 0.5 * Math.cos(u * 17 + 1.5 * vn(x, y, 469)); G.w += ch * Math.pow(1 - u, 0.85) + 0.05 * ring; mix3(C.tan3, C.tan2, 0.25 + 0.6 * ring); mix3(G.c, C.green, 0.3 * (1 - u)); G.plants = 0; G.stone = 0; G.rip = 0; G.ang = Math.atan2(y - cy, x - cx) + Math.PI / 2; }); }
 export function groundAt(L: Lay, C: Cols, x: number, y: number): Ground {
   const land = L.scene.land || 'sand', s = L.at(x, y), over = L.surface(x, y), still = !s.fx && !s.fy, roll = vn(x / 31 + 9, y / 31 + 4, 401) - 0.5, small = vn(x / 7 + 2, y / 7 + 8, 403) - 0.5;
-  G.fx = s.fx; G.fy = s.fy; G.plants = 0; G.rip = 0; G.stone = 0; G.rock = 0; G.ang = s.fx || s.fy ? Math.atan2(s.fy, s.fx) : (vn(x / 14, y / 14, 405) - 0.5) * 3; G.hill = height(L, x, y);
+  G.lw = 0; G.fx = s.fx; G.fy = s.fy; G.plants = 0; G.rip = 0; G.stone = 0; G.rock = 0; G.ang = s.fx || s.fy ? Math.atan2(s.fy, s.fx) : (vn(x / 14, y / 14, 405) - 0.5) * 3; G.hill = height(L, x, y);
   if (land === 'reef') { const d = L.reef(x, y) + 2.2 * (vn(x / 3.4, y / 3.4, 181) - 0.5) + 0.9 * (vn(x / 0.9, y / 0.9, 183) - 0.5), rim = sm(0, 1, d) * (1 - sm(2, 4.4, d)), lump = vn(x / 0.8 + 5, y / 0.8 + 7, 189);
     G.w = d > 0 ? -0.9 + 0.5 * rim * (0.4 + 0.9 * lump) + 0.25 * small : -0.9 - 9 * sm(0, 1, Math.min(1, -d / 10)) - Math.max(0, -d - 10) * 0.05; G.hill = 0;
     const v = 0.5 + roll + 0.5 * small; mix3(C.sand1, C.sand2, Math.max(0, Math.min(1, v))); const sl = sm(-0.5, -3, d), pat = vn(x / 1.1 + 13, y / 1.1 + 31, 411); mix3(G.c, pat > 0.5 ? C.green : C.rust, (0.2 + 0.5 * sl) * sm(0.35, 0.6, vn(x / 0.55, y / 0.55, 413))); if (rim > 0.05) { const k = lump > 0.6 ? C.tan : lump > 0.42 ? C.rust3 : C.rust2; mix3(G.c, k, Math.min(1, rim * 1.2)); }
@@ -50,7 +51,7 @@ export function groundAt(L: Lay, C: Cols, x: number, y: number): Ground {
   // the open sea: no bottom in sight; long swells, and paler water where the plankton is thick
   if (land === 'sea') { G.w = -30; G.hill = 0; G.ang = 0.35 + 0.5 * roll; const pale = sm(0.52, 0.78, 0.6 * vn(x / 23 + 4, y / 13 + 2, 421) + 0.4 * vn(x / 7 + y / 9, y / 6, 423)); mix3(C.deep, C.shoal, pale); return G; }
   if (s.k === 'water') { const d = -s.shore, shelf = still ? 1.6 : 2 + 9 * vn(x / 24 + 3, y / 24 + 8, 121), al = x * s.fx + y * s.fy, ac = x * s.fy - y * s.fx, bar = still ? 0 : sm(0.55, 0.8, vn(al / 34 + 60, ac / 8 + 60, 123));
-    const deep = still ? Math.min(1.5, d * 0.34) : Math.min(0.3, d * 0.16) + 2.7 * sm(shelf * 0.5, shelf + 6, d); G.w = -Math.max(0.02, deep * (1 - 0.86 * bar)) - 0.1 * (small + 0.5) * Math.min(1, d); mix3(C.wet, C.sand1, 0.35 + 0.5 * bar); G.rip = 0.5; if (over === 'floating') G.plants = 1; return G; }
+    const deep = still ? Math.min(1.5, d * 0.34) : (L.biomes.length ? Math.min(0.75, d * 0.6) : Math.min(0.3, d * 0.16)) + 2.7 * sm(shelf * 0.5, shelf + 6, d); G.w = -Math.max(0.02, deep * (1 - (L.biomes.length ? 0.5 : 0.86) * bar)) - 0.1 * (small + 0.5) * Math.min(1, d); mix3(C.wet, C.sand1, 0.35 + 0.5 * bar); G.rip = 0.5; if (over === 'floating') G.plants = 1; return G; }
   // dry land climbs from the water: a wet lip, a low step cut by past floods, then ground that rolls
   const d = Math.max(0, s.shore), far = Math.min(1, d / 26), step = sm(0.3, 0.7, vn(x / 19 + 6, y / 19 + 1, 407)), bank = s.k === 'sandbank' || s.k === 'bar';
   G.w = 0.05 + (bank ? 0.045 * Math.min(d, 18) : 0.07 * Math.min(d, 7) + step * 0.55 * sm(1.4, 3.4, d) + 0.5 * sm(9, 15, d + 7 * small)) + (roll * 1.7 + small * 0.34) * far * (land === 'swamp' ? 0.35 : 1);
@@ -65,11 +66,17 @@ export function groundAt(L: Lay, C: Cols, x: number, y: number): Ground {
   else if (over === 'clay') { G.rip = -1; mix3(C.wet, C.sand2, 0.45 + small); G.w = Math.min(G.w, 0.2 + 0.03 * d); }
   else if (over === 'tar') { const skin = vn(x / 2.6 + 4, y / 2, 471), sky = vn(x / 2.8 + 8, y / 1.5 + 0.3 * vn(x / 2, y / 2, 475), 477); mix3([15, 13, 15], [44, 35, 31], sm(0.4, 0.8, skin)); mix3(G.c, [150, 164, 178], 0.7 * sm(0.62, 0.72, sky)); G.w = 0.03; G.rip = 0; G.stone = 0; G.ang = 0.12 * (vn(x / 5, y / 5, 473) - 0.5); return G; }   // (still and glossy: broad patches of the sky lie level on it)
   else if (over === 'marsh') { G.w = 0.1 + 0.62 * (vn(x / 3.4 + 51, y / 2.6 + 23, 81) - 0.56) * -1; mix3(C.wet, C.sand3, 0.4 + small); G.plants = 0.75 * sm(0.4, 0.62, vn(x / 2.4 + 9, y / 2.4 + 2, 83)); }
-  else if (bank || over === 'sandy') { mix3(C.tan3, C.tan2, 0.55 + roll + small); G.ang += Math.PI / 2; G.rip = 0.45; if (s.k === 'sandbank') G.stone = 0.25; }
+  else if (bank || over === 'sandy') { mix3(C.tan3, C.tan2, 0.55 + roll + small); G.ang = L.biomes.length ? 0.5 * (vn(x / 26, y / 9, 485) - 0.5) : G.ang + Math.PI / 2; G.rip = L.biomes.length ? 0.15 : 0.45; if (s.k === 'sandbank') G.stone = 0.25; }
   else if (land === 'sand') { const red = s.k === 'west' ? sm(0.55, 0.7, vn(x / 28 + 7, y / 28 + 3, 17)) : 0; if (red) mix3(G.c, C.rust, red * 0.7); G.rip = sw ? 0.8 : 0.55 * (1 - far) + 0.2; G.stone = 0.5 * sm(0.5, 0.75, vn(x / 16 + 3, y / 16 + 9, 19)); if (d < 9) G.ang += Math.PI / 2;
     const f = 0.62 * vn(x / 13 + 31, y / 13 + 17, 5) + 0.38 * vn(x / 3.6 + 5, y / 3.6 + 11, 7); G.plants = sm(0.46, 0.6, f) * (1 - sm(3, 3 + 24 * Math.max(0, f - 0.42), d)) * (sw ? 0.2 : 1); }
   else if (land === 'plain') { const red = sm(0.55, 0.72, vn(x / 30 + 7, y / 22 + 2, 165)); mix3(G.c, C.rust, red * 0.6); G.plants = 0.7 * sm(0.4, 0.66, 0.6 * vn(x / 17 + 3, y / 11 + 9, 161) + 0.4 * vn(x / 3.6, y / 3, 163)); G.ang = 0.35 * (vn(x / 40, y / 40, 167) - 0.5); G.rip = 0.3; G.stone = 0.12; }
   else { const wet = land === 'swamp', p = 0.6 * vn(x / (wet ? 7 : 19) + 31, y / (wet ? 7 : 19) + 17, 5) + 0.4 * vn(x / (wet ? 2.2 : 5) + 5, y / (wet ? 2.2 : 5) + 11, 7); G.plants = sm(0.36, 0.6, p) * sm(wet ? 0.3 : 1.2, wet ? 1.4 : 5, d) * (sw ? 0.15 : 1); G.ang = (vn(x / 9, y / 9, 9) - 0.5) * 5; }
+  // the stretches of country laid over it, each with its own soil, plants and height
+  if (L.biomes.length && !over) for (const [q, w] of L.country(x, y)) { const b = q.b, cl = b.clump_m || 9, n = 0.6 * vn(x / cl + 21, y / cl + 37, 481) + 0.4 * vn(x / (cl * 0.27) + 5, y / (cl * 0.27) + 9, 483), s0 = hex(b.soil[0]), s1 = hex(b.soil[1]); for (let i = 0; i < 3; i++) G.c[i] = lerp(G.c[i], lerp(s0[i], s1[i], v), w);
+    // (covering all of it, the plants close over; covering little, they stand in clumps)
+    G.plants = lerp(G.plants, b.plants * sm(0.62 - 0.6 * b.plants, 0.84 - 0.55 * b.plants, n), w) * (d < 1.4 ? sm(0.3, 1.4, d) : 1); G.stone = lerp(G.stone, b.stone || 0, w); G.rip = lerp(G.rip, b.rip || 0, w); G.rock = Math.max(G.rock * (1 - w), (b.rock || 0) * w);
+    if (b.lift_m) { const up = b.lift_m, face = 4 * w * (1 - w); G.w += up * w * Math.min(1, d / 6); if (up / (b.edge_m ?? 4) > 0.55) { G.rock = Math.max(G.rock, face * 0.9); G.plants *= 1 - 0.8 * face; } }
+    if (b.leaf) { const l = hex(b.leaf); for (let i = 0; i < 3; i++) G.leaf[i] = G.lw > 0 ? lerp(G.leaf[i], l[i], w) : l[i]; G.lw = Math.max(G.lw, w); } }
   G.plants *= L.scene.green ?? 1; if (wetU > 0 && !G.rock) mix3(G.c, C.wet, 0.8 * wetU); return G; }
 
 const VS = `#version 300 es
@@ -81,7 +88,7 @@ float ns(vec2 p){ vec2 i = floor(p), f = p-i; f = f*f*(3.-2.*f); return mix(mix(
 float fb(vec2 p){ return .55*ns(p)+.3*ns(p*2.13+7.3)+.15*ns(p*4.41+3.1); }`;
 const SHADE = `#version 300 es
 precision highp float; precision highp int; in vec2 v; out vec4 o;
-uniform sampler2D tH, tC, tK, tT; uniform vec2 size, mid, rot, org; uniform float under, open, span, ppm, t, level, sunUp, cloud, wind, rain, mist, tuft, still, sea; uniform vec2 sun; uniform vec3 g0, g1, deep, shoal;
+uniform sampler2D tH, tC, tK, tT, tG; uniform vec2 size, mid, rot, org; uniform float under, open, span, ppm, t, level, sunUp, cloud, wind, rain, mist, tuft, still, sea; uniform vec2 sun; uniform vec3 g0, g1, deep, shoal;
 ${NOISE}
 vec2 uvOf(vec2 p){ return (p-org)/span; }
 float fade(float m){ return smoothstep(1.6, 5., m*ppm); }                // a feature this many metres wide, once it is wide enough on the page to be seen
@@ -113,7 +120,7 @@ void main(){ vec2 s = (v-.5)*size/ppm; s.y = -s.y; vec2 p = mid + vec2(s.x*rot.x
   if (k.y < .47) { vec2 q = p*.62, i = floor(q); float a = 9., b = 9.; for (int x=-1;x<2;x++) for (int y=-1;y<2;y++){ vec2 g = i+vec2(x,y); float d = length(g+vec2(h1(g),h1(g+31.))-q); if (d<a){b=a;a=d;} else if (d<b) b=d; } alb *= mix(1., .5, (1.-smoothstep(.03,.1,b-a))*(.5-k.y)*2.*fade(.6)); }
   if (sea > .5) { float kn = ns(p*3.6), k2 = ns(p*9.); alb = pow(alb, vec3(1.35))*mix(.5, 1.5, smoothstep(.25,.75,kn*.65+k2*.35)); }
   float damp = 1.-smoothstep(.02,.24,w0-lv); alb *= mix(1.,.62,max(damp,rain*.6));
-  float gn = ns(p/(tuft*.9)+11.); vec3 gc = mix(g0*g0, g1*g1, clamp(gn*.55+pl*.55+.35*(gr-.5),0.,1.)); alb = mix(alb, gc, smoothstep(.04,.3,pl));
+  float gn = ns(p/(tuft*.9)+11.); vec3 gc = mix(g0*g0, g1*g1, clamp(gn*.55+pl*.55+.35*(gr-.5),0.,1.)); { vec4 lf = texture(tG, uvOf(p)); gc = mix(gc, lf.rgb*lf.rgb*mix(.5,1.5,clamp(gn*.55+pl*.5+.35*(gr-.5),0.,1.)), lf.a); } alb = mix(alb, gc, smoothstep(.04,.3,pl));
   vec3 col = alb*(warm*dif*lit*1.28 + sky*(.62+.5*n.z)*ao);
   if (damp > 0. && w0 > lv) { vec3 r = reflect(vec3(0,0,-1), n); col += warm*lit*.18*damp*pow(max(0.,dot(r,L)),12.); }
   // water: the bed seen through it, darker and bluer with depth; ripples that go the way the current goes; the sun on them; a pale edge where it laps
@@ -166,10 +173,14 @@ export const lit = () => !!start();
 
 interface Job { L: Lay; x: number; y: number; span: number; run(ms: number): Baked | null }
 function bake(K: Chip, L: Lay, x: number, y: number, span: number): Job { let row = 0; const { gl } = K, P = palOf(L), C = Object.fromEntries(Object.entries(P).filter(e => e[1][0] === '#').map(e => [e[0], rgb(e[1])])) as Cols;
-  const h = new Float32Array(N * N * 4), c = new Uint8Array(N * N * 4), k = new Uint8Array(N * N * 4), st = span / N, fin = (a: number) => { const u = a / TAU + 0.5; return Math.round((u - Math.floor(u)) * 255); };
+  const h = new Float32Array(N * N * 4), c = new Uint8Array(N * N * 4), k = new Uint8Array(N * N * 4), lf = new Uint8Array(N * N * 4), st = span / N, fin = (a: number) => { const u = a / TAU + 0.5; return Math.round((u - Math.floor(u)) * 255); };
   const run = (ms: number): Baked | null => { const t0 = performance.now(); for (; row < N; row++) { if (performance.now() - t0 > ms) return null; const j = row; for (let i = 0; i < N; i++) { const g = groundAt(L, C, x + (i + 0.5) * st, y + (j + 0.5) * st), o = (j * N + i) * 4; h[o] = g.w + g.hill; h[o + 1] = g.w; h[o + 2] = g.fx; h[o + 3] = g.fy;
-    for (let q = 0; q < 3; q++) c[o + q] = Math.max(0, Math.min(255, g.c[q])); c[o + 3] = 255 * Math.max(0, Math.min(1, g.plants)); k[o] = fin(g.ang); k[o + 1] = Math.round(127.5 + 127.5 * Math.max(-1, Math.min(1, g.rip))); k[o + 2] = 255 * Math.min(1, g.stone); k[o + 3] = 255 * g.rock; } }
-  const tex = [h, c, k].map((d, q) => { const T = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, T); if (q) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d as Uint8Array); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, N, N, 0, gl.RGBA, gl.FLOAT, d as Float32Array);
+    for (let q = 0; q < 3; q++) c[o + q] = Math.max(0, Math.min(255, g.c[q])); c[o + 3] = 255 * Math.max(0, Math.min(1, g.plants)); k[o] = fin(g.ang); k[o + 1] = Math.round(127.5 + 127.5 * Math.max(-1, Math.min(1, g.rip))); k[o + 2] = 255 * Math.min(1, g.stone); k[o + 3] = 255 * g.rock; for (let q = 0; q < 3; q++) lf[o + q] = g.leaf[q]; lf[o + 3] = 255 * g.lw; } }
+  // where one ground meets another the strokes follow the edge, as a painter's would (they had crossed it, all lying flat, and a pool of tar had a saw-toothed rim)
+  { const v = new Float32Array(N * N); for (let o = 0; o < N * N; o++) { const a = c[o * 4 + 3] / 255, u = 0.8 * sm(0.25, 0.75, a); v[o] = (0.4 * c[o * 4] + 0.5 * c[o * 4 + 1] + 0.1 * c[o * 4 + 2]) / 255 * (1 - 0.5 * u) + 0.25 * u + (h[o * 4 + 1] < 0 && L.scene.land !== 'sea' ? 0.3 : 0); }
+    const gx = new Float32Array(N * N), gy = new Float32Array(N * N); for (let j = 2; j < N - 2; j++) for (let i = 2; i < N - 2; i++) { const o = j * N + i; let X = 0, Y = 0; for (let q = -2; q <= 2; q++) { const w = 3 - Math.abs(q); X += w * (v[o + q * N + 2] + v[o + q * N + 1] - v[o + q * N - 1] - v[o + q * N - 2]); Y += w * (v[o + 2 * N + q] + v[o + N + q] - v[o - N + q] - v[o - 2 * N + q]); } gx[o] = X / 18; gy[o] = Y / 18; }
+    for (let o = 0; o < N * N; o++) { const m = Math.hypot(gx[o], gy[o]), e = sm(0.045, 0.13, m); if (e <= 0) continue; const was = (k[o * 4] / 255 - 0.5) * TAU; let tx = -gy[o] / m, ty = gx[o] / m; if (tx * Math.cos(was) + ty * Math.sin(was) < 0) { tx = -tx; ty = -ty; } k[o * 4] = fin(Math.atan2(lerp(Math.sin(was), ty, e), lerp(Math.cos(was), tx, e))); } }
+  const tex = [h, c, k, lf].map((d, q) => { const T = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, T); if (q) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d as Uint8Array); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, N, N, 0, gl.RGBA, gl.FLOAT, d as Float32Array);
     for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, q || !K.soft ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR); if (!q && K.soft) gl.generateMipmap(gl.TEXTURE_2D); return T; });
   // the shadows of trees and logs, drawn once with the land and softened by a second, smaller drawing
   { const m = N * 4, a = document.createElement('canvas'), b = document.createElement('canvas'); a.width = a.height = m; b.width = b.height = m / 2; const q = a.getContext('2d')!, z = b.getContext('2d')!, pp = m / span; q.fillStyle = '#000'; q.fillRect(0, 0, m, m); q.fillStyle = q.strokeStyle = '#fff'; still(q, L, p => [(p[0] - x) * pp, (p[1] - y) * pp], pp, [0, 0, m, m]); z.imageSmoothingQuality = 'high'; z.drawImage(a, 0, 0, m / 2, m / 2);
@@ -191,7 +202,7 @@ export function litGround(L: Lay, v: View, M: Mood | null, t: number, exact = fa
   gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, K.ft); if (K.fw !== fw || K.fh !== fh) { K.fw = fw; K.fh = fh; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
   gl.bindFramebuffer(gl.FRAMEBUFFER, K.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, K.ft, 0);
   const u = (p: WebGLProgram, n: string) => { const key = (p === K.shade ? 'a' : 'b') + n; if (!K.at.has(key)) K.at.set(key, gl.getUniformLocation(p, n)); return K.at.get(key)!; }, P = palOf(L), v3 = (h: string) => rgb(h).map(z => z / 255) as [number, number, number], land = L.scene.land || 'sand';
-  gl.viewport(0, 0, fw, fh); gl.useProgram(K.shade); const s = K.shade; B.tex.forEach((T, i) => { const w = i < 3 ? i : 4; gl.activeTexture(gl.TEXTURE0 + w); gl.bindTexture(gl.TEXTURE_2D, T); gl.uniform1i(u(s, ['tH', 'tC', 'tK', 'tT'][i]), w); });
+  gl.viewport(0, 0, fw, fh); gl.useProgram(K.shade); const s = K.shade; B.tex.forEach((T, i) => { const w = [0, 1, 2, 5, 4][i]; gl.activeTexture(gl.TEXTURE0 + w); gl.bindTexture(gl.TEXTURE_2D, T); gl.uniform1i(u(s, ['tH', 'tC', 'tK', 'tG', 'tT'][i]), w); });
   const f1 = (n: string, x: number) => gl.uniform1f(u(s, n), x), f2 = (n: string, x: number, y: number) => gl.uniform2f(u(s, n), x, y);
   f2('size', v.w, v.h); f2('mid', v.cx, v.cy); f2('rot', Math.cos(v.rot), Math.sin(v.rot)); f2('org', B.x, B.y); f1('span', B.span); f1('ppm', v.ppm); f1('t', t % 3600); f1('level', (M ? M.flood : 0) * 0.36); f1('sunUp', M ? M.sun : 0.6); f1('cloud', M ? M.cloud : 0); f1('wind', M ? M.wind : 0.2); f1('rain', M ? M.rain : 0); f1('mist', M ? M.mist : 0);
   f1('tuft', land === 'reef' ? 0.42 : land === 'shoals' ? 0.9 : land === 'platform' ? 0.6 : land === 'dunes' ? 0.55 : land === 'plain' ? 0.7 : land === 'swamp' ? 0.8 : land === 'sand' ? 2 : 1.7); f1('still', 0); f1('sea', land === 'reef' || land === 'shoals' ? 1 : 0); f1('open', land === 'sea' ? 1 : 0); f1('under', land === 'floor' ? 1 : 0); f2('sun', L.sun[0], L.sun[1]); for (const [n, h] of [['g0', P.green], ['g1', P.green2], ['deep', P.deep], ['shoal', P.shoal]] as [string, string][]) gl.uniform3f(u(s, n), ...v3(h));

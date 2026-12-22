@@ -6,7 +6,7 @@
 // settles on it. What has not happened yet at the moment is dimmed.
 //
 // The bar is stretched, and says so: all of time at one scale would leave the dinosaurs a sliver and the Ice Age a hair, so each great stretch
-// of time has a share of the bar (PIECES), at one even scale inside it, except the Ice Age, which widens towards today (a log scale) so the
+// of time has a share of the bar (PIECES), at one even scale inside it, except the Age of Mammals and the Ice Age, which widen towards today (a log scale) so the
 // last 100,000 years are not a single pixel. “True scale” shows the bar as it really is, and says how thin the last parts become.
 // Laid out as a video player's (Evan, 15 Dec 2026: “fix the time controls”): play, the bar, and a “?” that says how the bar works and holds
 // its two choices, true scale and the zooming dial (TimeDial.tsx), each remembered on the device (Globe3D keeps them).
@@ -23,15 +23,21 @@ import type { DialMark } from './TimeDial';
 const PERIODS = periodsJson as { id: string; name: string; start: number; end: number; color: string }[];
 export const T_MAX = 4567;
 const per = (id: string) => PERIODS.find(p => p.id === id)!;
-/** the bar's great stretches of time and their shares of it, oldest first: each at one even scale, the Ice Age widening towards today */
+/** the bar's great stretches of time and their shares of it, oldest first: each at one even scale, the Age of Mammals and the Ice Age widening towards today
+ *  (Evan, 22 Dec 2026: “as we get closer to modern time, the scale and speed of time warp needs to slow down considerably”) */
 export const PIECES: { a: number; b: number; u0: number; u1: number; log?: boolean; name: string; short?: string }[] = [
-  { a: T_MAX, b: per('cambrian').start, u0: 0, u1: 0.12, name: 'Precambrian' },
-  { a: per('cambrian').start, b: per('triassic').start, u0: 0.12, u1: 0.31, name: 'Paleozoic' },
-  { a: per('triassic').start, b: per('paleogene').start, u0: 0.31, u1: 0.555, name: 'Mesozoic' },
-  { a: per('paleogene').start, b: per('quaternary').start, u0: 0.555, u1: 0.72, name: 'Age of Mammals', short: 'Mammals' },
-  { a: per('quaternary').start, b: per('holocene').start, u0: 0.72, u1: 0.86, log: true, name: 'Ice Age' },
-  { a: per('holocene').start, b: 0, u0: 0.86, u1: 1, name: 'Holocene' },
+  { a: T_MAX, b: per('cambrian').start, u0: 0, u1: 0.06, name: 'Precambrian' },
+  { a: per('cambrian').start, b: per('triassic').start, u0: 0.06, u1: 0.255, name: 'Paleozoic' },
+  { a: per('triassic').start, b: per('paleogene').start, u0: 0.255, u1: 0.455, name: 'Mesozoic' },
+  { a: per('paleogene').start, b: per('quaternary').start, u0: 0.455, u1: 0.655, log: true, name: 'Age of Mammals', short: 'Mammals' },
+  { a: per('quaternary').start, b: per('holocene').start, u0: 0.655, u1: 0.84, log: true, name: 'Ice Age' },
+  { a: per('holocene').start, b: 0, u0: 0.84, u1: 1, name: 'Holocene' },
 ];
+/** how fast play goes at a moment, million years a second: it slows as today comes nearer, so each halving of the time left takes about ten seconds
+ *  (it went at a million years in under two seconds up to the last day, and all the Ice Age passed in four seconds) */
+export const playPace = (t: number) => t > 540 ? 60 : Math.min(9, Math.max(0.0012, t * (t > 100 ? 0.045 : 0.07)));
+/** the moments play stops at on its way: about a hundredth of the time left apart */
+export const playStep = (t: number) => { const s = Math.pow(10, Math.floor(Math.log10(Math.max(t, 1e-4))) - 1) / 2; return +(Math.round(t / s) * s).toPrecision(4); };
 /** the chapters: the eons before the Cambrian, then the atlas's periods */
 const CHAPTERS: { name: string; start: number; end: number; color: string }[] = [
   { name: 'Hadean', start: T_MAX, end: per('eoarchean').start, color: '#8e4a3a' },
@@ -204,13 +210,13 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
       return !range && i === 0 ? [0, tw] : !range && i === parts.length - 1 ? [w - tw, w] : [clamp((a + b) / 2 * w - tw / 2, 0, w - tw), clamp((a + b) / 2 * w + tw / 2, tw, w)]; };
     const wide = (i: number) => span(parts[i])[1] - span(parts[i])[0];
     const order = parts.map((_, i) => i).sort((a, b) => (parts[a] === cur ? -1 : parts[b] === cur ? 1 : wide(b) - wide(a)));
-    // a name with no room where it is centred may step aside a few pixels (at most 6), still covering the middle of its own stretch
+    // a name with no room where it is centred may step aside a few pixels (at most 10), still covering the middle of its own stretch
     // (on a phone's bar the Paleozoic's name had been left out by half a pixel; further, a name pushed its neighbour out)
     const lay = (up: string) => { const ok = new Set<number>(), at: Record<number, [number, number]> = {}, boxes: [number, number][] = up ? [[0, textW(up, up === '‹' ? 15.6 : 12) + 4]] : [];
       for (const i of order) { const [a, b] = box(i), [s0, s1] = span(parts[i]), mid = (s0 + s1) / 2 * w;
-        for (let k = 0; k <= 12; k++) { const d = k % 2 ? (k + 1) / 2 : -k / 2, x = a + d, y = b + d;
+        for (let k = 0; k <= 20; k++) { const d = k % 2 ? (k + 1) / 2 : -k / 2, x = a + d, y = b + d;
           if (x < 0 || y > w || (k && (mid < x + 3 || mid > y - 3))) continue;   // (where it stands by rule it always may: the first and last names sit at the bar's ends, which on a wide bar is off their stretch's middle)
-          if (boxes.every(([p, q]) => y + 6 <= p || x >= q + 6)) { boxes.push([x, y]); ok.add(i); at[i] = [x, y]; break; } } }
+          if (boxes.every(([p, q]) => y + 5 <= p || x >= q + 5)) { boxes.push([x, y]); ok.add(i); at[i] = [x, y]; break; } } }
       return { ok, at, up }; };
     const full = upTo ? lay('‹ ' + upTo) : lay(''), bare = upTo ? lay('‹') : full;
     return { ...(full.ok.size >= bare.ok.size ? full : bare), label }; }, [w, parts, cur, upTo, range, W0, W1]);

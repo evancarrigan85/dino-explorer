@@ -15,10 +15,14 @@ export type Status = 'documented' | 'inferred' | 'imagined';
 export type Zone = 'air' | 'bank' | 'edge' | 'sand' | 'water';
 export type GroundKind = 'water' | 'sandbank' | 'bar' | 'west' | 'east';
 export interface Part { id: string; from: string; says: string; look: string; centreline?: number[][]; width_m?: number[]; outline?: number[][]; at?: number[][]; tall_m?: number; crown_m?: number;
-  form?: TreeForm; scatter?: { gap_m: number; keep: number; shore_m?: [number, number]; clear?: number[][] };   // trees set by a rule (see `plant`), and the open places [x, y, radius] kept clear of them
+  form?: TreeForm; scatter?: { gap_m: number; keep: number; shore_m?: [number, number]; clear?: number[][]; within?: string };   // trees set by a rule (see `plant`), and the open places [x, y, radius] kept clear of them
   pool?: boolean; stream?: boolean;                             // still water (an outline); a creek (a centreline and widths) that runs from its first point to its last
   swale?: boolean;                                              // a dry flood channel (a centreline and widths): it fills when the land's play says `flood`
   surface?: 'marsh' | 'clay' | 'gravel' | 'rock' | 'sandy' | 'floating' | 'slide' | 'tar' | 'eggbox' | 'swales' | 'crystals' | 'mat';              // a patch of other ground, by its outline
+  // a stretch of country with a look of its own (Evan, 22 Dec 2026: “multiple biomes with that much space … the WHOLE landscape as its own character”), by its outline:
+  // the two colours of its soil, its plants (their colour, how much of the ground they cover, how many metres a clump is), how many metres it stands above the land round it, and how wide its edge is
+  biome?: { soil: [string, string]; leaf?: string; plants: number; clump_m?: number; lift_m?: number; edge_m?: number; stone?: number; rip?: number; rock?: number };
+  tint?: [string, string, string];                              // the leaves of these trees, dark to light, where they differ from the scene's own
   hills?: number[][];                                           // rising ground: [x, y, how far it reaches, its height], in metres
   boulders?: number[][];                                        // [x, y, how wide], in metres
   dunes?: { to_deg: number; spacing_m: number; tall_m: number; flat_m?: number; steep_deg?: number; foot?: [number, number] };   // (flat_m: level ground between two dunes; steep_deg: the slope of the steep side, which with the height says how wide it is; foot: a point where a steep side ends)
@@ -29,11 +33,13 @@ export interface Part { id: string; from: string; says: string; look: string; ce
   carcasses?: Carcass[];                                        // a body that lay here before the scene opens: whose, where, how long, how old (0 fresh, 1 dry)
   burrows?: number[][];                                         // [x, y, how wide the mouth is, which way it opens in degrees east of north]
   nests?: number[][] }                                          // [x, y, how wide the ring of eggs is], in metres
-export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump';
+export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump' | 'bush' | 'reeds' | 'tussock' | 'fern' | 'snag';   // (the last five are low or bare: a shrub with no trunk, a stand of reeds, a tuft of tall grass, a crown of fronds, a dead tree)
 export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef' | 'sea' | 'floor' | 'shoals' | 'platform';   // which kind of ground a scene is drawn with (lands.ts)
-export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string }
+const LOW: TreeForm[] = ['bush', 'reeds', 'tussock', 'fern'];
+export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string; tint?: [string, string, string]; v?: number }   // (v: low plants come in eight shapes, each drawn once and used again)
 export interface Cast { name: string; at?: number[][];   // (where each one is, for what does not move about: [x, y, its size as a share of len_m, which way it lies in degrees])
   pockets?: number[][];   // (where the second and later ones of a kind live, when the scene sets it: small groups in different parts of the land)
+  groups?: { at: [number, number]; n: number; young?: number }[];   // (more groups of the kind, each living by itself in another part of the land)
   card?: string | null; load?: boolean; child?: boolean;   // (a person who drags a load on poles, or carries a child)
   plan?: string; tone?: string; look?: Look; start?: number; lives?: 'alone' | 'pair' | 'herd' | 'shoal' | 'flock'; young?: number; deep?: number;                          // how far down it swims in clear water: 0 at the top, 1 almost lost in the blue
   roam?: [a: number, b: number, turn: number];                       // its round, when the scene sets it: half its length and width in metres, and which way it lies (degrees)
@@ -46,11 +52,13 @@ export interface Decision { says: string; status: Status; why: string; layer: st
 export type DoAct = 'graze' | 'browse' | 'drink' | 'sniff' | 'flick' | 'look' | 'rest' | 'feed'; export type Tie = 'fears' | 'hunts' | 'herd' | 'own' | 'big' | 'other';
 export interface Sure { sure: Status; why: string; refs?: string[] }
 export interface Grid { acts: Record<DoAct, Sure & { name: string; words: string }>; animals: Record<string, Sure & Partial<Record<DoAct, number>>>; between: Record<Tie, Sure & { name: string; does: string; notice: number; stare_s: number; leave: number; room: number; passes_m?: number }>;
-  meets?: Meets[]; first?: { hunter: string; prey: string; card: Card }[] }
+  meets?: Meets[]; bouts?: Bout[]; first?: { hunter: string; prey: string; card: Card }[] }
 /** how a hunter and what it hunted meet: `cards` says how often each way it goes turns up (a hand of them is dealt in a fixed order). `catch` ends in a kill, once in a scene and only where the scene's own first meetings say so (Evan, 22 Dec 2026: “It's OK if there's a killing on screen”). */
-export type Card = 'stare' | 'stand-off' | 'charge' | 'rush' | 'drift' | 'chase' | 'dash' | 'freeze' | 'catch';
+export type Card = 'stare' | 'stand-off' | 'charge' | 'rush' | 'drift' | 'chase' | 'dash' | 'freeze' | 'catch' | 'butt';   // (`butt`: what was hunted runs at the hunter and the blow lands; the hunter limps away)
+/** what two of a kind do with each other (Evan, 22 Dec 2026: “interaction animations too - neutral, avoidance, impact, injury”): `greet`, nose to nose and on; `spar`, a trial of strength, head to head, that one of them gives up. `hurts`: the one that gives up may limp for a while */
+export interface Bout extends Sure { who: string; kind: 'greet' | 'spar'; share: number; hurts?: boolean }
 export interface Meets extends Sure { hunter: string; prey: string; cards: Partial<Record<Card, number>> }
-export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off' | 'strike' | 'down';
+export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off' | 'strike' | 'down' | 'butt' | 'greet' | 'spar';
 export interface Carcass { of: string; at: [number, number]; len_m: number; old: number; dir?: number }
 export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number;
   unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
@@ -72,8 +80,12 @@ const smooth = (pts: number[][], per: number, closed: boolean) => {
   if (!closed) out.push(pts[n - 1].slice()); return out; };
 const inside = (poly: number[][], x: number, y: number) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 
+// soft lumps from the scramble: 0 to 1, changing over about one unit
+const soft = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return (hash(i, j, 601) * (1 - u) + hash(i + 1, j, 601) * u) * (1 - v) + (hash(i, j + 1, 601) * (1 - u) + hash(i + 1, j + 1, 601) * u) * v; };
+
 // A point of the ground: its kind; `shore`, how far it is from the water's edge in metres (above 0 on land, below 0 in the water);
 // and which way the current runs past it, as a unit vector.
+export interface Biome { id: string; b: NonNullable<Part['biome']>; p: number[][]; box: number[] }
 export interface Spot { k: GroundKind; shore: number; fx: number; fy: number }
 export interface Lay {
   scene: Scene;
@@ -87,6 +99,7 @@ export interface Lay {
   rise(x: number, y: number): [number, number, number];   // the ground's height, and how steeply it climbs east and north
   hills: number[][]; boulders: number[][]; nests: number[][]; burrows: number[][]; domes: number[][]; cones: number[][]; prints: number[][][];
   reefs: number[][][]; reef(x: number, y: number): number;   // metres inside the edge of the reef's top (above 0), or out over its slope and the deep (below 0)
+  biomes: Biome[]; country(x: number, y: number): [Biome, number][];   // the stretches of country a point lies in, and how far into each it is (0 at the edge, 1 well inside)
   trees: Tree[]; logs: number[][]; carcasses: Carcass[];
   sun: [number, number];        // which way a shadow falls, as a unit vector, times the scene's shadow length per metre of height
   near(x: number, y: number): { i: number; d: number; side: number; half: number; fx: number; fy: number };
@@ -113,6 +126,8 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
   const rise = (x: number, y: number): [number, number, number] => { let z = 0, gx = 0, gy = 0; for (const [hx, hy, r, h] of hills) { const dx = x - hx, dy = y - hy, u = Math.hypot(dx, dy) / r; if (u >= 1) continue; const k = 1 - u * u, s = -4 * h * k / (r * r); z += h * k * k; gx += s * dx; gy += s * dy; } return [z, gx, gy]; };
   const pools = wetParts.map((g, i) => mids[i] ? bankOf(mids[i]!) : smooth(g.outline!, 10, true)), boxes = pools.map(p => [Math.min(...p.map(q => q[0])), Math.max(...p.map(q => q[0])), Math.min(...p.map(q => q[1])), Math.max(...p.map(q => q[1]))]);
   const dp = scene.ground.find(g => g.dunes)?.dunes, da = dp ? dp.to_deg * TAU / 360 : 0, dune = dp ? { ux: Math.sin(da), uy: Math.cos(da), gap: dp.spacing_m, tall: dp.tall_m, steep: dp.steep_deg ? 1 - dp.tall_m / Math.tan(dp.steep_deg * TAU / 360) / dp.spacing_m : 0.76, flat: (dp.flat_m || 0) / dp.spacing_m, foot: dp.foot || null } : null;
+  const biomes: Biome[] = scene.ground.filter(g => g.biome && g.outline).map(g => { const p = smooth(g.outline!, 6, true), e = g.biome!.edge_m ?? 4; return { id: g.id, b: g.biome!, p, box: [Math.min(...p.map(q => q[0])) - e, Math.max(...p.map(q => q[0])) + e, Math.min(...p.map(q => q[1])) - e, Math.max(...p.map(q => q[1])) + e] }; });
+  const country = (x: number, y: number) => { const out: [Biome, number][] = []; for (const q of biomes) { const e = q.b.edge_m ?? 4, X = x + e * 1.1 * (soft(x / (e * 1.7) + 3, y / (e * 1.7) + 8) - 0.5) + e * 0.5 * (soft(x / (e * 0.5), y / (e * 0.5) + 5) - 0.5), Y = y + e * 1.1 * (soft(x / (e * 1.7) + 31, y / (e * 1.7) + 2) - 0.5); if (X < q.box[0] || X > q.box[1] || Y < q.box[2] || Y > q.box[3]) continue; const d = edgeD(q.p, X, Y) * (inside(q.p, X, Y) ? 1 : -1), u = Math.max(0, Math.min(1, 0.5 + d / e)); if (u > 0) out.push([q, u * u * (3 - 2 * u)]); } return out; };
   const dir = (i: number) => { const a = mid[Math.max(0, i - 1)], b = mid[Math.min(mid.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   const west: number[][] = [], east: number[][] = [];
   for (let i = 0; i < mid.length; i++) { const [fx, fy] = dir(i), p = mid[i]; west.push([p[0] - fy * p[2], p[1] + fx * p[2]]); east.push([p[0] + fy * p[2], p[1] - fx * p[2]]); }
@@ -142,13 +157,13 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
   const s = from[scene.light.sun_from] || from['south-west'];
   // Trees: placed by hand (`at`), or by a rule (`scatter`): one to a square of `gap_m`, moved inside it by the fixed scramble, `keep` of
   // them kept, on dry land the given metres from water, and none in a clearing. The same scene always has the same wood.
-  const trees: Tree[] = scene.ground.flatMap((g, gi) => { if (!g.tall_m) return []; const form = g.form || 'conifer', tall = g.tall_m, crown = g.crown_m || 10, made = (g.at || []).map(p => ({ x: p[0], y: p[1], form, tall, crown, part: g.id })), sc = g.scatter;
+  const trees: Tree[] = scene.ground.flatMap((g, gi) => { if (!g.tall_m) return []; const form = g.form || 'conifer', tall = g.tall_m, crown = g.crown_m || 10, made: Tree[] = (g.at || []).map(p => ({ x: p[0], y: p[1], form, tall, crown, part: g.id, tint: g.tint })), sc = g.scatter;
     if (sc) { const m = Math.ceil(scene.world_m.w / 2 / sc.gap_m), n = Math.ceil(scene.world_m.h / 2 / sc.gap_m), [lo, hi] = sc.shore_m || [2, 1e9];
       for (let j = -n; j <= n; j++) for (let i = -m; i <= m; i++) { if (hash(i, j, gi * 9 + 71) > sc.keep) continue; const x = (i + 0.8 * (hash(i, j, gi * 9 + 72) - 0.5)) * sc.gap_m, y = (j + 0.8 * (hash(i, j, gi * 9 + 73) - 0.5)) * sc.gap_m;
-        if ((sc.clear || []).some(c => Math.hypot(c[0] - x, c[1] - y) < c[2])) continue; const s = at(x, y); if (s.k === 'water' || s.shore < lo || s.shore > hi) continue;
-        const z = 0.78 + 0.4 * hash(i, j, gi * 9 + 74); made.push({ x, y, form, tall: tall * z, crown: crown * z, part: g.id }); } }
+        if ((sc.clear || []).some(c => Math.hypot(c[0] - x, c[1] - y) < c[2])) continue; if (sc.within && !biomes.some(q => q.id === sc.within && inside(q.p, x, y))) continue; const s = at(x, y); if (s.k === 'water' || s.shore < lo || s.shore > hi) continue;
+        const v = LOW.includes(form) ? Math.floor(8 * hash(i, j, gi * 9 + 74)) : undefined, z = v == null ? 0.78 + 0.4 * hash(i, j, gi * 9 + 74) : 0.7 + 0.075 * v; made.push({ v, x, y, form, tall: tall * z, crown: crown * z, part: g.id, tint: g.tint }); } }
     return made; });
-  return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), domes: scene.ground.flatMap(g => g.domes || []), cones: scene.ground.flatMap(g => g.cones || []), prints: scene.ground.flatMap(g => g.prints || []), reefs, reef, trees, carcasses: scene.ground.flatMap(g => g.carcasses || []), logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
+  return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), domes: scene.ground.flatMap(g => g.domes || []), cones: scene.ground.flatMap(g => g.cones || []), prints: scene.ground.flatMap(g => g.prints || []), reefs, reef, biomes, country, trees, carcasses: scene.ground.flatMap(g => g.carcasses || []), logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
     poolAt: (x, y) => { const i = pools.findIndex(p => inside(p, x, y)); return i < 0 ? null : wetParts[i].id; },
     status: id => scene.decisions[part(id)?.from || id]?.status || 'imagined' };
 }
@@ -158,7 +173,7 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
 // its round, stands a while and walks on (`rest`). Where on its round it is when the clock starts is the scene's to say (`start`, a
 // share of the round), else a fixed scramble's. The loop is fitted
 // once (`fit`): shrunk until every point of it lies on the right ground, so no clock time can put an animal where it could not be.
-export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: Doing; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number; want?: '' | 'water' | 'food' | 'young' | 'meat'; dead?: { k: number; fall: number; old: number }; meal?: string; lie?: number; brace?: number; run?: number; gape?: number }   // (gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
+export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: Doing; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number; want?: '' | 'water' | 'food' | 'young' | 'meat'; dead?: { k: number; fall: number; old: number }; meal?: string; lie?: number; brace?: number; run?: number; gape?: number; hurt?: number; hit?: number; jolt?: number; nose?: number }   // (hurt: how badly it limps; hit: the moment of a blow; jolt: a start of fright; nose: reaching to sniff another; gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
 export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number }
 
 const SPEED: Record<Zone, number> = { bank: 1.0, edge: 0.9, water: 0.5, sand: 0, air: 9 };   // metres a second: a slow walk; a drifting fish; a glide
@@ -170,7 +185,7 @@ const stage = (s: Scene) => { const o = s.open; if (!o) return null; const r = (
   return (x: number, y: number, len: number) => { const dx = x - o.x, dy = y - o.y, X = dx * c + dy * n, Y = dx * n - dy * c; return Math.abs(X) < Math.max(wide * 0.16, wide * 0.5 - len * 0.42) && Y > -wide * 0.55 && Y < wide * 0.62; }; };
 export function fit(L: Lay): Walk[] {
   const out: Walk[] = [], nests = [...L.nests, ...L.burrows.map(q => [q[0], q[1], q[2] * 2])];   // (nobody treads on a nest, or walks into a burrow)
-  L.scene.cast.forEach((c0, i) => { let first: Walk | null = null; for (let k = 0; k < (c0.n || 1); k++) {
+  L.scene.cast.flatMap((c, i, all) => [[c, i] as const, ...(c.groups || []).map((g, j) => [{ ...c, home: g.at, n: g.n, young: g.young || 0, pockets: undefined, start: undefined }, i + all.length * (j + 1)] as const)]).forEach(([c0, i]) => { let first: Walk | null = null; for (let k = 0; k < (c0.n || 1); k++) {
     // (the last `young` of a herd are smaller: half to three quarters grown)
     const c = k >= (c0.n || 1) - (c0.young || 0) ? { ...c0, len_m: c0.len_m * (0.45 + 0.25 * hash(i, k, 12)) } : c0;
     if (c0.at) { c0.at.forEach(([x, y, q, d], j) => out.push({ c: { ...c0, len_m: c0.len_m * (q || 1) }, k: j, i, cx: x, cy: y, a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: hash(i, j, 8), alt: 0, still: true, lie: d == null ? undefined : d * Math.PI / 180, ok: () => true })); break; }
@@ -205,6 +220,9 @@ export function fit(L: Lay): Walk[] {
   } });
   const minds = new Minds(out, L.scene.ties || [], stage(L.scene), L.scene.grid, {
     // water within reach of its nose, to the left (-1) or the right (1) of the page; plants to crop: open ground, richer by the water and on the marsh; a tree near enough to pick at
+    shore: (x, y) => L.at(x, y).shore,
+    // shallow enough for the reader's animal to wade (you.ts): the water's edge, or a small stream from side to side; never the tar, nor off the plan
+    ford: (x, y, len) => { const s = L.at(x, y).shore; return s <= len * 0.62 && s > -1.2 - 0.35 * len && Math.abs(x) < L.scene.world_m.w / 2 - len && Math.abs(y) < L.scene.world_m.h / 2 - len && ![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => L.surface(x + a * (0.8 + len * 0.45), y + b * (0.8 + len * 0.45)) === 'tar') && !L.trees.some(q => Math.hypot(q.x - x, q.y - y) < 0.8 + len * 0.1); },
     drink: (x, y, len) => { const c = Math.cos((L.scene.turn_deg || 0) * Math.PI / 180), s = Math.sin((L.scene.turn_deg || 0) * Math.PI / 180); for (const d of [1, -1]) if (L.kind(x + d * c * len * 0.72, y + d * s * len * 0.72) === 'water') return d; return 0; },
     green: (x, y) => { const k = L.surface(x, y), d = L.at(x, y).shore; return k === 'marsh' ? 1 : k ? 0 : d < 9 ? 0.8 : 0.4; }, dry: (x, y) => { const k = L.surface(x, y); return (!k || k === 'sandy') && L.at(x, y).shore > 3; }, // how much of an animal standing there a nearer tree's crown would hide from the reader (0: none, 1: all): a crown stands up the page from its foot
     hid: (x, y, len) => { const a = (L.scene.turn_deg || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), X = x * c + y * s, Y = x * s - y * c; let most = 0; for (const q of L.trees) { const u = q.x * c + q.y * s - X, v = q.x * s - q.y * c - Y; if (v <= 0 || v > q.tall * 0.8) continue; most = Math.max(most, Math.min(1, Math.max(0, (q.crown / 2 + len * 0.45 - Math.abs(u)) / Math.min(q.crown, len)))); } return most; }, tree: (x, y) => Math.min(99, ...L.trees.map(q => Math.hypot(q.x - x, q.y - y) - q.crown / 2)), turn: (L.scene.turn_deg || 0) * Math.PI / 180, bodies: L.carcasses, mid: L.scene.open ? [L.scene.open.x, L.scene.open.y, Math.min(L.scene.open.wide_m || 99, L.scene.open.across_m)] : undefined }); for (const i of minds.walkers) { out[i].minds = minds; out[i].at = i; }

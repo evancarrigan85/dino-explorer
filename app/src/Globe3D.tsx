@@ -12,7 +12,7 @@ import { GlobeControls } from './globeControls';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
-import { TimeScrub, TRUTH_KEY } from './TimeScrub';
+import { TimeScrub, TRUTH_KEY, playPace, playStep } from './TimeScrub';
 import { howParas, Q, HOW_TITLE, type HowId } from './GlobeHow';
 import { SurePanel, sureWords } from './GlobeSure';
 import { GlobeFind, type FindItem } from './GlobeFind';
@@ -2089,11 +2089,12 @@ export function Globe3D() {
     };
     const play = (now: number) => {
       const P = playRef.current; if (!live || !P.on) return;
-      const dt = Math.min(0.1, (now - P.last) / 1000); P.last = now; P.t = Math.max(0, P.t - dt * (P.t > 540 ? 60 : P.t > 60 ? 9 : P.t > 5 ? 5 : 0.6));
-      if (!busy) { const tt = P.t < 1 ? +P.t.toFixed(2) : P.t > 540 ? Math.round(P.t / 2) * 2 : Math.round(P.t); if (cur && Math.abs(cur.t - tt) > 1e-6) { setTRef.current(tt); show(tt, true); } }
+      const dt = Math.min(0.1, (now - P.last) / 1000); P.last = now; P.t = P.t < 0.0012 ? Math.max(0, P.t - dt * 0.0006) : P.t - dt * playPace(P.t);
+      if (!busy) { const tt = P.t > 540 ? Math.round(P.t / 2) * 2 : P.t > 80 ? Math.round(P.t) : playStep(P.t); if (cur && Math.abs(cur.t - tt) > 1e-6) { setTRef.current(tt); show(tt, true); } }
       if (P.t <= 0) { P.on = false; setPlaying(false); show(0); return; }
       requestAnimationFrame(play);
     };
+    (window as unknown as { __play?: unknown }).__play = { pace: playPace, step: playStep };   // for app/scripts/check.cjs
     // a tap (not a drag) on the Earth: what this atlas knows of that place at this moment
     let down: [number, number, number] | null = null;
     renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
@@ -2475,7 +2476,7 @@ export function Globe3D() {
   // (a “?” hands over the line it sits on, so its part can say what it explains: the part hides the card that line was on)
   const [asked, setAsked] = useState('');
   const openHow = (id: HowId, said = '') => { setAsked(said); setAbout(id); };
-  const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.5 ? 540 : t); };
+  const togglePlay = () => { const on = !playing; setPlaying(on); (api.current as unknown as { play: (on: boolean, from: number) => void })?.play(on, on && t < 0.00005 ? 540 : t); };
   const togglePlayRef = useRef(togglePlay); togglePlayRef.current = togglePlay;
   const liveRef = useRef(false), tNow = useRef(t); tNow.current = t;
   const roundT = (v: number) => v < 0.01 ? +v.toFixed(6) : v < 1 ? +v.toFixed(4) : v < 100 ? +v.toFixed(2) : +v.toFixed(1);

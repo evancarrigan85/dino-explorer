@@ -135,13 +135,13 @@ export const groundRan = { lit: false };   // whether the last picture's ground 
 const TREES = new Map<string, HTMLCanvasElement>(); let treesFor = '';
 function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees'][number], i: number, bx: number, by: number, L: Lay, all: boolean) {
   const R = tr.crown / 2 * v.ppm, H = tr.tall * v.ppm * UP, side = R * (tr.form === 'stump' ? 3.6 : 1.35) + 14, up = H + R * 0.6 + 14, down = R * 0.45 + 14; if (bx + side < 0 || bx - side > v.w || by - up > v.h || by + down < 0) return;
-  const direct = (q: CanvasRenderingContext2D, w: View, x: number, y: number) => { if (tr.form === 'conifer') tree(q, PAL, w, tr.x, tr.y, tr.tall, tr.crown, i); else standing(q, PAL, tr, i, w.ppm, UP, x, y, w.w, w.h); };
+  const direct = (q: CanvasRenderingContext2D, w: View, x: number, y: number) => { if (tr.form === 'conifer') tree(q, PAL, w, tr.x, tr.y, tr.tall, tr.crown, i); else standing(q, PAL, tr, tr.v ?? i, w.ppm, UP, x, y, w.w, w.h); };
   const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + all; if (all && size !== treesFor) { TREES.clear(); treesFor = size; }   // (a picture asked for at an exact moment is drawn one way, the first time as every time after)
   if (size !== treesFor || side * up * v.dpr * v.dpr > 1.2e6) { direct(c, v, bx, by); return; }
-  const key = String(i); let pic = TREES.get(key);
+  const key = tr.v == null ? String(i) : tr.part + ':' + tr.v; let pic = TREES.get(key);
   if (!pic) { pic = document.createElement('canvas'); pic.width = Math.ceil(side * 2 * v.dpr); pic.height = Math.ceil((up + down) * v.dpr); const q = pic.getContext('2d')!; q.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
     // (its foot stands at (side, up) of its own small page)
-    const w: View = { ...v, w: side * 2, h: up + down, rot: 0, cx: tr.x, cy: tr.y + (up - (up + down) / 2) / v.ppm }; direct(q, w, side, up); TREES.set(key, pic); if (TREES.size > 160) TREES.delete(TREES.keys().next().value!); }
+    const w: View = { ...v, w: side * 2, h: up + down, rot: 0, cx: tr.x, cy: tr.y + (up - (up + down) / 2) / v.ppm }; direct(q, w, side, up); TREES.set(key, pic); if (TREES.size > 240) TREES.delete(TREES.keys().next().value!); }
   c.drawImage(pic, bx - side, by - up, side * 2, up + down); }
 
 // The shadows on the plan of what never moves: the trees' and the logs'. The lit ground (terrain.ts) keeps them with the land; the plain one draws them each time.
@@ -191,7 +191,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   onGround(c, L, v, (x, y) => toScreen(v, x, y), M, t, !!land);
   // what stands or moves: where each animal is now
   const figs = W.map(w => { const p = pose(w, t), [sx, sy] = toScreen(v, p.x, p.y), plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, deep: w.c.deep, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, cut: (plan.kind === 'walk' || plan.kind === 'wade') && Math.abs(sx - v.w / 2) < v.w / 2 + 2 * w.c.len_m * v.ppm && Math.abs(sy - v.h / 2) < v.h / 2 + 2 * w.c.len_m * v.ppm && posed(w.c.name, w.i * 7 + w.k, w.c.len_m * v.ppm * (v.dpr || 1), p.phase, p.gait ?? (p.rest ? 0 : 1), t, L.scene.grid && p.doing ? p : undefined) || cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, deep: w.c.deep, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, hurt: p.hurt, hit: p.hit, jolt: p.jolt, ford: w.minds && plan.kind === 'walk' && !p.dead ? Math.max(0, Math.min(1.2, L.wet(p.x, p.y) / 1.1)) : 0, cut: (plan.kind === 'walk' || plan.kind === 'wade') && Math.abs(sx - v.w / 2) < v.w / 2 + 2 * w.c.len_m * v.ppm && Math.abs(sy - v.h / 2) < v.h / 2 + 2 * w.c.len_m * v.ppm && posed(w.c.name, w.i * 7 + w.k, w.c.len_m * v.ppm * (v.dpr || 1), p.phase, p.gait ?? (p.rest ? 0 : 1), t, L.scene.grid && p.doing ? p : undefined) || cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return { w, p, plan, f }; });
   // fish, seen through the water, lie under everything else
   if (!land) L.domes.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) dome(c, PAL, bx, by, s, i); });
   if (L.reefs.length && !land) seaLight(c, L, v, (x, y) => toScreen(v, x, y), M, t);
@@ -219,6 +219,9 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   L.burrows.forEach(([x, y, w, to], i) => { const [bx, by] = P([x, y]), g = Math.PI / 2 - (to || 0) * TAU / 360 - v.rot; burrow(c, PAL, bx, by, w * v.ppm, -g, i); });
   L.nests.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]); nest(c, PAL, bx, by, w * v.ppm, i); });   // (on the ground, under everything that stands)
   L.boulders.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) things.push({ y: by, d: () => boulder(c, PAL, bx, by, s, i) }); });
+  // the dust of a blow, a shove or a run: puffs that rise from its feet, spread and thin, by the clock and the scramble
+  for (const a of figs) { const p = a.p, S = a.f.len * a.f.ppm, k = Math.max(p.hit || 0, (p.jolt || 0) * 0.8, p.gait ? (p.run || 0) * 0.7 : 0); if (k < 0.05 || S < 14 || a.f.wet || a.plan.kind !== 'walk' || a.f.sx < -S || a.f.sx > v.w + S || a.f.sy < -S || a.f.sy > v.h + S) continue; const dir = Math.cos(a.f.h) < 0 ? -1 : 1;
+    things.push({ y: a.f.sy + 0.5, d: () => { for (let i = 0; i < 9; i++) { const u = (t * 1.7 + hash(a.f.seed, i, 351)) % 1, x = a.f.sx + dir * S * (p.hit ? 0.3 - 0.7 * hash(a.f.seed, i, 353) : -0.12 - 0.5 * u - 0.2 * hash(a.f.seed, i, 353)), y = a.f.sy - S * (0.015 + 0.09 * u * (0.5 + hash(a.f.seed, i, 355))); c.fillStyle = i % 2 ? PAL.sand2 : PAL.sand1; c.globalAlpha = 0.7 * Math.min(1, k * 1.3) * (1 - u) * Math.min(1, u * 6); c.beginPath(); c.ellipse(x, y, S * (0.035 + 0.085 * u), S * (0.025 + 0.055 * u), 0, 0, TAU); c.fill(); } c.globalAlpha = 1; } }); }
   things.sort((a, b) => a.y - b.y); for (const th of things) th.d();
   { const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + !!o.all; if (size !== treesFor) { treesFor = size; TREES.clear(); } }
   for (const a of figs) if (a.plan.kind === 'fly') figure(a.plan, a.f);

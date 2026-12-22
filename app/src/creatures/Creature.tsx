@@ -2,13 +2,13 @@
 // for less motion. With a `scene` behind it, or a `speed` (metres a second: a family walks at one), it walks, stops, and walks on. `ppm`: at a true scale (pixels a metre), for a lineup; else it fills its box.
 import { useEffect, useRef } from 'react';
 import type React from 'react';
-import { SHEETS, draw, reach, scaleIn, walkAt, strideOf, pace, type Sheet } from './index';
+import { SHEETS, castSheet, draw, reach, scaleIn, walkAt, strideOf, pace, type Sheet } from './index';
 import { country } from './backdrop';
 
 const BY = new Map(SHEETS.map(s => [s.id, s]));
 export const sheetOf = (id: string): Sheet | undefined => BY.get(id);
 export function Creature({ id, className, ppm, fps = 30, scene, speed, label }: { id: string; className?: string; ppm?: number; fps?: number; scene?: string; speed?: number; label?: string }) {
-  const cv = useRef<HTMLCanvasElement>(null), s = BY.get(id);
+  const cv = useRef<HTMLCanvasElement>(null), s = BY.get(id) || castSheet(id);
   useEffect(() => { const c = cv.current; if (!c || !s) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!; let raf = 0, last = -1e9, seen = true, w = 0, h = 0, dpr = 1, back: ReturnType<typeof country> | null = null, t0 = -1;
     const paint = (now: number) => { if (!w || !h) return; const t = still ? 2 : now / 1000; g.setTransform(dpr, 0, 0, dpr, 0, 0); if (t0 < 0) t0 = now / 1000;
       const S = scaleIn(s, w, h, ppm), v = (speed ?? pace(s)) / s.len, W = !still && (scene || speed) ? walkAt(speed ? t : t - t0) : { go: 0, walked: 0, stop: 0, last: 0 }, dist = W.walked * v, near = Math.abs(W.walked - W.last) < Math.abs(W.stop - W.walked) ? W.last : W.stop;

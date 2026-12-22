@@ -9,7 +9,7 @@
 // names an animal or a part of the ground and says how sure it is: found in these rocks, worked out from clues, or imagined.
 // Nothing here uses chance: the same clock gives the same picture (the checks fix the clock with __diorama.set).
 import { useEffect, useRef, useState } from 'react';
-import { lay, fit, pose, inUnits, type Scene, type Cast, type Part, type Status } from './diorama/scene';
+import { lay, fit, pose, inUnits, type Scene, type Cast, type Part, type Status, type Walk } from './diorama/scene';
 import { mood } from './diorama/weather';
 import { duneAt } from './diorama/lands';
 import { SceneRow } from './GlobeDoor';
@@ -21,6 +21,8 @@ import { loadCuts, isCut, seenThrough } from './diorama/figures';
 import { Badge } from './Evidence';
 import { sizeText, BASIS_WORDS } from './size';
 import type { CastMember } from './types';
+import { Play, Choose, type Hud, type PlayApi } from './diorama/Play';
+import type { You } from './diorama/you';
 
 let all: Promise<Scene[]> | null = null;
 const sayLen = (m: number) => m < 1 ? Math.max(1, Math.round(m * 100)) + ' cm' : m + ' m';
@@ -35,6 +37,9 @@ const SLOP = 6;   // a press that moves less than this many pixels is a tap
 export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const [scene, setScene] = useState<Scene | null | undefined>(undefined), [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
   const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
+  // being one of the animals (diorama/you.ts): who, and the screen for it (diorama/Play.tsx)
+  const [play, setPlay] = useState<{ name: string; api: PlayApi } | null>(null), [choose, setChoose] = useState(false), hud = useRef<Hud | null>(null), beRef = useRef<(name: string) => void>(() => {}), stopRef = useRef<() => void>(() => {}), who = useRef(-1);
+  const leave = () => { stopRef.current(); setPlay(null); }, be = (name: string) => { setPick(null); setSure(false); setChoose(false); beRef.current(name); };
   useEffect(() => { let on = true; dioramas().then(a => { if (on) setScene(a.find(d => d.id === id) || null); }, () => { if (on) setScene(null); }); return () => { on = false; }; }, [id]);
   // what the chosen animal is doing at this moment (behave.ts), said in words twice a second while its card is open
   const nowRef = useRef<(c: Cast) => string | null>(() => null), [now, setNow] = useState<string | null>(null);
@@ -44,12 +49,16 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
   useEffect(() => {
     const c = cv.current; if (!scene || !c) return;
-    const L = lay(scene), W = /[?&]land=only/.test(location.hash) ? [] : fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+    const L = lay(scene), W = /[?&]land=only/.test(location.hash) ? [] : fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now();
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot));
     let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
-    const clock = () => fixed != null ? fixed : still ? 0 : (performance.now() - t0) / 1000;
+    // The reader as one of the animals: the clock then runs by the moments drawn (a page left alone waits), and the picture keeps its animal in the middle until a
+    // hand moves it away; the next step brings it back. (It moves for someone who asked for less motion too: they pressed “Be this one”, and it goes only while they play.)
+    let you: You | null = null, me: Walk | null = null, playT = 0, from = 0, prev = 0, follow = true, dirs = new Set<string>(), pushed = 0, shift = false;
+    const clock = () => fixed != null ? fixed : you ? playT : still ? 0 : (performance.now() - t0) / 1000;
     // (a still picture is drawn whole at once; a moving one makes the ground it lacks a few tiles a frame, and `whole` says when none is missing)
-    const frame = () => { whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all: still || fixed != null }); drawn++; };
+    const frame = () => { if (you && me) { const p = pose(me, clock()); if (follow) { mx += (p.x - mx) * 0.16; my += (p.y - my) * 0.16; if (Math.hypot(p.x - mx, p.y - my) > 60) { mx = p.x; my = p.y; } place(); } }
+      whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all: still || fixed != null }); drawn++; if (you && me) hud.current?.((x, y) => toScreen(view, x, y), view.w, view.h, seen(view, me, pose(me, clock()))[2] * 1.1); };
     // The view: the scene covers the screen at zoom 1 (nothing past its edge is ever shown), a hand drags it and pinches it closer, to ZOOM_MAX
     // pixels a metre, where the small animals can be seen. One scale both ways at every zoom; the bar under the picture follows.
     let zoom = 1, mx = 0, my = 0;
@@ -71,21 +80,28 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     // (zoom about a point of the screen: the ground under it stays under it)
     const zoomAt = (k: number, sx: number, sy: number) => { const [x, y] = toScene(view, sx, sy); zoom *= k; place(); const [x2, y2] = toScene(view, sx, sy); mx += x - x2; my += y - y2; place(); frame(); };
     const panBy = (dx: number, dy: number) => { [mx, my] = toScene(view, view.w / 2 - dx, view.h / 2 - dy); place(); frame(); };
-    const loop = (now: number) => { raf = 0; if (now - last >= 1000 / FPS - 2) { last = now; frame(); } if (!still && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
-    const wake = () => { if (!raf && !still && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
+    const loop = (now: number) => { raf = 0; if (now - last >= 1000 / FPS - 2) { const dt = Math.min(0.2, (now - prev) / 1000); prev = now; last = now; if (you) { playT += dt; if (dirs.size && playT - pushed > 0.15) { pushed = playT; steer(); } } frame(); } if ((!still || you) && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
+    const wake = () => { if (!raf && (!still || you) && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
     const ro = new ResizeObserver(size); ro.observe(c); size(); wake(); document.addEventListener('visibilitychange', wake);
     // (the outlines of the animals that stand arrive a moment after the ground; until then those animals are drawn in code)
     let gone = false, cuts = -1; loadCuts(scene.cast).then(n => { if (gone) return; cuts = n; frame(); });
     landRef.current = () => mood(L, clock())?.act.say || null;
     nowRef.current = c => { const name = c.name, w = W.find(q => q.c === c) || W.find(q => q.c.name === name), p = w && w.minds ? pose(w, clock()) : null; if (!p) return null; if (p.dead) return p.dead.fall < 1 ? 'brought down. Its life is over.' : 'lying dead where it fell. Its body will feed others.'; if (p.meal && (p.doing === 'stand' || p.want === 'meat')) return p.want === 'meat' ? 'going to the body of a ' + p.meal + ' to eat.' : 'eating from the body of a ' + p.meal + '.'; const whom = p.whom && scene.cast.find(q => q.name === p.whom), tie = whom && (scene.ties || []).find(q => (q[0] === name && q[1] === whom.name) || (q[1] === name && q[0] === whom.name));
       const rel = !tie ? '' : tie[0] === name ? (tie[2] ? ', which it ate' : ', which it probably ate') : (tie[2] ? ', which ate its kind' : ', which probably ate its kind');
-      const meet = whom && ({ stalk: 'walking up to ' + whom.name + rel + '.', face: tie?.[1] === name || (!tie && whom.len_m > c.len_m) ? (p.brace || 0) > 0.4 ? 'standing its ground against ' + whom.name + rel + '.' : 'on its guard. It has seen ' + whom.name + rel + '.' : 'staring at ' + whom.name + rel + '.', rush: 'rushing at ' + whom.name + '! It will stop short.', chase: 'chasing ' + whom.name + '. It will give up soon.', flee: 'running from ' + whom.name + rel + '.', strike: 'catching up with ' + whom.name + '. This hunt will not fail.', off: 'giving up on ' + whom.name + ' and walking away.' } as Record<string, string>)[p.doing || '']; if (meet) return meet;
+      const meet = whom && ({ stalk: 'walking up to ' + whom.name + rel + '.', face: tie?.[1] === name || (!tie && whom.len_m > c.len_m) ? (p.brace || 0) > 0.4 ? 'standing its ground against ' + whom.name + rel + '.' : 'on its guard. It has seen ' + whom.name + rel + '.' : 'staring at ' + whom.name + rel + '.', rush: 'rushing at ' + whom.name + '! It will stop short.', chase: 'chasing ' + whom.name + '. It will give up soon.', flee: 'running from ' + whom.name + rel + '.', strike: 'catching up with ' + whom.name + '. This hunt will not fail.', butt: 'charging at ' + whom.name + ', and it means it!', off: (p.hurt || 0) > 0.4 ? 'hurt. Limping away from ' + whom.name + '.' : 'giving up on ' + whom.name + ' and walking away.' } as Record<string, string>)[p.doing || '']; if (meet) return meet;
+      if (p.doing === 'greet') return 'nose to nose with another of its kind, sniffing.'; if (p.doing === 'spar') return 'pushing head to head with another of its kind. One will give way.'; if ((p.hurt || 0) > 0.35) return 'limping. It was hurt, and is keeping weight off one leg.';
       if (p.want === 'young' && (p.doing === 'walk' || p.doing === 'room')) return 'keeping close to a grown one.'; if (p.doing === 'walk' && p.want) return p.want === 'water' ? 'going down to the water to drink.' : 'moving on to fresh plants.';
       return whom && p.doing === 'watch' ? 'watching ' + whom.name + rel + '.' : whom && p.doing === 'room' ? 'giving ' + whom.name + rel + (rel ? ',' : '') + ' some room.' : p.doing === 'walk' ? 'walking to a new spot.' : p.flick ? scene.grid!.acts.flick.words + '.' : p.act ? scene.grid!.acts[p.act].words + '.' : 'standing, looking about.'; };
+    const walkers = W.filter(w => w.minds), steer = () => { const X = (dirs.has('r') ? 1 : 0) - (dirs.has('l') ? 1 : 0), Y = (dirs.has('d') ? 1 : 0) - (dirs.has('u') ? 1 : 0); if (!you || !X && !Y) return; const [x, y] = toScene(view, view.w / 2 + X * 100, view.h / 2 + Y * 100), [a, b] = toScene(view, view.w / 2, view.h / 2); follow = true; you.push(x - a, y - b, shift || you.run); };
+    beRef.current = name => { const t = clock(), was = who.current; let list = walkers.filter(w => w.c.name === name && scene.grid?.animals[name] && w.k < (w.c.n || 1) - (w.c.young || 0)); list = [...list.filter(w => w.at === was), ...list.filter(w => w.at !== was)]; who.current = -1;
+      for (const w of list) { const y = w.minds!.be(w.at!, t); if (!y) continue; you = y; me = w; from = playT = t; prev = performance.now(); follow = true; const p = pose(w, t); mx = p.x; my = p.y; const across = Math.max(11, Math.min(42, w.c.len_m * 3.9)); zoom = Math.min(view.w, view.h) / across / Math.max((view.w * ac + view.h * as) / WW, (view.w * as + view.h * ac) / WH); place();
+        const M = w.minds!; setPlay({ name, api: { told: () => you ? you.told() : null, near: q => you ? you.nearest(q) : null, sprint: on => you?.sprint(on), rest: () => you?.rest(), stand: () => you?.stand(), another: () => you?.another(), leave: () => { M.leave(); } } }); frame(); wake(); return; } };
+    stopRef.current = () => { if (!you || !me) return; me.minds!.leave(); you = null; me = null; dirs.clear(); t0 = performance.now() - from * 1000; frame(); wake(); };
+    const go = (sx: number, sy: number, run: boolean) => { const y = you; if (!y) return; let q = -1, bd = Infinity; walkers.forEach(w => { if (w === me) return; const [ax, ay, r] = seen(view, w, pose(w, clock())), d = Math.hypot(ax - sx, ay - sy); if (d < Math.max(r, 20) && d < bd) { bd = d; q = me!.minds!.walkers.indexOf(w.at!); } }); const [x, z] = toScene(view, sx, sy); follow = true; y.tap(x, z, run, q); };
     // a tap: the nearest animal within reach, else a tree or a log, else the ground under it
     const ground = (id: string) => scene.ground.find(g => g.id === id) || null;
-    tapRef.current = (sx, sy) => { const [x, y] = toScene(view, sx, sy), t = clock(); let best: Cast | null = null, bd = Infinity;
-      for (const w of W) { const [ax, ay, r] = seen(view, w, pose(w, t)), d = Math.hypot(ax - sx, ay - sy); if (d < r && d < bd) { bd = d; best = w.c; } }   // (an animal is tapped where it is seen: it stands up the page from its place on the ground)
+    tapRef.current = (sx, sy) => { const [x, y] = toScene(view, sx, sy), t = clock(); let best: Cast | null = null, bd = Infinity; who.current = -1;
+      for (const w of W) { const [ax, ay, r] = seen(view, w, pose(w, t)), d = Math.hypot(ax - sx, ay - sy); if (d < r && d < bd) { bd = d; best = w.c; who.current = w.at ?? -1; } }   // (an animal is tapped where it is seen: it stands up the page from its place on the ground)
       if (best) { setPick({ kind: 'animal', c: best }); return; }
       const near = (pts: number[][], r: number) => pts.some(p => Math.hypot(p[0] - x, p[1] - y) < r), k = L.kind(x, y);
       const tree = L.trees.find(q => Math.hypot(q.x - x, q.y - y) < Math.min(9, q.crown)), steep = L.dune && duneAt(L, x, y).f > L.dune.steep ? ground('steep-sides') : null;
@@ -100,32 +116,34 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       pts.set(e.pointerId, local(e)); if (pts.size === 1) { moved = 0; held = local(e); }
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = 99; } };
     const move = (e: PointerEvent) => { const was = pts.get(e.pointerId); if (!was) return; const now = local(e); pts.set(e.pointerId, now);
-      if (pts.size === 1) { moved += Math.hypot(now[0] - was[0], now[1] - was[1]); if (moved > SLOP) { panBy(now[0] - held[0], now[1] - held[1]); held = now; c.classList.add('held'); } }
+      if (pts.size === 1) { moved += Math.hypot(now[0] - was[0], now[1] - was[1]); if (moved > SLOP) { follow = false; panBy(now[0] - held[0], now[1] - held[1]); held = now; c.classList.add('held'); } }
       else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch > 0 && d > 0) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; } };
     const up = (e: PointerEvent) => { const had = pts.delete(e.pointerId); c.classList.remove('held'); if (pts.size === 1) held = [...pts.values()][0]; if (!had || pts.size) return;
-      if (moved <= SLOP && e.type === 'pointerup') { const [sx, sy] = local(e), now = performance.now(); if (now - lastTap < 320) { lastTap = 0; zoomAt(2, sx, sy); } else { lastTap = now; setSure(false); tapRef.current(sx, sy); } } };
+      if (moved <= SLOP && e.type === 'pointerup') { const [sx, sy] = local(e), now = performance.now(); if (you) { const twice = now - lastTap < 340; lastTap = now; go(sx, sy, twice); } else if (now - lastTap < 320) { lastTap = 0; zoomAt(2, sx, sy); } else { lastTap = now; setSure(false); tapRef.current(sx, sy); } } };
     const wheel = (e: WheelEvent) => { e.preventDefault(); const [sx, sy] = local(e); zoomAt(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.004), sx, sy); };
-    const key = (e: KeyboardEvent) => { const step = 48, k = e.key; if (k === '+' || k === '=') zoomAt(1.4, view.w / 2, view.h / 2); else if (k === '-' || k === '_') zoomAt(1 / 1.4, view.w / 2, view.h / 2);
+    const DIR: Record<string, string> = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
+    const keyUp = (e: KeyboardEvent) => { if (DIR[e.key]) dirs.delete(DIR[e.key]); shift = e.shiftKey; };
+    const key = (e: KeyboardEvent) => { if (you && DIR[e.key]) { dirs.add(DIR[e.key]); shift = e.shiftKey; e.preventDefault(); return; } const step = 48, k = e.key; if (k === '+' || k === '=') zoomAt(1.4, view.w / 2, view.h / 2); else if (k === '-' || k === '_') zoomAt(1 / 1.4, view.w / 2, view.h / 2);
       else if (k === 'ArrowLeft') panBy(step, 0); else if (k === 'ArrowRight') panBy(-step, 0); else if (k === 'ArrowUp') panBy(0, step); else if (k === 'ArrowDown') panBy(0, -step); else return; e.preventDefault(); };
     c.addEventListener('pointerdown', down); c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-    c.addEventListener('wheel', wheel, { passive: false }); addEventListener('keydown', key);
+    c.addEventListener('wheel', wheel, { passive: false }); addEventListener('keydown', key); addEventListener('keyup', keyUp);
     zoomRef.current = k => zoomAt(k, view.w / 2, view.h / 2);
     (window as unknown as { __diorama?: unknown }).__diorama = {   // for app/scripts/check.cjs
       zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH],
       look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
       ready: () => drawn > 0 && whole && cuts >= 0, whole: () => whole, cuts: () => cuts, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
-      lit: () => groundRan.lit,
-      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, phase: p.phase, stride: strideM(w.c), drawn: !!drawnAs(w.c.name), cut: isCut(w.c), name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), over: L.surface(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, doing: p.doing || null, whom: p.whom || null, act: p.act || null, feed: p.feed || 0, alert: p.alert || 0, flick: p.flick || 0, gait: p.gait || 0, lie: p.lie || 0, brace: p.brace || 0, run: p.run || 0, want: p.want || null, dead: p.dead || null, meal: p.meal || null, k: w.k, i: w.i, young: w.c.lives === 'herd' && w.k >= (w.c.n || 1) - (w.c.young || 0), a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
+      lit: () => groundRan.lit, you: () => you ? you.told() : null, near: (w: 'food' | 'water') => you ? you.nearest(w) : null, tap: (x: number, y: number, run = false, q = -1) => you?.tap(x, y, run, q),
+      cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = seen(view, w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, phase: p.phase, stride: strideM(w.c), drawn: !!drawnAs(w.c.name), cut: isCut(w.c), name: w.c.name, zone: w.c.zone, len: w.c.len_m, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), over: L.surface(p.x, p.y), wet: L.wet(p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, doing: p.doing || null, whom: p.whom || null, act: p.act || null, feed: p.feed || 0, alert: p.alert || 0, flick: p.flick || 0, gait: p.gait || 0, lie: p.lie || 0, brace: p.brace || 0, run: p.run || 0, hurt: p.hurt || 0, hit: p.hit || 0, jolt: p.jolt || 0, nose: p.nose || 0, want: p.want || null, dead: p.dead || null, meal: p.meal || null, k: w.k, i: w.i, young: w.c.lives === 'herd' && w.k >= (w.c.n || 1) - (w.c.young || 0), a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
       seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, trees: () => L.trees.map(tr => [tr.x, tr.y]), pixels: (x: number, y: number, w: number, h: number) => { const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       hash: () => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
     };
     return () => { gone = true; ro.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); delete (window as unknown as { __diorama?: unknown }).__diorama;
       c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
-      c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); };
+      c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); removeEventListener('keyup', keyUp); if (you && me) me.minds!.leave(); };
   }, [scene]);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose]);
 
   if (scene === undefined) return <main className="dio"><p className="dio-wait">Drawing the place…</p></main>;
   if (!scene) return <main className="dio"><p className="dio-wait">This place has no view from above yet. <button className="link" onClick={onBack}>Back to the globe</button></p></main>;
@@ -135,26 +153,30 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const unit = scene.unit_m || 1;
   const bar = (() => { const ppm = barPx / BAR_M, m = [50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01].find(v => v / unit * ppm <= 160) || 0.01, said = m < 1 ? Math.round(m * 100) + ' cm' : m + ' m'; return { m, said, px: m / unit * ppm }; })();
   const byStatus = (s: Status) => scene.ground.filter(g => dec(g.from)?.status === s);
-  return <main className={'dio' + (pick || sure ? ' carded' : '')}>
+  return <main className={'dio' + (pick || sure || choose ? ' carded' : '') + (play ? ' playing' : '')}>
     <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + ', seen from above: ' + scene.caption} />
-    <header className="dio-head">
+    {play && <Play key={play.name} name={play.name} api={play.api} hud={hud} onLeave={leave} onChoose={() => { leave(); setChoose(true); }} />}
+    {choose && <Choose scene={scene} onPick={be} onClose={() => setChoose(false)} />}
+    {!play && <header className="dio-head">
       <button className="dio-back" onClick={onBack} aria-label="Back to the globe">‹<span> The globe</span></button>
       <p className="dio-eyebrow">From above</p>
       <h1>{scene.name}</h1>
       <p className="dio-sub">{scene.where} · {scene.when}</p>
       {scene.story && <a className="dio-story" href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>Its story<span>, and all {scene.cast.length} animals</span> →</a>}
-    </header>
-    <footer className="dio-foot">
+    </header>}
+    {!play && <footer className="dio-foot">
       <div className="dio-scale" aria-label={'Scale: this bar is ' + (bar.m < 1 ? Math.round(bar.m * 100) + ' centimetres' : bar.m + ' metres') + '. ' + (scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.said}</span><span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>
         <span className="dio-zoom"><button onClick={() => zoomRef.current(1 / 1.6)} aria-label="Move further away">−</button><button onClick={() => zoomRef.current(1.6)} aria-label="Come closer">+</button></span></div>
       {landSay && <p className="dio-land" aria-live="off">{landSay}</p>}
+      {scene.grid && <button className="dio-be" onClick={() => { setPick(null); setSure(false); setChoose(true); }}>Be one of these animals</button>}
       <SceneRow t={scene.t} here={scene.id} />
       <p className="dio-cap">A sketch in code; the moment is imagined. <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
-    </footer>
+    </footer>}
     {pick && pick.kind === 'animal' && <aside className="dio-card" aria-live="polite">
       <button className="x" aria-label="Close" onClick={() => setPick(null)}>×</button>
       <h2>{pick.c.name}</h2>
       {familyOf(pick.c.card) && <a className="dio-fam" href={familyHref(pick.c.card!)}><Creature id={pick.c.card!} scene={familyOf(pick.c.card)!.land} label={pick.c.name + ', drawn in code'} /><b>Meet the {familyOf(pick.c.card)!.short} family <span aria-hidden="true">→</span></b></a>}
+      {scene.grid?.animals[pick.c.name] && drawnAs(pick.c.name) && <button className="dio-be" onClick={() => be(pick.c.name)}>Be this one</button>}
       <p>{pick.c.says}</p>
       <p className="dio-size">{sizeText({ sz: pick.c.sz || undefined } as unknown as CastMember, 'metric') || (sayLen(pick.c.real_m || pick.c.len_m))}{pick.c.basis ? <small> · {BASIS_WORDS[pick.c.basis.k] || 'An estimate'}: {pick.c.basis.text}</small> : null}</p>
       {now && <p className="dio-now" aria-live="off"><b>Right now:</b> {now} <span>It chooses for itself, step by step, from who ate whom here. The moment is imagined.</span></p>}
