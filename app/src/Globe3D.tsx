@@ -1434,7 +1434,7 @@ export function Globe3D() {
     const slerp = (a: THREE.Vector3, c: THREE.Vector3, k: number) => { const w = Math.acos(Math.max(-1, Math.min(1, a.dot(c)))); if (w < 1e-6) return a.clone();
       return a.clone().multiplyScalar(Math.sin((1 - k) * w) / Math.sin(w)).add(c.clone().multiplyScalar(Math.sin(k * w) / Math.sin(w))); };
     const setMarks = (b: Built) => {
-      type Raw = Omit<Mark, 'el' | 'w' | 'h' | 'dw' | 'st' | 'vis' | 'op' | 'tx' | 'ty' | 'cf' | 'cn' | 'cb' | 'dx' | 'p0' | 'tw' | 'cv'>;   // (a mark as the data gives it, before it has an element)
+      type Raw = Omit<Mark, 'el' | 'w' | 'h' | 'dw' | 'st' | 'vis' | 'op' | 'tx' | 'ty' | 'cf' | 'cn' | 'cb' | 'dx' | 'dy' | 'p0' | 'tw' | 'cv'>;   // (a mark as the data gives it, before it has an element)
       overlay.textContent = ''; const t = b.t, list: Raw[] = [];
       const lifted = (v: THREE.Vector3) => { const i = cellOf(b, v), e = i >= 0 ? b.E[i] : 0; return v.clone().multiplyScalar(lift(e === e ? e : 0) + 0.004); };
       if (here) { const ll = W.locate(here.at, t); if (ll) list.push({ kind: 'town', text: here.name, p: lifted(vOf(ll[0], ll[1])), pick: { town: true } }); }
