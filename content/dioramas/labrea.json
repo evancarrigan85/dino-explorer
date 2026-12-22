@@ -67,13 +67,13 @@
    "len_m": 3.0,
    "zone": "bank",
    "home": [
-    3.8,
-    -10.5
+    3.0,
+    -9.0
    ],
    "start": 0.1,
    "says": "A big bison that visited in late spring.",
    "tone": "#5c3e28",
-   "n": 6,
+   "n": 5,
    "lives": "herd",
    "from": "bison-spring"
   },
@@ -137,13 +137,14 @@
  "land": "plain",
  "green": 1.25,
  "pal": {
-  "sand": "#a08a58",
-  "sand1": "#948052",
-  "sand2": "#c4ad74",
-  "sand3": "#74683f",
-  "wet": "#5c5236",
-  "green": "#6a7a38",
-  "green2": "#a8a650"
+  "sand": "#8f9058",
+  "sand1": "#848650",
+  "sand2": "#b0ab70",
+  "sand3": "#66703f",
+  "wet": "#4f5236",
+  "green": "#4f7038",
+  "green2": "#8fa852",
+  "rust": "#9a8a54"
  },
  "world_m": {
   "w": 420,

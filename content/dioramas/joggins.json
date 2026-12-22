@@ -13,8 +13,8 @@
    "len_m": 0.11,
    "zone": "air",
    "home": [
-    5,
-    1
+    5.0,
+    1.0
    ],
    "start": 0.1,
    "says": "A slim flying insect from an extinct group, not a dragonfly. Its wing was found in these rocks.",
@@ -78,16 +78,16 @@
   },
   {
    "name": "Arthropleura",
-   "plan": "sauropod",
+   "plan": "millipede",
    "len_m": 1.5,
    "zone": "bank",
    "home": [
-    3.4,
-    -6.6
+    1.6,
+    -5.4
    ],
    "start": 0.3,
    "says": "A giant many-legged animal. Here it left wide tracks across a muddy river bed.",
-   "tone": "#94553a"
+   "tone": "#a8482c"
   },
   {
    "name": "Calligenethlon",
@@ -104,27 +104,39 @@
   },
   {
    "name": "Strepsodus",
-   "plan": "fish-stout",
+   "plan": "lobe-fin",
    "len_m": 3,
    "zone": "water",
    "home": [
-    -9,
-    -6
+    -6.4,
+    -5.0
    ],
    "start": 0.2,
-   "says": "A big fish with fleshy fins and curved fangs. Its teeth and scales were found here."
+   "says": "A big fish with fleshy fins and curved fangs. Its teeth and scales were found here.",
+   "tone": "#7a7650",
+   "roam": [
+    4,
+    0.8,
+    65
+   ]
   },
   {
    "name": "Orthacanthus",
-   "plan": "fish-eel",
+   "plan": "whiptail",
    "len_m": 2,
    "zone": "water",
    "home": [
-    -10,
-    6
+    -8.0,
+    4.0
    ],
-   "start": 0.2,
-   "says": "An eel-shaped shark with a long spine behind its head. Spines were found here."
+   "start": 0.6,
+   "says": "An eel-shaped shark with a long spine behind its head. Spines were found here.",
+   "tone": "#8a8468",
+   "roam": [
+    4,
+    1,
+    100
+   ]
   },
   {
    "name": "a horseshoe crab",
@@ -132,8 +144,8 @@
    "len_m": 0.03,
    "zone": "water",
    "home": [
-    -4,
-    3
+    -4.0,
+    3.0
    ],
    "start": 0.2,
    "says": "A small horseshoe crab. It left curved digging marks in the mud, some only 7 mm wide.",
@@ -143,15 +155,25 @@
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
  "land": "swamp",
+ "green": 0.62,
+ "pal": {
+  "green": "#3f5a34",
+  "green2": "#7f9a4c",
+  "deep": "#1c2a26",
+  "water2": "#2c3d33",
+  "shallow": "#4d5640",
+  "shoal": "#6f6c4c",
+  "wet": "#33291f"
+ },
  "world_m": {
   "w": 300,
   "h": 300
  },
  "open": {
-  "x": 2.4,
-  "y": -2.4,
-  "across_m": 20,
-  "wide_m": 10.4
+  "x": 1.2,
+  "y": -3.2,
+  "across_m": 17,
+  "wide_m": 7.4
  },
  "turn_deg": 0,
  "light": {
@@ -397,8 +419,8 @@
      -7.6
     ],
     [
-     -1,
-     -9.5
+     3.6,
+     -10.4
     ]
    ]
   },

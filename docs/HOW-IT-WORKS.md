@@ -977,6 +977,13 @@ builds, passes the checks and has been looked at.
   `export-content.mjs` stops on an opening over 60 words, a coordinate, an unknown name, decision or paper. The card's head is the view from
   above itself, small and moving (the scene file's `card` frames it). Everything measured is behind “How do we know?”. `?who=<name>` on the
   diorama's address opens it on that animal. To add a place: write its story; give it a diorama if it is to have a picture. Check block: `story`.
+- **The lit ground of a living scene** (`app/src/diorama/terrain.ts`; 22 Dec 2026). The land of the scene file is worked out as heights and colours on a
+  224 by 224 square round the view (`groundAt`), lit with the moment’s sun, filled with water, then laid down in short strokes, on the graphics chip (WebGL 2).
+  Without it, or with `?ground=plain`, the first ground (`draw.ts`) is drawn. `land` in the scene file picks the kind of country: `sand forest dunes swamp plain
+  reef sea shoals floor platform`; `pal` changes its colours, `green` how much grows. `unit_m` plans a scene in units smaller than a metre (Burgess Shale: a
+  centimetre); real sizes are kept in `real_m`, and the scale bar says centimetres. `at` on an animal fixes it in place (fronds, sponges, stromatolites);
+  `roam` gives a swimmer its round; `deep` how far down it swims. Asphalt (`surface: tar`) is a place nobody steps. A place where no meal is known has
+  `noweb` in its story and no food web. Check block: `lands`.
 - **The diorama: a fossil site from above** (`app/src/Diorama.tsx`, `app/src/diorama/scene.ts`, `draw.ts`, `figures.ts`; `#/diorama/<id>[/at/<Ma>]`;
   Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites first … so then they have an idea of the type of environment” ·
   “It's like a diorama view”; and of a picture he sent, three long-necked dinosaurs on stroke-textured ground cut by deep blue channels: “Something

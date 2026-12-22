@@ -2,14 +2,16 @@
 
 One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 
-**Live:** `main` (fa4a899, 16 Dec). **Building:** `claude/studio-5-6`; `main` is an ancestor of it. Evan says when anything ships.
+**Live:** `main` (95a3ac5, 21 Dec: the drag fix and the Kem Kem view from above). **Building:** `claude/studio-5-6`; `main` is an ancestor of it. Evan says when anything ships.
 
 ## Now
-`docs/briefs/lead.md`. Moves 0 and 1 are built. **Next: move 2**, the front door of famous places (Kem Kem, Hell Creek, Morrison).
+`docs/briefs/lead.md`. Moves 0 and 1 are built, and most of move 3: twenty living scenes, two or more from each era, one tap from the globe. **Next: finish move 2** (site age ranges, `alive()`, the *Struthiomimus* check, the retelling test).
 
 Evan, 21 Dec: use the artwork for inspiration and lookbook, lean into code visualizations. New pictures are drawn in code.
 
 Evan, 21 Dec, after seeing it: “More land variation and build out scenes like this for other sites through the time periods and locations.” So move 3 is no longer one site at his pick: richer ground first, then place after place, each with its own brief, papers and story.
+
+Evan, 21 Dec: “like at least 20 different living scenes”, “that need to be even better than you’ve done”; the land “needs to be its own character”; “easy one tap access to all the nearby live scenes”.
 
 ## Waiting on Evan
 - The Kem Kem card's opening words: three sentences' worth (as built), or a shorter opening that shows more Earth. Both rounds of judges found it long.
@@ -22,6 +24,8 @@ Evan, 21 Dec, after seeing it: “More land variation and build out scenes like 
 - Not found in any source reached: an Onchopristis bone stuck in a Spinosaurus jaw. Kept off the screens.
 - Hassler 2018 is cited from its abstract; the full paper was not reachable.
 - Stand-in fossil sites carry no age, so an animal can be shown millions of years from when it lived (move 2).
+
+- The twenty scenes: papers were read as abstracts and registry records, not whole. Sizes marked “about the size of its relatives” are not measured. Held back for thin evidence: Sansan. Left out of their scenes: Stegosaurus and lungfish (Dry Mesa), pareiasaur (Karoo), camel (White Sands), mammoth (La Brea).
 
 ## Working here
 - Cloud sessions reach Crossref and Zenodo only on the environment named `dino-explorer`; the Default refuses both.

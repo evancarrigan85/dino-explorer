@@ -177,12 +177,13 @@
    "len_m": 0.07,
    "zone": "water",
    "home": [
-    12,
-    -3
+    -2,
+    13
    ],
    "start": 0.7,
    "says": "A trilobite, with a hard ribbed shell. Here even its legs were kept.",
    "tone": "#86796a",
+   "deep": 0.12,
    "roam": [
     3.4,
     2,

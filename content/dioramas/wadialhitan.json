@@ -13,17 +13,17 @@
    "len_m": 16,
    "zone": "water",
    "home": [
-    4,
+    12,
     2
    ],
    "start": 0.9,
    "says": "A hunting whale as long as a lorry and trailer, with tiny back legs left over from life on land.",
    "tone": "#4f5f68",
-   "deep": 0.12,
+   "deep": 0.05,
    "roam": [
-    15,
-    8,
-    72
+    13,
+    6,
+    84
    ]
   },
   {
@@ -32,7 +32,7 @@
    "len_m": 5,
    "zone": "water",
    "home": [
-    -6,
+    1,
     -9
    ],
    "start": 0.1,
@@ -55,7 +55,7 @@
    "len_m": 2.3,
    "zone": "water",
    "home": [
-    -7,
+    0,
     11
    ],
    "start": 0.3,
@@ -110,8 +110,8 @@
    "len_m": 4.5,
    "zone": "water",
    "home": [
-    5,
-    -20
+    3,
+    -15
    ],
    "start": 0.4,
    "says": "A ray shaped like a shark, with a long saw for a nose. One saw found here is longer than most grown-ups are tall.",
@@ -197,15 +197,23 @@
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same valley and nearly the same time, not from one known day.",
  "land": "shoals",
+ "green": 0.5,
+ "pal": {
+  "sand1": "#bfc6a2",
+  "sand2": "#efe6c2",
+  "sand3": "#93b09a",
+  "deep": "#08304e",
+  "water2": "#0f4c6e"
+ },
  "world_m": {
   "w": 320,
   "h": 320
  },
  "open": {
-  "x": 0,
+  "x": 7,
   "y": -1,
   "across_m": 56,
-  "wide_m": 25
+  "wide_m": 26
  },
  "turn_deg": 0,
  "light": {

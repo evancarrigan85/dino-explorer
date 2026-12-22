@@ -23,7 +23,7 @@ const SAIL = '#b9683f', INK = 'rgba(30,30,36,.82)', SHADOW = 'rgba(20,24,46,.2)'
 type Bead = [u: number, z: number, r: number, w?: number];   // along the body (−0.5 the tail's tip, 0.5 the snout), height of its middle, half its depth, half its width
 export interface Plan {
   kind: 'walk' | 'wade' | 'float' | 'swim' | 'fly' | 'shell' | 'snake' | 'stand' | 'person';
-  form?: 'leaf' | 'spindle' | 'bush' | 'mop' | 'cone' | 'sponge' | 'coil' | 'jelly' | 'heap';   // what stands or lies in one place (see `standing`)
+  form?: 'leaf' | 'spindle' | 'bush' | 'mop' | 'cone' | 'sponge' | 'coil' | 'jelly' | 'heap' | 'millipede';   // what stands or lies in one place (see `standing`)
   spine: Bead[];
   legs?: [u: number, w: number][];        // a pair of legs: where along the body, how far out from its middle line
   sail?: [u: number, h: number][];        // a sail along the back: its height above the back
@@ -130,6 +130,7 @@ export const PLANS: Record<string, Plan> = {
   coil: { kind: 'stand', form: 'coil', tone: '#c9b48c', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.4], [0.5, 0, 0, 0.4]] },
   jelly: { kind: 'swim', form: 'jelly', tone: '#dfe9ee', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.5], [0.5, 0, 0, 0.5]] },
   heap: { kind: 'stand', form: 'heap', tone: '#c9bfa4', sway: 0, mark: [0, 0, 'body'], spine: [[-0.5, 0, 0, 0.4], [0.5, 0, 0, 0.4]] },   // (drawn by the ground itself: terrain.ts, `cones`)
+  millipede: { kind: 'walk', form: 'millipede', tone: '#7d3f2c', sway: 0, mark: [0, 0, 'body'], legs: [], spine: [[-0.5, 0, 0, 0.13], [0.5, 0, 0, 0.13]] },   // a giant millipede: Arthropleura
   person: { kind: 'person', tone: '#7a5236', sway: 0, mark: [0, 0, 'body'], spine: [[-0.18, 0.5, 0.1, 0.1], [0.18, 0.5, 0.1, 0.1]] },
   shrimp: { kind: 'swim', tone: '#b98468', sway: 0.03, mark: [0, 0, 'body'], fish: { head: 0.0, shrimp: true, fins: [] },
     spine: [[-0.5, 0, 0, 0.012], [-0.38, 0, 0, 0.03], [-0.15, 0, 0, 0.055], [0.0, 0, 0, 0.075], [0.12, 0, 0, 0.11], [0.32, 0, 0, 0.1], [0.45, 0, 0, 0.05], [0.5, 0, 0, 0.015]] },
@@ -314,6 +315,7 @@ const lerpAt = (pts: number[][], u: number) => { let i = 0; while (i < pts.lengt
 
 // The shadow an animal casts on the ground: its beads dropped to the ground and moved along the light by their height.
 export function shadow(p: Plan, f: Fig) {
+  if (p.form === 'millipede') { const c = f.c, Q = crawl(f), S = f.len * f.ppm; c.strokeStyle = 'rgba(14,12,26,.34)'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, S * 0.27); c.beginPath(); Q.forEach(([x, y], i) => { const X = x + f.sun[0] * S * 0.05, Y = y + f.sun[1] * S * 0.05 + 1; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); return; }
   if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
   if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
   if (p.kind === 'swim') return;
@@ -439,6 +441,14 @@ function rooted(p: Plan, f: Fig) { const c = f.c, S = f.len * f.ppm, tone = f.to
   if (p.form === 'sponge') { const arm = (x0: number, y0: number, a: number, l: number, w: number, d: number) => { const X = x0 + Math.cos(a) * l, Y = y0 + Math.sin(a) * l; c.lineCap = 'round'; for (const [col, k, o] of [[dk, w + 2.4, 0], [tone, w, 0], [hi, w * 0.36, 0.22]] as [string, number, number][]) { c.strokeStyle = col; c.lineWidth = Math.max(0.8, k); c.beginPath(); c.moveTo(x0 + SUN[0] * w * o, y0 + SUN[1] * w * o); c.lineTo(X + SUN[0] * w * o, Y + SUN[1] * w * o); c.stroke(); } if (d) for (const s of [1, -1]) if (hash(sd, d * 7 + s, Math.round(l)) < 0.85) arm(X, Y, a + s * 0.42 + lean * 0.12, l * 0.74, w * 0.84, d - 1); else { c.fillStyle = dk; c.beginPath(); c.arc(X, Y, w * 0.26, 0, 6.2832); c.fill(); } };
     for (const s of [-0.5, 0.45, 0]) arm(x, y, -Math.PI / 2 + s + lean * 0.4, S * 0.3, S * 0.085, 2); return; }
   if (p.form === 'coil') { const R = S / 2; c.fillStyle = 'rgba(8,24,36,.3)'; c.beginPath(); c.ellipse(x + R * 0.2, y + R * 0.24, R, R * 0.92, 0, 0, 6.2832); c.fill(); c.fillStyle = dk; c.beginPath(); c.arc(x, y, R + 0.8, 0, 6.2832); c.fill(); c.lineCap = 'round'; for (let i = 0; i < 62; i++) { const u = i / 62, a = f.h + u * 6.2832 * 2.6, r = R * Math.pow(1 - u, 0.9) * 0.82, w = R * 0.34 * (1 - u * 0.8), X = x + Math.cos(a) * r, Y = y + Math.sin(a) * r, s = Math.cos(a) * SUN[0] + Math.sin(a) * SUN[1]; c.strokeStyle = s > 0.35 ? hi : s > -0.35 ? (i % 2 ? md : tone) : lo; c.lineWidth = Math.max(0.9, R * 0.1); c.beginPath(); c.moveTo(X - Math.cos(a) * w * 0.5, Y - Math.sin(a) * w * 0.5); c.lineTo(X + Math.cos(a) * w * 0.5, Y + Math.sin(a) * w * 0.5); c.stroke(); } } }
+// A giant millipede from above: plate after plate, each lit on the side towards the sun, over two rows of legs whose steps run along it in waves.
+const crawl = (f: Fig) => { const S = f.len * f.ppm, n = 28, Q: number[][] = []; for (let i = 0; i <= n; i++) { const u = i / n - 0.5, w = Math.sin(u * 7 + f.phase * 2.2 + f.seed) * 0.05 * S, a = f.h; Q.push([f.sx + Math.cos(a) * u * S + Math.sin(a) * w, f.sy - Math.sin(a) * u * S + Math.cos(a) * w]); } return Q; };
+function millipede(p: Plan, f: Fig) { const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, Q = crawl(f), n = Q.length - 1, dk = mixTo(tone, '#0c1420', 0.62), lo = mixTo(tone, '#1a1830', 0.34), hi = mixTo(tone, '#ffe2a8', 0.5); c.lineCap = 'round';
+  for (let i = 1; i < n; i++) { const [x, y] = Q[i], a = Math.atan2(Q[i + 1][1] - Q[i - 1][1], Q[i + 1][0] - Q[i - 1][0]); for (const s of [1, -1]) { const st = 0.45 * Math.sin(i * 0.9 - f.phase * 6.28 * (f.gait || 0) + (s > 0 ? 0 : 1)), b = a + s * (1.57 + st * 0.6), l = S * 0.185; c.strokeStyle = dk; c.lineWidth = Math.max(0.8, S * 0.013); c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(b) * l, y + Math.sin(b) * l); c.stroke(); } }
+  for (let i = 0; i <= n; i++) { const [x, y] = Q[i], j = Math.min(n, i + 1), k = Math.max(0, i - 1), a = Math.atan2(Q[j][1] - Q[k][1], Q[j][0] - Q[k][0]), u = i / n, hw = S * 0.125 * Math.min(1, 0.55 + 3 * u, 0.5 + 4 * (1 - u)), nx = -Math.sin(a), ny = Math.cos(a), side = nx * SUN[0] + ny * SUN[1] > 0 ? 1 : -1, W = Math.max(1, S / n * 0.92);
+    const bar = (v0: number, v1: number, w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x + nx * hw * v0, y + ny * hw * v0); c.quadraticCurveTo(x + Math.cos(a) * W * 0.5, y + Math.sin(a) * W * 0.5, x + nx * hw * v1, y + ny * hw * v1); c.stroke(); };
+    c.lineCap = 'butt'; bar(-1.08, 1.08, W * 1.25, dk); bar(-1, 1, W * 0.86, i % 2 ? tone : mixTo(tone, '#e9dcb4', 0.1)); if (S > 34) { c.strokeStyle = lo; c.lineWidth = W * 0.8; c.beginPath(); c.moveTo(x - nx * hw * side * 0.95, y - ny * hw * side * 0.95); c.lineTo(x - nx * hw * side * 0.45, y - ny * hw * side * 0.45); c.stroke(); c.strokeStyle = hi; c.lineWidth = Math.max(0.8, W * 0.4); c.beginPath(); c.moveTo(x + nx * hw * side * 0.2, y + ny * hw * side * 0.2); c.lineTo(x + nx * hw * side * 0.72, y + ny * hw * side * 0.72); c.stroke(); } }
+  const [x, y] = Q[n], a = Math.atan2(y - Q[n - 1][1], x - Q[n - 1][0]); c.lineCap = 'round'; c.strokeStyle = dk; c.lineWidth = Math.max(0.8, S * 0.012); for (const s of [1, -1]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a + s * 0.3) * S * 0.08, y + Math.sin(a + s * 0.3) * S * 0.08, x + Math.cos(a + s * 0.7) * S * 0.13, y + Math.sin(a + s * 0.7) * S * 0.13); c.stroke(); } }
 // A person, seen from up on a rise: head, shoulders, arms and legs that walk. What these people wore or how they looked is not known, so nobody is given
 // anything but a plain wrap; `load`, two long poles dragged behind; `child`, a small child on the hip.
 function person(f: Fig, load: boolean, child: boolean) { const c = f.c, S = f.len * f.ppm * UP * 1.3, x = f.sx, y = f.sy, dir = Math.cos(f.h) < 0 ? -1 : 1, g = f.gait || 0, ph = f.phase * 6.2832, sw = Math.sin(ph) * g + 0.42 * (1 - g), skin = ['#7a4e34', '#6b432c', '#8a5a3c'][f.seed % 3], hair = '#1b1512', wrap = f.tone || '#8a7458', w = (k: number) => Math.max(0.9, S * k);
@@ -451,6 +461,7 @@ function person(f: Fig, load: boolean, child: boolean) { const c = f.c, S = f.le
   ln(skin, 0.06, [[0, 0.8], [0.01, 0.86]]); dot(hair, -0.012, 0.935, 0.086, 1.05); dot(skin, 0.028, 0.905, 0.058, 1.1); dot(mixTo(skin, '#fff0c8', 0.35), 0.035 + SUN[0] * dir * 0.02, 0.92, 0.022);
   if (child) { ln('#8f7a5a', 0.13, [[0.1, 0.7], [0.1, 0.58]]); dot(hair, 0.09, 0.79, 0.062); dot(skin, 0.115, 0.775, 0.042); ln(skin, 0.035, [[0.12, 0.56], [0.15, 0.48]]); } }
 export function figure(p: Plan, f: Fig) {
+  if (p.form === 'millipede') { millipede(p, f); return; }
   if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
   if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
   if (f.cut) { cutout(p, f); return; }

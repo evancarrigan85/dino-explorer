@@ -148,8 +148,8 @@
  "turn_deg": 0,
  "light": {
   "from": "light",
-  "sun_from": "east",
-  "shadow": 2
+  "sun_from": "south-east",
+  "shadow": 1.2
  },
  "ground": [
   {

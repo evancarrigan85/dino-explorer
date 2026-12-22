@@ -194,7 +194,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   // fish, seen through the water, lie under everything else
   if (!land) L.domes.forEach(([x, y, w], i) => { const [bx, by] = P([x, y]), s = w * v.ppm; if (bx > -s && bx < v.w + s && by > -s && by < v.h + s) dome(c, PAL, bx, by, s, i); });
   if (L.reefs.length && !land) seaLight(c, L, v, (x, y) => toScreen(v, x, y), M, t);
-  for (const a of figs.filter(q => q.plan.kind === 'swim').sort((p, q) => (q.f.deep || 0) - (p.f.deep || 0))) figure(a.plan, a.f);   // (the deepest first)
+  for (const a of figs.filter(q => q.plan.kind === 'swim').sort((p, q) => (q.w.c.at ? 9 : q.f.deep || 0) - (p.w.c.at ? 9 : p.f.deep || 0))) figure(a.plan, a.f);   // (the deepest first)
   // shadows on the plan: the trees', the logs', the animals'
   c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';
   if (!land) still(c, L, P, v.ppm, [0, 0, v.w, v.h]);
