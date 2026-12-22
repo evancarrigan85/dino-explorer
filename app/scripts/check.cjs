@@ -2264,6 +2264,28 @@ srv.listen(0, '127.0.0.1', async () => {
   // every living scene (Evan, 21 Dec 2026: “at least 20 different living scenes”, “at least 2 living scenes from each era”): the lands are lit, and where they
   // cannot be the first ground is drawn; one moment is one picture everywhere; what is rooted stays put; the great swimmer a sea is named for is on the
   // screen most of the time; nobody steps in the asphalt; and what is as small as a finger says its real size
+  // the behaviour grid at work (content/behaviours.json): ten minutes of each scene that goes by it, looked at every second
+  if (run('behaviour')) for (const d of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')).filter(q => q.grid)) { const p = await b.newPage({ viewport: { width: 390, height: 780 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url + '#/diorama/' + d.id); await p.waitForFunction(() => window.__diorama && window.__diorama.cast, null, { timeout: 60000 });
+    const r = await p.evaluate(({ meets, ties }) => { const D = window.__diorama, bad = [], did = {}, note = (k, t) => { (did[k] = did[k] || []).push(t); }, mid = a => a.sort((x, y) => x - y)[a.length >> 1], near = []; let was = [], ends = 0, chases = 0, tense = 0, lives = 0;
+      const pair = (a, b) => ties.some(q => (q[0] === a && q[1] === b) || (q[1] === a && q[0] === b));
+      for (let t = 0; t <= 600; t++) { const C = D.cast(t), W = C.filter(a => a.doing);
+        W.forEach((a, i) => { lives++; if (['face', 'stalk', 'rush', 'chase', 'flee', 'off'].includes(a.doing)) tense++; if (!a.ok) bad.push(t + ': ' + a.name + ' is off its ground'); W.forEach((q, j) => { if (j > i && pair(a.name, q.name) && Math.hypot(a.x - q.x, a.y - q.y) < 1.2 * (a.len + q.len) / 2) bad.push(t + ': ' + a.name + ' and ' + q.name + ' are ' + Math.hypot(a.x - q.x, a.y - q.y).toFixed(1) + ' m apart'); });
+          if (a.lie > 0.05 && a.gait > 0) bad.push(t + ': ' + a.name + ' walks lying down'); if (a.act === 'drink' && a.feed > 0.6) { note('drink', t); const dx = Math.cos(a.h) > 0 ? 1 : -1; if (D.kind(a.x + dx * a.len * 0.72 * Math.abs(Math.cos(a.h)), a.y + Math.sin(a.h) * a.len * 0.72) !== 'water') note('dry', t + ' ' + a.name); } if (a.lie > 0.9) note('rest', t); if (a.doing === 'flee') note('flee', t); if (a.doing === 'face') note('face', t); if (a.want === 'food') note('food', t); if (a.want === 'water') note('water', t);
+          if (a.young) { const g = W.filter(q => q.i === a.i && !q.young); near.push(Math.min(...g.map(q => Math.hypot(q.x - a.x, q.y - a.y) / ((q.len + a.len) / 2)))); }
+          const o = was[i]; if (o && a.doing === 'chase' && o.doing !== 'chase') chases++; if (o && a.doing === 'off' && o.doing !== 'off') ends++; if (o && Math.hypot(o.x - a.x, o.y - a.y) > 9) bad.push(t + ': ' + a.name + ' jumped'); });
+        was = W; }
+      const say = t => JSON.stringify(D.cast(t).map(a => [a.x, a.y, a.h, a.doing, a.act])), one = say(431.3); D.cast(17); const first = D.cast(1).filter(a => a.doing === 'face').map(a => a.name);
+      return { bad, did, near: mid(near.slice()), far: near.filter(q => q > 3).length / (near.length || 1), again: say(431.3) === one, first, ends, chases, tense: tense / lives, young: near.length }; }, { meets: d.grid.meets, ties: d.ties });
+    const at = k => (r.did[k] || []).length;
+    ok(d.id + ': in ten minutes nobody leaves its ground, jumps, walks lying down, or comes within reach of what hunted it' + (r.bad.length ? ' (' + r.bad.length + ': ' + r.bad.slice(0, 5).join('; ') + ')' : ''), !r.bad.length);
+    ok(d.id + ': it opens on ' + d.grid.first[0].hunter + ' and ' + d.grid.first[0].prey + ' face to face', r.first.includes(d.grid.first[0].hunter) && r.first.includes(d.grid.first[0].prey));
+    ok(d.id + ': hunters try their luck and give up (' + r.ends + ' times, ' + r.chases + ' of them after a chase)', r.ends >= 3 && r.chases >= 1 && at('flee') > 0);
+    // (Evan, 22 Dec 2026: “It can't just be hunting. It can be relaxing, foraging, resting, walking, just doing its own thing.”)
+    ok(d.id + ': most of the day is not hunting (' + Math.round(r.tense * 100) + '% of the animals’ time goes on hunters)', r.tense > 0 && r.tense < 0.12);
+    ok(d.id + ': animals go down to the water and drink there, lie down to rest, and move on to fresh plants (drinking ' + at('drink') + ' s, resting ' + at('rest') + ' s' + (at('dry') ? '; drinking where there is no water: ' + r.did.dry.slice(0, 3) : '') + ')', at('drink') > 5 && !at('dry') && at('rest') > 20 && at('food') > 20 && at('water') > 2);
+    if (r.young) ok(d.id + ': the young keep beside a grown one (half the time within ' + r.near.toFixed(2) + ' of their mean length; more than three away ' + Math.round(r.far * 100) + '% of the time)', r.near < 1.3 && r.far < 0.08);
+    ok(d.id + ': the same moment is always the same' + (errs.length ? ' ' + errs[0] : ''), r.again && !errs.length); await p.close(); }
   if (run('lands')) { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), era = t => t > 539 ? 'Precambrian' : t > 252 ? 'Paleozoic' : t > 66 ? 'Mesozoic' : 'Cenozoic', n = {}; for (const d of D) n[era(d.t)] = (n[era(d.t)] || 0) + 1;
     ok('living scenes: twenty or more, and two or more from each era', D.length >= 20 && ['Precambrian', 'Paleozoic', 'Mesozoic', 'Cenozoic'].every(e => n[e] >= 2), JSON.stringify(n));
     const LEAD = { smokyhill: 'Tylosaurus', wadialhitan: 'Basilosaurus', burgess: 'Anomalocaris' }, bad = { lit: [], same: [], still: [], lead: [], tar: [], size: [], err: [] };

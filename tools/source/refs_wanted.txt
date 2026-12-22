@@ -1158,3 +1158,8 @@ mallon2013 | Mallon | 2013 | Feeding height stratification among the herbivorous
 matherne2018 | Matherne | 2018 | Mammals repel mosquitoes with their tails | x:behaviours
 favreau2010 | Favreau | 2010 | Interactions among social monitoring, anti-predator vigilance and group size in eastern grey kangaroos | x:behaviours | 10.1098/rspb.2009.2337
 zelenitsky2008 | Zelenitsky | 2008 | Olfactory acuity in theropods: palaeobiological and evolutionary implications | x:behaviours | 10.1098/rspb.2008.1075
+farke2009 | Farke | 2009 | Evidence of Combat in Triceratops | x:behaviours
+hutchinson2002 | Hutchinson | 2002 | Tyrannosaurus was not a fast runner | x:behaviours
+macnulty2007 | MacNulty | 2007 | A Proposed Ethogram of Large-Carnivore Predatory Behavior, Exemplified by the Wolf | x:behaviours
+carbyn1987 | Carbyn | 1987 | Responses of Bison on Their Calving Grounds to Predation by Wolves in Wood Buffalo National Park | x:behaviours
+ydenberg1986 | Ydenberg | 1986 | The Economics of Fleeing from Predators | x:behaviours

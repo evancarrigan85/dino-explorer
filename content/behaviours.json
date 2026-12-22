@@ -1,5 +1,5 @@
 {
- "about": "The behaviour grid (Evan, 22 Dec 2026: animals foraging, swatting flies and aware of each other, and “a matrix grid describing behaviors and interactions would be good”). The animals of a scene listed under `scenes` decide by it: app/src/diorama/behave.ts reads these numbers, so what the grid says is what the screen does. node tools/behaviour_grid.mjs writes it out to read: docs/BEHAVIOUR.md. Nobody chases, fights or kills in any scene.",
+ "about": "The behaviour grid (Evan, 22 Dec 2026: animals foraging, swatting flies and aware of each other, “a matrix grid describing behaviors and interactions would be good”; “representing the food chains is extremely important. The interactions.”). The animals of a scene listed under `scenes` decide by it: app/src/diorama/behave.ts reads these numbers, so what the grid says is what the screen does. `animals` is each one alone; `between` is what it does about a neighbour; `meets` is how a hunter and what it hunted get on, as cards dealt in turn: stare, stand-off, charge (the hunted one rushes at the hunter), rush (the hunter does), drift (the herd bunches and walks off), chase, dash (a small one runs), freeze. Every meeting ends with the hunter giving up: nothing is caught, touched or hurt. `first` is how a scene’s first meetings go, in order: the first is under way when it opens. node tools/behaviour_grid.mjs writes it all out to read: docs/BEHAVIOUR.md.",
  "scenes": [
   "hellcreek",
   "labrea"
@@ -30,10 +30,10 @@
    "why": "A search with the nose, never a meal: no kill or carcass is shown."
   },
   "flick": {
-   "name": "Swishes at flies",
-   "words": "swishing its tail at flies",
+   "name": "Shakes off flies",
+   "words": "shaking off flies",
    "sure": "imagined",
-   "why": "Living mammals drive flies off with their tails, and that has been measured. For a dinosaur’s tail it is a guess.",
+   "why": "Living mammals drive flies off with their tails, and that has been measured. Dinosaurs lived among biting flies too, but how they shook them off is a guess.",
    "refs": [
     "matherne2018"
    ]
@@ -46,6 +46,12 @@
    "refs": [
     "favreau2010"
    ]
+  },
+  "rest": {
+   "name": "Lies down",
+   "words": "lying down for a rest",
+   "sure": "imagined",
+   "why": "Big animals today spend hours lying down when nothing worries them. Nothing found records this rest."
   }
  },
  "animals": {
@@ -56,7 +62,10 @@
    "flick": 0,
    "sure": "inferred",
    "why": "Its skull shows a strong sense of smell. What it smelled here is imagined.",
-   "refs": ["zelenitsky2008"]
+   "refs": [
+    "zelenitsky2008"
+   ],
+   "rest": 3
   },
   "Triceratops": {
    "graze": 7,
@@ -67,7 +76,8 @@
    "why": "Its low head reached only low plants. Worked out from its cousins’ feeding heights.",
    "refs": [
     "mallon2013"
-   ]
+   ],
+   "rest": 6
   },
   "Edmontosaurus annectens": {
    "graze": 6,
@@ -78,7 +88,8 @@
    "why": "Scratches on its teeth suggest it cropped plants near the ground.",
    "refs": [
     "williams2009"
-   ]
+   ],
+   "rest": 2
   },
   "Ankylosaurus": {
    "graze": 8,
@@ -89,7 +100,8 @@
    "why": "Armoured dinosaurs could feed only about a metre up.",
    "refs": [
     "mallon2013"
-   ]
+   ],
+   "rest": 4
   },
   "Thescelosaurus": {
    "graze": 5,
@@ -97,7 +109,8 @@
    "look": 5,
    "flick": 0,
    "sure": "inferred",
-   "why": "A small plant-eater, low to the ground."
+   "why": "A small plant-eater, low to the ground.",
+   "rest": 2
   },
   "an ornithomimid": {
    "graze": 4,
@@ -105,7 +118,8 @@
    "look": 6,
    "flick": 0,
    "sure": "inferred",
-   "why": "Toothless and beaked. What it ate is not settled; it is shown pecking."
+   "why": "Toothless and beaked. What it ate is not settled; it is shown pecking.",
+   "rest": 1
   },
   "Arctodus simus": {
    "browse": 3,
@@ -113,33 +127,37 @@
    "sniff": 4,
    "drink": 1,
    "look": 2,
-   "flick": 1,
+   "flick": 0,
    "sure": "inferred",
-   "why": "Its worn teeth here say it ate plants as well as meat."
+   "why": "Its worn teeth here say it ate plants as well as meat.",
+   "rest": 2
   },
   "Smilodon fatalis": {
    "sniff": 2,
    "drink": 1,
    "look": 7,
-   "flick": 2,
+   "flick": 0,
    "sure": "inferred",
-   "why": "A meat-eater that hunted by waiting. Here it only watches."
+   "why": "A meat-eater that hunted by waiting, then a short rush.",
+   "rest": 5
   },
   "Dire wolf": {
    "sniff": 5,
    "drink": 2,
    "look": 5,
-   "flick": 1,
+   "flick": 0,
    "sure": "inferred",
-   "why": "A meat-eater with a dog’s nose."
+   "why": "A meat-eater with a dog’s nose.",
+   "rest": 4
   },
   "Paramylodon harlani": {
    "graze": 7,
    "drink": 1,
    "look": 1,
-   "flick": 1,
+   "flick": 0,
    "sure": "inferred",
-   "why": "A plant-eater that fed on the ground."
+   "why": "A plant-eater that fed on the ground.",
+   "rest": 4
   },
   "Bison antiquus": {
    "graze": 7,
@@ -147,7 +165,8 @@
    "look": 2,
    "flick": 5,
    "sure": "inferred",
-   "why": "Living bison graze with their heads down, in a herd."
+   "why": "Living bison graze with their heads down, in a herd.",
+   "rest": 3
   },
   "Western horse": {
    "graze": 7,
@@ -155,7 +174,8 @@
    "look": 3,
    "flick": 6,
    "sure": "inferred",
-   "why": "Living horses graze most of the day and swish at flies."
+   "why": "Living horses graze most of the day and swish at flies.",
+   "rest": 1
   },
   "Cottontail rabbit": {
    "graze": 6,
@@ -169,7 +189,7 @@
   "fears": {
    "name": "It was eaten by that one",
    "does": "Looks up first and longest. Warns its herd. Moves off if it comes near.",
-   "notice": 2,
+   "notice": 0.9,
    "stare_s": 7,
    "leave": 0.4,
    "room": 2,
@@ -178,13 +198,13 @@
   },
   "hunts": {
    "name": "It ate that one",
-   "does": "Stops and watches. Never goes after it.",
-   "notice": 1.6,
+   "does": "Stops and watches it. Now and then it walks up to try its luck (see the meetings).",
+   "notice": 0.8,
    "stare_s": 8,
    "leave": 0,
    "room": 1,
    "sure": "imagined",
-   "why": "No fossil here shows a chase, so none is drawn."
+   "why": "Who ate whom is found or worked out. Each meeting on screen is imagined."
   },
   "herd": {
    "name": "Same herd",
@@ -203,7 +223,7 @@
   "own": {
    "name": "Its own kind, not in a herd",
    "does": "Glances, then carries on.",
-   "notice": 0.7,
+   "notice": 0.5,
    "stare_s": 3,
    "leave": 0,
    "room": 1,
@@ -211,9 +231,9 @@
    "why": "Nothing found says how these met."
   },
   "big": {
-   "name": "Much bigger, never ate it",
+   "name": "Much bigger, no sign that it ate it",
    "does": "Glances up, and gives it room.",
-   "notice": 0.9,
+   "notice": 0.6,
    "stare_s": 3.5,
    "leave": 0.3,
    "room": 1.4,
@@ -223,12 +243,166 @@
   "other": {
    "name": "Smaller, or about its size",
    "does": "Mostly takes no notice.",
-   "notice": 0.4,
+   "notice": 0.3,
    "stare_s": 2.5,
    "leave": 0,
    "room": 1,
    "sure": "imagined",
    "why": "Neighbours that do not eat each other often feed side by side today."
   }
+ },
+ "meets": [
+  {
+   "hunter": "Tyrannosaurus rex",
+   "prey": "Triceratops",
+   "cards": {
+    "stand-off": 4,
+    "stare": 3,
+    "charge": 2,
+    "rush": 1
+   },
+   "sure": "inferred",
+   "why": "Triceratops bones carry Tyrannosaurus bites, and its horns left wounds on others of its kind, so it could use them. How the two faced each other is imagined.",
+   "refs": [
+    "erickson1996",
+    "farke2009"
+   ]
+  },
+  {
+   "hunter": "Tyrannosaurus rex",
+   "prey": "Edmontosaurus annectens",
+   "cards": {
+    "drift": 3,
+    "stare": 3,
+    "chase": 4
+   },
+   "sure": "inferred",
+   "why": "One duck-bill got away: its tail healed round a Tyrannosaurus tooth. Tyrannosaurus was no fast runner, so a chase here is short.",
+   "refs": [
+    "depalma2013",
+    "hutchinson2002"
+   ]
+  },
+  {
+   "hunter": "Tyrannosaurus rex",
+   "prey": "Thescelosaurus",
+   "cards": {
+    "dash": 4,
+    "freeze": 1
+   },
+   "sure": "imagined",
+   "why": "No fossil shows this one being hunted. Small animals today run early from anything that big.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Tyrannosaurus rex",
+   "prey": "an ornithomimid",
+   "cards": {
+    "dash": 5
+   },
+   "sure": "imagined",
+   "why": "No fossil here shows it being hunted. Its long legs were built for running.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Dire wolf",
+   "prey": "Bison antiquus",
+   "cards": {
+    "stare": 4,
+    "stand-off": 4,
+    "chase": 2
+   },
+   "sure": "inferred",
+   "why": "Chemistry in the bones from this deposit fits young bison among its prey. Wolves today test a herd, and mostly give up. How this meeting goes is imagined.",
+   "refs": [
+    "macnulty2007",
+    "carbyn1987"
+   ]
+  },
+  {
+   "hunter": "Dire wolf",
+   "prey": "Western horse",
+   "cards": {
+    "drift": 4,
+    "chase": 5
+   },
+   "sure": "inferred",
+   "why": "One dire wolf from this deposit had bone chemistry that could fit horse. The chase is imagined.",
+   "refs": [
+    "fuller2020"
+   ]
+  },
+  {
+   "hunter": "Smilodon fatalis",
+   "prey": "Bison antiquus",
+   "cards": {
+    "stare": 6,
+    "rush": 3,
+    "charge": 1
+   },
+   "sure": "inferred",
+   "why": "Chemistry in the bones from this deposit fits young bison among its prey. The rush is imagined.",
+   "refs": [
+    "fuller2020"
+   ]
+  },
+  {
+   "hunter": "Smilodon fatalis",
+   "prey": "Paramylodon harlani",
+   "cards": {
+    "stare": 6,
+    "stand-off": 4
+   },
+   "sure": "inferred",
+   "why": "One study of the bones lists the ground sloth as a possible prey. A grown sloth had great claws. The stand-off is imagined.",
+   "refs": [
+    "fuller2020"
+   ]
+  }
+ ],
+ "first": {
+  "hellcreek": [
+   {
+    "hunter": "Tyrannosaurus rex",
+    "prey": "Triceratops",
+    "card": "stand-off"
+   },
+   {
+    "hunter": "Tyrannosaurus rex",
+    "prey": "Edmontosaurus annectens",
+    "card": "chase"
+   },
+   {
+    "hunter": "Tyrannosaurus rex",
+    "prey": "Thescelosaurus",
+    "card": "dash"
+   },
+   {
+    "hunter": "Tyrannosaurus rex",
+    "prey": "Triceratops",
+    "card": "charge"
+   }
+  ],
+  "labrea": [
+   {
+    "hunter": "Dire wolf",
+    "prey": "Bison antiquus",
+    "card": "stand-off"
+   },
+   {
+    "hunter": "Dire wolf",
+    "prey": "Western horse",
+    "card": "chase"
+   },
+   {
+    "hunter": "Smilodon fatalis",
+    "prey": "Bison antiquus",
+    "card": "rush"
+   }
+  ]
  }
 }

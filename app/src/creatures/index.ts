@@ -2,6 +2,7 @@
 import type { Sheet } from './draw';
 import { theropod } from './theropod';
 import { quad, quadReach, swimmer, swimReach, serpent, serpentReach } from './beasts';
+import { upright, uprightReach } from './upright';
 import { CAST, DRAWN } from './cast';
 import { SHEETS } from './sheets';
 import { strideOf as stepOf } from './gait';
@@ -15,10 +16,10 @@ export const drawnAs = (name: string): Sheet | undefined => ALL.get(DRAWN[name] 
 /** the ground one of its strides covers, metres: from its sheet, else a rule of thumb */
 export const strideM = (c: { name: string; len_m: number }) => { const s = drawnAs(c.name); return s ? strideOf(s) * c.len_m : Math.max(0.6, c.len_m * 0.45); };
 export type { Sheet } from './draw';
-const PLANS: Record<string, typeof theropod> = { theropod, quad, swimmer, serpent };
+const PLANS: Record<string, typeof theropod> = { theropod, quad, swimmer, serpent, upright };
 const paint: typeof theropod = (c, s, x, y, S, L) => RIGS[s.id] ? rigged(c, s, RIGS[s.id], x, y, S, L) : PLANS[s.plan](c, s, x, y, S, L);   // (those with joints of their own: rigs.ts)
 /** how far a creature reaches forward of its hip, behind it, and up: shares of its length */
-export const reach = (s: Sheet): { f: number; b: number; up: number } => { if (RIGS[s.id]) return rigReach(RIGS[s.id]); if (s.plan === 'quad') return quadReach(s); if (s.plan === 'swimmer') return swimReach(s); if (s.plan === 'serpent') return serpentReach(s); const nu = s.neckUp ?? 0.75, neck = s.neck ?? 0.12, H = s.nest ? 0.36 : s.hip, w = [s.bow ?? 0, (s.bow ?? 0) + (s.act ?? 0)], nx = (s.body ?? 0.2) + neck * Math.cos(nu), ny = neck * Math.sin(nu) + 0.02, b = (s.tail ?? 0.52) + (s.fan ?? 0) * (s.streamer ? 1.7 : 0.9), K = s.skull * (s.deep ?? 0.5) * (s.crest ? 1.6 : 0.8) + 0.05, tl = b;
+export const reach = (s: Sheet): { f: number; b: number; up: number } => { if (RIGS[s.id]) return rigReach(RIGS[s.id]); if (s.plan === 'upright') return uprightReach(s); if (s.plan === 'quad') return quadReach(s); if (s.plan === 'swimmer') return swimReach(s); if (s.plan === 'serpent') return serpentReach(s); const nu = s.neckUp ?? 0.75, neck = s.neck ?? 0.12, H = s.nest ? 0.36 : s.hip, w = [s.bow ?? 0, (s.bow ?? 0) + (s.act ?? 0)], nx = (s.body ?? 0.2) + neck * Math.cos(nu), ny = neck * Math.sin(nu) + 0.02, b = (s.tail ?? 0.52) + (s.fan ?? 0) * (s.streamer ? 1.7 : 0.9), K = s.skull * (s.deep ?? 0.5) * (s.crest ? 1.6 : 0.8) + 0.05, tl = b;
   // (the head and the tail's tip, wherever the gesture carries them)
   const f = Math.max(...w.map(a => nx * Math.cos(a) + ny * Math.sin(a) + s.skull * Math.max(0.55, 0.9 * Math.cos(a * 0.8 + (s.tip ?? 0))))), up = Math.max(...w.map(a => Math.max(H * 1.05 - nx * Math.sin(a) + ny * Math.cos(a) + K - 0.02, H + tl * Math.sin(a) + (s.tailUp ?? 0.02) + 0.03 + (s.fan ?? 0) * (s.tailUp ? 0.9 : 0.3), H * 1.05 + 0.1 + (s.sail ?? 0))));
   return { f, b, up }; };

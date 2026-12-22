@@ -32,6 +32,9 @@ export interface Sheet {
   bow?: number; tip?: number; squat?: number; spread?: number; nest?: boolean; act?: number; wag?: number; stride?: number;
   // the scenes' other animals (cast.ts): a nose horn, horns at the sides, small tusks pointing down, wide cheekbones, a mane, a deeper low head
   noseHorn?: number; sideHorn?: number; tuskDown?: number; cheekbone?: number; mane?: number; deepHead?: number;
+  // people and their upright relatives (upright.ts; `len` is the standing height): how high and long the skull, its brow, nose, chin, jaw and the bump
+  // behind; hair on the head and chin; what is worn and carried; what the hand does at rest; a toe that grips; `guess`: its height is not known
+  vault?: number; long?: number; nose?: number; chin?: number; jaw?: number; bun?: number; locks?: number; curl?: boolean; beard?: number; hide?: string; wrap?: 'hips' | 'coat'; tool?: 'spear' | 'axe' | 'flake' | 'bone'; beads?: boolean; gest?: 'eat' | 'shade' | 'look'; toe?: boolean; armR?: number; eyeW?: boolean; guess?: boolean;
   mood?: 'fierce' | 'curious' | 'calm' | 'cheeky' | 'proud'; gape?: number; step?: number; nod?: number;
 }
 export const hash = (a: number, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };

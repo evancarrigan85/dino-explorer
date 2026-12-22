@@ -54,7 +54,7 @@ export const rigReach = (r: Rig) => { const e = r.spine[r.spine.length - 1], z =
 interface Limb { path: Path2D; J: Pt[]; w: number[]; c: Pt[] }
 export function rigged(c: C, s: Sheet, r: Rig, x0: number, y0: number, S: number, L: Look) {
   const seed = [...s.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0) & 4095, 7), I = idle(seed, L), go = L.go ?? 0, ps = pose(s, r, L, I), to = (x: number, y: number): Pt => [x0 + x * S, y0 - y * S], T = (p: Pt) => to(p[0], p[1]);
-  const tone = s.tone, line = mix(mix(tone, '#2a1810', 0.62), '#100a0c', 0.18), far = mix(tone, '#33293c', 0.42), dark = mix(tone, '#241a24', 0.5), light = mix(tone, '#ffeac4', 0.38), face = s.face || tone, ink = Math.max(0.55, S * 0.0026), small = S < 110, K = r.K * S;
+  const tone = s.tone, line = mix(mix(tone, '#2a1810', 0.62), '#100a0c', 0.18), far = mix(tone, '#33293c', 0.42), dark = mix(tone, '#241a24', 0.5), light = mix(tone, '#ffeac4', 0.38), face = s.face || tone, ink = Math.max(S < 150 ? 0.75 : 0.55, S * 0.0026), small = S < 110, K = r.K * S;
   // soft strokes: a broad fading edge, built from a few thin veils
   const veil = (P: Path2D, col: string, w: number, a: number, n = 4) => { c.strokeStyle = col; c.lineCap = c.lineJoin = 'round'; const m = Math.max(n, Math.min(S > 420 ? n * 4 : S > 200 ? n * 2 : n, Math.floor(a * 1.35 / 0.034))); for (let i = 1; i <= m; i++) { c.globalAlpha = Math.max(0.006, a / m * 1.35); c.lineWidth = w * S * i / m; c.stroke(P); } c.globalAlpha = 1; };
   const line2 = (P: Pt[]) => { const g = new Path2D(); smooth(g, P, true); return g; };

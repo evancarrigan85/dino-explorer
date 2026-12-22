@@ -19562,5 +19562,87 @@
 ],
 "first": "",
 "title_expected": "Olfactory acuity in theropods: palaeobiological and evolutionary implications"
+},
+"farke2009": {
+"doi": "10.1371/journal.pone.0004252",
+"title": "Evidence of Combat in Triceratops",
+"journal": "PLoS ONE",
+"year": 2009,
+"authors": [
+"Farke",
+"Wolff",
+"Tanke"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Evidence of Combat in Triceratops"
+},
+"hutchinson2002": {
+"doi": "10.1038/416349b",
+"title": "Tyrannosaurus was not a fast runner",
+"journal": "Nature",
+"year": 2002,
+"authors": [
+"Hutchinson",
+"Garcia"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Tyrannosaurus was not a fast runner"
+},
+"macnulty2007": {
+"doi": "10.1644/06-mamm-a-119r1.1",
+"title": "A Proposed Ethogram of Large-Carnivore Predatory Behavior, Exemplified by the Wolf",
+"journal": "Journal of Mammalogy",
+"year": 2007,
+"authors": [
+"MacNulty",
+"Mech",
+"Smith"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "A Proposed Ethogram of Large-Carnivore Predatory Behavior, Exemplified by the Wolf"
+},
+"carbyn1987": {
+"doi": "10.1139/z87-317",
+"title": "Responses of bison on their calving grounds to predation by wolves in Wood Buffalo National Park",
+"journal": "Canadian Journal of Zoology",
+"year": 1987,
+"authors": [
+"Carbyn",
+"Trottier"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Responses of Bison on Their Calving Grounds to Predation by Wolves in Wood Buffalo National Park"
+},
+"ydenberg1986": {
+"doi": "10.1016/s0065-3454(08)60192-8",
+"title": "The Economics of Fleeing from Predators",
+"journal": "Advances in the Study of Behavior",
+"year": 1986,
+"authors": [
+"Ydenberg",
+"Dill"
+],
+"type": "book-chapter",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "The Economics of Fleeing from Predators"
 }
 }

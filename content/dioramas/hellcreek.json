@@ -13,10 +13,10 @@
   "h": 420
  },
  "open": {
-  "x": 2,
-  "y": -7,
-  "across_m": 59.2,
-  "wide_m": 40
+  "x": -3,
+  "y": 2,
+  "across_m": 44,
+  "wide_m": 32
  },
  "turn_deg": 0,
  "light": {
@@ -389,13 +389,28 @@
     ],
     "clear": [
      [
-      -10,
-      -9,
+      -6,
+      -6,
+      15
+     ],
+     [
+      6,
+      -13,
+      8
+     ],
+     [
+      6,
+      9,
+      13
+     ],
+     [
+      -24,
+      -22,
       17
      ],
      [
-      3,
-      -25,
+      -34,
+      -36,
       10
      ],
      [
@@ -404,14 +419,49 @@
       9
      ],
      [
-      -20,
-      -22,
-      9
-     ],
-     [
       34,
       2,
       6
+     ],
+     [
+      46,
+      -30,
+      14
+     ],
+     [
+      50,
+      13,
+      13
+     ],
+     [
+      46,
+      -74,
+      13
+     ],
+     [
+      -46,
+      -76,
+      13
+     ],
+     [
+      60,
+      40,
+      10
+     ],
+     [
+      17,
+      82,
+      12
+     ],
+     [
+      -46,
+      80,
+      14
+     ],
+     [
+      -20,
+      -62,
+      8
      ]
     ]
    }
@@ -426,8 +476,8 @@
    "crown_m": 6.5,
    "at": [
     [
-     27,
-     16
+     29,
+     20
     ],
     [
      48,
@@ -464,14 +514,14 @@
    "look": "a few drift logs on the sandbar",
    "at": [
     [
-     -24,
-     -8,
+     -35,
+     -14,
      9,
      0.9
     ],
     [
-     6,
-     21,
+     2,
+     22,
      7,
      0.3
     ]
@@ -496,8 +546,8 @@
    "len_m": 12.3,
    "zone": "bank",
    "home": [
-    16,
-    8
+    7.5,
+    10
    ],
    "start": 0.2,
    "says": "The giant hunter. Its tooth was found stuck in the healed tail of a duck-bill.",
@@ -523,8 +573,8 @@
    "len_m": 9,
    "zone": "bank",
    "home": [
-    2,
-    -27
+    -7.5,
+    -3
    ],
    "start": 0.2,
    "says": "A three-horned plant-eater. It is the commonest dinosaur skeleton found here.",
@@ -541,7 +591,22 @@
      0.58
     ],
     "coat": "blotch"
-   }
+   },
+   "n": 4,
+   "pockets": [
+    [
+     46,
+     -72
+    ],
+    [
+     -46,
+     -74
+    ],
+    [
+     -46,
+     82
+    ]
+   ]
   },
   {
    "name": "Edmontosaurus annectens",
@@ -549,13 +614,13 @@
    "len_m": 12,
    "zone": "bank",
    "home": [
-    -14,
-    -6
+    -21,
+    -16
    ],
    "start": 0.2,
    "says": "A duck-billed plant-eater. Its bones are mostly found in river sand.",
-   "n": 4,
-   "young": 2,
+   "n": 7,
+   "young": 3,
    "lives": "herd",
    "tone": "#8e9468",
    "from": "edmontosaurus-group",
@@ -574,8 +639,8 @@
    "len_m": 7,
    "zone": "bank",
    "home": [
-    70,
-    -26
+    46,
+    -28
    ],
    "start": 0.2,
    "says": "An armoured plant-eater with a club on its tail. It was rare here.",
@@ -600,12 +665,12 @@
    "len_m": 3.6,
    "zone": "bank",
    "home": [
-    -26,
-    -30
+    4,
+    -12
    ],
    "start": 0.2,
    "says": "A small plant-eater with a fine sense of smell.",
-   "n": 2,
+   "n": 5,
    "look": {
     "eye": [
      0.045,
@@ -613,7 +678,25 @@
     ],
     "coat": "bands"
    },
-   "tone": "#a98a4e"
+   "tone": "#a98a4e",
+   "pockets": [
+    [
+     10,
+     -16
+    ],
+    [
+     60,
+     40
+    ],
+    [
+     57,
+     45
+    ],
+    [
+     -20,
+     -60
+    ]
+   ]
   },
   {
    "name": "an ornithomimid",
@@ -621,8 +704,8 @@
    "len_m": 3.5,
    "zone": "bank",
    "home": [
-    48,
-    -2
+    50,
+    16
    ],
    "start": 0.2,
    "says": "A fast, long-legged dinosaur like an ostrich. Experts are not sure which kind it was.",
@@ -633,7 +716,26 @@
      0.045
     ],
     "coat": "plain"
-   }
+   },
+   "n": 5,
+   "pockets": [
+    [
+     55,
+     11
+    ],
+    [
+     53,
+     21
+    ],
+    [
+     16,
+     84
+    ],
+    [
+     22,
+     88
+    ]
+   ]
   },
   {
    "name": "Champsosaurus",
@@ -653,8 +755,8 @@
    "len_m": 0.75,
    "zone": "sand",
    "home": [
-    -30,
-    -16
+    -17,
+    15
    ],
    "start": 0.2,
    "says": "Flat, round turtles. Several kinds have been found in these rocks.",
@@ -692,16 +794,18 @@
   "from": "the-moment",
   "together": "together",
   "rules": [
-   "no hunting, fighting or nesting is shown, and no meat-eater feeds; plant-eaters crop low plants and drink, a moment that is imagined",
+   "now and then a Tyrannosaurus walks up to what it hunted, and is seen; it is stared at, faced or run from, and it always gives up; nothing is caught, touched, killed or eaten, and nobody nests",
+   "who hunted whom comes from bite marks in bones; how each meeting went is imagined",
    "the Edmontosaurus keep together, grown and young, because one bonebed holds both; how they moved is imagined",
-   "every other big animal is alone",
+   "every other big animal is alone, in its own part of the plain; real ones stood much further apart",
+   "most of the time they crop low plants, drink, rest and wander, moments that are imagined",
    "walkers decide for themselves from who ate whom here"
   ]
  },
  "card": {
-  "x": 2,
-  "y": 0,
-  "wide_m": 62
+  "x": 0,
+  "y": 3,
+  "wide_m": 48
  },
  "acts_s": 150,
  "acts": [
@@ -710,7 +814,7 @@
    "say": "Morning. Mist lifts off the old river bend.",
    "from": "light",
    "sun": 0.2,
-   "mist": 0.85,
+   "mist": 0.5,
    "wind": 0.08
   },
   {
@@ -749,5 +853,14 @@
    "mist": 0.3,
    "flood": 0.3
   }
- ]
+ ],
+ "pal": {
+  "green2": "#6d8049",
+  "green": "#46673a",
+  "pine2": "#4a6b3c",
+  "sand2": "#857f55",
+  "sand1": "#6d6f4b",
+  "sand": "#6f6e4a",
+  "sand3": "#575a3c"
+ }
 }

@@ -32,6 +32,7 @@ export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump'
 export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef' | 'sea' | 'floor' | 'shoals' | 'platform';   // which kind of ground a scene is drawn with (lands.ts)
 export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string }
 export interface Cast { name: string; at?: number[][];   // (where each one is, for what does not move about: [x, y, its size as a share of len_m, which way it lies in degrees])
+  pockets?: number[][];   // (where the second and later ones of a kind live, when the scene sets it: small groups in different parts of the land)
   card?: string | null; load?: boolean; child?: boolean;   // (a person who drags a load on poles, or carries a child)
   plan?: string; tone?: string; look?: Look; start?: number; lives?: 'alone' | 'pair' | 'herd' | 'shoal' | 'flock'; young?: number; deep?: number;                          // how far down it swims in clear water: 0 at the top, 1 almost lost in the blue
   roam?: [a: number, b: number, turn: number];                       // its round, when the scene sets it: half its length and width in metres, and which way it lies (degrees)
@@ -41,9 +42,14 @@ export interface Cast { name: string; at?: number[][];   // (where each one is, 
   art?: { by: string; lic: string; licUrl: string; of: string; level: 'own' | 'member' | 'relative'; img: string } | null }
 export interface Decision { says: string; status: Status; why: string; layer: string; refs: string[] }
 /** the behaviour grid's part of a scene (content/behaviours.json): what each walker spends its time on, and what it does about each other one */
-export type DoAct = 'graze' | 'browse' | 'drink' | 'sniff' | 'flick' | 'look'; export type Tie = 'fears' | 'hunts' | 'herd' | 'own' | 'big' | 'other';
+export type DoAct = 'graze' | 'browse' | 'drink' | 'sniff' | 'flick' | 'look' | 'rest'; export type Tie = 'fears' | 'hunts' | 'herd' | 'own' | 'big' | 'other';
 export interface Sure { sure: Status; why: string; refs?: string[] }
-export interface Grid { acts: Record<DoAct, Sure & { name: string; words: string }>; animals: Record<string, Sure & Partial<Record<DoAct, number>>>; between: Record<Tie, Sure & { name: string; does: string; notice: number; stare_s: number; leave: number; room: number; passes_m?: number }> }
+export interface Grid { acts: Record<DoAct, Sure & { name: string; words: string }>; animals: Record<string, Sure & Partial<Record<DoAct, number>>>; between: Record<Tie, Sure & { name: string; does: string; notice: number; stare_s: number; leave: number; room: number; passes_m?: number }>;
+  meets?: Meets[]; first?: { hunter: string; prey: string; card: Card }[] }
+/** how a hunter and what it hunted meet: `cards` says how often each way it goes turns up (a hand of them is dealt in a fixed order). It never ends in a catch. */
+export type Card = 'stare' | 'stand-off' | 'charge' | 'rush' | 'drift' | 'chase' | 'dash' | 'freeze';
+export interface Meets extends Sure { hunter: string; prey: string; cards: Partial<Record<Card, number>> }
+export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off';
 export interface Scene { id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number;
   unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
   pal?: Record<string, string>; green?: number;  // colours that differ from its land's own, and how much of the plants its land would have (1 if not said)
@@ -150,7 +156,7 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
 // its round, stands a while and walks on (`rest`). Where on its round it is when the clock starts is the scene's to say (`start`, a
 // share of the round), else a fixed scramble's. The loop is fitted
 // once (`fit`): shrunk until every point of it lies on the right ground, so no clock time can put an animal where it could not be.
-export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: 'stand' | 'walk' | 'watch' | 'room'; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number }   // (gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
+export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: Doing; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number; want?: '' | 'water' | 'food' | 'young'; lie?: number; brace?: number; run?: number; gape?: number }   // (gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
 export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number }
 
 const SPEED: Record<Zone, number> = { bank: 1.0, edge: 0.9, water: 0.5, sand: 0, air: 9 };   // metres a second: a slow walk; a drifting fish; a glide
@@ -173,8 +179,9 @@ export function fit(L: Lay): Walk[] {
       : z === 'edge' ? (x: number, y: number) => { const w = L.wet(x, y); return w > 0.5 && w < 14 && L.near(x, y).side > 0; }
       : z === 'sand' ? (x: number, y: number) => (L.kind(x, y) === 'sandbank' || L.kind(x, y) === 'bar') : (x: number, y: number) => { const g = L.kind(x, y); return (g === 'east' || g === 'west' || g === 'bar') && (L.pools.length ? L.at(x, y).shore : L.near(x, y).d - L.near(x, y).half) > len * 0.6 && !nests.some(q => Math.hypot(q[0] - x, q[1] - y) < q[2] * 0.6 + len * 0.45) && !(L.dune && duneAt(L, x, y).f > L.dune.steep - 0.02) && !(tar && [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => L.surface(x + a * (0.8 + len * 0.45), y + b * (0.8 + len * 0.45)) === 'tar')); };   // (nobody walks the steep side of a dune)
     // (the second and later ones of a kind live round the first, each on the first piece of its own ground the fixed scramble comes to)
-    if (k) { const R = z === 'air' ? (len < 0.5 ? 9 : 60) : z === 'water' && L.reefs.length ? 1.9 : c.lives === 'herd' ? Math.max(4, len * 3.6) : Math.max(5, Math.min(46, len * (z === 'sand' ? 14 : 9)));   // (a herd starts together)
+    if (k && c0.pockets?.[k - 1]) { [cx, cy] = c0.pockets[k - 1]; } else if (k) { const R = z === 'air' ? (len < 0.5 ? 9 : 60) : z === 'water' && L.reefs.length ? 1.9 : c.lives === 'herd' ? Math.max(4, len * 3.6) : Math.max(5, Math.min(46, len * (z === 'sand' ? 14 : 9)));   // (a herd starts together)
       for (let q = 0; q < 40; q++) { const u = hash(i * 17 + k, q, 1) * TAU, d = R * (0.35 + 0.65 * hash(i * 17 + k, q, 2)), x = c.home[0] + Math.cos(u) * d, y = c.home[1] + Math.sin(u) * d; if (ok(x, y) && !(z === 'water' && len >= 1 && L.scene.cast.some(e => e.zone === 'edge' && Math.hypot(e.home[0] - x, e.home[1] - y) < 0.55 * (e.len_m + len) + Math.max(8, len * 3)))) { cx = x; cy = y; break; } } }   // (nor where a wader has its beat)
+    if (L.scene.grid && z === 'bank' && !ok(cx, cy)) find: for (let r = 1; r < 24; r++) for (let q = 0; q < 16; q++) { const x = cx + Math.cos(q / 16 * TAU) * r, y = cy + Math.sin(q / 16 * TAU) * r; if (ok(x, y)) { cx = x; cy = y; break find; } }   // (a home a little off its ground moves to the nearest good place)
     // the loop: an ellipse, long along the river for swimmers and the hunter at the edge, rounder for walkers, wide circles for fliers
     const mite = z === 'air' && len < 0.5;   // (an insect flies small rounds, low and slowly; a pterosaur wide ones)
     let a = mite ? 3 + 2 * hash(i, k, 3) : z === 'air' ? 62 + 20 * hash(i, 3) : z === 'edge' ? len * 0.8 : z === 'water' ? (L.reefs.length ? Math.max(0.9, len * 1.3) : Math.max(8, len * 3)) : z === 'sand' ? 0 : len * (0.8 + 0.3 * hash(i, 4));
@@ -186,7 +193,7 @@ export function fit(L: Lay): Walk[] {
       const m = L.mid[n.i]; px = m[0] + n.fy * (m[2] - 6); py = m[1] - n.fx * (m[2] - 6); }
     const on = (aa: number, bb: number) => { for (let s = 0; s < 48; s++) { const u = s / 48 * TAU, ex = aa * Math.cos(u), ey = bb * Math.sin(u); if (!ok(px + ex * Math.cos(tilt) - ey * Math.sin(tilt), py + ex * Math.sin(tilt) + ey * Math.cos(tilt))) return false; } return true; };
     let tries = 0; while (z !== 'air' && z !== 'sand' && !on(a, b) && tries++ < 40) { a *= 0.88; b *= 0.88; }
-    const still = z === 'sand' || (z !== 'air' && !on(a, b)), round = TAU * Math.sqrt((a * a + b * b) / 2) || 1;
+    const still = z === 'sand' || (z !== 'air' && !on(a, b) && !(L.scene.grid && z === 'bank' && ok(px, py))), round = TAU * Math.sqrt((a * a + b * b) / 2) || 1;
     // a shoal or a flock goes round together: the same round as its first, a little behind it and to one side
     if (k && first && (c.lives === 'shoal' || c.lives === 'flock')) { const f: Walk = first, side = (k % 2 ? 1 : -1) * Math.ceil(k / 2), gap = len * (c.lives === 'flock' ? 2.2 : 1.5), s = 1 + side * gap * 0.55 / Math.max(f.a, 1);
       out.push({ ...f, c, k, a: f.a * Math.min(s, c.lives === 'shoal' ? 1 : s), b: f.b * Math.min(s, c.lives === 'shoal' ? 1 : s), t0: f.t0 - (Math.ceil(k / 2) * gap + 0.4 * gap * hash(i, k, 13)) / f.round, alt: f.alt + (c.lives === 'flock' ? 1.5 * hash(i, k, 14) : 0) }); continue; }
@@ -195,7 +202,8 @@ export function fit(L: Lay): Walk[] {
   const minds = new Minds(out, L.scene.ties || [], stage(L.scene), L.scene.grid, {
     // water within reach of its nose, to the left (-1) or the right (1) of the page; plants to crop: open ground, richer by the water and on the marsh; a tree near enough to pick at
     drink: (x, y, len) => { const c = Math.cos((L.scene.turn_deg || 0) * Math.PI / 180), s = Math.sin((L.scene.turn_deg || 0) * Math.PI / 180); for (const d of [1, -1]) if (L.kind(x + d * c * len * 0.72, y + d * s * len * 0.72) === 'water') return d; return 0; },
-    green: (x, y) => { const k = L.surface(x, y), d = L.at(x, y).shore; return k === 'marsh' ? 1 : k ? 0 : d < 9 ? 0.8 : 0.4; }, tree: (x, y) => Math.min(99, ...L.trees.map(q => Math.hypot(q.x - x, q.y - y) - q.crown / 2)), turn: (L.scene.turn_deg || 0) * Math.PI / 180 }); for (const i of minds.walkers) { out[i].minds = minds; out[i].at = i; }
+    green: (x, y) => { const k = L.surface(x, y), d = L.at(x, y).shore; return k === 'marsh' ? 1 : k ? 0 : d < 9 ? 0.8 : 0.4; }, dry: (x, y) => { const k = L.surface(x, y); return (!k || k === 'sandy') && L.at(x, y).shore > 3; }, // how much of an animal standing there a nearer tree's crown would hide from the reader (0: none, 1: all): a crown stands up the page from its foot
+    hid: (x, y, len) => { const a = (L.scene.turn_deg || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), X = x * c + y * s, Y = x * s - y * c; let most = 0; for (const q of L.trees) { const u = q.x * c + q.y * s - X, v = q.x * s - q.y * c - Y; if (v <= 0 || v > q.tall * 0.8) continue; most = Math.max(most, Math.min(1, Math.max(0, (q.crown / 2 + len * 0.45 - Math.abs(u)) / Math.min(q.crown, len)))); } return most; }, tree: (x, y) => Math.min(99, ...L.trees.map(q => Math.hypot(q.x - x, q.y - y) - q.crown / 2)), turn: (L.scene.turn_deg || 0) * Math.PI / 180 }); for (const i of minds.walkers) { out[i].minds = minds; out[i].at = i; }
   return out;
 }
 

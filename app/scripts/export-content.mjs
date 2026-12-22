@@ -463,8 +463,11 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     // the behaviour grid (content/behaviours.json), for the scenes that go by it: what each walker spends its time on, and what it does about the others
     const GRID = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'behaviours.json'), 'utf8')); let grid;
     if (GRID.scenes.includes(D.id)) { const own = {}; for (const c of D.cast.filter(c => c.zone === 'bank')) { const g = GRID.animals[c.name]; if (!g) say(c.name + ' has no row in the behaviour grid'); else own[c.name] = g; }
-      for (const [k, g] of [...Object.entries(GRID.acts), ...Object.entries(GRID.animals), ...Object.entries(GRID.between)]) { if (!['documented', 'inferred', 'imagined'].includes(g.sure) || !g.why) say('the behaviour grid does not say how sure “' + k + '” is, and why'); for (const q of g.refs || []) if (!refs[q]) say('the behaviour grid cites ' + q + ', which is not verified'); }
-      grid = { acts: GRID.acts, animals: own, between: GRID.between }; }
+      for (const [k, g] of [...Object.entries(GRID.acts), ...Object.entries(GRID.animals), ...Object.entries(GRID.between), ...GRID.meets.map(m => [m.hunter + ' and ' + m.prey, m])]) { if (!['documented', 'inferred', 'imagined'].includes(g.sure) || !g.why) say('the behaviour grid does not say how sure “' + k + '” is, and why'); for (const q of g.refs || []) if (!refs[q]) say('the behaviour grid cites ' + q + ', which is not verified'); }
+      grid = { acts: GRID.acts, animals: own, between: GRID.between, meets: GRID.meets.filter(m => own[m.hunter] && own[m.prey]), first: GRID.first[D.id] };
+      // a meeting of a hunter and its prey rests on the place's own food web; where the web has no such pair the grid must call it imagined, and it may only be a small one running off or keeping still
+      for (const m of grid.meets) if (!ties.some(q => q[0] === m.hunter && q[1] === m.prey) && (m.sure !== 'imagined' || Object.keys(m.cards).some(c => c !== 'dash' && c !== 'freeze'))) say('the grid has ' + m.hunter + ' hunting ' + m.prey + ', which the food web here does not');
+      for (const f of grid.first || []) if (!grid.meets.some(m => m.hunter === f.hunter && m.prey === f.prey && m.cards[f.card])) say('the meeting it opens on is not in the grid'); }
     list.push({ ...D, cast, ties, grid, about: undefined, story: fs.existsSync(path.join(ROOT, 'content', 'stories', D.site + '.json')), at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
       refs: Object.fromEntries([...new Set([...used].flatMap(id => dec[id].refs || []))].map(k => [k, B.refs[k]])) });
   }

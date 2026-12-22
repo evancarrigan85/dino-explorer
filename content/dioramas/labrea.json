@@ -13,8 +13,8 @@
    "len_m": 2.5,
    "zone": "bank",
    "home": [
-    9.4,
-    -2.8
+    19,
+    -11
    ],
    "start": 0.1,
    "says": "The biggest meat-eating land mammal here. At La Brea it ate plants too.",
@@ -26,13 +26,19 @@
    "len_m": 1.7,
    "zone": "bank",
    "home": [
-    -5.3,
-    -3.5
+    -19,
+    3
    ],
    "start": 0.3,
    "says": "A strong cat with long, curved teeth. It may have lived in groups.",
    "tone": "#b08a50",
-   "n": 2
+   "n": 2,
+   "pockets": [
+    [
+     24,
+     -22
+    ]
+   ]
   },
   {
    "name": "Dire wolf",
@@ -40,13 +46,27 @@
    "len_m": 1.6,
    "zone": "bank",
    "home": [
-    -1.8,
-    -9.1
+    -3.4,
+    -8.2
    ],
    "start": 0.6,
    "says": "The most common large animal found here.",
    "tone": "#8a7a64",
-   "n": 4
+   "n": 4,
+   "pockets": [
+    [
+     -5.6,
+     -10.5
+    ],
+    [
+     -4,
+     -12.4
+    ],
+    [
+     13,
+     17
+    ]
+   ]
   },
   {
    "name": "Paramylodon harlani",
@@ -54,12 +74,19 @@
    "len_m": 3.0,
    "zone": "bank",
    "home": [
-    9.4,
-    2.1
+    11,
+    4
    ],
    "start": 0.2,
    "says": "A big, slow plant-eater related to today’s tree sloths. It lived on the ground.",
-   "tone": "#7d5e3e"
+   "tone": "#7d5e3e",
+   "n": 2,
+   "pockets": [
+    [
+     -34,
+     8
+    ]
+   ]
   },
   {
    "name": "Bison antiquus",
@@ -67,15 +94,16 @@
    "len_m": 3.0,
    "zone": "bank",
    "home": [
-    3.0,
-    -9.0
+    5,
+    -6.5
    ],
    "start": 0.1,
    "says": "A big bison that visited in late spring.",
    "tone": "#5c3e28",
-   "n": 5,
+   "n": 8,
    "lives": "herd",
-   "from": "bison-spring"
+   "from": "bison-spring",
+   "young": 3
   },
   {
    "name": "Western horse",
@@ -83,13 +111,31 @@
    "len_m": 2.3,
    "zone": "bank",
    "home": [
-    3.1,
-    9.8
+    4,
+    15
    ],
    "start": 0.4,
    "says": "A wild horse. It seems to have moved around less than the bison.",
    "tone": "#a5774a",
-   "n": 3
+   "n": 5,
+   "pockets": [
+    [
+     7,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     -26,
+     -30
+    ],
+    [
+     -23,
+     -33
+    ]
+   ]
   },
   {
    "name": "Teratornis merriami",
@@ -124,13 +170,27 @@
    "len_m": 0.4,
    "zone": "bank",
    "home": [
-    -3.9,
-    4.9
+    8.5,
+    7.4
    ],
    "start": 0.3,
    "says": "A small rabbit, the same kind that hops through California today.",
    "tone": "#a89070",
-   "n": 2
+   "n": 4,
+   "pockets": [
+    [
+     10.4,
+     9.4
+    ],
+    [
+     -13,
+     -20
+    ],
+    [
+     27,
+     10
+    ]
+   ]
   }
  ],
  "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
@@ -151,16 +211,16 @@
   "h": 420
  },
  "open": {
-  "x": 1,
-  "y": 0,
-  "across_m": 34,
-  "wide_m": 17
+  "x": 2,
+  "y": -3.5,
+  "across_m": 22,
+  "wide_m": 15.5
  },
  "turn_deg": 0,
  "light": {
   "from": "light",
   "sun_from": "south-west",
-  "shadow": 1.3
+  "shadow": 0.8
  },
  "ground": [
   {
@@ -171,32 +231,32 @@
    "surface": "tar",
    "outline": [
     [
-     -3,
-     -1
+     -1.6,
+     0.6
     ],
     [
-     1.6,
-     -3
+     0.6,
+     -0.6
     ],
     [
-     6,
-     -1.6
+     3.4,
+     -0.4
     ],
     [
-     7,
-     2
+     5,
+     1.2
     ],
     [
-     4,
-     4.8
+     4.4,
+     3.2
     ],
     [
-     -0.6,
+     2,
      4
     ],
     [
-     -3.6,
-     2.2
+     -0.4,
+     3.2
     ]
    ]
   },
@@ -445,8 +505,10 @@
   "from": "the-moment",
   "together": "together",
   "rules": [
-   "nobody is stuck in this scene, and nobody is chasing anybody",
+   "nobody is stuck in this scene; a hunter now and then walks up to try its luck, is stared at, faced or run from, and gives up; nothing is caught, touched, killed or eaten",
+   "who hunted whom is worked out; how each meeting went is imagined",
    "everybody walks round the black patches",
+   "most of the time they graze, drink, rest and wander, moments that are imagined",
    "walkers decide for themselves from who ate whom here"
   ]
  },
