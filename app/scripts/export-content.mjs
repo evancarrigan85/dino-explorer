@@ -30,6 +30,8 @@ const check = id => { const a = REG[id], r = a.review; return {
 const withCheck = (id, obj) => obj && shown(id) ? { ...obj, check: check(id) } : null;
 const gated = [];
 let globeOut = null;   // what goes into globe.json (the living globe's names, sparks, towns, climate, firsts, insides, and the reader's own line)
+// whether a place's scene is a sea seen from the side (app/src/diorama/side.ts), so that nothing calls it a view from above
+const sideView = id => { const f = path.join(ROOT, 'content', 'dioramas', id + '.json'); return fs.existsSync(f) && !!JSON.parse(fs.readFileSync(f, 'utf8')).side || undefined; };
 // the reconstruction brief of a site (content/briefs/): every decision, with the papers it rests on (verified, from refs.json)
 const briefOf = id => {
   const f = path.join(ROOT, 'content', 'briefs', id + '.json'); if (!fs.existsSync(f)) return null;
@@ -107,7 +109,7 @@ const sites = SITE_SCENES.map(s => {
   // where the fossils of the painting's animals were found (tools/build_site_finds.py) and this atlas's map of the region
   const fj = path.join(ROOT, 'content', 'sitefinds', s.id + '.json'), finds = fs.existsSync(fj) ? JSON.parse(fs.readFileSync(fj, 'utf8')) : null;
   if (finds) { const bad = Object.keys(finds.cast).filter(n => !s.cast.some(c => c.name === n)); if (bad.length) { console.error('PROBLEMS: sitefinds/' + s.id + ' names animals not in the scene: ' + bad.join(', ')); process.exit(1); } }
-  return { ...s, story: storyOf(s), dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
+  return { ...s, story: storyOf(s), dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), side: sideView(s.id), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
 });
 fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
 

@@ -27,6 +27,15 @@
     ]
    },
    {
+    "id": "globe-land",
+    "says": "The globe draws land here, but the rocks show it was sea.",
+    "status": "documented",
+    "why": "The globe’s maps are drawn to about a degree, about 100 km. Fossils of sea animals lie in these rocks, so the rocks win.",
+    "refs": [
+     "longrich2023"
+    ]
+   },
+   {
     "id": "one-bed",
     "says": "The animals come from one layer, called upper Couche III.",
     "status": "documented",

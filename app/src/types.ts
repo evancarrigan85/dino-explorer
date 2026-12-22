@@ -31,6 +31,7 @@ export interface Story { heads?: { land?: string; water?: string; air?: string }
 export interface Site {
   story: Story | null;
   id: string; name: string; where: string; at: [number, number]; t: number; when: string; blurb: string; setting: string; rock: string; plants: string;
+  side?: boolean;   // that diorama is a sea cut away and seen from the side
   dio?: boolean;   // it has a diorama (content/dioramas/<id>.json): the site seen from the sky, drawn in code
   cast: CastMember[]; paint: { land: string; water: string; plants: string; light: string; not: string };
   know: string; debate: string; sil: Record<string, Silhouette>; papers: Paper[];

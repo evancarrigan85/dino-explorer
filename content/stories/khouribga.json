@@ -70,7 +70,7 @@
   ],
   "nodes": {
    "pla": [
-    "Tiny floating life",
+    "Tiny floating plants and other small life",
     "🦠",
     0
    ],
@@ -235,6 +235,7 @@
  "say": "This desert was a sea once. Not long before the asteroid, at least sixteen kinds of sea lizard hunted here, and some were giants. One was a Mosasaurus as long as a bus. Their teeth and bones sank into sand made of tiny mineral grains. Today people dig up that sand to help crops grow.",
  "rests": [
   "today",
+  "globe-land",
   "the-floor",
   "many-kinds",
   "top-hunter",
