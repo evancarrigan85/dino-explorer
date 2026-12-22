@@ -12,6 +12,7 @@
 //
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
+import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt } from './lands';
 import { litGround } from './terrain';
@@ -198,7 +199,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   // shadows on the plan: the trees', the logs', the animals'
   c.fillStyle = PAL.shadow; c.strokeStyle = PAL.shadow; c.lineCap = 'round';
   if (!land) still(c, L, P, v.ppm, [0, 0, v.w, v.h]);
-  for (const a of figs) shadow(a.plan, a.f);
+  for (const a of figs) if (!a.p.dead) shadow(a.plan, a.f);
   // drift logs, lying on the ground
   L.logs.forEach((g, i) => { const [x, y] = P(g), ux = Math.cos(g[3] - v.rot), uy = -Math.sin(g[3] - v.rot), h = g[2] / 2 * v.ppm, wd = Math.max(1.6, (g[4] || 0.9) * v.ppm), at = (s: number, o: number): [number, number] => [x + ux * s - uy * o, y + uy * s + ux * o], w = (s: number) => wd * (0.5 - 0.17 * (s / h + 1) / 2) * (0.92 + 0.16 * vn(s / wd + i * 9, 3, 131));   // (g[4]: how thick, in metres; it narrows to its far end)
     c.fillStyle = PAL.log2; c.beginPath(); for (let k = 0; k <= 10; k++) c.lineTo(...at(-h + 0.2 * h * k, w(-h + 0.2 * h * k))); for (let k = 10; k >= 0; k--) c.lineTo(...at(-h + 0.2 * h * k, -w(-h + 0.2 * h * k))); c.closePath(); c.fill();
@@ -210,7 +211,8 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   const things: { y: number; d: () => void }[] = [];
   L.trees.forEach((tr, i) => { const [bx, by] = P([tr.x, tr.y]); things.push({ y: by, d: () => { const lean = tr.form === 'stump' ? 0 : gust(M, tr.x, tr.y, t) * 0.07; if (lean) { c.save(); c.transform(1, 0, -lean, 1, lean * by, 0); }   // (the wind bends it over from its foot)
     keptTree(c, PAL, v, tr, i, bx, by, L, !!o.all); if (lean) c.restore(); } }); });
-  for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') things.push({ y: a.f.sy, d: () => figure(a.plan, a.f) });
+  for (const a of figs) if (a.plan.kind !== 'swim' && a.plan.kind !== 'fly') { const f = a.f, s = a.p.dead && drawnAs(a.w.c.name); things.push({ y: f.sy - (s ? f.len * f.ppm * 0.05 : 0), d: () => s ? carcass(c, s, f.sx, f.sy, f.len * f.ppm, { ...a.p.dead!, dir: Math.cos(f.h) < 0 ? -1 : 1 }) : figure(a.plan, f) }); }
+  for (const b of L.carcasses) { const s = drawnAs(b.of), [x, y] = P(b.at), z = b.len_m * v.ppm; if (s && x > -z && x < v.w + z && y > -z && y < v.h + z) things.push({ y: y - z * 0.05, d: () => carcass(c, s, x, y, z, { k: 1, old: b.old, dir: b.dir }) }); }
   // footprints pressed into soft ground: a row of small dark hollows, each with a lit lip on the side away from the sun
   for (const row of L.prints) { const who = row[0][2] || 0, long = [0.26, 0.5, 0.11][who], apart = [0.55, 1.5, 0.5][who], side = [0.09, 0.42, 0.1][who]; if (long * v.ppm < 2) continue; let left = 1, n = 0; for (let i = 1; i < row.length; i++) { const [ax, ay] = row[i - 1], [bx, by] = row[i], l = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / l, uy = (by - ay) / l; for (let d = apart * 0.5; d < l; d += apart) { left = -left; n++; const x = ax + ux * d - uy * side * left + 0.05 * (hash(n, i, 91) - 0.5), y = ay + uy * d + ux * side * left, [sx, sy] = P([x, y]); if (sx < -20 || sy < -20 || sx > v.w + 20 || sy > v.h + 20) continue;
     const a = -(Math.atan2(uy, ux) - v.rot), rl = long / 2 * v.ppm, rw = rl * [0.42, 0.95, 0.85][who]; c.fillStyle = 'rgba(255,246,222,.42)'; c.beginPath(); c.ellipse(sx - SUN[0] * 1.1, sy - SUN[1] * 1.1, rl * 1.08, rw * 1.12, a, 0, TAU); c.fill(); c.fillStyle = 'rgba(52,42,46,.62)'; c.beginPath(); c.ellipse(sx, sy, rl, rw, a, 0, TAU); c.fill(); } } }

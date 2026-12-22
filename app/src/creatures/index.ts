@@ -31,6 +31,7 @@ export function draw(c: CanvasRenderingContext2D, s: Sheet, o: { x: number; y: n
   paint(c, s, x, y, S, { t: o.t, still: o.still, go: o.still ? 0 : o.go, phase: o.phase, dist: o.dist, nest: o.nest, small: !!o.ppm });
 }
 export { walkAt, pace } from './gait';
+export { carcass, canLie, type Dead } from './carcass';
 export const strideOf = (s: Sheet) => RIGS[s.id] ? rigStride(s, RIGS[s.id]) : stepOf(s);
 /** at a place and size of the caller's choosing (S: pixels to its length), with no ground or shadow */
 export const drawAt = (c: CanvasRenderingContext2D, s: Sheet, x: number, y: number, S: number, L: Parameters<typeof theropod>[5]) => paint(c, s, x, y, S, L);

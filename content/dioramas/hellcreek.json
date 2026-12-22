@@ -526,6 +526,24 @@
      0.3
     ]
    ]
+  },
+  {
+   "id": "old-body",
+   "from": "pelvis-1996",
+   "says": "The body of a Triceratops, eaten down to its ribs.",
+   "look": "the body of a Triceratops that has lain here for days: the ribs stand up out of the hide",
+   "carcasses": [
+    {
+     "of": "Triceratops",
+     "at": [
+      7.5,
+      17
+     ],
+     "len_m": 8,
+     "old": 0.45,
+     "dir": -1
+    }
+   ]
   }
  ],
  "never": [
@@ -565,7 +583,14 @@
     "coat": "bands",
     "mend": true
    },
-   "tone": "#a0643c"
+   "tone": "#a0643c",
+   "n": 2,
+   "pockets": [
+    [
+     27,
+     19
+    ]
+   ]
   },
   {
    "name": "Triceratops",
@@ -614,8 +639,8 @@
    "len_m": 12,
    "zone": "bank",
    "home": [
-    -21,
-    -16
+    -2,
+    -8
    ],
    "start": 0.2,
    "says": "A duck-billed plant-eater. Its bones are mostly found in river sand.",
@@ -794,7 +819,7 @@
   "from": "the-moment",
   "together": "together",
   "rules": [
-   "now and then a Tyrannosaurus walks up to what it hunted, and is seen; it is stared at, faced or run from, and it always gives up; nothing is caught, touched, killed or eaten, and nobody nests",
+   "now and then a Tyrannosaurus walks up to what it hunted, and is seen; it is stared at, faced or run from, and nearly always gives up; one hunt ends in a kill, the body stays where it fell, and hunters eat from it; nobody nests",
    "who hunted whom comes from bite marks in bones; how each meeting went is imagined",
    "the Edmontosaurus keep together, grown and young, because one bonebed holds both; how they moved is imagined",
    "every other big animal is alone, in its own part of the plain; real ones stood much further apart",

@@ -27,7 +27,7 @@
    "name": "Noses the ground",
    "words": "sniffing the ground",
    "sure": "imagined",
-   "why": "A search with the nose, never a meal: no kill or carcass is shown."
+   "why": "A search with the nose. What it smells here is imagined."
   },
   "flick": {
    "name": "Shakes off flies",
@@ -52,6 +52,12 @@
    "words": "lying down for a rest",
    "sure": "imagined",
    "why": "Big animals today spend hours lying down when nothing worries them. Nothing found records this rest."
+  },
+  "feed": {
+   "name": "Eats from a body",
+   "words": "eating from a body",
+   "sure": "inferred",
+   "why": "Tooth marks on bones, and chemistry in bones, show these hunters fed on big animals. This meal, here, is imagined."
   }
  },
  "animals": {
@@ -65,7 +71,8 @@
    "refs": [
     "zelenitsky2008"
    ],
-   "rest": 3
+   "rest": 3,
+   "feed": 4
   },
   "Triceratops": {
    "graze": 7,
@@ -139,7 +146,8 @@
    "flick": 0,
    "sure": "inferred",
    "why": "A meat-eater that hunted by waiting, then a short rush.",
-   "rest": 5
+   "rest": 5,
+   "feed": 4
   },
   "Dire wolf": {
    "sniff": 5,
@@ -148,7 +156,8 @@
    "flick": 0,
    "sure": "inferred",
    "why": "A meat-eater with a dog’s nose.",
-   "rest": 4
+   "rest": 4,
+   "feed": 4
   },
   "Paramylodon harlani": {
    "graze": 7,
@@ -274,13 +283,15 @@
    "cards": {
     "drift": 3,
     "stare": 3,
-    "chase": 4
+    "chase": 4,
+    "catch": 1
    },
    "sure": "inferred",
-   "why": "One duck-bill got away: its tail healed round a Tyrannosaurus tooth. Tyrannosaurus was no fast runner, so a chase here is short.",
+   "why": "One duck-bill got away: its tail healed round a Tyrannosaurus tooth. Tyrannosaurus was no fast runner, so a chase here is short. In one Edmontosaurus skull a tyrannosaur’s tooth is stuck in the nose, and the bone never healed, so it was bitten at about the time it died.",
    "refs": [
     "depalma2013",
-    "hutchinson2002"
+    "hutchinson2002",
+    "wyenberghenzler2026"
    ]
   },
   {
@@ -370,6 +381,11 @@
     "hunter": "Tyrannosaurus rex",
     "prey": "Triceratops",
     "card": "stand-off"
+   },
+   {
+    "hunter": "Tyrannosaurus rex",
+    "prey": "Edmontosaurus annectens",
+    "card": "catch"
    },
    {
     "hunter": "Tyrannosaurus rex",

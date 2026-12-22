@@ -1,27 +1,27 @@
 # The behaviour grid
 
 Written by `node tools/behaviour_grid.mjs` from `content/behaviours.json`. Do not edit it here. The animals on screen decide by these numbers.
-Nothing is ever caught, touched or hurt.
+Nearly every hunt ends with the hunter giving up. One, in a scene whose own list says so, ends in a kill, and the body stays where it fell for others to eat.
 
 ## Hell Creek
 
 **What each one spends its time on** (bigger is more often)
 
-| Animal | Crops low plants | Picks at leaves | Drinks | Noses the ground | Shakes off flies | Head up, looks about | Lies down | How sure | Why |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tyrannosaurus rex | · | · | 1 | 3 | · | 6 | 3 | inferred | Its skull shows a strong sense of smell. What it smelled here is imagined. (Zelenitsky 2009) |
-| Triceratops | 7 | · | 1 | · | 2 | 2 | 6 | inferred | Its low head reached only low plants. Worked out from its cousins’ feeding heights. (Mallon 2013) |
-| Edmontosaurus annectens | 6 | · | 3 | · | 2 | 3 | 2 | inferred | Scratches on its teeth suggest it cropped plants near the ground. (Williams 2009) |
-| Ankylosaurus | 8 | · | 1 | · | 1 | 1 | 4 | inferred | Armoured dinosaurs could feed only about a metre up. (Mallon 2013) |
-| Thescelosaurus | 5 | · | 2 | · | · | 5 | 2 | inferred | A small plant-eater, low to the ground. |
-| an ornithomimid | 4 | · | 2 | · | · | 6 | 1 | inferred | Toothless and beaked. What it ate is not settled; it is shown pecking. |
+| Animal | Crops low plants | Picks at leaves | Drinks | Noses the ground | Shakes off flies | Head up, looks about | Lies down | Eats from a body | How sure | Why |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Tyrannosaurus rex | · | · | 1 | 3 | · | 6 | 3 | 4 | inferred | Its skull shows a strong sense of smell. What it smelled here is imagined. (Zelenitsky 2009) |
+| Triceratops | 7 | · | 1 | · | 2 | 2 | 6 | · | inferred | Its low head reached only low plants. Worked out from its cousins’ feeding heights. (Mallon 2013) |
+| Edmontosaurus annectens | 6 | · | 3 | · | 2 | 3 | 2 | · | inferred | Scratches on its teeth suggest it cropped plants near the ground. (Williams 2009) |
+| Ankylosaurus | 8 | · | 1 | · | 1 | 1 | 4 | · | inferred | Armoured dinosaurs could feed only about a metre up. (Mallon 2013) |
+| Thescelosaurus | 5 | · | 2 | · | · | 5 | 2 | · | inferred | A small plant-eater, low to the ground. |
+| an ornithomimid | 4 | · | 2 | · | · | 6 | 1 | · | inferred | Toothless and beaked. What it ate is not settled; it is shown pecking. |
 
 **When a hunter meets what it hunted** (out of every ten or so meetings)
 
 | Hunter | Hunted | How it goes | How sure | Why |
 | --- | --- | --- | --- | --- |
 | Tyrannosaurus rex | Triceratops | 4: stand-off: the hunted one stands its ground<br>3: they stare, and the hunter leaves<br>2: the hunted one rushes at the hunter<br>1: the hunter rushes, and stops short | inferred | Triceratops bones carry Tyrannosaurus bites, and its horns left wounds on others of its kind, so it could use them. How the two faced each other is imagined. (Erickson 1996; Farke 2009) |
-| Tyrannosaurus rex | Edmontosaurus annectens | 4: a short chase; the hunted get away<br>3: the herd bunches and walks off<br>3: they stare, and the hunter leaves | inferred | One duck-bill got away: its tail healed round a Tyrannosaurus tooth. Tyrannosaurus was no fast runner, so a chase here is short. (DePalma 2013; Hutchinson 2002) |
+| Tyrannosaurus rex | Edmontosaurus annectens | 4: a short chase; the hunted get away<br>3: the herd bunches and walks off<br>3: they stare, and the hunter leaves<br>1: one is caught and killed (once, when the scene says so) | inferred | One duck-bill got away: its tail healed round a Tyrannosaurus tooth. Tyrannosaurus was no fast runner, so a chase here is short. In one Edmontosaurus skull a tyrannosaur’s tooth is stuck in the nose, and the bone never healed, so it was bitten at about the time it died. (DePalma 2013; Hutchinson 2002; Wyenberg-Henzler 2026) |
 | Tyrannosaurus rex | Thescelosaurus | 4: the small one runs early<br>1: the small one keeps still | imagined | No fossil shows this one being hunted. Small animals today run early from anything that big. (Ydenberg 1986) |
 | Tyrannosaurus rex | an ornithomimid | 5: the small one runs early | imagined | No fossil here shows it being hunted. Its long legs were built for running. (Ydenberg 1986) |
 
@@ -29,15 +29,15 @@ Nothing is ever caught, touched or hurt.
 
 **What each one spends its time on** (bigger is more often)
 
-| Animal | Crops low plants | Picks at leaves | Drinks | Noses the ground | Shakes off flies | Head up, looks about | Lies down | How sure | Why |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Arctodus simus | 2 | 3 | 1 | 4 | · | 2 | 2 | inferred | Its worn teeth here say it ate plants as well as meat. |
-| Smilodon fatalis | · | · | 1 | 2 | · | 7 | 5 | inferred | A meat-eater that hunted by waiting, then a short rush. |
-| Dire wolf | · | · | 2 | 5 | · | 5 | 4 | inferred | A meat-eater with a dog’s nose. |
-| Paramylodon harlani | 7 | · | 1 | · | · | 1 | 4 | inferred | A plant-eater that fed on the ground. |
-| Bison antiquus | 7 | · | 2 | · | 5 | 2 | 3 | inferred | Living bison graze with their heads down, in a herd. |
-| Western horse | 7 | · | 1 | · | 6 | 3 | 1 | inferred | Living horses graze most of the day and swish at flies. |
-| Cottontail rabbit | 6 | · | · | · | · | 6 | · | documented | The same rabbit lives in California today, and nibbles and freezes there now. |
+| Animal | Crops low plants | Picks at leaves | Drinks | Noses the ground | Shakes off flies | Head up, looks about | Lies down | Eats from a body | How sure | Why |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Arctodus simus | 2 | 3 | 1 | 4 | · | 2 | 2 | · | inferred | Its worn teeth here say it ate plants as well as meat. |
+| Smilodon fatalis | · | · | 1 | 2 | · | 7 | 5 | 4 | inferred | A meat-eater that hunted by waiting, then a short rush. |
+| Dire wolf | · | · | 2 | 5 | · | 5 | 4 | 4 | inferred | A meat-eater with a dog’s nose. |
+| Paramylodon harlani | 7 | · | 1 | · | · | 1 | 4 | · | inferred | A plant-eater that fed on the ground. |
+| Bison antiquus | 7 | · | 2 | · | 5 | 2 | 3 | · | inferred | Living bison graze with their heads down, in a herd. |
+| Western horse | 7 | · | 1 | · | 6 | 3 | 1 | · | inferred | Living horses graze most of the day and swish at flies. |
+| Cottontail rabbit | 6 | · | · | · | · | 6 | · | · | documented | The same rabbit lives in California today, and nibbles and freezes there now. |
 
 **When a hunter meets what it hunted** (out of every ten or so meetings)
 

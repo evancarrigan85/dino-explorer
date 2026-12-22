@@ -490,6 +490,23 @@
      14
     ]
    ]
+  },
+  {
+   "id": "old-body",
+   "from": "bison-spring",
+   "says": "The body of a bison, eaten down to its ribs. The hunters come back to it.",
+   "look": "the body of a bison on open ground, well clear of the asphalt: the ribs stand up out of the hide",
+   "carcasses": [
+    {
+     "of": "Bison antiquus",
+     "at": [
+      -2.4,
+      -6.6
+     ],
+     "len_m": 3.4,
+     "old": 0.2
+    }
+   ]
   }
  ],
  "never": [
@@ -505,7 +522,7 @@
   "from": "the-moment",
   "together": "together",
   "rules": [
-   "nobody is stuck in this scene; a hunter now and then walks up to try its luck, is stared at, faced or run from, and gives up; nothing is caught, touched, killed or eaten",
+   "nobody is stuck in this scene; a hunter now and then walks up to try its luck, is stared at, faced or run from, and gives up; an old bison body lies on the plain, and hunters come to eat from it",
    "who hunted whom is worked out; how each meeting went is imagined",
    "everybody walks round the black patches",
    "most of the time they graze, drink, rest and wander, moments that are imagined",

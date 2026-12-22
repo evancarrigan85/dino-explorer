@@ -7,7 +7,7 @@ export type Pt = [number, number];
 export type Node = [number, number, number];   // x, y (up), radius: shares of the body length
 /** the moment: the clock, how much it is walking (0 stands, 1 walks), where in its stride, how far it has come, and how far off its nest lies (shares of its length) */
 export interface Look { t: number; still?: boolean; go?: number; phase?: number; dist?: number; nest?: number; small?: boolean;
-  feed?: number; high?: boolean; alert?: number; flick?: number; lie?: number; brace?: number; run?: number; gape?: number }   // (what it is busy with, 0 to 1: its mouth at the ground, or at the leaves if `high`; its head up and still; how far through a swish of the tail; lying down; standing its ground; how near a run its stride is)
+  feed?: number; high?: boolean; alert?: number; flick?: number; lie?: number; brace?: number; run?: number; gape?: number; dead?: number }   // (what it is busy with, 0 to 1: its mouth at the ground, or at the leaves if `high`; its head up and still; how far through a swish of the tail; lying down; standing its ground; how near a run its stride is)
 export interface Sheet {
   id: string; plan: string; len: number;                       // metres, nose to tail
   hip: number;                                                 // hip height, share of the length
