@@ -25,6 +25,9 @@ export interface Sheet {
   fur?: number; skirt?: number; ears?: number; earAt?: [number, number]; tusk?: number; sabre?: number; eyeAt?: [number, number]; eyeR?: number;
   // swimmers and snakes
   flipper?: number; flipW?: number; hindflip?: number; fluke?: 'mosasaur' | 'crescent'; fin?: number; dorsal?: number; teeth?: boolean; coils?: number; sweep?: number; bends?: number;
+  // the gesture: the back tipped over the hip (down in front, the tail up behind), the head's own tilt, bent knees, wings held out, sitting on a nest;
+  // `act`: how far it dips (or lifts) as it looks about
+  bow?: number; tip?: number; squat?: number; spread?: number; nest?: boolean; act?: number; wag?: number;
   mood?: 'fierce' | 'curious' | 'calm' | 'cheeky' | 'proud'; gape?: number; step?: number; nod?: number;
 }
 export const hash = (a: number, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
