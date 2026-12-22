@@ -1063,7 +1063,16 @@ domed skull. Before the hunt that does not fail, the hunter walks up to a place 
 **Kinds of country in one scene** (22 Dec 2026). A `ground` part with an `outline` and a `biome` ({`soil`: two colours, `leaf`, `plants`, `clump_m`, `edge_m`,
 `lift_m`, `stone`, `rip`}) lays its own soil and plants, fading into its neighbours over `edge_m`. Keep `rip` at 0.15 or less (more shows a grid) and leaf colours
 dull: they come out brighter than given. A `scatter` part with `within: <biome id>` keeps its trees or stones inside one. Tapping bare ground names the country it
-is. `__diorama.country(x, y)` says which it is, for checks. Dry Mesa, Ischigualasto, the Karoo, Agate, the Pampas and La Brea have four or more; the rest do not yet.
+is. `__diorama.country(x, y)` says which it is, for checks. Dry Mesa, Ischigualasto, the Karoo, Agate, the Pampas, La Brea and Cerrejón have four or more; the rest do not yet.
+
+**The great snake's day** (`app/src/diorama/ambush.ts`, 22 Dec 2026). A scene's `ambush` names a snake and what it hunts, and writes their day out by the clock: `way`
+is the line the snake lies along, `slides` how far along it its head has come, `comes` the small one's walks to the water, `strikes` a miss and a catch, `under` and
+`up` when it goes down and comes back. The pose carries `body`, the place of every part of the snake (kept at its true length) with how far each lies under water and
+whether it goes over or under what it holds; `snake()` in `figures.ts` paints it in short lengths, tail first. Other walkers keep clear of its line. The `ambush` check
+measures all of it. The hunt is `imagined`, and a line on the screen says so.
+
+**Crocodiles from above** (`app/src/diorama/crocs.ts`, 22 Dec 2026). A cast member's `croc` gives the skull's share of the length, the snout's share of the skull, how wide
+the snout is (0.2 a needle, 1 a shovel) and `bare` for one without plates. Seven scenes use it.
 
 **What is drawn, and when** (22 Dec 2026). Only animals in or near the picture are worked out and drawn. A new pose may take 5 ms of each picture in all (`hurry` in
 `figures.ts`); past that an animal keeps the pose it had. `all: true` lifts the limit, for the same-picture check.

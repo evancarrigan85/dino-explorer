@@ -14,6 +14,7 @@
 // kinds (a fish, a floating crocodile relative, a gliding pterosaur), not portraits, and an outline not yet loaded is drawn that way
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
+import { croc } from './crocs';
 import { drawnAs, drawAt, reach, strideOf } from '../creatures';
 import { hash } from './scene';
 import { SUN, vn } from './lands';
@@ -346,7 +347,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number }
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number }   // (body: a snake’s line on the screen, its head first)
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -367,7 +368,7 @@ export function shadow(p: Plan, f: Fig) {
   if (p.form === 'millipede') { const c = f.c, Q = crawl(f), S = f.len * f.ppm; c.strokeStyle = 'rgba(14,12,26,.34)'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, S * 0.27); c.beginPath(); Q.forEach(([x, y], i) => { const X = x + f.sun[0] * S * 0.05, Y = y + f.sun[1] * S * 0.05 + 1; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); return; }
   if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
   if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
-  if (p.kind === 'swim') return;
+  if (p.kind === 'swim' || p.kind === 'snake' || (f.croc && f.len * f.ppm > 12)) return;   // (a snake and a crocodile bring their own)
   if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
     const c = f.c, S = f.len * f.ppm, a = -f.h, q = 0.5 + 0.5 * Math.sin(f.phase * 1.3 + f.seed); c.fillStyle = 'rgba(120,176,196,' + (0.16 + 0.06 * q).toFixed(3) + ')';
     c.beginPath(); c.ellipse(f.sx, f.sy, S * (0.36 + 0.02 * q), S * (p.kind === 'float' ? 0.075 : 0.085), a, 0, 6.2832); c.fill(); if (p.kind === 'float') return; }
@@ -400,13 +401,37 @@ function snake(p: Plan, f: Fig) {
   const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, N = Math.max(24, Math.min(90, Math.round(S / 3))), hx = Math.cos(f.h), hy = -Math.sin(f.h), go = f.phase * 0.45, P: number[][] = [];
   for (let i = 0; i <= N; i++) { const s = i / N, u = go - s, bend = 0.085 * Math.min(1, 0.25 + s * 3) * Math.sin(u * 9.4 + f.seed) + 0.055 * Math.min(1, s * 2) * Math.sin(u * 4.1 + 1.3 * f.seed), al = 0.42 - s * 0.84;   // s: 0 at the snout, 1 at the tail's tip
     const w = s < 0.035 ? 0.0095 + 0.13 * s : s < 0.075 ? 0.014 - 0.05 * (s - 0.035) : 0.012 + 0.0145 * Math.sin(Math.PI * Math.min(1, (s - 0.075) / 0.72)) ** 0.8 * 1, tail = s > 0.72 ? 1 - ((s - 0.72) / 0.28) ** 1.4 * 0.93 : 1;
-    P.push([f.sx + S * (al * hx - bend * hy), f.sy + S * (al * hy + bend * hx), Math.max(0.7, S * w * tail * 1.12), s]); }
-  const run = (dx: number, dy: number, grow: number, col: string, k = 1) => { c.fillStyle = col; c.beginPath(); const n = P.length, L: number[][] = [], R: number[][] = []; P.forEach((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ox = -(b[1] - a[1]) / d * (q[2] * k + grow), oy = (b[0] - a[0]) / d * (q[2] * k + grow); L.push([q[0] + ox + dx, q[1] + oy + dy]); R.push([q[0] - ox + dx, q[1] - oy + dy]); }); for (const q of L) c.lineTo(q[0], q[1]); for (const q of R.reverse()) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); };
-  const thick = S * 0.026; if (f.wet) { run(0, thick * 0.35, thick * 0.55, 'rgba(120,150,150,.22)'); } else run(thick * 0.5 * f.sun[0], thick * 0.6, 0, 'rgba(18,16,30,.32)');
-  run(0, 0, 0.9, '#16150f'); run(0, 0, 0, shade(tone, -0.3)); run(-0.12 * thick, -0.2 * thick, 0, shade(tone, 0.02), 0.74); run(-0.2 * thick, -0.34 * thick, 0, shade(tone, 0.26), 0.26);
-  if (S > 40) { const M = 30; for (let j = 2; j < M; j++) { const i = Math.round((j + 0.3 * (hash(f.seed, j, 141) - 0.5)) / M * N), q = P[Math.min(N - 1, i)], n = P[Math.min(N, i + 1)], a = Math.atan2(n[1] - q[1], n[0] - q[0]); c.fillStyle = shade(tone, -0.62); c.beginPath(); c.ellipse(q[0], q[1], q[2] * 0.95, q[2] * 0.62, a, 0, 6.2832); c.fill(); c.fillStyle = shade(tone, -0.36); c.beginPath(); c.ellipse(q[0] - 0.12 * thick, q[1] - 0.16 * thick, q[2] * 0.5, q[2] * 0.26, a, 0, 6.2832); c.fill(); } }
-  const h = P[0], e = P[Math.max(1, Math.round(N * 0.022))], a = Math.atan2(h[1] - e[1], h[0] - e[0]), hw = S * 0.0135; c.fillStyle = shade(tone, -0.12); c.beginPath(); c.ellipse(e[0], e[1], hw * 1.75, hw, a, 0, 6.2832); c.fill();
-  if (S > 70) for (const s of [1, -1]) { const x = e[0] + Math.cos(a) * hw * 0.7 - Math.sin(a) * s * hw * 0.62, y = e[1] + Math.sin(a) * hw * 0.7 + Math.cos(a) * s * hw * 0.62; c.fillStyle = '#e2b13c'; c.beginPath(); c.arc(x, y, Math.max(0.9, hw * 0.24), 0, 6.2832); c.fill(); c.fillStyle = '#14100e'; c.beginPath(); c.arc(x, y, Math.max(0.5, hw * 0.12), 0, 6.2832); c.fill(); }
+    const B = f.body, m = B ? s * (B.length - 1) : 0, j = Math.min((B?.length || 2) - 2, Math.floor(m)), at = B && [B[j][0] + (B[j + 1][0] - B[j][0]) * (m - j), B[j][1] + (B[j + 1][1] - B[j][1]) * (m - j)];   // (where the scene says its body lies: ambush.ts)
+    P.push([at ? at[0] : f.sx + S * (al * hx - bend * hy), at ? at[1] : f.sy + S * (al * hy + bend * hx), Math.max(0.7, S * w * tail * 1.12), s]); }
+  // (one whose body the scene lays out may cross over itself: it is painted in short lengths, the tail first, each with its own edge; what is under water is dim)
+  const A = 1 - 0.94 * (f.deep || 0); c.save(); c.globalAlpha = A; const thick = S * 0.026, B = f.body, under = (i: number) => { if (!B) return 0; return B[Math.min(B.length - 1, Math.round(i / N * (B.length - 1)))][2] || 0; };
+  const run = (dx: number, dy: number, grow: number, col: string, k = 1, a = 0, z = N) => { c.fillStyle = col; c.beginPath(); const L: number[][] = [], R: number[][] = []; for (let i = a; i <= z; i++) { const q = P[i], a = P[Math.max(0, i - 1)], b = P[Math.min(N, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ox = -(b[1] - a[1]) / d * (q[2] * k + grow), oy = (b[0] - a[0]) / d * (q[2] * k + grow); L.push([q[0] + ox + dx, q[1] + oy + dy]); R.push([q[0] - ox + dx, q[1] - oy + dy]); } for (const q of L) c.lineTo(q[0], q[1]); for (const q of R.reverse()) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); };
+  const over = (i: number) => !!B && !!B[Math.min(B.length - 1, Math.round(i / N * (B.length - 1)))][3];
+  if (f.over) { } else if (f.wet) run(0, thick * 0.35, thick * 0.55, 'rgba(120,150,150,.22)'); else run(thick * 0.5 * f.sun[0], thick * 0.6, 0, 'rgba(18,16,30,.32)');
+  // (a length of it: under water it is blue-green, soft at the edge and a little see-through; where its back stands clear, bright and sharp)
+  const paint = (a: number, z: number) => { const mid = (a + z) / 2, u = under(Math.round(mid)), wetIn = u > 0.12, dim = (col: string) => wetIn ? mixTo(col, '#2f5a55', 0.3 + u * 0.5) : col, A1 = c.globalAlpha;
+    if (B && !wetIn) run(thick * 0.5 * f.sun[0], thick * 0.5, 0, 'rgba(18,16,30,.34)', 1, a, z);
+    if (wetIn) { c.globalAlpha = A1 * 0.3; run(0, 0, thick * 0.16, '#16302e', 1, a, z); c.globalAlpha = A1 * (0.92 - u * 0.4); } else run(0, 0, 0.9, '#16150f', 1, a, z);
+    run(0, 0, 0, dim(mixTo(tone, '#000000', 0.3)), 1, a, z); run(-0.12 * thick, -0.2 * thick, 0, dim(mixTo(tone, '#ffffff', 0.02)), 0.74, a, z); if (!wetIn) run(-0.2 * thick, -0.34 * thick, 0, mixTo(tone, '#ffffff', 0.26), 0.26, a, z);
+    if (S > 40) { const M = 30; for (let j = 2; j < M; j++) { const i = Math.round((j + 0.3 * (hash(f.seed, j, 141) - 0.5)) / M * N); if (i < a || i >= z) continue; const q = P[Math.min(N - 1, i)], n = P[Math.min(N, i + 1)], g = Math.atan2(n[1] - q[1], n[0] - q[0]); c.fillStyle = dim(mixTo(tone, '#000000', 0.62)); c.beginPath(); c.ellipse(q[0], q[1], q[2] * 0.95, q[2] * 0.62, g, 0, 6.2832); c.fill(); c.fillStyle = dim(mixTo(tone, '#000000', 0.36)); c.beginPath(); c.ellipse(q[0] - 0.12 * thick, q[1] - 0.16 * thick, q[2] * 0.5, q[2] * 0.26, g, 0, 6.2832); c.fill(); } }
+    c.globalAlpha = A1; };
+  // (what the water does about it: a broken bright line where its back comes through, ripples that run along with it, a spreading V behind a head that moves)
+  const water = () => { if (!B || S < 60) return; const A1 = c.globalAlpha; c.lineCap = 'round'; for (let i = 1; i < N - 2; i++) { const u = under(i); if (u < 0.12) continue; const q = P[i], n = P[i + 1], d = Math.hypot(n[0] - q[0], n[1] - q[1]) || 1, ox = -(n[1] - q[1]) / d, oy = (n[0] - q[0]) / d, s = i / N, back = Math.sin(s * 21 + f.seed + 0.25 * Math.sin(f.t * 0.7)) * 0.5 + 0.5;
+      if (back > 0.42 && s < 0.8) { const w = q[2] * 0.6 * Math.sqrt(Math.min(1, (back - 0.42) * 2.2)) * (1 - 0.5 * s), k = hash(f.seed, Math.floor(s * 30), 141); c.globalAlpha = A1 * 0.92; c.strokeStyle = mixTo(tone, '#000000', (s * 30) % 1 < 0.55 ? 0.5 + 0.1 * k : 0.12); c.lineWidth = w * 1.7; c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(n[0], n[1]); c.stroke(); c.strokeStyle = mixTo(tone, '#fff2c0', 0.22); c.lineWidth = Math.max(0.8, w * 0.22); c.beginPath(); c.moveTo(q[0] - w * 0.25, q[1] - w * 0.4); c.lineTo(n[0] - w * 0.25, n[1] - w * 0.4); c.stroke(); c.strokeStyle = '#eaf6ee'; c.lineWidth = Math.max(0.8, S * 0.0028); c.globalAlpha = A1 * (0.2 + 0.45 * hash(i, f.seed, 152)); for (const e of [1, -1]) { c.beginPath(); c.moveTo(q[0] + ox * w * e, q[1] + oy * w * e); c.lineTo(n[0] + ox * w * e, n[1] + oy * w * e); c.stroke(); } }
+      if (i % 3 === 0) for (const e of [1, -1]) for (const k of [0, 1]) { const g = (f.t * 0.22 + hash(i, k, 151)) % 1, r = q[2] * (1.25 + 1.5 * g); c.globalAlpha = A1 * 0.34 * (1 - g); c.strokeStyle = '#dcefe6'; c.lineWidth = Math.max(0.7, S * 0.003); c.beginPath(); c.moveTo(q[0] + ox * r * e, q[1] + oy * r * e); c.lineTo(q[0] + ox * r * e + oy * thick * 0.9, q[1] + oy * r * e - ox * thick * 0.9); c.stroke(); } } c.globalAlpha = A1; };
+  // (the struggle: water and mud thrown up round it, by the clock)
+  const foam = () => { if (!f.stir || !B) return; const m = P[Math.round(N * 0.3)], A1 = c.globalAlpha; for (let i = 0; i < 46; i++) { const g = (f.t * (0.9 + 0.5 * hash(i, 1, 161)) + hash(i, 2, 161)) % 1, a = hash(i, 3, 161) * 6.2832, r = S * (0.06 + 0.075 * g + 0.02 * hash(i, 4, 161)), x = m[0] + Math.cos(a) * r, y = m[1] + Math.sin(a) * r * 0.86 - S * 0.03 * Math.sin(g * Math.PI) * hash(i, 5, 161); c.globalAlpha = A1 * f.stir * (1 - g) * 0.8; c.fillStyle = i % 3 ? '#eef6ee' : '#7a6444'; c.beginPath(); c.ellipse(x, y, S * (0.004 + 0.007 * hash(i, 6, 161)), S * 0.004, a, 0, 6.2832); c.fill(); } c.globalAlpha = A1; };
+  if (!f.over) foam();
+  if (!B) paint(0, N); else for (let z = N, st = Math.max(3, Math.round(N / 26)); z > 0; z -= st) if (!f.over || (z < N * 0.62 && over(Math.max(0, z - (st >> 1))))) paint(Math.max(0, z - st - 1), z);
+  if (!f.over && !f.stir) water();
+  if (f.over && !over(0)) { c.restore(); return; }
+  // its head: a wedge, broad behind the eyes and blunt at the snout. When it strikes, the lower jaw drops wide and the pale lining shows all round the upper one
+  const h = P[0], e = P[Math.max(1, Math.round(N * 0.03))], a = Math.atan2(h[1] - e[1], h[0] - e[0]), hw = S * 0.0165, g = f.gape || 0; c.translate(e[0], e[1]); c.rotate(a);
+  const wedge = (k: number, l: number, w: number) => { c.beginPath(); c.moveTo(-hw * 1.5, hw * 0.62 * w); c.quadraticCurveTo(-hw * 0.7, hw * 1.12 * w * k, hw * 0.2, hw * 0.92 * w * k); c.quadraticCurveTo(hw * 1.5 * l, hw * 0.72 * w * k, hw * 2.1 * l, hw * 0.3 * w * k); c.quadraticCurveTo(hw * 2.35 * l, 0, hw * 2.1 * l, -hw * 0.3 * w * k); c.quadraticCurveTo(hw * 1.5 * l, -hw * 0.72 * w * k, hw * 0.2, -hw * 0.92 * w * k); c.quadraticCurveTo(-hw * 0.7, -hw * 1.12 * w * k, -hw * 1.5, -hw * 0.62 * w); c.closePath(); };
+  if (g) { wedge(1 + 0.75 * g, 1 + 0.5 * g, 1); c.fillStyle = '#17160f'; c.fill(); wedge(1 + 0.6 * g, 1 + 0.42 * g, 1); c.fillStyle = '#f0c3b2'; c.fill(); c.fillStyle = '#a8484a'; c.beginPath(); c.ellipse(hw * 1.9, 0, hw * 0.75 * g, hw * 0.62 * g, 0, 0, 6.2832); c.fill(); }
+  const up = 1 - 0.34 * g; wedge(1, up, 1); c.fillStyle = '#17160f'; c.lineWidth = 1.6; c.strokeStyle = '#17160f'; c.stroke(); c.fillStyle = mixTo(tone, '#000000', 0.1); c.fill(); wedge(0.62, up * 0.93, 0.8); c.fillStyle = mixTo(tone, '#fff2c0', 0.2); c.fill();
+  if (S > 70) for (const s of [1, -1]) { c.strokeStyle = mixTo(tone, '#000000', 0.66); c.lineWidth = Math.max(1, hw * 0.24); c.beginPath(); c.moveTo(hw * 0.95 * up, hw * 0.6 * s); c.lineTo(-hw * 1.2, hw * 0.72 * s); c.stroke(); const x = hw * 0.95 * up, y = s * hw * 0.52; c.fillStyle = '#efbf45'; c.beginPath(); c.arc(x, y, Math.max(1, hw * 0.21), 0, 6.2832); c.fill(); c.fillStyle = '#14100e'; c.beginPath(); c.arc(x, y, Math.max(0.6, hw * 0.1), 0, 6.2832); c.fill(); }
+  c.restore();
 }
 // A swimmer seen from above, painted as a solid thing: its back is a rounded body laid in short strokes, each lit by the way the body turns there to the
 // sun; a dark back that pales to the flanks; its own markings; fins with a lit leading edge. The deeper it swims (`deep`, 0 to 1), the more the water's
@@ -525,6 +550,7 @@ export function figure(p: Plan, f: Fig) {
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;
   c.lineJoin = 'round'; c.lineCap = 'round';
   if (p.kind === 'snake') { snake(p, f); return; }
+  if (f.croc && S > 12) { croc(f, p.tone, f.croc); return; }
   if (p.kind === 'shell' && f.len * f.ppm > 9) { shell(p, f); return; }
   if (p.fish) { if (S > 20 && !p.fish.shrimp) swimmer(p, f, pts, S); else fishBody(p, f, pts, S); return; }
   if (p.kind === 'swim') { hull(c, pts); c.fillStyle = p.tone; c.fill(); return; }

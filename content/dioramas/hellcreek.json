@@ -837,7 +837,7 @@
    ]
   },
   {
-   "name": "Champsosaurus",
+   "name": "Champsosaurus", "croc": {"head": 0.21, "snout": 0.74, "wide": 0.1, "bare": true},
    "plan": "croc",
    "len_m": 2,
    "zone": "water",

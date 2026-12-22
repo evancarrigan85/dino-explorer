@@ -255,7 +255,7 @@
    ]
   },
   {
-   "name": "Shamosuchus",
+   "name": "Shamosuchus", "croc": {"head": 0.17, "snout": 0.52, "wide": 0.62},
    "plan": "croc",
    "len_m": 1,
    "zone": "water",

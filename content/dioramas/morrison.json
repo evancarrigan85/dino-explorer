@@ -147,7 +147,7 @@
    "n": 2
   },
   {
-   "name": "Eutretauranosuchus",
+   "name": "Eutretauranosuchus", "croc": {"head": 0.19, "snout": 0.7, "wide": 0.55},
    "plan": "croc",
    "len_m": 1.8,
    "zone": "edge",

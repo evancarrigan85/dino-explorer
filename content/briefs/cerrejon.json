@@ -260,6 +260,19 @@
     "together": "same-formation"
    },
    {
+    "id": "snake-hunt",
+    "says": "Titanoboa waits in the shallows and strikes. Most tries like this would miss. One holds on.",
+    "status": "imagined",
+    "why": "No fossil shows Titanoboa hunting, and no meal was found. The hunt is pictured from big snakes alive today. Anacondas lie in water and wait for prey to come close. Boas coil round what they catch, and a study found that the squeeze stops the blood. Cerrejonisuchus was picked because it was small enough and is found in the same rocks. How often a strike missed is a guess.",
+    "refs": [
+     "head2009",
+     "thomas2021",
+     "boback2015",
+     "hastings2010"
+    ],
+    "together": "same-formation"
+   },
+   {
     "id": "alone",
     "says": "Every animal is shown alone.",
     "status": "imagined",
@@ -273,13 +286,15 @@
   "moment": [
    {
     "id": "the-moment",
-    "says": "An ordinary morning. Titanoboa lies half in the water by the bank. A round-shelled turtle rests at the edge. A long-snouted crocodile relative drifts in the channel. Nothing is being hunted.",
+    "says": "A hot morning. Titanoboa lies in the shallows, as still as a log. A small crocodile relative comes down to the water. Round-shelled turtles rest on the bank, and a long-snouted crocodile relative drifts in the channel.",
     "status": "imagined",
-    "why": "No fossil records this meeting. Each animal is put where its rocks and bones suggest it lived.",
+    "why": "No fossil records this meeting. Each animal is put where its rocks and bones suggest it lived. The hunt is a guess, drawn from snakes alive today.",
     "refs": [
      "head2009",
+     "hastings2010",
      "hastings2011",
-     "cadena2012b"
+     "cadena2012b",
+     "thomas2021"
     ]
    }
   ],

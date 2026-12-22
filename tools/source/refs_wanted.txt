@@ -927,6 +927,8 @@ cadena2012 | Cadena | 2012 | New pelomedusoid turtles from the late Palaeocene C
 cadena2012b | Cadena | 2012 | New bothremydid turtle (Testudines, Pleurodira) from the Paleocene of northeastern Colombia | n:cerrejon
 hastings2010 | Hastings | 2010 | A new small short-snouted dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of northeastern Colombia | n:cerrejon
 hastings2011 | Hastings | 2011 | A new longirostrine dyrosaurid (Crocodylomorpha, Mesoeucrocodylia) from the Paleocene of north‐eastern Colombia: biogeographic and behavioural implications for New‐World Dyrosauridae | n:cerrejon
+thomas2021 | Thomas | 2021 | Review of prey taken by anacondas (Squamata, Boidae: Eunectes) | n:cerrejon | 10.17161/randa.v28i2.15504
+boback2015 | Boback | 2015 | Snake constriction rapidly induces circulatory arrest in rats | n:cerrejon | 10.1242/jeb.121384
 soibelzon2008 | Soibelzon | 2008 | Faunistic analisys of vertebrates from las toscas del Río de La Plata (Buenos Aires, Argentina): a palaeontological site in disappearance | n:pampas
 soibelzon2011 | Soibelzon | 2011 | The largest known bear, Arctotherium angustidens, from the early Pleistocene Pampean region of Argentina: with a discussion of size and diet trends in bears | n:pampas
 soibelzon2014 | Soibelzon | 2014 | South American giant short-faced bear (Arctotherium angustidens) diet: evidence from pathology, morphology, stable isotopes, and biomechanics | n:pampas

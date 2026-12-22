@@ -687,7 +687,7 @@
    ]
   },
   {
-   "name": "Elosuchus",
+   "name": "Elosuchus", "croc": {"head": 0.2, "snout": 0.74, "wide": 0.26},
    "plan": "croc",
    "len_m": 7.7,
    "zone": "water",

@@ -5,6 +5,7 @@
 // Everything is a function of the scene and the clock: no chance (CLAUDE.md rule 5). Variety comes from `hash`, of an index or a place.
 // Lengths are metres, x east and y north from the middle of the scene; angles are radians, 0 = east, turning towards north.
 
+import { ambush } from './ambush';
 import { strideM } from '../creatures';
 import { Minds } from './behave';
 import { duneAt } from './lands';
@@ -37,7 +38,8 @@ export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump'
 export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef' | 'sea' | 'floor' | 'shoals' | 'platform';   // which kind of ground a scene is drawn with (lands.ts)
 const LOW: TreeForm[] = ['bush', 'reeds', 'tussock', 'fern'];
 export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string; tint?: [string, string, string]; v?: number }   // (v: low plants come in eight shapes, each drawn once and used again)
-export interface Cast { name: string; swims?: import('./side').Swims;   // (in a sea seen from the side: how it swims, side.ts)
+export interface Cast { name: string; croc?: import('./crocs').Croc;   // (a crocodile's build, seen from above: crocs.ts)
+  swims?: import('./side').Swims;   // (in a sea seen from the side: how it swims, side.ts)
   at?: number[][];   // (where each one is, for what does not move about: [x, y, its size as a share of len_m, which way it lies in degrees])
   pockets?: number[][];   // (where the second and later ones of a kind live, when the scene sets it: small groups in different parts of the land)
   groups?: { at: [number, number]; n: number; young?: number }[];   // (more groups of the kind, each living by itself in another part of the land)
@@ -59,9 +61,10 @@ export type Card = 'stare' | 'stand-off' | 'charge' | 'rush' | 'drift' | 'chase'
 /** what two of a kind do with each other (Evan, 22 Dec 2026: “interaction animations too - neutral, avoidance, impact, injury”): `greet`, nose to nose and on; `spar`, a trial of strength, head to head, that one of them gives up. `hurts`: the one that gives up may limp for a while */
 export interface Bout extends Sure { who: string; kind: 'greet' | 'spar'; share: number; hurts?: boolean }
 export interface Meets extends Sure { hunter: string; prey: string; cards: Partial<Record<Card, number>> }
-export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off' | 'strike' | 'down' | 'butt' | 'greet' | 'spar';
+export type Doing = 'stand' | 'walk' | 'watch' | 'room' | 'stalk' | 'face' | 'rush' | 'chase' | 'flee' | 'off' | 'strike' | 'down' | 'butt' | 'greet' | 'spar' | 'wait' | 'hold' | 'held';
 export interface Carcass { of: string; at: [number, number]; len_m: number; old: number; dir?: number }
-export interface Scene { side?: import('./side').SideOf;   // (a scene cut away and seen from the side: side.ts)
+export interface Scene { ambush?: import('./ambush').Ambush;   // (a snake that waits by the water: ambush.ts)
+  side?: import('./side').SideOf;   // (a scene cut away and seen from the side: side.ts)
   id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number; reach?: number[];   // (reach: how many phone screens wide and high the reader may roam, 5 by 3 if not said, and how far its middle lies east and north of the opening, in the same screens)
   unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
   pal?: Record<string, string>; green?: number;  // colours that differ from its land's own, and how much of the plants its land would have (1 if not said)
@@ -181,8 +184,8 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
 // its round, stands a while and walks on (`rest`). Where on its round it is when the clock starts is the scene's to say (`start`, a
 // share of the round), else a fixed scramble's. The loop is fitted
 // once (`fit`): shrunk until every point of it lies on the right ground, so no clock time can put an animal where it could not be.
-export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: Doing; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number; want?: '' | 'water' | 'food' | 'young' | 'meat' | 'dive' | 'under' | 'float' | 'sinking' | 'mud'; dead?: { k: number; fall: number; old: number }; meal?: string; lie?: number; brace?: number; run?: number; gape?: number; hurt?: number; hit?: number; jolt?: number; nose?: number }   // (hurt: how badly it limps; hit: the moment of a blow; jolt: a start of fright; nose: reaching to sniff another; gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
-export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number; sea?: { pose(t: number): Pose; mouth(t: number): [number, number] } }
+export interface Pose { x: number; y: number; h: number; phase: number; alt: number; still: boolean; rest: boolean; gait?: number; doing?: Doing; whom?: string | null; act?: DoAct | null; feed?: number; alert?: number; flick?: number; want?: '' | 'water' | 'food' | 'young' | 'meat' | 'dive' | 'under' | 'float' | 'sinking' | 'mud'; dead?: { k: number; fall: number; old: number }; meal?: string; lie?: number; brace?: number; run?: number; gape?: number; hurt?: number; hit?: number; jolt?: number; nose?: number; body?: number[][]; deep?: number; stir?: number }   // (body: where each part of a snake lies, its head first; deep: how far under the water it has gone, 0 to 1; hurt: how badly it limps; hit: the moment of a blow; jolt: a start of fright; nose: reaching to sniff another; gait: how briskly it walks, 0 to 1; doing and whom: behave.ts)
+export interface Walk { c: Cast; k: number; i: number; cx: number; cy: number; a: number; b: number; tilt: number; period: number; round: number; t0: number; alt: number; still: boolean; lie?: number; ok(x: number, y: number): boolean; minds?: Minds; at?: number; sea?: { pose(t: number): Pose; mouth(t: number): [number, number] }; day?: (t: number) => Pose }
 
 const SPEED: Record<Zone, number> = { bank: 1.0, edge: 0.9, water: 0.5, sand: 0, air: 9 };   // metres a second: a slow walk; a drifting fish; a glide
 const WALK = 0.66;   // a walker walks half its round, stands a while, and walks on: the share of each half it spends walking
@@ -200,9 +203,13 @@ export function fit(L: Lay): Walk[] {
     const len = c.len_m, z = c.zone, n = L.near(c.home[0], c.home[1]), along = Math.atan2(n.fy, n.fx);
     let cx = c.home[0], cy = c.home[1];
     const tar = L.scene.ground.some(g => g.surface === 'tar');   // (nobody steps in the asphalt: Rancho La Brea shows the patch, never a stuck animal)
-    const ok0 = z === 'air' ? () => true : z === 'water' ? (x: number, y: number) => L.wet(x, y) > Math.min(6, len * 0.7)
+    // (others keep well clear of where the great snake lies, and of the small one's path to the water; a turtle goes round a log, not over it)
+    const lurk = L.scene.ambush && len >= 1 && z !== 'air' && !(c.name === L.scene.ambush.who || (c.name === L.scene.ambush.prey && !k && c0.home === L.scene.cast.find(q => q.name === c.name)?.home)) ? [...L.scene.ambush.way.slice(1, -2), ...L.scene.ambush.comes.flatMap(w => w.slice(1).map(q => [q[1], q[2]] as [number, number]))] : [], legs = L.scene.ambush && c.plan === 'turtle' && z === 'bank' ? L.logs : [];
+    const clear = (x: number, y: number) => { for (let i = 0; i < lurk.length; i++) { const [ax, ay] = lurk[i], [bx, by] = lurk[Math.min(lurk.length - 1, i + 1)], far = Math.hypot(bx - ax, by - ay) > 14, ux = far ? 0 : bx - ax, uy = far ? 0 : by - ay, m = Math.max(0, Math.min(1, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy || 1))); if (Math.hypot(ax + ux * m - x, ay + uy * m - y) < len / 2 + 1.5) return false; } return !legs.some(g => { const cx = Math.cos(g[3]), cy = Math.sin(g[3]), m = Math.max(-g[2] / 2, Math.min(g[2] / 2, (x - g[0]) * cx + (y - g[1]) * cy)); return Math.hypot(g[0] + cx * m - x, g[1] + cy * m - y) < len * 0.5 + (g[4] || 0.9) * 0.5; }); };
+    const ok0a = z === 'air' ? () => true : z === 'water' ? (x: number, y: number) => L.wet(x, y) > Math.min(6, len * 0.7)
       : z === 'edge' ? (x: number, y: number) => { const w = L.wet(x, y); return w > 0.5 && w < 14 && L.near(x, y).side > 0; }
       : z === 'sand' ? (x: number, y: number) => (L.kind(x, y) === 'sandbank' || L.kind(x, y) === 'bar') : (x: number, y: number) => { const g = L.kind(x, y); return (g === 'east' || g === 'west' || g === 'bar') && (L.pools.length ? L.at(x, y).shore : L.near(x, y).d - L.near(x, y).half) > len * 0.6 && !nests.some(q => Math.hypot(q[0] - x, q[1] - y) < q[2] * 0.6 + len * 0.45) && !L.carcasses.some(q => Math.hypot(q.at[0] - x, q.at[1] - y) < q.len_m * 0.2 + len * 0.1) && !(L.dune && duneAt(L, x, y).f > L.dune.steep - 0.02) && !(tar && [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => L.surface(x + a * (0.8 + len * 0.45), y + b * (0.8 + len * 0.45)) === 'tar')); };   // (nobody walks the steep side of a dune)
+    const ok0 = lurk.length || legs.length ? (x: number, y: number) => ok0a(x, y) && clear(x, y) : ok0a;
     // (a walker that decides for itself asks this thousands of times a minute, and the river's bank is slow to measure: the answer is kept for each quarter of a metre)
     const kept = new Map<number, boolean>(), ok = !(L.scene.grid && z === 'bank') ? ok0 : (x: number, y: number) => { const a = Math.round(x * 4), b = Math.round(y * 4), k = (a + 4096) * 8192 + b + 4096; let v = kept.get(k); if (v === undefined) kept.set(k, v = ok0(a / 4, b / 4)); return v; };
     // (the second and later ones of a kind live round the first, each on the first piece of its own ground the fixed scramble comes to)
@@ -227,6 +234,8 @@ export function fit(L: Lay): Walk[] {
       out.push({ ...f, c, k, a: f.a * Math.min(s, c.lives === 'shoal' ? 1 : s), b: f.b * Math.min(s, c.lives === 'shoal' ? 1 : s), t0: f.t0 - (Math.ceil(k / 2) * gap + 0.4 * gap * hash(i, k, 13)) / f.round, alt: f.alt + (c.lives === 'flock' ? 1.5 * hash(i, k, 14) : 0) }); continue; }
     out.push({ c, k, i, cx: px, cy: py, a, b, tilt, period: still ? 1 : round / (mite ? 1.4 : z === 'water' && L.reefs.length ? 0.16 + 0.1 * len : SPEED[z]) / (walks(z) ? WALK : 1), round, t0: k === 0 && c.start != null ? c.start : hash(i, k, 8), alt: mite ? 1.2 + hash(i, k, 9) : z === 'air' ? 10 + 8 * hash(i, 9) : 0, still, ok }); if (!k) first = out[out.length - 1];
   } });
+  // (the two whose day is written out: ambush.ts)
+  if (L.scene.ambush) { const A = L.scene.ambush, a = out.find(w => w.c.name === A.who && !w.k), b = out.find(w => w.c.name === A.prey && !w.k); if (a && b) { const D = ambush(L.scene, a.c.len_m, b.c.len_m, strideM(b.c), (x, y) => L.wet(x, y)); a.day = D.snake; b.day = D.small; } }
   const minds = new Minds(out, L.scene.ties || [], stage(L.scene), L.scene.grid, {
     // water within reach of its nose, to the left (-1) or the right (1) of the page; plants to crop: open ground, richer by the water and on the marsh; a tree near enough to pick at
     shore: (x, y) => L.at(x, y).shore,
@@ -239,7 +248,7 @@ export function fit(L: Lay): Walk[] {
 }
 
 // Where an animal is at a clock time: one that walks has decided for itself (behave.ts); a swimmer or a flier keeps its round.
-export const pose = (w: Walk, t: number): Pose => w.sea ? w.sea.pose(t) : w.minds ? w.minds.pose(w.at!, t) : pose0(w, t);
+export const pose = (w: Walk, t: number): Pose => w.sea ? w.sea.pose(t) : w.day ? w.day(t) : w.minds ? w.minds.pose(w.at!, t) : pose0(w, t);
 export function pose0(w: Walk, t: number): Pose {
   if (w.still) return { x: w.cx, y: w.cy, h: w.lie ?? hash(w.i, w.k, 10) * TAU, phase: 0, alt: 0, still: true, rest: true };
   const z = w.c.zone, stride = strideM(w.c); let turns = w.t0 + t / w.period, rest = false;

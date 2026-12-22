@@ -507,7 +507,7 @@
    ]
   },
   {
-   "name": "A giant embolomere",
+   "name": "A giant embolomere", "croc": {"head": 0.19, "snout": 0.6, "wide": 0.8, "bare": true},
    "plan": "croc",
    "len_m": 2,
    "zone": "water",

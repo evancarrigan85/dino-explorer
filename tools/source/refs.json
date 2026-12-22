@@ -21021,5 +21021,39 @@
 ],
 "first": "",
 "title_expected": "Icaphoca choristodon n. gen., n. sp., a new monachine seal (Carnivora, Mammalia) from the Neogene of Peru"
+},
+"thomas2021": {
+"doi": "10.17161/randa.v28i2.15504",
+"title": "Review of prey taken by anacondas (Squamata, Boidae: Eunectes)",
+"journal": "Reptiles &amp; Amphibians",
+"year": 2021,
+"authors": [
+"Thomas",
+"Allain"
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "Review of prey taken by anacondas (Squamata, Boidae: Eunectes)"
+},
+"boback2015": {
+"doi": "10.1242/jeb.121384",
+"title": "Snake constriction rapidly induces circulatory arrest in rats",
+"journal": "Journal of Experimental Biology",
+"year": 2015,
+"authors": [
+"Boback",
+"McCann",
+"Wood",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cerrejon"
+],
+"first": "",
+"title_expected": "Snake constriction rapidly induces circulatory arrest in rats"
 }
 }
