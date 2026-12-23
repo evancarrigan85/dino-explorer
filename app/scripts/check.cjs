@@ -2,7 +2,7 @@
 // Exits 1 on any failure. Uses the Playwright installed at the repository root.
 const { chromium } = require('../../node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..', 'dist');
+const ROOT = process.env.CHECK_DIST || path.join(__dirname, '..', 'dist');   // (CHECK_DIST: another build, so that one can be looked at while this one is being checked)
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
 let pass = 0, fail = 0;
 // Named blocks: --only place,diorama runs just those; --list names them all; no option runs everything (each block says how long it took).
@@ -2278,6 +2278,17 @@ srv.listen(0, '127.0.0.1', async () => {
   // cannot be the first ground is drawn; one moment is one picture everywhere; what is rooted stays put; the great swimmer a sea is named for is on the
   // screen most of the time; nobody steps in the asphalt; and what is as small as a finger says its real size
   // the behaviour grid at work (content/behaviours.json): ten minutes of each scene that goes by it, looked at every second
+  // THE ANIMALS IN THE ROUND (Evan, 23 Dec 2026: “they look bad in movement”; “the animal frames and structures”). Without a browser: every walker has a body,
+  // a planted foot stays put, nothing snaps, and each act looks different (bodies.mjs). In one: they are painted in the round, the same moment is the same
+  // picture however it was reached, nothing moves for someone who asked for less motion, and a phone with no 3D still shows the scene.
+  if (run('bodies')) { const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'bodies.mjs')], { encoding: 'utf8' }); ok('in the round: every walking animal has a body whose feet stay planted, that never snaps, and whose acts look different', r.status === 0, (r.stdout || r.stderr).slice(-600));
+    const c = await b.newContext({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' }), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    for (const id of ['hellcreek', 'karoo', 'pampas']) { await p.goto('about:blank'); await p.goto(url + '#/diorama/' + id); await p.waitForFunction(id => window.__diorama && window.__diorama.id === id && window.__diorama.ready(), id, { timeout: 60000 }).catch(() => {});
+      const q = await p.evaluate(async () => { const D = window.__diorama, rest = ms => new Promise(f => setTimeout(f, ms)); const f0 = D.frames(); await rest(900); const moved = D.frames() - f0; D.set(40); const v = D.view(), a = D.hash(), one = D.round(); D.set(75); const other = D.hash(); D.look(v.cx + 9, v.cy - 7); D.set(12); D.look(v.cx, v.cy); D.set(40); return { moved, a, again: D.hash(), other, one, whole: D.whole() }; });
+      ok(id + ': every animal in the picture that has a body is painted in the round', q.one.asked > 0 && q.one.round === q.one.asked, JSON.stringify(q)); ok(id + ': the same moment is the same picture, however it was reached', q.a === q.again && q.a !== q.other, JSON.stringify(q)); ok(id + ': nothing moves for someone who asked for less motion', q.moved === 0, String(q.moved)); }
+    ok('in the round: no errors', !errs.length, errs[0]); await c.close();
+    const nb = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] }), n = await nb.newPage({ viewport: { width: 390, height: 780 } }), bad = []; n.on('pageerror', e => bad.push(e.message)); await n.goto(url + '#/diorama/hellcreek'); await n.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 60000 }).catch(() => {});
+    const flat = await n.evaluate(() => { const D = window.__diorama; D.set(40); return { ready: D.ready(), ...D.round(), n: D.cast(40).length }; }); ok('a phone with no 3D still shows Hell Creek, with its animals drawn flat', flat.ready && flat.round === 0 && flat.n > 20 && !bad.length, JSON.stringify([flat, bad[0]])); await nb.close(); }
   if (run('behaviour')) for (const d of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')).filter(q => q.grid)) { const p = await b.newPage({ viewport: { width: 390, height: 780 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(url + '#/diorama/' + d.id); await p.waitForFunction(() => window.__diorama && window.__diorama.cast, null, { timeout: 60000 });
     const r = await p.evaluate(({ meets, ties }) => { const D = window.__diorama, bad = [], did = {}, note = (k, t) => { (did[k] = did[k] || []).push(t); }, mid = a => a.sort((x, y) => x - y)[a.length >> 1], near = [], limps = []; let was = [], ends = 0, chases = 0, tense = 0, lives = 0; const fell = {}, eaters = new Set();
