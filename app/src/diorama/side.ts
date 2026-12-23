@@ -20,6 +20,7 @@ export interface SideOf { line: number; floor: number; cycle: number; sky: strin
   sinks?: { who: string; at: number; floor: number; gone: number; back: number };   // the first of its kind goes still, comes to rest on the mud, and is sunk in it (seconds); at `back` another like it comes in from the open sea
   bank?: Bank;                                          // a river cut open, with its bank behind it: bank.ts
   clouds?: [string, string, string];                    // the clouds' lit tops, their undersides, and the shade between
+  flat?: number;                                        // how level the floor lies: its humps are this much of the usual ones
   spit?: [second: number, who: string] }                // when the great hunter brings up worn bones, which sink to the floor
 /** how one kind swims: by a round of its own (`at`, `half`: the round's middle and half its length and height), or by a path set moment by moment (`path`: [second, x, y]) */
 export interface Swims { lane?: number; at?: [number, number]; homes?: [number, number][]; half?: [number, number]; lap?: number; from?: number; breath?: number; path?: [number, number, number][]; paths?: [number, number, number][][]; plunge?: { every: number; deep: number; from?: number }; school?: [number, number]; shy?: number; dies?: [second: number, by: string]; bites?: number[]; leaps?: number[] /* the seconds at which it throws itself out of the water */ }
@@ -29,7 +30,7 @@ const ramp = (P: string[], u: number) => { const k = cl(u) * (P.length - 1), i =
 export type { Treads };
 export const sideOf = (s: Scene) => s.side as SideOf | undefined;
 export const swell = (x: number, t: number) => 0.13 * Math.sin(x * 0.55 + t * 0.8) + 0.07 * Math.sin(x * 1.35 - t * 1.25) + 0.04 * Math.sin(x * 2.9 + t * 2.1);
-export const floorAt = (s: SideOf, x: number) => s.floor + 0.75 * Math.sin(x * 0.11 + 1) + 0.5 * Math.sin(x * 0.29) + 0.16 * Math.sin(x * 0.83 + 0.6);
+export const floorAt = (s: SideOf, x: number) => s.floor + (s.flat ?? 1) * (0.75 * Math.sin(x * 0.11 + 1) + 0.5 * Math.sin(x * 0.29) + 0.16 * Math.sin(x * 0.83 + 0.6));
 const HEAP = 1.6;   // where the worn bones lie
 /** how much smaller a thing in a lane is drawn */
 export const small = (lane: number) => 1 - 0.42 * lane;

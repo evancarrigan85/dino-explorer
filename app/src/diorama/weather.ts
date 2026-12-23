@@ -5,9 +5,9 @@
 import { hash, type Lay } from './scene';
 import type { View } from './draw';
 
-export interface Act { at: number; say: string; from: string; sun?: number; wind?: number; cloud?: number; rain?: number; mist?: number; dust?: number; flood?: number }
-export interface Mood { sun: number; wind: number; cloud: number; rain: number; mist: number; dust: number; flood: number; act: Act }
-const KEYS = ['sun', 'wind', 'cloud', 'rain', 'mist', 'dust', 'flood'] as const, TAU = Math.PI * 2, ease = (u: number) => u * u * (3 - 2 * u);
+export interface Act { at: number; say: string; from: string; sun?: number; wind?: number; cloud?: number; rain?: number; mist?: number; dust?: number; flood?: number; snow?: number }
+export interface Mood { sun: number; wind: number; cloud: number; rain: number; mist: number; dust: number; flood: number; snow: number; act: Act }
+const KEYS = ['sun', 'wind', 'cloud', 'rain', 'mist', 'dust', 'flood', 'snow'] as const, TAU = Math.PI * 2, ease = (u: number) => u * u * (3 - 2 * u);
 
 /** the land's mood at a clock time: `sun` 0 (low, gold) to 1 (high, white), the rest 0 to 1 */
 export function mood(L: Lay, t: number): Mood | null { const A = L.scene.acts; if (!A || !A.length) return null; const all = L.scene.acts_s || 150, u = ((t % all) + all) % all; let i = A.length - 1; while (i > 0 && A[i].at > u) i--;

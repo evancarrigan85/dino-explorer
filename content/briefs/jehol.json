@@ -1,0 +1,348 @@
+{
+ "id": "jehol",
+ "site": "jehol",
+ "title": "The lake that kept feathers",
+ "current_as_of": "2026-12-23",
+ "summary": "A cold lake among volcanoes in what is now Liaoning, China, about 125.5 million years ago: Caudipteryx, Psittacosaurus and other small dinosaurs on its shore, Yutyrannus among the trees, Confuciusornis over the water. The papers were read as abstracts and registry records, not whole.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today these are farm hills in north-east China.",
+    "status": "documented",
+    "why": "The place is Sihetun, near the city of Beipiao, in Liaoning.",
+    "refs": [
+     "zhou2014",
+     "jiang2012"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 125.5 million years ago.",
+    "status": "documented",
+    "why": "Crystals from the ash give the ages. The whole stack of rock was laid down between about 125.8 and 124.1 million years ago.",
+    "refs": [
+     "zhong2021"
+    ]
+   },
+   {
+    "id": "pages",
+    "says": "Mud sank to the lake floor and pressed flat, thin as pages.",
+    "status": "documented",
+    "why": "The feathered fossils lie flat in finely layered lake stone.",
+    "refs": [
+     "maclennan2024",
+     "hethke2013"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "the-lake",
+    "says": "A still, grey-green lake. You can see in only because we have cut it open.",
+    "status": "imagined",
+    "why": "The lake was real. How clear it was, how deep, and its colour are our guess.",
+    "refs": [],
+    "look": "cool grey-green, darker below"
+   },
+   {
+    "id": "bad-air",
+    "says": "Near the bottom, the water often had little oxygen.",
+    "status": "documented",
+    "why": "Tiny grains of iron mineral in the mud only grow like that where oxygen is low. It helped keep the dead from being eaten.",
+    "refs": [
+     "hethke2013"
+    ],
+    "look": "nothing moves on the bed"
+   },
+   {
+    "id": "ash",
+    "says": "Pale layers are ash from volcanoes.",
+    "status": "documented",
+    "why": "Beds of ash lie between the layers of lake mud.",
+    "refs": [
+     "jiang2012",
+     "zhong2021"
+    ],
+    "look": "pale bands in the cut ground"
+   },
+   {
+    "id": "the-cones",
+    "says": "Volcanoes with snow on them, one of them steaming.",
+    "status": "inferred",
+    "why": "The ash says volcanoes stood near. Their shapes, how near they were and the steam are guesses.",
+    "refs": [
+     "jiang2012"
+    ],
+    "look": "blue cones, white tops"
+   },
+   {
+    "id": "cold",
+    "says": "It was cold. Winters froze.",
+    "status": "inferred",
+    "why": "Chemistry in the old soils gives an average of about 6°C over the year. Bones and teeth gave another team about 10°C. No crocodiles have been found here.",
+    "refs": [
+     "zhang2021",
+     "amiot2011"
+    ],
+    "look": "snow in the shade, snow on the trees"
+   },
+   {
+    "id": "the-trees",
+    "says": "Dark, pointed cone trees.",
+    "status": "inferred",
+    "why": "Wood of a cone tree that liked cool weather is found in the region. The pointed shape is that of cold-country trees today.",
+    "refs": [
+     "amiot2011"
+    ],
+    "look": "dark spires"
+   },
+   {
+    "id": "first-flower",
+    "says": "One of the first flowers grew in the shallows.",
+    "status": "documented",
+    "why": "Whole plants of Archaefructus are known from these rocks. It lived in water and had no petals.",
+    "refs": [
+     "sun2002"
+    ],
+    "look": "thin stems with cut leaves, a small spike at the top"
+   },
+   {
+    "id": "the-shore",
+    "says": "A low shore of mud and stones, with ferns and horsetails.",
+    "status": "imagined",
+    "why": "No paper read here says what grew along the edge. These are kinds of plant that grew in many wet places then.",
+    "refs": [],
+    "look": "brown mud, tawny ferns, patches of snow"
+   },
+   {
+    "id": "the-sky",
+    "says": "A pale, cold morning, with snow on the way.",
+    "status": "imagined",
+    "why": "Nobody can dig up a sky.",
+    "refs": [],
+    "look": "pale blue going to rose"
+   },
+   {
+    "id": "light",
+    "says": "Low sun from the left.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose.",
+    "refs": [],
+    "look": "cool light, long soft shadows"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals lived within a short time of each other.",
+    "status": "inferred",
+    "why": "A 2024 study dates the three beds rich in fossils to less than about 93,000 years in all. They still come from several beds and quarries, some of them many kilometres apart.",
+    "refs": [
+     "maclennan2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "other-beds",
+    "says": "Not all of them are from this lake’s own mud.",
+    "status": "documented",
+    "why": "The locked pair was found in a different bed of the same rocks, one of volcanic mud. Yutyrannus was found at another quarry, and Hyphalosaurus in other lakes of the time.",
+    "refs": [
+     "han2023",
+     "xu2012",
+     "wang2023hy"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "left-out",
+    "says": "Microraptor is not here. It lived later.",
+    "status": "documented",
+    "why": "The famous four-winged Microraptor comes from younger rocks.",
+    "refs": [
+     "zhou2014"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "feathers-warm",
+    "says": "Feathers may have kept them warm.",
+    "status": "inferred",
+    "why": "Most of these dinosaurs could not fly. In a cold place, a coat of feathers helps. Even big Yutyrannus had one.",
+    "refs": [
+     "xu2012",
+     "zhang2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "fan-tail",
+    "says": "Caudipteryx had a fan of feathers on its tail, and could not fly.",
+    "status": "documented",
+    "why": "The feathers are kept in the stone. Small stones lie where its stomach was.",
+    "refs": [
+     "ji1998"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "ginger",
+    "says": "Sinosauropteryx was reddish-brown, with a ringed tail.",
+    "status": "documented",
+    "why": "Its feathers still hold the tiny grains that gave them colour.",
+    "refs": [
+     "zhang2010mel",
+     "smithwick2017"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "shaded",
+    "says": "Psittacosaurus was dark above and pale below.",
+    "status": "documented",
+    "why": "One skin fossil keeps the pattern.",
+    "refs": [
+     "vinther2016"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "young-together",
+    "says": "Young Psittacosaurus kept together.",
+    "status": "inferred",
+    "why": "Groups of young ones have been found lying side by side.",
+    "refs": [
+     "meng2004",
+     "zhao2013"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "locked",
+    "says": "One fossil holds a mammal and a dinosaur, locked together.",
+    "status": "documented",
+    "why": "A Repenomamus has its teeth in a Psittacosaurus about three times its weight. The people who studied it think the small one was attacking. Others are free to doubt it.",
+    "refs": [
+     "han2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "chase-off",
+    "says": "Here the big one drives it away.",
+    "status": "imagined",
+    "why": "In the fossil neither got away: mud buried them both. The end we show is ours.",
+    "refs": [
+     "han2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "tyrant",
+    "says": "Yutyrannus was a cousin of T. rex, in a coat of feathers.",
+    "status": "documented",
+    "why": "Long, thread-like feathers lie by the neck, arm and tail of the fossils.",
+    "refs": [
+     "xu2012"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "longclaws",
+    "says": "Beipiaosaurus browsed with long claws.",
+    "status": "inferred",
+    "why": "Its relatives had leaf-shaped teeth and huge claws. It had a coat of simple feathers.",
+    "refs": [
+     "xu1999beip"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "snow-raptor",
+    "says": "Sinornithosaurus watches the shallows.",
+    "status": "imagined",
+    "why": "It was a small hunter with feathers. What it hunted is not known.",
+    "refs": [
+     "xu1999sino"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "two-plumes",
+    "says": "Some Confuciusornis had two long tail feathers.",
+    "status": "documented",
+    "why": "Many have them and many do not. Perhaps it was males and females, but nobody has proved it.",
+    "refs": [
+     "chiappe2008"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "long-neck",
+    "says": "Hyphalosaurus swam with a neck longer than its body.",
+    "status": "documented",
+    "why": "It was a reptile, not a dinosaur. One tiny fossil of its kind has two heads.",
+    "refs": [
+     "wang2023hy",
+     "buffetaut2006"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "shoals",
+    "says": "Lycoptera swam in shoals.",
+    "status": "inferred",
+    "why": "Great numbers lie together on single layers of stone.",
+    "refs": [
+     "lan2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "lake-turtle",
+    "says": "A flat turtle, Manchurochelys.",
+    "status": "documented",
+    "why": "Its bones are known from these rocks.",
+    "refs": [
+     "li2022manch"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A cold morning by the lake. Everyone comes to drink, and something small and brave is waiting.",
+    "status": "imagined",
+    "why": "No fossil records this morning. Each animal is put where its bones and its rocks suggest it lived. The order of things is ours.",
+    "refs": [
+     "maclennan2024",
+     "han2023"
+    ],
+    "picture": "Psittacosaurus and their young at the water, a Repenomamus in the ferns, snowy volcanoes behind"
+   }
+  ],
+  "discovery": [
+   {
+    "id": "first-feathers",
+    "says": "The first dinosaur with feathers came from here, in the 1990s.",
+    "status": "documented",
+    "why": "Sinosauropteryx was studied in 1998, and Caudipteryx was named the same year.",
+    "refs": [
+     "chen1998",
+     "ji1998"
+    ]
+   },
+   {
+    "id": "yuty-2012",
+    "says": "Yutyrannus was named in 2012.",
+    "status": "documented",
+    "why": "It is the biggest animal yet found with its feathers kept.",
+    "refs": [
+     "xu2012"
+    ]
+   }
+  ]
+ }
+}

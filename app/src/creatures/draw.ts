@@ -21,7 +21,7 @@ export interface Sheet {
   coat: 'scales' | 'fuzz' | 'shaggy' | 'feathers'; wing?: number; legwing?: number; fan?: number; streamer?: boolean; two?: boolean;
   tone: string; belly: string; mark: string; face?: string; eye?: string; pattern?: 'bands' | 'saddle' | 'spots' | 'plain' | 'mask' | 'dapple' | 'fanbands' | 'cape' | 'blotch'; gloss?: string;
   // spinosaurs: the back's sail and the tail's fin (heights), and its shape
-  sail?: number; sailShape?: 'one' | 'low'; tailfin?: number; bristles?: number;
+  sail?: number; sailShape?: 'one' | 'low'; tailfin?: number; bristles?: number; fanUp?: number;   // (how far its tail fan is lifted and opened)
   // four legs (beasts.ts): shoulder height, the body's and the neck's half-depth, the legs' half-width, how far a paw reaches, the head's tilt
   shoulder?: number; girth?: number; neckR?: number; neckSag?: number; arch?: number; tuck?: number; chest?: number; rear?: boolean; bend?: number; foreleg?: number; paw?: number; pitch?: number; throat?: number; stub?: number; line?: number; scale?: number; beat?: number;
   plates?: number; plate?: string; flank?: number; flankTail?: boolean; spikes?: [number, number, number, number][]; club?: number; frond?: boolean; cheek?: number; ridge?: number; sail2?: number;

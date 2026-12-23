@@ -1,0 +1,192 @@
+{
+ "id": "jehol",
+ "name": "Lake Sihetun",
+ "where": "Liaoning, China",
+ "at": [
+  41.6,
+  120.8
+ ],
+ "t": 125.5,
+ "from": 125.8,
+ "to": 124.1,
+ "when": "about 125.5 million years ago",
+ "blurb": "A cold lake among volcanoes. Dinosaurs with feathers walked its shore. The mud was so fine that it kept the shape of every feather.",
+ "setting": "A lake lay among volcanoes. Fine mud and ash sank to its floor and pressed flat into layers as thin as pages. Winters froze.",
+ "rock": "Grey, papery lake stone with pale beds of volcanic ash between its layers.",
+ "plants": "Wood of a cone tree that liked cool weather is found in the region. In the lake grew Archaefructus, one of the first plants known to flower.",
+ "know": "Lay a leaf in a book and it keeps its shape. This mud did that to whole animals. It is how people first saw dinosaurs with feathers.",
+ "debate": "How did so many animals die? People once blamed great eruptions. In 2024 one team said the deaths were ordinary, in burrows that fell in. In 2025 others replied that this is not the only way it could have happened.",
+ "cast": [
+  {
+   "name": "Caudipteryx",
+   "zone": "bank",
+   "lives_why": "Several skeletons are known. A small flock is a guess.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper’s figures were not read, so it is drawn at the size usually given, a little under a metre"
+   },
+   "note": "a long-legged dinosaur with a fan of feathers on its tail"
+  },
+  {
+   "name": "Psittacosaurus",
+   "zone": "bank",
+   "lives_why": "Groups of young ones have been found lying together, once with a bigger one beside them.",
+   "len": 1.6,
+   "sz": {
+    "k": "range",
+    "a": 1.2,
+    "b": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "figures from about 1.2 to 2 m are given for the kinds found in these rocks; the length drawn is a middle one"
+   },
+   "note": "a parrot-beaked plant-eater, with bristles on its tail"
+  },
+  {
+   "name": "Sinosauropteryx",
+   "zone": "bank",
+   "lives_why": "No group is known, so it is drawn alone.",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at the size usually given for it, about a metre, and more than half of that is tail"
+   },
+   "note": "a small, quick hunter with a striped tail"
+  },
+  {
+   "name": "Sinornithosaurus",
+   "zone": "bank",
+   "lives_why": "No group is known, so it is drawn alone.",
+   "len": 1.1,
+   "sz": {
+    "k": "about",
+    "a": 1.1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at the size usually given for it, about a metre"
+   },
+   "note": "a small feathered cousin of Velociraptor"
+  },
+  {
+   "name": "Beipiaosaurus",
+   "zone": "bank",
+   "lives_why": "No group is known, so it is drawn alone.",
+   "len": 2.2,
+   "sz": {
+    "k": "about",
+    "a": 2.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at the size usually given for it, a little over 2 metres"
+   },
+   "note": "a shaggy dinosaur with long claws that ate plants"
+  },
+  {
+   "name": "Yutyrannus",
+   "zone": "bank",
+   "lives_why": "Three were found, said to come from one quarry. A big one and a young one are drawn together.",
+   "len": 8,
+   "sz": {
+    "k": "range",
+    "a": 7.5,
+    "b": 9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "figures from about 7.5 to 9 m are given for the biggest one; the length drawn is between them"
+   },
+   "note": "a big hunter covered in long, shaggy feathers"
+  },
+  {
+   "name": "Repenomamus",
+   "zone": "bank",
+   "lives_why": "No group is known, so it is drawn alone.",
+   "len": 0.75,
+   "sz": {
+    "k": "about",
+    "a": 0.75
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn with its tail, at about the size of a badger, as it is usually described"
+   },
+   "note": "a stocky, furry mammal with strong jaws"
+  },
+  {
+   "name": "Confuciusornis",
+   "zone": "air",
+   "lives_why": "Hundreds have been found, and more than a hundred skeletons were measured for one study.",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.7,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn with wings about 70 cm across, near the size of a crow’s, as it is usually described"
+   },
+   "note": "a bird with a beak and no teeth; some had two long tail feathers"
+  },
+  {
+   "name": "Hyphalosaurus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Many skeletons are known from old lakes of this time. How many swam together is a guess.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at the size usually given for it, about a metre"
+   },
+   "note": "a slim swimming reptile with a very long neck, not a dinosaur"
+  },
+  {
+   "name": "Manchurochelys",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "How many lived together is a guess.",
+   "len": 0.3,
+   "sz": {
+    "k": "about",
+    "a": 0.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size of its living relatives, the pond turtles"
+   },
+   "note": "a flat turtle of the lake"
+  },
+  {
+   "name": "Lycoptera",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Great numbers lie together in the lake stone.",
+   "len": 0.1,
+   "sz": {
+    "k": "about",
+    "a": 0.1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at the size usually given for it, about as long as a finger"
+   },
+   "note": "a finger-long fish that lived in shoals"
+  }
+ ]
+}

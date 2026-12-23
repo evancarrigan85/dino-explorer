@@ -59,6 +59,10 @@ const ALL: Record<string, Omit<Sheet, 'id'>> = {
   Axelrodichthys: { ...F, head: 'coelacanth', len: 3.5, tone: '#6f8494', belly: '#c9ccc0', mark: '#d6dcd6', pattern: 'spots', eye: '#cfe08a' },
   Neoceratodus: { ...F, head: 'lungfish', len: 1.3, tone: '#8a8258', belly: '#e0d2a4', mark: '#5a5436', pattern: 'dapple', eye: '#c8a850' },
   Obaichthys: { ...F, head: 'gar', len: 0.3, girth: 1.15, tone: '#9aa57c', belly: '#ece8c8', mark: '#5c6644', pattern: 'spots', teeth: true, eye: '#e8d888' },
+  // the cold lake of Liaoning
+  Hyphalosaurus: { ...L, head: 'gavial', len: 0.9, girth: 0.042, skull: 0.055, deep: 0.4, body: 0.2, tail: 0.46, neck: 0.28, neckR: 0.018, flipper: 0.075, flipW: 0.022, hindflip: 1, fluke: 'mosasaur', fin: 0.03, tone: '#6f7a5a', belly: '#dcd6ac', mark: '#3a4434', pattern: 'bands', eye: '#e8c050' },
+  Manchurochelys: { ...T, len: 0.3, skull: 0.2, body: 0.38, shell: 0.1, flipper: 0.19, tone: '#7d7a56', belly: '#ddd2a6', mark: '#474630', eye: '#e8c468', eyeR: 0.02 },
+  Lycoptera: { ...B, len: 0.1, skull: 0.24, girth: 0.11, tail: 0.44, fin: 0.12, dorsal: 0.07, flipper: 0.1, tone: '#9fb0a8', belly: '#f4f6ee', mark: '#4e6668', pattern: 'plain', eye: '#f0f2e6', eyeR: 0.034 },
   // the river of Gadoufaoua
   Sarcosuchus: { ...F, head: 'croc', len: 9.3, tone: '#6f7046', belly: '#d9cc98', mark: '#33371f', face: '#8a8450', pattern: 'bands', teeth: true, eye: '#e8b83c' },
   'A river turtle': { ...T, len: 0.5, skull: 0.2, body: 0.36, shell: 0.12, flipper: 0.21, tone: '#8f8450', belly: '#e6d8a4', mark: '#4c4426', eye: '#e8c468', eyeR: 0.018 },

@@ -19,7 +19,7 @@ mitchell2015 | Mitchell | 2015 | Reconstructing the reproductive mode of an Edia
 bengtson1992 | Bengtson | 1992 | Predatorial borings in late Precambrian mineralized exoskeletons | a:Cloudina, f:ediacaran
 rahman2015 | Rahman | 2015 | Suspension feeding in the enigmatic Ediacaran organism Tribrachidium demonstrates complexity of Neoproterozoic ecosystems | a:Tribrachidium
 vannier2012 | Vannier | 2012 | Gut contents as direct indicators for trophic relationships in the Cambrian marine ecosystem | a:Ottoia, f:cambrian
-smith2015h | Smith | 2015 | Hallucigenia's head and the pharyngeal armature of early ecdysozoans | a:Hallucigenia, x:burgess 
+smith2015h | Smith | 2015 | Hallucigenia's head and the pharyngeal armature of early ecdysozoans | a:Hallucigenia, x:burgess
 morris2014 | Morris | 2014 | A primitive fish from the Cambrian of North America | a:Metaspriggina |  | Conway Morris
 zeng2020 | Zeng | 2020 | An early Cambrian euarthropod with radiodont-like raptorial appendages | a:Kylinxia
 caron2016 | Caron | 2016 | Waptia and the diversification of brood care in early arthropods | a:Waptia
@@ -86,12 +86,12 @@ lambert2010 | Lambert | 2010 | The giant bite of a new raptorial sperm whale fro
 erickson2004 | Erickson | 2004 | Gigantism and comparative life-history parameters of tyrannosaurid dinosaurs | a:Tyrannosaurus rex
 depalma2013 | DePalma | 2013 | Physical evidence of predatory behavior in Tyrannosaurus rex | a:Tyrannosaurus rex, a:Edmontosaurus, f:cretaceous
 ibrahim2020 | Ibrahim | 2020 | Tail-propelled aquatic locomotion in a theropod dinosaur | a:Spinosaurus, x:spinosaurus , z:kemkem
-xu2012 | Xu | 2012 | A gigantic feathered dinosaur from the Lower Cretaceous of China | a:Yutyrannus
-brown2017 | Brown | 2017 | An exceptionally preserved three-dimensional armored dinosaur reveals insights into coloration and Cretaceous predator-prey dynamics | a:Borealopelta, x:borealopelta 
-smithwick2017 | Smithwick | 2017 | Countershading and stripes in the theropod dinosaur Sinosauropteryx reveal heterogeneous habitats in the Early Cretaceous Jehol Biota | a:Sinosauropteryx
-vinther2016 | Vinther | 2016 | 3D camouflage in an ornithischian dinosaur | a:Psittacosaurus
+xu2012 | Xu | 2012 | A gigantic feathered dinosaur from the Lower Cretaceous of China | a:Yutyrannus, n:jehol
+brown2017 | Brown | 2017 | An exceptionally preserved three-dimensional armored dinosaur reveals insights into coloration and Cretaceous predator-prey dynamics | a:Borealopelta, x:borealopelta
+smithwick2017 | Smithwick | 2017 | Countershading and stripes in the theropod dinosaur Sinosauropteryx reveal heterogeneous habitats in the Early Cretaceous Jehol Biota | a:Sinosauropteryx, n:jehol
+vinther2016 | Vinther | 2016 | 3D camouflage in an ornithischian dinosaur | a:Psittacosaurus, n:jehol
 li2012 | Li | 2012 | Reconstruction of Microraptor and the evolution of iridescent plumage | a:Microraptor
-hu2005 | Hu | 2005 | Large Mesozoic mammals fed on young dinosaurs | a:Repenomamus
+hu2005 | Hu | 2005 | Large Mesozoic mammals fed on young dinosaurs | a:Repenomamus, n:jehol
 xu2004 | Xu | 2004 | A new troodontid dinosaur from China with avian-like sleeping posture | a:Mei long | 10.1038/nature02898
 ortega2010 | Ortega | 2010 | A bizarre, humped Carcharodontosauria (Theropoda) from the Lower Cretaceous of Spain | a:Concavenator
 lee2014 | Lee | 2014 | Resolving the long-standing enigmas of a giant ornithomimosaur Deinocheirus mirificus | a:Deinocheirus
@@ -104,8 +104,8 @@ sampson2010 | Sampson | 2010 | New horned dinosaurs from Utah provide evidence f
 cau2017 | Cau | 2017 | Synchrotron scanning reveals amphibious ecomorphology in a new clade of bird-like dinosaurs | a:Halszkaraptor
 carr2017 | Carr | 2017 | A new tyrannosaur with evidence for anagenesis and crocodile-like facial sensory system | a:Daspletosaurus
 horner1979 | Horner | 1979 | Nest of juveniles provides evidence of family structure among dinosaurs | a:Maiasaura, x:maiasaura
-norell1995 | Norell | 1995 | A nesting dinosaur | a:Citipati, a:Oviraptor, x:gobi 
-norell1994 | Norell | 1994 | A theropod dinosaur embryo and the affinities of the Flaming Cliffs dinosaur eggs | a:Oviraptor, x:gobi 
+norell1995 | Norell | 1995 | A nesting dinosaur | a:Citipati, a:Oviraptor, x:gobi
+norell1994 | Norell | 1994 | A theropod dinosaur embryo and the affinities of the Flaming Cliffs dinosaur eggs | a:Oviraptor, x:gobi
 peterson2013 | Peterson | 2013 | Cranial pathologies in a specimen of Pachycephalosaurus | a:Pachycephalosaurus
 rogers2003 | Rogers | 2003 | Cannibalism in the Madagascan dinosaur Majungatholus atopus | a:Majungasaurus
 fisher2000 | Fisher | 2000 | Cardiovascular evidence for an intermediate or higher metabolic rate in an ornithischian dinosaur | a:Thescelosaurus
@@ -170,17 +170,17 @@ senut2001 | Senut | 2001 | First hominid from the Miocene (Lukeino Formation, Ke
 haileselassie2001 | Haile-Selassie | 2001 | Late Miocene hominids from the Middle Awash, Ethiopia | h:kadabba
 white2009 | White | 2009 | Ardipithecus ramidus and the paleobiology of early hominids | h:ramidus
 haileselassie2019 | Haile-Selassie | 2019 | A 3.8-million-year-old hominin cranium from Woranso-Mille, Ethiopia | h:anamensis
-johanson1976 | Johanson | 1976 | Plio–Pleistocene hominid discoveries in Hadar, Ethiopia | h:afarensis, x:lucy 
+johanson1976 | Johanson | 1976 | Plio–Pleistocene hominid discoveries in Hadar, Ethiopia | h:afarensis, x:lucy
 leakey1979 | Leakey | 1979 | Pliocene footprints in the Laetolil Beds at Laetoli, northern Tanzania | h:afarensis, x:laetoli, p:pliocene
 alemseged2006 | Alemseged | 2006 | A juvenile early hominin skeleton from Dikika, Ethiopia | h:afarensis
 leakey2001 | Leakey | 2001 | New hominin genus from eastern Africa shows diverse middle Pliocene lineages | h:kenyanthropus
 harmand2015 | Harmand | 2015 | 3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya | h:kenyanthropus, c:oldowan, v:stone
-dart1925 | Dart | 1925 | Australopithecus africanus: The man-ape of South Africa | h:africanus, x:taung 
+dart1925 | Dart | 1925 | Australopithecus africanus: The man-ape of South Africa | h:africanus, x:taung
 berger2006 | Berger | 2006 | Brief communication: Predatory bird damage to the Taung type-skull of Australopithecus africanus Dart 1925 | h:africanus, x:taung, v:hunted
 asfaw1999 | Asfaw | 1999 | Australopithecus garhi: a new species of early hominid from Ethiopia | h:garhi
 deheinzelin1999 | de Heinzelin | 1999 | Environment and behavior of 2.5-million-year-old Bouri hominids | h:garhi
 walker1986 | Walker | 1986 | 2.5-Myr Australopithecus boisei from west of Lake Turkana, Kenya | h:aethiopicus
-leakey1959 | Leakey | 1959 | A new fossil skull from Olduvai | h:boisei, x:zinj 
+leakey1959 | Leakey | 1959 | A new fossil skull from Olduvai | h:boisei, x:zinj
 cerling2011 | Cerling | 2011 | Diet of Paranthropus boisei in the early Pleistocene of East Africa | h:boisei
 madupe2025 | Madupe | 2025 | Enamel proteins reveal biological sex and genetic variability in southern African Paranthropus | h:robustus
 berger2010 | Berger | 2010 | Australopithecus sediba: a new species of Homo-like australopith from South Africa | h:sediba
@@ -195,19 +195,19 @@ bermudez1997 | Bermúdez de Castro | 1997 | A hominid from the Lower Pleistocene
 welker2020 | Welker | 2020 | The dental proteome of Homo antecessor | h:antecessor
 meyer2016 | Meyer | 2016 | Nuclear DNA sequences from the Middle Pleistocene Sima de los Huesos hominins | h:heidelbergensis
 thieme1997 | Thieme | 1997 | Lower Palaeolithic hunting spears from Germany | h:heidelbergensis, v:spears
-berger2015 | Berger | 2015 | Homo naledi, a new species of the genus Homo from the Dinaledi Chamber, South Africa | h:naledi, x:naledi 
+berger2015 | Berger | 2015 | Homo naledi, a new species of the genus Homo from the Dinaledi Chamber, South Africa | h:naledi, x:naledi
 dirks2017 | Dirks | 2017 | The age of Homo naledi and associated sediments in the Rising Star Cave, South Africa | h:naledi
 green2010 | Green | 2010 | A draft sequence of the Neandertal genome | h:neanderthal | 10.1126/science.1188021
 jaubert2016 | Jaubert | 2016 | Early Neanderthal constructions deep in Bruniquel Cave in southwestern France | h:neanderthal, c:neanderthal-life
-reich2010 | Reich | 2010 | Genetic history of an archaic hominin group from Denisova Cave in Siberia | h:denisovan, x:denisova 
+reich2010 | Reich | 2010 | Genetic history of an archaic hominin group from Denisova Cave in Siberia | h:denisovan, x:denisova
 slon2018 | Slon | 2018 | The genome of the offspring of a Neanderthal mother and a Denisovan father | h:denisovan
 chen2019 | Chen | 2019 | A late Middle Pleistocene Denisovan mandible from the Tibetan Plateau | h:denisovan
 huertasanchez2014 | Huerta-Sánchez | 2014 | Altitude adaptation in Tibetans caused by introgression of Denisovan-like DNA | h:denisovan
-brown2004 | Brown | 2004 | A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia | h:floresiensis, x:flores 
+brown2004 | Brown | 2004 | A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia | h:floresiensis, x:flores
 sutikna2016 | Sutikna | 2016 | Revised stratigraphy and chronology for Homo floresiensis at Liang Bua in Indonesia | h:floresiensis, x:flores
 vandenbergh2016 | van den Bergh | 2016 | Homo floresiensis-like fossils from the early Middle Pleistocene of Flores | h:floresiensis
 detroit2019 | Détroit | 2019 | A new species of Homo from the Late Pleistocene of the Philippines | h:luzonensis
-hublin2017 | Hublin | 2017 | New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens | h:sapiens, x:irhoud 
+hublin2017 | Hublin | 2017 | New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens | h:sapiens, x:irhoud
 bennett2021 | Bennett | 2021 | Evidence of humans in North America during the Last Glacial Maximum | h:sapiens, c:monte-verde, x:whitesands, e:quaternary, c:first-steps, p:quaternary
 clarkson2017 | Clarkson | 2017 | Human occupation of northern Australia by 65,000 years ago | h:sapiens, c:first-australians
 plummer2023 | Plummer | 2023 | Expanded geographic distribution and dietary strategies of the earliest Oldowan hominins and Paranthropus | c:oldowan
@@ -263,7 +263,7 @@ wegener1912 | Wegener | 1912 | Die Entstehung der Kontinente | x:wegener, n:meso
 vine1963 | Vine | 1963 | Magnetic anomalies over oceanic ridges | x:seafloor
 ostrom1973 | Ostrom | 1973 | The ancestry of birds | x:deinonychus, a:Deinonychus
 brochu2003 | Brochu | 2003 | Osteology of Tyrannosaurus rex: insights from a nearly complete skeleton and high-resolution computed tomographic analysis of the skull | x:sue, a:Tyrannosaurus rex
-chen1998 | Chen | 1998 | An exceptionally well-preserved theropod dinosaur from the Yixian Formation of China | x:sinosauropteryx, a:Sinosauropteryx
+chen1998 | Chen | 1998 | An exceptionally well-preserved theropod dinosaur from the Yixian Formation of China | x:sinosauropteryx, a:Sinosauropteryx, n:jehol
 zhang2010 | Zhang | 2010 | Fossilized melanosomes and the colour of Cretaceous dinosaurs and birds | x:sinosauropteryx, a:Sinosauropteryx
 schweitzer2005 | Schweitzer | 2005 | Soft-tissue vessels and cellular preservation in Tyrannosaurus rex | x:softtissue, a:Tyrannosaurus rex
 xing2016 | Xing | 2016 | A feathered dinosaur tail with primitive plumage trapped in mid-Cretaceous amber | x:amber
@@ -302,7 +302,7 @@ archer1985 | Archer | 1985 | First Mesozoic mammal from Australia—an early Cre
 # the registry files these two under the authors' given names (Perle Altangerel; Ji Qiang), so the surname column follows the registry
 perle1993 | Altangerel | 1993 | Flightless bird from the Cretaceous of Mongolia | a:Mononykus | 10.1038/362623a0 | Perle
 choiniere2021 | Choiniere | 2021 | Evolution of vision and hearing modalities in theropod dinosaurs | a:Shuvuuia
-ji1998 | Qiang | 1998 | Two feathered dinosaurs from northeastern China | a:Caudipteryx | 10.1038/31635 | Ji
+ji1998 | Qiang | 1998 | Two feathered dinosaurs from northeastern China | a:Caudipteryx, n:jehol | 10.1038/31635 | Ji
 xu2007 | Xu | 2007 | A gigantic bird-like dinosaur from the Late Cretaceous of China | a:Gigantoraptor
 kirkland2005 | Kirkland | 2005 | A primitive therizinosauroid dinosaur from the Early Cretaceous of Utah | a:Falcarius
 novas2009 | Novas | 2009 | A bizarre Cretaceous theropod dinosaur from Patagonia and the evolution of Gondwanan dromaeosaurids | a:Austroraptor
@@ -762,7 +762,7 @@ brink2014 | Brink | 2014 | Hidden dental diversity in the oldest terrestrial ape
 raichlen2010 | Raichlen | 2010 | Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics | p:neogene, x:laetoli
 # ── guardrails: when things first appear (content/eras.json; Evan, 7 Dec 2026: "guardrails and reference tables for each period") ──
 gomez2015 | Gomez | 2015 | Montsechia, an ancient aquatic angiosperm | p:cretaceous
-sun2002 | Sun | 2002 | Archaefructaceae, a new basal angiosperm family | p:cretaceous
+sun2002 | Sun | 2002 | Archaefructaceae, a new basal angiosperm family | p:cretaceous, n:jehol
 harley2006 | Harley | 2006 | A summary of fossil records for Arecaceae | p:cretaceous
 rauhut2018 | Rauhut | 2018 | The oldest Archaeopteryx (Theropoda: Avialiae): a new specimen from the Kimmeridgian/Tithonian boundary of Schamhaupten, Bavaria | p:jurassic
 # ── guardrails: when things disappear (content/eras.json `last`; the plates' "Gone") ──
@@ -1105,7 +1105,7 @@ currie2010 | Currie | 2010 | On gregarious behavior in Albertosaurus | a:Alberto
 loewen2013 | Loewen | 2013 | Tyrant Dinosaur Evolution Tracks the Rise and Fall of Late Cretaceous Oceans | a:Lythronax | 10.1371/journal.pone.0079420
 lu2014 | Lü | 2014 | A new clade of Asian Late Cretaceous long-snouted tyrannosaurids | a:Qianzhousaurus | 10.1038/ncomms4788
 foster2021 | Foster | 2021 | The cranial anatomy of the long-snouted tyrannosaurid dinosaur Qianzhousaurus sinensis from the Upper Cretaceous of China | a:Qianzhousaurus | 10.1080/02724634.2021.1999251
-amiot2011 | Amiot | 2011 | Oxygen isotopes of East Asian dinosaurs reveal exceptionally cold Early Cretaceous climates | a:Yutyrannus | 10.1073/pnas.1011369108
+amiot2011 | Amiot | 2011 | Oxygen isotopes of East Asian dinosaurs reveal exceptionally cold Early Cretaceous climates | a:Yutyrannus, n:jehol | 10.1073/pnas.1011369108
 lu2015 | Lü | 2015 | A large, short-armed, winged dromaeosaurid (Dinosauria: Theropoda) from the Early Cretaceous of China and its implications for feather evolution | a:Dakotaraptor, a:Velociraptor | 10.1038/srep11775
 persons2016 | Persons IV | 2016 | An approach to scoring cursorial limb proportions in carnivorous dinosaurs and an attempt to account for allometry | a:Deinonychus | 10.1038/srep19828
 senter2012 | Senter | 2012 | New Dromaeosaurids (Dinosauria: Theropoda) from the Lower Cretaceous of Utah, and the Evolution of the Dromaeosaurid Tail | a:Utahraptor | 10.1371/journal.pone.0036790
@@ -1280,3 +1280,21 @@ currie2020 | Currie | 2020 | Cranial Anatomy of New Specimens of Saurornitholest
 gao1998 | Gao | 1998 | New choristoderes (Reptilia: Diapsida) from the Upper Cretaceous and Palaeocene, Alberta and Saskatchewan, Canada, and phylogenetic relationships of Choristodera | n:dinopark
 evans2007 | Evans | 2007 | Anatomy and relationships of Lambeosaurus magnicristatus, a crested hadrosaurid dinosaur (Ornithischia) from the Dinosaur Park Formation, Alberta | n:dinopark
 brown2021c | Brown | 2021 | High-resolution (centimetre-scale) GPS/GIS-based 3D mapping and spatial analysis of in situ fossils in two horned-dinosaur bonebeds in the Dinosaur Park Formation (Upper Cretaceous) at Dinosaur Provincial Park, Alberta, Canada | n:dinopark
+maclennan2024 | MacLennan | 2024 | Extremely rapid, yet noncatastrophic, preservation of the flattened-feathered and 3D dinosaurs of the Early Cretaceous of China | n:jehol | 10.1073/pnas.2322875121
+emerywetherell2025 | Emery-Wetherell | 2025 | Burrow collapse is not the only explanation for rapid, noncatastrophic preservation of 3D dinosaurs | n:jehol | 10.1073/pnas.2423019122
+zhang2021 | Zhang | 2021 | High-Altitude and Cold Habitat for the Early Cretaceous Feathered Dinosaurs at Sihetun, Western Liaoning, China | n:jehol | 10.1029/2021gl094370
+zhong2021 | Zhong | 2021 | High-precision geochronological constraints on the duration of ‘Dinosaur Pompeii’ and the Yixian Formation | n:jehol | 10.1093/nsr/nwab063
+zhou2014 | Zhou | 2014 | The Jehol Biota, an Early Cretaceous terrestrial Lagerstätte: new discoveries and implications | n:jehol | 10.1093/nsr/nwu055
+hethke2013 | Hethke | 2013 | Oxygen deficiency in Lake Sihetun; formation of the Lower Cretaceous Liaoning Fossillagerstätte (China) | n:jehol | 10.1144/jgs2012-102
+jiang2012 | Jiang | 2012 | Depositional evolution of the Early Cretaceous Sihetun Lake and implications for regional climatic and volcanic history in western Liaoning, NE China | n:jehol | 10.1016/j.sedgeo.2012.02.007
+han2023 | Han | 2023 | An extraordinary fossil captures the struggle for existence during the Mesozoic | n:jehol, a:Repenomamus | 10.1038/s41598-023-37545-8
+meng2004 | Meng | 2004 | Parental care in an ornithischian dinosaur | n:jehol, a:Psittacosaurus | 10.1038/431145a
+zhao2013 | Zhao | 2013 | Juvenile-only clusters and behaviour of the Early Cretaceous dinosaur Psittacosaurus | n:jehol, a:Psittacosaurus | 10.4202/app.2012.0128
+zhang2010mel | Zhang | 2010 | Fossilized melanosomes and the colour of Cretaceous dinosaurs and birds | n:jehol, a:Sinosauropteryx | 10.1038/nature08740
+chiappe2008 | Chiappe | 2008 | Life history of a basal bird: morphometrics of the Early Cretaceous Confuciusornis | n:jehol, a:Confuciusornis | 10.1098/rsbl.2008.0409
+lan2024 | Lan | 2024 | Taphonomy and Paleoecology of Lycoptera: A Case Study from the Lower Jehol Group in Western Liaoning, Northeastern China | n:jehol | 10.1007/s12583-023-1922-1
+li2022manch | Li | 2021 | The skeletal anatomy of Manchurochelys manchoukuoensis (Pan-Cryptodira: Sinemydidae) from the Lower Cretaceous Yixian Formation | n:jehol | 10.1080/08912963.2021.1934834
+xu1999beip | Xu | 1999 | A therizinosauroid dinosaur with integumentary structures from China | n:jehol | 10.1038/20670
+xu1999sino | Xu | 1999 | A dromaeosaurid dinosaur with a filamentous integument from the Yixian Formation of China | n:jehol, a:Sinornithosaurus | 10.1038/45769
+wang2023hy | Wang | 2023 | A new specimen of the Early Cretaceous long-necked choristodere Hyphalosaurus from Liaoning, China with exceptionally-preserved integument | n:jehol | 10.1016/j.cretres.2022.105451
+buffetaut2006 | Buffetaut | 2006 | A two-headed reptile from the Cretaceous of China | n:jehol | 10.1098/rsbl.2006.0580

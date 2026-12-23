@@ -1,0 +1,251 @@
+{
+ "site": "jehol",
+ "about": "Lake Sihetun as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 125.8,
+ "to": 124.1,
+ "short": "Feather lake",
+ "lead": [
+  {
+   "name": "Psittacosaurus",
+   "did": "Hid in plain sight",
+   "status": "inferred",
+   "refs": [
+    "vinther2016"
+   ],
+   "why": "One fossil keeps its colours: dark above and pale below, like a deer. That hides an animal in the light under trees."
+  },
+  {
+   "name": "Sinosauropteryx",
+   "did": "Wore a striped tail",
+   "status": "documented",
+   "refs": [
+    "zhang2010mel",
+    "smithwick2017"
+   ],
+   "why": "The colour grains in its feathers are kept. They say reddish-brown and white, in rings down the tail."
+  },
+  {
+   "name": "Repenomamus",
+   "did": "Ate young dinosaurs",
+   "status": "documented",
+   "refs": [
+    "hu2005"
+   ],
+   "why": "One was found with the bones of a young Psittacosaurus where its stomach had been."
+  },
+  {
+   "name": "Yutyrannus",
+   "did": "Was big, and had feathers",
+   "status": "documented",
+   "refs": [
+    "xu2012"
+   ],
+   "why": "It weighed over a tonne, and long feathers lie beside its bones."
+  }
+ ],
+ "web": {
+  "title": "The cold lake",
+  "where": "Liaoning, about 125.5 million years ago",
+  "also": {
+   "Plants of the shore": "Cone trees, ferns and other plants in general, not one kind.",
+   "Insects and other small life": "Mayfly young, water insects and tiny shelled animals in general.",
+   "Lizards": "Lizards in general. One lies inside a Sinosauropteryx."
+  },
+  "note": "Three of these lines have a fossil behind them: the lizard, the young Psittacosaurus, and the two found locked together. The rest is worked out from teeth, beaks and living relatives.",
+  "refs": [
+   "hu2005",
+   "han2023",
+   "chen1998",
+   "ji1998",
+   "zhou2014"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants of the shore",
+    "🌿",
+    0
+   ],
+   "ins": [
+    "Insects and other small life",
+    "🐛",
+    1
+   ],
+   "liz": [
+    "Lizards",
+    "🦎",
+    2
+   ],
+   "fis": [
+    "Lycoptera",
+    "🐟",
+    1,
+    "Lycoptera"
+   ],
+   "cau": [
+    "Caudipteryx",
+    "🪶",
+    2,
+    "Caudipteryx"
+   ],
+   "psi": [
+    "Psittacosaurus",
+    "🦕",
+    1,
+    "Psittacosaurus"
+   ],
+   "bei": [
+    "Beipiaosaurus",
+    "🪶",
+    1,
+    "Beipiaosaurus"
+   ],
+   "bir": [
+    "Confuciusornis",
+    "🐦",
+    2,
+    "Confuciusornis"
+   ],
+   "tur": [
+    "Manchurochelys",
+    "🐢",
+    2,
+    "Manchurochelys"
+   ],
+   "hyp": [
+    "Hyphalosaurus",
+    "🦎",
+    2,
+    "Hyphalosaurus"
+   ],
+   "sin": [
+    "Sinosauropteryx",
+    "🪶",
+    3,
+    "Sinosauropteryx"
+   ],
+   "sno": [
+    "Sinornithosaurus",
+    "🪶",
+    3,
+    "Sinornithosaurus"
+   ],
+   "rep": [
+    "Repenomamus",
+    "🦡",
+    3,
+    "Repenomamus"
+   ],
+   "yut": [
+    "Yutyrannus",
+    "🦖",
+    3,
+    "Yutyrannus"
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "psi",
+    "likely",
+    "It had a beak for cropping and teeth for cutting plants."
+   ],
+   [
+    "pla",
+    "bei",
+    "likely",
+    "Its leaf-shaped teeth suit plants."
+   ],
+   [
+    "pla",
+    "cau",
+    "likely",
+    "It swallowed small stones to grind its food, as plant-eating birds do."
+   ],
+   [
+    "pla",
+    "bir",
+    "likely",
+    "It had a beak and no teeth. What it ate here is not known."
+   ],
+   [
+    "ins",
+    "fis",
+    "likely",
+    "Small fish like this pick tiny animals out of the water."
+   ],
+   [
+    "ins",
+    "tur",
+    "likely",
+    "Pond turtles eat all sorts of small animals."
+   ],
+   [
+    "ins",
+    "liz",
+    "likely",
+    "Most small lizards eat insects."
+   ],
+   [
+    "fis",
+    "hyp",
+    "likely",
+    "A long neck and small sharp teeth suit catching small fish."
+   ],
+   [
+    "liz",
+    "sin",
+    "proof",
+    "A lizard lies inside one of the first ones found."
+   ],
+   [
+    "psi",
+    "rep",
+    "proof",
+    "One had the bones of a young one in its stomach. Another was found biting a bigger one."
+   ],
+   [
+    "liz",
+    "sno",
+    "likely",
+    "It was small, quick and sharp-toothed."
+   ],
+   [
+    "psi",
+    "yut",
+    "likely",
+    "It was the biggest hunter known here. No meal has been found."
+   ],
+   [
+    "cau",
+    "sno",
+    "likely",
+    "Small enough for it to catch. No meal has been found."
+   ]
+  ]
+ },
+ "say": "This was a cold lake in China, 125 million years ago. Snow lay on the volcanoes. Dinosaurs came down to drink, and they had feathers. When some died, mud as fine as flour closed over them, and it kept every feather. That is how we know.",
+ "rests": [
+  "pages",
+  "cold",
+  "feathers-warm",
+  "locked",
+  "together"
+ ],
+ "tie": {
+  "say": "The birds outside your window are cousins of the dinosaurs of this lake.",
+  "how": "Living birds come from small feathered dinosaurs. The feathers kept in this lake’s stone are some of the best proof.",
+  "status": "documented",
+  "refs": [
+   "zhou2014",
+   "ji1998"
+  ]
+ },
+ "heads": {
+  "land": "On the shore",
+  "water": "In the lake"
+ },
+ "ground": {
+  "from": "pages",
+  "say": "This ground was the floor of a lake, where fine mud and ash sank and pressed flat."
+ }
+}

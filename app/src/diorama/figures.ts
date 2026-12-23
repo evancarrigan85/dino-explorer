@@ -165,6 +165,7 @@ Object.assign(PLANS, {
   pelican: bird({ tone: '#d9d2c2', tip: '#35322f', face: '#ece6d8', beakC: '#dba04a', pouch: true, beak: 0.16, neck: 0.05, head: 0.03, broad: 1.25, slots: 3, tail: 0.07, body: 1.35, glide: 0.6 }),
   booby: bird({ tone: '#e4dfd0', tip: '#3d3230', face: '#efe9da', nape: '#e4dfd0', beakC: '#c9a05a', beak: 0.07, broad: 0.86, tail: 0.13, tailW: 0.2, body: 1.05, glide: 0.62 }),
   tern: bird({ tone: '#d5d6d2', tip: '#4a4c54', face: '#35333a', beakC: '#c9a24a', beak: 0.075, broad: 0.72, tail: 0.12, tailW: 0.24, legs: 0.05, glide: 0.35 }),
+  plumes: bird({ tone: '#5b6470', tip: '#23262e', face: '#3a3f4a', nape: '#8a8f98', beakC: '#2e2a28', beak: 0.05, broad: 1.02, tail: 0.44, tailW: 0.05, slots: 2, body: 1.2, head: 0.034, glide: 0.35 }),
   hummer: bird({ tone: '#3f7f6a', tip: '#2a3b3e', face: '#2f6a5c', beakC: '#2b2622', beak: 0.2, broad: 0.8, tail: 0.18, tailW: 0.3, body: 1.7, head: 0.05, glide: 0 }),
   bat: ptero({ wing: 'bat', tone: '#7a5c4a', tip: '#3c2b26', neck: 0.03, head: 0.045, beak: 0.012, beakC: '#5a4238', crest: 0, body: 1.5, glide: 0.1 }),
   insect: ptero({ wing: 'insect', tone: '#c9b487', tip: '#5a3a24', neck: 0.02, head: 0.02, body: 0.9, glide: 0 }),

@@ -1465,12 +1465,13 @@
 "Zhang",
 "et al."
 ],
-"targets": [
-"a:Yutyrannus"
-],
-"title_expected": "A gigantic feathered dinosaur from the Lower Cretaceous of China",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Yutyrannus",
+"n:jehol"
+],
+"first": "",
+"title_expected": "A gigantic feathered dinosaur from the Lower Cretaceous of China"
 },
 "brown2017": {
 "doi": "10.1016/j.cub.2017.06.071",
@@ -1502,12 +1503,13 @@
 "Cuthill",
 "et al."
 ],
-"targets": [
-"a:Sinosauropteryx"
-],
-"title_expected": "Countershading and stripes in the theropod dinosaur Sinosauropteryx reveal heterogeneous habitats in the Early Cretaceous Jehol Biota",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Sinosauropteryx",
+"n:jehol"
+],
+"first": "",
+"title_expected": "Countershading and stripes in the theropod dinosaur Sinosauropteryx reveal heterogeneous habitats in the Early Cretaceous Jehol Biota"
 },
 "vinther2016": {
 "doi": "10.1016/j.cub.2016.06.065",
@@ -1520,12 +1522,13 @@
 "Lautenschlager",
 "et al."
 ],
-"targets": [
-"a:Psittacosaurus"
-],
-"title_expected": "3D camouflage in an ornithischian dinosaur",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Psittacosaurus",
+"n:jehol"
+],
+"first": "",
+"title_expected": "3D camouflage in an ornithischian dinosaur"
 },
 "li2012": {
 "doi": "10.1126/science.1213780",
@@ -1556,12 +1559,13 @@
 "Wang",
 "et al."
 ],
-"targets": [
-"a:Repenomamus"
-],
-"title_expected": "Large Mesozoic mammals fed on young dinosaurs",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Repenomamus",
+"n:jehol"
+],
+"first": "",
+"title_expected": "Large Mesozoic mammals fed on young dinosaurs"
 },
 "ortega2010": {
 "doi": "10.1038/nature09181",
@@ -4626,13 +4630,14 @@
 "Dong",
 "Zhen"
 ],
+"type": "journal-article",
 "targets": [
 "x:sinosauropteryx",
-"a:Sinosauropteryx"
+"a:Sinosauropteryx",
+"n:jehol"
 ],
-"title_expected": "An exceptionally well-preserved theropod dinosaur from the Yixian Formation of China",
-"type": "journal-article",
-"first": ""
+"first": "",
+"title_expected": "An exceptionally well-preserved theropod dinosaur from the Yixian Formation of China"
 },
 "zhang2010": {
 "doi": "10.1038/nature08740",
@@ -5385,10 +5390,11 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Caudipteryx"
+"a:Caudipteryx",
+"n:jehol"
 ],
-"title_expected": "Two feathered dinosaurs from northeastern China",
-"first": "Ji"
+"first": "Ji",
+"title_expected": "Two feathered dinosaurs from northeastern China"
 },
 "suarez2017": {
 "doi": "10.1371/journal.pone.0179262",
@@ -12798,7 +12804,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"p:cretaceous"
+"p:cretaceous",
+"n:jehol"
 ],
 "first": "",
 "title_expected": "Archaefructaceae, a new basal angiosperm family"
@@ -18638,7 +18645,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Yutyrannus"
+"a:Yutyrannus",
+"n:jehol"
 ],
 "first": "",
 "title_expected": "Oxygen isotopes of East Asian dinosaurs reveal exceptionally cold Early Cretaceous climates"
@@ -21653,5 +21661,320 @@
 ],
 "first": "",
 "title_expected": "High-resolution (centimetre-scale) GPS/GIS-based 3D mapping and spatial analysis of in situ fossils in two horned-dinosaur bonebeds in the Dinosaur Park Formation (Upper Cretaceous) at Dinosaur Provincial Park, Alberta, Canada"
+},
+"maclennan2024": {
+"doi": "10.1073/pnas.2322875121",
+"title": "Extremely rapid, yet noncatastrophic, preservation of the flattened-feathered and 3D dinosaurs of the Early Cretaceous of China",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2024,
+"authors": [
+"MacLennan",
+"Sha",
+"Olsen",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "Extremely rapid, yet noncatastrophic, preservation of the flattened-feathered and 3D dinosaurs of the Early Cretaceous of China"
+},
+"emerywetherell2025": {
+"doi": "10.1073/pnas.2423019122",
+"title": "Burrow collapse is not the only explanation for rapid, noncatastrophic preservation of 3D dinosaurs",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2025,
+"authors": [
+"Emery-Wetherell"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "Burrow collapse is not the only explanation for rapid, noncatastrophic preservation of 3D dinosaurs"
+},
+"zhang2021": {
+"doi": "10.1029/2021gl094370",
+"title": "High‐Altitude and Cold Habitat for the Early Cretaceous Feathered Dinosaurs at Sihetun, Western Liaoning, China",
+"journal": "Geophysical Research Letters",
+"year": 2021,
+"authors": [
+"Zhang",
+"Yin",
+"Wang"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "High-Altitude and Cold Habitat for the Early Cretaceous Feathered Dinosaurs at Sihetun, Western Liaoning, China"
+},
+"zhong2021": {
+"doi": "10.1093/nsr/nwab063",
+"title": "High-precision geochronological constraints on the duration of ‘Dinosaur Pompeii’ and the Yixian Formation",
+"journal": "National Science Review",
+"year": 2021,
+"authors": [
+"Zhong",
+"Huyskens",
+"Yin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "High-precision geochronological constraints on the duration of ‘Dinosaur Pompeii’ and the Yixian Formation"
+},
+"zhou2014": {
+"doi": "10.1093/nsr/nwu055",
+"title": "The Jehol Biota, an Early Cretaceous terrestrial Lagerstätte: new discoveries and implications",
+"journal": "National Science Review",
+"year": 2014,
+"authors": [
+"Zhou"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "The Jehol Biota, an Early Cretaceous terrestrial Lagerstätte: new discoveries and implications"
+},
+"hethke2013": {
+"doi": "10.1144/jgs2012-102",
+"title": "Oxygen deficiency in Lake Sihetun; formation of the Lower Cretaceous Liaoning Fossillagerstätte (China)",
+"journal": "Journal of the Geological Society",
+"year": 2013,
+"authors": [
+"Hethke",
+"Fürsich",
+"Jiang",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "Oxygen deficiency in Lake Sihetun; formation of the Lower Cretaceous Liaoning Fossillagerstätte (China)"
+},
+"jiang2012": {
+"doi": "10.1016/j.sedgeo.2012.02.007",
+"title": "Depositional evolution of the Early Cretaceous Sihetun Lake and implications for regional climatic and volcanic history in western Liaoning, NE China",
+"journal": "Sedimentary Geology",
+"year": 2012,
+"authors": [
+"Jiang",
+"Fürsich",
+"Hethke"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "Depositional evolution of the Early Cretaceous Sihetun Lake and implications for regional climatic and volcanic history in western Liaoning, NE China"
+},
+"han2023": {
+"doi": "10.1038/s41598-023-37545-8",
+"title": "An extraordinary fossil captures the struggle for existence during the Mesozoic",
+"journal": "Scientific Reports",
+"year": 2023,
+"authors": [
+"Han",
+"Mallon",
+"Lussier",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol",
+"a:Repenomamus"
+],
+"first": "",
+"title_expected": "An extraordinary fossil captures the struggle for existence during the Mesozoic"
+},
+"meng2004": {
+"doi": "10.1038/431145a",
+"title": "Parental care in an ornithischian dinosaur",
+"journal": "Nature",
+"year": 2004,
+"authors": [
+"Meng",
+"Liu",
+"Varricchio",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol",
+"a:Psittacosaurus"
+],
+"first": "",
+"title_expected": "Parental care in an ornithischian dinosaur"
+},
+"zhao2013": {
+"doi": "10.4202/app.2012.0128",
+"title": "Juvenile-only clusters and behaviour of the Early Cretaceous dinosaur Psittacosaurus",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2013,
+"authors": [
+"Zhao"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol",
+"a:Psittacosaurus"
+],
+"first": "",
+"title_expected": "Juvenile-only clusters and behaviour of the Early Cretaceous dinosaur Psittacosaurus"
+},
+"zhang2010mel": {
+"doi": "10.1038/nature08740",
+"title": "Fossilized melanosomes and the colour of Cretaceous dinosaurs and birds",
+"journal": "Nature",
+"year": 2010,
+"authors": [
+"Zhang",
+"Kearns",
+"Orr",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol",
+"a:Sinosauropteryx"
+],
+"first": "",
+"title_expected": "Fossilized melanosomes and the colour of Cretaceous dinosaurs and birds"
+},
+"chiappe2008": {
+"doi": "10.1098/rsbl.2008.0409",
+"title": "Life history of a basal bird: morphometrics of the Early Cretaceous Confuciusornis",
+"journal": "Biology Letters",
+"year": 2008,
+"authors": [
+"Chiappe",
+"Marugán-Lobón",
+"Ji",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol",
+"a:Confuciusornis"
+],
+"first": "",
+"title_expected": "Life history of a basal bird: morphometrics of the Early Cretaceous Confuciusornis"
+},
+"lan2024": {
+"doi": "10.1007/s12583-023-1922-1",
+"title": "Taphonomy and Paleoecology of Lycoptera: A Case Study from the Lower Jehol Group in Western Liaoning, Northeastern China",
+"journal": "Journal of Earth Science",
+"year": 2024,
+"authors": [
+"Lan",
+"Cao",
+"Zhang"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "Taphonomy and Paleoecology of Lycoptera: A Case Study from the Lower Jehol Group in Western Liaoning, Northeastern China"
+},
+"li2022manch": {
+"doi": "10.1080/08912963.2021.1934834",
+"title": "The skeletal anatomy of Manchurochelys manchoukuoensis ( Pan- Cryptodira: Sinemydidae ) from the Lower Cretaceous Yixian Formation",
+"journal": "Historical Biology",
+"year": 2022,
+"authors": [
+"Li",
+"Zhou",
+"Rabi"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "The skeletal anatomy of Manchurochelys manchoukuoensis (Pan-Cryptodira: Sinemydidae) from the Lower Cretaceous Yixian Formation"
+},
+"xu1999beip": {
+"doi": "10.1038/20670",
+"title": "A therizinosauroid dinosaur with integumentary structures from China",
+"journal": "Nature",
+"year": 1999,
+"authors": [
+"Xu",
+"Tang",
+"Wang"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "A therizinosauroid dinosaur with integumentary structures from China"
+},
+"xu1999sino": {
+"doi": "10.1038/45769",
+"title": "A dromaeosaurid dinosaur with a filamentous integument from the Yixian Formation of China",
+"journal": "Nature",
+"year": 1999,
+"authors": [
+"Xu",
+"Wang",
+"Wu"
+],
+"type": "journal-article",
+"targets": [
+"n:jehol",
+"a:Sinornithosaurus"
+],
+"first": "",
+"title_expected": "A dromaeosaurid dinosaur with a filamentous integument from the Yixian Formation of China"
+},
+"wang2023hy": {
+"doi": "10.1016/j.cretres.2022.105451",
+"title": "A new specimen of the Early Cretaceous long-necked choristodere Hyphalosaurus from Liaoning, China with exceptionally-preserved integument",
+"journal": "Cretaceous Research",
+"year": 2023,
+"authors": [
+"Wang",
+"Xing",
+"Niu",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "A new specimen of the Early Cretaceous long-necked choristodere Hyphalosaurus from Liaoning, China with exceptionally-preserved integument"
+},
+"buffetaut2006": {
+"doi": "10.1098/rsbl.2006.0580",
+"title": "A two-headed reptile from the Cretaceous of China",
+"journal": "Biology Letters",
+"year": 2007,
+"authors": [
+"Buffetaut",
+"Li",
+"Tong",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:jehol"
+],
+"first": "",
+"title_expected": "A two-headed reptile from the Cretaceous of China"
 }
 }
