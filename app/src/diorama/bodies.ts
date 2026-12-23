@@ -1,6 +1,8 @@
 // The animals of a scene in the round (creatures/body). behave.ts decides what each does and where it goes; here each is given its own mover, which turns that path
 // into steps, and all are painted together before the picture is put together.
 import { drawnAs } from '../creatures';
+import type { Sheet } from '../creatures/draw';
+import { beat } from './flight';
 import { swumAs } from '../creatures/swimmers';
 import { swimOf } from '../creatures/body/swim';
 import { Mover } from '../creatures/body/mover';
@@ -8,7 +10,7 @@ import { paled } from '../creatures/carcass';
 import { BODIES } from '../creatures/body/plans';
 import type { Now } from '../creatures/body/pose';
 import { canPaint, paintAll, type Ask, type Spot } from '../creatures/body/paint';
-import type { Fig } from './figures';
+import type { Fig, Plan } from './figures';
 import { hash, pose, type Pose, type Walk } from './scene';
 export const FLAT = 0.75, RISE = 0.8;   // how much of the ground's depth and of a height the eye sees
 interface Kept { m: Mover; t: number; h: number; rot: number; doing: string; since: number; bite: number; toss: number }
@@ -16,6 +18,9 @@ const KEPT = new WeakMap<Walk, Kept>(), wrap = (a: number) => Math.atan2(Math.si
 export const inTheRound = (name: string) => { const s = drawnAs(name); return !!s && s.id in BODIES; };
 /** one that swims, or that lies out of the water on its belly, and has a body for it */
 export const swimsHere = (w: Walk) => { if (w.c.zone === 'air' || inTheRound(w.c.name)) return false; const s = swumAs(w.c.name); return !!s && !!swimOf(s); };
+const WINGED = new Map<string, Sheet | null>();
+/** the sheet one that flies is made from: the look of its kind (figures.ts), in its own colour if the scene gives one. An insect has no bones, and stays drawn */
+export function flown(w: Walk, plan?: Plan): Sheet | null { if (w.c.zone !== 'air' || !plan?.fly) return null; let q = WINGED.get(w.c.name); if (q === undefined) { const L = plan.fly, tone = w.c.tone || L.tone; WINGED.set(w.c.name, q = L.wing === 'insect' ? null : { id: 'f-' + w.c.name.toLowerCase().replace(/[^a-z]+/g, '-'), plan: 'fly', len: w.c.len_m, hip: 0, skull: 0.2, coat: L.wing === 'feather' ? 'feathers' : 'fuzz', tone, belly: L.belly || '#e6dcc6', mark: tone, face: L.face || tone, plate: L.beakC || '#d9a441', eye: '#d9a441', pattern: 'dapple', fly: L } as Sheet); } return q; }
 const BITE = 1.5, TOSS = 1.3;
 function step(w: Walk, p: Pose, t: number, rot: number, b: (typeof BODIES)[string], fresh: boolean): Kept { let k = KEPT.get(w); const c = Math.cos(rot), s = Math.sin(rot), x = p.x * c + p.y * s, z = (p.x * s - p.y * c) / FLAT, a = p.h - rot, to = Math.atan2(-Math.sin(a) / FLAT, Math.cos(a));
   if (!k || fresh) { k = { m: new Mover(b, w.c.len_m, w.i * 7 + w.k), t, h: to, rot, doing: '', since: t, bite: -9, toss: -9 }; k.m.phase = p.phase; KEPT.set(w, k); k.m.to(x, z, to, 0, to); return k; }
@@ -27,7 +32,7 @@ function moment(p: Pose, k: Kept, t: number, seed: number, still: boolean): Now 
 export interface Lying { name: string; S: number; x: number; y: number; dir: 1 | -1; old: number; fall: number; h?: number; sun: [number, number]; spot?: Spot | null }
 export interface Solid { p: Spot; tint?: string }
 /** paint every animal that has a body, and tell its figure where the picture is. `now`: wait for any not sculpted yet (a still picture must be whole) */
-export function solids(figs: { w: Walk; p: Pose; f: Fig }[], t: number, rot: number, v: { w: number; h: number; dpr: number }, now: boolean, still = false, lying: Lying[] = []): boolean { const L = figs.filter(a => a.w.c.zone !== 'air' && !a.p.dead && inTheRound(a.w.c.name)); const D = lying.filter(d => inTheRound(d.name)), X = figs.filter(a => a.f.len * a.f.ppm >= 12 && swimsHere(a.w)); TOLD.asked = L.length + D.length + X.length; TOLD.round = 0; TOLD.swim = X.length; if (!L.length && !D.length && !X.length || !canPaint()) return true;
+export function solids(figs: { w: Walk; p: Pose; f: Fig; plan?: Plan }[], t: number, rot: number, v: { w: number; h: number; dpr: number }, now: boolean, still = false, lying: Lying[] = []): boolean { const L = figs.filter(a => a.w.c.zone !== 'air' && !a.p.dead && inTheRound(a.w.c.name)); const D = lying.filter(d => inTheRound(d.name)), X = figs.filter(a => a.f.len * a.f.ppm >= 12 && swimsHere(a.w)), A = figs.filter(a => a.f.len * a.f.ppm >= 14 && flown(a.w, a.plan)); TOLD.asked = L.length + D.length + X.length + A.length; TOLD.fly = A.length; TOLD.round = 0; TOLD.swim = X.length; if (!L.length && !D.length && !X.length && !A.length || !canPaint()) return true;
   // (one that has just come into the picture, or a clock that has jumped: its last two seconds are walked again, so the picture is the same however it was reached)
   const old = L.filter(a => { const k = KEPT.get(a.w); return !k || t < k.t || t - k.t > 0.6 || k.rot !== rot; }); if (old.length) { const G = old.map(a => BODIES[drawnAs(a.w.c.name)!.id]); for (let i = 0; i <= 24; i++) { const u = Math.max(0, t - 2.4 + i * 0.1); old.forEach((a, j) => step(a.w, pose(a.w, u), u, rot, G[j], i === 0)); } }
   const asks: Ask[] = L.map(a => { const s = drawnAs(a.w.c.name)!, k = step(a.w, a.p, t, rot, BODIES[s.id], false), S = a.f.len * a.f.ppm, hip = BODIES[s.id].hind.at[1]; return { s, N: moment(a.p, k, t, hash(a.w.i, a.w.k, 5) * 40, still), V: { h: k.h, up: RISE, flat: FLAT, sun: [a.f.sun[0], a.f.sun[1] / FLAT] }, S, sink: cl(a.f.ford || 0, 0, 1.2) * hip * 0.42, hurt: a.p.hurt, view: [-a.f.sx, -a.f.sy, v.w - a.f.sx, v.h - a.f.sy] }; });
@@ -35,9 +40,12 @@ export function solids(figs: { w: Walk; p: Pose; f: Fig }[], t: number, rot: num
   // (what swims, in the water or lying out on the sand: seen from above like the rest, the water's colour over it by how far down it is, bent into its turns)
   for (const a of X) { const s = swumAs(a.w.c.name)!, w = a.w, f = a.f, S = f.len * f.ppm, h = wrap(a.p.h - rot), dry = !f.wet && w.c.zone !== 'water', turn = still || dry ? 0 : wrap(pose(w, t + 0.4).h - pose(w, t - 0.4).h) / 0.8, deep = f.deep || 0; f.swum = dry ? 'dry' : 'wet';
     asks.push({ s, N: { t, still, seed: hash(w.i, w.k, 5) * 40, go: dry ? 0 : Math.max(0.35, Math.min(1, a.p.gait || 0.6)), phase: dry ? 0.1 + 0.1 * Math.sin(w.k * 3) : a.p.phase * 0.8 + w.k * 0.37, gape: (a.p.gape || 0) * 0.6, lag: cl(-turn * 0.6, -0.8, 0.8), lean: cl(-turn * 0.3, -0.35, 0.35) }, V: { h: Math.atan2(-Math.sin(h) / FLAT, Math.cos(h)), up: RISE, flat: FLAT, sun: [f.sun[0], f.sun[1] / FLAT] }, S, mist: dry ? undefined : ['#1d5a78', f.top ? 0.04 : 0.08 + 0.55 * deep], lit: S < 190 ? 0.62 : 0.8, ink: S < 24 ? 0.6 : 1, view: [-f.sx, -f.sy, v.w - f.sx, v.h - f.sy] }); }
-  let whole = true; paintAll(asks, now, Math.min(2, v.dpr || 1)).forEach((q, i) => { if (q) { if (i < L.length) L[i].f.solid = q; else if (i < L.length + D.length) D[i - L.length].spot = q; else X[i - L.length - D.length].f.solid = q; TOLD.round++; } else whole = false; }); return whole; }
+  // (what flies: its wings go by the same beat as before (flight.ts), and it leans into its turns)
+  for (const a of A) { const w = a.w, f = a.f, S = f.len * f.ppm, L2 = a.plan!.fly!, h = wrap(a.p.h - rot), turn = wrap(pose(w, t + 0.4).h - pose(w, t - 0.4).h) / 0.8; f.swum = 'air';
+    asks.push({ s: flown(w, a.plan)!, N: { t: still ? 0 : t, still, go: 0.5, phase: t * 0.2 + w.k, seed: f.seed, wing: beat(L2, t, f.seed, f.len), lean: cl(-turn * 1.3, -0.6, 0.6) }, V: { h: Math.atan2(-Math.sin(h) / FLAT, Math.cos(h)), up: RISE, flat: FLAT, sun: [f.sun[0], f.sun[1] / FLAT] }, S, lit: S < 190 ? 0.62 : 0.82, ink: S < 24 ? 0.6 : 1 }); }
+  let whole = true; paintAll(asks, now, Math.min(2, v.dpr || 1)).forEach((q, i) => { if (q) { if (i < L.length) L[i].f.solid = q; else if (i < L.length + D.length) D[i - L.length].spot = q; else if (i < L.length + D.length + X.length) X[i - L.length - D.length].f.solid = q; else A[i - L.length - D.length - X.length].f.solid = q; TOLD.round++; } else whole = false; }); return whole; }
 /** for app/scripts/check.cjs: of the animals in the last picture that have a body, how many were painted in the round */
-export const TOLD = { asked: 0, round: 0, swim: 0 };
+export const TOLD = { asked: 0, round: 0, swim: 0, fly: 0 };
 export function solidShade(f: Fig) { solidShadeOf(f.c, f.solid!, f.sx, f.sy, f.ford ? 0.2 : 0.42); }
 export function solidShadeOf(c: CanvasRenderingContext2D, q: Spot, sx: number, sy: number, dark = 0.42) { const [x, y, w, h, X, Y, W, H] = q.shade; if (!w) return; c.save(); c.globalAlpha = dark; c.drawImage(q.cv, x, y, w, h, sx + X, sy + Y, W, H); c.restore(); }
 export function solidBody(f: Fig) { const q = f.solid!, [x, y, w, h, X, Y, W, H] = q.body; if (!w) return; const c = f.c, S = f.len * f.ppm; c.drawImage(q.cv, x, y, w, h, f.sx + X, f.sy + Y, W, H);

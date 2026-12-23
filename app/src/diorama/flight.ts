@@ -16,11 +16,12 @@ const TAU = Math.PI * 2, hash = (a: number, b: number) => { const s = Math.sin(a
 const mix = (a: string, b: string, u: number) => { const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), m = (s: number) => Math.round((p >> s & 255) + ((q >> s & 255) - (p >> s & 255)) * u); return 'rgb(' + m(16) + ',' + m(8) + ',' + m(0) + ')'; };
 const INK = '#1b1712';
 
+/** the beat: small wings beat fast, great ones slowly; it beats for a while, then glides. How far the arm and the hand are raised, and how far the hand is folded */
+export function beat(L: FlyLook, t: number, seed: number, span: number): [arm: number, hand: number, fold: number] { const rate = L.wing === 'insect' ? 9 : Math.min(7, 2.3 / Math.sqrt(Math.max(0.05, span))), on = Math.max(0, Math.min(1, (Math.sin(t * 0.37 + seed * 1.7) - (2 * (L.glide ?? 0.5) - 1)) * 2.4)), ph = t * rate * TAU * 0.5 + seed;
+  return [0.13 * (1 - on) + on * (0.12 + 0.62 * Math.sin(ph)), 0.2 * (1 - on) + on * (0.1 + 0.8 * Math.sin(ph - 0.85)), on * 0.16 * Math.max(0, Math.cos(ph))]; }
 export function flier(c: C, L: FlyLook, x: number, y: number, S: number, h: number, t: number, seed: number, span: number, sun: number[], dark?: string) {
   const fx = Math.cos(h), fy = -Math.sin(h), lx = -Math.sin(h), ly = -Math.cos(h), small = S < 26;
-  // the beat: small wings beat fast, great ones slowly; it beats for a while, then glides
-  const rate = L.wing === 'insect' ? 9 : Math.min(7, 2.3 / Math.sqrt(Math.max(0.05, span))), on = Math.max(0, Math.min(1, (Math.sin(t * 0.37 + seed * 1.7) - (2 * (L.glide ?? 0.5) - 1)) * 2.4)), ph = t * rate * TAU * 0.5 + seed;
-  const arm = 0.13 * (1 - on) + on * (0.12 + 0.62 * Math.sin(ph)), hand = 0.2 * (1 - on) + on * (0.1 + 0.8 * Math.sin(ph - 0.85)), fold = on * 0.16 * Math.max(0, Math.cos(ph));
+  const [arm, hand, fold] = beat(L, t, seed, span);
   const at = (u: number, v: number, s: number): P2 => { const a = Math.min(v, 0.19), b = Math.max(0, v - 0.19), V = a * Math.cos(arm) + b * Math.cos(hand) * (1 - fold), up = a * Math.sin(arm) + b * Math.sin(hand), U = u - b * fold * 0.9; return [x + S * (U * fx + V * s * lx), y + S * (U * fy + V * s * ly - up * 0.6)]; };
   const mid = (u: number, v = 0): P2 => [x + S * (u * fx + v * lx), y + S * (u * fy + v * ly)];
   const trace = (P: P2[], close = true) => { c.beginPath(); P.forEach((p, i) => { if (!i) c.moveTo(p[0], p[1]); else { const q = P[(i + 1) % P.length]; if (i === P.length - 1) c.lineTo(p[0], p[1]); else c.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); } }); if (close) c.closePath(); };

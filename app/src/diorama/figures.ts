@@ -348,7 +348,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' }   // (body: a snake’s line on the screen, its head first)
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' | 'air' }   // (body: a snake’s line on the screen, its head first)
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -369,6 +369,7 @@ export function shadow(p: Plan, f: Fig) {
   if (p.form === 'millipede') { const c = f.c, Q = crawl(f), S = f.len * f.ppm; c.strokeStyle = 'rgba(14,12,26,.34)'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, S * 0.27); c.beginPath(); Q.forEach(([x, y], i) => { const X = x + f.sun[0] * S * 0.05, Y = y + f.sun[1] * S * 0.05 + 1; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); return; }
   if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
   if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
+  if (f.solid && f.swum === 'air') { solidShadeOf(f.c, f.solid, f.sx + f.sun[0] * (f.alt || 0) * f.ppm, f.sy + f.sun[1] * (f.alt || 0) * f.ppm, 0.26); return; }
   if (f.solid && f.swum) { if (f.swum === 'dry') solidShade(f); return; }
   if (p.kind === 'swim' || p.kind === 'snake' || (f.croc && f.len * f.ppm > 12)) return;   // (a snake and a crocodile bring their own)
   if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
@@ -552,6 +553,7 @@ export function figure(p: Plan, f: Fig) {
   if (p.form === 'millipede') { millipede(p, f); return; }
   if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
   if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
+  if (f.solid && f.swum === 'air') { solidBody({ ...f, sy: f.sy - (f.alt || 0) * f.ppm * UP }); return; }
   if (f.solid) { if (f.swum === 'wet') { const k = f.len * f.ppm * (0.05 + 0.07 * (1 - (f.deep || 0))) * (f.top ? 0.3 : 0.6); solidShadeOf(f.c, f.solid, f.sx + k * 0.8, f.sy + k, (f.top ? 0.3 : 0.24) * (1 - 0.75 * (f.deep || 0))); } solidBody(f); if (f.top && f.swum === 'wet') { const { pts, S } = place(p, f); wake(f, pts, S); } return; }
   if (f.cut) { cutout(p, f); return; }
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;

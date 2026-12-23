@@ -10,6 +10,7 @@ export interface Look { t: number; still?: boolean; go?: number; phase?: number;
   feed?: number; high?: boolean; alert?: number; flick?: number; lie?: number; brace?: number; run?: number; gape?: number; dead?: number; hurt?: number; nose?: number }   // (hurt: it favours one hind leg, and shows a scratch; nose: its head held out to sniff another)
     // (what it is busy with, 0 to 1: its mouth at the ground, or at the leaves if `high`; its head up and still; how far through a swish of the tail; lying down; standing its ground; how near a run its stride is)
 export interface Sheet {
+  fly?: import('../diorama/flight').FlyLook;                    // what flies: its wings, beak and crest (body/fly.ts)
   id: string; plan: string; len: number;                       // metres, nose to tail
   hip: number;                                                 // hip height, share of the length
   skull: number; deep?: number;                                // skull length (share of the length); its depth (share of the skull)
