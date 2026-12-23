@@ -1076,7 +1076,10 @@ Every sheet with legs becomes a solid animal: `generate.ts` turns its measuremen
 makes one skin of them in a worker, `pose.ts` bends it, `mover.ts` turns a path into steps, and `paint.ts` paints all the animals of a picture, and their shadows, on
 one shared WebGL sheet. A foot that is down stays on its spot of ground. A leg reaching forward leans its ankle back, one left behind lifts its heel, and nobody steps
 further than its legs reach. Without WebGL the flat drawings are used. A dead animal is the same body rolled onto its side (`fallen` in `pose.ts`), with the opened flank and ribs drawn over it (`carcass.ts`). Still flat: what swims, flies or slides, and the pictures on cards and in the scene row.
-Check: `node app/scripts/bodies.mjs` (all 150, without a browser, 20 seconds) and the block `bodies`. `CHECK_DIST=<folder> node app/scripts/check.cjs …` checks another build.
+The swimmers of the two seas seen from the side (Khouribga, Pisco) are in the round too: `body/swim.ts` turns the same sheets (whale, swimmer, fish, shark, sea turtle) into rings round a backbone of 13 joints, fins and a jaw.
+Fish, sharks and mosasaurs wave from side to side, whales up and down, turtles and plesiosaurs row. The backbone is laid out in steps of one length, so a hard turn bends it and does not stretch it. `side.ts` paints a frame’s swimmers together, with the water’s colour over the far and deep ones (`mist`), ripples of light (`glint`) and an inked edge (`ink`).
+How finely an animal is cut goes by its size on the screen (`DETAIL` in `paint.ts`): about one triangle to four pixels. Shadows use the plain cut. More than that is not seen and made every land scene draw two to five times slower without a graphics chip (the `diorama` check counts frames).
+Check: `node app/scripts/bodies.mjs` (all that walk and swim, without a browser, 15 seconds) and the block `bodies`. `CHECK_DIST=<folder> node app/scripts/check.cjs …` checks another build.
 
 **Something to do when they stop** (`busy` in `behave.ts`; 23 Dec 2026; Evan: “the creatures need more animation”). A standing animal's stop is cut into spells of five to
 eight seconds, one thing in each: graze (only those the food web feeds on plants, `grazes`, written by `export-content.mjs`), look round, sniff, shake, swish, call, or lie

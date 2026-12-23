@@ -18,7 +18,7 @@ const FORM: Record<string, Form> = {
   seal: { body: [[0.5, 0.012, -0.014], [0.475, 0.036, -0.028], [0.43, 0.056, -0.034], [0.36, 0.06, -0.044], [0.27, 0.078, -0.074], [0.14, 0.106, -0.1], [-0.02, 0.106, -0.1], [-0.18, 0.074, -0.07], [-0.3, 0.04, -0.036], [-0.36, 0.024, -0.022]], hinge: [0.42, -0.02], jaw: [[0.41, -0.018], [0.45, -0.014], [0.492, -0.012], [0.488, -0.03], [0.44, -0.042], [0.4, -0.042]], lip: [[0.496, -0.006], [0.47, -0.016], [0.43, -0.012]], eye: [0.446, 0.022], flip: [0.2, -0.06, 0.13, 0.05, -2.3], fluke: 0.16 },
   // a great shark of the megalodon's kind: only its teeth and some backbones are known, so this is a long, plain, heavy shark and no copy of a living one
   shark: { body: [[0.5, 0.006, -0.006], [0.475, 0.03, -0.02], [0.41, 0.054, -0.034], [0.32, 0.072, -0.056], [0.2, 0.086, -0.074], [0.06, 0.09, -0.076], [-0.08, 0.076, -0.062], [-0.22, 0.048, -0.04], [-0.34, 0.024, -0.02], [-0.41, 0.015, -0.013]], hinge: [0.345, -0.036], jaw: [[0.29, -0.046], [0.35, -0.034], [0.42, -0.026], [0.466, -0.018], [0.474, -0.026], [0.44, -0.044], [0.37, -0.058], [0.28, -0.064]], lip: [[0.47, -0.02], [0.42, -0.027], [0.37, -0.038], [0.332, -0.056]], eye: [0.418, 0.012], fin: [0.05, 0.088, 0.13, 0.62], flip: [0.23, -0.05, 0.17, 0.066, -2.42], fluke: 0.155 } };
-const formOf = (s: Sheet) => FORM[s.head || 'dolphin'];
+export const formOf = (s: Sheet) => FORM[s.head || 'dolphin'];
 
 export function whale(c: C, s: Sheet, x0: number, y0: number, S: number, L: Look) {
   const F = formOf(s), shark = s.head === 'shark', seal = s.head === 'seal', side = shark || seal, seed = seedOf(s.id), I = idle(seed, L), go = L.go ?? 0, ph = (L.phase ?? 0) * 6.2832, ink = Math.max(0.7, S * 0.0042), dab = Math.max(1.2, S * 0.011), K = s.girth ?? 1;
