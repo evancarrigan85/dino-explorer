@@ -424,7 +424,7 @@
  "acts": [
   {
    "at": 0,
-   "say": "Morning, when the Sahara was green. Suchomimus is at the river.",
+   "say": "Morning. Suchomimus stands by the river.",
    "sun": 0.95,
    "wind": 0.25,
    "from": "fisher"
@@ -438,7 +438,7 @@
   },
   {
    "at": 26,
-   "say": "Ouranosaurus come down to drink, the young ones close by.",
+   "say": "Ouranosaurus come to drink, young ones too.",
    "sun": 1,
    "wind": 0.2,
    "from": "herds"
@@ -452,7 +452,7 @@
    "from": "super-croc"
   },
   {
-   "at": 57.4,
+   "at": 58,
    "say": "Sarcosuchus bursts out!",
    "sun": 0.9,
    "wind": 0.3,
@@ -725,7 +725,7 @@
       0
      ],
      [
-      58.2,
+      57.95,
       3.6,
       2.1,
       "start",
@@ -805,7 +805,7 @@
       -0.35
      ],
      [
-      58.32,
+      58.07,
       9.6,
       2.4,
       "start",
@@ -885,7 +885,7 @@
       0.3
      ],
      [
-      58.44,
+      58.19,
       15.4,
       3.6,
       "start",
@@ -965,7 +965,7 @@
       0.5
      ],
      [
-      58.55,
+      58.3,
       8.4,
       8.2,
       "start",
@@ -1045,7 +1045,7 @@
       2.6
      ],
      [
-      58.28,
+      58.03,
       6.7,
       2.4,
       "start",
@@ -1125,7 +1125,7 @@
       -0.2
      ],
      [
-      58.38,
+      58.13,
       12.6,
       3.2,
       "start",
@@ -1205,7 +1205,7 @@
       0.4
      ],
      [
-      58.52,
+      58.27,
       18.5,
       8.4,
       "start",
@@ -1388,14 +1388,15 @@
      ],
      [
       101.6,
-      6.2,
-      2.9,
-      "drink"
+      3.4,
+      2.3,
+      "drink",
+      1.05
      ],
      [
       120.6,
-      6.2,
-      2.9
+      3.4,
+      2.3
      ],
      [
       133,
@@ -1532,14 +1533,15 @@
      ],
      [
       100.8,
-      11.4,
-      2.7,
-      "drink"
+      8.2,
+      2.05,
+      "drink",
+      -0.8
      ],
      [
       119.8,
-      11.4,
-      2.7
+      8.2,
+      2.05
      ],
      [
       134,

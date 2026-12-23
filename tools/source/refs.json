@@ -1665,12 +1665,13 @@
 "Tanaka",
 "et al."
 ],
-"targets": [
-"a:Gorgosaurus"
-],
-"title_expected": "Exceptionally preserved stomach contents of a young tyrannosaurid reveal an ontogenetic dietary shift in an iconic extinct predator",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Gorgosaurus",
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Exceptionally preserved stomach contents of a young tyrannosaurid reveal an ontogenetic dietary shift in an iconic extinct predator"
 },
 "sampson2010": {
 "doi": "10.1371/journal.pone.0012292",
@@ -19045,7 +19046,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Euoplocephalus"
+"a:Euoplocephalus",
+"n:dinopark"
 ],
 "first": "",
 "title_expected": "Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA"
@@ -19511,7 +19513,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"x:behaviours"
+"x:behaviours",
+"n:dinopark"
 ],
 "first": "",
 "title_expected": "Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada"
@@ -21345,5 +21348,144 @@
 ],
 "first": "",
 "title_expected": "Crocodylian Head Width Allometry and Phylogenetic Prediction of Body Size in Extinct Crocodyliforms"
+},
+"holmes2020": {
+"doi": "10.1016/j.cretres.2019.104308",
+"title": "Morphological variation and asymmetrical development in the skull of Styracosaurus albertensis",
+"journal": "Cretaceous Research",
+"year": 2020,
+"authors": [
+"Holmes",
+"Persons",
+"Rupal",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark",
+"a:Styracosaurus"
+],
+"first": "",
+"title_expected": "Morphological variation and asymmetrical development in the skull of Styracosaurus albertensis"
+},
+"hone2019": {
+"doi": "10.1080/02724634.2019.1649681",
+"title": "Cryodrakon boreas, gen. et sp. nov., a Late Cretaceous Canadian azhdarchid pterosaur",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2019,
+"authors": [
+"Hone",
+"Habib",
+"Therrien"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Cryodrakon boreas, gen. et sp. nov., a Late Cretaceous Canadian azhdarchid pterosaur"
+},
+"funston2020": {
+"doi": "10.18435/vamp29362",
+"title": "Caenagnathids of the Dinosaur Park Formation (Campanian) of Alberta, Canada: anatomy, osteohistology, taxonomy, and evolution",
+"journal": "Vertebrate Anatomy Morphology Palaeontology",
+"year": 2020,
+"authors": [
+"Funston"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Caenagnathids of the Dinosaur Park Formation (Campanian) of Alberta, Canada: anatomy, osteohistology, taxonomy, and evolution"
+},
+"voris2022": {
+"doi": "10.1080/02724634.2021.2041651",
+"title": "Two exceptionally preserved juvenile specimens of Gorgosaurus libratus (Tyrannosauridae, Albertosaurinae) provide new insight into the timing of ontogenetic changes in tyrannosaurids",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2021,
+"authors": [
+"Voris",
+"Zelenitsky",
+"Therrien",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Two exceptionally preserved juvenile specimens of Gorgosaurus libratus (Tyrannosauridae, Albertosaurinae) provide new insight into the timing of ontogenetic changes in tyrannosaurids"
+},
+"eberth2023": {
+"doi": "10.1139/cjes-2023-0037",
+"title": "Calibrating geologic strata, dinosaurs, and other fossils at Dinosaur Provincial Park (Alberta, Canada) using a new CA-ID-TIMS U–Pb geochronology",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2023,
+"authors": [
+"Eberth",
+"Evans",
+"Ramezani",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Calibrating geologic strata, dinosaurs, and other fossils at Dinosaur Provincial Park (Alberta, Canada) using a new CA-ID-TIMS U–Pb geochronology"
+},
+"bell2025": {
+"doi": "10.1371/journal.pone.0324913",
+"title": "A ceratopsid-dominated tracksite from the Dinosaur Park Formation (Campanian) at Dinosaur Provincial Park, Alberta, Canada",
+"journal": "PLOS One",
+"year": 2025,
+"authors": [
+"Bell",
+"Pickles",
+"Ashby",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "A ceratopsid-dominated tracksite from the Dinosaur Park Formation (Campanian) at Dinosaur Provincial Park, Alberta, Canada"
+},
+"evans2009": {
+"doi": "10.1002/ar.20984",
+"title": "Endocranial Anatomy of Lambeosaurine Hadrosaurids (Dinosauria: Ornithischia): A Sensorineural Perspective on Cranial Crest Function",
+"journal": "The Anatomical Record",
+"year": 2009,
+"authors": [
+"Evans",
+"Ridgely",
+"Witmer"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Endocranial Anatomy of Lambeosaurine Hadrosaurids (Dinosauria: Ornithischia): A Sensorineural Perspective on Cranial Crest Function"
+},
+"hone2018b": {
+"doi": "10.7717/peerj.5748",
+"title": "Bite marks on the frill of a juvenile Centrosaurus from the Late Cretaceous Dinosaur Provincial Park Formation, Alberta, Canada",
+"journal": "PeerJ",
+"year": 2018,
+"authors": [
+"Hone",
+"Tanke",
+"Brown"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Bite marks on the frill of a juvenile Centrosaurus from the Late Cretaceous Dinosaur Provincial Park Formation, Alberta, Canada"
 }
 }

@@ -98,7 +98,7 @@ lee2014 | Lee | 2014 | Resolving the long-standing enigmas of a giant ornithomim
 sereno2007 | Sereno | 2007 | Structural extremes in a Cretaceous dinosaur | a:Nigersaurus, n:gadoufaoua
 lacovara2014 | Lacovara | 2014 | A gigantic, exceptionally complete titanosaurian sauropod dinosaur from southern Patagonia, Argentina | a:Dreadnoughtus
 carballido2017 | Carballido | 2017 | A new giant titanosaur sheds light on body mass evolution among sauropod dinosaurs | a:Patagotitan, n:patagotitan
-therrien2023 | Therrien | 2023 | Exceptionally preserved stomach contents of a young tyrannosaurid reveal an ontogenetic dietary shift in an iconic extinct predator | a:Gorgosaurus
+therrien2023 | Therrien | 2023 | Exceptionally preserved stomach contents of a young tyrannosaurid reveal an ontogenetic dietary shift in an iconic extinct predator | a:Gorgosaurus, n:dinopark
 arbour2017 | Arbour | 2017 | A new ankylosaurine dinosaur from the Judith River Formation of Montana, USA, based on an exceptional skeleton with soft tissue preservation | a:Zuul | 10.1098/rsos.161086
 sampson2010 | Sampson | 2010 | New horned dinosaurs from Utah provide evidence for intracontinental dinosaur endemism | a:Kosmoceratops
 cau2017 | Cau | 2017 | Synchrotron scanning reveals amphibious ecomorphology in a new clade of bird-like dinosaurs | a:Halszkaraptor
@@ -1129,7 +1129,7 @@ charig1986 | Charig | 1986 | Baryonyx, a remarkable new theropod dinosaur | a:Ba
 schade2020 | Schade | 2020 | Neuroanatomy of the spinosaurid Irritator challengeri (Dinosauria: Theropoda) indicates potential adaptations for piscivory | a:Irritator | 10.1038/s41598-020-66261-w
 carpenter2004 | Carpenter | 2004 | Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America | a:Ankylosaurus | 10.1139/e04-043
 arbour2022 | Arbour | 2022 | Palaeopathological evidence for intraspecific combat in ankylosaurid dinosaurs | a:Zuul | 10.1098/rsbl.2022.0404
-arbour2013 | Arbour | 2013 | Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA | a:Euoplocephalus | 10.1371/journal.pone.0062421
+arbour2013 | Arbour | 2013 | Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA | a:Euoplocephalus, n:dinopark | 10.1371/journal.pone.0062421
 carpenter1990 | Carpenter | 1990 | Ankylosaur systematics: example using Panoplosaurus and Edmontonia (Ankylosauria: Nodosauridae) | a:Edmontonia | 10.1017/cbo9780511608377.024
 carpenter1984 | Carpenter | 1984 | Skeletal reconstruction and life restoration of Sauropelta (Ankylosauria: Nodosauridae) from the Cretaceous of North America | a:Sauropelta | 10.1139/e84-154
 horner2006 | Horner | 2006 | Major cranial changes during Triceratops ontogeny | a:Triceratops | 10.1098/rspb.2006.3643
@@ -1156,7 +1156,7 @@ plotnikov2015 | Plotnikov | 2015 | New data on trunk morphology in the woolly ma
 workman2011 | Workman | 2011 | Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius) | a:Woolly Mammoth | 10.1016/j.quascirev.2010.08.020
 vanbijlert2021 | van Bijlert | 2021 | Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency | a:Tyrannosaurus rex | 10.1098/rsos.201441
 williams2009 | Williams | 2009 | Quantitative analysis of dental microwear in hadrosaurid dinosaurs, and the implications for hypotheses of jaw mechanics and feeding | x:behaviours | 10.1073/pnas.0812631106
-mallon2013 | Mallon | 2013 | Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada | x:behaviours | 10.1186/1472-6785-13-14
+mallon2013 | Mallon | 2013 | Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada | x:behaviours, n:dinopark | 10.1186/1472-6785-13-14
 matherne2018 | Matherne | 2018 | Mammals repel mosquitoes with their tails | x:behaviours
 favreau2010 | Favreau | 2010 | Interactions among social monitoring, anti-predator vigilance and group size in eastern grey kangaroos | x:behaviours | 10.1098/rspb.2009.2337
 zelenitsky2008 | Zelenitsky | 2008 | Olfactory acuity in theropods: palaeobiological and evolutionary implications | x:behaviours | 10.1098/rspb.2008.1075
@@ -1262,3 +1262,11 @@ sereno2009 | Sereno | 2009 | Cretaceous Crocodyliforms from the Sahara | n:gadou
 bertozzo2017 | Bertozzo | 2017 | The Venice specimen of Ouranosaurus nigeriensis (Dinosauria, Ornithopoda) | n:gadoufaoua, a:Ouranosaurus | 10.7717/peerj.3403
 blanco2014 | Blanco | 2014 | The death roll of giant fossil crocodyliforms allometric and skull strength analysis | n:gadoufaoua, a:Sarcosuchus
 obrien2019 | O’Brien | 2019 | Crocodylian Head Width Allometry and Phylogenetic Prediction of Body Size in Extinct Crocodyliforms | n:gadoufaoua, a:Sarcosuchus
+holmes2020 | Holmes | 2020 | Morphological variation and asymmetrical development in the skull of Styracosaurus albertensis | n:dinopark, a:Styracosaurus
+hone2019 | Hone | 2019 | Cryodrakon boreas, gen. et sp. nov., a Late Cretaceous Canadian azhdarchid pterosaur | n:dinopark
+funston2020 | Funston | 2020 | Caenagnathids of the Dinosaur Park Formation (Campanian) of Alberta, Canada: anatomy, osteohistology, taxonomy, and evolution | n:dinopark
+voris2022 | Voris | 2022 | Two exceptionally preserved juvenile specimens of Gorgosaurus libratus (Tyrannosauridae, Albertosaurinae) provide new insight into the timing of ontogenetic changes in tyrannosaurids | n:dinopark
+eberth2023 | Eberth | 2023 | Calibrating geologic strata, dinosaurs, and other fossils at Dinosaur Provincial Park (Alberta, Canada) using a new CA-ID-TIMS U–Pb geochronology | n:dinopark
+bell2025 | Bell | 2025 | A ceratopsid-dominated tracksite from the Dinosaur Park Formation (Campanian) at Dinosaur Provincial Park, Alberta, Canada | n:dinopark
+evans2009 | Evans | 2009 | Endocranial Anatomy of Lambeosaurine Hadrosaurids (Dinosauria: Ornithischia): A Sensorineural Perspective on Cranial Crest Function | n:dinopark
+hone2018b | Hone | 2018 | Bite marks on the frill of a juvenile Centrosaurus from the Late Cretaceous Dinosaur Provincial Park Formation, Alberta, Canada | n:dinopark
