@@ -14,7 +14,7 @@
 // kinds (a fish, a floating crocodile relative, a gliding pterosaur), not portraits, and an outline not yet loaded is drawn that way
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
-import { solidBody, solidShade } from './bodies';
+import { solidBody, solidShade, solidShadeOf } from './bodies';
 import { croc } from './crocs';
 import { drawnAs, drawAt, reach, strideOf } from '../creatures';
 import { hash } from './scene';
@@ -348,7 +348,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot }   // (body: a snake’s line on the screen, its head first)
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' }   // (body: a snake’s line on the screen, its head first)
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -369,6 +369,7 @@ export function shadow(p: Plan, f: Fig) {
   if (p.form === 'millipede') { const c = f.c, Q = crawl(f), S = f.len * f.ppm; c.strokeStyle = 'rgba(14,12,26,.34)'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, S * 0.27); c.beginPath(); Q.forEach(([x, y], i) => { const X = x + f.sun[0] * S * 0.05, Y = y + f.sun[1] * S * 0.05 + 1; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); return; }
   if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
   if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
+  if (f.solid && f.swum) { if (f.swum === 'dry') solidShade(f); return; }
   if (p.kind === 'swim' || p.kind === 'snake' || (f.croc && f.len * f.ppm > 12)) return;   // (a snake and a crocodile bring their own)
   if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
     const c = f.c, S = f.len * f.ppm, a = -f.h, q = 0.5 + 0.5 * Math.sin(f.phase * 1.3 + f.seed); c.fillStyle = 'rgba(120,176,196,' + (0.16 + 0.06 * q).toFixed(3) + ')';
@@ -435,6 +436,11 @@ function snake(p: Plan, f: Fig) {
   if (S > 70) for (const s of [1, -1]) { c.strokeStyle = mixTo(tone, '#000000', 0.66); c.lineWidth = Math.max(1, hw * 0.24); c.beginPath(); c.moveTo(hw * 0.95 * up, hw * 0.6 * s); c.lineTo(-hw * 1.2, hw * 0.72 * s); c.stroke(); const x = hw * 0.95 * up, y = s * hw * 0.52; c.fillStyle = '#efbf45'; c.beginPath(); c.arc(x, y, Math.max(1, hw * 0.21), 0, 6.2832); c.fill(); c.fillStyle = '#14100e'; c.beginPath(); c.arc(x, y, Math.max(0.6, hw * 0.1), 0, 6.2832); c.fill(); }
   c.restore();
 }
+/** the water about one that swims at the top */
+function wake(f: Fig, pts: number[][], S: number) { const c = f.c, seed = f.seed, at = (u: number) => { const a = lerpAt(pts, u - 0.02), b = lerpAt(pts, u + 0.02), m = lerpAt(pts, u), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [m[0], m[1], m[2], (b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+  // at the top: water breaking where the back comes through it, in patches, and a wake that spreads and thins behind
+    c.strokeStyle = '#eef8f4'; c.lineCap = 'round'; const N = Math.min(150, Math.round(50 + S * 0.5)); for (const w of [0, 1, 2]) { c.lineWidth = [3.4, 2, 1.1][w] * Math.min(1, 0.5 + S / 300); c.globalAlpha = [0.2, 0.45, 0.85][w]; c.beginPath(); for (let i = 0; i < N; i++) { const q = (hash(i, w, 341) + f.t * 0.07) % 1, u = 0.4 - q * 1.35, s = i % 2 ? 1 : -1; if (vn(u * 9 + f.t * 0.3, s * 3 + 7, seed + 347) < 0.34 + 0.2 * q + (w === 2 ? 0.08 : 0)) continue;
+        const [x, y, ww, dx, dy] = at(Math.max(-0.49, u)), past = Math.max(0, -0.49 - u), o = ww * (0.86 + 0.3 * hash(i, w, 343)) + S * (0.1 * Math.max(0, 0.15 - u) ** 1.2 + 0.03 * q * (hash(i, w, 344) - 0.4)), l = S * (0.008 + 0.022 * hash(i, w, 345)) * Math.sin(Math.PI * Math.min(1, q * 1.05)), X = x - dy * s * o - dx * past * S, Y = y + dx * s * o - dy * past * S, k = 0.35 * s + 0.5 * (hash(i, w, 346) - 0.5), a = dx * Math.cos(k) + dy * Math.sin(k), b = dy * Math.cos(k) - dx * Math.sin(k); c.moveTo(X - a * l, Y - b * l); c.lineTo(X + a * l, Y + b * l); } c.stroke(); } c.globalAlpha = 1; }
 // A swimmer seen from above, painted as a solid thing: its back is a rounded body laid in short strokes, each lit by the way the body turns there to the
 // sun; a dark back that pales to the flanks; its own markings; fins with a lit leading edge. The deeper it swims (`deep`, 0 to 1), the more the water's
 // own colour lies over it. One that is at the top leaves a wake.
@@ -481,9 +487,7 @@ function swimmer(p: Plan, f: Fig, pts: number[][], S: number) { const c = f.c, F
   // (small and dark, on the sides of the head, where they are; they had been two yellow rings on top, and every animal looked like a toy: a judge, 22 Dec 2026)
   const er = Math.max(0.7, Math.min(S * 0.0075, ew * 0.17)), ea = Math.atan2(hy, hx); if (S > 46 && (F.coat !== 'rings' && F.coat !== 'scales' || F.long)) for (const s of [1, -1]) { const x = ex - hy * s * ew * 0.8, y = ey + hx * s * ew * 0.8; c.fillStyle = '#0e0d10'; c.beginPath(); c.ellipse(x, y, er * 1.5, er * 0.95, ea, 0, 6.2832); c.fill(); if (S > 150) { c.fillStyle = mixTo('#cfd8d2', WATER, 0.6 * deep); c.beginPath(); c.arc(x + SUN[0] * er * 0.45, y + SUN[1] * er * 0.45, er * 0.3, 0, 6.2832); c.fill(); } }
   if (deep > 0.02) { c.globalAlpha = 0.3 * deep; hull(c, pts.map(q => [q[0], q[1], q[2] + 1.5])); c.fillStyle = WATER; c.fill(); c.globalAlpha = 1; }
-  if (f.top) { // at the top: water breaking where the back comes through it, in patches, and a wake that spreads and thins behind
-    c.strokeStyle = '#eef8f4'; c.lineCap = 'round'; const N = Math.min(150, Math.round(50 + S * 0.5)); for (const w of [0, 1, 2]) { c.lineWidth = [3.4, 2, 1.1][w] * Math.min(1, 0.5 + S / 300); c.globalAlpha = [0.2, 0.45, 0.85][w]; c.beginPath(); for (let i = 0; i < N; i++) { const q = (hash(i, w, 341) + f.t * 0.07) % 1, u = 0.4 - q * 1.35, s = i % 2 ? 1 : -1; if (vn(u * 9 + f.t * 0.3, s * 3 + 7, seed + 347) < 0.34 + 0.2 * q + (w === 2 ? 0.08 : 0)) continue;
-        const [x, y, ww, dx, dy] = at(Math.max(-0.49, u)), past = Math.max(0, -0.49 - u), o = ww * (0.86 + 0.3 * hash(i, w, 343)) + S * (0.1 * Math.max(0, 0.15 - u) ** 1.2 + 0.03 * q * (hash(i, w, 344) - 0.4)), l = S * (0.008 + 0.022 * hash(i, w, 345)) * Math.sin(Math.PI * Math.min(1, q * 1.05)), X = x - dy * s * o - dx * past * S, Y = y + dx * s * o - dy * past * S, k = 0.35 * s + 0.5 * (hash(i, w, 346) - 0.5), a = dx * Math.cos(k) + dy * Math.sin(k), b = dy * Math.cos(k) - dx * Math.sin(k); c.moveTo(X - a * l, Y - b * l); c.lineTo(X + a * l, Y + b * l); } c.stroke(); } c.globalAlpha = 1; } }
+  if (f.top) wake(f, pts, S); }
 // A fish or a shrimp-like animal seen from above through clear water: its shadow on the bottom, its fins sculling, a dark back that pales to the
 // flanks, plates over the head of an armoured one, scales down the back of the others, and two eyes.
 function fishBody(p: Plan, f: Fig, pts: number[][], S: number) { const c = f.c, F = p.fish!, tone = f.tone || p.tone, n = pts.length, dirAt = (u: number): [number[], number, number] => { const a = lerpAt(pts, u - 0.03), b = lerpAt(pts, u + 0.03), m = lerpAt(pts, u), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [m, (b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
@@ -548,7 +552,7 @@ export function figure(p: Plan, f: Fig) {
   if (p.form === 'millipede') { millipede(p, f); return; }
   if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
   if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
-  if (f.solid) { solidBody(f); return; }
+  if (f.solid) { if (f.swum === 'wet') { const k = f.len * f.ppm * (0.05 + 0.07 * (1 - (f.deep || 0))) * (f.top ? 0.3 : 0.6); solidShadeOf(f.c, f.solid, f.sx + k * 0.8, f.sy + k, (f.top ? 0.3 : 0.24) * (1 - 0.75 * (f.deep || 0))); } solidBody(f); if (f.top && f.swum === 'wet') { const { pts, S } = place(p, f); wake(f, pts, S); } return; }
   if (f.cut) { cutout(p, f); return; }
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;
   c.lineJoin = 'round'; c.lineCap = 'round';
