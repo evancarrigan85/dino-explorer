@@ -32,7 +32,7 @@ const DT = 0.1, SNAP = 100, TAU = Math.PI * 2;
 const turnTo = (a: number, b: number, most: number) => { const d = ((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI; return a + Math.max(-most, Math.min(most, d)); };
 const off = (a: number, b: number) => Math.abs(((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI);
 // the least distance between two straight walks (a standing animal's is a point)
-const segPt = (ax: number, ay: number, bx: number, by: number, x: number, y: number) => { const vx = bx - ax, vy = by - ay, u = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1))); return Math.hypot(ax + vx * u - x, ay + vy * u - y); };
+const segPt = (ax: number, ay: number, bx: number, by: number, x: number, y: number) => { const vx = bx - ax, vy = by - ay, u = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1))); const dx = ax + vx * u - x, dy = ay + vy * u - y; return Math.sqrt(dx * dx + dy * dy); };
 const cross = (a: number[], b: number[]) => { const s = (p: number, q: number, r: number, t: number, x: number, y: number) => (r - p) * (y - q) - (t - q) * (x - p);
   return s(a[0], a[1], a[2], a[3], b[0], b[1]) * s(a[0], a[1], a[2], a[3], b[2], b[3]) < 0 && s(b[0], b[1], b[2], b[3], a[0], a[1]) * s(b[0], b[1], b[2], b[3], a[2], a[3]) < 0; };
 const apart = (a: number[], b: number[]) => cross(a, b) ? 0 : Math.min(segPt(a[0], a[1], a[2], a[3], b[0], b[1]), segPt(a[0], a[1], a[2], a[3], b[2], b[3]), segPt(b[0], b[1], b[2], b[3], a[0], a[1]), segPt(b[0], b[1], b[2], b[3], a[2], a[3]));
