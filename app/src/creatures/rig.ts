@@ -10,7 +10,7 @@ type C = CanvasRenderingContext2D;
 export interface Leg { at: Pt; mid: Pt; low: Pt; ball: Pt; w: [number, number, number, number, number]; foot: 'bird' | 'pad' | 'hoof' | 'paw' | 'claws'; toe: number }   // the hip or shoulder joint, the knee or elbow, the ankle or wrist, the ball of the foot (standing); half-widths: top, knee, calf, ankle, foot
 export interface Rig {
   spine: [number, number, number, number][]; tail: number; neck: number;   // tail tip to skull: x, y, how far the back and the belly lie from it; where the tail ends and the neck begins (which node)
-  hind: Leg; fore?: Leg; arm?: { at: Pt; l: number; w: number; fingers: number; wing?: number };
+  hind: Leg; fore?: Leg; arm?: { at: Pt; l: number; w: number; fingers: number; folds?: boolean; wing?: number };
   K: number; pitch: number; up: Pt[]; lo: Pt[]; hinge: Pt; mouth: Pt[]; eye: Pt; eyeR: number; nose: Pt; noseR?: number;   // the head, in skull lengths from the back of the skull: forward, up
   reach: number; tip: number; lie?: number; chin?: number;                          // how far the neck bends down to feed (radians), how far the whole body tips to help; how deep it sinks when it lies down (1: belly on the ground)
   fur?: number; ear?: { at: Pt; l: number; w: number; a: number }; beak?: Pt[]; frill?: Pt[]; horns?: { at: Pt; a: number; l: number; w: number; bend: number; far?: boolean }[];
