@@ -21487,5 +21487,171 @@
 ],
 "first": "",
 "title_expected": "Bite marks on the frill of a juvenile Centrosaurus from the Late Cretaceous Dinosaur Provincial Park Formation, Alberta, Canada"
+},
+"mayo2023": {
+"doi": "10.1016/j.sedgeo.2023.106499",
+"title": "Paleoenvironmental reconstruction of Late Cretaceous rivers, Dinosaur Park Formation, Alberta, Canada",
+"journal": "Sedimentary Geology",
+"year": 2023,
+"authors": [
+"Mayo",
+"Silva",
+"Durkin"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Paleoenvironmental reconstruction of Late Cretaceous rivers, Dinosaur Park Formation, Alberta, Canada"
+},
+"brown2013b": {
+"doi": "10.1007/s12549-013-0123-y",
+"title": "Did fire play a role in formation of dinosaur-rich deposits? An example from the Late Cretaceous of Canada",
+"journal": "Palaeobiodiversity and Palaeoenvironments",
+"year": 2013,
+"authors": [
+"Brown",
+"Collinson",
+"Scott"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Did fire play a role in formation of dinosaur-rich deposits? An example from the Late Cretaceous of Canada"
+},
+"mueller2025": {
+"doi": "10.1139/cjes-2024-0162",
+"title": "New family of fossil dragonfly (Odonata, Cavilabiata) from the late Cretaceous (Campanian) Dinosaur Park Formation, Alberta, Canada",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2025,
+"authors": [
+"Mueller",
+"Demers-Potvin",
+"Larsson"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "New family of fossil dragonfly (Odonata, Cavilabiata) from the late Cretaceous (Campanian) Dinosaur Park Formation, Alberta, Canada"
+},
+"brinkman2003": {
+"doi": "10.1139/e02-080",
+"title": "A review of nonmarine turtles from the Late Cretaceous of Alberta",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2003,
+"authors": [
+"Brinkman"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "A review of nonmarine turtles from the Late Cretaceous of Alberta"
+},
+"mcgarrity2013": {
+"doi": "10.1111/zoj.12009",
+"title": "Cranial anatomy and variation in Prosaurolophus maximus (Dinosauria: Hadrosauridae)",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2013,
+"authors": [
+"McGarrity",
+"Campione",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Cranial anatomy and variation in Prosaurolophus maximus (Dinosauria: Hadrosauridae)"
+},
+"vanderreest2016": {
+"doi": "10.1016/j.cretres.2015.10.004",
+"title": "A densely feathered ornithomimid (Dinosauria: Theropoda) from the Upper Cretaceous Dinosaur Park Formation, Alberta, Canada",
+"journal": "Cretaceous Research",
+"year": 2016,
+"authors": [
+"van der Reest",
+"Wolfe",
+"Currie"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "A densely feathered ornithomimid (Dinosauria: Theropoda) from the Upper Cretaceous Dinosaur Park Formation, Alberta, Canada"
+},
+"currie2020": {
+"doi": "10.1002/ar.24241",
+"title": "Cranial Anatomy of New Specimens of Saurornitholestes langstoni (Dinosauria, Theropoda, Dromaeosauridae) from the Dinosaur Park Formation (Campanian) of Alberta",
+"journal": "The Anatomical Record",
+"year": 2020,
+"authors": [
+"Currie",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Cranial Anatomy of New Specimens of Saurornitholestes langstoni (Dinosauria, Theropoda, Dromaeosauridae) from the Dinosaur Park Formation (Campanian) of Alberta"
+},
+"gao1998": {
+"doi": "10.1111/j.1096-3642.1998.tb00580.x",
+"title": "New choristoderes (Reptilia: Diapsida) from the Upper Cretaceous and Palaeocene, Alberta and Saskatchewan, Canada, and phylogenetic relationships of Choristodera",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 1998,
+"authors": [
+"GAO",
+"FOX"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "New choristoderes (Reptilia: Diapsida) from the Upper Cretaceous and Palaeocene, Alberta and Saskatchewan, Canada, and phylogenetic relationships of Choristodera"
+},
+"evans2007": {
+"doi": "10.1671/0272-4634(2007)27[373:aarolm]2.0.co;2",
+"title": "Anatomy and Relationships of Lambeosaurus magnicristatus, a crested hadrosaurid dinosaur (Ornithischia) from the Dinosaur Park Formation, Alberta",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2007,
+"authors": [
+"Evans",
+"Reisz"
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "Anatomy and relationships of Lambeosaurus magnicristatus, a crested hadrosaurid dinosaur (Ornithischia) from the Dinosaur Park Formation, Alberta"
+},
+"brown2021c": {
+"doi": "10.1139/cjes-2019-0183",
+"title": "High-resolution (centimetre-scale) GPS/GIS-based 3D mapping and spatial analysis of in situ fossils in two horned-dinosaur bonebeds in the Dinosaur Park Formation (Upper Cretaceous) at Dinosaur Provincial Park, Alberta, Canada",
+"journal": "Canadian Journal of Earth Sciences",
+"year": 2021,
+"authors": [
+"Brown",
+"Herridge-Berry",
+"Chiba",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:dinopark"
+],
+"first": "",
+"title_expected": "High-resolution (centimetre-scale) GPS/GIS-based 3D mapping and spatial analysis of in situ fossils in two horned-dinosaur bonebeds in the Dinosaur Park Formation (Upper Cretaceous) at Dinosaur Provincial Park, Alberta, Canada"
 }
 }

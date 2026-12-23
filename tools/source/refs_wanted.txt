@@ -1270,3 +1270,13 @@ eberth2023 | Eberth | 2023 | Calibrating geologic strata, dinosaurs, and other f
 bell2025 | Bell | 2025 | A ceratopsid-dominated tracksite from the Dinosaur Park Formation (Campanian) at Dinosaur Provincial Park, Alberta, Canada | n:dinopark
 evans2009 | Evans | 2009 | Endocranial Anatomy of Lambeosaurine Hadrosaurids (Dinosauria: Ornithischia): A Sensorineural Perspective on Cranial Crest Function | n:dinopark
 hone2018b | Hone | 2018 | Bite marks on the frill of a juvenile Centrosaurus from the Late Cretaceous Dinosaur Provincial Park Formation, Alberta, Canada | n:dinopark
+mayo2023 | Mayo | 2023 | Paleoenvironmental reconstruction of Late Cretaceous rivers, Dinosaur Park Formation, Alberta, Canada | n:dinopark
+brown2013b | Brown | 2013 | Did fire play a role in formation of dinosaur-rich deposits? An example from the Late Cretaceous of Canada | n:dinopark
+mueller2025 | Mueller | 2025 | New family of fossil dragonfly (Odonata, Cavilabiata) from the late Cretaceous (Campanian) Dinosaur Park Formation, Alberta, Canada | n:dinopark
+brinkman2003 | Brinkman | 2003 | A review of nonmarine turtles from the Late Cretaceous of Alberta | n:dinopark
+mcgarrity2013 | McGarrity | 2013 | Cranial anatomy and variation in Prosaurolophus maximus (Dinosauria: Hadrosauridae) | n:dinopark
+vanderreest2016 | van der Reest | 2016 | A densely feathered ornithomimid (Dinosauria: Theropoda) from the Upper Cretaceous Dinosaur Park Formation, Alberta, Canada | n:dinopark
+currie2020 | Currie | 2020 | Cranial Anatomy of New Specimens of Saurornitholestes langstoni (Dinosauria, Theropoda, Dromaeosauridae) from the Dinosaur Park Formation (Campanian) of Alberta | n:dinopark
+gao1998 | Gao | 1998 | New choristoderes (Reptilia: Diapsida) from the Upper Cretaceous and Palaeocene, Alberta and Saskatchewan, Canada, and phylogenetic relationships of Choristodera | n:dinopark
+evans2007 | Evans | 2007 | Anatomy and relationships of Lambeosaurus magnicristatus, a crested hadrosaurid dinosaur (Ornithischia) from the Dinosaur Park Formation, Alberta | n:dinopark
+brown2021c | Brown | 2021 | High-resolution (centimetre-scale) GPS/GIS-based 3D mapping and spatial analysis of in situ fossils in two horned-dinosaur bonebeds in the Dinosaur Park Formation (Upper Cretaceous) at Dinosaur Provincial Park, Alberta, Canada | n:dinopark

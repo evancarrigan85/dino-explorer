@@ -1,0 +1,293 @@
+{
+ "id": "dinopark",
+ "site": "dinopark",
+ "title": "Dinosaur Provincial Park",
+ "current_as_of": "2026-12-23",
+ "summary": "A river plain in Alberta about 75.5 million years ago, in the upper part of the Dinosaur Park Formation: herds of Styracosaurus and Prosaurolophus, a pair of Gorgosaurus with a young one, and small feathered dinosaurs. The papers were read as abstracts or summaries, not in full.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is dry, bare hills along the Red Deer River in Alberta, Canada.",
+    "status": "documented",
+    "why": "Steep slopes and fast-wearing rock keep bringing new bones to the surface.",
+    "refs": [
+     "bell2025"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 75 and a half million years ago.",
+    "status": "inferred",
+    "why": "Beds of volcanic ash in the park date from about 76.7 to 74.3 million years ago. The rocks with Styracosaurus lie above the middle of that.",
+    "refs": [
+     "eberth2023",
+     "mallon2012"
+    ]
+   },
+   {
+    "id": "then",
+    "says": "Then this place lay nearer the North Pole than it does today.",
+    "status": "inferred",
+    "why": "The atlas carries the site back on its plate with the plate model of Merdith and others (2021). Another model would place it a little differently.",
+    "refs": [
+     "merdith2021"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "rivers",
+    "says": "Rivers wound across a flat plain.",
+    "status": "documented",
+    "why": "The rocks are the beds, sandbars and flood mud of rivers. A 2023 study worked out how those rivers ran.",
+    "refs": [
+     "mayo2023"
+    ],
+    "picture": "one river in smooth loops, a pale sandbar inside the bend"
+   },
+   {
+    "id": "river-size",
+    "says": "How wide this river was is our guess.",
+    "status": "imagined",
+    "why": "The 2023 study works out the size of the rivers, but we could read only its summary, which gives no number.",
+    "refs": [
+     "mayo2023"
+    ],
+    "picture": "about 34 m wide"
+   },
+   {
+    "id": "water-colour",
+    "says": "Brown-green, cloudy water.",
+    "status": "imagined",
+    "why": "No rock records the colour of water. Rivers that carry mud are usually cloudy.",
+    "refs": []
+   },
+   {
+    "id": "fire",
+    "says": "Fires burned here.",
+    "status": "documented",
+    "why": "There is charcoal in the rocks, and more of it in the beds that hold many bones.",
+    "refs": [
+     "brown2013b"
+    ],
+    "picture": "a patch of sooty ground with bare, burnt trunks and green shoots"
+   },
+   {
+    "id": "fire-then-flood",
+    "says": "After a fire, the rain ran off faster, and floods came.",
+    "status": "inferred",
+    "why": "A study of the charcoal suggests that floods after fires helped to bury some of the bones.",
+    "refs": [
+     "brown2013b"
+    ],
+    "picture": "the river spills over the low ground near the burnt patch"
+   },
+   {
+    "id": "trees",
+    "says": "The trees were conifers and their kin.",
+    "status": "inferred",
+    "why": "All the burnt wood found so far is of that kind. Other trees may have grown here and left no charcoal.",
+    "refs": [
+     "brown2013b"
+    ],
+    "picture": "dark, pointed trees"
+   },
+   {
+    "id": "low-plants",
+    "says": "Low, leafy plants covered the open ground.",
+    "status": "imagined",
+    "why": "Big plant-eaters needed a lot of low food. Ferns and small flowering plants lived at this time, but which kinds grew here we have not been able to read.",
+    "refs": [
+     "mallon2013"
+    ],
+    "picture": "soft green, trodden by feet. Not grass."
+   },
+   {
+    "id": "wet-ground",
+    "says": "Wet hollows and ponds lay beside the river.",
+    "status": "inferred",
+    "why": "Winding rivers leave ponds and wet ground behind them. Where these ones lie is imagined.",
+    "refs": [
+     "mayo2023"
+    ]
+   },
+   {
+    "id": "weather",
+    "says": "Sun, wind and rain come and go in the picture.",
+    "status": "imagined",
+    "why": "The rocks keep the marks of floods and fires, not of one day’s weather.",
+    "refs": [
+     "brown2013b"
+    ]
+   },
+   {
+    "id": "light",
+    "says": "Morning light, from the south-west side of the picture.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose.",
+    "refs": []
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from the same rocks. They did not all meet on one day.",
+    "status": "documented",
+    "why": "All are listed from the Dinosaur Park Formation. Its big plant-eaters came in two sets, one after the other, and those drawn here fit the later one.",
+    "refs": [
+     "mallon2012",
+     "eberth2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "horned-herds",
+    "says": "A herd of Styracosaurus, young and old.",
+    "status": "inferred",
+    "why": "Beds full of horned-dinosaur bones lie in the park. A row of footprints, evenly spaced, shows several horned dinosaurs going the same way. That these ones were Styracosaurus is a guess.",
+    "refs": [
+     "bell2025",
+     "brown2021c"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "mixed-herd",
+    "says": "One armoured dinosaur walks near the herd.",
+    "status": "inferred",
+    "why": "One footprint among the horned dinosaurs’ may be an armoured dinosaur’s. The finders suggest they walked together. Others are not convinced.",
+    "refs": [
+     "bell2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "two-hunters",
+    "says": "Two Gorgosaurus, near each other.",
+    "status": "inferred",
+    "why": "Two tyrannosaurs left prints side by side at the same spot. Whether they came by at the same time as the herd is not known. Nor is their kind.",
+    "refs": [
+     "bell2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "young-hunter",
+    "says": "A young Gorgosaurus hunts small, quick animals.",
+    "status": "documented",
+    "why": "One was found with the legs of two young Citipes inside it. Its thin skull and quick build fit small prey. Grown ones ate big plant-eaters.",
+    "refs": [
+     "therrien2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "horns",
+    "says": "No two Styracosaurus had quite the same horns.",
+    "status": "documented",
+    "why": "One skull has a different set of bumps and spikes on each side.",
+    "refs": [
+     "holmes2020"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "duckbill",
+    "says": "Prosaurolophus had a small, solid bump in front of its eyes.",
+    "status": "documented",
+    "why": "It is known from many whole skulls, small and large. The bump changed as the animal grew.",
+    "refs": [
+     "mcgarrity2013"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "coats",
+    "says": "The small dinosaurs wear feathers.",
+    "status": "inferred",
+    "why": "One ornithomimid from here was found with thick feathers round it. The others are given feathers because close relatives had them.",
+    "refs": [
+     "vanderreest2016"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "small-neighbours",
+    "says": "Three sizes of beaked, feathered dinosaurs lived here. Two are drawn.",
+    "status": "documented",
+    "why": "Their leg bones show that small ones were already grown up, so they were different kinds and not just young.",
+    "refs": [
+     "funston2020"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "small-hunter",
+    "says": "Saurornitholestes, a small hunter.",
+    "status": "documented",
+    "why": "A nearly whole skeleton was found in the park in 2014.",
+    "refs": [
+     "currie2020"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "water-animals",
+    "says": "Champsosaurs, softshell turtles and fish share the river.",
+    "status": "documented",
+    "why": "Champsosaurs and softshell turtles are both known from these rocks. The fish stand for many kinds.",
+    "refs": [
+     "gao1998",
+     "brinkman2003"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "left-out",
+    "says": "Many more animals lived here than the picture shows.",
+    "status": "documented",
+    "why": "Crested Lambeosaurus, horned Centrosaurus and others come from these rocks too. Some of them lived a little earlier or later than this scene. A big flying reptile, Cryodrakon, is known from the park, but we could not tell whether it was still here by now.",
+    "refs": [
+     "evans2007",
+     "mallon2012",
+     "hone2019"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A herd of Styracosaurus feeds beside the river. Two Gorgosaurus watch from the edge of the trees. On the other side of the plain, a small feathered dinosaur runs for its life.",
+    "status": "imagined",
+    "why": "No fossil records this day. Each animal is here because its bones, or prints like its own, were found in these rocks.",
+    "refs": [
+     "bell2025",
+     "therrien2023"
+    ],
+    "picture": "a busy herd in the middle, hunters at the edge, small quick ones round them"
+   }
+  ],
+  "discovery": [
+   {
+    "id": "tracks-2024",
+    "says": "The footprints were found in July 2024 and described in 2025.",
+    "status": "documented",
+    "why": "They were the first of their kind found in the park, pressed down into the ground. Now that people know what to look for, more have turned up.",
+    "refs": [
+     "bell2025"
+    ]
+   },
+   {
+    "id": "meal-2023",
+    "says": "The young Gorgosaurus with its last meals was described in 2023.",
+    "status": "documented",
+    "why": "It is one of the few times a big hunter’s meal has been found inside it.",
+    "refs": [
+     "therrien2023"
+    ]
+   }
+  ]
+ }
+}

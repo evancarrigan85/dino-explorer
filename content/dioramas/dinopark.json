@@ -1,0 +1,1608 @@
+{
+ "id": "dinopark",
+ "site": "dinopark",
+ "name": "Dinosaur Park",
+ "where": "Alberta, Canada",
+ "when": "about 75.5 million years ago",
+ "t": 75.5,
+ "about": "The fields are explained in kemkem.json.",
+ "caption": "A sketch drawn in code from what was found in these rocks. The moment is imagined: these animals come from the same rocks, not from one known day.",
+ "land": "plain",
+ "green": 1.25,
+ "pal": {
+  "sand": "#7f8a52",
+  "sand1": "#76824b",
+  "sand2": "#a5a76c",
+  "sand3": "#5c6a3c",
+  "wet": "#4b4c33",
+  "deep": "#3b5548",
+  "water2": "#567260",
+  "shallow": "#7f8d6d",
+  "shoal": "#b1a67c",
+  "green": "#4a6a34",
+  "green2": "#8ba34c",
+  "rust": "#8d7a4a"
+ },
+ "world_m": {
+  "w": 420,
+  "h": 420
+ },
+ "open": {
+  "x": 0,
+  "y": 0,
+  "across_m": 44,
+  "wide_m": 32
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "south-west",
+  "shadow": 0.78
+ },
+ "ground": [
+  {
+   "id": "river",
+   "from": "rivers",
+   "says": "A winding river, in slow loops.",
+   "look": "one river in smooth loops, brown-green",
+   "centreline": [
+    [
+     -250,
+     98
+    ],
+    [
+     -150,
+     60
+    ],
+    [
+     -92,
+     86
+    ],
+    [
+     -50,
+     64
+    ],
+    [
+     -14,
+     37
+    ],
+    [
+     28,
+     35
+    ],
+    [
+     62,
+     60
+    ],
+    [
+     104,
+     68
+    ],
+    [
+     140,
+     38
+    ],
+    [
+     250,
+     72
+    ]
+   ],
+   "width_m": [
+    34,
+    33,
+    35,
+    34,
+    32,
+    33,
+    35,
+    34,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "bar",
+   "from": "rivers",
+   "says": "A sandbar on the inside of the bend.",
+   "look": "a pale crescent of sand with drift logs",
+   "surface": "sandy",
+   "outline": [
+    [
+     -38,
+     34
+    ],
+    [
+     -26,
+     20
+    ],
+    [
+     -6,
+     12
+    ],
+    [
+     18,
+     11
+    ],
+    [
+     36,
+     18
+    ],
+    [
+     46,
+     30
+    ],
+    [
+     32,
+     24
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     -8,
+     21
+    ],
+    [
+     -26,
+     32
+    ]
+   ]
+  },
+  {
+   "id": "pebbles",
+   "from": "rivers",
+   "says": "Pebbles the last flood dropped.",
+   "look": "a tongue of gravel on the bar",
+   "surface": "gravel",
+   "outline": [
+    [
+     14,
+     11
+    ],
+    [
+     26,
+     11
+    ],
+    [
+     34,
+     18
+    ],
+    [
+     24,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "pond",
+   "from": "wet-ground",
+   "says": "A pond, left behind by the river.",
+   "look": "a still, dark pond",
+   "pool": true,
+   "outline": [
+    [
+     34,
+     -18
+    ],
+    [
+     44,
+     -23
+    ],
+    [
+     56,
+     -20
+    ],
+    [
+     60,
+     -11
+    ],
+    [
+     52,
+     -5
+    ],
+    [
+     40,
+     -7
+    ]
+   ]
+  },
+  {
+   "id": "marsh",
+   "from": "wet-ground",
+   "says": "Soft, wet ground.",
+   "look": "dark ground with small pools",
+   "surface": "marsh",
+   "outline": [
+    [
+     24,
+     -14
+    ],
+    [
+     34,
+     -28
+    ],
+    [
+     56,
+     -30
+    ],
+    [
+     70,
+     -16
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     46,
+     2
+    ],
+    [
+     32,
+     -3
+    ]
+   ]
+  },
+  {
+   "id": "creek",
+   "from": "wet-ground",
+   "says": "A creek on its way to the river.",
+   "look": "a narrow stream; where it lies is imagined",
+   "stream": true,
+   "centreline": [
+    [
+     -60,
+     -130
+    ],
+    [
+     -44,
+     -84
+    ],
+    [
+     -26,
+     -58
+    ],
+    [
+     -30,
+     -34
+    ],
+    [
+     -22,
+     -12
+    ],
+    [
+     -28,
+     8
+    ],
+    [
+     -24,
+     30
+    ]
+   ],
+   "width_m": [
+    2.4,
+    2.6,
+    3,
+    3.2,
+    3.4,
+    3.8,
+    5
+   ]
+  },
+  {
+   "id": "flood-way",
+   "from": "fire-then-flood",
+   "says": "The way the last flood went.",
+   "look": "a shallow, dry channel that fills when the river rises",
+   "swale": true,
+   "centreline": [
+    [
+     40,
+     22
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     16,
+     -8
+    ],
+    [
+     4,
+     -22
+    ],
+    [
+     -10,
+     -30
+    ],
+    [
+     -26,
+     -34
+    ]
+   ],
+   "width_m": [
+    7,
+    6,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "swells",
+   "from": "rivers",
+   "says": "Low, soft swells of old river mud.",
+   "look": "gentle rises",
+   "hills": [
+    [
+     60,
+     -66,
+     34,
+     4.6
+    ],
+    [
+     -70,
+     -24,
+     30,
+     4
+    ],
+    [
+     4,
+     -62,
+     26,
+     3.4
+    ],
+    [
+     -60,
+     120,
+     36,
+     4
+    ],
+    [
+     -15,
+     -15,
+     13,
+     1.9
+    ],
+    [
+     16,
+     -24,
+     14,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "burnt",
+   "from": "fire",
+   "says": "Fire came through here. Green shoots are coming back.",
+   "look": "sooty ground with green points",
+   "outline": [
+    [
+     -104,
+     -70
+    ],
+    [
+     -62,
+     -76
+    ],
+    [
+     -40,
+     -60
+    ],
+    [
+     -38,
+     -30
+    ],
+    [
+     -48,
+     -8
+    ],
+    [
+     -76,
+     4
+    ],
+    [
+     -106,
+     -10
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#39322b",
+     "#5d4f42"
+    ],
+    "leaf": "#7d9a40",
+    "plants": 0.36,
+    "clump_m": 6,
+    "edge_m": 10
+   }
+  },
+  {
+   "id": "dark-wood",
+   "from": "trees",
+   "says": "A wood of conifers.",
+   "look": "deep green shade and brown needles",
+   "outline": [
+    [
+     30,
+     -120
+    ],
+    [
+     110,
+     -124
+    ],
+    [
+     118,
+     -60
+    ],
+    [
+     92,
+     -34
+    ],
+    [
+     66,
+     -44
+    ],
+    [
+     44,
+     -62
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4a3f2b",
+     "#6b5a3c"
+    ],
+    "leaf": "#4c6434",
+    "plants": 0.55,
+    "clump_m": 7,
+    "edge_m": 10
+   }
+  },
+  {
+   "id": "wet-green",
+   "from": "wet-ground",
+   "says": "Wet ground, thick with plants.",
+   "look": "rich, dark green",
+   "outline": [
+    [
+     22,
+     -10
+    ],
+    [
+     32,
+     -34
+    ],
+    [
+     60,
+     -36
+    ],
+    [
+     80,
+     -16
+    ],
+    [
+     74,
+     8
+    ],
+    [
+     48,
+     8
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#3b3b28",
+     "#565538"
+    ],
+    "leaf": "#56773a",
+    "plants": 0.9,
+    "clump_m": 5,
+    "edge_m": 8
+   }
+  },
+  {
+   "id": "mud-flat",
+   "from": "fire-then-flood",
+   "says": "Grey mud, spread here by a flood.",
+   "look": "smooth grey-brown mud, cracked at the edges",
+   "outline": [
+    [
+     -26,
+     -70
+    ],
+    [
+     10,
+     -84
+    ],
+    [
+     30,
+     -70
+    ],
+    [
+     18,
+     -46
+    ],
+    [
+     -10,
+     -42
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#7d745c",
+     "#a3977a"
+    ],
+    "leaf": "#87924e",
+    "plants": 0.28,
+    "clump_m": 6,
+    "edge_m": 8,
+    "rip": 0.12
+   }
+  },
+  {
+   "id": "far-bank",
+   "from": "low-plants",
+   "says": "Open ground across the river.",
+   "look": "soft green, going back to dark trees",
+   "outline": [
+    [
+     -140,
+     110
+    ],
+    [
+     -90,
+     112
+    ],
+    [
+     -44,
+     86
+    ],
+    [
+     -10,
+     58
+    ],
+    [
+     28,
+     58
+    ],
+    [
+     60,
+     88
+    ],
+    [
+     110,
+     96
+    ],
+    [
+     140,
+     130
+    ],
+    [
+     140,
+     190
+    ],
+    [
+     -140,
+     190
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#6d7244",
+     "#8f8f5a"
+    ],
+    "leaf": "#6f9142",
+    "plants": 0.75,
+    "clump_m": 9,
+    "edge_m": 9
+   }
+  },
+  {
+   "id": "bank-trees",
+   "from": "trees",
+   "says": "Conifers by the river.",
+   "look": "a small, dark stand of trees",
+   "form": "conifer",
+   "tall_m": 13,
+   "crown_m": 5.6,
+   "at": [
+    [
+     -15.5,
+     10
+    ],
+    [
+     -19,
+     6.4
+    ],
+    [
+     -21.5,
+     12
+    ],
+    [
+     16.5,
+     6.5
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     18.5,
+     1.8
+    ],
+    [
+     -18,
+     -16
+    ],
+    [
+     -14.5,
+     -20
+    ],
+    [
+     18,
+     -17
+    ],
+    [
+     13.8,
+     -21.5
+    ]
+   ]
+  },
+  {
+   "id": "river-bushes",
+   "from": "low-plants",
+   "says": "Leafy bushes along the bank.",
+   "look": "round green tufts",
+   "form": "bush",
+   "tall_m": 1.5,
+   "crown_m": 2.6,
+   "tint": [
+    "#35571f",
+    "#62862f",
+    "#a9c058"
+   ],
+   "at": [
+    [
+     -12.6,
+     8
+    ],
+    [
+     -10.8,
+     9.4
+    ],
+    [
+     13.6,
+     8.4
+    ],
+    [
+     14.6,
+     -5
+    ],
+    [
+     -14.6,
+     3
+    ],
+    [
+     2.4,
+     8.8
+    ],
+    [
+     -12.5,
+     -12.5
+    ],
+    [
+     4,
+     -15.5
+    ],
+    [
+     11.5,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "river-shoots",
+   "from": "wet-ground",
+   "says": "Tall water plants at the river’s edge.",
+   "look": "upright green stems",
+   "form": "reeds",
+   "tall_m": 1.7,
+   "crown_m": 2,
+   "tint": [
+    "#35552a",
+    "#5f8038",
+    "#a3b45a"
+   ],
+   "at": [
+    [
+     -9,
+     14.6
+    ],
+    [
+     -6.8,
+     14
+    ],
+    [
+     -5,
+     14.2
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     10.4,
+     13.2
+    ],
+    [
+     12.6,
+     13.6
+    ],
+    [
+     -13,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "lone-trees",
+   "from": "trees",
+   "says": "Conifers, standing apart.",
+   "look": "dark, pointed trees",
+   "form": "conifer",
+   "tall_m": 15,
+   "crown_m": 6.5,
+   "scatter": {
+    "gap_m": 17,
+    "keep": 0.42,
+    "shore_m": [
+     4,
+     900
+    ],
+    "clear": [
+     [
+      0,
+      -2,
+      18
+     ],
+     [
+      -4,
+      -18,
+      14
+     ],
+     [
+      14,
+      -14,
+      11
+     ],
+     [
+      22,
+      2,
+      10
+     ],
+     [
+      -14,
+      8,
+      10
+     ],
+     [
+      -20,
+      -40,
+      12
+     ],
+     [
+      60,
+      -66,
+      8
+     ],
+     [
+      10,
+      -60,
+      14
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wood",
+   "from": "trees",
+   "says": "Conifers, close together.",
+   "look": "dark, narrow crowns",
+   "form": "conifer",
+   "tall_m": 19,
+   "crown_m": 7.5,
+   "tint": [
+    "#1f3520",
+    "#39592f",
+    "#76904c"
+   ],
+   "scatter": {
+    "gap_m": 9,
+    "keep": 0.55,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "dark-wood",
+    "clear": [
+     [
+      60,
+      -72,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "burnt-trunks",
+   "from": "fire",
+   "says": "A burnt tree, still standing.",
+   "look": "grey, bare trunks",
+   "form": "snag",
+   "tall_m": 9,
+   "crown_m": 4,
+   "tint": [
+    "#1e1a17",
+    "#3a332d",
+    "#6b6055"
+   ],
+   "scatter": {
+    "gap_m": 10,
+    "keep": 0.5,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "burnt"
+   }
+  },
+  {
+   "id": "new-ferns",
+   "from": "fire",
+   "says": "Ferns. Today they are often first to grow back after a fire.",
+   "look": "small bright crowns of fronds",
+   "form": "fern",
+   "tall_m": 0.9,
+   "crown_m": 1.7,
+   "tint": [
+    "#3f6a28",
+    "#6f9a3a",
+    "#b4cf66"
+   ],
+   "scatter": {
+    "gap_m": 6,
+    "keep": 0.4,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "burnt"
+   }
+  },
+  {
+   "id": "reeds",
+   "from": "wet-ground",
+   "says": "Tall water plants by the pond.",
+   "look": "upright green stems",
+   "form": "reeds",
+   "tall_m": 1.8,
+   "crown_m": 2.2,
+   "tint": [
+    "#35552a",
+    "#5f8038",
+    "#a3b45a"
+   ],
+   "scatter": {
+    "gap_m": 4.6,
+    "keep": 0.5,
+    "shore_m": [
+     0.4,
+     14
+    ],
+    "within": "wet-green"
+   }
+  },
+  {
+   "id": "bushes",
+   "from": "low-plants",
+   "says": "Leafy bushes. Good food for a duck-bill.",
+   "look": "round green tufts",
+   "form": "bush",
+   "tall_m": 1.6,
+   "crown_m": 2.8,
+   "tint": [
+    "#35571f",
+    "#62862f",
+    "#a9c058"
+   ],
+   "scatter": {
+    "gap_m": 9,
+    "keep": 0.36,
+    "shore_m": [
+     2,
+     900
+    ],
+    "clear": [
+     [
+      0,
+      -4,
+      12
+     ],
+     [
+      14,
+      -14,
+      8
+     ],
+     [
+      -12,
+      4,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "far-trees",
+   "from": "trees",
+   "says": "More conifers across the river.",
+   "look": "dark, pointed trees",
+   "form": "conifer",
+   "tall_m": 17,
+   "crown_m": 7,
+   "tint": [
+    "#263f26",
+    "#446a36",
+    "#86a052"
+   ],
+   "scatter": {
+    "gap_m": 13,
+    "keep": 0.45,
+    "shore_m": [
+     3,
+     900
+    ],
+    "within": "far-bank",
+    "clear": [
+     [
+      8,
+      74,
+      14
+     ],
+     [
+      -60,
+      112,
+      14
+     ]
+    ]
+   }
+  },
+  {
+   "id": "logs",
+   "from": "rivers",
+   "says": "Trunks the river left behind.",
+   "look": "bleached logs on the sand",
+   "at": [
+    [
+     -1,
+     12.6,
+     7,
+     0.25,
+     0.7
+    ],
+    [
+     24,
+     16,
+     7,
+     2.7,
+     0.7
+    ],
+    [
+     38,
+     25,
+     6,
+     1.2,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "old-body",
+   "from": "horned-herds",
+   "says": "The body of a Styracosaurus, eaten down to its ribs.",
+   "look": "a body that has lain here for days: the ribs stand up out of the hide",
+   "carcasses": [
+    {
+     "of": "Styracosaurus",
+     "at": [
+      9,
+      4
+     ],
+     "len_m": 5,
+     "old": 0.3,
+     "dir": -1
+    }
+   ]
+  }
+ ],
+ "never": [
+  "grassland",
+  "lawn",
+  "meadow",
+  "palm",
+  "desert",
+  "badlands",
+  "cliff",
+  "mountain",
+  "volcano",
+  "jungle",
+  "people"
+ ],
+ "cast": [
+  {
+   "name": "Gorgosaurus",
+   "plan": "theropod",
+   "len_m": 8.6,
+   "zone": "bank",
+   "home": [
+    7.5,
+    -8
+   ],
+   "start": 0.2,
+   "says": "A big, long-legged hunter. A young one was found with its last meals still inside it.",
+   "tone": "#93845a",
+   "n": 2,
+   "pockets": [
+    [
+     10.5,
+     -1.5
+    ]
+   ],
+   "from": "two-hunters",
+   "groups": [
+    {
+     "at": [
+      -9,
+      -27
+     ],
+     "n": 1,
+     "young": 1
+    },
+    {
+     "at": [
+      -46,
+      -46
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      58,
+      -70
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      6,
+      80
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Styracosaurus",
+   "plan": "sauropod",
+   "len_m": 5.3,
+   "zone": "bank",
+   "home": [
+    -6,
+    -1
+   ],
+   "start": 0.2,
+   "says": "A horned plant-eater with long spikes round its frill. Horned dinosaurs left footprints here, side by side.",
+   "n": 11,
+   "young": 3,
+   "lives": "herd",
+   "tone": "#9a5f3e",
+   "from": "horned-herds",
+   "groups": [
+    {
+     "at": [
+      -4,
+      -58
+     ],
+     "n": 6,
+     "young": 2
+    },
+    {
+     "at": [
+      -62,
+      112
+     ],
+     "n": 5,
+     "young": 1
+    },
+    {
+     "at": [
+      86,
+      -14
+     ],
+     "n": 4,
+     "young": 1
+    }
+   ]
+  },
+  {
+   "name": "Prosaurolophus",
+   "plan": "sauropod",
+   "len_m": 8.5,
+   "zone": "bank",
+   "home": [
+    34,
+    2
+   ],
+   "start": 0.3,
+   "says": "A duck-billed plant-eater. It could walk on four legs or rear up on two.",
+   "n": 4,
+   "young": 1,
+   "lives": "herd",
+   "tone": "#6f7f5c",
+   "from": "duckbill",
+   "groups": [
+    {
+     "at": [
+      8,
+      74
+     ],
+     "n": 5,
+     "young": 2
+    },
+    {
+     "at": [
+      -52,
+      -22
+     ],
+     "n": 3,
+     "young": 1
+    },
+    {
+     "at": [
+      28,
+      -52
+     ],
+     "n": 3,
+     "young": 1
+    }
+   ]
+  },
+  {
+   "name": "Euoplocephalus",
+   "plan": "sauropod",
+   "len_m": 5.5,
+   "zone": "bank",
+   "home": [
+    -15,
+    -10
+   ],
+   "start": 0.2,
+   "says": "An armoured plant-eater with a club on its tail. One footprint found among the horned dinosaurs’ may be from its kind.",
+   "tone": "#94704a",
+   "from": "mixed-herd",
+   "groups": [
+    {
+     "at": [
+      46,
+      -44
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -34,
+      94
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -72,
+      -34
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Ornithomimus",
+   "plan": "runner",
+   "len_m": 3.6,
+   "zone": "bank",
+   "home": [
+    -19,
+    9
+   ],
+   "start": 0.2,
+   "says": "A fast dinosaur built like an ostrich. One was found here with thick feathers round it.",
+   "n": 4,
+   "tone": "#8f7f66",
+   "from": "coats",
+   "pockets": [
+    [
+     -17,
+     11
+    ],
+    [
+     -21,
+     6
+    ],
+    [
+     -16,
+     6
+    ]
+   ],
+   "groups": [
+    {
+     "at": [
+      24,
+      -66
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      40,
+      84
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -60,
+      -60
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "Chirostenotes",
+   "plan": "runner",
+   "len_m": 2.3,
+   "zone": "bank",
+   "home": [
+    27,
+    -6
+   ],
+   "start": 0.4,
+   "says": "A feathered dinosaur with a beak and long fingers.",
+   "n": 2,
+   "tone": "#7a4a3a",
+   "from": "small-neighbours",
+   "pockets": [
+    [
+     -10,
+     -24
+    ]
+   ],
+   "groups": [
+    {
+     "at": [
+      66,
+      -30
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -26,
+      78
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -34,
+      -70
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "Citipes",
+   "plan": "runner",
+   "len_m": 1.5,
+   "zone": "bank",
+   "home": [
+    2,
+    -14
+   ],
+   "start": 0.5,
+   "says": "A small feathered dinosaur. One young Gorgosaurus had eaten two of them.",
+   "n": 4,
+   "tone": "#4a6a72",
+   "from": "young-hunter",
+   "pockets": [
+    [
+     5,
+     -16
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     -11,
+     13
+    ]
+   ],
+   "groups": [
+    {
+     "at": [
+      -40,
+      -40
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      54,
+      -58
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      16,
+      66
+     ],
+     "n": 3
+    }
+   ]
+  },
+  {
+   "name": "Saurornitholestes",
+   "plan": "runner",
+   "len_m": 2.2,
+   "zone": "bank",
+   "home": [
+    19,
+    -22
+   ],
+   "start": 0.6,
+   "says": "A small, feathered hunter, a cousin of Velociraptor.",
+   "n": 2,
+   "tone": "#5a4634",
+   "from": "small-hunter",
+   "pockets": [
+    [
+     16,
+     -24
+    ]
+   ],
+   "groups": [
+    {
+     "at": [
+      -56,
+      -6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      74,
+      -50
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -8,
+      92
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "Champsosaurus",
+   "croc": {
+    "head": 0.21,
+    "snout": 0.74,
+    "wide": 0.1,
+    "bare": true
+   },
+   "plan": "croc",
+   "len_m": 2,
+   "zone": "water",
+   "home": [
+    -14,
+    28
+   ],
+   "start": 0.2,
+   "says": "It looked like a slim crocodile, but it was not one.",
+   "from": "water-animals",
+   "groups": [
+    {
+     "at": [
+      28,
+      28
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      62,
+      56
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -48,
+      60
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      50,
+      -14
+     ],
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "softshell turtles",
+   "plan": "turtle",
+   "len_m": 0.5,
+   "zone": "sand",
+   "home": [
+    4,
+    13
+   ],
+   "start": 0.2,
+   "says": "Flat, round turtles. Their family still lives in American rivers.",
+   "n": 4,
+   "from": "water-animals",
+   "groups": [
+    {
+     "at": [
+      -20,
+      20
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      34,
+      19
+     ],
+     "n": 3
+    }
+   ]
+  },
+  {
+   "name": "River fish",
+   "plan": "fish-slender",
+   "len_m": 0.6,
+   "zone": "water",
+   "home": [
+    6,
+    30
+   ],
+   "start": 0.2,
+   "says": "Fish of this river. They stand for many kinds.",
+   "n": 5,
+   "from": "water-animals",
+   "groups": [
+    {
+     "at": [
+      -30,
+      44
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      46,
+      42
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      80,
+      62
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -70,
+      72
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      46,
+      -14
+     ],
+     "n": 3
+    }
+   ]
+  }
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "now and then a Gorgosaurus walks up to what it hunted, and is seen; it is stared at, faced or run from, and gives up",
+   "who hunted whom comes from one stomach, from tooth marks, and from relatives; how each meeting went is imagined",
+   "the Styracosaurus keep together, grown and young; the footprints here show several horned dinosaurs side by side",
+   "most of the time they crop low plants, drink, rest and wander, moments that are imagined",
+   "walkers decide for themselves from who ate whom here"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 0,
+  "wide_m": 40
+ },
+ "acts_s": 160,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Morning. The herd feeds along the river.",
+   "from": "the-moment",
+   "sun": 0.35,
+   "mist": 0.35,
+   "wind": 0.15
+  },
+  {
+   "at": 34,
+   "say": "Full sun. New ferns are growing on the burnt ground.",
+   "from": "fire",
+   "sun": 1,
+   "wind": 0.25,
+   "cloud": 0.1
+  },
+  {
+   "at": 64,
+   "say": "The wind picks up, and lifts the old ash.",
+   "from": "weather",
+   "sun": 0.8,
+   "wind": 0.85,
+   "cloud": 0.55,
+   "dust": 0.35
+  },
+  {
+   "at": 90,
+   "say": "Rain. Nothing is left on the burnt ground to hold it.",
+   "from": "fire-then-flood",
+   "sun": 0.7,
+   "wind": 0.6,
+   "cloud": 0.9,
+   "rain": 0.9,
+   "flood": 0.95
+  },
+  {
+   "at": 126,
+   "say": "It clears. The flood leaves mud on everything.",
+   "from": "fire-then-flood",
+   "sun": 0.15,
+   "wind": 0.15,
+   "cloud": 0.2,
+   "mist": 0.2,
+   "flood": 0.3
+  }
+ ]
+}

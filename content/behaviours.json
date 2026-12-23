@@ -2,7 +2,8 @@
  "about": "The behaviour grid (Evan, 22 Dec 2026: animals foraging, swatting flies and aware of each other, “a matrix grid describing behaviors and interactions would be good”; “representing the food chains is extremely important. The interactions.”). The animals of a scene listed under `scenes` decide by it: app/src/diorama/behave.ts reads these numbers, so what the grid says is what the screen does. `animals` is each one alone; `between` is what it does about a neighbour; `meets` is how a hunter and what it hunted get on, as cards dealt in turn: stare, stand-off, charge (the hunted one rushes at the hunter), rush (the hunter does), drift (the herd bunches and walks off), chase, dash (a small one runs), freeze. Every meeting ends with the hunter giving up: nothing is caught, touched or hurt. `first` is how a scene’s first meetings go, in order: the first is under way when it opens. node tools/behaviour_grid.mjs writes it all out to read: docs/BEHAVIOUR.md.",
  "scenes": [
   "hellcreek",
-  "labrea"
+  "labrea",
+  "dinopark"
  ],
  "acts": {
   "graze": {
@@ -301,6 +302,108 @@
     "bochenski2006"
    ],
    "rest": 1
+  },
+  "Gorgosaurus": {
+   "sniff": 3,
+   "drink": 1,
+   "look": 6,
+   "flick": 0,
+   "rest": 3,
+   "feed": 4,
+   "sure": "inferred",
+   "why": "One young one’s last meals lay inside it. What a grown one did all day is imagined.",
+   "refs": [
+    "therrien2023"
+   ]
+  },
+  "Styracosaurus": {
+   "graze": 7,
+   "drink": 2,
+   "look": 3,
+   "flick": 2,
+   "rest": 3,
+   "sure": "inferred",
+   "why": "It could reach only plants within about a metre of the ground.",
+   "refs": [
+    "mallon2013"
+   ]
+  },
+  "Prosaurolophus": {
+   "graze": 4,
+   "browse": 4,
+   "drink": 2,
+   "look": 3,
+   "flick": 1,
+   "rest": 2,
+   "sure": "inferred",
+   "why": "On four legs it could reach about 2 metres up, so it could pick at bushes as well as low plants.",
+   "refs": [
+    "mallon2013"
+   ]
+  },
+  "Euoplocephalus": {
+   "graze": 8,
+   "drink": 1,
+   "look": 1,
+   "flick": 1,
+   "rest": 4,
+   "sure": "inferred",
+   "why": "It was built low, and fed within about a metre of the ground.",
+   "refs": [
+    "mallon2013"
+   ]
+  },
+  "Ornithomimus": {
+   "graze": 4,
+   "drink": 2,
+   "look": 6,
+   "flick": 0,
+   "rest": 1,
+   "sure": "inferred",
+   "why": "Toothless and beaked. What it ate is not settled; it is shown pecking.",
+   "refs": [
+    "vanderreest2016"
+   ]
+  },
+  "Chirostenotes": {
+   "graze": 3,
+   "browse": 2,
+   "sniff": 3,
+   "drink": 1,
+   "look": 5,
+   "flick": 0,
+   "rest": 2,
+   "sure": "inferred",
+   "why": "Toothless and beaked. It may have eaten plants and small animals.",
+   "refs": [
+    "funston2020"
+   ]
+  },
+  "Citipes": {
+   "graze": 3,
+   "sniff": 3,
+   "drink": 1,
+   "look": 7,
+   "flick": 0,
+   "rest": 1,
+   "sure": "inferred",
+   "why": "Small, and hunted, so it is shown on its guard.",
+   "refs": [
+    "therrien2023"
+   ]
+  },
+  "Saurornitholestes": {
+   "sniff": 4,
+   "drink": 1,
+   "look": 7,
+   "flick": 0,
+   "rest": 3,
+   "feed": 3,
+   "sure": "inferred",
+   "why": "A small hunter with a raptor’s teeth. How it spent its day is imagined.",
+   "refs": [
+    "currie2020"
+   ]
   }
  },
  "between": {
@@ -548,6 +651,74 @@
    "refs": [
     "ydenberg1986"
    ]
+  },
+  {
+   "hunter": "Gorgosaurus",
+   "prey": "Styracosaurus",
+   "cards": {
+    "stand-off": 4,
+    "stare": 3,
+    "charge": 2,
+    "rush": 1,
+    "butt": 1
+   },
+   "sure": "inferred",
+   "why": "Tooth marks show that grown tyrannosaurs here fed on the big plant-eaters. How they faced a horned dinosaur is imagined, and so is a blow that lands.",
+   "refs": [
+    "therrien2023"
+   ]
+  },
+  {
+   "hunter": "Gorgosaurus",
+   "prey": "Prosaurolophus",
+   "cards": {
+    "drift": 4,
+    "stare": 3,
+    "chase": 3
+   },
+   "sure": "inferred",
+   "why": "Tooth marks show that grown tyrannosaurs here fed on the big plant-eaters. The chase is imagined.",
+   "refs": [
+    "therrien2023"
+   ]
+  },
+  {
+   "hunter": "Gorgosaurus",
+   "prey": "Citipes",
+   "cards": {
+    "dash": 5,
+    "freeze": 1
+   },
+   "sure": "inferred",
+   "why": "A young Gorgosaurus had eaten two of these. This chase is imagined.",
+   "refs": [
+    "therrien2023"
+   ]
+  },
+  {
+   "hunter": "Gorgosaurus",
+   "prey": "Ornithomimus",
+   "cards": {
+    "dash": 5
+   },
+   "sure": "imagined",
+   "why": "No fossil read here shows it being hunted. Its long legs were built for running.",
+   "refs": [
+    "ydenberg1986"
+   ]
+  },
+  {
+   "hunter": "Saurornitholestes",
+   "prey": "Citipes",
+   "cards": {
+    "dash": 4,
+    "freeze": 2
+   },
+   "sure": "imagined",
+   "why": "No fossil shows it. Small animals today run early from a hunter.",
+   "refs": [
+    "ydenberg1986"
+   ]
   }
  ],
  "first": {
@@ -603,6 +774,38 @@
     "hunter": "Smilodon fatalis",
     "prey": "Bison antiquus",
     "card": "rush"
+   }
+  ],
+  "dinopark": [
+   {
+    "hunter": "Gorgosaurus",
+    "prey": "Styracosaurus",
+    "card": "stand-off"
+   },
+   {
+    "hunter": "Gorgosaurus",
+    "prey": "Citipes",
+    "card": "dash"
+   },
+   {
+    "hunter": "Gorgosaurus",
+    "prey": "Prosaurolophus",
+    "card": "chase"
+   },
+   {
+    "hunter": "Gorgosaurus",
+    "prey": "Styracosaurus",
+    "card": "charge"
+   },
+   {
+    "hunter": "Saurornitholestes",
+    "prey": "Citipes",
+    "card": "dash"
+   },
+   {
+    "hunter": "Gorgosaurus",
+    "prey": "Styracosaurus",
+    "card": "butt"
    }
   ]
  },
@@ -660,6 +863,24 @@
    "share": 0.3,
    "sure": "imagined",
    "why": "Imagined: nobody knows how two ground sloths met."
+  },
+  {
+   "who": "Styracosaurus",
+   "kind": "spar",
+   "share": 0.5,
+   "sure": "imagined",
+   "why": "Healed wounds show that a later horned dinosaur, Triceratops, fought its own kind. That Styracosaurus did too is a guess.",
+   "refs": [
+    "farke2009"
+   ],
+   "hurts": false
+  },
+  {
+   "who": "Prosaurolophus",
+   "kind": "greet",
+   "share": 0.6,
+   "sure": "imagined",
+   "why": "Nobody can see a greeting in bones. Herd animals today sniff each other."
   }
  ]
 }

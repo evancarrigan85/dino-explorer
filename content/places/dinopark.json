@@ -1,0 +1,194 @@
+{
+ "id": "dinopark",
+ "name": "Dinosaur Provincial Park",
+ "where": "Alberta, Canada",
+ "at": [
+  50.76,
+  -111.49
+ ],
+ "t": 75.5,
+ "from": 76,
+ "to": 75,
+ "when": "about 75 and a half million years ago",
+ "blurb": "A flat green plain with a winding river. Styracosaurus came through in herds, horns and spikes and all. A pair of Gorgosaurus watched them.",
+ "setting": "A low river plain. Rivers wound over it, burst their banks and buried what lay there. Fires burned here too, and left charcoal in the mud.",
+ "rock": "River sand and flood mud, with scraps of charcoal in it. Rain cuts it into bare hills today, and new bones wash out.",
+ "plants": "The burnt wood found here is all from conifers and their kin. The low plants are drawn as ferns and small flowering plants, which is a guess.",
+ "know": "This is one of the richest places for dinosaurs on Earth. One young Gorgosaurus was found with its last meals still inside it: the legs of two small feathered dinosaurs.",
+ "debate": "Did different kinds of dinosaur walk together? In 2025 a set of footprints was shown here: several horned dinosaurs side by side, perhaps with an armoured one among them. Not every expert is sure it was one herd.",
+ "cast": [
+  {
+   "name": "Gorgosaurus",
+   "zone": "bank",
+   "lives_why": "The footprints of two tyrannosaurs were found side by side here, so a pair is drawn. Whether they were together is not certain.",
+   "len": 8.6,
+   "sz": {
+    "k": "range",
+    "a": 8,
+    "b": 9
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "figures from about 8 to 9 m are given for grown ones; the length drawn is a middle one"
+   },
+   "note": "a big, long-legged hunter, an older cousin of Tyrannosaurus"
+  },
+  {
+   "name": "Styracosaurus",
+   "zone": "bank",
+   "lives_why": "Beds of bones from many horned dinosaurs lie here, and footprints of several walking side by side. So a herd is drawn.",
+   "len": 5.3,
+   "sz": {
+    "k": "about",
+    "a": 5.3
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "figures of about 5 to 5 and a half metres are given for grown ones; the length drawn is a middle one"
+   },
+   "note": "a horned plant-eater with long spikes round its frill"
+  },
+  {
+   "name": "Prosaurolophus",
+   "zone": "bank",
+   "lives_why": "Its relatives sometimes lived in groups, so a group is drawn.",
+   "len": 8.5,
+   "sz": {
+    "k": "about",
+    "a": 8.5
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Prosaurolophus",
+    "text": "worked out from the best skeleton, with a skull about 0.9 m long"
+   },
+   "note": "a duck-billed plant-eater with a small bump of bone in front of its eyes"
+  },
+  {
+   "name": "Euoplocephalus",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows it lived in a group.",
+   "len": 5.5,
+   "sz": {
+    "k": "about",
+    "a": 5.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read, so it is drawn at the size of its close relatives"
+   },
+   "note": "a wide, low, armoured plant-eater with a club on its tail"
+  },
+  {
+   "name": "Ornithomimus",
+   "zone": "bank",
+   "lives_why": "No group from here is known to us. Its relatives sometimes lived in flocks, so a few are drawn.",
+   "len": 3.6,
+   "sz": {
+    "k": "about",
+    "a": 3.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read, so it is drawn at the size of its close relatives"
+   },
+   "note": "a fast, feathered dinosaur built like an ostrich"
+  },
+  {
+   "name": "Chirostenotes",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows it lived in a group.",
+   "len": 2.3,
+   "sz": {
+    "k": "about",
+    "a": 2.3
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "funston2020",
+    "text": "the middle one of three sizes found here; the length drawn is a guess from that"
+   },
+   "note": "a feathered dinosaur with a beak and long fingers"
+  },
+  {
+   "name": "Citipes",
+   "zone": "bank",
+   "lives_why": "Two were eaten by one young Gorgosaurus, so more than one is drawn.",
+   "len": 1.5,
+   "sz": {
+    "k": "about",
+    "a": 1.5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "funston2020",
+    "text": "the smallest one of three sizes found here; the length drawn is a guess from that"
+   },
+   "note": "a small feathered dinosaur with a beak"
+  },
+  {
+   "name": "Saurornitholestes",
+   "zone": "bank",
+   "lives_why": "Nothing read here shows it lived in a group.",
+   "len": 2.2,
+   "sz": {
+    "k": "about",
+    "a": 2.2
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://thecanadianencyclopedia.ca/en/article/saurornitholestes",
+    "text": "about 2.2 m long and 60 cm tall at the hip"
+   },
+   "note": "a small, feathered hunter, a cousin of Velociraptor"
+  },
+  {
+   "name": "Champsosaurus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "How many lived together is a guess.",
+   "len": 2,
+   "sz": {
+    "k": "about",
+    "a": 2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "figures of about 2 m are given for one of the kinds found here"
+   },
+   "note": "a long-snouted water reptile; not a crocodile"
+  },
+  {
+   "name": "softshell turtles",
+   "zone": "sand",
+   "lives_why": "Softshells rest in small groups today, so a few are drawn.",
+   "len": 0.5,
+   "sz": {
+    "k": "about",
+    "a": 0.5,
+    "m": "shell"
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper names the family without a size, so it is drawn at about the size of its relatives"
+   },
+   "note": "a flat, round turtle of the river"
+  },
+  {
+   "name": "River fish",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "A shoal is a guess.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "these stand for all the river’s fish, so the size is a guess"
+   },
+   "note": "fish of the river, not one named kind"
+  }
+ ]
+}

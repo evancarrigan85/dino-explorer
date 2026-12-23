@@ -1,0 +1,258 @@
+{
+ "site": "dinopark",
+ "about": "Dinosaur Provincial Park as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "short": "Dinosaur Park",
+ "from": 76,
+ "to": 75,
+ "say": "In Alberta, 75 and a half million years ago, a river wound across a green plain. Styracosaurus came through in herds. A pair of Gorgosaurus watched them, and a young one chased small feathered dinosaurs instead. Fires burned, floods followed, and mud buried the bones. Rain is still washing them out today.",
+ "rests": [
+  "age",
+  "rivers",
+  "fire",
+  "horned-herds",
+  "young-hunter",
+  "together"
+ ],
+ "lead": [
+  {
+   "name": "Gorgosaurus",
+   "did": "Changed its food as it grew",
+   "status": "documented",
+   "refs": [
+    "therrien2023"
+   ],
+   "why": "One young one was found with the legs of two small feathered dinosaurs inside it. Tooth marks show that grown ones fed on the big plant-eaters."
+  },
+  {
+   "name": "Styracosaurus",
+   "did": "Moved about with others",
+   "status": "inferred",
+   "refs": [
+    "bell2025",
+    "brown2021c"
+   ],
+   "why": "Whole beds of horned-dinosaur bones lie here. A set of footprints shows several horned dinosaurs walking side by side. The prints do not say which kind they were."
+  },
+  {
+   "name": "Prosaurolophus",
+   "did": "Could reach high and low",
+   "status": "inferred",
+   "refs": [
+    "mallon2013"
+   ],
+   "why": "On four legs it could reach leaves about 2 metres up. On two legs it could reach about 5."
+  },
+  {
+   "name": "Euoplocephalus",
+   "did": "Fed close to the ground",
+   "status": "inferred",
+   "refs": [
+    "mallon2013",
+    "arbour2013"
+   ],
+   "why": "It was built so low that it could reach only about a metre up."
+  },
+  {
+   "name": "Ornithomimus",
+   "did": "Wore a thick coat of feathers",
+   "status": "documented",
+   "refs": [
+    "vanderreest2016"
+   ],
+   "why": "One was found with the marks of its feathers all round it in the rock."
+  }
+ ],
+ "tie": {
+  "say": "A young Gorgosaurus was found with its last two meals inside.",
+  "how": "The legs of two small feathered dinosaurs, Citipes, lay where its stomach had been. They were not eaten at the same time: one had been in there longer.",
+  "status": "documented",
+  "refs": [
+   "therrien2023"
+  ]
+ },
+ "ground": {
+  "from": "then",
+  "say": "Back then this ground lay nearer the North Pole. The plates have carried it south since."
+ },
+ "web": {
+  "title": "Dinosaur Park — life on the river plain",
+  "where": "Alberta, about 75 and a half million years ago",
+  "also": {
+   "Conifers and low plants": "Plants in general, not one kind.",
+   "Dragonflies and other insects": "A dragonfly wing was found here. The insects are too small to see from above."
+  },
+  "note": "One meal here is known for sure: a young Gorgosaurus ate two Citipes. Tooth marks show grown ones ate big plant-eaters. The other lines are worked out from teeth, beaks and relatives.",
+  "refs": [
+   "therrien2023",
+   "hone2018b",
+   "mallon2013",
+   "mueller2025",
+   "currie2020",
+   "funston2020"
+  ],
+  "nodes": {
+   "pla": [
+    "Conifers and low plants",
+    "🌿",
+    0
+   ],
+   "ins": [
+    "Dragonflies and other insects",
+    "🐛",
+    1
+   ],
+   "fis": [
+    "River fish",
+    "🐟",
+    1,
+    "River fish"
+   ],
+   "sty": [
+    "Styracosaurus",
+    "🦕",
+    1,
+    "Styracosaurus"
+   ],
+   "pro": [
+    "Prosaurolophus",
+    "🦕",
+    1,
+    "Prosaurolophus"
+   ],
+   "euo": [
+    "Euoplocephalus",
+    "🦕",
+    1,
+    "Euoplocephalus"
+   ],
+   "orn": [
+    "Ornithomimus",
+    "🦖",
+    1,
+    "Ornithomimus"
+   ],
+   "chi": [
+    "Chirostenotes",
+    "🪶",
+    2,
+    "Chirostenotes"
+   ],
+   "cit": [
+    "Citipes",
+    "🪶",
+    2,
+    "Citipes"
+   ],
+   "tur": [
+    "Softshell turtles",
+    "🐢",
+    2,
+    "softshell turtles"
+   ],
+   "cha": [
+    "Champsosaurus",
+    "🐊",
+    2,
+    "Champsosaurus"
+   ],
+   "sau": [
+    "Saurornitholestes",
+    "🪶",
+    3,
+    "Saurornitholestes"
+   ],
+   "gor": [
+    "Gorgosaurus",
+    "🦖",
+    3,
+    "Gorgosaurus"
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "ins",
+    "likely",
+    "Many insects feed on plants."
+   ],
+   [
+    "pla",
+    "sty",
+    "likely",
+    "Its beak and rows of teeth were made for cropping and slicing plants."
+   ],
+   [
+    "pla",
+    "pro",
+    "likely",
+    "Hundreds of small teeth, packed together, ground its plants."
+   ],
+   [
+    "pla",
+    "euo",
+    "likely",
+    "A plant-eater that fed within about a metre of the ground."
+   ],
+   [
+    "pla",
+    "orn",
+    "likely",
+    "It had a beak and no teeth. Plants are the best guess."
+   ],
+   [
+    "pla",
+    "chi",
+    "likely",
+    "It had a beak and no teeth. It may have eaten plants and small animals."
+   ],
+   [
+    "ins",
+    "cit",
+    "likely",
+    "A small beaked dinosaur. Insects are a fair guess."
+   ],
+   [
+    "fis",
+    "tur",
+    "likely",
+    "Softshell turtles today eat fish and small water animals."
+   ],
+   [
+    "fis",
+    "cha",
+    "likely",
+    "Its long, narrow snout is like a fish-eater’s."
+   ],
+   [
+    "cit",
+    "gor",
+    "proof",
+    "The legs of two Citipes lay in the stomach of a young Gorgosaurus."
+   ],
+   [
+    "pro",
+    "gor",
+    "likely",
+    "Grown tyrannosaurs here fed on big plant-eaters. Tooth marks on bones show it."
+   ],
+   [
+    "sty",
+    "gor",
+    "likely",
+    "Grown tyrannosaurs here fed on big plant-eaters. Tooth marks on bones show it."
+   ],
+   [
+    "cit",
+    "sau",
+    "likely",
+    "A small hunter, and a smaller neighbour. No meal has been found."
+   ],
+   [
+    "sty",
+    "sau",
+    "likely",
+    "Tooth marks on the frill of a young horned dinosaur here came from a small hunter. It may have been dead already."
+   ]
+  ]
+ }
+}
