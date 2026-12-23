@@ -105,6 +105,118 @@
       30.1
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -1.4,
+      49.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -28.3,
+      58.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -52.8,
+      58.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -45,
+      7.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -18,
+      8.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -43,
+      -50.7
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -32.4,
+      15.2
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -41.8,
+      38.2
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -16,
+      -27.3
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -53.2,
+      -6.1
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -3.7,
+      73.4
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -53.6,
+      -45.8
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -53.6,
+      -25.6
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -2.8,
+      -15.8
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -50.9,
+      47.6
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -29.1,
+      -0.5
+     ],
+     "n": 3
     }
    ]
   },
@@ -125,6 +237,27 @@
      "at": [
       -23.2,
       -48.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -28.9,
+      42.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -10.6,
+      -65.7
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -11.7,
+      -47.3
      ],
      "n": 1
     }
@@ -229,6 +362,48 @@
       10.7
      ],
      "n": 2
+    },
+    {
+     "at": [
+      18.2,
+      -8.1
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      18.1,
+      -55.5
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      42.5,
+      -15.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      42.3,
+      50.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      31.7,
+      -12.5
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      17.4,
+      -71.1
+     ],
+     "n": 2
     }
    ]
   },
@@ -278,6 +453,48 @@
       -44.5
      ],
      "n": 1
+    },
+    {
+     "at": [
+      53.5,
+      52.2
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      52,
+      -58
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      27.5,
+      -37.8
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      10.1,
+      -37
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      31.1,
+      -59.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      59,
+      18.5
+     ],
+     "n": 4
     }
    ]
   },
@@ -334,6 +551,48 @@
       -66.1
      ],
      "n": 1
+    },
+    {
+     "at": [
+      21.8,
+      64.5
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      58.5,
+      -16.1
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      45.9,
+      12.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      9.5,
+      16.7
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      11.6,
+      28.5
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      23.9,
+      28.5
+     ],
+     "n": 2
     }
    ]
   },
@@ -647,6 +906,220 @@
      0.9
     ]
    ]
+  },
+  {
+   "id": "leaf-litter",
+   "from": "ground",
+   "says": "Fallen leaves, soft and deep. Beetles live under them.",
+   "look": "brown and gold leaves in the shade",
+   "outline": [
+    [
+     -66,
+     -18
+    ],
+    [
+     -30,
+     -20
+    ],
+    [
+     -17,
+     -8
+    ],
+    [
+     -14,
+     10
+    ],
+    [
+     -22,
+     30
+    ],
+    [
+     -66,
+     34
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4c3a24",
+     "#6e5533"
+    ],
+    "leaf": "#6b7a35",
+    "plants": 0.45,
+    "clump_m": 5,
+    "edge_m": 7
+   }
+  },
+  {
+   "id": "young-wood",
+   "from": "regrowth",
+   "says": "Young trees, crowding up to the light.",
+   "look": "fresh, bright green",
+   "outline": [
+    [
+     -66,
+     42
+    ],
+    [
+     -28,
+     38
+    ],
+    [
+     -8,
+     46
+    ],
+    [
+     -6,
+     86
+    ],
+    [
+     -66,
+     86
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#4a522b",
+     "#66703a"
+    ],
+    "leaf": "#83a843",
+    "plants": 1,
+    "clump_m": 5,
+    "edge_m": 7
+   }
+  },
+  {
+   "id": "flower-glade",
+   "from": "flowers",
+   "says": "A gap in the trees, where flowers opened for the birds.",
+   "look": "a sunny clearing",
+   "outline": [
+    [
+     -66,
+     -86
+    ],
+    [
+     -10,
+     -86
+    ],
+    [
+     -8,
+     -56
+    ],
+    [
+     -20,
+     -38
+    ],
+    [
+     -46,
+     -34
+    ],
+    [
+     -66,
+     -40
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#6f6a3a",
+     "#8f8a50"
+    ],
+    "leaf": "#8fae4c",
+    "plants": 0.85,
+    "clump_m": 4,
+    "edge_m": 7
+   }
+  },
+  {
+   "id": "close-crowns",
+   "from": "trees",
+   "says": "Broad-leaved trees, high above you.",
+   "look": "big rounded crowns",
+   "form": "broadleaf",
+   "tall_m": 22,
+   "crown_m": 13,
+   "tint": [
+    "#20502c",
+    "#3c7738",
+    "#83ab4c"
+   ],
+   "scatter": {
+    "gap_m": 15,
+    "keep": 0.42,
+    "shore_m": [
+     3,
+     900
+    ],
+    "within": "leaf-litter"
+   }
+  },
+  {
+   "id": "saplings",
+   "from": "regrowth",
+   "says": "A young tree.",
+   "look": "small bright crowns",
+   "form": "broadleaf",
+   "tall_m": 9,
+   "crown_m": 5.4,
+   "tint": [
+    "#3c7030",
+    "#68a03f",
+    "#b0cf64"
+   ],
+   "scatter": {
+    "gap_m": 7,
+    "keep": 0.55,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "young-wood"
+   }
+  },
+  {
+   "id": "glade-bushes",
+   "from": "flowers",
+   "says": "A bush whose flowers birds visited.",
+   "look": "round, leafy bushes",
+   "form": "bush",
+   "tall_m": 2.4,
+   "crown_m": 3.8,
+   "tint": [
+    "#3f6e30",
+    "#6f9c42",
+    "#b4c968"
+   ],
+   "scatter": {
+    "gap_m": 7.4,
+    "keep": 0.5,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "flower-glade"
+   }
+  },
+  {
+   "id": "forest-ferns",
+   "from": "ground",
+   "says": "Ferns in the shade.",
+   "look": "crowns of fronds",
+   "form": "fern",
+   "tall_m": 1.1,
+   "crown_m": 2.2,
+   "tint": [
+    "#2c5a2a",
+    "#4f8238",
+    "#8fb452"
+   ],
+   "scatter": {
+    "gap_m": 6.4,
+    "keep": 0.45,
+    "shore_m": [
+     1,
+     900
+    ],
+    "within": "leaf-litter"
+   }
   }
  ],
  "never": [

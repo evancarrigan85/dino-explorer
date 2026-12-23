@@ -544,6 +544,290 @@
      "dir": -1
     }
    ]
+  },
+  {
+   "id": "open-glade",
+   "from": "low-plants",
+   "says": "An open patch, thick with low, leafy plants. Good feeding for a herd.",
+   "look": "soft bright green, trodden into paths",
+   "outline": [
+    [
+     28,
+     -108
+    ],
+    [
+     92,
+     -112
+    ],
+    [
+     92,
+     -58
+    ],
+    [
+     70,
+     -52
+    ],
+    [
+     48,
+     -62
+    ],
+    [
+     34,
+     -80
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#66653a",
+     "#837f4c"
+    ],
+    "leaf": "#7f9a45",
+    "plants": 0.95,
+    "clump_m": 8,
+    "edge_m": 10
+   }
+  },
+  {
+   "id": "leaf-hollow",
+   "from": "soil",
+   "says": "A wet hollow, black with last year’s leaves.",
+   "look": "dark mats of dead plants, and a gleam of water",
+   "outline": [
+    [
+     -90,
+     -104
+    ],
+    [
+     -14,
+     -108
+    ],
+    [
+     -8,
+     -84
+    ],
+    [
+     -26,
+     -68
+    ],
+    [
+     -58,
+     -64
+    ],
+    [
+     -90,
+     -72
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#2f2c22",
+     "#47412f"
+    ],
+    "leaf": "#53683a",
+    "plants": 0.7,
+    "clump_m": 5,
+    "edge_m": 8
+   }
+  },
+  {
+   "id": "flood-sand",
+   "from": "floods",
+   "says": "Sand from an old flood, spread out between the trees.",
+   "look": "a pale tan fan, streaked by the water that laid it",
+   "outline": [
+    [
+     56,
+     -2
+    ],
+    [
+     72,
+     -10
+    ],
+    [
+     92,
+     -6
+    ],
+    [
+     92,
+     34
+    ],
+    [
+     66,
+     30
+    ],
+    [
+     56,
+     16
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#a98f63",
+     "#cbb283"
+    ],
+    "leaf": "#8a8f4c",
+    "plants": 0.3,
+    "clump_m": 6,
+    "edge_m": 8,
+    "rip": 0.15
+   }
+  },
+  {
+   "id": "far-bank",
+   "from": "soil",
+   "says": "Grey, heavy ground on the far side of the river.",
+   "look": "grey-green mud with rusty spots, and young trees",
+   "outline": [
+    [
+     -90,
+     62
+    ],
+    [
+     -64,
+     60
+    ],
+    [
+     -38,
+     74
+    ],
+    [
+     0,
+     96
+    ],
+    [
+     26,
+     112
+    ],
+    [
+     -90,
+     112
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#6a6a55",
+     "#888670"
+    ],
+    "leaf": "#6d8848",
+    "plants": 0.62,
+    "clump_m": 7,
+    "edge_m": 8
+   }
+  },
+  {
+   "id": "glade-shrubs",
+   "from": "low-plants",
+   "says": "Leafy, soft-stemmed plants, up to your shoulder.",
+   "look": "round green tufts",
+   "form": "bush",
+   "tall_m": 1.5,
+   "crown_m": 2.6,
+   "tint": [
+    "#3f6225",
+    "#6c8f38",
+    "#aec465"
+   ],
+   "scatter": {
+    "gap_m": 5.2,
+    "keep": 0.5,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "open-glade"
+   }
+  },
+  {
+   "id": "hollow-ferns",
+   "from": "few-others",
+   "says": "Ferns. There were only a few here.",
+   "look": "small crowns of fronds",
+   "form": "fern",
+   "tall_m": 1,
+   "crown_m": 1.9,
+   "tint": [
+    "#2f5426",
+    "#547a37",
+    "#93b25a"
+   ],
+   "scatter": {
+    "gap_m": 7,
+    "keep": 0.42,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "leaf-hollow"
+   }
+  },
+  {
+   "id": "hollow-snags",
+   "from": "sand",
+   "says": "A dead tree, still standing.",
+   "look": "bare grey branches",
+   "form": "snag",
+   "tall_m": 7,
+   "crown_m": 4,
+   "tint": [
+    "#4a4238",
+    "#7a6e5c",
+    "#a89a80"
+   ],
+   "scatter": {
+    "gap_m": 17,
+    "keep": 0.4,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "leaf-hollow"
+   }
+  },
+  {
+   "id": "young-trees",
+   "from": "trees",
+   "says": "Young trees, growing back on the flood sand.",
+   "look": "small, bright crowns",
+   "form": "broadleaf",
+   "tall_m": 4.5,
+   "crown_m": 3.6,
+   "tint": [
+    "#4b6d29",
+    "#7c9d3e",
+    "#bccf6e"
+   ],
+   "scatter": {
+    "gap_m": 7.5,
+    "keep": 0.5,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "flood-sand"
+   }
+  },
+  {
+   "id": "far-wood",
+   "from": "trees",
+   "says": "More of the wood, across the river.",
+   "look": "small rounded crowns, close together",
+   "form": "broadleaf",
+   "tall_m": 11,
+   "crown_m": 8,
+   "tint": [
+    "#2f5a2b",
+    "#4f7f38",
+    "#8fae52"
+   ],
+   "scatter": {
+    "gap_m": 8.5,
+    "keep": 0.55,
+    "shore_m": [
+     1.5,
+     900
+    ],
+    "within": "far-bank"
+   }
   }
  ],
  "never": [
@@ -674,6 +958,22 @@
      ],
      "n": 3,
      "young": 1
+    },
+    {
+     "at": [
+      -23.5,
+      95.6
+     ],
+     "n": 6,
+     "young": 1
+    },
+    {
+     "at": [
+      70.9,
+      -84.7
+     ],
+     "n": 6,
+     "young": 1
     }
    ]
   },
@@ -716,6 +1016,13 @@
       57.1
      ],
      "n": 1
+    },
+    {
+     "at": [
+      63.6,
+      -38.2
+     ],
+     "n": 2
     }
    ]
   },
@@ -771,6 +1078,27 @@
       -18.3
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -35.7,
+      -90.1
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      8,
+      -37.2
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      49.1,
+      -91
+     ],
+     "n": 3
     }
    ]
   },
@@ -833,11 +1161,31 @@
       93.6
      ],
      "n": 3
+    },
+    {
+     "at": [
+      47.4,
+      98
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -24,
+      -86.4
+     ],
+     "n": 2
     }
    ]
   },
   {
-   "name": "Champsosaurus", "croc": {"head": 0.21, "snout": 0.74, "wide": 0.1, "bare": true},
+   "name": "Champsosaurus",
+   "croc": {
+    "head": 0.21,
+    "snout": 0.74,
+    "wide": 0.1,
+    "bare": true
+   },
    "plan": "croc",
    "len_m": 2,
    "zone": "water",
@@ -896,7 +1244,23 @@
    ],
    "start": 0.2,
    "says": "Flat, round turtles. Several kinds have been found in these rocks.",
-   "n": 4
+   "n": 4,
+   "groups": [
+    {
+     "at": [
+      -11.2,
+      15.1
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -16.9,
+      10.9
+     ],
+     "n": 3
+    }
+   ]
   },
   {
    "name": "gar",
@@ -952,6 +1316,48 @@
       -76.2
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -74.9,
+      0
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -8.6,
+      26.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      23.4,
+      52.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -56.6,
+      -26.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -56.6,
+      -52.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -56.6,
+      -79
+     ],
+     "n": 2
     }
    ]
   },
@@ -988,6 +1394,20 @@
       80.8
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -58.1,
+      70.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -76.8,
+      35.9
+     ],
+     "n": 2
     }
    ]
   },
@@ -1017,6 +1437,34 @@
       -39.8
      ],
      "n": 1
+    },
+    {
+     "at": [
+      8.2,
+      -57.4
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      55.1,
+      -7.5
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      27.6,
+      -89
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      20.9,
+      -25.9
+     ],
+     "n": 3
     }
    ]
   },
@@ -1039,6 +1487,34 @@
       -8.1
      ],
      "n": 1
+    },
+    {
+     "at": [
+      56.5,
+      93.4
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -61.3,
+      49.5
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      15.4,
+      97.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -25.5,
+      -44.7
+     ],
+     "n": 2
     }
    ]
   },
@@ -1075,6 +1551,20 @@
       13
      ],
      "n": 1
+    },
+    {
+     "at": [
+      33.7,
+      94.3
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -40.1,
+      63.8
+     ],
+     "n": 2
     }
    ]
   },
@@ -1111,6 +1601,41 @@
       23.7
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -34.4,
+      67.9
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      61.6,
+      94.3
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      5.5,
+      91.5
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      2.4,
+      83.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -77.6,
+      30.6
+     ],
+     "n": 2
     }
    ]
   }

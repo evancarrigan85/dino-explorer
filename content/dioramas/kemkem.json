@@ -494,6 +494,266 @@
      -49.1
     ]
    ]
+  },
+  {
+   "id": "red-ground",
+   "from": "banks",
+   "says": "Reddish sandstone, close under the sand.",
+   "look": "a broad rust-red flat with a scatter of stones",
+   "outline": [
+    [
+     84,
+     -56
+    ],
+    [
+     128,
+     -74
+    ],
+    [
+     176,
+     -40
+    ],
+    [
+     176,
+     26
+    ],
+    [
+     132,
+     40
+    ],
+    [
+     92,
+     22
+    ],
+    [
+     80,
+     -14
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#a9674a",
+     "#cb8f6c"
+    ],
+    "leaf": "#8d8a4c",
+    "plants": 0.2,
+    "clump_m": 9,
+    "edge_m": 12,
+    "stone": 0.3
+   }
+  },
+  {
+   "id": "pebble-plain",
+   "from": "banks",
+   "says": "Small pebbles, dropped by floods long ago.",
+   "look": "grey-buff ground, combed by old currents",
+   "outline": [
+    [
+     26,
+     -132
+    ],
+    [
+     96,
+     -150
+    ],
+    [
+     130,
+     -92
+    ],
+    [
+     86,
+     -62
+    ],
+    [
+     62,
+     -66
+    ],
+    [
+     30,
+     -78
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#8f8672",
+     "#b3a98f"
+    ],
+    "leaf": "#8a8f58",
+    "plants": 0.12,
+    "clump_m": 8,
+    "edge_m": 10,
+    "stone": 0.5,
+    "rip": 0.15
+   }
+  },
+  {
+   "id": "grove-floor",
+   "from": "trees",
+   "says": "Under the conifers: old needles, cones and shade.",
+   "look": "soft brown ground, dark under the trees",
+   "outline": [
+    [
+     86,
+     46
+    ],
+    [
+     130,
+     52
+    ],
+    [
+     150,
+     96
+    ],
+    [
+     128,
+     140
+    ],
+    [
+     88,
+     128
+    ],
+    [
+     76,
+     92
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#5a4731",
+     "#7a6242"
+    ],
+    "leaf": "#6c7f42",
+    "plants": 0.55,
+    "clump_m": 7,
+    "edge_m": 10
+   }
+  },
+  {
+   "id": "wet-edge",
+   "from": "small-plants",
+   "says": "Damp ground by the side channel, green with low plants.",
+   "look": "a deep green ribbon",
+   "outline": [
+    [
+     92,
+     80
+    ],
+    [
+     78,
+     72
+    ],
+    [
+     70,
+     40
+    ],
+    [
+     58,
+     22
+    ],
+    [
+     59,
+     -6
+    ],
+    [
+     50,
+     -32
+    ],
+    [
+     60,
+     -34
+    ],
+    [
+     76,
+     -18
+    ],
+    [
+     76,
+     16
+    ],
+    [
+     90,
+     38
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#5c5a38",
+     "#7c784c"
+    ],
+    "leaf": "#5f8a3c",
+    "plants": 0.95,
+    "clump_m": 5,
+    "edge_m": 6
+   }
+  },
+  {
+   "id": "grove",
+   "from": "trees",
+   "says": "Tall conifers, probably relatives of monkey-puzzle trees.",
+   "look": "tiers of branches on straight trunks",
+   "form": "conifer",
+   "tall_m": 20,
+   "crown_m": 9,
+   "tint": [
+    "#22402a",
+    "#3c6238",
+    "#7f9c55"
+   ],
+   "scatter": {
+    "gap_m": 15,
+    "keep": 0.55,
+    "shore_m": [
+     3,
+     900
+    ],
+    "within": "grove-floor"
+   }
+  },
+  {
+   "id": "edge-ferns",
+   "from": "small-plants",
+   "says": "Low leafy plants and a few ferns.",
+   "look": "small crowns of fronds",
+   "form": "fern",
+   "tall_m": 1.2,
+   "crown_m": 2.6,
+   "tint": [
+    "#33602b",
+    "#5f8f3c",
+    "#a3c262"
+   ],
+   "scatter": {
+    "gap_m": 7,
+    "keep": 0.5,
+    "shore_m": [
+     0.8,
+     900
+    ],
+    "within": "wet-edge"
+   }
+  },
+  {
+   "id": "dry-bushes",
+   "from": "small-plants",
+   "says": "A small, tough plant.",
+   "look": "dusty green tufts",
+   "form": "bush",
+   "tall_m": 1.6,
+   "crown_m": 3.2,
+   "tint": [
+    "#5a6234",
+    "#868a4c",
+    "#b9b678"
+   ],
+   "scatter": {
+    "gap_m": 15,
+    "keep": 0.42,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "red-ground"
+   }
   }
  ],
  "never": [
@@ -561,6 +821,13 @@
       82
      ],
      "n": 1
+    },
+    {
+     "at": [
+      40.4,
+      95.6
+     ],
+     "n": 1
     }
    ]
   },
@@ -581,7 +848,44 @@
     ],
     "coat": "bands"
    },
-   "tone": "#9a7b46"
+   "tone": "#9a7b46",
+   "groups": [
+    {
+     "at": [
+      88.2,
+      15.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      166.5,
+      8.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      47,
+      -97.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      140.7,
+      3.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      165.5,
+      -13.3
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "an abelisaurid",
@@ -606,7 +910,30 @@
     ],
     "coat": "blotch"
    },
-   "tone": "#8c5a4a"
+   "tone": "#8c5a4a",
+   "groups": [
+    {
+     "at": [
+      84.1,
+      -25.1
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      124.5,
+      43
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      114.5,
+      24.8
+     ],
+     "n": 1
+    }
+   ]
   },
   {
    "name": "Rebbachisaurus",
@@ -662,6 +989,27 @@
       -36.4
      ],
      "n": 1
+    },
+    {
+     "at": [
+      38.9,
+      37.4
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      72.4,
+      -130.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      124.8,
+      -79.9
+     ],
+     "n": 3
     }
    ]
   },
@@ -683,11 +1031,51 @@
       -36.2
      ],
      "n": 3
+    },
+    {
+     "at": [
+      -31.7,
+      -3.5
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -46.9,
+      22.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -22.2,
+      -15.1
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -26.9,
+      46.6
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -18.9,
+      -50.1
+     ],
+     "n": 4
     }
    ]
   },
   {
-   "name": "Elosuchus", "croc": {"head": 0.2, "snout": 0.74, "wide": 0.26},
+   "name": "Elosuchus",
+   "croc": {
+    "head": 0.2,
+    "snout": 0.74,
+    "wide": 0.26
+   },
    "plan": "croc",
    "len_m": 7.7,
    "zone": "water",
@@ -695,7 +1083,44 @@
     -90,
     -32
    ],
-   "says": "A big, long-snouted, fish-eating relative of crocodiles."
+   "says": "A big, long-snouted, fish-eating relative of crocodiles.",
+   "groups": [
+    {
+     "at": [
+      -4.2,
+      -67.2
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -10.5,
+      50.1
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      11.6,
+      72.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -81.9,
+      0.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -27.8,
+      100.3
+     ],
+     "n": 4
+    }
+   ]
   },
   {
    "name": "Onchopristis",
@@ -716,6 +1141,48 @@
       94.7
      ],
      "n": 3
+    },
+    {
+     "at": [
+      -69.4,
+      -38.9
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -65.8,
+      33.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -60.6,
+      16.3
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -7.8,
+      -32.2
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      8.8,
+      94.2
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -71.9,
+      -14.9
+     ],
+     "n": 4
     }
    ]
   },
@@ -729,7 +1196,51 @@
     -50.4
    ],
    "says": "A giant coelacanth.",
-   "n": 3
+   "n": 3,
+   "groups": [
+    {
+     "at": [
+      -60.2,
+      -22.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -14.3,
+      68.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -6.6,
+      117.6
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -55.1,
+      -61.3
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -24.9,
+      -78.7
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      1.5,
+      32.9
+     ],
+     "n": 3
+    }
+   ]
   },
   {
    "name": "Neoceratodus",
@@ -747,6 +1258,41 @@
      "at": [
       77.1,
       32.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      44.9,
+      -58
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -57.3,
+      28.9
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -47.2,
+      62
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      13.2,
+      27.1
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -71.3,
+      23
      ],
      "n": 2
     }
@@ -770,6 +1316,20 @@
       54.2
      ],
      "n": 3
+    },
+    {
+     "at": [
+      32.5,
+      -85.5
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      34.3,
+      -69.1
+     ],
+     "n": 2
     }
    ]
   },

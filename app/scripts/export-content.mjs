@@ -470,6 +470,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       // a meeting of a hunter and its prey rests on the place's own food web; where the web has no such pair the grid must call it imagined, and it may only be a small one running off or keeping still
       for (const m of grid.meets) if (!ties.some(q => q[0] === m.hunter && q[1] === m.prey) && (m.sure !== 'imagined' || Object.keys(m.cards).some(c => c !== 'dash' && c !== 'freeze'))) say('the grid has ' + m.hunter + ' hunting ' + m.prey + ', which the food web here does not');
       for (const f of grid.first || []) if (!grid.meets.some(m => m.hunter === f.hunter && m.prey === f.prey && m.cards[f.card])) say('the meeting it opens on is not in the grid'); }
+    // who feeds on plants, from the same food web: they graze when they stop (scene.ts, busy)
+    if (web) { const green = Object.keys(web.nodes).filter(k => /plant|leaves|grass/i.test(web.nodes[k][0]) && !/rotting|floating|carcass/i.test(web.nodes[k][0])); for (const [food, eater] of web.links) if (green.includes(food)) { const c = cast.find(q => q.name === nameOf(eater)); if (c) c.grazes = true; } }
     list.push({ ...D, cast, ties, grid, about: undefined, story: fs.existsSync(path.join(ROOT, 'content', 'stories', D.site + '.json')), at: S.at, decisions: Object.fromEntries([...used].map(id => [id, { says: dec[id].says, status: dec[id].status, why: dec[id].why, layer: dec[id].layer, refs: dec[id].refs || [] }])),
       refs: Object.fromEntries([...new Set([...used].flatMap(id => dec[id].refs || []))].map(k => [k, B.refs[k]])) });
   }

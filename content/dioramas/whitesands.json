@@ -89,6 +89,20 @@
       -35.2
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -2.5,
+      40.2
+     ],
+     "n": 4
+    },
+    {
+     "at": [
+      -28.9,
+      -38.2
+     ],
+     "n": 4
     }
    ]
   },
@@ -116,6 +130,41 @@
      "at": [
       -26.7,
       -16.3
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -27.2,
+      -7.5
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -6.5,
+      27.2
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -18,
+      29.4
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      -21.8,
+      -15.9
+     ],
+     "n": 1
+    },
+    {
+     "at": [
+      1.6,
+      37.6
      ],
      "n": 1
     }
@@ -168,6 +217,48 @@
       39.3
      ],
      "n": 1
+    },
+    {
+     "at": [
+      -11.1,
+      -15.9
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -23,
+      9.5
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      -30.3,
+      -24.8
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -30.8,
+      9.5
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -8.4,
+      16.2
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      -30.3,
+      31.1
+     ],
+     "n": 3
     }
    ]
   },
@@ -268,6 +359,41 @@
       6.6
      ],
      "n": 2
+    },
+    {
+     "at": [
+      3.1,
+      29.7
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      10.1,
+      -15.1
+     ],
+     "n": 2
+    },
+    {
+     "at": [
+      8.4,
+      -15.2
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      6.5,
+      6.5
+     ],
+     "n": 3
+    },
+    {
+     "at": [
+      6.5,
+      -38.3
+     ],
+     "n": 3
     }
    ]
   }
@@ -685,6 +811,174 @@
       3
      ]
     ]
+   }
+  },
+  {
+   "id": "pale-crust",
+   "from": "ground",
+   "says": "A pale crust of gypsum, a soft white mineral.",
+   "look": "almost white, cracked into plates",
+   "outline": [
+    [
+     -30,
+     -14
+    ],
+    [
+     -16,
+     -15
+    ],
+    [
+     -11,
+     -6
+    ],
+    [
+     -12,
+     5
+    ],
+    [
+     -18,
+     8
+    ],
+    [
+     -30,
+     9
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#c9c0a8",
+     "#e6dfcb"
+    ],
+    "leaf": "#94966c",
+    "plants": 0.08,
+    "clump_m": 3,
+    "edge_m": 3.5
+   }
+  },
+  {
+   "id": "sage-flat",
+   "from": "shrubs",
+   "says": "Drier ground, grey-green with sagebrush.",
+   "look": "small bushes on buff earth",
+   "outline": [
+    [
+     -30,
+     24
+    ],
+    [
+     -14,
+     24
+    ],
+    [
+     -9,
+     30
+    ],
+    [
+     -8,
+     50
+    ],
+    [
+     -30,
+     50
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#96835c",
+     "#b7a47a"
+    ],
+    "leaf": "#7f8558",
+    "plants": 0.22,
+    "clump_m": 2.2,
+    "edge_m": 5
+   }
+  },
+  {
+   "id": "black-mud",
+   "from": "dark-mud",
+   "says": "Dark mud, wet all year. Reeds love it.",
+   "look": "nearly black, with green edges",
+   "outline": [
+    [
+     -30,
+     -50
+    ],
+    [
+     -2,
+     -50
+    ],
+    [
+     -2,
+     -34
+    ],
+    [
+     -8,
+     -27
+    ],
+    [
+     -20,
+     -26
+    ],
+    [
+     -30,
+     -30
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#2f2e2a",
+     "#4a483f"
+    ],
+    "leaf": "#6d8a48",
+    "plants": 0.75,
+    "clump_m": 2.6,
+    "edge_m": 3
+   }
+  },
+  {
+   "id": "reed-bed",
+   "from": "marsh-plants",
+   "says": "Reeds, sedges and cattails.",
+   "look": "tall green stems in clumps",
+   "form": "reeds",
+   "tall_m": 1.9,
+   "crown_m": 1.4,
+   "tint": [
+    "#54702f",
+    "#86a04a",
+    "#c0c97a"
+   ],
+   "scatter": {
+    "gap_m": 2.3,
+    "keep": 0.5,
+    "shore_m": [
+     0.2,
+     900
+    ],
+    "within": "black-mud"
+   }
+  },
+  {
+   "id": "thick-sage",
+   "from": "shrubs",
+   "says": "Sagebrush.",
+   "look": "silvery round bushes",
+   "form": "bush",
+   "tall_m": 1,
+   "crown_m": 1.5,
+   "tint": [
+    "#66704e",
+    "#929b74",
+    "#c0c5a2"
+   ],
+   "scatter": {
+    "gap_m": 2.8,
+    "keep": 0.5,
+    "shore_m": [
+     2,
+     900
+    ],
+    "within": "sage-flat"
    }
   }
  ],
