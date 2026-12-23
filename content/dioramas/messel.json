@@ -1030,6 +1030,52 @@
    }
   },
   {
+   "id": "dark-bank",
+   "from": "shore",
+   "says": "Dark, damp mud in the shade, where the trees lean out over the lake.",
+   "look": "shiny dark mud, with a few ferns",
+   "outline": [
+    [
+     -14,
+     -32
+    ],
+    [
+     -7,
+     -54
+    ],
+    [
+     -6,
+     -86
+    ],
+    [
+     4,
+     -86
+    ],
+    [
+     0,
+     -46
+    ],
+    [
+     2,
+     -27
+    ],
+    [
+     -5,
+     -19
+    ]
+   ],
+   "biome": {
+    "soil": [
+     "#2f2d28",
+     "#47433a"
+    ],
+    "leaf": "#4d7350",
+    "plants": 0.3,
+    "clump_m": 3,
+    "edge_m": 4
+   }
+  },
+  {
    "id": "close-crowns",
    "from": "trees",
    "says": "Broad-leaved trees, high above you.",
