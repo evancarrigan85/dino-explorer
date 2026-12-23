@@ -37,7 +37,7 @@ export interface Part { id: string; from: string; says: string; look: string; ce
 export type TreeForm = 'conifer' | 'broadleaf' | 'palm' | 'scale-tree' | 'stump' | 'bush' | 'reeds' | 'tussock' | 'fern' | 'snag';   // (the last five are low or bare: a shrub with no trunk, a stand of reeds, a tuft of tall grass, a crown of fronds, a dead tree)
 export type Land = 'sand' | 'forest' | 'dunes' | 'swamp' | 'plain' | 'reef' | 'sea' | 'floor' | 'shoals' | 'platform';   // which kind of ground a scene is drawn with (lands.ts)
 const LOW: TreeForm[] = ['bush', 'reeds', 'tussock', 'fern'];
-export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string; tint?: [string, string, string]; v?: number }   // (v: low plants come in eight shapes, each drawn once and used again)
+export interface Tree { x: number; y: number; form: TreeForm; tall: number; crown: number; part: string; tint?: [string, string, string]; v?: number; heads?: boolean }   // (v: low plants come in eight shapes, each drawn once and used again)
 export interface Cast { name: string; croc?: import('./crocs').Croc;   // (a crocodile's build, seen from above: crocs.ts)
   treads?: import('./side').Treads;   // (on a river bank seen from the side: where each one walks, moment by moment, bank.ts)
   swims?: import('./side').Swims;   // (in a sea seen from the side: how it swims, side.ts)
@@ -171,11 +171,11 @@ export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
   const s = from[scene.light.sun_from] || from['south-west'];
   // Trees: placed by hand (`at`), or by a rule (`scatter`): one to a square of `gap_m`, moved inside it by the fixed scramble, `keep` of
   // them kept, on dry land the given metres from water, and none in a clearing. The same scene always has the same wood.
-  const trees: Tree[] = scene.ground.flatMap((g, gi) => { if (!g.tall_m) return []; const form = g.form || 'conifer', tall = g.tall_m, crown = g.crown_m || 10, made: Tree[] = (g.at || []).map(p => ({ x: p[0], y: p[1], form, tall, crown, part: g.id, tint: g.tint })), sc = g.scatter;
+  const trees: Tree[] = scene.ground.flatMap((g, gi) => { if (!g.tall_m) return []; const form = g.form || 'conifer', tall = g.tall_m, crown = g.crown_m || 10, made: Tree[] = (g.at || []).map(p => ({ x: p[0], y: p[1], form, tall, crown, part: g.id, tint: g.tint, heads: scene.t < 60 })), sc = g.scatter;
     if (sc) { const m = Math.ceil(scene.world_m.w / 2 / sc.gap_m), n = Math.ceil(scene.world_m.h / 2 / sc.gap_m), [lo, hi] = sc.shore_m || [2, 1e9];
       for (let j = -n; j <= n; j++) for (let i = -m; i <= m; i++) { if (hash(i, j, gi * 9 + 71) > sc.keep) continue; const x = (i + 0.8 * (hash(i, j, gi * 9 + 72) - 0.5)) * sc.gap_m, y = (j + 0.8 * (hash(i, j, gi * 9 + 73) - 0.5)) * sc.gap_m;
         if ((sc.clear || []).some(c => Math.hypot(c[0] - x, c[1] - y) < c[2])) continue; if (sc.within && !biomes.some(q => q.id === sc.within && inside(q.p, x, y))) continue; const s = at(x, y); if (s.k === 'water' || s.shore < lo || s.shore > hi) continue;
-        const v = LOW.includes(form) ? Math.floor(8 * hash(i, j, gi * 9 + 74)) : undefined, z = v == null ? 0.78 + 0.4 * hash(i, j, gi * 9 + 74) : 0.7 + 0.075 * v; made.push({ v, x, y, form, tall: tall * z, crown: crown * z, part: g.id, tint: g.tint }); } }
+        const v = LOW.includes(form) ? Math.floor(8 * hash(i, j, gi * 9 + 74)) : undefined, z = v == null ? 0.78 + 0.4 * hash(i, j, gi * 9 + 74) : 0.7 + 0.075 * v; made.push({ v, x, y, form, tall: tall * z, crown: crown * z, part: g.id, tint: g.tint, heads: scene.t < 60 }); } }
     return made; });
   return { scene, mid, west, east, bank, bar, pools, dune, swales, swale, surface, rise, hills, boulders, nests: scene.ground.flatMap(g => g.nests || []), burrows: scene.ground.flatMap(g => g.burrows || []), domes: scene.ground.flatMap(g => g.domes || []), cones: scene.ground.flatMap(g => g.cones || []), prints: scene.ground.flatMap(g => g.prints || []), reefs, reef, biomes, country, trees, carcasses: scene.ground.flatMap(g => g.carcasses || []), logs: part('logs')?.at || [], sun: [s[0] * scene.light.shadow, s[1] * scene.light.shadow], near, kind, wet, at,
     poolAt: (x, y) => { const i = pools.findIndex(p => inside(p, x, y)); return i < 0 ? null : wetParts[i].id; },

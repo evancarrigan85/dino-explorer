@@ -15,7 +15,7 @@
 import { paintSide, seenSide } from './side';
 import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
-import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
+import { SAND, palOf, vn, ground, standing, snagOf, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
 import { litGround } from './terrain';
 import { mood, gust, onGround, overAll, seaLight } from './weather';
 import { solids, inTheRound, solidShadeOf, type Lying } from './bodies';
@@ -153,6 +153,7 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
   L.trees.forEach(({ x: tx, y: ty, tall, crown, form }, ti) => { const [x0, y0] = P([tx, ty]), m = (crown + tall) * ppm; if (x0 < box[0] - m || x0 > box[2] + m || y0 < box[1] - m || y0 > box[3] + m) return;
     const [x1, y1] = P([tx + L.sun[0] * tall, ty + L.sun[1] * tall]), a = Math.atan2(y1 - y0, x1 - x0);
     c.lineWidth = Math.max(1.2, 0.8 * ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (x1 - x0) * 0.6, y0 + (y1 - y0) * 0.6); c.stroke();
+    if (form === 'snag') { const g = snagOf(ti), dx = Math.cos(a), dy = Math.sin(a), at = (f: number) => [x0 + (x1 - x0) * f * g.up, y0 + (y1 - y0) * f * g.up]; c.lineWidth = Math.max(1, 0.05 * tall * ppm); c.beginPath(); c.moveTo(x0, y0); c.lineTo(...at(1) as [number, number]); c.stroke(); c.lineWidth *= 0.4; c.beginPath(); for (const [f, s, l0, up] of g.arms) { const [px, py] = at(f), l = crown * 0.5 * ppm * l0; c.moveTo(px, py); c.lineTo(px + dx * l * up - dy * s * l * 0.8, py + dy * l * up + dx * s * l * 0.8); } c.stroke(); return; }   // (a dead tree has no crown: the shadow is its trunk and what arms it has)
     const mx = x0 + (x1 - x0) * 0.76, my = y0 + (y1 - y0) * 0.76, ra = Math.max(tall * 0.27, crown * 0.36) * ppm, rb = crown * 0.46 * ppm, ca = Math.cos(a), sa = Math.sin(a); c.beginPath();
     if (form === 'palm') { for (let i = 0; i < 11; i++) { const u = (i + 0.6 * hash(ti, i, 55)) * TAU / 11, ex = Math.cos(u) * ra, ey = Math.sin(u) * rb, n = 0.09 * rb; c.moveTo(mx - Math.sin(u) * n, my + Math.cos(u) * n); c.lineTo(mx + ex * ca - ey * sa, my + ex * sa + ey * ca); c.lineTo(mx + Math.sin(u) * n, my - Math.cos(u) * n); c.closePath(); } }
     else { const n = 13; for (let i = 0; i <= n; i++) { const u = i / n * TAU, r0 = 0.8 + 0.3 * hash(ti, i % n, 153), r1 = 0.94 + 0.3 * hash(ti, i % n, 155), w = u - Math.PI / n, ex = Math.cos(u) * ra * r0, ey = Math.sin(u) * rb * r0, qx = Math.cos(w) * ra * r1 * 1.12, qy = Math.sin(w) * rb * r1 * 1.12; const X = mx + ex * ca - ey * sa, Y = my + ex * sa + ey * ca; if (i) c.quadraticCurveTo(mx + qx * ca - qy * sa, my + qx * sa + qy * ca, X, Y); else c.moveTo(X, Y); } }   // (the edge of a crown's shadow is lobed, as the crown is)

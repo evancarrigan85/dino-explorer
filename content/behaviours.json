@@ -780,7 +780,7 @@
    {
     "hunter": "Gorgosaurus",
     "prey": "Styracosaurus",
-    "card": "stand-off"
+    "card": "butt"
    },
    {
     "hunter": "Gorgosaurus",
@@ -795,17 +795,17 @@
    {
     "hunter": "Gorgosaurus",
     "prey": "Styracosaurus",
+    "card": "stand-off"
+   },
+   {
+    "hunter": "Gorgosaurus",
+    "prey": "Styracosaurus",
     "card": "charge"
    },
    {
     "hunter": "Saurornitholestes",
     "prey": "Citipes",
     "card": "dash"
-   },
-   {
-    "hunter": "Gorgosaurus",
-    "prey": "Styracosaurus",
-    "card": "butt"
    }
   ]
  },

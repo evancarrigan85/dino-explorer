@@ -29,7 +29,7 @@
  },
  "open": {
   "x": 0,
-  "y": 0,
+  "y": -2,
   "across_m": 44,
   "wide_m": 32
  },
@@ -182,28 +182,64 @@
    "pool": true,
    "outline": [
     [
-     34,
-     -18
+     33,
+     -17
     ],
     [
-     44,
-     -23
+     37,
+     -22
     ],
     [
-     56,
-     -20
+     43,
+     -21
     ],
     [
-     60,
-     -11
+     46,
+     -26
     ],
     [
      52,
-     -5
+     -27
+    ],
+    [
+     54,
+     -21
+    ],
+    [
+     61,
+     -20
+    ],
+    [
+     62,
+     -14
+    ],
+    [
+     57,
+     -12
+    ],
+    [
+     59,
+     -6
+    ],
+    [
+     52,
+     -3
+    ],
+    [
+     48,
+     -8
+    ],
+    [
+     43,
+     -6
     ],
     [
      40,
-     -7
+     -11
+    ],
+    [
+     35,
+     -11
     ]
    ]
   },
@@ -833,7 +869,7 @@
      [
       60,
       -72,
-      9
+      11
      ]
     ]
    }
@@ -842,7 +878,7 @@
    "id": "burnt-trunks",
    "from": "fire",
    "says": "A burnt tree, still standing.",
-   "look": "grey, bare trunks",
+   "look": "black, bare trunks",
    "form": "snag",
    "tall_m": 9,
    "crown_m": 4,
@@ -1019,8 +1055,8 @@
     {
      "of": "Styracosaurus",
      "at": [
-      9,
-      4
+      8,
+      3.5
      ],
      "len_m": 5,
      "old": 0.3,
@@ -1101,12 +1137,12 @@
    "len_m": 5.3,
    "zone": "bank",
    "home": [
-    -6,
-    -1
+    -5,
+    1
    ],
    "start": 0.2,
    "says": "A horned plant-eater with long spikes round its frill. Horned dinosaurs left footprints here, side by side.",
-   "n": 11,
+   "n": 10,
    "young": 3,
    "lives": "herd",
    "tone": "#9a5f3e",
@@ -1144,8 +1180,8 @@
    "len_m": 8.5,
    "zone": "bank",
    "home": [
-    34,
-    2
+    39,
+    -29
    ],
    "start": 0.3,
    "says": "A duck-billed plant-eater. It could walk on four legs or rear up on two.",
@@ -1178,6 +1214,14 @@
      ],
      "n": 3,
      "young": 1
+    },
+    {
+     "at": [
+      50,
+      1
+     ],
+     "n": 3,
+     "young": 1
     }
    ]
   },
@@ -1187,8 +1231,8 @@
    "len_m": 5.5,
    "zone": "bank",
    "home": [
-    -15,
-    -10
+    -10,
+    -15
    ],
    "start": 0.2,
    "says": "An armoured plant-eater with a club on its tail. One footprint found among the horned dinosaurs’ may be from its kind.",
@@ -1197,8 +1241,8 @@
    "groups": [
     {
      "at": [
-      46,
-      -44
+      30,
+      -20
      ],
      "n": 1
     },
@@ -1334,8 +1378,8 @@
      -16
     ],
     [
-     9,
-     3
+     17.5,
+     -5
     ],
     [
      -11,
@@ -1561,15 +1605,15 @@
  "acts": [
   {
    "at": 0,
-   "say": "Morning. The herd feeds along the river.",
+   "say": "Morning on the river plain. Everything is hungry.",
    "from": "the-moment",
-   "sun": 0.35,
-   "mist": 0.35,
+   "sun": 0.6,
+   "mist": 0.2,
    "wind": 0.15
   },
   {
    "at": 34,
-   "say": "Full sun. New ferns are growing on the burnt ground.",
+   "say": "Full sun. After a fire, green shoots come first.",
    "from": "fire",
    "sun": 1,
    "wind": 0.25,
@@ -1577,16 +1621,15 @@
   },
   {
    "at": 64,
-   "say": "The wind picks up, and lifts the old ash.",
+   "say": "The wind picks up. Clouds are building.",
    "from": "weather",
    "sun": 0.8,
    "wind": 0.85,
-   "cloud": 0.55,
-   "dust": 0.35
+   "cloud": 0.6
   },
   {
    "at": 90,
-   "say": "Rain. Nothing is left on the burnt ground to hold it.",
+   "say": "Rain. Where fire has bared the ground, it runs straight off.",
    "from": "fire-then-flood",
    "sun": 0.7,
    "wind": 0.6,
@@ -1596,7 +1639,7 @@
   },
   {
    "at": 126,
-   "say": "It clears. The flood leaves mud on everything.",
+   "say": "It clears. The flood leaves its mud behind.",
    "from": "fire-then-flood",
    "sun": 0.15,
    "wind": 0.15,
