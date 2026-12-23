@@ -125,7 +125,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     {onBack && <button className="lf-back" onClick={onBack}>← {backWord || 'Back'}</button>}
     <h2 className="lf-h2">{!besideHasOutline(x) && <Sil x={x} size={30} className="lf-h2sil" />}{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
     {familyOf(x.id) && <a className="dio-fam" href={familyHref(x.id)}><Creature id={x.id} scene={familyOf(x.id)!.land} label={x.n + ', drawn in code'} /><b>Meet the {familyOf(x.id)!.short} family <span aria-hidden="true">→</span></b></a>}
-    {x.sc && <GoHome h={x.sc[0]} />}
+    {x.sc && <GoHome h={x.sc[0]} folk={familyOf(x.id)?.tall} />}
     <Beside key={x.id} x={x} help={help} />
     <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>

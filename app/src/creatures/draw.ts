@@ -26,7 +26,7 @@ export interface Sheet {
   shoulder?: number; girth?: number; neckR?: number; neckSag?: number; arch?: number; tuck?: number; chest?: number; rear?: boolean; bend?: number; foreleg?: number; paw?: number; pitch?: number; throat?: number; stub?: number; line?: number; scale?: number; beat?: number;
   plates?: number; plate?: string; flank?: number; flankTail?: boolean; spikes?: [number, number, number, number][]; club?: number; frond?: boolean; cheek?: number; ridge?: number; sail2?: number;
   frill?: number; frillW?: number; frillSpikes?: [number, number, number?][]; frillBend?: number; windows?: boolean; studs?: boolean; brow?: number; browA?: number; browBend?: number; hornA?: number; boss?: boolean;
-  fur?: number; skirt?: number; ears?: number; earAt?: [number, number]; tusk?: number; sabre?: number; eyeAt?: [number, number]; eyeR?: number;
+  even?: boolean; fur?: number; skirt?: number; ears?: number; earAt?: [number, number]; tusk?: number; sabre?: number; eyeAt?: [number, number]; eyeR?: number;
   // swimmers and snakes
   flipper?: number; flipW?: number; hindflip?: number; fluke?: 'mosasaur' | 'crescent'; fin?: number; dorsal?: number; teeth?: boolean; coils?: number; sweep?: number; bends?: number;
   scars?: number;   // healed wounds about the jaws

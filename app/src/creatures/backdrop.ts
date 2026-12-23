@@ -6,6 +6,7 @@ const LOOKS: Record<string, { sky: [string, string]; far: string; mid: string; g
   swamp: { sky: ['#7fa08c', '#e8dfae'], far: '#6f8f78', mid: '#3f6248', ground: '#7d7a4e', dark: '#4c5236', leaf: '#4f7d3a' },
   river: { sky: ['#93b8c0', '#f6dfae'], far: '#9fae90', mid: '#6b8a5c', ground: '#c8a874', dark: '#94744a', leaf: '#6d8f48' },
   cold: { sky: ['#93aebc', '#efe3c8'], far: '#a9bac0', mid: '#7d8a78', ground: '#b9ac84', dark: '#85805c', leaf: '#7f8a58' },
+  savanna: { sky: ['#8fb4cb', '#f7deae'], far: '#a7a18a', mid: '#8f8a58', ground: '#d0b06c', dark: '#9a7a44', leaf: '#a39a4e' },   // (open grass with scattered trees)
   dry: { sky: ['#9dbccb', '#f7dcae'], far: '#c99a72', mid: '#a8734c', ground: '#dcb27c', dark: '#a97a4c', leaf: '#8f8a4c' },
 };
 type Part = 'sky' | 'hills' | 'ground' | 'plants';
@@ -32,6 +33,9 @@ function backdrop(c: CanvasRenderingContext2D, look: string, w: number, h: numbe
   if (look === 'swamp' || look === 'river') { for (let i = 0; i < 26; i++) { const x = (i + hash(i, 21)) / 26 * w, y = top(x) + 8, H = h * (0.16 + 0.2 * hash(i, 22)), col = mix(L.mid, L.sky[1], 0.05 + 0.35 * hash(i, 23)); dab(x, y - H / 2, H, 3, Math.PI / 2 + (hash(i, 24) - 0.5) * 0.2, mix(col, '#3a2c20', 0.5));
       if (i % 3 === 0) for (let k = 0; k < 9; k++) { const a = -Math.PI * (0.02 + 0.96 * k / 8), l = H * 0.42; c.strokeStyle = mix(col, k % 2 ? '#e8d890' : '#20302a', 0.16); c.lineWidth = 3; c.beginPath(); c.moveTo(x, y - H); c.quadraticCurveTo(x + Math.cos(a) * l * 0.6, y - H + Math.sin(a) * l * 0.8, x + Math.cos(a) * l, y - H + Math.sin(a) * l * 0.35 + l * 0.15); c.stroke(); }
       else for (let k = 0; k < 24; k++) { const a = hash(i, k + 30) * 6.3, d = Math.sqrt(hash(i, k + 60)) * H * 0.3; dab(x + Math.cos(a) * d * 1.25, y - H * 0.95 + Math.sin(a) * d * 0.75, H * 0.16, H * 0.09, (hash(i, k) - 0.5), mix(col, Math.sin(a) < 0 ? '#e8d890' : '#1c2c24', 0.12 + 0.12 * hash(k, i))); } } }
+  else if (look === 'savanna') for (let i = 0; i < 9; i++) { const x = (i + 0.15 + 0.7 * hash(i, 21)) / 9 * w, y = top(x) + 6 + 5 * hash(i, 25), H = h * (0.09 + 0.1 * hash(i, 22)), col = mix(L.mid, L.sky[1], 0.05 + 0.2 * hash(i, 23)), bark = mix(col, '#3a2c20', 0.55);   // (each a bent trunk that forks, under a wide flat crown)
+      dab(x, y - H * 0.35, H * 0.7, 2.6, Math.PI / 2 - 0.1, bark); for (const s of [-1, 1]) dab(x + s * H * 0.2, y - H * 0.78, H * 0.5, 1.8, Math.PI / 2 + s * 0.85, bark);
+      for (let k = 0; k < 26; k++) { const u = hash(i, k + 30) * 2 - 1, v = hash(i, k + 60); dab(x + u * H * 0.72, y - H * (0.92 + 0.16 * v * (1 - u * u)), H * 0.24, 3.4, u * 0.12, mix(mix(col, '#5d6b34', 0.45), v > 0.5 ? '#f0dc90' : '#26321f', 0.2)); } }
   else if (look === 'flood') for (let i = 0; i < 16; i++) { const x = hash(i, 21) * w, y = top(x) + 6, H = h * (0.1 + 0.12 * hash(i, 22)), col = mix(L.mid, L.sky[1], 0.1 + 0.2 * hash(i, 23)); dab(x, y - H / 2, H, 2, Math.PI / 2, mix(col, '#3a2c20', 0.5)); for (let k = 0; k < 7; k++) { const u = k / 7; for (const s of [-1, 1]) dab(x + s * (1 - u) * H * 0.14, y - H * (0.25 + 0.72 * u), H * 0.28 * (1 - u * 0.75), 3, s * 0.35, mix(col, k % 2 ? '#e8d890' : '#20302a', 0.16)); } }
   return; }
   if (part === 'ground') { c.fillStyle = L.ground; c.fillRect(0, hz, w, h - hz);

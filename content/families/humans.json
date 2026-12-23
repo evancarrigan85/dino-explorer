@@ -1,0 +1,551 @@
+{
+ "id": "humans",
+ "name": "The human family",
+ "short": "human",
+ "line": "Twenty-four kinds of people and near-people. We are the only ones left.",
+ "land": "savanna",
+ "tall": true,
+ "kin": "This is a family, not a queue: some were our ancestors, many were cousins.",
+ "members": [
+  {
+   "id": "sahelanthropus",
+   "name": "Sahelanthropus",
+   "say": "One of the oldest skulls that may belong to our side of the family.",
+   "how": [
+    {
+     "says": "The skull was found in the desert of Chad. It has small canine teeth.",
+     "status": "documented",
+     "refs": [
+      "brunet2002"
+     ]
+    },
+    {
+     "says": "Its size and body are a guess, from a skull and little else.",
+     "status": "inferred",
+     "refs": [
+      "brunet2002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orrorin",
+   "name": "Orrorin",
+   "say": "Six million years old, and maybe already able to walk upright.",
+   "how": [
+    {
+     "says": "Pieces of its thigh bone, jaw and teeth come from Kenya.",
+     "status": "documented",
+     "refs": [
+      "senut2001"
+     ]
+    },
+    {
+     "says": "The shape of the thigh bone was read as a sign of walking on two legs.",
+     "status": "inferred",
+     "refs": [
+      "senut2001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kadabba",
+   "name": "Ardipithecus kadabba",
+   "say": "Known from teeth and a few bones, more than five million years old.",
+   "how": [
+    {
+     "says": "Its fossils come from the Middle Awash in Ethiopia.",
+     "status": "documented",
+     "refs": [
+      "haileselassie2001"
+     ]
+    },
+    {
+     "says": "Its body is drawn from Ardi, a later relative.",
+     "status": "inferred",
+     "refs": [
+      "haileselassie2001",
+      "white2009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramidus",
+   "name": "Ardi’s kind",
+   "say": "A climber that could also walk upright. Its big toe could still grip.",
+   "how": [
+    {
+     "says": "A skeleton nicknamed Ardi shows its hands, feet and hips.",
+     "status": "documented",
+     "refs": [
+      "white2009"
+     ]
+    },
+    {
+     "says": "It lived among trees, not out on open grass.",
+     "status": "inferred",
+     "refs": [
+      "white2009"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "anamensis",
+   "name": "Australopithecus anamensis",
+   "say": "A long face that nobody had seen until 2019.",
+   "how": [
+    {
+     "says": "A nearly whole skull, 3.8 million years old, was found in Ethiopia.",
+     "status": "documented",
+     "refs": [
+      "haileselassie2019"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afarensis",
+   "name": "Lucy’s kind",
+   "say": "Small, and a walker. Some of them left footprints in ash.",
+   "how": [
+    {
+     "says": "Footprints at Laetoli show someone walking on two legs 3.66 million years ago.",
+     "status": "documented",
+     "refs": [
+      "leakey1979"
+     ]
+    },
+    {
+     "says": "Lucy’s kind probably made them.",
+     "status": "inferred",
+     "refs": [
+      "leakey1979",
+      "johanson1976"
+     ]
+    },
+    {
+     "says": "A child’s skeleton from Dikika has legs for walking and shoulders good for climbing.",
+     "status": "documented",
+     "refs": [
+      "alemseged2006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kenyanthropus",
+   "name": "Kenyanthropus",
+   "say": "A flat face, at a time when most faces stuck out.",
+   "how": [
+    {
+     "says": "The skull is crushed, but its flat cheeks can still be seen.",
+     "status": "documented",
+     "refs": [
+      "leakey2001"
+     ]
+    },
+    {
+     "says": "Stone tools of about the same age lie nearby. Nobody knows who made them.",
+     "status": "documented",
+     "refs": [
+      "harmand2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "africanus",
+   "name": "Australopithecus africanus",
+   "say": "The first one was a child, found in South Africa.",
+   "how": [
+    {
+     "says": "The Taung Child’s skull was named in 1925.",
+     "status": "documented",
+     "refs": [
+      "dart1925"
+     ]
+    },
+    {
+     "says": "Marks round its eyes match those an eagle leaves.",
+     "status": "inferred",
+     "refs": [
+      "berger2006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garhi",
+   "name": "Australopithecus garhi",
+   "say": "Big teeth, and found close to some of the first butchered bones.",
+   "how": [
+    {
+     "says": "Its skull has very large back teeth.",
+     "status": "documented",
+     "refs": [
+      "asfaw1999"
+     ]
+    },
+    {
+     "says": "Animal bones from the same place have cuts made by stone tools.",
+     "status": "documented",
+     "refs": [
+      "deheinzelin1999"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aethiopicus",
+   "name": "Paranthropus aethiopicus",
+   "say": "The Black Skull: stained dark by the ground it lay in.",
+   "how": [
+    {
+     "says": "It has a tall ridge of bone along the top, where strong jaw muscles were fixed.",
+     "status": "documented",
+     "refs": [
+      "walker1986"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boisei",
+   "name": "Paranthropus boisei",
+   "say": "A huge chewer. Its back teeth were many times bigger than its front ones.",
+   "how": [
+    {
+     "says": "The first skull was found at Olduvai in 1959.",
+     "status": "documented",
+     "refs": [
+      "leakey1959"
+     ]
+    },
+    {
+     "says": "Its teeth show it ate mostly grasses or sedges.",
+     "status": "documented",
+     "refs": [
+      "cerling2011"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robustus",
+   "name": "Paranthropus robustus",
+   "say": "A tough chewer from the caves of South Africa.",
+   "how": [
+    {
+     "says": "Proteins in its tooth enamel tell males from females after two million years.",
+     "status": "documented",
+     "refs": [
+      "madupe2025"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sediba",
+   "name": "Australopithecus sediba",
+   "say": "Long arms for climbing, and hands that could hold things finely.",
+   "how": [
+    {
+     "says": "Two part skeletons were found together at Malapa.",
+     "status": "documented",
+     "refs": [
+      "berger2010"
+     ]
+    },
+    {
+     "says": "Tiny bits of plant on its teeth show it ate bark, leaves and fruit.",
+     "status": "documented",
+     "refs": [
+      "henry2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "habilis",
+   "name": "Homo habilis",
+   "say": "The name means ‘handy human’.",
+   "how": [
+    {
+     "says": "It was named in 1964, from bones at Olduvai Gorge.",
+     "status": "documented",
+     "refs": [
+      "leakey1964"
+     ]
+    },
+    {
+     "says": "A jaw from Ethiopia puts the first Homo at about 2.8 million years ago.",
+     "status": "documented",
+     "refs": [
+      "villmoare2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rudolfensis",
+   "name": "Homo rudolfensis",
+   "say": "A taller face and a bigger brain than its neighbours.",
+   "how": [
+    {
+     "says": "Faces and jaws from Kenya show more than one kind of early Homo lived there.",
+     "status": "documented",
+     "refs": [
+      "leakey2012"
+     ]
+    },
+    {
+     "says": "No body has been found that is surely its own, so its height is a guess.",
+     "status": "inferred",
+     "refs": [
+      "leakey2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erectus",
+   "name": "Homo erectus",
+   "say": "Long legs, made for walking far. It lasted well over a million years.",
+   "how": [
+    {
+     "says": "A boy’s skeleton from Lake Turkana is nearly whole.",
+     "status": "documented",
+     "refs": [
+      "brown1985"
+     ]
+    },
+    {
+     "says": "It lived as far from Africa as Georgia, 1.8 million years ago.",
+     "status": "documented",
+     "refs": [
+      "lordkipanidze2013"
+     ]
+    },
+    {
+     "says": "Burnt bone and ash lie deep in a cave in South Africa.",
+     "status": "documented",
+     "refs": [
+      "berna2012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "antecessor",
+   "name": "Homo antecessor",
+   "say": "A face a little like ours, 800,000 years ago in Spain.",
+   "how": [
+    {
+     "says": "Its fossils come from a cave at Atapuerca.",
+     "status": "documented",
+     "refs": [
+      "bermudez1997"
+     ]
+    },
+    {
+     "says": "Proteins from a tooth place it close to us, Neanderthals and Denisovans.",
+     "status": "documented",
+     "refs": [
+      "welker2020"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heidelbergensis",
+   "name": "Homo heidelbergensis",
+   "say": "Big, strong, and alive when people hunted with wooden spears.",
+   "how": [
+    {
+     "says": "Wooden spears were found with horse bones at Schöningen in Germany.",
+     "status": "documented",
+     "refs": [
+      "thieme1997"
+     ]
+    },
+    {
+     "says": "It may not have been this kind that made them. The spears have no maker’s bones beside them.",
+     "status": "inferred",
+     "refs": [
+      "thieme1997",
+      "richter2015"
+     ]
+    }
+   ],
+   "land": "cold"
+  },
+  {
+   "id": "naledi",
+   "name": "Homo naledi",
+   "say": "A small brain, and hands and feet much like ours.",
+   "how": [
+    {
+     "says": "Bones of at least fifteen of them lay deep in one cave.",
+     "status": "documented",
+     "refs": [
+      "berger2015"
+     ]
+    },
+    {
+     "says": "They lived between about 335,000 and 236,000 years ago, when our own kind was starting.",
+     "status": "documented",
+     "refs": [
+      "dirks2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neanderthal",
+   "name": "Neanderthals",
+   "say": "Our close cousins. Many people alive today carry a little of their DNA.",
+   "how": [
+    {
+     "says": "Their whole DNA has been read from old bones.",
+     "status": "documented",
+     "refs": [
+      "green2010"
+     ]
+    },
+    {
+     "says": "They built rings of broken stalagmites deep in a French cave.",
+     "status": "documented",
+     "refs": [
+      "jaubert2016"
+     ]
+    }
+   ],
+   "land": "cold"
+  },
+  {
+   "id": "denisovan",
+   "name": "Denisovans",
+   "say": "First known from a finger bone and its DNA.",
+   "also": [
+    "A Denisovan"
+   ],
+   "how": [
+    {
+     "says": "Ancient DNA showed they were a people of their own.",
+     "status": "documented",
+     "refs": [
+      "reich2010"
+     ]
+    },
+    {
+     "says": "A jaw from the high Tibetan Plateau is one of theirs.",
+     "status": "documented",
+     "refs": [
+      "chen2019"
+     ]
+    },
+    {
+     "says": "One girl had a Neanderthal mother and a Denisovan father.",
+     "status": "documented",
+     "refs": [
+      "slon2018"
+     ]
+    }
+   ],
+   "land": "cold"
+  },
+  {
+   "id": "floresiensis",
+   "name": "Homo floresiensis",
+   "say": "About a metre tall. They lived on one island.",
+   "how": [
+    {
+     "says": "A skeleton from Liang Bua cave stood about as tall as a small child.",
+     "status": "documented",
+     "refs": [
+      "brown2004"
+     ]
+    },
+    {
+     "says": "The bones are more than 60,000 years old.",
+     "status": "documented",
+     "refs": [
+      "sutikna2016"
+     ]
+    },
+    {
+     "says": "Even older, small ones have been found on the same island.",
+     "status": "documented",
+     "refs": [
+      "vandenbergh2016"
+     ]
+    }
+   ],
+   "land": "swamp"
+  },
+  {
+   "id": "luzonensis",
+   "name": "Homo luzonensis",
+   "say": "Known from only a few teeth and small bones, on an island in the Philippines.",
+   "how": [
+    {
+     "says": "Its toe bones curve, a bit like those of much older kinds.",
+     "status": "documented",
+     "refs": [
+      "detroit2019"
+     ]
+    },
+    {
+     "says": "Its height is a guess.",
+     "status": "inferred",
+     "refs": [
+      "detroit2019"
+     ]
+    }
+   ],
+   "land": "swamp"
+  },
+  {
+   "id": "sapiens",
+   "name": "Us",
+   "say": "Homo sapiens. Every person alive today belongs here.",
+   "also": [
+    "Teenagers"
+   ],
+   "how": [
+    {
+     "says": "The oldest bones thought to be our kind come from Morocco.",
+     "status": "documented",
+     "refs": [
+      "hublin2017"
+     ]
+    },
+    {
+     "says": "They are about 300,000 years old.",
+     "status": "documented",
+     "refs": [
+      "richter2017"
+     ]
+    },
+    {
+     "says": "People had reached northern Australia by about 65,000 years ago, one dig says.",
+     "status": "documented",
+     "refs": [
+      "clarkson2017"
+     ]
+    },
+    {
+     "says": "Footprints at White Sands show people in North America long ago.",
+     "status": "documented",
+     "refs": [
+      "bennett2021"
+     ]
+    }
+   ]
+  }
+ ]
+}

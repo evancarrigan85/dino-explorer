@@ -306,12 +306,12 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
   // the creature library's families (content/families, docs/briefs/creatures.md): who stands beside whom, one true thing about each and how it is
   // known. Each member is an animal of this atlas; each fact says how sure it is and names a verified paper; its scenes are the ones it is in.
-  { const dir = path.join(ROOT, 'content', 'families'), order = ['tyrannosaurs', 'snakes', 'sea-reptiles', 'spinosaurs', 'horned', 'ankylosaurs', 'raptors', 'sauropods', 'giant-mammals', 'oviraptors'], bad = [];
+  { const dir = path.join(ROOT, 'content', 'families'), order = ['tyrannosaurs', 'humans', 'snakes', 'sea-reptiles', 'spinosaurs', 'horned', 'ankylosaurs', 'raptors', 'sauropods', 'giant-mammals', 'oviraptors'], bad = [];
     const fams = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
     for (const F of fams) for (const m of F.members) { const x = m.own ? { id: m.id, n: m.name, t: m.own.t, sz: m.own.sz, s: [[0, 0, m.own.at]] } : life.find(l => l.id === m.id);   // (own: one the atlas has no card for yet, with its age, size and place here)
       if (!x) { bad.push(F.id + ': no animal ' + m.id); continue; }
       for (const h of m.how) { if (!['documented', 'inferred', 'imagined'].includes(h.status)) bad.push(m.id + ': how sure? ' + h.says); for (const k of h.refs) if (!refs[k]) bad.push(m.id + ': unverified paper ' + k); h.refs = h.refs.filter(k => refs[k]).map(k => ({ a: refs[k].authors[0].replace(/^[A-Z]{3,}$/, n => n[0] + n.slice(1).toLowerCase()), y: refs[k].year, t: refs[k].title, d: refs[k].doi })); }
-      Object.assign(m, { t: x.t, sz: x.sz, at: x.s && x.s[0] ? x.s[0][2].split(' — ')[0] : '', scenes: atHome(m.name, x.n) }); }
+      Object.assign(m, { t: x.t, sz: x.sz, at: x.s && x.s[0] ? x.s[0][2].split(' — ')[0] : '', scenes: atHome(m.name, x.n, ...(m.also || [])) }); }
     if (bad.length) { console.error('PROBLEMS: families: ' + bad.join('; ')); process.exit(1); }
     fs.writeFileSync(path.join(OUT, 'families.json'), JSON.stringify(fams)); console.log('content: families, ' + fams.map(f => f.id + ' ' + f.members.length).join(', ')); }
   // the family trees (data_trees.js, as on the atlas page's Life tab): each a nest of branches, each with the new feature it added; an animal hangs on
@@ -447,6 +447,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     for (const a of D.acts || []) from('the land’s act “' + a.say + '”', a.from);
     from('the light', D.light.from); from('what the animals do', D.behaviour.from); from('the animals being together', D.behaviour.together);
     if (dec[D.light.from] && dec[D.light.from].status !== 'imagined' && !D.light.sun_from) say('the light has no direction');
+    const LIFE = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'life.json'), 'utf8'));   // (an animal under its fuller name, “Mosasaurus beaugei”, has the card of its kind)
     const cast = D.cast.map(c => {
       const sc = S.cast.find(x => x.name === c.name);
       if (!sc) { say(c.name + ' is not in the site’s own list of animals'); return c; }
@@ -455,7 +456,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
       if (((sc.sz || {}).m === 'wingspan') !== (c.len_is === 'wingspan')) say(c.name + ': a wingspan in one place and a length in the other');
       if (c.from) from(c.name, c.from);
       if ((c.lives === 'herd' || c.lives === 'pair') && !(c.from && dec[c.from] && dec[c.from].status !== 'imagined' && (dec[c.from].refs || []).length)) say(c.name + ' lives as a ' + c.lives + ' with no finding behind it (from: a decision with a paper)');
-      return { ...c, card: lifeId.get(c.name) || null, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null,
+      return { ...c, card: lifeId.get(c.name) || (c.card && LIFE.some(x => x.id === c.card) ? c.card : null) || (LIFE.find(x => (x.sc || []).some(h => h.id === D.id && h.who === c.name)) || {}).id || null, note: sc.note, sz: sc.sz || null, basis: sc.basis ? { k: sc.basis.k, text: sc.basis.text } : null, sil: sc.sil && SIL[sc.sil] ? 'sil/' + path.basename(SIL[sc.sil].f) : null,
         art: sc.sil && SIL[sc.sil] ? { by: SIL[sc.sil].by, lic: SIL[sc.sil].lic, licUrl: SIL[sc.sil].licUrl, of: SIL[sc.sil].of, level: SIL[sc.sil].level, img: SIL[sc.sil].img } : null };   // (whose outline it is, for its credit)
     });
     for (const sc of S.cast) if (!D.cast.some(c => c.name === sc.name)) say('the site lists ' + sc.name + ', which the diorama leaves out without saying so');

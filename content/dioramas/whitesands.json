@@ -9,6 +9,7 @@
  "cast": [
   {
    "name": "Teenagers",
+   "card": "sapiens",
    "plan": "person",
    "len_m": 1.6,
    "zone": "bank",
@@ -23,6 +24,7 @@
   },
   {
    "name": "Children",
+   "card": "sapiens",
    "plan": "person",
    "len_m": 1.1,
    "zone": "bank",
@@ -37,6 +39,7 @@
   },
   {
    "name": "A grown-up pulling a load",
+   "card": "sapiens",
    "plan": "person",
    "len_m": 1.6,
    "zone": "bank",
@@ -51,6 +54,7 @@
   },
   {
    "name": "Someone carrying a small child",
+   "card": "sapiens",
    "plan": "person",
    "len_m": 1.6,
    "zone": "bank",
