@@ -10,7 +10,7 @@ const TAU = Math.PI * 2;
 const round = (P: Pt[], k = 1) => { const g = new Path2D(), n = P.length; g.moveTo(...P[0]); for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], d = P[(i + 2) % n], f = k / 6; g.bezierCurveTo(b[0] + (c[0] - a[0]) * f, b[1] + (c[1] - a[1]) * f, c[0] - (d[0] - b[0]) * f, c[1] - (d[1] - b[1]) * f, c[0], c[1]); } g.closePath(); return g; };
 /** two bones between two joints: where the knee or the elbow goes (side: which way it bends) */
 const bend = (a: Pt, b: Pt, l1: number, l2: number, side: number): [Pt, Pt] => { const dx = b[0] - a[0], dy = b[1] - a[1], d0 = Math.hypot(dx, dy) || 1e-6, d = Math.min(d0, (l1 + l2) * 0.9985), ux = dx / d0, uy = dy / d0, m = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - m * m)) * side; return [[a[0] + ux * m - uy * h, a[1] + uy * m + ux * h], [a[0] + ux * d, a[1] + uy * d]]; };
-export const uprightReach = (s: Sheet) => { const a = swing(s); return { f: a + 0.13, b: a + 0.1, up: s.tool === 'spear' ? 1.2 : 1.02 }; };
+export const uprightReach = (s: Sheet) => { const a = swing(s); return { f: a + 0.22, b: a + 0.15, up: s.tool === 'spear' ? 1.26 : 1.03 }; };
 
 export function upright(c: C, s: Sheet, x0: number, y0: number, S: number, L: Look) {
   const seed = [...s.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0) & 4095, 7), I = idle(seed, L), go = L.go ?? 0, rest = 1 - go, ph = L.phase ?? 0, to = (x: number, y: number): Pt => [x0 + x * S, y0 - y * S];
