@@ -1,0 +1,2351 @@
+{
+ "id": "gadoufaoua",
+ "site": "gadoufaoua",
+ "name": "The river in the Sahara",
+ "where": "Gadoufaoua, Niger",
+ "when": "about 112 million years ago",
+ "t": 112,
+ "about": "A river cut open and seen from the side, with its bank behind it (app/src/diorama/bank.ts). `side` is as in pisco.json; `side.bank` says how high the eye is and how fast things shrink, where the water ends (`shore`), the bank behind it (`rise`), its colours, its plants and the great swimmer’s bursts. `treads` says where each walker goes: [second, x along the river, z back from the glass, what it does there]. The other fields are explained in kemkem.json.",
+ "caption": "A sketch drawn in code from what was found in these rocks. The morning is imagined. All these animals come from the same river sands, laid down over a long time.",
+ "land": "river",
+ "world_m": {
+  "w": 110,
+  "h": 52
+ },
+ "open": {
+  "x": 2.4,
+  "y": 1.6,
+  "across_m": 26,
+  "wide_m": 17
+ },
+ "reach": [
+  5,
+  1
+ ],
+ "turn_deg": 0,
+ "side": {
+  "line": 0,
+  "floor": -7,
+  "cycle": 180,
+  "sky": [
+   "#7fa6bd",
+   "#a9c4c6",
+   "#dcdcc4",
+   "#f6e3b8"
+  ],
+  "water": [
+   "#93a05c",
+   "#6d8450",
+   "#4a6748",
+   "#2f4c40",
+   "#1f3634"
+  ],
+  "sand": [
+   "#d2b682",
+   "#a98458",
+   "#5e4634"
+  ],
+  "sun": [
+   -9,
+   19
+  ],
+  "clouds": [
+   "#fffaf0",
+   "#eedcc4",
+   "#b3b4b4"
+  ],
+  "bank": {
+   "eye": 6,
+   "far": 20,
+   "shore": [
+    [
+     -55,
+     6
+    ],
+    [
+     -34,
+     5.4
+    ],
+    [
+     -24,
+     6.2
+    ],
+    [
+     -15,
+     5.6
+    ],
+    [
+     -10,
+     3.4
+    ],
+    [
+     -3,
+     1.5
+    ],
+    [
+     4,
+     1.1
+    ],
+    [
+     12,
+     1.6
+    ],
+    [
+     20,
+     2.1
+    ],
+    [
+     30,
+     4.4
+    ],
+    [
+     42,
+     3
+    ],
+    [
+     55,
+     4.6
+    ]
+   ],
+   "rise": [
+    [
+     -55,
+     1.6,
+     4
+    ],
+    [
+     -34,
+     1.2,
+     7
+    ],
+    [
+     -20,
+     1.3,
+     6
+    ],
+    [
+     -11,
+     1.5,
+     1.6
+    ],
+    [
+     -6,
+     1.9,
+     0.8
+    ],
+    [
+     -2,
+     1.7,
+     1.4
+    ],
+    [
+     2,
+     1.2,
+     4.5
+    ],
+    [
+     14,
+     1.2,
+     5
+    ],
+    [
+     22,
+     2.1,
+     1
+    ],
+    [
+     32,
+     1.4,
+     3
+    ],
+    [
+     55,
+     1.6,
+     4
+    ]
+   ],
+   "earth": [
+    "#c08c5a",
+    "#9a6440",
+    "#623b2a",
+    "#6e5a40"
+   ],
+   "green": [
+    "#2c4a30",
+    "#5c7a3c",
+    "#a8b45c"
+   ],
+   "bark": [
+    "#4a362a",
+    "#7e5e44",
+    "#b8946a"
+   ],
+   "haze": "#d8d9bc",
+   "back": [
+    "#a5b7a4",
+    "#7d9a84",
+    "#577a62"
+   ],
+   "plants": [
+    [
+     "stump",
+     -7.2,
+     3.3,
+     3.4
+    ],
+    [
+     "treefern",
+     -13.5,
+     9.5,
+     5.2
+    ],
+    [
+     "treefern",
+     -10.6,
+     12,
+     4.4
+    ],
+    [
+     "conifer",
+     -20,
+     24,
+     17
+    ],
+    [
+     "conifer",
+     14.5,
+     26,
+     18
+    ],
+    [
+     "conifer",
+     21,
+     21,
+     15
+    ],
+    [
+     "conifer",
+     -34,
+     20,
+     16
+    ],
+    [
+     "conifer",
+     38,
+     19,
+     16
+    ],
+    [
+     "conifer",
+     47,
+     24,
+     18
+    ],
+    [
+     "conifer",
+     -46,
+     22,
+     17
+    ],
+    [
+     "horsetail",
+     -3.4,
+     4.2,
+     1.5
+    ],
+    [
+     "horsetail",
+     -1.9,
+     3.9,
+     1.2
+    ],
+    [
+     "horsetail",
+     22.6,
+     4,
+     1.7
+    ],
+    [
+     "horsetail",
+     24.4,
+     4.7,
+     1.4
+    ],
+    [
+     "horsetail",
+     -29,
+     7.4,
+     1.6
+    ],
+    [
+     "cycad",
+     19.6,
+     8.4,
+     2
+    ],
+    [
+     "cycad",
+     -9.4,
+     8.2,
+     1.7
+    ],
+    [
+     "cycad",
+     0.2,
+     14,
+     1.9
+    ],
+    [
+     "treefern",
+     25.6,
+     9.6,
+     5
+    ],
+    [
+     "treefern",
+     44,
+     8,
+     4.6
+    ],
+    [
+     "log",
+     29,
+     5.4,
+     2
+    ],
+    [
+     "log",
+     -37,
+     6.6,
+     2.2
+    ],
+    [
+     "bush",
+     10,
+     17,
+     2.2
+    ],
+    [
+     "bush",
+     -3.6,
+     18,
+     2.4
+    ],
+    [
+     "bush",
+     33,
+     20,
+     2.4
+    ],
+    [
+     "fern",
+     -5.4,
+     3.3,
+     1.1
+    ],
+    [
+     "fern",
+     21,
+     4.2,
+     1.1
+    ],
+    [
+     "fern",
+     -4.4,
+     6.4,
+     0.9
+    ]
+   ],
+   "ferns": 1,
+   "trod": [
+    -2,
+    14,
+    3.4
+   ],
+   "sunk": [
+    [
+     11.5,
+     -6.4,
+     2.6
+    ],
+    [
+     -24,
+     5.6,
+     2.2
+    ],
+    [
+     38,
+     -6,
+     2.4
+    ]
+   ],
+   "bursts": [
+    {
+     "who": "Sarcosuchus",
+     "at": 58.2
+    }
+   ]
+  }
+ },
+ "light": {
+  "from": "light",
+  "sun_from": "west",
+  "shadow": 0.4
+ },
+ "never": [
+  "grass",
+  "flower",
+  "palm",
+  "lake",
+  "sea ",
+  "shore"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "the great swimmer misses",
+   "one fish is caught",
+   "young keep by the big ones",
+   "what breathes air goes up for it"
+  ]
+ },
+ "card": {
+  "x": 4,
+  "y": 1,
+  "wide_m": 24
+ },
+ "acts_s": 180,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Morning. Suchomimus has come down for a drink.",
+   "sun": 0.95,
+   "wind": 0.25,
+   "from": "fisher"
+  },
+  {
+   "at": 11,
+   "say": "It walks off to the shallows, to fish.",
+   "sun": 1,
+   "wind": 0.25,
+   "from": "fisher"
+  },
+  {
+   "at": 26,
+   "say": "Ouranosaurus come down to drink, the young ones close by.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "herds"
+  },
+  {
+   "at": 44,
+   "say": "Something long is moving under them.",
+   "sun": 0.85,
+   "wind": 0.15,
+   "cloud": 0.3,
+   "from": "super-croc"
+  },
+  {
+   "at": 57.4,
+   "say": "Sarcosuchus bursts out!",
+   "sun": 0.9,
+   "wind": 0.3,
+   "cloud": 0.2,
+   "from": "croc-hunt"
+  },
+  {
+   "at": 62,
+   "say": "Missed. The herd runs, and turns to look back.",
+   "sun": 1,
+   "wind": 0.3,
+   "from": "croc-hunt"
+  },
+  {
+   "at": 76,
+   "say": "Nigersaurus come across the plain.",
+   "sun": 1,
+   "wind": 0.3,
+   "from": "herds"
+  },
+  {
+   "at": 86,
+   "say": "They crop the low plants, mouths to the ground.",
+   "sun": 1,
+   "wind": 0.3,
+   "from": "low-crop"
+  },
+  {
+   "at": 100,
+   "say": "Two go down to the water.",
+   "sun": 1,
+   "wind": 0.25,
+   "from": "low-crop"
+  },
+  {
+   "at": 113,
+   "say": "The giant takes a fish this time.",
+   "sun": 0.9,
+   "wind": 0.25,
+   "cloud": 0.2,
+   "from": "super-croc"
+  },
+  {
+   "at": 127,
+   "say": "Small crocodile relatives trot down the bank.",
+   "sun": 1,
+   "wind": 0.25,
+   "from": "small-crocs"
+  },
+  {
+   "at": 150,
+   "say": "Suchomimus comes back along the river.",
+   "sun": 1,
+   "wind": 0.2,
+   "from": "fisher"
+  }
+ ],
+ "ground": [
+  {
+   "id": "sky",
+   "from": "the-sky",
+   "says": "A warm, wet sky. Nobody can dig up a sky, so this one is a guess.",
+   "look": "pale blue to cream"
+  },
+  {
+   "id": "trees",
+   "from": "the-plants",
+   "says": "Cone trees, tree ferns and ferns..",
+   "look": "dark lines of trees"
+  },
+  {
+   "id": "plain",
+   "from": "the-plain",
+   "says": "A flat plain, crossed by rivers.",
+   "look": "hazy green"
+  },
+  {
+   "id": "bank",
+   "from": "the-bank",
+   "says": "The river bank: sand and red-brown mud.",
+   "look": "red-brown earth"
+  },
+  {
+   "id": "face",
+   "from": "the-water",
+   "says": "The top of the river. The sky shines in it, so animals on the bank can’t see what is below.",
+   "look": "sky and trees upside down"
+  },
+  {
+   "id": "under",
+   "from": "river-size",
+   "says": "The river, cut open so you can see in. How deep it really was, nobody knows.",
+   "look": "green-brown water"
+  },
+  {
+   "id": "bed",
+   "from": "the-bed",
+   "says": "The river bed: sand, sunken wood, and mussel shells.",
+   "look": "pale sand"
+  },
+  {
+   "id": "beds",
+   "from": "old-sand",
+   "says": "Older river sand. Its slanting lines were made by moving water. Bones are kept in sand like this.",
+   "look": "slanting bands"
+  }
+ ],
+ "cast": [
+  {
+   "name": "Sarcosuchus",
+   "len_m": 9.3,
+   "zone": "water",
+   "home": [
+    -20,
+    -4.5
+   ],
+   "says": "A crocodile relative as long as a bus. It hides under the water and waits. Whether it caught dinosaurs, nobody is sure.",
+   "swims": {
+    "path": [
+     [
+      0,
+      -36,
+      -4.6
+     ],
+     [
+      14,
+      -36,
+      -5.2
+     ],
+     [
+      26,
+      -26,
+      -5.4
+     ],
+     [
+      36,
+      -14,
+      -5.3
+     ],
+     [
+      45,
+      -7.4,
+      -5.1
+     ],
+     [
+      53,
+      -5.2,
+      -4.8
+     ],
+     [
+      56.6,
+      -4,
+      -3.4
+     ],
+     [
+      58.5,
+      -1.2,
+      0.5
+     ],
+     [
+      60,
+      1.4,
+      -0.5
+     ],
+     [
+      62.5,
+      4.4,
+      -3.4
+     ],
+     [
+      70,
+      11,
+      -5.4
+     ],
+     [
+      84,
+      24,
+      -5.2
+     ],
+     [
+      95,
+      31,
+      -4
+     ],
+     [
+      104,
+      24,
+      -3
+     ],
+     [
+      113,
+      11.5,
+      -3
+     ],
+     [
+      116,
+      6.6,
+      -3
+     ],
+     [
+      121,
+      -1,
+      -3.8
+     ],
+     [
+      134,
+      -15,
+      -5
+     ],
+     [
+      150,
+      -28,
+      -3
+     ],
+     [
+      158,
+      -33,
+      -0.6
+     ],
+     [
+      166,
+      -37,
+      -1.2
+     ]
+    ],
+    "bites": [
+     58.4,
+     116
+    ],
+    "leaps": [
+     58.4
+    ]
+   },
+   "from": "super-croc"
+  },
+  {
+   "name": "Ouranosaurus",
+   "len_m": 7.5,
+   "n": 7,
+   "young": 3,
+   "zone": "bank",
+   "home": [
+    27,
+    9
+   ],
+   "says": "A plant-eater with a tall sail or hump on its back. It comes to the river to drink.",
+   "treads": [
+    [
+     [
+      2,
+      24,
+      8.6,
+      "graze"
+     ],
+     [
+      14,
+      24,
+      8.6
+     ],
+     [
+      27,
+      10.6,
+      7.1
+     ],
+     [
+      35,
+      3.6,
+      2.1,
+      "drink"
+     ],
+     [
+      58.2,
+      3.6,
+      2.1,
+      "start"
+     ],
+     [
+      59.0,
+      3.6,
+      2.1
+     ],
+     [
+      61.6,
+      11.1,
+      4.7
+     ],
+     [
+      64.4,
+      20.3,
+      7.45
+     ],
+     [
+      69.0,
+      27,
+      10,
+      "look"
+     ],
+     [
+      80,
+      27,
+      10,
+      "graze"
+     ],
+     [
+      108,
+      27,
+      10
+     ],
+     [
+      116,
+      30.5,
+      8.5,
+      "rest"
+     ],
+     [
+      150,
+      30.5,
+      8.5
+     ],
+     [
+      166,
+      27.25,
+      9.15
+     ]
+    ],
+    [
+     [
+      2,
+      31,
+      10,
+      "graze"
+     ],
+     [
+      15.2,
+      31,
+      10
+     ],
+     [
+      28.2,
+      16.6,
+      7.52
+     ],
+     [
+      36.2,
+      9.6,
+      2.4,
+      "drink"
+     ],
+     [
+      58.32,
+      9.6,
+      2.4,
+      "start"
+     ],
+     [
+      59.17,
+      9.6,
+      2.4
+     ],
+     [
+      61.84,
+      17.1,
+      5.0
+     ],
+     [
+      64.64,
+      26.3,
+      6.6
+     ],
+     [
+      69.36,
+      33,
+      8,
+      "look"
+     ],
+     [
+      81.2,
+      33,
+      8,
+      "graze"
+     ],
+     [
+      109.2,
+      33,
+      8
+     ],
+     [
+      117.2,
+      36.5,
+      6.5,
+      "graze"
+     ],
+     [
+      151.2,
+      36.5,
+      6.5
+     ],
+     [
+      167.2,
+      33.75,
+      8.85
+     ]
+    ],
+    [
+     [
+      2,
+      36,
+      9,
+      "graze"
+     ],
+     [
+      16.4,
+      36,
+      9
+     ],
+     [
+      29.4,
+      22.4,
+      8.9
+     ],
+     [
+      37.4,
+      15.4,
+      3.6,
+      "drink"
+     ],
+     [
+      58.44,
+      15.4,
+      3.6,
+      "start"
+     ],
+     [
+      59.34,
+      15.4,
+      3.6
+     ],
+     [
+      62.08,
+      22.9,
+      6.2
+     ],
+     [
+      64.88,
+      31.7,
+      9.2
+     ],
+     [
+      69.72,
+      38,
+      12,
+      "look"
+     ],
+     [
+      82.4,
+      38,
+      12,
+      "graze"
+     ],
+     [
+      110.4,
+      38,
+      12
+     ],
+     [
+      118.4,
+      41.5,
+      10.5,
+      "rest"
+     ],
+     [
+      152.4,
+      41.5,
+      10.5
+     ],
+     [
+      168.4,
+      38.75,
+      10.35
+     ]
+    ],
+    [
+     [
+      2,
+      30,
+      15,
+      "graze"
+     ],
+     [
+      17.5,
+      30,
+      15
+     ],
+     [
+      30.5,
+      15.4,
+      14.1
+     ],
+     [
+      38.5,
+      8.4,
+      8.2,
+      "look"
+     ],
+     [
+      58.55,
+      8.4,
+      8.2,
+      "start"
+     ],
+     [
+      59.49,
+      8.4,
+      8.2
+     ],
+     [
+      62.3,
+      15.9,
+      10.8
+     ],
+     [
+      65.1,
+      23.7,
+      13.5
+     ],
+     [
+      70.05,
+      29,
+      16,
+      "look"
+     ],
+     [
+      83.5,
+      29,
+      16,
+      "graze"
+     ],
+     [
+      111.5,
+      29,
+      16
+     ],
+     [
+      119.5,
+      32.5,
+      14.5,
+      "graze"
+     ],
+     [
+      153.5,
+      32.5,
+      14.5
+     ],
+     [
+      169.5,
+      31.25,
+      15.35
+     ]
+    ],
+    [
+     [
+      2,
+      27.6,
+      7.2,
+      "graze"
+     ],
+     [
+      14.8,
+      27.6,
+      7.2
+     ],
+     [
+      27.8,
+      13.7,
+      7.46
+     ],
+     [
+      35.8,
+      6.7,
+      2.4,
+      "drink"
+     ],
+     [
+      58.28,
+      6.7,
+      2.4,
+      "start"
+     ],
+     [
+      59.11,
+      6.7,
+      2.4
+     ],
+     [
+      61.76,
+      14.2,
+      5.0
+     ],
+     [
+      64.56,
+      23.55,
+      6.8
+     ],
+     [
+      69.24,
+      30.4,
+      8.4,
+      "look"
+     ],
+     [
+      80.8,
+      30.4,
+      8.4,
+      "graze"
+     ],
+     [
+      108.8,
+      30.4,
+      8.4
+     ],
+     [
+      116.8,
+      33.9,
+      6.9,
+      "graze"
+     ],
+     [
+      150.8,
+      33.9,
+      6.9
+     ],
+     [
+      166.8,
+      30.75,
+      7.65
+     ]
+    ],
+    [
+     [
+      2,
+      34,
+      8.4,
+      "graze"
+     ],
+     [
+      15.8,
+      34,
+      8.4
+     ],
+     [
+      28.8,
+      19.6,
+      8.38
+     ],
+     [
+      36.8,
+      12.6,
+      3.2,
+      "drink"
+     ],
+     [
+      58.38,
+      12.6,
+      3.2,
+      "start"
+     ],
+     [
+      59.25,
+      12.6,
+      3.2
+     ],
+     [
+      61.96,
+      20.1,
+      5.8
+     ],
+     [
+      64.76,
+      29.3,
+      6.6
+     ],
+     [
+      69.54,
+      36,
+      7.2,
+      "look"
+     ],
+     [
+      81.8,
+      36,
+      7.2,
+      "graze"
+     ],
+     [
+      109.8,
+      36,
+      7.2
+     ],
+     [
+      117.8,
+      39.5,
+      5.7,
+      "graze"
+     ],
+     [
+      151.8,
+      39.5,
+      5.7
+     ],
+     [
+      167.8,
+      36.75,
+      7.65
+     ]
+    ],
+    [
+     [
+      2,
+      40,
+      13,
+      "graze"
+     ],
+     [
+      17.2,
+      40,
+      13
+     ],
+     [
+      30.2,
+      25.5,
+      14.12
+     ],
+     [
+      38.2,
+      18.5,
+      8.4,
+      "graze"
+     ],
+     [
+      58.52,
+      18.5,
+      8.4,
+      "start"
+     ],
+     [
+      59.45,
+      18.5,
+      8.4
+     ],
+     [
+      62.24,
+      26.0,
+      11.0
+     ],
+     [
+      65.04,
+      35.25,
+      13.1
+     ],
+     [
+      69.96,
+      42,
+      15,
+      "look"
+     ],
+     [
+      83.2,
+      42,
+      15,
+      "graze"
+     ],
+     [
+      111.2,
+      42,
+      15
+     ],
+     [
+      119.2,
+      45.5,
+      13.5,
+      "graze"
+     ],
+     [
+      153.2,
+      45.5,
+      13.5
+     ],
+     [
+      169.2,
+      42.75,
+      13.85
+     ]
+    ]
+   ],
+   "from": "sail"
+  },
+  {
+   "name": "Nigersaurus",
+   "len_m": 9,
+   "n": 5,
+   "young": 2,
+   "zone": "bank",
+   "home": [
+    -28,
+    13
+   ],
+   "says": "A long-necked plant-eater. Its mouth was wide and straight, good for cropping plants near the ground.",
+   "treads": [
+    [
+     [
+      2,
+      -24,
+      12,
+      "graze"
+     ],
+     [
+      28,
+      -24,
+      12
+     ],
+     [
+      35,
+      -20.4,
+      11,
+      "graze"
+     ],
+     [
+      60,
+      -20.4,
+      11
+     ],
+     [
+      73,
+      -1.75,
+      11.65
+     ],
+     [
+      84,
+      14.5,
+      10.5,
+      "graze"
+     ],
+     [
+      95,
+      14.5,
+      10.5
+     ],
+     [
+      100,
+      16.3,
+      10.9,
+      "look"
+     ],
+     [
+      121,
+      16.3,
+      10.9
+     ],
+     [
+      135.2,
+      0.67,
+      13.1
+     ],
+     [
+      150.2,
+      -11.17,
+      13
+     ],
+     [
+      162.2,
+      -25,
+      12.5,
+      "graze"
+     ],
+     [
+      174.2,
+      -25,
+      12.5
+     ]
+    ],
+    [
+     [
+      3.6,
+      -31,
+      16,
+      "graze"
+     ],
+     [
+      29.6,
+      -31,
+      16
+     ],
+     [
+      36.6,
+      -27.4,
+      15,
+      "graze"
+     ],
+     [
+      61.6,
+      -27.4,
+      15
+     ],
+     [
+      74.6,
+      -10.8,
+      11.7
+     ],
+     [
+      85.6,
+      3.4,
+      6.6,
+      "graze"
+     ],
+     [
+      96.6,
+      3.4,
+      6.6
+     ],
+     [
+      101.6,
+      6.2,
+      2.9,
+      "drink"
+     ],
+     [
+      120.6,
+      6.2,
+      2.9
+     ],
+     [
+      133,
+      -9.07,
+      10.2
+     ],
+     [
+      148,
+      -19.53,
+      17
+     ],
+     [
+      160,
+      -32,
+      16.5,
+      "rest"
+     ],
+     [
+      172,
+      -32,
+      16.5
+     ]
+    ],
+    [
+     [
+      5.4,
+      -38,
+      12.6,
+      "graze"
+     ],
+     [
+      31.4,
+      -38,
+      12.6
+     ],
+     [
+      38.4,
+      -34.4,
+      11.6,
+      "graze"
+     ],
+     [
+      63.4,
+      -34.4,
+      11.6
+     ],
+     [
+      76.4,
+      -19.0,
+      10.9
+     ],
+     [
+      87.4,
+      -6,
+      8.4,
+      "graze"
+     ],
+     [
+      98.4,
+      -6,
+      8.4
+     ],
+     [
+      103.4,
+      -4.2,
+      8.8,
+      "graze"
+     ],
+     [
+      124.4,
+      -4.2,
+      8.8
+     ],
+     [
+      131,
+      -17.67,
+      9.4
+     ],
+     [
+      146,
+      -27.33,
+      13.6
+     ],
+     [
+      158,
+      -39,
+      13.1,
+      "graze"
+     ],
+     [
+      170,
+      -39,
+      13.1
+     ]
+    ],
+    [
+     [
+      2.8,
+      -27.5,
+      14.4,
+      "graze"
+     ],
+     [
+      28.8,
+      -27.5,
+      14.4
+     ],
+     [
+      35.8,
+      -23.9,
+      13.4,
+      "graze"
+     ],
+     [
+      60.8,
+      -23.9,
+      13.4
+     ],
+     [
+      73.8,
+      -6.35,
+      11.7
+     ],
+     [
+      84.8,
+      8.8,
+      8.2,
+      "graze"
+     ],
+     [
+      95.8,
+      8.8,
+      8.2
+     ],
+     [
+      100.8,
+      11.4,
+      2.7,
+      "drink"
+     ],
+     [
+      119.8,
+      11.4,
+      2.7
+     ],
+     [
+      134,
+      -4.3,
+      11
+     ],
+     [
+      149,
+      -15.4,
+      15.4
+     ],
+     [
+      161,
+      -28.5,
+      14.9,
+      "graze"
+     ],
+     [
+      173,
+      -28.5,
+      14.9
+     ]
+    ],
+    [
+     [
+      4.6,
+      -34.4,
+      14.2,
+      "graze"
+     ],
+     [
+      30.6,
+      -34.4,
+      14.2
+     ],
+     [
+      37.6,
+      -30.8,
+      13.2,
+      "graze"
+     ],
+     [
+      62.6,
+      -30.8,
+      13.2
+     ],
+     [
+      75.6,
+      -14.8,
+      13.0
+     ],
+     [
+      86.6,
+      -1.2,
+      11,
+      "graze"
+     ],
+     [
+      97.6,
+      -1.2,
+      11
+     ],
+     [
+      102.6,
+      0.6,
+      11.4,
+      "graze"
+     ],
+     [
+      123.6,
+      0.6,
+      11.4
+     ],
+     [
+      132,
+      -13.27,
+      12.8
+     ],
+     [
+      147,
+      -23.33,
+      15.2
+     ],
+     [
+      159,
+      -35.4,
+      14.7,
+      "graze"
+     ],
+     [
+      171,
+      -35.4,
+      14.7
+     ]
+    ]
+   ],
+   "from": "low-crop"
+  },
+  {
+   "name": "Suchomimus",
+   "len_m": 10.5,
+   "zone": "bank",
+   "home": [
+    -17,
+    3.8
+   ],
+   "says": "A hunter with a snout like a crocodile’s. It stands still in the shallows, then strikes.",
+   "treads": [
+    [
+     [
+      2,
+      2.5,
+      2.8,
+      "look"
+     ],
+     [
+      9,
+      2.5,
+      2.8
+     ],
+     [
+      17,
+      -8,
+      5.2
+     ],
+     [
+      23,
+      -15.5,
+      4.7,
+      "look"
+     ],
+     [
+      27,
+      -15.5,
+      4.7,
+      "strike"
+     ],
+     [
+      29.4,
+      -15.5,
+      4.7,
+      "eat"
+     ],
+     [
+      36,
+      -15.5,
+      4.7
+     ],
+     [
+      42,
+      -18.4,
+      4.7,
+      "look"
+     ],
+     [
+      66,
+      -18.4,
+      4.7,
+      "strike"
+     ],
+     [
+      68.4,
+      -18.4,
+      4.7,
+      "look"
+     ],
+     [
+      80,
+      -18.4,
+      4.7
+     ],
+     [
+      88,
+      -24,
+      5,
+      "look"
+     ],
+     [
+      104,
+      -24,
+      5,
+      "strike"
+     ],
+     [
+      106.4,
+      -24,
+      5,
+      "look"
+     ],
+     [
+      132,
+      -24,
+      5
+     ],
+     [
+      142,
+      -14,
+      6.4
+     ],
+     [
+      151,
+      -4,
+      4.2
+     ],
+     [
+      157,
+      3.6,
+      2.2,
+      "drink"
+     ],
+     [
+      174,
+      3.6,
+      2.2,
+      "look"
+     ],
+     [
+      178,
+      3.6,
+      2.2
+     ]
+    ]
+   ],
+   "from": "fisher"
+  },
+  {
+   "name": "Araripesuchus wegeneri",
+   "len_m": 0.81,
+   "n": 3,
+   "zone": "bank",
+   "home": [
+    -6,
+    4.5
+   ],
+   "says": "A crocodile relative about as long as a fox. It walked on tall legs, and could probably run.",
+   "treads": [
+    [
+     [
+      1,
+      -4.6,
+      4,
+      "look"
+     ],
+     [
+      12,
+      -4.6,
+      4
+     ],
+     [
+      16,
+      -8.8,
+      4.6,
+      "graze"
+     ],
+     [
+      30,
+      -8.8,
+      4.6
+     ],
+     [
+      35,
+      -5.0,
+      3.6,
+      "look"
+     ],
+     [
+      52,
+      -5.0,
+      3.6,
+      "start"
+     ],
+     [
+      58.6,
+      -5.0,
+      3.6
+     ],
+     [
+      62,
+      -13.0,
+      8.4,
+      "look"
+     ],
+     [
+      82,
+      -13.0,
+      8.4
+     ],
+     [
+      92,
+      -9.0,
+      5.6,
+      "graze"
+     ],
+     [
+      120,
+      -9.0,
+      5.6
+     ],
+     [
+      127,
+      0.6,
+      1.9,
+      "graze"
+     ],
+     [
+      144,
+      0.6,
+      1.9
+     ],
+     [
+      150,
+      -4.6,
+      3.4
+     ]
+    ],
+    [
+     [
+      2.3,
+      -5.4,
+      4.7,
+      "look"
+     ],
+     [
+      13.3,
+      -5.4,
+      4.7
+     ],
+     [
+      17.3,
+      -8.2,
+      5.3,
+      "graze"
+     ],
+     [
+      31.3,
+      -8.2,
+      5.3
+     ],
+     [
+      36.3,
+      -4.5,
+      4.3,
+      "look"
+     ],
+     [
+      53.3,
+      -4.5,
+      4.3,
+      "start"
+     ],
+     [
+      58.73,
+      -4.5,
+      4.3
+     ],
+     [
+      63.3,
+      -11.9,
+      9.1,
+      "look"
+     ],
+     [
+      83.3,
+      -11.9,
+      9.1
+     ],
+     [
+      93.3,
+      -8.3,
+      6.3,
+      "graze"
+     ],
+     [
+      121.3,
+      -8.3,
+      6.3
+     ],
+     [
+      128.3,
+      2.5,
+      2.39,
+      "look"
+     ],
+     [
+      145.3,
+      2.5,
+      2.39
+     ],
+     [
+      151.3,
+      -4.1,
+      4.1
+     ]
+    ],
+    [
+     [
+      3.9,
+      -6.2,
+      5.2,
+      "look"
+     ],
+     [
+      14.9,
+      -6.2,
+      5.2
+     ],
+     [
+      18.9,
+      -7.6,
+      5.8,
+      "graze"
+     ],
+     [
+      32.9,
+      -7.6,
+      5.8
+     ],
+     [
+      37.9,
+      -4.0,
+      4.8,
+      "look"
+     ],
+     [
+      54.9,
+      -4.0,
+      4.8,
+      "start"
+     ],
+     [
+      58.89,
+      -4.0,
+      4.8
+     ],
+     [
+      64.9,
+      -10.8,
+      9.6,
+      "look"
+     ],
+     [
+      84.9,
+      -10.8,
+      9.6
+     ],
+     [
+      94.9,
+      -7.6,
+      6.8,
+      "graze"
+     ],
+     [
+      122.9,
+      -7.6,
+      6.8
+     ],
+     [
+      129.9,
+      4.4,
+      2.74,
+      "graze"
+     ],
+     [
+      146.9,
+      4.4,
+      2.74
+     ],
+     [
+      152.9,
+      -3.6,
+      4.6
+     ]
+    ]
+   ],
+   "from": "small-crocs"
+  },
+  {
+   "name": "Anatosuchus",
+   "len_m": 0.7,
+   "n": 2,
+   "zone": "bank",
+   "home": [
+    17,
+    2
+   ],
+   "says": "A small crocodile relative with a wide, flat snout. It may have felt for food in the shallows.",
+   "treads": [
+    [
+     [
+      3,
+      16.6,
+      -0.055,
+      "eat"
+     ],
+     [
+      24,
+      16.6,
+      -0.055
+     ],
+     [
+      27,
+      18.2,
+      -0.055,
+      "eat"
+     ],
+     [
+      52,
+      18.2,
+      -0.055,
+      "start"
+     ],
+     [
+      58.8,
+      18.2,
+      -0.055
+     ],
+     [
+      61,
+      21.5,
+      0.9,
+      "look"
+     ],
+     [
+      84,
+      21.5,
+      0.9
+     ],
+     [
+      91,
+      18.6,
+      -0.055,
+      "eat"
+     ],
+     [
+      128,
+      18.6,
+      -0.055
+     ],
+     [
+      133,
+      15.6,
+      -0.055,
+      "eat"
+     ],
+     [
+      170,
+      15.6,
+      -0.055
+     ]
+    ],
+    [
+     [
+      6,
+      -9.6,
+      -0.055,
+      "eat"
+     ],
+     [
+      40,
+      -9.6,
+      -0.055
+     ],
+     [
+      44,
+      -11.2,
+      -0.055,
+      "eat"
+     ],
+     [
+      88,
+      -11.2,
+      -0.055
+     ],
+     [
+      93,
+      -8.8,
+      -0.055,
+      "eat"
+     ],
+     [
+      140,
+      -8.8,
+      -0.055
+     ],
+     [
+      146,
+      -10.4,
+      -0.055,
+      "eat"
+     ],
+     [
+      176,
+      -10.4,
+      -0.055
+     ]
+    ]
+   ],
+   "from": "small-crocs"
+  },
+  {
+   "name": "A river turtle",
+   "len_m": 0.5,
+   "n": 4,
+   "zone": "water",
+   "home": [
+    8,
+    -2
+   ],
+   "says": "Turtles swam in this river. It comes up to breathe, like every turtle.",
+   "swims": {
+    "homes": [
+     [
+      7,
+      -2.6
+     ],
+     [
+      -5,
+      -2.4
+     ],
+     [
+      22,
+      -2.4
+     ],
+     [
+      -18,
+      -3
+     ]
+    ],
+    "half": [
+     4.5,
+     1.2
+    ],
+    "lap": 90,
+    "breath": 60,
+    "shy": 0.6
+   },
+   "from": "no-names"
+  },
+  {
+   "name": "A small river shark",
+   "len_m": 1,
+   "n": 2,
+   "zone": "water",
+   "home": [
+    3,
+    -5.6
+   ],
+   "says": "An old kind of shark. Its kind lived in rivers as well as the sea.",
+   "swims": {
+    "homes": [
+     [
+      4,
+      -5.7
+     ],
+     [
+      -17,
+      -5.6
+     ]
+    ],
+    "half": [
+     7,
+     0.5
+    ],
+    "lap": 60,
+    "shy": 0.8
+   },
+   "from": "no-names"
+  },
+  {
+   "name": "River fish",
+   "len_m": 0.35,
+   "n": 46,
+   "zone": "water",
+   "home": [
+    4,
+    -3
+   ],
+   "says": "Fish of this river. Many of the animals here may have eaten them.",
+   "swims": {
+    "school": [
+     2.4,
+     1
+    ],
+    "dies": [
+     116,
+     "Sarcosuchus"
+    ],
+    "path": [
+     [
+      4,
+      7,
+      -2.8
+     ],
+     [
+      20,
+      9,
+      -3.4
+     ],
+     [
+      36,
+      4,
+      -3
+     ],
+     [
+      50,
+      2,
+      -2.6
+     ],
+     [
+      60,
+      9,
+      -4
+     ],
+     [
+      76,
+      3,
+      -3.2
+     ],
+     [
+      92,
+      -3,
+      -2.8
+     ],
+     [
+      106,
+      -1,
+      -3
+     ],
+     [
+      116,
+      2,
+      -3.1
+     ],
+     [
+      130,
+      8,
+      -3.6
+     ],
+     [
+      150,
+      3,
+      -2.8
+     ],
+     [
+      168,
+      4,
+      -3.2
+     ]
+    ]
+   },
+   "from": "no-names"
+  },
+  {
+   "name": "A big river fish",
+   "len_m": 1.4,
+   "n": 4,
+   "zone": "water",
+   "home": [
+    0,
+    -4
+   ],
+   "says": "A long fish with thick, shiny scales. Fish like this lived in many old rivers.",
+   "swims": {
+    "homes": [
+     [
+      -3,
+      -4.4
+     ],
+     [
+      9,
+      -4.9
+     ],
+     [
+      -20,
+      -3.2
+     ],
+     [
+      24,
+      -4.4
+     ]
+    ],
+    "half": [
+     5,
+     0.7
+    ],
+    "lap": 45,
+    "shy": 1
+   },
+   "from": "no-names"
+  },
+  {
+   "name": "A pterosaur",
+   "plan": "pterosaur",
+   "len_m": 4,
+   "n": 3,
+   "zone": "air",
+   "home": [
+    0,
+    16
+   ],
+   "len_is": "wingspan",
+   "says": "A flying reptile. Its wings were skin, held out by one very long finger.",
+   "swims": {
+    "homes": [
+     [
+      2,
+      16.5
+     ],
+     [
+      -16,
+      18
+     ],
+     [
+      24,
+      17
+     ]
+    ],
+    "half": [
+     14,
+     1
+    ],
+    "lap": 60,
+    "lane": 0.3
+   },
+   "from": "no-names"
+  }
+ ]
+}

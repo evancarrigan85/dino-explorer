@@ -1,0 +1,261 @@
+{
+ "site": "gadoufaoua",
+ "about": "Gadoufaoua as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 113,
+ "to": 110,
+ "short": "Gadoufaoua",
+ "lead": [
+  {
+   "name": "Sarcosuchus",
+   "did": "Hunted in the river",
+   "status": "inferred",
+   "refs": [
+    "sereno2001"
+   ],
+   "why": "It had eyes that looked up, a broad snout and more than 100 strong teeth. What it caught is worked out. No meal has been found."
+  },
+  {
+   "name": "Nigersaurus",
+   "did": "Cropped plants near the ground",
+   "status": "inferred",
+   "refs": [
+    "sereno2007"
+   ],
+   "why": "All its teeth stood in a row across the front of a very wide mouth, and its head seems to have pointed down."
+  },
+  {
+   "name": "Suchomimus",
+   "did": "Caught fish, and maybe more",
+   "status": "inferred",
+   "refs": [
+    "sereno1998"
+   ],
+   "why": "Its long, narrow snout and hooked claws look right for fish. No meal of its own has been found."
+  },
+  {
+   "name": "Araripesuchus wegeneri",
+   "did": "Trotted about on land",
+   "status": "inferred",
+   "refs": [
+    "sereno2009"
+   ],
+   "why": "Its legs stood more upright under it than a living crocodile’s."
+  }
+ ],
+ "web": {
+  "title": "The river in the Sahara",
+  "where": "Niger, about 112 million years ago",
+  "also": {
+   "Plants by the water": "Plants in general, not one kind.",
+   "Small animals of the bank": "Insects, frogs and other small animals in general, not one kind."
+  },
+  "note": "No fossil meal from this place was found in the papers read. Every line here is worked out from teeth, jaws and living relatives.",
+  "refs": [
+   "sereno2008b",
+   "sereno2007",
+   "sereno2009",
+   "sereno2001",
+   "sereno1998"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants by the water",
+    "🌿",
+    0
+   ],
+   "sma": [
+    "Small animals of the bank",
+    "🐸",
+    1
+   ],
+   "fis": [
+    "River fish",
+    "🐟",
+    1,
+    "River fish"
+   ],
+   "big": [
+    "A big river fish",
+    "🐟",
+    2,
+    "A big river fish"
+   ],
+   "our": [
+    "Ouranosaurus",
+    "🦕",
+    1,
+    "Ouranosaurus"
+   ],
+   "nig": [
+    "Nigersaurus",
+    "🦕",
+    1,
+    "Nigersaurus"
+   ],
+   "tur": [
+    "A river turtle",
+    "🐢",
+    2,
+    "A river turtle"
+   ],
+   "sha": [
+    "A small river shark",
+    "🦈",
+    2,
+    "A small river shark"
+   ],
+   "ara": [
+    "Araripesuchus wegeneri",
+    "🐊",
+    2,
+    "Araripesuchus wegeneri"
+   ],
+   "ana": [
+    "Anatosuchus",
+    "🐊",
+    2,
+    "Anatosuchus"
+   ],
+   "pte": [
+    "A pterosaur",
+    "🦅",
+    2,
+    "A pterosaur"
+   ],
+   "suc": [
+    "Suchomimus",
+    "🦖",
+    3,
+    "Suchomimus"
+   ],
+   "sar": [
+    "Sarcosuchus",
+    "🐊",
+    3,
+    "Sarcosuchus"
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "our",
+    "likely",
+    "Its many teeth were made for grinding plants."
+   ],
+   [
+    "pla",
+    "nig",
+    "likely",
+    "Its wide mouth cropped plants close to the ground."
+   ],
+   [
+    "pla",
+    "ara",
+    "likely",
+    "Its teeth may mean it ate plants as well as small animals."
+   ],
+   [
+    "pla",
+    "fis",
+    "likely",
+    "Many river fish live on small plants and what lives among them."
+   ],
+   [
+    "sma",
+    "ara",
+    "likely",
+    "It was small and quick on land."
+   ],
+   [
+    "sma",
+    "ana",
+    "likely",
+    "Its small hooked teeth suit frogs and little fish."
+   ],
+   [
+    "fis",
+    "ana",
+    "likely",
+    "It may have fished in the shallows."
+   ],
+   [
+    "fis",
+    "sha",
+    "likely",
+    "Its relatives ate fish and shelled animals."
+   ],
+   [
+    "fis",
+    "big",
+    "likely",
+    "Big river fish often eat smaller ones."
+   ],
+   [
+    "big",
+    "sar",
+    "likely",
+    "Crocodiles take big fish too."
+   ],
+   [
+    "sma",
+    "tur",
+    "likely",
+    "Many river turtles eat small animals."
+   ],
+   [
+    "fis",
+    "pte",
+    "likely",
+    "Its relatives are thought to have caught fish."
+   ],
+   [
+    "fis",
+    "suc",
+    "likely",
+    "A long, narrow snout suits catching fish."
+   ],
+   [
+    "fis",
+    "sar",
+    "likely",
+    "Crocodiles of every size eat fish."
+   ],
+   [
+    "our",
+    "suc",
+    "likely",
+    "It was big enough to hunt a young one."
+   ],
+   [
+    "our",
+    "sar",
+    "likely",
+    "It was big enough. Scientists do not agree that it did."
+   ]
+  ]
+ },
+ "say": "This is the Sahara, 112 million years ago. A river ran here, wide and slow. Ouranosaurus came to drink, and Nigersaurus cropped low plants with a mouth as wide as a broom. Under the water lay Sarcosuchus, a crocodile relative as long as a bus. Today the wind blows sand over their bones.",
+ "rests": [
+  "today",
+  "rivers",
+  "low-crop",
+  "super-croc",
+  "together"
+ ],
+ "tie": {
+  "say": "The same ground is now one of the driest places on Earth.",
+  "how": "The bones lie at the edge of the Ténéré, a part of the Sahara. The sand they lie in was laid down by rivers. Dunes blow over it now.",
+  "status": "documented",
+  "refs": [
+   "sereno2008b"
+  ]
+ },
+ "heads": {
+  "land": "On the bank",
+  "water": "In the river"
+ },
+ "ground": {
+  "from": "rivers",
+  "say": "This ground was a flat plain, crossed by rivers that left wide beds of sand."
+ }
+}

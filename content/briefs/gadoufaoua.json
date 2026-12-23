@@ -1,0 +1,257 @@
+{
+ "id": "gadoufaoua",
+ "site": "gadoufaoua",
+ "title": "The river in the Sahara",
+ "current_as_of": "2026-12-23",
+ "summary": "A river plain in what is now the Ténéré Desert of Niger, about 112 million years ago: Ouranosaurus, Nigersaurus and Suchomimus on the banks, Sarcosuchus and smaller crocodile relatives in and near the water. Two of the papers were read in full (Sereno and Brusatte 2008; Sereno and Larsson 2009); the others as abstracts or summaries.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is desert. Dunes creep over the bones.",
+    "status": "documented",
+    "why": "The place is Gadoufaoua, at the western edge of the Ténéré Desert in Niger. The low rock that holds the bones is partly covered by moving dunes.",
+    "refs": [
+     "sereno2008b"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 112 million years ago, in the time of the dinosaurs.",
+    "status": "inferred",
+    "why": "The rocks are placed near the line between two stretches of time, the Aptian and the Albian. The papers give about 112 million years.",
+    "refs": [
+     "sereno2008b",
+     "sereno2009"
+    ]
+   },
+   {
+    "id": "rivers",
+    "says": "Rivers laid this ground down.",
+    "status": "documented",
+    "why": "The rock is almost all river sand. It has slanting lines in it, which moving water makes as it drops its sand.",
+    "refs": [
+     "sereno2008b"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "the-water",
+    "says": "Green-brown river water. You can see in only because we have cut it open.",
+    "status": "imagined",
+    "why": "Rivers carried sand here, so the water was not often clear. The colour is our guess.",
+    "refs": [],
+    "look": "olive green at the top, dark brown-green below"
+   },
+   {
+    "id": "river-size",
+    "says": "How deep and wide the river was is not known. This one is as deep as the picture needs.",
+    "status": "imagined",
+    "why": "No depth or width was found in the papers read. It is drawn deep enough for a crocodile relative nine metres long to hide.",
+    "refs": [],
+    "look": "a deep pool under a low bank"
+   },
+   {
+    "id": "the-bed",
+    "says": "The river bed is sand, with sunken wood and mussel shells.",
+    "status": "inferred",
+    "why": "River sand is what the rock is made of, and mussels that lived in fresh water are found here. The wood is a guess.",
+    "refs": [
+     "sereno2008b"
+    ],
+    "look": "pale sand, dark shells, a branch"
+   },
+   {
+    "id": "old-sand",
+    "says": "Under the bed lies older river sand, in slanting layers.",
+    "status": "documented",
+    "why": "Layers like these are in the rock here. Moving water makes them. One river bed was laid on top of another.",
+    "refs": [
+     "sereno2008b"
+    ],
+    "look": "honey-coloured sand in slanting bands"
+   },
+   {
+    "id": "the-bank",
+    "says": "A bank of sand and red-brown mud, with roots hanging out of it.",
+    "status": "inferred",
+    "why": "Rivers cut banks like this today. This one is imagined, made to fit the sand the rock is made of.",
+    "refs": [
+     "sereno2008b"
+    ],
+    "look": "red-brown earth, a cut edge, roots"
+   },
+   {
+    "id": "the-plants",
+    "says": "Ferns, horsetails, tree ferns, cycads and cone trees..",
+    "status": "imagined",
+    "why": "The papers read do not say which plants were found here. These are kinds that grew in other places at about this time.",
+    "refs": [],
+    "look": "deep greens, tall bare-trunked trees far off"
+   },
+   {
+    "id": "the-plain",
+    "says": "A flat plain, going back to a dark line of trees.",
+    "status": "inferred",
+    "why": "The rocks are the beds of rivers that crossed low, flat ground. The trees are a guess.",
+    "refs": [
+     "sereno2008b"
+    ],
+    "look": "hazy green, three lines of trees"
+   },
+   {
+    "id": "the-sky",
+    "says": "A warm, wet sky, with tall clouds.",
+    "status": "imagined",
+    "why": "No rock keeps the look of a sky.",
+    "refs": [],
+    "look": "pale blue going to warm cream"
+   },
+   {
+    "id": "light",
+    "says": "Morning sun from the left, low and gold.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose.",
+    "refs": [],
+    "look": "warm light, long soft shadows"
+   }
+  ],
+  "life": [
+   {
+    "id": "together",
+    "says": "These animals come from the same rocks. They did not all meet on one day.",
+    "status": "documented",
+    "why": "All are listed from the Elrhaz Formation at Gadoufaoua. Its beds took a long time to pile up.",
+    "refs": [
+     "sereno2008b",
+     "sereno2009"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "left-out",
+    "says": "More animals lived here than the picture shows.",
+    "status": "documented",
+    "why": "Two other big hunters, Kryptops and Eocarcharia, a heavy plant-eater called Lurdusaurus, a small one called Valdosaurus and more crocodile relatives come from these rocks too.",
+    "refs": [
+     "sereno2008b",
+     "sereno2009"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "super-croc",
+    "says": "Sarcosuchus grew about as long as a bus.",
+    "status": "inferred",
+    "why": "Its skull alone is about as long as a tall person. The first study said 11 to 12 metres. Newer sums, from the width of the head, say about 9 to 9 and a half.",
+    "refs": [
+     "sereno2001"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "croc-hunt",
+    "says": "Sarcosuchus bursts out at a dinosaur, and misses.",
+    "status": "imagined",
+    "why": "It was big enough, and crocodiles today hunt this way. No fossil shows it. One study found its skull too weak to spin with a big animal in its jaws, so it may have eaten mostly fish and smaller animals.",
+    "refs": [
+     "sereno2001",
+     "blanco2014"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "low-crop",
+    "says": "Nigersaurus fed with its mouth near the ground.",
+    "status": "inferred",
+    "why": "Its teeth stood in one straight row across a wide mouth. The part of its skull that senses balance suggests its head pointed down.",
+    "refs": [
+     "sereno2007"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "sail",
+    "says": "Ouranosaurus had a tall sail or hump along its back.",
+    "status": "documented",
+    "why": "The spines of its backbone are very tall. Whether skin or fat covered them is not known.",
+    "refs": [
+     "bertozzo2017"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "herds",
+    "says": "Young ones keep by the big ones.",
+    "status": "imagined",
+    "why": "No herd of either plant-eater is known from here. Groups, and young with their parents, are pictured from their relatives.",
+    "refs": [],
+    "together": "same-formation"
+   },
+   {
+    "id": "fisher",
+    "says": "Suchomimus stands in the shallows and strikes at fish.",
+    "status": "inferred",
+    "why": "Its snout was long and narrow, with many teeth, like a fish-eating crocodile’s. No meal of its own has been found.",
+    "refs": [
+     "sereno1998"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "small-crocs",
+    "says": "Two small crocodile relatives: one trots on land, one hunts in the shallows.",
+    "status": "inferred",
+    "why": "Araripesuchus had upright legs and could probably run. Anatosuchus had a wide, flat snout and small hooked teeth, fit for frogs and little fish.",
+    "refs": [
+     "sereno2009"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "no-names",
+    "says": "The fish, the turtle, the shark and the pterosaur have no name of their own here.",
+    "status": "documented",
+    "why": "The list of animals from these rocks gives their kinds, not one species we could check. Their sizes and shapes come from relatives.",
+    "refs": [
+     "sereno2008b"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A morning at the river. A herd comes down to drink. Something long moves under the water.",
+    "status": "imagined",
+    "why": "No fossil records this meeting. Each animal is put where its bones and its rocks suggest it lived. The order of things is ours.",
+    "refs": [
+     "sereno2008b",
+     "sereno2001"
+    ],
+    "picture": "Ouranosaurus heads down at the water, Sarcosuchus rising in the green below them"
+   }
+  ],
+  "discovery": [
+   {
+    "id": "nigersaurus-1999",
+    "says": "Nigersaurus was named in 1999.",
+    "status": "documented",
+    "why": "A team led by Paul Sereno named it from bones found here.",
+    "refs": [
+     "sereno1999"
+    ]
+   },
+   {
+    "id": "croc-2001",
+    "says": "A nearly whole Sarcosuchus was described in 2001.",
+    "status": "documented",
+    "why": "The new bones came from here. Before that, it was known from parts.",
+    "refs": [
+     "sereno2001"
+    ]
+   }
+  ]
+ }
+}

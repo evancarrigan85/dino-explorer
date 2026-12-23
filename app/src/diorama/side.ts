@@ -7,22 +7,26 @@ import type { View } from './draw';
 import { planOf, ACCENT } from './figures';
 import { flier } from './flight';
 import { drawnAs, drawAt, reach, type Sheet } from '../creatures';
+import { swumAs } from '../creatures/swimmers';
 import { canPaint, paintAll, type Ask, type Spot } from '../creatures/body/paint';
 import { swimOf } from '../creatures/body/swim';
 import { mood } from './weather';
+import { bankPose, paintBank, seenBank, bankPart, type Bank, type Treads } from './bank';
 
 export interface SideOf { line: number; floor: number; cycle: number; sky: string[]; water: string[]; sand: string[]; sun: [number, number];
   bones?: [x: number, long: number, way: number][];   // old skeletons half sunk in the floor
   mud?: boolean;                                        // a floor of soft mud, with clams and burrows, over beds of ash, silt, sand and pebbles
   stone?: [x: number, long: number, deep: number];      // an older whale's skeleton down in the beds, with stone grown round it
   sinks?: { who: string; at: number; floor: number; gone: number; back: number };   // the first of its kind goes still, comes to rest on the mud, and is sunk in it (seconds); at `back` another like it comes in from the open sea
+  bank?: Bank;                                          // a river cut open, with its bank behind it: bank.ts
   clouds?: [string, string, string];                    // the clouds' lit tops, their undersides, and the shade between
   spit?: [second: number, who: string] }                // when the great hunter brings up worn bones, which sink to the floor
 /** how one kind swims: by a round of its own (`at`, `half`: the round's middle and half its length and height), or by a path set moment by moment (`path`: [second, x, y]) */
-export interface Swims { lane?: number; at?: [number, number]; homes?: [number, number][]; half?: [number, number]; lap?: number; from?: number; breath?: number; path?: [number, number, number][]; paths?: [number, number, number][][]; plunge?: { every: number; deep: number; from?: number }; school?: [number, number]; shy?: number; dies?: [second: number, by: string]; bites?: number[] }
+export interface Swims { lane?: number; at?: [number, number]; homes?: [number, number][]; half?: [number, number]; lap?: number; from?: number; breath?: number; path?: [number, number, number][]; paths?: [number, number, number][][]; plunge?: { every: number; deep: number; from?: number }; school?: [number, number]; shy?: number; dies?: [second: number, by: string]; bites?: number[]; leaps?: number[] /* the seconds at which it throws itself out of the water */ }
 const TAU = Math.PI * 2, cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (a: number, b: number, v: number) => { const u = cl((v - a) / (b - a)); return u * u * (3 - 2 * u); };
 const mix = (a: string, b: string, u: number) => { const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), m = (s: number) => Math.round((p >> s & 255) + ((q >> s & 255) - (p >> s & 255)) * u); return '#' + ((m(16) << 16) | (m(8) << 8) | m(0)).toString(16).padStart(6, '0'); };
 const ramp = (P: string[], u: number) => { const k = cl(u) * (P.length - 1), i = Math.min(P.length - 2, Math.floor(k)); return mix(P[i], P[i + 1], k - i); };
+export type { Treads };
 export const sideOf = (s: Scene) => s.side as SideOf | undefined;
 export const swell = (x: number, t: number) => 0.13 * Math.sin(x * 0.55 + t * 0.8) + 0.07 * Math.sin(x * 1.35 - t * 1.25) + 0.04 * Math.sin(x * 2.9 + t * 2.1);
 export const floorAt = (s: SideOf, x: number) => s.floor + 0.75 * Math.sin(x * 0.11 + 1) + 0.5 * Math.sin(x * 0.29) + 0.16 * Math.sin(x * 0.83 + 0.6);
@@ -75,7 +79,7 @@ class Sea {
     // the one that is caught: drawn in to the hunter's jaws over the last moment
     if (w.c.swims?.dies && !w.k) { const [T, by] = w.c.swims.dies, u = sm(T - 1, T, t % this.s.cycle), e = this.who.findIndex(q => q.c.name === by); if (u > 0 && e >= 0) { const m = this.mouth(e, t); x += (m[0] - x) * u; y += (m[1] - y) * u; } }
     const dead = this.gone(n, t); if (dead) { if (dead >= 1) x = this.line(n, this.s.sinks!.floor)[0]; const F = floorAt(this.s, x) + 0.095 * w.c.len_m; return [x, dead < 1 ? Math.max(F, y) : F - 0.28 * w.c.len_m * sm(0.3, 1, dead - 1)]; }
-    const lo = floorAt(this.s, x) + 0.09 * w.c.len_m, hi = this.s.line - w.c.len_m * 0.03; return [x, cl(y, lo, hi)]; }
+    const lo = floorAt(this.s, x) + 0.09 * w.c.len_m, hi = this.s.line + w.c.len_m * (0.3 * Math.max(0, ...(w.c.swims?.leaps || []).map(q => { const d = t % this.s.cycle - q; return sm(-2.6, -1, d) * (1 - sm(1.4, 3, d)); })) - 0.03); return [x, cl(y, lo, hi)]; }
   /** the tip of its jaws, for what it holds there */
   mouth(n: number, t: number): [number, number] { const [x, y] = this.line(n, t), a0 = this.line(n, t - 0.4), b = this.line(n, t + 0.4), l = Math.hypot(b[0] - a0[0], b[1] - a0[1]) || 1, L = this.who[n].c.len_m, C = (b[0] - a0[0]) / l, a = cl(Math.atan2((b[1] - a0[1]) / l, Math.abs(C) + 0.25), -0.7, 0.7), d = C < 0 ? -1 : 1;   // (its nose goes up and down a little less than its path does: so it is drawn)
     return [x + d * (Math.cos(a) * 0.475 + Math.sin(a) * 0.062) * L, y + (Math.sin(a) * 0.475 - Math.cos(a) * 0.062) * L]; }
@@ -89,14 +93,14 @@ class Sea {
     if (c.len_m > 7) for (const q of w.bites || []) { const d = t % this.s.cycle - q; gape = Math.max(gape, sm(-3.6, -2, d) * (1 - sm(0.3, 1.3, d))); }
     return { x, y, h: Math.atan2(vy, vx), phase, alt: 0, still: false, rest: false, gait: cl(0.35 + go * 0.35), gape, run: go, doing: dead ? 'off' : gape > 0.3 ? 'strike' : 'walk', whom: dead ? w.dies![1] : null, want: q && q.u >= 0 && q.u < 4 ? (q.u < 1 ? 'dive' : q.u < 3 ? 'under' : 'float') : c.zone === 'water' && w.breath && y > this.s.line - c.len_m * 0.08 ? 'water' : '' }; }
 }
-const HELD = 1.6;   // seconds a caught fish is seen in the jaws before it is swallowed
+export const HELD = 1.6;   // seconds a caught fish is seen in the jaws before it is swallowed
 export function fitSide(L: Lay): Walk[] { const s = sideOf(L.scene)!, sea = new Sea(L, s), out: Walk[] = [];
-  L.scene.cast.forEach((c, i) => { for (let k = 0; k < (c.n || 1); k++) { const n = sea.add(c, k, i); out.push({ c, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { pose: (t: number) => sea.pose(n, t), mouth: (t: number) => sea.mouth(n, t) } }); } });
+  L.scene.cast.forEach((c, i) => { for (let k = 0; k < (c.n || 1); k++) { if (s.bank && c.treads) { const f = bankPose(s, c, k, i), b = k >= (c.n || 1) - (c.young || 0) && c.young ? { ...c, len_m: c.len_m * (0.45 + 0.2 * hash(i, k, 12)) } : c; out.push({ c: b, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { side: s, pose: f, mouth: t => { const p = f(t); return [p.x, p.y]; } } }); continue; } const n = sea.add(c, k, i); out.push({ c, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { pose: (t: number) => sea.pose(n, t), mouth: (t: number) => sea.mouth(n, t) } }); } });
   return out; }
 
 // ------------------------------------------------------------------ painting
-const at = (v: View, x: number, y: number): [number, number] => [v.w / 2 + (x - v.cx) * v.ppm, v.h / 2 - (y - v.cy) * v.ppm];
-type Strokes = (G: number, y0: number, y1: number, long: number, thick: number, seed: number, col: (x: number, y: number, h: number) => string | null, wander?: number) => void;
+export const at = (v: View, x: number, y: number): [number, number] => [v.w / 2 + (x - v.cx) * v.ppm, v.h / 2 - (y - v.cy) * v.ppm];
+export type Strokes = (G: number, y0: number, y1: number, long: number, thick: number, seed: number, col: (x: number, y: number, h: number) => string | null, wander?: number) => void;
 // The beds under a floor of soft mud, from the top down: mud, with thin lines of ash from volcanoes; pale mud full of the shells of tiny algae; grey silt; sand; a bed
 // of pebbles; and under a flat old break, older rock that lies at a tilt. In them an older whale, its bones wrapped in stone that grew round them, the beds bent under it.
 const BEDS: [number, string][] = [[0, '#8d8866'], [2.5, '#b3a98a'], [5.4, '#75796d'], [8.2, '#a88a5c'], [10.6, '#8b7560'], [11.7, '#5e4c44']];
@@ -213,11 +217,21 @@ function divers(c: CanvasRenderingContext2D, x: number, y: number, S: number, p:
   else { T([[-0.85, -0.1], [-0.3, -0.16], [0.12, -0.12], [-0.1, 0], [0.12, 0.12], [-0.3, 0.16], [-0.85, 0.1], [-0.6, 0]], bl(dk)); T([[-0.7, 0], [-0.3, 0.09], [0.12, 0.09], [0.4, 0.05], [0.46, 0], [0.4, -0.05], [0.12, -0.09], [-0.3, -0.09]], bl(tone)); T([[0.42, 0.045], [0.74, 0], [0.42, -0.045]], bl('#c9a05a')); }
   c.restore(); }
 export const sizeIn = (w: Walk) => small(w.c.swims?.lane || 0);
-export function seenSide(v: View, w: Walk, p: Pose): [number, number, number] { const [x, y] = at(v, p.x, p.y); return [x, y, Math.max(16, w.c.len_m * sizeIn(w) * v.ppm * 0.42)]; }
+export function seenSide(v: View, w: Walk, p: Pose): [number, number, number] { const s = w.sea?.side; if (w.c.treads && s?.bank) return seenBank(v, w, p, s); const [x, y] = at(v, p.x, p.y); return [x, y, Math.max(16, w.c.len_m * sizeIn(w) * v.ppm * 0.42)]; }
 /** which part of the picture a place is, for a tap on it */
-export const partAt = (s: SideOf, x: number, y: number) => { const f = floorAt(s, x), near = (X: number, w: number) => Math.abs(x - X) < w && y > f - 0.5 && y < f + 1.9; return y > s.line + 1.7 ? 'sky' : y > s.line - 0.3 ? 'surface' : (s.bones || []).some(b => near(b[0], b[1] / 2)) ? 'skeleton' : s.stone && ((x - s.stone[0]) / (s.stone[1] * 0.6)) ** 2 + ((y - f + s.stone[2] + 0.4) / (s.stone[1] * 0.17)) ** 2 < 1 ? 'stone' : s.spit && near(HEAP, 0.9) && y < f + 0.8 ? 'worn' : y < f - 1.3 ? 'layers' : y < f + 0.25 ? 'floor' : y < s.floor + (s.line - s.floor) * 0.42 ? 'deep' : 'bright'; };
+export const partAt = (s: SideOf, x: number, y: number) => { if (s.bank) return bankPart(s, x, y); const f = floorAt(s, x), near = (X: number, w: number) => Math.abs(x - X) < w && y > f - 0.5 && y < f + 1.9; return y > s.line + 1.7 ? 'sky' : y > s.line - 0.3 ? 'surface' : (s.bones || []).some(b => near(b[0], b[1] / 2)) ? 'skeleton' : s.stone && ((x - s.stone[0]) / (s.stone[1] * 0.6)) ** 2 + ((y - f + s.stone[2] + 0.4) / (s.stone[1] * 0.17)) ** 2 < 1 ? 'stone' : s.spit && near(HEAP, 0.9) && y < f + 0.8 ? 'worn' : y < f - 1.3 ? 'layers' : y < f + 0.25 ? 'floor' : y < s.floor + (s.line - s.floor) * 0.42 ? 'deep' : 'bright'; };
+
+const sheetOf = (name: string) => drawnAs(name) || swumAs(name);
+/** the swimmers of a picture seen from the side, painted in the round: how each faces, climbs, bends and is lit, and how far it is lost in the water */
+export function swimBodies(F: { w: Walk; p: Pose }[], s: SideOf, v: View, t: number, sun: number, poseOf: (w: Walk, t: number) => Pose): Map<Walk, Spot> { const depth = s.line - s.floor, P = (x: number, y: number) => at(v, x, y);
+  const solid = new Map<Walk, Spot>(); { const L = canPaint() ? F.filter(({ w }) => w.c.zone === 'water' && !!sheetOf(w.c.name) && !!swimOf(sheetOf(w.c.name)!)) : []; const Q = paintAll(L.map(({ w, p }): Ask => { const sh = sheetOf(w.c.name)!, ln = w.c.swims?.lane || 0, S = w.c.len_m * sizeIn(w) * v.ppm, under = cl((s.line - p.y) / depth), [x, y] = P(p.x, p.y), e = 0.6, A = poseOf(w, t - e), B = poseOf(w, t + e), full = 0.1 * Math.max(0.6, w.c.len_m ** 0.5);
+      const face = (q: Pose) => { const g = (q.run || 0) < 0.05 ? Math.sign(Math.cos(q.h)) : cl(Math.cos(q.h) * (q.run || 0) / full, -1, 1); return (1 - g * (1.5 - 0.5 * g * g)) * Math.PI / 2; }, tip = (q: Pose) => cl(Math.atan2(Math.sin(q.h), Math.abs(Math.cos(q.h)) + 0.25), -0.7, 0.7), yaw = face(p), rest = 0.13 + 0.12 * Math.sin(t * 0.21 + w.i * 2 + w.k), turn = (face(B) - face(A)) / (2 * e), down = p.want === 'mud';
+      return { s: sh, bare: true, N: { t, seed: hash(w.i, w.k, 5) * 40, go: p.gait || 0, phase: p.phase, gape: (p.gape || 0) * 0.62, climb: tip(p) + (0.95 - tip(p)) * held(w, t, s.cycle), arch: cl((tip(B) - tip(A)) / (2 * e) * w.c.len_m / Math.max(1.2, p.run || 0), -0.8, 0.8), lag: cl(turn * 0.5, -0.8, 0.8), lean: down ? 0.4 : cl(turn * 0.25, -0.4, 0.4), still: down }, V: { h: yaw + rest * Math.cos(yaw), up: 0.98, flat: 0.2, sun: [-0.35, 0.3] }, S, mist: [ramp(s.water, 0.12 + under * 0.85), cl(0.04 + 0.2 * under + 0.52 * ln, 0, 0.82)], glint: [sun * (1 - under * 1.3) * (1 - ln) + (w.c.swims?.school ? 1.6 * cl(Math.sin(t * 2.1 + w.k * 2.4 + p.x * 0.8) * 2.2 - 1.2) : 0), t], ink: S < 26 ? 0.02 * S - 0.06 : S < 420 ? 0.95 : 1.3, view: [-x - S, -y - S, v.w - x + S, v.h - y + S] }; }), true, Math.min(2, v.dpr)); L.forEach(({ w }, i) => { if (Q[i]) solid.set(w, Q[i]!); }); TOLD.sea = [L.length, solid.size]; }
+  return solid; }
+const held = (w: Walk, t: number, cycle: number) => { const d = !w.k && w.c.swims?.dies, q = d ? ((t % cycle) + cycle) % cycle - d[0] : 9; return d && q > -0.35 && q < HELD ? cl((q + 0.35) / 0.35) : 0; };
 
 export function paintSide(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: { picked: string | null; names: boolean; all?: boolean }, poseOf: (w: Walk, t: number) => Pose): boolean {
+  if (sideOf(L.scene)!.bank) return paintBank(cv, L, W, v, t, o, poseOf);
   const s = sideOf(L.scene)!, c = cv.getContext('2d')!, M = mood(L, t), sun = M ? M.sun * (1 - M.cloud * 0.8) : 0.8, depth = s.line - s.floor; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; c.drawImage(backdrop(L, s, v), 0, 0, v.w, v.h);
   const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + o.all; if (size !== picsFor) { PICS.clear(); picsFor = size; }
   const P = (x: number, y: number) => at(v, x, y), [, ly] = P(0, s.line), x0 = v.cx - v.w / 2 / v.ppm, x1 = v.cx + v.w / 2 / v.ppm; c.lineCap = 'round';
@@ -228,13 +242,11 @@ export function paintSide(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: 
   // the animals, the far ones first
   const F = W.map(w => ({ w, p: poseOf(w, t) })).filter(({ w, p }) => { if (p.doing === 'off') return false; const [x, y] = P(p.x, p.y), r = w.c.len_m * v.ppm * 0.75 + 30; return x > -r && x < v.w + r && y > -r && y < v.h + r; }).sort((a, b) => (b.w.c.swims?.lane || 0) - (a.w.c.swims?.lane || 0) || b.w.c.len_m - a.w.c.len_m || a.w.i - b.w.i || a.w.k - b.w.k);
   // (a caught fish is held crosswise in the jaws: painted before the head that has it, so that the teeth close over it)
-  const held = (w: Walk) => { const d = !w.k && w.c.swims?.dies, q = d ? ((t % s.cycle) + s.cycle) % s.cycle - d[0] : 9; return d && q > -0.35 && q < HELD ? cl((q + 0.35) / 0.35) : 0; }; for (const f of F.filter(q => held(q.w))) { const by = F.findIndex(q => q.w.c.name === f.w.c.swims!.dies![1] && !q.w.k); if (by >= 0 && by < F.indexOf(f)) { F.splice(F.indexOf(f), 1); F.splice(by, 0, f); } }
+  for (const f of F.filter(q => held(q.w, t, s.cycle))) { const by = F.findIndex(q => q.w.c.name === f.w.c.swims!.dies![1] && !q.w.k); if (by >= 0 && by < F.indexOf(f)) { F.splice(F.indexOf(f), 1); F.splice(by, 0, f); } }
   let live = 0; const blows: { w: Walk; p: Pose; dir: number; S: number; ln: number }[] = [], stir: { x: number; l: number; up: number }[] = [];
   // (those with a solid body, body/swim.ts, are painted together first: each faces the way it swims, comes round through the turn, climbs and bends with its path,
   // is lit from above through the ripples, and is lost in the water by how far off and how deep it is)
-  const solid = new Map<Walk, Spot>(); { const L = canPaint() ? F.filter(({ w }) => w.c.zone === 'water' && !!drawnAs(w.c.name) && !!swimOf(drawnAs(w.c.name)!)) : []; const Q = paintAll(L.map(({ w, p }): Ask => { const sh = drawnAs(w.c.name)!, ln = w.c.swims?.lane || 0, S = w.c.len_m * sizeIn(w) * v.ppm, under = cl((s.line - p.y) / depth), [x, y] = P(p.x, p.y), e = 0.6, A = poseOf(w, t - e), B = poseOf(w, t + e), full = 0.1 * Math.max(0.6, w.c.len_m ** 0.5);
-      const face = (q: Pose) => { const g = (q.run || 0) < 0.05 ? Math.sign(Math.cos(q.h)) : cl(Math.cos(q.h) * (q.run || 0) / full, -1, 1); return (1 - g * (1.5 - 0.5 * g * g)) * Math.PI / 2; }, tip = (q: Pose) => cl(Math.atan2(Math.sin(q.h), Math.abs(Math.cos(q.h)) + 0.25), -0.7, 0.7), yaw = face(p), rest = 0.13 + 0.12 * Math.sin(t * 0.21 + w.i * 2 + w.k), turn = (face(B) - face(A)) / (2 * e), down = p.want === 'mud';
-      return { s: sh, bare: true, N: { t, seed: hash(w.i, w.k, 5) * 40, go: p.gait || 0, phase: p.phase, gape: (p.gape || 0) * 0.62, climb: tip(p) + (0.95 - tip(p)) * held(w), arch: cl((tip(B) - tip(A)) / (2 * e) * w.c.len_m / Math.max(1.2, p.run || 0), -0.8, 0.8), lag: cl(turn * 0.5, -0.8, 0.8), lean: down ? 0.4 : cl(turn * 0.25, -0.4, 0.4), still: down }, V: { h: yaw + rest * Math.cos(yaw), up: 0.98, flat: 0.2, sun: [-0.35, 0.3] }, S, mist: [ramp(s.water, 0.12 + under * 0.85), cl(0.04 + 0.2 * under + 0.52 * ln, 0, 0.82)], glint: [sun * (1 - under * 1.3) * (1 - ln) + (w.c.swims?.school ? 1.6 * cl(Math.sin(t * 2.1 + w.k * 2.4 + p.x * 0.8) * 2.2 - 1.2) : 0), t], ink: S < 26 ? 0.02 * S - 0.06 : S < 420 ? 0.95 : 1.3, view: [-x - S, -y - S, v.w - x + S, v.h - y + S] }; }), true, Math.min(2, v.dpr)); L.forEach(({ w }, i) => { if (Q[i]) solid.set(w, Q[i]!); }); TOLD.sea = [L.length, solid.size]; }
+  const solid = swimBodies(F, s, v, t, sun, poseOf);
   for (const { w, p } of F) { const ln = w.c.swims?.lane || 0, S = w.c.len_m * sizeIn(w) * v.ppm, [x, y] = P(p.x, p.y), sh = drawnAs(w.c.name);
     if (w.c.zone === 'air' && ['dive', 'under', 'float'].includes(p.want || '')) { divers(c, x, y, S * 0.5, p, t, planOf(w.c as { plan?: string; zone: string }).fly?.tone || '#cfc8b6', cl((s.line - p.y) / 6), ramp(s.water, 0.1)); continue; }
     if (w.c.zone === 'air') { const f = planOf(w.c as { plan?: string; zone: string }).fly; if (!f) continue; if (w.c.swims?.plunge) { gliding(c, x, y, S, p, t, f.tone || '#cfc8b6', w.i * 7 + w.k); continue; } if (f.wing === 'skin') { soaring(c, x, y, S, p, t, f.tone || '#b58d62', f.tip || '#6d4a35', f.beakC || '#e0b45e', f.neck || 0.09, f.beak || 0.13, f.crest || 0, w.i * 7 + w.k); continue; } c.save(); c.translate(x, y); c.scale(1, 0.62); flier(c, f, 0, 0, S, Math.cos(p.h) < 0 ? Math.PI - 0.12 : 0.12, t, w.i * 7 + w.k, w.c.len_m, [0.3, -0.6]); c.restore(); continue; }

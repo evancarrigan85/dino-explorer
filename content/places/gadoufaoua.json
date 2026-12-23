@@ -1,0 +1,205 @@
+{
+ "id": "gadoufaoua",
+ "name": "Gadoufaoua",
+ "where": "Ténéré Desert, Niger",
+ "at": [
+  16.77,
+  9.37
+ ],
+ "t": 112,
+ "from": 113,
+ "to": 110,
+ "when": "about 112 million years ago",
+ "blurb": "A green river in what is now the Sahara. Ouranosaurus came down to drink. In the water waited Sarcosuchus, a crocodile relative as long as a bus.",
+ "setting": "Rivers wound over a flat plain and left wide beds of sand. Dinosaurs lived on the banks. Fish, turtles, a small shark and crocodile relatives of many shapes lived in and near the water.",
+ "rock": "River sand, turned to stone, with slanting lines in it where the water once dropped its sand. Desert dunes now creep over it.",
+ "plants": "The papers read tell of bones and rocks, not plants. The trees, ferns and horsetails drawn are kinds that grew in other places at about this time.",
+ "know": "Whole skeletons lie here. That is how we know Nigersaurus had a mouth as wide and straight as a broom, and Ouranosaurus had a tall sail or hump.",
+ "debate": "Did Sarcosuchus eat dinosaurs? It was big enough. One study says its skull was too weak to spin in the water with a big animal, as crocodiles do today.",
+ "cast": [
+  {
+   "name": "Sarcosuchus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "No group is known, so it is drawn alone.",
+   "len": 9.3,
+   "sz": {
+    "k": "range",
+    "a": 9,
+    "b": 9.5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "sereno2001",
+    "text": "the first study said about 11 to 12 m; newer sums from the width of its head give about 9 to 9.5 m, the figure this atlas uses"
+   },
+   "note": "a giant crocodile relative with a broad, knobbed snout",
+   "outline": "Sarcosuchus"
+  },
+  {
+   "name": "Ouranosaurus",
+   "zone": "bank",
+   "lives_why": "No herd has been found. Its relatives sometimes lived in groups, so a group is drawn.",
+   "len": 7.5,
+   "sz": {
+    "k": "range",
+    "a": 7,
+    "b": 8
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "bertozzo2017",
+    "text": "two skeletons are well known, about 7 to 8 m long"
+   },
+   "note": "a plant-eater with tall spines along its back",
+   "outline": "Ouranosaurus"
+  },
+  {
+   "name": "Nigersaurus",
+   "zone": "bank",
+   "lives_why": "No herd has been found. A group is a guess.",
+   "len": 9,
+   "sz": {
+    "k": "about",
+    "a": 9
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "sereno2007",
+    "text": "about 9 m long, small for its kind"
+   },
+   "note": "a long-necked plant-eater with a wide, straight mouth",
+   "outline": "Nigersaurus"
+  },
+  {
+   "name": "Suchomimus",
+   "zone": "bank",
+   "lives_why": "No group is known, so it is drawn alone.",
+   "len": 10.5,
+   "sz": {
+    "k": "range",
+    "a": 9.5,
+    "b": 11
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "sereno1998",
+    "text": "about 11 m for the first skeleton, which was not fully grown; other sums give a little less"
+   },
+   "note": "a big hunter with a long, narrow snout",
+   "outline": "Suchomimus"
+  },
+  {
+   "name": "Araripesuchus wegeneri",
+   "zone": "bank",
+   "lives_why": "Several were found close together in one block, so a few are drawn.",
+   "len": 0.81,
+   "sz": {
+    "k": "about",
+    "a": 0.81
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "sereno2009",
+    "text": "about 81 cm for a grown one, and 48 cm for a young one"
+   },
+   "note": "a dog-sized crocodile relative that walked on tall legs"
+  },
+  {
+   "name": "Anatosuchus",
+   "zone": "bank",
+   "lives_why": "No group is known. Two are drawn, apart.",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.7
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "sereno2009",
+    "text": "small, about the size of its neighbour Araripesuchus; the length drawn is a guess from that"
+   },
+   "note": "a small crocodile relative with a snout as flat and wide as a duck’s"
+  },
+  {
+   "name": "A river turtle",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Turtles are named in the list of animals from here. How many is a guess.",
+   "len": 0.5,
+   "sz": {
+    "k": "about",
+    "a": 0.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper lists turtles without a size, so it is drawn at about the size of its relatives"
+   },
+   "note": "a turtle of the river"
+  },
+  {
+   "name": "A small river shark",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "One kind is named in the list of animals from here.",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper lists a hybodont shark without a size, so it is drawn at about the size of its relatives"
+   },
+   "note": "a hybodont, an old kind of shark that also lived in rivers"
+  },
+  {
+   "name": "River fish",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Bony fish are named in the list of animals from here. A shoal is a guess.",
+   "len": 0.35,
+   "sz": {
+    "k": "about",
+    "a": 0.35
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper lists bony fish without a size; these stand for all of them"
+   },
+   "note": "fish of the river, not one named kind"
+  },
+  {
+   "name": "A big river fish",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "Bony fish are named in the list of animals from here. How many is a guess.",
+   "len": 1.4,
+   "sz": {
+    "k": "about",
+    "a": 1.4
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper lists bony fish without a size; this one stands for the bigger kinds"
+   },
+   "note": "a gar-shaped fish of the river, not one named kind"
+  },
+  {
+   "name": "A pterosaur",
+   "zone": "air",
+   "lives_why": "One kind is named in the list of animals from here. How many is a guess.",
+   "len": 4,
+   "sz": {
+    "k": "about",
+    "a": 4,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the paper lists an ornithocheirid pterosaur without a size, so its wings are drawn at about the size of its relatives’"
+   },
+   "note": "a flying reptile with long, narrow wings"
+  }
+ ]
+}
