@@ -25,6 +25,7 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 - The Kem Kem card's opening words: three sentences' worth (as built), or a shorter opening that shows more Earth. Both rounds of judges found it long.
 
 ## Known, not fixed
+- Swimmers and fliers in the round, 23 Dec: a fresh judge preferred them to the flat ones in five pairs of five, and still did not pass any. Its list, worst first: Titanoboa reads as three pieces with a stuck-on head; the invertebrates look like old icons beside the new animals; the Kansas mosasaur needs an eye, a jaw line and a lit back at phone size; Pteranodon’s head reads as a spike; large animals pass under the zoom buttons and the caption.
 - Bench: `gogo-reef`, `isotelus-sea` and `kem-kem-land` fail, all in the baseline already (88.5%).
 - Geography, on 7aa8b3c: one worse than its baseline, `factsAgree` 0.9333 against 1 (`isotelus-sea`: the globe draws sea, its engine says land). The run before it on this branch gave the same figure.
 - The view from above: the animals stand apart, each in profile. All six judges said so. No hunt or herd may be shown, so the answer is in how they are placed and turned.
