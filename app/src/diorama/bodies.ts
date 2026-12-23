@@ -10,7 +10,7 @@ import { hash, pose, type Pose, type Walk } from './scene';
 export const FLAT = 0.75, RISE = 0.8;   // how much of the ground's depth and of a height the eye sees
 interface Kept { m: Mover; t: number; h: number; rot: number; doing: string; since: number; bite: number; toss: number }
 const KEPT = new WeakMap<Walk, Kept>(), wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-export const inTheRound = (name: string) => { const s = drawnAs(name); return !!s && !!BODIES[s.id]; };
+export const inTheRound = (name: string) => { const s = drawnAs(name); return !!s && s.id in BODIES; };
 const BITE = 1.5, TOSS = 1.3;
 function step(w: Walk, p: Pose, t: number, rot: number, b: (typeof BODIES)[string], fresh: boolean): Kept { let k = KEPT.get(w); const c = Math.cos(rot), s = Math.sin(rot), x = p.x * c + p.y * s, z = (p.x * s - p.y * c) / FLAT, a = p.h - rot, to = Math.atan2(-Math.sin(a) / FLAT, Math.cos(a));
   if (!k || fresh) { k = { m: new Mover(b, w.c.len_m, w.i * 7 + w.k), t, h: to, rot, doing: '', since: t, bite: -9, toss: -9 }; k.m.phase = p.phase; KEPT.set(w, k); k.m.to(x, z, to, 0, to); return k; }
