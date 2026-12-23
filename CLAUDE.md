@@ -32,7 +32,7 @@ Tie deep time back to the reader: where they stand, who lived there, who found i
 7. Words for a curious ten-year-old with an adult reading over their shoulder. Use ’ inside single-quoted JS strings.
 8. `tools/bench` only goes up; never lower a baseline to pass. `tools/eyeroll.mjs` catches the classic deep-time mistakes; fix the sentence, not the rule; a deliberate exception goes in `content/eyeroll_ok.json` with why. `content/eras.json` says when each thing first and last lived, and nothing is named outside its time.
 9. Add a check for every new behaviour, in the same change.
-10. Original work only. Scenes are seen from the sky, painted as `docs/ART.md` says. Wonder, never gore.
+10. Original work only. A living scene is seen from above at an angle, or cut open and seen from the side (a sea, a water’s edge, a cave), painted as `docs/ART.md` says. Animals and people are solid bodies in code, never flat cutouts, and the land is a character too. A hunt or a kill may be shown where evidence allows it. Wonder, never gore.
 
 ## How to work
 
@@ -41,9 +41,10 @@ Models: 5.6 only. `claude-opus-5-6` leads and does everything that needs taste (
 ## Commands
 
 ```
-cd app && npm ci && npm run dev                      # the app at localhost:5173 (#/globe3d/97, #/site/kemkem, #/diorama/kemkem)
+cd app && npm ci && npm run dev                      # the app at localhost:5173 (#/globe3d/97, #/site/kemkem, #/diorama/kemkem, #/family/humans)
 cd app && npm run build && node scripts/check.cjs    # the whole app check, about 40 minutes
-node tools/source/assemble.mjs dino-explorer.html    # rebuild the classic page
+node app/scripts/doors.cjs <id>                      # the scene's small picture, after a build, whenever its animals change
+node tools/source/assemble.mjs dino-explorer.html    # rebuild the classic page, whenever content/ or its papers change
 node tools/test.js                                   # the classic page's checks
 node tools/eyeroll.mjs                               # every sentence a reader sees
 node app/scripts/export-content.mjs && node tools/together.mjs   # who lived with whom

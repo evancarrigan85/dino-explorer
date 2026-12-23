@@ -2,11 +2,24 @@
 
 Written 25 Nov 2026. Evan: “Why can't the environment be more richly drawn — use artist references and inspirations.”
 This is the reference for every living scene (`app/`), painting (`tools/paint.py`) and future illustration. Read it with
-`CLAUDE.md` (sources, uncertainty) and `docs/REBUILD.md` › Living scenes (seen from the sky only).
+`CLAUDE.md` (sources, uncertainty) and `docs/REBUILD.md` › Living scenes (written when scenes were seen from the sky only).
 
-**One exception, the seas (Evan, 22 Dec 2026: sea scenes “with a cutaway angle”).** A sea may be cut away and seen from the side: sky, waterline, water going dark, the sand and the older beds under it. Same hand: short strokes, inked animals, one low sun. What is farther off is smaller and bluer. The page says “Side view”. First one: `khouribga`; second: `pisco`, where the floor is mud, cut open to show how a whale is kept. Birds in a sea scene are seen from the side too. A sea scene never gives a depth in metres unless a paper does.
+## Living scenes now (Evan, 21 to 23 Dec 2026)
+
+This comes first: where an older section below disagrees, this wins. How each part is built is in `docs/HOW-IT-WORKS.md`.
+
+- **The land is a character.** “The WHOLE landscape as its own character”: several kinds of country in one scene, streams, boulders, marsh and clay, weather, and life in clusters. No empty screens.
+- **Bodies in the round, all in code.** “It can’t be like a cardboard cutout floating around”; “still have that charm, but more accuracy.” Every animal and person is a solid, jointed, lit body built from numbers the finds give, with fur, feathers or hide painted on. Check it at phone size, at the angle the scene uses.
+- **They live, and not only hunt.** “It can be relaxing, foraging, resting, walking, just doing its own thing.” Young keep by their mothers, herds move together to food and water, animals drink at the edge. Meetings run from ignoring to avoiding to a strike.
+- **Food chains show.** “It’s OK if there’s a killing on screen.” A carcass has ribs, hide and those who come to feed. Restrained: wonder, never gore.
+- **Two views.** “A mix of this perspective and the angled one for different scenes.” Open ground and herds: from above, at an angle. A sea, a water’s edge or a cave: cut open, from the side.
+- **People with dignity.** They stand and stride as themselves; nobody is caught in an awkward pose; clothes, skin and hair are imagined and the page says so.
+
+**The seas, from the side (Evan, 22 Dec 2026: sea scenes “with a cutaway angle”).** A sea may be cut away and seen from the side: sky, waterline, water going dark, the sand and the older beds under it. Same hand: short strokes, inked animals, one low sun. What is farther off is smaller and bluer. The page says “Side view”. First one: `khouribga`; second: `pisco`, where the floor is mud, cut open to show how a whale is kept. Birds in a sea scene are seen from the side too. A sea scene never gives a depth in metres unless a paper does.
 
 **And some rivers (Evan, 23 Dec 2026: “A mix of this perspective and the angled one for different scenes”).** Where the story is at a water’s edge, the river may be cut open the same way, with its bank, its animals and the country behind it standing up in the distance. Scenes about herds on open ground stay angled from above. The picture Evan sent shows the viewpoint only; nothing in it is copied.
+
+**And caves (Evan, 21 Dec 2026: “maybe there’s cave-dwelling animals going in and out”).** The cliff stands across the picture, its mouth open to us, and the ground under it is cut to show what each tenant left. Who shares the cave at the same time comes from evidence; if it is not known, they take turns. First one: `denisova`.
 
 ## Before Us, and its style: Deep-Time History Painting (Evan, 25 Nov)
 
@@ -282,6 +295,8 @@ it catches what the painter gets wrong (palms in the Permian, two-fingered hands
 pins painted into eyes on the globe), and the curator has the last word.
 
 ## One painting per dig site, no 3D for now (1 Dec 2026)
+
+**For the site paintings only.** The living scenes have had solid bodies in code since 23 Dec 2026, on Evan’s word.
 
 Evan: “no 3d models for now just the high quality, emotive and evocative unified art scene of the dig sites.” A site painting is
 made from its brief alone (`tools/paint.py scene-ref`), with an earlier painting of the place as the reference for style and broad

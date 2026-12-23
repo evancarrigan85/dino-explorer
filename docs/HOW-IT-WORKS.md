@@ -34,7 +34,7 @@ themselves; and write the code, data and docs with the same care — honest, cre
    top unfinished release unless Evan says otherwise. Update it when a release ships.
 2. `tools/README.md` — where each kind of content lives and how the generated blocks are rebuilt.
 3. `docs/REBUILD.md` — the move to an app that can grow (Evan, 25 Nov). It comes before new screens.
-4. `docs/ART.md` — how scenes are drawn: artist references, the painted ground, the palette. Scenes are seen from the sky only.
+4. `docs/ART.md` — how scenes are drawn: artist references, the painted ground, the palette. Its first section, Living scenes now, wins where older ones disagree.
 
 ## The rules that have already cost time
 

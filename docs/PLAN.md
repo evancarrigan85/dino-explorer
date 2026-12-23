@@ -22,7 +22,7 @@ Evan’s words that steer all of this: “More land variation and build out scen
 - Swimmers and fliers in the round, 23 Dec: a fresh judge preferred them to the flat ones in five pairs of five, and still did not pass any. Its list, worst first: the Kansas mosasaur needs an eye, a jaw line and a lit back at phone size; Pteranodon’s head reads as a spike; large animals pass under the zoom buttons and the caption.
 - Bench: `gogo-reef`, `isotelus-sea` and `kem-kem-land` fail, all in the baseline already (88.5%).
 - Geography, on 7aa8b3c: one worse than its baseline, `factsAgree` 0.9333 against 1 (`isotelus-sea`: the globe draws sea, its engine says land). The run before it on this branch gave the same figure.
-- The view from above: the animals stand apart, each in profile. All six judges said so. No hunt or herd may be shown, so the answer is in how they are placed and turned.
+- The view from above: the animals stand apart, each in profile. All six judges said so (22 Dec, before herds, hunts and solid bodies). Not judged again since.
 - Onchopristis reads as a small kite at phone size. The dots on the sand are pebbles; nothing says so until they are tapped.
 - Found (22 Dec): two Spinosaurus jaws with fish pieces at the tooth sockets, one an Onchopristis saw tooth. Now in the Kem Kem story, still marked worked out.
 - Hassler 2018 is cited from its abstract; the full paper was not reachable.
