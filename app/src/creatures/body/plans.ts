@@ -3,16 +3,18 @@
 import type { Pt } from '../draw';
 import { RIGS } from '../rigs';
 import { fromRig, type Extra } from './convert';
-import { canStand, fromSheet } from './generate';
+import { CAT_FACE, canStand, feathers, fromSheet } from './generate';
 import { CAST } from '../cast';
 import { SHEETS } from '../sheets';
-import { ball, cone, join, lines, mirrored, skin, type Loft, type Lump, type Rod, type Shape, type Skin, type V3 } from './sculpt';
+import { ball, cone, feather, join, lines, mirrored, skin, type Loft, type Lump, type Rod, type Shape, type Skin, type V3 } from './sculpt';
 
 export interface Leg3 { at: V3; mid: V3; low: V3; ball: V3; r: [number, number, number, number, number]; foot: 'bird' | 'pad' | 'paw' | 'hoof' | 'claws'; toe: number; big?: V3; calf?: number; out?: number }   // hip or shoulder, knee or elbow, ankle or wrist, ball of the foot; half-widths there; the toes' reach
 /** a horn, tusk or spike: where on the head (forward, up, out), which way (up from forward, and out to the side), how long, how thick, how it curves */
 export interface Horn { at: V3; a: number; out?: number; l: number; w: number; bend?: number; side?: number; one?: boolean; stuff?: number; curl?: V3 }
 /** a spike or claw on the body itself: where, which way, how long and thick, how it curls */
 export interface Spike { at: V3; d: V3; l: number; w: number; curl?: V3; bone: string; both?: boolean }
+/** a long feather: its root, which way it points, which way its flat side faces, how long and wide */
+export interface Quill { a: V3; d: V3; n: V3; l: number; w: number; bone: string; droop?: number }
 export interface Body {
   id: string; spine: [number, number, number, number, number][]; hip: number; neck: number;   // tail tip to the back of the skull: x, y, how far up, down and out to the side; which node is the hips, where the neck begins
   K: number; pitch: number; skull: [number, number, number, number][]; jaw: [number, number, number, number][]; hinge: Pt; lip?: number; box?: number;   // the head, in skull lengths from the back of the skull: forward, top, bottom, half-width; and the lower jaw
@@ -20,7 +22,7 @@ export interface Body {
   hind: Leg3; fore?: Leg3; arm?: { at: V3; elbow: V3; wrist: V3; r: number; fingers: number; l: number };
   meat?: (Lump | Rod)[]; step?: number; heavy?: number;   // (heavy: too big to leave the ground: the most of a run it has)
  
-  spikes?: Spike[]; wave?: number;
+  spikes?: Spike[]; wave?: number; quills?: Quill[];
   horns?: Horn[]; beak?: number; plates?: number; club?: number; ears?: { at: Pt; l: number; w: number; a: number; z: number }; hair?: { l: number; mane?: number; ruff?: number; tail?: number };
 }
 /** the names of a body's bones, in order */
@@ -65,6 +67,7 @@ export function build(b: Body, q = 1): Skin { const G = grid(b, q); const names 
   for (const h of b.horns || []) for (const z of h.one ? [1] : [1, -1]) { const o = h.out ?? 0, d = Hd([Math.cos(h.a) * Math.cos(o), Math.sin(h.a) * Math.cos(o), Math.sin(o) * z]), c = h.bend ?? 0; hard.push(cone(H(h.at[0], h.at[1], h.at[2] * z), d, h.l * b.K, h.w * b.K, Hd(h.curl ? [h.curl[0], h.curl[1], h.curl[2] * z] : [Math.sin(h.a) * c, -Math.cos(h.a) * c, (h.side ?? 0) * z]), h.stuff ?? 2, hb, 9, 9)); }
   if (b.ears) for (const z of [1, -1]) hard.push(cone(H(b.ears.at[0], b.ears.at[1] - 0.03, b.ears.z * z), Hd([Math.cos(b.ears.a) * 0.6, Math.sin(b.ears.a), 0.42 * z]), b.ears.l * b.K * 1.1, b.ears.w * b.K, [0, 0, 0], 0, hb, 9, 6));
   for (const h of b.spikes || []) for (const z of h.both ? [1, -1] : [1]) hard.push(cone([h.at[0], h.at[1], h.at[2] * z], [h.d[0], h.d[1], h.d[2] * z], h.l, h.w, h.curl ? [h.curl[0], h.curl[1], h.curl[2] * z] : [0, 0, 0], 2, B(z > 0 ? h.bone : h.bone.replace(/R$/, 'L')), 7, 6));
+  const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }; for (const f of b.quills || []) hard.push(feather(f.a, unit(f.d), unit(f.n), f.l, f.w, B(f.bone), f.droop, q > 2 ? 4 : 7));
   if (b.club) { const t = b.spine[0], r = b.club; hard.push(knob([t[0] - r * 0.4, t[1], 0], [r * 1.25, r * 0.72, r * 1.15], 2, 0), knob([t[0] + r * 0.7, t[1], 0], [r * 0.9, r * 0.6, r * 0.8], 2, 0)); }
   if (b.plates) for (let i = 1; i < last; i++) for (const f of [0, 0.5]) { const p = b.spine[i], n = b.spine[i + 1], m = p.map((v, j) => v + (n[j] - v) * f), size = b.plates * (i < b.hip ? 0.35 + 0.65 * i / b.hip : i >= b.neck ? 0.8 : 1), rows = m[4] > 0.05 ? [0.2, 0.62, 1.02, 1.36] : m[4] > 0.025 ? [0.35, 1.0] : [0.55]; for (const a of rows) for (const z of [1, -1]) { const N: V3 = [-0.25, Math.cos(a) / m[2], Math.sin(a) / m[4] * z], l = Math.hypot(N[1], N[2]); hard.push(cone([m[0] + (f + a) % 0.31 * 0.03, m[1] + Math.cos(a) * m[2] * 0.96, Math.sin(a) * m[4] * 0.97 * z], [-0.35, N[1] / l, N[2] / l], size * (a > 1.2 ? 1.25 : 0.72), size * 0.62, [-0.35, 0, 0], 2, i, 7, 3)); } }
   return join([skinA, skinJ, ...hard]); }
@@ -93,7 +96,7 @@ const BY_HAND: Record<string, Body> = {
 };
 
 // What the side view does not show: how wide each was, how wide its head at each point along it, and what stood out from it.
-const HEAD = { cerat: [[-0.1, 0.24], [0.15, 0.3], [0.3, 0.3], [0.5, 0.19], [0.75, 0.13], [0.95, 0.08], [1.05, 0.04]], duck: [[-0.1, 0.17], [0.1, 0.24], [0.3, 0.23], [0.5, 0.15], [0.7, 0.16], [0.9, 0.24], [1.05, 0.2]], ankylo: [[-0.1, 0.36], [0.1, 0.46], [0.4, 0.42], [0.7, 0.33], [0.95, 0.24], [1.05, 0.12]], small: [[-0.1, 0.16], [0.1, 0.24], [0.32, 0.24], [0.6, 0.15], [0.85, 0.1], [1.02, 0.05]], cat: [[-0.14, 0.24], [0.1, 0.33], [0.3, 0.34], [0.45, 0.28], [0.65, 0.22], [0.8, 0.2], [0.92, 0.14]], dog: [[-0.14, 0.2], [0.1, 0.29], [0.3, 0.27], [0.45, 0.19], [0.7, 0.14], [0.9, 0.125], [1.03, 0.09]], sloth: [[-0.12, 0.2], [0.1, 0.24], [0.35, 0.24], [0.6, 0.18], [0.85, 0.17], [1.0, 0.1]], bison: [[-0.18, 0.28], [0.1, 0.36], [0.3, 0.32], [0.5, 0.22], [0.75, 0.18], [0.95, 0.19], [1.03, 0.13]], horse: [[-0.12, 0.13], [0.1, 0.17], [0.3, 0.18], [0.5, 0.135], [0.75, 0.11], [0.93, 0.125], [1.0, 0.08]], bear: [[-0.14, 0.26], [0.1, 0.36], [0.3, 0.34], [0.45, 0.27], [0.65, 0.2], [0.85, 0.17], [0.94, 0.12]] } as Record<string, [number, number][]>;
+const HEAD = { cerat: [[-0.1, 0.24], [0.15, 0.3], [0.3, 0.3], [0.5, 0.19], [0.75, 0.13], [0.95, 0.08], [1.05, 0.04]], duck: [[-0.1, 0.17], [0.1, 0.24], [0.3, 0.23], [0.5, 0.15], [0.7, 0.16], [0.9, 0.24], [1.05, 0.2]], ankylo: [[-0.1, 0.36], [0.1, 0.46], [0.4, 0.42], [0.7, 0.33], [0.95, 0.24], [1.05, 0.12]], small: [[-0.1, 0.16], [0.1, 0.24], [0.32, 0.24], [0.6, 0.15], [0.85, 0.1], [1.02, 0.05]], cat: [[-0.14, 0.26], [0.1, 0.34], [0.3, 0.34], [0.48, 0.28], [0.65, 0.21], [0.82, 0.19], [0.94, 0.12]], dog: [[-0.14, 0.2], [0.1, 0.29], [0.3, 0.27], [0.45, 0.19], [0.7, 0.14], [0.9, 0.125], [1.03, 0.09]], sloth: [[-0.12, 0.2], [0.1, 0.24], [0.35, 0.24], [0.6, 0.18], [0.85, 0.17], [1.0, 0.1]], bison: [[-0.18, 0.28], [0.1, 0.36], [0.3, 0.32], [0.5, 0.22], [0.75, 0.18], [0.95, 0.19], [1.03, 0.13]], horse: [[-0.12, 0.13], [0.1, 0.17], [0.3, 0.18], [0.5, 0.135], [0.75, 0.11], [0.93, 0.125], [1.0, 0.08]], bear: [[-0.14, 0.26], [0.1, 0.36], [0.3, 0.34], [0.45, 0.27], [0.65, 0.2], [0.85, 0.17], [0.94, 0.12]] } as Record<string, [number, number][]>;
 const EXTRA: Record<string, Extra> = {
   triceratops: { wide: 0.86, hips: 0.92, tail: 0.75, neck: 0.95, gap: 0.6, head: HEAD.cerat, box: 2.2, heavy: 0.75,
     bits: [{ kind: 'lump', c: [-0.3, 0.27, 0], r: [0.5, 0.055, 0.5], rot: -0.62, bone: 'head', k: 0.09 }, { kind: 'lump', c: [-0.16, 0.2, 0.1], r: [0.34, 0.08, 0.09], rot: -0.55, bone: 'head', k: 0.08, both: true }, { kind: 'lump', c: [0.1, -0.16, 0.26], r: [0.12, 0.1, 0.1], bone: 'head', k: 0.08, both: true }, { kind: 'lump', c: [0.24, 0.24, 0.17], r: [0.1, 0.09, 0.08], bone: 'head', k: 0.07, both: true }, { kind: 'lump', c: [0.76, 0.14, 0], r: [0.12, 0.09, 0.07], bone: 'head', k: 0.08 }],
@@ -102,12 +105,12 @@ const EXTRA: Record<string, Extra> = {
   ankylosaurus: { wide: 1.32, hips: 1.35, tail: 1.05, neck: 1.0, gap: 0.66, head: HEAD.ankylo, box: 2.8, heavy: 0.4, horns: [{ at: [0.0, 0.24, 0.36], a: 2.5, out: 0.5, l: 0.3, w: 0.13 }, { at: [0.04, -0.2, 0.36], a: 3.8, out: 0.7, l: 0.28, w: 0.12 }] },
   'c-thescelosaurus': { wide: 0.78, tail: 0.75, head: HEAD.small },
   'c-ornithomimid': { wide: 0.7, tail: 0.75, head: HEAD.small },
-  'saber-toothed-cat-smilodon': { wide: 0.66, neck: 0.78, gap: 0.55, head: HEAD.cat, horns: [{ at: [0.72, -0.05, 0.12], a: -1.5, l: 0.44, w: 0.04, bend: -0.2, stuff: 4 }] },
+  'saber-toothed-cat-smilodon': { bits: CAT_FACE, wide: 0.66, neck: 0.78, gap: 0.55, head: HEAD.cat, horns: [{ at: [0.75, 0.0, 0.185], a: -1.5, l: 0.56, w: 0.052, bend: -0.2, stuff: 4 }] },
   'c-dire-wolf': { wide: 0.6, neck: 0.72, gap: 0.5, head: HEAD.dog },
   'c-paramylodon': { wide: 0.8, hips: 0.9, neck: 0.85, gap: 0.6, head: HEAD.sloth, heavy: 0.3 },
   'c-bison': { wide: 0.6, neck: 0.66, gap: 0.52, head: HEAD.bison, horns: [{ at: [0.14, 0.24, 0.26], a: 1.1, out: 0.95, l: 0.42, w: 0.075, bend: -0.55, side: -0.75 }] },
   'c-western-horse': { wide: 0.62, neck: 0.5, gap: 0.5, head: HEAD.horse },
   'arctodus-short-faced-bear': { wide: 0.68, neck: 0.8, gap: 0.56, head: HEAD.bear } };
-const MADE: Record<string, () => Body> = { ...Object.fromEntries([...SHEETS, ...CAST].filter(canStand).map(s => [s.id, () => fromSheet(s)])), ...Object.fromEntries(Object.entries(EXTRA).map(([id, e]) => [id, () => fromRig(id, RIGS[id], e)])), ...Object.fromEntries(Object.entries(BY_HAND).map(([id, b]) => [id, () => b])) }, DONE = new Map<string, Body>();
+const MADE: Record<string, () => Body> = { ...Object.fromEntries([...SHEETS, ...CAST].filter(canStand).map(s => [s.id, () => fromSheet(s)])), ...Object.fromEntries(Object.entries(EXTRA).map(([id, e]) => [id, () => { const s = [...SHEETS, ...CAST].find(q => q.id === id), r = RIGS[id], quills: Quill[] = []; if (s?.wing && r.arm) feathers(s, r.arm, r.spine[r.neck][2], quills); return fromRig(id, r, quills.length ? { ...e, quills } : e); }])), ...Object.fromEntries(Object.entries(BY_HAND).map(([id, b]) => [id, () => b])) }, DONE = new Map<string, Body>();
 /** every animal that has a body in the round; each is worked out the first time it is wanted */
 export const BODIES: Record<string, Body> = new Proxy({} as Record<string, Body>, { get: (_, id) => { const k = String(id); let b = DONE.get(k); if (!b && Object.hasOwn(MADE, k)) DONE.set(k, b = MADE[k]()); return b as Body; }, has: (_, id) => Object.hasOwn(MADE, String(id)), ownKeys: () => Object.keys(MADE), getOwnPropertyDescriptor: (_, id) => Object.hasOwn(MADE, String(id)) ? { enumerable: true, configurable: true } : undefined });

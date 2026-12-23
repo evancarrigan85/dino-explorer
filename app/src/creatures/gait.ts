@@ -17,3 +17,5 @@ export const foot = (ph: number, a: number, lift: number) => { const p = ph - Ma
 const ON = 9, OFF = 6.5, R = 1.8, ramp = (u: number) => u * u * (3 - 2 * u), ramped = (u: number) => u * u * u - u * u * u * u / 2;
 export const walkAt = (t: number) => { const P = ON + OFF, n = Math.floor(t / P), u = t - n * P, each = ON - R, go = u < R ? ramp(u / R) : u < ON - R ? 1 : u < ON ? ramp((ON - u) / R) : 0;
   const here = u < R ? R * ramped(u / R) : u < ON - R ? u - R / 2 : u < ON ? each - R * ramped((ON - u) / R) : each; return { go, walked: n * each + here, stop: (n + 1) * each, last: n * each }; };
+/** the stop it is in, if it has stopped: seconds since it did (below 0 while it walks), and which stop */
+export const pauseAt = (t: number) => { const P = ON + OFF, n = Math.floor(t / P); return { u: t - n * P - ON, n }; };
