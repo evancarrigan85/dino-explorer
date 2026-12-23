@@ -32,10 +32,13 @@ const ALL: Record<string, Omit<Sheet, 'id'>> = {
   // the rivers of the first rainforest
   Acherontisuchus: { ...F, head: 'thincroc', len: 5.5, tone: '#7c7450', belly: '#d8cda2', mark: '#46402a', pattern: 'saddle', teeth: true, eye: '#e0c050' },
   Anthracosuchus: { ...F, head: 'croc', len: 4.9, girth: 1.1, tone: '#867a5a', belly: '#d8cda2', mark: '#4e4430', pattern: 'bands', teeth: true, eye: '#e0c050' },
+  Titanoboa: { plan: 'coils', hip: 0.1, skull: 0.034, coat: 'scales', mood: 'calm', len: 12.8, girth: 0.0235, tone: '#84793a', belly: '#dcc67c', mark: '#231d10', face: '#94863f', pattern: 'blotch', eye: '#d8a63a' },
   Carbonemys: { ...T, len: 1.72, skull: 0.22, body: 0.39, shell: 0.15, flipper: 0.18, tone: '#7f7650', belly: '#ded0a0', mark: '#574c30', eye: '#e8c468', eyeR: 0.018 },
   Puentemys: { ...T, len: 1.5, skull: 0.19, body: 0.38, shell: 0.11, flipper: 0.18, tone: '#8a7a52', belly: '#ded0a0', mark: '#5c4c30', eye: '#e8c468', eyeR: 0.018 },
   lungfish: { ...F, head: 'lungfish', len: 1, tone: '#8c7f58', belly: '#e0d2a4', mark: '#5c5036', pattern: 'spots', eye: '#c8a850' },
   'a tarpon or eel relative': { ...B, len: 0.8, girth: 0.1, tail: 0.48, fin: 0.15, dorsal: 0.08, flipper: 0.11, tone: '#a4bcc0', belly: '#f7f6ea', mark: '#4c6c74', pattern: 'plain', eye: '#f0ecc8', eyeR: 0.028 },
+  // the lake at Messel
+  Eoconstrictor: { plan: 'coils', hip: 0.1, skull: 0.034, coat: 'scales', mood: 'calm', len: 1, girth: 0.021, tone: '#a08a52', belly: '#ece0b4', mark: '#4a3620', face: '#ab9660', pattern: 'blotch', eye: '#c8782a' },
   // small waters elsewhere
   Shamosuchus: { ...F, head: 'croc', len: 1, tone: '#96875e', belly: '#e0d4aa', mark: '#5c5034', pattern: 'bands', teeth: true, eye: '#e0c050' },
   Champsosaurus: { ...F, head: 'champsosaur', len: 2, girth: 1.08, tone: '#8c8258', belly: '#dfd3a6', mark: '#544a30', pattern: 'dapple', teeth: true, eye: '#e0c050' },

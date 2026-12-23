@@ -1092,7 +1092,10 @@ who it is and which stop it is. Where a scene has a behaviour grid, the grid dec
 **The great snake's day** (`app/src/diorama/ambush.ts`, 22 Dec 2026). A scene's `ambush` names a snake and what it hunts, and writes their day out by the clock: `way`
 is the line the snake lies along, `slides` how far along it its head has come, `comes` the small one's walks to the water, `strikes` a miss and a catch, `under` and
 `up` when it goes down and comes back. The pose carries `body`, the place of every part of the snake (kept at its true length) with how far each lies under water and
-whether it goes over or under what it holds; `snake()` in `figures.ts` paints it in short lengths, tail first. Other walkers keep clear of its line. The `ambush` check
+whether it goes over or under what it holds, and how high a loop is lifted. It is painted as one solid body (23 Dec 2026): `creatures/body/snake.ts` makes one skin on 49
+joints, `diorama/serpent.ts` says how high each part lies (belly on the ground, floating low in the water, loops over and under), and `solids()` in `bodies.ts` lays the skin
+along it. What is under water shows through it, fainter with depth. Loops are painted a second time, only their raised parts, on top of what they hold. Eoconstrictor at Messel
+has no written day: it slides along bends that stay where they are on the ground. `snake()` in `figures.ts` is the old flat drawing, kept for machines with no WebGL. Other walkers keep clear of its line. The `ambush` check
 measures all of it. The hunt is `imagined`, and a line on the screen says so.
 
 **Crocodiles from above** (`app/src/diorama/crocs.ts`, 22 Dec 2026). A cast member's `croc` gives the skull's share of the length, the snout's share of the skull, how wide

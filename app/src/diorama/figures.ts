@@ -15,6 +15,7 @@
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
 import { solidBody, solidShade, solidShadeOf } from './bodies';
+import { along, sunk } from './serpent';
 import { croc } from './crocs';
 import { drawnAs, drawAt, reach, strideOf } from '../creatures';
 import { hash } from './scene';
@@ -348,7 +349,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; wade?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' | 'air' }   // (body: a snake’s line on the screen, its head first)
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; wade?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' | 'air' | 'snake'; loops?: import('../creatures/body/paint').Spot }   // (body: a snake’s line on the screen, its head first)
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -370,6 +371,7 @@ export function shadow(p: Plan, f: Fig) {
   if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
   if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
   if (f.solid && f.swum === 'air') { solidShadeOf(f.c, f.solid, f.sx + f.sun[0] * (f.alt || 0) * f.ppm, f.sy + f.sun[1] * (f.alt || 0) * f.ppm, 0.26); return; }
+  if (f.solid && f.swum === 'snake') { solidShadeOf(f.c, f.solid, f.sx, f.sy, (f.body ? 0.26 : 0.4) * (1 - (f.deep || 0))); return; }
   if (f.solid && f.swum) { if (f.swum === 'dry') solidShade(f); return; }
   if (p.kind === 'swim' || p.kind === 'snake' || (f.croc && f.len * f.ppm > 12)) return;   // (a snake and a crocodile bring their own)
   if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
@@ -401,6 +403,13 @@ function wings(c: CanvasRenderingContext2D, p: Plan, f: Fig, k: number) {
 // A snake seen from above. It moves as living ones do: every part of the body follows the part before it along the same curves, so the bends stay where
 // they are on the ground as the animal slides through them (`phase` counts body lengths gone). Low in the water, with its back out; a paler flank, dark
 // saddles down the back, a narrow neck, a blunt head. Its colours and pattern are imagined, as every animal's here are.
+/** the water about a solid one: soft lines that spread from its sides and run along with it, a spreading V behind a head that moves, and what a struggle throws up */
+function stirred(f: Fig) { const c = f.c, S = f.len * f.ppm, A = 1 - 0.94 * (f.deep || 0); if (S < 60) return; c.save(); c.lineCap = 'round'; const N = 46; for (let i = 1; i < N; i++) { const s = i / N, q = along(f, s), n = along(f, Math.min(1, s + 0.02)); if (q[2] < 0.06) continue; const d = Math.hypot(n[0] - q[0], n[1] - q[1]) || 1, ox = -(n[1] - q[1]) / d, oy = (n[0] - q[0]) / d;
+    for (const e of [1, -1]) for (const k of [0, 1]) { const g = (f.t * 0.16 + hash(i, k + e, 151)) % 1, r = S * (0.024 * (1 - 0.6 * s) + 0.03 * g), l = S * (0.012 + 0.012 * hash(i, k, 153)); c.globalAlpha = A * 0.42 * Math.min(1, g * 6) * (1 - g); c.strokeStyle = '#e2f0e8'; c.lineWidth = Math.max(0.8, S * 0.0028); c.beginPath(); c.moveTo(q[0] + ox * r * e, q[1] + oy * r * e); c.lineTo(q[0] + ox * r * e + (n[0] - q[0]) / d * l, q[1] + oy * r * e + (n[1] - q[1]) / d * l); c.stroke(); } }
+  // going down or coming up: rings that open from the middle of it and close over
+  const g0 = f.deep || 0, on = Math.min(1, g0 * 8) * Math.min(1, (1 - g0) * 8); if (on > 0 && f.body) { const m = along(f, 0.22); for (let i = 0; i < 5; i++) { const u = (f.t * 0.3 + i / 5) % 1; c.globalAlpha = on * 0.5 * Math.min(1, u * 5) * (1 - u); c.strokeStyle = '#dcebe6'; c.lineWidth = Math.max(1, S * 0.005 * (1.3 - u)); for (let k = 0; k < 3; k++) { const a = hash(i, k, 157) * 6.2832; c.beginPath(); c.ellipse(m[0], m[1], S * (0.04 + 0.16 * u), S * (0.033 + 0.13 * u), 0, a, a + 1.1 + hash(i, k, 159)); c.stroke(); } } }
+  c.restore(); splash(f, A); }
+function splash(f: Fig, A: number) { if (!f.stir || !f.body) return; const c = f.c, S = f.len * f.ppm, m = along(f, 0.3); c.save(); for (let i = 0; i < 46; i++) { const g = (f.t * (0.9 + 0.5 * hash(i, 1, 161)) + hash(i, 2, 161)) % 1, a = hash(i, 3, 161) * 6.2832, r = S * (0.06 + 0.075 * g + 0.02 * hash(i, 4, 161)), x = m[0] + Math.cos(a) * r, y = m[1] + Math.sin(a) * r * 0.86 - S * 0.03 * Math.sin(g * Math.PI) * hash(i, 5, 161); c.globalAlpha = A * f.stir * (1 - g) * 0.8; c.fillStyle = i % 3 ? '#eef6ee' : '#7a6444'; c.beginPath(); c.ellipse(x, y, S * (0.004 + 0.007 * hash(i, 6, 161)), S * 0.004, a, 0, 6.2832); c.fill(); } c.restore(); }
 function snake(p: Plan, f: Fig) {
   const c = f.c, S = f.len * f.ppm, tone = f.tone || p.tone, N = Math.max(24, Math.min(90, Math.round(S / 3))), hx = Math.cos(f.h), hy = -Math.sin(f.h), go = f.phase * 0.45, P: number[][] = [];
   for (let i = 0; i <= N; i++) { const s = i / N, u = go - s, bend = 0.085 * Math.min(1, 0.25 + s * 3) * Math.sin(u * 9.4 + f.seed) + 0.055 * Math.min(1, s * 2) * Math.sin(u * 4.1 + 1.3 * f.seed), al = 0.42 - s * 0.84;   // s: 0 at the snout, 1 at the tail's tip
@@ -424,7 +433,7 @@ function snake(p: Plan, f: Fig) {
       if (back > 0.42 && s < 0.8) { const w = q[2] * 0.6 * Math.sqrt(Math.min(1, (back - 0.42) * 2.2)) * (1 - 0.5 * s), k = hash(f.seed, Math.floor(s * 30), 141); c.globalAlpha = A1 * 0.92; c.strokeStyle = mixTo(tone, '#000000', (s * 30) % 1 < 0.55 ? 0.5 + 0.1 * k : 0.12); c.lineWidth = w * 1.7; c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(n[0], n[1]); c.stroke(); c.strokeStyle = mixTo(tone, '#fff2c0', 0.22); c.lineWidth = Math.max(0.8, w * 0.22); c.beginPath(); c.moveTo(q[0] - w * 0.25, q[1] - w * 0.4); c.lineTo(n[0] - w * 0.25, n[1] - w * 0.4); c.stroke(); c.strokeStyle = '#eaf6ee'; c.lineWidth = Math.max(0.8, S * 0.0028); c.globalAlpha = A1 * (0.2 + 0.45 * hash(i, f.seed, 152)); for (const e of [1, -1]) { c.beginPath(); c.moveTo(q[0] + ox * w * e, q[1] + oy * w * e); c.lineTo(n[0] + ox * w * e, n[1] + oy * w * e); c.stroke(); } }
       if (i % 3 === 0) for (const e of [1, -1]) for (const k of [0, 1]) { const g = (f.t * 0.22 + hash(i, k, 151)) % 1, r = q[2] * (1.25 + 1.5 * g); c.globalAlpha = A1 * 0.34 * (1 - g); c.strokeStyle = '#dcefe6'; c.lineWidth = Math.max(0.7, S * 0.003); c.beginPath(); c.moveTo(q[0] + ox * r * e, q[1] + oy * r * e); c.lineTo(q[0] + ox * r * e + oy * thick * 0.9, q[1] + oy * r * e - ox * thick * 0.9); c.stroke(); } } c.globalAlpha = A1; };
   // (the struggle: water and mud thrown up round it, by the clock)
-  const foam = () => { if (!f.stir || !B) return; const m = P[Math.round(N * 0.3)], A1 = c.globalAlpha; for (let i = 0; i < 46; i++) { const g = (f.t * (0.9 + 0.5 * hash(i, 1, 161)) + hash(i, 2, 161)) % 1, a = hash(i, 3, 161) * 6.2832, r = S * (0.06 + 0.075 * g + 0.02 * hash(i, 4, 161)), x = m[0] + Math.cos(a) * r, y = m[1] + Math.sin(a) * r * 0.86 - S * 0.03 * Math.sin(g * Math.PI) * hash(i, 5, 161); c.globalAlpha = A1 * f.stir * (1 - g) * 0.8; c.fillStyle = i % 3 ? '#eef6ee' : '#7a6444'; c.beginPath(); c.ellipse(x, y, S * (0.004 + 0.007 * hash(i, 6, 161)), S * 0.004, a, 0, 6.2832); c.fill(); } c.globalAlpha = A1; };
+  const foam = () => splash(f, A);
   if (!f.over) foam();
   if (!B) paint(0, N); else for (let z = N, st = Math.max(3, Math.round(N / 26)); z > 0; z -= st) if (!f.over || (z < N * 0.62 && over(Math.max(0, z - (st >> 1))))) paint(Math.max(0, z - st - 1), z);
   if (!f.over && !f.stir) water();
@@ -554,6 +563,8 @@ export function figure(p: Plan, f: Fig) {
   if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
   if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
   if (f.solid && f.swum === 'air') { solidBody({ ...f, sy: f.sy - (f.alt || 0) * f.ppm * UP }); return; }
+  if (f.solid && f.swum === 'snake') { if (f.over) { if (f.loops) solidBody({ ...f, solid: f.loops }); return; } if (f.body) stirred(f); solidBody(f); return; }
+  if (f.solid && !f.swum && f.deep) { const c = f.c; c.save(); c.globalAlpha *= Math.min(1, 1.1 * Math.exp(-1.1 * sunk(f.deep))) * Math.min(1, 8 * (1 - f.deep)); solidBody(f); c.restore(); return; }   // (held, and taken under)
   if (f.solid) { if (f.swum === 'wet') { const k = f.len * f.ppm * (0.05 + 0.07 * (1 - (f.deep || 0))) * (f.top ? 0.3 : 0.6); solidShadeOf(f.c, f.solid, f.sx + k * 0.8, f.sy + k, (f.top ? 0.3 : 0.24) * (1 - 0.75 * (f.deep || 0))); } solidBody(f); if (f.top && f.swum === 'wet') { const { pts, S } = place(p, f); wake(f, pts, S); } return; }
   if (f.cut) { cutout(p, f); return; }
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;

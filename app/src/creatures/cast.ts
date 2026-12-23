@@ -47,7 +47,7 @@ export const CAST: Sheet[] = [
   { ...B, id: 'c-neosclerocalyptus', len: 2, head: 'bear', hip: 0.28, shoulder: 0.26, body: 0.42, girth: 0.145, arch: 0.02, tail: 0.24, plates: 0.024, neck: 0.03, skull: 0.16, leg: 0.04, ears: 0.1, tone: '#8e7a5e', belly: '#d4bf94', mark: '#5a4a34', plate: '#b8a27a', pattern: 'plain', mood: 'calm' },
   { ...D, id: 'c-mesotherium', len: 1.3, head: 'bear', hip: 0.3, shoulder: 0.28, body: 0.48, girth: 0.12, neck: 0.07, neckR: 0.09, skull: 0.2, tail: 0.07, ears: 0.16, fur: 0.018, neckUp: 0.2, tone: '#836848', belly: '#d9c094', mark: '#4c3a28', pattern: 'plain', mood: 'calm' },
   { ...L, id: 'c-estesia', len: 1, tone: '#806a4c', belly: '#dcc797', mark: '#46362a', pattern: 'bands', mood: 'cheeky' },
-  { ...L, id: 'c-cerrejonisuchus', len: 2.1, skull: 0.15, plates: 0.01, plate: '#8a8658', tone: '#6c6a44', belly: '#d2ca96', mark: '#3c3c28', pattern: 'bands', mood: 'calm' },
+  { ...L, id: 'c-cerrejonisuchus', len: 2.1, skull: 0.15, plates: 0.01, plate: '#b49a62', tone: '#5a4630', belly: '#e2d3a0', mark: '#241a12', pattern: 'bands', mood: 'calm' },
   { ...L, id: 'c-saurosuchus', len: 6, hip: 0.19, shoulder: 0.18, girth: 0.07, body: 0.27, tail: 0.42, neck: 0.09, neckUp: 0.4, neckR: 0.05, skull: 0.145, head: 'low', deepHead: 1.35, leg: 0.026, paw: 0.022, gape: 0.14, plates: 0.01, plate: '#8c7a50', tone: '#6a5a3c', belly: '#d2bd8c', mark: '#382e20', pattern: 'bands', mood: 'fierce' },
   { ...L, id: 'c-proterochampsa', len: 2.5, skull: 0.19, tone: '#5f6448', belly: '#ccc896', mark: '#34382a', pattern: 'dapple', mood: 'calm' },
   { ...L, id: 'c-hylonomus', len: 0.2, neckUp: 0.4, tone: '#8a7a4a', belly: '#e0d09c', mark: '#4e4228', pattern: 'bands', mood: 'curious' },
