@@ -19,9 +19,10 @@
     "id": "age",
     "says": "About 84 million years ago, late in the time called the Santonian.",
     "status": "inferred",
-    "why": "The chalk runs from the late Coniacian to the early Campanian. The scene is set where Tylosaurus and Hesperornis are both known. The number of years is rounded.",
+    "why": "The chalk runs from the late Coniacian to the early Campanian. The scene is set where Tylosaurus and Hesperornis are both known. The number of years is rounded: the Santonian is thought to have ended about 84.2 million years ago.",
     "refs": [
      "hattin1982",
+     "sageman2014",
      "everhart2002",
      "everhart2011"
     ]

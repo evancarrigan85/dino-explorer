@@ -13,7 +13,7 @@ import { familyOf, familyHref } from './FamilyView';
 export interface Paper { key: string; a: string; b?: string; n: number; y: number; t: string; j: string; d: string }
 export interface Life {
   id: string; n: string; nick?: string; e: string; t: [number, number]; g: string; c: string; d: string; sz: string; hab?: string; l: string; f: string; k?: string; db?: string;
-  tx?: string; dis?: string; s: [number, number, string][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
+  tx?: string; dis?: string; s: [number, number, string, [number, number, string]?][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
   p?: [string, number, number, number, string, number, string, string, [number, number, number, number, number, number, number]?];   // picture, level (0 the animal, 1 one of its group, 2 a relative), w, h, artist, licence, shows, PhyloPic id,
                                                                         // and the outline's own measures (tools/build_sil_extent.py): its length in pixels along the line of its body (0: cannot be laid to a length), upright or not, its ink's box x, y, w, h, its back's height
   w?: 'l' | 'f' | 's' | 'a';                                            // where it lived, read from its card (scripts/realm-of.mjs): on land, in or by fresh water, in the sea, in the air
@@ -27,6 +27,11 @@ export const loadLife = () => LIFE || (LIFE = fetch(import.meta.env.BASE_URL + '
 // alive at a moment, with a little slack (2% of the age; as the old page's timeline allows a few pixels), and never more than 50 years near
 // today: a wider floor put the dodo, the thylacine and the last mammoths on today's globe and mammoths in Roman times
 export const alive = (x: Life, t: number) => { const pad = Math.max(0.00005, t * 0.02); return t <= x.t[0] + pad && t >= x.t[1] - pad; };
+// a fossil site may carry the age of its own rocks, with the paper that dated them (the fourth part of a card's site: oldest, youngest, key): it
+// stands for the animal only within that age. A site with none stands for the animal's whole life, as before.
+export const standsAt = (s: Life['s'][number], t: number) => !s[3] || (t <= s[3][0] && t >= s[3][1]);
+/** the time to open an animal at, when it is not alive now: the middle of its life, or of its first site's rocks if no site is of that age */
+export const homeT = (x: Life) => { const m = (x.t[0] + x.t[1]) / 2, a = x.s.length && !x.s.some(s => standsAt(s, m)) ? x.s[0][3]! : null, q = a ? (Math.min(a[0], x.t[0]) + Math.max(a[1], x.t[1])) / 2 : m; return q; };
 export const GROUP: Record<string, string> = { dino: 'Dinosaurs', bird: 'Birds', ptero: 'Pterosaurs', marine: 'Sea reptiles', croc: 'Crocodile line', reptile: 'Reptiles',
   synapsid: 'Proto-mammals', mammal: 'Mammals', hominin: 'Human family', amphib: 'Amphibians', fish: 'Fishes', invert: 'Invertebrates', plant: 'Plants & fungi', micro: 'Microbes' };
 const DIET: Record<string, string> = { unknown: 'How it fed is unknown', sun: 'Makes its own food from sunlight', absorb: 'Breaks down dead matter', herb: 'Plant-eater', carn: 'Meat-eater',
@@ -122,7 +127,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>
     {/* (what the gold on the globe is, said where the card opens, not only far down it; the blind judges, 17 Dec 2026) */}
-    {here && range !== undefined && x.s.length > 0 && <p className="lf-gold"><i className="lf-swatch" aria-hidden="true" />Gold on the globe: where its fossils have been found.</p>}
+    {here && range !== undefined && (range || x.s.some(s => standsAt(s, t))) && <p className="lf-gold"><i className="lf-swatch" aria-hidden="true" />Gold on the globe: where its fossils have been found.</p>}
     <dl className="lf-dl"><dt>Size</dt><dd>{x.sz}</dd>{x.hab && <><dt>Lived in</dt><dd>{x.hab}</dd></>}</dl>
     {you}
     <p>{x.f}</p>
@@ -142,7 +147,8 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
       {!range && !x.hom && <> No dig site in this atlas’s copy of the Paleobiology Database lists it by name.</>}</p>}
     <ul className="lf-sites">{x.s.map((s, i) => <li key={i}><button onClick={() => onSite(i)}>{s[2]}</button><span>today {Math.abs(s[0]).toFixed(1)}°{s[0] >= 0 ? 'N' : 'S'}, {Math.abs(s[1]).toFixed(1)}°{s[1] >= 0 ? 'E' : 'W'}</span>
       {siteThen && siteThen[i] && <em className="lf-then">{siteThen[i]}</em>}
-      {onPlace && here && <button className="link lf-who" onClick={() => onPlace(i)}>Who else lived here? →</button>}</li>)}</ul>
+      {s[3] && <em className="lf-then">in rocks {s[3][0]} to {s[3][1]} million years old</em>}
+      {onPlace && here && standsAt(s, t) && <button className="link lf-who" onClick={() => onPlace(i)}>Who else lived here? →</button>}</li>)}</ul>
     {moved}
     {x.dis && <><h3>Found by</h3><p>{x.dis}</p></>}
     {x.refs.length > 0 && <><h3>Papers</h3><ul className="lf-refs">{x.refs.map(r => <li key={r.key}>{authors(r.a, r.n, r.b)} ({r.y}). <i>{r.t}</i>. {r.j}. <a href={'https://doi.org/' + r.d} target="_blank" rel="noopener">doi:{r.d}</a></li>)}</ul></>}

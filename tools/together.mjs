@@ -66,7 +66,7 @@ export function run() {
       rule(overlap(A, B) > 0, A.n + ' and ' + B.n + ' are found alongside, but their times do not overlap (' + A.t.join('–') + ', ' + B.t.join('–') + ')');
       rule(digs > 0 || si >= 0, A.n + ' and ' + B.n + ': neither a dig nor a site');
       rule(!(digs > 0 && (shared.has(a) || shared.has(b))), A.n + ' and ' + B.n + ': a dig count that rests on a scientific name two cards share');
-      if (si >= 0) { const p = A.s && A.s[si]; rule(!!p && (B.s || []).some(q => km(p, q) <= T.km + 0.01), A.n + ' and ' + B.n + ': no two of their sites lie within ' + T.km + ' km');
+      if (si >= 0) { const p = A.s && A.s[si]; const ages = (s, x) => s[3] || x.t; rule(!!p && (B.s || []).some(q => km(p, q) <= T.km + 0.01 && ages(p, A)[0] > ages(q, B)[1] && ages(q, B)[0] > ages(p, A)[1]), A.n + ' and ' + B.n + ': no two of their sites lie within ' + T.km + ' km, in rocks of one age');
         if (!digs) rule(A.t[0] - A.t[1] <= T.long && B.t[0] - B.t[1] <= T.long, A.n + ' and ' + B.n + ': paired by site though one card covers more than ' + T.long + ' million years'); }
       if (a < b) { pairs++; if (digs) dug++; else site++; } } }
   for (const [a, b, why] of NEVER) { rule(by.has(a) && by.has(b), 'a classic mistake names a card that is gone: ' + a + ', ' + b); rule(!has(a, b), by.get(a)?.n + ' is found alongside ' + by.get(b)?.n + ' (' + why + ')'); }

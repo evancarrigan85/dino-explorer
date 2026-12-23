@@ -20,10 +20,11 @@
     "id": "age",
     "says": "About 230 million years ago, in the Late Triassic.",
     "status": "documented",
-    "why": "Volcanic ash gives the dates. The part of the rock with the most animals is put at about 230.8 to 228.9 million years. An older test gave about 228 million.",
+    "why": "Volcanic ash gives the dates. The part of the rock with the most animals is put at about 230.8 to 228.9 million years. Ash from a nearby site gives about 229 million. An older test gave about 228 million.",
     "refs": [
      "curryrogers2024",
-     "rogers1993"
+     "rogers1993",
+     "desojo2020"
     ]
    },
    {

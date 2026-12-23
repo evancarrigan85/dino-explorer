@@ -25,7 +25,7 @@ import { SiteStory, siteAt, siteById } from './GlobeSite';
 import { SceneRow, sceneHref } from './GlobeDoor';
 import { PlaceStory, castOf, groupsOf, rowsOf, tiesOf, weatherSay, recordSay, standSay, castTitle, whereWords, siteName, castSize, edgeSay, landOf, SPOT_KM, type Cast, type CastRow } from './GlobePlace';
 import { Alongside, Meals, WebView, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
-import { loadLife, loadTrees, loadRanges, treeOf, alive, best, silUrl, monoOf, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
+import { loadLife, loadTrees, loadRanges, treeOf, alive, standsAt, homeT, best, silUrl, monoOf, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
 import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
 import globeJson from './content/globe.json';
@@ -1447,7 +1447,7 @@ export function Globe3D() {
       const lifeNow: Raw[] = [];
       if (LIFE.all) { const now = LIFE.all.filter(x => alive(x, t)).sort((a, c) => (a.id === LIFE.sel ? -1 : c.id === LIFE.sel ? 1 : best(a, c)));
         let k = 0; for (const [r, x] of now.entries()) { if (k > 160) break;
-          x.s.forEach((st, i) => { const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), t); if (!ll) return; k++;
+          x.s.forEach((st, i) => { if (!standsAt(st, t)) return; const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), t); if (!ll) return; k++;
             (x.id === LIFE.sel ? list : lifeNow).push({ kind: 'life', text: x.n, p: lifted(vOf(ll[0], ll[1])), life: x, named: x.id === LIFE.sel || (r < 6 && i === 0), rank: r }); }); } }
       // recorded history: each empire or kingdom of the year named across the land its sketch gives it (at its chief city where it has none), and the
       // great cities as the atlas map counts them, biggest first: the dozen biggest named, the rest a dot that names itself when touched
@@ -2144,7 +2144,7 @@ export function Globe3D() {
     const castAt = (b: Built, p: THREE.Vector3, land: boolean): Cast | null => { if (!LIFE.all || !(b.t <= W.MAXT)) return null;
       const D = 180 / Math.PI, la = Math.asin(Math.max(-1, Math.min(1, p.y))), lo = Math.atan2(-p.z, p.x), near: CastRow[] = [], at = new Map<string, THREE.Vector3>();
       for (const x of LIFE.all) { if (!alive(x, b.t)) continue; let best: CastRow | null = null, bq: THREE.Vector3 | null = null;
-        x.s.forEach((st, i) => { const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), b.t); if (!ll) return;
+        x.s.forEach((st, i) => { if (!standsAt(st, b.t)) return; const ll = W.locate(att('a:' + x.id + ':' + i, st[0], st[1], x.t[0]), b.t); if (!ll) return;
           const q = vOf(ll[0], ll[1]), km = Math.acos(Math.max(-1, Math.min(1, p.dot(q)))) * 6371; if (best && km >= best.km) return;
           const a2 = ll[1] / D, o2 = ll[0] / D, brg = Math.atan2(Math.sin(o2 - lo) * Math.cos(a2), Math.cos(la) * Math.sin(a2) - Math.sin(la) * Math.cos(a2) * Math.cos(o2 - lo)) * D;
           best = { id: x.id, si: i, km, dir: ((Math.round(brg / 45) % 8) + 8) % 8, sea: false }; bq = q; });
@@ -2181,7 +2181,7 @@ export function Globe3D() {
       rctx.globalCompositeOperation = 'lighter'; rctx.fillStyle = rgrad;
       const K = 2 * RANGE_KM / 111.2 * RH / 180; let placed = 0;   // the gradient's reach, in pixels of latitude: a lone dig reads one half at RANGE_KM
       // the places on its card (where its pins are, tied at its own oldest age) and the database's digs (each at its rock's age)
-      const at = [...x.s.map((st, i) => att('a:' + x.id + ':' + i, st[0], st[1], x.t[0])), ...(r ? r.c.map((c, j) => att('r:' + x.id + ':' + j, c[0], c[1], c[2])) : [])];
+      const at = [...x.s.flatMap((st, i) => standsAt(st, b.t) ? [att('a:' + x.id + ':' + i, st[0], st[1], x.t[0])] : []), ...(r ? r.c.map((c, j) => att('r:' + x.id + ':' + j, c[0], c[1], c[2])) : [])];
       at.forEach(a => { const ll = W.locate(a, b.t); if (!ll) return; placed++;
         const px = (ll[0] + 180) / 360 * RW, py = (90 - ll[1]) / 180 * RH, sx = 1 / Math.max(0.06, Math.cos(ll[1] * Math.PI / 180));
         for (const ox of [-RW, 0, RW]) { const cx = px + ox; if (cx + K * sx < 0 || cx - K * sx > RW) continue;
@@ -2493,7 +2493,7 @@ export function Globe3D() {
     ...(chosen ? [{ t: chosen.t[0], to: chosen.t[1], label: chosen.n, kind: 'life' as const }] : []),
   ], [chosen]);
   // life: a pin, a row of the list or of a branch opens an animal's card; one not alive at this moment takes the globe to its time (the middle of its span)
-  const lifeT = (x: Life) => { const m = (x.t[0] + x.t[1]) / 2, r = m >= 10 ? Math.round(m) : m >= 1 ? +m.toFixed(1) : +m.toFixed(3); return Math.min(x.t[0], Math.max(x.t[1], r)); };
+  const lifeT = (x: Life) => { const m = homeT(x), r = m >= 10 ? Math.round(m) : m >= 1 ? +m.toFixed(1) : +m.toFixed(3); return Math.min(x.t[0], Math.max(x.t[1], r)); };
   // (stay: the card of the reader's ancestor's stand-in opens at the reader's moment, and offers the way to its own time)
   // (over: from a card's own companions and meals, the new card goes on top of it, so Back returns; going back and forth between two adds nothing)
   const openLife = (x: Life, push = true, stay = false, over = false) => { setPick(null); setInfo(null); setTownAsk(false); setThenOpen(false);

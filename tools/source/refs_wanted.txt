@@ -1154,7 +1154,7 @@ argot2010 | Argot | 2010 | Morphofunctional analysis of the postcranium of Amphi
 anton2022 | Antón | 2022 | Concealed weapons: A revised reconstruction of the facial anatomy and life appearance of the sabre-toothed cat Homotherium latidens (Felidae, Machairodontinae) | a:Homotherium, a:Saber-toothed Cat (Smilodon) | 10.1016/j.quascirev.2022.107471
 plotnikov2015 | Plotnikov | 2015 | New data on trunk morphology in the woolly mammoth, Mammuthus primigenius (Blumenbach) | a:Woolly Mammoth | 10.1134/s0031030115020070
 workman2011 | Workman | 2011 | Population-level genotyping of coat colour polymorphism in woolly mammoth (Mammuthus primigenius) | a:Woolly Mammoth | 10.1016/j.quascirev.2010.08.020
-vanbijlert2021 | van Bijlert | 2021 | Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency | a:Tyrannosaurus Rex | 10.1098/rsos.201441
+vanbijlert2021 | van Bijlert | 2021 | Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency | a:Tyrannosaurus rex | 10.1098/rsos.201441
 williams2009 | Williams | 2009 | Quantitative analysis of dental microwear in hadrosaurid dinosaurs, and the implications for hypotheses of jaw mechanics and feeding | x:behaviours | 10.1073/pnas.0812631106
 mallon2013 | Mallon | 2013 | Feeding height stratification among the herbivorous dinosaurs from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada | x:behaviours | 10.1186/1472-6785-13-14
 matherne2018 | Matherne | 2018 | Mammals repel mosquitoes with their tails | x:behaviours
@@ -1246,3 +1246,12 @@ bianucci2016cc | Bianucci | 2015 | Distribution of fossil marine vertebrates in 
 parham2010 | Parham | 2010 | New sea turtle from the Miocene of Peru and the iterative evolution of feeding ecomorphologies since the Cretaceous | n:pisco | 10.1666/09-077r.1
 gioncada2018 | Gioncada | 2018 | Looking for the key to preservation of fossil marine vertebrates in the Pisco Formation of Peru: new insights from a small dolphin skeleton | n:pisco | 10.5027/andgeov45n3-3122
 dewaele2025 | Dewaele | 2025 | Icaphoca choristodon n. gen., n. sp., a new monachine seal (Carnivora, Mammalia) from the Neogene of Peru | n:pisco | 10.5252/geodiversitas2025v47a11
+cohen2021 | Cohen | 2021 | Dietary stability inferred from dental mesowear analysis in large ungulates from Rancho La Brea and opportunistic feeding during the late Pleistocene | n:labrea | 10.1016/j.palaeo.2021.110360
+reimer2020 | Reimer | 2020 | The IntCal20 Northern Hemisphere Radiocarbon Age Calibration Curve (0–55 cal kBP) | n:labrea | 10.1017/RDC.2020.41
+laurin2026 | Laurin | 2026 | High-precision chronology of the Early-Middle Pennsylvanian: Constraints on astronomical pacing of cyclothems and glacioeustasy | n:joggins | 10.1016/j.gr.2026.01.005
+marjanovic2021 | Marjanović | 2021 | The Making of Calibration Sausage Exemplified by Recalibrating the Transcriptomic Timetree of Jawed Vertebrates | n:joggins, a:Hylonomus | 10.3389/fgene.2021.521693
+dalsasso2005 | Dal Sasso | 2005 | New information on the skull of the enigmatic theropod Spinosaurus, with remarks on its size and affinities | n:kemkem, z:kemkem, a:Spinosaurus | 10.1671/0272-4634(2005)025[0888:NIOTSO]2.0.CO;2
+cavin2015 | Cavin | 2015 | Taxonomic Composition and Trophic Structure of the Continental Bony Fish Assemblage from the Early Late Cretaceous of Southeastern Morocco | n:kemkem, z:kemkem | 10.1371/journal.pone.0125786
+ramezani2022 | Ramezani | 2022 | Calibrating the zenith of dinosaur diversity in the Campanian of the Western Interior Basin by CA-ID-TIMS U–Pb geochronology | a:Struthiomimus | 10.1038/s41598-022-19896-w
+desojo2020 | Desojo | 2020 | The Late Triassic Ischigualasto Formation at Cerro Las Lajas (La Rioja, Argentina): fossil tetrapods, high-resolution chronostratigraphy, and faunal correlations | n:ischigualasto | 10.1038/s41598-020-67854-1
+sageman2014 | Sageman | 2014 | Integrating 40Ar/39Ar, U-Pb, and astronomical clocks in the Cretaceous Niobrara Formation, Western Interior Basin, USA | n:smokyhill | 10.1130/B30929.1

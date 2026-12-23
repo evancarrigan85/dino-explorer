@@ -3,7 +3,7 @@
  "site": "joggins",
  "title": "The Joggins coal swamp",
  "current_as_of": "2026-12-21",
- "summary": "A tropical coal swamp in what is now Nova Scotia, about 315 million years ago: pole-like scale trees standing in wet, dark ground, winding muddy rivers, a brackish bay close by, and small animals in hollow trunks.",
+ "summary": "A tropical coal swamp in what is now Nova Scotia, about 318 million years ago: pole-like scale trees standing in wet, dark ground, winding muddy rivers, a brackish bay close by, and small animals in hollow trunks.",
  "layers": {
   "place": [
    {
@@ -18,12 +18,14 @@
    },
    {
     "id": "age",
-    "says": "About 315 million years ago, in the Late Carboniferous.",
+    "says": "About 318 million years ago, in the Late Carboniferous.",
     "status": "inferred",
-    "why": "The age comes from pollen, spores and links to other rocks, and papers differ by a few million years. The whole formation took less than one million years to build up.",
+    "why": "Pollen, spores and links to other rocks put it early in a time called the Langsettian, which began about 319 million years ago. Older papers gave ages a few million years younger. The whole formation took less than one million years to build up.",
     "refs": [
      "adams2026",
      "carpenter2015",
+     "laurin2026",
+     "marjanovic2021",
      "falconlang2006"
     ]
    },

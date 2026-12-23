@@ -3,7 +3,7 @@
  "site": "labrea",
  "title": "Rancho La Brea",
  "current_as_of": "2026-12-21",
- "summary": "A grassy, open woodland where Los Angeles now stands, about 36,000 years ago, with small, sticky asphalt seeps. Bison came through in late spring, and a stuck animal drew wolves, sabre-toothed cats and giant birds.",
+ "summary": "A grassy, open woodland where Los Angeles now stands, about 40,000 years ago, with small, sticky asphalt seeps. Bison came through in late spring, and a stuck animal drew wolves, sabre-toothed cats and giant birds.",
  "layers": {
   "place": [
    {
@@ -17,11 +17,13 @@
    },
    {
     "id": "age",
-    "says": "This scene is set about 36,000 years ago, in the last Ice Age.",
+    "says": "This scene is set about 40,000 years ago, in the last Ice Age.",
     "status": "documented",
-    "why": "It is built on one fossil deposit. Most of its dates fall near 35,000 to 36,000 years, and it was active from about 30,000 to more than 43,000 years ago.",
+    "why": "It is built on one fossil deposit. Most of its dates fall near 40,000 to 41,000 years ago, and it was active from about 34,500 to more than 45,000. The papers give radiocarbon years, which run short this far back; these are turned into calendar years with the 2020 curve.",
     "refs": [
-     "fuller2020"
+     "fuller2020",
+     "cohen2021",
+     "reimer2020"
     ]
    },
    {

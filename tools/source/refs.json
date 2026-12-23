@@ -19474,7 +19474,7 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Tyrannosaurus Rex"
+"a:Tyrannosaurus rex"
 ],
 "first": "",
 "title_expected": "Natural Frequency Method: estimating the preferred walking speed of Tyrannosaurus rex based on tail natural frequency"
@@ -21055,5 +21055,168 @@
 ],
 "first": "",
 "title_expected": "Snake constriction rapidly induces circulatory arrest in rats"
+},
+"cohen2021": {
+"doi": "10.1016/j.palaeo.2021.110360",
+"title": "Dietary stability inferred from dental mesowear analysis in large ungulates from Rancho La Brea and opportunistic feeding during the late Pleistocene",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2021,
+"authors": [
+"Cohen",
+"DeSantis",
+"Lindsey",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:labrea"
+],
+"first": "",
+"title_expected": "Dietary stability inferred from dental mesowear analysis in large ungulates from Rancho La Brea and opportunistic feeding during the late Pleistocene"
+},
+"reimer2020": {
+"doi": "10.1017/rdc.2020.41",
+"title": "The IntCal20 Northern Hemisphere Radiocarbon Age Calibration Curve (0–55 cal kBP)",
+"journal": "Radiocarbon",
+"year": 2020,
+"authors": [
+"Reimer",
+"Austin",
+"Bard",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:labrea"
+],
+"first": "",
+"title_expected": "The IntCal20 Northern Hemisphere Radiocarbon Age Calibration Curve (0–55 cal kBP)"
+},
+"laurin2026": {
+"doi": "10.1016/j.gr.2026.01.005",
+"title": "High-precision chronology of the Early-Middle Pennsylvanian: Constraints on astronomical pacing of cyclothems and glacioeustasy",
+"journal": "Gondwana Research",
+"year": 2026,
+"authors": [
+"Laurin",
+"Opluštil",
+"Schmitz",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:joggins"
+],
+"first": "",
+"title_expected": "High-precision chronology of the Early-Middle Pennsylvanian: Constraints on astronomical pacing of cyclothems and glacioeustasy"
+},
+"marjanovic2021": {
+"doi": "10.3389/fgene.2021.521693",
+"title": "The Making of Calibration Sausage Exemplified by Recalibrating the Transcriptomic Timetree of Jawed Vertebrates",
+"journal": "Frontiers in Genetics",
+"year": 2021,
+"authors": [
+"Marjanović"
+],
+"type": "journal-article",
+"targets": [
+"n:joggins",
+"a:Hylonomus"
+],
+"first": "",
+"title_expected": "The Making of Calibration Sausage Exemplified by Recalibrating the Transcriptomic Timetree of Jawed Vertebrates"
+},
+"dalsasso2005": {
+"doi": "10.1671/0272-4634(2005)025[0888:niotso]2.0.co;2",
+"title": "New information on the skull of the enigmatic theropod Spinosaurus, with remarks on its size and affinities",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2005,
+"authors": [
+"Sasso",
+"Maganuco",
+"Buffetaut",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:kemkem",
+"z:kemkem",
+"a:Spinosaurus"
+],
+"first": "",
+"title_expected": "New information on the skull of the enigmatic theropod Spinosaurus, with remarks on its size and affinities"
+},
+"cavin2015": {
+"doi": "10.1371/journal.pone.0125786",
+"title": "Taxonomic Composition and Trophic Structure of the Continental Bony Fish Assemblage from the Early Late Cretaceous of Southeastern Morocco",
+"journal": "PLOS ONE",
+"year": 2015,
+"authors": [
+"Cavin",
+"Boudad",
+"Tong",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:kemkem",
+"z:kemkem"
+],
+"first": "",
+"title_expected": "Taxonomic Composition and Trophic Structure of the Continental Bony Fish Assemblage from the Early Late Cretaceous of Southeastern Morocco"
+},
+"ramezani2022": {
+"doi": "10.1038/s41598-022-19896-w",
+"title": "Calibrating the zenith of dinosaur diversity in the Campanian of the Western Interior Basin by CA-ID-TIMS U–Pb geochronology",
+"journal": "Scientific Reports",
+"year": 2022,
+"authors": [
+"Ramezani",
+"Beveridge",
+"Rogers",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Struthiomimus"
+],
+"first": "",
+"title_expected": "Calibrating the zenith of dinosaur diversity in the Campanian of the Western Interior Basin by CA-ID-TIMS U–Pb geochronology"
+},
+"desojo2020": {
+"doi": "10.1038/s41598-020-67854-1",
+"title": "The Late Triassic Ischigualasto Formation at Cerro Las Lajas (La Rioja, Argentina): fossil tetrapods, high-resolution chronostratigraphy, and faunal correlations",
+"journal": "Scientific Reports",
+"year": 2020,
+"authors": [
+"Desojo",
+"Fiorelli",
+"Ezcurra",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:ischigualasto"
+],
+"first": "",
+"title_expected": "The Late Triassic Ischigualasto Formation at Cerro Las Lajas (La Rioja, Argentina): fossil tetrapods, high-resolution chronostratigraphy, and faunal correlations"
+},
+"sageman2014": {
+"doi": "10.1130/b30929.1",
+"title": "Integrating 40Ar/39Ar, U-Pb, and astronomical clocks in the Cretaceous Niobrara Formation, Western Interior Basin, USA",
+"journal": "Geological Society of America Bulletin",
+"year": 2014,
+"authors": [
+"Sageman",
+"Singer",
+"Meyers",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:smokyhill"
+],
+"first": "",
+"title_expected": "Integrating 40Ar/39Ar, U-Pb, and astronomical clocks in the Cretaceous Niobrara Formation, Western Interior Basin, USA"
 }
 }

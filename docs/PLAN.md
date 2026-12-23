@@ -29,7 +29,7 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 - Geography, on 7aa8b3c: one worse than its baseline, `factsAgree` 0.9333 against 1 (`isotelus-sea`: the globe draws sea, its engine says land). The run before it on this branch gave the same figure.
 - The view from above: the animals stand apart, each in profile. All six judges said so. No hunt or herd may be shown, so the answer is in how they are placed and turned.
 - Onchopristis reads as a small kite at phone size. The dots on the sand are pebbles; nothing says so until they are tapped.
-- Not found in any source reached: an Onchopristis bone stuck in a Spinosaurus jaw. Kept off the screens.
+- Found (22 Dec): two Spinosaurus jaws with fish pieces at the tooth sockets, one an Onchopristis saw tooth. Now in the Kem Kem story, still marked worked out.
 - Hassler 2018 is cited from its abstract; the full paper was not reachable.
 - Stand-in fossil sites carry no age, so an animal can be shown millions of years from when it lived (move 2).
 

@@ -31,7 +31,9 @@ ALL.forEach(c => {
   c.len = best;
   c.search = (c.name + ' ' + (c.nick || '') + ' ' + c.c + ' ' + (c.means || '')).toLowerCase();
 });
-const sitesOf = c => c._s || (c._s = (c.sites || []).map(([la, lo, label]) => ({ at: WorldMap.attach(la, lo, c.t[0]), label })));
+const sitesOf = c => c._s || (c._s = (c.sites || []).map(([la, lo, label, age]) => ({ at: WorldMap.attach(la, lo, c.t[0]), label, age })));
+// a site that carries the age of its own rocks stands for the animal only within that age; one with none, for its whole life
+const stands = (age, t = S.t) => !age || (t <= age[0] && t >= age[1]), sitesNow = c => sitesOf(c).filter(s => stands(s.age));
 
 // ── time ────────────────────────────────────────────────────────────
 const T_MAX = 4567, MIN_SPAN = 0.006;
@@ -274,7 +276,7 @@ function renderPeriod() {
 const typeOK = c => (S.type === 'all' || c.g === S.type) && (S.branch === 'all' || c.path[1] === S.branch) && (!S.weird || c.weird);
 function updateMarkers(now) {
   now = now || ALL.filter(c => alive(c, S.t));
-  WorldMap.setTileFinds(now.filter(c => c.sites && c.sites.length).flatMap(c => c.sites.map(([la, lo]) => ({ key: c.key, name: c.name, lat: la, lon: lo }))));   // the hex map's Fossils lens: every animal of the moment, whatever the tab
+  WorldMap.setTileFinds(now.filter(c => c.sites && c.sites.length).flatMap(c => c.sites.filter(s => stands(s[3])).map(([la, lo]) => ({ key: c.key, name: c.name, lat: la, lon: lo }))));   // the hex map's Fossils lens: every animal of the moment, whatever the tab
   if (S.story) now = [];                                                 // a story has the map to itself
   if (gravityShown()) now = [];                                          // so does the Earth's gravity shape
   if (S.tab === 'humans' && inHistory()) now = now.filter(c => c.hom);   // recorded history: the map is for empires and beliefs
@@ -283,15 +285,15 @@ function updateMarkers(now) {
     WorldMap.setLayers({ markers: KIN[S.kin].filter(c => c.sites && c.sites.length).map(c => ({ key: c.key, emoji: c.emoji, pic: picFn(c), mark: monogram(c), name: c.name, sites: sitesOf(c), dim: !alive(c, S.t), tag: ageTag(c.t[0]) })), fauna: [] });
     return;
   }
-  const shown = now.filter(c => typeOK(c) && c.sites && c.sites.length);
-  WorldMap.setLayers({ markers: shown.map(c => ({ key: c.key, emoji: c.emoji, pic: picFn(c), mark: monogram(c), name: c.name, sites: sitesOf(c) })), fauna: faunaOf(shown) });
+  const shown = now.filter(c => typeOK(c) && c.sites && c.sites.some(s => stands(s[3])));
+  WorldMap.setLayers({ markers: shown.map(c => ({ key: c.key, emoji: c.emoji, pic: picFn(c), mark: monogram(c), name: c.name, sites: sitesNow(c) })), fauna: faunaOf(shown) });
 }
 // life on the map (data_mapfauna.js): the animals of the moment that have a body plan walk, swim or fly round each of their
 // fossil sites when the map is zoomed in. The engine draws them (creatures.js); each knows its card, so a tap opens it.
 const LIFE = Object.fromEntries(LIFE_ON_MAP.map(f => [f.name, f]));
 // off on the live page until the close-up is redrawn; How this map is made describes it only while it is on
 function setLifeUpClose(on) { WorldMap.setLifeUpClose(on); const n = document.getElementById('lifeNote'); if (n) n.hidden = !on; }
-const faunaOf = list => list.flatMap(c => LIFE[c.name] ? sitesOf(c).map((s, j) => ({ ...LIFE[c.name], key: c.key, at: s.at, seed: ((c.key.length * 7919 + j * 104729 + c.name.charCodeAt(0) * 31) % 997) / 997 })) : []);
+const faunaOf = list => list.flatMap(c => LIFE[c.name] ? sitesNow(c).map((s, j) => ({ ...LIFE[c.name], key: c.key, at: s.at, seed: ((c.key.length * 7919 + j * 104729 + c.name.charCodeAt(0) * 31) % 997) / 997 })) : []);
 const placeCache = {};
 // cultures shown at the current moment: active now, with a little give so short-lived ones can be found
 const CUL = Object.fromEntries(CULTURES.map(c => [c.id, c]));
@@ -355,6 +357,7 @@ function select(key, o = {}) {
     if (!alive(c, S.t)) {
       let a = c.t[0], b = c.t[1];
       if (c.home) { a = Math.min(a, c.home.start); b = Math.max(b, c.home.end); if (a < b) { a = c.t[0]; b = c.t[1]; } }
+      if (c.sites && c.sites.length && !c.sites.some(s => stands(s[3], (a + b) / 2))) { a = Math.min(c.t[0], c.sites[0][3][0]); b = Math.max(c.t[1], c.sites[0][3][1]); }   // no site of the middle of its life: the middle of its first site's rocks
       goTo(tidy((a + b) / 2), look);
     } else look();
     if (o.fromMap) {
@@ -2435,7 +2438,7 @@ function updatePinCard() {
     const belt = S.period.id === 'cryogenian' ? 'probably buried under the ice of Snowball Earth' : A < 10 ? 'right by the equator — hot and wet' : A < 30 ? 'in the tropics\' dry belt — think savanna or desert' : A < 55 ? 'in the mid-latitudes — warm to temperate' : A < 70 ? 'far ' + (la > 0 ? 'north' : 'south') + ' — cool, with long dark winters' : 'near the ' + (la > 0 ? 'North' : 'South') + ' Pole';
     html += S.t < 0.05 ? `Here today, at ${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}.` : `It was at <b>${A.toFixed(0)}°${la >= 0 ? 'N' : 'S'}</b>, about <b>${years(Math.round(moved / 100) * 100)} km</b> from where it is now.` + magLine(P, S.t, la) + climateLine(P, S.t, now, belt);
     const near = [];
-    for (const c of ALL) { if (!c.sites || !alive(c, S.t)) continue; let best = 1e9, lab = ''; for (const s of c.sites) { const d = KM(P.lat, P.lon, s[0], s[1]); if (d < best) { best = d; lab = s[2]; } } near.push([best, c, lab]); }
+    for (const c of ALL) { if (!c.sites || !alive(c, S.t)) continue; let best = 1e9, lab = ''; for (const s of c.sites) { if (!stands(s[3])) continue; const d = KM(P.lat, P.lon, s[0], s[1]); if (d < best) { best = d; lab = s[2]; } } if (lab) near.push([best, c, lab]); }
     near.sort((a, b) => a[0] - b[0]);
     const top = near.slice(0, 3);
     if (top.length) html += `<div class="pc-near">${top[0][0] < 2000 ? 'Lived nearby' : 'Nearest fossils from this moment'}: ${top.map(([d, c]) => `<span data-key="${c.key}">${mini(c)} ${esc(c.name)}</span> (${years(Math.round(d / 10) * 10)} km)`).join(', ')}</div>`;

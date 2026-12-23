@@ -18,7 +18,7 @@
  "open": {
   "x": 38,
   "y": -9,
-  "across_m": 72,
+  "across_m": 66.5,
   "wide_m": 48
  },
  "turn_deg": 60,
@@ -510,7 +510,7 @@
   {
    "name": "Spinosaurus",
    "plan": "spinosaur",
-   "len_m": 17,
+   "len_m": 14,
    "zone": "edge",
    "home": [
     24,
@@ -722,7 +722,7 @@
   {
    "name": "Axelrodichthys",
    "plan": "fish-stout",
-   "len_m": 4,
+   "len_m": 3.5,
    "zone": "water",
    "home": [
     16.9,
@@ -755,7 +755,7 @@
   {
    "name": "Obaichthys",
    "plan": "fish-slender",
-   "len_m": 1.5,
+   "len_m": 0.3,
    "zone": "water",
    "home": [
     -78,

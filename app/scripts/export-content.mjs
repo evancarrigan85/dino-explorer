@@ -370,7 +370,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     const rad = Math.PI / 180, km = (p, q) => { const h = Math.sin((q[0] - p[0]) * rad / 2) ** 2 + Math.cos(p[0] * rad) * Math.cos(q[0] * rad) * Math.sin((q[1] - p[1]) * rad / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
     const brief = x => x.t[0] - x.t[1] <= LONG;
     for (let i = 0; i < life.length; i++) for (let j = i + 1; j < life.length; j++) { const a = life[i], b = life[j]; if (!a.s || !b.s || !brief(a) || !brief(b) || !meet(a, b)) continue;
-      let best = SITE_KM, sa = -1, sb = -1; a.s.forEach((p, ia) => b.s.forEach((q, ib) => { const d = km(p, q); if (d <= best) { best = d; sa = ia; sb = ib; } }));
+      let best = SITE_KM, sa = -1, sb = -1; a.s.forEach((p, ia) => b.s.forEach((q, ib) => { const d = km(p, q); if (d <= best && (p[3] ? p[3][0] : a.t[0]) > (q[3] ? q[3][1] : b.t[1]) && (q[3] ? q[3][0] : b.t[0]) > (p[3] ? p[3][1] : a.t[1])) { best = d; sa = ia; sb = ib; } }));   // (and rocks of one age, where a site gives its own)
       if (sa < 0) continue; const p = put(a.id, b.id); if (p.a === a.id) { p.sa = sa; p.sb = sb; } else { p.sa = sb; p.sb = sa; } }
     const together = {}, known = id => byId.get(id).pn || 0;
     for (const p of pair.values()) { (together[p.a] = together[p.a] || []).push([p.b, p.digs, p.sa]); (together[p.b] = together[p.b] || []).push([p.a, p.digs, p.sb]); }

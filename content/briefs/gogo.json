@@ -20,9 +20,10 @@
     "id": "age",
     "says": "About 380 million years ago, in the Late Devonian.",
     "status": "documented",
-    "why": "The age given with the Materpiscis mother.",
+    "why": "The age given with the Materpiscis mother. A 2021 review puts these rocks a little older, at about 384 to 382 million years.",
     "refs": [
-     "long2008"
+     "long2008",
+     "trinajstic2021"
     ]
    },
    {

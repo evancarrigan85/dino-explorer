@@ -1,8 +1,8 @@
 {
  "site": "labrea",
  "about": "Rancho La Brea as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
- "from": 0.043,
- "to": 0.03,
+ "from": 0.0455,
+ "to": 0.0345,
  "lead": [
   {
    "name": "Smilodon fatalis",
@@ -59,7 +59,7 @@
  ],
  "web": {
   "title": "Rancho La Brea",
-  "where": "Los Angeles, about 36,000 years ago",
+  "where": "Los Angeles, about 40,000 years ago",
   "note": "Bone chemistry shows which animals had similar food. It does not catch anyone eating. All these links are worked out.",
   "refs": [
    "donohue2013",
@@ -212,7 +212,7 @@
   ]
  },
  "short": "La Brea",
- "say": "Under the streets of Los Angeles, sticky black asphalt still oozes from the ground. About 36,000 years ago it lay among oaks and junipers, thinly hidden by dust and leaves. A bison might step in and stick, and its trouble would call dire wolves and sabre-toothed cats. It did not happen often. But it went on for thousands of years.",
+ "say": "Under the streets of Los Angeles, sticky black asphalt still oozes from the ground. About 40,000 years ago it lay among oaks and junipers, thinly hidden by dust and leaves. A bison might step in and stick, and its trouble would call dire wolves and sabre-toothed cats. It did not happen often. But it went on for thousands of years.",
  "rests": [
   "seep",
   "hidden",

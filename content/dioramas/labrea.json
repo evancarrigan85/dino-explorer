@@ -3,8 +3,8 @@
  "site": "labrea",
  "name": "Rancho La Brea",
  "where": "Los Angeles, California",
- "when": "about 36,000 years ago",
- "t": 0.036,
+ "when": "about 40,000 years ago",
+ "t": 0.04,
  "about": "The fields are explained in kemkem.json.",
  "cast": [
   {

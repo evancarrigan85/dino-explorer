@@ -35,6 +35,7 @@ const byId = Object.fromEntries(periods.map(p => [p.id, p]));
 }
 const allC = periods.flatMap(p => p.creatures);
 const allNames = new Set(allC.map(c => c.name));
+const SITE_REFS = JSON.parse(fs.readFileSync(SRC + 'refs.json', 'utf8'));
 // checks
 const keys = new Set(HOMININS.map(h => h.id));
 const TYPES = ['dino', 'bird', 'ptero', 'marine', 'croc', 'reptile', 'synapsid', 'mammal', 'hominin', 'amphib', 'fish', 'invert', 'plant', 'micro'];
@@ -53,6 +54,8 @@ for (const p of periods) for (const c of p.creatures) {
   if (!TYPES.includes(c.g)) problems.push(c.name + ' bad type ' + c.g);
   if (c.t && (c.t[0] < p.end - 1e-9 || c.t[1] > p.start + 1e-9)) problems.push(`${c.name} [${c.t}] never overlaps its period ${p.id} [${p.start},${p.end}]`);
   for (const s of c.sites || []) if (!(Math.abs(s[0]) <= 90 && Math.abs(s[1]) <= 180 && typeof s[2] === 'string')) problems.push(c.name + ' bad site ' + JSON.stringify(s));
+  // the age of a site's own rocks, where it is given: oldest first, meeting the animal's own time, from a verified paper
+  for (const s of c.sites || []) if (s[3] && !(s[3][0] >= s[3][1] && s[3][0] >= c.t[1] && s[3][1] <= c.t[0] && SITE_REFS[s[3][2]])) problems.push(c.name + ': its site ' + s[2] + ' has an age that is out of order, misses its life, or cites no verified paper');
 }
 for (const h of HOMININS) for (const s of h.sites) if (!(Math.abs(s[0]) <= 90 && Math.abs(s[1]) <= 180)) problems.push(h.id + ' bad site');
 // ── each card against the fossil record (1 Dec, after the Denver test): its dates and family against the Paleobiology
@@ -322,6 +325,7 @@ const { CHAPTERS } = require('./data_mammals.js');
 }
 const okTarget = { a: n => allNames.has(n), h: id => HOMININS.some(h => h.id === id), c: id => CULTURES.some(c => c.id === id), d: id => DROWNED.some(d => d.id === id),
   p: id => !!byId[id] || CHAPTERS.some(c => c.id === id), f: id => !!FOODWEBS[id], x: id => FINDS.some(f => f.id === id), t: id => TREES.some(t => t.id === id), j: id => ['you', 'extinctions', 'drift', 'finds'].includes(id), e: id => EXTINCTIONS.some(e => e.id === id), k: id => EMPIRES.some(e => e.id === id), b: id => BELIEFS.some(b => b.id === id), r: id => TRADE.some(r => r.id === id), w: id => WORKS.some(w => w.id === id), o: id => ['sumer', 'nile', 'indus'].includes(id) || OLD.some(o => o.id === id), i: id => INSPIRATIONS.some(x => x.id === id), v: id => require('./data_survival.js').SURVIVAL.some(x => x.id === id), s: id => require('./data_stories.js').STORIES.some(st => st.id === id), m: id => ['plates', 'sealevel', 'time', 'climate', 'history', 'landcover', 'rocks', 'seas', 'terrain', 'checks', 'sound', 'ice', 'rivers', 'geoid', 'sky', 'fossils', 'lakes', 'cities', 'peoples', 'wetlands', 'inside'].includes(id), n: id => T.EVENTS.some(e => e[5] === id), z: id => require('./data_sites.js').SITE_SCENES.some(x => x.id === id) };
+const FAMOWN = new Set(fs.readdirSync(SRC + '../../content/families').filter(f => f.endsWith('.json')).flatMap(f => JSON.parse(fs.readFileSync(SRC + '../../content/families/' + f, 'utf8')).members.filter(m => m.own).map(m => m.name)));
 const REFS = {}, SRCMAP = {};
 for (const [k, r] of Object.entries(RAW)) {
   if (!['journal-article', 'book-chapter', 'book', 'edited-book', 'monograph', 'reference-entry'].includes(r.type)) problems.push('source ' + k + ': not a published paper (' + r.type + ') — run tools/verify_refs.py --audit');
@@ -331,10 +335,13 @@ for (const [k, r] of Object.entries(RAW)) {
   for (const t of r.targets) {
     const [kind, ...rest] = t.split(':'), id = rest.join(':');
     if (kind === 'n' && !(okTarget.n && okTarget.n(id)) && fs.existsSync(SRC + '../../content/briefs/' + id + '.json')) continue;   // (a place only the app shows: its brief is there, this page has nothing to hang the paper on)
+    if (kind === 'x' && id === 'behaviours' && fs.existsSync(SRC + '../../content/behaviours.json')) continue;   // (how animals meet, in the app's scenes)
+    if (kind === 'a' && FAMOWN.has(id)) continue;   // (a member of a family page that has no card in the atlas)
     if (!okTarget[kind] || !okTarget[kind](id)) { problems.push('source ' + k + ': unknown target ' + t); continue; }
     (SRCMAP[t] = SRCMAP[t] || []).push(k);
   }
 }
+{ const hung = new Set(Object.values(SRCMAP).flat()); for (const k in REFS) if (!hung.has(k)) delete REFS[k]; }   // a paper only the app cites (its scenes, families and behaviours) is not carried by this page
 for (const t in SRCMAP) SRCMAP[t].sort((x, y) => REFS[x].y - REFS[y].y);
 { const X = require('./data_extinctions.js');
   for (const id of X.SMALL_CRISES || []) if (!T.EVENTS.some(e => e[5] === id)) problems.push('smaller crisis ' + id + ': no timeline event with that id'); }

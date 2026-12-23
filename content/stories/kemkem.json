@@ -7,17 +7,17 @@
  "rests": ["age", "river", "climate", "edge", "together"],
  "lead": [
   { "name": "Spinosaurus", "did": "Fed from the water, likely on big fish", "status": "inferred", "refs": ["hassler2018", "lang2013", "hone2021"], "why": "The calcium in the teeth of its family here shows they fed from the water, unlike the other big hunters. Its long jaws and cone-shaped teeth suit slippery fish. A study of this whole food web found that the life of the rivers fed the big hunters, Spinosaurus above all." },
-  { "name": "Onchopristis", "did": "A saw-nosed ray Spinosaurus likely ate", "status": "inferred", "refs": ["lang2013", "villalobos2021"], "why": "Its teeth are the commonest fossil here, so there were plenty to catch. That Spinosaurus ate this fish in particular is worked out, not seen." },
+  { "name": "Onchopristis", "did": "A saw-nosed ray Spinosaurus likely ate", "status": "inferred", "refs": ["lang2013", "villalobos2021", "ibrahim2020b"], "why": "Its teeth are the commonest fossil here, so there were plenty to catch. One Spinosaurus jaw even has an Onchopristis saw tooth at a tooth socket. That could be a meal or chance, so it is worked out, not proven." },
   { "name": "Carcharodontosaurus", "did": "Hunted the banks with steak-knife teeth", "status": "inferred", "refs": ["hassler2018", "ibrahim2020b"], "why": "The calcium in the teeth of its family here says its food came almost all from the land. Its blade-like teeth are found here. They are made for cutting meat; which animals it cut is worked out, not seen." },
   { "name": "Rebbachisaurus", "did": "Ate plants: one of very few here that did", "status": "inferred", "refs": ["wilson2015", "ibrahim2020b"], "why": "Its bones are found here, and its long-necked relatives were all plant-eaters." },
   { "name": "Alanqa", "did": "Flew on wings as wide as a car is long", "status": "inferred", "refs": ["ibrahim2010"], "why": "Pieces of its jaws are found here. Most came from animals about 3 to 4 metres across the wings, and one may have reached 6." }
  ],
- "tie": { "say": "Spinosaurus probably ate Onchopristis, the giant sawfish-like ray.", "how": "Its teeth show that it fed from the water, not on which fish: that is worked out from its jaws and how common the ray was. Nobody has seen the meal.", "status": "inferred", "refs": ["hassler2018", "lang2013", "hone2021"] },
+ "tie": { "say": "Spinosaurus probably ate Onchopristis, the giant sawfish-like ray.", "how": "Its teeth show that it fed from the water. Two jaws hold a stronger clue. One has a saw tooth of Onchopristis at a tooth socket. In the other, a bone from a fish’s back, maybe from the same ray, is wedged beside a tooth. The rivers rolled bones together, so it could be chance.", "status": "inferred", "refs": ["hassler2018", "lang2013", "hone2021", "ibrahim2020b", "dalsasso2005"] },
  "ground": { "from": "then", "say": "Back then this ground lay about 1,000 km nearer the equator. Africa has carried it north ever since." },
  "web": {
   "title": "The Kem Kem rivers", "where": "Morocco, about 97 million years ago",
   "note": "So many big hunters, and so few plant-eaters to feed them. Calcium in their teeth says that Spinosaurus fed from the water and the hunters on the banks from the land. Which animals each one ate is worked out from jaws, teeth and size.",
-  "refs": ["ibrahim2020b", "hassler2018", "lang2013", "hone2021", "meunier2017"],
+  "refs": ["ibrahim2020b", "hassler2018", "lang2013", "hone2021", "meunier2017", "cavin2015"],
   "nodes": {
    "pla": ["Trees and water plants", "🌿", 0], "sml": ["Small river life", "🐚", 1], "reb": ["Rebbachisaurus", "🦕", 1], "tur": ["Side-necked turtles", "🐢", 1, "side-necked turtles"], "neo": ["Neoceratodus, a lungfish", "🐟", 1, "Neoceratodus"],
    "obi": ["Obaichthys, a gar", "🐟", 2, "Obaichthys"], "onc": ["Onchopristis", "🦈", 2], "axe": ["Axelrodichthys, a coelacanth", "🐟", 2, "Axelrodichthys"], "sir": ["Siroccopteryx", "🪶", 2], "ala": ["Alanqa", "🪶", 2], "elo": ["Elosuchus", "🐊", 2],
@@ -26,12 +26,12 @@
   "links": [
    ["pla", "sml", "likely"], ["pla", "reb", "likely", "Its long-necked relatives were all plant-eaters."],
    ["sml", "neo", "likely"],
-   ["sml", "obi", "likely"], ["sml", "onc", "likely"], ["sml", "axe", "likely"],
-   ["obi", "elo", "likely", "Long, narrow jaws suit catching fish."], ["neo", "elo", "likely"],
-   ["onc", "spi", "likely", "A study of this food web found that the rivers’ life fed the hunters, spinosaurs above all, and the calcium in their teeth agrees. Which fish they took is not known."],
+   ["sml", "obi", "likely"], ["sml", "onc", "likely", "A guess from living rays: no paper found says what it ate."], ["sml", "axe", "likely", "Worked out from the living coelacanth: no meal of this family has been found."],
+   ["obi", "elo", "likely", "Long, narrow jaws suit catching fish."], ["obi", "sir", "likely", "Its long, crossing teeth suited catching fish. Which fish is a guess."], ["neo", "elo", "likely"],
+   ["onc", "spi", "likely", "A study of this food web found that the rivers’ life fed the hunters, spinosaurs above all, and the calcium in their teeth agrees. One spinosaur jaw has a saw tooth of this ray at a tooth socket, which could be a meal or chance."],
    ["axe", "spi", "likely", "Big enough to be worth catching."],
-   ["reb", "car", "likely", "Its teeth say it ate land animals, and this is one of very few big plant-eaters here."], ["reb", "abe", "likely"]
+   ["reb", "car", "likely", "Its teeth say it ate land animals, and this is one of very few big plant-eaters here."], ["reb", "abe", "likely", "Its family’s teeth say it ate land animals. The jaws suggest it may often have scavenged."]
   ],
-  "unknown": "No meal is given for Deltadromeus, whose skull has never been found, nor for the turtles or the two pterosaurs."
+  "unknown": "No meal is given for Deltadromeus, whose skull has never been found, nor for Alanqa: the site’s review offers two quite different ideas for how it fed. Some of the turtles ate fish, but the review does not say which."
  }
 }

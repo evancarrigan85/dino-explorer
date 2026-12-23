@@ -2694,6 +2694,23 @@ srv.listen(0, '127.0.0.1', async () => {
       const hits = read(list), trap = read([{ where: 'x', text: 'Ate ferns. Likely: this was before the dinosaurs died out.' }, { where: 'x', text: 'Ate grass. Likely.', t: 150 }, { where: 'x', text: 'Ate ferns & horsetails. Likely.', t: 150 }]);
       ok('animals together: the eyeroll test reads every food web’s words and every “Ate … / Eaten by …” line the card can make: each web at its own moment: no classic mistake and nothing before its time (and it does catch each put in its way)', list.length === WEBS.length + WEBS.reduce((n, w) => n + w.links.length, 0) && !hits.length && trap.length === 2, JSON.stringify({ n: list.length, hits: hits.slice(0, 3), trap: trap.length })); }
   }
+  // A SITE STANDS FOR AN ANIMAL ONLY WITHIN THE AGE OF ITS OWN ROCKS, where that age is known (23 Dec 2026: at 66.5 million years Struthiomimus stood
+  // in from Dinosaur Provincial Park, whose rocks are some ten million years older, and at 450 a sea scorpion came from Silurian rock).
+  if (run('site-age')) { const LIFE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'life.json'), 'utf8')), REFS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'tools', 'source', 'refs.json'), 'utf8'));
+    const aged = LIFE.flatMap(x => (x.s || []).filter(s => s[3]).map(s => [x, s]));
+    ok('site ages: every age given to a fossil site is in order, meets its animal’s own time and rests on a verified paper; Struthiomimus and the sea scorpion carry one, and no Ordovician card stands at the Silurian Bertie, Lesmahagow or Saaremaa',
+      aged.every(([x, s]) => s[3][0] > s[3][1] && s[3][0] >= x.t[1] && s[3][1] <= x.t[0] && REFS[s[3][2]]) && ['struthiomimus', 'eurypterid-sea-scorpion'].every(id => aged.some(([x]) => x.id === id))
+        && !LIFE.some(x => x.t[1] >= 443 && (x.s || []).some(s => /Bertie|Lesmahagow|Saaremaa/.test(s[2]))), JSON.stringify(aged.map(([x, s]) => [x.id, s[2], s[3]])));
+    const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })).newPage(), got = {};
+    const at = async (t, la, lo, id) => { await p.goto(url + '#/globe3d/' + t); await p.waitForFunction(t => window.__globe3d && window.__globe3d.ready() && window.__globe3d.t() === t && window.__globe3d.marks().life != null, t, { timeout: 240000 });
+      await p.evaluate(([la, lo, t]) => { const W = window.WorldMap, ll = W.locate(W.attach(la, lo, t), t), g = window.__globe3d; g.view(ll[1], ll[0], g.fitDist()); g.placeAt(ll[1], ll[0]); }, [la, lo, t]);
+      await p.waitForFunction(() => { const P = window.__globe3d.place(); return !!P && P.loaded && !!P.cast; }, null, { timeout: 120000 }); return p.evaluate(id => { return window.__globe3d.place().cast.rows.find(r => r.id === id) || null; }, id).then(r => r ? LIFE.find(x => x.id === id).s[r.si][2] + ', ' + Math.round(r.km) + ' km' : null); };
+    for (const [k, t, la, lo, id] of [['s66', 66.5, 50.76, -111.5, 'struthiomimus'], ['s75', 75, 50.76, -111.5, 'struthiomimus'], ['e450', 450, 42.9, -78.9, 'eurypterid-sea-scorpion'], ['e462', 462, 43.3, -91.8, 'eurypterid-sea-scorpion']]) got[k] = await at(t, la, lo, id).catch(e => 'failed: ' + e.message.slice(0, 80));
+    ok('site ages: at 66.5 million years Struthiomimus does not stand in from Dinosaur Provincial Park, and at 75 it does; at 450 the sea scorpion does not stand in from younger rock, and at 462 it stands at Winneshiek in Iowa',
+      got.s66 === null && /^Dinosaur Provincial Park/.test(got.s75 || '') && got.e450 === null && /^Winneshiek/.test(got.e462 || ''), JSON.stringify(got));
+    await p.goto(url + '#/globe3d/66?open=life:struthiomimus'); await p.waitForSelector('.lf-card .lf-sites', { timeout: 240000 }); const card = await p.evaluate(() => { const l = document.querySelector('.lf-card .lf-sites li'); return { text: l.textContent, who: !!l.querySelector('.lf-who') }; });
+    ok('site ages: the card says how old the rocks of such a site are, and does not offer “Who else lived here?” at another time', /in rocks 76\.5 to 74\.4 million years old/.test(card.text) && !card.who, JSON.stringify(card));
+    await p.context().close(); }
   // A PLACE, TOLD WHOLE (GlobePlace.tsx, scripts/realm-of.mjs; Evan, 21 Dec 2026, of a write-up of one place and time that he pasted: “this
   // cohesion is what we want” · “A complete thought”): a tap on the globe says the place as one thought — the land and the weather, what the
   // rocks here hold, which fossil sites stand in where they hold nothing, the whole cast of the moment grouped by how each lived, and what

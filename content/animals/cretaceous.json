@@ -102,13 +102,13 @@
   "name": "Spinosaurus",
   "emoji": "🦖",
   "diet": "pred",
-  "size": "About 13–15 m, 7 tonnes",
+  "size": "About 14 m, 7 tonnes",
   "habitat": "River deltas and estuaries",
   "lived": "~99–94 MYA",
   "t": [99,93.5],
   "g": "dino",
   "c": "Dinosaurs › Theropods › Megalosaurs & spinosaurs",
-  "fact": "That sail might have been a hump for fat storage, not a display sail. A semi-aquatic predator — 17 meters long, 7 tonnes.",
+  "fact": "That sail might have been a hump for fat storage, not a display sail. About 14 metres long and 7 tonnes, it hunted at the water’s edge or in it.",
   "know": "A skeleton from Morocco described in 2020 has a tall, flexible, paddle-like tail — unlike any other dinosaur's. Its bones are dense and solid, like a penguin's or a hippo's, which helps an animal stay submerged.",
   "debate": "A swimmer that chased fish underwater, or a wader that snatched them from the shallows like a giant heron? Specialists read the same bones both ways.",
   "taxonomy": "Dinosauria › Saurischia › Theropoda › Spinosauridae › Spinosaurini",
@@ -1171,7 +1171,7 @@
   "g": "dino",
   "c": "Dinosaurs › Theropods › Ostrich-mimics",
   "fact": "An “ostrich mimic” built for speed, with a toothless beak and long legs.",
-  "sites": [[50.76,-111.5,"Dinosaur Provincial Park, Alberta"]]
+  "sites": [[50.76,-111.5,"Dinosaur Provincial Park, Alberta",[76.5,74.4,"ramezani2022"]]]
 },
 {
   "name": "Ornithomimus",

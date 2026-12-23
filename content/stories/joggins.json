@@ -1,8 +1,8 @@
 {
  "site": "joggins",
  "about": "The Joggins coal swamp as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
- "from": 318,
- "to": 314,
+ "from": 319,
+ "to": 317,
  "lead": [
   {
    "name": "Hylonomus",
@@ -61,7 +61,7 @@
  ],
  "web": {
   "title": "The Joggins coal swamp",
-  "where": "Nova Scotia, about 315 million years ago",
+  "where": "Nova Scotia, about 318 million years ago",
   "also": {
    "Tubeworms": "Tiny tubes, too small to see from above."
   },
@@ -236,7 +236,7 @@
   ]
  },
  "short": "Joggins",
- "say": "In Nova Scotia, 315 million years ago, giant scale trees stood in a dark, wet swamp. Again and again the bay drowned the forest, and mud buried the trees standing up. Some rotted hollow. Inside those hollow trunks people found Hylonomus, one of the oldest known relatives of today’s reptiles, birds and mammals.",
+ "say": "In Nova Scotia, 318 million years ago, giant scale trees stood in a dark, wet swamp. Again and again the bay drowned the forest, and mud buried the trees standing up. Some rotted hollow. Inside those hollow trunks people found Hylonomus, one of the oldest known relatives of today’s reptiles, birds and mammals.",
  "rests": [
   "trees",
   "hollow-trees",
