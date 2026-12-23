@@ -212,13 +212,13 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(dev + ': the panel gives the place, how we know, what is debated, what is a guess, and the papers with DOIs', ['The place', 'How do we know?', 'Still debated', 'What is a guess', 'Sources'].every(h => panel.toLowerCase().includes(h.toLowerCase())) && await p.locator('.panel .papers a[href^="https://doi.org/"]').count() >= 8);
     await p.locator('.panel .cast button', { hasText: 'Spinosaurus' }).click(); await p.waitForTimeout(2500);
     const card = await p.locator('.panel').innerText();
-    ok(dev + ': choosing an animal shows its size, whether it is to scale, and its silhouette credit and licence', /about 17 m|about 56 ft/.test(card) && /drawn to scale/.test(card) && /Silhouette by/.test(card) && /CC0|CC BY/.test(card));
+    ok(dev + ': choosing an animal shows its size, whether it is to scale, and its silhouette credit and licence', /about 14 m|about 46 ft/.test(card) && /drawn to scale/.test(card) && /Silhouette by/.test(card) && /CC0|CC BY/.test(card));
     // metric and imperial
     await p.click('.units button:has-text("m")'); await p.waitForTimeout(200);
     const met = await p.locator('.panel .size').innerText();
     await p.click('.units button:has-text("ft")'); await p.waitForTimeout(200);
     const imp = await p.locator('.panel .size').innerText();
-    ok(dev + ': the units switch between metres and feet (Spinosaurus: about 17 m / about 56 ft)', /about 17 m/.test(met) && /about 56 ft/.test(imp), met + ' / ' + imp);
+    ok(dev + ': the units switch between metres and feet (Spinosaurus: about 14 m / about 46 ft)', /about 14 m/.test(met) && /about 46 ft/.test(imp), met + ' / ' + imp);
     await p.click('.units button:has-text("m")'); await p.waitForTimeout(150);
     await p.click('.panel .x'); await p.waitForTimeout(200);
     await p.click('text=Overview'); await p.waitForTimeout(3500);               // back to the whole place, so every name is on screen
@@ -2494,7 +2494,7 @@ srv.listen(0, '127.0.0.1', async () => {
         const gc = await p.evaluate(() => { const e = document.querySelector('.dio-card'); return e ? { text: e.innerText, refs: [...e.querySelectorAll('.dio-refs a')].map(x => x.getAttribute('href')) } : null; });
         await p.keyboard.press('Escape'); await p.waitForTimeout(150);
         ok(dev + ': a tap on an animal of the diorama names it, gives its size and says what is found in the rocks, what is worked out and what is imagined; a tap on the water says what the rocks show, with its paper',
-          card && card.h === 'Spinosaurus' && /17 m/.test(card.text) && /found in these rocks/.test(card.text) && /imagined/i.test(card.text) && /not known/.test(card.text) && card.in
+          card && card.h === 'Spinosaurus' && /14 m/.test(card.text) && /found in these rocks/.test(card.text) && /imagined/i.test(card.text) && /not known/.test(card.text) && card.in
             && gc && /documented/i.test(gc.text) && /river/i.test(gc.text) && gc.refs.length >= 1 && gc.refs.every(h => /^https:\/\/doi\.org\/10\./.test(h)), JSON.stringify({ card, wpt, gc }).slice(0, 700));
         // how it was drawn: until 22 Dec 2026 the animals that stand were cut from artists' outlines and each card credited its artist. They are drawn in
         // code now (Evan: “It can't be like a cardboard cutout floating around”), so the card says that, and credits nobody for a picture that is not there
@@ -2714,7 +2714,7 @@ srv.listen(0, '127.0.0.1', async () => {
     // (in the page) every animal of the moment with a site the plates can carry there, and how far its nearest lay from the place: the engine alone
     const nearIn = (p, P) => p.evaluate(([la, lo, t, L]) => { const W = window.WorldMap, R = Math.PI / 180, out = [];
       const km = (a, b) => { const h = Math.sin((b[0] - a[0]) * R / 2) ** 2 + Math.cos(a[0] * R) * Math.cos(b[0] * R) * Math.sin((b[1] - a[1]) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
-      for (const [id, t0, sites] of L) { let best = null; sites.forEach((s, i) => { const ll = W.locate(W.attach(s[0], s[1], t0), t); if (!ll) return; const d = km([la, lo], [ll[1], ll[0]]); if (!best || d < best.km) best = { id, si: i, km: d }; }); if (best) out.push(best); }
+      for (const [id, t0, sites] of L) { let best = null; sites.forEach((s, i) => { if (s[3] && !(t <= s[3][0] && t >= s[3][1])) return; const ll = W.locate(W.attach(s[0], s[1], t0), t); if (!ll) return; const d = km([la, lo], [ll[1], ll[0]]); if (!best || d < best.km) best = { id, si: i, km: d }; }); if (best) out.push(best); }
       return out.sort((a, b) => a.km - b.km); }, [P.lat, P.lon, P.t, LIFE.filter(x => alive(x, P.t)).map(x => [x.id, x.t[0], x.s])]);
     const domOf = p => p.evaluate(() => { const c = document.querySelector('.g3-place'); if (!c) return null; const tx = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', h = c.querySelector('.pl-story > .pl-h');
       const texts = [...c.querySelectorAll('.pl-story *:not(.g3-q)')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length);
