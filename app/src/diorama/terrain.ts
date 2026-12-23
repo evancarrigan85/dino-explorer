@@ -7,7 +7,7 @@
 // Two passes. `SHADE` works out the lit land at about two thirds of the page's own pixels. `STROKE` covers the page with strokes that sample it.
 // No chance: every number comes from the scene, the clock and a fixed scramble, so the same view at the same moment is the same picture.
 import { hash, type Lay } from './scene';
-import { palOf, vn, height, duneAt, type Pal } from './lands';
+import { palOf, vn, height, duneAt, bed, type Pal } from './lands';
 import type { Mood } from './weather';
 import { still, type View } from './draw';
 
@@ -26,7 +26,7 @@ type Cols = Record<keyof Pal, [number, number, number]>;
 function cones(L: Lay, C: Cols, x: number, y: number) { L.cones.forEach(([cx, cy, cw, ch], i) => { const D = Math.hypot(x - cx, y - cy), R = cw / 2 * (0.88 + 0.26 * vn((x - cx) / cw * 3 + i * 5, (y - cy) / cw * 3, 467)); if (D > R * 1.25) return; const u = D / R; if (u > 1) { mix3(G.c, C.rust2, 0.35 * (1.25 - u) * 4); return; }
   const ring = 0.5 + 0.5 * Math.cos(u * 17 + 1.5 * vn(x, y, 469)); G.w += ch * Math.pow(1 - u, 0.85) + 0.05 * ring; mix3(C.tan3, C.tan2, 0.25 + 0.6 * ring); mix3(G.c, C.green, 0.3 * (1 - u)); G.plants = 0; G.stone = 0; G.rip = 0; G.ang = Math.atan2(y - cy, x - cx) + Math.PI / 2; }); }
 export function groundAt(L: Lay, C: Cols, x: number, y: number): Ground {
-  const land = L.scene.land || 'sand', s = L.at(x, y), over = L.surface(x, y), still = !s.fx && !s.fy, roll = vn(x / 31 + 9, y / 31 + 4, 401) - 0.5, small = vn(x / 7 + 2, y / 7 + 8, 403) - 0.5;
+  const land = L.scene.land || 'sand', s = L.at(x, y), over = L.surface(x, y), roll = vn(x / 31 + 9, y / 31 + 4, 401) - 0.5, small = vn(x / 7 + 2, y / 7 + 8, 403) - 0.5;
   G.lw = 0; G.fx = s.fx; G.fy = s.fy; G.plants = 0; G.rip = 0; G.stone = 0; G.rock = 0; G.ang = s.fx || s.fy ? Math.atan2(s.fy, s.fx) : (vn(x / 14, y / 14, 405) - 0.5) * 3; G.hill = height(L, x, y);
   if (land === 'reef') { const d = L.reef(x, y) + 2.2 * (vn(x / 3.4, y / 3.4, 181) - 0.5) + 0.9 * (vn(x / 0.9, y / 0.9, 183) - 0.5), rim = sm(0, 1, d) * (1 - sm(2, 4.4, d)), lump = vn(x / 0.8 + 5, y / 0.8 + 7, 189);
     G.w = d > 0 ? -0.9 + 0.5 * rim * (0.4 + 0.9 * lump) + 0.25 * small : -0.9 - 9 * sm(0, 1, Math.min(1, -d / 10)) - Math.max(0, -d - 10) * 0.05; G.hill = 0;
@@ -50,8 +50,7 @@ export function groundAt(L: Lay, C: Cols, x: number, y: number): Ground {
     if (over === 'rock') { G.rock = 0.9; G.w += 1.6 * vn(x / 5, y / 5, 465) + 0.8; mix3(C.rust, C.rust3, 0.5 + small); } cones(L, C, x, y); return G; }
   // the open sea: no bottom in sight; long swells, and paler water where the plankton is thick
   if (land === 'sea') { G.w = -30; G.hill = 0; G.ang = 0.35 + 0.5 * roll; const pale = sm(0.52, 0.78, 0.6 * vn(x / 23 + 4, y / 13 + 2, 421) + 0.4 * vn(x / 7 + y / 9, y / 6, 423)); mix3(C.deep, C.shoal, pale); return G; }
-  if (s.k === 'water') { const d = -s.shore, shelf = still ? 1.6 : 2 + 9 * vn(x / 24 + 3, y / 24 + 8, 121), al = x * s.fx + y * s.fy, ac = x * s.fy - y * s.fx, bar = still ? 0 : sm(0.55, 0.8, vn(al / 34 + 60, ac / 8 + 60, 123));
-    const deep = still ? Math.min(1.5, d * 0.34) : (L.biomes.length ? Math.min(0.75, d * 0.6) : Math.min(0.3, d * 0.16)) + 2.7 * sm(shelf * 0.5, shelf + 6, d); G.w = -Math.max(0.02, deep * (1 - (L.biomes.length ? 0.5 : 0.86) * bar)) - 0.1 * (small + 0.5) * Math.min(1, d); mix3(C.wet, C.sand1, 0.35 + 0.5 * bar); G.rip = 0.5; if (over === 'floating') G.plants = 1; return G; }
+  if (s.k === 'water') { const { bar, deep } = bed(L, s, x, y); G.w = -deep; mix3(C.wet, C.sand1, 0.35 + 0.5 * bar); G.rip = 0.5; if (over === 'floating') G.plants = 1; return G; }
   // dry land climbs from the water: a wet lip, a low step cut by past floods, then ground that rolls
   const d = Math.max(0, s.shore), far = Math.min(1, d / 26), step = sm(0.3, 0.7, vn(x / 19 + 6, y / 19 + 1, 407)), bank = s.k === 'sandbank' || s.k === 'bar';
   G.w = 0.05 + (bank ? 0.045 * Math.min(d, 18) : 0.07 * Math.min(d, 7) + step * 0.55 * sm(1.4, 3.4, d) + 0.5 * sm(9, 15, d + 7 * small)) + (roll * 1.7 + small * 0.34) * far * (land === 'swamp' ? 0.35 : 1);

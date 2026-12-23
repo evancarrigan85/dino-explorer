@@ -348,7 +348,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' | 'air' }   // (body: a snake’s line on the screen, its head first)
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; wade?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot; swum?: 'wet' | 'dry' | 'air' }   // (body: a snake’s line on the screen, its head first)
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {

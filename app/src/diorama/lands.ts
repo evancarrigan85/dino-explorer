@@ -40,6 +40,16 @@ export function duneAt(L: Lay, x: number, y: number): { f: number; n: number } {
 // How high the ground stands at a point, in metres: its hills and its dunes. And how it takes the light there: 1 as level ground does, below 1 where
 // it turns from the sun or lies in the shadow of higher ground, above 1 where it faces it.
 export const uneven = (L: Lay) => L.hills.length > 0 || !!(L.dune && L.dune.flat);
+const ease = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+/** the bed of a river or a pool: how deep the water stands over it, in metres, and how far a bar rises there. The ground is painted by it and the animals wade by it */
+export function bed(L: Lay, s: Spot, x: number, y: number): { deep: number; bar: number } { const d = -s.shore, still = !s.fx && !s.fy, land = L.biomes.length, small = vn(x / 7 + 2, y / 7 + 8, 403) - 0.5, shelf = still ? 1.6 : 2 + 9 * vn(x / 24 + 3, y / 24 + 8, 121), al = x * s.fx + y * s.fy, ac = x * s.fy - y * s.fx, bar = still ? 0 : ease(0.55, 0.8, vn(al / 34 + 60, ac / 8 + 60, 123));
+  const deep = still ? Math.min(1.5, d * 0.34) : (land ? Math.min(0.75, d * 0.6) : Math.min(0.3, d * 0.16)) + 2.7 * ease(shelf * 0.5, shelf + 6, d); return { bar, deep: Math.max(0.02, deep * (1 - (land ? 0.5 : 0.86) * bar)) + 0.1 * (small + 0.5) * Math.min(1, d) }; }
+/** the deepest a walker goes in, as a part of its length: about up to its hips */
+export const HIPS = 0.15;
+/** how much of its pace an animal keeps in water this deep: all of it on dry ground, under half when it is in to the hips. (Water drags on a leg; how much is our estimate.) */
+export const slowed = (deep: number, len: number) => 1 - 0.55 * ease(0, HIPS, deep / len);
+/** how deep an animal standing here is in the water, in metres: 0 on dry ground */
+export const depth = (L: Lay, x: number, y: number) => { const s = L.at(x, y); return s.k === 'water' && s.shore < 0 ? bed(L, s, x, y).deep : 0; };
 export const height = (L: Lay, x: number, y: number) => { let z = L.hills.length ? L.rise(x, y)[0] : 0; const d = L.dune; if (d && d.flat) { const { f } = duneAt(L, x, y); if (f > d.steep) z += d.tall * (1 - f) / (1 - d.steep); else if (f > d.flat) { const u = (f - d.flat) / (d.steep - d.flat); z += d.tall * u * (0.55 + 0.45 * u); } } return z; };
 export function lightAt(L: Lay, x: number, y: number, reach: number): number {
   const m = Math.hypot(L.sun[0], L.sun[1]) || 1, ux = L.sun[0] / m, uy = L.sun[1] / m, z = height(L, x, y), e = 0.6, zx = (height(L, x + e, y) - height(L, x - e, y)) / (2 * e), zy = (height(L, x, y + e) - height(L, x, y - e)) / (2 * e);

@@ -15,7 +15,7 @@
 import { paintSide, seenSide } from './side';
 import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
-import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt } from './lands';
+import { SAND, palOf, vn, ground, standing, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
 import { litGround } from './terrain';
 import { mood, gust, onGround, overAll, seaLight } from './weather';
 import { solids, inTheRound, solidShadeOf, type Lying } from './bodies';
@@ -41,6 +41,8 @@ const tiles = new Map<string, Kept>(); let tilesOf: Lay | null = null, tick = 0;
 const levelOf = (ppm: number) => Math.round(Math.log2(ppm) * 2), ppmOf = (lv: number) => 2 ** (lv / 2);
 
 // One tile of the ground at one of the fixed scales: flat grounds first, then the strokes, one colour at a time.
+/** an animal in the water: how deep it stands there (metres), and that as a part of its legs, for the drawings that have no body in the round */
+const wading = (L: Lay, w: Walk, p: Pose, walks: boolean) => { const d = w.minds && walks && !p.dead ? depth(L, p.x, p.y) : 0; return { wade: d, ford: Math.min(1.2, d / (0.5 * HIPS * w.c.len_m)) }; };
 function makeTile(L: Lay, lv: number, ix: number, iy: number, dpr: number, rot: number): HTMLCanvasElement {
   const PAL = palOf(L), ppm = ppmOf(lv), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(TILE * dpr);
   const c = cv.getContext('2d')!; c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -196,7 +198,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   // (only those in the picture, or near enough for their shadows to be: a scene may hold a hundred more beyond its edges)
   hurry.left = o.all ? Infinity : 5;
   const figs = W.flatMap(w => { const p = pose(w, t); if ((p.deep || 0) > 0.98) return []; const [sx, sy] = toScreen(v, p.x, p.y), room = (1.6 * w.c.len_m + 1.6 * (p.alt || 0)) * v.ppm + 40; if (sx < -room || sx > v.w + room || sy < -room || sy > v.h + room) return []; const plan = planOf(w.c as { plan?: string; zone: string });
-    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, hurt: p.hurt, hit: p.hit, jolt: p.jolt, deep: p.deep ?? w.c.deep, gape: p.gape, croc: w.c.croc, stir: p.stir, body: p.body?.map(q => [...toScreen(v, q[0], q[1]), q[2] || 0, q[3] ?? 1]), ford: w.minds && plan.kind === 'walk' && !p.dead ? Math.max(0, Math.min(1.2, L.wet(p.x, p.y) / 1.1)) : 0, cut: (plan.kind === 'walk' || plan.kind === 'wade') && Math.abs(sx - v.w / 2) < v.w / 2 + 2 * w.c.len_m * v.ppm && Math.abs(sy - v.h / 2) < v.h / 2 + 2 * w.c.len_m * v.ppm && !(inTheRound(w.c.name) && !p.dead && o.all) && posed(w.c.name, w.i * 7 + w.k, w.c.len_m * v.ppm * (v.dpr || 1), p.phase, p.gait ?? (p.rest ? 0 : 1), t, L.scene.grid && p.doing ? p : undefined) || cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return [{ w, p, plan, f }]; });
+    const f: Fig = { c, ppm: v.ppm, sx, sy, len: w.c.len_m, h: p.h - v.rot, phase: p.phase, gait: p.gait || 0, alt: p.alt, wet: L.at(p.x, p.y).k === 'water', seed: w.i * 7 + w.k, t, sun: [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], dpr: v.dpr, tone: w.c.tone, load: w.c.load, child: w.c.child, top: L.scene.land === 'sea' && w.c.deep === 0, hurt: p.hurt, hit: p.hit, jolt: p.jolt, deep: p.deep ?? w.c.deep, gape: p.gape, croc: w.c.croc, stir: p.stir, body: p.body?.map(q => [...toScreen(v, q[0], q[1]), q[2] || 0, q[3] ?? 1]), ...wading(L, w, p, plan.kind === 'walk' || plan.kind === 'wade' && inTheRound(w.c.name)), cut: (plan.kind === 'walk' || plan.kind === 'wade') && Math.abs(sx - v.w / 2) < v.w / 2 + 2 * w.c.len_m * v.ppm && Math.abs(sy - v.h / 2) < v.h / 2 + 2 * w.c.len_m * v.ppm && !(inTheRound(w.c.name) && !p.dead && o.all) && posed(w.c.name, w.i * 7 + w.k, w.c.len_m * v.ppm * (v.dpr || 1), p.phase, p.gait ?? (p.rest ? 0 : 1), t, L.scene.grid && p.doing ? p : undefined) || cutOf(w.c as { sil?: string | null; plan?: string; zone: string }) }; return [{ w, p, plan, f }]; });
   // (a dead animal, one that fell or one that lay here before, is a body in the round too, over on its side)
   const sunny: [number, number] = [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], fallen = new Map<unknown, Lying>(); for (const a of figs) if (a.p.dead) fallen.set(a, { name: a.w.c.name, S: a.f.len * a.f.ppm, x: a.f.sx, y: a.f.sy, dir: Math.cos(a.f.h) < 0 ? -1 : 1, old: a.p.dead.old, fall: a.p.dead.fall, h: Math.atan2(-Math.sin(a.f.h) / 0.75, Math.cos(a.f.h)), sun: sunny });
   for (const b of L.carcasses) { const [x, y] = toScreen(v, ...b.at), S = b.len_m * v.ppm; if (x > -S && x < v.w + S && y > -S && y < v.h + S) fallen.set(b, { name: b.of, S, x, y, dir: b.dir === -1 ? -1 : 1, old: b.old, fall: 1, sun: sunny }); }
