@@ -6,9 +6,10 @@ import { fromRig, type Extra } from './convert';
 import { CAT_FACE, canStand, feathers, fromSheet } from './generate';
 import { CAST } from '../cast';
 import { SHEETS } from '../sheets';
+import { boneNames, buildPerson, isPerson, personOf, type Person } from './people';
 import { ball, cone, feather, join, lines, mirrored, skin, type Loft, type Lump, type Rod, type Shape, type Skin, type V3 } from './sculpt';
 
-export interface Leg3 { at: V3; mid: V3; low: V3; ball: V3; r: [number, number, number, number, number]; foot: 'bird' | 'pad' | 'paw' | 'hoof' | 'claws'; toe: number; big?: V3; calf?: number; out?: number }   // hip or shoulder, knee or elbow, ankle or wrist, ball of the foot; half-widths there; the toes' reach
+export interface Leg3 { at: V3; mid: V3; low: V3; ball: V3; r: [number, number, number, number, number]; foot: 'bird' | 'pad' | 'paw' | 'hoof' | 'claws' | 'sole'; toe: number; big?: V3; calf?: number; out?: number }   // hip or shoulder, knee or elbow, ankle or wrist, ball of the foot; half-widths there; the toes' reach
 /** a horn, tusk or spike: where on the head (forward, up, out), which way (up from forward, and out to the side), how long, how thick, how it curves */
 export interface Horn { at: V3; a: number; out?: number; l: number; w: number; bend?: number; side?: number; one?: boolean; stuff?: number; curl?: V3 }
 /** a spike or claw on the body itself: where, which way, how long and thick, how it curls */
@@ -22,11 +23,11 @@ export interface Body {
   hind: Leg3; fore?: Leg3; arm?: { at: V3; elbow: V3; wrist: V3; r: number; fingers: number; l: number };
   meat?: (Lump | Rod)[]; step?: number; heavy?: number;   // (heavy: too big to leave the ground: the most of a run it has)
  
-  spikes?: Spike[]; wave?: number; quills?: Quill[];
+  spikes?: Spike[]; wave?: number; quills?: Quill[]; person?: Person; child?: Body;
   horns?: Horn[]; beak?: number; plates?: number; club?: number; ears?: { at: Pt; l: number; w: number; a: number; z: number }; hair?: { l: number; mane?: number; ruff?: number; tail?: number };
 }
 /** the names of a body's bones, in order */
-export const bonesOf = (b: Body): string[] => [...b.spine.map((_, i) => 's' + i), 'head', 'jaw', ...['R', 'L'].flatMap(s => ['thigh', 'shin', 'meta', 'toe'].map(q => q + s)), ...(b.fore ? ['R', 'L'].flatMap(s => ['fthigh', 'fshin', 'fmeta', 'ftoe'].map(q => q + s)) : []), ...(b.arm ? ['R', 'L'].flatMap(s => ['arm', 'hand'].map(q => q + s)) : [])];
+export const bonesOf = (b: Body): string[] => b.person ? boneNames(b.spine.length) : [...b.spine.map((_, i) => 's' + i), 'head', 'jaw', ...['R', 'L'].flatMap(s => ['thigh', 'shin', 'meta', 'toe'].map(q => q + s)), ...(b.fore ? ['R', 'L'].flatMap(s => ['fthigh', 'fshin', 'fmeta', 'ftoe'].map(q => q + s)) : []), ...(b.arm ? ['R', 'L'].flatMap(s => ['arm', 'hand'].map(q => q + s)) : [])];
 export const skullAt = (b: Body) => { const e = b.spine[b.spine.length - 1], c = Math.cos(b.pitch), s = Math.sin(b.pitch); return (u: number, v: number, w = 0): V3 => [e[0] + (u * c + v * s) * b.K, e[1] + (-u * s + v * c) * b.K, w * b.K]; };
 
 const legShapes = (g: Leg3, f: string): Shape[] => { const [a, b, c, d, e] = g.r, up = g.at, k = g.mid, n = g.low, q = g.ball, back = f ? 1 : -1, m = (p: V3, r: V3, u: number): V3 => [p[0] + (r[0] - p[0]) * u, p[1] + (r[1] - p[1]) * u, p[2] + (r[2] - p[2]) * u], cf = m(k, n, 0.3), out: Shape[] = [
@@ -47,7 +48,7 @@ function grid(b: Body, q: number) { const H = skullAt(b), hs = [...b.skull.map((
   return { X: walk(Math.min(...big.map(q => q[0] - 0.01), ...(b.bits || []).map(m => m.kind === 'lump' ? H(m.c[0] - m.r[0], m.c[1])[0] - 0.01 : 9), S[0][0] - S[0][4], b.hind.at[0] - b.hind.r[0] * 2.4 - S[b.hip][2], S[0][0] - 0.05, b.hind.low[0] - b.hind.r[3] * 2) - (b.club ?? 0) * 2 - 0.02, front + 0.01, x => Math.min(coarse, near(x, hx[0], hx[1], fine), ...legs.map(g => near(x, Math.min(g.at[0], g.mid[0], g.low[0]) - g.r[0] * 0.8, g.ball[0] + g.toe * 1.3, limb)))), Y: walk(-0.006, top, y => Math.min(coarse, near(y, hy[0], hy[1], fine), near(y, 0, Math.max(...legs.map(g => g.low[1])), limb * 0.9))), Z: walk(0, wide, z => Math.min(coarse * 0.75, near(z, 0, b.K * 0.3, fine * 1.25), limb * 1.15)) }; }
 
 /** a body's whole skin, claws, teeth and eyes too */
-export function build(b: Body, q = 1): Skin { const G = grid(b, q); const names = bonesOf(b), B = (n: string) => Math.max(0, names.indexOf(n)), H = skullAt(b), last = b.spine.length - 1, cp = Math.cos(b.pitch), sp = Math.sin(b.pitch);
+export function build(b: Body, q = 1): Skin { if (b.person) return buildPerson(b, q); const G = grid(b, q); const names = bonesOf(b), B = (n: string) => Math.max(0, names.indexOf(n)), H = skullAt(b), last = b.spine.length - 1, cp = Math.cos(b.pitch), sp = Math.sin(b.pitch);
   const inHead = (s: Lump | Rod): Shape => s.kind === 'lump' ? { ...s, c: H(...s.c), r: [s.r[0] * b.K, s.r[1] * b.K, s.r[2] * b.K], rot: (s.rot || 0) - b.pitch, k: (s.k ?? 0.08) * b.K } : { ...s, a: H(...s.a), b: H(...s.b), ra: s.ra * b.K, rb: s.rb * b.K, k: (s.k ?? 0.08) * b.K };
   const headLoft = (st: [number, number, number, number][], bone: string): Loft => ({ kind: 'loft', box: b.box ?? 2.4, k: 0.012, at: st.map(([u, t, d, w]) => { const m = (t + d) / 2, p = H(u, m); return { p: [p[0], p[1]] as [number, number], up: (t - d) / 2 * b.K, dn: (t - d) / 2 * b.K, w: w * b.K, bones: [[bone, 1]] as [string, number][] }; }) });
   const trunk: Loft = { kind: 'loft', k: 0, at: b.spine.map((n, i) => ({ p: [n[0], n[1]] as [number, number], up: n[2], dn: n[3], w: n[4], bones: [['s' + i, 1]] as [string, number][] })) };
@@ -111,6 +112,6 @@ const EXTRA: Record<string, Extra> = {
   'c-bison': { wide: 0.6, neck: 0.66, gap: 0.52, head: HEAD.bison, horns: [{ at: [0.14, 0.24, 0.26], a: 1.1, out: 0.95, l: 0.42, w: 0.075, bend: -0.55, side: -0.75 }] },
   'c-western-horse': { wide: 0.62, neck: 0.5, gap: 0.5, head: HEAD.horse },
   'arctodus-short-faced-bear': { wide: 0.68, neck: 0.8, gap: 0.56, head: HEAD.bear } };
-const MADE: Record<string, () => Body> = { ...Object.fromEntries([...SHEETS, ...CAST].filter(canStand).map(s => [s.id, () => fromSheet(s)])), ...Object.fromEntries(Object.entries(EXTRA).map(([id, e]) => [id, () => { const s = [...SHEETS, ...CAST].find(q => q.id === id), r = RIGS[id], quills: Quill[] = []; if (s?.wing && r.arm) feathers(s, r.arm, r.spine[r.neck][2], quills); return fromRig(id, r, quills.length ? { ...e, quills } : e); }])), ...Object.fromEntries(Object.entries(BY_HAND).map(([id, b]) => [id, () => b])) }, DONE = new Map<string, Body>();
+const MADE: Record<string, () => Body> = { ...Object.fromEntries([...SHEETS, ...CAST].filter(canStand).map(s => [s.id, () => fromSheet(s)])), ...Object.fromEntries([...SHEETS, ...CAST].filter(isPerson).map(s => [s.id, () => personOf(s)])), ...Object.fromEntries(Object.entries(EXTRA).map(([id, e]) => [id, () => { const s = [...SHEETS, ...CAST].find(q => q.id === id), r = RIGS[id], quills: Quill[] = []; if (s?.wing && r.arm) feathers(s, r.arm, r.spine[r.neck][2], quills); return fromRig(id, r, quills.length ? { ...e, quills } : e); }])), ...Object.fromEntries(Object.entries(BY_HAND).map(([id, b]) => [id, () => b])) }, DONE = new Map<string, Body>();
 /** every animal that has a body in the round; each is worked out the first time it is wanted */
 export const BODIES: Record<string, Body> = new Proxy({} as Record<string, Body>, { get: (_, id) => { const k = String(id); let b = DONE.get(k); if (!b && Object.hasOwn(MADE, k)) DONE.set(k, b = MADE[k]()); return b as Body; }, has: (_, id) => Object.hasOwn(MADE, String(id)), ownKeys: () => Object.keys(MADE), getOwnPropertyDescriptor: (_, id) => Object.hasOwn(MADE, String(id)) ? { enumerable: true, configurable: true } : undefined });
