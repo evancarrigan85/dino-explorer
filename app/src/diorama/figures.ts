@@ -367,6 +367,7 @@ const lerpAt = (pts: number[][], u: number) => { let i = 0; while (i < pts.lengt
 
 // The shadow an animal casts on the ground: its beads dropped to the ground and moved along the light by their height.
 export function shadow(p: Plan, f: Fig) {
+  if (p.form && f.solid && f.swum) { solidShade(f); return; }
   if (p.form === 'millipede') { const c = f.c, Q = crawl(f), S = f.len * f.ppm; c.strokeStyle = 'rgba(14,12,26,.34)'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, S * 0.27); c.beginPath(); Q.forEach(([x, y], i) => { const X = x + f.sun[0] * S * 0.05, Y = y + f.sun[1] * S * 0.05 + 1; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); return; }
   if (p.kind === 'person') { const S = f.len * f.ppm, c = f.c; c.strokeStyle = SHADOW; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, S * 0.17); c.beginPath(); c.moveTo(f.sx, f.sy); c.lineTo(f.sx + f.sun[0] * S * 0.9, f.sy + f.sun[1] * S * 0.9); c.stroke(); return; }
   if (p.kind === 'stand') { if (p.form === 'heap' || p.form === 'coil') return; const S = f.len * f.ppm, c = f.c, l = p.form === 'spindle' ? 0.06 : 0.62, m = Math.hypot(f.sun[0], f.sun[1]) || 1, ux = f.sun[0] / m, uy = f.sun[1] / m, k = Math.min(1.1, m); c.fillStyle = 'rgba(4,10,18,.36)'; c.beginPath(); if (p.form === 'spindle') c.ellipse(f.sx + ux * S * 0.05, f.sy + uy * S * 0.05 + 1, S * 0.5, S * 0.22, -f.h, 0, 6.2832); else c.ellipse(f.sx + ux * S * l * k * 0.6, f.sy + uy * S * l * k * 0.6, S * l * k * 0.62, S * 0.15, Math.atan2(uy, ux), 0, 6.2832); c.fill(); return; }
@@ -559,8 +560,7 @@ function person(f: Fig, load: boolean, child: boolean) { const c = f.c, S = f.le
   ln(skin, 0.06, [[0, 0.8], [0.01, 0.86]]); dot(hair, -0.012, 0.935, 0.086, 1.05); dot(skin, 0.028, 0.905, 0.058, 1.1); dot(mixTo(skin, '#fff0c8', 0.35), 0.035 + SUN[0] * dir * 0.02, 0.92, 0.022);
   if (child) { ln('#8f7a5a', 0.13, [[0.1, 0.7], [0.1, 0.58]]); dot(hair, 0.09, 0.79, 0.062); dot(skin, 0.115, 0.775, 0.042); ln(skin, 0.035, [[0.12, 0.56], [0.15, 0.48]]); } }
 export function figure(p: Plan, f: Fig) {
-  if (p.form === 'millipede') { millipede(p, f); return; }
-  if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
+  if (p.form && !(f.solid && f.swum)) { if (p.form === 'millipede') millipede(p, f); else rooted(p, f); return; }
   if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
   if (f.solid && f.swum === 'air') { solidBody({ ...f, sy: f.sy - (f.alt || 0) * f.ppm * UP }); return; }
   if (f.solid && f.swum === 'snake') { if (f.over) { if (f.loops) solidBody({ ...f, solid: f.loops }); return; } if (f.body) stirred(f); solidBody(f); return; }

@@ -8,9 +8,10 @@ import { timeWords } from './Home';
 import { authors } from './cite';
 import { Beside, besideHasOutline } from './GlobeBeside';
 import { Creature } from './creatures/Creature';
-import { familyOf, familyHref } from './FamilyView';
+import { familyOf, familyHref, GoHome } from './FamilyView';
 
 export interface Paper { key: string; a: string; b?: string; n: number; y: number; t: string; j: string; d: string }
+export interface Home { id: string; name: string; t: number; who: string; side?: boolean }
 export interface Life {
   id: string; n: string; nick?: string; e: string; t: [number, number]; g: string; c: string; d: string; sz: string; hab?: string; l: string; f: string; k?: string; db?: string;
   tx?: string; dis?: string; s: [number, number, string, [number, number, string]?][]; per?: string; hom?: boolean; pn?: number; refs: Paper[];
@@ -19,6 +20,7 @@ export interface Life {
   w?: 'l' | 'f' | 's' | 'a';                                            // where it lived, read from its card (scripts/realm-of.mjs): on land, in or by fresh water, in the sea, in the air
   len?: number; lk?: 'w' | 't' | 's' | 'a' | 'sh'; lq?: string;         // the one size its drawing is laid out by, from the card's own words (scripts/size-of.mjs): metres; what it measures (none: long; w: a wingspan);
                                                                         // how the card hedges it (u up to, o or more, n under, p perhaps)
+  sc?: Home[];                                                          // the living scenes it is in
   r?: [number, number, string, number, number, string];                 // fossils, dig sites, who named it, oldest and youngest rocks (Ma), its genus there
 }
 let LIFE: Promise<Life[]> | null = null;
@@ -123,6 +125,7 @@ export function LifeCard({ x, t, tree, range, rangeKm, onTree, onBranch, onSite,
     {onBack && <button className="lf-back" onClick={onBack}>← {backWord || 'Back'}</button>}
     <h2 className="lf-h2">{!besideHasOutline(x) && <Sil x={x} size={30} className="lf-h2sil" />}{x.n}</h2>{x.nick && <div className="lf-nick">{x.nick}</div>}
     {familyOf(x.id) && <a className="dio-fam" href={familyHref(x.id)}><Creature id={x.id} scene={familyOf(x.id)!.land} label={x.n + ', drawn in code'} /><b>Meet the {familyOf(x.id)!.short} family <span aria-hidden="true">→</span></b></a>}
+    {x.sc && <GoHome h={x.sc[0]} />}
     <Beside key={x.id} x={x} help={help} />
     <p className="lf-kind"><span>{[GROUP[x.g] || x.g, DIET[x.d] || x.d, ...(x.per && !x.hom ? [x.per[0].toUpperCase() + x.per.slice(1)] : [])].map((w, i) => <b key={i}>{w}</b>)}</span></p>
     <p className="lf-lived"><b>{livedWords(x.l)}</b>{here ? ' — alive at this moment.' : ' — not at this moment.'}</p>

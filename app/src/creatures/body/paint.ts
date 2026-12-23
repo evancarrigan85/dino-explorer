@@ -51,6 +51,12 @@ void main(){ if(mode==1){ o=vec4(1); return; } if(mode==2){ o=vec4(0,0,0,1); ret
   else if(k==10){ float a=ns(vec3(r.x*95.,2.,r.z*95.)); c=tone*(.82+.4*a)*mix(1.,.9,big); c=mix(c,belly,smoothstep(.2,.9,-up)*.5); N=normalize(N+.3*(vec3(a,.5,fine)-.5)); shine=.1; }
   else if(k==11){ c=crest*(.8+.35*big); shine=.25; }
   else if(k==5){ c=mix(mark*.8,mark*1.35,ns(vec3(r.x*160.,r.y*30.,r.z*160.))); }
+  // the animals without backbones (spineless.ts): shell and plate, a compound eye, soft skin, a jelly's bell and its frills, a sponge
+  else if(k==12){ float g=info.w; c=mix(tone*.9,tone*1.14,big); if(pat.x<1.5) c=mix(c,mark,smoothstep(.2,.8,.5+.5*sin(s*95.))*back*pat.z*.8); else if(pat.x<2.5) c=mix(c,mark,smoothstep(.42,.78,fb(r*46.+seed))*back*pat.z*.62); else if(pat.x>3.5) c=mix(c,mark,smoothstep(.35,1.,up+(big-.5)*.7)*.55*pat.z); c=mix(c,face,smoothstep(.45,.0,abs(up-.1))*.35); c=mix(c,belly,under*.8); c*=mix(1.,.42,g); c*=.92+.16*fine; N=normalize(N+.10*(vec3(ns(r*130.),fine,ns(r*130.+7.))-.5)); shine=.42; }
+  else if(k==13){ vec2 e=cell(rn*9.); c=iris*mix(.35,1.,smoothstep(.0,.3,e.y-e.x))*(.7+.5*up); shine=.95; ao=.8; }
+  else if(k==14){ c=mix(tone*.92,tone*1.12,big); if(pat.x<1.5) c=mix(c,mark,smoothstep(.3,.8,.5+.5*sin(s*120.))*back*pat.z*.6); c=mix(c,face,(1.-abs(up))*.35); c=mix(c,belly,under*.75); c*=mix(1.,.55,info.w); shine=.5; }
+  else if(k==15||k==16){ float g=info.w, a=k==15?.34+.5*pow(1.-max(0.,dot(N,eyeV)),2.)+.3*g:.62; c=k==15?mix(tone,mark,g*.75):mix(mark,face,big); c*=c; vec3 w=c*(skyC*1.1+sunC*.55*max(0.,dot(N,sun)))+sunC*.5*pow(max(0.,dot(N,normalize(sun+eyeV))),40.); if(water.x>0.) w=mix(w,c*skyC,.15); a=clamp(a,0.,.95); o=vec4(sqrt(w)*a,a); return; }
+  else if(k==17){ vec2 e=cell(r*34.); float b=smoothstep(.02,.3,e.y-e.x), p=smoothstep(.42,.12,e.x); c=mix(tone*1.08,mark,p*.42)*(.8+.35*big); c=mix(mark,c,.62+.38*b); N=normalize(N+.35*p*vec3(fine-.5,-.5,big-.5)); ao*=mix(1.,.6,p); shine=.06; }
   else c=vec3(.86,.79,.62)*(.85+.2*fine), shine=.4;
   c*=c; float d=dot(N,sun), sh=lit(N), L=max(0.,d)*sh, hemi=.5+.5*N.y; vec3 amb=mix(vec3(.30,.25,.19),skyC,hemi)*mix(.38,1.,ao);
   vec3 col=c*(sunC*(L*1.0+.10*max(0.,d+.4)*sh)+amb); vec3 hv=normalize(sun+eyeV); col+=sunC*shine*pow(max(0.,dot(N,hv)),k==1?220.:k==0?14.:40.)*sh*(k==1?1.6:.5);

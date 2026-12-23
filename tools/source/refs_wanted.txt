@@ -95,7 +95,7 @@ hu2005 | Hu | 2005 | Large Mesozoic mammals fed on young dinosaurs | a:Repenomam
 xu2004 | Xu | 2004 | A new troodontid dinosaur from China with avian-like sleeping posture | a:Mei long | 10.1038/nature02898
 ortega2010 | Ortega | 2010 | A bizarre, humped Carcharodontosauria (Theropoda) from the Lower Cretaceous of Spain | a:Concavenator
 lee2014 | Lee | 2014 | Resolving the long-standing enigmas of a giant ornithomimosaur Deinocheirus mirificus | a:Deinocheirus
-sereno2007 | Sereno | 2007 | Structural extremes in a Cretaceous dinosaur | a:Nigersaurus
+sereno2007 | Sereno | 2007 | Structural extremes in a Cretaceous dinosaur | a:Nigersaurus, n:gadoufaoua
 lacovara2014 | Lacovara | 2014 | A gigantic, exceptionally complete titanosaurian sauropod dinosaur from southern Patagonia, Argentina | a:Dreadnoughtus
 carballido2017 | Carballido | 2017 | A new giant titanosaur sheds light on body mass evolution among sauropod dinosaurs | a:Patagotitan, n:patagotitan
 therrien2023 | Therrien | 2023 | Exceptionally preserved stomach contents of a young tyrannosaurid reveal an ontogenetic dietary shift in an iconic extinct predator | a:Gorgosaurus
@@ -1124,7 +1124,7 @@ marx2025 | Marx | 2025 | Skin, scales, and cells in a Jurassic plesiosaur | a:El
 lindgren2025 | Lindgren | 2025 | Adaptations for stealth in the wing-like flippers of a large ichthyosaur | a:Temnodontosaurus | 10.1038/s41586-025-09271-w
 mcgowan1999 | McGowan | 1999 | A reinterpretation of the Upper Triassic ichthyosaur Shonisaurus | a:Shonisaurus | 10.1080/02724634.1999.10011121
 sereno2026 | Sereno | 2026 | Scimitar-crested Spinosaurus species from the Sahara caps stepwise spinosaurid radiation | a:Spinosaurus mirabilis | 10.1126/science.adx5486
-sereno1998 | Sereno | 1998 | A Long-Snouted Predatory Dinosaur from Africa and the Evolution of Spinosaurids | a:Suchomimus | 10.1126/science.282.5392.1298
+sereno1998 | Sereno | 1998 | A Long-Snouted Predatory Dinosaur from Africa and the Evolution of Spinosaurids | a:Suchomimus, n:gadoufaoua | 10.1126/science.282.5392.1298
 charig1986 | Charig | 1986 | Baryonyx, a remarkable new theropod dinosaur | a:Baryonyx | 10.1038/324359a0
 schade2020 | Schade | 2020 | Neuroanatomy of the spinosaurid Irritator challengeri (Dinosauria: Theropoda) indicates potential adaptations for piscivory | a:Irritator | 10.1038/s41598-020-66261-w
 carpenter2004 | Carpenter | 2004 | Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America | a:Ankylosaurus | 10.1139/e04-043
@@ -1255,3 +1255,9 @@ cavin2015 | Cavin | 2015 | Taxonomic Composition and Trophic Structure of the Co
 ramezani2022 | Ramezani | 2022 | Calibrating the zenith of dinosaur diversity in the Campanian of the Western Interior Basin by CA-ID-TIMS U–Pb geochronology | a:Struthiomimus | 10.1038/s41598-022-19896-w
 desojo2020 | Desojo | 2020 | The Late Triassic Ischigualasto Formation at Cerro Las Lajas (La Rioja, Argentina): fossil tetrapods, high-resolution chronostratigraphy, and faunal correlations | n:ischigualasto | 10.1038/s41598-020-67854-1
 sageman2014 | Sageman | 2014 | Integrating 40Ar/39Ar, U-Pb, and astronomical clocks in the Cretaceous Niobrara Formation, Western Interior Basin, USA | n:smokyhill | 10.1130/B30929.1
+sereno2001 | Sereno | 2001 | The Giant Crocodyliform Sarcosuchus from the Cretaceous of Africa | n:gadoufaoua, a:Sarcosuchus
+sereno1999 | Sereno | 1999 | Cretaceous Sauropods from the Sahara and the Uneven Rate of Skeletal Evolution Among Dinosaurs | n:gadoufaoua, a:Nigersaurus
+sereno2008b | Sereno | 2008 | Basal Abelisaurid and Carcharodontosaurid Theropods from the Lower Cretaceous Elrhaz Formation of Niger | n:gadoufaoua
+sereno2009 | Sereno | 2009 | Cretaceous Crocodyliforms from the Sahara | n:gadoufaoua
+bertozzo2017 | Bertozzo | 2017 | The Venice specimen of Ouranosaurus nigeriensis (Dinosauria, Ornithopoda) | n:gadoufaoua, a:Ouranosaurus | 10.7717/peerj.3403
+blanco2014 | Blanco | 2014 | The death roll of giant fossil crocodyliforms allometric and skull strength analysis | n:gadoufaoua, a:Sarcosuchus

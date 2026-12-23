@@ -2,8 +2,40 @@
 // animal or its nearest known relative; every colour is imagined, as it is for nearly every fossil animal. Backs are kept light enough to be seen in dark water.
 import type { Sheet } from './draw';
 import { drawnAs } from './index';
-const F = { plan: 'form', hip: 0.1, skull: 0.2, coat: 'scales' as const, mood: 'calm' as const }, L = { plan: 'swimmer', hip: 0.1, coat: 'scales' as const, head: 'mosa', mood: 'calm' as const }, T = { plan: 'seaturtle', hip: 0.1, coat: 'scales' as const, mood: 'calm' as const }, B = { plan: 'fish', hip: 0.1, skull: 0.2, coat: 'scales' as const, mood: 'calm' as const }, K = { ...B, plan: 'shark', teeth: true };
+const F = { plan: 'form', hip: 0.1, skull: 0.2, coat: 'scales' as const, mood: 'calm' as const }, L = { plan: 'swimmer', hip: 0.1, coat: 'scales' as const, head: 'mosa', mood: 'calm' as const }, T = { plan: 'seaturtle', hip: 0.1, coat: 'scales' as const, mood: 'calm' as const }, B = { plan: 'fish', hip: 0.1, skull: 0.2, coat: 'scales' as const, mood: 'calm' as const }, K = { ...B, plan: 'shark', teeth: true }, I = { plan: 'spineless', hip: 0.1, skull: 0.2, coat: 'scales' as const, mood: 'calm' as const };
 const ALL: Record<string, Omit<Sheet, 'id'>> = {
+  // the animals without backbones (body/spineless.ts): the Burgess sea first
+  Anomalocaris: { ...I, head: 'anomalocaris', len: 0.4, tone: '#b8603a', belly: '#efcfa6', mark: '#5a2418', face: '#e2945a', pattern: 'cape', eye: '#3a3f52' },
+  Opabinia: { ...I, head: 'opabinia', len: 0.06, tone: '#a68e55', belly: '#ebdfb8', mark: '#4c5a3a', face: '#c9b777', pattern: 'bands', eye: '#33405c' },
+  Marrella: { ...I, head: 'marrella', len: 0.02, tone: '#8f78b4', belly: '#dcd0ea', mark: '#3f3466', face: '#b99fd0', pattern: 'cape', eye: '#2b2440' },
+  Hallucigenia: { ...I, head: 'hallucigenia', len: 0.025, tone: '#c0a87c', belly: '#efe3c2', mark: '#6c5240', face: '#d8c298', plate: '#5e564c', pattern: 'bands', eye: '#17151a' },
+  Wiwaxia: { ...I, head: 'wiwaxia', len: 0.04, tone: '#7f9f9c', belly: '#d2dccf', mark: '#2f4a55', face: '#b3bf9c', pattern: 'spots', eye: '#17151a' },
+  Pikaia: { ...I, head: 'pikaia', len: 0.04, tone: '#cdb7a4', belly: '#f2e6d6', mark: '#8a6a62', face: '#dcc4b4', pattern: 'plain', eye: '#17151a' },
+  Ottoia: { ...I, head: 'ottoia', len: 0.08, tone: '#bd7560', belly: '#e9bea4', mark: '#71382e', face: '#d08f78', pattern: 'plain', eye: '#17151a' },
+  Olenoides: { ...I, head: 'olenoides', len: 0.07, tone: '#84735c', belly: '#cbb896', mark: '#35332f', face: '#a78f6a', pattern: 'spots', eye: '#252a33' },
+  Waptia: { ...I, head: 'shrimp', crest: 'fork', len: 0.07, tone: '#cf9266', belly: '#f3dcc0', mark: '#7a4030', face: '#e2b48c', pattern: 'spots', eye: '#22283a' },
+  Vauxia: { ...I, head: 'vauxia', len: 0.08, tone: '#cba463', belly: '#e8d3a0', mark: '#6b4a26', face: '#dcbd80', pattern: 'plain', eye: '#17151a' },
+  // the fronds of Mistaken Point
+  Fractofusus: { ...I, head: 'spindle', len: 0.09, tone: '#ad8c64', belly: '#cdb488', mark: '#4e3a2e', face: '#c4a274', pattern: 'plain', eye: '#17151a' },
+  'Charniodiscus procerus': { ...I, head: 'leaf', len: 0.08, tone: '#a47f84', belly: '#dcc4ba', mark: '#54404a', face: '#caaca2', pattern: 'plain', eye: '#17151a' },
+  'Charniodiscus spinosus': { ...I, head: 'leaf', len: 0.04, tone: '#97a68c', belly: '#ccd6bc', mark: '#3e4c44', face: '#b0bc9e', pattern: 'plain', eye: '#17151a' },
+  Beothukis: { ...I, head: 'leaf', crest: 'paddle', len: 0.08, tone: '#ab936a', belly: '#dccaa0', mark: '#4e4030', face: '#c4ac80', pattern: 'plain', eye: '#17151a' },
+  Bradgatia: { ...I, head: 'bush', len: 0.065, tone: '#ac7260', belly: '#e0bca6', mark: '#5c3836', face: '#cc9f88', pattern: 'plain', eye: '#17151a' },
+  Primocandelabrum: { ...I, head: 'mop', len: 0.03, tone: '#a4ae94', belly: '#d4dac0', mark: '#46524a', face: '#bcc4a8', pattern: 'plain', eye: '#17151a' },
+  Plumeropriscum: { ...I, head: 'mop', len: 0.035, tone: '#bc9f98', belly: '#e4cdc4', mark: '#5a4448', face: '#d0b4aa', pattern: 'plain', eye: '#17151a' },
+  Thectardis: { ...I, head: 'cone', len: 0.08, tone: '#a79f8e', belly: '#d4ccb8', mark: '#48423e', face: '#bcb4a0', pattern: 'plain', eye: '#17151a' },
+  // the shrimp-shaped ones of the Gogo reef
+  Montecaris: { ...I, head: 'shrimp', len: 0.24, tone: '#c07c5e', belly: '#f0d6c0', mark: '#6a3228', face: '#dca07c', pattern: 'bands', eye: '#1c2230' },
+  Schugurocaris: { ...I, head: 'shrimp', len: 0.2, tone: '#ab966f', belly: '#ece0c0', mark: '#4f4a34', face: '#c8b68c', pattern: 'spots', eye: '#1c2230' },
+  // the coal swamp of Joggins
+  Arthropleura: { ...I, head: 'arthropleura', len: 1.5, tone: '#7d5236', belly: '#c09a68', mark: '#2c1c18', face: '#c98a4a', pattern: 'cape', eye: '#17151a' },
+  Xyloiulus: { ...I, head: 'millipede', len: 0.05, tone: '#874832', belly: '#bf8b64', mark: '#33201c', face: '#a8663e', pattern: 'plain', eye: '#17151a' },
+  'a horseshoe crab': { ...I, head: 'horseshoe', len: 0.03, tone: '#8a7850', belly: '#c9b88c', mark: '#403a2a', face: '#a89568', pattern: 'spots', eye: '#17151a' },
+  Dendropupa: { ...I, head: 'snail', len: 0.008, tone: '#c9b288', belly: '#e9dcb8', mark: '#7a6240', face: '#d8c49c', pattern: 'plain', eye: '#17151a' },
+  // the lagoon of Solnhofen
+  Mesolimulus: { ...I, head: 'horseshoe', len: 0.13, tone: '#94804f', belly: '#d0be8c', mark: '#4c432c', face: '#b09c66', pattern: 'spots', eye: '#17151a' },
+  Subplanites: { ...I, head: 'ammonite', len: 0.12, tone: '#d3b588', belly: '#efdfbe', mark: '#7d5636', face: '#e6d0a6', pattern: 'plain', eye: '#17151a' },
+  Rhizostomites: { ...I, head: 'jelly', len: 0.3, tone: '#dfeaf2', belly: '#f4f8fa', mark: '#9a8fc4', face: '#d8c4e4', pattern: 'plain', eye: '#17151a' },
   // the Kansas sea
   Tylosaurus: { ...L, len: 12, head: 'ram', girth: 0.06, skull: 0.135, deep: 0.31, body: 0.32, tail: 0.49, neck: 0.05, fluke: 'mosasaur', fin: 0.12, flipper: 0.12, flipW: 0.046, tone: '#6d7763', belly: '#d9d6c8', mark: '#252d33', pattern: 'dapple', teeth: true, eye: '#e8d060' },
   'Newborn Clidastes': { ...L, len: 0.66, girth: 0.056, skull: 0.15, deep: 0.36, body: 0.3, tail: 0.5, neck: 0.05, fluke: 'mosasaur', fin: 0.11, flipper: 0.11, flipW: 0.044, tone: '#7f9a86', belly: '#ecebd0', mark: '#3e5a4c', pattern: 'spots', teeth: true, eye: '#f2c04a', eyeR: 0.07 },

@@ -299,15 +299,19 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     console.log('content: recorded history, ' + empires.length + ' empires and kingdoms (' + (empires.length - nop.length) + ' with verified papers; not yet: ' + nop.join(', ') + '), ' + cities.length + ' great cities, '
       + beliefs.length + ' beliefs (' + none(beliefs) + ' without a paper yet), ' + routes.length + ' trade routes (' + none(routes) + '), ' + works.length + ' great works (' + none(works) + ')');
   }
+  // the scenes an animal is in, by its own name or by its kind's (“Mosasaurus” is at home where Mosasaurus beaugei is): its card goes straight there
+  const DIO = path.join(ROOT, 'content', 'dioramas'), dio = fs.readdirSync(DIO).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(DIO, f), 'utf8')));
+  const atHome = (...names) => { const N = names.filter(Boolean).flatMap(n => [n.replace(/ \(.*$/, ''), (n.match(/\(([A-Z][a-z]{4,}(?: [a-z]{4,})?)\)/) || [])[1]]).filter(Boolean), is = c => N.some(n => c.name.toLowerCase() === n.toLowerCase() || (/^[A-Z][a-z]{4,}$/.test(n) && c.name.startsWith(n + ' ') && !/[(]/.test(c.name))); return dio.filter(d => d.cast.some(is)).map(d => ({ id: d.id, name: d.name, t: d.t, side: !!d.side, who: d.cast.find(is).name })); };
+  for (const x of life) { const h = atHome(x.n); if (h.length) x.sc = h; }
   const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
   // the creature library's families (content/families, docs/briefs/creatures.md): who stands beside whom, one true thing about each and how it is
   // known. Each member is an animal of this atlas; each fact says how sure it is and names a verified paper; its scenes are the ones it is in.
-  { const dir = path.join(ROOT, 'content', 'families'), order = ['tyrannosaurs', 'snakes', 'sea-reptiles', 'spinosaurs', 'horned', 'ankylosaurs', 'raptors', 'sauropods', 'giant-mammals', 'oviraptors'], bad = [], D = path.join(ROOT, 'content', 'dioramas'), dio = fs.readdirSync(D).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8')));
+  { const dir = path.join(ROOT, 'content', 'families'), order = ['tyrannosaurs', 'snakes', 'sea-reptiles', 'spinosaurs', 'horned', 'ankylosaurs', 'raptors', 'sauropods', 'giant-mammals', 'oviraptors'], bad = [];
     const fams = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
     for (const F of fams) for (const m of F.members) { const x = m.own ? { id: m.id, n: m.name, t: m.own.t, sz: m.own.sz, s: [[0, 0, m.own.at]] } : life.find(l => l.id === m.id);   // (own: one the atlas has no card for yet, with its age, size and place here)
       if (!x) { bad.push(F.id + ': no animal ' + m.id); continue; }
       for (const h of m.how) { if (!['documented', 'inferred', 'imagined'].includes(h.status)) bad.push(m.id + ': how sure? ' + h.says); for (const k of h.refs) if (!refs[k]) bad.push(m.id + ': unverified paper ' + k); h.refs = h.refs.filter(k => refs[k]).map(k => ({ a: refs[k].authors[0].replace(/^[A-Z]{3,}$/, n => n[0] + n.slice(1).toLowerCase()), y: refs[k].year, t: refs[k].title, d: refs[k].doi })); }
-      Object.assign(m, { t: x.t, sz: x.sz, at: x.s && x.s[0] ? x.s[0][2].split(' — ')[0] : '', scenes: dio.filter(d => d.cast.some(c => c.name === m.name || c.name === x.n)).map(d => ({ id: d.id, name: d.name, t: d.t, who: d.cast.find(c => c.name === m.name || c.name === x.n).name })) }); }
+      Object.assign(m, { t: x.t, sz: x.sz, at: x.s && x.s[0] ? x.s[0][2].split(' — ')[0] : '', scenes: atHome(m.name, x.n) }); }
     if (bad.length) { console.error('PROBLEMS: families: ' + bad.join('; ')); process.exit(1); }
     fs.writeFileSync(path.join(OUT, 'families.json'), JSON.stringify(fams)); console.log('content: families, ' + fams.map(f => f.id + ' ' + f.members.length).join(', ')); }
   // the family trees (data_trees.js, as on the atlas page's Life tab): each a nest of branches, each with the new feature it added; an animal hangs on

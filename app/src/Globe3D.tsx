@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { GlobeControls } from './globeControls';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
+import { Speed } from './Speed';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
 import { TimeScrub, TRUTH_KEY, playPace, playStep } from './TimeScrub';
 import { howParas, Q, HOW_TITLE, type HowId } from './GlobeHow';
@@ -1223,7 +1224,7 @@ export function Globe3D() {
     // (the open card's own mark is drawn and named whatever the Earth's size: a great work, a trade route, an empire, a painted place)
     api.current?.chosen(!pick ? '' : 'work' in pick ? 'work:' + pick.work.name : 'route' in pick ? 'route:' + pick.route.name : 'empire' in pick ? 'empire:' + pick.empire.name : ''); }, [pick]);   // (a belief's card draws where it travelled)
   useEffect(() => { if (!info) api.current?.untap(); }, [info]);   // (the tapped ground's mark goes with its card)
-  const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number }>({ on: false, t: 0, last: 0 });
+  const [playing, setPlaying] = useState(false), playRef = useRef<{ on: boolean; t: number; last: number; rate?: number }>({ on: false, t: 0, last: 0 }), [rate, setRate] = useState(1);
   const setTRef = useRef(setT); setTRef.current = setT;
   useEffect(() => { document.title = 'Before Us — the living globe'; }, []);
   // a device that cannot draw it (no WebGL 2) is told so, and offered the views that need less (the front door opens here)
@@ -2089,7 +2090,7 @@ export function Globe3D() {
     };
     const play = (now: number) => {
       const P = playRef.current; if (!live || !P.on) return;
-      const dt = Math.min(0.1, (now - P.last) / 1000); P.last = now; P.t = P.t < 0.0012 ? Math.max(0, P.t - dt * 0.0006) : P.t - dt * playPace(P.t);
+      const dt = Math.min(0.1, (now - P.last) / 1000) * (P.rate ?? 1); P.last = now; P.t = P.t < 0.0012 ? Math.max(0, P.t - dt * 0.0006) : P.t - dt * playPace(P.t);
       if (!busy) { const tt = P.t > 540 ? Math.round(P.t / 2) * 2 : P.t > 80 ? Math.round(P.t) : playStep(P.t); if (cur && Math.abs(cur.t - tt) > 1e-6) { setTRef.current(tt); show(tt, true); } }
       if (P.t <= 0) { P.on = false; setPlaying(false); show(0); return; }
       requestAnimationFrame(play);
@@ -2712,7 +2713,7 @@ export function Globe3D() {
     {/* a first visit's words, above the time panel: what this is, and what to try first; gone at the first touch, key or wheel */}
     <div className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span><span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></div>
     {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it from {over.side ? 'the side' : 'above'} →</b></a>}
-    <nav className="g3-time">
+    <nav className="g3-time">{playing && <Speed rate={rate} rates={[0.25, 0.5, 1, 2, 4]} real="Usual speed" onRate={r => { playRef.current.rate = r; setRate(r); }} />}
       <SceneRow t={t} onGo={id => { const P = PLACES.find(q => q.id === id); if (!P) return false; sceneRef.current(P); return true; }} />
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}

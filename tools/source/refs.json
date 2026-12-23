@@ -1609,12 +1609,13 @@
 "Witmer",
 "et al."
 ],
-"targets": [
-"a:Nigersaurus"
-],
-"title_expected": "Structural extremes in a Cretaceous dinosaur",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Nigersaurus",
+"n:gadoufaoua"
+],
+"first": "",
+"title_expected": "Structural extremes in a Cretaceous dinosaur"
 },
 "lacovara2014": {
 "doi": "10.1038/srep06196",
@@ -18962,7 +18963,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Suchomimus"
+"a:Suchomimus",
+"n:gadoufaoua"
 ],
 "first": "",
 "title_expected": "A Long-Snouted Predatory Dinosaur from Africa and the Evolution of Spinosaurids"
@@ -21218,5 +21220,111 @@
 ],
 "first": "",
 "title_expected": "Integrating 40Ar/39Ar, U-Pb, and astronomical clocks in the Cretaceous Niobrara Formation, Western Interior Basin, USA"
+},
+"sereno2001": {
+"doi": "10.1126/science.1066521",
+"title": "The Giant Crocodyliform Sarcosuchus from the Cretaceous of Africa",
+"journal": "Science",
+"year": 2001,
+"authors": [
+"Sereno",
+"Larsson",
+"Sidor",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:gadoufaoua",
+"a:Sarcosuchus"
+],
+"first": "",
+"title_expected": "The Giant Crocodyliform Sarcosuchus from the Cretaceous of Africa"
+},
+"sereno1999": {
+"doi": "10.1126/science.286.5443.1342",
+"title": "Cretaceous Sauropods from the Sahara and the Uneven Rate of Skeletal Evolution Among Dinosaurs",
+"journal": "Science",
+"year": 1999,
+"authors": [
+"Sereno",
+"Beck",
+"Dutheil",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:gadoufaoua",
+"a:Nigersaurus"
+],
+"first": "",
+"title_expected": "Cretaceous Sauropods from the Sahara and the Uneven Rate of Skeletal Evolution Among Dinosaurs"
+},
+"sereno2008b": {
+"doi": "10.4202/app.2008.0102",
+"title": "Basal Abelisaurid and Carcharodontosaurid Theropods from the Lower Cretaceous Elrhaz Formation of Niger",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2008,
+"authors": [
+"Sereno",
+"Brusatte"
+],
+"type": "journal-article",
+"targets": [
+"n:gadoufaoua"
+],
+"first": "",
+"title_expected": "Basal Abelisaurid and Carcharodontosaurid Theropods from the Lower Cretaceous Elrhaz Formation of Niger"
+},
+"sereno2009": {
+"doi": "10.3897/zookeys.28.325",
+"title": "Cretaceous Crocodyliforms from the Sahara",
+"journal": "ZooKeys",
+"year": 2009,
+"authors": [
+"Sereno",
+"Larsson"
+],
+"type": "journal-article",
+"targets": [
+"n:gadoufaoua"
+],
+"first": "",
+"title_expected": "Cretaceous Crocodyliforms from the Sahara"
+},
+"blanco2014": {
+"doi": "10.1080/08912963.2014.893300",
+"title": "The ‘death roll’ of giant fossil crocodyliforms (Crocodylomorpha: Neosuchia): allometric and skull strength analysis",
+"journal": "Historical Biology",
+"year": 2015,
+"authors": [
+"Blanco",
+"Jones",
+"Villamil"
+],
+"type": "journal-article",
+"targets": [
+"n:gadoufaoua",
+"a:Sarcosuchus"
+],
+"first": "",
+"title_expected": "The death roll of giant fossil crocodyliforms allometric and skull strength analysis"
+},
+"bertozzo2017": {
+"doi": "10.7717/peerj.3403",
+"title": "The Venice specimen of Ouranosaurus nigeriensis (Dinosauria, Ornithopoda)",
+"journal": "PeerJ",
+"year": 2017,
+"authors": [
+"Bertozzo",
+"Dalla Vecchia",
+"Fabbri"
+],
+"type": "journal-article",
+"targets": [
+"n:gadoufaoua",
+"a:Ouranosaurus"
+],
+"first": "",
+"title_expected": "The Venice specimen of Ouranosaurus nigeriensis (Dinosauria, Ornithopoda)"
 }
 }
