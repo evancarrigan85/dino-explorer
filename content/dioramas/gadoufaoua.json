@@ -1,7 +1,7 @@
 {
  "id": "gadoufaoua",
  "site": "gadoufaoua",
- "name": "The river in the Sahara",
+ "name": "The green Sahara",
  "where": "Gadoufaoua, Niger",
  "when": "about 112 million years ago",
  "t": 112,
@@ -14,7 +14,7 @@
  },
  "open": {
   "x": 2.4,
-  "y": 1.6,
+  "y": 0.6,
   "across_m": 26,
   "wide_m": 17
  },
@@ -165,10 +165,10 @@
     ]
    ],
    "earth": [
-    "#c08c5a",
-    "#9a6440",
-    "#623b2a",
-    "#6e5a40"
+    "#d3b27a",
+    "#b08a58",
+    "#7c5c3c",
+    "#7d6a48"
    ],
    "green": [
     "#2c4a30",
@@ -188,10 +188,10 @@
    ],
    "plants": [
     [
-     "stump",
-     -7.2,
-     3.3,
-     3.4
+     "log",
+     -7.4,
+     3.6,
+     2.6
     ],
     [
      "treefern",
@@ -364,9 +364,14 @@
    ],
    "sunk": [
     [
-     11.5,
-     -6.4,
-     2.6
+     -12.5,
+     6.2,
+     2.5
+    ],
+    [
+     17,
+     -5,
+     1.7
     ],
     [
      -24,
@@ -419,7 +424,7 @@
  "acts": [
   {
    "at": 0,
-   "say": "Morning. Suchomimus has come down for a drink.",
+   "say": "Morning, when the Sahara was green. Suchomimus is at the river.",
    "sun": 0.95,
    "wind": 0.25,
    "from": "fisher"
@@ -440,7 +445,7 @@
   },
   {
    "at": 44,
-   "say": "Something long is moving under them.",
+   "say": "Something long is coming, under the water.",
    "sun": 0.85,
    "wind": 0.15,
    "cloud": 0.3,
@@ -527,8 +532,8 @@
   {
    "id": "bank",
    "from": "the-bank",
-   "says": "The river bank: sand and red-brown mud.",
-   "look": "red-brown earth"
+   "says": "The river bank: sand and brown mud.",
+   "look": "pale sand and mud"
   },
   {
    "id": "face",
@@ -594,27 +599,27 @@
      ],
      [
       53,
-      -5.2,
+      -7,
       -4.8
      ],
      [
       56.6,
-      -4,
+      -6.2,
       -3.4
      ],
      [
       58.5,
-      -1.2,
-      0.5
+      -3.9,
+      0.75
      ],
      [
-      60,
-      1.4,
-      -0.5
+      60.1,
+      -1.4,
+      -0.4
      ],
      [
-      62.5,
-      4.4,
+      62.7,
+      2.6,
       -3.4
      ],
      [
@@ -716,13 +721,15 @@
       35,
       3.6,
       2.1,
-      "drink"
+      "drink",
+      0
      ],
      [
       58.2,
       3.6,
       2.1,
-      "start"
+      "start",
+      0
      ],
      [
       59.0,
@@ -794,13 +801,15 @@
       36.2,
       9.6,
       2.4,
-      "drink"
+      "drink",
+      -0.35
      ],
      [
       58.32,
       9.6,
       2.4,
-      "start"
+      "start",
+      -0.35
      ],
      [
       59.17,
@@ -872,13 +881,15 @@
       37.4,
       15.4,
       3.6,
-      "drink"
+      "look",
+      0.3
      ],
      [
       58.44,
       15.4,
       3.6,
-      "start"
+      "start",
+      0.3
      ],
      [
       59.34,
@@ -950,13 +961,15 @@
       38.5,
       8.4,
       8.2,
-      "look"
+      "look",
+      0.5
      ],
      [
       58.55,
       8.4,
       8.2,
-      "start"
+      "start",
+      0.5
      ],
      [
       59.49,
@@ -1028,13 +1041,15 @@
       35.8,
       6.7,
       2.4,
-      "drink"
+      "drink",
+      2.6
      ],
      [
       58.28,
       6.7,
       2.4,
-      "start"
+      "start",
+      2.6
      ],
      [
       59.11,
@@ -1106,13 +1121,15 @@
       36.8,
       12.6,
       3.2,
-      "drink"
+      "drink",
+      -0.2
      ],
      [
       58.38,
       12.6,
       3.2,
-      "start"
+      "start",
+      -0.2
      ],
      [
       59.25,
@@ -1184,13 +1201,15 @@
       38.2,
       18.5,
       8.4,
-      "graze"
+      "graze",
+      0.4
      ],
      [
       58.52,
       18.5,
       8.4,
-      "start"
+      "start",
+      0.4
      ],
      [
       59.45,
@@ -1634,12 +1653,15 @@
       2,
       2.5,
       2.8,
-      "look"
+      "look",
+      0.5
      ],
      [
       9,
       2.5,
-      2.8
+      2.8,
+      "stand",
+      0.5
      ],
      [
       17,
@@ -1735,10 +1757,11 @@
       174,
       3.6,
       2.2,
-      "look"
+      "look",
+      0.5
      ],
      [
-      178,
+      177,
       3.6,
       2.2
      ]
@@ -2160,7 +2183,7 @@
    "from": "no-names"
   },
   {
-   "name": "A small river shark",
+   "name": "A river shark",
    "len_m": 1,
    "n": 2,
    "zone": "water",
@@ -2327,15 +2350,15 @@
     "homes": [
      [
       2,
-      16.5
+      12.6
      ],
      [
       -16,
-      18
+      14
      ],
      [
       24,
-      17
+      13
      ]
     ],
     "half": [

@@ -62,7 +62,7 @@ const ALL: Record<string, Omit<Sheet, 'id'>> = {
   // the river of Gadoufaoua
   Sarcosuchus: { ...F, head: 'croc', len: 9.3, tone: '#6f7046', belly: '#d9cc98', mark: '#33371f', face: '#8a8450', pattern: 'bands', teeth: true, eye: '#e8b83c' },
   'A river turtle': { ...T, len: 0.5, skull: 0.2, body: 0.36, shell: 0.12, flipper: 0.21, tone: '#8f8450', belly: '#e6d8a4', mark: '#4c4426', eye: '#e8c468', eyeR: 0.018 },
-  'A small river shark': { plan: 'shark', hip: 0.1, coat: 'scales', mood: 'calm', len: 1, skull: 0.2, girth: 0.09, tail: 0.44, fin: 0.13, dorsal: 0.1, flipper: 0.16, tone: '#a08a5e', belly: '#ece0bc', mark: '#54452c', pattern: 'spots', eye: '#1c1a18', eyeR: 0.014 },
+  'A river shark': { plan: 'shark', hip: 0.1, coat: 'scales', mood: 'calm', len: 1, skull: 0.2, girth: 0.09, tail: 0.44, fin: 0.13, dorsal: 0.1, flipper: 0.16, tone: '#a08a5e', belly: '#ece0bc', mark: '#54452c', pattern: 'spots', eye: '#1c1a18', eyeR: 0.014 },
   'A big river fish': { ...F, head: 'gar', len: 1.4, tone: '#9a8d58', belly: '#eee0b4', mark: '#4a4a2c', pattern: 'spots', teeth: true, eye: '#e6c860' },
   'River fish': { ...B, len: 0.35, skull: 0.22, girth: 0.11, tail: 0.44, fin: 0.13, dorsal: 0.09, flipper: 0.11, tone: '#a9a878', belly: '#f6efcf', mark: '#5a6440', pattern: 'plain', eye: '#e8ecdc', eyeR: 0.028 },
   Elosuchus: { ...F, head: 'thincroc', len: 7.7, tone: '#807a56', belly: '#d8cda2', mark: '#4c4830', pattern: 'bands', teeth: true, eye: '#e0c050' },

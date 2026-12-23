@@ -1,7 +1,7 @@
 {
  "id": "gadoufaoua",
  "site": "gadoufaoua",
- "title": "The river in the Sahara",
+ "title": "The green Sahara",
  "current_as_of": "2026-12-23",
  "summary": "A river plain in what is now the Ténéré Desert of Niger, about 112 million years ago: Ouranosaurus, Nigersaurus and Suchomimus on the banks, Sarcosuchus and smaller crocodile relatives in and near the water. Two of the papers were read in full (Sereno and Brusatte 2008; Sereno and Larsson 2009); the others as abstracts or summaries.",
  "layers": {
@@ -74,13 +74,13 @@
    },
    {
     "id": "the-bank",
-    "says": "A bank of sand and red-brown mud, with roots hanging out of it.",
+    "says": "A low bank of sand and brown mud, with wet mud along the water.",
     "status": "inferred",
     "why": "Rivers cut banks like this today. This one is imagined, made to fit the sand the rock is made of.",
     "refs": [
      "sereno2008b"
     ],
-    "look": "red-brown earth, a cut edge, roots"
+    "look": "pale sand, brown wet mud, footprints"
    },
    {
     "id": "the-plants",
@@ -144,9 +144,10 @@
     "id": "super-croc",
     "says": "Sarcosuchus grew about as long as a bus.",
     "status": "inferred",
-    "why": "Its skull alone is about as long as a tall person. The first study said 11 to 12 metres. Newer sums, from the width of the head, say about 9 to 9 and a half.",
+    "why": "The first study said 11 to 12 metres. Newer sums, from the width of the head, say about 9 to 9 and a half.",
     "refs": [
-     "sereno2001"
+     "sereno2001",
+     "obrien2019"
     ],
     "together": "same-formation"
    },
@@ -154,10 +155,9 @@
     "id": "croc-hunt",
     "says": "Sarcosuchus bursts out at a dinosaur, and misses.",
     "status": "imagined",
-    "why": "It was big enough, and crocodiles today hunt this way. No fossil shows it. One study found its skull too weak to spin with a big animal in its jaws, so it may have eaten mostly fish and smaller animals.",
+    "why": "The scientists who studied its jaws think it could eat big animals, dinosaurs too, and crocodiles today hunt this way. No fossil shows it.",
     "refs": [
-     "sereno2001",
-     "blanco2014"
+     "sereno2001"
     ],
     "together": "same-formation"
    },

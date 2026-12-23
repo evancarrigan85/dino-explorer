@@ -6,6 +6,8 @@ This is the reference for every living scene (`app/`), painting (`tools/paint.py
 
 **One exception, the seas (Evan, 22 Dec 2026: sea scenes “with a cutaway angle”).** A sea may be cut away and seen from the side: sky, waterline, water going dark, the sand and the older beds under it. Same hand: short strokes, inked animals, one low sun. What is farther off is smaller and bluer. The page says “Side view”. First one: `khouribga`; second: `pisco`, where the floor is mud, cut open to show how a whale is kept. Birds in a sea scene are seen from the side too. A sea scene never gives a depth in metres unless a paper does.
 
+**And some rivers (Evan, 23 Dec 2026: “A mix of this perspective and the angled one for different scenes”).** Where the story is at a water’s edge, the river may be cut open the same way, with its bank, its animals and the country behind it standing up in the distance. Scenes about herds on open ground stay angled from above. The picture Evan sent shows the viewpoint only; nothing in it is copied.
+
 ## Before Us, and its style: Deep-Time History Painting (Evan, 25 Nov)
 
 **The atlas is the reconstruction; the painting is how a reader experiences it.** Paint the ancient world as a place

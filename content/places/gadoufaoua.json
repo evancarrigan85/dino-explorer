@@ -15,7 +15,7 @@
  "rock": "River sand, turned to stone, with slanting lines in it where the water once dropped its sand. Desert dunes now creep over it.",
  "plants": "The papers read tell of bones and rocks, not plants. The trees, ferns and horsetails drawn are kinds that grew in other places at about this time.",
  "know": "Whole skeletons lie here. That is how we know Nigersaurus had a mouth as wide and straight as a broom, and Ouranosaurus had a tall sail or hump.",
- "debate": "Did Sarcosuchus eat dinosaurs? It was big enough. One study says its skull was too weak to spin in the water with a big animal, as crocodiles do today.",
+ "debate": "Did Sarcosuchus eat dinosaurs? The scientists who studied its jaws think it ate big animals of many kinds, fish and dinosaurs too. No meal has been found to prove it.",
  "cast": [
   {
    "name": "Sarcosuchus",
@@ -30,8 +30,8 @@
    },
    "basis": {
     "k": "paper",
-    "ref": "sereno2001",
-    "text": "the first study said about 11 to 12 m; newer sums from the width of its head give about 9 to 9.5 m, the figure this atlas uses"
+    "ref": "obrien2019",
+    "text": "sums from the width of its head give about 9 to 9.5 m; the first study, in 2001, said 11 to 12 m"
    },
    "note": "a giant crocodile relative with a broad, knobbed snout",
    "outline": "Sarcosuchus"
@@ -47,9 +47,8 @@
     "b": 8
    },
    "basis": {
-    "k": "paper",
-    "ref": "bertozzo2017",
-    "text": "two skeletons are well known, about 7 to 8 m long"
+    "k": "relatives",
+    "text": "figures from about 6.5 to more than 8 m are given for its two best skeletons; the length drawn is a middle one"
    },
    "note": "a plant-eater with tall spines along its back",
    "outline": "Ouranosaurus"
@@ -66,7 +65,7 @@
    "basis": {
     "k": "paper",
     "ref": "sereno2007",
-    "text": "about 9 m long, small for its kind"
+    "text": "a skeleton put together from several animals is 9 m long"
    },
    "note": "a long-necked plant-eater with a wide, straight mouth",
    "outline": "Nigersaurus"
@@ -82,9 +81,8 @@
     "b": 11
    },
    "basis": {
-    "k": "paper",
-    "ref": "sereno1998",
-    "text": "about 11 m for the first skeleton, which was not fully grown; other sums give a little less"
+    "k": "relatives",
+    "text": "figures from about 9.5 to 11 m are given for the one good skeleton; the length drawn is a middle one"
    },
    "note": "a big hunter with a long, narrow snout",
    "outline": "Suchomimus"
@@ -92,7 +90,7 @@
   {
    "name": "Araripesuchus wegeneri",
    "zone": "bank",
-   "lives_why": "Several were found close together in one block, so a few are drawn.",
+   "lives_why": "Four were found together in one block of stone, so a few are drawn.",
    "len": 0.81,
    "sz": {
     "k": "about",
@@ -138,7 +136,7 @@
    "note": "a turtle of the river"
   },
   {
-   "name": "A small river shark",
+   "name": "A river shark",
    "zone": "water",
    "depth": "low",
    "lives_why": "One kind is named in the list of animals from here.",

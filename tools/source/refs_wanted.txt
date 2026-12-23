@@ -1261,3 +1261,4 @@ sereno2008b | Sereno | 2008 | Basal Abelisaurid and Carcharodontosaurid Theropod
 sereno2009 | Sereno | 2009 | Cretaceous Crocodyliforms from the Sahara | n:gadoufaoua
 bertozzo2017 | Bertozzo | 2017 | The Venice specimen of Ouranosaurus nigeriensis (Dinosauria, Ornithopoda) | n:gadoufaoua, a:Ouranosaurus | 10.7717/peerj.3403
 blanco2014 | Blanco | 2014 | The death roll of giant fossil crocodyliforms allometric and skull strength analysis | n:gadoufaoua, a:Sarcosuchus
+obrien2019 | O’Brien | 2019 | Crocodylian Head Width Allometry and Phylogenetic Prediction of Body Size in Extinct Crocodyliforms | n:gadoufaoua, a:Sarcosuchus
