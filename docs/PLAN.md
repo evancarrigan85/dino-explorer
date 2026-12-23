@@ -1,15 +1,15 @@
-# Plan, 22 December 2026
+# Plan, 23 December 2026
 
 One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 
-**Live:** `main`, released from `claude/studio-5-6` on 22 Dec with Evan’s word (“I want the live update so that it’s posted to the site”): twenty scenes, then the creature library. **Building:** the same branch.
+**Live:** `main` at b980b93, released 23 Dec with Evan’s word (“Make all the screen updates live on the site max effort”): 22 living scenes, the creature library, be an animal, carcasses, reactions, the slower time bar near today, and the paper corrections. **Building:** `claude/studio-5-6`.
 
 ## Now
-`docs/briefs/lead.md`. Moves 0 and 1 are live, and most of move 3: twenty living scenes and the creature library (71 animals in ten families, all walking, two taps from the first screen).
+`docs/briefs/lead.md`. Moves 0 and 1 are live, and most of move 3.
 
-**On the branch, not live** (Evan, 22 Dec: “Can the user control one?”; “a few scenes per time”; “we can do like multiple biomes … the WHOLE landscape as its own character”; “interaction animations … neutral, avoidance, impact, injury”; time “needs to slow down considerably” near today; “add more animal types, many times there are like no animals”): be an animal at Hell Creek and La Brea; carcasses; reactions; one hunt that ends in a kill; the time bar slows near today; scenes stacked by period; 39 more kinds of animal in nine scenes; every screen a reader can pan to holds something alive (`populate.mjs`); four or more kinds of country in six scenes; fliers painted with beating wings (`flight.ts`); a 21st scene, the Mosasaurus sea at Khouribga, cut away and seen from the side (`side.ts`; Evan: “Wee need a great mosasaurus scene too”); a 22nd, the megalodon sea at Cerro Colorado, Peru (`pisco`; Evan, asked if it should be from the side: “Yes from the side Maybe?”).
+**On the branch, not live** (Evan, 23 Dec: “The creatures need more animation … they look bad in movement”; “The animal frames and structures are shit compared to what I see out there on x”; “the maps still don't utilize 95 % of the space”; animals “need to move naturally”): every walking animal is a real body in the round, lit, jointed, its feet planted (`app/src/creatures/body/`); animals that stop have something to do, chosen as they go (`busy` in `behave.ts`); the 14 land scenes are filled with groups (`populate.mjs --fill`, then `--tidy`) and 13 of them hold four kinds of country (Solnhofen, an island shore, has none marked).
 
-**Next, in order:** more than one kind of country in the scenes that lack it (seven have it; Hell Creek, Kem Kem, Joggins, the Flaming Cliffs, Messel and White Sands do not); more scenes per period from `docs/research/more/sites.json`; caves and dens with animals going in and out; the human family (24 people drawn, on no page yet); the behaviour grid and play mode in more scenes; then the rest of move 2 (site age ranges, `alive()`, *Struthiomimus*).
+**Next, in order:** the animals still flat (swimmers, snakes, fliers, whales, the cards and door pictures) in the round; the behaviour grid (food, water, herds, young, hunters) and play mode in more scenes; caves and dens with animals going in and out; the human family (24 people drawn, on no page yet); more scenes per period from `docs/research/more/sites.json`; a main event for the Kansas Sea; then the rest of move 2 (`alive()`, two taps to a story, the retelling test).
 
 Evan, 21 Dec: use the artwork for inspiration and lookbook, lean into code visualizations. New pictures are drawn in code.
 
@@ -31,7 +31,8 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 - Onchopristis reads as a small kite at phone size. The dots on the sand are pebbles; nothing says so until they are tapped.
 - Found (22 Dec): two Spinosaurus jaws with fish pieces at the tooth sockets, one an Onchopristis saw tooth. Now in the Kem Kem story, still marked worked out.
 - Hassler 2018 is cited from its abstract; the full paper was not reachable.
-- Stand-in fossil sites carry no age, so an animal can be shown millions of years from when it lived (move 2).
+- Some stand-in fossil sites still carry no age; a card that has none says so (`site-age`).
+- Unchecked: how long Elosuchus, Onchopristis, Rebbachisaurus and Carcharodontosaurus were has no paper named on the page.
 
 - The twenty scenes: papers were read as abstracts and registry records, not whole. Sizes marked “about the size of its relatives” are not measured. Held back for thin evidence: Sansan. Left out of their scenes: Stegosaurus and lungfish (Dry Mesa), camel (White Sands), mammoth (La Brea).
 
@@ -42,7 +43,7 @@ Evan, 22 Dec: “all the outlines of the animals also need to be redone as code 
 - The megalodon sea: two papers read in their main parts, the rest as abstracts or summaries. Megalodon’s head, fins and tail, Livyatan’s body, the sizes of four animals with no published length, the water’s colour and depth, and every meeting are guesses, and the page says so. Sternes 2024 (its body shape) did not match in Crossref, so it is not cited.
 - Seas, 22 Dec: judges passed neither the first Mosasaurus sea, the Kansas Sea nor the first megalodon sea. All three were reworked to their lists. Still open from that report: the Kansas Sea has no main event, and its smallest animals are specks. The globe draws land at Khouribga (its card says so).
 - Titanoboa’s hunt at Cerrejón, 22 Dec: a judge preferred it to the old scene but did not pass the first version. The snake now lies in the water, the strike and hold were redrawn, and the forest and palms repainted. Nobody has judged that second version. The full text of the paper on what anacondas eat could not be opened here, so it is cited only for how they wait in water.
-- Not run since the seas were added: the whole app check in one go, the classic suite, bench, geography.
+- Whole app check, classic suite, bench and geography ran on the live release. The animals in the round and the fuller maps have had their own blocks only; run all four before they go live.
 - At Hell Creek one hunt must end in a kill, and which one is worked out from where everybody stands: adding or moving an animal there can lose it. The `behaviour` check says so at once.
 
 ## Working here

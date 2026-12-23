@@ -13,7 +13,7 @@ const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add =
 const from = (a: V3, b: V3): Q => { const A = scale(a, 1 / (len(a) || 1)), B = scale(b, 1 / (len(b) || 1)), c = cross(A, B), w = 1 + dot(A, B), l = Math.hypot(c[0], c[1], c[2], w) || 1; return w < 1e-5 ? [0, 0, 1, 0] : [c[0] / l, c[1] / l, c[2] / l, w / l]; };
 const mix = (a: number, b: number, u: number) => a + (b - a) * u, smooth = (u: number) => { const x = Math.max(0, Math.min(1, u)); return x * x * (3 - 2 * x); };
 /** the moment: the clock; how much it is walking and where in its stride; how near a run; and what it is about, each 0 to 1 */
-export interface Now { t: number; seed?: number; go?: number; phase?: number; run?: number; bend?: number; feed?: number; high?: boolean; drink?: number; alert?: number; look?: number; lie?: number; brace?: number; gape?: number; call?: number; shake?: number; hurt?: number; nose?: number; still?: boolean; dead?: number;
+export interface Now { t: number; fallen?: number; side?: 1 | -1; seed?: number; go?: number; phase?: number; run?: number; bend?: number; feed?: number; high?: boolean; drink?: number; alert?: number; look?: number; lie?: number; brace?: number; gape?: number; call?: number; shake?: number; hurt?: number; nose?: number; still?: boolean; dead?: number;
   strike?: number; toss?: number; hit?: number; lag?: number; flick?: number; reach?: number; feet?: number[] }   // (strike: how far through a lunging bite; toss: through a butt of the horns; hit: through being struck; lag: how far its tail still points the way it came from, radians)
 /** the share of a stride a foot is down: less, the faster it goes */
 export const duty = (run: number) => mix(0.62, 0.44, run);
@@ -72,4 +72,8 @@ export function pose3(b: Body, N: Now, out?: Float32Array): Float32Array {
     const curl = go * (ft.y > 0 ? ft.heel * 0.55 + ft.up * 0.5 : 0) + lie * 0; put(fr + 'toe' + s, about(0, 0, 1, -curl), bl, toe); };
   leg(b.hind, 1, '', 0); leg(b.hind, -1, '', 0.5); if (b.fore) { const lag = mix(0.75, 0.5, run); leg(b.fore, 1, 'f', lag); leg(b.fore, -1, 'f', lag + 0.5); }
   if (b.arm) for (const side of [1, -1] as const) { const s = side > 0 ? 'R' : 'L', A = b.arm, m = (p: V3): V3 => [p[0], p[1], p[2] * side], root = add(P[b.neck], turn(R[b.neck], sub(m(A.at), rest(b.neck)))), q = mul(R[b.neck], about(0, 0, 1, go * 0.14 * s1 * side + calm * 0.06 * w(0.9, side) + call * 0.2)), el = add(root, turn(q, sub(m(A.elbow), m(A.at)))), hq2 = mul(q, about(0, 0, 1, 0.1 * w(1.1, side) * calm + go * 0.1 * s2)); put('arm' + s, q, m(A.at), root); put('hand' + s, hq2, m(A.elbow), el); }
+  // fallen: the whole of it rolled over onto its side, its back away from us (`side`: which flank is up), and resting on that side's ribs
+  if (N.fallen) { const q = N.fallen * Math.PI / 2 * 0.94, c = Math.cos(q), s = Math.sin(q) * (N.side ?? 1), p = hipsY, h1 = mix(p, restOn(b), N.fallen); for (let i = 0; i < M.length; i += 12) { for (let k = 0; k < 4; k++) { const y = M[i + 4 + k], z = M[i + 8 + k]; M[i + 4 + k] = c * y + s * z; M[i + 8 + k] = c * z - s * y; } M[i + 7] += h1 - p * c; M[i + 11] += p * s; } }
   void c1; return M; }
+/** how high its backbone lies when it is down on its side */
+export const restOn = (b: Body) => Math.max(...b.spine.slice(b.hip, b.neck + 1).map(n => n[4])) * 0.92;

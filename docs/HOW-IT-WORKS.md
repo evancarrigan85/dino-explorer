@@ -1063,19 +1063,25 @@ domed skull. Before the hunt that does not fail, the hunter walks up to a place 
 **Kinds of country in one scene** (22 Dec 2026). A `ground` part with an `outline` and a `biome` ({`soil`: two colours, `leaf`, `plants`, `clump_m`, `edge_m`,
 `lift_m`, `stone`, `rip`}) lays its own soil and plants, fading into its neighbours over `edge_m`. Keep `rip` at 0.15 or less (more shows a grid) and leaf colours
 dull: they come out brighter than given. A `scatter` part with `within: <biome id>` keeps its trees or stones inside one. Tapping bare ground names the country it
-is. `__diorama.country(x, y)` says which it is, for checks. Every land scene but the Solnhofen lagoon has three or more.
+is. `__diorama.country(x, y)` says which it is, for checks. Every land scene but the Solnhofen lagoon has four.
 
 **Filling the ground** (23 Dec 2026; Evan: “the maps still don't utilize 95 % of the space”). An empty screen was the wrong thing to count: one lizard filled it.
 `populate.mjs` now also says how much of the land has an animal near it that a reader can see (at least 3.5% of the screen long), which was 8 to 30%. `--fill=45 <ids>`
 settles herds, pairs and lone animals, quietest screens first, until that share is reached or nobody else fits; it ends at 27 to 49%. Hunters stay few and keep their distance,
-fish and specks are capped, and it always gives the same answer. Run `export-content.mjs` first: it reads `app/public/data`. How many there were is imagined.
+fish and specks are capped, and it always gives the same answer. Then `--tidy <ids>` moves in the groups a reader could never reach and thins those that would bump
+into each other in five minutes. The `lands` check fails if any land scene falls under a fifth. Run `export-content.mjs` first: it reads `app/public/data`. How many there were is imagined.
 
 **Animals in the round** (`app/src/creatures/body/`, `app/src/diorama/bodies.ts`; 23 Dec 2026; Evan: “It can't be like a cardboard cutout”, “they look bad in movement”).
 Every sheet with legs becomes a solid animal: `generate.ts` turns its measurements into a skeleton and soft shapes (`plans.ts` holds *T. rex* and a few by hand), `sculpt.ts`
 makes one skin of them in a worker, `pose.ts` bends it, `mover.ts` turns a path into steps, and `paint.ts` paints all the animals of a picture, and their shadows, on
 one shared WebGL sheet. A foot that is down stays on its spot of ground. A leg reaching forward leans its ankle back, one left behind lifts its heel, and nobody steps
-further than its legs reach. Without WebGL the flat drawings are used. Still flat: what swims, flies or slides, carcasses, and the pictures on cards and in the scene row.
+further than its legs reach. Without WebGL the flat drawings are used. A dead animal is the same body rolled onto its side (`fallen` in `pose.ts`), with the opened flank and ribs drawn over it (`carcass.ts`). Still flat: what swims, flies or slides, and the pictures on cards and in the scene row.
 Check: `node app/scripts/bodies.mjs` (all 150, without a browser, 20 seconds) and the block `bodies`. `CHECK_DIST=<folder> node app/scripts/check.cjs …` checks another build.
+
+**Something to do when they stop** (`busy` in `behave.ts`; 23 Dec 2026; Evan: “the creatures need more animation”). A standing animal's stop is cut into spells of five to
+eight seconds, one thing in each: graze (only those the food web feeds on plants, `grazes`, written by `export-content.mjs`), look round, sniff, shake, swish, call, or lie
+down on a long stop. Each eases in and out and is put down when something moves near. A harmless neighbour gets a look, not a stare. Which comes when is a fixed scramble of
+who it is and which stop it is. Where a scene has a behaviour grid, the grid decides and this only fills the pauses. Block: `bodies`.
 
 **The great snake's day** (`app/src/diorama/ambush.ts`, 22 Dec 2026). A scene's `ambush` names a snake and what it hunts, and writes their day out by the clock: `way`
 is the line the snake lies along, `slides` how far along it its head has come, `comes` the small one's walks to the water, `strikes` a miss and a catch, `under` and
