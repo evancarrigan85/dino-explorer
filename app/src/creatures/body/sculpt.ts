@@ -4,8 +4,8 @@
 // goes with it. Lengths are shares of the animal's length: x forward from the hips, y up from the ground, z to its right. Nothing is chance.
 export type V3 = [number, number, number];
 /** a soft shape on a bone: a tapering rod of flesh, a lump, or a dent (`cut`). `k`: how widely it melts into what is there. `both`: the same on the other side */
-export interface Rod { kind: 'rod'; a: V3; b: V3; ra: number; rb: number; bone: string; k?: number; flat?: number; both?: boolean }
-export interface Lump { kind: 'lump'; c: V3; r: V3; rot?: number; bone: string; k?: number; cut?: boolean; both?: boolean }
+export interface Rod { kind: 'rod'; a: V3; b: V3; ra: number; rb: number; bone: string; k?: number; flat?: number; both?: boolean; stuff?: number }
+export interface Lump { kind: 'lump'; c: V3; r: V3; rot?: number; bone: string; k?: number; cut?: boolean; both?: boolean; stuff?: number }
 /** a long body: stations along a line, each with its height above and below the line and its half-width; `box` squares it off (2 is round) */
 export interface Loft { kind: 'loft'; at: { p: [number, number]; up: number; dn: number; w: number; bones: [string, number][] }[]; k?: number; box?: number }
 export type Shape = Rod | Lump | Loft;
@@ -57,6 +57,7 @@ export function skin(shapes: Shape[], X: Float32Array, Y: Float32Array, Zh: Floa
     let open = 0; for (const h of [0.012, 0.03]) open += Math.max(0, Math.min(1, F(x + gx * h, y + gy * h, z + gz * h) / h)); info[q * 4] = open / 2; info[q * 4 + 1] = along ? along(x, y) : (x - x0) / (x1 - x0); info[q * 4 + 2] = stuff(x, y, z);
     // its bones: whichever shapes lie nearest under it
     const W = new Map<string, number>(), D: [number, Shape][] = shapes.filter(s => !(s.kind === 'lump' && s.cut)).map(s => [s.kind === 'loft' ? loftD(near(lofts.get(s)!, x, y), z, s.box ?? 2) : s.kind === 'rod' ? rodD(s, x, y, z) : lumpD(s, x, y, z), s]); const best = Math.min(...D.map(d => d[0]));
+    { let m = 1e9, st = 0; for (const [d, s] of D) if (d < m) { m = d; st = s.kind === 'loft' ? 0 : s.stuff ?? 0; } if (st && !info[q * 4 + 2]) info[q * 4 + 2] = st; }
     for (const [d, s] of D) { const w = Math.exp(-(d - best) / 0.0075); if (w < 0.01) continue; if (s.kind === 'loft') { const Q = lofts.get(s)!, N = near(Q, x, y); for (const [m, g] of [[Q[N.i], 1 - N.u], [Q[N.i + 1], N.u]] as [Fine, number][]) for (const [b, v] of m.bones) W.set(b, (W.get(b) || 0) + w * g * v); } else W.set(s.bone, (W.get(s.bone) || 0) + w); }
     const top = [...W].sort((a, b) => b[1] - a[1]).slice(0, 4), sum = top.reduce((a, t) => a + t[1], 0) || 1; top.forEach(([b, w], i) => { bone[q * 4 + i] = B.get(b) ?? 0; wt[q * 4 + i] = w / sum; }); }
   return { pos, nor, info, bone, wt, tri: new Uint32Array(T) };

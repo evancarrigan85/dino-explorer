@@ -14,6 +14,7 @@
 // kinds (a fish, a floating crocodile relative, a gliding pterosaur), not portraits, and an outline not yet loaded is drawn that way
 // too. The colours are chosen for the picture and no fossil here keeps one: the page says both.
 // Nothing here uses chance: a pose is a function of the animal, where it is and the clock.
+import { solidBody, solidShade } from './bodies';
 import { croc } from './crocs';
 import { drawnAs, drawAt, reach, strideOf } from '../creatures';
 import { hash } from './scene';
@@ -347,7 +348,7 @@ function hull(c: CanvasRenderingContext2D, pts: number[][]) {
 }
 
 // (h: the heading as the screen sees it, 0 to the right, turning towards the top; sun: which way a shadow falls on the screen, x right and y down, per metre of height)
-export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number }   // (body: a snake’s line on the screen, its head first)
+export interface Fig { c: CanvasRenderingContext2D; ppm: number; sx: number; sy: number; len: number; h: number; phase: number; gait?: number; alt: number; wet: boolean; seed: number; sun: [number, number]; t: number; deep?: number; top?: boolean; load?: boolean; child?: boolean; cut?: Cut | null; dpr?: number; tone?: string; ford?: number; hurt?: number; hit?: number; jolt?: number; body?: number[][]; gape?: number; croc?: import('./crocs').Croc; over?: boolean; stir?: number; solid?: import('../creatures/body/paint').Spot }   // (body: a snake’s line on the screen, its head first)
 
 // Where the beads of an animal are on the screen at this pose: [x, y, half width as seen, u, height in pixels up the page].
 function place(p: Plan, f: Fig) {
@@ -372,6 +373,7 @@ export function shadow(p: Plan, f: Fig) {
   if (p.kind === 'float' || (p.kind === 'wade' && f.wet && !f.cut)) { // the water it stands or floats in, stirred: a paler patch under it, breathing slowly by the clock
     const c = f.c, S = f.len * f.ppm, a = -f.h, q = 0.5 + 0.5 * Math.sin(f.phase * 1.3 + f.seed); c.fillStyle = 'rgba(120,176,196,' + (0.16 + 0.06 * q).toFixed(3) + ')';
     c.beginPath(); c.ellipse(f.sx, f.sy, S * (0.36 + 0.02 * q), S * (p.kind === 'float' ? 0.075 : 0.085), a, 0, 6.2832); c.fill(); if (p.kind === 'float') return; }
+  if (f.solid) { solidShade(f); return; }
   if (f.cut) { cutShadow(p, f); return; }
   const c = f.c, S = f.len * f.ppm, fx = Math.cos(f.h), fy = -Math.sin(f.h), B = beads(p), g: number[][] = [], top: number[][] = [];
   const sun = (z: number): [number, number] => [f.sun[0] * z * f.ppm, f.sun[1] * z * f.ppm];   // (the light's way on the screen, for a height in metres)
@@ -546,6 +548,7 @@ export function figure(p: Plan, f: Fig) {
   if (p.form === 'millipede') { millipede(p, f); return; }
   if (p.kind === 'stand' || p.form) { rooted(p, f); return; }
   if (p.kind === 'person') { person(f, !!f.load, !!f.child); return; }
+  if (f.solid) { solidBody(f); return; }
   if (f.cut) { cutout(p, f); return; }
   const c = f.c, { pts, S, fx, fy, lx, ly } = place(p, f), tone = shade(p.tone, (hash(f.seed, 31) - 0.5) * 0.16), small = S < 11;
   c.lineJoin = 'round'; c.lineCap = 'round';

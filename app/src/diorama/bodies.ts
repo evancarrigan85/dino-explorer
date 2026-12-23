@@ -1,0 +1,30 @@
+// The animals of a scene in the round (creatures/body). behave.ts decides what each does and where it goes; here each is given its own mover, which turns that path
+// into steps, and all are painted together before the picture is put together.
+import { drawnAs } from '../creatures';
+import { Mover } from '../creatures/body/mover';
+import { BODIES } from '../creatures/body/plans';
+import type { Now } from '../creatures/body/pose';
+import { paintAll, type Ask, type Spot } from '../creatures/body/paint';
+import type { Fig } from './figures';
+import { hash, pose, type Pose, type Walk } from './scene';
+export const FLAT = 0.75, RISE = 0.8;   // how much of the ground's depth and of a height the eye sees
+interface Kept { m: Mover; t: number; h: number; rot: number; doing: string; since: number; bite: number; toss: number }
+const KEPT = new WeakMap<Walk, Kept>(), wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const inTheRound = (name: string) => { const s = drawnAs(name); return !!s && !!BODIES[s.id]; };
+const BITE = 1.5, TOSS = 1.3;
+function step(w: Walk, p: Pose, t: number, rot: number, b: (typeof BODIES)[string], fresh: boolean): Kept { let k = KEPT.get(w); const c = Math.cos(rot), s = Math.sin(rot), x = p.x * c + p.y * s, z = (p.x * s - p.y * c) / FLAT, a = p.h - rot, to = Math.atan2(-Math.sin(a) / FLAT, Math.cos(a));
+  if (!k || fresh) { k = { m: new Mover(b, w.c.len_m, w.i * 7 + w.k), t, h: to, rot, doing: '', since: t, bite: -9, toss: -9 }; k.m.phase = p.phase; KEPT.set(w, k); k.m.to(x, z, to, 0, to); return k; }
+  const dt = t - k.t; if (dt <= 0) return k; const turn = wrap(to - k.h), quick = (1.1 + 2.2 * (p.run || 0)) * cl(5 / (w.c.len_m + 2), 0.55, 2); k.h += Math.sign(turn) * Math.min(Math.abs(turn) * (1 - Math.exp(-dt / 0.22)), quick * dt); k.m.to(x, z, k.h, dt, k.h + turn); k.t = t; k.rot = rot;
+  if ((p.doing || '') !== k.doing) { k.doing = p.doing || ''; k.since = t; if (k.doing === 'strike') k.bite = t; if (k.doing === 'butt') k.toss = t; } else if (k.doing === 'butt' && t - k.toss > TOSS * 1.15) k.toss = t; return k; }
+/** what the scene says an animal is about, as its body needs to know it */
+function moment(p: Pose, k: Kept, t: number, seed: number, still: boolean): Now { const bite = (t - k.bite) / BITE, toss = (t - k.toss) / TOSS, feed = p.feed || 0, sip = p.act === 'drink', jolt = Math.sin(Math.PI * (p.jolt || 0)); return k.m.now(t, { seed, still, feed: sip ? 0 : feed, high: p.act === 'browse', drink: sip ? feed : 0, alert: Math.max(p.alert || 0, jolt), lie: p.lie, brace: Math.max(p.brace || 0, jolt * 0.7), gape: p.gape, hurt: p.hurt, nose: p.nose, hit: p.hit, flick: p.flick, strike: bite >= 0 && bite < 1 ? bite : 0, toss: toss >= 0 && toss < 1 ? toss : 0, look: p.doing === 'watch' ? 0 : (p.alert || 0) * 0.8 * Math.sin(t * 0.5 + seed) }); }
+export interface Solid { p: Spot; tint?: string }
+/** paint every animal that has a body, and tell its figure where the picture is. `now`: wait for any not sculpted yet (a still picture must be whole) */
+export function solids(figs: { w: Walk; p: Pose; f: Fig }[], t: number, rot: number, v: { w: number; h: number; dpr: number }, now: boolean, still = false): boolean { const L = figs.filter(a => a.w.c.zone !== 'air' && !a.p.dead && inTheRound(a.w.c.name)); if (!L.length) return true;
+  // (one that has just come into the picture, or a clock that has jumped: its last two seconds are walked again, so the picture is the same however it was reached)
+  const old = L.filter(a => { const k = KEPT.get(a.w); return !k || t < k.t || t - k.t > 0.6 || k.rot !== rot; }); if (old.length) { const G = old.map(a => BODIES[drawnAs(a.w.c.name)!.id]); for (let i = 0; i <= 24; i++) { const u = Math.max(0, t - 2.4 + i * 0.1); old.forEach((a, j) => step(a.w, pose(a.w, u), u, rot, G[j], i === 0)); } }
+  const asks: Ask[] = L.map(a => { const s = drawnAs(a.w.c.name)!, k = step(a.w, a.p, t, rot, BODIES[s.id], false), S = a.f.len * a.f.ppm, hip = BODIES[s.id].hind.at[1]; return { s, N: moment(a.p, k, t, hash(a.w.i, a.w.k, 5) * 40, still), V: { h: k.h, up: RISE, flat: FLAT, sun: [a.f.sun[0], a.f.sun[1] / FLAT] }, S, sink: cl(a.f.ford || 0, 0, 1.2) * hip * 0.42, hurt: a.p.hurt, view: [-a.f.sx, -a.f.sy, v.w - a.f.sx, v.h - a.f.sy] }; });
+  let whole = true; paintAll(asks, now, Math.min(2, v.dpr || 1)).forEach((q, i) => { if (q) L[i].f.solid = q; else whole = false; }); return whole; }
+export function solidShade(f: Fig) { const q = f.solid!, [x, y, w, h, X, Y, W, H] = q.shade; if (!w) return; const c = f.c; c.save(); c.globalAlpha = f.ford ? 0.2 : 0.42; c.drawImage(q.cv, x, y, w, h, f.sx + X, f.sy + Y, W, H); c.restore(); }
+export function solidBody(f: Fig) { const q = f.solid!, [x, y, w, h, X, Y, W, H] = q.body; if (!w) return; const c = f.c, S = f.len * f.ppm; c.drawImage(q.cv, x, y, w, h, f.sx + X, f.sy + Y, W, H);
+  if (f.ford && f.ford > 0.05) { const u = 0.5 + 0.5 * Math.sin(f.t * 0.9 + f.seed), dir = Math.cos(f.h) < 0 ? -1 : 1; c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(223,233,232,' + (0.4 + 0.25 * u).toFixed(3) + ')'; c.lineWidth = 1.2; c.beginPath(); for (const [e, m] of [[-0.05, 1.25], [0.11, 0.75], [0.27, 1]]) { const X0 = f.sx + e * S * dir, l = (0.034 + 0.012 * u) * S * m; c.moveTo(X0 - l, f.sy + 0.6); c.quadraticCurveTo(X0, f.sy + 1 + 0.03 * S, X0 + l, f.sy + 0.6); } c.stroke(); c.restore(); } }
