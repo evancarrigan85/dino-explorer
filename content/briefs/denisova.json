@@ -1,0 +1,309 @@
+{
+ "id": "denisova",
+ "site": "denisova",
+ "title": "One cave, many tenants",
+ "current_as_of": "2026-12-23",
+ "summary": "Denisova Cave in the Altai Mountains, about 100,000 years ago: people and cave hyenas using one cave in different years, a brown bear in winter, and horses, bison, ibex and mammoths outside. The papers were read as abstracts, registry records and summaries, not whole.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is a cave above the Anui river, in the south of Siberia.",
+    "status": "documented",
+    "why": "The cave has three chambers, and people are still digging there.",
+    "refs": [
+     "jacobs2025"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 100,000 years ago.",
+    "status": "inferred",
+    "why": "The girl’s bone is dated to between about 118,000 and 79,000 years ago. We chose a time near the middle.",
+    "refs": [
+     "jacobs2025",
+     "douka2019"
+    ]
+   },
+   {
+    "id": "layers",
+    "says": "The floor grew, layer on layer.",
+    "status": "documented",
+    "why": "Earth, stones, charcoal, bones and dung piled up for hundreds of thousands of years. Each layer is a page.",
+    "refs": [
+     "morley2019",
+     "jacobs2025"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "the-cave",
+    "says": "A wide, dark mouth in a cliff.",
+    "status": "imagined",
+    "why": "The cave is real. Its mouth has changed since then, and we do not know its shape, so this one is a guess.",
+    "refs": [],
+    "look": "a low, wide arch, black inside"
+   },
+   {
+    "id": "the-cliff",
+    "says": "Pale rock, cracked into blocks.",
+    "status": "imagined",
+    "why": "The real hillside is rocky. The shape of this cliff, and its shelf, are ours.",
+    "refs": [],
+    "look": "grey and honey-coloured stone"
+   },
+   {
+    "id": "steppe",
+    "says": "Cold, open grassland.",
+    "status": "inferred",
+    "why": "Animals of open country were common near the cave at this time. Trees probably grew by the rivers and on slopes facing north.",
+    "refs": [
+     "vasiliev2026"
+    ],
+    "look": "tawny grass, few trees"
+   },
+   {
+    "id": "cooling",
+    "says": "The climate was turning colder.",
+    "status": "inferred",
+    "why": "Pollen in the cave’s floor shows a warm time, and then a cold one with ice-age plants.",
+    "refs": [
+     "bolikhovskaya2026"
+    ],
+    "look": "dry grass, snow on the peaks"
+   },
+   {
+    "id": "the-trees",
+    "says": "Pointed trees and birches, only here and there.",
+    "status": "imagined",
+    "why": "That trees grew in the valley is likely. Which kinds stood just here is a guess.",
+    "refs": [],
+    "look": "dark spires, a few white stems"
+   },
+   {
+    "id": "mountains",
+    "says": "Mountains all round.",
+    "status": "documented",
+    "why": "The Altai are far older than these people, and they were here then, as they are now.",
+    "refs": [
+     "jacobs2025"
+    ],
+    "look": "blue ridges with snow"
+   },
+   {
+    "id": "winter",
+    "says": "Snowy winters.",
+    "status": "inferred",
+    "why": "Winters here are long and hard today, and this was a colder time.",
+    "refs": [
+     "bolikhovskaya2026"
+    ],
+    "look": "everything white"
+   },
+   {
+    "id": "the-sky",
+    "says": "A clear autumn evening.",
+    "status": "imagined",
+    "why": "Nobody can dig up a sky.",
+    "refs": [],
+    "look": "blue going to gold"
+   },
+   {
+    "id": "light",
+    "says": "Low sun from the right.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose.",
+    "refs": [],
+    "look": "warm light, long shadows"
+   }
+  ],
+  "life": [
+   {
+    "id": "denny",
+    "says": "A girl with a Neanderthal mother and a Denisovan father.",
+    "status": "documented",
+    "why": "Her DNA says so, half from each. All we have is one piece of bone about as long as the end of your thumb. The people who studied her called her Denny. She was at least 13.",
+    "refs": [
+     "slon2018",
+     "brown2016"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "her-family",
+    "says": "Here she sits with both her parents.",
+    "status": "imagined",
+    "why": "That she had these parents is certain. That they were ever at this cave together is our guess, and so are their faces, clothes and hair.",
+    "refs": [
+     "slon2018"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "neanderthals",
+    "says": "Neanderthals were here.",
+    "status": "documented",
+    "why": "Their DNA is in the earth of the cave floor, first about 170,000 years ago.",
+    "refs": [
+     "zavala2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "denisovans",
+    "says": "Denisovans were here too.",
+    "status": "documented",
+    "why": "Their DNA is in the floor from about 250,000 years ago, and again after 80,000. In the layers of about 120,000 to 97,000 years ago nobody has found it, so they may have been away for a time.",
+    "refs": [
+     "zavala2021",
+     "jacobs2025"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "charcoal",
+    "says": "People lit fires.",
+    "status": "documented",
+    "why": "Specks of charcoal and ash are in the floor. No whole fireplace has been found, so where this fire burns is a guess.",
+    "refs": [
+     "morley2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "clothes",
+    "says": "They wrapped up in animal skins.",
+    "status": "imagined",
+    "why": "No clothes from this time have been found here. It was too cold to go without, so we gave them plain, unsewn wraps.",
+    "refs": [],
+    "together": "same-formation"
+   },
+   {
+    "id": "turns",
+    "says": "People and hyenas took turns.",
+    "status": "inferred",
+    "why": "Traces of both lie in the same floor. One layer takes so long to build that it can hold many years of coming and going. The order we show is ours.",
+    "refs": [
+     "morley2019",
+     "brown2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "dung",
+    "says": "Hyenas used the cave most.",
+    "status": "inferred",
+    "why": "Their dung is everywhere in the floor. People seem to have come only now and then.",
+    "refs": [
+     "morley2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "bones-home",
+    "says": "Hyenas carried bones in to chew.",
+    "status": "inferred",
+    "why": "Many bones were split by people first. Then hunting animals gnawed them, and even swallowed them.",
+    "refs": [
+     "brown2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "den",
+    "says": "A mother hyena and her cub at the den.",
+    "status": "imagined",
+    "why": "Living hyenas raise their cubs in dens. That they did so in this chamber at this time is a guess.",
+    "refs": [
+     "morley2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "bear",
+    "says": "A bear sleeps the winter in the cave.",
+    "status": "imagined",
+    "why": "Bears are in the cave’s floor, and living brown bears sleep through winter in dens. No sleeping bear has been found here.",
+    "refs": [
+     "zavala2021"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "wolves",
+    "says": "Wolves come to look.",
+    "status": "imagined",
+    "why": "Wolves are known from the cave. This meeting is ours.",
+    "refs": [
+     "morley2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "valley",
+    "says": "Horses, bison and rhinos on the steppe.",
+    "status": "documented",
+    "why": "Bones of 35 kinds of big mammal are known from one chamber alone, from a long stretch of time.",
+    "refs": [
+     "vasiliev2026"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "goats",
+    "says": "Ibex on the ledges.",
+    "status": "inferred",
+    "why": "Ibex are among the animals of the cave, and living ibex keep to steep rock.",
+    "refs": [
+     "vasiliev2026"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "far-mammoths",
+    "says": "Mammoths, far away.",
+    "status": "inferred",
+    "why": "They were part of this cold grassland, but their bones are scarce here. So we put them at a distance.",
+    "refs": [
+     "vasiliev2026"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "One year goes by, then another. Watch who is home.",
+    "status": "imagined",
+    "why": "No layer records these days. Each tenant is known from the cave. The days, and the order they come in, are ours.",
+    "refs": [
+     "morley2019",
+     "zavala2021"
+    ],
+    "picture": "a family round a fire in the mouth of the cave, ibex on the ledge above, horses in the valley"
+   }
+  ],
+  "discovery": [
+   {
+    "id": "finger",
+    "says": "In 2010 a finger bone from here gave the Denisovans their name.",
+    "status": "documented",
+    "why": "Its DNA was not a Neanderthal’s and not ours.",
+    "refs": [
+     "reich2010"
+    ]
+   },
+   {
+    "id": "one-in-thousands",
+    "says": "Denny’s bone was found among thousands of scraps.",
+    "status": "documented",
+    "why": "In 2016 a test of the protein in bone picked it out as human. Two years later its DNA told her story.",
+    "refs": [
+     "brown2016",
+     "slon2018"
+    ]
+   }
+  ]
+ }
+}

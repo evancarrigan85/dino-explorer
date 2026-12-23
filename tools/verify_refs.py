@@ -11,7 +11,7 @@ not match is printed and left off the site — never guessed.
 Usage: python3 -I tools/verify_refs.py [--only key1,key2]
        python3 -I tools/verify_refs.py --audit     # re-fetch every stored DOI; fail if any is a preprint or abstract
 """
-import sys, json, time, re, unicodedata, difflib, urllib.request, urllib.parse, urllib.error, os
+import sys, html, json, time, re, unicodedata, difflib, urllib.request, urllib.parse, urllib.error, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(HERE, 'source', 'refs_wanted.txt'), os.path.join(HERE, 'source', 'refs.json')
@@ -120,7 +120,7 @@ for w in wanted:
         # (a book has no journal, so its publisher is shown in that place)
         auth = [a.get('family', '') for a in it.get('author', []) if a.get('family')]
         done[w['key']] = {'doi': it['DOI'].lower(), 'title': clean_title((it.get('title') or [''])[0]),
-                          'journal': (it.get('container-title') or [''])[0] or it.get('publisher', ''), 'year': year_of(it),
+                          'journal': html.unescape((it.get('container-title') or [''])[0] or it.get('publisher', '')), 'year': year_of(it),
                           'authors': auth[:3] + (['et al.'] if len(auth) > 3 else []), 'type': it.get('type'), 'targets': w['targets'], 'first': w['first'], 'title_expected': w['title']}
         print(f"  ok   {w['key']}: {it['DOI']}")
     else:

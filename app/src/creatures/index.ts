@@ -12,7 +12,7 @@ import { RIGS } from './rigs';
 import { rigged, rigReach, rigStride } from './rig';
 export { SHEETS } from './sheets';
 export { CAST, DRAWN } from './cast';
-const ALL = new Map([...SHEETS, ...CAST].map(s => [s.id, s]));
+export const ALL = new Map([...SHEETS, ...CAST].map(s => [s.id, s]));
 export const castSheet = (id: string): Sheet | undefined => ALL.get(id);
 /** the sheet an animal of a scene is drawn from, if it has one */
 export const drawnAs = (name: string): Sheet | undefined => ALL.get(DRAWN[name] || '');

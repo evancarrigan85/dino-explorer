@@ -6,7 +6,7 @@ import { hash, type Lay, type Walk, type Pose, type Scene, type Cast } from './s
 import type { View } from './draw';
 import { planOf, ACCENT } from './figures';
 import { flier } from './flight';
-import { drawnAs, drawAt, reach, type Sheet } from '../creatures';
+import { ALL, drawnAs, drawAt, reach, type Sheet } from '../creatures';
 import { swumAs } from '../creatures/swimmers';
 import { canPaint, paintAll, type Ask, type Spot } from '../creatures/body/paint';
 import { swimOf } from '../creatures/body/swim';
@@ -96,7 +96,7 @@ class Sea {
 }
 export const HELD = 1.6;   // seconds a caught fish is seen in the jaws before it is swallowed
 export function fitSide(L: Lay): Walk[] { const s = sideOf(L.scene)!, sea = new Sea(L, s), out: Walk[] = [];
-  L.scene.cast.forEach((c, i) => { for (let k = 0; k < (c.n || 1); k++) { if (s.bank && c.treads) { const f = bankPose(s, c, k, i), b = k >= (c.n || 1) - (c.young || 0) && c.young ? { ...c, len_m: c.len_m * (0.45 + 0.2 * hash(i, k, 12)) } : c; out.push({ c: b, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { side: s, pose: f, mouth: t => { const p = f(t); return [p.x, p.y]; } } }); continue; } const n = sea.add(c, k, i); out.push({ c, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { pose: (t: number) => sea.pose(n, t), mouth: (t: number) => sea.mouth(n, t) } }); } });
+  L.scene.cast.forEach((c, i) => { for (let k = 0; k < (c.n || 1); k++) { if (s.bank && c.treads) { const f = bankPose(s, c, k, i), b = k >= (c.n || 1) - (c.young || 0) && c.young ? { ...c, len_m: c.len_m * (0.45 + 0.2 * hash(i, k, 12)) } : c.looks ? { ...c, len_m: ALL.get(c.looks[k % c.looks.length])?.len ?? c.len_m } : c; out.push({ c: b, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { side: s, pose: f, mouth: t => { const p = f(t); return [p.x, p.y]; } } }); continue; } const n = sea.add(c, k, i); out.push({ c, k, i, cx: c.home[0], cy: c.home[1], a: 0, b: 0, tilt: 0, period: 1, round: 1, t0: 0, alt: 0, still: false, ok: () => true, sea: { pose: (t: number) => sea.pose(n, t), mouth: (t: number) => sea.mouth(n, t) } }); } });
   return out; }
 
 // ------------------------------------------------------------------ painting

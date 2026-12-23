@@ -1,0 +1,237 @@
+{
+ "site": "denisova",
+ "about": "Denisova Cave as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 0.118,
+ "to": 0.079,
+ "short": "Denisova",
+ "lead": [
+  {
+   "name": "Denny",
+   "did": "Had a parent from each people",
+   "status": "documented",
+   "refs": [
+    "slon2018"
+   ],
+   "why": "The DNA in one small piece of her bone came half from a Neanderthal mother and half from a Denisovan father."
+  },
+  {
+   "name": "Cave hyenas",
+   "did": "Left their dung all over the cave",
+   "status": "documented",
+   "refs": [
+    "morley2019"
+   ],
+   "why": "Under the microscope, bits of hyena dung are everywhere in the floor."
+  },
+  {
+   "name": "Neanderthals",
+   "did": "Lit fires here",
+   "status": "inferred",
+   "refs": [
+    "morley2019",
+    "zavala2021"
+   ],
+   "why": "There is charcoal in the floor, and Neanderthal DNA in the earth. Which people lit which fire is not known."
+  },
+  {
+   "name": "A Denisovan",
+   "did": "Was found by DNA, not by bones",
+   "status": "documented",
+   "refs": [
+    "reich2010",
+    "zavala2021"
+   ],
+   "why": "A finger bone from this cave held the DNA of a people nobody had known about."
+  }
+ ],
+ "web": {
+  "title": "Who ate whom near the cave",
+  "where": "Denisova Cave, about 100,000 years ago",
+  "also": {
+   "Plants of the steppe": "Tough grasses and low herbs in general, not one kind."
+  },
+  "note": "The cave’s floor is full of broken bones. Many were split by people first and chewed by hunters afterwards. Which animal ended up in which mouth is mostly worked out from living relatives.",
+  "refs": [
+   "brown2021",
+   "morley2019",
+   "vasiliev2026"
+  ],
+  "nodes": {
+   "pla": [
+    "Plants of the steppe",
+    "🌾",
+    0
+   ],
+   "ibe": [
+    "Siberian ibex",
+    "🐐",
+    1,
+    "Siberian ibex"
+   ],
+   "hor": [
+    "Wild horses",
+    "🐎",
+    1,
+    "Wild horses"
+   ],
+   "bis": [
+    "Steppe bison",
+    "🦬",
+    1,
+    "Steppe bison"
+   ],
+   "rhi": [
+    "Woolly rhinoceros",
+    "🦏",
+    1,
+    "Woolly rhinoceros"
+   ],
+   "mam": [
+    "Woolly mammoths",
+    "🦣",
+    1,
+    "Woolly mammoths"
+   ],
+   "wol": [
+    "Wolves",
+    "🐺",
+    2,
+    "Wolves"
+   ],
+   "bea": [
+    "Brown bear",
+    "🐻",
+    2,
+    "Brown bear"
+   ],
+   "peo": [
+    "Neanderthals",
+    "🔥",
+    3,
+    "Neanderthals"
+   ],
+   "den": [
+    "A Denisovan",
+    "🔥",
+    3,
+    "A Denisovan"
+   ],
+   "dny": [
+    "Denny",
+    "🔥",
+    3,
+    "Denny"
+   ],
+   "hye": [
+    "Cave hyenas",
+    "🦴",
+    3,
+    "Cave hyenas"
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "ibe",
+    "likely",
+    "Living ibex eat grass and herbs on steep slopes."
+   ],
+   [
+    "pla",
+    "hor",
+    "likely",
+    "Horses’ tall teeth suit tough, gritty grass."
+   ],
+   [
+    "pla",
+    "bis",
+    "likely",
+    "Living bison graze."
+   ],
+   [
+    "pla",
+    "rhi",
+    "likely",
+    "Its low-hung head and wide mouth suit cropping short plants."
+   ],
+   [
+    "pla",
+    "mam",
+    "likely",
+    "Its ridged teeth are made for grinding tough plants."
+   ],
+   [
+    "pla",
+    "bea",
+    "likely",
+    "Living brown bears eat more plants than meat."
+   ],
+   [
+    "ibe",
+    "wol",
+    "likely",
+    "Living wolves of these mountains hunt ibex."
+   ],
+   [
+    "hor",
+    "hye",
+    "likely",
+    "Living hyenas hunt animals of this size, and eat ones that others have killed."
+   ],
+   [
+    "bis",
+    "peo",
+    "likely",
+    "Bones in the cave were split by people. Which animals they hunted most is not settled here."
+   ],
+   [
+    "ibe",
+    "den",
+    "likely",
+    "Ibex bones are in the cave, and people split bones there for the food inside."
+   ],
+   [
+    "hor",
+    "dny",
+    "likely",
+    "She will have eaten what her family ate. Horse is among the bones."
+   ],
+   [
+    "bis",
+    "hye",
+    "likely",
+    "Hyena dung in the cave is full of chewed bone."
+   ],
+   [
+    "rhi",
+    "hye",
+    "likely",
+    "Hyenas can crunch even very big bones. Drawn as a meal found dead."
+   ]
+  ]
+ },
+ "say": "Every home has a story of who lived there before. This cave had people by the fire, and in other years, hyenas with their bones. A crumb of bone from its floor told us about a girl, Denny. Her mother was one kind of human and her father was another.",
+ "rests": [
+  "denny",
+  "turns",
+  "dung",
+  "charcoal",
+  "steppe"
+ ],
+ "tie": {
+  "say": "A little of these people may be in you.",
+  "how": "Many people alive today carry a small share of Neanderthal DNA, and some carry a little Denisovan DNA too. It was handed down from parent to child ever since.",
+  "status": "documented",
+  "refs": [
+   "green2010",
+   "reich2010"
+  ]
+ },
+ "heads": {
+  "land": "At the cave and in the valley"
+ },
+ "ground": {
+  "from": "layers",
+  "say": "This ground is the floor of the cave, built up layer on layer by everyone who used it."
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "id": "denisova",
+ "name": "Denisova Cave",
+ "where": "Altai Mountains, Siberia",
+ "at": [
+  51.4,
+  84.68
+ ],
+ "t": 0.1,
+ "from": 0.118,
+ "to": 0.079,
+ "when": "about 100,000 years ago",
+ "blurb": "One cave, many tenants. People lit fires here. In other years, hyenas brought their bones home to it.",
+ "setting": "A cave in a rocky hillside, above a river valley of cold, open grassland. Trees stood by the river and on the shaded slopes.",
+ "rock": "The floor of the cave: earth, fallen stones, charcoal, chewed bones and a great deal of hyena dung, built up in layers.",
+ "plants": "Pollen and animal bones speak of mostly open steppe, with trees by the rivers and on slopes that face north.",
+ "know": "A chip of bone no longer than your thumb’s end told us about a girl whose mother was a Neanderthal and whose father was a Denisovan.",
+ "debate": "Did Neanderthals and Denisovans ever live here at the same time? They met somewhere near, because they had a daughter. Whether they shared this cave is not known.",
+ "cast": [
+  {
+   "name": "Neanderthals",
+   "zone": "bank",
+   "lives_why": "People like these lived in small groups. A family of three is a guess.",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "a standing height, from skeletons found in other places"
+   },
+   "note": "close cousins of ours, strong and broad, who made fire and stone tools"
+  },
+  {
+   "name": "A Denisovan",
+   "zone": "bank",
+   "lives_why": "One is drawn, as the girl’s father.",
+   "len": 1.7,
+   "sz": {
+    "k": "about",
+    "a": 1.7
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no whole skeleton is known, so the height is a guess"
+   },
+   "note": "one of a people first known from the DNA in a finger bone from this cave"
+  },
+  {
+   "name": "Denny",
+   "zone": "bank",
+   "lives_why": "One piece of one girl’s bone is known.",
+   "len": 1.45,
+   "sz": {
+    "k": "about",
+    "a": 1.45
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only a small piece of bone is known, so the height is a guess for a girl of thirteen or so"
+   },
+   "note": "a girl whose mother was a Neanderthal and whose father was a Denisovan"
+  },
+  {
+   "name": "Cave hyenas",
+   "zone": "bank",
+   "lives_why": "Living spotted hyenas share a den. How many used this one at a time is a guess.",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size given for cave hyenas found in Britain, a little bigger than a living spotted hyena"
+   },
+   "note": "a big, bone-crunching hyena of cold countries"
+  },
+  {
+   "name": "Brown bear",
+   "zone": "bank",
+   "lives_why": "Living brown bears mostly live alone.",
+   "len": 2.1,
+   "sz": {
+    "k": "range",
+    "a": 1,
+    "b": 2.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the range of living brown bears"
+   },
+   "note": "the same kind of bear that lives in these mountains today"
+  },
+  {
+   "name": "Wolves",
+   "zone": "bank",
+   "lives_why": "Living wolves hunt in packs. Two is a guess.",
+   "len": 1.35,
+   "sz": {
+    "k": "range",
+    "a": 1,
+    "b": 1.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the range of living wolves"
+   },
+   "note": "the same kind of animal as today’s wolf"
+  },
+  {
+   "name": "Siberian ibex",
+   "zone": "bank",
+   "lives_why": "Living ibex keep in small herds on steep ground.",
+   "len": 1.4,
+   "sz": {
+    "k": "range",
+    "a": 1.3,
+    "b": 1.65
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the range of living males"
+   },
+   "note": "a wild goat with long, curved horns that lives on cliffs"
+  },
+  {
+   "name": "Wild horses",
+   "zone": "bank",
+   "lives_why": "Living wild horses keep in small herds.",
+   "len": 2.1,
+   "sz": {
+    "k": "about",
+    "a": 2.1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the length of the living Przewalski’s horse"
+   },
+   "note": "a stocky wild horse of the steppe"
+  },
+  {
+   "name": "Steppe bison",
+   "zone": "bank",
+   "lives_why": "Living bison keep in herds. The number is a guess.",
+   "len": 2.8,
+   "sz": {
+    "k": "about",
+    "a": 2.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at about the size of a living bison"
+   },
+   "note": "a wild ox of the cold grasslands, with long horns"
+  },
+  {
+   "name": "Woolly rhinoceros",
+   "zone": "bank",
+   "lives_why": "Most living rhinos live alone, so it is drawn alone.",
+   "len": 3.4,
+   "sz": {
+    "k": "range",
+    "a": 3.2,
+    "b": 3.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "the range usually given, from remains found in other places"
+   },
+   "note": "a shaggy rhino with a long, flat front horn"
+  },
+  {
+   "name": "Woolly mammoths",
+   "zone": "bank",
+   "lives_why": "Living elephants keep in family groups. Three is a guess.",
+   "len": 4.8,
+   "sz": {
+    "k": "about",
+    "a": 4.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "drawn at the length used for it elsewhere in this atlas"
+   },
+   "note": "a hairy elephant of cold grasslands. Its bones are scarce here"
+  }
+ ]
+}

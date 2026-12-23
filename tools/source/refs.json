@@ -3392,12 +3392,13 @@
 "Vernot",
 "et al."
 ],
-"targets": [
-"h:denisovan"
-],
-"title_expected": "The genome of the offspring of a Neanderthal mother and a Denisovan father",
 "type": "journal-article",
-"first": ""
+"targets": [
+"h:denisovan",
+"n:denisova"
+],
+"first": "",
+"title_expected": "The genome of the offspring of a Neanderthal mother and a Denisovan father"
 },
 "chen2019": {
 "doi": "10.1530/ey.16.14.6",
@@ -21976,5 +21977,147 @@
 ],
 "first": "",
 "title_expected": "A two-headed reptile from the Cretaceous of China"
+},
+"zavala2021": {
+"doi": "10.1038/s41586-021-03675-0",
+"title": "Pleistocene sediment DNA reveals hominin and faunal turnovers at Denisova Cave",
+"journal": "Nature",
+"year": 2021,
+"authors": [
+"Zavala",
+"Jacobs",
+"Vernot",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:denisova",
+"h:denisovan"
+],
+"first": "",
+"title_expected": "Pleistocene sediment DNA reveals hominin and faunal turnovers at Denisova Cave"
+},
+"jacobs2025": {
+"doi": "10.1038/s41467-025-60140-6",
+"title": "Pleistocene chronology and history of hominins and fauna at Denisova Cave",
+"journal": "Nature Communications",
+"year": 2025,
+"authors": [
+"Jacobs",
+"Zavala",
+"Li",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "Pleistocene chronology and history of hominins and fauna at Denisova Cave"
+},
+"douka2019": {
+"doi": "10.1038/s41586-018-0870-z",
+"title": "Age estimates for hominin fossils and the onset of the Upper Palaeolithic at Denisova Cave",
+"journal": "Nature",
+"year": 2019,
+"authors": [
+"Douka",
+"Slon",
+"Jacobs",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "Age estimates for hominin fossils and the onset of the Upper Palaeolithic at Denisova Cave"
+},
+"morley2019": {
+"doi": "10.1038/s41598-019-49930-3",
+"title": "Hominin and animal activities in the microstratigraphic record from Denisova Cave (Altai Mountains, Russia)",
+"journal": "Scientific Reports",
+"year": 2019,
+"authors": [
+"Morley",
+"Goldberg",
+"Uliyanov",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "Hominin and animal activities in the microstratigraphic record from Denisova Cave (Altai Mountains, Russia)"
+},
+"brown2021": {
+"doi": "10.1038/s41598-021-94731-2",
+"title": "Zooarchaeology through the lens of collagen fingerprinting at Denisova Cave",
+"journal": "Scientific Reports",
+"year": 2021,
+"authors": [
+"Brown",
+"Wang",
+"Oertle",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "Zooarchaeology through the lens of collagen fingerprinting at Denisova Cave"
+},
+"vasiliev2026": {
+"doi": "10.17746/1563-0110.2025.53.4.028-040",
+"title": "Pleistocene Communities of Large Mammals near Denisova Cave",
+"journal": "Archaeology, Ethnology & Anthropology of Eurasia",
+"year": 2026,
+"authors": [
+"Vasiliev",
+"Shunkov",
+"Kozlikin"
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "Pleistocene Communities of Large Mammals near Denisova Cave"
+},
+"bolikhovskaya2026": {
+"doi": "10.17746/1563-0110.2026.54.1.003-015",
+"title": "A Climatostratigraphy of Pleistocene Deposits in the East Chamber of Denisova Cave",
+"journal": "Archaeology, Ethnology & Anthropology of Eurasia",
+"year": 2026,
+"authors": [
+"Bolikhovskaya",
+"Shunkov"
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "A Climatostratigraphy of Pleistocene Deposits in the East Chamber of Denisova Cave"
+},
+"brown2016": {
+"doi": "10.1038/srep23559",
+"title": "Identification of a new hominin bone from Denisova Cave, Siberia using collagen fingerprinting and mitochondrial DNA analysis",
+"journal": "Scientific Reports",
+"year": 2016,
+"authors": [
+"Brown",
+"Higham",
+"Slon",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:denisova"
+],
+"first": "",
+"title_expected": "Identification of a new hominin bone from Denisova Cave, Siberia using collagen fingerprinting and mitochondrial DNA analysis"
 }
 }

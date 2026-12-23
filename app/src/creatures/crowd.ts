@@ -24,7 +24,7 @@ const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: nu
 const SNAKES = new Map<string, Sheet>();
 /** the sheet its solid body is made from: its own, but a snake's is laid out along a line (body/snake.ts), and is as thick for its length as the scenes' */
 export function solidOf(s: Sheet): Sheet | null { if (!canPaint()) return null; if (s.plan === 'serpent') { let q = SNAKES.get(s.id); if (!q) SNAKES.set(s.id, q = { ...s, id: 'k-' + s.id, plan: 'coils', girth: (s.girth ?? 0.032) * 0.66, pattern: s.pattern === 'spots' ? 'blotch' : s.pattern }); return q; } return s.id in BODIES || swimOf(s) ? s : null; }
-const EATS_PLANTS = ['sauro', 'arched', 'square', 'cerat', 'ankylo', 'beaked', 'duck', 'sloth', 'mammoth', 'horse', 'bison', 'low'];
+const EATS_PLANTS = ['sauro', 'arched', 'square', 'cerat', 'ankylo', 'beaked', 'duck', 'sloth', 'mammoth', 'horse', 'pony', 'goat', 'rhino', 'bison', 'low'];
 /** what it does when it stops: one thing of its own each time, by the clock. `u` seconds since it stopped, `n` which stop */
 export function pauses(s: Sheet, u: number, n: number, seed: number): Partial<Now> { const e = sm(0.5, 1.5, u) * (1 - sm(4.6, 5.7, u)), k = hash(seed, n, 71), plants = s.plan === 'quad' && EATS_PLANTS.includes(s.head || ''), look = e * 0.75 * Math.sin((u - 0.5) * 1.5) * (hash(seed, n, 72) > 0.5 ? 1 : -1); if (!e) return {};
   if (plants && k < 0.5) return { feed: e }; if (k < (plants ? 0.65 : 0.4)) return { call: sm(1.2, 1.9, u) * (1 - sm(3, 3.8, u)), alert: e * 0.5 }; if (k > 0.88 && u > 1.5 && u < 3) return { shake: (u - 1.5) / 1.5 }; return { alert: e * 0.8, look }; }
