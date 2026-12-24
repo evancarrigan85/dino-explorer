@@ -68,10 +68,12 @@ function shapeOf(s: Sheet): Swim { const F = FORMS[s.head || 'gar'], K = s.girth
   if (F.gill) { const r = ringAt(R, F.gill); seams.push(arc(R, F.gill, 0.016, r[1] * 0.55, r[2] * 0.6)); } for (const x of F.plates || []) { const r = ringAt(R, x); seams.push(arc(R, x, -0.006, r[1] * 0.97, r[2] * 0.7, 10)); }
   const [ex, ey, er] = F.eye; return { id: s.id, swim: F.swim, tubes, fins, x0: Math.min(R[0][0], ...fins.map(f => f.b[0])), x1, head: hinge ? hinge[0] - 0.03 : x1 - 0.22, hinge, eye: [ex, ey * G, outAt(R, ex, ey * G, F.jaw?.[0]), s.eyeR ?? er], teeth, saw: F.saw && [F.saw[0], F.saw[1], F.saw[2]], scutes: F.scutes, seams, long: F.long, beat: F.beat, skin: F.scale ?? 0, roots: {} }; }
 
-const MADE = new Map<string, Swim | null>();
+const MADE = new Map<string, Swim | null>(), SHEET = new Map<string, Sheet>();
 /** the solid swimmer a sheet describes, if it is a swimmer at all */
-export function swimOf(s: Sheet): Swim | null { let q = MADE.get(s.id); if (q === undefined) { q = s.plan === 'whale' ? whaleOf(s) : s.plan === 'swimmer' ? lizardOf(s) : s.plan === 'fish' || s.plan === 'shark' ? fishOf(s) : s.plan === 'seaturtle' ? turtleOf(s) : s.plan === 'form' ? shapeOf(s) : s.plan === 'fly' ? flyOf(s) : s.plan === 'coils' ? snakeOf(s) : s.plan === 'spineless' ? spinelessOf(s) : null; if (q) for (const f of q.fins) if (f.on) q.roots[f.on] = f.a; MADE.set(s.id, q); } return q; }
+export function swimOf(s: Sheet): Swim | null { let q = MADE.get(s.id); if (q === undefined) { q = s.plan === 'whale' ? whaleOf(s) : s.plan === 'swimmer' ? lizardOf(s) : s.plan === 'fish' || s.plan === 'shark' ? fishOf(s) : s.plan === 'seaturtle' ? turtleOf(s) : s.plan === 'form' ? shapeOf(s) : s.plan === 'fly' ? flyOf(s) : s.plan === 'coils' ? snakeOf(s) : s.plan === 'spineless' ? spinelessOf(s) : null; if (q) for (const f of q.fins) if (f.on) q.roots[f.on] = f.a; MADE.set(s.id, q); if (q) SHEET.set(s.id, s); } return q; }
 export const swimBy = (id: string) => MADE.get(id) || null;
+/** the sheet it was laid out from: for whoever sculpts it away from the page (worker.ts) */
+export const swimSheet = (id: string) => SHEET.get(id);
 export const swimBones = (b: Swim): string[] => [...Array.from({ length: b.joints ?? JOINTS }, (_, i) => 's' + i), 'jaw', ...(b.roots.fl ? ['flR', 'flL'] : []), ...(b.roots.hl ? ['hlR', 'hlL'] : []), ...(flies(b) ? ['armR', 'handR', 'armL', 'handL'] : []), ...limbNames(b)];
 const jointAt = (b: Swim, i: number) => mix(b.x0, b.head, i / ((b.joints ?? JOINTS) - 1));
 /** the two joints a place along it hangs from, and how much from the second */
