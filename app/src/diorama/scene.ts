@@ -71,7 +71,7 @@ export interface Scene { ambush?: import('./ambush').Ambush;   // (a snake that 
   id: string; site: string; story?: boolean; name: string; where: string; when: string; t: number; caption: string; at: [number, number]; world_m: { w: number; h: number }; open?: { x: number; y: number; across_m: number; wide_m?: number }; card?: { x: number; y: number; wide_m: number }; turn_deg?: number; reach?: number[];   // (reach: how many phone screens wide and high the reader may roam, 5 by 3 if not said, and how far its middle lies east and north of the opening, in the same screens)
   unit_m?: number;                              // how many metres one unit of the scene's plan is (1 if not said): a sea floor of animals as long as a finger is planned in units of a few centimetres
   pal?: Record<string, string>; green?: number;  // colours that differ from its land's own, and how much of the plants its land would have (1 if not said)
-  land?: Land; acts?: Act[]; acts_s?: number;   // what the land itself does, and how long before it begins again (weather.ts)
+  land?: Land | 'country'; acts?: Act[]; acts_s?: number;   // what the land itself does, and how long before it begins again (weather.ts)
   light: { from: string; sun_from: string; shadow: number }; ground: Part[]; never: string[]; cast: Cast[]; ties?: [string, string, number][];   // who ate whom: [eater, eaten, 1 when the meal itself was found], from the place's food web
   behaviour: { from: string; together: string; rules: string[] }; grid?: Grid;
   decisions: Record<string, Decision>; refs: Record<string, { a: string; y: number; t: string; j: string; d: string }> }
