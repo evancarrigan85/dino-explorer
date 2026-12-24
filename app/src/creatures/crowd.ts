@@ -22,7 +22,7 @@ const turn = (now: number) => { if (now < rest) return; let first = 0, kept = 0;
   // (a device that takes long over each picture is left as long again to answer the finger on it)
   if (L.length) { busy += (performance.now() - began - busy) * 0.3; rest = busy > 24 ? performance.now() + busy : 0; } };
 /** they all turn with the one clock of the app (engine/pace.ts), as small pictures beside whatever the reader is looking at */
-export const join = (o: One) => { if (!ALL.size) off = run({ part: 'side', awake: () => [...ALL.keys()].some(q => q.awake()), paint: turn }); ALL.set(o, false); wake(); return () => { ALL.delete(o); if (!ALL.size) off(); }; };
+export const join = (o: One) => { if (!ALL.size) off = run({ part: 'side', awake: () => [...ALL.keys()].some(q => q.awake()), empty: () => [...ALL].some(([q, was]) => !was && q.awake()), paint: turn }); ALL.set(o, false); wake(); return () => { ALL.delete(o); if (!ALL.size) off(); }; };
 
 export const hash = (a: number, b: number, c = 0) => chance(a + c * 137.31, b + c * 11.7);
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };

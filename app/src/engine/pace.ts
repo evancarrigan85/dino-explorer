@@ -11,7 +11,9 @@ export interface Runner {
   /** the most times a second it wants (a side picture gets 12 at the most) */
   fps?: number;
   /** a main picture that wants the device to itself: the side ones hold still while it is awake */
-  alone?: boolean }
+  alone?: boolean;
+  /** a side picture that is not there at all yet: it gets a turn four times a second even beside one that is alone, until it is */
+  empty?(): boolean }
 const STEPS = [1, 0.82, 0.68, 0.56, 0.46], ALL = new Map<Runner, number>(), JOBS: { f: () => unknown; done: (v: unknown) => void; no: (e: unknown) => void }[] = [], KEY = 'before-us-pace';
 let raf = 0, last = 0, step = 0, half = false, gaps: number[] = [], finger = 0, turn = 0, idle = 0;
 try { step = Math.min(STEPS.length - 1, Math.max(0, +(sessionStorage.getItem(KEY) || 0) || 0)); } catch { /* begins sharp */ }
@@ -29,7 +31,7 @@ const settle = (gap: number, want: number) => { if (gap > 400 && ++stuck < 4) re
   if (step < STEPS.length - 1) { step++; try { sessionStorage.setItem(KEY, String(step)); } catch { /* the same */ } } else half = true; };
 const beat = (now: number) => { raf = 0; const gap = last ? now - last : 16; let main = false, alone = false;
   for (const [r, was] of ALL) { if (r.part !== 'main' || !r.awake()) continue; main = true; alone ||= !!r.alone; const want = 1000 / (half ? Math.min(30, r.fps ?? 60) / 1.5 : r.fps ?? 60); if (now - was < want - 3) continue; if (was) settle(now - was, want); ALL.set(r, now); r.paint(now, was ? Math.min(0.2, (now - was) / 1000) : 0); }
-  if (!alone && !held(now)) { const busy = main && gap >= 40, L = [...ALL].filter(([r, was]) => r.part === 'side' && r.awake() && now - was >= (busy ? 1000 : 1000 / Math.min(12, r.fps ?? 12) - 3))   /* (beside a large one that is slow, a small one still gets its turn, once a second: or it would never be there at all) */.sort((a, b) => a[1] - b[1]), n = main ? 1 : 2, began = performance.now(); for (const [r, was] of L.slice(0, n)) { ALL.set(r, now); r.paint(now, was ? Math.min(0.2, (now - was) / 1000) : 0); if (performance.now() - began > 6) break; } turn++; }
+  if (!held(now)) { const busy = main && gap >= 40, L = [...ALL].filter(([r, was]) => r.part === 'side' && r.awake() && (!alone || !!r.empty?.()) && now - was >= (alone ? 250 : busy ? 1000 : 1000 / Math.min(12, r.fps ?? 12) - 3))   /* (beside a large one that is slow, a small one still gets its turn, once a second: or it would never be there at all) */.sort((a, b) => a[1] - b[1]), n = main ? 1 : 2, began = performance.now(); for (const [r, was] of L.slice(0, n)) { ALL.set(r, now); r.paint(now, was ? Math.min(0.2, (now - was) / 1000) : 0); if (performance.now() - began > 6) break; } turn++; }
   last = now; wake(); if (!raf) last = 0; };
 /** set everything going again, if any of it is awake */
 export const wake = () => { if (raf || document.hidden) return; for (const r of ALL.keys()) if (r.awake()) { raf = requestAnimationFrame(beat); return; } };
