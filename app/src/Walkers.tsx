@@ -43,11 +43,11 @@ function Head({ s, who, px }: { s: Sheet; who: Who; px: number }) { const cv = u
     const leave = join(me), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }); io.observe(c); wake(); return () => { leave(); io.disconnect(); }; }, [s, who, px]);
   return <canvas ref={cv} className="wk-head" style={{ width: px, height: px }} data-who={who} aria-hidden="true" />; }
 
-/** the walkers at the head of the family's line, each at its own true height. `own`: the reader's height, where they gave one: the two older ones stand as tall, if that is a child's height; a grown-up stands beside them */
-export function LineUp({ ppm, speed, wet, own }: { ppm: number; speed: number; wet: boolean; own: number | null }) { const w = useWalkers(), mine = own && own >= 1 && own <= 1.5 ? own : null;
+/** the walkers at the head of the family's line, each at its own true height. `own`: the reader's own height, where they gave one: then they stand there too */
+export function LineUp({ ppm, speed, wet, own }: { ppm: number; speed: number; wet: boolean; own: number | null }) { const w = useWalkers();
   const one = (key: string, s: Sheet, len: number, b: string, small: string, boat = false) => { const k = len / s.len, r = room(s, ppm * k); return <li key={key} data-walker={key} className={'fam-me' + (boat ? ' boat' : '')} style={{ width: Math.max(48, b.length * 7.3 + 12, small.length * 6.2 + 10, r.w + 8) }}><span className="fam-stand" style={{ width: r.w * 1.3 + 12 }}><Creature id={s.id} ppm={ppm * k} speed={speed / k} fps={15} /></span><b>{b}</b><small>{small}</small></li>; };
-  return <>{own && !mine && one('you', castSheet(wet ? 'kid-swims' : 'kid')!, own, 'You', own.toFixed(1) + ' m')}
-    {w.kids.map(k => { const tall = k !== 'little' && mine || TALL[k], dry = wet && k === 'little'; return one(k, sheetFor(w, k, wet && !dry), tall, w.looks[k].name || SHORT[k], tall.toFixed(1) + ' m', dry); })}
+  return <>{own && one('you', castSheet(wet ? 'kid-swims' : 'kid')!, own, 'You', own.toFixed(1) + ' m')}
+    {w.kids.map(k => { const tall = TALL[k], dry = wet && k === 'little'; return one(k, sheetFor(w, k, wet && !dry), tall, w.looks[k].name || SHORT[k], tall.toFixed(1) + ' m', dry); })}
     {w.dog && (() => { const s = sheetFor(w, w.dog), b = BODIES[s.id], up = DOG_TALL[w.dog]; return one(w.dog, s, castSheet(w.dog) ? s.len : up / (b?.hind.at[1] ?? 0.5), SHORT[w.dog], up.toFixed(2) + ' m high', wet); })()}</>; }
 
 // ── the words for what can be chosen (look.ts has the colours, in this order) ──
