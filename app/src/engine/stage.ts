@@ -34,7 +34,7 @@ interface Mesh { vao: WebGLVertexArrayObject; buf: WebGLBuffer; n: number; room:
 interface Pic { tex: WebGLTexture; fb: WebGLFramebuffer; w: number; h: number }
 interface Here { h: WebGLTexture; pic: WebGLTexture; g: Ground; tone: Pic[] | null }
 /** the sky as it was painted a moment ago: for which moment, which way it looked, how wide */
-interface Sky { p: Pic; k: number; look: number[]; wide: [number, number]; f: V3 }
+interface Sky { p: Pic; k: number; look: number[]; wide: [number, number]; f: V3; /** how many of its strips are painted (SLICES) */ done: number }
 const SUN = P.SUN, SUNW = P.SUNW, U = { glow: 1, hgt: 3, pic: 4, sh: 5, nzL: 8, nzD: 9, toneA: 10, toneB: 11, dome: 12, skyA: 13, skyB: 14 } /* (7 has the texture packs) */, BEAT = 0.5 /* seconds from one sky to the next */, BIG = 1.3, SOFTER = 0.6, STRIP = 8, SLICES = 8;
 /** where the largest animals' own shadows lie, beside the sun's map: three large corners, and eight small ones for those further off */
 const CORNERS = [[0, 0, 512], [512, 0, 512], [0, 512, 512], ...[[512, 512], [768, 512], [512, 768], [768, 768], [0, 1024], [256, 1024], [512, 1024], [768, 1024]].map(c => [...c, 256])];

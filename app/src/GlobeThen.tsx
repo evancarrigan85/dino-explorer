@@ -15,6 +15,7 @@ import globeJson from './content/globe.json';
 import { Sil, livedWords, alive, type Life, type Paper } from './GlobeLife';
 import type { HowId } from './GlobeHow';
 import { authors } from './cite';
+import { tempOf } from './moment/temp';
 
 /** the firsts and lasts of life (content/eras.json, the guardrails): when each first appears in the fossil record, or when a group was last seen */
 export interface First { id: string; name: string; first?: number; last?: number; how: string; papers: Paper[] }
@@ -32,11 +33,8 @@ export interface Engine { MAXT: number; seaLevel(t: number): number; seaShare(t:
 /** a moment's numbers: the temperature, the sea level, the seas over the continents (and today's share of them), the ice then and today, and
     where the oldest map of the land begins */
 export interface ThenIn { t: number; T: number | null; sl: number | null; share: Share | null; seas0: number | null; ice: IceReach; ice0: IceReach; maxt: number }
-// Earth's average temperature, °C (null before 540 million years ago, where the curve stops): one value a million years (Scotese et al. 2021),
-// which hides the Ice Age's swings, so inside the Ice Age the cooling is worked out from the sea level, about 6 °C colder than today when the
-// sea was 125 m down
-export const tempAt = (t: number, sea: (t: number) => number) => { const C = G.climate; if (t > C.temp.length - 1) return null; if (t < 2.58) return C.today + 6.1 * sea(t) / 125;
-  const i = Math.floor(t), k = t - i; return (C.temp[i] * (1 - k) + C.temp[Math.min(C.temp.length - 1, i + 1)] * k) / 10; };
+// Earth's average temperature, °C (null before 540 million years ago), and how it is known: moment/temp.ts
+export const tempAt = (t: number, sea: (t: number) => number) => tempOf(G.climate, t, sea);
 const SEAS_ANY = 100;   // (any moment the coast maps cover: each answer carries today's share with it)
 /** a moment's numbers, read from the engine (share: pass it when the globe has it already; null leaves it out, as the lede does) */
 export const thenIn = (W: Engine, t: number, share?: Share | null): ThenIn => { const any = W.seaShare(SEAS_ANY);
