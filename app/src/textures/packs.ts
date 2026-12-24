@@ -19,6 +19,9 @@ export function packsOn(gl: WebGL2RenderingContext, all = true): boolean { const
   for (const to = all ? got.length : Math.min(got.length, o.n + 2); o.n < to; o.n++) gl.texSubImage3D(T, 0, 0, 0, o.n, SIZE, SIZE, 1, gl.RGBA, gl.UNSIGNED_BYTE, got[o.n]);
   if (o.n < got.length) { gl.bindTexture(T, o.tex); gl.activeTexture(gl.TEXTURE0); return false; }
   gl.generateMipmap(T); const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(T, e.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(ANISO, gl.getParameter(e.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); gl.deleteTexture(o.tex); o.tex = o.next; o.next = null; gl.activeTexture(gl.TEXTURE0); return o.full = true; }
+/** how carefully ground that runs away from us is read: all of it for a picture that stays, half for one that is gone in a moment */
+const READ = new WeakMap<WebGL2RenderingContext, number>();
+export function care(gl: WebGL2RenderingContext, n: number) { const s = SET.get(gl), e = s?.full && gl.getExtension('EXT_texture_filter_anisotropic'); if (!e || READ.get(gl) === n) return; READ.set(gl, n); gl.activeTexture(gl.TEXTURE0 + UNIT); gl.texParameterf(gl.TEXTURE_2D_ARRAY, e.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(n, gl.getParameter(e.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); gl.activeTexture(gl.TEXTURE0); }
 /** tell a painter where they are, once, when it is made */
 export const packsFor = (gl: WebGL2RenderingContext, p: WebGLProgram) => { const u = gl.getUniformLocation(p, 'packs'); if (u) { gl.useProgram(p); gl.uniform1i(u, UNIT); } };
 /** for a shader: `pk(where, layer)` gives the slope (x, y: about −1 to 1) and the tone (z: −½ to ½), `pkg` the same with its own sense of scale (inside a branch) */
