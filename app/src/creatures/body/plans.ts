@@ -4,7 +4,7 @@ import type { Pt, Sheet } from '../draw';
 import { RIGS } from '../rigs';
 import { fromRig, type Extra } from './convert';
 import { CAT_FACE, canStand, feathers, fromSheet } from './generate';
-import { CAST } from '../cast';
+import { CAST, CHILDREN } from '../cast';
 import { SHEETS } from '../sheets';
 import { backOf, cheeksOf, cornerOf, earOf, edge, faceOf, fanOf, frillOf, isFrill, jawAt, jaws, lidsOf, lift, type Face } from './faces';
 import { backAt, fleshOf, toesOf, type Make } from './flesh';
@@ -151,6 +151,6 @@ const EXTRA: Record<string, Extra> = {
   'arctodus-short-faced-bear': { make: 'bear', face: 'bear', wide: 0.68, neck: 0.8, gap: 0.56, head: HEAD.bear } };
 /** a sheet's own extra parts, added to what its plan made: lists grow, single things are replaced */
 const withMore = (b: Body, m: Sheet['more']): Body => { if (!m) return b; const o = { ...b } as Record<string, unknown>; for (const [k, v] of Object.entries(m)) o[k] = Array.isArray(v) && Array.isArray(o[k]) ? [...o[k] as unknown[], ...v] : v; return o as unknown as Body; };
-const MADE: Record<string, () => Body> = { ...Object.fromEntries([...SHEETS, ...CAST].filter(canStand).map(s => [s.id, () => withMore(fromSheet(s), s.more)])), ...Object.fromEntries([...SHEETS, ...CAST].filter(isPerson).map(s => [s.id, () => personOf(s)])), ...Object.fromEntries(Object.entries(EXTRA).map(([id, e]) => [id, () => { const s = [...SHEETS, ...CAST].find(q => q.id === id), r = RIGS[id], quills: Quill[] = []; if (s?.wing && r.arm) feathers(s, r.arm, r.spine[r.neck][2], quills); return fromRig(id, r, quills.length ? { ...e, quills } : e); }])), ...Object.fromEntries(Object.entries(BY_HAND).map(([id, b]) => [id, () => b])) }, DONE = new Map<string, Body>();
+const MADE: Record<string, () => Body> = { ...Object.fromEntries([...SHEETS, ...CAST].filter(canStand).map(s => [s.id, () => withMore(fromSheet(s), s.more)])), ...Object.fromEntries([...SHEETS, ...CAST, ...CHILDREN].filter(isPerson).map(s => [s.id, () => personOf(s)])), ...Object.fromEntries(Object.entries(EXTRA).map(([id, e]) => [id, () => { const s = [...SHEETS, ...CAST].find(q => q.id === id), r = RIGS[id], quills: Quill[] = []; if (s?.wing && r.arm) feathers(s, r.arm, r.spine[r.neck][2], quills); return fromRig(id, r, quills.length ? { ...e, quills } : e); }])), ...Object.fromEntries(Object.entries(BY_HAND).map(([id, b]) => [id, () => b])) }, DONE = new Map<string, Body>();
 /** every animal that has a body in the round; each is worked out the first time it is wanted */
 export const BODIES: Record<string, Body> = new Proxy({} as Record<string, Body>, { get: (_, id) => { const k = String(id); let b = DONE.get(k); if (!b && Object.hasOwn(MADE, k)) DONE.set(k, b = MADE[k]()); return b as Body; }, has: (_, id) => Object.hasOwn(MADE, String(id)), ownKeys: () => Object.keys(MADE), getOwnPropertyDescriptor: (_, id) => Object.hasOwn(MADE, String(id)) ? { enumerable: true, configurable: true } : undefined });
