@@ -16,9 +16,10 @@ export const EYE = 1.1, LOW = 0.55, THIRD = 1 / 3;
 /** how high a picture it sees, for how wide it is: more in a tall one, or nobody long would fit (half of it, as a slope) */
 const tall = (aspect: number) => Math.min(0.6, 0.343 * Math.max(1, 1.2 / aspect));
 /** how soon it follows, turns a second. (0.35 is most of the way in a second. The glides, inside `stand`, are slower: they are a walk, not a step) */
-const PACE: Record<Shot['kind'], number> = { arrive: 0.3, along: 0.35, meet: 0.32, wide: 0.28, rest: 0.38 };
-/** it goes along as somebody walking beside does: a breath late when they set off, a step further when they stop; and when they turn round it takes four seconds over walking round them. So it looks back, a glance every so often, and weighs them: for where they are, and for how they stand */
-const GLANCE = 0.4, SOON = [0.42, 0.774, 0.08, -0.274], LATE = Array.from({ length: 10 }, (_, i) => (1 - Math.cos(Math.PI * 2 * (i + 0.5) / 10)) / 10);
+const PACE: Record<Shot['kind'], number> = { arrive: 0.3, along: 0.35, meet: 0.32, wide: 0.28, rest: 0.34 }, DONE = 16;
+/** It goes along as somebody walking beside does: a breath late when they set off, half a step further when they stop; and when they turn round it takes four seconds over walking round them. So it looks back over the last
+ *  few seconds, and weighs what it saw: [how long ago, how much it counts for where they are, how much for how they stand] */
+const GLANCES: [Sec, number, number][] = [[0.1, 0.5, 0], [0.3, 0.85, 0], [0.7, -0.35, 0], ...Array.from({ length: 8 }, (_, i): [Sec, number, number] => [(i + 0.5) / 2, 0, (1 - Math.cos(Math.PI * 2 * (i + 0.5) / 8)) / 8])];
 
 /** a place to stand: what it looks at (x, z), from which way round (0: from +z, more towards +x), from how far, how high its eye is, where on the picture the skyline and the animal are (-1 to 1) */
 interface Stand { x: number; z: number; a: number; d: number; e: number; v: number; s: number }
@@ -29,18 +30,22 @@ function whole(who: readonly One[], R: Room): Stand { const ty = tall(R.aspect),
   const a = mix(0.62, 0.8, thin) * (face / w) * (who.length > 1 ? 0.7 : 1), ca = Math.cos(a), sa = Math.sin(a), e = mix(LOW, EYE, sm(0.25, 0.9, T));
   // (it looks slightly up at those bigger than a child, if they have room that way, and slightly down at the rest: so the skyline is on the lower third, or on the upper)
   const v = T > 2 * e || T > 1.2 * e && 0.5 * L / (share * tx) > e / (ty * (0.86 - THIRD)) ? -THIRD : THIRD;
-  // (from the first of them to the last, as the camera sees them, and how far towards us they reach: what is nearer looks bigger)
-  let lo = 1e9, hi = -1e9, near = 0, turn = 0; for (const o of who) { const c = Math.cos(o.h + a), q = Math.sin(o.h + a), X = (o.x - x) * ca - (o.z - z) * sa, half = 0.5 * o.len * Math.abs(c) + 0.16 * o.len * Math.abs(q); lo = Math.min(lo, X - half); hi = Math.max(hi, X + half); near = Math.max(near, (o.x - x) * sa + (o.z - z) * ca + 0.5 * o.len * Math.abs(q)); turn += c * o.len / w; } const mid = (lo + hi) / 2;
-  return { x: x + mid * ca, z: z - mid * sa, a, d: Math.max((hi - lo) / 2 / (share * tx) + 0.6 * near, (T - e) / (ty * (0.86 - v)) + near, e / (ty * (0.86 + v)) + near, 1.7), e, v, s: -Math.min(0.16, 0.94 - share) * cl(turn * 1.4, -1, 1) }; }
+  // (from the first of them to the last, as the camera sees them, with room to turn round in; and how far towards us they reach: what is nearer looks bigger)
+  let lo = 1e9, hi = -1e9, near = 0, turn = 0; for (const o of who) { const c = Math.cos(o.h + a), q = Math.sin(o.h + a), X = (o.x - x) * ca - (o.z - z) * sa, half = o.len * (0.38 + 0.15 * Math.abs(c)); lo = Math.min(lo, X - half); hi = Math.max(hi, X + half); near = Math.max(near, (o.x - x) * sa + (o.z - z) * ca + 0.5 * o.len * Math.abs(q)); turn += c * o.len / w; } const mid = (lo + hi) / 2;
+  const d = Math.max((hi - lo) / 2 / (share * tx) + 0.6 * near, (T - e) / (ty * (0.86 - v)) + near, e / (ty * (0.86 + v)) + near, 1.7); return { x: x + mid * ca, z: z - mid * sa, a, d, e, v, s: -Math.min(0.2, 0.95 - (hi - lo) / 2 / (tx * (d - 0.6 * near))) * cl(turn * 1.4, -1, 1) }; }
 /** close: where two of them meet. (One alone: its face) */
 function close(who: readonly One[], W: Stand, R: Room): Stand { const [o, k] = who, c = Math.cos(o.h), s = Math.sin(o.h), u = k ? cl((k.x - o.x) * c + (k.z - o.z) * s, -0.5 * o.len, 0.5 * o.len) : 0.42 * o.len, nx = o.x + c * u, nz = o.z + s * u, gap = k ? Math.hypot(k.x - nx, k.z - nz) : 0, ty = tall(R.aspect), top = Math.max(0.9 * o.tall, k?.tall ?? 0);
-  return { ...W, x: k ? (nx + k.x) / 2 : nx, z: k ? (nz + k.z) / 2 : nz, a: W.a * 0.45, d: Math.min(W.d * 0.9, Math.max((0.5 + 0.16 * o.len + 0.5 * gap) / (0.72 * ty * R.aspect), W.e / (ty * (0.9 + W.v)), (top - W.e) / (ty * (0.9 - W.v)), 1.5)), s: W.s * 0.5 }; }
+  return { ...W, x: k ? (nx + k.x) / 2 : nx, z: k ? (nz + k.z) / 2 : nz, a: W.a * 0.45, d: Math.min(W.d * 0.9, Math.max((0.3 + 0.16 * o.len + 0.5 * gap) / (0.76 * ty * R.aspect), W.e / (ty * (0.9 + W.v)), (top - W.e) / (ty * (0.9 - W.v)), 1.5)), s: W.s * 0.5 }; }
 /** the same place, as someone stands there who breathes, and shifts from one foot to the other */
 const alive = (F: Stand, t: Sec): Stand => ({ ...F, a: F.a + 0.02 * Math.sin(t * 0.33 + 1), d: F.d * (1 + 0.02 * Math.sin(t * 0.46)), e: F.e * (1 + 0.02 * Math.sin(t * 0.57 + 2)) });
-/** where it stands for a shot, `u` seconds after that was asked for; and where it then goes by itself, and how far it has got. `then(j)`: the same shot, j glances ago */
-function stand(S: Shot, u: Sec, t: Sec, R: Room, then: (j: number) => Shot): [Stand, Stand, number] { let W: Stand, C: Stand | null = null; const meets = S.kind === 'meet'; if (R.still) { W = whole(S.who, R); if (meets) C = close(S.who, W, R); return [C ?? W, C ?? W, 0]; }
-  W = { x: 0, z: 0, a: 0, d: 0, e: 0, v: 0, s: 0 }; if (meets) C = { ...W }; for (let j = 0; j < LATE.length; j++) { const { who } = then(j), F = whole(who, R), add = (to: Stand, q: Stand) => { const l = LATE[j], n = SOON[j] ?? 0; to.x += n * q.x; to.z += n * q.z; to.a += l * q.a; to.d += l * q.d; to.e += l * q.e; to.v += l * q.v; to.s += l * q.s; }; add(W, F); if (C) add(C, close(who, F, R)); }
-  const A = alive(W, t); if (S.kind === 'arrive') return [alive({ ...W, a: W.a * 0.5 + 0.12, d: W.d * 2.2, s: W.s * 1.3 }, t), A, settle(u - 1.1, 'camera', 1, 0.13)]; if (C) return [A, alive(C, t), settle(u - 1.6, 'camera', 1, 0.2)]; if (S.kind === 'wide') W.d *= 1.15; else if (S.kind === 'rest') W.d *= 1.08; else return [A, A, 0]; const far = alive(W, t); return [far, far, 0]; }
+/** where it will come to rest for a shot */
+const rests = (S: Shot, R: Room): Stand => { const W = whole(S.who, R); return S.kind === 'meet' ? close(S.who, W, R) : W; };
+/** how long a way it is from one place to another: a long one takes it longer, or it would rush */
+const trip = (p: Stand, q: Stand) => 1 + 0.45 * Math.min(2, Math.hypot(p.x - q.x, p.z - q.z) / Math.max(p.d, q.d) + Math.abs(Math.log(p.d / q.d)) + 0.5 * Math.abs(p.a - q.a));
+/** where it stands for a shot, `u` seconds after that was asked for; and where it then goes by itself, and how far it has got. `then(j)`: the same shot, j glances ago; `long`: how much longer than usual it takes to get there */
+function stand(S: Shot, u: Sec, t: Sec, R: Room, long: number, then: (j: number) => Shot): [Stand, Stand, number] { if (R.still) { const F = rests(S, R); return [F, F, 0]; }
+  const zero = (): Stand => ({ x: 0, z: 0, a: 0, d: 0, e: 0, v: 0, s: 0 }), add = (to: Stand, q: Stand, n: number, l: number) => { to.x += n * q.x; to.z += n * q.z; to.d += n * q.d; to.a += l * q.a; to.e += l * q.e; to.v += l * q.v; to.s += l * q.s; }, W = zero(), C = S.kind === 'meet' ? zero() : null; GLANCES.forEach(([, n, l], j) => { const { who } = then(j), F = whole(who, R); add(W, F, n, l); if (C) add(C, close(who, F, R), n, l); });
+  const A = alive(W, t); if (S.kind === 'arrive') return [alive({ ...W, a: W.a * 0.5 + 0.12, d: W.d * 2.2, s: W.s * 1.3 }, t), A, settle(u - 1.1, 'camera', 1, 0.13)]; if (C) return [A, alive(C, t), settle(u - 1.6 - 3.4 * (long - 1), 'camera', 1, 0.2)]; if (S.kind === 'wide') W.d *= 1.15; else if (S.kind === 'rest') W.d *= 1.08; else return [A, A, 0]; const far = alive(W, t); return [far, far, 0]; }
 
 const flat = () => 0;
 /** the lie of the ground round a place, without its small bumps */
@@ -52,9 +57,10 @@ const between = (A: Cam, F: Stand, w: number, R: Room): Cam => { const B = put(F
 const way = (C: Cam, who: readonly One[]) => { let p = 0; for (const o of who) { const c = Math.abs(Math.cos(o.h)), s = Math.abs(Math.sin(o.h)), l = 0.55 * o.len + 0.5, b = 0.2 * o.len + 0.6, w = 1 - sm(1.05, 2.2 + 1.5 / o.len, Math.abs(C.x - o.x) / Math.hypot(l * c, b * s)); if (w > 0) p += Math.pow(w * over(o.z + Math.hypot(l * s, b * c) - C.z, 0, 0.3), 6); } return Math.pow(p, 1 / 6); };
 
 /** where the eye is, and what it looks at */
-export function direct(asked: (t: Sec) => readonly Shot[], t: Sec, R: Room): Eye { const shots = asked(t), fov = 2 * Math.atan(tall(R.aspect)), g = R.ground ?? flat, back: (readonly Shot[])[] = [], who: [readonly One[], number][] = []; let C: Cam | null = null, far = 5, i = shots.length - 1; while (i > 0 && (shots[i].since > t || t - shots[i].since < 9 && !R.still)) i--;   // (what was asked for before that is over and done with)
+export function direct(asked: (t: Sec) => readonly Shot[], t: Sec, R: Room): Eye { const shots = asked(t), fov = 2 * Math.atan(tall(R.aspect)), g = R.ground ?? flat, back: (readonly Shot[])[] = [], who: [readonly One[], number][] = []; let C: Cam | null = null, far = 5, i = shots.length - 1; while (i > 0 && (shots[i].since > t || t - shots[i].since < DONE && !R.still)) i--;   // (what was asked for before that is over and done with)
   for (; i < shots.length; i++) { const S = shots[i], u = Math.max(0, t - S.since); if (S.since > t && C) break; let first: Shot | undefined; const find = (L: readonly Shot[]) => L.find(o => o.since === S.since && o.kind === S.kind) ?? S;
-    const [A, B, w] = stand(S, u, t, R, j => { const ago = (j + 0.5) * GLANCE; return ago < u ? find(back[j] ??= asked(t - ago)) : first ??= find(asked(S.since)); }), on: number = C && !R.still ? settle(u, 'camera', 1, PACE[S.kind]) : 1;
+    const from = C && !R.still ? asked(S.since) : null, long = from ? trip(rests(from[from.indexOf(find(from)) - 1] ?? S, R), rests(find(from), R)) : 1; if (from) first = find(from);
+    const [A, B, w] = stand(S, u, t, R, long, j => { const [ago] = GLANCES[j]; return ago < u ? find(back[j] ??= asked(t - ago)) : first ??= find(asked(S.since)); }), on: number = C && !R.still ? settle(u, 'camera', 1, PACE[S.kind] / long) : 1;
     C = C ? between(C, A, on, R) : put(A, R); if (w > 0) C = between(C, B, w, R); far = mix(far, mix(A.d, B.d, w), on); for (const d of who) d[1] *= 1 - on; who.push([S.who, on]); }
   if (!C) return { at: [0, EYE, 8], to: [0, EYE, 0], fov }; let push = R.others ? Math.pow(way(C, R.others), 6) : 0; for (const [them, on] of who) push += Math.pow(on * way(C, them), 6);
-  const z = C.z + Math.pow(push, 1 / 6), p = Math.cos(C.pitch) * far; return { at: [C.x, over(C.y, g(C.x, z) + 0.4, 0.1), z], to: [C.x - Math.sin(C.yaw) * p, C.y + Math.sin(C.pitch) * far, C.z - Math.cos(C.yaw) * p], fov }; }
+  const z = C.z + Math.pow(push, 1 / 6), y = over(C.y, g(C.x, z) + 0.4, 0.1), p = Math.cos(C.pitch) * far; return { at: [C.x, y, z], to: [C.x - Math.sin(C.yaw) * p, y + Math.sin(C.pitch) * far, z - Math.cos(C.yaw) * p], fov }; }
