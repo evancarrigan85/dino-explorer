@@ -901,12 +901,13 @@
 "Horvat",
 "et al."
 ],
-"targets": [
-"a:Orobates"
-],
-"title_expected": "Reverse-engineering the locomotion of a stem amniote",
 "type": "journal-article",
-"first": ""
+"targets": [
+"a:Orobates",
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Reverse-engineering the locomotion of a stem amniote"
 },
 "frobisch2009": {
 "doi": "10.1098/rspb.2009.0911",
@@ -22387,5 +22388,548 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"eberth2000": {
+"doi": "10.1669/0883-1351(2000)015<0293:lptpav>2.0.co;2",
+"title": "Lower Permian Terrestrial Paleoenvironments and Vertebrate Paleoecology of the Tambach Basin (Thuringia, Central Germany): The Upland Holy Grail",
+"journal": "PALAIOS",
+"year": 2000,
+"authors": [
+"EBERTH",
+"BERMAN",
+"SUMIDA",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Lower Permian Terrestrial Paleoenvironments and Vertebrate Paleoecology of the Tambach Basin (Thuringia, Central Germany): The Upland Holy Grail"
+},
+"berman1998": {
+"doi": "10.5962/p.215205",
+"title": "Diadectes (Diadectomorpha: Diadectidae) from the early Permian of central Germany, with description of a new species",
+"journal": "Annals of the Carnegie Museum",
+"year": 1998,
+"authors": [
+"Berman",
+"Sumida",
+"Martens"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Diadectes (Diadectomorpha: Diadectidae) from the early Permian of central Germany, with description of a new species"
+},
+"berman2000": {
+"doi": "10.1126/science.290.5493.969",
+"title": "Early Permian Bipedal Reptile",
+"journal": "Science",
+"year": 2000,
+"authors": [
+"Berman",
+"Reisz",
+"Scott",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Early Permian Bipedal Reptile"
+},
+"berman2000sey": {
+"doi": "10.1671/0272-4634(2000)020[0253:rosssf]2.0.co;2",
+"title": "Redescription of Seymouria sanjuanensis (Seymouriamorpha) from the Lower Permian of Germany based on complete, mature specimens with a discussion of paleoecology of the Bromacker locality assemblage",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2000,
+"authors": [
+"Berman",
+"Henrici",
+"Sumida",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Redescription of Seymouria sanjuanensis (Seymouriamorpha) from the Lower Permian of Germany based on complete, mature specimens with a discussion of paleoecology of the Bromacker locality assemblage"
+},
+"berman2004dim": {
+"doi": "10.5962/p.316083",
+"title": "New materials of Dimetrodon teutonis (Synapsida: Sphenacodontidae) from the Lower Permian of Germany",
+"journal": "Annals of the Carnegie Museum",
+"year": 2004,
+"authors": [
+"Berman",
+"Henrici",
+"Sumida",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "New materials of Dimetrodon teutonis (Synapsida: Sphenacodontidae) from the Lower Permian of Germany"
+},
+"muller2006": {
+"doi": "10.1666/0022-3360(2006)80[726:tbrtma]2.0.co;2",
+"title": "The Basal Reptile Thuringothyris Mahlendorffae (amniota: Eureptilia) from the Lower Permian of Germany",
+"journal": "Journal of Paleontology",
+"year": 2006,
+"authors": [
+"MÜLLER",
+"BERMAN",
+"HENRICI",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "The basal reptile Thuringothyris mahlendorffae (Amniota: Eureptilia) from the Lower Permian of Germany"
+},
+"klembara2007": {
+"doi": "10.2992/0097-4463(2007)76[53:fdosol]2.0.co;2",
+"title": "First Description of Skull of Lower Permian Seymouria Sanjuanensis (seymouriamorpha: Seymouriidae) at an Early Juvenile Growth Stage",
+"journal": "Annals of Carnegie Museum",
+"year": 2007,
+"authors": [
+"Klembara",
+"Berman",
+"Henrici",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "First description of skull of Lower Permian Seymouria sanjuanensis (Seymouriamorpha: Seymouriidae) at an early juvenile growth stage"
+},
+"voigt2007": {
+"doi": "10.1671/0272-4634(2007)27[553:fwtaop]2.0.co;2",
+"title": "First well-established track-trackmaker association of paleozoic tetrapods based on Ichniotherium trackways and diadectid skeletons from the Lower Permian of Germany",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2007,
+"authors": [
+"Voigt",
+"Berman",
+"Henrici"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "First well-established track-trackmaker association of Paleozoic tetrapods based on Ichniotherium trackways and diadectid skeletons from the Lower Permian of Germany"
+},
+"berman2011": {
+"doi": "10.2992/007.080.0106",
+"title": "Rotaryus gothae, a New Trematopid (Temnospondyli: Dissorophoidea) from the Lower Permian of Central Germany",
+"journal": "Annals of Carnegie Museum",
+"year": 2011,
+"authors": [
+"Berman",
+"Henrici",
+"Martens",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Rotaryus gothae, a New Trematopid (Temnospondyli: Dissorophoidea) from the Lower Permian of Central Germany"
+},
+"berman2014": {
+"doi": "10.1007/978-94-007-6841-3_5",
+"title": "First European Record of a Varanodontine (Synapsida: Varanopidae): Member of a Unique Early Permian Upland Paleoecosystem, Tambach Basin, Central Germany",
+"journal": "Vertebrate Paleobiology and Paleoanthropology",
+"year": 2014,
+"authors": [
+"Berman",
+"Henrici",
+"Sumida",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "First European Record of a Varanodontine (Synapsida: Varanopidae): Member of a Unique Early Permian Upland Paleoecosystem, Tambach Basin, Central Germany"
+},
+"nyakatura2015": {
+"doi": "10.1371/journal.pone.0137284",
+"title": "A Three-Dimensional Skeletal Reconstruction of the Stem Amniote Orobates pabsti (Diadectidae): Analyses of Body Mass, Centre of Mass Position, and Joint Mobility",
+"journal": "PLOS ONE",
+"year": 2015,
+"authors": [
+"Nyakatura",
+"Allen",
+"Lauströer",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "A Three-Dimensional Skeletal Reconstruction of the Stem Amniote Orobates pabsti (Diadectidae): Analyses of Body Mass, Centre of Mass Position, and Joint Mobility"
+},
+"buchwitz2018": {
+"doi": "10.7717/peerj.4346",
+"title": "On the morphological variability of Ichniotherium tracks and evolution of locomotion in the sistergroup of amniotes",
+"journal": "PeerJ",
+"year": 2018,
+"authors": [
+"Buchwitz",
+"Voigt"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "On the morphological variability of Ichniotherium tracks and evolution of locomotion in the sistergroup of amniotes"
+},
+"berman2020": {
+"doi": "10.2992/007.086.0103",
+"title": "New Primitive Caseid (Synapsida, Caseasauria) from the Early Permian of Germany",
+"journal": "Annals of Carnegie Museum",
+"year": 2020,
+"authors": [
+"Berman",
+"Maddin",
+"Henrici",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "New Primitive Caseid (Synapsida, Caseasauria) from the Early Permian of Germany"
+},
+"gee2020": {
+"doi": "10.1093/zoolinnean/zlz170",
+"title": "Size matters: the effects of ontogenetic disparity on the phylogeny of Trematopidae (Amphibia: Temnospondyli)",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2020,
+"authors": [
+"Gee"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Size matters: the effects of ontogenetic disparity on the phylogeny of Trematopidae (Amphibia: Temnospondyli)"
+},
+"berman2021": {
+"doi": "10.3389/fevo.2021.674173",
+"title": "The Early Permian Bolosaurid Eudibamus cursoris: Earliest Reptile to Combine Parasagittal Stride and Digitigrade Posture During Quadrupedal and Bipedal Locomotion",
+"journal": "Frontiers in Ecology and Evolution",
+"year": 2021,
+"authors": [
+"Berman",
+"Sumida",
+"Henrici",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "The Early Permian Bolosaurid Eudibamus cursoris: Earliest Reptile to Combine Parasagittal Stride and Digitigrade Posture During Quadrupedal and Bipedal Locomotion"
+},
+"scholze2021": {
+"doi": "10.26907/2542-064x.2021.3.338-350",
+"title": "Early Permian Palaeotemperature Values Proposed for Continental Red-Bed Deposits of the Tambach Formation at the Bromacker Section",
+"journal": "Uchenye Zapiski Kazanskogo Universiteta. Seriya Estestvennye Nauki",
+"year": 2021,
+"authors": [
+"Scholze",
+"Pint"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "Scholze",
+"title_expected": "Early Permian Palaeotemperature Values Proposed for Continental Red-Bed Deposits of the Tambach Formation at the Bromacker Section"
+},
+"berman2023": {
+"doi": "10.2992/007.088.0302",
+"title": "Origin of the Modern Terrestrial Vertebrate Food Chain",
+"journal": "Annals of Carnegie Museum",
+"year": 2023,
+"authors": [
+"Berman",
+"Henrici",
+"Sumida",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Origin of the Modern Terrestrial Vertebrate Food Chain"
+},
+"calabkova2023": {
+"doi": "10.37520/fi.2023.001",
+"title": "Early Permian diadectomorph tetrapod footprints from the Bromacker locality (Thuringia, Germany) in the National Museum Prague",
+"journal": "Fossil Imprint",
+"year": 2023,
+"authors": [
+"Calábková",
+"Ekrt",
+"Voigt"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Early Permian diadectomorph tetrapod footprints from the Bromacker locality (Thuringia, Germany) in the National Museum Prague"
+},
+"pint2023": {
+"doi": "10.1016/j.palaeo.2023.111749",
+"title": "Contour marks as potential indicators of evaporation rates in the early Permian continental vertebrate site Bromacker (Thuringia, Central Germany)",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2023,
+"authors": [
+"Pint",
+"Hildebrandt",
+"Landwehrs",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Contour marks as potential indicators of evaporation rates in the early Permian continental vertebrate site Bromacker (Thuringia, Central Germany)"
+},
+"macdougall2024": {
+"doi": "10.1038/s41598-023-46581-3",
+"title": "A new recumbirostran ‘microsaur’ from the lower Permian Bromacker locality, Thuringia, Germany, and its fossorial adaptations",
+"journal": "Scientific Reports",
+"year": 2024,
+"authors": [
+"MacDougall",
+"Jannel",
+"Henrici",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "A new recumbirostran ‘microsaur’ from the lower Permian Bromacker locality, Thuringia, Germany, and its fossorial adaptations"
+},
+"ponstein2024": {
+"doi": "10.1098/rsos.231566",
+"title": "A comprehensive phylogeny and revised taxonomy of Diadectomorpha with a discussion on the origin of tetrapod herbivory",
+"journal": "Royal Society Open Science",
+"year": 2024,
+"authors": [
+"Ponstein",
+"MacDougall",
+"Fröbisch"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "A comprehensive phylogeny and revised taxonomy of Diadectomorpha with a discussion on the origin of tetrapod herbivory"
+},
+"marchetti2025": {
+"doi": "10.1016/j.cub.2025.04.077",
+"title": "Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior",
+"journal": "Current Biology",
+"year": 2025,
+"authors": [
+"Marchetti",
+"Logghe",
+"Buchwitz",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior"
+},
+"sumida2025": {
+"doi": "10.1146/annurev-ecolsys-102722-023000",
+"title": "Review of the Pelycosauria Revisited: Pelycosaurian-Grade Synapsida, Their Role in Updated Interpretations of Early Amniotes, and Their Importance in Understanding the Origin of Modern Terrestrial Food Webs and Ecosystems",
+"journal": "Annual Review of Ecology, Evolution, and Systematics",
+"year": 2025,
+"authors": [
+"Sumida"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Review of the Pelycosauria Revisited: Pelycosaurian-Grade Synapsida, Their Role in Updated Interpretations of Early Amniotes, and Their Importance in Understanding the Origin of Modern Terrestrial Food Webs and Ecosystems"
+},
+"canoville2026": {
+"doi": "10.1038/s41598-026-52199-y",
+"title": "Contrasting life history in the diminutive Dimetrodon species from North America and Germany",
+"journal": "Scientific Reports",
+"year": 2026,
+"authors": [
+"Canoville",
+"Knaus",
+"Marchetti",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Contrasting life history in the diminutive Dimetrodon species from North America and Germany"
+},
+"marchetti2026age": {
+"doi": "10.1016/j.gr.2026.02.005",
+"title": "First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution",
+"journal": "Gondwana Research",
+"year": 2026,
+"authors": [
+"Marchetti",
+"Stubenrauch",
+"Käßner",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution"
+},
+"marchetti2026bur": {
+"doi": "10.1038/s42003-026-11396-1",
+"title": "Exceptional taphonomy of a large tetrapod in a burrow and evidence of the earliest secondary occupancy (early Permian, Germany)",
+"journal": "Communications Biology",
+"year": 2026,
+"authors": [
+"Marchetti",
+"Buisson",
+"Herde",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Exceptional taphonomy of a large tetrapod in a burrow and evidence of the earliest secondary occupancy (early Permian, Germany)"
+},
+"marchetti2026tail": {
+"doi": "10.1016/j.isci.2026.116752",
+"title": "The evolutionary significance of the earliest cloacal opening in Synapsida",
+"journal": "iScience",
+"year": 2026,
+"authors": [
+"Marchetti",
+"Logghe",
+"Rebillard",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "The evolutionary significance of the earliest cloacal opening in Synapsida"
+},
+"pint2026": {
+"doi": "10.1007/s12542-026-00778-9",
+"title": "Early Permian conchostracans from the Fossil-Lagerstätte Bromacker, Thuringian Forest Basin, Germany",
+"journal": "PalZ",
+"year": 2026,
+"authors": [
+"Pint",
+"Scholze",
+"Frenzel"
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Early Permian conchostracans from the Fossil-Lagerstätte Bromacker, Thuringian Forest Basin, Germany"
+},
+"rebillard2026": {
+"doi": "10.1038/s41598-025-33381-0",
+"title": "Early Permian terrestrial apex predator regurgitalite indicates opportunistic feeding behaviour",
+"journal": "Scientific Reports",
+"year": 2026,
+"authors": [
+"Rebillard",
+"Jannel",
+"Marchetti",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Early Permian terrestrial apex predator regurgitalite indicates opportunistic feeding behaviour"
+},
+"stubenrauch2026": {
+"doi": "10.1016/j.palaeo.2026.113713",
+"title": "Facies evolution in space and time of the lower Permian Tambach Basin, Thuringia, and its implications",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2026,
+"authors": [
+"Stubenrauch",
+"Störer",
+"Voigt",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Facies evolution in space and time of the lower Permian Tambach Basin, Thuringia, and its implications"
+},
+"stubenrauch2026b": {
+"doi": "10.1127/zdgg/0585",
+"title": "Transport paths and synsedimentary tectonics of the early Permian Tambach Formation, Central Germany",
+"journal": "Zeitschrift der Deutschen Gesellschaft für Geowissenschaften",
+"year": 2026,
+"authors": [
+"Stubenrauch",
+"Richter",
+"Grund",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:bromacker"
+],
+"first": "",
+"title_expected": "Transport paths and synsedimentary tectonics of the early Permian Tambach Formation, Central Germany"
 }
 }

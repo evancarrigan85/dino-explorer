@@ -53,7 +53,7 @@ lheritier2024 | Lhéritier | 2024 | Head anatomy and phylogenomics show the Carb
 tapanila2013 | Tapanila | 2013 | Jaws for a spiral-tooth whorl: CT images reveal novel adaptation and phylogeny in fossil Helicoprion | a:Helicoprion
 botha2007 | Botha-Brink | 2007 | A mixed-age classed 'pelycosaur' aggregation from South Africa: earliest evidence of parental care in amniotes? | a:Heleosaurus
 lyson2016 | Lyson | 2016 | Fossorial origin of the turtle shell | a:Eunotosaurus, t:reptile
-nyakatura2019 | Nyakatura | 2019 | Reverse-engineering the locomotion of a stem amniote | a:Orobates
+nyakatura2019 | Nyakatura | 2019 | Reverse-engineering the locomotion of a stem amniote | a:Orobates, n:bromacker
 frobisch2009 | Fröbisch | 2009 | The Late Permian herbivore Suminia and the early evolution of arboreality in terrestrial vertebrate ecosystems | a:Suminia
 burgess2014 | Burgess | 2014 | High-precision timeline for Earth's most severe extinction | p:permian, e:permian
 sun2012 | Sun | 2012 | Lethally hot temperatures during the Early Triassic greenhouse | p:triassic
@@ -1322,3 +1322,34 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+eberth2000 | Eberth | 2000 | Lower Permian Terrestrial Paleoenvironments and Vertebrate Paleoecology of the Tambach Basin (Thuringia, Central Germany): The Upland Holy Grail | n:bromacker
+berman1998 | Berman | 1998 | Diadectes (Diadectomorpha: Diadectidae) from the early Permian of central Germany, with description of a new species | n:bromacker
+berman2000 | Berman | 2000 | Early Permian Bipedal Reptile | n:bromacker
+berman2000sey | Berman | 2000 | Redescription of Seymouria sanjuanensis (Seymouriamorpha) from the Lower Permian of Germany based on complete, mature specimens with a discussion of paleoecology of the Bromacker locality assemblage | n:bromacker
+berman2004dim | Berman | 2004 | New materials of Dimetrodon teutonis (Synapsida: Sphenacodontidae) from the Lower Permian of Germany | n:bromacker
+muller2006 | Müller | 2006 | The basal reptile Thuringothyris mahlendorffae (Amniota: Eureptilia) from the Lower Permian of Germany | n:bromacker
+klembara2007 | Klembara | 2007 | First description of skull of Lower Permian Seymouria sanjuanensis (Seymouriamorpha: Seymouriidae) at an early juvenile growth stage | n:bromacker
+voigt2007 | Voigt | 2007 | First well-established track-trackmaker association of Paleozoic tetrapods based on Ichniotherium trackways and diadectid skeletons from the Lower Permian of Germany | n:bromacker
+berman2011 | Berman | 2011 | Rotaryus gothae, a New Trematopid (Temnospondyli: Dissorophoidea) from the Lower Permian of Central Germany | n:bromacker
+berman2014 | Berman | 2014 | First European Record of a Varanodontine (Synapsida: Varanopidae): Member of a Unique Early Permian Upland Paleoecosystem, Tambach Basin, Central Germany | n:bromacker
+nyakatura2015 | Nyakatura | 2015 | A Three-Dimensional Skeletal Reconstruction of the Stem Amniote Orobates pabsti (Diadectidae): Analyses of Body Mass, Centre of Mass Position, and Joint Mobility | n:bromacker
+buchwitz2018 | Buchwitz | 2018 | On the morphological variability of Ichniotherium tracks and evolution of locomotion in the sistergroup of amniotes | n:bromacker
+berman2020 | Berman | 2020 | New Primitive Caseid (Synapsida, Caseasauria) from the Early Permian of Germany | n:bromacker
+gee2020 | Gee | 2020 | Size matters: the effects of ontogenetic disparity on the phylogeny of Trematopidae (Amphibia: Temnospondyli) | n:bromacker | 10.1093/zoolinnean/zlz170
+berman2021 | Berman | 2021 | The Early Permian Bolosaurid Eudibamus cursoris: Earliest Reptile to Combine Parasagittal Stride and Digitigrade Posture During Quadrupedal and Bipedal Locomotion | n:bromacker
+scholze2021 | Scholze | 2021 | Early Permian Palaeotemperature Values Proposed for Continental Red-Bed Deposits of the Tambach Formation at the Bromacker Section | n:bromacker |  | Scholze
+berman2023 | Berman | 2023 | Origin of the Modern Terrestrial Vertebrate Food Chain | n:bromacker
+calabkova2023 | Calábková | 2023 | Early Permian diadectomorph tetrapod footprints from the Bromacker locality (Thuringia, Germany) in the National Museum Prague | n:bromacker
+pint2023 | Pint | 2023 | Contour marks as potential indicators of evaporation rates in the early Permian continental vertebrate site Bromacker (Thuringia, Central Germany) | n:bromacker
+macdougall2024 | MacDougall | 2024 | A new recumbirostran ‘microsaur’ from the lower Permian Bromacker locality, Thuringia, Germany, and its fossorial adaptations | n:bromacker
+ponstein2024 | Ponstein | 2024 | A comprehensive phylogeny and revised taxonomy of Diadectomorpha with a discussion on the origin of tetrapod herbivory | n:bromacker
+marchetti2025 | Marchetti | 2025 | Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior | n:bromacker
+sumida2025 | Sumida | 2025 | Review of the Pelycosauria Revisited: Pelycosaurian-Grade Synapsida, Their Role in Updated Interpretations of Early Amniotes, and Their Importance in Understanding the Origin of Modern Terrestrial Food Webs and Ecosystems | n:bromacker
+canoville2026 | Canoville | 2026 | Contrasting life history in the diminutive Dimetrodon species from North America and Germany | n:bromacker
+marchetti2026age | Marchetti | 2026 | First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution | n:bromacker
+marchetti2026bur | Marchetti | 2026 | Exceptional taphonomy of a large tetrapod in a burrow and evidence of the earliest secondary occupancy (early Permian, Germany) | n:bromacker
+marchetti2026tail | Marchetti | 2026 | The evolutionary significance of the earliest cloacal opening in Synapsida | n:bromacker
+pint2026 | Pint | 2026 | Early Permian conchostracans from the Fossil-Lagerstätte Bromacker, Thuringian Forest Basin, Germany | n:bromacker
+rebillard2026 | Rebillard | 2026 | Early Permian terrestrial apex predator regurgitalite indicates opportunistic feeding behaviour | n:bromacker
+stubenrauch2026 | Stubenrauch | 2026 | Facies evolution in space and time of the lower Permian Tambach Basin, Thuringia, and its implications | n:bromacker
+stubenrauch2026b | Stubenrauch | 2026 | Transport paths and synsedimentary tectonics of the early Permian Tambach Formation, Central Germany | n:bromacker
