@@ -1,4 +1,5 @@
 // The age of mammals before the ice: terror birds, hoofed giants, false sabre-tooths, walking whales. How to add one: docs/BRAND-BOOK.md, Recipes.
+import type { Quill } from '../body/plans';
 import type { Lump, Rod } from '../body/sculpt';
 import type { Sheet } from '../draw';
 type P3 = [number, number, number];
@@ -10,11 +11,23 @@ const dent = (bone: string, c: P3, r: P3, rot = 0, k = 0.06): Lump => ({ kind: '
 const bar = (bone: string, a: P3, b: P3, ra: number, rb: number, k = 0.04, stuff?: number): Rod => ({ kind: 'rod', a, b, ra, rb, bone, k, both: a[2] > 0 || b[2] > 0, stuff });
 const M = { plan: 'quad', coat: 'fuzz' as const, tailUp: -0.12, bend: 0.03, line: 0.0045 };
 const V = { ...M, head: 'rhino', coat: 'scales' as const, fur: 0, noseHorn: 0.001, tail: 0.12, stub: 3, tuck: 1, even: true };
+const B = { plan: 'theropod', fingers: 0, folded: true, coat: 'feathers' as const, head: 'beak', fur: 0.008 };
 const H = { ...M, head: 'goat', hip: 0.52, shoulder: 0.5, body: 0.42, girth: 0.105, tail: 0.14, stub: 6, neck: 0.2, neckR: 0.06, neckUp: 0.8, skull: 0.2, pitch: 0.35, leg: 0.026, fur: 0.005, ears: 0.15, tuck: 0.95 };
 /** a rhino-type head's shut mouth: cheeks over the hinge, a soft upper lip, a chin that meets it */
 const MOUTH = [on('head', [0.2, -0.2, 0.13], [0.24, 0.2, 0.085], 0.2, 0.1), bar('head', [0.4, -0.17, 0.14], [0.9, -0.17, 0.09], 0.045, 0.05, 0.09), on('head', [0.95, -0.14, 0], [0.08, 0.06, 0.1], 0, 0.06), on('jaw', [0.89, -0.25, 0], [0.1, 0.055, 0.1], 0, 0.05), bar('jaw', [0.3, -0.24, 0.1], [0.85, -0.26, 0.07], 0.07, 0.06, 0.06)];
 /** the same for a narrow, long-nosed head (goat, horse): a deep round cheek, a socket the eye sits in, lips along the whole mouth */
 const LONG = [on('head', [0.13, -0.21, 0.12], [0.23, 0.2, 0.105], 0.2, 0.1), on('head', [0.34, 0.14, 0.085], [0.16, 0.08, 0.07], -0.2, 0.07), bar('head', [0.4, -0.13, 0.11], [0.92, -0.12, 0.07], 0.045, 0.048, 0.09), bar('jaw', [0.26, -0.2, 0.08], [0.88, -0.2, 0.05], 0.065, 0.052, 0.06), on('jaw', [0.9, -0.18, 0], [0.085, 0.05, 0.075], 0, 0.05)];
+/** a great beak, shut: a cheek over the hinge, a soft brow, and the lower half brought up to meet the upper. D: how deep the head is; kind: 0 a stern brow, 1 a gentle one */
+const shut = (D: number, kind = 0) => [on('head', [0.14, -0.27 * D, 0.1], [0.25, 0.3 * D, 0.16], 0, 0.08), on('head', [0.3, 0.2 * D + 0.075 + 0.012 * kind, 0.12], [0.2, 0.06 + 0.015 * kind, 0.11], -0.1 + 0.1 * kind, 0.07), bar('head', [0.44, -0.15 * D, 0.13], [0.94, -0.1 * D, 0.035], 0.045, 0.035, 0.04, 2), on('jaw', [0.66, -0.17 * D, 0], [0.33, 0.1 * D, 0.085], 0, 0.04, 2)];
+/** the feathered thigh and drumstick of a heavy bird. h: how high its hip is, w: how stout */
+const drum = (h: number, w: number) => [on('thighR', [0.07 * h, h * 0.72, 0.055 * w + 0.03], [0.1 * h + 0.02, 0.17 * h, 0.05 * w], 0.5, 0.05), on('shinR', [0.12 * h, h * 0.5, 0.05 * w + 0.02], [0.045 * w, 0.14 * h, 0.04 * w], -0.55, 0.04)];
+/** the bare part of a bird's leg, from its ankle to its toes, in the colour of its beak. hip, shin, lean, leg: the sheet's own numbers, so that it lies on the leg its plan makes */
+const shank = (hip: number, shin: number, lean: number, leg: number): Rod[] => { const h = hip * 0.9, hw = lean * 0.0657, z = hw * 0.62, foot = Math.max(0.0196 * leg, hw * 0.5), r = 0.0115 * leg, q: P3 = [0.004 + 0.05 * h, Math.max(0.045 * h, r * 1.05), foot], n: P3 = [0.004 - 0.1 * h, 0.3 * shin * h, z + (foot - z) * 0.8], m = (u: number): P3 => [n[0] + (q[0] - n[0]) * u, n[1] + (q[1] - n[1]) * u, n[2] + (q[2] - n[2]) * u];
+  return [bar('metaR', m(0.12), q, r * 1.16, r * 1.14, 0.004, 2), ...[[0, 1], [0.42, 0.84], [-0.42, 0.86]].map(([t, l]) => bar('toeR', [q[0], q[1] * 0.85, q[2]], [q[0] + Math.cos(t) * 0.075 * leg * l * 0.9, r * 0.7, q[2] + Math.sin(t) * 0.075 * leg * l * 0.9], r * 1.02, r * 0.72, 0.003, 2))]; };
+/** a fan of long feathers: where it starts, how long, how wide each is, how many, how far it spreads, how far it lifts, how far each curls over */
+const fan = (bone: string, x: number, y: number, l: number, w: number, n: number, spread: number, lift: number, droop = 0.06): Quill[] => Array.from({ length: n }, (_, i) => { const t = n > 1 ? (i / (n - 1) * 2 - 1) * spread : 0; return { a: [x + 0.012 * Math.abs(t), y - 0.01 * Math.abs(t), 0.02 * t] as P3, d: [-Math.cos(t), lift, Math.sin(t)] as P3, n: [0, 1, 0.3 * t] as P3, l: l * (1 - 0.14 * t * t), w, bone, droop }; });
+/** the long feathers of a small wing, folded along the flank */
+const folded = (x: number, y: number, z: number, l: number, n: number): Quill[] => Array.from({ length: n * 2 }, (_, j) => { const i = j >> 1, q = j % 2 ? -1 : 1; return { a: [x - 0.1 * l * i, y - 0.1 * l * i, z * q] as P3, d: [-1, -0.26 - 0.09 * i, -0.1 * q] as P3, n: [0, 0.1, q] as P3, l: l * (1 - 0.1 * i), w: l * 0.13, bone: 's5', droop: 0.05 }; });
 export const DAWN: Sheet[] = [
   // ---- The hoofed giants ----
   // Paraceratherium: the giant rhino with no horn, long in the neck and high in the shoulder. One small gentle head a very long way up. (That it had skin like a rhino’s, and its grey, are guesses.)
@@ -67,4 +80,49 @@ export const DAWN: Sheet[] = [
     meat: [on('s4', [0.15, 0.375, 0], [0.17, 0.075, 0.075], 0, 0.08), on('s6', [0.37, 0.49, 0], [0.1, 0.045, 0.035], -0.15), on('thighR', [0.02, 0.38, 0.05], [0.065, 0.1, 0.038], 0.2)],
     bits: [...LONG, bar('head', [0.7, 0.08, 0], [0.76, 0.2, 0], 0.085, 0.06, 0.07), bar('head', [0.76, 0.2, 0], [0.92, 0.56, 0], 0.056, 0.05, 0.02, 2)],
     horns: [{ at: [0.24, 0.26, 0.1], a: 1.9, out: 0.5, l: 0.42, w: 0.055, curl: [-0.5, -0.1, -0.45] }, { at: [0.875, 0.46, 0.0], a: 1.15, out: 0.42, l: 0.66, w: 0.072, curl: [-0.12, 0.05, -0.05] }] } },
+
+  // ---- The great birds that walked ----
+  // Gastornis: mostly beak. A tall dark bird with a bill as deep as a bucket, built for cracking what is hard, not for catching what is quick.
+  //   wants: whatever is inside the shell · pair: hulking and gentle · tell: cracks something, then tilts its head to listen to the bits fall
+  { ...B, id: 'gastornis-giant-bird', len: 1.85, hip: 0.62, body: 0.36, lean: 1.95, neck: 0.4, neckUp: 1.2, skull: 0.29, deep: 0.72, tip: 0, tail: 0.12, tailR: 2.4, leg: 1.75, shin: 0.85, step: 0.2, tone: '#3d4538', belly: '#8f8a6c', mark: '#20251f', face: '#b06a3c', plate: '#dcc590', eye: '#9a5a22', pattern: 'plain', mood: 'calm', more: { beak: 0.42,
+    meat: [on('s4', [0.15, 0.51, 0], [0.19, 0.15, 0.13], -0.1, 0.06), on('s3', [-0.04, 0.6, 0], [0.13, 0.085, 0.09], -0.15, 0.08), on('s6', [0.35, 0.68, 0], [0.12, 0.17, 0.12], -0.35, 0.08), on('s7', [0.43, 0.85, 0], [0.09, 0.12, 0.085], -0.3, 0.08), on('s5', [0.2, 0.575, 0.128], [0.1, 0.045, 0.022], -0.2, 0.015), ...drum(0.62, 1), ...shank(0.62, 0.85, 1.95, 1.75)],
+    bits: [...shut(0.72, 1), on('head', [0.62, 0.12, 0], [0.36, 0.26, 0.1], -0.32, 0.05, 2)] } },
+  // Kelenken: long clean legs, a level back and the longest head of any bird, ending in a hook. Rust and cream with a dark mask: a very large, very tidy hunter.
+  //   wants: to be sure before it moves · pair: swift and prim · tell: three tall steps, a dead stop, and then it looks at you down its beak with one eye
+  { ...B, id: 'kelenken', len: 2.7, hip: 0.6, body: 0.33, lean: 1.4, neck: 0.44, neckUp: 1.05, skull: 0.28, deep: 0.5, tip: 0.1, tail: 0.14, tailR: 2.4, leg: 1.2, shin: 1.15, step: 0.32, tone: '#96502e', belly: '#ead9bd', mark: '#2b2220', face: '#efe2ca', plate: '#6d6258', eye: '#e3b03a', pattern: 'cape', mood: 'proud', more: { beak: 0.45,
+    meat: [on('s4', [0.12, 0.52, 0], [0.16, 0.1, 0.085], -0.1, 0.05), on('s6', [0.34, 0.64, 0], [0.11, 0.13, 0.08], -0.4, 0.08), on('s3', [-0.05, 0.57, 0], [0.11, 0.05, 0.055], -0.12, 0.08), on('s5', [0.2, 0.565, 0.092], [0.1, 0.05, 0.026], 0.1, 0.014), ...drum(0.6, 0.75), ...shank(0.6, 1.15, 1.4, 1.2)],
+    quills: [...fan('s0', -0.12, 0.575, 0.24, 0.021, 9, 0.42, 0.1), ...folded(0.17, 0.565, 0.108, 0.19, 5)],
+    bits: [...shut(0.5), on('head', [0.7, 0.08, 0], [0.32, 0.15, 0.065], -0.18, 0.05, 2), on('head', [0.95, -0.06, 0], [0.065, 0.15, 0.045], 0.2, 0.05, 2)] } },
+  // Dromornis: a goose’s cousin as heavy as a cow, dark and shaggy, on toes nearly like hooves. The pale blue neck is a guess, borrowed from emus and cassowaries.
+  //   wants: everyone to keep together · pair: ponderous and motherly · tell: looks down and nudges its own toes into line
+  { ...B, id: 'dromornis', len: 2.4, coat: 'shaggy', fur: 0.02, hip: 0.66, body: 0.42, lean: 2.05, neck: 0.52, neckUp: 1.3, skull: 0.185, deep: 0.7, tip: 0.3, tail: 0.1, tailR: 2.4, leg: 2.0, shin: 0.85, step: 0.18, tone: '#4a3a30', belly: '#6e5a48', mark: '#8ba3ad', face: '#a9bcc0', plate: '#cdb384', eye: '#6a3a1c', pattern: 'cape', mood: 'calm', more: { beak: 0.45,
+    meat: [on('s4', [0.15, 0.56, 0], [0.21, 0.15, 0.14], -0.1, 0.06), on('s3', [-0.05, 0.64, 0], [0.14, 0.1, 0.1], -0.15, 0.08), on('s6', [0.39, 0.7, 0], [0.11, 0.14, 0.12], -0.25, 0.08), ...drum(0.66, 1.15), ...shank(0.66, 0.85, 2.05, 2.0)],
+    bits: [...shut(0.7, 1), on('head', [0.66, 0.12, 0], [0.42, 0.26, 0.12], -0.3, 0.05, 2)] } },
+  // Giant moa: no wings at all, not even a bump. A great round back, a long neck carried low and forward, and brown feathers with pale tips, which are known: some have been found.
+  //   wants: not to have been noticed · pair: lofty and shy · tell: hides its face behind a fern that comes up to its knees
+  { ...B, id: 'giant-moa-dinornis-robustus', len: 2.3, coat: 'shaggy', fur: 0.02, hip: 0.8, body: 0.4, lean: 1.8, neck: 0.64, neckUp: 0.72, skull: 0.1, deep: 0.5, tip: 0.2, tail: 0.08, tailR: 2.4, leg: 1.7, shin: 0.75, step: 0.26, tone: '#7d5b3b', belly: '#a98a62', mark: '#e0cda4', face: '#8d7a66', plate: '#6a5846', eye: '#3a2618', pattern: 'spots', mood: 'curious', more: { beak: 0.5,
+    meat: [on('s4', [0.13, 0.7, 0], [0.21, 0.13, 0.125], -0.1, 0.06), on('s3', [-0.05, 0.77, 0], [0.14, 0.09, 0.09], -0.15, 0.08), on('s6', [0.41, 0.82, 0], [0.17, 0.09, 0.09], 0.75, 0.08), ...drum(0.8, 1.1), ...shank(0.8, 0.75, 1.8, 1.7)],
+    bits: shut(0.5, 1) } },
+  // Elephant bird: the heaviest of them all, a hill on two thick legs, with a small head, a pointed beak and tiny eyes. It smelled its way about.
+  //   wants: fallen fruit, after dark · pair: colossal and soft-footed · tell: sniffs slowly all the way round its own feet before it will move them
+  { ...B, id: 'elephant-bird', len: 2.4, coat: 'shaggy', fur: 0.025, hip: 0.64, body: 0.46, lean: 2.35, neck: 0.54, neckUp: 1.38, skull: 0.15, deep: 0.5, tip: 0.45, tail: 0.08, tailR: 2.4, leg: 2.3, shin: 0.7, step: 0.16, tone: '#6e5145', belly: '#9a7d68', mark: '#4a342b', face: '#a59486', plate: '#c7b394', eye: '#2a1a10', pattern: 'plain', mood: 'calm', more: { beak: 0.45,
+    meat: [on('s4', [0.17, 0.55, 0], [0.24, 0.17, 0.165], -0.08, 0.06), on('s3', [-0.05, 0.62, 0], [0.16, 0.12, 0.12], -0.15, 0.08), on('s6', [0.42, 0.7, 0], [0.12, 0.17, 0.135], -0.3, 0.08), ...drum(0.64, 1.35), ...shank(0.64, 0.7, 2.35, 2.3)],
+    bits: shut(0.5, 1) } },
+  // Dodo: a pigeon that grew up on an island where nothing chased it. Round in front, a great hooked bill, a silly plume. Taller and leaner than the old fat paintings.
+  //   wants: to know if you are staying for lunch · pair: stubborn and trusting · tell: bows to you, and then waits to be bowed back to
+  { ...B, id: 'dodo-raphus-cucullatus', len: 0.95, hip: 0.42, body: 0.4, lean: 2.3, neck: 0.24, neckUp: 1.35, skull: 0.3, deep: 0.5, tip: 0.25, tail: 0.1, tailR: 2.6, leg: 1.6, shin: 0.75, step: 0.18, tone: '#84796c', belly: '#c4b8a4', mark: '#efe6d2', face: '#cbb39a', plate: '#8d8a5c', eye: '#8a6430', pattern: 'plain', mood: 'curious', more: { beak: 0.46,
+    meat: [on('s4', [0.14, 0.36, 0], [0.22, 0.17, 0.17], -0.1, 0.06), on('s3', [-0.06, 0.44, 0], [0.13, 0.1, 0.11], -0.3, 0.08), on('s6', [0.38, 0.5, 0], [0.13, 0.16, 0.14], -0.2, 0.08), on('s5', [0.15, 0.4, 0.165], [0.11, 0.055, 0.03], 0.25, 0.015), on('s0', [-0.17, 0.5, 0], [0.06, 0.05, 0.06], 0, 0.03, 5), ...drum(0.42, 0.9), ...shank(0.42, 0.75, 2.3, 1.6)],
+    quills: [...folded(0.09, 0.385, 0.178, 0.12, 4), ...fan('s0', -0.17, 0.51, 0.2, 0.028, 7, 0.9, 1.9, 0.95), ...fan('s0', -0.19, 0.5, 0.15, 0.026, 5, 1.0, 1.1, 0.7)],
+    bits: [...shut(0.5, 1), on('head', [0.8, 0.04, 0], [0.17, 0.14, 0.09], -0.4, 0.05, 2), on('head', [0.95, -0.07, 0], [0.07, 0.16, 0.05], 0.2, 0.05, 2)] } },
+  // Adzebill: low, dark and sturdy, with a thick yellow bill bent over like the tool it is named after. A digger with a private project.
+  //   wants: the grub that is one chop deeper · pair: stout and nosy · tell: chops twice at the ground, then looks down the hole with one eye
+  { ...B, id: 'adzebill-aptornis', len: 1.05, hip: 0.46, body: 0.42, lean: 1.75, neck: 0.3, neckUp: 0.95, skull: 0.24, deep: 0.5, tip: 0.35, tail: 0.16, tailR: 2.4, leg: 1.5, shin: 0.85, step: 0.22, tone: '#4a4440', belly: '#7a6a5c', mark: '#26211f', face: '#5f7480', plate: '#cfa564', eye: '#6a3418', pattern: 'plain', mood: 'curious', more: { beak: 0.4,
+    meat: [on('s4', [0.14, 0.4, 0], [0.21, 0.13, 0.13], -0.1, 0.06), on('s3', [-0.05, 0.45, 0], [0.14, 0.08, 0.09], -0.15, 0.08), on('s6', [0.42, 0.52, 0], [0.13, 0.12, 0.1], 0.5, 0.08), on('s5', [0.22, 0.435, 0.128], [0.1, 0.042, 0.024], 0.1, 0.014), ...drum(0.46, 0.9), ...shank(0.46, 0.85, 1.75, 1.5)],
+    quills: fan('s0', -0.14, 0.455, 0.13, 0.022, 7, 0.5, 0.25),
+    bits: [...shut(0.5), on('head', [0.7, 0.06, 0], [0.34, 0.13, 0.08], -0.35, 0.05, 2), on('head', [0.95, -0.12, 0], [0.09, 0.13, 0.05], 0.35, 0.05, 2)] } },
+  // Great auk: the first bird to be called a penguin, though it was no relation of the ones that have the name now. Black and white, bolt upright, hopeless on land.
+  //   wants: to be back in the sea · pair: clumsy and fearless · tell: rocks three times on the spot before it can make up its mind to take one step
+  { ...B, id: 'great-auk', len: 0.95, hip: 0.2, body: 0.1, lean: 0.8, neck: 0.56, neckUp: 1.46, skull: 0.22, deep: 0.55, tip: 0.05, tail: 0.1, tailR: 2.4, leg: 1.2, shin: 0.8, step: 0.12, tone: '#23262b', belly: '#efe9da', mark: '#f4efe2', face: '#23262b', plate: '#3a3a3c', eye: '#4a2c18', pattern: 'plain', mood: 'cheeky', more: { beak: 0.46,
+    meat: [on('s6', [0.055, 0.4, 0], [0.135, 0.27, 0.13], 0.06, 0.08), on('s8', [0.125, 0.66, 0], [0.085, 0.13, 0.085], 0.05, 0.08), on('s3', [0.0, 0.2, 0], [0.105, 0.095, 0.1], 0.6, 0.08), on('s8', [0.175, 0.57, 0], [0.055, 0.11, 0.07], 0.05, 0.02, 5), on('s6', [0.02, 0.44, 0.128], [0.04, 0.17, 0.022], -0.12, 0.012), on('s6', [0.115, 0.35, 0], [0.095, 0.25, 0.1], 0.06, 0.02, 5), ...shank(0.2, 0.8, 0.8, 1.2)],
+    bits: [...shut(0.55, 1), on('head', [0.7, 0.03, 0], [0.32, 0.19, 0.06], -0.15, 0.05, 2), on('head', [0.43, 0.205, 0.1], [0.11, 0.07, 0.125], -0.25, 0.02, 5)] } },
 ];
