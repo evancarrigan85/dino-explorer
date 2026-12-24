@@ -1,0 +1,256 @@
+{
+ "site": "cleveland",
+ "about": "The Cleveland Shale as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 361,
+ "to": 359,
+ "short": "The Dark Sea",
+ "say": "Ohio was once under a sea with two halves. On top, the water was bright and full of fish. Down below it was dark, with almost no oxygen. Dunkleosteus lived in the bright half, an armoured fish as long as a small car. What sank into the dark was seldom eaten. Some sharks still hold their last meal.",
+ "rests": [
+  "bright-roof",
+  "dark-line",
+  "shorter",
+  "kept",
+  "last-meals"
+ ],
+ "lead": [
+  {
+   "name": "Dunkleosteus",
+   "did": "Bit with blades of bone, not teeth",
+   "status": "documented",
+   "refs": [
+    "anderson2007",
+    "engelman2023",
+    "engelman2024"
+   ],
+   "why": "Its jaw bones met like scissors. It was the biggest biter in this sea. Books used to make it 9 metres long. Measured in a new way, it was about 3.4."
+  },
+  {
+   "name": "Titanichthys",
+   "did": "Sieved tiny food from the water",
+   "status": "inferred",
+   "refs": [
+    "coatham2020",
+    "boyle2017"
+   ],
+   "why": "Its jaws were long, thin and toothless. Tested on a computer, they were too weak for hard bites, but would have done well held open. No sieve has been found."
+  },
+  {
+   "name": "Cladoselache",
+   "did": "Left us its last meals",
+   "status": "documented",
+   "refs": [
+    "zaton2017",
+    "jobbins2020",
+    "engelman2024"
+   ],
+   "why": "Small fish, shrimp-like animals and conodont animals have been found inside these sharks. We read the count in later papers, not in the first one."
+  },
+  {
+   "name": "Stethacanthus",
+   "did": "Wore a brush on its back",
+   "status": "documented",
+   "refs": [
+    "maisey2007",
+    "maisey2009"
+   ],
+   "why": "The oldest skeletons said to be Stethacanthus come from this shale. What the brush was for, nobody knows."
+  },
+  {
+   "name": "Concavicaris",
+   "did": "Fed the sharks above it",
+   "status": "inferred",
+   "refs": [
+    "jobbins2020",
+    "laville2023"
+   ],
+   "why": "It had huge eyes and grabbing legs, and swam in the open water. It has been found inside sharks here. How much of the sea lived on it is worked out."
+  }
+ ],
+ "tie": {
+  "say": "Sink to the bottom of a swimming pool and look up. The whole sky fits inside one bright circle. Dunkleosteus lived under that same round window.",
+  "how": "Light bends as it goes from air into water. It bent the same way then. So all the sky, from edge to edge, is squeezed into one circle above you. Outside it, the surface is a mirror.",
+  "status": "inferred",
+  "refs": [
+   "lynch2015"
+  ]
+ },
+ "heads": {
+  "water": "In the dark sea"
+ },
+ "ground": {
+  "from": "today",
+  "say": "This black mud became black stone. The rivers of Cleveland have cut down through it, and fish still come out of their banks."
+ },
+ "web": {
+  "title": "The sea with two halves",
+  "where": "Ohio, about 360 million years ago",
+  "note": "The meals of Cladoselache are fossils, found inside the sharks. The other lines are worked out from jaws, size and living cousins.",
+  "refs": [
+   "zaton2017",
+   "jobbins2020",
+   "coatham2020",
+   "engelman2024",
+   "klug2023"
+  ],
+  "nodes": {
+   "alg": [
+    "Tiny floating algae",
+    "🟢",
+    0
+   ],
+   "sma": [
+    "Small drifting animals",
+    "🫧",
+    1
+   ],
+   "cono": [
+    "Conodont animals",
+    "〰️",
+    1
+   ],
+   "amm": [
+    "Ammonoids",
+    "🐚",
+    1
+   ],
+   "con": [
+    "Concavicaris",
+    "🦐",
+    1
+   ],
+   "ray": [
+    "Small ray-finned fish",
+    "🐟",
+    1
+   ],
+   "tit": [
+    "Titanichthys",
+    "🐟",
+    1
+   ],
+   "gym": [
+    "Gymnotrachelus",
+    "🐟",
+    2
+   ],
+   "ste": [
+    "Stethacanthus",
+    "🦈",
+    2
+   ],
+   "cla": [
+    "Cladoselache",
+    "🦈",
+    2
+   ],
+   "teg": [
+    "Tegeolepis",
+    "🐟",
+    2
+   ],
+   "cte": [
+    "Ctenacanthus",
+    "🦈",
+    3
+   ],
+   "dun": [
+    "Dunkleosteus",
+    "🐟",
+    3
+   ]
+  },
+  "links": [
+   [
+    "alg",
+    "sma",
+    "likely",
+    "Traces of algae are all through the mud. The small animals that ate them left little behind."
+   ],
+   [
+    "sma",
+    "tit",
+    "likely",
+    "Weak, toothless jaws suit a fish that sieves. No meal of it has been found."
+   ],
+   [
+    "sma",
+    "ray",
+    "likely",
+    "A guess from small fish today."
+   ],
+   [
+    "sma",
+    "amm",
+    "likely",
+    "A guess from their relatives."
+   ],
+   [
+    "sma",
+    "cono",
+    "likely",
+    "A guess from the wear on their mouthparts, which shows that they bit into food."
+   ],
+   [
+    "sma",
+    "con",
+    "likely",
+    "Its grabbing legs suit small prey."
+   ],
+   [
+    "ray",
+    "cla",
+    "proof",
+    "Small fish were found inside these sharks, and inside a close relative in Morocco."
+   ],
+   [
+    "con",
+    "cla",
+    "proof",
+    "Found inside these sharks."
+   ],
+   [
+    "cono",
+    "cla",
+    "proof",
+    "Their hard mouthparts were found in about one shark in eleven."
+   ],
+   [
+    "con",
+    "gym",
+    "likely",
+    "Small points on its jaws suit small prey. No meal of it was read of."
+   ],
+   [
+    "ray",
+    "ste",
+    "likely",
+    "Its small grasping teeth suit small prey."
+   ],
+   [
+    "ray",
+    "teg",
+    "likely",
+    "It was a big fish with a hunter’s jaws. A big bony fish here had a shark and an armoured fish inside it. Our text does not name its kind."
+   ],
+   [
+    "cla",
+    "cte",
+    "likely",
+    "Large enough to try. No meal of it was read of."
+   ],
+   [
+    "cla",
+    "dun",
+    "likely",
+    "A shark’s spine was found stuck in the mouth of an armoured fish here. Our text does not name either kind."
+   ],
+   [
+    "gym",
+    "dun",
+    "likely",
+    "Its blades could cut through armour. This pair is a guess."
+   ]
+  ],
+  "unknown": "Nobody has found a full stomach of Dunkleosteus that we could read about. Jaws tell us what it could bite, not what it chose."
+ }
+}

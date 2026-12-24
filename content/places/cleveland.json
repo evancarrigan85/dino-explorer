@@ -1,0 +1,202 @@
+{
+ "id": "cleveland",
+ "name": "Cleveland Shale",
+ "where": "Ohio, USA",
+ "at": [
+  41.45,
+  -81.75
+ ],
+ "t": 360,
+ "from": 361,
+ "to": 359,
+ "when": "about 360 million years ago",
+ "blurb": "A sea with two halves. Fish crowded the sunlit water on top. The dark water below had almost no oxygen, so whatever sank there was kept.",
+ "setting": "Open sea, out of sight of land. Green, sunlit water lay on top of dark, still water. The bottom was soft black mud.",
+ "rock": "Black shale, which is mud pressed into stone. It splits into thin sheets and is black with the remains of tiny algae.",
+ "plants": "No weed grew on the dark bottom. Tiny floating algae fed the sea. Now and then a tree drifted out from the land.",
+ "know": "Even skin and fins can be kept here. Some sharks still have their last meal inside them: small fish, shrimp-like animals and little eel-like ones.",
+ "debate": "How long was Dunkleosteus? Books used to say up to 9 metres or more. A study in 2023 worked it out in a new way and got about 3.4 metres, and 4.1 for the largest. How deep the sea was is argued over too.",
+ "cast": [
+  {
+   "name": "Dunkleosteus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Grown ones are drawn apart. No fossil shows that they kept company.",
+   "len": 3.4,
+   "sz": {
+    "k": "about",
+    "a": 3.4,
+    "b": 4.1
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "engelman2023",
+    "text": "3.4 m for typical grown ones and about 4.1 m for the largest; older books said 5 to 10 m"
+   },
+   "note": "a deep, heavy fish with bone blades for teeth, armoured in front and bare behind"
+  },
+  {
+   "name": "Titanichthys",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "One is drawn. Whether they kept together is not known.",
+   "len": 4.1,
+   "sz": {
+    "k": "about",
+    "a": 4.1
+   },
+   "basis": {
+    "k": "popular",
+    "text": "4.1 m is a figure read in a summary of a 2023 study; the study itself says only that it was much smaller than people used to think"
+   },
+   "note": "a giant with thin, weak jaws and no teeth, which probably sieved its food"
+  },
+  {
+   "name": "Gymnotrachelus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Five is a guess.",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.7
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read, so this is a guess from the size of its head bones"
+   },
+   "note": "a small armoured fish with big eyes"
+  },
+  {
+   "name": "Cladoselache",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Many are found here. That four swam near each other is a guess.",
+   "len": 1.2,
+   "sz": {
+    "k": "about",
+    "a": 1.2,
+    "b": 1.8
+   },
+   "basis": {
+    "k": "popular",
+    "text": "about 1.2 m, read in popular pages; the paper sizes were not open to us"
+   },
+   "note": "a slim early shark with big eyes, wide front fins and a tail like a new moon"
+  },
+  {
+   "name": "Ctenacanthus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "One is drawn. Large hunters are often alone.",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "museum",
+    "text": "the Kentucky Geological Survey says that they were probably less than six feet long"
+   },
+   "note": "a solid shark with a strong spine in front of each back fin"
+  },
+  {
+   "name": "Stethacanthus",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "Two is a guess.",
+   "len": 0.7,
+   "sz": {
+    "k": "about",
+    "a": 0.7
+   },
+   "basis": {
+    "k": "popular",
+    "text": "the size used elsewhere in this atlas; no length was found for one from this shale"
+   },
+   "note": "a small shark with a flat-topped, bristly brush on its back"
+  },
+  {
+   "name": "Tegeolepis",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "One is drawn. How it lived is not known.",
+   "len": 0.8,
+   "sz": {
+    "k": "about",
+    "a": 0.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read, so this is a guess from its being called large for its kind"
+   },
+   "note": "a long, strong bony fish, big for its time"
+  },
+  {
+   "name": "Small ray-finned fish",
+   "zone": "water",
+   "depth": "surface",
+   "lives_why": "Small fish often keep in shoals today. The number is a guess.",
+   "len": 0.1,
+   "sz": {
+    "k": "about",
+    "a": 0.1
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read, so this is a guess from the size of others of their time"
+   },
+   "note": "little silvery fish that nearly everyone ate"
+  },
+  {
+   "name": "Concavicaris",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "Where its kind is found, there are often very many.",
+   "len": 0.06,
+   "sz": {
+    "k": "about",
+    "a": 0.06
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "laville2023",
+    "text": "the shell of a close relative from Oklahoma is a little over 5 cm long"
+   },
+   "note": "a shrimp-like animal in a folded shell, with huge eyes"
+  },
+  {
+   "name": "Ammonoids",
+   "zone": "water",
+   "depth": "mid",
+   "lives_why": "The number is a guess.",
+   "len": 0.06,
+   "sz": {
+    "k": "about",
+    "a": 0.06
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read, so this is a guess from others of their time"
+   },
+   "note": "relatives of squid that lived in coiled shells"
+  },
+  {
+   "name": "Conodont animals",
+   "zone": "water",
+   "depth": "low",
+   "lives_why": "The number is a guess.",
+   "len": 0.04,
+   "sz": {
+    "k": "about",
+    "a": 0.04
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "briggs1983",
+    "text": "the first whole one ever found, in Scotland, is about 4 cm long"
+   },
+   "note": "tiny, eel-like swimmers with big eyes"
+  }
+ ]
+}

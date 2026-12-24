@@ -1,0 +1,455 @@
+{
+ "id": "cleveland",
+ "site": "cleveland",
+ "name": "The bright roof and the dark floor",
+ "where": "Cleveland, Ohio, USA",
+ "when": "about 360 million years ago",
+ "t": 360,
+ "about": "A real country with a camera in it (land: country), under water: the camera swims. Who does what, and when, is in docs/research/elements/cleveland.md. The other fields are explained in kemkem.json. Here `home` is [metres along the picture, metres up from the top of the sea], so -12 is twelve metres down; `away_m` is how far behind the front of the picture. The bottom is at -40 and the dark line at -22 (`water`). In `acts`, sun, wind, cloud and rain are given from 0 to 1, as elsewhere, with five more for this scene, which water leads: line (the height of the dark line in metres), bars (how clear the bars of sunlight are, 0 to 1), green (how thick the algae, 0 to 1), swell (the height of the waves in metres) and rise (how far the small animals have swum up from the gloom, 0 to 1). In `ground`, `at` is where a thing stands in the same metres, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops.",
+ "caption": "A sketch drawn in code from what was found in these rocks. The two waters are real. The day is imagined.",
+ "land": "country",
+ "world_m": {
+  "w": 160,
+  "h": 60
+ },
+ "water": {
+  "top": 0,
+  "line": -22,
+  "floor": -40
+ },
+ "open": {
+  "x": 0,
+  "y": -8,
+  "across_m": 22,
+  "wide_m": 12
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "above",
+  "shadow": 0.2
+ },
+ "never": [
+  "coral",
+  "seaweed",
+  "bird",
+  "whale",
+  "dolphin",
+  "dinosaur",
+  "reptile",
+  "crab",
+  "submarine",
+  "ship",
+  "blood",
+  "monster",
+  "beach"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together-here",
+  "rules": [
+   "nothing with gills stays below the dark line; a fish that dips into it turns back at once",
+   "Dunkleosteus never stops swimming and never touches the bottom",
+   "nobody is caught in the picture; the meals are told in words and seen as crumbs",
+   "the young Dunkleosteus stays by the tree and out of the way of the grown ones",
+   "small fish turn together, but the turn starts with the nearest and crosses the shoal",
+   "in the storm everyone goes a little deeper, and the dark line comes a little higher",
+   "whatever sinks goes slowly, and is not followed"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": -6,
+  "wide_m": 12
+ },
+ "acts_s": 240,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Morning. Sunlight falls into the sea in long bars.",
+   "from": "light",
+   "sun": 0.7,
+   "wind": 0.15,
+   "cloud": 0.1,
+   "rain": 0,
+   "line": -22,
+   "bars": 1,
+   "green": 0.4,
+   "swell": 0.3,
+   "rise": 0.1
+  },
+  {
+   "at": 26,
+   "say": "A tree has floated out from the land. Small fish shelter in its roots.",
+   "from": "under-the-tree",
+   "sun": 0.85,
+   "wind": 0.15,
+   "cloud": 0.1,
+   "rain": 0,
+   "line": -22,
+   "bars": 0.9,
+   "green": 0.5,
+   "swell": 0.3,
+   "rise": 0
+  },
+  {
+   "at": 54,
+   "say": "Titanichthys comes by with its mouth wide open, sieving the green water.",
+   "from": "sieving",
+   "sun": 1,
+   "wind": 0.1,
+   "cloud": 0.05,
+   "rain": 0,
+   "line": -22,
+   "bars": 0.7,
+   "green": 1,
+   "swell": 0.2,
+   "rise": 0
+  },
+  {
+   "at": 84,
+   "say": "Here the light runs out. So does the oxygen. Fish turn back at this line.",
+   "from": "dark-line",
+   "sun": 1,
+   "wind": 0.2,
+   "cloud": 0.2,
+   "rain": 0,
+   "line": -22,
+   "bars": 0.5,
+   "green": 0.7,
+   "swell": 0.3,
+   "rise": 0
+  },
+  {
+   "at": 112,
+   "say": "A storm. The waves roll the tree, and the dark water lifts and leans.",
+   "from": "storms",
+   "sun": 0.25,
+   "wind": 1,
+   "cloud": 0.95,
+   "rain": 0.8,
+   "line": -18,
+   "bars": 0,
+   "green": 0.5,
+   "swell": 3,
+   "rise": 0
+  },
+  {
+   "at": 140,
+   "say": "It clears. Dunkleosteus glides through, and everyone makes room.",
+   "from": "room-for-the-big-one",
+   "sun": 0.6,
+   "wind": 0.35,
+   "cloud": 0.3,
+   "rain": 0,
+   "line": -21,
+   "bars": 0.6,
+   "green": 0.4,
+   "swell": 0.8,
+   "rise": 0.1
+  },
+  {
+   "at": 170,
+   "say": "Evening. Small animals swim up out of the gloom to feed.",
+   "from": "evening-rise",
+   "sun": 0.15,
+   "wind": 0.1,
+   "cloud": 0.15,
+   "rain": 0,
+   "line": -22,
+   "bars": 0.2,
+   "green": 0.4,
+   "swell": 0.3,
+   "rise": 0.8
+  },
+  {
+   "at": 200,
+   "say": "An old shark sinks past the line. Down there, almost nothing can eat it.",
+   "from": "one-sinks",
+   "sun": 0.03,
+   "wind": 0.05,
+   "cloud": 0.1,
+   "rain": 0,
+   "line": -22,
+   "bars": 0.1,
+   "green": 0.3,
+   "swell": 0.2,
+   "rise": 1
+  },
+  {
+   "at": 222,
+   "say": "The dark keeps it, last meal and all, for 360 million years.",
+   "from": "last-meals",
+   "sun": 0.2,
+   "wind": 0.1,
+   "cloud": 0.1,
+   "rain": 0,
+   "line": -22,
+   "bars": 0.3,
+   "green": 0.3,
+   "swell": 0.2,
+   "rise": 0.6
+  }
+ ],
+ "ground": [
+  {
+   "id": "sky-window",
+   "from": "round-window",
+   "says": "The sky, seen from below. All of it fits in one round window.",
+   "look": "a bright trembling circle straight above the eye, with a dark silver mirror round it; waves break it into pieces"
+  },
+  {
+   "id": "tree",
+   "from": "floating-tree",
+   "says": "A tree from the far-off land. It has floated here, roots and all.",
+   "look": "a trunk about nine metres long and half a metre thick, lying at the top of the sea; roots hang down like a chandelier, with stones still held in them",
+   "landmark": true,
+   "at": [
+    [
+     0,
+     -0.4
+    ]
+   ],
+   "long_m": 9,
+   "hangs_m": 3.2
+  },
+  {
+   "id": "green-water",
+   "from": "bright-roof",
+   "says": "Green water. The green is tiny algae, too small to see one by one.",
+   "look": "soft drifting clouds of green in the top fifteen metres, thicker in some places than others"
+  },
+  {
+   "id": "blue-water",
+   "from": "water-colour",
+   "says": "The deeper you go, the less light there is. These colours are a guess.",
+   "look": "green to blue to slate, each step softer"
+  },
+  {
+   "id": "haze",
+   "from": "sulphur-haze",
+   "says": "A thin haze, right where the light gives out. It may have been alive.",
+   "look": "a brown-violet veil about a metre thick, just above the line"
+  },
+  {
+   "id": "line",
+   "from": "dark-line",
+   "says": "The line. Below it there is almost no oxygen, and fish can’t breathe.",
+   "look": "a level, dim edge with slow, wide waves in it, like the top of a fog bank",
+   "at": [
+    [
+     0,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "snow",
+   "from": "bright-roof",
+   "says": "Specks falling. They are dead algae and crumbs from above.",
+   "look": "pale specks that fall slowly and never stop; slower below the line"
+  },
+  {
+   "id": "mud",
+   "from": "black-mud",
+   "says": "Black mud, as soft as soup. Nothing walks here.",
+   "look": "flat, smooth and black, with a breath of haze over it",
+   "at": [
+    [
+     0,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "shells",
+   "from": "easier-seasons",
+   "says": "Little tongue-shaped shells. They are from a time when some oxygen got down here.",
+   "look": "a few pale shells like fingernails, half sunk, in one small patch",
+   "at": [
+    [
+     -16,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "kept-shark",
+   "from": "kept",
+   "says": "A shark that sank long ago. Nothing has eaten it. Its last meal is still inside.",
+   "look": "one slim shark lying on its side in the mud, whole, under a thin grey blanket of fallen specks; seen only by someone who follows the falling specks all the way down",
+   "secret": true,
+   "at": [
+    [
+     9,
+     -40
+    ]
+   ],
+   "long_m": 1.2
+  },
+  {
+   "id": "charcoal",
+   "from": "far-forests",
+   "says": "Black crumbs of charcoal. Far away, a forest has burned.",
+   "look": "a few black specks bobbing round the tree",
+   "at": [
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "air",
+   "from": "empty-air",
+   "says": "Nothing flies here yet. The sky has only weather in it.",
+   "look": "cloud, light and rain, and nothing with wings"
+  }
+ ],
+ "cast": [
+  {
+   "name": "Dunkleosteus",
+   "len_m": 3.4,
+   "zone": "water",
+   "home": [
+    16,
+    -12
+   ],
+   "away_m": 8,
+   "says": "An armoured fish with blades of bone in place of teeth. Books once made it 9 metres long. It was nearer 3.4.",
+   "from": "shorter",
+   "card": "dunkleosteus",
+   "n": 3,
+   "young": 1
+  },
+  {
+   "name": "Titanichthys",
+   "len_m": 4.1,
+   "zone": "water",
+   "home": [
+    -24,
+    -6
+   ],
+   "away_m": 12,
+   "says": "A giant with a wide, weak mouth. It probably swam with it open and sieved out tiny food.",
+   "from": "sieving"
+  },
+  {
+   "name": "Gymnotrachelus",
+   "len_m": 0.7,
+   "zone": "water",
+   "home": [
+    -9,
+    -15
+   ],
+   "away_m": 5,
+   "says": "A small armoured fish with big eyes. It is known only from this shale.",
+   "from": "gymnotrachelus",
+   "n": 5
+  },
+  {
+   "name": "Cladoselache",
+   "len_m": 1.2,
+   "zone": "water",
+   "home": [
+    8,
+    -6
+   ],
+   "away_m": 6,
+   "says": "A slim early shark. Some are so well kept that we can see what they ate last.",
+   "from": "last-meals",
+   "card": "cladoselache",
+   "n": 4
+  },
+  {
+   "name": "Ctenacanthus",
+   "len_m": 1.8,
+   "zone": "water",
+   "home": [
+    28,
+    -17
+   ],
+   "away_m": 14,
+   "says": "A solid shark with a spine in front of each back fin. It kept its old teeth and didn’t drop them.",
+   "from": "ctenacanthus"
+  },
+  {
+   "name": "Stethacanthus",
+   "len_m": 0.7,
+   "zone": "water",
+   "home": [
+    -14,
+    -18
+   ],
+   "away_m": 4,
+   "says": "A small shark with a flat, bristly brush on its back. Nobody knows what the brush was for.",
+   "from": "stethacanthus",
+   "card": "stethacanthus",
+   "n": 2
+  },
+  {
+   "name": "Tegeolepis",
+   "len_m": 0.8,
+   "zone": "water",
+   "home": [
+    -5,
+    -4
+   ],
+   "away_m": 3,
+   "says": "A big hunter among the bony fishes. Most of its relatives were tiny.",
+   "from": "tegeolepis"
+  },
+  {
+   "name": "Small ray-finned fish",
+   "len_m": 0.1,
+   "zone": "water",
+   "home": [
+    1,
+    -2.5
+   ],
+   "away_m": 1,
+   "says": "Little fish in a shoal. Many ended up inside sharks. Yet their kind is the one that filled the seas later.",
+   "from": "small-fish",
+   "n": 60
+  },
+  {
+   "name": "Concavicaris",
+   "len_m": 0.06,
+   "zone": "water",
+   "home": [
+    4,
+    -17
+   ],
+   "away_m": 2,
+   "says": "A shrimp-like animal folded in a shell, with huge eyes and six grabbing legs.",
+   "from": "concavicaris",
+   "n": 14
+  },
+  {
+   "name": "Ammonoids",
+   "len_m": 0.06,
+   "zone": "water",
+   "home": [
+    11,
+    -9
+   ],
+   "away_m": 2,
+   "says": "Relatives of squid in coiled shells. They bob as they swim.",
+   "from": "ammonoids",
+   "n": 6
+  },
+  {
+   "name": "Conodont animals",
+   "len_m": 0.04,
+   "zone": "water",
+   "home": [
+    -3,
+    -18
+   ],
+   "away_m": 1,
+   "says": "Tiny swimmers like eels. For more than a hundred years people knew only their mouthparts.",
+   "from": "conodonts",
+   "n": 20
+  }
+ ]
+}

@@ -22566,24 +22566,6 @@
 "first": "",
 "title_expected": "Tooth retention in cladodont sharks: with a comparison between primitive grasping and swallowing, and modern cutting and gouging feeding mechanisms"
 },
-"wilk2021": {
-"doi": "10.1080/02724634.2021.1960537",
-"title": "The first lower jaw of a ctenacanthid shark from the Late Devonian (Famennian) of Belgium",
-"journal": "Journal of Vertebrate Paleontology",
-"year": 2021,
-"authors": [
-"Wilk",
-"Olive",
-"Pradel",
-"et al."
-],
-"type": "journal-article",
-"targets": [
-"n:cleveland"
-],
-"first": "",
-"title_expected": "The first lower jaw of a ctenacanthid shark from the Late Devonian (Famennian) of Belgium"
-},
 "maisey2007": {
 "doi": "10.1206/0003-0090(2007)307[1:tbipsa]2.0.co;2",
 "title": "The Braincase in Paleozoic Symmoriiform and Cladoselachian Sharks",
@@ -22630,24 +22612,6 @@
 ],
 "first": "",
 "title_expected": "Pectoral fin of the Paleozoic shark, Cladoselache : new reconstruction based on a near-complete specimen"
-},
-"stack2021": {
-"doi": "10.1093/zoolinnean/zlaa044",
-"title": "Tanyrhinichthys mcallisteri, a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes",
-"journal": "Zoological Journal of the Linnean Society",
-"year": 2021,
-"authors": [
-"Stack",
-"Hodnett",
-"Lucas",
-"et al."
-],
-"type": "journal-article",
-"targets": [
-"n:cleveland"
-],
-"first": "",
-"title_expected": "Tanyrhinichthys mcallisteri , a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes"
 },
 "igielman2026": {
 "doi": "10.1002/ar.70005",
@@ -22769,22 +22733,6 @@
 "first": "",
 "title_expected": "Permineralized Callixylon woods from the Late Devonian Cleveland Shale of Ohio, U.S.A. and that of Kettle Point, Ontario, Canada"
 },
-"chitaley1996": {
-"doi": "10.1002/j.1537-2197.1996.tb12767.x",
-"title": "Clevelandodendron ohioensis, gen. et sp. nov., a slender upright lycopsid from the late Devonian Cleveland Shale of Ohio",
-"journal": "American Journal of Botany",
-"year": 1996,
-"authors": [
-"Chitaley",
-"Pigg"
-],
-"type": "journal-article",
-"targets": [
-"n:cleveland"
-],
-"first": "",
-"title_expected": "Clevelandodendron ohioensis , gen. et sp. nov., a slender upright lycopsid from the late Devonian Cleveland Shale of Ohio"
-},
 "meyerberthaud1999": {
 "doi": "10.1038/19516",
 "title": "Archaeopteris is the earliest known modern tree",
@@ -22801,24 +22749,6 @@
 ],
 "first": "",
 "title_expected": "Archaeopteris is the earliest known modern tree"
-},
-"ettensohn2020": {
-"doi": "10.1130/2020.2545(05)",
-"title": "Late Devonian lonestones, diamictites, and coeval black shales from the Appalachian Basin: Discerning relationships and implications for Late Devonian Appalachian history and glacially driven seafloor anoxia",
-"journal": "The Appalachian Geology of John M. Dennison: Rocks, People, and a Few Good Restaurants along the Way",
-"year": 2020,
-"authors": [
-"Ettensohn*",
-"Clayton",
-"Lierman†",
-"et al."
-],
-"type": "book-chapter",
-"targets": [
-"n:cleveland"
-],
-"first": "",
-"title_expected": "Late Devonian lonestones, diamictites, and coeval black shales from the Appalachian Basin: Discerning relationships and implications for Late Devonian Appalachian history and glacially driven seafloor anoxia"
 },
 "castro2002": {
 "doi": "10.1023/a:1020302414472",
@@ -22901,5 +22831,23 @@
 ],
 "first": "",
 "title_expected": "Devonian arthrodire embryos and the origin of internal fertilization in vertebrates"
+},
+"gilleaudeau2023": {
+"doi": "10.1029/2023gc010973",
+"title": "Geochemical and Hydrographic Evolution of the Late Devonian Appalachian Seaway: Linking Sedimentation, Redox, and Salinity Across Time and Space",
+"journal": "Geochemistry, Geophysics, Geosystems",
+"year": 2023,
+"authors": [
+"Gilleaudeau",
+"Wei",
+"Remírez",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Geochemical and Hydrographic Evolution of the Late Devonian Appalachian Seaway: Linking Sedimentation, Redox, and Salinity Across Time and Space"
 }
 }

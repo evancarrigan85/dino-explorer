@@ -1,0 +1,479 @@
+{
+ "id": "cleveland",
+ "site": "cleveland",
+ "title": "The bright roof and the dark floor",
+ "current_as_of": "2026-12-24",
+ "summary": "The Cleveland Shale of Ohio, about 360 million years ago: a sea with sunlit water full of fish on top, and dark water with almost no oxygen underneath. Four papers were read whole or nearly so (Engelman 2024, Maisey 2007, Klug 2023, Laville 2023). The others were read as abstracts, records and short extracts. Some studies we lean on are not listed, because we could not match them in Crossref, the register we check papers against: Michael Williams’s count of the meals inside these sharks (1990), which we know only from later papers, and Robert Carr’s papers on Gymnotrachelus (1994) and on where Dunkleosteus lived (2010), whose open texts we did read. Only animals named from the Cleveland Shale itself are drawn. The shale took a long time to pile up, so they shared a sea, not one known day.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is dark rock in the river banks of Cleveland, Ohio.",
+    "status": "documented",
+    "why": "The mud turned to stone. Rivers have cut down through it, and the fish are in it.",
+    "refs": [
+     "engelman2024",
+     "boyle2017"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 360 million years ago.",
+    "status": "documented",
+    "why": "Shells of ammonoids, whose kinds changed quickly, place these rocks near the very end of the Devonian period.",
+    "refs": [
+     "house1986",
+     "klug2023"
+    ]
+   },
+   {
+    "id": "depth",
+    "says": "Nobody is sure how deep it was.",
+    "status": "inferred",
+    "why": "One team found the marks of storms in the mud, which means that big waves could reach the bottom. Others think it was deeper, up to about 100 metres. We draw 40 metres.",
+    "refs": [
+     "alshahrani2014",
+     "engelman2024"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "open-sea",
+    "says": "Open water, far from any beach.",
+    "status": "documented",
+    "why": "The dark mud spreads for more than 80 kilometres, and its fish are swimmers of the open sea.",
+    "refs": [
+     "engelman2024"
+    ],
+    "look": "no shore in sight; blue-green water in every direction"
+   },
+   {
+    "id": "bright-roof",
+    "says": "The top of the sea was full of life.",
+    "status": "documented",
+    "why": "Traces of fats from tiny algae are still in the rock. They grew in sunlit water stirred by the wind.",
+    "refs": [
+     "martinez2019"
+    ],
+    "look": "green and gold near the top, light falling in bars"
+   },
+   {
+    "id": "dark-line",
+    "says": "Below a line, the water had almost no oxygen.",
+    "status": "documented",
+    "why": "The chemistry of the mud shows two layers of water, one lying on the other. How far down the line was is a guess. We draw it at 22 metres.",
+    "refs": [
+     "martinez2019",
+     "gilleaudeau2023",
+     "engelman2024"
+    ],
+    "look": "a soft, dim edge lying level across the whole sea, like the top of a fog bank"
+   },
+   {
+    "id": "sulphur-haze",
+    "says": "A dim haze of tiny living things may have hung at the line.",
+    "status": "inferred",
+    "why": "One study thinks that the bad water sometimes reached up to where a little light still fell. Certain bacteria like exactly that. Their haze and its colour are a guess.",
+    "refs": [
+     "gilleaudeau2023"
+    ],
+    "look": "a thin brown-violet veil, just above the dark"
+   },
+   {
+    "id": "black-mud",
+    "says": "Black mud, soft as soup. Almost nothing lived on it.",
+    "status": "documented",
+    "why": "There are almost no burrows and almost no shells of bottom animals. The mud is black with the remains of tiny algae.",
+    "refs": [
+     "engelman2024",
+     "dunkel2022",
+     "martinez2019"
+    ],
+    "look": "flat, black and smooth, with no weed and no ripples"
+   },
+   {
+    "id": "easier-seasons",
+    "says": "Now and then, a little oxygen got down.",
+    "status": "documented",
+    "why": "A few layers have burrows, and a few hold small tongue-shaped shells that can manage with very little oxygen.",
+    "refs": [
+     "martinez2019",
+     "engelman2024"
+    ],
+    "look": "a few pale shells the size of a fingernail"
+   },
+   {
+    "id": "floating-tree",
+    "says": "Trees floated out to sea.",
+    "status": "inferred",
+    "why": "Wood from trees of the Archaeopteris kind is found in this shale. The trees grew on land, so they must have drifted here. This one, with its roots on, is imagined.",
+    "refs": [
+     "chitaley2001",
+     "meyerberthaud1999"
+    ],
+    "look": "a long trunk lying at the top of the sea, its roots hanging down like a chandelier"
+   },
+   {
+    "id": "under-the-tree",
+    "says": "Small fish gather under it.",
+    "status": "inferred",
+    "why": "Fish today gather under anything that floats, and nobody is quite sure why. That fish did so then is a guess from now.",
+    "refs": [
+     "castro2002"
+    ],
+    "look": "a loose, turning cloud of small fish among the roots"
+   },
+   {
+    "id": "far-forests",
+    "says": "Far away, there were forests, and forests burned.",
+    "status": "documented",
+    "why": "Charcoal from forest fires is found in these dark shales. The land was too far off to see from here.",
+    "refs": [
+     "rimmer2015"
+    ],
+    "look": "nothing but a few black crumbs of charcoal on the water"
+   },
+   {
+    "id": "storms",
+    "says": "Storms crossed this sea.",
+    "status": "inferred",
+    "why": "One team found layers that storm waves had laid down.",
+    "refs": [
+     "alshahrani2014"
+    ],
+    "look": "heavy swell, torn surface, silver bubbles pushed down from each wave"
+   },
+   {
+    "id": "round-window",
+    "says": "From below, the whole sky fits in one round window.",
+    "status": "documented",
+    "why": "Light bends when it goes into water. It has always done so. Waves break the window into pieces.",
+    "refs": [
+     "lynch2015"
+    ],
+    "look": "a bright circle overhead, dark silver mirror all round it"
+   },
+   {
+    "id": "empty-air",
+    "says": "Nothing flies here yet.",
+    "status": "inferred",
+    "why": "The oldest sure wings, of insects, come from rocks a good deal younger than these.",
+    "refs": [
+     "prokop2005"
+    ],
+    "look": "sky and nothing in it"
+   },
+   {
+    "id": "light",
+    "says": "Sunlight falls into the sea from above.",
+    "status": "imagined",
+    "why": "The hour and the weather are ours to choose.",
+    "refs": [],
+    "look": "slanting bars in the morning, a gold roof at evening, moonlight at night"
+   },
+   {
+    "id": "water-colour",
+    "says": "Green on top, then blue, then nearly black.",
+    "status": "imagined",
+    "why": "Nobody can dig up the colour of a sea. Seas full of algae are green today.",
+    "refs": [],
+    "look": "four soft steps from green to black"
+   }
+  ],
+  "life": [
+   {
+    "id": "dunkleosteus",
+    "says": "Dunkleosteus, armoured in front and bare behind.",
+    "status": "documented",
+    "why": "It is one of the commonest big fishes in this shale. It had no teeth. It had blades of bone that met like scissors.",
+    "refs": [
+     "engelman2024",
+     "anderson2007",
+     "engelman2026"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "shorter",
+    "says": "It was about 3.4 metres long, not 9.",
+    "status": "documented",
+    "why": "Only its armoured head and chest are usually found, so its length has to be worked out. Older books guessed 5 to 10 metres. In 2023 Russell Engelman measured nearly a thousand kinds of fish from the eye to the back of the head. That distance goes with the length of the whole fish. It gives 3.4 metres for most grown ones and about 4.1 for the largest.",
+    "refs": [
+     "engelman2023",
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "built-like-tuna",
+    "says": "Short, deep and strong, like a tuna.",
+    "status": "inferred",
+    "why": "Its chest armour is very deep for its length, and its backbone was stiff in front. Fishes like that today swim with the tail and keep going. Its tail has never been found whole.",
+    "refs": [
+     "engelman2024",
+     "johanson2019"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "young-ones",
+    "says": "Young ones lived here too.",
+    "status": "documented",
+    "why": "Dunkleosteus of many sizes are found, so it seems to have spent its whole life in this sea. Young ones were slimmer. That one hides by the tree is imagined.",
+    "refs": [
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "born-alive",
+    "says": "Some of its relatives gave birth to live young.",
+    "status": "documented",
+    "why": "Unborn babies have been found inside armoured fishes in Australia. Nobody knows whether Dunkleosteus did the same, or whether it looked after its young.",
+    "refs": [
+     "long2009",
+     "long2008"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "titanichthys",
+    "says": "Titanichthys, a giant with no bite.",
+    "status": "documented",
+    "why": "Its jaws were long, thin and toothless. A nearly whole head and armour was found in this shale.",
+    "refs": [
+     "boyle2017",
+     "coatham2020"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "sieving",
+    "says": "It probably swam with its mouth open and sieved its food.",
+    "status": "inferred",
+    "why": "A computer test showed that its jaws would bend too much in a hard bite, much like those of big fish that sieve today. No sieve has ever been found.",
+    "refs": [
+     "coatham2020"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "gymnotrachelus",
+    "says": "Gymnotrachelus, a smaller armoured fish with big eyes.",
+    "status": "documented",
+    "why": "It is known only from this shale. It had wide eye sockets and small rows of points on its jaws.",
+    "refs": [
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "cladoselache",
+    "says": "Cladoselache, an early shark, slim and quick.",
+    "status": "documented",
+    "why": "In this shale even skin, muscle and fins can be kept. Its front fins were wide and stiff. A study in 2023 puts it nearer to today’s ratfish than to today’s sharks.",
+    "refs": [
+     "tomita2015",
+     "klug2023",
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "last-meals",
+    "says": "Some sharks still have their last meal inside.",
+    "status": "documented",
+    "why": "Michael Williams looked inside many of them. Most held small fish. Others held shrimp-like Concavicaris. About one in eleven held conodont animals. We read his count in later papers, not in his own.",
+    "refs": [
+     "zaton2017",
+     "jobbins2020",
+     "klug2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "ctenacanthus",
+    "says": "Ctenacanthus, a sturdier shark with two spines on its back.",
+    "status": "documented",
+    "why": "One from the Devonian kept its old teeth under the skin of its head. Modern sharks drop theirs.",
+    "refs": [
+     "williams2001",
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "stethacanthus",
+    "says": "Stethacanthus, the shark with a brush on its back.",
+    "status": "documented",
+    "why": "The oldest skeletons said to be Stethacanthus are from this shale. The brush is a tall fin with a flat, bristly top. Nobody knows what it was for.",
+    "refs": [
+     "maisey2007",
+     "maisey2009"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "tegeolepis",
+    "says": "Tegeolepis, a big hunter among the bony fishes.",
+    "status": "documented",
+    "why": "Most ray-finned fish of its time were small. This one is called large, but no measurement was open to us.",
+    "refs": [
+     "engelman2024",
+     "igielman2026"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "small-fish",
+    "says": "Small ray-finned fish, in numbers.",
+    "status": "documented",
+    "why": "They are the commonest food found inside the sharks here. After this sea emptied, it was sharks and fish of their kind that filled the seas again.",
+    "refs": [
+     "zaton2017",
+     "sallan2010"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "concavicaris",
+    "says": "Concavicaris, all eyes and shell.",
+    "status": "documented",
+    "why": "Three pairs of grabbing legs and very big eyes, folded in a shell. Its kind swam above sea floors that had little oxygen.",
+    "refs": [
+     "jobbins2020",
+     "laville2023"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "ammonoids",
+    "says": "Ammonoids, squid relatives in coiled shells.",
+    "status": "documented",
+    "why": "Several kinds are named from the top and the bottom of this shale. Their arms and colours are guesses.",
+    "refs": [
+     "house1986"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "conodonts",
+    "says": "Conodont animals, like tiny eels with big eyes.",
+    "status": "documented",
+    "why": "Their hard mouthparts are found inside sharks here. Their soft bodies are known from a few fossils in Scotland and South Africa.",
+    "refs": [
+     "zaton2017",
+     "briggs1983",
+     "gabbott1995"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "eating-each-other",
+    "says": "Armoured fishes and sharks ate each other.",
+    "status": "inferred",
+    "why": "Fossils here show it going both ways. We read of a shark’s spine stuck in the mouth of an armoured fish, and of an armoured fish inside a big bony fish. Which kinds they were, our text did not say.",
+    "refs": [
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "kept",
+    "says": "What sank into the dark was seldom eaten.",
+    "status": "documented",
+    "why": "No crabs, worms or fish were waiting on the bottom. So sharks, which have no bones, are kept here with their skin on.",
+    "refs": [
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "One day, told in four minutes.",
+    "status": "imagined",
+    "why": "The animals and the two waters are real. That these animals met on one day, and what each one does, is ours.",
+    "refs": [
+     "engelman2024"
+    ],
+    "picture": "a floating tree seen from below against a round bright sky, small fish in its roots, one huge armoured fish passing under it"
+   },
+   {
+    "id": "together-here",
+    "says": "All of them are found in the same shale.",
+    "status": "documented",
+    "why": "It is one layer of rock, but it took a very long time to pile up. They shared a sea. Nobody can say they shared an hour.",
+    "refs": [
+     "engelman2024",
+     "house1986",
+     "maisey2007"
+    ]
+   },
+   {
+    "id": "evening-rise",
+    "says": "At evening, small animals swim up.",
+    "status": "imagined",
+    "why": "In today’s seas, small animals hide in the gloom by day and rise to feed at night. Nobody has shown it for this sea.",
+    "refs": []
+   },
+   {
+    "id": "room-for-the-big-one",
+    "says": "Everyone makes room when Dunkleosteus comes.",
+    "status": "imagined",
+    "why": "It was the biggest biter here. How the others behaved is a guess.",
+    "refs": []
+   },
+   {
+    "id": "one-sinks",
+    "says": "An old shark sinks, slowly and alone.",
+    "status": "imagined",
+    "why": "The mud kept many whole sharks. How any of them died is hardly ever known.",
+    "refs": [
+     "engelman2024"
+    ]
+   },
+   {
+    "id": "the-end",
+    "says": "This sea was near its end.",
+    "status": "documented",
+    "why": "Soon after, by about 359 million years ago, the armoured fishes were gone. Sharks and ray-finned fishes went on.",
+    "refs": [
+     "sallan2010",
+     "kaiser2015"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "found",
+    "says": "Dunkleosteus was first described in 1873.",
+    "status": "documented",
+    "why": "John Newberry named it from fossils found in Ohio.",
+    "refs": [
+     "engelman2024"
+    ]
+   },
+   {
+    "id": "meals-counted",
+    "says": "Michael Williams studied what the sharks had eaten.",
+    "status": "documented",
+    "why": "He worked at the museum in Cleveland and published his count in 1990. He found conodont animals in about one shark in eleven.",
+    "refs": [
+     "zaton2017"
+    ]
+   },
+   {
+    "id": "measured-again",
+    "says": "In 2023 it shrank.",
+    "status": "documented",
+    "why": "The fish did not change. The way of measuring it did.",
+    "refs": [
+     "engelman2023"
+    ]
+   }
+  ]
+ }
+}
