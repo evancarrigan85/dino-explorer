@@ -184,6 +184,8 @@ copies keep it from passing, and the gate holds any review that did not begin wi
 
 ## The one rule
 
+**Texture packs** (Evan, 24 Dec 2026: “We need strategic texture packs it still looks too bad”). Close surfaces come from one shared set in `app/public/tex`, worked out by arithmetic in `tools/textures/bake.py`: ash, earth, litter, rock, sand, green cover, bark, two furs, hide, scale, feather, skin, and leaves (acacia, broad, needle, frond). No photographs. A new scene or animal uses them and adds to them; it does not paint a surface of its own in dabs. Keep the grain finer than feels right and its contrast low: a pack that shows itself hides the footprints, the animal, the story.
+
 **Rich, but bound by evidence.** Richness comes from texture, light, weather and the small true things a place is made
 of — never from inventing what the papers do not hold. Every element in a scene is either in the site’s brief (`paint`
 in `data_sites.js`, a paraphrase of its papers), a general fact of the world (water ripples, sand dries paler, clouds
