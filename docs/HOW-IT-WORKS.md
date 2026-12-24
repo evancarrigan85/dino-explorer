@@ -975,7 +975,7 @@ builds, passes the checks and has been looked at.
   moment inside the story's ages, opens this card. The site's own list of animals (`data_sites.js`) feeds the card, the view from above, the
   painting's page and the place's food web; the story file only says who leads, what each did, how that is known and which papers say so.
   `export-content.mjs` stops on an opening over 60 words, a coordinate, an unknown name, decision or paper. The card's head is the view from
-  above itself, small and moving (the scene file's `card` frames it). Everything measured is behind “How do we know?”. `?who=<name>` on the
+  above itself, small and still (the scene file's `card` frames it; `node app/scripts/doors.cjs --cards <id>`, after a build, keeps it as `public/doors/<id>-card.webp`). Everything measured is behind “How do we know?”. `?who=<name>` on the
   diorama's address opens it on that animal. To add a place: write its story; give it a diorama if it is to have a picture. Check block: `story`.
 - **The lit ground of a living scene** (`app/src/diorama/terrain.ts`; 22 Dec 2026). The land of the scene file is worked out as heights and colours on a
   224 by 224 square round the view (`groundAt`), lit with the moment’s sun, filled with water, then laid down in short strokes, on the graphics chip (WebGL 2).
@@ -984,6 +984,11 @@ builds, passes the checks and has been looked at.
   centimetre); real sizes are kept in `real_m`, and the scale bar says centimetres. `at` on an animal fixes it in place (fronds, sponges, stromatolites);
   `roam` gives a swimmer its round; `deep` how far down it swims. Asphalt (`surface: tar`) is a place nobody steps. A place where no meal is known has
   `noweb` in its story and no food web. Check block: `lands`.
+- **How a living scene keeps moving smoothly** (`app/src/diorama/`; 24 Dec 2026; the rules are in docs/SMOOTH.md). A scene that moves lies in layers: the land on its own canvas
+  (`landUnder`, painted twelve times a second, slid with a finger in between), a clear canvas over it for what stands and moves, and the light of the hour on the page over both (`lightOver`).
+  The land's heights are worked out beside the page (`land.worker.ts`, `heights.ts`): a rough one first. What never changes is drawn once and kept (`kept`, `floor` in `draw.ts`; `steady.ts` from
+  the side). Bodies that are small, or only stand, are painted ten times a second in turn (`bodies.ts`). What the animals ask of the ground is remembered by squares (`cells.ts`). A picture asked for at an
+  exact moment, or for less motion, is one whole picture on the one canvas, waited for (`all`). Check block: `layers`.
 - **A scene you stand in** (`app/src/Walk.tsx`, `app/src/walk/`; 23 Dec 2026, after a surfing game Evan shared, played in first or third person). A scene file with
   a `stand` block (seconds in the round, seconds of walking) opens at eye height instead of from above; every door, card and link leads to it as to any other
   scene, and `src/seen.ts` gives the words (“from the ground”). `walk/stage.ts` draws sky, ash, footprints, plants, shadows and falling ash through a real camera, and
