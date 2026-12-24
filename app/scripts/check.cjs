@@ -2253,7 +2253,7 @@ srv.listen(0, '127.0.0.1', async () => {
   // every place drawn from above, Hell Creek and those after it (Evan, 21 Dec 2026: “2 living scenes from each era”, “herds and solitary”): on a phone its first
   // view shows at least three animals on their own ground; a herd keeps together and nobody else does; nothing touches; the land's play runs and says what
   // it does; a creature's outline is a body (many tones and an eye), and its name for what it does now is on its card
-  if (run('scenes')) for (const d of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8'))) { const p = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), errs = []; p.on('pageerror', e => errs.push(e.message));
+  if (run('scenes')) for (const d of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')).filter(q => !q.stand)) { const p = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(url + '#/diorama/' + d.id + '/at/' + d.t); await p.waitForFunction(() => window.__diorama && window.__diorama.cast, null, { timeout: 60000 }); await p.waitForTimeout(900);
     // (the ground covered is added up tenth by tenth: one that turns back has walked both ways)
     // (a run has a longer stride than a walk: up to 1.55 of it, by how hard it runs)
@@ -2338,11 +2338,13 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(d.id + ': the same moment is always the same' + (errs.length ? ' ' + errs[0] : ''), r.again && !errs.length); await p.close(); }
   if (run('lands')) { const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dioramas.json'), 'utf8')), era = t => t > 539 ? 'Precambrian' : t > 252 ? 'Paleozoic' : t > 66 ? 'Mesozoic' : 'Cenozoic', n = {}; for (const d of D) n[era(d.t)] = (n[era(d.t)] || 0) + 1;
     ok('living scenes: twenty or more, and two or more from each era', D.length >= 20 && ['Precambrian', 'Paleozoic', 'Mesozoic', 'Cenozoic'].every(e => n[e] >= 2), JSON.stringify(n));
-    const LEAD = { smokyhill: 'Tylosaurus', wadialhitan: 'Basilosaurus', burgess: 'Anomalocaris' }, bad = { lit: [], same: [], still: [], lead: [], tar: [], size: [], err: [] };
+    const STANDS = D.filter(d => d.stand).length, LEAD = { smokyhill: 'Tylosaurus', wadialhitan: 'Basilosaurus', burgess: 'Anomalocaris' }, bad = { lit: [], same: [], still: [], lead: [], tar: [], size: [], err: [] };
     const one = async d => { const p = await b.newPage({ viewport: { width: 390, height: 844 } }); p.on('pageerror', e => bad.err.push(d.id + ' ' + e.message)); await p.goto(url + '#/diorama/' + d.id + '/at/' + d.t); await p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 60000 });
       const r = await p.evaluate(lead => { const D = window.__diorama; D.set(20); const a = D.hash(), lit = D.lit(); D.set(70); const b = D.hash(); D.set(20); const c = D.hash(), v = D.view(), key = t => JSON.stringify(D.cast(t).filter(q => q.still).map(q => [q.x, q.y])); let on = 0, all = 0, tar = 0; for (let t = 0; t < 160; t += 2) { const C = D.cast(t); all++; if (C.some(q => q.name.startsWith(lead) && q.gx > 0 && q.gx < v.w && q.gy > 40 && q.gy < v.h - 100)) on++; tar += C.filter(q => q.over === 'tar' && !q.alt).length; } return { a, b, c, lit, rooted: key(3) === key(99), on: on / all, tar }; }, LEAD[d.id] || '-');
       if (!r.lit) bad.lit.push(d.id); if (r.a !== r.c || r.a === r.b) bad.same.push(d.id); if (!r.rooted) bad.still.push(d.id); if (r.tar) bad.tar.push(d.id + ' ' + r.tar); if (LEAD[d.id] && r.on < 0.6) bad.lead.push(d.id + ' ' + r.on.toFixed(2));
       if (d.unit_m && d.unit_m < 0.1) { const s = await p.locator('.dio-scale').innerText(); if (!/cm|\b1 m/.test(s)) bad.size.push(d.id + ' ' + s); } await p.close(); };
+    // (one you stand in has a block of its own, “stand”: it has no plan of the ground to look down on)
+    if (STANDS) D.splice(0, D.length, ...D.filter(d => !d.stand));
     for (let i = 0; i < D.length; i += 2) await Promise.all(D.slice(i, i + 2).map(one));
     // (Evan, 22 Dec 2026: “many times there are like no animals”; scenes had been hundreds of screens wide, most of them bare) every phone screen of the ground a
     // reader can reach, half a screen apart, at four moments; fliers are not counted
