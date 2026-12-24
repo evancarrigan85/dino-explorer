@@ -41,7 +41,8 @@ export interface Mind { at(t: Sec, events: readonly Event[]): Mood }
 /** the eye that looks: where it stands, what it looks at, how wide */
 export interface Eye { at: [number, number, number]; to: [number, number, number]; fov: number }
 /** what the camera is asked for */
-export interface Shot { who: { x: number; z: number; len: number; tall: number; h: number }[]; kind: 'arrive' | 'along' | 'meet' | 'wide' | 'rest'; since: Sec; /** seen from a rise, so many metres above a child’s eye: the land lies open below. (One that arrives comes down from it) */ up?: number }
+export interface Shot { who: { x: number; z: number; len: number; tall: number; h: number }[]; kind: 'arrive' | 'along' | 'meet' | 'wide' | 'rest'; since: Sec; /** seen from a rise, so many metres above a child’s eye: the land lies open below. (One that arrives comes down from it) */ up?: number; /** where a swimmer hangs and what it looks at, set by hand (x, y, z, then x, y, z), where it has drifted to `over` seconds later: for under water, where nobody stands on the ground */ eye?: Pose6; goes?: Pose6; over?: Sec; /** how much wider than usual it sees there (1: as always) */ wide?: number }
+export type Pose6 = [number, number, number, number, number, number];
 
 /** earth, wind, water and fire, each with a presence of its own (Evan, 24 Dec 2026: “earth wind water and fire have character and presence”). One of each to a land, felt by everything in it: the same gust
  *  bends the grass, lifts the fur, carries the dust, tears the mist and brings a scent to a nose */
