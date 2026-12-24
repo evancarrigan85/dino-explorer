@@ -15,6 +15,7 @@
 import { onPacks } from '../textures/packs';
 import { filled } from './leaves';
 import { paintSide, seenSide } from './side';
+import { paintSolid, solidGone } from './solid';
 import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, snagOf, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
@@ -162,7 +163,7 @@ const PICS = new Map<string, Pic>(); let picsOf: Lay | null = null, picPx = 0, p
 const MOST = 1.6e6, ALLOW = 26e6;   // (no one picture larger than this many pixels, nor all of them together: a phone closes a page that keeps too much)
 const lose = (k: string) => { const q = PICS.get(k); if (q) { picPx -= q.cv.width * q.cv.height; q.cv.width = 0; PICS.delete(k); } };
 /** let go of every kept picture */
-export const picsGone = () => { for (const k of [...PICS.keys()]) lose(k); picsOf = null; if (flat) { flat.cv.width = 0; flat = null; } hazeGone(); shown = ''; };
+export const picsGone = () => { solidGone(); for (const k of [...PICS.keys()]) lose(k); picsOf = null; if (flat) { flat.cv.width = 0; flat = null; } hazeGone(); shown = ''; };
 function picsFor(L: Lay, v: View) { const now = performance.now(); frameNo++; if (picsOf !== L) { for (const k of [...PICS.keys()]) lose(k); picsOf = L; picAt = -1e9; picPpm = v.ppm; } if (v.ppm !== picPpm) { picPpm = v.ppm; picAt = now; } rested = now - picAt > 220; picLeft = PICS.size ? 5 : 40; picLack = false; }
 /** `key`'s picture at (bx, by): `l`, `up`, `r`, `down` how far it reaches from there, `make` draws it there on a page of its own (without it, only what is kept already is shown). False while it is still to be made */
 function kept(c: CanvasRenderingContext2D, v: View, key: string, bx: number, by: number, l: number, up: number, r: number, down: number, make?: (q: CanvasRenderingContext2D, x: number, y: number, k: number) => void): boolean {
@@ -198,6 +199,7 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
   if (L.scene.side) { groundRan.lit = true; return paintSide(cv, L, W, v, t, o, pose); }
+  if (L.solid) { const done = paintSolid(cv, L, W, v, t, o); if (done !== null) { groundRan.lit = true; return done; } }   // (land with thickness: solid.ts)
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; const live = !o.all && o.under;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
@@ -287,4 +289,4 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
 }
 
 // Where an animal is seen on the screen and how near a tap must be: the page asks this for taps and the checks for their aim.
-export function seen(v: View, w: Walk, p: Pose, side = false): [number, number, number] { if (side) return seenSide(v, w, p); const [sx, sy] = toScreen(v, p.x, p.y); const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, stands(planOf(c)) && boxOf(w.c.name) || cutOf(c)); }
+export function seen(v: View, w: Walk, p: Pose, side = false): [number, number, number] { if (side) return seenSide(v, w, p); const [sx, y0] = toScreen(v, p.x, p.y), sy = w.land && w.c.zone !== 'air' ? y0 - UP * Math.max(0, w.land.z(p.x, p.y)) * v.ppm : y0; const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, stands(planOf(c)) && boxOf(w.c.name) || cutOf(c)); }

@@ -23,6 +23,8 @@ import { familyOf, familyHref } from './kin';
 import { SURE } from './atlas';
 import { paint, picsGone, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { landGone, landSoon } from './diorama/terrain';
+import { solidRan, solidSoon } from './diorama/solid';
+import { onLand } from './diorama/solidland';
 import { traysGone } from './creatures/body/paint';
 import { breathe, run, wake as go2 } from './engine/pace';
 import { drawnAs, strideM } from './creatures';
@@ -59,7 +61,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
   useEffect(() => { const f = () => setLandSay(landRef.current()); const h = setInterval(f, 500), a = setTimeout(f, 60); return () => { clearInterval(h); clearTimeout(a); }; }, [scene]);
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
   useEffect(() => {
-    let on = true; if (!scene.side && !matchMedia('(prefers-reduced-motion: reduce)').matches) landSoon();
+    let on = true; if (!scene.side && !matchMedia('(prefers-reduced-motion: reduce)').matches) (scene.solid ? solidSoon : landSoon)();
     void (async () => { await breathe(); if (!on) return; const L = lay(scene); await breathe(); if (!on) return; const W = /[?&]land=only/.test(location.hash) ? [] : scene.side ? fitSide(L) : fit(L); for (const w of W) while (w.sea?.ready && !w.sea.ready(7)) { await breathe(); if (!on) return; } setMade({ L, W }); })(); return () => { on = false; }; }, [scene]);
   useEffect(() => {
     const c = cv.current; if (!c || !made || made.L.scene !== scene) return;
@@ -126,17 +128,17 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
       for (const w of list) { const y = w.minds!.be(w.at!, t); if (!y) continue; you = y; me = w; from = playT = t; prev = performance.now(); follow = true; const p = pose(w, t); mx = p.x; my = p.y; const across = Math.max(11, Math.min(42, w.c.len_m * 3.9)); zoom = Math.min(view.w, view.h) / across / cov(view.w, view.h); place();
         const M = w.minds!; setPlay({ name, api: { told: () => you ? you.told() : null, near: q => you ? you.nearest(q) : null, sprint: on => you?.sprint(on), rest: () => you?.rest(), stand: () => you?.stand(), pounce: () => you?.pounce(), another: () => you?.another(), leave: () => { M.leave(); } } }); frame(); wake(); return; } };
     stopRef.current = () => { if (!you || !me) return; me.minds!.leave(); const ppm = view.ppm; you = null; me = null; zoom = ppm / cov(view.w, view.h); place(); dirs.clear(); t0 = performance.now(); base = from; frame(); wake(); };
-    const go = (sx: number, sy: number, run: boolean) => { const y = you; if (!y) return; let q = -1, bd = Infinity; walkers.forEach(w => { if (w === me) return; const [ax, ay, r] = SEEN(w, pose(w, clock())), d = Math.hypot(ax - sx, ay - sy); if (d < Math.max(r, 20) && d < bd) { bd = d; q = me!.minds!.walkers.indexOf(w.at!); } }); const [x, z] = toScene(view, sx, sy); follow = true; y.tap(x, z, run, q); };
+    const go = (sx: number, sy: number, run: boolean) => { const y = you; if (!y) return; let q = -1, bd = Infinity; walkers.forEach(w => { if (w === me) return; const [ax, ay, r] = SEEN(w, pose(w, clock())), d = Math.hypot(ax - sx, ay - sy); if (d < Math.max(r, 20) && d < bd) { bd = d; q = me!.minds!.walkers.indexOf(w.at!); } }); const [x, z] = onLand(L, view, ...toScene(view, sx, sy)); follow = true; y.tap(x, z, run, q); };
     // a tap: the nearest animal within reach, else a tree or a log, else the ground under it
     const ground = (id: string) => scene.ground.find(g => g.id === id) || null;
-    tapRef.current = (sx, sy) => { const [x, y] = toScene(view, sx, sy), t = clock(); let best: Cast | null = null, bd = Infinity; who.current = -1;
+    tapRef.current = (sx, sy) => { const [x, y] = onLand(L, view, ...toScene(view, sx, sy)), t = clock(); let best: Cast | null = null, bd = Infinity; who.current = -1;
       for (const w of W) { const [ax, ay, r] = SEEN(w, pose(w, t)), d = Math.hypot(ax - sx, ay - sy); if (d < r && d < bd) { bd = d; best = w.c; who.current = w.at ?? -1; } }   // (an animal is tapped where it is seen: it stands up the page from its place on the ground)
       if (best) { setPick({ kind: 'animal', c: best }); return; }
       if (scene.side) { const g = ground(partAt(scene.side, x, y)); setPick(g ? { kind: 'ground', p: g } : null); if (still || fixed != null) frame(); return; }
       const near = (pts: number[][], r: number) => pts.some(p => Math.hypot(p[0] - x, p[1] - y) < r), k = L.kind(x, y);
       const tree = L.trees.find(q => Math.hypot(q.x - x, q.y - y) < Math.min(9, q.crown)), steep = L.dune && duneAt(L, x, y).f > L.dune.steep ? ground('steep-sides') : null;
       const patch = L.surface(x, y), lying = scene.ground.find(q => [...(q.nests || []), ...(q.burrows || []), ...(q.carcasses || []).map(b => [...b.at, b.len_m * 0.4])].some(p => Math.hypot(p[0] - x, p[1] - y) < p[2])) || (patch ? scene.ground.find(q => q.surface === patch) : null);
-      const g = tree ? ground(tree.part) : lying ? lying : near(L.logs, 9) ? ground('logs') : k !== 'water' && L.at(x, y).shore < 5 && ground('edge-plants') ? ground('edge-plants') : steep ? steep : k !== 'water' && !L.surface(x, y) && L.country(x, y).some(q => q[1] > 0.5) ? ground(L.country(x, y).filter(q => q[1] > 0.5).pop()![0].id) : ground(k === 'water' ? L.poolAt(x, y) || 'river' : k === 'bar' ? 'pointbar' : k === 'sandbank' ? 'sandbank' : k + '-bank') || (L.dune && L.dune.flat && duneAt(L, x, y).f < L.dune.flat && k !== 'water' ? ground('flat') : null) || ground('dunes') || ground('floor');
+      const own = L.solid?.partAt(x, y), g = own && ground(own) ? ground(own) : tree ? ground(tree.part) : lying ? lying : near(L.logs, 9) ? ground('logs') : k !== 'water' && L.at(x, y).shore < 5 && ground('edge-plants') ? ground('edge-plants') : steep ? steep : k !== 'water' && !L.surface(x, y) && L.country(x, y).some(q => q[1] > 0.5) ? ground(L.country(x, y).filter(q => q[1] > 0.5).pop()![0].id) : ground(k === 'water' ? L.poolAt(x, y) || 'river' : k === 'bar' ? 'pointbar' : k === 'sandbank' ? 'sandbank' : k + '-bank') || (L.dune && L.dune.flat && duneAt(L, x, y).f < L.dune.flat && k !== 'water' ? ground('flat') : null) || ground('dunes') || ground('floor');
       setPick(g ? { kind: 'ground', p: g } : null); if (still || fixed != null) frame(); };
     // The hand. A press let go within SLOP px of where it began is a tap (it names what is under it); moved further it drags the picture;
     // two fingers pinch about the point between them; the wheel zooms about the pointer; a double tap comes closer. Keys: arrows, + and −.
@@ -171,6 +173,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
       seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, country: (x: number, y: number) => L.kind(x, y) === 'water' || L.surface(x, y) ? '' : L.country(x, y).filter(q => q[1] > 0.95).pop()?.[0].id || '', trees: () => L.trees.map(tr => [tr.x, tr.y, tr.tall, tr.crown]), pixels: (x: number, y: number, w: number, h: number) => { whole2(); const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
       fire: (t: number) => { const B = scene.side && scene.side.bank; return B && B.cave ? burning(B.cave, t, scene.side!.cycle).k : 0; }, inCave: (x: number, y: number) => !!scene.side?.bank?.cave && inMouth(scene.side, x, y),
       part: (x: number, y: number) => scene.side ? partAt(scene.side, x, y) : '',
+      solid: () => ({ ...solidRan, land: L.solid || null }),
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       // (the picture at the head of its place's card, and who of the big ones is in it: app/scripts/doors.cjs keeps them as files)
       card: (w: number, h: number, dpr: number) => { const K = scene.card; if (!K) return null; const m = document.createElement('canvas'), v = { w, h, dpr, ppm: w / K.wide_m, cx: K.x, cy: K.y, rot }; m.width = Math.round(w * dpr); m.height = Math.round(h * dpr); paint(m, L, W, v, 0, { picked: null, names: false, all: true }); frame(); return { url: m.toDataURL('image/webp', 0.86), lead: W.filter(q => { const p = pose(q, 0); return q.c.len_m >= 5 && Math.abs(p.x - K.x) < K.wide_m / 2 && Math.abs(p.y - K.y) < K.wide_m * h / w / 2; }).map(q => q.c.name).join(', ') }; },

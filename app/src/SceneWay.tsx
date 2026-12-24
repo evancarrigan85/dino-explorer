@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react';
 import { sceneOf, SITES } from './atlas';
 import type { Scene } from './diorama/scene';
 import { inUnits } from './diorama/units';
+import { solidScene } from './diorama/solidland';
 import { bring, Coming, piece } from './pieces';
 import { PLACES } from './places';
 const WAIT = <Coming like="dio" />, Diorama = piece(() => import('./Diorama').then(m => m.Diorama), WAIT), WalkView = piece(() => import('./Walk').then(m => m.WalkView), WAIT), Living = piece(() => import('./Living').then(m => m.Living), WAIT);
 /** which of the three an address opens (a place one stands in, among them, if its land is one or it is asked for) */
 const kind = (id: string) => { const p = SITES.find(s => s.id === id); return p?.stand ? WalkView : PLACES[id] && (p?.land === 'country' || /\/stand\b/.test(location.hash)) ? Living : Diorama; };
 export function SceneWay({ id, onBack }: { id: string; onBack: () => void }) { const [scene, set] = useState<Scene | null | undefined>(undefined), View = kind(id);
-  useEffect(() => { let on = true; const V = kind(id); if (SITES.some(s => s.id === id)) V.want().catch(() => { /* (it says so itself) */ }); bring(() => sceneOf(id)).then(s => { if (on) set(s && inUnits(s)); }, () => { if (on) set(null); }); return () => { on = false; }; }, [id]);
+  useEffect(() => { let on = true; const V = kind(id); if (SITES.some(s => s.id === id)) V.want().catch(() => { /* (it says so itself) */ }); bring(() => sceneOf(id)).then(s => { if (on) set(s && solidScene(inUnits(s))); }, () => { if (on) set(null); }); return () => { on = false; }; }, [id]);
   if (scene === null) return <main className="dio"><p className="dio-wait">This place has no scene yet. <button className="link" onClick={onBack}>Back to the globe</button></p></main>;
   return scene ? <View scene={scene} onBack={onBack} /> : WAIT; }
