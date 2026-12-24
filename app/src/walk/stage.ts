@@ -44,7 +44,7 @@ const LAND_V = HEAD + `uniform mat4 PV; uniform vec3 eye; out vec3 w; void main(
 const L = (p: Parameters<typeof layer>[0]) => layer(p).toFixed(1);
 const ASH = GL_PACKS + `uniform float wet; uniform float age; uniform vec4 dig; vec2 relief=vec2(0.);
 // one surface at two sizes, the second turned, so that the eye finds no repeat; far off the larger one is all that is left. Slope in x and y (world x and z), tone in z
-vec3 lay(vec2 p,float l,float m){ vec4 a=pk(p/m,l); mat2 R=mat2(.80,.60,-.60,.80); vec4 b=pk(R*p/(m*3.7)+.37,l); vec2 g=b.xy*R; return vec3(a.xy+g*.7,a.z+b.z*.75); }
+vec3 lay(vec2 p,float l,float m,vec2 X,vec2 Y,float two){ vec4 a=pkg(p/m,l,X/m,Y/m); if(two<=0.) return a.xyz; mat2 R=mat2(.80,.60,-.60,.80); float k=1./(m*3.7); vec4 b=pkg(R*p*k+.37,l,R*X*k,R*Y*k); vec2 g=b.xy*R; return vec3(a.xy+g*.7*two,a.z+b.z*.75*two); }
 vec3 ground(vec3 w,out float lit){ vec2 p=w.xz; float d=distance(w,eye), L=log2(max(d,1.6)*.075+.05), f=floor(L), u=smoothstep(.25,.75,L-f); float s0=exp2(-f), s1=s0*.5; vec2 k=mat2(.94,.34,-.34,.94)*p; vec2 a=dabs(k*s0*vec2(1.,1.7),3.+f), b=dabs(k*s1*vec2(1.,1.7),4.+f); float tint=mix(mix(.5,a.x,a.y),mix(.5,b.x,b.y),u);
   float big=fb(p*.055+3.), mid=fb(p*.33+11.), thin=smoothstep(.50,.72,fb(p*.17+vec2(40.,3.))+.18*(tint-.5));
   vec3 c=mix(vec3(.665,.65,.625),vec3(.80,.782,.745),smoothstep(.3,.7,mid)); c*=.955+.09*tint; c=mix(c,vec3(.63,.49,.34)*(.94+.12*tint),thin*.66);   // (where the ash lies thin the brown earth shows)
@@ -53,7 +53,9 @@ vec3 ground(vec3 w,out float lit){ vec2 p=w.xz; float d=distance(w,eye), L=log2(
     vec3 top=mix(vec3(.66,.55,.38),vec3(.80,.71,.50),smoothstep(.3,.7,mid)); top*=.84+.32*tint; top=mix(top,vec3(.58,.56,.36)*(.85+.3*tint),smoothstep(.5,.72,big)*.6); vec3 wall=vec3(.62,.50,.36)*(.8+.4*ns(vec2(p.y*5.,p.x*60.)));
     if(in0<0.) c=top; else if(l<.17) c=wall*1.22; else if(n<.3) c=wall*1.0; else { c*=mix(vec3(.60,.63,.72),vec3(1.),smoothstep(.42,.50,r+.05*(ns(p*7.)-.5))); if(r<.06) c=wall*.55; } }
   // the close surfaces: fine ash, cracked clay where the ash lies thin, dry grass and stems out on today's plain
-  { float inT=age>.5?step(0.,min(min(p.x-dig.x,dig.y-p.x),min(p.y-dig.z,dig.w-p.y))):1.; vec3 A=vec3(.42,.42,.40)*lay(p,${L('ash')},1.5), E=lay(p,${L('earth')},1.9), G=lay(p,${L('litter')},1.7); float te=smoothstep(.25,.75,thin+.9*A.z-.1); vec3 k=mix(A,E,te*(1.-age)); k=mix(k,mix(G,E,smoothstep(.45,.62,mid)),1.-inT); float fd=exp(-d*.02); c*=max(.2,1.+k.z*mix(.75,1.15,1.-inT)*(.4+.6*fd)); relief=k.xy*fd; }
+  { float inT=age>.5?step(0.,min(min(p.x-dig.x,dig.y-p.x),min(p.y-dig.z,dig.w-p.y))):1.; vec2 X=dFdx(p), Y=dFdy(p); float nr=smoothstep(46.,26.,d); float g0=smoothstep(.45,.62,mid); vec3 A=vec3(0.), E=vec3(0.), G=vec3(0.);   // (only what can show at this spot is looked up)
+    if(age<1.&&thin<1.2) A=vec3(.42,.42,.40)*lay(p,${L('ash')},1.5,X,Y,nr); if(age>=1.||thin>.0||inT<1.&&g0>0.) E=lay(p,${L('earth')},1.9,X,Y,nr); if(inT<1.&&g0<1.) G=lay(p,${L('litter')},1.7,X,Y,nr);
+    float te=smoothstep(.25,.75,thin+.9*A.z-.1); vec3 k=mix(A,E,te*(1.-age)); k=mix(k,mix(G,E,g0),1.-inT); float fd=exp(-d*.02); c*=max(.2,1.+k.z*mix(.75,1.15,1.-inT)*(.4+.6*fd)); relief=k.xy*fd; }
   float cloud=smoothstep(.40,.62,fb(p*.012+vec2(T*.011,0.))); lit=mix(.60,1.,cloud); c*=1.+clamp(dot(relief,sunD.xz)*1.15,-.6,.7)*mix(.45,1.,cloud); return c; }\n`;
 const LAND_F = HEAD + GL_NOISE + AIR + ASH + `in vec3 w; out vec4 o;
 void main(){ float lit; vec3 c=ground(w,lit); float d=distance(w,eye); vec2 p=w.xz;

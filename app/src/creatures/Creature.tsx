@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import type React from 'react';
 import { SHEETS, castSheet, draw, reach, scaleIn, walkAt, strideOf, pace, type Sheet } from './index';
 import { country } from './backdrop';
+import { loadPacks, packsIn } from '../textures/packs';
 import { askFor, extent, hash, join, moverFor, nest, solidOf, wake, type One } from './crowd';
 import { pauseAt } from './gait';
 
@@ -23,8 +24,8 @@ export function Creature({ id, className, ppm, fps = 30, scene, speed, label, bu
         g.globalAlpha = 0.34; put(q.shade); g.globalAlpha = 1; if (eggs) nest(g, x + ne * S, y, S, false); put(q.body); if (S < 70) put(q.body); /* (a tiny one, true to scale beside a giant, is mostly soft edge: laid down twice it is solid enough to be seen) */ if (eggs) nest(g, x + ne * S, y, S, true); told(W.go, true); } };
     const size = () => { const W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; w = W; h = H; dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); if (scene) back = country(scene, w, h, dpr); last = -1; done = false; ground(0); if (body) wake(); else flat(performance.now()); };
     let raf = 0; const loop = (now: number) => { raf = 0; if (Math.floor(now * fps / 1000) !== last) { last = Math.floor(now * fps / 1000); flat(now); } go(); }, go = () => { if (body) wake(); else if (!raf && seen && !still && !document.hidden) raf = requestAnimationFrame(loop); };
-    const leave = body ? join(me) : () => {}, ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }); ro.observe(c); io.observe(c); document.addEventListener('visibilitychange', go); size(); go();
-    return () => { leave(); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', go); if (raf) cancelAnimationFrame(raf); }; }, [s, ppm, fps, scene, speed, bust]);
+    const leave = body ? join(me) : () => {}, ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }); ro.observe(c); io.observe(c); let off = false; if (scene && !packsIn()) loadPacks().then(ok => { if (ok && !off) size(); }); document.addEventListener('visibilitychange', go); size(); go();
+    return () => { off = true; leave(); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', go); if (raf) cancelAnimationFrame(raf); }; }, [s, ppm, fps, scene, speed, bust]);
   return s ? <canvas ref={cv} className={'creature ' + (className || '')} data-id={id} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} /> : null;
 }
 /** how much room a creature takes at a scale: px wide and tall */

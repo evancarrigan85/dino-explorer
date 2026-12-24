@@ -302,7 +302,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   }
   // the scenes an animal is in, by its own name or by its kind's (“Mosasaurus” is at home where Mosasaurus beaugei is): its card goes straight there
   const DIO = path.join(ROOT, 'content', 'dioramas'), dio = fs.readdirSync(DIO).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(DIO, f), 'utf8')));
-  const atHome = (...names) => { const N = names.filter(Boolean).flatMap(n => [n.replace(/ \(.*$/, ''), (n.match(/\(([A-Z][a-z]{4,}(?: [a-z]{4,})?)\)/) || [])[1]]).filter(Boolean), is = c => N.some(n => c.name.toLowerCase() === n.toLowerCase() || (/^[A-Z][a-z]{4,}$/.test(n) && c.name.startsWith(n + ' ') && !/[(]/.test(c.name))); return dio.filter(d => d.cast.some(is)).map(d => ({ id: d.id, name: d.name, t: d.t, side: !!d.side, who: d.cast.find(is).name })); };
+  const atHome = (...names) => { const N = names.filter(Boolean).flatMap(n => [n.replace(/ \(.*$/, ''), (n.match(/\(([A-Z][a-z]{4,}(?: [a-z]{4,})?)\)/) || [])[1]]).filter(Boolean), is = c => N.some(n => c.name.toLowerCase() === n.toLowerCase() || c.name.toLowerCase() === n.toLowerCase() + 's' || (/^[A-Z][a-z]{4,}$/.test(n) && c.name.startsWith(n + ' ') && !/[(]/.test(c.name))); return dio.filter(d => d.cast.some(is)).map(d => ({ id: d.id, name: d.name, t: d.t, side: !!d.side, who: d.cast.find(is).name })); };
   for (const x of life) { const h = atHome(x.n); if (h.length) x.sc = h; }
   const out = JSON.stringify(life); fs.writeFileSync(path.join(PUB, 'data', 'life.json'), out);
   // the creature library's families (content/families, docs/briefs/creatures.md): who stands beside whom, one true thing about each and how it is
