@@ -113,7 +113,7 @@ export function pose3(b: Body, N: Now, out?: Float32Array): Float32Array {
   // a hard wind: its head goes down and turns out of it, it leans into it, and its tail is blown aside
   const Wd = windOn(N), duck = Wd.hard * (0.45 + 0.55 * Math.max(0, Wd.face)) * (1 - down), shy = Wd.hard * Wd.side * (1 - down);
   // the afterthought: it has stopped, and lifts its head for one more look, to the side away from the last
-  const peer = (F.after ?? 0) * (1 - down) * (1 - al) * (1 - lie) * (1 - Math.min(1, Math.abs(N.look ?? 0) + Math.abs(v(mh, 'turn')))) /* (unless it is looking at something already) */, glance = peer * (Math.sin(sd * 9.7) < 0 ? -1 : 1);
+  const peer = (F.after ?? 0) * (1 - 0.92 * (N.steady ?? 0)) /* (nor does it swing its head about over them) */ * (1 - down) * (1 - al) * (1 - lie) * (1 - Math.min(1, Math.abs(N.look ?? 0) + Math.abs(v(mh, 'turn')))) /* (unless it is looking at something already) */, glance = peer * (Math.sin(sd * 9.7) < 0 ? -1 : 1);
   // the step (the right foot lands at phase 0, the left at half; the front ones `lagF` later). Its weight comes down quickly onto a foot that has landed and is lifted slowly, the heavier the later (at a run, lowest in the middle of the step)
   const lagF = lagOf(b, run0), half2 = halfOf(run0), pf = ph + lagF, hv = clip((k - 0.7) / 1.5), sink = (p: number) => { const x = (p - mix(0.17 + 0.05 * hv, 0.42, run)) * TAU; return 0.5 + 0.5 * Math.cos(x - 0.25 * Math.sin(x) + 0.45 * (Math.cos(x) - 1)); }, sway = b.wave ?? 1;
   const mid = 0.31, over = Math.cos((ph - mid) * TAU), shift = calm * 0.5 * firm(firm(w(0.23, 1))), limp = go * sore * Math.max(0, over);   // (over: which leg carries it, +1 the right; standing, it rests on one side a while, and then on the other)
