@@ -22387,5 +22387,778 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"chin1998": {
+"doi": "10.1038/31461",
+"title": "A king-sized theropod coprolite",
+"journal": "Nature",
+"year": 1998,
+"authors": [
+"Chin",
+"Tokaryk",
+"Erickson",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "A king-sized theropod coprolite"
+},
+"hone2010": {
+"doi": "10.4202/app.2009.0133",
+"title": "New Information on Scavenging and Selective Feeding Behaviour of Tyrannosaurids",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2010,
+"authors": [
+"Hone",
+"Watabe"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "New Information on Scavenging and Selective Feeding Behaviour of Tyrannosaurids"
+},
+"varricchio2001": {
+"doi": "10.1666/0022-3360(2001)075<0401:gcfact>2.0.co;2",
+"title": "Gut Contents from a Cretaceous Tyrannosaurid: Implications for Theropod Dinosaur Digestive Tracts",
+"journal": "Journal of Paleontology",
+"year": 2001,
+"authors": [
+"VARRICCHIO"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Gut contents from a Cretaceous tyrannosaurid: implications for theropod dinosaur digestive tracts"
+},
+"fiorillo2014": {
+"doi": "10.1371/journal.pone.0091287",
+"title": "A Diminutive New Tyrannosaur from the Top of the World",
+"journal": "PLoS ONE",
+"year": 2014,
+"authors": [
+"Fiorillo",
+"Tykoski"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "A Diminutive New Tyrannosaur from the Top of the World"
+},
+"buffetaut2004": {
+"doi": "10.1038/430033a",
+"title": "Pterosaurs as part of a spinosaur diet",
+"journal": "Nature",
+"year": 2004,
+"authors": [
+"Buffetaut",
+"Martill",
+"Escuillié"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Pterosaurs as part of a spinosaur diet"
+},
+"hone2012": {
+"doi": "10.1016/j.palaeo.2012.02.021",
+"title": "Pterosaurs as a food source for small dromaeosaurs",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2012,
+"authors": [
+"Hone",
+"Tsuihiji",
+"Watabe",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Pterosaurs as a food source for small dromaeosaurs"
+},
+"maxwell1995": {
+"doi": "10.1080/02724634.1995.10011256",
+"title": "Taphonomy and paleobiological implications of Tenontosaurus-Deinonychus associations",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 1995,
+"authors": [
+"Maxwell",
+"Ostrom"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Taphonomy and paleobiological implications of Tenontosaurus-Deinonychus associations"
+},
+"oconnor2011": {
+"doi": "10.1073/pnas.1117727108",
+"title": "Additional specimen of Microraptor provides unique evidence of dinosaurs preying on birds",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2011,
+"authors": [
+"O'Connor",
+"Zhou",
+"Xu"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Additional specimen of Microraptor provides unique evidence of dinosaurs preying on birds"
+},
+"xing2013": {
+"doi": "10.1111/evo.12119",
+"title": "Piscivory in the Feathered Dinosaur Microraptor",
+"journal": "Evolution",
+"year": 2013,
+"authors": [
+"Xing",
+"Persons",
+"Bell",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Piscivory in the feathered dinosaur Microraptor"
+},
+"oconnor2019": {
+"doi": "10.1016/j.cub.2019.06.020",
+"title": "Microraptor with Ingested Lizard Suggests Non-specialized Digestive Function",
+"journal": "Current Biology",
+"year": 2019,
+"authors": [
+"O’Connor",
+"Zheng",
+"Dong",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Microraptor with Ingested Lizard Suggests Non-specialized Digestive Function"
+},
+"hone2022": {
+"doi": "10.1080/02724634.2022.2144337",
+"title": "Generalist diet of Microraptor zhaoianus included mammals",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2022,
+"authors": [
+"Hone",
+"Alexander Dececchi",
+"Sullivan",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Generalist diet of Microraptor zhaoianus included mammals"
+},
+"varricchio2008": {
+"doi": "10.1126/science.1163245",
+"title": "Avian Paternal Care Had Dinosaur Origin",
+"journal": "Science",
+"year": 2008,
+"authors": [
+"Varricchio",
+"Moore",
+"Erickson",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Avian Paternal Care Had Dinosaur Origin"
+},
+"tanaka2018": {
+"doi": "10.1098/rsbl.2018.0135",
+"title": "Incubation behaviours of oviraptorosaur dinosaurs in relation to body size",
+"journal": "Biology Letters",
+"year": 2018,
+"authors": [
+"Tanaka",
+"Zelenitsky",
+"Lü",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Incubation behaviours of oviraptorosaur dinosaurs in relation to body size"
+},
+"ma2017": {
+"doi": "10.1038/s41598-017-15709-7",
+"title": "Functional anatomy of a giant toothless mandible from a bird-like dinosaur: Gigantoraptor and the evolution of the oviraptorosaurian jaw",
+"journal": "Scientific Reports",
+"year": 2017,
+"authors": [
+"Ma",
+"Wang",
+"Pittman",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Functional anatomy of a giant toothless mandible from a bird-like dinosaur: Gigantoraptor and the evolution of the oviraptorosaurian jaw"
+},
+"chin2017": {
+"doi": "10.1038/s41598-017-11538-w",
+"title": "Consumption of crustaceans by megaherbivorous dinosaurs: dietary flexibility and dinosaur life history strategies",
+"journal": "Scientific Reports",
+"year": 2017,
+"authors": [
+"Chin",
+"Feldmann",
+"Tashman"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Consumption of crustaceans by megaherbivorous dinosaurs: dietary flexibility and dinosaur life history strategies"
+},
+"saneyoshi2011": {
+"doi": "10.1016/j.palaeo.2011.07.024",
+"title": "Trace fossils on dinosaur bones from Upper Cretaceous eolian deposits in Mongolia: Taphonomic interpretation of paleoecosystems in ancient desert environments",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2011,
+"authors": [
+"Saneyoshi",
+"Watabe",
+"Suzuki",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Trace fossils on dinosaur bones from Upper Cretaceous eolian deposits in Mongolia: Taphonomic interpretation of paleoecosystems in ancient desert environments"
+},
+"brown2020": {
+"doi": "10.1098/rsos.200305",
+"title": "Dietary palaeoecology of an Early Cretaceous armoured dinosaur (Ornithischia; Nodosauridae) based on floral analysis of stomach contents",
+"journal": "Royal Society Open Science",
+"year": 2020,
+"authors": [
+"Brown",
+"Greenwood",
+"Kalyniuk",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Dietary palaeoecology of an Early Cretaceous armoured dinosaur (Ornithischia; Nodosauridae) based on floral analysis of stomach contents"
+},
+"mallon2014": {
+"doi": "10.1371/journal.pone.0098605",
+"title": "The Functional and Palaeoecological Implications of Tooth Morphology and Wear for the Megaherbivorous Dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada",
+"journal": "PLoS ONE",
+"year": 2014,
+"authors": [
+"Mallon",
+"Anderson"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "The Functional and Palaeoecological Implications of Tooth Morphology and Wear for the Megaherbivorous Dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada"
+},
+"eberth2010": {
+"doi": "10.2110/palo.2009.p09-028r",
+"title": "Dinosaur Death Pits from the Jurassic of China",
+"journal": "PALAIOS",
+"year": 2010,
+"authors": [
+"EBERTH",
+"XING",
+"CLARK"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Dinosaur death pits from the Jurassic of China"
+},
+"christian2007": {
+"doi": "10.5194/fr-10-38-2007",
+"title": "Reconstruction of the cervical skeleton posture of &lt;i&gt;Brachiosaurus brancai&lt;/i&gt; Janensch, 1914 by an analysis of the intervertebral stress along the neck and a comparison with the results of different approaches",
+"journal": "Fossil Record",
+"year": 2007,
+"authors": [
+"Christian",
+"Dzemski"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Reconstruction of the cervical skeleton posture of Brachiosaurus brancai Janensch, 1914 by an analysis of the intervertebral stress along the neck and a comparison with the results of different approaches"
+},
+"doughty2017": {
+"doi": "10.1038/s41559-017-0341-1",
+"title": "Herbivores increase the global availability of nutrients over millions of years",
+"journal": "Nature Ecology & Evolution",
+"year": 2017,
+"authors": [
+"Doughty"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Herbivores increase the global availability of nutrients over millions of years"
+},
+"guimaraes2008": {
+"doi": "10.1371/journal.pone.0001745",
+"title": "Seed Dispersal Anachronisms: Rethinking the Fruits Extinct Megafauna Ate",
+"journal": "PLoS ONE",
+"year": 2008,
+"authors": [
+"Guimarães",
+"Galetti",
+"Jordano"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Seed Dispersal Anachronisms: Rethinking the Fruits Extinct Megafauna Ate"
+},
+"janzen1982": {
+"doi": "10.1126/science.215.4528.19",
+"title": "Neotropical Anachronisms: The Fruits the Gomphotheres Ate",
+"journal": "Science",
+"year": 1982,
+"authors": [
+"Janzen",
+"Martin"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Neotropical Anachronisms: The Fruits the Gomphotheres Ate"
+},
+"hansen1978": {
+"doi": "10.1017/s0094837300006011",
+"title": "Shasta ground sloth food habits, Rampart Cave, Arizona",
+"journal": "Paleobiology",
+"year": 1978,
+"authors": [
+"Hansen"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Shasta ground sloth food habits, Rampart Cave, Arizona"
+},
+"antunes2006": {
+"doi": "10.1016/j.annpal.2005.10.002",
+"title": "Ichnological evidence of a Miocene rhinoceros bitten by a bear-dog (Amphicyon giganteus)",
+"journal": "Annales de Paléontologie",
+"year": 2006,
+"authors": [
+"Antunes",
+"Balbino",
+"Ginsburg"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Ichnological evidence of a Miocene rhinoceros bitten by a bear-dog (Amphicyon giganteus)"
+},
+"vanvalkenburgh2016": {
+"doi": "10.1073/pnas.1502554112",
+"title": "The impact of large terrestrial carnivores on Pleistocene ecosystems",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2016,
+"authors": [
+"Van Valkenburgh",
+"Hayward",
+"Ripple",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "The impact of large terrestrial carnivores on Pleistocene ecosystems"
+},
+"desantis2021": {
+"doi": "10.1016/j.cub.2021.03.061",
+"title": "Dietary ecology of the scimitar-toothed cat Homotherium serum",
+"journal": "Current Biology",
+"year": 2021,
+"authors": [
+"DeSantis",
+"Feranec",
+"Antón",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Dietary ecology of the scimitar-toothed cat Homotherium serum"
+},
+"zimov2012": {
+"doi": "10.1016/j.quascirev.2012.10.005",
+"title": "Mammoth steppe: a high-productivity phenomenon",
+"journal": "Quaternary Science Reviews",
+"year": 2012,
+"authors": [
+"Zimov",
+"Zimov",
+"Tikhonov",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Mammoth steppe: a high-productivity phenomenon"
+},
+"gill2014": {
+"doi": "10.1111/nph.12576",
+"title": "Ecological impacts of the l ate Q uaternary megaherbivore extinctions",
+"journal": "New Phytologist",
+"year": 2014,
+"authors": [
+"Gill"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Ecological impacts of the late Quaternary megaherbivore extinctions"
+},
+"schulp2013": {
+"doi": "10.1017/s001677460000010x",
+"title": "On diving and diet: resource partitioning in type-Maastrichtian mosasaurs",
+"journal": "Netherlands Journal of Geosciences - Geologie en Mijnbouw",
+"year": 2013,
+"authors": [
+"Schulp",
+"Vonhof",
+"van der Lubbe",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "On diving and diet: resource partitioning in type-Maastrichtian mosasaurs"
+},
+"rothschild1987": {
+"doi": "10.1126/science.236.4797.75",
+"title": "Avascular Necrosis: Occurrence in Diving Cretaceous Mosasaurs",
+"journal": "Science",
+"year": 1987,
+"authors": [
+"Rothschild",
+"Martin"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Avascular Necrosis: Occurrence in Diving Cretaceous Mosasaurs"
+},
+"cicimurri2001": {
+"doi": "10.1660/0022-8443(2001)104[0129:aewsca]2.0.co;2",
+"title": "An Elasmosaur with Stomach Contents and Gastroliths from the Pierre Shale (Late Cretaceous) of Kansas",
+"journal": "Transactions of the Kansas Academy of Science",
+"year": 2001,
+"authors": [
+"Cicimurri",
+"Everhart"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "An Elasmosaur with Stomach Contents and Gastroliths from the Pierre Shale (Late Cretaceous) of Kansas"
+},
+"motani1999": {
+"doi": "10.1038/45435",
+"title": "Large eyeballs in diving ichthyosaurs",
+"journal": "Nature",
+"year": 1999,
+"authors": [
+"Motani",
+"Rothschild",
+"Wahl"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Large eyeballs in diving ichthyosaurs"
+},
+"kelley2022": {
+"doi": "10.1016/j.cub.2022.11.005",
+"title": "Grouping behavior in a Triassic marine apex predator",
+"journal": "Current Biology",
+"year": 2022,
+"authors": [
+"Kelley",
+"Irmis",
+"dePolo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Grouping behavior in a Triassic marine apex predator"
+},
+"mcpherron2010": {
+"doi": "10.1038/nature09248",
+"title": "Evidence for stone-tool-assisted consumption of animal tissues before 3.39 million years ago at Dikika, Ethiopia",
+"journal": "Nature",
+"year": 2010,
+"authors": [
+"McPherron",
+"Alemseged",
+"Marean",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Evidence for stone-tool-assisted consumption of animal tissues before 3.39 million years ago at Dikika, Ethiopia"
+},
+"joannesboyau2019": {
+"doi": "10.1038/s41586-019-1370-5",
+"title": "Elemental signatures of Australopithecus africanus teeth reveal seasonal dietary stress",
+"journal": "Nature",
+"year": 2019,
+"authors": [
+"Joannes-Boyau",
+"Adams",
+"Austin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Elemental signatures of Australopithecus africanus teeth reveal seasonal dietary stress"
+},
+"backwell2001": {
+"doi": "10.1073/pnas.98.4.1358",
+"title": "Evidence of termite foraging by Swartkrans early hominids",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2001,
+"authors": [
+"Backwell",
+"d'Errico"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Evidence of termite foraging by Swartkrans early hominids"
+},
+"blumenschine2003": {
+"doi": "10.1126/science.1075374",
+"title": "Late Pliocene Homo and Hominid Land Use from Western Olduvai Gorge, Tanzania",
+"journal": "Science",
+"year": 2003,
+"authors": [
+"Blumenschine",
+"Peters",
+"Masao",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Late Pliocene Homo and Hominid Land Use from Western Olduvai Gorge, Tanzania"
+},
+"braun2010": {
+"doi": "10.1073/pnas.1002181107",
+"title": "Early hominin diet included diverse terrestrial and aquatic animals 1.95 Ma in East Turkana, Kenya",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2010,
+"authors": [
+"Braun",
+"Harris",
+"Levin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Early hominin diet included diverse terrestrial and aquatic animals 1.95 Ma in East Turkana, Kenya"
+},
+"lordkipanidze2005": {
+"doi": "10.1038/434717b",
+"title": "The earliest toothless hominin skull",
+"journal": "Nature",
+"year": 2005,
+"authors": [
+"Lordkipanidze",
+"Vekua",
+"Ferring",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "The earliest toothless hominin skull"
+},
+"ashton2014": {
+"doi": "10.1371/journal.pone.0088329",
+"title": "Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK",
+"journal": "PLoS ONE",
+"year": 2014,
+"authors": [
+"Ashton",
+"Lewis",
+"De Groote",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK"
+},
+"gracia2009": {
+"doi": "10.1073/pnas.0900965106",
+"title": "Craniosynostosis in the Middle Pleistocene human Cranium 14 from the Sima de los Huesos, Atapuerca, Spain",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2009,
+"authors": [
+"Gracia",
+"Arsuaga",
+"Martínez",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Craniosynostosis in the Middle Pleistocene human Cranium 14 from the Sima de los Huesos, Atapuerca, Spain"
+},
+"roebroeks2021": {
+"doi": "10.1126/sciadv.abj5567",
+"title": "Landscape modification by Last Interglacial Neanderthals",
+"journal": "Science Advances",
+"year": 2021,
+"authors": [
+"Roebroeks",
+"MacDonald",
+"Scherjon",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Landscape modification by Last Interglacial Neanderthals"
+},
+"veatch2026": {
+"doi": "10.1126/sciadv.aeb7219",
+"title": "Taphonomic analysis at Liang Bua reveals the behavioral and technological capabilities of Homo floresiensis",
+"journal": "Science Advances",
+"year": 2026,
+"authors": [
+"Veatch",
+"Alamsyah",
+"Pante",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Taphonomic analysis at Liang Bua reveals the behavioral and technological capabilities of Homo floresiensis"
+},
+"bird2013": {
+"doi": "10.1098/rspb.2013.2297",
+"title": "Niche construction and Dreaming logic: aboriginal patch mosaic burning and varanid lizards ( Varanus gouldii ) in Australia",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2013,
+"authors": [
+"Bird",
+"Tayor",
+"Codding",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Niche construction and Dreaming logic: aboriginal patch mosaic burning and varanid lizards (Varanus gouldii) in Australia"
 }
 }

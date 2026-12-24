@@ -1,0 +1,21 @@
+{
+ "spinosaurus": { "pair": ["magnificent", "soggy"], "wants": "to get dry", "temper": "easy", "likes": "the last of the evening sun", "wary": "sharp stones underfoot",
+  "tell": { "says": "It turns its sail to the sun, and stands there dripping.", "keys": [[0, {}], [0.6, { "lean": -0.1, "turn": 0.2 }], [1.6, { "lean": 0.25, "turn": -0.5, "raise": 0.3 }], [2.6, { "lean": 0.3, "turn": -0.5, "raise": 0.35, "lid": 0.7 }], [4.8, { "lean": 0.3, "turn": -0.5, "raise": 0.35, "lid": 0.8 }], [5.6, { "turn": 0.2, "lid": 0.1 }], [6.4, {}]] },
+  "loop": [["wade", 31], ["look", 7], ["stalk", 14], ["feed", 12], ["bask", 28], ["drink", 5]],
+  "job": { "says": "It fed from the rivers, while other giant hunters fed on the land. That left room for both.", "status": "inferred", "refs": ["hassler2018"] } },
+ "spinosaurus-mirabilis": { "pair": ["splendid", "overcautious"], "wants": "a higher sky", "temper": "fond", "likes": "open sky", "wary": "low branches",
+  "tell": { "says": "It ducks under branches that are nowhere near its crest.", "keys": [[0, {}], [0.5, { "raise": 0.3, "nod": -0.2 }], [1.1, { "crouch": 0.6, "nod": 0.6 }], [2.6, { "crouch": 0.65, "nod": 0.6, "reach": 0.3 }], [3.3, { "crouch": 0.3, "nod": 0.1, "turn": 0.4 }], [4, { "raise": 0.4, "nod": -0.35, "turn": 0.3 }], [5.2, { "raise": 0.4, "nod": -0.35, "tip": 0.2 }], [5.9, {}]] },
+  "loop": [["wade", 27], ["stalk", 17], ["look", 8], ["feed", 11], ["walk", 12], ["rest", 26]],
+  "job": { "says": "It was the great fisher of rivers far inland. It probably stood in the shallows and waited.", "status": "inferred", "refs": ["sereno2026"] } },
+ "suchomimus": { "pair": ["eager", "unlucky"], "wants": "the one that got away", "temper": "playful", "likes": "a ripple with something under it", "wary": "a longer snout than its own",
+  "tell": { "says": "It hooks at a fish, misses, and gives its own thumb a hard look.", "keys": [[0, {}], [0.5, { "nod": 0.3, "reach": 0.2 }], [1.4, { "crouch": 0.4, "nod": 0.6, "reach": 0.3 }], [1.8, { "crouch": 0.6, "nod": 0.9, "reach": 0.8 }], [2.4, { "crouch": 0.3, "nod": 0.5 }], [3.2, { "nod": 0.7, "turn": 0.4, "tip": 0.3 }], [4.8, { "nod": 0.7, "turn": 0.45, "tip": 0.35 }], [5.6, {}]] },
+  "loop": [["wade", 24], ["look", 9], ["stalk", 19], ["feed", 7], ["walk", 13], ["rest", 23], ["shake", 4]],
+  "job": { "says": "It fished the same river as Sarcosuchus, a cousin of crocodiles as long as a bus.", "status": "inferred", "refs": ["hassler2018", "sereno2001"] } },
+ "baryonyx": { "pair": ["dreamy", "quick"], "wants": "the river to hold still", "temper": "fond", "likes": "a deep pool under a bank", "wary": "rain on the water",
+  "tell": { "says": "It gazes at its own face in the river, until a fish swims through it.", "keys": [[0, {}], [0.6, { "nod": 0.5 }], [1.4, { "nod": 0.8, "reach": 0.2 }], [3.4, { "nod": 0.8, "reach": 0.2, "tip": 0.3 }], [3.6, { "nod": 1, "reach": 0.7 }], [4.2, { "nod": 0.6, "reach": 0.3 }], [5, { "raise": 0.3, "gape": 0.2 }], [5.8, {}]] },
+  "loop": [["look", 13], ["wade", 22], ["stalk", 11], ["feed", 10], ["drink", 6], ["rest", 28]] },
+ "irritator": { "pair": ["haughty", "friendly"], "wants": "a nicer name", "temper": "fond", "likes": "a lagoon with no waves", "wary": "snags under the water",
+  "tell": { "says": "It looks down its long nose at you, because that is how it holds its head.", "keys": [[0, {}], [0.6, { "raise": 0.4 }], [1.3, { "raise": 0.6, "nod": 0.6 }], [3.2, { "raise": 0.6, "nod": 0.65, "turn": 0.15 }], [3.9, { "raise": 0.4, "nod": 0.6, "tip": 0.3 }], [5, { "raise": 0.35, "nod": 0.6, "tip": 0.35 }], [5.8, {}]] },
+  "loop": [["wade", 21], ["stalk", 16], ["look", 8], ["feed", 9], ["sniff", 6], ["rest", 26]],
+  "job": { "says": "It did not only fish. A tooth of its kind is still stuck in the neck bone of a flying reptile.", "status": "documented", "refs": ["buffetaut2004"] } }
+}

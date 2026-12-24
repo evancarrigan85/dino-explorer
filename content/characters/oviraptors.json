@@ -1,0 +1,20 @@
+{
+ "oviraptor": { "pair": ["misunderstood", "forgiving"], "wants": "you to know those eggs were its own", "temper": "fond", "likes": "a soft place to dig", "wary": "anyone who looks too long at its eggs",
+  "tell": { "says": "It stands in front of its nest, looks hard at you, and moves over to let you see.", "keys": [[0, {}], [0.5, { "raise": 0.6, "puff": 0.4 }], [2, { "raise": 0.6, "puff": 0.4, "turn": 0.2 }], [2.8, { "raise": 0.3, "tip": 0.3 }], [3.8, { "lean": 0.5, "puff": 0.1, "nod": 0.2 }], [5.2, { "lean": 0.5, "nod": 0.4, "turn": -0.4 }], [6, {}]] },
+  "loop": [["mind", 16], ["sniff", 6], ["feed", 11], ["dig", 8], ["preen", 12], ["look", 5], ["rest", 21]],
+  "job": { "says": "Its toothless beak was built to crush. It could probably eat hard food that others had to leave.", "status": "inferred", "refs": ["ma2017"] } },
+ "citipati": { "pair": ["stern", "tender"], "wants": "everyone to come back later", "temper": "easy", "likes": "sun on the nest", "wary": "a cold wind at night",
+  "tell": { "says": "It lifts one wing to look at the eggs, and lowers it again like a blanket.", "keys": [[0, {}], [0.6, { "raise": 0.2, "turn": 0.3 }], [1.2, { "puff": 0.5, "lean": -0.2 }], [1.8, { "puff": 0.6, "lean": -0.25, "turn": 0.8, "nod": 0.7 }], [3.6, { "puff": 0.6, "lean": -0.25, "turn": 0.85, "nod": 0.75, "tip": 0.2 }], [4.6, { "puff": 0.2, "turn": 0.4 }], [5.8, { "raise": 0.2 }], [6.4, {}]] },
+  "loop": [["mind", 35], ["look", 7], ["preen", 11], ["rest", 26], ["feed", 9], ["sleep", 18]],
+  "job": { "says": "It kept its eggs safe under its own feathers. The ones who sat may have been the fathers.", "status": "inferred", "refs": ["varricchio2008"] } },
+ "anzu": { "pair": ["cool", "nervous"], "wants": "T. rex to look the other way", "temper": "easy", "likes": "a path with two ends", "wary": "a very large shadow",
+  "tell": { "says": "It goes on eating as if nothing were the matter, and moves a little to the left.", "keys": [[0, {}], [0.5, { "nod": 0.7 }], [1.5, { "nod": 0.7, "lean": 0.15 }], [2.4, { "nod": 0.65, "lean": 0.35 }], [3, { "raise": 0.4, "turn": 0.5 }], [3.5, { "nod": 0.6, "lean": 0.4 }], [4.6, { "nod": 0.65, "lean": 0.55 }], [5.6, { "nod": 0.3 }], [6.2, {}]] },
+  "loop": [["browse", 17], ["look", 8], ["feed", 12], ["walk", 14], ["preen", 9], ["drink", 5], ["rest", 22]] },
+ "caudipteryx": { "pair": ["flashy", "choosy"], "wants": "one perfectly round pebble", "temper": "playful", "likes": "a beach with a lot of choice", "wary": "sand",
+  "tell": { "says": "It has a pebble in its beak, sees a better one, and has nowhere to put the first.", "keys": [[0, {}], [0.4, { "nod": 0.9, "crouch": 0.2 }], [0.9, { "nod": 0.1, "raise": 0.4 }], [1.7, { "raise": 0.4, "turn": 0.5 }], [2.2, { "nod": 0.5, "turn": 0.6, "tip": 0.3 }], [3, { "nod": 0.8, "turn": 0.6, "crouch": 0.2 }], [3.6, { "nod": 0.3, "raise": 0.2, "turn": 0.6 }], [4.4, { "nod": 0.8, "turn": 0.6, "tip": -0.3 }], [5.2, { "raise": 0.4, "flag": 0.5 }], [5.8, {}]] },
+  "loop": [["sniff", 8], ["feed", 12], ["walk", 10], ["preen", 14], ["look", 5], ["play", 6], ["rest", 18]] },
+ "gigantoraptor": { "pair": ["giant", "chirpy"], "wants": "to sit down without breaking anything", "temper": "fond", "likes": "company of any size", "wary": "its own feet, near the nest",
+  "tell": { "says": "When it is pleased it hops on both feet, like a very large sparrow.", "keys": [[0, {}], [0.4, { "raise": 0.3 }], [0.9, { "crouch": 0.6, "puff": 0.2 }], [1.2, { "crouch": -0.6, "raise": 0.6, "puff": 0.5 }], [1.6, { "crouch": 0.5 }], [1.9, { "crouch": -0.5, "raise": 0.6, "puff": 0.4 }], [2.3, { "crouch": 0.4 }], [2.6, { "crouch": -0.4, "raise": 0.5 }], [3.1, { "crouch": 0.2 }], [3.8, { "raise": 0.2, "nod": 0.3, "tip": 0.3 }], [4.6, { "raise": 0.2, "nod": 0.2, "tip": 0.3 }], [5.2, {}]] },
+  "loop": [["browse", 25], ["walk", 12], ["look", 6], ["browse", 18], ["preen", 13], ["mind", 9], ["rest", 24]],
+  "job": { "says": "It laid its eggs in a wide ring. A parent so heavy could sit in the middle and not break them.", "status": "inferred", "refs": ["tanaka2018"] } }
+}

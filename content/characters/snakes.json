@@ -1,0 +1,20 @@
+{
+ "titanoboa": { "pair": ["endless", "easygoing"], "wants": "a warm bank long enough for all of it", "temper": "easy", "likes": "hot, still afternoons", "wary": "a cool breeze",
+  "tell": { "says": "Its head goes first, and the rest of it goes on leaving for a long time.", "keys": [[0, {}], [0.7, { "raise": 0.5 }], [1.6, { "raise": 0.4, "turn": -0.7 }], [2.6, { "turn": -0.8, "nod": 0.2 }], [3.4, { "turn": -0.4, "tail": -0.4 }], [4.4, { "turn": 0.1, "tail": -0.9 }], [5.4, { "tail": -0.6 }], [6, {}]] },
+  "loop": [["bask", 36], ["swim", 18], ["rest", 27], ["stalk", 12], ["feed", 10], ["look", 5]] },
+ "vasuki": { "pair": ["slow", "inquisitive"], "wants": "to meet whoever that is over there", "temper": "fond", "likes": "ripples from round a corner", "wary": "low water",
+  "tell": { "says": "It keeps meeting its own tail in the water, and is polite to it every time.", "keys": [[0, {}], [0.6, { "raise": 0.3, "turn": 0.3 }], [1.6, { "turn": 0.8, "raise": 0.2 }], [2.6, { "turn": 0.95, "tail": 0.7 }], [3.2, { "turn": 0.95, "nod": 0.6, "tail": 0.7 }], [3.8, { "turn": 0.95, "nod": 0.1, "tail": 0.6 }], [4.8, { "turn": 0.2, "raise": 0.3 }], [5.6, {}]] },
+  "loop": [["swim", 22], ["rest", 31], ["stalk", 17], ["look", 7], ["feed", 9], ["bask", 13]],
+  "job": { "says": "It was probably the slow hunter of the swamp. It lay in wait, and caught what came close.", "status": "inferred", "refs": ["datta2024"] } },
+ "gigantophis": { "pair": ["famous", "touchy"], "wants": "to be measured again", "temper": "easy", "likes": "a good long straight log", "wary": "bends",
+  "tell": { "says": "It stretches out as straight as it can go, and holds its breath.", "keys": [[0, {}], [0.6, { "raise": 0.2, "turn": 0.2 }], [1.4, { "nod": 0.05, "flag": 0.2 }], [2, { "raise": 0.1, "nod": -0.1, "flag": 0.4 }], [4.2, { "raise": 0.1, "nod": -0.15, "flag": 0.5 }], [4.7, { "gape": 0.3, "nod": 0.3 }], [5.2, { "turn": 0.5, "raise": 0.2 }], [6, {}]] },
+  "loop": [["bask", 29], ["look", 6], ["stalk", 14], ["feed", 11], ["swim", 16], ["rest", 26]] },
+ "sanajeh": { "pair": ["hungry", "cuddly"], "wants": "something round and warm", "temper": "fond", "likes": "sand that has been in the sun", "wary": "heavy footsteps",
+  "tell": { "says": "It curls itself round a smooth stone, in case it turns out to be an egg.", "keys": [[0, {}], [0.6, { "nod": 0.4, "turn": -0.2 }], [1.4, { "turn": 0.8, "nod": 0.3, "tail": 0.5 }], [2.4, { "turn": 0.95, "nod": 0.3, "tail": 0.9 }], [4, { "turn": 0.95, "nod": 0.4, "tail": 0.9, "tip": 0.3 }], [4.8, { "raise": 0.4, "turn": 0.3 }], [5.6, {}]] },
+  "loop": [["sniff", 9], ["stalk", 15], ["rest", 23], ["bask", 17], ["feed", 8], ["look", 5]],
+  "job": { "says": "It ate baby sauropods just out of the egg. The grown ones were far too big for it.", "status": "inferred", "refs": ["wilson2010"] } },
+ "green-anaconda": { "pair": ["hefty", "invisible"], "wants": "a nice long soak", "temper": "fond", "likes": "floating weed", "wary": "dry land",
+  "tell": { "says": "It sinks until only its eyes are showing, and then it sinks those too.", "keys": [[0, {}], [0.8, { "nod": 0.3 }], [1.8, { "nod": 0.55 }], [3.4, { "nod": 0.55 }], [4, { "nod": 0.9 }], [5.2, { "nod": 1 }], [5.8, { "raise": 0.3 }], [6.4, {}]] },
+  "loop": [["swim", 19], ["rest", 32], ["look", 6], ["stalk", 13], ["feed", 7], ["bask", 21]],
+  "job": { "says": "It hunts big animals at the water’s edge. Caimans and tall storks are on the list of what it has eaten.", "status": "documented", "refs": ["thomas2021"] } }
+}
