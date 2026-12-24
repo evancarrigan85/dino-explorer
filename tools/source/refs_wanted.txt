@@ -79,7 +79,7 @@ godefroit2014 | Godefroit | 2014 | A Jurassic ornithischian dinosaur from Siberi
 xu2015 | Xu | 2015 | A bizarre Jurassic maniraptoran theropod with preserved evidence of membranous wings | a:Yi qi
 xu2006 | Xu | 2006 | A basal tyrannosauroid dinosaur from the Late Jurassic of China | a:Guanlong
 li2010 | Li | 2010 | Plumage color patterns of an extinct dinosaur | a:Anchiornis
-wang2017 | Wang | 2017 | Extreme ontogenetic changes in a ceratosaurian theropod | a:Limusaurus
+wang2017 | Wang | 2017 | Extreme ontogenetic changes in a ceratosaurian theropod | a:Limusaurus, n:tendaguru
 sander2006 | Sander | 2006 | Bone histology indicates insular dwarfism in a new Late Jurassic sauropod dinosaur | a:Europasaurus |  | Sander
 tschopp2015 | Tschopp | 2015 | A specimen-level phylogenetic analysis and taxonomic revision of Diplodocidae (Dinosauria, Sauropoda) | a:Brontosaurus, a:Apatosaurus, x:bonewars, a:Diplodocus
 lambert2010 | Lambert | 2010 | The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru | a:Livyatan, f:neogene
@@ -292,7 +292,7 @@ groenewald2001 | Groenewald | 2001 | Vertebrate burrow complexes from the Early 
 liu2009 | Liu | 2009 | New basal synapsid supports Laurasian origin for therapsids | a:Raranimus
 luo2001 | Luo | 2001 | A new mammaliaform from the Early Jurassic and evolution of mammalian characteristics | a:Hadrocodium
 luo2015 | Luo | 2015 | Evolutionary development in basal mammaliaforms as revealed by a docodontan | a:Docofossor
-meng2017 | Meng | 2017 | New gliding mammaliaforms from the Jurassic | a:Maiopatagium
+meng2017 | Meng | 2017 | New gliding mammaliaforms from the Jurassic | a:Maiopatagium, n:tendaguru
 meng2006 | Meng | 2006 | A Mesozoic gliding mammal from northeastern China | a:Volaticotherium
 luo2005 | Luo | 2005 | A Late Jurassic digging mammal and early mammalian diversification | a:Fruitafossor
 ji2002 | Ji | 2002 | The earliest known eutherian mammal | a:Eomaia
@@ -314,7 +314,7 @@ suarez2017 | Suarez | 2017 | A U-Pb zircon age constraint on the oldest-recorded
 wilson2004 | Wilson | 2004 | Morphology and taxonomy of Paleozoic millipedes (Diplopoda: Chilognatha: Archipolypoda) from Scotland | a:Pneumodesmus
 benoit2017 | Benoit | 2017 | Reappraisal of the envenoming capacity of Euchambersia mirabilis (Therapsida, Therocephalia) using μCT-scanning techniques | a:Euchambersia
 fang2023 | Fang | 2023 | First filter feeding in the Early Triassic: cranial morphological convergence between Hupehsuchus and baleen whales | a:Hupehsuchus
-taylor2009 | Taylor | 2009 | A re-evaluation of Brachiosaurus altithorax Riggs 1903 (Dinosauria, Sauropoda) and its generic separation from Giraffatitan brancai (Janensch 1914) | a:Giraffatitan, a:Brachiosaurus
+taylor2009 | Taylor | 2009 | A re-evaluation of Brachiosaurus altithorax Riggs 1903 (Dinosauria, Sauropoda) and its generic separation from Giraffatitan brancai (Janensch 1914) | a:Giraffatitan, a:Brachiosaurus, n:tendaguru
 gong2010 | Gong | 2010 | The birdlike raptor Sinornithosaurus was venomous | a:Sinornithosaurus
 gianechini2011 | Gianechini | 2011 | A reassessment of the purported venom delivery system of the bird-like raptor Sinornithosaurus | a:Sinornithosaurus
 loron2026 | Loron | 2026 | Prototaxites fossils are structurally and chemically distinct from extinct and extant Fungi | a:Prototaxites
@@ -370,7 +370,7 @@ rubel2017 | Rubel | 2017 | The climate of the European Alps: Shift of very high 
 boucot2013 | Boucot | 2013 | Phanerozoic Paleoclimate | m:rocks | 10.2110/sepmcsp.11
 zhu2016q | Zhu | 2016 | A Silurian maxillate placoderm illuminates jaw evolution | a:Qilinyu
 rauhut2005 | Rauhut | 2005 | Discovery of a short-necked sauropod dinosaur from the Late Jurassic period of Patagonia | a:Brachytrachelopan
-rauhut2016 | Rauhut | 2016 | The theropod dinosaur Elaphrosaurus bambergi Janensch, 1920, from the Late Jurassic of Tendaguru, Tanzania | a:Elaphrosaurus
+rauhut2016 | Rauhut | 2016 | The theropod dinosaur Elaphrosaurus bambergi Janensch, 1920, from the Late Jurassic of Tendaguru, Tanzania | a:Elaphrosaurus, n:tendaguru
 kirkland2013 | Kirkland | 2013 | The Basal Nodosaurid Ankylosaur Europelta carbonensis n. gen., n. sp. from the Lower Cretaceous (Lower Albian) Escucha Formation of Northeastern Spain | a:Europelta
 weishampel2003 | Weishampel | 2003 | Osteology and phylogeny of Zalmoxes (n. g.), an unusual Euornithopod dinosaur from the latest Cretaceous of Romania | a:Zalmoxes
 larramendi2016 | Larramendi | 2016 | Proboscideans: Shoulder Height, Body Mass and Shape | a:Palaeoloxodon namadicus
@@ -1056,7 +1056,7 @@ oconnor2026 | O’Connor | 2026 | The ecology of Archaeopteryx | n:solnhofen | 1
 carney2012 | Carney | 2012 | New evidence on the colour and nature of the isolated Archaeopteryx feather | n:solnhofen | 10.1038/ncomms1642
 conrad2017 | Conrad | 2017 | A new lizard (Squamata) was the last meal of Compsognathus (Theropoda: Dinosauria) and is a holotype in a holotype | n:solnhofen | 10.1093/zoolinnean/zlx055
 reisdorf2012 | Reisdorf | 2012 | Re-evaluating Moodie’s Opisthotonic-Posture Hypothesis in Fossil Vertebrates Part I: Reptiles—the taphonomy of the bipedal dinosaurs Compsognathus longipes and Juravenator starki from the Solnhofen Archipelago (Jurassic, Germany) | n:solnhofen | 10.1007/s12549-011-0068-y
-smyth2025 | Smyth | 2025 | Fatal accidents in neonatal pterosaurs and selective sampling in the Solnhofen fossil assemblage | n:solnhofen | 10.1016/j.cub.2025.08.006
+smyth2025 | Smyth | 2025 | Fatal accidents in neonatal pterosaurs and selective sampling in the Solnhofen fossil assemblage | n:solnhofen, n:tendaguru | 10.1016/j.cub.2025.08.006
 bestwick2020 | Bestwick | 2020 | Dietary diversity and evolution of the earliest flying vertebrates revealed by dental microwear texture analysis | n:solnhofen | 10.1038/s41467-020-19022-2
 frey2012 | Frey | 2012 | The Late Jurassic Pterosaur Rhamphorhynchus, a Frequent Victim of the Ganoid Fish Aspidorhynchus? | n:solnhofen | 10.1371/journal.pone.0031945
 hone2025 | Hone | 2025 | A giant specimen of Rhamphorhynchus muensteri and comments on the ontogeny of rhamphorhynchines | n:solnhofen | 10.7717/peerj.18587
@@ -1322,3 +1322,37 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+bussert2009 | Bussert | 2009 | The Tendaguru Formation (Late Jurassic to Early Cretaceous, southern Tanzania): definition, palaeoenvironments, and sequence stratigraphy | n:tendaguru
+aberhan2002 | Aberhan | 2002 | Palaeoecology and depositional environments of the Tendaguru Beds (Late Jurassic to Early Cretaceous, Tanzania) | n:tendaguru
+hubner2021 | Hübner | 2021 | Research history, taphonomy, and age structure of a mass accumulation of the ornithopod dinosaur Dysalotosaurus lettowvorbecki from the Upper Jurassic of Tanzania | n:tendaguru
+heinrich1999 | Heinrich | 1999 | The taphonomy of dinosaurs from the Upper Jurassic of Tendaguru (Tanzania) based on field sketches of the German tendaguru expedition (1909–1913) | n:tendaguru
+heinrich2001 | Heinrich | 2001 | The German-Tanzanian Tendaguru Expedition 2000 | n:tendaguru
+heinrich2001b | Heinrich | 2001 | New records of Staffia aenigmatica (Mammalia, Allotheria, Haramiyida) from the Upper Jurassic of Tendaguru in southeastern Tanzania, East Africa | n:tendaguru
+heinrich2011 | Heinrich | 2011 | A blast from the past: the lost world of dinosaurs at Tendaguru, East Africa | n:tendaguru
+lemierre2026 | Lemierre | 2026 | The oldest Jurassic anurans from continental Africa (Tendaguru Hill, Tanzania) | n:tendaguru
+winkler2025 | Winkler | 2025 | Dental microwear texture analysis reveals behavioural, ecological and habitat signals in Late Jurassic sauropod dinosaur faunas | n:tendaguru
+schwarzwings2014 | Schwarz-Wings | 2014 | A morphometric approach to the specific separation of the humeri and femora of Dicraeosaurus from the Late Jurassic of Tendaguru, Tanzania | n:tendaguru
+mallison2010 | Mallison | 2010 | CAD assessment of the posture and range of motion of Kentrosaurus aethiopicus Hennig 1915 | n:tendaguru
+mallison2014 | Mallison | 2014 | Osteoderm distribution has low impact on the centre of mass of stegosaurs | n:tendaguru
+redelstorff2013 | Redelstorff | 2013 | Bone Histology of the Stegosaur Kentrosaurus aethiopicus (Ornithischia: Thyreophora) from the Upper Jurassic of Tanzania | n:tendaguru
+taylor2009b | Taylor | 2009 | Head and neck posture in sauropod dinosaurs inferred from extant animals | n:tendaguru
+unwin1999 | Unwin | 1999 | On a pterosaur jaw from the Upper Jurassic of Tendaguru (Tanzania) | n:tendaguru
+palmer2011 | Palmer | 2011 | Flight in slow motion: aerodynamics of the pterosaur wing | n:tendaguru
+arratia2002 | Arratia | 2002 | Selachians and actinopterygians from the Upper Jurassic of Tendaguru, Tanzania | n:tendaguru
+broschinski1999 | Broschinski | 1999 | Ein Lacertilier (Scincomorpha, Paramacellodidae) aus dem Oberen Jura von Tendaguru (Tansania) | n:tendaguru
+schrank1999 | Schrank | 1999 | Palynology of the dinosaur beds of Tendaguru (Tanzania) — preliminary results | n:tendaguru
+kahlert1999 | Kahlert | 1999 | Die mesophytische Flora der Saurierlagerstätte am Tendaguru (Tansania) Erste Ergebnisse | n:tendaguru
+schudack1999 | Schudack | 1999 | Some charophytes from the middle dinosaur member of the Tendaguru formation (Upper Jurassic of Tanzania) | n:tendaguru
+suss2006 | Süss | 2006 | Conifer woods (fusain) from the Upper Jurassic of Tendaguru (Tanzania, East Africa) | n:tendaguru
+bussert2004 | Bussert | 2004 | Storms and tsunamis: evidence of event sedimentation in the Late Jurassic Tendaguru Beds of southeastern Tanzania | n:tendaguru
+miller2003 | Miller | 2003 | Sea breeze: Structure, forecasting, and impacts | n:tendaguru
+hummel2008 | Hummel | 2008 | In vitro digestibility of fern and gymnosperm foliage: implications for sauropod feeding ecology and diet selection | n:tendaguru
+lautenschlager2013 | Lautenschlager | 2013 | Ontogenetic trajectories in the ornithischian endocranium | n:tendaguru
+souza2023 | de Souza-Júnior | 2023 | Abelisauroidea (Theropoda, Dinosauria) from Africa: a review of the fossil record | n:tendaguru
+remes2007 | Remes | 2007 | A second Gondwanan diplodocid dinosaur from the Upper Jurassic Tendaguru Beds of Tanzania, East Africa | n:tendaguru
+mannion2019 | Mannion | 2019 | Taxonomic affinities of the putative titanosaurs from the Late Jurassic Tendaguru Formation of Tanzania: phylogenetic and biogeographic implications for eusauropod dinosaur evolution | n:tendaguru
+stoecker2024 | Stoecker | 2024 | Taxonomies at Tendaguru: How the Berlin Dinosaurs Got Their Names | n:tendaguru
+schwarz2023 | Schwarz | 2023 | Description of contents of unopened bamboo corsets and crates from Quarry Ig/WJ of the Tendaguru locality (Late Jurassic, Tanzania, East Africa) as revealed by medical CT data and the potential of this data under paleontological and historical aspects | n:tendaguru
+heumann2024 | Heumann | 2024 | Taking nature: Collecting and the exercise of colonial power | n:tendaguru
+vennen2022 | Vennen | 2022 | La charge des images : les représentations des porteurs de l’expédition coloniale au Tendaguru (1909-1913) et leur circulation | n:tendaguru
+akhlaq2026 | Akhlaq | 2026 | Making the Labour Visible Behind the Tendaguru Dinosaur Collection Through Wikidata | n:tendaguru

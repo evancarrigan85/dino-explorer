@@ -1334,7 +1334,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Limusaurus"
+"a:Limusaurus",
+"n:tendaguru"
 ],
 "first": "",
 "title_expected": "Extreme ontogenetic changes in a ceratosaurian theropod"
@@ -5130,10 +5131,11 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Maiopatagium"
+"a:Maiopatagium",
+"n:tendaguru"
 ],
-"title_expected": "New gliding mammaliaforms from the Jurassic",
-"first": ""
+"first": "",
+"title_expected": "New gliding mammaliaforms from the Jurassic"
 },
 "meng2006": {
 "doi": "10.1038/nature05234",
@@ -5479,7 +5481,8 @@
 "type": "journal-article",
 "targets": [
 "a:Giraffatitan",
-"a:Brachiosaurus"
+"a:Brachiosaurus",
+"n:tendaguru"
 ],
 "first": "",
 "title_expected": "A re-evaluation of Brachiosaurus altithorax Riggs 1903 (Dinosauria, Sauropoda) and its generic separation from Giraffatitan brancai (Janensch 1914)"
@@ -6424,7 +6427,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Elaphrosaurus"
+"a:Elaphrosaurus",
+"n:tendaguru"
 ],
 "first": "",
 "title_expected": "The theropod dinosaur Elaphrosaurus bambergi Janensch, 1920, from the Late Jurassic of Tendaguru, Tanzania"
@@ -17807,7 +17811,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"n:solnhofen"
+"n:solnhofen",
+"n:tendaguru"
 ],
 "first": "",
 "title_expected": "Fatal accidents in neonatal pterosaurs and selective sampling in the Solnhofen fossil assemblage"
@@ -22387,5 +22392,239 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"bussert2009": {
+"doi": "10.5194/fr-12-141-2009",
+"title": "The Tendaguru Formation (Late Jurassic to Early Cretaceous, southern Tanzania): definition, palaeoenvironments, and sequence stratigraphy",
+"journal": "Fossil Record",
+"year": 2009,
+"authors": [
+"Bussert",
+"Heinrich",
+"Aberhan"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "The Tendaguru Formation (Late Jurassic to Early Cretaceous, southern Tanzania): definition, palaeoenvironments, and sequence stratigraphy"
+},
+"aberhan2002": {
+"doi": "10.5194/fr-5-19-2002",
+"title": "Palaeoecology and depositional environments of the Tendaguru Beds (Late Jurassic to Early Cretaceous, Tanzania)",
+"journal": "Fossil Record",
+"year": 2002,
+"authors": [
+"Aberhan",
+"Bussert",
+"Heinrich",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Palaeoecology and depositional environments of the Tendaguru Beds (Late Jurassic to Early Cretaceous, Tanzania)"
+},
+"hubner2021": {
+"doi": "10.4202/app.00687.2019",
+"title": "Research history, taphonomy, and age structure of a mass accumulation of the ornithopod dinosaur Dysalotosaurus lettowvorbecki from the Upper Jurassic of Tanzania",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2021,
+"authors": [
+"Hübner",
+"Foth",
+"Heinrich",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Research history, taphonomy, and age structure of a mass accumulation of the ornithopod dinosaur Dysalotosaurus lettowvorbecki from the Upper Jurassic of Tanzania"
+},
+"heinrich1999": {
+"doi": "10.5194/fr-2-25-1999",
+"title": "The taphonomy of dinosaurs from the Upper Jurassic of Tendaguru (Tanzania) based on field sketches of the German tendaguru expedition (1909&amp;ndash;1913)",
+"journal": "Fossil Record",
+"year": 1999,
+"authors": [
+"Heinrich"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "The taphonomy of dinosaurs from the Upper Jurassic of Tendaguru (Tanzania) based on field sketches of the German tendaguru expedition (1909–1913)"
+},
+"heinrich2001": {
+"doi": "10.5194/fr-4-223-2001",
+"title": "The German-Tanzanian Tendaguru Expedition 2000",
+"journal": "Fossil Record",
+"year": 2001,
+"authors": [
+"Heinrich",
+"Bussert",
+"Aberhan",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "The German-Tanzanian Tendaguru Expedition 2000"
+},
+"heinrich2001b": {
+"doi": "10.1002/mmng.4860040114",
+"title": "New records ofStaffia aenigmatica (Mammalia, Allotheria, Haramiyida) from the Upper Jurassic of Tendaguru in southeastern Tanzania, East Africa",
+"journal": "Mitteilungen aus dem Museum für Naturkunde in Berlin. Geowissenschaftliche Reihe",
+"year": 2001,
+"authors": [
+"Heinrich"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "New records of Staffia aenigmatica (Mammalia, Allotheria, Haramiyida) from the Upper Jurassic of Tendaguru in southeastern Tanzania, East Africa"
+},
+"heinrich2011": {
+"doi": "10.1111/j.1365-2451.2011.00795.x",
+"title": "A blast from the past: the lost world of dinosaurs at Tendaguru, East Africa",
+"journal": "Geology Today",
+"year": 2011,
+"authors": [
+"Heinrich",
+"Bussert",
+"Aberhan"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "A blast from the past: the lost world of dinosaurs at Tendaguru, East Africa"
+},
+"lemierre2026": {
+"doi": "10.3897/fr.29.175525",
+"title": "The oldest Jurassic anurans from continental Africa (Tendaguru Hill, Tanzania)",
+"journal": "Fossil Record",
+"year": 2026,
+"authors": [
+"Lemierre",
+"Heinrich",
+"Blackburn"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "The oldest Jurassic anurans from continental Africa (Tendaguru Hill, Tanzania)"
+},
+"winkler2025": {
+"doi": "10.1038/s41559-025-02794-5",
+"title": "Dental microwear texture analysis reveals behavioural, ecological and habitat signals in Late Jurassic sauropod dinosaur faunas",
+"journal": "Nature Ecology & Evolution",
+"year": 2025,
+"authors": [
+"Winkler",
+"Tschopp",
+"Saleiro",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Dental microwear texture analysis reveals behavioural, ecological and habitat signals in Late Jurassic sauropod dinosaur faunas"
+},
+"mallison2010": {
+"doi": "10.1007/s00015-010-0024-2",
+"title": "CAD assessment of the posture and range of motion of Kentrosaurus aethiopicus Hennig 1915",
+"journal": "Swiss Journal of Geosciences",
+"year": 2010,
+"authors": [
+"Mallison"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "CAD assessment of the posture and range of motion of Kentrosaurus aethiopicus Hennig 1915"
+},
+"mallison2014": {
+"doi": "10.5194/fr-17-33-2014",
+"title": "Osteoderm distribution has low impact on the centre of mass of stegosaurs",
+"journal": "Fossil Record",
+"year": 2014,
+"authors": [
+"Mallison"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Osteoderm distribution has low impact on the centre of mass of stegosaurs"
+},
+"redelstorff2013": {
+"doi": "10.1002/ar.22701",
+"title": "Bone Histology of the Stegosaur Kentrosaurus aethiopicus (Ornithischia: Thyreophora) from the Upper Jurassic of Tanzania",
+"journal": "The Anatomical Record",
+"year": 2013,
+"authors": [
+"Redelstorff",
+"Hübner",
+"Chinsamy",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Bone Histology of the Stegosaur Kentrosaurus aethiopicus (Ornithischia: Thyreophora) from the Upper Jurassic of Tanzania"
+},
+"taylor2009b": {
+"doi": "10.4202/app.2009.0007",
+"title": "Head and Neck Posture in Sauropod Dinosaurs Inferred from Extant Animals",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2009,
+"authors": [
+"Taylor",
+"Wedel",
+"Naish"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Head and neck posture in sauropod dinosaurs inferred from extant animals"
+},
+"unwin1999": {
+"doi": "10.1002/mmng.1999.4860020109",
+"title": "On a pterosaur jaw from the Upper Jurassic of Tendaguru (Tanzania)",
+"journal": "Fossil Record",
+"year": 1999,
+"authors": [
+"Unwin",
+"Heinrich"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "On a pterosaur jaw from the Upper Jurassic of Tendaguru (Tanzania)"
 }
 }
