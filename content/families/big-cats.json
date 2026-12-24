@@ -1,0 +1,151 @@
+{
+ "id": "big-cats",
+ "name": "The big cats and the sabre-tooths",
+ "short": "big cat",
+ "line": "Long teeth came again and again, in animals that were hardly related. Three of these are not cats at all.",
+ "land": "savanna",
+ "kin": "The first four are true cats. Barbourofelis and Eusmilus belong to an older branch, and Thylacosmilus is nearer to a kangaroo.",
+ "members": [
+  {
+   "id": "cave-lion",
+   "name": "Cave lion",
+   "say": "People painted it on cave walls. It has been found frozen, with its fur on.",
+   "how": [
+    {
+     "says": "A tuft of its hair was found in Siberia. The undercoat was thick and wavy, for the cold.",
+     "status": "documented",
+     "refs": [
+      "chernova2016"
+     ]
+    },
+    {
+     "says": "Two frozen cubs, called Boris and Sparta, had pale fur: greyish, yellowish and light brown.",
+     "status": "documented",
+     "refs": [
+      "boeskorov2021"
+     ]
+    }
+   ],
+   "land": "cold"
+  },
+  {
+   "id": "american-lion",
+   "name": "American lion",
+   "say": "It crossed from Asia on dry land where there is sea today.",
+   "how": [
+    {
+     "says": "Old DNA shows that its family crossed that land more than once.",
+     "status": "documented",
+     "refs": [
+      "salis2021"
+     ]
+    },
+    {
+     "says": "The wear on its teeth shows that it did not chew many bones.",
+     "status": "inferred",
+     "refs": [
+      "desantis2012"
+     ]
+    }
+   ],
+   "land": "savanna"
+  },
+  {
+   "id": "megantereon",
+   "name": "Megantereon",
+   "say": "A sabre-tooth the size of a jaguar, with strong arms and a stub of a tail.",
+   "how": [
+    {
+     "says": "A nearly whole skeleton was found at Senèze in France.",
+     "status": "documented",
+     "refs": [
+      "christiansen2007"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "dinofelis",
+   "name": "Dinofelis",
+   "say": "Half way there: its teeth were longer than a lion’s and shorter than a sabre-tooth’s.",
+   "how": [
+    {
+     "says": "Its teeth hold a chemical trace of its meals. It mostly ate animals that ate grass.",
+     "status": "inferred",
+     "refs": [
+      "leethorp2000"
+     ]
+    }
+   ],
+   "land": "savanna"
+  },
+  {
+   "id": "barbourofelis",
+   "name": "Barbourofelis",
+   "say": "Its chin came down in two flaps, one beside each long tooth.",
+   "how": [
+    {
+     "says": "It looks like a cat, but it belongs to a different branch, called nimravids.",
+     "status": "inferred",
+     "refs": [
+      "barrett2021sabertooths"
+     ]
+    },
+    {
+     "says": "Its young got their milk tusks late.",
+     "status": "documented",
+     "refs": [
+      "bryant1988"
+     ]
+    },
+    {
+     "says": "Its skull was strongly built, so it may have had more than one way to bite.",
+     "status": "inferred",
+     "refs": [
+      "figueirido2024"
+     ]
+    }
+   ],
+   "land": "savanna"
+  },
+  {
+   "id": "thylacosmilus",
+   "name": "Thylacosmilus",
+   "say": "Not a cat at all. It was a cousin of the animals with pouches.",
+   "how": [
+    {
+     "says": "Its eyes looked out to the sides, like a cow’s. The roots of its huge teeth had taken up the room.",
+     "status": "documented",
+     "refs": [
+      "gaillard2023"
+     ]
+    },
+    {
+     "says": "Its teeth were better at pulling than stabbing. It may have opened animals that were already dead.",
+     "status": "inferred",
+     "refs": [
+      "janis2020thylacosmilus"
+     ]
+    }
+   ],
+   "land": "dry"
+  },
+  {
+   "id": "eusmilus-false-sabre-tooth",
+   "name": "Eusmilus",
+   "say": "It had sabre teeth long before there were any sabre-toothed cats.",
+   "how": [
+    {
+     "says": "Its family, the nimravids, were the first of the meat-eaters’ branch to grow sabre teeth.",
+     "status": "inferred",
+     "refs": [
+      "barrett2021",
+      "barrett2021sabertooths"
+     ]
+    }
+   ],
+   "land": "swamp"
+  }
+ ]
+}

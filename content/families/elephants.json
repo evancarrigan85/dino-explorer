@@ -1,0 +1,194 @@
+{
+ "id": "elephants",
+ "name": "Mammoths, mastodons and their kin",
+ "short": "elephant",
+ "line": "One stood in the river up to its chin. One was no taller than a table.",
+ "land": "savanna",
+ "kin": "They are all cousins on one big branch. Only three kinds of elephant are alive today.",
+ "members": [
+  {
+   "id": "moeritherium",
+   "name": "Moeritherium",
+   "say": "An early cousin of the elephants, with no trunk, that lived half in the water.",
+   "how": [
+    {
+     "says": "Its teeth keep a chemical trace of what it ate and drank. They point to fresh water and water plants.",
+     "status": "inferred",
+     "refs": [
+      "liu2008moeritherium"
+     ]
+    }
+   ],
+   "land": "swamp"
+  },
+  {
+   "id": "deinotherium",
+   "name": "Deinotherium",
+   "say": "Its tusks grew down from its chin, like two hooks.",
+   "how": [
+    {
+     "says": "A scan of a young one’s jaw caught the moment when its grown-up tusks were pushing through.",
+     "status": "documented",
+     "refs": [
+      "konidaris2023"
+     ]
+    },
+    {
+     "says": "It ate leaves. Another elephant cousin lived beside it and ate other things.",
+     "status": "inferred",
+     "refs": [
+      "konidaris2023"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "gomphotherium",
+   "name": "Gomphotherium",
+   "say": "Four tusks: two above and two below.",
+   "how": [
+    {
+     "says": "Tiny bits of plant were stuck in the hard plaque on its teeth. One kind ate mostly grass.",
+     "status": "documented",
+     "refs": [
+      "wu2018gomphotherium"
+     ]
+    },
+    {
+     "says": "That was about ten million years before the first true elephants.",
+     "status": "documented",
+     "refs": [
+      "wu2018gomphotherium"
+     ]
+    }
+   ],
+   "land": "savanna"
+  },
+  {
+   "id": "platybelodon",
+   "name": "Platybelodon",
+   "say": "Its lower jaw was as long and flat as a shovel, but it did not dig.",
+   "how": [
+    {
+     "says": "The scratches on its lower tusks are too fine for digging. It ate leaves and twigs.",
+     "status": "inferred",
+     "refs": [
+      "semprebon2016"
+     ]
+    },
+    {
+     "says": "Its trunk may have been one of the first that could curl round food and hold it.",
+     "status": "inferred",
+     "refs": [
+      "li2024trunk"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "anancus",
+   "name": "Anancus",
+   "say": "Its two tusks were straight, and nearly as long as the rest of it.",
+   "how": [
+    {
+     "says": "Fine scratches on its teeth show that it mostly ate leaves and twigs.",
+     "status": "inferred",
+     "refs": [
+      "rivals2015",
+      "rivals2019"
+     ]
+    },
+    {
+     "says": "At one place in England it ate grass instead.",
+     "status": "inferred",
+     "refs": [
+      "rivals2015"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "american-mastodon",
+   "name": "American mastodon",
+   "say": "A shaggy forest cousin that ate spruce trees.",
+   "how": [
+    {
+     "says": "Its dung was full of short twigs, mostly spruce.",
+     "status": "documented",
+     "refs": [
+      "teale2012"
+     ]
+    },
+    {
+     "says": "One male’s tusk works like a diary. It shows where he walked, summer after summer.",
+     "status": "documented",
+     "refs": [
+      "miller2022mastodon"
+     ]
+    },
+    {
+     "says": "He left his herd at about twelve years old.",
+     "status": "inferred",
+     "refs": [
+      "miller2022mastodon"
+     ]
+    }
+   ],
+   "land": "lake"
+  },
+  {
+   "id": "straight-tusked-elephant",
+   "name": "Straight-tusked elephant",
+   "say": "A giant of Europe’s warm woods, twice as heavy as a big elephant today.",
+   "how": [
+    {
+     "says": "It could weigh as much as 13 tonnes.",
+     "status": "inferred",
+     "refs": [
+      "gaudzinski2023"
+     ]
+    },
+    {
+     "says": "Cut marks show that Neanderthals butchered it by a lake in Germany.",
+     "status": "documented",
+     "refs": [
+      "gaudzinski2023"
+     ]
+    },
+    {
+     "says": "The bony crest on its head changed with age, and was different in males and females.",
+     "status": "documented",
+     "refs": [
+      "larramendi2020"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "sicilian-dwarf-elephant",
+   "name": "Sicilian dwarf elephant",
+   "say": "A grown-up elephant, one metre tall.",
+   "how": [
+    {
+     "says": "Inside its bones, teeth and tusks are signs that it grew very slowly.",
+     "status": "inferred",
+     "refs": [
+      "kohler2021"
+     ]
+    },
+    {
+     "says": "It could live to be 68, or older.",
+     "status": "inferred",
+     "refs": [
+      "kohler2021"
+     ]
+    }
+   ],
+   "land": "savanna"
+  }
+ ]
+}

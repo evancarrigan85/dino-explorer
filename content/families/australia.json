@@ -1,0 +1,193 @@
+{
+ "id": "australia",
+ "name": "The giants of Australia",
+ "short": "giant of Australia",
+ "line": "An island with its own rules: a wombat as big as a car, a kangaroo that walked, a lizard longer than a bed.",
+ "land": "savanna",
+ "kin": "Five of them raised their young in pouches. One laid eggs and had spines, one was a lizard and one was a bird.",
+ "members": [
+  {
+   "id": "giant-wombat-diprotodon",
+   "name": "Diprotodon",
+   "say": "The biggest animal with a pouch that ever lived.",
+   "how": [
+    {
+     "says": "Its teeth show that it walked up to 200 kilometres and back each year.",
+     "status": "inferred",
+     "refs": [
+      "price2017"
+     ]
+    },
+    {
+     "says": "Its footprints cross an old lake bed in Victoria, beside the tracks of kangaroos.",
+     "status": "documented",
+     "refs": [
+      "carey2011"
+     ]
+    }
+   ],
+   "land": "savanna"
+  },
+  {
+   "id": "thylacoleo-marsupial-lion",
+   "name": "Thylacoleo",
+   "say": "A climber with a claw on each thumb and teeth like garden shears.",
+   "how": [
+    {
+     "says": "Claw marks on the walls of a cave show that it climbed well, and raised its young inside.",
+     "status": "inferred",
+     "refs": [
+      "arman2016"
+     ]
+    },
+    {
+     "says": "Its tail was stiff and strong. It may have sat back on it to free its hands.",
+     "status": "inferred",
+     "refs": [
+      "wells2018"
+     ]
+    },
+    {
+     "says": "For its size, it had one of the strongest bites of any mammal.",
+     "status": "inferred",
+     "refs": [
+      "wroe2005"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "palorchestes",
+   "name": "Palorchestes",
+   "say": "A tonne of leaf-eater whose elbows never straightened.",
+   "how": [
+    {
+     "says": "Its elbows were fixed in a bend.",
+     "status": "documented",
+     "refs": [
+      "richards2019"
+     ]
+    },
+    {
+     "says": "It used its big claws to pull down branches and strip them.",
+     "status": "inferred",
+     "refs": [
+      "richards2019"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "megalania-giant-monitor",
+   "name": "Megalania",
+   "say": "A lizard like a Komodo dragon, but much bigger.",
+   "how": [
+    {
+     "says": "Its closest cousins have venom, so it probably did too.",
+     "status": "inferred",
+     "refs": [
+      "fry2009"
+     ]
+    }
+   ],
+   "land": "dry"
+  },
+  {
+   "id": "giant-echidna-murrayglossus",
+   "name": "Giant echidna",
+   "say": "It laid eggs, had spines, and was as big as a sheep.",
+   "how": [
+    {
+     "says": "It is known from a few bones, found in Western Australia. The rest is drawn from living echidnas.",
+     "status": "documented",
+     "refs": [
+      "flannery2022"
+     ]
+    }
+   ],
+   "land": "swamp"
+  },
+  {
+   "id": "thylacine-tasmanian-tiger",
+   "name": "Thylacine",
+   "say": "It looked like a dog, carried its young in a pouch, and died out in 1936.",
+   "how": [
+    {
+     "says": "Scans of babies from the pouch show that they began like any other pouch baby. They came to look like dogs later.",
+     "status": "documented",
+     "refs": [
+      "newton2018"
+     ]
+    },
+    {
+     "says": "It weighed about 17 kilograms, much less than people used to say.",
+     "status": "inferred",
+     "refs": [
+      "rovinsky2020"
+     ]
+    },
+    {
+     "says": "Its elbows are built for a pounce, not a long chase.",
+     "status": "inferred",
+     "refs": [
+      "figueirido2011thylacine"
+     ]
+    }
+   ],
+   "land": "lake"
+  },
+  {
+   "id": "genyornis",
+   "name": "Genyornis",
+   "say": "A giant goose-cousin that could not fly.",
+   "how": [
+    {
+     "says": "Its beak was shaped like a goose’s, and its ears were made to keep water out.",
+     "status": "documented",
+     "refs": [
+      "mcinerney2024"
+     ]
+    },
+    {
+     "says": "It took more than a year to grow up.",
+     "status": "documented",
+     "refs": [
+      "chinsamy2021genyornis"
+     ]
+    },
+    {
+     "says": "Burnt eggshells may mean that people cooked its eggs. Some scientists think they came from another bird.",
+     "status": "inferred",
+     "refs": [
+      "miller2016"
+     ]
+    }
+   ],
+   "land": "savanna"
+  },
+  {
+   "id": "procoptodon",
+   "name": "Procoptodon",
+   "say": "The biggest kangaroo ever, with a short face and one toe on each back foot.",
+   "how": [
+    {
+     "says": "It probably walked on two legs, one foot after the other, instead of hopping.",
+     "status": "inferred",
+     "refs": [
+      "janis2014kangaroo"
+     ]
+    },
+    {
+     "says": "It ate saltbush, which is so salty that it had to drink a lot.",
+     "status": "inferred",
+     "refs": [
+      "prideaux2009"
+     ]
+    }
+   ],
+   "land": "dry"
+  }
+ ]
+}
