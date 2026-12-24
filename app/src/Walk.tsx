@@ -62,7 +62,7 @@ export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }
     <div className="walk-veil" ref={veil} aria-hidden="true" /><span className="walk-tag" ref={tag} aria-hidden="true">{beast?.name}</span>
     <header className="dio-head">
       <button className="dio-back" onClick={onBack} aria-label="Back to the globe">‹<span> The globe</span></button>
-      <p className="dio-eyebrow">You are there</p><h1>{scene.name}</h1><p className="dio-sub">{scene.where} · {scene.when}</p>
+      <p className="dio-eyebrow">You are there</p><h1>{scene.name}</h1><p className="dio-sub">{scene.where} · {(scene.acts || []).find(a => a.say === say)?.when || scene.when}</p>
       {scene.story && <a className="dio-story" href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>Its story<span>, and all {scene.cast.length} animals</span> →</a>}
     </header>
     <footer className="dio-foot" ref={foot}>

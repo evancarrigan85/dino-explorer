@@ -5,7 +5,7 @@
 import { hash, type Lay } from './scene';
 import type { View } from './draw';
 
-export interface Act { at: number; say: string; from: string; sun?: number; wind?: number; cloud?: number; rain?: number; mist?: number; dust?: number; flood?: number; snow?: number }
+export interface Act { at: number; say: string; from: string; when?: string /* (a line set in another time: the page's date goes with it) */; sun?: number; wind?: number; cloud?: number; rain?: number; mist?: number; dust?: number; flood?: number; snow?: number }
 export interface Mood { sun: number; wind: number; cloud: number; rain: number; mist: number; dust: number; flood: number; snow: number; act: Act }
 const KEYS = ['sun', 'wind', 'cloud', 'rain', 'mist', 'dust', 'flood', 'snow'] as const, TAU = Math.PI * 2, ease = (u: number) => u * u * (3 - 2 * u);
 

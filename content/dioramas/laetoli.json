@@ -62,7 +62,7 @@
   },
   {
    "at": 29,
-   "say": "Tiny antelopes. Most of the prints here are theirs.",
+   "say": "Tiny antelopes. At one spot, most of the animal prints are theirs.",
    "from": "small-antelope"
   },
   {
@@ -88,6 +88,7 @@
   {
    "at": 121,
    "say": "In 1978, 3.66 million years later, someone brushed the ash away.",
+   "when": "1978",
    "from": "found"
   }
  ],
@@ -157,7 +158,7 @@
     0,
     0
    ],
-   "says": "Antelopes no bigger than a small dog. More prints here are theirs than anybody else’s.",
+   "says": "Antelopes no bigger than a small dog. At one spot here, seven in every ten animal prints are theirs.",
    "from": "small-antelope",
    "n": 6
   },
