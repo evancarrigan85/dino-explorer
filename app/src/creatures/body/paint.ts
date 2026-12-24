@@ -42,9 +42,9 @@ const vec3 OCT[4]=vec3[4](vec3(1.,0.,.5),vec3(2.03,7.,.27),vec3(4.1,3.,.15),vec3
 float fb(vec3 p){ float s=0.; for(int i=0;i<4;i++) s+=ns(p*OCT[i].x+OCT[i].y)*OCT[i].z; return s; }
 // a texture pack laid on the body from its side, its back and its front, blended where they meet; the hair and feathers lie backwards along it, and down the legs (leg: 0 to 1)
 vec3 dX,dY;   // (how the place on the body changes from one pixel to the next: worked out once, before anything branches)
-vec2 face(vec3 v,int i){ return i==0?vec2(v.y,-v.x):i==1?vec2(v.x,-v.y):i==2?vec2(v.z,-v.x):vec2(v.z,-v.y); }
+vec2 flatOn(vec3 v,int i){ return i==0?vec2(v.y,-v.x):i==1?vec2(v.x,-v.y):i==2?vec2(v.z,-v.x):vec2(v.z,-v.y); }
 vec4 wrap(float z,vec3 m,float l,float leg){ vec3 p=r*z, w=abs(m); w*=w; w*=w; w/=w.x+w.y+w.z; vec3 a=dX*z, b=dY*z; vec4 o=vec4(0.); float f=leg+.34*(ns(p*3.+5.)-.5);
- for(int j=0;j<3;j++){ int i=j==0?(f<.5?0:1):j+1; float k=j==0?w.z:j==1?w.y:w.x; if(k<=.04) continue; vec4 t=pkg(face(p,i),l,face(a,i),face(b,i)); o+=k*vec4(i==0?vec3(-t.y,t.x,0.):i==1?vec3(t.x,-t.y,0.):i==2?vec3(-t.y,0.,t.x):vec3(0.,-t.y,t.x),t.z); } return o; }
+ for(int j=0;j<3;j++){ int i=j==0?(f<.5?0:1):j+1; float k=j==0?w.z:j==1?w.y:w.x; if(k<=.04) continue; vec4 t=pkg(flatOn(p,i),l,flatOn(a,i),flatOn(b,i)); o+=k*vec4(i==0?vec3(-t.y,t.x,0.):i==1?vec3(t.x,-t.y,0.):i==2?vec3(-t.y,0.,t.x):vec3(0.,-t.y,t.x),t.z); } return o; }
 // the same, so many doublings finer (or, below 0, larger): small scales on a face, large ones along a back, and where the one becomes the other a short stretch of both
 vec4 coat(float z,vec3 m,float l,float leg,float fine){ float a=floor(fine), t=smoothstep(.3,.7,fine-a); z*=exp2(a); vec4 o=vec4(0.); for(int i=0;i<2;i++){ float k=i==0?1.-t:t; if(k>0.) o+=k*wrap(i==0?z:z*2.,m,l,leg); } return o; }
 float dots(vec2 p){ vec2 i=floor(p),f=fract(p); float m=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){ vec2 g=vec2(x,y); vec3 c=vec3(i+g,seed); vec2 q=g+.5+(vec2(h3(c),h3(c+19.))-.5)*.72-f; m=min(m,length(q)/(.55+.6*h3(c+47.))); } return m; }   // (how near the middle of a spot, each its own size)
