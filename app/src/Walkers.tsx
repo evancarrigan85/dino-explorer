@@ -3,7 +3,7 @@
 // What is chosen is kept on this device only (creatures/walkers.ts). The heads are the walkers' own bodies, drawn in code, and nothing here is anybody real.
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import type { Sheet } from './creatures/draw';
-import { ALL, castSheet, draw } from './creatures/index';
+import { castSheet, draw } from './creatures/index';
 import { Creature, room } from './creatures/Creature';
 import { askFor, hash, join, moverFor, solidOf, type One } from './creatures/crowd';
 import { wake } from './engine/pace';
@@ -29,24 +29,26 @@ export const pretend = (w: Party) => w.dog ? (w.kids.length > 1 ? 'The children'
 // ── how they are drawn ──
 // (a dog's own sheet, or until there is one a wolf stands in, at the dog's height)
 const dogSheet = (d: DogId): Sheet => castSheet(d) || castSheet('c-steppe-wolf')!;
-const sheetFor = (w: Party, k: Who, wet = false): Sheet => { const s = isDog(k) ? dogSheet(k) : kidSheet(k, w.looks[k], wet); if (!ALL.has(s.id)) ALL.set(s.id, s); /* (a look has a body of its own, known from now on by its id) */ return s; };
+const sheetFor = (w: Party, k: Who, wet = false): Sheet => isDog(k) ? dogSheet(k) : kidSheet(k, w.looks[k], wet);
+/** the same walker in the same colours: a sheet's id says only what shape it is (look.ts), so a shirt changed must not bring back the head in the old one */
+const same = (who: Who, s: Sheet) => [who, s.id, s.tone, s.mark, s.hide].join();
 /** which way each of them looks in its little picture, so that five in a row are five people and not a pattern */
 const FACING: Record<Who, number> = { big: 1.0, middle: 2.1, little: 1.45, stuart: 0.75, declan: 2.45 };
 /** a head in a round window: the walker's own body, near. It breathes, blinks and glances about; it holds still for people who ask for less motion. The last picture stays till the next is ready */
 const LAST = new Map<string, HTMLCanvasElement>();   // (the last head drawn of each look, so that the sheet opens with the faces already in it)
 function Head({ s, who, px }: { s: Sheet; who: Who; px: number }) { const cv = useRef<HTMLCanvasElement>(null);
-  useEffect(() => { const c = cv.current; if (!c) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, dpr = Math.min(2, devicePixelRatio || 1), N = Math.round(px * dpr), body = solidOf(s), b = body && BODIES[body.id], seed = hash(who.length, who.charCodeAt(0), who.charCodeAt(1)) * 40, dog = isDog(who); if (c.width !== N) { c.width = N; c.height = N; const k = LAST.get(who + s.id); if (k) g.drawImage(k, 0, 0, N, N); }
+  useEffect(() => { const c = cv.current; if (!c) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, dpr = Math.min(2, devicePixelRatio || 1), N = Math.round(px * dpr), body = solidOf(s), b = body && BODIES[body.id], seed = hash(who.length, who.charCodeAt(0), who.charCodeAt(1)) * 40, dog = isDog(who); if (c.width !== N) { c.width = N; c.height = N; const k = LAST.get(same(who, s)); if (k) g.drawImage(k, 0, 0, N, N); }
     if (!body || !b) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); const k = dog ? 1 : 4.4; g.translate(px / 2, 0); g.scale(k, k); draw(g, s, { x: -px / 2, y: dog ? 0 : px * 0.02, w: px, h: px, t: 2, still: true, bare: true }); c.dataset.drawn = 'true'; return; }
     const m = moverFor(body, seed), S = px * (dog ? 0.52 : 0.6) / b.K, at = skullAt(b)(dog ? 0.3 : -0.04, dog ? 0.22 : 0.5), i = bonesOf(b).indexOf('head') * 12; let last = -1, seen = true, done = false, X = 0, Y = 0;
     const me: One = { still, awake: () => seen && !(still && done), due: now => { const f = Math.floor(now * 10 / 1000); if (!me.awake() || f === last) return false; last = f; return true; },
       ask: now => { const t = still ? 2 : now / 1000, a = askFor(s, body, { t, S, still, go: 0, dist: 0, u: -1, n: 0, seed, m, sits: 0, scene: false }), Q = { ...a.N, ...(still ? {} : { look: 0.5 * Math.sin(t * 0.41 + seed) * Math.max(0, Math.sin(t * 0.13 + seed * 2)) }) }, V = { ...a.V, h: FACING[who], up: 0.985, flat: 0.17, sun: [-0.45, 0.5] as [number, number] }, M = pose3(b, { ...Q, look: 0 }), [x, y, z] = [0, 1, 2].map(r => (M[i + r * 4] * at[0] + M[i + r * 4 + 1] * at[1] + M[i + r * 4 + 2] * at[2] + M[i + r * 4 + 3]) * S), ch = Math.cos(V.h), sh = Math.sin(V.h); X = px / 2 - (x * ch - z * sh); Y = px * (dog ? 0.52 : 0.5) - ((x * sh + z * ch) * V.flat - y * V.up); return { ...a, N: Q, V, lit: 1.18, ink: 0.7, view: [-X - 2, -Y - 2, px - X + 2, px - Y + 2] }; },
-      show: q => { if (!q || !q.body[2]) return; const [a, d, w, h, x, y, W, H] = q.body; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); g.drawImage(q.cv, a, d, w, h, X + x, Y + y, W, H); done = true; c.dataset.drawn = 'true'; const k = LAST.get(who + s.id); if (!k || k === c || k.width <= N || !k.isConnected) LAST.set(who + s.id, c); } };
+      show: q => { if (!q || !q.body[2]) return; const [a, d, w, h, x, y, W, H] = q.body; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); g.drawImage(q.cv, a, d, w, h, X + x, Y + y, W, H); done = true; c.dataset.drawn = 'true'; const k = LAST.get(same(who, s)); if (!k || k === c || k.width <= N || !k.isConnected) LAST.set(same(who, s), c); } };
     const leave = join(me), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }); io.observe(c); wake(); return () => { leave(); io.disconnect(); }; }, [s, who, px]);
   return <canvas ref={cv} className="wk-head" style={{ width: px, height: px }} data-who={who} aria-hidden="true" />; }
 
 /** the walkers at the head of the family's line, each at its own true height. `own`: the reader's own height, where they gave one: then they stand there too */
 export function LineUp({ ppm, speed, wet, own }: { ppm: number; speed: number; wet: boolean; own: number | null }) { const w = useWalkers();
-  const one = (key: string, s: Sheet, len: number, b: string, small: string, boat = false) => { const k = len / s.len, r = room(s, ppm * k); return <li key={key} data-walker={key} className={'fam-me' + (boat ? ' boat' : '')} style={{ width: Math.max(48, b.length * 7.3 + 12, small.length * 6.2 + 10, r.w + 8) }}><span className="fam-stand" style={{ width: r.w * 1.3 + 12 }}><Creature id={s.id} ppm={ppm * k} speed={speed / k} fps={15} /></span><b>{b}</b><small>{small}</small></li>; };
+  const one = (key: string, s: Sheet, len: number, b: string, small: string, boat = false) => { const k = len / s.len, r = room(s, ppm * k); return <li key={key} data-walker={key} className={'fam-me' + (boat ? ' boat' : '')} style={{ width: Math.max(48, b.length * 7.3 + 12, small.length * 6.2 + 10, r.w + 8) }}><span className="fam-stand" style={{ width: r.w * 1.3 + 12 }}><Creature id={s.id} sheet={s} ppm={ppm * k} speed={speed / k} fps={15} /></span><b>{b}</b><small>{small}</small></li>; };
   return <>{own && one('you', castSheet(wet ? 'kid-swims' : 'kid')!, own, 'You', own.toFixed(1) + ' m')}
     {w.kids.map(k => { const tall = TALL[k], dry = wet && k === 'little'; return one(k, sheetFor(w, k, wet && !dry), tall, w.looks[k].name || SHORT[k], tall.toFixed(1) + ' m', dry); })}
     {w.dog && (() => { const s = sheetFor(w, w.dog), b = BODIES[s.id], up = DOG_TALL[w.dog]; return one(w.dog, s, castSheet(w.dog) ? s.len : up / (b?.hind.at[1] ?? 0.5), SHORT[w.dog], up.toFixed(2) + ' m high', wet); })()}</>; }
