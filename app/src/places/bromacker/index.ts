@@ -21,7 +21,7 @@ export const place: Place = { id: 'bromacker', land: 'p-bromacker', round: ROUND
   cues: [
     { at: 0, kind: 'arrive', who: [], look: [2.5, -20, 9, 9.5, FRONT + 0.3], up: 1.2 },
     { at: 26, kind: 'wide', who: [], look: [-1, -2, 5, 0.6, FRONT] },
-    { at: 56, kind: 'wide', who: [], look: [14.5, 6.8, 2.4, 1.6, 1.1] },
+    { at: 56, kind: 'wide', who: [], look: [14.5, 6.8, 2.4, 1.0, 1.1] },
     { at: 86, kind: 'wide', who: [], look: [-4.6, -3.4, 7.5, 1, LEFT] },
     { at: 114, kind: 'wide', who: [], look: [2, 1, 5, 0.5, 2.2] },
     { at: 142, kind: 'wide', who: [], look: [-10.4, -3.8, 3.2, 1.9, 2.3] },
