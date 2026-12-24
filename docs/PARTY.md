@@ -9,7 +9,8 @@ A family out on the best walk of their lives. Nobody poses. Each one is busy wit
 
 ## Never
 - Nothing about a real child in the code, the notes or a commit: no real names, ages or looks. Names and looks are typed in by the reader and stay on their device (`walkers.ts`).
-- Every child is fully dressed at all times: T-shirt, shorts, shoes. In the sea, the same and a mask.
+- Every child is fully dressed at all times: T-shirt, shorts, shoes; or a winter jacket, long trousers and boots. In the sea, the T-shirt and shorts and a mask, never a jacket or a hat; the little one in the boat leaves both on the shore too.
+- Nothing on their clothes is a brand, a slogan or somebody’s character. The small dinosaurs on the jacket are the outlines of our own animals (`app/scripts/prints.mjs`).
 - No animal frightens them, and none is in danger. The little one is always within an arm’s reach of a bigger one when an animal taller than a child is near.
 - No chance: what happens comes from the animal, the number of the stop and the clock. It holds still for people who ask for less motion.
 
@@ -44,4 +45,4 @@ Notice, consider, decide, do, afterthought (`docs/BRAND-BOOK.md`), about eight s
 In the sea the big one and the middle one swim with masks. The little one and the dog stay up in a small boat: its hull and two dangling feet, or a dog’s nose, at the surface.
 
 ## Who owns what
-`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/child.ts` their bodies, `body/paint.ts` (`face1`, `child`) their faces and clothes, `body/soft.ts` their hair as it swings · `kin/dogs.ts` the dogs · `party.ts` who stands where and does what · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser.
+`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/child.ts` their bodies and clothes, `body/hair.ts` their hair, lock by lock, and their hats, `body/prints.ts` the dinosaurs on a jacket, `body/paint.ts` (`face1`, `child`) their faces and clothes, `body/soft.ts` their hair as it swings · `kin/dogs.ts` the dogs · `party.ts` who stands where and does what · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser.

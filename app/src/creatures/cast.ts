@@ -4,6 +4,7 @@
 import type { Sheet } from './draw';
 import { SHEETS } from './sheets';
 import { KIN } from './kin';
+import { HATNAMES, type HatName } from './body/hair';
 const T = { plan: 'theropod', head: 'tyrant', fingers: 3, coat: 'scales' as const, neck: 0.12, body: 0.19 };
 const M = { plan: 'quad', coat: 'fuzz' as const, tailUp: -0.12, bend: 0.03, pitch: 0.3, line: 0.0045 };
 const D = { ...M, head: 'dog', hip: 0.42, shoulder: 0.42, body: 0.4, girth: 0.09, tail: 0.24, stub: 4, neck: 0.14, neckR: 0.065, neckUp: 0.45, skull: 0.18, leg: 0.03, paw: 0.045, claw: 0.01, fur: 0.012, ears: 0.18, tuck: 0.88 };
@@ -14,11 +15,13 @@ const Q = { plan: 'quad', head: 'sauro', coat: 'scales' as const, leg: 0.02, ben
 const SW = { plan: 'swimmer', hip: 0.1, coat: 'scales' as const, head: 'mosa', fluke: 'mosasaur' as const };
 const WH = { plan: 'whale', hip: 0.1, skull: 0.2, coat: 'scales' as const };
 /** the ways a child's hair can be worn (body/child.ts makes each) */
-export const HAIRDOS = ['short', 'curls', 'bob', 'ponytail', 'braids', 'long'] as const;
+export const HAIRDOS = ['short', 'curls', 'bob', 'ponytail', 'braids', 'long', 'mop', 'wisps', 'straight'] as const;   // (a look is kept as a place in this list: new ones go at its end)
+/** what shape a child has, in a word: who, the hair, and a mask for the sea or, on land, winter clothes and a hat */
+export const shapeOf = (who: string, hair: string, wet: boolean, winter: boolean, hat: HatName) => 'kid-' + who + '-' + hair + (wet ? '-wet' : (winter ? '-winter' : '') + (hat === 'none' ? '' : '-' + hat));
 /** one of the three children who walk along (docs/PARTY.md), in skin, hair and shirt nobody has chosen yet (look.ts gives them those). The numbers are for the flat drawing; the body in the round is body/child.ts */
-const childSheet = (who: 'big' | 'middle' | 'little', hair: string, wet = false): Sheet => ({ id: 'kid-' + who + '-' + hair + (wet ? '-wet' : ''), plan: 'upright', ...{ big: { len: 1.3, hip: 0.497, skull: 0.18, arm: 0.42 }, middle: { len: 1.12, hip: 0.462, skull: 0.2, arm: 0.405 }, little: { len: 0.91, hip: 0.395, skull: 0.25, arm: 0.36, girth: 1.2 } }[who], child: { who, hair, as: who === 'big' ? 'girl' : 'boy' }, ...(wet ? { mask: true } : {}), coat: 'scales', belly: '#35557e', armR: 1.02, chest: 0, leg: 1.02, vault: 1, snout: 0.06, brow: 0, nose: 0.36, chin: 0.6, jaw: 0.12, cheek: 0.7, long: 0.88, fur: 0, paw: 0.135, neckUp: 0.012, squat: 0.05, act: 0, tone: '#cb9166', mark: '#3a2416', eyeW: true, eye: '#4a2c18', locks: 0.05, beard: 0, wrap: 'kid', hide: '#d8492c', mood: 'cheeky' } as Sheet);
-/** every shape a child's body can have: three sizes, six ways to wear the hair, and each with a mask for the sea. Colours need no body of their own */
-export const CHILDREN: Sheet[] = (['big', 'middle', 'little'] as const).flatMap(who => HAIRDOS.flatMap(h => [childSheet(who, h), childSheet(who, h, true)]));
+const childSheet = (who: 'big' | 'middle' | 'little', hair: string, wet = false, winter = false, hat: HatName = 'none'): Sheet => ({ id: shapeOf(who, hair, wet, winter, hat), plan: 'upright', ...{ big: { len: 1.3, hip: 0.497, skull: 0.18, arm: 0.42 }, middle: { len: 1.12, hip: 0.462, skull: 0.2, arm: 0.405 }, little: { len: 0.91, hip: 0.395, skull: 0.25, arm: 0.36, girth: 1.2 } }[who], child: { who, hair, as: who === 'big' ? 'girl' : 'boy', winter, hat }, ...(wet ? { mask: true } : {}), coat: 'scales', belly: '#35557e', armR: 1.02, chest: 0, leg: 1.02, vault: 1, snout: 0.06, brow: 0, nose: 0.36, chin: 0.6, jaw: 0.12, cheek: 0.7, long: 0.88, fur: 0, paw: 0.135, neckUp: 0.012, squat: 0.05, act: 0, tone: '#cb9166', mark: '#3a2416', eyeW: true, eye: '#4a2c18', locks: 0.05, beard: 0, wrap: 'kid', hide: '#d8492c', mood: 'cheeky' } as Sheet);
+/** every shape a child's body can have: three sizes, nine ways to wear the hair, each with a mask for the sea, and on land in shirt and shorts or dressed for winter, with no hat or one of three. Colours need no body of their own */
+export const CHILDREN: Sheet[] = (['big', 'middle', 'little'] as const).flatMap(who => HAIRDOS.flatMap(h => [childSheet(who, h, true), ...[false, true].flatMap(winter => HATNAMES.map(hat => childSheet(who, h, false, winter, hat)))]));
 export const CAST: Sheet[] = [
   { ...T, id: 'c-carcharodontosaurus', len: 12.5, hip: 0.28, skull: 0.13, deep: 0.56, snout: 0.72, lean: 1.1, arm: 0.07, leg: 1.08, tone: '#a5653f', belly: '#e6bf92', mark: '#5a2f22', pattern: 'bands', mood: 'fierce', gape: 0.2, bow: 0.05 },
   { ...T, id: 'c-deltadromeus', len: 8, hip: 0.3, skull: 0.09, deep: 0.46, neck: 0.14, lean: 0.86, arm: 0.1, leg: 0.86, shin: 1.16, tone: '#9a7b46', belly: '#e8d3a0', mark: '#54402a', pattern: 'bands', mood: 'curious' },
