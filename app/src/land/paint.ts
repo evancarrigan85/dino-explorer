@@ -12,10 +12,12 @@ vec2 dabs(vec2 p,float n){ vec2 o=vec2(.5,0.); float top=-1.; vec2 i=floor(p); f
 `;
 /** the air, the wind and the shape of the land, for everything that is drawn */
 const AIR = NOISE + ELEMENTS_GLSL + `
-uniform vec3 eye,sunD,fogC,glowC,lightC,shadeC,sky0,sky1; uniform vec4 fogK; uniform vec4 wind; uniform float under; uniform float T; uniform vec4 feet[6]; uniform sampler2D hgt; uniform sampler2D pic;
+uniform vec3 eye,sunD,fogC,glowC,lightC,shadeC,sky0,sky1; uniform vec4 fogK; uniform vec4 wind; uniform float under; uniform float pour; uniform float T; uniform vec4 feet[6]; uniform sampler2D hgt; uniform sampler2D pic;
 const float A0=${Math.asinh(NEAR / 14).toFixed(6)}, B0=${Math.asinh(-FAR / 14).toFixed(6)};
 vec2 uvOf(vec2 p){ return vec2(p.x/${LONG}.+${(0.5 / NX).toFixed(7)},p.y>=0.?(A0-asinh(p.y/14.))/(A0+B0):(A0+asinh(-p.y/14.))/(A0+B0)); }
 float high(vec2 p){ return textureLod(hgt,uvOf(p),0.).r; }
+// where drops fall into standing water: small rings, each its own size and hour. (How the face of the water leans there)
+vec2 drops(vec2 p){ vec2 o=vec2(0.); for(int k=0;k<2;k++){ vec2 g=p*(k==0?2.6:4.3)+float(k)*17.3, i=floor(g); float h=h2(i+float(k)*9.), u=T*(1.1+.5*h)+h*7.; vec2 c=.5+.36*(vec2(h2(i+floor(u)*3.1),h2(i+floor(u)*5.7+4.))-.5); u=fract(u); vec2 v=g-i-c; float r=length(v), x=(r-.46*u)/.055; o+=v/max(r,.02)*exp(-x*x)*(1.-u)*smoothstep(.0,.08,u)*step(h,.85); } return o; }
 // a gust is a front that crosses the land, with a lull behind it
 float gust(vec2 p){ if(gW.w>0.) return windAt(p).z; float a=dot(p,wind.xy), b=dot(p,vec2(-wind.y,wind.x)); return wind.z*(.22+.95*smoothstep(.38,.80,ns(vec2(a*.05-T*.42,b*.028+3.)))); }
 float drift(vec2 p){ return ns(p*.021-wind.xy*T*.05)*.62+ns(p*.055-wind.xy*T*.09+9.)*.38; }
@@ -27,10 +29,18 @@ float net(vec2 p){ p*=.62; vec2 a=p+vec2(T*.10,T*.06), b=p*1.27-vec2(T*.08,-T*.0
 vec3 airC(vec3 d){ if(under>.5) return mix(fogC*.62,mix(fogC,sky1,.7),smoothstep(-.45,.75,d.y))+glowC*.42*bars(d); float s=max(0.,dot(d,sunD)); return mix(fogC,glowC,.62*pow(s,5.)+.10*(d.x*sunD.x>0.?1.:0.)*abs(d.x)); }
 vec3 air(vec3 c,vec3 w){ return mix(c,airC(normalize(w-eye)),1.-exp(-thickOf(w))); }
 `;
-const SKY = `vec3 sky(vec3 d,float fine){ if(under>.5){ vec2 p=d.xz/max(d.y,.06); float w=ns(p*2.2+T*.3)*.6+ns(p*5.1-T*.4)*.4; return mix(mix(fogC,sky1,.75),sky0,smoothstep(.35,.95,d.y+.35*(w-.5)))+glowC*.35*pow(w,4.); } float up=max(d.y,0.); vec3 c=mix(sky1,sky0,smoothstep(.0,.50,up)); c=mix(c,sky0*.86,smoothstep(.4,1.,up)); float s=max(0.,dot(d,sunD)), sunny=smoothstep(.95,1.25,max(lightC.r,lightC.b));   // (behind thick cloud there is no sun to see)
-  vec2 p=d.xz/(up+.16); p-=wind.xy*T*.006; float k=fb(p*.62+3.), k2=fb(p*.62+3.+normalize(sunD.xz+1e-4)*.16), cl=smoothstep(.46,.70,k)*smoothstep(.0,.10,up); vec2 st=fine>.5?dabs(p*vec2(3.4,5.),2.):vec2(.5,0.);
-  vec3 lit=mix(mix(sky0,shadeC*1.35,.5),mix(vec3(1.),glowC,.7),smoothstep(-.07,.10,k-k2)+.25*s); lit*=.95+.10*st.x; c=mix(c,lit,cl*(.70+.22*st.y)); c*=.985+.03*st.x;
-  c+=glowC*(.20*pow(s,8.)+.45*pow(s,120.)*sunny+1.2*sunny*smoothstep(.9994,.9998,s)); return c; }
+const SKY = `// round heads of cloud in rings of n about the sky, none above top: how deep in one we look (radians), and which way its face is turned there
+vec3 puffs(float a,float up,float n,float top){ float z=n/6.28318, all=0.; vec2 g=vec2(a*n,up*z), f=vec2(0.); vec2 i=floor(g); for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){ vec2 c=i+vec2(x,y), id=vec2(mod(c.x,n),c.y); float k=h2(id+n), j=h2(id*1.7+n+31.); vec2 at=c+.5+.6*(vec2(k,j)-.5); float R=.78+.38*h2(id+77.); vec2 q=(g-at)/R; float w=max(0.,1.-dot(q,q)); w*=w*smoothstep(-.35,.55,top*z-at.y); all+=w; f+=w*q; } return vec3(all,f/max(all,.001)); }
+vec3 sky(vec3 d,float fine){ if(under>.5){ vec2 p=d.xz/max(d.y,.06); float w=ns(p*2.2+T*.3)*.6+ns(p*5.1-T*.4)*.4; return mix(mix(fogC,sky1,.75),sky0,smoothstep(.35,.95,d.y+.35*(w-.5)))+glowC*.35*pow(w,4.); } float up=max(d.y,0.); vec3 c=mix(sky1,sky0,smoothstep(.0,.50,up)); c=mix(c,sky0*.86,smoothstep(.4,1.,up)); float s=max(0.,dot(d,sunD)), sunny=smoothstep(.95,1.25,max(lightC.r,lightC.b));   // (behind thick cloud there is no sun to see)
+  // Clouds have weight: a few great heaps that stand up from the skyline, lit on the side of the sun and blue beneath, and over them a broken roof that the wind takes along. The less sun there is the more they close, until they are one low ceiling
+  float shut=1.-smoothstep(1.02,1.40,max(lightC.r,lightC.b)); vec2 to=normalize(sunD.xz+1e-4), ring=d.xz/max(length(d.xz),1e-3), go=wind.xy*T*.0008;
+  vec2 p=d.xz/(up+.20)-wind.xy*T*.006, e=vec2(fb(p*.8+7.),fb(p*.8+19.))-.5; vec2 q=p*.42+.62*e; float k=fb(q+3.)+(fine>.5?.16*(fb(p*2.3+e*2.)-.5):0.), k2=fb(q+3.+to*.14), roof=smoothstep(mix(.53,.30,shut),mix(.70,.60,shut),k)*smoothstep(.02,.22,up);
+  vec3 dim=mix(mix(sky0,shadeC*1.25,.45),sky0*.80,.55*shut), glad=mix(mix(vec3(1.),glowC,.6),mix(sky1,sky0,.25),shut); float thick=smoothstep(.45,.85,k); vec3 lit=mix(dim,glad,clamp(smoothstep(-.06,.09,k-k2)*.75+.30*s-.35*thick*(1.-.5*s)+.18,0.,1.)); c=mix(c,lit,roof*mix(.80,.92,shut)); float gone=roof*mix(.75,1.,shut);
+  if(up<.62&&shut<.98){ float ang=atan(d.x,-d.z)/6.28318+.5, top=.03+.42*smoothstep(.40,.74,ns(ring*1.9-go+11.)*.7+ns(ring*4.7-go*2.+5.)*.3); vec2 wob=.018*(vec2(ns(vec2(ang*90.,up*14.)),ns(vec2(ang*90.+40.,up*14.)))-.5), sd=normalize(vec2(dot(ring,vec2(-to.y,to.x))*-1.,sunD.y+.35));
+    vec3 A=puffs(ang+wob.x-T*wind.x*5e-5,up+wob.y,22.,top), B=puffs(ang+wob.y-T*wind.x*5e-5,up+wob.x,58.,top+.03), D=fine>.5?puffs(ang-wob.x-T*wind.x*5e-5,up-wob.y,150.,top+.05):vec3(.4,0.,0.); float m=A.x*.62+B.x*.40+D.x*.16+.10*(fb(vec2(ang*260.,up*42.))-.5), heap=smoothstep(.30,.40,m)*(1.-smoothstep(.55,.95,shut)); float side=dot(ring,to), face=.50+.62*dot(A.yz,sd)+.42*dot(B.yz,sd)+.22*dot(D.yz,sd)-.7*max(0.,top*.5-up)-.22*max(0.,side)*smoothstep(.4,.9,m);
+    c=mix(c,mix(mix(dim,sky1,.30),glad*1.03,smoothstep(.10,.80,face)),heap*.94); c+=glad*.26*smoothstep(.52,.32,m)*heap*smoothstep(.3,1.,side); gone=max(gone,heap); }
+  if(pour>.02){ float sl=ns(vec2(dot(ring,vec2(-to.y,to.x))*7.+up*1.6-T*.02,3.))*.6+ns(vec2(dot(ring,vec2(-to.y,to.x))*23.+up*4.-T*.05,9.))*.4; c=mix(c,mix(fogC,dim,.55)*.86,pour*.75*smoothstep(.38,.66,sl)*smoothstep(.52,.05,up)); }   // (rain a long way off hangs from the cloud in curtains)
+  c+=glowC*(.20*pow(s,8.)+.45*pow(s,120.)*sunny+1.2*sunny*(1.-gone)*smoothstep(.9994,.9998,s)); return c; }
 vec3 skyAir(vec3 d,float fine){ if(under>.5) return mix(airC(d),sky(d,fine),smoothstep(.10,.62,d.y)); float u=max(d.y,.004); float f=fogK.x*exp(-eye.y*fogK.y)/(fogK.y*max(u,.02))*.9+fogK.z*min(900.,60./u); return mix(sky(d,fine),airC(d),1.-exp(-f)); }
 `;
 const SHADE = `uniform mat4 LP; uniform highp sampler2DShadow sh;
@@ -74,12 +84,14 @@ void main(){ vec2 p=w.xz; float d=distance(w,eye); vec4 g=texture(pic,uvOf(p)); 
   N=normalize(N+vec3(rel.x,0.,rel.y)*.55*mix(.35,1.,max(fd,rk*.8))); float cloud=mix(.42,1.,smoothstep(.36,.56,fb(p*.0085-wind.xy*T*.016+2.))); if(under>.5) cloud=.55+1.5*net(p+sunD.xz*w.y*-.6)*exp(-d*.03); float day=g.w*cloud*shade(w); float l=clamp(dot(N,sunD)/mix(1.,sunD.y,.72),0.,1.35); float open=g.z*(1.-.25*mud); vec3 lit=shadeC*(.40+.66*open)*(.86+.14*N.y)+lightC*.66*l*day; float sit=1.; for(int i=0;i<6;i++){ if(feet[i].w==0.) continue; vec2 v=p-feet[i].xy; float c0=cos(feet[i].z), s0=sin(feet[i].z); v=vec2(v.x*c0+v.y*s0,-v.x*s0+v.y*c0)/abs(feet[i].w); sit*=1.-.50*exp(-(v.x*v.x*9.+v.y*v.y*70.)); } lit*=mix(vec3(sit),vec3(1.),.12); vec3 col=c*lit*1.0;   // (under a body the sky is hidden)
   col+=c*glowC*.05*max(0.,N.y)*day;
   // wet: darker, and where it has gathered the sky lies in it
-  float wet=fogK.w; vec3 V=normalize(w-eye); float pool=wet*smoothstep(.50,.60,1.-n+.05*path+.14*(fine-.5)-.07)*(1.-gr)*(1.-rk)*smoothstep(.10,.03,steep); pool=max(pool,mud*.55*step(-50.,K.z)); pool=max(pool,hole*smoothstep(.35,.7,wet)*.8); col*=1.-.24*wet*(1.-gr)*(1.-path*.3); if(pool>.01){ vec3 r=reflect(V,normalize(vec3(rel.x*.08*(1.-pool),1.,rel.y*.08*(1.-pool)))); float fr=.10+.90*pow(1.-max(0.,-V.y),4.); col=mix(col,skyAir(r,0.)*.92,pool*fr); }
+  float wet=fogK.w; vec3 V=normalize(w-eye); float pool=wet*smoothstep(.50-.06*wet,.60-.06*wet,1.-n+.05*path+.14*(fine-.5)-.07)*(1.-gr)*(1.-rk)*smoothstep(.10,.03,steep); pool=max(pool,mud*.55*step(-50.,K.z)); pool=max(pool,hole*smoothstep(.35,.7,wet)*.8); col*=1.-.24*wet*(1.-gr)*(1.-path*.3); if(pool>.01){ vec2 dr=pour>.02&&d<26.?drops(p)*pour*.30*smoothstep(26.,12.,d):vec2(0.); vec3 r=reflect(V,normalize(vec3(rel.x*.08*(1.-pool)-dr.x,1.,rel.y*.08*(1.-pool)-dr.y))); float fr=.10+.90*pow(1.-max(0.,-V.y),4.); col=mix(col,skyAir(r,0.)*.92,pool*fr); }
+  if(wet>.3){ vec3 h=normalize(sunD-V); float gl=pow(max(0.,dot(N,h)),38.), fr=pow(1.-max(0.,-dot(V,N)),3.); col+=(wet-.3)*(1.-pool)*(glowC*gl*.55*day+mix(fogC,sky0,.4)*fr*.16*open*(.5+tint)); }
   o=vec4(air(col,w),1.); }`;
 export const WATER_V = HEAD + AIR + `uniform mat4 PV; uniform float level; uniform vec2 reachZ; out vec3 w; void main(){ vec2 c=vec2(gl_VertexID%2,gl_VertexID/2); w=vec3(eye.x+(c.x*2.-1.)*640.,level,mix(reachZ.x,reachZ.y,c.y)); gl_Position=PV*vec4(w,1.); }`;
 /** the river: the sky and the banks lie in it, broken by the wind and by the current; the bed shows where it is shallow; a thread of foam at the edge */
 export const WATER_F = HEAD + AIR + SKY + SHADE + `in vec3 w; out vec4 o; uniform vec3 deep, soil0, green; uniform float bankT; uniform vec4 ring[6];
 void main(){ vec2 p=w.xz; float dep=w.y-high(p); if(dep<.0) discard; float d=distance(w,eye), g=gust(p); vec2 q=p*vec2(.55,1.3)-vec2(T*.42,0.); float e=.12; float h0=ns(q)+.5*ns(q*2.7+T*.3), hx=ns(q+vec2(e,0.))+.5*ns((q+vec2(e,0.))*2.7+T*.3), hz=ns(q+vec2(0.,e))+.5*ns((q+vec2(0.,e))*2.7+T*.3); vec2 s=vec2(hx-h0,hz-h0)/e*(.020+.05*g); vec2 q2=p*vec2(3.1,6.5)-vec2(T*1.1,0.); s+=(vec2(ns(q2),ns(q2+40.))-.5)*(.015+.09*g)*exp(-d*.02);
+  if(pour>.02&&d<44.) s+=drops(p)*pour*.42*smoothstep(44.,14.,d);
   float foam=0.; for(int i=0;i<6;i++){ if(ring[i].w<=0.) continue; vec2 v=p-ring[i].xy; float r=length(v), R=ring[i].z, x=(r-R)/.22, z=exp(-x*x)*ring[i].w; s+=v/max(r,.1)*z*.35*sin(x*3.); foam+=z*.25; }
   vec3 V=normalize(w-eye), N=normalize(vec3(-s.x,1.,-s.y)), r=reflect(V,N); r.y=abs(r.y)+.004; float fr=.05+.95*pow(1.-max(0.,dot(-V,N)),4.5);
   // what is reflected: the sky, or the far bank and the hills if the ray meets them
