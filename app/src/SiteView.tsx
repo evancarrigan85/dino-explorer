@@ -1,24 +1,13 @@
 // A living scene: one fossil site at its own time, in 3D, to orbit, zoom and fly over — with everything on screen
 // one tap from what it is and how we know.
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import * as THREE from 'three';
-import type { OrbitControls as OrbitImpl } from 'three-stdlib';
-import { makeLand, type Land } from './scene/land';
-import { hashString } from './scene/rng';
-import { clock, LIGHT } from './scene/shared';
-import { Terrain } from './scene/Terrain';
-import { Water } from './scene/Water';
-import { Sky } from './scene/Sky';
-import { Plants } from './scene/Plants';
-import { Animals, placeAnimals, type AnimalStyle } from './scene/Animals';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { piece } from './pieces';
+import type { AnimalStyle } from './scene/Animals';
+import type { WorldApi } from './scene/World';
 import { EarthIntro, WhereOnEarth } from './EarthIntro';
 import { PaintingView } from './PaintingView';
 import { FindsView } from './Finds';
 import { Checked } from './Checked';
-import { Logs } from './scene/Logs';
-import { Look } from './scene/Look';
 import type { Site } from './types';
 import { sizeText, initialUnits, saveUnits, BASIS_WORDS, type Units } from './size';
 import { authorList } from './cite';
@@ -29,42 +18,11 @@ import { seen } from './seen';
 // unlisted address for work on it (#/site/<id>/3d), until it is wanted again.
 const SHOW_3D = false;
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PHONE = typeof window !== 'undefined' && window.innerWidth < 768;
-type View = { pos: THREE.Vector3; target: THREE.Vector3 };
-// The scenes are seen from the sky (Evan, 25 Nov: "stay with the sky view … the ground level ones are bad"): an
-// overview of the whole place, and the reader can turn, tilt and zoom within the sky but never come down to the ground.
-const OVERVIEW: View = PHONE
-  ? { pos: new THREE.Vector3(30, 175, 95), target: new THREE.Vector3(-5, 0, -35) }
-  : { pos: new THREE.Vector3(75, 100, 125), target: new THREE.Vector3(0, 0, -28) };
-const SKY = { minDistance: 45, maxDistance: 420, minPolar: Math.PI * 0.12, maxPolar: Math.PI * 0.36, clearance: 20 };
-
-/** Runs the scene's clock (still for reduced motion), keeps the camera in the sky, and glides between views. */
-function Director({ land, goal, onArrive, controls }: { land: Land; goal: { pos: THREE.Vector3; target: THREE.Vector3 } | null; onArrive: () => void; controls: React.RefObject<OrbitImpl | null> }) {
-  const { camera } = useThree(), still = useMemo(reduceMotion, []);
-  // for the checks (app/scripts/check.cjs): how high the camera is above the ground under it
-  useEffect(() => { (window as unknown as { __sky: () => number }).__sky = () => camera.position.y - land.height(camera.position.x, camera.position.z); }, [camera, land]);
-  useFrame((_, dt) => {
-    if (!still) clock.value += Math.min(dt, 0.1);
-    const c = controls.current;
-    if (goal && c) {
-      const k = still ? 1 : 1 - Math.pow(0.04, Math.min(dt, 0.1));
-      camera.position.lerp(goal.pos, k); c.target.lerp(goal.target, k);
-      if (camera.position.distanceTo(goal.pos) < 0.3) onArrive();
-    }
-    const floor = land.height(camera.position.x, camera.position.z) + SKY.clearance;
-    if (camera.position.y < floor) camera.position.y = floor;
-    c?.update();
-  });
-  return null;
-}
+const World = piece(() => import('./scene/World').then(m => m.World), null);
 
 export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const phone = typeof window !== 'undefined' && (window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4);
-  const seed = useMemo(() => hashString(site.id), [site.id]);
-  const land = useMemo(() => makeLand(seed), [seed]);
-  const placed = useMemo(() => placeAnimals(site, land), [site, land]);
-  // the fly-in: from high above and further out, down to the overview
-  const start = useMemo(() => OVERVIEW.target.clone().add(OVERVIEW.pos.clone().sub(OVERVIEW.target).multiplyScalar(1.9)), []);
+  const world = useRef<WorldApi | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [labels, setLabels] = useState(true);
   const [units, setUnitsState] = useState<Units>(initialUnits);
@@ -81,27 +39,17 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const [panel, setPanel] = useState(false);
   // the opening: the Earth at that time, zooming in; the scene's own fly-in starts when it ends
   const [intro, setIntro] = useState(!reduceMotion() && !/\/(from-globe|from-globe3d|3d)$/.test(location.hash));   // from either globe, the globe has already zoomed in
-  const [goal, setGoal] = useState<View | null>(null);
-  const endIntro = useCallback(() => { setIntro(false); if (!reduceMotion()) setGoal(OVERVIEW); }, []);
-  const controls = useRef<OrbitImpl | null>(null);
+  const endIntro = useCallback(() => { setIntro(false); if (!reduceMotion()) world.current?.overview(); }, []);
   const bar = useRef<HTMLElement>(null), [barH, setBarH] = useState(96);
   useEffect(() => { const el = bar.current; if (!el) return; const f = () => setBarH(el.offsetHeight); f(); const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect(); }, []);
   const sel = site.cast.find(c => c.name === selected);
 
-  /** fly to an animal: still from the sky, keeping the direction the reader is looking from, closer in */
-  const focus = (name: string) => {
-    setSelected(name); setPanel(true);
-    const p = placed.find(x => x.c.name === name), c = controls.current; if (!p || !c) return;
-    const t = p.pos.clone().setY(Math.max(p.pos.y, 0) + (p.c.zone === 'air' ? 0 : p.h * 0.4));
-    const from = c.object.position.clone().sub(c.target); from.y = 0; if (from.lengthSq() < 1) from.set(0, 0, 1); from.normalize();
-    const dist = Math.min(110, Math.max(SKY.minDistance + 5, p.w * 5)), tilt = Math.PI * 0.27;
-    const pos = t.clone().add(from.multiplyScalar(dist * Math.sin(tilt))).add(new THREE.Vector3(0, dist * Math.cos(tilt), 0));
-    setGoal({ pos, target: t });
-  };
+  /** choose an animal: its words open, and the 3D scene, if it is up, flies to it */
+  const focus = (name: string) => { setSelected(name); setPanel(true); world.current?.focus(name); };
   useEffect(() => { document.title = 'Life at ' + site.name.replace(/^The /, 'the ') + ' · Before Us'; }, [site]);
   useEffect(() => {                                                 // "See it to scale in 3D": wait for the scene, then fly there
     if (!pending || mode !== '3d') return; let id = 0;
-    const go = () => { if (controls.current) { focus(pending); setPending(null); } else id = requestAnimationFrame(go); };
+    const go = () => { if (world.current) { focus(pending); setPending(null); } else id = requestAnimationFrame(go); };
     id = requestAnimationFrame(go); return () => cancelAnimationFrame(id);
   });
 
@@ -114,30 +62,11 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const unitsInHead = !(mode === 'painting' && typeof window !== 'undefined' && window.innerWidth < 768);   // (by width, as the styles are; `phone` also means a slow computer)
   return <div className="site" style={{ ['--barH' as string]: barH + 'px' }}>
     {mode === 'painting' && <PaintingView site={site} units={units} unitsCtl={unitsInHead ? null : unitsEl} look={look} ask={ask}
-      onOpen3D={SHOW_3D ? name => { setMode('3d'); setGoal(null); if (name) setPending(name); } : undefined}
+      onOpen3D={SHOW_3D ? name => { setMode('3d'); if (name) setPending(name); } : undefined}
       onFinds={site.finds ? name => setFinds({ who: name }) : undefined} />}
     {finds && site.finds && <FindsView site={site} focus={finds.who} onClose={() => setFinds(null)}
       onAnimal={name => { setFinds(null); setLook('evidence'); setAsk(a => ({ name, n: (a ? a.n : 0) + 1 })); }} />}
-    {mode === '3d' && <Canvas shadows={phone ? false : 'percentage'} dpr={phone ? [1, 1.6] : [1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
-      camera={{ position: reduceMotion() ? OVERVIEW.pos.toArray() : start.toArray(), fov: phone ? 55 : 45, near: 0.5, far: 2500 }}
-      onPointerMissed={() => setSelected(null)}
-      onCreated={({ gl, scene, camera }) => { (window as unknown as { __three?: unknown }).__three = { gl, scene, camera };   // for app/scripts (scene-regions.cjs)
-        gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.fog = new THREE.Fog(LIGHT.haze, LIGHT.fogNear, LIGHT.fogFar); }}>
-      <Sky />
-      <hemisphereLight args={['#dfe6ec', '#b39a72', 0.9]} />
-      <directionalLight position={LIGHT.sunDir.clone().multiplyScalar(300).toArray()} color={LIGHT.sunColor} intensity={2.4} castShadow={!phone}
-        shadow-mapSize={[2048, 2048]} shadow-camera-left={-160} shadow-camera-right={160} shadow-camera-top={160} shadow-camera-bottom={-160} shadow-camera-far={900} shadow-bias={-0.0004} />
-      <Terrain land={land} seed={seed} phone={phone} ground={site.ground ? site.ground.f : null} />
-      <Water land={land} phone={phone} />
-      <Plants land={land} seed={seed} phone={phone} sprites={site.plantSprites} />
-      <Logs land={land} seed={seed} phone={phone} />
-      <Look phone={phone} />
-      <Suspense fallback={null}><Animals site={site} land={land} selected={selected} onSelect={focus} labels={labels} phone={phone} units={units} style={style} /></Suspense>
-      <OrbitControls ref={controls as never} makeDefault enableDamping dampingFactor={0.08} minDistance={SKY.minDistance} maxDistance={SKY.maxDistance}
-        minPolarAngle={SKY.minPolar} maxPolarAngle={SKY.maxPolar} screenSpacePanning={false}
-        target={OVERVIEW.target.toArray()} onStart={() => setGoal(null)} />
-      <Director land={land} goal={goal} onArrive={() => setGoal(null)} controls={controls} />
-    </Canvas>}
+    {mode === '3d' && <World site={site} phone={phone} selected={selected} onSelect={n => { if (n) focus(n); else setSelected(null); }} labels={labels} units={units} style={style} api={world} />}
 
     <header className="bar" ref={bar}>
       <button className="back" onClick={onBack} aria-label="Back">←</button>
@@ -146,14 +75,14 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
     </header>
     <div className={'views' + (mode === 'painting' ? ' pv' : '')}>
       {mode === 'painting' ? <>
-        {SHOW_3D && <button onClick={() => { setMode('3d'); setGoal(OVERVIEW); }}>Explore in 3D</button>}
+        {SHOW_3D && <button onClick={() => { setMode('3d'); world.current?.overview(); }}>Explore in 3D</button>}
         <button onClick={() => setLook('scene')} aria-pressed={look === 'scene'}>The Scene</button>
         <button onClick={() => setLook('evidence')} aria-pressed={look === 'evidence'}>The Evidence</button>
         {site.finds && <button onClick={() => setFinds({ who: null })}>Where they were found</button>}
         <button onClick={() => setPanel(v => !v)}>{panel ? 'Close' : 'About this place'}</button>
       </> : <>
       {site.painting && site.spots?.length ? <button onClick={() => { setMode('painting'); setSelected(null); }}>Painting</button> : null}
-      <button onClick={() => { setSelected(null); setGoal(OVERVIEW); }}>Overview</button>
+      <button onClick={() => { setSelected(null); world.current?.overview(); }}>Overview</button>
       {anyPainted && <button className="style" title="How the animals are drawn" onClick={() => setStyle(STYLES[(STYLES.findIndex(x => x[0] === style) + 1) % STYLES.length][0])}>{STYLES.find(x => x[0] === style)![1]}</button>}
       <button onClick={() => setLabels(v => !v)}>{labels ? 'Hide names' : 'Names'}</button>
       <button onClick={() => setPanel(v => !v)}>{panel ? 'Close' : 'About this place'}</button>

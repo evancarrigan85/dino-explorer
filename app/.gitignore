@@ -1,6 +1,8 @@
 node_modules/
 dist/
 src/content/*.json
+src/content/site/
+src/content/diorama/
 public/sil/
 preview/
 public/data/

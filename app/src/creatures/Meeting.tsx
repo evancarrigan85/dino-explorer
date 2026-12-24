@@ -1,11 +1,12 @@
 // The large picture at the head of a family's page: one animal on its own ground, going along with a child beside it (friend.ts). When they stop to meet, the picture closes in on the two of them, and
 // draws back as they walk on, so that how big the animal is and what the child does can both be seen. It holds still for people who ask for less motion: the child with a hand on its side.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { castSheet } from './index';
 import { Creature, sheetOf } from './Creature';
 import { country } from './backdrop';
 import { loadPacks, packsIn } from '../textures/packs';
-import { askFor, extent, hash, join, moverFor, nest, solidOf, wake, type One } from './crowd';
+import { askFor, extent, hash, join, moverFor, nest, solidOf, type One } from './crowd';
+import { wake } from '../engine/pace';
 import { Friend } from './friend';
 import { BODIES } from './body/plans';
 import { swimOf } from './body/swim';
@@ -16,7 +17,7 @@ import { ask as sculptIt, lidOf, type Ask, type Spot } from './body/paint';
 
 const mixed = (a: number, b: number, u: number) => a + (b - a) * u;
 /** in a real land where there is one and the device can paint it (Stroll.tsx); on the plain painted country otherwise, and in the sea */
-export function Meeting(o: { id: string; scene: string; label: string; className?: string; cm: number }) { const s = sheetOf(o.id); return s && solidOf(s) && COUNTRIES[o.scene] && stage() ? <Stroll {...o} /> : <Before {...o} />; }
+export function Meeting(o: { id: string; scene: string; label: string; className?: string; cm: number }) { const s = sheetOf(o.id), [flat, setFlat] = useState(false); return s && !flat && solidOf(s) && COUNTRIES[o.scene] && stage() ? <Stroll {...o} fail={() => setFlat(true)} /> : <Before {...o} />; }
 function Before({ id, scene, label, className, cm }: { id: string; scene: string; label: string; className?: string; cm: number }) {
   const cv = useRef<HTMLCanvasElement>(null), s = sheetOf(id), body = s && solidOf(s);
   useEffect(() => { const c = cv.current; if (!c || !s || !body) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, seed = hash(s.id.length, s.id.charCodeAt(0), s.id.charCodeAt(s.id.length - 1)) * 40, m = moverFor(body, seed), wet = scene === 'sea', kid = castSheet(wet ? 'kid-swims' : 'kid')!, L = Math.max(1, Math.min(1.5, cm / 100)), len = s.len, rest = still ? 36 : 0;
@@ -27,7 +28,7 @@ function Before({ id, scene, label, className, cm }: { id: string; scene: string
     let gap = () => 9, last = -1, seen = true, w = 0, h = 0, dpr = 1, back: ReturnType<typeof country> | null = null, t0 = NaN, done = false, fit: { l: number; r: number; up: number; low: number } | null = null, now0 = 0, frame: { X: number; Y: number; K: number; z: number; dist: number; kid: { X: number; Y: number }; behind: boolean; ox: number } | null = null;
     // the whole of the two of them, side by side: px a metre, and where the ground under its hips is
     const wide = () => { const P = F.plan!, f = fit!, [a, b, up] = P.seen, l = Math.min(f.l * len, a), r = Math.max(f.r * len, b), low = body.plan === 'coils' ? f.low * len : 0, tall = wet ? 0 : Math.max(f.up * len, up), K = wet ? Math.min(w * 0.9 / (r - l), h * 0.62 / Math.max((f.up - f.low) * len, L)) : Math.min(w * 0.9 / (r - l), h * 0.74 / (tall - Math.min(0, low))); return { K, X: (w - (r + l) * K) / 2, Y: wet ? h * 0.5 + (f.up + f.low) * len * K / 2 : h * 0.9 + (body.plan === 'coils' ? Math.min(0, low) * K * 0.5 : 0) }; };
-    const both = (now: number): Ask[] => { if (isNaN(t0)) t0 = now / 1000; if (last < 0 || now / 1000 - now0 > 3) t0 += Math.max(0, now / 1000 - now0 - 0.03) * (now0 ? 1 : 0); now0 = now / 1000; const t = still ? rest : now / 1000 - t0, T = F.time(t), dist = T.walked * F.speed / len, ready = F.ready(); if (!ready || !fit) return [base({}, dist, still ? 0 : T.go, t, still, 160)];
+    const both = (now: number): Ask[] => { if (isNaN(t0)) t0 = now / 1000; if (last < 0 || now / 1000 - now0 > 3) t0 += Math.max(0, now / 1000 - now0 - 0.03) * (now0 ? 1 : 0); now0 = now / 1000; const t = still ? rest : now / 1000 - t0, T = F.time(t), dist = T.walked * F.speed / len, ready = F.ready(); if (ready && !fit) fit = extent(base({}, dist, still ? 0 : T.go, t, still, 160)); if (!ready || !fit) return [base({}, dist, still ? 0 : T.go, t, still, 160)];
       F.to(t); const W = wide(), side = F.way(T.n), a = base(F.extra(T.u, T.n, t, dist, still ? 0 : T.go), dist, still ? 0 : T.go, t, still, W.K * len);
       const q = F.now(t, a.N); gap = () => F.gap(q, a.N); const V = a.V, ch = Math.cos(V.h), sh = Math.sin(V.h), place = (x: number, y: number, z: number, K: number): [number, number] => [(x * ch - z * sh) * K, ((x * sh + z * ch) * V.flat - y * V.up) * K];
       // how near we are looking from: near enough that the child fills a good half of the picture's height
@@ -38,7 +39,7 @@ function Before({ id, scene, label, className, cm }: { id: string; scene: string
     const bg = (gone: number) => { const px = gone + seed * 31;   /* (each has its own stretch of the country) */ g.setTransform(dpr, 0, 0, dpr, 0, 0); if (!back) return; const f = frame; if (!f || f.z < 1.002) { back(g, px); return; } const W = wide(), zb = Math.min(2.3, Math.pow(f.z, 0.55)), y0 = W.Y, y1 = wet ? h * 0.5 : Math.max(f.Y, h * (1 - 0.1 * zb)), x1 = f.X + (f.ox - W.X) * f.z; back(g, px, { z: zb, ox: x1 - f.ox * zb, oy: y1 - y0 * zb }); };
     let go = 0; const me: One & { asks: (now: number) => Ask[]; shows: (q: (Spot | null)[], now: number) => void } = { still, awake: () => !!w && seen && !(still && done), due: now => { if (!me.awake()) return false; const f = Math.floor(now * 30 / 1000); if (f === last) return false; last = f; return true; }, ask: () => { throw Error('asks for two'); }, show: () => {},
       asks: now => { const A = both(now); go = still ? 0 : F.time(Math.max(0, now / 1000 - t0)).go; return A; },
-      shows: ([q, k]) => { if (!q) { if (!fit) bg(0); return; } if (!F.plan) { sculptIt(body.id, 3); return; } if (!fit) { fit = extent(q, 160); last = -1; return; } if (!k || !frame) return; done = true; const f = frame; bg(f.dist * len * wide().K); const put = ([a, b, e, i, X, Y, G, H]: number[], x: number, y: number, from: HTMLCanvasElement) => { if (e) g.drawImage(from, a, b, e, i, x + X, y + Y, G, H); }, S = f.K * len, ne = s.nest ? nestAt(f.dist) : 9, eggs = Math.abs(ne) < 4;
+      shows: ([q, k]) => { if (!q) { if (!fit) bg(0); return; } if (!F.plan) { sculptIt(body.id, 3); return; } if (!k || !frame) return; done = true; const f = frame; bg(f.dist * len * wide().K); const put = ([a, b, e, i, X, Y, G, H]: number[], x: number, y: number, from: HTMLCanvasElement) => { if (e) g.drawImage(from, a, b, e, i, x + X, y + Y, G, H); }, S = f.K * len, ne = s.nest ? nestAt(f.dist) : 9, eggs = Math.abs(ne) < 4;
         if (!wet) { g.globalAlpha = 0.34; put(q.shade, f.X, f.Y, q.cv); put(k.shade, f.kid.X, f.kid.Y, k.cv); g.globalAlpha = 1; } if (f.behind) put(k.body, f.kid.X, f.kid.Y, k.cv); if (eggs) nest(g, f.X + ne * S, f.Y, S, false); put(q.body, f.X, f.Y, q.cv); if (eggs) nest(g, f.X + ne * S, f.Y, S, true); if (!f.behind) put(k.body, f.kid.X, f.kid.Y, k.cv);
         c.dataset.go = go.toFixed(2); c.dataset.solid = 'true'; c.dataset.drawn = 'true'; } };
     // (she sits at each stop: how far off the nearest nest is, in her own lengths)

@@ -13,14 +13,19 @@ import { TOLD } from './diorama/bodies';
 import { TOLD as SWUM } from './diorama/side';
 import { groundAt, TOLD as TROD } from './diorama/bank';
 import { useEffect, useRef, useState } from 'react';
-import { lay, fit, pose, inUnits, reachOf, type Scene, type Cast, type Part, type Status, type Walk } from './diorama/scene';
+import { lay, fit, pose, reachOf, type Lay, type Scene, type Cast, type Part, type Status, type Walk } from './diorama/scene';
 import { mood } from './diorama/weather';
 import { fitSide, partAt } from './diorama/side';
 import { duneAt, depth } from './diorama/lands';
 import { SceneRow } from './GlobeDoor';
 import { Creature } from './creatures/Creature';
-import { familyOf, familyHref } from './FamilyView';
-import { paint, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
+import { familyOf, familyHref } from './kin';
+import { SURE } from './atlas';
+import { PATCH, paint, picsGone, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
+import { landGone, landSoon } from './diorama/terrain';
+import { fineness } from './diorama/room';
+import { traysGone } from './creatures/body/paint';
+import { breathe, run, wake as go2 } from './engine/pace';
 import { drawnAs, strideM } from './creatures';
 import { loadCuts, isCut, seenThrough, planOf } from './diorama/figures';
 import { Badge } from './Evidence';
@@ -29,31 +34,25 @@ import type { CastMember } from './types';
 import { Play, Choose, type Hud, type PlayApi } from './diorama/Play';
 import type { You } from './diorama/you';
 import { Speed } from './Speed';
-import { WalkView } from './Walk';
-import { Living } from './Living';
 import { PLACES } from './places';
 import { loadPacks } from './textures/packs';
 
-let all: Promise<Scene[]> | null = null;
 const sayLen = (m: number) => m < 1 ? Math.max(1, Math.round(m * 100)) + ' cm' : m + ' m';
-export const dioramas = (): Promise<Scene[]> => all ||= fetch('data/dioramas.json').then(r => r.json()).then((l: Scene[]) => l.map(inUnits));
-
-export const SURE: Record<Status, string> = { documented: 'The rocks here show it.', inferred: 'Worked out from clues.', imagined: 'Imagined: nobody saw this moment.' };
 type Picked = { kind: 'animal'; c: Cast } | { kind: 'ground'; p: Part } | null;
 const BAR_M = 50;   // the scale bar, in metres
 const ZOOM_MAX = 24;   // the closest view, in pixels a metre: a 45 cm turtle is 11 px long
 const SLOP = 6;   // a press that moves less than this many pixels is a tap
 
-export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
-  const [scene, setScene] = useState<Scene | null | undefined>(undefined), [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
-  const inside = !!scene && !!PLACES[scene.id] && (scene.land === 'country' || /\/stand\b/.test(location.hash));   // (a place one stands in, among them: Living.tsx)
-  const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
+export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void }) {
+  const id = scene.id, [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
+  const [made, setMade] = useState<{ L: Lay; W: Walk[] } | null>(null);   // (the ground laid and the animals set in it, a step at a time so that the page is never held)
+  const under = useRef<HTMLDivElement>(null), light = useRef<HTMLDivElement>(null);   // (a moving picture lies in layers: the land, the clear canvas with what stands and moves, and the light of the hour)
+  const cv = useRef<HTMLCanvasElement>(null), over = useRef<HTMLDivElement>(null), soonRef = useRef<HTMLImageElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
   // being one of the animals (diorama/you.ts): who, and the screen for it (diorama/Play.tsx)
   const [play, setPlay] = useState<{ name: string; api: PlayApi } | null>(null), [choose, setChoose] = useState(false), hud = useRef<Hud | null>(null), beRef = useRef<(name: string) => void>(() => {}), stopRef = useRef<() => void>(() => {}), who = useRef(-1);
   const [rate, setRate] = useState(1), rateRef = useRef<(r: number) => void>(() => {}), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // (how fast the clock runs, Speed.tsx)
   useEffect(() => { setRate(1); }, [id]); useEffect(() => { rateRef.current(rate); }, [rate, scene]);
   const leave = () => { stopRef.current(); setPlay(null); }, be = (name: string) => { setPick(null); setSure(false); setChoose(false); beRef.current(name); };
-  useEffect(() => { let on = true; dioramas().then(a => { if (on) setScene(a.find(d => d.id === id) || null); }, () => { if (on) setScene(null); }); return () => { on = false; }; }, [id]);
   // what the chosen animal is doing at this moment (behave.ts), said in words twice a second while its card is open
   const nowRef = useRef<(c: Cast) => string | null>(() => null), [now, setNow] = useState<string | null>(null);
   useEffect(() => { if (!pick || pick.kind !== 'animal') { setNow(null); return; } const f = () => setNow(nowRef.current(pick.c)); f(); const h = setInterval(f, 500); return () => clearInterval(h); }, [pick]);
@@ -61,19 +60,25 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   useEffect(() => { const f = () => setLandSay(landRef.current()); const h = setInterval(f, 500), a = setTimeout(f, 60); return () => { clearInterval(h); clearTimeout(a); }; }, [scene]);
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
   useEffect(() => {
-    const c = cv.current; if (!scene || !c || inside) return;
-    const L = lay(scene), W = /[?&]land=only/.test(location.hash) ? [] : scene.side ? fitSide(L) : fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now(), base = 0, rate = 1;   // (the clock said `base` at `t0`, and runs at `rate` from there)
+    let on = true; if (!scene.side && !matchMedia('(prefers-reduced-motion: reduce)').matches) landSoon();
+    void (async () => { await breathe(); if (!on) return; const L = lay(scene); await breathe(); if (!on) return; const W = /[?&]land=only/.test(location.hash) ? [] : scene.side ? fitSide(L) : fit(L); for (const w of W) while (w.sea?.ready && !w.sea.ready(7)) { await breathe(); if (!on) return; } setMade({ L, W }); })(); return () => { on = false; }; }, [scene]);
+  useEffect(() => {
+    const c = cv.current; if (!c || !made || made.L.scene !== scene) return;
+    const { L, W } = made, host = under.current!, layers = { land: host, light: light.current!, over: over.current! }, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now(), base = 0, rate = 1;   // (the clock said `base` at `t0`, and runs at `rate` from there)
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot)), R = reachOf(scene);
-    let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
+    let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, names = /[?&]names=1/.test(location.hash);
     // The reader as one of the animals: the clock then runs by the moments drawn (a page left alone waits), and the picture keeps its animal in the middle until a
     // hand moves it away; the next step brings it back. (It moves for someone who asked for less motion too: they pressed “Be this one”, and it goes only while they play.)
-    let you: You | null = null, me: Walk | null = null, playT = 0, from = 0, prev = 0, follow = true, dirs = new Set<string>(), pushed = 0, shift = false;
+    let gone = false, you: You | null = null, me: Walk | null = null, playT = 0, from = 0, prev = 0, follow = true, dirs = new Set<string>(), pushed = 0, shift = false;
     const SEEN = (w: Walk, p: ReturnType<typeof pose>) => seen(view, w, p, !!scene.side);
     const clock = () => fixed != null ? fixed : you ? playT : still ? base : base + (performance.now() - t0) / 1000 * rate;
     rateRef.current = r => { base = clock(); t0 = performance.now(); rate = r; };
     // (a still picture is drawn whole at once; a moving one makes the ground it lacks a few tiles a frame, and `whole` says when none is missing)
-    const frame = () => { if (you && me) { const p = pose(me, clock()); if (follow) { mx += (p.x - mx) * 0.16; my += (p.y - my) * 0.16; if (Math.hypot(p.x - mx, p.y - my) > 60) { mx = p.x; my = p.y; } place(); } }
-      whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all: still || fixed != null }); drawn++; if (you && me) hud.current?.((x, y) => toScreen(view, x, y), view.w, view.h, SEEN(me, pose(me, clock()))[2] * 1.1); };
+    // (a moving scene from above lies in layers, so that the land, which hardly changes, is not painted again with every step; asked for at an exact moment, it is one whole picture on the one canvas)
+    let shown = false, slid = 0, due = false, saidBar = 0, atOnce: boolean | null = null;
+    const frame = () => { const all = still && !you || fixed != null, exact = all; due = false; if (slid) { slid = 0; c.style.transform = host.style.transform = over.current!.style.transform = ''; } if (exact !== atOnce) { atOnce = exact; host.style.display = over.current!.style.display = exact ? 'none' : ''; if (exact) { light.current!.style.display = 'none'; delete light.current!.dataset.on; } } if (view.dpr !== softly()) fill();
+      if (you && me) { const p = pose(me, clock()); if (follow) { mx += (p.x - mx) * 0.16; my += (p.y - my) * 0.16; if (Math.hypot(p.x - mx, p.y - my) > 60) { mx = p.x; my = p.y; } place(); } }
+      whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all, under: layers }); drawn++; if (!shown && (exact || whole || host.firstElementChild)) { shown = true; if (soonRef.current) soonRef.current.style.display = 'none'; } if (you && me) hud.current?.((x, y) => toScreen(view, x, y), view.w, view.h, SEEN(me, pose(me, clock()))[2] * 1.1); };
     // The view: the scene covers the screen at zoom 1 (nothing past its edge is ever shown), a hand drags it and pinches it closer, to ZOOM_MAX
     // pixels a metre, where the small animals can be seen. One scale both ways at every zoom; the bar under the picture follows.
     let zoom = 1, mx = 0, my = 0;
@@ -84,9 +89,11 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     const place = () => { const w = view.w, h = view.h, bw = w * ac + h * as, bh = w * as + h * ac, cover = cov(w, h); zoom = Math.max(1, Math.min(Math.max(1, zoomMost / cover), zoom));
       const ppm = cover * zoom, hx = bw / (2 * ppm), hy = bh / (2 * ppm), cl = (v: number, half: number, world: number) => half >= world / 2 ? 0 : Math.max(-world / 2 + half, Math.min(world / 2 - half, v));
       if (you) { mx = cl(mx, hx, WW); my = cl(my, hy, WH); } else { const c = Math.cos(rot), s = Math.sin(rot), X = cl((mx - R.x) * c + (my - R.y) * s, w / 2 / ppm, R.hw * 2), Y = cl((mx - R.x) * s - (my - R.y) * c, h / 2 / ppm, R.hh * 2); mx = R.x + X * c + Y * s; my = R.y + X * s - Y * c; }
-      view = { ...view, ppm, cx: mx, cy: my }; setBarPx(BAR_M * ppm); };
-    const size = () => { const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      view = { ...view, w, h, dpr };
+      view = { ...view, ppm, cx: mx, cy: my }; if (still || performance.now() - saidBar > 140) sayBar(); };
+    const sayBar = () => { saidBar = performance.now(); setBarPx(BAR_M * view.ppm); };
+    // (a picture asked for at an exact moment is as fine as the screen; a moving one as fine as this device can carry, room.ts)
+    const fine = () => Math.min(2, devicePixelRatio || 1), softly = () => still && !you || fixed != null ? fine() : Math.max(1, fine() * fineness()), fill = () => { const dpr = softly(); c.width = Math.round(view.w * dpr); c.height = Math.round(view.h * dpr); view = { ...view, dpr, fine: fine() }; };
+    const size = () => { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; view = { ...view, w, h }; fill();
       // (it opens close on the scene's own first view, `open`: the animals are the size of his reference's, and the rest is a drag or a pinch away)
       if (!opened && scene.open) { opened = true; mx = scene.open.x; my = scene.open.y; zoom = Math.min(Math.sqrt(w * h) / scene.open.across_m, w / (scene.open.wide_m || 1)) / cov(w, h); }
       place();
@@ -97,15 +104,18 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
         if (w) { const p = pose(w, clock()); mx = p.x; my = p.y; place(); const [sx, sy] = SEEN(w, p), [gx, gy] = toScene(view, sx, sy + (view.w <= 760 ? view.h * 0.17 : 0)); mx = gx; my = gy; place(); setPick({ kind: 'animal', c: w.c }); } }
       frame(); };
     // (zoom about a point of the screen: the ground under it stays under it)
-    const zoomAt = (k: number, sx: number, sy: number) => { const [x, y] = toScene(view, sx, sy); zoom *= k; place(); const [x2, y2] = toScene(view, sx, sy); mx += x - x2; my += y - y2; place(); frame(); };
-    const panBy = (dx: number, dy: number) => { [mx, my] = toScene(view, view.w / 2 - dx, view.h / 2 - dy); place(); frame(); };
-    const loop = (now: number) => { raf = 0; if (now - last >= 1000 / FPS - 2) { const dt = Math.min(0.2, (now - prev) / 1000); prev = now; last = now; if (you) { playT += dt; if (dirs.size && playT - pushed > 0.15) { pushed = playT; steer(); } } frame(); } if ((!still || you) && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
-    const wake = () => { if (!raf && (!still || you) && fixed == null && !document.hidden) raf = requestAnimationFrame(loop); };
-    const ro = new ResizeObserver(size); ro.observe(c); size(); wake(); document.addEventListener('visibilitychange', wake);
+    const zoomAt = (k: number, sx: number, sy: number) => { const [x, y] = toScene(view, sx, sy); zoom *= k; place(); const [x2, y2] = toScene(view, sx, sy); mx += x - x2; my += y - y2; place(); soon(); };
+    // (a hand moves more often than the picture is painted: the first touch paints, the rest are gathered into the next painting, and until it comes the picture there is slides under the finger)
+    const flowing = () => (!still || !!you) && fixed == null && !document.hidden, soon = () => { if (due && flowing()) return; frame(); due = true; };
+    const panBy = (dx: number, dy: number) => { const was = view; [mx, my] = toScene(view, view.w / 2 - dx, view.h / 2 - dy); place(); if (!due || !flowing() || scene.side || scene.land === 'floor') { soon(); return; } const [x, y] = toScreen(view, was.cx, was.cy); off[0] = slid ? off[0] + x - view.w / 2 : x - view.w / 2; off[1] = slid ? off[1] + y - view.h / 2 : y - view.h / 2; slid = 1; c.style.transform = host.style.transform = over.current!.style.transform = `translate(${off[0].toFixed(1)}px,${off[1].toFixed(1)}px)`; };
+    const off = [0, 0];
+    const stopRun = run({ part: 'main', alone: true, fps: FPS, awake: () => flowing() && !gone, paint: now => { const dt = Math.min(0.2, Math.max(0, now - prev) / 1000); prev = now; if (you) { playT += dt; if (dirs.size && playT - pushed > 0.15) { pushed = playT; steer(); } } frame(); if (BAR_M * view.ppm !== saidPpm && now - saidBar > 140) { saidPpm = BAR_M * view.ppm; sayBar(); } } }); let saidPpm = 0;
+    const wake = go2;
+    const ro = new ResizeObserver(size); ro.observe(c); size(); wake();
     // (the outlines of the animals that stand arrive a moment after the ground; until then those animals are drawn in code)
-    let gone = false, cuts = -1, dressed = false; loadCuts(scene.cast).then(n => { if (gone) return; cuts = n; frame(); });
+    let cuts = -1, dressed = false; loadCuts(scene.cast).then(n => { if (gone) return; cuts = n; soon(); });
     // (the texture packs come a moment later too: a scene that keeps still is painted once more when they do; if they never come it stays plain)
-    loadPacks().then(() => { if (gone) return; dressed = true; frame(); });
+    loadPacks().then(() => { if (gone) return; dressed = true; soon(); });
     landRef.current = () => mood(L, clock())?.act.say || null;
     nowRef.current = c => { const name = c.name, w = W.find(q => q.c === c) || W.find(q => q.c.name === name), p = w && (w.minds || w.sea || w.day) ? pose(w, clock()) : null; if (!p) return null; if (w!.day) return ({ off: (p.whom || !p.body ? 'out of sight.' : 'gone under, out of sight.'), wait: 'lying as still as a log, waiting for ' + p.whom + ' to come closer.', strike: 'striking!', hold: 'holding on to ' + p.whom + ' and winding round it.', held: 'caught by ' + p.whom + '. Its life is over.', flee: 'running from ' + p.whom + '. It got away!', walk: p.body ? 'lying in the shallows with its head up.' : 'walking down to the water.', stand: 'resting at the water’s edge.' } as Record<string, string>)[p.doing || ''] || null; if (c.treads) return p.want === 'start' ? 'startled!' : p.want === 'fish' ? 'striking at a fish!' : (p.run || 0) > 2.2 ? 'running.' : p.act === 'drink' ? 'having a drink.' : p.act === 'graze' ? 'eating low plants.' : p.act === 'feed' ? 'looking for food in the shallows.' : p.act === 'rest' ? 'lying down for a rest.' : p.doing === 'watch' ? 'standing still, watching.' : p.doing === 'walk' ? 'walking.' : 'standing.'; if (w!.sea) return p.want === 'mud' ? 'lying in soft mud, which is closing over it.' : p.want === 'sinking' ? 'still, and sinking. Nobody knows why it died.' : p.want === 'dive' ? 'folded up and dropping like a dart!' : p.want === 'under' ? 'under the water, after a fish.' : p.want === 'float' ? 'sitting on the water, getting its breath back.' : p.doing === 'off' ? 'caught by ' + p.whom + '. Its life is over.' : p.doing === 'strike' ? 'snapping its jaws shut!' : p.want === 'water' ? 'at the top of the ' + (scene.side?.bank ? 'river' : 'sea') + ', taking a breath.' : c.zone === 'air' ? 'gliding over the ' + (scene.side?.bank ? 'river.' : 'sea.') : c.swims?.school ? 'keeping with its shoal.' : c.swims?.breath ? 'swimming. It must go up to breathe before long.' : 'swimming.'; if (p.dead) return p.dead.fall < 1 ? 'brought down. Its life is over.' : 'lying dead where it fell. Its body will feed others.'; if (p.meal && (p.doing === 'stand' || p.want === 'meat')) return p.want === 'meat' ? 'going to the body of a ' + p.meal + ' to eat.' : 'eating from the body of a ' + p.meal + '.'; const whom = p.whom && scene.cast.find(q => q.name === p.whom), tie = whom && (scene.ties || []).find(q => (q[0] === name && q[1] === whom.name) || (q[1] === name && q[0] === whom.name));
       const rel = !tie ? '' : tie[0] === name ? (tie[2] ? ', which it ate' : ', which it probably ate') : (tie[2] ? ', which ate its kind' : ', which probably ate its kind');
@@ -133,7 +143,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     // The hand. A press let go within SLOP px of where it began is a tap (it names what is under it); moved further it drags the picture;
     // two fingers pinch about the point between them; the wheel zooms about the pointer; a double tap comes closer. Keys: arrows, + and −.
     const pts = new Map<number, [number, number]>(); let moved = 0, pinch = 0, lastTap = 0, held: [number, number] = [0, 0];   // (held: where the picture was last moved to, so the first pixels of a drag are not lost)
-    const local = (e: PointerEvent | WheelEvent): [number, number] => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const local = (e: PointerEvent | WheelEvent): [number, number] => { const r = c.parentElement!.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const down = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.button !== 0) return; try { c.setPointerCapture(e.pointerId); } catch { /* a pointer that is no longer down */ }
       pts.set(e.pointerId, local(e)); if (pts.size === 1) { moved = 0; held = local(e); }
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = 99; } };
@@ -152,6 +162,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     const quiet = (e: TouchEvent) => { if (e.cancelable) e.preventDefault(); }; c.addEventListener('touchend', quiet, { passive: false });
     c.addEventListener('wheel', wheel, { passive: false }); addEventListener('keydown', key); addEventListener('keyup', keyUp);
     zoomRef.current = k => zoomAt(k, view.w / 2, view.h / 2);
+    const whole2 = () => { if (fixed == null && !still) { fixed = clock(); frame(); fixed = null; wake(); } };   // (a check that reads the canvas of a moving scene reads the whole picture, not one layer of it)
     (window as unknown as { __diorama?: unknown }).__diorama = {   // for app/scripts/check.cjs
       zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH], reach: R, side: !!scene.side,
       look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
@@ -159,22 +170,22 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
       clock: () => clock(), lit: () => groundRan.lit, round: () => ({ ...TOLD, sea: [...SWUM.sea], bank: [...TROD.land], sunk: { ...TOLD.sunk }, coil: { ...TOLD.coil } }), you: () => you ? you.told() : null, near: (w: 'food' | 'water') => you ? you.nearest(w) : null, tap: (x: number, y: number, run = false, q = -1) => you?.tap(x, y, run, q),
       cast: (t = clock()) => W.map(w => { const p = pose(w, t), [sx, sy] = SEEN(w, p), [gx, gy] = toScreen(view, p.x, p.y); return { gx, gy, phase: p.phase, stride: strideM(w.c), drawn: !!drawnAs(w.c.name), wings: planOf(w.c).fly ? 'painted' : null, cut: isCut(w.c), name: w.c.name, zone: w.c.zone, len: w.c.len_m, z: p.z || 0, waded: w.c.treads && scene.side?.bank ? Math.max(0, -groundAt(scene.side, p.x, p.z || 0)) : 0, trod: !!w.c.treads, x: p.x, y: p.y, h: p.h, alt: p.alt, still: w.still, ok: w.ok(p.x, p.y), ground: L.kind(p.x, p.y), over: L.surface(p.x, p.y), wet: L.wet(p.x, p.y), deep: depth(L, p.x, p.y), home: Math.hypot(p.x - w.c.home[0], p.y - w.c.home[1]), sx, sy, rest: p.rest, hx: w.c.home[0], hy: w.c.home[1], cx: w.cx, cy: w.cy, doing: p.doing || null, whom: p.whom || null, act: p.act || null, what: p.busy ? p.what || null : null, feed: p.feed || 0, alert: p.alert || 0, flick: p.flick || 0, gait: p.gait || 0, lie: p.lie || 0, brace: p.brace || 0, run: p.run || 0, hurt: p.hurt || 0, hit: p.hit || 0, jolt: p.jolt || 0, nose: p.nose || 0, call: p.call || 0, shake: p.shake || 0, turned: p.turned || 0, grazes: !!w.c.grazes, want: p.want || null, body: p.body || null, under: p.deep || 0, day: !!w.day, dead: p.dead || null, meal: p.meal || null, k: w.k, i: w.i, young: w.c.lives === 'herd' && w.k >= (w.c.n || 1) - (w.c.young || 0), a: w.a, b: w.b, t0: w.t0, period: w.period }; }),
-      seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, country: (x: number, y: number) => L.kind(x, y) === 'water' || L.surface(x, y) ? '' : L.country(x, y).filter(q => q[1] > 0.95).pop()?.[0].id || '', trees: () => L.trees.map(tr => [tr.x, tr.y, tr.tall, tr.crown]), pixels: (x: number, y: number, w: number, h: number) => { const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
+      seenThrough: (a?: number) => { const g = seenThrough(a); frame(); return g; }, country: (x: number, y: number) => L.kind(x, y) === 'water' || L.surface(x, y) ? '' : L.country(x, y).filter(q => q[1] > 0.95).pop()?.[0].id || '', trees: () => L.trees.map(tr => [tr.x, tr.y, tr.tall, tr.crown]), pixels: (x: number, y: number, w: number, h: number) => { whole2(); const k = c.width / view.w; return { k, w: Math.max(1, Math.round(w * k)), d: Array.from(c.getContext('2d')!.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data) }; },
       fire: (t: number) => { const B = scene.side && scene.side.bank; return B && B.cave ? burning(B.cave, t, scene.side!.cycle).k : 0; }, inCave: (x: number, y: number) => !!scene.side?.bank?.cave && inMouth(scene.side, x, y),
       part: (x: number, y: number) => scene.side ? partAt(scene.side, x, y) : '',
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
-      hash: () => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
+      // (the picture at the head of its place's card, and who of the big ones is in it: app/scripts/doors.cjs keeps them as files)
+      card: (w: number, h: number, dpr: number) => { const K = scene.card; if (!K) return null; const m = document.createElement('canvas'), v = { w, h, dpr, ppm: w / K.wide_m, cx: K.x, cy: K.y, rot }; m.width = Math.round(w * dpr); m.height = Math.round(h * dpr); paint(m, L, W, v, 0, { picked: null, names: false, all: true }); frame(); return { url: m.toDataURL('image/webp', 0.86), lead: W.filter(q => { const p = pose(q, 0); return q.c.len_m >= 5 && Math.abs(p.x - K.x) < K.wide_m / 2 && Math.abs(p.y - K.y) < K.wide_m * h / w / 2; }).map(q => q.c.name).join(', ') }; },
+      // (a moving picture is painted only where something changed: how much of the screen that was, and how much of it would look otherwise had all of it been painted afresh)
+      patched: () => { frame(); const share = PATCH.share, g = c.getContext('2d')!, a = g.getImageData(0, 0, c.width, c.height).data; PATCH.whole(); frame(); const b = g.getImageData(0, 0, c.width, c.height).data; let off = 0; for (let i = 3; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 128) off++; return { share, off: off / (a.length / 4) }; },
+      hash: () => { whole2(); const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
     };
-    return () => { gone = true; ro.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); delete (window as unknown as { __diorama?: unknown }).__diorama;
+    return () => { gone = true; ro.disconnect(); stopRun(); picsGone(); landGone(); host.querySelectorAll('[data-side]').forEach(q => q.remove()); traysGone(); c.width = c.height = 1; delete (window as unknown as { __diorama?: unknown }).__diorama;
       c.removeEventListener('touchend', quiet); c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
       c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); removeEventListener('keyup', keyUp); if (you && me) me.minds!.leave(); };
-  }, [scene, inside]);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !scene?.stand && !inside) { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
+  }, [scene, made]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
 
-  if (scene === undefined) return <main className="dio"><p className="dio-wait">Drawing the place…</p></main>;
-  if (!scene) return <main className="dio"><p className="dio-wait">This place has no scene yet. <button className="link" onClick={onBack}>Back to the globe</button></p></main>;
-  if (scene.stand) return <WalkView scene={scene} onBack={onBack} />;
-  if (inside) return <Living scene={scene} onBack={onBack} />;
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (the bar: 50 m while it fits, then 20, 10 or 5 m, so it is never wider than about 160 px, or 118 on a phone; its length in pixels is always its metres at the picture's scale)
@@ -182,7 +193,11 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const bar = (() => { const B = scene.side?.bank, deep = B?.cave ? 1 / (1 + B.cave.z / B.far) : 1, ppm = barPx / BAR_M * deep, m = [50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01].find(v => v / unit * ppm <= (innerWidth <= 600 ? 118 : 160)) || 0.01, said = (m < 1 ? Math.round(m * 100) + ' cm' : m + ' m') + (B?.cave ? ' at the cave' : ''); return { m, said, px: m / unit * ppm }; })();
   const byStatus = (s: Status) => scene.ground.filter(g => dec(g.from)?.status === s);
   return <main className={'dio' + (pick || sure || choose ? ' carded' : '') + (play ? ' playing' : '')}>
+    <img ref={soonRef} key={'soon-' + id} className="dio-soon" src={import.meta.env.BASE_URL + 'doors/' + id + '-card.webp'} alt="" aria-hidden="true" onError={e => { e.currentTarget.style.display = 'none'; }} />
+    <div ref={under} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
     <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + (scene.side ? (scene.side.bank ? (scene.side.bank.dry ? ', the ground cut away and seen from the side: ' : scene.side.bank.lake ? ', the lake cut away and seen from the side: ' : ', the river cut away and seen from the side: ') : ', the sea cut away and seen from the side: ') : ', seen from above: ') + scene.caption} />
+    <div ref={over} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }} />
+    <div ref={light} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', display: 'none' }} />
     {play && <Play key={play.name} name={play.name} api={play.api} hud={hud} onLeave={leave} onChoose={() => { leave(); setChoose(true); }} />}
     {choose && <Choose scene={scene} onPick={be} onClose={() => setChoose(false)} />}
     {!play && <header className="dio-head">

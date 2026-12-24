@@ -4,22 +4,25 @@ import type { Sheet } from './draw';
 import { hash as chance, mix } from './draw';
 import { BODIES } from './body/plans';
 import { Mover } from './body/mover';
-import { swimOf } from './body/swim';
+import { poseSwim, swimOf } from './body/swim';
 import { COILS, halfWide } from './body/snake';
-import { canPaint, paintAll, type Ask, type Spot } from './body/paint';
-import type { Now } from './body/pose';
+import { canPaint, hairOf, paintAll, roughOf, type Ask, type Spot } from './body/paint';
+import { pose3, type Now } from './body/pose';
+import { run, wake } from '../engine/pace';
 import type { V3 } from './body/sculpt';
 import { filled } from '../diorama/leaves';
 import { packsIn } from '../textures/packs';
-export interface One { due(now: number): boolean; awake(): boolean; still: boolean; ask(now: number): Ask; show(q: Spot | null, now: number): void; asks?(now: number): Ask[]; shows?(q: (Spot | null)[], now: number): void }   // (asks, shows: for a picture with more than one body in it)
-const ALL = new Set<One>(); let raf = 0, busy = 0, rest = 0;
-const turn = (now: number) => { raf = 0; if (now < rest) { wake(); return; } const began = performance.now(), L = [...ALL].filter(o => o.due(now)), dpr = Math.min(2, devicePixelRatio || 1); for (const still of [false, true]) { const Q = L.filter(o => o.still === still); if (!Q.length) continue; const A = Q.map(o => o.asks ? o.asks(now) : [o.ask(now)]), R = paintAll(A.flat(), still, dpr); let i = 0; Q.forEach((o, j) => { const q = R.slice(i, i += A[j].length); if (o.shows) o.shows(q, now); else o.show(q[0], now); }); }
+export interface One { due(now: number): boolean; awake(): boolean; still: boolean; /** is it one that is painted once and kept? */ rests?: boolean; ask(now: number): Ask; show(q: Spot | null, now: number): void; asks?(now: number): Ask[]; shows?(q: (Spot | null)[], now: number): void }   // (asks, shows: for a picture with more than one body in it)
+const ALL = new Map<One, boolean>(); let busy = 0, rest = 0, off = () => {};
+/** how many are painted for the first time in one turn: a page of thirty comes in a few at a time, not in one long stop */
+const FIRST = 4, RESTS = 2;
+/** the large picture of a page comes before the small ones that keep still: they are begun when it is there, or after some seconds at the most. What comes back says that it is */
+let lead = 0; export const leads = () => { const mine = lead = performance.now() + 9000; return () => { if (lead === mine) lead = 0; wake(); }; }; export const led = () => performance.now() < lead;
+const turn = (now: number) => { if (now < rest) return; let first = 0, kept = 0; const began = performance.now(), L = [...ALL].filter(([o, was]) => (was || first < FIRST) && !(o.rests && kept >= RESTS) && o.due(now) && (o.rests && ++kept, was || ++first)).map(([o]) => o), dpr = Math.min(2, devicePixelRatio || 1); for (const still of [false, true]) { const Q = L.filter(o => o.still === still); if (!Q.length) continue; const A = Q.map(o => o.asks ? o.asks(now) : [o.ask(now)]), R = paintAll(A.flat(), still, dpr); let i = 0; Q.forEach((o, j) => { const q = R.slice(i, i += A[j].length); if (q[0] && ALL.has(o)) ALL.set(o, true); if (o.shows) o.shows(q, now); else o.show(q[0], now); }); }
   // (a device that takes long over each picture is left as long again to answer the finger on it)
-  if (L.length) { busy += (performance.now() - began - busy) * 0.3; rest = busy > 24 ? performance.now() + busy : 0; } wake(); };
-/** set the crowd going again, if any of it can be seen */
-export const wake = () => { if (!raf && !document.hidden && [...ALL].some(o => o.awake())) raf = requestAnimationFrame(turn); };
-document.addEventListener('visibilitychange', wake);
-export const join = (o: One) => { ALL.add(o); wake(); return () => { ALL.delete(o); }; };
+  if (L.length) { busy += (performance.now() - began - busy) * 0.3; rest = busy > 24 ? performance.now() + busy : 0; } };
+/** they all turn with the one clock of the app (engine/pace.ts), as small pictures beside whatever the reader is looking at */
+export const join = (o: One) => { if (!ALL.size) off = run({ part: 'side', awake: () => [...ALL.keys()].some(q => q.awake()), paint: turn }); ALL.set(o, false); wake(); return () => { ALL.delete(o); if (!ALL.size) off(); }; };
 
 export const hash = (a: number, b: number, c = 0) => chance(a + c * 137.31, b + c * 11.7);
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -44,9 +47,10 @@ export function askFor(s: Sheet, body: Sheet, o: { t: number; S: number; still: 
   const rest: Partial<Now> = { seed, still, lie: o.sits, ...p, ...(s.mask ? { swim: 1, tip: 1.38, busy: 0 } : {}) }; return { s: body, N: still ? { t: 2, feet: stood(body), ...rest } : m.mover.now(t, rest), V: { h: s.plan === 'upright' ? 0.55 : 0.3, up: 0.98, flat: 0.3, sun: [-0.45, 0.5] }, S, brush: 0.4, lit: 1.04, ink }; }
 /** standing still, one foot of each pair is a little ahead of the other, so that both can be seen */
 const stood = (s: Sheet) => { const b = BODIES[s.id], h = b.hind.at[1]; return [-0.2, 0, 0.24, 0, -0.14, 0, 0.24, 0].map(v => v * h).slice(0, b.fore ? 8 : 4); };
-/** how far it really reaches in its picture (shares of its length, from the ground under its hips), so that a card can show all of it, tusks and tail, and no smaller than it need be */
-export function extent(q: Spot, S: number) { const [a, b, w, h, X, Y, W, H] = q.body, m = 160 / Math.max(w, h), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.ceil(w * m)); cv.height = Math.max(1, Math.ceil(h * m)); const c = cv.getContext('2d', { willReadFrequently: true })!; c.drawImage(q.cv, a, b, w, h, 0, 0, cv.width, cv.height); const D = c.getImageData(0, 0, cv.width, cv.height).data; let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0; for (let i = 3; i < D.length; i += 4) if (D[i] > 50) { const x = (i >> 2) % cv.width, y = Math.floor((i >> 2) / cv.width); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); } if (x1 <= x0) return { l: X / S, r: (X + W) / S, up: -Y / S, low: 0 };
-  return { l: (X + x0 / cv.width * W) / S, r: (X + x1 / cv.width * W) / S, up: -(Y + y0 / cv.height * H) / S, low: -(Y + y1 / cv.height * H) / S }; }
+/** how far it really reaches (shares of its length, from the ground under its hips), so that a card can show all of it, tusks and tail, and no smaller than it need be. Worked out from its skin and its joints; null until it has been sculpted */
+export function extent(a: Ask): { l: number; r: number; up: number; low: number } | null { const b = BODIES[a.s.id] ?? swimOf(a.s), k = b && roughOf(a.s.id); if (!k || !b) return null; const M = BODIES[a.s.id] ? pose3(BODIES[a.s.id], a.N) : poseSwim(swimOf(a.s)!, a.N), c = Math.cos(a.V.h), s = Math.sin(a.V.h), hair = hairOf(a.s) * 0.5, { pos: P, bone: B, wt: W } = k, o = { l: 1e9, r: -1e9, up: -1e9, low: 1e9 };
+  for (let i = 0, n = P.length / 3; i < n; i++) { let x = 0, y = 0, z = 0; for (let j = 0; j < 4; j++) { const w = W[i * 4 + j]; if (w <= 0) continue; const m = B[i * 4 + j] * 12, X = P[i * 3], Y = P[i * 3 + 1], Z = P[i * 3 + 2]; x += w * (M[m] * X + M[m + 1] * Y + M[m + 2] * Z + M[m + 3]); y += w * (M[m + 4] * X + M[m + 5] * Y + M[m + 6] * Z + M[m + 7]); z += w * (M[m + 8] * X + M[m + 9] * Y + M[m + 10] * Z + M[m + 11]); } const u = x * c - z * s, v = (y - (a.sink || 0)) * a.V.up - (x * s + z * c) * a.V.flat; o.l = Math.min(o.l, u); o.r = Math.max(o.r, u); o.up = Math.max(o.up, v); o.low = Math.min(o.low, v); }
+  return { l: o.l - hair, r: o.r + hair, up: o.up + hair, low: o.low - hair * 0.3 }; }
 export const moverFor = (s: Sheet, seed: number) => s.id in BODIES ? { mover: new Mover(BODIES[s.id], s.len, seed), t: -9, d: 0 } : null;
 /** a brooding Citipati's nest: a ring of earth with long eggs laid round it in pairs. The far side goes behind the animal and the near side in front, so that it sits inside (it was found so) */
 export function nest(c: CanvasRenderingContext2D, x: number, y: number, S: number, near: boolean) { const w = 0.255 * S, d = 0.08 * S, cy = y - 0.02 * S, N = 22, egg = (a: number, r: number, i: number) => { const X = x + Math.cos(a) * w * r, Y = cy + Math.sin(a) * d * r - 0.03 * S; c.save(); c.translate(X, Y); c.rotate(Math.atan2(Math.sin(a) * d, Math.cos(a) * w)); const l = S * 0.036 * (0.6 + 0.4 * Math.abs(Math.cos(a))); c.fillStyle = mix('#c9d3c0', '#7f958c', hash(i, 4, 9) * 0.7); c.strokeStyle = 'rgba(38,30,24,.75)'; c.lineWidth = Math.max(0.7, S * 0.003); c.beginPath(); c.ellipse(0, 0, l, S * 0.0165, 0, 0, 7); c.fill(); c.stroke(); c.globalAlpha = 0.4; c.strokeStyle = '#ffffff'; c.beginPath(); c.moveTo(-l * 0.5, -S * 0.007); c.lineTo(l * 0.4, -S * 0.007); c.stroke(); c.restore(); };

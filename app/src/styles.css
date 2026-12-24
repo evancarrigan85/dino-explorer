@@ -12,14 +12,14 @@ a { color: var(--link); }
 
 .events { max-width: 1100px; } .events h2 { color: var(--gold); margin: 28px 0 0; } .events .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
 .ev { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #182030; color: var(--ink); cursor: pointer; }
-.ev img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; } .ev b { padding: 8px 10px 0; } .ev span { padding: 0 10px 10px; color: var(--gold); font-size: 0.8rem; }
+.ev img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; } .ev b { padding: 8px 10px 0; } .ev span { padding: 0 10px 10px; color: var(--gold); font-size: 0.8rem; }
 /* a painting opens as a plate (Plate.tsx; docs/ART.md › How a painting tells a story): it rises over the globe in a gilt frame on a dark
    wall, the light comes up, the view travels to each beat, then the label slides in beside it */
 .plate { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 3vh 2.5vw;
-  background: radial-gradient(ellipse at 50% 45%, rgba(20, 16, 12, 0.78), rgba(4, 4, 6, 0.95)); backdrop-filter: blur(6px) saturate(0.7); -webkit-backdrop-filter: blur(6px) saturate(0.7);
+  background: radial-gradient(ellipse at 50% 45%, rgba(20, 16, 12, 0.88), rgba(4, 4, 6, 0.97));   /* (nothing on this page blurs what moves behind it: that is a whole screen softened again for every picture) */
   animation: plate-wall 0.7s ease both; }
 .plate.closing { animation: plate-wall 0.42s ease reverse both; } .plate.closing .plate-frame { animation: plate-rise 0.42s ease-in reverse both; }
-@keyframes plate-wall { from { opacity: 0; backdrop-filter: blur(0); } to { opacity: 1; } }
+@keyframes plate-wall { from { opacity: 0; } to { opacity: 1; } }
 @keyframes plate-rise { from { opacity: 0; transform: translateY(28px) scale(0.94); } to { opacity: 1; transform: none; } }
 .plate-frame { display: flex; align-items: stretch; max-width: 100%; max-height: 100%; animation: plate-rise 0.9s cubic-bezier(.2, .7, .2, 1) both; }
 .plate-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
@@ -123,12 +123,14 @@ a { color: var(--link); }
 .pview .layer img { width: 100%; height: 100%; display: block; pointer-events: none; }
 .pview .layer img.hi { position: absolute; width: auto; height: auto; }
 .spot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 2px dashed rgba(255, 244, 214, 0.55); background: rgba(255, 244, 214, 0.06);
-  cursor: pointer; padding: 0; min-width: 34px; min-height: 34px; animation: spot 2.6s ease-in-out infinite; }
-.spot.quiet { border-color: transparent; background: transparent; animation: none; }
-.spot.on, .spot:hover { border: 2px solid var(--gold); background: rgba(232, 183, 90, 0.16); animation: none; }
-.spot.found { border: 2px solid rgba(232, 183, 90, 0.8); background: transparent; animation: none; }
-@keyframes spot { 50% { box-shadow: 0 0 0 6px rgba(255, 244, 214, 0.12); } }
-@media (prefers-reduced-motion: reduce) { .spot { animation: none; } }
+  cursor: pointer; padding: 0; min-width: 34px; min-height: 34px; }
+/* (its halo fades in and out: a fade is the graphics chip’s own work, a growing shadow is painted again every time) */
+.spot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 6px rgba(255, 244, 214, 0.12); opacity: 0; pointer-events: none; animation: spot 2.6s ease-in-out infinite; }
+.spot.quiet { border-color: transparent; background: transparent; } .spot.quiet::after, .spot.on::after, .spot:hover::after, .spot.found::after { animation: none; }
+.spot.on, .spot:hover { border: 2px solid var(--gold); background: rgba(232, 183, 90, 0.16); }
+.spot.found { border: 2px solid rgba(232, 183, 90, 0.8); background: transparent; }
+@keyframes spot { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .spot::after { animation: none; } }
 .spot .tip { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; padding: 3px 8px; border-radius: 8px;
   background: rgba(250, 240, 215, 0.95); color: #2e1a08; font-size: 12px; font-weight: 700; pointer-events: none; }
 .found-btn { position: absolute; z-index: 45; left: 16px; top: calc(var(--barH) + 12px); min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--gold); background: var(--panel); color: var(--gold); font-weight: 700; cursor: pointer; }
@@ -156,7 +158,7 @@ a { color: var(--link); }
 .note { position: absolute; left: 16px; bottom: calc(66px + env(safe-area-inset-bottom)); max-width: 460px; margin: 0; padding: 6px 10px; border-radius: 8px;
   background: rgba(18, 23, 34, 0.6); color: var(--muted); font-size: 0.72rem; font-style: italic; }
 .panel { position: absolute; z-index: 50; top: 70px; right: 16px; bottom: 16px; width: 380px; overflow: auto; padding: 16px; border-radius: 14px; background: var(--panel);
-  border: 1px solid var(--line); backdrop-filter: blur(8px); font-size: 0.88rem; }
+  border: 1px solid var(--line); font-size: 0.88rem; }
 .panel .x { position: sticky; top: 0; float: right; width: 36px; height: 36px; margin: -6px -6px 0 8px; border-radius: 18px; border: 1px solid var(--line); background: #1d2533; color: #fff; cursor: pointer; z-index: 1; }
 /* the opening: the Earth at that time, zooming in on the site */
 .earth { position: absolute; inset: 0; z-index: 60; overflow: hidden; cursor: pointer; background: radial-gradient(ellipse at 50% 45%, #1b2436, #070a12 70%); transition: opacity 0.9s ease; }
@@ -247,7 +249,7 @@ a { color: var(--link); }
 .gh-plates:hover, .gh-plates:focus-visible { background: rgba(255, 246, 225, 0.9); border-color: #2e2112; }
 .gh-head p { margin: 6px 0 0; color: #4d3c24; font-size: 0.9rem; }   /* the map paints its own parchment round the globe: ink, not light */
 .gh-time { position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); width: min(1100px, calc(100% - 32px));
-  padding: 12px 18px 10px; border-radius: 16px; background: rgba(14, 19, 29, 0.82); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); }
+  padding: 12px 18px 10px; border-radius: 16px; background: rgba(14, 19, 29, 0.88); border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); }
 .gh-now { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .gh-now b { font: 600 1.45rem/1.1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; color: #fff; font-variant-numeric: tabular-nums; }
 .gh-now span { color: var(--gold); font-size: 0.9rem; } .gh-now span i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
@@ -332,6 +334,11 @@ a { color: var(--link); }
   .finds-map { flex: none; } .finds-map svg { flex: none; height: auto; }
   .finds-map .map-wrap { width: 100%; height: auto; max-height: none; } .dig-card { width: auto; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
 }
+
+/* ── a screen on its way (pieces.tsx): its own dark, and its few words only when it takes a while ── */
+.coming { position: fixed; inset: 0; } .coming:not(.g3, .dio, .fam) { background: var(--bg); } .coming > p { opacity: 0; animation: coming 0.7s ease both; }
+@keyframes coming { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .coming > p { animation-duration: 0.01s; } }
 
 /* ── the living globe (Globe3D.tsx): the Earth in deep space, the words kept to the edges ── */
 .g3 { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 55%, #0c1626 0%, #060a12 55%, #020306 100%); color: #f2ead8; overflow: hidden;
@@ -421,7 +428,7 @@ a { color: var(--link); }
   .g3-info { padding: 11px 14px 8px; font-size: 13.5px; } .g3-info dl { gap: 4px 10px; }
   .g3-legend { padding: 6px 10px; font-size: 12px; } }
 
-.g3-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.g3-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }   /* (a name moving here moves nothing else on the page) */
 /* the tapped ground: a ring over the names and pins, the same size at any distance (the ring on the ground itself was lost under a pin) */
 .g3-tap { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none; z-index: 3; will-change: transform;
   border: 2px solid #ffd98a; box-shadow: 0 0 0 1.5px rgba(14, 10, 4, 0.85), inset 0 0 0 1.5px rgba(14, 10, 4, 0.85), 0 0 10px 2px rgba(255, 217, 138, 0.45); }
@@ -904,7 +911,7 @@ button.g3-mk.bare span { display: none; } button.g3-mk.bare:hover span, button.g
 
 /* beneath the ground (GlobeInside.tsx): the layers' names on the cut's faces, lettered as the map's names are; a band too thin for its name (the
    crust at true scale) is named from the rim, with a dot on the rim and the words beside it */
-.g3-lays { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.g3-lays { position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }
 .g3-lay { position: absolute; left: 0; top: 0; white-space: nowrap; visibility: hidden; will-change: transform; font: italic 500 12px/16px Georgia, serif; letter-spacing: 0.03em;
   color: #fff7e6; text-shadow: 0 0 1px #000, 0 0 2px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5); }
 .g3-lay.thin::before { content: ''; position: absolute; top: 5px; left: var(--dot); width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #fff7e6; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.85); }
@@ -1210,6 +1217,7 @@ button.lf-you-b:focus-visible { outline: none; }
 
 /* The diorama (Diorama.tsx): a fossil site seen from the sky, drawn in code. The picture fills the screen; the words keep to its edges. */
 .dio { position: fixed; inset: 0; background: #14110d; color: #f3ead8; overflow: hidden; font: 15px/1.45 Inter, system-ui, sans-serif; }
+.dio-soon { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(14px) saturate(0.9); pointer-events: none; }   /* (the place’s own card, soft, while the scene is being made: its colours are there at once) */
 .dio-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } .dio-cv.held { cursor: grabbing; }
 .dio-wait { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; font-size: 16px; }
 .dio-head { position: absolute; left: 0; top: 0; padding: max(14px, env(safe-area-inset-top)) 120px 34px 18px; max-width: min(92vw, 520px); pointer-events: none;
@@ -1431,6 +1439,10 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .fam-more a { display: flex; align-items: center; gap: 12px; min-height: 64px; color: #f3ead8; text-decoration: none; font-weight: 600; border-top: 1px solid rgba(243, 215, 156, 0.2); } .fam-more .creature { width: 120px; height: 64px; background: #e9dfc6; border-radius: 8px; margin: 6px 0; }
 .scenes-t.two { width: 62px; display: flex; flex-direction: column; gap: 4px; } .scenes-t.two button { font: 600 13px/1 system-ui, sans-serif; min-height: 38px; padding: 0 2px; border-radius: 9px; border: 1px solid rgba(214, 170, 92, 0.35); background: none; color: #dcb56c; cursor: pointer; } .scenes-t.two button[aria-pressed=true] { background: #dcb56c; color: #1d1712; }
 .scenes a .creature { height: 42px; }
+/* an animal's tile (creatures/Tile.tsx): its kept picture, with the margins the living one stands in, and the living one over it once it is painted */
+.tile { position: relative; } .tile > img, .scenes a .tile > img, .scenes.stacked a .tile > img { display: block; position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 4% 5% 3%; object-fit: contain; object-position: 50% 70%; background: none; }
+.tile.in-land > img, .scenes a .tile.in-land > img { padding: 0; object-fit: cover; } .scenes a .tile > canvas.creature { position: absolute; inset: 0; width: 100%; height: 100%; } .tile > canvas.creature { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile:has(> canvas[data-drawn]) > img { visibility: hidden; }
 /* the row as bands of time: each period under its own name and colour, two high */
 .scenes.stacked ul { gap: 14px; }
 .scenes.stacked li { flex: none; } .scenes.stacked li > div { display: grid; grid-auto-flow: column; grid-template-rows: 56px 56px; grid-auto-columns: 104px; gap: 6px; }
@@ -1446,6 +1458,7 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 
 /* The reader as one of the animals (diorama/Play.tsx): needs above, what is happening and what to do below, the picture between them left clear */
 .dio-be { font: 600 15px/1.2 Inter, system-ui, sans-serif; color: #1d1712; background: #f3d79c; border: 0; border-radius: 22px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+a.dio-be { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-align: center; text-decoration: none; }   /* (a link that looks like the button under it: “Stand among them”) */
 .dio-be:hover { background: #ffe7b3; } .dio-card .dio-be { display: block; width: 100%; margin: 0 0 10px; }
 .play { position: absolute; inset: 0; pointer-events: none; }
 .pl-night { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(16, 20, 48, 0.86), rgba(38, 24, 48, 0.72)); }
@@ -1500,4 +1513,4 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .dio .note-all, .dio .note-feels { list-style: none; margin: 0; padding: 0; } .dio .note-all > li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 10px 0; margin: 0; border-top: 1px solid rgba(243, 215, 156, 0.18); }
 .note-who { padding: 0; min-height: 44px; border: 0; background: none; color: #f3ead8; font: 600 13px/1.25 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; } .note-pic { display: block; height: 62px; margin-bottom: 4px; } .note-all > li:not(.known) .note-pic canvas { filter: brightness(0) invert(.78) sepia(.35); opacity: .55; } .note-pic canvas { width: 104px; height: 62px; display: block; }
 .dio .note-feels li { margin: 0 0 5px; font-size: 14px; line-height: 1.35; opacity: .72; } .dio .note-feels li.got { opacity: 1; } .note-feels b { color: #f3d79c; font-weight: 600; } .note-feels li:not(.got) b { color: inherit; } .note-how { font-size: 13px; opacity: .82; }
-.ss-drawn { width: 52px; height: 38px; margin: 0 -7px; } .ss-drawn canvas { width: 52px; height: 38px; display: block; }
+.ss-drawn { width: 52px; height: 38px; margin: 0 -7px; } .ss-drawn .tile { width: 52px; height: 38px; display: block; } .ss-drawn .tile > img { padding: 0; }
