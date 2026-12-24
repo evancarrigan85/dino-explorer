@@ -1516,7 +1516,7 @@ export function Globe3D() {
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
     const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, strips: 0, raised: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0, late = false;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, or for three pictures if each takes it over a seventh of a second, then lets it stand, sharp)
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0, late = false;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, then lets it stand, sharp)
     let drawnPR = 0;   // (the sharpness of the picture on the canvas: its own, or a lighter one's; 0, none yet)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
@@ -1554,7 +1554,7 @@ export function Globe3D() {
     // sixty-fourth; each waits until the one before it is done, and the picture is shown when all of them are
     const SH = { y: -1, part: 8, at: 0, n: 0 }, sharpen = (now: number, all = false) => { const w = renderer.domElement.width, h = renderer.domElement.height;
       if (still.width !== w || still.height !== h) { still.setSize(w, h); SH.y = -1; } if (SH.y < 0 || all) { SH.y = 0; SH.n = 0; }
-      if (SH.y >= h && !all) { lay(still, null); sent(); SH.y = -1; drawnPR = PR_FULL; return; }
+      if (SH.y >= h && !all) { lay(still, null); SH.y = -1; drawnPR = PR_FULL; return; }
       if (SH.n && !all) { const iv = Math.min(now - SH.at, CHIP.strip); if (iv < 40 && SH.part > 2) SH.part /= 2; else if (iv > 70 && SH.part < 64) SH.part *= 2; }
       const rows = Math.ceil(h / (all ? 2 : SH.part)); if (strip.width !== w || strip.height !== rows) strip.setSize(w, rows); scale(PR_FULL); raise();
       do { const y = h - SH.y - rows;   // (each strip is the whole picture's own frame, let hang over the strip's edges: so it is, to the point, what it would have been in one piece)
@@ -1594,13 +1594,13 @@ export function Globe3D() {
       // (while the chip still has a picture to finish, nothing more is sent to it: `full`. What is wanted is drawn when it has, and that long is what a picture costs)
       const lag = behind(), full = !force && lag > (!spin && CHIP.took < 34 ? 1 : 0), since = now - lastRun; lastRun = now; if (full) late = true; const wait = late ? Math.max(since, CHIP.took) : since; if (wait < 1500) cost = Math.max(cost, wait);
       const light = !force && (spin || now - lastMove < 200 || !drawnPR), p0 = performance.now(); let drew = force, was: typeof due = null;
-      const paced = () => { if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += cost > 150 ? 2500 : Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } };
+      const paced = () => { if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } };
       if (force) { due = null; light0(); dirty = false; sharpen(now, true); }
       else if (full) { if (anim || (moved && !spin)) dirty = true; }
       else if (due) { was = due; due = null; paced(); if (anim || (moved && !spin)) dirty = true; lay(moveRT, null); PERF.light++; drew = true; }
       else if (light) { if (anim || dirty || !drawnPR || (moved && !(spin && now - lastDraw < spinGap - 3))) {
         const slow = CHIP.took >= 34; if (!slow) paced(); dirty = false; light0(); drawLight(!slow); if (slow) due = { p: camera.position.clone(), q: camera.quaternion.clone() }; else drew = true; } }
-      else { if (dirty) { dirty = false; SH.y = -1; placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
+      else { if (dirty) { dirty = false; SH.y = drawnPR = -1; /* (what is on the canvas is out of date, however sharp: a layer put away at rest stayed on the Earth) */ placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
       if (drew) { lastDraw = now; cost = 0; late = false; const p1 = performance.now();
       // (a frame a hook forces is the view as it stands: its names are placed as at rest, whatever moved to get there)
       asPainted(was, () => { placeMarks(force, !force && (moved || anim)); placeTap(); });
@@ -1612,6 +1612,8 @@ export function Globe3D() {
     // (the app's one clock turns the globe, engine/pace.ts: while a hand, a glide or a turn moves it, it has the device to itself and the small pictures beside it hold still; when nothing moves, no frame runs)
     const going = () => held || !!turn || !!fade || controls.gliding;
     const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
+    // (the browser took the graphics chip away and has given it back, as a phone does to a page in the background: three.js has made itself ready again, and all that was painted is painted afresh)
+    renderer.domElement.addEventListener('webglcontextrestored', () => { if (!live) return; FLAGS.length = 0; due = null; SH.y = -1; drawnPR = 0; for (const q of RISE) q.key = ''; kick(600); });
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); wakePace(); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
     controls.addEventListener('start', () => { touched.v = true; held = true; controls.autoRotate = false; kick(); });
@@ -2088,7 +2090,8 @@ export function Globe3D() {
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; });
     engineIn.catch(() => setStatus('The globe could not load.')); show(want >= 0 ? want : t);
-    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); for (const q of RISE) q.rt.dispose(); corners.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); for (const q of RISE) q.rt.dispose(); corners.dispose(); for (const x of [U.uRel.value, U.uSat.value]) x.dispose();   /* (kept for the next visit, they would keep this one's renderer with them) */
+      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); };   // (a browser keeps sixteen graphics contexts at the most, then takes the oldest away: this one is given back now)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
