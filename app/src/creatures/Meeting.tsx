@@ -34,9 +34,9 @@ export function Meeting({ id, scene, label, className, cm }: { id: string; scene
         c.dataset.go = go.toFixed(2); c.dataset.solid = 'true'; c.dataset.drawn = 'true'; } };
     // (she sits at each stop: how far off the nearest nest is, in her own lengths)
     const nestAt = (dist: number) => { const one = F.each * F.speed / len, n = Math.round(dist / one); return n * one - dist; };
-    (c as unknown as { visit: (t: number) => boolean }).visit = t => { if (!F.plan) return false; now0 = performance.now() / 1000; t0 = now0 - t; F.to(t, true); last = 0; wake(); return true; };   // (for the checks: go to `t` seconds of the visit)
-    // (and how the two of them stand at `t` seconds, worked out without painting it: how far the hand is from the skin it goes to, metres, and how far out it is held)
-    (c as unknown as { meets: (t: number) => unknown }).meets = t => { if (!F.plan || !fit) return null; const n = performance.now(); for (let i = 40; i >= 0; i--) { now0 = n / 1000; t0 = now0 - (t - i * 0.1); if (i === 40) F.to(t - 4, true); last = 0; both(n); } last = -1; return { gap: gap(), touch: +c.dataset.touch!, way: c.dataset.way }; };
+    // for the checks and for films: go to `t` seconds of the visit, living the four before it; and how the two of them stand there, unpainted (how far the hand is from the skin it goes to, metres; how far out it is held)
+    const go2 = (t: number) => { if (!F.plan || !fit) return false; const n = performance.now(); for (let i = 40; i >= 0; i--) { const q = Math.max(0, t - i * 0.1); now0 = n / 1000; t0 = now0 - q; if (i === 40) F.to(q, true); last = 0; both(n); } last = -1; return true; };
+    Object.assign(c, { visit: (t: number) => { const ok = go2(t); wake(); return ok; }, meets: (t: number) => go2(t) ? { gap: gap(), touch: +c.dataset.touch!, way: c.dataset.way } : null });
     const size = () => { const W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; w = W; h = H; dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); back = country(scene, w, h, dpr); last = -1; done = false; frame = null; bg(0); wake(); };
     const leave = join(me), ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }); ro.observe(c); io.observe(c); let off = false; if (!packsIn()) loadPacks().then(ok => { if (ok && !off) size(); }); size();
     return () => { off = true; leave(); ro.disconnect(); io.disconnect(); }; }, [s, body, scene, cm]);
