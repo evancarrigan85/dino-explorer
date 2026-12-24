@@ -20,7 +20,9 @@ export interface Country { rock: [string, string]; soil: [string, string]; green
   /** for the land of one place (app/src/places): the ground worked by hand, `h` as it would have been; the line its river follows, and how wide; still water, that has no bed cut for it: a lake, a lagoon; and where nothing tall grows, [x, z, how far round] */
   shape?: (x: number, z: number, h: number) => number; bed?: (x: number) => number; wide?: number; lake?: boolean; open?: [number, number, number][];
   /** where nothing at all grows, [x, z, how far round, how pale]: a way the herds have worn (0: trodden earth; a string of them, each near the last, makes a path), a bar of sand (1). Twelve at most */
-  bare?: [number, number, number, number][] }   // (wood: how much of the hills is forest, seen from afar; side: how high the land climbs beside the path, now here, now there; wash: dry stream beds cross it; ledge: flat rock lies in low steps by the path; under: the floor of a sea, and the light comes down through the water)
+  bare?: [number, number, number, number][];
+  /** a place that paints its own water (a Layer): the stage’s river is left out, and `river` only says how high it stands */
+  ownWater?: boolean }   // (wood: how much of the hills is forest, seen from afar; side: how high the land climbs beside the path, now here, now there; wash: dry stream beds cross it; ledge: flat rock lies in low steps by the path; under: the floor of a sea, and the light comes down through the water)
 export const sun = (az: number, up: number): V3 => { const c = Math.cos(up); return [Math.sin(az) * c, Math.sin(up), -Math.cos(az) * c]; };   // (az: 0 behind the hills, right is +)
 /** the lands the families have (content/families, `land`). What grows there is of their time: no grass before the age of mammals */
 export const COUNTRIES: Record<string, Country> = {
