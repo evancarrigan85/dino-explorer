@@ -6,6 +6,8 @@ export type Pack = (typeof PACKS)[number];
 export const layer = (p: Pack) => PACKS.indexOf(p);
 const SIZE = 512, UNIT = 7; let got: ImageBitmap[] | null = null, asked: Promise<boolean> | null = null; const told = new Set<() => void>(), SET = new WeakMap<WebGL2RenderingContext, { tex: WebGLTexture; full: boolean; next: WebGLTexture | null; n: number; at: number }>(), ANISO = 8;
 export const packsIn = () => !!got;
+/** will they never come? (then nothing need wait for them) */
+let lost = false; export const packsNever = () => lost;
 /** a pack as a picture, for what is painted on a plain page (diorama/leaves.ts); null until they have come */
 export const pictureOf = (p: Pack) => got ? got[PACKS.indexOf(p)] : null;
 /** told once, when they have come */
@@ -13,7 +15,7 @@ export const onPacks = (f: () => void) => { if (!got) told.add(f); };
 const BY_SIZE: readonly Pack[] = ['feather', 'broad', 'fur', 'skin', 'needle', 'shag', 'ash', 'sand', 'frond', 'scale', 'acacia', 'earth', 'green', 'rock', 'hide', 'bark', 'litter'];
 /** they come behind everything the picture itself needs, the smallest first and four at a time, and are unpacked off the page's own thread */
 export function loadPacks(): Promise<boolean> { if (asked) return asked; const b: ImageBitmap[] = [], left = BY_SIZE.slice(), lane = async (): Promise<void> => { for (let p = left.shift(); p; p = left.shift()) { const r = await fetch(import.meta.env.BASE_URL + 'tex/' + p + '.webp', { priority: 'low' }); if (!r.ok) throw Error('tex ' + p + ' ' + r.status); b[layer(p)] = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); } };
-  return asked = Promise.all([lane(), lane(), lane(), lane()]).then(() => { got = b; document.documentElement.dataset.packs = '1'; for (const f of told) f(); told.clear(); return true; }, e => { console.warn('the texture packs did not come; surfaces are drawn plain', e); document.documentElement.dataset.packs = '0'; return false; }); }
+  return asked = Promise.all([lane(), lane(), lane(), lane()]).then(() => { got = b; document.documentElement.dataset.packs = '1'; for (const f of told) f(); told.clear(); return true; }, e => { console.warn('the texture packs did not come; surfaces are drawn plain', e); document.documentElement.dataset.packs = '0'; lost = true; return false; }); }
 /** the packs, ready for one canvas to draw with (on a texture unit of their own); true once they are really there. They are seventeen large pictures: unless they are wanted `all` at once, a few go over to the graphics chip at each asking, so that no one picture waits for them */
 export function packsOn(gl: WebGL2RenderingContext, all = true): boolean { const s = SET.get(gl); if (s?.full) return true; if (s && !got) return false; loadPacks(); const T = gl.TEXTURE_2D_ARRAY, made = (S: number, levels: number, min: number) => { const tex = gl.createTexture()!; gl.bindTexture(T, tex); gl.texStorage3D(T, levels, gl.RGBA8, S, S, PACKS.length); gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return tex; }; gl.activeTexture(gl.TEXTURE0 + UNIT); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   if (!got) { const tex = made(1, 1, gl.NEAREST); gl.texSubImage3D(T, 0, 0, 0, 0, 1, 1, PACKS.length, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(PACKS.length * 4).map((_, i) => i % 4 === 3 ? 255 : 128)); gl.activeTexture(gl.TEXTURE0); SET.set(gl, { tex, full: false, next: null, n: 0, at: 0 }); return false; }

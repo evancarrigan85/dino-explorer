@@ -12,19 +12,17 @@ import { run, wake } from '../engine/pace';
 import type { V3 } from './body/sculpt';
 import { filled } from '../diorama/leaves';
 import { packsIn } from '../textures/packs';
-export interface One { due(now: number): boolean; awake(): boolean; still: boolean; ask(now: number): Ask; show(q: Spot | null, now: number): void; asks?(now: number): Ask[]; shows?(q: (Spot | null)[], now: number): void }   // (asks, shows: for a picture with more than one body in it)
-const ALL = new Map<One, boolean>(), WITH = new Set<(now: number) => void>(); let busy = 0, rest = 0, off = () => {};
+export interface One { due(now: number): boolean; awake(): boolean; still: boolean; /** is it one that is painted once and kept? */ rests?: boolean; ask(now: number): Ask; show(q: Spot | null, now: number): void; asks?(now: number): Ask[]; shows?(q: (Spot | null)[], now: number): void }   // (asks, shows: for a picture with more than one body in it)
+const ALL = new Map<One, boolean>(); let busy = 0, rest = 0, off = () => {};
 /** how many are painted for the first time in one turn: a page of thirty comes in a few at a time, not in one long stop */
-const FIRST = 4;
-const turn = (now: number) => { if (now < rest) return; for (const f of WITH) f(now); let first = 0; const began = performance.now(), L = [...ALL].filter(([o, was]) => (was || first < FIRST) && o.due(now) && (was || ++first)).map(([o]) => o), dpr = Math.min(2, devicePixelRatio || 1); for (const still of [false, true]) { const Q = L.filter(o => o.still === still); if (!Q.length) continue; const A = Q.map(o => o.asks ? o.asks(now) : [o.ask(now)]), R = paintAll(A.flat(), still, dpr); let i = 0; Q.forEach((o, j) => { const q = R.slice(i, i += A[j].length); if (q[0] && ALL.has(o)) ALL.set(o, true); if (o.shows) o.shows(q, now); else o.show(q[0], now); }); }
+const FIRST = 4, RESTS = 2;
+/** the large picture of a page comes before the small ones that keep still: they are begun when it is there, or after some seconds at the most. What comes back says that it is */
+let lead = 0; export const leads = () => { const mine = lead = performance.now() + 9000; return () => { if (lead === mine) lead = 0; wake(); }; }; export const led = () => performance.now() < lead;
+const turn = (now: number) => { if (now < rest) return; let first = 0, kept = 0; const began = performance.now(), L = [...ALL].filter(([o, was]) => (was || first < FIRST) && !(o.rests && kept >= RESTS) && o.due(now) && (o.rests && ++kept, was || ++first)).map(([o]) => o), dpr = Math.min(2, devicePixelRatio || 1); for (const still of [false, true]) { const Q = L.filter(o => o.still === still); if (!Q.length) continue; const A = Q.map(o => o.asks ? o.asks(now) : [o.ask(now)]), R = paintAll(A.flat(), still, dpr); let i = 0; Q.forEach((o, j) => { const q = R.slice(i, i += A[j].length); if (q[0] && ALL.has(o)) ALL.set(o, true); if (o.shows) o.shows(q, now); else o.show(q[0], now); }); }
   // (a device that takes long over each picture is left as long again to answer the finger on it)
   if (L.length) { busy += (performance.now() - began - busy) * 0.3; rest = busy > 24 ? performance.now() + busy : 0; } };
 /** they all turn with the one clock of the app (engine/pace.ts), as small pictures beside whatever the reader is looking at */
 export const join = (o: One) => { if (!ALL.size) off = run({ part: 'side', awake: () => [...ALL.keys()].some(q => q.awake()), paint: turn }); ALL.set(o, false); wake(); return () => { ALL.delete(o); if (!ALL.size) off(); }; };
-/** something that goes along with them, in step: the ground under a family */
-export const along = (f: (now: number) => void) => { WITH.add(f); return () => { WITH.delete(f); }; };
-/** is there one in view that has not been painted yet? */
-export const unseen = () => { for (const [o, was] of ALL) if (!was && o.awake()) return true; return false; };
 
 export const hash = (a: number, b: number, c = 0) => chance(a + c * 137.31, b + c * 11.7);
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
