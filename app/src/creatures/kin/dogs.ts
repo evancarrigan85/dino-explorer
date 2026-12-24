@@ -9,29 +9,28 @@ const leg = (k: number, at: XY, mid: XY, low: XY, ball: XY, z: [number, number],
 const cm = (k: number, P: P5[]): Body['spine'] => P.map(p => p.map(v => v / k) as P5);
 const ST = 44, DE = 80;
 export const DOG_BODIES: Record<string, Body> = {
-  // 29 cm at the shoulder and 29 from chest to rump: a square. The ribs go down to the elbow, the waist is tucked, the neck is long and arched and held high, the head a narrow wedge
+  // 29 cm at the shoulder and hardly longer: slight and fine. A round, apple-like skull with a clear step down to a short, tapering muzzle; ears as tall as the head is long; ribs deep and narrow, the waist tucked, long thin straight front legs, and a stub of a tail that he carries up
   stuart: { id: 'stuart', make: 'dog', face: 'dog', high: true, trot: [0.03, 0.2], prance: 1, step: 7.0 / ST,
-    spine: cm(ST, [[-12.6, 37.0, 0.22, 0.22, 0.2], [-11.4, 33.4, 0.42, 0.42, 0.4], [-8.7, 30.2, 0.66, 0.66, 0.6], [-4.9, 27.4, 1.15, 1.15, 1.05], [0, 23.6, 4.2, 4.2, 3.4], [5, 24.5, 3.7, 4.3, 2.95], [10, 24.1, 4.4, 6.6, 3.7], [14.4, 23.2, 5.6, 8.2, 4.0], [17.6, 23.2, 5.8, 7.6, 3.6], [20.3, 28.8, 3.9, 4.0, 2.7], [21.7, 33.4, 2.95, 2.95, 2.25], [22.5, 37.4, 2.55, 2.55, 2.1]]), hip: 4, neck: 8,
-    K: 11.8 / ST, pitch: 0.2, box: 2.4, hinge: [0.09, -0.13], lip: 0.47,
-    skull: [[-0.09, 0.1, -0.2, 0.15], [0.03, 0.2, -0.2, 0.21], [0.17, 0.236, -0.17, 0.23], [0.31, 0.226, -0.14, 0.212], [0.43, 0.186, -0.115, 0.172], [0.53, 0.138, -0.11, 0.138], [0.7, 0.118, -0.108, 0.116], [0.86, 0.106, -0.106, 0.104], [0.96, 0.084, -0.1, 0.092], [1.0, 0.02, -0.08, 0.062]],
-    jaw: [[-0.02, -0.12, -0.28, 0.14], [0.14, -0.13, -0.31, 0.16], [0.32, -0.12, -0.27, 0.136], [0.55, -0.1, -0.228, 0.106], [0.78, -0.09, -0.206, 0.088], [0.91, -0.085, -0.182, 0.07]],
-    eye: [0.4, 0.1, 0.158, 0.06], nose: [0.985, 0.062, 0.05], ears: { at: [0.1, 0.21], l: 0.54, w: 0.145, a: 1.62, z: 0.135, out: 0.2, prick: true },
-    look: { brow: 0.3, stern: 0.12, chin: 0.35, jowl: 0.7, cheek: 0.6, lip: 0.018, open: [0.52, 0.56], pad: 0.4, seam: 0.5 },
-    hind: leg(ST, [0, 22.6], [3.2, 15.6], [-4.0, 8.4], [-3.0, 1.35], [2.1, 2.4], [4.5, 2.05, 1.4, 0.7, 0.92], 1.9), fore: leg(ST, [19.4, 19.8], [16.0, 15.0], [17.0, 6.2], [17.6, 1.3], [2.5, 2.2], [2.6, 1.32, 0.94, 0.68, 0.9], 1.8) },
-  // 49 cm at the shoulder and as long: leggy, deep in the chest, no fat on him; a rounded skull, ears that hang, a tail he was born with hardly any of
-  declan: { id: 'declan', make: 'dog', face: 'dog', trot: [0.1, 0.32], step: 15.5 / DE,
-    spine: cm(DE, [[-12.4, 46.4, 1.0, 1.0, 1.0], [-7.4, 44.4, 1.9, 1.9, 1.75], [0, 39.6, 7.0, 7.4, 6.0], [8.4, 40.6, 6.7, 8.0, 5.5], [17, 39.4, 8.2, 11.6, 6.6], [24.4, 38.4, 9.8, 13.2, 7.0], [30.2, 38.4, 10.4, 12.4, 6.2], [35.6, 46.0, 6.8, 7.0, 4.8], [39.0, 52.4, 5.4, 5.4, 4.2], [41.2, 58.2, 4.8, 4.8, 4.1]]), hip: 2, neck: 6,
-    K: 21 / DE, pitch: 0.2, box: 2.3, hinge: [0.09, -0.14], lip: 0.48,
-    skull: [[-0.1, 0.12, -0.2, 0.17], [0.02, 0.235, -0.2, 0.23], [0.16, 0.285, -0.17, 0.25], [0.3, 0.278, -0.14, 0.235], [0.42, 0.22, -0.125, 0.192], [0.5, 0.174, -0.125, 0.162], [0.58, 0.152, -0.126, 0.147], [0.68, 0.14, -0.13, 0.136], [0.84, 0.13, -0.135, 0.126], [0.95, 0.108, -0.125, 0.112], [1.0, 0.03, -0.1, 0.075]],
-    jaw: [[-0.02, -0.12, -0.31, 0.155], [0.14, -0.13, -0.335, 0.175], [0.32, -0.12, -0.3, 0.152], [0.55, -0.11, -0.26, 0.124], [0.78, -0.11, -0.238, 0.106], [0.91, -0.1, -0.21, 0.084]],
-    eye: [0.4, 0.11, 0.17, 0.056], nose: [0.985, 0.075, 0.055], ears: { at: [0.1, 0.17], l: 0.48, w: 0.2, a: -1.45, z: 0.21, out: 0.14, drop: true },
-    look: { brow: 0.24, stern: -0.12, jowl: 0.6, cheek: 0.55, lip: 0.028, open: [0.54, 0.56], pad: 0.6, temple: 0.2, seam: 0.6 }, hair: { l: 0.013, feather: 5.2 / DE },
-    hind: leg(DE, [0, 38.0], [5.6, 26.2], [-6.8, 14.4], [-5.0, 2.3], [3.7, 4.2], [7.8, 3.9, 2.9, 1.5, 1.8], 3.9), fore: leg(DE, [33.4, 33.4], [27.4, 25.4], [28.8, 10.8], [30.0, 2.2], [4.4, 3.9], [4.7, 2.6, 2.0, 1.5, 1.8], 3.7) },
+    spine: cm(ST, [[-5.6, 28.5, 0.56, 0.56, 0.56], [-4.3, 26.5, 0.95, 0.95, 0.9], [0, 23.7, 4.0, 4.1, 3.3], [4.8, 24.8, 3.5, 3.7, 2.8], [9.6, 24.4, 4.2, 6.2, 3.45], [13.6, 23.5, 5.3, 7.7, 3.75], [16.4, 23.6, 5.4, 6.9, 3.35], [18.6, 28.2, 3.7, 3.7, 2.6], [19.6, 31.6, 2.9, 2.9, 2.3], [20.1, 34.6, 2.7, 2.7, 2.25]]), hip: 2, neck: 6,
+    K: 12.6 / ST, pitch: 0.16, box: 2.0, hinge: [0.13, -0.12], lip: 0.58, dog: { cheek: 0.4 },
+    skull: [[-0.1, 0.12, -0.17, 0.13], [0.0, 0.28, -0.19, 0.245], [0.12, 0.375, -0.185, 0.31], [0.25, 0.42, -0.17, 0.33], [0.37, 0.41, -0.155, 0.312], [0.465, 0.345, -0.145, 0.262], [0.55, 0.235, -0.14, 0.196], [0.63, 0.145, -0.138, 0.145], [0.76, 0.092, -0.132, 0.108], [0.92, 0.058, -0.12, 0.082], [1.0, 0.012, -0.09, 0.054]],
+    jaw: [[0.04, -0.1, -0.21, 0.12], [0.18, -0.11, -0.235, 0.155], [0.36, -0.115, -0.232, 0.148], [0.56, -0.1, -0.208, 0.104], [0.78, -0.095, -0.186, 0.078], [0.89, -0.085, -0.162, 0.055]],
+    eye: [0.47, 0.095, 0.2, 0.1], nose: [0.985, -0.004, 0.06], ears: { at: [0.13, 0.27], l: 0.98, w: 0.29, a: 1.72, z: 0.235, out: 0.42, prick: true }, look: { brow: 0, stern: 0, cheek: 0.7, jowl: 0.3, lip: 0.018, low: 0.66, open: [0.5, 0.5], seam: 0.5 }, hair: { l: 0 },
+    hind: leg(ST, [0, 22.6], [3.0, 15.4], [-3.9, 8.3], [-3.0, 1.3], [2.0, 2.3], [4.1, 1.8, 1.2, 0.66, 0.9], 1.8), fore: leg(ST, [18.2, 19.8], [15.4, 15.0], [16.2, 6.1], [16.8, 1.25], [2.4, 2.2], [2.4, 1.2, 0.84, 0.64, 0.88], 1.7) },
+  // 49 cm at the shoulder and as long: leggy and slim, deep in the chest. A gently rounded skull, a clear step at the brow, a square soft muzzle with neat hanging lips; ears set high that hang below the jaw; and a long tail with a full plume, carried up in a curve
+  declan: { id: 'declan', make: 'dog', face: 'dog', trot: [0.1, 0.32], step: 14.6 / DE,
+    spine: cm(DE, [[-27.4, 76.5, 0.55, 0.55, 0.55], [-27.2, 69.5, 0.8, 0.8, 0.8], [-24.6, 62.2, 1.05, 1.05, 1.0], [-19.8, 55.4, 1.35, 1.35, 1.3], [-13.4, 49.4, 1.75, 1.75, 1.6], [-7.2, 45.0, 2.3, 2.3, 2.1], [0, 39.8, 6.8, 7.0, 5.7], [8.4, 41.0, 6.1, 7.0, 5.1], [17, 39.8, 7.7, 10.6, 6.1], [24.4, 38.6, 9.4, 12.6, 6.6], [30.0, 38.6, 10.1, 11.8, 5.9], [34.4, 46.0, 6.7, 6.8, 4.7], [37.0, 52.2, 5.2, 5.2, 4.1], [38.6, 57.4, 4.8, 4.8, 4.1]]), hip: 6, neck: 10,
+    K: 22 / DE, pitch: 0.16, box: 2.05, hinge: [0.11, -0.13], lip: 0.55, dog: { cheek: 0.8, lips: 0.075, ball: 0.145 },
+    skull: [[-0.1, 0.1, -0.18, 0.14], [0.0, 0.225, -0.195, 0.222], [0.12, 0.315, -0.185, 0.258], [0.25, 0.345, -0.165, 0.264], [0.36, 0.33, -0.15, 0.242], [0.46, 0.255, -0.142, 0.2], [0.54, 0.178, -0.142, 0.162], [0.65, 0.125, -0.148, 0.138], [0.8, 0.1, -0.152, 0.13], [0.92, 0.084, -0.146, 0.118], [1.0, 0.035, -0.115, 0.08]],
+    jaw: [[0.0, -0.11, -0.245, 0.14], [0.14, -0.12, -0.268, 0.165], [0.34, -0.12, -0.255, 0.152], [0.55, -0.11, -0.23, 0.116], [0.78, -0.11, -0.214, 0.096], [0.91, -0.1, -0.185, 0.073]],
+    eye: [0.44, 0.105, 0.18, 0.074], nose: [0.985, 0.03, 0.074], ears: { at: [0.12, 0.2], l: 0.6, w: 0.185, a: -1.45, z: 0.225, out: 0.14, drop: true }, look: { brow: 0, stern: 0, cheek: 0.55, jowl: 0.5, lip: 0.024, low: 0.6, open: [0.5, 0.5], seam: 0.6 }, hair: { l: 0, feather: 6.4 / DE, plume: 13.5 / DE, tuft: 4.2 / DE },
+    hind: leg(DE, [0, 38.0], [5.4, 26.2], [-6.6, 14.4], [-5.0, 2.3], [3.6, 4.1], [7.3, 3.5, 2.5, 1.4, 1.75], 3.3), fore: leg(DE, [32.6, 33.4], [27.0, 25.4], [28.2, 10.8], [29.4, 2.2], [4.2, 3.9], [4.4, 2.4, 1.8, 1.4, 1.75], 3.1) },
 };
 const DOG: Partial<Sheet> = { plan: 'quad', head: 'dog', skull: 0.27, body: 0.45, girth: 0.12, neck: 0.24, neckR: 0.07, neckUp: 1.1, tail: 0.12, leg: 0.026, paw: 0.045, bow: 0, mood: 'cheeky' };
 export const DOGS: Sheet[] = [
-  { ...DOG, id: 'stuart', len: ST / 100, hip: 0.52, shoulder: 0.52, ears: 0.3, coat: 'fuzz', fur: 0.0032, sheen: 0.32, tone: '#9a4720', belly: '#b9692f', mark: '#3a1810', face: '#a2502a', eye: '#3a2012', pattern: 'saddle' } as Sheet,
-  { ...DOG, id: 'declan', len: DE / 100, hip: 0.475, shoulder: 0.475, ears: 0.2, coat: 'fuzz', fur: 0.0125, tone: '#c4672a', belly: '#fbf4e8', mark: '#a9521f', face: '#c4672a', eye: '#6e4522', pattern: 'plain', noseC: '#8a5247',
-    // where the orange lies on the white: middle and reach, centimetres, his right side + ; the head's own (over the ears and the eyes, a blaze between) is worked out from the skull
-    pied: ([[3, 46, 3.2, 10.5], [-1, 41, -5, 8.5], [18, 43, -7.5, 9], [26, 47, 5.5, 6.5], [-9.5, 46.5, 0, 6.2]] as number[][]).map(p => p.map(v => v / DE)) as [number, number, number, number][] } as Sheet,
+  // tone: his red; face: the lighter hair under it; belly: the pale hair of his feet and his breast; mark: the soot on his back and his ears; crest1: the bare skin in his ears
+  { ...DOG, id: 'stuart', len: ST / 100, hip: 0.52, shoulder: 0.52, ears: 0.3, coat: 'fuzz', fur: 0, tone: '#ac6437', face: '#c18452', belly: '#dfbf9a', mark: '#4b2c20', eye: '#2c170f', crest1: '#c08d7c', noseC: '#1d1716', pattern: 'plain' } as Sheet,
+  { ...DOG, id: 'declan', len: DE / 100, hip: 0.475, shoulder: 0.475, ears: 0.2, coat: 'fuzz', fur: 0, tone: '#c8692a', belly: '#ebe2d3', mark: '#96451b', face: '#c8692a', eye: '#935c2a', pattern: 'plain', noseC: '#9a6352',
+    // the few marks on the white, centimetres: where, how big, and on which side (+ his right). The first is the long narrow one that slants down his flank just before the thigh (it is on both sides, shorter on his left)
+    pied: ([[7.6, 35.0, 5.2, 0], [3.2, 45.2, 1.05, 1], [12.8, 45.4, 0.8, 1], [19.6, 43.6, 1.2, 1], [24.6, 34.4, 0.7, 1], [9.4, 45.6, 1.3, -1], [17.2, 42.0, 0.8, -1], [25.0, 45.4, 1.1, -1]] as number[][]).map(p => [p[0] / DE, p[1] / DE, p[2] / DE, p[3]]) as [number, number, number, number][] } as Sheet,
 ];

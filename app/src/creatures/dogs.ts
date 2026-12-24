@@ -6,9 +6,11 @@
 import type { DogId } from './walkers';
 import type { Now } from './body/pose';
 import type { Pose } from '../engine/types';
-export type DogDoing = 'stand' | 'trot' | 'sit' | 'sniff' | 'back' | 'plant' | 'point' | 'bow' | 'lean' | 'shake' | 'sneeze' | 'wag' | 'lie' | 'tilt' | 'bark';
+export type DogDoing = 'stand' | 'trot' | 'sit' | 'sniff' | 'back' | 'plant' | 'point' | 'bow' | 'lean' | 'shake' | 'sneeze' | 'wag' | 'lie' | 'tilt' | 'bark' | 'wait' | 'carry' | 'give';
 /** how long each takes, in seconds, its easing in and out counted: the length of `u`, unless the caller says otherwise (`long`). Those it can hold may be as long as you like */
-export const DOG_LONG: Record<DogDoing, number> = { stand: 6, trot: 4, sit: 5, sniff: 3.6, back: 2.2, plant: 5, point: 4.5, bow: 2.6, lean: 5, shake: 1.5, sneeze: 1.5, wag: 3, lie: 7, tilt: 2.8, bark: 0.9 };
+export const DOG_LONG: Record<DogDoing, number> = { stand: 6, trot: 4, sit: 5, sniff: 3.6, back: 2.2, plant: 5, point: 4.5, bow: 2.6, lean: 5, shake: 1.5, sneeze: 1.5, wag: 3, lie: 7, tilt: 2.8, bark: 0.9, wait: 5, carry: 5, give: 4.6 };
+/** where Declan's ball lies when he has put it down (`give`): this far before his hips and to his right, in shares of his length; and how far through that doing (u) he lets go of it */
+export const BALL_AT: [x: number, z: number] = [0.7, 0.02], LETS_GO = 0.36;
 /** metres a second: a stroll beside a child, the trot each was made for, and flat out. (Stuart breaks into his trot at once: he has no stroll) */
 export const DOG_PACE: Record<DogId, { easy: number; trot: number; run: number }> = { stuart: { easy: 0.75, trot: 1.05, run: 2.3 }, declan: { easy: 0.8, trot: 1.55, run: 3.4 } };
 /** metres: how long it is from its hips to its nose, how wide, and how high its shoulder is */
@@ -17,6 +19,8 @@ export const DOG_SIZE: Record<DogId, { front: number; back: number; wide: number
 export interface DogHow { side?: 1 | -1; long?: number; up?: number }
 /** a place on the ground in metres, and which way it faces there (as a Mover counts it: it grows as it turns to its right) */
 export interface DogSpot { x: number; z: number; h: number }
+/** how far open a mouth is that has a ball in it */
+const BITE = 0.42;
 const TAU = Math.PI * 2, cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); }, chop = (i: number) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
 /** up quickly, and down slowly: a thing done once, `s` seconds after it began */
 const pulse = (s: number, rise: number, fall: number) => s <= 0 ? 0 : s < rise ? sm(s / rise) : 1 - sm((s - rise) / fall);
@@ -50,10 +54,16 @@ export function doDog(who: DogId, what: DogDoing, u: number, t: number, base: Pa
   else if (what === 'sneeze') { // a breath in, and in; and out, from the feet up. Stuart's lifts him off the ground; then he looks as if it had been somebody else
     const big = pulse(s - (st ? 0.42 : 0.5), 0.07, 0.4), draw = sm(s / 0.4) * (1 - sm((s - (st ? 0.42 : 0.5)) / 0.06)) * (0.7 + 0.3 * Math.sin(s * 22)), after = st ? pulse(s - 0.95, 0.12, 0.35) : 0; nod(0.42 * draw - 0.75 * big); add({ raise: 0.5 * draw, nod: 0.85 * big, crouch: 0.45 * big, ear: -0.8 * big, tip: 0.3 * after * side, flag: 0.3 * big }); gape(0.18 * draw + 0.7 * pulse(s - (st ? 0.44 : 0.52), 0.05, 0.14)); o.lid = Math.max(base.lid ?? 0, sm(draw * 1.3), big); if (st) { foot(2, 0.05 * Math.sin(Math.PI * cl((s - 0.42) / 0.16))); foot(3, 0.05 * Math.sin(Math.PI * cl((s - 0.42) / 0.16))); } }
   else if (what === 'wag') { const k = hold(s, long, 0.35, 0.4); wag((st ? 0.7 : 1) * k, st ? 3.4 : 2.3); add({ ear: -0.4 * k, nod: st ? 0 : 0.12 * k, raise: st ? 0.2 * k : 0 }); look(0.12 * k * (quiet ? 0 : Math.sin(T * TAU * (st ? 3.4 : 2.3) + 2))); if (!st) pant(k); }
-  else if (what === 'lie') { const into = st ? 0.95 : 1.25, k = Math.min(cl(s / into), cl((long - s) / into)) * stood, on = sm((s - into) / 0.6) * sm((long - into - s) / 0.4); o.lie = Math.max(base.lie ?? 0, sm(k)); look(on * 0.5 * glances(T, 3.1, 8)); lookUp(on); if (!st) pant(on); else add({ ear: 0.2 * on }); }
+  else if (what === 'lie') { const into = st ? 0.95 : 1.25, k = Math.min(cl(s / into), cl((long - s) / into)) * stood, on = sm((s - into) / 0.6) * sm((long - into - s) / 0.4); o.lie = Math.max(base.lie ?? 0, sm(k)); look(on * 0.5 * glances(T, 3.1, 8)); lookUp(on); if (!st) pant(on); else { add({ ear: 0.2 * on }); const doze = sm((s - into - 0.9) / 1.4) * sm((long - into - s) / 0.5); o.lid = Math.max(base.lid ?? 0, doze * (quiet ? 0.5 : 0.5 + 0.1 * Math.sin(T * 0.9))); nod(0.1 * doze); } }   // (an old gentleman in the sun: his eyes go half shut)
   else if (what === 'tilt') { // the head goes over to one side, and then, if that did not help, to the other
     const k = hold(s, long, 0.22, 0.3), over = 1 - 2 * sm((s - long * 0.52) / 0.24); add({ tip: 0.95 * side * over * k, turn: 0.1 * side * over * k, ear: 0.6 * k, raise: 0.2 * k }); lookUp(k); o.gape = (o.gape ?? 0) * (1 - k); }
   else if (what === 'bark') { const b = pulse(s - 0.24, 0.06, 0.3), draw = sm(s / 0.22) * (1 - sm((s - 0.24) / 0.05)); gape(0.85 * pulse(s - 0.22, 0.06, 0.16)); nod(0.3 * b - 0.12 * draw); add({ raise: 0.75 * b, reach: 0.4 * b - 0.25 * draw, crouch: 0.3 * draw - 0.35 * b, puff: 0.6 * draw, ear: 0.4 * draw - 0.5 * b, flag: 0.3 * b }); if (st) for (const i of [2, 3]) foot(i, 0.035 * Math.sin(Math.PI * cl((s - 0.25) / 0.17))); }
+  else if (what === 'wait') { // somebody small holds something out. He knows, and keeps still: ears back, mouth shut, his eyes on the face and not on the hand
+    const k = hold(s, long, 0.5, 0.5); o.gape = (o.gape ?? 0) * (1 - k); add({ ear: -0.6 * k, raise: 0.1 * k, nod: 0.1 * k, crouch: 0.08 * k, flag: (st ? -0.1 : -0.3) * k }); lookUp(k); nod(0.12 * k); wag((st ? 0.3 : 0.2) * k, st ? 3 : 1.6); }
+  else if (what === 'carry') { // his ball, and his head high, so that everybody sees that he has it. (He may do it as he goes)
+    const k = hold(s, long, 0.3, 0.3); o.gape = BITE; o.ball = true; add({ raise: 0.4 * k, ear: 0.15 * k, flag: 0.2 * k }); look(k * 0.35 * glances(T, 2.6, 4)); wag(0.5 * k * stood, 2.3); }
+  else if (what === 'give') { // down goes his nose, he opens his mouth, and the ball lies at your feet. Up again, one look at it, one look at you: well?
+    const go = long * LETS_GO, at = quiet ? long * 0.7 : s, down = sm((at - 0.1) / (go - 0.25)) * (1 - sm((at - go - 0.12) / 0.7)), has = at < go, after = sm((at - go - 0.5) / 0.5) * sm((long - at) / 0.4); o.bow = Math.max(base.bow ?? 0, 0.93 * down * stood); o.ball = has ? true : BALL_AT; o.gape = has ? BITE : Math.max(BITE * (1 - sm((at - go) / 0.5)), 0.3 * after); add({ ear: 0.35 * after, crouch: 0.25 * down, raise: 0.3 * after }); lookUp(after); nod(-0.5 * pulse(at - go - 0.9, 0.2, 0.35)); wag(0.95 * after, 2.6); }
   return o; }
 
 /** where it wants to stand for it. `at` is what it is about: a leg to lean on, a nose to look up at, a smell on the ground, the friend it asks to play; `h` which way that faces, `r` how thick or how wide it is, all in metres. `side`: which side of that it comes to (+ its right) */
@@ -61,6 +71,6 @@ export function dogSpot(who: DogId, what: DogDoing, at: DogSpot & { r?: number }
   if (what === 'lean') return put(-D.front * 0.42, side * (r + D.wide * 0.62), at.h);   // (alongside, its shoulder against the leg: lean with `side: -side`)
   if (what === 'plant') return put(r + D.front + 0.3, side * 0.06, at.h + Math.PI);
   if (what === 'point') return put(r + D.front + 1.5, side * 0.7, at.h + Math.PI + side * Math.atan2(0.7, r + D.front + 1.5));
-  if (what === 'bow' || what === 'bark' || what === 'tilt') return put(r + D.front + 0.45, side * 0.15, at.h + Math.PI);
+  if (what === 'bow' || what === 'bark' || what === 'tilt' || what === 'wait' || what === 'give') return put(r + D.front + 0.45, side * 0.15, at.h + Math.PI);
   if (what === 'sniff') return { x: at.x - Math.cos(at.h) * (r + D.front * 0.94), z: at.z - Math.sin(at.h) * (r + D.front * 0.94), h: at.h };   // (its nose is on the place itself, coming the way `h` points)
   return { x: at.x, z: at.z, h: at.h }; }
