@@ -304,8 +304,8 @@ const inStep = (cut: Cut, phase: number, gait: number, t: number, seed: number, 
       const dy = H * (head * (0.05 * slow * (1 - gait) + 0.045 * slower + 0.022 * walk * gait) + tail * (0.075 * Math.sin(t * 0.8 + seed - u * 5) + 0.03 * Math.sin(phase * 6.2832 - u * 4) * gait)), chest = Math.max(0, 1 - Math.abs(u - 0.36) / 0.18), s = 1 + 0.012 * breath * chest, mid = cut.y0 + H * 0.35;
       c.drawImage(from[k], x, 0, sw + 1, cut.h, x, dy + mid - mid * s, sw + 1, cut.h * s); } }); return P; };
 // Make ready the outlines of a scene's animals that stand (the others are drawn in code). The answer is how many are ready.
-export function loadCuts(cast: { sil?: string | null; plan?: string; tone?: string; zone: string; look?: Look }[]): Promise<number> {
-  return Promise.all(cast.map((c, i) => { const key = c.sil, plan = planOf(c); if (!key || !stands(plan)) return Promise.resolve(false); if (CUTS.has(key)) return Promise.resolve(true);
+export function loadCuts(cast: { name?: string; sil?: string | null; plan?: string; tone?: string; zone: string; look?: Look }[]): Promise<number> {   // (one that is drawn in code needs none, and is ready)
+  return Promise.all(cast.map((c, i) => { const key = c.sil, plan = planOf(c); if (!key || !stands(plan)) return Promise.resolve(false); if (CUTS.has(key) || drawnAs(c.name || '')) return Promise.resolve(true);
     return new Promise<boolean>(res => { const img = new Image(); img.onload = () => { const cut = makeCut(img, c.tone || plan.tone, i * 13 + 3, c.look); if (cut) CUTS.set(key, cut); res(!!cut); }; img.onerror = () => res(false); img.src = key; }); })).then(a => a.filter(Boolean).length);
 }
 // How a cut-out lies on the screen: `k`, screen pixels to one of the outline's own; `xs`, its scale across, below 0 when turned over

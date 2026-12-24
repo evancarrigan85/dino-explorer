@@ -12,20 +12,14 @@ import type { Home } from './GlobeLife';
 import { Creature, sheetOf, room, usePassing } from './creatures/Creature';
 import { Meeting } from './creatures/Meeting';
 import { pace } from './creatures';
-import { readerCm } from './GlobeBeside';
+import { GoHome } from './kin';
+import { readerCm } from './reader';
 
 interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
 interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown }
 export interface Family { id: string; name: string; short: string; line: string; land: string; kin?: string; tall?: boolean; members: Member[] }
 export const FAMILIES = familiesJson as unknown as Family[];
-/** the family an animal is drawn in, if it is */
-export const familyOf = (id: string | null | undefined) => id ? FAMILIES.find(f => f.members.some(m => m.id === id)) : undefined;
-export const familyHref = (id: string) => { const f = familyOf(id); return f ? '#/family/' + f.id + '/' + id : ''; };
 const years = (x: number) => (Math.round(x * 1000) * 1000).toLocaleString('en'), ago = ([a, b]: [number, number]) => a === 0 ? 'Alive today' : a < 1 ? years(a) + (b === 0 ? ' years ago to today' : ' to ' + years(b) + ' years ago') : b < 0.2 ? a + ' million to ' + years(b) + ' years ago' : a === b ? 'About ' + a + ' million years ago' : a + ' to ' + b + ' million years ago';
-
-/** one tap from an animal's card to the scene it lives in (Evan, 23 Dec 2026: “with one more button press from that card view of the animal, go to the scene that it lives in”) */
-export const homeHref = (h: Home) => '#/diorama/' + h.id + '/at/' + h.t + '?who=' + encodeURIComponent(h.who);
-export const GoHome = ({ h, kin, folk }: { h: Home; kin?: string; folk?: boolean }) => <a className={'fam-home' + (kin ? ' kin' : '')} data-home={h.id} href={homeHref(h)}>{kin ? <span><small>No scene of {folk ? 'their' : 'its'} own yet.</small>Visit {folk ? 'their relatives, ' + (/’s /.test(kin) ? '' : 'the ') : 'its relative '}{kin} <i aria-hidden="true">→</i></span> : <span><small>{h.name}</small>Go to {folk ? 'their' : 'its'} scene <i aria-hidden="true">→</i></span>}</a>;
 
 /** Who it is, under its name (Evan, 24 Dec 2026: “every animal has a personality, behaviors, loops, and a purpose”; “they have to have character … but they also have to be based in science”).
  *  In two voices. First the storyteller's, all of it imagined and marked so: two words that pull against each other, what it wants, and the one habit nobody else has. Then the plain voice of a

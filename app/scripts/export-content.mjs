@@ -10,6 +10,8 @@ import { loadBriefs, checkBrief } from '../../tools/briefs.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const SRC = path.join(ROOT, 'tools', 'source'), OUT = path.join(ROOT, 'app', 'src', 'content'), PUB = path.join(ROOT, 'app', 'public');
+// a big list, one file to each: the app fetches the one it needs (app/src/atlas.ts), and the last build's leftovers go
+const onePerFile = (dir, list) => { const D = path.join(OUT, dir); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D, { recursive: true }); for (const x of list) fs.writeFileSync(path.join(D, x.id + '.json'), JSON.stringify(x)); };
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(path.join(PUB, 'sil'), { recursive: true });
 
 const SITE_SCENES = allSites();   // (the old page's site scenes, and the places drawn only in code: content/places/, tools/places.mjs)
@@ -112,7 +114,7 @@ const sites = SITE_SCENES.map(s => {
   if (finds) { const bad = Object.keys(finds.cast).filter(n => !s.cast.some(c => c.name === n)); if (bad.length) { console.error('PROBLEMS: sitefinds/' + s.id + ' names animals not in the scene: ' + bad.join(', ')); process.exit(1); } }
   return { ...s, story: storyOf(s), dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), side: sideView(s.id), stand: standIn(s.id), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
 });
-fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
+fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1)); onePerFile('site', sites);
 
 // The globe home: this atlas's own map engine (tools/source/engine.js — plates, seas, relief, ice, rivers: everything in
 // "How this map is made", benchmark-tested), moved in whole as one cached script with the data it draws from, in the same
@@ -121,8 +123,22 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   const rd = f => fs.readFileSync(path.join(SRC, f), 'utf8').trim(), cr = rd('creatures.js');
   const parts = ['d3-geo-bundle.min.js', 'plates-data.js', 'shelf-data.js', 'relief-data.js', 'landcover-data.js', 'seas-data.js', 'seas-fossil-data.js', 'dem-index.js', 'fossils-index.js', 'data_climate.js', 'rocks-data.js',
     'rivers-data.js', 'regions-data.js', 'greensahara-data.js', 'icevegetation-data.js', 'wetlands-data.js', 'lakes-past-data.js', 'quaternary-data.js', 'shelf-rivers-data.js', 'geoid-data.js', 'hill-index.js', 'coast-index.js'].map(rd);
+  // (SMOOTH, 24 Dec 2026: the engine unpacks its plates, ice, shores and rivers as it starts, a fifth of a second in one go on a laptop and most of a second on a slow phone, all of it
+  // a stop. For the app it is made to breathe: the same words in the same order, but its unpacking gives the page back every few milliseconds, and WorldMapReady says when it is done.
+  // Each change is held to the one place it is meant for: if the engine's own text moves, the export stops here instead of shipping a different engine.)
+  let eng = rd('engine.js'); const swap = (from, to, n = 1) => { const k = eng.split(from).length - 1; if (k !== n) { console.error('PROBLEMS: the engine has ' + k + ' of “' + from.slice(0, 60) + '”, not ' + n + ': see the breathing engine in export-content.mjs'); process.exit(1); } eng = eng.split(from).join(to); }, REST = 'if (performance.now() > __due) await __rest(); ';
+  swap('const WorldMap = (() => {', 'window.WorldMapReady = (async () => {\n  let __due = performance.now() + 5; const __rest = () => new Promise(ok => { const m = new MessageChannel(); m.port1.onmessage = () => { m.port1.close(); __due = performance.now() + 5; ok(); }; m.port2.postMessage(0); });');
+  swap('  (function decode(P) {', '  await (async function decode(P) {'); swap('    for (let p = 0; p < np; p++) {\n      const f = u(), hi', '    for (let p = 0; p < np; p++) { ' + REST + '\n      const f = u(), hi');
+  swap('const unpackLevels = d => {', 'const unpackLevels = async d => {'); swap('? [] : unpackLevels(', '? [] : await unpackLevels(', 4); swap('      for (let p = 0; p < np; p++) {\n        const nr = u(), rings = [];', '      for (let p = 0; p < np; p++) { ' + REST + '\n        const nr = u(), rings = [];');
+  swap('  const RIVERS = (() => {', '  const RIVERS = await (async () => {'); swap('    for (let i = 0; i < nl; i++) { const r = u(); byRank', '    for (let i = 0; i < nl; i++) { ' + REST + 'const r = u(); byRank'); swap('const rings = () => { const out = [], nk', 'const rings = async () => { const out = [], nk');
+  swap('for (let i = 0; i < nk; i++) { const ring = pts();', 'for (let i = 0; i < nk; i++) { ' + REST + 'const ring = pts();'); swap('const lakes = rings(), playas = rings(), marsh = rings();', 'const lakes = await rings(), playas = await rings(), marsh = await rings();');
+  swap('  const SHELF_RV = (() => {', '  const SHELF_RV = await (async () => {'); swap('    for (let i = 0; i < np; i++) { const n = u(), p = []; let x = 0, y = 0, q = 0;', '    for (let i = 0; i < np; i++) { ' + REST + 'const n = u(), p = []; let x = 0, y = 0, q = 0;'); swap('  const IV = (() => {', '  ' + REST + '\n  const IV = (() => {');
+  swap("pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(buf => {\n      const b = new Uint8Array(buf), n = P.n, S = P.stages;", "pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(async buf => { await __rest();\n      const b = new Uint8Array(buf), n = P.n, S = P.stages;");
+  swap('      const val = new Uint8Array(n * S); for (let i = 0; i < n * S; i++) val', '      ' + REST + 'const val = new Uint8Array(n * S); for (let i = 0; i < n * S; i++) val'); swap('      const cell = new Int32Array(GW * GH).fill(-1); let first = 0;', '      ' + REST + 'const cell = new Int32Array(GW * GH).fill(-1); let first = 0;');
+  swap("fos, st: 'ready' });\n      seaBase();", "fos }); await __rest(); seaBase(); SEA.st = 'ready';");
+  if (!eng.endsWith('  return api;\n})();')) { console.error('PROBLEMS: the engine no longer ends with its api: see the breathing engine in export-content.mjs'); process.exit(1); } eng += '\nwindow.WorldMapReady.then(W => { window.WorldMap = W; });\n';
   const bundle = '/* GENERATED by app/scripts/export-content.mjs from tools/source — do not edit. The atlas map engine (WorldMap) and its data. */\n' +
-    parts.join('\n;\n') + '\n;\n' + cr.slice(cr.indexOf('// ===='), cr.indexOf('if (typeof module')).trim() + '\n;\n' + rd('engine.js') + '\nwindow.WorldMap = WorldMap;\n';
+    parts.join('\n;\n') + '\n;\n' + cr.slice(cr.indexOf('// ===='), cr.indexOf('if (typeof module')).trim() + '\n;\n' + eng;
   fs.mkdirSync(path.join(PUB, 'engine'), { recursive: true }); fs.writeFileSync(path.join(PUB, 'engine', 'worldmap.js'), bundle);
   fs.mkdirSync(path.join(PUB, 'tiles'), { recursive: true });
   for (const d of ['dem', 'coast', 'relief', 'fossils', 'sil', 'inside']) { const l = path.join(PUB, 'tiles', d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(ROOT, 'tiles', d), l, 'dir'); }
@@ -492,7 +508,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   }
   if (bad.length) { console.error('PROBLEMS: dioramas: ' + bad.join('; ')); process.exit(1); }
   list.sort((a, b) => SITE_SCENES.findIndex(s => s.id === a.site) - SITE_SCENES.findIndex(s => s.id === b.site));   // (in the places' own order)
-  fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); const ds = JSON.stringify(list); fs.writeFileSync(path.join(PUB, 'data', 'dioramas.json'), ds);
+  fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); const ds = JSON.stringify(list); fs.writeFileSync(path.join(PUB, 'data', 'dioramas.json'), ds);   // (all of them, for the checks; the app fetches one at a time, below)
+  onePerFile('diorama', list);
   console.log('content: dioramas, ' + list.length + ' (' + list.map(d => d.id + ': ' + d.ground.length + ' parts of the ground, ' + d.cast.length + ' animals').join('; ') + '; ' + Math.round(ds.length / 1024) + ' KB)');
 }
 
@@ -514,6 +531,14 @@ const events = fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(f => f.endsWi
 }).filter(Boolean).sort((a, b) => b.t - a.t) : [];
 fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
 console.log('content: ' + events.length + ' painted events');
+// The short list (docs/SMOOTH.md: bring only what this page needs): what every screen has to know of the places, the paintings and the families to name them and lead to them, and no more. The rest of each comes when it is
+// opened (app/src/atlas.ts). `body`: the sheet an animal of a place is drawn from (creatures/cast.ts), `own` when it is one of the first sheets (creatures/sheets.ts), so a row of names need not bring the animals.
+{ const src = f => fs.readFileSync(path.join(ROOT, 'app', 'src', 'creatures', f + '.ts'), 'utf8'), idsOf = t => new Set([...t.matchAll(/\bid: '([^']+)'/g)].map(m => m[1])), own = idsOf(src('sheets')), cast = src('cast'), at = cast.indexOf('export const DRAWN'), ids = new Set([...own, ...idsOf(cast.slice(0, at)), ...fs.readdirSync(path.join(ROOT, 'app', 'src', 'creatures', 'kin')).flatMap(f => [...idsOf(src('kin/' + f.replace('.ts', '')))])]);
+  const drawn = Object.fromEntries([...cast.slice(at).matchAll(/(?:'((?:[^'\\]|\\.)+)'|\b([A-Za-z]+)): '([a-z0-9-]+)'/g)].map(m => [(m[1] || m[2]).replace(/\\/g, ''), m[3]]).filter(([, id]) => ids.has(id))); if (Object.keys(drawn).length < 100) { console.error('PROBLEMS: who is drawn in code could not be read from app/src/creatures/cast.ts'); process.exit(1); }
+  const fams = JSON.parse(fs.readFileSync(path.join(OUT, 'families.json'), 'utf8')), dio = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'dioramas.json'), 'utf8'));
+  const short = { sites: sites.map(s => ({ id: s.id, name: s.name, where: s.where, at: s.at, t: s.t, when: s.when, blurb: s.blurb, dio: s.dio, side: s.side, stand: s.stand, land: (dio.find(d => d.id === s.id) || {}).land, painting: s.painting ? { f: s.painting.f } : null, story: s.story && { from: s.story.from, to: s.story.to, short: s.story.short }, cast: s.cast.map(c => ({ name: c.name, body: drawn[c.name], own: own.has(drawn[c.name]) || undefined })) })),
+    events: events.map(e => ({ id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], f: e.f, at: e.at, place: e.place })), families: fams.map(f => ({ id: f.id, name: f.name, short: f.short, land: f.land, tall: f.tall, members: f.members.map(m => ({ id: m.id, name: m.name, t: m.t, land: m.land })) })) };
+  const out = JSON.stringify(short); fs.writeFileSync(path.join(OUT, 'index.json'), out); console.log('content: the short list, ' + Math.round(out.length / 1024) + ' KB'); }
 if (gated.length) console.log('art review: left out (not reviewed, failed or rejected): ' + gated.join(', '));
 // the review page: every picture, its review and sign-off
 fs.writeFileSync(path.join(OUT, 'art.json'), JSON.stringify(Object.entries(REG).map(([id, a]) => ({ id, kind: a.kind, title: a.title, file: a.file, t: a.t, version: a.version,

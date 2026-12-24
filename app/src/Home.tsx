@@ -6,53 +6,15 @@
 // a site's pin rides its plate. Choosing one turns the clock and the globe to it; “Step into it” zooms the live globe in
 // and the site's painting takes over.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import sitesJson from './content/sites.json';
 import eventsJson from './content/events.json';
-import periodsJson from './content/periods.json';
-import globeJson from './content/globe.json';
-import type { Site } from './types';
+import { SITES } from './atlas';
+import { cardOf, thumbOf } from './pictures';
+import { canvases, engine, GLOBE, loadEngine, MAX_T, PERIODS, periodAt, reduceMotion, sOf, startEngine, timeWords, tOf, type Spark } from './earth';
 import { when as whenWords, type PaintedEvent } from './EventsView';
 import { Plate } from './Plate';
 import { authors } from './cite';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Engine = any;
-const SITES = sitesJson as unknown as Site[], EVENTS = eventsJson as unknown as PaintedEvent[];
-interface Spark { lat: number; lon: number; from: number; to: number; kind: 'volcano' | 'impact'; r: number; name: string; note: string; ev: string; papers: { key: string; a: string; b?: string; n: number; y: number; t: string; d: string }[] }
-const GLOBE = globeJson as unknown as { labels: [string, number, number, number, number, number][]; oceans: [string, [number, number], [number, number], number, number, number, number][];
-  superocean: [string, number, number][]; sparks: Spark[] };
-const PERIODS = periodsJson as { id: string; name: string; start: number; end: number; color: string }[];
-const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// the engine is one classic script; it is loaded once, and draws into canvases that live as long as the page
-const engine = (): Engine | null => (window as unknown as { WorldMap?: Engine }).WorldMap || null;
-let loading: Promise<Engine> | null = null, started = false, canvases: { map: HTMLCanvasElement; fx: HTMLCanvasElement } | null = null;
-export function loadEngine(): Promise<Engine> {
-  if (engine()) return Promise.resolve(engine());
-  return loading ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'engine/worldmap.js'; s.onload = () => ok(engine()); s.onerror = no; document.head.appendChild(s); });
-}
-
-// the engine's canvases and words, set up once; the living globe (Globe3D.tsx) starts it too without showing its canvases
-export function startEngine(W: Engine) {
-  if (!canvases) { canvases = { map: document.createElement('canvas'), fx: document.createElement('canvas') }; canvases.map.className = 'gh-map'; canvases.fx.className = 'gh-fx'; }
-  if (started) return;
-  W.init(canvases.map, canvases.fx); W.setMode('globe'); started = true;
-  // the globe's own words and marks, as the atlas draws them: continents and oceans of each time, and every eruption and impact, named
-  W.setLayers({
-    labels: GLOBE.labels.map(([text, lat, lon, from, to, size]) => ({ text, from, to, size, at: W.attach(lat, lon, from) })),
-    oceans: GLOBE.oceans.map(([text, a, b, from, to, min, k]) => ({ text, from, to, min, k, a: W.attach(a[0], a[1], from), b: W.attach(b[0], b[1], from) })),
-    superocean: GLOBE.superocean,
-    sparks: GLOBE.sparks.map(s => ({ at: W.attach(s.lat, s.lon, (s.from + s.to) / 2), from: s.from, to: s.to, kind: s.kind, r: s.r, name: s.name, note: s.note, ev: s.ev })),
-  });
-  (window as unknown as { __globe?: unknown }).__globe = { labels: GLOBE.labels.length, oceans: GLOBE.oceans.length, sparks: GLOBE.sparks.length };   // for app/scripts/check.cjs
-}
-
-// the timeline: today to 1,800 million years ago (before that no published model says where the land was), deep time squeezed
-export const MAX_T = 1800;
-const K = 2.4, tOf = (s: number) => MAX_T * Math.pow(Math.min(1, Math.max(0, s)), K), sOf = (t: number) => Math.pow(Math.min(MAX_T, Math.max(0, t)) / MAX_T, 1 / K);
-export const timeWords = (t: number) => t <= 0.00001 ? 'Today' : t < 0.0117 ? `${Math.round(t * 1e6).toLocaleString('en')} years ago`
-  : t < 1 ? `${Math.round(t * 1000).toLocaleString('en')} thousand years ago` : `${t < 10 ? +t.toFixed(1) : Math.round(t).toLocaleString('en')} million years ago`;
-export const periodAt = (t: number) => PERIODS.find(p => t <= p.start && t >= p.end) || null;
+const EVENTS = eventsJson as unknown as PaintedEvent[];
 
 /** a moment the app can open: a site scene (with its place) or a painted event */
 interface Moment { id: string; kind: 'site' | PaintedEvent['kind']; t: number; title: string; text: string; img: string; href: string; at?: [number, number]; span?: number }
@@ -146,7 +108,7 @@ export function Home() {
 
     {sel && <aside className={'gh-card k-' + sel.kind} aria-label={sel.title}>
       <button className="x" onClick={() => setSel(null)} aria-label="Close">✕</button>
-      {sel.img && (sel.kind === 'site' ? <img src={sel.img} alt="" /> : <button className="gh-pic" onClick={() => setPlate(EVENTS.find(x => x.id === sel.id) || null)} aria-label={'See the painting: ' + sel.title}><img src={sel.img} alt="" /></button>)}
+      {sel.img && (sel.kind === 'site' ? <img src={cardOf(sel.img)} alt="" decoding="async" /> : <button className="gh-pic" onClick={() => setPlate(EVENTS.find(x => x.id === sel.id) || null)} aria-label={'See the painting: ' + sel.title}><img src={cardOf(sel.img)} alt="" decoding="async" /></button>)}
       <div>
         <span className="gh-kind">{KIND_WORDS[sel.kind]}</span>
         <h2>{sel.title}</h2>
@@ -181,7 +143,7 @@ export function Home() {
           onChange={e => { cancelAnimationFrame(tween.current); const W = engine(); if (W) W.interact(); setT(tOf(+e.target.value / 1000)); }} />
         <div className="gh-moments">{MOMENTS.map(m => <button key={m.id} className={'gh-moment k-' + m.kind + (sel && sel.id === m.id ? ' on' : '')}
           style={{ left: sOf(m.t) * 100 + '%', top: (nRows - 1 - (rows.get(m.id) || 0)) * 36 }} onClick={() => go(m)} aria-label={m.title + ', ' + whenWords(m.t)} title={m.title}>
-          {m.img ? <img src={m.img} alt="" /> : null}</button>)}</div>
+          {m.img ? <img src={thumbOf(m.img)} alt="" decoding="async" /> : null}</button>)}</div>
       </div>
       <div className="gh-scale" aria-hidden="true">{[0, 1, 10, 66, 252, 541, 1000, 1800].map(x => <span key={x} className={x === 1 ? 'minor' : undefined} style={{ left: sOf(x) * 100 + '%' }}>{x === 0 ? 'Today' : x.toLocaleString('en')}</span>)}<em>million years ago</em></div>
     </section>
