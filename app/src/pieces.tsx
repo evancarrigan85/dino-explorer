@@ -18,5 +18,6 @@ const Lost = () => <main className="dio"><p className="dio-wait">This page did n
 /** a part of the app as a piece of its own: `want()` fetches it, `here()` says whether it has come, and drawn before it has, it shows `wait` */
 export function piece<P extends object>(f: () => Promise<ComponentType<P>>, wait: ReactNode, lost: ReactNode = <Lost />) { let got: ComponentType<P> | null = null, asked: Promise<void> | null = null;
   const want = () => asked ||= bring(f).then(c => { got = c; }, e => { asked = null; throw e; });
-  const Piece = (p: P) => { const [, again] = useState(0), [bad, setBad] = useState(false), C = got; useEffect(() => { if (got) return; let on = true; want().then(() => { if (on) again(n => n + 1); }, () => { if (on) setBad(true); }); return () => { on = false; }; }, []); return C ? <C {...p} /> : bad ? lost : wait; };
+  // (`C`, what this drawing of it had: the piece may come between the drawing and the effect after it, and then it must be drawn again)
+  const Piece = (p: P) => { const [, again] = useState(0), [bad, setBad] = useState(false), C = got; useEffect(() => { if (C) return; let on = true; want().then(() => { if (on) again(n => n + 1); }, () => { if (on) setBad(true); }); return () => { on = false; }; }, []); return C ? <C {...p} /> : bad ? lost : wait; };
   return Object.assign(Piece, { want, here: () => !!got }); }

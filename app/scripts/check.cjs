@@ -3468,7 +3468,7 @@ srv.listen(0, '127.0.0.1', async () => {
 
   // SMOOTH (docs/SMOOTH.md; Evan, 24 Dec 2026: “Needs to run smoothly in browser it's so slow”). Counts, never milliseconds, so that a busy machine cannot make it lie: which files each screen brings and how big they are, what a
   // frame asks of the browser once a picture is there, and what happens while a piece is on its way or will not come. How long things take is measured by hand: scripts/smooth.mjs.
-  // `smooth`: how the app arrives; `smooth-frames`: what each screen brings with it and what its frames ask for.
+  // `smooth`: how the app arrives; `smooth-frames` (the globe) and `smooth-scenes` (a scene, a place, a family): what each brings with it and what its frames ask for.
   const smooth = async part => { const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), P = JSON.parse(html.match(/window\.__pieces=(\{.*?\});var S=/)[1]), S = JSON.parse(html.match(/;var S=(\{.*?\});/)[1]), kb = f => fs.statSync(path.join(ROOT, f)).size / 1000, lib = f => /\/(three|react)-/.test(f);
     const main = './' + html.match(/<script[^>]+src="\.\/(assets\/[^"]+)"/)[1], thin = fs.readFileSync(path.join(ROOT, main), 'utf8').split('\n').length < 60, room = thin ? 1 : 2.2;   // (a build with its names kept, for reading a profile, is about twice the size)
     if (part === 'comes') {
@@ -3491,7 +3491,7 @@ srv.listen(0, '127.0.0.1', async () => {
     // (what a stretch of frames asked for, once the picture has been there a while: `tick`, how many times any loop of the page ran; `flat`, the middle one's canvas 2D calls among the frames that drew)
     const frames = async (p, ms) => { await p.evaluate(() => { const C = window.__calls; C.ticks = []; C.all = {}; C.now = null; C.on = true; }); await p.waitForTimeout(ms); return p.evaluate(() => { const C = window.__calls; C.on = false; const drew = C.ticks.filter(k => k.flat || k.solid), mid = k => drew.map(t => t[k]).sort((a, b) => a - b)[drew.length >> 1] || 0; return { tick: C.ticks.length, drew: drew.length, flat: mid('flat'), solid: mid('solid'), read: ['readPixels', 'getImageData', 'getError', 'finish'].reduce((n, k) => n + (C.all[k] || 0), 0), all: C.all }; }); };
     const SHOWN = [['globe', '', () => window.__globe3d && window.__globe3d.ready() && !!document.querySelector('.g3-lede')], ['scene', '#/diorama/hellcreek/at/67', () => window.__diorama && document.querySelector('.dio canvas')], ['stand', '#/diorama/hellcreek/at/67/stand', () => window.__diorama && document.querySelector('.dio canvas') && !document.querySelector('.dio-wait')], ['family', '#/family/tyrannosaurs/tyrannosaurus-rex', () => document.querySelector('.fam canvas')]];
-    if (part === 'frames') for (const [k, hash, there] of SHOWN) { const { ctx, p, asked } = await go(hash, { frugal: true }); const came = await p.waitForFunction(there, null, { timeout: 180000 }).then(() => true, () => false); await p.waitForTimeout(9000);
+    if (part === 'frames' || part === 'scenes') for (const [k, hash, there] of SHOWN.filter(([k]) => (k === 'globe') === (part === 'frames'))) { const { ctx, p, asked } = await go(hash, { frugal: true }); const came = await p.waitForFunction(there, null, { timeout: 180000 }).then(() => true, () => false); await p.waitForTimeout(6000);
       const js = [...new Set(asked.filter(u => /\.js$/.test(u)))], mine = new Set([main, ...P[k]]), stray = js.filter(u => !mine.has(u) && /\/(Globe3D|three|Diorama|draw|Living|Walk|FamilyView|EventsView|Home|SiteView|World|Guide)-/.test(u)), places = js.filter(u => Object.values(S).some(s => s[1] === u));
       ok(k + ': it comes, and brings no piece that belongs only to another screen, nor any place but its own', came && !stray.length && places.length === (k === 'scene' || k === 'stand' ? 1 : 0), JSON.stringify({ came, stray, places }));
       const f = await frames(p, 4000); ok(k + ': no frame reads anything back from the chip or a canvas, or waits for them', came && f.read === 0, JSON.stringify(f));
@@ -3509,6 +3509,7 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('smooth, ' + part + ': no page error', !errs.length, JSON.stringify(errs.slice(0, 3))); };
   if (run('smooth')) await smooth('comes');
   if (run('smooth-frames')) await smooth('frames');
+  if (run('smooth-scenes')) await smooth('scenes');
 
   lap(null); await b.close(); srv.close();
   console.log((ONLY ? 'only ' + ONLY.join(', ') + ': ' : '') + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
