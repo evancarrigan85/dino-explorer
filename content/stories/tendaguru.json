@@ -23,7 +23,7 @@
    "refs": [
     "hubner2021"
    ],
-   "why": "More than a hundred lay together, in four thin layers. The newest study says whole herds were caught when the tide rose fast with the wind behind it."
+   "why": "More than a hundred lay together, in three or four layers. The newest study thinks whole herds were caught here, perhaps when the wind pushed a high tide higher."
   },
   {
    "name": "Kentrosaurus",
@@ -47,7 +47,7 @@
   },
   {
    "name": "Frogs",
-   "did": "Are the oldest frogs known from Africa",
+   "did": "Are the oldest frogs known from mainland Africa",
    "status": "documented",
    "refs": [
     "lemierre2026"
@@ -165,7 +165,7 @@
     "con",
     "gir",
     "likely",
-    "Worked out from its great height, and from how much goodness conifer and ginkgo leaves hold."
+    "Worked out from its great height, and from how much goodness ginkgo leaves and some conifers hold."
    ],
    [
     "low",
@@ -249,7 +249,7 @@
     "dys",
     "big",
     "likely",
-    "Worked out from size. Teeth of big meat-eaters lay in the same rock as the herds."
+    "Worked out from size. Teeth of meat-eaters lay in the same rock as the herds, but the papers we read do not say how big their owners were."
    ],
    [
     "ken",
@@ -258,7 +258,7 @@
     "Worked out from size. The spikes would have made it a hard meal."
    ]
   ],
-  "unknown": "Nobody knows who ate a grown Giraffatitan. Perhaps nobody did until it died. Fish lived near here too, but we could not find out which ones belong in this layer, so none are shown."
+  "unknown": "Nobody knows who ate a grown Giraffatitan. Perhaps nobody did until it died. Fish lived near here too. We have not been able to read enough about the ones from this layer to draw any."
  },
  "say": "On this shore the wind probably turned round each day, and blew in from the sea. Now and then it may have pushed a high tide higher, so the channels filled fast. Herds and giants came here. Some never left. The mud kept their bones for 150 million years, until people from this land dug them out.",
  "rests": [
@@ -271,7 +271,7 @@
  ],
  "tie": {
   "say": "Next time you see a museum skeleton, ask who dug it up. Then ask who carried it.",
-  "how": "Boheti bin Amrani was the chief overseer here. In 1909 he began to uncover the great skeleton of Giraffatitan. Issa bin Salim, Salim Tombali and Mohammadi Keranje led other digs. Germany ruled this land by force, and the pay was small. People carried the bones to the sea on foot, a four-day walk. The bones are still in Berlin.",
+  "how": "Boheti bin Amrani was the chief overseer here. In 1909 he began to uncover the great skeleton of Giraffatitan. Issa bin Salim, Salim Tombali and Mohammadi Keranje led other digs. Germany ruled this land by force, and the pay was small. People carried the bones to the sea on foot, a four-day walk. The great skeleton is still in Berlin.",
   "status": "documented",
   "refs": [
    "stoecker2024",

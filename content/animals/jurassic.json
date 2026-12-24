@@ -1026,7 +1026,7 @@
   "name": "Dicraeosaurus",
   "emoji": "🦕",
   "diet": "herb",
-  "size": "About 12–14 m",
+  "size": "About 10–13 m",
   "habitat": "Coastal plains",
   "lived": "~155–150 MYA",
   "t": [155,150],
@@ -1045,7 +1045,7 @@
   "t": [155,150],
   "g": "dino",
   "c": "Dinosaurs › Theropods › Ceratosaurs & abelisaurs",
-  "fact": "“Light lizard”: a long, slender theropod from Tendaguru, known from almost everything except its skull. Its tiny arms and long legs suggest a fast runner.",
+  "fact": "“Light lizard”: a long, slender theropod from Tendaguru, known from almost everything except its skull. Its long legs suggest a fast runner.",
   "sites": [[-9.73,39.23,"Tendaguru, Tanzania"]]
 },
 {

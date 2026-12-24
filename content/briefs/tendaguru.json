@@ -3,17 +3,18 @@
  "site": "tendaguru",
  "title": "The shore the wind built",
  "current_as_of": "2026-12-24",
- "summary": "One layer of the rocks at Tendaguru in Tanzania, the Middle Dinosaur Member, laid down about 150 million years ago. Eight papers were read whole or nearly so (hubner2021, heinrich1999, lemierre2026, schwarz2023, schwarzwings2012, stoecker2024, souza2023, mallison2014). The rest were read as abstracts, records or short extracts. Only animals reported from this layer are drawn. Janenschia is known here only from the layer above, so it is left out. Tornieria and the fish are left out because nothing we could read places a sure one in this layer.",
+ "summary": "One layer of the rocks at Tendaguru in Tanzania, the Middle Dinosaur Member, laid down about 150 million years ago. Eight papers were read whole or nearly so (hubner2021, heinrich1999, lemierre2026, schwarz2023, schwarzwings2012, stoecker2024, souza2023, mallison2014). The rest were read as abstracts, records or short extracts. Only animals reported from this layer are drawn. Janenschia is known here only from the layer above, so it is left out. Tornieria is left out because heinrich1999 lists it here under an older name, Barosaurus africanus, and we could not check which bones still count. Fish are left out because we read only extracts about them. One is said to report a shark’s spine from this layer, which must be checked in the paper itself.",
  "layers": {
   "place": [
    {
     "id": "then",
     "says": "Then it was the edge of the sea. Today it is a hill, about 60 km from the port of Lindi.",
     "status": "documented",
-    "why": "The rock is mud and sand from a sheltered shore. In Kimwera, the language of the Mwera people who live here, Tendaguru means steep hill.",
+    "why": "The rock is mud and sand from a sheltered shore. Two sources disagree about the name. One says Tendaguru means steep hill in Kimwera, the language of the Mwera people who live here. The other says it comes from their word for a bedpost.",
     "refs": [
      "hubner2021",
-     "schwarz2023"
+     "schwarz2023",
+     "stoecker2024"
     ]
    },
    {
@@ -43,7 +44,7 @@
     "id": "flats",
     "says": "Wide flats of mud and sand, with small channels.",
     "status": "documented",
-    "why": "Thin layers of ripples, sand and mud fill old channels in the rock. The sea filled and emptied them twice in a day or so.",
+    "why": "Thin layers of ripples, sand and mud fill old channels in the rock. The sea filled them and emptied them as the tide came and went.",
     "refs": [
      "hubner2021",
      "aberhan2002"
@@ -84,8 +85,8 @@
    {
     "id": "pools",
     "says": "Pools of half-salt water.",
-    "status": "documented",
-    "why": "Tiny shelled animals and water plants in the rock lived where fresh water met salt.",
+    "status": "inferred",
+    "why": "Tiny shelled animals and water plants in the rock lived where fresh water met salt. The pools themselves are worked out from them.",
     "refs": [
      "schudack1999",
      "schudack2002",
@@ -97,7 +98,7 @@
     "id": "dry-season",
     "says": "The dry season.",
     "status": "inferred",
-    "why": "Lumps of lime in the rock grow in soils that dry out for part of every year. The giants probably came to the flats mostly when it was dry.",
+    "why": "Lumps of lime in the rock grow in soils that dry out for part of every year.",
     "refs": [
      "aberhan2002",
      "lemierre2026"
@@ -108,7 +109,7 @@
     "id": "forest",
     "says": "A forest of conifers, a long way back from the water.",
     "status": "inferred",
-    "why": "Pollen, cones and scraps of wood washed down from it. The forest itself has not been found, so its shape is a guess.",
+    "why": "Pollen, scraps of leaf skin and bits of burnt wood washed down from it. The forest itself has not been found, so its shape is a guess.",
     "refs": [
      "aberhan2002",
      "kahlert1999",
@@ -131,9 +132,9 @@
    },
    {
     "id": "stoneworts",
-    "says": "Water plants called stoneworts, in the pools.",
+    "says": "Water plants called stoneworts.",
     "status": "documented",
-    "why": "Their egg cases, tiny and hard, are in this layer. Stoneworts still grow in ponds today.",
+    "why": "Their egg cases, tiny and hard, are in this layer. They probably grew in pools like these. Stoneworts still grow in ponds today.",
     "refs": [
      "schudack1999"
     ],
@@ -215,9 +216,9 @@
    },
    {
     "id": "dicraeosaurus",
-    "says": "Dicraeosaurus, a long-neck with a short neck.",
+    "says": "Dicraeosaurus. It belonged to the long-necked dinosaurs, but its own neck was short.",
     "status": "documented",
-    "why": "This kind is found only in this layer. The spines along its neck and back are split in two, like forks.",
+    "why": "There were two kinds. This one, Dicraeosaurus hansemanni, is found only in this layer. The other came later. The spines along its neck and back are split in two, like forks.",
     "refs": [
      "schwarzwings2012",
      "heinrich1999",
@@ -252,7 +253,7 @@
     "id": "dysalotosaurus",
     "says": "Dysalotosaurus, in a herd.",
     "status": "inferred",
-    "why": "Bones of more than a hundred lay close together, in four thin layers. The best explanation is that whole herds were caught here, more than once.",
+    "why": "Bones of more than a hundred lay close together, in three or four layers. The best explanation is that whole herds were caught here, more than once.",
     "refs": [
      "hubner2021"
     ],
@@ -262,7 +263,7 @@
     "id": "half-grown",
     "says": "The young ones here are half grown.",
     "status": "inferred",
-    "why": "Very few bones of the smallest ones were found. Perhaps they stayed somewhere safer, as wildebeest calves do today. Or perhaps small bones were lost.",
+    "why": "Very few bones of the smallest ones were found. Perhaps the herd moved only after its babies had grown for some months, as wildebeest do today. Or perhaps small bones were washed away or lost.",
     "refs": [
      "hubner2021"
     ],
@@ -283,12 +284,12 @@
    {
     "id": "big-hunter",
     "says": "A big meat-eater.",
-    "status": "documented",
-    "why": "Teeth and a few bones show that there were large hunters. They are too few to say exactly what it looked like.",
+    "status": "inferred",
+    "why": "A few bones and teeth from this layer look like those of large hunters. They are too few to say exactly which kind, or what it looked like.",
     "refs": [
+     "heinrich1999",
      "souza2023",
-     "schwarz2023",
-     "rauhut2005b"
+     "schwarz2023"
     ],
     "together": "same-bed"
    },
@@ -296,7 +297,7 @@
     "id": "pterosaurs",
     "says": "Small pterosaurs.",
     "status": "documented",
-    "why": "A piece of jaw and some thin bones were found. Its size and its long wings are worked out from its relatives.",
+    "why": "A piece of jaw was found in this layer. Most other pterosaur bones from Tendaguru may be from the layer above. Its size and its long wings are worked out from its relatives.",
     "refs": [
      "unwin1999",
      "hubner2021",
@@ -319,7 +320,7 @@
     "id": "frogs",
     "says": "Frogs.",
     "status": "documented",
-    "why": "Five tiny bones were described in 2026. They are the oldest frogs known from Africa.",
+    "why": "Five tiny bones were described in 2026. They are the oldest frogs known from mainland Africa.",
     "refs": [
      "lemierre2026"
     ],
@@ -371,9 +372,9 @@
    },
    {
     "id": "together-here",
-    "says": "Nearly all of them were found at one quarry.",
+    "says": "Bones of most of them were found at one quarry.",
     "status": "documented",
-    "why": "It is called Ig/WJ. Dicraeosaurus and most Giraffatitan bones came from other quarries in the same layer. The layer took a long time to form, so they may not have met.",
+    "why": "It is called Ig/WJ. Nearly every bone there is from Dysalotosaurus, with only a few from Kentrosaurus, Giraffatitan and Elaphrosaurus. Their best bones, and Dicraeosaurus, came from other quarries in the same layer. The layer took a long time to form, so they may not have met.",
     "refs": [
      "hubner2021",
      "schwarz2023",
@@ -414,7 +415,7 @@
     "id": "giants-come",
     "says": "The giants come down to the water.",
     "status": "inferred",
-    "why": "There was too little to eat on the flats. So they probably came from the forest, mostly in the dry season.",
+    "why": "One study thinks there was too little to eat on the flats, so they came from the forest, mostly in the dry season. A newer paper says they may have come to eat the low plants round the pools.",
     "refs": [
      "aberhan2002",
      "lemierre2026"
@@ -424,7 +425,7 @@
     "id": "wind-tide",
     "says": "The wind pushes the high tide higher.",
     "status": "inferred",
-    "why": "Twice a month the moon makes the biggest tides. A wind behind one can fill a channel fast and deep. Scientists think this is how some herds here were drowned.",
+    "why": "Twice a month the moon and the sun pull together and make the biggest tides. A wind behind one can fill a channel fast and deep. Scientists think this may be how some herds here were drowned.",
     "refs": [
      "hubner2021"
     ]
@@ -433,7 +434,7 @@
     "id": "waiting",
     "says": "Today the herd waits, and crosses safely.",
     "status": "imagined",
-    "why": "Four layers of bones tell us that other herds did not. We have chosen a good day.",
+    "why": "The layers of bones may mean that other herds did not. We have chosen a good day.",
     "refs": [
      "hubner2021"
     ]
@@ -441,8 +442,8 @@
    {
     "id": "far-storm",
     "says": "A storm passes, far out at sea.",
-    "status": "inferred",
-    "why": "Storms left their marks in other layers at Tendaguru. This layer has none, so ours stays far away.",
+    "status": "imagined",
+    "why": "Storms left their marks in other layers at Tendaguru, but none are known in this one. So ours is imagined, and stays far away.",
     "refs": [
      "bussert2004",
      "hubner2021"
@@ -459,9 +460,9 @@
    },
    {
     "id": "sunk-in",
-    "says": "Heavy feet sank deep.",
+    "says": "Some leg bones were found still standing up in the mud.",
     "status": "documented",
-    "why": "Some leg bones were found still standing upright in the mud.",
+    "why": "So heavy animals may have sunk in and got stuck.",
     "refs": [
      "heinrich1999",
      "hubner2021"
@@ -471,9 +472,9 @@
   "discovery": [
    {
     "id": "who-knew",
-    "says": "People who lived here knew of the bones first.",
+    "says": "An African worker knew of the bones, and showed them to a German engineer.",
     "status": "documented",
-    "why": "An African man who worked for a mining company led a German engineer, Bernhard Sattler, to them in about 1906. The books kept Sattler’s name, and not his.",
+    "why": "The worker was employed by a mining company, and led Bernhard Sattler to the bones in about 1906. The books kept Sattler’s name. The one we read does not give the worker’s.",
     "refs": [
      "stoecker2024",
      "hubner2021"
@@ -524,17 +525,19 @@
     "id": "families",
     "says": "Women and children lived at the camp too.",
     "status": "documented",
-    "why": "One of the German leaders wrote home that the workers and carriers had brought their families, and were building a village of bamboo and grass. We have not found the women’s names.",
+    "why": "One of the German leaders wrote in a newspaper in 1909 that the workers and carriers had brought their wives and children, and were building a small village of bamboo and grass. We have not found the women’s names.",
     "refs": [
      "tamborini2017"
     ]
    },
    {
     "id": "still-berlin",
-    "says": "The bones are still in Berlin, in Germany.",
+    "says": "Many of the bones are still in Berlin, in Germany.",
     "status": "documented",
-    "why": "The tallest dinosaur skeleton standing in any museum is there. Historians still write about how the bones were taken.",
+    "why": "Some went to other German cities, and many were destroyed in the Second World War. The tallest dinosaur skeleton standing in any museum is in Berlin. Historians still write about how the bones were taken.",
     "refs": [
+     "hubner2021",
+     "schwarz2023",
      "bohm2026",
      "heumann2024"
     ]

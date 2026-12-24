@@ -164,7 +164,7 @@
   {
    "id": "forest",
    "from": "forest",
-   "says": "A forest of conifers, a long way off. The giants eat there.",
+   "says": "A forest of conifers, a long way off. The giants probably eat there.",
    "look": "a dark uneven line along the whole west; the tops move together when a gust reaches them; the height is a guess",
    "tall_m": 25,
    "far_m": 1500,
@@ -462,7 +462,7 @@
     -34,
     24
    ],
-   "says": "Its shoulders were higher than its hips, so its neck went up like a crane. The skeleton in Berlin is about 13 metres tall.",
+   "says": "Its shoulders were higher than its hips, and it probably held its neck up like a crane. The skeleton in Berlin is about 13 metres tall.",
    "from": "giraffatitan",
    "n": 3,
    "young": 1
@@ -475,7 +475,7 @@
     -30,
     -20
    ],
-   "says": "A long-neck with a short neck. A double row of spines ran down its neck and back, like a line of forks.",
+   "says": "It belonged to the long-necked dinosaurs, but its own neck was short. A double row of spines ran down its neck and back, like a line of forks.",
    "from": "dicraeosaurus",
    "n": 3
   },
@@ -500,7 +500,7 @@
     4,
     15
    ],
-   "says": "The name means a lizard that is hard to catch. It ran on two legs, and its bones lie here in herds.",
+   "says": "The name means a lizard that is hard to catch. It ran on two legs. The bones of more than a hundred were found close together.",
    "from": "dysalotosaurus",
    "n": 14,
    "young": 5
@@ -513,7 +513,7 @@
     36,
     16
    ],
-   "says": "Long legs, tiny arms, and a head that nobody has ever found. So its face here is a guess.",
+   "says": "Long legs, a long neck, and a head that nobody has ever found. So its face here is a guess.",
    "from": "elaphrosaurus",
    "n": 1
   },
@@ -550,7 +550,7 @@
     8,
     -5.4
    ],
-   "says": "No longer than your arm. Animals like this were common here.",
+   "says": "No longer than your arm, we think. Its teeth and small bones were found by washing old rock through a sieve.",
    "from": "crocodile",
    "n": 2
   },
@@ -562,7 +562,7 @@
     -5,
     -10
    ],
-   "says": "Five tiny bones tell us they were here. They are the oldest frogs known from Africa.",
+   "says": "Five tiny bones tell us they were here. They are the oldest frogs known from mainland Africa.",
    "from": "frogs",
    "n": 4
   },

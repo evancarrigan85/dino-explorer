@@ -10,12 +10,12 @@
  "from": 152,
  "to": 149,
  "when": "about 150 million years ago",
- "blurb": "A flat, windy shore behind a sandbank. In the dry season the tallest dinosaurs came down from the forest to its pools, and herds crossed its channels when the tide was out.",
+ "blurb": "A flat, windy shore behind a sandbank. In the dry season the tallest dinosaurs probably came down to its pools. Herds probably crossed its channels too.",
  "setting": "Flats of mud and sand beside a quiet lagoon. Small channels fill and empty with the tide. A conifer forest stands far back from the water.",
  "rock": "Thin layers of fine sand, silt and clay, with lumps of lime. This is one layer of six, called the Middle Dinosaur Member.",
  "plants": "Conifers and ginkgoes inland. Ferns and other low plants in the damp places. Stoneworts in the pools.",
- "know": "More than a hundred Dysalotosaurus lay together at one quarry, in four thin layers. The mud around them filled a channel that the tide ran in. The great Giraffatitan skeleton in Berlin comes mostly from this layer.",
- "debate": "Were the flats nearly bare, or thick with low plants? Papers disagree. Did the herds drown, or die one by one in dry years? The newest study says they drowned, when a high tide with the wind behind it filled the channel.",
+ "know": "More than a hundred Dysalotosaurus lay together at one quarry, in three or four layers. The mud around them probably filled a channel that the tide ran in. The great Giraffatitan skeleton in Berlin comes mostly from this layer.",
+ "debate": "Were the flats nearly bare, or thick with low plants? Papers disagree. Did the herds drown, or die one by one in dry years? The newest study thinks they drowned, perhaps when a high tide with the wind behind it filled the channel.",
  "cast": [
   {
    "name": "Giraffatitan",
@@ -41,14 +41,15 @@
    "len": 13,
    "sz": {
     "k": "range",
-    "a": 12,
-    "b": 14
+    "a": 10,
+    "b": 13
    },
    "basis": {
-    "k": "relatives",
-    "text": "no length was found in a paper we could read; other sources give about 12 to 14 metres"
+    "k": "paper",
+    "ref": "schwarzwings2012",
+    "text": "its family were about 10 to 13 metres long"
    },
-   "note": "a small long-neck, with a short neck and a forked ridge down its back",
+   "note": "one of the long-necked dinosaurs, but small, with a short neck and a forked ridge down its back",
    "outline": "Dicraeosaurus"
   },
   {
@@ -119,7 +120,7 @@
   {
    "name": "Tendaguripterus",
    "zone": "air",
-   "lives_why": "Several small pterosaur bones were found here. Five together is a guess.",
+   "lives_why": "Pterosaur bones are rare in this layer, so five together is a guess.",
    "len": 1,
    "sz": {
     "k": "about",
@@ -161,7 +162,7 @@
     "k": "relatives",
     "text": "only bones a few millimetres long are known; the size is a guess from small living frogs"
    },
-   "note": "tiny frogs, the oldest known from Africa"
+   "note": "tiny frogs, the oldest known from mainland Africa"
   },
   {
    "name": "Staffia",
