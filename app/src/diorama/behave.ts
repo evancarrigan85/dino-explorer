@@ -60,7 +60,7 @@ export class Minds {
       set.push(k); }
     this.dead = (land?.bodies || []).map(b => ({ x: b.at[0], y: b.at[1], len: b.len_m, of: b.of, k: -1, at: -1e6, eaten: 1e3, old: b.old }));
     if (grid) { this.now.forEach((_, k) => this.settle(k, -4 * hash(this.walkers[k], 51))); this.dine(); this.deal(); }
-    this.snaps.push(this.copy()); }
+    this.snaps.push(this.copy()); this.mark(); }
   private copy() { return { now: this.now.map(m => ({ ...m })), meets: this.meets.map(e => ({ ...e })), last: [...this.last], next: this.next, hand: [...this.hand], told: this.told, dead: this.dead.map(b => ({ ...b })), bouts: this.bouts.map(b => ({ ...b })), nextB: this.nextB }; }
   // who may meet whom, and the hand of ways it can go, in an order the scramble fixes. The scene may say which meeting is on when it opens.
   private deal() { const G = this.grid!, W = this.W, name = (k: number) => W[this.walkers[k]].c.name;
@@ -112,6 +112,11 @@ export class Minds {
   /** the first of its herd (itself, if it follows nobody) */
   private first(k: number) { const l = this.lead(k); return l < 0 ? k : l; }
   band(p: number) { const made = () => this.now.map((_, q) => q).filter(q => q !== this.you?.k && this.now[q].died < 0 && (q === p || this.lead(q) === p)); if (!this.kept) return made(); let b = this.kept.band.get(p); if (!b) this.kept.band.set(p, b = made()); return b; }
+  // (where everybody was at each of the last forty steps: a body that comes into the picture is walked up to the moment from there. Winding the whole day back for it had stopped the page for half a second)
+  private trail: { step: number; at: Float64Array; doing: Doing[] }[] = [];
+  private mark() { const n = this.now.length, s = this.step % 40, q = this.trail[s] ||= { step: -1, at: new Float64Array(n * 9), doing: [] }; q.step = this.step; this.now.forEach((m, k) => { const o = k * 9, a = q.at; a[o] = m.x; a[o + 1] = m.y; a[o + 2] = m.h; a[o + 3] = m.phase; a[o + 4] = m.run; a[o + 5] = m.gx; a[o + 6] = m.gy; a[o + 7] = m.v; a[o + 8] = m.gait; q.doing[k] = m.doing; }); }
+  /** where one was a moment ago, and what it was doing, without winding anything back; null if that is not remembered */
+  was(i: number, t: number): Pose | null { const u = t / DT + 1e-6, s = Math.floor(u), k = this.seat[i], q = s < 0 ? undefined : this.trail[s % 40]; if (!q || q.step !== s || k < 0) return null; const o = k * 9, a = q.at, d = Math.min(Math.hypot(a[o + 5] - a[o], a[o + 6] - a[o + 1]), a[o + 7] * DT * Math.max(0, u - s - 1e-6)), h = Math.atan2(a[o + 6] - a[o + 1], a[o + 5] - a[o]); return { x: a[o] + Math.cos(h) * d, y: a[o + 1] + Math.sin(h) * d, h: a[o + 2], phase: a[o + 3] + d / (strideM(this.W[i].c) * (1 + 0.55 * a[o + 4])), alt: 0, still: false, rest: a[o + 7] === 0, gait: a[o + 8], doing: q.doing[k], run: a[o + 4] }; }
   hold() { const first = new Map<number, number>(); this.walkers.forEach((j, q) => { const i = this.W[j].i; if (!(this.now[q].died >= 0) && !first.has(i)) first.set(i, q); }); this.kept = { band: new Map(), lead: this.walkers.map((j, k) => { const w = this.W[j]; if (w.c.lives !== 'herd' || !w.k) return -1; const l = first.get(w.i) ?? -1; return l === k ? -1 : l; }) }; }
   /** a clear run from a place to near another: ground it can cross, and nobody in the way */
   clear(h: number, v: number, x: number, y: number, X: number, Y: number, past = -1) { const hi = this.walkers[h], n = Math.max(3, Math.ceil(Math.hypot(X - x, Y - y) / 2));   // (who is in the way is quick to ask, the ground is slow: so that comes last)
@@ -286,7 +291,7 @@ export class Minds {
           const e = Math.hypot(p.x - m.x, p.y - m.y) / (4.5 * (len * 0.6 + o.c.len_m)) / (this.eats[j][i] ? 2 : this.eats[i][j] ? 1.6 : 1); if (e < bd) { bd = e; who = j; } }); if (who >= 0 && !this.eats[who][i]) { if (T < m.bored) who = -1; else if (m.doing !== 'watch') m.again = T + 2.5 + 2.5 * hash(i, m.n, 47); else if (T > m.again) { m.bored = T + 11 + 14 * hash(i, m.n, 48); who = -1; } }   /* (a harmless neighbour is worth a look, not a stare) */ m.whom = who; m.doing = who >= 0 ? 'watch' : 'stand';
         if (who >= 0 && this.eats[who][i] && bd < 0.35) m.until = Math.min(m.until, T + 1.5); }   // (what ate it is near: it will not stand long)
       if (m.doing === 'watch' && m.whom >= 0) { const q = this.seat[m.whom], p = q >= 0 ? this.now[q] : pose0(this.W[m.whom], T); if (m.feed < 0.25) m.h = turnTo(m.h, Math.atan2(p.y - m.y, p.x - m.x), spin * 0.6);   /* (it lifts its head before it turns) */ } });
-    this.kept = null; this.step++; if (!this.you && this.step % SNAP === 0 && this.snaps.length === this.step / SNAP) this.snaps.push(this.copy()); }
+    this.kept = null; this.step++; this.mark(); if (!this.you && this.step % SNAP === 0 && this.snaps.length === this.step / SNAP) this.snaps.push(this.copy()); }
   // awareness, by the grid: every couple of seconds it takes in who is near. Each kind of neighbour has its own distance, its own length of look and its own
   // answer; what it has looked over and found quiet it leaves alone for a while. One of a herd that sees a neighbour staring looks the same way.
   private mind(k: number, T: number, spin: number) { const m = this.now[k], i = this.walkers[k], w = this.W[i], len = w.c.len_m, G = this.grid!.between, at = (j: number) => { const q = this.seat[j]; return q >= 0 ? this.now[q] : pose0(this.W[j], T); };
@@ -304,9 +309,9 @@ export class Minds {
   /** the reader becomes one of them (you.ts); `null`: nobody is, and the day goes back to being the one that is always the same */
   be(i: number, t: number): You | null { this.leave(); this.to(t); const k = this.seat[i] ?? -1; if (k < 0 || !this.grid?.animals[this.W[i].c.name] || this.now[k].died >= 0) return null; this.meets = this.meets.filter(e => { if (e.p !== k && e.h !== k && !this.band(this.first(e.p)).includes(k)) return true; for (const q of [e.h, ...this.band(this.first(e.p))]) { const m = this.now[q]; m.meet = -1; m.br = m.gp = 0; if (!GOING.includes(m.doing)) { m.doing = 'stand'; m.whom = -1; } } return false; }); this.part(k);
     const m = this.now[k]; m.meet = i; m.doing = 'stand'; m.whom = -1; m.want = ''; m.act = null; m.gx = m.x; m.gy = m.y; m.hurt = m.br = m.gp = 0; m.body = -1; m.until = 1e9; return this.you = new You(this, k); }
-  leave() { if (!this.you) return; this.you = null; this.step = 1e9; }
+  leave() { if (!this.you) return; this.you = null; this.step = 1e9; this.trail = []; }
   /** what every walker is doing at a clock time */
-  private to(t: number) { const want = Math.max(0, Math.floor(t / DT + 1e-6)); if (this.you && want < this.step) return; if (want < this.step) { const s = Math.min(this.snaps.length - 1, Math.floor(want / SNAP)); const S = this.snaps[s]; this.now = S.now.map(m => ({ ...m })); this.meets = S.meets.map(e => ({ ...e })); this.last = [...S.last]; this.next = S.next; this.hand = [...S.hand]; this.told = S.told; this.dead = S.dead.map(b => ({ ...b })); this.bouts = S.bouts.map(b => ({ ...b })); this.nextB = S.nextB; this.step = s * SNAP; } while (this.step < want) this.tick(); }
+  private to(t: number) { const want = Math.max(0, Math.floor(t / DT + 1e-6)); if (this.you && want < this.step) return; if (want < this.step) { const s = Math.min(this.snaps.length - 1, Math.floor(want / SNAP)); const S = this.snaps[s]; this.now = S.now.map(m => ({ ...m })); this.meets = S.meets.map(e => ({ ...e })); this.last = [...S.last]; this.next = S.next; this.hand = [...S.hand]; this.told = S.told; this.dead = S.dead.map(b => ({ ...b })); this.bouts = S.bouts.map(b => ({ ...b })); this.nextB = S.nextB; this.step = s * SNAP; for (const q of this.trail) if (q && q.step > this.step) q.step = -1; } while (this.step < want) this.tick(); }
   // What it does with itself while it stands. The stop is shared out into spells of five to eight seconds, one thing in each, begun and ended gently and put down at once when
   // something moves nearby. One the food web feeds on plants mostly grazes; everyone looks about, sniffs the ground, shakes, swishes or calls, and a long stop may be a lie-down.
   // Which comes when is a fixed scramble of who it is and which stop this is. In a scene with a behaviour grid the grid says what it does, and this only fills the pauses.
