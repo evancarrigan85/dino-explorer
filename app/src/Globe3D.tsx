@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { GlobeControls } from './globeControls';
 import { ball } from './moment/ball';
 import { GW, GH, WL_MAX, REACH_A, treeline, drawnClass, type Find, type Made, type PastLake, type Pic, type Region, type WaterCount } from './moment/build';
-import { Maker } from './moment/make';
+import { Maker, type Moment } from './moment/make';
 import { breathe, later as whenIdle, run as runPace, sharp, wake as wakePace } from './engine/pace';
 import { loadEngine, startEngine, timeWords, periodAt } from './Home';
 import { Speed } from './Speed';
@@ -241,6 +241,8 @@ const findsOf = (f: Made['finds']): Built['finds'] => f ? new Map(f.map(([i, n, 
 const dress = ({ hp, cp, pp, land, ice, cover, water, caps, centre, arrows, finds, ...m }: Made): Built => ({ ...m, finds: findsOf(finds), arrows: arrows.map(a => ({ ...a, p: new THREE.Vector3(...a.p), v: new THREE.Vector3(...a.v) })), caps: new THREE.Vector4(...caps), centre: new THREE.Vector3(...centre),
   h: grid(hp, THREE.HalfFloatType), c: grid(cp, THREE.UnsignedByteType), pl: grid(pp, THREE.UnsignedByteType), land: layer(land), landP: land, coverP: cover, ice: ice && layer(ice), cover: cover && layer(cover), water: water && layer(water) });
 
+// (a visit that opens on the globe has its maker begun, and the map engine asked for, before the page is even drawn)
+let EARLY: Maker | null = typeof location !== 'undefined' && /^(#\/?)?$|^#\/globe3d/.test(location.hash) ? new Maker(loadEngine, GLOBE.climate) : null; if (EARLY) loadEngine().catch(() => { /* said on the page, below */ });
 // The page has the map engine too, for the names and the questions a tap asks, but the moments are made by the worker's own. So what the page's engine is asked about the moment on the globe (its cells) is answered with
 // what the globe is really drawn from, and its count of seas traced off the page is the worker's (both for the checks, which ask it).
 let PAGE: { maker: Maker; now: () => Built | null } | null = null;
@@ -833,7 +835,7 @@ export function Globe3D() {
     // (they listen on the host, which holds the canvas and the names over it: a press on a name that moves is a grab too)
     const controls = new GlobeControls(camera, renderer.domElement, el);
     Object.assign(controls, { minDistance: 1.35, maxDistance: 14 });
-    controls.autoRotate = !reduceMotion(); controls.autoRotateSpeed = 0.35;
+    controls.autoRotateSpeed = 0.35;
     const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
     const flat = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); flat.needsUpdate = true;   // relief: no change
     const U = {
@@ -1556,7 +1558,6 @@ export function Globe3D() {
     controls.addEventListener('start', () => { touched.v = true; held = true; controls.autoRotate = false; kick(); });
     controls.addEventListener('end', () => { held = false; kick(); });
     controls.addEventListener('change', () => wake());   // (the frame sees the camera moved: no need to mark it changed)
-    if (controls.autoRotate) setTimeout(() => { controls.autoRotate = false; }, 45000);   // the slow turn rests after a while
     // fit: the screen changed size, so the drawing and the Earth's distance are fitted again; a card opening or closing only slides the Earth
     let fitLen = 0;
     const size = (fit: unknown = true) => { const w = BOX.w = el.clientWidth, h = BOX.h = el.clientHeight; if (fit !== false) { renderer.setSize(w, h, false); camera.aspect = w / h; }
@@ -1623,33 +1624,36 @@ export function Globe3D() {
     let W: Engine = null, marksOf: HistData | null = null;   // (marksOf: the recorded history the names were last set from)
     let lastClim: Clim | null = null;
     const summary = (b: Built) => { lastClim = { t: b.t, T: tempAt(b.t, W.seaLevel), sl: b.t <= 3.6 ? W.seaLevel(b.t) : null, share: W.seaShare(b.t) }; setClim(lastClim); setStats({ deep: !!b.deep, plates: b.plates, fastest: b.fastest, finds: b.finds ? [...b.finds.values()].reduce((a, f) => a + f.n, 0) : b.finds === null ? 0 : null, slice: b.slice }); };
-    const maker = new Maker(loadEngine, GLOBE.climate); maker.onFinds = (tt, f) => { const b = cur; if (!live || !b || b.t !== tt || b.finds !== undefined) return; b.finds = findsOf(f); setFinds(b); summary(b); kick(300); };
+    const maker = EARLY || new Maker(loadEngine, GLOBE.climate); EARLY = null; maker.onFinds = (tt, f) => { const b = cur; if (!live || !b || b.t !== tt || b.finds !== undefined) return; b.finds = findsOf(f); setFinds(b); summary(b); kick(300); };
     let quick = false;
-    // while a hand drags the dial, a quick moment is built at most every 1.5 builds' time, so the dial and the globe keep up with the hand
-    let pend = 0, lastEnd = 0, lastDur = 0, asked = false;
+    // (while a hand drags the dial, quick moments follow one another with a short breath between them, so the page's words keep up too)
+    let histIn: Promise<void> | null = null, making = -1, pend = 0, lastEnd = 0, lastDur = 0, asked = false;
     const show = (tt: number, q = false) => {
-      want = tt; quick = q; if (busy || pend) return;
-      const wait = q ? lastEnd + lastDur * 1.5 - performance.now() : 0;
+      want = tt; quick = q; if (busy) { if (tt !== making) maker.drop(); return; } if (pend) return;   // (a moment being made in full that nobody waits for any more is left there)
+      const wait = q ? lastEnd + Math.min(120, lastDur * 0.25) - performance.now() : 0;
       if (wait > 0) { pend = window.setTimeout(() => { pend = 0; show(want, quick); }, wait); return; }
       busy = true;
       const target = want, fast = quick, most = phone ? 2048 : 4096;
-      if (target <= HIST_T && !HIST.asked) { HIST.asked = true; loadHist().then(d => { if (!live || !d) return; HIST.d = d; setHist(d); if (cur && cur.t <= HIST_T) show(cur.t); }); }
+      if (target <= HIST_T && !HIST.asked) { HIST.asked = true; histIn = loadHist().then(d => { if (!live || !d) return; HIST.d = d; setHist(d); if (cur && cur.t <= HIST_T && !busy) show(cur.t); }); }
       // the moment is made away from the page (moment/make.ts); then its pictures go to the graphics chip one at a time, in spare moments; then it is shown. The first one of a visit is made small, so that there
       // is an Earth to look at soon, and then again at its full sharpness
-      const go = async () => { const make = async (mw: number, how: 'small' | 'sharper' | 'whole') => { const m = await maker.make(target, mw, regionsFor(target)); if (!live) return;
-          const nb = dress(m.made); let spent = m.ms, long = m.piece; for (const x of [nb.h, nb.c, nb.land, nb.ice, nb.cover, nb.water, nb.pl]) { if (!x) continue;
-            if (how === 'small' || fast) await breathe(); else while (live && cur && going()) await new Promise(r => setTimeout(r, 60));   // (never while the Earth is moving)
-            if (!live) return; const up = () => { if (!live) return; const a = performance.now(); renderer.initTexture(x); const d = performance.now() - a; spent += d; long = Math.max(long, d); }; if (how === 'small' || fast) up(); else await whenIdle(up); }
-          if (!live) return; PERF.slices.push(Math.round(long)); if (!cur) { await compiled; if (!live) return; setSlot(0, nb); setSlot(1, nb); U.uMix.value = 1; U.uDark.value = nb.t > 4380 ? 1 : 0; earth.visible = true; atmo.visible = L.sky; setStatus(' '); kick(300); await engineIn; if (!live) return; }
-          await done(nb, spent, fast, how === 'sharper'); };
-        if (cur || fast) await make(fast ? 1024 : most, 'whole'); else { await make(1024, 'small'); if (live && want === target) await make(most, 'sharper'); }
-        if (!live) return; busy = false; if (want !== target) show(want, quick); else if (!asked) { asked = true; setSettled(true); setTimeout(() => { if (live) whenIdle(() => W.seaIn()); }, 1500); } };
+      const go = async () => { making = target; let got = false; const ask = (mw: number) => maker.make(target, mw, regionsFor(target)), whole = async () => { if (target <= HIST_T) await histIn; return ask(most); };
+        const put = async (m: Moment | null, how: 'small' | 'sharper' | 'whole') => { if (!m || !live) return; const nb = dress(m.made), T = [nb.h, nb.c, nb.land, nb.ice, nb.cover, nb.water, nb.pl], now = how === 'small' || fast, idle = () => cur && want !== target && !fast; let spent = m.ms, long = m.piece;
+          for (const x of T) { if (!x) continue; if (now) await breathe(); else while (live && cur && going() && !idle()) await new Promise(r => setTimeout(r, 60));   // (never while the Earth is moving)
+            if (!live) return; if (idle()) { for (const q of T) q?.dispose(); return; }
+            const up = () => { if (!live) return; const a = performance.now(); renderer.initTexture(x); const d = performance.now() - a; spent += d; long = Math.max(long, d); }; if (now) up(); else await whenIdle(up); }
+          if (!live) return; PERF.slices.push(Math.round(long));
+          // (the first Earth of a visit is shown as soon as it is there; its names wait for the page's own map engine)
+          if (!cur) { await compiled; if (!live) return; setSlot(0, nb); setSlot(1, nb); U.uMix.value = 1; U.uDark.value = nb.t > 4380 ? 1 : 0; earth.visible = true; atmo.visible = L.sky; setStatus(' '); kick(100); await engineIn; if (!live) return; }
+          await done(nb, spent, fast, how === 'sharper'); got = how !== 'small'; };
+        if (cur || fast) await put(await (fast ? ask(1024) : whole()), 'whole'); else { const small = ask(1024), full = whole(); await put(await small, 'small'); if (live && want === target) await put(await full, 'sharper'); }
+        if (!live) return; busy = false; if (want !== target || !got) show(want, quick); else if (!asked) { asked = true; setSettled(true); setTimeout(() => { if (live) whenIdle(() => W.seaIn()); }, 1500); } };
       const done = async (b: Built, spent: number, fast: boolean, sharper: boolean) => {
         lastEnd = performance.now(); lastDur = spent; setMs(Math.round(lastDur)); PERF.builds.push([b.t, Math.round(lastDur)]);
-        const old = cur; if (old) { setSlot(0, old); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : sharper ? 300 : fast ? 220 : 900 }; } else setStatus('');
+        const old = cur; if (old) { setSlot(0, old); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : sharper ? 300 : fast ? 220 : 900 }; } else { setStatus(''); if (!touched.v && !reduceMotion()) { controls.autoRotate = true; setTimeout(() => { controls.autoRotate = false; }, 45000); } }   // (the slow turn begins once the Earth has its names, and rests after a while)
         cur = b; if (old) setTimeout(() => { if (old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl, old.water]) x?.dispose(); }, 1200);
         // (the same moment, only sharper: its names, its cards and the way the reader looks at it stay as they are)
-        if (sharper && old && old.t === b.t && marksOf === HIST.d) { if (b.finds === undefined) b.finds = old.finds; summary(b); kick(400); return; }
+        if (sharper && old && old.t === b.t && marksOf === HIST.d) { if (b.finds === undefined) b.finds = old.finds; else if (old.finds === undefined) setFinds(b); summary(b); kick(400); return; }
         U.uDark.value = b.t > 4380 ? 1 : 0; U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p || 'fact' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
         insideNow(b); setArrows(b); setFinds(b); setRocks(b); kick(300); await breathe(); if (!live) return; setMarks(b); await breathe(); if (!live) return; setRange(b); setTownCard(townCardOf(b)); summary(b);
         // something chosen in “Take me to…”: turn to it and open its card, now that its moment is built
