@@ -208,13 +208,13 @@
   "name": "Titanichthys",
   "emoji": "🐟",
   "diet": "filter",
-  "size": "Perhaps 5 m or more",
+  "size": "About 4 m, perhaps a little more",
   "habitat": "Open sea",
   "lived": "~380–360 MYA",
   "t": [380,360],
   "g": "fish",
   "c": "Fishes › Armoured fishes (placoderms)",
-  "fact": "A giant armoured fish with weak, toothless jaws: a plankton-eater, like a basking shark, sharing the sea with Dunkleosteus.",
+  "fact": "A giant armoured fish with weak, toothless jaws: probably a plankton-eater, like a basking shark, sharing the sea with Dunkleosteus.",
   "sites": [[41.45,-81.75,"Cleveland Shale, Ohio"],[31.3,-4.3,"Tafilalt, Morocco"]]
 },
 {

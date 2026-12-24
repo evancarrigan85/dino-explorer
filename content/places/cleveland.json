@@ -12,7 +12,7 @@
  "when": "about 360 million years ago",
  "blurb": "A sea with two halves. Fish crowded the sunlit water on top. The dark water below had almost no oxygen, so whatever sank there was kept.",
  "setting": "Open sea, out of sight of land. Green, sunlit water lay on top of dark, still water. The bottom was soft black mud.",
- "rock": "Black shale, which is mud pressed into stone. It splits into thin sheets and is black with the remains of tiny algae.",
+ "rock": "Black shale, which is mud pressed into stone. It splits into thin sheets and is black with the remains of tiny algae, and of plants washed from the land.",
  "plants": "No weed grew on the dark bottom. Tiny floating algae fed the sea. Now and then a tree drifted out from the land.",
  "know": "Even skin and fins can be kept here. Some sharks still have their last meal inside them: small fish, shrimp-like animals and little eel-like ones.",
  "debate": "How long was Dunkleosteus? Books used to say up to 9 metres or more. A study in 2023 worked it out in a new way and got about 3.4 metres, and 4.1 for the largest. How deep the sea was is argued over too.",
@@ -31,7 +31,7 @@
    "basis": {
     "k": "paper",
     "ref": "engelman2023",
-    "text": "3.4 m for typical grown ones and about 4.1 m for the largest; older books said 5 to 10 m"
+    "text": "3.4 m for a typical grown one and about 4.1 m for the largest; older books said 5 to 10 m"
    },
    "note": "a deep, heavy fish with bone blades for teeth, armoured in front and bare behind"
   },
@@ -47,9 +47,9 @@
    },
    "basis": {
     "k": "popular",
-    "text": "4.1 m is a figure read in a summary of a 2023 study; the study itself says only that it was much smaller than people used to think"
+    "text": "4.1 m is a figure read in a summary of a 2023 study; a 2024 paper finds no sure evidence of one much over 4.5 m"
    },
-   "note": "a giant with thin, weak jaws and no teeth, which probably sieved its food"
+   "note": "a giant with long, thin jaws and no teeth, which probably sieved its food"
   },
   {
    "name": "Gymnotrachelus",
@@ -127,10 +127,10 @@
     "a": 0.8
    },
    "basis": {
-    "k": "relatives",
-    "text": "no length was found in a paper we could read, so this is a guess from its being called large for its kind"
+    "k": "popular",
+    "text": "0.8 m is the middle of the sizes read in short extracts, about 60 cm to 1 m; its jaw is about 17 cm long"
    },
-   "note": "a long, strong bony fish, big for its time"
+   "note": "a long, strong bony fish with big teeth, large for its time"
   },
   {
    "name": "Small ray-finned fish",
@@ -146,7 +146,7 @@
     "k": "relatives",
     "text": "no length was found in a paper we could read, so this is a guess from the size of others of their time"
    },
-   "note": "little silvery fish that nearly everyone ate"
+   "note": "little fish that sharks ate, and probably others too"
   },
   {
    "name": "Concavicaris",
@@ -161,9 +161,9 @@
    "basis": {
     "k": "paper",
     "ref": "laville2023",
-    "text": "the shell of a close relative from Oklahoma is a little over 5 cm long"
+    "text": "the shell of a close relative from Oklahoma is more than 5 cm long, and both its ends are missing"
    },
-   "note": "a shrimp-like animal in a folded shell, with huge eyes"
+   "note": "a shrimp-like animal in a folded shell; its relatives had huge eyes"
   },
   {
    "name": "Ammonoids",

@@ -53,7 +53,7 @@
    "nobody is caught in the picture; the meals are told in words and seen as crumbs",
    "the young Dunkleosteus stays by the tree and out of the way of the grown ones",
    "small fish turn together, but the turn starts with the nearest and crosses the shoal",
-   "in the storm everyone goes a little deeper, and the dark line comes a little higher",
+   "in the storm the fish near the top go a little deeper, the dark line climbs to -18, and everything living below -16 moves up so that it stays above the line",
    "whatever sinks goes slowly, and is not followed"
   ]
  },
@@ -379,7 +379,7 @@
    "zone": "water",
    "home": [
     -14,
-    -18
+    -15
    ],
    "away_m": 4,
    "says": "A small shark with a flat, bristly brush on its back. Nobody knows what the brush was for.",
@@ -396,8 +396,8 @@
     -4
    ],
    "away_m": 3,
-   "says": "A big hunter among the bony fishes. Most of its relatives were tiny.",
-   "from": "tegeolepis"
+   "says": "A giant among the bony fishes of its time. Its big teeth suggest a hunter.",
+   "from": "tegeolepis-hunter"
   },
   {
    "name": "Small ray-finned fish",
@@ -421,7 +421,7 @@
     -17
    ],
    "away_m": 2,
-   "says": "A shrimp-like animal folded in a shell, with huge eyes and six grabbing legs.",
+   "says": "A shrimp-like animal folded in a shell. Its relatives had huge eyes and six grabbing legs.",
    "from": "concavicaris",
    "n": 14
   },
@@ -444,7 +444,7 @@
    "zone": "water",
    "home": [
     -3,
-    -18
+    -15
    ],
    "away_m": 1,
    "says": "Tiny swimmers like eels. For more than a hundred years people knew only their mouthparts.",

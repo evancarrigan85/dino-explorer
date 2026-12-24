@@ -22,7 +22,7 @@
     "engelman2023",
     "engelman2024"
    ],
-   "why": "Its jaw bones met like scissors. It was the biggest biter in this sea. Books used to make it 9 metres long. Measured in a new way, it was about 3.4."
+   "why": "Its jaw bones met like scissors. It was one of the biggest biters in this sea. Books used to make it 9 metres long. Measured in a new way, a typical one was about 3.4."
   },
   {
    "name": "Titanichthys",
@@ -32,7 +32,7 @@
     "coatham2020",
     "boyle2017"
    ],
-   "why": "Its jaws were long, thin and toothless. Tested on a computer, they were too weak for hard bites, but would have done well held open. No sieve has been found."
+   "why": "Its jaws were long, thin and toothless. The jaw of a close relative from Morocco, tested on a computer, was too weak for hard bites, but would have done well held open. No sieve has been found."
   },
   {
    "name": "Cladoselache",
@@ -43,7 +43,7 @@
     "jobbins2020",
     "engelman2024"
    ],
-   "why": "Small fish, shrimp-like animals and conodont animals have been found inside these sharks. We read the count in later papers, not in the first one."
+   "why": "Small fish, shrimp-like animals and conodont animals have been found inside these sharks. We read about the count in later papers and popular pages, not in the first paper."
   },
   {
    "name": "Stethacanthus",
@@ -63,7 +63,7 @@
     "jobbins2020",
     "laville2023"
    ],
-   "why": "It had huge eyes and grabbing legs, and swam in the open water. It has been found inside sharks here. How much of the sea lived on it is worked out."
+   "why": "It has been found inside sharks here. Its relatives had huge eyes and grabbing legs, and swam in the open water. How much of the sea lived on it is worked out."
   }
  ],
  "tie": {
@@ -194,13 +194,13 @@
     "sma",
     "con",
     "likely",
-    "Its grabbing legs suit small prey."
+    "The grabbing legs of its relatives suit small prey."
    ],
    [
     "ray",
     "cla",
     "proof",
-    "Small fish were found inside these sharks, and inside a close relative in Morocco."
+    "Small fish were found inside these sharks, and one inside a close relative from Morocco."
    ],
    [
     "con",
@@ -230,7 +230,7 @@
     "ray",
     "teg",
     "likely",
-    "It was a big fish with a hunter’s jaws. A big bony fish here had a shark and an armoured fish inside it. Our text does not name its kind."
+    "Big teeth, set wide apart, suit a hunter. A bony fish here had pieces of shark and armoured fish inside it. Our text does not name its kind or its size."
    ],
    [
     "cla",

@@ -22849,5 +22849,39 @@
 ],
 "first": "",
 "title_expected": "Geochemical and Hydrographic Evolution of the Late Devonian Appalachian Seaway: Linking Sedimentation, Redox, and Salinity Across Time and Space"
+},
+"stack2020": {
+"doi": "10.1093/zoolinnean/zlaa044",
+"title": "Tanyrhinichthys mcallisteri, a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2021,
+"authors": [
+"Stack",
+"Hodnett",
+"Lucas",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Tanyrhinichthys mcallisteri, a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes"
+},
+"carrhlavin2010": {
+"doi": "10.1111/j.1096-3642.2009.00578.x",
+"title": "Two new species of Dunkleosteus Lehman, 1956, from the Ohio Shale Formation (USA, Famennian) and the Kettle Point Formation (Canada, Upper Devonian), and a cladistic analysis of the Eubrachythoraci (Placodermi, Arthrodira)",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2010,
+"authors": [
+"CARR",
+"HLAVIN"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "Carr",
+"title_expected": "Two new species of Dunkleosteus Lehman, 1956, from the Ohio Shale Formation (USA, Famennian) and the Kettle Point Formation (Canada, Upper Devonian), and a cladistic analysis of the Eubrachythoraci (Placodermi, Arthrodira)"
 }
 }

@@ -3,7 +3,7 @@
  "site": "cleveland",
  "title": "The bright roof and the dark floor",
  "current_as_of": "2026-12-24",
- "summary": "The Cleveland Shale of Ohio, about 360 million years ago: a sea with sunlit water full of fish on top, and dark water with almost no oxygen underneath. Four papers were read whole or nearly so (Engelman 2024, Maisey 2007, Klug 2023, Laville 2023). The others were read as abstracts, records and short extracts. Some studies we lean on are not listed, because we could not match them in Crossref, the register we check papers against: Michael Williams’s count of the meals inside these sharks (1990), which we know only from later papers, and Robert Carr’s papers on Gymnotrachelus (1994) and on where Dunkleosteus lived (2010), whose open texts we did read. Only animals named from the Cleveland Shale itself are drawn. The shale took a long time to pile up, so they shared a sea, not one known day.",
+ "summary": "The Cleveland Shale of Ohio, about 360 million years ago: a sea with sunlit water full of fish on top, and dark water with almost no oxygen underneath. Four papers were read whole or nearly so (Engelman 2024, Maisey 2007, Klug 2023, Laville 2023). The others were read as abstracts, records and short extracts. Some studies we lean on are not listed, because we could not match them in Crossref, the register we check papers against. One is Michael Williams’s count of the meals inside these sharks (1990), which we know only from later papers and popular pages. The others are Robert Carr’s papers on Gymnotrachelus (1994) and on where Dunkleosteus lived (2010), whose open texts we did read. Only animals named from the Cleveland Shale itself are drawn. The shale took a long time to pile up, so they shared a sea, not one known day.",
  "layers": {
   "place": [
    {
@@ -30,10 +30,9 @@
     "id": "depth",
     "says": "Nobody is sure how deep it was.",
     "status": "inferred",
-    "why": "One team found the marks of storms in the mud, which means that big waves could reach the bottom. Others think it was deeper, up to about 100 metres. We draw 40 metres.",
+    "why": "One team found the marks of storms in the mud, which means that big waves could reach the bottom, so it was not very deep. Other guesses run from 30 to 100 metres. Those are gathered in Robert Carr’s paper of 2010, which is not in Crossref. We draw 40 metres.",
     "refs": [
-     "alshahrani2014",
-     "engelman2024"
+     "alshahrani2014"
     ]
    }
   ],
@@ -41,10 +40,11 @@
    {
     "id": "open-sea",
     "says": "Open water, far from any beach.",
-    "status": "documented",
-    "why": "The dark mud spreads for more than 80 kilometres, and its fish are swimmers of the open sea.",
+    "status": "inferred",
+    "why": "The dark mud spreads for nearly 80 kilometres out from the old coast, and probably once went further. Its fish are swimmers of the open sea. One team sees it another way, with mud and plant scraps from the land shaping these layers.",
     "refs": [
-     "engelman2024"
+     "engelman2024",
+     "dunkel2022"
     ],
     "look": "no shore in sight; blue-green water in every direction"
    },
@@ -84,7 +84,7 @@
     "id": "black-mud",
     "says": "Black mud, soft as soup. Almost nothing lived on it.",
     "status": "documented",
-    "why": "There are almost no burrows and almost no shells of bottom animals. The mud is black with the remains of tiny algae.",
+    "why": "There are almost no burrows and almost no shells of bottom animals. The mud is black with the remains of tiny algae, and of plants washed from the land.",
     "refs": [
      "engelman2024",
      "dunkel2022",
@@ -138,7 +138,7 @@
     "id": "storms",
     "says": "Storms crossed this sea.",
     "status": "inferred",
-    "why": "One team found layers that storm waves had laid down.",
+    "why": "One team found layers that storm waves had laid down. How the dark water moved in a storm is imagined. A big storm may have stirred the two waters together.",
     "refs": [
      "alshahrani2014"
     ],
@@ -198,7 +198,7 @@
     "id": "shorter",
     "says": "It was about 3.4 metres long, not 9.",
     "status": "documented",
-    "why": "Only its armoured head and chest are usually found, so its length has to be worked out. Older books guessed 5 to 10 metres. In 2023 Russell Engelman measured nearly a thousand kinds of fish from the eye to the back of the head. That distance goes with the length of the whole fish. It gives 3.4 metres for most grown ones and about 4.1 for the largest.",
+    "why": "Only its armoured head and chest are usually found, so its length has to be worked out. Older books guessed 5 to 10 metres. In 2023 Russell Engelman measured nearly a thousand kinds of fish from the eye to the back of the head. That distance goes with the length of the whole fish. It gives about 3.4 metres for a typical grown one and about 4.1 for the largest.",
     "refs": [
      "engelman2023",
      "engelman2024"
@@ -209,7 +209,7 @@
     "id": "built-like-tuna",
     "says": "Short, deep and strong, like a tuna.",
     "status": "inferred",
-    "why": "Its chest armour is very deep for its length, and its backbone was stiff in front. Fishes like that today swim with the tail and keep going. Its tail has never been found whole.",
+    "why": "Its chest armour is very deep for its length, and its backbone was stiff in front. Fishes like that today swim with the tail and keep going. No tail of Dunkleosteus has been described. Its shape is worked out from other fishes.",
     "refs": [
      "engelman2024",
      "johanson2019"
@@ -239,7 +239,7 @@
    },
    {
     "id": "titanichthys",
-    "says": "Titanichthys, a giant with no bite.",
+    "says": "Titanichthys, a giant with thin, toothless jaws.",
     "status": "documented",
     "why": "Its jaws were long, thin and toothless. A nearly whole head and armour was found in this shale.",
     "refs": [
@@ -252,7 +252,7 @@
     "id": "sieving",
     "says": "It probably swam with its mouth open and sieved its food.",
     "status": "inferred",
-    "why": "A computer test showed that its jaws would bend too much in a hard bite, much like those of big fish that sieve today. No sieve has ever been found.",
+    "why": "A computer test on the jaw of its close relative from Morocco showed that a hard bite would have strained it far more than the jaw of Dunkleosteus. Big fish that sieve today have weak jaws too. No sieve has ever been found.",
     "refs": [
      "coatham2020"
     ],
@@ -262,7 +262,7 @@
     "id": "gymnotrachelus",
     "says": "Gymnotrachelus, a smaller armoured fish with big eyes.",
     "status": "documented",
-    "why": "It is known only from this shale. It had wide eye sockets and small rows of points on its jaws.",
+    "why": "It is known only from this shale. It had wide eye sockets and small rows of points on its jaws. This comes from Robert Carr’s paper of 1994, which we read but could not match in Crossref. The paper listed here shows the bony ring round its eye.",
     "refs": [
      "engelman2024"
     ],
@@ -272,7 +272,7 @@
     "id": "cladoselache",
     "says": "Cladoselache, an early shark, slim and quick.",
     "status": "documented",
-    "why": "In this shale even skin, muscle and fins can be kept. Its front fins were wide and stiff. A study in 2023 puts it nearer to today’s ratfish than to today’s sharks.",
+    "why": "In this shale even skin, muscle and fins can be kept. Its front fins were large and wide. A study in 2023 puts it nearer to today’s ratfish than to today’s sharks.",
     "refs": [
      "tomita2015",
      "klug2023",
@@ -284,11 +284,10 @@
     "id": "last-meals",
     "says": "Some sharks still have their last meal inside.",
     "status": "documented",
-    "why": "Michael Williams looked inside many of them. Most held small fish. Others held shrimp-like Concavicaris. About one in eleven held conodont animals. We read his count in later papers, not in his own.",
+    "why": "Michael Williams could name the food in 53 of them. Small fish are said to be the commonest, then shrimp-like Concavicaris, but we read that order only in popular pages. A later paper gives his count for conodont animals, about one shark in eleven.",
     "refs": [
      "zaton2017",
-     "jobbins2020",
-     "klug2023"
+     "jobbins2020"
     ],
     "together": "same-formation"
    },
@@ -316,12 +315,23 @@
    },
    {
     "id": "tegeolepis",
-    "says": "Tegeolepis, a big hunter among the bony fishes.",
+    "says": "Tegeolepis, a giant among the bony fishes of its time.",
     "status": "documented",
-    "why": "Most ray-finned fish of its time were small. This one is called large, but no measurement was open to us.",
+    "why": "Its jaw is about 17 centimetres long, the longest in a study of 19 early ray-finned fishes, the group that most fish today belong to. The whole fish was perhaps 60 centimetres to 1 metre long. We read that in short extracts, not in a full paper.",
     "refs": [
-     "engelman2024",
-     "igielman2026"
+     "igielman2026",
+     "engelman2024"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "tegeolepis-hunter",
+    "says": "It was probably a fast hunter of the open water.",
+    "status": "inferred",
+    "why": "Its teeth were very large and set wide apart, with fangs at the front. One paper passes on the view that it was a fast swimmer of the open sea. We read this in short extracts.",
+    "refs": [
+     "igielman2026",
+     "stack2020"
     ],
     "together": "same-formation"
    },
@@ -329,9 +339,9 @@
     "id": "small-fish",
     "says": "Small ray-finned fish, in numbers.",
     "status": "documented",
-    "why": "They are the commonest food found inside the sharks here. After this sea emptied, it was sharks and fish of their kind that filled the seas again.",
+    "why": "They are found inside the sharks here, and are said to be their commonest food. We have not read the count itself. A close relative of these sharks, from Morocco, had one in its stomach too. Thin bony rays hold their fins open, as in most fish today. After so many fishes died out, it was sharks and fish of their kind that filled the seas again.",
     "refs": [
-     "zaton2017",
+     "klug2023",
      "sallan2010"
     ],
     "together": "same-formation"
@@ -340,7 +350,7 @@
     "id": "concavicaris",
     "says": "Concavicaris, all eyes and shell.",
     "status": "documented",
-    "why": "Three pairs of grabbing legs and very big eyes, folded in a shell. Its kind swam above sea floors that had little oxygen.",
+    "why": "Three pairs of grabbing legs and very big eyes, folded in a shell. We know its eyes and legs from relatives, above all one found in Morocco. Its kind swam above sea floors that had little oxygen.",
     "refs": [
      "jobbins2020",
      "laville2023"
@@ -371,9 +381,9 @@
    },
    {
     "id": "eating-each-other",
-    "says": "Armoured fishes and sharks ate each other.",
+    "says": "Armoured fishes and other fishes ate each other.",
     "status": "inferred",
-    "why": "Fossils here show it going both ways. We read of a shark’s spine stuck in the mouth of an armoured fish, and of an armoured fish inside a big bony fish. Which kinds they were, our text did not say.",
+    "why": "We read of a shark’s spine stuck in the mouth of an armoured fish, and of a bony fish with pieces of shark and armoured fish inside it. Which kinds they were, our text did not say.",
     "refs": [
      "engelman2024"
     ],
@@ -383,7 +393,7 @@
     "id": "kept",
     "says": "What sank into the dark was seldom eaten.",
     "status": "documented",
-    "why": "No crabs, worms or fish were waiting on the bottom. So sharks, which have no bones, are kept here with their skin on.",
+    "why": "Almost no animals lived on the bottom, so there was hardly anyone to eat it. So sharks, which have no bones, are kept here, some with their skin on.",
     "refs": [
      "engelman2024"
     ],
@@ -423,7 +433,7 @@
     "id": "room-for-the-big-one",
     "says": "Everyone makes room when Dunkleosteus comes.",
     "status": "imagined",
-    "why": "It was the biggest biter here. How the others behaved is a guess.",
+    "why": "It was one of the biggest biters in this sea. How the others behaved is a guess.",
     "refs": []
    },
    {
@@ -449,11 +459,12 @@
   "discovery": [
    {
     "id": "found",
-    "says": "Dunkleosteus was first described in 1873.",
+    "says": "Dunkleosteus was first described in 1873, under another name.",
     "status": "documented",
-    "why": "John Newberry named it from fossils found in Ohio.",
+    "why": "John Newberry described it from fossils found in Ohio, and called it Dinichthys. It has been Dunkleosteus since 1956.",
     "refs": [
-     "engelman2024"
+     "engelman2024",
+     "carrhlavin2010"
     ]
    },
    {
