@@ -16,7 +16,7 @@ export const place: Place = { id: 'tendaguru', land: 'p-tendaguru', round: ROUND
     { at: 92, air: { sky: ['#4a86a4', '#dbe9e6'], fog: '#c6dad8', glow: '#fff6dc', sun: sun(-0.25, 0.80), light: [1.75, 1.64, 1.40], shade: [0.42, 0.52, 0.62], far: 0.0010, bloom: 0.45 } },
     { at: 118, air: { sky: ['#3f7894', '#cfdfdd'], fog: '#b9ced0', glow: '#fff1d0', sun: sun(-0.55, 0.66), light: [1.72, 1.56, 1.28], shade: [0.38, 0.48, 0.58], far: 0.0010, bloom: 0.45 } },
     { at: 146, air: { sky: ['#3c5866', '#c6bd9f'], fog: '#aaa287', glow: '#ffe2a2', sun: sun(-0.82, 0.46), light: [1.72, 1.44, 1.02], shade: [0.33, 0.39, 0.45], far: 0.0015, deep: 1.18, bloom: 0.55 } },
-    { at: 181, air: { sky: ['#34435c', '#8f9aa6'], fog: '#8d98a3', glow: '#ffd68c', sun: sun(-1.05, 0.26), light: [2.10, 1.50, 0.84], shade: [0.33, 0.39, 0.50], far: 0.0011, bloom: 0.55 } },
+    { at: 181, air: { sky: ['#34435c', '#8f9aa6'], fog: '#8d98a3', glow: '#ffd68c', sun: sun(-1.05, 0.26), light: [2.70, 1.86, 1.00], shade: [0.34, 0.39, 0.49], far: 0.0011, bloom: 0.55 } },
     { at: 212, air: { sky: ['#41587a', '#f0a877'], fog: '#b99a90', glow: '#ff9d5a', sun: sun(-0.98, 0.075), light: [1.62, 0.92, 0.50], shade: [0.30, 0.34, 0.47], thick: 0.001, far: 0.0010, bloom: 0.9 } }],
   cues: [
     { at: 0, kind: 'arrive', who: [], look: [TREE[0] - 3, TREE[1], 11, 9.6, W], up: 6 },

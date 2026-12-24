@@ -25,7 +25,7 @@ export const high = (x: number, z: number) => { const q = wrap(x), home = sm(520
   for (const [X, Z, H, L, W] of RISES) { const dx = q - X, l = dx < 0 ? L * 1.7 : L * 0.62; h += H * Math.exp(-((dx / l) ** 2) - ((z - Z - 0.12 * dx) / W) ** 2); }
   h -= 0.5 * gut(q, z); for (const [X, Z, r] of POOLS) h -= 0.38 * g2(q, z, X, Z, r, r * 0.8);
   // the channel: one bank steeper than the other, by turns
-  const bend = 0.5 + 0.5 * Math.sin((q + 20) * 0.058 + (south ? 0 : Math.PI)), slump = 0.5 + 0.5 * Math.sin(q * 0.37 + 2 * Math.sin(q * 0.13)); h = h + (-1.75 - h) * (1 - sm(0.55 - 0.25 * bend, 1.0 + 1.15 * bend + 0.35 * slump, w + 0.07 * Math.sin(q * 0.9 + 1.4 * Math.sin(q * 0.31)) + 0.04 * Math.sin(q * 2.1)));
+  const bend = 0.5 + 0.5 * Math.sin((q + 20) * 0.058 + (south ? 0 : Math.PI)), slump = 0.5 + 0.5 * Math.sin(q * 0.37 + 2 * Math.sin(q * 0.13)); h = h + (-1.75 - h) * (1 - sm(0.55 - 0.25 * bend, 1.0 + 1.15 * bend + 0.35 * slump, w + 0.06 * Math.sin(q * 0.47 + 1.9 * Math.sin(q * 0.23)) + 0.022 * Math.sin(q * 1.27 + 2.6 * Math.sin(q * 0.41))));
   // the lagoon, the bank of sand with its low places, and the open sea
   const out = sm(shore, shore + 34, q); h += (-1.9 - h) * out; const b = q - barAt(z), crest = 0.75 + 0.55 * Math.sin(z * 0.029 + 1) + 0.35 * Math.sin(z * 0.077); h += (crest + 1.9) * Math.exp(-((b / (b < 0 ? 15 : 9)) ** 2)) * out; h -= 5 * sm(10, 60, b);
   return h + (0.8 - h) * home; };

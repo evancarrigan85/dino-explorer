@@ -2,7 +2,7 @@
 // upside down in the wet; and the wind, which you see by what it carries. One clock and one wind for all of it. What the day does, hour by hour, is HOURS: the scene's own words (content/dioramas/tendaguru.json, `acts`) follow it.
 import { GL_PACKS, layer } from '../../textures/packs';
 import { LAYER } from '../../land/paint';
-import { FAR, LONG, NEAR, NX, type V3 } from '../../land/world';
+import { FAR, NEAR, NX, type V3 } from '../../land/world';
 import type { Layer, Paint } from '../../engine/stage';
 import { POOLS, sm } from './land';
 export const ROUND = 240;
@@ -19,7 +19,11 @@ const RUN = (() => { const L = [0]; for (let i = 0; i < ROUND * 4; i++) { const 
 const bloomAt = (t: number) => { const u = turnOf(t); let v = 0; for (const [s, k] of [[163, 0.6], [174, 1], [181.5, 0.8], [189, 0.9], [198, 0.5]]) { const q = u - s; if (q > 0 && q < 5) v += k * sm(0, 0.35, q) * Math.exp(-q / 1.1); } return v; };
 
 const f = (x: number) => x.toFixed(4), KX = Math.cos(SEA), KZ = Math.sin(SEA);
-const SAME = `uniform vec4 day, went, more;   // (day: tide, how hard the wind blows, sand on it, the storm; went: the clouds' way, how far the wind has blown, heat; more: cloud, mist, light in the storm, which part)
+/** the height of the ground, read smoothly between the points it is known at: the water finds its edge along it, and must not find a staircase */
+const EVEN = `float even(vec2 p){ vec2 n=vec2(${NX}.,400.), c=uvOf(p)*n-.5, i=floor(c), f=c-i, g=1.-f, a=g*g*g/6., b=(4.-6.*f*f+3.*f*f*f)/6., e=f*f*f/6., s=a+b, r=1.-s, A=(i-.5+b/s)/n, B=(i+1.5+e/r)/n; return s.y*(s.x*textureLod(hgt,vec2(A.x,A.y),0.).r+r.x*textureLod(hgt,vec2(B.x,A.y),0.).r)+r.y*(s.x*textureLod(hgt,vec2(A.x,B.y),0.).r+r.x*textureLod(hgt,vec2(B.x,B.y),0.).r); }
+#define high even
+`;
+const SAME = EVEN + `uniform vec4 day, went, more;   // (day: tide, how hard the wind blows, sand on it, the storm; went: the clouds' way, how far the wind has blown, heat; more: cloud, mist, light in the storm, which part)
 const vec2 K=vec2(${f(KX)},${f(KZ)}), Kp=vec2(${f(-KZ)},${f(KX)});
 float barOf(float z){ return 146.+10.*cos(z*.011)+4.*sin(z*.043); }
 // the clouds lie in long streets, drawn out along the wind, so that they run together at the skyline where the wind goes
@@ -43,7 +47,7 @@ vec3 heavenAir(vec3 d,float fine){ float u=max(d.y,.004), k=fogK.x*exp(-eye.y*fo
 // small waves before the wind, as slopes: six lots of them, none quite the same way, so that no pattern shows. The finest are lost with distance
 vec2 chop(vec2 p,float d){ vec2 s=vec2(0.); float w=2.6*ns(p*.21)+1.3*ns(p*.83+5.), k=2.3; for(int i=0;i<6;i++){ float f0=float(i), a=.95*sin(f0*2.4+.6); vec2 e=K*cos(a)+Kp*sin(a); s+=e*cos(dot(p,e)*k-T*sqrt(9.8*k)*.75+w*(1.+.35*f0)+f0*2.1)*exp(-d*k*.0045)*(.55+.9*ns(p*(.16+.07*f0)+f0*9.)); k*=1.63; } return s*.40; }
 // cloud shadows go over the flats like sails: how much of the sun is left
-float sails(vec2 p){ return mix(1.,.36,smoothstep(.25,.6,more.x)*smoothstep(shut()-.03,shut()+.07,street(p*.0075+went.xy))); }
+float sails(vec2 p){ return mix(1.,.36+.34*day.w,smoothstep(.25,.6,more.x)*smoothstep(shut()-.03,shut()+.07,street(p*.0075+went.xy))); }
 `;
 /** the sand, its marks and its wet: one reading of it for all who paint on it */
 const SAND = `
@@ -57,7 +61,7 @@ float filmOf(float so,float m){ return smoothstep(-.004,.009,so*.135-.074-m); }
 const vec2 GO=vec2(-.7716,-.6361), P0=vec2(14.35,27.0);
 vec4 track(vec2 p,out vec2 v0){ v0=vec2(0.); vec4 o=vec4(0.); vec2 q=p-P0; float s=dot(q,GO), c=dot(q,vec2(-GO.y,GO.x))+1.3*sin(s*.045)*smoothstep(30.,60.,s); if(abs(c)>2.2||s<-14.||s>150.) return o; for(int e=0;e<2;e++){ float g=e==0?1.:-1., n=floor((s-(e==0?0.:2.15))/4.3+.5), S=n*4.3+(e==0?0.:2.15); float j=h2(vec2(n,g)); for(int k=0;k<2;k++){ vec2 v=vec2(s-S-(k==0?0.:.86)-.12*j,c-g*(.82+.08*j)-(k==0?0.:.10*g))/(k==0?vec2(.50,.40):vec2(.21,.30)); float a=atan(v.y,v.x), r=length(v)*(1.+.07*sin(a*3.+j*9.)+.05*sin(a*7.+j*31.)+(k==0?.05*max(0.,cos(a*4.))*step(0.,v.x):.12*cos(a))); float in0=smoothstep(1.,.80,r), lip=smoothstep(1.55,1.06,r)*(1.-in0); if(in0>o.x){ o.x=in0; o.z=n+float(e)*.5; v0=v; o.w=float(k); } o.y=max(o.y,lip); } } return o; }
 `;
-const GRID_V = LAYER.HEAD + LAYER.AIR + `uniform mat4 PV; uniform vec4 grid; uniform float lift, sinks, least; out vec3 w; void main(){ int n=int(grid.x)+1; float i=float(gl_VertexID%n), j=float(gl_VertexID/n); float x=(floor(eye.x/5.)*5./grid.y-grid.x*.5+i)*grid.y, v=(grid.z+j*grid.w+.5)/400.; float z=sinh(A0-v*(A0+B0))*14.; float y=textureLod(hgt,vec2(x/${LONG}.+${(0.5 / NX).toFixed(7)},v),0.).r; y=max(y,least)+lift; if(sinks>.5&&abs(x-eye.x)<62.&&z<30.&&z>-54.) y-=.8; w=vec3(x,y,z); gl_Position=PV*vec4(w,1.); }`;
+const GRID_V = LAYER.HEAD + LAYER.AIR + EVEN + `uniform mat4 PV; uniform vec4 grid; uniform float lift, sinks, least; out vec3 w; void main(){ int n=int(grid.x)+1; float i=float(gl_VertexID%n), j=float(gl_VertexID/n); float x=(floor(eye.x/5.)*5./grid.y-grid.x*.5+i)*grid.y, v=(grid.z+j*grid.w+.5)/400.; float z=sinh(A0-v*(A0+B0))*14.; float y=high(vec2(x,z)); y=max(y,least)+lift; if(sinks>.5&&abs(x-eye.x)<62.&&z<30.&&z>-54.) y-=.8; w=vec3(x,y,z); gl_Position=PV*vec4(w,1.); }`;
 const SHEET_V = LAYER.HEAD + LAYER.AIR + `uniform mat4 PV; uniform vec4 day; uniform float lift; out vec3 w; void main(){ vec2 c=vec2(gl_VertexID%2,gl_VertexID/2); w=vec3(eye.x+(c.x*2.-1.)*2200.,day.x+lift,mix(${FAR}.*.97,${NEAR}.,c.y)); gl_Position=PV*vec4(w+vec3(0.,.045,0.),1.); }`;   // (held a little proud of the sand, so that the sand's own ripples make its edge, and not the sheet they lie on)
 const LIT = `vec3 lights(vec3 N,vec3 w,float open){ float dy=sails(w.xz)*shade(w)*texture(pic,uvOf(w.xz)).w, l=clamp(dot(N,sunD)/mix(1.,max(.12,sunD.y),.72),0.,1.4); return shadeC*(.40+.62*open)*(.84+.16*N.y)+lightC*.66*l*dy; }
 `;
@@ -72,7 +76,7 @@ void main(){ vec2 p=w.xz; float d=distance(w,eye), G=windAt(p).z; vec4 g=texture
   float ax=dot(p,K), bx=dot(p,Kp), dry=smoothstep(.62,.10,so+.35*(mid-.5)+m*4.); vec3 c=mix(soil0*mix(vec3(1.),vec3(.86,.98,.96),big),soil1*(.90+.22*big),dry); float lam=ns(vec2(ax*.13,bx*1.1+2.*ns(p*.13)))*.6+ns(vec2(ax*.45,bx*4.3))*.4; c*=mix(1.,.72+.56*lam,.35+.6*dry); c*=.95+.10*mid;
   if(packed0>.5){ float n0=exp(-d*.10); if(n0>.03){ vec4 a=pk(p/1.7,${layer('sand').toFixed(1)}), b=pk(p*mat2(.8,.6,-.6,.8)/.55,${layer('sand').toFixed(1)}); c*=1.+(a.z*.22+b.z*.40)*n0; rel+=(a.xy*.10+b.xy*.16)*n0; } }
   // the steep sides of the channel show the layers they are cut from: ripple, sand, mud
-  float cut=smoothstep(.035,.16,steep); c=mix(c,mix(soil0*1.05,soil1*1.0,smoothstep(.3,.7,ns(vec2(w.y*15.+.8*ns(p*.8),2.))*.6+ns(vec2(w.y*37.,p.x*.15+p.y*.15))*.4)),cut*.85); film*=1.-cut;
+  float cut=smoothstep(.035,.16,steep); c=mix(c,mix(soil0*1.05,soil1*1.0,smoothstep(.2,.8,.5+(ns(vec2(w.y*11.+.9*ns(p*.8),2.))-.5)*exp(-d*.05)+(ns(p*vec2(1.7,2.3))-.5)*.5)),cut*.7); film*=1.-cut;
   // mud that dried and cracked, on the flats the sea seldom reaches
   float ck=smoothstep(.54,.66,ns(p*.065+40.))*smoothstep(.42,.12,so)*smoothstep(.55,.15,w.y)*exp(-d*.035); if(ck>.02){ vec2 q=p*2.3+.35*vec2(ns(p*3.),ns(p*3.+9.)), i=floor(q), f0=q-i; float a=9., b=9., id=0.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){ vec2 h=vec2(x,y); vec2 r=h+vec2(h2(i+h),h2(i+h+31.))*.84+.08-f0; float l=dot(r,r); if(l<a){ b=a; a=l; id=h2(i+h+7.); } else b=min(b,l); } float gap=sqrt(b)-sqrt(a), cr=smoothstep(.11,.02,gap); c=mix(c,mix(c,soil0*1.15,.35)*(.92+.16*id),ck*.7); c*=1.-.62*cr*ck; rel+=ck*(vec2(id-.5,h2(vec2(id,3.))-.5)*.22); }
   // the wrack line, where the last tide stopped: dark needles and broken shell, and a thread of dried foam
@@ -130,7 +134,7 @@ const rows = (z: number) => { const g = (d: number) => Math.asinh(d / 14), a = g
 export const layers = (): Layer[] => {
   const tell = (P: Paint, u: Uni) => { const h = hour(P.S.t), run = blown(P.S.t), gl = P.gl; gl.uniform4f(u('day'), h[1], Math.abs(h[2]), h[3], h[4]); gl.uniform4f(u('went'), -KX * run * 0.060, -KZ * run * 0.060 - 0.0012 * P.S.t, run, h[6]); gl.uniform4f(u('more'), h[5], h[7], bloomAt(P.S.t), 0); };
   const lens = (P: Paint, u: Uni) => { P.gl.uniformMatrix3fv(u('look'), false, [...P.view.r, ...P.view.u, ...P.view.b]); P.gl.uniform2f(u('lens'), P.view.tx, P.view.ty); };
-  const ground = (P: Paint, u: Uni, wide: boolean, lift = 0, least = -99) => { const { gl } = P, a = P.keep('near', () => net(gl, 112, R1 - R0)), b = P.keep('far', () => net(gl, 256, 199)); gl.uniform1f(u('lift'), lift); gl.uniform1f(u('least'), least); gl.uniform1f(u('sinks'), 0); gl.uniform4f(u('grid'), 112, 1.25, R0, 1); gl.bindVertexArray(a.vao); gl.drawElements(gl.TRIANGLES, a.n, gl.UNSIGNED_INT, 0); if (wide) { gl.uniform1f(u('sinks'), 1); gl.uniform4f(u('grid'), 256, 5, 0, 2); gl.bindVertexArray(b.vao); gl.drawElements(gl.TRIANGLES, b.n, gl.UNSIGNED_INT, 0); } gl.bindVertexArray(P.none); };
+  const ground = (P: Paint, u: Uni, wide: boolean, lift = 0, least = -99, fine = true) => { const { gl } = P, a = fine ? P.keep('near', () => net(gl, 224, R1 - R0)) : P.keep('rough', () => net(gl, 112, R1 - R0)), b = P.keep('far', () => net(gl, 256, 199)); gl.uniform1f(u('lift'), lift); gl.uniform1f(u('least'), least); gl.uniform1f(u('sinks'), 0); gl.uniform4f(u('grid'), fine ? 224 : 112, fine ? 0.625 : 1.25, R0, 1); gl.bindVertexArray(a.vao); gl.drawElements(gl.TRIANGLES, a.n, gl.UNSIGNED_INT, 0); if (wide) { gl.uniform1f(u('sinks'), 1); gl.uniform4f(u('grid'), 256, 5, 0, 2); gl.bindVertexArray(b.vao); gl.drawElements(gl.TRIANGLES, b.n, gl.UNSIGNED_INT, 0); } gl.bindVertexArray(P.none); };
   const sheet = (P: Paint, u: Uni, lift: number) => { P.gl.uniform1f(u('lift'), lift); P.gl.bindVertexArray(P.none); P.gl.drawArrays(P.gl.TRIANGLE_STRIP, 0, 4); };
   let copy: { size: string; fb: WebGLFramebuffer; pic: WebGLTexture; deep: WebGLTexture } | null = null;
   /** the picture as it is so far, and how far away each of its points is, to be read from */
@@ -145,7 +149,7 @@ export const layers = (): Layer[] => {
       let u = P.use('far', FAR_V, FAR_F); tell(P, u); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 302, 7);
       if (!slow || h[6] > 0.05) { const c = soFar(P); if (!slow) { for (const s of [false, true]) { u = P.use(s ? 'mirrorS' : 'mirror', s ? SHEET_V : GRID_V, MIRROR_F(s)); tell(P, u); take(P, u, c); gl.uniformMatrix4fv(u('PV'), false, P.view.M); if (s) sheet(P, u, 0.002); else ground(P, u, false, 0.002); } }
         if (h[6] > 0.05) { gl.disable(gl.DEPTH_TEST); u = P.use('heat', LAYER.HEAD + `out vec2 q; void main(){ q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); gl_Position=vec4(q,0.,1.); }`, HEAT_F); tell(P, u); lens(P, u); take(P, u, c); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); } }
-      if (h[3] > 0.02 || h[7] > 0.02) { u = P.use('drift', GRID_V, DRIFT_F); tell(P, u); for (const l of slow ? [0.06, 0.25] : [0.03, 0.09, 0.18, 0.32, 0.55, 0.9, 1.45]) ground(P, u, false, l, h[1]); }
+      if (h[3] > 0.02 || h[7] > 0.02) { u = P.use('drift', GRID_V, DRIFT_F); tell(P, u); for (const l of slow ? [0.06, 0.25] : [0.03, 0.09, 0.18, 0.32, 0.55, 0.9, 1.45]) ground(P, u, false, l, h[1], false); }
       if (h[2] > 0.05) { u = P.use('bits', BITS_V, BITS_F); tell(P, u); gl.bindVertexArray(P.none); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, slow ? 70 : 210); }
       gl.depthMask(true); } }]; };
 export type { V3 };
