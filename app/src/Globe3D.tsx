@@ -12,7 +12,7 @@ import { GlobeControls } from './globeControls';
 import { ball } from './moment/ball';
 import { GW, GH, WL_MAX, REACH_A, treeline, drawnClass, type Find, type Made, type PastLake, type Pic, type Region, type WaterCount } from './moment/build';
 import { Maker, type Moment } from './moment/make';
-import { breathe, later as whenIdle, run as runPace, sharp, wake as wakePace } from './engine/pace';
+import { breathe, later as whenIdle, fingered, run as runPace, wake as wakePace } from './engine/pace';
 import { loadEngine, startEngine, timeWords, periodAt } from './earth';
 import { Speed } from './Speed';
 import type { DialMark } from './TimeDial';
@@ -798,7 +798,6 @@ export function Globe3D() {
   useEffect(() => { if (!layOpen) return; const off = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !laySheetNow() && !layRef.current?.contains(e.target as Node)) setLayOpen(false); };
     document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [layOpen]);
   const sceneRef = useRef<(P: Place) => void>(() => {}), onDoor = useCallback((id: string) => { const P = PLACES.find(q => q.id === id); if (!P) return false; sceneRef.current(P); return true; }, []);
-  const [settled, setSettled] = useState(false);   // (the first Earth is there, sharp: now the small pictures under it may be painted)
   const onLifeRef = useRef<(x: Life) => void>(() => {});
   const [sheetUp, setSheetUp] = useState(false);   // on a phone: an open card raised over the globe (otherwise it takes the time panel's place)
   const [townCard, setTownCard] = useState<TownCard | null>(null), [townAsk, setTownAsk] = useState(false), [town, setTownState] = useState<Town | null>(savedTown);
@@ -818,7 +817,7 @@ export function Globe3D() {
     const el = host.current!; let live = true;
     const phone = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
     let renderer: THREE.WebGLRenderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { setNoGL(true); return; }
+    try { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, depth: false, powerPreference: 'high-performance' }); }   /* (nothing is drawn straight onto the canvas: its edges are smoothed in the pictures below, so it need hold neither depth nor four samples a point) */ catch { setNoGL(true); return; }
     // the picture's sharpness: full when the globe is still; lighter while a hand turns it or it glides (the full picture follows when it stops)
     const PR_FULL = Math.min(devicePixelRatio, 2), PR_MOVE = Math.max(0.75, PR_FULL * 0.55);
     renderer.setPixelRatio(PR_FULL); renderer.setClearColor(0x000000, 0);
@@ -828,8 +827,12 @@ export function Globe3D() {
     // (a lighter frame is drawn smaller into a picture of its own and stretched onto the canvas; the canvas itself keeps its size: resized at the
     // start and end of every turn, and twice at every change of moment, it reallocated its drawing buffers each time, a visible hitch, Dec 2026)
     const moveRT = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false });
+    // (and the sharp one, for when it stands still, is painted a strip at a time into the smoothing picture `strip`, each strip laid in its place in `still`, and shown when the last is in: painted all at once it made
+    //  a slow phone stand, 24 Dec 2026)
+    const strip = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false }), still = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false });
+    const uBlit = { value: moveRT.texture }, lay = (from: THREE.WebGLRenderTarget, to: THREE.WebGLRenderTarget | null) => { uBlit.value = from.texture; renderer.setRenderTarget(to); renderer.autoClear = false; renderer.render(blitScene, blitCam); renderer.autoClear = true; };
     const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), blitScene = new THREE.Scene();
-    blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uT: { value: moveRT.texture } }, glslVersion: THREE.GLSL3,
+    blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uT: uBlit }, glslVersion: THREE.GLSL3,
       depthTest: false, depthWrite: false, blending: THREE.NoBlending,
       vertexShader: 'out vec2 vU; void main() { vU = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: 'uniform sampler2D uT; in vec2 vU; layout(location = 0) out vec4 o; void main() { o = texture(uT, vU); }' })));
@@ -1484,25 +1487,46 @@ export function Globe3D() {
     const touched = { v: false }; let stepping: string | null = null;
     const CMP = { ro: NaN, st: -1 };   // (what the compass shows now)   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
-    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, strips: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0;   // (lastCam: when the camera last moved)
-    let drawnPR = PR_FULL;   // (the sharpness of the last frame drawn: the canvas's own, or a lighter one's)
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: how many of its pictures came late at the smallest size: such a device turns the Earth for a few seconds only)
+    let drawnPR = 0;   // (the sharpness of the picture on the canvas: its own, or a lighter one's; 0, none yet)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
     // drawn sharper, up to the still picture's own (then nothing changes when the hand stops). (The belts' patches are kept in a moving frame: left
     // out, a fifth less work, the green of a coast faded as the hand moved and came back when it stopped, Dec 2026)
     // (what this device managed is remembered on it, so the next visit's first turn starts there: beforeus.globe3d.pr)
-    const PR_MIN = Math.max(0.5, PR_FULL * 0.35), PR_KEY = 'beforeus.globe3d.pr', FPS = { ema: 0, min: 1e9, n: 0, prev: 0 };
+    const PR_MIN = Math.max(0.5, PR_FULL * 0.35), PR_KEY = 'beforeus.globe3d.pr', FPS = { ema: 0, min: 1e9, n: 0, prev: 0, slow: 0 };
     let prMove = (() => { try { const v = +(localStorage.getItem(PR_KEY) || 0); return v >= PR_MIN && v <= PR_FULL ? v : PR_MOVE; } catch { return PR_MOVE; } })();
-    const pace = (now: number) => { const iv = now - FPS.prev; FPS.prev = now; if (iv <= 2 || iv > 250) return;
+    const setMove = (x: number) => { const v = Math.max(PR_MIN, Math.min(PR_FULL, x)); if (v === prMove) return; prMove = v; try { localStorage.setItem(PR_KEY, v.toFixed(3)); } catch { /* */ } };
+    // `iv`: how long the last frame took to come round; `slowest`: the pace wanted (a hand's frames as fast as the screen shows them; the slow turn's thirty a second)
+    const pace = (iv: number, slowest = 17.5) => { if (iv <= 2 || iv > 1500) return;
+      // (far too slow, twice running: no need to watch it for eight frames. It is made as much smaller as it is too slow, at once)
+      if (iv > slowest * 4) { if (++FPS.slow >= 2) { FPS.slow = 0; FPS.n = 0; FPS.ema = 0; setMove(prMove * Math.max(0.6, Math.sqrt(slowest * 2 / iv))); } return; } FPS.slow = 0;
       FPS.min = Math.min(FPS.min, Math.max(6.5, iv)); FPS.ema = FPS.ema ? FPS.ema * 0.8 + iv * 0.2 : iv; if (++FPS.n < 8) return; FPS.n = 0;
-      const goal = Math.min(FPS.min, 17.5);
-      const was = prMove;
-      if (FPS.ema > Math.max(goal, 16.7) * 1.35 && prMove > PR_MIN) prMove = Math.max(PR_MIN, prMove * 0.85);
-      else if (FPS.ema < goal * 1.12 && prMove < PR_FULL) prMove = Math.min(PR_FULL, prMove * 1.08 > PR_FULL * 0.96 ? PR_FULL : prMove * 1.08);
-      if (prMove !== was) try { localStorage.setItem(PR_KEY, prMove.toFixed(3)); } catch { /* */ } };
-    const setPR = (x: number) => { if (drawnPR === x) return; drawnPR = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
+      const goal = slowest > 20 ? slowest : Math.min(FPS.min, slowest);
+      if (FPS.ema > Math.max(goal, 16.7) * 1.35 && prMove > PR_MIN) setMove(prMove * 0.85);
+      else if (FPS.ema < goal * 1.12 && prMove < PR_FULL) setMove(prMove * 1.08 > PR_FULL * 0.96 ? PR_FULL : prMove * 1.08); };
+    let scaled = PR_FULL; const scale = (x: number) => { U.uDpr.value = x; if (scaled === x) return; scaled = x; for (const m of [findMat, rockMat, starMat]) m.uniforms.uScale.value = x; };
+    // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
+    // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
+    const light0 = () => { const f = camera.position.clone().normalize(), r = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), u = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);   // (the screen's own across and up, whichever way north is turned)
+      U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize();
+      U.uRelL.value.copy(f).multiplyScalar(0.45).addScaledVector(r, -0.63).addScaledVector(u, 0.63).normalize();
+      if (L.inside) cutFrame(f, r, u, CUT_AIM).forEach((v, i) => U.uN.value[i].set(v[0], v[1], v[2]));   // (the cut turns with the reader: it always faces them)
+      U.uCam.value.copy(camera.position); };
+    // a moving frame: smaller, and stretched over the canvas
+    const drawLight = () => { SH.y = -1; drawnPR = prMove; scale(prMove); const rw = Math.max(1, Math.round(BOX.w * prMove)), rh = Math.max(1, Math.round(BOX.h * prMove)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
+      renderer.setRenderTarget(moveRT); renderer.render(scene, camera); lay(moveRT, null); PERF.light++; };
+    // the sharp one, a strip of it now, from the top down (all: the whole of it, for a check that reads the canvas at once). How much a frame may carry follows how soon the next frame came: a half, a quarter, down to a
+    // sixty-fourth. True when the last strip is in and the picture is shown
+    const SH = { y: -1, part: 8, at: 0, n: 0 }, sharpen = (now: number, all = false) => { const w = renderer.domElement.width, h = renderer.domElement.height;
+      if (still.width !== w || still.height !== h) { still.setSize(w, h); SH.y = -1; } if (SH.y < 0 || all) { SH.y = 0; SH.n = 0; }
+      if (SH.n && !all) { const iv = now - SH.at; if (iv < 40 && SH.part > 2) SH.part /= 2; else if (iv > 70 && SH.part < 64) SH.part *= 2; }
+      const rows = Math.ceil(h / (all ? 2 : SH.part)); if (strip.width !== w || strip.height !== rows) strip.setSize(w, rows); scale(PR_FULL);
+      do { const y = h - SH.y - rows;   // (each strip is the whole picture's own frame, let hang over the strip's edges: so it is, to the point, what it would have been in one piece)
+        strip.viewport.set(0, -y, w, h); renderer.setRenderTarget(strip); renderer.render(scene, camera); still.viewport.set(0, y, w, rows); lay(strip, still); SH.y += rows; SH.n++; } while (all && SH.y < h);
+      SH.at = now; PERF.strips++; if (SH.y < h) return; lay(still, null); SH.y = -1; drawnPR = PR_FULL; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
     let dioT = NaN, dioV: { P: Place; v: THREE.Vector3 }[] = [], overId = '';   // the places with a diorama, where each lay at the moment shown, and the one the view is over
     const frame = (now: number, force = false) => {
@@ -1532,25 +1556,17 @@ export function Globe3D() {
         const len = camera.position.length(), hit = len <= OVER_DIST && !stepping ? dioV.find(o => o.v.dot(camera.position) / len >= OVER_COS) : undefined, id = hit ? hit.P.id : '';
         if (id !== overId) { overId = id; setOver(hit ? hit.P : null); } }
       if (held || anim || (moved && !spin)) lastMove = now; if (moved) lastCam = now;
-      // the slow turn at rest is drawn sharp, at most 30 times a second; a hand or a glide is drawn lighter until a fifth of a second after it stops
-      const light = !force && now - lastMove < 200;
-      const pr = light ? Math.min(prMove, PR_FULL * sharp()) : spin && !force ? PR_FULL * sharp() : PR_FULL;   // (the slow turn is a moving picture too: a device that cannot keep up with it gets it softer, and sharp when it rests)
-      const draw = force || anim || dirty || (moved && !(spin && now - lastDraw < 30)) || (!light && drawnPR !== pr);
-      if (draw) { if (light && now - lastDraw < 250) pace(now); else FPS.prev = now;
-      setPR(pr); dirty = false; lastDraw = now;
-      // the light comes from over the viewer's left shoulder, about 30° from the line of sight (as a painted globe is lit): all of the globe
-      // that faces you is in the light, the relief casts its light and shade, and only a thin rim at the lower right turns away
-      const f = camera.position.clone().normalize(), r = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), u = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);   // (the screen's own across and up, whichever way north is turned)
-      U.uSun.value.copy(f).multiplyScalar(0.86).addScaledVector(r, -0.42).addScaledVector(u, 0.30).normalize(); U.uDpr.value = drawnPR;
-      U.uRelL.value.copy(f).multiplyScalar(0.45).addScaledVector(r, -0.63).addScaledVector(u, 0.63).normalize();
-      if (L.inside) cutFrame(f, r, u, CUT_AIM).forEach((v, i) => U.uN.value[i].set(v[0], v[1], v[2]));   // (the cut turns with the reader: it always faces them)
-      U.uCam.value.copy(camera.position);
-      const p0 = performance.now();
-      if (drawnPR === PR_FULL) renderer.render(scene, camera);
-      else { const rw = Math.max(1, Math.round(BOX.w * drawnPR)), rh = Math.max(1, Math.round(BOX.h * drawnPR)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
-        renderer.setRenderTarget(moveRT); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(blitScene, blitCam); PERF.light++; }
+      // whatever moves is drawn lighter, until a fifth of a second after it stops; then the sharp picture is painted behind it, in strips, and takes its place. The slow turn (6 px a second) gets thirty pictures a second at the most,
+      // and a device that needs longer for one gets fewer, never a queue of them
+      const wait = now - lastRun; lastRun = now; if (wait < 1500) cost = Math.max(cost, wait);
+      const light = !force && (spin || now - lastMove < 200 || !drawnPR), p0 = performance.now(); let drew = force;
+      if (force) { light0(); dirty = false; sharpen(now, true); }
+      else if (light) { if (anim || dirty || !drawnPR || (moved && !(spin && now - lastDraw < spinGap - 3))) { drew = true;
+        if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && ++tired > 60) controls.autoRotate = false; } dirty = false; light0(); drawLight(); } }
+      else { if (dirty) { dirty = false; SH.y = -1; placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
+      if (drew) { lastDraw = now; cost = 0; const p1 = performance.now();
       // (a frame a hook forces is the view as it stands: its names are placed as at rest, whatever moved to get there)
-      const p1 = performance.now(); placeMarks(force, !force && (moved || anim)); placeTap();
+      placeMarks(force, !force && (moved || anim)); placeTap();
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; }
       // (nothing drawn and the view still for a moment: names that the last moving frame only carried are placed in full, so what stands at rest
       // is a full pass's; a moment, because on a screen that refreshes faster than the hand reports, every other frame has no motion in it)
@@ -1558,7 +1574,7 @@ export function Globe3D() {
     };
     // (the app's one clock turns the globe, engine/pace.ts: while a hand, a glide or a turn moves it, it has the device to itself and the small pictures beside it hold still; when nothing moves, no frame runs)
     const going = () => held || !!turn || !!fade || controls.gliding;
-    const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && (going() || dirty || controls.autoRotate || MK.part || drawnPR < PR_FULL || performance.now() < until), get fps() { return !going() && !dirty && controls.autoRotate ? 30 : 60; }, get alone() { return going(); } });
+    const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); wakePace(); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
     controls.addEventListener('start', () => { touched.v = true; held = true; controls.autoRotate = false; kick(); });
@@ -1650,10 +1666,10 @@ export function Globe3D() {
             const up = () => { if (!live) return; const a = performance.now(); renderer.initTexture(x); const d = performance.now() - a; spent += d; long = Math.max(long, d); }; if (now) up(); else await whenIdle(up); }
           if (!live) return; PERF.slices.push(Math.round(long));
           // (the first Earth of a visit is shown as soon as it is there; its names wait for the page's own map engine)
-          if (!cur) { await compiled; if (!live) return; setSlot(0, nb); setSlot(1, nb); U.uMix.value = 1; U.uDark.value = nb.t > 4380 ? 1 : 0; earth.visible = true; atmo.visible = L.sky; setStatus(' '); kick(100); await engineIn; if (!live) return; }
+          if (!cur) { await compiled; if (!live) return; lastMove = performance.now(); /* (small first, and then sharp) */ setSlot(0, nb); setSlot(1, nb); U.uMix.value = 1; U.uDark.value = nb.t > 4380 ? 1 : 0; earth.visible = true; atmo.visible = L.sky; setStatus(' '); kick(100); await engineIn; if (!live) return; }
           await done(nb, spent, fast, how === 'sharper'); got = how !== 'small'; };
         if (cur || fast) await put(await (fast ? ask(1024) : whole()), 'whole'); else { const small = ask(1024), full = whole(); await put(await small, 'small'); if (live && want === target) await put(await full, 'sharper'); }
-        if (!live) return; busy = false; if (want !== target || !got) show(want, quick); else if (!asked) { asked = true; setSettled(true); setTimeout(() => { if (live) whenIdle(() => W.seaIn()); }, 1500); } };
+        if (!live) return; busy = false; if (want !== target || !got) show(want, quick); else if (!asked) { asked = true; setTimeout(() => { if (live) whenIdle(() => W.seaIn()); }, 1500); } };
       const done = async (b: Built, spent: number, fast: boolean, sharper: boolean) => {
         lastEnd = performance.now(); lastDur = spent; setMs(Math.round(lastDur)); PERF.builds.push([b.t, Math.round(lastDur)]);
         const old = cur; if (old) { setSlot(0, old); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : sharper ? 300 : fast ? 220 : 900 }; } else { setStatus(''); if (!touched.v && !reduceMotion()) { controls.autoRotate = true; setTimeout(() => { controls.autoRotate = false; }, 45000); } }   // (the slow turn begins once the Earth has its names, and rests after a while)
@@ -2032,7 +2048,7 @@ export function Globe3D() {
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; });
     engineIn.catch(() => setStatus('The globe could not load.')); show(want >= 0 ? want : t);
-    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -2301,7 +2317,7 @@ export function Globe3D() {
     <div className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span><span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></div>
     {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it {seen(over)} →</b></a>}
     <nav className="g3-time">{playing && <Speed rate={rate} rates={[0.25, 0.5, 1, 2, 4]} real="Usual speed" onRate={r => { playRef.current.rate = r; setRate(r); }} />}
-      <SceneRow t={t} onGo={onDoor} wait={!settled} />
+      <SceneRow t={t} onGo={onDoor} />
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
         help={<Q id="sure" onOpen={openHow} label="How sure are we?" />}
         words={sureWords(sure, { t, deep: !!stats?.deep, today: t <= 0.0001, iceAge: t >= 0.01 && t <= 2.6, finds: stats && !stats.deep ? stats.finds : null,
