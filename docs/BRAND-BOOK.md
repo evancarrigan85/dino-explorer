@@ -121,6 +121,16 @@ At any moment one leads and the rest are quiet. Fire is seldom near, and only wh
 | **Open grass** | gold, dry wind you can see crossing it | tall grass, flat trees, termite mounds | savanna, only after grass spread |
 | **Sea** | light falling in bars, blue closing in | sand ripples, weed, fallen shells | seas |
 
+**What a blind judge taught us (24 Dec).** The first lands had air and colour and were still “a flat floor, a strip of scenery at one height, and haze”. What changed them, in order of worth:
+1. *Relief you could trip over.* Low ledges, a stream bed crossing the path aslant, and ground that climbs beside the walk on one stretch and not the next.
+2. *One great thing to each stretch.* A pillar, a buttressed giant, a lightning-struck conifer, a reef. One, near enough to be tall, with nothing like it beside it.
+3. *The land keeps a record.* Prints behind the animal, water standing in them where it is wet, ferns pressed down where it walks.
+4. *The wind crosses the ground,* as streams of sand or a bowed line of grass. A tint is not weather.
+5. *More than one camera.* Some animals are seen from below, some from a rise that shows their whole shadow, some at eye height. Each animal always has the same one.
+6. *Two greens, never one.* Warm where it is dry, cool where it is damp, and the floor duller than the leaves.
+7. *Clear space round the child.* Never across an animal’s chest, never inside a coil.
+Still wrong if you see it: rocks turned like chess pawns, steps like a staircase, oval dabs like fish scales, a rim of light round a footprint.
+
 No grass before the age of mammals, no flowers before the Cretaceous (`content/eras.json`; `node tools/eyeroll.mjs`).
 
 ## 7. The camera is a companion
