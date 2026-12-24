@@ -6,7 +6,7 @@
 // One list feeds it all: the site's own animals (tools/source/data_sites.js, sites.json `cast`), the same the painting, the view from above and
 // the place's food web are made from. An animal with a card of its own opens it; the others open a short note here. Nothing is chance.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { siteOf, SITES as ALL, type Place } from './atlas';
+import { sceneOf, siteOf, SITES as ALL, type Place } from './atlas';
 import { bring, piece } from './pieces';
 import type { Site, CastMember, Status, Story, StoryPaper } from './types';
 import { Creature } from './creatures/Lazy';
@@ -18,6 +18,8 @@ import type { Life } from './GlobeLife';
 import { seen } from './seen';
 
 const SITES = ALL.filter(s => s.story), PLAIN = <canvas aria-hidden="true" />, DioramaStrip = piece(() => import('./DioramaStrip').then(m => m.DioramaStrip), PLAIN, PLAIN);
+// (an address that opens a place's card is about that picture: it comes with the globe, not after it)
+{ const m = location.hash.match(/[?&]open=place:([a-z0-9-]+)/); if (m && ALL.some(s => s.id === m[1])) { DioramaStrip.want().catch(() => {}); siteOf(m[1]).catch(() => {}); sceneOf(m[1]).catch(() => {}); } }
 /** a tap this near a site, on today's map, is a tap on it */
 export const SITE_KM = 100;
 export const siteById = (id: string) => SITES.find(s => s.id === id) || null;
