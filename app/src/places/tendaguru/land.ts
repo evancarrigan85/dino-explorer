@@ -25,7 +25,7 @@ export const high = (x: number, z: number) => { const q = wrap(x), home = sm(520
   for (const [X, Z, H, L, W] of RISES) { const dx = q - X, l = dx < 0 ? L * 1.7 : L * 0.62; h += H * Math.exp(-((dx / l) ** 2) - ((z - Z - 0.12 * dx) / W) ** 2); }
   h -= 0.5 * gut(q, z); for (const [X, Z, r] of POOLS) h -= 0.38 * g2(q, z, X, Z, r, r * 0.8);
   // the channel: one bank steeper than the other, by turns
-  const bend = 0.5 + 0.5 * Math.sin((q + 20) * 0.058 + (south ? 0 : Math.PI)); h = h + (-1.75 - h) * (1 - sm(0.62, 0.98 + 0.55 * bend, w + 0.04 * Math.sin(q * 0.9)));
+  const bend = 0.5 + 0.5 * Math.sin((q + 20) * 0.058 + (south ? 0 : Math.PI)), slump = 0.5 + 0.5 * Math.sin(q * 0.37 + 2 * Math.sin(q * 0.13)); h = h + (-1.75 - h) * (1 - sm(0.55 - 0.25 * bend, 1.0 + 1.15 * bend + 0.35 * slump, w + 0.07 * Math.sin(q * 0.9 + 1.4 * Math.sin(q * 0.31)) + 0.04 * Math.sin(q * 2.1)));
   // the lagoon, the bank of sand with its low places, and the open sea
   const out = sm(shore, shore + 34, q); h += (-1.9 - h) * out; const b = q - barAt(z), crest = 0.75 + 0.55 * Math.sin(z * 0.029 + 1) + 0.35 * Math.sin(z * 0.077); h += (crest + 1.9) * Math.exp(-((b / (b < 0 ? 15 : 9)) ** 2)) * out; h -= 5 * sm(10, 60, b);
   return h + (0.8 - h) * home; };
@@ -38,13 +38,13 @@ const low = (() => { const L: [number, number, number, number][] = [], ring = (X
   POOLS.forEach(([X, Z, r], i) => ring(X, Z, r * 1.25, r * 1.05, 70, i + 1)); RISES.forEach(([X, Z, , l, w], i) => { ring(X - l * 0.5, Z, l * 0.95, w * 0.8, i < 5 ? 120 : 60, i + 11); }); return L; })();
 
 const air: Country['air'] = { sky: ['#5f86a0', '#dfe6e0'], fog: '#c9d5d4', glow: '#ffe9c0', sun: sun(0.95, 0.16), light: [1.7, 1.5, 1.2], shade: [0.42, 0.50, 0.60], thick: 0.002, low: 0.20, far: 0.0011, sat: 1.02, deep: 1.1, wet: 0.6, rain: 0, dust: 0, bloom: 0.55 };
-export const land: Country = { rock: ['#5a5648', '#8f8873'], soil: ['#5f5b4c', '#c4b594'], green: '#5d6f4a', cover: 0, packs: { soil: 'sand', green: 'litter' }, hill: 0, peak: 0, step: 0, rough: 0, river: -1.08, lake: true, own: true, water: '#2f5a55', moss: 0, bark: '#4b4338', wood: 0, wind: 0.8, side: 0, bed, wide: 7,
+export const land: Country = { rock: ['#5a5648', '#8f8873'], soil: ['#58564a', '#b3a78c'], green: '#5d6f4a', cover: 0, packs: { soil: 'sand', green: 'litter' }, hill: 0, peak: 0, step: 0, rough: 0, river: -1.08, lake: true, own: true, water: '#2f5a55', moss: 0, bark: '#4b4338', wood: 0, wind: 0.8, side: 0, bed, wide: 7,
   open: [[0, 0, 9]], shape: high,
   plants: [
-    { kind: 'swept', per: 0, from: 0, to: 0, h: [11, 13], col: '#22362f', alt: '#4b5a38', spots: [[TREE[0], TREE[1], 12.5, 0]] },
-    { kind: 'comb', per: 0, from: 0, to: 0, h: [5, 11], col: '#28403a', alt: '#51603f', spots: near },
-    { kind: 'comb', per: 0, from: 0, to: 0, h: [5, 14], col: '#33504c', alt: '#4f6450', spots: far },
-    { kind: 'fern', per: 0, from: 0, to: 0, h: [0.2, 0.75], col: '#66794a', alt: '#8d8a4e', spots: low },
+    { kind: 'swept', per: 0, from: 0, to: 0, h: [11, 13], col: '#1c302b', alt: '#40503a', spots: [[TREE[0], TREE[1], 12.5, 0]] },
+    { kind: 'comb', per: 0, from: 0, to: 0, h: [5, 11], col: '#22382f', alt: '#43533c', spots: near },
+    { kind: 'comb', per: 0, from: 0, to: 0, h: [5, 14], col: '#2b453f', alt: '#42564a', spots: far },
+    { kind: 'fern', per: 0, from: 0, to: 0, h: [0.2, 0.75], col: '#48624a', alt: '#6c7848', spots: low },
     { kind: 'legbone', per: 0, from: 0, to: 0, h: [0.3, 0.4], col: '#7a5a3a', spots: [[11, 7.4, 0.34, 0.5]] }],
   air };
 
@@ -61,7 +61,7 @@ const swept = (M: Make, k: number, far: boolean, great: boolean) => { const R = 
   const arms = great ? 15 : 9; for (let i = 0; i < arms; i++) { const u = i / (arms - 1), f = (great ? 0.40 : 0.36) + 0.60 * u, p = on(f), side = (i % 2 ? 1 : -1) * (0.10 + 0.34 * R(i, 7)) * (1 - 0.6 * u), l = (great ? 0.50 : 0.42) * (0.62 + 0.45 * Math.sin(Math.PI * Math.min(1, 0.22 + 0.75 * u))) * (0.8 + 0.4 * R(i, 8)), up = 0.13 - 0.10 * R(i, 9);
     const A: V3[] = [p, [p[0] - l * 0.30, p[1] + l * up, p[2] + side * l * 0.55], [p[0] - l * 0.64, p[1] + l * (up * 1.25), p[2] + side * l * 0.85], [p[0] - l, p[1] + l * (up * 0.95), p[2] + side * l]], at = (v: number) => { const q = Math.min(2.999, v * 3), j = Math.floor(q); return lerp(A[j], A[j + 1], q - j); }; M.limb(A.map((q, j) => [q, (0.0085 - 0.0022 * j) * (great ? 1 : 0.9)]), far ? 3 : 5, 0.05, 0.25, 0.6);
     // the hair: tufts laid along each arm, lying close and low, longer towards its end
-    const m = far ? 3 : great ? 11 : 7; for (let j = 0; j < m; j++) { const v = 0.14 + 0.86 * (j + 0.5 * R(i * 13 + j, 1)) / m, c = at(Math.min(1, v)), z = (far ? 0.26 : 0.155) * (0.75 + 0.5 * R(i * 13 + j, 2)) * (great ? 0.92 : 1); for (let e = 0; e < (far ? 1 : 3); e++) { const b = (e - 1) * 0.55 + 0.7 * (R(i * 13 + j, 3 + e) - 0.5), tilt = far ? 0.5 : R(i * 13 + j, 7 + e) * 2.4 - 1.2, d: V3 = N([-1, 0.12 - 0.30 * R(i * 13 + j, 10 + e), b]); M.leaf([c[0], c[1] + 0.012 * (e - 1), c[2]], d, N([0.25 * b, Math.sin(tilt), Math.cos(tilt)]), z, z * (far ? 0.75 : 0.52), 'needle', i + j + e, 0.7 + 1.5 * v * (0.4 + 0.6 * u), 0.45 + 0.5 * u, N([-0.15, 0.9, 0.5 * b]), 0.35, far ? 1 : 3); } } } };
+    const m = far ? 4 : great ? 15 : 10; for (let j = 0; j < m; j++) { const v = 0.14 + 0.86 * (j + 0.5 * R(i * 13 + j, 1)) / m, c = at(Math.min(1, v)), z = (far ? 0.26 : 0.165) * (0.75 + 0.5 * R(i * 13 + j, 2)) * (great ? 0.92 : 1); for (let e = 0; e < (far ? 1 : 3); e++) { const b = (e - 1) * 0.55 + 0.7 * (R(i * 13 + j, 3 + e) - 0.5), tilt = far ? 0.5 : R(i * 13 + j, 7 + e) * 2.4 - 1.2, d: V3 = N([-1, 0.12 - 0.30 * R(i * 13 + j, 10 + e), b]); M.leaf([c[0], c[1] + 0.012 * (e - 1), c[2]], d, N([0.25 * b, Math.sin(tilt), Math.cos(tilt)]), z, z * (far ? 0.62 : 0.36), 'needle', i + j + e, 0.8 + 2.4 * v * (0.4 + 0.6 * u), 0.45 + 0.5 * u, N([-0.15, 0.9, 0.5 * b]), 0.35, far ? 1 : 3); } } } };
 grow('swept', (M, k, far) => swept(M, k, far, true)); grow('comb', (M, k, far) => swept(M, k, far, false));
 /** the top of a big leg bone, standing in the mud where its owner sank: worn smooth, broken at the end, no flesh on it */
 grow('legbone', (M, _k, far) => { const n = far ? 8 : 22, m = far ? 5 : 16, o = M.n; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const f = j / m, a = (i % n) / n * 6.2832, cap = Math.sqrt(Math.max(0, 1 - Math.max(0, (f - 0.72) / 0.28) ** 2)), r = 0.34 * (1 + 0.42 * f * f) * (f > 0.72 ? cap * (1 + 0.10 * Math.sin(a * 2 + 1)) : 1), two = 1 + 0.16 * f * Math.cos(a * 2), y = f * 1.12 - 0.15 + 0.06 * f * Math.sin(a * 3 + 1) - (f > 0.9 ? 0.07 * Math.max(0, Math.cos(a - 1)) : 0); M.p([Math.cos(a) * r * two + 0.16 * f, y, Math.sin(a) * r * 0.78], N([Math.cos(a) * (1.2 - f), f * f * 1.3, Math.sin(a) * (1.2 - f)]), 0, 0, 3, 1, 0, 0.5 + 0.5 * f); } for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = o + j * (n + 1) + i, b = a + n + 1; M.i.push(a, b, a + 1, a + 1, b, b + 1); } });
