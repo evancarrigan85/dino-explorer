@@ -1,0 +1,132 @@
+{
+ "cousins": [
+  [
+   "no",
+   "at 70 pixels 0% of its outline is its own beside c-delotrochanter"
+  ],
+  [
+   "ok",
+   "at 70 pixels 11% of its outline is its own beside c-steppe-wolf"
+  ]
+ ],
+ "ruler": [
+  [
+   "near",
+   "nose to tail tip bends 11% of its length off straight"
+  ],
+  [
+   "ok",
+   "nose to tail tip bends 19% of its length off straight"
+  ]
+ ],
+ "bridge": [
+  [
+   "ok",
+   "the back bends 33% between hip and neck, highest over the shoulder"
+  ],
+  [
+   "near",
+   "the back bends 7% between hip and neck, highest over the shoulder"
+  ]
+ ],
+ "tube": [
+  [
+   "no",
+   "back and belly run side by side for 0.5 body depths, and for 26% of the trunk its depth does not change at all"
+  ],
+  [
+   "ok",
+   "back and belly run side by side for 0.6 body depths, and for 8% of the trunk its depth does not change at all"
+  ]
+ ],
+ "balloon": [
+  [
+   "no",
+   "a balloon: the calf is 125% as wide as the thigh"
+  ],
+  [
+   "ok",
+   "thigh 53% of the body’s depth, calf 53% and shin 27% of the thigh: wide, narrow, foot"
+  ]
+ ],
+ "stick": [
+  [
+   "no",
+   "a stick: below the knee it is only 10% as wide as it is long"
+  ],
+  [
+   "ok",
+   "thigh 52% of the body’s depth, calf 64% and shin 43% of the thigh: wide, narrow, foot"
+  ]
+ ],
+ "face": [
+  [
+   "no",
+   "2 of 5 read at 400 pixels; missing: cheek, nostril; faint: brow"
+  ],
+  [
+   "near",
+   "3 of 5 read at 400 pixels; missing: nostril; faint: corner of the mouth"
+  ]
+ ],
+ "ground": [
+  [
+   "no",
+   "61% of its edge stands clear of a mid ground"
+  ],
+  [
+   "ok",
+   "83% of its edge stands clear of a mid ground"
+  ]
+ ],
+ "brights": [
+  [
+   "no",
+   "two strong colours, green on 16% and orange on 15% of the skin, the second about the middle"
+  ],
+  [
+   "ok",
+   "one voice: orange"
+  ]
+ ],
+ "rest": [
+  [
+   "near",
+   "44% of the skin is quiet"
+  ],
+  [
+   "ok",
+   "70% of the skin is quiet"
+  ]
+ ],
+ "eye": [
+  [
+   "no",
+   "1 of 5 read at 400 pixels; missing: eye, cheek, nostril; faint: brow"
+  ],
+  [
+   "near",
+   "3 of 5 read at 400 pixels; missing: cheek, nostril"
+  ]
+ ],
+ "shade": [
+  [
+   "near",
+   "6% of it is nearly black, with no colour in it"
+  ],
+  [
+   "ok",
+   "0% of it is nearly black, with no colour in it"
+  ]
+ ],
+ "ladder": [
+  [
+   "no",
+   "from the reader’s feet to the skyline the land goes 0% of the way to the sky’s colour"
+  ],
+  [
+   "ok",
+   "from the reader’s feet to the skyline the land goes 81% of the way to the sky’s colour"
+  ]
+ ]
+}
