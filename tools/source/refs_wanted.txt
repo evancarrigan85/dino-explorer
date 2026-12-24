@@ -1322,3 +1322,56 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+chin1998 | Chin | 1998 | A king-sized theropod coprolite | x:behaviours | 10.1038/31461
+hone2010 | Hone | 2010 | New Information on Scavenging and Selective Feeding Behaviour of Tyrannosaurids | x:behaviours | 10.4202/app.2009.0133
+varricchio2001 | Varricchio | 2001 | Gut contents from a Cretaceous tyrannosaurid: implications for theropod dinosaur digestive tracts | x:behaviours | 10.1666/0022-3360(2001)075<0401:gcfact>2.0.co;2
+fiorillo2014 | Fiorillo | 2014 | A Diminutive New Tyrannosaur from the Top of the World | x:behaviours | 10.1371/journal.pone.0091287
+buffetaut2004 | Buffetaut | 2004 | Pterosaurs as part of a spinosaur diet | x:behaviours | 10.1038/430033a
+hone2012 | Hone | 2012 | Pterosaurs as a food source for small dromaeosaurs | x:behaviours | 10.1016/j.palaeo.2012.02.021
+maxwell1995 | Maxwell | 1995 | Taphonomy and paleobiological implications of Tenontosaurus-Deinonychus associations | x:behaviours | 10.1080/02724634.1995.10011256
+oconnor2011 | O'Connor | 2011 | Additional specimen of Microraptor provides unique evidence of dinosaurs preying on birds | x:behaviours | 10.1073/pnas.1117727108
+xing2013 | Xing | 2013 | Piscivory in the feathered dinosaur Microraptor | x:behaviours | 10.1111/evo.12119
+oconnor2019 | O'Connor | 2019 | Microraptor with Ingested Lizard Suggests Non-specialized Digestive Function | x:behaviours | 10.1016/j.cub.2019.06.020
+hone2022 | Hone | 2022 | Generalist diet of Microraptor zhaoianus included mammals | x:behaviours | 10.1080/02724634.2022.2144337
+varricchio2008 | Varricchio | 2008 | Avian Paternal Care Had Dinosaur Origin | x:behaviours | 10.1126/science.1163245
+tanaka2018 | Tanaka | 2018 | Incubation behaviours of oviraptorosaur dinosaurs in relation to body size | x:behaviours | 10.1098/rsbl.2018.0135
+ma2017 | Ma | 2017 | Functional anatomy of a giant toothless mandible from a bird-like dinosaur: Gigantoraptor and the evolution of the oviraptorosaurian jaw | x:behaviours | 10.1038/s41598-017-15709-7
+chin2017 | Chin | 2017 | Consumption of crustaceans by megaherbivorous dinosaurs: dietary flexibility and dinosaur life history strategies | x:behaviours | 10.1038/s41598-017-11538-w
+saneyoshi2011 | Saneyoshi | 2011 | Trace fossils on dinosaur bones from Upper Cretaceous eolian deposits in Mongolia: Taphonomic interpretation of paleoecosystems in ancient desert environments | x:behaviours | 10.1016/j.palaeo.2011.07.024
+brown2020 | Brown | 2020 | Dietary palaeoecology of an Early Cretaceous armoured dinosaur (Ornithischia; Nodosauridae) based on floral analysis of stomach contents | x:behaviours | 10.1098/rsos.200305
+mallon2014 | Mallon | 2014 | The Functional and Palaeoecological Implications of Tooth Morphology and Wear for the Megaherbivorous Dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada | x:behaviours | 10.1371/journal.pone.0098605
+eberth2010 | Eberth | 2010 | Dinosaur death pits from the Jurassic of China | x:behaviours | 10.2110/palo.2009.p09-028r
+christian2007 | Christian | 2007 | Reconstruction of the cervical skeleton posture of Brachiosaurus brancai Janensch, 1914 by an analysis of the intervertebral stress along the neck and a comparison with the results of different approaches | x:behaviours | 10.5194/fr-10-38-2007
+doughty2017 | Doughty | 2017 | Herbivores increase the global availability of nutrients over millions of years | x:behaviours | 10.1038/s41559-017-0341-1
+guimaraes2008 | Guimarães | 2008 | Seed Dispersal Anachronisms: Rethinking the Fruits Extinct Megafauna Ate | x:behaviours | 10.1371/journal.pone.0001745
+janzen1982 | Janzen | 1982 | Neotropical Anachronisms: The Fruits the Gomphotheres Ate | x:behaviours | 10.1126/science.215.4528.19
+hansen1978 | Hansen | 1978 | Shasta ground sloth food habits, Rampart Cave, Arizona | x:behaviours | 10.1017/s0094837300006011
+antunes2006 | Antunes | 2006 | Ichnological evidence of a Miocene rhinoceros bitten by a bear-dog (Amphicyon giganteus) | x:behaviours | 10.1016/j.annpal.2005.10.002
+vanvalkenburgh2016 | Van Valkenburgh | 2016 | The impact of large terrestrial carnivores on Pleistocene ecosystems | x:behaviours | 10.1073/pnas.1502554112
+desantis2021 | DeSantis | 2021 | Dietary ecology of the scimitar-toothed cat Homotherium serum | x:behaviours | 10.1016/j.cub.2021.03.061
+zimov2012 | Zimov | 2012 | Mammoth steppe: a high-productivity phenomenon | x:behaviours | 10.1016/j.quascirev.2012.10.005
+gill2014 | Gill | 2014 | Ecological impacts of the late Quaternary megaherbivore extinctions | x:behaviours | 10.1111/nph.12576
+schulp2013 | Schulp | 2013 | On diving and diet: resource partitioning in type-Maastrichtian mosasaurs | x:behaviours | 10.1017/s001677460000010x
+rothschild1987 | Rothschild | 1987 | Avascular Necrosis: Occurrence in Diving Cretaceous Mosasaurs | x:behaviours | 10.1126/science.236.4797.75
+cicimurri2001 | Cicimurri | 2001 | An Elasmosaur with Stomach Contents and Gastroliths from the Pierre Shale (Late Cretaceous) of Kansas | x:behaviours | 10.1660/0022-8443(2001)104[0129:aewsca]2.0.co;2
+motani1999 | Motani | 1999 | Large eyeballs in diving ichthyosaurs | x:behaviours | 10.1038/45435
+kelley2022 | Kelley | 2022 | Grouping behavior in a Triassic marine apex predator | x:behaviours | 10.1016/j.cub.2022.11.005
+mcpherron2010 | McPherron | 2010 | Evidence for stone-tool-assisted consumption of animal tissues before 3.39 million years ago at Dikika, Ethiopia | x:behaviours | 10.1038/nature09248
+joannesboyau2019 | Joannes-Boyau | 2019 | Elemental signatures of Australopithecus africanus teeth reveal seasonal dietary stress | x:behaviours | 10.1038/s41586-019-1370-5
+backwell2001 | Backwell | 2001 | Evidence of termite foraging by Swartkrans early hominids | x:behaviours | 10.1073/pnas.98.4.1358
+blumenschine2003 | Blumenschine | 2003 | Late Pliocene Homo and Hominid Land Use from Western Olduvai Gorge, Tanzania | x:behaviours | 10.1126/science.1075374
+braun2010 | Braun | 2010 | Early hominin diet included diverse terrestrial and aquatic animals 1.95 Ma in East Turkana, Kenya | x:behaviours | 10.1073/pnas.1002181107
+lordkipanidze2005 | Lordkipanidze | 2005 | The earliest toothless hominin skull | x:behaviours | 10.1038/434717b
+ashton2014 | Ashton | 2014 | Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK | x:behaviours | 10.1371/journal.pone.0088329
+gracia2009 | Gracia | 2009 | Craniosynostosis in the Middle Pleistocene human Cranium 14 from the Sima de los Huesos, Atapuerca, Spain | x:behaviours | 10.1073/pnas.0900965106
+roebroeks2021 | Roebroeks | 2021 | Landscape modification by Last Interglacial Neanderthals | x:behaviours | 10.1126/sciadv.abj5567
+veatch2026 | Veatch | 2026 | Taphonomic analysis at Liang Bua reveals the behavioral and technological capabilities of Homo floresiensis | x:behaviours | 10.1126/sciadv.aeb7219
+bird2013 | Bird | 2013 | Niche construction and Dreaming logic: aboriginal patch mosaic burning and varanid lizards (Varanus gouldii) in Australia | x:behaviours | 10.1098/rspb.2013.2297
+arbour2017anky | Arbour | 2017 | Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris | x:behaviours | 10.1139/facets-2017-0063
+daver2022 | Daver | 2022 | Postcranial evidence of late Miocene hominin bipedalism in Chad | x:behaviours | 10.1038/s41586-022-04901-z
+williams2026 | Williams | 2026 | Earliest evidence of hominin bipedalism in Sahelanthropus tchadensis | x:behaviours | 10.1126/sciadv.adv0130
+cazenave2025 | Cazenave | 2025 | Postcranial evidence does not support habitual bipedalism in Sahelanthropus tchadensis: A reply to Daver et al. (2022) | x:behaviours | 10.1016/j.jhevol.2024.103557
+dirks2015 | Dirks | 2015 | Geological and taphonomic context for the new hominin species Homo naledi from the Dinaledi Chamber, South Africa | x:behaviours | 10.7554/elife.09561
+val2016 | Val | 2016 | Deliberate body disposal by hominins in the Dinaledi Chamber, Cradle of Humankind, South Africa? | x:behaviours
+ingicco2018 | Ingicco | 2018 | Earliest known hominin activity in the Philippines by 709 thousand years ago | x:behaviours | 10.1038/s41586-018-0072-8
+young2012dip | Young | 2012 | Cranial biomechanics of Diplodocus (Dinosauria, Sauropoda): testing hypotheses of feeding behaviour in an extinct megaherbivore | x:behaviours | 10.1007/s00114-012-0944-y
