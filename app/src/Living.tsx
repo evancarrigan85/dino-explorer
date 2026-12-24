@@ -31,7 +31,7 @@ let fine = 1, pace = 0; const keepUp = (ms: number) => { pace += (Math.min(ms, 4
 
 type Offer = ReturnType<Show['troupe']['offers']>[number]; interface Can { voice: string; offers: Offer[] }
 export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) {
-  const cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLSpanElement>(null), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef(pick), [sure, setSure] = useState(false), [words, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false), [now, setNow] = useState(''), [loud, setLoud] = useState(false), voice = useRef<Voice | null>(null), [can, setCan] = useState<Can>({ voice: '', offers: [] }), act = useRef<(k: Offer | null) => void>(() => {}), goTo = useRef<(name: string) => void>(() => {}), [book, setBook] = useState(false), [lives, setLives] = useState<Lives[]>([]), [notes, setNotes] = useState(() => count(scene.id)), [fresh, setFresh] = useState('');
+  const cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLSpanElement>(null), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef(pick), [sure, setSure] = useState(false), [words, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false), [now, setNow] = useState(''), [loud, setLoud] = useState(false), voice = useRef<Voice | null>(null), [can, setCan] = useState<Can>({ voice: '', offers: [] }), act = useRef<(k: Offer | null) => void>(() => {}), goTo = useRef<(name: string) => void>(() => {}), [book, setBook] = useState(false), [more, setMore] = useState(false), [lives, setLives] = useState<Lives[]>([]), [notes, setNotes] = useState(() => count(scene.id)), [fresh, setFresh] = useState('');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, next = useRef<() => void>(() => {}), letGo = useRef<() => void>(() => {}), redraw = useRef<() => void>(() => {}); rateRef.current = rate; pickRef.current = pick;
   useEffect(() => { const c = cv.current!, G = stage(); let gone = false, end = () => {}; if (!G || !PLACES[scene.id]) { setFlat(true); return; }
     Promise.all([PLACES[scene.id](), loadPacks()]).then(([place]) => { if (gone) return; const S = new Show(place), g = c.getContext('2d')!, acts = scene.acts || [], look: Look = { yaw: 0, pitch: 0, near: 1 }; let raf = 0, last = 0, t = calm ? place.still : 0, held = false, dirty = true, E: Eye | null = null, mine: string | null = null, idle = 0, said = 0, W = 0, H = 0;
@@ -55,7 +55,7 @@ export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) 
       const drop = () => { const p = S.picks[S.picks.length - 1]; if (p && p.until > t) p.until = t; mine = null; dirty = true; }; letGo.current = drop;
       const follow = (o: One) => { if (mine === o.id) return; drop(); mine = o.id; said = -1; S.picks.push({ id: o.id, since: t, until: Infinity }); look.yaw = look.pitch = 0; look.near = 1; };
       const tap = (x: number, y: number): Under | null => { if (!E) return null; const things = S.things(), hit = under(E, W / H, x / c.clientWidth, y / c.clientHeight, { things, ground: S.ground, level: S.country.river }, 22 / c.clientHeight), { event, to } = touched(hit, t, E, things, S.E); if (event) for (const id of to) S.touched.set(id, [...S.touched.get(id) || [], event]); dirty = true; setSure(false);
-        if (hit.what === 'animal') { const o = S.all.find(q => q.id === hit.id)!; follow(o); setBook(false); meetNote(scene.id, o.band.name); setPick(scene.cast.find(k => k.name === o.band.name) || null); } else { drop(); const names = PARTS[hit.what] || [], part = pickRef.current ? null : scene.ground.find(q => names.includes(q.id)); setPick(part ? part.id : null); } return hit; };
+        if (hit.what === 'animal') { const o = S.all.find(q => q.id === hit.id)!; follow(o); setBook(false); setMore(false); meetNote(scene.id, o.band.name); setPick(scene.cast.find(k => k.name === o.band.name) || null); } else { drop(); const names = PARTS[hit.what] || [], part = pickRef.current ? null : scene.ground.find(q => names.includes(q.id)); setPick(part ? part.id : null); } return hit; };
       goTo.current = name => { const o = S.all.find(q => q.band.name === name && !q.young); if (o) { follow(o); meetNote(scene.id, name); setBook(false); setPick(scene.cast.find(k => k.name === name) || null); } };
       redraw.current = () => { dirty = true; }; next.current = () => { const L = place.cues, u = t % place.round, q = L.find(k => k.at > u + 0.5); t = (q ? q.at : place.round) + t - u + 14; dirty = true; };
       const who = new URLSearchParams(location.hash.split('?')[1] || '').get('who'); if (who) { const k = scene.cast.find(q => q.name === who), b = S.troupe.bands.find(q => q.band.name === who); if (k) setPick(k); if (b) { mine = b.band.id + '0'; S.picks.push({ id: mine, since: t, until: Infinity }); } }   // (someone sent here from an animal's card is taken to it)
@@ -98,19 +98,21 @@ export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) 
       <SceneRow t={scene.t} here={scene.id} />
       <p className="dio-cap">A sketch in code; the moment is imagined. <button className="link" onClick={() => { shut(); setSure(s => !s); }}>How sure are we?</button></p>
     </footer>
-    {beast && <aside className="dio-card" aria-live="polite"><button className="x" aria-label="Close" onClick={shut}>×</button>
+    {beast && <aside className={'dio-card meet' + (more ? ' whole' : '')} aria-live="polite"><button className="x" aria-label="Close" onClick={shut}>×</button>
       <h2>{beast.name}</h2>
       {now && <p className="dio-now" aria-live="off">{now} <span>Who it is, and what it is up to, are imagined.</span></p>}
       <div className="acts" role="group" aria-label={'What ' + beast.name + ' could do'}>
-        <button className="act voice" onClick={() => { if (!loud) sound(); act.current(null); }}><b>{can.voice || 'Call'}</b><span>and see who hears</span></button>
+        <button className="act voice" onClick={() => { if (!loud) sound(); act.current(null); }}><b>{can.voice || 'Call'}</b><span>to everybody</span></button>
         {can.offers.map(o => <button key={o.act + o.to} className="act" onClick={() => act.current(o)}><b>{o.verb}</b><span>{o.toName}</span></button>)}</div>
+      <div className="meet-on"><button className="link" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Less' : 'More about it'}</button>{fam && !more && <a href={familyHref(beast.card!)}>Meet the {fam.short} family <span aria-hidden="true">→</span></a>}</div>
+      {more && <>
       {fam && <a className="dio-fam" href={familyHref(beast.card!)}><Creature id={beast.card!} scene={fam.land} label={beast.name + ', drawn in code'} /><b>Meet the {fam.short} family <span aria-hidden="true">→</span></b></a>}
       <p>{beast.says}</p>
       <p className="dio-size">{sizeText({ sz: beast.sz || undefined } as unknown as CastMember, 'metric')}{beast.basis ? <small> · {BASIS_WORDS[beast.basis.k] || 'An estimate'}: {beast.basis.text}</small> : null}</p>
       {beast.card && <p className="dio-its"><a href={'#/globe3d/' + scene.t + '?open=life:' + beast.card}>Its whole card →</a></p>}
       <p className="dio-how"><Badge s="documented" /> Its fossils are found in these rocks.</p>
       {beast.from && dec(beast.from) && <><p className="dio-how"><Badge s={dec(beast.from).status} /> {dec(beast.from).says} {dec(beast.from).why}</p><Papers keys={dec(beast.from).refs} /></>}
-      <p className="dio-credit">Drawn in code, joint by joint, to this animal’s length. Its build follows its bones and its living relatives. Its colours are a guess: no fossil here keeps a colour.</p></aside>}
+      <p className="dio-credit">Drawn in code, joint by joint, to this animal’s length. Its build follows its bones and its living relatives. Its colours are a guess: no fossil here keeps a colour.</p></>}</aside>}
     {part && dec(part.from) && <aside className="dio-card" aria-live="polite"><button className="x" aria-label="Close" onClick={shut}>×</button>
       <h2>{part.says.split(/[.:]/)[0]}</h2><p>{part.says}</p><p className="dio-how"><Badge s={dec(part.from).status} /> {SURE[dec(part.from).status]} {dec(part.from).why}</p><Papers keys={dec(part.from).refs} /></aside>}
     {book && <Notebook place={scene.id} title={scene.name} who={lives} onShut={() => setBook(false)} onFind={n => goTo.current(n)} />}
