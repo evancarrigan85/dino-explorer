@@ -44,4 +44,4 @@ Notice, consider, decide, do, afterthought (`docs/BRAND-BOOK.md`), about eight s
 In the sea the big one and the middle one swim with masks. The little one and the dog stay up in a small boat: its hull and two dangling feet, or a dog’s nose, at the surface.
 
 ## Who owns what
-`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/people.ts` their bodies · `kin/dogs.ts` the dogs · `party.ts` who stands where and does what · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser.
+`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/child.ts` their bodies, `body/paint.ts` (`face1`, `child`) their faces and clothes, `body/soft.ts` their hair as it swings · `kin/dogs.ts` the dogs · `party.ts` who stands where and does what · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser.
