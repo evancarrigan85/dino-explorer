@@ -5,7 +5,7 @@
 import type { Event, Eye, Sec } from './types';
 import type { LandElements } from './elements';
 
-/** something that can be touched: how long, how tall (metres), which way it faces */
+/** something that can be touched: where its middle is, how long and how tall it is (metres; `seen`, in director.ts, works them out for an animal), which way it faces */
 export interface Thing { id: string; what: 'animal' | 'plant'; x: number; z: number; y?: number; len: number; tall: number; h?: number }
 /** what lies under a finger, where on it that is, and how far from the eye */
 export interface Under { what: 'animal' | 'plant' | 'water' | 'ground' | 'sky'; id?: string; x: number; y: number; z: number; far: number }
