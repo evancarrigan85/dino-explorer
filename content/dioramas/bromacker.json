@@ -5,7 +5,7 @@
  "where": "Thuringia, Germany",
  "when": "about 294 million years ago",
  "t": 294,
- "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/bromacker.md. The other fields are explained in kemkem.json: metres, x east and y north, from the middle of the soft red floor. In `acts` the air is given from 0 to 1, as elsewhere (sun, wind, cloud, rain, mist, dust, flood), with three more for this scene, which earth leads: wet (how soft the mud is, so how deep a foot sinks), cracks (how far the mud has split) and pool (how full the pool is). In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops. Every foot that comes down between 0 and 196 seconds leaves a print that stays until the flood covers it.",
+ "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/bromacker.md. The other fields are explained in kemkem.json: metres, x east and y north, from the middle of the soft red floor. In `acts` the air is given from 0 to 1, as elsewhere (sun, wind, cloud, rain, mist, dust, flood), with three more for this scene, which earth leads: wet (how soft the mud is, so how deep a foot sinks), cracks (how far the mud has split) and pool (how full the pool is). In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops. Every foot that comes down between 0 and 196 seconds leaves a print that stays until the flood covers it. One trail is there from the start: whoever made it is gone, so nobody is named. The bank stands higher than life needs it to (its shape is imagined), so that it can be known by its outline.",
  "caption": "A sketch drawn in code from the bones and footprints found in one quarry. The floods and the prints are real. The day is imagined.",
  "land": "country",
  "world_m": {
@@ -57,7 +57,7 @@
  "acts": [
   {
    "at": 0,
-   "say": "The flood has gone. It left the valley floor smooth, red and soft.",
+   "say": "The flood has gone. It left the valley floor smooth, red and soft. Somebody has crossed it already.",
    "from": "soft-mud",
    "sun": 0.2,
    "wind": 0.05,
@@ -71,7 +71,7 @@
   },
   {
    "at": 26,
-   "say": "The first feet. Each one leaves its shape.",
+   "say": "More feet. Each one leaves its shape.",
    "from": "prints",
    "sun": 0.35,
    "wind": 0.05,
@@ -219,25 +219,45 @@
    "id": "striped-bank",
    "from": "striped-bank",
    "says": "The Striped Bank. Each stripe is an old flood.",
-   "look": "a low red cliff in bands of brick, rose and cream, cut by the stream; it rises from the south and ends in a blunt nose with a ledge",
+   "look": "a red bank in bands of brick, rose and cream, hollowed from below by old floods; it rises from the south and ends in a blunt nose that leans out over the floor like a wave",
    "landmark": true,
-   "tall_m": 3.2,
+   "tall_m": 10,
    "centreline": [
     [
-     14,
-     -6
+     34,
+     -19.5
     ],
     [
-     11.5,
-     1
+     25,
+     -11
     ],
     [
-     10,
-     8
+     19.2,
+     -3.8
     ],
     [
-     6,
-     13.5
+     15.6,
+     3.5
+    ],
+    [
+     12.2,
+     10.5
+    ],
+    [
+     8.8,
+     17
+    ],
+    [
+     5.2,
+     22.2
+    ],
+    [
+     5.8,
+     27.6
+    ],
+    [
+     12,
+     32
     ]
    ]
   },
@@ -245,15 +265,15 @@
    "id": "old-prints",
    "from": "under-the-ledge",
    "says": "Old footprints on the roof of the ledge. Real ones look like this on the quarry slabs. That any could be seen back then is a guess.",
-   "look": "small raised feet, upside down, lit from below when the floor is wet",
+   "look": "small raised feet, upside down, in two trails that cross; lit from below when the floor is wet",
    "secret": true,
    "at": [
     [
-     7.2,
-     12
+     16.6,
+     -0.8
     ]
    ],
-   "tall_m": 0.9
+   "tall_m": 2.4
   },
   {
    "id": "mud-floor",
@@ -300,7 +320,7 @@
    "id": "cracks",
    "from": "mud-cracks",
    "says": "Cracks. The mud shrinks as it dries, and splits.",
-   "look": "many-sided plates as wide as a hand, first at the high edge, last by the pool",
+   "look": "many-sided plates, each wide enough to hold a footprint, with edges that curl; first at the high edge, last by the pool",
    "surface": "cracks",
    "outline": [
     [
@@ -344,32 +364,36 @@
    "look": "milky red, 8 metres across at dawn and 4 by evening, with rings round it",
    "outline": [
     [
-     -8.4,
-     1.2
+     -9.4,
+     2.6
     ],
     [
-     -6.6,
-     -1.6
+     -8,
+     -0.4
     ],
     [
-     -3.4,
-     -1.8
+     -5.2,
+     -1.2
     ],
     [
-     -1.2,
-     0.6
+     -2,
+     0
     ],
     [
-     -1.8,
-     3.6
+     -1,
+     2.8
     ],
     [
-     -4.8,
-     5
+     -2.2,
+     5.4
     ],
     [
-     -7.6,
-     3.8
+     -5.2,
+     6.4
+    ],
+    [
+     -8.2,
+     5.4
     ]
    ]
   },
@@ -381,53 +405,63 @@
    "swale": true,
    "centreline": [
     [
-     -3,
+     -1.9,
      -40
     ],
     [
-     1,
-     -22
+     -2.0,
+     -24
     ],
     [
-     6,
+     0.5,
      -12
     ],
     [
-     9.5,
+     7.0,
      -3
     ],
     [
-     8.6,
-     7
+     6.4,
+     6
     ],
     [
-     4,
-     16
+     -2.4,
+     15
     ],
     [
-     -2,
-     40
+     -7.9,
+     28
+    ],
+    [
+     -8.5,
+     45
+    ],
+    [
+     -8.8,
+     80
     ]
    ],
    "width_m": [
-    5,
-    4,
-    3.4,
+    5.2,
+    3.8,
+    3,
+    3.6,
     2.6,
-    2.6,
-    3.4,
-    5
+    3.2,
+    3.8,
+    5.2,
+    5.2
    ]
   },
   {
    "id": "burrow",
    "from": "burrows",
    "says": "A ramp goes down into the dark. Who dug it is not known.",
-   "look": "a low, wide mouth in the higher ground, scratched at the sides, with a ramp to an oval room",
+   "look": "a low, wide mouth at the foot of the bank, scratched at the sides, with a ramp to an oval room",
    "at": [
     [
-     13.2,
-     3.4
+     13.0,
+     8.4
     ]
    ],
    "crown_m": 0.6
@@ -437,60 +471,80 @@
    "from": "dry-plants",
    "says": "Tough plants. Sand has piled up round their feet.",
    "look": "low grey-green bushes in groups of three and five, each on its own mound, with bare ground between",
-   "tall_m": 0.5,
+   "tall_m": 1,
    "crown_m": 0.9,
    "at": [
     [
-     -12,
-     8
+     -12.6,
+     8.2
     ],
     [
-     -13.2,
-     9.1
-    ],
-    [
-     -11.1,
+     -13.9,
      9.6
     ],
     [
-     -10,
-     -10
+     -11.5,
+     10.4
     ],
     [
-     -11.4,
+     13.1,
+     -5.2
+    ],
+    [
+     14.6,
+     -6.9
+    ],
+    [
+     12.4,
+     -7.6
+    ],
+    [
+     17.9,
      -10.8
     ],
     [
-     15,
-     -3
+     18.6,
+     -12.2
     ],
     [
-     16.4,
-     -1.8
+     -24,
+     31
     ],
     [
-     15.8,
-     -4.4
+     -4.2,
+     38
     ],
     [
-     17.6,
-     -3
+     -2.4,
+     39.6
     ],
     [
-     16.8,
-     7
+     -5.6,
+     40.4
     ],
     [
-     2,
-     16
+     -19,
+     -9.5
     ],
     [
-     3.4,
-     17.2
+     -38,
+     17
     ],
     [
-     0.8,
-     17.6
+     -40,
+     18.6
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     18,
+     25.5
+    ],
+    [
+     27,
+     -4
     ]
    ]
   },
@@ -502,10 +556,10 @@
    "at": [
     [
      -11,
-     -3.5
+     3.5
     ]
    ],
-   "tall_m": 0.8,
+   "tall_m": 1.0,
    "crown_m": 0.5
   },
   {
