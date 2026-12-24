@@ -8,7 +8,7 @@ import { CAST } from '../cast';
 import { SHEETS } from '../sheets';
 import { backOf, cheeksOf, cornerOf, earOf, edge, faceOf, fanOf, frillOf, isFrill, jawAt, jaws, lidsOf, lift, type Face, type Look } from './faces';
 import { backAt, fleshOf, toesOf, type Make } from './flesh';
-import { dropEar, featherings, prickEar } from './dogcoat';
+import { dropEar, featherings, prickEar, stays } from './dogcoat';
 import { DOG_BODIES } from '../kin/dogs';
 import { boneNames, buildPerson, isPerson, personOf, type Person } from './people';
 import { ball, boxOf, cone, feather, freeRun, join, lines, lock, mirrored, roomOf, sheet, skin, strung, tusk, widest, type Box, type Cord, type Hole, type Loft, type Lump, type Rod, type Shape, type Skin, type Station, type Tube, type V3 } from './sculpt';
@@ -99,7 +99,7 @@ export function build(b: Body, q = 1): Skin { if (b.person) return buildPerson(b
   const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }; for (const f of b.quills || []) hard.push(feather(f.a, unit(f.d), unit(f.n), f.l, f.w, B(f.bone), f.droop, q > 2 ? 4 : 7));
   if (b.club) { const t = b.spine[0], r = b.club; hard.push(knob([t[0] - r * 0.4, t[1], 0], [r * 1.25, r * 0.72, r * 1.15], 2, 0), knob([t[0] + r * 0.7, t[1], 0], [r * 0.9, r * 0.6, r * 0.8], 2, 0)); }
   if (b.plates) for (let i = 1; i < last; i++) for (const f of [0, 0.5]) { const m = backAt(b, i + f), size = b.plates * (i < b.hip ? 0.35 + 0.65 * i / b.hip : i >= b.neck ? 0.8 : 1), rows = m.w > 0.05 ? [0.2, 0.62, 1.02, 1.36] : m.w > 0.025 ? [0.35, 1.0] : [0.55]; for (const a of rows) for (const z of [1, -1]) { const [y0, z0] = m.side(a), N: V3 = [-0.25, Math.cos(a) / m.up, Math.sin(a) / m.w * z], l = Math.hypot(N[1], N[2]); hard.push(cone([m.x + (f + a) % 0.31 * 0.03, m.y + y0 * 0.955, z0 * 0.955 * z], [-0.35, N[1] / l, N[2] / l], size * (a > 1.2 ? 1.25 : 0.72), size * 0.62, [-0.35, 0, 0], 2, i, 7, 3)); } }
-  const low = lowOf(b, uv), limb = names.map(n => /^f?(thigh|shin|meta|toe)|^arm|^hand/.test(n) ? 1 : 0); return join([...body, skinJ, ...hard].map(k => tellLow(k, low, limb))); }
+  const low = lowOf(b, uv), limb = names.map(n => /^f?(thigh|shin|meta|toe)|^arm|^hand/.test(n) ? 1 : 0); return join([...(b.trot ? body.map(k => stays(b, k, names)) : body), skinJ, ...hard].map(k => tellLow(k, low, limb))); }
 /** how far round to its underside each place on a skin lies, told to the painter in the part of `stuff` below a half (0.02 along the back, 0.22 at the middle of the side, 0.42 under the belly): a pale belly and a dark back lie along
  *  the whole animal, and do not change with every muscle and fold. A triangle where hide meets a beak or a lip is given points of its own, all of the one stuff, so that the painter can read it there too */
 const tellLow = (k: Skin, low: (x: number, y: number, z: number, leg: number) => number, limb: number[]): Skin => { const { pos, nor, info, bone, wt, tri } = k, n = pos.length / 3, st = new Uint8Array(n); for (let i = 0; i < n; i++) { st[i] = Math.round(info[i * 4 + 2]); let leg = 0; for (let j = i * 4; j < i * 4 + 4; j++) leg += wt[j] * limb[bone[j]]; info[i * 4 + 2] = st[i] + 0.02 + 0.4 * Math.max(0, Math.min(1, low(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], leg))); }

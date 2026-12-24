@@ -1,5 +1,6 @@
 // What the two dogs do (docs/PARTY.md). Each doing is a plain function of the clock: the same moment always gives the same dog, and nothing here is left to chance. The bodies are in kin/dogs.ts; how a dog
 // sits, bows and wags is in body/pose.ts; its feet are planted by its Mover (body/mover.ts), like every walker's. So a dog is drawn from
+// Begin a new doing's clock (u from 0) when he has come to a stand, mover.go under 0.1, unless it is one he can do as he goes (trot, stand, back, tilt, bark, wag): a dog stops, and then it sits.
 //     const n = mover.now(t, doDog('declan', 'point', u, t, { go: mover.go }, { side: 1 }))        u: 0 to 1, how far through it he is; t: the clock, in seconds
 // Stuart does everything at once and all the way. Declan thinks first, and then does it for a long time.
 import type { DogId } from './walkers';
