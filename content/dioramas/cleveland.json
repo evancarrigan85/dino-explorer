@@ -288,6 +288,25 @@
    "long_m": 1.2
   },
   {
+   "id": "sunk-tree",
+   "from": "floating-tree",
+   "says": "A tree that floated here long ago, and sank. Wood like this is found in the shale.",
+   "look": "a fallen trunk on the mud with its roots standing up like a ghost, bare: nothing grows on it and nothing lives in it",
+   "at": [
+    [
+     4.5,
+     -40
+    ]
+   ],
+   "long_m": 11
+  },
+  {
+   "id": "scraps",
+   "from": "black-mud",
+   "says": "Twigs from far-off land, sinking. Bits of plants help to make the mud black.",
+   "look": "a few bare twigs, each about a metre long, turning slowly as they go down"
+  },
+  {
    "id": "charcoal",
    "from": "far-forests",
    "says": "Black crumbs of charcoal. Far away, a forest has burned.",

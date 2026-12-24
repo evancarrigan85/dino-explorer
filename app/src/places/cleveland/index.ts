@@ -5,7 +5,7 @@ import { layers, ROUND } from './layers';
 export const place: Place = { id: 'cleveland', land: 'p-cleveland', round: ROUND, seed: 4.7, still: 14,
   elements: { acts: [['water', 90], ['wind', 40], ['water', 70], ['earth', 40]], blows: 0.3, force: 0.35, soil: 1, level: null, flow: 0.1, rain: 0, fire: null },
   bands: [], layers,
-  sky: [{ at: 0, air: { sun: sun(-0.7, 1), sat: 1.06, deep: 1.18, bloom: 0.45 } }],
+  sky: [{ at: 0, air: { sun: sun(-0.7, 1), sat: 1.06, deep: 1.26, bloom: 0.45 } }],
   // the eye is a swimmer’s, so every cue is set by hand: where it hangs, what it looks at, and where it has drifted to. Once round is one breath: up to the roots, round them, down to the line, up into the storm, and at night all the way down
   cues: [
     { at: 0, kind: 'arrive', who: [], look: [-2, -1, 9, 3], eye: [0.4, -12.5, 7.5, -1.0, -0.5, -0.8], goes: [-1.3, -6.0, 3.2, -2.3, -0.8, -1.4], over: 25, wide: 1.45 },
