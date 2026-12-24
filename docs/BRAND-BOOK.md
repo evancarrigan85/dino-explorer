@@ -154,7 +154,7 @@ It stands at a child’s eye, 1.1 metres, and looks slightly up at big things. T
 
 **True.** Each fact is `documented`, `inferred` or `imagined` and names a paper that `tools/verify_refs.py` matched. Never type a DOI or cite from memory. No paper, no fact. Animals share a scene only if evidence puts them there together.
 
-**The child** is a generic child of today in a striped shirt and blue shorts, always fully dressed, never like anyone real.
+**The children** who walk along are today’s, in striped shirts and blue shorts, always fully dressed; the code holds nobody real. Who comes, how they look and which dog: `docs/PARTY.md`.
 
 ## 9. Fails on sight
 

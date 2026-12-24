@@ -1,0 +1,47 @@
+# Who walks along
+
+Evan, 24 Dec 2026: “the child has to walk along very convincingly natural movement … charming, beautiful movement”; “they all like the kid or are playful/indifferent”; “The kid should be able to be a boy or a girl too”; a dog can come along, and a little one, “so all three can walk and interact … really polished and unique and natural interactions with the kids interacting and seeing the dinosaurs”.
+
+On a family page a small party walks beside the animal: a big one, a middle one and a little one, and one dog or none. Each child can be a girl or a boy; unless the reader says otherwise, the big one is a girl and the other two are boys. The reader picks who comes and how they look. It is make-believe, to show how big things were, and the page says so.
+
+## The one feeling
+A family out on the best walk of their lives. Nobody poses. Each one is busy with something of their own, and every so often they all look at the same thing. If a still from it could be a greeting card, it is too sweet; if it could be a mannequin in a museum, it is too stiff. Aim at a home film.
+
+## Never
+- Nothing about a real child in the code, the notes or a commit: no real names, ages or looks. Names and looks are typed in by the reader and stay on their device (`walkers.ts`).
+- Every child is fully dressed at all times: T-shirt, shorts, shoes. In the sea, the same and a mask.
+- No animal frightens them, and none is in danger. The little one is always within an arm’s reach of a bigger one when an animal taller than a child is near.
+- No chance: what happens comes from the animal, the number of the stop and the clock. It holds still for people who ask for less motion.
+
+## Who they are (it must show in the outline and the walk, with the colours switched off)
+| | size | outline | walk | what they are like |
+|---|---|---|---|---|
+| the big one (a girl unless chosen) | 1.30 m | tall and leggy, thin arms, head a sixth and a bit of the height; hair by choice, and it swings late | light and quick on long legs; stops dead to look, then three running steps to catch up; slows down for the little one without thinking about it | in charge, and kind about it. Sees things first and points them out, quietly. Holds the little hand; crouches to say something at the little one’s height; stands a moment by herself, just looking up |
+| the middle one (a boy unless chosen) | 1.12 m | small and wiry, a big head on a thin neck, knees and elbows, a gap in the smile | never just walks: hops, stamps, walks along the edge of things, runs ahead and is waited for | wants to try it. First to hold out a hand; copies whatever the animal does; measures himself against everything, on tiptoe; looks round to see whether his sister saw |
+| the little one | 0.91 m | head over a quarter of the height, round tummy, short arms and legs, full cheeks | feet wide apart, short quick steps, arms a little out, a wobble at each stop, sits down with a bump | looks, hides behind a leg, comes out again; squats flat-footed to look at small things; lifts both arms to be picked up; follows the middle one everywhere, two steps late |
+| Stuart, a red miniature pinscher | 0.29 m at the shoulder | square and sleek, a tucked waist, ears straight up, neck held high, thin legs | lifts his front feet like a small horse; never strolls | thinks he is the largest animal here. Plants himself in front of a T. rex and looks up. Sneezes. Leans on a leg when it is over |
+| Declan, a Brittany | 0.49 m at the shoulder | leggy, deep chest, ears that hang and swing, feathered legs, a very short tail; white with orange patches | a long easy trot, ranges ahead and comes back to check on the little one | a pointing dog: he freezes, one front foot up, nose out and tail straight, at whatever is about to happen, just before the children see it |
+
+Dogs have a dog’s manners: they sniff the ground, look back at their people, shake after a fright, wag from the hips, bow on their elbows to ask for play.
+
+## Walking together
+They are not a row. The big one walks with the little one by the hand (a real joined hand: both arms meet), at the little one’s pace; the middle one is ahead, or behind, or on the other side, and out of step; now and then the little one lets go and trots after the middle one; the dog goes round the outside. Someone looks at someone at least every four seconds. When the animal stops, they stop one after another: the big one first, the little one last, with a wobble. When it goes, somebody is late.
+
+## At a stop
+Notice, consider, decide, do, afterthought (`docs/BRAND-BOOK.md`), about eight seconds, one little scene each time, chosen from those that suit the animal, never the same twice running. A line under the picture says what it is, short and plain (“The little one sits down in the footprint.”; with names, if the reader gave some). Every scene uses everybody who came. If the little one or a dog is not there, their part is simply not played.
+
+| scene | for | what happens |
+|---|---|---|
+| Hello | anyone who can lower a head | the middle one holds out a hand to its nose (as before), arm quite straight; the big one has a hand on the little one’s shoulder; the little one hides behind a leg, looks round it, and holds out a hand too |
+| How big? | taller than a child | the middle one stands against its leg, on tiptoe, a hand flat on his own head to mark the place; the big one steps back to look, head tipping further and further; the little one looks straight up and sits down with a bump |
+| Up you go | nose or side higher than the little one can reach | arms up; the big one is not much bigger, so it is a real heave: both arms round the middle, leaning well back, small feet hanging; the little hand goes flat on the skin; then down again, and a breath. The middle one has a hand under a foot, helping |
+| Copycat | playful ones | it tips its head; the middle one tips his; the big one laughs, then does it too; the little one tips so far that they have to take a step; it does it again |
+| Footprint | heavy ones | the little one squats, then stands in the print with both feet; the others look from the print to the foot that made it |
+| Get down small | lower than a child’s waist | everybody crouches, one flat hand on the ground; it comes and smells it; the little one holds their breath, and looks at the others |
+| Nose to nose | with a dog | Stuart plants himself and looks up, or Declan points; the great head comes down; both noses work; the dog sneezes or bows |
+| Just looking | the easy ones, and the giants | they sit down in a row, the little one in between, and watch it eat. One points. Nobody touches anything |
+
+In the sea the big one and the middle one swim with masks. The little one and the dog stay up in a small boat: its hull and two dangling feet, or a dog’s nose, at the surface.
+
+## Who owns what
+`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/people.ts` their bodies · `kin/dogs.ts` the dogs · `party.ts` who stands where and does what · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser.
