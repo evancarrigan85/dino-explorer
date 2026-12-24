@@ -4,9 +4,10 @@
 //   its loop (beat after beat, and it looks where it is going before it goes) · the idle ladder (breath, a blink or an ear, a look, a shift of weight, its tell) · what has happened (notice, consider, decide, do, afterthought).
 // Every move is a step answered by a spring (spring.ts), so a pose arrives with weight and never in a straight line. Inside, every time is a child's (`t / k`): big is slow by one rule.
 // The frame: x the way it faces, y up, z to its right; a move to a side is + to its right. Who it is, and all that it does here, is imagined, and the page says so.
-//   const m = mind(character, seed, hip in metres, place);   m.at(t, events) → its mood;   m.far(t, events) → how many metres it has walked;   describe(mood, character) → a line to read;   m.still(t) → a good moment to hold it at
-import { MOVES, type Character, type Doing, type Elements, type Event, type Gesture, type Mind, type Mood, type Move, type Sec } from './types';
-import { after, FEEL, ORDER, settle, slow, type Part } from './spring';
+//   const m = mind(character, seed, hip in metres, place), q = m.at(t, events);   m.far(t, events) → how many metres it has walked;   describe(q, character) → a line to read;   m.still(t) → a good moment to hold it at
+//   for the body:  mover.now(t, { ...q.now, moves: q.pose, past: m.past(t, events) })
+import { MOVES, type Character, type Doing, type Elements, type Event, type Gesture, type Mind, type Mood, type Move, type Pose, type Sec } from './types';
+import { FEEL, settle, slow, type Part } from './spring';
 
 const TAU = Math.PI * 2, cl = (x: number, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a: number, b: number, u: number) => a + (b - a) * u, sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 /** a fixed scramble of whole numbers, 0 to 1: all the variety there is, and no chance in it. (Whole-number sums: a sine is not quite the same on every phone) */
@@ -14,13 +15,13 @@ export const hash = (a: number, b = 0, c = 0) => { let h = Math.imul(a + 0x3c6e,
 /** settle(), with the start that FEEL gives each part: below 0 it first gathers itself the wrong way, at 1 it is off at once. What a Spring does about a step from 0 to 1, worked out in one go */
 export const step = (t: number, part: Part, k = 1, hz = 1.6 / k) => { if (t <= 0) return 0; const [z, r] = FEEL[part], w = TAU * hz, y = settle(t, part, k, hz); if (!r) return y; if (z >= 0.999) return y + r * w * t * Math.exp(-w * t); const d = w * Math.sqrt(1 - z * z); return y + r * z * w / d * Math.exp(-z * w * t) * Math.sin(d * t); };
 
-// ---- The moves: the spring that makes each, the part of the body it starts from (so how long after the eye), and how many times quicker than a body it swings (an ear and an eyelid are light)
-const BY: Record<Move, [Part, typeof ORDER[number], number]> = { turn: ['head', 'head', 1], tip: ['head', 'head', 1], nod: ['head', 'head', 1], reach: ['neck', 'neck', 1], raise: ['neck', 'neck', 1], crouch: ['body', 'hips', 1], lean: ['body', 'hips', 1], tail: ['tail', 'tail', 1], flag: ['tail', 'tail', 1], paw: ['body', 'chest', 1.4], ear: ['loose', 'eye', 2.6], gape: ['head', 'head', 1.4], lid: ['eye', 'eye', 4], puff: ['loose', 'chest', 1] };
-const N = MOVES.length, ix = Object.fromEntries(MOVES.map((m, i) => [m, i])) as Record<Move, number>, PART = MOVES.map(m => BY[m][0]), HZ = MOVES.map(m => 1.6 * BY[m][2]), WAIT = MOVES.map(m => after(BY[m][1], 1)), DONE = MOVES.map((_, i) => WAIT[i] + 14 / (FEEL[PART[i]][0] * TAU * HZ[i]));
+// ---- The moves: the spring that makes each, and how many times quicker than a body it swings (an ear and an eyelid are light). The eyes go first; a body then takes a move up part by part, from the head to the tail (creatures/body/pose.ts)
+const BY: Record<Move, [Part, number]> = { turn: ['head', 1], tip: ['head', 1], nod: ['head', 1], reach: ['neck', 1], raise: ['neck', 1], crouch: ['body', 1], lean: ['body', 1], tail: ['tail', 1], flag: ['tail', 1], paw: ['body', 1.4], ear: ['loose', 2.6], gape: ['head', 1.4], lid: ['eye', 4], puff: ['loose', 1] };
+const N = MOVES.length, ix = Object.fromEntries(MOVES.map((m, i) => [m, i])) as Record<Move, number>, PART = MOVES.map(m => BY[m][0]), HZ = MOVES.map(m => 1.6 * BY[m][1]), DONE = MOVES.map((_, i) => 14 / (FEEL[PART[i]][0] * TAU * HZ[i]));
 /** the fastest each move goes, for a step of size 1: shares of it a second, at child size. The checks hold every moment to these */
 export const FASTEST = Object.fromEntries(MOVES.map((m, i) => { let v = 0; for (let u = 0; u < 2; u += 0.001) v = Math.max(v, Math.abs(step(u + 0.001, PART[i], 1, HZ[i]) - step(u, PART[i], 1, HZ[i])) / 0.001); return [m, v]; })) as Record<Move, number>;
 /** how far move `i` has got, `u` seconds after it was wanted */
-const rise = (i: number, u: number) => u <= WAIT[i] ? 0 : u >= DONE[i] ? 1 : step(u - WAIT[i], PART[i], 1, HZ[i]);
+const rise = (i: number, u: number) => u <= 0 ? 0 : u >= DONE[i] ? 1 : step(u, PART[i], 1, HZ[i]);
 // What the whole body does: eating (below 0 at the ground, above 0 up in the leaves), drinking, head up, calling, nose down; and lying down, which takes longer. They arrive without a bump, or a mouth would go through the ground
 const EAT = 0, DRINK = 1, ALERT = 2, CALL = 3, BOW = 4, LIE = 5, ACTS = 6, AHZ = [0.8, 0.8, 1.2, 1.8, 0.8, 0.3], ease = (a: number, u: number) => u <= 0 ? 0 : u >= 2.4 / AHZ[a] ? 1 : settle(u, 'camera', 1, AHZ[a]);
 
@@ -192,6 +193,9 @@ export class Thinker implements Mind {
     const now: Mood['now'] = { feed: Math.abs(eat), high: eat > 0, drink: cl(A[DRINK]), alert: cl(A[ALERT]), lie: cl(A[LIE]), call: cl(A[CALL]), bow: cl(A[BOW]), shake }; if (place.person) { const a = HANDS[d], z = HANDS[was], still = 1 - cl(A[ALERT]); now.what = z && u < 0.7 && z !== a ? z : a; now.busy = still * (a === z ? a ? 1 : 0 : z && u < 0.7 ? 1 - sm(0, 0.7, u) : a ? sm(0.7, 1.8, u) : 0); now.shake = 0; }
     return { doing, since, pose: { turn: P[0], tip: P[1], nod: P[2], reach: P[3], raise: P[4], crouch: P[5], lean: P[6], tail: P[7], flag: P[8], paw: P[9], ear: P[10], gape: P[11], lid: P[12], puff: P[13] }, now, gaze, keen, about, rung, watch }; }
 
+  /** how it held itself so many seconds ago, for a body that takes a gesture up part by part (pose.ts, `past`): remembered by nobody, worked out again. Read between moments a twentieth apart, each kept for as long as nothing new has happened */
+  past(t: Sec, events: readonly Event[]): (ago: number) => Pose { const G = 20, M = this.was; const get = (n: number) => { let q = M.find(m => m.n === n); if (q && q.many === events.length && q.of === events) return q.p; const p = this.at(n / G, events).pose; if (q) { q.p = p; q.many = events.length; q.of = events; } else { q = { n, p, many: events.length, of: events }; if (M.length < 48) M.push(q); else M[this.next = (this.next + 1) % 48] = q; } return p; }; return ago => { const x = (t - ago) * G, n = Math.floor(x), f = x - n, a = get(n), b = get(n + 1), o: Pose = {}; for (const m of MOVES) o[m] = a[m]! + (b[m]! - a[m]!) * f; return o; }; }
+  private was: { n: number; p: Pose; many: number; of: readonly Event[] }[] = []; private next = 0;
   /** the clock of its own small habits: a young one blinks and shifts in its own time, not in its mother's */
   private mine(t: Sec) { return this.place.mum === undefined ? this.clock(t) : t / this.k; }
   private weight(g: number) { return (g & 1 ? 1 : -1) * (0.2 + 0.2 * hash(this.me, g, 85)); }
