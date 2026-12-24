@@ -1,0 +1,41 @@
+// The pace of the whole app (docs/SMOOTH.md; Evan, 24 Dec 2026: “Needs to run smoothly in browser it's so slow and [chugging]”). One clock turns everything that moves. The picture the reader is
+// looking at comes first; the small ones beside it take turns, one a frame, and only when there is time left. A device that cannot keep up gets a softer picture, then a steady slower one, never a jerky one.
+// Heavy work that need not be done at this moment waits its turn (`later`), in slices short enough that a finger is always answered.
+export interface Runner {
+  /** paint this moment. `now` as requestAnimationFrame gives it, `dt` seconds since its last (never more than a fifth of one) */
+  paint(now: number, dt: number): void;
+  /** is there anything to move, and can it be seen? */
+  awake(): boolean;
+  /** main: what the reader is looking at. side: a small picture beside it */
+  part: 'main' | 'side';
+  /** the most times a second it wants (a side picture gets 12 at the most) */
+  fps?: number;
+  /** a main picture that wants the device to itself: the side ones hold still while it is awake */
+  alone?: boolean }
+const STEPS = [1, 0.82, 0.68, 0.56, 0.46], ALL = new Map<Runner, number>(), JOBS: { f: () => unknown; done: (v: unknown) => void; no: (e: unknown) => void }[] = [], KEY = 'before-us-pace';
+let raf = 0, last = 0, step = 0, half = false, gaps: number[] = [], finger = 0, turn = 0, idle = 0;
+try { step = Math.min(STEPS.length - 1, Math.max(0, +(sessionStorage.getItem(KEY) || 0) || 0)); } catch { /* begins sharp */ }
+/** the share of the full width and height to paint at: 1, or less on a device that cannot keep up */
+export const sharp = () => STEPS[step];
+/** for the checks: what the pacer has decided */
+export const paceIs = () => ({ sharp: STEPS[step], half, running: ALL.size, waiting: JOBS.length });
+/** is a finger on the picture, or was it a moment ago? (side pictures and waiting work hold still for it) */
+const held = (now: number) => now - finger < 180;
+const settle = (gap: number, want: number) => { if (gap > 400) return;   /* (the page was away, or something long came in between: that says nothing about painting) */
+  gaps.push(gap); if (gaps.length < 40) return; const s = gaps.sort((a, b) => a - b), mid = s[20], late = s[34]; gaps = []; if (mid < want * 1.25 && late < want * 2.1) return;
+  if (step < STEPS.length - 1) { step++; try { sessionStorage.setItem(KEY, String(step)); } catch { /* the same */ } } else half = true; };
+const beat = (now: number) => { raf = 0; const gap = last ? now - last : 16; let main = false, alone = false;
+  for (const [r, was] of ALL) { if (r.part !== 'main' || !r.awake()) continue; main = true; alone ||= !!r.alone; const want = 1000 / (half ? Math.min(30, r.fps ?? 60) / 1.5 : r.fps ?? 60); if (now - was < want - 3) continue; if (was) settle(now - was, want); ALL.set(r, now); r.paint(now, was ? Math.min(0.2, (now - was) / 1000) : 0); }
+  if (!alone && !held(now) && (!main || gap < 40)) { const L = [...ALL].filter(([r, was]) => r.part === 'side' && r.awake() && now - was >= 1000 / Math.min(12, r.fps ?? 12) - 3).sort((a, b) => a[1] - b[1]), n = main ? 1 : 2, began = performance.now(); for (const [r, was] of L.slice(0, n)) { ALL.set(r, now); r.paint(now, was ? Math.min(0.2, (now - was) / 1000) : 0); if (performance.now() - began > 6) break; } turn++; }
+  last = now; wake(); if (!raf) last = 0; };
+/** set everything going again, if any of it is awake */
+export const wake = () => { if (raf || document.hidden) return; for (const r of ALL.keys()) if (r.awake()) { raf = requestAnimationFrame(beat); return; } };
+/** let the clock turn this; what comes back takes it off again */
+export const run = (r: Runner) => { ALL.set(r, 0); gaps = []; half = false; wake(); return () => { ALL.delete(r); }; };
+const slice = () => { idle = 0; const began = performance.now(); while (JOBS.length && performance.now() - began < 7 && !held(performance.now())) { const j = JOBS.shift()!; try { j.done(j.f()); } catch (e) { j.no(e); } } if (JOBS.length) ask(); };
+const ask = () => { if (idle) return; const w = window as unknown as { requestIdleCallback?: (f: () => void, o: { timeout: number }) => number }; idle = w.requestIdleCallback ? w.requestIdleCallback(slice, { timeout: 250 }) : window.setTimeout(slice, 24); };
+/** one piece of work that can wait: done when the page has a moment, one after another. Each piece must be short (under 8 ms on a laptop): cut longer ones up */
+export const later = <T>(f: () => T): Promise<T> => new Promise((done, no) => { JOBS.push({ f, done: done as (v: unknown) => void, no }); ask(); });
+/** inside long work written as an async function: `await breathe()` every few milliseconds gives the page back */
+export const breathe = () => new Promise<void>(r => { const m = new MessageChannel(); m.port1.onmessage = () => { m.port1.close(); r(); }; m.port2.postMessage(0); });
+if (typeof document !== 'undefined') { document.addEventListener('visibilitychange', () => { last = 0; gaps = []; wake(); }); for (const k of ['pointerdown', 'pointermove', 'wheel', 'touchmove']) addEventListener(k, e => { if (k !== 'pointermove' || (e as PointerEvent).buttons) finger = performance.now(); }, { passive: true, capture: true }); }
