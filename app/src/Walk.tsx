@@ -5,7 +5,7 @@ import { loadPacks } from './textures/packs';
 import { useEffect, useRef, useState } from 'react';
 import type { Cast, Scene, Status } from './diorama/scene';
 import { Stage, type Being, type Eye, type Print } from './walk/stage';
-import { DIG, digSite, leader, led, plants, SUN, WALK, Walk as Day } from './walk/laetoli';
+import { DIG, digSite, gaze, leader, plants, seat, SUN, Walk as Day } from './walk/laetoli';
 import { SURE } from './Diorama';
 import { SceneRow } from './GlobeDoor';
 import { Speed } from './Speed';
@@ -23,13 +23,12 @@ export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }
   useEffect(() => { const c = cv.current!, TURN = scene.stand!.cycle, acts = scene.acts || []; let S: Stage; try { S = new Stage(c); } catch { setFlat(true); return; }
     const day = new Day(); S.plant(plants()); S.plant(digSite(), true); let raf = 0, last = 0, t = calm ? 15 : 0, yaw = 0, pitch = 0, held = false, B: Being[] = [], P: Print[] = [], E: Eye = { at: [0, 1.5, 0], yaw: 0, pitch: 0, fov: 1 }, dirty = true, was: View = viewRef.current;
     const fit = () => { const d = Math.min(1.75, devicePixelRatio || 1), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } };
-    const eye = (u: number): Eye => { const wide = c.width > c.height; if (viewRef.current === 'eyes' && u < OPEN) { const b = B[ME], step = (b.N.phase || 0) * Math.PI * 4; return { at: [b.x + 0.012 * Math.sin(step / 2), 1.04 + 0.016 * Math.sin(step), b.z - 0.1], yaw: yaw + 0.16 + led(Math.max(14, u))[1] * 2.6, pitch: pitch - 0.1, fov: wide ? 0.95 : 1.15 }; }
-      const L = leader(u), e = sm(WALK - 2, WALK + 9, u), r = (wide ? 5.4 : 6.7) - 1.6 * e, [round, aside] = led(u), a = yaw + round; return { at: [L[0] - 0.5 - Math.sin(a) * r, 1.52 - 0.22 * e, L[2] + 0.9 + Math.cos(a) * r], yaw: a + aside * (wide ? 0.4 : 1) + (wide ? 0.06 : 0.03), pitch: pitch - (wide ? 0.09 : 0.15) - 0.16 * e, fov: wide ? 0.82 : 1.0 }; };
-    const draw = (now = false) => { fit(); const u = t % TURN, late = u >= OPEN; day.to(u); B = day.beings(); E = eye(u); const shut = sm(COVER, COVER + 10, u), L = leader(u);
+    const eye = (u: number): Eye => { const wide = c.width > c.height, e = viewRef.current === 'eyes' && u < OPEN ? gaze(u, B[ME], wide) : seat(u, wide); return { ...e, yaw: e.yaw + yaw, pitch: e.pitch + pitch }; };
+    const draw = (now = false) => { fit(); const u = t % TURN, late = u >= OPEN; day.to(u); B = day.beings(seat(u, c.width > c.height).at); E = eye(u); const shut = sm(COVER, COVER + 10, u), L = leader(u);
       // (more ash covers the prints; long after, they are brushed clean again, the nearest first)
       P = u < COVER ? day.prints : day.prints.map(p => ({ ...p, deep: p.deep * (late ? p.kind === 0 ? sm(0, 1, (u - OPEN - 0.6) * 1.5 - Math.abs(L[2] - p.z) * 0.35 + 0.4) : 0 : 1 - shut) }));
       const eyes = viewRef.current === 'eyes' && !late; S.draw(E, { ...(late ? { dig: DIG } : {}), sun: SUN, ash: late ? 0.04 : 0.06 + 0.94 * shut, wet: late ? 0 : 1 - 0.8 * shut, age: late ? 1 : 0, t: u }, late ? [] : eyes ? B.map((b, i) => i === ME ? { ...b, hid: true } : b) : B, P, now);
-      if (veil.current) veil.current.style.opacity = String(Math.max(sm(OPEN - 3.5, OPEN - 0.4, u) * (1 - sm(OPEN + 0.2, OPEN + 1.8, u)), sm(TURN - 1.6, TURN - 0.1, u), 1 - sm(0, 1.3, u)) * (calm ? 0 : 1)); c.dataset.t = u.toFixed(2);
+      if (veil.current) veil.current.style.opacity = String(Math.max(sm(OPEN - 3.5, OPEN - 0.4, u) * (1 - sm(OPEN + 0.2, OPEN + 1.8, u)), sm(TURN - 1.6, TURN - 0.1, u), t < TURN ? 0 : 1 - sm(0, 1.3, u)) * (calm ? 0 : 1)); c.dataset.t = u.toFixed(2);
       const k = pickRef.current, g = tag.current; if (g) { const at = k && typeof k !== 'string' && !late ? near(k.name) : null; g.style.visibility = at ? 'visible' : 'hidden'; if (at) g.style.transform = `translate(${at[0].toFixed(1)}px, ${at[1].toFixed(1)}px) translate(-50%, -100%)`; }
       const a = acts.filter(q => q.at <= u).pop(); if (a) setSay(a.say); dirty = false; };
     const spot = (b: Being, up: number): [number, number, number] | null => { const q = Stage.at(E, c.width / c.height, [b.x, up, b.z]); return q && [q[0] * c.clientWidth, q[1] * c.clientHeight, q[2]]; }, high = (b: Being) => b.sheet.plan === 'upright' ? b.sheet.len : b.sheet.id === 'l-giraffe' ? b.sheet.len * 1.25 : b.sheet.len * 0.62;

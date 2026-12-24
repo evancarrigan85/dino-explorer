@@ -34,8 +34,8 @@ void main(){ vec3 d=normalize(look*vec3(q*lens,-1.)); float a=atan(d.x,-d.z), e=
   vec3 cc=mix(vec3(.60,.61,.64),vec3(.98,.93,.84),smoothstep(-.03,.09,k-k2)); cc*=.94+.12*s.x; c=mix(c,cc,cl*(.72+.28*s.y)); c*=.975+.05*s.x;
   float rain=smoothstep(.5,.0,abs(a+.72)*2.4+.3*(ns(vec2(a*40.,1.))-.5))*smoothstep(.30,.02,e)*step(0.,e); c=mix(c,vec3(.55,.57,.60),rain*(.38+.2*ns(vec2(a*70.+e*14.,e*5.))));
   float g=max(0.,dot(d,sunD)); c+=vec3(1.,.82,.55)*(.16*pow(g,10.)+.25*pow(g,90.));
-  // one old volcano, quiet; then nearer rises, each a little less blue
-  float v=a-.62, cone=.128*exp(-pow(abs(v)*3.7,1.18))-.0; cone=min(cone,.094+.007*ns(vec2(a*60.,4.)))+.004*ns(vec2(a*90.,2.));
+  // one old volcano, quiet, in the east (mollel2011); then nearer rises, each a little less blue
+  float v=a-1.15, cone=.128*exp(-pow(abs(v)*3.7,1.18))-.0; cone=min(cone,.094+.007*ns(vec2(a*60.,4.)))+.004*ns(vec2(a*90.,2.));
   vec2 m=dabs(vec2(a*46.,e*150.),7.); vec3 h1=mix(vec3(.55,.58,.61),vec3(.66,.63,.59),m.x*.7); c=mix(c,h1,smoothstep(-.0012,.0012,cone-e));
   float r2=.016+.034*ridge(a,2.1,5.); c=mix(c,mix(vec3(.60,.59,.56),vec3(.68,.64,.56),m.x),smoothstep(-.0012,.0012,r2-e)); float r3=.004+.018*ridge(a,3.4,15.); c=mix(c,mix(vec3(.62,.60,.50),vec3(.74,.68,.55),m.x),smoothstep(-.001,.001,r3-e));
   c=mix(c,mix(HAZE,vec3(.70,.68,.655),ash*.7),ash*.55+(.42*exp(-up*26.))*(1.-ash*.5)); o=vec4(c,1.); }`;
@@ -46,8 +46,8 @@ const ASH = GL_PACKS + `uniform float wet; uniform float age; uniform vec4 dig; 
 // one surface at two sizes, the second turned, so that the eye finds no repeat; far off the larger one is all that is left. Slope in x and y (world x and z), tone in z
 vec3 lay(vec2 p,float l,float m,vec2 X,vec2 Y,float two){ vec4 a=pkg(p/m,l,X/m,Y/m); if(two<=0.) return a.xyz; mat2 R=mat2(.80,.60,-.60,.80); float k=1./(m*3.7); vec4 b=pkg(R*p*k+.37,l,R*X*k,R*Y*k); vec2 g=b.xy*R; return vec3(a.xy+g*.7*two,a.z+b.z*.75*two); }
 vec3 ground(vec3 w,out float lit){ vec2 p=w.xz; float d=distance(w,eye), L=log2(max(d,1.6)*.075+.05), f=floor(L), u=smoothstep(.25,.75,L-f); float s0=exp2(-f), s1=s0*.5; vec2 k=mat2(.94,.34,-.34,.94)*p; vec2 a=dabs(k*s0*vec2(1.,1.7),3.+f), b=dabs(k*s1*vec2(1.,1.7),4.+f); float tint=mix(mix(.5,a.x,a.y),mix(.5,b.x,b.y),u);
-  float big=fb(p*.055+3.), mid=fb(p*.33+11.), thin=smoothstep(.50,.72,fb(p*.17+vec2(40.,3.))+.18*(tint-.5));
-  vec3 c=mix(vec3(.665,.65,.625),vec3(.80,.782,.745),smoothstep(.3,.7,mid)); c*=.955+.09*tint; c=mix(c,vec3(.63,.49,.34)*(.94+.12*tint),thin*.66);   // (where the ash lies thin the brown earth shows)
+  float big=fb(p*.055+3.), mid=fb(p*.33+11.), thin=smoothstep(.55,.77,fb(p*.17+vec2(40.,3.))+.18*(tint-.5));
+  vec3 c=mix(vec3(.665,.65,.625),vec3(.80,.782,.745),smoothstep(.3,.7,mid)); c*=.955+.09*tint; c=mix(c,vec3(.62,.51,.39)*(.94+.12*tint),thin*.6);   // (where the ash lies thin the brown earth shows)
   float damp=smoothstep(.42,.66,fb(p*.23+21.)+.2*(tint-.5))*wet; c*=mix(vec3(1.),vec3(.76,.77,.80),damp*(1.-thin*.5)); c=mix(c,vec3(.75,.735,.71)*(.93+.14*tint),age);
   if(age>.5){ float wob=.05*(ns(p*3.)-.5), l=p.x-dig.x+wob, r=dig.y-p.x+wob, n=p.y-dig.z, s=dig.w-p.y, in0=min(min(l,r),min(n,s));   // (the sun comes from the right: that side of the trench throws its shade in, the other is lit)
     vec3 top=mix(vec3(.66,.55,.38),vec3(.80,.71,.50),smoothstep(.3,.7,mid)); top*=.84+.32*tint; top=mix(top,vec3(.58,.56,.36)*(.85+.3*tint),smoothstep(.5,.72,big)*.6); vec3 wall=vec3(.62,.50,.36)*(.8+.4*ns(vec2(p.y*5.,p.x*60.)));
