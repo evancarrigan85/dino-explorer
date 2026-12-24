@@ -66,7 +66,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     // hand moves it away; the next step brings it back. (It moves for someone who asked for less motion too: they pressed “Be this one”, and it goes only while they play.)
     let you: You | null = null, me: Walk | null = null, playT = 0, from = 0, prev = 0, follow = true, dirs = new Set<string>(), pushed = 0, shift = false;
     const SEEN = (w: Walk, p: ReturnType<typeof pose>) => seen(view, w, p, !!scene.side);
-    const clock = () => fixed != null ? fixed : you ? playT : still ? 0 : base + (performance.now() - t0) / 1000 * rate;
+    const clock = () => fixed != null ? fixed : you ? playT : still ? base : base + (performance.now() - t0) / 1000 * rate;
     rateRef.current = r => { base = clock(); t0 = performance.now(); rate = r; };
     // (a still picture is drawn whole at once; a moving one makes the ground it lacks a few tiles a frame, and `whole` says when none is missing)
     const frame = () => { if (you && me) { const p = pose(me, clock()); if (follow) { mx += (p.x - mx) * 0.16; my += (p.y - my) * 0.16; if (Math.hypot(p.x - mx, p.y - my) > 60) { mx = p.x; my = p.y; } place(); } }
@@ -88,9 +88,9 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       if (!opened && scene.open) { opened = true; mx = scene.open.x; my = scene.open.y; zoom = Math.min(Math.sqrt(w * h) / scene.open.across_m, w / (scene.open.wide_m || 1)) / cov(w, h); }
       place();
       // (…?who=<name>, from the place's card: it opens on that animal, named. On a phone the card takes the lower half, so the animal is set in the upper one.)
-      if (!sought) { sought = true; const who = new URLSearchParams(location.hash.split('?')[1] || '').get('who'), w = who ? W.find(q => q.c.name === who) : undefined;
-        // (one that flies comes and goes past the lived-in part: the scene starts at the first moment it is over it)
-        if (w && w.c.zone === 'air' && fixed == null) { const c = Math.cos(rot), s = Math.sin(rot); for (let q = 0; q < 300; q += 3) { const p = pose(w, q), dx = p.x - R.x, dy = p.y - R.y; if (Math.abs(dx * c + dy * s) < R.hw * 0.8 && Math.abs(dx * s - dy * c) < R.hh * 0.8) { t0 = performance.now(); base = q; break; } } }
+      if (!sought) { sought = true; const who = new URLSearchParams(location.hash.split('?')[1] || '').get('who'); let w = who ? W.find(q => q.c.name === who) : undefined;
+        // (one that flies, or walks into a scene seen from the side, comes and goes: the scene starts at the first moment one of its kind is well in sight)
+        if (w && (w.c.zone === 'air' || scene.side) && fixed == null) { const c = Math.cos(rot), s = Math.sin(rot), kin = W.filter(q => q.c.name === who); find: for (let q = 0; q < 300; q += 3) for (const k of kin) { const p = pose(k, q), dx = p.x - R.x, dy = p.y - R.y; if (Math.abs(dx * c + dy * s) < R.hw * 0.8 && Math.abs(dx * s - dy * c) < R.hh * 0.8) { w = k; t0 = performance.now(); base = q; break find; } } }
         if (w) { const p = pose(w, clock()); mx = p.x; my = p.y; place(); const [sx, sy] = SEEN(w, p), [gx, gy] = toScene(view, sx, sy + (view.w <= 760 ? view.h * 0.17 : 0)); mx = gx; my = gy; place(); setPick({ kind: 'animal', c: w.c }); } }
       frame(); };
     // (zoom about a point of the screen: the ground under it stays under it)
@@ -113,7 +113,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     const walkers = W.filter(w => w.minds), steer = () => { const X = (dirs.has('r') ? 1 : 0) - (dirs.has('l') ? 1 : 0), Y = (dirs.has('d') ? 1 : 0) - (dirs.has('u') ? 1 : 0); if (!you || !X && !Y) return; const [x, y] = toScene(view, view.w / 2 + X * 100, view.h / 2 + Y * 100), [a, b] = toScene(view, view.w / 2, view.h / 2); follow = true; you.push(x - a, y - b, shift || you.run); };
     beRef.current = name => { const t = clock(), was = who.current; let list = walkers.filter(w => w.c.name === name && scene.grid?.animals[name] && w.k < (w.c.n || 1) - (w.c.young || 0)); list = [...list.filter(w => w.at === was), ...list.filter(w => w.at !== was)]; who.current = -1;
       for (const w of list) { const y = w.minds!.be(w.at!, t); if (!y) continue; you = y; me = w; from = playT = t; prev = performance.now(); follow = true; const p = pose(w, t); mx = p.x; my = p.y; const across = Math.max(11, Math.min(42, w.c.len_m * 3.9)); zoom = Math.min(view.w, view.h) / across / cov(view.w, view.h); place();
-        const M = w.minds!; setPlay({ name, api: { told: () => you ? you.told() : null, near: q => you ? you.nearest(q) : null, sprint: on => you?.sprint(on), rest: () => you?.rest(), stand: () => you?.stand(), another: () => you?.another(), leave: () => { M.leave(); } } }); frame(); wake(); return; } };
+        const M = w.minds!; setPlay({ name, api: { told: () => you ? you.told() : null, near: q => you ? you.nearest(q) : null, sprint: on => you?.sprint(on), rest: () => you?.rest(), stand: () => you?.stand(), pounce: () => you?.pounce(), another: () => you?.another(), leave: () => { M.leave(); } } }); frame(); wake(); return; } };
     stopRef.current = () => { if (!you || !me) return; me.minds!.leave(); const ppm = view.ppm; you = null; me = null; zoom = ppm / cov(view.w, view.h); place(); dirs.clear(); t0 = performance.now(); base = from; frame(); wake(); };
     const go = (sx: number, sy: number, run: boolean) => { const y = you; if (!y) return; let q = -1, bd = Infinity; walkers.forEach(w => { if (w === me) return; const [ax, ay, r] = SEEN(w, pose(w, clock())), d = Math.hypot(ax - sx, ay - sy); if (d < Math.max(r, 20) && d < bd) { bd = d; q = me!.minds!.walkers.indexOf(w.at!); } }); const [x, z] = toScene(view, sx, sy); follow = true; y.tap(x, z, run, q); };
     // a tap: the nearest animal within reach, else a tree or a log, else the ground under it
@@ -150,7 +150,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     c.addEventListener('wheel', wheel, { passive: false }); addEventListener('keydown', key); addEventListener('keyup', keyUp);
     zoomRef.current = k => zoomAt(k, view.w / 2, view.h / 2);
     (window as unknown as { __diorama?: unknown }).__diorama = {   // for app/scripts/check.cjs
-      zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH], reach: R,
+      zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH], reach: R, side: !!scene.side,
       look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
       ready: () => drawn > 0 && whole && cuts >= 0 && dressed, whole: () => whole, cuts: () => cuts, id: scene.id, frames: () => drawn, view: () => ({ ...view }), still,
       set: (t: number | null) => { fixed = t; frame(); wake(); }, names: (on: boolean) => { names = on; frame(); },
