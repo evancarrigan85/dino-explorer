@@ -86,7 +86,7 @@ export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }
     {sure && <aside className="dio-card dio-sure" aria-live="polite"><button className="x" aria-label="Close" onClick={() => setSure(false)}>×</button>
       <h2>How sure are we?</h2><p>{scene.caption}</p>
       {(['documented', 'inferred', 'imagined'] as Status[]).map(s => <section key={s}><h3><Badge s={s} /> {SURE[s]}</h3><ul>{Object.entries(scene.decisions).filter(([, d]) => d.status === s).map(([id, d]) => <li key={id}>{d.says} {d.why}</li>)}
-        {s === 'imagined' && <li>Everybody’s hair, skin, coats and colours. Where each walker looks, and how far behind the small one came. Which way each animal goes. The leaning tree. How the trench of the dig was laid out.</li>}</ul></section>)}
+        {s === 'imagined' && <li>Everybody’s hair, skin, coats and colours. Where each walker looks, and how far behind the small one came. Which way each animal goes, and where the older prints run. The leaning tree. How the trench of the dig was laid out.</li>}</ul></section>)}
       <p className="dio-drawn">How it is drawn: you stand on the ground, and everything is at its true size and distance. Each footprint is made where a foot of the drawn walker comes down. A walk of a minute and a half stands for days or weeks of coming and going.</p>
       <Papers keys={Object.keys(scene.refs)} /></aside>}
   </main>;

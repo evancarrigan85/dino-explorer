@@ -46,7 +46,7 @@ const ASH = GL_PACKS + `uniform float wet; uniform float age; uniform vec4 dig; 
 // one surface at two sizes, the second turned, so that the eye finds no repeat; far off the larger one is all that is left. Slope in x and y (world x and z), tone in z
 vec3 lay(vec2 p,float l,float m,vec2 X,vec2 Y,float two){ vec4 a=pkg(p/m,l,X/m,Y/m); if(two<=0.) return a.xyz; mat2 R=mat2(.80,.60,-.60,.80); float k=1./(m*3.7); vec4 b=pkg(R*p*k+.37,l,R*X*k,R*Y*k); vec2 g=b.xy*R; return vec3(a.xy+g*.7*two,a.z+b.z*.75*two); }
 vec3 ground(vec3 w,out float lit){ vec2 p=w.xz; float d=distance(w,eye), L=log2(max(d,1.6)*.075+.05), f=floor(L), u=smoothstep(.25,.75,L-f); float s0=exp2(-f), s1=s0*.5; vec2 k=mat2(.94,.34,-.34,.94)*p; vec2 a=dabs(k*s0*vec2(1.,1.7),3.+f), b=dabs(k*s1*vec2(1.,1.7),4.+f); float tint=mix(mix(.5,a.x,a.y),mix(.5,b.x,b.y),u);
-  float big=fb(p*.055+3.), mid=fb(p*.33+11.), thin=smoothstep(.55,.77,fb(p*.17+vec2(40.,3.))+.18*(tint-.5));
+  float big=fb(p*.055+3.), mid=fb(p*.33+11.), thin=smoothstep(.55,.77,fb(p*.17+vec2(40.,3.))+.18*(tint-.5))*mix(.3,1.,smoothstep(1.8,4.6,abs(p.x-.8)));
   vec3 c=mix(vec3(.665,.65,.625),vec3(.80,.782,.745),smoothstep(.3,.7,mid)); c*=.955+.09*tint; c=mix(c,vec3(.62,.51,.39)*(.94+.12*tint),thin*.6);   // (where the ash lies thin the brown earth shows)
   float damp=smoothstep(.42,.66,fb(p*.23+21.)+.2*(tint-.5))*wet; c*=mix(vec3(1.),vec3(.76,.77,.80),damp*(1.-thin*.5)); c=mix(c,vec3(.75,.735,.71)*(.93+.14*tint),age);
   if(age>.5){ float wob=.05*(ns(p*3.)-.5), l=p.x-dig.x+wob, r=dig.y-p.x+wob, n=p.y-dig.z, s=dig.w-p.y, in0=min(min(l,r),min(n,s));   // (the sun comes from the right: that side of the trench throws its shade in, the other is lit)
