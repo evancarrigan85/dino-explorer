@@ -45,7 +45,7 @@
    "the animals walk down to the water; nobody runs from the fire, and nobody is burnt",
    "while the hill glows, nobody hunts",
    "the young scorpions stay on their mother, or within reach of her",
-   "the young Eucritta stay within a body’s length or two of the grown one",
+   "the young Eucritta stay within a body’s length or two of the larger one",
    "everyone sits still for far longer than it moves"
   ]
  },
@@ -477,7 +477,7 @@
     2.2,
     2.2
    ],
-   "says": "A swimmer about as long as your finger, with a deep tail and back legs like paddles.",
+   "says": "A tiny swimmer, perhaps as long as a grown-up’s finger, with a deep tail and big back feet.",
    "from": "kirktonecta",
    "n": 3
   },
@@ -489,7 +489,7 @@
     -5,
     8
    ],
-   "says": "By far the biggest four-legged animal here. Only parts of its skull are known, so it has no name yet.",
+   "says": "Far bigger than any other four-legged animal in this picture. Only parts of its skull are known, so it has no name yet.",
    "from": "embolomere",
    "n": 1
   },
@@ -514,7 +514,7 @@
     8.5,
     3.2
    ],
-   "says": "A sea scorpion as wide as a school desk. It raked the mud for small food, and could walk on land.",
+   "says": "A sea scorpion about a metre wide. It raked the mud for small food, and could walk on land.",
    "from": "hibbertopterus",
    "n": 1
   },

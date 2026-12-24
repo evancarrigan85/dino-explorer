@@ -3,7 +3,7 @@
  "site": "eastkirkton",
  "title": "The lake below the sleeping volcanoes",
  "current_as_of": "2026-12-24",
- "summary": "East Kirkton in Scotland, about 335 million years ago. A small, shallow lake lies among quiet volcanoes, in a forest that often burned. Some of the first four-legged animals to live on land are here. The papers were read as abstracts, Crossref records and short extracts that a search showed, not whole. Which bed each animal comes from should be checked against the full papers. So should any size marked as from a popular source. Every animal drawn comes from the rocks of this one lake, and most from one bed of black mud. The fish are left out, because they reached the lake much later. Termonerpeton is left out too: only its back half is known, so its face would be a guess.",
+ "summary": "East Kirkton in Scotland, about 335 million years ago. A small, shallow lake lies among quiet volcanoes, in a forest that often burned. Some of the first four-legged animals to live on land are here. The papers were read as abstracts, Crossref records and short extracts that a search showed, not whole. Which bed each animal comes from should be checked against the full papers. So should any size marked as from a popular source. Every animal drawn comes from the rocks of this one lake, and many of the four-legged ones from one bed of black mud. The fish are left out, because they reached the lake much later. Termonerpeton is left out too: only its back half is known, so its face would be a guess.",
  "layers": {
   "place": [
    {
@@ -31,9 +31,10 @@
     "id": "then",
     "says": "Scotland lay almost on the equator then.",
     "status": "documented",
-    "why": "These are the rocks of a warm, wet, tropical land. Old wood from Scotland and Ireland has rings that show wet seasons and dry ones.",
+    "why": "These are the rocks of a warm, wet, tropical land. Old wood of about this age from northern Britain has rings that show wet seasons and dry ones. So does older wood from Scotland and Ireland.",
     "refs": [
      "durant1993",
+     "falconlang1999b",
      "falconlang1999c"
     ]
    },
@@ -121,8 +122,8 @@
    {
     "id": "forest",
     "says": "The trees have leaves as big as fern fronds.",
-    "status": "documented",
-    "why": "Their wood turned to stone, so we know how it was built. The thickest trunks are half a metre across. How tall they stood here is a guess.",
+    "status": "inferred",
+    "why": "The thickest trunks are half a metre across, and their wood turned to stone. Marks in that wood suggest that the leaves were large. Scientists match them to big loose fronds in the same rock. How tall the trees stood is a guess.",
     "refs": [
      "galtier1993",
      "clarkson1993"
@@ -132,11 +133,12 @@
    {
     "id": "seed-ferns",
     "says": "Seed ferns grow beneath them.",
-    "status": "documented",
-    "why": "They looked like ferns, but they made seeds. Their broken leaves fill the black mud where the animals lay. Where each one stands is a guess.",
+    "status": "inferred",
+    "why": "They looked like ferns, but they made seeds. Broken fronds fill the black mud where the animals lay. Some may have dropped from the big trees. Which plants grew low, and where, is a guess.",
     "refs": [
      "scott1993",
-     "clarkson1993"
+     "clarkson1993",
+     "galtier1993"
     ],
     "look": "deep fronds in two greens, cool by the water and warm on the slope"
    },
@@ -155,7 +157,7 @@
     "id": "charcoal",
     "says": "Black flakes of charcoal lie along the shore.",
     "status": "documented",
-    "why": "Charcoal is common all through these rocks, and some bits are only half burnt. Where it lies on this shore is our choice.",
+    "why": "Charcoal is common in these rocks, above all in the lower layers, and some bits are only half burnt. Where it lies on this shore is our choice.",
     "refs": [
      "brown1993",
      "durant1993",
@@ -167,12 +169,13 @@
     "id": "wildfire",
     "says": "A line of smoke climbs behind the far hill.",
     "status": "inferred",
-    "why": "So much charcoal means that this forest burned again and again. We show one fire, far away, and it stays far away. The rock kept the charcoal but not the spark, so nobody knows what lit it.",
+    "why": "So much charcoal means that this forest burned again and again. We show one fire, far away, and it stays far away. The rock kept the charcoal but not the spark, so nobody knows what lit it. One idea is that a volcano did.",
     "refs": [
      "brown1993",
      "scott1993",
      "clarkson1993",
-     "scott1994"
+     "scott1994",
+     "garza2025"
     ],
     "look": "one thin grey thread by day, a low warm glow at dusk"
    },
@@ -321,7 +324,7 @@
     "id": "eucritta",
     "says": "Small and larger Eucritta are found here together.",
     "status": "documented",
-    "why": "Five skeletons show how its head changed as it grew. It probably breathed by pumping its throat, as frogs do today.",
+    "why": "Five fossils show that its head kept nearly the same shape as it grew. It probably breathed by pumping its throat, as frogs do today.",
     "refs": [
      "clack2001",
      "clack1998b"
@@ -351,9 +354,9 @@
    },
    {
     "id": "kirktonecta",
-    "says": "A tiny swimmer had a deep tail and back legs like paddles.",
+    "says": "A tiny swimmer had a deep tail and big back feet.",
     "status": "documented",
-    "why": "Its name is Kirktonecta. It is known from one small skeleton that is hard to read.",
+    "why": "Its name is Kirktonecta. For so small an animal, those feet were large. It is known from one small skeleton that is hard to read.",
     "refs": [
      "clack2022",
      "garza2025"
@@ -457,7 +460,7 @@
     "id": "lake-life",
     "says": "A green mat of tiny living things covers the lake floor.",
     "status": "documented",
-    "why": "Threads of it are kept inside the stone beads. Tiny shelled swimmers, smaller than a grain of rice, lived there too.",
+    "why": "Threads of it are kept inside the stone beads. Tiny animals with shells lived there too.",
     "refs": [
      "walkden1993",
      "durant1993"
@@ -511,7 +514,7 @@
     "id": "together",
     "says": "All of them come from the rocks of this one lake.",
     "status": "documented",
-    "why": "Most were found in one bed of black mud. Others come from beds a little higher up, laid down a little later. We have put them all in one day.",
+    "why": "Many of the four-legged ones were found in one bed of black mud. Others, like a millipede and the biggest scorpion, come from higher beds, laid down later in the life of the same lake. Putting them all in one day is our choice.",
     "refs": [
      "scott1993",
      "garza2025",
@@ -544,9 +547,9 @@
    },
    {
     "id": "to-the-quarry",
-    "says": "He bought the wall, split its stones, and found the quarry they came from.",
+    "says": "He bought some tumbledown walls, split their stones, and found the quarry they came from.",
     "status": "documented",
-    "why": "People at a museum in Glasgow helped him to trace them. He worked there for the next five years.",
+    "why": "The walls were built of the same rock as the one he saw first. People at a museum in Glasgow helped him to trace it. He worked there for the next five years.",
     "refs": [
      "smithson2017",
      "wood1985"

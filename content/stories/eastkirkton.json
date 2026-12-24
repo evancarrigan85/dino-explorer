@@ -36,13 +36,13 @@
   },
   {
    "name": "Eucritta",
-   "did": "Lived here when small and when grown",
+   "did": "Lived here when small and when larger",
    "status": "documented",
    "refs": [
     "clack2001",
     "clack1998b"
    ],
-   "why": "Five skeletons run from small to larger, and show how its head changed. That the young kept to the shallows is a guess."
+   "why": "Five fossils run from small to larger. Its head kept nearly the same shape as it grew. That the young kept to the shallows is a guess."
   },
   {
    "name": "Hibbertopterus",
@@ -83,7 +83,7 @@
     0
    ],
    "ost": [
-    "Small shelled swimmers",
+    "Small shelled animals of the lake floor",
     "🦐",
     1
    ],
@@ -175,7 +175,7 @@
     "mat",
     "ost",
     "likely",
-    "Worked out from living shelled swimmers of this kind. Both were found together in the stone of the lake floor."
+    "Worked out from living animals of this kind. Both were found together in the stone of the lake floor."
    ],
    [
     "ost",
@@ -211,7 +211,7 @@
     "ost",
     "wes",
     "likely",
-    "It spent much of its life in water, and its mouth was full of tiny teeth that could hold small food. No meal has been found."
+    "The team that scanned it thinks it spent much of its life in water. Its mouth was full of tiny teeth that could hold small food. No meal has been found."
    ],
    [
     "mil",
@@ -247,7 +247,7 @@
     "bal",
     "emb",
     "likely",
-    "Worked out from its size. It was probably several times as long as anything else with four legs here."
+    "Worked out from its size. It was probably several times as long as the other four-legged animals in this picture."
    ],
    [
     "sil",
@@ -269,7 +269,7 @@
  ],
  "tie": {
   "say": "The first clue was in an ordinary stone wall. The next time you pass an old one, stop and look at its stones.",
-  "how": "Stan Wood was refereeing a football match at Bathgate. He saw thin, flat layers in the stones of a wall. He bought the wall and split the stones. A museum helped him to trace them back to an old quarry, and to this lake.",
+  "how": "Stan Wood was refereeing a football match at Bathgate. He saw thin, flat layers in the stones of a wall. He found the same rock in other walls that were falling down. He bought those walls and split the stones. A museum helped him to trace them back to an old quarry, and to this lake.",
   "status": "documented",
   "refs": [
    "smithson2017"

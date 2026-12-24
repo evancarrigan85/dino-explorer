@@ -13,8 +13,8 @@
  "blurb": "A small lake lay among sleeping volcanoes, in a forest that often burned. Some of the first four-legged animals to live on land lived around it, and the lake kept their bones.",
  "setting": "Low green volcanoes with forest on their sides. In the dip between them lies a shallow, cool lake with one steaming corner.",
  "rock": "Thin layers of pale limestone, full of tiny stone beads. Between them lie flinty bands, shale that was once black mud, and grey ash that rain washed down. The whole stack is about 15 metres thick.",
- "plants": "Trees with leaves as big as fern fronds, and seed ferns below them. Horsetails and scale trees grew in the wet places.",
- "know": "More than thirty skeletons of Balanerpeton were found here. Twigs lie wrapped in stone. There is charcoal all through the rock. Fish turn up only in the highest beds.",
+ "plants": "Trees that probably had leaves as big as fern fronds, and seed ferns. Horsetails and scale trees grew in the wet places.",
+ "know": "More than thirty skeletons of Balanerpeton were found here. Twigs lie wrapped in stone. There is plenty of charcoal in the rock. Fish turn up only in the highest beds.",
  "debate": "Three things are argued over. How old is the lake? Was some of its water hot? And why did so many land animals end up in it? Fire may have driven them down. Or they were washed in, or were simply at home here.",
  "cast": [
   {
@@ -89,7 +89,7 @@
   {
    "name": "Eucritta",
    "zone": "water",
-   "lives_why": "Five skeletons of different sizes were found. Four together is a guess.",
+   "lives_why": "Five fossils of different sizes were found. Four together is a guess.",
    "len": 0.25,
    "sz": {
     "k": "upto",
@@ -98,7 +98,7 @@
    "basis": {
     "k": "popular",
     "url": "https://en.wikipedia.org/wiki/Eucritta",
-    "text": "popular sources say up to about 25 cm; the five skeletons run from small to larger"
+    "text": "popular sources say up to about 25 cm; the five fossils run from small to larger"
    },
    "note": "a short-faced, wide-headed animal that probably pumped air with its throat",
    "outline": "Seymouria"
@@ -179,7 +179,7 @@
    "basis": {
     "k": "paper",
     "ref": "whyte2005",
-    "text": "a trail in Fife was left by one about 1.6 m long; the pieces found here give no length"
+    "text": "a trail in Fife was left by one about 1.6 m long and a metre wide; the pieces found here give no length"
    },
    "note": "a broad, heavy sea scorpion that raked the mud",
    "outline": "Eurypterid (Sea Scorpion)"
