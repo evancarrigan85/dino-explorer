@@ -4303,12 +4303,13 @@
 "authors": [
 "Engelman"
 ],
+"type": "journal-article",
 "targets": [
+"n:cleveland",
 "a:Dunkleosteus"
 ],
-"title_expected": "A Devonian Fish Tale: A New Method of Body Length Estimation Suggests Much Smaller Sizes for Dunkleosteus terrelli (Placodermi: Arthrodira)",
-"type": "journal-article",
-"first": ""
+"first": "",
+"title_expected": "A Devonian Fish Tale: A New Method of Body Length Estimation Suggests Much Smaller Sizes for Dunkleosteus terrelli (Placodermi: Arthrodira)"
 },
 "li2016": {
 "doi": "10.1126/sciadv.1501659",
@@ -10640,6 +10641,7 @@
 ],
 "type": "journal-article",
 "targets": [
+"n:cleveland",
 "a:Dunkleosteus",
 "f:devonian"
 ],
@@ -22387,5 +22389,517 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"engelman2024": {
+"doi": "10.26879/1343",
+"title": "Reconstructing Dunkleosteus terrelli (Placodermi: Arthrodira): A new look for an iconic Devonian predator",
+"journal": "Palaeontologia Electronica",
+"year": 2024,
+"authors": [
+"Engelman"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Dunkleosteus"
+],
+"first": "",
+"title_expected": "Reconstructing Dunkleosteus terrelli (Placodermi: Arthrodira): A new look for an iconic Devonian predator"
+},
+"engelman2026": {
+"doi": "10.1002/ar.70075",
+"title": "Functional anatomy, jaw mechanisms, and feeding behavior of Dunkleosteus terrelli (Placodermi, Arthrodira)",
+"journal": "The Anatomical Record",
+"year": 2026,
+"authors": [
+"Engelman",
+"Carr",
+"Trinajstic",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Dunkleosteus"
+],
+"first": "",
+"title_expected": "Functional anatomy, jaw mechanisms, and feeding behavior of Dunkleosteus terrelli (Placodermi, Arthrodira)"
+},
+"johanson2019": {
+"doi": "10.26879/872",
+"title": "Fusion in the vertebral column of the pachyosteomorph arthrodire Dunkleosteus terrelli (‘Placodermi’)",
+"journal": "Palaeontologia Electronica",
+"year": 2019,
+"authors": [
+"Johanson",
+"Trinajstic",
+"Cumbaa",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Dunkleosteus"
+],
+"first": "",
+"title_expected": "Fusion in the vertebral column of the pachyosteomorph arthrodire Dunkleosteus terrelli (‘Placodermi’)"
+},
+"coatham2020": {
+"doi": "10.1098/rsos.200272",
+"title": "Was the Devonian placoderm Titanichthys a suspension feeder?",
+"journal": "Royal Society Open Science",
+"year": 2020,
+"authors": [
+"Coatham",
+"Vinther",
+"Rayfield",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Titanichthys"
+],
+"first": "",
+"title_expected": "Was the Devonian placoderm Titanichthys a suspension feeder?"
+},
+"boyle2017": {
+"doi": "10.1017/jpa.2016.136",
+"title": "New information on Titanichthys (Placodermi, Arthrodira) from the Cleveland Shale (Upper Devonian) of Ohio, USA",
+"journal": "Journal of Paleontology",
+"year": 2017,
+"authors": [
+"Boyle",
+"Ryan"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Titanichthys"
+],
+"first": "",
+"title_expected": "New information on Titanichthys (Placodermi, Arthrodira) from the Cleveland Shale (Upper Devonian) of Ohio, USA"
+},
+"klug2023": {
+"doi": "10.1186/s13358-023-00266-6",
+"title": "Broad snouted cladoselachian with sensory specialization at the base of modern chondrichthyans",
+"journal": "Swiss Journal of Palaeontology",
+"year": 2023,
+"authors": [
+"Klug",
+"Coates",
+"Frey",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Broad snouted cladoselachian with sensory specialization at the base of modern chondrichthyans"
+},
+"zaton2017": {
+"doi": "10.1007/s00114-017-1455-7",
+"title": "The first direct evidence of a Late Devonian coelacanth fish feeding on conodont animals",
+"journal": "The Science of Nature",
+"year": 2017,
+"authors": [
+"Zatoń",
+"Broda",
+"Qvarnström",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "The first direct evidence of a Late Devonian coelacanth fish feeding on conodont animals"
+},
+"jobbins2020": {
+"doi": "10.1038/s41598-020-61770-0",
+"title": "First African thylacocephalans from the Famennian of Morocco and their role in Late Devonian food webs",
+"journal": "Scientific Reports",
+"year": 2020,
+"authors": [
+"Jobbins",
+"Haug",
+"Klug"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "First African thylacocephalans from the Famennian of Morocco and their role in Late Devonian food webs"
+},
+"laville2023": {
+"doi": "10.26879/1218",
+"title": "New look at Concavicaris woodfordi (Euarthropoda: Pancrustacea?) using micro-computed tomography",
+"journal": "Palaeontologia Electronica",
+"year": 2023,
+"authors": [
+"Laville",
+"Hegna",
+"Forel",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "New look at Concavicaris woodfordi (Euarthropoda: Pancrustacea?) using micro-computed tomography"
+},
+"williams2001": {
+"doi": "10.1671/0272-4634(2001)021[0214:tricsw]2.0.co;2",
+"title": "Tooth retention in cladodont sharks: with a comparison between primitive grasping and swallowing, and modern cutting and gouging feeding mechanisms",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2001,
+"authors": [
+"Williams"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Tooth retention in cladodont sharks: with a comparison between primitive grasping and swallowing, and modern cutting and gouging feeding mechanisms"
+},
+"wilk2021": {
+"doi": "10.1080/02724634.2021.1960537",
+"title": "The first lower jaw of a ctenacanthid shark from the Late Devonian (Famennian) of Belgium",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2021,
+"authors": [
+"Wilk",
+"Olive",
+"Pradel",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "The first lower jaw of a ctenacanthid shark from the Late Devonian (Famennian) of Belgium"
+},
+"maisey2007": {
+"doi": "10.1206/0003-0090(2007)307[1:tbipsa]2.0.co;2",
+"title": "The Braincase in Paleozoic Symmoriiform and Cladoselachian Sharks",
+"journal": "Bulletin of the American Museum of Natural History",
+"year": 2007,
+"authors": [
+"MAISEY"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "THE BRAINCASE IN PALEOZOIC SYMMORIIFORM AND CLADOSELACHIAN SHARKS"
+},
+"maisey2009": {
+"doi": "10.1671/039.029.0130",
+"title": "The spine-brush complex in symmoriiform sharks (Chondrichthyes; Symmoriiformes), with comments on dorsal fin modularity",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2009,
+"authors": [
+"Maisey"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Stethacanthus"
+],
+"first": "",
+"title_expected": "The spine-brush complex in symmoriiform sharks (Chondrichthyes; Symmoriiformes), with comments on dorsal fin modularity"
+},
+"tomita2015": {
+"doi": "10.1080/02724634.2015.973029",
+"title": "Pectoral fin of the Paleozoic shark, Cladoselache: new reconstruction based on a near-complete specimen",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2015,
+"authors": [
+"Tomita"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland",
+"a:Cladoselache"
+],
+"first": "",
+"title_expected": "Pectoral fin of the Paleozoic shark, Cladoselache : new reconstruction based on a near-complete specimen"
+},
+"stack2021": {
+"doi": "10.1093/zoolinnean/zlaa044",
+"title": "Tanyrhinichthys mcallisteri, a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2021,
+"authors": [
+"Stack",
+"Hodnett",
+"Lucas",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Tanyrhinichthys mcallisteri , a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes"
+},
+"igielman2026": {
+"doi": "10.1002/ar.70005",
+"title": "The lower jaw of Devonian ray‐finned fishes ( Actinopterygii ): Anatomy, relationships, and functional morphology",
+"journal": "The Anatomical Record",
+"year": 2026,
+"authors": [
+"Igielman",
+"Figueroa",
+"Higgins",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "The lower jaw of Devonian ray‐finned fishes ( Actinopterygii ): Anatomy, relationships, and functional morphology"
+},
+"house1986": {
+"doi": "10.1017/s0022336000021582",
+"title": "Late Devonian ammonoids from Ohio and adjacent states",
+"journal": "Journal of Paleontology",
+"year": 1986,
+"authors": [
+"House",
+"Gordon",
+"Hlavin"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Late Devonian ammonoids from Ohio and adjacent states"
+},
+"martinez2019": {
+"doi": "10.1111/gbi.12314",
+"title": "A stable and productive marine microbial community was sustained through the end‐Devonian Hangenberg Crisis within the Cleveland Shale of the Appalachian Basin, United States",
+"journal": "Geobiology",
+"year": 2019,
+"authors": [
+"Martinez",
+"Boyer",
+"Droser",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "A stable and productive marine microbial community was sustained through the end‐Devonian Hangenberg Crisis within the Cleveland Shale of the Appalachian Basin, United States"
+},
+"alshahrani2014": {
+"doi": "10.4236/ojg.2014.412048",
+"title": "Shallow-Water Origin of a Devonian Black Shale, Cleveland Shale Member (Ohio Shale), Northeastern Ohio, USA",
+"journal": "Open Journal of Geology",
+"year": 2014,
+"authors": [
+"Alshahrani",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Shallow-Water Origin of a Devonian Black Shale, Cleveland Shale Member (Ohio Shale), Northeastern Ohio, USA"
+},
+"dunkel2022": {
+"doi": "10.1016/j.palaeo.2022.111271",
+"title": "Black shale–gray shale transitions in a Late Devonian shale succession, Central Appalachian Basin (Northern Ohio): Sedimentary and geochemical evidence for terrestrial organic matter input driving anoxia events",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2022,
+"authors": [
+"Dunkel",
+"Vázquez-Ortega",
+"Evans"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Black shale–gray shale transitions in a Late Devonian shale succession, Central Appalachian Basin (Northern Ohio): Sedimentary and geochemical evidence for terrestrial organic matter input driving anoxia events"
+},
+"rimmer2015": {
+"doi": "10.2475/08.2015.01",
+"title": "The rise of fire: Fossil charcoal in late Devonian marine shales as an indicator of expanding terrestrial ecosystems, fire, and atmospheric change",
+"journal": "American Journal of Science",
+"year": 2015,
+"authors": [
+"Rimmer",
+"Hawkins",
+"Scott",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "The rise of fire: Fossil charcoal in late Devonian marine shales as an indicator of expanding terrestrial ecosystems, fire, and atmospheric change"
+},
+"chitaley2001": {
+"doi": "10.1016/s0034-6667(00)00073-7",
+"title": "Permineralized Callixylon woods from the Late Devonian Cleveland Shale of Ohio, U.S.A. and that of Kettle Point, Ontario, Canada",
+"journal": "Review of Palaeobotany and Palynology",
+"year": 2001,
+"authors": [
+"Chitaley",
+"Cai"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Permineralized Callixylon woods from the Late Devonian Cleveland Shale of Ohio, U.S.A. and that of Kettle Point, Ontario, Canada"
+},
+"chitaley1996": {
+"doi": "10.1002/j.1537-2197.1996.tb12767.x",
+"title": "Clevelandodendron ohioensis, gen. et sp. nov., a slender upright lycopsid from the late Devonian Cleveland Shale of Ohio",
+"journal": "American Journal of Botany",
+"year": 1996,
+"authors": [
+"Chitaley",
+"Pigg"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Clevelandodendron ohioensis , gen. et sp. nov., a slender upright lycopsid from the late Devonian Cleveland Shale of Ohio"
+},
+"meyerberthaud1999": {
+"doi": "10.1038/19516",
+"title": "Archaeopteris is the earliest known modern tree",
+"journal": "Nature",
+"year": 1999,
+"authors": [
+"Meyer-Berthaud",
+"Scheckler",
+"Wendt"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Archaeopteris is the earliest known modern tree"
+},
+"ettensohn2020": {
+"doi": "10.1130/2020.2545(05)",
+"title": "Late Devonian lonestones, diamictites, and coeval black shales from the Appalachian Basin: Discerning relationships and implications for Late Devonian Appalachian history and glacially driven seafloor anoxia",
+"journal": "The Appalachian Geology of John M. Dennison: Rocks, People, and a Few Good Restaurants along the Way",
+"year": 2020,
+"authors": [
+"Ettensohn*",
+"Clayton",
+"Lierman†",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Late Devonian lonestones, diamictites, and coeval black shales from the Appalachian Basin: Discerning relationships and implications for Late Devonian Appalachian history and glacially driven seafloor anoxia"
+},
+"castro2002": {
+"doi": "10.1023/a:1020302414472",
+"title": "A general theory on fish aggregation to floating objects: An alternative to the meeting point hypothesis",
+"journal": "Reviews in Fish Biology and Fisheries",
+"year": 2002,
+"authors": [
+"Castro",
+"Santiago",
+"Santana-Ortega"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "A general theory on fish aggregation to floating objects: An alternative to the meeting point hypothesis"
+},
+"lynch2015": {
+"doi": "10.1364/ao.54.0000b8",
+"title": "Snell’s window in wavy water",
+"journal": "Applied Optics",
+"year": 2015,
+"authors": [
+"Lynch"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Snell’s window in wavy water"
+},
+"sallan2010": {
+"doi": "10.1073/pnas.0914000107",
+"title": "End-Devonian extinction and a bottleneck in the early evolution of modern jawed vertebrates",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2010,
+"authors": [
+"Sallan",
+"Coates"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "End-Devonian extinction and a bottleneck in the early evolution of modern jawed vertebrates"
+},
+"prokop2005": {
+"doi": "10.1016/j.geobios.2003.11.006",
+"title": "Discovery of the oldest known Pterygota in the Lower Carboniferous of the Upper Silesian Basin in the Czech Republic (Insecta: Archaeorthoptera)",
+"journal": "Geobios",
+"year": 2005,
+"authors": [
+"Prokop",
+"Nel",
+"Hoch"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Discovery of the oldest known Pterygota in the Lower Carboniferous of the Upper Silesian Basin in the Czech Republic (Insecta: Archaeorthoptera)"
+},
+"long2009": {
+"doi": "10.1038/nature07732",
+"title": "Devonian arthrodire embryos and the origin of internal fertilization in vertebrates",
+"journal": "Nature",
+"year": 2009,
+"authors": [
+"Long",
+"Trinajstic",
+"Johanson"
+],
+"type": "journal-article",
+"targets": [
+"n:cleveland"
+],
+"first": "",
+"title_expected": "Devonian arthrodire embryos and the origin of internal fertilization in vertebrates"
 }
 }

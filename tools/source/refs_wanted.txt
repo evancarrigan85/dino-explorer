@@ -43,7 +43,7 @@ daeschler2006 | Daeschler | 2006 | A Devonian tetrapod-like fish and the evoluti
 long2008 | Long | 2008 | Live birth in the Devonian period | a:Materpiscis
 niedzwiedzki2010 | Niedźwiedzki | 2010 | Tetrapod trackways from the early Middle Devonian period of Poland | a:Zachełmie trackmaker
 braddy2008 | Braddy | 2008 | Giant claw reveals the largest ever arthropod | a:Jaekelopterus
-engelman2023 | Engelman | 2023 | A Devonian Fish Tale: A New Method of Body Length Estimation Suggests Much Smaller Sizes for Dunkleosteus terrelli (Placodermi: Arthrodira) | a:Dunkleosteus | 10.3390/d15030318
+engelman2023 | Engelman | 2023 | A Devonian Fish Tale: A New Method of Body Length Estimation Suggests Much Smaller Sizes for Dunkleosteus terrelli (Placodermi: Arthrodira) | n:cleveland, a:Dunkleosteus | 10.3390/d15030318
 stein2007 | Stein | 2007 | Giant cladoxylopsid trees resolve the enigma of the Earth's earliest forest stumps at Gilboa | a:Wattieza
 clack2002 | Clack | 2002 | An early tetrapod from 'Romer's Gap' | a:Pederpes, t:fish
 mccoy2016 | McCoy | 2016 | The 'Tully monster' is a vertebrate | a:Tullimonstrum (Tully monster)
@@ -636,7 +636,7 @@ wolff2009 | Wolff | 2009 | Common avian infection plagued the tyrant dinosaurs |
 turner2007 | Turner | 2007 | Feather quill knobs in the dinosaur Velociraptor | a:Velociraptor
 fowler2011 | Fowler | 2011 | The predatory ecology of Deinonychus and the origin of flapping in birds | a:Velociraptor, a:Deinonychus
 bennett1992 | Bennett | 1992 | Sexual dimorphism of Pteranodon and other pterosaurs, with comments on cranial crests | a:Pteranodon
-anderson2007 | Anderson | 2007 | Feeding mechanics and bite force modelling of the skull of Dunkleosteus terrelli, an ancient apex predator | a:Dunkleosteus, f:devonian
+anderson2007 | Anderson | 2007 | Feeding mechanics and bite force modelling of the skull of Dunkleosteus terrelli, an ancient apex predator | n:cleveland, a:Dunkleosteus, f:devonian
 andrews1985 | Andrews | 1985 | Rhizodont crossopterygian fish from the Dinantian of Foulden, Berwickshire, Scotland, with a re-evaluation of this group | a:Rhizodus
 clapham2012 | Clapham | 2012 | Environmental and biotic controls on the evolutionary history of insect body size | a:Meganeura
 davies2022 | Davies | 2022 | The largest arthropod in Earth history: insights from newly discovered Arthropleura remains (Serpukhovian Stainmore Formation, Northumberland, England) | a:Arthropleura
@@ -1322,3 +1322,33 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+engelman2024 | Engelman | 2024 | Reconstructing Dunkleosteus terrelli (Placodermi: Arthrodira): A new look for an iconic Devonian predator | n:cleveland, a:Dunkleosteus | 10.26879/1343
+engelman2026 | Engelman | 2026 | Functional anatomy, jaw mechanisms, and feeding behavior of Dunkleosteus terrelli (Placodermi, Arthrodira) | n:cleveland, a:Dunkleosteus | 10.1002/ar.70075
+johanson2019 | Johanson | 2019 | Fusion in the vertebral column of the pachyosteomorph arthrodire Dunkleosteus terrelli (‘Placodermi’) | n:cleveland, a:Dunkleosteus | 10.26879/872
+coatham2020 | Coatham | 2020 | Was the Devonian placoderm Titanichthys a suspension feeder? | n:cleveland, a:Titanichthys | 10.1098/rsos.200272
+boyle2017 | Boyle | 2017 | New information on Titanichthys (Placodermi, Arthrodira) from the Cleveland Shale (Upper Devonian) of Ohio, USA | n:cleveland, a:Titanichthys | 10.1017/jpa.2016.136
+klug2023 | Klug | 2023 | Broad snouted cladoselachian with sensory specialization at the base of modern chondrichthyans | n:cleveland | 10.1186/s13358-023-00266-6
+zaton2017 | Zatoń | 2017 | The first direct evidence of a Late Devonian coelacanth fish feeding on conodont animals | n:cleveland | 10.1007/s00114-017-1455-7
+jobbins2020 | Jobbins | 2020 | First African thylacocephalans from the Famennian of Morocco and their role in Late Devonian food webs | n:cleveland | 10.1038/s41598-020-61770-0
+laville2023 | Laville | 2023 | New look at Concavicaris woodfordi (Euarthropoda: Pancrustacea?) using micro-computed tomography | n:cleveland | 10.26879/1218
+williams2001 | Williams | 2001 | Tooth retention in cladodont sharks: with a comparison between primitive grasping and swallowing, and modern cutting and gouging feeding mechanisms | n:cleveland | 10.1671/0272-4634(2001)021[0214:tricsw]2.0.co;2
+wilk2021 | Wilk | 2021 | The first lower jaw of a ctenacanthid shark from the Late Devonian (Famennian) of Belgium | n:cleveland | 10.1080/02724634.2021.1960537
+maisey2007 | Maisey | 2007 | THE BRAINCASE IN PALEOZOIC SYMMORIIFORM AND CLADOSELACHIAN SHARKS | n:cleveland | 10.1206/0003-0090(2007)307[1:tbipsa]2.0.co;2
+maisey2009 | Maisey | 2009 | The spine-brush complex in symmoriiform sharks (Chondrichthyes; Symmoriiformes), with comments on dorsal fin modularity | n:cleveland, a:Stethacanthus | 10.1671/039.029.0130
+tomita2015 | Tomita | 2015 | Pectoral fin of the Paleozoic shark, Cladoselache : new reconstruction based on a near-complete specimen | n:cleveland, a:Cladoselache | 10.1080/02724634.2015.973029
+stack2021 | Stack | 2021 | Tanyrhinichthys mcallisteri , a long-rostrumed Pennsylvanian ray-finned fish (Actinopterygii) and the simultaneous appearance of novel ecomorphologies in Late Palaeozoic fishes | n:cleveland | 10.1093/zoolinnean/zlaa044
+igielman2026 | Igielman | 2026 | The lower jaw of Devonian ray‐finned fishes ( Actinopterygii ): Anatomy, relationships, and functional morphology | n:cleveland | 10.1002/ar.70005
+house1986 | House | 1986 | Late Devonian ammonoids from Ohio and adjacent states | n:cleveland | 10.1017/s0022336000021582
+martinez2019 | Martinez | 2019 | A stable and productive marine microbial community was sustained through the end‐Devonian Hangenberg Crisis within the Cleveland Shale of the Appalachian Basin, United States | n:cleveland | 10.1111/gbi.12314
+alshahrani2014 | Alshahrani | 2014 | Shallow-Water Origin of a Devonian Black Shale, Cleveland Shale Member (Ohio Shale), Northeastern Ohio, USA | n:cleveland | 10.4236/ojg.2014.412048
+dunkel2022 | Dunkel | 2022 | Black shale–gray shale transitions in a Late Devonian shale succession, Central Appalachian Basin (Northern Ohio): Sedimentary and geochemical evidence for terrestrial organic matter input driving anoxia events | n:cleveland | 10.1016/j.palaeo.2022.111271
+rimmer2015 | Rimmer | 2015 | The rise of fire: Fossil charcoal in late Devonian marine shales as an indicator of expanding terrestrial ecosystems, fire, and atmospheric change | n:cleveland | 10.2475/08.2015.01
+chitaley2001 | Chitaley | 2001 | Permineralized Callixylon woods from the Late Devonian Cleveland Shale of Ohio, U.S.A. and that of Kettle Point, Ontario, Canada | n:cleveland | 10.1016/s0034-6667(00)00073-7
+chitaley1996 | Chitaley | 1996 | Clevelandodendron ohioensis , gen. et sp. nov., a slender upright lycopsid from the late Devonian Cleveland Shale of Ohio | n:cleveland | 10.1002/j.1537-2197.1996.tb12767.x
+meyerberthaud1999 | Meyer-Berthaud | 1999 | Archaeopteris is the earliest known modern tree | n:cleveland | 10.1038/19516
+ettensohn2020 | Ettensohn | 2020 | Late Devonian lonestones, diamictites, and coeval black shales from the Appalachian Basin: Discerning relationships and implications for Late Devonian Appalachian history and glacially driven seafloor anoxia | n:cleveland | 10.1130/2020.2545(05)
+castro2002 | Castro | 2002 | A general theory on fish aggregation to floating objects: An alternative to the meeting point hypothesis | n:cleveland | 10.1023/a:1020302414472
+lynch2015 | Lynch | 2015 | Snell’s window in wavy water | n:cleveland | 10.1364/ao.54.0000b8
+sallan2010 | Sallan | 2010 | End-Devonian extinction and a bottleneck in the early evolution of modern jawed vertebrates | n:cleveland | 10.1073/pnas.0914000107
+prokop2005 | Prokop | 2005 | Discovery of the oldest known Pterygota in the Lower Carboniferous of the Upper Silesian Basin in the Czech Republic (Insecta: Archaeorthoptera) | n:cleveland | 10.1016/j.geobios.2003.11.006
+long2009 | Long | 2009 | Devonian arthrodire embryos and the origin of internal fertilization in vertebrates | n:cleveland | 10.1038/nature07732
