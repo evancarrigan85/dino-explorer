@@ -6,8 +6,10 @@ import { fromRig, type Extra } from './convert';
 import { CAT_FACE, canStand, feathers, fromSheet } from './generate';
 import { CAST, CHILDREN } from '../cast';
 import { SHEETS } from '../sheets';
-import { backOf, cheeksOf, cornerOf, earOf, edge, faceOf, fanOf, frillOf, isFrill, jawAt, jaws, lidsOf, lift, type Face } from './faces';
+import { backOf, cheeksOf, cornerOf, earOf, edge, faceOf, fanOf, frillOf, isFrill, jawAt, jaws, lidsOf, lift, type Face, type Look } from './faces';
 import { backAt, fleshOf, toesOf, type Make } from './flesh';
+import { dropEar, featherings, prickEar, stays } from './dogcoat';
+import { DOG_BODIES } from '../kin/dogs';
 import { boneNames, buildPerson, isPerson, personOf, type Person } from './people';
 import { ball, boxOf, cone, feather, freeRun, join, lines, lock, mirrored, roomOf, sheet, skin, strung, tusk, widest, type Box, type Cord, type Hole, type Loft, type Lump, type Rod, type Shape, type Skin, type Station, type Tube, type V3 } from './sculpt';
 
@@ -26,7 +28,8 @@ export interface Body {
   hind: Leg3; fore?: Leg3; arm?: { at: V3; elbow: V3; wrist: V3; r: number; fingers: number; l: number };
   meat?: (Lump | Rod)[]; step?: number; heavy?: number; make?: Make; face?: Face; cloven?: boolean;   // (meat: soft parts of its own, over the flesh its build gives it, flesh.ts; heavy: too big to leave the ground: the most of a run it has; make, face: the way it is built and the kind of head it has; cloven: two hooves to a foot)
   spikes?: Spike[]; wave?: number; quills?: Quill[]; person?: Person; child?: Body;
-  horns?: Horn[]; beak?: number; plates?: number; club?: number; ears?: { at: Pt; l: number; w: number; a: number; z: number; round?: number; out?: number; fan?: boolean }; hair?: { l: number; mane?: number; ruff?: number; tail?: number };
+  horns?: Horn[]; beak?: number; plates?: number; club?: number; ears?: { at: Pt; l: number; w: number; a: number; z: number; round?: number; out?: number; fan?: boolean; drop?: boolean; prick?: boolean }; hair?: { l: number; mane?: number; ruff?: number; tail?: number; feather?: number };
+  high?: boolean; trot?: [from: number, full: number]; prance?: number; look?: Partial<Look>;   // (today's dogs, kin/dogs.ts. high: it stands so tall for its length that its own shadows are reckoned from higher up; trot: how soon it breaks into one (mover.ts); prance: how high it picks up its front feet, bent at the wrist; look: what is its own about the face; ears.drop: they hang; ears.prick: they stand straight up; hair.feather: long hair behind the legs, under the belly and on the ears)
 }
 const mix = (a: number, b: number, u: number) => a + (b - a) * u;
 /** the names of a body's bones, in order */
@@ -52,7 +55,7 @@ function locksOf(b: Body, q: number, names: string[], H: (u: number, v: number, 
     for (let i = 0; i < 7; i += few) { const a = rnd(i + 400), z = (i - 3) * 0.016; out.push(lock(H(0.03 + 0.05 * a, edge(b.skull, 0.05, 1) - 0.005, z), [0.8, -0.16 + 0.1 * a, z * 3], [0.06, -0.42, z], K * (0.14 + 0.08 * a), K * 0.03, B('head'), rnd(i + 70), rows)); } }
   if (b.face === 'bison') { const J = b.jaw, end = J[J.length - 1][0]; for (let i = 0; i < 84; i += few) { const f = rnd(i + 500), s = i / 83, u = mix(0.22, end - 0.1, s), a = rnd(i + 520), z = (a - 0.5) * 1.15 * edge(J, u, 3), l = K * (0.06 + 0.3 * Math.sin(Math.PI * Math.min(1, s * 1.15)) ** 1.6) * (0.84 + 0.26 * f), p = H(u, edge(J, u, 2) + 0.1, z); out.push(lock(p, [-0.16 - 0.1 * f + 0.3 * (0.6 - s), -0.95, z * 0.5], [-0.12, -0.1, -z * 1.2], l + K * 0.1, K * 0.052 * (0.8 + 0.4 * a) * Math.sqrt(few), B('jaw'), 0.3 + 0.5 * f, rows)); }
     for (let i = 0; i < 64; i += few) { const f = rnd(i + 600), a = rnd(i + 640), u = -0.12 + 0.36 * ((i * 0.618) % 1), z = (a - 0.5) * 0.3, o = H(u, edge(b.skull, u, 1) - 0.05 - z * z * 0.6, z), e = H(u + 1, edge(b.skull, u, 1) - 0.05 - z * z * 0.6, z), x = (e[0] - o[0]) / K, y = (e[1] - o[1]) / K; out.push(lock(o, [x * 0.75 - y * 0.6, y * 0.75 + x * 0.6, z * 1.4], [y * 0.62, -x * 0.62, 0], K * (0.2 + 0.1 * f), K * 0.05 * Math.sqrt(few), B('head'), 0.25 + 0.5 * a, rows)); } }
-  return out; }
+  if (h.feather) out.push(...featherings(b, q, B, H)); return out; }
 
 /** a two-legger's arms: shoulder, upper arm, forearm, wrist, and fingers with joints, in a skin of their own finer than the body's */
 function armsOf(b: Body, q: number, names: string[]): Skin[] { const A = b.arm!, r = A.r, up = 'armR', H = 'handR', S = 's' + b.neck, sub = (p: V3, o: V3): V3 => [p[0] - o[0], p[1] - o[1], p[2] - o[2]], go = (p: V3, d: V3, k: number): V3 => [p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k], unit = (d: V3): V3 => { const l = Math.hypot(...d) || 1; return [d[0] / l, d[1] / l, d[2] / l]; }, fw = unit(sub(A.wrist, A.elbow)), rod = (a: V3, b2: V3, ra: number, rb: number, bone: string, o: Partial<Rod> = {}): Rod => ({ kind: 'rod', a, b: b2, ra, rb, bone, both: true, k: r * 0.5, ...o });
@@ -86,7 +89,7 @@ export function build(b: Body, q = 1): Skin { if (b.person) return buildPerson(b
   const jawShapes = mirrored([loft(jaw), ...face.filter(s => s.bone === 'jaw').map(inHead)]), jb = boxOf(jawShapes, b.K * 0.05), st = Math.max(b.K / 56, 0.0014) * q ** 0.9;
   const skinJ = skin(jawShapes, lines([[jb[0], jb[1], st]]), lines([[jb[2], jb[3], st]]), lines([[0, jb[5], st]]), names, (x, y, z, nx, ny) => { const [u, v] = uv(x, y); return inside(u, v, z / b.K, nx * sp + ny * cp, b.jaw, true); }, () => 0.97, { edges: true, room, kin: kinJ });
   const hard: Skin[] = [...clawsOf(b.hind, '', b, B), ...(b.fore ? clawsOf(b.fore, 'f', b, B) : []), ...(b.arm ? armsOf(b, q, names) : []), ...locksOf(b, q, names, H)];
-  for (const z of [1, -1]) { const eye = H(b.eye[0], b.eye[1], b.eye[2] * z), way = (d: V3): V3 => [d[0] * cp + d[1] * sp, -d[0] * sp + d[1] * cp, d[2]]; hard.push(ball(eye, b.eye[3] * b.K, 1, B('head'), 0.95, q > 2 ? 8 : 12)); if (q < 3) hard.push(...lidsOf(b, eye, z as 1 | -1, B('head'), way, q)); if (b.ears) hard.push(...(b.ears.fan ? fanOf(b, H, z as 1 | -1, B('head'), q) : earOf(b, H, z as 1 | -1, B('head'), way, q)));
+  for (const z of [1, -1]) { const eye = H(b.eye[0], b.eye[1], b.eye[2] * z), way = (d: V3): V3 => [d[0] * cp + d[1] * sp, -d[0] * sp + d[1] * cp, d[2]]; hard.push(ball(eye, b.eye[3] * b.K, 1, B('head'), 0.95, q > 2 ? 8 : 12)); if (q < 3) hard.push(...lidsOf(b, eye, z as 1 | -1, B('head'), way, q)); if (b.ears) hard.push(...(b.ears.drop ? dropEar(b, H, z as 1 | -1, B('head'), q) : b.ears.prick ? prickEar(b, H, z as 1 | -1, B('head'), q) : b.ears.fan ? fanOf(b, H, z as 1 | -1, B('head'), q) : earOf(b, H, z as 1 | -1, B('head'), way, q)));
     if (b.teeth) for (let i = 0; i < b.teeth.n; i++) { const u = b.teeth.from + (b.teeth.to - b.teeth.from) * i / (b.teeth.n - 1), l = b.teeth.l * (i % 3 === 1 ? 1.2 : i % 3 ? 0.75 : 0.95) * (1 - 0.75 * Math.abs(i / (b.teeth.n - 1) - 0.45)); const w = Math.min(wide(u, b.skull), jawAt(b, u).w) * 0.74; hard.push(cone(H(u, bot(u, b.skull, 2) + 0.045, w * z), [-sp * 1 - 0.1 * cp, -cp, 0], l * b.K, b.teeth.r * b.K, [-0.12, 0, 0], 4, B('head'), 6, 3)); const wl = jawAt(b, u - 0.02).w * 0.66; hard.push(cone(H(u - 0.02, bot(u - 0.02, b.jaw, 1) - 0.03, wl * z), [sp - 0.1, cp, 0], l * b.K * 0.72, b.teeth.r * b.K * 0.85, [-0.1, 0, 0], 4, B('jaw'), 6, 3)); }
   }
   for (const m of b.meat || []) if (isDome(m)) hard.push(domeOf(m, B(m.bone), q)); for (const f of shields) hard.push(frillOf(f, H, B('head'), q)); if (fins.length > 2) hard.push(sailOf(b, fins, B, along));
@@ -96,7 +99,7 @@ export function build(b: Body, q = 1): Skin { if (b.person) return buildPerson(b
   const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }; for (const f of b.quills || []) hard.push(feather(f.a, unit(f.d), unit(f.n), f.l, f.w, B(f.bone), f.droop, q > 2 ? 4 : 7));
   if (b.club) { const t = b.spine[0], r = b.club; hard.push(knob([t[0] - r * 0.4, t[1], 0], [r * 1.25, r * 0.72, r * 1.15], 2, 0), knob([t[0] + r * 0.7, t[1], 0], [r * 0.9, r * 0.6, r * 0.8], 2, 0)); }
   if (b.plates) for (let i = 1; i < last; i++) for (const f of [0, 0.5]) { const m = backAt(b, i + f), size = b.plates * (i < b.hip ? 0.35 + 0.65 * i / b.hip : i >= b.neck ? 0.8 : 1), rows = m.w > 0.05 ? [0.2, 0.62, 1.02, 1.36] : m.w > 0.025 ? [0.35, 1.0] : [0.55]; for (const a of rows) for (const z of [1, -1]) { const [y0, z0] = m.side(a), N: V3 = [-0.25, Math.cos(a) / m.up, Math.sin(a) / m.w * z], l = Math.hypot(N[1], N[2]); hard.push(cone([m.x + (f + a) % 0.31 * 0.03, m.y + y0 * 0.955, z0 * 0.955 * z], [-0.35, N[1] / l, N[2] / l], size * (a > 1.2 ? 1.25 : 0.72), size * 0.62, [-0.35, 0, 0], 2, i, 7, 3)); } }
-  const low = lowOf(b, uv), limb = names.map(n => /^f?(thigh|shin|meta|toe)|^arm|^hand/.test(n) ? 1 : 0); return join([...body, skinJ, ...hard].map(k => tellLow(k, low, limb))); }
+  const low = lowOf(b, uv), limb = names.map(n => /^f?(thigh|shin|meta|toe)|^arm|^hand/.test(n) ? 1 : 0); return join([...(b.trot ? body.map(k => stays(b, k, names)) : body), skinJ, ...hard].map(k => tellLow(k, low, limb))); }
 /** how far round to its underside each place on a skin lies, told to the painter in the part of `stuff` below a half (0.02 along the back, 0.22 at the middle of the side, 0.42 under the belly): a pale belly and a dark back lie along
  *  the whole animal, and do not change with every muscle and fold. A triangle where hide meets a beak or a lip is given points of its own, all of the one stuff, so that the painter can read it there too */
 const tellLow = (k: Skin, low: (x: number, y: number, z: number, leg: number) => number, limb: number[]): Skin => { const { pos, nor, info, bone, wt, tri } = k, n = pos.length / 3, st = new Uint8Array(n); for (let i = 0; i < n; i++) { st[i] = Math.round(info[i * 4 + 2]); let leg = 0; for (let j = i * 4; j < i * 4 + 4; j++) leg += wt[j] * limb[bone[j]]; info[i * 4 + 2] = st[i] + 0.02 + 0.4 * Math.max(0, Math.min(1, low(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], leg))); }
@@ -132,6 +135,7 @@ const BY_HAND: Record<string, Body> = {
     hind: { at: [0.012, 0.258, 0.03], mid: [0.054, 0.161, 0.045], low: [-0.014, 0.088, 0.037], ball: [0.014, 0.019, 0.036], r: [0.05, 0.034, 0.028, 0.0165, 0.015], foot: 'bird', toe: 0.058 },
     arm: { at: [0.205, 0.224, 0.04], elbow: [0.19, 0.195, 0.048], wrist: [0.217, 0.186, 0.045], r: 0.0068, fingers: 2, l: 0.018 },
     make: 'hunter', face: 'hunter', step: 0.095, heavy: 0.62 },
+  ...DOG_BODIES,
 };
 
 // What the side view does not show: how wide each was, how wide its head at each point along it, and what stood out from it.

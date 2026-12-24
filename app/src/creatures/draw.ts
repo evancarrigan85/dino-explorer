@@ -40,6 +40,8 @@ export interface Sheet {
   // behind; hair on the head and chin; what is worn and carried; what the hand does at rest; a toe that grips; `guess`: its height is not known
   vault?: number; long?: number; nose?: number; chin?: number; jaw?: number; bun?: number; locks?: number; curl?: boolean; beard?: number; hide?: string; wrap?: 'hips' | 'coat' | 'tunic' | 'furs' | 'kid'; mask?: boolean; tool?: 'spear' | 'axe' | 'flake' | 'bone' | 'poles' | 'child'; beads?: boolean; gest?: 'eat' | 'shade' | 'look'; toe?: boolean; armR?: number; eyeW?: boolean; guess?: boolean;
   child?: { who: 'big' | 'middle' | 'little'; hair: string; as: 'girl' | 'boy' };   // (one of the children who walk along: body/child.ts. Hair is how it is worn, one of STYLES in look.ts)
+  /** today's dogs (kin/dogs.ts): how much a short hard coat shines; patches of its tone on its pale belly colour (middle and reach, shares of the length, its right side +); a nose that is not black */
+  sheen?: number; pied?: [number, number, number, number][]; noseC?: string;
   mood?: 'fierce' | 'curious' | 'calm' | 'cheeky' | 'proud'; gape?: number; step?: number; nod?: number;
   /** parts only this one has, laid on the body its plan makes (body/plans.ts): `meat` on the body, in shares of its length; `bits` on the head, in skull lengths; horns, spikes, long feathers */
   more?: Partial<Pick<import('./body/plans').Body, 'meat' | 'bits' | 'horns' | 'spikes' | 'quills' | 'beak' | 'plates' | 'club' | 'ears' | 'hair' | 'heavy'>>;
