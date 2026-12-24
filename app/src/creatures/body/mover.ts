@@ -22,5 +22,8 @@ export class Mover {
       if (p < D) { if (!f.down) { const q = there(nx + f.ox, nz + f.oz); f.x = q[0]; f.z = q[1]; f.down = true; } const ex = (f.x - x) / L, ez = (f.z - z) / L; f.ox = ex * c + ez * s - nx; f.oz = -ex * s + ez * c - nz; const far = Math.hypot(f.ox, f.oz), most = g.at[1] * 0.42; if (far > most) { f.ox *= most / far; f.oz *= most / far; const q = there(nx + f.ox, nz + f.oz); f.x = q[0]; f.z = q[1]; } }
       else { f.down = false; const k = Math.exp(-dt * 5 * (0.4 + this.go) - 0) , q = (p - D) / (1 - D); f.ox *= q > 0.92 ? 0 : k; f.oz *= q > 0.92 ? 0 : k; } });
   }
+  /** one that has stopped with a foot in an awkward place brings it back under itself: how far out foot `i` is (shares of its length), and `k` of the way home */
+  out(i: number) { return Math.hypot(this.feet[i].ox, this.feet[i].oz); }
+  home(i: number, k: number) { const f = this.feet[i], { g, side } = this.legs(i), c = Math.cos(this.h), s = Math.sin(this.h); f.ox *= 1 - k; f.oz *= 1 - k; const nx = g.ball[0] + f.ox, nz = g.ball[2] * side + f.oz; f.x = this.x + (nx * c - nz * s) * this.len; f.z = this.z + (nx * s + nz * c) * this.len; }
   now(t: number, more: Partial<Now> = {}): Now { return { t, go: this.go, phase: this.phase, run: this.run, bend: this.bend, lag: this.lag, reach: this.reach, feet: this.feet.flatMap(f => [f.ox, f.oz]), ...more }; }
 }

@@ -11,9 +11,9 @@ import type { Now } from './body/pose';
 import type { V3 } from './body/sculpt';
 import { filled } from '../diorama/leaves';
 import { packsIn } from '../textures/packs';
-export interface One { due(now: number): boolean; awake(): boolean; still: boolean; ask(now: number): Ask; show(q: Spot | null, now: number): void }
+export interface One { due(now: number): boolean; awake(): boolean; still: boolean; ask(now: number): Ask; show(q: Spot | null, now: number): void; asks?(now: number): Ask[]; shows?(q: (Spot | null)[], now: number): void }   // (asks, shows: for a picture with more than one body in it)
 const ALL = new Set<One>(); let raf = 0, busy = 0, rest = 0;
-const turn = (now: number) => { raf = 0; if (now < rest) { wake(); return; } const began = performance.now(), L = [...ALL].filter(o => o.due(now)), dpr = Math.min(2, devicePixelRatio || 1); for (const still of [false, true]) { const Q = L.filter(o => o.still === still); if (Q.length) paintAll(Q.map(o => o.ask(now)), still, dpr).forEach((q, i) => Q[i].show(q, now)); }
+const turn = (now: number) => { raf = 0; if (now < rest) { wake(); return; } const began = performance.now(), L = [...ALL].filter(o => o.due(now)), dpr = Math.min(2, devicePixelRatio || 1); for (const still of [false, true]) { const Q = L.filter(o => o.still === still); if (!Q.length) continue; const A = Q.map(o => o.asks ? o.asks(now) : [o.ask(now)]), R = paintAll(A.flat(), still, dpr); let i = 0; Q.forEach((o, j) => { const q = R.slice(i, i += A[j].length); if (o.shows) o.shows(q, now); else o.show(q[0], now); }); }
   // (a device that takes long over each picture is left as long again to answer the finger on it)
   if (L.length) { busy += (performance.now() - began - busy) * 0.3; rest = busy > 24 ? performance.now() + busy : 0; } wake(); };
 /** set the crowd going again, if any of it can be seen */
@@ -41,7 +41,7 @@ export function askFor(s: Sheet, body: Sheet, o: { t: number; S: number; still: 
   if (body.plan === 'coils') { const up = still ? 0.5 : (1 - go) * (0.6 + 0.4 * Math.sin(t * 0.7 + seed)); return { s: body, N: { t, still, gape: (p.call || 0) * 0.5, line: crawl(body.girth!, dist, up, still ? 0 : (p.look || 0)) }, V: { h: 0, up: 0.9, flat: 0.44, sun: [-0.4, 0.5] }, S, brush: 0.6, lit: 1.05, ink: S < 60 ? 0.9 : ink * 0.7 }; }
   const b = BODIES[body.id]; if (!b) return { s: body, bare: true, N: { t, seed, still, go: still ? 0.4 : 0.45 + 0.4 * go, phase: still ? 0.15 : dist / 0.6 + t * 0.12, gape: (p.call || 0) * 0.35, climb: still ? 0 : 0.05 * Math.sin(t * 0.5 + seed), lag: still ? 0 : 0.16 * Math.sin(t * 0.37 + seed), lean: still ? 0 : 0.08 * Math.sin(t * 0.43 + seed) }, V: { h: 0.24 + (still ? 0 : 0.1 * Math.sin(t * 0.29 + seed)), up: 0.98, flat: 0.2, sun: [-0.35, 0.3] }, S, lit: 1.05, ink };
   const m = o.m!; if (!still) { const dt = t - m.t, k = dt > 0 && dt < 1 ? Math.max(1, Math.ceil(dt / 0.05)) : 1; for (let i = 1; i <= k; i++) m.mover.to((m.d + (dist - m.d) * i / k) * s.len, 0, 0, dt / k); m.t = t; m.d = dist; }
-  const rest: Partial<Now> = { seed, still, lie: o.sits, ...p }; return { s: body, N: still ? { t: 2, feet: stood(body), ...rest } : m.mover.now(t, rest), V: { h: s.plan === 'upright' ? 0.55 : 0.3, up: 0.98, flat: 0.3, sun: [-0.45, 0.5] }, S, brush: 0.4, lit: 1.04, ink }; }
+  const rest: Partial<Now> = { seed, still, lie: o.sits, ...p, ...(s.mask ? { swim: 1, tip: 1.38, busy: 0 } : {}) }; return { s: body, N: still ? { t: 2, feet: stood(body), ...rest } : m.mover.now(t, rest), V: { h: s.plan === 'upright' ? 0.55 : 0.3, up: 0.98, flat: 0.3, sun: [-0.45, 0.5] }, S, brush: 0.4, lit: 1.04, ink }; }
 /** standing still, one foot of each pair is a little ahead of the other, so that both can be seen */
 const stood = (s: Sheet) => { const b = BODIES[s.id], h = b.hind.at[1]; return [-0.2, 0, 0.24, 0, -0.14, 0, 0.24, 0].map(v => v * h).slice(0, b.fore ? 8 : 4); };
 /** how far it really reaches in its picture (shares of its length, from the ground under its hips), so that a card can show all of it, tusks and tail, and no smaller than it need be */

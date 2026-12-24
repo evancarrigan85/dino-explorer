@@ -12,15 +12,22 @@ const LOOKS: Record<string, { sky: [string, string]; far: string; mid: string; g
   dry: { sky: ['#9dbccb', '#f7dcae'], far: '#c99a72', mid: '#a8734c', ground: '#dcb27c', dark: '#a97a4c', leaf: '#8f8a4c' },
 };
 type Part = 'sky' | 'hills' | 'ground' | 'plants';
+export interface Cam { z: number; ox: number; oy: number }
 /** the country in layers, each a picture that joins on to itself, so it can pass by as the animal walks: far things slowly, the ground at its feet as fast as its step */
 export function country(look: string, w: number, h: number, dpr: number) {
   const W = Math.round(w * 1.6), pic = (part: Part, wide: number) => { const cv = document.createElement('canvas'); cv.width = Math.round(wide * dpr); cv.height = Math.round(h * dpr); const c = cv.getContext('2d')!; for (const k of part === 'sky' ? [0] : [-1, 0, 1]) { c.setTransform(dpr, 0, 0, dpr, k * wide * dpr, 0); if (look === 'sea') sea(c, wide, h, part); else backdrop(c, look, wide, h, part); } return cv; };
-  const sky = pic('sky', w), hills = pic('hills', W), ground = pic('ground', W), plants = look === 'sea' ? null : pic('plants', W), hz = h * 0.66, feet = h * 0.9;
-  return (c: CanvasRenderingContext2D, x: number) => {   // x: how far the ground at its feet has passed, px
-    const at = (im: HTMLCanvasElement, k: number, y0: number, y1: number) => { const o = ((x * k) % W + W) % W, sy = Math.round(y0 * dpr), sh = Math.round(y1 * dpr) - sy; if (sh <= 0) return; for (const dx of [-o, W - o]) if (dx < w) c.drawImage(im, 0, sy, im.width, sh, dx, sy / dpr, W, sh / dpr); };
-    c.drawImage(sky, 0, 0, w, h); at(hills, look === 'sea' ? 1 : 0.08, 0, h); if (look === 'sea') { at(ground, 0.3, 0, h); return; }
+  const land = (c: CanvasRenderingContext2D, x: number, x0: number, x1: number) => { const at = (im: HTMLCanvasElement, k: number, y0: number, y1: number) => { const o = ((x * k) % W + W) % W, sy = Math.round(y0 * dpr), sh = Math.round(y1 * dpr) - sy; if (sh <= 0) return; for (let X = -o - W; X < x1; X += W) if (X + W > x0) c.drawImage(im, 0, sy, im.width, sh, X, sy / dpr, W, sh / dpr); };
+    at(hills, look === 'sea' ? 1 : 0.08, 0, h); if (look === 'sea') { at(ground, 0.3, 0, h); return; }
     for (let y = Math.floor(hz); y < h; y += 3) at(ground, Math.max(0.1, 0.1 + 0.9 * (y + 1.5 - hz) / (feet - hz)), y, Math.min(h, y + 3));
-    at(plants!, 0.3, 0, hz + (h - hz) * 0.4); const s = c.createLinearGradient(0, h * 0.8, 0, h); s.addColorStop(0, 'rgba(16,14,12,0)'); s.addColorStop(1, 'rgba(16,14,12,.35)'); c.fillStyle = s; c.fillRect(0, h * 0.8, w, h * 0.2); };
+    at(plants!, 0.3, 0, hz + (h - hz) * 0.4); };
+  // looked at from nearer (Meeting.tsx): the country as it stands, laid down once for each place on the way and enlarged about where the picture is closing in; the sky only a little
+  let still: HTMLCanvasElement | null = null, stillAt = NaN; const M = Math.round(w * 0.35), closer = (c: CanvasRenderingContext2D, x: number, { z, ox, oy }: Cam) => { if (!still) { still = document.createElement('canvas'); still.width = Math.round((w + 2 * M) * dpr); still.height = Math.round(h * dpr); } if (x !== stillAt) { stillAt = x; const g = still.getContext('2d')!; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w + 2 * M, h); g.setTransform(dpr, 0, 0, dpr, M * dpr, 0); land(g, x, -M, w + M); }
+    const base = look === 'sea' ? h : hz, H = base * z + oy, zs = Math.max(1, Math.sqrt(z), H / base); c.imageSmoothingQuality = 'high'; c.drawImage(sky, (w - w * zs) / 2, H - base * zs, w * zs, h * zs); c.drawImage(still, ox - M * z, oy, (w + 2 * M) * z, h * z); if (look !== 'sea') dusk(c); };
+  const dusk = (c: CanvasRenderingContext2D) => { const s = c.createLinearGradient(0, h * 0.8, 0, h); s.addColorStop(0, 'rgba(16,14,12,0)'); s.addColorStop(1, 'rgba(16,14,12,.35)'); c.fillStyle = s; c.fillRect(0, h * 0.8, w, h * 0.2); };
+  const sky = pic('sky', w), hills = pic('hills', W), ground = pic('ground', W), plants = look === 'sea' ? null : pic('plants', W), hz = h * 0.66, feet = h * 0.9;
+  return (c: CanvasRenderingContext2D, x: number, cam?: Cam) => {   // x: how far the ground at its feet has passed, px
+    if (cam && cam.z > 1.001) { closer(c, x, cam); return; }
+    c.drawImage(sky, 0, 0, w, h); land(c, x, 0, w); if (look !== 'sea') dusk(c); };
 }
 /** the same country made with the texture packs: soft hills, real crowns, and ground laid in perspective, row by row, from a pack */
 const MADE_OF: Record<string, { soil: Pack; tree: Leaf; how: 'spire' | 'round' | 'flat' | 'none'; n: number; low: Leaf }> = {

@@ -15,7 +15,7 @@ export const pace = (s: Sheet) => s.plan === 'upright' ? 0.33 * Math.sqrt(9.8 * 
 export const foot = (ph: number, a: number, lift: number) => { const p = ph - Math.floor(ph); if (p < DUTY) return { x: a * (1 - 2 * p / DUTY), y: 0, k: 0, heel: Math.max(0, p / DUTY - 0.72) / 0.28 }; const q = (p - DUTY) / (1 - DUTY), e = q * q * (3 - 2 * q); return { x: a * (2 * e - 1), y: lift * Math.sin(Math.PI * Math.pow(q, 0.8)), k: Math.sin(Math.PI * q), heel: 1 - q }; };
 /** walk a while, stop and do something of its own, walk on: how much it is walking now (0 to 1), how long it has walked in all, and which stop is next */
 const ON = 9, OFF = 6.5, R = 1.8, ramp = (u: number) => u * u * (3 - 2 * u), ramped = (u: number) => u * u * u - u * u * u * u / 2;
-export const walkAt = (t: number) => { const P = ON + OFF, n = Math.floor(t / P), u = t - n * P, each = ON - R, go = u < R ? ramp(u / R) : u < ON - R ? 1 : u < ON ? ramp((ON - u) / R) : 0;
+export const walkAt = (t: number, on = ON, off = OFF) => { const ON = on, OFF = off, P = ON + OFF, n = Math.floor(t / P), u = t - n * P, each = ON - R, go = u < R ? ramp(u / R) : u < ON - R ? 1 : u < ON ? ramp((ON - u) / R) : 0;
   const here = u < R ? R * ramped(u / R) : u < ON - R ? u - R / 2 : u < ON ? each - R * ramped((ON - u) / R) : each; return { go, walked: n * each + here, stop: (n + 1) * each, last: n * each }; };
 /** the stop it is in, if it has stopped: seconds since it did (below 0 while it walks), and which stop */
-export const pauseAt = (t: number) => { const P = ON + OFF, n = Math.floor(t / P); return { u: t - n * P - ON, n }; };
+export const pauseAt = (t: number, on = ON, off = OFF) => { const ON = on, OFF = off, P = ON + OFF, n = Math.floor(t / P); return { u: t - n * P - ON, n }; };
