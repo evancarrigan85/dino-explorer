@@ -97,7 +97,7 @@ export class Friend {
     // pleased: two small jumps, before they go on; and a skip in the step on the way back and now and then as they walk
     const J = (u - (OFF - 4.9)) / 0.42, joy = !this.still && !P.wet && u < OFF - 3.9 && J > 0 && J < 2 ? Math.sin(Math.PI * (J % 1)) : 0, glad = !this.still && !P.wet ? sm(0, 0.35, J) * (1 - sm(1.8, 2.4, J)) : 0, skip = this.still || P.wet ? 0 : u > OFF - 4 ? 0.9 : u < 0 && hash(n, 5) > 0.35 ? sm(-5.6, -5, u) * (1 - sm(-2.6, -2, u)) : 0, e = this.hand * this.hand * (3 - 2 * this.hand);
     const hands = glad > 0.02 ? { k: Math.max(glad, 0), R: [0.13, 1.06 + 0.05 * joy, 0.2] as V3, L: [0.13, 1.06 + 0.05 * joy, -0.2] as V3 } : e > 0.01 ? { k: e, R: h, ...(both ? { L: [h[0], h[1] - 0.05, h[2] - 0.13] as V3 } : {}) } : undefined;
-    const more: Partial<Now> = { seed: 3, still: false, look: this.lookY, nod: this.nodY * 0.85, lie: this.crouch, lift: this.lift, stoop: this.still || P.wet ? 0 : 0.045 * e * (1 - this.crouch), hop: joy * 0.075, skip, hands };
+    const more: Partial<Now> = { seed: 3, still: false, look: this.lookY, nod: this.nodY * 0.85 + 0.04, lie: this.crouch, lift: this.lift, stoop: this.still || P.wet ? 0 : 0.045 * e * (1 - this.crouch), hop: joy * 0.075, skip, hands };
     const N: Now = P.wet ? { t, go: this.swimGo, phase: 0, swim: 1, tip: 0.1 + 1.28 * this.tip, ...more, look: this.lookY * 0.7, nod: 0.5 * this.tip + this.nodY * 0.4 } : this.m.now(t, more);
     return { at: { ...p }, go: this.v, N, meet: sm(0.2, 2.8, u) * (1 - sm(OFF - 4.4, OFF - 1.6, u)), way, touch: e }; }
   /** what the picture closes in on when they meet: from where to where along it, and how high, metres. Face to face it holds the animal's eye as well as the child */
