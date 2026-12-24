@@ -1,0 +1,577 @@
+{
+ "id": "eastkirkton",
+ "site": "eastkirkton",
+ "title": "The lake below the sleeping volcanoes",
+ "current_as_of": "2026-12-24",
+ "summary": "East Kirkton in Scotland, about 335 million years ago. A small, shallow lake lies among quiet volcanoes, in a forest that often burned. Some of the first four-legged animals to live on land are here. The papers were read as abstracts, Crossref records and short extracts that a search showed, not whole. Which bed each animal comes from should be checked against the full papers. So should any size marked as from a popular source. Every animal drawn comes from the rocks of this one lake, and most from one bed of black mud. The fish are left out, because they reached the lake much later. Termonerpeton is left out too: only its back half is known, so its face would be a guess.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is an old quarry at Bathgate, near Edinburgh.",
+    "status": "documented",
+    "why": "It lies about 27 kilometres west of the city. People dug limestone here long before anyone noticed the animals in it.",
+    "refs": [
+     "rolfe1990",
+     "rolfe1993"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 335 million years ago.",
+    "status": "inferred",
+    "why": "The exact age is argued over. The youngest crystals washed into the lake beds are about 341 million years old, give or take three million. The lake cannot be older than they are. One team thinks the lake is nearly as old as that. Earlier papers made it a few million years younger.",
+    "refs": [
+     "garza2025",
+     "clarkson1993",
+     "rolfe1993"
+    ]
+   },
+   {
+    "id": "then",
+    "says": "Scotland lay almost on the equator then.",
+    "status": "documented",
+    "why": "These are the rocks of a warm, wet, tropical land. Old wood from Scotland and Ireland has rings that show wet seasons and dry ones.",
+    "refs": [
+     "durant1993",
+     "falconlang1999c"
+    ]
+   },
+   {
+    "id": "short-lived",
+    "says": "The lake lasted a few tens of thousands of years.",
+    "status": "inferred",
+    "why": "That is the scientists’ estimate. In the end it filled up with ash that rain washed down from the volcanoes.",
+    "refs": [
+     "clarkson1993"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "volcanoes",
+    "says": "Old volcanoes stand around the lake, asleep.",
+    "status": "inferred",
+    "why": "They were a few hundred metres high, with forest on their sides. Little was happening inside them while the lake was here, so none is shown erupting. A 2025 study reads some of the ash as new falls, so how quiet they were is not settled.",
+    "refs": [
+     "clarkson1993",
+     "durant1993",
+     "garza2025"
+    ],
+    "look": "low green cones, one behind another, the last ones blue with distance"
+   },
+   {
+    "id": "lake",
+    "says": "The lake is shallow, still and mostly cool.",
+    "status": "inferred",
+    "why": "Its floor was laid down in fine, flat layers, as happens in quiet water. The water was full of dissolved rock, and no fish lived in it then.",
+    "refs": [
+     "clarkson1993",
+     "walkden1993",
+     "rolfe1990"
+    ],
+    "look": "clear and greenish, pale near the shore, dark over the black mud"
+   },
+   {
+    "id": "steam",
+    "says": "One small spring steams in a corner.",
+    "status": "inferred",
+    "why": "Were the springs hot? The papers do not agree. Thin flinty layers here seem to have formed at about 60 °C, far too hot to touch. The stone beads on the lake floor formed in cooler water. So one corner steams, and the rest is cool.",
+    "refs": [
+     "mcgill1993",
+     "rolfe1990",
+     "walkden1993",
+     "clarkson1993",
+     "rogerson2017"
+    ],
+    "look": "a pale, crusted pool about two metres across, with a thread of steam; its size is a guess"
+   },
+   {
+    "id": "beads",
+    "says": "Stone beads as small as pinheads cover the lake floor.",
+    "status": "documented",
+    "why": "They are about a millimetre across. They seem to have grown inside a soft green mat of tiny living things.",
+    "refs": [
+     "walkden1993",
+     "rogerson2017"
+    ],
+    "look": "pale grains on a green mat"
+   },
+   {
+    "id": "stone-twigs",
+    "says": "Twigs in the shallows grow coats of stone.",
+    "status": "documented",
+    "why": "Twigs, branches and bones are found wrapped in it, layer upon layer. How long that took is not known.",
+    "refs": [
+     "walkden1993",
+     "brown1993"
+    ],
+    "look": "pale, knobbly sleeves on brown twigs, just under the water"
+   },
+   {
+    "id": "milky",
+    "says": "Some days the lake turns white as milk.",
+    "status": "inferred",
+    "why": "Thin pale layers cover the lake floor again and again. One careful study thinks fine crystals formed in the water all at once, and sank like snow.",
+    "refs": [
+     "walkden1993"
+    ],
+    "look": "a slow white bloom that clears from the top down"
+   },
+   {
+    "id": "forest",
+    "says": "The trees have leaves as big as fern fronds.",
+    "status": "documented",
+    "why": "Their wood turned to stone, so we know how it was built. The thickest trunks are half a metre across. How tall they stood here is a guess.",
+    "refs": [
+     "galtier1993",
+     "clarkson1993"
+    ],
+    "look": "straight bare trunks, a loose crown of long fronds, and old fronds lying underneath"
+   },
+   {
+    "id": "seed-ferns",
+    "says": "Seed ferns grow beneath them.",
+    "status": "documented",
+    "why": "They looked like ferns, but they made seeds. Their broken leaves fill the black mud where the animals lay. Where each one stands is a guess.",
+    "refs": [
+     "scott1993",
+     "clarkson1993"
+    ],
+    "look": "deep fronds in two greens, cool by the water and warm on the slope"
+   },
+   {
+    "id": "wet-edge",
+    "says": "Horsetails and tangled roots line the wettest mud.",
+    "status": "documented",
+    "why": "Root mats of scale trees, with horsetails and a fern, are kept in flinty stone. Some lies just below the black mud.",
+    "refs": [
+     "scott1993",
+     "brown1993"
+    ],
+    "look": "thin jointed stems in small stands, with roots like a loose net"
+   },
+   {
+    "id": "charcoal",
+    "says": "Black flakes of charcoal lie along the shore.",
+    "status": "documented",
+    "why": "Charcoal is common all through these rocks, and some bits are only half burnt. Where it lies on this shore is our choice.",
+    "refs": [
+     "brown1993",
+     "durant1993",
+     "rolfe1990"
+    ],
+    "look": "a thin black line where the ripples left it"
+   },
+   {
+    "id": "wildfire",
+    "says": "A line of smoke climbs behind the far hill.",
+    "status": "inferred",
+    "why": "So much charcoal means that this forest burned again and again. We show one fire, far away, and it stays far away. The rock kept the charcoal but not the spark, so nobody knows what lit it.",
+    "refs": [
+     "brown1993",
+     "scott1993",
+     "clarkson1993",
+     "scott1994"
+    ],
+    "look": "one thin grey thread by day, a low warm glow at dusk"
+   },
+   {
+    "id": "ash-flakes",
+    "says": "Thin grey flakes drift down on the lake.",
+    "status": "imagined",
+    "why": "Light flakes ride the wind from forest fires today. The flakes of one fire cannot be picked out in this rock.",
+    "refs": [],
+    "look": "few, slow, and gone when they touch the water"
+   },
+   {
+    "id": "burnt-tree",
+    "says": "One great tree stands burnt and black at the water’s edge.",
+    "status": "inferred",
+    "why": "Thick trunks are found here, and wood that was scorched but not burnt away. That one still stood, just here, is a guess.",
+    "refs": [
+     "brown1993",
+     "galtier1993",
+     "durant1993"
+    ],
+    "look": "half a metre thick, black on the side that faces the hill, leaning out over the lake"
+   },
+   {
+    "id": "black-mud",
+    "says": "Soft black mud fills the quiet bay.",
+    "status": "documented",
+    "why": "Many of the whole skeletons come from one bed of it, now turned to black shale.",
+    "refs": [
+     "scott1993",
+     "garza2025"
+    ],
+    "look": "smooth, dark and shining, and it holds a footprint"
+   },
+   {
+    "id": "washed-ash",
+    "says": "Old grey ash lies in fans where rain washed it down.",
+    "status": "documented",
+    "why": "It slid from the sides of the volcano into the lake, with burnt wood and loose bones in it.",
+    "refs": [
+     "durant1993"
+    ],
+    "look": "grey and gritty, spread like an open hand"
+   },
+   {
+    "id": "rain",
+    "says": "At night it rains.",
+    "status": "imagined",
+    "why": "This part of the world had wet seasons and dry ones. That rain came on this night, and put this fire out, is a guess.",
+    "refs": [
+     "falconlang1999c",
+     "falconlang1999b"
+    ],
+    "look": "straight, warm rain that flattens the smoke"
+   },
+   {
+    "id": "no-wings",
+    "says": "Nothing flies here yet.",
+    "status": "inferred",
+    "why": "The oldest insect wings anyone is fairly sure of are millions of years younger than this lake. So the air holds only steam, smoke and ash.",
+    "refs": [
+     "prokop2005"
+    ]
+   },
+   {
+    "id": "light",
+    "says": "Early light, then dusk, then morning again.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose. Low light shows small animals best.",
+    "refs": [],
+    "look": "long soft shadows, haze over the water"
+   }
+  ],
+  "life": [
+   {
+    "id": "balanerpeton",
+    "says": "Balanerpeton was the commonest four-legged animal here.",
+    "status": "documented",
+    "why": "More than thirty skeletons have been found, whole or in part. The longest were about half a metre.",
+    "refs": [
+     "milner1993"
+    ],
+    "together": "same-bed",
+    "cast": "Balanerpeton"
+   },
+   {
+    "id": "its-ears",
+    "says": "Balanerpeton may have heard sounds in the air.",
+    "status": "inferred",
+    "why": "Its ear bone is a thin rod, a shape that can carry sound. How well it heard is not certain.",
+    "refs": [
+     "milner1993"
+    ],
+    "together": "same-bed",
+    "cast": "Balanerpeton"
+   },
+   {
+    "id": "westlothiana",
+    "says": "Westlothiana had the bones of gills in its throat.",
+    "status": "documented",
+    "why": "It used to be called the oldest known reptile. Scans published in 2026 found the gill bones, and a mouth full of tiny teeth. The team that scanned it thinks it spent much of its life in water.",
+    "refs": [
+     "igielman2026",
+     "smithson1989",
+     "smithson1994"
+    ],
+    "together": "same-bed",
+    "cast": "Westlothiana"
+   },
+   {
+    "id": "long-back",
+    "says": "Its back was long and its legs were very small.",
+    "status": "documented",
+    "why": "It had 36 bones in its back in front of the hips. Heavy scales covered it above and below.",
+    "refs": [
+     "smithson1994"
+    ],
+    "together": "same-bed",
+    "cast": "Westlothiana"
+   },
+   {
+    "id": "silvanerpeton",
+    "says": "Silvanerpeton was small and slim.",
+    "status": "documented",
+    "why": "One skeleton is almost complete, with more than thirty bones in its back by the best count. Its ankles had not all turned to bone. So it may have been young, or often in water.",
+    "refs": [
+     "clack1993",
+     "ruta2006"
+    ],
+    "together": "same-bed",
+    "cast": "Silvanerpeton"
+   },
+   {
+    "id": "eldeceeon",
+    "says": "Eldeceeon had remarkably big back feet.",
+    "status": "documented",
+    "why": "The scientists who studied it think that long steps made it quick. Some of its skeletons come from a bed a little higher up. So they are a little later, but from the same lake.",
+    "refs": [
+     "ruta2020",
+     "smithson1993"
+    ],
+    "together": "same-formation",
+    "cast": "Eldeceeon"
+   },
+   {
+    "id": "eucritta",
+    "says": "Small and larger Eucritta are found here together.",
+    "status": "documented",
+    "why": "Five skeletons show how its head changed as it grew. It probably breathed by pumping its throat, as frogs do today.",
+    "refs": [
+     "clack2001",
+     "clack1998b"
+    ],
+    "together": "same-bed",
+    "cast": "Eucritta"
+   },
+   {
+    "id": "eucritta-young",
+    "says": "The young Eucritta keep together in the shallows.",
+    "status": "imagined",
+    "why": "Nobody knows if they did. The young of many water animals do today.",
+    "refs": [],
+    "together": "same-bed",
+    "cast": "Eucritta"
+   },
+   {
+    "id": "ophiderpeton",
+    "says": "One animal had no legs at all.",
+    "status": "documented",
+    "why": "It is one of the rarest here: broken pieces of five. It had a broad snout and big, strong teeth. Where it lived is not known. Under dead leaves is one idea.",
+    "refs": [
+     "milner1993b"
+    ],
+    "together": "same-bed",
+    "cast": "Legless Ophiderpeton"
+   },
+   {
+    "id": "kirktonecta",
+    "says": "A tiny swimmer had a deep tail and back legs like paddles.",
+    "status": "documented",
+    "why": "Its name is Kirktonecta. It is known from one small skeleton that is hard to read.",
+    "refs": [
+     "clack2022",
+     "garza2025"
+    ],
+    "together": "same-bed",
+    "cast": "Kirktonecta"
+   },
+   {
+    "id": "embolomere",
+    "says": "Something far bigger lived here too.",
+    "status": "documented",
+    "why": "Only parts of its skull are known, too little to give it a name. The rest of its body is drawn from its cousins, which were long and low.",
+    "refs": [
+     "clack2020"
+    ],
+    "together": "same-site",
+    "cast": "A large embolomere"
+   },
+   {
+    "id": "scorpion",
+    "says": "Big scorpions lived here, and most of those found are young.",
+    "status": "documented",
+    "why": "Scraps of their hard skin are common in the rock. A guide to Britain’s fossil sites puts the largest at about 70 centimetres long.",
+    "refs": [
+     "jeram1993"
+    ],
+    "together": "same-formation",
+    "cast": "Pulmonoscorpius"
+   },
+   {
+    "id": "book-lungs",
+    "says": "The scorpions breathed air.",
+    "status": "documented",
+    "why": "The rock kept their book lungs: thin plates, stacked like the pages of a book.",
+    "refs": [
+     "jeram1990"
+    ],
+    "together": "same-formation",
+    "cast": "Pulmonoscorpius"
+   },
+   {
+    "id": "scorpion-mother",
+    "says": "A mother scorpion carries her young on her back.",
+    "status": "imagined",
+    "why": "Living scorpion mothers do, and they run more slowly for it. No fossil shows this kind doing so.",
+    "refs": [
+     "shaffer1996"
+    ],
+    "together": "same-formation",
+    "cast": "Pulmonoscorpius"
+   },
+   {
+    "id": "hibbertopterus",
+    "says": "A broad, heavy sea scorpion wades at the edge.",
+    "status": "inferred",
+    "why": "Its pieces were washed into the lake with plants and ash. So it may have lived in the streams close by. In Fife, across the water from Edinburgh, one of its kind left a long trail on land.",
+    "refs": [
+     "jeram1993b",
+     "clarkson1993",
+     "whyte2005"
+    ],
+    "together": "same-formation",
+    "cast": "Hibbertopterus"
+   },
+   {
+    "id": "raking",
+    "says": "It raked the mud for small food.",
+    "status": "inferred",
+    "why": "A close relative from South Africa had combs on its front legs for sweeping up food. Two loose combs of that kind were found here.",
+    "refs": [
+     "waterston1985",
+     "jeram1993b"
+    ],
+    "together": "same-formation",
+    "cast": "Hibbertopterus"
+   },
+   {
+    "id": "harvestman",
+    "says": "Harvestmen walked here on legs like threads.",
+    "status": "documented",
+    "why": "One was found, with legs far longer than its body, as harvestmen have today. How many there were is a guess.",
+    "refs": [
+     "dunlop2005"
+    ],
+    "together": "same-bed",
+    "cast": "Harvestmen"
+   },
+   {
+    "id": "millipedes",
+    "says": "One of the millipedes here had stink glands.",
+    "status": "documented",
+    "why": "Its side has openings for them, and others for breathing. At least three kinds lived here, and all are rare. Where they hid is a guess.",
+    "refs": [
+     "shear1993",
+     "clarkson1993"
+    ],
+    "together": "same-formation",
+    "cast": "Millipedes"
+   },
+   {
+    "id": "lake-life",
+    "says": "A green mat of tiny living things covers the lake floor.",
+    "status": "documented",
+    "why": "Threads of it are kept inside the stone beads. Tiny shelled swimmers, smaller than a grain of rice, lived there too.",
+    "refs": [
+     "walkden1993",
+     "durant1993"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "no-fish",
+    "says": "There are no fish here yet.",
+    "status": "documented",
+    "why": "Fish and sharks turn up only in the highest beds. By then the lake had probably joined a bigger one.",
+    "refs": [
+     "coates1993",
+     "paton1993",
+     "clarkson1993"
+    ],
+    "together": "same-site"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "One day, one night and one morning, made up from real pieces.",
+    "status": "imagined",
+    "why": "Every animal and plant here was found in these rocks. That they all met on one day, and what each one does, is ours.",
+    "refs": [
+     "rolfe1993",
+     "clarkson1993"
+    ],
+    "picture": "a quiet lake among low green volcanoes, a burnt tree leaning over it, smoke behind the far hill, small four-legged animals coming down to the water"
+   },
+   {
+    "id": "down-to-the-water",
+    "says": "When the forest burned, animals may have come down to the lake.",
+    "status": "inferred",
+    "why": "Many land animals ended up in this lake, and nobody is sure why. Getting away from fire is one idea. They may also have lived right here, or been washed in.",
+    "refs": [
+     "garza2025",
+     "clarkson1993",
+     "durant1993"
+    ]
+   },
+   {
+    "id": "quiet-together",
+    "says": "While the hill glows, nobody chases anybody.",
+    "status": "imagined",
+    "why": "What they did near a fire is not known. In our picture they have something else to look at.",
+    "refs": []
+   },
+   {
+    "id": "together",
+    "says": "All of them come from the rocks of this one lake.",
+    "status": "documented",
+    "why": "Most were found in one bed of black mud. Others come from beds a little higher up, laid down a little later. We have put them all in one day.",
+    "refs": [
+     "scott1993",
+     "garza2025",
+     "rolfe1993",
+     "clarkson1993"
+    ],
+    "together": "same-formation"
+   },
+   {
+    "id": "kept",
+    "says": "What sank here was covered up, and kept.",
+    "status": "documented",
+    "why": "Whole skeletons lie in the fine layers. In the layers of washed-down ash the bones are in pieces.",
+    "refs": [
+     "rolfe1990",
+     "durant1993"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "the-wall",
+    "says": "In 1984 Stan Wood took a hard look at a wall.",
+    "status": "documented",
+    "why": "He was refereeing a football match at Bathgate when he saw thin, flat layers in its stones.",
+    "refs": [
+     "smithson2017",
+     "rolfe1993"
+    ]
+   },
+   {
+    "id": "to-the-quarry",
+    "says": "He bought the wall, split its stones, and found the quarry they came from.",
+    "status": "documented",
+    "why": "People at a museum in Glasgow helped him to trace them. He worked there for the next five years.",
+    "refs": [
+     "smithson2017",
+     "wood1985"
+    ]
+   },
+   {
+    "id": "dug",
+    "says": "Then the quarry was dug bed by bed.",
+    "status": "documented",
+    "why": "Between 1985 and 1992 a team measured 88 layers, and wrote down what lay in each.",
+    "refs": [
+     "rolfe1993"
+    ]
+   },
+   {
+    "id": "new-look",
+    "says": "Westlothiana keeps surprising people.",
+    "status": "documented",
+    "why": "In 1989 it was called the oldest known reptile. A few years later it was placed close to the first animals that laid eggs on land. In 2026 new scans moved it to an older branch of the family tree.",
+    "refs": [
+     "smithson1989",
+     "smithson1994",
+     "igielman2026"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "id": "eastkirkton",
+ "name": "The East Kirkton lake",
+ "where": "West Lothian, Scotland",
+ "at": [
+  55.91,
+  -3.62
+ ],
+ "t": 335,
+ "from": 344,
+ "to": 331,
+ "when": "about 335 million years ago",
+ "blurb": "A small lake lay among sleeping volcanoes, in a forest that often burned. Some of the first four-legged animals to live on land lived around it, and the lake kept their bones.",
+ "setting": "Low green volcanoes with forest on their sides. In the dip between them lies a shallow, cool lake with one steaming corner.",
+ "rock": "Thin layers of pale limestone, full of tiny stone beads. Between them lie flinty bands, shale that was once black mud, and grey ash that rain washed down. The whole stack is about 15 metres thick.",
+ "plants": "Trees with leaves as big as fern fronds, and seed ferns below them. Horsetails and scale trees grew in the wet places.",
+ "know": "More than thirty skeletons of Balanerpeton were found here. Twigs lie wrapped in stone. There is charcoal all through the rock. Fish turn up only in the highest beds.",
+ "debate": "Three things are argued over. How old is the lake? Was some of its water hot? And why did so many land animals end up in it? Fire may have driven them down. Or they were washed in, or were simply at home here.",
+ "cast": [
+  {
+   "name": "Balanerpeton",
+   "zone": "bank",
+   "lives_why": "More than thirty skeletons were found, so it was common. That five sat together is a guess.",
+   "len": 0.5,
+   "sz": {
+    "k": "upto",
+    "a": 0.5
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "milner1993",
+    "text": "the paper says it grew to about half a metre"
+   },
+   "note": "a broad-headed early amphibian, the commonest four-legged animal here",
+   "outline": "Seymouria"
+  },
+  {
+   "name": "Westlothiana",
+   "zone": "edge",
+   "lives_why": "Two is a guess.",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2,
+    "m": "nose to tail"
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Westlothiana",
+    "text": "popular sources say about 20 cm with the tail; no length was found in a paper we could read"
+   },
+   "note": "a long, slim, scaly animal with tiny legs, once called the oldest known reptile",
+   "outline": "Westlothiana"
+  },
+  {
+   "name": "Silvanerpeton",
+   "zone": "edge",
+   "lives_why": "Two is a guess.",
+   "len": 0.4,
+   "sz": {
+    "k": "about",
+    "a": 0.4
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Silvanerpeton",
+    "text": "popular sources say about 40 cm; no length was found in a paper we could read"
+   },
+   "note": "a slim, long-backed animal, an early relative of the line that led to egg-layers on land",
+   "outline": "Proterogyrinus"
+  },
+  {
+   "name": "Eldeceeon",
+   "zone": "bank",
+   "lives_why": "Two is a guess.",
+   "len": 0.35,
+   "sz": {
+    "k": "about",
+    "a": 0.35
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://geoguide.scottishgeologytrust.org/p/gcr16/gcr16_eastkirkton",
+    "text": "a guide to the site says about 35 cm; no length was found in a paper we could read"
+   },
+   "note": "a close relative of Silvanerpeton with very big back feet",
+   "outline": "Proterogyrinus"
+  },
+  {
+   "name": "Eucritta",
+   "zone": "water",
+   "lives_why": "Five skeletons of different sizes were found. Four together is a guess.",
+   "len": 0.25,
+   "sz": {
+    "k": "upto",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Eucritta",
+    "text": "popular sources say up to about 25 cm; the five skeletons run from small to larger"
+   },
+   "note": "a short-faced, wide-headed animal that probably pumped air with its throat",
+   "outline": "Seymouria"
+  },
+  {
+   "name": "Legless Ophiderpeton",
+   "zone": "bank",
+   "lives_why": "It is one of the rarest animals here, so one is drawn.",
+   "len": 0.5,
+   "sz": {
+    "k": "about",
+    "a": 0.5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "a guess: no length was found for it; later relatives were about 70 cm, and this one is called small"
+   },
+   "note": "a long, legless animal, not a snake, known from broken pieces of five"
+  },
+  {
+   "name": "Kirktonecta",
+   "zone": "water",
+   "lives_why": "Only one has been found. Three is a guess.",
+   "len": 0.09,
+   "sz": {
+    "k": "about",
+    "a": 0.09
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/East_Kirkton_Quarry",
+    "text": "called very small; its body was under 5 cm, and the length of the tail is a guess"
+   },
+   "note": "a tiny swimmer with a deep tail, known from one skeleton"
+  },
+  {
+   "name": "A large embolomere",
+   "zone": "water",
+   "lives_why": "Only one is known.",
+   "len": 1.8,
+   "sz": {
+    "k": "about",
+    "a": 1.8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "a guess, from parts of a skull said to be about 20 cm long, and from the shape of its cousins"
+   },
+   "note": "a long, low animal known only from parts of its skull; it has no name yet",
+   "outline": "Proterogyrinus"
+  },
+  {
+   "name": "Pulmonoscorpius",
+   "zone": "bank",
+   "lives_why": "Most of those found are young. A mother with six on her back is a guess.",
+   "len": 0.7,
+   "sz": {
+    "k": "upto",
+    "a": 0.7
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://data.jncc.gov.uk/data/6b9e4254-1fb9-41ef-acc4-caf6180a731c/gcr-v35-fossil-arthropods-c3.pdf",
+    "text": "a guide to Britain’s fossil sites says about 70 cm for the largest; most found are young and far smaller"
+   },
+   "note": "a big scorpion with small claws that breathed air",
+   "outline": "Pulmonoscorpius"
+  },
+  {
+   "name": "Hibbertopterus",
+   "zone": "edge",
+   "lives_why": "Its pieces were washed in, so one is drawn, passing through.",
+   "len": 1.6,
+   "sz": {
+    "k": "about",
+    "a": 1.6
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "whyte2005",
+    "text": "a trail in Fife was left by one about 1.6 m long; the pieces found here give no length"
+   },
+   "note": "a broad, heavy sea scorpion that raked the mud",
+   "outline": "Eurypterid (Sea Scorpion)"
+  },
+  {
+   "name": "Harvestmen",
+   "zone": "bank",
+   "lives_why": "Only one was found. Five is a guess.",
+   "len": 0.03,
+   "sz": {
+    "k": "about",
+    "a": 0.03,
+    "m": "legs spread,"
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "dunlop2005",
+    "text": "one was found, with a body a few millimetres long; it is drawn as wide as its legs would spread"
+   },
+   "note": "small animals with legs like threads, much like harvestmen today"
+  },
+  {
+   "name": "Millipedes",
+   "zone": "bank",
+   "lives_why": "They are rare here. Four is a guess.",
+   "len": 0.04,
+   "sz": {
+    "k": "about",
+    "a": 0.04
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size was found in a paper we could read; drawn as long as a small living millipede"
+   },
+   "note": "small many-legged animals; at least three kinds lived here",
+   "outline": "Euphoberia"
+  }
+ ]
+}

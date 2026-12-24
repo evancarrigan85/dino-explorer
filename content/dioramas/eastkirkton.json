@@ -1,0 +1,546 @@
+{
+ "id": "eastkirkton",
+ "site": "eastkirkton",
+ "name": "The lake below the sleeping volcanoes",
+ "where": "East Kirkton, Scotland",
+ "when": "about 335 million years ago",
+ "t": 335,
+ "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/eastkirkton.md. The other fields are explained in kemkem.json: metres, x east and y north, from the head of the quiet bay. In `acts` the air is given from 0 to 1, as elsewhere, with four more for this scene, which fire leads: smoke (the line behind the far hill), glow (its light on the hill, the water and every face), ash (flakes in the air) and steam (the one hot spring). In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops.",
+ "caption": "A sketch drawn in code from what was found in these rocks. The charcoal is real. The day is imagined.",
+ "land": "country",
+ "world_m": {
+  "w": 240,
+  "h": 240
+ },
+ "open": {
+  "x": 1,
+  "y": 0.4,
+  "across_m": 9,
+  "wide_m": 6
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "east",
+  "shadow": 0.7
+ },
+ "never": [
+  "eruption",
+  "lava",
+  "fish",
+  "bird",
+  "insect",
+  "grass",
+  "flower",
+  "reptile",
+  "dinosaur",
+  "snake"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together",
+  "rules": [
+   "the fire stays behind the far hill, across the lake; no flame is ever seen near",
+   "when the smoke rises, heads turn towards it one after another, never all at once",
+   "the animals walk down to the water; nobody runs from the fire, and nobody is burnt",
+   "while the hill glows, nobody hunts",
+   "the young scorpions stay on their mother, or within reach of her",
+   "the young Eucritta stay within a body’s length or two of the grown one",
+   "everyone sits still for far longer than it moves"
+  ]
+ },
+ "card": {
+  "x": 1.6,
+  "y": 0.2,
+  "wide_m": 7
+ },
+ "acts_s": 180,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Early. One spring steams in the corner of a cool, quiet lake.",
+   "from": "steam",
+   "sun": 0.2,
+   "mist": 0.75,
+   "wind": 0.05,
+   "smoke": 0,
+   "glow": 0,
+   "ash": 0,
+   "steam": 1
+  },
+  {
+   "at": 24,
+   "say": "A thin line of smoke climbs behind the far hill.",
+   "from": "wildfire",
+   "sun": 0.55,
+   "mist": 0.3,
+   "wind": 0.15,
+   "cloud": 0.1,
+   "smoke": 0.35,
+   "glow": 0,
+   "ash": 0,
+   "steam": 0.8
+  },
+  {
+   "at": 50,
+   "say": "The wind turns. Grey flakes drift down and sit on the water.",
+   "from": "ash-flakes",
+   "sun": 0.6,
+   "mist": 0.1,
+   "wind": 0.6,
+   "cloud": 0.3,
+   "smoke": 0.8,
+   "glow": 0,
+   "ash": 0.8,
+   "steam": 0.5
+  },
+  {
+   "at": 78,
+   "say": "One by one, animals come down to the lake. Perhaps the fire sends them.",
+   "from": "down-to-the-water",
+   "sun": 0.35,
+   "mist": 0.05,
+   "wind": 0.4,
+   "cloud": 0.35,
+   "smoke": 0.9,
+   "glow": 0.25,
+   "ash": 0.5,
+   "steam": 0.5
+  },
+  {
+   "at": 106,
+   "say": "Dusk. The hill glows, and nobody chases anybody.",
+   "from": "quiet-together",
+   "sun": 0.06,
+   "mist": 0.1,
+   "wind": 0.15,
+   "cloud": 0.5,
+   "smoke": 0.7,
+   "glow": 1,
+   "ash": 0.2,
+   "steam": 0.6
+  },
+  {
+   "at": 134,
+   "say": "Rain. The smoke lies down, and the glow goes out.",
+   "from": "rain",
+   "sun": 0.05,
+   "mist": 0.2,
+   "wind": 0.3,
+   "cloud": 0.95,
+   "rain": 0.8,
+   "smoke": 0.2,
+   "glow": 0.1,
+   "ash": 0,
+   "steam": 0.9
+  },
+  {
+   "at": 156,
+   "say": "Morning. Fine white stone sinks through the lake like snow.",
+   "from": "milky",
+   "sun": 0.3,
+   "mist": 0.55,
+   "wind": 0.05,
+   "cloud": 0.1,
+   "smoke": 0,
+   "glow": 0,
+   "ash": 0,
+   "steam": 1
+  }
+ ],
+ "ground": [
+  {
+   "id": "volcanoes",
+   "from": "volcanoes",
+   "says": "Old volcanoes, green all over and fast asleep.",
+   "look": "low rounded cones, one behind another; the last is the far hill",
+   "tall_m": 300,
+   "far_m": 5000,
+   "bearing_deg": 315
+  },
+  {
+   "id": "far-smoke",
+   "from": "wildfire",
+   "says": "Smoke from a forest fire, a long way off.",
+   "look": "one thin grey thread; a low glow under it at dusk",
+   "far_m": 5000,
+   "bearing_deg": 315
+  },
+  {
+   "id": "forest",
+   "from": "forest",
+   "says": "Trees with leaves as big as fern fronds.",
+   "look": "straight bare trunks, loose crowns of long fronds, old fronds on the ground; the height is a guess",
+   "tall_m": 14,
+   "crown_m": 5,
+   "scatter": {
+    "gap_m": 6,
+    "keep": 0.5,
+    "shore_m": [
+     8,
+     900
+    ],
+    "clear": [
+     [
+      1,
+      -3,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "burnt-tree",
+   "from": "burnt-tree",
+   "says": "A great tree, burnt black by an older fire. It still leans over the water.",
+   "look": "half a metre thick, black on the side that faces the hill, grey and cracked on the other",
+   "landmark": true,
+   "at": [
+    [
+     4.2,
+     -0.4
+    ]
+   ],
+   "tall_m": 8
+  },
+  {
+   "id": "seed-ferns",
+   "from": "seed-ferns",
+   "says": "Seed ferns. They looked like ferns, but they made seeds.",
+   "look": "deep fronds in groups of three and five, cool green by the water and warm green on the slope",
+   "tall_m": 1.4,
+   "crown_m": 1.8,
+   "scatter": {
+    "gap_m": 2.4,
+    "keep": 0.45,
+    "shore_m": [
+     1.5,
+     40
+    ],
+    "clear": [
+     [
+      1,
+      -1.5,
+      3.2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wet-edge",
+   "from": "wet-edge",
+   "says": "Horsetails, standing in a tangle of roots.",
+   "look": "thin jointed stems in small stands at the lake’s wet corners",
+   "tall_m": 1.6,
+   "at": [
+    [
+     11,
+     3
+    ],
+    [
+     -12.5,
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "lake",
+   "from": "lake",
+   "says": "A shallow, quiet lake. No fish have reached it yet.",
+   "look": "clear and greenish, pale near the shore, dark over the black mud",
+   "outline": [
+    [
+     -40,
+     4
+    ],
+    [
+     -14,
+     2.4
+    ],
+    [
+     -8,
+     1.2
+    ],
+    [
+     -3.4,
+     0.2
+    ],
+    [
+     -0.6,
+     -0.6
+    ],
+    [
+     2.4,
+     -0.3
+    ],
+    [
+     5.6,
+     1
+    ],
+    [
+     13,
+     2.8
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     62,
+     50
+    ],
+    [
+     30,
+     104
+    ],
+    [
+     -34,
+     112
+    ],
+    [
+     -74,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "spring",
+   "from": "steam",
+   "says": "A small spring that steams. The rest of the lake is cool.",
+   "look": "a pale crusted pool about two metres across, with a thread of steam",
+   "at": [
+    [
+     -9.6,
+     0.8
+    ]
+   ],
+   "crown_m": 2
+  },
+  {
+   "id": "black-mud",
+   "from": "black-mud",
+   "says": "Soft black mud. Many whole skeletons were found in it.",
+   "look": "smooth, dark and shining at the head of the bay; it holds a footprint",
+   "at": [
+    [
+     0.6,
+     0.5
+    ]
+   ],
+   "crown_m": 5
+  },
+  {
+   "id": "stone-beads",
+   "from": "beads",
+   "says": "Stone beads as small as pinheads, on a soft green mat.",
+   "look": "pale grains under clear water, west of the bay",
+   "at": [
+    [
+     -4.4,
+     2.4
+    ]
+   ],
+   "crown_m": 4
+  },
+  {
+   "id": "stone-twigs",
+   "from": "stone-twigs",
+   "says": "Twigs that fell in the lake. They are growing coats of stone.",
+   "look": "pale, knobbly sleeves on brown twigs, a hand’s depth down, under the burnt tree",
+   "secret": true,
+   "at": [
+    [
+     3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "charcoal",
+   "from": "charcoal",
+   "says": "Charcoal. It tells us that this forest burned.",
+   "look": "a thin black line where the ripples left it",
+   "at": [
+    [
+     -2.6,
+     -0.1
+    ],
+    [
+     0,
+     -0.9
+    ],
+    [
+     2.6,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "id": "ash-fan",
+   "from": "washed-ash",
+   "says": "Old grey ash, washed down from the hill by rain.",
+   "look": "grey and gritty, spread like an open hand at the foot of a small gully",
+   "at": [
+    [
+     -15,
+     1.6
+    ]
+   ],
+   "crown_m": 7
+  },
+  {
+   "id": "air",
+   "from": "no-wings",
+   "says": "Nothing flies here yet. The air holds steam, smoke and ash.",
+   "look": "soft haze, and flakes that turn as they fall"
+  }
+ ],
+ "cast": [
+  {
+   "name": "Balanerpeton",
+   "len_m": 0.5,
+   "zone": "bank",
+   "home": [
+    1.4,
+    -0.9
+   ],
+   "says": "A sturdy, broad-headed animal with four legs. More of its skeletons were found here than of any other.",
+   "from": "balanerpeton",
+   "n": 5
+  },
+  {
+   "name": "Westlothiana",
+   "len_m": 0.2,
+   "zone": "edge",
+   "home": [
+    -2.4,
+    0.4
+   ],
+   "says": "As long as a ruler and much thinner, with very small legs. New scans found the bones of gills in its throat.",
+   "from": "westlothiana",
+   "n": 2
+  },
+  {
+   "name": "Silvanerpeton",
+   "len_m": 0.4,
+   "zone": "edge",
+   "home": [
+    -4.6,
+    1.1
+   ],
+   "says": "Slim and long in the back. One was kept almost whole in black mud.",
+   "from": "silvanerpeton",
+   "n": 2
+  },
+  {
+   "name": "Eldeceeon",
+   "len_m": 0.35,
+   "zone": "bank",
+   "home": [
+    6.4,
+    -2.6
+   ],
+   "says": "It had huge back feet with long toes. Long steps may have made it quick.",
+   "from": "eldeceeon",
+   "n": 2
+  },
+  {
+   "name": "Eucritta",
+   "len_m": 0.25,
+   "zone": "water",
+   "home": [
+    0.4,
+    1.4
+   ],
+   "says": "A wide head, a short face and big eyes. Small ones and larger ones were found here together.",
+   "from": "eucritta",
+   "n": 4,
+   "young": 3
+  },
+  {
+   "name": "Legless Ophiderpeton",
+   "len_m": 0.5,
+   "zone": "bank",
+   "home": [
+    2.9,
+    -3.2
+   ],
+   "says": "Long, with no legs at all. It is not a snake: those came much later.",
+   "from": "ophiderpeton",
+   "n": 1
+  },
+  {
+   "name": "Kirktonecta",
+   "len_m": 0.09,
+   "zone": "water",
+   "home": [
+    2.2,
+    2.2
+   ],
+   "says": "A swimmer about as long as your finger, with a deep tail and back legs like paddles.",
+   "from": "kirktonecta",
+   "n": 3
+  },
+  {
+   "name": "A large embolomere",
+   "len_m": 1.8,
+   "zone": "water",
+   "home": [
+    -5,
+    8
+   ],
+   "says": "By far the biggest four-legged animal here. Only parts of its skull are known, so it has no name yet.",
+   "from": "embolomere",
+   "n": 1
+  },
+  {
+   "name": "Pulmonoscorpius",
+   "len_m": 0.7,
+   "zone": "bank",
+   "home": [
+    -1.4,
+    -1.9
+   ],
+   "says": "A scorpion as long as a small dog. It breathed air with lungs like the pages of a book.",
+   "from": "scorpion",
+   "n": 7,
+   "young": 6
+  },
+  {
+   "name": "Hibbertopterus",
+   "len_m": 1.6,
+   "zone": "edge",
+   "home": [
+    8.5,
+    3.2
+   ],
+   "says": "A sea scorpion as wide as a school desk. It raked the mud for small food, and could walk on land.",
+   "from": "hibbertopterus",
+   "n": 1
+  },
+  {
+   "name": "Harvestmen",
+   "len_m": 0.03,
+   "zone": "bank",
+   "home": [
+    4.2,
+    -0.6
+   ],
+   "says": "A body like a seed on legs like threads. Harvestmen still look like this today.",
+   "from": "harvestman",
+   "n": 5
+  },
+  {
+   "name": "Millipedes",
+   "len_m": 0.04,
+   "zone": "bank",
+   "home": [
+    3.6,
+    -1.9
+   ],
+   "says": "Many legs, a hard coat, and stink glands along the side.",
+   "from": "millipedes",
+   "n": 4
+  }
+ ]
+}

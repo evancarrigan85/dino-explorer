@@ -645,7 +645,7 @@ pawley2006 | Pawley | 2006 | The appendicular skeleton of Eryops megacephalus Co
 falconlang2006 | Falcon-Lang | 2006 | The Pennsylvanian tropical biome reconstructed from the Joggins Formation of Nova Scotia, Canada | a:Hylonomus, a:Dendrerpeton, a:Sigillaria, a:Calamites, f:carboniferous
 floudas2012 | Floudas | 2012 | The Paleozoic origin of enzymatic lignin decomposition reconstructed from 31 fungal genomes | a:Lepidodendron
 nelsen2016 | Nelsen | 2016 | Delayed fungal evolution did not cause the Paleozoic peak in coal production | a:Lepidodendron
-smithson1994 | Smithson | 1994 | Westlothiana lizziae from the Viséan of East Kirkton, West Lothian, Scotland, and the amniote stem | a:Westlothiana
+smithson1994 | Smithson | 1994 | Westlothiana lizziae from the Viséan of East Kirkton, West Lothian, Scotland, and the amniote stem | a:Westlothiana, n:eastkirkton
 romer1942 | Romer | 1942 | Edops, a primitive rhachitomous amphibian from the Texas red beds | a:Edops
 reisz1977 | Reisz | 1977 | Petrolacosaurus, the oldest known diapsid reptile | a:Petrolacosaurus
 dimichele2014 | DiMichele | 2014 | Wetland-dryland vegetational dynamics in the Pennsylvanian ice age tropics | a:Medullosa, a:Calamites, a:Sigillaria, a:Lepidodendron
@@ -1322,3 +1322,43 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+rolfe1993 | Rolfe | 1993 | The East Kirkton Limestone, Viséan, of West Lothian, Scotland: introduction and stratigraphy | n:eastkirkton
+rolfe1990 | Rolfe | 1990 | An early terrestrial biota preserved by Visean vulcanicity in Scotland | n:eastkirkton
+clarkson1993 | Clarkson | 1993 | Palaeoecology of the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+durant1993 | Durant | 1993 | Volcanogenic sediments of the East Kirkton Limestone (Viséan) of West Lothian, Scotland | n:eastkirkton
+walkden1993 | Walkden | 1993 | Carbonate spherules and botryoids as lake floor cements in the East Kirkton Limestone of West Lothian, Scotland | n:eastkirkton
+mcgill1993 | McGill | 1993 | The palaeoenvironment of East Kirkton, West Lothian, Scotland: stable isotope evidence from silicates and sulphides | n:eastkirkton
+rogerson2017 | Rogerson | 2017 | Are spherulitic lacustrine carbonates an expression of large-scale mineral carbonation? A case study from the East Kirkton Limestone, Scotland | n:eastkirkton
+garza2025 | Garza | 2025 | New U-Pb constraints and geochemistry of the East Kirkton Quarry, Scotland: Implications for early tetrapod evolution in the Carboniferous | n:eastkirkton
+scott1993 | Scott | 1993 | Fossil plants from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+galtier1993 | Galtier | 1993 | Arborescent gymnosperms from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+brown1993 | Brown | 1993 | Taphonomy of plant fossils from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+scott1994 | Scott | 1994 | The nature and influence of fire in Carboniferous ecosystems | n:eastkirkton
+falconlang1999b | Falcon-Lang | 1999 | The Early Carboniferous (Asbian-Brigantian) seasonal tropical climate of northern Britain | n:eastkirkton
+milner1993 | Milner | 1993 | The temnospondyl amphibians from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+milner1993b | Milner | 1993 | The aïstopod amphibian from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+igielman2026 | Igielman | 2026 | Evolution of terrestrial anatomy revealed by a derived stem tetrapod | n:eastkirkton
+smithson1989 | Smithson | 1989 | The earliest known reptile | n:eastkirkton
+clack1993 | Clack | 1993 | Silvanerpeton miripedes, a new anthracosauroid from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+ruta2006 | Ruta | 2006 | A review of Silvanerpeton miripedes, a stem amniote from the Lower Carboniferous of East Kirkton, West Lothian, Scotland | n:eastkirkton
+smithson1993 | Smithson | 1993 | Eldeceeon rolfei, a new reptiliomorph from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+ruta2020 | Ruta | 2020 | A review of the stem amniote Eldeceeon rolfei from the Viséan of East Kirkton, Scotland | n:eastkirkton
+clack1998b | Clack | 1998 | A new Early Carboniferous tetrapod with a mélange of crown-group characters | n:eastkirkton
+clack2001 | Clack | 2001 | Eucritta melanolimnetes from the Early Carboniferous of Scotland, a stem tetrapod showing a mosaic of characteristics | n:eastkirkton
+clack2020 | Clack | 2020 | A new large embolomere from East Kirkton | n:eastkirkton
+clack2022 | Clack | 2022 | A Mississippian (early Carboniferous) tetrapod showing early diversification of the hindlimbs | n:eastkirkton
+jeram1993 | Jeram | 1993 | Scorpions from the Viséan of East Kirkton, West Lothian, Scotland, with a revision of the infraorder Mesoscorpionina | n:eastkirkton
+jeram1993b | Jeram | 1993 | Eurypterids from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+jeram1990 | Jeram | 1990 | Book-lungs in a Lower Carboniferous scorpion | n:eastkirkton
+shaffer1996 | Shaffer | 1996 | A cost of viviparity and parental care in scorpions: reduced sprint speed and behavioural compensation | n:eastkirkton
+whyte2005 | Whyte | 2005 | A gigantic fossil arthropod trackway | n:eastkirkton
+waterston1985 | Waterston | 1985 | Cyrtoctenus wittebergensis sp. nov. (Chelicerata: Eurypterida), a large sweep-feeder from the Carboniferous of South Africa | n:eastkirkton
+dunlop2005 | Dunlop | 2005 | A fossil harvestman (Arachnida, Opiliones) from the Mississippian of East Kirkton, Scotland | n:eastkirkton
+shear1993 | Shear | 1993 | Myriapodous arthropods from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+coates1993 | Coates | 1993 | Actinopterygian and acanthodian fishes from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+paton1993 | Paton | 1993 | Elasmobranch fishes from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+sumner1993 | Sumner | 1993 | Coprolites from the Viséan of East Kirkton, West Lothian, Scotland | n:eastkirkton
+prokop2005 | Prokop | 2005 | Discovery of the oldest known Pterygota in the Lower Carboniferous of the Upper Silesian Basin in the Czech Republic (Insecta: Archaeorthoptera) | n:eastkirkton
+wood1985 | Wood | 1985 | A terrestrial fauna from the Scottish Lower Carboniferous | n:eastkirkton
+smithson2017 | Smithson | 2017 | What made Stan Wood a great collector? | n:eastkirkton
+falconlang1999c | Falcon-Lang | 1999 | The Early Carboniferous (Courceyan–Arundian) monsoonal climate of the British Isles: evidence from growth rings in fossil woods | n:eastkirkton

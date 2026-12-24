@@ -1,0 +1,286 @@
+{
+ "site": "eastkirkton",
+ "about": "East Kirkton as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 344,
+ "to": 331,
+ "short": "East Kirkton",
+ "lead": [
+  {
+   "name": "Balanerpeton",
+   "did": "Left more skeletons than any other here",
+   "status": "documented",
+   "refs": [
+    "milner1993"
+   ],
+   "why": "Over thirty have been found, whole or in part. The longest were about half a metre. It is the commonest four-legged animal in these rocks."
+  },
+  {
+   "name": "Pulmonoscorpius",
+   "did": "Breathed air with lungs like a book’s pages",
+   "status": "documented",
+   "refs": [
+    "jeram1990",
+    "jeram1993"
+   ],
+   "why": "Its book lungs were found, and most of the scorpions here are young ones. That it hunted along the shore is worked out from its size and its claws."
+  },
+  {
+   "name": "Westlothiana",
+   "did": "Had the bones of gills in its throat",
+   "status": "documented",
+   "refs": [
+    "igielman2026",
+    "smithson1994"
+   ],
+   "why": "It was once called the oldest known reptile. Scans published in 2026 found gill bones and a mouth full of tiny teeth. The team that scanned it thinks it spent much of its life in water."
+  },
+  {
+   "name": "Eucritta",
+   "did": "Lived here when small and when grown",
+   "status": "documented",
+   "refs": [
+    "clack2001",
+    "clack1998b"
+   ],
+   "why": "Five skeletons run from small to larger, and show how its head changed. That the young kept to the shallows is a guess."
+  },
+  {
+   "name": "Hibbertopterus",
+   "did": "Raked the mud for small food",
+   "status": "inferred",
+   "refs": [
+    "waterston1985",
+    "jeram1993b",
+    "whyte2005"
+   ],
+   "why": "A close relative had combs on its front legs for sweeping up food, and two loose combs were found here. In Fife one of its kind left a trail on land."
+  }
+ ],
+ "web": {
+  "title": "The East Kirkton lake",
+  "where": "Scotland, about 335 million years ago",
+  "note": "No meal has been found here. Fossil droppings are known, but most come from higher beds, when fish had arrived. Nobody knows for sure who left them. Every link is worked out from size, teeth, place, or living relatives.",
+  "refs": [
+   "clarkson1993",
+   "sumner1993",
+   "milner1993",
+   "milner1993b",
+   "clack2022",
+   "jeram1993",
+   "waterston1985",
+   "shear1993",
+   "walkden1993"
+  ],
+  "nodes": {
+   "rot": [
+    "Rotting fronds and other dead plants",
+    "🍂",
+    0
+   ],
+   "mat": [
+    "Green mats of tiny living things",
+    "🟢",
+    0
+   ],
+   "ost": [
+    "Small shelled swimmers",
+    "🦐",
+    1
+   ],
+   "mil": [
+    "Millipedes",
+    "🐛",
+    1,
+    "Millipedes"
+   ],
+   "har": [
+    "Harvestmen",
+    "🕷️",
+    1,
+    "Harvestmen"
+   ],
+   "hib": [
+    "Hibbertopterus, a sea scorpion",
+    "🦞",
+    2,
+    "Hibbertopterus"
+   ],
+   "kir": [
+    "Kirktonecta",
+    "🦎",
+    2,
+    "Kirktonecta"
+   ],
+   "wes": [
+    "Westlothiana",
+    "🦎",
+    2
+   ],
+   "euc": [
+    "Eucritta",
+    "🐸",
+    2,
+    "Eucritta"
+   ],
+   "sil": [
+    "Silvanerpeton",
+    "🦎",
+    2,
+    "Silvanerpeton"
+   ],
+   "eld": [
+    "Eldeceeon",
+    "🦎",
+    2,
+    "Eldeceeon"
+   ],
+   "bal": [
+    "Balanerpeton",
+    "🐸",
+    2,
+    "Balanerpeton"
+   ],
+   "oph": [
+    "Legless Ophiderpeton",
+    "🪱",
+    2,
+    "Legless Ophiderpeton"
+   ],
+   "sco": [
+    "Pulmonoscorpius",
+    "🦂",
+    3
+   ],
+   "emb": [
+    "A large embolomere",
+    "🐊",
+    3,
+    "A large embolomere"
+   ]
+  },
+  "links": [
+   [
+    "rot",
+    "mil",
+    "likely",
+    "Worked out from living millipedes, which mostly eat rotting plants."
+   ],
+   [
+    "rot",
+    "har",
+    "likely",
+    "Worked out from living harvestmen, which eat scraps as well as tiny animals."
+   ],
+   [
+    "mat",
+    "ost",
+    "likely",
+    "Worked out from living shelled swimmers of this kind. Both were found together in the stone of the lake floor."
+   ],
+   [
+    "ost",
+    "kir",
+    "likely",
+    "It was a tiny swimmer, so only tiny things would fit in its mouth."
+   ],
+   [
+    "ost",
+    "euc",
+    "likely",
+    "Worked out from its home by the water and its small size. The young ones would have needed small food."
+   ],
+   [
+    "ost",
+    "hib",
+    "likely",
+    "A close relative had combs on its front legs for sweeping small food out of the water."
+   ],
+   [
+    "mil",
+    "bal",
+    "likely",
+    "The right size for the large teeth of its lower jaw. No meal has been found."
+   ],
+   [
+    "har",
+    "bal",
+    "likely",
+    "Small and slow, so easy to catch. No meal has been found."
+   ],
+   [
+    "ost",
+    "wes",
+    "likely",
+    "It spent much of its life in water, and its mouth was full of tiny teeth that could hold small food. No meal has been found."
+   ],
+   [
+    "mil",
+    "eld",
+    "likely",
+    "Worked out from its size and its life on the ground."
+   ],
+   [
+    "mil",
+    "oph",
+    "likely",
+    "Its big, strong teeth could have cracked a millipede’s hard coat."
+   ],
+   [
+    "kir",
+    "sil",
+    "likely",
+    "Worked out from its size and its home at the water’s edge."
+   ],
+   [
+    "bal",
+    "sco",
+    "likely",
+    "A scorpion as long as a small dog could have caught a small four-legged animal."
+   ],
+   [
+    "mil",
+    "sco",
+    "likely",
+    "The many young scorpions were small, so they needed small food."
+   ],
+   [
+    "bal",
+    "emb",
+    "likely",
+    "Worked out from its size. It was probably several times as long as anything else with four legs here."
+   ],
+   [
+    "sil",
+    "emb",
+    "likely",
+    "Worked out from its size, and from a shared home in the water and beside it."
+   ]
+  ],
+  "unknown": "No link is given for who ate the young Eucritta. Nobody knows, either, whether the big embolomere fed in this lake or only passed through."
+ },
+ "say": "In Scotland, 335 million years ago, a small lake lay among sleeping volcanoes. The forest around it often burned, and charcoal washed into the water. When the smoke rose, animals may have come down to the shore. Among them were some of the first four-legged animals to live on land. The lake kept what sank in it.",
+ "rests": [
+  "volcanoes",
+  "charcoal",
+  "wildfire",
+  "down-to-the-water",
+  "balanerpeton",
+  "kept"
+ ],
+ "tie": {
+  "say": "The first clue was in an ordinary stone wall. The next time you pass an old one, stop and look at its stones.",
+  "how": "Stan Wood was refereeing a football match at Bathgate. He saw thin, flat layers in the stones of a wall. He bought the wall and split the stones. A museum helped him to trace them back to an old quarry, and to this lake.",
+  "status": "documented",
+  "refs": [
+   "smithson2017"
+  ]
+ },
+ "heads": {
+  "land": "By the lake",
+  "water": "In the lake"
+ },
+ "ground": {
+  "from": "then",
+  "say": "Back then this ground lay almost on the equator, warm and wet."
+ }
+}

@@ -10797,7 +10797,8 @@
 ],
 "type": "journal-article",
 "targets": [
-"a:Westlothiana"
+"a:Westlothiana",
+"n:eastkirkton"
 ],
 "first": "",
 "title_expected": "Westlothiana lizziae from the Viséan of East Kirkton, West Lothian, Scotland, and the amniote stem"
@@ -22387,5 +22388,651 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"rolfe1993": {
+"doi": "10.1017/s0263593300005988",
+"title": "The East Kirkton Limestone, Viséan, of West Lothian, Scotland: introduction and stratigraphy",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Rolfe",
+"Durant",
+"Baird",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The East Kirkton Limestone, Viséan, of West Lothian, Scotland: introduction and stratigraphy"
+},
+"rolfe1990": {
+"doi": "10.1130/spe244-p13",
+"title": "An early terrestrial biota preserved by Visean vulcanicity in Scotland",
+"journal": "Volcanism and Fossil Biotas",
+"year": 1990,
+"authors": [
+"Rolfe",
+"Durant",
+"Fallick",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "An early terrestrial biota preserved by Visean vulcanicity in Scotland"
+},
+"clarkson1993": {
+"doi": "10.1017/s0263593300006210",
+"title": "Palaeoecology of the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Clarkson",
+"Milner",
+"Coates"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Palaeoecology of the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"durant1993": {
+"doi": "10.1017/s0263593300006015",
+"title": "Volcanogenic sediments of the East Kirkton Limestone (Viséan) of West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Durant"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Volcanogenic sediments of the East Kirkton Limestone (Viséan) of West Lothian, Scotland"
+},
+"walkden1993": {
+"doi": "10.1017/s0263593300006039",
+"title": "Carbonate spherules and botryoids as lake floor cements in the East Kirkton Limestone of West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Walkden",
+"Irwin",
+"Fallick"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Carbonate spherules and botryoids as lake floor cements in the East Kirkton Limestone of West Lothian, Scotland"
+},
+"mcgill1993": {
+"doi": "10.1017/s0263593300006040",
+"title": "The palaeoenvironment of East Kirkton, West Lothian, Scotland: stable isotope evidence from silicates and sulphides",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"McGill",
+"Hall",
+"Fallick",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The palaeoenvironment of East Kirkton, West Lothian, Scotland: stable isotope evidence from silicates and sulphides"
+},
+"rogerson2017": {
+"doi": "10.1016/j.gr.2017.04.007",
+"title": "Are spherulitic lacustrine carbonates an expression of large-scale mineral carbonation? A case study from the East Kirkton Limestone, Scotland",
+"journal": "Gondwana Research",
+"year": 2017,
+"authors": [
+"Rogerson",
+"Mercedes-Martín",
+"Brasier",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Are spherulitic lacustrine carbonates an expression of large-scale mineral carbonation? A case study from the East Kirkton Limestone, Scotland"
+},
+"garza2025": {
+"doi": "10.1371/journal.pone.0321714",
+"title": "New U-Pb constraints and geochemistry of the East Kirkton Quarry, Scotland: Implications for early tetrapod evolution in the Carboniferous",
+"journal": "PLOS ONE",
+"year": 2025,
+"authors": [
+"Garza",
+"Catlos",
+"Lapen",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "New U-Pb constraints and geochemistry of the East Kirkton Quarry, Scotland: Implications for early tetrapod evolution in the Carboniferous"
+},
+"scott1993": {
+"doi": "10.1017/s0263593300006064",
+"title": "Fossil plants from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Scott",
+"Brown",
+"Galtier",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Fossil plants from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"galtier1993": {
+"doi": "10.1017/s0263593300006076",
+"title": "Arborescent gymnosperms from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Galtier",
+"Scott"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Arborescent gymnosperms from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"brown1993": {
+"doi": "10.1017/s0263593300006088",
+"title": "Taphonomy of plant fossils from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Brown",
+"Scott",
+"Jones"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Taphonomy of plant fossils from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"scott1994": {
+"doi": "10.1016/0031-0182(94)90005-1",
+"title": "The nature and influence of fire in Carboniferous ecosystems",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 1994,
+"authors": [
+"Scott",
+"Jones"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The nature and influence of fire in Carboniferous ecosystems"
+},
+"falconlang1999b": {
+"doi": "10.2307/3515368",
+"title": "The Early Carboniferous (Asbian-Brigantian) seasonal tropical climate of northern Britain",
+"journal": "PALAIOS",
+"year": 1999,
+"authors": [
+"Falcon-Lang"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The Early Carboniferous (Asbian-Brigantian) seasonal tropical climate of northern Britain"
+},
+"milner1993": {
+"doi": "10.1017/s0263593300006155",
+"title": "The temnospondyl amphibians from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Milner",
+"Sequeira"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The temnospondyl amphibians from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"milner1993b": {
+"doi": "10.1017/s0263593300006167",
+"title": "The aïstopod amphibian from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Milner"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The aïstopod amphibian from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"igielman2026": {
+"doi": "10.1038/s41586-026-11090-6",
+"title": "Evolution of terrestrial anatomy revealed by a derived stem tetrapod",
+"journal": "Nature",
+"year": 2026,
+"authors": [
+"Igielman",
+"Jenkins",
+"Head",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Evolution of terrestrial anatomy revealed by a derived stem tetrapod"
+},
+"smithson1989": {
+"doi": "10.1038/342676a0",
+"title": "The earliest known reptile",
+"journal": "Nature",
+"year": 1989,
+"authors": [
+"Smithson"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The earliest known reptile"
+},
+"clack1993": {
+"doi": "10.1017/s0263593300006179",
+"title": "Silvanerpeton miripedes, a new anthracosauroid from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Clack"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Silvanerpeton miripedes, a new anthracosauroid from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"ruta2006": {
+"doi": "10.1017/s0263593300001395",
+"title": "A review of Silvanerpeton miripedes, a stem amniote from the Lower Carboniferous of East Kirkton, West Lothian, Scotland",
+"journal": "Transactions of the Royal Society of Edinburgh: Earth Sciences",
+"year": 2006,
+"authors": [
+"Ruta",
+"Clack"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A review of Silvanerpeton miripedes, a stem amniote from the Lower Carboniferous of East Kirkton, West Lothian, Scotland"
+},
+"smithson1993": {
+"doi": "10.1017/s0263593300006180",
+"title": "Eldeceeon rolfei, a new reptiliomorph from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Smithson"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Eldeceeon rolfei, a new reptiliomorph from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"ruta2020": {
+"doi": "10.1017/s1755691020000079",
+"title": "A review of the stem amniote Eldeceeon rolfei from the Viséan of East Kirkton, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 2020,
+"authors": [
+"RUTA",
+"CLACK",
+"SMITHSON"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A review of the stem amniote Eldeceeon rolfei from the Viséan of East Kirkton, Scotland"
+},
+"clack1998b": {
+"doi": "10.1038/27895",
+"title": "A new Early Carboniferous tetrapod with a mélange of crown-group characters",
+"journal": "Nature",
+"year": 1998,
+"authors": [
+"Clack"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A new Early Carboniferous tetrapod with a mélange of crown-group characters"
+},
+"clack2001": {
+"doi": "10.1017/s0263593300000055",
+"title": "Eucritta melanolimnetes from the Early Carboniferous of Scotland, a stem tetrapod showing a mosaic of characteristics",
+"journal": "Transactions of the Royal Society of Edinburgh: Earth Sciences",
+"year": 2001,
+"authors": [
+"Clack"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Eucritta melanolimnetes from the Early Carboniferous of Scotland, a stem tetrapod showing a mosaic of characteristics"
+},
+"clack2020": {
+"doi": "10.1144/sjg2020-008",
+"title": "A new large embolomere from East Kirkton",
+"journal": "Scottish Journal of Geology",
+"year": 2020,
+"authors": [
+"Clack",
+"Smithson"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A new large embolomere from East Kirkton"
+},
+"clack2022": {
+"doi": "10.1038/s42003-022-03199-x",
+"title": "A Mississippian (early Carboniferous) tetrapod showing early diversification of the hindlimbs",
+"journal": "Communications Biology",
+"year": 2022,
+"authors": [
+"Clack",
+"Smithson",
+"Ruta"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A Mississippian (early Carboniferous) tetrapod showing early diversification of the hindlimbs"
+},
+"jeram1993": {
+"doi": "10.1017/s0263593300006106",
+"title": "Scorpions from the Viséan of East Kirkton, West Lothian, Scotland, with a revision of the infraorder Mesoscorpionina",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Jeram"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Scorpions from the Viséan of East Kirkton, West Lothian, Scotland, with a revision of the infraorder Mesoscorpionina"
+},
+"jeram1993b": {
+"doi": "10.1017/s0263593300006118",
+"title": "Eurypterids from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Jeram",
+"Selden"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Eurypterids from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"jeram1990": {
+"doi": "10.1038/343360a0",
+"title": "Book-lungs in a Lower Carboniferous scorpion",
+"journal": "Nature",
+"year": 1990,
+"authors": [
+"Jeram"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Book-lungs in a Lower Carboniferous scorpion"
+},
+"shaffer1996": {
+"doi": "10.1006/anbe.1996.0104",
+"title": "A cost of viviparity and parental care in scorpions: reduced sprint speed and behavioural compensation",
+"journal": "Animal Behaviour",
+"year": 1996,
+"authors": [
+"SHAFFER",
+"FORMANOWICZ, JR"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A cost of viviparity and parental care in scorpions: reduced sprint speed and behavioural compensation"
+},
+"whyte2005": {
+"doi": "10.1038/438576a",
+"title": "A gigantic fossil arthropod trackway",
+"journal": "Nature",
+"year": 2005,
+"authors": [
+"Whyte"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A gigantic fossil arthropod trackway"
+},
+"waterston1985": {
+"doi": "10.1017/s0263593300010555",
+"title": "Cyrtoctenus wittebergensis sp. nov. (Chelicerata: Eurypterida), a large sweep-feeder from the Carboniferous of South Africa",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1985,
+"authors": [
+"Waterston",
+"Oelofsen",
+"Oosthuizen"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Cyrtoctenus wittebergensis sp. nov. (Chelicerata: Eurypterida), a large sweep-feeder from the Carboniferous of South Africa"
+},
+"dunlop2005": {
+"doi": "10.1636/04-79.1",
+"title": "A Fossil Harvestman (arachnida, Opiliones) from the Mississippian of East Kirkton, Scotland",
+"journal": "Journal of Arachnology",
+"year": 2005,
+"authors": [
+"Dunlop",
+"Anderson"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A fossil harvestman (Arachnida, Opiliones) from the Mississippian of East Kirkton, Scotland"
+},
+"shear1993": {
+"doi": "10.1017/s026359330000612x",
+"title": "Myriapodous arthropods from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Shear"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Myriapodous arthropods from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"coates1993": {
+"doi": "10.1017/s0263593300006131",
+"title": "Actinopterygian and acanthodian fishes from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Coates"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Actinopterygian and acanthodian fishes from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"paton1993": {
+"doi": "10.1017/s0263593300006143",
+"title": "Elasmobranch fishes from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Paton"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Elasmobranch fishes from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"sumner1993": {
+"doi": "10.1017/s0263593300006209",
+"title": "Coprolites from the Viséan of East Kirkton, West Lothian, Scotland",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 1993,
+"authors": [
+"Sumner"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Coprolites from the Viséan of East Kirkton, West Lothian, Scotland"
+},
+"prokop2005": {
+"doi": "10.1016/j.geobios.2003.11.006",
+"title": "Discovery of the oldest known Pterygota in the Lower Carboniferous of the Upper Silesian Basin in the Czech Republic (Insecta: Archaeorthoptera)",
+"journal": "Geobios",
+"year": 2005,
+"authors": [
+"Prokop",
+"Nel",
+"Hoch"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "Discovery of the oldest known Pterygota in the Lower Carboniferous of the Upper Silesian Basin in the Czech Republic (Insecta: Archaeorthoptera)"
+},
+"wood1985": {
+"doi": "10.1038/314355a0",
+"title": "A terrestrial fauna from the Scottish Lower Carboniferous",
+"journal": "Nature",
+"year": 1985,
+"authors": [
+"Wood",
+"Panchen",
+"Smithson"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "A terrestrial fauna from the Scottish Lower Carboniferous"
+},
+"smithson2017": {
+"doi": "10.1017/s1755691018000154",
+"title": "What made Stan Wood a great collector?",
+"journal": "Earth and Environmental Science Transactions of the Royal Society of Edinburgh",
+"year": 2017,
+"authors": [
+"Smithson",
+"Rolfe"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "What made Stan Wood a great collector?"
+},
+"falconlang1999c": {
+"doi": "10.1017/s0016756899002307",
+"title": "The Early Carboniferous (Courceyan–Arundian) monsoonal climate of the British Isles: evidence from growth rings in fossil woods",
+"journal": "Geological Magazine",
+"year": 1999,
+"authors": [
+"FALCON-LANG"
+],
+"type": "journal-article",
+"targets": [
+"n:eastkirkton"
+],
+"first": "",
+"title_expected": "The Early Carboniferous (Courceyan–Arundian) monsoonal climate of the British Isles: evidence from growth rings in fossil woods"
 }
 }
