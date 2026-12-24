@@ -1,0 +1,496 @@
+{
+ "id": "bromacker",
+ "site": "bromacker",
+ "title": "The valley that kept its footprints",
+ "current_as_of": "2026-12-24",
+ "summary": "The Bromacker, a sandstone quarry in Thuringia, Germany, about 294 million years ago: an upland valley floor that was flooded, dried and cracked, again and again, and the animals whose bones and footprints it kept. Two papers were read whole (berman2004dim and calabkova2023). The others were read as abstracts, records and search extracts, not whole. Every animal drawn is known from this one quarry. Most of the footprints lie in the lower beds and most of the skeletons a few metres higher, so a scene with all of them in one day is ours.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is an old quarry in the hills of the Thuringian Forest, in Germany.",
+    "status": "documented",
+    "why": "Sandstone was cut here. The footprints are on the slabs.",
+    "refs": [
+     "calabkova2023"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "About 294 million years ago.",
+    "status": "documented",
+    "why": "A thin layer of volcanic ash lies just above the fossils, and its crystals can be dated. Older books say about 290 million years. The new date was published in 2026.",
+    "refs": [
+     "marchetti2026age"
+    ]
+   },
+   {
+    "id": "upland",
+    "says": "A small valley among hills, far from the sea.",
+    "status": "documented",
+    "why": "The rocks filled a small, sunken basin with higher ground around it. The hills stood a few hundred metres above it. Whether its streams ever found a way out is still argued over.",
+    "refs": [
+     "eberth2000",
+     "stubenrauch2026b",
+     "berman2023"
+    ]
+   },
+   {
+    "id": "layers",
+    "says": "Flood after flood, each one laid down new mud.",
+    "status": "documented",
+    "why": "The part of the rock that holds the fossils is about 10 metres thick, and it is made of many layers of sand and mud.",
+    "refs": [
+     "calabkova2023",
+     "eberth2000"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "sheet-floods",
+    "says": "After heavy rain, water slid over the whole valley floor.",
+    "status": "documented",
+    "why": "The skeletons lie in red mud that was spread by sheets of floodwater. How deep the water was is not known. We draw it ankle-deep.",
+    "refs": [
+     "eberth2000",
+     "berman2004dim",
+     "calabkova2023"
+    ],
+    "look": "thin, wide, red-brown, moving all together"
+   },
+   {
+    "id": "soft-mud",
+    "says": "A flood left the ground smooth and soft.",
+    "status": "documented",
+    "why": "Sand and thin skins of mud took the shape of every foot. The deepest prints were made soon after a flood, and the shallow ones when the ground was drier.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "look": "flat, shining, the red of a clay pot"
+   },
+   {
+    "id": "mud-cracks",
+    "says": "Then the mud dried and cracked.",
+    "status": "documented",
+    "why": "Mud cracks are common in this rock. On one slab they cut right across the footprints, so the ground dried soon after the animals had passed.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "look": "cracks in many-sided plates, curling a little at the edges"
+   },
+   {
+    "id": "pools",
+    "says": "Pools stayed behind, and shrank.",
+    "status": "documented",
+    "why": "The rock keeps lines like the ring round a bath, left by puddles as they dried. Clam shrimps lived in the pools.",
+    "refs": [
+     "pint2023",
+     "pint2026"
+    ],
+    "look": "shallow, milky red water with a ring for each day"
+   },
+   {
+    "id": "seasons",
+    "says": "Part of the year was wet, and part was dry.",
+    "status": "documented",
+    "why": "Pools full of clam shrimps came and went. The floods and dry spells probably took turns over days to months.",
+    "refs": [
+     "pint2026",
+     "calabkova2023"
+    ],
+    "look": "clear light, dust later on"
+   },
+   {
+    "id": "cool-uplands",
+    "says": "It was not a hot desert.",
+    "status": "inferred",
+    "why": "One study worked out the average for the year from the chemistry of the red rock: about 11 to 15 °C. That is as mild as northern Italy today. We have only read this second-hand.",
+    "refs": [
+     "scholze2021"
+    ],
+    "look": "bright sun, long clean shadows"
+   },
+   {
+    "id": "channels",
+    "says": "A stream bed crosses the floor. For now it is dry.",
+    "status": "documented",
+    "why": "Sandstone filled old channels here. In the higher beds the streams dried up from time to time. Where this one runs is a guess.",
+    "refs": [
+     "berman2004dim",
+     "stubenrauch2026"
+    ],
+    "look": "a shallow, rippled bed with small stones"
+   },
+   {
+    "id": "striped-bank",
+    "says": "The Striped Bank: one stripe for each old flood.",
+    "status": "imagined",
+    "why": "The layers are real. A stream that cuts into them would lay them bare like this. The shape and the place of this bank are ours.",
+    "refs": [
+     "calabkova2023",
+     "stubenrauch2026"
+    ],
+    "look": "a low red cliff in bands of brick, rose and cream, with one ledge that sticks out"
+   },
+   {
+    "id": "under-the-ledge",
+    "says": "Under the ledge hang footprints that were old already.",
+    "status": "inferred",
+    "why": "New sand filled the prints and set hard. That is why the prints on the quarry slabs stand out like casts, on the underside. One slab holds prints from at least three different times. That any could be seen back then is a guess.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "look": "small raised feet on the roof of the overhang"
+   },
+   {
+    "id": "dry-plants",
+    "says": "A few tough plants, in clumps.",
+    "status": "inferred",
+    "why": "The rock keeps the marks of roots, and little mounds of sand that gathered round plants. Which plants stood where is a guess.",
+    "refs": [
+     "marchetti2026age"
+    ],
+    "look": "low grey-green bushes with small leaves, each on its own mound, and wide bare gaps"
+   },
+   {
+    "id": "old-stump",
+    "says": "An old grey tree stump.",
+    "status": "inferred",
+    "why": "One fossil stump was found, probably of a woody plant that made seeds. We have only read of it second-hand.",
+    "refs": [
+     "marchetti2026age"
+    ],
+    "look": "waist-high, split, sand heaped on one side"
+   },
+   {
+    "id": "far-hills",
+    "says": "Red hills with a few dark trees.",
+    "status": "imagined",
+    "why": "There was higher ground to the east, and rivers once ran down from it. The trees are a guess: scientists still argue about which leaves from here belong to trees like conifers.",
+    "refs": [
+     "stubenrauch2026b",
+     "stubenrauch2026"
+    ],
+    "look": "rust, then rose, then blue with distance"
+   },
+   {
+    "id": "light",
+    "says": "Low sun from the east, then from the west.",
+    "status": "imagined",
+    "why": "We chose the hour. Low light shows footprints best.",
+    "refs": [],
+    "look": "long shadows, copper at the end"
+   },
+   {
+    "id": "the-sky",
+    "says": "Clear sky, and one storm over the hills.",
+    "status": "imagined",
+    "why": "Nobody can dig up a sky.",
+    "refs": [],
+    "look": "pale blue, then slate in the east"
+   }
+  ],
+  "life": [
+   {
+    "id": "prints",
+    "says": "The mud kept footprints.",
+    "status": "documented",
+    "why": "Six kinds of footprint are known from this quarry. One slab in Prague, not quite a metre and a half across, holds more than 80 prints.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "matched",
+    "says": "Some footprints have been matched to the animals that made them.",
+    "status": "inferred",
+    "why": "In 2007 scientists fitted the two commonest kinds of trail to the foot bones of Orobates and Diadectes. A skeleton published in 2026 shows that Diadectes could have made both.",
+    "refs": [
+     "voigt2007",
+     "marchetti2026bur"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "diadectes",
+    "says": "Diadectes, a plant-eater as heavy as it looks.",
+    "status": "documented",
+    "why": "Many skeletons were found here, more than one of them nearly whole. Its front teeth were shaped for nipping plants.",
+    "refs": [
+     "berman1998",
+     "ponstein2024",
+     "marchetti2026bur"
+    ],
+    "together": "same-site",
+    "cast": "Diadectes"
+   },
+   {
+    "id": "burrows",
+    "says": "Some big animals went underground.",
+    "status": "inferred",
+    "why": "One Diadectes was found in a burrow full of sand, at the end of a sloping ramp. It seems to have used the burrow while it was alive. Who dug it, and why it went down there, is not known.",
+    "refs": [
+     "marchetti2026bur"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "orobates",
+    "says": "Orobates, whose walk has been worked out.",
+    "status": "documented",
+    "why": "A whole skeleton, footprints that fit it, computer models and a walking robot all help. They say that it stood fairly high on its legs and wasted little effort.",
+    "refs": [
+     "nyakatura2019",
+     "nyakatura2015"
+    ],
+    "together": "same-site",
+    "cast": "Orobates"
+   },
+   {
+    "id": "martensius",
+    "says": "Martensius, with small teeth and huge claws.",
+    "status": "documented",
+    "why": "Four skeletons were found here, from young to grown. The teeth of the young one suited insects. The grown one’s suited plants as well.",
+    "refs": [
+     "berman2020"
+    ],
+    "together": "same-site",
+    "cast": "Martensius"
+   },
+   {
+    "id": "dimetrodon",
+    "says": "Dimetrodon, in its smallest size.",
+    "status": "documented",
+    "why": "This is the smallest kind of Dimetrodon known, and the only kind found outside North America. Its bones say that it grew slowly.",
+    "refs": [
+     "berman2004dim",
+     "canoville2026"
+    ],
+    "together": "same-site",
+    "cast": "Dimetrodon"
+   },
+   {
+    "id": "pool-gathering",
+    "says": "Sail-backed hunters lay down together by the pools.",
+    "status": "inferred",
+    "why": "Whole body shapes are pressed into the mud, with the skin’s scales, beside swimming marks. They are of different sizes, close together. Dimetrodon is the likeliest animal to have made them.",
+    "refs": [
+     "marchetti2025"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "tambacarnifex",
+    "says": "Tambacarnifex, a hunter with hooked claws.",
+    "status": "documented",
+    "why": "Part of one skeleton and a piece of jaw were found here.",
+    "refs": [
+     "berman2014"
+    ],
+    "together": "same-site",
+    "cast": "Tambacarnifex"
+   },
+   {
+    "id": "pellet",
+    "says": "One hunter brought up what it could not digest.",
+    "status": "documented",
+    "why": "A lump of 41 small bones was found. They come from Eudibamus, Thuringothyris and a young or small relative of Diadectes. The hunter was probably Dimetrodon or Tambacarnifex.",
+    "refs": [
+     "rebillard2026"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "eudibamus",
+    "says": "Eudibamus could run on two legs.",
+    "status": "inferred",
+    "why": "Its back legs are much longer than its front ones, and it stood on its toes. It is the oldest reptile we know that was built to run like this.",
+    "refs": [
+     "berman2000",
+     "berman2021"
+    ],
+    "together": "same-site",
+    "cast": "Eudibamus"
+   },
+   {
+    "id": "seymouria",
+    "says": "Seymouria, wide-headed and slow to hurry.",
+    "status": "documented",
+    "why": "Two grown ones were found lying side by side. Very young ones were found here too.",
+    "refs": [
+     "berman2000sey",
+     "klembara2007"
+    ],
+    "together": "same-site",
+    "cast": "Seymouria"
+   },
+   {
+    "id": "thuringothyris",
+    "says": "Thuringothyris, small and shaped like a lizard.",
+    "status": "documented",
+    "why": "Several skeletons were found here. Its bones were also in the lump that a hunter brought up.",
+    "refs": [
+     "muller2006",
+     "rebillard2026"
+    ],
+    "together": "same-site",
+    "cast": "Thuringothyris"
+   },
+   {
+    "id": "bromerpeton",
+    "says": "Bromerpeton, a tiny digger.",
+    "status": "documented",
+    "why": "One was found. Its skull is 2 centimetres long. It had five fingers on each hand and strong arms for digging.",
+    "refs": [
+     "macdougall2024"
+    ],
+    "together": "same-site",
+    "cast": "Bromerpeton"
+   },
+   {
+    "id": "rotaryus",
+    "says": "Rotaryus, a cousin of the first frogs and salamanders.",
+    "status": "documented",
+    "why": "One skull and part of a body were found. It may not have been fully grown.",
+    "refs": [
+     "berman2011",
+     "gee2020"
+    ],
+    "together": "same-site",
+    "cast": "Rotaryus"
+   },
+   {
+    "id": "clam-shrimps",
+    "says": "Clam shrimps filled the pools.",
+    "status": "documented",
+    "why": "Their shells lie in the rock in huge numbers.",
+    "refs": [
+     "pint2026"
+    ],
+    "together": "same-site",
+    "cast": "Clam shrimps"
+   },
+   {
+    "id": "insects",
+    "says": "Insects with wings.",
+    "status": "documented",
+    "why": "Wings were found here, one of them inside a burrow. Which insects they belonged to is not something we could read.",
+    "refs": [
+     "marchetti2026bur",
+     "calabkova2023"
+    ],
+    "together": "same-site",
+    "cast": "Winged insects"
+   },
+   {
+    "id": "many-legs",
+    "says": "Crawlers with many legs.",
+    "status": "documented",
+    "why": "Fossils of the millipede and centipede group were found in the same beds as the skeletons.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "together": "same-site",
+    "cast": "Millipede relatives"
+   },
+   {
+    "id": "small-traces",
+    "says": "Something small visited the wettest footprints.",
+    "status": "inferred",
+    "why": "Little spiral marks often lie in the deepest part of a print. A small animal with jointed legs probably made them, where the last water stood.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "plant-eaters-many",
+    "says": "Plant-eaters far outnumbered hunters.",
+    "status": "documented",
+    "why": "About ten to one, going by the skeletons found. No fish are known from here.",
+    "refs": [
+     "sumida2025",
+     "berman2023"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "growing-up",
+    "says": "Small prints and large prints.",
+    "status": "inferred",
+    "why": "Feet of many sizes walked here, and young ones of some animals were found. That the young stayed close to a parent is a guess.",
+    "refs": [
+     "calabkova2023",
+     "berman2020",
+     "klembara2007"
+    ],
+    "together": "same-site"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "From one flood to the next, told as if it were a single day.",
+    "status": "imagined",
+    "why": "The floods, the footprints and the cracks are real. The hour, the order and what each animal does are ours. The real thing took days, weeks or months.",
+    "refs": [
+     "calabkova2023"
+    ],
+    "picture": "a wide red valley floor after a flood, low sun, a line of fresh footprints leading to a striped bank"
+   },
+   {
+    "id": "together-here",
+    "says": "Every animal here comes from this one quarry.",
+    "status": "documented",
+    "why": "The skeletons come almost all from two layers of red mud, half a metre apart. Most footprints lie a little lower. So they shared a valley, but maybe not a day.",
+    "refs": [
+     "berman2004dim",
+     "calabkova2023",
+     "rebillard2026"
+    ],
+    "together": "same-site"
+   },
+   {
+    "id": "kept",
+    "says": "New mud covered the prints, and kept them.",
+    "status": "documented",
+    "why": "That is how footprints last. The next layer filled them and set hard.",
+    "refs": [
+     "calabkova2023"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "found",
+    "says": "In 1887, footprints were noticed in the quarry stone.",
+    "status": "documented",
+    "why": "A teacher from Gotha, Wilhelm Pabst, spent years studying them. He sent slabs to museums around the world.",
+    "refs": [
+     "calabkova2023"
+    ]
+   },
+   {
+    "id": "found-bones",
+    "says": "In 1974, the first skeleton turned up.",
+    "status": "documented",
+    "why": "It was a Diadectes, almost whole. Nearly 90 years after the footprints, here was an animal that could have made some of them.",
+    "refs": [
+     "calabkova2023",
+     "voigt2007"
+    ]
+   },
+   {
+    "id": "found-burrow",
+    "says": "In 2026, a Diadectes was described from inside a burrow.",
+    "status": "documented",
+    "why": "At least 130 of its bones were still there.",
+    "refs": [
+     "marchetti2026bur"
+    ]
+   }
+  ]
+ }
+}

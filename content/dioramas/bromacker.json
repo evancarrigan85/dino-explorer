@@ -1,0 +1,691 @@
+{
+ "id": "bromacker",
+ "site": "bromacker",
+ "name": "The valley that kept its footprints",
+ "where": "Thuringia, Germany",
+ "when": "about 294 million years ago",
+ "t": 294,
+ "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/bromacker.md. The other fields are explained in kemkem.json: metres, x east and y north, from the middle of the soft red floor. In `acts` the air is given from 0 to 1, as elsewhere (sun, wind, cloud, rain, mist, dust, flood), with three more for this scene, which earth leads: wet (how soft the mud is, so how deep a foot sinks), cracks (how far the mud has split) and pool (how full the pool is). In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops. Every foot that comes down between 0 and 196 seconds leaves a print that stays until the flood covers it.",
+ "caption": "A sketch drawn in code from the bones and footprints found in one quarry. The floods and the prints are real. The day is imagined.",
+ "land": "country",
+ "world_m": {
+  "w": 240,
+  "h": 240
+ },
+ "open": {
+  "x": 1,
+  "y": 1.5,
+  "across_m": 14,
+  "wide_m": 8
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "east",
+  "shadow": 0.8
+ },
+ "never": [
+  "grass",
+  "flower",
+  "dinosaur",
+  "bird",
+  "fish",
+  "palm",
+  "volcano",
+  "person",
+  "fur"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together-here",
+  "rules": [
+   "every foot leaves its own print, and the print stays until the flood covers it",
+   "feet sink deep at the start and hardly at all by the afternoon",
+   "nobody walks on the water’s side of the bank once the rain has begun; they are all up on the bank before the flood comes",
+   "the young stay within two body lengths of a grown one",
+   "the sail-backed hunters rest at the pool; the others drink at its far side and keep an eye on them",
+   "nobody is caught in this round; Eudibamus runs because it can",
+   "the burrow is empty when the flood comes"
+  ]
+ },
+ "card": {
+  "x": 1,
+  "y": 1.5,
+  "wide_m": 8
+ },
+ "acts_s": 240,
+ "acts": [
+  {
+   "at": 0,
+   "say": "The flood has gone. It left the valley floor smooth, red and soft.",
+   "from": "soft-mud",
+   "sun": 0.2,
+   "wind": 0.05,
+   "cloud": 0.15,
+   "mist": 0.35,
+   "dust": 0,
+   "flood": 0,
+   "wet": 1,
+   "cracks": 0,
+   "pool": 1
+  },
+  {
+   "at": 26,
+   "say": "The first feet. Each one leaves its shape.",
+   "from": "prints",
+   "sun": 0.35,
+   "wind": 0.05,
+   "cloud": 0.05,
+   "mist": 0.1,
+   "dust": 0,
+   "flood": 0,
+   "wet": 0.9,
+   "cracks": 0,
+   "pool": 0.95
+  },
+  {
+   "at": 56,
+   "say": "Scientists have matched trails like these to the feet of real skeletons.",
+   "from": "matched",
+   "sun": 0.55,
+   "wind": 0.1,
+   "cloud": 0.05,
+   "mist": 0,
+   "dust": 0,
+   "flood": 0,
+   "wet": 0.7,
+   "cracks": 0.05,
+   "pool": 0.8
+  },
+  {
+   "at": 86,
+   "say": "The pool shrinks. Hunters with sails lie down in it, side by side.",
+   "from": "pool-gathering",
+   "sun": 0.8,
+   "wind": 0.15,
+   "cloud": 0,
+   "mist": 0,
+   "dust": 0.1,
+   "flood": 0,
+   "wet": 0.45,
+   "cracks": 0.25,
+   "pool": 0.55
+  },
+  {
+   "at": 114,
+   "say": "The mud dries, and cracks. Some of the big ones rest underground.",
+   "from": "burrows",
+   "sun": 1,
+   "wind": 0.2,
+   "cloud": 0,
+   "mist": 0,
+   "dust": 0.25,
+   "flood": 0,
+   "wet": 0.2,
+   "cracks": 0.7,
+   "pool": 0.35
+  },
+  {
+   "at": 142,
+   "say": "Eudibamus is in a hurry. Two legs will do.",
+   "from": "eudibamus",
+   "sun": 0.7,
+   "wind": 0.45,
+   "cloud": 0.1,
+   "mist": 0,
+   "dust": 0.5,
+   "flood": 0,
+   "wet": 0.1,
+   "cracks": 0.9,
+   "pool": 0.25
+  },
+  {
+   "at": 166,
+   "say": "Low sun. Now every footprint shows.",
+   "from": "light",
+   "sun": 0.12,
+   "wind": 0.15,
+   "cloud": 0.35,
+   "mist": 0,
+   "dust": 0.2,
+   "flood": 0,
+   "wet": 0.05,
+   "cracks": 1,
+   "pool": 0.2
+  },
+  {
+   "at": 192,
+   "say": "Rain in the hills. A thin sheet of red water slides over the valley floor.",
+   "from": "sheet-floods",
+   "sun": 0.08,
+   "wind": 0.5,
+   "cloud": 0.95,
+   "rain": 0.6,
+   "mist": 0.1,
+   "dust": 0,
+   "flood": 1,
+   "wet": 1,
+   "cracks": 0.5,
+   "pool": 1
+  },
+  {
+   "at": 214,
+   "say": "It leaves new mud on top. The footprints are still there, underneath.",
+   "from": "kept",
+   "sun": 0.05,
+   "wind": 0.1,
+   "cloud": 0.6,
+   "rain": 0.1,
+   "mist": 0.3,
+   "dust": 0,
+   "flood": 0.35,
+   "wet": 1,
+   "cracks": 0,
+   "pool": 1
+  },
+  {
+   "at": 227,
+   "say": "In 1887, somebody saw footprints in the quarry stone.",
+   "when": "1887",
+   "from": "found",
+   "sun": 0.15,
+   "wind": 0.05,
+   "cloud": 0.3,
+   "mist": 0.4,
+   "dust": 0,
+   "flood": 0,
+   "wet": 1,
+   "cracks": 0,
+   "pool": 1
+  }
+ ],
+ "ground": [
+  {
+   "id": "sky",
+   "from": "the-sky",
+   "says": "A clear sky, with a storm waiting over the hills. Skies leave no fossils, so this one is a guess.",
+   "look": "pale blue, then slate in the east"
+  },
+  {
+   "id": "hills",
+   "from": "far-hills",
+   "says": "Red hills to the east. The floods come from there.",
+   "look": "rounded, rust near and blue far; a few dark trees on them, whose kind is a guess",
+   "tall_m": 300,
+   "far_m": 3000,
+   "bearing_deg": 80
+  },
+  {
+   "id": "striped-bank",
+   "from": "striped-bank",
+   "says": "The Striped Bank. Each stripe is an old flood.",
+   "look": "a low red cliff in bands of brick, rose and cream, cut by the stream; it rises from the south and ends in a blunt nose with a ledge",
+   "landmark": true,
+   "tall_m": 3.2,
+   "centreline": [
+    [
+     14,
+     -6
+    ],
+    [
+     11.5,
+     1
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     6,
+     13.5
+    ]
+   ]
+  },
+  {
+   "id": "old-prints",
+   "from": "under-the-ledge",
+   "says": "Footprints on the roof of the ledge. They were old before anyone here was born.",
+   "look": "small raised feet, upside down, lit from below when the floor is wet",
+   "secret": true,
+   "at": [
+    [
+     7.2,
+     12
+    ]
+   ],
+   "tall_m": 0.9
+  },
+  {
+   "id": "mud-floor",
+   "from": "soft-mud",
+   "says": "Soft red mud. It takes the shape of any foot.",
+   "look": "flat and shining at first, dull and pale later",
+   "surface": "mud",
+   "outline": [
+    [
+     -16,
+     -9
+    ],
+    [
+     -5,
+     -11
+    ],
+    [
+     6,
+     -9
+    ],
+    [
+     10.5,
+     -1
+    ],
+    [
+     8.6,
+     6.5
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     -7,
+     12
+    ],
+    [
+     -15,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "cracks",
+   "from": "mud-cracks",
+   "says": "Cracks. The mud shrinks as it dries, and splits.",
+   "look": "many-sided plates as wide as a hand, first at the high edge, last by the pool",
+   "surface": "cracks",
+   "outline": [
+    [
+     -15,
+     -8
+    ],
+    [
+     -5,
+     -10
+    ],
+    [
+     5,
+     -8
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     -8,
+     10
+    ],
+    [
+     -14,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "pool",
+   "from": "pools",
+   "says": "A pool, left by the flood. Each ring is an old edge of the water.",
+   "look": "milky red, 8 metres across at dawn and 4 by evening, with rings round it",
+   "outline": [
+    [
+     -8.4,
+     1.2
+    ],
+    [
+     -6.6,
+     -1.6
+    ],
+    [
+     -3.4,
+     -1.8
+    ],
+    [
+     -1.2,
+     0.6
+    ],
+    [
+     -1.8,
+     3.6
+    ],
+    [
+     -4.8,
+     5
+    ],
+    [
+     -7.6,
+     3.8
+    ]
+   ]
+  },
+  {
+   "id": "stream-bed",
+   "from": "channels",
+   "says": "A stream bed. It is dry between the floods.",
+   "look": "shallow, rippled sand and small stones, running aslant from the front of the picture to the foot of the bank",
+   "swale": true,
+   "centreline": [
+    [
+     -3,
+     -40
+    ],
+    [
+     1,
+     -22
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     9.5,
+     -3
+    ],
+    [
+     8.6,
+     7
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     -2,
+     40
+    ]
+   ],
+   "width_m": [
+    5,
+    4,
+    3.4,
+    2.6,
+    2.6,
+    3.4,
+    5
+   ]
+  },
+  {
+   "id": "burrow",
+   "from": "burrows",
+   "says": "A ramp goes down into the dark. Who dug it is not known.",
+   "look": "a low, wide mouth in the higher ground, scratched at the sides, with a ramp to an oval room",
+   "at": [
+    [
+     13.2,
+     3.4
+    ]
+   ],
+   "crown_m": 0.6
+  },
+  {
+   "id": "plants",
+   "from": "dry-plants",
+   "says": "Tough plants. Sand has piled up round their feet.",
+   "look": "low grey-green bushes in groups of three and five, each on its own mound, with bare ground between",
+   "tall_m": 0.5,
+   "crown_m": 0.9,
+   "at": [
+    [
+     -12,
+     8
+    ],
+    [
+     -13.2,
+     9.1
+    ],
+    [
+     -11.1,
+     9.6
+    ],
+    [
+     -10,
+     -10
+    ],
+    [
+     -11.4,
+     -10.8
+    ],
+    [
+     15,
+     -3
+    ],
+    [
+     16.4,
+     -1.8
+    ],
+    [
+     15.8,
+     -4.4
+    ],
+    [
+     17.6,
+     -3
+    ],
+    [
+     16.8,
+     7
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3.4,
+     17.2
+    ],
+    [
+     0.8,
+     17.6
+    ]
+   ]
+  },
+  {
+   "id": "stump",
+   "from": "old-stump",
+   "says": "An old stump. Small things live in its cracks.",
+   "look": "waist-high to a grown-up, grey and split, sand heaped on one side",
+   "at": [
+    [
+     -11,
+     -3.5
+    ]
+   ],
+   "tall_m": 0.8,
+   "crown_m": 0.5
+  },
+  {
+   "id": "small-marks",
+   "from": "small-traces",
+   "says": "Tiny spirals in the wettest footprints. Something small came for the water.",
+   "look": "curls as wide as a coin, in the heels of the deepest prints",
+   "at": [
+    [
+     -0.6,
+     -1.2
+    ],
+    [
+     0.4,
+     1.9
+    ]
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "name": "Diadectes",
+   "len_m": 1.0,
+   "zone": "bank",
+   "home": [
+    4.5,
+    -2.5
+   ],
+   "says": "A barrel on four sturdy legs. It ate tough plants, and one was found inside a burrow.",
+   "from": "diadectes",
+   "n": 6,
+   "young": 2
+  },
+  {
+   "name": "Orobates",
+   "len_m": 0.85,
+   "zone": "bank",
+   "home": [
+    1,
+    5.5
+   ],
+   "says": "Slimmer than Diadectes. Scientists built a robot to find out how it walked.",
+   "from": "orobates",
+   "n": 7,
+   "young": 1
+  },
+  {
+   "name": "Martensius",
+   "len_m": 0.9,
+   "zone": "bank",
+   "home": [
+    -10.5,
+    8
+   ],
+   "says": "A small head, a round body and huge claws. Its young had teeth for insects.",
+   "from": "martensius",
+   "n": 4,
+   "young": 1
+  },
+  {
+   "name": "Dimetrodon",
+   "len_m": 1.1,
+   "zone": "bank",
+   "home": [
+    -4.6,
+    -1.2
+   ],
+   "says": "The smallest kind of Dimetrodon. It is not a dinosaur. It is a closer cousin of yours than of any lizard.",
+   "from": "dimetrodon",
+   "n": 3,
+   "young": 1
+  },
+  {
+   "name": "Tambacarnifex",
+   "len_m": 0.9,
+   "zone": "bank",
+   "home": [
+    12.5,
+    10.5
+   ],
+   "says": "A slim hunter with hooked claws. Very little of it has been found.",
+   "from": "tambacarnifex",
+   "n": 1
+  },
+  {
+   "name": "Eudibamus",
+   "len_m": 0.26,
+   "zone": "bank",
+   "home": [
+    -2,
+    -6.5
+   ],
+   "says": "A little shorter than a school ruler. When it was in a hurry it ran on its two back legs.",
+   "from": "eudibamus",
+   "n": 3
+  },
+  {
+   "name": "Seymouria",
+   "len_m": 0.6,
+   "zone": "bank",
+   "home": [
+    -8.6,
+    5.6
+   ],
+   "says": "A wide, flat head and short, strong legs. Two were found side by side.",
+   "from": "seymouria",
+   "n": 2
+  },
+  {
+   "name": "Thuringothyris",
+   "len_m": 0.2,
+   "zone": "bank",
+   "home": [
+    9.2,
+    9
+   ],
+   "says": "Small and quick, and shaped like a lizard. A hunter ate one, and we have its bones.",
+   "from": "thuringothyris",
+   "n": 4
+  },
+  {
+   "name": "Bromerpeton",
+   "len_m": 0.15,
+   "zone": "bank",
+   "home": [
+    -10.2,
+    -4
+   ],
+   "says": "A tiny digger with a skull as long as the top of your thumb.",
+   "from": "bromerpeton",
+   "n": 2
+  },
+  {
+   "name": "Rotaryus",
+   "len_m": 0.25,
+   "zone": "edge",
+   "home": [
+    -1.4,
+    3.2
+   ],
+   "says": "A big-headed cousin of frogs and salamanders. It had strong legs and lived mostly on land.",
+   "from": "rotaryus",
+   "n": 1
+  },
+  {
+   "name": "Clam shrimps",
+   "len_m": 0.005,
+   "zone": "water",
+   "home": [
+    -4.8,
+    1.6
+   ],
+   "says": "Tiny swimmers, each folded between two shells. They had to grow up before the pool dried.",
+   "from": "clam-shrimps",
+   "n": 60
+  },
+  {
+   "name": "Winged insects",
+   "len_m": 0.05,
+   "zone": "air",
+   "home": [
+    -3,
+    2.5
+   ],
+   "says": "We know them by their wings. One wing was found inside a burrow.",
+   "from": "insects",
+   "n": 6,
+   "len_is": "wingspan"
+  },
+  {
+   "name": "Millipede relatives",
+   "len_m": 0.05,
+   "zone": "bank",
+   "home": [
+    -11.2,
+    -3.1
+   ],
+   "says": "Many legs, and no hurry. They hide where it is damp.",
+   "from": "many-legs",
+   "n": 4
+  }
+ ]
+}

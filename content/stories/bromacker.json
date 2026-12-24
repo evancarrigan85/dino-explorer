@@ -1,0 +1,293 @@
+{
+ "site": "bromacker",
+ "about": "The Bromacker as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 296,
+ "to": 293.7,
+ "short": "The Bromacker",
+ "lead": [
+  {
+   "name": "Diadectes",
+   "did": "Rested in a burrow",
+   "status": "inferred",
+   "refs": [
+    "marchetti2026bur"
+   ],
+   "why": "One was found at the bottom of a sloping burrow, with at least 130 of its bones. The way it lay suggests that it used the burrow in life. Somebody else may have dug it."
+  },
+  {
+   "name": "Orobates",
+   "did": "Left us its walk",
+   "status": "inferred",
+   "refs": [
+    "nyakatura2019",
+    "voigt2007"
+   ],
+   "why": "Its skeleton and matching footprints were used to build a robot that walks as it probably did. A newer find shows that some of those prints could be from Diadectes."
+  },
+  {
+   "name": "Dimetrodon",
+   "did": "Lay down by the pool with others",
+   "status": "inferred",
+   "refs": [
+    "marchetti2025"
+   ],
+   "why": "Body prints of several sizes lie close together in the mud, scales and all. They come from its family, and it is the only one of that family found here."
+  },
+  {
+   "name": "Eudibamus",
+   "did": "Ran on two legs",
+   "status": "inferred",
+   "refs": [
+    "berman2000",
+    "berman2021"
+   ],
+   "why": "Long back legs, a long tail and toes made for pushing off show how it ran. Nobody has found its trail."
+  },
+  {
+   "name": "Martensius",
+   "did": "Changed its food as it grew up",
+   "status": "inferred",
+   "refs": [
+    "berman2020"
+   ],
+   "why": "The young one had teeth that suit insects. The grown one’s teeth suit plants as well."
+  }
+ ],
+ "web": {
+  "title": "The Bromacker valley",
+  "where": "Germany, about 294 million years ago",
+  "note": "Plants at the bottom, many plant-eaters, and very few hunters: a land food chain, much like those of today, and one of the oldest known. No fish are known here. One hunter’s meal was found, a lump of bones from three kinds of animal. Which hunter it was is not certain. Everything else is worked out from teeth, size and relatives.",
+  "refs": [
+   "rebillard2026",
+   "berman2023",
+   "sumida2025",
+   "berman2020",
+   "ponstein2024",
+   "berman2014",
+   "macdougall2024"
+  ],
+  "nodes": {
+   "pla": [
+    "Tough low plants",
+    "🌿",
+    0
+   ],
+   "scr": [
+    "Dead plants and green slime",
+    "🍂",
+    0
+   ],
+   "cla": [
+    "Clam shrimps",
+    "🦐",
+    1
+   ],
+   "mil": [
+    "Millipede relatives",
+    "🐛",
+    1
+   ],
+   "ins": [
+    "Winged insects",
+    "🪰",
+    1
+   ],
+   "dia": [
+    "Diadectes",
+    "🦎",
+    1
+   ],
+   "oro": [
+    "Orobates",
+    "🦎",
+    1
+   ],
+   "mar": [
+    "Martensius",
+    "🦎",
+    1
+   ],
+   "eud": [
+    "Eudibamus",
+    "🦎",
+    1
+   ],
+   "thu": [
+    "Thuringothyris",
+    "🦎",
+    2
+   ],
+   "bro": [
+    "Bromerpeton",
+    "🦎",
+    2
+   ],
+   "rot": [
+    "Rotaryus",
+    "🐸",
+    2
+   ],
+   "sey": [
+    "Seymouria",
+    "🦎",
+    2
+   ],
+   "dim": [
+    "Dimetrodon",
+    "🦎",
+    3
+   ],
+   "tam": [
+    "Tambacarnifex",
+    "🦎",
+    3
+   ]
+  },
+  "links": [
+   [
+    "pla",
+    "dia",
+    "likely",
+    "Its front teeth nipped, and its back teeth crushed."
+   ],
+   [
+    "pla",
+    "oro",
+    "likely",
+    "It could chew, though not such tough food as Diadectes."
+   ],
+   [
+    "pla",
+    "mar",
+    "likely",
+    "The grown ones’ teeth and small heads suit plants. They may have eaten other things too."
+   ],
+   [
+    "pla",
+    "eud",
+    "likely",
+    "Its teeth suggest plants."
+   ],
+   [
+    "scr",
+    "cla",
+    "likely",
+    "Worked out from living clam shrimps."
+   ],
+   [
+    "scr",
+    "mil",
+    "likely",
+    "Worked out from living millipedes."
+   ],
+   [
+    "scr",
+    "ins",
+    "likely",
+    "A guess: which insects these were is not something we could read."
+   ],
+   [
+    "ins",
+    "mar",
+    "likely",
+    "The teeth of a young one suit insects."
+   ],
+   [
+    "ins",
+    "thu",
+    "likely",
+    "Worked out from its size and small sharp teeth."
+   ],
+   [
+    "ins",
+    "rot",
+    "likely",
+    "Worked out from its relatives."
+   ],
+   [
+    "mil",
+    "bro",
+    "likely",
+    "It was tiny and dug in the ground, where such things live."
+   ],
+   [
+    "mil",
+    "sey",
+    "likely",
+    "Worked out from its size. No meal of it was found here."
+   ],
+   [
+    "cla",
+    "rot",
+    "likely",
+    "A guess: easy food when a pool shrinks."
+   ],
+   [
+    "thu",
+    "dim",
+    "likely",
+    "Its bones are in the lump that a hunter brought up. The hunter was Dimetrodon or Tambacarnifex."
+   ],
+   [
+    "thu",
+    "tam",
+    "likely",
+    "Its bones are in the lump that a hunter brought up. The hunter was Dimetrodon or Tambacarnifex."
+   ],
+   [
+    "eud",
+    "dim",
+    "likely",
+    "Its bones are in the same lump."
+   ],
+   [
+    "eud",
+    "tam",
+    "likely",
+    "Its bones are in the same lump."
+   ],
+   [
+    "dia",
+    "dim",
+    "likely",
+    "A bone in the lump comes from its family. A young one, perhaps, or a young Orobates."
+   ],
+   [
+    "oro",
+    "tam",
+    "likely",
+    "A bone in the lump comes from its family. A young one, perhaps, or a young Diadectes."
+   ],
+   [
+    "sey",
+    "dim",
+    "likely",
+    "Worked out from size."
+   ]
+  ],
+  "unknown": "Nobody knows which hunter brought up the lump of bones. No link is given for who ate Bromerpeton."
+ },
+ "say": "In Germany, 294 million years ago, a flood slid across a red valley and left the ground smooth and soft. The animals crossed it, and every foot left a mark. The mud dried hard. The next flood covered it. So we know some of these animals twice: by their bones, and by their footprints.",
+ "rests": [
+  "soft-mud",
+  "prints",
+  "matched",
+  "mud-cracks",
+  "kept"
+ ],
+ "tie": {
+  "say": "Find a puddle that has dried up. Look for the cracks, and for the footprints of whoever crossed it.",
+  "how": "A slab from here shows the same thing. Animals crossed the soft mud at three different times. Then it dried, and the cracks cut across their prints. A puddle near you does this in a few days.",
+  "status": "documented",
+  "refs": [
+   "calabkova2023"
+  ]
+ },
+ "heads": {
+  "land": "On the valley floor"
+ },
+ "ground": {
+  "from": "layers",
+  "say": "This ground is old floods, one on top of another. There are footprints between the layers."
+ }
+}

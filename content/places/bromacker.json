@@ -1,0 +1,232 @@
+{
+ "id": "bromacker",
+ "name": "The Bromacker",
+ "where": "Thuringia, Germany",
+ "at": [
+  50.81,
+  10.62
+ ],
+ "t": 294,
+ "from": 296,
+ "to": 293.7,
+ "when": "about 294 million years ago",
+ "blurb": "Floods left a red valley floor smooth and soft. The animals that crossed it left their footprints, and some left their bones as well.",
+ "setting": "A small valley among hills, far from the sea. Rain sent sheets of water across its floor. Then the mud dried, cracked, and waited for the next flood.",
+ "rock": "Red sandstone and mudstone, about 10 metres thick where the fossils are. It was laid down one flood at a time.",
+ "plants": "Tough plants in clumps, with bare ground between. The rock keeps the marks of roots, and one stump. Which plants they were is not settled.",
+ "know": "Six kinds of footprint are known here. The commonest have been matched to the feet of Orobates and Diadectes, whose skeletons lie in the same quarry.",
+ "debate": "Who made the commonest footprints? In 2007 the answer was Orobates. In 2026 a new skeleton showed that Diadectes had feet that fit as well. Who dug the big burrows is not known either.",
+ "cast": [
+  {
+   "name": "Diadectes",
+   "zone": "bank",
+   "lives_why": "Many skeletons were found, so it was common. How many walked together is a guess.",
+   "len": 1.0,
+   "sz": {
+    "k": "about",
+    "a": 1.0
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://www.museumfuernaturkunde.berlin/en/museum/services/press/press-release/default-c4c1c75ea1cf221c42b42f47f40f930b/",
+    "text": "the museum that studied the one in the burrow says about a metre"
+   },
+   "note": "a barrel-shaped plant-eater; one was found inside a burrow",
+   "outline": "Orobates"
+  },
+  {
+   "name": "Orobates",
+   "zone": "bank",
+   "lives_why": "It is one of the commonest animals here. The number is a guess.",
+   "len": 0.85,
+   "sz": {
+    "k": "about",
+    "a": 0.85
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "nyakatura2015",
+    "text": "a digital model of the best skeleton is 85 cm long, nose to tail"
+   },
+   "note": "a slimmer plant-eater, whose walk was rebuilt with a robot",
+   "outline": "Orobates"
+  },
+  {
+   "name": "Martensius",
+   "zone": "bank",
+   "lives_why": "Four skeletons were found, from young to grown. That they kept together is a guess.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "berman2020",
+    "text": "the skull and back of a grown one come to about half a metre; the length of the tail is a guess"
+   },
+   "note": "a plant-eater with a small head and huge claws, from the same great branch as mammals",
+   "outline": "Casea"
+  },
+  {
+   "name": "Dimetrodon",
+   "zone": "bank",
+   "lives_why": "Body prints of several sizes lie close together here. The number is a guess.",
+   "len": 1.1,
+   "sz": {
+    "k": "about",
+    "a": 1.1
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "canoville2026",
+    "text": "about 55 cm from nose to hips; the length of the tail is a guess"
+   },
+   "note": "the smallest kind of Dimetrodon, with a sail on its back",
+   "outline": "Dimetrodon"
+  },
+  {
+   "name": "Tambacarnifex",
+   "zone": "bank",
+   "lives_why": "Very little of it was found, so one is drawn.",
+   "len": 0.9,
+   "sz": {
+    "k": "about",
+    "a": 0.9
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://carnegiemnh.org/tambacarnifex-unguifalcatus-the-tambach-executioner/",
+    "text": "the museum that studied it says about 35 inches, or 90 cm"
+   },
+   "note": "a slim hunter with hooked claws, shaped a little like a monitor lizard",
+   "outline": "Varanops"
+  },
+  {
+   "name": "Eudibamus",
+   "zone": "bank",
+   "lives_why": "Two were found here. Three together is a guess.",
+   "len": 0.26,
+   "sz": {
+    "k": "about",
+    "a": 0.26
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "berman2000",
+    "text": "the first skeleton is about 26 cm long, and more than half of that is tail"
+   },
+   "note": "a small reptile that could run on two legs"
+  },
+  {
+   "name": "Seymouria",
+   "zone": "bank",
+   "lives_why": "Two were found side by side, so two are drawn.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "berman2000sey",
+    "text": "about 60 cm for a grown one, tail and all"
+   },
+   "note": "a sturdy animal with a wide, flat head",
+   "outline": "Seymouria"
+  },
+  {
+   "name": "Thuringothyris",
+   "zone": "bank",
+   "lives_why": "Several were found here. The number is a guess.",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "popular",
+    "url": "https://en.wikipedia.org/wiki/Thuringothyris",
+    "text": "popular sources say about 20 cm; no length was found in a paper we could read"
+   },
+   "note": "a small reptile, shaped like a lizard"
+  },
+  {
+   "name": "Bromerpeton",
+   "zone": "bank",
+   "lives_why": "Only one was found. Two is a guess.",
+   "len": 0.15,
+   "sz": {
+    "k": "upto",
+    "a": 0.15
+   },
+   "basis": {
+    "k": "museum",
+    "url": "https://museumfuernaturkunde.berlin/en/press/press-releases/a-new-small-burrowing-tetrapod-bromacker-locality",
+    "text": "its skull is 2 cm long; the scientist who named it is reported as saying under 15 cm in all"
+   },
+   "note": "a tiny digger with strong arms"
+  },
+  {
+   "name": "Rotaryus",
+   "zone": "edge",
+   "lives_why": "One was found, so one is drawn. That it kept near the pool is a guess.",
+   "len": 0.25,
+   "sz": {
+    "k": "about",
+    "a": 0.25
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "its skull is a little under 5 cm long; the rest is worked out from the shape of its relatives"
+   },
+   "note": "a big-headed relative of frogs and salamanders that lived mostly on land"
+  },
+  {
+   "name": "Clam shrimps",
+   "zone": "water",
+   "lives_why": "They lie in the rock in huge numbers.",
+   "len": 0.005,
+   "sz": {
+    "k": "about",
+    "a": 0.005
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size was found in a paper we could read, so they are drawn as big as small living ones"
+   },
+   "note": "tiny swimmers, each between two shells"
+  },
+  {
+   "name": "Winged insects",
+   "zone": "air",
+   "lives_why": "A few is a guess.",
+   "len": 0.05,
+   "sz": {
+    "k": "about",
+    "a": 0.05,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size was found in a paper we could read; this is a guess"
+   },
+   "note": "insects whose wings were found here; their kind is not named"
+  },
+  {
+   "name": "Millipede relatives",
+   "zone": "bank",
+   "lives_why": "Four is a guess.",
+   "len": 0.05,
+   "sz": {
+    "k": "about",
+    "a": 0.05
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size was found in a paper we could read, so they are drawn as long as a common living millipede"
+   },
+   "note": "many-legged crawlers"
+  }
+ ]
+}
