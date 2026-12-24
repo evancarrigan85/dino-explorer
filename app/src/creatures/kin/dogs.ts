@@ -11,7 +11,7 @@ const ST = 44, DE = 80;
 export const DOG_BODIES: Record<string, Body> = {
   // 29 cm at the shoulder and 29 from chest to rump: a square. The ribs go down to the elbow, the waist is tucked, the neck is long and arched and held high, the head a narrow wedge
   stuart: { id: 'stuart', make: 'dog', face: 'dog', high: true, trot: [0.03, 0.2], prance: 1, step: 7.0 / ST,
-    spine: cm(ST, [[-6.2, 38.8, 0.32, 0.32, 0.3], [-8.0, 35.0, 0.5, 0.5, 0.46], [-7.2, 31.0, 0.72, 0.72, 0.66], [-4.6, 27.6, 1.15, 1.15, 1.05], [0, 23.6, 4.2, 4.2, 3.4], [5, 24.5, 3.7, 4.3, 2.95], [10, 24.1, 4.4, 6.6, 3.7], [14.4, 23.2, 5.6, 8.2, 4.0], [17.6, 23.2, 5.8, 7.6, 3.6], [20.3, 28.8, 3.9, 4.0, 2.7], [21.7, 33.4, 2.95, 2.95, 2.25], [22.5, 37.4, 2.55, 2.55, 2.1]]), hip: 4, neck: 8,
+    spine: cm(ST, [[-12.6, 37.0, 0.22, 0.22, 0.2], [-11.4, 33.4, 0.42, 0.42, 0.4], [-8.7, 30.2, 0.66, 0.66, 0.6], [-4.9, 27.4, 1.15, 1.15, 1.05], [0, 23.6, 4.2, 4.2, 3.4], [5, 24.5, 3.7, 4.3, 2.95], [10, 24.1, 4.4, 6.6, 3.7], [14.4, 23.2, 5.6, 8.2, 4.0], [17.6, 23.2, 5.8, 7.6, 3.6], [20.3, 28.8, 3.9, 4.0, 2.7], [21.7, 33.4, 2.95, 2.95, 2.25], [22.5, 37.4, 2.55, 2.55, 2.1]]), hip: 4, neck: 8,
     K: 11.8 / ST, pitch: 0.2, box: 2.4, hinge: [0.09, -0.13], lip: 0.47,
     skull: [[-0.09, 0.1, -0.2, 0.15], [0.03, 0.2, -0.2, 0.21], [0.17, 0.236, -0.17, 0.23], [0.31, 0.226, -0.14, 0.212], [0.43, 0.186, -0.115, 0.172], [0.53, 0.138, -0.11, 0.138], [0.7, 0.118, -0.108, 0.116], [0.86, 0.106, -0.106, 0.104], [0.96, 0.084, -0.1, 0.092], [1.0, 0.02, -0.08, 0.062]],
     jaw: [[-0.02, -0.12, -0.28, 0.14], [0.14, -0.13, -0.31, 0.16], [0.32, -0.12, -0.27, 0.136], [0.55, -0.1, -0.228, 0.106], [0.78, -0.09, -0.206, 0.088], [0.91, -0.085, -0.182, 0.07]],
@@ -30,7 +30,7 @@ export const DOG_BODIES: Record<string, Body> = {
 };
 const DOG: Partial<Sheet> = { plan: 'quad', head: 'dog', skull: 0.27, body: 0.45, girth: 0.12, neck: 0.24, neckR: 0.07, neckUp: 1.1, tail: 0.12, leg: 0.026, paw: 0.045, bow: 0, mood: 'cheeky' };
 export const DOGS: Sheet[] = [
-  { ...DOG, id: 'stuart', len: ST / 100, hip: 0.52, shoulder: 0.52, ears: 0.3, coat: 'fuzz', fur: 0.0032, sheen: 0.32, tone: '#93401f', belly: '#a5552c', mark: '#35160f', face: '#97462a', eye: '#3a2012', pattern: 'saddle' } as Sheet,
+  { ...DOG, id: 'stuart', len: ST / 100, hip: 0.52, shoulder: 0.52, ears: 0.3, coat: 'fuzz', fur: 0.0032, sheen: 0.32, tone: '#9a4720', belly: '#b9692f', mark: '#3a1810', face: '#a2502a', eye: '#3a2012', pattern: 'saddle' } as Sheet,
   { ...DOG, id: 'declan', len: DE / 100, hip: 0.475, shoulder: 0.475, ears: 0.2, coat: 'fuzz', fur: 0.0125, tone: '#c4672a', belly: '#fbf4e8', mark: '#a9521f', face: '#c4672a', eye: '#6e4522', pattern: 'plain', noseC: '#8a5247',
     // where the orange lies on the white: middle and reach, centimetres, his right side + ; the head's own (over the ears and the eyes, a blaze between) is worked out from the skull
     pied: ([[3, 46, 3.2, 10.5], [-1, 41, -5, 8.5], [18, 43, -7.5, 9], [26, 47, 5.5, 6.5], [-9.5, 46.5, 0, 6.2]] as number[][]).map(p => p.map(v => v / DE)) as [number, number, number, number][] } as Sheet,
