@@ -7,7 +7,8 @@ export const bed = (x: number) => { const q = ((x % 1280) + 1920) % 1280 - 640; 
 export const land: Country = { ...F, packs: { soil: 'litter', green: 'green' }, soil: ['#4a3f2e', '#7a6a4a'], river: -1.1, wide: 12, bed, hill: 18, peak: 70, rough: 0.45, side: 0, wood: 0.85, cover: 0.66, wind: 0.5, moss: 0.7,
   // the meadow lies a little lower in the middle and holds the rain. Where the river swings away on the left it has cut into a terrace, and its old beds stand bare in the bank, higher than two of the animals; across the water, inside the bend, lies a bar of clean sand
   step: 0.01, shape: (x, z, h) => { const q = ((x % 1280) + 1920) % 1280 - 640, m = Math.exp(-(((q + 4) / 30) ** 2) - ((z + 1) / 13) ** 2), y = h * (1 - 0.7 * m) - 0.35 * m + 0.9 * sm(16, 34, Math.abs(z + 2)) * (z > 0 ? 1 : 0), far = bed(x) - z, k = sm(-20, -34, q + 3 * Math.sin(z * 0.3)) * (1 - sm(-150, -210, q)); return y + k * 6.5 * sm(9.5, 13.5, far + 1.2 * Math.sin(q * 0.5) + 0.7 * Math.sin(q * 1.3)) - 0.6 * (1 - k) * sm(9, 14, far) * (1 - sm(22, 34, far)); },
-  bare: [[-13, 1, 3.2, 0], [-7, -2.5, 2.6, 0], [-1, -4.5, 2.6, 0], [5, -6, 2.8, 0], [11, -8.5, 4, 0], [2, -36, 10, 1], [15, -36, 11, 1], [28, -39, 9, 1], [-9, -40, 9, 1], [19, 6.5, 5, 0], [9, 7.5, 2.5, 0]],
+  bare: [[-13, 1, 3.2, 0], [-7, -2.5, 2.6, 0], [-1, -4.5, 2.6, 0], [5, -6, 2.8, 0], [11, -8.5, 4, 0], [2, -36, 10, 1], [15, -36, 11, 1], [28, -39, 9, 1], [-9, -40, 9, 1], [19, 6.5, 5, 0], [9, 7.5, 2.5, 0],
+    [3, 24.5, 1.5, 0], [-32.5, 0.3, 1.5, 0], [-4.5, 37.5, 2.4, 0], [56.5, -6.5, 1.5, 0]],   // (the last four: where the finds lie, index.ts)
   open: [[0, 0, 17], [-22, -4, 14], [24, -3, 15], [6, -17, 15], [-8, 14, 17], [12, 16, 16], [34, 6, 12], [-36, 4, 12], [-12, -33, 9], [-14, -44, 10], [14, -42, 12], [34, -40, 9], [-24, -24, 9], [34, 25, 8]],
   plants: [
     { kind: 'snag', per: 0, from: 0, to: 0, h: [15, 22], col: '#4a6444', alt: '#6f7a44', spots: [[46, -44, 21, 0.6], [44, -13, 17, 2.1]] },

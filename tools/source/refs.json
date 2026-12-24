@@ -22387,5 +22387,22 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"manning2008": {
+"doi": "10.2110/palo.2008.p08-030r",
+"title": "A Probable Tyrannosaurid Track from the Hell Creek Formation (Upper Cretaceous), Montana, United States",
+"journal": "PALAIOS",
+"year": 2008,
+"authors": [
+"Manning",
+"Ott",
+"Falkingham"
+],
+"type": "journal-article",
+"targets": [
+"n:hellcreek"
+],
+"first": "",
+"title_expected": "A Probable Tyrannosaurid Track from the Hell Creek Formation (Upper Cretaceous), Montana, United States"
 }
 }

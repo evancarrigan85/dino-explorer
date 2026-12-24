@@ -455,6 +455,7 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
     const from = (what, id) => { if (!dec[id]) { say(what + ' rests on no decision of the brief (“' + id + '”)'); return null; } used.add(id); return id; };
     for (const g of D.ground) from('the ground part ' + g.id, g.from);
     for (const a of D.acts || []) from('the land’s act “' + a.say + '”', a.from);
+    for (const id of D.finds || []) from('a thing to be found', id);   // (what lies about in a place you stand in: app/src/engine/finds.ts)
     from('the light', D.light.from); from('what the animals do', D.behaviour.from); from('the animals being together', D.behaviour.together);
     if (dec[D.light.from] && dec[D.light.from].status !== 'imagined' && !D.light.sun_from) say('the light has no direction');
     const LIFE = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'life.json'), 'utf8'));   // (an animal under its fuller name, “Mosasaurus beaugei”, has the card of its kind)

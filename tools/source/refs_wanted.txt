@@ -1322,3 +1322,4 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+manning2008 | Manning | 2008 | A Probable Tyrannosaurid Track from the Hell Creek Formation (Upper Cretaceous), Montana, United States | n:hellcreek

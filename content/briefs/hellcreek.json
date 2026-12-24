@@ -347,10 +347,28 @@
     ]
    },
    {
-    "id": "tail-2013",
-    "says": "In 2013 a Tyrannosaurus tooth was described in a duck-bill’s healed tail: proof that it bit living animals.",
+    "id": "leaf-2002",
+    "says": "In 2002 Conrad Labandeira, Kirk Johnson and Peter Wilf reported on 13,441 fossil plants from North Dakota, from before the asteroid and after it. They could tell 51 kinds of insect damage apart: holes, bites and tunnels.",
     "status": "documented",
-    "why": "Bone only heals in an animal that is alive.",
+    "why": "Most of the insects that ate only one kind of plant are gone after the asteroid. Nobody has to find the insect: the leaf remembers it.",
+    "refs": [
+     "labandeira2002"
+    ]
+   },
+   {
+    "id": "print-2008",
+    "says": "In 2008 Phillip Manning, Christopher Ott and Peter Falkingham described one big three-toed footprint from these rocks, in Montana. It was the first from a big meat eater to be reported from here.",
+    "status": "documented",
+    "why": "It could have been made by Tyrannosaurus rex, or by another big meat eater. A footprint does not come with a name.",
+    "refs": [
+     "manning2008"
+    ]
+   },
+   {
+    "id": "tail-2013",
+    "says": "In 2013 Robert DePalma’s team described a Tyrannosaurus tooth stuck fast in a duck-bill’s tail, in South Dakota. The tail had healed round it: the duck-bill got away.",
+    "status": "documented",
+    "why": "Bone only heals in an animal that is alive. So a Tyrannosaurus bit living animals, and did not only eat the dead.",
     "refs": [
      "depalma2013"
     ]
@@ -362,6 +380,15 @@
     "why": "The bits match plant scraps in the sand around it, and are smaller than known duck-bill gut contents.",
     "refs": [
      "uhl2020"
+    ]
+   },
+   {
+    "id": "gar-2022",
+    "says": "In 2022 Chase Brownstein and Tyler Lyson described a whole gar, longer than most ten-year-olds are tall, from rock just 18 centimetres above the layer the asteroid left.",
+    "status": "documented",
+    "why": "It swam here within a few thousand years of the disaster, so its river was already full of life again. Gars still live in North America today, in the same hard scales.",
+    "refs": [
+     "brownstein2022"
     ]
    },
    {
