@@ -1,8 +1,8 @@
 // How sharp a land one stands in is painted, on whatever device this is (docs/SMOOTH.md: “softer before slower”). It begins small, so that the first picture is there at once and nobody waits for a sharpness their device cannot
-// carry; it grows a step whenever a few pictures in a row have come in good time, which on a phone with room to spare takes about a second; and where a step was too much it goes back one and stays there.
+// carry; it grows a step whenever a few pictures in a row have come in good time, which on a phone with room to spare takes about a second in all; and where a step was too much it goes back one and stays there.
 // It is judged by nothing but the time between pictures: nothing here ever asks the graphics chip.
 import { sharp } from './pace';
-const STEPS = [0.62, 0.8, 1, 1.25, 1.5], KEY = 'before-us-land'; let at = 1, top = STEPS.length - 1, last = 0, good = 0, bad = 0, seen = 0;
+const STEPS = [0.62, 0.8, 1, 1.25, 1.5], KEY = 'before-us-land'; let at = 0, top = STEPS.length - 1, last = 0, good = 0, bad = 0, seen = 0;
 try { const q = sessionStorage.getItem(KEY); if (q != null) at = top = Math.max(0, Math.min(top, +q || 0)); } catch { /* found out again */ }
 /** so many pixels to a point of the page, while it moves */
 export const grain = (dpr: number) => Math.min(dpr, STEPS[at], 1.5 * Math.max(0.5, sharp()));

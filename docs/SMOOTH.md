@@ -31,3 +31,11 @@ Why. One frame of Hell Creek from above: 665 shapes filled, 404 lines stroked, 1
 7. **Softer before slower, slower before jerky.** The pacer lowers sharpness by steps, then the rate. A picture on a phone never needs more than two pixels to a point, and a moving land no more than 1.5.
 8. **Let go.** Leaving a screen frees its canvases, textures and workers; phones close pages that keep too much.
 9. **It must look the same.** Compare a picture from before and after, at the same moment. What a reader would miss is not cut; what nobody would notice, is.
+
+## The land one stands in and the family pages (24 Dec 2026)
+- **A page opens with files, and comes alive behind them.** `public/meet/<id>.webp` is the first moment of each animal's visit, `<id>-small.webp` each of the small ones in the rows, `<id>-bust-small.webp` those of “More families”. They are painted by the app itself (`node app/scripts/meet.cjs`, after a build, when a body, a coat or a land has changed). `data-still` says the kept one is showing, `data-drawn` that the living one is.
+- **A row rests.** A small one has a clock of its own, that goes only for a few seconds after it is touched. Until then the second graphics canvas is not even begun.
+- **A shader is made ready the first time it paints, all of it.** On a chip-less machine that was twelve seconds of the first thirteen. So the body's painter is three (`turn` in `creatures/body/paint.ts`): its shape alone, for the sun's map; the body; and hair, begun only where there is hair to paint. Every look at a picture stands once in the text, inside a loop, not ten times.
+- **Lit at the corners.** Leaves and blades take their light and their air at their corners (`PLANT_V`), not in every pixel.
+- **The sky is kept** in two pictures of 460 or so on a side and turned slowly from one to the next; each is painted a strip a frame, never whole.
+- **It begins small** (`engine/ease.ts`): 0.62 of a pixel to a point, and a step sharper for every seven pictures that came in time. At the lowest step the land also leaves out the far small plants, the hair, and the second size of each surface.
