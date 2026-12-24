@@ -27,8 +27,7 @@ export const companyOf = (w: Party) => list(coming(w).map(k => isDog(k) ? k === 
 export const pretend = (w: Party) => w.dog ? (w.kids.length > 1 ? 'The children' : 'The child') + ' and the dog who walk along are make-believe, and are here' : w.kids.length > 1 ? 'The children who walk along are make-believe, and are here' : 'The child who walks along is make-believe, and is here';
 
 // ── how they are drawn ──
-// (a dog's own sheet, or until there is one a wolf stands in, at the dog's height)
-const dogSheet = (d: DogId): Sheet => castSheet(d) || castSheet('c-steppe-wolf')!;
+const dogSheet = (d: DogId): Sheet => castSheet(d)!;
 const sheetFor = (w: Party, k: Who, wet = false): Sheet => isDog(k) ? dogSheet(k) : kidSheet(k, w.looks[k], wet);
 /** the same walker in the same colours: a sheet's id says only what shape it is (look.ts), so a shirt changed must not bring back the head in the old one */
 const same = (who: Who, s: Sheet) => [who, s.id, s.tone, s.mark, s.hide].join();
@@ -51,7 +50,7 @@ export function LineUp({ ppm, wet, own }: { ppm: number; wet: boolean; own: numb
   const one = (key: string, s: Sheet, len: number, b: string, small: string, kept?: string) => { const k = len / s.len, r = room(s, ppm * k); return <li key={key} data-walker={key} className="fam-me" style={{ width: Math.max(48, b.length * 7.3 + 12, small.length * 6.2 + 10, r.w + 8) }}><span className="fam-stand" style={{ width: r.w * 1.3 + 12 }}><Creature id={kept || s.id} sheet={s} ppm={ppm * k} fps={15} rest /></span><b>{b}</b><small>{small}</small></li>; };
   return <>{own && one('you', castSheet(wet ? 'kid-swims' : 'kid')!, own, 'You', own.toFixed(1) + ' m')}
     {w.kids.map(k => { const tall = TALL[k]; return one(k, sheetFor(w, k, wet && k !== 'little') /* (the little one does not swim: docs/PARTY.md) */, tall, w.looks[k].name || SHORT[k], tall.toFixed(1) + ' m', usualLook(w, k) ? 'walker-' + k + (wet && k !== 'little' ? '-wet' : '') : 'own-' + k); })}
-    {w.dog && (() => { const s = sheetFor(w, w.dog), b = BODIES[s.id], up = DOG_TALL[w.dog]; return one(w.dog, s, castSheet(w.dog) ? s.len : up / (b?.hind.at[1] ?? 0.5), SHORT[w.dog], up.toFixed(2) + ' m high'); })()}</>; }
+    {w.dog && (() => { const s = sheetFor(w, w.dog), up = DOG_TALL[w.dog]; return one(w.dog, s, s.len, SHORT[w.dog], up.toFixed(2) + ' m high'); })()}</>; }
 
 // ── the words for what can be chosen (look.ts has the colours, in this order) ──
 const SKIN_WORDS = ['Very light', 'Light', 'Light brown', 'Brown', 'Dark brown', 'Very dark brown'], HAIR_WORDS = ['Black', 'Dark brown', 'Brown', 'Light brown', 'Blond', 'Red'], SHIRT_WORDS = ['Red', 'Teal', 'Yellow', 'Blue', 'Purple', 'Green'], STYLE_WORDS: Record<string, string> = { short: 'Short', curls: 'Curls', bob: 'Bob', ponytail: 'Ponytail', braids: 'Braids', long: 'Long' };
