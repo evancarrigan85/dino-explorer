@@ -1,0 +1,33 @@
+# Smooth
+
+Evan, 24 Dec 2026: “Needs to run smoothly in browser it's so slow and [chugging].” This outranks every new feature. A beautiful picture that stutters is not beautiful.
+
+## What was measured that day (a phone-sized page, a processor slowed four times, which is about a middling phone; nothing else running)
+| | the page's work before the first picture | the work in each frame after it | longest stop |
+|---|---|---|---|
+| a scene seen from above | 13 to 27 s | 290 to 1550 ms, some of it this machine's lack of a graphics chip | 7.3 s |
+| the globe | 7 s | small when still; 3.4 s stops as it settles | 3.4 s |
+| a family | 10 s | 16 ms | 5 s |
+
+Why. One frame of Hell Creek from above: 665 shapes filled, 404 lines stroked, 150 pictures copied, the bodies copied off the graphics chip twice, and `readPixels`, which makes the page stand and wait for the chip. Hardly any of those shapes had moved since the frame before. Up to 27 door pictures, unseen or barely seen, were being painted too. Everything the app can show arrives as one 3.2 MB script. Shaders are waited for one by one.
+
+## The budget (app/scripts/smooth.mjs, alone on the machine, `--slow 4`)
+| | first picture | the page's own work before it | own work a frame | stops after the first picture |
+|---|---|---|---|---|
+| scene from above | 3 s | 2 s | 10 ms | none over 100 ms |
+| a place stood in | 4 s, its sky at once | 2.5 s | 10 ms | none over 100 ms |
+| a family | 3 s | 2 s | 8 ms | none over 100 ms |
+| the globe | 3 s | 2 s | 10 ms while turning, 0 when still | none over 100 ms |
+
+“Own work” is JavaScript; painting that a real graphics chip would do does not count, but it is kept small by counting calls (app/scripts/smooth-count.cjs): in a frame with a still camera at most 60 canvas 2D calls, one picture copied from a WebGL canvas, and never a `readPixels`, `getImageData`, `getError`, `finish` or a status asked of a shader that is not known to be ready.
+
+## The rules
+1. **Paint only what changed.** What does not move is painted once and kept (a sprite, a layer a little larger than the screen, a texture). A camera that slides moves the kept layer; it is made again in spare moments, not in the frame.
+2. **One clock** (`engine/pace.ts`). No other `requestAnimationFrame` loop runs. One main picture at a time; side pictures take turns and hold still while a scene is open. Thirty steady beats sixty uneven.
+3. **Never wait for the graphics chip.** Nothing is read back while things move. How fast it goes is judged by the time between frames.
+4. **Nothing long on the page's own thread.** Over 8 ms of work goes to a worker, or is cut up with `later` and `breathe`. Building a land, sculpting a body and laying out a scene are long.
+5. **Shaders are asked for early and looked at late**: compile all, link all, then ask `COMPLETION_STATUS_KHR` (KHR_parallel_shader_compile) each frame; no LINK_STATUS before it says yes, no info logs unless linking failed.
+6. **Bring only what this page needs.** Each screen is its own piece of script; the first screen's own is under 400 KB before compression. Pictures decode off the thread (`createImageBitmap`, `img.decode`).
+7. **Softer before slower, slower before jerky.** The pacer lowers sharpness by steps, then the rate. A picture on a phone never needs more than two pixels to a point, and a moving land no more than 1.5.
+8. **Let go.** Leaving a screen frees its canvases, textures and workers; phones close pages that keep too much.
+9. **It must look the same.** Compare a picture from before and after, at the same moment. What a reader would miss is not cut; what nobody would notice, is.

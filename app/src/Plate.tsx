@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Checked } from './Checked';
 import { when, type PaintedEvent } from './EventsView';
 import { authorList } from './cite';
+import { cardOf } from './pictures';
 
 const reduce = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOLD = 6200, OPEN = 1500;           // ms on each beat; ms for the plate to rise and its light to come up
@@ -101,7 +102,7 @@ export function Plate({ e, onClose }: { e: PaintedEvent; onClose: () => void }) 
           onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDoubleClick={dbl}>
           <div className={'plate-move' + (stage < 0 ? ' dark' : '') + (!beats.length && !still && !free && !pano ? ' drift' : '')} data-x={view.x.toFixed(3)} data-z={view.z}
             style={{ width: iw / view.z || '100%', height: ih / view.z || '100%', transform: `translate(${left}px, ${top}px) scale(${view.z})`, ['--z' as string]: view.z }}>
-            <img src={e.f} alt={'A painting of ' + e.title} draggable={false} />
+            <img src={e.f} alt={'A painting of ' + e.title} draggable={false} decoding="async" style={{ backgroundImage: `url(${cardOf(e.f)})`, backgroundSize: '100% 100%' }} />
             {done && beats.map((x, i) => <button key={i} className="plate-mark" style={{ left: x.x * 100 + '%', top: x.y * 100 + '%' }}
               onClick={() => { setPaused(false); go(i); }} aria-label={`${i + 1}: ${x.label}`}>{i + 1}</button>)}
             {done && key.map((k, i) => (showKey || hl === i) && <button key={'k' + i} className={'plate-key-dot' + (hl === i ? ' on' : '')} style={{ left: k.x * 100 + '%', top: k.y * 100 + '%' }}
