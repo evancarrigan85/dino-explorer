@@ -21,7 +21,10 @@ export const mix = (a: number, b: number, u: number) => a + (b - a) * u, smooth 
 /** the moment: the clock; how much it is walking and where in its stride; how near a run; and what it is about, each 0 to 1 */
 export interface Now { t: number; fallen?: number; side?: 1 | -1; seed?: number; go?: number; phase?: number; run?: number; bend?: number; feed?: number; high?: boolean; drink?: number; alert?: number; look?: number; lie?: number; brace?: number; gape?: number; call?: number; shake?: number; hurt?: number; nose?: number; still?: boolean; dead?: number;
   strike?: number; toss?: number; hit?: number; lag?: number; flick?: number; reach?: number; feet?: number[]; busy?: number; what?: string;
-  bow?: number; nod?: number; lid?: number; lift?: number[]; hop?: number; skip?: number; stoop?: number; swim?: number; tip?: number; hands?: { k: number; R?: V3; L?: V3 };   // (busy, what: a person's hands at work, and at which; strike: how far through a lunging bite; toss: through a butt of the horns; hit: through being struck; look: the head aside, + to its left; bend, lag: how far its neck leads into a turn and its tail still points the way it came from, radians, + in a turn to its right, for one that has no mover; lift: how far each foot is off the ground)
+  bow?: number; nod?: number; lid?: number; lift?: number[]; hop?: number; skip?: number; stoop?: number; swim?: number; tip?: number; hands?: Hands;   // (busy, what: a person's hands at work, and at which; strike: how far through a lunging bite; toss: through a butt of the horns; hit: through being struck; look: the head aside, + to its left; bend, lag: how far its neck leads into a turn and its tail still points the way it came from, radians, + in a turn to its right, for one that has no mover; lift: how far each foot is off the ground)
+  /** a person's whole body, for the children who walk along (creatures/party.ts), each 0 to 1: down on flat feet with the knees wide; sat on the ground, `legs` straight out in front; up on their toes; off the ground in
+   *  somebody's arms (`borne`), and `astride` their hip; arms held a little out, feet wide apart. cant: the whole trunk leaning over to its own right, radians, the hips going the other way */
+  squat?: number; sit?: number; legs?: number; toes?: number; borne?: number; astride?: number; wide?: number; cant?: number;
   /** the small moves of a gesture (engine/types.ts), on top of whatever else it is doing: turn, tip, lean, tail and paw are + to its own right; raise, flag and puff up or out, crouch and nod down, reach and ear forwards */
   moves?: Pose;
   /** the same moves so many seconds ago: a gesture goes through a body from the eyes to the tail, each part a little later than the last. (Its mover remembers them, if nobody gives this) */
@@ -31,6 +34,8 @@ export interface Now { t: number; fallen?: number; side?: 1 | -1; seed?: number;
   /** which way it faces over the ground, so that it knows a wind in its face from one behind it (its mover says) */
   facing?: number;
   heft?: Heft }
+/** where a person's hands go, in their own frame (shares of their height), and how nearly (k; kR, kL: each by itself). exact: the middle of the palm comes to that very place, not only near it; pR, pL: which way the fingers point there */
+export interface Hands { k: number; kR?: number; kL?: number; R?: V3; L?: V3; pR?: V3; pL?: V3; exact?: boolean }
 /** what its weight is doing, as its mover worked it out. Radians, and shares of its hips' height; + is to its right, up, or forwards.
  *  k: how slowly something its size does anything (engine/spring.ts). push: the body held back behind its feet (below 0: it gathers itself) or carried on past them (above). rush: gaining speed, or losing it.
  *  bank: leaning into a turn. neck: how far the chest, the neck, the head and the eyes have turned from the way its hips face. nod: the neck thrown on by a stop. tail, rise: how far each part of its tail, from the
