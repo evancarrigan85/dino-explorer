@@ -24,7 +24,7 @@ interface Place { x: number; y: number; z: number; h: number }
 /** the skin in front of a child who stands at `p`, at the height `y`, and how far they must shift to reach it */
 const grasp = (V: V3[], p: Place, L: number, y: number, may: (i: number) => boolean) => { const S = [p.x + Math.cos(p.h) * 0.36 * L, y, p.z + Math.sin(p.h) * 0.36 * L]; let best = 1e9, at = 0; for (let i = 0; i < V.length; i++) { const v = V[i], d = Math.hypot(v[0] - S[0], (v[1] - S[1]) * 1.3, v[2] - S[2]); if (d < best && may(i)) { best = d; at = i; } } const m = (q: number) => cl(q, -0.5 * L, 0.5 * L); return { i: at, dx: m(V[at][0] - S[0]), dz: m(V[at][2] - S[2]) }; };
 /** how they meet, worked out once for each animal and each child */
-interface Plan { station: Place; face: Place; side: Place; nose: number; flank: number; bow: number; nod: number; low: number; lowSide: number; both: boolean; zs: 1 | -1; round: number; big: number; person: boolean; kneel: number; wet: boolean; snake: boolean; eye: number; n: number; noseAt: V3; flankAt: V3; seen: [number, number, number] }
+interface Plan { station: Place; face: Place; side: Place; nose: number; flank: number; bow: number; nod: number; low: number; lowSide: number; both: boolean; zs: 1 | -1; round: number; big: number; person: boolean; kneel: number; wet: boolean; snake: boolean; soft: number; eye: number; n: number; noseAt: V3; flankAt: V3; seen: [number, number, number] }
 export interface Told { at: Place; go: number; N: Now; meet: number; way: 'face' | 'side'; touch: number }
 
 export class Friend {
@@ -39,7 +39,7 @@ export class Friend {
   get speed() { return pace(this.s); }
   ready(): boolean { if (this.plan) return true; if (!BODIES[this.body.id]) swimOf(this.body); const k = roughOf(this.body.id); if (!k) return false; this.plan = this.think(k, 0); this.p = { ...this.plan.station }; return true; }
   /** what the animal does about it: it lowers its head to the child, or looks round at them */
-  extra(u: number, n: number, t = 0, dist = 0, go = 0): Extra { const P = this.plan; if (!P) return {}; const way = this.way(n), k = sm(0.8, 3.2, u) * (1 - sm(OFF - 5.2, OFF - 3, u)), nuz = this.still ? 0 : sm(4.6, 5.4, u) * (1 - sm(6.4, 7, u)) * Math.sin((u - 4.6) * 2.1) * 0.8 - 2.2 * this.nudge(u), swing = this.still ? 1 : k;
+  extra(u: number, n: number, t = 0, dist = 0, go = 0): Extra { const P = this.plan; if (!P) return {}; const way = this.way(n), k = sm(0.8, 3.2, u) * (1 - sm(OFF - 5.2, OFF - 3, u)), nuz = this.still ? 0 : sm(4.6, 5.4, u) * (1 - sm(6.4, 7, u)) * Math.sin((u - 4.6) * 2.1) * 0.8 * P.soft - 2.2 * this.nudge(u) * P.soft, swing = this.still ? 1 : k;
     if (P.person) return { lie: P.kneel * k, hands: { k: sm(2.6, 3.6, u) * (1 - sm(OFF - 5.6, OFF - 4.8, u)), R: this.palm() }, nod: 0.05 * k };
     if (P.wet) return way === 'face' ? { climb: 0.05 * k + 0.03 * nuz } : { lean: P.zs * -0.12 * swing };
     if (P.snake) return { line: crawl(this.body.girth!, dist, this.still ? 0.8 : (1 - go) * (way === 'side' ? 0.35 : 0.8 + 0.12 * Math.sin(t * 0.7) * (1 - k)), way === 'side' ? -0.7 * P.zs * swing : 0.04 * nuz) };
@@ -49,7 +49,7 @@ export class Friend {
   private nudge(u: number) { if (this.still) return 0; const b = (a: number) => sm(a, a + 0.28, u) * (1 - sm(a + 0.4, a + 0.95, u)); return b(7.1) + 0.8 * b(8.2); }
   private wag(u: number) { const a = (u - 6) / 1.7; return !this.still && a > 0 && a < 1 ? a : 0; }
   /** a person's palm goes to the child's, half way between them */
-  private palm(): V3 { const P = this.plan!, len = this.s.len; return [(P.face.x - this.L * 0.37) / len, P.face.y / len + this.L * 0.8 / len, 0.02]; }
+  private palm(): V3 { const P = this.plan!, len = this.s.len; return [(P.face.x - this.L * 0.37) / len, P.face.y / len + this.L * (P.kneel ? 0.63 : 0.8) / len, 0.02]; }
   private think(k: Skin, stop: number): Plan { const { s, body, L } = this, b = BODIES[body.id], sw = b ? null : swimOf(body)!, len = s.len, person = !!b?.person, snake = body.plan === 'coils', wet = !b && !snake, n = k.pos.length / 3, stuff = (i: number) => Math.round(k.info[i * 4 + 2]), names = b ? bonesOf(b) : swimBones(sw!), hb = names.indexOf('head'), way = (stop + 1) * this.each * this.speed / len;
     const held = (e: Extra): V3[] => { const M = poseOf(body, this.at({ ...(snake ? { line: crawl(body.girth!, way, 0.8, 0) } : {}), ...e, still: true }, way, 0, 0)); return Array.from({ length: n }, (_, i) => on(k, M, i, len)); };
     // the place on its nose that a hand goes to
@@ -62,6 +62,8 @@ export class Friend {
     if (b && !person && V[nose][1] > L * 1.12) { let best = 1e9; for (let i = 0; i < n; i++) if (headed(i) && soft(i) && stuff(i) !== 2) { const d = Math.abs(V[i][1] - L * 0.72) - V[i][0] * 0.4; if (d < best) { best = d; nose = i; } } }
     // (a long snout is touched at its tip, wherever the nostrils are)
     { let tip = nose; for (let i = 0; i < n; i++) if (b && !person && trunk < 0 && headed(i) && soft(i) && stuff(i) !== 2 && V[i][0] > V[tip][0]) tip = i; if (V[tip][0] - V[nose][0] > L * 0.2) nose = tip; }
+    // (its push is a hand's breadth or so, however long its neck)
+    let gentle = 1; if (b && !person) { const q = held({ bow: bow * 0.89, nod: nod - 0.11 })[nose]; gentle = Math.min(1, 0.15 / Math.max(0.01, Math.hypot(q[0] - V[nose][0], q[1] - V[nose][1]))); }
     const at = V[nose], big = Math.max(...V.map(v => v[1])), front = Math.max(...V.filter(v => Math.abs(v[2] - at[2]) < 0.3 && v[1] > (wet ? -9 : L * 0.25) && v[1] < (wet ? 9 : L * 1.05)).map(v => v[0]), at[0]), drop = 0.8 - 0.3 * cl((L * 0.66 - at[1]) / (L * 0.34)) - at[1] / L, reach = L * Math.sqrt(Math.max(0.05, 0.36 ** 2 - (wet ? 0 : drop * drop + 0.017)));
     const low = wet || person ? 0 : cl((L * 0.66 - at[1]) / (L * 0.34)), kneel = person ? s.len > L * 1.12 ? 1 : 0 : 0, blocked = front - at[0] > L * 0.3 && !wet;
     // face to face; where horns or tusks are in the way, beside the nose instead
@@ -77,7 +79,7 @@ export class Friend {
     // (where its eye is as it meets them: the picture keeps that in it)
     let eye = at[0]; for (let i = 0; i < n; i++) if ((stuff(i) === 1 || stuff(i) === 22) && V[i][2] * 1 >= 0) { eye = V[i][0]; break; }
     const both = !person && !blocked && big > L * 0.9;
-    return { station, face, side, nose, flank, bow, nod, low, lowSide, both, zs, round: front + L * 0.45, big, person, kneel, wet, snake, eye, n: stop, noseAt: at, flankAt: hold, seen: [Math.min(station.x, 0) - L * 0.3, station.x + L * 0.34, L * 1.02] }; }
+    return { station, face, side, nose, flank, bow, nod, low, lowSide, both, zs, round: front + L * 0.45, big, person, kneel, wet, snake, soft: gentle, eye, n: stop, noseAt: at, flankAt: hold, seen: [Math.min(station.x, 0) - L * 0.3, station.x + L * 0.34, L * 1.02] }; }
   /** the child's way along: steer for the place, at the pace that takes, and turn to face what they came for */
   private step(t: number, dt: number) { const { go, walked, u, n } = this.time(t), way = this.way(n), L = this.L, k0 = this.plan!.snake && this.plan!.n !== n ? roughOf(this.body.id) : null; if (k0) this.plan = this.think(k0, n); const meet = u > -0.4 && u < OFF - 4.2, P = this.plan!, goal = !meet ? P.station : way === 'face' ? P.face : P.side, p = this.p, va = this.speed * go, dist = walked * this.speed, drift = !meet && !P.wet ? 0.16 * L * Math.sin(t * 0.5) : 0;
     const sw = meet && u > 1 && (P.wet || P.snake) ? this.sway : [0, 0, 0]; let gx = goal.x + drift + sw[0], gz = goal.z + sw[2]; const ahead = way === 'face' && Math.abs(P.face.x - P.station.x) > 0.1 && !P.person;
