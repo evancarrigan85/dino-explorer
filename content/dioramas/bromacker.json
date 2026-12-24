@@ -99,7 +99,7 @@
   },
   {
    "at": 86,
-   "say": "The pool shrinks. Hunters with sails lie down in it, side by side.",
+   "say": "The pool shrinks. Body prints suggest that hunters with sails lay down together in water like this.",
    "from": "pool-gathering",
    "sun": 0.8,
    "wind": 0.15,
@@ -244,7 +244,7 @@
   {
    "id": "old-prints",
    "from": "under-the-ledge",
-   "says": "Footprints on the roof of the ledge. They were old before anyone here was born.",
+   "says": "Old footprints on the roof of the ledge. Real ones look like this on the quarry slabs. That any could be seen back then is a guess.",
    "look": "small raised feet, upside down, lit from below when the floor is wet",
    "secret": true,
    "at": [
@@ -598,7 +598,7 @@
     -2,
     -6.5
    ],
-   "says": "A little shorter than a school ruler. When it was in a hurry it ran on its two back legs.",
+   "says": "The first one found was a little shorter than a school ruler, and still young. It could probably run on its two back legs.",
    "from": "eudibamus",
    "n": 3
   },
@@ -622,7 +622,7 @@
     9.2,
     9
    ],
-   "says": "Small and quick, and shaped like a lizard. A hunter ate one, and we have its bones.",
+   "says": "Small and quick, and shaped like a lizard. A hunter ate one, and we have a piece of its jaw.",
    "from": "thuringothyris",
    "n": 4
   },

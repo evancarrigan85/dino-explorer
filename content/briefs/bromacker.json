@@ -19,7 +19,7 @@
     "id": "age",
     "says": "About 294 million years ago.",
     "status": "documented",
-    "why": "A thin layer of volcanic ash lies just above the fossils, and its crystals can be dated. Older books say about 290 million years. The new date was published in 2026.",
+    "why": "A layer of volcanic ash, only a few millimetres thick, lies in the rock above the fossils, and its crystals can be dated. Older books say about 290 million years. The new date was published in 2026.",
     "refs": [
      "marchetti2026age"
     ]
@@ -28,7 +28,7 @@
     "id": "upland",
     "says": "A small valley among hills, far from the sea.",
     "status": "documented",
-    "why": "The rocks filled a small, sunken basin with higher ground around it. The hills stood a few hundred metres above it. Whether its streams ever found a way out is still argued over.",
+    "why": "The rocks filled a small, sunken basin with higher ground around it. Some of those hills were what was left of old volcanoes, long gone cold. How high they stood is not something we could read. Whether the streams ever found a way out is still argued over.",
     "refs": [
      "eberth2000",
      "stubenrauch2026b",
@@ -105,9 +105,10 @@
     "id": "cool-uplands",
     "says": "It was not a hot desert.",
     "status": "inferred",
-    "why": "One study worked out the average for the year from the chemistry of the red rock: about 11 to 15 °C. That is as mild as northern Italy today. We have only read this second-hand.",
+    "why": "One study of the rings left by drying pools gives about 11 to 15 °C. That is surprisingly cool for a place in the tropics. Other scientists who work here call it warm and dry, so this is not settled. We have only read summaries of both.",
     "refs": [
-     "scholze2021"
+     "pint2023",
+     "marchetti2025"
     ],
     "look": "bright sun, long clean shadows"
    },
@@ -136,8 +137,8 @@
    {
     "id": "under-the-ledge",
     "says": "Under the ledge hang footprints that were old already.",
-    "status": "inferred",
-    "why": "New sand filled the prints and set hard. That is why the prints on the quarry slabs stand out like casts, on the underside. One slab holds prints from at least three different times. That any could be seen back then is a guess.",
+    "status": "imagined",
+    "why": "The ledge is ours, so its footprints are too. Real ones look like this on the quarry slabs. New sand filled the prints and set hard, so they stand out like casts on the underside. One slab holds prints from at least three different times. That any could be seen back then is a guess.",
     "refs": [
      "calabkova2023"
     ],
@@ -147,9 +148,10 @@
     "id": "dry-plants",
     "says": "A few tough plants, in clumps.",
     "status": "inferred",
-    "why": "The rock keeps the marks of roots, and little mounds of sand that gathered round plants. Which plants stood where is a guess.",
+    "why": "The rock keeps the marks of roots, and mounds that built up round plants. They point to dry country. Another study thinks that the weather suited a damp forest, so how green the valley was is not settled. We have only read summaries of both. Which plants stood where is a guess.",
     "refs": [
-     "marchetti2026age"
+     "marchetti2026age",
+     "pint2023"
     ],
     "look": "low grey-green bushes with small leaves, each on its own mound, and wide bare gaps"
    },
@@ -157,7 +159,7 @@
     "id": "old-stump",
     "says": "An old grey tree stump.",
     "status": "inferred",
-    "why": "One fossil stump was found, probably of a woody plant that made seeds. We have only read of it second-hand.",
+    "why": "One fossil stump was found, probably of a woody plant that made seeds. We have only read a summary of the study.",
     "refs": [
      "marchetti2026age"
     ],
@@ -206,7 +208,7 @@
     "id": "matched",
     "says": "Some footprints have been matched to the animals that made them.",
     "status": "inferred",
-    "why": "In 2007 scientists fitted the two commonest kinds of trail to the foot bones of Orobates and Diadectes. A skeleton published in 2026 shows that Diadectes could have made both.",
+    "why": "In 2007 scientists fitted the two commonest kinds of trail to the foot bones of Orobates and Diadectes. A skeleton published in 2026 has mixed that up. The feet of Diadectes also fit the kind that was given to Orobates, and they do not seem to fit the smaller tracks that were given to Diadectes.",
     "refs": [
      "voigt2007",
      "marchetti2026bur"
@@ -238,9 +240,9 @@
    },
    {
     "id": "orobates",
-    "says": "Orobates, whose walk has been worked out.",
+    "says": "Orobates, a slimmer plant-eater than Diadectes.",
     "status": "documented",
-    "why": "A whole skeleton, footprints that fit it, computer models and a walking robot all help. They say that it stood fairly high on its legs and wasted little effort.",
+    "why": "A whole skeleton was found here. Scientists used it, with footprints, computer models and a walking robot, to work out how it may have walked. They suggest that it stood fairly high on its legs and wasted little effort.",
     "refs": [
      "nyakatura2019",
      "nyakatura2015"
@@ -275,7 +277,7 @@
     "id": "pool-gathering",
     "says": "Sail-backed hunters lay down together by the pools.",
     "status": "inferred",
-    "why": "Whole body shapes are pressed into the mud, with the skin’s scales, beside swimming marks. They are of different sizes, close together. Dimetrodon is the likeliest animal to have made them.",
+    "why": "Whole body shapes are pressed into the mud, with the skin’s scales, beside swimming marks. They are of different sizes, close together. The scientists think that the animals rested and cooled down in shallow pools. Dimetrodon is the likeliest animal to have made them.",
     "refs": [
      "marchetti2025"
     ],
@@ -296,7 +298,7 @@
     "id": "pellet",
     "says": "One hunter brought up what it could not digest.",
     "status": "documented",
-    "why": "A lump of 41 small bones was found. They come from Eudibamus, Thuringothyris and a young or small relative of Diadectes. The hunter was probably Dimetrodon or Tambacarnifex.",
+    "why": "A lump of 41 small bones was found. Some come from Eudibamus, one is a jaw bone of Thuringothyris, and one comes from a relative of Diadectes. A few could not be named. The hunter was probably Dimetrodon or Tambacarnifex.",
     "refs": [
      "rebillard2026"
     ],
@@ -306,7 +308,7 @@
     "id": "eudibamus",
     "says": "Eudibamus could run on two legs.",
     "status": "inferred",
-    "why": "Its back legs are much longer than its front ones, and it stood on its toes. It is the oldest reptile we know that was built to run like this.",
+    "why": "Its back legs are much longer than its front ones, and it stood on its toes. It is the oldest reptile we know that was built to run like this. Two were found. The first one was still young, and the second is larger.",
     "refs": [
      "berman2000",
      "berman2021"
@@ -330,7 +332,7 @@
     "id": "thuringothyris",
     "says": "Thuringothyris, small and shaped like a lizard.",
     "status": "documented",
-    "why": "Several skeletons were found here. Its bones were also in the lump that a hunter brought up.",
+    "why": "Several skeletons were found here. One of its jaw bones was also in the lump that a hunter brought up.",
     "refs": [
      "muller2006",
      "rebillard2026"
@@ -409,10 +411,10 @@
     "id": "plant-eaters-many",
     "says": "Plant-eaters far outnumbered hunters.",
     "status": "documented",
-    "why": "About ten to one, going by the skeletons found. No fish are known from here.",
+    "why": "Going by the skeletons found, there were many more plant-eaters than hunters. No fish are known from here.",
     "refs": [
-     "sumida2025",
-     "berman2023"
+     "berman2023",
+     "eberth2000"
     ],
     "together": "same-site"
    },
@@ -474,12 +476,12 @@
    },
    {
     "id": "found-bones",
-    "says": "In 1974, the first skeleton turned up.",
+    "says": "In 1974, the first bone turned up.",
     "status": "documented",
-    "why": "It was a Diadectes, almost whole. Nearly 90 years after the footprints, here was an animal that could have made some of them.",
+    "why": "Until then, the quarry was known for its footprints. It was a single bone, and scientists have changed their minds about which animal it came from. The first Diadectes skeleton, almost whole but without its skull, was dug up in 1979.",
     "refs": [
      "calabkova2023",
-     "voigt2007"
+     "berman1998"
     ]
    },
    {

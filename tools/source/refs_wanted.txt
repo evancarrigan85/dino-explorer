@@ -1346,7 +1346,7 @@ ponstein2024 | Ponstein | 2024 | A comprehensive phylogeny and revised taxonomy 
 marchetti2025 | Marchetti | 2025 | Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior | n:bromacker
 sumida2025 | Sumida | 2025 | Review of the Pelycosauria Revisited: Pelycosaurian-Grade Synapsida, Their Role in Updated Interpretations of Early Amniotes, and Their Importance in Understanding the Origin of Modern Terrestrial Food Webs and Ecosystems | n:bromacker
 canoville2026 | Canoville | 2026 | Contrasting life history in the diminutive Dimetrodon species from North America and Germany | n:bromacker
-marchetti2026age | Marchetti | 2026 | First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution | n:bromacker
+marchetti2026age | Marchetti | 2026 | First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution | n:bromacker, a:Orobates, a:Seymouria
 marchetti2026bur | Marchetti | 2026 | Exceptional taphonomy of a large tetrapod in a burrow and evidence of the earliest secondary occupancy (early Permian, Germany) | n:bromacker
 marchetti2026tail | Marchetti | 2026 | The evolutionary significance of the earliest cloacal opening in Synapsida | n:bromacker
 pint2026 | Pint | 2026 | Early Permian conchostracans from the Fossil-Lagerstätte Bromacker, Thuringian Forest Basin, Germany | n:bromacker

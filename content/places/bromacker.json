@@ -13,7 +13,7 @@
  "blurb": "Floods left a red valley floor smooth and soft. The animals that crossed it left their footprints, and some left their bones as well.",
  "setting": "A small valley among hills, far from the sea. Rain sent sheets of water across its floor. Then the mud dried, cracked, and waited for the next flood.",
  "rock": "Red sandstone and mudstone, about 10 metres thick where the fossils are. It was laid down one flood at a time.",
- "plants": "Tough plants in clumps, with bare ground between. The rock keeps the marks of roots, and one stump. Which plants they were is not settled.",
+ "plants": "We draw tough plants in clumps, with bare ground between. The rock keeps the marks of roots, and one stump. Which plants they were, and how green the valley really was, is not settled.",
  "know": "Six kinds of footprint are known here. The commonest have been matched to the feet of Orobates and Diadectes, whose skeletons lie in the same quarry.",
  "debate": "Who made the commonest footprints? In 2007 the answer was Orobates. In 2026 a new skeleton showed that Diadectes had feet that fit as well. Who dug the big burrows is not known either.",
  "cast": [
@@ -114,7 +114,7 @@
    "basis": {
     "k": "paper",
     "ref": "berman2000",
-    "text": "the first skeleton is about 26 cm long, and more than half of that is tail"
+    "text": "the first skeleton is about 26 cm long, more than half of it tail; it was not fully grown, and a second one is larger"
    },
    "note": "a small reptile that could run on two legs"
   },

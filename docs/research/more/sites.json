@@ -2173,7 +2173,7 @@
    "lat": 50.81,
    "lon": 10.62,
    "why": "A dry upland valley where plant-eaters outnumbered hunters, with twelve kinds from one quarry, their tracks, their burrows and even one hunter’s meal.",
-   "landscape": "A small enclosed inland basin among hills, far from the sea, with red sand and mud laid by floods and short-lived streams (eberth2000). Hot, with a wet and a dry season; clam shrimps swarmed in pools after rain (pint2026). Large burrows with ramps ran down to chambers (marchetti2026bur). Conifers on drier ground are likely, but confirm them.",
+   "landscape": "A small enclosed inland basin among hills, far from the sea, with red sand and mud laid by floods and short-lived streams (eberth2000). Cooler than you would expect in the tropics, about 11 to 15 °C (pint2023, abstract only), with a wet and a dry season; clam shrimps swarmed in pools after rain (pint2026). Large burrows with ramps ran down to chambers (marchetti2026bur). Conifers on drier ground are likely, but confirm them.",
    "habitats": [
     {
      "name": "Flood pans after rain",
@@ -2252,7 +2252,7 @@
      "what": "slimmer plant-eater",
      "len_m": 0.85,
      "zone": "bank",
-     "lives": "Its skeleton and tracks have been matched, so we know its walk.",
+     "lives": "Its skeleton and tracks have been matched, so its walk can be worked out. A 2026 find says some of those tracks may be from Diadectes.",
      "refs": [
       "berman2004oro",
       "nyakatura2015",
@@ -2349,7 +2349,7 @@
      "len_basis": "general knowledge; check against the paper before use"
     }
    ],
-   "drama": "After rain: pools, clam shrimps, new tracks crossing. Big plant-eaters going down ramps out of the heat. A sailed shape on the ridge. A coughed-up pellet holds three kinds of prey (rebillard2026): say it in words.",
+   "drama": "After rain: pools, clam shrimps, new tracks crossing. Big plant-eaters going down ramps out of the sun. A sailed shape on the ridge. A coughed-up pellet holds at least three kinds of prey (rebillard2026): say it in words.",
    "danger": "Most books, and signs older than 2026, say about 290 million years; the new ash date makes it older (marchetti2026age). I read the 294 in canoville2026 and press reports, not in the dating paper itself. Diadectes lay in the burrow, but who dug it is unknown. Dimetrodon here was small, not the 3 m Texan kind. Skin-print and scale evidence (marchetti2025) is from nearby beds of similar age, so mark it. Do not add fish: this basin has none.",
    "refs": [
     "eberth2000",
@@ -2359,6 +2359,7 @@
     "rebillard2026",
     "marchetti2025",
     "voigt2007",
+    "pint2023",
     "pint2026"
    ]
   },
@@ -4228,6 +4229,14 @@
    "year": 2021,
    "first_author": "Perez",
    "journal": "Palaeontologia Electronica",
+   "type": "journal-article"
+  },
+  "pint2023": {
+   "doi": "10.1016/j.palaeo.2023.111749",
+   "title": "Contour marks as potential indicators of evaporation rates in the early Permian continental vertebrate site Bromacker (Thuringia, Central Germany)",
+   "year": 2023,
+   "first_author": "Pint",
+   "journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
    "type": "journal-article"
   },
   "pint2026": {

@@ -56,7 +56,7 @@
  "web": {
   "title": "The Bromacker valley",
   "where": "Germany, about 294 million years ago",
-  "note": "Plants at the bottom, many plant-eaters, and very few hunters: a land food chain, much like those of today, and one of the oldest known. No fish are known here. One hunter’s meal was found, a lump of bones from three kinds of animal. Which hunter it was is not certain. Everything else is worked out from teeth, size and relatives.",
+  "note": "Plants at the bottom, many plant-eaters, and very few hunters: a land food chain, much like those of today, and one of the oldest known. No fish are known here. One hunter’s meal was found, a lump of bones from at least three kinds of animal. Which hunter it was is not certain. Everything else is worked out from teeth, size and relatives.",
   "refs": [
    "rebillard2026",
    "berman2023",
@@ -226,13 +226,13 @@
     "thu",
     "dim",
     "likely",
-    "Its bones are in the lump that a hunter brought up. The hunter was Dimetrodon or Tambacarnifex."
+    "One of its jaw bones is in the lump that a hunter brought up. The hunter was Dimetrodon or Tambacarnifex."
    ],
    [
     "thu",
     "tam",
     "likely",
-    "Its bones are in the lump that a hunter brought up. The hunter was Dimetrodon or Tambacarnifex."
+    "One of its jaw bones is in the lump that a hunter brought up. The hunter was Dimetrodon or Tambacarnifex."
    ],
    [
     "eud",
@@ -250,13 +250,13 @@
     "dia",
     "dim",
     "likely",
-    "A bone in the lump comes from its family. A young one, perhaps, or a young Orobates."
+    "One bone in the lump comes from its family. It could be from Diadectes or from Orobates."
    ],
    [
     "oro",
     "tam",
     "likely",
-    "A bone in the lump comes from its family. A young one, perhaps, or a young Diadectes."
+    "One bone in the lump comes from its family. It could be from Orobates or from Diadectes."
    ],
    [
     "sey",

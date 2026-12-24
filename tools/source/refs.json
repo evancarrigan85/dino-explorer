@@ -22820,7 +22820,9 @@
 ],
 "type": "journal-article",
 "targets": [
-"n:bromacker"
+"n:bromacker",
+"a:Orobates",
+"a:Seymouria"
 ],
 "first": "",
 "title_expected": "First high-precision radioisotopic age from the Permian Bromacker lagerstätte (Tambach Formation, Germany) and implications for biochronology and biota evolution"
