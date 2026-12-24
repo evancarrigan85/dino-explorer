@@ -7,13 +7,13 @@ import { pose3, type Now } from '../creatures/body/pose';
 import { chipOn, detail, dressed, one1, type Chip } from '../creatures/body/paint';
 export type V3 = [number, number, number];
 /** a mark left in the ground: where, which way it points, how long and wide (metres), what kind of foot, how deep (0 to 1), which side */
-export interface Print { x: number; z: number; h: number; l: number; w: number; kind: number; deep: number; side: number }
+export interface Print { x: number; z: number; h: number; l: number; w: number; kind: number; deep: number; side: number; trod?: boolean }
 /** one leaf-stroke or blade: where, which way it faces, its colour, how big (metres), how tall for its width, how it leans, and how much the wind moves it. `kind` 0 a leaf-stroke, 1 a blade or a branch from `p` along `n` */
 export interface Dab { p: V3; n: V3; c: V3; s: number; tall: number; lean: number; sway: number; kind: number }
 /** one animal at this moment: metres on the ground, which way it faces */
-export interface Being { sheet: Sheet; x: number; z: number; h: number; N: Now }
+export interface Being { sheet: Sheet; name: string; x: number; z: number; h: number; N: Now }
 export interface Eye { at: V3; yaw: number; pitch: number; fov: number }
-export interface Air { sun: [number, number]; ash: number; wet: number; age: number; t: number; gone: number }
+export interface Air { sun: [number, number]; ash: number; wet: number; age: number; t: number; bare?: boolean }   // (bare: the ground alone, with nothing growing: the dig, long after)
 const GL_NOISE = `float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
 float fb(vec2 p){ return ns(p)*.5+ns(p*2.03+7.)*.27+ns(p*4.1+3.)*.15+ns(p*8.3)*.08; }
@@ -33,9 +33,8 @@ void main(){ vec3 d=normalize(look*vec3(q*lens,-1.)); float a=atan(d.x,-d.z), e=
   vec3 cc=mix(vec3(.60,.61,.64),vec3(.98,.93,.84),smoothstep(-.03,.09,k-k2)); cc*=.94+.12*s.x; c=mix(c,cc,cl*(.72+.28*s.y)); c*=.975+.05*s.x;
   float rain=smoothstep(.5,.0,abs(a+.72)*2.4+.3*(ns(vec2(a*40.,1.))-.5))*smoothstep(.30,.02,e)*step(0.,e); c=mix(c,vec3(.55,.57,.60),rain*(.38+.2*ns(vec2(a*70.+e*14.,e*5.))));
   float g=max(0.,dot(d,sunD)); c+=vec3(1.,.82,.55)*(.16*pow(g,10.)+.25*pow(g,90.));
-  // the volcano, and the smoke that leans off it; then nearer rises, each a little less blue
-  float v=a-.34, cone=.128*exp(-pow(abs(v)*3.7,1.18))-.0; cone=min(cone,.094+.007*ns(vec2(a*60.,4.)))+.004*ns(vec2(a*90.,2.)); float pl=0.; { float y=(e-.09)/.42, x=v-.015-.34*y*y*sign(y)-.05*y; float w=.022+.17*max(y,0.); pl=y>-.02?smoothstep(w,w*.25,abs(x)+.09*w*6.*(fb(vec2(a*13.-T*.004,e*15.-T*.012))-.45))*smoothstep(1.05,.25,y):0.; }
-  vec3 pc=mix(vec3(.50,.475,.455),vec3(.84,.79,.72),smoothstep(.35,.7,fb(vec2(a*15.-T*.004,e*18.-T*.012))+.25*(v>0.?1.:0.))); c=mix(c,pc*(.94+.12*s.x),pl*(.55+.35*ash));
+  // one old volcano, quiet; then nearer rises, each a little less blue
+  float v=a-.62, cone=.128*exp(-pow(abs(v)*3.7,1.18))-.0; cone=min(cone,.094+.007*ns(vec2(a*60.,4.)))+.004*ns(vec2(a*90.,2.));
   vec2 m=dabs(vec2(a*46.,e*150.),7.); vec3 h1=mix(vec3(.55,.58,.61),vec3(.66,.63,.59),m.x*.7); c=mix(c,h1,smoothstep(-.0012,.0012,cone-e));
   float r2=.016+.034*ridge(a,2.1,5.); c=mix(c,mix(vec3(.60,.59,.56),vec3(.68,.64,.56),m.x),smoothstep(-.0012,.0012,r2-e)); float r3=.004+.018*ridge(a,3.4,15.); c=mix(c,mix(vec3(.62,.60,.50),vec3(.74,.68,.55),m.x),smoothstep(-.001,.001,r3-e));
   c=mix(c,mix(HAZE,vec3(.70,.68,.655),ash*.7),ash*.55+(.42*exp(-up*26.))*(1.-ash*.5)); o=vec4(c,1.); }`;
@@ -74,8 +73,8 @@ void main(){ vec2 k=vec2(gl_VertexID%2,gl_VertexID/2); q=k*2.-1.; seed=fract(dot
   else { vec3 top=p+N.xyz*K.x; top.xz+=vec2(.8,.3)*gust*K.y; vec3 m=mix(p,top,k.y); m.xz+=vec2(cos(seed*6.28),sin(seed*6.28))*N.w*k.y*k.y; vec3 ax=normalize(cross(top-p,eye-p)); w=m+ax*q.x*P.w*(K.z>1.5?mix(1.,.72,k.y):(1.-.86*k.y)); n=normalize(eye-p); n.y=.7; }
   c=C; if(shade>.5){ float h=max(w.y,0.); w=vec3(w.x+h*S.x,.002,w.z+h*S.y); } gl_Position=PV*vec4(w,1.); }`;
 const DAB_F = HEAD + GL_NOISE + AIR + `in vec2 q; in vec3 w; in vec3 n; in vec4 c; flat in float seed; flat in float kd; out vec4 o; uniform float shade; uniform float dust;
-void main(){ if(kd<.5){ float d=length(vec2(q.x,q.y+.10*sin(q.x*4.+seed*20.)))+.22*(ns(vec2(q.x*3.,q.y*11.)+seed*70.)-.5); if(d>.86) discard; } if(shade>.5){ o=vec4(0.,0.,0.,1.); return; }
-  vec3 N=normalize(n); float l=dot(N,sunD), t=l+.35*(ns(vec2(q.x*2.,q.y*9.)+seed*40.)-.5)+.25*(seed-.5); vec3 a=c.rgb*mix(vec3(.46,.55,.66),vec3(1.,.97,.90),smoothstep(-.15,.28,t)); a=mix(a,c.rgb*vec3(1.42,1.30,1.0)+.03,smoothstep(.55,.85,t)*.75); if(kd<1.5&&kd>.5) a*=.66+.5*(q.y*.5+.5); a=mix(a,vec3(.66,.645,.615)*(.8+.35*max(0.,N.y)),dust*c.a*smoothstep(.0,.8,N.y+.3*seed)); o=vec4(far(a,distance(w,eye)),1.); }`;
+void main(){ float A=1.; if(kd<.5){ float d=length(vec2(q.x,q.y+.10*sin(q.x*4.+seed*20.)))+.22*(ns(vec2(q.x*3.,q.y*11.)+seed*70.)-.5); A=clamp(.5+(.86-d)/max(fwidth(d),1e-4),0.,1.); if(A<.02) discard; } if(shade>.5){ o=vec4(0.,0.,0.,A); return; }   // (the edge of a dab covers part of a pixel: SAMPLE_ALPHA_TO_COVERAGE below)
+  vec3 N=normalize(n); float l=dot(N,sunD), t=l+.35*(ns(vec2(q.x*2.,q.y*9.)+seed*40.)-.5)+.25*(seed-.5); vec3 a=c.rgb*mix(vec3(.46,.55,.66),vec3(1.,.97,.90),smoothstep(-.15,.28,t)); a=mix(a,c.rgb*vec3(1.42,1.30,1.0)+.03,smoothstep(.55,.85,t)*.75); if(kd<1.5&&kd>.5) a*=.66+.5*(q.y*.5+.5); a=mix(a,vec3(.66,.645,.615)*(.8+.35*max(0.,N.y)),dust*c.a*smoothstep(.0,.8,N.y+.3*seed)); o=vec4(far(a,distance(w,eye)),A); }`;
 const FLY_V = HEAD + `uniform mat4 PV; uniform vec3 eye; uniform float T; uniform float ash; uniform vec3 right; uniform vec3 upv; out vec2 q; out float a; float h1(float n){ return fract(sin(n*91.7)*4375.5); }
 void main(){ float i=float(gl_InstanceID); q=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.; vec3 b=vec3(9.,5.,9.), p=vec3(h1(i),h1(i+.31),h1(i+.77))*b; p+=vec3(.25,-.42-.2*h1(i+.5),.1)*T+vec3(sin(T*.9+i),0.,cos(T*.7+i))*.12; vec3 o=eye-b*.5; p=o+mod(p-o,b); p.y=mod(p.y,5.); a=smoothstep(.5,1.4,distance(p,eye))*ash; float s=.006+.010*h1(i+.9); gl_Position=PV*vec4(p+(right*q.x+upv*q.y)*s,1.); }`;
 const FLY_F = HEAD + `in vec2 q; in float a; out vec4 o; void main(){ float d=length(q); if(d>1.) discard; o=vec4(vec3(.82,.80,.77),a*.8*smoothstep(1.,.5,d)); }`;
@@ -105,10 +104,10 @@ export class Stage {
     const put = (o: (typeof on)[number], dark: boolean) => { const { b, px, D, M, s } = o, dx = E.at[0] - b.x, dy = E.at[1] - s.len * 0.4, dz = E.at[2] - b.z, dl = Math.hypot(dx, dy, dz) || 1, haze = Math.min(0.94, 1 - Math.exp(-Math.pow(o.d * (0.0055 + 0.016 * A.ash), 1.25))); gl.useProgram(pr); one1(this.C, { a: { s, N: b.N, V: { h: b.h, up: 1, flat: 0.3, sun: A.sun }, S: px, brush: 0.42, lit: 1.22, mist: ['#cbc5b7', haze], ink: 0.0016 * Math.min(1, 160 / px + 0.3) }, b: BODIES[b.sheet.id], M }, { px, d: D.d, rough: D.rough, dark, self: !dark && px > 90, now, dpr: 1, k: 1, eye: [dx / dl, dy / dl, dz / dl], page, place: () => { gl.uniform1f(u('real'), 1); gl.uniformMatrix4fv(u('PV'), false, v.M); gl.uniform4f(u('at'), b.x, 0, b.z, s.len); } }); };
     // shadows on the ash: each spot is darkened once, however many things stand between it and the sun
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.enable(gl.BLEND); gl.blendColor(0.60, 0.63, 0.74, 1); gl.blendFunc(gl.ZERO, gl.CONSTANT_COLOR); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4);
-    if (this.dv) { q = use('dab'); gl.uniform1f(q.u('shade'), 1); gl.bindVertexArray(this.dv.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.dv.n); } for (const o of on) if (o.d < 90) put(o, true);
+    if (this.dv && !A.bare) { q = use('dab'); gl.uniform1f(q.u('shade'), 1); gl.bindVertexArray(this.dv.vao); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.dv.n); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); } for (const o of on) if (o.d < 90) put(o, true);
     gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST);
     for (const o of on) put(o, false);
-    page(); if (this.dv) { q = use('dab'); gl.uniform1f(q.u('shade'), 0); gl.uniform1f(q.u('dust'), 0.35 + 0.5 * A.age); gl.bindVertexArray(this.dv.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.dv.n); }
+    page(); if (this.dv && !A.bare) { q = use('dab'); gl.uniform1f(q.u('shade'), 0); gl.uniform1f(q.u('dust'), 0.35 + 0.5 * A.age); gl.bindVertexArray(this.dv.vao); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.dv.n); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); }
     if (A.ash > 0.02) { use('fly'); gl.bindVertexArray(this.none); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 700); gl.depthMask(true); gl.disable(gl.BLEND); }
     gl.bindVertexArray(null); }
   end() { this.C.gl.getExtension('WEBGL_lose_context')?.loseContext(); }

@@ -8,12 +8,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import sitesJson from './content/sites.json';
 import type { Site, CastMember, Status, Story, StoryPaper } from './types';
+import { drawnAs } from './creatures';
+import { Creature } from './creatures/Creature';
 import { DioramaStrip } from './DioramaStrip';
 import { Badge, DecisionCard } from './Evidence';
 import { sizeText, initialUnits, BASIS_WORDS } from './size';
 import { authors } from './cite';
 import { kmApart } from './GlobeTogether';
 import type { Life } from './GlobeLife';
+import { seen } from './seen';
 
 const SITES = (sitesJson as unknown as Site[]).filter(s => s.story);
 /** a tap this near a site, on today's map, is a tap on it */
@@ -29,6 +32,8 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const HOW: Record<Status, string> = { documented: 'Found in the rocks here.', inferred: 'Worked out, not seen.', imagined: 'Imagined.' };
 
 function Shape({ s, c, size }: { s: Site; c: CastMember; size: number }) {
+  // (an animal that is drawn in code stands here as it does in the scene; the rest keep their outlines)
+  const d = drawnAs(c.name); if (d) return <span className="lf-sil ss-drawn"><Creature id={d.id} fps={12} label={c.name} bust /></span>;
   const k = c.sil ? s.sil[c.sil] : null; if (!k) return <span className="lf-sil" style={{ width: size, height: size }} />;
   const sc = size / Math.max(k.w, k.h), u = `url(${import.meta.env.BASE_URL}${k.f})`;
   return <span className="lf-sil" role="img" aria-label={c.name} style={{ width: size, height: size }}><i style={{ width: k.w * sc, height: k.h * sc, WebkitMaskImage: u, maskImage: u }} /></span>;
@@ -48,7 +53,7 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
     return <div className="ss-note">
       <p>{l ? l.why : cap(c.note) + '.'} {l && <span className="ss-refs"><Badge s={l.status} /> <Papers of={S.papers} keys={l.refs} /></span>}</p>
       <p>Its fossils are found in these rocks. {cap(sizeText(c, units))}{c.basis ? <small> · {BASIS_WORDS[c.basis.k]}: {c.basis.text}</small> : null}</p>
-      <p className="ss-go">{x && <button className="link" onClick={() => onPick(x)}>Open its card →</button>}{site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t + '?who=' + encodeURIComponent(c.name)}>Find it from {site.side ? 'the side' : 'above'} →</a>}</p>
+      <p className="ss-go">{x && <button className="link" onClick={() => onPick(x)}>Open its card →</button>}{site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t + '?who=' + encodeURIComponent(c.name)}>Find it {seen(site)} →</a>}</p>
       {k && <p className="ss-credit">Outline{k.level !== 'own' ? (k.level === 'member' ? ' of one of the group' : ' of a relative') : ''} by {k.by} ({k.lic}), PhyloPic</p>}
     </div>; };
   const row = (c: CastMember, did: string) => <li key={c.name} data-name={c.name} className={open === c.name ? 'on' : ''}>
@@ -56,7 +61,7 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
     {open === c.name && note(c)}</li>;
   return <div className="ss" data-site={site.id}>
     <div className={'ss-head' + (site.dio ? ' ss-pic' : '')}>
-      {site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t} aria-label={'See ' + site.name.replace(/^The /, 'the ') + (site.side ? ' from the side' : ' from above')}><DioramaStrip id={site.id} label={site.name + (site.side ? ', seen from the side, drawn in code' : ', seen from above, drawn in code')} /></a>}
+      {site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t} aria-label={'See ' + site.name.replace(/^The /, 'the ') + ' ' + seen(site)}><DioramaStrip id={site.id} stand={site.stand} label={site.name + ', seen ' + seen(site) + ', drawn in code'} /></a>}
       <p className="ss-eye">{cap(site.where)}</p>
       <h2>{site.name}</h2>
     </div>
@@ -65,7 +70,7 @@ export function SiteStory({ site, life, onPick, onWeb, onPainting, onMeasure, me
     {!every ? <button className="ss-all" onClick={() => setEvery(true)}>Meet all {site.cast.length} →</button>
       : zones(S.heads).map(([z, title]) => { const cs = rest.filter(c => z.includes(c.zone)); return cs.length ? <section key={title}><h3 className="pl-h">{title}</h3><ul className="ss-cast">{cs.map(c => row(c, cap(c.note)))}</ul></section> : null; })}
     <div className="ss-ways">
-      {site.dio && <a className="go g3-dio" href={'#/diorama/' + site.id + '/at/' + site.t}>See it from {site.side ? 'the side' : 'above'} →</a>}
+      {site.dio && <a className="go g3-dio" href={'#/diorama/' + site.id + '/at/' + site.t}>See it {seen(site)} →</a>}
     </div>
     {site.painting && <p className="ss-p"><a className="ss-paint" href={'#/site/' + site.id} onClick={e => { if (onPainting && onPainting()) e.preventDefault(); }}>Lookbook: step into the painting →</a></p>}
     <h3 className="pl-h">How they lived together</h3>

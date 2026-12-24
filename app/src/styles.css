@@ -1380,7 +1380,7 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 /* the view from above, alive, is the card's head (DioramaStrip.tsx), the place's name written on its foot */
 .g3-info .ss-pic { position: relative; overflow: hidden; margin: -14px -18px 10px; padding: 12px 18px 72px; border-radius: 14px 14px 0 0; }
 .g3-info .lf-back ~ .ss .ss-pic { margin-top: 8px; border-radius: 0; }   /* (the way back stands above the picture, never under it) */
-.ss-pic a, .ss-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ss-pic a, .ss-pic canvas, .ss-pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ss-pic a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(148deg, rgba(12, 15, 22, 0.9), rgba(12, 15, 22, 0.62) 26%, rgba(12, 15, 22, 0) 48%); }
 .ss-pic .ss-eye, .ss-pic h2 { position: relative; pointer-events: none; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75); } .g3-info .ss-pic h2 { margin-bottom: 0; }
 .g3-info:has(.ss-pic) > .x { z-index: 2; color: #fff; background: rgba(12, 15, 22, 0.6); border-radius: 50%; }
@@ -1471,3 +1471,12 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 @media (max-height: 520px) { .pl-foot { flex-direction: row; justify-content: center; padding-top: 14px; gap: 16px; } .pl-need span { font-size: 12.5px; } .pl-end { max-height: calc(100% - 16px); transform: translate(-50%, -50%); } }
 /* (a tablet's width: the row of scenes takes a line of its own, so no words are squeezed into a column) */
 @media (min-width: 761px) and (max-width: 1180px) { .dio-foot { flex-wrap: wrap; row-gap: 8px; } .dio-foot .scenes { order: 9; flex: 1 1 100%; min-width: 0; } .dio-foot .dio-cap { margin-left: auto; } .dio-foot .dio-be { white-space: nowrap; } }
+.ss-pic img { object-fit: cover; }
+/* a scene you stand in (Walk.tsx): the veil of falling ash, the name over the one picked, and the two buttons */
+.walk-veil { position: absolute; inset: 0; background: #cdc8bd; opacity: 0; pointer-events: none; }
+.walk-tag { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; padding: 4px 10px; border-radius: 12px; font: 600 14px/1.2 Inter, system-ui, sans-serif; color: #1d1712; background: rgba(255, 244, 220, 0.94); white-space: nowrap; }
+.walk-do { display: flex; gap: 10px; align-items: center; width: 100%; } .walk-do .dio-zoom { margin-left: auto; order: 2; }
+.walk-next { font: 600 15px/1.2 Inter, system-ui, sans-serif; color: #f3ead8; background: rgba(20, 17, 13, 0.72); border: 1px solid rgba(243, 215, 156, 0.5); border-radius: 22px; min-height: 44px; padding: 0 16px; }
+.dio.walk .dio-foot .dio-be { align-self: auto; }
+@media (min-width: 761px) { .walk-do { width: auto; } }
+.ss-drawn { width: 52px; height: 38px; margin: 0 -7px; } .ss-drawn canvas { width: 52px; height: 38px; display: block; }

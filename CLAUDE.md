@@ -32,7 +32,7 @@ Tie deep time back to the reader: where they stand, who lived there, who found i
 7. Words for a curious ten-year-old with an adult reading over their shoulder. Use ’ inside single-quoted JS strings.
 8. `tools/bench` only goes up; never lower a baseline to pass. `tools/eyeroll.mjs` catches the classic deep-time mistakes; fix the sentence, not the rule; a deliberate exception goes in `content/eyeroll_ok.json` with why. `content/eras.json` says when each thing first and last lived, and nothing is named outside its time.
 9. Add a check for every new behaviour, in the same change.
-10. Original work only. A living scene is seen from above at an angle, or cut open and seen from the side (a sea, a water’s edge, a cave), painted as `docs/ART.md` says. Animals and people are solid bodies in code, never flat cutouts, and the land is a character too. A hunt or a kill may be shown where evidence allows it. Wonder, never gore.
+10. Original work only. A living scene is seen from above at an angle, cut open and seen from the side (a sea, a water’s edge, a cave), or from the ground, standing in it (a trail of footprints), painted as `docs/ART.md` says. Animals and people are solid bodies in code, never flat cutouts, and the land is a character too. A hunt or a kill may be shown where evidence allows it. Wonder, never gore.
 
 ## How to work
 

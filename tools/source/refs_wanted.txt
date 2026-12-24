@@ -171,7 +171,7 @@ haileselassie2001 | Haile-Selassie | 2001 | Late Miocene hominids from the Middl
 white2009 | White | 2009 | Ardipithecus ramidus and the paleobiology of early hominids | h:ramidus
 haileselassie2019 | Haile-Selassie | 2019 | A 3.8-million-year-old hominin cranium from Woranso-Mille, Ethiopia | h:anamensis
 johanson1976 | Johanson | 1976 | Plio–Pleistocene hominid discoveries in Hadar, Ethiopia | h:afarensis, x:lucy
-leakey1979 | Leakey | 1979 | Pliocene footprints in the Laetolil Beds at Laetoli, northern Tanzania | h:afarensis, x:laetoli, p:pliocene
+leakey1979 | Leakey | 1979 | Pliocene footprints in the Laetolil Beds at Laetoli, northern Tanzania | h:afarensis, x:laetoli, p:pliocene, n:laetoli
 alemseged2006 | Alemseged | 2006 | A juvenile early hominin skeleton from Dikika, Ethiopia | h:afarensis
 leakey2001 | Leakey | 2001 | New hominin genus from eastern Africa shows diverse middle Pliocene lineages | h:kenyanthropus
 harmand2015 | Harmand | 2015 | 3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya | h:kenyanthropus, c:oldowan, v:stone
@@ -753,13 +753,13 @@ parker2010 | Parker | 2010 | The Late Triassic (Norian) Adamanian–Revueltian t
 ash1992 | Ash | 1992 | Palaeoclimatic interpretation of the wood structures of the trees in the Chinle Formation (Upper Triassic), Petrified Forest National Park, Arizona, USA | p:triassic
 ramezani2011 | Ramezani | 2011 | High-precision U-Pb zircon geochronology of the Late Triassic Chinle Formation, Petrified Forest National Park (Arizona, USA): Temporal constraints on the early evolution of dinosaurs | p:triassic
 turner2004 | Turner | 2004 | Reconstruction of the Upper Jurassic Morrison Formation extinct ecosystem—a synthesis | p:jurassic, f:jurassic
-masao2016 | Masao | 2016 | New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins | p:neogene, x:laetoli
+masao2016 | Masao | 2016 | New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins | p:neogene, x:laetoli, n:laetoli
 bustos2018 | Bustos | 2018 | Footprints preserve terminal Pleistocene hunt? Human-sloth interactions in North America | p:quaternary, x:whitesands
 zhou2003 | Zhou | 2003 | An exceptionally preserved Lower Cretaceous ecosystem | p:cretaceous
 shubin2014 | Shubin | 2014 | Pelvic girdle and fin of Tiktaalik roseae | p:devonian, a:Tiktaalik
 grey2011 | Grey | 2011 | The Joggins Fossil Cliffs UNESCO World Heritage site: a review of recent research | p:carboniferous
 brink2014 | Brink | 2014 | Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon | p:permian, a:Dimetrodon
-raichlen2010 | Raichlen | 2010 | Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics | p:neogene, x:laetoli
+raichlen2010 | Raichlen | 2010 | Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics | p:neogene, x:laetoli, n:laetoli
 # ── guardrails: when things first appear (content/eras.json; Evan, 7 Dec 2026: "guardrails and reference tables for each period") ──
 gomez2015 | Gomez | 2015 | Montsechia, an ancient aquatic angiosperm | p:cretaceous
 sun2002 | Sun | 2002 | Archaefructaceae, a new basal angiosperm family | p:cretaceous, n:jehol
@@ -1306,3 +1306,19 @@ brown2021 | Brown | 2021 | Zooarchaeology through the lens of collagen fingerpri
 vasiliev2026 | Vasiliev | 2026 | Pleistocene Communities of Large Mammals near Denisova Cave | n:denisova | 10.17746/1563-0110.2025.53.4.028-040
 bolikhovskaya2026 | Bolikhovskaya | 2026 | A Climatostratigraphy of Pleistocene Deposits in the East Chamber of Denisova Cave | n:denisova | 10.17746/1563-0110.2026.54.1.003-015
 brown2016 | Brown | 2016 | Identification of a new hominin bone from Denisova Cave, Siberia using collagen fingerprinting and mitochondrial DNA analysis | n:denisova | 10.1038/srep23559
+leakey1981 | Leakey | 1981 | Tracks and tools | n:laetoli
+cherin2021 | Cherin | 2021 | Frozen in the Ashes | n:laetoli
+ruiz2022 | Ruiz | 2022 | The speed and displacement of the Laetoli Site G track-maker hominins | n:laetoli
+genise2018 | Genise | 2018 | Walking on ashes: insect trace fossils from Laetoli indicate poor grass cover associated with early hominin environments | n:laetoli
+mcnutt2021 | McNutt | 2021 | Footprint evidence of early hominin locomotor diversity at Laetoli, Tanzania | n:laetoli, h:afarensis
+deino2010 | Deino | 2011 | 40Ar/39Ar Dating of Laetoli, Tanzania | n:laetoli
+su2010 | Su | 2011 | Large Mammal Evidence for the Paleoenvironment of the Upper Laetolil and Upper Ndolanya Beds of Laetoli, Tanzania | n:laetoli
+renders1984 | Renders | 1984 | The gait of Hipparion sp. from fossil footprints in Laetoli, Tanzania | n:laetoli
+zaitsev2011 | Zaitsev | 2011 | Was Sadiman volcano a source for the Laetoli Footprint Tuff? | n:laetoli
+zaitsev2019 | Zaitsev | 2019 | Stratigraphy, mineralogy and geochemistry of the Upper Laetolil tuffs including a new tuff 7 site with footprints of Australopithecus afarensis, Laetoli, Tanzania | n:laetoli
+white1987 | White | 1987 | Hominid footprints at laetoli: Facts and interpretations | n:laetoli
+hatala2016 | Hatala | 2016 | Laetoli footprints reveal bipedal gait biomechanics different from those of modern humans and chimpanzees | n:laetoli
+barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-Pleistocene: A synthesis of the paleobotanical evidences from Laetoli, Olduvai, and Peninj hominin sites | n:laetoli
+agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
+hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
+mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli

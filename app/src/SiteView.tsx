@@ -22,6 +22,7 @@ import { Look } from './scene/Look';
 import type { Site } from './types';
 import { sizeText, initialUnits, saveUnits, BASIS_WORDS, type Units } from './size';
 import { authorList } from './cite';
+import { seen } from './seen';
 
 // No 3D models for now (Evan, 1 Dec 2026: "no 3d models for now just the high quality, emotive and evocative unified art
 // scene of the dig sites"): the painting is how a site is seen, and no button leads to the 3D scene. Its code stays, at an
@@ -175,7 +176,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
             : sel.basis.url ? <> — <a href={sel.basis.url} target="_blank" rel="noopener">source</a></> : null;
         })()}.</p>}
         <p>{sel.note}.</p>
-        {site.dio && <p><a className="sv-link" href={'#/diorama/' + site.id + '/at/' + site.t + '?who=' + encodeURIComponent(sel.name)}>Find it from {site.side ? 'the side' : 'above'} →</a></p>}
+        {site.dio && <p><a className="sv-link" href={'#/diorama/' + site.id + '/at/' + site.t + '?who=' + encodeURIComponent(sel.name)}>Find it {seen(site)} →</a></p>}
         {sel.sil && site.sil[sel.sil] && <p className="credit">
           {site.sil[sel.sil].level !== 'own' && <>Outline of {site.sil[sel.sil].level === 'member' ? 'one member of the group' : 'a relative'}, <i>{site.sil[sel.sil].of}</i>. </>}
           Silhouette by <a href={'https://www.phylopic.org/images/' + site.sil[sel.sil].img} target="_blank" rel="noopener">{site.sil[sel.sil].by}</a> (<a href={site.sil[sel.sil].licUrl} target="_blank" rel="noopener">{site.sil[sel.sil].lic}</a>), PhyloPic.

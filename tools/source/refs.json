@@ -2905,14 +2905,15 @@
 "Leakey",
 "Hay"
 ],
+"type": "journal-article",
 "targets": [
 "h:afarensis",
 "x:laetoli",
-"p:pliocene"
+"p:pliocene",
+"n:laetoli"
 ],
-"title_expected": "Pliocene footprints in the Laetolil Beds at Laetoli, northern Tanzania",
-"type": "journal-article",
-"first": ""
+"first": "",
+"title_expected": "Pliocene footprints in the Laetolil Beds at Laetoli, northern Tanzania"
 },
 "alemseged2006": {
 "doi": "10.1038/nature05047",
@@ -12663,7 +12664,8 @@
 "type": "journal-article",
 "targets": [
 "p:neogene",
-"x:laetoli"
+"x:laetoli",
+"n:laetoli"
 ],
 "first": "",
 "title_expected": "New footprints from Laetoli (Tanzania) provide evidence for marked body size variation in early hominins"
@@ -12769,7 +12771,8 @@
 "type": "journal-article",
 "targets": [
 "p:neogene",
-"x:laetoli"
+"x:laetoli",
+"n:laetoli"
 ],
 "first": "",
 "title_expected": "Laetoli Footprints Preserve Earliest Direct Evidence of Human-Like Bipedal Biomechanics"
@@ -22119,5 +22122,270 @@
 ],
 "first": "",
 "title_expected": "Identification of a new hominin bone from Denisova Cave, Siberia using collagen fingerprinting and mitochondrial DNA analysis"
+},
+"leakey1981": {
+"doi": "10.1098/rstb.1981.0017",
+"title": "Tracks and tools",
+"journal": "Philosophical Transactions of the Royal Society of London. B, Biological Sciences",
+"year": 1981,
+"authors": [
+"Leakey"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Tracks and tools"
+},
+"cherin2021": {
+"doi": "10.1007/978-3-030-60406-6_8",
+"title": "Frozen in the Ashes",
+"journal": "Reading Prehistoric Human Tracks",
+"year": 2021,
+"authors": [
+"Cherin",
+"Barili",
+"Boschian",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Frozen in the Ashes"
+},
+"ruiz2022": {
+"doi": "10.1080/10420940.2023.2182296",
+"title": "The speed and displacement of the Laetoli Site G track-maker hominins",
+"journal": "Ichnos",
+"year": 2022,
+"authors": [
+"Ruiz",
+"Mansilla",
+"Arsuaga",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "The speed and displacement of the Laetoli Site G track-maker hominins"
+},
+"genise2018": {
+"doi": "10.1111/pala.12357",
+"title": "Walking on ashes: insect trace fossils from Laetoli indicate poor grass cover associated with early hominin environments",
+"journal": "Palaeontology",
+"year": 2018,
+"authors": [
+"Genise",
+"Harrison"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Walking on ashes: insect trace fossils from Laetoli indicate poor grass cover associated with early hominin environments"
+},
+"mcnutt2021": {
+"doi": "10.1038/s41586-021-04187-7",
+"title": "Footprint evidence of early hominin locomotor diversity at Laetoli, Tanzania",
+"journal": "Nature",
+"year": 2021,
+"authors": [
+"McNutt",
+"Hatala",
+"Miller",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli",
+"h:afarensis"
+],
+"first": "",
+"title_expected": "Footprint evidence of early hominin locomotor diversity at Laetoli, Tanzania"
+},
+"deino2010": {
+"doi": "10.1007/978-90-481-9956-3_4",
+"title": "40Ar/39Ar Dating of Laetoli, Tanzania",
+"journal": "Vertebrate Paleobiology and Paleoanthropology",
+"year": 2011,
+"authors": [
+"Deino"
+],
+"type": "book-chapter",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "40Ar/39Ar Dating of Laetoli, Tanzania"
+},
+"su2010": {
+"doi": "10.1007/978-90-481-9956-3_19",
+"title": "Large Mammal Evidence for the Paleoenvironment of the Upper Laetolil and Upper Ndolanya Beds of Laetoli, Tanzania",
+"journal": "Vertebrate Paleobiology and Paleoanthropology",
+"year": 2011,
+"authors": [
+"Su"
+],
+"type": "book-chapter",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Large Mammal Evidence for the Paleoenvironment of the Upper Laetolil and Upper Ndolanya Beds of Laetoli, Tanzania"
+},
+"renders1984": {
+"doi": "10.1038/308179a0",
+"title": "The gait of Hipparion sp. from fossil footprints in Laetoli, Tanzania",
+"journal": "Nature",
+"year": 1984,
+"authors": [
+"Renders"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "The gait of Hipparion sp. from fossil footprints in Laetoli, Tanzania"
+},
+"zaitsev2011": {
+"doi": "10.1016/j.jhevol.2011.02.004",
+"title": "Was Sadiman volcano a source for the Laetoli Footprint Tuff?",
+"journal": "Journal of Human Evolution",
+"year": 2011,
+"authors": [
+"Zaitsev",
+"Wenzel",
+"Spratt",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Was Sadiman volcano a source for the Laetoli Footprint Tuff?"
+},
+"zaitsev2019": {
+"doi": "10.1016/j.jafrearsci.2019.103561",
+"title": "Stratigraphy, mineralogy and geochemistry of the Upper Laetolil tuffs including a new tuff 7 site with footprints of Australopithecus afarensis, Laetoli, Tanzania",
+"journal": "Journal of African Earth Sciences",
+"year": 2019,
+"authors": [
+"Zaitsev",
+"McHenry",
+"Savchenok",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Stratigraphy, mineralogy and geochemistry of the Upper Laetolil tuffs including a new tuff 7 site with footprints of Australopithecus afarensis, Laetoli, Tanzania"
+},
+"white1987": {
+"doi": "10.1002/ajpa.1330720409",
+"title": "Hominid footprints at laetoli: Facts and interpretations",
+"journal": "American Journal of Physical Anthropology",
+"year": 1987,
+"authors": [
+"White",
+"Suwa"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Hominid footprints at laetoli: Facts and interpretations"
+},
+"hatala2016": {
+"doi": "10.1098/rspb.2016.0235",
+"title": "Laetoli footprints reveal bipedal gait biomechanics different from those of modern humans and chimpanzees",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2016,
+"authors": [
+"Hatala",
+"Demes",
+"Richmond"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Laetoli footprints reveal bipedal gait biomechanics different from those of modern humans and chimpanzees"
+},
+"barboni2014": {
+"doi": "10.1016/j.quaint.2014.01.016",
+"title": "Vegetation of Northern Tanzania during the Plio-Pleistocene: A synthesis of the paleobotanical evidences from Laetoli, Olduvai, and Peninj hominin sites",
+"journal": "Quaternary International",
+"year": 2014,
+"authors": [
+"Barboni"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Vegetation of Northern Tanzania during the Plio-Pleistocene: A synthesis of the paleobotanical evidences from Laetoli, Olduvai, and Peninj hominin sites"
+},
+"agnew1998": {
+"doi": "10.1038/scientificamerican0998-44",
+"title": "Preserving the Laetoli Footprints",
+"journal": "Scientific American",
+"year": 1998,
+"authors": [
+"Agnew",
+"Demas"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Preserving the Laetoli Footprints"
+},
+"hay1982": {
+"doi": "10.1038/scientificamerican0282-50",
+"title": "The Fossil Footprints of Laetoli",
+"journal": "Scientific American",
+"year": 1982,
+"authors": [
+"Hay",
+"Leakey"
+],
+"type": "journal-article",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "The Fossil Footprints of Laetoli"
+},
+"mollel2011": {
+"doi": "10.1007/978-90-481-9956-3_5",
+"title": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area",
+"journal": "Vertebrate Paleobiology and Paleoanthropology",
+"year": 2011,
+"authors": [
+"Mollel",
+"Swisher",
+"Feigenson",
+"et al."
+],
+"type": "book-chapter",
+"targets": [
+"n:laetoli"
+],
+"first": "",
+"title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
 }
 }

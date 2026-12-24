@@ -11,7 +11,7 @@ import { build } from 'rolldown'; import fs from 'fs'; import path from 'path'; 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '..', '..'), out = path.join(HERE, '..', 'node_modules', '.cache', 'populate-' + process.pid + '.cjs');
 await build({ input: path.join(HERE, '..', 'src', 'diorama', 'scene.ts'), platform: 'node', logLevel: 'silent', output: { file: out, format: 'cjs' } });
 const S = createRequire(import.meta.url)(out), args = process.argv.slice(2), fill = +(args.find(a => a.startsWith('--fill=')) || '').slice(7) || 0, tidy = args.includes('--tidy'), write = args.includes('--write') || !!fill, only = args.filter(a => !a.startsWith('--'));
-const data = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'public', 'data', 'dioramas.json'), 'utf8')), TIMES = [0, 25, 55, 90, 130, 180];
+const data = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'public', 'data', 'dioramas.json'), 'utf8')).filter(d => !d.stand), TIMES = [0, 25, 55, 90, 130, 180];
 const HUNT = /^(Tyranno|Smilodon|Dire wolf|Arctodus|Arctotherium|Theriodictis|Daphoenodon|Delotrochanter|Daeodon|Velociraptor|Saurornith|Estesia|Saurosuchus|Herrerasaurus|Sanjuansaurus|Proterochampsa|Rubidgea|Aelurognathus|Theriognathus|Allosaurus|Torvosaurus|Carcharodon|Deltadromeus|an abelisaurid|Titanoboa|Eoconstrictor|Tylosaurus|Cretoxyrhina|Otodus|Basilosaurus|Anomalocaris|Onychodus|Strepsodus|Orthacanthus|Compsognathus)/;
 process.on('exit', () => fs.rmSync(out, { force: true }));
 const NOT = c => c.load || c.child || /^(Teenagers|Children|A grown-up|Someone)/.test(c.name);

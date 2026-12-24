@@ -16,7 +16,10 @@ let turn: Promise<void> = Promise.resolve();
 const idle = () => new Promise<void>(r => { const w = window as unknown as { requestIdleCallback?: (f: () => void, o: { timeout: number }) => void }; if (w.requestIdleCallback) w.requestIdleCallback(() => r(), { timeout: 1500 }); else setTimeout(r, 60); });
 
 // (`still`: one picture and no movement, for a row of several)
-export function DioramaStrip({ id, label, still: stay }: { id: string; label: string; still?: boolean }) {
+export function DioramaStrip(P: { id: string; label: string; still?: boolean; stand?: boolean }) { return P.stand ? <Stood id={P.id} label={P.label} /> : <Strip {...P} />; }
+// (a scene you stand in is drawn by a card of its own: its picture here is the one kept by app/scripts/doors.cjs)
+const Stood = ({ id, label }: { id: string; label: string }) => <img className="dio-stood" src={import.meta.env.BASE_URL + 'doors/' + id + '-card.webp'} alt={label} data-drawn="true" />;
+function Strip({ id, label, still: stay }: { id: string; label: string; still?: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => { const c = cv.current; if (!c) return; let on = true, stop = () => {};
     if (stay) { const put = (k: HTMLCanvasElement) => { c.width = k.width; c.height = k.height; c.getContext('2d')!.drawImage(k, 0, 0); c.dataset.drawn = 'true'; }, k = KEPT.get(id); if (k) { put(k); return; }

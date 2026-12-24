@@ -1,0 +1,290 @@
+{
+ "id": "laetoli",
+ "site": "laetoli",
+ "title": "Footprints in the ash",
+ "current_as_of": "2026-12-24",
+ "summary": "Laetoli in Tanzania, 3.66 million years ago: three upright walkers and the animals that left prints in the same volcanic ash. The papers were read as abstracts, records and short extracts, not whole. Only animals whose prints are named from this ash are drawn; the monkeys, hunters and ostriches known here from bones or eggshell are left out.",
+ "layers": {
+  "place": [
+   {
+    "id": "today",
+    "says": "Today it is dry bush country on the edge of the Serengeti plains.",
+    "status": "documented",
+    "why": "The footprints have been covered over again to keep them safe.",
+    "refs": [
+     "agnew1998"
+    ]
+   },
+   {
+    "id": "age",
+    "says": "3.66 million years ago.",
+    "status": "documented",
+    "why": "Crystals in the ash can be dated.",
+    "refs": [
+     "deino2010",
+     "masao2016"
+    ]
+   },
+   {
+    "id": "layers",
+    "says": "The ash is made of many thin falls.",
+    "status": "documented",
+    "why": "One fall lay on another. There are footprints on several of them, so this was not all one day.",
+    "refs": [
+     "masao2016",
+     "zaitsev2019"
+    ]
+   }
+  ],
+  "landscape": [
+   {
+    "id": "ash",
+    "says": "Grey ash lies over everything.",
+    "status": "inferred",
+    "why": "The rock is volcanic ash, so it fell from the air like this. Its colour when it was fresh is a guess.",
+    "refs": [
+     "zaitsev2019"
+    ],
+    "look": "pale, soft grey, brown earth showing where it is thin"
+   },
+   {
+    "id": "damp",
+    "says": "The ash was damp.",
+    "status": "inferred",
+    "why": "Feet sank in and left clean edges, as they do in wet sand. The little pits of raindrops are drawn here too. We have only read of those second-hand.",
+    "refs": [
+     "hay1982",
+     "renders1984"
+    ],
+    "look": "darker, smoother patches"
+   },
+   {
+    "id": "bushland",
+    "says": "Bushes and trees, with open patches.",
+    "status": "inferred",
+    "why": "The burrows that insects left suggest bush and woodland, with not much grass. The animals suggest a mixture.",
+    "refs": [
+     "genise2018",
+     "su2010"
+    ],
+    "look": "thickets, scattered trees, a little grass"
+   },
+   {
+    "id": "thorn-trees",
+    "says": "Flat-topped thorn trees.",
+    "status": "inferred",
+    "why": "Pollen from this part of Tanzania shows wooded grassland with trees of the acacia kind. Where each tree stands is a guess.",
+    "refs": [
+     "barboni2014"
+    ],
+    "look": "wide, flat crowns"
+   },
+   {
+    "id": "hills",
+    "says": "Low hills, and one old volcano.",
+    "status": "imagined",
+    "why": "The big volcanoes you can see from here today had not grown yet. Which one dropped this ash is still argued over, so none is shown erupting.",
+    "refs": [
+     "zaitsev2011",
+     "mollel2011"
+    ],
+    "look": "blue, far away"
+   },
+   {
+    "id": "the-sky",
+    "says": "Clouds after rain.",
+    "status": "imagined",
+    "why": "Nobody can dig up a sky.",
+    "refs": [],
+    "look": "grey and gold"
+   },
+   {
+    "id": "light",
+    "says": "Low sun from behind and to the right.",
+    "status": "imagined",
+    "why": "The time of day is ours to choose. Low light shows the footprints best.",
+    "refs": [],
+    "look": "long shadows"
+   }
+  ],
+  "life": [
+   {
+    "id": "three",
+    "says": "Three walked here.",
+    "status": "documented",
+    "why": "The long trail at Site G is 27 metres, made by three walkers. One was small. Two more left prints about 150 metres away.",
+    "refs": [
+     "leakey1981",
+     "masao2016"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "lucys-kind",
+    "says": "They were probably Lucy’s kind.",
+    "status": "inferred",
+    "why": "Bones of that kind are found in these beds, and no other kind of walker’s are. Their hair, skin and faces are a guess.",
+    "refs": [
+     "white1987",
+     "leakey1981"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "in-the-prints",
+    "says": "One stepped in another’s footprints.",
+    "status": "documented",
+    "why": "Two trails lie one on top of the other. The one behind put each foot almost exactly where the first had been. Why is not known.",
+    "refs": [
+     "leakey1981"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "north",
+    "says": "They were all heading north.",
+    "status": "documented",
+    "why": "Every trail made by walkers here points the same way.",
+    "refs": [
+     "cherin2021"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "strolling",
+    "says": "They were strolling.",
+    "status": "inferred",
+    "why": "The length of the steps works out at about 0.8 metres a second. That is slower than you walk to school.",
+    "refs": [
+     "ruiz2022"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "small-antelope",
+    "says": "Tiny antelopes were everywhere.",
+    "status": "documented",
+    "why": "At one spot 373 of 529 animal prints were theirs.",
+    "refs": [
+     "masao2016"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "gazelles",
+    "says": "Bigger antelopes walked here too.",
+    "status": "documented",
+    "why": "Gazelle-sized prints are the second commonest.",
+    "refs": [
+     "masao2016"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "birds",
+    "says": "Guineafowl scratched about.",
+    "status": "documented",
+    "why": "Prints of birds of the guineafowl family are in the ash.",
+    "refs": [
+     "masao2016"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "hares",
+    "says": "Hares hopped across.",
+    "status": "documented",
+    "why": "Prints of the hare group are in the ash.",
+    "refs": [
+     "masao2016"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "horses",
+    "says": "Three-toed horses hurried by.",
+    "status": "documented",
+    "why": "Two grown ones and a young one left trails. Their steps show a quick, careful run on slippery ground. That they passed these walkers is a guess.",
+    "refs": [
+     "renders1984"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "big-ones",
+    "says": "Giraffes and a rhino passed.",
+    "status": "documented",
+    "why": "A few of their prints are in the ash.",
+    "refs": [
+     "masao2016"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "elephants",
+    "says": "So did a relative of elephants.",
+    "status": "documented",
+    "why": "Its trail is at another spot in the same ash.",
+    "refs": [
+     "mcnutt2021"
+    ],
+    "together": "same-bed"
+   }
+  ],
+  "moment": [
+   {
+    "id": "the-moment",
+    "says": "A walk of a minute and a half, on a day nobody wrote down.",
+    "status": "imagined",
+    "why": "The prints are real. That everyone was here in the same minute is ours, and so is what each one does.",
+    "refs": [
+     "leakey1981",
+     "masao2016"
+    ],
+    "picture": "three upright walkers from behind, crossing grey ash, footprints trailing back to you"
+   },
+   {
+    "id": "together-here",
+    "says": "All of them left prints in this same ash.",
+    "status": "documented",
+    "why": "The prints were made over days or weeks, on several thin layers. We have put them all in one short walk.",
+    "refs": [
+     "masao2016",
+     "mcnutt2021"
+    ],
+    "together": "same-bed"
+   },
+   {
+    "id": "covered",
+    "says": "More ash fell, and covered the prints.",
+    "status": "documented",
+    "why": "That is why they were not washed away.",
+    "refs": [
+     "leakey1979",
+     "zaitsev2019"
+    ]
+   }
+  ],
+  "discovery": [
+   {
+    "id": "found",
+    "says": "In 1978, Mary Leakey’s team found the long trail.",
+    "status": "documented",
+    "why": "They cleaned it with great care, print by print.",
+    "refs": [
+     "leakey1979",
+     "leakey1981"
+    ]
+   },
+   {
+    "id": "found-more",
+    "says": "Two more walkers were found by a team led from Tanzania.",
+    "status": "documented",
+    "why": "Fidelis Masao and others published them in 2016.",
+    "refs": [
+     "masao2016"
+    ]
+   }
+  ]
+ }
+}

@@ -21,6 +21,8 @@ This comes first: where an older section below disagrees, this wins. How each pa
 
 **And caves (Evan, 21 Dec 2026: “maybe there’s cave-dwelling animals going in and out”).** The cliff stands across the picture, its mouth open to us, and the ground under it is cut to show what each tenant left. Who shares the cave at the same time comes from evidence; if it is not known, they take turns. First one: `denisova`.
 
+**And one you stand in (23 Dec 2026, after Evan shared a surfing game made in code: “ideally first-person”).** You are on the ground, at the height of somebody’s eyes, walking with the animals. It suits a place where the evidence is itself a moment on the ground, such as a trail of footprints. Same hand: dabs of paint for leaves, long low light, far things pale. The eye is led by the light and by the way the walkers go; the line below says what to look at, and it must be in the picture while it is said. First one: `laetoli`.
+
 ## Before Us, and its style: Deep-Time History Painting (Evan, 25 Nov)
 
 **The atlas is the reconstruction; the painting is how a reader experiences it.** Paint the ancient world as a place

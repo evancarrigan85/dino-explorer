@@ -1,0 +1,71 @@
+{
+ "site": "laetoli",
+ "about": "Laetoli as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 3.69,
+ "to": 3.63,
+ "short": "Laetoli",
+ "lead": [
+  {
+   "name": "Australopithecus afarensis",
+   "did": "Walked upright, as we do",
+   "status": "inferred",
+   "refs": [
+    "leakey1981",
+    "white1987"
+   ],
+   "why": "Lucy’s kind is the best match for the prints, and the only one of our relatives whose bones are known from these beds. That they made the long trail is very likely, not certain."
+  },
+  {
+   "name": "Tiny antelopes",
+   "did": "Left most of the prints",
+   "status": "documented",
+   "refs": [
+    "masao2016"
+   ],
+   "why": "At one spot, 373 of the 529 animal prints came from antelopes about the size of a dik-dik."
+  },
+  {
+   "name": "Hipparion",
+   "did": "Hurried over slippery ash",
+   "status": "documented",
+   "refs": [
+    "renders1984"
+   ],
+   "why": "Two grown horses and a young one left trails. The pattern of their steps shows a quick, careful run."
+  },
+  {
+   "name": "Elephant relatives",
+   "did": "Walked near another walker’s trail",
+   "status": "documented",
+   "refs": [
+    "mcnutt2021"
+   ],
+   "why": "A trail of the elephant group lies near five footprints at a spot called Site A."
+  }
+ ],
+ "noweb": "Footprints show who walked here. They do not show who ate whom.",
+ "say": "In Tanzania, 3.66 million years ago, volcanic ash fell on the bush. It was damp and soft. Three walkers crossed it on two feet, long before there were people like us. Tiny antelopes, hares and horses crossed it too. More ash covered the prints, and kept them. We will never know what they were saying.",
+ "rests": [
+  "three",
+  "in-the-prints",
+  "bushland",
+  "layers"
+ ],
+ "tie": {
+  "say": "Walk across wet sand and look back. Your prints and theirs have the same parts: a heel, an arch, and a big toe in line with the others.",
+  "how": "The prints show a heel striking first and a big toe that points forward, as ours does. The way they bent their knees may have been a little different.",
+  "status": "documented",
+  "refs": [
+   "leakey1981",
+   "raichlen2010",
+   "hatala2016"
+  ]
+ },
+ "heads": {
+  "land": "On the ash"
+ },
+ "ground": {
+  "from": "layers",
+  "say": "This ground is ash, laid down in many thin falls. The footprints are inside it."
+ }
+}

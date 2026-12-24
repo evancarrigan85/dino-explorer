@@ -33,6 +33,7 @@ import globeJson from './content/globe.json';
 import type { Site } from './types';
 import type { PaintedEvent } from './EventsView';
 import { authors } from './cite';
+import { seen, Seen } from './seen';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -87,7 +88,7 @@ const REACH_P = GLOBE.climate.papers.seas.filter(p => p.key === 'kocsis2021'), P
 interface Clim { t: number; T: number | null; sl: number | null; share: Share | null }
 interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string; dio?: boolean; side?: boolean }
 const PLACES: Place[] = [
-  ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where, dio: !!x.dio, side: !!x.side })),
+  ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where, dio: !!x.dio, side: !!x.side, stand: !!x.stand })),
   ...(eventsJson as unknown as (PaintedEvent & { at?: [number, number]; place?: string })[]).filter(e => e.at && e.kind !== 'extinction')   // an extinction's place is its eruption or impact
     .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
@@ -2598,7 +2599,7 @@ export function Globe3D() {
     for (const P of PLACES) out.push({ kind: 'painting', label: P.title, sub: timeWords(P.t) + (P.where ? ', ' + P.where : ''), keys: P.where,
       pic: P.img ? `url(${import.meta.env.BASE_URL}painted/thumbs/${P.img.split('/').pop()})` : undefined, go: () => goRef.current(P.t, { text: P.title.replace(/^The [A-Z][a-z]+: /, ''), pick: { place: P } }, 'places') });
     // (a place with a diorama: the same site seen from the sky, drawn in code; Diorama.tsx)
-    for (const P of PLACES) if (P.dio) out.push({ kind: 'painting', word: P.side ? 'From the side' : 'From above', label: P.title.replace(/^Life at the /, 'The ') + (P.side ? ', from the side' : ', from above'), sub: timeWords(P.t) + (P.where ? ', ' + P.where : ''),
+    for (const P of PLACES) if (P.dio) out.push({ kind: 'painting', word: Seen(P), label: P.title.replace(/^Life at the /, 'The ') + ', ' + seen(P), sub: timeWords(P.t) + (P.where ? ', ' + P.where : ''),
       keys: 'diorama bird eye sky above aerial view ' + (P.where || ''), go: () => { location.hash = '#/diorama/' + P.id + '/at/' + P.t; } });
     for (const x of GLOBE.sparks) out.push({ kind: x.kind, label: x.name, sub: span(x.from, x.to), keys: x.kind === 'impact' ? 'asteroid impact crater' : 'volcano eruption lava',
       go: () => goRef.current((x.from + x.to) / 2, { text: x.name, pick: { spark: x } }, 'places') });
@@ -2712,7 +2713,7 @@ export function Globe3D() {
     {banner && <div className="g3-banner" role="note"><b>{banner[0]}</b><span>{banner[1]}</span></div>}
     {/* a first visit's words, above the time panel: what this is, and what to try first; gone at the first touch, key or wheel */}
     <div className="g3-hint" role="note" aria-hidden={!fresh}><span className="g3-intro">{INTRO}</span><span className="g3-try">{t <= 0.00001 ? HINT_NOW : HINT}</span></div>
-    {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it from {over.side ? 'the side' : 'above'} →</b></a>}
+    {over && <a className="g3-over" href={'#/diorama/' + over.id + '/at/' + t}><span>You are over {over.title.replace(/^Life at /, '')}.</span> <b>See it {seen(over)} →</b></a>}
     <nav className="g3-time">{playing && <Speed rate={rate} rates={[0.25, 0.5, 1, 2, 4]} real="Usual speed" onRate={r => { playRef.current.rate = r; setRate(r); }} />}
       <SceneRow t={t} onGo={id => { const P = PLACES.find(q => q.id === id); if (!P) return false; sceneRef.current(P); return true; }} />
       {sureOpen && <SurePanel v={sure} onChange={setSure} onClose={closeSure} phone={typeof innerWidth !== 'undefined' && innerWidth < 600}
@@ -2820,7 +2821,7 @@ export function Globe3D() {
         <p>{pick.place.text}</p>
         <a className="go" href={pick.place.href} onClick={e => { if (stepIn(pick.place)) e.preventDefault(); }}>{pick.place.href.startsWith('#/site') ? 'Step into it →' : 'See the painting →'}</a>
         {/* the same place from the sky, drawn in code with its animals moving (Diorama.tsx); its Back returns to this moment */}
-        {pick.place.dio && <a className="go g3-dio" href={'#/diorama/' + pick.place.id + '/at/' + t}>See it from {pick.place.side ? 'the side' : 'above'} →</a>}
+        {pick.place.dio && <a className="go g3-dio" href={'#/diorama/' + pick.place.id + '/at/' + t}>See it {seen(pick.place)} →</a>}
       </> : 'empire' in pick ? (() => { const e = pick.empire, now = t <= HIST_T ? stageAt(e, yearOf(t)) : null; return <>
         <h2><i className="g3-sw" style={{ background: e.color }} />{e.name}</h2>
         <p className="when">{e.kind} · {fmtYear(e.from)} to {e.to >= NOW_YEAR ? 'today' : fmtYear(e.to)}</p>

@@ -1,0 +1,250 @@
+{
+ "id": "laetoli",
+ "site": "laetoli",
+ "name": "Footprints in the ash",
+ "where": "Laetoli, Tanzania",
+ "when": "about 3.66 million years ago",
+ "t": 3.66,
+ "about": "A scene you stand in, at eye height (app/src/Walk.tsx, app/src/walk/). `stand` says so and gives the length of the walk in seconds; who walks where is in app/src/walk/laetoli.ts, whose names must be the ones here.",
+ "stand": {
+  "cycle": 132,
+  "walk": 96
+ },
+ "caption": "A sketch drawn in code from the footprints found here. The prints are real; the moment is imagined.",
+ "land": "stand",
+ "world_m": {
+  "w": 140,
+  "h": 200
+ },
+ "open": {
+  "x": 0,
+  "y": 0,
+  "across_m": 20
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "east",
+  "shadow": 0.4
+ },
+ "never": [
+  "spear",
+  "dinosaur",
+  "fire",
+  "hut",
+  "ape"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together-here",
+  "rules": [
+   "the walkers go north; the animals wander",
+   "one walker treads in another’s prints",
+   "nobody carries a tool"
+  ]
+ },
+ "card": {
+  "x": 0,
+  "y": 0,
+  "wide_m": 9
+ },
+ "acts_s": 132,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Ash has fallen, and it is damp. Every foot leaves a mark.",
+   "from": "damp"
+  },
+  {
+   "at": 13,
+   "say": "The one behind steps in the first one’s footprints.",
+   "from": "in-the-prints"
+  },
+  {
+   "at": 29,
+   "say": "Tiny antelopes. Most of the prints here are theirs.",
+   "from": "small-antelope"
+  },
+  {
+   "at": 49,
+   "say": "Three-toed horses, hurrying on the slippery ash.",
+   "from": "horses"
+  },
+  {
+   "at": 67,
+   "say": "All the walkers here went north. Nobody knows why.",
+   "from": "north"
+  },
+  {
+   "at": 94,
+   "say": "They walk on. Their footprints stay.",
+   "from": "three"
+  },
+  {
+   "at": 109,
+   "say": "More ash falls. It covers the prints, and keeps them.",
+   "from": "covered"
+  },
+  {
+   "at": 121,
+   "say": "In 1978, 3.66 million years later, someone brushed the ash away.",
+   "from": "found"
+  }
+ ],
+ "ground": [
+  {
+   "id": "sky",
+   "from": "the-sky",
+   "says": "Clouds after rain. Nobody can dig up a sky, so this one is a guess.",
+   "look": "grey and gold"
+  },
+  {
+   "id": "hills",
+   "from": "hills",
+   "says": "Low hills and an old, quiet volcano. Their shapes are a guess.",
+   "look": "far and blue"
+  },
+  {
+   "id": "trees",
+   "from": "thorn-trees",
+   "says": "Flat-topped thorn trees, scattered about.",
+   "look": "wide crowns"
+  },
+  {
+   "id": "bush",
+   "from": "bushland",
+   "says": "Thickets of bushes, with open patches and a little grass.",
+   "look": "grey-green"
+  },
+  {
+   "id": "ash",
+   "from": "ash",
+   "says": "Volcanic ash, fallen like snow and just as soft.",
+   "look": "pale grey"
+  },
+  {
+   "id": "damp",
+   "from": "damp",
+   "says": "Damp ash, which holds the shape of a foot.",
+   "look": "darker patches"
+  },
+  {
+   "id": "trail",
+   "from": "in-the-prints",
+   "says": "Two trails of footprints. In one of them, somebody trod in somebody else’s steps.",
+   "look": "small hollows"
+  }
+ ],
+ "cast": [
+  {
+   "name": "Australopithecus afarensis",
+   "len_m": 1.3,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Upright walkers, probably Lucy’s kind. They had small brains and long arms, and feet much like yours.",
+   "from": "lucys-kind",
+   "card": "afarensis",
+   "n": 3
+  },
+  {
+   "name": "Tiny antelopes",
+   "len_m": 0.6,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Antelopes no bigger than a small dog. More prints here are theirs than anybody else’s.",
+   "from": "small-antelope",
+   "n": 6
+  },
+  {
+   "name": "Gazelle-sized antelopes",
+   "len_m": 1.2,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Antelopes about as big as a gazelle.",
+   "from": "gazelles",
+   "n": 6
+  },
+  {
+   "name": "Guineafowl",
+   "len_m": 0.5,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Plump birds that would rather run than fly.",
+   "from": "birds",
+   "n": 8
+  },
+  {
+   "name": "Hares",
+   "len_m": 0.45,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Long-eared runners that freeze first, then bolt.",
+   "from": "hares",
+   "n": 2
+  },
+  {
+   "name": "Hipparion",
+   "len_m": 2.1,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "A horse about as big as a pony, with three toes on each foot.",
+   "from": "horses",
+   "n": 3,
+   "young": 1
+  },
+  {
+   "name": "Giraffes",
+   "len_m": 3.6,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Tall browsers. Their big split hoofprints are in the ash.",
+   "from": "big-ones",
+   "n": 2
+  },
+  {
+   "name": "Rhinoceros",
+   "len_m": 3.5,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "A heavy rhino. It left its print here too.",
+   "from": "big-ones"
+  },
+  {
+   "name": "Elephant relatives",
+   "len_m": 5.6,
+   "zone": "bank",
+   "home": [
+    0,
+    0
+   ],
+   "says": "Big animals of the elephant group. One left a trail at another spot in this ash.",
+   "from": "elephants",
+   "n": 2,
+   "young": 1
+  }
+ ]
+}

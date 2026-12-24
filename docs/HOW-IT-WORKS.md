@@ -984,6 +984,14 @@ builds, passes the checks and has been looked at.
   centimetre); real sizes are kept in `real_m`, and the scale bar says centimetres. `at` on an animal fixes it in place (fronds, sponges, stromatolites);
   `roam` gives a swimmer its round; `deep` how far down it swims. Asphalt (`surface: tar`) is a place nobody steps. A place where no meal is known has
   `noweb` in its story and no food web. Check block: `lands`.
+- **A scene you stand in** (`app/src/Walk.tsx`, `app/src/walk/`; 23 Dec 2026, after a surfing game Evan shared, played in first or third person). A scene file with
+  a `stand` block (seconds in the round, seconds of walking) opens at eye height instead of from above; every door, card and link leads to it as to any other
+  scene, and `src/seen.ts` gives the words (“from the ground”). `walk/stage.ts` draws sky, ash, footprints, plants, shadows and falling ash through a real camera, and
+  the same solid animals as everywhere else (`one1` in `creatures/body/paint.ts`). `walk/laetoli.ts` says who walks where: `ACTORS`, whose names and numbers must be the
+  scene file’s cast. **A print is made where a drawn foot comes down**, so trail and feet agree; the walker behind follows the very same path, `LATE` seconds later, and
+  so treads in the first one’s prints. `Walk.to(t)` plays the scene from its start in fixed steps: the same second is always the same picture. The views: a few steps behind, or
+  through a walker’s eyes; a drag turns the head; for less motion it stands still and a button steps on. Its two small pictures come from `scripts/doors.cjs` (run it
+  after a build). Checks: block `stand`. The blocks that look down on a plan (`scenes`, `lands`) and `populate.mjs` leave these scenes out. x is east, −z is north, in metres.
 - **The diorama: a fossil site from above** (`app/src/Diorama.tsx`, `app/src/diorama/scene.ts`, `draw.ts`, `figures.ts`; `#/diorama/<id>[/at/<Ma>]`;
   Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites first … so then they have an idea of the type of environment” ·
   “It's like a diorama view”; and of a picture he sent, three long-necked dinosaurs on stroke-textured ground cut by deep blue channels: “Something
