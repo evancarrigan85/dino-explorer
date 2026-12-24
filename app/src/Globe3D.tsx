@@ -1600,7 +1600,7 @@ export function Globe3D() {
       else if (due) { was = due; due = null; paced(); if (anim || (moved && !spin)) dirty = true; lay(moveRT, null); PERF.light++; drew = true; }
       else if (light) { if (anim || dirty || !drawnPR || (moved && !(spin && now - lastDraw < spinGap - 3))) {
         const slow = CHIP.took >= 34; if (!slow) paced(); dirty = false; light0(); drawLight(!slow); if (slow) due = { p: camera.position.clone(), q: camera.quaternion.clone() }; else drew = true; } }
-      else { if (dirty) { dirty = false; SH.y = -1; placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
+      else { if (dirty) { dirty = false; SH.y = drawnPR = -1; /* (what is on the canvas is out of date, however sharp: a layer put away at rest stayed on the Earth) */ placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
       if (drew) { lastDraw = now; cost = 0; late = false; const p1 = performance.now();
       // (a frame a hook forces is the view as it stands: its names are placed as at rest, whatever moved to get there)
       asPainted(was, () => { placeMarks(force, !force && (moved || anim)); placeTap(); });
@@ -1612,6 +1612,8 @@ export function Globe3D() {
     // (the app's one clock turns the globe, engine/pace.ts: while a hand, a glide or a turn moves it, it has the device to itself and the small pictures beside it hold still; when nothing moves, no frame runs)
     const going = () => held || !!turn || !!fade || controls.gliding;
     const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
+    // (the browser took the graphics chip away and has given it back, as a phone does to a page in the background: three.js has made itself ready again, and all that was painted is painted afresh)
+    renderer.domElement.addEventListener('webglcontextrestored', () => { if (!live) return; FLAGS.length = 0; due = null; SH.y = -1; drawnPR = 0; for (const q of RISE) q.key = ''; kick(600); });
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); wakePace(); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
     controls.addEventListener('start', () => { touched.v = true; held = true; controls.autoRotate = false; kick(); });
@@ -2088,7 +2090,8 @@ export function Globe3D() {
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; });
     engineIn.catch(() => setStatus('The globe could not load.')); show(want >= 0 ? want : t);
-    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); for (const q of RISE) q.rt.dispose(); corners.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); for (const q of RISE) q.rt.dispose(); corners.dispose(); for (const x of [U.uRel.value, U.uSat.value]) x.dispose();   /* (kept for the next visit, they would keep this one's renderer with them) */
+      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); };   // (a browser keeps sixteen graphics contexts at the most, then takes the oldest away: this one is given back now)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
