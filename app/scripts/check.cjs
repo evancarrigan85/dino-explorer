@@ -313,9 +313,9 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.waitForTimeout(2000); const a = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, s0 = Date.now();
     await p.waitForTimeout(2000); const c = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, ms = Date.now() - s0;
     const runs = a && c ? c.frames + c.idle - a.frames - a.idle : -1;
-    // (it opens on the view it had glided to, the asteroid's side of the Earth: `look` in MOMENTS is where the mark lies, seen from a little above, whatever the slow turn has added since)
-    { const v = ready ? await p.evaluate(() => { const [x, y, z] = window.__globe3d.cam(), l = Math.hypot(x, y, z), D = 180 / Math.PI, m = window.__globe3d.marks().where.find(q => q[0] === 'Chicxulub impact'); return { lat: Math.asin(y / l) * D, lon: Math.atan2(-z, x) * D, mark: m }; }) : null;
-      ok('the globe opens looking at the moment’s own mark, the asteroid’s', !!v && !!v.mark && Math.abs(v.lat - v.mark[1]) < 9 && Math.abs(v.lon - v.mark[2]) < 20, JSON.stringify(v)); }
+    // (it opens on the asteroid's side of the Earth, with nothing to turn first: `look` in MOMENTS. For some days it had opened on the side away from it)
+    { const v = ready ? await p.evaluate(() => { const m = window.__globe3d.shown().list.find(q => q.text === 'Chicxulub impact'); return m && { facing: m.f, x: m.x, y: m.y }; }) : null;
+      ok('the globe opens looking at the moment’s own mark, the asteroid’s', !!v && v.facing > 0.9, JSON.stringify(v)); }
     ok('motion on: the living globe turns by itself, and its loop runs at most once a screen refresh, so the page never freezes', ready && runs > 0 && runs <= ms / 1000 * 90 && c.frames > a.frames,
       JSON.stringify({ runs, ms, drawn: a && c ? c.frames - a.frames : null }));
     // its slow turn goes by the time passed, never faster than its rate (0.35 of a turn a minute ÷ 60: about 2° a second), whatever the screen's

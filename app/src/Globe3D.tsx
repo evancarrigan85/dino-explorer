@@ -1516,7 +1516,7 @@ export function Globe3D() {
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
     const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, strips: 0, raised: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0, late = false;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, or for three pictures if each takes it over a seventh of a second, then lets it stand, sharp)
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0, late = false;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, then lets it stand, sharp)
     let drawnPR = 0;   // (the sharpness of the picture on the canvas: its own, or a lighter one's; 0, none yet)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
@@ -1554,7 +1554,7 @@ export function Globe3D() {
     // sixty-fourth; each waits until the one before it is done, and the picture is shown when all of them are
     const SH = { y: -1, part: 8, at: 0, n: 0 }, sharpen = (now: number, all = false) => { const w = renderer.domElement.width, h = renderer.domElement.height;
       if (still.width !== w || still.height !== h) { still.setSize(w, h); SH.y = -1; } if (SH.y < 0 || all) { SH.y = 0; SH.n = 0; }
-      if (SH.y >= h && !all) { lay(still, null); sent(); SH.y = -1; drawnPR = PR_FULL; return; }
+      if (SH.y >= h && !all) { lay(still, null); SH.y = -1; drawnPR = PR_FULL; return; }
       if (SH.n && !all) { const iv = Math.min(now - SH.at, CHIP.strip); if (iv < 40 && SH.part > 2) SH.part /= 2; else if (iv > 70 && SH.part < 64) SH.part *= 2; }
       const rows = Math.ceil(h / (all ? 2 : SH.part)); if (strip.width !== w || strip.height !== rows) strip.setSize(w, rows); scale(PR_FULL); raise();
       do { const y = h - SH.y - rows;   // (each strip is the whole picture's own frame, let hang over the strip's edges: so it is, to the point, what it would have been in one piece)
@@ -1594,7 +1594,7 @@ export function Globe3D() {
       // (while the chip still has a picture to finish, nothing more is sent to it: `full`. What is wanted is drawn when it has, and that long is what a picture costs)
       const lag = behind(), full = !force && lag > (!spin && CHIP.took < 34 ? 1 : 0), since = now - lastRun; lastRun = now; if (full) late = true; const wait = late ? Math.max(since, CHIP.took) : since; if (wait < 1500) cost = Math.max(cost, wait);
       const light = !force && (spin || now - lastMove < 200 || !drawnPR), p0 = performance.now(); let drew = force, was: typeof due = null;
-      const paced = () => { if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += cost > 150 ? 2500 : Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } };
+      const paced = () => { if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } };
       if (force) { due = null; light0(); dirty = false; sharpen(now, true); }
       else if (full) { if (anim || (moved && !spin)) dirty = true; }
       else if (due) { was = due; due = null; paced(); if (anim || (moved && !spin)) dirty = true; lay(moveRT, null); PERF.light++; drew = true; }
