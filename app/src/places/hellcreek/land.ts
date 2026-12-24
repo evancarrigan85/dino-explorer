@@ -8,7 +8,7 @@ export const land: Country = { ...F, packs: { soil: 'litter', green: 'green' }, 
   // the meadow lies a little lower in the middle and holds the rain. Where the river swings away on the left it has cut into a terrace, and its old beds stand bare in the bank, higher than two of the animals; across the water, inside the bend, lies a bar of clean sand
   step: 0.01, shape: (x, z, h) => { const q = ((x % 1280) + 1920) % 1280 - 640, m = Math.exp(-(((q + 4) / 30) ** 2) - ((z + 1) / 13) ** 2), y = h * (1 - 0.7 * m) - 0.35 * m + 0.9 * sm(16, 34, Math.abs(z + 2)) * (z > 0 ? 1 : 0), far = bed(x) - z, k = sm(-20, -34, q + 3 * Math.sin(z * 0.3)) * (1 - sm(-150, -210, q)); return y + k * 6.5 * sm(9.5, 13.5, far + 1.2 * Math.sin(q * 0.5) + 0.7 * Math.sin(q * 1.3)) - 0.6 * (1 - k) * sm(9, 14, far) * (1 - sm(22, 34, far)); },
   bare: [[-13, 1, 3.2, 0], [-7, -2.5, 2.6, 0], [-1, -4.5, 2.6, 0], [5, -6, 2.8, 0], [11, -8.5, 4, 0], [2, -36, 10, 1], [15, -36, 11, 1], [28, -39, 9, 1], [-9, -40, 9, 1], [19, 6.5, 5, 0], [9, 7.5, 2.5, 0]],
-  open: [[0, 0, 17], [-22, -4, 14], [24, -3, 15], [6, -17, 15], [-8, 14, 17], [12, 16, 16], [34, 6, 12], [-36, 4, 12], [-12, -33, 9], [-14, -44, 10], [14, -42, 12], [34, -40, 9], [-24, -24, 9], [34, 25, 8]],
+  open: [[0, 0, 17], [-22, -4, 14], [24, -3, 15], [6, -17, 15], [-8, 14, 17], [12, 16, 16], [34, 6, 12], [-36, 4, 12], [-12, -33, 9], [-14, -44, 10], [14, -42, 12], [34, -40, 9], [-24, -24, 9], [34, 25, 8], [-32, -15, 12]],
   plants: [
     { kind: 'snag', per: 0, from: 0, to: 0, h: [15, 22], col: '#4a6444', alt: '#6f7a44', spots: [[46, -44, 21, 0.6], [44, -13, 17, 2.1]] },
     { kind: 'fallen', per: 0, from: 0, to: 0, h: [20, 40], col: '#6a5a44', alt: '#7a9440', spots: [[23, -15.5, 34, -1.02]] },   // (the great tree that the river brought down: it lies right across)
@@ -17,8 +17,8 @@ export const land: Country = { ...F, packs: { soil: 'litter', green: 'green' }, 
     { kind: 'spire', per: 1.3, from: 26, to: -210, h: [11, 27], col: '#3b5940', alt: '#56703c', bunch: 0.5 },
     { kind: 'round', per: 0.9, from: 24, to: -150, h: [7, 17], col: '#4d7a3c', alt: '#7f8f3c', bunch: 0.55 },
     { kind: 'palm', per: 0.35, from: 20, to: -70, h: [2.5, 6], col: '#6d9440', alt: '#4c7a3c', bunch: 0.5 },
-    { kind: 'bush', per: 2.2, from: 22, to: -70, h: [0.5, 1.15], col: '#5d7a3a', alt: '#8a8a40', bunch: 0.75 },
-    { kind: 'fern', per: 210, from: 34, to: -44, h: [0.16, 1.15], col: '#5f8a42', alt: '#8a9446', bunch: 0.93 },
+    { kind: 'bush', per: 2.6, from: 44, to: -70, h: [0.5, 1.15], col: '#5d7a3a', alt: '#8a8a40', bunch: 0.75 },
+    { kind: 'fern', per: 270, from: 58, to: -44, h: [0.16, 1.15], col: '#5f8a42', alt: '#8a9446', bunch: 0.93 },
     { kind: 'horsetail', per: 70, from: 10, to: -52, h: [0.5, 1.5], col: '#6c9550', bunch: 0.55, bank: 1 }],
   air: { ...F.air, sky: ['#7d9db0', '#f1dfb6'], fog: '#c6cfc0', glow: '#ffe2a6', sun: sun(0.72, 0.42), thick: 0.013, far: 0.0024, wet: 0.5, dust: 0.35, sat: 1.05 } };
 /** a giant of the forest, down for years, a unit long: its root plate stands up like a wall with the earth still in it, its broken arms point at the sky, and ferns and small trees grow along its back */
