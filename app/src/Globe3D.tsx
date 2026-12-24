@@ -367,14 +367,27 @@ float heightAt(vec2 uv, out float land) {
 // area of an animal, the finds, the climate rocks and the motion arrows (and the names over the canvas, placeMarks)
 const CUT = `uniform vec3 uN[3]; uniform float uCut;
 bool cutAway(vec3 p) { return uCut > 0.5 && dot(p, uN[0]) > 0.0 && dot(p, uN[1]) > 0.0 && dot(p, uN[2]) > 0.0; }`;
-const VS = `
+// How far each corner of the sphere is raised is worked out once for a moment, into a small picture with a point for every corner (RISE_FS), and the corners only look it up. Worked out at every corner in every frame, a dozen
+// readings of the maps for each of fifty thousand, far side and all, it had cost more than the ground itself in a small moving picture (24 Dec 2026).
+const RISE_M = 12000;   // (metres: more than the highest ground there is)
+const RISE_FS = `
+precision highp float; precision highp int;
 #define LTEX(T, uv) textureLod(T, uv, 0.0)
 ${SAMPLE}
-uniform float uExag;
-out vec3 vP; out vec3 vW;
+uniform highp sampler2D uCorners; layout(location = 0) out vec4 o;
 void main() {
-  vec3 p = normalize(position); float land; float e = heightAt(uvOf(p), land);
-  float r = 1.0 + land * max(e, 0.0) / 6371000.0 * uExag;
+  ivec2 c = ivec2(gl_FragCoord.xy); vec3 p = texelFetch(uCorners, c, 0).xyz; if (dot(p, p) < 0.5) { o = vec4(0.0); return; }
+  float land; float e = heightAt(uvOf(p), land);
+  int v = int(clamp(land * max(e, 0.0) / ${RISE_M}.0, 0.0, 1.0) * 16777215.0 + 0.5);   // (in three bytes: a picture any device can paint and read)
+  o = vec4(float(v >> 16), float((v >> 8) & 255), float(v & 255), 255.0) / 255.0;
+}`;
+const VS = `
+uniform sampler2D uRise0, uRise1; uniform float uMix, uExag;
+out vec3 vP; out vec3 vW;
+float rise(sampler2D T) { int w = textureSize(T, 0).x; vec3 q = texelFetch(T, ivec2(gl_VertexID % w, gl_VertexID / w), 0).rgb; return dot(q, vec3(16711680.0, 65280.0, 255.0)) / 16777215.0; }
+void main() {
+  vec3 p = normalize(position); float h = uMix >= 0.999 ? rise(uRise1) : uMix <= 0.001 ? rise(uRise0) : mix(rise(uRise0), rise(uRise1), uMix);
+  float r = 1.0 + h * ${RISE_M}.0 / 6371000.0 * uExag;
   vP = p; vec4 w = modelMatrix * vec4(p * r, 1.0); vW = w.xyz;
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
@@ -863,8 +876,17 @@ export function Globe3D() {
       uN: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] }, uCut: { value: 0 },   // (beneath the ground: the cut's three directions, and whether it is open)
     };
     // the sphere: each corner shared by the triangles that meet there (moment/ball.ts)
-    const earth = new THREE.Mesh(ball(phone ? 72 : 140),
-      new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3 }));
+    const sphere = ball(phone ? 72 : 140), CORNERS = sphere.getAttribute('position'), CW = Math.ceil(Math.sqrt(CORNERS.count)), cpos = new Float32Array(CW * CW * 4); for (let i = 0; i < CORNERS.count; i++) { cpos[i * 4] = CORNERS.getX(i); cpos[i * 4 + 1] = CORNERS.getY(i); cpos[i * 4 + 2] = CORNERS.getZ(i); }
+    const corners = new THREE.DataTexture(cpos, CW, CW, THREE.RGBAFormat, THREE.FloatType); corners.needsUpdate = true;
+    const RISE = [0, 1].map(() => ({ rt: new THREE.WebGLRenderTarget(CW, CW, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false }), key: '' })), UR = { uRise0: { value: RISE[0].rt.texture }, uRise1: { value: RISE[1].rt.texture } }, riseMix = { value: 0 };
+    const riseScene = new THREE.Scene(); riseScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { ...U, uMix: riseMix, uCorners: { value: corners } }, glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.NoBlending, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: RISE_FS })));
+    /** the corners' heights, for the one or two moments the globe shows, painted again only when something they are read from has changed */
+    const raise = () => { if (!earth.visible) return; const V = U as unknown as Record<string, { value: unknown }>, mix = U.uMix.value; for (const k of [0, 1]) { if (k ? mix <= 0.001 : mix >= 0.999) continue;
+        const key = ['uH', 'uL', 'uMask', 'uCell', 'uDrop'].map(n => { const v = V[n + k].value; return v instanceof THREE.Texture ? v.id + '.' + v.version : v; }).join() + ',' + U.uIceOn.value + ',' + U.uDome.value;
+        if (RISE[k].key !== key && RISE[1 - k].key === key) { RISE.reverse(); UR.uRise0.value = RISE[0].rt.texture; UR.uRise1.value = RISE[1].rt.texture; }   // (the moment shown has become the one that fades away)
+        if (RISE[k].key === key) continue; RISE[k].key = key; riseMix.value = k; renderer.setRenderTarget(RISE[k].rt); renderer.render(riseScene, blitCam); PERF.raised++; } };
+    const earth = new THREE.Mesh(sphere,
+      new THREE.ShaderMaterial({ uniforms: { ...U, ...UR }, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3 }));
     earth.visible = false; scene.add(earth);
     // where the chosen animal is known from: the same sphere drawn again over the ground, shaded only round its dig sites (setRange)
     const RW = phone ? 1024 : 2048, RH = RW / 2, rcv = document.createElement('canvas'); rcv.width = RW; rcv.height = RH;
@@ -988,7 +1010,7 @@ export function Globe3D() {
     const rocksNear = (b: Built, p: THREE.Vector3) => { if (!ROCK.d || b.deep) return undefined; const n = [0, 0, 0, 0], c = Math.cos(600 / 6371);
       for (const r of rocksAt(b)) if (r.v.dot(p) > c) n[r.k]++; return n; };
     // the ground's shader is by far the longest to make ready: it is begun at once, beside the page's work, and the Earth waits for it (the rest are begun behind it, so no frame ever has to stop for one)
-    const compiled = renderer.compileAsync(earth, camera, scene).then(() => {}, () => {}); renderer.compile(scene, camera); renderer.compile(blitScene, blitCam);
+    const compiled = renderer.compileAsync(earth, camera, scene).then(() => {}, () => {}); renderer.compile(scene, camera); renderer.compile(blitScene, blitCam); renderer.compile(riseScene, blitCam);
     // names and places: words and buttons over the canvas, each tied to its plate and placed after every frame
     const overlay = document.createElement('div'); overlay.className = 'g3-marks'; el.appendChild(overlay);
     const tapEl = document.createElement('i'); tapEl.className = 'g3-tap'; tapEl.setAttribute('aria-hidden', 'true'); tapEl.style.visibility = 'hidden'; el.appendChild(tapEl);
@@ -1487,9 +1509,9 @@ export function Globe3D() {
     const touched = { v: false }; let stepping: string | null = null;
     const CMP = { ro: NaN, st: -1 };   // (what the compass shows now)   // (the site being stepped into, for the checks)
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
-    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, strips: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
+    const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, strips: 0, raised: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: how many of its pictures came late at the smallest size: such a device turns the Earth for a few seconds only)
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, then lets it stand, sharp)
     let drawnPR = 0;   // (the sharpness of the picture on the canvas: its own, or a lighter one's; 0, none yet)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
@@ -1516,14 +1538,14 @@ export function Globe3D() {
       if (L.inside) cutFrame(f, r, u, CUT_AIM).forEach((v, i) => U.uN.value[i].set(v[0], v[1], v[2]));   // (the cut turns with the reader: it always faces them)
       U.uCam.value.copy(camera.position); };
     // a moving frame: smaller, and stretched over the canvas
-    const drawLight = () => { SH.y = -1; drawnPR = prMove; scale(prMove); const rw = Math.max(1, Math.round(BOX.w * prMove)), rh = Math.max(1, Math.round(BOX.h * prMove)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
+    const drawLight = () => { raise(); SH.y = -1; drawnPR = prMove; scale(prMove); const rw = Math.max(1, Math.round(BOX.w * prMove)), rh = Math.max(1, Math.round(BOX.h * prMove)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
       renderer.setRenderTarget(moveRT); renderer.render(scene, camera); lay(moveRT, null); PERF.light++; };
     // the sharp one, a strip of it now, from the top down (all: the whole of it, for a check that reads the canvas at once). How much a frame may carry follows how soon the next frame came: a half, a quarter, down to a
     // sixty-fourth. True when the last strip is in and the picture is shown
     const SH = { y: -1, part: 8, at: 0, n: 0 }, sharpen = (now: number, all = false) => { const w = renderer.domElement.width, h = renderer.domElement.height;
       if (still.width !== w || still.height !== h) { still.setSize(w, h); SH.y = -1; } if (SH.y < 0 || all) { SH.y = 0; SH.n = 0; }
       if (SH.n && !all) { const iv = now - SH.at; if (iv < 40 && SH.part > 2) SH.part /= 2; else if (iv > 70 && SH.part < 64) SH.part *= 2; }
-      const rows = Math.ceil(h / (all ? 2 : SH.part)); if (strip.width !== w || strip.height !== rows) strip.setSize(w, rows); scale(PR_FULL);
+      const rows = Math.ceil(h / (all ? 2 : SH.part)); if (strip.width !== w || strip.height !== rows) strip.setSize(w, rows); scale(PR_FULL); raise();
       do { const y = h - SH.y - rows;   // (each strip is the whole picture's own frame, let hang over the strip's edges: so it is, to the point, what it would have been in one piece)
         strip.viewport.set(0, -y, w, h); renderer.setRenderTarget(strip); renderer.render(scene, camera); still.viewport.set(0, y, w, rows); lay(strip, still); SH.y += rows; SH.n++; } while (all && SH.y < h);
       SH.at = now; PERF.strips++; if (SH.y < h) return; lay(still, null); SH.y = -1; drawnPR = PR_FULL; };
@@ -1562,7 +1584,7 @@ export function Globe3D() {
       const light = !force && (spin || now - lastMove < 200 || !drawnPR), p0 = performance.now(); let drew = force;
       if (force) { light0(); dirty = false; sharpen(now, true); }
       else if (light) { if (anim || dirty || !drawnPR || (moved && !(spin && now - lastDraw < spinGap - 3))) { drew = true;
-        if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && ++tired > 60) controls.autoRotate = false; } dirty = false; light0(); drawLight(); } }
+        if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } dirty = false; light0(); drawLight(); } }
       else { if (dirty) { dirty = false; SH.y = -1; placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
       if (drew) { lastDraw = now; cost = 0; const p1 = performance.now();
       // (a frame a hook forces is the view as it stands: its names are placed as at rest, whatever moved to get there)
@@ -2048,7 +2070,7 @@ export function Globe3D() {
         const g = renderer.getContext(); return { px: drawnPR, w: g.drawingBufferWidth, h: g.drawingBufferHeight, url: renderer.domElement.toDataURL('image/jpeg', 0.9) }; },
     }; });
     engineIn.catch(() => setStatus('The globe could not load.')); show(want >= 0 ? want : t);
-    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { live = false; offPace(); maker.stop(); overlay.remove(); ro.disconnect(); roCard.disconnect(); controls.dispose(); moveRT.dispose(); strip.dispose(); still.dispose(); for (const q of RISE) q.rt.dispose(); corners.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
