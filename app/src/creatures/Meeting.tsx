@@ -17,7 +17,7 @@ import { ask as sculptIt, lidOf, type Ask, type Spot } from './body/paint';
 
 const mixed = (a: number, b: number, u: number) => a + (b - a) * u;
 /** in a real land where there is one and the device can paint it (Stroll.tsx); on the plain painted country otherwise, and in the sea */
-export function Meeting(o: { id: string; scene: string; label: string; className?: string; cm: number }) { const s = sheetOf(o.id), [flat, setFlat] = useState(false); return s && !flat && solidOf(s) && COUNTRIES[o.scene] && stage() ? <Stroll {...o} fail={() => setFlat(true)} /> : <Before {...o} />; }
+export function Meeting(o: { id: string; scene: string; label: string; className?: string; cm: number; /** what the line under the picture calls it */ name?: string }) { const s = sheetOf(o.id), [flat, setFlat] = useState(false); return s && !flat && solidOf(s) && COUNTRIES[o.scene] && stage() ? <Stroll {...o} fail={() => setFlat(true)} /> : <Before {...o} />; }
 function Before({ id, scene, label, className, cm }: { id: string; scene: string; label: string; className?: string; cm: number }) {
   const cv = useRef<HTMLCanvasElement>(null), s = sheetOf(id), body = s && solidOf(s);
   useEffect(() => { const c = cv.current; if (!c || !s || !body) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, seed = hash(s.id.length, s.id.charCodeAt(0), s.id.charCodeAt(s.id.length - 1)) * 40, m = moverFor(body, seed), wet = scene === 'sea', kid = castSheet(wet ? 'kid-swims' : 'kid')!, L = Math.max(1, Math.min(1.5, cm / 100)), len = s.len, rest = still ? 36 : 0;

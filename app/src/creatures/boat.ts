@@ -1,3 +1,37 @@
-// A small wooden boat, for whoever stays up in the air while the others swim (docs/PARTY.md).
-import type { Layer } from '../engine/stage';
-export function boatOf(_at: { x: number; y: number; z: number; h: number }, _X: number): Layer { return { solid: true, paint() { /* yet to be made */ } }; }
+// A small wooden boat, for whoever stays up in the air while the others swim (docs/PARTY.md): a rowing boat of five overlapping planks a side, seen from under it, and round it the top of the water, bright and never still.
+// It is painted by the land's own means (engine/stage.ts, Layer), in the land's own light and the sea's own haze. Its middle is at the waterline; metres; x to its bow, y up, z to its right.
+import type { Layer, Paint } from '../engine/stage';
+import { LAYER } from '../land/paint';
+
+const HALF = 1.18, N = 26, M = 10, sm = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+/** at a share u of the way from stern (0) to bow (1): how far along it is, how wide there, how deep the keel goes, how high the side stands */
+const rib = (u: number) => { const x = -HALF + 2 * HALF * u, stern = 0.62 + 0.38 * sm(0, 0.4, u), bow = Math.sqrt(Math.max(0, 1 - Math.pow(sm(0.42, 1.02, u), 1.5) * 1)); return { x, b: 0.38 * stern * bow + 0.012, k: 0.24 * (0.55 + 0.45 * sm(0, 0.35, u)) * (1 - sm(0.72, 1.04, u) * 0.95), g: 0.10 + 0.05 * (1 - sm(0, 0.4, u)) + 0.20 * Math.pow(sm(0.45, 1, u), 1.6) }; };
+/** a place on its side: v 0 the keel, 1 the top; `off`: so far in from the outside */
+const hull = (u: number, v: number, off: number): [number, number, number] => { const r = rib(u), b = Math.max(0.004, r.b - off); return [r.x + 0.10 * (v - 0.5) * sm(0.7, 1, u), -r.k + off * (1 - v) + (r.k + r.g) * Math.pow(v, 1.5), b * (1 - Math.pow(1 - v, 2.1))]; };
+/** its shape: a place, the way it faces, and what it is (0 a plank outside, 1 inside, 2 the rail and the keel), and how far up its side */
+function shape() { const P: number[] = [], put = (p: number[], n: number[], k: number, v: number) => { P.push(...p, ...n, k, v); }, quad = (q: number[][], k: number, v: number[]) => { const a = q[1].map((x, i) => x - q[0][i]), b = q[2].map((x, i) => x - q[0][i]), n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n) || 1; for (const i of [0, 1, 2, 2, 1, 3]) put(q[i], n.map(x => x / l), k, v[i]); };
+  for (const s of [1, -1]) for (const [k, off] of [[0, 0], [1, 0.03]]) for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const at = (a: number, b: number) => { const p = hull(a / N, b / M, off); return [p[0], p[1], p[2] * s]; }; quad([at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)], k, [j / M, j / M, (j + 1) / M, (j + 1) / M]); }
+  const box = (a: number[], b: number[]) => { const c = (i: number) => [i & 1 ? b[0] : a[0], i & 2 ? b[1] : a[1], i & 4 ? b[2] : a[2]]; for (const f of [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 4, 5], [2, 3, 6, 7], [0, 2, 4, 6], [1, 3, 5, 7]]) quad(f.map(c), 2, [1, 1, 1, 1]); };
+  for (const s of [1, -1]) for (let i = 0; i < N; i++) { const a = hull(i / N, 1, 0), b = hull((i + 1) / N, 1, 0), e = 0.022; for (const [y0, z0, y1, z1] of [[-e, e, -e, -e * 1.6], [-e, e, e * 0.6, e], [e * 0.6, e, e * 0.6, -e * 1.6]]) quad([[a[0], a[1] + y0, (a[2] + z0) * s], [b[0], b[1] + y0, (b[2] + z0) * s], [a[0], a[1] + y1, (a[2] + z1) * s], [b[0], b[1] + y1, (b[2] + z1) * s]], 2, [1, 1, 1, 1]); }   // the rail
+  for (let i = 0; i < N; i++) { const a = rib(i / N), b = rib((i + 1) / N); quad([[a.x, -a.k - 0.045, 0.014], [b.x, -b.k - 0.045, 0.014], [a.x, -a.k + 0.02, 0.014], [b.x, -b.k + 0.02, 0.014]], 2, [0, 0, 0, 0]); quad([[a.x, -a.k - 0.045, -0.014], [b.x, -b.k - 0.045, -0.014], [a.x, -a.k + 0.02, -0.014], [b.x, -b.k + 0.02, -0.014]], 2, [0, 0, 0, 0]); quad([[a.x, -a.k - 0.045, 0.014], [b.x, -b.k - 0.045, 0.014], [a.x, -a.k - 0.045, -0.014], [b.x, -b.k - 0.045, -0.014]], 2, [0, 0, 0, 0]); }   // the keel
+  { const w = rib(0); box([w.x - 0.012, -w.k, -w.b], [w.x + 0.02, w.g, w.b]); } for (const u of [0.24, 0.5]) { const r = rib(u); box([r.x - 0.10, 0.02, -r.b * 0.93], [r.x + 0.10, 0.045, r.b * 0.93]); }   // the board across its stern, and two to sit on
+  return new Float32Array(P); }
+
+const VS = LAYER.HEAD + LAYER.AIR + `layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 k; out vec3 w, N, q; out vec2 K; uniform mat4 PV; uniform vec4 at; uniform vec2 rock;
+void main(){ float c=cos(at.w), s=sin(at.w); mat3 R=mat3(c,0.,s,0.,1.,0.,-s,0.,c); vec3 a=p; a.y+=a.x*rock.x+a.z*rock.y; q=p; w=R*a+at.xyz; N=R*n; K=k; gl_Position=PV*vec4(w,1.); }`;
+const FS = LAYER.HEAD + LAYER.AIR + `in vec3 w, N, q; in vec2 K; out vec4 o;
+void main(){ vec3 V=normalize(eye-w), n=normalize(N); if(dot(n,V)<0.) n=-n; float wet=smoothstep(.02,-.03,q.y);
+  float lap=fract(K.y*5.), grain=ns(vec2(q.x*7.,K.y*60.))*.6+ns(vec2(q.x*30.,K.y*130.))*.4; vec3 wood=mix(vec3(.46,.29,.16),vec3(.63,.43,.25),grain), red=vec3(.62,.19,.13)*(.86+.28*grain), c=K.x<.5?(K.y>.8?vec3(.90,.86,.74)*(.88+.2*grain):red):K.x<1.5?wood:wood*.86;
+  if(K.x<.5){ n=normalize(n+vec3(0.,(lap-.5)*.5,0.)); c*=mix(1.,.45,smoothstep(.10,.0,lap)*step(.05,K.y)); }   // (each plank lies over the one below it)
+  float day=max(0.,dot(n,sunD)); vec3 low=under>.5?mix(fogC,sky1,.5):shadeC; vec3 lit=lightC*day*.75+mix(shadeC,low,.6)*(.62+.38*n.y)+low*.30+glowC*.5*pow(max(0.,net(w.xz*1.8+w.y)),1.)*max(0.,-n.y+.35)*under; c*=lit; c*=mix(1.,.86,wet); if(K.x>.5&&K.x<1.5) c*=.55+.45*K.y;
+  o=vec4(air(c,w),1.); }`;
+/** the top of the water from below: it shines where the sky comes through, straight above, and shows the deep where one looks along it */
+const VW = LAYER.HEAD + LAYER.AIR + `out vec3 w; out vec2 q; uniform mat4 PV; uniform vec4 at; void main(){ q=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.; w=vec3(at.x+q.x*7.,at.y,at.z+q.y*7.); gl_Position=PV*vec4(w,1.); }`;
+const FW = LAYER.HEAD + LAYER.AIR + `in vec3 w; in vec2 q; out vec4 o; uniform vec4 at;
+void main(){ vec3 d=normalize(w-eye); vec2 p=w.xz; float a=ns(p*1.7+vec2(T*.35,T*.2))-.5, b=ns(p*4.3-vec2(T*.5,-T*.4))-.5, f=ns(p*9.7+vec2(-T*.7,T*.6))-.5; float up=clamp(d.y+a*.30+b*.22+f*.10,0.,1.); vec3 c=mix(mix(fogC,sky1,.55),mix(sky0,vec3(1.),.35),smoothstep(.12,.62,up)); c+=glowC*.55*smoothstep(.17,.34,a*.6+b*.6+f*.4+.10);
+  float c0=cos(at.w), s0=sin(at.w); vec2 r=vec2(dot(p-at.xz,vec2(c0,s0)),dot(p-at.xz,vec2(-s0,c0))); float e=length(r/vec2(1.22,.44)); c+=glowC*.5*smoothstep(1.35,1.05,e)*smoothstep(.95,1.04,e);   // (a bright line where the boat lies in it)
+  float k=smoothstep(1.,.25,length(q))*mix(.40,.72,smoothstep(.05,.4,d.y)); if(e<1.) k*=smoothstep(.93,1.,e); o=vec4(air(c,w),k); }`;
+/** at: where it lies in the animal's own frame, metres, and which way it points; X: how far along the land the animal has come */
+export function boatOf(at: { x: number; y: number; z: number; h: number }, X: number): Layer[] { const put = (P: Paint, u: (n: string) => WebGLUniformLocation | null) => P.gl.uniform4f(u('at'), X + at.x, at.y, at.z, at.h);
+  return [{ solid: true, paint(P) { const g = P.gl, u = P.use('boat', VS, FS), B = P.keep('boat', () => { const D = shape(), vao = g.createVertexArray()!; g.bindVertexArray(vao); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, D, g.STATIC_DRAW); [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([i, n, o]) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, g.FLOAT, false, 32, o); }); return { vao, n: D.length / 8 }; }); put(P, u); g.uniform2f(u('rock'), 0.03 * Math.sin(P.S.t * 0.9), 0.05 * Math.sin(P.S.t * 1.3 + 1)); g.disable(g.CULL_FACE); g.bindVertexArray(B.vao); g.drawArrays(g.TRIANGLES, 0, B.n); } },
+    { paint(P) { const g = P.gl, u = P.use('top', VW, FW); put(P, u); g.bindVertexArray(P.none); g.disable(g.CULL_FACE); g.enable(g.BLEND); g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.depthMask(true); g.disable(g.BLEND); } }]; }
