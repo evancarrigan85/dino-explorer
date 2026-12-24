@@ -74,7 +74,7 @@ export function personOf(s: Sheet): Body {
 
 /** the whole skin of a person, `q` 1 for a close look */
 export function buildPerson(b: Body, q = 1): Skin { const p = b.person!, names = boneNames(b.spine.length), N = (n: string) => names.indexOf(n), last = b.spine[b.spine.length - 1], at = (u: number, v: number, w = 0): V3 => [last[0] + u * b.K, last[1] + v * b.K, w * b.K];
-  const inHead = (s: Shape): Shape => s.kind === 'loft' ? s : s.kind === 'lump' ? { ...s, c: at(...s.c), r: [s.r[0] * b.K, s.r[1] * b.K, s.r[2] * b.K], k: (s.k ?? 0.05) * b.K } : { ...s, a: at(...s.a), b: at(...s.b), ra: s.ra * b.K, rb: s.rb * b.K, k: (s.k ?? 0.05) * b.K };
+  const inHead = (s: Shape): Shape => s.kind === 'loft' || s.kind === 'cord' ? s : s.kind === 'lump' ? { ...s, c: at(...s.c), r: [s.r[0] * b.K, s.r[1] * b.K, s.r[2] * b.K], k: (s.k ?? 0.05) * b.K } : { ...s, a: at(...s.a), b: at(...s.b), ra: s.ra * b.K, rb: s.rb * b.K, k: (s.k ?? 0.05) * b.K };
   const trunk: Loft = { kind: 'loft', k: 0, box: 2.25, at: b.spine.map((n, i) => ({ p: [n[0], n[1]] as [number, number], up: n[2], dn: n[3], w: n[4], bones: [['s' + i, 1]] as [string, number][] })) }, skull: Loft = { kind: 'loft', box: b.box, k: 0.008, at: b.skull.map(([u, t, d, w]) => ({ p: at(u, (t + d) / 2).slice(0, 2) as [number, number], up: (t - d) / 2 * b.K, dn: (t - d) / 2 * b.K, w: w * b.K, bones: [['head', 1]] as [string, number][] })) };
   const shapes = mirrored([trunk, ...p.shapes, skull, ...p.head.map(inHead)]);
   // lines close together at the head, the hands and the feet
