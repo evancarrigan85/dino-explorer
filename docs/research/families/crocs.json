@@ -1,0 +1,330 @@
+{
+ "id": "crocs",
+ "name": "The crocodile line",
+ "short": "crocodile",
+ "line": "Hunters, plant-eaters, runners and swimmers. Hundreds of kinds have come and gone, and fewer than thirty live today.",
+ "land": "river",
+ "members": [
+  {
+   "id": "saurosuchus",
+   "name": "Saurosuchus",
+   "say": "A big hunter on land, before the giant dinosaurs. It walked on four legs.",
+   "how": [
+    {
+     "says": "It had a deep skull and saw-edged teeth, like the big meat-eating dinosaurs that came later.",
+     "status": "documented",
+     "refs": [
+      "fawcett2023"
+     ]
+    },
+    {
+     "says": "Its bite, worked out from a young one’s skull, was weak for its size. So perhaps it left the bones and ate the soft parts.",
+     "status": "inferred",
+     "refs": [
+      "fawcett2023"
+     ]
+    },
+    {
+     "says": "The shape of its brain space suggests a very good nose.",
+     "status": "inferred",
+     "refs": [
+      "vonbaczko2023"
+     ]
+    }
+   ],
+   "land": "dry"
+  },
+  {
+   "id": "desmatosuchus",
+   "name": "Desmatosuchus",
+   "say": "A walking fortress with a turned-up nose.",
+   "how": [
+    {
+     "says": "Two big curved spikes stuck out from its shoulders.",
+     "status": "documented",
+     "refs": [
+      "small2002"
+     ]
+    },
+    {
+     "says": "The tip of its snout had no teeth, and probably had a horny cover, like a beak.",
+     "status": "inferred",
+     "refs": [
+      "small2002"
+     ]
+    },
+    {
+     "says": "It may have dug for its dinner: plants, insects, or both.",
+     "status": "inferred",
+     "refs": [
+      "small2002",
+      "desojo2013"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "effigia",
+   "name": "Effigia",
+   "say": "It looks like a dinosaur. It isn’t one: it is on the crocodiles’ side of the family.",
+   "how": [
+    {
+     "says": "Its body was built very like the ostrich dinosaurs, which came much later.",
+     "status": "documented",
+     "refs": [
+      "nesbitt2006b"
+     ]
+    },
+    {
+     "says": "It had no teeth. It may have had a beak.",
+     "status": "inferred",
+     "refs": [
+      "nesbitt2007"
+     ]
+    },
+    {
+     "says": "Its jaw was weak, so it probably picked soft plants.",
+     "status": "inferred",
+     "refs": [
+      "bestwick2021"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "terrestrisuchus",
+   "name": "Terrestrisuchus",
+   "say": "A small, slender one, on long thin legs.",
+   "how": [
+    {
+     "says": "It walked on its toes, on four legs, with its body held high.",
+     "status": "inferred",
+     "refs": [
+      "spiekman2024"
+     ]
+    },
+    {
+     "says": "The bones cut open to look inside all seem to have been still growing, so nobody knows its full size.",
+     "status": "inferred",
+     "refs": [
+      "spiekman2024"
+     ]
+    },
+    {
+     "says": "Its bones were found in old cracks in the rock in Wales.",
+     "status": "documented",
+     "refs": [
+      "spiekman2023"
+     ]
+    }
+   ],
+   "land": "dry",
+   "own": {
+    "t": [
+     206,
+     201
+    ],
+    "sz": "About 75 cm, perhaps not fully grown",
+    "at": "Wales, UK"
+   }
+  },
+  {
+   "id": "cricosaurus",
+   "name": "Cricosaurus",
+   "say": "A crocodile cousin that went to sea and grew flippers.",
+   "how": [
+    {
+     "says": "Its skin was smooth, with no scales and no bony plates.",
+     "status": "documented",
+     "refs": [
+      "spindler2021"
+     ]
+    },
+    {
+     "says": "The bones at the end of its tail bend down, so it had a tail fin.",
+     "status": "inferred",
+     "refs": [
+      "sachs2021",
+      "spindler2021"
+     ]
+    },
+    {
+     "says": "Teeth from its close family suggest they were warmer than the sea around them.",
+     "status": "inferred",
+     "refs": [
+      "seon2020"
+     ]
+    }
+   ],
+   "land": "sea",
+   "own": {
+    "t": [
+     152,
+     149
+    ],
+    "sz": "About 2 m",
+    "at": "Bavaria, Germany"
+   }
+  },
+  {
+   "id": "sarcosuchus",
+   "name": "Sarcosuchus",
+   "say": "One of the biggest of them all. It lived in rivers where the Sahara is now.",
+   "how": [
+    {
+     "says": "The end of its long snout swelled into a big bump.",
+     "status": "documented",
+     "refs": [
+      "sereno2001"
+     ]
+    },
+    {
+     "says": "It may have caught dinosaurs as well as fish. But it probably couldn’t do the “death roll”, a spin some crocodiles use on big prey.",
+     "status": "inferred",
+     "refs": [
+      "sereno2001",
+      "blanco2014"
+     ]
+    },
+    {
+     "says": "Its length is worked out from the size of its head. Newer sums make it shorter than people first thought.",
+     "status": "inferred",
+     "refs": [
+      "sereno2001",
+      "obrien2019"
+     ]
+    }
+   ],
+   "land": "river"
+  },
+  {
+   "id": "anatosuchus",
+   "name": "Anatosuchus",
+   "say": "A little one with a wide, flat face. It lived beside Sarcosuchus.",
+   "how": [
+    {
+     "says": "Its snout was flat and broad, with small hooked teeth.",
+     "status": "documented",
+     "refs": [
+      "sereno2009"
+     ]
+    },
+    {
+     "says": "It had big hands with long, flat claws.",
+     "status": "documented",
+     "refs": [
+      "sereno2009"
+     ]
+    },
+    {
+     "says": "It may have hunted frogs and small fish in the shallows, or dug for soft little animals.",
+     "status": "inferred",
+     "refs": [
+      "sereno2009"
+     ]
+    }
+   ],
+   "land": "river",
+   "own": {
+    "t": [
+     112,
+     110
+    ],
+    "sz": "About 70 cm",
+    "at": "Gadoufaoua, Niger"
+   }
+  },
+  {
+   "id": "kaprosuchus",
+   "name": "Kaprosuchus",
+   "say": "Tusks like a wild boar’s. So far, only its skull has been found.",
+   "how": [
+    {
+     "says": "Three pairs of long teeth stuck out past its jaws.",
+     "status": "documented",
+     "refs": [
+      "sereno2009"
+     ]
+    },
+    {
+     "says": "Its eyes faced partly forward, so it may have judged distance well.",
+     "status": "inferred",
+     "refs": [
+      "sereno2009"
+     ]
+    },
+    {
+     "says": "Those who named it think it hunted on land. Others think its group lived partly in water.",
+     "status": "inferred",
+     "refs": [
+      "sereno2009",
+      "wilberg2019"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "simosuchus",
+   "name": "Simosuchus",
+   "say": "Probably a plant-eater, with a nose as flat as a pug’s.",
+   "how": [
+    {
+     "says": "Bony plates covered its back, its belly and its tail.",
+     "status": "documented",
+     "refs": [
+      "hill2010"
+     ]
+    },
+    {
+     "says": "Its teeth had several points each, which suits chewing plants.",
+     "status": "inferred",
+     "refs": [
+      "buckley2000",
+      "kley2010",
+      "melstrom2019"
+     ]
+    },
+    {
+     "says": "Its tail was very short, and probably little use for swimming.",
+     "status": "inferred",
+     "refs": [
+      "georgi2010"
+     ]
+    }
+   ],
+   "land": "dry"
+  },
+  {
+   "id": "saltwater-crocodile",
+   "name": "Saltwater crocodile",
+   "say": "The biggest reptile alive today.",
+   "how": [
+    {
+     "says": "It rides the currents to travel long distances.",
+     "status": "documented",
+     "refs": [
+      "campbell2010"
+     ]
+    },
+    {
+     "says": "Glands in its tongue get rid of extra salt.",
+     "status": "documented",
+     "refs": [
+      "taplin1981"
+     ]
+    },
+    {
+     "says": "Its own branch, the true crocodiles, is young. It began tens of millions of years after T. rex died out.",
+     "status": "inferred",
+     "refs": [
+      "oaks2011"
+     ]
+    }
+   ],
+   "land": "swamp"
+  }
+ ]
+}

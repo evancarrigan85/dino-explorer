@@ -1,0 +1,202 @@
+THE SYNAPSIDS: papers, and what tools/verify_refs.py answered (24 Dec 2026)
+Every paper below was matched in Crossref by a copy of tools/verify_refs.py run beside this file. Nothing is cited from memory.
+“read” says how much of each paper could be seen here. Only Crossref answered; nature.com, peerj.com, PMC and Europe PMC are closed to this session. Before release, someone should open the papers whose findings are marked as reported.
+
+== 1. ON THE PAGE ==
+ok   angielczyk2009: 10.1007/s12052-009-0117-4 | Angielczyk 2009. Dimetrodon Is Not a Dinosaur: Using Tree Thinking to Understand the Ancient Relatives of Mammals and their Evolution. Evolution: Education and Outreach. [already in refs.json]
+     read: title and record only; the wording also leans on the card already on the site
+     Dimetrodon (documented): There is one opening in its skull behind each eye. That is the mark of our side of the family.
+ok   brink2014: 10.1038/ncomms4269 | Brink, Reisz 2014. Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon. Nature Communications. [already in refs.json]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Dimetrodon (documented): The big later kinds had teeth with saw edges, like steak knives.
+ok   marchetti2025: 10.1016/j.cub.2025.04.077 | Marchetti, Logghe, Buchwitz, et al. 2025. Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior. Current Biology. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Dimetrodon (inferred): It was probably scaly. Animals like it left prints of a scaly belly and tail where they lay down.
+ok   modesto1990: 10.1017/s0022336000019910 | Modesto, Reisz 1990. Taxonomic status of Edaphosaurus raymondi Case. Journal of Paleontology. [NEW]
+     read: abstract in Crossref
+     Edaphosaurus (documented): Its family holds some of the oldest plant-eaters with a backbone known on land.
+ok   modesto1992: 10.1139/e92-210 | Modesto, Reisz 1992. Restudy of Permo-Carboniferous synapsid Edaphosaurus novomexicanus Williston and Case, the oldest known herbivorous amniote. Canadian Journal of Earth Sciences. [NEW]
+     read: title and record only
+     Edaphosaurus (documented): Its family holds some of the oldest plant-eaters with a backbone known on land.
+ok   huttenlocker2011: 10.1111/j.1475-4983.2011.01047.x | HUTTENLOCKER, MAZIERSKI, REISZ 2011. Comparative osteohistology of hyperelongate neural spines in the Edaphosauridae (Amniota: Synapsida). Palaeontology. [NEW]
+     read: abstract in Crossref
+     Edaphosaurus (inferred): Its sail and Dimetrodon’s came about separately. Two families ended up with sails.
+     Edaphosaurus (inferred): The sail may have been for showing off. The bone does not fit well with a sail for warming up in the sun.
+ok   benoit2017mosch: 10.7717/peerj.3496 | Benoit, Manger, Norton, et al. 2017. Synchrotron scanning reveals the palaeoneurology of the head-butting Moschops capensis (Therapsida, Dinocephalia). PeerJ. [NEW]
+     read: abstract in Crossref
+     Moschops (inferred): Thick bone closed in its brain on all sides. That fits an animal that butted heads.
+     Moschops (inferred): The part of its ear used for balance suggests that it held its head tipped steeply down.
+ok   day2015: 10.1098/rspb.2015.0834 | Day, Ramezani, Bowring, et al. 2015. When and how did the terrestrial mid-Permian mass extinction occur? Evidence from the tetrapod record of the Karoo Basin, South Africa. Proceedings of the Royal Society B: Biological Sciences. [already in refs.json]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Moschops (documented): Its whole group was gone by about 260 million years ago, long before the Great Dying.
+ok   kammerer2016: 10.7717/peerj.1608 | Kammerer 2016. Systematics of the Rubidgeinae (Therapsida: Gorgonopsia). PeerJ. [already in refs.json]
+     read: abstract in Crossref
+     Rubidgea (documented): It belongs to the group with the largest sabre-toothed hunters of its kind known from Africa.
+ok   whitney2020zip: 10.1098/rsbl.2020.0750 | Whitney, LeBlanc, Reynolds, et al. 2020. Convergent dental adaptations in the serrations of hypercarnivorous synapsids and dinosaurs. Biology Letters. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Rubidgea (documented): Some of its relatives had saw-edged teeth built like a meat-eating dinosaur’s, millions of years earlier.
+ok   benoit2016: 10.1038/srep25604 | Benoit, Manger, Rubidge 2016. Palaeoneurological clues to the evolution of defining mammalian soft tissue traits. Scientific Reports. [NEW]
+     read: abstract in Crossref
+     Rubidgea (inferred): It probably had no whiskers. In early relatives like it, the nerves of the snout branched inside the bone, as in a lizard.
+ok   benoit2019max: 10.1007/s10914-019-09467-8 | Benoit, Ruf, Miyamae, et al. 2020. The Evolution of the Maxillary Canal in Probainognathia (Cynodontia, Synapsida): Reassessment of the Homology of the Infraorbital Foramen in Mammalian Ancestors. Journal of Mammalian Evolution. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Cynognathus (inferred): It probably could not twitch whiskers. The nerves of its snout still branched inside the bone, not out in the skin as a cat’s do.
+ok   smith1987: 10.1016/0031-0182(87)90030-7 | Smith 1987. Helical burrow casts of therapsid origin from the Beaufort Group (Permian) of South Africa. Palaeogeography, Palaeoclimatology, Palaeoecology. [already in refs.json]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Diictodon (documented): Its skeletons have been found inside the filled-in burrows.
+ok   smith2021: 10.1016/j.palaeo.2021.110311 | Smith, Angielczyk, Benoit, et al. 2021. Neonate aggregation in the Permian dicynodont Diictodon (Therapsida, Anomodontia): Evidence for a reproductive function for burrows?. Palaeogeography, Palaeoclimatology, Palaeoecology. [already in refs.json]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Diictodon (documented): Its skeletons have been found inside the filled-in burrows.
+     Diictodon (inferred): A baby’s arm bone lay beside a grown-up at the bottom of one burrow. Some burrows may have been nurseries.
+ok   sullivan2003: 10.1098/rspb.2002.2189 | Sullivan, Reisz, Smith 2003. The Permian mammal-like herbivore Diictodon, the oldest known example of sexually dimorphic armament. Proceedings of the Royal Society of London. Series B: Biological Sciences. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Diictodon (inferred): Some had tusks and some had none. The ones with tusks were probably the males.
+ok   botha2020: 10.7717/peerj.10408 | Botha 2020. The paleobiology and paleoecology of South African Lystrosaurus. PeerJ. [NEW]
+     read: abstract in Crossref
+     Lystrosaurus (documented): It is one of the few four-legged animals known from both before and after the Great Dying.
+ok   smith2022: 10.1016/j.palaeo.2022.111207 | Smith, Botha, Viglietti 2022. Taphonomy of drought afflicted tetrapods in the Early Triassic Karoo Basin, South Africa. Palaeogeography, Palaeoclimatology, Palaeoecology. [NEW]
+     read: findings as quoted from the abstract. “No hair” is only what its authors told reporters, so it is no longer on the page
+     Lystrosaurus (inferred): Two fossils seem to have kept their skin, dried by a drought. It was covered in small bumps.
+ok   benoit2026: 10.1371/journal.pone.0345016 | Benoit, Fernandez, Botha 2026. The first non-mammalian synapsid embryo from the Triassic of South Africa. PLOS One. [NEW]
+     read: abstract in Crossref
+     Lystrosaurus (inferred): One baby was curled up so tightly that it was probably still inside its egg. No shell was found.
+ok   pinto2024: 10.1371/journal.pone.0297894 | Pinto, Marshall, Nesbitt, et al. 2024. Quantitative evidence for dimorphism suggests sexual selection in the maxillary caniniform process of Placerias hesternus. PLOS ONE. [NEW]
+     read: abstract in Crossref; the count of 41 comes from the paper’s own text as quoted in a search result
+     Placerias (documented): The bones of at least 41 of them came out of one quarry in Arizona.
+     Placerias (inferred): The bony points hung from its upper jaw. Some had long ones and some short, so perhaps they were males and females.
+ok   sulej2019: 10.1126/science.aal4853 | Sulej, Niedźwiedzki 2019. An elephant-sized Late Triassic synapsid with erect limbs. Science. [already in refs.json]
+     read: abstract in Crossref
+     Placerias (inferred): Its cousin Lisowicia, from Poland, grew about as big as an elephant.
+ok   wynd2017: 10.1080/02724634.2017.1421548 | Wynd, Peecook, Whitney, et al. 2017. The first occurrence of Cynognathus crateronotus (Cynodontia: Cynognathia) in Tanzania and Zambia, with implications for the age and biostratigraphic correlation of Triassic strata in southern Pangea. Journal of Vertebrate Paleontology. [NEW]
+     read: title and record only
+     Cynognathus (documented): It has been found in Africa and in Antarctica. The two were joined then.
+ok   hammer1990: 10.1017/s0954102090000219 | Hammer, Collinson, Ryan III 1990. A new Triassic vertebrate fauna from Antarctica and its depositional setting. Antarctic Science. [NEW]
+     read: abstract in Crossref
+     Cynognathus (documented): It has been found in Africa and in Antarctica. The two were joined then.
+ok   botha2000: 10.1671/0272-4634(2000)020[0705:gpdftb]2.0.co;2 | Botha, Chinsamy 2001. Growth patterns deduced from the bone histology of the cynodonts Diademodon and Cynognathus. Journal of Vertebrate Paleontology. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Cynognathus (inferred): Its bones show that it grew fast all year round.
+ok   benoit2026cyn: 10.1007/s00114-026-02133-z | Benoit, Buffa, Day 2026. The maxillary canal in Cynognathus and Diademodon (Cynodontia, Cynognathia). The Science of Nature. [NEW]
+     read: abstract in Crossref; it does not mention whiskers there. The step from nerve tunnel to whiskers is benoit2019max’s and benoit2016’s
+     Cynognathus (inferred): It probably could not twitch whiskers. The nerves of its snout still branched inside the bone, not out in the skin as a cat’s do.
+ok   rowe2011: 10.1126/science.1203117 | Rowe, Macrini, Luo 2011. Fossil Evidence on Origin of the Mammalian Brain. Science. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Morganucodon (inferred): The parts of its brain for smell and touch had grown. That suggests that it had fur to feel with.
+ok   mao2024: 10.1038/s41586-024-07235-0 | Mao, Zhang, Ren, et al. 2024. Fossils document evolutionary changes of jaw joint to mammalian middle ear. Nature. [NEW]
+     read: title in Crossref; the two joints as stated in its abstract, seen in a search result
+     Morganucodon (documented): It had two jaw joints on each side, the old kind and the kind we have.
+ok   newham2020: 10.1038/s41467-020-18898-4 | Newham, Gill, Brewer, et al. 2020. Reptile-like physiology in Early Jurassic stem-mammals. Nature Communications. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     Morganucodon (inferred): Fine rings in its teeth show that some lived for up to about 14 years.
+ok   ji2006: 10.1126/science.1123026 | Ji, Luo, Yuan, et al. 2006. A Swimming Mammaliaform from the Middle Jurassic and Ecomorphological Diversification of Early Mammals. Science. [NEW]
+     read: abstract in Crossref
+     Morganucodon (documented): Nobody has found its fur. Some of the oldest sure fur is on Castorocauda, a swimming relative from 30 to 40 million years later.
+ok   anthwal2013: 10.1111/j.1469-7580.2012.01526.x | Anthwal, Joshi, Tucker 2013. Evolution of the mammalian middle ear and jaw: adaptations and novel structures. Journal of Anatomy. [NEW]
+     read: abstract in Crossref
+     You (documented): Two tiny bones in each of your ears were once part of the jaw joint of animals like these.
+ok   mclean2011: 10.1038/nature09774 | McLean, Reno, Pollen, et al. 2011. Human-specific loss of regulatory DNA and the evolution of human-specific traits. Nature. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+     You (inferred): Most other mammals have whiskers. People lost theirs, and a missing piece of DNA may be part of the reason.
+ok   kamberov2018: 10.1016/j.jhevol.2018.10.008 | Kamberov, Guhan, DeMarchis, et al. 2018. Comparative evidence for the independent evolution of hair and sweat gland traits in primates. Journal of Human Evolution. [NEW]
+     read: abstract in Crossref
+     You (documented): You still have your fur. On the same patch of skin, people have about as many hairs as a chimpanzee. Most of ours are just very fine.
+
+== 2. BEHIND THE BODY NOTES ONLY (not cited on the page) ==
+ok   rega2012: 10.3158/2158-5520-5.1.104 | Rega, Noriega, Sumida, et al. 2012. Healed Fractures in the Neural Spines of an Associated Skeleton of Dimetrodon: Implications for Dorsal Sail Morphology and Function. Fieldiana Life and Earth Sciences. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   huttenlocker2010: 10.1002/jmor.10876 | Huttenlocker, Rega, Sumida 2010. Comparative anatomy and osteohistology of hyperelongate neural spines in the sphenacodontids Sphenacodon and Dimetrodon (Amniota: Synapsida). Journal of Morphology. [NEW]
+     read: title and record only
+ok   logghe2026: 10.4202/app.01338.2026 | Logghe, Buffa, Marchetti 2026. An exceptional Dimetropus pes imprint with scalation pattern from the lower Permian of Lodève and its broader implications for early synapsid palaeobiogeography and skin evolution. Acta Palaeontologica Polonica. [NEW]
+     read: abstract in Crossref
+ok   brocklehurst2025: 10.1371/journal.pbio.3003188 | Brocklehurst, Mercado, Angielczyk, et al. 2025. Adaptive landscapes unveil the complex evolutionary path from sprawling to upright forelimb function and posture in mammals. PLOS Biology. [NEW]
+     read: abstract in Crossref
+ok   bishop2024: 10.1126/sciadv.adr2722 | Bishop, Pierce 2024. Late acquisition of erect hindlimb posture and function in the forerunners of therian mammals. Science Advances. [NEW]
+     read: abstract in Crossref
+ok   hurlburt1999: 10.1080/02724634.1999.10011145 | Hurlburt 1999. Comparison of body mass estimation techniques, using Recent reptiles and the pelycosaur Edaphosaurus boanerges. Journal of Vertebrate Paleontology. [NEW]
+     read: title and record only
+ok   benoit2024mos: 10.26879/1377 | Benoit, Midzuk 2024. Estimating the endocranial volume and body mass of Anteosaurus, Jonkeria, and Moschops (Dinocephalia, Therapsida) using 3D sculpting. Palaeontologia Electronica. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   day2020tap: 10.25131/sajg.123.0012 | Day, Rubidge 2020. Biostratigraphy of the Tapinocephalus Assemblage Zone (Beaufort Group, Karoo Supergroup), South Africa. South African Journal of Geology. [NEW]
+     read: abstract in Crossref
+ok   kammerer2023: 10.1016/j.cub.2023.04.007 | Kammerer, Viglietti, Butler, et al. 2023. Rapid turnover of top predators in African terrestrial faunas around the Permian-Triassic mass extinction. Current Biology. [already in refs.json]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   lautenschlager2020: 10.1098/rspb.2020.1818 | Lautenschlager, Figueirido, Cashmore, et al. 2020. Morphological convergence obscures functional diversity in sabre-toothed carnivores. Proceedings of the Royal Society B: Biological Sciences. [NEW]
+     read: abstract in Crossref
+ok   ray2003: 10.1111/1475-4983.00292 | Ray, Chinsamy 2003. Functional aspects of the postcranial anatomy of the Permian dicynodont Diictodon and their ecological implications. Palaeontology. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   benoit2018ano: 10.1002/jmor.20804 | Benoit, Angielczyk, Miyamae, et al. 2018. Evolution of facial innervation in anomodont therapsids (Synapsida): Insights from X‐ray computerized microtomography. Journal of Morphology. [NEW]
+     read: abstract in Crossref
+ok   whitney2020tor: 10.1038/s42003-020-01207-6 | Whitney, Sidor 2020. Evidence of torpor in the tusks of Lystrosaurus from the Early Triassic of Antarctica. Communications Biology. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   botha2020lys: 10.25131/sajg.123.0015 | Botha, Smith 2020. Biostratigraphy of the Lystrosaurus declivis Assemblage Zone (Beaufort Group, Karoo Supergroup), South Africa. South African Journal of Geology. [NEW]
+     read: abstract in Crossref
+ok   green2010: 10.1111/j.1475-4983.2010.00944.x | GREEN, SCHWEITZER, LAMM 2010. Limb bone histology and growth in Placerias hesternus (Therapsida: Anomodontia) from the Upper Triassic of North America. Palaeontology. [already in refs.json]
+     read: abstract in Crossref
+ok   ramezani2014: 10.2475/06.2014.01 | Ramezani, Fastovsky, Bowring 2014. Revised chronostratigraphy of the Lower Chinle Formation strata in Arizona and New Mexico (USA): High-precision U-Pb geochronological constraints on the Late Triassic evolution of dinosaurs. American Journal of Science. [NEW]
+     read: title and record only
+ok   hancox2020: 10.25131/sajg.123.0016 | Hancox, Neveling, Rubidge 2020. Biostratigraphy of the Cynognathus Assemblage Zone (Beaufort Group, Karoo Supergroup), South Africa. South African Journal of Geology. [NEW]
+     read: abstract in Crossref
+ok   filippini2022: 10.4202/app.00919.2021 | Filippini, Abdala, Cassini 2022. Body mass estimation in Triassic cynodonts from Argentina based on limb variables. Acta Palaeontologica Polonica. [NEW]
+     read: title and record only; its size range for big cynognathians was seen in a search result
+ok   li2025: 10.1126/science.ads9734 | Li, D’Alba, Debruyn, et al. 2025. Mesozoic mammaliaforms illuminate the origins of pelage coloration. Science. [NEW]
+     read: abstract in Crossref
+ok   martin2015: 10.1038/nature14905 | Martin, Marugán-Lobón, Vullo, et al. 2015. A Cretaceous eutriconodont and integument evolution in early mammals. Nature. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   jenkins1976: 10.1098/rstb.1976.0022 | Jenkins, Jr, Parrington 1976. The postcranial skeletons of the Triassic mammals Eozostrodon, Megazostrodon and Erythrotherium. Philosophical Transactions of the Royal Society of London. B, Biological Sciences. [NEW]
+     read: abstract in Crossref
+ok   wilken2025: 10.1073/pnas.2516082122 | Wilken, Snipes, Ross, et al. 2025. Biomechanics of the mandibular middle ear of the cynodont Thrinaxodon and the evolution of mammal hearing. Proceedings of the National Academy of Sciences. [NEW]
+     read: abstract in Crossref
+ok   bajdek2016: 10.1111/let.12156 | Bajdek, Qvarnström, Owocki, et al. 2016. Microbiota and food residues including possible evidence of pre-mammalian hair in Upper Permian coprolites from Russia. Lethaia. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   araujo2022: 10.1038/s41586-022-04963-z | Araújo, David, Benoit, et al. 2022. Inner ear biomechanics reveals a Late Triassic origin for mammalian endothermy. Nature. [NEW]
+     read: abstract of its preprint, in Crossref
+ok   rey2017: 10.7554/elife.28589 | Rey, Amiot, Fourel, et al. 2017. Oxygen isotopes suggest elevated thermometabolism within multiple Permo-Triassic therapsid clades. eLife. [NEW]
+     read: findings as reported by the publisher, a repository or the authors’ press release (the paper’s own host is closed to this session)
+ok   norton2023: 10.1098/rstb.2022.0084 | Norton, Abdala, Benoit 2023. Craniodental anatomy in Permian–Jurassic Cynodontia and Mammaliaformes (Synapsida, Therapsida) as a gateway to defining mammalian soft tissue and behavioural traits. Philosophical Transactions of the Royal Society B. [NEW]
+     read: abstract in Crossref
+
+== 3. NOT MATCHED, SO NOT USED ==
+MISS berman2001 — closest: "Front Matter" (2002, ) sim=0.24
+MISS camp1956 — closest: "SALMONELLÆ IN REPTILES" (1957, ruskin) sim=0.49
+MISS chudinov1968 — closest: "Volume coding for BBA-protein structure" (1969, ) sim=0.22
+MISS gregory1926 — closest: "A STUDY OF THE FRESHWATER ISOPODAN AND AMPHIPODAN CRUSTACEA OF SOUTH AFRICA" (1926, barnard) sim=0.37
+MISS hunt1998 — closest: "Relativistic Precession around Rotating Neutron Stars: Effects Due to Frame Dragging and S" (1999, morsink, stella) sim=0.39
+MISS jenkins1971 — closest: "SYNTHESIS OF THE PHOSPHORUS–NITROGEN SKELETON" (1972, allcock) sim=0.43
+MISS modesto1995 — closest: "The external gills and ornamentation of skull roof bones of the Lower Permian tetrapodDisc" (1995, bratislava) sim=0.37
+MISS smith2014 — closest: "Patch clamp recordings of hair cells isolated from zebrafish auditory and vestibular end o" (2013, haden, einarsson) sim=0.31
+(wynd2017 missed under a shortened title and matched under its full one.)
+
+== 4. LINES FOR tools/source/refs_wanted.txt (new ones on the page; target x:families is a suggestion) ==
+marchetti2025 | Marchetti | 2025 | Early Permian synapsid impressions illuminate the origin of epidermal scales and aggregation behavior | x:families | 10.1016/j.cub.2025.04.077
+modesto1990 | Modesto | 1990 | Taxonomic status of Edaphosaurus raymondi Case | x:families | 10.1017/s0022336000019910
+modesto1992 | Modesto | 1992 | Restudy of Permo-Carboniferous synapsid Edaphosaurus novomexicanus Williston and Case, the oldest known herbivorous amniote | x:families | 10.1139/e92-210
+huttenlocker2011 | Huttenlocker | 2011 | Comparative osteohistology of hyperelongate neural spines in the Edaphosauridae (Amniota: Synapsida) | x:families | 10.1111/j.1475-4983.2011.01047.x
+benoit2017mosch | Benoit | 2017 | Synchrotron scanning reveals the palaeoneurology of the head-butting Moschops capensis (Therapsida, Dinocephalia) | x:families | 10.7717/peerj.3496
+whitney2020zip | Whitney | 2020 | Convergent dental adaptations in the serrations of hypercarnivorous synapsids and dinosaurs | x:families | 10.1098/rsbl.2020.0750
+benoit2016 | Benoit | 2016 | Palaeoneurological clues to the evolution of defining mammalian soft tissue traits | x:families | 10.1038/srep25604
+benoit2019max | Benoit | 2020 | The Evolution of the Maxillary Canal in Probainognathia (Cynodontia, Synapsida): Reassessment of the Homology of the Infraorbital Foramen in Mammalian Ancestors | x:families | 10.1007/s10914-019-09467-8
+sullivan2003 | Sullivan | 2003 | The Permian mammal-like herbivore Diictodon, the oldest known example of sexually dimorphic armament | x:families | 10.1098/rspb.2002.2189
+botha2020 | Botha | 2020 | The paleobiology and paleoecology of South African Lystrosaurus | x:families | 10.7717/peerj.10408
+smith2022 | Smith | 2022 | Taphonomy of drought afflicted tetrapods in the Early Triassic Karoo Basin, South Africa | x:families | 10.1016/j.palaeo.2022.111207
+benoit2026 | Benoit | 2026 | The first non-mammalian synapsid embryo from the Triassic of South Africa | x:families | 10.1371/journal.pone.0345016
+pinto2024 | Pinto | 2024 | Quantitative evidence for dimorphism suggests sexual selection in the maxillary caniniform process of Placerias hesternus | x:families | 10.1371/journal.pone.0297894
+wynd2017 | Wynd | 2017 | The first occurrence of Cynognathus crateronotus (Cynodontia: Cynognathia) in Tanzania and Zambia, with implications for the age and biostratigraphic correlation of Triassic strata in southern Pangea | x:families | 10.1080/02724634.2017.1421548
+hammer1990 | Hammer | 1990 | A new Triassic vertebrate fauna from Antarctica and its depositional setting | x:families | 10.1017/s0954102090000219
+botha2000 | Botha | 2001 | Growth patterns deduced from the bone histology of the cynodonts Diademodon and Cynognathus | x:families | 10.1671/0272-4634(2000)020[0705:gpdftb]2.0.co;2
+benoit2026cyn | Benoit | 2026 | The maxillary canal in Cynognathus and Diademodon (Cynodontia, Cynognathia) | x:families | 10.1007/s00114-026-02133-z
+rowe2011 | Rowe | 2011 | Fossil Evidence on Origin of the Mammalian Brain | x:families | 10.1126/science.1203117
+mao2024 | Mao | 2024 | Fossils document evolutionary changes of jaw joint to mammalian middle ear | x:families | 10.1038/s41586-024-07235-0
+newham2020 | Newham | 2020 | Reptile-like physiology in Early Jurassic stem-mammals | x:families | 10.1038/s41467-020-18898-4
+ji2006 | Ji | 2006 | A Swimming Mammaliaform from the Middle Jurassic and Ecomorphological Diversification of Early Mammals | x:families | 10.1126/science.1123026
+anthwal2013 | Anthwal | 2013 | Evolution of the mammalian middle ear and jaw: adaptations and novel structures | x:families | 10.1111/j.1469-7580.2012.01526.x
+mclean2011 | McLean | 2011 | Human-specific loss of regulatory DNA and the evolution of human-specific traits | x:families | 10.1038/nature09774
+kamberov2018 | Kamberov | 2018 | Comparative evidence for the independent evolution of hair and sweat gland traits in primates | x:families | 10.1016/j.jhevol.2018.10.008
+
+
+== 5. SECOND READER, 24 Dec 2026 ==
+All papers in sections 1 and 2 were fetched again from Crossref by DOI: every title, year and first author agrees.
+smith2021: its abstract, as quoted in search results, has one certain burrow (a grown-up with one 5 mm arm bone of a baby) and one possible burrow fill (a grown-up’s skull on two babies). The page now says only the first.
+benoit2019max: about cynodonts, so it no longer stands under Rubidgea. It stays under Cynognathus.
+newham2020: 14 years is the longest life found, not the usual one. A 2022 reply in Nature Communications disputes what that says about its warmth, not the count.
+sulej2019: a later study puts Lisowicia at about 4.9 to 7.0 tonnes, below the first 9 (abstract, seen in a search result). Still about an elephant, so “about”, inferred.
+botha2000: Crossref gives 2001 for a paper in the December 2000 number, so the page will print 2001.
