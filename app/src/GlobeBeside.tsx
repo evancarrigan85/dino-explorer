@@ -13,7 +13,7 @@
 // written by a model, and the card's own hedge (“up to”, “perhaps”, “under”, “or more”) stays inside the sentence.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
 import { silUrl, type Life } from './GlobeLife';
-import { KEY, readerCm, YOU_DEFAULT, YOU_MIN, YOU_MAX } from './reader';
+import { KEY, readerCm, sizeWords, YOU_DEFAULT, YOU_MIN, YOU_MAX } from './reader';
 
 function keep(cm: number | null) { try { if (cm == null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(cm)); } catch { /* private mode: it holds for this visit */ } }
 
@@ -26,8 +26,6 @@ export function many(r: number): { n: number; w: string } {
   if (r < 2.75) { const h = Math.max(0.5, Math.round(r * 2) / 2); return { n: h, w: h % 1 ? (h < 1 ? 'half' : WORDS[Math.floor(h)] + ' and a half') : WORDS[h] }; }
   const n = r < 99.5 ? Math.round(r) : +r.toPrecision(2); return { n, w: countWords(n) };
 }
-/** a size as the card would say it, never rounded past two places: “13 m”, “1.64 m”, “3.5 cm”, “0.1 mm” */
-export const sizeWords = (L: number) => L >= 1 ? +L.toFixed(2) + ' m' : L >= 0.01 ? +(L * 100).toFixed(1) + ' cm' : +(L * 1000).toFixed(2) + ' mm';
 const FRACS: [number, string][] = [[1 / 3, 'a third'], [1 / 2, 'half'], [2 / 3, 'two-thirds'], [3 / 4, 'three-quarters']];
 const HAND = 0.12;                                     // the classic view's line: under 12 cm, “small enough to sit in your hand”
 

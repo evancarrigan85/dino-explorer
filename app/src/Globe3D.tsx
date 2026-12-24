@@ -12,16 +12,15 @@ import { GlobeControls } from './globeControls';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadEngine, startEngine, timeWords, periodAt } from './earth';
 import { Speed } from './Speed';
-import { TimeDial, T_MAX, type DialMark } from './TimeDial';
-import { TimeScrub, TRUTH_KEY, playPace, playStep } from './TimeScrub';
+import type { DialMark } from './TimeDial';
+import { TimeScrub, T_MAX, TRUTH_KEY, playPace, playStep } from './TimeScrub';
 import { Q, HOW_TITLE, type HowId, type HowCtx } from './GlobeHow';
 import { SurePanel, sureWords } from './GlobeSure';
-import { GlobeFind, type FindItem } from './GlobeFind';
-import { tempAt, warmthOf, thenIn, thenOf, ledeOf, ThenCard, YouRow, YouNote, type First, type TownSay, type Share, type Engine as ThenEngine } from './GlobeThen';
+import type { FindItem } from './GlobeFind';
+import { tempAt, warmthOf, thenIn, thenOf, ledeOf, YouRow, YouNote, type First, type TownSay, type Share, type Engine as ThenEngine } from './GlobeThen';
 import { FACE_VS, FACE_FS, cutFrame, innerAt, drawnOf, trueOf, R_KM, PREM, loadTomo, loadLitho, tomoWeight, dvsAt, lithoAt, partAt,
   type LayerId, type Here, type Tomo, type Litho } from './GlobeInside';
 import periodsJson from './content/periods.json';
-import { besideProbe, besideAll } from './GlobeBeside';
 import { SiteStory, siteAt, siteById } from './GlobeSite';
 import { SceneRow, sceneHref } from './GlobeDoor';
 import { PlaceStory, castOf, groupsOf, rowsOf, tiesOf, weatherSay, recordSay, standSay, castTitle, whereWords, siteName, castSize, edgeSay, landOf, SPOT_KM, type Cast, type CastRow } from './GlobePlace';
@@ -36,10 +35,11 @@ import { authors } from './cite';
 import { seen, Seen } from './seen';
 
 // the cards the globe opens are a piece of their own (GlobeCards.ts), asked for as soon as it has drawn its first moment; one that is opened sooner comes a moment later
-const cards = () => import('./GlobeCards'), GONE = <aside className="g3-info lf"><p>This card did not come through. <button className="link" onClick={() => location.reload()}>Try again</button></p></aside>;
+let CARDS: typeof import('./GlobeCards') | null = null; const cards = () => import('./GlobeCards').then(m => CARDS = m), GONE = <aside className="g3-info lf"><p>This card did not come through. <button className="link" onClick={() => location.reload()}>Try again</button></p></aside>;
 const LifeList = piece(() => cards().then(m => m.LifeList), null, GONE), LifeCard = piece(() => cards().then(m => m.LifeCard), null, GONE), Branch = piece(() => cards().then(m => m.Branch), null, GONE), TreeView = piece(() => cards().then(m => m.TreeView), null, GONE);
+const GlobeFind = piece(() => cards().then(m => m.GlobeFind), null, GONE), ThenCard = piece(() => cards().then(m => m.ThenCard), null, GONE), TimeDial = piece(() => cards().then(m => m.TimeDial), null, null);
 const WebView = piece(() => cards().then(m => m.WebView), null, GONE), InsideCard = piece(() => cards().then(m => m.InsideCard), null, GONE), HowWords = piece(() => cards().then(m => m.HowWords), null, <p>These words did not come through. Close this and load the page again.</p>);
-const wantCards = () => { for (const p of [LifeList, LifeCard, Branch, TreeView, WebView, InsideCard, HowWords]) p.want().catch(() => {}); };   // (a card that is not drawn yet is asked for again when it is opened)
+const wantCards = () => { for (const p of [LifeList, LifeCard, Branch, TreeView, WebView, InsideCard, HowWords, GlobeFind, ThenCard, TimeDial]) p.want().catch(() => {}); };   // (a card that is not drawn yet is asked for again when it is opened)
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -2281,8 +2281,8 @@ export function Globe3D() {
           meals: mealsOf(x, D.w).map(m => ({ web: m.web.id, papers: m.web.papers.length, ate: m.ate.map(l => ({ n: m.web.nodes.find(n => n.k === l[0])!.n, how: linkWord(m.web, l), note: l[3] || '' })),
             by: m.by.map(l => ({ n: m.web.nodes.find(n => n.k === l[1])!.n, how: linkWord(m.web, l), note: l[3] || '' })) })),
           at, moved: mv, words: mv ? movedWords(x, mv, tt == null && here) : null }; },
-      beside: () => besideProbe(),   // you beside them: what the open animal card drew to scale, and the numbers it came from (GlobeBeside.tsx)
-      besideAll: (cm?: number, set?: boolean, u?: number) => LIFE.all ? besideAll(LIFE.all, cm, set, u) : null,   // the same for every card, none opened: its drawing and its sentence for a reader of that height
+      beside: () => CARDS ? CARDS.besideProbe() : null,   // you beside them: what the open animal card drew to scale, and the numbers it came from (GlobeBeside.tsx)
+      besideAll: (cm?: number, set?: boolean, u?: number) => LIFE.all && CARDS ? CARDS.besideAll(LIFE.all, cm, set, u) : null,   // the same for every card, none opened: its drawing and its sentence for a reader of that height
       // beneath the ground: whether the cut is open, its stretch and picked layer, how thick the crust is drawn (px), the layers named, and where on the
       // screen (CSS px, from the canvas's corner) the middle of a layer lies on the face that faces the reader most, so a check can tap it
       inside: (id?: LayerId) => { const N = U.uN.value, f = camera.position.clone().normalize(); let k = 0; for (let i = 1; i < 3; i++) if (N[i].dot(f) > N[k].dot(f)) k = i;
@@ -2472,7 +2472,7 @@ export function Globe3D() {
     chooseTown({ name: 'My place' + (nearTown(lat, lon) ? ' (' + nearTown(lat, lon) + ')' : ''), lat, lon }); }, () => setLocAsk('no'), { maximumAge: 0, timeout: 15000 }); };   // (where the reader is now, never a place remembered from earlier)
   const townFrom = (v: string) => { const n = v.trim().toLowerCase(), f = GLOBE.towns.find(([name]) => name.toLowerCase() === n); if (f) chooseTown({ name: f[0], lat: f[1], lon: f[2] }); };
   // the time control: the timeline bar (TimeScrub) or the zooming dial (TimeDial), the reader's choice remembered on the device
-  const [bar, setBar] = useState<'scrub' | 'ruler'>(() => { try { return localStorage.getItem(BAR_KEY) === 'ruler' ? 'ruler' : 'scrub'; } catch { return 'scrub'; } });
+  const [bar, setBar] = useState<'scrub' | 'ruler'>(() => { try { if (localStorage.getItem(BAR_KEY) === 'ruler') TimeDial.want().catch(() => {}); return localStorage.getItem(BAR_KEY) === 'ruler' ? 'ruler' : 'scrub'; } catch { return 'scrub'; } });
   const chooseBar = (b: 'scrub' | 'ruler') => { setBar(b); try { localStorage.setItem(BAR_KEY, b); } catch { /* remembered on this device when it can be */ } };
   const [truth, setTruth] = useState(() => { try { return localStorage.getItem(TRUTH_KEY) === '1'; } catch { return false; } });
   const chooseTruth = (v: boolean) => { setTruth(v); try { localStorage.setItem(TRUTH_KEY, v ? '1' : '0'); } catch { /* remembered on this device when it can be */ } };

@@ -13,7 +13,7 @@
 //   the weather   the world's warmth then (Scotese et al. 2021, as “The Earth, then” gives it) and the climate rocks within 600 km.
 import { useState, type ReactNode } from 'react';
 import { Sil, type Life } from './GlobeLife';
-import { sizeWords } from './GlobeBeside';
+import { sizeWords } from './reader';
 import { linkWord, type Together, type Web, type WebLink } from './GlobeTogether';
 
 /** one animal of a place's cast: its card, which of its sites lay nearest (an index into its `s`), how far that lay from the place at the
