@@ -74,8 +74,8 @@ export const bed = (x: number) => { const a = x / LONG * Math.PI * 2; return -27
 /** how far a place is from the middle of the nearest dry stream bed, metres along the path (they cross it aslant, every CROSS metres). The painter knows the same line (land/paint.ts) */
 export const CROSS = 80;
 export const washAt = (x: number, z: number) => { const q = x + z * 0.95 - 5 * Math.sin(z * 0.16) + 2 * Math.sin(z * 0.47 + 1); return ((q % CROSS) + CROSS * 1.5) % CROSS - CROSS / 2; };
-function height(C: Country, x: number, z: number): number { const d = -z, off = Math.abs(z), wx = x + 16 * (pn(x, z, 40, 60) - 0.5) + 60 * (pn(x, z, 160, 61) - 0.5) * sm(60, 200, d), wz = z + 16 * (pn(x, z, 40, 62) - 0.5);
-  let h = C.rough * (0.5 * (fb(x, z, 10, 5, 3) - 0.5) * sm(1.6, 9, off) + 2.6 * (fb(x, z, 40, 9, 4) - 0.45) * sm(8, 40, off)); if (z > 0) { if (C.wash) h -= (0.05 + 0.75 * sm(2.5, 8, z)) * sm(3.6, 1.5, Math.abs(washAt(x, z))); return h * 0.55 - 0.9 * sm(10, 60, z); }
+function height(C: Country, x: number, z: number): number { const d = -z, off = C.open ? 9 + Math.abs(z) : Math.abs(z), wx = x + 16 * (pn(x, z, 40, 60) - 0.5) + 60 * (pn(x, z, 160, 61) - 0.5) * sm(60, 200, d), wz = z + 16 * (pn(x, z, 40, 62) - 0.5);
+  let h = C.rough * (0.5 * (fb(x, z, 10, 5, 3) - 0.5) * sm(1.6, 9, off) + 2.6 * (fb(x, z, 40, 9, 4) - 0.45) * sm(8, 40, off)); if (z > 0) { if (C.wash) h -= (0.05 + 0.75 * sm(2.5, 8, z)) * sm(3.6, 1.5, Math.abs(washAt(x, z))); if (!C.open) return h * 0.55 - 0.9 * sm(10, 60, z); }   // (a place that is walked into has no path, and its ground goes on under the reader’s feet)
   // (the land climbs beside the path, now on this stretch and now on that; and a dry stream bed crosses it)
   if (C.side) { const u = sm(0.42, 0.74, pn(x, 40, 80, 130)) + 0.35 * sm(0.5, 0.8, pn(x, z, 40, 131)); h += C.side * u * (0.35 * sm(5, 14, d) + 0.65 * sm(12, 34, d)) * (0.75 + 0.5 * pn(x, z, 20, 132)); }
   if (C.ledge && d > 3.5) { const s = C.ledge, q = h / s + 2.6 * pn(x, z, 20, 133) + 0.9 * pn(x, z, 5, 134) - 1.6, i = Math.floor(q), f = q - i, k = sm(0.36, 0.60, pn(x, z, 40, 135)); h = mix(h, (i + sm(0.70, 0.98, f)) * s, (0.25 + 0.65 * k) * sm(3.5, 7, d)); }

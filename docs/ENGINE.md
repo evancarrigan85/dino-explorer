@@ -44,6 +44,20 @@ An event cuts in by a ladder and hands back: **notice** (eyes, then ears) → **
 
 `job` is what the animal did for the place it lived in: kept the forest open, spread seeds in its dung, turned the mud, cleared the dead, fed half the coast. It is a fact with a paper, marked documented or inferred, and the page can say it. If no paper can be matched, leave it out. `wants` and the rest are imagined, and the page says so.
 
+## Meetings
+
+“Every animal needs an interaction - friendly, interest, caution, aggression etc. And action moves context aware.” (Evan, 24 Dec) `engine/regard.ts` holds it, and every place gets it for nothing:
+
+- **How it feels** (`regard`): friendly, curious, not bothered, careful, cross, frightened, hunting. It is worked out, never set by hand: who eats whom, how big each is, whose young are near, whose food this is, how many friends stand behind it, how near the other one is. It always comes with its reason, in words.
+- **What it does about it** (`ACTS`): moves that this body can make, here. Only one with a club swings it; nobody stamps in deep water; a small one tags along behind a big one; a mother steps in between.
+- **It is a talk.** Both look, one acts, the other answers, and if the answer was no, the first gives way. Nobody is hurt in a meeting. A hunt or a kill belongs to a scene’s own story, with its evidence.
+- **A reader joins in.** Whoever is touched has a voice, and one or two moves that fit the moment. Everybody in earshot takes a call in their own way: its own kind answer, those it hunts close up, the smallest lie flat.
+- **The notebook** (`notes.ts`) keeps what the reader has seen, mood by mood. It has no score, clock or prize.
+
+What you write for a place is `eats: [[hunter, eaten]]`, and only pairs that `content/behaviours.json` or a food web holds with evidence. `ways` on a band says what it fended with, if its body does not show it. Bring two rounds near each other at an hour when both have time, and look: `TALKS=1 node app/scripts/place.mjs <id>` writes out every meeting.
+
+A new move is one entry in `ACTS`: the poses, how far it steps, which way it faces, whose bodies can do it, and one sentence. Give it an odd beat: a pause, a second look. A move that could belong to anybody belongs to nobody.
+
 ## A place
 
 A scene you stand in: `app/src/places/<id>/`, shown by `Living.tsx`. Hell Creek is the model; read it first. One folder to a place, so that builders never meet:

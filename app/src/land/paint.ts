@@ -34,7 +34,7 @@ const SKY = `vec3 sky(vec3 d,float fine){ if(under>.5){ vec2 p=d.xz/max(d.y,.06)
 vec3 skyAir(vec3 d,float fine){ if(under>.5) return mix(airC(d),sky(d,fine),smoothstep(.10,.62,d.y)); float u=max(d.y,.004); float f=fogK.x*exp(-eye.y*fogK.y)/(fogK.y*max(u,.02))*.9+fogK.z*min(900.,60./u); return mix(sky(d,fine),airC(d),1.-exp(-f)); }
 `;
 const SHADE = `uniform mat4 LP; uniform highp sampler2DShadow sh;
-float shade(vec3 w){ vec3 q=(LP*vec4(w,1.)).xyz*.5+.5; if(any(lessThan(q,vec3(.004)))||any(greaterThan(q,vec3(.996)))) return 1.; float s=0.; const float e=1.3/1024.; s+=texture(sh,q); s+=texture(sh,q+vec3(e,e*.3,0.)); s+=texture(sh,q+vec3(-e*.3,e,0.)); s+=texture(sh,q+vec3(-e,-e*.3,0.)); s+=texture(sh,q+vec3(e*.3,-e,0.)); vec2 r=abs(q.xy-.5)*2.; return mix(s*.2,1.,smoothstep(.82,.99,max(r.x,r.y))); }
+float shade(vec3 w){ vec3 q=(LP*vec4(w,1.)).xyz*.5+.5; if(any(lessThan(q,vec3(.004)))||any(greaterThan(q,vec3(.996)))) return 1.; float s=0.; const float e=1.3/1024.; s+=texture(sh,q); s+=texture(sh,q+vec3(e,e*.3,0.)); s+=texture(sh,q+vec3(-e*.3,e,0.)); s+=texture(sh,q+vec3(-e,-e*.3,0.)); s+=texture(sh,q+vec3(e*.3,-e,0.)); vec3 r=abs(q-.5)*2.; return mix(s*.2,1.,smoothstep(.72,.99,max(max(r.x,r.y),r.z))); }
 `;
 /** for a layer of a place's own (engine/stage.ts): what every painter of the land is handed */
 export const LAYER = { HEAD, AIR, SKY, SHADE };
