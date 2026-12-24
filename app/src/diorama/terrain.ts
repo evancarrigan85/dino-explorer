@@ -115,7 +115,7 @@ let chip: Chip | null | undefined;
 // (the two programs are asked for as early as may be, and nobody waits for them: `ready` looks whether they are there)
 function start(): Chip | null { if (chip !== undefined) return chip; chip = null; try { if (/[?&]ground=plain/.test(location.hash)) return null; const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!gl) return null; const soft = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));   // (needed to make the smaller copies of the heights)
     const make = (fs: string) => { const p = gl.createProgram()!; for (const [k, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]] as [number, string][]) { const s = gl.createShader(k)!; gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); } gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); return p; };
-    cv.className = 'dio-land'; cv.addEventListener('webglcontextlost', () => { chip = null; });
+    cv.className = 'dio-earth'; cv.addEventListener('webglcontextlost', () => { chip = null; });
     chip = { cv, gl, shade: make(SHADE), stroke: make(STROKE), ready: false, asked: performance.now(), fb: gl.createFramebuffer()!, ft: gl.createTexture()!, fw: 0, fh: 0, soft, kept: [], at: new Map() }; } catch (e) { console.warn('the lit ground could not start; the plain one is drawn', e); chip = null; } return chip; }
 const READY = 0x91B1;   // (COMPLETION_STATUS_KHR)
 /** are its programs there? `wait`: a picture asked for at an exact moment waits for them */
