@@ -4,6 +4,16 @@ One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 
 **Live:** `main` at b980b93, released 23 Dec with Evan’s word (“Make all the screen updates live on the site max effort”): 22 living scenes, the creature library, be an animal, carcasses, reactions, the slower time bar near today, and the paper corrections. **Building:** `claude/studio-5-6`.
 
+## The benchmark, 24 December, night
+Every line of work is joined on `claude/studio-5-6`; five jobs are left, in this order.
+1. **The release** (Evan’s word: “fix the freeze and push it live”): the speed work, solid bodies, Meet the Family, hunting and the notebook. It goes live when every screen beats the live site and the four long checks pass. The walking party and the new drawing system stay out of it. Open: the page that stays blank after a lost graphics context, `stand` (Laetoli’s buttons), `living`, some characters in `engine.mjs`.
+2. **The children and dogs**: drawn by hand, friendlier faces (24 Dec). Open: jacket cuffs, the smallest one’s hair, a choice of eye colour, a soft furry hat; `party.mjs` finds 112 things wrong (joined hands, sliding feet, the little one left too far behind).
+3. **Hell Creek in the new look** (“Hand drawn but distinctive. Like shadow of colossus”; “buttery smooth”) on the new drawing system (`docs/CORE.md`, `?core=1`), then the other scenes.
+4. **New places in that look**: fire, earth, wind, water, high ledges, caves, more scenes per period.
+5. **Animal bodies** still to mend (below).
+
+To beat, live against the release as it stood at 3c54316 (phone, slowed four times, one run each): globe ready 9.9 to 1.5 s; Hell Creek ready 14.7 to 7.6 s and 2.0 to 23.8 pictures a second; Kem Kem 11.4 to 5.7 s and 3.4 to 25.4; the T. rex family 5.1 to 6.4 s, which is worse, and is the freeze being mended.
+
 ## Now
 `docs/briefs/lead.md`. Moves 0 and 1 are live, and most of move 3.
 

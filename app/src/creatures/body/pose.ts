@@ -23,7 +23,7 @@ export interface Now { t: number; fallen?: number; side?: 1 | -1; seed?: number;
   strike?: number; toss?: number; hit?: number; lag?: number; flick?: number; reach?: number; feet?: number[]; busy?: number; what?: string;
   /** 0 to 1: it stands quite steady, because somebody small has a hand on it: no weight shifted from leg to leg, no idle sway */ steady?: number;
   bow?: number; nod?: number; lid?: number; lift?: number[]; hop?: number; skip?: number; stoop?: number; swim?: number; tip?: number; hands?: Hands;   // (busy, what: a person's hands at work, and at which; strike: how far through a lunging bite; toss: through a butt of the horns; hit: through being struck; look: the head aside, + to its left; bend, lag: how far its neck leads into a turn and its tail still points the way it came from, radians, + in a turn to its right, for one that has no mover; lift: how far each foot is off the ground)
-  /** a child's face, each 0 to 1: smile (0.35 if nobody says), oh (the mouth open: alone it is an “oh”, with a smile it is a laugh), brow (up; below 0, to -1, drawn down). Only the children of body/child.ts have one */
+  /** a child's face, each 0 to 1: smile (0.5 if nobody says), oh (the mouth open: alone it is an “oh”, with a smile it is a laugh), brow (up; below 0, to -1, drawn down). Only the children of body/child.ts have one */
   face?: { smile?: number; oh?: number; brow?: number };
   /** what a dog does with its whole body (kin/dogs.ts), 0 to 1: sat on its haunches (`sit`, below); down on its elbows with its rump up, asking for play; and a wag that begins at the hips: how hard, and how many wags in it is */
   dip?: number; wag?: { k: number; p: number };
