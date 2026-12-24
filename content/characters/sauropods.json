@@ -3,7 +3,7 @@
   "tell": { "says": "It tickles the one behind with the tip of its tail, and looks the other way.", "keys": [[0, {}], [0.5, { "tail": 0.5 }], [0.9, { "tail": 0.9, "turn": -0.2 }], [1.2, { "tail": 0.7 }], [1.5, { "tail": 0.95 }], [2, { "tail": 0.4, "turn": -0.5, "raise": 0.3 }], [3.8, { "turn": -0.6, "raise": 0.4 }], [4.4, { "turn": 0.3, "nod": 0.1 }], [5, {}]] },
   "loop": [["browse", 26], ["graze", 15], ["walk", 17], ["look", 6], ["browse", 20], ["rest", 23]],
   "job": { "says": "It could probably comb the leaves off a whole branch with its front teeth. It was not built to pull off bark.", "status": "inferred", "refs": ["young2012dip"] } },
- "mamenchisaurus": { "pair": ["far-reaching", "stay-at-home"], "wants": "to see the world, but from here", "temper": "fond", "likes": "dry ground under all four feet", "wary": "mud",
+ "mamenchisaurus": { "pair": ["far-reaching", "lazy"], "wants": "the trees to come to it", "temper": "fond", "likes": "dry ground under all four feet", "wary": "mud",
   "tell": { "says": "It eats everything in the next clearing without moving its feet from this one.", "keys": [[0, {}], [0.8, { "reach": 0.6, "turn": 0.5 }], [1.6, { "reach": 0.9, "turn": 0.8, "nod": 0.2 }], [2.4, { "reach": 0.9, "turn": 0.2, "nod": 0.3 }], [3.2, { "reach": 0.9, "turn": -0.4, "nod": 0.2 }], [4.2, { "reach": 0.9, "turn": -0.8, "nod": 0.3 }], [5, { "reach": 0.3 }], [5.6, {}]] },
   "loop": [["browse", 34], ["look", 7], ["browse", 22], ["drink", 8], ["walk", 10], ["rest", 28]],
   "job": { "says": "Giants like it trod wet ground into deep mud holes. Small dinosaurs got stuck there, which is how we found them.", "status": "inferred", "refs": ["eberth2010"] } },
