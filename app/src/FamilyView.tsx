@@ -53,7 +53,7 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
       <h2>{m.name}</h2><p className="fam-when">{ago(m.t)}</p><p className="fam-one">{m.say}</p>
       <h3>How we know</h3><ul className="fam-how">{m.how.map((h, i) => <li key={i}><Badge s={h.status} /> {h.says} {h.refs.map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</li>)}</ul>
       {!m.own && <a className="fam-card" href={'#/globe3d/' + m.t[1] + '?open=life:' + m.id}>Everything here about {m.name} <span aria-hidden="true">→</span></a>}
-      <p className="fam-credit">Drawn in code. Its pose, its walk, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life. The child who walks along is make-believe, and is here to show how big it was.</p>
+      <p className="fam-credit">Drawn in code. Its pose, its walk, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life. The child who walks along is make-believe, and is here to show how big it was. How each animal takes to the child is made up too.</p>
       <nav className="fam-more" aria-label="More families"><h3>More families</h3>{others.map(f => <a key={f.id} href={'#/family/' + f.id + '/' + f.members[0].id}><Creature id={f.members[0].id} fps={6} bust />{f.name}</a>)}</nav>
     </section></main>;
 }
