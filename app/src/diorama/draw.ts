@@ -198,7 +198,7 @@ const airGone = () => { for (const k in AIR) { AIR[k].cv.remove(); AIR[k].cv.wid
 type Box = [number, number, number, number]; interface Thing { id: string; r: Box; ref: unknown; sig: string; d: () => void }
 let last: { cv: HTMLCanvasElement; L: Lay; v: View; W: number; H: number; had: Map<string, Thing> } | null = null; const meets = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], area = (a: Box) => (a[2] - a[0]) * (a[3] - a[1]);
 /** for the checks: how much of the canvas the last picture painted, and in how many places */
-export const PATCH = { share: 1, places: 0 };
+export const PATCH = { share: 1, places: 0, /** the next picture is painted whole */ whole: () => { last = null; } };
 function patch(cv: HTMLCanvasElement, c: CanvasRenderingContext2D, L: Lay, v: View, T: Thing[], all: boolean) { const W = cv.width, H = cv.height, k = v.dpr, o = last, had = new Map(T.map(q => [q.id, q])), keep = !all && o && o.cv === cv && o.L === L && o.W === W && o.H === H && o.v.ppm === v.ppm && o.v.cx === v.cx && o.v.cy === v.cy && o.v.dpr === v.dpr; last = { cv, L, v, W, H, had }; let D: Box[] = [];
   const add = (r: Box) => { const b: Box = [Math.max(0, Math.floor(r[0] * k)), Math.max(0, Math.floor(r[1] * k)), Math.min(W, Math.ceil(r[2] * k)), Math.min(H, Math.ceil(r[3] * k))]; if (b[2] > b[0] && b[3] > b[1]) D.push(b); };
   if (keep) { for (const q of T) { const w = o.had.get(q.id); if (w && w.ref === q.ref && w.sig === q.sig) continue; add(q.r); if (w) add(w.r); } for (const [id, w] of o.had) if (!had.has(id)) add(w.r);
@@ -223,7 +223,7 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
 }
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
-  if (L.scene.side) { groundRan.lit = true; if (!o.all) beat(performance.now()); return paintSide(cv, L, W, v, t, o, pose); }
+  if (L.scene.side) { groundRan.lit = true; if (!o.all) { const now = performance.now(); beat(now); if (picFor !== L) { picFor = L; picBorn = now; } if (now - picBorn < 2500 && !packsIn() && document.documentElement.dataset.packs !== '0') return false;   /* (the surfaces of rock, sand and skin are a moment away: they are waited for, or the whole back of it would be painted twice) */ } return paintSide(cv, L, W, v, t, o, pose); }
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; const live = !o.all && o.under;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }

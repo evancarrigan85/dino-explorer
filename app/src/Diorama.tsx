@@ -21,7 +21,7 @@ import { SceneRow } from './GlobeDoor';
 import { Creature } from './creatures/Creature';
 import { familyOf, familyHref } from './kin';
 import { SURE } from './atlas';
-import { paint, picsGone, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
+import { PATCH, paint, picsGone, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { landGone, landSoon } from './diorama/terrain';
 import { fineness } from './diorama/room';
 import { traysGone } from './creatures/body/paint';
@@ -176,9 +176,11 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       // (the picture at the head of its place's card, and who of the big ones is in it: app/scripts/doors.cjs keeps them as files)
       card: (w: number, h: number, dpr: number) => { const K = scene.card; if (!K) return null; const m = document.createElement('canvas'), v = { w, h, dpr, ppm: w / K.wide_m, cx: K.x, cy: K.y, rot }; m.width = Math.round(w * dpr); m.height = Math.round(h * dpr); paint(m, L, W, v, 0, { picked: null, names: false, all: true }); frame(); return { url: m.toDataURL('image/webp', 0.86), lead: W.filter(q => { const p = pose(q, 0); return q.c.len_m >= 5 && Math.abs(p.x - K.x) < K.wide_m / 2 && Math.abs(p.y - K.y) < K.wide_m * h / w / 2; }).map(q => q.c.name).join(', ') }; },
+      // (a moving picture is painted only where something changed: how much of the screen that was, and how much of it would look otherwise had all of it been painted afresh)
+      patched: () => { frame(); const share = PATCH.share, g = c.getContext('2d')!, a = g.getImageData(0, 0, c.width, c.height).data; PATCH.whole(); frame(); const b = g.getImageData(0, 0, c.width, c.height).data; let off = 0; for (let i = 3; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 128) off++; return { share, off: off / (a.length / 4) }; },
       hash: () => { whole2(); const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
     };
-    return () => { gone = true; ro.disconnect(); stopRun(); picsGone(); landGone(); traysGone(); c.width = c.height = 1; delete (window as unknown as { __diorama?: unknown }).__diorama;
+    return () => { gone = true; ro.disconnect(); stopRun(); picsGone(); landGone(); host.querySelectorAll('[data-side]').forEach(q => q.remove()); traysGone(); c.width = c.height = 1; delete (window as unknown as { __diorama?: unknown }).__diorama;
       c.removeEventListener('touchend', quiet); c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
       c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); removeEventListener('keyup', keyUp); if (you && me) me.minds!.leave(); };
   }, [scene, made]);

@@ -10,6 +10,7 @@ import { GL_PACKS, layer, onPacks, packsFor, packsOn, type Pack } from '../textu
 import { sharp } from '../engine/pace';
 import type { Lay } from './scene';
 import { palOf } from './lands';
+import { bodiesAsked, LAND } from '../creatures/body/paint';
 import { making, N, rgb, type Land } from './heights';
 import type { Mood } from './weather';
 import { still, type View } from './draw';
@@ -184,11 +185,11 @@ export function landUnder(host: HTMLElement, L: Lay, v: View, M: Mood | null, t:
   const on = packsOn(K.gl, false), set = on || document.documentElement.dataset.packs === '0' || now - K.asked > 6000, fresh = !!laid && laid.B === B && laid.on === on && !laid.coarse; timed(K, now);
   if (cook && (cook.B !== B || cook.on !== on || cook.v.ppm !== v.ppm || !within(v, cook.v))) cook = null;
   // `quick`: the chip does a whole land in the time of a frame. It is painted straight onto the page, twelve times a second
-  if (quick() && (fits || B.rough || set)) { cook = null; if (!fits || !fresh || now - lastAt >= Math.max(78 / sharp(), 3 * took) || floor && !same) { const out = !still && !floor ? 56 : 0; lay(K, B, L, v, M, t, out, 1, sharp(), on); lastAt = now; } }
+  LAND.wants = false; if (quick() && (fits || B.rough || set)) { cook = null; if (!fits || !fresh || now - lastAt >= Math.max(78 / sharp(), 3 * took) || floor && !same) { const out = !still && !floor ? 56 : 0; lay(K, B, L, v, M, t, out, 1, sharp(), on); lastAt = now; } }
   // or it does not. Then a coarse one stands at once wherever there is none, the fine one is made behind it a strip in each frame, and the water lies calm: it is painted again when the light has changed or the hand has moved the view
   else { if (!fits || floor && !same) { lay(K, B, L, v, M, t, floor ? 0 : 56, 0.4, 1, on); lastAt = now; }
     const mood = moodOf(M); if (!cook && !B.rough && set && still && (!fresh || laid!.mood !== mood && now - lastAt > Math.max(2500, 4 * took) || floor && !same)) { const big = { ...v, w: v.w + 2 * OUT, h: v.h + 2 * OUT }, q = Math.min(1.5, v.fine ?? v.dpr); cook = { B, L, v: floor ? v : big, M, t, on, W: Math.round((floor ? v.w : big.w) * q), H: Math.round((floor ? v.h : big.h) * q), pass: 0, at: 0, mood, tall: v.h }; took = 0; }
-    if (cook && !fence) { const c = cook, to = Math.min(1, c.at + share); painted(K, c.B, c.L, c.v, c.M, c.t, c.W, c.H, ...lightOf(c.v, 1), c.tall, [c.pass, c.at, to]); c.at = to; if (to >= 1) { if (c.pass) serve(K, c, now); else { c.pass = 1; c.at = 0; } } mark(K, now); } }
+    LAND.wants = !!cook; if (cook && !fence && !bodiesAsked() && (LAND.last !== 'land' || ++idle > 1)) { idle = 0; LAND.last = 'land'; const c = cook, to = Math.min(1, c.at + share); painted(K, c.B, c.L, c.v, c.M, c.t, c.W, c.H, ...lightOf(c.v, 1), c.tall, [c.pass, c.at, to]); c.at = to; if (to >= 1) { if (c.pass) serve(K, c, now); else { c.pass = 1; c.at = 0; } } mark(K, now); } }
   if (cv.parentNode !== host) host.prepend(cv); const [X, Y] = shiftOf(v, laid!.v), z = v.ppm / laid!.v.ppm; cv.style.transform = `translate(${(X + (v.w - laid!.v.w) / 2).toFixed(2)}px,${(Y + (v.h - laid!.v.h) / 2).toFixed(2)}px)` + (z === 1 ? '' : ` scale(${z.toFixed(5)})`); return laid!.B.rough || laid!.coarse || laid!.on !== on || !set ? 'rough' : 'whole'; }
 const OUT = 20, lightOf = (v: View, k: number): [number, number] => [Math.max(8, Math.round(v.w * 0.8 * k)), Math.max(8, Math.round(v.h * 0.8 * k))], within = (v: View, o: View) => { const [x, y] = shiftOf(v, o); return Math.abs(x) <= (o.w - v.w) / 2 + 0.5 && Math.abs(y) <= (o.h - v.h) / 2 + 0.5; };
 /** the light of a moment, in steps small enough that nobody sees one follow another */
@@ -200,7 +201,7 @@ function serve(K: Chip, c: Cook, now: number) { const { gl, cv } = K; if (cv.wid
   laid = { B: c.B, v: c.v, on: c.on, coarse: false, mood: c.mood }; cv.style.width = c.v.w + 'px'; cv.style.height = c.v.h + 'px'; lastAt = now; cook = null; }
 // How fast this chip is. A fence is set behind each piece of the land and looked at once a frame, never waited for; how much longer that frame was than the ones with no land in them is what the piece cost.
 // What costs little is asked for in larger pieces, up to the whole land in one; what costs much, in smaller ones.
-let share = 0.25, took = 0, usual = 33, before = 0, dear = 0, fence: { s: WebGLSync; at: number; all: boolean; share: number } | null = null; const quick = () => share >= 1;
+let idle = 0; LAND.busy = () => !!fence && performance.now() - fence.at < 1500; let share = 0.25, took = 0, usual = 33, before = 0, dear = 0, fence: { s: WebGLSync; at: number; all: boolean; share: number } | null = null; const quick = () => share >= 1;
 function mark(K: Chip, now: number) { const { gl } = K; if (fence) { gl.deleteSync(fence.s); fence = null; } const s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); if (s) fence = { s, at: now, all: quick(), share }; }
 function timed(K: Chip, now: number) { const gap = now - before; before = now; if (!fence) { if (gap < 1000) usual += (Math.max(16, gap) - usual) * 0.2; return; } if (K.gl.getSyncParameter(fence.s, K.gl.SYNC_STATUS) !== K.gl.SIGNALED && now - fence.at < 4000) return;
   const cost = Math.max(0, now - fence.at - usual); K.gl.deleteSync(fence.s); if (fence.all) took = cost; else took += cost; const slack = laid?.coarse ? 3 : 1;   /* (the first one, with nothing fine to look at yet, may take larger bites) */
@@ -208,5 +209,5 @@ function timed(K: Chip, now: number) { const gap = now - before; before = now; i
 /** how far on the screen the middle of an earlier view now stands from the middle */
 const shiftOf = (v: View, o: View): [number, number] => { const dx = (o.cx - v.cx) * v.ppm, dy = (o.cy - v.cy) * v.ppm, c = Math.cos(v.rot), s = Math.sin(v.rot); return [dx * c + dy * s, dx * s - dy * c]; };
 /** the reader has left the scene: its land is let go of, and the helper with it */
-export function landGone() { helper?.terminate(); helper = undefined; helped = wanted = laid = cook = null; fence = null; came = []; was = ''; movedAt = -1e9; if (chip) { chip.kept.splice(0).forEach(b => b.tex.forEach(T => chip!.gl.deleteTexture(T))); chip.cv.remove(); chip.cv.width = chip.cv.height = 1; } }
+export function landGone() { LAND.wants = false; helper?.terminate(); helper = undefined; helped = wanted = laid = cook = null; fence = null; came = []; was = ''; movedAt = -1e9; if (chip) { chip.kept.splice(0).forEach(b => b.tex.forEach(T => chip!.gl.deleteTexture(T))); chip.cv.remove(); chip.cv.width = chip.cv.height = 1; } }
 onPacks(() => { lastAt = 0; });
