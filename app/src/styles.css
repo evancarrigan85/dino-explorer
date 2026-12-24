@@ -1485,8 +1485,8 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 .walk.quiet .dio-land { transform: translateY(var(--drop, 0)); }
 @media (min-width: 761px) { .walk-do { width: auto; } }
 /* what somebody could do just now (Living.tsx): its voice first, then one or two moves that fit where it is and who is near */
-.acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 10px 0 6px; } .act { min-width: 0; min-height: 56px; padding: 7px 10px 8px; text-align: left; color: #f3ead8; background: rgba(243, 215, 156, 0.10); border: 1px solid rgba(243, 215, 156, 0.42); border-radius: 14px; font: 400 13px/1.25 Inter, system-ui, sans-serif; cursor: pointer; transition: transform .12s, background .2s; }
-.act b { display: block; font-size: 15px; line-height: 1.2; font-weight: 600; color: #f3d79c; } .act span { font-size: 12.5px; }
+.acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 10px 0 6px; } .act { min-width: 0; min-height: 56px; padding: 7px 8px 8px; text-align: left; color: #f3ead8; background: rgba(243, 215, 156, 0.10); border: 1px solid rgba(243, 215, 156, 0.42); border-radius: 14px; font: 400 13px/1.25 Inter, system-ui, sans-serif; cursor: pointer; transition: transform .12s, background .2s; }
+.act b { display: block; font-size: 15px; line-height: 1.2; font-weight: 600; color: #f3d79c; } .act span { font-size: 12px; }
 .meet-on { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .meet-on > * { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; } .act.voice { background: rgba(243, 215, 156, 0.20); } .act:active { transform: scale(0.96); } @media (hover: hover) { .act:hover { background: rgba(243, 215, 156, 0.26); } }
 /* the field notebook (Notebook.tsx) */
 .walk-note b { color: #f3d79c; } .walk-note.fresh { border-color: #f3d79c; } .walk-note.fresh { color: #f3d79c; } .walk-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
