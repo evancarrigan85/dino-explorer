@@ -7,6 +7,7 @@ import { Troupe, type One, type Place } from './troupe';
 import { slow } from './spring';
 import type { Event, Eye, Sec } from './types';
 import type { Thing } from './touch';
+import type { Heard } from './voice';
 import { ALL, reach, type Sheet } from '../creatures';
 import { SWIMMERS } from '../creatures/swimmers';
 import { BODIES } from '../creatures/body/plans';
@@ -25,7 +26,7 @@ export interface Pick { id: string; since: Sec; until: Sec }
 
 const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), blend = (a: unknown, b: unknown, u: number): unknown => typeof a === 'number' ? a + ((b as number) - a) * u : typeof a === 'string' ? '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b as string)[i] - v) * u).toString(16).padStart(2, '0')).join('') : (a as unknown[]).map((v, i) => blend(v, (b as unknown[])[i], u));
 
-export class Show { readonly troupe: Troupe; readonly E: LandElements; readonly layers: Layer[]; all: One[] = []; private movers = new Map<string, Mover>(); private last = NaN; private fed = -1;
+export class Show { readonly troupe: Troupe; readonly E: LandElements; readonly layers: Layer[]; all: One[] = []; private calls = new Set<string>(); private movers = new Map<string, Mover>(); private last = NaN; private fed = -1;
   /** what fingers have done, by the animal it was done to; and whom the reader has picked to follow */
   readonly touched = new Map<string, Event[]>(); picks: Pick[] = [];
   constructor(readonly place: Place) { this.E = elements(place.elements, place.seed); this.troupe = new Troupe(place, hipOf, this.E); this.layers = place.layers?.(this.troupe, this.E) ?? []; }
@@ -46,7 +47,9 @@ export class Show { readonly troupe: Troupe; readonly E: LandElements; readonly 
   /** everything the stage needs for one moment; null until the land is here */
   scene(t: Sec, aspect: number, o: { still?: boolean; now?: boolean; look?: Look } = {}): Scene | null { const G = stage(); if (!G || !G.has(this.place.land)) return null; const air = this.air(t); if (air?.rain !== undefined) this.E.land.rain = cl(air.rain); this.live(t); let eye = this.eye(t, aspect, !!o.still); if (o.look) eye = this.turned(eye, o.look); const dx = eye.at[0] - eye.to[0], dz = eye.at[2] - eye.to[2], far = Math.hypot(dx, dz);
     const who: Being[] = this.all.map(q => this.being(q, t)); return { land: this.place.land, eye, t, who, now: o.now, mid: [eye.to[0], this.ground(eye.to[0], eye.to[2]) + 0.8, eye.to[2]], reach: Math.max(8, Math.min(34, far * 0.95 + 4)), rings: this.E.rings(t), elements: this.E, air, layers: this.layers }; }
-  private being(o: One, t: Sec): Being { const s = sheetFor(o.band.sheet), body = BODIES[s.id], { mood, past } = this.troupe.mind(o, t, this.touched), seed = o.band.seed + o.i * 1.7, wind = this.E.wind(o.x, o.z, t), y = this.y(o), V: Ask['V'] = { h: 0, up: 1, flat: 0.3, sun: [0, 0] }; let N: Ask['N'];
+  /** what there is to hear at the moment that was drawn last, from its eye (engine/voice.ts) */
+  heard(t: Sec, e: Eye): Heard { const C = this.country, L = this.E.land, [x, , z] = e.at, near = L.level === null || !C.bed && C.river == null ? 0 : cl(1 - (Math.abs(z - L.bed(x)) - L.wide) / 34) * cl(0.35 + L.flow); return { t, x, z, look: Math.atan2(e.to[2] - z, e.to[0] - x), gust: this.E.wind(x, z, t).gust, leaves: C.wood, water: near, rain: L.rain, under: C.under && e.at[1] < (C.river ?? 1e9), steps: this.E.marks.filter(m => m.what === 'step').slice(-40), thunder: this.E.heard(t - 1, t, x, z), calls: this.all.map(o => ({ id: o.id, x: o.x, z: o.z, len: o.len, on: this.calls.has(o.id) })) }; }
+  private being(o: One, t: Sec): Being { const s = sheetFor(o.band.sheet), body = BODIES[s.id], { mood, past } = this.troupe.mind(o, t, this.touched), seed = o.band.seed + o.i * 1.7, wind = this.E.wind(o.x, o.z, t), y = this.y(o), V: Ask['V'] = { h: 0, up: 1, flat: 0.3, sun: [0, 0] }; let N: Ask['N']; if ((mood.now.call || 0) > 0.2) this.calls.add(o.id); else this.calls.delete(o.id);
     if (body && y === undefined) N = this.movers.get(o.id)!.now(t, { ...mood.now, moves: mood.pose, past, wind, seed }) as Ask['N']; else { const k = Math.max(0.6, slow(o.hip)); N = { ...mood.now, t, seed, go: 0.35 + 0.65 * o.go, phase: o.far / (0.6 * o.len) + t * 0.16 / k, climb: cl(o.climb * 0.8, -0.5, 0.5), lag: 0.12 * Math.sin(t * 0.37 / k + seed), lean: 0.08 * Math.sin(t * 0.43 / k + seed), gape: mood.now.call || 0, moves: mood.pose, past } as Ask['N']; }
     return { a: { s, N, V, S: 100 }, x: o.x, z: o.z, h: o.h, y, len: o.len }; }
 }

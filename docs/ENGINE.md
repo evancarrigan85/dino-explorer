@@ -51,7 +51,7 @@ A scene you stand in: `app/src/places/<id>/`, shown by `Living.tsx`. Hell Creek 
 - `land.ts`: a `Country` (`land/world.ts`), pure, because the worker that lays the ground reads it. Begin from the family land that is nearest and change it by hand: `shape` (hills, a terrace, a hollow), `bed` and `wide` (where its water goes; `lake` for water that has cut no bed), `plants` (`spots` for the few you place yourself), `open` (where nothing tall grows).
 - `index.ts`: a `Place`: `bands`, `cues`, `sky`, `elements`, `notice`, `layers`.
 - `flora.ts`, `layers.ts`, if it needs them: plants of its own (`grow(kind, make)`, `land/shapes.ts`; import the file from `land.ts` only if it is pure, else from `index.ts`), and things painted by programs of its own (`Layer`, `engine/stage.ts`): steam, a far fire, breakers, prints in the mud.
-- One line each in `places/lands.ts` and `places/index.ts`. The scene file, `content/dioramas/<id>.json`, says `"land": "country"`.
+- One line each in `places/lands.ts` and `places/index.ts`. The scene file, `content/dioramas/<id>.json`, says `"land": "country"`; its `acts` (the words) run once while the round goes round once, whatever `acts_s` says.
 
 ```
 node app/scripts/place.mjs <id>                       who does what when, and everything that is wrong

@@ -1,20 +1,31 @@
 // Hell Creek as ground you could walk on: an old river bend under conifers and broad-leaved trees, with a wet meadow on this side of it. What is known of the place, and what is guessed, is in content/briefs/hellcreek.json.
-import { COUNTRIES, sun, type Country } from '../../land/world';
+import { COUNTRIES, rnd, sun, type Country } from '../../land/world';
+import { grow, turn } from '../../land/shapes';
 const F = COUNTRIES.flood, sm = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 /** the river's middle: it comes in from the left, swings towards us round the meadow, and goes off again behind the trees */
 export const bed = (x: number) => { const q = ((x % 1280) + 1920) % 1280 - 640; return -30 + 13 * Math.exp(-(((q - 6) / 26) ** 2)) - 9 * Math.exp(-(((q + 52) / 30) ** 2)) - 6 * Math.sin(q * 0.0196); };
 export const land: Country = { ...F, packs: { soil: 'litter', green: 'green' }, soil: ['#4a3f2e', '#7a6a4a'], river: -1.1, wide: 12, bed, hill: 18, peak: 70, rough: 0.45, side: 0, wood: 0.85, cover: 0.66, wind: 0.5, moss: 0.7,
-  // the meadow lies a little lower in the middle and holds the rain; a low bar of sand on the inside of the bend
-  shape: (x, z, h) => { const q = ((x % 1280) + 1920) % 1280 - 640, m = Math.exp(-(((q + 4) / 30) ** 2) - ((z + 1) / 13) ** 2); return h * (1 - 0.7 * m) - 0.35 * m + 0.9 * sm(16, 34, Math.abs(z + 2)) * (z > 0 ? 1 : 0); },
-  open: [[0, 0, 17], [-22, -4, 14], [24, -3, 15], [6, -17, 15], [-8, 14, 17], [12, 16, 16], [34, 6, 12], [-36, 4, 12], [-12, -33, 9], [-14, -44, 10], [14, -42, 12], [34, -40, 9], [-24, -24, 9]],
+  // the meadow lies a little lower in the middle and holds the rain. Where the river swings away on the left it has cut into a terrace, and its old beds stand bare in the bank, higher than two of the animals; across the water, inside the bend, lies a bar of clean sand
+  step: 0.01, shape: (x, z, h) => { const q = ((x % 1280) + 1920) % 1280 - 640, m = Math.exp(-(((q + 4) / 30) ** 2) - ((z + 1) / 13) ** 2), y = h * (1 - 0.7 * m) - 0.35 * m + 0.9 * sm(16, 34, Math.abs(z + 2)) * (z > 0 ? 1 : 0), far = bed(x) - z, k = sm(-20, -34, q + 3 * Math.sin(z * 0.3)) * (1 - sm(-150, -210, q)); return y + k * 6.5 * sm(9.5, 13.5, far + 1.2 * Math.sin(q * 0.5) + 0.7 * Math.sin(q * 1.3)) - 0.6 * (1 - k) * sm(9, 14, far) * (1 - sm(22, 34, far)); },
+  bare: [[-13, 1, 3.2, 0], [-7, -2.5, 2.6, 0], [-1, -4.5, 2.6, 0], [5, -6, 2.8, 0], [11, -8.5, 4, 0], [2, -36, 10, 1], [15, -36, 11, 1], [28, -39, 9, 1], [-9, -40, 9, 1], [19, 6.5, 5, 0], [9, 7.5, 2.5, 0]],
+  open: [[0, 0, 17], [-22, -4, 14], [24, -3, 15], [6, -17, 15], [-8, 14, 17], [12, 16, 16], [34, 6, 12], [-36, 4, 12], [-12, -33, 9], [-14, -44, 10], [14, -42, 12], [34, -40, 9], [-24, -24, 9], [34, 25, 8]],
   plants: [
-    { kind: 'snag', per: 0, from: 0, to: 0, h: [15, 22], col: '#4a6444', alt: '#6f7a44', spots: [[-27, -39, 20, 0.6], [44, -13, 17, 2.1]] },
-    { kind: 'log', per: 0, from: 0, to: 0, h: [9, 14], col: '#6a5a44', spots: [[17, -9.5, 11, 0.35], [-31, 3, 9, 2.4]] },
+    { kind: 'snag', per: 0, from: 0, to: 0, h: [15, 22], col: '#4a6444', alt: '#6f7a44', spots: [[46, -44, 21, 0.6], [44, -13, 17, 2.1]] },
+    { kind: 'fallen', per: 0, from: 0, to: 0, h: [20, 40], col: '#6a5a44', alt: '#7a9440', spots: [[23, -15.5, 34, -1.02]] },   // (the great tree that the river brought down: it lies right across)
+    { kind: 'log', per: 0, from: 0, to: 0, h: [9, 14], col: '#6a5a44', spots: [[-31, 3, 9, 2.4]] },
     { kind: 'stone', per: 0.35, from: 24, to: -60, h: [0.12, 0.6], col: '#66655a', bunch: 0.8, bank: 1 },
     { kind: 'spire', per: 1.3, from: 26, to: -210, h: [11, 27], col: '#3b5940', alt: '#56703c', bunch: 0.5 },
     { kind: 'round', per: 0.9, from: 24, to: -150, h: [7, 17], col: '#4d7a3c', alt: '#7f8f3c', bunch: 0.55 },
     { kind: 'palm', per: 0.35, from: 20, to: -70, h: [2.5, 6], col: '#6d9440', alt: '#4c7a3c', bunch: 0.5 },
     { kind: 'bush', per: 2.2, from: 22, to: -70, h: [0.5, 1.15], col: '#5d7a3a', alt: '#8a8a40', bunch: 0.75 },
-    { kind: 'fern', per: 210, from: 34, to: -44, h: [0.2, 0.8], col: '#5f8a42', alt: '#8a9446', bunch: 0.62 },
+    { kind: 'fern', per: 210, from: 34, to: -44, h: [0.16, 1.15], col: '#5f8a42', alt: '#8a9446', bunch: 0.93 },
     { kind: 'horsetail', per: 70, from: 10, to: -52, h: [0.5, 1.5], col: '#6c9550', bunch: 0.55, bank: 1 }],
   air: { ...F.air, sky: ['#7d9db0', '#f1dfb6'], fog: '#c6cfc0', glow: '#ffe2a6', sun: sun(0.72, 0.42), thick: 0.013, far: 0.0024, wet: 0.5, dust: 0.35, sat: 1.05 } };
+/** a giant of the forest, down for years, a unit long: its root plate stands up like a wall with the earth still in it, its broken arms point at the sky, and ferns and small trees grow along its back */
+grow('fallen', (M, k, far) => { const R = (i: number, j = 0) => rnd(i + 1, k + 3, j + 5), n = far ? 8 : 22, m = far ? 8 : 26, y = (f: number) => 0.050 + 0.016 * Math.sin(f * 2.6), w = (f: number) => 0.044 * (1 - 0.45 * f) * (1 + 0.8 * Math.exp(-f * 26));
+  turn(M, n, m, (f, a) => { const r = w(f) * (1 + 0.07 * Math.sin(a * 7 + f * 5) + 0.05 * Math.sin(a * 3 + 1)); return [f, y(f) + Math.sin(a) * r, Math.cos(a) * r]; }, 0, 0);
+  turn(M, far ? 12 : 72, far ? 3 : 12, (f, a) => { const r = 0.128 * Math.sqrt(f) * (1 + 0.16 * Math.sin(a * 5 + 1) + 0.10 * Math.sin(a * 9)); return [-0.004 - 0.026 * (1 - f) * (0.7 + 0.5 * R(Math.round(a * 3), 1)) - 0.012 * Math.sin(a * 6 + f * 9) * f, Math.max(-0.02, 0.058 + Math.sin(a) * r), Math.cos(a) * r]; }, 0, 0);
+  for (let i = 0; i < (far ? 8 : 34); i++) { const a = i * 2.39996, l = 0.10 + 0.075 * R(i, 2), s = Math.sin(a), c = Math.cos(a), b = 0.7 * (R(i, 3) - 0.5); M.limb([[[0.004, 0.058 + s * 0.05, c * 0.05], 0.0085], [[-0.014 - 0.02 * R(i, 4), Math.max(0, 0.058 + s * l * 0.75), c * l * 0.75], 0.0045], [[-0.03 + 0.05 * R(i, 5), Math.max(-0.01, 0.058 + Math.sin(a + b) * l * 1.15), Math.cos(a + b) * l * 1.15], 0.0009]], far ? 3 : 6, 0, 0.04, 0.6); }
+  for (let i = 0; i < (far ? 3 : 9); i++) { const f = 0.30 + 0.62 * (i + 0.5) / (far ? 3 : 9), a = 0.5 + 2.1 * R(i, 6), l = 0.07 + 0.13 * R(i, 7), at: [number, number, number] = [f, y(f) + Math.sin(a) * w(f) * 0.8, Math.cos(a) * w(f) * 0.8]; M.limb([[at, 0.0085], [[f + l * 0.35, at[1] + Math.sin(a) * l * 0.6, at[2] + Math.cos(a) * l * 0.6], 0.0055], [[f + l * 0.8, at[1] + Math.sin(a) * l, at[2] + Math.cos(a) * l * 0.85], 0.0018]], far ? 3 : 7, 0, 0.03, 0.8); }
+  if (!far) { for (let i = 0; i < 30; i++) { const f = 0.03 + 0.93 * R(i, 8), a = 1.57 + 1.5 * (R(i, 9) - 0.5), r = w(f) * 0.95, z = 0.018 + 0.020 * R(i, 10); for (let j = 0; j < 6; j++) { const q = j * 1.047 + i; M.leaf([f, y(f) + Math.sin(a) * r, Math.cos(a) * r], [Math.cos(q), 1.0, Math.sin(q)], [-Math.sin(q), 0, Math.cos(q)], z, z * 0.5, 'frond', i + j, 0.03, 0.85, undefined, 1.6, 3); } }
+    for (let i = 0; i < 4; i++) { const f = [0.12, 0.27, 0.52, 0.71][i], h = 0.07 + 0.06 * R(i, 11), b = y(f) + w(f) * 0.9; M.limb([[[f, b, 0], 0.0022], [[f + 0.004, b + h, 0], 0.0006]], 4, 0, 0.08, 0.8); for (let j = 0; j < 14; j++) { const u = j / 13, q = j * 2.4, l = 0.030 * (1 - 0.8 * u) + 0.004; M.leaf([f + 0.004 * u, b + h * (0.15 + 0.85 * u), 0], [Math.cos(q), 0.15 - 0.4 * (1 - u), Math.sin(q)], [-Math.sin(q), 0, Math.cos(q)], l, l * 0.9, 'needle', j, 0.06, 0.85, [Math.cos(q) * 0.6, 0.8, Math.sin(q) * 0.6], 0.3, 2); } } } });

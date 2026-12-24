@@ -9,6 +9,7 @@ import { Show, type Look } from './engine/show';
 import { touched, under, type Under } from './engine/touch';
 import type { Eye } from './engine/types';
 import type { One } from './engine/troupe';
+import { Voice } from './engine/voice';
 import { PLACES } from './places';
 import { SURE } from './Diorama';
 import { SceneRow } from './GlobeDoor';
@@ -26,12 +27,12 @@ const PARTS: Record<string, string[]> = { water: ['water', 'river', 'lake', 'lag
 let fine = 1, pace = 0; const keepUp = (ms: number) => { pace += (Math.min(ms, 400) - pace) * 0.08; if (pace > 46 && fine > 0.45) { fine = Math.max(0.45, fine * 0.8); pace = 34; } };
 
 export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) {
-  const cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLSpanElement>(null), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef(pick), [sure, setSure] = useState(false), [say, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false), [now, setNow] = useState('');
+  const cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLSpanElement>(null), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef(pick), [sure, setSure] = useState(false), [say, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false), [now, setNow] = useState(''), [loud, setLoud] = useState(false), voice = useRef<Voice | null>(null);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, next = useRef<() => void>(() => {}), letGo = useRef<() => void>(() => {}), redraw = useRef<() => void>(() => {}); rateRef.current = rate; pickRef.current = pick;
   useEffect(() => { const c = cv.current!, G = stage(); let gone = false, end = () => {}; if (!G || !PLACES[scene.id]) { setFlat(true); return; }
     Promise.all([PLACES[scene.id](), loadPacks()]).then(([place]) => { if (gone) return; const S = new Show(place), g = c.getContext('2d')!, acts = scene.acts || [], look: Look = { yaw: 0, pitch: 0, near: 1 }; let raf = 0, last = 0, t = calm ? place.still : 0, held = false, dirty = true, E: Eye | null = null, mine: string | null = null, idle = 0, said = 0, W = 0, H = 0;
       const fit = () => { const d = Math.min(2, devicePixelRatio || 1) * (calm || held ? 1 : fine), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (W !== w || H !== h) { W = c.width = w; H = c.height = h; } };
-      const draw = (whole = false) => { fit(); look.foot = pickRef.current && c.clientWidth <= 760 ? 0.42 : 0; const Q = S.scene(t, W / H, { still: calm, now: whole, look }); if (!Q || !W || !H) return false; E = Q.eye; G.draw(Q, W, H); g.drawImage(G.cv, 0, 0, W, H, 0, 0, W, H); c.dataset.t = (t % place.round).toFixed(2); dirty = false; const u = t % place.round, a = acts.filter(q => q.at <= u).pop(); if (a) setSay(a.say); label(); return true; };
+      const draw = (whole = false) => { fit(); look.foot = pickRef.current && c.clientWidth <= 760 ? 0.42 : 0; const Q = S.scene(t, W / H, { still: calm, now: whole, look }); if (!Q || !W || !H) return false; E = Q.eye; G.draw(Q, W, H); g.drawImage(G.cv, 0, 0, W, H, 0, 0, W, H); if (voice.current && !held) voice.current.hear(S.heard(t, E)); c.dataset.t = (t % place.round).toFixed(2); dirty = false; const u = t % place.round * (scene.acts_s || place.round) / place.round, a = acts.filter(q => q.at <= u).pop(); if (a) setSay(a.say); label(); return true; };
       const spot = (o: One, up: number): [number, number, number] | null => { if (!E) return null; const y = S.things().find(q => q.id === o.id)!.y!, q = onPage(E, W / H, [o.x, y + up, o.z]); return q && [q[0] * c.clientWidth, q[1] * c.clientHeight, q[2]]; };
       const label = () => { const el = tag.current, o = mine ? S.all.find(q => q.id === mine) : null, at = o && spot(o, S.tall(o) * 1.04 + 0.1), on = at && at[0] > 0 && at[0] < c.clientWidth; if (el) { el.style.visibility = on ? 'visible' : 'hidden'; if (on) el.style.transform = `translate(${at[0].toFixed(1)}px, ${Math.max(96, at[1]).toFixed(1)}px) translate(-50%, -100%)`; } if (o && Math.abs(t - said) > 0.5) { said = t; setNow(S.troupe.says(o, t, S.touched)); } };
       const loop = (n: number) => { raf = requestAnimationFrame(loop); const ms = n - last, dt = Math.min(0.1, ms / 1000); last = n; if (held || document.hidden) return; if (!calm) t += dt * rateRef.current; if (!on.size && n - idle > 7000 && !mine && (look.yaw || look.pitch || look.near !== 1)) { const k = Math.exp(-dt * 0.9); look.yaw *= k; look.pitch *= k; look.near = 1 + (look.near - 1) * k; if (Math.abs(look.yaw) + Math.abs(look.pitch) + Math.abs(look.near - 1) < 0.002) { look.yaw = look.pitch = 0; look.near = 1; } dirty = true; }   // (left alone, the look comes back to where the camera has it)
@@ -52,10 +53,15 @@ export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) 
       raf = requestAnimationFrame(loop);
       const hash = () => { draw(true); const m = document.createElement('canvas'); m.width = 130; m.height = 260; const q = m.getContext('2d', { willReadFrequently: true })!; q.drawImage(c, 0, 0, 130, 260); const d = q.getImageData(0, 0, 130, 260).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) h = Math.imul(h ^ d[i + k], 16777619); return (h >>> 0).toString(16); };
       const api = { id: scene.id, living: true, ready: () => G.has(place.land) && !!E, set: (q: number, y = 0, p = 0) => { held = true; t = q; look.yaw = y; look.pitch = p; return draw(true); }, go: () => { held = false; }, time: () => t, look: () => ({ ...look, eye: E }), hash, view: () => ({ w: c.clientWidth, h: c.clientHeight, ppm: 1 }), tap, picked: () => mine, does: (id: string) => { const o = S.all.find(q => q.id === id); return o ? S.troupe.mind(o, t, S.touched).mood.doing : null; },
+        // (for the checks, which have no ears: so many seconds of its sound from a moment on, and how loud they are)
+        listen: async (from: number, secs: number) => { const hz = 22050, C = new OfflineAudioContext(2, Math.round(secs * hz), hz), V = new Voice(C); V.on(true); held = true; const say = (u: number) => { t = from + u; const Q = S.scene(t, W / H, { look }); if (Q) V.hear(S.heard(t, Q.eye)); }; say(0); for (let u = 0.1; u < secs - 0.05; u += 0.1) void C.suspend(u).then(() => { say(u); void C.resume(); }); const B = await C.startRendering(), d = B.getChannelData(0); let top = 0, sum = 0, n = 0; for (let i = hz * 2; i < d.length; i++) { top = Math.max(top, Math.abs(d[i])); sum += d[i] * d[i]; n++; } return { top, loud: Math.sqrt(sum / n), pcm: d }; },
         cast: (q?: number) => { if (q != null) { t = q; draw(true); } return S.all.map((o, i) => { const a = spot(o, 0), h = spot(o, S.tall(o)), m = spot(o, S.tall(o) * 0.5); return { i, id: o.id, name: o.band.name, x: o.x, y: -o.z, len: o.len, h: o.h, go: o.go, drawn: true, gx: a ? a[0] : -999, gy: a ? a[1] : -999, mx: m ? m[0] : -999, my: m ? m[1] : -999, sy: h ? h[1] : -999, far: a ? a[2] : 999 }; }); } };
       (window as unknown as { __diorama?: unknown }).__diorama = api; end = () => { cancelAnimationFrame(raf); off(); removeEventListener('resize', re); if ((window as unknown as { __diorama?: unknown }).__diorama === api) delete (window as unknown as { __diorama?: unknown }).__diorama; c.removeEventListener('pointerdown', dn); c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); c.removeEventListener('wheel', wheel); }; });
     return () => { gone = true; end(); }; }, [scene, calm]);
   useEffect(() => { redraw.current(); }, [pick]);
+  // sound: off until it is asked for, and quiet again when the page is left or out of sight
+  const sound = () => { const yes = !loud; setLoud(yes); if (yes && !voice.current) voice.current = new Voice(new AudioContext()); const V = voice.current; if (!V) return; if (yes) void (V.ctx as AudioContext).resume(); V.on(yes); };
+  useEffect(() => { const hide = () => { const c = voice.current?.ctx as AudioContext | undefined; if (c) void (document.hidden ? c.suspend() : c.resume()); }; document.addEventListener('visibilitychange', hide); return () => { document.removeEventListener('visibilitychange', hide); void (voice.current?.ctx as AudioContext | undefined)?.close(); voice.current = null; }; }, []);
   const shut = () => { setPick(null); letGo.current(); };
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; if (pick) shut(); else if (sure) setSure(false); else onBack(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack]);
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean), beast = pick && typeof pick !== 'string' ? pick : null, part = typeof pick === 'string' ? scene.ground.find(g => g.id === pick) : null, fam = beast ? familyOf(beast.card) : null, above = !('land' in scene && (scene as { land?: unknown }).land === 'country');
@@ -75,7 +81,8 @@ export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) 
     <footer className="dio-foot" ref={foot}>
       <p className="dio-land" aria-live="off">{say}</p>
       <div className="walk-do">{above && <a className="dio-be" href={'#/diorama/' + scene.id}>See it from above</a>}
-        {calm ? <button className="walk-next" onClick={() => next.current()}>Next moment</button> : <span className="dio-zoom"><Speed rate={rate} onRate={setRate} /></span>}</div>
+        {calm ? <button className="walk-next" onClick={() => next.current()}>Next moment</button> : <span className="dio-zoom"><Speed rate={rate} onRate={setRate} /></span>}
+        <button className="walk-next walk-sound" aria-pressed={loud} onClick={sound}>{loud ? 'Sound on' : 'Sound off'}</button></div>
       <SceneRow t={scene.t} here={scene.id} />
       <p className="dio-cap">A sketch in code; the moment is imagined. <button className="link" onClick={() => { shut(); setSure(s => !s); }}>How sure are we?</button></p>
     </footer>
@@ -95,7 +102,7 @@ export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) 
       <h2>How sure are we?</h2><p>{scene.caption}</p>
       {(['documented', 'inferred', 'imagined'] as Status[]).map(s => <section key={s}><h3><Badge s={s} /> {SURE[s]}</h3><ul>{Object.entries(scene.decisions).filter(([, d]) => d.status === s).map(([id, d]) => <li key={id}>{d.says} {d.why}</li>)}
         {s === 'imagined' && <li>What each animal is like, where it walks and when, and every colour.</li>}</ul></section>)}
-      <p className="dio-drawn">How it is drawn: you stand on the ground, and everything is at its true size and distance. Each animal is a solid body in code, with joints, and each foot stays where it is put down. The clock here runs fast: a round of a few minutes stands for a day.</p>
+      <p className="dio-drawn">How it is drawn: you stand on the ground, and everything is at its true size and distance. Each animal is a solid body in code, with joints, and each foot stays where it is put down. The clock here runs fast: a round of a few minutes stands for a day. The sounds are made in code too: wind, water, rain and feet, each when it is seen. Nobody knows how these animals called, so their voices are imagined.</p>
       <Papers keys={Object.keys(scene.refs)} /></aside>}
   </main>;
 }
