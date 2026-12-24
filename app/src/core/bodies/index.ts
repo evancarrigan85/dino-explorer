@@ -1,12 +1,49 @@
-// The animals. For now a box stands for each, with a smaller one for its head, at its true place, its true length, and turned the way it faces. The builder of the bodies makes this folder his own (docs/CORE.md, “Two builders”); what the rest of
-// the core knows of it is this one function.
-import { SWIMS, turned, WALKS } from '../camera';
-import { Boxes } from '../stand';
-import type { Layer } from '../types';
+// The animals, whole and in the round. What does not change about them is baked (app/scripts/bake-bodies.mjs): a half of each at four sizes, its coat and the way every point of it faces. What changes is one row of numbers for each animal
+// (moves.ts), all of them sent over together once a frame; the chip bends the skin over the bones (skin.ts). All of a kind that are of one size on the page are one draw.
+// The first picture has every animal in it, with the coats and sizes it needs. The finer ones come after it, a little with each frame. An animal is never left out: if one of them has no file, `open` says so and the page draws the scene the old way.
+import type { Facts, Kit, Layer, Near } from '../types';
+import type { Pack } from '../pack';
+import type { Prog } from '../../engine/shaders';
+import { FROM, kindsOf, type Kind } from './kinds';
+import { Mind, ROW, slots, type Stands } from './moves';
+import { DARK_FS, DARK_VS, SOLID_FS, SOLID_VS } from './skin';
 
-const PAINT = [[.44, .34, .24], [.55, .43, .29], [.36, .37, .29], [.50, .38, .32], [.42, .43, .36], [.60, .50, .36], [.33, .29, .25]];
-export const bodies = (): Layer => { let B: Boxes; return { name: 'bodies',
-  async open(k) { B = new Boxes(k, 300); },
-  step(f) { B.clear(); for (const a of f.near) { const z = a.who.c.zone, L = a.who.c.len_m, low = z === 'air' || z === 'water' ? SWIMS : WALKS, h = turned(a.h, low.flat), c = PAINT[a.who.kind % PAINT.length], fall = a.p.dead?.fall ?? 0, tall = L * 0.26 * (1 - 0.6 * fall) * (1 - 0.45 * (a.p.lie || 0)), Z = a.Z + a.p.alt, u = L * 0.34;
-      B.put(a.X, a.Y, Z, h, L * 0.62, L * 0.17, tall, c, low.flat, low.up); B.put(a.X + Math.cos(h) * u, a.Y + Math.sin(h) * u * low.flat, Z + tall * low.up * (0.62 - 0.5 * (a.p.feed || 0)), h, L * 0.2, L * 0.09, L * 0.1, c, low.flat, low.up); } B.send(); },
-  dark() { B.draw(true); }, solid() { B.draw(); }, close() { /* the kit lets go of it */ } }; };
+const MOST = 256, PIECE = 32768, UNIT = { coat: 1, face: 2, row: 4 }, AT = import.meta.env.BASE_URL + 'core/bodies/';
+interface Told { box: [number, number][]; thick: number; eye: [number, number, number]; bones: string[]; flip: number[]; sizes: [number, number][]; id: string }
+interface Mesh { vao: WebGLVertexArrayObject; n: number }
+/** a kind as the chip has it. `size`: close to, middle, far, speck; what has not come yet is null */
+interface Beast { k: Kind; size: (Mesh | null)[]; coat: WebGLTexture; face: WebGLTexture; big: number; told: Told; stands: Stands; mid: number; trunk: number[]; trunk2: number[]; herd: Near[]; from: number }
+const step = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+
+export const bodies = (): Layer => { let k: Kit, a: Facts, solid: Prog, dark: Prog, set = false, tex: WebGLTexture, gone = false; const B: Beast[] = [], minds = new Map<number, Mind>(), rows = new Float32Array(ROW * MOST * 4), todo: (() => void)[] = [], order: Beast[] = []; let beat = 0;
+  /** one size of one kind, sent over in pieces: what is waiting goes a piece with each frame. `now`: all of it at once */
+  const mesh = (p: Pack, tag: number): { m: Mesh; jobs: (() => void)[] } => { const { gl } = k, vao = gl.createVertexArray()!, R = ([['pos', 4, gl.UNSIGNED_SHORT, 1], ['uv', 2, gl.UNSIGNED_SHORT, 1], ['nor', 4, gl.BYTE, 1], ['bone', 4, gl.UNSIGNED_BYTE, 0], ['wt', 4, gl.UNSIGNED_BYTE, 1], ['turn', 4, gl.UNSIGNED_BYTE, 1], ['soft', 4, gl.UNSIGNED_BYTE, 1]] as const).map(([n, c, t, one]) => ({ c, t, one, d: p.row(n + tag) })), tri = p.row(`tri${tag}`), size = R.reduce((s, r) => s + r.d.byteLength, 0), v = gl.createBuffer()!, e = gl.createBuffer()!, jobs: (() => void)[] = [];
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bufferData(gl.ARRAY_BUFFER, size, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tri.byteLength, gl.STATIC_DRAW); let at = 0; const send = (b: WebGLBuffer, d: ArrayBufferView, to: number) => { const u = new Uint8Array(d.buffer, d.byteOffset, d.byteLength); for (let i = 0; i < u.length; i += PIECE) jobs.push(() => { gl.bindBuffer(gl.COPY_WRITE_BUFFER, b); gl.bufferSubData(gl.COPY_WRITE_BUFFER, to + i, u.subarray(i, i + PIECE)); gl.bindBuffer(gl.COPY_WRITE_BUFFER, null); }); };
+    R.forEach((r, i) => { gl.enableVertexAttribArray(i); if (i === 3) gl.vertexAttribIPointer(i, r.c, r.t, 0, at); else gl.vertexAttribPointer(i, r.c, r.t, !!r.one, 0, at); send(v, r.d, at); at += r.d.byteLength; }); gl.bindVertexArray(null); send(e, tri, 0); k.hold(size + tri.byteLength); return { m: { vao, n: tri.length }, jobs }; };
+  const picture = (b: Kind, part: string) => k.picture(AT + b.file + '.' + part + '.webp', { aniso: 4 });
+  /** the finer sizes and the whole coats, one after another, whoever is largest on the page first */
+  const finer = async (b: Beast, now: boolean) => { for (const [i, part] of [[1, 'mid'], [0, 'near']] as const) { if (b.size[i]) continue; const p = await k.file(AT + b.k.file + '.' + part + '.bin'); if (gone) return; const { m, jobs } = await k.soon(() => mesh(p, 0)); if (now) await k.soon(() => jobs.forEach(f => f())); else todo.push(...jobs); if (now) b.size[i] = m; else todo.push(() => { b.size[i] = m; }); }
+    if (b.big < 512) { const [c, f] = await Promise.all([picture(b.k, 'coat'), picture(b.k, 'face')]); if (gone) return; const old = [b.coat, b.face]; b.coat = c; b.face = f; for (const t of old) k.gl.deleteTexture(t); k.hold(-b.big * b.big * 4 * 4 / 3 * 2); b.big = 512; } };
+  const draw = (p: Prog, b: Beast, m: Mesh, from: number, n: number) => { const { gl } = k; gl.uniform2i(p.u('from'), from, b.mid); gl.bindVertexArray(m.vao); gl.drawElementsInstanced(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0, n * 2); };
+  const about = (p: Prog, b: Beast) => { const { gl } = k, { box: q, thick, eye } = b.told; gl.uniform3f(p.u('lo'), q[0][0], q[1][0], q[2][0]); gl.uniform3f(p.u('wide'), q[0][1] - q[0][0], q[1][1] - q[1][0], q[2][1] - q[2][0]); gl.uniform1f(p.u('thick'), thick); gl.uniform3f(p.u('eyeAt'), eye[0], eye[1], eye[2]); };
+  const begin = (p: Prog) => { const { gl } = k; if (!set) { set = true; for (const q of [dark, solid]) { gl.useProgram(q.p); gl.uniform1i(q.u('tRow'), UNIT.row); } gl.uniform1i(solid.u('tCoat'), UNIT.coat); gl.uniform1i(solid.u('tFace'), UNIT.face); } gl.useProgram(p.p); gl.activeTexture(gl.TEXTURE0 + UNIT.row); gl.bindTexture(gl.TEXTURE_2D, tex); };
+  /** which size one so large is drawn with: the one it should have, or the next plainer one that has come */
+  const sizeOf = (b: Beast, px: number) => { let i = px > FROM.near ? 0 : px > FROM.mid ? 1 : px > FROM.far ? 2 : 3; while (!b.size[i]) i++; return i; };
+  return { name: 'bodies',
+    async open(kit, facts) { k = kit; a = facts; const { gl } = k, K = kindsOf(a.scene.cast), [cx, cy] = [a.scene.open?.x ?? 0, a.scene.open?.y ?? 0]; solid = k.program('bodies', SOLID_VS(), SOLID_FS); dark = k.program('bodies in the sun’s map', DARK_VS(), DARK_FS);
+      tex = gl.createTexture()!; gl.activeTexture(gl.TEXTURE0 + UNIT.row); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, ROW, MOST); for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST); gl.activeTexture(gl.TEXTURE0); k.hold(rows.byteLength);
+      const got = await Promise.all(K.map(async (q): Promise<Beast> => { const [p, coat, face] = await Promise.all([k.file(AT + q.file + '.far.bin'), picture(q, 'coat-s'), picture(q, 'face-s')]), told = p.facts as unknown as Told, { order, mid } = slots(told.flip); if (told.bones.join() !== q.bones.join()) throw Error('the baked ' + q.c.name + ' has other bones than its body: bake it again');
+        const two = [0, 1].map(i => i), M = await k.soon(() => two.map(i => mesh(p, i))); for (const { jobs } of M) await k.soon(() => jobs.forEach(f => f())); const S = q.walks ? q.b.spine : null, h = q.walks ? S![q.b.hip] : null, n = q.walks ? S![q.b.neck] : null;
+        return { k: q, size: [null, null, M[0].m, M[1].m], coat, face, big: q.c.len_m > 5 ? 256 : 128, told, mid, stands: { low: told.box[1][0], high: told.box[1][1], order }, trunk: h && n ? [h[0], n[0], h[1], n[1]] : [0, 1, 9, 9], trunk2: h && n && q.walks ? [0.02, q.b.hind.at[1] * 0.8, (h[2] + h[3]) / 2 * 1.05] : [9, 9, 1], herd: [], from: 0 }; }));
+      B.push(...got); const near = (b: Beast) => { const [x, y] = b.k.c.home ?? [99, 99]; return b.k.c.len_m * (Math.hypot(x - cx, y - cy) < 26 ? 3 : 1); }, list = [...B].sort((p, q) => near(q) - near(p));
+      // (a picture that will stay has to be whole from the first; one that moves gets the middle size of the largest animals about, and the rest while it goes on)
+      const stays = matchMedia('(prefers-reduced-motion: reduce)').matches || /\/at\//.test(location.hash); if (stays) { for (const b of list) await finer(b, true); return; }
+      await Promise.all(list.filter(b => near(b) > 20).map(async b => { const p = await k.file(AT + b.k.file + '.mid.bin'), { m, jobs } = await k.soon(() => mesh(p, 0)); for (const f of jobs) await k.soon(f); b.size[1] = m; }));
+      void (async () => { await new Promise(r => setTimeout(r, 1200)); for (const b of list) { if (gone) return; try { await finer(b, false); } catch (e) { if (!gone) console.warn('the finer ' + b.k.c.name + ' did not come', e); } } })(); },
+    step(f) { const { gl } = k; beat++; if (f.exact) { while (todo.length) todo.shift()!(); } else todo.shift()?.(); for (const b of B) b.herd.length = 0; order.length = 0;
+      for (const n of f.near) { const b = B[n.who.kind]; if (!b.herd.length) order.push(b); b.herd.push(n); let m = minds.get(n.who.i); if (!m) minds.set(n.who.i, m = new Mind(n.who.i, n.who.k, b.k, b.stands)); const fresh = f.exact || f.dt === 0; if (fresh || n.px > 110 || (beat + n.who.i) % 2 || !(f.t - m.t < 0.2 && f.t >= m.t)) m.set(n, f.t, fresh, f.hour.wind, a.rot); else m.move(n); m.row[12] = 0.9 * step(60, 210, n.px); }
+      let at = 0; for (const b of order) { b.herd.sort((p, q) => q.px - p.px || p.who.i - q.who.i); b.from = at; for (const n of b.herd) if (at < MOST) rows.set(minds.get(n.who.i)!.row, ROW * 4 * at++); }
+      if (at) { gl.activeTexture(gl.TEXTURE0 + UNIT.row); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ROW, at, gl.RGBA, gl.FLOAT, rows.subarray(0, at * ROW * 4)); gl.activeTexture(gl.TEXTURE0); } },
+    dark() { begin(dark); for (const b of order) { about(dark, b); let i = 0; const L = b.herd, big = L.filter(n => n.px >= FROM.dark).length; if (big) draw(dark, b, b.size[2]!, b.from, i = big); if (i < L.length) draw(dark, b, b.size[3]!, b.from + i, L.length - i); } },
+    solid() { const { gl } = k; begin(solid); for (const b of order) { about(solid, b); gl.uniform4f(solid.u('trunk'), b.trunk[0], b.trunk[1], b.trunk[2], b.trunk[3]); gl.uniform3f(solid.u('trunk2'), b.trunk2[0], b.trunk2[1], b.trunk2[2]); gl.activeTexture(gl.TEXTURE0 + UNIT.coat); gl.bindTexture(gl.TEXTURE_2D, b.coat); gl.activeTexture(gl.TEXTURE0 + UNIT.face); gl.bindTexture(gl.TEXTURE_2D, b.face); const L = b.herd; for (let i = 0; i < L.length;) { const s = sizeOf(b, L[i].px); let j = i + 1; while (j < L.length && sizeOf(b, L[j].px) === s) j++; draw(solid, b, b.size[s]!, b.from + i, j - i); i = j; } } gl.activeTexture(gl.TEXTURE0); },
+    close() { gone = true; todo.length = 0; minds.clear(); B.length = 0; /* what is on the chip the kit lets go of */ } }; };
