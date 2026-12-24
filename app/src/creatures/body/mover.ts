@@ -1,29 +1,68 @@
 // What turns a path into a walk. It is told where the animal is and which way it faces, moment by moment, and works out the rest: how fast it is going, where it is in
-// its stride, how hard it is running, how the neck leads into a turn and the tail follows after, and where each foot is. A foot that comes down stays on that spot
-// of ground until it lifts, whatever the body does, and then swings to where the next step should land.
+// its stride, how hard it is running, and where each foot is. A foot that comes down stays on that spot of ground until it lifts, whatever the body does, and then swings
+// to where the next step should land. And it gives the animal weight (Evan, 24 Dec 2026: “animals need to move naturally and be striking”): the body holds back as it sets off and is
+// carried on past its feet as it stops; it leans into a turn; the eyes go first, then the head, the neck and the chest, and the tail comes last, each part of it after the
+// one before; what hangs soft on it swings late. The bigger the animal, the slower all of it (engine/spring.ts).
+// Everything here is by the clock. The path is walked in small even steps whatever steps it is given in, and nothing it remembers lasts longer than about two seconds, so
+// a clock that jumps can walk the last 2.4 seconds again and come to the same picture.
 import type { Body } from './plans';
-import { duty, footAt, stepOf3, type Now } from './pose';
-const G = 9.8, wrap = (a: number) => { a %= Math.PI * 2; return a > Math.PI ? a - Math.PI * 2 : a < -Math.PI ? a + Math.PI * 2 : a; }, cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (now: number, to: number, dt: number, s: number) => now + (to - now) * (1 - Math.exp(-dt / s));
-interface Foot { x: number; z: number; ox: number; oz: number; down: boolean }
+import { duty, footAt, lagOf, stepOf3, type Heft, type Now } from './pose';
+import { slow, Spring } from '../../engine/spring';
+import type { Move, Pose } from '../../engine/types';
+const G = 9.8, wrap = (a: number) => { a %= Math.PI * 2; return a > Math.PI ? a - Math.PI * 2 : a < -Math.PI ? a + Math.PI * 2 : a; }, cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (u: number) => { const x = cl(u); return x * x * (3 - 2 * x); }, ease = (now: number, to: number, dt: number, s: number) => now + (to - now) * (1 - Math.exp(-dt / s));
+/** x, z: the spot of ground it stands on; ox, oz: how far that is from where it would be under an even stride (shares of the length); up: how far it is lifted as it is brought home */
+interface Foot { x: number; z: number; ox: number; oz: number; down: boolean; lx: number; lz: number; up: number }
+const TAIL = 5, RISE = 3;
 export class Mover {
-  phase = 0; go = 0; run = 0; bend = 0; lag = 0; reach = 0.9; v = 0; feet: Foot[] = []; private slow = 0; private x = 0; private z = 0; private h = 0; private on = false;
-  constructor(public b: Body, public len: number, seed = 0) { this.phase = (seed * 0.618) % 1; for (let i = 0; i < (b.fore ? 4 : 2); i++) this.feet.push({ x: 0, z: 0, ox: 0, oz: 0, down: false }); }
-  private legs(i: number) { const f = i > 1; return { g: f ? this.b.fore! : this.b.hind, side: i % 2 ? -1 : 1, off: (i % 2 ? 0.5 : 0) + (f ? 0.75 - 0.25 * this.run : 0) }; }
-  /** x, z on the ground in metres, h which way it faces, `want` which way it means to go, dt seconds */
-  to(x: number, z: number, h: number, dt: number, want = h): void {
-    const L = this.len, dx = x - this.x, dz = z - this.z, jump = !this.on || dt <= 0 || dt > 0.5 || Math.hypot(dx, dz) > L * 0.6, turn = this.on ? wrap(h - this.h) : 0;
-    if (jump) { this.slow = h; this.v = 0; this.go = 0; for (const f of this.feet) { f.down = false; f.ox = f.oz = 0; } }
-    else { const v = Math.hypot(dx, dz) / dt, spin = Math.abs(turn) / dt; this.v = ease(this.v, v, dt, 0.15); const hip = this.b.hind.at[1] * L, fr = this.v * this.v / (G * hip), pace = this.v / Math.sqrt(G * hip) + spin * 0.12;
-      this.go = ease(this.go, cl(pace * 14), dt, 0.18); this.run = ease(this.run, cl((fr - 0.22) / 0.6, 0, this.b.heavy ?? 1), dt, 0.3); this.reach = ease(this.reach, cl(0.5 + 1.5 * Math.sqrt(fr), 0.5, 1.12), dt, 0.3);
-      this.phase += (Math.hypot(dx, dz) / L + Math.abs(turn) * 0.16) / (2 * stepOf3(this.b, this.run) * this.reach / duty(this.run));
-      this.slow += wrap(h - this.slow) * (1 - Math.exp(-dt / 0.9)); this.lag = ease(this.lag, cl(wrap(h - this.slow), -1.1, 1.1), dt, 0.12); this.bend = ease(this.bend, cl(wrap(want - h), -1, 1), dt, 0.35); }
-    this.x = x; this.z = z; this.h = h; this.on = true; const c = Math.cos(h), s = Math.sin(h), D = duty(this.run);
-    this.feet.forEach((f, i) => { const { g, side, off } = this.legs(i), p0 = this.phase + off, p = p0 - Math.floor(p0), ft = footAt(p0, stepOf3(this.b, this.run) * this.reach, 0, D), nx = g.ball[0] + this.go * ft.x, nz = g.ball[2] * side, there = (lx: number, lz: number) => [x + (lx * c - lz * s) * L, z + (lx * s + lz * c) * L];
+  phase = 0; go = 0; run = 0; reach = 0.9; v = 0; feet: Foot[] = []; readonly k: number;
+  private x = 0; private z = 0; private h = 0; private lead = 0; private on = false; private fresh = true; private off = false;
+  private fast = 0; private late = 0; private spin = 0; private quick = 0; private foot = -1; private footU = 0; private helped = false; private seen: { t: number; p: Pose }[] = [];
+  private body: Spring; private rush: Spring; private bank: Spring; private eye: Spring; private head: Spring; private neck: Spring; private chest: Spring; private nod: Spring; private tail: Spring[]; private rise: Spring[]; private loose: Spring[];
+  constructor(public b: Body, public len: number, seed = 0) { this.phase = (seed * 0.618) % 1; for (let i = 0; i < (b.fore ? 4 : 2); i++) this.feet.push({ x: 0, z: 0, ox: 0, oz: 0, down: false, lx: 0, lz: 0, up: 0 });
+    const k = this.k = slow(b.hind.at[1] * len), row = (n: number, part: 'tail' | 'loose', hz: number) => Array.from({ length: n }, () => new Spring(0, part, k, hz / k));
+    this.body = new Spring(0, 'body', k); this.rush = new Spring(0, 'body', k); this.bank = new Spring(0, 'body', k); this.eye = new Spring(0, 'eye', k, 5 / k); this.head = new Spring(0, 'head', k, 2.4 / k); this.neck = new Spring(0, 'head', k, 2.2 / k); this.chest = new Spring(0, 'body', k, 1.9 / k); this.nod = new Spring(0, 'neck', k, 1.9 / k); this.tail = row(TAIL, 'tail', 2.3); this.rise = row(RISE, 'tail', 2.1); this.loose = row(3, 'loose', 2.1); }
+  private legs(i: number) { const f = i > 1; return { g: f ? this.b.fore! : this.b.hind, side: i % 2 ? -1 : 1, off: (i % 2 ? 0.5 : 0) + (f ? lagOf(this.b, this.run) : 0) }; }
+  /** x, z on the ground in metres, h which way it faces (it grows as it turns to its right), `want` which way it means to go, dt seconds */
+  to(x: number, z: number, h: number, dt: number, want = h): void { const dx = x - this.x, dz = z - this.z, far = Math.hypot(dx, dz), hip = this.b.hind.at[1] * this.len, lead = cl(wrap(want - h), -1.2, 1.2);
+    if (!this.on || dt <= 0 || dt > 0.5 || far > this.len * 0.6 && far / dt > 9 * Math.sqrt(G * hip)) { this.x = x; this.z = z; this.h = h; this.lead = lead; this.on = this.fresh = true; this.off = false; this.foot = -1; this.seen = []; this.v = this.go = this.fast = this.late = this.spin = this.quick = 0; for (const s of [this.body, this.rush, this.bank, this.eye, this.head, this.neck, this.chest, this.nod, ...this.rise, ...this.loose]) s.set(0); for (const s of this.tail) s.set(h); for (const f of this.feet) { f.down = false; f.ox = f.oz = f.up = 0; } this.tread(0); return; }
+    const turn = wrap(h - this.h); if (this.fresh) this.join(far / dt, turn / dt, lead); const n = Math.max(1, Math.ceil(dt * 60 - 1e-6)), { x: x0, z: z0, h: h0, lead: l0 } = this; for (let i = 1; i <= n; i++) { const u = i / n; this.step(x0 + dx * u, z0 + dz * u, h0 + turn * u, dt / n, l0 + (lead - l0) * u); } }
+  /** met on its way: it is taken to have been going like this for some time, so it does not set off afresh */
+  private join(v: number, spin: number, lead: number) { this.fresh = false; const V = Math.sqrt(G * this.b.hind.at[1] * this.len), fr = (v / V) ** 2, aim = this.aim(lead, spin); if (v < V * 0.04) return;   // (all but standing: it may yet be about to set off)
+    this.v = this.fast = this.late = v; this.spin = spin; this.go = cl((v / V + Math.abs(spin) * 0.12) * 14); this.off = this.go > 0.05; this.run = cl((fr - 0.22) / 0.6, 0, this.b.heavy ?? 1); this.reach = cl(0.5 + 1.5 * Math.sqrt(fr), 0.5, 1.12); this.quick = sm((v / V - 0.01) / 0.07); this.body.set(this.quick); this.bank.set(this.leans()); for (const s of [this.eye, this.head, this.neck, this.chest]) s.set(aim); this.lead = lead; let y = this.h; for (const s of this.tail) { s.set(y, spin); y = s.y; } for (const f of this.feet) { f.down = false; f.ox = f.oz = 0; } this.tread(0); }
+  /** where its eyes want to be, from the way its hips face: the way it means to go, and round the bend it is already in */
+  private aim(lead: number, spin: number) { return cl(lead + spin * 0.3 * this.k, -1.1, 1.1); }
+  /** how far it leans into a turn: as far as a runner must not to fall outwards, and half as much again, to be seen */
+  private leans() { return cl(Math.atan(this.v * this.spin / G) * 1.5 + this.spin * 0.03 * this.k, -0.24, 0.24); }
+  /** how a start or a stop tips the hips, nose up or down: the tail follows that late, too */
+  private tilt(push: number) { return -(push * 0.11 + this.rush.y * 0.16); }
+  private step(x: number, z: number, h: number, d: number, lead: number) { const { b, len: L, k } = this, hip = b.hind.at[1] * L, V = Math.sqrt(G * hip), far = Math.hypot(x - this.x, z - this.z), turn = h - this.h, v = far / d;
+    this.v = ease(this.v, v, d, 0.15); this.fast = ease(this.fast, v, d, 0.05); this.late = ease(this.late, this.fast, d, 0.16 * k + 0.05); this.spin = ease(this.spin, turn / d, d, 0.12); this.x = x; this.z = z; this.h = h; this.lead = lead;
+    const fr = this.v * this.v / (G * hip), going = cl((this.v / V + Math.abs(this.spin) * 0.12) * 14); if (!this.off && going > 0.04) this.setOff(); else if (going < 0.015 && this.go < 0.05) this.off = false;
+    this.go = ease(this.go, going, d, 0.18); this.run = ease(this.run, cl((fr - 0.22) / 0.6, 0, b.heavy ?? 1), d, 0.3); this.reach = ease(this.reach, cl(0.5 + 1.5 * Math.sqrt(fr), 0.5, 1.12), d, 0.3); this.phase += (far / L + Math.abs(turn) * 0.16) / (2 * stepOf3(b, this.run) * this.reach / duty(this.run));
+    // its weight. `quick` is whether it is under way at all; the body follows that late, first the wrong way, and swings past. So it hangs back as it sets off and is carried on as it stops
+    this.quick = sm((this.fast / V - 0.01) / 0.07); this.body.to(this.quick, d); this.rush.to(cl((this.fast - this.late) / (V * (0.16 * k + 0.05)) * 0.3 * k, -1, 1), d); this.bank.to(this.leans(), d); const push = this.body.y - this.quick, aim = this.aim(lead, this.spin);
+    // into a turn: the eyes, the head, the neck, the chest; and last the tail, each part of it following the one before
+    this.head.to(this.eye.to(aim, d), d); this.neck.to(this.head.y, d); this.chest.to(this.neck.y, d); this.nod.to(push, d); let y = h; for (const s of this.tail) y = s.to(y, d); y = this.tilt(push); for (const s of this.rise) y = s.to(y, d);
+    this.loose[0].to(push * 0.1 + this.rush.y * 0.1, d); this.loose[1].to(-Math.abs(push) * 0.08, d); this.loose[2].to(this.bank.y * 0.35 + this.spin * 0.02 * k, d); this.tread(d); if (going < 0.12 || this.foot >= 0 && going < 0.5) this.tidy(d, going < 0.05); else { this.foot = -1; for (const f of this.feet) f.up = ease(f.up, 0, d, 0.05); } }
+  /** where each foot is now, on its spot of ground or on its way to the next */
+  private tread(d: number) { const { b, len: L, x, z, h } = this, c = Math.cos(h), s = Math.sin(h), D = duty(this.run), step = stepOf3(b, this.run) * this.reach; this.feet.forEach((f, i) => { if (i === this.foot) return; const { g, side, off } = this.legs(i), p0 = this.phase + off, p = p0 - Math.floor(p0), ft = footAt(p0, step, 0, D), nx = g.ball[0] + this.go * ft.x, nz = g.ball[2] * side, there = (lx: number, lz: number) => [x + (lx * c - lz * s) * L, z + (lx * s + lz * c) * L];
       if (p < D) { if (!f.down) { const q = there(nx + f.ox, nz + f.oz); f.x = q[0]; f.z = q[1]; f.down = true; } const ex = (f.x - x) / L, ez = (f.z - z) / L; f.ox = ex * c + ez * s - nx; f.oz = -ex * s + ez * c - nz; const far = Math.hypot(f.ox, f.oz), most = g.at[1] * 0.42; if (far > most) { f.ox *= most / far; f.oz *= most / far; const q = there(nx + f.ox, nz + f.oz); f.x = q[0]; f.z = q[1]; } }
-      else { f.down = false; const k = Math.exp(-dt * 5 * (0.4 + this.go) - 0) , q = (p - D) / (1 - D); f.ox *= q > 0.92 ? 0 : k; f.oz *= q > 0.92 ? 0 : k; } });
-  }
-  /** one that has stopped with a foot in an awkward place brings it back under itself: how far out foot `i` is (shares of its length), and `k` of the way home */
+      else { f.down = false; const q = (p - D) / (1 - D), k = Math.exp(-d * 5 * (0.4 + this.go)); f.ox *= q > 0.92 ? 0 : k; f.oz *= q > 0.92 ? 0 : k; } }); }
+  /** from standing, the foot to go first: in a turn the inside one, else the one left furthest behind */
+  private setOff() { this.off = true; if (this.go > 0.12) return; const { b, len: L, x, z, h } = this, c = Math.cos(h), s = Math.sin(h), way = this.spin + this.lead, back = (i: number) => { return this.feet[i].ox + (i > 1 ? -1 : 1) * this.legs(i).side * b.hind.at[1] * (b.fore ? 0.06 : 0.1); }, front = b.fore ? 2 : 0, first = Math.abs(way) > 0.12 ? front + (way > 0 ? 0 : 1) : this.feet.map((_, i) => i).reduce((m, i) => back(i) < back(m) ? i : m, 0), D = duty(this.run), was = this.feet.map((_, i) => { const { off } = this.legs(i); return this.go * footAt(this.phase + off, stepOf3(b, this.run) * this.reach, 0, D).x; });
+    // (the stride begins there: nobody can see where in its stride a standing animal is, so nothing jumps; every foot stays on its spot)
+    this.phase = Math.floor(this.phase) + 1 + D + 0.01 - this.legs(first).off; this.feet.forEach((f, i) => { const { g, side, off } = this.legs(i), nx = this.go * footAt(this.phase + off, stepOf3(b, this.run) * this.reach, 0, D).x; f.ox += was[i] - nx; const lx = g.ball[0] + nx + f.ox, lz = g.ball[2] * side + f.oz; f.x = x + (lx * c - lz * s) * L; f.z = z + (lx * s + lz * c) * L; f.down = true; }); }
+  /** stopped with a foot in an awkward place, it brings it back under itself: one foot at a time, picked up, moved and put down */
+  private tidy(d: number, still: boolean) { if (this.helped) return; const hip = this.b.hind.at[1]; if (this.foot < 0) { const i = this.feet.reduce((m, _, j) => this.out(j) > this.out(m) ? j : m, 0); if (!still || this.go > 0.15 || this.out(i) < hip * 0.07) return; this.foot = i; this.footU = 0; const f = this.feet[i]; f.lx = f.ox; f.lz = f.oz; f.down = false; }
+    const f = this.feet[this.foot], u = this.footU = Math.min(1, this.footU + d / (0.36 * this.k)), home = 1 - 0.86 * sm((u - 0.14) / 0.72); f.ox = f.lx * home; f.oz = f.lz * home; f.up = hip * 0.085 * Math.sin(Math.PI * u) ** 1.2; this.spot(this.foot); if (u >= 1) { f.up = 0; f.down = true; this.foot = -1; } }
+  private spot(i: number) { const f = this.feet[i], { g, side, off } = this.legs(i), c = Math.cos(this.h), s = Math.sin(this.h), nx = g.ball[0] + this.go * footAt(this.phase + off, stepOf3(this.b, this.run) * this.reach, 0, duty(this.run)).x + f.ox, nz = g.ball[2] * side + f.oz; f.x = this.x + (nx * c - nz * s) * this.len; f.z = this.z + (nx * s + nz * c) * this.len; }
+  /** for one who sees to the feet from outside (friend.ts): how far out foot `i` is (shares of its length), and `k` of the way home */
   out(i: number) { return Math.hypot(this.feet[i].ox, this.feet[i].oz); }
-  home(i: number, k: number) { const f = this.feet[i], { g, side } = this.legs(i), c = Math.cos(this.h), s = Math.sin(this.h); f.ox *= 1 - k; f.oz *= 1 - k; const nx = g.ball[0] + f.ox, nz = g.ball[2] * side + f.oz; f.x = this.x + (nx * c - nz * s) * this.len; f.z = this.z + (nx * s + nz * c) * this.len; }
-  now(t: number, more: Partial<Now> = {}): Now { return { t, go: this.go, phase: this.phase, run: this.run, bend: this.bend, lag: this.lag, reach: this.reach, feet: this.feet.flatMap(f => [f.ox, f.oz]), ...more }; }
+  home(i: number, k: number) { this.helped = true; const f = this.feet[i]; f.ox *= 1 - k; f.oz *= 1 - k; f.up = 0; this.spot(i); }
+  /** what its weight is doing (pose.ts) */
+  heft(): Heft { const push = this.body.y - this.quick, h = this.h, y = this.tilt(push); return { k: this.k, push, rush: this.rush.y, bank: this.bank.y, neck: [this.chest.y, this.neck.y, this.head.y, this.eye.y], nod: this.nod.y - push, tail: this.tail.map(s => cl(s.y - h, -1.3, 1.3)), rise: this.rise.map(s => cl(s.y - y, -0.5, 0.5)), loose: [this.loose[0].y - push * 0.1 - this.rush.y * 0.1, this.loose[1].y + Math.abs(push) * 0.08, this.loose[2].y - this.bank.y * 0.35 - this.spin * 0.02 * this.k] }; }
+  /** a gesture is remembered for a second or two, so that each part of the body can make it a little after the one before */
+  private memory(t: number, p: Pose): (ago: number) => Pose { const M = this.seen; if (M.length && (t < M[M.length - 1].t || t - M[M.length - 1].t > 0.5)) M.length = 0; if (M.length && M[M.length - 1].t === t) M[M.length - 1].p = p; else M.push({ t, p }); while (M.length > 2 && M[1].t < t - 0.8 * this.k) M.shift(); return this.recall([...M], t); }
+  private recall(M: { t: number; p: Pose }[], t: number) { return (ago: number): Pose => { const u = t - ago; let i = M.length - 1; while (i > 0 && M[i].t > u) i--; const a = M[i], q = M[i + 1]; if (!q || u <= a.t) return a.p; const f = (u - a.t) / (q.t - a.t), out: Pose = {}; for (const m of new Set([...Object.keys(a.p), ...Object.keys(q.p)]) as Set<Move>) out[m] = (a.p[m] ?? 0) * (1 - f) + (q.p[m] ?? 0) * f; return out; }; }
+  now(t: number, more: Partial<Now> = {}): Now { return { t, go: this.go, phase: this.phase, run: this.run, reach: this.reach, feet: this.feet.flatMap(f => [f.ox, f.oz]), lift: this.feet.map(f => f.up), heft: this.heft(), ...(more.moves || this.seen.length ? { past: this.memory(t, more.moves || {}) } : {}), ...more }; }
 }
