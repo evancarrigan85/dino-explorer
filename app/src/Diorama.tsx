@@ -21,10 +21,11 @@ import { SceneRow } from './GlobeDoor';
 import { Creature } from './creatures/Creature';
 import { familyOf, familyHref } from './kin';
 import { SURE } from './atlas';
-import { paint, picsGone, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
+import { PATCH, paint, picsGone, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { landGone, landSoon } from './diorama/terrain';
 import { solidRan, solidSoon } from './diorama/solid';
 import { onLand } from './diorama/solidland';
+import { fineness } from './diorama/room';
 import { traysGone } from './creatures/body/paint';
 import { breathe, run, wake as go2 } from './engine/pace';
 import { drawnAs, strideM } from './creatures';
@@ -48,7 +49,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
   const id = scene.id, [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
   const [made, setMade] = useState<{ L: Lay; W: Walk[] } | null>(null);   // (the ground laid and the animals set in it, a step at a time so that the page is never held)
   const under = useRef<HTMLDivElement>(null), light = useRef<HTMLDivElement>(null);   // (a moving picture lies in layers: the land, the clear canvas with what stands and moves, and the light of the hour)
-  const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
+  const cv = useRef<HTMLCanvasElement>(null), over = useRef<HTMLDivElement>(null), soonRef = useRef<HTMLImageElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
   // being one of the animals (diorama/you.ts): who, and the screen for it (diorama/Play.tsx)
   const [play, setPlay] = useState<{ name: string; api: PlayApi } | null>(null), [choose, setChoose] = useState(false), hud = useRef<Hud | null>(null), beRef = useRef<(name: string) => void>(() => {}), stopRef = useRef<() => void>(() => {}), who = useRef(-1);
   const [rate, setRate] = useState(1), rateRef = useRef<(r: number) => void>(() => {}), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // (how fast the clock runs, Speed.tsx)
@@ -65,7 +66,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
     void (async () => { await breathe(); if (!on) return; const L = lay(scene); await breathe(); if (!on) return; const W = /[?&]land=only/.test(location.hash) ? [] : scene.side ? fitSide(L) : fit(L); for (const w of W) while (w.sea?.ready && !w.sea.ready(7)) { await breathe(); if (!on) return; } setMade({ L, W }); })(); return () => { on = false; }; }, [scene]);
   useEffect(() => {
     const c = cv.current; if (!c || !made || made.L.scene !== scene) return;
-    const { L, W } = made, host = under.current!, [gold, grey] = [...light.current!.children] as HTMLElement[], layers = { land: host, gold, grey }, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now(), base = 0, rate = 1;   // (the clock said `base` at `t0`, and runs at `rate` from there)
+    const { L, W } = made, host = under.current!, layers = { land: host, light: light.current!, over: over.current! }, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now(), base = 0, rate = 1;   // (the clock said `base` at `t0`, and runs at `rate` from there)
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot)), R = reachOf(scene);
     let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, names = /[?&]names=1/.test(location.hash);
     // The reader as one of the animals: the clock then runs by the moments drawn (a page left alone waits), and the picture keeps its animal in the middle until a
@@ -76,10 +77,10 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
     rateRef.current = r => { base = clock(); t0 = performance.now(); rate = r; };
     // (a still picture is drawn whole at once; a moving one makes the ground it lacks a few tiles a frame, and `whole` says when none is missing)
     // (a moving scene from above lies in layers, so that the land, which hardly changes, is not painted again with every step; asked for at an exact moment, it is one whole picture on the one canvas)
-    let slid = 0, due = false, saidBar = 0, atOnce: boolean | null = null;
-    const frame = () => { const all = still && !you || fixed != null, exact = all || !!scene.side; due = false; if (slid) { slid = 0; c.style.transform = host.style.transform = ''; } if (exact !== atOnce) { atOnce = exact; host.style.display = light.current!.style.display = exact ? 'none' : ''; }
+    let shown = false, slid = 0, due = false, saidBar = 0, atOnce: boolean | null = null;
+    const frame = () => { const all = still && !you || fixed != null, exact = all; due = false; if (slid) { slid = 0; c.style.transform = host.style.transform = over.current!.style.transform = ''; } if (exact !== atOnce) { atOnce = exact; host.style.display = over.current!.style.display = exact ? 'none' : ''; if (exact) { light.current!.style.display = 'none'; delete light.current!.dataset.on; } } if (view.dpr !== softly()) fill();
       if (you && me) { const p = pose(me, clock()); if (follow) { mx += (p.x - mx) * 0.16; my += (p.y - my) * 0.16; if (Math.hypot(p.x - mx, p.y - my) > 60) { mx = p.x; my = p.y; } place(); } }
-      whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all, under: layers }); drawn++; if (you && me) hud.current?.((x, y) => toScreen(view, x, y), view.w, view.h, SEEN(me, pose(me, clock()))[2] * 1.1); };
+      whole = paint(c, L, W, view, clock(), { picked: sel.current, names, all, under: layers }); drawn++; if (!shown && (exact || whole || host.firstElementChild)) { shown = true; if (soonRef.current) soonRef.current.style.display = 'none'; } if (you && me) hud.current?.((x, y) => toScreen(view, x, y), view.w, view.h, SEEN(me, pose(me, clock()))[2] * 1.1); };
     // The view: the scene covers the screen at zoom 1 (nothing past its edge is ever shown), a hand drags it and pinches it closer, to ZOOM_MAX
     // pixels a metre, where the small animals can be seen. One scale both ways at every zoom; the bar under the picture follows.
     let zoom = 1, mx = 0, my = 0;
@@ -92,8 +93,9 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
       if (you) { mx = cl(mx, hx, WW); my = cl(my, hy, WH); } else { const c = Math.cos(rot), s = Math.sin(rot), X = cl((mx - R.x) * c + (my - R.y) * s, w / 2 / ppm, R.hw * 2), Y = cl((mx - R.x) * s - (my - R.y) * c, h / 2 / ppm, R.hh * 2); mx = R.x + X * c + Y * s; my = R.y + X * s - Y * c; }
       view = { ...view, ppm, cx: mx, cy: my }; if (still || performance.now() - saidBar > 140) sayBar(); };
     const sayBar = () => { saidBar = performance.now(); setBarPx(BAR_M * view.ppm); };
-    const size = () => { const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      view = { ...view, w, h, dpr };
+    // (a picture asked for at an exact moment is as fine as the screen; a moving one as fine as this device can carry, room.ts)
+    const fine = () => Math.min(2, devicePixelRatio || 1), softly = () => still && !you || fixed != null ? fine() : Math.max(1, fine() * fineness()), fill = () => { const dpr = softly(); c.width = Math.round(view.w * dpr); c.height = Math.round(view.h * dpr); view = { ...view, dpr, fine: fine() }; };
+    const size = () => { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; view = { ...view, w, h }; fill();
       // (it opens close on the scene's own first view, `open`: the animals are the size of his reference's, and the rest is a drag or a pinch away)
       if (!opened && scene.open) { opened = true; mx = scene.open.x; my = scene.open.y; zoom = Math.min(Math.sqrt(w * h) / scene.open.across_m, w / (scene.open.wide_m || 1)) / cov(w, h); }
       place();
@@ -107,7 +109,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
     const zoomAt = (k: number, sx: number, sy: number) => { const [x, y] = toScene(view, sx, sy); zoom *= k; place(); const [x2, y2] = toScene(view, sx, sy); mx += x - x2; my += y - y2; place(); soon(); };
     // (a hand moves more often than the picture is painted: the first touch paints, the rest are gathered into the next painting, and until it comes the picture there is slides under the finger)
     const flowing = () => (!still || !!you) && fixed == null && !document.hidden, soon = () => { if (due && flowing()) return; frame(); due = true; };
-    const panBy = (dx: number, dy: number) => { const was = view; [mx, my] = toScene(view, view.w / 2 - dx, view.h / 2 - dy); place(); if (!due || !flowing() || scene.side || scene.land === 'floor') { soon(); return; } const [x, y] = toScreen(view, was.cx, was.cy); off[0] = slid ? off[0] + x - view.w / 2 : x - view.w / 2; off[1] = slid ? off[1] + y - view.h / 2 : y - view.h / 2; slid = 1; c.style.transform = host.style.transform = `translate(${off[0].toFixed(1)}px,${off[1].toFixed(1)}px)`; };
+    const panBy = (dx: number, dy: number) => { const was = view; [mx, my] = toScene(view, view.w / 2 - dx, view.h / 2 - dy); place(); if (!due || !flowing() || scene.side || scene.land === 'floor') { soon(); return; } const [x, y] = toScreen(view, was.cx, was.cy); off[0] = slid ? off[0] + x - view.w / 2 : x - view.w / 2; off[1] = slid ? off[1] + y - view.h / 2 : y - view.h / 2; slid = 1; c.style.transform = host.style.transform = over.current!.style.transform = `translate(${off[0].toFixed(1)}px,${off[1].toFixed(1)}px)`; };
     const off = [0, 0];
     const stopRun = run({ part: 'main', alone: true, fps: FPS, awake: () => flowing() && !gone, paint: now => { const dt = Math.min(0.2, Math.max(0, now - prev) / 1000); prev = now; if (you) { playT += dt; if (dirs.size && playT - pushed > 0.15) { pushed = playT; steer(); } } frame(); if (BAR_M * view.ppm !== saidPpm && now - saidBar > 140) { saidPpm = BAR_M * view.ppm; sayBar(); } } }); let saidPpm = 0;
     const wake = go2;
@@ -162,7 +164,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
     const quiet = (e: TouchEvent) => { if (e.cancelable) e.preventDefault(); }; c.addEventListener('touchend', quiet, { passive: false });
     c.addEventListener('wheel', wheel, { passive: false }); addEventListener('keydown', key); addEventListener('keyup', keyUp);
     zoomRef.current = k => zoomAt(k, view.w / 2, view.h / 2);
-    const whole2 = () => { if (fixed == null && !still && !scene.side) { fixed = clock(); frame(); fixed = null; wake(); } };   // (a check that reads the canvas of a moving scene reads the whole picture, not one layer of it)
+    const whole2 = () => { if (fixed == null && !still) { fixed = clock(); frame(); fixed = null; wake(); } };   // (a check that reads the canvas of a moving scene reads the whole picture, not one layer of it)
     (window as unknown as { __diorama?: unknown }).__diorama = {   // for app/scripts/check.cjs
       zoom: (k?: number, sx?: number, sy?: number) => { if (k) zoomAt(k, sx ?? view.w / 2, sy ?? view.h / 2); return zoom; }, pan: (dx: number, dy: number) => panBy(dx, dy), world: [WW, WH], reach: R, side: !!scene.side,
       look: (x: number, y: number, z?: number) => { mx = x; my = y; if (z) zoom = z; place(); frame(); },
@@ -177,9 +179,11 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
       kind: (x: number, y: number) => L.kind(x, y), at: (x: number, y: number) => toScreen(view, x, y), ground: (sx: number, sy: number) => toScene(view, sx, sy),
       // (the picture at the head of its place's card, and who of the big ones is in it: app/scripts/doors.cjs keeps them as files)
       card: (w: number, h: number, dpr: number) => { const K = scene.card; if (!K) return null; const m = document.createElement('canvas'), v = { w, h, dpr, ppm: w / K.wide_m, cx: K.x, cy: K.y, rot }; m.width = Math.round(w * dpr); m.height = Math.round(h * dpr); paint(m, L, W, v, 0, { picked: null, names: false, all: true }); frame(); return { url: m.toDataURL('image/webp', 0.86), lead: W.filter(q => { const p = pose(q, 0); return q.c.len_m >= 5 && Math.abs(p.x - K.x) < K.wide_m / 2 && Math.abs(p.y - K.y) < K.wide_m * h / w / 2; }).map(q => q.c.name).join(', ') }; },
+      // (a moving picture is painted only where something changed: how much of the screen that was, and how much of it would look otherwise had all of it been painted afresh)
+      patched: () => { frame(); const share = PATCH.share, g = c.getContext('2d')!, a = g.getImageData(0, 0, c.width, c.height).data; PATCH.whole(); frame(); const b = g.getImageData(0, 0, c.width, c.height).data; let off = 0; for (let i = 3; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 128) off++; return { share, off: off / (a.length / 4) }; },
       hash: () => { whole2(); const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) { h = Math.imul(h ^ d[i], 16777619); h = Math.imul(h ^ d[i + 1], 16777619); h = Math.imul(h ^ d[i + 2], 16777619); } return (h >>> 0).toString(16); },
     };
-    return () => { gone = true; ro.disconnect(); stopRun(); picsGone(); landGone(); traysGone(); c.width = c.height = 1; delete (window as unknown as { __diorama?: unknown }).__diorama;
+    return () => { gone = true; ro.disconnect(); stopRun(); picsGone(); landGone(); host.querySelectorAll('[data-side]').forEach(q => q.remove()); traysGone(); c.width = c.height = 1; delete (window as unknown as { __diorama?: unknown }).__diorama;
       c.removeEventListener('touchend', quiet); c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
       c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); removeEventListener('keyup', keyUp); if (you && me) me.minds!.leave(); };
   }, [scene, made]);
@@ -192,9 +196,11 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
   const bar = (() => { const B = scene.side?.bank, deep = B?.cave ? 1 / (1 + B.cave.z / B.far) : 1, ppm = barPx / BAR_M * deep, m = [50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01].find(v => v / unit * ppm <= (innerWidth <= 600 ? 118 : 160)) || 0.01, said = (m < 1 ? Math.round(m * 100) + ' cm' : m + ' m') + (B?.cave ? ' at the cave' : ''); return { m, said, px: m / unit * ppm }; })();
   const byStatus = (s: Status) => scene.ground.filter(g => dec(g.from)?.status === s);
   return <main className={'dio' + (pick || sure || choose ? ' carded' : '') + (play ? ' playing' : '')}>
+    <img ref={soonRef} key={'soon-' + id} className="dio-soon" src={import.meta.env.BASE_URL + 'doors/' + id + '-card.webp'} alt="" aria-hidden="true" onError={e => { e.currentTarget.style.display = 'none'; }} />
     <div ref={under} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
     <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + (scene.side ? (scene.side.bank ? (scene.side.bank.dry ? ', the ground cut away and seen from the side: ' : scene.side.bank.lake ? ', the lake cut away and seen from the side: ' : ', the river cut away and seen from the side: ') : ', the sea cut away and seen from the side: ') : ', seen from above: ') + scene.caption} />
-    <div ref={light} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}><i style={{ position: 'absolute', inset: 0, display: 'none' }} /><i style={{ position: 'absolute', inset: 0, display: 'none', mixBlendMode: 'multiply' }} /></div>
+    <div ref={over} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }} />
+    <div ref={light} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', display: 'none' }} />
     {play && <Play key={play.name} name={play.name} api={play.api} hud={hud} onLeave={leave} onChoose={() => { leave(); setChoose(true); }} />}
     {choose && <Choose scene={scene} onPick={be} onClose={() => setChoose(false)} />}
     {!play && <header className="dio-head">

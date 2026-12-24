@@ -16,6 +16,7 @@ import { rgb } from './heights';
 import { hash, pose, type Lay, type Pose, type Walk } from './scene';
 import { solidShapes, solidSquare, type Shapes, type SolidSquare } from './solidland';
 import { mood, onGround, overAll } from './weather';
+import { beat } from './room';
 import type { Opts, View } from './draw';
 
 const N = 288, TAU = Math.PI * 2, LOW = -2.6, WINS = 8;
@@ -30,6 +31,7 @@ float vn(vec2 p){ vec2 i=floor(p),f=p-i; ivec2 k=ivec2(i); f=f*f*(3.-2.*f); retu
 vec2 toScene(vec2 p){ return vec2(p.x*rot.x+p.y*rot.y,p.x*rot.y-p.y*rot.x); } vec2 toPage(vec2 p){ return vec2(p.x*rot.x+p.y*rot.y,p.x*rot.y-p.y*rot.x); }
 vec2 inSq(vec2 p){ return (toScene(p)-sq.xy)/sq.z; }
 vec2 packZ(float z){ float v=clamp((z+4.)/24.,0.,1.)*255.; return vec2(floor(v)/255.,fract(v)); } float readZ(vec2 c){ return (c.x*255.+c.y*.99609)/255.*24.-4.; }
+float slump(vec2 w){ return smoothstep(.56,.72,.75*vn(w/4.6+vec2(140.,20.))+.25*vn(w/1.6+44.)); }
 float near01(float y){ return clamp(1.-(y-deepV.x)/deepV.y,0.,1.); }
 `, SCREEN = `#version 300 es
 in vec2 a; out vec2 uv; void main(){ uv=a*.5+.5; gl_Position=vec4(a,0.,1.); }`;
@@ -39,9 +41,9 @@ const HEIGHT = HEAD + `in vec2 uv; out vec4 o; uniform sampler2D tR;
 void main(){ vec2 p=plan.xy+vec2(uv.x,1.-uv.y)*plan.zw, w=toScene(p); vec4 r=texture(tR,inSq(p)); float low=r.x,b=r.y,top=r.z,cl=r.w, up=max(0.,top-low);
   float big=vn(w/2.1+7.), mid=vn(w/.8+31.), fine=vn(w/.27+63.);
   float in0=smoothstep(-.5,.7,b)*(1.-smoothstep(3.,6.,b)); b+=cl*in0*(.95*(big-.5)+.42*(mid-.5)+.10*(fine-.5));
-  float W=.75+.34*up, s=clamp(b/W,0.,1.5), j=vn(w/1.6+91.)-.5, j2=vn(w/2.7+17.)-.5;   // (a wall in three ledges, of uneven depth along the bank)
-  float st=.30*smoothstep(.0,.15,s)+(.36+.2*j2)*smoothstep(.40+.22*j,.53+.22*j,s)+(.34-.2*j2)*smoothstep(.80+.1*j2,.93+.1*j2,s);
-  float slope=smoothstep(0.,7.5,b), z=low+up*mix(slope,st,cl);
+  float W=.75+.34*up, s=clamp(b/W,0.,1.5), j=1.7*(vn(w/1.9+91.)-.5), j2=1.9*(vn(w/3.3+17.)-.5);   // (a wall in three ledges, of uneven depth along the bank)
+  float st=.30*smoothstep(.0,.15,s)+(.36+.17*j2)*smoothstep(.40+.18*j,.53+.18*j,s)+(.34-.17*j2)*smoothstep(.80+.08*j2,.93+.08*j2,s);
+  float sl=cl*slump(w); st=mix(st,clamp(smoothstep(0.,1.,s)+(.34*(mid-.5)+.16*(fine-.5))*(1.-smoothstep(.65,.95,s)),0.,1.)*smoothstep(0.,.12,s),sl); float slope=smoothstep(0.,7.5,b), z=low+up*mix(slope,st,cl);
   float wall=cl*step(.02,s)*(1.-smoothstep(.95,1.1,s))*step(.25,up);
   z+=cl*in0*.07*(1.-smoothstep(1.,1.6,s))*step(.02,s)*(fine-.5)*2.;
   // the crumbled foot of it, and the soft unevenness of open ground
@@ -58,34 +60,37 @@ float solidSun(vec2 p,float z,float bias){ vec2 q=inS(p,z), d=1./vec2(textureSiz
 float leafSun(vec2 p,float z){ vec2 q=inS(p,z), d=1.1/vec2(textureSize(tLs,0)); float s=0.; for(int j=0;j<3;j++) for(int i=0;i<3;i++) s+=texture(tLs,q+(vec2(i,j)-1.)*d).x; return 1.-.93*smoothstep(.10,.34,s/9.); }
 `;
 
-const LAND = HEAD + GL_PACKS + LIGHT + `in vec2 uv; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; uniform sampler2D tC,tK,tLf,tF; uniform vec3 clayC,sandC,soilC,wetC,mudC,grassA,grassB; uniform float highest;
+const LAND = HEAD + GL_PACKS + LIGHT + `in vec2 uv; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; uniform sampler2D tC,tK,tLf,tF; uniform vec3 clayC,sandC,soilC,wetC,mudC,grassA,grassB,leavesC; uniform float highest;
 vec4 hm(vec2 p){ vec2 q=(p-plan.xy)/plan.zw; return textureLod(tH,vec2(q.x,1.-q.y),0.); }
 void main(){ vec2 at=sheet.xy+vec2(uv.x,1.-uv.y)*sheet.zw; float a=highest,b=highest; bool hit=false;
   for(int i=1;i<=22;i++){ b=mix(highest,LOW,float(i)/22.); if(H(vec2(at.x,at.y+UP*b))>=b){ hit=true; break; } a=b; } if(hit) for(int i=0;i<6;i++){ float m=(a+b)*.5; if(H(vec2(at.x,at.y+UP*m))>=m) b=m; else a=m; }
   float z=b; vec2 p=vec2(at.x,at.y+UP*z), w=toScene(p); gl_FragDepth=near01(p.y); vec4 h=hm(p); float wall=h.y, bank=h.z;
   float e=max(1.3*plan.z/float(textureSize(tH,0).x),.03); vec2 g=vec2(H(p+vec2(e,0))-H(p-vec2(e,0)),H(p+vec2(0,e))-H(p-vec2(0,e)))/(2.*e); g=clamp(g,-3.5,3.5); float steep=smoothstep(.55,1.3,length(g));
   // the colour of a place is taken a brush dab at a time: each dab has one colour, laid along the way things lie there
-  vec4 k0=texture(tK,inSq(p)); float ang=(k0.x-.5)*TAU_; vec2 dir=toPage(vec2(cos(ang),sin(ang))), fl=mat2(dir.x,-dir.y,dir.y,dir.x)*p; vec2 cell=vec2(fl.x/.62,fl.y/.21); ivec2 ci=ivec2(floor(cell)); float best=9.,dab=.5; vec2 pd=p; for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ ivec2 q=ci+ivec2(i,j); vec2 c=vec2(q)+vec2(h1(q),h1(q+77)); float d=length((c-cell)*vec2(1.,.8)); if(d<best){ best=d; dab=h1(q+191); pd=vec2(c.x*.62,c.y*.21); } } pd=vec2(dir.x*pd.x-dir.y*pd.y,dir.y*pd.x+dir.x*pd.y);
+  // (which way that is changes from place to place, so the ground is worked in patches of a few metres, each with a way of its own; two patches are blended where they meet)
+  vec2 pc=p/3.4+.6*(vec2(vn(p/2.1+5.),vn(p/2.1+25.))-.5), A1=vec2(0.), A2=vec2(0.); float d1=9.,d2=9.; ivec2 pi=ivec2(floor(pc)); for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ ivec2 q=pi+ivec2(i,j); vec2 c=vec2(q)+.15+.7*vec2(h1(q+301),h1(q+377)); float d=length(c-pc); if(d<d1){ d2=d1; A2=A1; d1=d; A1=c; } else if(d<d2){ d2=d; A2=c; } } float join=.5*(1.-smoothstep(0.,.22,d2-d1));
+  A1*=3.4; A2*=3.4; float ang=(texture(tK,inSq(A1)).x-.5)*TAU_, an2=(texture(tK,inSq(A2)).x-.5)*TAU_; vec2 dir=toPage(vec2(cos(ang),sin(ang))), p0=p-A1, fl=vec2(dot(p0,dir),dot(p0,vec2(-dir.y,dir.x)))+A1.yx*7.; vec2 cell=vec2(fl.x/.62,fl.y/.21); ivec2 ci=ivec2(floor(cell)); float best=9.,dab=.5; vec2 pd=p; for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ ivec2 q=ci+ivec2(i,j); vec2 c=vec2(q)+vec2(h1(q),h1(q+77)); float d=length((c-cell)*vec2(1.,.8)); if(d<best){ best=d; dab=h1(q+191); pd=vec2(c.x*.62,c.y*.21)-A1.yx*7.; } } pd=A1+vec2(dir.x*pd.x-dir.y*pd.y,dir.y*pd.x+dir.x*pd.y);
   vec2 ps=mix(p,pd,.6*(1.-steep)); vec4 c=texture(tC,inSq(ps)), k=texture(tK,inSq(ps)), lf=texture(tLf,inSq(ps)); float rip=k.y*2.-1., stone=k.z, plants=c.a;
   vec3 col=c.rgb; float dry=smoothstep(.02,.35,z);
-  vec4 T; vec2 n2=vec2(0); { vec4 e1=pk(w/3.1,EARTH), s1=pk(vec2(dot(w,vec2(cos(ang),sin(ang))),dot(w,vec2(-sin(ang),cos(ang))))/2.6,SAND), l1=pk(w/2.7,LITTER), g1=pk(w/3.3,GREEN);
-    float sandy=clamp(smoothstep(.36,.5,c.r)*(1.-plants)+max(0.,rip)*.6,0.,1.); T=mix(mix(e1*.55,l1,smoothstep(.1,.5,plants+.35*(1.-sandy))),s1,sandy); float green=smoothstep(.38,.72,plants+.35*(vn(w/2.3+40.)-.5)+.12*g1.z); T=mix(T,g1,green*.85); n2=T.xy; float lum=dot(col,vec3(.3,.59,.11)); col=mix(col,mix(col,lum*vec3(1.13,1.02,.80),.45)*1.10,sandy); col=mix(col,mix(lf.rgb,grassB,.25)*.86,green*.62); }
-  col*=1.+T.z*.62; col*=.93+.16*dab; col=mix(col,col*vec3(1.05,.98,.86),.6*vn(w/9.+2.));
+  vec4 f0=texture(tF,inSq(p)); float sandyK=0.; vec4 T; vec2 n2=vec2(0); { vec4 e1=pk(w/3.1,EARTH), s1=mix(pk(fl/2.6,SAND),pk(vec2(dot(p-A2,toPage(vec2(cos(an2),sin(an2)))),dot(p-A2,toPage(vec2(-sin(an2),cos(an2)))))/2.6+A2.yx*2.7,SAND),join), l1=pk(w/2.7,LITTER), g1=pk(w/3.3,GREEN);
+    float sandy=clamp(smoothstep(.36,.5,c.r)*(1.-plants)+max(0.,rip)*.6,0.,1.); sandyK=sandy; T=mix(mix(e1*.55,l1,smoothstep(.1,.5,plants+.35*(1.-sandy))),s1,sandy); float green=smoothstep(.38,.72,plants+.35*(vn(w/2.3+40.)-.5)+.12*g1.z); T=mix(T,g1,green*.85); n2=T.xy; float lum=dot(col,vec3(.3,.59,.11)); col=mix(col,mix(col,lum*vec3(1.16,1.03,.83),.42)*1.03,sandy); col=mix(col,mix(lf.rgb,grassB,.25)*.86,green*.62); }
+  col*=1.+T.z*mix(.62,.40,sandyK); col*=.94+.13*dab; col=mix(col,col*vec3(1.05,.98,.86),.6*vn(w/9.+2.));
+  if(f0.z>0.){ float sh=f0.z+1.3*(vn(w/6.+60.)-.5); col*=1.+.075*sandyK*sin(sh*1.15)*smoothstep(1.,3.,sh)*(1.-smoothstep(18.,30.,sh)); if(leavesC.r>0.){ float dn=sandyK*(.80*smoothstep(.50,.0,abs(sh-1.5+.5*(vn(w/1.3+70.)-.5)))*smoothstep(.30,.62,vn(w/2.8+33.))+.05*smoothstep(1.6,.0,abs(sh-2.6)))*smoothstep(.25,.6,vn(w/.55+50.))*1.3; vec2 lc=w/vec2(.27,.20); ivec2 li=ivec2(floor(lc)); vec2 le=lc-vec2(li)-.5-.6*(vec2(h1(li+3),h1(li+13))-.5); float la=h1(li+23)*3.1; le=vec2(le.x*cos(la)+le.y*sin(la),(le.y*cos(la)-le.x*sin(la))*1.9); float on=step(1.-dn,h1(li+31))*(1.-smoothstep(.75,1.,length(le)/(.16+.24*h1(li+61)))); col=mix(col,mix(leavesC,leavesC*2.1,h1(li+41)*h1(li+43)),on*.88); } }
   // the bank: beds of clay and sand laid one on another, dark soil and roots along the top
   if(wall>.01||steep>.01){ float top=h.w, run=dot(p,normalize(vec2(-g.y,g.x)+1e-4)), q=z+.10*(vn(vec2(run/3.2,z*.7)+9.)-.5)+.03*(vn(vec2(run/.6,z*3.))-.5); float bed=floor(q/.27), f=fract(q/.27), pick=h1(ivec2(int(bed),5)); float cl_=.18+.36*smoothstep(.1,.5,plants); vec3 lay=pick<cl_?clayC:pick<cl_+.18?mix(sandC,clayC,.5):pick<.86?sandC:mix(sandC,soilC,.5); lay*=.9+.22*h1(ivec2(int(bed),9)); lay*=1.-.30*(1.-smoothstep(.0,.16,f))+.14*smoothstep(.72,.95,f);
     vec4 r1=pk(vec2(run/1.7,z/1.25),EARTH), r2=pk(vec2(run/.95,z*2.),SAND); lay*=1.+.5*r1.z+.25*r2.z; lay*=.9+.2*vn(vec2(run/.45,z/.16));
     float soil=smoothstep(top-.42-.16*vn(vec2(run/.5,1.)),top-.24,z); soil*=smoothstep(.15,.5,plants); lay=mix(lay,soilC*(1.+.7*r1.z),soil*.92);
     float rt=vn(vec2(run/.115+1.3*vn(vec2(run*1.7,z*2.6)),z*.55+7.)), hang=smoothstep(top-1.25*vn(vec2(run/.8,3.))-.1,top-.1,z); lay=mix(lay,vec3(.42,.33,.22),.75*smoothstep(.76,.84,rt)*hang*smoothstep(.1,.4,plants));
-    lay=mix(lay,wetC,.55*(1.-smoothstep(.02,.40,z))); float m=smoothstep(.12,.5,max(wall*.9,steep)); col=mix(col,lay,m); n2=mix(n2,r1.xy,m); }
+    lay=mix(lay,wetC,.55*(1.-smoothstep(.02,.40,z))); float m=smoothstep(.12,.5,max(wall*.9,steep)), nz=1./sqrt(1.+dot(g,g)); lay*=mix(.86,1.12,smoothstep(.30,.92,nz)); float sl=slump(w)*smoothstep(.3,.6,h.w-z+.6*wall); lay=mix(lay,mix(soilC*1.5,sandC,.45+.4*vn(w/.7+8.))*(.85+.3*dab)*(1.+1.1*r1.z)*(.84+.32*smoothstep(.35,.65,vn(w/.42+z*2.))),.74*sl); col=mix(col,lay,m); n2=mix(n2,r1.xy,m); }
   col=mix(col,col*.62+wetC*.10,(1.-smoothstep(.02,.20+.12*vn(w/1.3),z))*step(-.02,z));   // (wet along the water)
   if(z<0.) col=mix(mudC,col,.45)*(1.+.4*T.z);
   // pebbles
   { vec2 q=w/.34; ivec2 i=ivec2(floor(q)); vec2 c2=vec2(i)+.25+.5*vec2(h1(i+9),h1(i+19)); float r=.13+.15*h1(i+29), on=step(1.-.5*stone,h1(i+39)); vec2 d=(q-c2)*vec2(1.,1.25); float m=on*(1.-smoothstep(r*.8,r,length(d))); col=mix(col,mix(vec3(.46,.42,.36),vec3(.62,.56,.46),h1(i+49)),m*.85); n2=mix(n2,toPage(d/r)*vec2(1,1)*.9,m); }
   vec3 n=normalize(vec3(-g,1.)); vec2 t2=toPage(n2)*mix(.55,.35,steep); n=normalize(n+vec3(t2,0.)*(z<0.?.3:1.)); vec3 l=normalize(vec3(-sun,1.)); float ndl=max(0.,dot(n,l));
   float ao=0.; for(int i=0;i<8;i++){ float t=float(i)*.785+.3; vec2 d=vec2(cos(t),sin(t)); ao+=clamp((H(p+d*.35)-z)/.5,0.,1.)*.5+clamp((H(p+d*1.1)-z)/1.4,0.,1.)*.6; } ao=1.-.62*clamp(ao/7.,0.,1.);
-  float lit=bankSun(p,z)*solidSun(p,z,.09)*leafSun(p,z), lip=wall*0.+smoothstep(.9,1.25,1.-wall)*0.; vec4 f0=texture(tF,inSq(p));
+  float lit=bankSun(p,z)*solidSun(p,z,.09)*leafSun(p,z), lip=0.;
   float edge=clamp((z-(H(p+vec2(0.,.16))+H(p+vec2(.0,.34)))*.5)*1.6,0.,1.)*(1.-steep);   // (the rim of a bank catches the light)
-  o0=vec4(clamp(col*ao*(.94+.10*n.z)*(1.+.22*edge),0.,1.),clamp(lit*smoothstep(.05,.95,ndl*1.12)*(1.+.12*edge),0.,1.)); o1=vec4(packZ(z),f0.w,0.); }`.replace('TAU_', '6.28318');
+  o0=vec4(clamp(col*ao*(.94+.10*n.z)*(1.+.30*edge),0.,1.),clamp(lit*smoothstep(.05,.95,ndl*1.12)*(1.+.12*edge),0.,1.)); o1=vec4(packZ(z),f0.w,0.); }`.replace(/TAU_/g, '6.28318');
 
 // solid shapes: trunks, limbs, roots, logs, stumps, blocks of clay
 const SHAPEV = HEAD + `layout(location=0) in vec3 at; layout(location=1) in vec3 nor; layout(location=2) in vec3 skin; layout(location=3) in vec3 tint; uniform bool dark; uniform vec4 smap; out vec3 P,Nn,sk,tn;
@@ -96,7 +101,7 @@ const SHAPEF = HEAD + GL_PACKS + LIGHT + `in vec3 P,Nn,sk,tn; layout(location=0)
 void main(){ vec3 n=normalize(Nn), l=normalize(vec3(-sun,1.)); int m=int(sk.x+.5); vec3 col=tn; vec4 t;
   if(m==2){ float r=length(sk.yz); col=mix(tn*1.45,tn*.62,smoothstep(.82,.98,r)); col*=.86+.22*sin(r*26.+3.*vn(sk.yz*3.+9.)); col*=1.-.35*smoothstep(.7,1.,vn(vec2(atan(sk.y,sk.z)*3.+9.,r*1.4+5.))); t=vec4(0); }
   else if(m==3){ t=pk(sk.yz/1.4,EARTH); col*=1.+.6*t.z; col*=.9+.2*vn(P.xy*4.+P.z*7.); col*=1.-.2*smoothstep(.3,.5,abs(fract(P.z*3.1+.2*vn(P.xy*2.))-.5)); }
-  else { t=pk(vec2(sk.z/2.4,sk.y/2.2),BARK); col*=1.+(m==1?.62:.9)*t.z; if(m==1){ col=mix(col,col*vec3(1.16,1.12,1.04),smoothstep(.1,.9,n.z)*.7); col*=.88+.24*vn(vec2(sk.z*1.3,sk.y*9.)+4.); } }
+  else { t=pk(m==1?vec2(sk.z/7.5,sk.y/1.5):vec2(sk.z/2.4,sk.y/2.2),BARK); col*=1.+(m==1?.62:.9)*t.z; if(m==1){ col=mix(col,col*vec3(1.16,1.12,1.04),smoothstep(.1,.9,n.z)*.7); col*=.88+.24*vn(vec2(sk.z*1.3,sk.y*9.)+4.); } }
   vec3 tU=normalize(cross(abs(n.z)<.9?vec3(0,0,1):vec3(1,0,0),n)), tV=cross(n,tU); n=normalize(n+(tU*t.y+tV*t.x)*.6); if(n.y<-.2&&false) n=-n; float ndl=max(0.,dot(n,l)), g=H(P.xy), low=clamp((P.z-g)/.7,0.,1.);
   if(m!=3) col=mix(col,mix(col,vec3(.36,.42,.20),.55),smoothstep(.45,.8,vn(P.xy*2.3+P.z)*.7+.5*n.z-.25)*.7*(m==0?1.:.45));   // (moss, where rain lies)
   float lit=bankSun(P.xy,P.z)*solidSun(P.xy,P.z,.16)*(P.z-g>5.?1.:leafSun(P.xy,P.z)); col*=.55+.45*smoothstep(0.,.8,low+.35*max(0.,n.z)); if(P.z<.1) col*=.62;
@@ -119,14 +124,18 @@ void main(){ vec4 t=spray(); if(t.a<.45) discard; gl_FragDepth=gl_FragCoord.z; v
 
 // where still water shows something standing above it: how far up the page that is
 const MIRROR = HEAD + `in vec2 uv; out vec4 o; uniform sampler2D t1,c0,c1; float zAt(vec2 q){ vec4 c=texture(c1,q); if(texture(c0,q).a>.5) return readZ(c.xy); return readZ(texture(t1,q).xy); }
-void main(){ o=vec4(0); if(readZ(texture(t1,uv).xy)>.04) return; float a=0.; for(int i=1;i<=34;i++){ float k=float(i)*float(i)*.0125; vec2 q=uv+vec2(0.,k/sheet.w); if(q.y>1.) break; float z=zAt(q); if(z>.10&&2.*UP*z>=k&&2.*UP*z<k+.5+.12*k){ float b=k; for(int j=0;j<4;j++){ float m=(a+b)*.5; float zz=zAt(uv+vec2(0.,m/sheet.w)); if(zz>.10&&2.*UP*zz>=m) b=m; else a=m; } o=vec4(b/16.,1.,0.,1.); return; } a=k; } }`;
+void main(){ o=vec4(0); if(readZ(texture(t1,uv).xy)>.04) return; float a=0.; for(int i=1;i<=34;i++){ float k=float(i)*float(i)*.0125; vec2 q=uv+vec2(0.,k/sheet.w); if(q.y>1.) break; float z=zAt(q); if(z>.10&&z<3.4&&2.*UP*z>=k&&2.*UP*z<k+.5+.12*k){ float b=k; for(int j=0;j<4;j++){ float m=(a+b)*.5; float zz=zAt(uv+vec2(0.,m/sheet.w)); if(zz>.10&&2.*UP*zz>=m) b=m; else a=m; } o=vec4(b/16.,1.,0.,1.); return; } a=k; } }`;
+
+// the edges of what was painted, made smooth: where two neighbours differ much, a little of each. What is near a leaf's edge takes the leaf's own height and light, so that no dark rim is left round a crown
+const SMOOTH = HEAD + `in vec2 uv; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; uniform sampler2D ta,tb; uniform bool crown;
+void main(){ ivec2 i=ivec2(gl_FragCoord.xy), M=textureSize(ta,0)-1; vec4 c=texelFetch(ta,i,0), s=vec4(0), lo=c, hi=c, z=texelFetch(tb,i,0); float best=crown?c.a:2.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ ivec2 q=clamp(i+ivec2(x,y),ivec2(0),M); vec4 a=texelFetch(ta,q,0); s+=a*float((2-abs(x))*(2-abs(y))); lo=min(lo,a); hi=max(hi,a); if(a.a>best){ best=a.a; z=texelFetch(tb,q,0); } } s/=16.; vec4 d=hi-lo; float k=clamp((max(d.a*(crown?1.:.35),dot(d.rgb,vec3(.3,.59,.11)))-.05)*4.,0.,.9); o0=mix(c,s,k); o1=z; }`;
 
 // the picture of the moment: the kept land under the light of the hour, the water, the wind in the leaves
 const LOOK = `uniform sampler2D t0,t1,c0,c1; uniform vec4 view; uniform vec4 air; uniform float time, level; uniform vec4 win[${WINS}]; uniform vec2 winY[${WINS}]; uniform int wins;   // (air: sun, cloud, wind, rain)
 vec2 inSheet(vec2 p){ vec2 q=(p-sheet.xy)/sheet.zw; return vec2(q.x,1.-q.y); }
 vec3 skyC(){ return mix(vec3(.60,.655,.75),vec3(.62,.67,.72),air.y)*(1.-.10*air.y)*mix(.93,1.,air.x); } vec3 sunC(){ return mix(vec3(.62,.36,.10),vec3(.54,.45,.27),smoothstep(.2,.9,air.x))*(1.-.86*smoothstep(.0,.8,air.y)); }
 float cloudy(vec2 p){ return 1.-.75*smoothstep(.0,.35,air.y)*smoothstep(.62-.3*air.y,.72-.2*air.y,vn(p/19.-vec2(time*.12,time*.04))); }
-float aside(vec2 at,float y){ float k=1.; for(int i=0;i<wins;i++){ if(y<winY[i].x) continue; float d=length((at-win[i].xy)/win[i].zw)+.34*(vn(at*2.3+float(i)*9.)-.5); k=min(k,1.-winY[i].y*(1.-smoothstep(.72,1.05,d))); } return k; }
+float aside(vec2 at,float y){ float k=1.; for(int i=0;i<wins;i++){ if(y<winY[i].x) continue; float d=length((at-win[i].xy)/win[i].zw)+.34*(vn(at*2.3+float(i)*9.)-.5); k=min(k,1.-winY[i].y*(1.-smoothstep(.45,1.25,d))); } return k; }
 vec2 blow(vec2 at,float s){ return s<.02?vec2(0.):s*air.z*vec2(.16*sin(time*1.5+at.x*.35+at.y*.2)+.05*sin(time*4.1+at.x*2.1+at.y),.05*sin(time*2.3+at.x*1.3)); }
 `;
 const BASE = HEAD + LOOK + `in vec2 uv; out vec4 o; uniform sampler2D tm,tF,tN; float tn(vec2 p){ return texture(tN,p/64.).x; } float streak(vec2 q,vec2 d){ return (tn(q-d*2.)+tn(q-d)+tn(q)+tn(q+d)+tn(q+d*2.))*.2; } uniform vec3 deepC,shalC,fleckC;
@@ -140,14 +149,14 @@ void main(){ vec2 at=view.xy+vec2(uv.x,1.-uv.y)*view.zw, q=inSheet(at); vec4 k1=
     vec2 rip=vec2(n2-.5,n1+n3-1.)*(.35+.65*v+.5*air.z);
     vec4 bed=texture(t0,inSheet(at+rip*.10*min(1.,d))); vec3 bc=bed.rgb*(sk+su*bed.a*cl); float th=1.-exp(-d*2.1); vec3 wc=mix(shalC,deepC,smoothstep(.25,1.7,d)); wc*=(sk+su*(.35+.65*g.a)*cl)*1.02; col=mix(bc*mix(vec3(1.),shalC*1.9,.45),wc,.30+.66*th);
     // the sky on it, broken by the ripples; the bank and the trees upside down in it
-    float sky=.10+.26*smoothstep(.45,.95,n1*.6+n3*.5); vec4 m=texture(tm,inSheet(at)); vec3 rf=vec3(.80,.88,.93)*(sk+su*.35); if(m.y>.3){ vec2 qr=inSheet(vec2(at.x+rip.x*.30,at.y-m.x/m.y*16.*.98+rip.y*.22)); vec4 r0=texture(t0,qr), rl=texture(c0,qr), r1=texture(c1,qr); vec3 rr=r0.rgb*(sk+su*r0.a); rr=mix(rr,rl.rgb/max(rl.a,.01)*(sk+su*r1.z),step(.5,rl.a)); rf=mix(rf,rr*.80,smoothstep(.3,.9,m.y)); sky=mix(sky,.52+.18*(n3-.5),smoothstep(.3,.9,m.y)); }
+    float sky=.10+.26*smoothstep(.45,.95,n1*.6+n3*.5); vec4 m=texture(tm,inSheet(at)); sky*=.72; vec3 rf=vec3(.80,.88,.93)*(sk+su*.35); if(m.y>.3){ vec2 qr=inSheet(vec2(at.x+rip.x*.30,at.y-m.x/m.y*16.*.98+rip.y*.22)); vec4 r0=texture(t0,qr), rl=texture(c0,qr), r1=texture(c1,qr); vec3 rr=r0.rgb*(sk+su*r0.a); rr=mix(rr,rl.rgb/max(rl.a,.01)*(sk+su*r1.z),step(.5,rl.a)); rf=mix(rf,rr*.80,smoothstep(.3,.9,m.y)); sky=mix(sky,.52+.18*(n3-.5),smoothstep(.3,.9,m.y)); }
     col=mix(col,rf,sky*smoothstep(.0,.25,d));
-    float gl=smoothstep(.66,.76,n2*.72+n1*.36)*(1.-air.y); col+=gl*fleckC*.34*(.3+.7*g.a)*smoothstep(.05,.3,d); col*=1.-.16*smoothstep(.62,.80,1.-n2)*th;
+    float gl=smoothstep(.735,.83,n2*.72+n1*.36-.10+.17*smoothstep(.42,.66,tn(p*.17+vec2(time*.02,0.)+5.)))*(1.-air.y); col+=gl*fleckC*.30*(.3+.7*g.a)*smoothstep(.05,.3,d); col*=1.-.10*smoothstep(.62,.84,1.-n2)*th;
     float fo=tn(p*3.1+vec2(time*.25,0.)), lap=d+.05*sin(time*.9+p.x*.8+p.y*.5)+.05*(fo-.5); col=mix(col,vec3(.93,.95,.90)*(sk+su*g.a*cl),.80*smoothstep(.0,.02,d)*(1.-smoothstep(.055,.10,lap))*(.55+.45*fo));   // (a bright line where water meets land)
-    if(g1.z>.3){ vec2 c=p/.62; ivec2 i=ivec2(floor(c)); vec2 e=c-vec2(i)-.5-.62*(vec2(h1(i),h1(i+7))-.5); float r=length(e)*(1.+.8*h1(i+31)), an=atan(e.y,e.x)*5.+h1(i+3)*6.; float on=step(h1(i+13),.92*smoothstep(.3,.8,g1.z))*(1.-smoothstep(.36,.40,r+.03*sin(an))); col=mix(col,mix(vec3(.34,.50,.24),vec3(.62,.76,.42),smoothstep(.05,.36,r)*.6+.4*h1(i+23))*(.86+.14*sin(an))*(sk+su*g.a*cl),on); }
+    if(g1.z>.3){ vec2 c=p/.62; ivec2 i0=ivec2(floor(c-.5)); float raft=smoothstep(.34,.58,vn(p/2.3+80.)); for(int j=0;j<2;j++) for(int i=0;i<2;i++){ ivec2 q3=i0+ivec2(i,j); vec2 e=c-vec2(q3)-.5-.62*(vec2(h1(q3),h1(q3+7))-.5); float size=.24+.20*h1(q3+31), r=length(e)/size; if(r>1.05||h1(q3+13)>(.12+.86*raft)*smoothstep(.3,.8,g1.z)) continue; float an=atan(e.y,e.x)*5.+h1(q3+3)*6., on=1.-smoothstep(.90,1.,r+.08*sin(an)); col=mix(col,mix(vec3(.30,.45,.22),vec3(.60,.74,.42),clamp(smoothstep(.1,1.,r)*.65+.45*h1(q3+23),0.,1.))*(.84+.16*sin(an))*(sk+su*g.a*cl),on); } }
     if(air.w>.05) col+=.05*air.w*(vn(p*7.+time*9.)-.5); }
   float cov=lc.a; if(cov>.003){ float y=at.y+UP*readZ(k1.xy); float k=wins>0?aside(at,y):1.; vec3 lv=lc.rgb/cov*(sk+su*k1.z*cl*1.06); col=mix(col,lv,cov*k); }
-  if(air.w>.02) col*=1.-.06*air.w; vec2 vv=uv-.5; col*=1.-.20*dot(vv,vv); o=vec4(col,1.); }`;
+  if(air.w>.02) col*=1.-.06*air.w; vec2 vv=uv-.5; col*=1.-.20*dot(vv,vv); { vec3 x=max(col-.70,vec3(0.)); col=min(col,vec3(.70))+x/(1.+1.9*x); } o=vec4(col,1.); }`;
 const BLIT = `#version 300 es
 precision mediump float; in vec2 uv; out vec4 o; uniform sampler2D tb; void main(){ o=vec4(texture(tb,uv).rgb,1.); }`;
 
@@ -170,7 +179,7 @@ interface Ground { L: Lay; x: number; y: number; span: number; ppm: number; n: n
 /** the land painted for a view */
 interface Sheet { G: Ground; made: number; r: [number, number, number, number]; plan: number[]; smap: number[]; deep: number[]; ppm: number; q: number; W: number; H: number; t0: Tex; t1: Tex; c0: Tex; c1: Tex; m: Tex; h: Tex; ls: Tex; ss: Tex; all: WebGLTexture[]; packs: boolean }
 let kit: Kit | null | undefined;
-const SHADERS: [string, string, string][] = [['height', SCREEN, HEIGHT], ['land', SCREEN, LAND], ['shape', SHAPEV, SHAPEF], ['dark', SHAPEV, DARKF], ['leaf', LEAFV, LEAFF], ['leafdark', LEAFV, LEAFDARK], ['mirror', SCREEN, MIRROR], ['base', SCREEN, BASE], ['blit', SCREEN, BLIT], ['sprite', SPRITEV, SPRITE], ['shade', SPRITEV, SHADE]];
+const SHADERS: [string, string, string][] = [['height', SCREEN, HEIGHT], ['land', SCREEN, LAND], ['shape', SHAPEV, SHAPEF], ['dark', SHAPEV, DARKF], ['leaf', LEAFV, LEAFF], ['leafdark', LEAFV, LEAFDARK], ['mirror', SCREEN, MIRROR], ['smooth', SCREEN, SMOOTH], ['base', SCREEN, BASE], ['blit', SCREEN, BLIT], ['sprite', SPRITEV, SPRITE], ['shade', SPRITEV, SHADE]];
 const named = (s: string) => s.replace(/\b(EARTH|SAND|LITTER|GREEN|BARK|BROAD|NEEDLE|FROND)\b/g, m => layer(m.toLowerCase() as Parameters<typeof layer>[0]).toFixed(1));
 function start(): Kit | null { if (kit !== undefined) return kit; kit = null; try { const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null; gl.getExtension('KHR_parallel_shader_compile');
     const p: Record<string, Prog> = {}; for (const [k, vs, fs] of SHADERS) { const q = p[k] = gl.createProgram()!; for (const [kind, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as [number, string][]) { const s = gl.createShader(kind)!; gl.shaderSource(s, named(src)); gl.compileShader(s); gl.attachShader(q, s); } if (!/layout\(location=0\) in/.test(vs)) gl.bindAttribLocation(q, 0, 'a'); gl.linkProgram(q); }
@@ -226,11 +235,13 @@ function sheetOf(K: Kit, G: Ground, v: View, q: number, out: number): Sheet { co
   gl.disable(gl.DEPTH_TEST); on([ls], null); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (G.shapes) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); use('leafdark'); gl.uniform1i(U(K, 'leafdark', 'dark'), 1); list(false, 'leafdark'); gl.disable(gl.BLEND); }
   // the ground, what is solid, what grows low; then the crowns by themselves
   gl.enable(gl.DEPTH_TEST); on([t0, t1], d); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT); const light: [string, WebGLTexture][] = [['tH', h.T], ['tSs', ss.T], ['tLs', ls.T]];
-  use('land'); tie(K, 'land', [...light, ['tF', G.tex[1]], ['tC', G.tex[2]], ['tK', G.tex[3]], ['tLf', G.tex[4]]]); f(K, 'land', 'highest', tall); const own = L.scene.solid_land as unknown as { colours?: Record<string, string> }, C = { clay: '#7b8069', sand: '#a98c60', soil: '#4a3b2a', wet: '#4d4737', mud: '#5b6148', ...(own.colours || {}) }; for (const [k, n] of [['clay', 'clayC'], ['sand', 'sandC'], ['soil', 'soilC'], ['wet', 'wetC'], ['mud', 'mudC']] as const) f(K, 'land', n, ...v3(C[k])); f(K, 'land', 'grassB', ...v3(P.green2)); full();
+  use('land'); tie(K, 'land', [...light, ['tF', G.tex[1]], ['tC', G.tex[2]], ['tK', G.tex[3]], ['tLf', G.tex[4]]]); f(K, 'land', 'highest', tall); const own = L.scene.solid_land as unknown as { colours?: Record<string, string> }, C = { clay: '#7b8069', sand: '#a98c60', soil: '#4a3b2a', wet: '#4d4737', mud: '#5b6148', ...(own.colours || {}) }; for (const [k, n] of [['clay', 'clayC'], ['sand', 'sandC'], ['soil', 'soilC'], ['wet', 'wetC'], ['mud', 'mudC']] as const) f(K, 'land', n, ...v3(C[k])); f(K, 'land', 'grassB', ...v3(P.green2)); f(K, 'land', 'leavesC', ...(own.colours?.leaves ? v3(own.colours.leaves) : [0, 0, 0] as const)); full();
   if (G.shapes) { use('shape'); gl.uniform1i(U(K, 'shape', 'dark'), 0); tie(K, 'shape', light); gl.bindVertexArray(G.vao!); gl.drawElements(gl.TRIANGLES, G.shapes.i[0], gl.UNSIGNED_INT, 0);
     use('leaf'); gl.uniform1i(U(K, 'leaf', 'dark'), 0); gl.uniform1i(U(K, 'leaf', 'crown'), 0); setLeaf('leaf'); tie(K, 'leaf', [...light, ['tLf', G.tex[4]]]); list(true, 'leaf'); }
   on([c0, c1], d); gl.clear(gl.COLOR_BUFFER_BIT); if (G.shapes) { gl.uniform1i(U(K, 'leaf', 'crown'), 1); list(false, 'leaf'); }
-  gl.disable(gl.DEPTH_TEST); for (let i = 0; i < 16; i++) if (i !== 7) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); } on([m], null); use('mirror'); tie(K, 'mirror', [['t1', t1.T], ['c0', c0.T], ['c1', c1.T]]); full(); gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return S; }
+  gl.disable(gl.DEPTH_TEST); for (let i = 0; i < 16; i++) if (i !== 7) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); } const soften = (a: Tex, b: Tex, to: Tex[], crown: number) => { on(to, null); use('smooth'); gl.uniform1i(U(K, 'smooth', 'crown'), crown); tie(K, 'smooth', [['ta', a.T], ['tb', b.T]]); full(); };
+  { const g0 = tex(K, W, H, 'c'), l0 = tex(K, W, H, 'c'), l1 = tex(K, W, H, 'c', false); for (let i = 0; i < 16; i++) if (i !== 7) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); } soften(t0, t1, [g0], 0); soften(c0, c1, [l0, l1], 1); S.t0 = g0; S.c0 = l0; S.c1 = l1; S.all = [h, g0, t1, l0, l1, m, d, ss, ls].map(x => x.T); for (const x of [t0, c0, c1]) gl.deleteTexture(x.T); }
+  on([m], null); use('mirror'); tie(K, 'mirror', [['t1', t1.T], ['c0', S.c0.T], ['c1', S.c1.T]]); full(); gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return S; }
 
 // ── A picture ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export const solidRan = { on: false, sheets: 0, hidden: 0 };   // (for the checks: whether the last picture was solid, how many times land was painted, how many animals crowns stand aside for)
@@ -238,7 +249,7 @@ let restless = 0, lastPpm = 0, baseAt = -1e9, baseKey = '', bodies = new Map<str
 const sm = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 /** the whole picture of a solid scene, in place of draw.ts paint; null when this device cannot, and the plain way is taken */
 export function paintSolid(c2: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean | null { const K = start(), A = L.solid!; if (!K || K.gl.isContextLost()) return null; const live = !o.all && o.under, c = c2.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; if (live) c.clearRect(0, 0, v.w, v.h);
-  if (live) solidSoon(); if (!ready(K, !live)) return kit ? false : null; const { gl, cv } = K, M = mood(L, t), cr = Math.cos(v.rot), sr = Math.sin(v.rot), now = performance.now(), sun: [number, number] = [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], page = (x: number, y: number): [number, number] => [x * cr + y * sr, x * sr - y * cr], [mu, mv] = midOf(v), left = mu - v.w / 2 / v.ppm, top = mv - v.h / 2 / v.ppm;
+  if (live) { beat(performance.now()); solidSoon(); } if (!ready(K, !live)) return kit ? false : null; const { gl, cv } = K, M = mood(L, t), cr = Math.cos(v.rot), sr = Math.sin(v.rot), now = performance.now(), sun: [number, number] = [L.sun[0] * cr + L.sun[1] * sr, L.sun[0] * sr - L.sun[1] * cr], page = (x: number, y: number): [number, number] => [x * cr + y * sr, x * sr - y * cr], [mu, mv] = midOf(v), left = mu - v.w / 2 / v.ppm, top = mv - v.h / 2 / v.ppm;
   const packs = packsOn(gl, !live); if (packs && !K.dressed) K.dressed = true; if (v.ppm !== lastPpm) { lastPpm = v.ppm; restless = now; }
   const flood = (M?.flood || 0) * 0.36, G = groundFor(K, L, v, !live); let done = !!G && !!G.shapes && G.n === N && K.dressed;
   // the animals: posed, and painted by their own painter (bodies.ts)
@@ -253,7 +264,7 @@ export function paintSolid(c2: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t:
   const q = Math.min(2, v.dpr) * (live ? sharp() : 1), out = live ? 72 : 0, w = v.w / v.ppm, h = v.h / v.ppm, covers = (S: Sheet) => S.G.L === L && S.r[0] <= left + 1e-3 && S.r[1] <= top + 1e-3 && S.r[0] + S.r[2] >= left + w - 1e-3 && S.r[1] + S.r[3] >= top + h - 1e-3, right = (S: Sheet) => S.G === G && S.made === G.made && Math.abs(S.ppm / v.ppm - 1) < 0.004 && Math.abs(S.q - q) < 0.01 && S.packs === K.dressed && covers(S);
   let S = sheets.find(right) || null; if (!S) { const near = live && sheets.find(s => covers(s) && s.ppm / v.ppm < 1.7 && s.ppm / v.ppm > 0.6), wait = near && (now - restless < 240); if (wait) { S = near; done = false; } else { S = sheetOf(K, G, v, q, out); solidRan.sheets++; sheets.unshift(S); while (sheets.length > 2) dropS(K, sheets.pop()!); baseAt = -1e9; } } S = S!;
   // crowns stand aside for an animal that walks behind them
-  const wins: number[][] = []; if (G.shapes) for (const a of figs) { if (a.plan.kind === 'fly' || a.f.len < 3 && o.picked !== a.w.c.name) continue; const by = a.y - UP * (a.z + 0.17 * a.f.len); let k = 0; for (const [x, y, tall, wide] of G.shapes.crowns) { if (tall < 1.8) continue; const [tx, ty] = page(x, y); if (ty < a.y || Math.abs(tx - a.x) > wide + a.f.len || ty - a.y > tall + wide) continue; const r = wide / 2, d = Math.hypot(tx - a.x, (ty - UP * (Math.max(0, A.z(x, y)) + tall - r * 0.8) - by)); k = Math.max(k, 1 - sm(r * 0.75, r + 0.3 * a.f.len, d)); } if (k > 0.02) wins.push([a.x, by, 0.34 * a.f.len + 1, 0.27 * a.f.len + 1, a.y, 0.9 * k]); } wins.sort((a, b) => b[2] * b[5] - a[2] * a[5]); wins.length = Math.min(WINS, wins.length); solidRan.hidden = wins.length;
+  const wins: number[][] = []; if (G.shapes) for (const a of figs) { if (a.plan.kind === 'fly' || a.f.len < 3 && o.picked !== a.w.c.name) continue; const by = a.y - UP * (a.z + 0.17 * a.f.len); let k = 0; for (const [x, y, tall, wide] of G.shapes.crowns) { if (tall < 1.8) continue; const [tx, ty] = page(x, y); if (ty < a.y || Math.abs(tx - a.x) > wide + a.f.len || ty - a.y > tall + wide) continue; const r = wide / 2, d = Math.hypot(tx - a.x, (ty - UP * (Math.max(0, A.z(x, y)) + tall - r * 0.8) - by)); k = Math.max(k, 1 - sm(r * 0.75, r + 0.3 * a.f.len, d)); } if (k > 0.02) wins.push([a.x, by, 0.42 * a.f.len + 1, 0.34 * a.f.len + 1, a.y, 0.86 * k]); } wins.sort((a, b) => b[2] * b[5] - a[2] * a[5]); wins.length = Math.min(WINS, wins.length); solidRan.hidden = wins.length;
   const air = [M ? M.sun : 1, M ? Math.min(1, M.cloud + 0.4 * M.rain) : 0, M ? 0.25 + M.wind : 0.3, M ? M.rain : 0], bw = Math.round(v.w * q), bh = Math.round(v.h * q), view = [left, top, w, h];
   const use = (k: string) => { gl.useProgram(K.p[k]); f(K, k, 'sheet', ...S!.r); f(K, k, 'plan', ...S!.plan); f(K, k, 'smap', ...S!.smap); f(K, k, 'sq', S!.G.x, S!.G.y, S!.G.span); f(K, k, 'rot', cr, sr); f(K, k, 'sun', sun[0], sun[1]); f(K, k, 'deepV', S!.deep[0], S!.deep[1]); f(K, k, 'view', ...view); f(K, k, 'air', ...air); f(K, k, 'time', t); f(K, k, 'level', flood); gl.uniform1i(U(K, k, 'wins'), wins.length); wins.forEach((n, i) => { f(K, k, `win[${i}]`, n[0], n[1], n[2], n[3]); f(K, k, `winY[${i}]`, n[4], n[5]); }); };
   const kept: [string, WebGLTexture][] = [['t0', S.t0.T], ['t1', S.t1.T], ['c0', S.c0.T], ['c1', S.c1.T]]; gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
@@ -274,7 +285,7 @@ export function paintSolid(c2: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t:
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); use('sprite'); tie(K, 'sprite', [...kept, ['tH', S.h.T], ['tSs', S.ss.T], ['tLs', S.ls.T]]); gl.uniform1i(U(K, 'sprite', 'ta'), 8); puts.sort((a, b) => a.y - b.y);
   for (const a of puts) { const [x, y, w2, h2, X, Y, WW, HH] = a.q.body; if (!w2) continue; send(a.q.cv); const T = a.q.cv; f(K, 'sprite', 'me', a.x, a.y, a.z, a.tip / Math.max(0.3, Math.abs(Math.cos(a.h)))); f(K, 'sprite', 'axis', Math.cos(a.h), Math.sin(a.h) || 1e-3, a.len); f(K, 'sprite', 'cut', x / T.width, y / T.height, w2 / T.width, h2 / T.height); f(K, 'sprite', 'box', X * M2, Y * M2, WW * M2, HH * M2); f(K, 'sprite', 'foot', a.x, a.y - UP * a.z); f(K, 'sprite', 'tip', UP * a.tip * Math.sign(Math.cos(a.h) || 1)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
   gl.disable(gl.BLEND); gl.bindVertexArray(null); for (const [cv, T] of K.pics) if (!sent.has(cv) && !cv.isConnected) { gl.deleteTexture(T.T); K.pics.delete(cv); }
-  if (live) { const host = live.land; if (cv.parentNode !== host) host.prepend(cv); cv.style.width = v.w + 'px'; cv.style.height = v.h + 'px'; cv.style.transform = ''; for (const e of [live.gold, live.grey]) if (e.style.opacity !== '0') e.style.opacity = '0'; } else c.drawImage(cv, 0, 0, v.w, v.h);
+  if (live) { const host = live.land; if (cv.parentNode !== host) host.prepend(cv); cv.style.width = v.w + 'px'; cv.style.height = v.h + 'px'; cv.style.transform = ''; if (live.light.style.display !== 'none') { live.light.style.display = 'none'; delete live.light.dataset.on; } } else c.drawImage(cv, 0, 0, v.w, v.h);
   // over it all, on the clear page: rings where legs stand in water, small things with no body of their own, dust, fliers, rain and mist, the ring round the chosen one, names
   const P = (x: number, y: number): [number, number] => { const [a, b] = page(x, y); return [(a - left) * v.ppm, (b - UP * Math.max(flood, A.z(x, y)) - top) * v.ppm]; }, PAL = palOf(L); if ((M?.rain || 0) > 0.05) onGround(c, L, v, (x, y) => { const [a, b] = page(x, y); return [(a - left) * v.ppm, (b - top) * v.ppm]; }, { ...M!, wind: 0, flood: 0 }, t, true); void P;
   for (const a of figs) if (a.plan.kind !== 'fly' && !a.f.solid && !a.p.dead && !(live && inTheRound(a.w.c.name) && canPaint())) { shadow(a.plan, a.f); figure(a.plan, a.f); }

@@ -945,7 +945,8 @@ builds, passes the checks and has been looked at.
   directions had rushed through the middle, and to the far side passed near the centre and flipped); hooks `under(x, y)`, `hand(stop)`, `turnTo`. While a hand
   turns it, it draws at a lower resolution (`prMove`, from `PR_MOVE`, **fitted to the device**: the time between moving frames is watched, and the
   moving picture is drawn smaller if they come slower than about 44 a second and sharper, up to the still picture's own, if they keep up with the
-  screen, remembered on the device, `beforeus.globe3d.pr`) and sharp again 200 ms after — **into a picture of its own** (`moveRT`) stretched over
+  screen, remembered on the device, `beforeus.globe3d.pr`; the slow turn is a moving picture too, and on a device that needs long for one it gets fewer pictures, `spinGap`, and soon rests) and sharp again 200 ms after: the
+  still picture is painted **in strips** (`sharpen`: a half of it a frame, or as little as a sixty-fourth, by how soon the next frame came), out of sight, and shown when the last is in, so no frame is long; then nothing is drawn — **into a picture of its own** (`moveRT`) stretched over
   the canvas, which keeps its size (resizing it as a touch began and ended had cost ~50 ms each time; the stars, finds, rocks and arrows have small
   shaders of their own that finish their colours as the canvas does, `oetf`, so a moving frame has a still one's colours); a frame at rest reads
   only the moment shown (`ONE0`/`ONE1`/`MIX2` in `SAMPLE`: two moments only while they fade, a third cheaper, the same pixels); the slow turn goes
@@ -1166,6 +1167,8 @@ Meet the Family walks through real country. `app/src/land/world.ts` holds each l
 - A new land: copy the nearest one, change the numbers, give it a landmark in `MARKS`, look. A new landmark: one branch in `shape()`, one unit tall. Pits: `under` is a uniform's name; the place on the path (z 0) stays level, because feet stand there; `MARKS` go first in a land's plants, so never reach for `plants[0]` after them.
 - The same moment gives the same picture. `visit(t)` on the canvas goes to a moment; `data-shown` says which moment is on the page; `data-stage` says the 3D land painted it.
 - Its checks are in the `friend` block. Not measured yet: speed on a real phone. The picture gets coarser by itself where a device cannot keep up (`keepUp`).
+
+**Tiles** (24 Dec 2026). A small animal in a row (under the globe, under a scene, “be this animal”, a site’s cast) is `creatures/Tile.tsx`: a kept picture, `app/public/doors/beasts/<id>.webp` (`<land>-<id>.webp` for a family’s tile), and the living one over it while a pointer, a finger or the keyboard is on it. `node app/scripts/tiles.mjs` (after a build) paints those that are missing or out of date, a second or two each; `--all`, or names, for more; `--check` only says. `made.json` keeps a hash of each animal’s sheet, body and rough sculpture, and the check `tiles` fails when an animal has changed and its picture has not. Change only what lights or colours every body (`body/paint.ts`) and no hash moves: use `--all`.
 
 ## How the app arrives (24 Dec 2026)
 Each screen is a piece of script of its own (`app/src/App.tsx`, `pieces.tsx`): `piece(() => import(…), what to show meanwhile)`. Nothing in `App.tsx` may import a screen, a place or an animal by itself, or everybody fetches it; `import type` is free.

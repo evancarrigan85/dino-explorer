@@ -9,9 +9,8 @@ import { Badge } from './Evidence';
 import type { Status } from './types';
 import type { Character } from './engine/types';
 import type { Home } from './GlobeLife';
-import { Creature, sheetOf, room, usePassing } from './creatures/Creature';
+import { Creature, sheetOf, room } from './creatures/Creature';
 import { Meeting } from './creatures/Meeting';
-import { pace } from './creatures';
 import { GoHome } from './kin';
 import { readerCm } from './reader';
 
@@ -42,8 +41,6 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
   // (its own scene; for one that has none yet, the relative nearest in time that has)
   const mid = (q: Member) => (q.t[0] + q.t[1]) / 2, kin = m.scenes.length ? null : F.members.filter(q => q.scenes.length).sort((a, b) => Math.abs(mid(a) - mid(m)) - Math.abs(mid(b) - mid(m)))[0];
   const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), tall = me.cm / 100, others = FAMILIES.filter(f => f !== F);
-  // the family goes along together at one speed, midway between the slowest one's easy walk and the quickest's: the small ones take quick steps, the giants slow ones
-  const speed = Math.exp(F.members.reduce((a, q) => a + Math.log(pace(sheetOf(q.id)!)), 0) / F.members.length), floor = useRef<HTMLElement>(null); usePassing(floor, speed * ppm);
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
     <section className="fam-hero"><Meeting key={id} id={id} cm={me.cm} scene={m.land || F.land} label={m.name + ', drawn in code from the evidence, and a child of today who walks beside it and makes friends with it'} className="fam-big" />
@@ -51,16 +48,16 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
     <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />
     <section className="fam-row" aria-label={F.name + ', side by side at their true sizes'}>
-      <ul ref={row}><li className={'fam-floor ' + (F.land === 'sea' ? 'sea' : '')} aria-hidden="true"><i ref={floor} /></li>
-        <li className="fam-me" style={{ width: Math.max(46, tall * ppm * 0.6) }}><span className="fam-stand" style={{ width: tall * ppm * (F.land === 'sea' ? 1.3 : 0.8) + 12 }}><Creature id={F.land === 'sea' ? 'kid-swims' : 'kid'} ppm={ppm * tall / 1.4} speed={speed * 1.4 / tall} fps={15} /></span><b>{me.set ? 'You' : 'A child'}</b><small>{tall.toFixed(1)} m</small></li>
+      <ul ref={row}><li className={'fam-floor ' + (F.land === 'sea' ? 'sea' : '')} aria-hidden="true"><i /></li>
+        <li className="fam-me" style={{ width: Math.max(46, tall * ppm * 0.6) }}><span className="fam-stand" style={{ width: tall * ppm * (F.land === 'sea' ? 1.3 : 0.8) + 12 }}><Creature id={F.land === 'sea' ? 'kid-swims' : 'kid'} ppm={ppm * tall / 1.4} fps={15} rest /></span><b>{me.set ? 'You' : 'A child'}</b><small>{tall.toFixed(1)} m</small></li>
         {F.members.map(q => { const s = sheetOf(q.id)!, r = room(s, ppm); return <li key={q.id} style={{ width: Math.max(52, q.name.length * 7.6 + 18, r.w * 1.04 + 6) }}>
-          <button data-id={q.id} aria-pressed={q.id === id} aria-label={q.name + ', about ' + s.len + ' metres ' + (F.tall ? 'tall' : 'long')} onClick={() => pick(q.id)}><span className="fam-stand" style={{ width: r.w * 1.2 + 8 }}><Creature id={q.id} ppm={ppm} speed={speed} fps={15} /></span><b>{q.name}</b><small>{F.tall && s.guess ? 'about ' : ''}{s.len} m</small></button></li>; })}</ul>
+          <button data-id={q.id} aria-pressed={q.id === id} aria-label={q.name + ', about ' + s.len + ' metres ' + (F.tall ? 'tall' : 'long')} onClick={() => pick(q.id)}><span className="fam-stand" style={{ width: r.w * 1.2 + 8 }}><Creature id={q.id} ppm={ppm} fps={15} rest /></span><b>{q.name}</b><small>{F.tall && s.guess ? 'about ' : ''}{s.len} m</small></button></li>; })}</ul>
       <p className="fam-true">True sizes, side by side. {F.kin ? F.kin + ' ' : ''}They lived at different times and places, so most never met.</p></section>
     <section className="fam-say" aria-live="polite">
       <h2>{m.name}</h2><p className="fam-when">{ago(m.t)}</p><p className="fam-one">{m.say}</p>
       <h3>How we know</h3><ul className="fam-how">{m.how.map((h, i) => <li key={i}><Badge s={h.status} /> {h.says} {h.refs.map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</li>)}</ul>
       {!m.own && <a className="fam-card" href={'#/globe3d/' + m.t[1] + '?open=life:' + m.id}>Everything here about {m.name} <span aria-hidden="true">→</span></a>}
       <p className="fam-credit">Drawn in code. Its pose, its walk, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life. The child who walks along is make-believe, and is here to show how big it was. What each one is like, what it wants, its habit and how it takes to the child are made up, to fit its body and its food.</p>
-      <nav className="fam-more" aria-label="More families"><h3>More families</h3>{others.map(f => <a key={f.id} href={'#/family/' + f.id + '/' + f.members[0].id}><Creature id={f.members[0].id} fps={6} bust />{f.name}</a>)}</nav>
+      <nav className="fam-more" aria-label="More families"><h3>More families</h3>{others.map(f => <a key={f.id} href={'#/family/' + f.id + '/' + f.members[0].id}><Creature id={f.members[0].id} fps={12} bust rest />{f.name}</a>)}</nav>
     </section></main>;
 }
