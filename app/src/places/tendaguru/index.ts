@@ -25,5 +25,5 @@ export const place: Place = { id: 'tendaguru', land: 'p-tendaguru', round: ROUND
     { at: 82, kind: 'wide', who: [], look: [2, -26, 24, 8, W], up: 2.2 },
     { at: 114, kind: 'wide', who: [], look: [-44, -40, 24, 10, 0] },
     { at: 144, kind: 'along', who: [], look: [TREE[0] - 3, TREE[1], 13, 13, 0.9] },
-    { at: 178, kind: 'wide', who: [], look: [26, -30, 30, 8, W], up: 2 },
+    { at: 178, kind: 'wide', who: [], look: [36, -24, 26, 8, W], up: 1.2 },
     { at: 208, kind: 'wide', who: [], look: [TREE[0] - 4, TREE[1], 16, 13, 0.1] }] };

@@ -5,7 +5,7 @@
  "where": "Tendaguru, Tanzania",
  "when": "about 150 million years ago",
  "t": 150,
- "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/tendaguru.md. The other fields are explained in kemkem.json: metres, x east and y north, from the middle of the crossing. In `acts` the air is given from 0 to 1, as elsewhere, with four more for this scene, which wind leads: wind_from (the side it blows from), tide (how full the channel is; the outline in `ground` is the channel at its fullest), sand (blowing off the sandbank) and storm (the far cloud over the sea, never here). In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops.",
+ "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/tendaguru.md. The other fields are explained in kemkem.json: metres, x east and y north, from the middle of the crossing. In `acts` the air is given from 0 to 1, as elsewhere, with four more for this scene, which wind leads: wind_from (the side it blows from), tide (how full the channel is; the outline in `ground` is the channel at its fullest), sand (blowing off the sandbank) and storm (the far cloud over the sea, never here). The sky, the tide and the wind of app/src/places/tendaguru follow these times. In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops.",
  "caption": "A sketch drawn in code from what was found in one layer of these rocks. The animals are real. The day is imagined.",
  "land": "country",
  "world_m": {
@@ -53,7 +53,7 @@
   "y": 4,
   "wide_m": 44
  },
- "acts_s": 220,
+ "acts_s": 240,
  "acts": [
   {
    "at": 0,
@@ -69,7 +69,7 @@
    "storm": 0
   },
   {
-   "at": 26,
+   "at": 28,
    "say": "Low water. The giants walk down from the forest.",
    "from": "giants-come",
    "sun": 0.45,
@@ -82,7 +82,7 @@
    "storm": 0
   },
   {
-   "at": 54,
+   "at": 58,
    "say": "The wind stops. The mud shines, and it grows hot.",
    "from": "dry-season",
    "sun": 0.85,
@@ -95,7 +95,7 @@
    "storm": 0
   },
   {
-   "at": 80,
+   "at": 86,
    "say": "Now it turns round. Cool air comes in from the sea.",
    "from": "sea-breeze",
    "sun": 0.9,
@@ -108,7 +108,7 @@
    "storm": 0.1
   },
   {
-   "at": 108,
+   "at": 118,
    "say": "The pterosaurs open their wings. The wind does the rest.",
    "from": "lift",
    "sun": 0.75,
@@ -121,7 +121,7 @@
    "storm": 0.3
   },
   {
-   "at": 134,
+   "at": 146,
    "say": "The wind pushes the tide up the channel. The herd stops to wait.",
    "from": "wind-tide",
    "sun": 0.55,
@@ -134,7 +134,7 @@
    "storm": 0.6
   },
   {
-   "at": 166,
+   "at": 181,
    "say": "A storm passes, far out at sea. Here the water begins to fall.",
    "from": "far-storm",
    "sun": 0.3,
@@ -147,7 +147,7 @@
    "storm": 1
   },
   {
-   "at": 194,
+   "at": 212,
    "say": "Evening. The wind drops, and the herd walks across.",
    "from": "waiting",
    "sun": 0.1,
@@ -201,18 +201,18 @@
    "landmark": true,
    "at": [
     [
-     -16,
-     -15
+     -12,
+     17
     ]
    ],
-   "tall_m": 11,
-   "crown_m": 7
+   "tall_m": 12.5,
+   "crown_m": 8
   },
   {
    "id": "lagoon",
    "from": "lagoon",
    "says": "A quiet lagoon. A sandbank keeps the big waves out.",
-   "look": "flat green-blue water, and past it a thin white line where the open sea breaks",
+   "look": "flat green-blue water that goes dark where a gust crosses it, and past it a thin white line where the open sea breaks",
    "far_m": 150,
    "bearing_deg": 90
   },
@@ -369,7 +369,7 @@
    "id": "flats",
    "from": "flats",
    "says": "Flats of mud and sand. The sea covers them, then lets them go.",
-   "look": "almost level, wet and shining low down, dry and cracked higher up, rippled everywhere the water has been"
+   "look": "almost level, wet and holding the sky low down, dry and cracked higher up, rippled everywhere the water has been; sand runs over it in low streams when the wind blows"
   },
   {
    "id": "pools",
@@ -383,11 +383,15 @@
     ],
     [
      -31,
-     18
+     24
     ],
     [
      14,
-     24
+     23
+    ],
+    [
+     -19,
+     -14
     ]
    ],
    "crown_m": 6
@@ -419,6 +423,31 @@
      ]
     ]
    }
+  },
+  {
+   "id": "old-trail",
+   "from": "print-pool",
+   "says": "A giant walked here before you came. Each of its steps is a small pool now.",
+   "look": "big round hind prints with a smaller fore print ahead of each, left and right, from the south bank to the channel and on towards the forest; ruffled by the wind, all but one",
+   "at": [
+    [
+     14,
+     -23
+    ],
+    [
+     5,
+     -17
+    ],
+    [
+     -9,
+     -6
+    ],
+    [
+     -30,
+     14
+    ]
+   ],
+   "crown_m": 1
   },
   {
    "id": "print-pool",
@@ -571,8 +600,8 @@
    "len_m": 0.12,
    "zone": "bank",
    "home": [
-    -14,
-    -13
+    -15,
+    14
    ],
    "says": "Furry, and as small as a mouse. It is known only from a few teeth.",
    "from": "staffia",
@@ -583,8 +612,8 @@
    "len_m": 0.2,
    "zone": "bank",
    "home": [
-    -12,
-    -16
+    -13,
+    15
    ],
    "says": "Only one piece of its jaw was found. Its relatives were covered in small bony scales, like roof tiles.",
    "from": "lizard",
