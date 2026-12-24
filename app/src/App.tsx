@@ -12,6 +12,7 @@ import type { Site } from './types';
 const PLAIN = <Coming like="plain" />, G3 = <Coming like="g3" />;
 const Globe3D = piece(() => import('./Globe3D').then(m => m.Globe3D), G3), FamilyView = piece(() => import('./FamilyView').then(m => m.FamilyView), <Coming like="fam" />), EventsView = piece(() => import('./EventsView').then(m => m.EventsView), PLAIN);
 const Home = piece(() => import('./Home').then(m => m.Home), PLAIN), SiteView = piece(() => import('./SiteView').then(m => m.SiteView), PLAIN), Guide = piece(() => import('./Guide').then(m => m.Guide), PLAIN);
+const Tiles = piece(() => import('./creatures/Tiles').then(m => m.Tiles), PLAIN);   // (only for scripts/tiles.mjs)
 const route = () => { const m = location.hash.match(/^#\/site\/([a-z0-9-]+)/); return m ? m[1] : null; };   // #/site/kemkem (…/from-globe, …/from-globe3d: arrived by a globe's zoom)
 const guideRoute = () => { const m = location.hash.match(/^#\/guide\/([a-z0-9-]+)/); return m ? m[1] : null; };
 /** a page about one place: its whole file first */
@@ -24,6 +25,7 @@ export function App() {
   const place = SITES.find(s => s.id === id), guide = SITES.find(s => s.id === guideRoute()), globe = location.hash.startsWith('#/globe3d') || /^#?\/?$/.test(location.hash), dio = location.hash.match(/^#\/diorama\/([a-z0-9-]+)(?:\/at\/([0-9.]+))?/), fam = location.hash.match(/^#\/family\/([a-z-]+)(?:\/([a-z0-9-]+))?/);
   // where a tap leads from here: from the globe into a scene or a family, from those to each other and back to the globe
   const here = globe ? 'globe' : dio ? 'scene' : fam ? 'family' : ''; useEffect(() => { if (here === 'globe') void ahead('scene', 'family'); else if (here === 'scene') void ahead('family', 'globe'); else if (here === 'family') void ahead('scene', 'globe'); }, [here]);
+  const tiles = location.hash.match(/^#\/tiles\/([a-z0-9:,-]+)/); if (tiles) return <Tiles key={tiles[1]} of={tiles[1]} />;
   if (guide) return <Whole key={guide.id} id={guide.id}>{s => <Guide site={s} />}</Whole>;
   if (globe) return <Globe3D />;   // the living globe (Globe3D.tsx): the standard view, and what an empty address opens
   // a fossil site seen from the sky (SceneWay.tsx, Diorama.tsx): #/diorama/<id>; Back returns to the living globe at the site's time, where it was left

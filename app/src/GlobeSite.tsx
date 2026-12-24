@@ -9,7 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { sceneOf, siteOf, SITES as ALL, type Place } from './atlas';
 import { bring, piece } from './pieces';
 import type { Site, CastMember, Status, Story, StoryPaper } from './types';
-import { Creature } from './creatures/Lazy';
+import { Tile } from './creatures/Tile';
 import { Badge, DecisionCard } from './Evidence';
 import { sizeText, initialUnits, BASIS_WORDS } from './size';
 import { authors } from './cite';
@@ -34,7 +34,7 @@ const HOW: Record<Status, string> = { documented: 'Found in the rocks here.', in
 
 function Shape({ s, c, size }: { s: Site; c: CastMember; size: number }) {
   // (an animal that is drawn in code stands here as it does in the scene; the rest keep their outlines)
-  const d = SITES.find(q => q.id === s.id)?.cast.find(q => q.name === c.name)?.body; if (d) return <span className="lf-sil ss-drawn"><Creature id={d} fps={12} label={c.name} bust /></span>;
+  const d = SITES.find(q => q.id === s.id)?.cast.find(q => q.name === c.name)?.body; if (d) return <span className="lf-sil ss-drawn"><Tile id={d} label={c.name} now /></span>;
   const k = c.sil ? s.sil[c.sil] : null; if (!k) return <span className="lf-sil" style={{ width: size, height: size }} />;
   const sc = size / Math.max(k.w, k.h), u = `url(${import.meta.env.BASE_URL}${k.f})`;
   return <span className="lf-sil" role="img" aria-label={c.name} style={{ width: size, height: size }}><i style={{ width: k.w * sc, height: k.h * sc, WebkitMaskImage: u, maskImage: u }} /></span>;

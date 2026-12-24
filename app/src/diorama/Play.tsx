@@ -6,7 +6,7 @@ import type { MutableRefObject } from 'react';
 import type { Scene } from './scene';
 import type { Told } from './you';
 import { drawnAs } from '../creatures';
-import { Creature } from '../creatures/Creature';
+import { Tile } from '../creatures/Tile';
 import { Badge } from '../Evidence';
 
 export interface PlayApi { told(): Told | null; near(what: 'food' | 'water'): [number, number] | null; sprint(on: boolean): void; rest(): void; stand(): void; pounce(): void; another(): void; leave(): void }
@@ -70,6 +70,6 @@ export function Choose({ scene, onPick, onClose }: { scene: Scene; onPick: (name
   return <aside className="dio-card pl-pick" aria-label="Which animal will you be?">
     <button className="x" aria-label="Close" onClick={onClose}>×</button><h2>Which one will you be?</h2>
     <p>Find food and water, rest, keep clear of hunters, and last until dark.</p>
-    <ul>{list.map(c => <li key={c.name}><button onClick={() => onPick(c.name)}><Creature id={drawnAs(c.name)!.id} fps={12} /><b>{c.name.replace(/^an? (.)/, (_, l) => l.toUpperCase())}</b><span>{eats(c.name)}</span></button></li>)}</ul>
+    <ul>{list.map(c => <li key={c.name}><button onClick={() => onPick(c.name)}><Tile id={drawnAs(c.name)!.id} now /><b>{c.name.replace(/^an? (.)/, (_, l) => l.toUpperCase())}</b><span>{eats(c.name)}</span></button></li>)}</ul>
   </aside>;
 }
