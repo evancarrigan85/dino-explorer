@@ -1654,5 +1654,380 @@
   "sand1": "#6d6f4b",
   "sand": "#6f6e4a",
   "sand3": "#575a3c"
+ },
+ "solid_land": {
+  "from": "bank-height",
+  "plain_m": 2.1,
+  "levee_m": 0.5,
+  "cut_m": 0.9,
+  "bar_m": 1.8,
+  "roll": 1,
+  "colours": {
+   "clay": "#979070",
+   "sand": "#c0a270",
+   "soil": "#46362a",
+   "wet": "#4b4534",
+   "mud": "#5f6a4e",
+   "deep": "#2f5a58",
+   "shallow": "#7d9a7c",
+   "leaves": "#3f3222"
+  },
+  "sink": {
+   "leaf-hollow": 0.8
+  },
+  "steep": [],
+  "ramps": [
+   [
+    -5,
+    -13,
+    7
+   ],
+   [
+    33,
+    3,
+    7
+   ],
+   [
+    58,
+    -5,
+    7
+   ],
+   [
+    -9,
+    -42,
+    8
+   ],
+   [
+    24,
+    30,
+    6
+   ],
+   [
+    -13,
+    -24,
+    9
+   ],
+   [
+    -3,
+    -12,
+    9
+   ]
+  ],
+  "logs": [
+   [
+    13.2,
+    9.6,
+    8.5,
+    -2.75,
+    1.25,
+    1
+   ],
+   [
+    -12.5,
+    2.2,
+    6.5,
+    2.3,
+    0.9,
+    1
+   ],
+   [
+    -27,
+    -22,
+    8,
+    1.2,
+    1.0,
+    1
+   ],
+   [
+    20,
+    -39.5,
+    9,
+    2.6,
+    1.1,
+    1
+   ],
+   [
+    36,
+    20,
+    9,
+    0.5,
+    1.1,
+    0
+   ],
+   [
+    -13,
+    -32.6,
+    9,
+    0.15,
+    1.3,
+    1
+   ],
+   [
+    -13.3,
+    75.7,
+    10,
+    -1.05,
+    1.1,
+    1
+   ],
+   [
+    -42.7,
+    61.2,
+    9,
+    -2.05,
+    1.0,
+    1
+   ],
+   [
+    28.7,
+    89.5,
+    11,
+    -1.75,
+    1.2,
+    1
+   ]
+  ],
+  "stumps": [
+   [
+    10.5,
+    -7.5,
+    0.9,
+    0.7
+   ],
+   [
+    3,
+    -31,
+    1,
+    0.8
+   ]
+  ],
+  "blocks": [
+   [
+    -5.5,
+    -1.6,
+    0.63
+   ],
+   [
+    19.3,
+    1.1,
+    0.97
+   ],
+   [
+    32.5,
+    -7.5,
+    0.56
+   ],
+   [
+    -19.2,
+    -40.1,
+    1.23
+   ],
+   [
+    13.5,
+    -40.6,
+    0.98
+   ],
+   [
+    4.5,
+    -41.7,
+    0.74
+   ],
+   [
+    -3.3,
+    1,
+    1.24
+   ],
+   [
+    45.9,
+    17.6,
+    0.49
+   ],
+   [
+    -17.5,
+    -40.9,
+    0.5
+   ],
+   [
+    8.4,
+    -2.5,
+    0.6
+   ],
+   [
+    31.1,
+    -6.4,
+    0.66
+   ],
+   [
+    33,
+    -8.9,
+    1.12
+   ],
+   [
+    8.8,
+    -40.8,
+    0.69
+   ],
+   [
+    10.4,
+    -0.7,
+    0.48
+   ],
+   [
+    23.4,
+    -43.8,
+    0.49
+   ],
+   [
+    -7,
+    -2,
+    0.48
+   ],
+   [
+    11.5,
+    -40.4,
+    1.04
+   ],
+   [
+    42.3,
+    14,
+    0.67
+   ],
+   [
+    2.6,
+    -42.7,
+    1.22
+   ],
+   [
+    44.1,
+    14.9,
+    0.57
+   ],
+   [
+    25.5,
+    -29.4,
+    0.76
+   ],
+   [
+    22.1,
+    0.2,
+    0.46
+   ],
+   [
+    24.8,
+    -45.2,
+    0.5
+   ],
+   [
+    -1.1,
+    -43.4,
+    0.66
+   ],
+   [
+    29.7,
+    -4.9,
+    1.02
+   ],
+   [
+    16.9,
+    0.9,
+    0.64
+   ],
+   [
+    44.8,
+    16.3,
+    0.5
+   ],
+   [
+    0.7,
+    -43,
+    0.46
+   ],
+   [
+    -4.8,
+    -0.2,
+    0.47
+   ],
+   [
+    -22,
+    72.3,
+    0.67
+   ],
+   [
+    69,
+    -58.1,
+    0.72
+   ],
+   [
+    -12.2,
+    76.2,
+    0.5
+   ],
+   [
+    -43.4,
+    59.5,
+    1.09
+   ],
+   [
+    19.4,
+    87.7,
+    0.52
+   ]
+  ],
+  "ground": [
+   {
+    "id": "cut-bank",
+    "from": "bank-height",
+    "says": "The river’s edge, cut like a slice of cake. Each band is a layer of clay or sand that an older flood left behind. Dark soil and roots lie on top.",
+    "look": "a low stepped wall of tan sand and greenish clay, dark soil and roots along its top"
+   },
+   {
+    "id": "fallen",
+    "from": "fallen-wood",
+    "says": "A fallen trunk, with its roots still on. Small animals go round it.",
+    "look": "grey-brown trunks lying where the water left them"
+   },
+   {
+    "id": "stumps",
+    "from": "fallen-wood",
+    "says": "The stump of a snapped tree.",
+    "look": "short broken stumps with their roots spread"
+   },
+   {
+    "id": "clay-blocks",
+    "from": "clay-lumps",
+    "says": "Lumps of clay that dropped off the bank.",
+    "look": "rounded blocks of greenish clay and sand at the foot of a bank"
+   }
+  ],
+  "decisions": {
+   "bank-height": {
+    "says": "The banks stand two to three metres above the water, a little taller than a grown-up. That height is a guess.",
+    "status": "imagined",
+    "layer": "landscape",
+    "why": "The rocks show that these rivers wound across a flat, wet plain, and rivers like that cut into the outside of their bends. How high a bank stood above the water on a mild day is not recorded. At one place in North Dakota a sandbar rises about 10.5 m, so the channels were deep. The banks here are kept low, because this was low ground with no cliffs.",
+    "refs": [
+     "henderson2008",
+     "depalma2019"
+    ]
+   },
+   "fallen-wood": {
+    "says": "Where each fallen trunk and stump lies is a guess.",
+    "status": "imagined",
+    "layer": "landscape",
+    "why": "Washed-up wood is found in the sandbars here, and there were trees all over the plain. No rock tells where one trunk came to rest on one day.",
+    "refs": [
+     "henderson2008"
+    ]
+   },
+   "clay-lumps": {
+    "says": "Lumps of greenish clay lie in the sandbars. Rivers drop such lumps when their banks fall in. Where these ones lie is a guess.",
+    "status": "inferred",
+    "layer": "landscape",
+    "why": "Lumps of clay are found in the sand under one skeleton in Montana. That they broke from a bank nearby is the usual reason for such lumps.",
+    "refs": [
+     "henderson2008"
+    ]
+   }
+  }
  }
 }
