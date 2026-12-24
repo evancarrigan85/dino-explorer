@@ -11,8 +11,8 @@
   "loop": [["graze", 25], ["look", 6], ["walk", 11], ["browse", 16], ["scratch", 7], ["rest", 29]] },
  "kosmoceratops": { "pair": ["fancy", "mucky"], "wants": "a nicely rotten log", "temper": "playful", "likes": "the smell of mushrooms", "wary": "a clean, dry path",
   "tell": { "says": "It tries to shake its fringe out of its eyes, but the fringe is made of bone.", "keys": [[0, {}], [0.4, { "nod": 0.35 }], [0.8, { "tip": 0.7, "raise": 0.2 }], [1.1, { "tip": -0.7, "raise": 0.2 }], [1.4, { "tip": 0.6, "raise": 0.2 }], [1.8, { "tip": -0.3 }], [2.6, { "nod": -0.1, "lid": 0.2 }], [3.8, { "nod": 0.1, "turn": 0.3 }], [4.2, { "tip": 0.45, "raise": 0.2 }], [4.5, { "tip": -0.4 }], [5.2, {}]] },
-  "loop": [["browse", 21], ["dig", 8], ["feed", 12], ["walk", 10], ["graze", 15], ["rest", 23]],
-  "job": { "says": "Big plant-eaters in its forest ate rotten logs, and the shelled creatures that hid in them. It may have been one of them.", "status": "inferred", "refs": ["chin2017"] } },
+  "loop": [["browse", 21], ["dig", 8], ["sniff", 12], ["graze", 15], ["walk", 10], ["rest", 23]],
+  "job": { "says": "Some big plant-eaters in its forest ate rotten logs, and the shelled creatures inside them. Kosmoceratops may have done it too.", "status": "inferred", "refs": ["chin2017"] } },
  "nasutoceratops": { "pair": ["noisy", "timid"], "wants": "a bit of peace and quiet", "temper": "easy", "likes": "thick moss, which makes no sound", "wary": "its own echo",
   "tell": { "says": "It snorts through its huge nose, and makes itself jump.", "keys": [[0, {}], [0.6, { "raise": 0.3, "puff": 0.6 }], [1, { "nod": 0.6, "puff": 0.1, "gape": 0.15 }], [1.3, { "crouch": 0.5, "raise": 0.5 }], [1.7, { "crouch": 0.1, "raise": 0.6, "turn": -0.6 }], [2.8, { "raise": 0.6, "turn": 0.6 }], [4, { "raise": 0.4, "turn": 0.5, "lid": 0.3 }], [4.8, {}]] },
   "loop": [["graze", 27], ["sniff", 7], ["walk", 9], ["browse", 14], ["look", 6], ["wallow", 13], ["rest", 21]] },
@@ -22,6 +22,6 @@
   "job": { "says": "It went on feeding the desert after it died. Small animals and insects left their marks on its joints.", "status": "inferred", "refs": ["saneyoshi2011"] } },
  "psittacosaurus": { "pair": ["sneaky", "bristly"], "wants": "a better hiding place", "temper": "playful", "likes": "ferns taller than its back", "wary": "anything with fur and teeth",
   "tell": { "says": "It hides beautifully, except for its tail.", "keys": [[0, {}], [0.5, { "turn": 0.4, "raise": 0.3 }], [1.1, { "crouch": 0.9, "nod": 0.4, "flag": 0.6 }], [3.2, { "crouch": 0.95, "nod": 0.45, "flag": 0.8 }], [3.8, { "crouch": 0.9, "nod": 0.3, "flag": 0.8, "turn": 0.4 }], [4.8, { "crouch": 0.8, "raise": 0.2, "flag": 0.6, "turn": 0.4 }], [5.5, {}]] },
-  "loop": [["browse", 15], ["sniff", 5], ["feed", 10], ["play", 7], ["walk", 8], ["look", 6], ["rest", 18]],
+  "loop": [["browse", 15], ["sniff", 5], ["graze", 10], ["play", 7], ["walk", 8], ["look", 6], ["rest", 18]],
   "job": { "says": "It was food for others. A mammal about as big as a cat had a young one inside it.", "status": "documented", "refs": ["hu2005"] } }
 }
