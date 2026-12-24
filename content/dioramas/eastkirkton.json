@@ -54,7 +54,7 @@
   "y": 0.2,
   "wide_m": 7
  },
- "acts_s": 180,
+ "acts_s": 216,
  "acts": [
   {
    "at": 0,
@@ -69,7 +69,7 @@
    "steam": 1
   },
   {
-   "at": 24,
+   "at": 29,
    "say": "A thin line of smoke climbs behind the far hill.",
    "from": "wildfire",
    "sun": 0.55,
@@ -82,7 +82,7 @@
    "steam": 0.8
   },
   {
-   "at": 50,
+   "at": 60,
    "say": "The wind turns. Grey flakes drift down and sit on the water.",
    "from": "ash-flakes",
    "sun": 0.6,
@@ -95,7 +95,7 @@
    "steam": 0.5
   },
   {
-   "at": 78,
+   "at": 94,
    "say": "One by one, animals come down to the lake. Perhaps the fire sends them.",
    "from": "down-to-the-water",
    "sun": 0.35,
@@ -108,7 +108,7 @@
    "steam": 0.5
   },
   {
-   "at": 106,
+   "at": 127,
    "say": "Dusk. The hill glows, and nobody chases anybody.",
    "from": "quiet-together",
    "sun": 0.06,
@@ -121,7 +121,7 @@
    "steam": 0.6
   },
   {
-   "at": 134,
+   "at": 161,
    "say": "Rain. The smoke lies down, and the glow goes out.",
    "from": "rain",
    "sun": 0.05,
@@ -135,7 +135,7 @@
    "steam": 0.9
   },
   {
-   "at": 156,
+   "at": 187,
    "say": "Morning. Fine white stone sinks through the lake like snow.",
    "from": "milky",
    "sun": 0.3,

@@ -7,7 +7,7 @@ For whoever builds the picture. Papers, and how sure each thing is: `content/bri
 ## (a) The land
 
 1. **Big shape.** Low cones “a few hundred metres high” (D, Clarkson 1993), one behind another. The volcanic centre lay 5 km north-west (D, Rolfe 1990): put the far hill there, across the water.
-2. **Water.** One shallow, still, cool lake (I). On its floor, stone beads 1 mm across in a green mat (D, Walkden 1993); black mud at the head of the bay (D). One crusted spring steams in the west: flinty layers formed at about 60 °C (D, McGill 1993), yet the floor’s stone shows no hot water (D, Walkden 1993). So one thread of steam, no geyser.
+2. **Water.** One shallow, still, cool lake (I). On its floor, stone beads 1 mm across in a green mat (D, Walkden 1993); black mud at the head of the bay (D). Were the springs hot? Rolfe 1990: hot, “possibly boiling”. McGill 1993: the flinty layers formed at about 60 °C. Walkden 1993: the lake floor’s stone shows no hot water. Clarkson 1993: a cool lake, hot at times in places. So one crusted spring steams in the west (I): one thread, no geyser.
 3. **What grows.** Bare trunks up to 0.5 m thick (D, Galtier 1993) under loose crowns of long fronds; 14 m tall is a guess. Seed ferns below, horsetails and root mats in the wet corners (D, Scott 1993). Bare brown soil and old fronds between.
 4. **Light and air.** Warm, wet, near the equator (D, Durant 1993), with wet and dry seasons (D, Falcon-Lang 1999). Haze, long low light. Nothing flies (I).
 
@@ -15,21 +15,25 @@ For whoever builds the picture. Papers, and how sure each thing is: `content/bri
 
 ## (b) Fire, minute by minute
 
+The round is 216 seconds (`acts_s`); the times below are its acts.
+
 Fire is the neighbour everyone knows and nobody meets. It never leaves the far hill. Charcoal is common through the rock (D, Brown 1993), so it came often (I). That it sent animals to the lake is one published idea (I, Garza 2025). This evening, and all the animals do in it, is M.
 
 | | Fire | Land, water, wind | Animals |
 |---|---|---|---|
 | 0:00 | Asleep; its old mark is the black tree | Mist; steam straight up | Each in its own loop |
-| 0:24 | One grey thread behind the hill | Mist thins | Balanerpeton stops, mouth half open. Heads turn one by one, then back to work |
-| 0:50 | The thread leans; flakes fall | First wind; charcoal nudged along the shore | Harvestmen bob. Millipedes go under the fronds. Young scorpions squeeze up |
-| 1:18 | Smoke over a low copper sun | Shadows soften | They walk down, Eldeceeon first, Ophiderpeton last. Nobody runs |
-| 1:46 | The hill glows, and so does the lake | Wind drops | All still, hunter beside hunted, one side of every face warm. Far out, the embolomere lifts its head and only looks |
-| 2:14 | Rain; the plume lies flat, the glow sinks | Rings; the gully runs grey | Young Eucritta snap at rings. The scorpion turns her back to the rain |
-| 2:36 | Gone; new flakes on the black line | The lake blooms white, then clears from the top (I) | Each goes home its own way. The mud keeps the prints |
+| 0:29 | One grey thread behind the hill | Mist thins | Balanerpeton stops, mouth half open. Heads turn one by one, then back to work |
+| 1:00 | The thread leans; flakes fall | First wind; charcoal nudged along the shore | Harvestmen bob. Millipedes go under the fronds. Young scorpions squeeze up |
+| 1:34 | Smoke over a low copper sun | Shadows soften | They walk down, Eldeceeon first, Ophiderpeton last. Nobody runs |
+| 2:07 | The hill glows, and so does the lake | Wind drops | All still, hunter beside hunted, one side of every face warm. Far out, the embolomere lifts its head and only looks |
+| 2:41 | Rain; the plume lies flat, the glow sinks | Rings; the gully runs grey | Young Eucritta snap at rings. The scorpion turns her back to the rain |
+| 3:07 | Gone; new flakes on the black line | The lake blooms white, then clears from the top (I) | Each goes home its own way. The mud keeps the prints |
 
 ## (c) The animals
 
-Sizes: P from a paper, S from a popular source, G a guess. Skin colours, loops, wishes and friendships are all M. Every meal is I: none has been found. Loops use the engine’s words, in seconds as drawn; do not shorten them for small animals, because long stillness is their charm. All the four-legged ones can start from one body: low, sprawling, long-tailed.
+Sizes: P from a paper, S from a popular source, G a guess. Skin colours, loops, wishes and friendships are all M. Every meal is I: none has been found. Loops use the engine’s words, in seconds as drawn; do not shorten them for small animals, because long stillness is their charm. The four-legged ones can start from one body: low, sprawling, long-tailed.
+
+**The food chain** (I). On land: dead fronds, millipedes, Balanerpeton, then scorpion or embolomere. In water: green mat, shelled specks, Kirktonecta, Silvanerpeton, embolomere. The two meet at the shore.
 
 - **Balanerpeton** (patient, nosy). 0.5 m P. Broad flat head, big eyes, stout legs. Slow walk, belly just clear (I). Wants something small to walk past. *rest 26, look 8, walk 12, drink 8, rest 20, sniff 6.* Eats millipedes, harvestmen; eaten by scorpion, embolomere. Lets anyone sit beside it. Purpose: the commonest here (D), it turned small life into food for the big (I).
 - **Westlothiana** (tiny, determined). 0.2 m S. Pencil-slim, scaly, 36 back bones before the hips, very small legs, gill bones in the throat (D). Mostly in water, and wriggles more than it steps (I). Wants the warmest shallow. *bask 18, wade 14, swim 12, feed 8, look 6, rest 18.* Eats small things. Goes over others, not round them. Purpose: caught small prey along the shoreline (I).
@@ -46,12 +50,12 @@ Sizes: P from a paper, S from a popular source, G a guess. Skin colours, loops, 
 
 ## (d) Worth waiting for
 
-1. *Quiet.* 0:26: heads turn to the smoke one after another, the smallest last.
-2. *Quiet.* 0:55: an ash flake lands on Balanerpeton’s eye. The eye sinks, comes back, and looks up for more.
-3. 1:05: a young scorpion slides off. Its mother waits, not looking, while it climbs back.
-4. *Quiet.* 1:50: the line at the water, every face and every reflection warm.
-5. 2:20: Hibbertopterus crosses the bay in the rain. Its trail fills with water: six feet and one groove.
-6. *Quiet.* 2:40: the lake turns white, clears, and a stone twig shines.
+1. *Quiet.* 0:32: heads turn to the smoke one after another, the smallest last.
+2. *Quiet.* 1:07: an ash flake lands on Balanerpeton’s eye. The eye sinks, comes back, and looks up for more.
+3. 1:20: a young scorpion slides off. Its mother waits, not looking, while it climbs back.
+4. *Quiet.* 2:14: the line at the water, every face and every reflection warm.
+5. 2:50: Hibbertopterus crosses the bay in the rain. Its trail fills with water: six feet and one groove.
+6. *Quiet.* 3:14: the lake turns white, clears, and a stone twig shines.
 
 ## (e) One thing to touch
 
