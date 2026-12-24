@@ -12,7 +12,7 @@
 //
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
-import { onPacks, packsIn } from '../textures/packs';
+import { loadPacks, onPacks, packsIn } from '../textures/packs';
 import { filled } from './leaves';
 import { paintSide, seenSide } from './side';
 import { carcass, drawnAs } from '../creatures';
@@ -223,7 +223,7 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
 }
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
-  if (L.scene.side) { groundRan.lit = true; if (!o.all) { const now = performance.now(); beat(now); if (picFor !== L) { picFor = L; picBorn = now; } if (now - picBorn < 2500 && !packsIn() && document.documentElement.dataset.packs !== '0') return false;   /* (the surfaces of rock, sand and skin are a moment away: they are waited for, or the whole back of it would be painted twice) */ } return paintSide(cv, L, W, v, t, o, pose); }
+  if (L.scene.side) { groundRan.lit = true; if (!o.all) { const now = performance.now(); beat(now); if (picFor !== L) { picFor = L; picBorn = now; } if (now - picBorn < 6000 && !packsIn() && document.documentElement.dataset.packs !== '0') { void loadPacks(); return false; }   /* (the surfaces of rock, sand and skin are a moment away: they are waited for, or the whole back of it would be painted twice) */ } return paintSide(cv, L, W, v, t, o, pose); }
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; const live = !o.all && o.under;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
