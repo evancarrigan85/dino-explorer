@@ -125,5 +125,6 @@ export class Stage {
     page(); if (dv) { q = use('dab'); gl.uniform1f(q.u('packed'), packed); gl.uniform1f(q.u('shade'), 0); gl.uniform1f(q.u('dust'), A.dig ? 0 : 0.35); gl.bindVertexArray(dv.vao); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, dv.n); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); }
     if (A.ash > 0.02) { use('fly'); gl.bindVertexArray(this.none); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 700); gl.depthMask(true); gl.disable(gl.BLEND); }
     gl.bindVertexArray(null); }
-  end() { this.C.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  // (let go once the canvas has left the page, not before: while the app is being worked on React sets a page up twice on the one canvas, and a drawing room given up cannot be had again)
+  end() { const { cv, C } = this; setTimeout(() => { if (!cv.isConnected) C.gl.getExtension('WEBGL_lose_context')?.loseContext(); }, 0); }
 }
