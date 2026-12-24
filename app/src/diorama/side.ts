@@ -13,7 +13,7 @@ import { swumAs } from '../creatures/swimmers';
 import { canPaint, paintAll, type Ask, type Spot } from '../creatures/body/paint';
 import { swimOf } from '../creatures/body/swim';
 import { mood } from './weather';
-import { dots, put, steady } from './steady';
+import { behind, dots, put, steady } from './steady';
 import { bankPose, paintBank, seenBank, bankPart, type Bank, type Treads } from './bank';
 
 export interface SideOf { line: number; floor: number; cycle: number; sky: string[]; water: string[]; sand: string[]; sun: [number, number];
@@ -241,13 +241,13 @@ export function swimBodies(F: { w: Walk; p: Pose }[], s: SideOf, v: View, t: num
   return solid; }
 const held = (w: Walk, t: number, cycle: number) => { const d = !w.k && w.c.swims?.dies, q = d ? ((t % cycle) + cycle) % cycle - d[0] : 9; return d && q > -0.35 && q < HELD ? cl((q + 0.35) / 0.35) : 0; };
 
-export function paintSide(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: { picked: string | null; names: boolean; all?: boolean }, poseOf: (w: Walk, t: number) => Pose): boolean {
+export function paintSide(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: { picked: string | null; names: boolean; all?: boolean; under?: { land: HTMLElement } }, poseOf: (w: Walk, t: number) => Pose): boolean {
   if (sideOf(L.scene)!.bank) return paintBank(cv, L, W, v, t, o, poseOf);
-  const s = sideOf(L.scene)!, c = cv.getContext('2d')!, M = mood(L, t), sun = M ? M.sun * (1 - M.cloud * 0.8) : 0.8, depth = s.line - s.floor; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; { const k = steady(v, L.scene, !o.all); put(c, backdrop(L, s, k), v, k); }
+  const s = sideOf(L.scene)!, c = cv.getContext('2d')!, M = mood(L, t), sun = M ? M.sun * (1 - M.cloud * 0.8) : 0.8, depth = s.line - s.floor; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; const host = o.all ? undefined : o.under?.land; { const k = steady(v, L.scene, !o.all), q = backdrop(L, s, k); if (host) { behind(host, q, v, k); c.clearRect(0, 0, v.w, v.h); } else put(c, q, v, k); }
   const size = L.scene.id + '|' + v.ppm + '|' + v.dpr + '|' + o.all; if (size !== picsFor) { PICS.clear(); picsFor = size; }
   const P = (x: number, y: number) => at(v, x, y), [, ly] = P(0, s.line), x0 = v.cx - v.w / 2 / v.ppm, x1 = v.cx + v.w / 2 / v.ppm; c.lineCap = 'round';
   // light coming down through the water in slanting shafts that drift and fade
-  if (sun > 0.05 && ly < v.h) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = Math.floor(x0 / 3.4) - 4; i <= x1 / 3.4 + 2; i++) { const a = sun * (0.05 + 0.075 * Math.sin(t * 0.21 + i * 2.4) ** 2) * (0.4 + 0.6 * hash(i, 1, 181)); const wd = 0.5 + 1.5 * hash(i, 2, 181), X = i * 3.4 + 1.6 * hash(i, 3, 181) + 0.5 * Math.sin(t * 0.13 + i), l = depth * (0.5 + 0.45 * hash(i, 4, 181)), sl = cl((X - s.sun[0]) / (depth * 0.9), -0.75, 0.75), [ax, ay] = P(X, s.line), [bx, by] = P(X + l * sl, s.line - l), g = c.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, `rgba(190,240,220,${a})`); g.addColorStop(1, 'rgba(120,210,210,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + wd * v.ppm, ay); c.lineTo(bx + wd * 1.9 * v.ppm, by); c.lineTo(bx, by); c.closePath(); c.fill(); } c.restore(); }
+  if (sun > 0.05 && ly < v.h) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = Math.floor(x0 / 3.4) - 4; i <= x1 / 3.4 + 2; i++) { const a = (host ? 1.4 : 1) * sun * (0.05 + 0.075 * Math.sin(t * 0.21 + i * 2.4) ** 2) * (0.4 + 0.6 * hash(i, 1, 181)); const wd = 0.5 + 1.5 * hash(i, 2, 181), X = i * 3.4 + 1.6 * hash(i, 3, 181) + 0.5 * Math.sin(t * 0.13 + i), l = depth * (0.5 + 0.45 * hash(i, 4, 181)), sl = cl((X - s.sun[0]) / (depth * 0.9), -0.75, 0.75), [ax, ay] = P(X, s.line), [bx, by] = P(X + l * sl, s.line - l), g = c.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, `rgba(190,240,220,${a})`); g.addColorStop(1, 'rgba(120,210,210,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + wd * v.ppm, ay); c.lineTo(bx + wd * 1.9 * v.ppm, by); c.lineTo(bx, by); c.closePath(); c.fill(); } c.restore(); }
   // the drifting small life of the water, as specks
   { const g = 1.25, n = v.ppm > 6 ? 1 : 0, D = dots(c, !o.all, 0.16, 0.34); c.fillStyle = '#d9f2e2'; if (n) for (let j = Math.floor((v.cy - v.h / 2 / v.ppm) / g) - 1; j <= (Math.min(s.line, v.cy + v.h / 2 / v.ppm)) / g; j++) for (let i = Math.floor(x0 / g) - 1; i <= x1 / g + 1; i++) { const h = hash(i, j, 191); if (h > 0.6) continue; const X = (i + hash(i, j, 192)) * g + 0.3 * Math.sin(t * 0.17 + h * 20), Y = (j + hash(i, j, 193)) * g + 0.25 * Math.sin(t * 0.23 + h * 30); if (Y > s.line - 0.3 || Y < floorAt(s, X) + 0.1) continue; const [a, b] = P(X, Y); D.dot(a, b, 0.6 + 1.1 * h, h / 0.6); } D.done(); }
   // the animals, the far ones first
