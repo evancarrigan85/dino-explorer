@@ -39,12 +39,14 @@ export class Friend {
   get speed() { return pace(this.s); }
   ready(): boolean { if (this.plan) return true; if (!BODIES[this.body.id]) swimOf(this.body); const k = roughOf(this.body.id); if (!k) return false; this.plan = this.think(k, 0); this.p = { ...this.plan.station }; return true; }
   /** what the animal does about it: it lowers its head to the child, or looks round at them */
-  extra(u: number, n: number, t = 0, dist = 0, go = 0): Extra { const P = this.plan; if (!P) return {}; const way = this.way(n), k = sm(0.8, 3.2, u) * (1 - sm(OFF - 5.2, OFF - 3, u)), nuz = this.still ? 0 : sm(4.6, 5.4, u) * (1 - sm(8, 9, u)) * Math.sin((u - 4.6) * 2.1), swing = this.still ? 1 : k;
+  extra(u: number, n: number, t = 0, dist = 0, go = 0): Extra { const P = this.plan; if (!P) return {}; const way = this.way(n), k = sm(0.8, 3.2, u) * (1 - sm(OFF - 5.2, OFF - 3, u)), nuz = this.still ? 0 : sm(4.6, 5.4, u) * (1 - sm(6.4, 7, u)) * Math.sin((u - 4.6) * 2.1) * 0.8 - 2.2 * this.nudge(u), swing = this.still ? 1 : k;
     if (P.person) return { lie: P.kneel * k, hands: { k: sm(2.6, 3.6, u) * (1 - sm(OFF - 5.6, OFF - 4.8, u)), R: this.palm() }, nod: 0.05 * k };
     if (P.wet) return way === 'face' ? { climb: 0.05 * k + 0.03 * nuz } : { lean: P.zs * -0.12 * swing };
     if (P.snake) return { line: crawl(this.body.girth!, dist, this.still ? 0.8 : (1 - go) * (way === 'side' ? 0.35 : 0.8 + 0.12 * Math.sin(t * 0.7) * (1 - k)), way === 'side' ? -0.7 * P.zs * swing : 0.04 * nuz) };
     if (way === 'face') return { bow: P.bow * k * (1 + 0.05 * nuz), nod: P.nod * k + 0.05 * nuz, look: 0.05 * nuz, flick: this.wag(u) };
     return { look: -P.zs * 0.62 * swing + 0.06 * nuz, bow: 0.12 * P.bow * k, nod: -0.06 * k, flick: this.wag(u) }; }
+  /** twice it gives the child's hand a small push, and they rock back on their heels and laugh */
+  private nudge(u: number) { if (this.still) return 0; const b = (a: number) => sm(a, a + 0.28, u) * (1 - sm(a + 0.4, a + 0.95, u)); return b(7.1) + 0.8 * b(8.2); }
   private wag(u: number) { const a = (u - 6) / 1.7; return !this.still && a > 0 && a < 1 ? a : 0; }
   /** a person's palm goes to the child's, half way between them */
   private palm(): V3 { const P = this.plan!, len = this.s.len; return [(P.face.x - this.L * 0.37) / len, P.face.y / len + this.L * 0.8 / len, 0.02]; }
@@ -82,7 +84,7 @@ export class Friend {
     // (round the front of its nose, not through it)
     const blocked = P.face.z * P.station.z < -0.02 && way === 'face' && Math.abs(P.face.z) > 0.1; if (blocked && ahead) { if (meet && p.z * P.zs > -0.05 && p.x < P.round - 0.12) { gx = P.round; gz = p.x > P.round - L * 0.5 ? -P.zs * 0.2 : P.station.z; } else if (!meet && u > 0 && p.z * P.zs < 0.1) { gx = P.round; gz = p.x > P.round - 0.15 ? P.station.z : p.z; } else if (!meet && u < 0 && p.z * P.zs < 0) { gx = P.round; gz = P.station.z; } }
     // (a swimmer goes round under its chin, never across its mouth)
-    const go1 = P.face.x + this.sway[0] - P.station.x, under = P.wet && way === 'face' && u > -0.4 && u < OFF ? 1.5 * L * Math.sqrt(Math.sin(Math.PI * cl((p.x - P.station.x) / (go1 || 1), 0, 0.9999))) : 0;
+    const go1 = P.face.x + this.sway[0] - P.station.x, under = P.wet && way === 'face' && u > -0.4 && u < OFF ? 1.05 * L * Math.sqrt(Math.sin(Math.PI * cl((p.x - P.station.x) / (go1 || 1), 0, 0.9999))) : 0;
     const dx = gx - p.x, dz = gz - p.z, d = Math.hypot(dx, dz), far = Math.max(1.25, Math.min(P.wet ? 3.6 : 2.6, Math.hypot(P.face.x - P.station.x, P.face.z - P.station.z) / (P.wet ? 2.2 : 3.2))), k = Math.min(far, d * 1.5) / (d || 1), wx = va + dx * k, wz = dz * k, w = Math.hypot(wx, wz), there = d < 0.05 * L + 0.02 && va < 0.05;
     const aim = there || w < 0.1 || P.wet && meet && d < 0.45 * L ? goal.h : Math.atan2(wz, wx), da = wrap(aim - p.h), spin = cl(da * 5, -3.6, 3.6); p.h = wrap(p.h + spin * dt); this.v = ease(this.v, there ? 0 : w * Math.max(0, Math.cos(da)) ** 2, dt, 0.16);
     if (P.wet && meet && d < 0.45 * L) { p.x += dx * Math.min(1, dt * 4); p.z += dz * Math.min(1, dt * 4); this.v = ease(this.v, 0, dt, 0.2); } else { p.x += (Math.cos(p.h) * this.v - va) * dt; p.z += Math.sin(p.h) * this.v * dt; } if (P.wet) { this.vy = ease(this.vy, (goal.y + sw[1] - under + (meet ? 0 : 0.12 * L * Math.sin(t * 0.7)) - p.y) * (d < L * 0.5 ? 3.2 : 1.8), dt, d < L * 0.5 ? 0.12 : 0.25); p.y += this.vy * dt; }
@@ -104,8 +106,9 @@ export class Friend {
     const glance = u > 0 && u < OFF - 3.4 ? 1 : this.still ? 1 : sm(0.1, 0.5, Math.sin(t * 0.9 + 0.6)), E = local(P.person ? [0.02, len * (P.kneel && u > 1 ? 0.62 : 0.9), 0] : nose), yaw = cl(-Math.atan2(E[2], Math.max(E[0], -0.2)), -1.05, 1.05) * glance, up = cl(Math.atan2(E[1] - 0.86 * (1 - 0.35 * this.crouch), Math.max(0.25, Math.hypot(E[0], E[2]))), -0.6, 0.62) * glance; if (this.still) { this.lookY = yaw; this.nodY = up; } else { const dt = cl(t - this.last, 0, 0.2); this.lookY = ease(this.lookY, yaw, dt, 0.35); this.nodY = ease(this.nodY, up, dt, 0.35); } this.last = t;
     // pleased: two small jumps, before they go on; and a skip in the step on the way back and now and then as they walk
     const J = (u - (OFF - 4.9)) / 0.42, joy = !this.still && !P.wet && u < OFF - 3.9 && J > 0 && J < 2 ? Math.sin(Math.PI * (J % 1)) : 0, glad = !this.still && !P.wet ? sm(0, 0.35, J) * (1 - sm(1.8, 2.4, J)) : 0, skip = this.still || P.wet ? 0 : u > OFF - 4 ? 0.9 : u < 0 && hash(n, 5) > 0.35 ? sm(-5.6, -5, u) * (1 - sm(-2.6, -2, u)) : 0, e = this.hand * this.hand * (3 - 2 * this.hand);
+    const push = P.person || P.wet ? 0 : this.nudge(u) * this.near, laugh = this.still || P.wet ? 0 : sm(7.4, 7.8, u) * (1 - sm(9.3, 9.9, u)) * this.near;
     const hands = glad > 0.02 ? { k: Math.max(glad, 0), R: [0.13, 1.06 + 0.05 * joy, 0.2] as V3, L: [0.13, 1.06 + 0.05 * joy, -0.2] as V3 } : e > 0.01 ? { k: e, R: h, ...(both ? { L: [h[0], h[1] - 0.05, h[2] - 0.13] as V3 } : {}) } : undefined;
-    const more: Partial<Now> = { seed: 3, still: false, look: this.lookY, nod: this.nodY * 0.85 + 0.04, lie: this.crouch, lift: this.lift, stoop: this.still || P.wet ? 0 : 0.045 * e * (1 - this.crouch), hop: joy * 0.075, skip, hands };
+    const more: Partial<Now> = { seed: 3, still: false, look: this.lookY, nod: this.nodY * 0.85 + 0.04 + 0.1 * laugh + 0.035 * laugh * Math.sin(t * 17), lie: this.crouch, lift: this.lift, stoop: this.still || P.wet ? 0 : 0.045 * e * (1 - this.crouch) - 0.06 * push + 0.008 * laugh * Math.sin(t * 17 + 0.8), hop: joy * 0.075, skip, hands };
     const N: Now = P.wet ? { t, go: this.swimGo, phase: 0, swim: 1, tip: 0.1 + 1.28 * this.tip, ...more, look: this.lookY * 0.7, nod: 0.5 * this.tip + this.nodY * 0.4 } : this.m.now(t, more);
     return { at: { ...p }, go: this.v, N, meet: sm(0.2, 2.8, u) * (1 - sm(OFF - 4.4, OFF - 1.6, u)), way, touch: e }; }
   /** how far the child's hand is from the place on the animal it goes to, metres (for the checks) */
