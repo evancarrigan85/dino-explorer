@@ -52,4 +52,4 @@ One frame, always in this order (`show.ts`): where we look from, the hour, who i
 
 ## Two builders
 
-They meet only in `types.ts` (`Layer`, `Frame`, `Kit`), `glsl.ts` and `pack.ts`. **Bodies:** `core/bodies/`, `app/scripts/bake-bodies.mjs`, `app/public/core/bodies/`. **Land:** `core/land/`, `app/scripts/bake-land.mjs`, `app/public/core/land/`, and everything else in `core/`: light, hour, camera, governor, show, crowd. Whoever needs the other’s file changed asks.
+They meet only in `types.ts` (`Layer`, `Frame`, `Kit`), `glsl.ts` and `pack.ts`, and change none of the three alone. **Bodies:** `core/bodies/`, `app/scripts/bake-bodies.*`, `app/scripts/core-bodies.mjs` (its check), `app/public/core/bodies/`. **Land:** `core/land/`, `app/scripts/bake-land.*`, `app/scripts/core-land.mjs`, `app/public/core/land/`, and everything else in `core/`: light, hour, camera, governor, show, crowd. The block `core` in `check.cjs` runs both checks by themselves. Until both are done, boxes stand in (`stand.ts`).
