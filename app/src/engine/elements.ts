@@ -14,6 +14,8 @@ export interface Land {
   acts: [Element, Sec][];
   /** which way its wind blows (radians, from x towards z), and how strong a wind it is */
   blows: number; force: number;
+  /** a wind that turns round in the course of the day, if it does: from each moment of a round on it blows that way, and grows or falls to the next one's strength. (It turns in a lull: give the key before the turn, and the turn, a force of 0) */
+  turns?: { round: Sec; at: [at: Sec, blows: number, force: number][] };
   /** how much its ground gives, dry: 0 rock to 1 deep mud */
   soil: number;
   /** its water: how high it stands (metres; null: it has none), how fast it goes, the line its middle follows (z for an x), how wide it is; and stones that stand in it */
@@ -52,8 +54,8 @@ const ring = (d: number, R: number, w: number) => { const q = d - R, wide = 0.12
 const strong = (a: number, big: number) => a <= 0 || a >= RING ? 0 : Math.pow(big / 0.108, 0.8) * sm(0, 0.08, a) * Math.exp(-a / 1.9) * (1 - sm(RING - 2, RING, a)) * Math.sqrt(0.2 / (0.2 + SPREAD * a));
 
 export class LandElements implements Elements {
-  readonly land: Land; readonly marks: Mark[] = []; private S: number; private c: number; private s: number; private T = 0; private from: number;
-  constructor(land: string | Partial<Land>, seed: number, own: Partial<Land> = {}) { const L = this.land = { ...LAND, ...(typeof land === 'string' ? LANDS[land] : land), ...own }; if (!L.fire) L.acts = L.acts.filter(a => a[0] !== 'fire'); this.S = Math.floor(seed * 1024) | 0; this.c = Math.cos(L.blows); this.s = Math.sin(L.blows); for (const a of L.acts) this.T += a[1]; this.from = -hash(this.S, 5) * this.T; }
+  readonly land: Land; readonly marks: Mark[] = []; private S: number; private c: number; private s: number; private force: number; private T = 0; private from: number;
+  constructor(land: string | Partial<Land>, seed: number, own: Partial<Land> = {}) { const L = this.land = { ...LAND, ...(typeof land === 'string' ? LANDS[land] : land), ...own }; if (!L.fire) L.acts = L.acts.filter(a => a[0] !== 'fire'); this.S = Math.floor(seed * 1024) | 0; this.force = L.force; this.c = Math.cos(L.blows); this.s = Math.sin(L.blows); for (const a of L.acts) this.T += a[1]; this.from = -hash(this.S, 5) * this.T; }
 
   // ---- Who leads. An act rises, holds and dies away again, so that between two of them the whole land is quiet for a breath
   private edge(q: number) { const A = this.land.acts, n = A.length, m = Math.floor(q / n), j = q - m * n; let a = 0; for (let i = 0; i < j; i++) a += A[i][1]; return m * this.T + a + this.from + 0.12 * Math.min(A[j][1], A[(j + n - 1) % n][1]) * (2 * hash(this.S, q, 7) - 1); }
@@ -64,19 +66,21 @@ export class LandElements implements Elements {
   mood(what: Element, t: Sec): number { const q = this.act(t); if (this.who(q) !== what) return 0.2; const a = this.edge(q), u = (t - a) / (this.edge(q + 1) - a); return 0.2 + 0.8 * sm(0, 0.3, u) * (1 - sm(0.72, 1, u)); }
 
   // ---- Wind
+  /** (a wind that turns: which way it blows at a moment, and how strong a wind it is by then) */
+  private face(t: Sec) { const W = this.land.turns; if (!W) return; const K = W.at, u = ((t % W.round) + W.round) % W.round; let i = K.length - 1; while (i > 0 && K[i][0] > u) i--; const a = K[i], b = K[(i + 1) % K.length], k = sm(0, 1, (u - a[0]) / Math.max(1, (b[0] > a[0] ? b[0] : b[0] + W.round) - a[0])); this.c = Math.cos(a[1]); this.s = Math.sin(a[1]); this.force = a[2] + (b[2] - a[2]) * k; }
   /** gust n: when its front passes the middle of the land, how strong it is, its own number, and how far off the wind's usual way it blows */
   private at(n: number) { return (n + 0.6 * hash(this.S, n, 21) - 0.3) * GAP; }
-  private power(n: number) { return this.land.force * (0.4 + 0.95 * this.mood('wind', this.at(n))) * (0.7 + 0.3 * hash(this.S, n, 22)); }
+  private power(n: number) { return this.force * (0.4 + 0.95 * this.mood('wind', this.at(n))) * (0.7 + 0.3 * hash(this.S, n, 22)); }
   private own(n: number) { return TAU * hash(this.S, n, 23); }
   private veer(n: number) { return 0.7 * (hash(this.S, n, 24) - 0.5); }
-  private calm(t: Sec) { return this.land.force * (0.15 + 0.07 * this.mood('wind', t)); }
+  private calm(t: Sec) { return this.force * (0.15 + 0.07 * this.mood('wind', t)); }
   /** the breath of wind that answers a finger on the sky: how far its front has come, how strong it is, and its own number, which makes it strongest where it was asked for. One at a time: the wind has only so much breath */
   private sigh(t: Sec): [number, number, number] | null { const M = this.sighs; let i = M.length - 1; while (i >= 0 && M[i].at >= t) i--; const m = M[i], u = m ? t - m.at : SIGH; return u >= SIGH ? null : [m.x * this.c + m.z * this.s + 6 + SPEED * u, this.land.force * 0.7 * sm(0, 0.5, u) * (1 - sm(SIGH - 4, SIGH, u)), (TAU / 4 - (m.z * this.c - m.x * this.s) / 31) / 2.3]; }
   private sighs: Mark[] = [];
-  wind(x: number, z: number, t: Sec) { const { c, s } = this, a = x * c + z * s, o = z * c - x * s, u = t - a / SPEED, n = Math.floor(u / GAP), y = this.sighs.length ? this.sigh(t) : null; let X = 0, Z = 0, l = 0; for (let i = y ? 0 : 1; i < 4; i++) { const g = n - 2 + i, b = (i ? SPEED * (t - this.at(g)) : y![0]) - a, much = i ? this.power(g) : y![1], h = shape(b, o, i ? this.own(g) : y![2]); l = Math.max(l, lull(b) * Math.min(1, 4 * much)); if (h <= 0) continue; const p = h * much, v = i ? this.veer(g) : 0, k = Math.cos(v), m = Math.sin(v); X += p * (c * k - s * m); Z += p * (s * k + c * m); }
+  wind(x: number, z: number, t: Sec) { this.face(t); const { c, s } = this, a = x * c + z * s, o = z * c - x * s, u = t - a / SPEED, n = Math.floor(u / GAP), y = this.sighs.length ? this.sigh(t) : null; let X = 0, Z = 0, l = 0; for (let i = y ? 0 : 1; i < 4; i++) { const g = n - 2 + i, b = (i ? SPEED * (t - this.at(g)) : y![0]) - a, much = i ? this.power(g) : y![1], h = shape(b, o, i ? this.own(g) : y![2]); l = Math.max(l, lull(b) * Math.min(1, 4 * much)); if (h <= 0) continue; const p = h * much, v = i ? this.veer(g) : 0, k = Math.cos(v), m = Math.sin(v); X += p * (c * k - s * m); Z += p * (s * k + c * m); }
     const b = this.calm(t) * (1 + 0.4 * Math.sin(u * 0.37 + 1.3) + 0.25 * Math.sin(u * 0.83)) * (1 - 0.6 * l); X += b * c; Z += b * s; const g = Math.hypot(X, Z); return { x: X / g, z: Z / g, gust: Math.min(1.5, g) }; }
   /** for the graphics card: gW (the wind's way, how hard it blows between gusts, the clock), and gG: the gusts about a place, or three of them and a breath (how far its front has come, how strong, its own number, its veer) */
-  gusts(t: Sec, x = 0, z = 0): { gW: Float32Array; gG: Float32Array } { const G = new Float32Array(16), a = x * this.c + z * this.s, n = Math.floor((t - a / SPEED) / GAP), y = this.sigh(t); for (let i = 0; i < 4; i++) { const g = n - 1 + i; G.set(i === 3 && y ? [...y, 0] : [SPEED * (t - this.at(g)), this.power(g), this.own(g), this.veer(g)], i * 4); } return { gW: Float32Array.of(this.c, this.s, this.calm(t), t), gG: G }; }
+  gusts(t: Sec, x = 0, z = 0): { gW: Float32Array; gG: Float32Array } { this.face(t); const G = new Float32Array(16), a = x * this.c + z * this.s, n = Math.floor((t - a / SPEED) / GAP), y = this.sigh(t); for (let i = 0; i < 4; i++) { const g = n - 1 + i; G.set(i === 3 && y ? [...y, 0] : [SPEED * (t - this.at(g)), this.power(g), this.own(g), this.veer(g)], i * 4); } return { gW: Float32Array.of(this.c, this.s, this.calm(t), t), gG: G }; }
 
   // ---- What touches the land
   /** a foot has come down (`hip`: how high the hips above it are), a drop has fallen, or a finger has touched. Kept in order; the oldest are let go. `wet`: whether that was in the water, for whoever knows the ground */

@@ -2,3 +2,5 @@
 import { COUNTRIES } from '../land/world';
 import { land as hellcreek } from './hellcreek/land';
 Object.assign(COUNTRIES, { 'p-hellcreek': hellcreek });
+import { land as tendaguru } from './tendaguru/land';
+Object.assign(COUNTRIES, { 'p-tendaguru': tendaguru });
