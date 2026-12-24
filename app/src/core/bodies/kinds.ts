@@ -28,4 +28,8 @@ export const skinFor = (k: Kind): Skin => k.walks ? build(k.b, 1.45) : buildSwim
 /** the twin of each bone on the other side; one in the middle is its own */
 export const flipOf = (names: string[]) => names.map((n, i) => { const o = /R$/.test(n) ? n.slice(0, -1) + 'L' : /L$/.test(n) ? n.slice(0, -1) + 'R' : n, j = names.indexOf(o); return j < 0 ? i : j; });
 /** how long and how wide the strokes of its coat are, in points of the square it is painted on */
-export const handOf = (k: Kind): { long: number; wide: number } => k.c.len_m > 5 ? { long: 46, wide: 8 } : { long: 42, wide: 7.5 };
+export const handOf = (k: Kind): { long: number; wide: number } => k.c.len_m > 5 ? { long: 34, wide: 7 } : { long: 34, wide: 7.5 };
+/** a mark of the body it was baked from, so that a body changed since is found out: how many points and triangles, how they lie in the main, and every word of its sheet */
+export function markOf(k: Kind, s: Skin): { n: number[]; lies: number[]; sheet: string } { const m = [0, 0, 0, 0, 0, 0], n = s.pos.length / 3; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const v = Math.abs(s.pos[i * 3 + j]); m[j] += v / n; m[3 + j] += v * v / n; } let h = 7; for (const c of JSON.stringify(k.sheet)) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return { n: [n, s.tri.length / 3], lies: m.map(v => +v.toFixed(5)), sheet: (h >>> 0).toString(36) }; }
+/** the tufts that stand out of its coat: how many on one side, and how long (shares of its length). None on scales */
+export const tuftsOf = (k: Kind): { many: number; long: number } | null => k.sheet.coat === 'scales' ? null : !k.walks ? { many: 160, long: 0.018 } : k.sheet.coat === 'feathers' ? { many: 420, long: 0.036 } : { many: 460, long: 0.034 };

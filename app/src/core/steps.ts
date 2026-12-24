@@ -10,6 +10,8 @@ const WORDS = ['doing', 'whom', 'act', 'want', 'meal', 'what'] as const;
 const N = NUM.length, SAW = 16;   // (from `flick` on they run up and begin again: between the end and the beginning is nothing to be read)
 /** numbers to an animal: those, the mask, the switches, the words, a body’s three, the ground under it and the water it stands in */
 export const SIZE = N + 2 + WORDS.length + 3 + 2, MASK = N, FLAG = N + 1, WORD = N + 2, DEAD = WORD + WORDS.length, LAND = DEAD + 3;
+/** which of them count or name something, and must come through whole (first.ts): the mask, the switches, the words */
+export const WHOLE = [MASK, FLAG, ...WORDS.map((_, i) => WORD + i)];
 export class Words { list: (string | null)[] = [null]; private at = new Map<string | null, number>([[null, 0]]); to(s: string | null): number { let n = this.at.get(s); if (n === undefined) this.at.set(s, n = this.list.push(s) - 1); return n; } add(more: (string | null)[]) { for (const s of more) this.to(s); } }
 
 export function write(p: Pose, to: Float32Array, o: number, W: Words, z: number, wade: number) { let m = 0; for (let i = 0; i < N; i++) { const v = p[NUM[i]]; if (v !== undefined) { m |= 1 << i; to[o + i] = v; } else to[o + i] = 0; } to[o + MASK] = m;

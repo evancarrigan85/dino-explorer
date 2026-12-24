@@ -50,6 +50,8 @@ export interface Frame { /** the scene's clock in seconds */ t: number; /** seco
 export interface Layer { name: string;
   /** bring the files and make the programs, everything the first picture needs. Nothing of it may take the page more than 8 ms at a time (`kit.soon`, `breathe`, workers) */
   open(k: Kit, a: Facts): Promise<void>;
+  /** is everything there that this picture shows? Asked only for a picture that stays (`exact`), before `step`: it is not made until every layer says yes, and `more` is called when something has come */
+  whole?(f: Frame, more: () => void): boolean;
   /** before anything is drawn: work out what will be, and send it over once. No drawing here */
   step?(f: Frame): void;
   /** into the sun's map: only what moves (the shade of what stands still is baked) */

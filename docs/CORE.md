@@ -46,6 +46,17 @@ One frame, always in this order (`show.ts`): where we look from, the hour, who i
 - **Bleached air** (`airy`): what is far up the page goes toward the sky’s colour. Low sun, long shade, mist that lies low.
 - **Few colours, and one that sings.** The scene’s palette is narrow and weathered; the one bright thing is chosen, and it is an animal’s.
 
+## The land (`core/land/`, baked by `app/scripts/bake-land.mjs`)
+
+- **It never turns under the eye, so its picture is kept as it is seen**, at (X, Y − 0.8·Z): ground, banks, trunks, logs and small plants painted together by a script, at twice the size it is kept in, 16 pixels to a metre. The fourth channel is the sun that reaches each point past all that stands still, a soft ramp whose middle is cut into a line on the chip, so it is crisp at any distance.
+- **Squares of 32 m** (`tiles.ts`, `squares.ts`): the opening needs three, the rest come nearest first into one picture on the chip that is a window of 5 × 7 squares. Until one has come, a coarse picture of the whole land shows, and the square is laid over it softly. A picture that stays waits for all of them (`Layer.whole`).
+- **One mesh** for ground and wood says only where things are: what hides what, and where water stands. Close where a bank bends, wide on the flat, no cracks.
+- **Water has no sheet of its own.** Where the ground lies under the water’s height at this moment, its own shader paints water there: depth, a map of what stands over it upside down, two carried layers of strokes for ripples, a broken bright line at the edge, rings where rain lands. A flood is only a larger number.
+- **Leaves** are cards from one sheet, laid over the front of the round thing they stand for, so that what walks under a crown is under it. A crown steps aside for an animal behind it, point by point, never as a veil.
+- **The sun stands lower than the scene’s file says** (`LONG` in `tiles.ts`); which way shadows fall stays. The old way’s light is imagined too.
+- **The first ten seconds of the animals** are worked out beforehand (`first.ts`, `steps.pack`), so a scene opens while their worker finds its feet.
+- **When the scene’s file changes, bake it again:** `node app/scripts/bake-land.mjs <id>` (two or three minutes, needs Chromium and Python’s Pillow). `core-land.mjs` says when it is stale. A page whose scene and steps do not match does without the steps.
+
 ## How a scene moves over
 
 1. It has solid land (`solid_land` in its file). 2. Run the two baking scripts for it; the files go to `app/public/core/`. 3. Look at it with `?core=1` beside the old way, at the same moments of its clock: opening, rain, flood, dusk; near and far; then “be this animal”. 4. `node app/scripts/core.mjs`, `core` in `check.cjs`, and the budget. 5. Then `wants.ts` lets it in without the switch. The old way stays for those without such a chip until every scene from above has moved; then it goes, with everything only it used.
