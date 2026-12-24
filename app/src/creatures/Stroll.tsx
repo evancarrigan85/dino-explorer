@@ -2,7 +2,7 @@
 // the same meeting as before (friend.ts), seen now through a camera that goes along with them, low, as a third friend would: from a little ahead, all of the animal and its country first; then it comes
 // close as the two of them meet; then it draws back. One land, one light, one wind (engine/stage.ts). It holds still for people who ask for less motion.
 // Its first moment is kept as a small picture (public/meet, made by app/scripts/meet.cjs from this same code), so that the animal is there almost as soon as its name; the living land takes over from it at that moment.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { castSheet } from './index';
 import type { Sheet } from './draw';
 import { sheetOf } from './Creature';
@@ -14,14 +14,14 @@ import { Friend } from './friend';
 import { BODIES } from './body/plans';
 import { swimOf } from './body/swim';
 import { ask as sculptIt, lidOf, roughOf, type Ask } from './body/paint';
-import { onLand, onPage, stage, type Scene } from '../engine/stage';
+import { onLand, onPage, renewed, stage, stages, type Scene } from '../engine/stage';
 import { COUNTRIES } from '../land/world';
 
 const mix = (a: number, b: number, u: number) => a + (b - a) * u, FOV = 0.66, TY = Math.tan(FOV / 2);
 const FPS = matchMedia('(pointer: coarse)').matches ? 30 : 60;
 export function Stroll({ id, scene, label, className, cm, fail }: { id: string; scene: string; label: string; className?: string; cm: number; /** the stage cannot paint here after all */ fail: () => void }) {
-  const cv = useRef<HTMLCanvasElement>(null), s = sheetOf(id)!, body = solidOf(s) as Sheet;
-  useEffect(() => { const c = cv.current, G = stage(); if (!c || !G) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, seed = hash(s.id.length, s.id.charCodeAt(0), s.id.charCodeAt(s.id.length - 1)) * 40, m = moverFor(body, seed), wet = !!COUNTRIES[scene].under, kid = castSheet(wet ? 'kid-swims' : 'kid')!, L = Math.max(1, Math.min(1.5, cm / 100)), len = s.len, rest = still ? 36 : 0, X0 = seed * 31, deep = () => G.at(scene, X0, 0) + 2.6 + Math.min(4, len * 0.16);   /* (each has its own stretch of the country) */
+  const cv = useRef<HTMLCanvasElement>(null), s = sheetOf(id)!, body = solidOf(s) as Sheet, nth = useSyncExternalStore(renewed, stages);   // (nth: the stage was taken away and there is another: begin again)
+  useEffect(() => { const c = cv.current, G = stage(); if (!c) return; if (!G) { fail(); return; } if (nth) { delete c.dataset.drawn; delete c.dataset.shown; } const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, seed = hash(s.id.length, s.id.charCodeAt(0), s.id.charCodeAt(s.id.length - 1)) * 40, m = moverFor(body, seed), wet = !!COUNTRIES[scene].under, kid = castSheet(wet ? 'kid-swims' : 'kid')!, L = Math.max(1, Math.min(1.5, cm / 100)), len = s.len, rest = still ? 36 : 0, X0 = seed * 31, deep = () => G.at(scene, X0, 0) + 2.6 + Math.min(4, len * 0.16);   /* (each has its own stretch of the country) */
     const base = (e: Partial<Ask['N']>, dist: number, go: number, t: number, held: boolean): Ask => { const a = askFor(s, body, { t, S: 100, still: held, go, dist, u: -1, n: 0, seed, m: held ? null : m, sits: s.nest ? 1 - Math.min(1, go * 2.5) : 0, scene: true }); return { ...a, N: { ...a.N, ...e } }; };
     const F = new Friend(s, body, L, kid, (e, d, go, t) => base(e, d, go, t, true).N, still); let last = -1, seen = true, w = 0, h = 0, dpr = 1, t0 = NaN, now0 = 0, done = false, gap = () => 9, shown: Scene | null = null, wanted = false, sent = false, span: [number, number, number] | null = null;
     /** where the camera is. `e`: 0 all of them and the land, 1 close on the two of them */
@@ -46,6 +46,6 @@ export function Stroll({ id, scene, label, className, cm, fail }: { id: string; 
     Object.assign(c, { /** its first moment as a picture to keep, `W` wide (app/scripts/meet.cjs) */ keep: (W: number) => { if (!G.settled || !shown || !go2(0)) return null; const S = both(performance.now()), H = Math.round(W * h / w); if (!S) return null; G.draw({ ...S, now: true }, W, H); if (!G.painted) return null; const k = document.createElement('canvas'); k.width = W; k.height = H; k.getContext('2d')!.drawImage(G.cv, 0, 0); return k.toDataURL('image/webp', 0.74); }, visit: (t: number) => { const ok = go2(t); wake(); return ok; }, meets: (t: number) => go2(t) ? { gap: gap(), touch: +c.dataset.touch!, way: c.dataset.way, lid: +c.dataset.lid!, land: scene, temper: F.temper } : null, getContext: (k: string) => { if (k === '2d') held(); return k === '2d' ? g : null; }, toDataURL: () => { held(); return HTMLCanvasElement.prototype.toDataURL.call(c); } });
     const size = () => { const W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; w = W; h = H; dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); last = -1; done = false; wake(); };
     const leave = run({ part: 'main', fps: FPS, awake: () => !!w && seen && !(still && done), paint: now => { last = 0; paint(now); } }), ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }); ro.observe(c); io.observe(c); let off = false; const gone = onLand(() => { last = -1; done = false; wake(); }); G.has(scene); G.show(c); afresh(); G.expect([body, kid]); G.ready(false, scene, !still && weary()); if (!still) { const I = new Image(); I.src = import.meta.env.BASE_URL + 'meet/' + id + '.webp'; I.decode().then(() => { if (off || shown) return; const k = Math.max(c.width / I.width, c.height / I.height), W = I.width * k, H = I.height * k; g.drawImage(I, (c.width - W) / 2, (c.height - H) / 2, W, H); c.dataset.still = 'true'; }, () => { /* its sky is there */ }); } if (!packsIn()) loadPacks().then(ok => { if (ok && !off) size(); }); size();
-    return () => { off = true; ready(); leave(); G.leave(c); gone(); ro.disconnect(); io.disconnect(); }; }, [s, body, scene, cm]);
+    return () => { off = true; ready(); leave(); G.leave(c); gone(); ro.disconnect(); io.disconnect(); }; }, [s, body, scene, cm, nth]);
   return <canvas ref={cv} className={'creature ' + (className || '')} data-id={id} role="img" aria-label={label} />;
 }
