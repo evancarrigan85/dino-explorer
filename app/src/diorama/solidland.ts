@@ -20,7 +20,7 @@ export interface SolidLand { from: string; plain_m: number; bar_m?: number; leve
 declare module './scene' { interface Scene { solid?: boolean; solid_land?: SolidLand } interface Lay { solid?: SolidGround } }
 
 /** is a scene's land to be drawn solid: when its file says so, or the address asks (?solid=1) */
-export const wantsSolid = (s: Scene) => !!s.solid_land && !s.side && !s.stand && !/[?&]ground=plain/.test(location.hash) && (s.solid || /[?&]solid=1/.test(location.hash));
+export const wantsSolid = (s: Scene) => !!s.solid_land && !s.side && !s.stand && !/[?&]ground=plain/.test(location.hash) && (s.solid || /[?&](solid|core)=1/.test(location.hash));
 /** the scene with its solid parts laid in: what lies about can then be tapped and is listed with how sure it is, like everything else in it */
 export function solidScene(s: Scene): Scene { if (!wantsSolid(s)) return s; const q = s.solid_land!; return { ...s, solid: true, ground: [...s.ground, ...(q.ground || [])], decisions: { ...s.decisions, ...(q.decisions || {}) } }; }
 
