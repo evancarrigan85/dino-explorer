@@ -51,5 +51,8 @@ export class Chip implements Kit { readonly gl: GL; private c: ReturnType<typeof
   seeThrough(on: boolean) { const { gl } = this; if (on) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); } else { gl.disable(gl.BLEND); gl.depthMask(true); } }
   /** the frame is done: what it cost, with whatever was sent over since the one before */
   end(to: Cost) { const { gl } = this; gl.bindVertexArray(null); gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.DEPTH]); Object.assign(to, this.c.now); Object.assign(this.c.now, none()); }
+  /** a mark after everything asked for so far, and whether the chip has come past it. Asking does not wait */
+  mark(): WebGLSync | null { const { gl } = this, s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); return s; }
+  done(s: WebGLSync): boolean { const { gl } = this; if (gl.getSyncParameter(s, gl.SYNC_STATUS) !== gl.SIGNALED) return false; gl.deleteSync(s); return true; }
   /** all of it goes back; the canvas keeps its (now empty) context, for a page that opens the same scene again at once */
   close() { const all = [...this.c.made]; this.c.made.clear(); if (!this.lost) for (const [o, drop] of all) drop(o as never); this.programs = []; this.held = 0; } }

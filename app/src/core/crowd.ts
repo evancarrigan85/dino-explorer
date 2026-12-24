@@ -2,7 +2,7 @@
 // read between two of them. If the worker falls behind, the clock waits for it (Diorama.tsx): an animal may stand a moment longer, but it never jumps.
 import type { Minds } from '../diorama/behave';
 import type { You } from '../diorama/you';
-import { fit, pose, type Lay, type Pose, type Scene, type Walk } from '../diorama/scene';
+import { fit, pose, type Cast, type Lay, type Pose, type Scene, type Walk } from '../diorama/scene';
 import type { Answer, Ask, Plain } from './crowd.worker';
 import { between, DT, LAND, read, SIZE, Words } from './steps';
 import type { Crowd, Who } from './types';
@@ -18,10 +18,10 @@ export class Herd implements Crowd { who: Who[] = []; walks: Walk[] = []; privat
       w.onmessage = (e: MessageEvent<Answer>) => { const m = e.data; if ('walks' in m) { this.walkers = m.walkers; ok(m.walks); return; } this.words.add(m.words); if (m.run !== this.run) return; for (let i = 0; i < m.n; i++) this.rows.set(m.from + i, { a: m.rows, o: i * this.n * SIZE }); if (this.being && m.told) { this.said = m.told; if (m.near) this.nigh = m.near; } this.more?.(); }; }); this.ask({ scene }); }
   private ask(q: Ask) { this.w.postMessage(q); }
   /** the animals of the scene as the page knows them, once the worker has set them in it. `L`: the page's own copy of the land */
-  async set(L: Lay): Promise<Walk[]> { const P = await this.started, me = this; this.n = P.filter(p => p.row >= 0).length; this.row = P.map(p => p.row); this.walks = P.map((p, i) => ({ ...p, c: this.scene.cast[p.i], land: L.solid, minds: undefined,
+  async set(L: Lay): Promise<Walk[]> { const P = await this.started, me = this, { cast } = this.scene, pages = new Map<string, Cast>(), page = (p: Plain) => { const k = p.i + JSON.stringify(p.own, (_, v) => v === undefined ? null : v); let c = pages.get(k); if (!c) pages.set(k, c = Object.keys(p.own).length ? { ...cast[p.i % cast.length], ...p.own } : cast[p.i % cast.length]); return c; }; this.n = P.filter(p => p.row >= 0).length; this.row = P.map(p => p.row); this.walks = P.map((p, i) => ({ ...p, c: page(p), land: L.solid, minds: undefined,
       ok: (x, y) => (me.real ||= fit(L))[i].ok(x, y) }));   // (where it may stand: only a check asks, and is told by the real ones)
     const minds = { pose: (at: number, t: number) => me.pose(this.seat[at], t), walkers: this.walkers, be: (at: number, t: number) => me.be(at, t), leave: () => me.leave() } as unknown as Minds; this.walks.forEach((w, i) => { if (this.row[i] >= 0) { w.minds = minds; this.seat[w.at!] = i; } });
-    this.who = this.walks.map((w, i) => ({ i, k: w.k, c: w.c, kind: w.i })); return this.walks; }
+    this.who = this.walks.map((w, i) => ({ i, k: w.k, c: w.c, kind: w.i % cast.length })); return this.walks; }
   private seat: number[] = [];
   want(t: number, rate: number) { const k = step(t), lead = this.being ? 2 : Math.ceil(AHEAD * Math.max(1, rate)); if (k < this.low || k > this.asked + 1) this.from(k); else if (this.asked - k >= (this.being ? 2 : lead * 0.6)) return; this.asked = k + lead; this.ask({ from: this.low, to: this.asked, run: this.run }); for (const s of this.rows.keys()) if (s < k - BACK) this.rows.delete(s); if (this.low < k - BACK) this.low = k - BACK; }
   /** begin again at a moment (the clock was set): what led up to it is worked out too, for legs that were walking */

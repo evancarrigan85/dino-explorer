@@ -24,7 +24,7 @@ export interface Hour { /** toward the sun, one metre long */ sun: P3; /** how f
 export interface Quality { scale: number; extras: 0 | 1 | 2; fps: 60 | 30 }
 
 /** one animal of the scene: its place in the whole list, which of its kind it is, and its page in the cast */
-export interface Who { i: number; k: number; c: Cast; /** which kind (scene.ts Walk.i) */ kind: number }
+export interface Who { i: number; k: number; c: Cast; /** which kind: its place in the scene’s cast. All of a kind have one body, each its own length (`c.len_m`) */ kind: number }
 /** an animal in the picture, or near enough for its shadow to be. The same object from frame to frame: read it, do not keep it */
 export interface Near { who: Who;
   /** where it stands, and how high the ground is there (one in the air: `p.alt` metres above that) */ X: number; Y: number; Z: number;
