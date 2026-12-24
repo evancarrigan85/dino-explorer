@@ -87,10 +87,10 @@ void main(){ vec2 p=w.xz; float dep=w.y-high(p); if(dep<.0) discard; float d=dis
   vec3 bed=mix(soil0*1.05,deep,smoothstep(.05,1.1,dep)); float day=shade(w)*texture(pic,uvOf(p)).w; vec3 c=bed*(shadeC*.9+lightC*.42*day); c=mix(c,R,clamp(fr*1.05,0.,1.)); c+=glowC*pow(max(0.,dot(r,sunD)),260.)*1.2*day;
   float edge=smoothstep(.13+.05*ns(p*2.+T*.3),.02,dep)*(.35+.65*ns(p*vec2(5.,9.)+T*.6)); c=mix(c,mix(fogC,vec3(1.),.35)*(.7+.3*day),clamp(edge*.55+foam,0.,.7)); o=vec4(air(c,w),smoothstep(.0,.07,dep)); }`;
 /** what grows, and the stones: one shape set out many times */
-export const PLANT_V = HEAD + AIR + `layout(location=0) in vec3 P; layout(location=1) in vec3 Nn; layout(location=2) in vec2 U; layout(location=3) in vec4 I; layout(location=4) in vec4 At; layout(location=5) in vec4 Q; uniform mat4 PV; uniform float flat0; out vec3 w; out vec3 n; out vec2 uv; flat out vec4 inf; out vec4 q; out vec2 ground; out float fy;
+export const PLANT_V = HEAD + AIR + `layout(location=0) in vec3 P; layout(location=1) in vec3 Nn; layout(location=2) in vec2 U; layout(location=3) in vec4 I; layout(location=4) in vec4 At; layout(location=5) in vec4 Q; uniform mat4 PV; uniform float flat0; uniform float limber; out vec3 w; out vec3 n; out vec2 uv; flat out vec4 inf; out vec4 q; out vec2 ground; out float fy;
 void main(){ float c=cos(Q.x), s=sin(Q.x), S=At.w; vec3 p=P; if(I.x>2.5&&I.x<4.5){ p*=vec3(1.+.45*Q.y,1.-.30*Q.w,1.-.25*Q.y); } vec3 o=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)*S; n=vec3(Nn.x*c-Nn.z*s,Nn.y,Nn.x*s+Nn.z*c); vec2 b=At.xz; float g=gust(b+o.xz), y=max(P.y,0.);
   // the wind: the whole of it leans, a tree a little and late, grass all the way; each leaf shivers
-  float bend=(S>3.?.05:.42)*g*y*y*S*(I.x>2.5?0.:1.); if(under>.5&&I.x<2.5) bend=S*y*y*(.16+.26*sin(T*.75+b.x*.35+b.y*.2)+.07*sin(T*1.9+b.x+y*4.)); o.xz+=wind.xy*bend; o.y-=bend*bend/max(S,.2)*.5; float fl=I.z*g*(S>3.?.10:.05)*(S>3.?1.:S*2.); o+=vec3(sin(T*3.1+Q.y*9.+P.x*17.),.6*sin(T*3.9+P.z*21.+Q.y*5.),cos(T*2.7+P.y*13.+Q.w*7.))*fl;
+  float bend=(S>3.?.05+limber:.42)*g*y*y*S*(I.x>2.5?0.:1.); if(under>.5&&I.x<2.5) bend=S*y*y*(.16+.26*sin(T*.75+b.x*.35+b.y*.2)+.07*sin(T*1.9+b.x+y*4.)); o.xz+=wind.xy*bend; o.y-=bend*bend/max(S,.2)*.5; float fl=I.z*g*(S>3.?.10:.05)*(S>3.?1.:S*2.); o+=vec3(sin(T*3.1+Q.y*9.+P.x*17.),.6*sin(T*3.9+P.z*21.+Q.y*5.),cos(T*2.7+P.y*13.+Q.w*7.))*fl;
   // (no two trunks stand alike: each leans a little its own way)
   if(S>3.&&I.x<1.5) o.xz+=vec2(sin(Q.x*7.),cos(Q.x*5.))*S*y*(.03+.11*Q.w*Q.w);
   // (what stands where somebody walks is pressed aside and down)

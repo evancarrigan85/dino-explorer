@@ -37,14 +37,14 @@ const far = (() => { const L: [number, number, number, number][] = []; for (let 
 const low = (() => { const L: [number, number, number, number][] = [], ring = (X: number, Z: number, a: number, b: number, n: number, s: number) => { for (let i = 0; i < n; i++) { const c = Math.floor(rnd(i, s, 9) * 5), q = (c + 0.55 * (rnd(i, s, 1) - 0.5)) * 1.2566 + s, r = 1 + 0.45 * rnd(i, s, 2) ** 1.5, x = X + Math.cos(q) * a * r, z = Z + Math.sin(q) * b * r; if (high(x, z) > -0.12 && rnd(c, s, 8) > 0.25) L.push([x, z, 0.22 + 0.5 * rnd(i, s, 3) ** 1.6, rnd(i, s, 4) * 6.28]); } };
   POOLS.forEach(([X, Z, r], i) => ring(X, Z, r * 1.25, r * 1.05, 70, i + 1)); RISES.forEach(([X, Z, , l, w], i) => { ring(X - l * 0.5, Z, l * 0.95, w * 0.8, i < 5 ? 120 : 60, i + 11); }); return L; })();
 
-const air: Country['air'] = { sky: ['#5f86a0', '#dfe6e0'], fog: '#c9d5d4', glow: '#ffe9c0', sun: sun(0.95, 0.16), light: [1.7, 1.5, 1.2], shade: [0.42, 0.50, 0.60], thick: 0.002, low: 0.20, far: 0.0011, sat: 1.02, deep: 1.1, wet: 0.6, rain: 0, dust: 0, bloom: 0.55 };
-export const land: Country = { rock: ['#5a5648', '#8f8873'], soil: ['#58564a', '#b3a78c'], green: '#5d6f4a', cover: 0, packs: { soil: 'sand', green: 'litter' }, hill: 0, peak: 0, step: 0, rough: 0, river: -1.08, lake: true, own: true, water: '#2f5a55', moss: 0, bark: '#4b4338', wood: 0, wind: 0.8, side: 0, bed, wide: 7,
+const air: Country['air'] = { sky: ['#5f86a0', '#dfe6e0'], fog: '#c9d5d4', glow: '#ffe9c0', sun: sun(0.3, 1.2), light: [1.7, 1.5, 1.2], shade: [0.42, 0.50, 0.60], thick: 0.002, low: 0.20, far: 0.0011, sat: 1.02, deep: 1.1, wet: 0.6, rain: 0, dust: 0, bloom: 0.55 };
+export const land: Country = { rock: ['#5a5648', '#8f8873'], soil: ['#58564a', '#b3a78c'], green: '#5d6f4a', cover: 0, packs: { soil: 'sand', green: 'litter' }, hill: 0, peak: 0, step: 0, rough: 0, river: -1.08, lake: true, own: true, limber: 0.075, water: '#2f5a55', moss: 0, bark: '#4b4338', wood: 0, wind: 0.8, side: 0, bed, wide: 7,
   open: [[0, 0, 9]], shape: high,
   plants: [
     { kind: 'swept', per: 0, from: 0, to: 0, h: [11, 13], col: '#1c302b', alt: '#40503a', spots: [[TREE[0], TREE[1], 12.5, 0]] },
     { kind: 'comb', per: 0, from: 0, to: 0, h: [5, 11], col: '#22382f', alt: '#43533c', spots: near },
     { kind: 'comb', per: 0, from: 0, to: 0, h: [5, 14], col: '#2b453f', alt: '#42564a', spots: far },
-    { kind: 'fern', per: 0, from: 0, to: 0, h: [0.2, 0.75], col: '#48624a', alt: '#6c7848', spots: low },
+    { kind: 'fern', per: 0, from: 0, to: 0, h: [0.2, 0.75], col: '#33503f', alt: '#56693d', spots: low },
     { kind: 'legbone', per: 0, from: 0, to: 0, h: [0.3, 0.4], col: '#7a5a3a', spots: [[11, 7.4, 0.34, 0.5]] }],
   air };
 

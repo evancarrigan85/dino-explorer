@@ -22,7 +22,9 @@ export interface Country { rock: [string, string]; soil: [string, string]; green
   /** where nothing at all grows, [x, z, how far round, how pale]: a way the herds have worn (0: trodden earth; a string of them, each near the last, makes a path), a bar of sand (1). Twelve at most */
   bare?: [number, number, number, number][];
   /** the place paints its own ground, as a solid layer over all of it (engine/stage.ts, Layer): the common one is then left out */
-  own?: boolean }   // (wood: how much of the hills is forest, seen from afar; side: how high the land climbs beside the path, now here, now there; wash: dry stream beds cross it; ledge: flat rock lies in low steps by the path; under: the floor of a sea, and the light comes down through the water)
+  own?: boolean;
+  /** how much further its tall trees give to the wind than trees commonly do (0; 0.1 is a great deal) */
+  limber?: number }   // (wood: how much of the hills is forest, seen from afar; side: how high the land climbs beside the path, now here, now there; wash: dry stream beds cross it; ledge: flat rock lies in low steps by the path; under: the floor of a sea, and the light comes down through the water)
 export const sun = (az: number, up: number): V3 => { const c = Math.cos(up); return [Math.sin(az) * c, Math.sin(up), -Math.cos(az) * c]; };   // (az: 0 behind the hills, right is +)
 /** the lands the families have (content/families, `land`). What grows there is of their time: no grass before the age of mammals */
 export const COUNTRIES: Record<string, Country> = {
