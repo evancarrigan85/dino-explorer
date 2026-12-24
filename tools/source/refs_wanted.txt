@@ -1331,7 +1331,7 @@ heinrich2001b | Heinrich | 2001 | New records of Staffia aenigmatica (Mammalia, 
 heinrich2011 | Heinrich | 2011 | A blast from the past: the lost world of dinosaurs at Tendaguru, East Africa | n:tendaguru
 lemierre2026 | Lemierre | 2026 | The oldest Jurassic anurans from continental Africa (Tendaguru Hill, Tanzania) | n:tendaguru
 winkler2025 | Winkler | 2025 | Dental microwear texture analysis reveals behavioural, ecological and habitat signals in Late Jurassic sauropod dinosaur faunas | n:tendaguru
-schwarzwings2014 | Schwarz-Wings | 2014 | A morphometric approach to the specific separation of the humeri and femora of Dicraeosaurus from the Late Jurassic of Tendaguru, Tanzania | n:tendaguru
+schwarzwings2012 | Schwarz-Wings | 2012 | A morphometric approach to the specific separation of the humeri and femora of Dicraeosaurus from the Late Jurassic of Tendaguru, Tanzania | n:tendaguru
 mallison2010 | Mallison | 2010 | CAD assessment of the posture and range of motion of Kentrosaurus aethiopicus Hennig 1915 | n:tendaguru
 mallison2014 | Mallison | 2014 | Osteoderm distribution has low impact on the centre of mass of stegosaurs | n:tendaguru
 redelstorff2013 | Redelstorff | 2013 | Bone Histology of the Stegosaur Kentrosaurus aethiopicus (Ornithischia: Thyreophora) from the Upper Jurassic of Tanzania | n:tendaguru
@@ -1356,3 +1356,9 @@ schwarz2023 | Schwarz | 2023 | Description of contents of unopened bamboo corset
 heumann2024 | Heumann | 2024 | Taking nature: Collecting and the exercise of colonial power | n:tendaguru
 vennen2022 | Vennen | 2022 | La charge des images : les représentations des porteurs de l’expédition coloniale au Tendaguru (1909-1913) et leur circulation | n:tendaguru
 akhlaq2026 | Akhlaq | 2026 | Making the Labour Visible Behind the Tendaguru Dinosaur Collection Through Wikidata | n:tendaguru
+costa2009 | Costa | 2009 | On two pterosaur humeri from the Tendaguru beds (Upper Jurassic, Tanzania) | n:tendaguru
+rauhut2005b | Rauhut | 2005 | Post-cranial remains of 'coelurosaurs' (Dinosauria, Theropoda) from the Late Jurassic of Tanzania | n:tendaguru | 10.1017/s0016756804000330
+sander2000 | Sander | 2000 | Longbone histology of the Tendaguru sauropods: implications for growth and biology | n:tendaguru
+schudack2002 | Schudack | 2002 | Ostracods from the Middle Dinosaur Member of the Tendaguru Formation (Upper Jurassic of Tanzania) | n:tendaguru
+bohm2026 | Bohm | 2026 | Worlds That Were: The Tendaguru Dinosaurs and the Imperial Past in (Post)Colonial Germany | n:tendaguru
+tamborini2017 | Tamborini | 2017 | Disruptions and changing habits: The case of the Tendaguru expedition | n:tendaguru

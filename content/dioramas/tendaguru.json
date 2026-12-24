@@ -1,0 +1,606 @@
+{
+ "id": "tendaguru",
+ "site": "tendaguru",
+ "name": "The shore where the wind turns round",
+ "where": "Tendaguru, Tanzania",
+ "when": "about 150 million years ago",
+ "t": 150,
+ "about": "A real country with a camera in it (land: country); who does what, and when, is in docs/research/elements/tendaguru.md. The other fields are explained in kemkem.json: metres, x east and y north, from the middle of the crossing. In `acts` the air is given from 0 to 1, as elsewhere, with four more for this scene, which wind leads: wind_from (the side it blows from), tide (how full the channel is; the outline in `ground` is the channel at its fullest), sand (blowing off the sandbank) and storm (the far cloud over the sea, never here). In `ground`, `at` is where a thing stands, `far_m` and `bearing_deg` where it lies beyond the picture, `landmark` the one shape to remember and `secret` the small thing found only by someone who stops.",
+ "caption": "A sketch drawn in code from what was found in one layer of these rocks. The animals are real. The day is imagined.",
+ "land": "country",
+ "world_m": {
+  "w": 480,
+  "h": 480
+ },
+ "open": {
+  "x": -4,
+  "y": 2,
+  "across_m": 60,
+  "wide_m": 28
+ },
+ "turn_deg": 0,
+ "light": {
+  "from": "light",
+  "sun_from": "east",
+  "shadow": 0.75
+ },
+ "never": [
+  "grass",
+  "flower",
+  "bird",
+  "palm",
+  "fish",
+  "volcano",
+  "tsunami",
+  "Janenschia",
+  "Tornieria"
+ ],
+ "behaviour": {
+  "from": "the-moment",
+  "together": "together-here",
+  "rules": [
+   "a gust crosses the picture from one side to the other: water, then ferns, then animals, then the tree, never all at once",
+   "heads turn into a new wind, because it brings smells; the smallest turn last",
+   "the herd stops at a full channel and waits; nobody is swept away",
+   "young ones keep on the side away from the wind, close to a grown one",
+   "the big meat-eater walks past on the far side; nobody is caught",
+   "the bigger the animal, the slower it moves and the later it notices",
+   "when the wind drops, everyone goes back to what it was doing"
+  ]
+ },
+ "card": {
+  "x": -4,
+  "y": 4,
+  "wide_m": 44
+ },
+ "acts_s": 220,
+ "acts": [
+  {
+   "at": 0,
+   "say": "Dawn. Cool air slides off the land, and out to sea.",
+   "from": "land-breeze",
+   "sun": 0.15,
+   "mist": 0.4,
+   "wind": 0.25,
+   "wind_from": "west",
+   "tide": 0.3,
+   "cloud": 0.05,
+   "sand": 0,
+   "storm": 0
+  },
+  {
+   "at": 26,
+   "say": "Low water. The giants walk down from the forest.",
+   "from": "giants-come",
+   "sun": 0.45,
+   "mist": 0.1,
+   "wind": 0.1,
+   "wind_from": "west",
+   "tide": 0.05,
+   "cloud": 0.05,
+   "sand": 0,
+   "storm": 0
+  },
+  {
+   "at": 54,
+   "say": "The wind stops. The mud shines, and it grows hot.",
+   "from": "dry-season",
+   "sun": 0.85,
+   "mist": 0,
+   "wind": 0,
+   "wind_from": "west",
+   "tide": 0.1,
+   "cloud": 0.1,
+   "sand": 0,
+   "storm": 0
+  },
+  {
+   "at": 80,
+   "say": "Now it turns round. Cool air comes in from the sea.",
+   "from": "sea-breeze",
+   "sun": 0.9,
+   "mist": 0,
+   "wind": 0.55,
+   "wind_from": "east",
+   "tide": 0.35,
+   "cloud": 0.2,
+   "sand": 0.4,
+   "storm": 0.1
+  },
+  {
+   "at": 108,
+   "say": "The pterosaurs open their wings. The wind does the rest.",
+   "from": "lift",
+   "sun": 0.75,
+   "mist": 0,
+   "wind": 0.7,
+   "wind_from": "east",
+   "tide": 0.7,
+   "cloud": 0.3,
+   "sand": 0.6,
+   "storm": 0.3
+  },
+  {
+   "at": 134,
+   "say": "The wind pushes the tide up the channel. The herd stops to wait.",
+   "from": "wind-tide",
+   "sun": 0.55,
+   "mist": 0,
+   "wind": 0.95,
+   "wind_from": "east",
+   "tide": 1,
+   "cloud": 0.45,
+   "sand": 0.9,
+   "storm": 0.6
+  },
+  {
+   "at": 166,
+   "say": "A storm passes, far out at sea. Here the water begins to fall.",
+   "from": "far-storm",
+   "sun": 0.3,
+   "mist": 0,
+   "wind": 0.5,
+   "wind_from": "east",
+   "tide": 0.6,
+   "cloud": 0.4,
+   "sand": 0.3,
+   "storm": 1
+  },
+  {
+   "at": 194,
+   "say": "Evening. The wind drops, and the herd walks across.",
+   "from": "waiting",
+   "sun": 0.1,
+   "mist": 0.1,
+   "wind": 0.05,
+   "wind_from": "east",
+   "tide": 0.2,
+   "cloud": 0.15,
+   "sand": 0,
+   "storm": 0.3
+  }
+ ],
+ "ground": [
+  {
+   "id": "forest",
+   "from": "forest",
+   "says": "A forest of conifers, a long way off. The giants eat there.",
+   "look": "a dark uneven line along the whole west; the tops move together when a gust reaches them; the height is a guess",
+   "tall_m": 25,
+   "far_m": 1500,
+   "bearing_deg": 275
+  },
+  {
+   "id": "outliers",
+   "from": "forest",
+   "says": "A few conifers that grew nearer the sea than the others.",
+   "look": "dark, thin, in ones, threes and fives on the dry rises, all leaning a little west; the height is a guess",
+   "tall_m": 12,
+   "crown_m": 4,
+   "scatter": {
+    "gap_m": 26,
+    "keep": 0.3,
+    "shore_m": [
+     45,
+     900
+    ],
+    "clear": [
+     [
+      0,
+      0,
+      60
+     ]
+    ]
+   }
+  },
+  {
+   "id": "leaning-tree",
+   "from": "leaning-tree",
+   "says": "One old conifer. The wind from the sea has bent it all its life.",
+   "look": "on a sandy rise about a metre and a half high; trunk leaning west, every branch swept the same way, bare on the sea side",
+   "landmark": true,
+   "at": [
+    [
+     -16,
+     -15
+    ]
+   ],
+   "tall_m": 11,
+   "crown_m": 7
+  },
+  {
+   "id": "lagoon",
+   "from": "lagoon",
+   "says": "A quiet lagoon. A sandbank keeps the big waves out.",
+   "look": "flat green-blue water, and past it a thin white line where the open sea breaks",
+   "far_m": 150,
+   "bearing_deg": 90
+  },
+  {
+   "id": "sandbank",
+   "from": "sandbank",
+   "says": "A long bank of pale sand, with the open sea behind it.",
+   "look": "low and bare, no higher than two metres; sand smokes off its top in a gust",
+   "outline": [
+    [
+     148,
+     -190
+    ],
+    [
+     166,
+     -60
+    ],
+    [
+     170,
+     60
+    ],
+    [
+     158,
+     190
+    ],
+    [
+     144,
+     190
+    ],
+    [
+     154,
+     60
+    ],
+    [
+     150,
+     -60
+    ],
+    [
+     134,
+     -190
+    ]
+   ],
+   "tall_m": 2
+  },
+  {
+   "id": "channel",
+   "from": "flats",
+   "says": "A channel. The tide runs up it, and down it again.",
+   "look": "ankle deep and full of ripples when the water is low, brim full when the wind is behind the tide; steep, slippery banks about a metre high; the size is a guess",
+   "outline": [
+    [
+     -170,
+     22
+    ],
+    [
+     -120,
+     14
+    ],
+    [
+     -80,
+     2
+    ],
+    [
+     -45,
+     -3
+    ],
+    [
+     -20,
+     -6
+    ],
+    [
+     0,
+     -6
+    ],
+    [
+     20,
+     -5.5
+    ],
+    [
+     40,
+     -9
+    ],
+    [
+     58,
+     -20
+    ],
+    [
+     70,
+     -60
+    ],
+    [
+     78,
+     -130
+    ],
+    [
+     90,
+     -236
+    ],
+    [
+     236,
+     -236
+    ],
+    [
+     236,
+     236
+    ],
+    [
+     100,
+     236
+    ],
+    [
+     76,
+     90
+    ],
+    [
+     64,
+     34
+    ],
+    [
+     46,
+     12
+    ],
+    [
+     22,
+     6
+    ],
+    [
+     0,
+     5.5
+    ],
+    [
+     -20,
+     6
+    ],
+    [
+     -45,
+     8
+    ],
+    [
+     -80,
+     13
+    ],
+    [
+     -120,
+     24
+    ],
+    [
+     -168,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "flats",
+   "from": "flats",
+   "says": "Flats of mud and sand. The sea covers them, then lets them go.",
+   "look": "almost level, wet and shining low down, dry and cracked higher up, rippled everywhere the water has been"
+  },
+  {
+   "id": "pools",
+   "from": "pools",
+   "says": "Pools of water, half salt and half fresh.",
+   "look": "round and shallow, with a rim of cracked mud and a green fuzz of stoneworts below",
+   "at": [
+    [
+     27,
+     -17
+    ],
+    [
+     -31,
+     18
+    ],
+    [
+     14,
+     24
+    ]
+   ],
+   "crown_m": 6
+  },
+  {
+   "id": "low-plants",
+   "from": "low-plants",
+   "says": "Ferns and other low plants. They grow where the ground stays damp.",
+   "look": "small clumps of three and five round the pools and along the foot of the rise; bare mud everywhere else",
+   "tall_m": 0.7,
+   "crown_m": 0.9,
+   "scatter": {
+    "gap_m": 2.6,
+    "keep": 0.18,
+    "shore_m": [
+     3,
+     34
+    ],
+    "clear": [
+     [
+      2,
+      -10,
+      5
+     ],
+     [
+      6,
+      14,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "print-pool",
+   "from": "print-pool",
+   "says": "A giant’s old footprint, full of fresh water. It is the calmest place here.",
+   "look": "a round hollow almost a metre across with a squeezed-up rim; its water stays smooth when everything else is ruffled",
+   "secret": true,
+   "at": [
+    [
+     -5,
+     -10
+    ]
+   ],
+   "crown_m": 1
+  },
+  {
+   "id": "bones",
+   "from": "sunk-in",
+   "says": "The top of a big leg bone. It is still standing up in the mud.",
+   "look": "brown, worn smooth, a hand’s height out of the south bank; no flesh, no skull",
+   "at": [
+    [
+     11,
+     -7.4
+    ]
+   ]
+  },
+  {
+   "id": "sky",
+   "from": "the-sky",
+   "says": "A great deal of sky.",
+   "look": "a clear pale dome; far cloud only over the sea, tall and white, with silent light inside it"
+  }
+ ],
+ "cast": [
+  {
+   "name": "Giraffatitan",
+   "len_m": 23,
+   "zone": "bank",
+   "home": [
+    -34,
+    24
+   ],
+   "says": "Its shoulders were higher than its hips, so its neck went up like a crane. The skeleton in Berlin is about 13 metres tall.",
+   "from": "giraffatitan",
+   "n": 3,
+   "young": 1
+  },
+  {
+   "name": "Dicraeosaurus",
+   "len_m": 13,
+   "zone": "bank",
+   "home": [
+    -30,
+    -20
+   ],
+   "says": "A long-neck with a short neck. A double row of spines ran down its neck and back, like a line of forks.",
+   "from": "dicraeosaurus",
+   "n": 3
+  },
+  {
+   "name": "Kentrosaurus",
+   "len_m": 4.5,
+   "zone": "bank",
+   "home": [
+    24,
+    -15
+   ],
+   "says": "Small plates in front, and long spikes behind. It could probably rear up on its back legs.",
+   "from": "kentrosaurus",
+   "n": 4,
+   "young": 2
+  },
+  {
+   "name": "Dysalotosaurus",
+   "len_m": 4,
+   "zone": "bank",
+   "home": [
+    4,
+    15
+   ],
+   "says": "The name means a lizard that is hard to catch. It ran on two legs, and its bones lie here in herds.",
+   "from": "dysalotosaurus",
+   "n": 14,
+   "young": 5
+  },
+  {
+   "name": "Elaphrosaurus",
+   "len_m": 6,
+   "zone": "bank",
+   "home": [
+    36,
+    16
+   ],
+   "says": "Long legs, tiny arms, and a head that nobody has ever found. So its face here is a guess.",
+   "from": "elaphrosaurus",
+   "n": 1
+  },
+  {
+   "name": "A big meat-eater",
+   "len_m": 8,
+   "zone": "bank",
+   "home": [
+    -70,
+    52
+   ],
+   "says": "We know it from teeth and a few bones. Its shape is borrowed from its relatives.",
+   "from": "big-hunter",
+   "n": 1
+  },
+  {
+   "name": "Tendaguripterus",
+   "len_m": 1,
+   "len_is": "wingspan",
+   "zone": "air",
+   "home": [
+    14,
+    4
+   ],
+   "says": "A pterosaur, which is a flying reptile and not a dinosaur. Only a piece of its jaw is known.",
+   "from": "pterosaurs",
+   "n": 5
+  },
+  {
+   "name": "A small crocodile relative",
+   "len_m": 0.6,
+   "zone": "edge",
+   "home": [
+    8,
+    -5.4
+   ],
+   "says": "No longer than your arm. Animals like this were common here.",
+   "from": "crocodile",
+   "n": 2
+  },
+  {
+   "name": "Frogs",
+   "len_m": 0.03,
+   "zone": "edge",
+   "home": [
+    -5,
+    -10
+   ],
+   "says": "Five tiny bones tell us they were here. They are the oldest frogs known from Africa.",
+   "from": "frogs",
+   "n": 4
+  },
+  {
+   "name": "Staffia",
+   "len_m": 0.12,
+   "zone": "bank",
+   "home": [
+    -14,
+    -13
+   ],
+   "says": "Furry, and as small as a mouse. It is known only from a few teeth.",
+   "from": "staffia",
+   "n": 2
+  },
+  {
+   "name": "A small lizard",
+   "len_m": 0.2,
+   "zone": "bank",
+   "home": [
+    -12,
+    -16
+   ],
+   "says": "Only one piece of its jaw was found. Its relatives were covered in small bony scales, like roof tiles.",
+   "from": "lizard",
+   "n": 2
+  },
+  {
+   "name": "Clams and sea snails",
+   "len_m": 0.04,
+   "zone": "edge",
+   "home": [
+    18,
+    -5
+   ],
+   "says": "They shut tight when the water leaves, and open when it comes back.",
+   "from": "shells",
+   "n": 9
+  }
+ ]
+}

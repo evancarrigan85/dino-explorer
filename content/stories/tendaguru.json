@@ -1,0 +1,291 @@
+{
+ "site": "tendaguru",
+ "about": "Tendaguru as one complete thought; the fields are explained in kemkem.json. `short` is the name on the front door.",
+ "from": 152,
+ "to": 149,
+ "short": "Tendaguru",
+ "lead": [
+  {
+   "name": "Giraffatitan",
+   "did": "Ate from the tops of trees",
+   "status": "inferred",
+   "refs": [
+    "taylor2009b",
+    "hummel2008",
+    "winkler2025"
+   ],
+   "why": "Its front legs were long and its neck rose from high shoulders. The teeth of its group from Tanzania are badly scratched. Sand on the leaves may have done that, perhaps blown there by the wind."
+  },
+  {
+   "name": "Dysalotosaurus",
+   "did": "Crossed the channels in herds",
+   "status": "inferred",
+   "refs": [
+    "hubner2021"
+   ],
+   "why": "More than a hundred lay together, in four thin layers. The newest study says whole herds were caught when the tide rose fast with the wind behind it."
+  },
+  {
+   "name": "Kentrosaurus",
+   "did": "Wore plates in front and spikes behind",
+   "status": "documented",
+   "refs": [
+    "heinrich1999",
+    "mallison2014"
+   ],
+   "why": "Many of its bones were found close together, from big and small animals. What the spikes were for is still argued about."
+  },
+  {
+   "name": "Elaphrosaurus",
+   "did": "Kept its dinner a secret",
+   "status": "inferred",
+   "refs": [
+    "rauhut2016",
+    "wang2017"
+   ],
+   "why": "Its head has never been found. A cousin in China had teeth when it was young and none when it was grown. So Elaphrosaurus may have eaten plants, small animals, or both."
+  },
+  {
+   "name": "Frogs",
+   "did": "Are the oldest frogs known from Africa",
+   "status": "documented",
+   "refs": [
+    "lemierre2026"
+   ],
+   "why": "Five tiny bones were described in 2026, more than a hundred years after the rock around them was dug up."
+  }
+ ],
+ "web": {
+  "title": "The Tendaguru shore",
+  "where": "Tanzania, about 150 million years ago",
+  "note": "No meal has been found in this layer. Every link is worked out from teeth, size, place, or living relatives.",
+  "refs": [
+   "hummel2008",
+   "taylor2009b",
+   "hubner2021",
+   "wang2017",
+   "lemierre2026",
+   "heinrich2001b",
+   "unwin1999",
+   "souza2023",
+   "broschinski1999"
+  ],
+  "nodes": {
+   "con": [
+    "Leaves of conifers and ginkgoes",
+    "🌲",
+    0
+   ],
+   "low": [
+    "Ferns and other low plants",
+    "🌿",
+    0
+   ],
+   "mud": [
+    "Tiny green life on the mud",
+    "🟢",
+    0
+   ],
+   "bug": [
+    "Insects and other small crawling animals",
+    "🪲",
+    1
+   ],
+   "cla": [
+    "Clams and sea snails",
+    "🐚",
+    1,
+    "Clams and sea snails"
+   ],
+   "gir": [
+    "Giraffatitan",
+    "🦕",
+    1
+   ],
+   "dic": [
+    "Dicraeosaurus",
+    "🦕",
+    1
+   ],
+   "ken": [
+    "Kentrosaurus",
+    "🦕",
+    1
+   ],
+   "dys": [
+    "Dysalotosaurus",
+    "🦕",
+    1,
+    "Dysalotosaurus"
+   ],
+   "fro": [
+    "Frogs",
+    "🐸",
+    2,
+    "Frogs"
+   ],
+   "liz": [
+    "A small lizard",
+    "🦎",
+    2,
+    "A small lizard"
+   ],
+   "sta": [
+    "Staffia, a small furry animal",
+    "🐭",
+    2,
+    "Staffia"
+   ],
+   "ten": [
+    "Tendaguripterus, a pterosaur",
+    "🪽",
+    2,
+    "Tendaguripterus"
+   ],
+   "ela": [
+    "Elaphrosaurus",
+    "🦖",
+    2
+   ],
+   "cro": [
+    "A small crocodile relative",
+    "🐊",
+    3,
+    "A small crocodile relative"
+   ],
+   "big": [
+    "A big meat-eater",
+    "🦖",
+    3,
+    "A big meat-eater"
+   ]
+  },
+  "links": [
+   [
+    "con",
+    "gir",
+    "likely",
+    "Worked out from its great height, and from how much goodness conifer and ginkgo leaves hold."
+   ],
+   [
+    "low",
+    "dic",
+    "likely",
+    "Worked out from its short neck, which kept its mouth lower than Giraffatitan’s."
+   ],
+   [
+    "low",
+    "ken",
+    "likely",
+    "Worked out from its small, low head."
+   ],
+   [
+    "low",
+    "dys",
+    "likely",
+    "Worked out from its size and its teeth, which were made for plants."
+   ],
+   [
+    "low",
+    "ela",
+    "likely",
+    "Its cousin in China may have eaten plants when it was grown. Nobody has found the teeth of Elaphrosaurus."
+   ],
+   [
+    "low",
+    "bug",
+    "likely",
+    "Worked out from living insects. None have been found in this layer, but frogs and lizards need something small to eat."
+   ],
+   [
+    "mud",
+    "cla",
+    "likely",
+    "Worked out from living shellfish, which strain or scrape tiny green food."
+   ],
+   [
+    "bug",
+    "fro",
+    "likely",
+    "Worked out from living frogs."
+   ],
+   [
+    "bug",
+    "liz",
+    "likely",
+    "Worked out from its size, and from living lizards."
+   ],
+   [
+    "bug",
+    "sta",
+    "likely",
+    "Worked out from its size. Its odd, bumpy teeth may have ground up seeds and leaves as well."
+   ],
+   [
+    "bug",
+    "ela",
+    "likely",
+    "It was light and quick, with a long neck. Small animals may have been part of its food."
+   ],
+   [
+    "cla",
+    "ten",
+    "likely",
+    "Worked out from its home by the shore. It is a guess, and it may have eaten fish instead."
+   ],
+   [
+    "cla",
+    "cro",
+    "likely",
+    "Worked out from its relatives, some of which had blunt back teeth for cracking shells."
+   ],
+   [
+    "fro",
+    "cro",
+    "likely",
+    "Both were found in the same rock, and a frog was the right size."
+   ],
+   [
+    "dys",
+    "big",
+    "likely",
+    "Worked out from size. Teeth of big meat-eaters lay in the same rock as the herds."
+   ],
+   [
+    "ken",
+    "big",
+    "likely",
+    "Worked out from size. The spikes would have made it a hard meal."
+   ]
+  ],
+  "unknown": "Nobody knows who ate a grown Giraffatitan. Perhaps nobody did until it died. Fish lived near here too, but we could not find out which ones belong in this layer, so none are shown."
+ },
+ "say": "On this shore the wind probably turned round each day, and blew in from the sea. Now and then it may have pushed a high tide higher, so the channels filled fast. Herds and giants came here. Some never left. The mud kept their bones for 150 million years, until people from this land dug them out.",
+ "rests": [
+  "sea-breeze",
+  "wind-tide",
+  "dysalotosaurus",
+  "giraffatitan",
+  "sunk-in",
+  "diggers"
+ ],
+ "tie": {
+  "say": "Next time you see a museum skeleton, ask who dug it up. Then ask who carried it.",
+  "how": "Boheti bin Amrani was the chief overseer here. In 1909 he began to uncover the great skeleton of Giraffatitan. Issa bin Salim, Salim Tombali and Mohammadi Keranje led other digs. Germany ruled this land by force, and the pay was small. People carried the bones to the sea on foot, a four-day walk. The bones are still in Berlin.",
+  "status": "documented",
+  "refs": [
+   "stoecker2024",
+   "schwarz2023",
+   "hubner2021",
+   "heumann2024"
+  ]
+ },
+ "heads": {
+  "land": "On the flats",
+  "water": "By the channel"
+ },
+ "ground": {
+  "from": "then",
+  "say": "Back then this ground was the edge of a warm sea, and the tide ran in and out across it."
+ }
+}

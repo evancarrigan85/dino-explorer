@@ -22626,5 +22626,424 @@
 ],
 "first": "",
 "title_expected": "On a pterosaur jaw from the Upper Jurassic of Tendaguru (Tanzania)"
+},
+"costa2009": {
+"doi": "10.1590/s0001-37652009000400017",
+"title": "On two pterosaur humeri from the Tendaguru beds (Upper Jurassic, Tanzania)",
+"journal": "Anais da Academia Brasileira de Ciências",
+"year": 2009,
+"authors": [
+"Costa",
+"Kellner"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "On two pterosaur humeri from the Tendaguru beds (Upper Jurassic, Tanzania)"
+},
+"rauhut2005b": {
+"doi": "10.1017/s0016756804000330",
+"title": "Post-cranial remains of ‘coelurosaurs’ (Dinosauria, Theropoda) from the Late Jurassic of Tanzania",
+"journal": "Geological Magazine",
+"year": 2005,
+"authors": [
+"RAUHUT"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Post-cranial remains of 'coelurosaurs' (Dinosauria, Theropoda) from the Late Jurassic of Tanzania"
+},
+"sander2000": {
+"doi": "10.1666/0094-8373(2000)026<0466:lhotts>2.0.co;2",
+"title": "Longbone histology of the Tendaguru sauropods: implications for growth and biology",
+"journal": "Paleobiology",
+"year": 2000,
+"authors": [
+"Sander"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Longbone histology of the Tendaguru sauropods: implications for growth and biology"
+},
+"schudack2002": {
+"doi": "10.1127/njgpm/2002/2002/321",
+"title": "Ostracods from the Middle Dinosaur Member of the Tendaguru Formation (Upper Jurassic of Tanzania)",
+"journal": "Neues Jahrbuch für Geologie und Paläontologie - Monatshefte",
+"year": 2002,
+"authors": [
+"Schudack",
+"Schudack"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Ostracods from the Middle Dinosaur Member of the Tendaguru Formation (Upper Jurassic of Tanzania)"
+},
+"bussert2004": {
+"doi": "10.1016/j.jafrearsci.2004.07.008",
+"title": "Storms and tsunamis: evidence of event sedimentation in the Late Jurassic Tendaguru Beds of southeastern Tanzania",
+"journal": "Journal of African Earth Sciences",
+"year": 2004,
+"authors": [
+"Bussert",
+"Aberhan"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Storms and tsunamis: evidence of event sedimentation in the Late Jurassic Tendaguru Beds of southeastern Tanzania"
+},
+"suss2006": {
+"doi": "10.1127/palb/275/2006/133",
+"title": "Conifer woods (fusain) from the Upper Jurassic of Tendaguru (Tanzania, East Africa)",
+"journal": "Palaeontographica Abteilung B",
+"year": 2006,
+"authors": [
+"Süss",
+"Schultka"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Conifer woods (fusain) from the Upper Jurassic of Tendaguru (Tanzania, East Africa)"
+},
+"heumann2024": {
+"doi": "10.1017/s0269889725100951",
+"title": "Taking nature: Collecting and the exercise of colonial power",
+"journal": "Science in Context",
+"year": 2024,
+"authors": [
+"Heumann"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Taking nature: Collecting and the exercise of colonial power"
+},
+"stoecker2024": {
+"doi": "10.1163/9789004691063_015",
+"title": "Taxonomies at Tendaguru: How the Berlin Dinosaurs Got Their Names",
+"journal": "Deconstructing Dinosaurs",
+"year": 2024,
+"authors": [
+"Stoecker",
+"Ohl"
+],
+"type": "book-chapter",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Taxonomies at Tendaguru: How the Berlin Dinosaurs Got Their Names"
+},
+"schwarz2023": {
+"doi": "10.26879/1231",
+"title": "Description of contents of unopened bamboo corsets and crates from Quarry Ig/WJ of the Tendaguru locality (Late Jurassic, Tanzania, East Africa) as revealed by medical CT data and the potential of this data under paleontological and historical aspects",
+"journal": "Palaeontologia Electronica",
+"year": 2023,
+"authors": [
+"Schwarz",
+"Fritsch",
+"Issever",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Description of contents of unopened bamboo corsets and crates from Quarry Ig/WJ of the Tendaguru locality (Late Jurassic, Tanzania, East Africa) as revealed by medical CT data and the potential of this data under paleontological and historical aspects"
+},
+"vennen2022": {
+"doi": "10.4000/perspective.27204",
+"title": "La charge des images: les représentations des porteurs de l’expédition coloniale au Tendaguru (1909-1913) et leur circulation",
+"journal": "Perspective",
+"year": 2022,
+"authors": [
+"Vennen"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "La charge des images : les représentations des porteurs de l’expédition coloniale au Tendaguru (1909-1913) et leur circulation"
+},
+"akhlaq2026": {
+"doi": "10.5334/johd.476",
+"title": "Making the Labour Visible Behind the Tendaguru Dinosaur Collection Through Wikidata",
+"journal": "Journal of Open Humanities Data",
+"year": 2026,
+"authors": [
+"Akhlaq",
+"Bates",
+"Depraetere"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Making the Labour Visible Behind the Tendaguru Dinosaur Collection Through Wikidata"
+},
+"hummel2008": {
+"doi": "10.1098/rspb.2007.1728",
+"title": "In vitro digestibility of fern and gymnosperm foliage: implications for sauropod feeding ecology and diet selection",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2008,
+"authors": [
+"Hummel",
+"Gee",
+"Südekum",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "In vitro digestibility of fern and gymnosperm foliage: implications for sauropod feeding ecology and diet selection"
+},
+"schudack1999": {
+"doi": "10.1002/mmng.1999.4860020115",
+"title": "Some charophytes from the middle dinosaur member of the Tendaguru formation (Upper Jurassic of Tanzania)",
+"journal": "Fossil Record",
+"year": 1999,
+"authors": [
+"Schudack"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Some charophytes from the middle dinosaur member of the Tendaguru formation (Upper Jurassic of Tanzania)"
+},
+"kahlert1999": {
+"doi": "10.1002/mmng.1999.4860020114",
+"title": "Die mesophytische Flora der Saurierlagerstätte am Tendaguru (Tansania) Erste Ergebnisse",
+"journal": "Fossil Record",
+"year": 1999,
+"authors": [
+"Kahlert",
+"Schultka",
+"Süß"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Die mesophytische Flora der Saurierlagerstätte am Tendaguru (Tansania) Erste Ergebnisse"
+},
+"lautenschlager2013": {
+"doi": "10.1111/jeb.12181",
+"title": "Ontogenetic trajectories in the ornithischian endocranium",
+"journal": "Journal of Evolutionary Biology",
+"year": 2013,
+"authors": [
+"Lautenschlager",
+"Hübner"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Ontogenetic trajectories in the ornithischian endocranium"
+},
+"broschinski1999": {
+"doi": "10.1002/mmng.1999.4860020111",
+"title": "Ein Lacertilier (Scincomorpha, Paramacellodidae) aus dem Oberen Jura von Tendaguru (Tansania)",
+"journal": "Fossil Record",
+"year": 1999,
+"authors": [
+"Broschinski"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Ein Lacertilier (Scincomorpha, Paramacellodidae) aus dem Oberen Jura von Tendaguru (Tansania)"
+},
+"souza2023": {
+"doi": "10.11606/1807-0205/2023.63.019",
+"title": "Abelisauroidea (Theropoda, Dinosauria) from Africa: a review of the fossil record",
+"journal": "Papéis Avulsos de Zoologia",
+"year": 2023,
+"authors": [
+"Souza-Júnior",
+"Candeiro",
+"Vidal",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Abelisauroidea (Theropoda, Dinosauria) from Africa: a review of the fossil record"
+},
+"miller2003": {
+"doi": "10.1029/2003rg000124",
+"title": "Sea breeze: Structure, forecasting, and impacts",
+"journal": "Reviews of Geophysics",
+"year": 2003,
+"authors": [
+"Miller",
+"Keim",
+"Talbot",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Sea breeze: Structure, forecasting, and impacts"
+},
+"palmer2011": {
+"doi": "10.1098/rspb.2010.2179",
+"title": "Flight in slow motion: aerodynamics of the pterosaur wing",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2011,
+"authors": [
+"Palmer"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Flight in slow motion: aerodynamics of the pterosaur wing"
+},
+"arratia2002": {
+"doi": "10.1002/mmng.20020050112",
+"title": "Selachians and actinopterygians from the Upper Jurassic of Tendaguru, Tanzania",
+"journal": "Fossil Record",
+"year": 2002,
+"authors": [
+"Arratia",
+"Kriwet",
+"Heinrich"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Selachians and actinopterygians from the Upper Jurassic of Tendaguru, Tanzania"
+},
+"schrank1999": {
+"doi": "10.5194/fr-2-171-1999",
+"title": "Palynology of the dinosaur beds of Tendaguru (Tanzania) — preliminary results",
+"journal": "Fossil Record",
+"year": 1999,
+"authors": [
+"Schrank"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Palynology of the dinosaur beds of Tendaguru (Tanzania) — preliminary results"
+},
+"remes2007": {
+"doi": "10.1111/j.1475-4983.2007.00652.x",
+"title": "A Second Gondwanan Diplodocid Dinosaur from the Upper Jurassic Tendaguru Beds of Tanzania, East Africa",
+"journal": "Palaeontology",
+"year": 2007,
+"authors": [
+"REMES"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "A second Gondwanan diplodocid dinosaur from the Upper Jurassic Tendaguru Beds of Tanzania, East Africa"
+},
+"mannion2019": {
+"doi": "10.1093/zoolinnean/zly068",
+"title": "Taxonomic affinities of the putative titanosaurs from the Late Jurassic Tendaguru Formation of Tanzania: phylogenetic and biogeographic implications for eusauropod dinosaur evolution",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2019,
+"authors": [
+"Mannion",
+"Upchurch",
+"Schwarz",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Taxonomic affinities of the putative titanosaurs from the Late Jurassic Tendaguru Formation of Tanzania: phylogenetic and biogeographic implications for eusauropod dinosaur evolution"
+},
+"schwarzwings2012": {
+"doi": "10.4202/app.2011.0095",
+"title": "A morphometric approach to the specific separation of the humeri and femora of Dicraeosaurus from the Late Jurassic of Tendaguru,Tanzania",
+"journal": "Acta Palaeontologica Polonica",
+"year": 2012,
+"authors": [
+"Schwarz-Wings",
+"Böhm"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "A morphometric approach to the specific separation of the humeri and femora of Dicraeosaurus from the Late Jurassic of Tendaguru, Tanzania"
+},
+"bohm2026": {
+"doi": "10.1017/s0008938926101447",
+"title": "Worlds That Were: The Tendaguru Dinosaurs and the Imperial Past in (Post)Colonial Germany",
+"journal": "Central European History",
+"year": 2026,
+"authors": [
+"Bohm"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Worlds That Were: The Tendaguru Dinosaurs and the Imperial Past in (Post)Colonial Germany"
+},
+"tamborini2017": {
+"doi": "10.1080/19369816.2017.1328872",
+"title": "Disruptions and changing habits: The case of the Tendaguru expedition",
+"journal": "Museum History Journal",
+"year": 2017,
+"authors": [
+"Tamborini",
+"Vennen"
+],
+"type": "journal-article",
+"targets": [
+"n:tendaguru"
+],
+"first": "",
+"title_expected": "Disruptions and changing habits: The case of the Tendaguru expedition"
 }
 }

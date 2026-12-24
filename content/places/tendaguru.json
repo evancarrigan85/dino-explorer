@@ -1,0 +1,212 @@
+{
+ "id": "tendaguru",
+ "name": "The Tendaguru shore",
+ "where": "Lindi, southern Tanzania",
+ "at": [
+  -9.7,
+  39.2
+ ],
+ "t": 150,
+ "from": 152,
+ "to": 149,
+ "when": "about 150 million years ago",
+ "blurb": "A flat, windy shore behind a sandbank. In the dry season the tallest dinosaurs came down from the forest to its pools, and herds crossed its channels when the tide was out.",
+ "setting": "Flats of mud and sand beside a quiet lagoon. Small channels fill and empty with the tide. A conifer forest stands far back from the water.",
+ "rock": "Thin layers of fine sand, silt and clay, with lumps of lime. This is one layer of six, called the Middle Dinosaur Member.",
+ "plants": "Conifers and ginkgoes inland. Ferns and other low plants in the damp places. Stoneworts in the pools.",
+ "know": "More than a hundred Dysalotosaurus lay together at one quarry, in four thin layers. The mud around them filled a channel that the tide ran in. The great Giraffatitan skeleton in Berlin comes mostly from this layer.",
+ "debate": "Were the flats nearly bare, or thick with low plants? Papers disagree. Did the herds drown, or die one by one in dry years? The newest study says they drowned, when a high tide with the wind behind it filled the channel.",
+ "cast": [
+  {
+   "name": "Giraffatitan",
+   "zone": "bank",
+   "lives_why": "Nearly all that were found were grown. How many walked together is a guess, and so is the young one.",
+   "len": 23,
+   "sz": {
+    "k": "about",
+    "a": 23
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "heinrich2011",
+    "text": "the skeleton in Berlin is about 23 metres long and 13 metres tall"
+   },
+   "note": "a very tall plant-eater, with front legs longer than its back legs",
+   "outline": "Giraffatitan"
+  },
+  {
+   "name": "Dicraeosaurus",
+   "zone": "bank",
+   "lives_why": "Two were found at one spot. Three together is a guess.",
+   "len": 13,
+   "sz": {
+    "k": "range",
+    "a": 12,
+    "b": 14
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read; other sources give about 12 to 14 metres"
+   },
+   "note": "a small long-neck, with a short neck and a forked ridge down its back",
+   "outline": "Dicraeosaurus"
+  },
+  {
+   "name": "Kentrosaurus",
+   "zone": "bank",
+   "lives_why": "Big and small ones were found together, so a family group is drawn. It may be wrong.",
+   "len": 4.5,
+   "sz": {
+    "k": "range",
+    "a": 4,
+    "b": 5
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read; other sources give about 4 to 5 metres"
+   },
+   "note": "a plated plant-eater with long spikes on its back and tail",
+   "outline": "Kentrosaurus"
+  },
+  {
+   "name": "Dysalotosaurus",
+   "zone": "bank",
+   "lives_why": "More than a hundred lay together at one quarry, old and half grown, so a herd is drawn.",
+   "len": 4,
+   "sz": {
+    "k": "about",
+    "a": 4
+   },
+   "basis": {
+    "k": "paper",
+    "ref": "stoecker2024",
+    "text": "the skeleton in Berlin is about 4 metres long and 90 centimetres high"
+   },
+   "note": "a quick plant-eater that ran on two legs",
+   "outline": "Dryosaurus"
+  },
+  {
+   "name": "Elaphrosaurus",
+   "zone": "bank",
+   "lives_why": "One good skeleton is known, so one is drawn.",
+   "len": 6,
+   "sz": {
+    "k": "about",
+    "a": 6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no length was found in a paper we could read; other sources give about 6 metres"
+   },
+   "note": "a light, long-legged dinosaur whose head has never been found",
+   "outline": "Elaphrosaurus"
+  },
+  {
+   "name": "A big meat-eater",
+   "zone": "bank",
+   "lives_why": "Nothing says whether it lived in a group, so one is drawn.",
+   "len": 8,
+   "sz": {
+    "k": "about",
+    "a": 8
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only teeth and a few bones are known; the length is a guess from big hunters of its time"
+   },
+   "note": "a large hunter, known only from teeth and a few bones"
+  },
+  {
+   "name": "Tendaguripterus",
+   "zone": "air",
+   "lives_why": "Several small pterosaur bones were found here. Five together is a guess.",
+   "len": 1,
+   "sz": {
+    "k": "about",
+    "a": 1,
+    "m": "wingspan"
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only a piece of jaw is named; popular sources guess about a metre from its relatives"
+   },
+   "note": "a small pterosaur, known from a piece of its jaw",
+   "outline": "Pterodactylus"
+  },
+  {
+   "name": "A small crocodile relative",
+   "zone": "edge",
+   "lives_why": "Two is a guess.",
+   "len": 0.6,
+   "sz": {
+    "k": "about",
+    "a": 0.6
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only teeth and small bones are known; it is drawn at the size of a relative from Europe"
+   },
+   "note": "a crocodile relative no longer than your arm"
+  },
+  {
+   "name": "Frogs",
+   "zone": "edge",
+   "lives_why": "Five bones were found, from at least two kinds. How many sat together is a guess.",
+   "len": 0.03,
+   "sz": {
+    "k": "about",
+    "a": 0.03
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only bones a few millimetres long are known; the size is a guess from small living frogs"
+   },
+   "note": "tiny frogs, the oldest known from Africa"
+  },
+  {
+   "name": "Staffia",
+   "zone": "bank",
+   "lives_why": "Two is a guess.",
+   "len": 0.12,
+   "sz": {
+    "k": "about",
+    "a": 0.12
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only teeth are known; the size is a guess from its cousins"
+   },
+   "note": "a small furry animal, a cousin of the first mammals"
+  },
+  {
+   "name": "A small lizard",
+   "zone": "bank",
+   "lives_why": "Two is a guess.",
+   "len": 0.2,
+   "sz": {
+    "k": "about",
+    "a": 0.2
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "only a piece of jaw is known; the size is a guess from living lizards"
+   },
+   "note": "a small lizard with bony scales"
+  },
+  {
+   "name": "Clams and sea snails",
+   "zone": "edge",
+   "lives_why": "They are common in the lower part of this layer.",
+   "len": 0.04,
+   "sz": {
+    "k": "about",
+    "a": 0.04
+   },
+   "basis": {
+    "k": "relatives",
+    "text": "no size was found in a paper we could read, so they are drawn at about the size of their living relatives"
+   },
+   "note": "shellfish of the tidal mud"
+  }
+ ]
+}
