@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#121722">
 <title>Before Us</title>
+<!-- the dark of the screen that is coming, before anything else has: never a white page -->
+<style>html{background:#121722}html.w-globe{background:#060a12}html.w-scene,html.w-stand,html.w-walk,html.w-family{background:#14110d}</style>
+<script>
+(function(){/*pieces*/
+var h=location.hash,m=h.match(/^#\/diorama\/([a-z0-9-]+)/),w=/^#?\/?$|^#\/globe3d/.test(h)?'globe':m?'scene':/^#\/family/.test(h)?'family':/^#\/events/.test(h)?'events':/^#\/at/.test(h)?'home':'',L=[],P=window.__pieces;
+if(P){if(m&&S[m[1]]){w=/\/stand\b/.test(h)?'stand':S[m[1]][0];L.push(S[m[1]][1])}L=L.concat(P[w]||[]);L.forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.href=f;document.head.appendChild(l)})}
+if(w==='globe'||w==='home'){var e=document.createElement('link');e.rel='preload';e.as='script';e.href='engine/worldmap.js';document.head.appendChild(e)}
+if(w)document.documentElement.className='w-'+w})();
+</script>
 </head>
 <body>
 <div id="root"></div>

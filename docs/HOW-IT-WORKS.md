@@ -975,7 +975,7 @@ builds, passes the checks and has been looked at.
   moment inside the story's ages, opens this card. The site's own list of animals (`data_sites.js`) feeds the card, the view from above, the
   painting's page and the place's food web; the story file only says who leads, what each did, how that is known and which papers say so.
   `export-content.mjs` stops on an opening over 60 words, a coordinate, an unknown name, decision or paper. The card's head is the view from
-  above itself, small and moving (the scene file's `card` frames it). Everything measured is behind “How do we know?”. `?who=<name>` on the
+  above itself, small and still (the scene file's `card` frames it; `node app/scripts/doors.cjs --cards <id>`, after a build, keeps it as `public/doors/<id>-card.webp`). Everything measured is behind “How do we know?”. `?who=<name>` on the
   diorama's address opens it on that animal. To add a place: write its story; give it a diorama if it is to have a picture. Check block: `story`.
 - **The lit ground of a living scene** (`app/src/diorama/terrain.ts`; 22 Dec 2026). The land of the scene file is worked out as heights and colours on a
   224 by 224 square round the view (`groundAt`), lit with the moment’s sun, filled with water, then laid down in short strokes, on the graphics chip (WebGL 2).
@@ -984,6 +984,11 @@ builds, passes the checks and has been looked at.
   centimetre); real sizes are kept in `real_m`, and the scale bar says centimetres. `at` on an animal fixes it in place (fronds, sponges, stromatolites);
   `roam` gives a swimmer its round; `deep` how far down it swims. Asphalt (`surface: tar`) is a place nobody steps. A place where no meal is known has
   `noweb` in its story and no food web. Check block: `lands`.
+- **How a living scene keeps moving smoothly** (`app/src/diorama/`; 24 Dec 2026; the rules are in docs/SMOOTH.md). A scene that moves lies in layers: the land on its own canvas
+  (`landUnder`, painted twelve times a second, slid with a finger in between), a clear canvas over it for what stands and moves, and the light of the hour on the page over both (`lightOver`).
+  The land's heights are worked out beside the page (`land.worker.ts`, `heights.ts`): a rough one first. What never changes is drawn once and kept (`kept`, `floor` in `draw.ts`; `steady.ts` from
+  the side). Bodies that are small, or only stand, are painted ten times a second in turn (`bodies.ts`). What the animals ask of the ground is remembered by squares (`cells.ts`). A picture asked for at an
+  exact moment, or for less motion, is one whole picture on the one canvas, waited for (`all`). Check block: `layers`.
 - **A scene you stand in** (`app/src/Walk.tsx`, `app/src/walk/`; 23 Dec 2026, after a surfing game Evan shared, played in first or third person). A scene file with
   a `stand` block (seconds in the round, seconds of walking) opens at eye height instead of from above; every door, card and link leads to it as to any other
   scene, and `src/seen.ts` gives the words (“from the ground”). `walk/stage.ts` draws sky, ash, footprints, plants, shadows and falling ash through a real camera, and
@@ -1163,3 +1168,12 @@ Meet the Family walks through real country. `app/src/land/world.ts` holds each l
 - A new land: copy the nearest one, change the numbers, give it a landmark in `MARKS`, look. A new landmark: one branch in `shape()`, one unit tall. Pits: `under` is a uniform's name; the place on the path (z 0) stays level, because feet stand there; `MARKS` go first in a land's plants, so never reach for `plants[0]` after them.
 - The same moment gives the same picture. `visit(t)` on the canvas goes to a moment; `data-shown` says which moment is on the page; `data-stage` says the 3D land painted it.
 - Its checks are in the `friend` block. Not measured yet: speed on a real phone. The picture gets coarser by itself where a device cannot keep up (`keepUp`).
+
+## How the app arrives (24 Dec 2026)
+Each screen is a piece of script of its own (`app/src/App.tsx`, `pieces.tsx`): `piece(() => import(…), what to show meanwhile)`. Nothing in `App.tsx` may import a screen, a place or an animal by itself, or everybody fetches it; `import type` is free.
+- **The short list.** `export-content.mjs` writes `src/content/index.json` (names, times, places, who is there, which body each animal has) and one file for each place (`src/content/site/`) and each scene (`src/content/diorama/`). `src/atlas.ts` gives them: `SITES` at once, `siteOf(id)` and `sceneOf(id)` when asked. Never import `sites.json` or `dioramas.json` in the app: they are for the checks and the tools.
+- **Which piece for which address.** `vite.config.ts` writes the list into `index.html`, whose few lines of script ask for this address's pieces together, before the app has started. A new screen: add it to `SCREENS` there and to the routes. The globe has its own copy of three.js, cut down to what it calls (`?globe`).
+- **Waiting.** `Coming` is the screen's own dark, and its words show only after a quarter of a second. A piece that will not come loads the page again once in ten minutes, then says so. `publish.mjs` keeps the last release's pieces for one release, for pages still open.
+- **Before the tap.** `ahead.ts` fetches what the next tap needs once the page has settled, one file at a time behind everything else, and not for a reader who saves data. The globe's cards (`GlobeCards.ts`) come as soon as it has drawn its first moment.
+- **Paintings** have three sizes: `painted/thumbs` (the timeline), `painted/cards` (a card, 880 wide), and the whole one when it is opened. `tools/build_thumbs.py` makes the first two; `src/pictures.ts` names them.
+- Its checks are the blocks `smooth` (sizes, a slow piece, a lost piece, what is fetched ahead), `smooth-frames` (the globe) and `smooth-scenes` (a scene, a place, a family: what each brings, what a frame asks for): counts, so a busy machine cannot make them lie. `node app/scripts/smooth.mjs <dist>` times it by hand.

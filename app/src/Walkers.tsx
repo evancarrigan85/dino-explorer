@@ -5,7 +5,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSPrope
 import type { Sheet } from './creatures/draw';
 import { ALL, castSheet, draw } from './creatures/index';
 import { Creature, room } from './creatures/Creature';
-import { askFor, hash, join, moverFor, solidOf, wake, type One } from './creatures/crowd';
+import { askFor, hash, join, moverFor, solidOf, type One } from './creatures/crowd';
+import { wake } from './engine/pace';
 import { BODIES, bonesOf, skullAt } from './creatures/body/plans';
 import { pose3 } from './creatures/body/pose';
 import { HAIRS, SHIRTS, SKINS, STYLES, kidSheet } from './creatures/look';

@@ -72,9 +72,11 @@ export function softNow(b: Body | Swim, N: Now, M: Float32Array): SoftNow { cons
   for (let i = 0; i < R.length; i++) { const r = R[i]; if (r.chain < 0 || r.chain === 99 || r.deep > 1) continue; const j = R.findIndex(q => q.chain === r.chain && q.deep === r.deep + 1), l = R.findIndex(q => q.chain === r.chain && q.deep === r.deep + 2); if (j < 0 || l < 0) continue; const a = less(r.at, R[j].at), c = less(R[j].at, R[l].at), more = bent(dir(i, r.at, R[j].at), dir(j, R[j].at, R[l].at)) - bent(a, c), n = C.names[i], fore = n.startsWith('f') && !n.startsWith('fore'), leg = /thigh|shin/.test(n), p0 = ph + (n.endsWith('R') ? 0 : halfOf(run0)) + (fore ? lagOf(b, run0) : 0), p = p0 - Math.floor(p0), load = leg && p < D ? go * Math.sin(Math.PI * p / D) ** 2 : 0; o.swell[i] = (b.person && !leg ? 0.3 : 1) * cl(r.deep === 0 ? more * 0.75 + load * 0.45 : more * -0.9 + load * 0.35, -0.45, 1); }
   return o; }
 
+/** (they go over in one piece, in this order) */
+export const SOFTLY = ['sag', 'hang', 'trunk', 'earP', 'earA', 'air', 'trail', 'gaze'] as const;
 /** and the graphics card's share of it. `P` a point at rest, `X` where it turns, `q` where its bones have put it */
-export const SOFT = `layout(location=5) in vec4 K; layout(location=6) in vec4 L; uniform vec4 sag, hang, trunk, earP, earA, air, trail, gaze; uniform vec4 swell[13];
-float flap(vec3 p,float f){ return sin(air.w*f-dot(p.xz,air.xy)*9.+p.y*7.)*.6+sin(air.w*f*1.7+p.x*23.+p.z*17.)*.4; }   // (a gust runs along it, and is never twice the same)
+export const SOFT = `layout(location=5) in vec4 K; layout(location=6) in vec4 L; uniform vec4 loosely[8]; uniform vec4 swell[13];
+${SOFTLY.map((n, i) => `#define ${n} loosely[${i}]\n`).join('')}float flap(vec3 p,float f){ return sin(air.w*f-dot(p.xz,air.xy)*9.+p.y*7.)*.6+sin(air.w*f*1.7+p.x*23.+p.z*17.)*.4; }   // (a gust runs along it, and is never twice the same)
 // before the bones: muscle that swells, feathers and hackles that stand up, an ear that turns, a trunk that swings (each about its own root)
 vec3 supple(vec3 p){ if(K.w>0.){ float e=0.; for(int i=0;i<4;i++){ int b=int(B[i]); e+=W[i]*swell[b/4][b%4]; } p+=N*K.w*e*.24; } else p-=N*K.w*(trunk.w+earP.w*max(0.,.5+flap(P,8.)));
   if(L.y>0.){ float a=mix(hang.x,hang.z,L.y*.5), s=mix(hang.y,hang.w,L.y*.5); vec3 d=p-trunk.xyz; float w=smoothstep(0.,.45,L.y); a*=w; s*=w; d.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*d.xy; d.yz=mat2(cos(s),-sin(s),sin(s),cos(s))*d.yz; p=trunk.xyz+d; }
