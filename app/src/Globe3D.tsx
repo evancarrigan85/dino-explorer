@@ -49,11 +49,11 @@ type Engine = any;
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NORTH = 0.5 * Math.PI / 180;   // (north turned less than half a degree is north up)
 const EXAG = 22;                                         // heights drawn 22 times taller than they are (said on the page)
-const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string }[] = [   // aim: turn to that eruption or impact, where it lay then
+const MOMENTS: { t: number; label: string; at?: [number, number]; aim?: string; look?: [number, number] }[] = [   // aim: turn to that eruption or impact, where it lay then; look: the same view, as a latitude and longitude, for the moment the page opens on (scripts/check.cjs, turn, holds the two together)
   { t: 0, label: 'Today' },
   { t: 0.001908, label: 'Rome and Han China', at: [36, 60] },   // 117 CE: the Roman Empire at its greatest reach, the Han near theirs
   { t: 0.021, label: 'The Ice Age', at: [50, -35] },
-  { t: 66, label: 'The asteroid', aim: 'Chicxulub impact' },
+  { t: 66, label: 'The asteroid', aim: 'Chicxulub impact', look: [30.9, -62.1] },
   { t: 200, label: 'Pangaea splits', aim: 'Central Atlantic eruptions' },
   { t: 252, label: 'Pangaea' },
   { t: 500, label: 'The Cambrian', aim: 'the Burgess Shale sea' },
@@ -255,8 +255,8 @@ let PAGE: { maker: Maker; now: () => Built | null } | null = null;
 function pageEngine(W: Engine, maker: Maker, now: () => Built | null) { PAGE = { maker, now }; if (W.seaIn) return; const cells = W.globeCells, seas = W._seaWorker;
   W.globeCells = (t: number) => { const b = PAGE!.now(); return b && b.t === t && b.K && b.finds !== undefined ? { n: b.E.length, P: b.P, E: b.E, look: b.K, U: b.U, fam: b.fam, V: b.V, LA: b.LA, LO: b.LO, slice: b.slice, caps: { s: b.caps.x, n: b.caps.y, ss: b.caps.z, sn: b.caps.w }, finds: b.finds && [...b.finds.values()].map(f => [f.i, f.n, f.sites, f.sea, f.coast, f.land]) } : cells(t); };
   W._seaWorker = () => PAGE!.maker.seas || seas();
-  // (its maps of the seas, asked for once and only when wanted; before 540 million years ago there are no cells, so this asks for the seas alone)
-  let p: Promise<void> | null = null; W.seaIn = () => p ||= new Promise<void>(ok => { cells(600); const look = () => W._sea().st === 'loading' || W._sea().st === 'idle' ? void setTimeout(look, 60) : ok(); look(); }); }
+  // (its maps of the seas, asked for once and only when wanted; before 540 million years ago there are no cells, so this asks for the seas alone. Whether they are in is asked with one place's own question: `_sea` answers with every coast of the moment, traced then and there, which held a phone for 400 ms after the Earth had come to rest)
+  W.seasHere = () => W.seaAt(0, 0, 100) !== null; let p: Promise<void> | null = null, tries = 0; W.seaIn = () => p ||= new Promise<void>(ok => { cells(600); const look = () => !W.seasHere() && ++tries < 500 ? void setTimeout(look, 60) : ok(); look(); }); }
 
 // The land round a place as the globe draws it, in one word of the sketch: the commonest class among the land cells within about 150 km
 // (the sketch picks each cell's class with a little noise, and the globe blends its colours wider than a cell, so one cell's own class
@@ -843,6 +843,11 @@ export function Globe3D() {
     // (and the sharp one, for when it stands still, is painted a strip at a time into the smoothing picture `strip`, each strip laid in its place in `still`, and shown when the last is in: painted all at once it made
     //  a slow phone stand, 24 Dec 2026)
     const strip = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false }), still = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false });
+    // how far behind the graphics chip is: every picture sent to it leaves a flag, and a new one waits until the chip has come to the last (while a hand moves the Earth, until it is one picture behind, if it is quick).
+    // A page that sends more than the chip can paint is made to stand and wait, deaf to a finger, for as long as a picture takes (24 Dec 2026: over two seconds on a slow phone)
+    const chip = renderer.getContext() as WebGL2RenderingContext, FLAGS: { f: WebGLSync; at: number; moving: boolean }[] = [], CHIP = { strip: 0, took: 0 };   // (how long it took over the last strip of the still picture, and over the last moving one)
+    const sent = (moving = false) => { const f = chip.fenceSync(chip.SYNC_GPU_COMMANDS_COMPLETE, 0); if (f) { FLAGS.push({ f, at: performance.now(), moving }); chip.flush(); } };
+    const behind = () => { if (FLAGS.length && chip.isContextLost()) FLAGS.length = 0; while (FLAGS.length && chip.getSyncParameter(FLAGS[0].f, chip.SYNC_STATUS) === chip.SIGNALED) { const x = FLAGS.shift()!; chip.deleteSync(x.f); CHIP[x.moving ? 'took' : 'strip'] = performance.now() - x.at; } return FLAGS.length; };
     const uBlit = { value: moveRT.texture }, lay = (from: THREE.WebGLRenderTarget, to: THREE.WebGLRenderTarget | null) => { uBlit.value = from.texture; renderer.setRenderTarget(to); renderer.autoClear = false; renderer.render(blitScene, blitCam); renderer.autoClear = true; };
     const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), blitScene = new THREE.Scene();
     blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uT: uBlit }, glslVersion: THREE.GLSL3,
@@ -1511,7 +1516,7 @@ export function Globe3D() {
     // what the globe's work costs, for the speed checks (milliseconds of the page's own time; the drawing itself is the graphics chip's)
     const PERF = { frames: 0, idle: 0, render: 0, marks: 0, light: 0, strips: 0, raised: 0, builds: [] as [number, number][], slices: [] as number[] };   // (slices: each build's longest slice, ms)   // (light: frames drawn smaller and stretched)   // (frames + idle: how often the loop ran)
     // a frame is drawn only when something changed (the camera, a glide, a fade, or anything that kicked it); otherwise the loop only waits
-    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, then lets it stand, sharp)
+    let dirty = true, held = false, lastMove = 0, lastDraw = 0, lastUpd = 0, lastCam = 0, spinGap = 30, cost = 0, lastRun = 0, tired = 0, late = false;   // (lastCam: when the camera last moved; spinGap: the time between two pictures of the slow turn; cost: the longest wait for a frame since the last picture; tired: for how many milliseconds its pictures have come late at the smallest size: such a device turns the Earth for six seconds, or for three pictures if each takes it over a seventh of a second, then lets it stand, sharp)
     let drawnPR = 0;   // (the sharpness of the picture on the canvas: its own, or a lighter one's; 0, none yet)
     // a moving frame's sharpness follows how fast this device draws (Evan, 16 Dec 2026: “reactive and buttery smooth”): the time between moving
     // frames is watched, and if they come slower than about 44 a second the moving picture is drawn smaller, and if they keep up with the screen it is
@@ -1538,21 +1543,27 @@ export function Globe3D() {
       if (L.inside) cutFrame(f, r, u, CUT_AIM).forEach((v, i) => U.uN.value[i].set(v[0], v[1], v[2]));   // (the cut turns with the reader: it always faces them)
       U.uCam.value.copy(camera.position); };
     // a moving frame: smaller, and stretched over the canvas
-    const drawLight = () => { raise(); SH.y = -1; drawnPR = prMove; scale(prMove); const rw = Math.max(1, Math.round(BOX.w * prMove)), rh = Math.max(1, Math.round(BOX.h * prMove)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
-      renderer.setRenderTarget(moveRT); renderer.render(scene, camera); lay(moveRT, null); PERF.light++; };
-    // the sharp one, a strip of it now, from the top down (all: the whole of it, for a check that reads the canvas at once). How much a frame may carry follows how soon the next frame came: a half, a quarter, down to a
-    // sixty-fourth. True when the last strip is in and the picture is shown
+    const drawLight = (show = true) => { raise(); SH.y = -1; drawnPR = prMove; scale(prMove); const rw = Math.max(1, Math.round(BOX.w * prMove)), rh = Math.max(1, Math.round(BOX.h * prMove)); if (moveRT.width !== rw || moveRT.height !== rh) moveRT.setSize(rw, rh);
+      renderer.setRenderTarget(moveRT); renderer.render(scene, camera); if (show) { lay(moveRT, null); PERF.light++; } sent(true); };
+    // (on a slow chip a moving picture is painted out of sight, and shown, with its names where they were then, once it is done: put straight on the canvas, the page stood still until it was)
+    let due: { p: THREE.Vector3; q: THREE.Quaternion } | null = null;
+    const asPainted = (v: { p: THREE.Vector3; q: THREE.Quaternion } | null, f: () => void) => { if (!v) return f(); const p = camera.position.clone(), q = camera.quaternion.clone(), at = (a: THREE.Vector3, b: THREE.Quaternion) => { camera.position.copy(a); camera.quaternion.copy(b); camera.updateMatrixWorld(); }; at(v.p, v.q); f(); at(p, q); };
+    // the first Earth of a visit is painted once out of sight, and shown when the chip has it: a chip meets each shader for the first time then, which can take a second, and the page is not to stand still for it
+    let hush = false; const warm = async () => { hush = true; light0(); drawLight(false); drawnPR = 0; const from = performance.now(); while (live && behind() && performance.now() - from < 8000) await new Promise(r => setTimeout(r, 16)); hush = false; };
+    // the sharp one, a strip of it now, from the top down (all: the whole of it, for a check that reads the canvas at once). How much a frame may carry follows how long the chip took over the last: a half, a quarter, down to a
+    // sixty-fourth; each waits until the one before it is done, and the picture is shown when all of them are
     const SH = { y: -1, part: 8, at: 0, n: 0 }, sharpen = (now: number, all = false) => { const w = renderer.domElement.width, h = renderer.domElement.height;
       if (still.width !== w || still.height !== h) { still.setSize(w, h); SH.y = -1; } if (SH.y < 0 || all) { SH.y = 0; SH.n = 0; }
-      if (SH.n && !all) { const iv = now - SH.at; if (iv < 40 && SH.part > 2) SH.part /= 2; else if (iv > 70 && SH.part < 64) SH.part *= 2; }
+      if (SH.y >= h && !all) { lay(still, null); sent(); SH.y = -1; drawnPR = PR_FULL; return; }
+      if (SH.n && !all) { const iv = Math.min(now - SH.at, CHIP.strip); if (iv < 40 && SH.part > 2) SH.part /= 2; else if (iv > 70 && SH.part < 64) SH.part *= 2; }
       const rows = Math.ceil(h / (all ? 2 : SH.part)); if (strip.width !== w || strip.height !== rows) strip.setSize(w, rows); scale(PR_FULL); raise();
       do { const y = h - SH.y - rows;   // (each strip is the whole picture's own frame, let hang over the strip's edges: so it is, to the point, what it would have been in one piece)
         strip.viewport.set(0, -y, w, h); renderer.setRenderTarget(strip); renderer.render(scene, camera); still.viewport.set(0, y, w, rows); lay(strip, still); SH.y += rows; SH.n++; } while (all && SH.y < h);
-      SH.at = now; PERF.strips++; if (SH.y < h) return; lay(still, null); SH.y = -1; drawnPR = PR_FULL; };
+      SH.at = now; PERF.strips++; if (!all) { sent(); return; } lay(still, null); SH.y = -1; drawnPR = PR_FULL; };
     // one frame at a time: a frame asked for while one is waiting is the same frame (a forced one, for the checks, takes the waiting one's place)
     let dioT = NaN, dioV: { P: Place; v: THREE.Vector3 }[] = [], overId = '';   // the places with a diorama, where each lay at the moment shown, and the one the view is over
     const frame = (now: number, force = false) => {
-      if (!live) return;
+      if (!live || (hush && !force)) return;
       if (view && view.from && now - view.from < 450) { const k = Math.min(1, (now - view.from) / 450), e = k * k * (3 - 2 * k), w = BOX.w, h = BOX.h;
         camera.setViewOffset(w, h, view.x0 + (view.x1 - view.x0) * e, view.y0 + (view.y1 - view.y0) * e, w, h); camera.updateProjectionMatrix(); dirty = true; }
       else if (view && view.from) { view.from = 0; view.x0 = view.x1; view.y0 = view.y1; const w = BOX.w, h = BOX.h; camera.setViewOffset(w, h, view.x1, view.y1, w, h); camera.updateProjectionMatrix(); dirty = true; }
@@ -1580,15 +1591,19 @@ export function Globe3D() {
       if (held || anim || (moved && !spin)) lastMove = now; if (moved) lastCam = now;
       // whatever moves is drawn lighter, until a fifth of a second after it stops; then the sharp picture is painted behind it, in strips, and takes its place. The slow turn (6 px a second) gets thirty pictures a second at the most,
       // and a device that needs longer for one gets fewer, never a queue of them
-      const wait = now - lastRun; lastRun = now; if (wait < 1500) cost = Math.max(cost, wait);
-      const light = !force && (spin || now - lastMove < 200 || !drawnPR), p0 = performance.now(); let drew = force;
-      if (force) { light0(); dirty = false; sharpen(now, true); }
-      else if (light) { if (anim || dirty || !drawnPR || (moved && !(spin && now - lastDraw < spinGap - 3))) { drew = true;
-        if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } dirty = false; light0(); drawLight(); } }
+      // (while the chip still has a picture to finish, nothing more is sent to it: `full`. What is wanted is drawn when it has, and that long is what a picture costs)
+      const lag = behind(), full = !force && lag > (!spin && CHIP.took < 34 ? 1 : 0), since = now - lastRun; lastRun = now; if (full) late = true; const wait = late ? Math.max(since, CHIP.took) : since; if (wait < 1500) cost = Math.max(cost, wait);
+      const light = !force && (spin || now - lastMove < 200 || !drawnPR), p0 = performance.now(); let drew = force, was: typeof due = null;
+      const paced = () => { if (!spin) pace(wait); else if (!dirty) { pace(cost, 33); spinGap = cost > 48 ? Math.min(140, cost * 2) : 30; if (cost > 60 && prMove <= PR_MIN && (tired += cost > 150 ? 2500 : Math.min(1000, now - lastDraw)) > 6000) controls.autoRotate = false; } };
+      if (force) { due = null; light0(); dirty = false; sharpen(now, true); }
+      else if (full) { if (anim || (moved && !spin)) dirty = true; }
+      else if (due) { was = due; due = null; paced(); if (anim || (moved && !spin)) dirty = true; lay(moveRT, null); PERF.light++; drew = true; }
+      else if (light) { if (anim || dirty || !drawnPR || (moved && !(spin && now - lastDraw < spinGap - 3))) {
+        const slow = CHIP.took >= 34; if (!slow) paced(); dirty = false; light0(); drawLight(!slow); if (slow) due = { p: camera.position.clone(), q: camera.quaternion.clone() }; else drew = true; } }
       else { if (dirty) { dirty = false; SH.y = -1; placeMarks(false, false); placeTap(); } if (cur && (drawnPR !== PR_FULL || SH.y >= 0) && !fingered(now)) { if (SH.y < 0) light0(); sharpen(now); drew = true; } }
-      if (drew) { lastDraw = now; cost = 0; const p1 = performance.now();
+      if (drew) { lastDraw = now; cost = 0; late = false; const p1 = performance.now();
       // (a frame a hook forces is the view as it stands: its names are placed as at rest, whatever moved to get there)
-      placeMarks(force, !force && (moved || anim)); placeTap();
+      asPainted(was, () => { placeMarks(force, !force && (moved || anim)); placeTap(); });
       PERF.frames++; PERF.render += p1 - p0; PERF.marks += performance.now() - p1; }
       // (nothing drawn and the view still for a moment: names that the last moving frame only carried are placed in full, so what stands at rest
       // is a full pass's; a moment, because on a screen that refreshes faster than the hand reports, every other frame has no motion in it)
@@ -1596,7 +1611,7 @@ export function Globe3D() {
     };
     // (the app's one clock turns the globe, engine/pace.ts: while a hand, a glide or a turn moves it, it has the device to itself and the small pictures beside it hold still; when nothing moves, no frame runs)
     const going = () => held || !!turn || !!fade || controls.gliding;
-    const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
+    const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); wakePace(); };
     const kick = (ms = 1200) => { dirty = true; wake(ms); };
     controls.addEventListener('start', () => { touched.v = true; held = true; controls.autoRotate = false; kick(); });
@@ -1688,10 +1703,12 @@ export function Globe3D() {
             const up = () => { if (!live) return; const a = performance.now(); renderer.initTexture(x); const d = performance.now() - a; spent += d; long = Math.max(long, d); }; if (now) up(); else await whenIdle(up); }
           if (!live) return; PERF.slices.push(Math.round(long));
           // (the first Earth of a visit is shown as soon as it is there; its names wait for the page's own map engine)
-          if (!cur) { await compiled; if (!live) return; lastMove = performance.now(); /* (small first, and then sharp) */ setSlot(0, nb); setSlot(1, nb); U.uMix.value = 1; U.uDark.value = nb.t > 4380 ? 1 : 0; earth.visible = true; atmo.visible = L.sky; setStatus(' '); kick(100); await engineIn; if (!live) return; }
+          if (!cur) { await compiled; if (!live) return; lastMove = performance.now(); /* (small first, and then sharp) */ setSlot(0, nb); setSlot(1, nb); U.uMix.value = 1; U.uDark.value = nb.t > 4380 ? 1 : 0; earth.visible = true; atmo.visible = L.sky; openOn(nb); await warm(); if (!live) return; setStatus(' '); kick(100); await engineIn; if (!live) return; }
           await done(nb, spent, fast, how === 'sharper'); got = how !== 'small'; };
         if (cur || fast) await put(await (fast ? ask(1024) : whole()), 'whole'); else { const small = ask(1024), full = whole(); await put(await small, 'small'); if (live && want === target) await put(await full, 'sharper'); }
         if (!live) return; busy = false; if (want !== target || !got) show(want, quick); else if (!asked) { asked = true; setTimeout(() => { if (live) whenIdle(() => W.seaIn()); }, 1500); } };
+      // (a visit opens on the view it would have glided to, so there is nothing to turn before the reader does)
+      const openOn = (b: Built) => { const l = MOMENTS.find(m => m.look && Math.abs(m.t - b.t) < 1e-6)?.look; if (!l || touched.v || aimNext) return; const D = Math.PI / 180; camera.position.set(Math.cos(l[0] * D) * Math.cos(l[1] * D), Math.sin(l[0] * D), -Math.cos(l[0] * D) * Math.sin(l[1] * D)).multiplyScalar(fitLen || 4.3); controls.update(); camera.updateMatrixWorld(); };
       const done = async (b: Built, spent: number, fast: boolean, sharper: boolean) => {
         lastEnd = performance.now(); lastDur = spent; setMs(Math.round(lastDur)); PERF.builds.push([b.t, Math.round(lastDur)]);
         const old = cur; if (old) { setSlot(0, old); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : sharper ? 300 : fast ? 220 : 900 }; } else { setStatus(''); if (!touched.v && !reduceMotion()) { controls.autoRotate = true; setTimeout(() => { controls.autoRotate = false; }, 45000); } }   // (the slow turn begins once the Earth has its names, and rests after a while)
@@ -1706,7 +1723,7 @@ export function Globe3D() {
         const mo = MOMENTS.find(m => Math.abs(m.t - b.t) < 1e-6), ll = mo && mo.at, D = Math.PI / 180, toward = (mo && mo.aim && marks.find(m => m.text === mo.aim)) || marks.find(m => m.kind === 'town');
         const aim = toward ? toward.p.clone().normalize().add(new THREE.Vector3(0, 0.12, 0)) : ll ? new THREE.Vector3(Math.cos(ll[0] * D) * Math.cos(ll[1] * D), Math.sin(ll[0] * D), -Math.cos(ll[0] * D) * Math.sin(ll[1] * D)) : b.centre.clone().add(new THREE.Vector3(0, 0.25, 0));
         if ((!touched.v || (toward && toward.kind === 'town')) && !fast) { const d = camera.position.length(), a = camera.position.clone().normalize(), bb = aim.normalize();
-          turn = { a, b: bb, from: performance.now(), dur: reduceMotion() ? 1 : 1600, d }; }
+          if (a.angleTo(bb) > 0.02) turn = { a, b: bb, from: performance.now(), dur: reduceMotion() ? 1 : 1600, d }; }
         kick(fast ? 400 : 1600); };
       go(); };
     const play = (now: number) => {
@@ -1741,7 +1758,7 @@ export function Globe3D() {
       loadRocks().then(d => { if (!live || !d) return; if (!ROCK.d) { ROCK.d = d; ROCK.t = -1; }
         const i = placeRef.current, b = cur; if (i && b && i.t === b.t && !b.deep && i.rocks === undefined) setInfo({ ...i, rocks: rocksNear(b, vOf(i.lon, i.lat)) }); }); };
     // (and what the seas' own fossils say, once the maps of the seas are in)
-    const needSea = () => { if (W._sea().st === 'ready') return; W.seaIn().then(() => { const i = placeRef.current, b = cur; if (live && i && b && i.t === b.t && i.reach === false && i.today) { const f = W.seaFossils(i.today[0], i.today[1], b.t); if (f) setInfo({ ...i, reach: f }); } }); };
+    const needSea = () => { if (W.seasHere()) return; W.seaIn().then(() => { const i = placeRef.current, b = cur; if (live && i && b && i.t === b.t && i.reach === false && i.today) { const f = W.seaFossils(i.today[0], i.today[1], b.t); if (f) setInfo({ ...i, reach: f }); } }); };
     const pickP = (p: THREE.Vector3) => { if (!cur) return; const b = cur; needRocks(); needSea();
       const lat = Math.asin(p.y) * 180 / Math.PI, lon = Math.atan2(-p.z, p.x) * 180 / Math.PI;
       const k = Math.min(GH - 1, Math.max(0, Math.round((lat + 90) * 2 - 0.5))) * GW + ((Math.round((lon + 180) * 2 - 0.5) % GW) + GW) % GW, i = b.cellAt[k];
@@ -1834,7 +1851,8 @@ export function Globe3D() {
         const lean = el.clientWidth <= 760 && A.pick && 'place' in A.pick && siteById(A.pick.place.id) ? -0.3 : 0.08;
         turn = { a: camera.position.clone().normalize(), b: m.p.clone().normalize().add(new THREE.Vector3(0, lean, 0)).normalize(), from: performance.now(), dur: reduceMotion() ? 1 : 1400, d: camera.position.length() }; kick(1500); }
       if (A.pick) setPick(A.pick); };
-    const aimAt = (A: Aim) => { aimNext = A; if (cur && !busy && Math.abs(cur.t - A.t) <= Math.max(1e-7, A.t * 1e-4)) doAim(); };
+    // (an address that names only a time has nothing to turn to: it leaves the opening view as it is. Taken as an aim, it had kept the Earth from turning to the asteroid's own side of it)
+    const aimAt = (A: Aim) => { if (!A.view && !A.life && !A.text && !A.pick && !A.dive) { aimNext = null; return; } aimNext = A; if (cur && !busy && Math.abs(cur.t - A.t) <= Math.max(1e-7, A.t * 1e-4)) doAim(); };
     const beliefSel = (id: string | null) => { if (SEL.belief === id) return; SEL.belief = id; if (cur) { setMarks(cur); kick(300); } };
     // “Step into it”: the globe turns to the site where it lay at this moment and comes down close over it, then the site opens without a second
     // opening of its own (…/from-globe3d; its Back returns here), as from the drawn globe. Readers who ask for less motion go straight there.
