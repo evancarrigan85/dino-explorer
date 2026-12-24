@@ -34,7 +34,7 @@ export class Mover {
   private join(v: number, spin: number, lead: number) { this.fresh = false; const V = Math.sqrt(G * this.b.hind.at[1] * this.len), fr = (v / V) ** 2, aim = this.aim(lead, spin); if (v < V * 0.04) return;   // (all but standing: it may yet be about to set off)
     this.v = this.fast = this.late = v; this.spin = spin; this.go = cl((v / V + Math.abs(spin) * 0.12) * 14); this.off = this.go > 0.05; this.run = this.runs(fr); this.reach = stretchOf(fr); this.quick = sm((v / V - 0.01) / 0.07); this.body.set(this.quick); this.shown = this.gone = this.quick; this.bank.set(this.leans()); for (const s of [this.eye, this.head, this.neck, this.chest]) s.set(aim); this.lead = lead; let y = this.h; for (const s of this.tail) { s.set(y, spin); y = s.y; } for (const f of this.feet) { f.down = false; f.ox = f.oz = 0; } this.tread(0); }
   /** walking (0) or running (1), from how fast it goes for its size; and on into a gallop (2) for those that can */
-  private runs(fr: number) { return cl((fr - 0.22) / 0.6, 0, this.b.heavy ?? 1) + (canOf(this.b).bounds ? sm((fr - 0.95) / 0.7) : 0); }
+  private runs(fr: number) { const [a, z] = this.b.trot ?? [0.22, 0.82]; return cl((fr - a) / (z - a), 0, this.b.heavy ?? 1) + (canOf(this.b).bounds ? sm((fr - 0.95) / 0.7) : 0); }
   /** where its eyes want to be, from the way its hips face: the way it means to go, and round the bend it is already in */
   private aim(lead: number, spin: number) { return cl(lead + spin * 0.3 * this.k, -1.1, 1.1); }
   /** how far it leans into a turn: as far as a runner must not to fall outwards, and half as much again, to be seen (not a person: we all know how that looks) */

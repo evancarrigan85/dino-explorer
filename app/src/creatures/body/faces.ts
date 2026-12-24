@@ -7,7 +7,7 @@ import { sheet, type Cord, type Lump, type Rod, type Skin, type Shape, type Stat
 export type Face = 'hunter' | 'raptor' | 'croc' | 'bill' | 'duck' | 'horned' | 'armoured' | 'long' | 'low' | 'beaked' | 'elephant' | 'cat' | 'dog' | 'bear' | 'horse' | 'goat' | 'bison' | 'rhino' | 'sloth';
 /** brow: how heavy; stern: how far its front end dips; cheek: the bone under the eye; jowl: the muscle that shuts the jaw; lip: how thick; open: how far the lids stand apart above and below the middle of the eye;
  *  temple: the hollow behind the eye; hollow: the one before it; ridge: along the top of the snout; pad: whisker pads, or the soft end of a muzzle; box: how square the head is across */
-interface Look { brow: number; stern: number; cheek: number; jowl: number; lip: number; open: [number, number]; temple?: number; hollow?: number; ridge?: number; pad?: number; box?: number; low?: number; chin?: number }
+export interface Look { brow: number; stern: number; cheek: number; jowl: number; lip: number; open: [number, number]; temple?: number; hollow?: number; ridge?: number; pad?: number; box?: number; low?: number; chin?: number; seam?: number }   // (seam: how wide the dark line between the lips is, against the usual)
 const LOOK: Record<Face, Look> = {
   hunter: { brow: 1.1, stern: 0.5, cheek: 1, jowl: 1, lip: 0.03, open: [0.36, 0.56], temple: 0.8, hollow: 0.7, ridge: 0.036, box: 2.5, low: 0.42 }, raptor: { brow: 0.75, stern: 0.45, cheek: 0.7, jowl: 0.75, lip: 0.02, open: [0.42, 0.6], temple: 0.4, hollow: 0.4, ridge: 0.018, box: 2.2, low: 0.44 },
   croc: { brow: 0.85, stern: 0.2, cheek: 0.7, jowl: 0.9, lip: 0.018, open: [0.5, 0.42], temple: 0.4, hollow: 0.2, ridge: 0.02, box: 2.4, low: 0.42 }, bill: { brow: 0.5, stern: 0.1, cheek: 0.55, jowl: 0.6, lip: 0.014, open: [0.62, 0.6], box: 2.1 },
@@ -22,7 +22,8 @@ const LOOK: Record<Face, Look> = {
 type Row = [number, number, number, number]; const mix = (a: number, b: number, u: number) => a + (b - a) * u;
 /** the skull's or the jaw's outline at u: 1 its upper edge, 2 its lower, 3 its half-width */
 export const edge = (P: Row[], u: number, k: 1 | 2 | 3) => { let i = 0; while (i < P.length - 2 && P[i + 1][0] < u) i++; const p = P[i], q = P[i + 1], f = Math.max(0, Math.min(1, (u - p[0]) / (q[0] - p[0] || 1))); return p[k] + (q[k] - p[k]) * f; };
-export const lookOf = (b: Body): Look => LOOK[b.face ?? 'dog'], cornerOf = (b: Body) => b.lip ?? b.hinge[0] + 0.1;
+const OWN = new WeakMap<Body, Look>();
+export const lookOf = (b: Body): Look => { if (!b.look) return LOOK[b.face ?? 'dog']; let q = OWN.get(b); if (!q) OWN.set(b, q = { ...LOOK[b.face ?? 'dog'], ...b.look }); return q; }, cornerOf = (b: Body) => b.lip ?? b.hinge[0] + 0.1;
 /** how square the skull is above and below at u, and at what height it is widest: its lower half runs straight down to the lips where the mouth is */
 const cut = (b: Body, u: number): [bu: number, bd: number, at: number] => { const L = lookOf(b), shut = Math.max(0, Math.min(1, (u - cornerOf(b) + 0.14) / 0.16)), box = L.box ?? b.box ?? 2.3; return [box, mix(box, 4.4, shut), mix(0.5, L.low ?? 0.5, shut * 0.6 + 0.4)]; };
 /** how far out the skull's side is at u, at a height v */
