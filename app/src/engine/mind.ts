@@ -140,6 +140,9 @@ export class Thinker implements Mind {
     // (each walk covers the same ground every time round, however long it takes over it: so a herd keeps together, and how far it has come can be said for any moment)
     const n = this.D.length; this.ground = this.D.map((d, j) => goes(d) ? ABOUT[d][GO] * this.pace * this.K * 0.9 * Math.max(1, this.L[j] - (lies(this.D[(j + n - 1) % n]) ? 4.6 : 2.2)) : d === 'graze' ? 0.3 * this.hips * this.mouthfuls(j, 1) : 0); for (const g of this.ground) { this.upTo.push(this.round); this.round += g; } this.zero = this.loop(this.clock(0)); }
 
+  /** for whoever lays its road (engine/troupe.ts): metres covered in each beat, and all of them; how far into them it is when the clock begins; the second its first beat begins; seconds once round */
+  get road() { return { each: this.ground as readonly number[], round: this.round, from: this.zero, starts: this.time(this.from), lasts: this.T * this.K }; }
+
   // ---- When things happen: by the loop's own clock, in child seconds. A young one's is its mother's, a second behind, for it copies her
   private clock(t: Sec) { return (t - this.late) / this.K; }
   private time(C: number) { return C * this.K + this.late; }

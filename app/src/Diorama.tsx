@@ -30,6 +30,8 @@ import { Play, Choose, type Hud, type PlayApi } from './diorama/Play';
 import type { You } from './diorama/you';
 import { Speed } from './Speed';
 import { WalkView } from './Walk';
+import { Living } from './Living';
+import { PLACES } from './places';
 import { loadPacks } from './textures/packs';
 
 let all: Promise<Scene[]> | null = null;
@@ -44,6 +46,7 @@ const SLOP = 6;   // a press that moves less than this many pixels is a tap
 
 export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   const [scene, setScene] = useState<Scene | null | undefined>(undefined), [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
+  const inside = !!scene && !!PLACES[scene.id] && (scene.land === 'country' || /\/stand\b/.test(location.hash));   // (a place one stands in, among them: Living.tsx)
   const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
   // being one of the animals (diorama/you.ts): who, and the screen for it (diorama/Play.tsx)
   const [play, setPlay] = useState<{ name: string; api: PlayApi } | null>(null), [choose, setChoose] = useState(false), hud = useRef<Hud | null>(null), beRef = useRef<(name: string) => void>(() => {}), stopRef = useRef<() => void>(() => {}), who = useRef(-1);
@@ -58,7 +61,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   useEffect(() => { const f = () => setLandSay(landRef.current()); const h = setInterval(f, 500), a = setTimeout(f, 60); return () => { clearInterval(h); clearTimeout(a); }; }, [scene]);
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
   useEffect(() => {
-    const c = cv.current; if (!scene || !c) return;
+    const c = cv.current; if (!scene || !c || inside) return;
     const L = lay(scene), W = /[?&]land=only/.test(location.hash) ? [] : scene.side ? fitSide(L) : fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now(), base = 0, rate = 1;   // (the clock said `base` at `t0`, and runs at `rate` from there)
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot)), R = reachOf(scene);
     let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
@@ -165,12 +168,13 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     return () => { gone = true; ro.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); delete (window as unknown as { __diorama?: unknown }).__diorama;
       c.removeEventListener('touchend', quiet); c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
       c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); removeEventListener('keyup', keyUp); if (you && me) me.minds!.leave(); };
-  }, [scene]);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !scene?.stand) { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
+  }, [scene, inside]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !scene?.stand && !inside) { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
 
   if (scene === undefined) return <main className="dio"><p className="dio-wait">Drawing the place…</p></main>;
   if (!scene) return <main className="dio"><p className="dio-wait">This place has no scene yet. <button className="link" onClick={onBack}>Back to the globe</button></p></main>;
   if (scene.stand) return <WalkView scene={scene} onBack={onBack} />;
+  if (inside) return <Living scene={scene} onBack={onBack} />;
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (the bar: 50 m while it fits, then 20, 10 or 5 m, so it is never wider than about 160 px, or 118 on a phone; its length in pixels is always its metres at the picture's scale)
@@ -192,6 +196,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
       <div className="dio-scale" aria-label={'Scale: this bar is ' + (bar.m < 1 ? Math.round(bar.m * 100) + ' centimetres' : bar.m + ' metres') + '. ' + (scene.side ? 'You are looking from the side.' : scene.turn_deg ? 'North is where the arrow points.' : 'North is up.')}><span className="dio-bar" style={{ width: bar.px }} /><span>{bar.said}</span>{scene.side ? <span className="dio-n is-side">Side view</span> : <span className="dio-n">N <i style={{ display: 'inline-block', fontStyle: 'normal', transform: 'rotate(' + (scene.turn_deg || 0) + 'deg)' }}>↑</i></span>}
         <span className="dio-zoom"><button onClick={() => zoomRef.current(1 / 1.6)} aria-label="Move further away">−</button><button onClick={() => zoomRef.current(1.6)} aria-label="Come closer">+</button>{!calm && <Speed rate={rate} onRate={setRate} />}</span></div>
       {landSay && <p className="dio-land" aria-live="off">{landSay}</p>}
+      {PLACES[scene.id] && <a className="dio-be is-ground" href={'#/diorama/' + scene.id + '/stand'}>Stand among them</a>}
       {scene.grid && <button className="dio-be" onClick={() => { setPick(null); setSure(false); setChoose(true); }}>Be one of these animals</button>}
       <SceneRow t={scene.t} here={scene.id} />
       <p className="dio-cap">A sketch in code; the moment is imagined. <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>

@@ -21,6 +21,8 @@
 | Stage | `engine/stage.ts` | Draws the land, its air and the bodies through one camera and one sun. |
 | Director | `engine/director.ts` | Where the camera is, always gently. |
 | Touch | `engine/touch.ts` | What lies under a finger, and its small reply. |
+| Troupe | `engine/troupe.ts` | Everybody in a place: bands, their rounds, who notices whom. |
+| Show | `engine/show.ts` | A place put on: all of the above for one moment, handed to the stage. |
 | Voice | `engine/voice.ts` | Wind, water, footfalls and calls, made in code; off until asked for. |
 
 ## Laws
@@ -41,3 +43,31 @@ An event cuts in by a ladder and hands back: **notice** (eyes, then ears) → **
 ## Purpose
 
 `job` is what the animal did for the place it lived in: kept the forest open, spread seeds in its dung, turned the mud, cleared the dead, fed half the coast. It is a fact with a paper, marked documented or inferred, and the page can say it. If no paper can be matched, leave it out. `wants` and the rest are imagined, and the page says so.
+
+## A place
+
+A scene you stand in: `app/src/places/<id>/`, shown by `Living.tsx`. Hell Creek is the model; read it first. One folder to a place, so that builders never meet:
+
+- `land.ts`: a `Country` (`land/world.ts`), pure, because the worker that lays the ground reads it. Begin from the family land that is nearest and change it by hand: `shape` (hills, a terrace, a hollow), `bed` and `wide` (where its water goes; `lake` for water that has cut no bed), `plants` (`spots` for the few you place yourself), `open` (where nothing tall grows).
+- `index.ts`: a `Place`: `bands`, `cues`, `sky`, `elements`, `notice`, `layers`.
+- `flora.ts`, `layers.ts`, if it needs them: plants of its own (`grow(kind, make)`, `land/shapes.ts`; import the file from `land.ts` only if it is pure, else from `index.ts`), and things painted by programs of its own (`Layer`, `engine/stage.ts`): steam, a far fire, breakers, prints in the mud.
+- One line each in `places/lands.ts` and `places/index.ts`. The scene file, `content/dioramas/<id>.json`, says `"land": "country"`.
+
+```
+node app/scripts/place.mjs <id>                       who does what when, and everything that is wrong
+node app/scripts/place.mjs <id> out.png 8,42,150      those seconds, phone shaped (add `wide`, or a camera: x,y,z,tx,ty,tz)
+```
+
+**x** runs along, **−z** away from us, metres. Keep the life between z 25 and −60, and x ±60. The camera stands on the near side.
+
+What we learned making the first:
+
+1. **The land first, with nobody in it.** If the empty place would not hold you for ten seconds, animals will not save it. Three depths, always: something by the lens, the stage in the middle, a far line that the haze has half taken.
+2. **Begin from a rise** (`arrive`, `up: 9`): the whole land once, its water and its edge, and then down to a child’s eye. After that stay low. One more look from above in a round is enough.
+3. **A round is places, not a path.** Each stop has a reason: food, water, shade, company. Give the walk between two stops time to be a walk. The tool says when it is too far.
+4. **Different hours for different bands.** When one lies down another gets up. In any five seconds somebody in the picture is doing something, and somebody is doing nothing.
+5. **Small in front, large behind.** The quick little ones by the lens and the giants in the mist make each other. On a phone one or two large bodies fill the width: a herd walks through the picture, it does not fit into it.
+6. **The land has the best lines.** The words under the picture say what the land does, so the `sky` must do it at that second. Rain is dark, wet and close; what follows is clear, with steam. Let the light change more than you dare.
+7. **The big hunter is a visitor.** It comes once a round, late, half hidden, and everybody looks. Then it lies down for a sleep like anyone else.
+8. **A place where the camera is stuck in a tree is a place with a tree too many.** Give `open` a circle.
+9. Nothing is faster than it would be. If it looks slow, look at what is behind it.

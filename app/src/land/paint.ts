@@ -1,6 +1,7 @@
 // How the lands are painted (engine/stage.ts sets it all out): the sky, the ground, the water, what grows, the stones, what hangs in the air, and the last wash over the whole picture. One light, one
 // air and one wind for all of it, taken from the land's own numbers (land/world.ts), so that an animal, a child, a fern and a mountain are in the same place.
 import { GL_PACKS, layer, type Pack } from '../textures/packs';
+import { ELEMENTS_GLSL } from '../engine/elements';
 import { FAR, LONG, NEAR, NX } from './world';
 const L = (p: Pack) => layer(p).toFixed(1), HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
 const NOISE = `float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
@@ -10,12 +11,13 @@ float fb(vec2 p){ return ns(p)*.5+ns(p*2.03+7.)*.27+ns(p*4.1+3.)*.15+ns(p*8.3)*.
 vec2 dabs(vec2 p,float n){ vec2 o=vec2(.5,0.); float top=-1.; vec2 i=floor(p); for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){ vec2 g=i+vec2(a,b); float k=h2(g+n), j=h2(g*1.7+n+31.); vec2 q=p-g-vec2(.5)-(vec2(k,j)-.5)*.9; float r=(h2(g+n+77.)-.5)*.7; q=vec2(q.x*cos(r)-q.y*sin(r),q.x*sin(r)+q.y*cos(r)); float d=length(vec2(q.x*.72,q.y*2.1+.12*sin(q.x*5.+k*9.)))+.09*(ns(p*vec2(3.,17.)+k*50.)-.5); float z=h2(g+n+5.); if(d<.56&&z>top){ top=z; o=vec2(j,smoothstep(.56,.46,d)); } } return o; }
 `;
 /** the air, the wind and the shape of the land, for everything that is drawn */
-const AIR = NOISE + `uniform vec3 eye,sunD,fogC,glowC,lightC,shadeC,sky0,sky1; uniform vec4 fogK; uniform vec4 wind; uniform float under; uniform float T; uniform vec4 feet[6]; uniform sampler2D hgt; uniform sampler2D pic;
+const AIR = NOISE + ELEMENTS_GLSL + `
+uniform vec3 eye,sunD,fogC,glowC,lightC,shadeC,sky0,sky1; uniform vec4 fogK; uniform vec4 wind; uniform float under; uniform float T; uniform vec4 feet[6]; uniform sampler2D hgt; uniform sampler2D pic;
 const float A0=${Math.asinh(NEAR / 14).toFixed(6)}, B0=${Math.asinh(-FAR / 14).toFixed(6)};
 vec2 uvOf(vec2 p){ return vec2(p.x/${LONG}.+${(0.5 / NX).toFixed(7)},p.y>=0.?(A0-asinh(p.y/14.))/(A0+B0):(A0+asinh(-p.y/14.))/(A0+B0)); }
 float high(vec2 p){ return textureLod(hgt,uvOf(p),0.).r; }
 // a gust is a front that crosses the land, with a lull behind it
-float gust(vec2 p){ float a=dot(p,wind.xy), b=dot(p,vec2(-wind.y,wind.x)); return wind.z*(.22+.95*smoothstep(.38,.80,ns(vec2(a*.05-T*.42,b*.028+3.)))); }
+float gust(vec2 p){ if(gW.w>0.) return windAt(p).z; float a=dot(p,wind.xy), b=dot(p,vec2(-wind.y,wind.x)); return wind.z*(.22+.95*smoothstep(.38,.80,ns(vec2(a*.05-T*.42,b*.028+3.)))); }
 float drift(vec2 p){ return ns(p*.021-wind.xy*T*.05)*.62+ns(p*.055-wind.xy*T*.09+9.)*.38; }
 // mist lies low and thins with height; haze grows with distance. Towards the sun it glows
 float thickOf(vec3 w){ vec3 d=w-eye; float l=length(d), k=fogK.y, y=d.y*k; float f=fogK.x*exp(-eye.y*k)*l*(abs(y)>1e-3?(1.-exp(-clamp(y,-30.,30.)))/y:1.); return f*mix(1.,.35+1.35*drift(mix(eye.xz,w.xz,.8)),.85*smoothstep(8.,60.,l))+l*fogK.z; }
@@ -25,23 +27,25 @@ float net(vec2 p){ p*=.62; vec2 a=p+vec2(T*.10,T*.06), b=p*1.27-vec2(T*.08,-T*.0
 vec3 airC(vec3 d){ if(under>.5) return mix(fogC*.62,mix(fogC,sky1,.7),smoothstep(-.45,.75,d.y))+glowC*.42*bars(d); float s=max(0.,dot(d,sunD)); return mix(fogC,glowC,.62*pow(s,5.)+.10*(d.x*sunD.x>0.?1.:0.)*abs(d.x)); }
 vec3 air(vec3 c,vec3 w){ return mix(c,airC(normalize(w-eye)),1.-exp(-thickOf(w))); }
 `;
-const SKY = `vec3 sky(vec3 d,float fine){ if(under>.5){ vec2 p=d.xz/max(d.y,.06); float w=ns(p*2.2+T*.3)*.6+ns(p*5.1-T*.4)*.4; return mix(mix(fogC,sky1,.75),sky0,smoothstep(.35,.95,d.y+.35*(w-.5)))+glowC*.35*pow(w,4.); } float up=max(d.y,0.); vec3 c=mix(sky1,sky0,smoothstep(.0,.50,up)); c=mix(c,sky0*.86,smoothstep(.4,1.,up)); float s=max(0.,dot(d,sunD));
+const SKY = `vec3 sky(vec3 d,float fine){ if(under>.5){ vec2 p=d.xz/max(d.y,.06); float w=ns(p*2.2+T*.3)*.6+ns(p*5.1-T*.4)*.4; return mix(mix(fogC,sky1,.75),sky0,smoothstep(.35,.95,d.y+.35*(w-.5)))+glowC*.35*pow(w,4.); } float up=max(d.y,0.); vec3 c=mix(sky1,sky0,smoothstep(.0,.50,up)); c=mix(c,sky0*.86,smoothstep(.4,1.,up)); float s=max(0.,dot(d,sunD)), sunny=smoothstep(.95,1.25,max(lightC.r,lightC.b));   // (behind thick cloud there is no sun to see)
   vec2 p=d.xz/(up+.16); p-=wind.xy*T*.006; float k=fb(p*.62+3.), k2=fb(p*.62+3.+normalize(sunD.xz+1e-4)*.16), cl=smoothstep(.46,.70,k)*smoothstep(.0,.10,up); vec2 st=fine>.5?dabs(p*vec2(3.4,5.),2.):vec2(.5,0.);
   vec3 lit=mix(mix(sky0,shadeC*1.35,.5),mix(vec3(1.),glowC,.7),smoothstep(-.07,.10,k-k2)+.25*s); lit*=.95+.10*st.x; c=mix(c,lit,cl*(.70+.22*st.y)); c*=.985+.03*st.x;
-  c+=glowC*(.20*pow(s,8.)+.45*pow(s,120.)+1.2*smoothstep(.9994,.9998,s)); return c; }
+  c+=glowC*(.20*pow(s,8.)+.45*pow(s,120.)*sunny+1.2*sunny*smoothstep(.9994,.9998,s)); return c; }
 vec3 skyAir(vec3 d,float fine){ if(under>.5) return mix(airC(d),sky(d,fine),smoothstep(.10,.62,d.y)); float u=max(d.y,.004); float f=fogK.x*exp(-eye.y*fogK.y)/(fogK.y*max(u,.02))*.9+fogK.z*min(900.,60./u); return mix(sky(d,fine),airC(d),1.-exp(-f)); }
 `;
 const SHADE = `uniform mat4 LP; uniform highp sampler2DShadow sh;
 float shade(vec3 w){ vec3 q=(LP*vec4(w,1.)).xyz*.5+.5; if(any(lessThan(q,vec3(.004)))||any(greaterThan(q,vec3(.996)))) return 1.; float s=0.; const float e=1.3/1024.; s+=texture(sh,q); s+=texture(sh,q+vec3(e,e*.3,0.)); s+=texture(sh,q+vec3(-e*.3,e,0.)); s+=texture(sh,q+vec3(-e,-e*.3,0.)); s+=texture(sh,q+vec3(e*.3,-e,0.)); vec2 r=abs(q.xy-.5)*2.; return mix(s*.2,1.,smoothstep(.82,.99,max(r.x,r.y))); }
 `;
+/** for a layer of a place's own (engine/stage.ts): what every painter of the land is handed */
+export const LAYER = { HEAD, AIR, SKY, SHADE };
 export const SKY_V = HEAD + `out vec2 q; void main(){ q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); gl_Position=vec4(q,.99999,1.); }`;
 export const SKY_F = HEAD + AIR + SKY + `in vec2 q; out vec4 o; uniform mat3 look; uniform vec2 lens; void main(){ o=vec4(skyAir(normalize(look*vec3(q*lens,-1.)),1.),1.); }`;
 /** `grid`: how many places along it, metres between them, the first row and how many rows are left out; `sinks`: the coarse sheet lies a little lower where the fine one is */
 export const LAND_V = HEAD + AIR + `uniform mat4 PV; uniform vec4 grid; uniform float sinks; out vec3 w; void main(){ int n=int(grid.x)+1; float i=float(gl_VertexID%n), j=float(gl_VertexID/n); float x=(floor(eye.x/5.)*5./grid.y-grid.x*.5+i)*grid.y, v=(grid.z+j*grid.w+.5)/400.; float q=A0-v*(A0+B0), z=sinh(q)*14.; float y=textureLod(hgt,vec2(x/${LONG}.+${(0.5 / NX).toFixed(7)},v),0.).r; if(sinks>.5&&abs(x-eye.x)<62.&&z<30.&&z>-54.) y-=.8; w=vec3(x,y,z); gl_Position=PV*vec4(w,1.); }`;
-export const LAND_F = HEAD + GL_PACKS + AIR + SKY + SHADE + `in vec3 w; out vec4 o; uniform vec3 rock0,rock1,soil0,soil1,green; uniform vec4 K; uniform vec4 K2; uniform vec3 woods; uniform vec4 lie; uniform vec4 tread; uniform vec4 tread2;   // (lie: do dry stream beds cross it, how dusty; tread: how far its feet have come, how long a stride, how wide apart, how big a foot; tread2: how many toes)
+export const LAND_F = HEAD + GL_PACKS + AIR + SKY + SHADE + `in vec3 w; out vec4 o; uniform vec3 rock0,rock1,soil0,soil1,green; uniform vec4 K; uniform vec4 K2; uniform vec3 woods; uniform vec4 lie; uniform vec4 tread; uniform vec4 tread2;   // (lie: do dry stream beds cross it, how dusty, no trodden path; tread: how far its feet have come, how long a stride, how wide apart, how big a foot; tread2: how many toes)
 // (K: cover, worn steps, the river's height, wood; K2: soil picture, green picture, moss, packs in)
 vec3 lay(vec2 p,float l,float m){ return pk(p/m,l).xyz; }
-void main(){ vec2 p=w.xz; float d=distance(w,eye); vec4 g=texture(pic,uvOf(p)); vec3 N; N.xz=(g.xy*2.-1.); N.y=sqrt(max(.02,1.-dot(N.xz,N.xz))); float steep=1.-N.y, off=abs(p.y+.35*sin(p.x*.19)+.2*sin(p.x*.53));
+void main(){ vec2 p=w.xz; float d=distance(w,eye); vec4 g=texture(pic,uvOf(p)); vec3 N; N.xz=(g.xy*2.-1.); N.y=sqrt(max(.02,1.-dot(N.xz,N.xz))); float steep=1.-N.y, off=abs(p.y+.35*sin(p.x*.19)+.2*sin(p.x*.53))+99.*lie.z;
   float big=fb(p*.045+3.), mid=fb(p*.31+11.), fine=ns(p*2.3+5.);
   float wa=9.; if(lie.x>.5){ float q=p.x+p.y*.95-5.*sin(p.y*.16)+2.*sin(p.y*.47+1.); wa=abs(mod(q+40.,80.)-40.); }
   // strokes of paint, as large on the page near by as far off
@@ -70,7 +74,7 @@ void main(){ vec2 p=w.xz; float d=distance(w,eye); vec4 g=texture(pic,uvOf(p)); 
   // wet: darker, and where it has gathered the sky lies in it
   float wet=fogK.w; vec3 V=normalize(w-eye); float pool=wet*smoothstep(.50,.60,1.-n+.05*path+.14*(fine-.5)-.07)*(1.-gr)*(1.-rk)*smoothstep(.10,.03,steep); pool=max(pool,mud*.55*step(-50.,K.z)); pool=max(pool,hole*smoothstep(.35,.7,wet)*.8); col*=1.-.24*wet*(1.-gr)*(1.-path*.3); if(pool>.01){ vec3 r=reflect(V,normalize(vec3(rel.x*.08*(1.-pool),1.,rel.y*.08*(1.-pool)))); float fr=.10+.90*pow(1.-max(0.,-V.y),4.); col=mix(col,skyAir(r,0.)*.92,pool*fr); }
   o=vec4(air(col,w),1.); }`;
-export const WATER_V = HEAD + AIR + `uniform mat4 PV; uniform float level; out vec3 w; void main(){ vec2 c=vec2(gl_VertexID%2,gl_VertexID/2); w=vec3(eye.x+(c.x*2.-1.)*640.,level,mix(-60.,-7.,c.y)); gl_Position=PV*vec4(w,1.); }`;
+export const WATER_V = HEAD + AIR + `uniform mat4 PV; uniform float level; uniform vec2 reachZ; out vec3 w; void main(){ vec2 c=vec2(gl_VertexID%2,gl_VertexID/2); w=vec3(eye.x+(c.x*2.-1.)*640.,level,mix(reachZ.x,reachZ.y,c.y)); gl_Position=PV*vec4(w,1.); }`;
 /** the river: the sky and the banks lie in it, broken by the wind and by the current; the bed shows where it is shallow; a thread of foam at the edge */
 export const WATER_F = HEAD + AIR + SKY + SHADE + `in vec3 w; out vec4 o; uniform vec3 deep, soil0, green; uniform float bankT; uniform vec4 ring[6];
 void main(){ vec2 p=w.xz; float dep=w.y-high(p); if(dep<.0) discard; float d=distance(w,eye), g=gust(p); vec2 q=p*vec2(.55,1.3)-vec2(T*.42,0.); float e=.12; float h0=ns(q)+.5*ns(q*2.7+T*.3), hx=ns(q+vec2(e,0.))+.5*ns((q+vec2(e,0.))*2.7+T*.3), hz=ns(q+vec2(0.,e))+.5*ns((q+vec2(0.,e))*2.7+T*.3); vec2 s=vec2(hx-h0,hz-h0)/e*(.020+.05*g); vec2 q2=p*vec2(3.1,6.5)-vec2(T*1.1,0.); s+=(vec2(ns(q2),ns(q2+40.))-.5)*(.015+.09*g)*exp(-d*.02);

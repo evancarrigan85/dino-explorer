@@ -39,13 +39,13 @@ function close(who: readonly One[], W: Stand, R: Room): Stand { const [o, k] = w
 /** the same place, as someone stands there who breathes, and shifts from one foot to the other */
 const alive = (F: Stand, t: Sec): Stand => ({ ...F, a: F.a + 0.02 * Math.sin(t * 0.33 + 1), d: F.d * (1 + 0.02 * Math.sin(t * 0.46)), e: F.e * (1 + 0.02 * Math.sin(t * 0.57 + 2)) });
 /** where it will come to rest for a shot */
-const rests = (S: Shot, R: Room): Stand => { const W = whole(S.who, R); return S.kind === 'meet' ? close(S.who, W, R) : W; };
+const rests = (S: Shot, R: Room): Stand => { const W = whole(S.who, R); return S.kind === 'meet' ? close(S.who, W, R) : S.up && S.kind !== 'arrive' ? { ...W, e: W.e + S.up, v: THIRD } : W; };
 /** how long a way it is from one place to another: a long one takes it longer, or it would rush */
 const trip = (p: Stand, q: Stand) => 1 + 0.45 * Math.min(2, Math.hypot(p.x - q.x, p.z - q.z) / Math.max(p.d, q.d) + Math.abs(Math.log(p.d / q.d)) + 0.5 * Math.abs(p.a - q.a));
 /** where it stands for a shot, `u` seconds after that was asked for; and where it then goes by itself, and how far it has got. `then(j)`: the same shot, j glances ago; `long`: how much longer than usual it takes to get there */
 function stand(S: Shot, u: Sec, t: Sec, R: Room, long: number, then: (j: number) => Shot): [Stand, Stand, number] { if (R.still) { const F = rests(S, R); return [F, F, 0]; }
   const zero = (): Stand => ({ x: 0, z: 0, a: 0, d: 0, e: 0, v: 0, s: 0 }), add = (to: Stand, q: Stand, n: number, l: number) => { to.x += n * q.x; to.z += n * q.z; to.d += n * q.d; to.a += l * q.a; to.e += l * q.e; to.v += l * q.v; to.s += l * q.s; }, W = zero(), C = S.kind === 'meet' ? zero() : null; GLANCES.forEach(([, n, l], j) => { const { who } = then(j), F = whole(who, R); add(W, F, n, l); if (C) add(C, close(who, F, R), n, l); });
-  const A = alive(W, t); if (S.kind === 'arrive') return [alive({ ...W, a: W.a * 0.5 + 0.12, d: W.d * 2.2, s: W.s * 1.3 }, t), A, settle(u - 1.1, 'camera', 1, 0.13)]; if (C) return [A, alive(C, t), settle(u - 1.6 - 3.4 * (long - 1), 'camera', 1, 0.2)]; if (S.kind === 'wide') W.d *= 1.15; else if (S.kind === 'rest') W.d *= 1.08; else return [A, A, 0]; const far = alive(W, t); return [far, far, 0]; }
+  const rise = (F: Stand): Stand => S.up ? { ...F, e: F.e + S.up, v: THIRD } : F, A = alive(S.kind === 'arrive' ? W : rise(W), t); if (S.kind === 'arrive') return [alive(rise({ ...W, a: W.a * 0.5 + 0.12, d: W.d * (S.up ? 1.7 : 2.2), s: W.s * 1.3 }), t), A, settle(u - 1.1, 'camera', 1, 0.13)]; if (C) return [A, alive(C, t), settle(u - 1.6 - 3.4 * (long - 1), 'camera', 1, 0.2)]; if (S.kind === 'wide') W.d *= 1.15; else if (S.kind === 'rest') W.d *= 1.08; else return [A, A, 0]; const far = alive(rise(W), t); return [far, far, 0]; }
 
 const flat = () => 0;
 /** the lie of the ground round a place, without its small bumps */
