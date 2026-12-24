@@ -1,0 +1,26 @@
+// The frond you hold out (engine/fern.ts), painted as a real thing at arm's length: a stem with a bend in it, leaflets in pairs that grow shorter towards the tip, each with its small round lobes and a rib. The light comes
+// through it as it does through the leaves on the land, the same wind moves it, and what is eaten of it is gone from the tip down.
+import type { Layer } from './stage';
+import { LAYER } from '../land/paint';
+type V3 = [number, number, number];
+export interface Frond { /** the end in your hand and the tip (places on the land) */ a: V3; b: V3; /** how much of it is left */ left: number; /** out of your hand, in a mouth: it hangs */ free: number }
+const PAIRS = 24, ALONG = 10, LONG = 0.8;
+/** each corner: where on the stem (0 the hand, 1 the tip), how far out along its leaflet, across it (-1 to 1), which side; and for the stem itself, side 0 and round it instead */
+function made() { const V: number[] = [], I: number[] = []; for (let i = 0; i <= 22; i++) for (let k = 0; k < 5; k++) V.push(i / 22, k / 5, 0, 0, 1); for (let i = 0; i < 22; i++) for (let k = 0; k < 5; k++) { const a = i * 5 + k, b = i * 5 + (k + 1) % 5; I.push(a, a + 5, b, b, a + 5, b + 5); }
+  for (let j = 0; j < PAIRS; j++) for (const side of [1, -1]) { const s = 0.25 + 0.735 * Math.pow((j + (side > 0 ? 0 : 0.35)) / PAIRS, 0.92), o = V.length / 5; for (let i = 0; i <= ALONG; i++) for (let k = -1; k <= 1; k++) V.push(s, i / ALONG, k, side, j / PAIRS); for (let i = 0; i < ALONG; i++) for (let k = 0; k < 2; k++) { const a = o + i * 3 + k; I.push(a, a + 3, a + 1, a + 1, a + 3, a + 4); } } return { V: new Float32Array(V), I: new Uint16Array(I) }; }
+const VERT = LAYER.HEAD + LAYER.AIR + `layout(location=0) in vec3 P; layout(location=1) in vec2 Q; uniform mat4 PV; uniform vec3 a, b; uniform vec2 K; out vec3 w; out vec3 n; out vec4 uv;
+vec3 stem(float s){ vec3 up=vec3(0.,mix(.16,.05,K.y),0.); return mix(mix(a,(a+b)*.5+up,s),mix((a+b)*.5+up,b,s),s); }
+void main(){ float s=min(P.x,K.x)/max(K.x,.02), on=step(P.x,K.x), e=.01; vec3 c=stem(s), t=normalize(stem(min(1.,s+e))-stem(max(0.,s-e))+1e-5), v=normalize(eye-c), side=normalize(cross(t,v)); vec3 N0=normalize(cross(side,t)); side=normalize(side*.86+N0*.34); N0=normalize(cross(side,t));
+  if(Q.x==0.){ float r=mix(.0042,.0011,P.x), h=P.y*6.2832; n=side*cos(h)+N0*sin(h); w=c+n*r*on; uv=vec4(P.x,0.,0.,-1.); }
+  else { float q=(P.x-.25)/.75, l=${LONG.toFixed(2)}*.27*pow(max(0.,1.-q),.8)*(.55+.45*smoothstep(0.,.25,q))+.010, u=P.y, k=mix(1.18,.62,q); vec3 d=normalize(side*Q.x*sin(k)+t*cos(k)); float shiver=sin(T*(2.3+Q.y)+P.x*31.+Q.x)*.035*(.35+gust(eye.xz));
+    vec3 o=c+d*l*u-N0*l*(.30*u*u-.10*u)+N0*l*u*shiver, ac=normalize(cross(N0,d)); float wd=l*.082+.0036; w=mix(c,o+ac*P.z*wd-N0*abs(P.z)*wd*-.35,on); n=normalize(N0+d*(.6*u-.1)+ac*P.z*-.45); uv=vec4(u,P.z,q,l); }
+  gl_Position=PV*vec4(w,1.); }`;
+const FRAG = LAYER.HEAD + LAYER.AIR + LAYER.SHADE + `in vec3 w; in vec3 n; in vec4 uv; out vec4 o;
+void main(){ vec3 N=normalize(n), V=normalize(w-eye); if(dot(N,V)>0.) N=-N; vec3 c; float A=1., thin=1.; vec4 g=texture(pic,uvOf(w.xz)); float day=mix(1.,shade(w),.55)*mix(.75,1.,g.w);
+  if(uv.w<0.){ c=mix(vec3(.50,.38,.18),vec3(.42,.50,.18),smoothstep(.0,.4,uv.x)); thin=0.; }
+  else { float u=uv.x, v=abs(uv.y), many=floor(6.+uv.w*60.), z=u*many+.35*v, f=abs(fract(z)-.5)*2., lobe=mix(.52,1.,sqrt(max(0.,1.-f*f*f))), wide=pow(max(0.,1.-u*u*u),.8)*smoothstep(-.05,.05,u), d=wide*lobe-v, e=max(fwidth(v),.02); A=clamp(d/e+.5,0.,1.); if(A<.04) discard;
+    float rib=1.-smoothstep(.03,.12,v), cut=smoothstep(.62,1.,f)*smoothstep(.12,.5,v); c=mix(vec3(.16,.27,.075),vec3(.33,.43,.13),.6*uv.z+.35*(1.-f)); c*=.92+.16*ns(w.xz*90.+w.y*70.); c=mix(c,vec3(.46,.53,.24),rib*.5); c*=1.-.45*cut; N=normalize(N+vec3(0.,(fract(z)-.5)*.35,0.)); }
+  float l=dot(N,sunD), lw=thin>0.?clamp(l*.6+.4,0.,1.):max(0.,l); vec3 lit=shadeC*1.02*(.84+.16*N.y)+lightC*.78*lw*day; vec3 k=c*lit*1.1; float back=max(0.,dot(V,sunD)); k+=c*vec3(1.05,1.15,.42)*lightC*thin*(.10+.38*back*back*back)*clamp(.5-l,0.,1.)*day; k+=glowC*.06*pow(1.-max(0.,dot(N,-V)),3.)*day; o=vec4(air(k,w),A); }`;
+/** `now`: the frond at the moment being painted, or none */
+export const frondLayer = (now: () => Frond | null): Layer => ({ solid: true, paint(P) { const f = now(); if (!f || f.left < 0.03) return; const { gl } = P, m = P.keep('frond', () => { const M = made(), vao = gl.createVertexArray()!; gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, M.V, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, M.I, gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, n: M.I.length }; }), u = P.use('frond', VERT, FRAG);
+  gl.uniform3f(u('a'), ...f.a); gl.uniform3f(u('b'), ...f.b); gl.uniform2f(u('K'), f.left, f.free); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.bindVertexArray(null); } });
