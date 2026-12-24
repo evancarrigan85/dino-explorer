@@ -24,7 +24,7 @@ interface Band { id: string; name: string; color: string; start: number; end: nu
 /** the periods that have something to show, oldest first: their scenes, and animals of that time drawn in code (one of each family first; those of its own scenes where no family has them) */
 export const BANDS: Band[] = PERIODS.filter(p => p.id !== 'holocene').sort((a, b) => b.start - a.start).map(p => {
   const end = p.id === 'quaternary' ? 0 : p.end, doors = DOORS.filter(s => s.t <= p.start && s.t > end), inside = ([a, b]: [number, number]) => (a + b) / 2 <= p.start && (a + b) / 2 > end;
-  const kin = FAMILIES.map(f => f.members.filter(m => inside(m.t)).map(m => ({ id: m.id, name: m.name.replace('Tyrannosaurus rex', 'T. rex').replace('Tyrannosaurus', 'T.'), href: '#/family/' + f.id + '/' + m.id, land: f.land, key: 'data-family' })));
+  const kin = FAMILIES.map(f => f.members.filter(m => inside(m.t)).map(m => ({ id: m.id, name: m.name.replace('Tyrannosaurus rex', 'T. rex').replace('Tyrannosaurus', 'T.'), href: '#/family/' + f.id + '/' + m.id, land: m.land || f.land, key: 'data-family' })));
   const beasts: Beast[] = []; for (let k = 0; k < 9; k++) for (const f of kin) if (f[k] && beasts.length < 6) beasts.push(f[k]);
   for (const s of doors) for (const c of (s.cast || []) as { name: string }[]) { const d = drawnAs(c.name); if (d && sheetOf(d.id) && beasts.length < 4 && !beasts.some(b => b.id === d.id)) beasts.push({ id: d.id, name: c.name.replace(/^an? /, ''), href: sceneHref(s) + '?who=' + encodeURIComponent(c.name), land: '', key: 'data-who' }); }
   if ((doors.length + beasts.length) % 2 && beasts.length > 1) beasts.pop();   // (two high: an even number leaves no hole)

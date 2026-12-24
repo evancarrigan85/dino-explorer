@@ -3,7 +3,7 @@
  "name": "The raptors",
  "short": "raptor",
  "line": "Feathered hunters with a curved claw held up on each foot. Some were the size of a crow, some as long as a van.",
- "land": "dry",
+ "land": "flood",
  "members": [
   {
    "id": "velociraptor",
@@ -31,7 +31,8 @@
       "turner2012"
      ]
     }
-   ]
+   ],
+   "land": "dry"
   },
   {
    "id": "utahraptor",
@@ -80,7 +81,8 @@
       "lu2015"
      ]
     }
-   ]
+   ],
+   "land": "river"
   },
   {
    "id": "austroraptor",
@@ -157,7 +159,8 @@
       "zhang2010"
      ]
     }
-   ]
+   ],
+   "land": "lake"
   },
   {
    "id": "microraptor",
@@ -178,7 +181,8 @@
       "li2012"
      ]
     }
-   ]
+   ],
+   "land": "lake"
   },
   {
    "id": "halszkaraptor",
@@ -206,7 +210,8 @@
       "brownstein2019"
      ]
     }
-   ]
+   ],
+   "land": "dry"
   }
  ]
 }

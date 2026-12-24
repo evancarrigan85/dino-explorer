@@ -38,7 +38,8 @@
       "vanbijlert2021"
      ]
     }
-   ]
+   ],
+   "land": "river"
   },
   {
    "id": "tarbosaurus",
@@ -241,7 +242,8 @@
       "xu2012"
      ]
     }
-   ]
+   ],
+   "land": "lake"
   },
   {
    "id": "guanlong",

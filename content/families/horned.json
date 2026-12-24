@@ -24,7 +24,8 @@
       "bell2022"
      ]
     }
-   ]
+   ],
+   "land": "river"
   },
   {
    "id": "torosaurus",
@@ -45,7 +46,8 @@
       "bell2022"
      ]
     }
-   ]
+   ],
+   "land": "river"
   },
   {
    "id": "styracosaurus",
@@ -143,7 +145,8 @@
       "bell2022"
      ]
     }
-   ]
+   ],
+   "land": "dry"
   },
   {
    "id": "psittacosaurus",
@@ -164,7 +167,8 @@
       "mayr2016"
      ]
     }
-   ]
+   ],
+   "land": "lake"
   }
  ]
 }
