@@ -5,7 +5,7 @@
  "styracosaurus": { "pair": ["prickly", "sociable"], "wants": "somebody to stand a bit closer", "temper": "fond", "likes": "a crowd", "wary": "being left behind",
   "tell": { "says": "It nods hello, spikes first, and cannot think why everyone steps back.", "keys": [[0, {}], [0.4, { "raise": 0.3 }], [0.9, { "nod": 0.9, "reach": 0.3 }], [1.5, { "nod": 0.2 }], [2, { "nod": 0.8, "reach": 0.3 }], [2.8, { "raise": 0.3, "turn": -0.4 }], [3.6, { "raise": 0.3, "turn": 0.4, "tip": 0.25 }], [4.8, { "raise": 0.3, "turn": 0.4, "tip": 0.3 }], [5.4, {}]] },
   "loop": [["graze", 22], ["call", 6], ["walk", 13], ["graze", 19], ["look", 7], ["rest", 28]],
-  "job": { "says": "It cropped the lowest metre of plants. Taller neighbours fed higher up, so there was probably enough for all.", "status": "inferred", "refs": ["mallon2013"] } },
+  "job": { "says": "It cropped the lowest metre of plants. Its taller neighbours probably took the rest.", "status": "inferred", "refs": ["mallon2013"] } },
  "pachyrhinosaurus": { "pair": ["blunt", "polite"], "wants": "somebody to be at home", "temper": "playful", "likes": "hollow trees", "wary": "ice with water under it",
   "tell": { "says": "It knocks on a tree with its nose, and waits for an answer.", "keys": [[0, {}], [0.5, { "reach": -0.2, "nod": 0.2 }], [0.9, { "reach": 0.8, "nod": 0.4 }], [1.2, { "reach": 0.2, "nod": 0.3 }], [1.6, { "reach": 0.85, "nod": 0.4 }], [2.1, { "raise": 0.2 }], [2.7, { "tip": 0.5, "turn": 0.4, "raise": 0.2 }], [4.6, { "tip": 0.55, "turn": 0.45, "raise": 0.2 }], [5.2, { "reach": 0.5, "nod": 0.3 }], [5.8, {}]] },
   "loop": [["graze", 25], ["look", 6], ["walk", 11], ["browse", 16], ["scratch", 7], ["rest", 29]] },

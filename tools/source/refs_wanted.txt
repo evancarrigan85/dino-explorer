@@ -1367,3 +1367,11 @@ gracia2009 | Gracia | 2009 | Craniosynostosis in the Middle Pleistocene human Cr
 roebroeks2021 | Roebroeks | 2021 | Landscape modification by Last Interglacial Neanderthals | x:behaviours | 10.1126/sciadv.abj5567
 veatch2026 | Veatch | 2026 | Taphonomic analysis at Liang Bua reveals the behavioral and technological capabilities of Homo floresiensis | x:behaviours | 10.1126/sciadv.aeb7219
 bird2013 | Bird | 2013 | Niche construction and Dreaming logic: aboriginal patch mosaic burning and varanid lizards (Varanus gouldii) in Australia | x:behaviours | 10.1098/rspb.2013.2297
+arbour2017anky | Arbour | 2017 | Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris | x:behaviours | 10.1139/facets-2017-0063
+daver2022 | Daver | 2022 | Postcranial evidence of late Miocene hominin bipedalism in Chad | x:behaviours | 10.1038/s41586-022-04901-z
+williams2026 | Williams | 2026 | Earliest evidence of hominin bipedalism in Sahelanthropus tchadensis | x:behaviours | 10.1126/sciadv.adv0130
+cazenave2025 | Cazenave | 2025 | Postcranial evidence does not support habitual bipedalism in Sahelanthropus tchadensis: A reply to Daver et al. (2022) | x:behaviours | 10.1016/j.jhevol.2024.103557
+dirks2015 | Dirks | 2015 | Geological and taphonomic context for the new hominin species Homo naledi from the Dinaledi Chamber, South Africa | x:behaviours | 10.7554/elife.09561
+val2016 | Val | 2016 | Deliberate body disposal by hominins in the Dinaledi Chamber, Cradle of Humankind, South Africa? | x:behaviours
+ingicco2018 | Ingicco | 2018 | Earliest known hominin activity in the Philippines by 709 thousand years ago | x:behaviours | 10.1038/s41586-018-0072-8
+young2012dip | Young | 2012 | Cranial biomechanics of Diplodocus (Dinosauria, Sauropoda): testing hypotheses of feeding behaviour in an extinct megaherbivore | x:behaviours | 10.1007/s00114-012-0944-y

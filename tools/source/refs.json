@@ -23160,5 +23160,144 @@
 ],
 "first": "",
 "title_expected": "Niche construction and Dreaming logic: aboriginal patch mosaic burning and varanid lizards (Varanus gouldii) in Australia"
+},
+"arbour2017anky": {
+"doi": "10.1139/facets-2017-0063",
+"title": "Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris",
+"journal": "FACETS",
+"year": 2017,
+"authors": [
+"Arbour",
+"Mallon"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris"
+},
+"daver2022": {
+"doi": "10.1038/s41586-022-04901-z",
+"title": "Postcranial evidence of late Miocene hominin bipedalism in Chad",
+"journal": "Nature",
+"year": 2022,
+"authors": [
+"Daver",
+"Guy",
+"Mackaye",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Postcranial evidence of late Miocene hominin bipedalism in Chad"
+},
+"williams2026": {
+"doi": "10.1126/sciadv.adv0130",
+"title": "Earliest evidence of hominin bipedalism in Sahelanthropus tchadensis",
+"journal": "Science Advances",
+"year": 2026,
+"authors": [
+"Williams",
+"Wang",
+"Araiza",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Earliest evidence of hominin bipedalism in Sahelanthropus tchadensis"
+},
+"cazenave2025": {
+"doi": "10.1016/j.jhevol.2024.103557",
+"title": "Postcranial evidence does not support habitual bipedalism in Sahelanthropus tchadensis: A reply to Daver et al. (2022)",
+"journal": "Journal of Human Evolution",
+"year": 2025,
+"authors": [
+"Cazenave",
+"Pina",
+"Hammond",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Postcranial evidence does not support habitual bipedalism in Sahelanthropus tchadensis: A reply to Daver et al. (2022)"
+},
+"dirks2015": {
+"doi": "10.7554/elife.09561",
+"title": "Geological and taphonomic context for the new hominin species Homo naledi from the Dinaledi Chamber, South Africa",
+"journal": "eLife",
+"year": 2015,
+"authors": [
+"Dirks",
+"Berger",
+"Roberts",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Geological and taphonomic context for the new hominin species Homo naledi from the Dinaledi Chamber, South Africa"
+},
+"val2016": {
+"doi": "10.1016/j.jhevol.2016.02.004",
+"title": "Deliberate body disposal by hominins in the Dinaledi Chamber, Cradle of Humankind, South Africa?",
+"journal": "Journal of Human Evolution",
+"year": 2016,
+"authors": [
+"Val"
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Deliberate body disposal by hominins in the Dinaledi Chamber, Cradle of Humankind, South Africa?"
+},
+"ingicco2018": {
+"doi": "10.1038/s41586-018-0072-8",
+"title": "Earliest known hominin activity in the Philippines by 709 thousand years ago",
+"journal": "Nature",
+"year": 2018,
+"authors": [
+"Ingicco",
+"van den Bergh",
+"Jago-on",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Earliest known hominin activity in the Philippines by 709 thousand years ago"
+},
+"young2012dip": {
+"doi": "10.1007/s00114-012-0944-y",
+"title": "Cranial biomechanics of Diplodocus (Dinosauria, Sauropoda): testing hypotheses of feeding behaviour in an extinct megaherbivore",
+"journal": "Naturwissenschaften",
+"year": 2012,
+"authors": [
+"Young",
+"Rayfield",
+"Holliday",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"x:behaviours"
+],
+"first": "",
+"title_expected": "Cranial biomechanics of Diplodocus (Dinosauria, Sauropoda): testing hypotheses of feeding behaviour in an extinct megaherbivore"
 }
 }

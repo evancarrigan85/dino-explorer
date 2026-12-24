@@ -28,5 +28,6 @@
   "job": { "says": "It ate whatever was small enough. One had eaten a bird, others a fish, a lizard, and a mammal the size of a mouse.", "status": "documented", "refs": ["oconnor2011", "xing2013", "oconnor2019", "hone2022"] } },
  "halszkaraptor": { "pair": ["dignified", "sneezy"], "wants": "something wriggly in the shallows", "temper": "fond", "likes": "still water at dawn", "wary": "bubbles",
   "tell": { "says": "It gets water up its nose every single time, and is surprised every single time.", "keys": [[0, {}], [0.5, { "reach": 0.3, "nod": 0.5 }], [1.1, { "nod": 1, "reach": 0.7 }], [1.8, { "nod": 0.3, "raise": 0.4 }], [2.5, { "raise": 0.8, "nod": -0.4, "lid": 0.7 }], [2.8, { "nod": 0.7, "reach": 0.5, "lid": 1, "puff": 0.7 }], [3.3, { "raise": 0.4, "puff": 0.5 }], [4.4, { "raise": 0.4, "turn": 0.4, "tip": 0.2 }], [5.1, {}]] },
-  "loop": [["swim", 19], ["wade", 12], ["stalk", 10], ["feed", 8], ["preen", 13], ["shake", 3], ["rest", 17]] }
+  "loop": [["swim", 19], ["wade", 12], ["stalk", 10], ["feed", 8], ["preen", 13], ["shake", 3], ["rest", 17]],
+  "job": { "says": "It may have been a raptor that swam for its food, in the pools of a desert. Not everyone agrees.", "status": "inferred", "refs": ["cau2017", "brownstein2019"] } }
 }
