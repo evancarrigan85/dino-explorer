@@ -21,7 +21,7 @@ const herd = (id: string, name: string, sheet: string, foot: Foot, print: [numbe
 const AF = 'Australopithecus afarensis';
 /** who is here: the animals whose prints are named from this same ash, and no others. The names are the scene file's (content/dioramas/laetoli.json) */
 export const ACTORS: Actor[] = [
-  { id: 'g1', name: AF, sheet: 'l-small', foot: 0, print: [0.18, 0.082], deep: 0.9, way: along(-0.42, 1.25, 0) },
+  { id: 'g1', name: AF, sheet: 'l-small', foot: 0, print: [0.18, 0.082], deep: 0.9, way: along(-0.42, 0.75, 0) },
   { id: 'g2', name: AF, sheet: 'l-lead', foot: 0, print: [0.215, 0.1], deep: 1, way: along(0.2, 1.6, 0) },
   { id: 'g3', name: AF, sheet: 'l-next', foot: 0, print: [0.215, 0.1], deep: 1, way: along(0.2, 1.6, LATE) },   // (the very same way, a few steps later: so its feet come down in the first one's prints)
   ...herd('hare', 'Hares', 'l-hare', 4, [0.06, 0.03], 0.7, 2, [[0, -2.7, 13.5, 'alert'], [7.5, -2.7, 13.5, 'alert'], [9.5, -8, 20], [30, -9, 23, 'feed'], [132, -10, 24, 'feed']], 1.6),
@@ -56,22 +56,38 @@ export class Walk {
 }
 /** where the first walker is, for the reader to follow; the reader stops when the walk is over */
 export function leader(t: number): V3 { const [x, z] = on(ACTORS[1], Math.min(t, WALK)); return [x, 0, z]; }
-/** which way the reader's eyes are led, a little left of the walkers, towards whatever the line below is about (seconds, how far round) */
-const LOOK: [number, number][] = [[0, -0.36], [26, -0.36], [31, -0.31], [41, -0.36], [48, -0.62], [53, -0.5], [60, -0.36], [92, -0.3], [100, -0.12], [132, -0.12]];
-export const led = (t: number) => { for (let i = 1; i < LOOK.length; i++) if (t < LOOK[i][0]) return LOOK[i - 1][1] + (LOOK[i][1] - LOOK[i - 1][1]) * sm(LOOK[i - 1][0], LOOK[i][0], t); return LOOK[LOOK.length - 1][1]; };
+/** how the reader is led, second by second: how far round the walkers to stand (0 is right behind them, and west of north is less), and how far to turn the head aside from
+ *  them, so that what the line below speaks of stands clear of their backs. It opens in front, on their faces, and swings round behind */
+const LOOK: [number, number, number][] = [[0, -2.55, 0], [4.5, -2.2, 0], [14, -0.42, 0], [27, -0.40, 0], [31, -0.30, -0.13], [40, -0.30, -0.13], [47, -0.52, -0.12], [54, -0.46, -0.13], [62, -0.36, -0.05], [92, -0.34, 0], [101, -0.26, 0.05], [118, -0.26, 0.05], [121, -0.05, 0], [132, -0.05, 0]];
+export const led = (t: number): [number, number] => { for (let i = 1; i < LOOK.length; i++) if (t < LOOK[i][0]) { const a = LOOK[i - 1], b = LOOK[i], u = sm(a[0], b[0], t); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; } const e = LOOK[LOOK.length - 1]; return [e[1], e[2]]; };
 
 const mixC = (a: string, b: string, u: number): V3 => { const p = rgbOf(a), q = rgbOf(b); return [0, 1, 2].map(i => p[i] + (q[i] - p[i]) * u) as V3; };
 /** thorn trees, bushes and grass, each built of separate strokes with a place of their own in the air, so that they turn as you walk by */
-export function plants(): Dab[] {
-  const D: Dab[] = [];
+// (open ground where something is to be seen: where the little antelopes stand, where the horses come through, and beside the walkers as they set out)
+const CLEAR = [[-4.6, 36.5, 4.6], [-7, 30, 3], [-9, 51, 5], [-7, 58, 5], [-5, 66, 4.6]];
+const makers = (D: Dab[]) => {
   const limb = (p: V3, q: V3, w: number, c: V3, sway = 0) => D.push({ p, n: [q[0] - p[0], q[1] - p[1], q[2] - p[2]], c, s: w, tall: 1, lean: 0, sway, kind: 2 });
   const tree = (x: number, z: number, H: number, k: number) => { const bark = mixC('#6d5a48', '#8f7a62', hash(k, 1)), lean = (hash(k, 2) - 0.5) * 0.8, f: V3 = [x + lean * 0.5, H * 0.42, z]; limb([x, 0, z], f, 0.045 * H, bark); const n = 5 + Math.floor(hash(k, 3) * 3); for (let i = 0; i < n; i++) { const a = i / n * 6.28 + hash(k, i, 4), r = H * (0.26 + 0.3 * hash(k, i, 5)), top: V3 = [f[0] + Math.cos(a) * r + lean, H * (0.78 + 0.16 * hash(k, i, 6)), f[2] + Math.sin(a) * r], mid: V3 = [f[0] + (top[0] - f[0]) * 0.55, f[1] + (top[1] - f[1]) * 0.45, f[2] + (top[2] - f[2]) * 0.55]; limb(f, mid, 0.022 * H, bark); limb(mid, top, 0.013 * H, bark);
       const R = H * (0.24 + 0.1 * hash(k, i, 7)), m = Math.round(70 + H * 14); for (let j = 0; j < m; j++) { const b = hash(k * 31 + i, j, 1) * 6.28, u = Math.sqrt(hash(k * 31 + i, j, 2)), v = hash(k * 31 + i, j, 3), nx = Math.cos(b) * u, nz = Math.sin(b) * u, ny = (v - 0.35) * 0.42 * Math.sqrt(1 - u * u * 0.8); D.push({ p: [top[0] + nx * R, top[1] + ny * R, top[2] + nz * R], n: [nx * 0.7, 0.25 + ny * 2.2, nz * 0.7], c: mixC(hash(k, j, 8) > 0.5 ? '#6f7f45' : '#58693a', '#a39f58', hash(k, j, 9) * 0.8), s: H * (0.022 + 0.024 * hash(i, j, 4)), tall: 0.46, lean: (hash(i, j, 5) - 0.5) * 1.1, sway: 0.5, kind: 0 }); } } };
   const bush = (x: number, z: number, H: number, k: number) => { const n = Math.round(26 + H * 26); for (let i = 0; i < 5; i++) limb([x, 0, z], [x + (hash(k, i, 1) - 0.5) * H, H * 0.7, z + (hash(k, i, 2) - 0.5) * H], 0.014, mixC('#6d5a48', '#8f7a62', hash(k, i))); for (let j = 0; j < n; j++) { const a = hash(k, j, 3) * 6.28, u = Math.sqrt(hash(k, j, 4)), v = hash(k, j, 5), nx = Math.cos(a) * u, nz = Math.sin(a) * u, ny = v * Math.sqrt(1.05 - u * u); D.push({ p: [x + nx * H * 0.75, H * (0.2 + 0.85 * ny), z + nz * H * 0.75], n: [nx, ny + 0.2, nz], c: mixC('#5c6c3c', '#a0a05a', hash(k, j, 6)), s: H * (0.07 + 0.06 * hash(k, j, 7)), tall: 0.55, lean: (hash(k, j, 8) - 0.5) * 2, sway: 0.4, kind: 0 }); } };
   const grass = (x: number, z: number, H: number, k: number, n: number) => { for (let i = 0; i < n; i++) { const a = hash(k, i, 1) * 6.28, r = hash(k, i, 2) * H * 0.28, o = 0.25 + 0.75 * hash(k, i, 3); D.push({ p: [x + Math.cos(a) * r, 0, z + Math.sin(a) * r], n: [Math.cos(a) * 0.34, 1, Math.sin(a) * 0.34], c: mixC(hash(k, i, 4) > 0.45 ? '#c0a862' : '#8a944f', '#e2d199', hash(k, i, 5) * 0.7), s: 0.0065 + 0.005 * hash(k, i, 6), tall: H * o, lean: H * 0.16, sway: 0.09 * H, kind: 1 }); } };
+  return { limb, tree, bush, grass }; };
+export function plants(): Dab[] {
+  const D: Dab[] = [], { tree, bush, grass } = makers(D);
   // trees stand in loose groves with open ground between, thicker on the left; none in the walkers' way
   [[-9, 27, 5.2], [-13.5, 33, 6.3], [-17, 24, 4.6], [-22, 44, 6.8], [-31, 38, 5.4], [-12, 58, 6], [9.5, 43, 5.8], [15, 50, 6.6], [24, 58, 5.6], [31, 40, 6.2], [13, 86, 6.4], [-6.5, 92, 5.8], [-28, 74, 6.6], [40, 82, 6.8], [22, 104, 6.6], [-16, 112, 6.4], [6.5, 118, 7], [-44, 60, 6.2], [52, 60, 6], [-40, 104, 6.8], [34, 124, 7], [-10, 134, 6.6], [-24, 138, 6], [-34, 128, 7], [9, 146, 6.4], [-3.5, 158, 6.8], [-18, 162, 6.2], [20, 150, 6.8], [-52, 96, 6.4], [-9.5, 74, 5.6], [12, -12, 5.6], [-15, -14, 6]].forEach(([x, z, H], i) => tree(x, -z, H, i + 3));
   // thickets of bushes with open ground between them, and some grass, but not much (genise2018: “poor grass cover”)
-  for (let c = 0; c < 62; c++) { const cz = -12 + hash(c, 2, 40) * 168, side = hash(c, 1, 40) < 0.62 ? -1 : 1, cx = side * (5.2 + Math.pow(hash(c, 4, 40), 1.3) * (16 + Math.abs(cz) * 0.32)), n = 2 + Math.floor(hash(c, 5, 40) * 5); for (let i = 0; i < n; i++) { const x = cx + (hash(c, i, 41) - 0.5) * 4.6, z = cz + (hash(c, i, 42) - 0.5) * 4.6; if (Math.abs(x) > 3.6) bush(x, -z, 0.4 + 0.95 * hash(c, i, 43), c * 7 + i + 60); } }
+  for (let c = 0; c < 62; c++) { const cz = -12 + hash(c, 2, 40) * 168, side = hash(c, 1, 40) < 0.62 ? -1 : 1, cx = side * (5.2 + Math.pow(hash(c, 4, 40), 1.3) * (16 + Math.abs(cz) * 0.32)), n = 2 + Math.floor(hash(c, 5, 40) * 5); for (let i = 0; i < n; i++) { const x = cx + (hash(c, i, 41) - 0.5) * 4.6, z = cz + (hash(c, i, 42) - 0.5) * 4.6; if (Math.abs(x) > 3.6 && !CLEAR.some(([a, b, r]) => Math.hypot(x - a, z - b) < r) && !(x > 2 && x < 9 && z < 14)) bush(x, -z, 0.4 + 0.95 * hash(c, i, 43), c * 7 + i + 60); } }
   for (let i = 0; i < 700; i++) { const c = Math.floor(i / 7), cx = (hash(c, 1, 50) - 0.5) * 44, cz = -9 + hash(c, 2, 50) * 118, x = cx + (hash(i, 1, 51) - 0.5) * 2.6, z = cz + (hash(i, 2, 51) - 0.5) * 2.6; if (Math.abs(x) > 1.6) grass(x, -z, 0.2 + 0.36 * hash(i, 3, 51), i + 400, Math.abs(x) < 12 ? 15 : 8); }
+  return D; }
+
+/** the dig, long after: the trench cleared down to the old ground (west and east side, north and south end, metres), dry grass and thorn trees round it, pegs and string along
+ *  its edges, and a brush. The trail was cleared by hand (leakey1981); how the trench lay and what stood round it are this picture's */
+export const DIG: [number, number, number, number] = [-1.75, 1.7, -98, -60];
+export function digSite(): Dab[] { const D: Dab[] = [], { limb, tree, bush, grass } = makers(D), [w, e, n, s] = DIG, wood = rgbOf('#b98f5a'), line = rgbOf('#efe6d0');
+  for (const x of [w - 0.16, e + 0.16]) for (let z = n; z <= s; z += 2) { limb([x, 0, z], [x + 0.02 * Math.sin(z), 0.34, z], 0.018, wood); if (z < s) limb([x, 0.29, z], [x, 0.28, z + 2], 0.0055, line); }
+  for (let i = 0; i < 640; i++) { const x = (hash(i, 1, 70) - 0.5) * 46, z = n - 16 + hash(i, 2, 70) * 60; if (x > w - 0.35 && x < e + 0.35 && z > n - 0.3) continue; grass(x, z, 0.16 + 0.3 * hash(i, 3, 70), i + 900, Math.abs(x) < 9 ? 13 : 7); }
+  [[-15, -112, 4.6], [-24, -124, 5], [17, -120, 4.8], [30, -134, 5.4], [-7, -146, 5], [8, -158, 5.4], [-40, -140, 5.4], [44, -150, 5.6]].forEach(([x, z, H], i) => tree(x, z, H, i + 90)); for (let i = 0; i < 16; i++) bush((hash(i, 1, 80) - 0.5) * 60, n - 6 - hash(i, 2, 80) * 40, 0.4 + 0.4 * hash(i, 3, 80), i + 700);
+  // (the brush: a wooden handle and a row of bristles, laid down beside the prints)
+  limb([0.86, 0.02, -78.3], [0.98, 0.035, -78.52], 0.022, wood); for (let i = 0; i < 26; i++) limb([0.80 + 0.055 * (i % 13) / 12, 0.02, -78.26 + 0.03 * (i % 13) / 12], [0.74 + 0.08 * (i % 13) / 12, 0.006, -78.14 + 0.03 * (i % 13) / 12], 0.007, rgbOf(i % 2 ? '#6b4a30' : '#8a6644'));
   return D; }
