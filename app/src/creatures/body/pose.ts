@@ -45,7 +45,7 @@ export const duty = (run: number) => mix(0.62, 0.44, run);
 const far3 = (p: V3, r: V3) => Math.hypot(p[0] - r[0], p[1] - r[1], p[2] - r[2]), legOf = (g: Leg3) => far3(g.at, g.mid) + far3(g.mid, g.low);   // (one whose legs stand out to the side steps as far as the leg is long, not as far as it is high)
 const SPAN = new WeakMap<Body, number>();   // (how far in front of its joint the shorter pair of legs can set a foot down: nobody strides further than that)
 const spanOf = (b: Body) => { let q = SPAN.get(b); if (q === undefined) { q = Math.min(...[b.hind, b.fore].filter(g => !!g).map(g => { const l = legOf(g!) + far3(g!.low, g!.ball) * 0.94, y = g!.at[1] * 0.97 - g!.ball[1]; return Math.max(b.hind.at[1] * 0.38, Math.sqrt(Math.max(0, l * l - y * y)) * 0.92 + g!.at[0] - g!.ball[0]); })); SPAN.set(b, q); } return q; };
-export const stepOf3 = (b: Body, run = 0) => Math.min((b.step ?? (b.hind.out ? legOf(b.hind) * 0.5 : b.hind.at[1] * 0.36)) * (1 + 0.4 * run), spanOf(b) / 1.12);
+export const stepOf3 = (b: Body, run = 0) => Math.min((b.step ?? (b.hind.out ? legOf(b.hind) * 0.5 : b.hind.at[1] * 0.36)) * (1 + 0.4 * run), spanOf(b) / 1.15);
 /** the ground one stride covers, shares of the length */
 export const strideOf3 = (b: Body, run = 0) => 2 * stepOf3(b, run) / duty(run);
 /** one foot: how far before the hip, how high, and how far its heel is up (radians) */
@@ -60,9 +60,9 @@ export function dipOf(b: Body) { let q = DIPS.get(b); if (q) return q; if (b.per
   let d = two ? 0.3 : 0.06, n = 0; while (n < most && low(d, n) > 0.004) n += 0.02; while (d < (two ? 0.95 : 0.42) && low(d, n) > 0.004) d += 0.02; q = { d, n, h }; DIPS.set(b, q); return q; }
 
 /** what a body can do, worked out once: how long its neck and its trunk are; how much its back gives (a cat's does, an elephant's hardly); how much its neck turns; and whether it is a feathered thing on two legs */
-interface Can { neck: number; trunk: number; gives: number; turns: number; plumed: boolean; at: Map<string, number> }
+interface Can { neck: number; trunk: number; gives: number; turns: number; plumed: boolean; names: string[]; at: Map<string, number> }
 const CAN = new WeakMap<Body, Can>();
-export const canOf = (b: Body): Can => { let q = CAN.get(b); if (q) return q; const S = b.spine, far = (i: number, j: number) => { let d = 0; for (; i < j; i++) d += Math.hypot(S[i + 1][0] - S[i][0], S[i + 1][1] - S[i][1]); return d; }, neck = far(b.neck, S.length - 1); q = { neck, trunk: far(b.hip, b.neck) || 0.1, gives: !b.fore ? 0.5 : b.heavy === 0 ? 0.3 : { paw: 1, claws: 0.75, hoof: 0.6, pad: 0.45, bird: 1, sole: 1 }[b.fore.foot], turns: Math.max(0.55, Math.min(1, neck / (b.hind.at[1] * 0.4))), plumed: !b.fore && !b.person && (!!b.quills?.length || !!b.meat?.some(m => m.stuff === 5)), at: new Map(bonesOf(b).map((n, i) => [n, i * 12])) }; CAN.set(b, q); return q; };
+export const canOf = (b: Body): Can => { let q = CAN.get(b); if (q) return q; const S = b.spine, far = (i: number, j: number) => { let d = 0; for (; i < j; i++) d += Math.hypot(S[i + 1][0] - S[i][0], S[i + 1][1] - S[i][1]); return d; }, neck = far(b.neck, S.length - 1); q = { neck, trunk: far(b.hip, b.neck) || 0.1, gives: !b.fore ? 0.5 : b.heavy === 0 ? 0.3 : { paw: 1, claws: 0.75, hoof: 0.6, pad: 0.45, bird: 1, sole: 1 }[b.fore.foot], turns: Math.max(0.55, Math.min(1, neck / (b.hind.at[1] * 0.4))), plumed: !b.fore && !b.person && (!!b.quills?.length || !!b.meat?.some(m => m.stuff === 5)), names: bonesOf(b), at: new Map(bonesOf(b).map((n, i) => [n, i * 12])) }; CAN.set(b, q); return q; };
 /** a turn made only part of the way, and one part of the way from one to another */
 const some = (q: Q, u: number): Q => { const w = 1 - u + u * Math.abs(q[3]), s = q[3] < 0 ? -u : u, l = Math.hypot(q[0] * u, q[1] * u, q[2] * u, w) || 1; return [q[0] * s / l, q[1] * s / l, q[2] * s / l, w / l]; };
 const between = (a: Q, b: Q, u: number): Q => { const s = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -u : u, q = a.map((v, i) => v * (1 - u) + b[i] * s) as Q, l = Math.hypot(...q) || 1; return q.map(v => v / l) as Q; };

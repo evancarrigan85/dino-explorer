@@ -10,6 +10,8 @@ import { duty, footAt, lagOf, stepOf3, type Heft, type Now } from './pose';
 import { slow, Spring } from '../../engine/spring';
 import type { Move, Pose } from '../../engine/types';
 const G = 9.8, wrap = (a: number) => { a %= Math.PI * 2; return a > Math.PI ? a - Math.PI * 2 : a < -Math.PI ? a + Math.PI * 2 : a; }, cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (u: number) => { const x = cl(u); return x * x * (3 - 2 * x); }, ease = (now: number, to: number, dt: number, s: number) => now + (to - now) * (1 - Math.exp(-dt / s));
+/** how much of its easy step it takes, going at this speed: short when it hardly moves, long when it strides out (at T. rex's own pace that is the two steps in three seconds gait.ts asks for) */
+const stretchOf = (fr: number) => cl(0.62 + 1.6 * Math.sqrt(fr), 0.5, 1.15);
 /** x, z: the spot of ground it stands on; ox, oz: how far that is from where it would be under an even stride (shares of the length); up: how far it is lifted as it is brought home */
 interface Foot { x: number; z: number; ox: number; oz: number; down: boolean; lx: number; lz: number; up: number }
 const TAIL = 5, RISE = 3;
@@ -28,7 +30,7 @@ export class Mover {
     const turn = wrap(h - this.h); if (this.fresh) this.join(far / dt, turn / dt, lead); const n = Math.max(1, Math.ceil(dt * 60 - 1e-6)), { x: x0, z: z0, h: h0, lead: l0 } = this; for (let i = 1; i <= n; i++) { const u = i / n; this.step(x0 + dx * u, z0 + dz * u, h0 + turn * u, dt / n, l0 + (lead - l0) * u); } }
   /** met on its way: it is taken to have been going like this for some time, so it does not set off afresh */
   private join(v: number, spin: number, lead: number) { this.fresh = false; const V = Math.sqrt(G * this.b.hind.at[1] * this.len), fr = (v / V) ** 2, aim = this.aim(lead, spin); if (v < V * 0.04) return;   // (all but standing: it may yet be about to set off)
-    this.v = this.fast = this.late = v; this.spin = spin; this.go = cl((v / V + Math.abs(spin) * 0.12) * 14); this.off = this.go > 0.05; this.run = cl((fr - 0.22) / 0.6, 0, this.b.heavy ?? 1); this.reach = cl(0.5 + 1.5 * Math.sqrt(fr), 0.5, 1.12); this.quick = sm((v / V - 0.01) / 0.07); this.body.set(this.quick); this.bank.set(this.leans()); for (const s of [this.eye, this.head, this.neck, this.chest]) s.set(aim); this.lead = lead; let y = this.h; for (const s of this.tail) { s.set(y, spin); y = s.y; } for (const f of this.feet) { f.down = false; f.ox = f.oz = 0; } this.tread(0); }
+    this.v = this.fast = this.late = v; this.spin = spin; this.go = cl((v / V + Math.abs(spin) * 0.12) * 14); this.off = this.go > 0.05; this.run = cl((fr - 0.22) / 0.6, 0, this.b.heavy ?? 1); this.reach = stretchOf(fr); this.quick = sm((v / V - 0.01) / 0.07); this.body.set(this.quick); this.bank.set(this.leans()); for (const s of [this.eye, this.head, this.neck, this.chest]) s.set(aim); this.lead = lead; let y = this.h; for (const s of this.tail) { s.set(y, spin); y = s.y; } for (const f of this.feet) { f.down = false; f.ox = f.oz = 0; } this.tread(0); }
   /** where its eyes want to be, from the way its hips face: the way it means to go, and round the bend it is already in */
   private aim(lead: number, spin: number) { return cl(lead + spin * 0.3 * this.k, -1.1, 1.1); }
   /** how far it leans into a turn: as far as a runner must not to fall outwards, and half as much again, to be seen */
@@ -38,7 +40,7 @@ export class Mover {
   private step(x: number, z: number, h: number, d: number, lead: number) { const { b, len: L, k } = this, hip = b.hind.at[1] * L, V = Math.sqrt(G * hip), far = Math.hypot(x - this.x, z - this.z), turn = h - this.h, v = far / d;
     this.v = ease(this.v, v, d, 0.15); this.fast = ease(this.fast, v, d, 0.05); this.late = ease(this.late, this.fast, d, 0.16 * k + 0.05); this.spin = ease(this.spin, turn / d, d, 0.12); this.x = x; this.z = z; this.h = h; this.lead = lead;
     const fr = this.v * this.v / (G * hip), going = cl((this.v / V + Math.abs(this.spin) * 0.12) * 14); if (!this.off && going > 0.04) this.setOff(); else if (going < 0.015 && this.go < 0.05) this.off = false;
-    this.go = ease(this.go, going, d, 0.18); this.run = ease(this.run, cl((fr - 0.22) / 0.6, 0, b.heavy ?? 1), d, 0.3); this.reach = ease(this.reach, cl(0.5 + 1.5 * Math.sqrt(fr), 0.5, 1.12), d, 0.3); this.phase += (far / L + Math.abs(turn) * 0.16) / (2 * stepOf3(b, this.run) * this.reach / duty(this.run));
+    this.go = ease(this.go, going, d, 0.18); this.run = ease(this.run, cl((fr - 0.22) / 0.6, 0, b.heavy ?? 1), d, 0.3); this.reach = ease(this.reach, stretchOf(fr), d, 0.3); this.phase += (far / L + Math.abs(turn) * 0.16) / (2 * stepOf3(b, this.run) * this.reach / duty(this.run));
     // its weight. `quick` is whether it is under way at all; the body follows that late, first the wrong way, and swings past. So it hangs back as it sets off and is carried on as it stops
     this.quick = sm((this.fast / V - 0.01) / 0.07); this.body.to(this.quick, d); this.rush.to(cl((this.fast - this.late) / (V * (0.16 * k + 0.05)) * 0.3 * k, -1, 1), d); this.bank.to(this.leans(), d); const push = this.body.y - this.quick, aim = this.aim(lead, this.spin);
     // into a turn: the eyes, the head, the neck, the chest; and last the tail, each part of it following the one before
