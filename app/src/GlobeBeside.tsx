@@ -13,14 +13,8 @@
 // written by a model, and the card's own hedge (“up to”, “perhaps”, “under”, “or more”) stays inside the sentence.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties, type FormEvent } from 'react';
 import { silUrl, type Life } from './GlobeLife';
+import { KEY, readerCm, YOU_DEFAULT, YOU_MIN, YOU_MAX } from './reader';
 
-const KEY = 'beforeus.height';                         // as ENTRY_H in the classic view: the two views share the reader's height
-export const YOU_DEFAULT = 140, YOU_MIN = 50, YOU_MAX = 230;
-/** the reader's height in cm, and whether they gave it (else a ten-year-old's, about 140 cm, as the classic view takes) */
-export function readerCm(): { cm: number; set: boolean } {
-  try { const v = +(localStorage.getItem(KEY) || 0); if (v >= YOU_MIN && v <= YOU_MAX) return { cm: v, set: true }; } catch { /* no storage: the default */ }
-  return { cm: YOU_DEFAULT, set: false };
-}
 function keep(cm: number | null) { try { if (cm == null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(cm)); } catch { /* private mode: it holds for this visit */ } }
 
 // ── the words ──

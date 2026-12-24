@@ -1,5 +1,22 @@
-import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Which pieces each screen is made of (docs/SMOOTH.md, rule 6), written into the page itself: so the browser asks for the ones its address needs at once, all together, and does not find them out one after another; and
+// so that src/ahead.ts knows what the next tap would need. `scene`: one looked at from above or from the side; `stand` and `walk`: one stood in, one walked through; `beast`: the animals, for the row on the globe.
+const SCREENS: Record<string, string[]> = { globe: ['/src/Globe3D.tsx'], scene: ['/src/Diorama.tsx'], stand: ['/src/Living.tsx', '/src/places/hellcreek/index.ts'], walk: ['/src/Walk.tsx'], family: ['/src/FamilyView.tsx'], events: ['/src/EventsView.tsx'], home: ['/src/Home.tsx'] };
+const pieces = (): Plugin => ({ name: 'pieces', apply: 'build', transformIndexHtml: { order: 'post', handler(html, ctx) { const all = Object.values(ctx.bundle || {}).filter(c => c.type === 'chunk'), by = new Map(all.map(c => [c.fileName, c])), first = all.find(c => c.isEntry && c.fileName === ctx.chunk?.fileName) || all.find(c => c.isEntry)!;
+  const needs = (f: string, into = new Set<string>()) => { if (into.has(f) || !by.has(f)) return into; into.add(f); for (const i of by.get(f)!.imports) needs(i, into); return into; }, had = needs(first.fileName), file = (src: string) => all.find(c => c.facadeModuleId?.endsWith(src))?.fileName;
+  const P = Object.fromEntries(Object.entries(SCREENS).map(([k, src]) => [k, [...new Set(src.flatMap(s => { const f = file(s); if (!f) throw Error('no piece of its own: ' + s); return [...needs(f)]; }))].filter(f => !had.has(f)).map(f => './' + f)]));
+  const list = JSON.parse(readFileSync(new URL('./src/content/index.json', import.meta.url), 'utf8')).sites as { id: string; stand?: boolean; land?: string }[], of = Object.fromEntries(list.map(s => [s.id, [s.stand ? 'walk' : s.land === 'country' ? 'stand' : 'scene', './' + (file('/src/content/diorama/' + s.id + '.json') || '')]]).filter(([, [, f]]) => (f as string).length > 2));
+  return { html: html.replace('/*pieces*/', () => `window.__pieces=${JSON.stringify(P)};var S=${JSON.stringify(of)};`), tags: [] }; } } });
+
+// The globe's own copy of the 3D engine, cut down to what the globe calls. The unlisted 3D scene (src/scene/World.tsx) hands the whole engine to its library, and one copy shared between the two made every reader of the
+// globe fetch all of it.
+const OWN = '?globe', ownThree = (): Plugin => ({ name: 'globe-three', apply: 'build', enforce: 'pre', async resolveId(id, from) { if (!from) return null; const mine = from.endsWith(OWN), start = /\/src\/(Globe3D\.tsx|globeControls\.ts)$/.test(from) && /^three(\/|$)/.test(id); if (!mine && !start) return null; const r = await this.resolve(id, mine ? from.slice(0, -OWN.length) : from, { skipSelf: true }); return r && !r.external ? { ...r, id: r.id + OWN } : r; },
+  load(id) { return id.endsWith(OWN) ? readFileSync(id.slice(0, -OWN.length), 'utf8') : null; } });
+
 // base './': the built app works from any folder (a preview link, a sub-path of the live site)
-export default defineConfig({ base: './', plugins: [react()], build: { target: 'es2022', chunkSizeWarningLimit: 1600 } });
+export default defineConfig({ base: './', plugins: [ownThree(), react(), pieces()], build: { target: 'es2022', chunkSizeWarningLimit: 1600,
+  // (what hardly ever changes has a file of its own, so a new release does not make anyone fetch it again)
+  rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'three', test: /[\\/]three[\\/].*\?globe$/ }, { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }] } } } } });

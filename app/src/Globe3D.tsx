@@ -10,30 +10,36 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GlobeControls } from './globeControls';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { loadEngine, startEngine, timeWords, periodAt } from './Home';
+import { loadEngine, startEngine, timeWords, periodAt } from './earth';
 import { Speed } from './Speed';
 import { TimeDial, T_MAX, type DialMark } from './TimeDial';
 import { TimeScrub, TRUTH_KEY, playPace, playStep } from './TimeScrub';
-import { howParas, Q, HOW_TITLE, type HowId } from './GlobeHow';
+import { Q, HOW_TITLE, type HowId, type HowCtx } from './GlobeHow';
 import { SurePanel, sureWords } from './GlobeSure';
 import { GlobeFind, type FindItem } from './GlobeFind';
 import { tempAt, warmthOf, thenIn, thenOf, ledeOf, ThenCard, YouRow, YouNote, type First, type TownSay, type Share, type Engine as ThenEngine } from './GlobeThen';
-import { FACE_VS, FACE_FS, cutFrame, InsideCard, innerAt, drawnOf, trueOf, R_KM, PREM, loadTomo, loadLitho, tomoWeight, dvsAt, lithoAt, partAt,
-  type LayerId, type InsidePapers, type Here, type Tomo, type Litho } from './GlobeInside';
+import { FACE_VS, FACE_FS, cutFrame, innerAt, drawnOf, trueOf, R_KM, PREM, loadTomo, loadLitho, tomoWeight, dvsAt, lithoAt, partAt,
+  type LayerId, type Here, type Tomo, type Litho } from './GlobeInside';
 import periodsJson from './content/periods.json';
 import { besideProbe, besideAll } from './GlobeBeside';
 import { SiteStory, siteAt, siteById } from './GlobeSite';
 import { SceneRow, sceneHref } from './GlobeDoor';
 import { PlaceStory, castOf, groupsOf, rowsOf, tiesOf, weatherSay, recordSay, standSay, castTitle, whereWords, siteName, castSize, edgeSay, landOf, SPOT_KM, type Cast, type CastRow } from './GlobePlace';
-import { Alongside, Meals, WebView, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
-import { loadLife, loadTrees, loadRanges, treeOf, alive, standsAt, homeT, best, silUrl, monoOf, GROUP, LifeList, LifeCard, Branch, TreeView, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
-import sitesJson from './content/sites.json';
-import eventsJson from './content/events.json';
+import { Alongside, Meals, loadTogether, loadWebs, withRows, withWord, mealsOf, linkWord, farOf, movedWords, latWord, type Together, type Web, type Moves } from './GlobeTogether';
+import { loadLife, loadTrees, loadRanges, treeOf, alive, standsAt, homeT, best, silUrl, monoOf, GROUP, type Life, type Paper, type Tree, type Ranges } from './GlobeLife';
+import { EVENTS, SITES } from './atlas';
+import { cardOf } from './pictures';
+import { piece } from './pieces';
+import type { InsidePapers } from './GlobeInsideCard';
 import globeJson from './content/globe.json';
-import type { Site } from './types';
-import type { PaintedEvent } from './EventsView';
 import { authors } from './cite';
 import { seen, Seen } from './seen';
+
+// the cards the globe opens are a piece of their own (GlobeCards.ts), asked for as soon as it has drawn its first moment; one that is opened sooner comes a moment later
+const cards = () => import('./GlobeCards'), GONE = <aside className="g3-info lf"><p>This card did not come through. <button className="link" onClick={() => location.reload()}>Try again</button></p></aside>;
+const LifeList = piece(() => cards().then(m => m.LifeList), null, GONE), LifeCard = piece(() => cards().then(m => m.LifeCard), null, GONE), Branch = piece(() => cards().then(m => m.Branch), null, GONE), TreeView = piece(() => cards().then(m => m.TreeView), null, GONE);
+const WebView = piece(() => cards().then(m => m.WebView), null, GONE), InsideCard = piece(() => cards().then(m => m.InsideCard), null, GONE), HowWords = piece(() => cards().then(m => m.HowWords), null, <p>These words did not come through. Close this and load the page again.</p>);
+const wantCards = () => { for (const p of [LifeList, LifeCard, Branch, TreeView, WebView, InsideCard, HowWords]) p.want().catch(() => {}); };   // (a card that is not drawn yet is asked for again when it is opened)
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -88,9 +94,9 @@ const REACH_P = GLOBE.climate.papers.seas.filter(p => p.key === 'kocsis2021'), P
 interface Clim { t: number; T: number | null; sl: number | null; share: Share | null }
 interface Place { id: string; title: string; t: number; text: string; img: string; href: string; at: [number, number]; where?: string; dio?: boolean; side?: boolean }
 const PLACES: Place[] = [
-  ...(sitesJson as unknown as Site[]).filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where, dio: !!x.dio, side: !!x.side, stand: !!x.stand })),
-  ...(eventsJson as unknown as (PaintedEvent & { at?: [number, number]; place?: string })[]).filter(e => e.at && e.kind !== 'extinction')   // an extinction's place is its eruption or impact
-    .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
+  ...SITES.filter(x => x.at).map(x => ({ id: x.id, title: 'Life at ' + x.name.replace(/^The /, 'the '), t: x.t, text: x.blurb, img: x.painting ? x.painting.f : '', href: '#/site/' + x.id, at: x.at, where: x.where, dio: !!x.dio, side: !!x.side, stand: !!x.stand })),
+  ...EVENTS.filter(e => e.at && e.kind !== 'extinction')   // an extinction's place is its eruption or impact
+    .map(e => ({ id: e.id, title: e.title, t: e.t, text: e.text, img: e.f, href: '#/events/' + e.id, at: e.at!, where: e.place })),
 ];
 type Pick = { place: Place } | { spark: Spark } | { town: true } | { fact: First } | { empire: Empire } | { city: CityNow } | { belief: Belief } | { route: Route } | { work: Work };
 const togRef: { current: { t: Together | null; w: Web[] | null } } = { current: { t: null, w: null } };
@@ -2472,9 +2478,10 @@ export function Globe3D() {
   const chooseTruth = (v: boolean) => { setTruth(v); try { localStorage.setItem(TRUTH_KEY, v ? '1' : '0'); } catch { /* remembered on this device when it can be */ } };
   // “How this globe is made”: the whole account, or the part a “?” beside a thing opens (GlobeHow.tsx); a part opened from a card is read over it,
   // and closing it shows the card again
-  const HOW = useMemo(() => howParas({ exag: EXAG, rangeKm: RANGE_KM, cite, temp: GLOBE.climate.papers.temp, sea: GLOBE.climate.papers.sea, seas: GLOBE.climate.papers.seas, you: GLOBE.you.papers, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found,
+  const HOW = useMemo<HowCtx>(() => ({ exag: EXAG, rangeKm: RANGE_KM, cite, temp: GLOBE.climate.papers.temp, sea: GLOBE.climate.papers.sea, seas: GLOBE.climate.papers.seas, you: GLOBE.you.papers, pangaea: GLOBE.climate.papers.pangaea, land: GLOBE.climate.papers.land, lpia: GLOBE.climate.papers.lpia, devIce: GLOBE.climate.papers.devIce, seeds: GLOBE.climate.papers.seeds, sil: GLOBE.climate.papers.sil, firstPlants: GLOBE.climate.papers.firstPlants, hirn: GLOBE.climate.papers.hirn, reach: REACH_P, pbdb: PBDB_P, time: GLOBE.climate.papers.time, found: GLOBE.climate.papers.found,
     prem: GLOBE.inside.papers.prem, crust: GLOBE.inside.papers.crust, roots: GLOBE.inside.papers.roots, drill: GLOBE.inside.papers.drill, innerAge: GLOBE.inside.papers.innerAge,
     tomo: GLOBE.inside.papers.tomo, litho: GLOBE.inside.papers.litho, llsvp: GLOBE.inside.papers.llsvp, colour: GLOBE.inside.papers.colour, slabs: GLOBE.inside.papers.slabs }), []);
+  useEffect(() => { if (ms != null) wantCards(); }, [ms != null]);
   // (a “?” hands over the line it sits on, so its part can say what it explains: the part hides the card that line was on)
   const [asked, setAsked] = useState('');
   const openHow = (id: HowId, said = '') => { setAsked(said); setAbout(id); };
@@ -2782,14 +2789,14 @@ export function Globe3D() {
     {about && <aside className={'g3-card g3-how' + (about === true ? '' : ' part')} aria-live="polite">
       <button className="x" onClick={() => setAbout(false)} aria-label="Close">✕</button>
       {about === true ? <><h2>How this globe is made</h2>
-        {HOW.map(([id, p], i) => <div key={i} data-how={id}>{p}</div>)}
+        <HowWords c={HOW} />
         {ms != null && <p className="g3-note">This moment took {ms} ms to gather.</p>}</>
       : <><span className="g3-kicker">How this globe is made</span><h2>{HOW_TITLE[about]}</h2>
         {asked && <p className="g3-asked">This explains: <q>{asked}</q></p>}
         {about === 'bar' && <p className="g3-howbtns">{bar === 'ruler' ? <button onClick={() => { chooseBar('scrub'); setAbout(false); }}>Use the timeline bar</button>
           : <><button aria-pressed={truth} onClick={() => { chooseTruth(!truth); setAbout(false); }}>{truth ? 'Back to the stretched bar' : 'True scale'}</button>
             <button onClick={() => { chooseBar('ruler'); setAbout(false); }}>The zooming dial</button></>}</p>}
-        {HOW.filter(([id]) => id === about).map(([id, p], i) => <div key={i} data-how={id}>{p}</div>)}
+        <HowWords c={HOW} only={about} />
         <p className="src"><button className="link" onClick={() => setAbout(true)}>All of how this globe is made →</button></p></>}
     </aside>}
     {townAsk && <aside className="g3-info g3-town">
@@ -2815,7 +2822,7 @@ export function Globe3D() {
       <button className="x" onClick={() => setPick(null)} aria-label="Close">✕</button>
       {'place' in pick ? (siteById(pick.place.id)) ? <SiteStory key={pick.place.id} site={siteById(pick.place.id)!} life={life} onWeb={onSiteWeb} onPainting={() => stepIn(pick.place)}
           onPick={x => { const keep = pick; openLife(x, false, true); setBack({ k: 'site', pick: keep, id: x.id }); }} onMeasure={() => { const P = pick.place; setPick(null); setHowAt(P.id); api.current?.placeToday(P.at[0], P.at[1]); }} /> : <>
-        {pick.place.img && <a href={pick.place.href} className="pic"><img src={pick.place.img} alt="" /></a>}
+        {pick.place.img && <a href={pick.place.href} className="pic"><img src={cardOf(pick.place.img)} alt="" decoding="async" /></a>}
         <h2>{pick.place.title}</h2>
         <p className="when">{timeWords(pick.place.t)}{pick.place.where ? ' · ' + pick.place.where : ''}</p>
         <p>{pick.place.text}</p>

@@ -11,6 +11,8 @@ import { Minds } from './behave';
 import { duneAt, depth, HIPS } from './lands';
 import type { Act } from './weather';
 import type { Look } from './figures';
+import { inUnits } from './units';
+export { inUnits };
 
 export type Status = 'documented' | 'inferred' | 'imagined';
 export type Zone = 'air' | 'bank' | 'edge' | 'sand' | 'water';
@@ -125,7 +127,6 @@ export interface Lay {
 export function reachOf(s: Scene) { const o = s.open || { x: 0, y: 0, across_m: Math.min(s.world_m.w, s.world_m.h) }, vw = Math.max(o.across_m * 0.68, o.wide_m || 0), vh = vw * 844 / 390, r = (s.turn_deg || 0) * TAU / 360, c = Math.abs(Math.cos(r)), n = Math.abs(Math.sin(r)), [a, b, e = 0, f = 0] = s.reach || [5, 3];
   let hw = a * vw / 2, hh = b * vh / 2; const W = s.world_m.w / 2 - 1e-6, H = s.world_m.h / 2 - 1e-6, over = Math.max((hw * c + hh * n) / W, (hw * n + hh * c) / H); if (over > 1) { if (c > 0.999) { hw = Math.min(hw, W); hh = Math.min(hh, H); } else { hw /= over; hh /= over; } }
   const cl = (v: number, half: number, w: number) => Math.max(-w + half, Math.min(w - half, v)); return { x: cl(o.x + e * vw, hw * c + hh * n, W), y: cl(o.y + f * vh, hw * n + hh * c, H), hw, hh, vw, vh: vh * 0.72 }; }
-export const inUnits = (s: Scene): Scene => { const u = s.unit_m; return !u || u === 1 || s.cast.some(c => c.real_m) ? s : { ...s, cast: s.cast.map(c => ({ ...c, real_m: c.len_m, len_m: c.len_m / u })) }; };
 export function lay(scene0: Scene): Lay { const scene = inUnits(scene0);
   const part = (id: string) => scene.ground.find(g => g.id === id), riv = part('river');
   const mid = riv ? smooth(riv.centreline!.map((p, i) => [p[0], p[1], riv.width_m![i] / 2]), 24, false) : [];   // (a land with no river: everything is 'east', far from any bank)

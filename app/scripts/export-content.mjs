@@ -10,6 +10,8 @@ import { loadBriefs, checkBrief } from '../../tools/briefs.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const SRC = path.join(ROOT, 'tools', 'source'), OUT = path.join(ROOT, 'app', 'src', 'content'), PUB = path.join(ROOT, 'app', 'public');
+// a big list, one file to each: the app fetches the one it needs (app/src/atlas.ts), and the last build's leftovers go
+const onePerFile = (dir, list) => { const D = path.join(OUT, dir); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D, { recursive: true }); for (const x of list) fs.writeFileSync(path.join(D, x.id + '.json'), JSON.stringify(x)); };
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(path.join(PUB, 'sil'), { recursive: true });
 
 const SITE_SCENES = allSites();   // (the old page's site scenes, and the places drawn only in code: content/places/, tools/places.mjs)
@@ -112,7 +114,7 @@ const sites = SITE_SCENES.map(s => {
   if (finds) { const bad = Object.keys(finds.cast).filter(n => !s.cast.some(c => c.name === n)); if (bad.length) { console.error('PROBLEMS: sitefinds/' + s.id + ' names animals not in the scene: ' + bad.join(', ')); process.exit(1); } }
   return { ...s, story: storyOf(s), dio: fs.existsSync(path.join(ROOT, 'content', 'dioramas', s.id + '.json')), side: sideView(s.id), stand: standIn(s.id), finds, findsMap: finds ? pj(s.id + '-finds-map.json') : null, regions: regionsOf(painting), brief: briefOf(s.id), cast, sil, papers, ground: withCheck('ground:' + s.id, ground), earth: withCheck('earth:' + s.id, earth), painting: withCheck('scene:' + s.id, pj('scene-' + s.id + '.json')), plantSprites: withCheck('plants:' + s.id, pj(s.id + '-plants.json')), paintingHi: hi ? { dir: 'painted/' + s.id + '-hi', n: hi.n } : null };
 });
-fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
+fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1)); onePerFile('site', sites);
 
 // The globe home: this atlas's own map engine (tools/source/engine.js — plates, seas, relief, ice, rivers: everything in
 // "How this map is made", benchmark-tested), moved in whole as one cached script with the data it draws from, in the same
@@ -492,7 +494,8 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1));
   }
   if (bad.length) { console.error('PROBLEMS: dioramas: ' + bad.join('; ')); process.exit(1); }
   list.sort((a, b) => SITE_SCENES.findIndex(s => s.id === a.site) - SITE_SCENES.findIndex(s => s.id === b.site));   // (in the places' own order)
-  fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); const ds = JSON.stringify(list); fs.writeFileSync(path.join(PUB, 'data', 'dioramas.json'), ds);
+  fs.mkdirSync(path.join(PUB, 'data'), { recursive: true }); const ds = JSON.stringify(list); fs.writeFileSync(path.join(PUB, 'data', 'dioramas.json'), ds);   // (all of them, for the checks; the app fetches one at a time, below)
+  onePerFile('diorama', list);
   console.log('content: dioramas, ' + list.length + ' (' + list.map(d => d.id + ': ' + d.ground.length + ' parts of the ground, ' + d.cast.length + ' animals').join('; ') + '; ' + Math.round(ds.length / 1024) + ' KB)');
 }
 
@@ -514,6 +517,14 @@ const events = fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(f => f.endsWi
 }).filter(Boolean).sort((a, b) => b.t - a.t) : [];
 fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
 console.log('content: ' + events.length + ' painted events');
+// The short list (docs/SMOOTH.md: bring only what this page needs): what every screen has to know of the places, the paintings and the families to name them and lead to them, and no more. The rest of each comes when it is
+// opened (app/src/atlas.ts). `body`: the sheet an animal of a place is drawn from (creatures/cast.ts), `own` when it is one of the first sheets (creatures/sheets.ts), so a row of names need not bring the animals.
+{ const src = f => fs.readFileSync(path.join(ROOT, 'app', 'src', 'creatures', f + '.ts'), 'utf8'), idsOf = t => new Set([...t.matchAll(/\bid: '([^']+)'/g)].map(m => m[1])), own = idsOf(src('sheets')), cast = src('cast'), at = cast.indexOf('export const DRAWN'), ids = new Set([...own, ...idsOf(cast.slice(0, at)), ...fs.readdirSync(path.join(ROOT, 'app', 'src', 'creatures', 'kin')).flatMap(f => [...idsOf(src('kin/' + f.replace('.ts', '')))])]);
+  const drawn = Object.fromEntries([...cast.slice(at).matchAll(/(?:'((?:[^'\\]|\\.)+)'|\b([A-Za-z]+)): '([a-z0-9-]+)'/g)].map(m => [(m[1] || m[2]).replace(/\\/g, ''), m[3]]).filter(([, id]) => ids.has(id))); if (Object.keys(drawn).length < 100) { console.error('PROBLEMS: who is drawn in code could not be read from app/src/creatures/cast.ts'); process.exit(1); }
+  const fams = JSON.parse(fs.readFileSync(path.join(OUT, 'families.json'), 'utf8')), dio = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'dioramas.json'), 'utf8'));
+  const short = { sites: sites.map(s => ({ id: s.id, name: s.name, where: s.where, at: s.at, t: s.t, when: s.when, blurb: s.blurb, dio: s.dio, side: s.side, stand: s.stand, land: (dio.find(d => d.id === s.id) || {}).land, painting: s.painting ? { f: s.painting.f } : null, story: s.story && { from: s.story.from, to: s.story.to, short: s.story.short }, cast: s.cast.map(c => ({ name: c.name, body: drawn[c.name], own: own.has(drawn[c.name]) || undefined })) })),
+    events: events.map(e => ({ id: e.id, kind: e.kind, title: e.title, t: e.t, text: e.text.split(/(?<=\.)\s/)[0], f: e.f, at: e.at, place: e.place })), families: fams.map(f => ({ id: f.id, name: f.name, short: f.short, land: f.land, tall: f.tall, members: f.members.map(m => ({ id: m.id, name: m.name, t: m.t, land: m.land })) })) };
+  const out = JSON.stringify(short); fs.writeFileSync(path.join(OUT, 'index.json'), out); console.log('content: the short list, ' + Math.round(out.length / 1024) + ' KB'); }
 if (gated.length) console.log('art review: left out (not reviewed, failed or rejected): ' + gated.join(', '));
 // the review page: every picture, its review and sign-off
 fs.writeFileSync(path.join(OUT, 'art.json'), JSON.stringify(Object.entries(REG).map(([id, a]) => ({ id, kind: a.kind, title: a.title, file: a.file, t: a.t, version: a.version,

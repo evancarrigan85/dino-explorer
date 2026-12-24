@@ -13,13 +13,14 @@ import { TOLD } from './diorama/bodies';
 import { TOLD as SWUM } from './diorama/side';
 import { groundAt, TOLD as TROD } from './diorama/bank';
 import { useEffect, useRef, useState } from 'react';
-import { lay, fit, pose, inUnits, reachOf, type Scene, type Cast, type Part, type Status, type Walk } from './diorama/scene';
+import { lay, fit, pose, reachOf, type Scene, type Cast, type Part, type Status, type Walk } from './diorama/scene';
 import { mood } from './diorama/weather';
 import { fitSide, partAt } from './diorama/side';
 import { duneAt, depth } from './diorama/lands';
 import { SceneRow } from './GlobeDoor';
 import { Creature } from './creatures/Creature';
-import { familyOf, familyHref } from './FamilyView';
+import { familyOf, familyHref } from './kin';
+import { SURE } from './atlas';
 import { paint, groundRan, seen, toScreen, toScene, FPS, type View } from './diorama/draw';
 import { drawnAs, strideM } from './creatures';
 import { loadCuts, isCut, seenThrough, planOf } from './diorama/figures';
@@ -29,31 +30,23 @@ import type { CastMember } from './types';
 import { Play, Choose, type Hud, type PlayApi } from './diorama/Play';
 import type { You } from './diorama/you';
 import { Speed } from './Speed';
-import { WalkView } from './Walk';
-import { Living } from './Living';
 import { PLACES } from './places';
 import { loadPacks } from './textures/packs';
 
-let all: Promise<Scene[]> | null = null;
 const sayLen = (m: number) => m < 1 ? Math.max(1, Math.round(m * 100)) + ' cm' : m + ' m';
-export const dioramas = (): Promise<Scene[]> => all ||= fetch('data/dioramas.json').then(r => r.json()).then((l: Scene[]) => l.map(inUnits));
-
-export const SURE: Record<Status, string> = { documented: 'The rocks here show it.', inferred: 'Worked out from clues.', imagined: 'Imagined: nobody saw this moment.' };
 type Picked = { kind: 'animal'; c: Cast } | { kind: 'ground'; p: Part } | null;
 const BAR_M = 50;   // the scale bar, in metres
 const ZOOM_MAX = 24;   // the closest view, in pixels a metre: a 45 cm turtle is 11 px long
 const SLOP = 6;   // a press that moves less than this many pixels is a tap
 
-export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
-  const [scene, setScene] = useState<Scene | null | undefined>(undefined), [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
-  const inside = !!scene && !!PLACES[scene.id] && (scene.land === 'country' || /\/stand\b/.test(location.hash));   // (a place one stands in, among them: Living.tsx)
+export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void }) {
+  const id = scene.id, [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
   const cv = useRef<HTMLCanvasElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
   // being one of the animals (diorama/you.ts): who, and the screen for it (diorama/Play.tsx)
   const [play, setPlay] = useState<{ name: string; api: PlayApi } | null>(null), [choose, setChoose] = useState(false), hud = useRef<Hud | null>(null), beRef = useRef<(name: string) => void>(() => {}), stopRef = useRef<() => void>(() => {}), who = useRef(-1);
   const [rate, setRate] = useState(1), rateRef = useRef<(r: number) => void>(() => {}), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // (how fast the clock runs, Speed.tsx)
   useEffect(() => { setRate(1); }, [id]); useEffect(() => { rateRef.current(rate); }, [rate, scene]);
   const leave = () => { stopRef.current(); setPlay(null); }, be = (name: string) => { setPick(null); setSure(false); setChoose(false); beRef.current(name); };
-  useEffect(() => { let on = true; dioramas().then(a => { if (on) setScene(a.find(d => d.id === id) || null); }, () => { if (on) setScene(null); }); return () => { on = false; }; }, [id]);
   // what the chosen animal is doing at this moment (behave.ts), said in words twice a second while its card is open
   const nowRef = useRef<(c: Cast) => string | null>(() => null), [now, setNow] = useState<string | null>(null);
   useEffect(() => { if (!pick || pick.kind !== 'animal') { setNow(null); return; } const f = () => setNow(nowRef.current(pick.c)); f(); const h = setInterval(f, 500); return () => clearInterval(h); }, [pick]);
@@ -61,7 +54,7 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
   useEffect(() => { const f = () => setLandSay(landRef.current()); const h = setInterval(f, 500), a = setTimeout(f, 60); return () => { clearInterval(h); clearTimeout(a); }; }, [scene]);
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
   useEffect(() => {
-    const c = cv.current; if (!scene || !c || inside) return;
+    const c = cv.current; if (!c) return;
     const L = lay(scene), W = /[?&]land=only/.test(location.hash) ? [] : scene.side ? fitSide(L) : fit(L), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now(), base = 0, rate = 1;   // (the clock said `base` at `t0`, and runs at `rate` from there)
     const rot = (scene.turn_deg || 0) * Math.PI / 180, ac = Math.abs(Math.cos(rot)), as = Math.abs(Math.sin(rot)), R = reachOf(scene);
     let view: View = { w: 1, h: 1, dpr: 1, ppm: 1, cx: 0, cy: 0, rot }, raf = 0, fixed: number | null = null, drawn = 0, whole = false, opened = false, sought = false, last = -1e9, names = /[?&]names=1/.test(location.hash);
@@ -168,13 +161,9 @@ export function Diorama({ id, onBack }: { id: string; onBack: () => void }) {
     return () => { gone = true; ro.disconnect(); document.removeEventListener('visibilitychange', wake); if (raf) cancelAnimationFrame(raf); delete (window as unknown as { __diorama?: unknown }).__diorama;
       c.removeEventListener('touchend', quiet); c.removeEventListener('pointerdown', down); c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
       c.removeEventListener('wheel', wheel); removeEventListener('keydown', key); removeEventListener('keyup', keyUp); if (you && me) me.minds!.leave(); };
-  }, [scene, inside]);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !scene?.stand && !inside) { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
+  }, [scene]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
 
-  if (scene === undefined) return <main className="dio"><p className="dio-wait">Drawing the place…</p></main>;
-  if (!scene) return <main className="dio"><p className="dio-wait">This place has no scene yet. <button className="link" onClick={onBack}>Back to the globe</button></p></main>;
-  if (scene.stand) return <WalkView scene={scene} onBack={onBack} />;
-  if (inside) return <Living scene={scene} onBack={onBack} />;
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (the bar: 50 m while it fits, then 20, 10 or 5 m, so it is never wider than about 160 px, or 118 on a phone; its length in pixels is always its metres at the picture's scale)

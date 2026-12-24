@@ -3,6 +3,7 @@
 // event's own words in this atlas; each says where it differs from the evidence, and lists the event's verified papers.
 import { useEffect, useState } from 'react';
 import { Plate } from './Plate';
+import { cardOf } from './pictures';
 import events from './content/events.json';
 import type { Check } from './Checked';
 
@@ -28,7 +29,7 @@ export function EventsView({ onBack }: { onBack: () => void }) {
     {GROUPS.map(([k, title, sub]) => { const list = ALL.filter(e => e.kind === k); if (k === 'period') list.sort((a, b) => b.t - a.t); return list.length ? <section key={k}>
       <h2>{title}</h2><p className="sub">{sub}</p>
       <div className="grid">{list.map(e => <button key={e.id} className="ev" onClick={() => setOpen(e)}>
-        <img src={e.f} alt="" loading="lazy" /><b>{e.title}</b><span>{when(e.t)}</span></button>)}</div>
+        <img src={cardOf(e.f)} alt="" loading="lazy" decoding="async" width={880} height={495} /><b>{e.title}</b><span>{when(e.t)}</span></button>)}</div>
     </section> : null; })}
     {open && <Plate e={open} onClose={() => setOpen(null)} />}
   </main>;

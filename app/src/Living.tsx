@@ -14,12 +14,12 @@ import { count, meetNote, onNote, sawNote } from './engine/notes';
 import { FEELS, say } from './engine/regard';
 import { Notebook, type Lives } from './Notebook';
 import { PLACES } from './places';
-import { SURE } from './Diorama';
+import { SURE } from './atlas';
 import { SceneRow } from './GlobeDoor';
 import { Speed } from './Speed';
 import { Badge } from './Evidence';
 import { Creature } from './creatures/Creature';
-import { familyHref, familyOf } from './FamilyView';
+import { familyHref, familyOf } from './kin';
 import { BASIS_WORDS, sizeText } from './size';
 import type { CastMember } from './types';
 

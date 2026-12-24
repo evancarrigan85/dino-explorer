@@ -17,7 +17,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import periodsJson from './content/periods.json';
 import scaleJson from './content/timescale.json';
-import { timeWords, periodAt } from './Home';
+import { timeWords, periodAt } from './earth';
+import { thumbOf } from './pictures';
 import type { DialMark } from './TimeDial';
 
 const PERIODS = periodsJson as { id: string; name: string; start: number; end: number; color: string }[];
@@ -92,7 +93,6 @@ export function dayClock(t: number) {
   const s = Math.floor(86400 - left), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60, h12 = h % 12 || 12, am = h < 12 ? 'am' : 'pm';
   return `${h12}:${String(m).padStart(2, '0')}${left < 3600 ? ':' + String(sec).padStart(2, '0') : ''} ${am}`;
 }
-const thumbOf = (img?: string) => img ? 'painted/thumbs/' + img.split('/').pop() : '';
 /** how far a finger has slid up off the bar slows the scrubbing: full speed, a half, a quarter, a tenth */
 const SPEEDS: [number, number, string][] = [[40, 1, 'Slide up for finer steps'], [100, 0.5, 'Half speed'], [160, 0.25, 'Quarter speed'], [Infinity, 0.1, 'Fine: a tenth of the speed']];
 const speedAt = (dy: number) => SPEEDS.find(s => dy < s[0])!;

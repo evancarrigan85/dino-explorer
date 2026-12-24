@@ -9,7 +9,7 @@
 // (“the map draws no ice caps”, never “there was no ice”). app/scripts/check.cjs works every number out again from the engine and the exported
 // data (the hook __globe3d.then()).
 import { useState, type ReactNode } from 'react';
-import { timeWords, periodAt } from './Home';
+import { timeWords, periodAt } from './earth';
 import { T_MAX } from './TimeDial';
 import globeJson from './content/globe.json';
 import { Sil, livedWords, alive, type Life, type Paper } from './GlobeLife';

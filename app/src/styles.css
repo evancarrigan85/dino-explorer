@@ -333,6 +333,11 @@ a { color: var(--link); }
   .finds-map .map-wrap { width: 100%; height: auto; max-height: none; } .dig-card { width: auto; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
 }
 
+/* ── a screen on its way (pieces.tsx): its own dark, and its few words only when it takes a while ── */
+.coming { position: fixed; inset: 0; } .coming:not(.g3, .dio, .fam) { background: var(--bg); } .coming > p { opacity: 0; animation: coming 0.7s ease both; }
+@keyframes coming { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .coming > p { animation-duration: 0.01s; } }
+
 /* ── the living globe (Globe3D.tsx): the Earth in deep space, the words kept to the edges ── */
 .g3 { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 55%, #0c1626 0%, #060a12 55%, #020306 100%); color: #f2ead8; overflow: hidden;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
