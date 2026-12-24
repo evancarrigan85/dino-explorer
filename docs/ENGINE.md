@@ -36,7 +36,7 @@
 
 ## An animal’s day in small
 
-A `loop` is four to eight beats, 60 to 150 seconds at child size, stretched by *k* for the big ones. A herd’s animals share a loop, each shifted, so that they drift in and out of step. Between beats comes a transition: it looks where it is going first. Over the loop runs the idle ladder (brand book, 5) and, every 25 to 40 seconds × *k*, its tell.
+A `loop` is four to eight beats, 60 to 150 seconds at child size, stretched by *k* for the big ones. A herd’s animals share a loop, each shifted, so that they drift in and out of step. Between beats comes a transition: it looks where it is going first. Over the loop runs the idle ladder (brand book, 5) and, every 25 to 40 seconds × *k*, its tell. A tell never hides the whole of a short beat (a look, a shake): it waits until that beat is over. With somebody beside it, no mouth opens wide: a yawn is a small one until they have gone.
 
 An event cuts in by a ladder and hands back: **notice** (eyes, then ears) → **consider** (stops, half a beat) → **decide** by temper → **do** → **afterthought** → back to the loop where it would have been by now.
 
