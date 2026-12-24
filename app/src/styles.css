@@ -12,7 +12,7 @@ a { color: var(--link); }
 
 .events { max-width: 1100px; } .events h2 { color: var(--gold); margin: 28px 0 0; } .events .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
 .ev { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #182030; color: var(--ink); cursor: pointer; }
-.ev img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; } .ev b { padding: 8px 10px 0; } .ev span { padding: 0 10px 10px; color: var(--gold); font-size: 0.8rem; }
+.ev img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; } .ev b { padding: 8px 10px 0; } .ev span { padding: 0 10px 10px; color: var(--gold); font-size: 0.8rem; }
 /* a painting opens as a plate (Plate.tsx; docs/ART.md › How a painting tells a story): it rises over the globe in a gilt frame on a dark
    wall, the light comes up, the view travels to each beat, then the label slides in beside it */
 .plate { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 3vh 2.5vw;

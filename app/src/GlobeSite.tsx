@@ -48,7 +48,7 @@ export function SiteStory({ site, ...P }: Told & { site: Place }) { const [full,
   return full ? <Whole {...P} site={full} /> : <div className="ss" data-site={site.id} aria-busy="true"><Head site={site} /></div>; }
 const Head = ({ site }: { site: Place | Site }) => { const label = site.name + ', seen ' + seen(site) + ', drawn in code'; return <div className={'ss-head' + (site.dio ? ' ss-pic' : '')}>
   {site.dio && <a href={'#/diorama/' + site.id + '/at/' + site.t} aria-label={'See ' + site.name.replace(/^The /, 'the ') + ' ' + seen(site)}>{site.stand
-    ? <img className="dio-stood" src={import.meta.env.BASE_URL + 'doors/' + site.id + '-card.webp'} alt={label} data-drawn="true" />   /* (a scene you stand in is drawn by a card of its own: its picture here is the one kept by app/scripts/doors.cjs) */
+    ? <img className="dio-stood" src={import.meta.env.BASE_URL + 'doors/' + site.id + '-card.webp'} alt={label} data-drawn="true" width={930} height={334} decoding="async" />   /* (a scene you stand in is drawn by a card of its own: its picture here is the one kept by app/scripts/doors.cjs) */
     : <DioramaStrip id={site.id} label={label} />}</a>}
   <p className="ss-eye">{cap(site.where)}</p>
   <h2>{site.name}</h2>
