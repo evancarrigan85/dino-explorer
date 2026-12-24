@@ -35,8 +35,8 @@ export class Mover {
   private runs(fr: number) { return cl((fr - 0.22) / 0.6, 0, this.b.heavy ?? 1) + (canOf(this.b).bounds ? sm((fr - 0.95) / 0.7) : 0); }
   /** where its eyes want to be, from the way its hips face: the way it means to go, and round the bend it is already in */
   private aim(lead: number, spin: number) { return cl(lead + spin * 0.3 * this.k, -1.1, 1.1); }
-  /** how far it leans into a turn: as far as a runner must not to fall outwards, and half as much again, to be seen */
-  private leans() { return cl(Math.atan(this.v * this.spin / G) * 1.5 + this.spin * 0.03 * this.k, -0.24, 0.24); }
+  /** how far it leans into a turn: as far as a runner must not to fall outwards, and half as much again, to be seen (not a person: we all know how that looks) */
+  private leans() { return cl(Math.atan(this.v * this.spin / G) * (this.b.person ? 1 : 1.5) + this.spin * (this.b.person ? 0.015 : 0.03) * this.k, -0.24, 0.24); }
   /** how a start or a stop tips the hips, nose up or down: the tail follows that late, too */
   private tilt(push: number) { return -(push * 0.11 + this.rush.y * 0.16); }
   private step(x: number, z: number, h: number, d: number, lead: number) { const { b, len: L, k } = this, hip = b.hind.at[1] * L, V = Math.sqrt(G * hip), far = Math.hypot(x - this.x, z - this.z), turn = h - this.h, v = far / d;
