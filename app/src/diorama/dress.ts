@@ -16,7 +16,7 @@ void main(){
   vec3 s = rk.xyz*A.x + gr.xyz*A.y + ea.xyz*A.z*.8 + sa.xyz*A.w*.6; float far = mix(1., smoothstep(.1,.42,K), step(.5,B.y)), str = B.w*far;
   vec2 bend = s.xy*vec2(5.,4.)*str*(.4+A.y)/size; float r = 3.2*dpr, L = log2(max(1., 2.4*dpr)); vec2 e = r/(size*dpr); vec4 soft = textureLod(src, v+bend, L)*.28;
   for (int i=0;i<6;i++){ float a = float(i)*1.0472+.4; soft += textureLod(src, v+bend+vec2(cos(a),sin(a)*.8)*e*1.5, L)*.12; }
-  float keep = smoothstep(.16,.42, length(soft.rgb-was.rgb))*(1.-smoothstep(.8,.97,B.x)); float snow = smoothstep(.76,.86,min(was.r,min(was.g,was.b))/max(was.a,.01)); vec4 c = mix(was, soft, B.x*(1.-keep)*(1.-.75*snow)); c.a = mix(was.a, soft.a, B.x*.5);
+  float keep = smoothstep(.16,.42, length(soft.rgb-was.rgb))*(1.-smoothstep(.8,.97,B.x)); float snow = smoothstep(.76,.86,min(was.r,min(was.g,was.b))/max(was.a,.01)); vec4 c = mix(was, soft, B.x*(1.-keep)*(1.-.75*snow)); c.a = mix(was.a, soft.a, B.x*.5); c = mix(c, soft, step(B.z,.35)*(1.-snow)*smoothstep(.10,.18, dot(was.rgb-soft.rgb,vec3(.33))));   // (specks of sky between far leaves would glitter)
   str *= 1.-.8*snow;   // (snow lies smooth over whatever is under it)
   float k = 1. + str*(s.z*1.25 + s.x*lit*.62 - s.y*.62); c.rgb = min(c.rgb*clamp(k,.25,1.9), vec3(c.a)); o = c; }`;
 let G: { cv: HTMLCanvasElement; gl: WebGL2RenderingContext; u: Record<string, WebGLUniformLocation | null>; t: WebGLTexture[] } | null | undefined;
