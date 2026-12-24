@@ -22387,5 +22387,719 @@
 ],
 "first": "",
 "title_expected": "Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area"
+},
+"liu2008moeritherium": {
+"doi": "10.1073/pnas.0800884105",
+"title": "Stable isotope evidence for an amphibious phase in early proboscidean evolution",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2008,
+"authors": [
+"Liu",
+"Seiffert",
+"Simons"
+],
+"type": "journal-article",
+"targets": [
+"a:Moeritherium"
+],
+"first": "",
+"title_expected": "Stable isotope evidence for an amphibious phase in early proboscidean evolution"
+},
+"konidaris2023": {
+"doi": "10.1007/s10914-023-09683-3",
+"title": "Deinotherium levius and Tetralophodon longirostris (Proboscidea, Mammalia) from the Late Miocene hominid locality Hammerschmiede (Bavaria, Germany), and their biostratigraphic significance for the terrestrial faunas of the European Miocene",
+"journal": "Journal of Mammalian Evolution",
+"year": 2023,
+"authors": [
+"Konidaris",
+"Lechner",
+"Kampouridis",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Deinotherium"
+],
+"first": "",
+"title_expected": "Deinotherium levius and Tetralophodon longirostris (Proboscidea, Mammalia) from the Late Miocene hominid locality Hammerschmiede (Bavaria, Germany), and their biostratigraphic significance for the terrestrial faunas of the European Miocene"
+},
+"wu2018gomphotherium": {
+"doi": "10.1038/s41598-018-25909-4",
+"title": "A grazing Gomphotherium in Middle Miocene Central Asia, 10 million years prior to the origin of the Elephantidae",
+"journal": "Scientific Reports",
+"year": 2018,
+"authors": [
+"Wu",
+"Deng",
+"Hu",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Gomphotherium"
+],
+"first": "",
+"title_expected": "A grazing Gomphotherium in Middle Miocene Central Asia, 10 million years prior to the origin of the Elephantidae"
+},
+"semprebon2016": {
+"doi": "10.1016/j.palaeo.2016.06.012",
+"title": "An examination of the dietary habits of Platybelodon grangeri from the Linxia Basin of China: Evidence from dental microwear of molar teeth and tusks",
+"journal": "Palaeogeography, Palaeoclimatology, Palaeoecology",
+"year": 2016,
+"authors": [
+"Semprebon",
+"Tao",
+"Hasjanova",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Platybelodon"
+],
+"first": "",
+"title_expected": "An examination of the dietary habits of Platybelodon grangeri from the Linxia Basin of China: Evidence from dental microwear of molar teeth and tusks"
+},
+"li2024trunk": {
+"doi": "10.7554/elife.90908.3",
+"title": "The trunk replaces the longer mandible as the main feeding organ in elephant evolution",
+"journal": "eLife",
+"year": 2024,
+"authors": [
+"Li",
+"Deng",
+"Wang",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Platybelodon",
+"a:Gomphotherium"
+],
+"first": "",
+"title_expected": "The trunk replaces the longer mandible as the main feeding organ in elephant evolution"
+},
+"rivals2019": {
+"doi": "10.1016/j.quascirev.2019.06.027",
+"title": "Feeding traits and dietary variation in Pleistocene proboscideans: A tooth microwear review",
+"journal": "Quaternary Science Reviews",
+"year": 2019,
+"authors": [
+"Rivals",
+"Semprebon",
+"Lister"
+],
+"type": "journal-article",
+"targets": [
+"a:Anancus",
+"a:American Mastodon",
+"a:Straight-tusked Elephant"
+],
+"first": "",
+"title_expected": "Feeding traits and dietary variation in Pleistocene proboscideans: A tooth microwear review"
+},
+"rivals2015": {
+"doi": "10.1016/j.quaint.2014.12.031",
+"title": "Resource partitioning and niche separation between mammoths (Mammuthus rumanus and Mammuthus meridionalis) and gomphotheres (Anancus arvernensis) in the Early Pleistocene of Europe",
+"journal": "Quaternary International",
+"year": 2015,
+"authors": [
+"Rivals",
+"Mol",
+"Lacombat",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Anancus"
+],
+"first": "",
+"title_expected": "Resource partitioning and niche separation between mammoths (Mammuthus rumanus and Mammuthus meridionalis) and gomphotheres (Anancus arvernensis) in the Early Pleistocene of Europe"
+},
+"miller2022mastodon": {
+"doi": "10.1073/pnas.2118329119",
+"title": "Male mastodon landscape use changed with maturation (late Pleistocene, North America)",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2022,
+"authors": [
+"Miller",
+"Fisher",
+"Crowley",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:American Mastodon"
+],
+"first": "",
+"title_expected": "Male mastodon landscape use changed with maturation (late Pleistocene, North America)"
+},
+"kistler2015": {
+"doi": "10.1073/pnas.1516109112",
+"title": "Gourds and squashes ( Cucurbita spp.) adapted to megafaunal extinction and ecological anachronism through domestication",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2015,
+"authors": [
+"Kistler",
+"Newsom",
+"Ryan",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:American Mastodon"
+],
+"first": "",
+"title_expected": "Gourds and squashes (Cucurbita spp.) adapted to megafaunal extinction and ecological anachronism through domestication"
+},
+"teale2012": {
+"doi": "10.1016/j.yqres.2012.04.002",
+"title": "Mastodon herbivory in mid-latitude late-Pleistocene boreal forests of eastern North America",
+"journal": "Quaternary Research",
+"year": 2012,
+"authors": [
+"Teale",
+"Miller"
+],
+"type": "journal-article",
+"targets": [
+"a:American Mastodon"
+],
+"first": "",
+"title_expected": "Mastodon herbivory in mid-latitude late-Pleistocene boreal forests of eastern North America"
+},
+"gaudzinski2023": {
+"doi": "10.1126/sciadv.add8186",
+"title": "Hunting and processing of straight-tusked elephants 125.000 years ago: Implications for Neanderthal behavior",
+"journal": "Science Advances",
+"year": 2023,
+"authors": [
+"Gaudzinski-Windheuser",
+"Kindler",
+"MacDonald",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Straight-tusked Elephant"
+],
+"first": "",
+"title_expected": "Hunting and processing of straight-tusked elephants 125.000 years ago: Implications for Neanderthal behavior"
+},
+"larramendi2020": {
+"doi": "10.1016/j.quascirev.2019.106090",
+"title": "The evolution of Palaeoloxodon skull structure: Disentangling phylogenetic, sexually dimorphic, ontogenetic, and allometric morphological signals",
+"journal": "Quaternary Science Reviews",
+"year": 2020,
+"authors": [
+"Larramendi",
+"Zhang",
+"Palombo",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Straight-tusked Elephant",
+"a:Palaeoloxodon namadicus"
+],
+"first": "",
+"title_expected": "The evolution of Palaeoloxodon skull structure: Disentangling phylogenetic, sexually dimorphic, ontogenetic, and allometric morphological signals"
+},
+"kohler2021": {
+"doi": "10.1038/s41598-021-02192-4",
+"title": "Palaeohistology reveals a slow pace of life for the dwarfed Sicilian elephant",
+"journal": "Scientific Reports",
+"year": 2021,
+"authors": [
+"Köhler",
+"Herridge",
+"Nacarino-Meneses",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Sicilian Dwarf Elephant"
+],
+"first": "",
+"title_expected": "Palaeohistology reveals a slow pace of life for the dwarfed Sicilian elephant"
+},
+"chernova2016": {
+"doi": "10.1016/j.quascirev.2016.04.018",
+"title": "Morphological and genetic identification and isotopic study of the hair of a cave lion (Panthera spelaea Goldfuss, 1810) from the Malyi Anyui River (Chukotka, Russia)",
+"journal": "Quaternary Science Reviews",
+"year": 2016,
+"authors": [
+"Chernova",
+"Kirillova",
+"Shapiro",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Cave Lion"
+],
+"first": "",
+"title_expected": "Morphological and genetic identification and isotopic study of the hair of a cave lion (Panthera spelaea Goldfuss, 1810) from the Malyi Anyui River (Chukotka, Russia)"
+},
+"bocherens2011": {
+"doi": "10.1016/j.quaint.2011.02.023",
+"title": "Isotopic evidence for dietary ecology of cave lion (Panthera spelaea) in North-Western Europe: Prey choice, competition and implications for extinction",
+"journal": "Quaternary International",
+"year": 2011,
+"authors": [
+"Bocherens",
+"Drucker",
+"Bonjean",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Cave Lion"
+],
+"first": "",
+"title_expected": "Isotopic evidence for dietary ecology of cave lion (Panthera spelaea) in North-Western Europe: Prey choice, competition and implications for extinction"
+},
+"boeskorov2021": {
+"doi": "10.3390/quat4030024",
+"title": "The Preliminary Analysis of Cave Lion Cubs Panthera spelaea (Goldfuss, 1810) from the Permafrost of Siberia",
+"journal": "Quaternary",
+"year": 2021,
+"authors": [
+"Boeskorov",
+"Plotnikov",
+"Protopopov",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Cave Lion"
+],
+"first": "",
+"title_expected": "The Preliminary Analysis of Cave Lion Cubs Panthera spelaea (Goldfuss, 1810) from the Permafrost of Siberia"
+},
+"desantis2012": {
+"doi": "10.1371/journal.pone.0052453",
+"title": "Implications of Diet for the Extinction of Saber-Toothed Cats and American Lions",
+"journal": "PLoS ONE",
+"year": 2012,
+"authors": [
+"DeSantis",
+"Schubert",
+"Scott",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:American Lion",
+"a:Saber-toothed Cat (Smilodon)"
+],
+"first": "",
+"title_expected": "Implications of Diet for the Extinction of Saber-Toothed Cats and American Lions"
+},
+"christiansen2009": {
+"doi": "10.1671/039.029.0314",
+"title": "Craniomandibular morphology and phylogenetic affinities of Panthera atrox: implications for the evolution and paleobiology of the lion lineage",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2009,
+"authors": [
+"Christiansen",
+"Harris"
+],
+"type": "journal-article",
+"targets": [
+"a:American Lion"
+],
+"first": "",
+"title_expected": "Craniomandibular morphology and phylogenetic affinities of Panthera atrox: implications for the evolution and paleobiology of the lion lineage"
+},
+"salis2021": {
+"doi": "10.1111/mec.16267",
+"title": "Lions and brown bears colonized North America in multiple synchronous waves of dispersal across the Bering Land Bridge",
+"journal": "Molecular Ecology",
+"year": 2022,
+"authors": [
+"Salis",
+"Bray",
+"Lee",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Cave Lion",
+"a:American Lion"
+],
+"first": "",
+"title_expected": "Lions and brown bears colonized North America in multiple synchronous waves of dispersal across the Bering Land Bridge"
+},
+"christiansen2007": {
+"doi": "10.1111/j.1096-3642.2007.00333.x",
+"title": "Osteology and ecology of Megantereon cultridens SE311 (Mammalia; Felidae; Machairodontinae), a sabrecat from the Late Pliocene - Early Pleistocene of Senéze, France",
+"journal": "Zoological Journal of the Linnean Society",
+"year": 2007,
+"authors": [
+"CHRISTIANSEN",
+"ADOLFSSEN"
+],
+"type": "journal-article",
+"targets": [
+"a:Megantereon"
+],
+"first": "",
+"title_expected": "Osteology and ecology of Megantereon cultridens SE311 (Mammalia; Felidae; Machairodontinae), a sabrecat from the Late Pliocene - Early Pleistocene of Senéze, France"
+},
+"leethorp2000": {
+"doi": "10.1006/jhev.2000.0436",
+"title": "The hunters and the hunted revisited",
+"journal": "Journal of Human Evolution",
+"year": 2000,
+"authors": [
+"Lee-Thorp",
+"Thackeray",
+"van der Merwe"
+],
+"type": "journal-article",
+"targets": [
+"a:Dinofelis"
+],
+"first": "",
+"title_expected": "The hunters and the hunted revisited"
+},
+"figueirido2024": {
+"doi": "10.1002/ar.25451",
+"title": "Comparing cranial biomechanics between Barbourofelis fricki and Smilodon fatalis: Is there a universal killing‐bite among saber‐toothed predators?",
+"journal": "The Anatomical Record",
+"year": 2025,
+"authors": [
+"Figueirido",
+"Tucker",
+"Lautenschlager"
+],
+"type": "journal-article",
+"targets": [
+"a:Barbourofelis"
+],
+"first": "",
+"title_expected": "Comparing cranial biomechanics between Barbourofelis fricki and Smilodon fatalis: Is there a universal killing-bite among saber-toothed predators?"
+},
+"baskin2005": {
+"doi": "10.58782/flmnh.oveu6772",
+"title": "Carnivora from the Late Miocene Love Bone Bed of Florida",
+"journal": "Bulletin of the Florida Museum of Natural History",
+"year": 2005,
+"authors": [
+"Baskin"
+],
+"type": "journal-article",
+"targets": [
+"a:Barbourofelis"
+],
+"first": "",
+"title_expected": "Carnivora from the Late Miocene Love Bone Bed of Florida"
+},
+"bryant1988": {
+"doi": "10.1080/02724634.1988.10011712",
+"title": "Delayed eruption of the deciduous upper canine in the sabertoothed carnivore Barbourofelis lovei (Carnivora, Nimravidae)",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 1988,
+"authors": [
+"Bryant"
+],
+"type": "journal-article",
+"targets": [
+"a:Barbourofelis"
+],
+"first": "",
+"title_expected": "Delayed eruption of the deciduous upper canine in the sabertoothed carnivore Barbourofelis lovei (Carnivora, Nimravidae)"
+},
+"barrett2021": {
+"doi": "10.1038/s41598-021-00521-1",
+"title": "The largest hoplophonine and a complex new hypothesis of nimravid evolution",
+"journal": "Scientific Reports",
+"year": 2021,
+"authors": [
+"Barrett"
+],
+"type": "journal-article",
+"targets": [
+"a:Eusmilus (False Sabre-tooth)"
+],
+"first": "",
+"title_expected": "The largest hoplophonine and a complex new hypothesis of nimravid evolution"
+},
+"barrett2021sabertooths": {
+"doi": "10.1080/02724634.2021.1923523",
+"title": "How many sabertooths? Reevaluating the number of carnivoran sabretooth lineages with total-evidence Bayesian techniques and a novel origin of the Miocene Nimravidae",
+"journal": "Journal of Vertebrate Paleontology",
+"year": 2021,
+"authors": [
+"Barrett",
+"Hopkins",
+"Price"
+],
+"type": "journal-article",
+"targets": [
+"a:Barbourofelis",
+"a:Eusmilus (False Sabre-tooth)"
+],
+"first": "",
+"title_expected": "How many sabertooths? Reevaluating the number of carnivoran sabretooth lineages with total-evidence Bayesian techniques and a novel origin of the Miocene Nimravidae"
+},
+"gaillard2023": {
+"doi": "10.1038/s42003-023-04624-5",
+"title": "Seeing through the eyes of the sabertooth Thylacosmilus atrox (Metatheria, Sparassodonta)",
+"journal": "Communications Biology",
+"year": 2023,
+"authors": [
+"Gaillard",
+"MacPhee",
+"Forasiepi"
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacosmilus"
+],
+"first": "",
+"title_expected": "Seeing through the eyes of the sabertooth Thylacosmilus atrox (Metatheria, Sparassodonta)"
+},
+"janis2020thylacosmilus": {
+"doi": "10.7717/peerj.9346",
+"title": "An eye for a tooth: Thylacosmilus was not a marsupial “saber-tooth predator”",
+"journal": "PeerJ",
+"year": 2020,
+"authors": [
+"M. Janis",
+"Figueirido",
+"DeSantis",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacosmilus"
+],
+"first": "",
+"title_expected": "An eye for a tooth: Thylacosmilus was not a marsupial “saber-tooth predator”"
+},
+"price2017": {
+"doi": "10.1098/rspb.2017.0785",
+"title": "Seasonal migration of marsupial megafauna in Pleistocene Sahul (Australia–New Guinea)",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2017,
+"authors": [
+"Price",
+"Ferguson",
+"Webb",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Giant Wombat (Diprotodon)"
+],
+"first": "",
+"title_expected": "Seasonal migration of marsupial megafauna in Pleistocene Sahul (Australia–New Guinea)"
+},
+"carey2011": {
+"doi": "10.1016/j.quascirev.2010.11.021",
+"title": "A diverse Pleistocene marsupial trackway assemblage from the Victorian Volcanic Plains, Australia",
+"journal": "Quaternary Science Reviews",
+"year": 2011,
+"authors": [
+"Carey",
+"Camens",
+"Cupper",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Giant Wombat (Diprotodon)"
+],
+"first": "",
+"title_expected": "A diverse Pleistocene marsupial trackway assemblage from the Victorian Volcanic Plains, Australia"
+},
+"prideaux2009": {
+"doi": "10.1073/pnas.0900956106",
+"title": "Extinction implications of a chenopod browse diet for a giant Pleistocene kangaroo",
+"journal": "Proceedings of the National Academy of Sciences",
+"year": 2009,
+"authors": [
+"Prideaux",
+"Ayliffe",
+"DeSantis",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Procoptodon"
+],
+"first": "",
+"title_expected": "Extinction implications of a chenopod browse diet for a giant Pleistocene kangaroo"
+},
+"janis2014kangaroo": {
+"doi": "10.1371/journal.pone.0109888",
+"title": "Locomotion in Extinct Giant Kangaroos: Were Sthenurines Hop-Less Monsters?",
+"journal": "PLoS ONE",
+"year": 2014,
+"authors": [
+"Janis",
+"Buttrill",
+"Figueirido"
+],
+"type": "journal-article",
+"targets": [
+"a:Procoptodon"
+],
+"first": "",
+"title_expected": "Locomotion in Extinct Giant Kangaroos: Were Sthenurines Hop-Less Monsters?"
+},
+"wells2018": {
+"doi": "10.1371/journal.pone.0208020",
+"title": "New skeletal material sheds light on the palaeobiology of the Pleistocene marsupial carnivore, Thylacoleo carnifex",
+"journal": "PLOS ONE",
+"year": 2018,
+"authors": [
+"Wells",
+"Camens"
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacoleo (Marsupial Lion)"
+],
+"first": "",
+"title_expected": "New skeletal material sheds light on the palaeobiology of the Pleistocene marsupial carnivore, Thylacoleo carnifex"
+},
+"arman2016": {
+"doi": "10.1038/srep21372",
+"title": "Behaviour of the Pleistocene marsupial lion deduced from claw marks in a southwestern Australian cave",
+"journal": "Scientific Reports",
+"year": 2016,
+"authors": [
+"Arman",
+"Prideaux"
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacoleo (Marsupial Lion)"
+],
+"first": "",
+"title_expected": "Behaviour of the Pleistocene marsupial lion deduced from claw marks in a southwestern Australian cave"
+},
+"richards2019": {
+"doi": "10.1371/journal.pone.0221824",
+"title": "The extraordinary osteology and functional morphology of the limbs in Palorchestidae, a family of strange extinct marsupial giants",
+"journal": "PLOS ONE",
+"year": 2019,
+"authors": [
+"Richards",
+"Wells",
+"Evans",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Palorchestes"
+],
+"first": "",
+"title_expected": "The extraordinary osteology and functional morphology of the limbs in Palorchestidae, a family of strange extinct marsupial giants"
+},
+"mcinerney2024": {
+"doi": "10.1080/08912963.2024.2308212",
+"title": "Skull morphology of the enigmatic Genyornis newtoni Stirling and Zeitz, 1896 (Aves, Dromornithidae), with implications for functional morphology, ecology, and evolution in the context of Galloanserae",
+"journal": "Historical Biology",
+"year": 2024,
+"authors": [
+"McInerney",
+"Blokland",
+"Worthy"
+],
+"type": "journal-article",
+"targets": [
+"a:Genyornis"
+],
+"first": "",
+"title_expected": "Skull morphology of the enigmatic Genyornis newtoni Stirling and Zeitz, 1896 (Aves, Dromornithidae), with implications for functional morphology, ecology, and evolution in the context of Galloanserae"
+},
+"chinsamy2021genyornis": {
+"doi": "10.3390/d13050219",
+"title": "Histovariability and Palaeobiological Implications of the Bone Histology of the Dromornithid, Genyornis newtoni",
+"journal": "Diversity",
+"year": 2021,
+"authors": [
+"Chinsamy",
+"Worthy"
+],
+"type": "journal-article",
+"targets": [
+"a:Genyornis"
+],
+"first": "",
+"title_expected": "Histovariability and Palaeobiological Implications of the Bone Histology of the Dromornithid, Genyornis newtoni"
+},
+"flannery2022": {
+"doi": "10.1080/03115518.2022.2025900",
+"title": "A review of monotreme (Monotremata) evolution",
+"journal": "Alcheringa: An Australasian Journal of Palaeontology",
+"year": 2022,
+"authors": [
+"Flannery",
+"Rich",
+"Vickers-Rich",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Giant Echidna (Murrayglossus)"
+],
+"first": "",
+"title_expected": "A review of monotreme (Monotremata) evolution"
+},
+"figueirido2011thylacine": {
+"doi": "10.1098/rsbl.2011.0364",
+"title": "The predatory behaviour of the thylacine: Tasmanian tiger or marsupial wolf?",
+"journal": "Biology Letters",
+"year": 2011,
+"authors": [
+"Figueirido",
+"Janis"
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacine (Tasmanian Tiger)"
+],
+"first": "",
+"title_expected": "The predatory behaviour of the thylacine: Tasmanian tiger or marsupial wolf?"
+},
+"rovinsky2020": {
+"doi": "10.1098/rspb.2020.1537",
+"title": "Did the thylacine violate the costs of carnivory? Body mass and sexual dimorphism of an iconic Australian marsupial",
+"journal": "Proceedings of the Royal Society B: Biological Sciences",
+"year": 2020,
+"authors": [
+"Rovinsky",
+"Evans",
+"Martin",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacine (Tasmanian Tiger)"
+],
+"first": "",
+"title_expected": "Did the thylacine violate the costs of carnivory? Body mass and sexual dimorphism of an iconic Australian marsupial"
+},
+"newton2018": {
+"doi": "10.1098/rsos.171914",
+"title": "Letting the ‘cat’ out of the bag: pouch young development of the extinct Tasmanian tiger revealed by X-ray computed tomography",
+"journal": "Royal Society Open Science",
+"year": 2018,
+"authors": [
+"Newton",
+"Spoutil",
+"Prochazka",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Thylacine (Tasmanian Tiger)"
+],
+"first": "",
+"title_expected": "Letting the ‘cat’ out of the bag: pouch young development of the extinct Tasmanian tiger revealed by X-ray computed tomography"
 }
 }

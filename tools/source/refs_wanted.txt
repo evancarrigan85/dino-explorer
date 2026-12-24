@@ -1322,3 +1322,44 @@ barboni2014 | Barboni | 2014 | Vegetation of Northern Tanzania during the Plio-P
 agnew1998 | Agnew | 1998 | Preserving the Laetoli Footprints | n:laetoli
 hay1982 | Hay | 1982 | The Fossil Footprints of Laetoli | n:laetoli
 mollel2011 | Mollel | 2011 | Petrology, Geochemistry and Age of Satiman, Lemagurut and Oldeani: Sources of the Volcanic Deposits of the Laetoli Area | n:laetoli
+liu2008moeritherium | Liu | 2008 | Stable isotope evidence for an amphibious phase in early proboscidean evolution | a:Moeritherium
+konidaris2023 | Konidaris | 2023 | Deinotherium levius and Tetralophodon longirostris (Proboscidea, Mammalia) from the Late Miocene hominid locality Hammerschmiede (Bavaria, Germany), and their biostratigraphic significance for the terrestrial faunas of the European Miocene | a:Deinotherium
+wu2018gomphotherium | Wu | 2018 | A grazing Gomphotherium in Middle Miocene Central Asia, 10 million years prior to the origin of the Elephantidae | a:Gomphotherium
+semprebon2016 | Semprebon | 2016 | An examination of the dietary habits of Platybelodon grangeri from the Linxia Basin of China: Evidence from dental microwear of molar teeth and tusks | a:Platybelodon
+li2024trunk | Li | 2024 | The trunk replaces the longer mandible as the main feeding organ in elephant evolution | a:Platybelodon, a:Gomphotherium
+rivals2019 | Rivals | 2019 | Feeding traits and dietary variation in Pleistocene proboscideans: A tooth microwear review | a:Anancus, a:American Mastodon, a:Straight-tusked Elephant
+rivals2015 | Rivals | 2015 | Resource partitioning and niche separation between mammoths (Mammuthus rumanus and Mammuthus meridionalis) and gomphotheres (Anancus arvernensis) in the Early Pleistocene of Europe | a:Anancus
+miller2022mastodon | Miller | 2022 | Male mastodon landscape use changed with maturation (late Pleistocene, North America) | a:American Mastodon
+kistler2015 | Kistler | 2015 | Gourds and squashes (Cucurbita spp.) adapted to megafaunal extinction and ecological anachronism through domestication | a:American Mastodon
+teale2012 | Teale | 2012 | Mastodon herbivory in mid-latitude late-Pleistocene boreal forests of eastern North America | a:American Mastodon
+gaudzinski2023 | Gaudzinski-Windheuser | 2023 | Hunting and processing of straight-tusked elephants 125.000 years ago: Implications for Neanderthal behavior | a:Straight-tusked Elephant
+larramendi2020 | Larramendi | 2020 | The evolution of Palaeoloxodon skull structure: Disentangling phylogenetic, sexually dimorphic, ontogenetic, and allometric morphological signals | a:Straight-tusked Elephant, a:Palaeoloxodon namadicus
+kohler2021 | Köhler | 2021 | Palaeohistology reveals a slow pace of life for the dwarfed Sicilian elephant | a:Sicilian Dwarf Elephant
+chernova2016 | Chernova | 2016 | Morphological and genetic identification and isotopic study of the hair of a cave lion (Panthera spelaea Goldfuss, 1810) from the Malyi Anyui River (Chukotka, Russia) | a:Cave Lion
+bocherens2011 | Bocherens | 2011 | Isotopic evidence for dietary ecology of cave lion (Panthera spelaea) in North-Western Europe: Prey choice, competition and implications for extinction | a:Cave Lion
+boeskorov2021 | Boeskorov | 2021 | The Preliminary Analysis of Cave Lion Cubs Panthera spelaea (Goldfuss, 1810) from the Permafrost of Siberia | a:Cave Lion
+desantis2012 | DeSantis | 2012 | Implications of Diet for the Extinction of Saber-Toothed Cats and American Lions | a:American Lion, a:Saber-toothed Cat (Smilodon)
+christiansen2009 | Christiansen | 2009 | Craniomandibular morphology and phylogenetic affinities of Panthera atrox: implications for the evolution and paleobiology of the lion lineage | a:American Lion
+salis2021 | Salis | 2021 | Lions and brown bears colonized North America in multiple synchronous waves of dispersal across the Bering Land Bridge | a:Cave Lion, a:American Lion
+christiansen2007 | Christiansen | 2007 | Osteology and ecology of Megantereon cultridens SE311 (Mammalia; Felidae; Machairodontinae), a sabrecat from the Late Pliocene - Early Pleistocene of Senéze, France | a:Megantereon
+leethorp2000 | Lee-Thorp | 2000 | The hunters and the hunted revisited | a:Dinofelis
+figueirido2024 | Figueirido | 2024 | Comparing cranial biomechanics between Barbourofelis fricki and Smilodon fatalis: Is there a universal killing-bite among saber-toothed predators? | a:Barbourofelis
+baskin2005 | Baskin | 2005 | Carnivora from the Late Miocene Love Bone Bed of Florida | a:Barbourofelis
+bryant1988 | Bryant | 1988 | Delayed eruption of the deciduous upper canine in the sabertoothed carnivore Barbourofelis lovei (Carnivora, Nimravidae) | a:Barbourofelis
+barrett2021 | Barrett | 2021 | The largest hoplophonine and a complex new hypothesis of nimravid evolution | a:Eusmilus (False Sabre-tooth)
+barrett2021sabertooths | Barrett | 2021 | How many sabertooths? Reevaluating the number of carnivoran sabretooth lineages with total-evidence Bayesian techniques and a novel origin of the Miocene Nimravidae | a:Barbourofelis, a:Eusmilus (False Sabre-tooth)
+gaillard2023 | Gaillard | 2023 | Seeing through the eyes of the sabertooth Thylacosmilus atrox (Metatheria, Sparassodonta) | a:Thylacosmilus
+janis2020thylacosmilus | Janis | 2020 | An eye for a tooth: Thylacosmilus was not a marsupial “saber-tooth predator” | a:Thylacosmilus
+price2017 | Price | 2017 | Seasonal migration of marsupial megafauna in Pleistocene Sahul (Australia–New Guinea) | a:Giant Wombat (Diprotodon)
+carey2011 | Carey | 2011 | A diverse Pleistocene marsupial trackway assemblage from the Victorian Volcanic Plains, Australia | a:Giant Wombat (Diprotodon)
+prideaux2009 | Prideaux | 2009 | Extinction implications of a chenopod browse diet for a giant Pleistocene kangaroo | a:Procoptodon
+janis2014kangaroo | Janis | 2014 | Locomotion in Extinct Giant Kangaroos: Were Sthenurines Hop-Less Monsters? | a:Procoptodon
+wells2018 | Wells | 2018 | New skeletal material sheds light on the palaeobiology of the Pleistocene marsupial carnivore, Thylacoleo carnifex | a:Thylacoleo (Marsupial Lion)
+arman2016 | Arman | 2016 | Behaviour of the Pleistocene marsupial lion deduced from claw marks in a southwestern Australian cave | a:Thylacoleo (Marsupial Lion)
+richards2019 | Richards | 2019 | The extraordinary osteology and functional morphology of the limbs in Palorchestidae, a family of strange extinct marsupial giants | a:Palorchestes
+mcinerney2024 | McInerney | 2024 | Skull morphology of the enigmatic Genyornis newtoni Stirling and Zeitz, 1896 (Aves, Dromornithidae), with implications for functional morphology, ecology, and evolution in the context of Galloanserae | a:Genyornis
+chinsamy2021genyornis | Chinsamy | 2021 | Histovariability and Palaeobiological Implications of the Bone Histology of the Dromornithid, Genyornis newtoni | a:Genyornis
+flannery2022 | Flannery | 2022 | A review of monotreme (Monotremata) evolution | a:Giant Echidna (Murrayglossus)
+figueirido2011thylacine | Figueirido | 2011 | The predatory behaviour of the thylacine: Tasmanian tiger or marsupial wolf? | a:Thylacine (Tasmanian Tiger)
+rovinsky2020 | Rovinsky | 2020 | Did the thylacine violate the costs of carnivory? Body mass and sexual dimorphism of an iconic Australian marsupial | a:Thylacine (Tasmanian Tiger)
+newton2018 | Newton | 2018 | Letting the ‘cat’ out of the bag: pouch young development of the extinct Tasmanian tiger revealed by X-ray computed tomography | a:Thylacine (Tasmanian Tiger)
