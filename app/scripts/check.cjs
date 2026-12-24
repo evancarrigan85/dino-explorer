@@ -313,6 +313,9 @@ srv.listen(0, '127.0.0.1', async () => {
     await p.waitForTimeout(2000); const a = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, s0 = Date.now();
     await p.waitForTimeout(2000); const c = ready ? await p.evaluate(() => window.__globe3d.perf()) : null, ms = Date.now() - s0;
     const runs = a && c ? c.frames + c.idle - a.frames - a.idle : -1;
+    // (it opens on the view it had glided to, the asteroid's side of the Earth: `look` in MOMENTS is where the mark lies, seen from a little above, whatever the slow turn has added since)
+    { const v = ready ? await p.evaluate(() => { const [x, y, z] = window.__globe3d.cam(), l = Math.hypot(x, y, z), D = 180 / Math.PI, m = window.__globe3d.marks().where.find(q => q[0] === 'Chicxulub impact'); return { lat: Math.asin(y / l) * D, lon: Math.atan2(-z, x) * D, mark: m }; }) : null;
+      ok('the globe opens looking at the moment’s own mark, the asteroid’s', !!v && !!v.mark && Math.abs(v.lat - v.mark[1]) < 9 && Math.abs(v.lon - v.mark[2]) < 20, JSON.stringify(v)); }
     ok('motion on: the living globe turns by itself, and its loop runs at most once a screen refresh, so the page never freezes', ready && runs > 0 && runs <= ms / 1000 * 90 && c.frames > a.frames,
       JSON.stringify({ runs, ms, drawn: a && c ? c.frames - a.frames : null }));
     // its slow turn goes by the time passed, never faster than its rate (0.35 of a turn a minute ÷ 60: about 2° a second), whatever the screen's
@@ -345,7 +348,9 @@ srv.listen(0, '127.0.0.1', async () => {
     ok('steady: while a finger turns the globe nothing is made, read back or sent to the graphics chip: only the view moves (the ground’s heights were worked out once, for the moment shown)', d.frames > c.frames && d.builds === c.builds && c.raised >= 1 && d.raised === c.raised && d.back === c.back && d.sent === c.sent && Math.hypot(...to.map((v, i) => v - from[i])) > 0.1, JSON.stringify([c, d, from, to])); await ctx.close(); }
   // THE ANIMALS' TILES: every one has its picture, painted from the animal as it is drawn now (scripts/tiles.mjs: by a hash of its sheet and its body, not by a date)
   if (run('tiles')) { const { stale } = await import(require('url').pathToFileURL(path.join(__dirname, 'tiles.mjs')).href), S = await stale();
-    ok('tiles: each of the ' + S.of + ' small animals has its picture, and none is older than what the animal is drawn from (node app/scripts/tiles.mjs paints those that are)', S.of > 80 && !S.bad.length, S.bad.slice(0, 12).join(' | ')); }
+    ok('tiles: each of the ' + S.of + ' small animals has its picture, and none is older than what the animal is drawn from (node app/scripts/tiles.mjs paints those that are)', S.of > 80 && !S.bad.length, S.bad.slice(0, 12).join(' | '));
+    ok('tiles: so has every animal of the ' + S.kept.meet + ' kept pictures on the family pages (node app/scripts/meet.cjs <id> paints them)', S.kept.meet > 180 && !S.meet.length, S.meet.slice(0, 12).join(' | '));
+    ok('tiles: and each of the ' + S.kept.doors + ' scenes’ small pictures shows its animals as they are now (node app/scripts/doors.cjs <id>)', S.kept.doors > 20 && !S.doors.length, S.doors.slice(0, 12).join(' | ')); }
   // reduced motion: no fly-in, and the clock stays still
   if (run('less-motion')) { const ctx = await b.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     await p.goto(url + '#/site/kemkem'); await p.waitForTimeout(2500);
