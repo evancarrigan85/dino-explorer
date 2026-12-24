@@ -9,6 +9,8 @@ const rgb = (h: string) => h[0] === '#' ? [1, 3, 5].map(i => parseInt(h.slice(i,
 export function tinted(p: Pack, colour: string, n = 256, strong = 1): HTMLCanvasElement | null { const k = p + colour + n + strong; let c = KEPT.get(k); if (c) return c; const d = raw(p, n); if (!d) return null; const [r, g, b] = rgb(colour), o = new ImageData(n, n), D = d.data, O = o.data;
   for (let i = 0; i < D.length; i += 4) { const nx = D[i] / 127.5 - 1, ny = D[i + 1] / 127.5 - 1, m = Math.max(0.12, 1 + strong * ((D[i + 2] / 255 - 0.5) * 1.35 - (nx * 0.62 + ny * 0.62))); O[i] = r * m; O[i + 1] = g * m; O[i + 2] = b * m; O[i + 3] = D[i + 3]; }
   c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d')!.putImageData(o, 0, 0); KEPT.set(k, c); if (KEPT.size > 160) KEPT.delete(KEPT.keys().next().value!); return c; }
+/** how fine a sheet to cut sprays `l` pixels long from: small ones come from a smaller sheet, or they glitter */
+export const fine = (l: number) => l > 30 ? 256 : l > 13 ? 128 : 64;
 /** fill the path that is set with a pack, one tile `size` pixels wide, from (x, y) */
 export function filled(c: CanvasRenderingContext2D, p: Pack, colour: string, size: number, x: number, y: number, strong = 1): boolean { const t = tinted(p, colour, 256, strong); if (!t) return false; const q = c.createPattern(t, 'repeat')!; q.setTransform(new DOMMatrix([size / 256, 0, 0, size / 256, x, y])); c.fillStyle = q; c.fill(); return true; }
 /** one spray, its stalk's end at (x, y), pointing along `a` (0 is right, a quarter turn is down the page), `l` pixels long */

@@ -2,6 +2,8 @@
 // x runs along the coast in metres; y is height in metres, with the water's top at `side.line` and its floor near `side.floor`. An animal keeps to a `lane`: 0 is the
 // near one, 1 the far one, where it is drawn smaller and lost in the blue. Where everything is comes from the clock alone, by a formula: the same moment gives the
 // same picture, forwards or backwards. The manner of painting is the other scenes': short strokes of a fixed size on the screen, tied to the place.
+import { dress } from './dress';
+import { onPacks } from '../textures/packs';
 import { hash, type Lay, type Walk, type Pose, type Scene, type Cast } from './scene';
 import type { View } from './draw';
 import { planOf, ACCENT } from './figures';
@@ -133,6 +135,7 @@ function mudBeds(c: CanvasRenderingContext2D, s: SideOf, v: View, bot: number, s
     { const [X, Y] = Z(0.235, 0.022); c.fillStyle = '#6a5240'; c.beginPath(); c.ellipse(X, Y, w * 0.013, w * 0.009, 0.2, 0, TAU); c.fill(); } bone([Z(0.13, -0.02), Z(0.1, -0.055)], w * 0.012); bone([Z(0.1, -0.055), Z(0.05, -0.085)], w * 0.008); } }
 let BACK: HTMLCanvasElement | null = null, backFor = '';
 // all that keeps still: the sky, the far coast, the water's own colour, the floor
+onPacks(() => { backFor = ''; });
 function backdrop(L: Lay, s: SideOf, v: View): HTMLCanvasElement { const key = [L.scene.id, v.w, v.h, v.dpr, v.ppm, v.cx, v.cy].join('|'); if (BACK && backFor === key) return BACK; const q = BACK || (BACK = document.createElement('canvas')); backFor = key; q.width = Math.round(v.w * v.dpr); q.height = Math.round(v.h * v.dpr); const c = q.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.lineCap = 'round';
   const ly = at(v, 0, s.line)[1], hz = s.line + 1.7, hy = at(v, 0, hz)[1], top = L.scene.world_m.h / 2, depth = s.line - s.floor;
   // strokes on a grid tied to the place: `col` says what colour a stroke at a place has, or none
@@ -173,6 +176,7 @@ function backdrop(L: Lay, s: SideOf, v: View): HTMLCanvasElement { const key = [
       for (let i = 0; i < 24; i++) { const u = 0.02 + i * 0.034, z = m * (0.05 + 0.085 * Math.min(1, i / 11)); if (hash(i, 5, 231) > 0.72) continue; const [X, Y] = Z(u, 0.02 + 0.07 * hash(i, 6, 231)); bit(X, Y, z, 0.9 * (hash(i, 7, 231) - 0.5), 0.5, 0.25); }
       { const sk = [[0.84, -0.1], [0.83, 0.24], [0.855, 0.46], [0.885, 0.46], [0.92, 0.31], [0.97, 0.2], [1.01, 0.1], [1.005, -0.06]].map(q => Z(q[0], q[1])); c.beginPath(); c.moveTo(...sk[0]); for (let i = 1; i < sk.length - 1; i++) c.quadraticCurveTo(...sk[i], (sk[i][0] + sk[i + 1][0]) / 2, (sk[i][1] + sk[i + 1][1]) / 2); c.lineTo(...sk[sk.length - 1]); c.closePath(); c.fillStyle = '#cfc3a0'; c.fill(); c.strokeStyle = 'rgba(58,46,42,.8)'; c.lineWidth = Math.max(0.8, m * 0.03); c.stroke(); for (const [u, up, a, b] of [[0.874, 0.29, 0.1, 0.075], [0.85, 0.22, 0.045, 0.09], [0.93, 0.18, 0.08, 0.025]]) { const [ex, ey] = Z(u, up); c.fillStyle = '#5d5145'; c.beginPath(); c.ellipse(ex, ey, m * a, m * b, 0.25 * way, 0, TAU); c.fill(); } }
       for (let i = 0; i < 90; i++) { const u = 0.0 + hash(i, 10, 231), [X, Y] = Z(u, 0.05 - 0.2 * hash(i, 11, 231)), l = m * (0.2 + 0.4 * hash(i, 12, 231)); c.strokeStyle = mix(s.sand[1], s.sand[0], hash(i, 13, 231)); c.lineWidth = 3.4; c.beginPath(); c.moveTo(X - l, Y); c.quadraticCurveTo(X, Y - m * 0.05, X + l, Y + m * 0.02); c.stroke(); } } } }
+  dress(q, v, hz, s.sun[0] < v.cx ? -1 : 1, (x, y) => { const d = floorAt(s, x) - y; return d > 0 ? s.mud ? [0.5, 0, 0.5, 0, 0.7, 0, 1, 0.8] : [0.2, 0, 0, 0.9, 0.7, 0, 1, 0.8] : [0, 0, 0, 0, y < s.line ? 0.95 : 0.8, 0, 1, 0]; });
   return q; }
 
 // An animal is painted on a small sheet of its own, then the water between it and the reader is laid over it: more the farther and the deeper it is.

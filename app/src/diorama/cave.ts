@@ -7,6 +7,8 @@ import type { View } from './draw';
 import { at, type SideOf } from './side';
 import { groundAt, high, size, type Bank } from './bank';
 import { blend } from './bankplants';
+import { dress } from './dress';
+import { onPacks } from '../textures/packs';
 
 export interface Cave { z: number; x: number; wide: number; tall: number; deep: number;    // where the cliff stands; the middle of the mouth; how wide, high and deep the cave is (real metres)
   top: [x: number, up: number][];                         // the cliff's upper edge
@@ -27,7 +29,7 @@ export const inMouth = (s: SideOf, x: number, y: number) => { const M = mouth(s)
 export const onCliff = (s: SideOf, x: number, y: number) => { const B = s.bank!, C = B.cave!; return x > C.top[0][0] && x < C.top[C.top.length - 1][0] && y > high(s, groundAt(s, x, C.z), C.z) && y < high(s, topAt(C, x), C.z); };
 
 interface Set3 { key: string; inner: HTMLCanvasElement; face: HTMLCanvasElement; snow: HTMLCanvasElement }
-let KEPT: Set3 | null = null;
+let KEPT: Set3 | null = null; onPacks(() => { KEPT = null; });
 /** the cliff, the dark inside its mouth, and the snow that lies on it in winter: three pictures, painted once for a view */
 export function cliff(L: Lay, s: SideOf, v: View): Set3 { const key = [L.scene.id, v.w, v.h, v.dpr, v.ppm, v.cx, v.cy].join('|'); if (KEPT?.key === key) return KEPT; const B = s.bank!, C = B.cave!, m = v.ppm, P = (x: number, y: number) => at(v, x, y), lit = s.sun[0] < 0 ? -1 : 1, K = size(B, C.z), [light, mid, dark, rust] = C.rock, x0 = v.cx - v.w / 2 / m, x1 = v.cx + v.w / 2 / m;
   const sheet = (old?: HTMLCanvasElement): [HTMLCanvasElement, CanvasRenderingContext2D] => { const q = old || document.createElement('canvas'); q.width = Math.round(v.w * v.dpr); q.height = Math.round(v.h * v.dpr); const c = q.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.lineCap = 'round'; return [q, c]; };
@@ -61,6 +63,7 @@ export function cliff(L: Lay, s: SideOf, v: View): Set3 { const key = [L.scene.i
     // in winter: snow along the shelf, on every bed that stands out, on the heaps of rock and thick along the top
     cs.save(); cs.beginPath(); cs.rect(0, 0, v.w, v.h); trace(cs, M, P); cs.clip('evenodd'); const white = (h: number) => h > 0.45 ? '#f8f7f4' : '#c8d4e2'; for (let x = G; x < H; x += 0.03) { const h = hash(Math.round(x * 1000), 1, 524), [X, Y] = P(x, crown(x)), steep = Math.abs(crown(x + 0.05) - crown(x - 0.05)) / 0.1; if (steep < 1.1) dab(cs, X, Y + 1 + 2 * h, 8 + 5 * h, 6.5 - 4 * steep, white(h)); if (x > C.ledge[0][0] && x < C.ledge[C.ledge.length - 1][0]) dab(cs, ...P(x, high(s, ledgeAt(B, x), C.z - 0.05)), 9, 4.5, white(h)); }
     for (let j = Math.floor((v.cy - v.h / 2 / m) / g); j < (v.cy + v.h / 2 / m) / g + 1; j++) for (let i = Math.floor(G / g); i < H / g + 1; i++) { const x = (i + hash(i, j, 512)) * g, y = (j + hash(i, j, 513)) * g; if (x < G || x > H || y < foot(x) || y > crown(x)) continue; const d = dip(x, y) / bed, b = Math.floor(d), f = d - b; const lies = Math.sin(x * 2.3 + b * 1.7) * 0.5 + 0.5; if (f > 0.93 - 0.2 * lies * lies) { cs.globalAlpha = 0.35 + 0.6 * lies; dab(cs, ...P(x, y), 6 + 5 * lies, 1.4 + 1.8 * lies, white(hash(i, j, 511))); cs.globalAlpha = 1; } } for (let i = 0; i < 700; i++) { const x = xa + (xb - xa) * hash(i, 1, 526); if (x > M[0][0] && x < M[M.length - 1][0]) continue; const h = hash(i, 2, 526); dab(cs, ...P(x, foot(x) + 0.34 * h * h - 0.05), 12, 5, white(h)); } cs.restore(); }
+  dress(face, v, s.line + B.eye, lit, () => [1, 0, 0, 0, 0.8, 0, K, 1]); dress(inner, v, s.line + B.eye, lit, (_, y) => y < high(s, groundAt(s, C.x, C.z + C.deep), C.z + C.deep) ? [0, 0, 1, 0, 0.8, 1, 1, 0.8] : [1, 0, 0, 0, 0.85, 0, K, 0.9]);
   return KEPT = { key, inner, face, snow }; }
 
 /** between the back of the cave and its mouth hangs the dark: what stands behind it is seen less */

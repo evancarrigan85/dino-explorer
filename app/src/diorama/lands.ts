@@ -6,7 +6,7 @@
 //   swamp   dark mud and litter between pools, ferny plants, moss-green shallows
 // No land here has grass unless its scene's brief says grass had come: nothing in this file draws blades in a row.
 // The colours are chosen for the picture, near what each brief says of the rock and soil; the page says no colour here is known.
-import { filled, spray, tinted, type Leaf } from './leaves';
+import { filled, fine, spray, tinted, type Leaf } from './leaves';
 import { hash, type Lay, type Spot, type Tree } from './scene';
 
 const TAU = Math.PI * 2;
@@ -148,7 +148,7 @@ function trunk(c: CanvasRenderingContext2D, P: Pal, bx: number, by: number, h: n
 export const SUN: [number, number] = [-0.7, -0.7];
 const hexmix = (a: string, b: string, u: number) => { const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), m = (s: number) => Math.round((p >> s & 255) * (1 - u) + (q >> s & 255) * u); return 'rgb(' + m(16) + ',' + m(8) + ',' + m(0) + ')'; };
 // The same crown in sprays of leaves cut from the texture packs: thickest where the lobe is, each spray in the tone of the spot it hangs on, the far and shaded ones first
-function crown(c: CanvasRenderingContext2D, P: Pal, lobes: number[][], sd: number, hang: number, kind: Leaf): boolean { const tones = [hexmix(P.pine, '#101c22', 0.5), hexmix(P.pine, '#142426', 0.12), hexmix(P.pine, P.pine2, 0.6), hexmix(P.pine2, P.pine3, 0.3), hexmix(P.pine2, P.pine3, 0.75), hexmix(P.pine3, '#ffeb9a', 0.22)], S = tones.map(t => tinted(kind, t)); if (!S[0]) return false;
+function crown(c: CanvasRenderingContext2D, P: Pal, lobes: number[][], sd: number, hang: number, kind: Leaf): boolean { const tones = [hexmix(P.pine, '#101c22', 0.5), hexmix(P.pine, '#142426', 0.12), hexmix(P.pine, P.pine2, 0.6), hexmix(P.pine2, P.pine3, 0.3), hexmix(P.pine2, P.pine3, 0.75), hexmix(P.pine3, '#ffeb9a', 0.22)], wide0 = Math.max(...lobes.map(l => l[0] + l[2])) - Math.min(...lobes.map(l => l[0] - l[2])), S = tones.map(t => tinted(kind, t, fine(wide0 * 0.18))); if (!S[0]) return false;
   const x0 = Math.min(...lobes.map(l => l[0] - l[2])), x1 = Math.max(...lobes.map(l => l[0] + l[2])), y0 = Math.min(...lobes.map(l => l[1] - l[3])), y1 = Math.max(...lobes.map(l => l[1] + l[3])), wide = q2(x1 - x0), sc = (x1 - x0) / wide, len = Math.max(9, wide * (hang ? 0.19 : 0.17)) * sc, G = len * 0.26, nx = Math.ceil((x1 - x0) / G), ny = Math.ceil((y1 - y0) / G), D: number[][] = [];
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const h1 = hash(i, j + sd * 64, 61), h2 = hash(i, j + sd * 64, 63), h3 = hash(i, j + sd * 64, 65), x = x0 + (i + h1) * G, y = y0 + (j + h2) * G; let top = -1, nu = 0, nw = 0, deep = 1;
     for (const l of lobes) { const u = (x - l[0]) / l[2], w = (y - l[1]) / l[3], d = u * u + w * w; if (d > 0.62 + 0.3 * h3) continue; const z = l[4] + 0.62 * Math.sqrt(Math.max(0, 1 - d)); if (z > top) { top = z; nu = u; nw = w; deep = d; } }
