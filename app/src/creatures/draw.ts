@@ -40,6 +40,8 @@ export interface Sheet {
   // behind; hair on the head and chin; what is worn and carried; what the hand does at rest; a toe that grips; `guess`: its height is not known
   vault?: number; long?: number; nose?: number; chin?: number; jaw?: number; bun?: number; locks?: number; curl?: boolean; beard?: number; hide?: string; wrap?: 'hips' | 'coat' | 'tunic' | 'furs' | 'kid'; mask?: boolean; tool?: 'spear' | 'axe' | 'flake' | 'bone' | 'poles' | 'child'; beads?: boolean; gest?: 'eat' | 'shade' | 'look'; toe?: boolean; armR?: number; eyeW?: boolean; guess?: boolean;
   mood?: 'fierce' | 'curious' | 'calm' | 'cheeky' | 'proud'; gape?: number; step?: number; nod?: number;
+  /** parts only this one has, laid on the body its plan makes (body/plans.ts): `meat` on the body, in shares of its length; `bits` on the head, in skull lengths; horns, spikes, long feathers */
+  more?: Partial<Pick<import('./body/plans').Body, 'meat' | 'bits' | 'horns' | 'spikes' | 'quills' | 'beak' | 'plates' | 'club' | 'ears' | 'hair' | 'heavy'>>;
 }
 export const hash = (a: number, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 const hx = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));

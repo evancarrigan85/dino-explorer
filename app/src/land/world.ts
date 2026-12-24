@@ -1,0 +1,65 @@
+// The country the families walk through, as real ground (Evan, 24 Dec 2026: “Think Death Stranding level landscape character”; “misty dense jungle, saturated with color and moisture”; “or dry, gritty red,
+// muted”). Heights are worked out once for a stretch of land that joins on to itself, so a walk along it never ends: a level path, rough ground beside it, a river in its valley, then hills, then
+// mountains. With the heights go which way each place faces, how open it is to the sky, and whether the sun reaches it. Nothing is chance: the same land is always the same. All of it is imagined country.
+export type V3 = [number, number, number];
+export const LONG = 640, NX = 512, NZ = 400, NEAR = 70, FAR = -900;   // metres along it before it repeats; the picture of heights; how far it goes in front of the path and beyond it
+const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); }, mix = (a: number, b: number, k: number) => a + (b - a) * k;
+export const rnd = (a: number, b = 0, c = 0) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
+const RND = new Float32Array(65536).map((_, i) => rnd(i & 255, i >> 8, 3.3));
+/** soft noise whose lattice is `c` metres wide and comes round again after LONG metres (c must divide it) */
+const pn = (x: number, z: number, c: number, s: number) => { const n = Math.round(LONG / c), u = x / c, v = z / c, i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, a = f * f * f * (f * (f * 6 - 15) + 10), b = g * g * g * (g * (g * 6 - 15) + 10), at = (p: number, q: number) => RND[((((p % n) + n) % n) * 157 + (q & 255) * 61 + s * 1013 + ((q & 255) * 7919 ^ ((((p % n) + n) % n) * 104729))) & 65535]; const p0 = at(i, j), p1 = at(i + 1, j), q0 = at(i, j + 1), q1 = at(i + 1, j + 1); return p0 + (p1 - p0) * a + (q0 - p0) * b + (p0 - p1 - q0 + q1) * a * b; };
+const fb = (x: number, z: number, c: number, s: number, n: number) => { let v = 0, a = 0.5, t = 0; for (let k = 0; k < n; k++) { v += a * pn(x, z, c, s + k); t += a; a *= 0.5; c /= 2; } return v / t; };
+/** sharp crests: noise folded over, each finer fold only on the slopes of the last, the way water cuts rock */
+const crest = (x: number, z: number, c: number, s: number, n: number) => { let v = 0, a = 0.55, t = 0, w = 1; for (let k = 0; k < n; k++) { let q = 1 - Math.abs(2 * pn(x, z, c, s + k) - 1); q *= q; v += a * q * w; t += a; w = cl(q * 1.6); a *= 0.5; c /= 2; } return v / t; };
+
+export interface Air { sky: [string, string]; fog: string; glow: string; sun: V3; light: V3; shade: V3; thick: number; low: number; far: number; sat: number; deep: number; wet: number; rain: number; dust: number; bloom: number }   // (glow: the haze towards the sun; thick: mist lying low, and `low`, how quickly it thins with height; far: haze with distance; sat, deep: how strong the colours and the darks)
+export interface Plant { kind: 'spire' | 'round' | 'palm' | 'fern' | 'umbrella' | 'grass' | 'frond' | 'bush' | 'horsetail'; n: number; from: number; to: number; h: [number, number]; col: string; clump?: number; slope?: number; high?: number }
+export interface Country { rock: [string, string]; soil: [string, string]; green: string; cover: number; packs: { rock: 'rock'; soil: 'earth' | 'litter' | 'sand' | 'ash'; green: 'green' | 'litter' }; hill: number; peak: number; step: number; rough: number; river: number | null; water: string; stones: number; stoneMoss: number; plants: Plant[]; air: Air }
+const sun = (az: number, up: number): V3 => { const c = Math.cos(up); return [Math.sin(az) * c, Math.sin(up), -Math.cos(az) * c]; };   // (az: 0 behind the hills, right is +)
+/** the lands the families have (content/families, `land`). What grows there is of their time: no grass before the age of mammals */
+export const COUNTRIES: Record<string, Country> = {
+  // wet and old: black rock, moss, rivers, cloud on the hills
+  cold: { rock: ['#23262a', '#5c6064'], soil: ['#3a3a30', '#6a6550'], green: '#6b7a3a', cover: 0.62, packs: { rock: 'rock', soil: 'earth', green: 'green' }, hill: 46, peak: 230, step: 0, rough: 1, river: -1.3, water: '#2a3a40', stones: 1, stoneMoss: 0.75,
+    plants: [{ kind: 'grass', n: 1500, from: 60, to: -70, h: [0.14, 0.42], col: '#9a9150', slope: 0.8 }, { kind: 'bush', n: 150, from: -9, to: -110, h: [0.4, 1.0], col: '#5d6636' }],
+    air: { sky: ['#8296a3', '#d9dcd6'], fog: '#b9c4c8', glow: '#f2e8d2', sun: sun(-0.9, 0.42), light: [1.5, 1.36, 1.12], shade: [0.40, 0.48, 0.58], thick: 0.020, low: 0.085, far: 0.0016, sat: 0.92, deep: 1.1, wet: 0.75, rain: 0.25, dust: 0, bloom: 0.5 } },
+  // a jungle after rain: everything drips, every green there is, light in the wet air
+  swamp: { rock: ['#1f2620', '#4b5548'], soil: ['#33291b', '#5d4a2e'], green: '#3f7a2c', cover: 0.85, packs: { rock: 'rock', soil: 'litter', green: 'green' }, hill: 34, peak: 120, step: 0, rough: 0.8, river: -0.9, water: '#2c3f2c', stones: 0.35, stoneMoss: 1,
+    plants: [{ kind: 'round', n: 620, from: -11, to: -190, h: [11, 26], col: '#2f6b2b' }, { kind: 'palm', n: 190, from: -7, to: -120, h: [5, 13], col: '#4f9a3a' }, { kind: 'frond', n: 900, from: 34, to: -46, h: [0.5, 1.7], col: '#4fa03a' }, { kind: 'fern', n: 1100, from: 40, to: -40, h: [0.25, 0.8], col: '#5fb045' }],
+    air: { sky: ['#5f8f86', '#d8e8c0'], fog: '#a9cbb0', glow: '#fff3bd', sun: sun(0.55, 0.62), light: [1.7, 1.6, 1.05], shade: [0.30, 0.46, 0.40], thick: 0.040, low: 0.10, far: 0.0050, sat: 1.28, deep: 1.16, wet: 1, rain: 0, dust: 0.35, bloom: 0.9 } },
+  // dry red country: worn steps of sandstone, grit on the wind, a sun with the colour burnt out of it
+  dry: { rock: ['#6b3223', '#b8704c'], soil: ['#8f5236', '#c98d62'], green: '#8a7a48', cover: 0.04, packs: { rock: 'rock', soil: 'sand', green: 'litter' }, hill: 30, peak: 130, step: 9, rough: 0.5, river: null, water: '#000000', stones: 0.6, stoneMoss: 0,
+    plants: [{ kind: 'bush', n: 240, from: 40, to: -120, h: [0.25, 0.8], col: '#83794a' }],
+    air: { sky: ['#a99a8c', '#ecd2ae'], fog: '#d8a57e', glow: '#ffe3b4', sun: sun(1.05, 0.36), light: [1.75, 1.36, 0.98], shade: [0.42, 0.38, 0.40], thick: 0.006, low: 0.05, far: 0.0030, sat: 0.84, deep: 1.05, wet: 0, rain: 0, dust: 1, bloom: 0.55 } },
+  // a broad flood plain with conifers, after the rain has gone through
+  flood: { rock: ['#3a3c38', '#77766a'], soil: ['#4d4231', '#86745a'], green: '#5e7a3c', cover: 0.55, packs: { rock: 'rock', soil: 'earth', green: 'green' }, hill: 24, peak: 150, step: 0, rough: 0.55, river: -1.2, water: '#3a4a48', stones: 0.35, stoneMoss: 0.6,
+    plants: [{ kind: 'spire', n: 620, from: -13, to: -260, h: [9, 25], col: '#3d5a40' }, { kind: 'fern', n: 1300, from: 46, to: -46, h: [0.22, 0.7], col: '#6f9a48' }, { kind: 'horsetail', n: 420, from: -17, to: -46, h: [0.6, 1.5], col: '#6c9550' }],
+    air: { sky: ['#7d9db0', '#efe0bd'], fog: '#c3cdc4', glow: '#ffe7b6', sun: sun(0.8, 0.40), light: [1.72, 1.46, 1.08], shade: [0.38, 0.46, 0.58], thick: 0.017, low: 0.075, far: 0.0020, sat: 1.02, deep: 1.06, wet: 0.45, rain: 0, dust: 0.25, bloom: 0.6 } },
+};
+Object.assign(COUNTRIES, {
+  // warm river country: big leaves, wide water, thunder a long way off
+  river: { ...COUNTRIES.flood, soil: ['#54412c', '#94754c'], green: '#5f8436', cover: 0.5, hill: 16, peak: 90, river: -0.8, plants: [{ kind: 'round', n: 430, from: -13, to: -220, h: [8, 20], col: '#43703a' }, { kind: 'palm', n: 130, from: -10, to: -110, h: [4, 10], col: '#5f9340' }, { kind: 'fern', n: 1100, from: 46, to: -46, h: [0.22, 0.75], col: '#77a043' }, { kind: 'horsetail', n: 420, from: -15, to: -44, h: [0.6, 1.6], col: '#6f9a4a' }], air: { ...COUNTRIES.flood.air, sky: ['#6f95a6', '#f3dcae'], fog: '#cfcfb4', sun: sun(-0.75, 0.38), sat: 1.12 } },
+  // cool lake country in the hills, snow on nothing yet, mist on the water at first light
+  lake: { ...COUNTRIES.flood, rock: ['#2e3436', '#6d7472'], green: '#4f6e44', hill: 50, peak: 210, river: -0.9, water: '#34474e', stones: 0.6, plants: [{ kind: 'spire', n: 760, from: -12, to: -240, h: [8, 22], col: '#30504a' }, { kind: 'fern', n: 1000, from: 44, to: -42, h: [0.2, 0.6], col: '#5f8f56' }, { kind: 'horsetail', n: 420, from: -15, to: -44, h: [0.5, 1.2], col: '#5f8c58' }], air: { ...COUNTRIES.flood.air, sky: ['#7e98aa', '#e9dccb'], fog: '#c2ced4', glow: '#ffdcb0', sun: sun(-0.5, 0.30), thick: 0.030, sat: 0.98 } },
+  // open grass under a high sky, a dry wind, a few flat trees
+  savanna: { ...COUNTRIES.dry, rock: ['#4d4238', '#8d7a62'], soil: ['#7a5a36', '#b58d58'], green: '#b39a4a', cover: 0.8, packs: { rock: 'rock', soil: 'earth', green: 'green' }, hill: 18, peak: 110, step: 5, rough: 0.4, river: -0.7, water: '#4b5a52', stones: 0.3, plants: [{ kind: 'umbrella', n: 90, from: -16, to: -240, h: [5, 11], col: '#6d7a34' }, { kind: 'grass', n: 2200, from: 60, to: -70, h: [0.25, 0.85], col: '#cfae58' }, { kind: 'bush', n: 130, from: -12, to: -130, h: [0.6, 1.6], col: '#7f7c3c' }], air: { ...COUNTRIES.dry.air, sky: ['#7fa3bd', '#f6dfb2'], fog: '#e2cfa2', sun: sun(0.95, 0.34), thick: 0.005, far: 0.0020, sat: 1.06, dust: 0.6 } },
+} as Record<string, Country>);
+
+/** metres beyond the path as a share of the picture of heights, close-set near the path; and back */
+export const vOf = (z: number) => { const f = (d: number) => Math.asinh(d / 14), a = f(NEAR), b = f(-FAR); return z >= 0 ? (a - f(z)) / (a + b) : (a + f(-z)) / (a + b); };
+export const zOf = (v: number) => { const f = (d: number) => Math.asinh(d / 14), a = f(NEAR), b = f(-FAR), q = a - v * (a + b); return Math.sinh(q) * 14; };
+/** the middle of the river, metres beyond the path */
+export const bed = (x: number) => { const a = x / LONG * Math.PI * 2; return -27 - 6 * Math.sin(a * 3 + 1) - 3.5 * Math.sin(a * 7 + 2.2); };
+function height(C: Country, x: number, z: number): number { const d = -z, off = Math.abs(z), wx = x + 16 * (pn(x, z, 40, 60) - 0.5) + 60 * (pn(x, z, 160, 61) - 0.5) * sm(60, 200, d), wz = z + 16 * (pn(x, z, 40, 62) - 0.5);
+  let h = C.rough * (0.5 * (fb(x, z, 10, 5, 3) - 0.5) * sm(1.6, 9, off) + 2.6 * (fb(x, z, 40, 9, 4) - 0.45) * sm(8, 40, off)); if (z > 0) return h * 0.55 - 0.9 * sm(10, 60, z);
+  const hill = sm(30, 150, d), top = sm(170, 560, d); h += C.hill * hill * (0.25 * sm(60, 130, d) + crest(wx, wz, 160, 20, 6) * (0.5 + 0.7 * pn(x, z, 160, 28))) + C.peak * top * (0.10 + 1.05 * Math.pow(crest(wx, wz, 320, 40, 7), 1.25) * (0.45 + 0.9 * pn(x, z, 320, 48)));
+  // (worn in steps, harder and softer beds by turns)
+  if (C.step && d > 26) { const s = C.step, q = h / s + 0.35 * pn(x, z, 80, 70), i = Math.floor(q), f = q - i; h = mix(h, (i + sm(0.62, 0.96, f)) * s + 0.4 * f, 0.86 * sm(26, 70, d)); }
+  if (C.river != null) { const w = Math.abs(z - bed(x)), bank = sm(3.2, 13, w); h = mix(C.river - 0.9 + 0.5 * pn(x, z, 5, 77), Math.max(h, C.river + 0.35 * bank), bank); }
+  return h; }
+export interface Ground { h: Float32Array; pic: Uint8Array; at: (x: number, z: number) => number }
+const KEPT = new Map<string, Ground>();
+export function groundOf(id: string): Ground { const was = KEPT.get(id); if (was) return was; const C = COUNTRIES[id], h = new Float32Array(NX * NZ), Z = Float32Array.from({ length: NZ }, (_, j) => zOf((j + 0.5) / NZ)), dx = LONG / NX, pic = new Uint8Array(NX * NZ * 4); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) h[j * NX + i] = height(C, i * dx, Z[j]);
+  const at = (x: number, z: number) => { const u = (((x / dx) % NX) + NX) % NX, v = cl(vOf(z) * NZ - 0.5, 0, NZ - 1.001), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, k = (i + 1) % NX; return (h[j * NX + i] * (1 - f) + h[j * NX + k] * f) * (1 - g) + (h[(j + 1) * NX + i] * (1 - f) + h[(j + 1) * NX + k] * f) * g; };
+  // which way each place faces; how open it is (lower than what is round it is darker); and whether the sun reaches it over the ridges
+  const S = C.air.sun, flat = Math.hypot(S[0], S[2]), sx = S[0] / flat, sz = S[2] / flat, rise = S[1] / flat; for (let j = 0; j < NZ; j++) { const z = Z[j], a = Math.max(0, j - 1), b = Math.min(NZ - 1, j + 1), gz = Z[b] - Z[a], span = Math.max(3, Math.abs(z) * 0.07); for (let i = 0; i < NX; i++) { const o = j * NX + i, x = i * dx, y = h[o], hx = (h[j * NX + (i + 1) % NX] - h[j * NX + (i + NX - 1) % NX]) / (2 * dx), hz = (h[b * NX + i] - h[a * NX + i]) / gz, l = Math.hypot(hx, 1, hz); let open = 0; for (let k = 0; k < 6; k++) { const q = k * 1.047, r = span * (k % 2 ? 1 : 2.2); open += cl((at(x + Math.cos(q) * r, z + Math.sin(q) * r) - y) / r, -0.5, 1.2); } let lit = 1; for (let k = 1, r = 2 + Math.abs(z) * 0.012; k < 22; k++, r *= 1.27) { const over = at(x + sx * r, z + sz * r) - (y + 0.15 + rise * r); if (over > 0) { lit = Math.min(lit, 1 - cl(over / (0.05 * r + 0.3))); if (lit <= 0) break; } } pic[o * 4] = 127.5 + 127.5 * -hx / l; pic[o * 4 + 1] = 127.5 + 127.5 * -hz / l; pic[o * 4 + 2] = 255 * cl(1 - open / 6 * 1.05); pic[o * 4 + 3] = 255 * lit; } }
+  const g = { h, pic, at }; KEPT.set(id, g); return g; }

@@ -1,0 +1,11 @@
+{
+ "triceratops": { "pair": ["armoured", "shy"], "wants": "the next low fern", "temper": "easy", "likes": "company of its own size", "wary": "anything behind it",
+  "tell": { "says": "It tips its great head right over to see you past its own horn.", "keys": [[0, {}], [0.5, { "turn": 0.3 }], [1.1, { "turn": 0.35, "tip": 0.8, "nod": 0.15 }], [2.6, { "turn": 0.3, "tip": 0.85, "nod": 0.1, "ear": 0.4 }], [3.3, { "turn": 0.1, "nod": 0.25 }], [4, {}]] },
+  "loop": [["graze", 26], ["look", 5], ["walk", 12], ["graze", 20], ["scratch", 6], ["rest", 22]] },
+ "ankylosaurus": { "pair": ["dangerous", "near-sighted"], "wants": "something soft to chew", "temper": "fond", "likes": "a warm patch of mud", "wary": "noises it cannot place",
+  "tell": { "says": "It swings its tail to check that it is still there, then looks surprised.", "keys": [[0, {}], [0.4, { "tail": -0.3 }], [0.9, { "tail": 0.8, "lean": -0.15 }], [1.6, { "tail": -0.5, "turn": 0.6 }], [2.6, { "turn": 0.8, "raise": 0.3 }], [3.6, {}]] },
+  "loop": [["graze", 30], ["sniff", 8], ["walk", 10], ["graze", 18], ["wallow", 16], ["look", 5]] },
+ "tyrannosaurus-rex": { "pair": ["enormous", "careful"], "wants": "to know what that smell is", "temper": "fond", "likes": "the wind in its face", "wary": "deep mud",
+  "tell": { "says": "It shuts its eyes to smell the air, and forgets you for a moment.", "keys": [[0, {}], [0.7, { "raise": 0.5, "nod": -0.25 }], [1.4, { "raise": 0.6, "nod": -0.3, "lid": 1 }], [2.1, { "raise": 0.6, "nod": -0.2, "lid": 1, "turn": 0.25 }], [2.9, { "raise": 0.3, "lid": 0.2, "turn": 0.4 }], [3.8, {}]] },
+  "loop": [["patrol", 24], ["sniff", 9], ["look", 6], ["rest", 30], ["drink", 8], ["walk", 14]] }
+}
