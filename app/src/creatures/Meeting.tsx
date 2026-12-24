@@ -9,10 +9,15 @@ import { askFor, extent, hash, join, moverFor, nest, solidOf, wake, type One } f
 import { Friend } from './friend';
 import { BODIES } from './body/plans';
 import { swimOf } from './body/swim';
+import { COUNTRIES } from '../land/world';
+import { stage } from '../engine/stage';
+import { Stroll } from './Stroll';
 import { ask as sculptIt, lidOf, type Ask, type Spot } from './body/paint';
 
 const mixed = (a: number, b: number, u: number) => a + (b - a) * u;
-export function Meeting({ id, scene, label, className, cm }: { id: string; scene: string; label: string; className?: string; cm: number }) {
+/** in a real land where there is one and the device can paint it (Stroll.tsx); on the plain painted country otherwise, and in the sea */
+export function Meeting(o: { id: string; scene: string; label: string; className?: string; cm: number }) { const s = sheetOf(o.id); return s && solidOf(s) && COUNTRIES[o.scene] && stage() ? <Stroll {...o} /> : <Before {...o} />; }
+function Before({ id, scene, label, className, cm }: { id: string; scene: string; label: string; className?: string; cm: number }) {
   const cv = useRef<HTMLCanvasElement>(null), s = sheetOf(id), body = s && solidOf(s);
   useEffect(() => { const c = cv.current; if (!c || !s || !body) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, seed = hash(s.id.length, s.id.charCodeAt(0), s.id.charCodeAt(s.id.length - 1)) * 40, m = moverFor(body, seed), wet = scene === 'sea', kid = castSheet(wet ? 'kid-swims' : 'kid')!, L = Math.max(1, Math.min(1.5, cm / 100)), len = s.len, rest = still ? 36 : 0;
     const base = (e: Partial<Ask['N']>, dist: number, go: number, t: number, held: boolean, S = 100): Ask => { const a = askFor(s, body, { t, S, still: held, go, dist, u: -1, n: 0, seed, m: held ? null : m, sits: s.nest ? 1 - Math.min(1, go * 2.5) : 0, scene: true }); return { ...a, N: { ...a.N, ...e } }; };
