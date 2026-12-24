@@ -29,7 +29,7 @@ const engine = (): Engine | null => (window as unknown as { WorldMap?: Engine })
 let loading: Promise<Engine> | null = null, started = false, canvases: { map: HTMLCanvasElement; fx: HTMLCanvasElement } | null = null;
 export function loadEngine(): Promise<Engine> {
   if (engine()) return Promise.resolve(engine());
-  return loading ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'engine/worldmap.js'; s.onload = () => ok(engine()); s.onerror = no; document.head.appendChild(s); });
+  return loading ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'engine/worldmap.js'; s.onload = () => { (window as unknown as { WorldMapReady: Promise<Engine> }).WorldMapReady.then(ok, no); }; s.onerror = no; document.head.appendChild(s); });
 }
 
 // the engine's canvases and words, set up once; the living globe (Globe3D.tsx) starts it too without showing its canvases

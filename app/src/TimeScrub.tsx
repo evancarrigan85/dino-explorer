@@ -147,27 +147,28 @@ export function TimeScrub({ t, onScrub, marks, lead, help, truth, onTruth }: Pro
 
   // a hand on the bar: it grabs the handle where it is, or (away from it) moves it there; it then moves by how far the hand moves, slower the
   // higher the hand has slid above the bar; letting go settles on a painting, an eruption or an impact close by
-  const H = useRef<{ id: number; x: number; u: number; moved: boolean; x0: number; touch: boolean; sp: number } | null>(null), wheelT = useRef(0);
-  const tNow = useRef(t); if (!H.current) tNow.current = t;
+  const H = useRef<{ id: number; x: number; u: number; moved: boolean; x0: number; touch: boolean; sp: number; box: DOMRect } | null>(null), wheelT = useRef(0), moveRaf = useRef(0); useEffect(() => () => cancelAnimationFrame(moveRaf.current), []);
+  const tNow = useRef(t), tWas = useRef(t); if (!H.current && tWas.current !== t) tNow.current = t; tWas.current = t;
   const vib = () => { try { navigator.vibrate?.(8); } catch { /* not every device can */ } };
   const uAtX = (x: number) => { const r = bar.current!.getBoundingClientRect(); return clamp((x - r.left) / r.width, 0, 1); };
   const onDown = (e: React.PointerEvent) => {
     if (e.button > 0) return; (e.currentTarget as Element).setPointerCapture(e.pointerId);
     const u0 = uIn(t), ux = uAtX(e.clientX), grab = Math.abs(ux - u0) * w < 18, u = grab ? u0 : ux;
-    H.current = { id: e.pointerId, x: e.clientX, u, moved: false, x0: e.clientX, touch: e.pointerType !== 'mouse', sp: 1 };
+    H.current = { id: e.pointerId, x: e.clientX, u, moved: false, x0: e.clientX, touch: e.pointerType !== 'mouse', sp: 1, box: bar.current!.getBoundingClientRect() };
     setDrag({ u, speed: SPEEDS[0] }); setHover(null);
     if (!grab) scrubRef.current(tIn(u), true);
   };
   const onMove = (e: React.PointerEvent) => {
     const h = H.current;
     if (!h || h.id !== e.pointerId) { if (e.pointerType === 'mouse' && !H.current) setHover(uAtX(e.clientX)); return; }
-    const r = bar.current!.getBoundingClientRect(), dy = Math.max(0, r.top + r.height / 2 - e.clientY - 12), sp = speedAt(dy);
+    const r = h.box, dy = Math.max(0, r.top + r.height / 2 - e.clientY - 12), sp = speedAt(dy);
     if (Math.abs(e.clientX - h.x0) > 3) h.moved = true;
     h.u = clamp(h.u + (e.clientX - h.x) / r.width * sp[1], 0, 1); h.x = e.clientX; h.sp = sp[1];
-    setDrag({ u: h.u, speed: sp }); scrubRef.current(tIn(h.u), true);
+    // (once a frame, however often the hand reports)
+    if (!moveRaf.current) moveRaf.current = requestAnimationFrame(() => { moveRaf.current = 0; const q = H.current; if (!q) return; setDrag({ u: q.u, speed: SPEEDS.find(s => s[1] === q.sp)! }); scrubRef.current(map.current.tIn(q.u), true); });
   };
   const onUp = (e: React.PointerEvent) => {
-    const h = H.current; if (!h || h.id !== e.pointerId) return; H.current = null; setDrag(null);
+    const h = H.current; if (!h || h.id !== e.pointerId) return; H.current = null; cancelAnimationFrame(moveRaf.current); moveRaf.current = 0; setDrag(null);
     const s = h.sp < 1 ? null : snapAt(h.u, h.touch ? 10 : 7);   // (a hand slowed for fine steps lands where it is)
     if (s) { vib(); scrubRef.current(s.t, false); } else scrubRef.current(tIn(h.u), false);
   };
