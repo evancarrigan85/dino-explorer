@@ -65,10 +65,10 @@ void main(){ vec4 gq=vec4(0.); bool got=false; if(mode==1){ o=vec4(1); return; }
     // a sail, or a tail's fin: its own colour, the spines showing through the skin as darker lines, paler between them
     float fn=smoothstep(.35,.75,info.w); if(fn>0.){ float q=r.x*128.+r.y*10.+2.2*ns(vec3(r.x*23.,2.,5.)), rib=pow(abs(sin(q)),5.); vec3 sc=mix(mark*1.45,face*1.15,.18+.3*big); sc=mix(sc,mix(belly,mark,.35),(1.-rib)*.34*smoothstep(.25,.75,ns(vec3(floor(q/3.1416)*1.7,r.y*26.,3.)))); sc*=mix(1.12,.6,rib); c=mix(c,sc,fn); }
     // hide: small scales where they can be seen, folds where the skin bends
-    float f=pat.w; if(f<0.){ vec3 q=vec3(r.x*70.,r.y*150.,r.z*170.)+big*3.; float a=ns(q)*.6+ns(q*2.3)*.4; c*=.8+.38*a; N=normalize(N+.42*(vec3(ns(q+5.),a,ns(q+11.))-.5)); }
-    float vis=smoothstep(1.2,3.5,px/f); if(f>0.&&vis>0.){ vec2 e=cell(r*f); float b=smoothstep(.0,.35,e.y-e.x); c*=mix(1.,.86+.17*b,vis*.6); N=normalize(N+vis*.13*(vec3(h3(floor(r*f)),h3(floor(r*f)+3.),h3(floor(r*f)+9.))-.5)); }
+    float f=pat.w; if(f<0.){ vec3 q=vec3(r.x*70.,r.y*150.,r.z*170.)+big*3.; float a=ns(q)*.6+ns(q*2.3)*.4; float w=pkS.x>=0.?.35:1.; c*=mix(1.,.8+.38*a,w); N=normalize(N+w*.42*(vec3(ns(q+5.),a,ns(q+11.))-.5)); }
+    float vis=smoothstep(1.2,3.5,px/f); if(f>0.&&vis>0.&&pkS.x<0.){ vec2 e=cell(r*f); float b=smoothstep(.0,.35,e.y-e.x); c*=mix(1.,.86+.17*b,vis*.6); N=normalize(N+vis*.13*(vec3(h3(floor(r*f)),h3(floor(r*f)+3.),h3(floor(r*f)+9.))-.5)); }
     if(noseP.w>0.) c=mix(c,vec3(.15,.115,.105),smoothstep(noseP.w*1.15,noseP.w*.8,length(vec3(r.xy-noseP.xy,r.z*.55)))); if(eyeP.w>0.) c=mix(c,c*.22,smoothstep(eyeP.w*1.55,eyeP.w*1.15,distance(vec3(r.xy,abs(r.z)),eyeP.xyz)));   // (a dark nose, and dark rims to its eyes)
-    if(mode==4){ c*=mix(.62,1.22,fur.y)*(.8+.4*h3(floor(r*fur.z)+5.)); N=normalize(N+.35*(vec3(tuft,h3(floor(r*fur.z)+11.),fine)-.5)); }
+    if(mode==4&&pkS.x>=0.) c*=mix(.74,1.14,fur.y)*(.93+.14*h3(floor(r*fur.z)+5.)); else if(mode==4){ c*=mix(.62,1.22,fur.y)*(.8+.4*h3(floor(r*fur.z)+5.)); N=normalize(N+.35*(vec3(tuft,h3(floor(r*fur.z)+11.),fine)-.5)); }
     float fold=ns(vec3(r.x*150.,r.y*38.,r.z*30.)+big*4.); c*=mix(1.,.86+.2*fold,smoothstep(90.,260.,px)*.7); c*=.93+.14*fine; shine=.10; }
   else if(k==1){ vec3 e=normalize(rn); float a=acos(clamp(dot(e,normalize(vec3(.5,.05,sign(e.z)*.85))),-1.,1.)); c=mix(iris*1.05,iris*.5,smoothstep(.3,.85,a)); c=mix(vec3(.02),c,smoothstep(.26,.33,a)); c=mix(c,vec3(.05,.035,.03),smoothstep(.8,.95,a)); ao=.8; shine=.8; c=mix(c,vec3(1.),smoothstep(.2,.13,acos(clamp(dot(e,normalize(vec3(.62,.42,sign(e.z)*.8))),-1.,1.)))); }
   else if(k==2){ c=mix(horn.rgb*.52,horn.rgb*1.3,fb(r*60.)); shine=.3; }
@@ -131,7 +131,7 @@ const hairOf = (s: Sheet) => s.coat === 'scales' ? 0 : s.plan === 'fly' ? 0 : s.
 /** which texture pack covers an animal, how big it is laid (against the usual), how much it changes the tone, and how deep it is */
 const packOf = (s: Sheet, b: Body | Swim): { p: Pack; f: number; tone: number; deep: number } => !swims(b) && b.person ? s.wrap === 'furs' ? { p: 'shag', f: 1.5, tone: 0.75, deep: 0.7 } : s.wrap === 'coat' || s.wrap === 'tunic' ? { p: 'hide', f: 0.8, tone: 0.45, deep: 0.45 } : { p: 'fur', f: 1.9, tone: 0.42, deep: 0.5 }
   : swims(b) ? flies(b) ? { p: s.coat === 'feathers' ? 'feather' : 'fur', f: 1, tone: 0.6, deep: 0.5 } : { p: b.skin > 0 ? 'scale' : 'skin', f: b.skin > 0 ? 1.6 : 1, tone: 0.45, deep: 0.4 }
-  : s.coat === 'feathers' ? { p: 'feather', f: 1.15, tone: 0.75, deep: 0.6 } : s.coat === 'shaggy' ? { p: 'shag', f: 1, tone: 0.75, deep: 0.65 } : s.coat === 'fuzz' ? { p: 'fur', f: 1, tone: 0.7, deep: 0.55 } : s.head === 'rhino' || s.head === 'mammoth' ? { p: 'hide', f: 1.1, tone: 0.7, deep: 0.7 } : { p: 'scale', f: 1.5, tone: 0.6, deep: 0.6 };
+  : s.coat === 'feathers' ? { p: 'feather', f: 1.9, tone: 0.5, deep: 0.55 } : s.coat === 'shaggy' ? { p: 'shag', f: 2.1, tone: 0.4, deep: 0.42 } : s.coat === 'fuzz' ? { p: 'fur', f: 2, tone: 0.38, deep: 0.4 } : s.head === 'rhino' || s.head === 'mammoth' ? { p: 'hide', f: 2.6, tone: 0.3, deep: 0.42 } : { p: 'scale', f: 2.2, tone: 0.42, deep: 0.5 };
 const PAT: Record<string, number> = { bands: 1, fanbands: 1, spots: 2, dapple: 2, saddle: 3, plain: 4, mask: 4, cape: 5, blotch: 6, ringtail: 7, person: 8 };
 /** how a person's sheet reads to the painter: what covers the body is its tone (skin, its own hair, or a coat of hide); its bare skin is `face`; a wrap is `belly` */
 const WORN = new Map<string, Sheet>();

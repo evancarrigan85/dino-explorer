@@ -69,6 +69,24 @@ def litter():   # dry grass, stems and small leaves lying every way on soil
         L = r.uniform(16, 120) * (1 if i > 600 else 1.4); th = r.random() * 6.28; w = r.uniform(1.0, 2.7); x, y = r.random(2) * N; m = int(L); s = np.arange(m); c = r.normal(0, .006); a = th + c * s; px = x + np.cumsum(np.cos(a)); py = y + np.cumsum(np.sin(a)); lift = 2 + 9 * i / 5200; tn = r.normal(.55, .75)
         for d in np.arange(-w, w + .5, .7): I = ((py + np.cos(a) * d).astype(int) % N, (px - np.sin(a) * d).astype(int) % N); v = lift + np.sqrt(max(0, 1 - (d / (w + .6)) ** 2)) * w * 1.5 + 2 * np.sin(np.pi * s / m); up = v > H[I]; J = (I[0][up], I[1][up]); H[J] = v[up]; T[J] = tn + (1 - abs(d) / w) * .5 - .25
     sh = blur(H, 7) - H; save('litter', H, T - np.clip(sh, 0, 4) * .22, .5, .55)
+def sand():   # sand the wind or the water has combed: ripples that fork, with a sharp side, and grain
+    ph = Y * 17 * 2 * np.pi + noise(101, 2.6, 3.4) * 2.3 + noise(102, 9, 3, 1.4, .8) * .55; u = (ph / (2 * np.pi)) % 1; prof = np.where(u < .68, u / .68, (1 - u) / .32); prof = blur(prof, 2.2); amp = .45 + .55 * st(-1.2, .9, noise(103, 4, 3)); g, t = grit(104, 1100, 1.2, 4.5); fine = noise(105, 190, 2); h = prof * 15 * amp + noise(106, 30, 2.4) * .7 + fine * .55 + g * .8; save('sand', h, prof * amp * .8 + fine * .5 + t * .6 * (g > 0), .55, .5)
+def green():   # low cover from above: small ferns and leaves lying over one another, dark between
+    r = rng(111); H = np.zeros((N, N)); T = np.full((N, N), -1.6) + noise(112, 60, 2) * .15
+    def leaf(x, y, th, L, W, tone, z):
+        q = int(L + 2); g = np.arange(-q, q + 1); xx, yy = np.meshgrid(g, g); u = (xx * np.cos(th) + yy * np.sin(th)) / L; v = -xx * np.sin(th) + yy * np.cos(th); w = W * np.sin(np.pi * np.clip(u, 0, 1) ** .8) ** .8; ok = (np.abs(v) < w) & (u > 0) & (u < 1); i = ((yy + int(y)) % N)[ok]; j = ((xx + int(x)) % N)[ok]; e = (v[ok] / np.maximum(w[ok], .5)); H[i, j] = z + 2.4 * np.sqrt(1 - e * e); T[i, j] = tone + e * .28 + .3 * np.exp(-(v[ok] / 1.2) ** 2) - .3 * (u[ok] < .2)
+    n = 560
+    for k in range(n):
+        x, y = r.random(2) * N; z = 14 * k / n; tone = -.7 + 1.5 * k / n + r.normal(0, .28); a0 = r.random() * 6.28; 
+        if r.random() < .62:
+            m = r.integers(4, 8)
+            for f in range(m):
+                th = a0 + f / m * 6.28 + r.normal(0, .15); L = r.uniform(46, 86); px, py = x, y; b = r.normal(0, .5)
+                for s in range(1, 15): th += b / 15; px += np.cos(th) * L / 15; py += np.sin(th) * L / 15; l = 17 * np.sin(np.pi * (s + 1.2) / 17) + 2; leaf(px, py, th + 1.15, l, 2.9, tone + s * .02, z + s * .1); leaf(px, py, th - 1.15, l, 2.9, tone + s * .02, z + s * .1)
+        else:
+            m = r.integers(4, 9)
+            for f in range(m): leaf(x, y, a0 + f / m * 6.28 + r.normal(0, .2), r.uniform(22, 44), r.uniform(6, 10), tone + r.normal(0, .15), z + f * .3)
+    sh = blur(H, 6) - H; save('green', H, T - np.clip(sh, 0, 5) * .16, .5, .5)
 def rock():   # bedded stone, broken along its beds and across them
     v = Y * 1.0 + .018 * noise(31, 4, 3); bed = np.zeros((N, N)); r = rng(32); e = np.sort(r.random(17)); 
     for q in e: d = (v - q + .5) % 1 - .5; bed += -np.exp(-(d / .0045) ** 2) * r.uniform(.5, 1.2) + st(-.06, 0, d) * (d < 0) * .5
@@ -145,6 +163,34 @@ def broad():   # a bush's leaves: small ovals up and down a forked twig
         for (x, y), th, l, i in L: s.leaf(x, y, th, l, l * .24, np.clip(.28 + .46 * r.random() + .012 * i, .08, .95), .9, 1.0)
         return s.h, s.t, s.a
     cut('broad', spray)
-ALL = dict(acacia=acacia, broad=broad, ash=ash, earth=earth, litter=litter, rock=rock, bark=bark, fur=fur, shag=shag, hide=hide, scale=scale, feather=feather, skin=skin)
+def needle():   # a cone tree's twig: short stiff needles all along it, side twigs hanging a little
+    def spray(q, M):
+        r = rng(360 + q); s = Spray(M); main = curve(M * .5, M * .97, -np.pi / 2 + r.normal(0, .06), M * .88, r.normal(0, .25), 20); T = []
+        for i in range(2, 20):
+            for sd in (1, -1):
+                d = np.arctan2(main[i][1] - main[i - 1][1], main[i][0] - main[i - 1][0]); L = M * .44 * (1 - i / 22) ** .8 * r.uniform(.75, 1.1) + 14; T.append((curve(*main[i], d + sd * r.uniform(.8, 1.1), L, -sd * r.uniform(.1, .55), 16), .25 + .02 * i))
+        r.shuffle(T); T.append((main, .5)); s.twig(main, 3.2, 1.2, .2)
+        for P, tn in T:
+            tn = tn + r.normal(0, .10); s.twig(P, 1.7, .8, .22)
+            for j in range(1, len(P)):
+                d = np.arctan2(P[j][1] - P[j - 1][1], P[j][0] - P[j - 1][0])
+                for e in range(3):
+                    f = r.random(); x = P[j - 1][0] + (P[j][0] - P[j - 1][0]) * f; y = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * f
+                    for sd in (1, -1): s.leaf(x, y, d + sd * r.uniform(.45, .85), r.uniform(17, 27), 1.9, np.clip(tn + r.normal(0, .08) + .14 * (sd > 0), .05, .97))
+        return s.h, s.t, s.a
+    cut('needle', spray)
+def frond():   # one fern frond to each quarter: a rib, side fingers that shorten to the tip, each with its row of leaflets
+    def spray(q, M):
+        r = rng(390 + q); s = Spray(M); rib = curve(M * .5, M * .985, -np.pi / 2, M * .95, r.normal(0, .22), 30); s.twig(rib, 2.6, 1, .25)
+        for i in range(3, 30):
+            d = np.arctan2(rib[i][1] - rib[i - 1][1], rib[i][0] - rib[i - 1][0]); L = M * .40 * np.sin(np.pi * (i + 2) / 33) ** .75 * (1.12 - i / 36)
+            for sd in (1, -1):
+                P = curve(*rib[i], d + sd * 1.12, L, -sd * .35, 14); tn = .38 + .28 * r.random() + .1 * (sd > 0); s.twig(P, 1, .6, .3)
+                for j in range(1, 15):
+                    e = np.arctan2(P[j][1] - P[j - 1][1], P[j][0] - P[j - 1][0]); l = 15 * np.sin(np.pi * (j + 1.5) / 17.5) * min(1, L / 90) + 2.5
+                    for k in (1, -1): s.leaf(*P[j], e + k * 1.1, l, 2.8, np.clip(tn + r.normal(0, .05) + .08 * k, .05, .97))
+        return s.h, s.t, s.a
+    cut('frond', spray)
+ALL = dict(needle=needle, frond=frond, sand=sand, green=green, acacia=acacia, broad=broad, ash=ash, earth=earth, litter=litter, rock=rock, bark=bark, fur=fur, shag=shag, hide=hide, scale=scale, feather=feather, skin=skin)
 if __name__ == '__main__':
     for n in (sys.argv[1:] or ALL): ALL[n]()

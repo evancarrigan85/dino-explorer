@@ -12,6 +12,8 @@
 //
 // The ground is drawn once into tiles (256 px squares at a few fixed scales, √2 apart) and kept; a frame lays the tiles down, then
 // draws what moves. A moving picture makes the tiles it lacks a few at a time; a still one (`all`) makes them at once.
+import { onPacks } from '../textures/packs';
+import { filled } from './leaves';
 import { paintSide, seenSide } from './side';
 import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
@@ -122,7 +124,8 @@ function tree(c: CanvasRenderingContext2D, PAL: Pal, v: View, x: number, y: numb
   // the trunk: its shape, then bark
   c.fillStyle = 'rgba(20,24,46,.22)'; c.beginPath(); c.ellipse(bx + tw * 0.6, by, tw * 1.5, tw * 0.5, 0, 0, TAU); c.fill();
   c.fillStyle = PAL.trunk; c.beginPath(); c.moveTo(bx - tw / 2, by); c.lineTo(bx - top / 2, by - H * 0.97); c.lineTo(bx + top / 2, by - H * 0.97); c.lineTo(bx + tw / 2, by); c.closePath(); c.fill();
-  if (tw > 2.6) { const rows = Math.max(4, Math.round(q(H) / 9)), cols = Math.max(1, Math.round(q(tw) / 3)); c.lineCap = 'round';
+  if (tw > 2.6 && filled(c, 'bark', PAL.trunk, Math.max(26, q(tw) * 1.9), bx - tw, by, 1.1)) { const g = c.createLinearGradient(bx - tw * 0.5, 0, bx + tw * 0.5, 0); g.addColorStop(0, 'rgba(255,236,196,.24)'); g.addColorStop(0.45, 'rgba(255,236,196,0)'); g.addColorStop(1, 'rgba(12,16,26,.5)'); c.fillStyle = g; c.fill(); }
+  else if (tw > 2.6) { const rows = Math.max(4, Math.round(q(H) / 9)), cols = Math.max(1, Math.round(q(tw) / 3)); c.lineCap = 'round';
     for (const k of [0, 1]) { c.strokeStyle = k ? 'rgba(255,238,206,.3)' : 'rgba(34,26,22,.34)'; c.lineWidth = Math.max(1, Math.min(2, tw / 5)); c.beginPath();
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const h1 = hash(seed * 31 + i, j, 51 + k); if (h1 > 0.62) continue;
         const f = (j + hash(seed * 31 + i, j, 53 + k)) / rows * 0.95, wd = tw + (top - tw) * f, u = (i + 0.2 + 0.6 * hash(seed * 31 + i, j, 55 + k)) / cols - 0.5;
@@ -131,12 +134,12 @@ function tree(c: CanvasRenderingContext2D, PAL: Pal, v: View, x: number, y: numb
       c.stroke(); } }
   // the tiers, the lowest first, so each stands in front of the one below it: one heap of flat lobes, lit as every crown is (lands.ts), its needles hanging
   const lobes: number[][] = []; for (let i = 0; i < N; i++) { const f = i / (N - 1), yy = by - H * (0.47 + 0.5 * f), rr = R * (1 - 0.7 * f) * (0.88 + 0.24 * hash(seed, i, 41)); lobes.push([bx, yy, rr * 0.8, Math.max(rr * 0.3, H * 0.034), f * 2]); for (const s of [-1, 1]) lobes.push([bx + s * rr * 0.62, yy + rr * 0.1, rr * 0.44, Math.max(rr * 0.2, H * 0.024), f * 2 + 0.1 * hash(seed, i, 42 + s)]); }
-  leafy(c, PAL, lobes, seed * 13 + 3, 1.1);
+  leafy(c, PAL, lobes, seed * 13 + 3, 1.1, 'needle');
 }
 
 // A tree is drawn once at the size it is seen and kept as a picture; the wind only leans it. While the view is being zoomed it is drawn afresh.
 export const groundRan = { lit: false };   // whether the last picture's ground was the lit one (for app/scripts/check.cjs)
-const TREES = new Map<string, HTMLCanvasElement>(); let treesFor = '';
+const TREES = new Map<string, HTMLCanvasElement>(); let treesFor = ''; onPacks(() => TREES.clear());
 function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees'][number], i: number, bx: number, by: number, L: Lay, all: boolean) {
   const R = tr.crown / 2 * v.ppm, H = tr.tall * v.ppm * UP, side = R * (tr.form === 'stump' ? 3.6 : 1.35) + 14, up = H + R * 0.6 + 14, down = R * 0.45 + 14; if (bx + side < 0 || bx - side > v.w || by - up > v.h || by + down < 0) return;
   const direct = (q: CanvasRenderingContext2D, w: View, x: number, y: number) => { if (tr.form === 'conifer') tree(q, PAL, w, tr.x, tr.y, tr.tall, tr.crown, i); else standing(q, PAL, tr, tr.v ?? i, w.ppm, UP, x, y, w.w, w.h); };

@@ -6,6 +6,7 @@
 //
 // Two passes. `SHADE` works out the lit land at about two thirds of the page's own pixels. `STROKE` covers the page with strokes that sample it.
 // No chance: every number comes from the scene, the clock and a fixed scramble, so the same view at the same moment is the same picture.
+import { GL_PACKS, layer, onPacks, packsFor, packsOn, type Pack } from '../textures/packs';
 import { hash, type Lay } from './scene';
 import { palOf, vn, height, duneAt, bed, type Pal } from './lands';
 import type { Mood } from './weather';
@@ -149,23 +150,35 @@ void main(){ vec2 s = (v-.5)*size/ppm; s.y = -s.y; vec2 p = mid + vec2(s.x*rot.x
   if (under > .5) { vec2 z = (v-.5)*vec2(size.x/size.y,1.); z.y = z.y*.8-.02; float la = exp(-dot(z,z)*mix(13.,6.5,sunUp)); col = col*mix(vec3(.05,.12,.2), vec3(.92,1.12,1.14), la)*1.35; col += vec3(.004,.02,.035);
     for (int i=0;i<3;i++) { float k0 = float(i), s1 = 2.6+k0*1.7; vec2 q = p/s1+vec2(t*.05*(1.+k0*.4), t*.03)+k0*7.7, c0 = floor(q); vec2 m0 = vec2(h1(c0+k0*13.), h1(c0+17.+k0)); float dd = length(q-c0-.2-.6*m0)*s1*ppm; col += vec3(.5,.62,.62)*la*(1.-smoothstep(.6,1.9,dd))*step(.45,h1(c0+5.)); } }
   col = col/(col*.42+.72); o = vec4(sqrt(clamp(col,0.,1.)), fract(ang)); }`;
+const LY = (p: Pack) => layer(p).toFixed(1);
 const STROKE = `#version 300 es
-precision highp float; precision highp int; in vec2 v; out vec4 o; uniform sampler2D tS; uniform vec2 size, off, rot; uniform float sc, seed, fine;
+precision highp float; precision highp int; in vec2 v; out vec4 o; uniform sampler2D tS; uniform vec2 size, off, rot; uniform float sc, seed, fine; uniform sampler2D tH, tC, tK; uniform vec2 mid, org, sun; uniform float ppm, span, level, sunUp, packed, tile, sea, cloud;
 ${NOISE}
+${GL_PACKS}
+// one surface at two sizes, the second turned, so that no repeat shows: its slope on the ground in x and y, its tone in z
+vec3 lay(vec2 p, float l){ vec4 a = pk(p/tile, l); mat2 R = mat2(.80,.60,-.60,.80); vec4 b = pk(R*p/(tile*2.9)+.37, l); return vec3(a.xy+.6*b.xy*R, a.z+.6*b.z); }
 // one coat: strokes on a square lattice fixed to the ground; where two cross, the one whose number is higher lies on top
 void coat(inout vec3 col, vec2 X, float G, float len, float wid, float keep, float jit, float sd){ vec2 i = floor(X/G); float top = -1.; vec3 best = col; float ba = 0.;
   for (int a=-1;a<=1;a++) for (int b=-1;b<=1;b++){ vec2 g = i+vec2(a,b), q = g+sd*37.; float r = h1(q); if (r > keep) continue; vec2 m = (g+vec2(h1(q+11.),h1(q+23.)))*G, uv = (m-off)*sc/size; uv.y = 1.-uv.y;
     if (uv.x < -.02 || uv.y < -.02 || uv.x > 1.02 || uv.y > 1.02) continue; vec4 s = texture(tS, clamp(uv,.001,.999)); float an = (s.a-.5)*6.2831853+(h1(q+5.)-.5)*.55; vec2 d = X-m, e = vec2(cos(an),sin(an)); e = vec2(e.x*rot.x+e.y*rot.y, e.x*rot.y-e.y*rot.x);
     float l = len*(.65+.7*h1(q+7.)), x = clamp(dot(d,e),-l*.5,l*.5), D = length(d-e*x)-wid*.5*(1.-.35*abs(x)/l); float A = 1.-smoothstep(-.45,.45,D*sc); if (A < .01) continue; float pr = h1(q+3.); if (pr > top) { top = pr; best = s.rgb*(1.+(h1(q+13.)-.5)*jit); ba = A; } }
   col = mix(col, best, ba); }
-void main(){ vec2 X = vec2(v.x,1.-v.y)*size/sc+off; vec3 col = texture(tS, v).rgb; coat(col, X, 8.*fine, 13.*fine, 4.2*fine, .86, .1, 1.+seed); coat(col, X, 5.5*fine, 8.*fine, max(1.5,2.1*fine), .5, .22, 2.+seed); o = vec4(col,1.); }`;
+void main(){ vec2 X = vec2(v.x,1.-v.y)*size/sc+off; vec3 col = texture(tS, v).rgb; coat(col, X, 8.*fine, 13.*fine, 4.2*fine, .86, .1, 1.+seed); coat(col, X, 5.5*fine, 8.*fine, max(1.5,2.1*fine), .5, .22, 2.+seed);
+  // the close surfaces of the ground (textures/packs.ts), lit by the scene's own sun: sand and its ripples, cracked mud, dry litter, low green cover, bedded stone. Under water they fade with depth
+  if (packed > .5) { vec2 s = (v-.5)*size/ppm; s.y = -s.y; vec2 p = mid+vec2(s.x*rot.x+s.y*rot.y, s.x*rot.y-s.y*rot.x), u = (p-org)/span; vec4 h = texture(tH,u), c = texture(tC,u), k = texture(tK,u); float dep = level-h.y, land = 1.-smoothstep(-.02,.05,dep), see = mix(land, 1., sea)*1. + (1.-sea)*(1.-land)*.45*exp(-max(dep,0.)*1.6);
+    float n = fb(p*.35+9.), grn = smoothstep(.30,.62,c.a+(n-.5)*.35), lit = smoothstep(.02,.20,c.a+(n-.5)*.16)*(1.-grn), rk = smoothstep(.25,.7,k.w), cr = smoothstep(.49,.36,k.y)*(1.-rk), rip = smoothstep(.56,.80,k.y)*(1.-smoothstep(.04,.16,c.a))*smoothstep(.35,.6,fb(p*.16+31.))*.75;
+    float a = (floor(k.x*8.+.5)/8.-.5)*6.2831853+1.5707963; mat2 R = mat2(cos(a),-sin(a),sin(a),cos(a)); vec3 g = lay(p, ${LY('ash')})*vec3(.8,.8,.7); if (rip > .01) { vec4 q = pk(R*p/tile, ${LY('sand')}); g = mix(g, vec3(q.xy*R, q.z), rip); } if (cr > .01) g = mix(g, lay(p, ${LY('earth')})*vec3(.8,.8,.75), cr);
+    if (lit > .01) g = mix(g, lay(p, ${LY('litter')}), lit*(1.-rk)*.85); if (rk > .01) g = mix(g, lay(p, ${LY('rock')})*1.2, rk); if (grn > .01) g = mix(g, lay(p, ${LY('green')})*vec3(1.1,1.1,1.35), grn);
+    vec3 lf = lay(p, ${LY('green')}); vec2 bend = (lf.xy*9.+(vec2(ns(p*ppm*.045),ns(p*ppm*.045+9.))-.5)*16.)*smoothstep(0.,.05,c.a); bend = vec2(bend.x*rot.x+bend.y*rot.y, -(bend.x*rot.y-bend.y*rot.x)*-1.)/size; vec3 was = texture(tS, v+bend).rgb; see *= smoothstep(.10,.34,dot(was,vec3(.33))); col = mix(col, was, .74*land*(1.-.35*sea)*mix(1.-smoothstep(.07,.22,length(col-was)), 1.25, smoothstep(.02,.12,c.a))); col = mix(col, was, .5*(1.-land)*(1.-sea));   // (the strokes stay where one ground meets another: they soften the edge)
+    vec2 to = -normalize(sun+1e-4); float lam = dot(g.xy, to)*mix(.80,.55,sunUp)*(1.-.5*cloud); col *= max(vec3(.25), 1.+see*(g.z*vec3(.66,.64,.60)+lam*vec3(1.05,1.,.9))); }
+  o = vec4(col,1.); }`;
 
 interface Baked { L: Lay; x: number; y: number; span: number; tex: WebGLTexture[] }
-interface Chip { cv: HTMLCanvasElement; gl: WebGL2RenderingContext; shade: WebGLProgram; stroke: WebGLProgram; fb: WebGLFramebuffer; ft: WebGLTexture; fw: number; fh: number; soft: boolean; kept: Baked[]; at: Map<string, WebGLUniformLocation | null> }
+interface Chip { dressed?: boolean; cv: HTMLCanvasElement; gl: WebGL2RenderingContext; shade: WebGLProgram; stroke: WebGLProgram; fb: WebGLFramebuffer; ft: WebGLTexture; fw: number; fh: number; soft: boolean; kept: Baked[]; at: Map<string, WebGLUniformLocation | null> }
 let chip: Chip | null | undefined;
 function start(): Chip | null { if (chip !== undefined) return chip; chip = null; try { if (/[?&]ground=plain/.test(location.hash)) return null; const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true }); if (!gl) return null; const soft = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));   // (needed to make the smaller copies of the heights)
     const make = (fs: string) => { const p = gl.createProgram()!; for (const [k, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]] as [number, string][]) { const s = gl.createShader(k)!; gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); gl.attachShader(p, s); } gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'program'); return p; };
-    const shade = make(SHADE), stroke = make(STROKE), b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const shade = make(SHADE), stroke = make(STROKE); packsFor(gl, stroke); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     cv.addEventListener('webglcontextlost', () => { chip = null; });
     chip = { cv, gl, shade, stroke, fb: gl.createFramebuffer()!, ft: gl.createTexture()!, fw: 0, fh: 0, soft, kept: [], at: new Map() }; } catch (e) { console.warn('the lit ground could not start; the plain one is drawn', e); chip = null; } return chip; }
 export const lit = () => !!start();
@@ -208,7 +221,7 @@ export function litGround(L: Lay, v: View, M: Mood | null, t: number, exact = fa
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   // the strokes: fixed to the ground at a few set scales, √2 apart, so they stay put as the picture is dragged
   const lv = Math.round(Math.log2(v.ppm) * 2), lp = 2 ** (lv / 2), sc = v.ppm / lp, cr = Math.cos(v.rot), sr = Math.sin(v.rot), ox = (v.cx * cr + v.cy * sr) * lp - v.w / 2 / sc, oy = (v.cx * sr - v.cy * cr) * lp - v.h / 2 / sc, wrap = 5.5 * 8 * 4096, m = (z: number) => z - Math.floor(z / wrap) * wrap;
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(K.stroke); const z = K.stroke; gl.uniform1i(u(z, 'tS'), 3); gl.uniform2f(u(z, 'size'), v.w, v.h); gl.uniform2f(u(z, 'off'), m(ox), m(oy)); gl.uniform2f(u(z, 'rot'), cr, sr); gl.uniform1f(u(z, 'sc'), sc); gl.uniform1f(u(z, 'fine'), land === 'reef' ? 0.62 : land === 'floor' || land === 'platform' || land === 'shoals' ? 0.72 : 0.88); gl.uniform1f(u(z, 'seed'), ((lv % 7) + 7) % 7 * 3); gl.drawArrays(gl.TRIANGLES, 0, 3); if (n++ % 40 === 1) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); cost = performance.now() - now; } if (exact) return cv;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(K.stroke); const z = K.stroke; gl.uniform1i(u(z, 'tS'), 3); { const on = packsOn(gl); if (on && !K.dressed) { K.dressed = true; last = ''; } gl.uniform1f(u(z, 'packed'), on && land !== 'sea' && land !== 'floor' ? 1 : 0); ['tH', 'tC', 'tK'].forEach((n, i) => gl.uniform1i(u(z, n), i)); gl.uniform2f(u(z, 'mid'), v.cx, v.cy); gl.uniform2f(u(z, 'org'), B.x, B.y); gl.uniform2f(u(z, 'sun'), L.sun[0], L.sun[1]); for (const [n, x] of [['ppm', v.ppm], ['span', B.span], ['level', (M ? M.flood : 0) * 0.36], ['sunUp', M ? M.sun : 0.6], ['cloud', M ? M.cloud : 0], ['sea', land === 'reef' || land === 'shoals' ? 1 : 0], ['tile', 190 / lp]] as [string, number][]) gl.uniform1f(u(z, n), x); } gl.uniform2f(u(z, 'size'), v.w, v.h); gl.uniform2f(u(z, 'off'), m(ox), m(oy)); gl.uniform2f(u(z, 'rot'), cr, sr); gl.uniform1f(u(z, 'sc'), sc); gl.uniform1f(u(z, 'fine'), land === 'reef' ? 0.62 : land === 'floor' || land === 'platform' || land === 'shoals' ? 0.72 : 0.88); gl.uniform1f(u(z, 'seed'), ((lv % 7) + 7) % 7 * 3); gl.drawArrays(gl.TRIANGLES, 0, 3); if (n++ % 40 === 1) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); cost = performance.now() - now; } if (exact) return cv;
   held ||= document.createElement('canvas'); if (held.width !== W || held.height !== H) { held.width = W; held.height = H; } const g = held.getContext('2d', { alpha: false })!; g.drawImage(cv, 0, 0); cost = Math.max(cost * 0.97, performance.now() - now); return held; }   // (now and then it waits for the chip, to know how long a painting takes)
 // (between paintings it is shown from a plain copy: to fetch it off the graphics chip every frame is slow on some devices)
-let held: HTMLCanvasElement | null = null; const one = new Uint8Array(4); let n = 0;
+onPacks(() => { last = ''; lastAt = 0; }); let held: HTMLCanvasElement | null = null; const one = new Uint8Array(4); let n = 0;

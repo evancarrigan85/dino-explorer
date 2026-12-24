@@ -1,11 +1,13 @@
 // The texture packs (Evan, 24 Dec 2026: “We need strategic texture packs”): one shared set of close-up surfaces, laid by the painters on the ground, the plants and the
 // animals. Every one is worked out by tools/textures/bake.py and kept in public/tex. Red and green hold the slope of the surface (so the sun of the scene lights it), blue how
 // light it is there (half is neutral, so an animal keeps its own colours), and the leaves have a shape cut out. Until they have come, everything is drawn without them.
-export const PACKS = ['ash', 'earth', 'litter', 'rock', 'bark', 'fur', 'shag', 'hide', 'scale', 'feather', 'skin', 'acacia', 'broad'] as const;
+export const PACKS = ['ash', 'earth', 'litter', 'rock', 'bark', 'fur', 'shag', 'hide', 'scale', 'feather', 'skin', 'acacia', 'broad', 'sand', 'green', 'needle', 'frond'] as const;
 export type Pack = (typeof PACKS)[number];
 export const layer = (p: Pack) => PACKS.indexOf(p);
 const SIZE = 512, UNIT = 7; let got: ImageBitmap[] | null = null, asked: Promise<boolean> | null = null; const told = new Set<() => void>(), SET = new WeakMap<WebGL2RenderingContext, { tex: WebGLTexture; full: boolean }>();
 export const packsIn = () => !!got;
+/** a pack as a picture, for what is painted on a plain page (diorama/leaves.ts); null until they have come */
+export const pictureOf = (p: Pack) => got ? got[PACKS.indexOf(p)] : null;
 /** told once, when they have come */
 export const onPacks = (f: () => void) => { if (!got) told.add(f); };
 export function loadPacks(): Promise<boolean> { return asked ||= Promise.all(PACKS.map(async p => { const r = await fetch(import.meta.env.BASE_URL + 'tex/' + p + '.webp'); if (!r.ok) throw Error('tex ' + p + ' ' + r.status); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); })).then(b => { got = b; document.documentElement.dataset.packs = '1'; for (const f of told) f(); told.clear(); return true; }, e => { console.warn('the texture packs did not come; surfaces are drawn plain', e); document.documentElement.dataset.packs = '0'; return false; }); }
