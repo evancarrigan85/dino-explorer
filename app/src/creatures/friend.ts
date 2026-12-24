@@ -2,6 +2,7 @@
 // and then … touch on the side or face to face, like have … a friendly interaction”). They walk beside the animal, look up at it, skip now and then; it stops, and they meet: by turns face to face, a
 // hand held out to its nose, and at its side, a hand on its flank. Everything here is by the clock. It is a pretend visit, and the page says so: nobody ever met these animals.
 // All of it is in metres, in the animal's own frame: x the way it faces, z to its right, y up; the child finds its own way to where it wants to be, on its own feet.
+import characters from '../content/characters.json';
 import type { Sheet } from './draw';
 import { hash } from './draw';
 import { BODIES, bonesOf, skullAt } from './body/plans';
@@ -27,10 +28,10 @@ const grasp = (V: V3[], p: Place, L: number, y: number, may: (i: number) => bool
 interface Plan { station: Place; face: Place; side: Place; nose: number; flank: number; bow: number; nod: number; low: number; lowSide: number; both: boolean; zs: 1 | -1; round: number; big: number; person: boolean; kneel: number; wet: boolean; snake: boolean; soft: number; eye: number; eyeY: number; n: number; noseAt: V3; flankAt: V3; seen: [number, number, number] }
 export interface Told { at: Place; go: number; N: Now; meet: number; way: 'face' | 'side'; touch: number }
 
-/** how it takes to the child (Evan, 24 Dec 2026: “they all like the kid or are playful/indifferent”), from the character its own sheet gives it, and never fierce: a cheeky one plays, a proud one lets itself be patted
- *  and carries on with what it was doing, and all the others are fond of them */
+/** how it takes to the child (Evan, 24 Dec 2026: “they all like the kid or are playful/indifferent”), and never fierce: a playful one plays, an easy one lets itself be patted and carries on with what it
+ *  was doing, and a fond one is fond of them. Who it is says which (content/characters); one that nobody has given a character yet goes by the mood on its own sheet */
 export type Temper = 'fond' | 'playful' | 'easy';
-export const temperOf = (s: Sheet): Temper => s.mood === 'cheeky' ? 'playful' : s.mood === 'proud' ? 'easy' : 'fond';
+export const temperOf = (s: Sheet): Temper => (characters as unknown as Record<string, { temper: Temper } | undefined>)[s.id]?.temper ?? (s.mood === 'cheeky' ? 'playful' : s.mood === 'proud' ? 'easy' : 'fond');
 export class Friend {
   readonly kid: Sheet; readonly temper: Temper; plan: Plan | null = null; private p: Place = { x: 0, y: 0, z: 0, h: 0 }; private v = 0; private m: Mover; private T = -1; private lookY = 0; private nodY = 0; private hand = 0; private crouch = 0; private near = 0; private tip = 1; private swimGo = 0; private lag = 0; private last = -1; private lift = [0, 0]; private foot = -1; private picked = -1; private sway: V3 = [0, 0, 0]; private footU = 0; private vy = 0;
   /** `at`: how the animal is posed at a moment (its own sheet's ask) */
