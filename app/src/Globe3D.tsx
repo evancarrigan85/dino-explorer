@@ -978,8 +978,8 @@ export function Globe3D() {
     // (the rocks of this moment within 600 km of a tapped place, where both lay then, by kind)
     const rocksNear = (b: Built, p: THREE.Vector3) => { if (!ROCK.d || b.deep) return undefined; const n = [0, 0, 0, 0], c = Math.cos(600 / 6371);
       for (const r of rocksAt(b)) if (r.v.dot(p) > c) n[r.k]++; return n; };
-    // the ground's shader is by far the longest to make ready: it is begun at once, beside the page's work, and the Earth waits for it (the rest follow, and those of layers not yet asked for in spare moments)
-    const compiled = renderer.compileAsync(earth, camera, scene).then(() => {}, () => {});
+    // the ground's shader is by far the longest to make ready: it is begun at once, beside the page's work, and the Earth waits for it (the rest are begun behind it, so no frame ever has to stop for one)
+    const compiled = renderer.compileAsync(earth, camera, scene).then(() => {}, () => {}); renderer.compile(scene, camera); renderer.compile(blitScene, blitCam);
     // names and places: words and buttons over the canvas, each tied to its plate and placed after every frame
     const overlay = document.createElement('div'); overlay.className = 'g3-marks'; el.appendChild(overlay);
     const tapEl = document.createElement('i'); tapEl.className = 'g3-tap'; tapEl.setAttribute('aria-hidden', 'true'); tapEl.style.visibility = 'hidden'; el.appendChild(tapEl);
