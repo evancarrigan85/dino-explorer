@@ -21,7 +21,9 @@ export const sharp = () => STEPS[step];
 export const paceIs = () => ({ sharp: STEPS[step], half, running: ALL.size, waiting: JOBS.length });
 /** is a finger on the picture, or was it a moment ago? (side pictures and waiting work hold still for it) */
 const held = (now: number) => now - finger < 180;
-const settle = (gap: number, want: number) => { if (gap > 400) return;   /* (the page was away, or something long came in between: that says nothing about painting) */
+let stuck = 0;
+const settle = (gap: number, want: number) => { if (gap > 400 && ++stuck < 4) return;   /* (the page was away, or something long came in between: that says nothing about painting; four in a row do) */
+  if (gap > 400) gaps = Array(39).fill(gap); stuck = 0;
   gaps.push(gap); if (gaps.length < 40) return; const s = gaps.sort((a, b) => a - b), mid = s[20], late = s[34]; gaps = []; if (mid < want * 1.25 && late < want * 2.1) return;
   if (step < STEPS.length - 1) { step++; try { sessionStorage.setItem(KEY, String(step)); } catch { /* the same */ } } else half = true; };
 const beat = (now: number) => { raf = 0; const gap = last ? now - last : 16; let main = false, alone = false;
