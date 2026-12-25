@@ -30,7 +30,7 @@ import { figure, shadow, spot, planOf, cutOf, posed, hurry, boxOf, stands, UP, A
 // end on; the plan stays a plan (one scale, square), and the page's arrow shows where north is.
 export interface View { w: number; h: number; dpr: number; ppm: number; cx: number; cy: number; rot: number; /** as fine as this screen can be, where a moving picture is painted a little softer than that */ fine?: number }
 // (`under`: where a moving picture lays its land, on a canvas of its own below this one, and the light over both; a still picture has everything on the one canvas)
-export interface Opts { picked: string | null; names: boolean; all?: boolean; under?: { land: HTMLElement; light: HTMLElement; over: HTMLElement } }
+export interface Opts { picked: string | null; names: boolean; all?: boolean; under?: { land: HTMLElement; light: HTMLElement; over: HTMLElement }; /** solid land by itself, for a check: everything stands and parts as it does when the animals are there, and they are left out */ bare?: boolean }
 export const FPS = 30;   // how often a moving picture is drawn again
 export { UP };
 

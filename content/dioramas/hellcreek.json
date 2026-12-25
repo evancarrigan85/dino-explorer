@@ -1977,13 +1977,13 @@
    {
     "id": "cut-bank",
     "from": "bank-height",
-    "says": "The river’s edge, cut like a slice of cake. Each band is a layer of clay or sand that an older flood left behind. Dark soil and roots lie on top.",
+    "says": "The river’s edge, cut like a slice of cake. Each band is a layer of clay or sand that an older flood left behind. Dark soil and roots lie on top. How high it stood is a guess.",
     "look": "a low stepped wall of tan sand and greenish clay, dark soil and roots along its top"
    },
    {
     "id": "fallen",
     "from": "fallen-wood",
-    "says": "A fallen trunk, with its roots still on. Small animals go round it.",
+    "says": "A fallen trunk, with its roots still on. Small animals go round it. Where it lies is a guess.",
     "look": "grey-brown trunks lying where the water left them"
    },
    {
