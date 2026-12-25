@@ -13,11 +13,12 @@ import { alive, Creature, sheetOf, room } from './creatures/Creature';
 import type { Meeting as Met } from './creatures/Meeting';
 import { GoHome } from './kin';
 import { readerCm } from './reader';
+import { learn, type Habit } from './creatures/habits';
 import { FIRST_WALKERS, usual, type Walkers as Party } from './creatures/walkers';
 import { Happening, LineUp, WhosComing, companyOf, pretend, useWalkers } from './Walkers';
 
 interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
-interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown; nature?: Pick<Character, 'pair' | 'wants' | 'job'> & { says: string } }
+interface Member { id: string; name: string; say: string; how: How[]; habit?: Habit; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown; nature?: Pick<Character, 'pair' | 'wants' | 'job'> & { says: string } }
 export interface Family { id: string; name: string; short: string; line: string; land: string; kin?: string; tall?: boolean; members: Member[] }
 const years = (x: number) => (Math.round(x * 1000) * 1000).toLocaleString('en'), ago = ([a, b]: [number, number]) => a === 0 ? 'Alive today' : a < 1 ? years(a) + (b === 0 ? ' years ago to today' : ' to ' + years(b) + ' years ago') : b < 0.2 ? a + ' million to ' + years(b) + ' years ago' : a === b ? 'About ' + a + ' million years ago' : a + ' to ' + b + ' million years ago';
 
@@ -38,7 +39,7 @@ function Hero({ at, w, ...P }: Omit<Parameters<Visit>[0], 'label'> & { at: '' | 
   return <>{!calm && (same || lost) && <img className="fam-kept" src={import.meta.env.BASE_URL + 'meet/' + P.id + '.webp'} alt={here ? '' : label(same ? w : FIRST_WALKERS)} aria-hidden={here || undefined} />}{here && V ? <V {...M} label={label(w)} /> : null}{lost && <Unmoved />}</>; }
 
 export function FamilyView({ fam, who }: { fam: string; who?: string }) { const [F, set] = useState<Family | null>(null), [lost, setLost] = useState(false), id = KIN.some(f => f.id === fam) ? fam : KIN[0].id;
-  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who} /> : lost ? <Lost /> : <Coming like="fam" />; }
+  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (f) learn(f.members); if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who} /> : lost ? <Lost /> : <Coming like="fam" />; }
 function Members({ F, who }: { F: Family; who?: string }) {
   const [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true);
   useEffect(() => { if (who && F.members.some(q => q.id === who)) setId(who); }, [who, F]);

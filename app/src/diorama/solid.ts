@@ -7,7 +7,8 @@
 // and the animals are set in. Everything comes from the scene file, the clock and the fixed scramble.
 import { GL_PACKS, layer, onPacks, packsFor, packsOn } from '../textures/packs';
 import { sharp } from '../engine/pace';
-import { carcass, drawnAs } from '../creatures';
+import { drawnAs } from '../creatures';
+import { carcass } from '../creatures/carcass';
 import { canPaint, type Spot } from '../creatures/body/paint';
 import { inTheRound, solids, type Lying } from './bodies';
 import { ACCENT, figure, planOf, shadow, spot, UP, type Fig } from './figures';

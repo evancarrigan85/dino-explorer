@@ -2,7 +2,7 @@
 // It hears what the picture shows and nothing else: the gust that bends the grass is the gust you hear, and a step sounds when its foot comes down. How any of these animals called is not known, and the page says so.
 //   const V = new Voice(new AudioContext()); V.on(true); V.hear({ ... }) as often as the picture is drawn
 import type { Sec } from './types';
-import { hash } from './mind';
+import { hash } from './hash';
 
 /** what there is to hear at a moment, from where the eye is */
 export interface Heard { t: Sec; /** which way the eye looks (radians, 0 towards +x) and where it is */ x: number; z: number; look: number;

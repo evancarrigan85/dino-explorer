@@ -8,10 +8,10 @@
 //   for the body:  mover.now(t, { ...q.now, moves: q.pose, past: m.past(t, events) })
 import { MOVES, type Character, type Doing, type Elements, type Event, type Gesture, type Mind, type Mood, type Move, type Pose, type Sec } from './types';
 import { FEEL, settle, slow, type Part } from './spring';
+import { hash } from './hash';
+export { hash } from './hash';
 
 const TAU = Math.PI * 2, cl = (x: number, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a: number, b: number, u: number) => u === 1 ? b : a + (b - a) * u, sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
-/** a fixed scramble of whole numbers, 0 to 1: all the variety there is, and no chance in it. (Whole-number sums: a sine is not quite the same on every phone) */
-export const hash = (a: number, b = 0, c = 0) => { let h = Math.imul(a + 0x3c6e, 0x27d4eb2d) ^ Math.imul(b + 0x51ed, 0x165667b1) ^ Math.imul(c + 0x7f4a, 0x1b873593); h = Math.imul(h ^ h >>> 15, 0x2c1b3c6d); h = Math.imul(h ^ h >>> 12, 0x297a2d39); return ((h ^ h >>> 15) >>> 0) / 4294967296; };
 /** settle(), with the start that FEEL gives each part: below 0 it first gathers itself the wrong way, at 1 it is off at once. What a Spring does about a step from 0 to 1, worked out in one go */
 export const step = (t: number, part: Part, k = 1, hz = 1.6 / k) => { if (t <= 0) return 0; const [z, r] = FEEL[part], w = TAU * hz, y = settle(t, part, k, hz); if (!r) return y; if (z >= 0.999) return y + r * w * t * Math.exp(-w * t); const d = w * Math.sqrt(1 - z * z); return y + r * z * w / d * Math.exp(-z * w * t) * Math.sin(d * t); };
 

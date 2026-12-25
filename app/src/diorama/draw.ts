@@ -15,7 +15,8 @@
 import { loadPacks, onPacks, packsIn } from '../textures/packs';
 import { filled } from './leaves';
 import { paintSide, seenSide } from './side';
-import { carcass, drawnAs } from '../creatures';
+import { drawnAs } from '../creatures';
+import { carcass } from '../creatures/carcass';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, snagOf, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
 import { canPaint } from '../creatures/body/paint';

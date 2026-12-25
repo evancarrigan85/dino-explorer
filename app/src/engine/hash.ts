@@ -1,0 +1,3 @@
+// All the variety there is in the living places, and no chance in it. By itself, so that what only needs this (the wind over a family's land) does not bring the minds of the animals with it (docs/SMOOTH.md, rule 6).
+/** a fixed scramble of whole numbers, 0 to 1: all the variety there is, and no chance in it. (Whole-number sums: a sine is not quite the same on every phone) */
+export const hash = (a: number, b = 0, c = 0) => { let h = Math.imul(a + 0x3c6e, 0x27d4eb2d) ^ Math.imul(b + 0x51ed, 0x165667b1) ^ Math.imul(c + 0x7f4a, 0x1b873593); h = Math.imul(h ^ h >>> 15, 0x2c1b3c6d); h = Math.imul(h ^ h >>> 12, 0x297a2d39); return ((h ^ h >>> 15) >>> 0) / 4294967296; };

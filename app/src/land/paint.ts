@@ -1,7 +1,7 @@
 // How the lands are painted (engine/stage.ts sets it all out): the sky, the ground, the water, what grows, the stones, what hangs in the air, and the last wash over the whole picture. One light, one
 // air and one wind for all of it, taken from the land's own numbers (land/world.ts), so that an animal, a child, a fern and a mountain are in the same place.
 import { GL_PACKS, layer, type Pack } from '../textures/packs';
-import { ELEMENTS_GLSL } from '../engine/elements';
+import { ELEMENTS_GLSL } from '../engine/gusts';
 import { FAR, LONG, NEAR, NX } from './world';
 const L = (p: Pack) => layer(p).toFixed(1), HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n';
 // Noise. A phone pays for every sum in every pixel, and these lands are made of noise: so its numbers are worked out once, the first time a land is painted, and read from pictures after that (`BAKE`, `TONES` below; engine/stage.ts keeps them).
