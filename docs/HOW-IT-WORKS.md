@@ -138,6 +138,14 @@ One-time setup in a fresh container: `npm i -D playwright` is not needed in Clau
 install chromium`. Rebuilding the generated map data needs `pip install pygplates shapely numpy
 matplotlib` — see `tools/README.md`.
 
+**On Evan's Mac mini** (M4, first run 25 Dec 2026). Work in a worktree of your own and install into it: `cd app && npm ci`, then at the
+worktree's root `npm install --prefix "$PWD" --no-save --no-package-lock playwright@1.65.1` (without `--prefix`, npm climbs up and installs into the main checkout).
+- `export NODE_OPTIONS=--experimental-strip-types` before `check.cjs`: Node 22.17 cannot open `.ts` files without it, and the whole check dies at the `family` block (22.18 and later need nothing).
+- `PATH=~/.venvs/dino/bin:$PATH node tools/look/geo.mjs`: it calls `python3 -I`, which there finds numpy only in that environment.
+- "Cannot find native binding" from the build is a download npm dropped without a word: `npm ci` again.
+- Times, alone: build 8 s, whole app check 26 min, geography 7 min. `check.cjs` draws on the graphics chip; `geo.mjs` opens the browser with no options and draws in software, as in the cloud.
+- Blender 5.3.1 is `/Applications/Blender.app/Contents/MacOS/Blender`, not on the PATH; Cycles runs on the chip (`compute_device_type = 'METAL'`).
+
 ## Shipping
 
 The live site is GitHub Pages serving `main`. **The standard view is the new app on the living globe** (Evan, 8 Dec 2026:
