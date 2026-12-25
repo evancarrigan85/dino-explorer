@@ -1,8 +1,8 @@
-# Plan, 24 December 2026
+# Plan, 25 December 2026
 
 One page. Replace lines, don't stack them. History is in `docs/HISTORY.md`.
 
-**Live:** `main` at b980b93, released 23 Dec with Evan’s word (“Make all the screen updates live on the site max effort”): 22 living scenes, the creature library, be an animal, carcasses, reactions, the slower time bar near today, and the paper corrections. **Building:** `claude/studio-5-6`.
+**Live:** the release of 25 Dec, on Evan’s word (“push it live as soon as the checks pass”): the speed and freeze fixes, 27 living scenes with solid bodies and texture packs, Meet the Family with a child who walks along, the human family, Hell Creek to stand in, with calls, hunting and a field notebook, one-tap links and the speed control. **Building:** `claude/studio-5-6`, which also holds what he has not seen finished: the three children and the dogs.
 
 ## The benchmark, 24 December, night
 Every line of work is joined on `claude/studio-5-6`; seven jobs are left, in this order.
@@ -19,7 +19,7 @@ To beat, live against the release as it stood at 3c54316 (phone, slowed four tim
 ## Now
 `docs/briefs/lead.md`. Moves 0 and 1 are live, and most of move 3.
 
-**On the branch, not live** (Evan, 23 Dec: “The creatures need more animation … they look bad in movement”; “The animal frames and structures are shit compared to what I see out there on x”; “the maps still don't utilize 95 % of the space”; animals “need to move naturally”; “do the animals without backbones next”; “A mix of this perspective and the angled one for different scenes”): every animal, with a backbone or without, is a real body in the round, lit and jointed: walkers with planted feet, swimmers, snakes, birds, bats, pterosaurs, and the Burgess, Mistaken Point, Gogo and Joggins animals (`app/src/creatures/body/`); animals that stop have something to do, chosen as they go (`busy` in `behave.ts`); the 14 land scenes are filled with groups (`populate.mjs --fill`, then `--tidy`) and 13 of them hold four kinds of country (Solnhofen, an island shore, has none marked). Every animal’s card and family page has one button to the scene it lives in (Evan: “1 to 2 clicks away”), and a speed control runs time slower or faster in the scenes and on the globe. The first river seen from the side is Gadoufaoua in Niger (`bank.ts`): herds at the water and Sarcosuchus under them.
+**What the release holds** (Evan, 23 Dec: “The creatures need more animation … they look bad in movement”; “The animal frames and structures are shit compared to what I see out there on x”; “the maps still don't utilize 95 % of the space”; animals “need to move naturally”; “do the animals without backbones next”; “A mix of this perspective and the angled one for different scenes”): every animal, with a backbone or without, is a real body in the round, lit and jointed: walkers with planted feet, swimmers, snakes, birds, bats, pterosaurs, and the Burgess, Mistaken Point, Gogo and Joggins animals (`app/src/creatures/body/`); animals that stop have something to do, chosen as they go (`busy` in `behave.ts`); the 14 land scenes are filled with groups (`populate.mjs --fill`, then `--tidy`) and 13 of them hold four kinds of country (Solnhofen, an island shore, has none marked). Every animal’s card and family page has one button to the scene it lives in (Evan: “1 to 2 clicks away”), and a speed control runs time slower or faster in the scenes and on the globe. The first river seen from the side is Gadoufaoua in Niger (`bank.ts`): herds at the water and Sarcosuchus under them.
 
 Also there, 23 Dec: the family pages, cards and doors show the solid bodies (Evan: “the updated models, not the old cutout drawings”), with real fur and feathers, a rebuilt cat's face and a truer Spinosaurus tail. Four new places, so 27 scenes: **Laetoli** (`laetoli`, the first scene you stand in: you walk with Lucy’s kind, footprints form, ash covers them), **Dinosaur Provincial Park** (`dinopark`, angled, with the behaviour grid and play mode; reworked once to a judge's list, not judged again) **Lake Sihetun** in China (`jehol`, from the side; the feathered dinosaurs, snow, volcanoes), and **Denisova Cave** in Siberia (`denisova`, from the side: one cave whose tenants change, people, a bear, hyenas). The people are solid too, and **the human family** has its page: 24 kinds, true heights, one button to their scene.
 
@@ -34,10 +34,12 @@ Evan’s words that steer all of this: “More land variation and build out scen
 ## Waiting on Evan
 
 ## Known, not fixed
+- Speed, 25 Dec: four screens still ask for more script of their own than the goal of 400 kB (scene 983, family 845, standing 768, walking 597), so the `smooth` check fails on those four lines. The version before sent one script of 3,224 kB for everything. Mend: load the solid bodies behind the kept picture, and split `Diorama`.
 - Swimmers and fliers in the round, 23 Dec: a fresh judge preferred them to the flat ones in five pairs of five, and still did not pass any. Its list, worst first: the Kansas mosasaur needs an eye, a jaw line and a lit back at phone size; Pteranodon’s head reads as a spike; large animals pass under the zoom buttons and the caption.
 - Bench: `gogo-reef`, `isotelus-sea` and `kem-kem-land` fail, all in the baseline already (88.5%).
-- Geography, on 7aa8b3c: one worse than its baseline, `factsAgree` 0.9333 against 1 (`isotelus-sea`: the globe draws sea, its engine says land). The run before it on this branch gave the same figure.
+- Geography, 25 Dec: one worse than its baseline, `factsAgree` 0.9333 against 1 (`isotelus-sea`: the globe draws sea, its engine says land), the same as on the version of 23 Dec.
 - The view from above: the animals stand apart, each in profile. All six judges said so (22 Dec, before herds, hunts and solid bodies). Not judged again since.
+- The clumps of horsetails at Lake Sihetun and Gadoufaoua stand as stiff as fence panels.
 - Onchopristis reads as a small kite at phone size. The dots on the sand are pebbles; nothing says so until they are tapped.
 - Found (22 Dec): two Spinosaurus jaws with fish pieces at the tooth sockets, one an Onchopristis saw tooth. Now in the Kem Kem story, still marked worked out.
 - Hassler 2018 is cited from its abstract; the full paper was not reachable.

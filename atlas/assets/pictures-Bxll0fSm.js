@@ -1,0 +1,1 @@
+var e=e=>e.split(`/`).pop(),t=t=>t?`painted/thumbs/`+e(t):``,n=t=>`painted/cards/`+e(t).replace(/\.jpg$/,`.webp`);export{t as n,n as t};

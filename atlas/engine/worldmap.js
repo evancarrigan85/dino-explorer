@@ -336,7 +336,8 @@ const CREATURES = (() => {
 // moment in time the engine rotates every polygon to where its plate was
 // and hands the result to d3-geo, which projects and clips it. Nothing is
 // pre-drawn, so land drifts continuously as the time slider moves.
-const WorldMap = (() => {
+window.WorldMapReady = (async () => {
+  let __due = performance.now() + 5; const __rest = () => new Promise(ok => { const m = new MessageChannel(); m.port1.onmessage = () => { m.port1.close(); __due = performance.now() + 5; ok(); }; m.port2.postMessage(0); });
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 
   // ── level of detail ────────────────────────────────────────────────
@@ -398,7 +399,7 @@ const WorldMap = (() => {
 
   // ── decode the packed plate data ───────────────────────────────────
   const fams = [], polys = [];
-  (function decode(P) {
+  await (async function decode(P) {
     const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     const lut = new Int8Array(128);
     for (let i = 0; i < 64; i++) lut[A.charCodeAt(i)] = i;
@@ -418,7 +419,7 @@ const WorldMap = (() => {
       fams.push({ t, q, m: new Float64Array(9), stamp: -1, ok: false });
     }
     const np = u();
-    for (let p = 0; p < np; p++) {
+    for (let p = 0; p < np; p++) { if (performance.now() > __due) await __rest(); 
       const f = u(), hi = u() / 10, lo = (u() - 1) / 10, nr = u(), rings = [];
       for (let r = 0; r < nr; r++) {
         const n = u(), xyz = new Float32Array(n * 3);
@@ -550,15 +551,15 @@ const WorldMap = (() => {
     if (typeof DecompressionStream === 'undefined' || typeof Response === 'undefined') { SEA.st = 'none'; return; }
     SEA.st = 'loading';
     const P = SEA.P, bin = Uint8Array.from(atob(P.z), ch => ch.charCodeAt(0));
-    new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(buf => {
+    new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(async buf => { await __rest();
       const b = new Uint8Array(buf), n = P.n, S = P.stages; let pos = 0, id = 0;
       const total = P.rows.reduce((a, r) => a + (r >> 1), 0), where = new Int32Array(total).fill(-1);
       const ids = new Int32Array(n);
       for (let i = 0; i < n; i++) { let v = 0, sh = 0, c; do { c = b[pos++]; v += (c & 127) * 2 ** sh; sh += 7; } while (c & 128); id += v; where[id] = i; ids[i] = id; }
       const fam = new Int16Array(n); for (let i = 0; i < n; i++) fam[i] = b[pos++] - 1;
-      const val = new Uint8Array(n * S); for (let i = 0; i < n * S; i++) val[i] = (b[pos + (i >> 2)] >> ((i & 3) * 2)) & 3;
+      if (performance.now() > __due) await __rest(); const val = new Uint8Array(n * S); for (let i = 0; i < n * S; i++) val[i] = (b[pos + (i >> 2)] >> ((i & 3) * 2)) & 3;
       // the pixel under each grid point: rings every degree from the north pole, points every degree from -179.5°
-      const cell = new Int32Array(GW * GH).fill(-1); let first = 0;
+      if (performance.now() > __due) await __rest(); const cell = new Int32Array(GW * GH).fill(-1); let first = 0;
       P.rows.forEach((r, i) => {
         const nn = r >> 1, off = (r & 1) / 2, w = 360 / nn;
         for (let j = 0; j < GW; j++) cell[i * GW + j] = where[first + ((Math.round((j + 0.5) / w - off) % nn) + nn) % nn];
@@ -572,8 +573,7 @@ const WorldMap = (() => {
         for (let i = 0; i < a.length; i += 3) { const q = a[i] * S + +st; if (val[q] === 2) { val[q] = 3; m.set(a[i], [a[i + 1], a[i + 2]]); } }
         if (m.size) fos.set(+st, m);
       }
-      Object.assign(SEA, { S, fam, val, cell, where, ids, fos, st: 'ready' });
-      seaBase();
+      Object.assign(SEA, { S, fam, val, cell, where, ids, fos }); await __rest(); seaBase(); SEA.st = 'ready';
       dirty = true; schedule();
       if (api.onSeas) api.onSeas();
     }).catch(() => { SEA.st = 'none'; });
@@ -1720,7 +1720,7 @@ void main() {
     const w = (ka - 26) / 6; return Math.round(tab * (1 - w) + q() * w);
   }
   // Shorelines at each sea-level drop (metres below today): decode the packed levels.
-  const unpackLevels = d => {
+  const unpackLevels = async d => {
     const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', lut = new Int8Array(128);
     for (let i = 0; i < 64; i++) lut[A.charCodeAt(i)] = i;
     let pos = 0;
@@ -1729,7 +1729,7 @@ void main() {
     const out = [], nl = u();
     for (let l = 0; l < nl; l++) {
       const metres = u(), np = u(), geoms = [];
-      for (let p = 0; p < np; p++) {
+      for (let p = 0; p < np; p++) { if (performance.now() > __due) await __rest(); 
         const nr = u(), rings = [];
         for (let r = 0; r < nr; r++) { const n = u(), ring = []; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += z(); y += z(); ring.push([x / 10, y / 10]); } ring.push(ring[0]); rings.push(ring); }
         const g = { type: 'Polygon', coordinates: rings };
@@ -1740,7 +1740,7 @@ void main() {
     }
     return out;
   };
-  const SHELF_LV = typeof SHELF_PACKED === 'undefined' ? [] : unpackLevels(SHELF_PACKED);
+  const SHELF_LV = typeof SHELF_PACKED === 'undefined' ? [] : await unpackLevels(SHELF_PACKED);
   // ── the ice sheets of the last 3.6 million years (tools/build_quaternary.py) ──
   // To 80,000 years ago: PaleoMIST 1.0 (Gowan et al. 2021), a reconstruction every 2,500 years; the map fades
   // from one to the next and never draws an edge moving, because nothing here knows where it stood in between.
@@ -1748,7 +1748,7 @@ void main() {
   // says the ice was near that size (the sea falls as the ice grows). Where nobody mapped an outline — for
   // example 1.78 to 0.93 million years ago — the nearest one in time stands in, paler, as does Patagonia's.
   // Today's ice (Greenland, the Arctic islands) is there from 2.7 million years ago, when the northern ice began.
-  const ICE_LV = typeof ICE_PACKED === 'undefined' ? [] : unpackLevels(ICE_PACKED);
+  const ICE_LV = typeof ICE_PACKED === 'undefined' ? [] : await unpackLevels(ICE_PACKED);
   const ICE_S = typeof ICE_SLICES === 'undefined' ? [] : ICE_SLICES.map((s, i) => ({ key: s[0], label: s[1], from: s[2], to: s[3], src: s[4], low: s[5], geo: ICE_LV[i] && ICE_LV[i].geo, i }));
   const ICE_PM = ICE_S.filter(s => /^pm\d/.test(s.key)).sort((a, b) => a.from - b.from);
   const ICE_BAT = ICE_S.filter(s => s.src === 'batchelor2019'), ICE_PAT = ICE_S.find(s => s.key === 'patlgm');
@@ -1790,15 +1790,15 @@ void main() {
   };
   let iceP = {};
   // Today's high ground (metres above the sea). Mountains are young, so it is only drawn for the Ice Age and after.
-  const RELIEF_LV = typeof RELIEF_PACKED === 'undefined' ? [] : unpackLevels(RELIEF_PACKED);
+  const RELIEF_LV = typeof RELIEF_PACKED === 'undefined' ? [] : await unpackLevels(RELIEF_PACKED);
   // Today's landscapes from measured climate (build_landcover.py). Only drawn for recorded history: further
   // back the deserts and forests were elsewhere, and nothing here knows where.
-  const COVER_LV = typeof LANDCOVER_PACKED === 'undefined' ? [] : unpackLevels(LANDCOVER_PACKED);
+  const COVER_LV = typeof LANDCOVER_PACKED === 'undefined' ? [] : await unpackLevels(LANDCOVER_PACKED);
   const COVER = { 1: ['#3d7a45', 'trees', '#1f5229'], 2: ['#b7b560', 'grass', '#7f8a35'], 3: ['#cfbd80', 'grass', '#a08a4a'], 4: ['#e8d29a', 'sand', '#b9975a'], 5: ['#7fae68', 'trees', '#4c7f43'],
     6: ['#b0ac62', 'grass', '#7d7a3a'], 7: ['#5c8a68', 'trees', '#35604a'], 8: ['#b5b39a', 'sand', '#8a8872'], 9: ['#f3f8fb', null, null] };
   let coverP = {}, coverTiles = {};
   // Today's great rivers and lakes (build_rivers.py) — drawn only after the Ice Age, when the ice had gone.
-  const RIVERS = (() => {
+  const RIVERS = await (async () => {
     if (typeof RIVERS_PACKED === 'undefined') return null;
     const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', lut = new Int8Array(128);
     for (let i = 0; i < 64; i++) lut[A.charCodeAt(i)] = i;
@@ -1807,11 +1807,11 @@ void main() {
     const z = () => { const v = u(); return v % 2 ? -(v + 1) / 2 : v / 2; };
     const pts = () => { const n = u(), o = []; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += z(); y += z(); o.push([x / 100, y / 100]); } return o; };   // hundredths of a degree
     const byRank = [[], [], [], []], nl = u();
-    for (let i = 0; i < nl; i++) { const r = u(); byRank[r <= 2 ? 0 : r <= 4 ? 1 : r <= 6 ? 2 : 3].push(pts()); }
-    const rings = () => { const out = [], nk = pos < d.length ? u() : 0;
-      for (let i = 0; i < nk; i++) { const ring = pts(); ring.push(ring[0]); const g = { type: 'Polygon', coordinates: [ring] }; if (d3.geoArea(g) > 2 * Math.PI) ring.reverse(); out.push(ring); }
+    for (let i = 0; i < nl; i++) { if (performance.now() > __due) await __rest(); const r = u(); byRank[r <= 2 ? 0 : r <= 4 ? 1 : r <= 6 ? 2 : 3].push(pts()); }
+    const rings = async () => { const out = [], nk = pos < d.length ? u() : 0;
+      for (let i = 0; i < nk; i++) { if (performance.now() > __due) await __rest(); const ring = pts(); ring.push(ring[0]); const g = { type: 'Polygon', coordinates: [ring] }; if (d3.geoArea(g) > 2 * Math.PI) ring.reverse(); out.push(ring); }
       return { type: 'MultiPolygon', coordinates: out.map(r => [r]) }; };
-    const lakes = rings(), playas = rings(), marsh = rings();      // (tools/build_rivers.py: lakes, then salt pans, then marshes and deltas)
+    const lakes = await rings(), playas = await rings(), marsh = await rings();      // (tools/build_rivers.py: lakes, then salt pans, then marshes and deltas)
     return { lines: byRank.map(ls => ({ type: 'MultiLineString', coordinates: ls })), lakes, playas, marsh };
   })();
   let riverP = null, rvCv = null, rvx = null, marshPat = null, saltPat = null;
@@ -1850,6 +1850,7 @@ void main() {
   }
   const GS = typeof GREEN_SAHARA === 'undefined' ? null : GREEN_SAHARA, gsSprites = new Map(); let gsDrawn = 0;
   // the world's vegetation at the peak of the last ice age (tools/build_ice_age_veg.py; Ray & Adams 2001): one MultiPolygon per class
+  if (performance.now() > __due) await __rest(); 
   const IV = (() => {
     if (typeof ICE_VEG === 'undefined') return null;
     const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', lut = new Int8Array(128);
@@ -1895,7 +1896,7 @@ void main() {
   // Rivers across the dry sea floor (build_shelf_rivers.py): from each river mouth, the way water runs over
   // today's sea floor to deep water, traced again for every ice outline with the ice as a wall. Each point
   // carries the depth of the sea floor there, so a trace is drawn only as far as the sea of the moment leaves dry.
-  const SHELF_RV = (() => {
+  const SHELF_RV = await (async () => {
     if (typeof SHELF_RIVERS === 'undefined') return null;
     const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', lut = new Int8Array(128);
     for (let i = 0; i < 64; i++) lut[A.charCodeAt(i)] = i;
@@ -1903,7 +1904,7 @@ void main() {
     const u = () => { let r = 0, sh = 0, c; do { c = lut[d.charCodeAt(pos++)]; r += (c & 31) * Math.pow(2, sh); sh += 5; } while (c & 32); return r; };
     const z = () => { const v = u(); return v % 2 ? -(v + 1) / 2 : v / 2; };
     const paths = [], np = u();
-    for (let i = 0; i < np; i++) { const n = u(), p = []; let x = 0, y = 0, q = 0; for (let j = 0; j < n; j++) { x += z(); y += z(); q += z(); p.push([x / 100, y / 100, q]); } paths.push(p); }
+    for (let i = 0; i < np; i++) { if (performance.now() > __due) await __rest(); const n = u(), p = []; let x = 0, y = 0, q = 0; for (let j = 0; j < n; j++) { x += z(); y += z(); q += z(); p.push([x / 100, y / 100, q]); } paths.push(p); }
     return { paths, rank: SHELF_RIVERS.rank, open: SHELF_RIVERS.open, old: SHELF_RIVERS.old, ice: SHELF_RIVERS.ice };
   })();
   let shelfRvKey = '', shelfRvP = null;
@@ -4871,4 +4872,4 @@ void main() {
   Object.defineProperties(api, { fxOn: { get: () => !!fxHook, configurable: true }, time: { get: () => time, configurable: true }, mode: { get: () => mode, configurable: true }, zoom: { get: () => zoom, configurable: true }, motion: { get: () => motion, configurable: true }, backdrop: { get: () => backdrop, configurable: true }, terrain: { get: () => terOn && !!TER.gl && TER.st === 'ready', configurable: true }, geoid: { get: () => geoidOn, configurable: true }, geoidScale: { get: () => geoX, configurable: true }, tiles: { get: () => HX.on, configurable: true }, lens: { get: () => HX.lens, configurable: true } });
   return api;
 })();
-window.WorldMap = WorldMap;
+window.WorldMapReady.then(W => { window.WorldMap = W; });
