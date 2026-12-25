@@ -28,7 +28,7 @@ const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: nu
 const during = (u: number, a: number, b: number, s = 0.45, z = s) => sm(a, a + s, u) * (1 - sm(b - z, b, u)), arc = (u: number, a: number, b: number) => u > a && u < b ? 4 * (u - a) * (b - u) / (b - a) ** 2 : 0;
 
 /** seconds into the stop. The copying: he does it (`first`); the little one does it `LATE` after; he feels it, and rolls his eyes; he does it again; and goes down to the little one's height */
-const LATE = 0.7, FIRST_AT = 1.5, ROLL = 3.95, ROLLS = 0.85, AGAIN = 5.0, DOWN = 7.4, JOINS = 6.2;
+const LATE = 0.7, FIRST_AT = 1.5, ROLL = 3.95, ROLLS = 0.85, AGAIN = 5.0, DOWN = 7.4, JOINS = 5.9;
 /** the chase: off; caught; it gets to the big one; she is in it; she is caught; they hop; they fall in a heap; she remembers; she holds out her hand */
 export const FUN = { off: 0.9, caught: 3.9, gets: 2.4, in: 4.8, held: 6.6, hop: 8.4, heap: 9.3, back: 10.7, hand: 12.4 };
 
@@ -45,7 +45,7 @@ export class Shadow {
   visit(n = this.P.stop) { return Math.floor(this.P.seed * 7) + Math.floor(n / Math.max(1, this.P.order.length)); }
   /** does the big one join in? rather more often than not */
   fun(n = this.P.stop) { const v = this.visit(n) % 5; return this.teasers && this.pair && v !== 1 && v !== 3; }
-  /** is she in the copying too, at the end of it? She has watched with folded arms; and then she does it as well */
+  /** is she in the copying too, at the end of it? She has watched with her hands on her hips; and then she does it as well */
   joins(n = this.P.stop) { return this.fun(n) && this.rolls(n) && !this.P.still; }
   /** does he roll his eyes before he plays along? not every time */
   rolls(n = this.P.stop) { return this.P.still || this.visit(n) % 3 !== 2; }
@@ -75,7 +75,7 @@ export class Shadow {
   focus(n: number): { from: number; to: number; y: number; z: number; up: number; zn: number } | null { const P = this.P, sc = P.sceneAt(n); if (!isOurs(sc)) return null; const held = P.stop; P.stop = n; const [x, z] = this.yard; P.stop = held; const dog = P.D ? 0.35 : 0, w = sc === 'chase' ? [1.25, 1.25] : sc === 'copy' ? [0.95, 0.9 + dog] : [1.25, 1.1 + dog]; return { from: x - w[0], to: x + w[1], y: 0, z, up: 1.5, zn: z + (sc === 'chase' ? 0.8 : 0.3) }; }
 
   /** the copying: nearer while he feels it, rolls his eyes and gives in; and a little back again, for whoever else is in it */
-  lean(u: number, n: number): { k: number; x: number; y: number; z: number; wide: number; high: number } | null { if (this.P.sceneAt(n) !== 'copy' || !this.pair) return null; const [x, z] = this.yard, back = sm(5.1, 6.5, u); return { k: during(u, 2.3, 9.6, 1.5, 1.8), x: x + mix(0.54 - this.arm(n), 0.02, back), y: mix(0.80, 0.78, back), z, wide: mix(0.68 + this.arm(n), 1.9, back), high: mix(1.34, 1.62, back) }; }
+  lean(u: number, n: number): { k: number; x: number; y: number; z: number; wide: number; high: number; th: number; top?: number } | null { if (this.P.sceneAt(n) !== 'copy' || !this.pair) return null; const [x, z] = this.yard, back = sm(5.1, 6.5, u); return { k: during(u, 2.3, 9.6, 1.5, 1.8), x: x + mix(-0.1, -0.35, back), y: 0.92, z, wide: mix(1.5 + this.arm(n), 2.8, back), high: mix(1.5, 2.1, back), top: mix(0, 1.7, back) /* (and its head, which has come up to see what they are at) */, th: mix(0.1, -0.05, back) }; }
 
   // ── the layer over everything ──
   /** what they are about, with their eyes on each other: the little one's go to the middle one first */
@@ -123,8 +123,8 @@ export class Shadow {
     if (m === T) { const low = u > DOWN - 0.1; return put(this.go([x, z], low ? [k.p.x, k.p.z] : h, { look: d?.how === 'first' ? this.handed(n) && d.q < 0.5 ? look(E) : d.q > 1.1 ? look(E) : null : u > 3.0 && u < ROLL - 0.12 ? look(k) : u >= ROLL - 0.12 && u < ROLL + ROLLS ? null : u > ROLL + ROLLS ? look(k) : P.rest.eye, R: low && u > 8.6 ? P.onto(k, 's4', [0.03, k.b.person!.sho[1] + 0.035, 0.05]) : undefined, ch: { squat: 0.85 * down, stoop: 0.05 * down, laugh: 0.55 * during(u, 8.2, 9.6), kR: low ? during(u, 8.7, 10.1, 0.4) : 0 } })); }
     if (m === K) { const near = u > DOWN + 0.2, short = this.trick(n) === 'wings' && u < 1.6 ? 2 * cl(this.arm(n) - 0.02 - Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z), 0, 0.2) : 0 /* (who has stopped a little too near goes on a step, before the arms go up) */; return put(this.go(near ? u > 8.7 || Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z) < 0.46 ? this.stay(m, 'by') : [x - 0.2, z + 0.1] : [x - this.arm(n) - short, z + 0.12], u > 3 && u < 4.9 || near ? [T.p.x, T.p.z] : h - 0.45, { fast: 1.2, look: look(T), ch: { wide: 0.8, laugh: Math.max(during(u, 3.1, 4.7), during(u, 7.6, 9.4)) , up: u < 7 && Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z) < 0.7 ? 0.3 : 0 } })); }
     if (m === E) return put(this.go([x + 0.62, z - 0.26], h + 0.15, { look: u < 0.6 ? P.rest.eye : u > 2.3 && u < 3.6 || u > 5.8 && u < 7 || u > 9 ? look(k) : look(T), ...this.folded(m), ch: { ...(d ? {} : this.fold(during(u, 3.2, this.joins(n) ? JOINS : 9.6, 0.6, 0.3) * (u > JOINS && this.joins(n) ? 0 : 1))), laugh: 0.6 * during(u, 5.4, 7.6) + 0.3 * during(u, 2.8, 3.8), cant: 0.05 * during(u, 7.6, 9.6, 0.8) } }));
-    void roll; return this.dog([x + 1.12, z + 0.16], h + 0.9, [[0, 'stand'], [1.6, 'sit'], [5.4, 'tilt'], [8.4, 'wag']], u, look(T)); }
-  private folded(m: Member) { const P = this.P, sh = m.b.person!.sho[1]; return { R: P.own('fold', [0.105, sh - 0.125, -0.062], [0.1, 0.16, -1]), L: P.own('fold', [0.092, sh - 0.155, 0.055], [0.2, 0.02, 1]) }; }
+    void roll; return this.dog([x + 1.2, z - 0.1], [T.p.x, T.p.z + 1] /* (his chest to us, as he looks at them: from behind, a small dog who sits is a lump) */, [[0, 'stand'], [1.6, 'sit'], [5.4, 'tilt'], [8.4, 'wag']], u, look(T)); }
+  private folded(m: Member) { const P = this.P, hip = m.b.hind.at[1], on = (side: 1 | -1) => P.own('fold', [0.012, hip + 0.065, side * 0.108], [0.75, -0.25, -side * 0.6]); return { R: on(1), L: on(-1) }; }
   private fold(k: number) { return { kR: k, kL: k }; }
 
   /** he runs, and lets himself be caught; and the big one watches, for as long as she can */
@@ -170,7 +170,7 @@ export class Shadow {
       if (u < 7.2) return this.go(on(R + 0.1 * (1 - sm(t1 + 0.4, t1 + 1, u))), tangent, { fast: u > 6.3 ? 0.9 : 1.5, look: u < t1 + 0.4 ? look(T) : back(T), R: arms, L: arms2, ch: { ...this.fold(0.9 * sm(t1, t1 + 0.4, u)), wide, laugh: 1, cant: 0.10 * Math.sin(P.clock * 6.2) } });
       if (u < 10.2) return this.go(this.stay(m, 'k2'), away(T), { look: look(T), ch: { sit: heap(7.6, 9.5), squat: bump(7.6, 9.6), legs: heap(7.7, 9.3), laugh: during(u, 7, 9.6), wide } });
       return this.go(alone ? this.stay(m, 'k3') : [E.p.x + (m.p.x < E.p.x ? -0.36 : 0.36), E.p.z + 0.12], us, { fast: 1.4, look: look(u < 11.4 && !alone ? E : T), hold: u > 10.6, ch: { wide: 0.6 } }); }
-    if (m === E) { // (first she minds them: a glance for each, a hand ready behind the little one's back; folded arms; and it gets to her)
+    if (m === E) { // (first she minds them: a glance for each, a hand ready behind the little one's back; hands on her hips; and it gets to her)
       const gets = B.gets, foldK = during(u, 1.5, fun ? B.in - 0.35 : 9.9, 0.5, 0.35), seen = u > gets + 1.2 && u < B.in - 0.35, who = u < 0.5 ? look(k) : u < 1.0 ? look(T) : u < 1.6 ? look(k) : seen && fun ? [x + 3 * Math.cos(us + (u < gets + 1.7 ? 1 : -1)), 1.2, z + 3 * Math.sin(us + (u < gets + 1.7 ? 1 : -1))] as V3 : Math.floor(u / 1.1) % 2 ? look(k) : look(T);
       if (!fun || u < B.in - 0.3) return this.go([x, z], us, { look: !fun && u > 9.9 ? u < 10.6 ? look(k) : u < 11.1 ? look(T) : eye : who, hold: !fun && u > 10.5, ...(u < 1.35 ? { R: P.onto(k, 's3', [-0.1, k.b.person!.sho[1] - 0.08, 0]) } : this.folded(m)), ch: { ...(u < 1.35 ? { kR: 0.75 * during(u, 0, 1.3, 0.35) } : this.fold(foldK)), laugh: fun ? 0.6 * sm(gets, B.in - 0.4, u) : 0.45 * during(u, 3.2, 9.8), up: 0 } });
       if (u < B.held) return this.go(u < t1 + 0.1 ? [x, z] : ring(angle(k) - dir * 1.0, 0.68), away(k), { fast: 1.75, look: look(k), R: claws, L: claws2, ch: { ...this.fold(sm(B.in - 0.3, B.in, u) * (1 - sm(B.held - 0.3, B.held, u))), wide: 0.7, skip: 0.9, laugh: 0.85, stoop: 0.1 * during(u, B.in - 0.3, t1 + 0.3), toes: 0.6 * during(u, B.in - 0.2, t1 + 0.1, 0.2) } });
@@ -220,7 +220,7 @@ export class Shadow {
       if (d.trick === 'hop') { if (c) { jump(0.62, 0.012, 0.95); if (d.long > 1.8) jump(1.42, 0.012, 0.9); } else { jump(0.5, d.how === 'silly' ? 0.13 : 0.09, m === P.E && d.long > 2 ? 0.25 : 0.45); if (d.how !== 'first') jump(1.32, d.how === 'silly' ? 0.15 : 0.06, 0.5); } }
       if (d.trick === 'crouch' && d.how === 'silly') jump(1.15, 0.12, 0.9);
       if (d.trick === 'stamp') { const one = (i: 0 | 1, a: number, y: number) => { lift[i] += y * arc(q, a, a + 0.42); sq = Math.max(sq, 0.16 * during(q, a + 0.38, a + 0.62, 0.05, 0.16)); }; if (c) for (let i = 0; i < d.long / 0.44 - 1; i++) one((i % 2) as 0 | 1, 0.15 + i * 0.44, 0.05); else { one(0, 0.35, 0.12); if (d.how !== 'first') { one(1, 0.85, 0.12); one(0, 1.35, 0.14); } } } }
-    // the big one, minding them with folded arms: a foot taps, then the shoulders bounce; and in it she hops, he hops after her, and the little one hops too, nearly
+    // the big one, minding them with her hands on her hips: a foot taps, then the shoulders bounce; and in it she hops, he hops after her, and the little one hops too, nearly
     if (sc === 'chase' && !still && this.pair) { const a = this.fun(n), tap = m === P.E && m !== T ? during(u, FUN.gets, FUN.gets + 1.5, 0.3) : 0, up = a ? m === P.E ? [FUN.hop + 0.1, 0.12] : m === T ? [FUN.hop + 0.28, 0.1] : [FUN.hop + 0.62, 0.012] : null; if (tap) lift[0] += 0.022 * tap * Math.max(0, Math.sin((u - FUN.gets) * 15)); if (m === P.E && m !== T) shrug += 0.7 * during(u, FUN.gets + 0.7, a ? FUN.in : FUN.gets + 2.6) * Math.abs(Math.sin((u - FUN.gets) * 8)); if (up) { const s = Math.sqrt(8 * up[1] / 9.8), d = m === K ? 0.9 : 0.4; hop += up[1] / m.L * arc(u, up[0], up[0] + s); sq = Math.max(sq, d * during(u, up[0] - 0.4, up[0] + 0.05, 0.25, 0.1), d * 0.6 * during(u, up[0] + s - 0.03, up[0] + s + 0.4, 0.09, 0.3)); } }
     if (sc === 'tease' && !still && this.teasers && this.tease(n) === 'hold' && m === T) { const k = during(u, 2.3, 6, 0.3); for (const i of [0, 1]) lift[i] += 0.035 * k * Math.max(0, Math.sin(u * 14 + i * Math.PI)); }
     // the eye-roll: a beat of stillness; the eyes go up and round while the head hardly moves; one small breath in the shoulders; and the corner of the mouth gives him away
@@ -229,7 +229,7 @@ export class Shadow {
 
   // ── the animal ──
   /** it stands and eats, or does what it is given to do, and towards the end looks round to see what they are up to */
-  animal(u: number, n: number, t: number, dist: number, go: number): Extra { const P = this.P, p = P.F.plan!, k = during(u, 1, 11.6, 1.2), see = during(u, 7.6, 11.8, 0.9); if (p.person) return { lid: 0, look: -0.45 * p.zs * k, nod: 0.03 * k, hands: { k: 0 } }; if (p.snake) return P.F.extra(-1, n, t, dist, go); return P.eats ? { feed: during(u, 1, 7.8, 1.6, 1.3), ...(p.big > 4.5 && P.rest.eye[1] > 3.4 ? { high: true } : {}), look: -0.4 * p.zs * see } : { alert: 0.25 * k, moves: P.tell(u - 2), look: -0.4 * p.zs * see }; }
+  animal(u: number, n: number, t: number, dist: number, go: number): Extra { const P = this.P, p = P.F.plan!, sc = P.sceneAt(n), k = during(u, 1, 11.6, 1.2), see = during(u, sc === 'copy' ? 3.6 : 7.6, 11.8, 0.9); if (p.person) return { lid: 0, look: -0.45 * p.zs * k, nod: 0.03 * k, hands: { k: 0 } }; if (p.snake) return P.F.extra(-1, n, t, dist, go); return P.eats ? { feed: sc === 'copy' ? during(u, 0.4, 3.9, 1.2, 1.2) : during(u, 1, 7.8, 1.6, 1.3), ...(p.big > 4.5 && P.rest.eye[1] > 3.4 ? { high: true } : {}), look: -0.4 * p.zs * see, ...(sc === 'copy' && this.pair ? { moves: { tip: 0.4 * p.zs * during(u, 6.9, 9.4, 0.7) } } : {}) } : { alert: 0.25 * k, moves: P.tell(u - 2), look: -0.4 * p.zs * see }; }
 
   // ── the line under the picture ──
   line(u: number, n: number, c: { e: string; m: string; k: string }): string | null { u = this.calm(u, n); const P = this.P, sc = P.sceneAt(n), S = (s: string) => s[0].toUpperCase() + s.slice(1), { e, m, k } = c;
