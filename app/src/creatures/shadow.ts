@@ -40,7 +40,7 @@ export class Shadow {
   private get pair() { const { K, T, wet } = this.P; return !wet && !!K && T.id === 'middle'; }
   private get teasers() { const { E, T, wet } = this.P; return !wet && E.id === 'big' && T.id === 'middle'; }
   /** the scenes with the animal, and theirs between them: the first two are always with the animal */
-  among(L: SceneId[]): SceneId[] { const own: SceneId[] = [...(this.pair ? Math.floor(this.P.seed) % 2 ? ['chase', 'copy'] as SceneId[] : ['copy', 'chase'] as SceneId[] : []), ...(this.teasers ? ['tease'] as SceneId[] : [])], out = L.slice(0, 2); for (let i = 2; i < L.length || own.length; i++) { const o = own.shift(); if (o) out.push(o); if (i < L.length) out.push(L[i]); } return out; }
+  among(L: SceneId[]): SceneId[] { /* (for people who ask for less motion there is one picture, and with some animals it is one of these) */ if (this.P.still) { const k = Math.floor(this.P.seed * 5) % 5; return this.pair && k < 2 ? [L[0], k ? 'chase' : 'copy', ...L.slice(1)] : this.teasers && k === 2 ? [L[0], 'tease', ...L.slice(1)] : L; } const own: SceneId[] = [...(this.pair ? Math.floor(this.P.seed) % 2 ? ['chase', 'copy'] as SceneId[] : ['copy', 'chase'] as SceneId[] : []), ...(this.teasers ? ['tease'] as SceneId[] : [])], out = L.slice(0, 2); for (let i = 2; i < L.length || own.length; i++) { const o = own.shift(); if (o) out.push(o); if (i < L.length) out.push(L[i]); } return out; }
   /** the number of the visit: how often the round has been played, begun at another place for each animal */
   visit(n = this.P.stop) { return Math.floor(this.P.seed * 7) + Math.floor(n / Math.max(1, this.P.order.length)); }
   /** does the big one join in? rather more often than not */
@@ -51,6 +51,8 @@ export class Shadow {
   handed(n = this.P.stop) { return this.teasers && this.visit(n) % 2 === 1; }
   trick(n = this.P.stop): Trick { return TRICKS[this.visit(n) % TRICKS.length]; }
   tease(n = this.P.stop): Tease { return TEASES[this.visit(n) % TEASES.length]; }
+  /** for people who ask for less motion each of them comes as far as the moment that tells it, and stays there */
+  private calm(u: number, n: number) { if (!this.P.still) return u; const sc = this.P.sceneAt(n); return sc === 'copy' ? Math.min(u, ROLL + 0.55 * ROLLS) : sc === 'chase' ? Math.min(u, FUN.caught + 0.7) : sc === 'tease' ? Math.min(u, { walks: 4.4, hold: 4.2, tug: 2.2, tap: 2.3 }[this.tease(n)]) : u; }
   /** who begins it */
   begins(n = this.P.stop) { return HIS.includes(this.tease(n)) ? 'middle' : 'big'; }
   span(m: Member): [number, number] | null { const { E, T, K } = this.P, sc = this.P.sceneAt(this.P.stop); if (!isOurs(sc)) return null; const z = sc === 'chase' ? 12.9 : 10.7; return [m === E ? -0.4 : m === T ? -0.35 : m === K ? -0.25 : 0, m === E ? z : m === K ? z + 0.05 : m === T ? z + 0.3 : z + 0.2]; }
@@ -97,7 +99,7 @@ export class Shadow {
       case 'crouch': return { ...both('crouch', side => silly ? [0.2, 0.36, side * 0.12] : [0.2, 0.3, side * 0.1]), ch: { kR: on * 0.8, kL: on * 0.8, squat: on, wide: 0.6, laugh: K || silly ? 0.7 * on : 0.1 * on } }; } }
 
   // ── the three scenes ──
-  play(m: Member, u: number): Act { const sc = this.P.sceneAt(this.P.stop) as Ours, a = sc === 'chase' ? this.chase(m, u) : sc === 'copy' ? this.copy(m, u) : this.teasing(m, u); return { ...a, ch: { kR: 1e-4, ...a.ch } }; }
+  play(m: Member, u: number): Act { u = this.calm(u, this.P.stop); const sc = this.P.sceneAt(this.P.stop) as Ours, a = sc === 'chase' ? this.chase(m, u) : sc === 'copy' ? this.copy(m, u) : this.teasing(m, u); return { ...a, ch: { kR: 1e-4, ...a.ch } }; }
   private go(p: At, face: Act['face'], more: Partial<Act> = {}): Act { return { x: p[0], z: p[1], face, quick: true, doing: this.P.sceneAt(this.P.stop), fast: 1.7, look: null, ...more }; }
   private eyes = (q: Member, y = 0.88): V3 => [q.p.x, q.p.y + q.L * y * (1 - 0.4 * q.ch.squat.y - 0.45 * q.ch.sit.y - 0.38 * q.ch.lie.y), q.p.z];
   private dog(p: At, face: Act['face'], L: [number, string][], u: number, look: V3): Act { let d = 'stand'; for (const [a, x] of L) if (u >= a) d = x; return this.go(p, face, { doing: d, look, side: 1, fast: 2.2 }); }
@@ -194,7 +196,7 @@ export class Shadow {
 
   // ── what no spring is quick enough for ──
   /** hops, breaths, taps of a foot, and eyes that go up and round: on top of the body as party.ts has it at this moment */
-  body(m: Member, N: Now, t: number): Now { const P = this.P; if (P.wet || m.dog) return N; const { u, n } = P.F.time(t), { T, K } = P, sc = P.sceneAt(n), f = { ...N.face }, still = P.still, d = this.at(m, still && sc === 'copy' && m !== P.E ? FIRST_AT + 0.75 : u, n), l = Math.max(0, m.ch.laugh.y);
+  body(m: Member, N: Now, t: number): Now { const P = this.P; if (P.wet || m.dog) return N; const T0 = P.F.time(t), n = T0.n, u = this.calm(T0.u, n), { T, K } = P, sc = P.sceneAt(n), f = { ...N.face }, still = P.still, d = this.at(m, u, n), l = Math.max(0, m.ch.laugh.y);
     let hop = 0, sq = 0, shrug = still ? 0 : 0.55 * l * (0.5 + 0.5 * Math.sin(t * 15 + m.seed)); const lift = [...(N.lift ?? [0, 0])];
     if (d && !still) { const c = d.how === 'copy', q = d.q, jump = (a: number, up: number, deep: number) => { const s = Math.sqrt(8 * up / 9.8); hop += up / m.L * arc(q, a, a + s); sq = Math.max(sq, deep * during(q, a - 0.5, a + 0.05, 0.3, 0.1), deep * 0.55 * during(q, a + s - 0.03, a + s + 0.5, 0.09, 0.35)); };
       if (d.trick === 'hop') { if (c) { jump(0.62, 0.012, 0.95); if (d.long > 1.8) jump(1.42, 0.012, 0.9); } else { jump(0.5, d.how === 'silly' ? 0.13 : 0.09, 0.45); if (d.how !== 'first') jump(1.32, d.how === 'silly' ? 0.15 : 0.06, 0.5); } }
@@ -212,7 +214,7 @@ export class Shadow {
   animal(u: number, n: number, t: number, dist: number, go: number): Extra { const P = this.P, p = P.F.plan!, k = during(u, 1, 11.6, 1.2), see = during(u, 7.6, 11.8, 0.9); if (p.person) return { lid: 0, look: -0.45 * p.zs * k, nod: 0.03 * k, hands: { k: 0 } }; if (p.snake) return P.F.extra(-1, n, t, dist, go); return P.eats ? { feed: during(u, 1, 7.8, 1.6, 1.3), ...(p.big > 4.5 && P.rest.eye[1] > 3.4 ? { high: true } : {}), look: -0.4 * p.zs * see } : { alert: 0.25 * k, moves: P.tell(u - 2), look: -0.4 * p.zs * see }; }
 
   // ── the line under the picture ──
-  line(u: number, n: number, c: { e: string; m: string; k: string }): string | null { const P = this.P, sc = P.sceneAt(n), S = (s: string) => s[0].toUpperCase() + s.slice(1), { e, m, k } = c;
+  line(u: number, n: number, c: { e: string; m: string; k: string }): string | null { u = this.calm(u, n); const P = this.P, sc = P.sceneAt(n), S = (s: string) => s[0].toUpperCase() + s.slice(1), { e, m, k } = c;
     if (u < 0 && this.pair) { const a = this.at(P.T, u, n), b = this.at(P.K!, u, n); return a || b ? S(k) + ' does everything ' + m + ' does.' : null; }
     if (sc === 'copy' && u > 0.3 && u < 10.6) return u < FIRST_AT + LATE ? S(m) + ' shows them something.' : u < ROLL ? S(k) + ' does everything ' + m + ' does. Nearly.' : u < AGAIN + 0.4 ? this.rolls(n) ? 'Again? Oh, all right.' : S(m) + ' has seen it.' : u < DOWN ? this.rolls(n) ? 'Once more, and sillier.' : 'Once more, slowly, for ' + k + '.' : 'Nearly.';
     if (sc === 'chase' && u > 0.2 && u < 12.8) { const F = FUN, fun = this.fun(n), big = P.E !== P.T; return u < F.caught - 0.4 ? S(k) + ' is after ' + m + '.' : u < (fun ? F.in - 0.9 : F.caught + 1.1) ? 'Got you!' : !fun ? u < 7.4 ? 'And now the other way round.' : u < 9.8 ? S(k) + ' sits down with a bump.' : big ? S(e) + ' holds out a hand.' : 'On they go.' : u < F.in ? S(e) + ' is only watching.' : u < F.held ? 'Now ' + e + ' is after them both.' : u < F.heap ? 'They have caught ' + e + '.' : u < F.back ? 'All in a heap.' : S(e) + ' sees that everybody is there.'; }
@@ -221,7 +223,9 @@ export class Shadow {
 
   // ── for the checks ──
   /** whom somebody is looking at at this moment, by the way their head is really turned */
-  eyeing(m: Member): string { let best = 0.42, who = ''; for (const o of this.P.cast) { if (o === m || o.dog) continue; const dx = o.p.x - m.p.x, dz = o.p.z - m.p.z, a = Math.abs(wrap(Math.atan2(dz, dx) - m.p.h + m.look.y)); if (Math.hypot(dx, dz) < 3.5 && a < best) { best = a; who = o.id; } } return who; }
+  eyeing(m: Member): string { let best = 0.42, who = ''; for (const o of this.P.cast) { if (o === m || o.dog) continue; const a = this.off(m, o.p.x, o.p.z); if (Math.hypot(o.p.x - m.p.x, o.p.z - m.p.z) < 3.5 && a < best) { best = a; who = o.id; } } return who; }
+  /** how far from the middle of their eyes a place is, in radians */
+  off(m: Member, x: number, z: number) { return Math.abs(wrap(Math.atan2(z - m.p.z, x - m.p.x) - m.p.h + m.look.y)); }
   get roles() { return { E: this.P.E, T: this.P.T, K: this.P.K }; }
-  get times() { return { LATE, FIRST_AT, ROLL, ROLLS, AGAIN, DOWN }; }
+  get times() { return { LATE, FIRST_AT, ROLL, ROLLS, AGAIN, DOWN, ...FUN }; }
 }
