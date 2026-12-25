@@ -24,7 +24,8 @@ export interface Now { t: number; fallen?: number; side?: 1 | -1; seed?: number;
   /** 0 to 1: it stands quite steady, because somebody small has a hand on it: no weight shifted from leg to leg, no idle sway */ steady?: number;
   bow?: number; nod?: number; lid?: number; lift?: number[]; hop?: number; skip?: number; stoop?: number; swim?: number; tip?: number; hands?: Hands;   // (busy, what: a person's hands at work, and at which; strike: how far through a lunging bite; toss: through a butt of the horns; hit: through being struck; look: the head aside, + to its left; bend, lag: how far its neck leads into a turn and its tail still points the way it came from, radians, + in a turn to its right, for one that has no mover; lift: how far each foot is off the ground)
   /** a child's face, each 0 to 1: smile (0.5 if nobody says), oh (the mouth open: alone it is an “oh”, with a smile it is a laugh), brow (up; below 0, to -1, drawn down). Only the children of body/child.ts have one */
-  face?: { smile?: number; oh?: number; brow?: number };
+  face?: { smile?: number; oh?: number; brow?: number; /** the eyes by themselves, in a head that stays where it is: to their own right, and up, radians */ gaze?: [number, number]; /** a smile that begins at one corner, 0 to 1 */ wry?: number };
+  /** a child's shoulders lifted, 0 to 1: a breath, or a laugh */ shrug?: number;
   /** what a dog does with its whole body (kin/dogs.ts), 0 to 1: sat on its haunches (`sit`, below); down on its elbows with its rump up, asking for play; and a wag that begins at the hips: how hard, and how many wags in it is */
   dip?: number; wag?: { k: number; p: number };
   /** a dog's ball: in his mouth (true), or put down on the ground, this far before his hips and to his right, in shares of his length */
@@ -115,7 +116,7 @@ export function pose3(b: Body, N: Now, out?: Float32Array): Float32Array {
   // a hard wind: its head goes down and turns out of it, it leans into it, and its tail is blown aside
   const Wd = windOn(N), duck = Wd.hard * (0.45 + 0.55 * Math.max(0, Wd.face)) * (1 - down), shy = Wd.hard * Wd.side * (1 - down);
   // the afterthought: it has stopped, and lifts its head for one more look, to the side away from the last
-  const peer = (F.after ?? 0) * (1 - down) * (1 - al) * (1 - lie) * (1 - Math.min(1, Math.abs(N.look ?? 0) + Math.abs(v(mh, 'turn')))) /* (unless it is looking at something already) */, glance = peer * (Math.sin(sd * 9.7) < 0 ? -1 : 1);
+  const peer = (F.after ?? 0) * (1 - 0.92 * (N.steady ?? 0)) /* (nor does it swing its head about over them) */ * (1 - down) * (1 - al) * (1 - lie) * (1 - Math.min(1, Math.abs(N.look ?? 0) + Math.abs(v(mh, 'turn')))) /* (unless it is looking at something already) */, glance = peer * (Math.sin(sd * 9.7) < 0 ? -1 : 1);
   // the step (the right foot lands at phase 0, the left at half; the front ones `lagF` later). Its weight comes down quickly onto a foot that has landed and is lifted slowly, the heavier the later (at a run, lowest in the middle of the step)
   const lagF = lagOf(b, run0), half2 = halfOf(run0), pf = ph + lagF, hv = clip((k - 0.7) / 1.5), sink = (p: number) => { const x = (p - mix(0.17 + 0.05 * hv, 0.42, run)) * TAU; return 0.5 + 0.5 * Math.cos(x - 0.25 * Math.sin(x) + 0.45 * (Math.cos(x) - 1)); }, sway = b.wave ?? 1;
   const mid = 0.31, over = Math.cos((ph - mid) * TAU), shift = calm * 0.5 * firm(firm(w(0.23, 1))), limp = go * sore * Math.max(0, over);   // (over: which leg carries it, +1 the right; standing, it rests on one side a while, and then on the other)

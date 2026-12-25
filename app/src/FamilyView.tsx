@@ -32,9 +32,9 @@ function Nature({ m, folk }: { m: Member; folk?: boolean }) { const c = m.nature
 
 type Visit = typeof Met;
 /** the painters: asked for in the same moment as this page, they take over from the kept pictures when they are here */
-const PAINTERS = behind(() => Promise.all([import('./creatures/Meeting'), alive()]).then(([m]) => m.Meeting)); void PAINTERS.want().catch(() => { /* (the large picture says so) */ });
+const PAINTERS = behind(() => Promise.all([import('./creatures/Meeting'), alive()]).then(([m]) => m)); void PAINTERS.want().catch(() => { /* (the large picture says so) */ });
 /** the large picture: its first moment, kept as a file (public/meet), until the living one stands over it. The file shows those who come at first: where the reader chose others it is not shown, unless nothing else will come */
-function Hero({ at, w, ...P }: Omit<Parameters<Visit>[0], 'label'> & { at: '' | 'here' | 'lost'; w: Party; called: string }) { const { called, ...M } = P, V = PAINTERS.here(), here = at === 'here', lost = at === 'lost', calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !lost, same = usual(w), label = (q: Party) => called + ', drawn in code from the evidence. Going along beside it: ' + companyOf(q);
+function Hero({ at, w, ...P }: Omit<Parameters<Visit>[0], 'label'> & { at: '' | 'here' | 'lost'; w: Party; called: string }) { const { called, ...M } = P, V = PAINTERS.here()?.Meeting, here = at === 'here', lost = at === 'lost', calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !lost, same = usual(w), label = (q: Party) => called + ', drawn in code from the evidence. Going along beside it: ' + companyOf(q);
   return <>{!calm && (same || lost) && <img className="fam-kept" src={import.meta.env.BASE_URL + 'meet/' + P.id + '.webp'} alt={here ? '' : label(same ? w : FIRST_WALKERS)} aria-hidden={here || undefined} />}{here && V ? <V {...M} label={label(w)} /> : null}{lost && <Unmoved />}</>; }
 
 export function FamilyView({ fam, who }: { fam: string; who?: string }) { const [F, set] = useState<Family | null>(null), [lost, setLost] = useState(false), id = KIN.some(f => f.id === fam) ? fam : KIN[0].id;
@@ -49,11 +49,11 @@ function Members({ F, who }: { F: Family; who?: string }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') back(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
   // (its own scene; for one that has none yet, the relative nearest in time that has)
   const mid = (q: Member) => (q.t[0] + q.t[1]) / 2, kin = m.scenes.length ? null : F.members.filter(q => q.scenes.length).sort((a, b) => Math.abs(mid(a) - mid(m)) - Math.abs(mid(b) - mid(m)))[0];
-  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), others = KIN.filter(f => f.id !== F.id);
+  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), Hear = PAINTERS.here()?.HearThem /* (a dog's voice comes with the picture he barks in) */, others = KIN.filter(f => f.id !== F.id);
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
     <section className="fam-hero" ref={hero}><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} at={at} w={w} called={m.name} className="fam-big" />
-      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button>{at !== 'lost' && <WhosComing />}</section>
+      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button>{at !== 'lost' && <WhosComing />}{at === 'here' && Hear && <Hear of={hero} scene={m.land || F.land} />}</section>
     <Happening of={hero} />
     <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />

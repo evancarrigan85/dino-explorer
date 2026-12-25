@@ -15,6 +15,7 @@ import { COUNTRIES } from '../land/world';
 import { stage } from '../engine/stage';
 import { Stroll } from './Stroll';
 import { ask as sculptIt, expectKin, lidOf, type Ask, type Spot } from './body/paint';
+export { HearThem } from './HearThem';
 
 const mixed = (a: number, b: number, u: number) => a + (b - a) * u;
 /** in a real land where there is one and the device can paint it (Stroll.tsx); on the plain painted country otherwise, and in the sea */
