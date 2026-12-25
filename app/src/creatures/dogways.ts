@@ -7,20 +7,20 @@ import type { Now } from './body/pose';
 import type { Mover } from './body/mover';
 import type { V3 } from './body/sculpt';
 import type { Move, Pose } from '../engine/types';
-import { doDog, type DogDoing } from './dogs';
+import { BALL_AT, doDog, type DogDoing } from './dogs';
 import { ON } from './friend';
 import { HEARD } from './barks';
 
-/** the little scenes that are about a dog: nobody pets Declan; Declan is tired; Stuart tells it who is in charge; Stuart and something very small; Stuart and an animal that is itself very small */
-export type DogScene = 'aloof' | 'tired' | 'nose' | 'hunt' | 'held';
-export const DOG_SCENES: DogScene[] = ['aloof', 'tired', 'nose', 'hunt', 'held'];
+/** the little scenes that are about a dog: nobody pets Declan; Declan is tired; Declan has a ball, and keeps it; Stuart tells it who is in charge; Stuart and something very small; Stuart and an animal that is itself very small */
+export type DogScene = 'aloof' | 'tired' | 'ball' | 'nose' | 'hunt' | 'held';
+export const DOG_SCENES: DogScene[] = ['aloof', 'tired', 'ball', 'nose', 'hunt', 'held'];
 /** what shows on him over whatever he is doing: the small moves of a gesture; `low` his nose to the ground; `shiver`; `dig` both front feet at it */
 type Feel = Partial<Record<Move | 'low' | 'shiver' | 'dig', number>>;
 /** one leap with all four feet off the ground. key: which one (each is made once); away: from where; far, up: metres; back: how much of it is backwards, 0 to 1; on: straight ahead instead; to: what he has turned to by the time he lands */
 interface Leap { key: string; away?: [number, number]; far: number; up: number; back?: number; on?: boolean; to?: P2 }
 type P2 = [number, number];
-/** what party.ts wants to know of anybody (its Act), and a dog's own: how he feels, when he barks (seconds of this stop), a leap; snug: right up against somebody */
-export interface Way<R> { x: number; z: number; face: number | P2; fast?: number; look?: V3 | null; R?: R; L?: R; ch?: Record<string, number>; doing: string; hold?: boolean; side?: number; seat?: 'sit' | 'lie'; feel?: Feel; barks?: number[]; leap?: Leap; snug?: boolean }
+/** what party.ts wants to know of anybody (its Act), and a dog's own: how he feels, when he barks (seconds of this stop), a leap; ball: in his mouth, or put down before him; snug: right up against somebody */
+export interface Way<R> { x: number; z: number; face: number | P2; fast?: number; look?: V3 | null; R?: R; L?: R; ch?: Record<string, number>; doing: string; hold?: boolean; side?: number; seat?: 'sit' | 'lie'; feel?: Feel; barks?: number[]; leap?: Leap; ball?: true | 'down'; snug?: boolean }
 interface One { id: KidId | DogId; dog: DogId | null; L: number; p: { x: number; y: number; z: number; h: number }; v: number; far: number; lift: number; b: { neck: number; spine: readonly (readonly number[])[]; person?: { sho: V3 }; hind: { at: V3 } } }
 interface Dog extends One { m: Mover; w: number; still: number }
 /** what it is told by the party */
@@ -42,32 +42,39 @@ const FRIGHTS = ['It sighed. Stuart was not ready for that.', 'A leaf fell. Stua
 const SHY = [6.6, 3.2], SHY_STOP = 3.4;
 /** when he turns back from Declan's own scene, seconds into it: the hand comes near, he hops; from behind, he hops again; they give up */
 const HOP1 = 3.7, HOP2 = 6.5, GIVE = 8.1;
+/** when somebody reaches for the ball, and it is not to be had */
+const SNATCH = 5;
 /** when the great nose is too near; and when he pounces */
 const NOSED = 4.95, POUNCE = 4.6;
 /** chest out, neck up */
 const PROUD: Feel = { raise: 0.7, puff: 0.8, ear: 0.7, flag: 0.5, crouch: -0.6 };
 
-export class DogWays<M extends One, R> { private S = new Map<string, { feel: Record<string, number>; done: string; leap: { t: number; T: number; vx: number; vz: number; up: number; w: number } | null }>();
+export class DogWays<M extends One, R> { private S = new Map<string, { feel: Record<string, number>; done: string; close: number; low: number; leap: { t: number; T: number; vx: number; vz: number; up: number; w: number } | null }>();
   constructor(private H: Party0<M, R>) { }
-  private state(d: One) { let q = this.S.get(d.id); if (!q) this.S.set(d.id, q = { feel: {}, done: '', leap: null }); return q; }
+  private state(d: One) { let q = this.S.get(d.id); if (!q) this.S.set(d.id, q = { feel: {}, done: '', close: 0, low: 0, leap: null }); return q; }
   reset() { this.S.clear(); }
 
   // ── which scenes ──
   /** the animal's scenes, with the dog's own among them */
-  among(L: string[], small: boolean): string[] { const mine: DogScene[] = this.H.dogs.some(d => d.dog === 'declan') ? ['aloof', 'tired'] : small ? ['held'] : ['nose', 'hunt'], o = L.filter(x => x !== 'nose'); return [o[0], mine[0], ...o.slice(1, 2), ...mine.slice(1), ...o.slice(2)]; }
+  among(L: string[], small: boolean): string[] { const mine: DogScene[] = this.H.dogs.some(d => d.dog === 'declan') ? ['aloof', 'tired', 'ball'] : small ? ['held'] : ['nose', 'hunt'], o = L.filter(x => x !== 'nose'); return [o[0], mine[0], ...o.slice(1, 2), ...mine.slice(1, 2), ...o.slice(2, 3), ...mine.slice(2), ...o.slice(3)]; }
   /** how often he has been tired before the nth stop */
   private before(n: number) { let k = 0; for (let i = 0; i < Math.min(n, 40); i++) if (this.turn(i) === 'pace' || this.H.scene(i) === 'tired') k++; return k; }
   /** what Declan does at a stop where the children have something else to do: he paces; and once in a long while, when nobody is looking, he lies down near them */
-  private turn(n: number): 'pace' | 'near' | null { return n < 0 || (DOG_SCENES as string[]).includes(this.H.scene(n)) ? null : n % 8 === 5 ? 'near' : 'pace'; }
+  private turn(n: number): 'pace' | 'near' | null { return n < 0 || (DOG_SCENES as string[]).includes(this.H.scene(n)) ? null : n % 8 === 6 ? 'near' : 'pace'; }
 
   // ── where a dog wants to be ──
-  way(d: M, u: number, n: number, t: number): Way<R> { return d.dog === 'declan' ? this.declan(d, u, n, t) : this.stuart(d, u, n); }
+  way(d: M, u: number, n: number, t: number): Way<R> { const a = d.dog === 'declan' ? this.declan(d, u, n, t) : this.stuart(d, u, n), q = this.state(d); if (a.doing === 'sit' || a.doing === 'lie' || a.seat) return a; return q.low > 0 ? { ...a, x: d.p.x, z: d.p.z, face: d.p.h, fast: 0.2, doing: 'stand' } : a; }   // (one who has sat or lain gets up first, and then he goes)
+  /** is he sitting or lying? Then nobody moves him: they go round */
+  down(d: One) { return !!d.dog && this.state(d).low > 0; }
+  /** how close up against somebody he is: 0 to 1. He comes to it, and away from it, gently */
+  close(d: One) { return d.dog ? this.state(d).close : 0; }
   /** where he paces at a stop: from here to there. Behind them, where they are at its head; else between them and us */
   private lane(n: number): [P2, P2] { const H = this.H, { front, zs, nose } = H.of(), sc = H.scene(n), x0 = front + 1.15; if (sc === 'tired') return [H.spot('l0', x0 - 0.2, 1.35, 0.4), H.spot('l1', x0 + 1.95, 1.35, 0.4)]; const S = H.place(0, n); if (sc === 'beside' || sc === 'howbig' || sc === 'footprint') return [H.spot('l0', S.x - 0.3, S.z + zs * 1.75, 0.4), H.spot('l1', S.x + 1.7, S.z + zs * 1.75, 0.4)]; return [H.spot('l0', Math.max(front, nose[0]) + 0.75, nose[2] - 1.15, 0.4), H.spot('l1', Math.max(front, nose[0]) + 2.7, nose[2] - 1.0, 0.4)]; }
   /** up and down; a bark at each turn. `s`: since he began */
   private paces(n: number, s: number, from: number, more: number): Way<R> { const [a, b] = this.lane(n), T = turnsOf(12, more), i = Math.max(0, T.findIndex(q => q > s) - 1), to = i % 2 ? a : b, was = i % 2 ? b : a, l = Math.hypot(to[0] - was[0], to[1] - was[1]) || 1, c = (to[0] - was[0]) / l, k = (to[1] - was[1]) / l, quick = l / (T[i + 1] - T[i] - 0.45); return { x: to[0] + c * 0.7, z: to[1] + k * 0.7, face: Math.atan2(k, c), fast: Math.min(3.1, quick * 1.12), look: null, doing: 'stand', barks: T.slice(1).map(q => q + from), feel: { ear: 0.35, raise: 0.25, gape: 0.22 } }; }
   private declan(d: M, u: number, n: number, t: number): Way<R> { const H = this.H, { T, E, K } = H, { nose, eye, front } = H.of(), sc = H.scene(n), more = this.before(n); if (u < -0.4 || u > 10.7) return this.roams(d, u, n, t);
     if (sc === 'aloof') return this.aloof(d, u, n);
+    if (sc === 'ball') return this.brings(d, u, n);
     if (sc === 'tired') return u < 0.6 ? { ...this.paces(n, 0, 0.6, more), fast: 3 } : this.paces(n, u - 0.6, 0.6, more);
     const [a] = this.lane(n);
     if (this.turn(n) === 'near' && u > 3) { const last = K ?? E, p = H.spot('near', last.p.x + 0.95, last.p.z + 0.5, 0.4), away = Math.atan2(p[1] - E.p.z, p[0] - E.p.x); return { x: p[0], z: p[1], face: away, fast: 1.3, look: u > 6.4 && u < 7 ? [E.p.x, 0.9, E.p.z] : null, side: 1, doing: u > 6.4 && u < 7.4 ? 'back' : 'lie', seat: 'lie', feel: { ear: -0.1 } }; }
@@ -91,6 +98,15 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
     if (u < HOP2) { const s = u - HOP1; return { ...here, face: s < 2.15 ? d.p.h : Math.atan2(0.55, 0.8), fast: 0.4, look: s < 1.7 ? [T.p.x, T.L * 0.8, T.p.z] : null, doing: s < 1.75 ? 'bow' : 'stand', side: 1, barks: [HOP1 + 0.75, HOP1 + 1.2, HOP1 + 2.35], leap: s < 0.2 ? { key: n + 'a', away: [A.x, A.z], far: 0.55, up: 0.17, back: 0.35, to: [A.x, A.z] } : s > 0.42 ? { key: n + 'b', away: [A.x, A.z], far: 0.38, up: 0.11, back: 0.3, to: [A.x, A.z] } : undefined, feel: s < 1.75 ? { ear: 0.3 } : { ear: -0.2, raise: 0.4 } } as Way<R>; }   // (and does not. Then he looks at something else, with great interest)
     if (u < GIVE + 0.35) { const s = u - HOP2; return { ...here, face: d.p.h, fast: 0.4, look: [T.p.x, T.L * 0.8, T.p.z], doing: s < 1.4 ? 'bow' : 'stand', side: -1, barks: [HOP2 + 0.8, HOP2 + 1.2], leap: { key: n + 'c', away: [T.p.x, T.p.z], far: 0.75, up: 0.19, back: 0, to: [T.p.x, T.p.z] }, feel: { ear: s < 1.4 ? 0.3 : 0.7 } } as Way<R>; }
     const p = H.out(T.p.x + 0.2 * Math.cos(T.p.h) - Math.cos(T.p.h) * (tip + 0.55), T.p.z - Math.sin(T.p.h) * (tip + 0.3) + 0.12, 0.3); void K; return { x: p[0], z: p[1], face: [T.p.x, T.p.z], fast: 2.2, look: [T.p.x, T.L * 0.95, T.p.z], doing: 'stand', feel: { ear: 0.7, tip: 0.5 * during(u, 9.6, 10.6) } }; }   // (they have turned away)
+  /** he finds a ball in the grass, puts it down in front of whoever reaches for things, and hops off with it when they do; and then he puts it where nobody will ever find it */
+  private brings(d: M, u: number, n: number): Way<R> { const H = this.H, { T } = H, A = this.stage(), lay = A.x + 0.5 + BALL_AT[0] * d.L, face: P2 = [T.p.x, T.p.z], look: V3 = [T.p.x, T.L * 0.85, T.p.z], here: Way<R> = { x: d.p.x, z: d.p.z, face: d.p.h, fast: 0.4, look: null, doing: 'stand' };
+    if (u < 1) return { ...here, x: lay + 0.8, z: A.z, face, fast: 3.2 };
+    if (u < 1.9) return { ...here, ball: u > 1.55 || undefined, feel: { low: u < 1.6 ? 1 : 0, ear: 0.4 } };
+    if (u < 3.1) return { ...here, x: lay, z: A.z, face, fast: 1.2, look, ball: true, feel: { raise: 0.35, ear: 0.2 } };
+    if (u < SNATCH) return { ...here, look: u > 3.7 && u < SNATCH - 0.3 ? look : null, ball: u > 3.5 ? 'down' : true, feel: u < 3.6 || u > SNATCH - 0.3 ? { low: 1, ear: 0.2 } : { ear: 0.7, raise: 0.2 } };   // (well?)
+    if (u < 6.8) return { ...here, look, doing: u < 6.5 ? 'bow' : 'stand', side: 1, ball: true, leap: { key: n + 'g', away: [A.x, A.z], far: 0.6, up: 0.17, back: 0.4, to: [A.x, A.z] }, feel: { ear: 0.3 } };
+    if (u < 8.3) { const [x, z] = H.spot('bury', A.x + 2.3, A.z + 0.3, 0.45); return { ...here, x, z, face: 0.35, fast: 2.2, ball: true, feel: { raise: 0.4, flag: 0.3 } }; }
+    return u < 10 ? { ...here, ball: u < 9 || undefined, feel: { low: 1, dig: u > 8.7 ? 1 : 0, crouch: 0.2, flag: 0.4 } } : { ...here, look, side: -1, doing: 'back', feel: { ear: 0.4 } }; }
   /** what Stuart does at a stop that is not about him: takes fright and is brave; leans on the big one; lies down against the little one; or, where the animal is very small itself, keeps his distance and shakes */
   private mood(n: number): 'brave' | 'lean' | 'curl' | 'stare' | null { const H = this.H; if (n < 0 || (DOG_SCENES as string[]).includes(H.scene(n))) return null; if (H.of().small) return 'stare'; let k = 0; for (let i = 0; i < Math.min(n, 60); i++) if (!(DOG_SCENES as string[]).includes(H.scene(i))) k++; const what = (['brave', 'lean', 'curl'] as const)[k % 3], sc = H.scene(n); return sc === 'upyougo' || what === 'curl' && !H.K || what === 'lean' && sc === 'small' ? 'brave' : what; }
   /** he is frightened: when, and by when he is out in front of them again (seconds of this stop, or of the way to it) */
@@ -108,7 +124,7 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
       const w = u < 0 ? u + ON : 0, f = w - SHY[((n % 2) + 2) % 2], out = (x: number, z: number, more: Partial<Way<R>> = {}): Way<R> => { const [a, b] = H.out(x, z, 0.25); return { x: a, z: b, face: 0, fast: 2.7, look: null, doing: 'stand', feel: { raise: 0.3, puff: 0.3 }, ...more }; }, what: V3 = [d.p.x + 1.2, 0.15, d.p.z + zs * 0.8];
       if (f > 0 && f < 0.4) return out(d.p.x, d.p.z, { look: what, leap: { key: n + 'w', far: 0.1, up: 0.15, back: 1 }, feel: { ear: -1, raise: 0.5, flag: -0.5 } });
       if (f >= 0.4 && f < 2.1) return out(E.p.x - 0.62, E.p.z + zs * 0.16, { fast: 2.9, look: f > 1.4 ? what : null, feel: { ear: f > 1.4 ? 0.4 : -1, crouch: 0.6, flag: -0.8, shiver: 0.6, raise: f > 1.4 ? 0.3 : -0.3 } });
-      if (f >= 2.1 && f < 5) return out(E.p.x + 0.85, S.z + zs * 0.52, { fast: 3, look: f > 2.9 ? what : null, feel: PROUD, barks: [w - f + 3.4 - ON, w - f + 3.8 - ON] });
+      if (f >= 2.1 && f < 5) return out(E.p.x + 0.85, S.z + zs * (K && d.p.x < K.p.x + 0.25 ? 0.95 : 0.52) /* (round the outside of the little one) */, { fast: 3, look: f > 2.9 ? what : null, feel: PROUD, barks: [w - f + 3.4 - ON, w - f + 3.8 - ON] });
       return out(S.x + 0.62, S.z + zs * 0.46, { look: (this.H.seed + w) % 5 < 1.2 ? [E.p.x, E.L * 0.9, E.p.z] : null }); }
     if (sc === 'nose') { const p: P2 = [(low ? low[0] : front) + this.nosed(d) + 0.42, low ? low[2] : 0.12]; const [x, z] = H.spot('n', p[0], p[1], 0.2); if (u >= NOSED) return this.shies(d, u - NOSED, NOSED, n + 'n', [x, z], [nose[0], 0, nose[2]], low && u < 7 ? low : eye); return { x, z, face: Math.PI, fast: 2.4, look: u > 3.9 && low ? low : eye, side: 1, doing: 'plant', barks: [1.9, 2.35, 3.2], feel: u > 4 ? { ear: -0.7 * sm(4.3, 4.9, u), reach: -0.7 * sm(4.1, 4.8, u), raise: 0.3, crouch: 0.3, shiver: 0.8 } : u > 1.4 ? { ...PROUD, paw: 0.8, shiver: 0.35 } : PROUD }; }
     if (sc === 'hunt') return this.hunts(d, u, n);
@@ -136,12 +152,16 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
   // ── what the children do about it ──
   /** in a scene of a dog's own; null in any other. (`u` 6 and 3.6 are asked for by the camera, for a dog too: from where to where he will be) */
   play(m: M, u: number, n: number): Way<R> | null { const H = this.H, sc = H.scene(n) as DogScene, { E, T, K } = H, { front, eye } = H.of(), sho = m.b.person?.sho[1] ?? 0, solo = E === T, go = (p: P2, face: number | P2, more: Partial<Way<R>> = {}): Way<R> => ({ x: p[0], z: p[1], face, doing: sc, fast: 1.7, look: eye, ...more }), at = (q: M, y = 0.86): V3 => [q.p.x, q.L * y, q.p.z];
-    if (m.dog) { const [a, b] = this.lane(n), q = sc === 'aloof' ? [this.stage().x + (u > 5 ? 2.15 : 1.4), this.stage().z + 0.4] as P2 : sc === 'tired' ? u > 5 ? a : b : sc === 'hunt' ? [this.den().x + (u > 5 ? 0.5 : -0.2), this.den().z] as P2 : a; return go(q, 0); }
+    if (m.dog) { const [a, b] = this.lane(n), q = sc === 'aloof' ? [this.stage().x + (u > 5 ? 2.15 : 1.4), this.stage().z + 0.4] as P2 : sc === 'tired' ? u > 5 ? a : b : sc === 'ball' ? [this.stage().x + (u > 5 ? 1.9 : 1.2), this.stage().z + 0.2] as P2 : sc === 'hunt' ? [this.den().x + (u > 5 ? 0.5 : -0.2), this.den().z] as P2 : a; return go(q, 0); }
     if (!DOG_SCENES.includes(sc)) return null; const D = H.dogs[0], x0 = front + 1.15, dog: V3 = [D.p.x + Math.cos(D.p.h) * D.L * 0.5, D.L * 0.55, D.p.z + Math.sin(D.p.h) * D.L * 0.5];
     if (sc === 'aloof') { const A = this.stage(), gave = u > GIVE;
       if (m === T) { const sly = u > HOP1 + 1.5 && u < HOP2 + 0.15, was = u >= HOP2 + 0.15, s = during(u, HOP1 + 1.7, HOP2 + 0.5, 0.4), p: P2 = sly ? H.out(D.p.x - Math.cos(D.p.h) * 0.62 - 0.1, D.p.z - Math.sin(D.p.h) * 0.62, 0.25) : [A.x, A.z]; return go(was ? [m.p.x, m.p.z] : p, gave ? [eye[0], eye[2]] : sly || was ? [D.p.x, D.p.z] : 0, { fast: sly ? 0.75 : 2.4, look: gave ? u > 9.4 && u < 10.2 && !solo ? at(E) : eye : dog, R: H.own('try', sly || was ? [0.42, 0.44, 0.06] : [0.4, 0.42, 0.05], [1, -0.1, 0]), ch: { kR: gave ? 0 : Math.max(during(u, 1.2, HOP1 + 1.2, 0.5), s), lie: 0.85 * during(u, 1.1, HOP1 + 1.4, 0.6), stoop: 0.3 * s, squat: 0.25 * s, laugh: 0.8 * during(u, HOP1 + 0.4, HOP1 + 1.6, 0.3) + 0.8 * during(u, HOP2 + 0.4, GIVE - 0.1, 0.3) } }); }
       if (m === E) return go(H.spot('e', A.x - 0.42, A.z - 0.42, 0.2), [A.x + 1.2, A.z], { hold: !!K && u < 5, look: u > 2 && u < 3.4 || u > 8.6 && u < 9.8 ? at(T) : gave ? eye : dog, ch: { laugh: during(u, HOP1 + 0.5, HOP1 + 1.8) } });   // (she knows better: her hand hangs)
       return go(H.spot('k', A.x - 0.22, A.z + 0.42, 0.18), gave ? [eye[0], eye[2]] : [A.x + 1.4, A.z + 0.2], { fast: 1.4, look: gave ? eye : dog, R: H.own('whole', [0.36, sho + 0.03, 0.08], [1, 0.1, 0]), ch: { kR: during(u, 4.6, GIVE + 0.1, 0.4), wide: 0.6, cant: 0.12 * during(u, 5, 7.6), laugh: during(u, HOP2 + 0.3, GIVE) } }); }
+    if (sc === 'ball') { const A = this.stage(), joy = during(u, SNATCH + 0.4, SNATCH + 2);
+      if (m === T) { const k = during(u, 3.7, SNATCH + 0.7, 0.6); return go([A.x, A.z], 0, { fast: 2.4, look: u > 7.4 && u < 8.2 && !solo ? at(E) : u > 3.4 && u < SNATCH + 0.2 ? [A.x + 0.5, 0.05, A.z] : dog, R: H.own('ball', [0.3, 0.12, 0.05], [1, -0.4, 0]), ch: { kR: during(u, 3.9, SNATCH + 0.6, 0.6), squat: 0.8 * k, stoop: 0.3 * k, laugh: 0.9 * joy } }); }
+      if (m === E) return go(H.spot('e', A.x - 0.42, A.z - 0.42, 0.2), [A.x + 1.2, A.z], { hold: !!K && u < 5, look: u > 2 && u < 3.2 || u > SNATCH + 0.6 && u < SNATCH + 1.4 || u > 8.8 && u < 9.8 ? at(T) : dog, ch: { laugh: 0.8 * joy } });
+      return go(H.spot('k', A.x - 0.22, A.z + 0.42, 0.18), [A.x + 1.4, A.z + 0.2], { fast: 1.4, look: u > 7 && u < 7.8 ? at(T, 0.7) : dog, ch: { wide: 0.6, squat: 0.35 * during(u, 3.8, SNATCH + 0.4, 0.6), cant: 0.1 * during(u, 8.4, 10), laugh: joy } }); }
     if (sc === 'tired') { const S = 1.2; // (they watch him go up and down. It is the little one who gets tired)
       if (m === E) return go(H.spot('e', x0 + (solo ? 0.7 : 1.05), 0.05, 0.2), Math.PI / 2, { look: K && u > 6.8 && u < 7.8 ? at(K, 0.6) : !solo && u > 9 ? at(T) : dog, hold: false, ch: { stoop: 0.04 } });
       if (m === T) return go(H.spot('t', x0 + 0.35, 0.12, 0.2), Math.PI / 2, { look: u > 7.9 && u < 8.7 && K ? at(K, 0.6) : dog, R: H.knees(m, 1), L: H.knees(m, -1), ch: { sit: sm(S, S + 0.45, u) * (1 - sm(9.4, 10.1, u)), squat: 0.7 * during(u, S - 0.45, S + 0.3, 0.4, 0.3) + 0.8 * during(u, 9.2, 10.3, 0.4), kR: during(u, S + 0.6, 9.2, 0.5), kL: during(u, S + 0.7, 9.2, 0.5), stoop: 0.18 * during(u, 3, 9, 0.8) } });
@@ -164,7 +184,7 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
   // ── his body ──
   /** one step of the clock: what he feels comes and goes; and if he is in the air he is carried on: true */
   step(d: Dog & M, a: Way<R>, dt: number, va: number, walked: number, u: number): boolean { const S = this.state(d), F = S.feel, to = a.feel || {}, H = this.H; for (const k of new Set([...Object.keys(F), ...Object.keys(to)])) F[k] = (F[k] ?? 0) + ((to[k as Move] ?? 0) - (F[k] ?? 0)) * (1 - Math.exp(-dt / (k === 'ear' ? 0.06 : k === 'lid' ? 0.35 : 0.13)));
-    void u; const q = a.leap; if (q && S.done !== q.key && !S.leap) { S.done = q.key; const T = 2 * Math.sqrt(2 * q.up / 9.8), h = d.p.h; let best = -1e9, at: P2 = [0, 0];
+    void u; S.close += ((a.snug ? 1 : 0) - S.close) * (1 - Math.exp(-dt / 0.3)); S.low = a.doing === 'sit' || a.doing === 'lie' || a.seat ? S.low || d.v < 0.1 && d.far < 0.3 ? 0.5 : 0 : Math.max(0, S.low - dt); const q = a.leap; if (q && S.done !== q.key && !S.leap) { S.done = q.key; const T = 2 * Math.sqrt(2 * q.up / 9.8), h = d.p.h; let best = -1e9, at: P2 = [0, 0];
       // (to whichever side takes him further from the hand, and is clear)
       for (const s of q.on ? [0] : [1, -1]) for (const k of [1, 0.6, 0.25]) { const c = q.on ? h : h + s * mix(Math.PI / 2, Math.PI, q.back ?? 0), x = d.p.x + Math.cos(c) * q.far * k, z = d.p.z + Math.sin(c) * q.far * k, ok = H.clear(x, z) > 0.3 && H.clear(x + Math.cos(h) * d.L * 0.5, z + Math.sin(h) * d.L * 0.5) > 0.12, free = Math.min(...[H.E, H.T, ...(H.K ? [H.K] : [])].map(o => dist(o.p, x, z))), v = (ok ? 0 : -5) + (free < 0.55 ? -2 : 0) + k + (q.away ? Math.hypot(x - q.away[0], z - q.away[1]) : 0) + 0.4 * z /* (towards us, if it is all one) */; if (v > best) { best = v; at = [x - d.p.x, z - d.p.z]; } }
       S.leap = { t: 0, T, vx: at[0] / T, vz: at[1] / T, up: q.up, w: q.to ? cl(wrap(Math.atan2(q.to[1] - d.p.z - at[1], q.to[0] - d.p.x - at[0]) - h) / T, -4, 4) : 0 }; }
@@ -180,6 +200,7 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
   over(d: One & M, a: Way<R>, t: number, u: number, q: Partial<Now>): Partial<Now> { const F = this.state(d).feel, id = d.dog!, still = this.H.still, moves: Pose = { ...q.moves }, o: Partial<Now> = { ...q, moves }, add = (k: Move, v: number) => { if (v) moves[k] = cl((moves[k] ?? 0) + v, -1, 1); }; for (const k of Object.keys(F)) if (k !== 'low' && k !== 'shiver' && k !== 'dig' && k !== 'gape' && k !== 'lid') add(k as Move, F[k]); if (F.gape) o.gape = Math.max(o.gape ?? 0, F.gape); if (F.lid) o.lid = Math.max(o.lid ?? 0, F.lid); if (F.low > 0.02) o.bow = Math.max(o.bow ?? 0, F.low);
     const tr = still ? 0 : F.shiver ?? 0; if (tr > 0.02) { add('tip', 0.05 * tr * Math.sin(t * TAU * 8.1)); add('ear', 0.12 * tr * Math.sin(t * TAU * 6.7)); add('paw', 0.07 * tr * Math.sin(t * TAU * 7.3) * Math.sign(moves.paw || 1)); add('tail', 0.1 * tr * Math.sin(t * TAU * 9)); }
     if ((F.dig ?? 0) > 0.05) { const f = [0, 1, 2, 3].map(i => q.lift?.[i] ?? 0); for (const i of [2, 3]) f[i] += 0.075 * F.dig * Math.max(0, Math.sin(still ? 1.2 : t * TAU * 3.6 + (i - 2) * Math.PI)); o.lift = f; }
+    if (a.ball) { o.ball = a.ball === true || BALL_AT; if (a.ball === true) o.gape = 0.42; }
     const s = this.barking(a, u); if (s >= 0) { if (still) { o.gape = Math.max(o.gape ?? 0, 0.8); add('raise', 0.5); add('ear', -0.3); } else return doDog(id, 'bark' as DogDoing, s / 0.9, t, o); } return o; }
 
   // ── the words ──
@@ -188,6 +209,7 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
     if (D === 'declan') { const more = this.before(n), tired = (i: number) => TIRED[Math.min(TIRED.length - 1, i)], way = ((n % 3) + 3) % 3;
       if (w >= 0) return way === 0 ? w > 7 && w < 9 ? 'Declan is barking at a leaf.' : w > 9.6 ? 'Declan is barking at nothing at all.' : null : way === 1 ? w > 3.4 && w < 5.6 ? 'Declan is right behind them. Nobody is trying to pet him.' : w >= 5.6 && w < 7.6 ? 'Somebody was trying to pet him.' : null : w > 2 && w < 6 ? tired(Math.max(1, more)) : null;
       if (sc === 'aloof') return u < 0.6 || u > 10.6 ? null : u < 2.2 ? Cap(m) + ' holds out a hand to Declan.' : u < HOP1 ? 'He is thinking about it.' : u < HOP2 ? 'Declan will not be petted.' : u < GIVE + 0.6 ? 'He would like you to keep trying.' : 'Now that they have stopped, he is right behind them.';
+      if (sc === 'ball') return u < 0.6 || u > 10.6 ? null : u < 1.9 ? 'Declan has found a ball.' : u < 3.5 ? 'He is bringing it to ' + m + '.' : u < SNATCH + 0.1 ? 'He has put it down. It is for ' + m + '.' : u < 7 ? 'It is not for ' + m + '.' : u < 8.7 ? 'He would like it thrown. He would also like to keep it.' : 'Now it is quite safe.';
       if (sc === 'tired') return u < 0.6 || u > 10.6 ? null : tired(u < 3.2 ? Math.min(more, 1) : u < 5.8 ? 2 : u < 8.4 ? 4 : 5);
       if (this.turn(n) === 'near') return u > 5.4 && u < 9.8 ? 'Declan happens to be lying quite near them.' : null;
       return u > 8 && u < 10.6 ? tired(more) : null; }
