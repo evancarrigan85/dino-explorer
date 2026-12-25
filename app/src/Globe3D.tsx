@@ -1612,7 +1612,7 @@ export function Globe3D() {
     };
     // (the app's one clock turns the globe, engine/pace.ts: while a hand, a glide or a turn moves it, it has the device to itself and the small pictures beside it hold still; when nothing moves, no frame runs)
     const going = () => held || !!turn || !!fade || controls.gliding;
-    const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
+    const offPace = runPace({ part: 'main', own: true, paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
     // (the browser took the graphics chip away and has given it back, as a phone does to a page in the background: three.js has made itself ready again, and all that was painted is painted afresh)
     renderer.domElement.addEventListener('webglcontextrestored', () => { if (!live) return; FLAGS.length = 0; due = null; SH.y = -1; drawnPR = 0; for (const q of RISE) q.key = ''; kick(600); });
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); wakePace(); };

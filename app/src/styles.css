@@ -1428,6 +1428,8 @@ ul.lf-meals.in { margin: 2px 0 0 32px; }
 @media (min-width: 761px) { .fam-like { font-size: 24px; } .fam-nature { padding-bottom: 20px; } }
 @media (min-width: 1000px) { .fam-nature { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; } .fam-story:last-child { grid-column: 1 / -1; } .fam-job { padding-top: 6px; } }
 .lf-card .fam-home { margin: 0 0 10px; } .lf-card .fam-home small { color: #1d1712; opacity: 0.8; }
+/* (on a phone the two ways on stand side by side: one above the other they pushed when it lived off the first screen) */
+@media (max-width: 760px) { .lf-card .dio-fam:has(+ .fam-home) { display: inline-flex; box-sizing: border-box; width: calc(62% - 8px); height: 66px; margin-right: 8px; vertical-align: top; } .lf-card .dio-fam:has(+ .fam-home) b { padding: 0 5px; font-size: 13px; line-height: 1.2; } .lf-card .dio-fam + .fam-home { display: inline-flex; box-sizing: border-box; width: 38%; min-height: 66px; margin-bottom: 8px; padding: 3px 6px; font-size: 13px; vertical-align: top; } }
 .fam-say h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* how fast the clock runs (Speed.tsx) */
 .speed { position: relative; display: inline-flex; order: -1; } .speed-pop { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 6; width: 232px; box-sizing: border-box; padding: 10px 12px 6px; border-radius: 14px; background: rgba(20, 17, 13, 0.95); border: 1px solid rgba(243, 215, 156, 0.4); color: #f3ead8; font: 500 13px/1.2 system-ui, sans-serif; text-shadow: none; }
