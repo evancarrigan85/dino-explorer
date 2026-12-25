@@ -9,7 +9,7 @@ import { sheetOf } from './Creature';
 import { loadPacks, packsIn } from '../textures/packs';
 import { askFor, hash, leads, moverFor, solidOf } from './crowd';
 import { run, wake } from '../engine/pace';
-import { afresh, eased, grain, weary } from '../engine/ease';
+import { afresh, eased, grain, lean, weary } from '../engine/ease';
 import { Friend } from './friend';
 import { BODIES } from './body/plans';
 import { swimOf } from './body/swim';
@@ -38,7 +38,7 @@ export function Stroll({ id, scene, label, className, cm, fail }: { id: string; 
     const broken = () => { if (!G.broken) return false; fail(); return true; };
     // (the stage's own canvas lies over this one, so that nothing is copied from one to the other in a frame. This one keeps the names, the marks and the sky behind; the picture is copied into it only when somebody reads it: `held`)
     const ready = leads(), at = () => { const k = still ? Math.min(2, dpr) : grain(dpr); return [Math.round(w * k), Math.round(h * k)]; }, held = () => { if (!shown || !w) return; const [W, H] = at(); G.draw({ ...shown, now: still }, W, H); if (G.painted) g.drawImage(G.cv, 0, 0, W, H, 0, 0, c.width, c.height); };
-    const paint = (now: number) => { if (!w || broken()) return; const S = both(now), [W, H] = at(), slow = !still && weary(); if (!S) { G.has(scene); G.ready(false, scene, slow); return; } let all = G.draw(S, W, H, slow); if (!G.painted) return;
+    const paint = (now: number) => { if (!w || broken()) return; const S = both(now), [W, H] = at(), slow = !still && weary(); if (!S) { G.has(scene); G.ready(false, scene, slow); return; } let all = G.draw(S, W, H, slow, !still && lean()); if (!G.painted) return;
       if (still) { if (!all || !G.settled) return; all = G.draw({ ...S, now: true }, W, H); }   /* (one that holds still is shown when all of it is there, and painted once, exactly) */ G.seen(); if (!shown) c.dataset.still = 'false'; shown = S; if (!still) eased(now, 1000 / FPS); if (wanted || still) { wanted = false; g.drawImage(G.cv, 0, 0, W, H, 0, 0, c.width, c.height); }
       if (all) { done = true; ready(); c.dataset.solid = 'true'; c.dataset.drawn = 'true'; c.dataset.stage = 'true'; c.dataset.shown = S.t.toFixed(2); const B = S.who[1], y = B.y ?? G.at(scene, B.x, B.z), a = onPage(S.eye, W / H, [B.x, y, B.z]), z = onPage(S.eye, W / H, [B.x, y + L, B.z]); c.dataset.kid = a && z ? [a[0], z[1], a[1]].map(v => v.toFixed(3)).join(' ') : ''; } };
     // for the checks and for films: go to `t` seconds of the visit, living the four before it; and how the two of them stand there, unpainted (how far the hand is from the skin it goes to, metres)

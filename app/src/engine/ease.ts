@@ -8,6 +8,8 @@ try { const q = sessionStorage.getItem(KEY); if (q != null) at = top = Math.max(
 export const grain = (dpr: number) => Math.min(dpr, STEPS[at], 1.5 * Math.max(0.5, sharp()));
 /** is it so slow that the land should leave out what is hardly seen? */
 export const weary = () => at < 1;
+/** should the ground be laid out in larger pieces, and the bodies built no finer than so small a picture can show? One step longer than `weary`, so that a climb does not bring everything back in the same moment */
+export const lean = () => at < 2;
 /** a picture was painted at `now`, and `want` milliseconds is what lies between two of them when all is well */
 export function eased(now: number, want: number) { const gap = now - last; last = now; if (gap > 5000 || gap <= 0) { good = bad = seen = 0; return; }   /* (the page was away) */ if (++seen < 4) return;   /* (the first few carry the making of things) */
   // (below one pixel to a point a picture begins to look poor: that far it goes only where the time between two of them can be felt)
