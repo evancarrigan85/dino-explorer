@@ -198,7 +198,7 @@ const airGone = () => { for (const k in AIR) { AIR[k].cv.remove(); AIR[k].cv.wid
 type Box = [number, number, number, number]; interface Thing { id: string; r: Box; ref: unknown; sig: string; d: () => void }
 let last: { cv: HTMLCanvasElement; L: Lay; v: View; W: number; H: number; had: Map<string, Thing> } | null = null; const meets = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], area = (a: Box) => (a[2] - a[0]) * (a[3] - a[1]);
 /** for the checks: how much of the canvas the last picture painted, and in how many places */
-export const PATCH = { share: 1, places: 0, /** the next picture is painted whole */ whole: () => { last = null; } };
+export const PATCH = { share: 1, places: 0, /** the last picture once more, all of it: the same things at the same moment */ again: () => { const o = last; if (o) patch(o.cv, o.cv.getContext('2d')!, o.L, o.v, [...o.had.values()], true); } };
 function patch(cv: HTMLCanvasElement, c: CanvasRenderingContext2D, L: Lay, v: View, T: Thing[], all: boolean) { const W = cv.width, H = cv.height, k = v.dpr, o = last, had = new Map(T.map(q => [q.id, q])), keep = !all && o && o.cv === cv && o.L === L && o.W === W && o.H === H && o.v.ppm === v.ppm && o.v.cx === v.cx && o.v.cy === v.cy && o.v.dpr === v.dpr; last = { cv, L, v, W, H, had }; let D: Box[] = [];
   const add = (r: Box) => { const b: Box = [Math.max(0, Math.floor(r[0] * k)), Math.max(0, Math.floor(r[1] * k)), Math.min(W, Math.ceil(r[2] * k)), Math.min(H, Math.ceil(r[3] * k))]; if (b[2] > b[0] && b[3] > b[1]) D.push(b); };
   if (keep) { for (const q of T) { const w = o.had.get(q.id); if (w && w.ref === q.ref && w.sig === q.sig) continue; add(q.r); if (w) add(w.r); } for (const [id, w] of o.had) if (!had.has(id)) add(w.r);
