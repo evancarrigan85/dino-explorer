@@ -1,0 +1,1 @@
+var e=`beforeus.height`;function t(){try{let e=+(localStorage.getItem(`beforeus.height`)||0);if(e>=50&&e<=230)return{cm:e,set:!0}}catch{}return{cm:140,set:!1}}var n=e=>e>=1?+e.toFixed(2)+` m`:e>=.01?+(e*100).toFixed(1)+` cm`:+(e*1e3).toFixed(2)+` mm`;export{t as n,n as r,e as t};

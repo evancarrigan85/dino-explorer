@@ -1,0 +1,1 @@
+var e=e=>{let t=e.split(`,`)[0].trim();return t===t.toUpperCase()&&t!==t.toLowerCase()?t.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(e,t,n)=>t+n.toUpperCase()):t},t=(t,n,r)=>e(t)+(n===2&&r?` & `+e(r):n>1?` et al.`:``),n=e=>t(e[0]||``,e.length,e[1]);export{t as n,n as t};
