@@ -20,7 +20,6 @@ Also there, 23 Dec: the family pages, cards and doors show the solid bodies (Eva
 Evan’s words that steer all of this: “More land variation and build out scenes like this for other sites through the time periods and locations”; the land “needs to be its own character”; “It can’t be like a cardboard cutout floating around”; animals “have to be based in science”; “2 clicks away from the start, to get to the whole family”; “still have that charm, but more accuracy”.
 
 ## Waiting on Evan
-- The Kem Kem card's opening words: three sentences' worth (as built), or a shorter opening that shows more Earth. Both rounds of judges found it long.
 
 ## Known, not fixed
 - Swimmers and fliers in the round, 23 Dec: a fresh judge preferred them to the flat ones in five pairs of five, and still did not pass any. Its list, worst first: the Kansas mosasaur needs an eye, a jaw line and a lit back at phone size; Pteranodon’s head reads as a spike; large animals pass under the zoom buttons and the caption.
