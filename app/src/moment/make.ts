@@ -1,5 +1,5 @@
-// The page's side of the globe's moments: it asks for one and gets it made, in a worker of its own (worker.ts), or, where a browser has no worker with a canvas, here, a few milliseconds at a time.
-import { makeJob, PARTS, PIECE, type Made, type Region } from './build';
+// The page's side of the globe's moments: it asks for one and gets it made, in a worker of its own (worker.ts), or, where a browser has no worker with a canvas, here, a few milliseconds at a time (and only then does the page fetch the making itself, build.ts).
+import type { Made, Region } from './build';
 import type { Curve } from './temp';
 import type { Answer, Order, Seas } from './worker';
 export interface Moment { made: Made; ms: number; piece: number }   // (ms: what making it took; piece: the longest the page was kept waiting for it)
@@ -19,7 +19,7 @@ export class Maker { private w: Worker | null = null; private n = 0; private ask
   /** a moment being made at more than the small size is not wanted any more: it comes back as null */
   drop() { this.left++; for (const [id, q] of this.asked) if (q.mw > SMALL) { this.asked.delete(id); this.tell({ k: 'drop', id }); q.done(null); } }
   make(t: number, mw: number, regions: Region[] | null): Promise<Moment | null> { if (!this.w) return this.here(t, mw, regions); const id = ++this.n; return new Promise(done => { this.asked.set(id, { t, mw, regions, done }); this.tell({ k: 'make', id, t, mw, regions }); }); }
-  private async here(t: number, mw: number, regions: Region[] | null): Promise<Moment | null> { const left = this.left, W = await this.engine(), mc = new MessageChannel(), turn = () => new Promise<void>(r => { mc.port1.onmessage = () => r(); mc.port2.postMessage(0); }), rest = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+  private async here(t: number, mw: number, regions: Region[] | null): Promise<Moment | null> { const left = this.left, { makeJob, PARTS, PIECE } = await import('./build'), W = await this.engine(), mc = new MessageChannel(), turn = () => new Promise<void>(r => { mc.port1.onmessage = () => r(); mc.port2.postMessage(0); }), rest = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
     try { for (;;) { const job = makeJob(W, t, mw, regions, this.temp); let ms = 0, piece = 0; for (;;) { if (this.gone) return new Promise(() => {}); if (mw > SMALL && left !== this.left) return null; const a = performance.now(); let r = job.next(); while (!r.done && r.value !== 'wait' && performance.now() - a < 8) r = job.next(); const d = performance.now() - a; ms += d; piece = Math.max(piece, d);
           if (!r.done) { await (r.value === 'wait' ? rest(16) : turn()); continue; } if (!r.value) { await rest(120); break; }
           this.parts = { ...PARTS }; this.piece = { ...PIECE }; if (r.value.finds === undefined) this.look(W, t); return { made: r.value, ms, piece }; } } } finally { mc.port1.close(); } }

@@ -3,6 +3,7 @@
 // finger on it never wait for it, and hands back plain numbers. Where a browser has no such worker the page runs the very same code a few milliseconds at a time (make.ts).
 import { toHalfFloat } from 'three/src/extras/DataUtils.js';
 import { tempOf, type Curve } from './temp';
+import { GW, GH, WL_MAX, REACH_A, HIGH, treeline } from './ground';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Engine = any;
@@ -29,7 +30,6 @@ const TONE = (hex: string) => { hex = TONE_OWN[hex] || hex; const c = [0, 2, 4].
 const WATER = { river: '#1d4b66', lake: '#1b4862', marsh: '#36573f', salt: '#e9e4d6' };
 export interface PastLake { id: string; name: string; level: number | string; lon: number; lat: number }
 export interface WaterCount { rivers: number; shelf: number; lakes: number; marsh: number; salt: number; past: number }
-export const GW = 720, GH = 360;
 const POLE_COS = Float64Array.from({ length: GW }, (_, x) => Math.cos(((x + 0.5) / 2 - 180) * Math.PI / 180)), POLE_SIN = Float64Array.from({ length: GW }, (_, x) => Math.sin(((x + 0.5) / 2 - 180) * Math.PI / 180));
 /** a picture for the graphics chip: its colours as plain bytes, rows from the south up, as the chip counts them (a canvas had to be read back and turned over by the page, tens of milliseconds each) */
 export interface Pic { w: number; h: number; d: Uint8Array }
@@ -191,10 +191,6 @@ export interface Made { cellAt: Int32Array; E: Float32Array; U: Uint8Array; P: F
 // shrunk by the cosine of the latitude (an exact distance transform: each row's nearest land, then the nearest of those up and down each
 // column, Meijster et al. 2000), and kept in its green channel as √(d / WL_MAX), finest near the shore. Land counts where the Ice Age's lower
 // sea left the shelf dry too (the heights, hd), so the lines start from the coast as drawn.
-export const WL_MAX = 480;
-// how much of the coast canvas's alpha the land the sea covered at times takes away (the alpha left, 1 − REACH_A, is high enough that the
-// canvas's red, green and blue come back from the texture to within a step of what they were)
-export const REACH_A = 0.25;
 // (how high above the sea of the moment the Ice Age's dry sea floor counts as land for the waterlines: where landOf's own land, max(mask,
 // smoothstep(0.6, 0.9, smoothstep(-35, 35, e))), crosses one half)
 const DRY_M = 12;
@@ -278,20 +274,7 @@ function* buildDeep(W: Engine, t: number, mw: number): Generator<void | 'wait', 
     finds: null, slice: 0, arrows: [], fastest: 0, pp: new Uint8Array(4), plates: 0, caps: [d.caps.s, d.caps.n, d.caps.ss, d.caps.sn], hp, cp: cd, land, ice: null, cover: null,
     centre, t, sl: 0, deep: { mask, mapped: d.mapped }, water: null, lakes: [], wn: null, wlKm: 40030 / (mw >= 4096 ? 2048 : 1024) };
 }
-// trees stop with height (painted, said so): where the growing season averages about 6–7 °C (Körner & Paulsen 2004), today about
-// 4,000 m from the equator to 25°, falling to the sea at about 70°. On a warmer Earth the line is higher, on a colder one lower: about 160 m
-// for each degree of the world's average near the equator, and more towards the poles, which warm and cool more than the average (polar
-// amplification, Holland & Bitz 2003; taken here as 2.5 times at the poles). So in the warm ages the forests reach the poles at sea level,
-// as fossil forests found there show (Spicer & Chapman 1990; the Late Jurassic, Rees et al. 2004), and only high ground near them is bare;
-// in the cold ages the line comes down to the sea far from the poles. Above it the sketch's forest or grass gives way to alpine meadow
-// over 300 m, and to bare rock from 900 m higher
-const POLAR = 2.5;
-export const treeline = (lat: number, dT: number) => { const a = Math.abs(lat), s = Math.min(1, Math.max(0, (a - 25) / 65));
-  return Math.max(0, 4000 * Math.min(1, (70 - a) / 45) + 160 * dT * (1 + (POLAR - 1) * s)); };
 const sstep = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-const HIGH: Record<string, number> = { rainforest: 1, swamp: 1, forest: 1, boreal: 1, grassland: 1, scrub: 1, moss: 1, tundra: 0.6, desert: 0.35, bare: 0.5 };
-// (the same in words, for the place card: the class a cell is mostly drawn as once its height is counted)
-export const drawnClass = (cls: string, e: number, tl: number) => { const k = HIGH[cls] || 0; return k >= 0.5 && e > tl + 1300 ? 'rock' : k >= 0.5 && e > tl + 75 ? 'alpine' : cls; };
 function highGround(col: [number, number, number], cls: string, e: number, tl: number): [number, number, number] {
   const k = HIGH[cls]; if (!k || e < tl - 150) return col;
   const u = sstep(tl - 150, tl + 300, e) * k, r = sstep(tl + 900, tl + 1700, e) * k, A = LOOK.alpine, R = LOOK.rock;
