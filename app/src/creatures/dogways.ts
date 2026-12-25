@@ -100,6 +100,8 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
     return out(S.x + 0.35 + 1.6 * Math.sin(a), S.z + zs * (1.3 + 0.55 * Math.cos(a)), { barks: way === 0 ? [2.2 - ON, 4.0 - ON, 9.7 - ON] : [1.1 - ON], look: w > 3.6 && w < 4.6 ? eye : null, feel: { ear: 0.2 } }); }
   /** where the one who tries stands, and which way he holds his hand out: across the picture */
   private stage(): { x: number; z: number } { const { front } = this.H.of(), [x, z] = this.H.spot('try', front + 1.15, 0.3, 0.25); return { x, z }; }
+  /** nearer, while the hand is held out and he makes up his mind */
+  lean(u: number, n: number): { k: number; x: number; y: number; z: number; wide: number; high: number; th: number } | null { if (this.H.scene(n) !== 'aloof') return null; const A = this.stage(); const after = sm(HOP1, HOP1 + 0.9, u); return { k: during(u, 1.2, 6.6, 1.4, 1.2), x: A.x + mix(0.36, 0.5, after), y: mix(0.7, 0.72, after), z: A.z, wide: 2.8, high: mix(1.55, 1.75, after), th: mix(0.5, 0.24, sm(HOP1 - 0.4, HOP1 + 1.4, u)) }; }   // (from a little further round, so that they look our way, and the animal is there behind them; and back again after him, as he hops)
   /** the front of him, from his hips */
   nosed(d: One) { return (d.b.spine[d.b.spine.length - 1][0] + 0.075) * d.L; }
   private aloof(d: M, u: number, n: number): Way<R> { const H = this.H, { T, K } = H, A = this.stage(), hand = T.L * 0.47, tip = this.nosed(d), wait = A.x + hand + tip + 0.75, near = A.x + hand + tip + 0.08, look: V3 = [T.p.x + hand * 0.9, T.L * 0.5, T.p.z], face: P2 = [T.p.x, T.p.z], here: Partial<Way<R>> = { x: d.p.x, z: d.p.z };

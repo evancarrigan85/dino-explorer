@@ -74,5 +74,11 @@ A layer over every other scene and three scenes of their own, all in `shadow.ts`
 - **A dog has no part in a game of theirs**, and is himself beside it: Stuart sits at the edge and sees to it that they play properly, Declan goes up and down outside it, just tired.
 - **For people who ask for less motion** each is one picture that says the same: eyes up and the mouth already smiling; two arms round the middle one; a hand on his head.
 
+- **In the copying, too, she is in it at the end**, on the visits where the fun gets to her and he has rolled his eyes: she watches with folded arms, and then does it as well (`joins`).
+
+## Where we see them from
+`outing.ts`. The camera goes with them as one more friend would. On the first way, and on every other one, we see all of the animal and its country. On the ways between it walks along with them (`beside`): just ahead, at their own height, looking back, so near that they fill half the picture and we see who is who. At a stop it comes close to those who meet; and nearer still for the few seconds that tell it (`lean`): the roll of the eyes, and the hand held out to Declan. `party.mjs` holds it to that: their heads in the picture, their faces towards us, no jerk. For less motion it stays where it was.
+A film of it: `node app/scripts/party.mjs --clip` (party-film.mjs says how).
+
 ## Who owns what
 `walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/child.ts` their bodies and clothes, `body/hair.ts` their hair, lock by lock, and their hats, `body/prints.ts` the dinosaurs on a jacket, `body/paint.ts` (`face1`, `child`) their faces and clothes, `body/soft.ts` their hair as it swings · `kin/dogs.ts` the dogs, `body/dogcoat.ts` their heads, ears and long hair, `dogs.ts` what they do, `dogways.ts` why, `barks.ts` how it sounds · `party.ts` who stands where and does what · `shadow.ts` how the three are with each other · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser.
