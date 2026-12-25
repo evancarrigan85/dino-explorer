@@ -68,7 +68,9 @@ const PROBE = ({ pts, t }) => {
 const NAMES = () => [...document.querySelectorAll('.g3-mk.land, .g3-mk.ocean, .g3-mk.super')].filter(e => e.style.visibility === 'visible' && +(e.style.opacity || 1) >= 0.9)
   .map(e => { const b = e.getBoundingClientRect(); return { text: e.textContent, sea: !e.classList.contains('land'), x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 }; });
 
-async function clean(p, file) { const st = await p.addStyleTag({ content: HIDE }); await p.waitForTimeout(150); await p.screenshot({ path: file }); await st.evaluate(e => e.remove()); }
+// (the globe shows a change lighter first and sharp a moment later, 24 Dec 2026: the picture is taken when the sharp one has stood for a third of a second)
+const sharp = async p => { for (let i = 0, n = 0; i < 400 && n < 3; i++) { n = await p.evaluate(() => { const g = window.__globe3d; return !g.sharp || g.sharp(); }) ? n + 1 : 0; await p.waitForTimeout(120); } };
+async function clean(p, file) { const st = await p.addStyleTag({ content: HIDE }); await p.waitForTimeout(150); await sharp(p); await p.screenshot({ path: file }); await st.evaluate(e => e.remove()); }
 async function layer(p, word, on) {
   await p.locator('.g3-laybtn').click(); const b = p.locator(`#g3-layers button[aria-label="${word}"]`);
   // (a lesser switch waits under “More layers”: open them first)
