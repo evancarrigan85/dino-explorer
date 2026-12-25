@@ -20,7 +20,7 @@ import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, snagOf, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
 import { canPaint } from '../creatures/body/paint';
 import { landUnder, litGround } from './terrain';
-import { mood, gust, lightNow, onGround, overAll, misty, hazeGone, seaLight, type Mood } from './weather';
+import { mood, gust, lightNow, onGround, overAll, misty, cloudSoon, hazeGone, seaLight, type Mood } from './weather';
 import { beat, busy } from './room';
 import { solids, inTheRound, solidShadeOf, type Lying } from './bodies';
 import { figure, shadow, spot, planOf, cutOf, posed, hurry, boxOf, stands, UP, ACCENT, type Fig } from './figures';
@@ -161,7 +161,7 @@ function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees
 // In a moving picture everything that does not change is drawn once and kept as a small picture: a tree, a boulder, a body that has lain where it is, and the logs, prints and nests on the
 // ground as one layer. Pinched closer or farther, the picture that is there is stretched; it is made again at its new size once the hand rests, a few in each frame.
 interface Pic { n: number; cv: HTMLCanvasElement; ppm: number; dpr: number; x: number; y: number; w: number; h: number; use: number }
-const PICS = new Map<string, Pic>(); let picsOf: Lay | null = null, picPx = 0, picLeft = 0, picPpm = 0, picAt = 0, rested = true, picLack = false, frameNo = 0, picNo = 0, picRush = true, picBorn = 0, picFor: Lay | null = null; onPacks(() => { picsOf = null; });
+const PICS = new Map<string, Pic>(); let picsOf: Lay | null = null, picPx = 0, picLeft = 0, picPpm = 0, picAt = 0, rested = true, picLack = false, frameNo = 0, picNo = 0, picRush = true, picBorn = 0, picFor: Lay | null = null, landed: Lay | null = null; onPacks(() => { picsOf = null; });
 const MOST = 1.6e6, ALLOW = 26e6;   // (no one picture larger than this many pixels, nor all of them together: a phone closes a page that keeps too much)
 const lose = (k: string) => { const q = PICS.get(k); if (q) { picPx -= q.cv.width * q.cv.height; q.cv.width = 0; PICS.delete(k); } };
 /** let go of every kept picture */
@@ -230,7 +230,7 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
   const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   const M = mood(L, t), under = live ? landUnder(live.land, L, v, M, t) : 'none', land = live ? null : litGround(L, v, M, t), lit = under !== 'none' || !!land; groundRan.lit = lit; let done = under === 'none' || under === 'whole'; const cr = Math.cos(v.rot), sr = Math.sin(v.rot);
   const T: Thing[] | null = live && lit ? [] : null, put = (id: string, r: Box, ref: unknown, sig: string, d: () => void) => { if (T) { if (r[0] < v.w && r[1] < v.h && r[2] > 0 && r[3] > 0) T.push({ id, r, ref, sig, d }); } else d(); };
-  if (live) { beat(performance.now()); if (!T) { c.clearRect(0, 0, v.w, v.h); last = null; } picsFor(L, v); lightOver(live.light, v, M, lit); if (under === 'wait') { picLack = true; if (frameNo % 6 === 1) solids(figsOf(), t, v.rot, v, false); return false; } } else last = null;   // (while the land is on its way the animals are asked for)
+  if (live) { beat(performance.now()); if (!T) { c.clearRect(0, 0, v.w, v.h); last = null; } picsFor(L, v); lightOver(live.light, v, M, lit); if (under === 'wait') { picLack = true; if (frameNo % 6 === 1) solids(figsOf(), t, v.rot, v, false); else { const w = W.find(q => q.minds); if (w) pose(w, t); if (frameNo > 1) cloudSoon(); } return false; } if (T && landed !== L) { landed = L; picLack = true; c.clearRect(0, 0, v.w, v.h); last = null; return false; } } else last = null;   // (while the land is on its way the animals are asked for; and what they do, and the shape of the mist, is worked out a little in each frame, not all in the first picture. The land itself then stands a frame before what is on it: the trees and the bodies come one after another in any case)
   if (lit) { if (land) c.drawImage(land, 0, 0, v.w, v.h); }   // the lit ground (terrain.ts): copied into a still picture, lying below a moving one; without WebGL 2, the plain one that follows
   else {
   // the flat grounds, under any tile not made yet

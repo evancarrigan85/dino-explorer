@@ -176,10 +176,10 @@ function want(L: Lay, w: { x: number; y: number; span: number }) { wanted = { L,
 export function landUnder(host: HTMLElement, L: Lay, v: View, M: Mood | null, t: number): 'none' | 'wait' | 'rough' | 'whole' { landSoon(); const K = start(); if (!K || K.gl.isContextLost()) return 'none'; if (!ready(K, false)) return chip ? 'wait' : 'none'; const { cv } = K, now = performance.now(), w = windowOf(v), key = [v.w, v.h, v.ppm, v.cx, v.cy].join();
   if (key !== was) { if (was && laid) movedAt = now; was = key; }
   // what has come from the helper; and what to ask for next: the land round the view, before the hand that drags it gets there
-  for (const c of came.splice(0)) if (wanted?.id === c.id) { keep(K, hand(K, wanted.L, wanted.x, wanted.y, wanted.span, c.land)); if (c.land.n === N) wanted = null; }
+  let given = false; for (const c of came.splice(0)) if (wanted?.id === c.id) { keep(K, hand(K, wanted.L, wanted.x, wanted.y, wanted.span, c.land)); given = true; if (c.land.n === N) wanted = null; }
   if (wanted?.run) { const d = wanted.run(K.kept.some(b => b.L === L) ? 6 : 24); if (d) { keep(K, hand(K, wanted.L, wanted.x, wanted.y, wanted.span, d)); wanted = null; } }
   if (!K.kept.some(b => !b.rough && holds(b, L, v, w.r, 1.12)) && (!wanted || wanted.L !== L || !holds(wanted, L, v, w.r, 1))) want(L, w);
-  const B = K.kept.find(b => !b.rough && holds(b, L, v, w.r, 1)) || K.kept.find(b => holds(b, L, v, w.r, 1)) || K.kept.find(b => b.L === L); if (!B) return 'wait';
+  const B = K.kept.find(b => !b.rough && holds(b, L, v, w.r, 1)) || K.kept.find(b => holds(b, L, v, w.r, 1)) || K.kept.find(b => b.L === L); if (!B || given && !laid) return 'wait';   /* (the first land of all is handed over in one frame and painted in the next: together with the animals’ first picture they were the longest stop of the opening) */
   // is it time to paint, or will it do to slide what is there?
   const floor = L.scene.land === 'floor', still = now - movedAt > 260, s = laid ? v.ppm / laid.v.ppm : 1, [dx, dy] = laid ? shiftOf(v, laid.v) : [0, 0], fits = !!laid && laid.B.L === L && s > 0.8 && s < 1.3 && Math.abs(dx) <= (laid.v.w * s - v.w) / 2 + 0.5 && Math.abs(dy) <= (laid.v.h * s - v.h) / 2 + 0.5, same = fits && !dx && !dy && s === 1;
   const on = packsOn(K.gl, false), set = on || document.documentElement.dataset.packs === '0' || now - K.asked > 6000, fresh = !!laid && laid.B === B && laid.on === on && !laid.coarse; timed(K, now);
