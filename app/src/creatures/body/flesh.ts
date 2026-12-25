@@ -77,7 +77,7 @@ function haunch(b: Body, g: Leg3, make: Make): Shape[] { const [R, kn, cf, an] =
   out.push(rod(by(up, 0, D * 0.05), m3(up, k, 0.94), r0 * 0.9, kn * 0.96, T, { k: 0.032, flat: 1.18, mid: r0 * 0.1, lean: 0.4 }));
   out.push(rod(hipP, by(k, kn * 0.3, kn * 0.2), r0 * 0.4, kn * 0.72, H, { to: T, k: b.dog ? 0.05 : 0.023, flat: 1.4, mid: r0 * 0.26, lean: -0.1 }));   // the front of the thigh
   if (b.dog) { const f = spineAt(b, b.hip + 1); out.push(rod([f.x - 0.006, f.y - f.dn * 0.62, f.w * 0.62], by(k, kn * 0.5, kn * 1.5, -kn * 0.1), f.dn * 0.36, kn * 0.62, H, { to: T, k: 0.045, flat: 1.7 })); }   // (the fold of loose skin from the belly to the knee)
-  out.push(rod(rump, back(0.3, kn * 0.4), r0 * 0.52, kn * 0.42, H, { to: T, k: 0.015, flat: 1.3, mid: r0 * 0.24, lean: 0.35 }));   // the back of it
+  out.push(rod(rump, back(b.prance ? 0.42 : 0.3, kn * 0.4), r0 * 0.52, kn * (b.prance ? 0.5 : 0.42), H, { to: T, k: b.prance ? 0.032 : 0.015, flat: 1.3, mid: r0 * 0.24, lean: 0.35 }));   // the back of it
   out.push(lump(by(k, kn * 0.2, 0), [kn * 0.86, kn * 0.96, kn * 0.8], T, { to: S, k: 0.014 }));
   out.push(rod(back(0, -kn * 0.04), back(0.97, 0), kn * 0.7, an * 0.86, S, { k: 0.012, mid: kn * 0.14, lean: 0.7 }), rod(back(0.02, kn * 0.34), back(0.66, an * 0.95), kn * 0.5, an * 0.42, S, { k: 0.012, mid: cf * (fine ? 0.34 : 0.42), lean: 0.65 }), rod(back(0.58, an * 1.0), back(1.0, an * (fine ? 1.35 : 0.8), 0), an * 0.44, an * 0.54, S, { to: M, k: an * 0.75 }));
   const fx = q[0] - n[0], fy = q[1] - n[1], fl = Math.hypot(fx, fy) || 1, px = fy / fl, py = -fx / fl, heel = by(n, px * an * (fine ? 1.15 : 0.75) - fx / fl * an * 0.35, py * an * (fine ? 1.15 : 0.75) - fy / fl * an * 0.35);
