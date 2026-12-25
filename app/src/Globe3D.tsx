@@ -1688,7 +1688,9 @@ export function Globe3D() {
     let W: Engine = null, marksOf: HistData | null = null;   // (marksOf: the recorded history the names were last set from)
     let lastClim: Clim | null = null;
     const summary = (b: Built) => { lastClim = { t: b.t, T: tempAt(b.t, W.seaLevel), sl: b.t <= 3.6 ? W.seaLevel(b.t) : null, share: W.seaShare(b.t) }; setClim(lastClim); setStats({ deep: !!b.deep, plates: b.plates, fastest: b.fastest, finds: b.finds ? [...b.finds.values()].reduce((a, f) => a + f.n, 0) : b.finds === null ? 0 : null, slice: b.slice }); };
-    const maker = EARLY || new Maker(loadEngine, GLOBE.climate); EARLY = null; maker.onFinds = (tt, f) => { const b = cur; if (!live || !b || b.t !== tt || b.finds !== undefined) return; b.finds = findsOf(f); setFinds(b); summary(b); kick(300); };
+    /* (a card opened before the moment's finds were in has its line on them as soon as they are) */
+    const found = (b: Built) => { const i = placeRef.current; if (!i || i.t !== b.t || i.cell < 0 || i.finds !== undefined || b.finds === undefined) return; const c = b.cellAt[Math.min(GH - 1, Math.max(0, Math.round((i.lat + 90) * 2 - 0.5))) * GW + ((Math.round((i.lon + 180) * 2 - 0.5) % GW) + GW) % GW]; setInfo({ ...i, finds: b.finds ? b.finds.get(c) || null : null }); };
+    const maker = EARLY || new Maker(loadEngine, GLOBE.climate); EARLY = null; maker.onFinds = (tt, f) => { const b = cur; if (!live || !b || b.t !== tt || b.finds !== undefined) return; b.finds = findsOf(f); setFinds(b); summary(b); found(b); kick(300); };
     let quick = false;
     // (while a hand drags the dial, quick moments follow one another with a short breath between them, so the page's words keep up too)
     let histIn: Promise<void> | null = null, making = -1, pend = 0, lastEnd = 0, lastDur = 0, asked = false;
@@ -1717,9 +1719,10 @@ export function Globe3D() {
       const done = async (b: Built, spent: number, fast: boolean, sharper: boolean) => {
         lastEnd = performance.now(); lastDur = spent; setMs(Math.round(lastDur)); PERF.builds.push([b.t, Math.round(lastDur)]);
         const old = cur; if (old) { setSlot(0, old); setSlot(1, b); U.uMix.value = 0; fade = { from: performance.now(), dur: reduceMotion() ? 1 : sharper ? 300 : fast ? 220 : 900 }; } else { setStatus(''); if (!touched.v && !reduceMotion()) { controls.autoRotate = true; setTimeout(() => { controls.autoRotate = false; }, 45000); } }   // (the slow turn begins once the Earth has its names, and rests after a while)
+        if (b.finds === undefined && maker.told.has(b.t)) b.finds = findsOf(maker.told.get(b.t)!);   // (told while this moment was still on its way to the screen)
         cur = b; if (old) setTimeout(() => { if (old !== cur) for (const x of [old.h, old.c, old.land, old.ice, old.cover, old.pl, old.water]) x?.dispose(); }, 1200);
         // (the same moment, only sharper: its names, its cards and the way the reader looks at it stay as they are)
-        if (sharper && old && old.t === b.t && marksOf === HIST.d) { if (b.finds === undefined) b.finds = old.finds; else if (old.finds === undefined) setFinds(b); summary(b); kick(400); return; }
+        if (sharper && old && old.t === b.t && marksOf === HIST.d) { if (b.finds === undefined) b.finds = old.finds; else if (old.finds === undefined) { setFinds(b); found(b); } summary(b); kick(400); return; }
         U.uDark.value = b.t > 4380 ? 1 : 0; U.uPick.value = 0; setInfo(null); setPick(p => p && ('town' in p || 'empire' in p || 'belief' in p || 'route' in p || 'work' in p || 'fact' in p) ? p : null);   // (an empire's or a belief's card stays while its dates are stepped through)
         insideNow(b); setArrows(b); setFinds(b); setRocks(b); kick(300); await breathe(); if (!live) return; setMarks(b); await breathe(); if (!live) return; setRange(b); setTownCard(townCardOf(b)); summary(b);
         // something chosen in “Take me to…”: turn to it and open its card, now that its moment is built

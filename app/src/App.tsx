@@ -23,6 +23,8 @@ export function App() {
   const [, setTick] = useState(0);
   useEffect(() => { const f = () => { setId(route()); setTick(t => t + 1); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const place = SITES.find(s => s.id === id), guide = SITES.find(s => s.id === guideRoute()), globe = location.hash.startsWith('#/globe3d') || /^#?\/?$/.test(location.hash), dio = location.hash.match(/^#\/diorama\/([a-z0-9-]+)(?:\/at\/([0-9.]+))?/), fam = location.hash.match(/^#\/family\/([a-z-]+)(?:\/([a-z0-9-]+))?/);
+  // (a tap on a way into a painted place fetches its page and its painting while the globe still zooms in, so that no wait stands between the two)
+  useEffect(() => { const f = (e: MouseEvent) => { const id = (e.target as Element).closest?.('a[href^="#/site/"]')?.getAttribute('href')?.split('/')[2]; if (id) { SiteView.want().catch(() => {}); siteOf(id).catch(() => {}); const P = SITES.find(s => s.id === id)?.painting; if (P) new Image().src = P.f; } }; addEventListener('click', f, true); return () => removeEventListener('click', f, true); }, []);
   // where a tap leads from here: from the globe into a scene or a family, from those to each other and back to the globe
   const here = globe ? 'globe' : dio ? 'scene' : fam ? 'family' : ''; useEffect(() => { if (here === 'globe') void ahead('scene', 'family'); else if (here === 'scene') void ahead('family', 'globe'); else if (here === 'family') void ahead('scene', 'globe'); }, [here]);
   const tiles = location.hash.match(/^#\/tiles\/([a-z0-9:,-]+)/); if (tiles) return <Tiles key={tiles[1]} of={tiles[1]} />;
