@@ -75,7 +75,7 @@ export class Shadow {
   focus(n: number): { from: number; to: number; y: number; z: number; up: number; zn: number } | null { const P = this.P, sc = P.sceneAt(n); if (!isOurs(sc)) return null; const held = P.stop; P.stop = n; const [x, z] = this.yard; P.stop = held; const dog = P.D ? 0.35 : 0, w = sc === 'chase' ? [1.25, 1.25] : sc === 'copy' ? [0.95, 0.9 + dog] : [1.25, 1.1 + dog]; return { from: x - w[0], to: x + w[1], y: 0, z, up: 1.5, zn: z + (sc === 'chase' ? 0.8 : 0.3) }; }
 
   /** the copying: nearer while he feels it, rolls his eyes and gives in; and a little back again, for whoever else is in it */
-  lean(u: number, n: number): { k: number; x: number; y: number; z: number; wide: number; high: number } | null { if (this.P.sceneAt(n) !== 'copy' || !this.pair) return null; const [x, z] = this.yard, back = sm(5.1, 6.5, u); return { k: during(u, 2.3, 9.6, 1.5, 1.8), x: x + mix(-0.16, 0.02, back), y: mix(0.80, 0.78, back), z, wide: mix(1.3, 1.9, back), high: mix(1.28, 1.62, back) }; }
+  lean(u: number, n: number): { k: number; x: number; y: number; z: number; wide: number; high: number } | null { if (this.P.sceneAt(n) !== 'copy' || !this.pair) return null; const [x, z] = this.yard, back = sm(5.1, 6.5, u); return { k: during(u, 2.3, 9.6, 1.5, 1.8), x: x + mix(0.54 - this.arm(n), 0.02, back), y: mix(0.80, 0.78, back), z, wide: mix(0.68 + this.arm(n), 1.9, back), high: mix(1.34, 1.62, back) }; }
 
   // ── the layer over everything ──
   /** what they are about, with their eyes on each other: the little one's go to the middle one first */
@@ -116,10 +116,12 @@ export class Shadow {
   /** towards us, a little turned */
   private get us() { return 1.28; }
 
+  /** how far from the middle one the little one stands to copy him: with arms held out like wings they need more room, or a hand is in his face */
+  private arm(n: number) { return this.trick(n) === 'wings' ? 0.84 : 0.62; }
   /** the middle one does something; the little one does it too; and he plays along */
   private copy(m: Member, u: number): Act { const P = this.P, { E, T, K } = P, [x, z] = this.yard, h = this.us, n = P.stop, d = this.at(m, u, n), look = this.eyes, roll = this.rolls(n), down = during(u, DOWN, 10.4, 0.7, 0.6), k = K!, put = (a: Act) => d ? this.with(a, m, d, true) : a;
     if (m === T) { const low = u > DOWN - 0.1; return put(this.go([x, z], low ? [k.p.x, k.p.z] : h, { look: d?.how === 'first' ? this.handed(n) && d.q < 0.5 ? look(E) : d.q > 1.1 ? look(E) : null : u > 3.0 && u < ROLL - 0.12 ? look(k) : u >= ROLL - 0.12 && u < ROLL + ROLLS ? null : u > ROLL + ROLLS ? look(k) : P.rest.eye, R: low && u > 8.6 ? P.onto(k, 's4', [0.03, k.b.person!.sho[1] + 0.035, 0.05]) : undefined, ch: { squat: 0.85 * down, stoop: 0.05 * down, laugh: 0.55 * during(u, 8.2, 9.6), kR: low ? during(u, 8.7, 10.1, 0.4) : 0 } })); }
-    if (m === K) { const near = u > DOWN + 0.2; return put(this.go(near ? u > 8.7 || Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z) < 0.46 ? this.stay(m, 'by') : [x - 0.2, z + 0.1] : [x - 0.62, z + 0.12], u > 3 && u < 4.9 || near ? [T.p.x, T.p.z] : h - 0.45, { fast: 1.2, look: look(T), ch: { wide: 0.8, laugh: Math.max(during(u, 3.1, 4.7), during(u, 7.6, 9.4)) , up: u < 7 && Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z) < 0.7 ? 0.3 : 0 } })); }
+    if (m === K) { const near = u > DOWN + 0.2; return put(this.go(near ? u > 8.7 || Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z) < 0.46 ? this.stay(m, 'by') : [x - 0.2, z + 0.1] : [x - this.arm(n), z + 0.12], u > 3 && u < 4.9 || near ? [T.p.x, T.p.z] : h - 0.45, { fast: 1.2, look: look(T), ch: { wide: 0.8, laugh: Math.max(during(u, 3.1, 4.7), during(u, 7.6, 9.4)) , up: u < 7 && Math.hypot(T.p.x - m.p.x, T.p.z - m.p.z) < 0.7 ? 0.3 : 0 } })); }
     if (m === E) return put(this.go([x + 0.62, z - 0.26], h + 0.15, { look: u < 0.6 ? P.rest.eye : u > 2.3 && u < 3.6 || u > 5.8 && u < 7 || u > 9 ? look(k) : look(T), ...this.folded(m), ch: { ...(d ? {} : this.fold(during(u, 3.2, this.joins(n) ? JOINS : 9.6, 0.6, 0.3) * (u > JOINS && this.joins(n) ? 0 : 1))), laugh: 0.6 * during(u, 5.4, 7.6) + 0.3 * during(u, 2.8, 3.8), cant: 0.05 * during(u, 7.6, 9.6, 0.8) } }));
     void roll; return this.dog([x + 1.12, z + 0.16], h + 0.9, [[0, 'stand'], [1.6, 'sit'], [5.4, 'tilt'], [8.4, 'wag']], u, look(T)); }
   private folded(m: Member) { const P = this.P, sh = m.b.person!.sho[1]; return { R: P.own('fold', [0.105, sh - 0.125, -0.062], [0.1, 0.16, -1]), L: P.own('fold', [0.092, sh - 0.155, 0.055], [0.2, 0.02, 1]) }; }
