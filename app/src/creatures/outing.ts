@@ -9,6 +9,7 @@ import type { Being, Layer, Scene } from '../engine/stage';
 import { going, Party, printsOf, treads, type Faults, type Out, type SceneId, type Shown } from './party';
 import { swimOf } from './body/swim';
 import { lidOf } from './body/paint';
+import { leafOf } from './leaf';
 import type { Walkers } from './walkers';
 
 const mix = (a: number, b: number, u: number) => a + (b - a) * u; export const FOV = 0.66; const LEAD = 14, TY = Math.tan(FOV / 2);
@@ -38,7 +39,7 @@ export class Outing {
   /** the whole of it at `t` seconds of the visit; null until everybody has a body */
   at(t: number, aspect: number): Now2 | null { const P = this.P, s = this.s, len = s.len; if (!P.ready()) return null; this.live(t); const { T, go, dist, a, q } = this.then(t), ax = dist * len, X = this.X0 + ax, Y = this.under ? this.deep : undefined, one = P.each * P.speed / len, off = s.nest ? Math.round(dist / one) * one - dist : 9, e = this.still ? 0.85 : q.meet, eye = this.shot(t, e, T.n, ax, aspect), far = this.shot(t, 0, T.n, ax, aspect).at, close = this.shot(t, 1, T.n, ax, aspect), C = this.near.get(T.n)!, [l, r] = this.wide(), hold = q.all.find(o => o.id === P.lead)!;
     const who: Being[] = [{ a, x: X, z: 0, y: Y, h: this.under && !this.still ? 0.10 * Math.sin(t * 0.29 + this.seed) * (1 - e) : 0, len }, ...q.all.map((o: Out): Being => ({ a: { s: o.s, N: o.N, V: a.V, S: 100 }, x: X + o.x, z: o.z, y: Y !== undefined ? Y + o.y : o.y > 0.001 ? this.ground(X + hold.x, hold.z) + o.y : undefined, h: o.h, len: o.L }))], tr = this.T;
-    const S: Scene = { land: this.land, eye, t, who, ...(tr && !this.under ? { tread: [X - len * 0.05, tr.stride, tr.apart, tr.r, tr.toes] as Scene['tread'] } : {}), clear: { z: Math.min(far[2] - 0.5, close.at[2] + 1), eye: far }, ...(Math.abs(off) < 4 ? { nest: [X + off * len, 0, len * 0.27] as Scene['nest'] } : {}), mid: [X + mix((l + r) / 2, (C.from + C.to) / 2, e), (Y || 0) + 0.8, mix(0, C.z, e)], reach: mix(Math.max(7, (r - l) * 0.75 + 2), Math.max(6, Math.min(14, (C.to - C.from) * 1.4 + 3)), e), ...(P.afloat && this.boat ? { layers: this.boat({ ...P.afloat, y: Y! + P.afloat.y }, X) } : {}) };
+    const leaf = this.under ? null : P.ways.thing(T.u, T.n), S: Scene = { land: this.land, eye, t, who, ...(tr && !this.under ? { tread: [X - len * 0.05, tr.stride, tr.apart, tr.r, tr.toes] as Scene['tread'] } : {}), clear: { z: Math.min(far[2] - 0.5, close.at[2] + 1), eye: far }, ...(Math.abs(off) < 4 ? { nest: [X + off * len, 0, len * 0.27] as Scene['nest'] } : {}), mid: [X + mix((l + r) / 2, (C.from + C.to) / 2, e), (Y || 0) + 0.8, mix(0, C.z, e)], reach: mix(Math.max(7, (r - l) * 0.75 + 2), Math.max(6, Math.min(14, (C.to - C.from) * 1.4 + 3)), e), ...(leaf ? { layers: [leafOf(leaf, X, this.ground(X + leaf.x, leaf.z))] } : {}), ...(P.afloat && this.boat ? { layers: this.boat({ ...P.afloat, y: Y! + P.afloat.y }, X) } : {}) };
     return { S, q, lid: lidOf(this.body, BODIES[this.body.id] || swimOf(this.body)!, a.N), go, u: T.u, n: T.n, faults: () => P.faults(q) }; }
 }
 export type { Out, SceneId };

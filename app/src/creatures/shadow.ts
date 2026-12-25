@@ -65,7 +65,7 @@ export class Shadow {
 
   // ── where ──
   /** the open ground beside the animal where they play: well clear of its feet, on the side the picture is taken from, near its head */
-  private get yard(): At { const P = this.P, sc = P.sceneAt(P.stop), k = P.stop + sc; let q = this.spots.get(k); if (!q) { const G = P.field('meet'), S = P.place(), zs = P.F.plan!.zs, need = sc === 'chase' ? 2.05 : 1.15, x = S.x + P.shift(P.stop) + 0.3; let z = S.z; for (let i = 0; i < 80 && G.at(x, z) < need; i++) z += zs * 0.05; q = [x, z]; if (this.spots.size > 30) this.spots.clear(); this.spots.set(k, q); } return q; }
+  get yard(): At { const P = this.P, sc = P.sceneAt(P.stop), k = P.stop + sc; let q = this.spots.get(k); if (!q) { const G = P.field('meet'), S = P.place(), zs = P.F.plan!.zs, need = sc === 'chase' ? 2.05 : 1.15, x = S.x + P.shift(P.stop) + 0.3; let z = S.z; for (let i = 0; i < 80 && G.at(x, z) < need; i++) z += zs * 0.05; q = [x, z]; if (this.spots.size > 30) this.spots.clear(); this.spots.set(k, q); } return q; }
   /** where somebody was when this part of it began: there they stay */
   private stay(m: Member, key: string): At { const k = this.P.stop + key + m.id; let q = this.been.get(k); if (!q) { if (this.been.size > 60) this.been.clear(); this.been.set(k, q = [m.p.x, m.p.z]); } return q; }
   forget() { this.spots.clear(); this.been.clear(); this.laughed.length = 0; }

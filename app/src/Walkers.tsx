@@ -11,6 +11,7 @@ import { BODIES, bonesOf, skullAt } from './creatures/body/plans';
 import { pose3 } from './creatures/body/pose';
 import { HAIRS, HATS, PRINTS, SHIRTS, SKINS, STYLES, hatColour, kidSheet, seaside } from './creatures/look';
 import { drawnOut } from './creatures/body/prints';
+import { Barks, type Bark } from './creatures/barks';
 import { DOGS, DOG_TALL, KIDS, NAME_MOST, TALL, cleanName, onWalkers, setWalkers, usualLook, walkers, type DogId, type KidId, type Look, type Walkers as Party } from './creatures/walkers';
 
 type Who = KidId | DogId;
@@ -118,6 +119,11 @@ export function WhosComing() { const w = useWalkers(), [open, setOpen] = useStat
         <label className="wk-yes"><input type="checkbox" checked={yes} data-who={k} aria-label={cap(called(w, k)) + ' is coming'} onChange={() => yes ? leave(k) : bring(k)} /><span aria-hidden="true">{yes ? 'Coming' : 'Bring'}</span></label></li>; })}</ul>
       <p className="wk-says" role="status">{says || 'Tap a child to choose how they look.'}</p>
       <Looks key={shown} w={w} k={shown} part={part} setPart={p => { setPart(p); setSays(''); }} tell={setSays} /></div>}</>; }
+
+/** a dog who is along can be heard, once the reader asks for it: the picture says when (Stroll.tsx), and which of them */
+export function HearThem({ of }: { of: React.RefObject<HTMLElement | null> }) { const { dog } = useWalkers(), [loud, setLoud] = useState(false), V = useRef<Barks | null>(null), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  useEffect(() => { const e = of.current; if (!e) return; const say = (b: Event) => V.current?.say((b as CustomEvent<Bark>).detail), hide = () => V.current?.hide(document.hidden); e.addEventListener('bark', say); document.addEventListener('visibilitychange', hide); return () => { e.removeEventListener('bark', say); document.removeEventListener('visibilitychange', hide); V.current?.end(); V.current = null; }; }, [of]);
+  return dog && !calm ? <button type="button" className="wk-hear" aria-pressed={loud} onClick={() => { (V.current ??= new Barks()).on(!loud); setLoud(!loud); }}>{loud ? 'Sound on' : 'Sound off'}</button> : null; }
 
 /** what is happening in the picture just now, in a line under it: the picture says it (its data-caption), and says nothing where it has nothing to say. The room for it is always kept, so that the page never jumps */
 export function Happening({ of }: { of: React.RefObject<HTMLElement | null> }) { const [says, setSays] = useState('');
