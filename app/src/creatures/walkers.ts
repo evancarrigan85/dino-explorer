@@ -4,8 +4,8 @@ export type KidId = 'big' | 'middle' | 'little'; export type DogId = 'stuart' | 
 /** places in the lists of look.ts; name: at most 12 letters, on this device only */
 export interface Look { as: 'girl' | 'boy'; skin: number; hair: number; style: number; shirt: number; /** 1: freckles */ freckles: number; /** what is worn outside: 0 a striped shirt and shorts, 1 for the winter */ wear: number; /** the winter jacket: 0 plain, or which print of small dinosaurs */ print: number; hat: number; name?: string }
 export interface Walkers { kids: KidId[]; dog: DogId | null; looks: Record<KidId, Look> }
-/** metres, by size alone: the eldest comes first in every list, and takes the lead */
-export const TALL: Record<KidId, number> = { big: 1.3, middle: 1.12, little: 0.91 };
+/** metres, by size alone (the middle one's crown comes to the big one's chin): the eldest comes first in every list, and takes the lead */
+export const TALL: Record<KidId, number> = { big: 1.3, middle: 1.09, little: 0.91 };
 export const KIDS: KidId[] = ['big', 'middle', 'little'], DOGS: DogId[] = ['stuart', 'declan'], NAME_MOST = 12;
 /** the dogs, metres at the shoulder */
 export const DOG_TALL: Record<DogId, number> = { stuart: 0.29, declan: 0.49 };
