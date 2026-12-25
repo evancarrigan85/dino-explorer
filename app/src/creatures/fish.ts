@@ -25,7 +25,6 @@ export function fish(c: C, s: Sheet, x0: number, y0: number, S: number, L: Look)
   const [ex, ey] = to(shark ? hx * 0.86 : hx * 0.86, shark ? g * 0.1 : g * 0.2); eye(c, ex, ey, Math.max(1, S * (s.eyeR ?? 0.018)), 0, { eye: s.eye, mood: s.mood, lid: dark }, I);
   group(c, [{ path: pec(false), fill: mix(pale, s.mark, 0.4) }], ink);
 }
-export const fishReach = (s: Sheet) => { const tl = s.tail ?? 0.46, f = s.fin ?? 0.13, g = s.girth ?? 0.11, d = s.dorsal ?? 0.12; return { f: 1 - tl + 0.02, b: tl * 0.74 + f * 1.2, up: 2 * Math.max(g + d, f * 1.5) + 0.02 }; };
 
 // a turtle of the open sea: a low shell like an upturned dish, two long front flippers that row, short ones behind, and a head of its own kind
 export function seaturtle(c: C, s: Sheet, x0: number, y0: number, S: number, L: Look) {
@@ -44,4 +43,3 @@ export function seaturtle(c: C, s: Sheet, x0: number, y0: number, S: number, L: 
   group(c, [{ path: flip(-body * 0.72, fl * 0.42, 0.07, -2.5 - row * 0.3), fill: s.tone }, { path: flip(FX, fl, 0.09, -2.1 + row), fill: s.tone }], ink);
   if (S > 50) for (let i = 0; i < 26; i++) { const a = -2.1 + row, u = 0.1 + 0.8 * hash(i, seed), v = hash(i, seed + 2) * 0.7 - 0.35, p = to(FX + Math.cos(a) * u * fl - Math.sin(a) * v * 0.09 * (1 - u * 0.4), -0.04 + Math.sin(a) * u * fl + Math.cos(a) * v * 0.09 * (1 - u * 0.4)); c.strokeStyle = mix(s.tone, i % 2 ? s.belly : s.mark, 0.4); c.lineWidth = dab * 0.8; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] + Math.cos(a) * dab * 1.6, p[1] - Math.sin(a) * dab * 1.6); c.stroke(); }
 }
-export const seaturtleReach = (s: Sheet) => { const b = s.body ?? 0.31, fl = s.flipper ?? 0.34; return { f: b + 0.07 + s.skull, b: b * 1.12 + fl * 0.2, up: 2 * Math.max(s.shell ?? 0.13, fl) + 0.02 }; };

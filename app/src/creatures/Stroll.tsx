@@ -5,7 +5,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { castSheet } from './index';
 import type { Sheet } from './draw';
-import { sheetOf } from './Creature';
+import { castSheet as sheetOf } from './who';
 import { loadPacks, packsIn } from '../textures/packs';
 import { askFor, hash, leads, moverFor, solidOf } from './crowd';
 import { run, wake } from '../engine/pace';

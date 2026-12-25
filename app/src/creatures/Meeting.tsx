@@ -2,7 +2,8 @@
 // draws back as they walk on, so that how big the animal is and what the child does can both be seen. It holds still for people who ask for less motion: the child with a hand on its side.
 import { useEffect, useRef, useState } from 'react';
 import { castSheet } from './index';
-import { Creature, sheetOf } from './Creature';
+import { Creature } from './Creature';
+import { castSheet as sheetOf } from './who';
 import { country } from './backdrop';
 import { loadPacks, packsIn } from '../textures/packs';
 import { askFor, extent, hash, join, moverFor, nest, solidOf, type One } from './crowd';

@@ -2,6 +2,7 @@
 // or of its scene is a file of its own and comes when it is opened (docs/SMOOTH.md, rule 6).
 import short from './content/index.json';
 import type { PaintedEvent } from './EventsView';
+import type { Family } from './FamilyView';
 import type { Scene } from './diorama/scene';
 import type { Site, Status } from './types';
 
@@ -13,11 +14,13 @@ export const SITES = short.sites as unknown as Place[];
 export const EVENTS = short.events as unknown as Pick<PaintedEvent, 'id' | 'kind' | 'title' | 't' | 'text' | 'f' | 'at' | 'place'>[];
 export const KIN = short.families as unknown as Kin[];
 
-const PLACES = import.meta.glob<Site>('./content/site/*.json', { import: 'default' }), DIORAMAS = import.meta.glob<Scene>('./content/diorama/*.json', { import: 'default' });
+const PLACES = import.meta.glob<Site>('./content/site/*.json', { import: 'default' }), DIORAMAS = import.meta.glob<Scene>('./content/diorama/*.json', { import: 'default' }), HOMES = import.meta.glob<Family>('./content/family/*.json', { import: 'default' });
 const once = <T,>(from: Record<string, () => Promise<T>>, dir: string) => { const got = new Map<string, Promise<T | null>>(); return (id: string): Promise<T | null> => { let p = got.get(id); if (!p) { const f = from['./content/' + dir + '/' + id + '.json']; p = f ? f() : Promise.resolve(null); p.catch(() => got.delete(id)); got.set(id, p); } return p; }; };
 /** everything about a place: its animals, story, brief and papers; null if there is none of that name */
 export const siteOf = once(PLACES, 'site');
 /** a place's scene, as its file has it (diorama/scene.ts measures it: `inUnits`); null if it has none */
 export const sceneOf = once(DIORAMAS, 'diorama');
+/** a family's page: its members, what is known of each and what each is like; null if there is none of that name */
+export const membersOf = once(HOMES, 'family');
 /** what the three words mean, said the same way on every scene */
 export const SURE: Record<Status, string> = { documented: 'The rocks here show it.', inferred: 'Worked out from clues.', imagined: 'Imagined: nobody saw this moment.' };

@@ -3,7 +3,7 @@
 // Its shape comes from its own sheet and outline (sheets.ts, whale.ts), so the flat drawing and the solid one are the same animal. A fish, a shark and a sea lizard
 // bend from side to side; a whale beats up and down; a turtle and a plesiosaur row. Lengths are shares of the animal's length: x forward, y up, z to its right.
 import type { Sheet } from '../draw';
-import { formOf } from '../whale';
+import { formOf } from '../outlines';
 import { FORMS } from './forms';
 import { flyOf, SHOULDER, wingPoints, wingsOf, WRIST, type Flown } from './fly';
 import { asked, bends, shellOf } from './moves';

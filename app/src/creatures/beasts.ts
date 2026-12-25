@@ -3,6 +3,7 @@
 // animal, dabs of paint, a lit back, an eye that blinks; the clock moves it and `still` holds it. Lengths are shares of the whole length.
 import { type Sheet, type Look, type Pt, type Node, type Tube, type Shape, tube, idle, dabs, tufts, eye, group, poly, mix, hash, INK, lerp } from './draw';
 import { foot, swing } from './gait';
+import { swimReach } from './reach';
 
 type C = CanvasRenderingContext2D;
 const seedOf = (id: string) => [...id].reduce((a, ch) => a * 31 + ch.charCodeAt(0) & 4095, 7);
@@ -125,8 +126,6 @@ export function quad(c: C, s: Sheet, x0: number, y0: number, S: number, L: Look)
   { const e = s.eyeAt || (kind === 'mammoth' ? [0.4, 0.12] : kind === 'cerat' ? [0.32, 0.12] : kind === 'ankylo' ? [0.36, 0.16] : [0.36, 0.16]), [a, b] = hd(e[0], e[1]); eye(c, a, b, Math.max(1.5, hS * (s.eyeR ?? 0.078)), pitch * 0.6, { eye: s.eye, mood: s.mood, lid: mix(face, dark, 0.35) }, I); }
   if (s.tusk) ivory(c, tusk(0), ink * 0.9, '#efe4c4');
 }
-export const quadReach = (s: Sheet) => { const g = s.girth ?? 0.09, na = s.neckUp ?? 0.3, F = s.shoulder ?? s.hip * 0.9, tall = s.head === 'mammoth' ? 1.1 : s.frill ? Math.max(0.9, s.frill * 1.05 + 0.15 + Math.max(0, ...(s.frillSpikes || []).map(q => q[1] * 0.7)), 0.3 + (s.brow ?? 0) * 0.9) : 0.75;
-  return { f: (s.rear ? 0.03 : 0) + (s.body ?? 0.3) + g * 0.35 + (s.neck ?? 0.1) * Math.cos(na) + s.skull * Math.max(1.05, s.tusk ? 0.6 + s.tusk * 0.62 : 0, s.brow ? 0.35 + s.brow * 0.85 : 0) + 0.01, b: g * 0.3 + (s.tail ?? 0.3) + (s.club ? s.club * (s.frond ? 3.2 : 1.6) : 0.01) + (s.fur ?? 0), up: Math.max(s.hip + g * 0.4 + (s.fur ?? 0) + (s.ridge ?? 0), F + g * 0.4 + (s.fur ?? 0), (s.rear ? F + 0.1 : 0), F - g * 0.45 + (s.neck ?? 0.1) * Math.sin(na) + s.skull * tall + (s.sail2 ?? 0) * 0.9 + 0.01, ...(s.spikes || []).map(q => F + q[3] * 0.8)) + 0.01 }; };
 
 // ------------------------------------------------------------------ swimmers
 export function swimmer(c: C, s: Sheet, x0: number, y0: number, S: number, L: Look) {
@@ -165,7 +164,6 @@ export function swimmer(c: C, s: Sheet, x0: number, y0: number, S: number, L: Lo
   if (s.scars && hS > 12) for (const [u, v, w, n] of [[0.5, 0.2, 0.05, 0.3], [0.62, 0.02, 0.035, 0.2], [0.8, -0.46, 0.07, -0.2], [0.3, -0.5, 0.05, 0.5], [0.42, 0.36, 0.03, 0.4]]) { const [a, b] = v < -0.25 ? jw(u, v) : hd(u, v); c.fillStyle = mix(s.belly, '#d49a8c', 0.4); c.strokeStyle = mix(dark, INK, 0.3); c.lineWidth = Math.max(0.6, ink * 0.5); c.beginPath(); c.ellipse(a, b, hS * w, hS * w * 0.42, n, 0, 7); c.fill(); c.stroke(); }
   limbs.filter(l => !l[1]).forEach((l, i) => paintFin(l[0], false, i + 3));
 }
-export const swimReach = (s: Sheet) => { const g = s.girth ?? 0.075, na = s.neckUp ?? 0, f = s.fluke ? s.fin ?? 0.1 : 0, fl = (s.flipper ?? 0.12); return { f: (s.body ?? 0.3) + (s.neck ?? 0.06) * Math.cos(na) + s.skull * 1.1, b: (s.tail ?? 0.4) + (s.fluke === 'crescent' ? f * 0.45 : f * 0.12) + 0.01, low: Math.max(g * 0.5 + fl * 0.92, f * (s.fluke === 'crescent' ? 1.1 : 0.85) + 0.04) + 0.01, up: 0 + Math.max(g * 0.5 + fl * 0.92, f * (s.fluke === 'crescent' ? 1.1 : 0.85) + 0.04) + 0.01 + Math.max(g + (s.dorsal ?? 0) + 0.02, f * (s.fluke === 'crescent' ? 1.12 : 0.85) + 0.02, (s.neck ?? 0.06) * Math.sin(na) + s.skull * (s.deep ?? 0.34) * 0.8 + 0.03) }; };
 
 // ------------------------------------------------------------------ snakes
 // a pile of coils with the head up over them, or a snake on its way: one long tube, painted piece by piece from the far side to the near
@@ -196,4 +194,3 @@ export function serpent(c: C, s: Sheet, x0: number, y0: number, S: number, L: Lo
   c.save(); c.globalAlpha = 0.25; c.clip(T.path); c.restore(); curve(c, [hd(0.05, -0.32), hd(0.35, -0.12), hd(0.7, -0.34), hd(1.0, -0.22)], ink); for (let i = 0; i < 4; i++) { const [a, b] = hd(0.5 + i * 0.1, -0.12 + (i % 2) * 0.03); c.fillStyle = 'rgba(29,20,20,.55)'; c.beginPath(); c.arc(a, b, hS * 0.013, 0, 7); c.fill(); }
   { const [a, b] = hd(0.92, 0.16); c.fillStyle = INK; c.beginPath(); c.ellipse(a, b, hS * 0.02, hS * 0.014, 0, 0, 7); c.fill(); const [x, y] = hd(0.6, 0.3); eye(c, x, y, Math.max(1.6, hS * 0.11), pitch, { eye: s.eye, mood: s.mood, lid: mix(face, dark, 0.35) }, I); }
 }
-export const serpentReach = (s: Sheet) => { const r = s.girth ?? 0.032, n = s.coils ?? 0; return n ? { f: Math.max(r * 5.4, (s.sweep ?? 0.62) * 0.45 + 0.02) + s.skull * 1.25, b: Math.max(r * 6.0, (s.sweep ?? 0.62) * 0.55 + 0.02), up: r * (4.2 + n * 1.35 + 3.0) + s.skull * 0.4 } : { f: (s.sweep ?? 0.62) * 0.45 + 0.02 + s.skull * 1.25, b: (s.sweep ?? 0.62) * 0.55 + 0.02, up: r * 6 + s.skull * 0.3 }; };
