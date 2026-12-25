@@ -44,7 +44,7 @@ export class Outing {
   /** and how far before the middle of the picture the nearest foot stands, when it has come closer to them at a stop: followed as gently */
   private lent: { t: number; f: number } | null = null;
   /** how much nearer to us than (x, z) the nearest of them stands, seen from the side `th` */
-  private fore(x: number, z: number, th: number) { return Math.max(...this.P.cast.map(m => (m.p.x - x) * Math.sin(th) + (m.p.z - z) * Math.cos(th) + 0.1)); }
+  private fore(x: number, z: number, th: number) { return Math.max(...this.P.cast.map(m => (m.p.x - x) * Math.sin(th) + (m.p.z - z) * Math.cos(th) + (m.dog ? Math.max(0.1, 0.24 * m.L) /* (a dog is long) */ : 0.1))); }
   /** at least `D` away, and so far, and so tilted, that every shoe stands in the picture and the tallest head has air above it: nobody is cut off at the ankles, or at the knees. y: how high the camera stands; f: `fore` */
   private whole(D: number, y: number, f: number, high = this.high): { D: number; ty: number } { const low = (d: number) => Math.atan(y / Math.max(0.5, d - f)), top = (d: number) => Math.atan((high - y) / Math.max(0.5, d - 0.25)), room = FOV * 0.985; let a = Math.max(D, f + 0.6), b = a + 6; if (low(a) + top(a) > room) { for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (low(m) + top(m) > room) a = m; else b = m; } a = b; } return { D: a, ty: y + a * Math.tan((top(a) - low(a)) / 2) }; }
   private get high() { return Math.max(...this.P.cast.map(m => m.L)) + 0.05; }
