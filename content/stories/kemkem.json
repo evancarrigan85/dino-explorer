@@ -3,8 +3,8 @@
  "about": "The Kem Kem as one complete thought (Evan, 21 Dec 2026), on the place's card. The thirteen animals are the site's own list (tools/source/data_sites.js): this file never repeats it, it says who leads, what each leader did here and how that is known. `say` is read aloud: sixty words at most, no coordinates. `rests` names the decisions of content/briefs/kemkem.json that `say` stands on. In `lead` and `web`, nothing here was seen: a meal is worked out unless a fossil of the meal was found. The export stops on a name that is not the site's, a decision or a paper that does not exist, or a `say` that runs long.",
  "from": 100,
  "to": 95,
- "say": "In Morocco, about 97 million years ago, wide rivers ran past sandbanks to the sea. It was hot, with harsh dry spells. Spinosaurus, longer than a bus, ruled the water’s edge. Other giant hunters walked the banks. How did one place feed so many? Probably with fish: the rivers were full of giant ones.",
- "rests": ["age", "river", "climate", "edge", "together"],
+ "say": "In Morocco, about 97 million years ago, wide rivers ran to the sea. Spinosaurus, longer than a bus, ruled the water’s edge, and more giant hunters walked the banks. What fed so many? Probably fish.",
+ "rests": ["age", "river", "edge", "together"],
  "lead": [
   { "name": "Spinosaurus", "did": "Fed from the water, likely on big fish", "status": "inferred", "refs": ["hassler2018", "lang2013", "hone2021"], "why": "The calcium in the teeth of its family here shows they fed from the water, unlike the other big hunters. Its long jaws and cone-shaped teeth suit slippery fish. A study of this whole food web found that the life of the rivers fed the big hunters, Spinosaurus above all." },
   { "name": "Onchopristis", "did": "A saw-nosed ray Spinosaurus likely ate", "status": "inferred", "refs": ["lang2013", "villalobos2021", "ibrahim2020b"], "why": "Its teeth are the commonest fossil here, so there were plenty to catch. One Spinosaurus jaw even has an Onchopristis saw tooth at a tooth socket. That could be a meal or chance, so it is worked out, not proven." },
