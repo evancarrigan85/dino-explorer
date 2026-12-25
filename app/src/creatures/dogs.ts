@@ -10,7 +10,7 @@ export type DogDoing = 'stand' | 'trot' | 'sit' | 'sniff' | 'back' | 'plant' | '
 /** how long each takes, in seconds, its easing in and out counted: the length of `u`, unless the caller says otherwise (`long`). Those it can hold may be as long as you like */
 export const DOG_LONG: Record<DogDoing, number> = { stand: 6, trot: 4, sit: 5, sniff: 3.6, back: 2.2, plant: 5, point: 4.5, bow: 2.6, lean: 5, shake: 1.5, sneeze: 1.5, wag: 3, lie: 7, tilt: 2.8, bark: 0.9, wait: 5, carry: 5, give: 4.6 };
 /** where Declan's ball lies when he has put it down (`give`): this far before his hips and to his right, in shares of his length; and how far through that doing (u) he lets go of it */
-export const BALL_AT: [x: number, z: number] = [0.7, 0.02], LETS_GO = 0.36;
+export const BALL_AT: [x: number, z: number] = [0.682, 0.022], LETS_GO = 0.36;
 /** metres a second: a stroll beside a child, the trot each was made for, and flat out. (Stuart breaks into his trot at once: he has no stroll) */
 export const DOG_PACE: Record<DogId, { easy: number; trot: number; run: number }> = { stuart: { easy: 0.75, trot: 1.05, run: 2.3 }, declan: { easy: 0.8, trot: 1.55, run: 3.4 } };
 /** metres: how long it is from its hips to its nose, how wide, and how high its shoulder is */

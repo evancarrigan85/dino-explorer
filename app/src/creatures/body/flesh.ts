@@ -71,7 +71,7 @@ function digit(t: ReturnType<typeof toesOf>[number], bone: string, long: boolean
 /** the hind leg of an animal on four: the point of the hip and the point of the rump, a haunch between them and the knee, the gaskin, the cord to the hock's point, the long bone of the foot */
 function haunch(b: Body, g: Leg3, make: Make): Shape[] { const [R, kn, cf, an] = g.r, H = 's' + b.hip, h = spineAt(b, b.hip), D = h.up + h.dn, up = g.at, k = g.mid, n = g.low, q = g.ball, T = 'thighR', S = 'shinR', M = 'metaR', out: Shape[] = [], fine = make === 'hoof' || make === 'dog' || make === 'cat', heavy = make === 'bear' || make === 'sloth', r0 = Math.min(R, D * 0.36), top = h.y + h.up;
   const dx = n[0] - k[0], dy = n[1] - k[1], l = Math.hypot(dx, dy) || 1, bx = dy / l, bz = -dx / l, back = (u: number, d: number, z = 0): V3 => { const p = m3(k, n, u); return [p[0] + bx * d, p[1] + bz * d, p[2] + z]; };
-  const hipP: V3 = [up[0] + D * 0.34, top - D * (heavy ? 0.36 : 0.29), h.w * 0.72], rump: V3 = [up[0] - D * 0.38, mix(up[1], h.y, 0.7), h.w * 0.46];
+  const hipP: V3 = [up[0] + D * 0.34, top - D * (heavy ? 0.36 : b.dog ? 0.37 : 0.29), h.w * 0.72], rump: V3 = [up[0] - D * 0.38, mix(up[1], h.y, 0.7), h.w * 0.46];
   out.push(rod(hipP, rump, D * (heavy ? 0.22 : 0.18), D * 0.19, H, { k: 0.026, flat: 1.15 }));   // the croup
   if (!b.dog) out.push(lump([hipP[0] + D * 0.2, h.y - D * (heavy ? 0.02 : 0.08), h.w * 1.12], [D * 0.18, D * 0.32, h.w * 0.21], H, { cut: true, k: 0.06 }));   // (the hollow of the flank, between the last rib and the thigh)
   out.push(rod(by(up, 0, D * 0.05), m3(up, k, 0.94), r0 * 0.9, kn * 0.96, T, { k: 0.032, flat: 1.18, mid: r0 * 0.1, lean: 0.4 }));
