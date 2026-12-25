@@ -13,6 +13,8 @@ export interface Runner {
   fps?: number;
   /** a main picture that wants the device to itself: the side ones hold still while it is awake */
   alone?: boolean;
+  /** a main picture that watches its own pace (the globe: it paints smaller and sends nothing to a chip that is still busy): it is turned at every beat, never held to twenty a second, for a hand is on it */
+  own?: boolean;
   /** a side picture that is not there at all yet: it gets a turn four times a second even beside one that is alone, until it is */
   empty?(): boolean;
   /** it judges its own frames and softens itself (core/governor.ts): the pacer only turns it */

@@ -1451,8 +1451,9 @@ srv.listen(0, '127.0.0.1', async () => {
         // a flick: ten moves 8 ms apart, let go while moving
         const f0 = g.hand().flings, cam = () => g.cam(), ang = (u, v) => Math.acos(Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / Math.hypot(...u) / Math.hypot(...v))) * 180 / Math.PI;
         ev('pointerdown', 1, x0, y0); for (let k = 1; k <= 10; k++) { busy(8); ev('pointermove', 1, x0 - 18 * k, y0); } ev('pointerup', 1, x0 - 180, y0);
-        const c0 = cam(); await fr(); const c1 = cam(); await fr(); const c2 = cam();
-        out.flick = { flung: g.hand().flings - f0, gliding: g.hand().gliding, step1: +ang(c0, c1).toFixed(3), step2: +ang(c1, c2).toFixed(3) }; g.hand(true);
+        const G = [], tg = performance.now(), gliding = g.hand().gliding; let u = cam(); while (g.hand().gliding && performance.now() - tg < 30000) { await fr(); const v = cam(); G.push(ang(u, v)); u = v; }
+        const third = Math.max(1, Math.floor(G.length / 3)), sum = L => +L.reduce((x, y) => x + y, 0).toFixed(3);
+        out.flick = { flung: g.hand().flings - f0, gliding, n: G.length, first: sum(G.slice(0, third)), last: sum(G.slice(-third)), rest: !g.hand().gliding }; g.hand(true);
         // closer: a pinch on a phone, a wheel on a desktop, about a point off the middle
         const px = x0 + 40, py = y0 + 20, b = g.under(px, py), d0 = g.dist(); let pin = 0;
         if (mob) { ev('pointerdown', 1, px - 40, py); ev('pointerdown', 2, px + 40, py);
@@ -1463,7 +1464,7 @@ srv.listen(0, '127.0.0.1', async () => {
         out.closer = { d0: +d0.toFixed(3), d1: +g.dist().toFixed(3), kept: +pin.toFixed(4) }; out.hand = g.hand();
         return out; }, mob);
       ok(dev + ': the point under the finger stays under it at every frame of a drag (no trailing), and a release after a pause stays put', H.touch === 'none' && H.a && H.grab < 0.05 && !H.paused, JSON.stringify(H));
-      ok(dev + ': a flick glides on after the hand lets go, slowing', H.flick.flung === 1 && H.flick.step1 > 0.05 && H.flick.step2 < H.flick.step1, JSON.stringify(H.flick));
+      ok(dev + ': a flick glides on after the hand lets go, slowing', H.flick.flung === 1 && H.flick.gliding && H.flick.n >= 3 && H.flick.first > 0.05 && H.flick.last < H.flick.first / 2, JSON.stringify(H.flick));
       ok(dev + (mob ? ': two fingers pinch closer, the point between them kept between them' : ': a wheel comes closer about the point under the pointer'), H.closer.d1 < H.closer.d0 * 0.97 && H.closer.kept < 0.05, JSON.stringify(H.closer)); }
     // a glide to a place on the far side of the Earth goes round it along the great circle at an even pace (a straight line between the two
     // directions, normalised, had rushed through the middle and, to the far side, passed near the centre and flipped)
@@ -1485,14 +1486,15 @@ srv.listen(0, '127.0.0.1', async () => {
           bubbles: true, cancelable: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, shiftKey: !!o.shift }));
         const busy = ms => { const t = performance.now(); while (performance.now() - t < ms); }, deg = (u, v) => u && v ? Math.hypot(u[0] - v[0], (u[1] - v[1]) * Math.cos(u[0] * Math.PI / 180)) : 99;
         const D = Math.PI / 180, wait = async ms => { const t = performance.now(); while (performance.now() - t < ms) await fr(); };
-        g.view(20, 10, g.fitDist() * 1.1); await fr(); g.hand(true);
+        const lit = async () => { const n = g.perf().frames, t = performance.now(); while (g.perf().frames < n + 2 && performance.now() - t < 20000) await fr(); };   // (the light is worked out when a picture is painted: it is read after two of them)
+        g.view(20, 10, g.fitDist() * 1.1); await fr(); g.hand(true); await lit();
         const [cx, cy] = g.centre(), sun0 = g.hand().sun, out = { centre: [Math.round(cx), Math.round(cy)] };
         let rim = 0; while (rim < 2000 && g.under(cx, cy - rim)) rim += 4; const up = cy - rim - 30 > 0, Rd = rim + 30, sg = up ? 1 : -1;
         const at = a => [cx + Rd * Math.cos(a * D), cy - Rd * Math.sin(a * D)], a0 = up ? 90 : -90;
         // one finger on the space round the Earth turns it as a dial: 40° anticlockwise, then held still, then let go
         out.off = !g.under(...at(a0)); ev('pointerdown', 1, ...at(a0));
         for (let k = 1; k <= 8; k++) { ev('pointermove', 1, ...at(a0 + 5 * k)); await fr(); }
-        busy(260); ev('pointerup', 1, ...at(a0 + 40)); await fr();
+        busy(260); ev('pointerup', 1, ...at(a0 + 40)); await fr(); await lit();
         const h1 = g.hand(); out.dial = { roll: h1.roll, gliding: h1.gliding, compass: h1.compass, sun: h1.sun, sun0 };
         out.lightKept = Math.max(...h1.sun.map((v, i) => Math.abs(v - sun0[i])));
         // with north turned, the point under the finger still stays under it
@@ -1924,7 +1926,7 @@ srv.listen(0, '127.0.0.1', async () => {
         const [cx, cy] = g.centre(), A = g.marks().R * 0.3, at = k => [cx + A * Math.sin(k * 0.16), cy + A * 0.5 * Math.sin(k * 0.32)], u = v => { const s = Math.hypot(...v); return v.map(x => x / s); };
         const c0 = u(g.cam()), f0 = g.perf(), r0 = { ...R }, t0 = performance.now(); let k = 0, far = 0;
         ev('pointerdown', ...at(0)); await raf();
-        while ((k < min || performance.now() - t0 < ms) && k < 400) { k++; const d0 = M.d, h0 = held(); ev('pointermove', ...at(k)); await raf(); take(mo.takeRecords()); M.per.push(M.d - d0);
+        while ((k < min || performance.now() - t0 < ms) && k < 400) { k++; const d0 = M.d, h0 = held(); const n0 = g.perf().frames, w0 = performance.now(); let j = 0; do { ev('pointermove', ...at(k + 0.2 * Math.sin(j++))); await raf(); } while (g.perf().frames === n0 && performance.now() - w0 < 6000); /* (one step of the hand for each picture really painted: nothing is sent to a chip that is still busy) */ take(mo.takeRecords()); M.per.push(M.d - d0);
           const h1 = held(); let un = h1.size; for (const i of h0) if (!h1.has(i)) un++; M.over = Math.max(M.over, M.d - d0 - un);
           const c1 = u(g.cam()); far = Math.max(far, Math.acos(Math.min(1, c0[0] * c1[0] + c0[1] * c1[1] + c0[2] * c1[2])) * 180 / Math.PI); }
         const t = performance.now(); while (performance.now() - t < 260); ev('pointerup', ...at(k)); await raf(); take(mo.takeRecords()); mo.disconnect(); const f1 = g.perf(); g.hand(true);
@@ -1955,7 +1957,7 @@ srv.listen(0, '127.0.0.1', async () => {
       // the lines on again: a frame with the view still writes nothing; turning, only the lines drawn are written, each point to the half pixel
       // (closer in: on a whole Earth smaller than the size at which their names are lettered no route or great work is drawn, so a phone's
       //  whole Earth has no line to measure; at half the distance both devices draw them, 21 Dec 2026)
-      await home(); await sw('Trade routes'); await sw('Great works'); await p.evaluate(d => window.__globe3d.view(25, 60, d * 0.5), fit); await p.waitForTimeout(700);
+      await home(); await sw('Trade routes'); await sw('Great works'); await p.waitForTimeout(300); /* (the page remembers where its panels are for a quarter of a second) */ await p.evaluate(d => window.__globe3d.view(25, 60, d * 0.5), fit); await p.waitForTimeout(700);
       await p.waitForFunction(() => window.__globe3d.marks().lines.some(l => l.drawn), null, { timeout: 20000 }).catch(() => {}); await rest();
       const still = await p.evaluate(async () => { const g = window.__globe3d; let d = 0, st = 0; const take = l => { for (const x of l) if (x.attributeName === 'd') d++; else st++; }, mo = new MutationObserver(take);
         mo.observe(document.querySelector('svg.g3-lines'), { subtree: true, attributes: true, attributeFilter: ['d'] }); mo.observe(document.querySelector('.g3-marks'), { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
@@ -3435,6 +3437,13 @@ srv.listen(0, '127.0.0.1', async () => {
           return { who: document.querySelector('.fam-say h2').textContent, on: document.querySelectorAll('.fam-row [aria-pressed=true]').length, ink: ink(li), w: box.width, h: box.height, how: document.querySelectorAll('.fam-how .badge').length, papers: document.querySelectorAll('.fam-how a[href^="https://doi.org/"]').length }; }, m.id);
         if (got.who !== m.name || got.on !== 1 || got.ink[0] < 40 || got.ink[1] > 0 || got.ink[2] < 0.97 || got.w < 44 || got.h < 44 || got.how !== m.how.length || got.papers < got.how || !got.how) bad.push(m.id + ' ' + JSON.stringify(got)); } }
     ok('every member of every family (' + all.length + ') is drawn whole and in one piece in its row, answers a touch, and shows its facts with how sure each is and its paper', !bad.length, bad.slice(0, 4).join(' | '));
+    // (and whole all the while it is awake, not only at the moment looked at above: touched, the two who carry a spear laid it on the ground behind them, and it was cut off at the picture's left edge. The page's clock is set by hand, a quarter of a second at a time, so that a slow machine sees the same moments as a quick one)
+    { const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), q = await c.newPage(), cut = []; await q.clock.install(); await q.goto(url + '#/family/humans/sahelanthropus'); await q.waitForSelector('.fam-big[data-drawn]', { timeout: 60000 }); await q.addStyleTag({ content: '.fam-big, .fam-more { display: none !important }' });   /* (only the row is painted) */
+      await q.clock.pauseAt(await q.evaluate(() => Date.now() + 1000)); for (const id of ['heidelbergensis', 'neanderthal']) { await q.locator('.fam-row button[data-id="' + id + '"]').click(); await q.waitForSelector('.fam-row canvas[data-id="' + id + '"][data-drawn]', { timeout: 30000 });
+        const look = () => q.evaluate(id => { const c = document.querySelector('.fam-row canvas[data-id="' + id + '"]'), W = c.width, d = c.getContext('2d').getImageData(0, 0, W, c.height).data; let e = 0, h = 0; for (let i = 0; i < d.length / 4; i++) { h = (h * 31 + d[i * 4] + d[i * 4 + 3]) | 0; const x = i % W; if (d[i * 4 + 3] > 200 && (i < W * 2 || x < 2 || x > W - 3)) e++; } return [e, h]; }, id);
+        const kept = (await look())[1]; for (let i = 0; i < 400 && (await look())[1] === kept; i++) { await q.waitForTimeout(100); await q.clock.runFor(20); }   /* (until the living one stands where the kept picture was: its clock all but stands meanwhile, so that it is not asleep again before it has been painted) */
+        const seen = new Set(); let e = 0; for (let t = 0; t < 7000; t += 250) { await q.clock.runFor(250); const l = await look(); e = Math.max(e, l[0]); seen.add(l[1]); } if (e || seen.size < 6) cut.push(id + ' ' + e + ' px at the edge, ' + seen.size + ' pictures'); }
+      ok('touched, those who carry a spear stay whole in their small picture all the while they are awake', !cut.length, cut.join(', ')); await c.close(); }
     // (Evan, 23 Dec 2026: “the family view would include the updated models, not the old cutout drawings”)
     const flat = []; for (const f of F) { await p.goto(url + '#/family/' + f.id + '/' + f.members[0].id); for (const m of f.members) { await p.locator('.fam-row button[data-id="' + m.id + '"]').click(); if (!await p.waitForFunction(id => { const r = document.querySelector('.fam-row canvas[data-id="' + id + '"]'), h = document.querySelector('.fam-big'); return r && r.dataset.solid === 'true' && h.dataset.id === id && h.dataset.solid === 'true'; }, m.id, { timeout: 15000 }).then(() => 1, () => 0)) flat.push(m.id); } }
     ok('every one of them, large and in its row, is the solid animal of the scenes, never the flat drawing', !flat.length, flat.join(', '));
@@ -3504,14 +3513,14 @@ srv.listen(0, '127.0.0.1', async () => {
     await nb.close(); }
   // ---- the reader as one of the animals (Evan, 22 Dec 2026: “Can the user control one? Like a mini don't starve?”): diorama/you.ts, diorama/Play.tsx
   if (run('play')) { const errs = [], open = async (scene, o = {}) => { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ...o }), p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(url + '#/diorama/' + scene); await p.waitForFunction(() => window.__diorama && window.__diorama.ready(), null, { timeout: 120000 }); return p; };
-    const be = async (p, name) => { await p.click('.dio-foot .dio-be'); await p.click('.pl-pick li button:has(b:text-is("' + name + '"))'); await p.waitForSelector('.play'); };
+    const be = async (p, name) => { await p.click('.dio-foot button.dio-be'); await p.click('.pl-pick li button:has(b:text-is("' + name + '"))'); await p.waitForSelector('.play'); };
     // (plays a day by the marks on the screen: to water or food, whichever is lower; `way` says what it does about a hunter)
     const day = (p, way, prey) => p.evaluate(async ([way, prey]) => { const D = window.__diorama, log = new Set(); let t = 2, y; const press = w => { const e = [...document.querySelectorAll('.pl-do button')].find(q => q.textContent === w); if (e && !e.disabled) e.click(); }; for (; t < 240; t += 0.5) { D.set(t); y = D.you(); if (y.say) log.add(y.say); if (y.over) break; if (way === 'idle') continue;
           if (y.hunter && way === 'stand' && y.can.face && y.hunter.close) { await new Promise(r => setTimeout(r, 170)); press('Turn and face it'); continue; } if (y.goal || y.doing) continue;
           if (prey && y.need.food < 0.9 && y.need.water > 0.45 && y.need.strength > 0.9) { let q = -1, bd = 1e9; const W = D.cast(t).filter(c => c.doing); W.forEach((c, i) => { const d = Math.hypot(c.x - y.at[0], c.y - y.at[1]); if (c.name === prey && !c.young && !c.dead && d < bd) { bd = d; q = i; } }); if (q >= 0) { D.tap(0, 0, true, q); continue; } }
           const g = D.near((y.need.water ?? 1) < y.need.food ? 'water' : 'food'); if (g) D.tap(g[0], g[1]); } await new Promise(r => setTimeout(r, 400)); return { over: y.over, by: y.by, t: +t.toFixed(0), did: y.did, need: y.need, log: [...log] }; }, [way, prey]);
     const p = await open('hellcreek'); await p.evaluate(() => window.__diorama.set(2)); const before = await p.evaluate(() => JSON.stringify([30, 90, 160].map(t => window.__diorama.cast(t).map(c => [c.x, c.y, c.doing]))));
-    await p.click('.dio-foot .dio-be'); const list = await p.evaluate(() => [...document.querySelectorAll('.pl-pick li button')].map(e => { const r = e.getBoundingClientRect(), c = e.querySelector('.tile img'); return { n: e.querySelector('b').textContent, w: e.querySelector('span').textContent, h: r.height, pic: !!c && c.naturalWidth > 24 && c.clientHeight > 40 }; }));
+    await p.click('.dio-foot .dio-be'); const list = await p.evaluate(() => [...document.querySelectorAll('.pl-pick li button')].map(e => { const r = e.getBoundingClientRect(), c = e.querySelector('.tile img'); return { n: e.querySelector('b').textContent, w: [...e.querySelectorAll('span')].filter(q => !q.classList.contains('creature')).map(q => q.textContent).join(' ').trim(), h: r.height, pic: !!c && c.naturalWidth > 24 && c.clientHeight > 40 }; }));
     ok('be an animal: one tap from a scene, a choice of its animals, each with its picture and what it ate', list.length >= 6 && list.every(q => q.pic && q.h >= 44 && /^(Eats|Hunts)/.test(q.w)) && list.some(q => q.n === 'Triceratops') && list.some(q => q.n === 'Tyrannosaurus rex'), JSON.stringify(list));
     await p.click('.pl-pick li button:has(b:text-is("Triceratops"))'); await p.waitForSelector('.play'); await p.evaluate(() => window.__diorama.set(3)); await p.waitForTimeout(1500); await p.evaluate(() => window.__diorama.set(3.1));
     const hud = await p.evaluate(() => { const vis = e => e && getComputedStyle(e).visibility !== 'hidden', R = e => e.getBoundingClientRect(); return { needs: [...document.querySelectorAll('.pl-need')].map(e => [e.textContent, e.getAttribute('aria-valuenow')]), day: document.querySelector('.pl-day').textContent, btn: [...document.querySelectorAll('.pl-do button, .pl-top button')].map(e => Math.round(Math.min(R(e).width, R(e).height))), small: Math.min(...[...document.querySelectorAll('.play *')].filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => parseFloat(getComputedStyle(e).fontSize))),
@@ -3644,7 +3653,7 @@ srv.listen(0, '127.0.0.1', async () => {
     // (only the places where something changed are painted again: nothing is left behind where an animal was, and nothing is missing; and one after another, over some seconds, so that something has moved)
     const patch = await p.evaluate(async () => { const D = window.__diorama, out = []; D.set(null); await new Promise(r => setTimeout(r, 1500)); for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 900)); out.push(D.patched()); } return out; }); ok('painted only where something changed, it looks as it would painted whole', patch.every(q => q.off < 0.004) && patch.some(q => q.share < 0.8), JSON.stringify(patch));
     // (“Stand among them” is a link and the one under it a button: they are to look like the pair they are)
-    for (const [w, h] of [[390, 844], [1440, 900]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); const two = await p.evaluate(() => [...document.querySelectorAll('.dio-foot .dio-be')].map(e => { const r = e.getBoundingClientRect(), g = document.createRange(), s = getComputedStyle(e); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return { h: r.height, off: Math.abs((q.top + q.bottom) / 2 - (r.top + r.bottom) / 2), side: Math.abs((q.left + q.right) / 2 - (r.left + r.right) / 2), line: s.textDecorationLine, round: s.borderRadius }; }));
+    for (const [w, h] of [[390, 844], [1440, 900]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); const two = await p.evaluate(() => [...document.querySelectorAll('.dio-foot button.dio-be')].map(e => { const r = e.getBoundingClientRect(), g = document.createRange(), s = getComputedStyle(e); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return { h: r.height, off: Math.abs((q.top + q.bottom) / 2 - (r.top + r.bottom) / 2), side: Math.abs((q.left + q.right) / 2 - (r.left + r.right) / 2), line: s.textDecorationLine, round: s.borderRadius }; }));
       ok(w + ' wide: “Stand among them” has the shape of the button beside it, its words in the middle and not underlined', two.length === 2 && two.every(q => q.off < 1.5 && q.side < 1.5 && q.line === 'none' && q.round === two[0].round && Math.abs(q.h - two[0].h) < 1), JSON.stringify(two)); }
     await p.setViewportSize({ width: 390, height: 844 });
     // (seen from the side: what stands still lies behind; asked for at one moment it is still one whole picture)

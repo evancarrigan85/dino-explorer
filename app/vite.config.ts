@@ -12,8 +12,8 @@ const pieces = (): Plugin => ({ name: 'pieces', apply: 'build', transformIndexHt
   return { html: html.replace('/*pieces*/', () => `window.__pieces=${JSON.stringify(P)};var S=${JSON.stringify(of)};`), tags: [] }; } } });
 
 // The globe's own copy of the 3D engine, cut down to what the globe calls. The unlisted 3D scene (src/scene/World.tsx) hands the whole engine to its library, and one copy shared between the two made every reader of the
-// globe fetch all of it.
-const OWN = '?globe', ownThree = (): Plugin => ({ name: 'globe-three', apply: 'build', enforce: 'pre', async resolveId(id, from) { if (!from) return null; const mine = from.endsWith(OWN), start = /\/src\/(Globe3D\.tsx|globeControls\.ts)$/.test(from) && /^three(\/|$)/.test(id); if (!mine && !start) return null; const r = await this.resolve(id, mine ? from.slice(0, -OWN.length) : from, { skipSelf: true }); return r && !r.external ? { ...r, id: r.id + OWN } : r; },
+// globe fetch all of it. Every file of the globe's that takes three.js is named here: one left out (moment/ball.ts, for a day) brings the whole engine a second time.
+const OWN = '?globe', ownThree = (): Plugin => ({ name: 'globe-three', apply: 'build', enforce: 'pre', async resolveId(id, from) { if (!from) return null; const mine = from.endsWith(OWN), start = /\/src\/(Globe3D\.tsx|globeControls\.ts|moment\/ball\.ts)$/.test(from) && /^three(\/|$)/.test(id); if (!mine && !start) return null; const r = await this.resolve(id, mine ? from.slice(0, -OWN.length) : from, { skipSelf: true }); return r && !r.external ? { ...r, id: r.id + OWN } : r; },
   load(id) { return id.endsWith(OWN) ? readFileSync(id.slice(0, -OWN.length), 'utf8') : null; } });
 
 // base './': the built app works from any folder (a preview link, a sub-path of the live site)

@@ -10,7 +10,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import * as THREE from 'three';
 import { GlobeControls } from './globeControls';
 import { ball } from './moment/ball';
-import { GW, GH, WL_MAX, REACH_A, treeline, drawnClass, type Find, type Made, type PastLake, type Pic, type Region, type WaterCount } from './moment/build';
+import type { Find, Made, PastLake, Pic, Region, WaterCount } from './moment/build';
+import { GW, GH, WL_MAX, REACH_A, treeline, drawnClass } from './moment/ground';
 import { Maker, type Moment } from './moment/make';
 import { breathe, later as whenIdle, fingered, run as runPace, wake as wakePace } from './engine/pace';
 import { loadEngine, startEngine, timeWords, periodAt } from './earth';
@@ -1611,7 +1612,7 @@ export function Globe3D() {
     };
     // (the app's one clock turns the globe, engine/pace.ts: while a hand, a glide or a turn moves it, it has the device to itself and the small pictures beside it hold still; when nothing moves, no frame runs)
     const going = () => held || !!turn || !!fade || controls.gliding;
-    const offPace = runPace({ part: 'main', paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
+    const offPace = runPace({ part: 'main', own: true, paint: now => frame(now), awake: () => live && !hush && (going() || dirty || controls.autoRotate || MK.part || SH.y >= 0 || !!due || (drawnPR !== PR_FULL && !!cur) || performance.now() < until), get fps() { return !going() && !dirty && (controls.autoRotate || SH.y >= 0) ? 30 : 60; }, get alone() { return going(); } });
     // (the browser took the graphics chip away and has given it back, as a phone does to a page in the background: three.js has made itself ready again, and all that was painted is painted afresh)
     renderer.domElement.addEventListener('webglcontextrestored', () => { if (!live) return; FLAGS.length = 0; due = null; SH.y = -1; drawnPR = 0; for (const q of RISE) q.key = ''; kick(600); });
     const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); wakePace(); };
@@ -2271,7 +2272,7 @@ export function Globe3D() {
   const banner = t > 1800 ? (t > 4430 ? ['No map exists this far back', 'The young Earth’s surface may have been molten; there was liquid water by 4.4 billion years ago.']
     // (the line under the period says no one knows where the land was: the words on the Earth say what is drawn instead, and from when a map exists)
     : ['The globe shows only the sea', 'The oldest map of the continents begins 1.8 billion years ago.']) : null;
-  useEffect(() => { if (!playRef.current.on) api.current?.show(t, liveRef.current); const put = () => { try { history.replaceState(null, '', '#/globe3d/' + t); } catch { /* the address is a convenience */ } };
+  useEffect(() => { if (!playRef.current.on) api.current?.show(t, liveRef.current); const put = () => { if (!/^(#\/?)?$|^#\/globe3d/.test(location.hash)) return;   /* (somebody has asked for another page since: that address is not the globe's to write over) */ try { history.replaceState(null, '', '#/globe3d/' + t); } catch { /* the address is a convenience */ } };
     if (!liveRef.current) { put(); return; } const id = setTimeout(put, 300); return () => clearTimeout(id); }, [t]);   // (while a hand slides, the address waits until it stops: some browsers refuse a hundred changes in a row)
   useEffect(() => {                                     // a new address typed or followed (not the globe's own, which replaces it quietly)
     const f = () => { const m = location.hash.match(/^#\/globe3d\/([\d.]+)/); if (m) { const v = Math.min(T_MAX, +m[1]); liveRef.current = false; if (playRef.current.on) togglePlayRef.current(); setT(v);
