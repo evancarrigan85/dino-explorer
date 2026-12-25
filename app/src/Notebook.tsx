@@ -1,6 +1,6 @@
 // The page of the field notebook for one place (engine/notes.ts): everybody who lives here, a shadow until you have seen them do something, and what you saw. A line that is still empty says what to look out for.
 import { useEffect, useState } from 'react';
-import { Creature } from './creatures/Creature';
+import { Creature } from './creatures/Lazy';
 import { count, forget, onNote, page } from './engine/notes';
 import { FEELS, type Regard } from './engine/regard';
 export interface Lives { name: string; sheet: string; can: Regard[] }

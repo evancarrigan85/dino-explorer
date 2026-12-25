@@ -1,11 +1,12 @@
 // Hair and hats of the children who walk along (child.ts, docs/PARTY.md), as a hand would draw them: a few big sure locks, each one stroke from its root to its point, laid over a close cap; and what is worn on top.
 // Every lock is a ribbon with a mesh of its own, so its point stays a point however small it is painted, and the painter knows how far along it and how far across it each place lies (paint.ts draws its strokes by that).
 // Places are on the head, in shares of its height: u forward, v up from the chin (0) to the crown (1), w out to its right. Nothing is chance: `hash` says how each lock differs from the next.
+// (Only what sculpts needs this: sculptor.ts. Nothing the page itself runs on may import it.)
 import { hash } from '../draw';
 import type { Skin, V3 } from './sculpt';
 /** what a hat is made of, for the painter; info's second number says which of its colours: 0 its own, 1 its trimming, 2 the spikes, 3 white, 4 black, 5 a felt tooth, 6 the wool of a bobble */
 export const HAT = 37, HAIRED = 20;
-export const HATNAMES = ['none', 'bobble', 'sunhat', 'dino'] as const; export type HatName = typeof HATNAMES[number];
+import type { HatName } from './hats'; export { HATNAMES, type HatName } from './hats';
 type P4 = [number, number, number, number];
 const TAU = Math.PI * 2, mix = (a: number, b: number, u: number) => a + (b - a) * u, cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -22,10 +23,6 @@ function ribbon(b: Bit, P: P4[], c: V3, id: number, fine: number, flat = 0.42, d
   for (let i = 0; i <= rows; i++) { const u = i / rows, q = on(u), p: V3 = [q[0], q[1], q[2]], a = on(u - 0.04), z = on(u + 0.04), t = unit([z[0] - a[0], z[1] - a[1], z[2] - a[2]]), o = sub(p, c), k = dot(o, t), up = unit([o[0] - t[0] * k, o[1] - t[1] * k, o[2] - t[2] * k]), side = cross(t, up), w = Math.max(0.002, q[3]);
     for (let j = 0; j < cols; j++) { const h = j / cols * TAU, x = Math.cos(h), y = Math.sin(h); b.pos.push(...[0, 1, 2].map(m => p[m] + side[m] * x * w + up[m] * y * w * flat)); b.nor.push(...unit([0, 1, 2].map(m => side[m] * x * flat + up[m] * (y + 0.0001)) as V3)); b.info.push(mix(0.62, 1, cl(u * 1.8)) * (y < -0.1 ? 0.55 : 1), stuff === HAIRED ? id + 0.5 + x * 0.45 : tone, stuff, stuff === HAIRED ? down ? down(p) : -Math.max(0.003, u) : 0); if (i < rows) { const A = at + i * cols + j, B = at + i * cols + (j + 1) % cols; b.tri.push(A, A + cols, B, B, A + cols, B + cols); } } } }
 
-/** what hangs free: where it turns (on the head), how long it is, and places its picture must hold. Under a hat a ponytail is tied low */
-export const TAILS: Record<string, (a: number, hat: boolean) => { root: V3; long: number; at: V3[] }> = {
-  ponytail: (a, hat) => hat ? { root: [-0.46, 0.38, 0], long: 0.66 - 0.1 * a, at: [[-0.66, 0.1, 0], [-0.62, -0.24, 0]] } : { root: [-0.5, 0.74, 0], long: 0.86 - 0.14 * a, at: [[-0.76, 0.42, 0], [-0.72, 0, 0]] }, braids: a => ({ root: [-0.1, 0.24, 0.36], long: 0.62 - 0.08 * a, at: [[-0.02, 0, 0.5], [0.02, -0.36, 0.55]] }),
-  long: a => ({ root: [-0.3, 0.3, 0], long: 0.86 - 0.16 * a, at: [[-0.4, 0, 0.3], [-0.42, -0.42, 0.25]] }), straight: a => ({ root: [-0.26, 0.34, 0], long: 0.56 - 0.08 * a, at: [[-0.36, 0, 0.36], [-0.36, -0.2, 0.32]] }) };
 /** `shell`: the close cap under the locks, a ball lying back on the skull (its middle, half its size, how far it leans back), and how thin the hair is on it; `bits`: the locks; `ties`: hair bobbles */
 export interface Hairdo { shell: { c: V3; r: V3; rot: number }; thin: boolean; bits: Bit; ties: { c: V3; r: number }[] }
 export function hairdo(style: string, a: number, q: number, hat: HatName, down: (p: V3) => number): Hairdo { const { c: C, r: R } = skullOf(a), b = none(), ties: Hairdo['ties'] = [], fine = Math.sqrt(q), w = (i: number, j = 0) => hash(i * 1.7 + 3, j + 17) - 0.5; let id = 0;
@@ -90,8 +87,6 @@ export const WORN: Record<Exclude<HatName, 'none'>, { v: number; up: number; f: 
 /** a hat sits on the hair and presses it down: what lies above its edge is laid close, so none comes through */
 function press(b: { pos: number[] | Float32Array }, hat: Exclude<HatName, 'none'>, a: number) { const { c: C, r: R } = skullOf(a), h = WORN[hat]; for (let i = 0; i < b.pos.length; i += 3) { const p = [0, 1, 2].map(k => b.pos[i + k]), over = p[1] - h.v - h.up * p[0], t = sm(-0.10, 0.0, over); if (!t) continue; const d = Math.hypot((p[0] - C[0]) / R[0], (p[1] - C[1]) / R[1], p[2] / R[2]), most = 1.045; if (d <= most) continue; const k = mix(d, most, t) / d; for (let m = 0; m < 3; m++) b.pos[i + m] = C[m] + (p[m] - C[m]) * k; } }
 export const pressed = press;
-/** places a hat's picture must hold: on the head, and how far round each */
-export const HATS_AT: Record<HatName, [V3, number][]> = { none: [], bobble: [[[-0.12, 1.2, 0], 0.2], [[0, 0.8, 0], 0.6]], sunhat: [[[-0.05, 0.75, 0], 0.98]], dino: [[[-0.05, 1.1, 0], 0.32], [[0, 0.8, 0], 0.68], [[-0.6, 0.6, 0], 0.2]] };
 export function hatOf(hat: Exclude<HatName, 'none'>, a: number, q: number): Bit { const b = none(), { c: C, r: R } = skullOf(a), W = WORN[hat], fine = Math.sqrt(q), n = (k: number) => Math.max(6, Math.round(k / fine)), dir = (th: number, g: number): V3 => [Math.sin(th) * Math.cos(g), Math.cos(th), Math.sin(th) * Math.sin(g)];
   // how far down from the crown the edge lies, each way round
   const rim = (g: number) => { let th = 1.3; for (let i = 0; i < 9; i++) { const u = C[0] + Math.sin(th) * Math.cos(g) * R[0] * W.f; th += (Math.acos(cl((W.v + W.up * u - C[1]) / (R[1] * W.f), -1, 1)) - th) * 0.7; } return th; }, on = (th: number, g: number, f: number): V3 => { const d = dir(th, g); return [C[0] + d[0] * R[0] * f, C[1] + d[1] * R[1] * f, d[2] * R[2] * f]; };

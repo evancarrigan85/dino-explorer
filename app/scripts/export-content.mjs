@@ -339,7 +339,11 @@ fs.writeFileSync(path.join(OUT, 'sites.json'), JSON.stringify(sites, null, 1)); 
       for (const h of m.how) { if (!['documented', 'inferred', 'imagined'].includes(h.status)) bad.push(m.id + ': how sure? ' + h.says); for (const k of h.refs) if (!refs[k]) bad.push(m.id + ': unverified paper ' + k); h.refs = h.refs.filter(k => refs[k]).map(k => ({ a: refs[k].authors[0].replace(/^[A-Z]{3,}$/, n => n[0] + n.slice(1).toLowerCase()), y: refs[k].year, t: refs[k].title, d: refs[k].doi })); }
       Object.assign(m, { t: x.t, sz: x.sz, at: x.s && x.s[0] ? x.s[0][2].split(' — ')[0] : '', scenes: atHome(m.name, x.n, ...(m.also || [])) }); }
     if (bad.length) { console.error('PROBLEMS: families: ' + bad.join('; ')); process.exit(1); }
-    fs.writeFileSync(path.join(OUT, 'families.json'), JSON.stringify(fams)); console.log('content: families, ' + fams.map(f => f.id + ' ' + f.members.length).join(', ')); }
+    fs.writeFileSync(path.join(OUT, 'families.json'), JSON.stringify(fams)); // (and as the family's page wants them: a file for each family, with what its page says of each member and no more; and for all of them how each takes to the child, its own habit, and whether it eats plants off the ground or the trees: party.ts asks no more)
+    const CH = JSON.parse(fs.readFileSync(path.join(OUT, 'characters.json'), 'utf8')); fs.rmSync(path.join(OUT, 'family'), { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'family'), { recursive: true });
+    for (const F of fams) fs.writeFileSync(path.join(OUT, 'family', F.id + '.json'), JSON.stringify({ ...F, members: F.members.map(m => { const c = CH[m.id]; return c ? { ...m, nature: { pair: c.pair, wants: c.wants, says: c.tell.says, ...(c.job ? { job: c.job } : {}) } } : m; }) }));
+    fs.writeFileSync(path.join(OUT, 'habits.json'), JSON.stringify(Object.fromEntries(Object.entries(CH).map(([id, c]) => [id, { keys: c.tell.keys, ...(c.loop.some(l => l[0] === 'graze' || l[0] === 'browse') ? { grazes: 1 } : {}) }]))));
+    fs.writeFileSync(path.join(OUT, 'tempers.json'), JSON.stringify(Object.fromEntries(Object.entries(CH).map(([id, c]) => [id, c.temper])))); console.log('content: families, ' + fams.map(f => f.id + ' ' + f.members.length).join(', ')); }
   // the family trees (data_trees.js, as on the atlas page's Life tab): each a nest of branches, each with the new feature it added; an animal hangs on
   // the branch with the longest matching path (worked out by the globe from life.json, as the page does); each tree with its verified papers (t:<id>)
   {

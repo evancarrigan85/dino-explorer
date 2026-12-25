@@ -2,7 +2,7 @@
 // A look is kept on the device as places in these lists, so a new thing goes at the END of its list and nothing kept before changes; the chooser has an order of its own (Walkers.tsx).
 import type { Sheet } from './draw';
 import { CHILDREN, HAIRDOS, shapeOf } from './cast';
-import { HATNAMES } from './body/hair';
+import { HATNAMES } from './body/hats';
 import type { KidId, Look } from './walkers';
 export const SKINS = ['#f1cfb2', '#e3b48c', '#cb9166', '#a56f47', '#7c4c30', '#543122', '#fae1cf'], HAIRS = ['#1d1512', '#3a2416', '#6b4226', '#a8713a', '#d9b36a', '#93421f', '#cf5f22', '#8d6a49', '#b8955c'], STYLES = HAIRDOS, SHIRTS = ['#d8492c', '#2f8f83', '#e0a52c', '#4f7fc4', '#8a5bb0', '#5f9a3f'], HATS = HATNAMES;
 /** a jacket printed with small dinosaurs: its cloth, and the two colours they are in (0 is the plain jacket, in the shirt's own colour) */

@@ -4,12 +4,12 @@
 // Its first moment is kept as a small picture (public/meet, made by app/scripts/meet.cjs from this same code), so that the animal is there almost as soon as its name; the living land takes over from it at that moment.
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { Sheet } from './draw';
-import { sheetOf } from './Creature';
+import { castSheet as sheetOf } from './who';
 import { loadPacks, packsIn } from '../textures/packs';
 import { leads, solidOf } from './crowd';
 import { run, wake } from '../engine/pace';
-import { afresh, eased, grain, weary } from '../engine/ease';
-import { ask as sculptIt } from './body/paint';
+import { afresh, eased, grain, lean, weary } from '../engine/ease';
+import { ask as sculptIt, expectKin, wholly } from './body/paint';
 import { onLand, onPage, renewed, stage, stages, type Scene } from '../engine/stage';
 import { COUNTRIES } from '../land/world';
 import { Outing } from './outing';
@@ -20,7 +20,7 @@ const FPS = matchMedia('(pointer: coarse)').matches ? 30 : 60;
 /** `name`: what the line under the picture calls it */
 export function Stroll({ id, scene, label, className, name, fail }: { id: string; scene: string; label: string; className?: string; name?: string; /** the stage cannot paint here after all */ fail: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null), s = sheetOf(id)!, body = solidOf(s) as Sheet, nth = useSyncExternalStore(renewed, stages);   // (nth: the stage was taken away and there is another: begin again)
-  useEffect(() => { const c = cv.current, G = stage(); if (!c) return; if (!G) { fail(); return; } if (nth) { delete c.dataset.drawn; delete c.dataset.shown; } const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, wet = !!COUNTRIES[scene].under, rest = still ? 36 : 0;
+  useEffect(() => { expectKin(); /* (the painter knows the children and the dogs from its first line) */ const c = cv.current, G = stage(); if (!c) return; if (!G) { fail(); return; } if (nth) { delete c.dataset.drawn; delete c.dataset.shown; } const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, wet = !!COUNTRIES[scene].under, rest = still ? 36 : 0;
     const out = () => new Outing(s, scene, walkers(), still, wet, (x, z) => G.at(scene, x, z), boatOf); let O = out(), next: Outing | null = null, last = -1, seen = true, w = 0, h = 0, dpr = 1, t0 = NaN, now0 = 0, done = false, gap = () => 9, shown: Scene | null = null, wanted = false, said = '', sent = false;
     /** who is where at this moment, and from where we see them; null until they all have bodies */
     const both = (now: number): Scene | null => { if (isNaN(t0) || !shown && !sent) t0 = now / 1000; if (last < 0 || now / 1000 - now0 > 3) t0 += Math.max(0, now / 1000 - now0 - 0.03) * (now0 ? 1 : 0); now0 = now / 1000; if (!O.ready()) { sculptIt(body.id, 3); return null; } const t = still ? rest : now / 1000 - t0;
@@ -33,12 +33,12 @@ export function Stroll({ id, scene, label, className, name, fail }: { id: string
     const broken = () => { if (!G.broken) return false; fail(); return true; };
     // (the stage's own canvas lies over this one, so that nothing is copied from one to the other in a frame. This one keeps the names, the marks and the sky behind; the picture is copied into it only when somebody reads it: `held`)
     const ready = leads(), at = () => { const k = still ? Math.min(2, dpr) : grain(dpr); return [Math.round(w * k), Math.round(h * k)]; }, held = () => { if (!shown || !w) return; const [W, H] = at(); G.draw({ ...shown, now: still }, W, H); if (G.painted) g.drawImage(G.cv, 0, 0, W, H, 0, 0, c.width, c.height); };
-    const paint = (now: number) => { if (!w || broken()) return; const S = both(now), [W, H] = at(), slow = !still && weary(); if (!S) { G.has(scene); G.ready(false, scene, slow); return; } let all = G.draw(S, W, H, slow); if (!G.painted) return;
+    const paint = (now: number) => { if (!w || broken()) return; const S = both(now), [W, H] = at(), slow = !still && weary(); if (!S) { G.has(scene); G.ready(false, scene, slow); return; } let all = G.draw(S, W, H, slow, !still && lean()); if (!G.painted) return;
       if (still) { if (!all || !G.settled) return; all = G.draw({ ...S, now: true }, W, H); }   /* (one that holds still is shown when all of it is there, and painted once, exactly) */ G.seen(); if (!shown) c.dataset.still = 'false'; shown = S; if (!still) eased(now, 1000 / FPS); if (wanted || still) { wanted = false; g.drawImage(G.cv, 0, 0, W, H, 0, 0, c.width, c.height); }
       if (all) { done = true; ready(); c.dataset.solid = 'true'; c.dataset.drawn = 'true'; c.dataset.stage = 'true'; c.dataset.shown = S.t.toFixed(2); const B = S.who[1 + O.P.cast.findIndex(m => m.id === O.P.lead)], y = B.y ?? G.at(scene, B.x, B.z), a = onPage(S.eye, W / H, [B.x, y, B.z]), z = onPage(S.eye, W / H, [B.x, y + B.len, B.z]); c.dataset.kid = a && z ? [a[0], z[1], a[1]].map(v => v.toFixed(3)).join(' ') : ''; } };
     // for the checks and for films: go to `t` seconds of the visit, living what leads up to it; how the child and the animal stand there, unpainted (how far the hand is from the skin it goes to, metres); and everybody, with what is wrong
     const go2 = (t: number) => { sent = true; if (!O.ready()) { sculptIt(body.id, 3); return false; } if (next?.ready()) { O = next; next = null; } const n = performance.now(); now0 = n / 1000; t0 = now0 - t; last = 0; both(n); last = -1; wanted = true; return true; };
-    Object.assign(c, { /** its first moment as a picture to keep, `W` wide (app/scripts/meet.cjs) */ keep: (W: number) => { if (!G.settled || !shown || !go2(0)) return null; const S = both(performance.now()), H = Math.round(W * h / w); if (!S) return null; G.draw({ ...S, now: true }, W, H); if (!G.painted) return null; const k = document.createElement('canvas'); k.width = W; k.height = H; k.getContext('2d')!.drawImage(G.cv, 0, 0); return k.toDataURL('image/webp', 0.74); },
+    Object.assign(c, { /** its first moment as a picture to keep, `W` wide (app/scripts/meet.cjs) */ keep: (W: number) => { if (!G.settled || !shown || !wholly() || !go2(0)) return null; const S = both(performance.now()), H = Math.round(W * h / w); if (!S) return null; G.draw({ ...S, now: true }, W, H); if (!G.painted) return null; const k = document.createElement('canvas'); k.width = W; k.height = H; k.getContext('2d')!.drawImage(G.cv, 0, 0); return k.toDataURL('image/webp', 0.74); },
       visit: (t: number) => { const ok = go2(t); wake(); return ok; }, meets: (t: number) => go2(t) ? { gap: gap(), touch: +c.dataset.touch!, way: c.dataset.way, lid: +c.dataset.lid!, land: scene, temper: O.P.temper } : null, party: (t: number) => { if (!go2(t)) return null; for (let i = 4; i > 0; i--) O.at(t - i / 60, 1)!.faults(); const q = O.at(t, w / h || 1)!, f = q.faults(); return { all: O.P.members(), scene: q.q.scene, joined: f.gap, near: f.near, little: f.little, slide: f.slide, skin: f.skin }; },
       getContext: (k: string) => { if (k === '2d') held(); return k === '2d' ? g : null; }, toDataURL: () => { held(); return HTMLCanvasElement.prototype.toDataURL.call(c); } });
     let first: (() => void) | null = null;   // (its kept picture, painted again when the canvas is given another size, which wipes it; and only a new size does)

@@ -1,4 +1,4 @@
-// A scene opened the new way (docs/CORE.md): the only door between the page and the core. The page (Diorama.tsx) asks for it, hands it the canvas, and from then on has the land, the animals and a show to draw with. If there is no chip for it, or
+// A scene opened the new way (docs/CORE.md): the only door between the page and the core. What makes the page live (diorama/live.ts) asks for it, hands it the canvas, and from then on has the land, the animals and a show to draw with. If there is no chip for it, or
 // something it needs does not come, the page is told and draws the scene as it did before.
 import { breathe } from '../engine/pace';
 import { lay, reachOf, type Lay, type Scene, type Walk } from '../diorama/scene';

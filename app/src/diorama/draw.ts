@@ -15,13 +15,12 @@
 import { loadPacks, onPacks, packsIn } from '../textures/packs';
 import { filled } from './leaves';
 import { paintSide, seenSide } from './side';
-import { paintSolid, solidGone } from './solid';
 import { carcass, drawnAs } from '../creatures';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, snagOf, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
 import { canPaint } from '../creatures/body/paint';
 import { landUnder, litGround } from './terrain';
-import { mood, gust, lightNow, onGround, overAll, misty, hazeGone, seaLight, type Mood } from './weather';
+import { mood, gust, lightNow, onGround, overAll, misty, cloudSoon, hazeGone, seaLight, type Mood } from './weather';
 import { beat, busy } from './room';
 import { solids, inTheRound, solidShadeOf, type Lying } from './bodies';
 import { figure, shadow, spot, planOf, cutOf, posed, hurry, boxOf, stands, UP, ACCENT, type Fig } from './figures';
@@ -162,11 +161,13 @@ function keptTree(c: CanvasRenderingContext2D, PAL: Pal, v: View, tr: Lay['trees
 // In a moving picture everything that does not change is drawn once and kept as a small picture: a tree, a boulder, a body that has lain where it is, and the logs, prints and nests on the
 // ground as one layer. Pinched closer or farther, the picture that is there is stretched; it is made again at its new size once the hand rests, a few in each frame.
 interface Pic { n: number; cv: HTMLCanvasElement; ppm: number; dpr: number; x: number; y: number; w: number; h: number; use: number }
-const PICS = new Map<string, Pic>(); let picsOf: Lay | null = null, picPx = 0, picLeft = 0, picPpm = 0, picAt = 0, rested = true, picLack = false, frameNo = 0, picNo = 0, picRush = true, picBorn = 0, picFor: Lay | null = null; onPacks(() => { picsOf = null; });
+const PICS = new Map<string, Pic>(); let picsOf: Lay | null = null, picPx = 0, picLeft = 0, picPpm = 0, picAt = 0, rested = true, picLack = false, frameNo = 0, picNo = 0, picRush = true, picBorn = 0, picFor: Lay | null = null, landed: Lay | null = null; onPacks(() => { picsOf = null; });
 const MOST = 1.6e6, ALLOW = 26e6;   // (no one picture larger than this many pixels, nor all of them together: a phone closes a page that keeps too much)
 const lose = (k: string) => { const q = PICS.get(k); if (q) { picPx -= q.cv.width * q.cv.height; q.cv.width = 0; PICS.delete(k); } };
+/** land with thickness has a painter of its own (solid.ts): a piece that comes only with a scene that has such land (live.ts asks for it, and waits). Without it the land is drawn flat */
+let thick: typeof import('./solid') | null = null; export const thickLand = () => import('./solid').then(m => thick = m), solidRan = () => ({ ...(thick?.solidRan ?? { on: false, sheets: 0, hidden: 0 }) });
 /** let go of every kept picture */
-export const picsGone = () => { solidGone(); for (const k of [...PICS.keys()]) lose(k); picsOf = picFor = null; if (flat) { flat.cv.width = 0; flat = null; } hazeGone(); airGone(); shown = ''; last = null; };
+export const picsGone = () => { thick?.solidGone(); for (const k of [...PICS.keys()]) lose(k); picsOf = picFor = null; if (flat) { flat.cv.width = 0; flat = null; } hazeGone(); airGone(); shown = ''; last = null; };
 function picsFor(L: Lay, v: View) { const now = performance.now(); frameNo++; if (picsOf !== L) { for (const k of [...PICS.keys()]) lose(k); picsOf = L; picRush = picLack = true; if (picFor !== L) { picFor = L; picBorn = now; } picAt = -1e9; picPpm = v.ppm; } if (v.ppm !== picPpm) { picPpm = v.ppm; picAt = now; } rested = now - picAt > 220; if (!picLack) picRush = false; else if (picRush && !PICS.size && now - picBorn < 2500 && !packsIn() && document.documentElement.dataset.packs !== '0') { picLeft = 0; return; }   /* (their surfaces are a moment away, textures/packs.ts: they are waited for, or every tree would be made twice) */
   picLeft = picRush ? 40 : 5; picLack = false; }   // (until everything has been there once, more of each frame goes to it)
 /** `key`'s picture at (bx, by): `l`, `up`, `r`, `down` how far it reaches from there, `make` draws it there on a page of its own (without it, only what is kept already is shown). False while it is still to be made */
@@ -225,14 +226,14 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
   if (L.scene.side) { groundRan.lit = true; if (!o.all) { const now = performance.now(); beat(now); if (picFor !== L) { picFor = L; picBorn = now; } if (now - picBorn < 6000 && !packsIn() && document.documentElement.dataset.packs !== '0') { void loadPacks(); return false; }   /* (the surfaces of rock, sand and skin are a moment away: they are waited for, or the whole back of it would be painted twice) */ } return paintSide(cv, L, W, v, t, o, pose); }
-  if (L.solid) { const done = paintSolid(cv, L, W, v, t, o); if (done !== null) { groundRan.lit = true; return done; } }   // (land with thickness: solid.ts)
+  if (L.solid && thick) { const done = thick.paintSolid(cv, L, W, v, t, o); if (done !== null) { groundRan.lit = true; return done; } }   // (land with thickness: solid.ts)
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; const live = !o.all && o.under;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
   const P = (p: number[]) => toScreen(v, p[0], p[1]), path = (pts: number[][]) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   const M = mood(L, t), under = live ? landUnder(live.land, L, v, M, t) : 'none', land = live ? null : litGround(L, v, M, t), lit = under !== 'none' || !!land; groundRan.lit = lit; let done = under === 'none' || under === 'whole'; const cr = Math.cos(v.rot), sr = Math.sin(v.rot);
   const T: Thing[] | null = live && lit ? [] : null, put = (id: string, r: Box, ref: unknown, sig: string, d: () => void) => { if (T) { if (r[0] < v.w && r[1] < v.h && r[2] > 0 && r[3] > 0) T.push({ id, r, ref, sig, d }); } else d(); };
-  if (live) { beat(performance.now()); if (!T) { c.clearRect(0, 0, v.w, v.h); last = null; } picsFor(L, v); lightOver(live.light, v, M, lit); if (under === 'wait') { picLack = true; if (frameNo % 6 === 1) solids(figsOf(), t, v.rot, v, false); return false; } } else last = null;   // (while the land is on its way the animals are asked for)
+  if (live) { beat(performance.now()); if (!T) { c.clearRect(0, 0, v.w, v.h); last = null; } picsFor(L, v); lightOver(live.light, v, M, lit); if (under === 'wait') { picLack = true; if (frameNo % 6 === 1) solids(figsOf(), t, v.rot, v, false); else { const w = W.find(q => q.minds); if (w) pose(w, t); if (frameNo > 1) cloudSoon(); } return false; } if (T && landed !== L) { landed = L; picLack = true; c.clearRect(0, 0, v.w, v.h); last = null; return false; } } else last = null;   // (while the land is on its way the animals are asked for; and what they do, and the shape of the mist, is worked out a little in each frame, not all in the first picture. The land itself then stands a frame before what is on it: the trees and the bodies come one after another in any case)
   if (lit) { if (land) c.drawImage(land, 0, 0, v.w, v.h); }   // the lit ground (terrain.ts): copied into a still picture, lying below a moving one; without WebGL 2, the plain one that follows
   else {
   // the flat grounds, under any tile not made yet

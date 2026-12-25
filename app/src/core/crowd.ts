@@ -1,5 +1,5 @@
 // Who is where, at any moment, for whoever draws and for the page (types.ts Crowd). The deciding is done in a worker, ahead of the clock (crowd.worker.ts); its steps are kept here a few seconds back and a little way forward, and a frame is
-// read between two of them. If the worker falls behind, the clock waits for it (Diorama.tsx): an animal may stand a moment longer, but it never jumps.
+// read between two of them. If the worker falls behind, the clock waits for it (diorama/live.ts): an animal may stand a moment longer, but it never jumps.
 import type { Minds } from '../diorama/behave';
 import type { You } from '../diorama/you';
 import { fit, pose, type Cast, type Lay, type Pose, type Scene, type Walk } from '../diorama/scene';

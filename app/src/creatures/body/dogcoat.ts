@@ -1,11 +1,10 @@
 // What today's two dogs have that no other animal here has (kin/dogs.ts): a head built small and sure, as a hand would draw it, ears that stand like two dishes (Stuart) or hang and swing (Declan), long hair in
 // a few big locks, each one stroke from its root to its point, a tongue, and a green ball. Everything here is worked out from the body's own joints. paint.ts (`dog`) draws on it.
+import { FEATHER, INNER, TONGUE, BALL, EARLOCK } from './stuff'; export { FEATHER, INNER, TONGUE, BALL, EARLOCK };
 import { edge, sideOf } from './faces';
 import type { Body } from './plans';
 import { backAt } from './flesh';
 import { ball, sheet, type Cord, type Lump, type Rod, type Skin, type V3 } from './sculpt';
-/** the painter's words for: a lock of long hair (info: its number and how far across it, then how far along it; from EARLOCK on, one of an ear's), the inside of an ear that stands up, a tongue, a ball in the mouth */
-export const FEATHER = 31, INNER = 32, TONGUE = 38, BALL = 39, EARLOCK = 400;
 type At = (u: number, v: number, w?: number) => V3;
 const mix = (a: number, b: number, u: number) => a + (b - a) * u, sm = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, by = (a: V3, d: V3, k: number): V3 => [a[0] + d[0] * k, a[1] + d[1] * k, a[2] + d[2] * k];

@@ -4,25 +4,15 @@
 //
 // Heights are metres above the water when no flood is on. Three kinds of ground meet: water beds (below 0), low ground (a sandbar, an old flood way, a marsh) and the plain, which stands above both. Where the plain
 // ends there is a bank: here and there a small cliff in steps, elsewhere a slope a herd can walk down. `bank` below is the distance in from that edge.
-import { hash, type Decision, type Lay, type Part, type Scene, type Tree } from './scene';
+import { hash, type Lay, type Tree } from './scene';
 import { bed, palOf, snagOf, vn } from './lands';
 import { cells, ring } from './cells';
 import { groundAt, rgb } from './heights';
 const UP = 0.8;   // (figures.ts UP: kept here so that the helper beside the page need not bring the figures)
 
-/** what a scene file says of its solid land (`solid_land`). Heights in metres; how sure each is stands in `decisions`, in the same words as the rest of the scene */
-export interface SolidLand { from: string; plain_m: number; bar_m?: number; levee_m?: number; cut_m?: number; roll?: number;
-  sink?: Record<string, number>;       // a stretch of country (its part's name) that lies lower than the plain, in metres
-  ramps?: number[][];                  // [x, y, radius]: places where the bank is a slope
-  steep?: number[][];                  // [x, y, radius]: places where it is a cliff
-  logs?: number[][]; stumps?: number[][]; blocks?: number[][];   // [x, y, length, which way it lies, thickness, 1 if its roots are on it]; [x, y, thickness, height]; [x, y, width]
-  ground?: Part[]; decisions?: Record<string, Decision> }
+import type { SolidLand } from './wantssolid';
+export { solidScene, wantsSolid } from './wantssolid';
 declare module './scene' { interface Scene { solid?: boolean; solid_land?: SolidLand } interface Lay { solid?: SolidGround } }
-
-/** is a scene's land to be drawn solid: when its file says so, or the address asks (?solid=1) */
-export const wantsSolid = (s: Scene) => !!s.solid_land && !s.side && !s.stand && !/[?&]ground=plain/.test(location.hash) && (s.solid || /[?&](solid|core)=1/.test(location.hash));
-/** the scene with its solid parts laid in: what lies about can then be tapped and is listed with how sure it is, like everything else in it */
-export function solidScene(s: Scene): Scene { if (!wantsSolid(s)) return s; const q = s.solid_land!; return { ...s, solid: true, ground: [...s.ground, ...(q.ground || [])], decisions: { ...s.decisions, ...(q.decisions || {}) } }; }
 
 /** is there room to live here: can one that may tread where `ok` says get to a good stretch of ground from this place, or is it shut in between a bank and a log? */
 export function roomy(ok: (x: number, y: number) => boolean, x: number, y: number, want = 170) { const seen = new Set<number>([0]), Q: number[][] = [[0, 0]]; for (let i = 0; i < Q.length; i++) { const [a, b] = Q[i]; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const A = a + u, B = b + v, k = A * 4096 + B; if (seen.has(k) || Math.abs(A) > 30 || Math.abs(B) > 30) continue; seen.add(k); if (ok(x + A * 1.5, y + B * 1.5) && ok(x + (a + u / 2) * 1.5, y + (b + v / 2) * 1.5)) Q.push([A, B]); } if (Q.length >= want) return true; } return false; }

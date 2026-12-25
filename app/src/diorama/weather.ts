@@ -21,6 +21,8 @@ let puff: HTMLCanvasElement | null = null;
 const cloudOf = () => { if (puff) return puff; puff = document.createElement('canvas'); puff.width = puff.height = 256; const c = puff.getContext('2d')!; for (let i = 0; i < 26; i++) { const a = hash(i, 1, 201) * TAU, d = 74 * Math.sqrt(hash(i, 2, 201)), x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d * 0.7, r = 26 + 26 * hash(i, 3, 201), g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); } return puff; };
 let dark: HTMLCanvasElement | null = null;
 const shade = () => { if (dark) return dark; const s = cloudOf(); dark = document.createElement('canvas'); dark.width = dark.height = 256; const c = dark.getContext('2d')!; c.drawImage(s, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#0e1730'; c.fillRect(0, 0, 256, 256); return dark; };
+/** the soft shape all clouds and mist are laid with, made before the first picture needs it */
+export const cloudSoon = () => { shade(); };
 
 type Put = (x: number, y: number) => [number, number];
 // things tied to the ground on a drifting square lattice `G` metres wide: each keeps its place in the pattern as the pattern moves down the wind

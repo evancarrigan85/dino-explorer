@@ -14,12 +14,14 @@ import { swimOf } from './body/swim';
 import type { V3 } from './body/sculpt';
 import type { Move, Pose } from '../engine/types';
 import { slow, Spring } from '../engine/spring';
-import charactersJson from '../content/characters.json';
+import habitsJson from '../content/habits.json';
 import { pace, walkAt } from './gait';
 import { FIRST, Friend, OFF, ON, on, poseOf, temperOf, type Extra, type Moment, type Place, type Plan } from './friend';
 import { TALL, type DogId, type KidId, type Walkers } from './walkers';
 import { kidSheet, seaside } from './look';
 import { doDog, DOG_LONG, type DogDoing } from './dogs';
+/** each animal's own habit, moment by moment, and whether it eats plants: from its character (content/characters), without the words and the papers */
+const HABITS = habitsJson as unknown as Record<string, { keys: [number, Pose][]; grazes?: 1 } | undefined>;
 
 export type Who = KidId | DogId;
 export type SceneId = 'hello' | 'beside' | 'howbig' | 'upyougo' | 'copycat' | 'footprint' | 'small' | 'nose' | 'looking' | 'palm' | 'shown';
@@ -259,9 +261,9 @@ export class Party {
 
   // ── what it does about it ──
   /** a plant-eater */
-  private get grazes() { const L = (charactersJson as unknown as Record<string, { loop?: [string, number][] } | undefined>)[this.s.id]?.loop; return !!L?.some(l => l[0] === 'graze' || l[0] === 'browse'); }
+  private get grazes() { return !!HABITS[this.s.id]?.grazes; }
   /** its own habit (content/characters), `u` seconds in */
-  private tell(u: number): Pose { const K = (charactersJson as unknown as Record<string, { tell?: { keys: [number, Pose][] } } | undefined>)[this.s.id]?.tell?.keys; if (!K || u <= 0 || u >= K[K.length - 1][0]) return {}; let i = 1; while (i < K.length - 1 && K[i][0] < u) i++; const [a, p] = K[i - 1], [z, q] = K[i], f = sm(a, z, u), out: Pose = {}; for (const k of new Set([...Object.keys(p), ...Object.keys(q)]) as Set<Move>) out[k] = (p[k] ?? 0) * (1 - f) + (q[k] ?? 0) * f; return out; }
+  private tell(u: number): Pose { const K = HABITS[this.s.id]?.keys; if (!K || u <= 0 || u >= K[K.length - 1][0]) return {}; let i = 1; while (i < K.length - 1 && K[i][0] < u) i++; const [a, p] = K[i - 1], [z, q] = K[i], f = sm(a, z, u), out: Pose = {}; for (const k of new Set([...Object.keys(p), ...Object.keys(q)]) as Set<Move>) out[k] = (p[k] ?? 0) * (1 - f) + (q[k] ?? 0) * f; return out; }
   /** where its head is while they sit and watch it eat */
   private watched(u: number): V3 { const g = this.grazes ? sm(2, 3.4, u) * (1 - sm(7.6, 8.6, u)) : 0, e = this.rest.eye; return [e[0] + g * 0.2, mix(e[1], Math.min(e[1], 0.5), g), 0]; }
   /** what it does itself at a moment, for the bodies' own sums (body/pose.ts) */

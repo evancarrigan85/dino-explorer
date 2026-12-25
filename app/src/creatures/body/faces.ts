@@ -2,6 +2,7 @@
 // the jaw's own muscle behind it, a nostril with a rim, a throat that runs down into the neck, ears with a hollow in them. Lengths are shares of the skull: forward from its back, up, and out to the side.
 // What the skull shows (its outline, where the eye and the nose lay) comes in measured; lips, lids, cheeks and ears are inferred from living animals.
 import type { Body } from './plans';
+import { cornerOf, edge } from './edge'; export { cornerOf, edge };
 import { sheet, type Cord, type Lump, type Rod, type Skin, type Shape, type Station, type V3 } from './sculpt';
 /** the kinds of face */
 export type Face = 'hunter' | 'raptor' | 'croc' | 'bill' | 'duck' | 'horned' | 'armoured' | 'long' | 'low' | 'beaked' | 'elephant' | 'cat' | 'dog' | 'bear' | 'horse' | 'goat' | 'bison' | 'rhino' | 'sloth';
@@ -20,10 +21,8 @@ const LOOK: Record<Face, Look> = {
   bison: { brow: 0.6, stern: -0.1, cheek: 0.6, jowl: 1, lip: 0.03, open: [0.5, 0.64], pad: 1.25, box: 2.3, chin: 0.9 }, rhino: { brow: 0.7, stern: 0, cheek: 0.7, jowl: 1, lip: 0.036, open: [0.42, 0.46], pad: 1, box: 2.4, chin: 0.8 },
   sloth: { brow: 0.6, stern: 0, cheek: 0.7, jowl: 0.9, lip: 0.028, open: [0.46, 0.6], pad: 0.9, box: 2.2, chin: 0.7 } };
 type Row = [number, number, number, number]; const mix = (a: number, b: number, u: number) => a + (b - a) * u;
-/** the skull's or the jaw's outline at u: 1 its upper edge, 2 its lower, 3 its half-width */
-export const edge = (P: Row[], u: number, k: 1 | 2 | 3) => { let i = 0; while (i < P.length - 2 && P[i + 1][0] < u) i++; const p = P[i], q = P[i + 1], f = Math.max(0, Math.min(1, (u - p[0]) / (q[0] - p[0] || 1))); return p[k] + (q[k] - p[k]) * f; };
 const OWN = new WeakMap<Body, Look>();
-export const lookOf = (b: Body): Look => { if (!b.look) return LOOK[b.face ?? 'dog']; let q = OWN.get(b); if (!q) OWN.set(b, q = { ...LOOK[b.face ?? 'dog'], ...b.look }); return q; }, cornerOf = (b: Body) => b.lip ?? b.hinge[0] + 0.1;
+export const lookOf = (b: Body): Look => { if (!b.look) return LOOK[b.face ?? 'dog']; let q = OWN.get(b); if (!q) OWN.set(b, q = { ...LOOK[b.face ?? 'dog'], ...b.look }); return q; };
 /** how square the skull is above and below at u, and at what height it is widest: its lower half runs straight down to the lips where the mouth is */
 const cut = (b: Body, u: number): [bu: number, bd: number, at: number] => { const L = lookOf(b), shut = Math.max(0, Math.min(1, (u - cornerOf(b) + 0.14) / 0.16)), box = L.box ?? b.box ?? 2.3; return [box, mix(box, b.dog ? 2.7 : 4.4, shut), L.axis ? Math.max(0.25, Math.min(0.75, (mix(L.axis[0], L.axis[1], u) - edge(b.skull, u, 2)) / (edge(b.skull, u, 1) - edge(b.skull, u, 2)))) : mix(0.5, L.low ?? 0.5, shut * 0.6 + 0.4)]; };
 /** how far out the skull's side is at u, at a height v */

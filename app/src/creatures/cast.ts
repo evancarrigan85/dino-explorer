@@ -4,7 +4,7 @@
 import type { Sheet } from './draw';
 import { SHEETS } from './sheets';
 import { KIN } from './kin';
-import { HATNAMES, type HatName } from './body/hair';
+import { HATNAMES, type HatName } from './body/hats';
 const T = { plan: 'theropod', head: 'tyrant', fingers: 3, coat: 'scales' as const, neck: 0.12, body: 0.19 };
 const M = { plan: 'quad', coat: 'fuzz' as const, tailUp: -0.12, bend: 0.03, pitch: 0.3, line: 0.0045 };
 const D = { ...M, head: 'dog', hip: 0.42, shoulder: 0.42, body: 0.4, girth: 0.09, tail: 0.24, stub: 4, neck: 0.14, neckR: 0.065, neckUp: 0.45, skull: 0.18, leg: 0.03, paw: 0.045, claw: 0.01, fur: 0.012, ears: 0.18, tuck: 0.88 };

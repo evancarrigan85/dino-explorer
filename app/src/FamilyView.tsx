@@ -3,36 +3,44 @@
 // true thing about it and how that is known; the whole family stands under it at one scale, with the reader beside them. From any scene it is two
 // taps: the animal, then “Meet the family”. They did not all live together, and the page says so.
 import { useEffect, useRef, useState } from 'react';
-import familiesJson from './content/families.json';
-import charactersJson from './content/characters.json';
+import { KIN, membersOf } from './atlas';
+import { behind, bring, Coming, Lost, Unmoved, useBehind } from './pieces';
 import { Badge } from './Evidence';
 import type { Status } from './types';
 import type { Character } from './engine/types';
 import type { Home } from './GlobeLife';
-import { Creature, sheetOf, room } from './creatures/Creature';
-import { Meeting } from './creatures/Meeting';
+import { alive, Creature, sheetOf, room } from './creatures/Creature';
+import type { Meeting as Met } from './creatures/Meeting';
 import { GoHome } from './kin';
 import { readerCm } from './reader';
+import { FIRST_WALKERS, usual, type Walkers as Party } from './creatures/walkers';
 import { Happening, LineUp, WhosComing, companyOf, pretend, useWalkers } from './Walkers';
 
 interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
-interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown }
+interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown; nature?: Pick<Character, 'pair' | 'wants' | 'job'> & { says: string } }
 export interface Family { id: string; name: string; short: string; line: string; land: string; kin?: string; tall?: boolean; members: Member[] }
-export const FAMILIES = familiesJson as unknown as Family[];
 const years = (x: number) => (Math.round(x * 1000) * 1000).toLocaleString('en'), ago = ([a, b]: [number, number]) => a === 0 ? 'Alive today' : a < 1 ? years(a) + (b === 0 ? ' years ago to today' : ' to ' + years(b) + ' years ago') : b < 0.2 ? a + ' million to ' + years(b) + ' years ago' : a === b ? 'About ' + a + ' million years ago' : a + ' to ' + b + ' million years ago';
 
 /** Who it is, under its name (Evan, 24 Dec 2026: “every animal has a personality, behaviors, loops, and a purpose”; “they have to have character … but they also have to be based in science”).
  *  In two voices. First the storyteller's, all of it imagined and marked so: two words that pull against each other, what it wants, and the one habit nobody else has. Then the plain voice of a
  *  fact: what it did for the world it lived in, how sure that is and the paper that says so. One with no paper for that keeps quiet about it. (People are they, and we are we) */
-const CHARACTERS = charactersJson as unknown as Record<string, Character>;
-function Nature({ m, folk }: { m: Member; folk?: boolean }) { const c = CHARACTERS[m.id], we = m.id === 'sapiens', it = we ? 'We' : folk ? 'They' : 'It'; if (!c) return null;
+function Nature({ m, folk }: { m: Member; folk?: boolean }) { const c = m.nature, we = m.id === 'sapiens', it = we ? 'We' : folk ? 'They' : 'It'; if (!c) return null;
   return <section className="fam-nature" aria-labelledby="fam-nature" aria-live="polite"><h2 id="fam-nature" className="fam-hid">{we ? 'What we are like' : folk ? 'What they were like' : 'What it is like'}</h2>
-    <div className="fam-story"><p className="fam-like"><span className="fam-hid">{m.name}. </span><span>{c.pair[0][0].toUpperCase() + c.pair[0].slice(1)} and {c.pair[1]}.</span> <span>{it} want{it === 'It' && 's'} {c.wants}.</span></p><p className="fam-tell">{c.tell.says} <Badge s="imagined" /></p></div>
+    <div className="fam-story"><p className="fam-like"><span className="fam-hid">{m.name}. </span><span>{c.pair[0][0].toUpperCase() + c.pair[0].slice(1)} and {c.pair[1]}.</span> <span>{it} want{it === 'It' && 's'} {c.wants}.</span></p><p className="fam-tell">{c.says} <Badge s="imagined" /></p></div>
     {c.job && <p className="fam-job"><b>{we ? 'What we do' : folk ? 'What they did' : 'Its job'}</b> {c.job.says} <span className="fam-said"><Badge s={c.job.status} /> {c.job.refs.map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a.replace("'", '’')} {r.y}</a>)}</span></p>}
   </section>; }
 
-export function FamilyView({ fam, who }: { fam: string; who?: string }) {
-  const F = FAMILIES.find(f => f.id === fam) || FAMILIES[0], [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true);
+type Visit = typeof Met;
+/** the painters: asked for in the same moment as this page, they take over from the kept pictures when they are here */
+const PAINTERS = behind(() => Promise.all([import('./creatures/Meeting'), alive()]).then(([m]) => m.Meeting)); void PAINTERS.want().catch(() => { /* (the large picture says so) */ });
+/** the large picture: its first moment, kept as a file (public/meet), until the living one stands over it. The file shows those who come at first: where the reader chose others it is not shown, unless nothing else will come */
+function Hero({ at, w, ...P }: Omit<Parameters<Visit>[0], 'label'> & { at: '' | 'here' | 'lost'; w: Party; called: string }) { const { called, ...M } = P, V = PAINTERS.here(), here = at === 'here', lost = at === 'lost', calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !lost, same = usual(w), label = (q: Party) => called + ', drawn in code from the evidence. Going along beside it: ' + companyOf(q);
+  return <>{!calm && (same || lost) && <img className="fam-kept" src={import.meta.env.BASE_URL + 'meet/' + P.id + '.webp'} alt={here ? '' : label(same ? w : FIRST_WALKERS)} aria-hidden={here || undefined} />}{here && V ? <V {...M} label={label(w)} /> : null}{lost && <Unmoved />}</>; }
+
+export function FamilyView({ fam, who }: { fam: string; who?: string }) { const [F, set] = useState<Family | null>(null), [lost, setLost] = useState(false), id = KIN.some(f => f.id === fam) ? fam : KIN[0].id;
+  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who} /> : lost ? <Lost /> : <Coming like="fam" />; }
+function Members({ F, who }: { F: Family; who?: string }) {
+  const [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true);
   useEffect(() => { if (who && F.members.some(q => q.id === who)) setId(who); }, [who, F]);
   useEffect(() => { const u = row.current, li = u?.querySelector<HTMLElement>('[data-id="' + id + '"]')?.closest('li'); if (u && li) u.scrollTo({ left: li.offsetLeft - (u.clientWidth - li.offsetWidth) / 2, behavior: first.current || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); first.current = false; }, [id]);
   const pick = (q: string) => { setId(q); try { history.replaceState(null, '', '#/family/' + F.id + '/' + q); } catch { /* the address is a convenience */ } };
@@ -41,11 +49,11 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') back(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
   // (its own scene; for one that has none yet, the relative nearest in time that has)
   const mid = (q: Member) => (q.t[0] + q.t[1]) / 2, kin = m.scenes.length ? null : F.members.filter(q => q.scenes.length).sort((a, b) => Math.abs(mid(a) - mid(m)) - Math.abs(mid(b) - mid(m)))[0];
-  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), others = FAMILIES.filter(f => f !== F);
+  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), others = KIN.filter(f => f.id !== F.id);
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
-    <section className="fam-hero" ref={hero}><Meeting key={id} id={id} cm={me.cm} scene={m.land || F.land} label={m.name + ', drawn in code from the evidence. Going along beside it: ' + companyOf(w)} className="fam-big" />
-      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button><WhosComing /></section>
+    <section className="fam-hero" ref={hero}><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} at={at} w={w} called={m.name} className="fam-big" />
+      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button>{at !== 'lost' && <WhosComing />}</section>
     <Happening of={hero} />
     <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />

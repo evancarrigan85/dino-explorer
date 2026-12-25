@@ -3,6 +3,7 @@ dist/
 src/content/*.json
 src/content/site/
 src/content/diorama/
+src/content/family/
 public/sil/
 preview/
 public/data/

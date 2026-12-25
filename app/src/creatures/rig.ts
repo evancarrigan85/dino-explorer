@@ -47,8 +47,6 @@ export function pose(s: Sheet, r: Rig, L: Look, I: ReturnType<typeof idle>): Pos
 }
 export const stepOf = (s: Sheet, r: Rig) => r.hind.at[1] * (r.fore ? 0.3 : 0.34) * (s.stride ?? 1);
 export const rigStride = (s: Sheet, r: Rig) => stepOf(s, r) * 2 / DUTY;
-export const rigReach = (r: Rig) => { const e = r.spine[r.spine.length - 1], z = r.spine[0], hi = Math.max(...r.spine.map(n => n[1] + n[2])), hd = [...r.up, ...(r.frill || []), ...(r.horns || []).map(h => [h.at[0] + Math.cos(h.a + h.bend / 2) * h.l, h.at[1] + Math.sin(h.a + h.bend / 2) * h.l] as Pt)].map(p => [e[0] + (p[0] * Math.cos(r.pitch) + p[1] * Math.sin(r.pitch)) * r.K, e[1] + (-p[0] * Math.sin(r.pitch) + p[1] * Math.cos(r.pitch)) * r.K]);
-  return { f: Math.max(...hd.map(p => p[0])) + 0.02, b: -z[0] + 0.012 + (r.club ?? 0) + (r.tailHair ?? 0) * 0.3, up: Math.max(hi + (r.fur ?? 0) + (r.plates ?? 0), ...hd.map(p => p[1] + 0.035)) + 0.012 }; };
 
 // ------------------------------------------------------------------ the painting
 interface Limb { path: Path2D; J: Pt[]; w: number[]; c: Pt[] }

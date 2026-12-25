@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { sceneOf, SITES } from './atlas';
 import type { Scene } from './diorama/scene';
 import { inUnits } from './diorama/units';
-import { solidScene } from './diorama/solidland';
+import { solidScene } from './diorama/wantssolid';
 import { bring, Coming, piece } from './pieces';
 import { PLACES } from './places';
 const WAIT = <Coming like="dio" />, Diorama = piece(() => import('./Diorama').then(m => m.Diorama), WAIT), WalkView = piece(() => import('./Walk').then(m => m.WalkView), WAIT), Living = piece(() => import('./Living').then(m => m.Living), WAIT);

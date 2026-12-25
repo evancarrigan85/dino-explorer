@@ -10,7 +10,7 @@
 <script>
 (function(){/*pieces*/
 var h=location.hash,m=h.match(/^#\/diorama\/([a-z0-9-]+)/),w=/^#?\/?$|^#\/globe3d/.test(h)?'globe':m?'scene':/^#\/family/.test(h)?'family':/^#\/events/.test(h)?'events':/^#\/at/.test(h)?'home':'',L=[],P=window.__pieces;
-if(P){if(m&&S[m[1]]){w=/\/stand\b/.test(h)?'stand':S[m[1]][0];L.push(S[m[1]][1])}L=L.concat(P[w]||[]);L.forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.href=f;document.head.appendChild(l)})}
+if(P){if(m&&S[m[1]]){w=/\/stand\b/.test(h)?'stand':S[m[1]][0];L.push(S[m[1]][1])}L=L.concat(P[w]||[]);if(w==='family')L.push(K[(h.match(/^#\/family\/([a-z-]+)/)||[])[1]]||K.tyrannosaurs);var ask=function(f,low){var l=document.createElement('link');l.rel='modulepreload';if(low)l.fetchPriority='low';l.href=f;document.head.appendChild(l)};L.forEach(function(f){ask(f)});var pic=w==='family'?'meet/'+((h.match(/^#\/family\/[a-z-]+\/([a-z0-9-]+)/)||[])[1]||''):w==='stand'?'meet/stand-'+m[1]:m?'doors/'+m[1]+'-card':'';if(pic&&!/\/$/.test(pic)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var q=document.createElement('link');q.rel='preload';q.as='image';q.fetchPriority='high';q.href=pic+'.webp';document.head.appendChild(q)}(window.__behind[w]||[]).forEach(function(f){ask(f,1)})}
 if(w==='globe'||w==='home'){var e=document.createElement('link');e.rel='preload';e.as='script';e.href='engine/worldmap.js';document.head.appendChild(e)}
 if(w)document.documentElement.className='w-'+w})();
 </script>
