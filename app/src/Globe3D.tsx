@@ -299,6 +299,8 @@ const float PI = 3.14159265358979;
 #define ONE0 (uMix < 0.999)
 #define ONE1 (uMix > 0.001)
 #define MIX2(A, B) (uMix >= 0.999 ? (B) : uMix <= 0.001 ? (A) : mix((A), (B), uMix))
+// (how many points a picture has round the world; asked of each moment's own picture: asked of the moment before's, the coast's ink kept a little of whatever had been looked at last)
+float wide(sampler2D T) { return float(textureSize(T, 0).x); }
 vec2 uvOf(vec3 p) { return vec2(atan(-p.z, p.x) / (2.0 * PI) + 0.5, asin(clamp(p.y, -1.0, 1.0)) / PI + 0.5); }
 // a smooth (cubic B-spline) reading of a coarse grid, from four filtered reads: no creases between the half-degree points
 vec4 cubicW(float v) { vec4 n = vec4(1.0, 2.0, 3.0, 4.0) - v, s = n * n * n; float x = s.x, y = s.y - 4.0 * s.x, z = s.z - 4.0 * s.y + 6.0 * s.x; return vec4(x, y, z, 6.0 - x - y - z) / 6.0; }
@@ -581,8 +583,8 @@ void main() {
   float iA = MIX2(uHasI0 > 0.5 ? smoothLod(uI0, uv, 720.0) : 0.0, uHasI1 > 0.5 ? smoothLod(uI1, uv, 720.0) : 0.0);
   // (the sea floor the lower sea left dry beside the ice is under it: the ice maps and the coast of the time come from different records and
   // part a few kilometres apart, less than the maps' degree, which raised 22 times stood as a bare step between the ice and the sea)
-  if (gDry > 0.01) { float lc = log2(float(textureSize(uI0, 0).x) / 360.0);
-    float iB = MIX2(uHasI0 > 0.5 ? textureLod(uI0, uv, lc).a : 0.0, uHasI1 > 0.5 ? textureLod(uI1, uv, lc).a : 0.0);
+  if (gDry > 0.01) {
+    float iB = MIX2(uHasI0 > 0.5 ? textureLod(uI0, uv, log2(wide(uI0) / 360.0)).a : 0.0, uHasI1 > 0.5 ? textureLod(uI1, uv, log2(wide(uI1) / 360.0)).a : 0.0);
     iA = max(iA, 0.8 * gDry * smoothstep(0.1, 0.25, iB)); }
   // (an ice sheet's edge is a line, not a veil: where two ice maps blend, as one gives way to the next, the edge is drawn where either holds
   // more than about half the weight, a little unevenly between them, so in the years between two maps it moves across in lobes)
@@ -603,9 +605,9 @@ void main() {
   // water the maps give no depth (a sea inside the land, the Caspian: their height there is its surface): away from its shore a plain middle
   // blue, neither pale shallows nor the deep ocean's blue, since nothing here says how deep it is
   float unk = 0.0;
-  if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) { float lc = log2(float(textureSize(uL0, 0).x) / 720.0);
+  if (e > -3.0 && land < 0.5 && mix(uMask0, uMask1, uMix) > 0.5) {
     float wu = MIX2(La.g, Lb.g);
-    unk = smoothstep(0.4, 0.08, MIX2(textureLod(uL0, uv, lc).r, textureLod(uL1, uv, lc).r)) * smoothstep(0.6, 0.4, landB)
+    unk = smoothstep(0.4, 0.08, MIX2(textureLod(uL0, uv, log2(wide(uL0) / 720.0)).r, textureLod(uL1, uv, log2(wide(uL1) / 720.0)).r)) * smoothstep(0.6, 0.4, landB)
       * smoothstep(12.0, 40.0, wu * wu * ${WL_MAX}.0); }   // (not the strip of sea along a coast, which is shallow: 12–40 km out, by the coast's own distance field.
                                                          //  It had been a slope under 0.0012, and the maps' heights over the Caspian, its surface, slope enough to turn it off)
   d = max(1.0, d * (0.75 + 0.3 * w2.x + 0.25 * w3.x) * (1.0 - 0.8 * pv * shoal) - pv * 60.0 * shoal);
@@ -637,7 +639,7 @@ void main() {
   }
   { // how many CSS pixels out to sea from the coast: from the coast's own edge when the globe is close, from the distance to it (as the
     // waterlines measure it) when a pixel is wider than the coast canvas's own points, where the edge falls inside one pixel and would step
-    float pkm = fp * 6371.0, tkm = 40030.0 / float(textureSize(uL0, 0).x);
+    float pkm = fp * 6371.0, tkm = 40030.0 / MIX2(wide(uL0), wide(uL1));
     float cpx = mix((0.5 - land0) / max(fwidth(land0), 1e-4), dkm / pkm, smoothstep(0.5, 1.0, pkm / tkm)) / uDpr;
     sea = mix(sea, vec3(0.82, 0.92, 0.90), 0.3 * (1.0 - smoothstep(0.8, 4.5, cpx)) * step(land0, 0.5) * (1.0 - ice));    // the pale glow off the shore
     sea = mix(sea, vec3(0.13, 0.08, 0.04), 0.75 * (1.0 - smoothstep(0.45, 1.15, cpx)) * step(land0, 0.5) * (1.0 - ice)); }   // the coast's ink
