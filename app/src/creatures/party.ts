@@ -78,7 +78,7 @@ export interface Faults { gap: number; near: number; pair: string; little: numbe
 const CH: Record<Chan, [ConstructorParameters<typeof Spring>[1], number]> = { tip: ['head', 1.5], stoop: ['body', 1.4], cant: ['body', 1.3], squat: ['body', 1.25], sit: ['body', 1.7], legs: ['neck', 1.9], toes: ['body', 1.6], lie: ['eye', 1.1], wide: ['body', 1], lid: ['eye', 3], kR: ['eye', 1.15], kL: ['eye', 1.15], hop: ['eye', 6], laugh: ['eye', 1.6], skip: ['eye', 1], up: ['body', 1.3] };
 const ch0 = (a: Act) => Math.max(a.ch?.kR ?? 0, a.ch?.kL ?? 0);
 /** how small a way round itself each needs, metres */
-const ROOM: Record<Who, number> = { big: 0.2, middle: 0.18, little: 0.16, stuart: 0.12, declan: 0.28 };
+const ROOM: Record<Who, number> = { big: 0.2, middle: 0.18, little: 0.16, stuart: 0.12, declan: 0.33 };
 
 /** how one animal stands and goes at a moment: `dist` how far it has come, in its own lengths; `held`: as it would stand quite still. (One mover remembers its walk) */
 export function going(s: Sheet, body: Sheet, seed: number) { const m = moverFor(body, seed); return (e: Extra, dist: number, go: number, t: number, held: boolean, S = 100): Ask => { const a = askFor(s, body, { t, S, still: held, go, dist, u: -1, n: 0, seed, m: held ? null : m, sits: s.nest ? 1 - Math.min(1, go * 2.5) : 0, scene: true }); return { ...a, N: { ...a.N, ...e } }; }; }
@@ -288,6 +288,8 @@ export class Party {
   /** the lift at the nth stop, for the line and the checks: how many seconds late it is, and whether there will be one */
   get lifting() { return { late: this.late, up: this.lifts }; }
   private see(t: number) { const { u, n, go } = this.time(t); if (n !== this.stop) { this.stop = n; this.late = 0; this.lifts = false; if (this.F.plan!.snake && this.F.plan!.n !== n) { this.F.again(n); this.fields.clear(); } } this.hum = { u, n, go, va: this.speed * go }; }
+  /** the barks to be heard since a moment ago: whose, and how far along the picture */
+  barks(was: number, t: number): { dog: DogId; x: number }[] { const a = this.time(was), b = this.time(t); return this.wet ? [] : this.cast.filter(m => m.dog && this.ways.heard(m, b.n, a.n === b.n ? a.u : -99, b.u)).map(m => ({ dog: m.dog!, x: m.p.x })); }
   private step(t: number, dt: number) { this.clock = t; this.see(t); const { u, n, va } = this.hum, walked = this.time(t).walked * this.speed, order = this.cast; if (this.wet) { this.swim(t, dt, u, n, va); return; }
     const kind = u > 0.2 && u < OFF - 2.2 ? 'meet' : u >= 0 && u < OFF - 0.6 ? 'rest' : 'walk', G = this.field(kind);
     for (const m of order) { m.act = (m.dog ? this.ways.way(m, u, n, t) : this.ways.answer(m, u, n, this.act(m, u, n))) as Act; if (m.alt && m.act.R?.skin !== undefined) { if (m.alt.k === n + this.sceneAt(n)) m.act.R = this.skin(m.alt.i); else m.alt = null; } } if (u > 0.2 && u < OFF - 2.8) this.relax([...order.filter(m => m.act.R?.skin !== undefined), ...order.filter(m => m.act.R?.skin === undefined)].filter(m => !m.dog && u >= this.from(m) && u <= this.until(m) && !(m === this.K && this.sceneAt(n) === 'upyougo')), G);

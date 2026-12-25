@@ -13,7 +13,8 @@ import { Creature, sheetOf, room } from './creatures/Creature';
 import { Meeting } from './creatures/Meeting';
 import { GoHome } from './kin';
 import { readerCm } from './reader';
-import { Happening, LineUp, WhosComing, companyOf, pretend, useWalkers } from './Walkers';
+import { COUNTRIES } from './land/world';
+import { Happening, HearThem, LineUp, WhosComing, companyOf, pretend, useWalkers } from './Walkers';
 
 interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
 interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown }
@@ -45,7 +46,7 @@ export function FamilyView({ fam, who }: { fam: string; who?: string }) {
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
     <section className="fam-hero" ref={hero}><Meeting key={id} id={id} cm={me.cm} scene={m.land || F.land} label={m.name + ', drawn in code from the evidence. Going along beside it: ' + companyOf(w)} className="fam-big" />
-      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button><WhosComing /></section>
+      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button><WhosComing />{!COUNTRIES[m.land || F.land]?.under && <HearThem of={hero} />}</section>
     <Happening of={hero} />
     <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />

@@ -9,6 +9,7 @@ import type { V3 } from './body/sculpt';
 import type { Move, Pose } from '../engine/types';
 import { doDog, type DogDoing } from './dogs';
 import { ON } from './friend';
+import { HEARD } from './barks';
 
 /** the little scenes that are about a dog: nobody pets Declan; Declan is tired; Stuart tells it who is in charge; Stuart and something very small; Stuart and an animal that is itself very small */
 export type DogScene = 'aloof' | 'tired' | 'nose' | 'hunt' | 'held';
@@ -172,6 +173,9 @@ export class DogWays<M extends One, R> { private S = new Map<string, { feel: Rec
   up(d: One) { return !!this.S.get(d.id)?.leap; }
   /** how long ago he began to bark, seconds; -1: he is not barking */
   barking(a: Way<R>, u: number) { for (const b of a.barks || []) if (u >= b - 0.24 && u < b + 0.5) return u - b + 0.24; return -1; }
+  private told = { n: -99, scene: 0, visit: 0 };
+  /** does a bark begin between these two moments of a stop, and is it one of the few that are heard? */
+  heard(d: One & { act: { barks?: number[] } }, n: number, u0: number, u1: number) { if (!(u1 > u0) || u1 - u0 > 0.4 || !(d.act.barks || []).some(b => b - 0.12 > u0 && b - 0.12 <= u1)) return false; const S = this.told; if (S.n !== n) { S.n = n; S.scene = 0; } if (S.scene >= HEARD.scene || S.visit >= HEARD.visit) return false; S.scene++; S.visit++; return true; }
   /** all that shows on him, over what he does */
   over(d: One & M, a: Way<R>, t: number, u: number, q: Partial<Now>): Partial<Now> { const F = this.state(d).feel, id = d.dog!, still = this.H.still, moves: Pose = { ...q.moves }, o: Partial<Now> = { ...q, moves }, add = (k: Move, v: number) => { if (v) moves[k] = cl((moves[k] ?? 0) + v, -1, 1); }; for (const k of Object.keys(F)) if (k !== 'low' && k !== 'shiver' && k !== 'dig' && k !== 'gape' && k !== 'lid') add(k as Move, F[k]); if (F.gape) o.gape = Math.max(o.gape ?? 0, F.gape); if (F.lid) o.lid = Math.max(o.lid ?? 0, F.lid); if (F.low > 0.02) o.bow = Math.max(o.bow ?? 0, F.low);
     const tr = still ? 0 : F.shiver ?? 0; if (tr > 0.02) { add('tip', 0.05 * tr * Math.sin(t * TAU * 8.1)); add('ear', 0.12 * tr * Math.sin(t * TAU * 6.7)); add('paw', 0.07 * tr * Math.sin(t * TAU * 7.3) * Math.sign(moves.paw || 1)); add('tail', 0.1 * tr * Math.sin(t * TAU * 9)); }
