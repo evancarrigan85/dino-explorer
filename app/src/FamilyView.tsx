@@ -54,8 +54,8 @@ function Members({ F, who }: { F: Family; who?: string }) {
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
     <section className="fam-hero" ref={hero}><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} at={at} w={w} called={m.name} className="fam-big" />
-      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button>{at !== 'lost' && <WhosComing />}{at === 'here' && Hear && <Hear of={hero} scene={m.land || F.land} />}</section>
-    <Happening of={hero} />
+      <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button></section>
+    <div className="fam-strip"><Happening of={hero} />{at !== 'lost' && <WhosComing />}{at === 'here' && Hear && <Hear of={hero} scene={m.land || F.land} />}</div>
     <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />
     <section className="fam-row" aria-label={F.name + ', side by side at their true sizes'}>

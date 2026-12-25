@@ -16,7 +16,7 @@ import { Outing } from './outing';
 import { boatOf } from './boat';
 import { habitOf } from './habits';
 import { onWalkers, usual, walkers } from './walkers';
-import type { Bark } from './barks';
+import { listening, type Bark } from './barks';
 
 const FPS = matchMedia('(pointer: coarse)').matches ? 30 : 60;
 /** `name`: what the line under the picture calls it */
@@ -30,7 +30,7 @@ export function Stroll({ id, scene, label, className, name, fail }: { id: string
       if (next && next.ready() && next.live(t, 5)) { O = next; next = null; done = false; }
       const q = O.at(t, w / h)!, P = O.P, d = c.dataset, set = (k: string, v: string) => { if (d[k] !== v) d[k] = v; }, lead = q.q.all.find(o => o.id === P.lead)!; gap = () => q.q.gap; set('meet', q.q.meet.toFixed(2)); set('way', q.q.way); set('temper', P.temper); set('habit', habitOf(id) ? 'own' : 'none'); set('touch', q.q.touch.toFixed(2)); set('lid', q.lid.toFixed(2)); set('hand', lead.x.toFixed(2) + ',' + lead.z.toFixed(2)); set('go', q.go.toFixed(2)); set('party', P.cast.map(m => m.id).join(' ')); set('scene', q.q.scene);
       const line = P.caption(t, name); if (line !== said) d.caption = said = line;
-      for (const b of P.barks(heard, t)) { const a = onPage(q.S.eye, w / h, [q.S.who[0].x + b.x, 0.3, 0]); c.dispatchEvent(new CustomEvent<Bark>('bark', { bubbles: true, detail: { dog: b.dog, side: a ? a[0] * 2 - 1 : 0 } })); } heard = t; return q.S; };
+      for (const b of P.barks(heard, t, listening())) { const a = onPage(q.S.eye, w / h, [q.S.who[0].x + b.x, 0.3, 0]); c.dispatchEvent(new CustomEvent<Bark>('bark', { bubbles: true, detail: { dog: b.dog, side: a ? a[0] * 2 - 1 : 0 } })); } heard = t; return q.S; };
     /** until the land has come: its sky */
     { const A = COUNTRIES[scene].air; c.style.background = `linear-gradient(${A.sky[0]}, ${A.sky[1]} 55%, ${A.fog} 70%, ${COUNTRIES[scene].green})`; }
     const broken = () => { if (!G.broken) return false; fail(); return true; };

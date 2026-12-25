@@ -3,8 +3,10 @@ import type { DogId } from './walkers';
 
 /** what is said in the picture, and from which side of it: -1 left, 1 right */
 export interface Bark { dog: DogId; side: number }
-/** how many are heard of all that are seen: two of any one scene and six in a visit, or a dog who is just tired would never be done */
+/** how many are heard of all that are seen: two of any one scene, and six each time the reader asks for sound, or a dog who is just tired would never be done */
 export const HEARD = { scene: 2, visit: 6 };
+/** whether anybody listens, and how often sound has been asked for (HearThem.tsx says it, the picture asks: Stroll.tsx). What nobody hears is not counted */
+export const EARS = { open: false, asked: 0 }; export const listening = () => EARS.open ? EARS.asked : 0;
 /** Declan's is bright and quick; Stuart's is higher, sharper and shorter. (hertz as it begins, at its top and as it ends; seconds; the second tone over it; how much breath) */
 const VOICE: Record<DogId, { hz: [number, number, number]; s: number; over: number; air: number }> = { declan: { hz: [420, 640, 330], s: 0.13, over: 2.02, air: 0.5 }, stuart: { hz: [820, 1240, 760], s: 0.085, over: 1.52, air: 0.35 } };
 
