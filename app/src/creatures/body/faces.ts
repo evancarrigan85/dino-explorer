@@ -25,7 +25,7 @@ export const edge = (P: Row[], u: number, k: 1 | 2 | 3) => { let i = 0; while (i
 const OWN = new WeakMap<Body, Look>();
 export const lookOf = (b: Body): Look => { if (!b.look) return LOOK[b.face ?? 'dog']; let q = OWN.get(b); if (!q) OWN.set(b, q = { ...LOOK[b.face ?? 'dog'], ...b.look }); return q; }, cornerOf = (b: Body) => b.lip ?? b.hinge[0] + 0.1;
 /** how square the skull is above and below at u, and at what height it is widest: its lower half runs straight down to the lips where the mouth is */
-const cut = (b: Body, u: number): [bu: number, bd: number, at: number] => { const L = lookOf(b), shut = Math.max(0, Math.min(1, (u - cornerOf(b) + 0.14) / 0.16)), box = L.box ?? b.box ?? 2.3; return [box, mix(box, 4.4, shut), mix(0.5, L.low ?? 0.5, shut * 0.6 + 0.4)]; };
+const cut = (b: Body, u: number): [bu: number, bd: number, at: number] => { const L = lookOf(b), shut = Math.max(0, Math.min(1, (u - cornerOf(b) + 0.14) / 0.16)), box = L.box ?? b.box ?? 2.3; return [box, mix(box, b.dog ? 2.7 : 4.4, shut), mix(0.5, L.low ?? 0.5, shut * 0.6 + 0.4)]; };
 /** how far out the skull's side is at u, at a height v */
 export const sideOf = (b: Body, u: number, v: number) => { const t = edge(b.skull, u, 1), d = edge(b.skull, u, 2), [bu, bd, at] = cut(b, u), m = mix(d, t, at), a = Math.min(1, Math.abs(v - m) / ((v > m ? t - m : m - d) || 1)), n = (bu + bd) / 2 + (v > m ? bu - bd : bd - bu) * Math.min(0.5, a * 1.5); return edge(b.skull, u, 3) * Math.pow(Math.max(0.02, 1 - Math.pow(a, n)), 1 / n); };
 /** the lower jaw's own section at u: its top lies up inside the skull, and in front of the mouth's corner it is a little narrower than the upper lip that closes over it */
