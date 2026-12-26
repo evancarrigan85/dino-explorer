@@ -47,3 +47,5 @@ Sea animals, snakes, people, whoever sits on a nest, and any device without WebG
 
 ## Checks
 `node scripts/visit.mjs [animal …]` plays it without a page, in seconds (`SAY=1` says everything, `LONG=3600` an hour of it, `SEE=1` prints where everybody is). `HERE=1 node scripts/check.cjs --only visit` plays it in one. `.vis-cv` carries `play` for both.
+
+What a picture costs (its own work, a machine with no graphics chip, six steps to a picture): 1.6 to 2.1 ms; with the processor slowed four times 10 ms, where the family’s page itself takes 12. The budget of docs/SMOOTH.md is 8; with one or two steps to a picture, as on a phone that keeps up, some 2 ms of that go. **Not yet measured on a real phone**, and neither is the time from a finger to a changed picture: here only that the very next picture, or the one after it, has the answer in it.
