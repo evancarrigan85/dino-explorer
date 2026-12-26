@@ -14,6 +14,8 @@ Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and 
 
 A tap is a tap however slowly it is done. A child is only meant when the finger is really on them; the animal, its nose and what grows come first beside them.
 
+A thumb that is already on its way when the picture on the large button changes gets what it was after: for a quarter of a second the old one still counts.
+
 **Who you are:** a small white mark over your head, and “This is you” when it begins; when you change, “You are the little one now”. **Where it is:** when its head is out of the picture for a while, a round arrow at the edge points to it, and takes you there. It comes for no blink, and stays for a second and a half after the head is back, so that a finger on its way finds it (`Visit.arrow`).
 
 One thumb is enough. What is near is also a list of real buttons for a screen reader, and a quiet line says what came of each press. Away from us is always up. For less motion a tap is worked out to its end and the picture turns into it once.
@@ -35,6 +37,12 @@ Every animal with a Play button has its own sheet: what it wants of you (`wants`
 
 **The ground remembers** (`play/floor.ts`): what is trodden lies down, what is eaten or pulled up is gone.
 
+## Your hand and its nose (`visit.ts` hands, `beast.ts` meet)
+Wherever you stand when you hold it out, the two of you meet: your palm is on its nose (a fern: at its mouth), you look at it, and we see both. You walk to where its head can come down, up to 24 m under the longest neck, come round to its face on our side if you were behind it, and kneel for a nose close to the ground. A head never comes down on anybody: while somebody stands under it, it waits, and you step out (`over`, `room4`, `behind1`). “Its nose is at your hand” is said only while that is so. Beside an animal as high as a house the button offers your hand, not a rest on the grass.
+
+## How far you can go (`play/glade.ts`)
+The animal keeps to some twenty-four metres (`its`). You can go much further: back to the top of the river’s bank or in among the trees, forty metres to either side, and some way towards us; trunks and rocks are solid. Where it does end, a line says so. Behind the animal, any push goes round it and out.
+
 ## The others (`play/ways/`)
 Each is moved by the same steps as you and has a few rules: how much it is wanted now, and what a thumb would do about it. The little one copies you a little late, pulls up a fern too and holds it out to the dog. The middle one, copied too often, rolls his eyes and then always plays along. The big one looks on until the fun takes her too, and then remembers that she is the big one. Stuart is startled, hides behind a leg, and comes out in front to say so. Declan comes to a hand’s breadth and is off; nobody’s hand is ever on him.
 
@@ -42,6 +50,8 @@ Nothing is begun by chance or by the clock. Every line of `Visit.log` says what 
 
 ## What you find out
 Things found by doing, not by reading: a hand on its side, its nose at your hand, walking beside it, letting it follow you; and where no hand reaches, standing close and looking. One line comes up, first what you did (“Your hand is on its side.”), and goes when there has been time to read it (8 to 20 s); it is word for word from the animal’s own page with its mark; `export-content.mjs` stops the build if it is not there. The notebook keeps it on this device (`engine/book.ts`), and the page says “You found this” beside it. How an animal would behave with children is **imagined**, and no line claims it.
+
+The card has a × (a tap on it), and while it stands there the camera keeps the animal’s head below it. What you found is also in the notebook of any scene where that animal lives (`Notebook.tsx`, `foundOf`). Some things one would not know from the picture are said on it for four seconds (`tellIt`): the footprint you stand in, that it has smelled the fern and leaves it, the end of the ground.
 
 ## The bowing game
 A small quick animal comes round to where you can see it, a step or two before you, half turned to us and in no bush (`before`), goes down in front to the ground with its tail in the air, and stays there for more than a second (`bowing`). Then it waits. You bow too, with both arms swept out behind (`troop.ts`, 'bow'), and it answers within half a second. All of it is in the picture, on an upright phone too. The bow is **imagined**, like all it does with the children.

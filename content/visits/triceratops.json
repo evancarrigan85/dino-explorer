@@ -2,5 +2,5 @@
   "family": "horned",
   "wants": "fern",
   "answers": { "rush": "draws back", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "follows, eating" },
-  "finds": [{ "by": "side", "line": "how 1" }, { "by": "ferns", "line": "job" }]
+  "finds": [{ "by": "side", "line": "how 1" }, { "by": "nose", "line": "how 0" }, { "by": "ferns", "line": "job" }]
 }
