@@ -61,7 +61,7 @@ Notice, consider, decide, do, afterthought (`docs/BRAND-BOOK.md`), about eight s
 | Teasing (`tease`) | the big and the middle one | one tease, his or hers in turn: her walk with his nose in the air; held off at arm’s length; a tug at her sleeve; a tap on his far shoulder |
 | Just looking | the easy ones, and the giants | they sit down in a row, the little one in between, and watch it eat. One points. Nobody touches anything |
 
-In the sea the big one and the middle one swim with masks. The little one and the dog stay up in a small boat: its hull and two dangling feet, or a dog’s nose, at the surface.
+In the sea the big one and the middle one swim with masks. The little one and the dog stay up in a small boat: we see its hull, two dangling feet, and through clear water the little one’s face and the dog looking over the side. While the line says that they watch from the boat, both heads are in the picture (`room` in `outing.ts`; `party.mjs` holds it to that).
 
 ## How they are with each other
 A layer over every other scene and three scenes of their own, all in `shadow.ts`. Which it is comes from the number of the stop and from the clock, never from chance; where one of the two is not there it is not played.
