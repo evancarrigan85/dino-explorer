@@ -23,7 +23,7 @@
 | Touch | `engine/touch.ts` | What lies under a finger, and its small reply. |
 | Troupe | `engine/troupe.ts` | Everybody in a place: bands, their rounds, who notices whom. |
 | Show | `engine/show.ts` | A place put on: all of the above for one moment, handed to the stage. |
-| Voice | `engine/voice.ts` | Wind, water, footfalls and calls, made in code; off until asked for. |
+| Voice | `engine/voice.ts` | Wind, water, footfalls and calls, made in code; off until asked for. The visit builds its own on it (`play/sounds.ts`, docs/VISIT.md). |
 
 ## Laws
 
