@@ -20,7 +20,7 @@ export class Mover {
   /** one who is steered by a thumb turns right round on the spot, faster than a stride can follow: a foot that would be dragged after them is picked up and put down again, quickly (creatures/troop.ts) */
   light = false;
   private x = 0; private z = 0; private h = 0; private lead = 0; private on = false; private fresh = true; private off = false;
-  private way: [number, number] = [1, 0]; private along: [number, number, number] = [0, 0, 0]; private fast = 0; private late = 0; private spin = 0; private quick = 0; private shown = 0; private gone = 0; private trod = 0; private foot = -1; private footU = 0; private helped = false; private seen: { t: number; p: Pose }[] = [];
+  private way: [number, number] = [1, 0]; private along: [number, number, number] = [0, 0, 0]; private fast = 0; private late = 0; private spin = 0; private quick = 0; private shown = 0; private gone = 0; private trod = 0; private foot = -1; footU = 0; helped = false; private seen: { t: number; p: Pose }[] = [];
   private body: Spring; private rush: Spring; private bank: Spring; private eye: Spring; private head: Spring; private neck: Spring; private chest: Spring; private nod: Spring; private tail: Spring[]; private rise: Spring[]; private loose: Spring[];
   constructor(public b: Body, public len: number, seed = 0) { this.phase = (seed * 0.618) % 1; for (let i = 0; i < (b.fore ? 4 : 2); i++) this.feet.push({ x: 0, z: 0, ox: 0, oz: 0, down: false, lx: 0, lz: 0, up: 0 });
     const k = this.k = slow(b.hind.at[1] * len), row = (n: number, part: 'tail' | 'loose', hz: number) => Array.from({ length: n }, () => new Spring(0, part, k, hz / k));
