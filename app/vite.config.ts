@@ -19,8 +19,8 @@ const pieces = (): Plugin => ({ name: 'pieces', apply: 'build', transformIndexHt
 const OWN = '?globe', ownThree = (): Plugin => ({ name: 'globe-three', apply: 'build', enforce: 'pre', async resolveId(id, from) { if (!from) return null; const mine = from.endsWith(OWN), start = /\/src\/(Globe3D\.tsx|globeControls\.ts|moment\/ball\.ts)$/.test(from) && /^three(\/|$)/.test(id); if (!mine && !start) return null; const r = await this.resolve(id, mine ? from.slice(0, -OWN.length) : from, { skipSelf: true }); return r && !r.external ? { ...r, id: r.id + OWN } : r; },
   load(id) { return id.endsWith(OWN) ? readFileSync(id.slice(0, -OWN.length), 'utf8') : null; } });
 
-// The notes in the painters' own programs are for whoever reads them here: the bundler takes them for text, and sent some 11 kB of them to every reader. A note goes to the end of its line; one with a quotation mark in it is left alone
-const unsaid = (): Plugin => ({ name: 'shader-notes', apply: 'build', enforce: 'pre', transform(code, id) { return /\/src\/.*\.ts$/.test(id) && /\buniform \w+ /.test(code) ? { code: code.replace(/(^|[;{}),\s])[ \t]*\/\/ [^`'"\n]*$/gm, '$1'), map: null } : null; } });
+// The notes in the painters' own programs are for whoever reads them here: the bundler takes them for text, and sent some 11 kB of them to every reader. A note goes to the end of its line; one with a quotation mark in it is left alone, but in the painter of bodies, where none of them is in a text, all go
+const unsaid = (): Plugin => ({ name: 'shader-notes', apply: 'build', enforce: 'pre', transform(code, id) { if (/\/src\/creatures\/body\/paint\.ts$/.test(id)) return { code: code.replace(/(^|\s)\/\/ .*$/gm, '$1').replace(/\/\*(?!\s*@)[\s\S]*?\*\//g, ''), map: null }; return /\/src\/.*\.ts$/.test(id) && /\buniform \w+ /.test(code) ? { code: code.replace(/(^|[;{}),\s])[ \t]*\/\/ [^`'"\n]*$/gm, '$1'), map: null } : null; } });
 
 // base './': the built app works from any folder (a preview link, a sub-path of the live site)
 export default defineConfig({ base: './', plugins: [ownThree(), unsaid(), react(), pieces()], build: { target: 'es2022', chunkSizeWarningLimit: 1600,

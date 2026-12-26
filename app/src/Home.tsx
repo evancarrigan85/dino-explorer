@@ -29,7 +29,7 @@ export function Home() {
   const host = useRef<HTMLDivElement>(null), [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
   // the site of the opening moment is shown at once on a wide screen; a phone opens on the globe alone (the card would cover it)
   const [t, setT] = useState(firstMoment), [sel, setSel] = useState<Moment | null>(() => innerWidth < 768 ? null : MOMENTS.find(m => m.kind === 'site' && Math.abs(m.t - firstMoment()) < 0.01) || null);
-  const tween = useRef(0), tRef = useRef(t); tRef.current = t;
+  const tween = useRef(0), at = useRef(t), tRef = useRef(t); tRef.current = t;
   const [spark, setSpark] = useState<Spark | null>(null);   // an eruption or impact tapped on the globe
   const [plate, setPlate] = useState<PaintedEvent | null>(null);   // a painting risen over the globe (Plate.tsx)
   useEffect(() => { document.title = 'Before Us — the Earth through time'; }, []);
@@ -51,6 +51,7 @@ export function Home() {
   const atOf = useMemo(() => new Map<string, unknown>(), []);
   useEffect(() => {
     const W = engine(); if (!W || !ready) return;
+    if (at.current !== t) { at.current = t; W.interact(); }   // (a new time, the last step of a glide among them, is drawn the quick way first: the fine drawing of where it ends takes seconds on a slow device, and till then the map would still have shown, and named, the time it came through)
     W.setTime(t);
     const near = MOMENTS.filter(m => m.kind === 'site' && m.at && Math.abs(m.t - t) <= (m.span || 0));   // an event's place is marked by its own eruption or impact
     W.setLayers({ places: near.map(m => { if (!atOf.has(m.id)) atOf.set(m.id, W.attach(m.at![0], m.at![1], m.t)); return { key: 'moment:' + m.id, at: atOf.get(m.id), name: m.title.replace(/^Life at the /, 'The '), label: true }; }) });
