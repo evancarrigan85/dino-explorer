@@ -4,7 +4,7 @@ import type { Sheet } from './draw';
 import { CHILDREN, DRESSES, HAIRDOS, shapeOf, type Dress } from './cast';
 import { HATNAMES } from './body/hats';
 import type { KidId, Look } from './walkers';
-export const SKINS = ['#f1cfb2', '#e3b48c', '#cb9166', '#a56f47', '#7c4c30', '#543122', '#fae1cf'], HAIRS = ['#1d1512', '#3a2416', '#6b4226', '#a8713a', '#d9b36a', '#93421f', '#cf5f22', '#8d6a49', '#b8955c', '#7e3a20', '#7f6a52', '#83593a'], STYLES = HAIRDOS, SHIRTS = ['#d8492c', '#2f8f83', '#e0a52c', '#4f7fc4', '#8a5bb0', '#5f9a3f'], HATS = HATNAMES;
+export const SKINS = ['#f1cfb2', '#e3b48c', '#cb9166', '#a56f47', '#7c4c30', '#543122', '#fae1cf'], HAIRS = ['#1d1512', '#3a2416', '#6b4226', '#a8713a', '#d9b36a', '#93421f', '#cf5f22', '#8d6a49', '#b8955c', '#582c20', '#7f6a52', '#83593a'], STYLES = HAIRDOS, SHIRTS = ['#d8492c', '#2f8f83', '#e0a52c', '#4f7fc4', '#8a5bb0', '#5f9a3f'], HATS = HATNAMES;
 /** a jacket printed with small dinosaurs: its cloth, and the two colours they are in (0 is the plain jacket, in the shirt's own colour) */
 export const PRINTS: ({ cloth: string; one: string; two: string } | null)[] = [null, { cloth: '#ead9b4', one: '#c4512e', two: '#4c7f57' }, { cloth: '#27566b', one: '#e8b64c', two: '#e4dcc4' }, { cloth: '#5b3a5e', one: '#8fc0b0', two: '#e58a5c' }];
 /** the knitted jumpers: the wool, and the two colours of the dinosaurs knitted into it */
