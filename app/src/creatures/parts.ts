@@ -5,7 +5,7 @@ import { askFor, extent, join, moverFor, solidOf, type One } from './crowd';
 import { wake } from '../engine/pace';
 import { BODIES, bonesOf, skullAt, type Body } from './body/plans';
 import { pose3, type Now } from './body/pose';
-import type { Ask } from './body/paint';
+import { paintAll, type Ask } from './body/paint';
 export type PartOf = 'side' | 'tail' | 'nose' | 'nose again' | 'ferns' | 'beside';
 /** what of it is in the window: a place on the body, in shares of its length, or on its head; how it holds itself; from where one looks; and how many pixels its length has when the window is one pixel wide */
 const LOOKS: Record<PartOf, { N?: Partial<Now>; h: number; at: 'head' | 'side' | 'tail' | 'all'; k: number }> = {
@@ -20,4 +20,5 @@ export function partOf(c: HTMLCanvasElement, s: Sheet, part: PartOf, px = 76): (
     else if (L.at === 'side') { const top = Math.max(hip[1] + hip[3], front[1] + front[3]); S = px * L.k / top; [u, v] = on((hip[0] + front[0]) / 2, top * 0.5, 0); }
     else { const end = b.spine[0], l = Math.max(0.12, hip[0] - end[0]); S = px * L.k / Math.max(l, 0.6 * hip[1]); [u, v] = on((end[0] + hip[0]) / 2, (end[1] + hip[1]) / 2, 0); }
     X = px / 2 - u * S; Y = px / 2 + v * S; return { ...a, S, lit: 1.25, view: [-X - 2, -Y - 2, px - X + 2, px - Y + 2] }; };
-  const me: One = { still: true, awake: () => !done, due: () => !done, ask, show: q => { if (!q || !q.body[2]) return; const [x0, y0, w, h, x, y, W, H] = q.body; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); g.drawImage(q.cv, x0, y0, w, h, X + x, Y + y, W, H); done = true; c.dataset.drawn = 'true'; const k = document.createElement('canvas'); k.width = k.height = n; k.getContext('2d')!.drawImage(c, 0, 0); if (HAVE.size > 11) HAVE.delete(HAVE.keys().next().value!); HAVE.set(key, k); } }, leave = join(me); wake(); return leave; }
+  const me: One = { still: true, awake: () => !done, due: () => !done, ask, show: q => { if (!q || !q.body[2]) return; const [x0, y0, w, h, x, y, W, H] = q.body; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); g.drawImage(q.cv, x0, y0, w, h, X + x, Y + y, W, H); done = true; c.dataset.drawn = 'true'; const k = document.createElement('canvas'); k.width = k.height = n; k.getContext('2d')!.drawImage(c, 0, 0); if (HAVE.size > 11) HAVE.delete(HAVE.keys().next().value!); HAVE.set(key, k); } };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) me.show(paintAll([ask()], true, dpr)[0], 0); /* (for less motion nothing comes in later) */ if (done) return () => {}; const leave = join(me); wake(); return leave; }
