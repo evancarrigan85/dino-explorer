@@ -4,6 +4,7 @@
 // (Only what sculpts needs this: sculptor.ts. Nothing the page itself runs on may import it.)
 import { hash } from '../draw';
 import type { Skin, V3 } from './sculpt';
+import { wideOf } from './worn';
 /** what a hat is made of, for the painter; info's second number says which of its colours: 0 its own, 1 its trimming, 2 the spikes, 3 white, 4 black, 5 a felt tooth, 6 the wool of a bobble */
 export const HAT = 37, HAIRED = 20;
 import type { HatName } from './hats'; export { HATNAMES, type HatName } from './hats';
@@ -12,7 +13,7 @@ const TAU = Math.PI * 2, mix = (a: number, b: number, u: number) => a + (b - a) 
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const cr = (a: number, b: number, c: number, d: number, u: number) => 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u);
 /** the skull that hair lies on */
-export const skullOf = (a: number) => ({ c: [-0.055, 0.585, 0] as V3, r: [0.43, 0.42, 0.348 + 0.098 * a - 0.044 * a * a] as V3 });
+export const skullOf = (a: number) => ({ c: [-0.055, 0.585, 0] as V3, r: [0.43, 0.42, wideOf(a)] as V3 });
 /** a mesh still on the head: places, the way they face, and what the painter is told */
 export interface Bit { pos: number[]; nor: number[]; info: number[]; tri: number[] }
 const none = (): Bit => ({ pos: [], nor: [], info: [], tri: [] });
@@ -50,7 +51,7 @@ export function hairdo(style: string, a: number, q: number, hat: HatName, down: 
   /** hair grows out of one small whorl, and that lies behind the top of the head: every strand begins there, and by the brow it is where it was going */
   const whorl = (p: V3, i: number, P: V3[]): V3 => { const k = (1 - i / (P.length - 1)) ** 2, d = [(p[0] - C[0]) / R[0], (p[1] - C[1]) / R[1], p[2] / R[2]], l = Math.hypot(...d), q = [d[0] - 0.42 * l * k, d[1], d[2]], m = l / (Math.hypot(...q) || 1); return [C[0] + q[0] * m * R[0], C[1] + q[1] * m * R[1], q[2] * m * R[2]]; };
   /** where hair is parted: a line from the brow back to the crown, `z0` and `z1` how far to the right of the middle */
-  const parting = (z0: number, z1: number, over: number) => (t: number): V3 => { const u = mix(0.285, -0.26, t), z = mix(z0, z1, t), k = Math.sqrt(1 - ((u - C[0]) / R[0]) ** 2 - (z / R[2]) ** 2); return [u + 0.02 * (1 - t), C[1] + R[1] * k + 0.046 + 0.022 * t, z + over * Math.min(1, t * 5)]; };
+  const parting = (z0: number, z1: number, over: number) => (t: number): V3 => { const u = mix(0.285, -0.26, t), z = mix(z0, z1, t), k = Math.sqrt(1 - ((u - C[0]) / R[0]) ** 2 - (z / R[2]) ** 2); return [u + 0.02 * (1 - t), C[1] + R[1] * k + 0.046 - 0.016 * t, z + over * Math.min(1, t * 5)]; };
   /** and then it hangs: from the place it leaves the head, back behind the shoulder */
   const hang = (x: V3, u: number, z: number, e: number, k: number): V3[] => [[mix(x[0], u, 0.6), 0.16, mix(x[2], z, 0.6) * 1.03], [u, -0.10, z], [u - 0.02, mix(-0.10, e, 0.55), z * 0.98], [u - 0.02 + 0.05 * k, e, z * 0.94]];
   /** long hair: down the back, and at one side (s) down over the temple and the ear and behind the shoulder, or drawn over the brow and tucked behind the ear */
@@ -61,7 +62,7 @@ export function hairdo(style: string, a: number, q: number, hat: HatName, down: 
   if (style === 'loose') { // thin and straight, past the shoulders, parted at the side; one long strand goes over the brow and behind the right ear, so that the ear shows
     shell = LONG; const end = -0.66 + 0.24 * a; back(end); side(-1, parting(-0.115, -0.05, 0.022), end + 0.02); tucked(1, parting(-0.115, -0.05, -0.022), end);
     // (what has come out of the tuck: a thread before the ear)
-    lock([at(0.42, 0.80, 0.07), at(0.86, 0.70, 0.09), at(1.15, 0.56, 0.085), at(1.24, 0.42, 0.06), at(1.20, 0.27, 0.05)], 0.018, { tip: 0.05, ...FINE }); }
+    lock([at(0.42, 0.80, 0.07), at(0.86, 0.70, 0.09), at(1.15, 0.56, 0.085), at(1.30, 0.50, 0.06), at(1.33, 0.43, 0.045)], 0.018, { tip: 0.05, ...FINE }); }
   else if (style === 'long') { // parted in the middle, over the ears, down behind the shoulders
     shell = LONG; const end = -0.52 + 0.17 * a; back(end, 9, -0.475); for (const s of [-1, 1]) side(s, parting(0.0, 0.0, s * -0.014), end + 0.03); }
   else if (style === 'straight') { // parted to one side, tucked behind the ears, down to the shoulders
@@ -70,7 +71,7 @@ export function hairdo(style: string, a: number, q: number, hat: HatName, down: 
     shell = { c: [C[0] - 0.02, 0.63, 0], r: [R[0] * 0.95, R[1] * 0.905, R[2] * 0.96], rot: 0.40 }; const cut = 0.565 - 0.035 * a, low = 0.20 + 0.02 * a, bk = (g: number) => sm(1.75, 0.3, Math.abs(g - PI));   // (longest at the nape, and it rises in a soft curve towards the cheek, where it turns in)
     capped(9, 1.5, TAU - 1.5, g => low - 0.05 * bk(g), { lift: 0.09, out: -0.05, n: 9, low: 0.42, tip: 0.5, from: 0.8, wild: 0.3, j: 4, swirl: 0.5 });
     capped(19, 0.98, TAU - 0.98, g => low + 0.10 - 0.13 * bk(g), { lift: 0.125, out: -0.085, n: 9, low: 0.44, pads: g => 0.045 * (1 - bk(g)), tip: 0.5, from: 0.80, wild: 1.0, swirl: 0.5, soft: 3 });
-    capped(11, -1.16, 1.16, g => cut + 0.012 + 0.022 * g - 0.075 * (Math.abs(g) / 1.16) ** 2.4 + 0.014 * Math.sin(g * 4 + 1), { lift: 0.105, out: 0.05, n: 7, tip: 0.4, from: 0.70, wild: 1.5, j: 2, swirl: 0.55, turn: 0.26, soft: 9 }); }
+    capped(12, -1.36, 1.16, g => cut + 0.012 + 0.022 * g - 0.075 * (Math.abs(g) / 1.16) ** 2.4 + 0.014 * Math.sin(g * 4 + 1), { lift: 0.105, out: 0.05, n: 7, tip: 0.4, from: 0.70, wild: 1.5, j: 2, swirl: 0.55, turn: 0.26, soft: 9 }); }
   else if (style === 'bob') { // to the jaw, with a straight heavy fringe
     shell = { c: [C[0] - 0.02, 0.63, 0], r: [R[0] * 0.95, R[1] * 0.905, R[2] * 0.96], rot: 0.40 }; const bk = (g: number) => sm(1.3, 0.3, Math.abs(g - PI));
     capped(15, 1.0, TAU - 1.0, g => 0.05 + 0.05 * bk(g), { lift: 0.10, out: 0.035, n: 9, low: 0.45, pads: g => 0.055 * (1 - bk(g)), tip: 0.5, from: 0.82, wild: 0.2 });
