@@ -7,7 +7,7 @@ import { castSheet } from '../creatures/who';
 import { solidOf, leads } from '../creatures/crowd';
 import { ask as sculptIt, expectKin } from '../creatures/body/paint';
 import { headOf } from '../creatures/heads';
-import { FIRST_WALKERS, usual, walkers, type Walkers } from '../creatures/walkers';
+import { walkers } from '../creatures/walkers';
 import { afresh, eased, grain, lean, weary } from '../engine/ease';
 import { Hands, NOTHING, type Note } from '../engine/hands';
 import { Pad, ringOn } from '../engine/Pad';
@@ -24,12 +24,10 @@ import { Speaker } from '../creatures/HearThem';
 import { Sounds } from './sounds';
 import type { Sound } from './heard';
 
-/** whoever the reader chose; and where nobody chose, all three of them and the little dog: you are the middle one */
-const coming = (): Walkers => { const w = walkers(); return usual(w) ? { ...FIRST_WALKERS, kids: ['big', 'middle', 'little'], dog: 'stuart' } : w; };
 const FPS = 60, MOST = 6;   // (it asks for sixty pictures a second wherever the screen has them, for the hand feels each; engine/ease.ts and engine/pace.ts take what the device has. MOST: steps in one picture, a tenth of a second)
 interface Look { act: string; face: keyof typeof FACES; said: string; near: string[]; you: string; begun: boolean; find: (Find & { why: string }) | null; words: string }
 export function Play({ id, fam, land, name, visit, leave, shown }: { id: string; fam: string; land: string; name: string; visit?: VisitSheet; leave: () => void; /** the living picture is there: the kept one may go */ shown: () => void }) {
-  const host = useRef<HTMLDivElement>(null), veil = useRef<HTMLCanvasElement>(null), ring = useRef<HTMLDivElement>(null), hint = useRef<HTMLDivElement>(null), dot = useRef<HTMLDivElement>(null), mine = useRef<HTMLDivElement>(null), way = useRef<HTMLButtonElement>(null), face = useRef<HTMLCanvasElement>(null), knocks = useRef<HTMLDivElement>(null), tapped = useRef<HTMLDivElement>(null), H = useRef<Hands | null>(null), V = useRef<Visit | null>(null), nth = useSyncExternalStore(renewed, stages), [who] = useState(coming), [L, set] = useState<Look>({ act: 'Get down small', face: 'low', said: '', near: [], you: '', begun: false, find: null, words: '' }), out = useRef(leave); out.current = leave;
+  const host = useRef<HTMLDivElement>(null), veil = useRef<HTMLCanvasElement>(null), ring = useRef<HTMLDivElement>(null), hint = useRef<HTMLDivElement>(null), dot = useRef<HTMLDivElement>(null), mine = useRef<HTMLDivElement>(null), way = useRef<HTMLButtonElement>(null), face = useRef<HTMLCanvasElement>(null), knocks = useRef<HTMLDivElement>(null), tapped = useRef<HTMLDivElement>(null), H = useRef<Hands | null>(null), V = useRef<Visit | null>(null), nth = useSyncExternalStore(renewed, stages), [who] = useState(walkers) /* (the same company as on the page, under “Who’s coming?”: whoever the reader chose, or whoever comes at first) */, [L, set] = useState<Look>({ act: 'Get down small', face: 'low', said: '', near: [], you: '', begun: false, find: null, words: '' }), out = useRef(leave); out.current = leave;
   // (it is heard as the reader chose, here or on the page; not before they have touched it, and not where nothing moves)
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loud = useSyncExternalStore(onEars, () => EARS.open) && !calm, S1 = useRef<Sounds | null>(null), [made, setMade] = useState(0), hear = (yes: boolean) => { if (yes) { const S = S1.current ??= new Sounds(new AudioContext()); S.len = castSheet(id)!.len; void (S.ctx as AudioContext).resume(); } S1.current?.on(yes); if (!yes) { setMade(0); const c = S1.current?.ctx as AudioContext | undefined; setTimeout(() => { if (c && c.state === 'running' && !EARS.open) void c.suspend(); }, 700); } };
   useEffect(() => { if (EARS.wants && !calm) hark(true); const C = () => S1.current?.ctx as AudioContext | undefined, hide = () => { const c = C(); if (c) void (document.hidden || !EARS.open ? c.suspend() : c.resume()); }, wakes = () => { const c = C(); if (c?.state === 'suspended' && !document.hidden && EARS.open) void c.resume(); }; document.addEventListener('visibilitychange', hide); addEventListener('pointerup', wakes); return () => { document.removeEventListener('visibilitychange', hide); removeEventListener('pointerup', wakes); void C()?.close(); S1.current = null; if (!document.querySelector('.wk-hear')) hark(false, true); }; }, [calm]);
