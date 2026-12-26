@@ -11,7 +11,7 @@ import type { Character } from './engine/types';
 import type { Home } from './GlobeLife';
 import { alive, Creature, sheetOf, room } from './creatures/Creature';
 import type { Meeting as Met } from './creatures/Meeting';
-import { GoHome } from './kin';
+import { familyOf, GoHome } from './kin';
 import { readerCm } from './reader';
 import { learn, type Habit } from './creatures/habits';
 import { FIRST_WALKERS, usual, type Walkers as Party } from './creatures/walkers';
@@ -45,8 +45,8 @@ const PAINTERS = behind(() => Promise.all([import('./creatures/Meeting'), alive(
 function Hero({ at, w, ...P }: Omit<Parameters<Visit>[0], 'label'> & { at: '' | 'here' | 'lost'; w: Party; called: string }) { const { called, ...M } = P, V = PAINTERS.here()?.Meeting, here = at === 'here', lost = at === 'lost', calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !lost, same = usual(w), label = (q: Party) => called + ', drawn in code from the evidence. Going along beside it: ' + companyOf(q);
   return <>{!calm && (same || lost) && <img className="fam-kept" src={import.meta.env.BASE_URL + 'meet/' + P.id + '.webp'} alt={here ? '' : label(same ? w : FIRST_WALKERS)} aria-hidden={here || undefined} />}{here && V ? <V {...M} label={label(w)} /> : null}{lost && <Unmoved />}</>; }
 
-export function FamilyView({ fam, who }: { fam: string; who?: string }) { const [F, set] = useState<Family | null>(null), [lost, setLost] = useState(false), id = KIN.some(f => f.id === fam) ? fam : KIN[0].id;
-  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (f) learn(f.members); if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who} /> : lost ? <Lost /> : <Coming like="fam" />; }
+export function FamilyView({ fam, who }: { fam: string; who?: string }) { const [F, set] = useState<Family | null>(null), [lost, setLost] = useState(false), id = KIN.some(f => f.id === fam) ? fam : (KIN.find(f => f.id === familyOf(fam)?.id) ?? KIN[0]).id /* (an address that names the animal and not its family finds it all the same) */;
+  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (f) learn(f.members); if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who ?? fam} /> : lost ? <Lost /> : <Coming like="fam" />; }
 function Members({ F, who }: { F: Family; who?: string }) {
   const [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true), [play, setPlay] = useState(false);
   useEffect(() => { if (who && F.members.some(q => q.id === who)) setId(who); }, [who, F]);

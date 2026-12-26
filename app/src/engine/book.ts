@@ -12,3 +12,5 @@ export const forget = (place: string) => { delete book()[place]; keep(); };
 /** found out by doing it, about this animal: true the first time. Nothing is counted */
 export function foundNote(place: string, name: string, line: string): boolean { const p = leaf(place), L = Array.isArray(p.found[name]) ? p.found[name] : []; if (L.includes(line)) return false; book()[place] = { ...p, found: { ...p.found, [name]: [...L, line] } }; keep(); return true; }
 export const hasFound = (place: string, name: string): string[] => { const L = leaf(place).found[name]; return Array.isArray(L) ? L : []; };
+/** and wherever it was, on whichever family's page: every line you found out about this animal */
+export const foundOf = (name: string): string[] => [...new Set(Object.keys(book()).flatMap(p => hasFound(p, name)))];
