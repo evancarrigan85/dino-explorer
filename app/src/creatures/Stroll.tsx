@@ -15,7 +15,7 @@ import { COUNTRIES } from '../land/world';
 import { Outing } from './outing';
 import { boatOf } from './boat';
 import { habitOf } from './habits';
-import { onWalkers, usual, walkers } from './walkers';
+import { headsFirst, onWalkers, usual, walkers } from './walkers';
 import { listening, type Bark } from './barks';
 
 /** how much of the picture's lower edge stays free, pixels: every foot and every paw stands above it (outing.ts, `room`), so that no toe touches the frame. Nothing lies on it: the buttons stand under the picture (styles.css, .fam-strip) */
@@ -29,7 +29,7 @@ export function Stroll({ id, scene, label, className, name, fail }: { id: string
     /** who is where at this moment, and from where we see them; null until they all have bodies */
     const both = (now: number): Scene | null => { if (isNaN(t0) || !shown && !sent) t0 = now / 1000; if (last < 0 || now / 1000 - now0 > 3) t0 += Math.max(0, now / 1000 - now0 - 0.03) * (now0 ? 1 : 0); now0 = now / 1000; if (!O.ready()) { sculptIt(body.id, 3); return null; } const t = still ? rest : now / 1000 - t0;
       // (somebody else was chosen: they come in when they are ready, at the very moment the others were at. Until then the picture stays as it was: one that holds still is not painted again while they get ready, which on a slow device was a second at a time, eight times over)
-      if (next) next.frame = O.frame; if (next && next.ready() && next.live(t, 5)) { O = next; next = null; done = false; }
+      if (next) next.frame = O.frame; if (next && next.ready() && !headsFirst() /* (and when the small heads have shown it) */ && next.live(t, 5)) { O = next; next = null; done = false; }
       const q = O.at(t, w / h, EDGE / h)!, P = O.P, d = c.dataset, set = (k: string, v: string) => { if (d[k] !== v) d[k] = v; }, lead = q.q.all.find(o => o.id === P.lead)!; gap = () => q.q.gap; set('meet', q.q.meet.toFixed(2)); set('way', q.q.way); set('temper', P.temper); set('habit', habitOf(id) ? 'own' : 'none'); set('touch', q.q.touch.toFixed(2)); set('lid', q.lid.toFixed(2)); set('hand', lead.x.toFixed(2) + ',' + lead.z.toFixed(2)); set('go', q.go.toFixed(2)); set('party', P.cast.map(m => m.id).join(' ')); set('scene', q.q.scene);
       const line = P.caption(t, name); if (line !== said) d.caption = said = line;
       for (const b of P.barks(heard, t, listening())) { const a = onPage(q.S.eye, w / h, [q.S.who[0].x + b.x, 0.3, 0]); c.dispatchEvent(new CustomEvent<Bark>('bark', { bubbles: true, detail: { dog: b.dog, side: a ? a[0] * 2 - 1 : 0 } })); } heard = t; return q.S; };

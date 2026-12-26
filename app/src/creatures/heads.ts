@@ -7,7 +7,7 @@ import { lean } from '../engine/ease';
 import { wake } from '../engine/pace';
 import { BODIES, bonesOf, skullAt } from './body/plans';
 import { pose3 } from './body/pose';
-import type { DogId, KidId } from './walkers';
+import { owe, type DogId, type KidId } from './walkers';
 
 type Who = KidId | DogId;
 /** the same walker in the same colours: a sheet's id says only what shape it is (look.ts), so a shirt changed must not bring back the head in the old one */
@@ -21,5 +21,5 @@ export function headOf(c: HTMLCanvasElement, s: Sheet, who: Who, px: number): ()
     const m = moverFor(body, seed), hat = s.child?.hat && s.child.hat !== 'none', S = px * (dog ? 0.54 : hat ? 0.47 : 0.58) / b.K, at = skullAt(b)(dog ? 0.3 : -0.04, dog ? 0.22 : 0.3), i = bonesOf(b).indexOf('head') * 12; let last = -1, seen = true, done = false, X = 0, Y = 0;
     const me: One = { still, awake: () => seen && !((still || lean()) && done), due: now => { const f = Math.floor(now * 10 / 1000); if (!me.awake() || f === last) return false; last = f; return true; },
       ask: now => { const t = still ? 2 : now / 1000, a = askFor(s, body, { t, S, still, go: 0, dist: 0, u: -1, n: 0, seed, m, sits: 0, scene: false }), Q = { ...a.N, ...(still ? {} : { look: 0.5 * Math.sin(t * 0.41 + seed) * Math.max(0, Math.sin(t * 0.13 + seed * 2)) }) }, V = { ...a.V, h: FACING[who], up: 0.985, flat: 0.17, sun: [-0.45, 0.5] as [number, number] }, M = pose3(b, { ...Q, look: 0 }), [x, y, z] = [0, 1, 2].map(r => (M[i + r * 4] * at[0] + M[i + r * 4 + 1] * at[1] + M[i + r * 4 + 2] * at[2] + M[i + r * 4 + 3]) * S), ch = Math.cos(V.h), sh = Math.sin(V.h); X = px / 2 - (x * ch - z * sh); Y = px * (dog ? 0.42 : hat ? 0.50 : 0.44) - ((x * sh + z * ch) * V.flat - y * V.up); return { ...a, N: Q, V, lit: dog ? 1.25 : 1.5, ink: 0.7, view: [-X - 2, -Y - 2, px - X + 2, px - Y + 2] }; },
-      show: q => { if (!q || !q.body[2]) return; const [a, d, w, h, x, y, W, H] = q.body; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); g.drawImage(q.cv, a, d, w, h, X + x, Y + y, W, H); done = true; c.dataset.drawn = 'true'; const k = LAST.get(same(who, s)); if (!k || k === c || k.width <= N || !k.isConnected) LAST.set(same(who, s), c); } };
-    const leave = join(me), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }); io.observe(c); wake(); return () => { leave(); io.disconnect(); }; }
+      show: q => { if (!q || !q.body[2]) return; const [a, d, w, h, x, y, W, H] = q.body; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, px, px); g.drawImage(q.cv, a, d, w, h, X + x, Y + y, W, H); done = true; c.dataset.drawn = 'true'; paid(); const k = LAST.get(same(who, s)); if (!k || k === c || k.width <= N || !k.isConnected) LAST.set(same(who, s), c); } };
+    const paid = owe(me), leave = join(me), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (!seen) paid(); wake(); }); io.observe(c); wake(); return () => { paid(); leave(); io.disconnect(); }; }
