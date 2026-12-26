@@ -70,7 +70,7 @@ export function hairdo(style: string, a: number, q: number, hat: HatName, down: 
     shell = { c: [C[0] - 0.02, 0.63, 0], r: [R[0] * 0.95, R[1] * 0.905, R[2] * 0.96], rot: 0.40 }; const cut = 0.565 - 0.035 * a, low = 0.20 + 0.02 * a, bk = (g: number) => sm(1.75, 0.3, Math.abs(g - PI));   // (longest at the nape, and it rises in a soft curve towards the cheek, where it turns in)
     capped(9, 1.5, TAU - 1.5, g => low - 0.05 * bk(g), { lift: 0.09, out: -0.05, n: 9, low: 0.42, tip: 0.5, from: 0.8, wild: 0.3, j: 4, swirl: 0.5 });
     capped(19, 0.98, TAU - 0.98, g => low + 0.10 - 0.13 * bk(g), { lift: 0.125, out: -0.085, n: 9, low: 0.44, pads: g => 0.045 * (1 - bk(g)), tip: 0.5, from: 0.80, wild: 1.0, swirl: 0.5, soft: 3 });
-    capped(11, -1.16, 1.16, g => cut + 0.012 + 0.022 * g - 0.075 * (Math.abs(g) / 1.16) ** 2.4 + 0.014 * Math.sin(g * 4 + 1), { lift: 0.105, out: 0.05, n: 7, tip: 0.4, from: 0.70, wild: 1.5, j: 2, swirl: 0.55, turn: 0.26, soft: 9 }); }
+    capped(12, -1.32, 1.16, g => cut + 0.012 + 0.022 * g - 0.075 * (Math.abs(g) / 1.16) ** 2.4 + 0.014 * Math.sin(g * 4 + 1), { lift: 0.105, out: 0.05, n: 7, tip: 0.4, from: 0.70, wild: 1.5, j: 2, swirl: 0.55, turn: 0.26, soft: 9 }); }
   else if (style === 'bob') { // to the jaw, with a straight heavy fringe
     shell = { c: [C[0] - 0.02, 0.63, 0], r: [R[0] * 0.95, R[1] * 0.905, R[2] * 0.96], rot: 0.40 }; const bk = (g: number) => sm(1.3, 0.3, Math.abs(g - PI));
     capped(15, 1.0, TAU - 1.0, g => 0.05 + 0.05 * bk(g), { lift: 0.10, out: 0.035, n: 9, low: 0.45, pads: g => 0.055 * (1 - bk(g)), tip: 0.5, from: 0.82, wild: 0.2 });
