@@ -42,7 +42,7 @@ export class Beast { x: number; z: number; h: number; v = 0; private w = 0; read
     this.high = s.len > 0 && this.grazes && this.b.spine[this.b.spine.length - 1][1] * s.len > 3.6; this.x = 0; this.h = 0.16; this.z = -Math.min(2.2, 0.5 + s.len * 0.2); }
   /** what kind of answers it has (play/answers.ts), and its own habit */
   readonly sheet: VisitSheet; readonly keys: Keys; private foot: number;
-  /** do they stand beneath it, or beside its neck? */ above(p: { x: number; z: number }) { const c = Math.cos(this.h), s = Math.sin(this.h), a = (p.x - this.x) * c + (p.z - this.z) * s, w = Math.abs(-(p.x - this.x) * s + (p.z - this.z) * c); return a > -0.3 * this.nose && a < this.nose + 3 && w < this.wide1 + 2; }
+  /** do they stand beneath it, or beside its neck? */ above(p: { x: number; z: number }) { const c = Math.cos(this.h), s = Math.sin(this.h), a = (p.x - this.x) * c + (p.z - this.z) * s, w = Math.abs(-(p.x - this.x) * s + (p.z - this.z) * c); return a > -0.3 * this.nose && a < this.nose + 3 && w < this.wide1 + 3; }
   /** whoever you are; how far you are from its skin; how long you have stood still; what you hold out; and which of your doings was the last (a line of the visit's log) */
   you!: Near; gap = 9; still = 0; held: Held = { on: false, at: [0, 0, 0], fern: false, who: '' }; because = 0; /** somebody has knocked since it did */ asked = false; /** somebody's hand is on it: it stands */ touched = false;
   /** whom its answer is to */ them: Near | null = null; /** how much of the fern in your hand it has eaten, 0 to 1 */ bite = 0; /** its knocks, and where: for whoever shows them */ readonly raps: { t: number; at: V3 }[] = [];
