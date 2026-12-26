@@ -1,32 +1,50 @@
-# A T. rex sculpted in Blender: a trial, 25 December 2026
+# A T. rex sculpted in Blender: a trial, two rounds, 25 December 2026
 
 **The question:** does a body sculpted in Blender clearly beat today's, made by formulas in code, at the size of a phone?
-**The answer: better, but not clearly at phone size.** Two judges who did not make it saw both sets unlabelled. Both chose the new one in all five
-pictures. At phone size the first said “clear”; the second, after a round of mends, said “close”, and no to “clearly”: at 390 px today's worst
-faults shrink away, and its bigger head and longer jaw still make the stronger outline. Neither would pass it as it stands. Both would build on it.
+**The answer after round two: no.** It is clearly better from three-quarters, from the side and walking. At phone size it is not. I would **not** replace
+today's with it yet.
 
-`new-*.webp` and `today-*.webp`: side, three-quarter, head, six moments of the walk (1600 px wide), and a phone (390 px). Same land, sun and side.
-Not equal in one way: today's stands in mid-step, the new one stands still. The land is only a stand-in. Nobody has judged the walk moving.
+Look at `new-phone` beside `today-phone` first, then `walk.mp4` (six seconds; new on the left, today's on the right). `side` and `head` show both standing;
+the other pictures show both at the same moment of a step, on the same land in the same light. The land is a stand-in.
+
+**What the judges said.** Each was new to it, and was not told which was which. They saw stills, never the film moving.
+
+| | Phone | Black outline, small / large | Three-quarter, side, walk | Head |
+|---|---|---|---|---|
+| Round 2, first look | new, close | today's, close / new, close | new, clear | new, fairly clear |
+| Round 2, after one mend: **these pictures** | **today's, close** | today's, close / new, close | new, clear | today's, close |
+
+The mend gave the head a stronger bridge and a calmer eye, but took away most of the brow, and the second judge missed it.
+
+**Changed in round two:** the mouth runs back to below the eye; a square snout with no droop, the nostril high and forward; a real step between head and
+neck; the brow a dull rust; the thigh melted into hip and tail; paint in long strokes that follow the form; thicker shins; a smooth throat line; a walk
+where the hips drop and roll, the tail swings and the neck holds the head still.
+
+**Still wrong, worst first:** almost no brow, so the head lacks power · a dark seam behind the jaw, like the edge of a mask · body and legs too light for
+so great an animal, and little weight as each foot lands · the throat looks wet · patchy paint on flank and thigh, which breaks up the bars at phone size ·
+straight facets along the back and tail in black.
+**Today's, by the way:** toes that go through the ground in the walk; arms like pegs stuck on the chest; a pale sausage of a hind toe; no strokes.
 
 | | |
 |---|---|
-| Triangles | 17,476; a smaller one of 4,718, made but not looked at |
-| The whole animal | one `.glb` of 980 kB: both meshes, 31 bones, a walk, a breath, three 1024 px pictures (colour; slopes; shade, strokes and gloss) |
-| In the browser | raw WebGL2, one mesh, one skinning pass, three looks; 60 frames a second on an M4 at 1170 × 2532. Not tried on a phone |
+| Triangles | 26,476; a smaller one of 7,148, made but not looked at |
+| The whole animal | one `.glb` of 1,088 kB: both meshes, 31 bones, a walk, a breath, three 1024 px pictures |
+| In the browser | 60 frames a second on an M4 at 1170 × 2532. Not tried on a phone |
 | Feet | slip 0.2 mm while planted |
-| Time | about 25 minutes from the first line to these pictures; one build takes a minute |
+| Time | about 25 minutes for each round; a build takes 65 seconds, all the pictures and the film half a minute |
 
-**What the judges said is still wrong, worst first:** the mouth is too short and should run back to below the eye · the snout is round and droops at
-the tip · too little break between head and neck in outline · the thigh cuts hard against the tail · the red brow glows; it should be matt · bumpy,
-speckled hide on cheek and belly · small steps in the throat's outline · the back and head hardly move in the walk.
-**Today's, by the way:** arms like sausages stuck on the chest; a pale patch where thigh meets belly; a peg of a hind toe; claws below the ground in the
-walk. And `studio.mjs --walk` draws one moment six times for it: it never sends `phase`.
+**The same bench for other animals.** The machine's part is about two minutes an animal. The rest is shaping and looking. My guess, not measured: a close
+cousin (another big two-legged hunter) half an hour to an hour; the first four-legged animal several hours, since it needs its own bones and walk. What
+needs an eye every time: the head, the black outline, the paint where parts meet, and the weight of the step. I would not start on others until this head wins.
 
-**How it is known.** *Documented:* a skull up to about 1.5 m (brochu2003; here 1.55, a little over); tiny pebbly scales on neck, hips and tail, and
-no feathers found (bell2017). *Inferred:* an easy walk of 1.28 m a second (vanbijlert2021); the joints, from `plans.ts`; muscle, lips and the depth of
-the flesh. Its volume, 11.3 cubic metres, was not checked against a paper and may be too much. *Imagined:* every colour and bar, the red brow, the
-folds, scales drawn far larger than the real ones, the length of the stride, the breath, the look in its eye. No paper was read for this trial; those
-named are the family page's own.
+**Size.** The skull is now 1.50 m, in line with brochu2003 (“up to about 1.5 metres, an eighth of its body”); the animal is 12.3 m along its back. The
+volume is 11.3 cubic metres. The animal list says 9 tons, with no paper beside it; that would make the body about 0.8 of the weight of water.
+**No source held here settles the weight or the volume.**
+
+**How it is known.** *Documented:* the skull's length (brochu2003); tiny pebbly scales on neck, hips and tail, and no feathers found (bell2017). *Inferred:*
+an easy walk of 1.28 m a second, two steps every three seconds (vanbijlert2021, as `gait.ts` gives it); the joints, from `plans.ts`; muscle, lips and the
+depth of the flesh. *Imagined:* every colour and bar, the folds, scales drawn larger than life, the swing of hips and tail, the breath, the look in its
+eye. No paper was read for this trial; those named are the project's own.
 
 **Not here:** the scripts and the `.glb`. The scripts call Blender's own Python, and whether they may be published, and under which licence, is not
 decided. They are on the Mac mini, outside this repository. Nothing was downloaded or generated by a model; every form and colour comes from numbers.
