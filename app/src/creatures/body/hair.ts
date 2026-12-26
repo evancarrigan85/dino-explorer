@@ -60,9 +60,7 @@ export function hairdo(style: string, a: number, q: number, hat: HatName, down: 
   const tucked = (s: number, P: (t: number) => V3, end: number, N = 11, wide = 1) => lie(N, t => { const g = mix(1.84, 2.62, t), x = at(s * (g + 0.10), 0.40, 0.03, 0.36), f = sm(0, 1, t); return [P(t * 0.95), at(s * mix(0.10 + 0.45 * (1 - wide), 0.95, t), mix(wide < 1 ? 0.86 : 0.835, 0.988, sm(0, 0.8, t)), 0.07), at(s * mix(0.66 + 0.2 * (1 - wide), 1.45, t), mix(0.735, 0.935, f), 0.10), at(s * mix(1.20, 2.0, t), mix(0.64, 0.81, f), 0.105), at(s * g, mix(0.525, 0.60, t), 0.095), x, ...hang(x, mix(-0.33, -0.43, t), s * mix(0.345, 0.15, t), end + 0.08 * (1 - t), 0.6)]; }, { free: true, wild: 0.5, j: 1 + s });
   const LONG = { c: [C[0] - 0.023, 0.622, 0] as V3, r: [R[0] * 0.985, R[1] * 0.965, R[2] * 1.015] as V3, rot: 0.42 };
   if (style === 'loose') { // thin and straight, past the shoulders, parted at the side; one long strand goes over the brow and behind the right ear, so that the ear shows
-    shell = LONG; const end = -0.66 + 0.24 * a; back(end); side(-1, parting(-0.115, -0.05, 0.022), end + 0.02); tucked(1, parting(-0.115, -0.05, -0.022), end);
-    // (what has come out of the tuck: a thread before the ear)
-    lock([at(0.42, 0.80, 0.07), at(0.86, 0.70, 0.09), at(1.15, 0.56, 0.085), at(1.30, 0.50, 0.06), at(1.33, 0.43, 0.045)], 0.018, { tip: 0.05, ...FINE }); }
+    shell = LONG; const end = -0.66 + 0.24 * a; back(end); side(-1, parting(-0.115, -0.05, 0.022), end + 0.02); tucked(1, parting(-0.115, -0.05, -0.022), end); }
   else if (style === 'long') { // parted in the middle, over the ears, down behind the shoulders
     shell = LONG; const end = -0.52 + 0.17 * a; back(end, 9, -0.475); for (const s of [-1, 1]) side(s, parting(0.0, 0.0, s * -0.014), end + 0.03); }
   else if (style === 'straight') { // parted to one side, tucked behind the ears, down to the shoulders
