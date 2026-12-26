@@ -1,6 +1,6 @@
 # The visit one plays
 
-Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and gameplay implementation too.” **Play**, on the picture of a land animal’s family page, opens it over the whole screen. You are one of the children, on the animal’s own ground. There is no goal, score, clock or way to lose. How you come decides how it answers. The small picture on the page still goes by its script (docs/PARTY.md).
+Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and gameplay implementation too.” **Play**, on the picture of a land animal’s family page, opens it over the whole screen. You are one of the children, on the animal’s own ground, and the others are whoever the page says under “Who’s coming?”. There is no goal, score, clock or way to lose. How you come decides how it answers. The small picture on the page still goes by its script (docs/PARTY.md).
 
 ## The controls (`engine/hands.ts`, `engine/Pad.tsx`)
 | | thumb | keys | game pad |
@@ -10,6 +10,7 @@ Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and 
 | do what the picture shows | the large button | Space | A |
 | call | the small button | E | X |
 | be another child | tap them | Tab | Y |
+| the notebook | the round button with the open book | | |
 | leave | the ×, or the phone’s way back | Escape | Start |
 
 A tap is a tap however slowly it is done. A child is only meant when the finger is really on them; the animal, its nose and what grows come first beside them.
@@ -53,6 +54,12 @@ Things found by doing, not by reading: a hand on its side, its nose at your hand
 
 The card has a × (a tap on it), and while it stands there the camera keeps the animal’s head below it. What you found is also in the notebook of any scene where that animal lives (`Notebook.tsx`, `foundOf`). Some things one would not know from the picture are said on it for four seconds (`tellIt`): that it has smelled the fern and leaves it, the end of the ground.
 
+**The thread** (`play/Part.tsx`, `play/Leaf.tsx`, `creatures/parts.ts`). So that a child can tell there is something to find out, in pictures first and with nothing counted:
+- A slip at the beginning, for some seven seconds and only while something is still to be found: “There are things to find out here.”, and a round window onto each part of the animal where there is something, painted from its own body. On the rim is what one does there: a hand, something to eat, somebody walking along. What is not found is a shadow, as in the notebook of a scene.
+- The card of a find shows its window in colour. When the card goes, the window flies into the notebook button, under the sound button (not for less motion).
+- That button opens the notebook at this animal’s page: what you found first, in the words of its own page with their mark; and what is left as a shadow, with what one would do. The visit waits. Escape, the phone’s way back and the × shut the notebook and not the visit.
+- The same page opens from a small button beside Play, once there is something in it.
+
 ## The bowing game
 A small quick animal comes round to where you can see it, a step or two before you, half turned to us and in no bush (`before`), goes down in front to the ground with its tail in the air, and stays there for more than a second (`bowing`). Then it waits. You bow too, with both arms swept out behind (`troop.ts`, 'bow'), and it answers within half a second. All of it is in the picture, on an upright phone too. The bow is **imagined**, like all it does with the children.
 
@@ -69,7 +76,7 @@ A foot lifts 0.02 s after the thumb, nine tenths of a run is there in 0.4 s, rig
 - **Something for the button:** an entry in `ACTS`, before `stand`, and its picture in `play/icons.tsx`.
 - **Something the others do:** a rule in `play/ways/<who>.ts`, reading `v.stirs`.
 
-No Play button for sea animals, snakes, people, whoever sits on a nest, or without WebGL (`play/playable.ts`). “Be one of these animals” could take the same `Hands` and `Pad`.
+No Play button for sea animals, snakes, people, whoever sits on a nest, or without WebGL (`play/playable.ts`). There one short line at the foot of the picture says that one can walk or swim with them and not play yet. “Be one of these animals” could take the same `Hands` and `Pad`.
 
 ## Checks
 `node app/scripts/visit.mjs [animal …]` plays it without a page (`SAY=1` says everything, `LONG=3600` an hour). `HERE=1 node scripts/check.cjs --only visit` plays it in one. `.vis-cv` carries `play` for both. `node app/scripts/visit-film.cjs <out.mp4>` films it, played by a thumb, as sharp as on a good telephone, but without sound. A slow device leaves out the outer layers of fur and feather, and there a Velociraptor looks smoother than it is drawn (`body/paint.ts`: under 180 pixels long). Its own work in a picture: 2.5 ms on a machine with no graphics chip. **Not measured on a real phone.**
