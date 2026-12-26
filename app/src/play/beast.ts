@@ -105,6 +105,7 @@ export class Beast { x: number; z: number; h: number; v = 0; private w = 0; read
   /** its nose is down where you could not come to it, past the edge of this ground: which way it must stand for you to */
   inward() { const n = this.noseAt(), [a, b] = this.glade.its.deep; if (n[2] < b - 0.5 && n[2] > a + 0.4) return null; const R = Math.hypot(n[0] - this.x, n[2] - this.z), s = cl(((n[2] > 0 ? b - 1.4 : a + 1) - this.z) / R, -1, 1), h = Math.asin(s), now = Math.atan2(n[2] - this.z, n[0] - this.x), to = Math.cos(now) >= 0 ? h : Math.PI - h; return this.h + wrap(to - now); }
   /** where it is going with its nose, if it is going anywhere */
+  /** it is at the trunk with you, or on its way there */ get knocking() { return this.sheet.wants === 'knock' && /^(knocks|goes to the trunk|waits for an answer)/.test(this.doingWhat); }
   /** it is coming to what you hold out */ get offered() { return this.plan?.kind === 'offer'; }
   get bound(): At | null { return this.plan ? this.plan.bits[this.plan.i].walk?.()?.at ?? null : this.goal; }
   /** where on the trunk it can knock, from where it stands: straight ahead or nearly, and with room for its legs */
