@@ -10,8 +10,8 @@ export interface Note { move: Push | null; to: [number, number] | null; act: boo
 export const NOTHING: Note = { move: null, to: null, act: false, call: false, next: false, leave: false };
 /** where the ring stands and where the thumb is on it, pixels from the picture's top left corner; null: no thumb */
 export type Ring = { x: number; y: number; dx: number; dy: number; run: boolean } | null;
-/** pixels: nothing under STILL; a run from RUN on, and a walk again under WALK; the ring goes after a thumb that is further off than FAR; so near the glass's edge a touch is the phone's own; a tap is shorter than TAP and moves less than SLIP */
-export const FEEL = { STILL: 12, WALK: 48, RUN: 56, FAR: 62, EDGE: 20, TAP: 0.5, SLIP: 10, /* seconds an arrow is held before it is a run */ GROW: 1.2 };
+/** pixels: nothing under STILL; a run from RUN on, and a walk again under WALK; the ring goes after a thumb that is further off than FAR; so near the glass's edge a touch is the phone's own; a tap, however long the finger lies there, moves less than SLIP */
+export const FEEL = { STILL: 12, WALK: 48, RUN: 56, FAR: 62, EDGE: 20, SLIP: 10, /* seconds an arrow is held before it is a run */ GROW: 1.2 };
 const ARROWS: Record<string, [number, number]> = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, 1], KeyS: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] };
 
 export class Hands {
@@ -37,8 +37,8 @@ export class Hands {
     if (this.thumb) { this.others.set(e.pointerId, { x, y, t, far: 0 }); return; } this.thumb = { id: e.pointerId, x, y, x0: x, y0: y, t, far: 0, px: x, py: y, run: false }; this.o.onRing?.({ x, y, dx: 0, dy: 0, run: false }); this.o.stirred?.(); }
   private moved(e: PointerEvent) { const o = this.others.get(e.pointerId), R = this.box(), x = e.clientX - R.left, y = e.clientY - R.top; if (o) { o.far = Math.max(o.far, Math.hypot(x - o.x, y - o.y)); return; } const T = this.thumb; if (!T || T.id !== e.pointerId) return; T.px = x; T.py = y; let dx = x - T.x, dy = y - T.y, l = Math.hypot(dx, dy); T.far = Math.max(T.far, Math.hypot(x - T.x0, y - T.y0));
     if (l > FEEL.FAR) { const k = (l - FEEL.FAR) / l; T.x += dx * k; T.y += dy * k; dx -= dx * k; dy -= dy * k; l = FEEL.FAR; } T.run = l > FEEL.RUN || T.run && l >= FEEL.WALK; this.o.onRing?.({ x: T.x, y: T.y, dx, dy, run: T.run }); this.o.stirred?.(); }
-  private up(e: PointerEvent, good: boolean) { const R = this.box(), at = (x: number, y: number): [number, number] => [x / R.width, y / R.height], o = this.others.get(e.pointerId), t = e.timeStamp / 1000; if (o) { this.others.delete(e.pointerId); if (good && o.far < FEEL.SLIP && t - o.t < FEEL.TAP) this.tap = at(o.x, o.y); this.o.stirred?.(); return; }
-    const T = this.thumb; if (!T || T.id !== e.pointerId) return; if (good && T.far < FEEL.SLIP && t - T.t < FEEL.TAP) this.tap = at(T.x0, T.y0); this.thumb = null; this.o.onRing?.(null); this.o.stirred?.(); }
+  private up(e: PointerEvent, good: boolean) { const R = this.box(), at = (x: number, y: number): [number, number] => [x / R.width, y / R.height], o = this.others.get(e.pointerId); if (o) { this.others.delete(e.pointerId); if (good && o.far < FEEL.SLIP) this.tap = at(o.x, o.y); this.o.stirred?.(); return; }
+    const T = this.thumb; if (!T || T.id !== e.pointerId) return; if (good && T.far < FEEL.SLIP) this.tap = at(T.x0, T.y0); this.thumb = null; this.o.onRing?.(null); this.o.stirred?.(); }
   private key(e: KeyboardEvent) { if (e.ctrlKey || e.metaKey || e.altKey) return; const T = e.target as HTMLElement | null, button = !!T?.closest?.('button,a,input'); if (e.key === 'Shift') this.shift = true;
     if (e.code in ARROWS) { e.preventDefault(); if (!e.repeat) this.keys.set(e.code, performance.now() / 1000); } else if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) this.once.leave = true; } else if (e.code === 'Space' && !button) { e.preventDefault(); if (!e.repeat) this.once.act = true; } else if (e.code === 'KeyE') { if (!e.repeat) this.once.call = true; } else if (e.key === 'Tab' && !e.shiftKey && T === this.el && this.o.tab?.()) { e.preventDefault(); this.once.next = true; } else return; this.o.stirred?.(); }
   /** a game pad has no events of its own: it is asked. Is one there at all? */

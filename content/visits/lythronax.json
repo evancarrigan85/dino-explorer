@@ -1,0 +1,6 @@
+{
+  "family": "tyrannosaurs",
+  "wants": "smell",
+  "answers": { "rush": "plays", "still": "stoops to look", "offer": "smells it and leaves it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+  "finds": [{ "by": "nose", "line": "how 1" }, { "by": "nose again", "line": "how 2" }]
+}

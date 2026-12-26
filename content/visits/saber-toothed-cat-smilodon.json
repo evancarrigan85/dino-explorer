@@ -1,0 +1,6 @@
+{
+  "family": "giant-mammals",
+  "wants": "smell",
+  "answers": { "rush": "draws back", "still": "stoops to look", "offer": "smells it and leaves it", "behind": "turns round to see", "away": "comes along" },
+  "finds": [{ "by": "nose", "line": "how 0" }, { "by": "beside", "line": "job" }]
+}

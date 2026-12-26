@@ -1,0 +1,6 @@
+{
+  "family": "sauropods",
+  "wants": "fern",
+  "answers": { "rush": "plays", "still": "eats its way nearer", "offer": "takes it", "behind": "looks over its shoulder", "away": "follows, eating" },
+  "finds": [{ "by": "side", "line": "how 0" }, { "by": "tail", "line": "how 1" }, { "by": "nose", "line": "job" }]
+}

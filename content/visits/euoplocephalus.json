@@ -1,0 +1,6 @@
+{
+  "family": "ankylosaurs",
+  "wants": "fern",
+  "answers": { "rush": "stands still", "still": "eats its way nearer", "offer": "takes it", "behind": "looks over its shoulder", "away": "follows, eating" },
+  "finds": [{ "by": "nose", "line": "how 0" }, { "by": "ferns", "line": "job" }]
+}

@@ -6,26 +6,30 @@ Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and 
 | | thumb | keys | game pad |
 |---|---|---|---|
 | walk; further: run | press anywhere and push | arrows or WASD; Shift, or held 1.2 s: run | left stick or cross; right out, or B: run |
-| go there | tap the ground, the animal, the dog, the trunk | | |
+| go there | tap the ground, the animal, the dog, the trunk, a fern (and it is pulled up next) | | |
 | do what the picture shows | the large button | Space | A |
 | call | the small button | E | X |
 | be another child | tap them | Tab | Y |
 | leave | the ×, or the phone’s way back | Escape | Start |
 
+A tap is a tap however slowly it is done. A child is only meant when the finger is really on them; the animal, its nose and what grows come first beside them.
+
+**Who you are:** a small white mark over your head, and “This is you” when it begins; when you change, “You are the little one now”. **Where it is:** when its head is out of the picture for a while, a round arrow at the edge points to it, and takes you there.
+
 One thumb is enough. What is near is also a list of real buttons for a screen reader, and a quiet line says what came of each press. Away from us is always up. For less motion a tap is worked out to its end and the picture turns into it once.
 
-The large button does one thing (`play/acts.ts`, the first that fits): put the fern down, let the hand down, hop down, jump (at a run), hold out the fern, a hand to the dog, a hand to the animal, knock on the trunk (where the animal knocks too), climb it, look in the footprint, pull up a fern, stand up, get down small. Pushing at the trunk climbs it anywhere.
+The large button does one thing (`play/acts.ts`, the first that fits): put the fern down, let the hand down, hop down, jump (at a run), hold out the fern, do as the animal does (while it waits for that), knock (while that game goes on), a hand to the dog, a hand to the animal, knock on the trunk (where the animal knocks too), climb it, look in the footprint, pull up a fern, stand up, get down small. Pushing at the trunk climbs it anywhere. When its nose is at your face the button is always a hand. Each picture stays on the button for half a second at least, and a press does what was shown. “Go to the fallen trunk” brings you to its middle.
 
 ## How the animal answers (`play/answers.ts`, `play/beast.ts`, `content/visits/<id>.json`)
-| you | Triceratops, shy | Pachyrhinosaurus, playful | T. rex, very big |
-|---|---|---|---|
-| come running | draws back, looks a long time | bows, trots round you, waits | stands still, smells the air |
-| stand still | eats its way nearer | knocks on the trunk for you | stoops to look at you |
-| hold out a fern | comes and eats it | smells it and leaves it | smells it and leaves it |
-| come from behind | turns round to see | looks over its shoulder | looks over its shoulder |
-| go away, once it knows you | follows, eating | goes past and waits | comes along beside you |
+| you | Triceratops, shy | Pachyrhinosaurus, playful | T. rex, very big | Velociraptor, small and quick |
+|---|---|---|---|---|
+| come running | draws back, looks a long time | bows, trots round you, waits | stands still, smells the air | bows, trots round you, waits |
+| stand still | eats its way nearer | knocks on the trunk for you | stoops to look at you | bows, and waits for you to do it too |
+| hold out a fern | comes and eats it | smells it and leaves it | smells it and leaves it | smells it and leaves it |
+| come from behind | turns round to see | looks over its shoulder | looks over its shoulder | looks over its shoulder |
+| go away, once it knows you | follows, eating | goes past and waits | comes along beside you | goes past and waits |
 
-Every other animal goes by its temper (`usualSheet`). An answer is a few bits, each a wish for its legs and neck, and is different the second and third time. A weightier one breaks off a lighter (`WEIGHT`).
+Every animal with a Play button has its own sheet: what it wants of you (`wants`: a fern, 25 of them; to smell you; the knocking game; the bowing game), how it answers, and what you can find out. One without would go by its temper (`usualSheet`). What it is given is what grows there: ferns, a bush in dry lands, grass in cold ones. It takes it only when its mouth is really there (`eats`), and only then does it chew and trust you more; one that cannot come to you lowers its head and waits, and you go the last steps by yourself. What a meat-eater has smelled and left falls from your hand when you walk on. Between times it has a few habits of its own (`OWN`: listens, shakes itself, scrapes), which give way to anything you do. An answer is a few bits, each a wish for its legs and neck, and is different the second and third time. A weightier one breaks off a lighter (`WEIGHT`).
 
 **Trust** (0 to 3, for each child) is never shown as a number or a bar. It is seen: at 0 it stops eating when you stir, and a hand on its side is too much; then it eats on with one eye on you; at 2 it comes to smell your hair; later it shuts its eyes beside you. Standing still and giving it what it wants raise it. Running at it again and again lowers it.
 
@@ -37,10 +41,10 @@ Each is moved by the same steps as you and has a few rules: how much it is wante
 Nothing is begun by chance or by the clock. Every line of `Visit.log` says what it came of (`of`) or that it is a need of their own (`need`), and leads back to you in four steps at the most. The same thumb gives the same visit. No animal’s foot comes within 0.4 m of anybody, and it never charges or bares its teeth.
 
 ## What you find out
-Things found by doing, not by reading: a hand on its side, its nose at your hand, walking beside it, letting it follow you. One line comes up, word for word from the animal’s own page with its mark; `export-content.mjs` stops the build if it is not there. The notebook keeps it on this device (`engine/book.ts`), and the page says “You found this” beside it. How an animal would behave with children is **imagined**, and no line claims it.
+Things found by doing, not by reading: a hand on its side, its nose at your hand, walking beside it, letting it follow you; and where no hand reaches, standing close and looking. One line comes up, first what you did (“Your hand is on its side.”), and goes when there has been time to read it (8 to 20 s); it is word for word from the animal’s own page with its mark; `export-content.mjs` stops the build if it is not there. The notebook keeps it on this device (`engine/book.ts`), and the page says “You found this” beside it. How an animal would behave with children is **imagined**, and no line claims it.
 
 ## How it feels (`play/walk.ts`, `play/lens.ts`)
-A foot lifts 0.02 s after the thumb, nine tenths of a run is there in 0.4 s, right round takes 0.6 at the most, and no sole slides. The camera never turns more than 12 degrees. It comes right up to the two of you when its nose is at your hand, draws back when the animal hides you, and makes room for its head while it answers you.
+A foot lifts 0.02 s after the thumb, nine tenths of a run is there in 0.4 s, right round takes 0.6 at the most, and no sole slides. The camera never turns more than 12 degrees. It comes right up to the two of you when its nose is at your hand, draws back when the animal hides you, and makes room for its head while you stand or it answers you, as far as 15 m, or 21 for the longest necks. The first picture has the whole neck and head in it. You begin beside a small animal, not before it, and a little more light falls on it. What stands between you and us never stays there: “Go to” brings you to its near side.
 
 ## To add
 - **An animal’s own answers and finds:** a file in `content/visits`. A new kind of answer: one more entry in `ANSWERS`.
