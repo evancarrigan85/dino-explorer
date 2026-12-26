@@ -19,7 +19,10 @@ const pieces = (): Plugin => ({ name: 'pieces', apply: 'build', transformIndexHt
 const OWN = '?globe', ownThree = (): Plugin => ({ name: 'globe-three', apply: 'build', enforce: 'pre', async resolveId(id, from) { if (!from) return null; const mine = from.endsWith(OWN), start = /\/src\/(Globe3D\.tsx|globeControls\.ts|moment\/ball\.ts)$/.test(from) && /^three(\/|$)/.test(id); if (!mine && !start) return null; const r = await this.resolve(id, mine ? from.slice(0, -OWN.length) : from, { skipSelf: true }); return r && !r.external ? { ...r, id: r.id + OWN } : r; },
   load(id) { return id.endsWith(OWN) ? readFileSync(id.slice(0, -OWN.length), 'utf8') : null; } });
 
+// The notes in the painters' own programs are for whoever reads them here: the bundler takes them for text, and sent some 11 kB of them to every reader. A note goes to the end of its line; one with a quotation mark in it is left alone
+const unsaid = (): Plugin => ({ name: 'shader-notes', apply: 'build', enforce: 'pre', transform(code, id) { return /\/src\/.*\.ts$/.test(id) && /\buniform \w+ /.test(code) ? { code: code.replace(/(^|[;{}),\s])[ \t]*\/\/ [^`'"\n]*$/gm, '$1'), map: null } : null; } });
+
 // base './': the built app works from any folder (a preview link, a sub-path of the live site)
-export default defineConfig({ base: './', plugins: [ownThree(), react(), pieces()], build: { target: 'es2022', chunkSizeWarningLimit: 1600,
+export default defineConfig({ base: './', plugins: [ownThree(), unsaid(), react(), pieces()], build: { target: 'es2022', chunkSizeWarningLimit: 1600,
   // (what hardly ever changes has a file of its own, so a new release does not make anyone fetch it again)
   rolldownOptions: { output: { /* (three files are called live.ts: each is named for its screen, so that one can be told from another) */ chunkFileNames: c => { const m = c.facadeModuleId?.match(/\/(diorama|engine|walk)\/live\.ts$/); return 'assets/' + (m ? { diorama: 'scene', engine: 'stand', walk: 'walk' }[m[1]] + '-live' : '[name]') + '-[hash].js'; }, codeSplitting: { groups: [{ name: 'three', test: /[\\/]three[\\/].*\?globe$/ }, { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }] } } } } });
