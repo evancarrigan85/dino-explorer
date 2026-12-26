@@ -18,7 +18,7 @@ const SHORT: Record<Who, string> = { big: 'Big one', middle: 'Middle one', littl
 export const PLAIN: Record<Who, string> = { big: 'the big one', middle: 'the middle one', little: 'the little one', stuart: 'Stuart', declan: 'Declan' };
 const KIND: Record<DogId, string> = { stuart: 'a red miniature pinscher', declan: 'a Brittany' };
 export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-export type Part = 'Face' | 'Hair' | 'Outside' | 'Hat';
+export type Part = 'Face' | 'Hair' | 'Clothes' | 'Hat';
 export const called = (w: Party, k: Who) => (!isDog(k) && w.looks[k].name) || PLAIN[k];
 const list = (a: string[]) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const coming = (w: Party): Who[] => [...w.kids, ...(w.dog ? [w.dog] : [])];
@@ -62,7 +62,7 @@ export function WhosComing() { const w = useWalkers(), [open, setOpen] = useStat
   // the address that holds them: copied, or, where a page may not do that, shown to be copied by hand
   const keep = async () => { const to = location.href.split('#')[0] + unlinked(location.hash) + '?walkers=' + linkOf(walkers()); try { await navigator.clipboard.writeText(to); setHand(''); setSays('Copied. The link holds who comes and how they look, but no names.'); } catch { setHand(to); setSays('Copy this link. It holds no names.'); } };
   return <><button ref={btn} type="button" className="wk-ask" tabIndex={open ? -1 : undefined} aria-haspopup="dialog" aria-expanded={open} aria-label={'Who’s coming? ' + cap(list(here.map(k => called(w, k)))) + '. Change'} onPointerEnter={ahead} onPointerDown={ahead} onFocus={ahead} onClick={() => open ? shut() : setOpen(true)}><span className="wk-few">{here.map(k => <Head key={k} s={sheetFor(w, k)} who={k} px={32} />)}</span>Who’s coming?</button>
-    {open && <div ref={box} className="wk-sheet" role="dialog" aria-labelledby={id} tabIndex={-1}><header><h2 id={id}>Who’s coming?</h2><button type="button" className="wk-x wk-keep" onClick={() => void keep()}>Keep in a link</button><button type="button" className="wk-x" onClick={() => shut()}>Done</button></header>
+    {open && <div ref={box} className="wk-sheet" role="dialog" aria-labelledby={id} tabIndex={-1}><header><h2 id={id}>Who’s coming?</h2><button type="button" className="wk-x wk-keep" onClick={() => void keep()}>Copy a link</button><button type="button" className="wk-x" onClick={() => shut()}>Done</button></header>
       <ul className="wk-five">{[...KIDS, ...DOGS].map(k => { const yes = here.includes(k), name = isDog(k) ? SHORT[k] : w.looks[k].name || SHORT[k], how = !isDog(k) && yes; return <li key={k} className={(yes ? 'yes' : '') + (how && shown === k ? ' on' : '')}>
         <button type="button" className="wk-face" data-who={k} aria-pressed={how ? shown === k : undefined} aria-label={how ? 'How ' + called(w, k) + ' looks' : yes ? cap(called(w, k)) + ' is coming. Leave at home' : 'Bring ' + called(w, k)} onClick={() => how ? (setOn(k as KidId), setSays('')) : yes ? leave(k) : bring(k)}><Head s={sheetFor(w, k)} who={k} px={60} /><b>{name}</b></button>
         <label className="wk-yes"><input type="checkbox" checked={yes} data-who={k} aria-label={cap(called(w, k)) + ' is coming'} onChange={() => yes ? leave(k) : bring(k)} /><span aria-hidden="true">{yes ? 'Coming' : 'Bring'}</span></label></li>; })}</ul>
