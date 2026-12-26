@@ -1,6 +1,6 @@
 // The children who walk along (docs/PARTY.md): a big one, a middle one and a little one, made to be told apart by their outline alone. No real child is described here.
 // What changes as a child grows is what is built here: the head is a quarter of a toddler's height and a sixth of a ten-year-old's; the eyes sit lower and the chin is smaller the younger the face; the legs
-// are short at first and long later; a toddler has a round front, a hollow back, no waist and hardly any neck. A girl and a boy are built alike at this age: hair, brows and lashes say which (paint.ts).
+// are short at first and long later; a toddler has a round front, a hollow back, no waist and hardly any neck. A girl and a boy are built alike at this age: the hair says which.
 // Each is a set of skins laid one over another, as clothes are: arms, legs and head; a T-shirt, open at its hem, its neck and its sleeves; shorts with two trouser legs; socks, shoes; hair in locks and a hat, which are drawn by hair.ts.
 // For the cold: a quilted jacket to the wrists with a collar of soft fur, long trousers and boots, in place of the shirt, the shorts and the shoes.
 // Lengths are shares of the standing height: x forward from the hips, y up, z to its right. On the head: shares of the head's own height, u forward, v up from the chin (0) to the crown (1), w out.
