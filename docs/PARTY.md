@@ -8,9 +8,9 @@ On a family page a small party walks beside the animal: a big one, a middle one 
 A family out on the best walk of their lives. Nobody poses. Each one is busy with something of their own, and every so often they all look at the same thing. If a still from it could be a greeting card, it is too sweet; if it could be a mannequin in a museum, it is too stiff. Aim at a home film.
 
 ## Never
-- Nothing about a real child in the code, the notes or a commit: no real names, ages or looks. Names and looks are typed in by the reader and stay on their device (`walkers.ts`).
-- Every child is fully dressed at all times: T-shirt, shorts, shoes; or a winter jacket, long trousers and boots. In the sea, the T-shirt and shorts and a mask, never a jacket or a hat; the little one in the boat leaves both on the shore too.
-- Nothing on their clothes is a brand, a slogan or somebody’s character. The small dinosaurs on the jacket are the outlines of our own animals (`app/scripts/prints.mjs`).
+- Nothing about a real child in the code, the notes or a commit: no real names, ages or looks. Names and looks are chosen by the reader and stay on their device (`walkers.ts`), unless they carry the looks to another in a link, which never holds a name.
+- Every child is fully dressed at all times: T-shirt, shorts, shoes; or a winter jacket, long trousers and boots; or a knitted jumper, long trousers and shoes; or one of three sets of best clothes, all of them long. In the sea, the T-shirt and shorts and a mask, never a jacket or a hat; the little one in the boat leaves both on the shore too.
+- Nothing on their clothes is a brand, a slogan or somebody’s character. The small dinosaurs on the jacket and the jumper are the outlines of our own animals (`app/scripts/prints.mjs`).
 - No animal frightens them, and none is in danger. The little one is always within an arm’s reach of a bigger one when an animal taller than a child is near.
 - No chance: what happens comes from the animal, the number of the stop and the clock. It holds still for people who ask for less motion.
 
@@ -81,4 +81,12 @@ A layer over every other scene and three scenes of their own, all in `shadow.ts`
 A film of it: `node app/scripts/party.mjs --clip` (party-film.mjs says how).
 
 ## Who owns what
-`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/child.ts` their measures, `body/clothes.ts` their bodies and clothes, `body/hair.ts` their hair, lock by lock, and their hats, `body/prints.ts` the dinosaurs on a jacket, `body/paint.ts` (`face1`, `child`) their faces and clothes, `body/soft.ts` their hair as it swings · `kin/dogs.ts` the dogs, `body/dogcoat.ts` their heads, ears and long hair, `dogs.ts` what they do, `dogways.ts` why, `barks.ts` how it sounds, `HearThem.tsx` the button for it · `party.ts` who stands where and does what · `habits.ts` the one habit of each animal · `outing.ts` where we see them from · `shadow.ts` how the three are with each other · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser, `heads.ts` the heads in it.
+**How they look** (`look.ts`). New things go at the end of each list, so that a look kept before is still the same.
+- Three faces, not one at three sizes: the big one a longer oval on a slender neck; the middle one round and soft with a small nose; the little one with full cheeks, a high forehead and a tiny chin. Eyes are almonds with a coloured iris and one small light; brows do the feeling; freckles are few, over the nose, never on the arms.
+- Skin has two soft tones and a warm blush at cheeks, ears, knees and knuckles.
+- Hair is a smooth fall cut into locks that part only near their ends (`fall` in `hair.ts`), with a band of sheen. Twelve ways to wear it, twelve colours. Nobody is bald on top.
+- Outside: shirt and shorts; winter clothes; the cosy jumper (four colours, small dinosaurs knitted in); best clothes (a black velvet playsuit over thick tights; a smart jumper with a collar; a tartan waistcoat and trousers over a white roll-neck), any of them for any child.
+
+**Keep in a link.** The chooser copies the address of the page with `?walkers=` and 36 letters after the `#`: who comes and how they look (`linkOf`, `linked`). No name goes in it, and nothing after a `#` is sent to a server. Opened, the page asks “Bring these walkers along?” and changes nothing until the answer is yes; names already on that device stay.
+
+`walkers.ts` who comes, kept on the device · `look.ts` how a child can look · `body/child.ts` their measures, `body/clothes.ts` their bodies and clothes, `body/hair.ts` their hair, lock by lock, and their hats, `body/prints.ts` the dinosaurs on a jacket or a jumper, `body/paint.ts` (`face1`, `child`) their faces and clothes, `body/soft.ts` their hair as it swings · `kin/dogs.ts` the dogs, `body/dogcoat.ts` their heads, ears and long hair, `dogs.ts` what they do, `dogways.ts` why, `barks.ts` how it sounds, `HearThem.tsx` the button for it · `party.ts` who stands where and does what · `habits.ts` the one habit of each animal · `outing.ts` where we see them from · `shadow.ts` how the three are with each other · `friend.ts` where a hand goes on an animal · `Walkers.tsx` the chooser, `heads.ts` the heads in it.
