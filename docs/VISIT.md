@@ -40,7 +40,7 @@ Nothing is begun by chance or by the clock. Every line of `Visit.log` says what 
 Things found by doing, not by reading: a hand on its side, its nose at your hand, walking beside it, letting it follow you. One line comes up, word for word from the animal’s own page with its mark; `export-content.mjs` stops the build if it is not there. The notebook keeps it on this device (`engine/book.ts`), and the page says “You found this” beside it. How an animal would behave with children is **imagined**, and no line claims it.
 
 ## How it feels (`play/walk.ts`, `play/lens.ts`)
-A foot lifts 0.02 s after the thumb, nine tenths of a run is there in 0.4 s, right round takes 0.6 at the most, and no sole slides. The camera never turns more than 12 degrees. It comes right up to the two of you when its nose is at your hand, and draws back when the animal hides you.
+A foot lifts 0.02 s after the thumb, nine tenths of a run is there in 0.4 s, right round takes 0.6 at the most, and no sole slides. The camera never turns more than 12 degrees. It comes right up to the two of you when its nose is at your hand, draws back when the animal hides you, and makes room for its head while it answers you.
 
 ## To add
 - **An animal’s own answers and finds:** a file in `content/visits`. A new kind of answer: one more entry in `ANSWERS`.
@@ -50,4 +50,4 @@ A foot lifts 0.02 s after the thumb, nine tenths of a run is there in 0.4 s, rig
 Not joined on: the dogs’ voices and the sound of a knock (`creatures/HearThem.tsx`). No Play button for sea animals, snakes, people, whoever sits on a nest, or without WebGL (`play/playable.ts`). “Be one of these animals” could take the same `Hands` and `Pad`.
 
 ## Checks
-`node app/scripts/visit.mjs [animal …]` plays it without a page (`SAY=1` says everything, `LONG=3600` an hour). `HERE=1 node scripts/check.cjs --only visit` plays it in one. `.vis-cv` carries `play` for both. **Not measured on a real phone.**
+`node app/scripts/visit.mjs [animal …]` plays it without a page (`SAY=1` says everything, `LONG=3600` an hour). `HERE=1 node scripts/check.cjs --only visit` plays it in one. `.vis-cv` carries `play` for both. `node app/scripts/visit-film.cjs <out.mp4>` films it, played by a thumb. Its own work in a picture: 2.5 ms on a machine with no graphics chip. **Not measured on a real phone.**
