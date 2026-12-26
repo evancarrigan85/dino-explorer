@@ -54,7 +54,7 @@ export function Play({ id, fam, land, name, visit, leave, shown }: { id: string;
   return <><canvas className="vis-veil" ref={veil} aria-hidden="true" /><div className="vis-cv" ref={host} tabIndex={0} role="application" aria-label={`You are here with the ${name}. Arrow keys: walk, and with Shift, run. Space: the large button. E: call the others. Tab: be another child. Escape: leave.`} />
     <div className="vis-hint" ref={hint} aria-hidden="true" /><div className="vis-tap" ref={tapped} aria-hidden="true"><i /></div><div className="vis-dot" ref={dot} aria-hidden="true"><canvas ref={face} style={{ width: 44, height: 44 }} /></div>
     <div ref={knocks} aria-hidden="true">{knock}{knock}</div>
-    <div className="vis-find" role="status">{L.find && <p key={L.find.says}><Badge s={L.find.status} /> {L.find.says}</p>}</div>
+    <div className="vis-find" aria-live="polite">{L.find && <p key={L.find.says}><Badge s={L.find.status} /> {L.find.says}</p>}</div>
     <Pad ring={ring} hands={() => H.current} hold={d => V.current?.hold(d)} act={{ name: L.act, face: FACES[L.face] }} call={{ name: called, face: CALL }} />
     <p className="fam-hid" role="status">{L.said}</p>
     <nav className="vis-near" aria-label="What is near"><ul>{L.near.map((n, i) => <li key={n}><button type="button" onClick={() => { V.current?.nearby()[i]?.go(); H.current?.stir(); }}>{n}</button></li>)}</ul></nav></>; }
