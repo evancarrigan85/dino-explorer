@@ -3,21 +3,27 @@
 import { Field } from '../creatures/field';
 import { growth, logAt, WIDE, type Country, type Ground } from '../land/world';
 import type { Laid } from '../land/plants';
+import { hash } from '../engine/hash';
+import { Floor } from './floor';
 import { cl, mix, sm } from './walk';
 export type At = [x: number, z: number];
 /** a fallen trunk: x, z a little nearer its roots than its middle, as the land lays it; along: which way its top points */
 export interface Log { x: number; z: number; len: number; turn: number; y: number }
 export interface Stone { x: number; z: number; r: number }
 const C = 0.3, EASY = 1.6;
-export class Glade { readonly wide: At; readonly deep: At = [-4.9, 6]; readonly stones: Stone[] = []; log: Log | null = null; /** laid down for this picture and in no other */ readonly set: Laid[] = []; readonly ferns: [number, number, number][] = [];
+export class Glade { readonly wide: At; readonly deep: At = [-4.9, 6]; readonly stones: Stone[] = []; log: Log | null = null; /** laid down for this picture and in no other */ readonly set: Laid[] = []; readonly ferns: [number, number, number][] = []; /** what is trodden down and eaten */ readonly floor: Floor; /** what a hand can pull up here, as the land calls it */ readonly green: 'fern' | null;
   /** the animal, as it stands: its own field, and where that is */
   beast: { f: Field; x: number; z: number; h: number } | null = null; private map: { d: Float32Array; k: string } | null = null; private n: number; private m: number;
   /** `from`: about where the visit begins, so that the trunk is in sight from there */
-  constructor(readonly land: Country, readonly X0: number, readonly g: Pick<Ground, 'at'>, len: number, from: number) { const w = Math.max(12, len * 0.62 + 5); this.wide = [-w, w]; const all: Log[] = [];
+  constructor(readonly land: Country, readonly X0: number, readonly g: Pick<Ground, 'at'>, len: number, from: number) { const w = Math.max(12, len * 0.62 + 5); this.wide = [-w, w]; this.floor = new Floor(X0, this.wide, this.deep); this.green = land.plants.some(p => p.kind === 'fern') ? 'fern' : null; const all: Log[] = [];
     land.plants.forEach((p, i) => { for (let k = Math.floor((X0 - w - 8) / WIDE); k <= Math.floor((X0 + w + 8) / WIDE); k++) { const S = growth(land, g as Ground, i, k); for (let j = 0; j < S.length; j += 8) { const x = k * WIDE + S[j] - X0, z = S[j + 2], h = S[j + 3]; if (p.kind === 'log') all.push({ x, z, len: h, turn: S[j + 4], y: S[j + 1] }); else if (p.kind === 'stone' && h > 0.35 && z > -7 && z < 7) this.stones.push({ x, z, r: h * 0.62 }); else if (/fern|frond|grass|bush|horsetail/.test(p.kind) && h > 0.3 && z > -4.2 && z < 1.6 && Math.abs(x) < w - 1) this.ferns.push([x, z, h]); } } });
     // (every land that has fallen trunks has one here: the land's own, or one laid down for the visit)
     const mine = all.find(l => this.reaches(l)); if (mine) this.log = mine; else if (land.plants.some(p => p.kind === 'log')) { /* on our side of the animal, where nobody has to pass it to come to it, and it is in nobody's way */ const s = 6.4, free = (l: Log) => ![0.05, 0.25, 0.45, 0.65, 0.85].some(f => { const [x, z, , r] = this.onLog(l, f); return this.stones.some(q => Math.hypot(q.x - x, q.z - z) < q.r + r + 0.45); }), on = [4.9, 5.7, -4.6, -5.6, 6.5].map((d): Log => ({ x: from + d, z: 4.3, len: s, turn: d > 0 ? 0.16 : Math.PI - 0.16, y: 0 })), at = on.find(free) ?? on[0]; at.y = this.g.at(X0 + at.x, at.z) - 0.012 * s; this.log = at; this.set.push(['log', X0 + at.x, at.z, s, at.turn]); }
-    this.n = Math.ceil((this.wide[1] - this.wide[0]) / C) + 1; this.m = Math.ceil((this.deep[1] - this.deep[0]) / C) + 1; }
+    this.bed(from); this.n = Math.ceil((this.wide[1] - this.wide[0]) / C) + 1; this.m = Math.ceil((this.deep[1] - this.deep[0]) / C) + 1; }
+  /** where ferns grow, the ground of a visit is deep in them, in beds with ways between; but not where you begin, nor against the trunk. The same beds in the same place, always */
+  private bed(from: number) { if (!this.green) return; const S = 0.62, [w0, w1] = this.wide; for (let i = 0; w0 + i * S < w1; i++) for (let j = 0; -4.6 + j * S < 5.6; j++) { const r = (k: number) => hash(i + Math.round(this.X0), j, k), x = w0 + (i + 0.9 * r(1)) * S, z = -4.6 + (j + 0.9 * r(2)) * S, X = x + this.X0, bed = Math.sin(X * 0.71 + 1.3 * Math.sin(z * 0.9)) + Math.sin(z * 1.23 + 0.6 * Math.sin(X * 0.53)) + 0.7 * (r(3) - 0.5); if (bed < (z > 2.2 ? 0.75 : 0.28) || Math.hypot((x - from) * 0.7, z - 3.9) < 1.5 || this.solid(x, z) < 0.3) continue; const h = 0.34 + 0.27 * r(4); this.set.push(['fern', X, z, h, r(5) * 6.283]); this.ferns.push([x, z, h]); } }
+  /** the fern nearest to a place that is still whole */
+  fern(x: number, z: number, most: number): [number, number, number] | null { if (!this.green) return null; let best: [number, number, number] | null = null, d = most; for (const f of this.ferns) { const l = Math.hypot(f[0] - x, f[1] - z); if (l < d && this.floor.eaten(f[0], f[1]) < 0.4) { d = l; best = f; } } return best; }
   /** may one climb it: does some of it lie on this ground? */
   private reaches(l: Log) { let n = 0; for (let f = 0.1; f < 0.95; f += 0.05) { const [x, z] = this.onLog(l, f); if (x > this.wide[0] + 2 && x < this.wide[1] - 2 && z > this.deep[0] + 0.6) n++; } return n > 8; }
   /** a place along a trunk, 0 at its roots and 1 at its top; its height above the ground there; how thick it is */
@@ -37,7 +43,7 @@ export class Glade { readonly wide: At; readonly deep: At = [-4.9, 6]; readonly 
   ease(x: number, z: number, dx: number, dz: number): number { const k = (room: number, by: number) => by <= 0 ? 1 : mix(1, sm(-0.05, EASY, room), by); return Math.min(k(this.wide[1] - x, dx), k(x - this.wide[0], -dx), k(this.deep[1] - z, dz), k(z - this.deep[0], -dz)); }
   /** can one go straight from a to b? (near either end it may be as narrow as the end itself is) */
   clear(a: At, b: At, r: number): boolean { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 0.12), A = this.near(...a) - 0.02, B = this.near(...b) - 0.02; for (let i = 1; i < n; i++) { const u = i / n; if (this.near(mix(a[0], b[0], u), mix(a[1], b[1], u)) < Math.max(0.03, Math.min(r, A + u * l * 0.6, B + (1 - u) * l * 0.6))) return false; } return true; }
-  private grid(): Float32Array { const b = this.beast, k = b ? [b.x, b.z].map(v => Math.round(v * 4)).join() + ',' + Math.round(b.h * 14) : ''; if (this.map?.k === k) return this.map.d; const d = this.map?.d ?? new Float32Array(this.n * this.m); for (let j = 0; j < this.m; j++) for (let i = 0; i < this.n; i++) d[j * this.n + i] = this.near(this.wide[0] + i * C, this.deep[0] + j * C); this.map = { d, k }; return d; }
+  private grid(): Float32Array { const b = this.beast, k = b ? [b.x, b.z].map(v => Math.round(v * 4)).join() + ',' + Math.round(b.h * 14) + ',' + b.f.c : ''; if (this.map?.k === k) return this.map.d; const d = this.map?.d ?? new Float32Array(this.n * this.m); for (let j = 0; j < this.m; j++) for (let i = 0; i < this.n; i++) d[j * this.n + i] = this.near(this.wide[0] + i * C, this.deep[0] + j * C); this.map = { d, k }; return d; }
   /** where to walk first, to come from a to b round whatever lies between: b itself, or a corner on the way */
   way(a: At, b0: At, r: number): At { const b = this.out(b0[0], b0[1], r); if (this.clear(a, b, r)) return b; const D = this.grid(), { n, m } = this, cell = (p: At) => [cl(Math.round((p[0] - this.wide[0]) / C), 0, n - 1), cl(Math.round((p[1] - this.deep[0]) / C), 0, m - 1)], [ai, aj] = cell(a), [bi, bj] = cell(b), from = new Int32Array(n * m).fill(-1), cost = new Float32Array(n * m).fill(1e9), at = (i: number): At => [this.wide[0] + (i % n) * C, this.deep[0] + Math.floor(i / n) * C];
     // (from b back to a, so that each cell knows where to go next)

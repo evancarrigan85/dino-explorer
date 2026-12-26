@@ -1,0 +1,4 @@
+// Beside a line of an animal's page that you found out by yourself, in the visit one plays (docs/VISIT.md): a small mark, and the words for it. Nothing is counted, and where nothing was found nothing is said.
+import { useSyncExternalStore } from 'react';
+import { hasFound, onNote } from '../engine/book';
+export function Found({ fam, name, line }: { fam: string; name: string; line: string }) { const yes = useSyncExternalStore(onNote, () => hasFound(fam, name).includes(line)); return yes ? <span className="fam-found"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6.500a1.500 1.500 0 013 0V11m0-.500V4.500a1.500 1.500 0 013 0V11m0-.500V6a1.500 1.500 0 013 0v7.500c0 4-2 7-5.500 7-3 0-4.300-1.600-5.700-4.200L3.300 13.200c-.900-1.700 1.200-2.900 2.300-1.500L7 13.500" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" /></svg>You found this</span> : null; }
