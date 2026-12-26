@@ -3,7 +3,7 @@
 import type { V3 } from '../creatures/body/sculpt';
 import type { Visit } from './visit';
 import { wrap } from './walk';
-export type Icon = 'hand' | 'dog' | 'up' | 'down' | 'print' | 'low' | 'stand' | 'let' | 'give' | 'pick' | 'knock' | 'leap' | 'drop' | 'bow';
+export type Icon = 'hand' | 'dog' | 'up' | 'down' | 'low' | 'stand' | 'let' | 'give' | 'pick' | 'knock' | 'leap' | 'drop' | 'bow';
 export interface Act { id: Icon; /** what the button is called while this is on it */ name(v: Visit): string; /** does it fit here? */ fits(v: Visit): boolean; go(v: Visit): void; /** the one quiet line that says what came of it */ line(v: Visit): string; /** and is it written on the picture too, because one would not know it otherwise? */ tells?: boolean }
 const faces = (v: Visit, x: number, z: number, wide = 1.15) => Math.abs(wrap(Math.atan2(z - v.you.z, x - v.you.x) - v.you.h)) < wide, REACH = 1.1;
 /** at the trunk, facing it: how far along it */
@@ -33,7 +33,6 @@ export const ACTS: Act[] = [
   HAND,
   KNOCK,
   { id: 'up', tells: true, name: () => 'Climb on the trunk', fits: v => trunk(v) !== null, go: v => { if (trunk(v, 3.2) === null) v.toLog(); else v.onLog(); }, line: v => v.goal ? 'You go to the fallen trunk.' : 'You climb onto the fallen trunk. It is as long as ' + (['four', 'five', 'six', 'seven', 'eight'][Math.round(v.glade.log!.len / v.you.L) - 4] || 'many') + ' of you.' },
-  { id: 'print', name: v => 'Look in the ' + v.called + '’s footprint', fits: v => { const p = v.print(); return !!p && Math.hypot(p[0] - v.you.x, p[1] - v.you.z) < 0.8; }, go: v => { const p = v.print()!; v.goTo([p[0], p[1]], false, 'print'); v.stir({ what: 'look', who: v.you.id, at: [p[0], p[1]], strength: 0.2, because: 'you looked in a footprint' }); }, line: v => 'You crouch down in the ' + v.called + '’s footprint.' },
   { id: 'pick', name: v => 'Pull up ' + a1(v), fits: v => !v.up && !v.you.low && !!v.within(), go: v => { const f = v.within(); if (!f) { if (v.seen1) v.toFern(v.seen1, true); return; } /* (you have gone past it already: back to the one that was shown; or somebody has just eaten it) */ v.pull(v.you, f); v.stir({ what: 'pick', who: v.you.id, at: [v.you.x, v.you.z], strength: 0.2, because: 'you pulled up a fern' }); }, line: v => 'You pull up ' + a1(v) + '.' },
   { id: 'stand', name: () => 'Stand up', fits: v => v.you.low, go: v => { v.you.low = false; }, line: () => 'You stand up.' },
   /* (beside one whose head is as high as a house there is always something better to do than to sit down: up there it sees your hand) */
