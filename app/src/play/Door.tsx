@@ -1,4 +1,4 @@
-// The way in to the visit one plays oneself (play/Play.tsx), and out of it again. It comes with the living picture (creatures/Meeting.tsx), so that where nothing can live there is no button; the visit itself is fetched when it is tapped. In that moment the
+// The way in to the visit one plays oneself (play/Play.tsx), and out of it again. It is asked for once the living picture is there (FamilyView.tsx), so that where nothing can live there is no button; the visit itself is fetched when it is tapped. In that moment the
 // animal's kept picture already fills the screen. One tap leaves it, and so do Escape, Start on a game pad and the phone's own way back, which goes back to the family's page and not beyond it.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';

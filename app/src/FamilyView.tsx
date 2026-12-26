@@ -4,7 +4,7 @@
 // taps: the animal, then “Meet the family”. They did not all live together, and the page says so.
 import { useEffect, useRef, useState } from 'react';
 import { KIN, membersOf } from './atlas';
-import { behind, bring, Coming, Lost, Unmoved, useBehind } from './pieces';
+import { behind, bring, Coming, Lost, piece, Unmoved, useBehind } from './pieces';
 import { Badge } from './Evidence';
 import type { Status } from './types';
 import type { Character } from './engine/types';
@@ -21,6 +21,9 @@ interface How { says: string; status: Status; refs: { a: string; y: number; t: s
 interface Member { id: string; name: string; say: string; how: How[]; habit?: Habit; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown; nature?: Pick<Character, 'pair' | 'wants' | 'job'> & { says: string } }
 export interface Family { id: string; name: string; short: string; line: string; land: string; kin?: string; tall?: boolean; members: Member[] }
 const years = (x: number) => (Math.round(x * 1000) * 1000).toLocaleString('en'), ago = ([a, b]: [number, number]) => a === 0 ? 'Alive today' : a < 1 ? years(a) + (b === 0 ? ' years ago to today' : ' to ' + years(b) + ' years ago') : b < 0.2 ? a + ' million to ' + years(b) + ' years ago' : a === b ? 'About ' + a + ' million years ago' : a + ' to ' + b + ' million years ago';
+
+/** the way in to the visit one plays oneself: asked for when the picture is alive, so that neither the page nor its picture waits for it (docs/VISIT.md) */
+const Door = piece(() => PAINTERS.want().then(m => m.door()), null, null);
 
 /** Who it is, under its name (Evan, 24 Dec 2026: “every animal has a personality, behaviors, loops, and a purpose”; “they have to have character … but they also have to be based in science”).
  *  In two voices. First the storyteller's, all of it imagined and marked so: two words that pull against each other, what it wants, and the one habit nobody else has. Then the plain voice of a
@@ -50,13 +53,14 @@ function Members({ F, who }: { F: Family; who?: string }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (play) return; if (e.key === 'Escape') back(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
   // (its own scene; for one that has none yet, the relative nearest in time that has)
   const mid = (q: Member) => (q.t[0] + q.t[1]) / 2, kin = m.scenes.length ? null : F.members.filter(q => q.scenes.length).sort((a, b) => Math.abs(mid(a) - mid(m)) - Math.abs(mid(b) - mid(m)))[0];
-  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), Hear = PAINTERS.here()?.HearThem, Door = PAINTERS.here()?.Door /* (a dog's voice comes with the picture he barks in) */, others = KIN.filter(f => f.id !== F.id);
+  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), Hear = PAINTERS.here()?.HearThem /* (a dog's voice comes with the picture he barks in) */, others = KIN.filter(f => f.id !== F.id);
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
+    <div className="fam-over">{at === 'here' && <Door id={id} land={m.land || F.land} name={m.name} folk={F.tall} open={play} on={setPlay} />}</div>
     <section className="fam-hero" ref={hero}><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} at={play ? '' : at} w={w} called={m.name} className="fam-big" />
       <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button></section>
     <div className="fam-strip"><Happening of={hero} />{at !== 'lost' && <WhosComing />}{at === 'here' && Hear && <Hear of={hero} scene={m.land || F.land} />}</div>
-    <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{at === 'here' && Door && <Door id={id} land={m.land || F.land} name={m.name} folk={F.tall} open={play} on={setPlay} />}{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
+    <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />
     <section className="fam-row" aria-label={F.name + ', side by side at their true sizes'}>
       <ul ref={row}><li className={'fam-floor ' + (F.land === 'sea' ? 'sea' : '')} aria-hidden="true"><i /></li>

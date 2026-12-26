@@ -1,6 +1,6 @@
 # The visit one plays
 
-Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and gameplay implementation too.” **Play**, under the picture on a land animal’s family page, opens the visit over the whole screen. You are one of the children, on the animal’s own ground. The small picture on the page stays as it was, and goes by its script (docs/PARTY.md).
+Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and gameplay implementation too.” **Play**, on the picture of a land animal’s family page, opens the visit over the whole screen. You are one of the children, on the animal’s own ground. The small picture on the page stays as it was, and goes by its script (docs/PARTY.md).
 
 Built so far: the controls, the ground, walking and running, the camera, the others and the dog going by their natures, and an animal that eats, walks on, notices and looks. **Not built: what the animal does about you, trust, and things to find.** Where they hang is at the end.
 
