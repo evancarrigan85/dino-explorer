@@ -14,7 +14,7 @@ Evan, 25 Dec 2026: “it shouldn’t be just a skit”; “we need controls and 
 
 A tap is a tap however slowly it is done. A child is only meant when the finger is really on them; the animal, its nose and what grows come first beside them.
 
-**Who you are:** a small white mark over your head, and “This is you” when it begins; when you change, “You are the little one now”. **Where it is:** when its head is out of the picture for a while, a round arrow at the edge points to it, and takes you there.
+**Who you are:** a small white mark over your head, and “This is you” when it begins; when you change, “You are the little one now”. **Where it is:** when its head is out of the picture for a while, a round arrow at the edge points to it, and takes you there. It comes for no blink, and stays for a second and a half after the head is back, so that a finger on its way finds it (`Visit.arrow`).
 
 One thumb is enough. What is near is also a list of real buttons for a screen reader, and a quiet line says what came of each press. Away from us is always up. For less motion a tap is worked out to its end and the picture turns into it once.
 
