@@ -1,0 +1,17 @@
+// What stands on the buttons: plain shapes, cut out as with scissors, that a child reads at arm's length without a word.
+import type { ReactNode } from 'react';
+import type { Icon } from './acts';
+const S = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 48 48" fill="currentColor" stroke="none" aria-hidden="true">{children}</svg>, line = { fill: 'none', stroke: 'currentColor', strokeWidth: 5.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const, thin = { ...line, strokeWidth: 3 };
+/** an open hand held out, palm up, seen from the side */
+const Hand = <path d="M3 31.5c4.6-1 7.5-4 11.3-4h8.2c3 0 3.6 3.9.8 4.5l-5.3.9 9.5.2 11.3-5.7c3.6-1.7 5.7 2.1 2.9 4.2L29.5 40.3c-1.4 1-2.9 1.4-4.6 1.4H14.2L3 44z" />;
+export const FACES: Record<Icon, ReactNode> = {
+  hand: <S>{Hand}<path d="M10 17c5-8.5 13-11.5 24-10.5 5 .4 9 2.2 11 5.2-4 .3-5.5 2.3-9 4.3-6 3.4-12 .6-17 2.5-3 1.2-6 .8-9-1.5z" opacity=".5" /></S>,
+  dog: <S>{Hand}<path d="M24 20.5c.4-4 2.3-6 5.5-6.6L31 8.5l4.2 4.3c2 .5 3.2 1.6 4 3.2l5 1.4c1.3.5 1.3 3.3-.2 3.9l-5.6 1.5c-2.7 2.2-9.5 2.3-14.4-2.3z" /></S>,
+  let: <S><circle cx="24" cy="9" r="6" /><path d="M24 19v13M24 21l-6.5 11M24 21l6.5 11M24 31l-4 12M24 31l4 12" {...line} /></S>,
+  low: <S><circle cx="21" cy="12.5" r="6.8" /><path d="M20 23c-5.5 2.5-8 7.5-7 13.5" {...line} strokeWidth={8} /><path d="M14 38.5l13.5-8.5-1.5 12h6" {...line} /><path d="M21 25l12.5 4" {...line} strokeWidth={4.5} /></S>,
+  stand: <S><circle cx="19" cy="9" r="6" /><path d="M19 19v12M19 31l-3.5 12M19 31l4 12M19 21l-5.5 9M19 21l5.5 9" {...line} /><path d="M38 30V13M32.5 18.5L38 12.5l5.5 6" {...thin} /></S>,
+  up: <S><circle cx="21" cy="6.5" r="5" /><path d="M21 14.5v8M21 22.5l-3.5 7.5M21 22.5l3.8 7.5M10.5 15.5L21 16l10.5-.5" {...line} strokeWidth={4.4} /><rect x="3" y="33" width="37" height="10.5" rx="5.2" /><path d="M42.5 27V12M38 16.5l4.5-5 4.5 5" {...thin} /><circle cx="35" cy="38.2" r="2.6" fill="#1c1712" /></S>,
+  down: <S><rect x="2" y="29" width="25" height="10.5" rx="5.2" /><circle cx="21.7" cy="34.2" r="2.6" fill="#1c1712" /><circle cx="30" cy="7.5" r="5" /><path d="M29.5 15l-2 8M27.5 23l5 3.5-1.5 6M29 16.5l8-3" {...line} strokeWidth={4.4} /><path d="M41 22v17M36 34.5l5 5.5 5-5.5" {...thin} /></S>,
+  print: <S><path d="M24 44c-9.5 0-13.5-6-12.5-12.5C12.4 25.5 17 22.5 24 22.5s11.6 3 12.5 9C37.5 38 33.5 44 24 44z" /><ellipse cx="10.5" cy="17.5" rx="4.8" ry="6.6" transform="rotate(-24 10.5 17.5)" /><ellipse cx="24" cy="11.5" rx="5" ry="7.4" /><ellipse cx="37.5" cy="17.5" rx="4.8" ry="6.6" transform="rotate(24 37.5 17.5)" /></S> };
+/** two hands round a mouth, and the sound going out */
+export const CALL = <S><circle cx="16" cy="17" r="9.5" /><path d="M8 40c.5-7 3.5-10.5 8-10.5 3.3 0 5.8 1.6 7.2 5M27 26.5l-4-4.5" {...line} strokeWidth={5} /><path d="M32 13.5a8 8 0 0 1 0 9M38 9a16 16 0 0 1 0 18" {...thin} strokeWidth={3.4} /></S>;

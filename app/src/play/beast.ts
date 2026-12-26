@@ -1,0 +1,79 @@
+// The animal, as you find it (docs/VISIT.md): it is busy with its own day. It eats, lifts its head to chew, sees the next fern and walks there on its own feet; and it notices. Somebody who comes slowly gets an eye; somebody who runs, or calls, gets
+// the whole head, and the mouthful has to wait; whoever comes from behind it is looked for. It never sets a foot down near anybody: it waits till the way is clear.
+// How it answers, what it gets used to, and what it lets you do are not here yet: `hear` is where a stir reaches it, `trust` is where that would be kept, and `extra` is laid over the way it stands.
+import type { Sheet } from '../creatures/draw';
+import { askFor, hash } from '../creatures/crowd';
+import { BODIES, type Body } from '../creatures/body/plans';
+import { roughOf, type Ask } from '../creatures/body/paint';
+import { Mover } from '../creatures/body/mover';
+import { pose3, stepOf3, type Now } from '../creatures/body/pose';
+import type { V3 } from '../creatures/body/sculpt';
+import { Field } from '../creatures/field';
+import { on } from '../creatures/friend';
+import { pace } from '../creatures/gait';
+import { habitOf } from '../creatures/habits';
+import { Spring } from '../engine/spring';
+import type { At, Glade } from './glade';
+import type { Stir } from './stir';
+import { cl, mix, sm, wrap } from './walk';
+/** somebody it may notice: where, how fast, how big */
+export interface Near { id: string; x: number; z: number; v: number; L: number; dog: boolean; low: boolean }
+export type Doing = 'eat' | 'go' | 'look' | 'wait';
+export class Beast { x: number; z: number; h: number; v = 0; private w = 0; readonly b: Body; readonly m: Mover; readonly len: number; readonly body: Sheet; readonly grazes: boolean; readonly high: boolean; /** how far ahead of its hips its nose is, how high; its tallest place; how big it is beside a child */ nose = 1; noseY = 1; tall = 0; readonly slow: number;
+  doing: Doing = 'eat'; since = 0; /** how much it minds what is going on, 0 to 1; whom it is looking at */ minds = 0; at: string | null = null; /** how far it trusts each of them, 0 to 1: for whoever builds that */ readonly trust: Record<string, number> = {}; extra: Partial<Now> = {};
+  private feed: Spring; private alert: Spring; private look: Spring; private nod: Spring; private ear: Spring; private tail: Spring; private goal: At | null = null; private n = 0; private f: Field | null = null; private to: V3 | null = null; private seen = new Map<string, { v: number; d: number }>(); private hold = 0; private skins: { t: number; V: V3[] } | null = null; private t = 0; private Vnow: Ask['V']; blocked: string | null = null;
+  constructor(readonly s: Sheet, body: Sheet, readonly seed: number, readonly glade: Glade, readonly say: (s: { who: string; what: string; because: string }) => void) { this.body = body; this.b = BODIES[body.id]; this.len = s.len; this.m = new Mover(this.b, s.len, seed); this.slow = this.m.k; const h = habitOf(s.id); this.grazes = !!h?.grazes; const k = this.slow;
+    const S = (part: ConstructorParameters<typeof Spring>[1], hz: number) => new Spring(0, part, k, hz / k); this.feed = S('neck', 0.62); this.alert = S('neck', 1.1); this.look = S('head', 1.15); this.nod = S('head', 1); this.ear = S('eye', 3); this.tail = S('tail', 1.2); this.Vnow = askFor(s, body, this.o(0)).V;
+    this.high = s.len > 0 && this.grazes && this.b.spine[this.b.spine.length - 1][1] * s.len > 3.6; this.x = 0; this.h = 0.16; this.z = -Math.min(2.2, 0.5 + s.len * 0.2); }
+  private o(t: number) { return { t, S: 100, still: true, go: 0, dist: 0, u: -1, n: 0, seed: this.seed, m: null, sits: 0, scene: true }; }
+  /** its ground, once its body is there: as it stands, as it eats, and with its legs at either end of a step */
+  ready(): boolean { if (this.f) return true; const k = roughOf(this.body.id); if (!k) return false; const n = k.pos.length / 3, L: At[] = [], b = this.b, len = this.len, a = stepOf3(b) * len * 0.95, take = (N: Partial<Now>) => { const M = pose3(b, { t: 2, still: true, seed: this.seed, ...N }), V: V3[] = []; for (let i = 0; i < n; i++) { const v = on(k, M, i, len); V.push(v); if (v[1] > 0.02 && v[1] < 1.42) { L.push([v[0], v[2]]); if (v[1] < b.hind.at[1] * len * 0.6) for (const u of [-1, -0.5, 0.5, 1]) L.push([v[0] + u * a, v[2]]); } } return V; };
+    const V = take({}), E = this.grazes && !this.high ? take({ feed: 1 }) : V; let tip = -1e9; for (const v of V) this.tall = Math.max(this.tall, v[1]); for (const v of E) if (v[0] > tip) { tip = v[0]; this.noseY = v[1]; } this.nose = tip;
+    const pen: [number, number, number] = b.fore ? [b.hind.low[0] * len - a * 0.6, b.fore.low[0] * len + a * 0.6, Math.min(b.hind.low[2], b.fore.low[2]) * len] : [b.hind.low[0] * len - 0.05 - a * 0.6, b.hind.low[0] * len + 0.05 + a * 0.6, b.hind.low[2] * len];
+    // (a coarse skin leaves gaps between its corners, and a long neck in the air is no wall: only what is as low as a child counts)
+    this.f = new Field(L, pen); this.rim = L.filter((_, i) => i % Math.max(1, Math.round(L.length / 90)) === 0); if (!this.fits(this.x, this.z, this.h)) { let best = 1e9; for (let i = -16; i <= 16; i++) for (let j = -4; j <= 4; j++) { const x = i * 0.3, z = this.z + j * 0.25; if (Math.abs(x) + Math.abs(j) * 0.4 < best && this.fits(x, z, this.h)) { best = Math.abs(x) + Math.abs(j) * 0.4; this.x = x; this.at0 = z; } } if (best < 1e9) this.z = this.at0; } this.glade.beast = { f: this.f, x: this.x, z: this.z, h: this.h }; this.m.to(this.x, this.z, this.h, 0); return true; }
+  private rim: At[] = []; private at0 = 0;
+  /** does it fit there, clear of the trunk and the stones? */
+  private fits(x: number, z: number, h: number) { const c = Math.cos(h), s = Math.sin(h); return this.rim.every(q => this.glade.solid(x + q[0] * c - q[1] * s, z + q[0] * s + q[1] * c) > 0.12); }
+  get field() { return this.f!; }
+  /** the tip of its nose and its eye, in the land */
+  get head(): V3 { const a = this.nose * 0.94, c = Math.cos(this.h - this.look.y * 0.5), s = Math.sin(this.h - this.look.y * 0.5); return [this.x + c * a, mix(this.b.spine[this.b.spine.length - 1][1] * this.len, 0.35, this.feed.y * (this.high ? 0 : 1)), this.z + s * a]; }
+  /** what it has already seen each of them do, and thinks less and less of */
+  private known = new Map<string, number>();
+  /** something reached its ears: the louder and the nearer, the more it minds */
+  hear(s: Stir) { const d = Math.hypot(s.at[0] - this.x, s.at[1] - this.z), was = this.known.get(s.who + s.what) || 0, k = s.strength * (1 - 0.7 * cl(d / 14)) / (1 + was); /* (what it has heard five times it knows) */ if (k < 0.06) return; this.known.set(s.who + s.what, Math.min(4, was + 0.45)); if (k > this.minds * 0.8) { this.at = s.who; this.to = [s.at[0], 0.9, s.at[1]]; } if (k > 0.22 && this.minds < 0.3) { this.say({ who: 'animal', what: 'looks up', because: s.what + ' by ' + s.who }); this.hold = 2.4 + 2 * k; } this.minds = Math.min(1, Math.max(this.minds, k) + 0.25 * k); }
+  private vain = 0;
+  /** the next fern it would like: not far, not behind it, with room to come to it, and not where somebody stands */
+  private wants(who: readonly Near[]): At | null { const G = this.glade, len = this.len, reach = this.nose; let best = -1e9, to: At | null = null; const L: At[] = [...G.ferns.map((f): At => [f[0], f[1]]), ...Array.from({ length: 16 }, (_, i): At => [G.wide[0] + 3 + (G.wide[1] - G.wide[0] - 6) * hash(this.seed, i, 3), -3.8 + 5 * hash(this.seed, i, 4)])]; /* (and where nothing much grows, any low green thing will do) */
+    for (const [i, q] of L.entries()) { const dx = q[0] - this.x, dz = q[1] - this.z, d = Math.hypot(dx, dz) - reach, a = Math.abs(wrap(Math.atan2(dz, dx) - this.h)); if (d < 0.5 + len * 0.02 || d > 2.2 + len * 0.45 || a > 0.9 + 0.5 * this.vain) continue; const l = d + reach, hx = this.x + dx / l * d, hz = this.z + dz / l * d; if (Math.abs(hz) > 3.4 || hx < G.wide[0] + 1 + len * 0.3 || hx > G.wide[1] - 1 - len * 0.45) continue; const to1 = Math.atan2(dz, dx); if (!this.fits(hx, hz, to1) || !this.fits(this.x + (hx - this.x) * 0.5, this.z + (hz - this.z) * 0.5, to1)) continue; if (who.some(p => Math.hypot(p.x - q[0], p.z - q[1]) < 0.9)) continue;
+      const k = 1.4 * hash(this.seed + this.n, i, 9) - a * 0.8 - Math.abs(d - 1.2 - len * 0.12) * 0.25 - Math.max(0, Math.abs(hz + 1.2) - 1.4) * 0.8 - Math.max(0, hx * Math.sign(dx) - 4) * 0.2; if (k > best) { best = k; to = q; } } this.vain = to ? 0 : this.vain + 1; return to; }
+  /** whoever would be under its feet, or against it, if it went on like this */
+  private under(who: readonly Near[], dv: number, dw: number): string | null { const f = this.f!; for (const u of [0.5, 1.1]) { const h = this.h + dw * u, x = this.x + Math.cos(this.h) * dv * u, z = this.z + Math.sin(this.h) * dv * u, c = Math.cos(h), s = Math.sin(h), c0 = Math.cos(this.h), s0 = Math.sin(this.h); for (const p of who) { const dx = p.x - x, dz = p.z - z, was = f.at((p.x - this.x) * c0 + (p.z - this.z) * s0, -(p.x - this.x) * s0 + (p.z - this.z) * c0), is = f.at(dx * c + dz * s, -dx * s + dz * c); if (is < 0.55 + 0.45 * p.v * (is < 2 ? 1 : 0) && is < was - 0.004) return p.id; } } return null; }
+  step(t: number, d: number, who: readonly Near[]) { this.t = t; const k = this.slow, q = pace(this.s), by = who.find(p => p.id === this.at);
+    // what it notices by itself: whoever is quick, whoever comes close, and whoever comes from behind
+    for (const p of who) { const was = this.seen.get(p.id), gap = this.glade.by(p.x, p.z), a = Math.abs(wrap(Math.atan2(p.z - this.z, p.x - this.x) - this.h)), quick = sm(1.6, 3, p.v) * (1 - sm(3, 9, gap)), near = gap < 1.6 && was && was.d >= 1.6 ? p.v > 0.6 ? 0.45 : 0.24 : 0, behind = a > 2 && gap < 2.2 && was && was.d >= 2.2 ? 0.4 : 0, s = Math.max(quick * 0.75 * (p.dog ? 0.7 : 1), near, behind) * (p.low ? 0.6 : 1); if (s > 0.15 && (!was || s > was.v + 0.12)) { this.hear({ what: quick > near && quick > behind ? 'running' : behind ? 'coming from behind' : 'coming near', who: p.id, at: [p.x, p.z], strength: Math.min(1, s * 1.5), link: 0, t, because: 'its own eyes' }); this.seen.set(p.id, { v: s, d: gap }); } else this.seen.set(p.id, { v: was ? Math.max(s, was.v - d * 0.25) : s, d: gap }); }
+    for (const [q, n] of this.known) this.known.set(q, Math.max(0, n - d / 40));
+    this.minds = Math.max(0, this.minds - d * (0.16 / Math.sqrt(k))); this.hold = Math.max(0, this.hold - d); if (by && this.minds > 0.1) this.to = [by.x, by.L * 0.85 * (by.low ? 0.6 : 1), by.z];
+    // what it is about
+    const set = (what: Doing, because: string) => { if (this.doing === what) return; this.doing = what; this.since = t; this.say({ who: 'animal', what, because }); }; let wv = 0, ww = 0;
+    if (this.hold > 0 && this.minds > 0.18) set('look', 'it minds ' + this.at);
+    else if (this.doing === 'look') { this.n++; set(this.goal ? 'go' : 'eat', 'all is quiet again'); }
+    if (this.doing === 'eat' && t - this.since > 7 + 6 * hash(this.seed, this.n, 2)) { this.goal = this.wants(who); this.n++; if (this.goal) set('go', 'a better fern'); else this.since = t - 4.5; }
+    if ((this.doing === 'go' || this.doing === 'wait') && this.goal) { const dx = this.goal[0] - this.x, dz = this.goal[1] - this.z, l = Math.hypot(dx, dz), left = wrap(Math.atan2(dz, dx) - this.h), far = l - this.nose * 0.96, most = 0.42 / k; ww = cl(left * 1.4, -most, most); wv = q * sm(0, 0.8 * q, far) * (1 - sm(0.35, 1, Math.abs(left))) * sm(0.9 * k, 1.5 * k, t - this.since + (this.doing === 'wait' ? 9 : 0)); this.blocked = this.under(who, Math.max(wv, 0.2), ww); if (this.blocked) { wv = ww = 0; if (this.doing === 'go') { this.at = this.blocked; this.minds = Math.max(this.minds, 0.3); } set('wait', this.blocked + ' is in the way'); if (t - this.since > 6) { this.goal = null; set('eat', 'nobody made way'); } } else set('go', 'the way is clear');
+      if (far < 0.12 && this.goal) { this.goal = null; this.seen.clear(); set('eat', 'it has come to its fern'); } else if (t - this.since > 22 && this.doing === 'go') { this.goal = null; set('eat', 'near enough'); } } else this.blocked = null;
+    // (one that is watched from behind for a while turns a little, to have them in its eye)
+    if (this.doing === 'look' && this.to && t - this.since > 1.3 * k) { const a = wrap(Math.atan2(this.to[2] - this.z, this.to[0] - this.x) - this.h); if (Math.abs(a) > 1.7) { ww = Math.sign(a) * 0.26 / k; if (this.under(who, 0, ww)) ww = 0; } }
+    this.v += (wv - this.v) * (1 - Math.exp(-d / (0.45 * k))); this.w += (ww - this.w) * (1 - Math.exp(-d / (0.3 * k))); if (this.under(who, this.v, this.w) && (this.v > 0.02 || Math.abs(this.w) > 0.02)) { const s = Math.exp(-d / 0.12); this.v *= s; this.w *= s; }
+    this.h = wrap(this.h + this.w * d); this.x += Math.cos(this.h) * this.v * d; this.z += Math.sin(this.h) * this.v * d; this.m.to(this.x, this.z, this.h, d, this.goal && this.doing === 'go' ? this.h + cl(wrap(Math.atan2(this.goal[1] - this.z, this.goal[0] - this.x) - this.h), -0.9, 0.9) : this.h); const G = this.glade.beast!; G.x = this.x; G.z = this.z; G.h = this.h;
+    // its head: down in the fern; up now and then to chew; up and round at whoever it minds
+    const u = t - this.since, chew = this.doing === 'eat' && u > 4.2 ? sm(0, 0.8, u - 4.2) * (1 - sm(1.6, 2.4, u - 4.2)) : 0, up = this.doing === 'look' || this.doing === 'wait' ? 1 : sm(0.25, 0.5, this.minds) * 0.8; this.feed.to(this.grazes && this.doing === 'eat' && u > 0.25 * k ? Math.max(0, 1 - up) * (1 - 0.75 * chew) : 0, d); this.alert.to(up * (0.25 + 0.6 * this.minds) + (this.grazes ? 0 : 0.18), d);
+    const T = this.to, eye = T && this.minds > 0.08 ? cl(wrap(Math.atan2(T[2] - this.z, T[0] - this.x) - this.h), -1.25, 1.25) * (Math.abs(wrap(Math.atan2(T[2] - this.z, T[0] - this.x) - this.h)) > 2.9 ? 0.6 : 1) : 0, idle = this.grazes ? 0.10 * Math.sin(t * 0.37 / k + this.seed) : 0.5 * Math.sin(t * 0.33 / k + this.seed) * sm(0.2, 0.8, Math.sin(t * 0.13 + this.seed) * 0.5 + 0.5), lead = this.goal && this.doing === 'go' ? 0.5 * wrap(Math.atan2(this.goal[1] - this.z, this.goal[0] - this.x) - this.h) : 0, turn = eye * sm(0.08, 0.3, this.minds) + (1 - sm(0.08, 0.3, this.minds)) * (idle + lead); this.look.to(-turn, d);
+    this.nod.to(T && this.minds > 0.2 && up > 0.3 ? cl(Math.atan2(T[1] - this.head[1], Math.hypot(T[0] - this.head[0], T[2] - this.head[2]) + 0.5), -0.5, 0.2) * 0.8 : 0, d); this.ear.to(this.minds > 0.1 ? 1 : 0, d); this.tail.to(this.doing === 'look' ? 0.3 * Math.sign(eye || 1) : 0.12 * Math.sin(t * 0.6 / k), d); }
+  /** as the painter asks for it */
+  ask(): Ask { const t = this.t; return { ...askFor(this.s, this.body, this.o(t)), V: this.Vnow, N: this.now() }; }
+  now(): Now { const t = this.t; return this.m.now(t, { seed: this.seed, still: false, feed: cl(this.feed.y), ...(this.high ? { high: true } : {}), alert: cl(this.alert.y, 0, 1.1), look: this.look.y, nod: this.nod.y, moves: { ear: this.ear.y, tail: this.tail.y, ...this.extra.moves }, ...Object.fromEntries(Object.entries(this.extra).filter(([n]) => n !== 'moves')) }); }
+  /** its skin where it is at this moment, in the land: kept while nothing has moved on */
+  skin(): V3[] { if (this.skins?.t === this.t) return this.skins.V; const k = roughOf(this.body.id)!, M = pose3(this.b, this.now()), n = k.pos.length / 3, c = Math.cos(this.h), s = Math.sin(this.h), V: V3[] = []; for (let i = 0; i < n; i++) { const [x, y, z] = on(k, M, i, this.len); V.push([this.x + x * c - z * s, y, this.z + x * s + z * c]); } this.skins = { t: this.t, V }; return V; }
+  /** the place on it nearest to a hand at (x, y, z) */
+  touchable(x: number, y: number, z: number): { p: V3; d: number } { let best = 1e9, p: V3 = [x, y, z]; for (const v of this.skin()) { const d = Math.hypot(v[0] - x, (v[1] - y) * 0.8, v[2] - z); if (d < best) { best = d; p = v; } } return { p, d: best }; }
+}
