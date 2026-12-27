@@ -48,6 +48,8 @@ void main(){ vec4 m0=vec4(0.),m1=vec4(0.),m2=vec4(0.); for(int i=0;i<4;i++){ flo
   vec2 sc; float d; if(mode==2){ float h=max(w.y,0.); sc=vec2(w.x+h*S.x,-(w.z+h*S.y)*V.w); d=0.; } else { sc=vec2(w.x,w.y*V.z-w.z*V.w); d=-(w.y*V.w+w.z*V.z)*.4; }
   gl_Position=vec4((sc.x*O.x+O.y)*Q.x+Q.z,(sc.y*O.x+O.z)*Q.y+Q.w,d,1.);
   if(mode==3){ vec2 e=vec2(n.x,n.y*V.z-n.z*V.w); gl_Position.xy+=e/max(length(e),.02)*ink*swell1(n)*Q.xy; gl_Position.z+=abs(kid.x)>.5?.011:.06; } }`;
+// (folds) folds in a heavy hide: long ones that ring the neck and hang down the flank, short ones across them, each with a deep line and a rounded back
+// (rough1) and on a face: rough bone close under thin skin, pits and small bosses, and creases that gather round the eye and the lips
 const FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 uniform highp sampler2D nz3; ${COAT}${GRIN}in vec3 n; in vec3 r; in vec3 rn; in vec4 info; flat in float mat; in vec3 lp; in vec3 wp; out vec4 o; uniform float real; uniform highp int mode; uniform vec3 sun; uniform vec3 eyeV; uniform float px; uniform vec3 skyC, sunC, underC; uniform sampler2DShadow sm; uniform vec4 tile; uniform float selfShade; uniform float hurt; uniform float shut, lid; uniform float brush; uniform vec3 water; uniform float above; uniform vec4 mist; uniform vec2 glint; uniform vec4 fur; in float hair; in vec3 axx; in vec3 axy; uniform vec4 pkS; uniform float edge; uniform vec4 mien; uniform vec2 eyes;
@@ -64,10 +66,8 @@ vec4 wrap(float z,vec3 m,float l,float leg){ vec3 p=r*z, w=abs(m); w*=w; w*=w; w
  for(int j=0;j<3;j++){ int i=j==0?(f<.5?0:1):j+1; float k=j==0?w.z:j==1?w.y:w.x; if(k<=.04) continue; vec4 t=pkg(flatOn(p,i),l,flatOn(a,i),flatOn(b,i)); o+=k*vec4(i==0?vec3(-t.y,t.x,0.):i==1?vec3(t.x,-t.y,0.):i==2?vec3(-t.y,0.,t.x):vec3(0.,-t.y,t.x),t.z); } return o; }
 // the same, so many doublings finer (or, below 0, larger): small scales on a face, large ones along a back, and where the one becomes the other a short stretch of both
 vec4 coat(float z,vec3 m,float l,float leg,float fine){ float a=floor(fine), t=smoothstep(.3,.7,fine-a); z*=exp2(a); vec4 o=vec4(0.); for(int i=0;i<2;i++){ float k=i==0?1.-t:t; if(k>0.) o+=k*wrap(i==0?z:z*2.,m,l,leg); } return o; }
-// folds in a heavy hide: long ones that ring the neck and hang down the flank, short ones across them, each with a deep line and a rounded back
 float ridge(vec3 p){ return smoothstep(-.06,.62,abs(2.*ns(p)-1.)); }
 float folds(vec3 p){ vec3 w=p+.02*(vec3(ns(p*21.),ns(p*21.+7.),ns(p*21.+13.))-.5)*2.; float a=ns(w*vec3(92.,9.,12.)), b=ridge(w*vec3(150.,34.,44.)+4.), d=ns(w*210.+9.); return a*.5+b*.13+d*.37; }
-// and on a face: rough bone close under thin skin, pits and small bosses, and creases that gather round the eye and the lips
 float rough1(vec3 p){ float a=ns(p*120.), b=ns(p*260.+3.), d=ridge(p*vec3(95.,150.,120.)+5.); return a*.42+b*.23+d*.35; }
 float dots(vec2 p){ vec2 i=floor(p),f=fract(p); float m=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){ vec2 g=vec2(x,y); vec3 c=vec3(i+g,seed); vec2 q=g+.5+(vec2(h3(c),h3(c+19.))-.5)*.72-f; m=min(m,length(q)/(.55+.6*h3(c+47.))); } return m; }   // (how near the middle of a spot, each its own size)
 vec2 cell(vec3 p){ vec3 i=floor(p),f=fract(p); float a=9.,b=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ vec3 g=vec3(x,y,z),q=g+vec3(h3(i+g),h3(i+g+19.),h3(i+g+47.))*.8-f; float d=dot(q,q); if(d<a){b=a;a=d;}else if(d<b)b=d; } return vec2(sqrt(a),sqrt(b)); }

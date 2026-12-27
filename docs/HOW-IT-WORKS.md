@@ -1108,7 +1108,7 @@ The animals without backbones are in the round too (`body/spineless.ts`, 23 Dec 
 - Light: `oil` in a land's air (`land/paint.ts`, `WASH_F`) lays the finished picture down in brush strokes, 0 to 1, and the sky is then painted larger (`700`). Its sky keys are in `places/hellcreek/index.ts`.
 - Camera: `near` on a cue (`engine/director.ts`, `by`) comes in low on the first animal it names, 1 for not at all, smaller for nearer; `past` keeps it from being pushed about by animals behind it. `node app/scripts/place.mjs hellcreek` fails if an animal turns right round between two pictures.
 - Bodies: `look` in `body/plans.ts` changes one animal's brow, lids and cheek from its kind's (`faces.ts`). Scaly animals over 4 m get folded hide (`packOf`, `body/paint.ts`).
-- Armour: `armourOf` (`body/build.ts`) sets an ankylosaur's plates (`scute`, `body/hard.ts`) on the hide itself. Low keeled plates are documented; where each lay is inferred, since none was found in place on *Ankylosaurus*. `bodies.mjs` fails if they sink.
+- Armour: `armourOf` (`body/build.ts`) sets an ankylosaur's plates (`scute`, the same file) on the hide itself. Low keeled plates are documented; where each lay is inferred, since none was found in place on *Ankylosaurus*. `bodies.mjs` fails if they sink.
 
 Check: `node app/scripts/bodies.mjs` (all that walk and swim, without a browser, 15 seconds) and the block `bodies`. `CHECK_DIST=<folder> node app/scripts/check.cjs …` checks another build.
 
