@@ -3,6 +3,8 @@
 import type { Dispatch, MutableRefObject, RefObject, SetStateAction } from 'react';
 import type { Cast, Scene } from '../diorama/scene';
 import { loadPacks } from '../textures/packs';
+import { wholly } from '../creatures/body/paint';
+export { sculptor } from '../creatures/body/paint';
 import { DIG, digSite, leader, led, plants, SUN, WALK, Walk as Day } from './laetoli';
 import { Stage, type Being, type Eye, type Print } from './stage';
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -40,7 +42,7 @@ export function live(scene: Scene, { calm, cv, veil, tag, viewRef, rateRef, pick
     // (someone sent here from an animal's card finds it picked out)
     const who = new URLSearchParams(location.hash.split('?')[1] || '').get('who'); if (who) { const k = scene.cast.find(q => q.name === who); if (k) setPick(k); }
     const hash = () => { draw(true); const m = document.createElement('canvas'); m.width = 130; m.height = 260; const g = m.getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0, 130, 260); const d = g.getImageData(0, 0, 130, 260).data; let h = 2166136261; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) h = Math.imul(h ^ d[i + k], 16777619); return (h >>> 0).toString(16); };
-    (window as unknown as { __diorama?: unknown }).__diorama = { id: scene.id, stand: true, ready: () => !!B.length && dressed, set: (q: number, v?: View, y = 0, p = 0) => { held = true; t = q; yaw = y; pitch = p; if (v) viewRef.current = was = v; draw(true); }, go: () => { held = false; }, time: () => t % TURN, look: () => ({ yaw, pitch, eye: E }), hash, view: () => ({ w: c.clientWidth, h: c.clientHeight, ppm: 1 }), prints: () => P, tap,
+    (window as unknown as { __diorama?: unknown }).__diorama = { id: scene.id, stand: true, there: () => !!B.length && dressed, ready: () => !!B.length && dressed && wholly(), set: (q: number, v?: View, y = 0, p = 0) => { held = true; t = q; yaw = y; pitch = p; if (v) viewRef.current = was = v; draw(true); }, go: () => { held = false; }, time: () => t % TURN, look: () => ({ yaw, pitch, eye: E }), hash, view: () => ({ w: c.clientWidth, h: c.clientHeight, ppm: 1 }), prints: () => P, tap,
       cast: (q?: number) => { if (q != null) { t = q; draw(true); } return B.map((b, i) => { const a = spot(b, 0), h = spot(b, high(b)); return { i, name: b.name, x: b.x, y: -b.z, len: b.sheet.len, h: b.h, go: b.N.go, drawn: true, feet: b.N.feet, gx: a ? a[0] : -999, gy: a ? a[1] : -999, sy: h ? h[1] : -999, far: a ? a[2] : 999 }; }); } };
     return () => { cancelAnimationFrame(raf); removeEventListener('resize', re); delete (window as unknown as { __diorama?: unknown }).__diorama; S.end(); };
 }

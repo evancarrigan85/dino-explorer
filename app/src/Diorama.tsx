@@ -19,16 +19,18 @@ import { sizeText, BASIS_WORDS } from './size';
 import type { CastMember } from './types';
 import type { Hud, PlayApi } from './diorama/Play';
 import type { Picked } from './diorama/live';
-import { behind, Unmoved, useBehind } from './pieces';
+import { behind, Unmoved, useBehind, whole } from './pieces';
 import { Speed } from './Speed';
 import { PLACES } from './places';
+import { wantsCore } from './core/wants';
 
-const LIVE = behind(() => import('./diorama/live')); void LIVE.want().catch(() => { /* (the scene says so) */ });
+const LIVE = behind(() => import('./diorama/live').then(whole)); void LIVE.want().catch(() => { /* (the scene says so) */ });
 const sayLen = (m: number) => m < 1 ? Math.max(1, Math.round(m * 100)) + ' cm' : m + ' m';
 const BAR_M = 50;   // the scale bar, in metres
 
 export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void }) {
   const id = scene.id, [pick, setPick] = useState<Picked>(null), [sure, setSure] = useState(false), [barPx, setBarPx] = useState(0);
+  const [flat, setFlat] = useState(''), core = flat !== id && wantsCore(scene);   // (drawn the new way, docs/CORE.md, unless that could not be had here: `flat`, the scene it failed for)
   const under = useRef<HTMLDivElement>(null), light = useRef<HTMLDivElement>(null);   // (a moving picture lies in layers: the land, the clear canvas with what stands and moves, and the light of the hour)
   const cv = useRef<HTMLCanvasElement>(null), over = useRef<HTMLDivElement>(null), soonRef = useRef<HTMLImageElement>(null), sel = useRef<string | null>(null), tapRef = useRef<(x: number, y: number) => void>(() => {}), zoomRef = useRef<(k: number) => void>(() => {});
   // being one of the animals (diorama/you.ts): who, and the screen for it (diorama/Play.tsx)
@@ -42,9 +44,9 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
   const landRef = useRef<() => string | null>(() => null), [landSay, setLandSay] = useState<string | null>(null);   // what the land is doing (weather.ts)
   useEffect(() => { const f = () => setLandSay(landRef.current()); const h = setInterval(f, 500), a = setTimeout(f, 60); return () => { clearInterval(h); clearTimeout(a); }; }, [scene]);
   useEffect(() => { sel.current = pick && pick.kind === 'animal' ? pick.c.name : null; }, [pick]);
-  const page = { cv, under, light, over, soonRef, sel, tapRef, zoomRef, hud, beRef, stopRef, who, rateRef, nowRef, landRef, setPick, setSure, setPlay, setBarPx };
+  const page = { cv, under, light, over, soonRef, sel, tapRef, zoomRef, hud, beRef, stopRef, who, rateRef, nowRef, landRef, setPick, setSure, setPlay, setBarPx, core, setFlat };
   // (what lays the ground, sculpts the animals and paints: asked for as this file is read, and it takes over from the kept picture)
-  const at = useBehind(LIVE, m => m.live(scene, page), [scene]), A = LIVE.here(), lost = at === 'lost';
+  const at = useBehind(LIVE, m => m.live(scene, page), [scene, core]), A = LIVE.here(), lost = at === 'lost';
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (play) leave(); else if (choose) setChoose(false); else if (pick) setPick(null); else if (sure) setSure(false); else onBack(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play, choose, scene]);
 
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean);
@@ -56,7 +58,7 @@ export function Diorama({ scene, onBack }: { scene: Scene; onBack: () => void })
   return <main className={'dio' + (pick || sure || choose ? ' carded' : '') + (play ? ' playing' : '')}>
     <img ref={soonRef} key={'soon-' + id} className="dio-soon" src={import.meta.env.BASE_URL + 'doors/' + id + '-card.webp'} alt="" aria-hidden="true" onError={e => { e.currentTarget.style.display = 'none'; }} />
     <div ref={under} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
-    <canvas ref={cv} className="dio-cv" role="img" aria-label={scene.name + (scene.side ? (scene.side.bank ? (scene.side.bank.dry ? ', the ground cut away and seen from the side: ' : scene.side.bank.lake ? ', the lake cut away and seen from the side: ' : ', the river cut away and seen from the side: ') : ', the sea cut away and seen from the side: ') : ', seen from above: ') + scene.caption} />
+    <canvas ref={cv} key={core ? 'core-' + id : 'flat'} style={core ? { opacity: 0 } : undefined} className="dio-cv" role="img" aria-label={scene.name + (scene.side ? (scene.side.bank ? (scene.side.bank.dry ? ', the ground cut away and seen from the side: ' : scene.side.bank.lake ? ', the lake cut away and seen from the side: ' : ', the river cut away and seen from the side: ') : ', the sea cut away and seen from the side: ') : ', seen from above: ') + scene.caption} />
     <div ref={over} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }} />
     <div ref={light} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', display: 'none' }} />
     {lost && <Unmoved />}

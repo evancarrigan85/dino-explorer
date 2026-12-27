@@ -1,0 +1,286 @@
+PTEROSAURS: the papers, checked 24 December 2026
+==================================================
+
+Checked with an unchanged copy of tools/verify_refs.py against Crossref. Its answer is quoted for each: “ok” means title, year and first author all matched.
+No paper was read in full: the journals’ own sites are closed to this session. After each is what was read. Search-engine extracts are weaker than an abstract, and should be checked against the paper before release.
+
+A. ON THE PAGE
+
+kellner2015
+  Kellner (2015). Comments on Triassic pterosaurs with discussion about ontogeny and description of new taxa. Anais da Academia Brasileira de Ciências. https://doi.org/10.1590/0001-3765201520150307
+  verify_refs.py: ok   kellner2015: 10.1590/0001-3765201520150307
+  for: Eudimorphodon
+  read: abstract read in Crossref
+frey2012
+  Frey, Tischlinger (2012). The Late Jurassic Pterosaur Rhamphorhynchus, a Frequent Victim of the Ganoid Fish Aspidorhynchus?. PLoS ONE. https://doi.org/10.1371/journal.pone.0031945
+  verify_refs.py: ok   frey2012: 10.1371/journal.pone.0031945
+  for: Eudimorphodon
+  read: read only as search-engine extracts of the abstract, the paper or its press release   [already in the app’s refs.json]
+smyth2024
+  Smyth, Breithaupt, Butler, et al. (2024). Hand and foot morphology maps invasion of terrestrial environments by pterosaurs in the mid-Mesozoic. Current Biology. https://doi.org/10.1016/j.cub.2024.09.014
+  verify_refs.py: ok   smyth2024: 10.1016/j.cub.2024.09.014
+  for: Eudimorphodon
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+bestwick2020
+  Bestwick, Unwin, Butler, et al. (2020). Dietary diversity and evolution of the earliest flying vertebrates revealed by dental microwear texture analysis. Nature Communications. https://doi.org/10.1038/s41467-020-19022-2
+  verify_refs.py: ok   bestwick2020: 10.1038/s41467-020-19022-2
+  for: Rhamphorhynchus
+  read: abstract read in Crossref   [already in the app’s refs.json]
+jagielska2024
+  Jagielska, Kaye, Habib, et al. (2024). New soft tissue data of pterosaur tail vane reveals sophisticated, dynamic tensioning usage and expands its evolutionary origins. eLife. https://doi.org/10.7554/elife.100673
+  verify_refs.py: ok   jagielska2024: 10.7554/elife.100673
+  for: Rhamphorhynchus
+  read: abstract read in Crossref
+hone2025
+  Hone, McDavid (2025). A giant specimen of Rhamphorhynchus muensteri and comments on the ontogeny of rhamphorhynchines. PeerJ. https://doi.org/10.7717/peerj.18587
+  verify_refs.py: ok   hone2025: 10.7717/peerj.18587
+  for: Rhamphorhynchus
+  read: read only as search-engine extracts of the abstract, the paper or its press release   [already in the app’s refs.json]
+bennett2007
+  Bennett (2007). A second specimen of the pterosaurAnurognathus ammoni. Paläontologische Zeitschrift. https://doi.org/10.1007/bf02990250
+  verify_refs.py: ok   bennett2007: 10.1007/bf02990250
+  for: Anurognathus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+kellner2010
+  Kellner, Wang, Tischlinger, et al. (2010). The soft tissue of Jeholopterus (Pterosauria, Anurognathidae, Batrachognathinae) and the structure of the pterosaur wing membrane. Proceedings of the Royal Society B: Biological Sciences. https://doi.org/10.1098/rspb.2009.0846
+  verify_refs.py: ok   kellner2010: 10.1098/rspb.2009.0846
+  for: Anurognathus
+  read: abstract read in Crossref
+zhou2021
+  Zhou, Pêgas, Ma, et al. (2021). A new darwinopteran pterosaur reveals arborealism and an opposed thumb. Current Biology. https://doi.org/10.1016/j.cub.2021.03.030
+  verify_refs.py: ok   zhou2021: 10.1016/j.cub.2021.03.030
+  for: Kunpengopterus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+wangx2015
+  WANG, KELLNER, CHENG, et al. (2015). Eggshell and Histology Provide Insight on the Life History of a Pterosaur with Two Functional Ovaries. Anais da Academia Brasileira de Ciências. https://doi.org/10.1590/0001-3765201520150364
+  verify_refs.py: ok   wangx2015: 10.1590/0001-3765201520150364
+  for: Kunpengopterus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+lu2011
+  Lü, Unwin, Deeming, et al. (2011). An Egg-Adult Association, Gender, and Reproduction in Pterosaurs. Science. https://doi.org/10.1126/science.1197323
+  verify_refs.py: ok   lu2011: 10.1126/science.1197323
+  for: Kunpengopterus (the same mother, there called Darwinopterus; added by the second reader)
+  read: one-line abstract read in Crossref, which does not name the animal; that it was called Darwinopterus, and that wangx2015 is about its other half, is from search-engine extracts
+chen2020
+  Chen, Jiang, Kellner, et al. (2020). New anatomical information on Dsungaripterus weii Young, 1964 with focus on the palatal region. PeerJ. https://doi.org/10.7717/peerj.8741
+  verify_refs.py: ok   chen2020: 10.7717/peerj.8741
+  for: Dsungaripterus
+  read: abstract read in Crossref
+smyth2025tracks
+  Smyth, Breithaupt, Butler, et al. (2025). Identifying pterosaur trackmakers provides critical insights into mid-Mesozoic ground invasion. Current Biology. https://doi.org/10.1016/j.cub.2025.04.017
+  verify_refs.py: ok   smyth2025b: 10.1016/j.cub.2025.04.017
+  for: Dsungaripterus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+cerda2023
+  Cerda, Codorniú (2023). Palaeohistology reveals an unusual periodontium and tooth implantation in a filter‐feeding pterodactyloid pterosaur, Pterodaustro guinazui, from the Lower Cretaceous of Argentina. Journal of Anatomy. https://doi.org/10.1111/joa.13878
+  verify_refs.py: ok   cerda2023: 10.1111/joa.13878
+  for: Pterodaustro
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+codorniu2013
+  Codorniú, Chiappe, Cid (2013). First occurrence of stomach stones in pterosaurs. Journal of Vertebrate Paleontology. https://doi.org/10.1080/02724634.2013.731335
+  verify_refs.py: ok   codorniu2013: 10.1080/02724634.2013.731335
+  for: Pterodaustro
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+chinsamy2008
+  Chinsamy, Codorniú, Chiappe (2008). Developmental growth patterns of the filter-feeder pterosaur, Pterodaustro guiñazui. Biology Letters. https://doi.org/10.1098/rsbl.2008.0004
+  verify_refs.py: ok   chinsamy2008: 10.1098/rsbl.2008.0004
+  for: Pterodaustro
+  read: abstract read in Crossref
+pinheiro2011
+  Pinheiro, Fortier, Schultz, et al. (2011). New Information on the Pterosaur Tupandactylus imperator, with Comments on the Relationships of Tapejaridae. Acta Palaeontologica Polonica. https://doi.org/10.4202/app.2010.0057
+  verify_refs.py: ok   pinheiro2011: 10.4202/app.2010.0057
+  for: Tupandactylus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+cincotta2022
+  Cincotta, Nicolaï, Campos, et al. (2022). Pterosaur melanosomes support signalling functions for early feathers. Nature. https://doi.org/10.1038/s41586-022-04622-3
+  verify_refs.py: ok   cincotta2022: 10.1038/s41586-022-04622-3
+  for: Tupandactylus
+  read: abstract read in Crossref
+unwin2020
+  Unwin, Martill (2020). No protofeathers on pterosaurs. Nature Ecology & Evolution. https://doi.org/10.1038/s41559-020-01308-9
+  verify_refs.py: ok   unwin2020: 10.1038/s41559-020-01308-9
+  for: Tupandactylus
+  read: title and record only
+bennett1992
+  Bennett (1992). Sexual dimorphism of Pteranodon and other pterosaurs, with comments on cranial crests. Journal of Vertebrate Paleontology. https://doi.org/10.1080/02724634.1992.10011472
+  verify_refs.py: ok   bennett1992: 10.1080/02724634.1992.10011472
+  for: Pteranodon
+  read: read only as search-engine extracts of the abstract, the paper or its press release   [already in the app’s refs.json]
+griffin2024
+  Griffin, Martin-Silverstone, Pêgas, et al. (2024). Modelling take-off moment arms in an ornithocheiraean pterosaur. PeerJ. https://doi.org/10.7717/peerj.17678
+  verify_refs.py: ok   griffin2024: 10.7717/peerj.17678
+  for: Pteranodon
+  read: abstract read in Crossref
+bennett2017
+  Bennett (2018). New smallest specimen of the pterosaur Pteranodon and ontogenetic niches in pterosaurs. Journal of Paleontology. https://doi.org/10.1017/jpa.2017.84
+  verify_refs.py: ok   bennett2017: 10.1017/jpa.2017.84
+  for: Pteranodon
+  read: abstract read in Crossref
+bennett2003
+  Bennett (2003). New crested specimens of the Late Cretaceous pterosaurNyctosaurus. Paläontologische Zeitschrift. https://doi.org/10.1007/bf03004560
+  verify_refs.py: ok   bennett2003: 10.1007/bf03004560
+  for: Nyctosaurus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+xing2009
+  XING, WU, LU, et al. (2009). Aerodynamic Characteristics of the Crest with Membrane Attachment on Cretaceous Pterodactyloid Nyctosaurus. Acta Geologica Sinica - English Edition. https://doi.org/10.1111/j.1755-6724.2009.00003.x
+  verify_refs.py: ok   xing2009: 10.1111/j.1755-6724.2009.00003.x
+  for: Nyctosaurus
+  read: abstract read in Crossref
+lawson1975
+  Lawson (1975). Pterosaur from the Latest Cretaceous of West Texas: Discovery of the Largest Flying Creature. Science. https://doi.org/10.1126/science.187.4180.947
+  verify_refs.py: ok   lawson1975: 10.1126/science.187.4180.947
+  for: Quetzalcoatlus
+  read: abstract read in Crossref
+andres2021
+  Andres, Langston (2021). Morphology and taxonomy of Quetzalcoatlus Lawson 1975 (Pterodactyloidea: Azhdarchoidea). Journal of Vertebrate Paleontology. https://doi.org/10.1080/02724634.2021.1907587
+  verify_refs.py: ok   andres2021: 10.1080/02724634.2021.1907587
+  for: Quetzalcoatlus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+wittonhabib2010
+  Witton, Habib (2010). On the Size and Flight Diversity of Giant Pterosaurs, the Use of Birds as Pterosaur Analogues and Comments on Pterosaur Flightlessness. PLoS ONE. https://doi.org/10.1371/journal.pone.0013982
+  verify_refs.py: ok   wittonhabib2010: 10.1371/journal.pone.0013982
+  for: Quetzalcoatlus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+wittonnaish2008
+  Witton, Naish (2008). A Reappraisal of Azhdarchid Pterosaur Functional Morphology and Paleoecology. PLoS ONE. https://doi.org/10.1371/journal.pone.0002271
+  verify_refs.py: ok   wittonnaish2008: 10.1371/journal.pone.0002271
+  for: Quetzalcoatlus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+hwang2002
+  HWANG, HUH, LOCKLEY, et al. (2002). New pterosaur tracks (Pteraichnidae) from the Late Cretaceous Uhangri Formation, southwestern Korea. Geological Magazine. https://doi.org/10.1017/s0016756802006647
+  verify_refs.py: ok   hwang2002: 10.1017/s0016756802006647
+  for: Quetzalcoatlus
+  read: abstract read in Crossref
+
+B. BEHIND THE BODY NOTES, SCENES AND AGES (not on the page)
+
+ezcurra2020
+  Ezcurra, Nesbitt, Bronzati, et al. (2020). Enigmatic dinosaur precursors bridge the gap to the origin of Pterosauria. Nature. https://doi.org/10.1038/s41586-020-3011-4
+  verify_refs.py: ok   ezcurra2020: 10.1038/s41586-020-3011-4
+  for: the family line: close cousins of the dinosaurs (title and record only; the abstract is not in Crossref)
+  read: title and record only
+elgin2011
+  Elgin, Hone, Frey (2011). The Extent of the Pterosaur Flight Membrane. Acta Palaeontologica Polonica. https://doi.org/10.4202/app.2009.0145
+  verify_refs.py: ok   elgin2011: 10.4202/app.2009.0145
+  for: body notes: the wing skin reached the lower leg or ankle
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+mazin2003
+  Mazin, Billon-Bruyat, Hantzpergue, et al. (2003). Ichnological evidence for quadrupedal locomotion in pterodactyloid pterosaurs: trackways from the Late Jurassic of Crayssac (southwestern France). Geological Society, London, Special Publications. https://doi.org/10.1144/gsl.sp.2003.217.01.17
+  verify_refs.py: ok   mazin2003: 10.1144/gsl.sp.2003.217.01.17
+  for: body notes: walking on all fours
+  read: abstract read in Crossref
+landing2009
+  Mazin, Billon-Bruyat, Padian (2009). First record of a pterosaur landing trackway. Proceedings of the Royal Society B: Biological Sciences. https://doi.org/10.1098/rspb.2009.1161
+  verify_refs.py: ok   landing2009: 10.1098/rspb.2009.1161
+  for: body notes: landing
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+witton2015
+  Witton (2015). Were early pterosaurs inept terrestrial locomotors?. PeerJ. https://doi.org/10.7717/peerj.1018
+  verify_refs.py: ok   witton2015: 10.7717/peerj.1018
+  for: body notes: early kinds on the ground (title only)
+  read: title and record only
+smyth2025
+  Smyth, Belben, Thomas, et al. (2025). Fatal accidents in neonatal pterosaurs and selective sampling in the Solnhofen fossil assemblage. Current Biology. https://doi.org/10.1016/j.cub.2025.08.006
+  verify_refs.py: ok   smyth2025: 10.1016/j.cub.2025.08.006
+  for: where Anurognathus’s scene is
+  read: title and record only   [already in the app’s refs.json]
+yang2019
+  Yang, Jiang, McNamara, et al. (2018). Pterosaur integumentary structures with complex feather-like branching. Nature Ecology & Evolution. https://doi.org/10.1038/s41559-018-0728-7
+  verify_refs.py: ok   yang2019: 10.1038/s41559-018-0728-7
+  for: body notes: fuzz on small cousins
+  read: title and record only
+padian2021
+  Padian, Cunningham, Langston, et al. (2021). Functional morphology of Quetzalcoatlus Lawson 1975 (Pterodactyloidea: Azhdarchoidea). Journal of Vertebrate Paleontology. https://doi.org/10.1080/02724634.2020.1780247
+  verify_refs.py: ok   padian2021: 10.1080/02724634.2020.1780247
+  for: body notes: the argument about how Quetzalcoatlus stood and took off
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+lehman2021
+  Lehman (2021). Habitat of the giant pterosaur Quetzalcoatlus Lawson 1975 (Pterodactyloidea: Azhdarchoidea): a paleoenvironmental reconstruction of the Javelina Formation (Upper Cretaceous), Big Bend National Park, Texas. Journal of Vertebrate Paleontology. https://doi.org/10.1080/02724634.2019.1593184
+  verify_refs.py: ok   lehman2021: 10.1080/02724634.2019.1593184
+  for: body notes: where Quetzalcoatlus lived
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+song2025
+  SONG, ZHONG, JIANG, et al. (2025). The first ornithocheiromorph humerus from Wuerho (Urho), China, with a new isotopic age of the Tugulu Group. Anais da Academia Brasileira de Ciências. https://doi.org/10.1590/0001-3765202520240557
+  verify_refs.py: ok   song2025: 10.1590/0001-3765202520240557
+  for: the age given to Dsungaripterus
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+beccari2021
+  Beccari, Pinheiro, Nunes, et al. (2021). Osteology of an exceptionally well-preserved tapejarid skeleton from Brazil: Revealing the anatomy of a curious pterodactyloid clade. PLOS ONE. https://doi.org/10.1371/journal.pone.0254789
+  verify_refs.py: ok   beccari2021: 10.1371/journal.pone.0254789
+  for: body notes: the nearly whole Tupandactylus skeleton
+  read: abstract read in Crossref
+codorniu2004
+  Codorniú, Chiappe (2004). Early juvenile pterosaurs (Pterodactyloidea: Pterodaustro guinazui ) from the Lower Cretaceous of central Argentina. Canadian Journal of Earth Sciences. https://doi.org/10.1139/e03-080
+  verify_refs.py: ok   codorniu2004: 10.1139/e03-080
+  for: body notes: Pterodaustro’s lake and its babies
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+bennett2001
+  Bennett (2001). The Osteology and Functional Morphology of the Late Cretaceous Pterosaur Pteranodon Part II. Size and Functional Morphology. Palaeontographica Abteilung A. https://doi.org/10.1127/pala/260/2001/113
+  verify_refs.py: ok   bennett2001: 10.1127/pala/260/2001/113
+  for: body notes: Pteranodon’s wingspans
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+bennett1995
+  Bennett (1995). A statistical study of Rhamphorhynchus from the Solnhofen Limestone of Germany: Year-classes of a single large species. Journal of Paleontology. https://doi.org/10.1017/s0022336000034946
+  verify_refs.py: ok   bennett1995: 10.1017/s0022336000034946
+  for: body notes: Rhamphorhynchus growth
+  read: abstract read in Crossref
+hone2018
+  Hone, Witton, Habib (2018). Evidence for the Cretaceous shark Cretoxyrhina mantelli feeding on the pterosaur Pteranodon from the Niobrara Formation. PeerJ. https://doi.org/10.7717/peerj.6031
+  verify_refs.py: ok   hone2018: 10.7717/peerj.6031
+  for: body notes: the shark tooth beside a neck bone
+  read: abstract read in Crossref   [already in the app’s refs.json]
+dallavecchia2013
+  Vecchia (2013). Triassic pterosaurs. Geological Society, London, Special Publications. https://doi.org/10.1144/sp379.14
+  verify_refs.py: ok   dallavecchia2013: 10.1144/sp379.14
+  for: where and when the oldest ones were
+  read: abstract read in Crossref
+bestwick2018
+  Bestwick, Unwin, Butler, et al. (2018). Pterosaur dietary hypotheses: a review of ideas and approaches. Biological Reviews. https://doi.org/10.1111/brv.12431
+  verify_refs.py: ok   bestwick2018: 10.1111/brv.12431
+  for: body notes: Pteranodon as a fish eater
+  read: read only as search-engine extracts of the abstract, the paper or its press release
+
+C. MATCHED BUT NOT USED: mazin2020, hone2015, osi2011, wild1984, hone2020, chiappe2004, williston1902, brown2021, williams2021, clark1998, bennett1996, unwin1994, claessens2009, williston1911, hone2017, witton2018, wang2008, prondvai2012, bennett2016, naishwitton2017
+
+D. NOT MATCHED, SO LEFT OUT (verify_refs.py’s words)
+  MISS habib2008 — only a posted-content matched: 10.59350/s04hf-th069
+  MISS mazin2009 — only a report matched: 10.21236/ada495575
+  MISS chiappe2000 — closest: "CT-Guided Percutaneous Fine-Needle Aspiration Biopsy of Posterior Skull Base Lesions" (1999, caldemeyer, pritz) sim=0.20
+  MISS campos1997 — only a report matched: 10.4095/207677
+  MISS young1964 — closest: "Two new species of Galathea from Japan and the East China Sea (Crustacea, Anomura)" (1964, miyake, baba) sim=0.38
+  MISS zheng2024 — only a peer-review matched: 10.1111/arcm.13022/v3/review3
+  MISS wild1979 — closest: "Weitere Studien an Mikrofibrillen aus Wollkeratin. II. Die chemische Zusammensetzung der g" (1978, kulkarni) sim=0.32
+  MISS wang2025 — only a posted-content matched: 10.21203/rs.3.rs-4603858/v1
+  MISS bennett1994 — closest: "Taxonomy and Phylogeny of Moderately Halophilic Bacteria" (1994, ventosa) sim=0.42
+  MISS wittonnaish2015 — only a posted-content matched: 10.59350/gxhhx-bn266
+  MISS frey2003 — closest: "A new clupeomorph fish from the Cretaceous Maceió Formation, Alagoas Basin, NE Brazil" (2004, malabarba, do carmo) sim=0.54
+  MISS bennett2008 — closest: "Editor's Corner: Book Review" (2007, taylor) sim=0.16
+  MISS frey2006 — closest: "Sequence stratigraphy and orbital cyclostratigraphy of the Mooreville Chalk (Santonian–Cam" (2007, liu) sim=0.41
+
+E. LINES TO ADD TO tools/source/refs_wanted.txt (only those the app does not have; the DOI is the one verify_refs.py returned)
+
+kellner2015 | Kellner | 2015 | Comments on Triassic pterosaurs with discussion about ontogeny and description of new taxa | a:Eudimorphodon | 10.1590/0001-3765201520150307
+smyth2024 | Smyth | 2024 | Hand and foot morphology maps invasion of terrestrial environments by pterosaurs in the mid-Mesozoic | a:Eudimorphodon | 10.1016/j.cub.2024.09.014
+jagielska2024 | Jagielska | 2024 | New soft tissue data of pterosaur tail vane reveals sophisticated, dynamic tensioning usage and expands its evolutionary origins | a:Rhamphorhynchus | 10.7554/elife.100673
+bennett2007 | Bennett | 2007 | A second specimen of the pterosaur Anurognathus ammoni | a:Anurognathus | 10.1007/bf02990250
+kellner2010 | Kellner | 2010 | The soft tissue of Jeholopterus (Pterosauria, Anurognathidae, Batrachognathinae) and the structure of the pterosaur wing membrane | a:Anurognathus | 10.1098/rspb.2009.0846
+zhou2021 | Zhou | 2021 | A new darwinopteran pterosaur reveals arborealism and an opposed thumb | a:Kunpengopterus | 10.1016/j.cub.2021.03.030
+wangx2015 | WANG | 2015 | Eggshell and Histology Provide Insight on the Life History of a Pterosaur with Two Functional Ovaries | a:Kunpengopterus | 10.1590/0001-3765201520150364
+lu2011 | Lü | 2011 | An egg-adult association, gender, and reproduction in pterosaurs | a:Kunpengopterus | 10.1126/science.1197323
+chen2020 | Chen | 2020 | New anatomical information on Dsungaripterus weii Young, 1964 with focus on the palatal region | a:Dsungaripterus | 10.7717/peerj.8741
+smyth2025tracks | Smyth | 2025 | Identifying pterosaur trackmakers provides critical insights into mid-Mesozoic ground invasion | a:Dsungaripterus | 10.1016/j.cub.2025.04.017
+cerda2023 | Cerda | 2023 | Palaeohistology reveals an unusual periodontium and tooth implantation in a filter-feeding pterodactyloid pterosaur, Pterodaustro guinazui, from the Lower Cretaceous of Argentina | a:Pterodaustro | 10.1111/joa.13878
+codorniu2013 | Codorniú | 2013 | First occurrence of stomach stones in pterosaurs | a:Pterodaustro | 10.1080/02724634.2013.731335
+chinsamy2008 | Chinsamy | 2008 | Developmental growth patterns of the filter-feeder pterosaur, Pterodaustro guinazui | a:Pterodaustro | 10.1098/rsbl.2008.0004
+pinheiro2011 | Pinheiro | 2011 | New information on the pterosaur Tupandactylus imperator, with comments on the relationships of Tapejaridae | a:Tupandactylus | 10.4202/app.2010.0057
+cincotta2022 | Cincotta | 2022 | Pterosaur melanosomes support signalling functions for early feathers | a:Tupandactylus | 10.1038/s41586-022-04622-3
+unwin2020 | Unwin | 2020 | No protofeathers on pterosaurs | a:Tupandactylus | 10.1038/s41559-020-01308-9
+griffin2024 | Griffin | 2024 | Modelling take-off moment arms in an ornithocheiraean pterosaur | a:Pteranodon | 10.7717/peerj.17678
+bennett2017 | Bennett | 2018 | New smallest specimen of the pterosaur Pteranodon and ontogenetic niches in pterosaurs | a:Pteranodon | 10.1017/jpa.2017.84
+bennett2003 | Bennett | 2003 | New crested specimens of the Late Cretaceous pterosaur Nyctosaurus | a:Nyctosaurus | 10.1007/bf03004560
+xing2009 | XING | 2009 | Aerodynamic characteristics of the crest with membrane attachment on Cretaceous pterodactyloid Nyctosaurus | a:Nyctosaurus | 10.1111/j.1755-6724.2009.00003.x
+lawson1975 | Lawson | 1975 | Pterosaur from the Latest Cretaceous of West Texas: Discovery of the Largest Flying Creature | a:Quetzalcoatlus | 10.1126/science.187.4180.947
+andres2021 | Andres | 2021 | Morphology and taxonomy of Quetzalcoatlus Lawson 1975 (Pterodactyloidea: Azhdarchoidea) | a:Quetzalcoatlus | 10.1080/02724634.2021.1907587
+wittonhabib2010 | Witton | 2010 | On the Size and Flight Diversity of Giant Pterosaurs, the Use of Birds as Pterosaur Analogues and Comments on Pterosaur Flightlessness | a:Quetzalcoatlus | 10.1371/journal.pone.0013982
+wittonnaish2008 | Witton | 2008 | A Reappraisal of Azhdarchid Pterosaur Functional Morphology and Paleoecology | a:Quetzalcoatlus | 10.1371/journal.pone.0002271
+hwang2002 | HWANG | 2002 | New pterosaur tracks (Pteraichnidae) from the Late Cretaceous Uhangri Formation, southwestern Korea | a:Quetzalcoatlus | 10.1017/s0016756802006647

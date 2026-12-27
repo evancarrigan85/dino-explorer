@@ -6,7 +6,7 @@ import { build } from 'rolldown'; import fs from 'fs'; import path from 'path'; 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(HERE, '..', 'src'), CARDS = path.join(HERE, '..', '..', 'content', 'characters'), out = path.join(HERE, '..', 'node_modules', '.cache', 'engine-' + process.pid + '.cjs'), entry = out.replace(/cjs$/, 'ts');
 fs.mkdirSync(path.dirname(out), { recursive: true }); process.on('exit', () => { fs.rmSync(out, { force: true }); fs.rmSync(entry, { force: true }); });
 fs.writeFileSync(entry, Object.entries({ types: 'engine/types', spring: 'engine/spring', mind: 'engine/mind', elements: 'engine/elements', director: 'engine/director', touch: 'engine/touch', plans: 'creatures/body/plans', sheets: 'creatures/sheets', cast: 'creatures/cast' }).map(([k, f]) => `export * as ${k} from '${path.join(SRC, f)}';`).join('\n'));
-await build({ input: entry, platform: 'node', logLevel: 'silent', output: { file: out, format: 'cjs' } });
+await build({ input: entry, platform: 'node', logLevel: 'silent', output: { file: out, format: 'cjs', codeSplitting: false } });
 export const E = createRequire(import.meta.url)(out); const { DOINGS, MOVES } = E.types, { slow } = E.spring, { mind, FASTEST, EVERY, describe, hash } = E.mind, { elements, LANDS, SPEED } = E.elements, { direct } = E.director, { under, touched, bends, dust } = E.touch;
 
 const args = process.argv.slice(2), drawTo = args[0] === '--draw' ? path.resolve(args[1] || '.') : null, asked = drawTo ? [] : args, bad = {}, say = (id, w) => { const L = (bad[id] ||= []); if (L.length < 4 && !L.includes(w)) L.push(w); }, t00 = performance.now(), told = [];

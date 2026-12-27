@@ -4,7 +4,8 @@
 // Lengths are shares of the animal's length: x forward, y up, z to its right.
 import type { Sheet } from '../draw';
 import type { Swim } from './swim';
-import { cone, join, ball, type Skin, type V3 } from './sculpt';
+import { ball, cone, join } from './hard';
+import type { Skin, V3 } from './sculpt';
 /** what a limb needs to know of the moment: how many strokes it has made, the clock, and how fast it goes (0 to 1) */
 export interface Beat { p: number; t: number; go: number }
 /** a part that moves by itself about its root (given for the right side; `one`: there is only one, in the middle). `move`: swung forward, raised, tipped up, in radians; and how much it is spread */

@@ -1,0 +1,321 @@
+{
+ "id": "pterosaurs",
+ "name": "Pteranodon and the pterosaurs",
+ "short": "pterosaur",
+ "line": "The first animals with a backbone to fly. They were close cousins of the dinosaurs, not dinosaurs, and one very long finger held out each wing.",
+ "land": "lake",
+ "members": [
+  {
+   "id": "eudimorphodon",
+   "name": "Eudimorphodon",
+   "say": "One of the oldest fliers we know that had a backbone. There were no birds yet.",
+   "how": [
+    {
+     "says": "Its teeth had several little points each, like tiny mountain ranges.",
+     "status": "documented",
+     "refs": [
+      "kellner2015"
+     ]
+    },
+    {
+     "says": "One was found with bits of fish inside its ribs.",
+     "status": "documented",
+     "refs": [
+      "frey2012"
+     ]
+    },
+    {
+     "says": "Early pterosaurs probably climbed better than they walked. Their hands and feet are shaped like a climber’s.",
+     "status": "inferred",
+     "refs": [
+      "smyth2024"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rhamphorhynchus",
+   "name": "Rhamphorhynchus",
+   "say": "A fisher with a long, stiff tail and a flag of skin at the end of it.",
+   "how": [
+    {
+     "says": "Tiny scratches on its teeth match those of animals that eat fish.",
+     "status": "inferred",
+     "refs": [
+      "bestwick2020"
+     ]
+    },
+    {
+     "says": "Criss-cross fibres inside the tail flag kept it stiff, so it did not flap about.",
+     "status": "inferred",
+     "refs": [
+      "jagielska2024"
+     ]
+    },
+    {
+     "says": "Most grown-ups were about 1 m across the wings. One giant was about 1.8 m.",
+     "status": "documented",
+     "refs": [
+      "hone2025"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anurognathus",
+   "name": "Anurognathus",
+   "say": "The smallest one here, with a face like a frog’s and hardly any tail.",
+   "how": [
+    {
+     "says": "Its head was wider than it was long.",
+     "status": "documented",
+     "refs": [
+      "bennett2007"
+     ]
+    },
+    {
+     "says": "It probably caught insects in the air.",
+     "status": "inferred",
+     "refs": [
+      "bennett2007"
+     ]
+    },
+    {
+     "says": "Its fuzz is drawn from a close cousin, whose fuzzy coat left its mark in the rock.",
+     "status": "inferred",
+     "refs": [
+      "kellner2010"
+     ]
+    }
+   ],
+   "own": {
+    "t": [
+     151,
+     148
+    ],
+    "sz": "Size not yet sure; drawn at 35 cm across the wings",
+    "at": "Solnhofen, Germany"
+   }
+  },
+  {
+   "id": "kunpengopterus",
+   "name": "Kunpengopterus",
+   "say": "The one whose thumb faced its fingers.",
+   "how": [
+    {
+     "says": "One kind had a thumb turned to face its other fingers, a little like yours.",
+     "status": "documented",
+     "refs": [
+      "zhou2021"
+     ]
+    },
+    {
+     "says": "That kind probably used its thumb to hold on to branches.",
+     "status": "inferred",
+     "refs": [
+      "zhou2021"
+     ]
+    },
+    {
+     "says": "One mother was found with two eggs. Some scientists have called her Darwinopterus, a close relative, instead.",
+     "status": "documented",
+     "refs": [
+      "wangx2015",
+      "lu2011"
+     ]
+    }
+   ],
+   "land": "swamp",
+   "own": {
+    "t": [
+     161,
+     158
+    ],
+    "sz": "Wingspan about 85 cm",
+    "at": "Liaoning, China"
+   }
+  },
+  {
+   "id": "dsungaripterus",
+   "name": "Dsungaripterus",
+   "say": "Its beak curved up at the end like a pair of tweezers. The teeth were at the back.",
+   "how": [
+    {
+     "says": "Grooves along its jaws show where a horny beak probably fitted over the bone.",
+     "status": "inferred",
+     "refs": [
+      "chen2020"
+     ]
+    },
+    {
+     "says": "Its teeth are worn flat in places. It probably crunched hard food, perhaps shellfish.",
+     "status": "inferred",
+     "refs": [
+      "chen2020"
+     ]
+    },
+    {
+     "says": "Footprints from the same group of rocks were probably made by it or a close relative.",
+     "status": "inferred",
+     "refs": [
+      "smyth2025tracks"
+     ]
+    }
+   ],
+   "own": {
+    "t": [
+     136,
+     133
+    ],
+    "sz": "Size not yet sure; drawn at 3 m across the wings",
+    "at": "Xinjiang, China"
+   }
+  },
+  {
+   "id": "pterodaustro",
+   "name": "Pterodaustro",
+   "say": "It carried a comb in its mouth. The comb was its teeth.",
+   "how": [
+    {
+     "says": "Its thin lower teeth stood side by side in one long groove, and worked as a sieve.",
+     "status": "inferred",
+     "refs": [
+      "cerda2023"
+     ]
+    },
+    {
+     "says": "Two were found with grit in their bellies. It probably helped to grind up small shelled animals.",
+     "status": "inferred",
+     "refs": [
+      "codorniu2013"
+     ]
+    },
+    {
+     "says": "Hundreds have been found, from one still in its egg to grown-ups up to 2.5 m across.",
+     "status": "documented",
+     "refs": [
+      "chinsamy2008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tupandactylus",
+   "name": "Tupandactylus",
+   "say": "One kind had a crest like a sail, bigger than all the rest of its head.",
+   "how": [
+    {
+     "says": "Much of the crest was soft, not bone. It left its shape in the rock.",
+     "status": "documented",
+     "refs": [
+      "pinheiro2011"
+     ]
+    },
+    {
+     "says": "Fuzz and tiny branching tufts grew at the back of its head. Scientists disagree about calling tufts like these feathers.",
+     "status": "documented",
+     "refs": [
+      "cincotta2022",
+      "unwin2020"
+     ]
+    },
+    {
+     "says": "Its skin and its tufts held different shapes of colour grain, so they may have been different colours. Nobody knows which.",
+     "status": "inferred",
+     "refs": [
+      "cincotta2022"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pteranodon",
+   "name": "Pteranodon",
+   "say": "A toothless glider over a sea that covered Kansas.",
+   "how": [
+    {
+     "says": "Grown-ups came in two sizes. The smaller ones had small crests and are found more often. The bigger ones had long crests and were probably males.",
+     "status": "inferred",
+     "refs": [
+      "bennett1992"
+     ]
+    },
+    {
+     "says": "It may have jumped into the air from all fours. In a computer model of a cousin, its muscles had the most leverage that way.",
+     "status": "inferred",
+     "refs": [
+      "griffin2024"
+     ]
+    },
+    {
+     "says": "One young one was only about 1.76 m across, and it could probably already fly long distances over the sea.",
+     "status": "inferred",
+     "refs": [
+      "bennett2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nyctosaurus",
+   "name": "Nyctosaurus",
+   "say": "Two of its fossils wear a crest that branches like a deer’s antler.",
+   "how": [
+    {
+     "says": "The crest probably grew late, as the animal grew up. Other fossils of it have none.",
+     "status": "inferred",
+     "refs": [
+      "bennett2003"
+     ]
+    },
+    {
+     "says": "It was probably for showing off to others of its kind.",
+     "status": "inferred",
+     "refs": [
+      "bennett2003"
+     ]
+    },
+    {
+     "says": "Another team worked out that a sail of skin on it could have helped it steer. The fossils show no sign of one.",
+     "status": "inferred",
+     "refs": [
+      "xing2009",
+      "bennett2003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quetzalcoatlus",
+   "name": "Quetzalcoatlus",
+   "say": "As wide as a small plane, with a long, stiff neck and a beak like a stork’s.",
+   "how": [
+    {
+     "says": "Only part of one giant’s wing was found. An early guess was 15.5 m across. Now it is about 10 m.",
+     "status": "inferred",
+     "refs": [
+      "lawson1975",
+      "andres2021",
+      "wittonhabib2010"
+     ]
+    },
+    {
+     "says": "It probably walked about like a stork, picking up small animals.",
+     "status": "inferred",
+     "refs": [
+      "wittonnaish2008"
+     ]
+    },
+    {
+     "says": "A line of huge footprints in South Korea was probably left by a relative, walking on all fours with its wings folded.",
+     "status": "inferred",
+     "refs": [
+      "hwang2002",
+      "wittonnaish2008"
+     ]
+    }
+   ],
+   "land": "river"
+  }
+ ]
+}

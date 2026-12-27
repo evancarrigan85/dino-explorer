@@ -20,6 +20,8 @@ export const Lost = () => <main className="dio"><p className="dio-wait">This pag
 export function behind<T>(f: () => Promise<T>) { let got: T | null = null, asked: Promise<T> | null = null; const want = () => asked ||= bring(f).then(m => got = m, e => { asked = null; throw e; }); return { want, here: () => got }; }
 export function useBehind<T>(b: { want(): Promise<T>; here(): T | null }, begin: (m: T) => () => void, on: DependencyList) { const [at, set] = useState<'' | 'here' | 'lost'>(() => b.here() ? 'here' : '');
   useEffect(() => { const m = b.here(); if (m) { set('here'); return begin(m); } let live = true, stop = () => {}; b.want().then(m => { if (!live) return; set('here'); stop = begin(m); }, () => { if (live) set('lost'); }); return () => { live = false; stop(); }; }, on); return at; }
+/** a picture that stands still is painted whole at once, so for people who ask for less motion what sculpts the bodies (creatures/body/sculptor.ts) comes with it; for everybody else a worker has it, beside the page */
+export const whole = async <T extends { sculptor(): Promise<unknown> }>(m: T): Promise<T> => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) await m.sculptor(); return m; };
 /** one quiet line over the kept picture, when what would have made it live did not come */
 export const Unmoved = () => <p className="unmoved" role="status">This picture could not come alive. <button className="link" onClick={() => location.reload()}>Try again</button></p>;
 

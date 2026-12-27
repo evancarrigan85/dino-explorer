@@ -1,0 +1,260 @@
+THE CROCODILE LINE: papers checked with tools/verify_refs.py (run from a copy, so the repository was not touched)
+
+== What verify_refs.py answered ==
+  ok   fawcett2023: 10.1002/ar.25299
+  ok   alcober2000: 10.1671/0272-4634(2000)020[0302:rotsos]2.0.co;2
+  ok   trotteyn2011: 10.5710/amgh.v48i1(265)
+  ok   vonbaczko2023: 10.1002/ar.25362
+  ok   small2002: 10.1046/j.1096-3642.2002.00028.x
+  ok   desojo2013: 10.1144/sp379.17
+  ok   nesbitt2006b: 10.1098/rspb.2005.3426
+  ok   nesbitt2007: 10.1206/0003-0090(2007)302[1:taoeoa]2.0.co;2
+  ok   bestwick2021: 10.1002/ar.24827
+  ok   nesbitt2011: 10.1206/352.1
+  ok   spiekman2023: 10.1002/spp2.1534
+  ok   spiekman2024: 10.1002/spp2.1577
+  ok   irmis2013: 10.1144/sp379.24
+  ok   spindler2021: 10.26879/1099
+  ok   sachs2019: 10.4202/app.00541.2018
+  ok   sachs2021: 10.26879/928
+  ok   seon2020: 10.1098/rstb.2019.0139
+  ok   fernandez2007: 10.1007/s00114-007-0296-1
+  ok   schwab2020: 10.1073/pnas.2002146117
+  ok   sereno2001: 10.1126/science.1066521
+  ok   obrien2019: 10.1093/iob/obz006
+  ok   blanco2014: 10.1080/08912963.2014.893300
+  ok   sereno2003: 10.1671/0272-4634(2003)023[0477:annfte]2.0.co;2
+  ok   sereno2009: 10.3897/zookeys.28.325
+  ok   buckley2000: 10.1038/35016061
+  ok   krause2010b: 10.1080/02724634.2010.516784
+  ok   kley2010: 10.1080/02724634.2010.532674
+  ok   hill2010: 10.1080/02724634.2010.518110
+  ok   georgi2010: 10.1080/02724634.2010.519172
+  ok   sertich2010: 10.1080/02724634.2010.516902
+  ok   melstrom2019: 10.1016/j.cub.2019.05.076
+  ok   campbell2010: 10.1111/j.1365-2656.2010.01709.x
+  ok   taplin1981: 10.1126/science.212.4498.1045
+  ok   erickson2012: 10.1371/journal.pone.0031781
+  ok   oaks2011: 10.1111/j.1558-5646.2011.01373.x
+  ok   vergne2009: 10.1111/j.1469-185x.2009.00079.x
+  ok   dinets2015: 10.12966/abc.02.04.2015
+  ok   wilberg2019: 10.1038/s41598-018-36795-1
+  ok   payne2023: 10.1038/s41559-023-02244-0
+  MISS sill1974 — closest: "BRECHT'S LEBEN DES GALILEI; ARMCHAIR THEATRE?" (1974, white) sim=0.34
+  ok   parker2005: 10.1016/j.crpv.2005.03.002
+  MISS crush1984 — only a report matched: 10.4095/119589
+  ok   greer1974: 10.2307/1562913
+41 verified, 2 not verified
+
+== The verified papers ==
+(read: "whole" = the open copy read in text for this work; "abstract" = Crossref abstract or a published abstract; "title or summary" = only the title, or a search summary of it: open it before leaning on more than the fact in crocs.json)
+
+fawcett2023  https://doi.org/10.1002/ar.25299
+  Fawcett, Lautenschlager, Bestwick, et al. 2024. Functional morphology of the Triassic apex predator Saurosuchus galilei (Pseudosuchia: Loricata) and convergence with a post‐Triassic theropod dinosaur. The Anatomical Record.
+  read: abstract; already in the repo as fawcett2023; beside a claim for saurosuchus
+
+alcober2000  https://doi.org/10.1671/0272-4634(2000)020[0302:rotsos]2.0.co;2
+  Alcober 2000. Redescription of the skull of Saurosuchus galilei (Archosauria: Rauisuchidae). Journal of Vertebrate Paleontology.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+trotteyn2011  https://doi.org/10.5710/amgh.v48i1(265)
+  Trotteyn, Desojo, Alcober 2011. Nuevo Material Postcraneano de Saurosuchus galilei Reig (Archosauria: Crurotarsi) del Triásico Superior del Centro-Oeste de Argentina. Ameghiniana.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+vonbaczko2023  https://doi.org/10.1002/ar.25362
+  von Baczko, Cardillo, Ulloa‐Guaiquin, et al. 2024. Paleoneurology and neuroanatomical notes on the South American “rauisuchian” Saurosuchus galilei from the Ischigualasto formation, San Juan, Argentina. The Anatomical Record.
+  read: abstract; new to the repo; beside a claim for saurosuchus
+
+small2002  https://doi.org/10.1046/j.1096-3642.2002.00028.x
+  Small 2002. Cranial anatomy of Desmatosuchus haplocerus (Reptilia: Archosauria: Stagonolepididae). Zoological Journal of the Linnean Society.
+  read: whole; new to the repo; beside a claim for desmatosuchus
+
+desojo2013  https://doi.org/10.1144/sp379.17
+  Desojo, Heckert, Martz, et al. 2013. Aetosauria: a clade of armoured pseudosuchians from the Upper Triassic continental beds. Geological Society, London, Special Publications.
+  read: abstract; new to the repo; beside a claim for desmatosuchus
+
+nesbitt2006b  https://doi.org/10.1098/rspb.2005.3426
+  Nesbitt, Norell 2006. Extreme convergence in the body plans of an early suchian (Archosauria) and ornithomimid dinosaurs (Theropoda). Proceedings of the Royal Society B: Biological Sciences.
+  read: abstract; already in the repo as nesbitt2006b; beside a claim for effigia
+
+nesbitt2007  https://doi.org/10.1206/0003-0090(2007)302[1:taoeoa]2.0.co;2
+  NESBITT 2007. The Anatomy of Effigia Okeeffeae (archosauria, Suchia), Theropod-like Convergence, and the Distribution of Related Taxa. Bulletin of the American Museum of Natural History.
+  read: whole; new to the repo; beside a claim for effigia
+
+bestwick2021  https://doi.org/10.1002/ar.24827
+  Bestwick, Jones, Nesbitt, et al. 2022. Cranial functional morphology of the pseudosuchian Effigia and implications for its ecological role in the Triassic. The Anatomical Record.
+  read: abstract; new to the repo; beside a claim for effigia
+
+nesbitt2011  https://doi.org/10.1206/352.1
+  Nesbitt 2011. The Early Evolution of Archosaurs: Relationships and the Origin of Major Clades. Bulletin of the American Museum of Natural History.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+spiekman2023  https://doi.org/10.1002/spp2.1534
+  Spiekman, Fernandez, Butler, et al. 2023. A taxonomic revision and cranial description of Terrestrisuchus gracilis (Archosauria, Crocodylomorpha) from the Upper Triassic of Pant‐y‐Ffynnon Quarry (southern Wales). Papers in Palaeontology.
+  read: abstract; new to the repo; beside a claim for terrestrisuchus
+
+spiekman2024  https://doi.org/10.1002/spp2.1577
+  Spiekman, Butler, Maidment 2024. The postcranial anatomy and osteohistology of Terrestrisuchus gracilis (Archosauria, Crocodylomorpha) from the Late Triassic of Wales. Papers in Palaeontology.
+  read: abstract; new to the repo; beside a claim for terrestrisuchus
+
+irmis2013  https://doi.org/10.1144/sp379.24
+  Irmis, Nesbitt, Sues 2013. Early Crocodylomorpha. Geological Society, London, Special Publications.
+  read: abstract; new to the repo; not cited in crocs.json (sculptor and background)
+
+spindler2021  https://doi.org/10.26879/1099
+  Spindler, Lauer, Tischlinger, et al. 2021. The integument of pelagic crocodylomorphs (Thalattosuchia: Metriorhynchidae). Palaeontologia Electronica.
+  read: whole; new to the repo; beside a claim for cricosaurus
+
+sachs2019  https://doi.org/10.4202/app.00541.2018
+  Sachs, Young, Abel, et al. 2019. A new species of the metriorhynchid crocodylomorph Cricosaurus from the Upper Jurassic of southern Germany. Acta Palaeontologica Polonica.
+  read: whole; new to the repo; not cited in crocs.json (sculptor and background)
+
+sachs2021  https://doi.org/10.26879/928
+  Sachs, Young, Abel, et al. 2021. A new species of Cricosaurus (Thalattosuchia, Metriorhynchidae) based upon a remarkably well-preserved skeleton from the Upper Jurassic of Germany. Palaeontologia Electronica.
+  read: whole; new to the repo; beside a claim for cricosaurus
+
+seon2020  https://doi.org/10.1098/rstb.2019.0139
+  Séon, Amiot, Martin, et al. 2020. Thermophysiologies of Jurassic marine crocodylomorphs inferred from the oxygen isotope composition of their tooth apatite. Philosophical Transactions of the Royal Society B: Biological Sciences.
+  read: abstract; new to the repo; beside a claim for cricosaurus
+
+fernandez2007  https://doi.org/10.1007/s00114-007-0296-1
+  Fernández, Gasparini 2007. Salt glands in the Jurassic metriorhynchid Geosaurus: implications for the evolution of osmoregulation in Mesozoic marine crocodyliforms. Naturwissenschaften.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+schwab2020  https://doi.org/10.1073/pnas.2002146117
+  Schwab, Young, Neenan, et al. 2020. Inner ear sensory system changes as extinct crocodylomorphs transitioned from land to water. Proceedings of the National Academy of Sciences.
+  read: abstract; new to the repo; not cited in crocs.json (sculptor and background)
+
+sereno2001  https://doi.org/10.1126/science.1066521
+  Sereno, Larsson, Sidor, et al. 2001. The Giant Crocodyliform Sarcosuchus from the Cretaceous of Africa. Science.
+  read: abstract; already in the repo as sereno2001; beside a claim for sarcosuchus
+
+obrien2019  https://doi.org/10.1093/iob/obz006
+  O’Brien, Lynch, Vliet, et al. 2019. Crocodylian Head Width Allometry and Phylogenetic Prediction of Body Size in Extinct Crocodyliforms. Integrative Organismal Biology.
+  read: abstract; already in the repo as obrien2019; beside a claim for sarcosuchus
+
+blanco2014  https://doi.org/10.1080/08912963.2014.893300
+  Blanco, Jones, Villamil 2015. The ‘death roll’ of giant fossil crocodyliforms (Crocodylomorpha: Neosuchia): allometric and skull strength analysis. Historical Biology.
+  read: abstract; already in the repo as blanco2014; beside a claim for sarcosuchus (it probably could not death-roll)
+
+sereno2003  https://doi.org/10.1671/0272-4634(2003)023[0477:annfte]2.0.co;2
+  Sereno, Sidor, Larsson, et al. 2003. A new notosuchian from the Early Cretaceous of Niger. Journal of Vertebrate Paleontology.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+sereno2009  https://doi.org/10.3897/zookeys.28.325
+  Sereno, Larsson 2009. Cretaceous Crocodyliforms from the Sahara. ZooKeys.
+  read: whole; already in the repo as sereno2009; beside a claim for anatosuchus, kaprosuchus
+
+buckley2000  https://doi.org/10.1038/35016061
+  Buckley, Brochu, Krause, et al. 2000. A pug-nosed crocodyliform from the Late Cretaceous of Madagascar. Nature.
+  read: abstract (as search pages showed it); new to the repo; beside a claim for simosuchus
+
+krause2010b  https://doi.org/10.1080/02724634.2010.516784
+  Krause, Sertich, Rogers, et al. 2010. Overview of the discovery, distribution, and geological context of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar. Journal of Vertebrate Paleontology.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+kley2010  https://doi.org/10.1080/02724634.2010.532674
+  Kley, Sertich, Turner, et al. 2010. Craniofacial morphology of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar. Journal of Vertebrate Paleontology.
+  read: title or summary; new to the repo; beside a claim for simosuchus (its diet: mostly or only plants)
+
+hill2010  https://doi.org/10.1080/02724634.2010.518110
+  Hill 2010. Osteoderms of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar. Journal of Vertebrate Paleontology.
+  read: abstract (as search pages showed it); new to the repo; beside a claim for simosuchus
+
+georgi2010  https://doi.org/10.1080/02724634.2010.519172
+  Georgi, Krause 2010. Postcranial axial skeleton of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar. Journal of Vertebrate Paleontology.
+  read: abstract (as search pages showed it); new to the repo; beside a claim for simosuchus
+
+sertich2010  https://doi.org/10.1080/02724634.2010.516902
+  Sertich, Groenke 2010. Appendicular skeleton of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar. Journal of Vertebrate Paleontology.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+melstrom2019  https://doi.org/10.1016/j.cub.2019.05.076
+  Melstrom, Irmis 2019. Repeated Evolution of Herbivorous Crocodyliforms during the Age of Dinosaurs. Current Biology.
+  read: abstract; new to the repo; beside a claim for simosuchus
+
+campbell2010  https://doi.org/10.1111/j.1365-2656.2010.01709.x
+  Campbell, Watts, Sullivan, et al. 2010. Estuarine crocodiles ride surface currents to facilitate long‐distance travel. Journal of Animal Ecology.
+  read: abstract; new to the repo; beside a claim for saltwater-crocodile
+
+taplin1981  https://doi.org/10.1126/science.212.4498.1045
+  Taplin, Grigg 1981. Salt Glands in the Tongue of the Estuarine Crocodile Crocodylus porosus. Science.
+  read: abstract; new to the repo; beside a claim for saltwater-crocodile
+
+erickson2012  https://doi.org/10.1371/journal.pone.0031781
+  Erickson, Gignac, Steppan, et al. 2012. Insights into the Ecology and Evolutionary Success of Crocodilians Revealed through Bite-Force and Tooth-Pressure Experimentation. PLoS ONE.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+oaks2011  https://doi.org/10.1111/j.1558-5646.2011.01373.x
+  Oaks 2011. A Time-calibrated Species Tree of Crocodylia Reveals a Recent Radiation of the True Crocodiles. Evolution.
+  read: abstract (as search pages showed it); new to the repo; beside a claim for saltwater-crocodile
+
+vergne2009  https://doi.org/10.1111/j.1469-185x.2009.00079.x
+  Vergne, Pritz, Mathevon 2009. Acoustic communication in crocodilians: from behaviour to brain. Biological Reviews.
+  read: abstract; new to the repo; not cited in crocs.json (sculptor and background)
+
+dinets2015  https://doi.org/10.12966/abc.02.04.2015
+  Dinets 2015. Play Behavior in Crocodilians. Animal Behavior and Cognition.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+wilberg2019  https://doi.org/10.1038/s41598-018-36795-1
+  Wilberg, Turner, Brochu 2019. Evolutionary structure and timing of major habitat shifts in Crocodylomorpha. Scientific Reports.
+  read: abstract; new to the repo; beside a claim for kaprosuchus
+
+payne2023  https://doi.org/10.1038/s41559-023-02244-0
+  Payne, Mannion, Lloyd, et al. 2023. Decoupling speciation and extinction reveals both abiotic and biotic drivers shaped 250 million years of diversity in crocodile-line archosaurs. Nature Ecology & Evolution.
+  read: abstract; new to the repo; not cited in crocs.json (sculptor and background)
+
+parker2005  https://doi.org/10.1016/j.crpv.2005.03.002
+  Parker 2005. A new species of the Late Triassic aetosaur Desmatosuchus (Archosauria: Pseudosuchia). Comptes Rendus Palevol.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+greer1974  https://doi.org/10.2307/1562913
+  Greer 1974. On the Maximum Total Length of the Salt-Water Crocodile (Crocodylus porosus). Journal of Herpetology.
+  read: title or summary; new to the repo; not cited in crocs.json (sculptor and background)
+
+== The family line ==
+"Once there were hundreds of kinds, and fewer than thirty are left": payne2023 (abstract: fewer than 30 living kinds, more than 700 fossil ones). The app shape has no place for papers beside a line.
+
+== Not verified, so not used ==
+sill1974 (Saurosuchus anatomy), crush1984 (first description of Terrestrisuchus; Crossref offers only a report).
+
+== Lines to add to tools/source/refs_wanted.txt (papers new to the repo) ==
+alcober2000 | Alcober | 2000 | Redescription of the skull of Saurosuchus galilei (Archosauria: Rauisuchidae) | a:Saurosuchus | 10.1671/0272-4634(2000)020[0302:rotsos]2.0.co;2
+trotteyn2011 | Trotteyn | 2011 | Nuevo Material Postcraneano de Saurosuchus galilei Reig (Archosauria: Crurotarsi) del Triásico Superior del Centro-Oeste de Argentina | a:Saurosuchus | 10.5710/amgh.v48i1(265)
+vonbaczko2023 | von Baczko | 2023 | Paleoneurology and neuroanatomical notes on the South American “rauisuchian” Saurosuchus galilei from the Ischigualasto formation, San Juan, Argentina | a:Saurosuchus | 10.1002/ar.25362
+small2002 | Small | 2002 | Cranial anatomy of Desmatosuchus haplocerus (Reptilia: Archosauria: Stagonolepididae) | a:Desmatosuchus | 10.1046/j.1096-3642.2002.00028.x
+desojo2013 | Desojo | 2013 | Aetosauria: a clade of armoured pseudosuchians from the Upper Triassic continental beds | a:Desmatosuchus | 10.1144/sp379.17
+nesbitt2007 | Nesbitt | 2007 | The anatomy of Effigia okeeffeae (Archosauria, Suchia), theropod-like convergence, and the distribution of related taxa | a:Effigia | 10.1206/0003-0090(2007)302[1:taoeoa]2.0.co;2
+bestwick2021 | Bestwick | 2021 | Cranial functional morphology of the pseudosuchian Effigia and implications for its ecological role in the Triassic | a:Effigia | 10.1002/ar.24827
+nesbitt2011 | Nesbitt | 2011 | The Early Evolution of Archosaurs: Relationships and the Origin of Major Clades | t:reptile | 10.1206/352.1
+spiekman2023 | Spiekman | 2023 | A taxonomic revision and cranial description of Terrestrisuchus gracilis (Archosauria, Crocodylomorpha) from the Upper Triassic of Pant-y-Ffynnon Quarry (southern Wales) | a:Terrestrisuchus | 10.1002/spp2.1534
+spiekman2024 | Spiekman | 2024 | The postcranial anatomy and osteohistology of Terrestrisuchus gracilis (Archosauria, Crocodylomorpha) from the Late Triassic of Wales | a:Terrestrisuchus | 10.1002/spp2.1577
+irmis2013 | Irmis | 2013 | Early Crocodylomorpha | a:Terrestrisuchus | 10.1144/sp379.24
+spindler2021 | Spindler | 2021 | The integument of pelagic crocodylomorphs (Thalattosuchia: Metriorhynchidae) | a:Cricosaurus | 10.26879/1099
+sachs2019 | Sachs | 2019 | A new species of the metriorhynchid crocodylomorph Cricosaurus from the Upper Jurassic of southern Germany | a:Cricosaurus | 10.4202/app.00541.2018
+sachs2021 | Sachs | 2021 | A new species of Cricosaurus (Thalattosuchia, Metriorhynchidae) based upon a remarkably well-preserved skeleton from the Upper Jurassic of Germany | a:Cricosaurus | 10.26879/928
+seon2020 | Séon | 2020 | Thermophysiologies of Jurassic marine crocodylomorphs inferred from the oxygen isotope composition of their tooth apatite | a:Cricosaurus | 10.1098/rstb.2019.0139
+fernandez2007 | Fernández | 2007 | Salt glands in the Jurassic metriorhynchid Geosaurus: implications for the evolution of osmoregulation in Mesozoic marine crocodyliforms | a:Cricosaurus | 10.1007/s00114-007-0296-1
+schwab2020 | Schwab | 2020 | Inner ear sensory system changes as extinct crocodylomorphs transitioned from land to water | a:Cricosaurus | 10.1073/pnas.2002146117
+sereno2003 | Sereno | 2003 | A new notosuchian from the Early Cretaceous of Niger | a:Anatosuchus | 10.1671/0272-4634(2003)023[0477:annfte]2.0.co;2
+buckley2000 | Buckley | 2000 | A pug-nosed crocodyliform from the Late Cretaceous of Madagascar | a:Simosuchus | 10.1038/35016061
+krause2010b | Krause | 2010 | Overview of the discovery, distribution, and geological context of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar | a:Simosuchus | 10.1080/02724634.2010.516784
+kley2010 | Kley | 2010 | Craniofacial morphology of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar | a:Simosuchus | 10.1080/02724634.2010.532674
+hill2010 | Hill | 2010 | Osteoderms of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar | a:Simosuchus | 10.1080/02724634.2010.518110
+georgi2010 | Georgi | 2010 | Postcranial axial skeleton of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar | a:Simosuchus | 10.1080/02724634.2010.519172
+sertich2010 | Sertich | 2010 | Appendicular skeleton of Simosuchus clarki (Crocodyliformes: Notosuchia) from the Late Cretaceous of Madagascar | a:Simosuchus | 10.1080/02724634.2010.516902
+melstrom2019 | Melstrom | 2019 | Repeated Evolution of Herbivorous Crocodyliforms during the Age of Dinosaurs | a:Simosuchus | 10.1016/j.cub.2019.05.076
+campbell2010 | Campbell | 2010 | Estuarine crocodiles ride surface currents to facilitate long-distance travel | a:Saltwater Crocodile | 10.1111/j.1365-2656.2010.01709.x
+taplin1981 | Taplin | 1981 | Salt Glands in the Tongue of the Estuarine Crocodile Crocodylus porosus | a:Saltwater Crocodile | 10.1126/science.212.4498.1045
+erickson2012 | Erickson | 2012 | Insights into the Ecology and Evolutionary Success of Crocodilians Revealed through Bite-Force and Tooth-Pressure Experimentation | a:Saltwater Crocodile | 10.1371/journal.pone.0031781
+oaks2011 | Oaks | 2011 | A time-calibrated species tree of Crocodylia reveals a recent radiation of the true crocodiles | a:Saltwater Crocodile | 10.1111/j.1558-5646.2011.01373.x
+vergne2009 | Vergne | 2009 | Acoustic communication in crocodilians: from behaviour to brain | a:Saltwater Crocodile | 10.1111/j.1469-185x.2009.00079.x
+dinets2015 | Dinets | 2015 | Play Behavior in Crocodilians | a:Saltwater Crocodile | 10.12966/abc.02.04.2015
+wilberg2019 | Wilberg | 2019 | Evolutionary structure and timing of major habitat shifts in Crocodylomorpha | t:reptile | 10.1038/s41598-018-36795-1
+payne2023 | Payne | 2023 | Decoupling speciation and extinction reveals both abiotic and biotic drivers shaped 250 million years of diversity in crocodile-line archosaurs | t:reptile | 10.1038/s41559-023-02244-0
+parker2005 | Parker | 2005 | A new species of the Late Triassic aetosaur Desmatosuchus (Archosauria: Pseudosuchia) | a:Desmatosuchus
+greer1974 | Greer | 1974 | On the Maximum Total Length of the Salt-Water Crocodile (Crocodylus porosus) | a:Saltwater Crocodile
+
+== Second reading ==
+All 41 DOIs were looked up again one by one in Crossref: each title, year and first author agrees with what is written above, none carries a retraction notice, and each concerns the animal it stands beside. Changes to crocs.json were made from the texts of Nesbitt 2007, Sereno and Larsson 2009, Small 2002 and Spindler 2021, and from abstracts. The file as first written is crocs-verify/crocs.first.json.

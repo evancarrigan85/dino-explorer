@@ -13,9 +13,12 @@ import { alive, Creature, sheetOf, room } from './creatures/Creature';
 import type { Meeting as Met } from './creatures/Meeting';
 import { GoHome } from './kin';
 import { readerCm } from './reader';
+import { learn, type Habit } from './creatures/habits';
+import { FIRST_WALKERS, usual, type Walkers as Party } from './creatures/walkers';
+import { Happening, LineUp, WhosComing, companyOf, pretend, useWalkers } from './Walkers';
 
 interface How { says: string; status: Status; refs: { a: string; y: number; t: string; d: string }[] }
-interface Member { id: string; name: string; say: string; how: How[]; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown; nature?: Pick<Character, 'pair' | 'wants' | 'job'> & { says: string } }
+interface Member { id: string; name: string; say: string; how: How[]; habit?: Habit; t: [number, number]; sz: string; at: string; scenes: Home[]; land?: string; own?: unknown; nature?: Pick<Character, 'pair' | 'wants' | 'job'> & { says: string } }
 export interface Family { id: string; name: string; short: string; line: string; land: string; kin?: string; tall?: boolean; members: Member[] }
 const years = (x: number) => (Math.round(x * 1000) * 1000).toLocaleString('en'), ago = ([a, b]: [number, number]) => a === 0 ? 'Alive today' : a < 1 ? years(a) + (b === 0 ? ' years ago to today' : ' to ' + years(b) + ' years ago') : b < 0.2 ? a + ' million to ' + years(b) + ' years ago' : a === b ? 'About ' + a + ' million years ago' : a + ' to ' + b + ' million years ago';
 
@@ -30,13 +33,13 @@ function Nature({ m, folk }: { m: Member; folk?: boolean }) { const c = m.nature
 
 type Visit = typeof Met;
 /** the painters: asked for in the same moment as this page, they take over from the kept pictures when they are here */
-const PAINTERS = behind(() => Promise.all([import('./creatures/Meeting'), alive()]).then(([m]) => m.Meeting)); void PAINTERS.want().catch(() => { /* (the large picture says so) */ });
-/** the large picture: its first moment, kept as a file (public/meet), until the living one stands over it */
-function Hero(P: Parameters<Visit>[0]) { const at = useBehind(PAINTERS, () => () => {}, []), V = PAINTERS.here(), here = at === 'here', calm = matchMedia('(prefers-reduced-motion: reduce)').matches && at !== 'lost';
-  return <>{!calm && <img className="fam-kept" src={import.meta.env.BASE_URL + 'meet/' + P.id + '.webp'} alt={here ? '' : P.label} aria-hidden={here || undefined} />}{here && V ? <V {...P} /> : null}{at === 'lost' && <Unmoved />}</>; }
+const PAINTERS = behind(() => Promise.all([import('./creatures/Meeting'), alive()]).then(([m]) => m)); void PAINTERS.want().catch(() => { /* (the large picture says so) */ });
+/** the large picture: its first moment, kept as a file (public/meet), until the living one stands over it. The file shows those who come at first: where the reader chose others it is not shown, unless nothing else will come */
+function Hero({ at, w, ...P }: Omit<Parameters<Visit>[0], 'label'> & { at: '' | 'here' | 'lost'; w: Party; called: string }) { const { called, ...M } = P, V = PAINTERS.here()?.Meeting, here = at === 'here', lost = at === 'lost', calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !lost, same = usual(w), label = (q: Party) => called + ', drawn in code from the evidence. Going along beside it: ' + companyOf(q);
+  return <>{!calm && (same || lost) && <img className="fam-kept" src={import.meta.env.BASE_URL + 'meet/' + P.id + '.webp'} alt={here ? '' : label(same ? w : FIRST_WALKERS)} aria-hidden={here || undefined} />}{here && V ? <V {...M} label={label(w)} /> : null}{lost && <Unmoved />}</>; }
 
 export function FamilyView({ fam, who }: { fam: string; who?: string }) { const [F, set] = useState<Family | null>(null), [lost, setLost] = useState(false), id = KIN.some(f => f.id === fam) ? fam : KIN[0].id;
-  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who} /> : lost ? <Lost /> : <Coming like="fam" />; }
+  useEffect(() => { let on = true; bring(() => membersOf(id)).then(f => { if (f) learn(f.members); if (on) set(f); }, () => { if (on) setLost(true); }); return () => { on = false; }; }, [id]); return F ? <Members key={F.id} F={F} who={who} /> : lost ? <Lost /> : <Coming like="fam" />; }
 function Members({ F, who }: { F: Family; who?: string }) {
   const [id, setId] = useState(who && F.members.some(m => m.id === who) ? who : F.members[0].id), m = F.members.find(q => q.id === id)!, row = useRef<HTMLUListElement>(null), first = useRef(true);
   useEffect(() => { if (who && F.members.some(q => q.id === who)) setId(who); }, [who, F]);
@@ -47,16 +50,17 @@ function Members({ F, who }: { F: Family; who?: string }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') back(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
   // (its own scene; for one that has none yet, the relative nearest in time that has)
   const mid = (q: Member) => (q.t[0] + q.t[1]) / 2, kin = m.scenes.length ? null : F.members.filter(q => q.scenes.length).sort((a, b) => Math.abs(mid(a) - mid(m)) - Math.abs(mid(b) - mid(m)))[0];
-  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), tall = me.cm / 100, others = KIN.filter(f => f.id !== F.id);
+  const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), Hear = PAINTERS.here()?.HearThem /* (a dog's voice comes with the picture he barks in) */, others = KIN.filter(f => f.id !== F.id);
   return <main className="fam">
-    <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line}</p></div></header>
-    <section className="fam-hero"><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} label={m.name + ', drawn in code from the evidence, and a child of today who walks beside it and makes friends with it'} className="fam-big" />
+    <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line.replace(/\b([A-Z]\.) (?=[a-z])/g, '$1\u00a0') /* (T. rex is one name, and stays on one line) */}</p></div></header>
+    <section className="fam-hero" ref={hero}><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} at={at} w={w} called={m.name} className="fam-big" />
       <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button></section>
+    <div className="fam-strip"><Happening of={hero} />{at !== 'lost' && <WhosComing />}{at === 'here' && Hear && <Hear of={hero} scene={m.land || F.land} />}</div>
     <div className="fam-go"><p><b>{m.name}</b>{m.at}</p>{m.scenes.length ? <GoHome h={m.scenes[0]} folk={F.tall} /> : kin && <GoHome h={kin.scenes[0]} kin={kin.name} folk={F.tall} />}</div>
     <Nature m={m} folk={F.tall} />
     <section className="fam-row" aria-label={F.name + ', side by side at their true sizes'}>
       <ul ref={row}><li className={'fam-floor ' + (F.land === 'sea' ? 'sea' : '')} aria-hidden="true"><i /></li>
-        <li className="fam-me" style={{ width: Math.max(46, tall * ppm * 0.6) }}><span className="fam-stand" style={{ width: tall * ppm * (F.land === 'sea' ? 1.3 : 0.8) + 12 }}><Creature id={F.land === 'sea' ? 'kid-swims' : 'kid'} ppm={ppm * tall / 1.4} fps={15} rest /></span><b>{me.set ? 'You' : 'A child'}</b><small>{tall.toFixed(1)} m</small></li>
+        <LineUp ppm={ppm} wet={F.land === 'sea'} own={me.set ? me.cm / 100 : null} />
         {F.members.map(q => { const s = sheetOf(q.id)!, r = room(s, ppm); return <li key={q.id} style={{ width: Math.max(52, q.name.length * 7.6 + 18, r.w * 1.04 + 6) }}>
           <button data-id={q.id} aria-pressed={q.id === id} aria-label={q.name + ', about ' + s.len + ' metres ' + (F.tall ? 'tall' : 'long')} onClick={() => pick(q.id)}><span className="fam-stand" style={{ width: r.w * 1.2 + 8 }}><Creature id={q.id} ppm={ppm} fps={15} rest /></span><b>{q.name}</b><small>{F.tall && s.guess ? 'about ' : ''}{s.len} m</small></button></li>; })}</ul>
       <p className="fam-true">True sizes, side by side. {F.kin ? F.kin + ' ' : ''}They lived at different times and places, so most never met.</p></section>
@@ -64,7 +68,7 @@ function Members({ F, who }: { F: Family; who?: string }) {
       <h2>{m.name}</h2><p className="fam-when">{ago(m.t)}</p><p className="fam-one">{m.say}</p>
       <h3>How we know</h3><ul className="fam-how">{m.how.map((h, i) => <li key={i}><Badge s={h.status} /> {h.says} {h.refs.map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</li>)}</ul>
       {!m.own && <a className="fam-card" href={'#/globe3d/' + m.t[1] + '?open=life:' + m.id}>Everything here about {m.name} <span aria-hidden="true">→</span></a>}
-      <p className="fam-credit">Drawn in code. Its pose, its walk, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life. The child who walks along is make-believe, and is here to show how big it was. What each one is like, what it wants, its habit and how it takes to the child are made up, to fit its body and its food.</p>
+      <p className="fam-credit">Drawn in code. Its pose, its walk, its colours and its markings are imagined, except where a line above says how we know. Its eye is a little larger than life. {pretend(w)} to show how big it was. What each one is like, what it wants, its habit and how it takes to whoever walks along are made up, to fit its body and its food.</p>
       <nav className="fam-more" aria-label="More families"><h3>More families</h3>{others.map(f => <a key={f.id} href={'#/family/' + f.id + '/' + f.members[0].id}><Creature id={f.members[0].id} fps={12} bust rest />{f.name}</a>)}</nav>
     </section></main>;
 }

@@ -8,4 +8,5 @@ import { JURA } from './jura';
 import { CRETA } from './creta';
 import { SEAS } from './seas';
 import { AIR } from './air';
-export const KIN: Sheet[] = [...ICE, ...DAWN, ...EARLY, ...TRIASSIC, ...JURA, ...CRETA, ...SEAS, ...AIR];
+import { DOGS } from './dogs';
+export const KIN: Sheet[] = [...ICE, ...DAWN, ...EARLY, ...TRIASSIC, ...JURA, ...CRETA, ...SEAS, ...AIR, ...DOGS];

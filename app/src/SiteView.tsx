@@ -38,7 +38,8 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
   const setUnits = (u: Units) => { setUnitsState(u); saveUnits(u); };
   const [panel, setPanel] = useState(false);
   // the opening: the Earth at that time, zooming in; the scene's own fly-in starts when it ends
-  const [intro, setIntro] = useState(!reduceMotion() && !/\/(from-globe|from-globe3d|3d)$/.test(location.hash));   // from either globe, the globe has already zoomed in
+  const opening = !!site.earth;   // (only a place whose Earth has been painted has this opening; the others begin with the place itself)
+  const [intro, setIntro] = useState(opening && !reduceMotion() && !/\/(from-globe|from-globe3d|3d)$/.test(location.hash));   // from either globe, the globe has already zoomed in
   const endIntro = useCallback(() => { setIntro(false); if (!reduceMotion()) world.current?.overview(); }, []);
   const bar = useRef<HTMLElement>(null), [barH, setBarH] = useState(96);
   useEffect(() => { const el = bar.current; if (!el) return; const f = () => setBarH(el.offsetHeight); f(); const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect(); }, []);
@@ -88,7 +89,7 @@ export function SiteView({ site, onBack }: { site: Site; onBack: () => void }) {
       <button onClick={() => setPanel(v => !v)}>{panel ? 'Close' : 'About this place'}</button>
       </>}
     </div>
-    <WhereOnEarth site={site} onOpen={() => { setPanel(false); setIntro(true); }} />
+    {opening && <WhereOnEarth site={site} onOpen={() => { setPanel(false); setIntro(true); }} />}
     {intro && <EarthIntro site={site} onDone={endIntro} />}
     {mode === '3d' && <p className="note">A reconstruction from the site’s papers: the river, the plants and the light follow what they describe; the exact shape of the ground is illustrative. Every animal is drawn to scale.</p>}
 

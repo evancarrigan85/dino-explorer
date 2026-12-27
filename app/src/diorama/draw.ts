@@ -15,7 +15,8 @@
 import { loadPacks, onPacks, packsIn } from '../textures/packs';
 import { filled } from './leaves';
 import { paintSide, seenSide } from './side';
-import { carcass, drawnAs } from '../creatures';
+import { drawnAs } from '../creatures';
+import { carcass } from '../creatures/carcass';
 import { pose, hash, type Lay, type Walk, type Pose } from './scene';
 import { SAND, palOf, vn, ground, standing, snagOf, boulder, ORDER, type Pal, nest, burrow, dome, leafy, SUN, uneven, lightAt, depth, HIPS } from './lands';
 import { canPaint } from '../creatures/body/paint';
@@ -30,7 +31,7 @@ import { figure, shadow, spot, planOf, cutOf, posed, hurry, boxOf, stands, UP, A
 // end on; the plan stays a plan (one scale, square), and the page's arrow shows where north is.
 export interface View { w: number; h: number; dpr: number; ppm: number; cx: number; cy: number; rot: number; /** as fine as this screen can be, where a moving picture is painted a little softer than that */ fine?: number }
 // (`under`: where a moving picture lays its land, on a canvas of its own below this one, and the light over both; a still picture has everything on the one canvas)
-export interface Opts { picked: string | null; names: boolean; all?: boolean; under?: { land: HTMLElement; light: HTMLElement; over: HTMLElement } }
+export interface Opts { picked: string | null; names: boolean; all?: boolean; under?: { land: HTMLElement; light: HTMLElement; over: HTMLElement }; /** solid land by itself, for a check: everything stands and parts as it does when the animals are there, and they are left out */ bare?: boolean }
 export const FPS = 30;   // how often a moving picture is drawn again
 export { UP };
 
@@ -164,8 +165,10 @@ interface Pic { n: number; cv: HTMLCanvasElement; ppm: number; dpr: number; x: n
 const PICS = new Map<string, Pic>(); let picsOf: Lay | null = null, picPx = 0, picLeft = 0, picPpm = 0, picAt = 0, rested = true, picLack = false, frameNo = 0, picNo = 0, picRush = true, picBorn = 0, picFor: Lay | null = null, landed: Lay | null = null; onPacks(() => { picsOf = null; });
 const MOST = 1.6e6, ALLOW = 26e6;   // (no one picture larger than this many pixels, nor all of them together: a phone closes a page that keeps too much)
 const lose = (k: string) => { const q = PICS.get(k); if (q) { picPx -= q.cv.width * q.cv.height; q.cv.width = 0; PICS.delete(k); } };
+/** land with thickness has a painter of its own (solid.ts): a piece that comes only with a scene that has such land (live.ts asks for it, and waits). Without it the land is drawn flat */
+let thick: typeof import('./solid') | null = null; export const thickLand = () => import('./solid').then(m => thick = m), solidRan = () => ({ ...(thick?.solidRan ?? { on: false, sheets: 0, hidden: 0 }) });
 /** let go of every kept picture */
-export const picsGone = () => { for (const k of [...PICS.keys()]) lose(k); picsOf = picFor = null; if (flat) { flat.cv.width = 0; flat = null; } hazeGone(); airGone(); shown = ''; last = null; };
+export const picsGone = () => { thick?.solidGone(); for (const k of [...PICS.keys()]) lose(k); picsOf = picFor = null; if (flat) { flat.cv.width = 0; flat = null; } hazeGone(); airGone(); shown = ''; last = null; };
 function picsFor(L: Lay, v: View) { const now = performance.now(); frameNo++; if (picsOf !== L) { for (const k of [...PICS.keys()]) lose(k); picsOf = L; picRush = picLack = true; if (picFor !== L) { picFor = L; picBorn = now; } picAt = -1e9; picPpm = v.ppm; } if (v.ppm !== picPpm) { picPpm = v.ppm; picAt = now; } rested = now - picAt > 220; if (!picLack) picRush = false; else if (picRush && !PICS.size && now - picBorn < 2500 && !packsIn() && document.documentElement.dataset.packs !== '0') { picLeft = 0; return; }   /* (their surfaces are a moment away, textures/packs.ts: they are waited for, or every tree would be made twice) */
   picLeft = picRush ? 40 : 5; picLack = false; }   // (until everything has been there once, more of each frame goes to it)
 /** `key`'s picture at (bx, by): `l`, `up`, `r`, `down` how far it reaches from there, `make` draws it there on a page of its own (without it, only what is kept already is shown). False while it is still to be made */
@@ -224,6 +227,7 @@ export function still(c: CanvasRenderingContext2D, L: Lay, P: (p: number[]) => n
 
 export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: number, o: Opts): boolean {
   if (L.scene.side) { groundRan.lit = true; if (!o.all) { const now = performance.now(); beat(now); if (picFor !== L) { picFor = L; picBorn = now; } if (now - picBorn < 6000 && !packsIn() && document.documentElement.dataset.packs !== '0') { void loadPacks(); return false; }   /* (the surfaces of rock, sand and skin are a moment away: they are waited for, or the whole back of it would be painted twice) */ } return paintSide(cv, L, W, v, t, o, pose); }
+  if (L.solid && thick) { const done = thick.paintSolid(cv, L, W, v, t, o); if (done !== null) { groundRan.lit = true; return done; } }   // (land with thickness: solid.ts)
   const c = cv.getContext('2d')!; c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.globalAlpha = 1; const live = !o.all && o.under;
   if (tilesOf !== L) { tiles.clear(); tilesOf = L; }
   const PAL = palOf(L); { const m = Math.hypot(L.sun[0], L.sun[1]) || 1, a = Math.cos(v.rot), b = Math.sin(v.rot); SUN[0] = -(L.sun[0] * a + L.sun[1] * b) / m; SUN[1] = -(L.sun[0] * b - L.sun[1] * a) / m; }
@@ -314,4 +318,4 @@ export function paint(cv: HTMLCanvasElement, L: Lay, W: Walk[], v: View, t: numb
 }
 
 // Where an animal is seen on the screen and how near a tap must be: the page asks this for taps and the checks for their aim.
-export function seen(v: View, w: Walk, p: Pose, side = false): [number, number, number] { if (side) return seenSide(v, w, p); const [sx, sy] = toScreen(v, p.x, p.y); const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, stands(planOf(c)) && boxOf(w.c.name) || cutOf(c)); }
+export function seen(v: View, w: Walk, p: Pose, side = false): [number, number, number] { if (side) return seenSide(v, w, p); const [sx, y0] = toScreen(v, p.x, p.y), sy = w.land && w.c.zone !== 'air' ? y0 - UP * Math.max(0, w.land.z(p.x, p.y)) * v.ppm : y0; const c = w.c as { sil?: string | null; plan?: string; zone: string }; return spot(planOf(c), w.c.len_m, v.ppm, sx, sy, p.alt, stands(planOf(c)) && boxOf(w.c.name) || cutOf(c)); }

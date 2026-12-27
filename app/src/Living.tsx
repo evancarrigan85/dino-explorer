@@ -13,11 +13,11 @@ import { Speed } from './Speed';
 import { Badge } from './Evidence';
 import { Creature } from './creatures/Lazy';
 import { familyHref, familyOf } from './kin';
-import { behind, Unmoved, useBehind } from './pieces';
+import { behind, Unmoved, useBehind, whole } from './pieces';
 import { BASIS_WORDS, sizeText } from './size';
 import type { CastMember } from './types';
 
-const LIVE = behind(() => import('./engine/live')); void LIVE.want().catch(() => { /* (the place says so) */ });
+const LIVE = behind(() => import('./engine/live').then(whole)); void LIVE.want().catch(() => { /* (the place says so) */ });
 export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLSpanElement>(null), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef(pick), [sure, setSure] = useState(false), [words, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false), [now, setNow] = useState(''), [loud, setLoud] = useState(false), voice = useRef<Voice | null>(null), [can, setCan] = useState<Can>({ voice: '', offers: [] }), act = useRef<(k: Offer | null) => void>(() => {}), goTo = useRef<(name: string) => void>(() => {}), [book, setBook] = useState(false), [more, setMore] = useState(false), [lives, setLives] = useState<Lives[]>([]), [notes, setNotes] = useState(() => count(scene.id)), [fresh, setFresh] = useState('');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, next = useRef<() => void>(() => {}), letGo = useRef<() => void>(() => {}), redraw = useRef<() => void>(() => {}); rateRef.current = rate; pickRef.current = pick;

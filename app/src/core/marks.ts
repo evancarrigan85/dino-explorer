@@ -1,0 +1,9 @@
+// The ring round the chosen animal, and the names when they are asked for: words and one line laid over the canvas by the page itself, slid and never redrawn, so that the picture has nothing in it that is not in the scene.
+const ACCENT = '#f2542d';   // (diorama/figures.ts: the one bright colour, only ever on an animal)
+export interface Mark { x: number; y: number; r: number; ring: boolean; name: string | null }
+export class Marks { private had: { box: HTMLElement; ring: HTMLElement; name: HTMLElement; said: string; r: number }[] = [];
+  constructor(private host: HTMLElement) {}
+  set(L: Mark[]) { L.forEach((m, i) => { let q = this.had[i]; if (!q) { const box = document.createElement('div'), ring = document.createElement('i'), name = document.createElement('span'); box.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;will-change:transform'; ring.style.cssText = `position:absolute;box-sizing:border-box;border:2px solid ${ACCENT};border-radius:50%`; name.style.cssText = 'position:absolute;top:-0.7em;white-space:nowrap;font:italic 13px Georgia,"Times New Roman",serif;color:#2a2622;text-shadow:0 0 2px #f4ead6,0 0 2px #f4ead6,0 0 3px #f4ead6'; box.append(ring, name); this.host.append(box); this.had.push(q = { box, ring, name, said: '', r: -1 }); }
+      q.box.style.display = ''; q.box.style.transform = `translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`; const said = m.name || ''; if (q.said !== said) q.name.textContent = q.said = said; if (Math.abs(q.r - m.r) > 0.5) { q.r = m.r; const w = m.r + 7, h = Math.max(14, m.r * 0.62 + 7); q.ring.style.cssText += `;left:${-w}px;top:${-h}px;width:${2 * w}px;height:${2 * h}px`; q.name.style.left = m.r + 8 + 'px'; } q.ring.style.display = m.ring ? '' : 'none'; });
+    for (let i = L.length; i < this.had.length; i++) this.had[i].box.style.display = 'none'; }
+  close() { for (const q of this.had) q.box.remove(); this.had = []; } }

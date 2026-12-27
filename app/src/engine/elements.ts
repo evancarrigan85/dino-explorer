@@ -5,7 +5,9 @@
 // A land has a loop, as an animal has: its elements take turns to lead, a minute or so each, and the rest are quiet. All of it is worked out from the clock and from a list of what has touched it: the same moment is always the same.
 //   const E = elements('flood', seed);   E.wind(x, z, t)   E.put('step', x, z, at, hip)   E.heard(from, to) → thunder, as events for the minds;   for the graphics card: ELEMENTS_GLSL, with E.gusts(t, x, z) and E.rings(t)
 import type { Elements, Event, Sec } from './types';
-import { hash } from './mind';
+import { hash } from './hash';
+import { HIGH, SPEED, SPREAD, TRAIL } from './gusts';
+export { ELEMENTS_GLSL, SPEED } from './gusts';
 
 const TAU = Math.PI * 2, cl = (x: number, a = 0, b = 1) => x < a ? a : x > b ? b : x, sm = (a: number, b: number, x: number) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 export type Element = 'wind' | 'water' | 'earth' | 'fire'; export type Fire = NonNullable<ReturnType<Elements['fire']>>;
@@ -36,16 +38,10 @@ export const LANDS: Record<string, Partial<Land>> = {
 /** something that touched the land: a foot come down, a drop, a finger. `big`: how wide it is (metres); `heavy`: 0, or up to 1 for a giant; `wet`: it fell on water. (And a finger on the sky, touch.ts, is answered by a breath of wind) */
 export interface Mark { what: 'step' | 'drop' | 'finger' | 'breath'; x: number; z: number; at: Sec; big: number; heavy: number; wet: boolean }
 // (metres a second a gust crosses the land; seconds from one to the next, more or less; how far behind its front it dies down, metres. How long a ring lives, how fast it spreads, how high it stands; how long a breath of wind lasts)
-export const SPEED = 7; const GAP = 11, TRAIL = 28, RING = 7, SPREAD = 0.55, HIGH = 0.03, KEEP = 240, SIGH = 10;
+const GAP = 11, RING = 7, KEEP = 240, SIGH = 10;   // (and in gusts.ts, for the graphics card has them too: SPEED, TRAIL, SPREAD, HIGH)
 /** The shape of a gust, as something lying on the land: `b` metres behind its front, `s` metres across the wind, `p` its own number. It comes on sharply, dies down and leaves a lull; its front is ragged, and it is stronger in some places than in others */
 const shape = (b: number, s: number, p: number) => { const q = b + 3 * Math.sin(s / 7 + p * 1.7) + 5 * Math.sin(s / 19 + p); return q < -1 || q > 120 ? 0 : sm(-1, 5, q) * Math.exp(-Math.max(0, q - 5) / TRAIL) * (1 - sm(80, 120, q)) * (0.62 + 0.38 * Math.sin(s / 31 + p * 2.3)) * (1 + 0.14 * Math.sin(q * 0.75 + s / 5) + 0.1 * Math.sin(q * 1.9 + p)); };
 const lull = (b: number) => sm(22, 46, b) * (1 - sm(64, 96, b));
-/** the same for the graphics card: `windAt(place)` gives which way it blows and how hard, `ringsAt(place)` how high the rings stand there. Set gW and gG from E.gusts, gR from E.rings */
-export const ELEMENTS_GLSL = `uniform vec4 gW, gG[4], gR[6];
-float gShape(float b,float s,float p){ float q=b+3.*sin(s/7.+p*1.7)+5.*sin(s/19.+p); if(q<-1.||q>120.) return 0.; return smoothstep(-1.,5.,q)*exp(-max(0.,q-5.)/${TRAIL}.)*(1.-smoothstep(80.,120.,q))*(.62+.38*sin(s/31.+p*2.3))*(1.+.14*sin(q*.75+s/5.)+.1*sin(q*1.9+p)); }
-vec3 windAt(vec2 p){ float a=dot(p,gW.xy),s=dot(p,vec2(-gW.y,gW.x)),l=0.,u=gW.w-a/${SPEED}.; vec2 v=vec2(0.); for(int i=0;i<4;i++){ vec4 g=gG[i]; float b=g.x-a,k=cos(g.w),n=sin(g.w); v+=g.y*gShape(b,s,g.z)*vec2(gW.x*k-gW.y*n,gW.y*k+gW.x*n); l=max(l,min(1.,4.*g.y)*smoothstep(22.,46.,b)*(1.-smoothstep(64.,96.,b))); }
-  v+=gW.xy*gW.z*(1.+.4*sin(u*.37+1.3)+.25*sin(u*.83))*(1.-.6*l); float g=length(v); return vec3(v/max(g,1e-4),min(g,1.5)); }
-float ringsAt(vec2 p){ float y=0.; for(int i=0;i<6;i++){ vec4 r=gR[i]; if(r.w<=0.) continue; float q=distance(p,r.xy)-r.z, w=.12+.14*r.z; y+=${HIGH}*r.w*exp(-q*q/(w*w))*cos(6.2832*q/(.2+.12*r.z)); } return y; }`;
 /** a ring: a small packet of waves that spreads and dies away. `d`: metres from its middle; `R`: how wide it has grown; `w`: how strong it still is */
 const ring = (d: number, R: number, w: number) => { const q = d - R, wide = 0.12 + 0.14 * R; return Math.abs(q) > 3 * wide ? 0 : HIGH * w * Math.exp(-q * q / (wide * wide)) * Math.cos(TAU * q / (0.2 + 0.12 * R)); };
 /** how strong it is `a` seconds after something `big` metres wide touched the water: 1 for the foot of a child */

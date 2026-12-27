@@ -55,6 +55,20 @@ their relationship and how they live together in the world and how the world mov
 - **A real model underneath.** A “really functioning model with real plates and layers … and materials”. [Evan, Dec]
 - **The animals, together, in a world that moves.** The 21 Dec words above. Not built yet.
 
+## The look (Evan, 24 Dec 2026: “Hand drawn but distinctive. Like shadow of colossus”)
+
+It stands with what he said before: “Not hyper realistic but rich and intentional” (23 Dec); “inspired by ico, las guardian”, “misty dense jungle, saturated with color and moisture”, “or dry, gritty red, muted”, “Death Stranding level landscape character” (23 Dec); a climber on a painted cliff, tiny on huge land (24 Dec). We take principles from the games he names, never a figure, creature, building, scene, texture or tune of theirs.
+
+- **The hand shows.** Surfaces are laid down in visible strokes that follow the form: along a flank, down a cliff, with the lie of fur. Nothing is smooth like plastic or noisy like a photograph. An edge is a drawn edge: a dark, warm line that swells and thins and is lost in the light, on the figures and the near things only. The strokes belong to the surface and move with it; they never swim over it or flicker.
+- **Few shapes, sure ones.** Every animal, child, tree and rock is known by its outline alone, filled in black, at the size of a thumbnail. One thing about each is pushed a little (within what the evidence allows for an animal): the mop of hair, the heavy head, the leaning tree.
+- **Small people, great animals, wide land.** The size is felt: the camera low, the animal going out of the picture, the child a few strokes of bright colour beside it. Room is left empty on purpose.
+- **Light does the telling.** Pale, blown-out sky and low sun; dust, mist and rain that carry it; one hard line between sun and shade; the far land washed almost to the colour of the air. Deep shade keeps its colour.
+- **Few colours, one that sings.** Each place has a narrow, weathered palette of its own (its country decides which: wet green, gritty red, ash, ice), and one clear colour kept for what matters: the child's shirt, a crest, an eye.
+- **Weight and wind.** Big things start slowly, land heavily, and the ground answers. Hair, coats, fur, ferns and grass take the wind together. The quiet between is part of it.
+- **Tender, never grim.** It is a comfy place for a child of five. No menace for its own sake, no fight with the great ones: one walks up, and they meet.
+
+Quick tests: does it still read in black outline? Could it be a frame of someone else's game (then change it)? Is it a drawing, up close and from afar? Does one thing hold the eye?
+
 ## Dos and don'ts
 
 | Do | Don't | Source |

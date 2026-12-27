@@ -1,0 +1,314 @@
+{
+ "id": "synapsids",
+ "name": "Our side of the family",
+ "short": "synapsid",
+ "line": "Sail-backs, sabre teeth and tusks, then something small and probably furry. They are called synapsids. None is a dinosaur, and you are a synapsid too.",
+ "land": "flood",
+ "kin": "This is a bush, not a queue. Most of these are cousins of ours, not grandparents.",
+ "members": [
+  {
+   "id": "dimetrodon",
+   "name": "Dimetrodon",
+   "say": "It is not a dinosaur. It is closer to you than to any of them.",
+   "how": [
+    {
+     "says": "There is one opening in its skull behind each eye. That is the mark of our side of the family.",
+     "status": "documented",
+     "refs": [
+      "angielczyk2009"
+     ]
+    },
+    {
+     "says": "The big later kinds had teeth with saw edges, like steak knives.",
+     "status": "documented",
+     "refs": [
+      "brink2014"
+     ]
+    },
+    {
+     "says": "It was probably scaly. Animals like it left prints of a scaly belly and tail where they lay down.",
+     "status": "inferred",
+     "refs": [
+      "marchetti2025"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "edaphosaurus",
+   "name": "Edaphosaurus",
+   "say": "A sail with little crossbars, on an animal that ate plants.",
+   "how": [
+    {
+     "says": "Its family holds some of the oldest plant-eaters with a backbone known on land.",
+     "status": "documented",
+     "refs": [
+      "modesto1990",
+      "modesto1992"
+     ]
+    },
+    {
+     "says": "Its sail and Dimetrodon’s came about separately. Two families ended up with sails.",
+     "status": "inferred",
+     "refs": [
+      "huttenlocker2011"
+     ]
+    },
+    {
+     "says": "The sail may have been for showing off. The bone does not fit well with a sail for warming up in the sun.",
+     "status": "inferred",
+     "refs": [
+      "huttenlocker2011"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "moschops",
+   "name": "Moschops",
+   "say": "A barrel of a plant-eater, with a very thick skull.",
+   "how": [
+    {
+     "says": "Thick bone closed in its brain on all sides. That fits an animal that butted heads.",
+     "status": "inferred",
+     "refs": [
+      "benoit2017mosch"
+     ]
+    },
+    {
+     "says": "The part of its ear used for balance suggests that it held its head tipped steeply down.",
+     "status": "inferred",
+     "refs": [
+      "benoit2017mosch"
+     ]
+    },
+    {
+     "says": "Its whole group was gone by about 260 million years ago, long before the Great Dying.",
+     "status": "documented",
+     "refs": [
+      "day2015"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "rubidgea",
+   "name": "Rubidgea",
+   "say": "Sabre teeth, long before there were any cats.",
+   "how": [
+    {
+     "says": "It belongs to the group with the largest sabre-toothed hunters of its kind known from Africa.",
+     "status": "documented",
+     "refs": [
+      "kammerer2016"
+     ]
+    },
+    {
+     "says": "Some of its relatives had saw-edged teeth built like a meat-eating dinosaur’s, millions of years earlier.",
+     "status": "documented",
+     "refs": [
+      "whitney2020zip"
+     ]
+    },
+    {
+     "says": "It probably had no whiskers. In early relatives like it, the nerves of the snout branched inside the bone, as in a lizard.",
+     "status": "inferred",
+     "refs": [
+      "benoit2016"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "diictodon",
+   "name": "Diictodon",
+   "say": "It dug burrows that went down in a spiral, like a corkscrew.",
+   "how": [
+    {
+     "says": "Its skeletons have been found inside the filled-in burrows.",
+     "status": "documented",
+     "refs": [
+      "smith1987",
+      "smith2021"
+     ]
+    },
+    {
+     "says": "A baby’s arm bone lay beside a grown-up at the bottom of one burrow. Some burrows may have been nurseries.",
+     "status": "inferred",
+     "refs": [
+      "smith2021"
+     ]
+    },
+    {
+     "says": "Some had tusks and some had none. The ones with tusks were probably the males.",
+     "status": "inferred",
+     "refs": [
+      "sullivan2003"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "lystrosaurus",
+   "name": "Lystrosaurus",
+   "say": "The survivor. It came through the worst dying the world has known.",
+   "how": [
+    {
+     "says": "It is one of the few four-legged animals known from both before and after the Great Dying.",
+     "status": "documented",
+     "refs": [
+      "botha2020"
+     ]
+    },
+    {
+     "says": "Two fossils seem to have kept their skin, dried by a drought. It was covered in small bumps.",
+     "status": "inferred",
+     "refs": [
+      "smith2022"
+     ]
+    },
+    {
+     "says": "One baby was curled up so tightly that it was probably still inside its egg. No shell was found.",
+     "status": "inferred",
+     "refs": [
+      "benoit2026"
+     ]
+    }
+   ],
+   "land": "dry"
+  },
+  {
+   "id": "placerias",
+   "name": "Placerias",
+   "say": "A beak, a heavy body and bony points like tusks, in a world where dinosaurs were still new.",
+   "how": [
+    {
+     "says": "The bones of at least 41 of them came out of one quarry in Arizona.",
+     "status": "documented",
+     "refs": [
+      "pinto2024"
+     ]
+    },
+    {
+     "says": "The bony points hung from its upper jaw. Some had long ones and some short, so perhaps they were males and females.",
+     "status": "inferred",
+     "refs": [
+      "pinto2024"
+     ]
+    },
+    {
+     "says": "Its cousin Lisowicia, from Poland, grew about as big as an elephant.",
+     "status": "inferred",
+     "refs": [
+      "sulej2019"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "cynognathus",
+   "name": "Cynognathus",
+   "say": "Its name means “dog jaw”. It was a strong, low hunter with a long head.",
+   "how": [
+    {
+     "says": "It has been found in Africa and in Antarctica. The two were joined then.",
+     "status": "documented",
+     "refs": [
+      "wynd2017",
+      "hammer1990"
+     ]
+    },
+    {
+     "says": "Its bones show that it grew fast all year round.",
+     "status": "inferred",
+     "refs": [
+      "botha2000"
+     ]
+    },
+    {
+     "says": "It probably could not twitch whiskers. The nerves of its snout still branched inside the bone, not out in the skin as a cat’s do.",
+     "status": "inferred",
+     "refs": [
+      "benoit2026cyn",
+      "benoit2019max"
+     ]
+    }
+   ],
+   "land": "dry"
+  },
+  {
+   "id": "early-mammal-morganucodon",
+   "name": "Morganucodon",
+   "say": "As small as a mouse, and probably furry, in a world of dinosaurs.",
+   "how": [
+    {
+     "says": "The parts of its brain for smell and touch had grown. That suggests that it had fur to feel with.",
+     "status": "inferred",
+     "refs": [
+      "rowe2011"
+     ]
+    },
+    {
+     "says": "It had two jaw joints on each side, the old kind and the kind we have.",
+     "status": "documented",
+     "refs": [
+      "mao2024"
+     ]
+    },
+    {
+     "says": "Fine rings in its teeth show that some lived for up to about 14 years.",
+     "status": "inferred",
+     "refs": [
+      "newham2020"
+     ]
+    },
+    {
+     "says": "Nobody has found its fur. Some of the oldest sure fur is on Castorocauda, a swimming relative from 30 to 40 million years later.",
+     "status": "documented",
+     "refs": [
+      "ji2006"
+     ]
+    }
+   ],
+   "land": "flood"
+  },
+  {
+   "id": "sapiens",
+   "name": "You",
+   "say": "The newest one here. You still carry the old family inside you.",
+   "also": [
+    "Teenagers"
+   ],
+   "how": [
+    {
+     "says": "Two tiny bones in each of your ears were once part of the jaw joint of animals like these.",
+     "status": "documented",
+     "refs": [
+      "anthwal2013"
+     ]
+    },
+    {
+     "says": "Most other mammals have whiskers. People lost theirs, and a missing piece of DNA may be part of the reason.",
+     "status": "inferred",
+     "refs": [
+      "mclean2011"
+     ]
+    },
+    {
+     "says": "You still have your fur. On the same patch of skin, people have about as many hairs as a chimpanzee. Most of ours are just very fine.",
+     "status": "documented",
+     "refs": [
+      "kamberov2018"
+     ]
+    }
+   ],
+   "land": "savanna"
+  }
+ ]
+}

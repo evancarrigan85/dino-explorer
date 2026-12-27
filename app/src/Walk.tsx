@@ -10,10 +10,10 @@ import { Speed } from './Speed';
 import { Badge } from './Evidence';
 import { Creature } from './creatures/Lazy';
 import { familyHref, familyOf } from './kin';
-import { behind, Unmoved, useBehind } from './pieces';
+import { behind, Unmoved, useBehind, whole } from './pieces';
 import { BASIS_WORDS, sizeText } from './size';
 import type { CastMember } from './types';
-const LIVE = behind(() => import('./walk/live')); void LIVE.want().catch(() => { /* (the walk says so) */ });
+const LIVE = behind(() => import('./walk/live').then(whole)); void LIVE.want().catch(() => { /* (the walk says so) */ });
 export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null), veil = useRef<HTMLDivElement>(null), tag = useRef<HTMLSpanElement>(null), [view, setView] = useState<View>('follow'), viewRef = useRef<View>(view), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef<Cast | string | null>(null), [sure, setSure] = useState(false), [say, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, jump = useRef<(t: number) => void>(() => {}); viewRef.current = view; rateRef.current = rate; pickRef.current = pick;

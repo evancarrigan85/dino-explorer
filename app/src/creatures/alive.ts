@@ -8,15 +8,17 @@ import { country } from './backdrop';
 import { loadPacks, packsIn } from '../textures/packs';
 import { askFor, extent, hash, join, led, moverFor, nest, solidOf, type One } from './crowd';
 import { run, wake } from '../engine/pace';
-import { ripe } from './body/paint';
+import { expectKin, isKin, ripe } from './body/paint';
+export { sculptor } from './body/paint';
 import { pauseAt } from './gait';
 import { layKept, SMALL } from './kept';
+export { headOf } from './heads';
 
 /** how long one that rests is awake when it is touched, and what wakes it */
 const LIVELY = 6400, WAKES = ['pointerenter', 'pointerdown', 'focusin'] as const;
 export interface How { id: string; bust: boolean; ppm?: number; fps: number; scene?: string; speed?: number; rest?: boolean }
 /** make the creature on this canvas live; what comes back stops it. `pic`: the kept picture of it that already lies there */
-export function enliven(c: HTMLCanvasElement, s: Sheet, { id, bust, ppm, fps, scene, speed, rest }: How, pic: HTMLImageElement | null = null) {
+export function enliven(c: HTMLCanvasElement, s: Sheet, { id, bust, ppm, fps, scene, speed, rest }: How, pic: HTMLImageElement | null = null) { if (isKin(s)) expectKin();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = c.getContext('2d')!, body = solidOf(s), seed = hash(s.id.length, s.id.charCodeAt(0), s.id.charCodeAt(s.id.length - 1)) * 40, own = !!rest && !!body && !still, m = body ? moverFor(body, seed) : null; let off = false, last = -1, goal = 0, seen = true, w = 0, h = 0, dpr = 1, back: ReturnType<typeof country> | null = null, t0 = -1, tried = -1, done = false, fit: { l: number; r: number; up: number; low: number } | null = null;
     // (one at rest has a clock of its own, that goes only while it is awake)
     let kept = rest ? pic : null, up = -1, on = 0, T = seed, got = 0, waits = -1; const lively = (now: number) => up >= 0 && now - up < LIVELY, touch = () => { if (!own) return; const n = performance.now(); if (lively(n)) return; up = n; on++; wake(); };
