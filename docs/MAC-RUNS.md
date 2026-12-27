@@ -34,7 +34,9 @@ Live's eighth, `steady`, passed here.
   and was right by 20 and 49 ms after the first read; from then on it stayed right. The third was right from its first read, 33 ms in.
 - At t = 2 too: in two of the three first runs the canvas had the girl and not yet the boy, while the screenshot after it had both.
 
-**The rest** (classic suite, bench, eyeroll, `together.mjs`, geography, `assemble.mjs`): running, to follow here.
+**The rest:** classic suite 436 passed, 0 failed. Bench passes, every score the same as 86a5f53. Eyeroll 0 hits; `together.mjs`, after `export-content`, all rules hold.
+Geography as live: only `factsAgree` 0.9333 against 1, the Isotelus sea. (It was stopped once, for the pictures above, and run again whole.)
+`node tools/source/assemble.mjs dino-explorer.html`: git sees no change afterwards.
 
 ## 26 December 2026, step 2: the kids and the game together (`8330343`), first part
 
