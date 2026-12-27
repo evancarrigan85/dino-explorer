@@ -20,7 +20,7 @@ export const land: Country = { ...F, packs: { soil: 'litter', green: 'green' }, 
     { kind: 'palm', per: 0.35, from: 20, to: -70, h: [2.5, 6], col: '#6d9440', alt: '#4c7a3c', bunch: 0.5 },
     { kind: 'bush', per: 2.6, from: 44, to: -70, h: [0.5, 1.15], col: '#5d7a3a', alt: '#8a8a40', bunch: 0.75 },
     { kind: 'fern', per: 270, from: 58, to: -44, h: [0.16, 1.15], col: '#5f8a42', alt: '#8a9446', bunch: 0.93 },
-    { kind: 'horsetail', per: 70, from: 10, to: -52, h: [0.5, 1.5], col: '#6c9550', bunch: 0.55, bank: 1 }],
+    { kind: 'horsetail', per: 70, from: -5, to: -52, h: [0.5, 1.5], col: '#6c9550', bunch: 0.55, bank: 1 }],
   air: { ...F.air, sky: ['#24405a', '#f6c98a'], fog: '#a08a70', glow: '#ffc878', sun: sun(1.78, 0.36), light: [2.7, 2.0, 1.28], shade: [0.30, 0.40, 0.56], thick: 0.012, low: 0.12, far: 0.0016, wet: 0.7, dust: 0.35, sat: 1, deep: 1.4, bloom: 0.8, oil: 0.75 } };
 /** a giant of the forest, down for years, a unit long: its root plate stands up like a wall with the earth still in it, its broken arms point at the sky, and ferns and small trees grow along its back */
 grow('fallen', (M, k, far) => { const R = (i: number, j = 0) => rnd(i + 1, k + 3, j + 5), n = far ? 8 : 22, m = far ? 8 : 26, y = (f: number) => 0.050 + 0.016 * Math.sin(f * 2.6), w = (f: number) => 0.044 * (1 - 0.45 * f) * (1 + 0.8 * Math.exp(-f * 26));
