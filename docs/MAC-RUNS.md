@@ -1,5 +1,44 @@
 # Runs on Evan's Mac mini (M4)
 
+## 26 December 2026, step 3: the kids alone (`3fd5e77`) against live (afe0c31)
+
+The one meant to go live first: the redrawn children and dogs on the family pages, no game. Live's source is the same as b972a93 outside the built `atlas/`, so its
+figures are the runs of 25 December below. On the graphics chip, alone, one at a time. No code, check, limit or baseline was changed.
+
+**Whole app check:** 1,326 passed, 11 failed (31 min). Live: 1,188 passed, 8 failed. **New: two blocks.** Every failing block was run once more alone, and each failed again
+with the same lines, but for small differences in the figures.
+
+| Block | Run again alone | In short |
+|---|---|---|
+| `friend` (its line on the child's clothes was rewritten here; live passes the old one) | **fails again** | walking (t 2.2 s) the striped shirt and the shorts are found; at the meeting (t 11.1 s) no shirt or shorts are found where the check looks, and a little blue where the legs should be. 8330343 fails the same line; 86a5f53 passed the block |
+| `solid` (new check) | **fails again**, the same figures as 86a5f53 | animals in front of a trunk or log do not hide enough of it. Only the land asked for with `?solid=1`. 8330343 passes it |
+
+The exact lines, first run:
+
+```
+FAIL the child is painted whole, in a striped shirt and blue shorts, walking and meeting [{"all":{"red":0.035,"blue":0.016},"shirt":{"red":0.079,"blue":0},"shorts":{"red":0.045,"blue":0.089},"legs":{"red":0,"blue":0},"x":0.573,"top":0.523,"foot":0.864,"t":2.27},{"all":{"red":0,"blue":0.005},"shirt":{"red":0,"blue":0},"shorts":{"red":0,"blue":0},"legs":{"red":0,"blue":0.023},"x":0.723,"top":0.243,"foot":0.853,"t":11.11},{"all":{"red":0,"blue":0},"shirt":{"red":0,"blue":0},"shorts":{"red":0,"blue":0},"legs":{"red":0,"blue":0},"x":0.573,"top":0.523,"foot":0.864}]
+FAIL and one that goes in front of it hides it [[0.33,"Tyrannosaurus rex in front of a trunk at 70 s"],[0.5,"Tyrannosaurus rex in front of a log at 313 s"],[0.78,"Thescelosaurus in front of a trunk at 361 s"]]
+```
+
+**Failures live has too (9 lines):**
+- `tiles`, three lines: the same animals and scenes as live, so the freshly painted family pictures are none of them old. Still old, as on live: Guanlong, Suchomimus, Irritator and Hell Creek's standing picture.
+- `globe`, the 2,000 Ma card. `place`, the Morrison's paragraph. `family`, flat drawings left on the family pages. `smooth-scenes`, canvas calls per frame.
+- `place`, Kansas 85 Ma called “grassland”, and the eyeroll line that catches it. Not among live's eight, but live failed both three times of three with `--only place`. They come and go.
+
+Live's eighth, `steady`, passed here.
+
+**The rest** (classic suite, bench, eyeroll, `together.mjs`, geography, `assemble.mjs`): running, to follow here.
+
+## 26 December 2026, step 2: the kids and the game together (`8330343`), first part
+
+Put aside for step 3; the failed blocks have not been run again yet and the game's speed is not measured.
+
+**Whole app check:** 1,383 passed, 15 failed (37 min). Eight lines more than step 3's list of what live has, so far seen once: `friend`, `family` (“Cannot read properties of null (reading 'carve')”),
+`walkers-kept` (something broken kept on the device), three of `feet` (360 x 740: the buttons under the picture, for T. rex, Titanoboa and Microraptor) and two of `visit` (the mark over your head; the bow).
+`solid` and Kansas passed. `tiles` also calls the kept pictures of the T. rex family and *Sahelanthropus*, White Sands and one of its animals old, which was expected.
+
+Classic suite 436 passed, 0 failed. Bench, eyeroll and `together.mjs` pass. Geography as live: only `factsAgree` 0.9333 against 1.
+
 ## 26 December 2026, step 1: the joined kids and dogs (`claude/studio-5-6`, 86a5f53) against live (afe0c31)
 
 Live's source is the same as b972a93, outside the built `atlas/`, so its app check and geography are the runs of 25 December below. All on the graphics chip
