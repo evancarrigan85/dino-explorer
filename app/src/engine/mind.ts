@@ -59,7 +59,7 @@ const LIFE: Record<Doing, (u: number, q: number, D: number) => void> = {
   walk(u, q) { hold('ear', 0.15); swell('turn', lap(u, 6.3), 2.7, 4.4, 0.45 * sideOf(q + Math.floor(u / 6.3))); },
   patrol(u, q) { const v = lap(u, 5.4); A[ALERT] += 0.3; hold('raise', 0.12); hold('ear', 0.35); swell('turn', v, 1.8, 3.5, 0.65 * sideOf(q + Math.floor(u / 5.4))); swell('nod', v, 2, 3.4, -0.14); },
   // low and long, its head quite still, and only the end of its tail gives it away
-  stalk(u, q) { hold('crouch', 0.5 + 0.2 * hash(q, 6)); hold('reach', 0.45); hold('nod', 0.12); hold('ear', 0.85); hold('lid', 0.12); hold('flag', -0.25); roam('turn', u, 5.3, q, 0.14); swell('tail', lap(u, 3.7), 0.9 + 1.2 * hash(q, 7), 1.5 + 1.2 * hash(q, 7), 0.5 * sideOf(q)); },
+  stalk(u, q) { hold('crouch', 0.5 + 0.2 * hash(q, 6)); hold('reach', 0.6); hold('nod', 0.4); hold('ear', 0.85); hold('lid', 0.12); hold('flag', -0.25); roam('turn', u, 5.3, q, 0.14); swell('tail', lap(u, 3.7), 0.9 + 1.2 * hash(q, 7), 1.5 + 1.2 * hash(q, 7), 0.5 * sideOf(q)); },
   feed(u, q) { const v = lap(u, 5.2), s = sideOf(q + Math.floor(u / 5.2)); A[EAT] -= 0.95; dip(EAT, v, 2.6, 3.4, 0.5); swell('raise', v, 2.6, 3.4, 0.35); swell('turn', v, 2.7, 3.2, 0.3 * s); swell('gape', v, 2.4, 3, 0.25); },
   bask(u, q) { const v = lap(u, 12), s = 0.32 * sideOf(q); hold('lid', 0.55 + 0.4 * sm(3, 5, v) * (1 - sm(9, 10, v))); hold('puff', 0.3); hold('raise', 0.12); hold('turn', s); EYES = s; },
   // a bow with its tail in the air; its head on one side and then the other; round after its own tail; a pounce on nothing
