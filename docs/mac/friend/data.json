@@ -1,0 +1,537 @@
+{
+ "pictures": [
+  {
+   "picture": "run1-t02-0ms",
+   "check read": {
+    "shown": "2.13",
+    "kid": "0.574 0.523 0.864",
+    "worn": "0.576 0.690 0.752 0.822"
+   },
+   "after the screenshot": {
+    "shown": "2.16",
+    "kid": "0.574 0.523 0.864",
+    "worn": "0.576 0.690 0.752 0.822"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.065,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.014,
+     "blue": 0.056
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run1-t11-0000ms",
+   "check read": {
+    "shown": "11.12",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "11.15",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.095,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.063,
+     "blue": 0.135
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run1-t11-0100ms",
+   "check read": {
+    "shown": "11.22",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "11.25",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.095,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.063,
+     "blue": 0.135
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run1-t11-0300ms",
+   "check read": {
+    "shown": "11.42",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "11.49",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.103,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.07,
+     "blue": 0.14
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run1-t11-1000ms",
+   "check read": {
+    "shown": "12.12",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "12.20",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.133,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.087,
+     "blue": 0.152
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run2-t02-0ms",
+   "check read": {
+    "shown": "2.20",
+    "kid": "0.574 0.523 0.864",
+    "worn": "0.576 0.690 0.752 0.822"
+   },
+   "after the screenshot": {
+    "shown": "2.23",
+    "kid": "0.574 0.523 0.864",
+    "worn": "0.576 0.690 0.752 0.822"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.073,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.043,
+     "blue": 0.095
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run2-t11-0000ms",
+   "check read": {
+    "shown": "11.07",
+    "kid": "0.723 0.243 0.853",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "after the screenshot": {
+    "shown": "11.11",
+    "kid": "0.723 0.243 0.853",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.093,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.061,
+     "blue": 0.136
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run2-t11-0100ms",
+   "check read": {
+    "shown": "11.17",
+    "kid": "0.723 0.243 0.853",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "after the screenshot": {
+    "shown": "11.24",
+    "kid": "0.723 0.243 0.853",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.092,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.061,
+     "blue": 0.137
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run2-t11-0300ms",
+   "check read": {
+    "shown": "11.37",
+    "kid": "0.723 0.243 0.853",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "after the screenshot": {
+    "shown": "11.44",
+    "kid": "0.723 0.243 0.852",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.105,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.069,
+     "blue": 0.14
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run2-t11-1000ms",
+   "check read": {
+    "shown": "12.07",
+    "kid": "0.723 0.243 0.852",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "after the screenshot": {
+    "shown": "12.16",
+    "kid": "0.723 0.243 0.852",
+    "worn": "0.342 0.550 0.659 0.780"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.128,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.09,
+     "blue": 0.151
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run3-t02-0ms",
+   "check read": {
+    "shown": "2.11",
+    "kid": "0.574 0.523 0.865",
+    "worn": "0.575 0.690 0.752 0.822"
+   },
+   "after the screenshot": {
+    "shown": "2.16",
+    "kid": "0.574 0.523 0.864",
+    "worn": "0.576 0.690 0.752 0.822"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.06,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.019,
+     "blue": 0.059
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run3-t11-0000ms",
+   "check read": {
+    "shown": "11.11",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "11.17",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.094,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.062,
+     "blue": 0.136
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run3-t11-0100ms",
+   "check read": {
+    "shown": "11.21",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "11.21",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.094,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.062,
+     "blue": 0.136
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run3-t11-0300ms",
+   "check read": {
+    "shown": "11.41",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "11.47",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.103,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.07,
+     "blue": 0.138
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  },
+  {
+   "picture": "run3-t11-1000ms",
+   "check read": {
+    "shown": "12.11",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "after the screenshot": {
+    "shown": "12.19",
+    "kid": "0.723 0.244 0.853",
+    "worn": "0.343 0.551 0.660 0.781"
+   },
+   "shares": {
+    "shirt": {
+     "red": 0.132,
+     "blue": 0
+    },
+    "shorts": {
+     "red": 0.087,
+     "blue": 0.152
+    },
+    "legs": {
+     "red": 0,
+     "blue": 0
+    }
+   }
+  }
+ ],
+ "first reads at t = 11, frame by frame (three runs, after the check's own reads at t = 2)": [
+  [
+   {
+    "ms": 2,
+    "shown": "11.10",
+    "shirt": 0
+   },
+   {
+    "ms": 5,
+    "shown": "11.10",
+    "shirt": 0
+   },
+   {
+    "ms": 20,
+    "shown": "11.13",
+    "shirt": 0.093
+   },
+   {
+    "ms": 35,
+    "shown": "11.13",
+    "shirt": 0.092
+   },
+   {
+    "ms": 51,
+    "shown": "11.17",
+    "shirt": 0.092
+   },
+   {
+    "ms": 68,
+    "shown": "11.17",
+    "shirt": 0.092
+   },
+   {
+    "ms": 86,
+    "shown": "11.20",
+    "shirt": 0.092
+   },
+   {
+    "ms": 99,
+    "shown": "11.20",
+    "shirt": 0.092
+   }
+  ],
+  [
+   {
+    "ms": 2,
+    "shown": "11.10",
+    "shirt": 0
+   },
+   {
+    "ms": 15,
+    "shown": "11.13",
+    "shirt": 0
+   },
+   {
+    "ms": 49,
+    "shown": "11.16",
+    "shirt": 0.093
+   },
+   {
+    "ms": 64,
+    "shown": "11.16",
+    "shirt": 0.093
+   },
+   {
+    "ms": 81,
+    "shown": "11.20",
+    "shirt": 0.093
+   },
+   {
+    "ms": 98,
+    "shown": "11.20",
+    "shirt": 0.093
+   },
+   {
+    "ms": 116,
+    "shown": "11.23",
+    "shirt": 0.093
+   },
+   {
+    "ms": 131,
+    "shown": "11.23",
+    "shirt": 0.093
+   }
+  ],
+  [
+   {
+    "ms": 33,
+    "shown": "11.10",
+    "shirt": 0.092
+   },
+   {
+    "ms": 38,
+    "shown": "11.10",
+    "shirt": 0.092
+   },
+   {
+    "ms": 42,
+    "shown": "11.10",
+    "shirt": 0.092
+   },
+   {
+    "ms": 47,
+    "shown": "11.10",
+    "shirt": 0.092
+   },
+   {
+    "ms": 62,
+    "shown": "11.10",
+    "shirt": 0.092
+   },
+   {
+    "ms": 80,
+    "shown": "11.20",
+    "shirt": 0.092
+   },
+   {
+    "ms": 96,
+    "shown": "11.20",
+    "shirt": 0.092
+   },
+   {
+    "ms": 112,
+    "shown": "11.24",
+    "shirt": 0.092
+   }
+  ]
+ ]
+}

@@ -10,7 +10,7 @@ with the same lines, but for small differences in the figures.
 
 | Block | Run again alone | In short |
 |---|---|---|
-| `friend` (its line on the child's clothes was rewritten here; live passes the old one) | **fails again** | walking (t 2.2 s) the striped shirt and the shorts are found; at the meeting (t 11.1 s) no shirt or shorts are found where the check looks, and a little blue where the legs should be. 8330343 fails the same line; 86a5f53 passed the block |
+| `friend` (its line on the child's clothes was rewritten here; live passes the old one) | **fails again** | **the picture is right, the check reads it a frame or two too soon (below)**. Walking (t 2.2 s) the striped shirt and the shorts are found; at the meeting (t 11.1 s) no shirt or shorts are found where the check looks, and a little blue where the legs should be. 8330343 fails the same line; 86a5f53 passed the block |
 | `solid` (new check) | **fails again**, the same figures as 86a5f53 | animals in front of a trunk or log do not hide enough of it. Only the land asked for with `?solid=1`. 8330343 passes it |
 
 The exact lines, first run:
@@ -26,6 +26,13 @@ FAIL and one that goes in front of it hides it [[0.33,"Tyrannosaurus rex in fron
 - `place`, Kansas 85 Ma called “grassland”, and the eyeroll line that catches it. Not among live's eight, but live failed both three times of three with `--only place`. They come and go.
 
 Live's eighth, `steady`, passed here.
+
+**`friend`, looked at closely on the chip: the picture is right, the check reads it too soon.** Pictures and figures in `docs/mac/friend/` (`a-visitor` is the page's screenshot, `b-check` the canvas).
+- Is the girl in the red striped shirt in (a)? Yes, in all 12 screenshots at t = 11 (three runs; at once, 100, 300 and 1,000 ms), and in the three at t = 2.
+- Is (b) ever older than (a)? Yes. When the check's own reads are made first, in its own order, its first read at t = 11 found no shirt in 5 runs of 6. In a further three runs the canvas
+  itself was saved at that instant: in two, `dataset.shown` said 11.10 and the canvas still held the picture of t = 2 (`run1-` and `run2-t11-first-read-1`). It held it for one or two frames,
+  and was right by 20 and 49 ms after the first read; from then on it stayed right. The third was right from its first read, 33 ms in.
+- At t = 2 too: in two of the three first runs the canvas had the girl and not yet the boy, while the screenshot after it had both.
 
 **The rest** (classic suite, bench, eyeroll, `together.mjs`, geography, `assemble.mjs`): running, to follow here.
 
