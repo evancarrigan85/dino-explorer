@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#000"><script type=module>
+import { stage } from '/src/engine/stage.ts'; import { COUNTRIES, sun } from '/src/land/world.ts'; import { sculptor, wholly } from '/src/creatures/body/paint.ts'; import { SHEETS } from '/src/creatures/sheets.ts'; import * as ALL from '/src/creatures/index.ts';
+window.X={stage,COUNTRIES,sun,SHEETS,ALL,sculptor,wholly};
+window.paint=async(make,W,H)=>{ await sculptor(); const st=stage(); const S=make(X); for(let i=0;i<600;i++){ const q=st.draw({...S,now:true},W,H); if(q&&st.painted&&st.settled) return st.cv.toDataURL('image/png').length>9?st.cv.toDataURL('image/png'):null; if(st.broken) throw Error('broken'); await new Promise(r=>setTimeout(r,50)); } throw Error('never settled'); };
+window.ready1=true;
+</script>
