@@ -20,8 +20,8 @@ const pieces = (): Plugin => ({ name: 'pieces', apply: 'build', transformIndexHt
 const OWN = '?globe', ownThree = (): Plugin => ({ name: 'globe-three', apply: 'build', enforce: 'pre', async resolveId(id, from) { if (!from) return null; const mine = from.endsWith(OWN), start = /\/src\/(Globe3D\.tsx|globeControls\.ts|moment\/ball\.ts)$/.test(from) && /^three(\/|$)/.test(id); if (!mine && !start) return null; const r = await this.resolve(id, mine ? from.slice(0, -OWN.length) : from, { skipSelf: true }); return r && !r.external ? { ...r, id: r.id + OWN } : r; },
   load(id) { return id.endsWith(OWN) ? readFileSync(id.slice(0, -OWN.length), 'utf8') : null; } });
 
-// The painter's programs for the graphics chip are text, and text is sent as it is written, notes and all: 12 kB of them. They are for us, and stay here.
-const noNotes = (): Plugin => ({ name: 'no-notes', apply: 'build', enforce: 'pre', transform(code, id) { return /\/src\/creatures\/body\/paint\.ts$/.test(id) ? { code: code.replace(/(^|\s)\/\/ .*$/gm, '$1').replace(/\/\*(?!\s*@)[\s\S]*?\*\//g, ''), map: null } : null; } });
+// The painter's programs for the graphics chip are text, and text is sent as it is written, notes and all: 12 kB of them. They are for us, and stay here, and so do the spaces a line is set in by.
+const noNotes = (): Plugin => ({ name: 'no-notes', apply: 'build', enforce: 'pre', transform(code, id) { return /\/src\/creatures\/body\/paint\.ts$/.test(id) ? { code: code.replace(/(^|\s)\/\/ .*$/gm, '$1').replace(/\/\*(?!\s*@)[\s\S]*?\*\//g, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n'), map: null } : null; } });
 
 // base './': the built app works from any folder (a preview link, a sub-path of the live site)
 export default defineConfig({ base: './', plugins: [ownThree(), noNotes(), react(), pieces()], build: { target: 'es2022', chunkSizeWarningLimit: 1600,
