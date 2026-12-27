@@ -60,7 +60,7 @@ function Members({ F, who }: { F: Family; who?: string }) {
   const long = Math.max(...F.members.map(q => sheetOf(q.id)!.len)), ppm = Math.min(172 / long, 92 / Math.max(...F.members.map(q => room(sheetOf(q.id)!, 1).h))), me = readerCm(), w = useWalkers(), hero = useRef<HTMLElement>(null), at = useBehind(PAINTERS, () => () => {}, []), Hear = PAINTERS.here()?.HearThem /* (a dog's voice comes with the picture he barks in) */, others = KIN.filter(f => f.id !== F.id);
   return <main className="fam">
     <header className="fam-head"><button className="fam-back" onClick={back} aria-label="Back">‹</button><div><h1>{F.name}</h1><p>{F.line.replace(/\b([A-Z]\.) (?=[a-z])/g, '$1\u00a0') /* (T. rex is one name, and stays on one line) */}</p></div></header>
-    <div className="fam-over">{at === 'here' && <Door id={id} fam={'family/' + F.id} land={m.land || F.land} name={m.name} folk={F.tall} visit={m.visit} open={play} on={setPlay} />}</div>
+    <div className="fam-over">{at === 'here' && <Door id={id} fam={'family/' + F.id} land={m.land || F.land} name={m.name} folk={F.tall} visit={m.visit} open={play} on={setPlay} kin={F.members.filter(q => q.id !== id && q.visit?.finds.length)} to={pick} />}</div>
     <section className="fam-hero" ref={hero}><Hero key={id} id={id} cm={me.cm} scene={m.land || F.land} at={play ? '' : at} w={w} called={m.name} className="fam-big" />
       <button className="fam-step prev" onClick={() => step(-1)} aria-label="The one before">‹</button><button className="fam-step next" onClick={() => step(1)} aria-label="The next one">›</button></section>
     <div className="fam-strip"><Happening of={hero} />{at !== 'lost' && <WhosComing />}{at === 'here' && Hear && <Hear of={hero} scene={m.land || F.land} />}</div>

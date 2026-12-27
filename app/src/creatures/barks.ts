@@ -5,11 +5,12 @@ import type { DogId } from './walkers';
 export interface Bark { dog: DogId; side: number }
 /** how many are heard of all that are seen: two of any one scene, and six each time the reader asks for sound, or a dog who is just tired would never be done */
 export const HEARD = { scene: 2, visit: 6 };
+const KEY = 'before-us-sound', kept = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 /** whether anybody listens, and how often sound has been asked for (HearThem.tsx says it, the picture asks: Stroll.tsx). What nobody hears is not counted */
-export const EARS = { open: false, asked: 0, /** what the reader chose last, wherever that was: the visit begins with it (play/Play.tsx) */ wants: false }; export const listening = () => EARS.open ? EARS.asked : 0;
+export const EARS = { open: false, asked: 0, /** what the reader chose last, wherever that was: the visit begins with it (play/Play.tsx). It is kept on this device, so that nobody has to ask for it again every day; and even then nothing sounds before the reader has begun a visit */ wants: kept() }; export const listening = () => EARS.open ? EARS.asked : 0;
 const told = new Set<() => void>(); export const onEars = (f: () => void) => { told.add(f); return () => { told.delete(f); }; };
 /** the reader asks for sound, or for quiet: one choice, whether it is made on the page or in the visit. (`left`: nobody chose; the page it was asked for on is gone) */
-export function hark(yes: boolean, left = false) { if (!left) EARS.wants = yes; if (yes === EARS.open) return; EARS.open = yes; if (yes) EARS.asked++; for (const f of [...told]) f(); }
+export function hark(yes: boolean, left = false) { if (!left) { EARS.wants = yes; try { if (yes) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch { /* then until the page is closed */ } } if (yes === EARS.open) return; EARS.open = yes; if (yes) EARS.asked++; for (const f of [...told]) f(); }
 /** Declan's is bright and quick; Stuart's is higher, sharper and shorter. (hertz as it begins, at its top and as it ends; seconds; the second tone over it; how much breath) */
 const VOICE: Record<DogId, { hz: [number, number, number]; s: number; over: number; air: number }> = { declan: { hz: [420, 640, 330], s: 0.13, over: 2.02, air: 0.5 }, stuart: { hz: [820, 1240, 760], s: 0.085, over: 1.52, air: 0.35 } };
 
