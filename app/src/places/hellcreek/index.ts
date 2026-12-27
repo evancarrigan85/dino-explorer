@@ -10,7 +10,7 @@ export const place: Place = { id: 'hellcreek', land: 'p-hellcreek', round: 240, 
   elements: { acts: [['wind', 60], ['water', 60], ['earth', 60]], blows: 0.3, force: 0.75, soil: 0.45, level: -1.1, flow: 0.35, bed, wide: 7, rain: 0, fire: null },
   bands: [
     { id: 'duck', name: 'Edmontosaurus annectens', sheet: 'c-edmontosaurus', who: duck, len: 11, n: 4, young: 2, small: 0.38, seed: 2.3, starts: 4, row: true, room: 1.3,
-      round: [{ at: [-14, -1], do: [['graze', 26], ['look', 5]], face: 0.35 }, { at: [2, -6] }, { at: [14, -12], do: [['drink', 24], ['look', 4]], face: -0.75 }, { at: [26, -3] }, { at: [28, 6], do: [['rest', 26]], face: 2.9 }, { at: [0, 9] }, { at: [-20, 8] }] },
+      round: [{ at: [-17, -1], do: [['graze', 26], ['look', 5]], face: 0.35 }, { at: [2, -6] }, { at: [14, -12], do: [['drink', 24], ['look', 4]], face: -0.75 }, { at: [26, -3] }, { at: [28, 6], do: [['rest', 26]], face: 2.9 }, { at: [0, 9] }, { at: [-20, 8] }] },
     { id: 'trike', name: 'Triceratops', sheet: 'triceratops', who: C.triceratops, len: 8.4, n: 2, young: 1, small: 0.4, seed: 5.2, starts: 20,
       round: [{ at: [-45, -17], do: [['graze', 28], ['look', 5]], face: -0.4 }, { at: [-33, -25], do: [['drink', 14]], face: -0.9 }, { at: [-26, -17], do: [['scratch', 6], ['rest', 24]], face: 0.4 }, { at: [-38, -11] }] },
     { id: 'rex', name: 'Tyrannosaurus rex', sheet: 'tyrannosaurus-rex', who: C['tyrannosaurus-rex'], len: 12, seed: 7.7, goes: 'stalk', starts: 107,
@@ -27,4 +27,4 @@ export const place: Place = { id: 'hellcreek', land: 'p-hellcreek', round: 240, 
     { at: 132, air: { sky: ['#0d1722', '#e9b06c'], fog: '#5c5650', glow: '#ffb45c', light: [2.75, 2.0, 1.28], shade: [0.26, 0.35, 0.52], thick: 0.014, wet: 1, rain: 0.8, dust: 0, bloom: 0.9 } },
     { at: 180, air: { sky: ['#131d28', '#c99a68'], fog: '#5f5c58', glow: '#ffb868', light: [2.2, 1.66, 1.14], shade: [0.28, 0.37, 0.52], thick: 0.017, wet: 1, rain: 0.6, dust: 0 } },
     { at: 204, air: { sky: ['#27445c', '#ffd08a'], fog: '#b8936a', thick: 0.018, wet: 1, rain: 0, dust: 0.4, glow: '#ffcf80', light: [3.0, 2.2, 1.36], bloom: 1 } }],
-  cues: [{ at: 0, kind: 'arrive', who: ['duck'], up: 9 }, { at: 26, kind: 'along', who: ['thes'] }, { at: 52, kind: 'along', who: ['duck'], near: 0.6 }, { at: 86, kind: 'along', who: ['trike'], near: 0.7 }, { at: 124, kind: 'along', who: ['rex'], near: 0.36 }, { at: 160, kind: 'wide', who: ['duck'] }, { at: 200, kind: 'along', who: ['ank'], near: 0.6 }] };
+  cues: [{ at: 0, kind: 'arrive', who: ['duck'], near: 0.7, up: 1.5 }, { at: 26, kind: 'along', who: ['thes'] }, { at: 52, kind: 'along', who: ['duck'], near: 0.6 }, { at: 86, kind: 'along', who: ['trike'], near: 0.7 }, { at: 116, kind: 'along', who: ['rex'] }, { at: 124, kind: 'along', who: ['rex'], near: 0.36 } /* (the whole of it first, and then its face) */, { at: 160, kind: 'wide', who: ['duck'] }, { at: 200, kind: 'along', who: ['ank'], near: 0.6 }] };

@@ -20,24 +20,27 @@ import type { CastMember } from './types';
 const LIVE = behind(() => import('./engine/live').then(whole)); void LIVE.want().catch(() => { /* (the place says so) */ });
 export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLSpanElement>(null), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef(pick), [sure, setSure] = useState(false), [words, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false), [now, setNow] = useState(''), [loud, setLoud] = useState(false), voice = useRef<Voice | null>(null), [can, setCan] = useState<Can>({ voice: '', offers: [] }), act = useRef<(k: Offer | null) => void>(() => {}), goTo = useRef<(name: string) => void>(() => {}), [book, setBook] = useState(false), [more, setMore] = useState(false), [lives, setLives] = useState<Lives[]>([]), [notes, setNotes] = useState(() => count(scene.id)), [fresh, setFresh] = useState('');
+  const above = !('land' in scene && (scene as { land?: unknown }).land === 'country');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, next = useRef<() => void>(() => {}), letGo = useRef<() => void>(() => {}), redraw = useRef<() => void>(() => {}); rateRef.current = rate; pickRef.current = pick;
   // (the stage and everybody on it: asked for as this file is read; until they are here, its first moment as a kept picture)
   const page = { calm, cv, tag, rateRef, pickRef, voice, act, goTo, next, letGo, redraw, setPick, setSure, setSay, setFlat, setNow, setCan, setBook, setMore, setLives, setFresh }, at = useBehind(LIVE, m => m.live(scene, page), [scene, calm]), A = LIVE.here(), lost = at === 'lost';
   useEffect(() => { redraw.current(); }, [pick]);
+  // (a device that cannot draw it is shown the view from above, unless it was the ground that was asked for)
+  useEffect(() => { if (flat && above && !/\/stand\b/.test(location.hash)) location.replace('#/diorama/' + scene.id + '/above' + (location.hash.match(/\?.*/) || [''])[0]); }, [flat]);
   // sound: off until it is asked for, and quiet again when the page is left or out of sight
   const sound = () => { if (!A) return; const yes = !loud; setLoud(yes); if (yes && !voice.current) voice.current = new A.Voice(new AudioContext()); const V = voice.current; if (!V) return; if (yes) void (V.ctx as AudioContext).resume(); V.on(yes); };
   useEffect(() => { const hide = () => { const c = voice.current?.ctx as AudioContext | undefined; if (c) void (document.hidden ? c.suspend() : c.resume()); }; document.addEventListener('visibilitychange', hide); return () => { document.removeEventListener('visibilitychange', hide); void (voice.current?.ctx as AudioContext | undefined)?.close(); voice.current = null; }; }, []);
   useEffect(() => onNote(() => setNotes(count(scene.id))), [scene.id]); useEffect(() => { if (!fresh) return; const id = setTimeout(() => setFresh(''), 4200); return () => clearTimeout(id); }, [fresh]);
   const shut = () => { setBook(false);  setPick(null); letGo.current(); };
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; if (pick || book) shut(); else if (sure) setSure(false); else onBack(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, book, onBack]);
-  const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean), beast = pick && typeof pick !== 'string' ? pick : null, part = typeof pick === 'string' ? scene.ground.find(g => g.id === pick) : null, fam = beast ? familyOf(beast.card) : null, above = !('land' in scene && (scene as { land?: unknown }).land === 'country');
+  const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean), beast = pick && typeof pick !== 'string' ? pick : null, part = typeof pick === 'string' ? scene.ground.find(g => g.id === pick) : null, fam = beast ? familyOf(beast.card) : null;
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (left alone a while, the buttons and the row of scenes step back and leave the picture; any touch or key brings them again)
   const [quiet, setQuiet] = useState(false), busy = calm || !!pick || sure || book;
   useEffect(() => { if (busy) { setQuiet(false); return; } let id = 0; const wake = () => { setQuiet(false); clearTimeout(id); id = window.setTimeout(() => setQuiet(true), 6000); }; wake(); for (const k of ['pointerdown', 'pointermove', 'keydown', 'focusin']) addEventListener(k, wake); return () => { clearTimeout(id); for (const k of ['pointerdown', 'pointermove', 'keydown', 'focusin']) removeEventListener(k, wake); }; }, [busy]);
   const foot = useRef<HTMLElement>(null); useEffect(() => { const f = foot.current, l = f?.querySelector('.dio-land') as HTMLElement | null; if (f && l && quiet && innerWidth <= 760) f.style.setProperty('--drop', Math.max(0, f.getBoundingClientRect().bottom - l.getBoundingClientRect().bottom - 26) + 'px'); }, [quiet]);
   return <main className={'dio walk living' + (pick || sure || book ? ' carded' : '') + (quiet ? ' quiet' : '')}>
-    {flat ? <p className="dio-wait">This device cannot draw a place you stand in. <a href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>Read its story</a> instead.</p> : <canvas ref={cv} className="dio-cv" style={calm ? undefined : { background: `url(${import.meta.env.BASE_URL}meet/stand-${scene.id}.webp) center / cover no-repeat` }} role="img" aria-label={scene.name + ', seen from the ground, standing among the animals: ' + scene.caption} />}
+    {flat ? <p className="dio-wait">This device cannot draw a place you stand in. {above && <><a href={'#/diorama/' + scene.id + '/above'}>See it from above</a>, or </>}<a href={'#/globe3d/' + scene.t + '?open=place:' + scene.site}>{above ? 'read' : 'Read'} its story</a>{above ? '.' : ' instead.'}</p> : <canvas ref={cv} className="dio-cv" style={calm ? undefined : { background: `url(${import.meta.env.BASE_URL}meet/stand-${scene.id}.webp) center / cover no-repeat` }} role="img" aria-label={scene.name + ', seen from the ground, standing among the animals: ' + scene.caption} />}
     {lost && <Unmoved />}
     <span className="walk-tag" ref={tag} aria-hidden="true">{beast?.name}</span>
     <header className="dio-head">
@@ -47,7 +50,7 @@ export function Living({ scene, onBack }: { scene: Scene; onBack: () => void }) 
     </header>
     <footer className="dio-foot" ref={foot}>
       <p className="dio-land" aria-live="off">{words}</p>
-      <div className="walk-do">{above && <a className="dio-be" href={'#/diorama/' + scene.id}>See it from above</a>}
+      <div className="walk-do">{above && <a className="dio-be" href={'#/diorama/' + scene.id + '/above'}>From above</a>}
         {lost ? null : calm ? <button className="walk-next" onClick={() => next.current()}>Next moment</button> : <span className="dio-zoom"><Speed rate={rate} onRate={setRate} /></span>}
         {!lost && <button className="walk-next walk-sound" disabled={!A} aria-pressed={loud} onClick={sound}>{loud ? 'Sound on' : 'Sound off'}</button>}
         {!lost && <button className={'walk-next walk-note' + (fresh ? ' fresh' : '')} aria-expanded={book} onClick={() => { const b = !book; shut(); setSure(false); setBook(b); }}>{fresh ? <span role="status" aria-label={'In your notebook. ' + fresh}>{fresh}</span> : <>Notebook{notes ? <b> {notes}</b> : null}</>}</button>}</div>
