@@ -1539,8 +1539,8 @@ a.dio-be { display: inline-flex; align-items: center; justify-content: center; b
 .walk.quiet .walk-do, .walk.quiet .scenes, .walk.quiet .dio-cap, .walk.quiet .dio-story { opacity: 0; pointer-events: none; }
 .walk.quiet .dio-foot { background: linear-gradient(0deg, rgba(20, 17, 13, .6), rgba(20, 17, 13, 0) 110px); }
 .walk.quiet .dio-land { transform: translateY(var(--drop, 0)); }
-@media (min-width: 761px) { .walk-do { width: auto; } }
-@media (max-width: 760px) { .walk-do { gap: 8px; } .walk-do .dio-be, .walk-do .walk-next { font-size: 14px; padding: 0 12px; white-space: nowrap; flex: 0 0 auto; } } @media (max-width: 380px) { .walk-do { gap: 6px; } .walk-do .dio-be, .walk-do .walk-next { padding: 0 8px; } }   /* (three buttons in one row, each on one line, on the narrowest phone) */
+@media (min-width: 761px) { .walk-do { width: auto; flex: 0 0 auto; } .walk-do .dio-be, .walk-do .walk-next { white-space: nowrap; flex: 0 0 auto; } }
+@media (max-width: 760px) { .walk-do { gap: 8px; } .walk-do .dio-be, .walk-do .walk-next { font-size: 14px; padding: 0 12px; white-space: nowrap; flex: 0 0 auto; } } @media (max-width: 380px) { .walk-do { gap: 6px; } .walk-do .dio-be, .walk-do .walk-next { padding: 0 8px; } }   /* (three buttons in one row, each on one line, on the narrowest phone; on a wide screen the row of scenes gives way to them) */
 /* what somebody could do just now (Living.tsx): its voice first, then one or two moves that fit where it is and who is near */
 .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 10px 0 6px; } .act { min-width: 0; min-height: 56px; padding: 7px 8px 8px; text-align: left; color: #f3ead8; background: rgba(243, 215, 156, 0.10); border: 1px solid rgba(243, 215, 156, 0.42); border-radius: 14px; font: 400 13px/1.25 Inter, system-ui, sans-serif; cursor: pointer; transition: transform .12s, background .2s; }
 .act b { display: block; font-size: 15px; line-height: 1.2; font-weight: 600; color: #f3d79c; } .act span { font-size: 12px; }
