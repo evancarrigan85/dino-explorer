@@ -38,15 +38,55 @@ Live's eighth, `steady`, passed here.
 Geography as live: only `factsAgree` 0.9333 against 1, the Isotelus sea. (It was stopped once, for the pictures above, and run again whole.)
 `node tools/source/assemble.mjs dino-explorer.html`: git sees no change afterwards.
 
-## 26 December 2026, step 2: the kids and the game together (`8330343`), first part
+## 26 December 2026, step 2: the kids and the game together (`8330343`) against live (afe0c31)
 
-Put aside for step 3; the failed blocks have not been run again yet and the game's speed is not measured.
+An early check, on the graphics chip except geography, alone, one at a time. No code, check, limit or baseline was changed.
 
-**Whole app check:** 1,383 passed, 15 failed (37 min). Eight lines more than step 3's list of what live has, so far seen once: `friend`, `family` (“Cannot read properties of null (reading 'carve')”),
-`walkers-kept` (something broken kept on the device), three of `feet` (360 x 740: the buttons under the picture, for T. rex, Titanoboa and Microraptor) and two of `visit` (the mark over your head; the bow).
-`solid` and Kansas passed. `tiles` also calls the kept pictures of the T. rex family and *Sahelanthropus*, White Sands and one of its animals old, which was expected.
+**Whole app check:** 1,383 passed, 15 failed (37 min). Live: 1,188 passed, 8 failed. New, each block run once more alone:
 
-Classic suite 436 passed, 0 failed. Bench, eyeroll and `together.mjs` pass. Geography as live: only `factsAgree` 0.9333 against 1.
+| Block | Run again alone | In short |
+|---|---|---|
+| `feet`, three lines (live passes) | **fails again**, same figures | 360 x 740: the buttons under the picture, for T. rex, Titanoboa and Microraptor |
+| `visit` (new), the bow | **fails again**, same figures | the Velociraptor is bowed to by name, but it does not bow once more |
+| `visit` (new), the mark over your head | **fails again**, nearly the same figures | when you become another, `new` is `false` |
+| `walkers-kept` (new) | **fails again**, for other kept settings | the page opens each time with somebody coming; the choices ticked in the chooser are counted as 0 where 6 are looked for. Which kept settings do it changes from run to run, so it looks like a count made too soon |
+| `friend` (rewritten line) | **fails again** | as in step 3: the check reads the canvas a frame or two too soon. Not looked at closely on this commit. In both runs here the legs have some red too (0.018) at t 2.4, which the kids alone do not |
+| `family`, an error on the page | **passes** | seen once in two: “Cannot read properties of null (reading 'carve')” |
+
+The exact lines, first run (`walkers-kept` shortened):
+
+```
+FAIL 360 x 740, tyrannosaurus-rex: who comes and the sound stand under the picture and not on it, every button can be touched (44 px), and they are clear of each other and of the line that says what is happening [-2,4,44,true,7]
+FAIL 360 x 740, titanoboa: (the same) [-2,4,44,true,7]
+FAIL 360 x 740, microraptor: (the same) [-2,4,44,true,7]
+FAIL visit: a mark over your head says which one you are, and again when you are another [{"on":"true","new":"true","says":"This is you","off":7.9689034572169435},{"on":"true","new":"false","says":"This is you","off":7.993439836207332}]
+FAIL visit: when it bows and waits, the button bows back, by name and by a picture of its own; and it bows once more ["Bow back to the Velociraptor",839,["animal snorts","big taps her foot","animal stands easy again","little goes to see for himself","big goes to the little one","big stands and looks"]]
+FAIL something broken or from an older version, kept on the device, never breaks the page: 7 {"on":"big,middle","row":"big,middle",…,"kept":null}0 | null {…}0 | [] {…}0 | {"kids":["boy","girl",null],"dog":"rex","looks":7} {"on":"big","row":"big",…}0 | {"kids":["middle","little"],"dog":"stuart",…} {"on":"middle,little,stuart",…}0
+FAIL the child is painted whole, in a striped shirt and blue shorts, walking and meeting [{"all":{"red":0.058,"blue":0.021},"shirt":{"red":0.119,"blue":0},"shorts":{"red":0.081,"blue":0.118},"legs":{"red":0.018,"blue":0},"x":0.572,"top":0.523,"foot":0.864,"t":2.39},{"all":{"red":0.003,"blue":0.005},"shirt":{"red":0,"blue":0},"shorts":{"red":0.007,"blue":0},"legs":{"red":0.004,"blue":0.023},"x":0.723,"top":0.244,"foot":0.853,"t":11.07},…]
+FAIL the family pages raise no errors Cannot read properties of null (reading 'carve')
+```
+
+**Failures live has too:** `tiles` (three lines), the 2,000 Ma card, the Morrison's paragraph, flat drawings left on the family pages, canvas calls per frame. Kansas 85 Ma and its eyeroll line passed in the
+whole run and failed alone: they come and go. `tiles` here also calls old, as expected: the kept pictures of the T. rex family and *Sahelanthropus*, White Sands and one of its animals. `solid` and `steady` passed.
+
+**The rest:** classic suite 436 passed, 0 failed. Bench, every score as 86a5f53. Eyeroll 0 hits; `together.mjs` all rules hold. Geography as live: only `factsAgree` 0.9333 against 1.
+
+**The game's speed at phone size** (390 x 844, three pixels to a point, three children and a dog, a thumb walking and running in circles for a minute):
+
+| | Frames a second | Worst frame | Work in a frame, middle / worst | Play opens in |
+|---|---|---|---|---|
+| Triceratops | 60 | 16.8 ms | 2.4 / 7.7 ms | 0.11 s |
+| T. rex | 60 | 16.8 ms | 2.4 / 5.5 ms | 0.11 s |
+| Patagotitan | 60 | 16.8 ms | 2.5 / 7.5 ms | 0.11 s |
+| Triceratops, processor slowed 4 times | 60 | 16.8 ms | 1.2 / 7.9 ms | 0.20 s |
+| T. rex, slowed 4 times | 60 | 16.8 ms | 1.3 / 9.4 ms | 0.20 s |
+| Patagotitan, slowed 4 times | 60 | 16.8 ms | 1.4 / 7.3 ms | 0.20 s |
+
+- No frame over 25 ms in any of the six minutes. It stayed at its sharpest all the while (1.5 pixels to a point, 585 x 1266), so it did not go softer to keep up.
+- The work was timed in a second set of six minutes; frames and worst frame are from the first (the second had one long gap each, from the screenshot taken at the end).
+- The slowing was real: the same sum in the page took 4.4 times as long. The work in a frame does not grow with it, probably because an idle M4 runs at a low speed; do not read those figures against each other.
+- T. rex further, 20 s each: slowed 8 times still 60, none over 25 ms; 16 times 59.7, worst 50 ms, five frames over 25.
+- This slows the processor and not the graphics chip, and an M4's chip is far stronger than a phone's. It says the game's own thinking is light. It does not say how it runs on a phone.
 
 ## 26 December 2026, step 1: the joined kids and dogs (`claude/studio-5-6`, 86a5f53) against live (afe0c31)
 
