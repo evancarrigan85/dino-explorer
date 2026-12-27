@@ -998,6 +998,10 @@ builds, passes the checks and has been looked at.
   so treads in the first one’s prints. `Walk.to(t)` plays the scene from its start in fixed steps: the same second is always the same picture. The views: a few steps behind, or
   through a walker’s eyes; a drag turns the head; for less motion it stands still and a button steps on. Its two small pictures come from `scripts/doors.cjs` (run it
   after a build). Checks: block `stand`. The blocks that look down on a plan (`scenes`, `lands`) and `populate.mjs` leave these scenes out. x is east, −z is north, in metres.
+- **Opening on the ground** (`app/src/places/ground.json`, `grounded()` in `app/src/places/index.ts`; 27 Dec 2026). A site in that list opens among the animals (`Living.tsx`);
+  the list names which animals are there. `#/diorama/<id>/above` is the view from above. A link to an animal that is only in that view, or a device without WebGL, goes to it. `scripts/place.mjs`
+  fails if the list and the place disagree, and if a close shot (`near` in a cue) leaves a head out of the picture on a phone or a wide screen; `by()` in `engine/director.ts` keeps that room.
+  `scripts/doors.cjs` paints its small picture and its card's (`<id>-ground.webp`) from the ground, at the second given in `AT`; `<id>-card.webp` stays the view from above's own.
 - **The diorama: a fossil site from above** (`app/src/Diorama.tsx`, `app/src/diorama/scene.ts`, `draw.ts`, `figures.ts`; `#/diorama/<id>[/at/<Ma>]`;
   Evan, 20 Dec 2026: “a bird's eye view of the ages … at different fossil sites first … so then they have an idea of the type of environment” ·
   “It's like a diorama view”; and of a picture he sent, three long-necked dinosaurs on stroke-textured ground cut by deep blue channels: “Something
