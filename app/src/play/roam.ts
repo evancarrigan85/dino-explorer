@@ -21,7 +21,7 @@ import { GIRTH, Meadow, type Bulk } from './meadow';
 import { STEP, Visit } from './visit';
 import { cl, mix, sm, wrap } from './walk';
 /** content/play/<place>.json, as app/scripts/export-content.mjs hands it on */
-export interface Thing { id: string; name: string; at: At; size: number; says: string; status: Find['status']; from: string }
+export interface Thing { id: string; name: string; at: At; size: number; /** where to look for it, as the notebook says */ hint: string; says: string; status: Find['status']; from: string }
 export interface PlaySheet { id: string; walk: { wide: At; deep: At }; green: [string, string]; who: Record<string, { /** its own page, if it has one */ id?: string; grazes: boolean; sheet: VisitSheet }>; things: Thing[] }
 /** one that is on its way back to its round */
 interface Home { o: Animal; g: Guest; v: number; w: number; since: number; from: number; stuck: number; /** it has caught up, and what is left of the way to its own spot */ left: { x: number; z: number; h: number; t: number; long: number } | null }

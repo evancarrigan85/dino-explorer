@@ -111,6 +111,10 @@ export function eras() {
   if (fs.existsSync(dd)) for (const f of fs.readdirSync(dd)) { const d = JSON.parse(fs.readFileSync(path.join(dd, f), 'utf8')); if (d.t == null) continue;
     const said = [d.caption, ...(d.ground || []).flatMap(g => [g.name, g.says]), ...(d.cast || []).map(c => c.says)].filter(Boolean).join('\n');
     for (const z of anachronisms(said, +d.t, true)) out.push({ file: 'dioramas/' + f, text: `diorama at ${d.t} million years ago names ${z}` }); }
+  // the places one walks about in (content/play): what one is told there, and what lies about, at the time of the place's own scene
+  const pd = path.join(ROOT, 'content/play');
+  if (fs.existsSync(pd)) for (const f of fs.readdirSync(pd)) { const p = JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8')), t = fs.existsSync(path.join(dd, f)) ? JSON.parse(fs.readFileSync(path.join(dd, f), 'utf8')).t : null; if (t == null) { out.push({ file: 'play/' + f, text: 'no scene of that name with a time' }); continue; }
+    for (const z of anachronisms([...Object.values(p.who).flatMap(w => (w.finds || []).map(q => q.says)), ...p.things.flatMap(q => [q.name, q.hint, q.says])].join('\n'), +t, true)) out.push({ file: 'play/' + f, text: `a place at ${t} million years ago names ${z}` }); }
   return out;
 }
 // Words made at run time from templates (the living globe's “The Earth, then” and “Your ancestor, then”, app/src/GlobeThen.tsx): the files above hold

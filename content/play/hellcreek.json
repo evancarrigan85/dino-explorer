@@ -13,11 +13,11 @@
       "finds": [{ "by": "side", "from": "where-they-lived", "says": "Its bones turn up most often in the sand that rivers left. That is a clue that it lived near the water, not proof." }] }
   },
   "things": [
-    { "id": "leaf", "name": "a lobed leaf", "at": [-3.5, 3.2], "size": 0.17, "from": "trees", "says": "Most trees here were small broadleaf trees, and many had leaves with lobes, like this one." },
-    { "id": "cone", "name": "a cone", "at": [5.5, -5.2], "size": 0.09, "from": "sand", "says": "Cones and needles from conifers were washed up on the sandbars, with wood and leaves." },
-    { "id": "lettuce", "name": "a water lettuce", "at": [17, -9], "size": 0.2, "from": "oxbow", "says": "It floated on lakes that the river had left behind. Whole plants are packed in the thin layers of an old lake bed." },
-    { "id": "shell", "name": "a turtle’s shell", "at": [-13, -4.5], "size": 0.3, "from": "jane-2002", "says": "Turtles lived here too. Their bones lay in the same sandbar as a young tyrannosaur that people named Jane." },
-    { "id": "tooth", "name": "a Tyrannosaurus tooth", "at": [-24, -7], "size": 0.2, "from": "pelvis-1996", "says": "Teeth like this left 58 bite marks on one Triceratops hip. They show that it fed there, not who killed it." },
-    { "id": "ginkgo", "name": "a ginkgo leaf", "at": [31, 3.5], "size": 0.12, "from": "few-others", "says": "Ginkgo trees grew here, but only a few. Their leaves look like small fans." }
+    { "id": "leaf", "name": "a lobed leaf", "at": [-3.5, 3.2], "size": 0.17, "from": "trees", "hint": "It lies in the middle of the meadow, among the leafy plants.", "says": "Most trees here were small broadleaf trees, and many had leaves with lobes, like this one." },
+    { "id": "cone", "name": "a cone", "at": [5.5, -5.2], "size": 0.09, "from": "sand", "hint": "It lies on the bare mud, close to the river.", "says": "Cones and needles from conifers were washed up on the sandbars, with wood and leaves." },
+    { "id": "lettuce", "name": "a water lettuce", "at": [17, -9], "size": 0.2, "from": "oxbow", "hint": "It lies close to the river, by the roots of the fallen tree.", "says": "It floated on lakes that the river had left behind. Whole plants are packed in the thin layers of an old lake bed." },
+    { "id": "shell", "name": "a turtle’s shell", "at": [-13, -4.5], "size": 0.3, "from": "jane-2002", "hint": "It lies on the meadow, a little to the left of the middle.", "says": "Turtles lived here too. Their bones lay in the same sandbar as a young tyrannosaur now called Jane." },
+    { "id": "tooth", "name": "a Tyrannosaurus tooth", "at": [-24, -7], "size": 0.2, "from": "pelvis-1996", "hint": "It lies far to the left, out on the open meadow.", "says": "Teeth like this left 58 bite marks on one Triceratops hip. They show that it fed there, not who killed it." },
+    { "id": "ginkgo", "name": "a ginkgo leaf", "at": [31, 3.5], "size": 0.12, "from": "few-others", "hint": "It lies far to the right, among the leafy plants before the fallen tree.", "says": "Ginkgo trees grew here, but only a few. Their leaves look like small fans." }
   ]
 }

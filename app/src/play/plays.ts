@@ -5,4 +5,4 @@ const PLAYS = import.meta.glob<PlaySheet>('../content/play/*.json', { import: 'd
 export const canWalk = (id: string) => at(id) in PLAYS;
 export const playOf = (id: string): Promise<PlaySheet | null> => PLAYS[at(id)]?.() ?? Promise.resolve(null);
 /** everything there is to find out there: what lies about, and each animal; `of`: under whose name the notebook keeps it */
-export const findsOf = (p: PlaySheet, bands: { id: string; sheet: string; name: string }[]): Find[] => [...p.things.map((q): Find => ({ by: 'side', says: q.says, status: q.status, of: 'things', thing: q.id, name: q.name })), ...bands.filter(b => p.who[b.id]).flatMap(b => p.who[b.id].sheet.finds.map((f): Find => ({ ...f, of: p.who[b.id].id ?? b.sheet, name: 'the ' + b.name.split(' ')[0] })))];
+export const findsOf = (p: PlaySheet, bands: { id: string; sheet: string; name: string }[]): Find[] => [...p.things.map((q): Find => ({ by: 'side', says: q.says, status: q.status, of: 'things', thing: q.id, name: q.name, hint: q.hint })), ...bands.filter(b => p.who[b.id]).flatMap(b => p.who[b.id].sheet.finds.map((f): Find => ({ ...f, of: p.who[b.id].id ?? b.sheet, name: 'the ' + b.name.split(' ')[0] })))];
