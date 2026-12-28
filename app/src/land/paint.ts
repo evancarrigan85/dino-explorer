@@ -147,6 +147,8 @@ export const PLANT_V = HEAD + AIR + SHADE + `layout(location=0) in vec3 P; layou
 void main(){ float c=cos(Q.x), s=sin(Q.x), S=At.w; vec3 p=P; if(I.x>2.5&&I.x<4.5){ p*=vec3(1.+.45*Q.y,1.-.30*Q.w,1.-.25*Q.y); } vec3 o=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)*S; n=vec3(Nn.x*c-Nn.z*s,Nn.y,Nn.x*s+Nn.z*c); vec2 b=At.xz; float y=max(P.y,0.); if(S>3.&&I.x<1.5) o.xz+=vec2(sin(Q.x*7.),cos(Q.x*5.))*S*y*(.03+.11*Q.w*Q.w);   // (no two trunks stand alike: each leans a little its own way)
   // (where something very heavy has gone, what is low lies flat, the way it went; and what somebody has eaten is short: trod, a small map of the ground, how much of either and which way. held: somebody has it in their hand)
   float eaten=0., laid=0.; if(trodAt.z>0.&&held<.5&&S<2.6&&I.x>.5&&I.x<2.5){ vec4 k=textureLod(trod,(b-trodAt.xy)*trodAt.zw,0.); laid=smoothstep(.12+.25*Q.w,.55+.35*Q.w,k.r); eaten=k.g; o*=vec3(1.-.45*eaten,1.-.74*eaten,1.-.45*eaten); float l=length(k.ba-.5); vec2 to=l>.05?(k.ba-.5)/l:vec2(1.,0.); o.xz+=to*o.y*.8*laid; o.y*=1.-.88*laid; }
+  // (nothing low stands in the lens: as the camera comes to it, it draws down into the ground, and is up again when the camera is past. Its shadow stays)
+  if(held<.5&&flat0<.5&&S<3.&&I.x<2.5) o*=smoothstep(.55,1.,distance(b,eye.xz)/(.7+1.1*S));
   if(held>.5) o=vec3(o.x*.62+c*y*S*.42,o.y,o.z*.62+s*y*S*.42);
   if(flat0<.5){ float g=gust(b+o.xz);   // (for the sun's map they stand still: it is kept)
   // the wind: the whole of it leans, a tree a little and late, grass all the way; each leaf shivers
