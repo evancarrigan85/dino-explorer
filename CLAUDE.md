@@ -45,6 +45,7 @@ cd app && npm ci && npm run dev                      # the app at localhost:5173
 cd app && npm run build && node scripts/check.cjs    # the whole app check, about 40 minutes
 node app/scripts/doors.cjs <id>                      # the scene's small picture, after a build, whenever its animals change
 node app/scripts/meet.cjs <family or animal>         # the family pages' kept pictures, after a build, when a body, a coat or a land changes
+node app/scripts/roam.mjs hellcreek                  # playing in a whole place, without a page, ten seconds
 node tools/source/assemble.mjs dino-explorer.html    # rebuild the classic page, whenever content/ or its papers change
 node tools/test.js                                   # the classic page's checks
 node tools/eyeroll.mjs                               # every sentence a reader sees
