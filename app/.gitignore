@@ -4,6 +4,7 @@ src/content/*.json
 src/content/site/
 src/content/diorama/
 src/content/family/
+src/content/play/
 public/sil/
 preview/
 public/data/
