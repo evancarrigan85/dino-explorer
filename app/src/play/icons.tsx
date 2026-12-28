@@ -19,6 +19,8 @@ export const FACES: Record<Icon, ReactNode> = {
   give: <S>{Hand}{Fern}</S>,
   drop: <S><g transform="translate(0 6)">{Fern}</g><path d="M9 8v17M3.5 20L9 26l5.5-6" {...thin} /><path d="M4 45h40" {...line} strokeWidth={4} /></S>,
   pick: <S><g transform="translate(-6 7) scale(1.04)">{Fern}</g><path d="M4 44.5h32" {...line} strokeWidth={4} /><path d="M41 32V14M35.5 19.5l5.500-6 5.500 6" {...thin} /></S>,
+  /* a hand coming down to something small that shines */
+  take: <S><path d="M24 45c-4.200 0-7.500-3-7.500-6.500s3-6.500 7.500-6.500 7.500 3 7.500 6.500-3.300 6.500-7.500 6.500z" /><path d="M9 41l-5 2M39 41l5 2" {...thin} /><path d="M12.500 3.500h15c5.500 0 8.500 3 8.500 8.500v6.500M12.500 14v7.500M19.500 14.500v10M27 14.500v9.500" {...line} strokeWidth={5} /><path d="M12.500 3.500v11h15" {...line} strokeWidth={7} /></S>,
   knock: <S><rect x="2" y="32" width="44" height="12" rx="6" /><circle cx="39.5" cy="38" r="2.800" fill="#1c1712" /><path d="M11 6.500l9 9" {...line} strokeWidth={8} /><rect x="16.5" y="12" width="13.5" height="13.5" rx="4.5" transform="rotate(8 23 18.500)" /><path d="M35 25.500l4.500-4M36.500 17.500l5.500-1M31 9.500l2.500-5" {...thin} /></S>,
   leap: <S><circle cx="30" cy="8" r="5.400" /><path d="M27.500 16.500l-5 9M22.500 25.500l8.500 3-1 7M22.500 25.500l-10 3.500M27 17.500l9.500 3.500M26.500 17.500l-9-2" {...line} strokeWidth={4.8} /><path d="M6 44q18-9 36 0" {...thin} strokeDasharray="5 5" /></S> };
 /** two hands round a mouth, and the sound going out */

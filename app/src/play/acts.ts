@@ -3,7 +3,7 @@
 import type { V3 } from '../creatures/body/sculpt';
 import type { Visit } from './visit';
 import { wrap } from './walk';
-export type Icon = 'hand' | 'dog' | 'up' | 'down' | 'low' | 'stand' | 'let' | 'give' | 'pick' | 'knock' | 'leap' | 'drop' | 'bow';
+export type Icon = 'hand' | 'dog' | 'up' | 'down' | 'low' | 'stand' | 'let' | 'give' | 'pick' | 'knock' | 'leap' | 'drop' | 'bow' | 'take';
 export interface Act { id: Icon; /** what the button is called while this is on it */ name(v: Visit): string; /** does it fit here? */ fits(v: Visit): boolean; go(v: Visit): void; /** the one quiet line that says what came of it */ line(v: Visit): string; /** and is it written on the picture too, because one would not know it otherwise? */ tells?: boolean }
 const faces = (v: Visit, x: number, z: number, wide = 1.15) => Math.abs(wrap(Math.atan2(z - v.you.z, x - v.you.x) - v.you.h)) < wide, REACH = 1.1;
 /** at the trunk, facing it: how far along it */
@@ -12,8 +12,7 @@ const trunk = (v: Visit, wide = 1.3): number | null => { const L = v.glade.log; 
 /** its nose is at you, near enough to put a hand to: then a hand is what one offers, whatever else there is to do here */
 export const nosed = (v: Visit) => { const n = v.beast.noseAt(), y = v.you; return !v.up && y.v < 1.6 && Math.hypot(n[0] - y.x, n[2] - y.z) < 1.15 && n[1] < y.L * 1.5; };
 /** what grows here that one can pull up, in words */
-export const GREEN = { fern: ['a fern', 'the fern'], grass: ['a tuft of grass', 'the grass'], bush: ['a leafy twig', 'the twig'] } as const;
-const a1 = (v: Visit) => GREEN[v.glade.green ?? 'fern'][0], the = (v: Visit) => GREEN[v.glade.green ?? 'fern'][1];
+const a1 = (v: Visit) => v.glade.names[0], the = (v: Visit) => v.glade.names[1];
 /** the game is on: it has knocked, or you have, or you came here to knock */
 const game = (v: Visit) => v.came4 === 'log' || /^(knocks|waits for an answer|goes to the trunk)/.test(v.beast.doingWhat) || v.t - v.rapped < 9;
 const KNOCK: Act = { id: 'knock', name: () => 'Knock on the trunk', fits: v => knocks(v), go: v => { if (trunk(v, 3.2) === null) v.toLog(); else v.rap(); }, line: v => v.goal ? 'You go to the fallen trunk.' : 'You knock on the trunk.' };
@@ -25,6 +24,8 @@ export const ACTS: Act[] = [
   { id: 'let', name: () => 'Let your hand down', fits: v => v.you.busy(v.t) === 'hand', go: v => v.you.rest(v.t), line: () => 'You let your hand down.' },
   { id: 'down', name: () => 'Hop down', fits: v => !!v.up, go: v => v.offLog(), line: () => 'You hop down.' },
   { id: 'leap', name: () => 'Jump', fits: v => !v.jump && !v.hop && v.you.v > 1.8, go: v => { if (trunk(v) !== null) v.onLog(); else v.leap(); }, line: () => 'You jump.' },
+  /* (something lies at your feet that is worth a closer look: only where there is anything to pick up, play/roam.ts) */
+  { id: 'take', name: v => 'Pick up ' + v.thing()!.name, fits: v => !v.up && !nosed(v) && v.you.v < 1.7 && !!v.thing(), go: v => v.takes(), line: v => 'You pick up ' + v.took + '.' },
   { id: 'give', name: v => 'Hold out ' + the(v) + ' to the ' + v.called, fits: v => !!v.you.holds, go: v => { v.holdOut(); v.stir({ what: 'hand', who: v.you.id, about: 'animal', at: [v.you.x, v.you.z], strength: 0.3, because: 'you held it out' }); }, line: v => 'You hold out ' + the(v) + ' to the ' + v.called + '.' },
   /* (it has bowed, and waits to see whether you will do it too) */
   { id: 'bow', tells: true, name: v => 'Bow back to the ' + v.called, fits: v => !v.up && v.beast.sheet.wants === 'copy' && v.beast.doingWhat.startsWith('waits for you to') && !v.lost() /* (and you can see it) */, go: v => { v.bow(); v.stir({ what: 'low', who: v.you.id, at: [v.you.x, v.you.z], strength: 0.1, because: 'you did as it did' }); }, line: v => 'You bow to the ' + v.called + ', as it did.' },

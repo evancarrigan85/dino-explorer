@@ -1,0 +1,23 @@
+{
+  "about": "Walking about in Hell Creek as one of the children (docs/VISIT.md, “A whole place”). `from` names a line of content/briefs/hellcreek.json: how sure a sentence is comes from there, and so do its papers. Where each thing lies is imagined, and the page says so.",
+  "walk": { "wide": [-50, 56], "deep": [-27, 19] },
+  "green": { "a": "a leafy plant", "the": "the leaves", "from": "low-plants" },
+  "who": {
+    "duck": { "grazes": 1, "wants": "fern", "answers": { "rush": "draws back", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "follows, eating" },
+      "finds": [
+        { "by": "tail", "from": "tail-2013", "says": "A tail like this one was found with a Tyrannosaurus tooth stuck in the bone. The bone had healed round it, so that duck-bill got away." },
+        { "by": "side", "from": "edmontosaurus-group", "says": "Young ones and grown ones were found buried together in one place. They probably lived near each other, as these do." }] },
+    "trike": { "as": "triceratops" },
+    "ank": { "as": "ankylosaurus" },
+    "thes": { "grazes": 1, "wants": "smell", "answers": { "rush": "draws back", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+      "finds": [{ "by": "side", "from": "where-they-lived", "says": "Its bones turn up most often in the sand that rivers left. That is a clue that it lived near the water, not proof." }] }
+  },
+  "things": [
+    { "id": "leaf", "name": "a lobed leaf", "at": [-3.5, 3.2], "size": 0.17, "from": "trees", "says": "Most trees here were small broadleaf trees, and many had leaves with lobes, like this one." },
+    { "id": "cone", "name": "a cone", "at": [5.5, -5.2], "size": 0.09, "from": "sand", "says": "Cones and needles from conifers were washed up on the sandbars, with wood and leaves." },
+    { "id": "lettuce", "name": "a water lettuce", "at": [17, -9], "size": 0.2, "from": "oxbow", "says": "It floated on lakes that the river had left behind. Whole plants are packed in the thin layers of an old lake bed." },
+    { "id": "shell", "name": "a turtle’s shell", "at": [-13, -4.5], "size": 0.3, "from": "jane-2002", "says": "Turtles lived here too. Their bones lay in the same sandbar as a young tyrannosaur that people named Jane." },
+    { "id": "tooth", "name": "a Tyrannosaurus tooth", "at": [-24, -7], "size": 0.2, "from": "pelvis-1996", "says": "Teeth like this left 58 bite marks on one Triceratops hip. They show that it fed there, not who killed it." },
+    { "id": "ginkgo", "name": "a ginkgo leaf", "at": [31, 3.5], "size": 0.12, "from": "few-others", "says": "Ginkgo trees grew here, but only a few. Their leaves look like small fans." }
+  ]
+}
