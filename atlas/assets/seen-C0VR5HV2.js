@@ -1,0 +1,1 @@
+import{r as e}from"./index-Ce7Adbio.js";var t=(t,n)=>t.stand||t.id&&e(t.id,n)?`from the ground`:t.side?`from the side`:`from above`,n=e=>`F`+t(e).slice(1);export{t as n,n as t};
