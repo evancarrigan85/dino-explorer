@@ -11,7 +11,7 @@ import { cl, mix } from './walk';
 const CALLS: Record<KidId, number> = { big: 400, middle: 455, little: 540 };
 export class Sounds extends Voice { private air?: AudioBuffer; private late: number[] = [];
   /** what the air does all the while: the wind of this land, no more than a breath of it */
-  still(v: Visit) { const C = v.glade.land, e = v.lens.eye().at; this.hear({ t: v.t, x: e[0], z: e[2], look: -Math.PI / 2, gust: 0.04 + 0.16 * C.wind, leaves: 0.4 * C.wood, water: 0, rain: 0, steps: [], thunder: [], calls: [] }); }
+  still(v: Visit) { const C = v.glade.land, e = v.lens.eye().at; this.hear({ t: v.t, x: e[0], z: e[2], look: -Math.PI / 2, gust: 0.04 + 0.16 * C.wind, leaves: 0.4 * C.wood, water: 0, rain: 0, thunder: [], ...v.air(), steps: [], calls: [] }); }
   /** one sound, heard by whoever you are; the camera always looks the same way, so that right is right */
   play(q: Sound, you: { x: number; z: number }, when = this.ctx.currentTime) { const C = this.ctx, far = Math.hypot(q.at[0] - you.x, q.at[2] - you.z), g = C.createGain(), pan = C.createStereoPanner(), f = C.createBiquadFilter(), b = cl(q.big), quiet = Math.exp(-far / (3.5 + 26 * b)), k = hash(Math.floor(q.t * 60), Math.floor(q.at[0] * 10), 5) /* (no two alike; the same visit sounds the same) */; pan.pan.value = cl((q.at[0] - you.x) / 6, -0.7, 0.7); f.type = 'lowpass'; f.frequency.value = 11000 * Math.exp(-far / 30) + 500; g.gain.value = 1; f.connect(g); g.connect(pan); pan.connect(this.master);
     const { sharp, dull } = this, on = (loud: number, step = false) => { const l = loud * quiet; if (l < 0.004) return 0; if (step) { this.late = this.late.filter(t => t > when - 0.4); if (this.late.length > 7) return 0; this.late.push(when); } return l; };

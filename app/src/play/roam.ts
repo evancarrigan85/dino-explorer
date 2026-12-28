@@ -37,6 +37,7 @@ export class Roam extends Visit { /** the animal that is with you */ host!: Anim
     super({ ...sheetFor(first.band.sheet), len: first.len }, show.place.land, who, ground, nameOf(first), play.who[first.band.id].sheet, { glade: field, beast: tell => b = make(first, tell) }); this.field = field; this.things = play.things.map(q => ({ ...q, got: 0 })); this.host = first; this.make = o => make(o, q => this.tell(q)); this.beasts.set(first.id, b); }
   private make: (o: Animal) => Beast;
   ready(): boolean { if (this.started) return super.ready(); if (!this.beast.ready()) return false; this.started = true; this.takes1(this.host, this.beast, 0); return super.ready(); } private started = false;
+  air() { const { gust, leaves, water, rain, thunder } = this.show.heard(this.T0 + this.t, this.lens.eye()); return { gust, leaves, water, rain, thunder }; }
   /** which animal's page what one finds out belongs to */ get kind() { return this.play.who[this.host.band.id].id ?? this.host.band.sheet; }
   protected get far() { return this.glade.wet(this.you.x, this.you.z) ? 'Here the water begins.' : 'You can walk no further this way.'; }
 

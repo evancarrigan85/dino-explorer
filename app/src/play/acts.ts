@@ -25,7 +25,7 @@ export const ACTS: Act[] = [
   { id: 'down', name: () => 'Hop down', fits: v => !!v.up, go: v => v.offLog(), line: () => 'You hop down.' },
   { id: 'leap', name: () => 'Jump', fits: v => !v.jump && !v.hop && v.you.v > 1.8, go: v => { if (trunk(v) !== null) v.onLog(); else v.leap(); }, line: () => 'You jump.' },
   /* (something lies at your feet that is worth a closer look: only where there is anything to pick up, play/roam.ts) */
-  { id: 'take', name: v => 'Pick up ' + v.thing()!.name, fits: v => !v.up && !nosed(v) && v.you.v < 1.7 && !!v.thing(), go: v => v.takes(), line: v => 'You pick up ' + v.took + '.' },
+  { id: 'take', name: v => 'Pick up ' + (v.thing()?.name ?? v.took) /* (it is in the hand already, and the button still has its picture) */, fits: v => !v.up && !nosed(v) && v.you.v < 1.7 && !!v.thing(), go: v => v.takes(), line: v => 'You pick up ' + v.took + '.' },
   { id: 'give', name: v => 'Hold out ' + the(v) + ' to the ' + v.called, fits: v => !!v.you.holds, go: v => { v.holdOut(); v.stir({ what: 'hand', who: v.you.id, about: 'animal', at: [v.you.x, v.you.z], strength: 0.3, because: 'you held it out' }); }, line: v => 'You hold out ' + the(v) + ' to the ' + v.called + '.' },
   /* (it has bowed, and waits to see whether you will do it too) */
   { id: 'bow', tells: true, name: v => 'Bow back to the ' + v.called, fits: v => !v.up && v.beast.sheet.wants === 'copy' && v.beast.doingWhat.startsWith('waits for you to') && !v.lost() /* (and you can see it) */, go: v => { v.bow(); v.stir({ what: 'low', who: v.you.id, at: [v.you.x, v.you.z], strength: 0.1, because: 'you did as it did' }); }, line: v => 'You bow to the ' + v.called + ', as it did.' },

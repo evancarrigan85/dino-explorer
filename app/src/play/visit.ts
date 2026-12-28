@@ -2,6 +2,7 @@
 // Nothing is staged: there is no order to it, no end and no clock. You go where your thumb says; the others go where their own natures say, through the very same steps (play/ways); the animal has its own day and notices (play/beast.ts).
 // Everything moves in steps of a sixtieth of a second, however often the picture is drawn, so that the same thumb always comes to the same visit; and whatever is begun is written down with what it came of (`log`).
 // It knows nothing of the page: it is handed a note a step (engine/hands.ts), and says what the stage must paint (`scene`), what stands on the big button (`act`), and what has just happened, in one line (`said`).
+import type { Heard as Heard1 } from '../engine/voice';
 import type { Sheet } from '../creatures/draw';
 import { BODIES } from '../creatures/body/plans';
 import type { V3 } from '../creatures/body/sculpt';
@@ -36,6 +37,7 @@ export interface Told { n: number; t: number; who: string; what: string; because
 /** where to stand to be somewhere, and what to do there */
 interface Goal { at: At; run: boolean; then: '' | 'animal' | 'dog' | 'log' | 'fern'; /** and pulls it up at once */ pull?: boolean; face: At | null; /** the place on the animal that was tapped, as it stands: it may walk on meanwhile */ on?: At; way: { t: number; p: At } | null; t: number }
 const DOGLAW = { off: 7, stop: 9, turn: 11, bend: 5, soon: 0.05 };
+export interface Weather { gust: number; leaves: number; water: number; rain: number; thunder: Heard1['thunder'] }
 export class Visit { t = 0; you!: One; readonly kids: One[]; readonly dog: One | null; readonly all: One[]; beast: Beast; readonly glade: Glade; readonly lens: Lens; readonly log: Told[] = []; /** and what of it is to be heard */ readonly heard: Heard; readonly stirs: Stir[] = []; readonly X0: number; body: Sheet;
   /** how one speaks of the animal; on the trunk: how far along it, and since when; what the hand is held out to; what there was to say last */
   called = 'animal'; up: { f: number; push: number; t: number } | null = null; handTo: '' | 'animal' | 'dog' = ''; said = ''; act: Act = ACTS[ACTS.length - 1]; /** 0 to 1: how much of you the animal hides */ hid = 0; /** how wide the picture is for its height, and how high it is, pixels */ frame = { aspect: 0.46, H: 844 };
@@ -44,6 +46,7 @@ export class Visit { t = 0; you!: One; readonly kids: One[]; readonly dog: One |
     this.kids = who.kids.map(k => new One(k, kidSheet(k, who.looks[k]), TALL[k])); const d = who.dog && castSheet(who.dog); this.dog = d ? new One(who.dog!, d, d.len) : null; this.all = this.dog ? [...this.kids, this.dog] : [...this.kids]; }
   /** the others hear what it does */
   protected heeds(q: { what: string; strength: number; of: number }) { const y = this.beast; this.stirs.push({ what: q.what, who: 'animal', at: [y.x, y.z], strength: q.strength, link: 1, t: this.t, because: 'it answers you', n: q.of }); if (this.stirs.length > 24) this.stirs.shift(); }
+  /** what the air does there now, for the ear; without it, a breath of the land’s own wind (play/sounds.ts) */ air(): Weather | null { return null; }
   /** something that lies at your feet and can be picked up; what it is called; and the picking up of it. There is nothing of the kind but in a whole place (play/roam.ts) */
   thing(): { name: string } | null { return null; } takes() { /* nothing here */ } took = '';
   /** has everybody a body? Then they are set down where the visit begins */

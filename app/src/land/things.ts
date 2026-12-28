@@ -3,6 +3,7 @@ import { grow, turn } from './shapes';
 import type { Country, Plant, V3 } from './world';
 const thing = (id: string, col: string, alt = col): Plant => ({ kind: 'thing-' + id, per: 0, from: 0, to: 0, h: [0.1, 0.3], col, alt });
 const LIST = [thing('leaf', '#b8862f', '#c96f2c'), thing('cone', '#8a5a34'), thing('lettuce', '#9cc46a', '#b7d47e'), thing('shell', '#6e6a48', '#8a8052'), thing('tooth', '#e9dcb8'), thing('ginkgo', '#d9b83e')];
+/** its two colours, for a picture of it by itself */ export const colourOf = (id: string): [string, string] => { const p = LIST.find(q => q.kind === 'thing-' + id)!; return [p.col, p.alt ?? p.col]; };
 /** a land in which such things can lie */
 export const withThings = (C: Country) => { for (const p of LIST) if (!C.plants.some(q => q.kind === p.kind)) C.plants.push(p); };
 /** a flat blade with an edge of its own: `r` says how far out it goes at each turn round; a little domed, so that the light finds it */
