@@ -64,7 +64,7 @@ Playwright and Chromium come with Claude Code cloud sessions. More commands, for
 
 ## Where things are
 
-`app/src/` the app (`Globe3D`, `GlobePlace` the place card, `GlobeTogether` food webs, `diorama/`) · `content/` animals, periods, briefs, sites · `tools/source/` the classic page and map data · `docs/DESIGN.md` the look · `docs/ART.md` scenes · `tools/README.md` data tools.
+`app/src/` the app (`Globe3D`, `GlobePlace` the place card, `GlobeTogether` food webs, `diorama/`) · `content/` animals, periods, briefs, sites · `tools/source/` the classic page and map data · `docs/DESIGN.md` the look · `docs/ART.md` scenes · `docs/GAMES.md` the small games · `tools/README.md` data tools.
 
 ## Network
 
