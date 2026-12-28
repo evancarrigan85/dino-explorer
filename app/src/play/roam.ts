@@ -19,7 +19,7 @@ import { Beast } from './beast';
 import type { At } from './glade';
 import { GIRTH, Meadow, type Bulk } from './meadow';
 import { STEP, Visit } from './visit';
-import { cl, mix, sm, wrap } from './walk';
+import { cl, mix, sm, wrap, type Wish } from './walk';
 /** content/play/<place>.json, as app/scripts/export-content.mjs hands it on */
 export interface Thing { id: string; name: string; at: At; size: number; /** where to look for it, as the notebook says */ hint: string; says: string; status: Find['status']; from: string }
 export interface PlaySheet { id: string; walk: { wide: At; deep: At }; green: [string, string]; who: Record<string, { /** its own page, if it has one */ id?: string; grazes: boolean; sheet: VisitSheet }>; things: Thing[] }
@@ -70,6 +70,12 @@ export class Roam extends Visit { /** the animal that is with you */ host!: Anim
   private marks() { const gap = 3 * STEP; for (const id of this.slots.keys()) if (!this.homes.has(id)) this.slots.delete(id); for (const [id, H] of this.homes) { const S = H.g.slot, q = this.slots.get(id); /* (it runs a tick behind, so that it never has to guess) */ this.slots.set(id, q ? { x: q.x + q.vx * gap, z: q.z + q.vz * gap, h: q.h + q.vh * gap, t: this.t, vx: (S.x - q.x - q.vx * gap) / gap, vz: (S.z - q.z - q.vz * gap) / gap, vh: wrap(S.h - q.h - q.vh * gap) / gap } : { x: S.x, z: S.z, h: S.h, t: this.t, vx: 0, vz: 0, vh: 0 }); } }
   step(n: Note) { if (this.ticks++ % 3 === 0) { this.others(); this.marks(); if (this.wanted && (this.wanted.till < this.t || this.meets(this.wanted.o))) { const yes = this.wanted.till >= this.t; this.wanted = null; if (yes) this.toBeast(); } if (this.you && this.ticks % 12 === 1) this.chooses(); }
     super.step(n); const b = this.beast, g = this.guest, k = Math.max(0.6, b.slow); this.fade = Math.max(0, this.fade - STEP / (0.9 * k)); g.x = b.x; g.z = b.z; g.h = b.h; g.much = 1 - sm(0, 1, this.fade); g.goes = Math.max(0, g.goes - STEP); for (const H of [...this.homes.values()]) this.goes1(H); this.picks(); }
+
+  /** somebody's body is in the way, and one goes on pushing: then one goes round it, the shorter way, for as long as one pushes on (nobody means to stand there with their nose against a side; and here there are many sides) */
+  private shoved = 0; private about1: { h: number; to: At; p: At; at: number } | null = null;
+  protected past(w: Wish): Wish | null { const r = super.past(w), G = this.field, y = this.you, c = Math.cos(w.h), s = Math.sin(w.h); if (r) { this.shoved = 0; this.about1 = null; return r; } let A = this.about1; if (A && (Math.abs(wrap(A.h - w.h)) > 0.6 || Math.hypot(A.to[0] - y.x, A.to[1] - y.z) < 0.6)) A = this.about1 = null;
+    if (!A) { this.shoved = y.v < 0.3 && !G.clear([y.x, y.z], [y.x + c * 0.7, y.z + s * 0.7], y.room * 0.9) ? this.shoved + STEP : 0; if (this.shoved < 0.6) return null; for (const l of [2, 3.5, 5, 7, 9]) { const q: At = [y.x + c * l, y.z + s * l], o = G.out(q[0], q[1], y.room + 0.1); if (Math.hypot(o[0] - q[0], o[1] - q[1]) < 0.7) { A = { h: w.h, to: o, p: o, at: -9 }; break; } } this.shoved = 0; if (!A) return null; this.about1 = A; }
+    if (this.t - A.at > 0.2) { A.at = this.t; A.p = G.way([y.x, y.z], A.to, y.room + 0.1); } return { h: Math.atan2(A.p[1] - y.z, A.p[0] - y.x), v: w.v }; }
 
   // ── what lies there ──
   private lies(q: Thing & { got: number }) { return !q.got; }
