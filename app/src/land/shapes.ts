@@ -1,7 +1,7 @@
 // What grows in the lands, as solid things: a trunk with limbs, and leaves on cards cut out by the texture packs. Each is made once, one unit tall, in a few builds; the stage (engine/stage.ts) sets
 // thousands of them out, bends them in the wind and lights them. A light build of each stands in for those far away.
 import { layer } from '../textures/packs';
-import { logAt, rnd, type Kind, type V3 } from './world';
+import { giantAt, logAt, rnd, type Kind, type V3 } from './world';
 /** place 3, facing 3, spot on its picture 2, and: stuff (0 bark, 1 leaf, 2 blade, 3 stone), which picture, how far the wind moves it, how much sky it sees */
 export const STEP = 12;
 export interface Shape { v: Float32Array; i: Uint16Array }
@@ -48,7 +48,7 @@ export function shape(kind: Kind, k: number, far: boolean): Shape { const M = ne
   else if (kind === 'arch') { // a wall of rock that the wind has made a hole in
     const n = far ? 8 : 14, m = far ? 14 : 34; turn(M, n, m, (f, a) => { const q = Math.PI * (1.02 - 1.04 * f), X = Math.cos(q) * 0.62, Y = Math.sin(q) ** 0.72 * 0.80 || 0, thick = 0.12 + 0.10 * Math.abs(Math.cos(q)) ** 2 + 0.03 * Math.sin(f * 21 + k), c = Math.cos(a), s = Math.sin(a), e = 1 + 0.12 * Math.sin(a * 3 + f * 9) + 0.10 * Math.sin(f * 37); return [X + Math.cos(q) * c * thick * e, Math.max(-0.05, (Number.isFinite(Y) ? Y : 0) + Math.sin(q) * c * thick * e), s * thick * 0.9 * e]; }, 3, 1); }
   else if (kind === 'giant') { // a forest giant: a trunk held up by walls of root, and vines let down from where nobody can see
-    const n = far ? 10 : 40, m = far ? 8 : 26; turn(M, n, m, (f, a) => { const y = f * f * 0.80, b = Math.exp(-y * 21), fin = Math.pow(Math.abs(Math.cos(a * 2.5 + k + y * 3)), 5), w = 0.030 - 0.012 * y + b * (0.012 + 0.092 * fin * (0.7 + 0.5 * Math.sin(a + k))); return [Math.cos(a) * w + 0.02 * Math.sin(y * 4 + k), y - 0.01, Math.sin(a) * w]; }, 0, 0);
+    const n = far ? 10 : 40, m = far ? 8 : 26; turn(M, n, m, (f, a) => { const y = f * f * 0.80, w = giantAt(y, a, k); return [Math.cos(a) * w + 0.02 * Math.sin(y * 4 + k), y - 0.01, Math.sin(a) * w]; }, 0, 0);
     for (let i = 0; i < (far ? 4 : 8); i++) { const a = i * 2.4 + k, d = 0.16 + 0.12 * R(i, 1), y = 0.50 + 0.36 * R(i, 2), c: V3 = [Math.cos(a) * d, y, Math.sin(a) * d]; if (!far) M.limb([[[0, y - 0.14, 0], 0.010], [[c[0] * 0.6, y - 0.03, c[2] * 0.6], 0.007], [c, 0.004]], 6, 0.02, 0.08, 0.5); crown(M, c, [0.15, 0.075, 0.15], far ? 16 : 52, far ? 0.10 : 0.052, 'broad', i * 5 + k, 0.10, [0, 0.55, 0]); }
     if (!far) for (let i = 0; i < 9; i++) { const a = i * 2.4 + k + 1, d = 0.05 + 0.15 * R(i, 5), top = 0.56, end = 0.05 + 0.20 * R(i, 6), L: [V3, number][] = []; for (let j = 0; j <= 8; j++) { const f = j / 8; L.push([[Math.cos(a) * d * (1 - 0.25 * Math.sin(f * 3)), top + (end - top) * f, Math.sin(a) * d * (1 - 0.25 * Math.sin(f * 3 + 1))], 0.0011]); } M.limb(L, 4, 0.0, 0.5, 0.6); for (let j = 1; j < 8; j++) if (R(i * 9 + j, 7) > 0.35) { const p = L[j][0], q = R(i * 9 + j, 8) * 6.283; M.leaf(p, [Math.cos(q), -0.8, Math.sin(q)], [-Math.sin(q), 0, Math.cos(q)], 0.026, 0.024, 'broad', i + j, 0.4, 0.6); } } }
   else if (kind === 'log') { // a tree that fell a long time ago, its roots in the air at one end. It lies along the ground with its whole length (`logAt`); what grows at its foot stands on the ground (land/world.ts, `growth`), and the moss on its back is painted

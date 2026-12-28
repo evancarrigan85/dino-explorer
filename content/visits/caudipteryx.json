@@ -1,0 +1,6 @@
+{
+  "family": "oviraptors",
+  "wants": "copy",
+  "answers": { "rush": "plays", "still": "bows for you", "offer": "smells it and leaves it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+  "finds": [{ "by": "tail", "line": "how 1" }, { "by": "side", "line": "how 0" }, { "by": "nose", "line": "how 2" }]
+}

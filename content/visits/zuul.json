@@ -1,0 +1,6 @@
+{
+  "family": "ankylosaurs",
+  "wants": "knock",
+  "answers": { "rush": "plays", "still": "knocks for you", "offer": "takes it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+  "finds": [{ "by": "side", "line": "how 0" }, { "by": "tail", "line": "how 1" }]
+}

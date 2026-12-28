@@ -1,0 +1,6 @@
+{
+  "family": "spinosaurs",
+  "wants": "smell",
+  "answers": { "rush": "stands still", "still": "stoops to look", "offer": "smells it and leaves it", "behind": "looks over its shoulder", "away": "comes along" },
+  "finds": [{ "by": "nose", "line": "how 0" }, { "by": "nose again", "line": "how 1" }, { "by": "side", "line": "how 2" }]
+}

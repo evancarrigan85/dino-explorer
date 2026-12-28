@@ -1,0 +1,6 @@
+{
+  "family": "raptors",
+  "wants": "copy",
+  "answers": { "rush": "plays", "still": "bows for you", "offer": "smells it and leaves it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+  "finds": [{ "by": "side", "line": "how 0" }, { "by": "tail", "line": "how 2" }, { "by": "nose", "line": "job" }]
+}
