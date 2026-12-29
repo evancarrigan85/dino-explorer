@@ -58,7 +58,7 @@ export class Glade { /** as far as you can walk */ readonly wide: At; readonly d
   /** how far a place is from the nearest thing one could walk into */
   near(x: number, z: number): number { return Math.min(this.beast ? this.by(x, z) : 9, this.solid(x, z)); }
   /** and from the animal alone */
-  by(x: number, z: number): number { const b = this.beast; if (!b) return 9; const c = Math.cos(b.h), s = Math.sin(b.h), dx = x - b.x, dz = z - b.z; const u = dx * c + dz * s, v = -dx * s + dz * c; return b.f.at(u, v) + b.f.beyond(u, v) /* (or whoever is far off would be three metres from it) */; }
+  by(x: number, z: number): number { const b = this.beast; if (!b) return 9; const c = Math.cos(b.h), s = Math.sin(b.h), dx = x - b.x, dz = z - b.z; return b.f.at(dx * c + dz * s, -dx * s + dz * c); }
   off(x: number, z: number): At { const e = 0.05, a = this.near(x + e, z) - this.near(x - e, z), b = this.near(x, z + e) - this.near(x, z - e), l = Math.hypot(a, b); return l < 1e-5 ? [0, 1] : [a / l, b / l]; }
   /** the nearest place to this that is `r` clear of everything, and on this ground */
   out(x: number, z: number, r: number): At { for (let i = 0; i < 40; i++) { const d = this.near(x, z); if (d >= r) break; const [a, b] = this.off(x, z), k = Math.max(0.02, (r - d) * 0.9); x += a * k; z += b * k; } return this.keep(x, z); }
