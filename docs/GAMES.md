@@ -36,7 +36,7 @@ So the controls are the same everywhere (docs/VISIT.md: a thumb walks, one big b
 - Nobody is caught, eaten or hurt.
 
 ## Order
-1. Hell Creek gets *Draw what you see* and *Creep up*, then *Whose teeth?* and *Out of sight*. Evan sees it.
+1. Hell Creek gets *Draw what you see* and *Creep up* (both built, 28 Dec; how they work is in `docs/VISIT.md`, “A whole place”), then *Whose teeth?* and *Out of sight*. Evan sees it.
 2. Then the scenes one at a time. Each needs a land one can stand in, which is most of the work: today only Hell Creek has one. Laetoli and White Sands next, for *Step in its tracks*: real footprints, and most of it documented.
 3. The seas last, with *Up for air*.
 
