@@ -2,6 +2,7 @@
 // Nothing is staged: there is no order to it, no end and no clock. You go where your thumb says; the others go where their own natures say, through the very same steps (play/ways); the animal has its own day and notices (play/beast.ts).
 // Everything moves in steps of a sixtieth of a second, however often the picture is drawn, so that the same thumb always comes to the same visit; and whatever is begun is written down with what it came of (`log`).
 // It knows nothing of the page: it is handed a note a step (engine/hands.ts), and says what the stage must paint (`scene`), what stands on the big button (`act`), and what has just happened, in one line (`said`).
+import type { Sight } from './draw';
 import type { Heard as Heard1 } from '../engine/voice';
 import type { Sheet } from '../creatures/draw';
 import { BODIES } from '../creatures/body/plans';
@@ -17,7 +18,7 @@ import type { Note } from '../engine/hands';
 import { onPage, type Being, type Scene } from '../engine/stage';
 import { ray } from '../engine/touch';
 import { COUNTRIES } from '../land/world';
-import { ACTS, palm, type Act } from './acts';
+import { ACTS, nosed, palm, type Act } from './acts';
 import type { Find, VisitSheet } from './answers';
 import { Beast, type Near, type Says } from './beast';
 import { CLEAR, Glade, type At } from './glade';
@@ -103,6 +104,8 @@ export class Visit { t = 0; you!: One; readonly kids: One[]; readonly dog: One |
   /** since when the button has shown what it shows: no picture on it is gone before one has seen it, and a press does what was shown */ private shown = -9;
   onLog() { const L = this.glade.log!, y = this.you, [f] = this.glade.alongLog(L, y.x, y.z), g = cl(f, 0.1, 0.92), [x, z, up] = this.glade.onLog(L, g); this.hop = { from: [y.x, 0, y.z], to: [x, up - this.glade.high(x, z), z], h: Math.cos(y.h - L.turn) >= 0 ? L.turn : wrap(L.turn + Math.PI), t: this.t, long: 0.52, on: true, f: g }; y.low = false; y.v = 0; this.goal = null; this.stir({ what: 'climb', who: y.id, at: [x, z], strength: 0.25, because: 'you climbed on the trunk' }); }
   offLog(now = false) { const L = this.glade.log!, u = this.up, y = this.you; if (!u) return; const side = this.pushing ? Math.sin(this.pushing.h - L.turn) >= 0 ? 1 : -1 : Math.cos(L.turn) >= 0 ? 1 : -1, lands = (q: number, f: number) => { const [x, z, , r] = this.glade.onLog(L, f), n = L.turn + q * Math.PI / 2, p = this.glade.out(x + Math.cos(n) * (r + 0.42), z + Math.sin(n) * (r + 0.42), y.room + 0.02); return { n, p, free: this.glade.near(...p) >= y.room * 0.9 && this.glade.by((p[0] + y.x) / 2, (p[1] + y.z) / 2) > 0.1 }; }, all = [side, -side].flatMap(q => [0, 0.05, -0.05, 0.1, -0.1].map(d => lands(q, Math.max(0.05, Math.min(0.95, u.f + d))))), { n, p } = all.find(q => q.free) ?? all[0]; /* (where the animal stands against the trunk one hops down beside it, or on the other side) */ this.up = null; this.hop = { from: [y.x, y.y, y.z], to: [p[0], 0, p[1]], h: n, t: now ? this.t - 1 : this.t, long: 0.42, on: false, f: 0 }; if (!now) this.stir({ what: 'hop', who: y.id, at: p, strength: 0.4, because: 'you hopped down' }); }
+
+  /** what there is to draw from here, if anything; the last there was; and what you drew last (play/draw.ts; only a whole place has them, play/roam.ts) */ sight: Sight | null = null; sight0: Sight | null = null; drew: { s: Sight; t: number } | null = null; draws() {} /** is it better to hold out a hand just now? Its nose is at you, and it is itself what there is to draw */ away1(): boolean { return nosed(this); }
 
   // ── one step ──
   step(n: Note) { const d = STEP; this.t += d; const t = this.t, y = this.you; if (n.to) this.tapped(...n.to); if (n.next) this.next(); if (n.act) this.press(); if (n.call) this.call(); this.yours(n); if (this.tick++ % 6 === 0) this.arrow(); const me = this.you;

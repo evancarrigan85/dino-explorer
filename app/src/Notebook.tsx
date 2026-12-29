@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import { Creature } from './creatures/Lazy';
 import { Badge } from './Evidence';
-import { foundOf } from './engine/book';
+import { drawings, foundOf } from './engine/book';
 import { count, forget, onNote, page } from './engine/notes';
 import { canWalk, playOf } from './play/plays';
+import { Drawings } from './play/Drawings';
 import type { PlaySheet } from './play/roam';
 import { piece } from './pieces';
 import type { Status } from './types';
@@ -23,5 +24,6 @@ export function Notebook({ place, title, who, onShut, onFind }: { place: string;
     <ul className="note-all">{who.map(w => { const saw = P.saw[w.name] || {}, feels = ([...new Set([...w.can, ...Object.keys(saw)])] as Regard[]).sort((a, b) => +!saw[a] - +!saw[b]), found = foundOf(w.sheet).filter(f => marks[f]), known = P.met.includes(w.name) || Object.keys(saw).length > 0 || foundOf(w.sheet).length > 0; return <li key={w.name} className={known ? 'known' : ''}>
       <button className="note-who" onClick={() => onFind(w.name)} aria-label={`Go to the ${w.name}`}><span className="note-pic"><Creature id={w.sheet} /></span><b>{known ? w.name : 'Who is this?'}</b></button>
       <ul className="note-feels">{found.map(f => <li key={f} className="got"><b>You found out:</b> <Badge s={marks[f]} /> {f}</li>)}{feels.map(f => saw[f] ? <li key={f} className="got"><b>{FEELS[f]}.</b> {saw[f]}</li> : <li key={f}><b>{FEELS[f]}:</b> not seen yet</li>)}</ul></li>; })}</ul>
+    {play && !!play.draw.length && <Drawings place={place} draw={play.draw} />}
     {play && <section className="note-things"><h3>What you picked up</h3>{have.length ? <ul>{have.map(q => <li key={q.id}><Part id="things" by="side" thing={q.id} got px={56} /><p><b>{q.name[0].toUpperCase() + q.name.slice(1)}.</b> <Badge s={q.status} /> {q.says}</p></li>)}</ul> : <p>Nothing yet. Press Play, and see what lies about.</p>}</section>}
-    <p className="note-how">What each animal had to fend with, and who ate whom, come from fossils. What it does here is imagined. This page is kept on this device only. {(got > 0 || Object.keys(P.found).length > 0) && (sure ? <><button className="link" onClick={() => { forget(place); setSure(false); }}>Yes, rub it out</button> <button className="link" onClick={() => setSure(false)}>Keep it</button></> : <button className="link" onClick={() => setSure(true)}>Start this page again</button>)}</p></aside>; }
+    <p className="note-how">What each animal had to fend with, and who ate whom, come from fossils. What it does here is imagined. This page is kept on this device only. {(got > 0 || Object.keys(P.found).length > 0 || Object.keys(drawings(place)).length > 0) && (sure ? <><button className="link" onClick={() => { forget(place); setSure(false); }}>Yes, rub it out</button> <button className="link" onClick={() => setSure(false)}>Keep it</button></> : <button className="link" onClick={() => setSure(true)}>Start this page again</button>)}</p></aside>; }

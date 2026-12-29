@@ -2,8 +2,9 @@
 // fits, what it is called, and what becomes of it when it is pressed. Everything one does is told to the others by `stir`.
 import type { V3 } from '../creatures/body/sculpt';
 import type { Visit } from './visit';
+import { DOES } from './draw';
 import { wrap } from './walk';
-export type Icon = 'hand' | 'dog' | 'up' | 'down' | 'low' | 'stand' | 'let' | 'give' | 'pick' | 'knock' | 'leap' | 'drop' | 'bow' | 'take';
+export type Icon = 'hand' | 'dog' | 'up' | 'down' | 'low' | 'stand' | 'let' | 'give' | 'pick' | 'knock' | 'leap' | 'drop' | 'bow' | 'take' | 'draw';
 export interface Act { id: Icon; /** what the button is called while this is on it */ name(v: Visit): string; /** does it fit here? */ fits(v: Visit): boolean; go(v: Visit): void; /** the one quiet line that says what came of it */ line(v: Visit): string; /** and is it written on the picture too, because one would not know it otherwise? */ tells?: boolean }
 const faces = (v: Visit, x: number, z: number, wide = 1.15) => Math.abs(wrap(Math.atan2(z - v.you.z, x - v.you.x) - v.you.h)) < wide, REACH = 1.1;
 /** at the trunk, facing it: how far along it */
@@ -29,6 +30,8 @@ export const ACTS: Act[] = [
   { id: 'give', name: v => 'Hold out ' + the(v) + ' to the ' + v.called, fits: v => !!v.you.holds, go: v => { v.holdOut(); v.stir({ what: 'hand', who: v.you.id, about: 'animal', at: [v.you.x, v.you.z], strength: 0.3, because: 'you held it out' }); }, line: v => 'You hold out ' + the(v) + ' to the ' + v.called + '.' },
   /* (it has bowed, and waits to see whether you will do it too) */
   { id: 'bow', tells: true, name: v => 'Bow back to the ' + v.called, fits: v => !v.up && v.beast.sheet.wants === 'copy' && v.beast.doingWhat.startsWith('waits for you to') && !v.lost() /* (and you can see it) */, go: v => { v.bow(); v.stir({ what: 'low', who: v.you.id, at: [v.you.x, v.you.z], strength: 0.1, because: 'you did as it did' }); }, line: v => 'You bow to the ' + v.called + ', as it did.' },
+  /* (you sit quite still, and one of them does something that is not in your notebook yet: play/draw.ts) */
+  { id: 'draw', name: v => { const s = v.sight ?? v.sight0; return s ? `Draw the ${s.name} ${DOES[s.does]}` : 'Draw it'; }, fits: v => !!v.sight && v.you.low && v.you.v < 0.3 && !v.away1(), go: v => v.draws(), line: v => v.drew ? `You drew the ${v.drew.s.name} ${DOES[v.drew.s.does]}.` : 'It has stopped. Wait a little.' },
   { ...KNOCK, fits: v => knocks(v) && game(v) },
   { id: 'dog', name: v => v.dog!.id === 'stuart' ? 'Hold out a hand to Stuart' : 'Hold out a hand to Declan', fits: v => !!v.dog && !nosed(v) && v.came4 !== 'log' && !(v.came4 === 'animal' && v.gapTo() < 2.8) && !v.declined() && Math.hypot(v.dog.x - v.you.x, v.dog.z - v.you.z) < (v.dog.id === 'declan' ? 1.9 : REACH) && faces(v, v.dog.x, v.dog.z, 0.9) && (v.came4 === 'dog' || v.glade.by(v.you.x, v.you.z) > REACH && !knocks(v) && (v.dog.id === 'declan' || !v.within(true))) /* (Stuart is always there; a fern at your feet is what you came for) */, go: v => { const d = v.dog!; v.you.low = true; v.handTo = 'dog'; v.you.do('hand', v.t, { to: [d.x, d.L * 0.5, d.z] }); v.stir({ what: 'hand', who: v.you.id, about: d.id, at: [v.you.x, v.you.z], strength: 0.3, because: 'you held it out' }); }, line: v => 'You get down and hold out a hand to ' + (v.dog!.id === 'stuart' ? 'Stuart.' : 'Declan.') },
   HAND,

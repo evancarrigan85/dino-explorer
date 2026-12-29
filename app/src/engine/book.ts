@@ -8,7 +8,13 @@ const sound = (v: unknown): v is Record<string, never> => !!v && typeof v === 'o
 /** a page of it, whatever may be written there */
 export const leaf = (place: string): Leaf => { const p = book()[place]; return { met: Array.isArray(p?.met) ? p.met : [], saw: sound(p?.saw) ? p.saw : {}, found: sound(p?.found) ? p.found : {} }; };
 export const onNote = (f: () => void) => { ears.add(f); return () => { ears.delete(f); }; };
-export const forget = (place: string) => { delete book()[place]; keep(); };
+/** what you drew in a place (play/sketch.ts), by who it was and what it did: small pictures, on a page of their own, so that a full one never costs a word of the rest */
+const DREW = 'before-us-drawings'; let pics: Record<string, Record<string, string>> | null = null;
+const album = () => { if (pics) return pics; try { const v = JSON.parse(localStorage.getItem(DREW) || '{}'); pics = sound(v) ? v : {}; } catch { pics = {}; } return pics!; }, keep2 = () => { try { localStorage.setItem(DREW, JSON.stringify(pics)); } catch { /* kept until the page is closed */ } ears.forEach(f => f()); };
+/** (only what is a picture: this goes into the page) */
+export const drawings = (place: string): Record<string, string> => { const p = album()[place]; return sound(p) ? Object.fromEntries(Object.entries(p as Record<string, unknown>).filter((q): q is [string, string] => typeof q[1] === 'string' && q[1].startsWith('data:image/'))) : {}; };
+export const keepDrawing = (place: string, key: string, src: string) => { album()[place] = { ...drawings(place), [key]: src }; keep2(); };
+export const forget = (place: string) => { delete book()[place]; keep(); if (album()[place]) { delete album()[place]; keep2(); } };
 /** found out by doing it, about this animal: true the first time. Nothing is counted */
 export function foundNote(place: string, name: string, line: string): boolean { const p = leaf(place), L = Array.isArray(p.found[name]) ? p.found[name] : []; if (L.includes(line)) return false; book()[place] = { ...p, found: { ...p.found, [name]: [...L, line] } }; keep(); return true; }
 export const hasFound = (place: string, name: string): string[] => { const L = leaf(place).found[name]; return Array.isArray(L) ? L : []; };

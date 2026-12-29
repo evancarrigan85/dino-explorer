@@ -12,6 +12,13 @@
     "thes": { "grazes": 1, "wants": "smell", "answers": { "rush": "draws back", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "goes past and waits" },
       "finds": [{ "by": "side", "from": "where-they-lived", "says": "Its bones turn up most often in the sand that rivers left. That is a clue that it lived near the water, not proof." }] }
   },
+  "draw": [
+    { "band": "duck", "name": "Edmontosaurus", "does": ["drink", "eat", "rest", "look", "young", "walk"] },
+    { "band": "trike", "name": "Triceratops", "does": ["drink", "eat", "rest", "look", "young", "walk"] },
+    { "band": "ank", "name": "Ankylosaurus", "does": ["eat", "rest", "walk"] },
+    { "band": "thes", "name": "Thescelosaurus", "does": ["look", "walk"] },
+    { "band": "rex", "name": "Tyrannosaurus", "does": ["rest", "look", "walk"] }
+  ],
   "things": [
     { "id": "leaf", "name": "a lobed leaf", "at": [-3.5, 3.2], "size": 0.17, "from": "trees", "hint": "It lies in the middle of the meadow, among the leafy plants.", "says": "Most trees here were small broadleaf trees, and many had leaves with lobes, like this one." },
     { "id": "cone", "name": "a cone", "at": [5.5, -5.2], "size": 0.09, "from": "sand", "hint": "It lies on the bare mud, close to the river.", "says": "Cones and needles from conifers were washed up on the sandbars, with wood and leaves." },
