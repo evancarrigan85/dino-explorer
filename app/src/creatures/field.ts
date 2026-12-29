@@ -10,6 +10,8 @@ export class Field { private n: number; private m: number; private d: Float32Arr
     for (let j = 0; j < this.m; j++) for (let i = 0; i < this.n; i++) see(i, j, F); for (let j = this.m - 1; j >= 0; j--) for (let i = this.n - 1; i >= 0; i--) see(i, j, B); }
   readonly c: number;
   at(x: number, z: number) { const u = cl((x - this.x0) / this.c, 0, this.n - 1.001), v = cl((z - this.z0) / this.c, 0, this.m - 1.001), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, q = j * this.n + i, D = this.d; return (D[q] * (1 - f) + D[q + 1] * f) * (1 - g) + (D[q + this.n] * (1 - f) + D[q + this.n + 1] * f) * g; }
+  /** how far a place lies outside the piece of ground this knows: `at` says there only what holds at its edge */
+  beyond(x: number, z: number) { return Math.hypot(Math.max(0, this.x0 - x, x - this.x0 - (this.n - 1) * this.c), Math.max(0, this.z0 - z, z - this.z0 - (this.m - 1) * this.c)); }
   /** straight away from it */
   off(x: number, z: number): [number, number] { const e = this.c, a = this.at(x + e, z) - this.at(x - e, z), b = this.at(x, z + e) - this.at(x, z - e), l = Math.hypot(a, b); return l < 1e-5 ? [0, 1] : [a / l, b / l]; }
   /** the nearest place to this that is `r` clear of it */
