@@ -19,14 +19,15 @@ import { COUNTRIES } from '../land/world';
 import { withThings } from '../land/things';
 import type { Find, VisitSheet } from './answers';
 import { Beast } from './beast';
+import { Creep } from './creep';
 import { DOES, keyOf, MOMENTS, shows, type Box, type Moment, type Draws, type Sight, type Skins } from './draw';
 import type { At } from './glade';
 import { GIRTH, Meadow, type Bulk } from './meadow';
-import { STEP, Visit } from './visit';
+import { STEP, Visit, type Goal } from './visit';
 import { cl, mix, sm, wrap, type Wish } from './walk';
 /** content/play/<place>.json, as app/scripts/export-content.mjs hands it on */
 export interface Thing { id: string; name: string; at: At; size: number; /** where to look for it, as the notebook says */ hint: string; says: string; status: Find['status']; from: string }
-export interface PlaySheet { id: string; walk: { wide: At; deep: At }; green: [string, string]; who: Record<string, { /** its own page, if it has one */ id?: string; grazes: boolean; sheet: VisitSheet }>; things: Thing[]; /** whom one can draw here, and doing what */ draw: Draws[] }
+export interface PlaySheet { id: string; walk: { wide: At; deep: At }; green: [string, string]; who: Record<string, { /** its own page, if it has one */ id?: string; grazes: boolean; /** one creeps up on it (play/creep.ts) */ shy?: boolean; sheet: VisitSheet }>; things: Thing[]; /** whom one can draw here, and doing what */ draw: Draws[] }
 /** one that is on its way back to its round */
 interface Home { o: Animal; g: Guest; v: number; w: number; since: number; from: number; stuck: number; /** it has caught up, and what is left of the way to its own spot */ left: { x: number; z: number; h: number; t: number; long: number } | null }
 const bulk = (o: Animal, tall: number): Bulk => ({ id: o.id, x: o.x, z: o.z, h: o.h, len: o.len, tall });
@@ -60,7 +61,7 @@ export class Roam extends Visit { /** the animal that is with you */ host!: Anim
   /** how far you are from one of them */
   private to1(o: Bulk) { return Meadow.to(o, this.you.x, this.you.z); }
   private reach(o: Animal) { return !!this.play.who[o.band.id] && o.z > this.field.back(o.x) - 3.5 && o.x > this.field.wide[0] - 2 && o.x < this.field.wide[1] + 2; }
-  private chooses() { if (this.t - this.since < KEPT || this.beast.busy && this.away() < 7 || this.touching || this.handTo === 'animal' || this.goal?.then === 'animal' || this.hop || this.up) return; const B = this.beast, mine = this.to1({ id: '', x: B.x, z: B.z, h: B.h, len: B.len, tall: B.tall }); let best: Animal | null = null, d = Math.min(NEAR, 0.62 * mine - 0.3); if (mine > 16) d = Math.max(d, 0.62 * mine); for (const o of this.show.all) { if (o.id === this.host.id || !this.reach(o)) continue; const k = this.to1(bulk(o, 1)); if (k < d) { d = k; best = o; } } if (best) this.meets(best); }
+  private chooses() { if (this.t - this.since < KEPT || this.creep.on /* (you are creeping up on this one) */ || this.beast.busy && this.away() < 7 || this.touching || this.handTo === 'animal' || this.goal?.then === 'animal' || this.hop || this.up) return; const B = this.beast, mine = this.to1({ id: '', x: B.x, z: B.z, h: B.h, len: B.len, tall: B.tall }); let best: Animal | null = null, d = Math.min(NEAR, 0.62 * mine - 0.3); if (mine > 16) d = Math.max(d, 0.62 * mine); for (const o of this.show.all) { if (o.id === this.host.id || !this.reach(o)) continue; const k = this.to1(bulk(o, 1)); if (k < d) { d = k; best = o; } } if (best) this.meets(best); }
   /** the others, as they are now */
   private others() { const S = this.show; S.live(this.T0 + this.t); this.field.herd = S.all.filter(o => o.id !== this.host.id && o.up === undefined).map(o => bulk(o, S.tall(o))); for (const o of S.all) { const q = this.vs.get(o.id), dt = q ? this.t - q.t : 0; this.vs.set(o.id, { x: o.x, z: o.z, t: this.t, v: q && dt > 0 ? mix(q.v, Math.hypot(o.x - q.x, o.z - q.z) / dt, 0.4) : 0 }); } this.free(); }
   /** back to where its round would have it, on its own feet: a little quicker than it walks, till it has caught up; then it falls in */
@@ -76,7 +77,7 @@ export class Roam extends Visit { /** the animal that is with you */ host!: Anim
   private slots = new Map<string, { x: number; z: number; h: number; t: number; vx: number; vz: number; vh: number }>(); private slotOf(id: string, g: Guest, caught = 0) { let q = this.slots.get(id); if (!q) this.slots.set(id, q = { ...g.slot, t: this.t, vx: 0, vz: 0, vh: 0 }); const u = this.t - q.t + caught * 3 * STEP; /* (caught: by the time it falls in, it is no longer a tick behind) */ return { x: q.x + q.vx * u, z: q.z + q.vz * u, h: q.h + q.vh * u, vx: q.vx, vz: q.vz }; }
   private marks() { const gap = 3 * STEP; for (const id of this.slots.keys()) if (!this.homes.has(id)) this.slots.delete(id); for (const [id, H] of this.homes) { const S = H.g.slot, q = this.slots.get(id); /* (it runs a tick behind, so that it never has to guess) */ this.slots.set(id, q ? { x: q.x + q.vx * gap, z: q.z + q.vz * gap, h: q.h + q.vh * gap, t: this.t, vx: (S.x - q.x - q.vx * gap) / gap, vz: (S.z - q.z - q.vz * gap) / gap, vh: wrap(S.h - q.h - q.vh * gap) / gap } : { x: S.x, z: S.z, h: S.h, t: this.t, vx: 0, vz: 0, vh: 0 }); } }
   step(n: Note) { if (this.ticks++ % 3 === 0) { this.others(); this.marks(); if (this.wanted && (this.wanted.till < this.t || this.meets(this.wanted.o))) { const yes = this.wanted.till >= this.t; this.wanted = null; if (yes) this.toBeast(); } if (this.you && this.ticks % 12 === 1) this.chooses(); }
-    super.step(n); const b = this.beast, g = this.guest, k = Math.max(0.6, b.slow); this.fade = Math.max(0, this.fade - STEP / (0.9 * k)); g.x = b.x; g.z = b.z; g.h = b.h; g.much = 1 - sm(0, 1, this.fade); g.goes = Math.max(0, g.goes - STEP); for (const H of [...this.homes.values()]) this.goes1(H); this.picks(); this.hand2(); if (this.ticks % 12 === 5) this.watches(); }
+    super.step(n); const b = this.beast, g = this.guest, k = Math.max(0.6, b.slow); this.fade = Math.max(0, this.fade - STEP / (0.9 * k)); g.x = b.x; g.z = b.z; g.h = b.h; g.much = 1 - sm(0, 1, this.fade); g.goes = Math.max(0, g.goes - STEP); for (const H of [...this.homes.values()]) this.goes1(H); this.picks(); this.hand2(); this.creeps(); if (this.ticks % 12 === 5) this.watches(); }
 
   /** somebody's body is in the way, and one goes on pushing: then one goes round it, the shorter way, for as long as one pushes on (nobody means to stand there with their nose against a side; and here there are many sides) */
   private shoved = 0; private about1: { h: number; to: At; p: At; at: number } | null = null;
@@ -94,6 +95,12 @@ export class Roam extends Visit { /** the animal that is with you */ host!: Anim
   to2(q: Thing & { got: number }) { const y = this.you, dx = y.x - q.at[0], dz = y.z - q.at[1], l = Math.hypot(dx, dz) || 1; this.goTo([q.at[0] + dx / l * 0.38, q.at[1] + dz / l * 0.38], false, '', q.at); this.fetch = q; this.ring = { at: q.at, t: this.t }; this.said = 'You go to ' + q.name + '.'; }
   private picks() { const H = this.hand1, y = this.you; if (this.fetch) { const l = Math.hypot(this.fetch.at[0] - y.x, this.fetch.at[1] - y.z); if (this.fetch.got) this.fetch = null; else if (!this.goal) { if (l < 0.9 && y.v < 0.4) this.press1(); else if (l >= 0.9) this.fetch = null; } } if (!H) return; const u = this.t - H.t; if (!H.told && u > 0.95) { H.told = true; const f: Find & { thing: string } = { by: 'side', says: H.q.says, status: H.q.status, thing: H.q.id }; this.finds.push(f); this.find = { ...f, t: this.t, long: cl(3 + f.says.length / 11, 8, 20), why: 'You found ' + H.q.name + '.' }; } if (u > 1.4 && (!this.find || this.t - H.t > 9)) this.hand1 = null; }
   private press1() { this.said = ''; this.takes(); this.said = 'You pick up ' + this.took + '.'; }
+
+  // ── creeping up on a shy one ──
+  readonly creep = new Creep(); private hint2 = 0; /** where you were going when its head came up: you go on when it eats again */ private waits1: Goal | null = null;
+  private creeps() { const y = this.you, B = this.beast, me = this.near1(y), a = Math.atan2(B.z - y.z, B.x - y.x), to = this.goal?.then === 'animal' || !!this.waits1 || y.v > 0.2 && Math.cos(y.h - a) > 0.4; if (this.up || this.hop || this.touching || this.handTo === 'animal') return;
+    if (this.goal?.then === 'animal' && Creep.still(B)) { this.waits1 = this.goal; this.goal = null; } else if (this.waits1 && (this.goal || this.pushing)) this.waits1 = null; else if (this.waits1 && !Creep.still(B) && B.kind !== 'rush') { this.goal = { ...this.waits1, t: this.t, way: null }; this.waits1 = null; }
+    const r = this.creep.step(this.t, this.host.id, !!this.play.who[this.host.band.id].shy, B, me, this.away(), to); if (r === 'begins' && !this.hint2) { this.hint2 = 1; this.tellIt('It is shy. Walk while it eats. Stand still when its head comes up.'); } else if (r === 'caught') this.tellIt('It saw you move. Stand still, and it will eat again.'); else if (r === 'close') this.tellIt('You came so quietly that it lets you come close.'); }
 
   // ── what there is to draw ──
   /** what is in your notebook already (`band:moment`), and whether a place is hidden from there by a trunk or a crown: both the page's to say */ readonly drawn = new Set<string>(); hides: (eye: V3, p: V3) => boolean = () => false; private seen2 = 0; private sat = 0; /** since when the button has offered this one */ private offered1 = -9; private views = new Map<string, number>(); private told2 = false;
