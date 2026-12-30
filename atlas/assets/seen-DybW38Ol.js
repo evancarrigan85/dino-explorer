@@ -1,1 +1,0 @@
-var e=e=>e.stand?`from the ground`:e.side?`from the side`:`from above`,t=t=>`F`+e(t).slice(1);export{e as n,t};
