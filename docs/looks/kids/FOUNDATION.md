@@ -70,7 +70,7 @@ A clip is a grown person, calm. Ours step quicker, bounce more, hold their backs
 
 ## To get it into the app
 
-1. The bodies packed as `kid-big.ts` is now, for all three ages.
+1. The bodies packed as `kid-big.ts` is now, for all three ages. They must be thinned first: each is 210,000 to 231,000 triangles and about 8 MB as made, stand-in head and hair included, which is studio weight and not phone weight.
 2. `kidmove` behind the same door as `posePerson` in `stride.ts`. The shader holds 52 bones and this has 53: join the last two joints of each finger and leave out the root, and it is 42.
 3. The chosen head, by the seam above.
 4. The other clothes: winter, best clothes, knitwear, and a T-shirt, shorts and mask for the sea. And the satchel.
