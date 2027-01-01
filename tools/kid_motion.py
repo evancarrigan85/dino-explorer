@@ -1,11 +1,11 @@
 """How the children move: clips from the Universal Animation Library by Quaternius (CC0 1.0), put onto the children's own skeleton (tools/kid_foundation.py), which has the same bones under the same names.
 
-  ~/.venvs/dino/bin/python -I tools/kid_motion.py <UAL1_Standard.glb> <rest.json of kid_foundation.py> <out.json>
+  ~/.venvs/dino/bin/python -I tools/kid_motion.py <UAL1_Standard.glb> <restA.json of kid_foundation.py> <out.json> [<app/src/creatures/body/kid-moves.ts>]
 
 What is taken of a clip is how each bone is turned in the world against how it is at rest, and where the ankles and the hips are, in lengths of a leg. Where our child's rest differs from theirs (our arms hang down from the shoulder, theirs are held straight out) the difference is taken out first.
 Nothing about a child is in here: app/src/creatures/body/kidmove.ts puts the feet down on the child's own legs and makes a child's walk of it.
 """
-import json, os, struct, sys
+import base64, json, os, struct, sys
 import numpy as np
 
 CLIPS = {'idle': ('Idle_Loop', 20), 'walk': ('Walk_Loop', 24), 'jog': ('Jog_Fwd_Loop', 24), 'run': ('Sprint_Loop', 20), 'creep': ('Crouch_Fwd_Loop', 28), 'low': ('Crouch_Idle_Loop', 16), 'kneel': ('Fixing_Kneeling', 40), 'pick': ('PickUp_Table', 16), 'reach': ('Interact', 24), 'dance': ('Dance_Loop', 20), 'talk': ('Idle_Talking_Loop', 24), 'sit': ('Sitting_Idle_Loop', 12), 'swim': ('Swim_Fwd_Loop', 20)}
@@ -54,6 +54,28 @@ class Theirs:
         return out, end
 
 
+def held(f, balls, speed, n, high):
+    """a foot that is down goes back exactly as fast as the ground does, from when it lands until it leaves; what that moves it by is let go of through the air. high: lifted this much on the way, where the clip only shuffles"""
+    f = f.copy()
+    for a in (0, 3):   # (by the ball of the foot, which is what it turns over)
+        down = (f[:, a + 1] < .035) & (np.roll(f[:, a], -1) < f[:, a]); i0 = next(i for i in range(n) if down[i] and not down[i - 1]); order = [(i0 + k) % n for k in range(n)]; runs, k = [], 0
+        while k < n:
+            if not down[order[k]]: k += 1; continue
+            e = k
+            while e + 1 < n and down[order[e + 1]]: e += 1
+            runs.append((k, e)); k = e + 1
+        off = np.full(n + 1, np.nan)
+        for s, e in runs: k = np.arange(s, e + 1); x = balls[[order[j] for j in k], a // 3]; off[s:e + 1] = (x.mean() - speed / n * (k - k.mean())) - x
+        off[n] = off[0]; ok = ~np.isnan(off); off = np.interp(np.arange(n + 1), np.where(ok)[0], off[ok])
+        for k in range(n): f[order[k], a] += off[k]
+        if high:   # (up quickly, and let down slowly)
+            for (s0, e0), (s1, _) in zip(runs, runs[1:] + [(runs[0][0] + n, 0)]):
+                for k in range(e0 + 1, s1): u = (k - e0) / (s1 - e0); f[order[k % n], a + 1] += high * np.sin(np.pi * u ** .8) ** 1.2
+        for s, e in runs:
+            for k in range(s, e + 1): f[order[k], a + 1] = min(f[order[k], a + 1], .0 if s < k < e else .035)
+    return [[round(float(v), 4) for v in r] for r in f]
+
+
 def main(glb, rest, to):
     T = Theirs(glb); ours = json.load(open(rest)); J = {b: np.array(p) for b, p in zip(ours['bones'], ours['joints'])}; name = lambda b: 'Head' if b == 'head' else b; t0 = {b: T.rest[name(b)][1] for b in J if b != 'Root'}; A = {}
     nxt = {'upperarm': 'lowerarm', 'lowerarm': 'hand', 'hand': 'middle_01', 'thigh': 'calf', 'calf': 'foot'}
@@ -69,15 +91,15 @@ def main(glb, rest, to):
     bones = [b for b in ours['bones'] if b != 'Root' and not b[-4:-2] == '03']; leg0 = np.linalg.norm(t0['thigh_r'] - t0['calf_r']) + np.linalg.norm(t0['calf_r'] - t0['foot_r']); o = {'from': 'Universal Animation Library by Quaternius, CC0 1.0', 'bones': bones, 'clips': {}}
     sole = lambda P: [(P['foot_r'] * [1, 0, 1] - [.065, 0, 0] * np.ones(3)) , P['ball_r'] * [1, 0, 1], T.rest['ball_leaf_r'][1] * [1, 0, 1]]; S = sole(t0)
     for key, (nm, n) in CLIPS.items():
-        loops = nm.endswith('_Loop') or nm == 'Fixing_Kneeling'; F, secs = T.clip(nm, n, loops); q = []; hip = []; foot = []
+        loops = nm.endswith('_Loop') or nm == 'Fixing_Kneeling'; F, secs = T.clip(nm, n, loops); q = []; hip = []; foot = []; balls = []
         for W in F:
             D = {b: W[name(b)][0] @ T.rest[name(b)][0].T for b in t0}; q.append([np.round(quat(D[b] @ A[b]) * 10000).astype(int).tolist() for b in bones]); hip.append(((W['thigh_r'][1] + W['thigh_l'][1]) / 2 / leg0).round(4).tolist()); row = []
             for sd in 'rl':
                 m = np.array([1, 1, 1 if sd == 'r' else -1]); a = W['foot_' + sd][1]; clear = min(*[(a + D['foot_' + sd] @ (p * m - t0['foot_' + sd]))[1] for p in S[:2]], (W['ball_' + sd][1] + D['ball_' + sd] @ (S[2] * m - t0['ball_' + sd]))[1]); row += [a[0] / leg0, clear / leg0, a[2] / leg0]   # (where the ankle is over the ground, and how far the sole is off it)
-            foot.append([round(float(v), 4) for v in row])
+            foot.append([round(float(v), 4) for v in row]); balls.append([W['ball_r'][1][0] / leg0, W['ball_l'][1][0] / leg0])
         f = np.array(foot); speed = 0
         if key in ('walk', 'jog', 'run', 'creep'):   # how far the ground goes by in one round: what a foot on the ground does
-            g = np.diff(np.concatenate([f, f[:1]]), axis=0); on = (f[:, [1, 4]] < .03) & (np.roll(f, -1, 0)[:, [1, 4]] < .03) & (g[:, [0, 3]] < 0); speed = float(-np.median(g[:, [0, 3]][on]) * n)
+            g = np.diff(np.concatenate([f, f[:1]]), axis=0); on = (f[:, [1, 4]] < .03) & (np.roll(f, -1, 0)[:, [1, 4]] < .03) & (g[:, [0, 3]] < 0); speed = float(-np.median(g[:, [0, 3]][on]) * n); foot = held(f, np.array(balls), speed, n, .20 if key == 'creep' else 0)
         o['clips'][key] = {'of': nm, 'secs': round(float(secs), 3), 'loop': loops, 'n': n, 'stride': round(speed, 3), 'hip': hip, 'foot': foot, 'q': q}; print(key.ljust(6), nm.ljust(18), f'{secs:.2f} s', n, 'kept; one round', round(speed, 2), 'legs; sole at lowest', f[:, [1, 4]].min().round(3), 'hips', np.array(hip)[:, 1].min(), np.array(hip)[:, 1].max())
     # the poses made for these children by hand (POSE in kid_foundation.py), as clips of a single moment
     leg = np.linalg.norm(J['thigh_r'] - J['calf_r']) + np.linalg.norm(J['calf_r'] - J['foot_r'])
@@ -85,9 +107,23 @@ def main(glb, rest, to):
         G = {b: np.array(m) for b, m in p['turn'].items()}; at = {b: np.array(m) for b, m in p['at'].items()}; row = []
         for sd in 'rl':
             m = np.array([1, 1, 1 if sd == 'r' else -1]); f = lambda q, b: (at[b] + G[b] @ (np.array(ours['sole'][q]) * m - J[b]))[1]; row += [[at['foot_' + sd][0], min(f('heel', 'foot_' + sd), f('ball', 'foot_' + sd), f('toe', 'ball_' + sd)), at['foot_' + sd][2]]]
-        low = min(r_[1] for r_ in row); mid = (at['thigh_r'] + at['thigh_l']) / 2; c = (row[0][0] + row[1][0]) / 2 if key in ('stand', 'standB', 'standC', 'found') else mid[0]; row = [v for sd, r_ in zip('rl', row) for v in ((r_[0] - c) / leg, 0 if sd in p['down'] else max(0, r_[1] - low) / leg, r_[2] / leg)]
+        low = min(r_[1] for r_ in row); mid = (at['thigh_r'] + at['thigh_l']) / 2; c = (row[0][0] + row[1][0]) / 2 if key in ('stand', 'standB', 'standC', 'standL', 'found') else mid[0]; row = [v for sd, r_ in zip('rl', row) for v in ((r_[0] - c) / leg, 0 if sd in p['down'] else max(0, r_[1] - low) / leg, r_[2] / leg)]
         o['clips'][key if key not in o['clips'] else key + 'P'] = {'of': 'ours', 'secs': 1, 'loop': False, 'n': 1, 'stride': 0, 'hip': [[round(float(v), 4) for v in ((mid[0] - c) / leg, (mid[1] - low) / leg, mid[2] / leg)]], 'foot': [[round(float(v), 4) for v in row]], 'q': [[np.round(quat(G[b]) * 10000).astype(int).tolist() for b in bones]]}
     json.dump(o, open(to, 'w'), separators=(',', ':')); print('our own:', [k for k, c in o['clips'].items() if c['of'] == 'ours'])
 
 
-if __name__ == '__main__': main(*sys.argv[1:4])
+USED = 'idle walk run creep low kneel dance sit swim stand standB standC standL point creepP crouch offer found'.split()
+def packed(clips, folder, to):
+    """for the app: the clips the acts use, and the bones of the three who walk along"""
+    C = json.load(open(clips)); b64 = lambda a, t: base64.b64encode(np.round(a).astype(t).tobytes()).decode(); o = {}
+    for k in USED: c = C['clips'][k]; o[k] = {'of': c['of'], 'secs': c['secs'], 'loop': c['loop'], 'n': c['n'], 'stride': c['stride'], 'hip': b64(np.array(c['hip']) * 1e4, '<i2'), 'foot': b64(np.array(c['foot']) * 1e4, '<i2'), 'q': b64(np.array(c['q']), '<i2')}
+    R = {}
+    for k in ('big', 'middle', 'little'): j = json.load(open(os.path.join(folder, f'rest{k}.json'))); r = lambda v: [round(float(x), 5) for x in v]; R[k] = {'joints': [r(v) for v in j['joints']], 'sole': {n: r(v) for n, v in j['sole'].items()}, 'measure': j['measure']}
+    j = json.load(open(os.path.join(folder, 'restbig.json')))
+    open(to, 'w').write('// Made by tools/kid_motion.py; never edited by hand. How the children on the open skeleton move: clips of the Universal Animation Library by Quaternius (CC0 1.0), and poses of our own (`of`: ours), on the bones of the MakeHuman / MPFB2 rig `game_engine` (CC0 1.0). kidmove.ts reads them.\n// The bones of the three are at 9.5, 6.5 and 3.5 years; `measure` is before anything of ours was changed (docs/looks/kids/FOUNDATION.md holds it against children who were measured).\n'
+        + f"export const BONES = {json.dumps(j['bones'])};\nexport const PARENT = {json.dumps(j['parent'])};\nexport const MOVED = {json.dumps(C['bones'])};\nexport const RIGS = {json.dumps(R)};\nexport const CLIPS = {json.dumps(o)};\n"); print(to, os.path.getsize(to) // 1000, 'kB')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])
+    if len(sys.argv) > 4: packed(sys.argv[3], os.path.dirname(sys.argv[2]), sys.argv[4])

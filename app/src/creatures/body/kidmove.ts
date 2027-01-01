@@ -27,6 +27,11 @@ export interface Want {
   /** the arms held further out from the sides, radians */ out?: number;
   /** off the ground */ air?: number }
 
+/** the clips as they are kept (kid-moves.ts), opened up once */
+export function opened(moved: string[], kept: Record<string, { secs: number; loop: boolean; n: number; stride: number; hip: string; foot: string; q: string }>): Clips { const i16 = (s: string) => new Int16Array(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), rows = (a: Int16Array, n: number, w: number) => Array.from({ length: n }, (_, i) => Array.from(a.subarray(i * w, i * w + w), v => v / 1e4)), clips: Record<string, Clip> = {};
+  for (const [k, c] of Object.entries(kept)) { const q = rows(i16(c.q), c.n * moved.length, 4); clips[k] = { secs: c.secs, loop: c.loop, n: c.n, stride: c.stride, hip: rows(i16(c.hip), c.n, 3) as V[], foot: rows(i16(c.foot), c.n, 6), q: Array.from({ length: c.n }, (_, i) => q.slice(i * moved.length, (i + 1) * moved.length)) }; }
+  return { bones: moved, clips }; }
+
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const soft = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
 const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a: V, k: number): V => [a[0] * k, a[1] * k, a[2] * k], dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = (a: V) => Math.hypot(a[0], a[1], a[2]), unit = (a: V): V => mul(a, 1 / (len(a) || 1)), cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mixV = (a: V, b: V, u: number): V => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
