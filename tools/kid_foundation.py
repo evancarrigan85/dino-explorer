@@ -225,16 +225,17 @@ def hung(ch, X, Q, bones, one=False, times=10):
 S_, L_ = 'pelvis spine_01 spine_02 spine_03 clavicle_r clavicle_l upperarm_r upperarm_l'.split(), 'pelvis thigh_r thigh_l spine_01'.split()
 
 
+SLEEVE, LEG = .66, .74   # how far down the arm, and down the thigh, the cloth goes
 def dressed(ch):
     at = lambda b: ch.J[b][0]; m = lambda p: p * [1, 1, -1]; sh, el, hip, kn, an, ball = at('upperarm_r'), at('lowerarm_r'), at('thigh_r'), at('calf_r'), at('foot_r'), at('ball_r'); pel, s1, s2, s3, nk = at('pelvis'), at('spine_01'), at('spine_02'), at('spine_03'), at('neck_01'); out = {}
-    cx = lambda y: np.interp(y, [hip[1], s1[1], s2[1], s3[1], nk[1]], [hip[0] + .004, s1[0] + .020, s2[0] + .018, s3[0] + .022, nk[0] + .004]); hem = hip[1] - .030; top = nk[1]; slv = sh + (el - sh) * .66; D = unit(el - sh)
+    cx = lambda y: np.interp(y, [hip[1], s1[1], s2[1], s3[1], nk[1]], [hip[0] + .004, s1[0] + .020, s2[0] + .018, s3[0] + .022, nk[0] + .004]); hem = hip[1] - .030; top = nk[1]; slv = sh + (el - sh) * SLEEVE; D = unit(el - sh)
     rows = [(hem - .03, cx(hip[1]), .084, .086, .121), (hip[1] + .03, cx(hip[1] + .03), .076, .078, .110), (s1[1] + .03, cx(s1[1] + .03), .068, .066, .090), (s2[1] + .03, cx(s2[1] + .03), .068, .066, .090), (sh[1] - .035, cx(sh[1] - .035), .064, .066, .094), (sh[1] + .004, cx(sh[1]) - .004, .050, .056, .078), (top + .004, nk[0] + .002, .036, .040, .046)]
     def shirt(p):
         q = p * [1, 1, 0] + np.abs(p) * [0, 0, 1]; d = loft(p, rows); d = blend(d, capsule(q, nk + V3(0, -.010, .020), sh + V3(0, -.002, -.006), .030, .030), .030); d = blend(d, capsule(q, sh + V3(0, -.004, -.004), slv + D * .03, .034, .041), .022)
         al = (q - sh) @ D; d = np.maximum(d, np.where(q[:, 2] > sh[2] - .01, al - np.linalg.norm(slv - sh), -1)); d = both(d, hem - p[:, 1], .005)
         neck = np.linalg.norm((p - (nk + V3(.010, .020, 0))) / (1.0, .9, 1.02), axis=1) - .046; return both(d, -neck, .006)
     X, Q = surface(shirt, V3(-.17, hem - .02, -.33), V3(.17, top + .05, .33), .0062); X = soften(X, Q, 2); out['shirt'] = (X, Q, hung(ch, X, Q, S_ + ['thigh_r', 'thigh_l'], True, times=16))
-    wst = s1[1] + .012; lg = hip + (kn - hip) * .66; Dl = unit(kn - hip)
+    wst = s1[1] + .012; lg = hip + (kn - hip) * LEG; Dl = unit(kn - hip)
     def shorts(p):
         q = p * [1, 1, 0] + np.abs(p) * [0, 0, 1]; d = loft(p, [(hip[1] - .035, cx(hip[1]) - .004, .060, .066, .084), (hip[1] + .02, cx(hip[1]), .062, .067, .088), (wst, cx(wst), .058, .058, .078)]); d = blend(d, capsule(q, hip + V3(.002, -.006, .004), lg + Dl * .03 + V3(.003, 0, .002), .047, .058), .016); d = np.maximum(d, np.where(p[:, 1] < hip[1] - .03, (q - hip) @ Dl - np.linalg.norm(lg - hip), -1)); return np.maximum(d, p[:, 1] - wst)
     X, Q = surface(shorts, V3(-.13, lg[1] - .03, -.17), V3(.14, wst + .02, .17), .0062); X = soften(X, Q, 2); out['shorts'] = (X, Q, hung(ch, X, Q, L_, True))
@@ -284,40 +285,68 @@ def hair(ch, kind, head):
 unit_rows = lambda a: a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9)
 
 
-# ---- what is drawn of somebody: head and neck to the collar, arms from the sleeve, legs from the hem. Nothing else is ever taken out of this function
-def figure(ch, p=None, units={}, look=(0, 0), hair_=None, bald=False, head_only=False):
-    """a list of (name, points, triangles, tone)"""
-    G, O = pose(ch, p or {}); P = ch.face(units); J = ch.J; w = WEIGHT; out = []; tri = lambda q: np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
-    def add(name, X, Q, W, tone, rest=None): out.append((name, skin(ch, X, W, G, O), tri(Q) if Q.shape[1] == 4 else Q, tone))
-    def piece(name, ok, tone, inside=None, hide=None):
-        F = SKIN[ok[SKIN].all(1)]; u, inv = np.unique(F, return_inverse=True); Q, A = finer(inv.reshape(F.shape), np.concatenate([P[u], w[u]], 1)); 
-        if name == 'head': Q, A = finer(Q, A)
-        X = skin(ch, A[:, :3], A[:, 3:] / np.maximum(A[:, 3:].sum(1, keepdims=True), 1e-9), G, O); dark = np.repeat(inside[F].any(1), len(Q) // len(F)) if inside is not None else np.zeros(len(Q), bool); out.append((name, X, tri(Q[~dark]), tone))
-        if dark.any(): out.append(('mouth', X, tri(Q[dark]), 'mouth'))
-    nk, sh, el, hip, kn = J['neck_01'][0], J['upperarm_r'][0], J['lowerarm_r'][0], J['thigh_r'][0], J['calf_r'][0]; R = ch.P; az = np.abs(R[:, 2]); body = np.arange(N) < BODY; D = unit(el - sh); q = R * [1, 1, 0] + np.abs(R) * [0, 0, 1]
-    # the head and the neck, as far as the opening of the shirt (and a finger's breadth beneath its edge)
-    inner = np.linalg.norm((R - (nk + V3(.010, .020, 0))) / (1., .9, 1.02), axis=1) < .066; neck = body & ((w[:, ix['head']] > .5) | (w[:, [ix['head'], ix['neck_01']]].sum(1) > .5) & (R[:, 1] > nk[1] - .005) | inner & (w[:, [ix['upperarm_r'], ix['upperarm_l']]].sum(1) < .2)); piece('head', neck, 'skin', within(ch))
-    if not head_only:
-        al = (q - sh) @ D; arms = body & (w[:, [ix[f'{a}_{s}'] for s in 'rl' for a in ('upperarm', 'lowerarm', 'hand')]].sum(1) + sum(w[:, i] for b, i in ix.items() if b.split('_')[0] in ('thumb', 'index', 'middle', 'ring', 'pinky')) > .6) & (al > np.linalg.norm(el - sh) * .52); piece('arms', arms, 'skin')
-        Dl = unit(kn - hip); legs = body & (w[:, [ix[f'{a}_{s}'] for s in 'rl' for a in ('thigh', 'calf', 'foot')]].sum(1) > .6) & (R[:, 1] > J['foot_r'][0][1] - .004) & ((q - hip) @ Dl > np.linalg.norm(kn - hip) * .58); piece('legs', legs, 'skin')
-    for k, (X, Q, W) in ch.clothes.items():
-        if not head_only or k == 'shirt': add(k, X, Q, W, k.split('_')[0])
+# ---- what is drawn of somebody: head and neck to the collar, arms from the sleeve, legs from the hem. Nothing else is ever taken out of here
+tri = lambda q: np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]) if q.shape[1] == 4 else q
+def cut(ch, P, ok, inside=None, more=0, under=None):
+    """a part of the model's skin, made rounder, with its weights. under: what lies under cloth is drawn in towards the bone, so that it never comes through"""
+    F = SKIN[ok[SKIN].all(1)]; u, inv = np.unique(F, return_inverse=True); X0 = P[u] if under is None else under(P[u]); Q, A = finer(inv.reshape(F.shape), np.concatenate([X0, WEIGHT[u]], 1))
+    for _ in range(more): Q, A = finer(Q, A)
+    return A[:, :3], Q, A[:, 3:] / np.maximum(A[:, 3:].sum(1, keepdims=True), 1e-9), np.repeat(inside[F].any(1), len(Q) // len(F)) if inside is not None else np.zeros(len(Q), bool)
+
+
+def head(ch, units={}, look=(0, 0), hair_=None, bald=False, fine=1):
+    """THE SEAM. Everything above the collar: all that hangs on `head`, and the neck with half of `neck_01`, as it is at rest, one child high, x forward, y up, z to its right, feet at 0. Another head can take its place: a function with the same answer,
+    a list of (name, points, faces, weights by NAMES, tone[, how far round the eye from where it looks])."""
+    P = ch.face(units); J = ch.J; w = WEIGHT; out = []; R = ch.P; body = np.arange(N) < BODY; nk = J['neck_01'][0]; one = lambda X: np.eye(len(NAMES))[np.full(len(X), ix['head'])]
+    inner = np.linalg.norm((R - (nk + V3(.010, .020, 0))) / (1., .9, 1.02), axis=1) < .066; neck = body & ((w[:, ix['head']] > .5) | (w[:, [ix['head'], ix['neck_01']]].sum(1) > .5) & (R[:, 1] > nk[1] - .005) | inner & (w[:, [ix['upperarm_r'], ix['upperarm_l']]].sum(1) < .2))
+    X, Q, W, dark = cut(ch, P, neck, within(ch), fine); out.append(('head', X, Q[~dark], W, 'skin')); out.append(('mouth', X, Q[dark], W, 'mouth'))
     for k, key in (('teeth', lambda g: 'teeth' in g), ('tongue', lambda g: g == 'helper-tongue'), ('lash', lambda g: 'eyelashes' in g)):
         F = quadsOf(key)
         if k == 'lash': F = F[R[F].mean(1)[:, 1] > ch.eye['R'][0][1]]   # (the upper lid's alone: lashes below make a face older)
         u, inv = np.unique(F, return_inverse=True); X = P[u]
         if k == 'lash': B = P[:BODY][w[:BODY, ix['head']] > .9]; X = X + (B[((X[:, None] - B[None]) ** 2).sum(-1).argmin(1)] - X) * .50
         if k == 'teeth': c = X.mean(0); X = c + (X - c) * (.86, .80, .90) - V3(.004, 0, 0)
-        add(k, X, inv.reshape(F.shape), w[u], k)
+        out.append((k, X, inv.reshape(F.shape), one(X), k))
     # the eyes: a ball each, with an iris that looks where it is told (to its right, up)
     for sd in 'RL':
-        c, r = ch.eye[sd]; c = c - V3(r * .93 * (STYLE['eyes'] - 1), 0, 0); r = r * STYLE['eyes']; a, b = np.meshgrid(np.linspace(0, np.pi, 91), np.arange(56) / 56 * 2 * np.pi, indexing='ij'); d = np.stack([np.cos(a), np.sin(a) * np.cos(b), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); M = turnR(look[0] + (.03 if sd == 'L' else -.03)) @ bendF(-look[1]); i = np.arange(90 * 56).reshape(90, 56); Q = np.stack([i, i + 56, np.roll(i, -1, 1) + 56, np.roll(i, -1, 1)], -1).reshape(-1, 4); W = np.zeros((len(d), len(NAMES))); W[:, ix['head']] = 1; ang = a.ravel()
-        X = c + d @ M.T * r * (1 + .0 * ang[:, None]); out.append(('eye', skin(ch, X, W, G, O), tri(Q), 'eye', ang))
-    for X, Q in brows(ch, P): W = np.zeros((len(X), len(NAMES))); W[:, ix['head']] = 1; add('brow', X, Q, W, 'brow')
-    if hair_ is not None and not bald: add('hair', *hair_, 'hair')
+        c, r = ch.eye[sd]; c = c - V3(r * .93 * (STYLE['eyes'] - 1), 0, 0); r = r * STYLE['eyes']; a, b = np.meshgrid(np.linspace(0, np.pi, 91), np.arange(56) / 56 * 2 * np.pi, indexing='ij'); d = np.stack([np.cos(a), np.sin(a) * np.cos(b), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); M = turnR(look[0] + (.03 if sd == 'L' else -.03)) @ bendF(-look[1]); i = np.arange(90 * 56).reshape(90, 56); X = c + d @ M.T * r
+        out.append(('eye', X, np.stack([i, i + 56, np.roll(i, -1, 1) + 56, np.roll(i, -1, 1)], -1).reshape(-1, 4), one(X), 'eye', a.ravel()))
+    for X, Q in brows(ch, P): out.append(('brow', X, Q, one(X), 'brow'))
+    if hair_ is not None and not bald: out.append(('hair', *hair_, 'hair'))
+    return out
+
+
+def below(ch):
+    """from the collar down: the arms from inside the sleeve, the legs from inside the shorts, and the clothes"""
+    J = ch.J; w = WEIGHT; R = ch.P; out = []; body = np.arange(N) < BODY; sh, el, hip, kn = J['upperarm_r'][0], J['lowerarm_r'][0], J['thigh_r'][0], J['calf_r'][0]; D, Dl = unit(el - sh), unit(kn - hip); side = lambda P: P * [1, 1, 0] + np.abs(P) * [0, 0, 1]
+    hands = [i for b, i in ix.items() if b.split('_')[0] in ('thumb', 'index', 'middle', 'ring', 'pinky')] + [ix[f'{a}_{s}'] for s in 'rl' for a in ('upperarm', 'lowerarm', 'hand')]; legs = [ix[f'{a}_{s}'] for s in 'rl' for a in ('thigh', 'calf', 'foot')]
+    def drawn_in(a, d, edge, by=.30):   # towards the bone, from a little above the edge of the cloth
+        def f(P): q = side(P); t = (q - a) @ d; k = by * sm(edge - .004, edge - .026, t); c = a + t[:, None] * d; o = q + (c - q) * k[:, None]; o[:, 2] = np.where(P[:, 2] < 0, -o[:, 2], o[:, 2]); return o
+        return f
+    al, ll = (side(R) - sh) @ D, (side(R) - hip) @ Dl; slv, leg = np.linalg.norm(el - sh) * SLEEVE, np.linalg.norm(kn - hip) * LEG
+    X, Q, W, _ = cut(ch, R, body & (w[:, hands].sum(1) > .6) & (al > slv - .045), under=drawn_in(sh, D, slv)); out.append(('arms', X, Q, W, 'skin'))
+    X, Q, W, _ = cut(ch, R, body & (w[:, legs].sum(1) > .6) & (R[:, 1] > J['foot_r'][0][1] - .004) & (ll > leg - .050), under=drawn_in(hip, Dl, leg)); out.append(('legs', X, Q, W, 'skin'))
+    return out + [(k, X, Q, W, k.split('_')[0]) for k, (X, Q, W) in ch.clothes.items()]
+
+
+def figure(ch, p=None, units={}, look=(0, 0), hair_=None, bald=False, head_only=False, top=head):
+    """a list of (name, points, triangles, tone[, how far round the eye]), posed"""
+    G, O = pose(ch, p or {}); P = top(ch, units, look, hair_, bald) + [q for q in below(ch) if not head_only or q[0] == 'shirt']; out = [(q[0], skin(ch, q[1], q[3], G, O), tri(q[2]), q[4], *q[5:]) for q in P]
     if not head_only:   # it stands on the ground
         low = min(o[1][:, 1].min() for o in out if 'shoe' in o[0]) - (p or {}).get('air', 0); out = [(o[0], o[1] - [0, low, 0], *o[2:]) for o in out]
     return out
+
+
+def at_rest(ch, to, units={'mouthSmile': .35, 'browOuterUp': .1}, top=head):
+    """the whole child as it is before anything moves it, each point with the four bones that hold it best: what the app's own poser (app/src/creatures/body/kidmove.ts) is given"""
+    blob = bytearray(); ms = []
+    def put(a): o = len(blob); blob.extend(a.tobytes()); return o
+    for q in top(ch, units, (0, 0), ch.hair, fine=0) + below(ch):
+        name, X, Q, W, tone = q[:5]; u, inv = np.unique(tri(Q), return_inverse=True); X, W = X[u], W[u]; b = np.argsort(-W, 1)[:, :4]; k = np.take_along_axis(W, b, 1); k = k / k.sum(1, keepdims=True); e = {'name': name, 'tone': tone, 'n': len(X), 'm': inv.size, 'at': put(X.astype('<f4')), 'tri': put(inv.astype('<u4').ravel()), 'wt': put(k.astype('<f4')), 'bone': put(b.astype('<u4'))}
+        if len(q) > 5: e['ang'] = put(q[5][u].astype('<f4'))
+        ms.append(e)
+    shoe = ch.clothes['shoe_r'][0]; an, bl = ch.J['foot_r'][0], ch.J['ball_r'][0]; f = unit((bl - an) * [1, 0, 1]); lo = shoe[shoe[:, 1] < .006]; tl = (lo - an) @ f; on = lambda d: (an * [1, 0, 1] + f * d).tolist()
+    open(to + '.bin', 'wb').write(bytes(blob)); json.dump({'bones': NAMES, 'parent': PARENT, 'joints': [ch.J[b][0].tolist() for b in NAMES], 'tips': {f'{f_}_{s}': ch.J[f'{f_}_03_{s}'][1].tolist() for f_ in ('thumb', 'index', 'middle', 'ring', 'pinky') for s in 'rl'}, 'sole': {'heel': on(tl.min()), 'ball': on((bl - an) @ f), 'toe': on(tl.max())}, 'eye': ((ch.eye['R'][0] + ch.eye['L'][0]) / 2).tolist(), 'parts': ms}, open(to + '.json', 'w')); print(to, len(blob) // 1000, 'kB', sum(e['m'] for e in ms) // 3, 'triangles')
 
 
 _in = None
@@ -395,16 +424,20 @@ LOOKS = {
 }
 
 
-def cast():
+def cast(who='ABC'):
     o = {}
     for k, l in LOOKS.items():
+        if k not in who: continue
         miss = [t for t in l['shape'] if not os.path.exists(os.path.join(SRC, 'targets', t.replace('*', 'l') + '.target.gz'))]
         if miss: print('no such shape', miss); [l['shape'].pop(t) for t in miss]
         c = Child(l); c.clothes = dressed(c); c.hair = hair(c, l['hair'], None); o[k] = c
     return o
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[4:5] == ['rest']:
+    os.makedirs(OUT, exist_ok=True)
+    for k, c in cast(sys.argv[5] if len(sys.argv) > 5 else 'ABC').items(): at_rest(c, os.path.join(OUT, 'rest' + k))
+elif __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plain = Child({'plain': True}); print('at nine, before any change of ours:'); print(json.dumps({k: round(float(v), 4) for k, v in plain.measure.items()}, indent=1)); C = cast(); shots = {}; blob = bytearray(); held = lambda e: dict(head=FACE[e][2])
     def put(name, fig):
         ms = []
