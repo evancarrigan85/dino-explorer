@@ -306,7 +306,7 @@ def below(ch):
         return f
     al, ll = (side(R) - sh) @ D, (side(R) - hip) @ Dl; slv, leg = np.linalg.norm(el - sh) * SLEEVE, np.linalg.norm(kn - hip) * LEG
     X, Q, W, _ = cut(ch, R, body & (w[:, hands].sum(1) > .6) & (al > slv - .045), under=drawn_in(sh, D, slv)); bare = (side(X) - sh) @ D - slv; assert bare.min() > -.07, 'skin from under the shirt'; out.append(('arms', X, Q, W, 'skin', None, out_of(bare)))
-    X, Q, W, _ = cut(ch, R, body & (w[:, legs].sum(1) > .6) & (R[:, 1] > J['foot_r'][0][1] - .004) & (ll > leg - .050), under=drawn_in(hip, Dl, leg)); bare = (side(X) - hip) @ Dl - leg; assert bare.min() > -.075, 'skin from under the shorts'; out.append(('legs', X, Q, W, 'skin', None, out_of(bare)))
+    X, Q, W, _ = cut(ch, R, body & (w[:, legs].sum(1) > .6) & ((side(R) - J['foot_r'][0]) @ unit(J['calf_r'][0] - J['foot_r'][0]) > .038) & (ll > leg - .050), under=drawn_in(hip, Dl, leg)); bare = (side(X) - hip) @ Dl - leg; assert bare.min() > -.075, 'skin from under the shorts'; out.append(('legs', X, Q, W, 'skin', None, out_of(bare)))
     return out + [(k, X, Q, W, k.split('_')[0], None, mark) for k, (X, Q, W, mark) in ch.clothes.items()]
 
 

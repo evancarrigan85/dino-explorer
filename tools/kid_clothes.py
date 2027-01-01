@@ -56,9 +56,10 @@ def turned(X, T, W, mark, thick, deep):
         for _ in range(times): m = np.zeros_like(v); np.add.at(m, at[E[:, 0]], v[at[E[:, 1]]]); np.add.at(m, at[E[:, 1]], v[at[E[:, 0]]]); v = v * .5 + m / np.maximum(d, 1) * .5
         return v
     X = X.copy(); Y = along(X[b], 2); X[b] = Y; N = normals(X, T); N[b] = along(N[b], 10); N[b] /= np.maximum(np.linalg.norm(N[b], axis=1, keepdims=True), 1e-9); inn = along(inn / np.maximum(np.linalg.norm(inn, axis=1, keepdims=True), 1e-9), 14)
-    inn -= N[b] * (inn * N[b]).sum(1, keepdims=True); inn /= np.maximum(np.linalg.norm(inn, axis=1, keepdims=True), 1e-9); n = len(X); R1 = X[b] - N[b] * thick - inn * .0004; R2 = X[b] - N[b] * thick * 1.15 + inn * deep; L = len(b); e = at[E]; i, j = E[:, 0], E[:, 1]; p, q = e[:, 0], e[:, 1]
+    inn -= N[b] * (inn * N[b]).sum(1, keepdims=True); inn /= np.maximum(np.linalg.norm(inn, axis=1, keepdims=True), 1e-9); n = len(X) + len(b); R1 = X[b] - N[b] * thick - inn * .0004; R2 = X[b] - N[b] * thick * 1.15 + inn * deep; L = len(b); e = at[E]; i, j = E[:, 0], E[:, 1]; p, q = e[:, 0], e[:, 1]
+    i, j = len(X) + p, len(X) + q   # (the fold has points of its own, so that the light turns there sharply and does not smear)
     S = np.concatenate([np.stack([j, i, n + p], 1), np.stack([j, n + p, n + q], 1), np.stack([n + q, n + p, n + L + p], 1), np.stack([n + q, n + L + p, n + L + q], 1)])
-    return np.concatenate([X, R1, R2]), np.concatenate([T, S]), np.concatenate([W, W[b], W[b]]), np.concatenate([mark, mark[b], np.stack([mark[b][:, 0] * 0 + FAR, mark[b][:, 0] * 0], 1)])
+    return np.concatenate([X, X[b], R1, R2]), np.concatenate([T, S]), np.concatenate([W, W[b], W[b], W[b]]), np.concatenate([mark, mark[b], mark[b], np.stack([mark[b][:, 0] * 0 + FAR, mark[b][:, 0] * 0], 1)])
 
 
 def dressed(ch, K, SLEEVE, LEG):
@@ -139,5 +140,6 @@ def dressed(ch, K, SLEEVE, LEG):
         over = sm(.034, .036, h); row = []
         for a in th: z = np.exp(-((t - min(h, .058)) / .006) ** 2 - ((np.angle(np.exp(1j * (ang - a)))) / .35) ** 2); row.append((z @ R0) / max(z.sum(), 1e-9) + (.0022 + .0022 * over + .0005 * np.cos(a * 20)) * sm(.014, .026, h) - .006 * sm(.022, .012, h))
         row = np.array(row); row = (np.roll(row, 1) + 2 * row + np.roll(row, -1)) / 4; G.append(an + sk * h + np.outer(np.cos(th) * row, fo) + np.outer(np.sin(th) * row, w))
-    X = np.array(G).reshape(-1, 3); i = np.arange(27 * 40).reshape(27, 40); j = np.roll(i, -1, 1); Q = np.stack([i, j, j + 40, i + 40], -1).reshape(-1, 4); T = tris(Q); N_ = normals(X, T); T = T if (N_ * (X - an - ((X - an) @ sk)[:, None] * sk)).sum() > 0 else T[:, ::-1]; h = (X - an) @ sk; pair('sock', *turned(X, T, K['hung'](ch, X, T, ['foot_r', 'calf_r'], times=6), both_(np.minimum(np.abs(h - .035), FAR), up[-1] - h), .0024, .010))
+    X = np.array(G).reshape(-1, 3); i = np.arange(27 * 40).reshape(27, 40); j = np.roll(i, -1, 1); Q = np.stack([i, j, j + 40, i + 40], -1).reshape(-1, 4); T = tris(Q); N_ = normals(X, T); T = T if (N_ * (X - an - ((X - an) @ sk)[:, None] * sk)).sum() > 0 else T[:, ::-1]; X, T = clip(X, T, -.019 - collar(X)); h = (X - an) @ sk   # (and none of it lower in the boot than it takes to go in)
+    pair('sock', *turned(X, T, K['hung'](ch, X, T, ['foot_r', 'calf_r'], times=6), both_(np.minimum(np.abs(h - .035), FAR), up[-1] - h), .0024, .010))
     return out
