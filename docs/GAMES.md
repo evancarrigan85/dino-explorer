@@ -37,7 +37,7 @@ So the controls are the same everywhere (docs/VISIT.md: a thumb walks, one big b
 
 ## Order
 1. Hell Creek gets *Draw what you see* and *Creep up* (both built, 28 Dec; how they work is in `docs/VISIT.md`, “A whole place”), then *Whose teeth?* and *Out of sight*. Evan sees it.
-2. Then the scenes one at a time. Each needs a land one can stand in, which is most of the work: today only Hell Creek has one. Laetoli and White Sands next, for *Step in its tracks*: real footprints, and most of it documented.
+2. Then the scenes one at a time. Each needs a land one can stand in, which is most of the work. Laetoli and White Sands have theirs since 1 Jan 2027, with *Step in its tracks* (how it works is in `docs/VISIT.md`). Which comes next, and what each still needs, is in `docs/SCENES-PLAY.md`.
 3. The seas last, with *Up for air*.
 
 Read for this, 28 Dec 2026, by four helpers; many papers only as a summary. None of these games has been tried on children by us, and no study was found of tracks, teeth or rings as a game for this age.
