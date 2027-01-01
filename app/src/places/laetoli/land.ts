@@ -14,4 +14,4 @@ export const land: Country = { ...S, packs: { soil: 'ash', green: 'litter' }, so
     // (not much grass: the burrows that insects left say so)
     { kind: 'grass', per: 95, from: 24, to: -44, h: [0.2, 0.55], col: '#c0a862', alt: '#8a944f', bunch: 0.9 }],
   // after rain, the sun low behind us and to the right
-  air: { ...S.air, sky: ['#5d7a92', '#e6d6bb'], fog: '#b9b9b4', glow: '#ffe2b0', sun: sun(2.25, 0.42), light: [1.9, 1.66, 1.32], shade: [0.42, 0.48, 0.58], thick: 0.004, far: 0.0017, sat: 0.96, deep: 1.28, wet: 0.5, rain: 0, dust: 0.2, bloom: 0.55, oil: 0.6 } };
+  air: { ...S.air, sky: ['#5d7a92', '#e6d6bb'], fog: '#b9b9b4', glow: '#ffe2b0', sun: sun(2.25, 0.42), light: [1.9, 1.66, 1.32], shade: [0.42, 0.48, 0.58], thick: 0.004, far: 0.0017, sat: 0.96, deep: 1.28, wet: 0.5, rain: 0, dust: 0.2, bloom: 0.55, oil: 0.6, heaps: 0.3 } };
