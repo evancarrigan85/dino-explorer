@@ -101,6 +101,22 @@ def shag(): H, T = strands(53, 26000, 210, 2.3, .22, 4.5, spread=.12, bend=.42);
 def hide():   # thick bare hide: folds that cross, and between them a fine net of cracks
     w1, w2 = 20 * noise(61, 8, 3), 20 * noise(62, 8, 3); d1, d2, w = cells(63, 330, 1, 1.5, relax=1); a = warp(d2 - d1, w1, w2); e1, e2, v = cells(64, 2600, 1, 1.2); b = warp(e2 - e1, w1 * .7, w2 * .7); f = np.abs(noise(65, 13, 2.6, .45, 1.5)); fold = st(.32, .0, f); cr = st(.26, .0, a); c2 = st(.34, .0, b)
     h = -cr * 7.5 - c2 * 2.6 - fold * 7 + noise(66, 9, 3) * 3; save('hide', h, -cr * 1.5 - c2 * .85 - fold * 1.1 + noise(67, 120, 2) * .2 + rng(68).normal(size=2600)[v % 2600] * .22, .55, .6)
+def horned():   # a horned dinosaur's hide: one tile is 1.2 m of skin. Large many-sided scales with a low boss in the middle, 15 to 20 cm apart, each in its own groove, and between them smaller many-sided ones of 3 to 9 cm
+    r=rng(301); big=[]                                    # the large ones: thrown down one by one, none nearer than .125 of a tile
+    for _ in range(9000):
+        p=r.random(2); 
+        if all(np.hypot(*((p-q+.5)%1-.5))>.125 for q in big): big.append(p)
+    big=np.array(big); small=[]
+    for _ in range(60000):                                # the small ones fill what is left, larger near the large
+        p=r.random(2); d=np.min(np.hypot(*(((p-big+.5)%1)-.5).T)); 
+        if d<.058: continue
+        if not small or np.min(np.hypot(*(((p-np.array(small)+.5)%1)-.5).T))>.030+.016*r.random(): small.append(p)
+    P=np.vstack([big,np.array(small)]); R=np.r_[np.full(len(big),.030),np.zeros(len(small))]; d1=np.full((N,N),9.); d2=d1.copy(); w=np.zeros((N,N),int); wx,wy=.004*noise(302,9,3),.004*noise(303,9,3)
+    for i,(a,b) in enumerate(P):                          # the distance to each, the large ones counted from further out, so that they take more room
+        D=np.hypot((X+wx-a+.5)%1-.5,(Y+wy-b+.5)%1-.5)-R[i]; c=D<d1; d2=np.where(c,d1,np.minimum(d2,D)); d1=np.where(c,D,d1); w=np.where(c,i,w)
+    e=d2-d1; isb=w<len(big); gr=st(.011,.0,e)*(1+.5*isb); pad=np.sqrt(np.clip(st(.0,.028,e),0,1)); boss=np.where(isb,np.exp(-((d1+.030)/.017)**2),0); pit=noise(304,120,2)
+    h=pad*6*(1+.8*isb)+boss*11-gr*7+pit*.5+noise(305,7,3)*1.5; tone=pad*.8-gr*2.2+isb*.35+boss*.7+rng(306).normal(size=len(P))[w]*.35+noise(307,5,3)*.25
+    save('horned', h, tone, .55, .9)
 def scale():   # a reptile's skin: many-sided bumps of uneven size, a bigger one here and there
     r = rng(71); d1, d2, w = cells(72, 1050, relax=2); a = d2 - d1; big = r.random(3000) < .06; dome = np.sqrt(np.clip(1 - (d1 / .78) ** 2, 0, 1)); gr = st(.20, .02, a); h = dome * 7.5 * (1 + .9 * big[w]) - gr * 5 + noise(73, 110, 2) * .35; save('scale', h, dome * .9 - gr * 2.1 + r.normal(size=3000)[w] * .42 + big[w] * .5 + noise(74, 6, 3) * .2, .55, .55)
 def feather():   # small feathers in rows, each row lying over the roots of the row below it, with a shaft and barbs
@@ -191,6 +207,6 @@ def frond():   # one fern frond to each quarter: a rib, side fingers that shorte
                     for k in (1, -1): s.leaf(*P[j], e + k * 1.1, l, 2.8, np.clip(tn + r.normal(0, .05) + .08 * k, .05, .97))
         return s.h, s.t, s.a
     cut('frond', spray)
-ALL = dict(needle=needle, frond=frond, sand=sand, green=green, acacia=acacia, broad=broad, ash=ash, earth=earth, litter=litter, rock=rock, bark=bark, fur=fur, shag=shag, hide=hide, scale=scale, feather=feather, skin=skin)
+ALL = dict(needle=needle, frond=frond, sand=sand, green=green, acacia=acacia, broad=broad, ash=ash, earth=earth, litter=litter, rock=rock, bark=bark, fur=fur, shag=shag, hide=hide, horned=horned, scale=scale, feather=feather, skin=skin)
 if __name__ == '__main__':
     for n in (sys.argv[1:] or ALL): ALL[n]()
