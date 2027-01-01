@@ -31,7 +31,7 @@ export class Meadow extends Glade { private beams = new Map<number, Beam[]>(); p
   static to(o: Bulk, x: number, z: number): number { const dx = x - o.x, dz = z - o.z, far = HALF * o.len + 6; if (Math.abs(dx) > far + 4 || Math.abs(dz) > far + 4) return Math.hypot(dx, dz) - HALF * o.len; const c = Math.cos(o.h), s = Math.sin(o.h), u = cl(dx * c + dz * s, -HALF * o.len, HALF * o.len); return Math.hypot(dx - c * u, dz - s * u) - GIRTH * o.len; }
   others(x: number, z: number, skip?: Set<string>): number { let d = 9; for (const o of this.herd) if (!skip?.has(o.id)) d = Math.min(d, Meadow.to(o, x, z)); return d; }
   /** (from everywhere in the place: beyond the ground the animal knows round itself, whoever is far off would else be three metres from it) */
-  by(x: number, z: number): number { const b = this.beast; if (!b) return 9; const c = Math.cos(b.h), s = Math.sin(b.h), dx = x - b.x, dz = z - b.z, u = dx * c + dz * s, v = -dx * s + dz * c; return b.f.at(u, v) + b.f.beyond(u, v); }
+  by(x: number, z: number): number { const b = this.beast; if (!b) return 9; const c = Math.cos(b.h), s = Math.sin(b.h), dx = x - b.x, dz = z - b.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.min(b.f.at(u, v) + b.f.beyond(u, v), /* (no further off than its middle is) */ Math.hypot(u, v)); }
   room(x: number, z: number): number { return Math.min(this.solid(x, z), this.others(x, z, this.close)); }
   near(x: number, z: number): number { return Math.min(super.near(x, z), this.others(x, z)); }
   /** where to walk first, to come from a to b: as Glade.way, but over a piece just large enough for the two of them, and looking only where it has to */

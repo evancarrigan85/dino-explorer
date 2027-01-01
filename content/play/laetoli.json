@@ -1,0 +1,52 @@
+{
+  "about": "Walking about on the ash of Laetoli as one of the children (docs/VISIT.md, “A whole place”). `from` names a line of content/briefs/laetoli.json: how sure a sentence is comes from there, and so do its papers. Where each thing and each trail lies is imagined, and the page says so. The three walkers themselves are not met here: they have gone by, and one goes along beside their footprints, never in them.",
+  "walk": { "wide": [-30, 31], "deep": [-26, 15] },
+  "green": { "a": "a tuft of grass", "the": "the grass", "from": "bushland" },
+  "who": {
+    "horse": { "grazes": 1, "shy": 1, "wants": "fern", "answers": { "rush": "draws back", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "follows, eating" },
+      "finds": [{ "by": "side", "from": "horses", "says": "Count its toes: three on each foot. Trails of horses like this were found in this same ash, two grown ones and a young one." }] },
+    "gaz": { "grazes": 1, "shy": 1, "wants": "fern", "answers": { "rush": "draws back", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "follows, eating" },
+      "finds": [{ "by": "side", "from": "gazelles", "says": "Prints of this size, like a gazelle’s, are the second commonest here. Only the tiny antelopes left more." }] },
+    "dik": { "grazes": 1, "shy": 1, "wants": "smell", "answers": { "rush": "draws back", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+      "finds": [{ "by": "side", "from": "small-antelope", "says": "It is no bigger than a small dog, and it was everywhere. At one spot 373 of the 529 animal prints were made by feet like these." }] },
+    "fowl": { "grazes": 1, "wants": "smell", "answers": { "rush": "plays", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+      "finds": [{ "by": "side", "from": "birds", "says": "Birds of the guineafowl family left prints in the ash. They ran about here, as guineafowl do today." }] },
+    "hare": { "grazes": 1, "shy": 1, "wants": "fern", "answers": { "rush": "draws back", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "goes past and waits" },
+      "finds": [{ "by": "side", "from": "hares", "says": "Even something as light as a hare left prints. The ash took the shape of every foot." }] },
+    "tall": { "grazes": 1, "wants": "smell", "answers": { "rush": "stands still", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "comes along" },
+      "finds": [{ "by": "side", "from": "big-ones", "says": "A few giraffe prints are in the ash: two long halves, side by side." }] },
+    "rhino": { "grazes": 1, "wants": "fern", "answers": { "rush": "stands still", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "follows, eating" },
+      "finds": [{ "by": "side", "from": "big-ones", "says": "A rhinoceros walked here too. A few of its prints are in the ash, among all the small ones." }] },
+    "great": { "grazes": 1, "wants": "smell", "answers": { "rush": "stands still", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "comes along" },
+      "finds": [{ "by": "side", "from": "elephants", "says": "It is a relative of elephants. One like it left a trail in this same ash, at another spot." }] }
+  },
+  "draw": [
+    { "band": "horse", "name": "Hipparion", "does": ["eat", "rest", "look", "young", "walk"] },
+    { "band": "gaz", "name": "antelope", "does": ["eat", "look", "walk"] },
+    { "band": "tall", "name": "giraffe", "does": ["look", "walk"] },
+    { "band": "great", "name": "elephant relative", "does": ["rest", "young", "walk"] },
+    { "band": "rhino", "name": "rhinoceros", "does": ["eat", "rest", "walk"] }
+  ],
+  "tracks": [
+    { "id": "walkers", "name": "the three walkers", "from": "strolling", "foot": "foot", "beside": -1, "pace": 0.8, "print": [0.24, 0.11], "way": [[2.6, 9], [2.5, 2], [2.2, -5], [2.1, -12], [2.1, -18]], "to": 19,
+      "by": [{ "sheet": "l-lead", "side": 0 }, { "sheet": "l-next", "side": 0, "in": 0 }, { "sheet": "l-small", "side": 0.62, "scale": 1, "back": 0.3 }],
+      "hint": "They lie in the middle of the open ash, and lead straight away from you.",
+      "starts": "Three walked here. Stay beside their prints, and go as they went.",
+      "says": "You strolled, as they did. Their steps work out at about 0.8 metres a second. That is slower than you walk to school." },
+    { "id": "horses", "name": "the horses", "from": "horses", "foot": "three", "pace": 2.1, "print": [0.13, 0.12], "way": [[-5.5, 7.5], [-10, 4], [-16, -1], [-21, -6], [-27, -14]], "to": 19,
+      "by": [{ "sheet": "l-horse", "side": 0 }, { "sheet": "l-horse", "side": 1.5, "back": 0.9 }, { "sheet": "l-foal", "side": 0.75, "scale": 1, "back": 1.6 }],
+      "hint": "They lie to the left of the middle, and lead away between the bushes.",
+      "starts": "Horses hurried by here. Step where they stepped!",
+      "says": "You had to run. Two grown horses and a young one went by at a quick, careful run, for the ground was slippery. How fast, we only guessed." },
+    { "id": "great", "name": "the elephant relative", "from": "elephants", "foot": "round", "pace": 1.1, "print": [0.44, 0.4], "way": [[19, 8.5], [18.6, 2], [17.4, -5], [17, -11], [16.5, -17]], "to": 18,
+      "by": [{ "sheet": "l-elephant", "side": 0 }],
+      "hint": "They lie to the right of the open ash, and they are the largest here.",
+      "starts": "Something very big walked here. Step from print to print.",
+      "says": "Your steps had to be long ones. A relative of elephants walked on this same ash. Its trail was found at another spot." }
+  ],
+  "things": [
+    { "id": "ash", "name": "a lump of ash", "at": [4.5, 4.2], "size": 0.16, "from": "layers", "hint": "It lies in the middle of the open ash, a little to the right.", "says": "Look at its side: thin layers, one on another. Each was a separate fall, and several of them have footprints on them." },
+    { "id": "thorn", "name": "a thorn twig", "at": [-11, -18.4], "size": 0.26, "from": "thorn-trees", "hint": "It lies under the flat thorn tree, far back on the left.", "says": "Pollen shows that trees of the acacia kind grew in this part of Tanzania. Many of them have thorns like these." },
+    { "id": "feather", "name": "a grey feather", "at": [11.5, 4.5], "size": 0.17, "from": "birds", "hint": "It lies on the right, where the guineafowl scratch about.", "says": "We know these birds by the prints of their feet. Nobody knows their colours, so this grey is a guess." }
+  ]
+}

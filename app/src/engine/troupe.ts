@@ -17,7 +17,7 @@ export interface Stop { at: [x: number, z: number, up?: number]; do?: [Doing, Se
 export interface Band {
   id: string;
   /** which of the scene's animals it is (content/dioramas, `cast`), which body it wears (creatures), and who it is (content/characters) */
-  name: string; sheet: string; who: Character;
+  name: string; /** how one speaks of one of them, where the first word of `name` will not do */ called?: string; sheet: string; who: Character;
   /** metres from nose to tail; how many grown ones, how many young, and how big those are for a grown one */
   len: number; n?: number; young?: number; small?: number;
   round: Stop[]; seed: number;

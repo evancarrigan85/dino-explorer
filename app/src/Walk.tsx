@@ -1,7 +1,7 @@
 // Standing in the scene, on the ground, among the animals (Evan, 23 Dec 2026, sharing a surfing game made in code, first person or third: the idea of being in it, not
 // above it). walk/stage.ts draws it through a real camera; walk/laetoli.ts is who walks where. The reader follows a few steps behind the walkers or looks out through the
 // eyes of the last of them, drags to look round, taps an animal to meet it. The clock alone decides what is seen (the checks set it with __diorama.set).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Cast, Scene, Status } from './diorama/scene';
 import type { View } from './walk/live';
 import { SURE } from './atlas';
@@ -10,16 +10,20 @@ import { Speed } from './Speed';
 import { Badge } from './Evidence';
 import { Creature } from './creatures/Lazy';
 import { familyHref, familyOf } from './kin';
-import { behind, Unmoved, useBehind, whole } from './pieces';
+import { behind, piece, Unmoved, useBehind, whole } from './pieces';
+import { canWalk } from './play/plays';
 import { BASIS_WORDS, sizeText } from './size';
 import type { CastMember } from './types';
 const LIVE = behind(() => import('./walk/live').then(whole)); void LIVE.want().catch(() => { /* (the walk says so) */ });
+/** walking about there as one of the children (play/Wander.tsx): a piece of its own, fetched when Play is tapped */
+const Wander = piece(() => import('./play/Wander').then(m => m.Wander), null, <Unmoved />);
 export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null), veil = useRef<HTMLDivElement>(null), tag = useRef<HTMLSpanElement>(null), [view, setView] = useState<View>('follow'), viewRef = useRef<View>(view), [pick, setPick] = useState<Cast | string | null>(null), pickRef = useRef<Cast | string | null>(null), [sure, setSure] = useState(false), [say, setSay] = useState(scene.acts?.[0]?.say || ''), [rate, setRate] = useState(1), rateRef = useRef(1), [flat, setFlat] = useState(false);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, jump = useRef<(t: number) => void>(() => {}); viewRef.current = view; rateRef.current = rate; pickRef.current = pick;
+  const [play, setPlay] = useState(false), clock = useMemo(() => ({ now: 0 }), [scene.id]), there = useMemo(() => ({ now: 0 }), [scene.id]), door = useRef<HTMLButtonElement>(null), was = useRef(false); useEffect(() => { if (was.current && !play) door.current?.focus({ preventScroll: true }); was.current = play; }, [play]);
   // (the stage and the walkers: asked for as this file is read; until they are here, the place's own card, soft)
-  const page = { calm, cv, veil, tag, viewRef, rateRef, pickRef, jump, setPick, setSure, setSay, setFlat }, lost = useBehind(LIVE, m => m.live(scene, page), [scene, calm]) === 'lost';
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; if (pick) setPick(null); else if (sure) setSure(false); else onBack(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack]);
+  const page = { clock, calm, cv, veil, tag, viewRef, rateRef, pickRef, jump, setPick, setSure, setSay, setFlat }, lost = useBehind(LIVE, m => play ? () => {} : m.live(scene, page), [scene, calm, play]) === 'lost';
+  useEffect(() => { if (play) return; const k = (e: KeyboardEvent) => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (pick) setPick(null); else if (sure) setSure(false); else onBack(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [pick, sure, onBack, play]);
   const dec = (id: string) => scene.decisions[id], cite = (keys: string[]) => keys.map(k => scene.refs[k]).filter(Boolean), beast = pick && typeof pick !== 'string' ? pick : null, part = typeof pick === 'string' ? scene.ground.find(g => g.id === pick) : null, fam = beast ? familyOf(beast.card) : null;
   const Papers = ({ keys }: { keys: string[] }) => cite(keys).length ? <p className="dio-refs">{cite(keys).map(r => <a key={r.d} href={'https://doi.org/' + r.d} target="_blank" rel="noreferrer" title={r.t}>{r.a} {r.y}</a>)}</p> : null;
   // (left alone a while, the buttons and the row of scenes step back and leave the picture; any touch or key brings them again)
@@ -38,7 +42,8 @@ export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }
     </header>
     <footer className="dio-foot" ref={foot}>
       <p className="dio-land" aria-live="off">{say}</p>
-      {!lost && <div className="walk-do"><button className="dio-be" onClick={() => { setPick(null); setView(view === 'eyes' ? 'follow' : 'eyes'); }}>{view === 'eyes' ? 'Walk behind them' : 'Through the small one’s eyes'}</button>
+      {!lost && !flat && canWalk(scene.id) && <button ref={door} type="button" className="fam-play walk-play" onPointerEnter={() => { void Wander.want().catch(() => {}); }} onClick={() => { setPick(null); setSure(false); setPlay(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .9 1 1.4 1.7.9l11-7.4c.7-.5.7-1.4 0-1.9l-11-7.3C8 3.2 7 3.7 7 4.6z" fill="currentColor" /></svg>Play</button>}
+      {!lost && <div className="walk-do"><button className={canWalk(scene.id) ? 'dio-be second' : 'dio-be'} onClick={() => { setPick(null); setView(view === 'eyes' ? 'follow' : 'eyes'); }}>{view === 'eyes' ? 'Walk behind them' : 'Through the small one’s eyes'}</button>
         {calm ? <button className="walk-next" onClick={() => { const A = scene.acts || [], t = +(cv.current?.dataset.t || 0); jump.current(((A.find(a => a.at > t) || A[0]).at + 3)); }}>Next moment</button> : <span className="dio-zoom"><Speed rate={rate} onRate={setRate} /></span>}</div>}
       <SceneRow t={scene.t} here={scene.id} />
       <p className="dio-cap">A sketch in code; the moment is imagined. <button className="link" onClick={() => { setPick(null); setSure(s => !s); }}>How sure are we?</button></p>
@@ -60,5 +65,6 @@ export function WalkView({ scene, onBack }: { scene: Scene; onBack: () => void }
         {s === 'imagined' && <li>Everybody’s hair, skin, coats and colours, which way each animal walks, and how the trench of the dig was laid out.</li>}</ul></section>)}
       <p className="dio-drawn">How it is drawn: you stand on the ground, and everything is at its true size and distance. Each footprint is made where a foot of the drawn walker comes down. A walk of a minute and a half stands for days or weeks of coming and going.</p>
       <Papers keys={Object.keys(scene.refs)} /></aside>}
+    {play && <Wander id={scene.id} name={scene.name} clock={there} shut={() => setPlay(false)} />}
   </main>;
 }
