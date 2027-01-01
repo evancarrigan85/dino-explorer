@@ -35,7 +35,7 @@ export const mienOf = (who: Who, f?: { smile?: number; oh?: number; brow?: numbe
 /** where each face has what it has, in shares of the head's height: how high the eyes are, how far out and how tall; then how far below them the nose and the mouth, and how far above them the brows. The same few marks make three people: hers a long oval, calm, the eyes set wide; his square and round, the eyes near his nose; the little one's all cheeks, with everything low down in it */
 export const FACE: Record<Who, { eye: number; out: number; tall: number; nose: number; mouth: number; brow: number }> = { big: { eye: 0.408, out: 0.162, tall: 0.051, nose: 0.094, mouth: 0.196, brow: 0.112 }, middle: { eye: 0.398, out: 0.145, tall: 0.055, nose: 0.082, mouth: 0.174, brow: 0.120 }, little: { eye: 0.346, out: 0.172, tall: 0.060, nose: 0.060, mouth: 0.154, brow: 0.140 } };
 /** of a child shaped from an open body (kid.ts): where an eye turns and how big it is, in heads. tools/build_kid.py says the same, and bodies.mjs looks that they agree */
-export const BALL = { at: [0.218, 0.408, 0.160] as V3, r: 0.100 };
+export const BALL = { at: [0.218, 0.408, 0.160] as V3, r: 0.104 };
 /** the arms are modelled held out from the sides, so that a sleeve is not melted into the ribs */
 export const DOWN: V3 = [0, -0.77, 0.638];
 /** how far apart the seams of the quilted jacket are */

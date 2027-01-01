@@ -4,7 +4,9 @@ What this is for: one child (the biggest) remade on a real body, to judge beside
 
 ## Where the body comes from
 
-Head, hands and shins start from the MakeHuman / MPFB2 base mesh and its child shapes, and the face shapes of `faceunits01` by Mika Suominen. Both are CC0 1.0 (checked: the licence files that come with the data). They reached us through NAVER’s Anny repository; none of its code is used, nor its separate non-commercial data. `tools/build_kid.py` makes `app/src/creatures/body/kid-big.ts`. Only the parts a dressed child shows are ever written out: head and neck, forearms and hands, lower legs.
+Head, hands and shins start from the MakeHuman / MPFB2 base mesh and its child shapes, and the face shapes of `faceunits01` by Mika Suominen. Both are CC0 1.0 (checked: the licence files that come with the data). They reached us through NAVER’s Anny repository; none of its code is used, nor its separate non-commercial data. `tools/build_kid.py` makes `app/src/creatures/body/kid-big.ts`. Only the parts a dressed child shows are ever written out: head and neck, the arm from just inside a T-shirt’s sleeve, and the leg from just inside the hem of the shorts to the sock. Under a long sleeve the arm is cut at the cuff. There is no torso in the file.
+
+To see her beside the child before: `node app/scripts/studio.mjs out.png --board big` and `--board big-was`, or `out.mp4 --film big big-was`. `app/scripts/bodies.mjs kid-big-ponytail` checks her.
 
 ## Five things worth learning from
 

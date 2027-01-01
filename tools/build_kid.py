@@ -151,9 +151,9 @@ def warp(p):
     return x * np.stack([np.ones_like(s), np.ones_like(s), s], 1)
 
 
-LIDS = [(0, 0), (0.36, 0.56), (1.2, 1.25), (1.6, 1.6)]   # how far up (or down) a place on a lid lies in life, and here
+LIDS = [(0, 0), (0.36, 0.64), (1.2, 1.25), (1.6, 1.6)]   # how far up (or down) a place on a lid lies in life, and here
 EYE = np.array([0.218, 0.408, 0.160])   # where an eye turns, and how big it is
-RE = 0.100
+RE = 0.104
 HEIGHTS = [(0, 0), (0.09, 0.090), (0.172, 0.200), (0.27, 0.285), (0.375, 0.352), (0.4838, 0.408), (0.60, 0.53), (1, 1)]
 # (middle, how far it reaches, how much larger)
 PUSH = [((0.40, 0.305, 0), (0.16, 0.075, 0.085), (1, 0.95, 0.70)),        # the nose, narrower at its wings
@@ -223,7 +223,7 @@ H = shaped(H0)
 mouthward = (1 - 0.0) * sm(0.10, 0.24, H[:, 0]); aw = np.abs(H[:, 2]); wide = 0.088   # a smile is one clean curve: its corners go up and out, and the cheek rises over them
 curve = np.minimum(aw / wide, 1) ** 2 * np.exp(-(np.maximum(0, aw - wide) / 0.055) ** 2) * gs(H[:, 1] - 0.205, 0.075) * mouthward; cheek = gs(aw - 0.185, 0.075) * gs(H[:, 1] - 0.285, 0.065) * mouthward
 SMILE = np.stack([-0.014 * curve + 0.016 * cheek, 0.052 * curve + 0.016 * cheek, np.sign(H[:, 2]) * (0.026 * np.minimum(aw / wide, 1) * gs(H[:, 1] - 0.205, 0.07) * np.exp(-(np.maximum(0, aw - wide) / 0.06) ** 2) * mouthward + 0.010 * cheek)], 1); SMILE[:, 1] -= 0.010 * gs(aw, 0.05) * gs(H[:, 1] - 0.19, 0.05) * mouthward
-raw = even(turn(U('jawOpen'))[u_]); JAW = np.clip(-raw[:, 1] / -raw[:, 1].min(), 0, 1) ** 0.62   # (how much a place goes with the jaw)
+raw = even(turn(U('jawOpen'))[u_]); jw = np.clip(-raw[:, 1] / -raw[:, 1].min(), 0, 1); lipw = gs(H[:, 1] - 0.20, 0.045) * gs(H[:, 2], 0.13); JAW = sm(0.16, 0.66, jw) * lipw + jw ** 0.7 * (1 - lipw)   # (how much a place goes with the jaw)
 
 
 def ringed(i):
@@ -236,15 +236,16 @@ edge = lambda q: (lambda o: lambda y: np.interp(y, yw[o], pt[o]))(np.array(q)[np
 PU, PL = edge(up)(yw), edge(dn)(yw); near = (1 - sm(1.38, 1.72, rr)) * (np.cos(yw) > 0.1) * (H[:, 0] > EYE[0]); ends = [yw[LID].min(), yw[LID].max()]
 across = np.clip((yw - ends[0]) / (ends[1] - ends[0]), 0, 1); hill = 4 * across * (1 - across); beyond = sm(0.5, 0, np.maximum(ends[0] - yw, yw - ends[1]))
 mid = (PU + PL) / 2; above = pt > mid; w_up = np.where(above, np.clip(1 - (pt - PU) / (1.02 - PU), 0, 1), 0) * near * beyond; w_dn = np.where(~above, np.clip(1 - (PL - pt) / (PL + 1.1), 0, 1), 0) * near * beyond
+LASH = np.where(above & ~INSIDE, np.clip(1.15 - (pt - PU) / 0.17, 0, 1), 0) * (near > 0.4) * sm(0.12, 0.0, np.maximum(ends[0] - yw, yw - ends[1])) * sm(-0.05, 0.25, across)   # how near the lashes
 LINING = (near > 0) & (rr < 1.02)
-SHUT = (PL + 0.10 * hill - PU) * w_up + 0.08 * hill * w_dn                    # asleep, or a blink: a soft line that hangs
+SHUT = (PL + 0.07 + 0.11 * hill - PU) * w_up + 0.08 * hill * w_dn                    # asleep, or a blink: a soft line that hangs
 M = PL * 0.6 + PU * 0.4 - 0.16 + 0.42 * hill; GLAD = (M - PU) * w_up + (M - PL + 0.02) * w_dn   # laughing: one that arches
 if __name__ == '__main__': print('lid', len(LID), 'from', np.round(ends, 2), 'open', PU[LID].max().round(2), PL[LID].min().round(2), 'smile', np.abs(SMILE).max(0).round(3))
 
 
 def face(smile=0., jaw=0., lid=0., glad=0.):
     x = H + SMILE * smile + JAW[:, None] * jaw * np.array([-0.030, -0.105, 0]); s = np.where(x[:, 2] < 0, -1, 1); t = SHUT * lid + GLAD * glad; on = np.abs(t) > 1e-5
-    e = np.stack([x[:, 0], x[:, 1], np.abs(x[:, 2])], 1) - EYE; r = np.linalg.norm(e, axis=1); p2 = np.arcsin(np.clip(e[:, 1] / r, -1, 1)) + t; y2 = np.arctan2(e[:, 2], e[:, 0]); r = r + (np.minimum(r, RE * 1.12) - r) * np.clip(np.abs(t) * 1.6, 0, 1); q = EYE + r[:, None] * np.stack([np.cos(p2) * np.cos(y2), np.sin(p2), np.cos(p2) * np.sin(y2)], 1); q[:, 2] *= s
+    e = np.stack([x[:, 0], x[:, 1], np.abs(x[:, 2])], 1) - EYE; r = np.linalg.norm(e, axis=1); p2 = np.arcsin(np.clip(e[:, 1] / r, -1, 1)) + t; y2 = np.arctan2(e[:, 2], e[:, 0]); r = r + (np.where(t < 0, RE * 1.24, np.minimum(r, RE * 1.12)) - r) * np.clip(np.abs(t) * 1.6, 0, 1); q = EYE + r[:, None] * np.stack([np.cos(p2) * np.cos(y2), np.sin(p2), np.cos(p2) * np.sin(y2)], 1); q[:, 2] *= s
     return np.where(on[:, None], q, x)
 
 # ---- an arm from the sleeve to the fingertips, and a leg from the hem of the shorts to inside the sock, laid along the bones our child already has (child.ts, SIZE.big and childOf)
@@ -310,8 +311,8 @@ ws = np.clip(sw[l_] / np.maximum(sw[l_] + tw[l_], 1e-6), 0, 1); LEGX = yu * (1 -
 # ---- the neck, drawn in to the slender one our child has, and long enough to end inside the collar
 nk = np.clip(weight(['neck01', 'neck02', 'neck03'])[u_] / np.maximum(hw[u_], 1e-6), 0, 1)
 for _ in range(6): nk = nk + (mean(nk) - nk) * 0.5
-thin = np.clip(nk * sm(0.26, 0.02, H[:, 1]), 0, 1); mid_u = np.interp(H[:, 1], [-0.1, 0.2], [-0.115, -0.085])
-H[:, 0] = H[:, 0] + (mid_u + (H[:, 0] + 0.085) * 0.62 - H[:, 0]) * thin; H[:, 2] *= 1 - 0.36 * thin
+thin = np.clip(nk * sm(0.27, 0.07, H[:, 1]), 0, 1); mid_u = np.interp(H[:, 1], [-0.1, 0.2], [-0.115, -0.085])
+H[:, 0] = H[:, 0] + (mid_u + (H[:, 0] + 0.085) * 0.50 - H[:, 0]) * thin; H[:, 2] *= 1 - 0.43 * thin
 low = H[:, 1] < 0; H[low, 1] = H[low, 1] * (1 + 1.3 * thin[low])
 
 
@@ -374,12 +375,11 @@ if __name__ == '__main__':
     b64 = lambda a: base64.b64encode(a.tobytes()).decode(); i16 = lambda a, s: b64(np.round(a * s).astype('<i2')); u8 = lambda a: b64(np.clip(np.round(a), 0, 255).astype('u1'))
     th = flip(tris(quads), H, lambda m: np.array([0, 0.45, 0])); ta = flip(tris(aq), ARMX, lambda m: sho + np.outer((m - sho) @ D1, D1)); axis = lambda m: np.stack([np.interp(-m[:, 1], [-hipj[1], -kne[1], -ank[1]], [hipj[i], kne[i], ank[i]]) for i in range(3)], 1); tl = flip(tris(lq), LEGX, axis)
     keep = np.ones(len(H)); keep[LID] = 30; keep[LINES] = 30; keep[np.linalg.norm(np.abs(H) * [0, 0, 1] + H * [1, 1, 0] - EYE, axis=1) < RE * 1.5] *= 6; keep[RIM] = 1e6
-    lash = np.zeros(len(H)); lash[up] = 1; lash[[int(mir[i]) for i in up]] = 1
-    face_ = {'open': shade(H, th), 'lash': lash}; print('head', len(H), len(th), 'arm', len(ARMX), len(ta), 'leg', len(LEGX), len(tl))
+    face_ = {'open': shade(H, th), 'lash': LASH}; print('head', len(H), len(th), 'arm', len(ARMX), len(ta), 'leg', len(LEGX), len(tl))
     def part(x, t, sizes, keep): L = [t] + [fewer(x, t, s, keep) for s in sizes]; print([len(q) for q in L]); return [b64(q.astype('<u2')) for q in L]
     def rimmed(x, q):
         e = np.sort(np.concatenate([q[:, [0, 1]], q[:, [1, 2]], q[:, [2, 3]], q[:, [3, 0]]]), 1); u, c = np.unique(e, axis=0, return_counts=True); k = np.ones(len(x)); k[u[c == 1].ravel()] = 1e6; return k
-    out = {'head': {'at': i16(H, 16000), 'open': u8(face_['open'] * 255), 'neck': u8(nk * 255), 'smile': b64(np.clip(np.round(SMILE * 1500), -127, 127).astype('i1')), 'jaw': u8(JAW * 255), 'shut': b64(np.clip(np.round(SHUT * 100), -127, 127).astype('i1')), 'glad': b64(np.clip(np.round(GLAD * 100), -127, 127).astype('i1')), 'lash': u8(lash * 255), 'inside': u8(INSIDE * 1.0), 'tri': part(H, th, (3000, 1100), keep)},
+    out = {'head': {'at': i16(H, 16000), 'open': u8(face_['open'] * 255), 'neck': u8(nk * 255), 'smile': b64(np.clip(np.round(SMILE * 1500), -127, 127).astype('i1')), 'jaw': u8(JAW * 255), 'shut': b64(np.clip(np.round(SHUT * 100), -127, 127).astype('i1')), 'glad': b64(np.clip(np.round(GLAD * 100), -127, 127).astype('i1')), 'lash': u8(LASH * 255), 'inside': u8(INSIDE * 1.0 + 2 * (LINING & ~INSIDE)), 'tri': part(H, th, (3000, 1100), keep)},
            'arm': {'at': i16(ARMX, 32000), 'open': u8(shade(ARMX, ta) * 255), 'wt': u8(ARMW.ravel() * 255), 'tri': part(ARMX, ta, (1500, 420), rimmed(ARMX, aq))},
            'leg': {'at': i16(LEGX, 32000), 'wt': u8(LEGW.ravel() * 255), 'tri': part(LEGX, tl, (500, 160), rimmed(LEGX, lq))}}
     t = '// Made by tools/build_kid.py; never edited by hand. The head, an arm and a leg of the biggest child, shaped from the MakeHuman / MPFB2 base mesh (CC0 1.0) and the face shapes faceunits01 by Mika Suominen (CC0 1.0).\n// Only what a dressed child shows is here. Numbers are packed small (kid.ts reads them): places in heads or in heights, then how open to the light, what bones it hangs on, and how it moves as the face does.\n'
