@@ -43,7 +43,7 @@ export const mienOf = (who: Who, f?: { smile?: number; oh?: number; brow?: numbe
 export const FACE: Record<Who, { eye: number; out: number; tall: number; nose: number; mouth: number; brow: number }> = { big: { eye: 0.430, out: 0.160, tall: 0.051, nose: 0.115, mouth: 0.225, brow: 0.118 }, middle: { eye: 0.398, out: 0.145, tall: 0.055, nose: 0.082, mouth: 0.174, brow: 0.120 }, little: { eye: 0.346, out: 0.172, tall: 0.060, nose: 0.060, mouth: 0.154, brow: 0.140 } };
 const FACED = { eye: 0.408, out: 0.162, tall: 0.051, nose: 0.094, mouth: 0.196, brow: 0.112 };
 /** of a child shaped from an open body (kid.ts): where an eye turns and how big it is, in heads. tools/build_kid.py says the same, and bodies.mjs looks that they agree */
-export const BALL = { at: [0.214, 0.430, 0.158] as V3, r: 0.102 };
+export const BALL = { at: [0.214, 0.430, 0.158] as V3, r: 0.102, /** the curve of the upper lid's edge over that ball, along which the lashes are drawn (tools/build_kid.py finds it) */ lash: [0.458, 0.044, -0.783, 0.601, -0.363] };
 /** the arms are modelled held out from the sides, so that a sleeve is not melted into the ribs */
 export const DOWN: V3 = [0, -0.77, 0.638];
 /** how far apart the seams of the quilted jacket are */

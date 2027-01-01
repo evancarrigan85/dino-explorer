@@ -220,6 +220,7 @@ INSIDE[list(MOUTH)] = True
 # ---- what a face does: how each place moves for a smile, an open mouth and a shut eye (the shapes are `faceunits01`, and go through the same change as the head)
 even = lambda d: (d + d[mir] * [1, 1, -1]) / 2
 H = shaped(H0)
+H[LINES, 1] = 0.2055; H[LINES, 0] = 0.3065 - 0.9 * np.maximum(0, np.abs(H[LINES, 2]) - 0.03) ** 2   # the lips lie shut, one against the other, for good: what opens is drawn
 mouthward = (1 - 0.0) * sm(0.10, 0.24, H[:, 0]); aw = np.abs(H[:, 2]); wide = 0.088   # a smile is one clean curve: its corners go up and out, and the cheek rises over them
 curve = np.minimum(aw / wide, 1) ** 2 * np.exp(-(np.maximum(0, aw - wide) / 0.055) ** 2) * gs(H[:, 1] - 0.205, 0.075) * mouthward; cheek = gs(aw - 0.185, 0.075) * gs(H[:, 1] - 0.285, 0.065) * mouthward
 SMILE = np.stack([-0.014 * curve + 0.016 * cheek, 0.052 * curve + 0.016 * cheek, np.sign(H[:, 2]) * (0.026 * np.minimum(aw / wide, 1) * gs(H[:, 1] - 0.205, 0.07) * np.exp(-(np.maximum(0, aw - wide) / 0.06) ** 2) * mouthward + 0.010 * cheek)], 1); SMILE[:, 1] -= 0.010 * gs(aw, 0.05) * gs(H[:, 1] - 0.19, 0.05) * mouthward
@@ -233,14 +234,22 @@ def ringed(i):
 eyeward = lambda x: (lambda e: (np.arcsin(np.clip(e[:, 1] / np.maximum(np.linalg.norm(e, axis=1), 1e-9), -1, 1)), np.arctan2(e[:, 2], e[:, 0]), np.linalg.norm(e, axis=1)))((x * [1, 1, 0] + np.abs(x) * [0, 0, 1] - EYE) / RE)
 LID = ringed(1040); pt, yw, rr = eyeward(H); up = [i for i in LID if pt[i] > 0]; dn = [i for i in LID if pt[i] <= 0]
 edge = lambda q: (lambda o: lambda y: np.interp(y, yw[o], pt[o]))(np.array(q)[np.argsort(yw[q])])
-PU, PL = edge(up)(yw), edge(dn)(yw); near = (1 - sm(1.38, 1.72, rr)) * (np.cos(yw) > 0.1) * (H[:, 0] > EYE[0]); ends = [yw[LID].min(), yw[LID].max()]
+# the upper lid, as it grows, folds over its own edge. Here it is one plain surface that goes up from the edge, and the edge comes down a little over the ball
+PU = edge(up)(yw); hump = np.clip((yw - yw[LID].min()) / np.ptp(yw[LID]), 0, 1); hump = 4 * hump * (1 - hump); HOOD = (~INSIDE) & (rr > 1.045) & (rr < 1.9) & (pt > PU - 0.24 * hump) & (pt > 0) & (H[:, 0] > EYE[0]); LOWER = 0.07 * hump
+p2 = np.where(HOOD, np.maximum(pt, PU + 0.62 * np.maximum(0, rr - 1.075)) - LOWER * (1 - sm(1.1, 1.7, rr)), pt); s_ = np.where(H[:, 2] < 0, -1, 1)
+H = np.where(HOOD[:, None], EYE * [1, 1, 0] + np.stack([np.cos(p2) * np.cos(yw), np.sin(p2), np.cos(p2) * np.sin(yw)], 1) * (RE * rr)[:, None] + [0, 0, EYE[2]], H * [1, 1, 0] + np.abs(H) * [0, 0, 1]); H[:, 2] *= s_
+soft_ = HOOD | ((rr < 2.3) & (rr > 1.3) & (pt > PU - 0.3) & (H[:, 0] > EYE[0]) & ~INSIDE); soft_[LID] = False; soft_ &= rr > 1.12
+for _ in range(10): H = H + (mean(H) - H) * (0.5 * soft_)[:, None]
+pt, yw, rr = eyeward(H); up = [i for i in LID if pt[i] > 0]; dn = [i for i in LID if pt[i] <= 0]
+PU, PL = edge(up)(yw), edge(dn)(yw); near = (1 - sm(1.22, 1.60, rr)) * (np.cos(yw) > 0.1) * (H[:, 0] > EYE[0]); ends = [yw[LID].min(), yw[LID].max()]
 across = np.clip((yw - ends[0]) / (ends[1] - ends[0]), 0, 1); hill = 4 * across * (1 - across); beyond = sm(0.5, 0, np.maximum(ends[0] - yw, yw - ends[1]))
-mid = (PU + PL) / 2; above = pt > mid; w_up = np.where(above, np.clip(1 - (pt - PU) / (1.02 - PU), 0, 1), 0) * near * beyond; w_dn = np.where(~above, np.clip(1 - (PL - pt) / (PL + 1.1), 0, 1), 0) * near * beyond
+mid = (PU + PL) / 2; above = pt > mid; w_up = np.where(above, np.clip(1 - (pt - PU) / (0.90 - PU), 0, 1) ** 1.3, 0) * near * beyond; w_dn = np.where(~above, np.clip(1 - (PL - pt) / (PL + 1.1), 0, 1), 0) * near * beyond
 LASH = np.where(above & ~INSIDE, np.clip(1.15 - (pt - PU) / 0.17, 0, 1), 0) * (near > 0.4) * sm(0.12, 0.0, np.maximum(ends[0] - yw, yw - ends[1])) * sm(-0.05, 0.25, across)   # how near the lashes
 LINING = (near > 0) & (rr < 1.02)
 SHUT = (PL + 0.07 + 0.11 * hill - PU) * w_up + 0.08 * hill * w_dn                    # asleep, or a blink: a soft line that hangs
 M = PL * 0.6 + PU * 0.4 - 0.16 + 0.42 * hill; GLAD = (M - PU) * w_up + (M - PL + 0.02) * w_dn   # laughing: one that arches
-if __name__ == '__main__': print('lash line', list(np.round(np.polyfit(yw[up], pt[up], 4)[::-1], 3))); print('lid', len(LID), 'from', np.round(ends, 2), 'open', PU[LID].max().round(2), PL[LID].min().round(2), 'smile', np.abs(SMILE).max(0).round(3))
+LINE = [round(float(v), 3) for v in np.polyfit(yw[up], pt[up], 4)[::-1]]   # the curve the lashes are drawn along
+if __name__ == '__main__': print('lash line', LINE, 'off by', np.abs(np.polyval(LINE[::-1], yw[up]) - pt[up]).max().round(3)); print('lid', len(LID), 'from', np.round(ends, 2), 'open', PU[LID].max().round(2), PL[LID].min().round(2), 'smile', np.abs(SMILE).max(0).round(3))
 
 
 def face(smile=0., jaw=0., lid=0., glad=0.):
@@ -373,8 +382,8 @@ def fewer(x, t, want, keep):
 
 if __name__ == '__main__':
     b64 = lambda a: base64.b64encode(a.tobytes()).decode(); i16 = lambda a, s: b64(np.round(a * s).astype('<i2')); u8 = lambda a: b64(np.clip(np.round(a), 0, 255).astype('u1'))
-    th = flip(tris(quads), H, lambda m: np.array([0, 0.45, 0])); ta = flip(tris(aq), ARMX, lambda m: sho + np.outer((m - sho) @ D1, D1)); axis = lambda m: np.stack([np.interp(-m[:, 1], [-hipj[1], -kne[1], -ank[1]], [hipj[i], kne[i], ank[i]]) for i in range(3)], 1); tl = flip(tris(lq), LEGX, axis)
-    keep = np.ones(len(H)); keep[LID] = 30; keep[LINES] = 30; keep[np.linalg.norm(np.abs(H) * [0, 0, 1] + H * [1, 1, 0] - EYE, axis=1) < RE * 1.5] *= 6; keep[RIM] = 1e6
+    shown = quads[~np.isin(quads, list(MOUTH)).any(1)]; th = flip(tris(shown), H, lambda m: np.array([0, 0.45, 0])); ta = flip(tris(aq), ARMX, lambda m: sho + np.outer((m - sho) @ D1, D1)); axis = lambda m: np.stack([np.interp(-m[:, 1], [-hipj[1], -kne[1], -ank[1]], [hipj[i], kne[i], ank[i]]) for i in range(3)], 1); tl = flip(tris(lq), LEGX, axis)
+    keep = np.ones(len(H)); keep[LID] = 30; keep[LINES] = 1e6; keep[np.linalg.norm(np.abs(H) * [0, 0, 1] + H * [1, 1, 0] - EYE, axis=1) < RE * 1.5] *= 6; keep[RIM] = 1e6
     face_ = {'open': shade(H, th), 'lash': LASH}; print('head', len(H), len(th), 'arm', len(ARMX), len(ta), 'leg', len(LEGX), len(tl))
     def part(x, t, sizes, keep): L = [t] + [fewer(x, t, s, keep) for s in sizes]; print([len(q) for q in L]); return [b64(q.astype('<u2')) for q in L]
     def rimmed(x, q):
@@ -383,5 +392,5 @@ if __name__ == '__main__':
            'arm': {'at': i16(ARMX, 32000), 'open': u8(shade(ARMX, ta) * 255), 'wt': u8(ARMW.ravel() * 255), 'tri': part(ARMX, ta, (1500, 420), rimmed(ARMX, aq))},
            'leg': {'at': i16(LEGX, 32000), 'wt': u8(LEGW.ravel() * 255), 'tri': part(LEGX, tl, (500, 160), rimmed(LEGX, lq))}}
     t = '// Made by tools/build_kid.py; never edited by hand. The head, an arm and a leg of the biggest child, shaped from the MakeHuman / MPFB2 base mesh (CC0 1.0) and the face shapes faceunits01 by Mika Suominen (CC0 1.0).\n// Only what a dressed child shows is here. Numbers are packed small (kid.ts reads them): places in heads or in heights, then how open to the light, what bones it hangs on, and how it moves as the face does.\n'
-    t += f'export const EYE: [number, number, number] = [{", ".join(str(round(float(v), 4)) for v in EYE)}], RE = {RE};\nexport const HEAD = {json.dumps(out["head"])};\nexport const ARM = {json.dumps(out["arm"])};\nexport const LEG = {json.dumps(out["leg"])};\n'
+    t += f'export const EYE: [number, number, number] = [{", ".join(str(round(float(v), 4)) for v in EYE)}], RE = {RE}, LINE = {LINE};\nexport const HEAD = {json.dumps(out["head"])};\nexport const ARM = {json.dumps(out["arm"])};\nexport const LEG = {json.dumps(out["leg"])};\n'
     open(OUT, 'w').write(t); print(round(len(t) / 1000), 'kB')
