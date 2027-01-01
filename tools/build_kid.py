@@ -152,9 +152,9 @@ def warp(p):
 
 
 LIDS = [(0, 0), (0.36, 0.64), (1.2, 1.25), (1.6, 1.6)]   # how far up (or down) a place on a lid lies in life, and here
-EYE = np.array([0.214, 0.430, 0.158])   # where an eye turns, and how big it is
+EYE = np.array([0.214, 0.418, 0.158])   # where an eye turns, and how big it is
 RE = 0.102
-HEIGHTS = [(0, 0), (0.09, 0.090), (0.172, 0.200), (0.27, 0.300), (0.375, 0.368), (0.4838, 0.430), (0.60, 0.55), (1, 1)]
+HEIGHTS = [(0, 0), (0.09, 0.090), (0.172, 0.200), (0.27, 0.300), (0.375, 0.360), (0.4838, 0.418), (0.60, 0.54), (1, 1)]
 # (middle, how far it reaches, how much larger)
 PUSH = [((0.40, 0.305, 0), (0.16, 0.075, 0.085), (1, 0.95, 0.70)),        # the nose, narrower at its wings
         ((0.25, 0.408, 0.1344), (0.2, 0.105, 0.100), (1, 1.50, 1.50)),       # the eyes
@@ -295,7 +295,7 @@ fdir = unit(k3 - W_)
 for f, sp in {2: -0.06, 4: 0.07, 5: 0.17}.items(): o = j(f'r-finger-{f}-1'); w = np.clip(weight([f'finger{f}-'+'*'])[a_], 0, 1) * right[a_]; x = x + ((x - o) @ about_axis(back, SPREAD * sp).T + o - x) * w[:, None]
 o = j('r-finger-1-1'); w = np.clip(weight(['finger1-*'])[a_], 0, 1); x = x + ((x - o) @ (about_axis(fdir, 0.35) @ about_axis(back, SPREAD * -0.22)).T + o - x) * w[:, None]
 # the whole arm, straightened along our bones: the upper arm, then the forearm with the turn of the wrist spread along it, then the hand
-ua, fa = unit(E_ - S_), unit(W_ - E_); Mu = frame(ua, fa); Mf = frame(fa, -ua); D1 = unit(DOWN); ours = frame(D1, np.array([1.0, 0, 0])); HAND = 0.0920
+ua, fa = unit(E_ - S_), unit(W_ - E_); Mu = frame(ua, fa); Mf = frame(fa, -ua); D1 = unit(DOWN); ours = frame(D1, np.array([1.0, 0, 0])); HAND = 0.0880
 ku = np.linalg.norm(elb - sho) / np.linalg.norm(E_ - S_); kf = np.linalg.norm(wri - elb) / np.linalg.norm(W_ - E_); kh = HAND / np.linalg.norm(j('r-finger-3-4') - W_)
 Ru, Rf = ours.T @ Mu, ours.T @ Mf
 out = np.array([0, 0.638, 0.77]); out = unit(out - D1 * (out @ D1)); Mh = np.stack([fdir, unit(across - fdir * (across @ fdir)), np.cross(fdir, unit(across - fdir * (across @ fdir)))]); To = np.stack([D1, unit(np.array([1.0, 0, 0]) * 0.80 - out * 0.60), np.cross(D1, unit(np.array([1.0, 0, 0]) * 0.80 - out * 0.60))]); Rh = To.T @ Mh
