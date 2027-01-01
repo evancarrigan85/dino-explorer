@@ -104,7 +104,7 @@ BALL = (lambda b: (b[:, 1].max() - b[:, 1].min()) / 2)(to_head(Q[14598:14670])) 
 def round_head(p):
     """how far a place lies outside the plain round head of a drawn child: a skull, a full brow, soft cheeks, a small chin"""
     d = None
-    for c, r, k in (((-0.055, 0.585, 0), (0.43, 0.42, 0.39), 0.04), ((0.070, 0.61, 0), (0.298, 0.30, 0.3315), 0.07), ((0.040, 0.372, 0), (0.300, 0.334, 0.3315), 0.08), ((0.120, 0.255, 0.132), (0.150, 0.140, 0.120), 0.13), ((0.145, 0.108, 0), (0.105, 0.070, 0.105), 0.13)):
+    for c, r, k in (((-0.055, 0.585, 0), (0.43, 0.42, 0.39), 0.04), ((0.070, 0.61, 0), (0.298, 0.30, 0.3315), 0.07), ((0.040, 0.385, 0), (0.300, 0.334, 0.3150), 0.08), ((0.125, 0.262, 0.112), (0.145, 0.130, 0.112), 0.13), ((0.172, 0.092, 0), (0.088, 0.072, 0.082), 0.11)):
         q = (np.stack([p[:, 0], p[:, 1], np.abs(p[:, 2]) if c[2] else p[:, 2]], 1) - c) / r; a = np.linalg.norm(q, axis=1); b = np.linalg.norm(q / r, axis=1); e = a * (a - 1) / np.maximum(b, 1e-6)
         if d is None: d = e
         else: h = np.clip(0.5 + 0.5 * (d - e) / k, 0, 1); d = d * (1 - h) + e * h - k * h * (1 - h)
@@ -152,9 +152,9 @@ def warp(p):
 
 
 LIDS = [(0, 0), (0.36, 0.64), (1.2, 1.25), (1.6, 1.6)]   # how far up (or down) a place on a lid lies in life, and here
-EYE = np.array([0.218, 0.408, 0.160])   # where an eye turns, and how big it is
-RE = 0.104
-HEIGHTS = [(0, 0), (0.09, 0.090), (0.172, 0.200), (0.27, 0.285), (0.375, 0.352), (0.4838, 0.408), (0.60, 0.53), (1, 1)]
+EYE = np.array([0.214, 0.430, 0.158])   # where an eye turns, and how big it is
+RE = 0.102
+HEIGHTS = [(0, 0), (0.09, 0.090), (0.172, 0.200), (0.27, 0.300), (0.375, 0.368), (0.4838, 0.430), (0.60, 0.55), (1, 1)]
 # (middle, how far it reaches, how much larger)
 PUSH = [((0.40, 0.305, 0), (0.16, 0.075, 0.085), (1, 0.95, 0.70)),        # the nose, narrower at its wings
         ((0.25, 0.408, 0.1344), (0.2, 0.105, 0.100), (1, 1.50, 1.50)),       # the eyes
@@ -162,7 +162,7 @@ PUSH = [((0.40, 0.305, 0), (0.16, 0.075, 0.085), (1, 0.95, 0.70)),        # the 
         ((-0.10, 0.38, 0.385), (0.12, 0.13, 0.07), (1.15, 1.30, 1.0))]      # the ears
 MOVE = [((0.24, 0.41, 0.140), (0.3, 0.14, 0.13), (0, 0, 0.0256)), ((-0.10, 0.38, 0.385), (0.16, 0.16, 0.10), (0.06, 0.03, 0))]
 # how much of its height each feature keeps
-KEEP = [((0.40, 0.300, 0), (0.15, 0.085, 0.07), 0.62), ((0.36, 0.2, 0), (0.15, 0.05, 0.11), 0.55), ((0.25, 0.408, 0.16), (0.2, 0.09, 0.12), 0.55)]
+KEEP = [((0.40, 0.300, 0), (0.15, 0.085, 0.07), 0.62), ((0.36, 0.2, 0), (0.15, 0.05, 0.11), 0.16), ((0.25, 0.408, 0.16), (0.2, 0.09, 0.12), 0.55)]
 EAR = lambda u, v, w: gs(u + 0.07, 0.10) * gs(v - 0.40, 0.14) * sm(0.34, 0.39, w)
 INSIDE = np.zeros(len(u_), bool)
 # the lining of the mouth, and the sockets: what can be reached from their backs without crossing the line where the lips (or the lids) meet
@@ -199,7 +199,7 @@ MOUTH = reached([at[690]], LINES); print('mouth', len(MOUTH), 'line', len(LINES)
 def relax(x, times=14):
     """planes made soft, away from whatever is a feature"""
     a = np.abs(x) * [0, 0, 1] + x * [1, 1, 0]; keep = np.zeros(len(x))
-    for m, r in (((0.40, 0.295, 0), (0.14, 0.07, 0.075)), ((0.36, 0.2, 0), (0.15, 0.045, 0.12)), (tuple(EYE + [0.08, 0, 0]), (0.14, 0.125, 0.135))): keep = np.maximum(keep, np.exp(-(((a - m) / r) ** 4).sum(1)))
+    for m, r in (((0.40, 0.310, 0), (0.14, 0.07, 0.075)), (tuple(EYE + [0.08, 0, 0]), (0.14, 0.125, 0.135))): keep = np.maximum(keep, np.exp(-(((a - m) / r) ** 4).sum(1)))
     keep = np.maximum(keep, np.clip(EAR(*a.T) * 3, 0, 1)); keep[INSIDE] = 1; rim = np.zeros(len(x), bool); rim[RIM] = True; keep[rim] = 1
     k = (1 - keep)[:, None] * 0.5
     for _ in range(times): x = x + (mean(x) - x) * k
@@ -223,7 +223,7 @@ H = shaped(H0)
 mouthward = (1 - 0.0) * sm(0.10, 0.24, H[:, 0]); aw = np.abs(H[:, 2]); wide = 0.088   # a smile is one clean curve: its corners go up and out, and the cheek rises over them
 curve = np.minimum(aw / wide, 1) ** 2 * np.exp(-(np.maximum(0, aw - wide) / 0.055) ** 2) * gs(H[:, 1] - 0.205, 0.075) * mouthward; cheek = gs(aw - 0.185, 0.075) * gs(H[:, 1] - 0.285, 0.065) * mouthward
 SMILE = np.stack([-0.014 * curve + 0.016 * cheek, 0.052 * curve + 0.016 * cheek, np.sign(H[:, 2]) * (0.026 * np.minimum(aw / wide, 1) * gs(H[:, 1] - 0.205, 0.07) * np.exp(-(np.maximum(0, aw - wide) / 0.06) ** 2) * mouthward + 0.010 * cheek)], 1); SMILE[:, 1] -= 0.010 * gs(aw, 0.05) * gs(H[:, 1] - 0.19, 0.05) * mouthward
-raw = even(turn(U('jawOpen'))[u_]); jw = np.clip(-raw[:, 1] / -raw[:, 1].min(), 0, 1); lipw = gs(H[:, 1] - 0.20, 0.045) * gs(H[:, 2], 0.13); JAW = sm(0.16, 0.66, jw) * lipw + jw ** 0.7 * (1 - lipw)   # (how much a place goes with the jaw)
+raw = even(turn(U('jawOpen'))[u_]); jw = np.clip(-raw[:, 1] / -raw[:, 1].min(), 0, 1); lipw = gs(H[:, 1] - 0.20, 0.045) * gs(H[:, 2], 0.13); soft = gs(H[:, 1] - 0.205, 0.075) * gs(H[:, 2], 0.17) * mouthward; JAW = np.clip(jw ** 0.7 * (1 - np.maximum(soft, lipw)) + sm(0.30, 0.10, H[:, 1]) * np.maximum(soft, lipw), 0, 1)   # (how much a place goes with the jaw. The lips are never parted in the shape: an open mouth is painted on a chin that goes down, soft and round, and no mask falls open)
 
 
 def ringed(i):
@@ -240,7 +240,7 @@ LASH = np.where(above & ~INSIDE, np.clip(1.15 - (pt - PU) / 0.17, 0, 1), 0) * (n
 LINING = (near > 0) & (rr < 1.02)
 SHUT = (PL + 0.07 + 0.11 * hill - PU) * w_up + 0.08 * hill * w_dn                    # asleep, or a blink: a soft line that hangs
 M = PL * 0.6 + PU * 0.4 - 0.16 + 0.42 * hill; GLAD = (M - PU) * w_up + (M - PL + 0.02) * w_dn   # laughing: one that arches
-if __name__ == '__main__': print('lid', len(LID), 'from', np.round(ends, 2), 'open', PU[LID].max().round(2), PL[LID].min().round(2), 'smile', np.abs(SMILE).max(0).round(3))
+if __name__ == '__main__': print('lash line', list(np.round(np.polyfit(yw[up], pt[up], 4)[::-1], 3))); print('lid', len(LID), 'from', np.round(ends, 2), 'open', PU[LID].max().round(2), PL[LID].min().round(2), 'smile', np.abs(SMILE).max(0).round(3))
 
 
 def face(smile=0., jaw=0., lid=0., glad=0.):
@@ -249,7 +249,7 @@ def face(smile=0., jaw=0., lid=0., glad=0.):
     return np.where(on[:, None], q, x)
 
 # ---- an arm from the sleeve to the fingertips, and a leg from the hem of the shorts to inside the sock, laid along the bones our child already has (child.ts, SIZE.big and childOf)
-K_, HIP, SHO, ARM, OUT_, HZ, FZ = 0.2265, 0.482, 0.754, 0.402, 0.0695, 0.044, 0.05
+K_, HIP, SHO, ARM, OUT_, HZ, FZ = 0.196, 0.508, 0.770, 0.428, 0.0715, 0.044, 0.048
 DOWN = np.array([0, -0.77, 0.638]); DOWN = DOWN / np.linalg.norm(DOWN) * np.linalg.norm([0, -0.77, 0.638])
 sho = np.array([-0.006, SHO - 0.031, OUT_]); elb = sho + DOWN * ARM * 0.42; wri = elb + DOWN * ARM * 0.366
 bone = (HIP - 0.045) * 0.5; hipj = np.array([0, HIP - 0.004, HZ]); kne = np.array([0.006, HIP - 0.004 - bone, (HZ + FZ) / 2]); ank = np.array([-0.004, 0.042, FZ])
@@ -278,7 +278,7 @@ a_, aq = pick((up_w * (tu > 0.44) + fore_w + hand_w > 0.5) & body & right)
 x = X0[a_]; wh = np.clip(hand_w[a_], 0, 1)
 # the fingers, at rest: each a little more curled than the one before
 across = unit(k2 - k5); back = unit(np.cross(k3 - W_, across))
-for f, (b1, b2, b3) in {2: (0.16, 0.30, 0.16), 3: (0.26, 0.38, 0.20), 4: (0.34, 0.42, 0.24), 5: (0.40, 0.44, 0.24)}.items():
+for f, (b1, b2, b3) in {2: (0.34, 0.52, 0.30), 3: (0.50, 0.62, 0.36), 4: (0.60, 0.68, 0.40), 5: (0.66, 0.70, 0.40)}.items():
     for seg, ang in ((3, b3), (2, b2), (1, b1)):
         o = j(f'r-finger-{f}-{seg}'); w = np.clip(weight([f'finger{f}-{s}' for s in range(seg, 4)])[a_] * right[a_], 0, 1); x = x + ((x - o) @ about_axis(across, ang).T + o - x) * w[:, None]
 # the fingers closer together, and the thumb nearer the hand
@@ -286,10 +286,10 @@ fdir = unit(k3 - W_)
 for f, sp in {2: -0.06, 4: 0.07, 5: 0.17}.items(): o = j(f'r-finger-{f}-1'); w = np.clip(weight([f'finger{f}-'+'*'])[a_], 0, 1) * right[a_]; x = x + ((x - o) @ about_axis(back, SPREAD * sp).T + o - x) * w[:, None]
 o = j('r-finger-1-1'); w = np.clip(weight(['finger1-*'])[a_], 0, 1); x = x + ((x - o) @ (about_axis(fdir, 0.35) @ about_axis(back, SPREAD * -0.22)).T + o - x) * w[:, None]
 # the whole arm, straightened along our bones: the upper arm, then the forearm with the turn of the wrist spread along it, then the hand
-ua, fa = unit(E_ - S_), unit(W_ - E_); Mu = frame(ua, fa); Mf = frame(fa, -ua); D1 = unit(DOWN); ours = frame(D1, np.array([1.0, 0, 0])); HAND = 0.0880
+ua, fa = unit(E_ - S_), unit(W_ - E_); Mu = frame(ua, fa); Mf = frame(fa, -ua); D1 = unit(DOWN); ours = frame(D1, np.array([1.0, 0, 0])); HAND = 0.0920
 ku = np.linalg.norm(elb - sho) / np.linalg.norm(E_ - S_); kf = np.linalg.norm(wri - elb) / np.linalg.norm(W_ - E_); kh = HAND / np.linalg.norm(j('r-finger-3-4') - W_)
 Ru, Rf = ours.T @ Mu, ours.T @ Mf
-out = np.array([0, 0.638, 0.77]); out = unit(out - D1 * (out @ D1)); Mh = np.stack([fdir, unit(across - fdir * (across @ fdir)), np.cross(fdir, unit(across - fdir * (across @ fdir)))]); To = np.stack([D1, unit(np.array([1.0, 0, 0]) * 0.94 + out * 0.34), np.cross(D1, unit(np.array([1.0, 0, 0]) * 0.94 + out * 0.34))]); Rh = To.T @ Mh
+out = np.array([0, 0.638, 0.77]); out = unit(out - D1 * (out @ D1)); Mh = np.stack([fdir, unit(across - fdir * (across @ fdir)), np.cross(fdir, unit(across - fdir * (across @ fdir)))]); To = np.stack([D1, unit(np.array([1.0, 0, 0]) * 0.80 - out * 0.60), np.cross(D1, unit(np.array([1.0, 0, 0]) * 0.80 - out * 0.60))]); Rh = To.T @ Mh
 a0 = Rf @ across; a1 = Rh @ across; roll = np.arctan2(np.cross(a0, a1) @ D1, a0 @ a1)
 t = np.clip((x - E_) @ fa / np.linalg.norm(W_ - E_), 0, 1); xf = (x - E_) @ Rf.T * kf; c1, s1 = np.cos(roll * sm(0.1, 1, t)), np.sin(roll * sm(0.1, 1, t)); ax = np.outer(xf @ D1, D1); pr = xf - ax; xf = elb + ax + pr * c1[:, None] + np.cross(D1, pr) * s1[:, None]
 xu = sho + (x - S_) @ Ru.T * ku; xh = wri + (x - W_) @ Rh.T * kh
@@ -303,7 +303,7 @@ tu = (X0 - H_) @ unit(N_ - H_) / np.linalg.norm(N_ - H_); td = (X0 - N_) @ unit(
 l_, lq = pick((((tw > 0.5) & (tu > 0.52)) | ((sw > 0.5) & (td < 0.86))) & body & right)
 y = X0[l_]; fwd = np.array([1.0, 0, 0]); Ma, Mb = frame(N_ - H_, fwd), frame(L_ - N_, fwd); Oa, Ob = frame(kne - hipj, fwd), frame(ank - kne, fwd)
 yu = hipj + (y - H_) @ (Oa.T @ Ma).T * np.linalg.norm(kne - hipj) / np.linalg.norm(N_ - H_); yd = kne + (y - N_) @ (Ob.T @ Mb).T * np.linalg.norm(ank - kne) / np.linalg.norm(L_ - N_)
-Uc, tq, g = girth(yu, hipj, kne, [(0.58, 0.0345), (0.75, 0.0305), (0.97, 0.0272)]); yu = Uc + (yu - Uc) * g[:, None]
+Uc, tq, g = girth(yu, hipj, kne, [(0.58, 0.0315), (0.75, 0.0290), (0.97, 0.0262)]); yu = Uc + (yu - Uc) * g[:, None]
 Uc, tq, g = girth(yd, kne, ank, [(0.03, 0.0268), (0.30, 0.0270), (0.60, 0.0205), (0.82, 0.0165)]); yd = Uc + (yd - Uc) * g[:, None]
 ws = np.clip(sw[l_] / np.maximum(sw[l_] + tw[l_], 1e-6), 0, 1); LEGX = yu * (1 - ws)[:, None] + yd * ws[:, None]; LEGW = np.stack([1 - ws, ws], 1)
 
