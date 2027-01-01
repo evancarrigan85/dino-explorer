@@ -1,0 +1,9 @@
+{
+  "about": "What real skeletons measure, as shares of the whole body from snout to tail tip, for checking the animals drawn in the round (app/scripts/bodies.mjs). Each range is the smallest and the largest of the adults measured. An animal that is not listed here has not been checked against a measured skeleton yet.",
+  "animals": {
+    "tyrannosaurus-rex": {
+      "ref": "hutchinson2011", "where": "Table 3: four adults (CM 9380, FMNH PR 2081, BHI 3033, MOR 555), laser-scanned. The trunk of MOR 555 is left out: the paper itself marks it as unusually short",
+      "thigh bone": [0.1065, 0.1103], "leg": [0.2559, 0.2685], "hip to shoulder": [0.211, 0.225], "tail": [0.47, 0.594]
+    }
+  }
+}

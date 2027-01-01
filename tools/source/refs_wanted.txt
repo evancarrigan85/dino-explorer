@@ -1375,3 +1375,4 @@ dirks2015 | Dirks | 2015 | Geological and taphonomic context for the new hominin
 val2016 | Val | 2016 | Deliberate body disposal by hominins in the Dinaledi Chamber, Cradle of Humankind, South Africa? | x:behaviours
 ingicco2018 | Ingicco | 2018 | Earliest known hominin activity in the Philippines by 709 thousand years ago | x:behaviours | 10.1038/s41586-018-0072-8
 young2012dip | Young | 2012 | Cranial biomechanics of Diplodocus (Dinosauria, Sauropoda): testing hypotheses of feeding behaviour in an extinct megaherbivore | x:behaviours | 10.1007/s00114-012-0944-y
+hutchinson2011 | Hutchinson | 2011 | A Computational Analysis of Limb and Body Dimensions in Tyrannosaurus rex with Implications for Locomotion, Ontogeny, and Growth | a:Tyrannosaurus rex | 10.1371/journal.pone.0026037

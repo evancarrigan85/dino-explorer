@@ -23299,5 +23299,23 @@
 ],
 "first": "",
 "title_expected": "Cranial biomechanics of Diplodocus (Dinosauria, Sauropoda): testing hypotheses of feeding behaviour in an extinct megaherbivore"
+},
+"hutchinson2011": {
+"doi": "10.1371/journal.pone.0026037",
+"title": "A Computational Analysis of Limb and Body Dimensions in Tyrannosaurus rex with Implications for Locomotion, Ontogeny, and Growth",
+"journal": "PLoS ONE",
+"year": 2011,
+"authors": [
+"Hutchinson",
+"Bates",
+"Molnar",
+"et al."
+],
+"type": "journal-article",
+"targets": [
+"a:Tyrannosaurus rex"
+],
+"first": "",
+"title_expected": "A Computational Analysis of Limb and Body Dimensions in Tyrannosaurus rex with Implications for Locomotion, Ontogeny, and Growth"
 }
 }
