@@ -320,8 +320,8 @@ ws = np.clip(sw[l_] / np.maximum(sw[l_] + tw[l_], 1e-6), 0, 1); LEGX = yu * (1 -
 # ---- the neck, drawn in to the slender one our child has, and long enough to end inside the collar
 nk = np.clip(weight(['neck01', 'neck02', 'neck03'])[u_] / np.maximum(hw[u_], 1e-6), 0, 1)
 for _ in range(6): nk = nk + (mean(nk) - nk) * 0.5
-thin = np.clip(nk * sm(0.27, 0.07, H[:, 1]), 0, 1); mid_u = np.interp(H[:, 1], [-0.1, 0.2], [-0.115, -0.085])
-H[:, 0] = H[:, 0] + (mid_u + (H[:, 0] + 0.085) * 0.50 - H[:, 0]) * thin; H[:, 2] *= 1 - 0.43 * thin
+thin = np.clip(nk * sm(0.24, 0.09, H[:, 1]), 0, 1); mid_u = np.interp(H[:, 1], [-0.1, 0.2], [-0.115, -0.085])
+H[:, 0] = H[:, 0] + (mid_u + (H[:, 0] + 0.085) * 0.50 - H[:, 0]) * thin; H[:, 2] *= 1 - 0.53 * thin
 low = H[:, 1] < 0; H[low, 1] = H[low, 1] * (1 + 1.3 * thin[low])
 
 
