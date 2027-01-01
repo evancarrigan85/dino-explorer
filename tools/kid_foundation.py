@@ -156,7 +156,7 @@ xyz = lambda t: bendF(t[0]) @ turnR(t[1]) @ tiltR(t[2])
 
 
 def pose(ch, p):
-    """p: pelvis, spine, neck, head = (forward, to its right, over to its right); clav_r, clav_l = (forward, up); arm_r, fore_r, hand_r, leg_r, shin_r, foot_r = the way they point; roll_* turns one about itself; curl_r, curl_l = how far the fingers are bent, spread; toe_r"""
+    """p: pelvis, spine, neck, head = (forward, to its right, over to its right); clav_r, clav_l = (forward, up); arm_r, fore_r, hand_r, leg_r, shin_r, foot_r = the way they point; roll_* turns one about itself; curl_r, curl_l = how far the fingers are bent, spread; toe_r; plant_r, plant_l = (toes out, heel up), for a foot that stands on the ground"""
     J = ch.J; G = {}; O = {}; head = lambda b: J[b][0]; sp = V3(*p.get('spine', (0, 0, 0))) / 3
     for i, b in enumerate(NAMES):
         pa = NAMES[PARENT[i]] if PARENT[i] >= 0 else None; Gp = G[pa] if pa else np.eye(3); base, sd = (b[:-2], b[-1]) if b[-2:] in ('_r', '_l') else (b, ''); side = 1 if sd == 'r' else -1; L = np.eye(3); aim = None
@@ -174,7 +174,9 @@ def pose(ch, p):
                 if f == 'thumb': L = rot(fd, -side * p.get('thumb_' + sd, .25) * (.9 if n == '01' else 0)) @ rot(nrm, side * (.15 * spread if n == '01' else -p.get('thumb_' + sd, .25) * .6))
                 else: j = ('index', 'middle', 'ring', 'pinky').index(f); cc = c * p.get('point_' + sd, 1) if f == 'index' else c; L = rot(ac, side * cc * (.75, 1.1, .75)[int(n[1]) - 1] * (1 + .10 * j)) @ (rot(nrm, side * spread * (.16, .04, -.08, -.2)[j]) if n == '01' else np.eye(3))
             if base == 'ball': L = bendF(-p.get('toe_' + sd, 0))
+            if base == 'ball' and 'plant_' + sd in p: L = bendF(-p['plant_' + sd][1])
         G[b] = Gp @ L
+        if base == 'foot' and 'plant_' + sd in p: out_, heel = p['plant_' + sd]; G[b] = turnR(side * out_) @ bendF(heel)   # (toes out, heel up; the toes stay flat)
         if aim is not None:
             tail = {'upperarm': 'lowerarm', 'lowerarm': 'hand', 'hand': 'middle_01', 'thigh': 'calf', 'calf': 'foot', 'foot': 'ball'}[base] + '_' + sd; d = head(tail) - head(b); G[b] = toward(G[b] @ d, V3(*aim) * (1, 1, side)) @ G[b]
         if f'roll_{b}' in p: tail = {'hand': 'middle_01', 'lowerarm': 'hand', 'upperarm': 'lowerarm', 'thigh': 'calf', 'calf': 'foot'}.get(base, None); d = G[b] @ (head(tail + '_' + sd) - head(b)); G[b] = rot(d, side * p[f'roll_{b}']) @ G[b]
@@ -211,7 +213,7 @@ def loft(p, rows, pw=2.35):
     """rows: height, middle, half as deep in front, behind, half as wide"""
     R = np.array(sorted(rows)); y = np.clip(p[:, 1], R[0, 0], R[-1, 0]); c, f, b, w = (np.interp(y, R[:, 0], R[:, i]) for i in (1, 2, 3, 4)); x = p[:, 0] - c; dp = np.where(x > 0, f, b); q = (np.abs(x / dp) ** pw + np.abs(p[:, 2] / w) ** pw) ** (1 / pw); d = (q - 1) * np.minimum(dp, w); e = np.abs(p[:, 1] - y); return np.where(e > 0, np.maximum(d, e), d)
 def soften(X, Q, times, k=.5):
-    E = np.unique(np.sort(np.concatenate([Q[:, [i, (i + 1) % 4]] for i in range(4)]), 1), axis=0); deg = np.bincount(E.ravel(), minlength=len(X))[:, None]
+    n = Q.shape[1]; E = np.unique(np.sort(np.concatenate([Q[:, [i, (i + 1) % n]] for i in range(n)]), 1), axis=0); deg = np.bincount(E.ravel(), minlength=len(X))[:, None]
     for _ in range(times): m = np.zeros_like(X); np.add.at(m, E[:, 0], X[E[:, 1]]); np.add.at(m, E[:, 1], X[E[:, 0]]); X = X + (m / np.maximum(deg, 1) - X) * k
     return X
 def hung(ch, X, Q, bones, one=False, times=10):
@@ -226,29 +228,7 @@ S_, L_ = 'pelvis spine_01 spine_02 spine_03 clavicle_r clavicle_l upperarm_r upp
 
 
 SLEEVE, LEG = .66, .74   # how far down the arm, and down the thigh, the cloth goes
-def dressed(ch):
-    at = lambda b: ch.J[b][0]; m = lambda p: p * [1, 1, -1]; sh, el, hip, kn, an, ball = at('upperarm_r'), at('lowerarm_r'), at('thigh_r'), at('calf_r'), at('foot_r'), at('ball_r'); pel, s1, s2, s3, nk = at('pelvis'), at('spine_01'), at('spine_02'), at('spine_03'), at('neck_01'); out = {}
-    cx = lambda y: np.interp(y, [hip[1], s1[1], s2[1], s3[1], nk[1]], [hip[0] + .004, s1[0] + .020, s2[0] + .018, s3[0] + .022, nk[0] + .004]); hem = hip[1] - .030; top = nk[1]; slv = sh + (el - sh) * SLEEVE; D = unit(el - sh)
-    rows = [(hem - .03, cx(hip[1]), .084, .086, .121), (hip[1] + .03, cx(hip[1] + .03), .076, .078, .110), (s1[1] + .03, cx(s1[1] + .03), .068, .066, .090), (s2[1] + .03, cx(s2[1] + .03), .068, .066, .090), (sh[1] - .035, cx(sh[1] - .035), .064, .066, .094), (sh[1] + .004, cx(sh[1]) - .004, .050, .056, .078), (top + .004, nk[0] + .002, .036, .040, .046)]
-    def shirt(p):
-        q = p * [1, 1, 0] + np.abs(p) * [0, 0, 1]; d = loft(p, rows); d = blend(d, capsule(q, nk + V3(0, -.010, .020), sh + V3(0, -.002, -.006), .030, .030), .030); d = blend(d, capsule(q, sh + V3(0, -.004, -.004), slv + D * .03, .034, .041), .022)
-        al = (q - sh) @ D; d = np.maximum(d, np.where(q[:, 2] > sh[2] - .01, al - np.linalg.norm(slv - sh), -1)); d = both(d, hem - p[:, 1], .005)
-        neck = np.linalg.norm((p - (nk + V3(.010, .020, 0))) / (1.0, .9, 1.02), axis=1) - .046; return both(d, -neck, .006)
-    X, Q = surface(shirt, V3(-.17, hem - .02, -.33), V3(.17, top + .05, .33), .0062); X = soften(X, Q, 2); out['shirt'] = (X, Q, hung(ch, X, Q, S_ + ['thigh_r', 'thigh_l'], True, times=16))
-    wst = s1[1] + .012; lg = hip + (kn - hip) * LEG; Dl = unit(kn - hip)
-    def shorts(p):
-        q = p * [1, 1, 0] + np.abs(p) * [0, 0, 1]; d = loft(p, [(hip[1] - .035, cx(hip[1]) - .004, .060, .066, .084), (hip[1] + .02, cx(hip[1]), .062, .067, .088), (wst, cx(wst), .058, .058, .078)]); d = blend(d, capsule(q, hip + V3(.002, -.006, .004), lg + Dl * .03 + V3(.003, 0, .002), .047, .058), .016); d = np.maximum(d, np.where(p[:, 1] < hip[1] - .03, (q - hip) @ Dl - np.linalg.norm(lg - hip), -1)); return np.maximum(d, p[:, 1] - wst)
-    X, Q = surface(shorts, V3(-.13, lg[1] - .03, -.17), V3(.14, wst + .02, .17), .0062); X = soften(X, Q, 2); out['shorts'] = (X, Q, hung(ch, X, Q, L_, True))
-    sk = unit(kn - an); sock = lambda p: np.maximum(capsule(p, an - sk * .004, an + sk * .050, .0225, .0245), (p - an) @ sk - .046); X, Q = surface(sock, V3(an[0] - .05, an[1] - .03, an[2] - .05), V3(an[0] + .06, an[1] + .07, an[2] + .05), .0048); W = hung(ch, X, Q, ['foot_r', 'calf_r'], times=6); W2 = np.zeros_like(W)
-    for b, i in ix.items(): W2[:, ix[b[:-1] + 'l' if b.endswith('_r') else b]] += W[:, i]
-    out['sock_r'] = (X, Q, W); out['sock_l'] = (m(X) + (at('foot_l') - m(an)), Q[:, ::-1], W2)
-    fd = unit((ball - an) * [1, 0, 1]); toe = ball + fd * .034 * STYLE['feet']; gy = .004
-    def shoe(p):
-        q = p - 0; r = lambda a, b, ra, rb: capsule(q, a, b, ra, rb); heel = V3(an[0], 0, an[2]) - fd * .014; d = r(heel + V3(0, .024, 0), V3(ball[0], .021, ball[2]), .024, .0265); d = blend(d, r(V3(ball[0], .020, ball[2]), V3(toe[0], .018, toe[2]), .0265, .0215), .012); d = blend(d, r(heel + V3(.004, .030, 0), an + V3(-.002, .012, 0), .024, .0235), .020); d = blend(d, r(an + V3(.006, .0, 0), V3(ball[0], .030, ball[2]), .021, .015), .016); d = np.maximum(d, q[:, 1] - an[1] - .014); sole = np.maximum(blend(blend(r(heel + V3(0, .008, 0), V3(ball[0], .008, ball[2]), .0262, .0295), r(V3(ball[0], .008, ball[2]), V3(toe[0], .008, toe[2]), .0295, .0245), .01), 9, .001), np.abs(q[:, 1] - .007) - .007); return np.maximum(np.minimum(d, sole), gy * 0 - q[:, 1])
-    X, Q = surface(shoe, V3(an[0] - .06, -.012, an[2] - .06), V3(toe[0] + .05, an[1] + .03, an[2] + .07), .0046); X = soften(X, Q, 1); W = hung(ch, X, Q, ['foot_r', 'ball_r', 'calf_r'], times=6); out['shoe_r'] = (X, Q, W); Wl = np.zeros_like(W)
-    for b, i in ix.items(): Wl[:, ix[b[:-1] + 'l' if b.endswith('_r') else b]] += W[:, i]
-    X2 = m(X); X2 += (at('foot_l') - m(an)); out['shoe_l'] = (X2, Q[:, ::-1], Wl)
-    return out
+def dressed(ch): sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kid_clothes; return kid_clothes.dressed(ch, globals(), SLEEVE, LEG)
 
 
 # ---- hair, as a plain mass: it stands on the real skull, as thick as we say at each place
@@ -326,14 +306,14 @@ def below(ch):
     al, ll = (side(R) - sh) @ D, (side(R) - hip) @ Dl; slv, leg = np.linalg.norm(el - sh) * SLEEVE, np.linalg.norm(kn - hip) * LEG
     X, Q, W, _ = cut(ch, R, body & (w[:, hands].sum(1) > .6) & (al > slv - .045), under=drawn_in(sh, D, slv)); out.append(('arms', X, Q, W, 'skin'))
     X, Q, W, _ = cut(ch, R, body & (w[:, legs].sum(1) > .6) & (R[:, 1] > J['foot_r'][0][1] - .004) & (ll > leg - .050), under=drawn_in(hip, Dl, leg)); out.append(('legs', X, Q, W, 'skin'))
-    return out + [(k, X, Q, W, k.split('_')[0]) for k, (X, Q, W) in ch.clothes.items()]
+    return out + [(k, X, Q, W, k.split('_')[0], None, mark) for k, (X, Q, W, mark) in ch.clothes.items()]
 
 
 def figure(ch, p=None, units={}, look=(0, 0), hair_=None, bald=False, head_only=False, top=head):
     """a list of (name, points, triangles, tone[, how far round the eye]), posed"""
-    G, O = pose(ch, p or {}); P = top(ch, units, look, hair_, bald) + [q for q in below(ch) if not head_only or q[0] == 'shirt']; out = [(q[0], skin(ch, q[1], q[3], G, O), tri(q[2]), q[4], *q[5:]) for q in P]
+    G, O = pose(ch, p or {}); P = top(ch, units, look, hair_, bald) + [q for q in below(ch) if not head_only or q[0] == 'shirt']; out = [(q[0], skin(ch, q[1], q[3], G, O), tri(q[2]), q[4], *([q[5]] if len(q) > 5 and q[5] is not None else [])) for q in P]
     if not head_only:   # it stands on the ground
-        low = min(o[1][:, 1].min() for o in out if 'shoe' in o[0]) - (p or {}).get('air', 0); out = [(o[0], o[1] - [0, low, 0], *o[2:]) for o in out]
+        low = min(o[1][:, 1].min() for o in out if 'sole' in o[0]) - (p or {}).get('air', 0); out = [(o[0], o[1] - [0, low, 0], *o[2:]) for o in out]
     return out
 
 
@@ -343,9 +323,10 @@ def at_rest(ch, to, units={'mouthSmile': .35, 'browOuterUp': .1}, top=head):
     def put(a): o = len(blob); blob.extend(a.tobytes()); return o
     for q in top(ch, units, (0, 0), ch.hair, fine=0) + below(ch):
         name, X, Q, W, tone = q[:5]; u, inv = np.unique(tri(Q), return_inverse=True); X, W = X[u], W[u]; b = np.argsort(-W, 1)[:, :4]; k = np.take_along_axis(W, b, 1); k = k / k.sum(1, keepdims=True); e = {'name': name, 'tone': tone, 'n': len(X), 'm': inv.size, 'at': put(X.astype('<f4')), 'tri': put(inv.astype('<u4').ravel()), 'wt': put(k.astype('<f4')), 'bone': put(b.astype('<u4'))}
-        if len(q) > 5: e['ang'] = put(q[5][u].astype('<f4'))
+        if len(q) > 5 and q[5] is not None: e['ang'] = put(q[5][u].astype('<f4'))
+        if len(q) > 6: e['mark'] = put(q[6][u].astype('<f4'))
         ms.append(e)
-    shoe = ch.clothes['shoe_r'][0]; an, bl = ch.J['foot_r'][0], ch.J['ball_r'][0]; f = unit((bl - an) * [1, 0, 1]); lo = shoe[shoe[:, 1] < .006]; tl = (lo - an) @ f; on = lambda d: (an * [1, 0, 1] + f * d).tolist()
+    shoe = ch.clothes['sole_r'][0]; an, bl = ch.J['foot_r'][0], ch.J['ball_r'][0]; f = unit((bl - an) * [1, 0, 1]); lo = shoe[shoe[:, 1] < .004]; tl = (lo - an) @ f; on = lambda d: (an * [1, 0, 1] + f * d).tolist()
     open(to + '.bin', 'wb').write(bytes(blob)); json.dump({'bones': NAMES, 'parent': PARENT, 'joints': [ch.J[b][0].tolist() for b in NAMES], 'tips': {f'{f_}_{s}': ch.J[f'{f_}_03_{s}'][1].tolist() for f_ in ('thumb', 'index', 'middle', 'ring', 'pinky') for s in 'rl'}, 'sole': {'heel': on(tl.min()), 'ball': on((bl - an) @ f), 'toe': on(tl.max())}, 'eye': ((ch.eye['R'][0] + ch.eye['L'][0]) / 2).tolist(), 'parts': ms}, open(to + '.json', 'w')); print(to, len(blob) // 1000, 'kB', sum(e['m'] for e in ms) // 3, 'triangles')
 
 
@@ -409,12 +390,19 @@ FACE = {
 }
 # ---- what a whole body says: one line through all of it, shoulders against hips, and the weight over a foot
 POSE = {
-    'stand': dict(pelvis=(.02, -.10, .11), spine=(-.05, .16, -.20), neck=(.06, 0, .05), head=(-.03, .14, .10), clav_r=(0, -.06), clav_l=(0, .06), leg_r=(.02, -1, -.07), shin_r=(-.07, -1, -.03), foot_r=(.85, -.42, .30), leg_l=(.20, -1, .26), shin_l=(-.10, -1, .10), foot_l=(.72, -.40, .62), arm_r=(-.045, -.070, .118), fore_r=(.062, -.118, -.036), hand_r=(.75, -.62, -.10), roll_hand_r=.9, arm_l=(.10, -1, .20), fore_l=(.34, -1, .02), hand_l=(.22, -1, -.05), curl_r=(.7, 0), curl_l=(.45, .2)),
+    'stand': dict(pelvis=(.02, -.10, .11), spine=(-.05, .16, -.20), neck=(.06, 0, .05), head=(-.03, .14, .10), clav_r=(0, -.06), clav_l=(0, .06), leg_r=(.02, -1, -.07), shin_r=(-.07, -1, -.03), plant_r=(.18, 0), leg_l=(.20, -1, .26), shin_l=(-.10, -1, .10), plant_l=(.55, 0), arm_r=(-.045, -.070, .118), fore_r=(.062, -.118, -.036), hand_r=(.75, -.62, -.10), roll_hand_r=.9, arm_l=(.10, -1, .20), fore_l=(.34, -1, .02), hand_l=(.22, -1, -.05), curl_r=(.7, 0), curl_l=(.45, .2)),
     'walk': dict(pelvis=(.04, .16, .03), spine=(.05, -.34, -.05), neck=(0, .10, 0), head=(-.05, .06, 0), leg_r=(-.34, -1, .01), shin_r=(-.62, -1, .0), foot_r=(.55, -.95, .08), toe_r=.5, leg_l=(.46, -1, .0), shin_l=(.20, -1, .0), foot_l=(1, -.12, .10), arm_r=(.42, -1, .16), fore_r=(.95, -.55, -.12), hand_r=(.95, -.45, -.25), arm_l=(-.50, -1, .22), fore_l=(-.10, -1, .05), hand_l=(-.05, -1, 0), curl_r=(.75, 0), curl_l=(.6, 0)),
-    'point': dict(pelvis=(.20, .10, .06), spine=(.12, .46, -.16), neck=(.0, -.16, 0), head=(-.24, -.26, .06), clav_r=(.25, .30), leg_r=(.44, -1, .12), shin_r=(-.14, -1, .03), foot_r=(1, -.38, .16), leg_l=(-.52, -1, .10), shin_l=(-.66, -1, .04), foot_l=(.50, -1, .18), toe_l=.75, arm_r=(1, .30, .12), fore_r=(1, .36, .04), hand_r=(1, .30, .02), roll_hand_r=.5, curl_r=(1.15, 0), point_r=.04, thumb_r=.7, arm_l=(-.62, -.75, .50), fore_l=(-.10, -.55, .62), hand_l=(-.2, -.5, .8), curl_l=(.25, .9)),
-    'creep': dict(pelvis=(.52, -.06, 0), spine=(.40, -.22, .06), neck=(-.22, .10, 0), head=(-.52, .16, .08), clav_r=(.15, .42), clav_l=(.15, .42), leg_r=(.55, -.85, .14), shin_r=(-.62, -.80, .02), foot_r=(.62, -.80, .14), toe_r=.55, leg_l=(1, -.16, .16), shin_l=(.10, -1, .04), foot_l=(.80, -.66, .10), toe_l=.1, arm_r=(.35, -.80, .55), fore_r=(.88, .30, .05), hand_r=(.90, -.45, .10), arm_l=(.60, -.62, .50), fore_l=(.84, .46, .05), hand_l=(.95, -.40, .05), curl_r=(.42, 1), curl_l=(.42, 1)),
-    'crouch': dict(pelvis=(.16, .0, .05), spine=(.78, .22, -.10), neck=(.10, 0, 0), head=(-.18, .10, .18), leg_r=(.92, .22, .40), shin_r=(-.42, -1, -.04), foot_r=(1, -.38, .28), leg_l=(.80, -.48, .22), shin_l=(-.85, -.50, .02), foot_l=(.34, -1, .1), toe_l=1.05, arm_r=(.60, -.70, .22), fore_r=(.70, -.72, -.10), hand_r=(.75, -.66, -.10), curl_r=(.30, .5), point_r=.3, arm_l=(.46, -.90, .40), fore_l=(.80, -.10, -.35), hand_l=(.60, -.55, -.60), curl_l=(.5, .2)),
+    'point': dict(pelvis=(.20, .10, .06), spine=(.12, .46, -.16), neck=(.0, -.16, 0), head=(-.24, -.26, .06), clav_r=(.25, .30), leg_r=(.44, -1, .12), shin_r=(-.14, -1, .03), plant_r=(.10, 0), leg_l=(-.52, -1, .10), shin_l=(-.66, -1, .04), plant_l=(.18, .72), arm_r=(1, .30, .12), fore_r=(1, .36, .04), hand_r=(1, .30, .02), roll_hand_r=.5, curl_r=(1.15, 0), point_r=.04, thumb_r=.7, arm_l=(-.62, -.75, .50), fore_l=(-.10, -.55, .62), hand_l=(-.2, -.5, .8), curl_l=(.25, .9)),
+    'creep': dict(pelvis=(.52, -.06, 0), spine=(.40, -.22, .06), neck=(-.22, .10, 0), head=(-.52, .16, .08), clav_r=(.15, .42), clav_l=(.15, .42), leg_r=(.55, -.85, .14), shin_r=(-.62, -.80, .02), plant_r=(.10, .42), leg_l=(1, -.16, .16), shin_l=(.10, -1, .04), foot_l=(.80, -.66, .10), toe_l=.1, arm_r=(.35, -.80, .55), fore_r=(.88, .30, .05), hand_r=(.90, -.45, .10), arm_l=(.60, -.62, .50), fore_l=(.84, .46, .05), hand_l=(.95, -.40, .05), curl_r=(.42, 1), curl_l=(.42, 1)),
+    'crouch': dict(pelvis=(.16, .0, .05), spine=(.78, .22, -.10), neck=(.10, 0, 0), head=(-.18, .10, .18), leg_r=(.92, .22, .40), shin_r=(-.42, -1, -.04), plant_r=(.24, 0), leg_l=(.62, -.62, .34), shin_l=(-.88, -.42, .02), plant_l=(.16, .95), arm_r=(.60, -.70, .22), fore_r=(.70, -.72, -.10), hand_r=(.75, -.66, -.10), curl_r=(.30, .5), point_r=.3, arm_l=(.46, -.90, .40), fore_l=(.80, -.10, -.35), hand_l=(.60, -.55, -.60), curl_l=(.5, .2)),
     'run': dict(pelvis=(.26, .26, .05), spine=(.10, -.60, -.06), neck=(-.05, .18, 0), head=(-.22, .14, 0), clav_r=(.3, .1), clav_l=(-.3, .15), leg_r=(-.80, -.72, .04), shin_r=(-.95, .05, .0), foot_r=(-.35, -1, .04), toe_r=.2, leg_l=(.98, -.30, .03), shin_l=(.10, -1, .0), foot_l=(.95, -.05, .06), arm_r=(.60, -.72, .26), fore_r=(.66, .76, -.20), hand_r=(.55, .85, -.15), arm_l=(-.92, -.36, .36), fore_l=(-.05, -1, .10), hand_l=(.25, -1, .05), curl_r=(.9, 0), curl_l=(.9, 0), air=.055),
+}
+# ---- and poses the clips have not got: how each of them stands, a hand held out, something found and looked at
+POSE |= {
+    'standB': dict(pelvis=(.10, .05, -.05), spine=(-.02, -.10, .09), neck=(-.04, 0, 0), head=(-.08, -.10, -.13), clav_r=(-.12, .10), clav_l=(-.12, .10), leg_r=(.10, -1, .16), shin_r=(-.10, -1, .04), plant_r=(.05, .0), leg_l=(-.12, -1, .20), shin_l=(-.30, -1, .03), plant_l=(.10, .30), arm_r=(-.52, -.85, .28), fore_r=(.10, -.62, -.52), hand_r=(.05, -.55, -.75), arm_l=(-.52, -.85, .28), fore_l=(.06, -.66, -.50), hand_l=(.05, -.60, -.70), curl_r=(.6, 0), curl_l=(.6, 0)),
+    'standC': dict(pelvis=(-.03, .14, -.13), spine=(.04, -.20, .20), neck=(.05, -.05, -.02), head=(.02, -.10, -.10), clav_r=(.05, .05), clav_l=(.10, .12), leg_l=(.02, -1, -.05), shin_l=(-.06, -1, .0), plant_l=(.10, 0), leg_r=(.16, -1, .10), shin_r=(-.26, -1, -.16), plant_r=(-.05, .40), arm_l=(.14, -1, .20), fore_l=(.46, -.62, -.62), hand_l=(.35, -.30, -.85), arm_r=(-.10, -1, .16), fore_r=(.06, -1, .03), hand_r=(.10, -1, .0), curl_l=(.8, 0), curl_r=(.5, .1)),
+    'offer': dict(pelvis=(.14, .22, .04), spine=(.20, .22, -.08), neck=(-.06, -.16, 0), head=(-.14, -.20, .10), clav_r=(.28, .10), leg_r=(.42, -1, .08), shin_r=(-.22, -1, .02), plant_r=(.10, 0), leg_l=(-.36, -1, .12), shin_l=(-.50, -1, .03), plant_l=(.28, .48), arm_r=(.90, -.55, .10), fore_r=(1, -.06, -.02), hand_r=(1, -.10, .0), roll_hand_r=2.6, curl_r=(.30, .2), thumb_r=-.1, arm_l=(-.30, -1, .40), fore_l=(.10, -1, .28), hand_l=(.35, -.9, .30), curl_l=(.3, .7)),
+    'found': dict(pelvis=(.0, -.08, -.08), spine=(.10, .06, .10), neck=(.14, .05, 0), head=(.22, .10, -.10), clav_r=(.10, .06), clav_l=(.10, .06), leg_r=(.06, -1, .10), shin_r=(-.16, -1, .0), plant_r=(.16, 0), leg_l=(.02, -1, .06), shin_l=(-.04, -1, .0), plant_l=(.25, 0), arm_r=(.16, -1, .22), fore_r=(.80, .28, -.42), hand_r=(.75, .30, -.50), roll_hand_r=1.5, curl_r=(.55, .2), arm_l=(.14, -1, .24), fore_l=(.82, .18, -.46), hand_l=(.78, .22, -.55), roll_hand_l=1.9, curl_l=(.45, .2)),
 }
 # ---- three children. Invented, and as unlike one another as the same foundation allows
 LOOKS = {
@@ -436,7 +424,9 @@ def cast(who='ABC'):
 
 if __name__ == '__main__' and sys.argv[4:5] == ['rest']:
     os.makedirs(OUT, exist_ok=True)
-    for k, c in cast(sys.argv[5] if len(sys.argv) > 5 else 'ABC').items(): at_rest(c, os.path.join(OUT, 'rest' + k))
+    C = cast(sys.argv[5] if len(sys.argv) > 5 else 'ABC')
+    for k, c in C.items(): at_rest(c, os.path.join(OUT, 'rest' + k))
+    json.dump({k: dict(zip(('turn', 'at'), ({b: m.round(5).tolist() for b, m in q.items()} for q in pose(C['A'], p)))) | {'down': [sd for sd in 'rl' if 'plant_' + sd in p]} for k, p in POSE.items()}, open(os.path.join(OUT, 'poses.json'), 'w'))   # (for kid_motion.py, which makes clips of one moment of them)
 elif __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plain = Child({'plain': True}); print('at nine, before any change of ours:'); print(json.dumps({k: round(float(v), 4) for k, v in plain.measure.items()}, indent=1)); C = cast(); shots = {}; blob = bytearray(); held = lambda e: dict(head=FACE[e][2])
     def put(name, fig):

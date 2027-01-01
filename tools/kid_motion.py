@@ -5,10 +5,10 @@
 What is taken of a clip is how each bone is turned in the world against how it is at rest, and where the ankles and the hips are, in lengths of a leg. Where our child's rest differs from theirs (our arms hang down from the shoulder, theirs are held straight out) the difference is taken out first.
 Nothing about a child is in here: app/src/creatures/body/kidmove.ts puts the feet down on the child's own legs and makes a child's walk of it.
 """
-import json, struct, sys
+import json, os, struct, sys
 import numpy as np
 
-CLIPS = {'stand': ('Idle_Loop', 20), 'walk': ('Walk_Loop', 24), 'jog': ('Jog_Fwd_Loop', 24), 'run': ('Sprint_Loop', 20), 'creep': ('Crouch_Fwd_Loop', 28), 'low': ('Crouch_Idle_Loop', 16), 'kneel': ('Fixing_Kneeling', 40), 'pick': ('PickUp_Table', 16), 'reach': ('Interact', 24), 'dance': ('Dance_Loop', 20), 'talk': ('Idle_Talking_Loop', 24), 'sit': ('Sitting_Idle_Loop', 12), 'swim': ('Swim_Fwd_Loop', 20)}
+CLIPS = {'idle': ('Idle_Loop', 20), 'walk': ('Walk_Loop', 24), 'jog': ('Jog_Fwd_Loop', 24), 'run': ('Sprint_Loop', 20), 'creep': ('Crouch_Fwd_Loop', 28), 'low': ('Crouch_Idle_Loop', 16), 'kneel': ('Fixing_Kneeling', 40), 'pick': ('PickUp_Table', 16), 'reach': ('Interact', 24), 'dance': ('Dance_Loop', 20), 'talk': ('Idle_Talking_Loop', 24), 'sit': ('Sitting_Idle_Loop', 12), 'swim': ('Swim_Fwd_Loop', 20)}
 
 
 def quat(M):
@@ -79,7 +79,15 @@ def main(glb, rest, to):
         if key in ('walk', 'jog', 'run', 'creep'):   # how far the ground goes by in one round: what a foot on the ground does
             g = np.diff(np.concatenate([f, f[:1]]), axis=0); on = (f[:, [1, 4]] < .03) & (np.roll(f, -1, 0)[:, [1, 4]] < .03) & (g[:, [0, 3]] < 0); speed = float(-np.median(g[:, [0, 3]][on]) * n)
         o['clips'][key] = {'of': nm, 'secs': round(float(secs), 3), 'loop': loops, 'n': n, 'stride': round(speed, 3), 'hip': hip, 'foot': foot, 'q': q}; print(key.ljust(6), nm.ljust(18), f'{secs:.2f} s', n, 'kept; one round', round(speed, 2), 'legs; sole at lowest', f[:, [1, 4]].min().round(3), 'hips', np.array(hip)[:, 1].min(), np.array(hip)[:, 1].max())
-    json.dump(o, open(to, 'w'), separators=(',', ':'))
+    # the poses made for these children by hand (POSE in kid_foundation.py), as clips of a single moment
+    leg = np.linalg.norm(J['thigh_r'] - J['calf_r']) + np.linalg.norm(J['calf_r'] - J['foot_r'])
+    for key, p in json.load(open(os.path.join(os.path.dirname(rest), 'poses.json'))).items():
+        G = {b: np.array(m) for b, m in p['turn'].items()}; at = {b: np.array(m) for b, m in p['at'].items()}; row = []
+        for sd in 'rl':
+            m = np.array([1, 1, 1 if sd == 'r' else -1]); f = lambda q, b: (at[b] + G[b] @ (np.array(ours['sole'][q]) * m - J[b]))[1]; row += [[at['foot_' + sd][0], min(f('heel', 'foot_' + sd), f('ball', 'foot_' + sd), f('toe', 'ball_' + sd)), at['foot_' + sd][2]]]
+        low = min(r_[1] for r_ in row); mid = (at['thigh_r'] + at['thigh_l']) / 2; c = (row[0][0] + row[1][0]) / 2 if key in ('stand', 'standB', 'standC', 'found') else mid[0]; row = [v for sd, r_ in zip('rl', row) for v in ((r_[0] - c) / leg, 0 if sd in p['down'] else max(0, r_[1] - low) / leg, r_[2] / leg)]
+        o['clips'][key if key not in o['clips'] else key + 'P'] = {'of': 'ours', 'secs': 1, 'loop': False, 'n': 1, 'stride': 0, 'hip': [[round(float(v), 4) for v in ((mid[0] - c) / leg, (mid[1] - low) / leg, mid[2] / leg)]], 'foot': [[round(float(v), 4) for v in row]], 'q': [[np.round(quat(G[b]) * 10000).astype(int).tolist() for b in bones]]}
+    json.dump(o, open(to, 'w'), separators=(',', ':')); print('our own:', [k for k, c in o['clips'].items() if c['of'] == 'ours'])
 
 
 if __name__ == '__main__': main(*sys.argv[1:4])

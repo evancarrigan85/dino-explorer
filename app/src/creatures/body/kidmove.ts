@@ -16,6 +16,8 @@ export interface Fingers { k: number; curl: number; spread?: number; /** the fir
 export interface Want {
   /** which clips, where each is in its round (0 to 1), and how much of it */
   play: { clip: string; at: number; k: number }[];
+  /** from the waist up, another (k: how much of it in all) */ upper?: { clip: string; at: number; k: number }[]; upperK?: number;
+  /** and only what moves in a clip, on top of that: a breath, a shift of weight */ over?: { clip: string; at: number; k: number };
   /** how much more than in the clip: the hips up and down, the trunk turning, the arms swinging, the knees and feet lifted */
   more?: { bounce?: number; twist?: number; swing?: number; lift?: number; head?: number; stride?: number };
   hips?: Lean; spine?: Lean; neck?: Lean; head?: Lean; /** shoulders: forward, up */ clavR?: [number, number]; clavL?: [number, number];
@@ -57,8 +59,10 @@ export function moveKid(r: Rig, C: Clips, W: Want, out?: Float32Array): Float32A
   // each bone on its parent, out of the clips; more or less of it; the arms a little after the trunk, the hands and the head a little after them
   for (let i = 0; i < n; i++) { const b = r.bones[i], me = K.clip[i], pa = r.parent[i] >= 0 ? K.clip[r.parent[i]] : -1; if (me < 0) { L.push([0, 0, 0, 1]); continue; }
     const late = ARMS.test(b) ? (b[0] === 'h' ? 0.045 : b[0] === 'l' ? 0.03 : 0.012) : FING.test(b) ? 0.06 : HEAD.test(b) ? 0.02 : 0, g = ARMS.test(b) || b.startsWith('clav') ? m.swing ?? 1 : b.startsWith('spine') || b === 'pelvis' ? m.twist ?? 1 : HEAD.test(b) ? m.head ?? 1 : 1; let q: Turn | null = null, k0 = 0;
-    for (const p of W.play) { if (p.k <= 0) continue; const c = C.clips[p.clip], at = c.loop ? p.at - late : p.at; let l = pa < 0 ? turnAt(c, me, at) : then(undo(turnAt(c, pa, at)), turnAt(c, me, at)); if (g !== 1) { const o = K.calm.get(p.clip)![i]; l = then(o, part(then(undo(o), l), g)); } k0 += p.k; q = q ? between(q, l, p.k / k0) : l; }
-    L.push(q ?? [0, 0, 0, 1]); }
+    const waist = b !== 'pelvis' && !/^(thigh|calf|foot|ball)_/.test(b), take = (list: Want['play']) => { q = null; k0 = 0; for (const p of list) { if (p.k <= 0) continue; const c = C.clips[p.clip], at = c.loop ? p.at - late : p.at; let l = pa < 0 ? turnAt(c, me, at) : then(undo(turnAt(c, pa, at)), turnAt(c, me, at)); if (g !== 1) { const o = K.calm.get(p.clip)![i]; l = then(o, part(then(undo(o), l), g)); } k0 += p.k; q = q ? between(q, l, p.k / k0) : l; } return q; };
+    let l = take(W.play) ?? [0, 0, 0, 1] as Turn; if (waist && W.upper?.length && (W.upperK ?? 1) > 0) l = between(l, take(W.upper)!, W.upperK ?? 1);
+    if (W.over) { const c = C.clips[W.over.clip], o = K.calm.get(W.over.clip)![i], at = W.over.at - late; l = then(l, part(then(undo(o), pa < 0 ? turnAt(c, me, at) : then(undo(turnAt(c, pa, at)), turnAt(c, me, at))), W.over.k)); }
+    L.push(l); }
   const extra = (b: string, t?: Lean, k = 1) => { if (t) { const i = I(b); L[i] = then(leaning([t[0] * k, t[1] * k, t[2] * k]), L[i]); } };
   extra('pelvis', W.hips); for (const b of ['spine_01', 'spine_02', 'spine_03']) extra(b, W.spine, 1 / 3); extra('neck_01', W.neck); extra('head', W.head);
   for (const [s, c] of [['r', W.clavR], ['l', W.clavL]] as const) if (c) { const i = I('clavicle_' + s), d = s === 'r' ? 1 : -1; L[i] = then(then(about([0, 1, 0], d * c[0]), about([1, 0, 0], -d * c[1])), L[i]); }
@@ -78,7 +82,7 @@ export function moveKid(r: Rig, C: Clips, W: Want, out?: Float32Array): Float32A
   // the arms: as in the clip, held out a little; or a hand put where it is wanted
   function set(i: number, at: V, rest: V, dir: V) { G[i] = then(from(by(G[i], rest), dir), G[i]); P[i] = at; }
   for (const s of ['r', 'l'] as const) { const d = s === 'r' ? 1 : -1, u = I('upperarm_' + s), f = I('lowerarm_' + s), h = I('hand_' + s), w = s === 'r' ? W.R : W.L, fg = s === 'r' ? W.fingR : W.fingL; if (W.out) { G[u] = then(about([1, 0, 0], -d * W.out), G[u]); for (const i of [f, h]) { G[i] = then(G[r.parent[i]], L[i]); P[i] = add(P[r.parent[i]], by(G[r.parent[i]], sub(J[i], J[r.parent[i]]))); } }
-    if (w && w.k > 0) { const k = soft(w.k), l1 = len(sub(J[f], J[u])), l2 = len(sub(J[h], J[f])), mid1 = I('middle_01_' + s), idx = I('index_01_' + s), pk = I('pinky_01_' + s), fd = unit(sub(J[mid1], J[h])), kn = unit(sub(J[idx], J[pk])), nr = unit(mul(cross(kn, fd), d)) /* (out of the back of the hand) */, palm = len(sub(J[mid1], J[h])) * 0.62;
+    if (w && w.k > 0) { const k = soft(w.k), l1 = len(sub(J[f], J[u])), l2 = len(sub(J[h], J[f])), mid1 = I('middle_01_' + s), idx = I('index_01_' + s), pk = I('pinky_01_' + s), fd = unit(sub(J[mid1], J[h])), kn = unit(sub(J[idx], J[pk])), nr = unit(mul(cross(kn, fd), -d)) /* (out of the back of the hand) */, palm = len(sub(J[mid1], J[h])) * 0.62;
       // the hand first: how it lies decides where the wrist has to be
       const al = unit(w.along ?? sub(w.at, P[f])), bk0 = w.back ?? by(G[h], nr), bk = unit(sub(bk0, mul(al, dot(bk0, al)))), q1 = from(fd, al), n1 = by(q1, nr), tw = Math.atan2(dot(cross(n1, bk), al), dot(n1, bk)), qh = between(G[h], then(about(al, tw), q1), k), wr0 = add(P[u], sub(P[h], P[u])), goal = sub(w.at, mul(al, palm)), wr = arcTo(P[u], wr0, goal, k, d), pole = w.elbow ?? [-0.3, -1, d * 0.45], now = sub(P[f], P[u]), ax = unit(sub(wr, P[u])), b0 = unit(sub(now, mul(ax, dot(now, ax)))), b1 = unit(sub(pole, mul(ax, dot(pole, ax)))), E = bentAt(P[u], wr, l1, l2, mixV(b0, b1, k)); set(u, P[u], sub(J[f], J[u]), sub(E.knee, P[u])); set(f, E.knee, sub(J[h], J[f]), sub(E.end, E.knee)); P[h] = E.end; G[h] = qh; }
     for (let i = 0; i < n; i++) { const b = r.bones[i]; if (!FING.test(b) || !b.endsWith('_' + s)) continue; if (fg && fg.k > 0) L[i] = between(L[i], finger(r, K.at, b, s, d, fg), soft(fg.k)); G[i] = then(G[r.parent[i]], L[i]); P[i] = add(P[r.parent[i]], by(G[r.parent[i]], sub(J[i], J[r.parent[i]]))); } }
