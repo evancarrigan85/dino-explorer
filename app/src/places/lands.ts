@@ -2,4 +2,5 @@
 import { COUNTRIES } from '../land/world';
 import { land as hellcreek } from './hellcreek/land';
 import { land as laetoli } from './laetoli/land';
-Object.assign(COUNTRIES, { 'p-hellcreek': hellcreek, 'p-laetoli': laetoli });
+import { land as whitesands } from './whitesands/land';
+Object.assign(COUNTRIES, { 'p-hellcreek': hellcreek, 'p-laetoli': laetoli, 'p-whitesands': whitesands });

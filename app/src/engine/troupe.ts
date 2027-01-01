@@ -30,7 +30,7 @@ export interface Band {
 /** what the camera is asked for, and when (seconds into the round); `who`: bands, by id; `one`: only the nth of the first of them; `still`: a good one to hold for people who ask for less motion */
 export interface Cue { /** the land itself, with nobody asked for: a place (x, z), how many metres of it fill the picture, and how high it stands (a hill, a tree, a wave). `who` is then empty */ look?: [number, number, number, number?]; at: Sec; kind: Shot['kind']; who: string[]; one?: number; /** from a rise, so many metres up (types.ts, Shot) */ up?: number; /** nearer than the whole of it (types.ts, Shot) */ near?: number }
 /** one place, whole: its land, its elements, everybody in it and what the camera is asked for */
-export interface Place { id: string; land: string; /** seconds once round */ round: Sec; bands: Band[]; cues: Cue[]; elements: Partial<Land>; seed: number;
+export interface Place { /** what is said under it as the round goes on, where the view from above says something that is not to be seen from here */ says?: { at: Sec; say: string }[]; id: string; land: string; /** seconds once round */ round: Sec; bands: Band[]; cues: Cue[]; elements: Partial<Land>; seed: number;
   /** who looks up when who goes by, and from how many metres */
   notice?: [watcher: string, passer: string, metres: number][];
   /** who ate whom here, by band: only pairs with evidence (content/behaviours.json, or a food web). Everything they make of one another follows from it (regard.ts) */

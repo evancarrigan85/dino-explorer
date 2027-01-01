@@ -1,0 +1,40 @@
+{
+  "about": "Walking about on the shore of Lake Otero as one of the children (docs/VISIT.md, “A whole place”). `from` names a line of content/briefs/whitesands.json: how sure a sentence is comes from there, and so do its papers. Where each thing and each trail lies is imagined, and the page says so. The people are not met here, for nobody knows how they looked: one goes along beside their footprints, never in them. Nobody hunts; and one does not go up to a hunter: the dire wolves are only looked at, and drawn.",
+  "walk": { "wide": [-30, 31], "deep": [-23, 15] },
+  "green": { "a": "a twig of sagebrush", "the": "the sagebrush", "from": "shrubs" },
+  "who": {
+    "mam": { "grazes": 1, "wants": "fern", "answers": { "rush": "stands still", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "comes along" },
+      "finds": [{ "by": "side", "from": "together", "says": "Its kind left great round footprints in the same layers of mud as people. Those layers cover up to 2,000 years, so the prints do not prove that they met." }] },
+    "sloth": { "grazes": 1, "wants": "fern", "answers": { "rush": "stands still", "still": "eats its way nearer", "offer": "takes it", "behind": "turns round to see", "away": "follows, eating" },
+      "finds": [{ "by": "side", "from": "sloth-story", "says": "At another spot in this park, people’s footprints lie right inside a giant sloth’s. Those tracks are much younger than this lake shore." }] },
+    "bird": { "grazes": 1, "wants": "smell", "answers": { "rush": "plays", "still": "stoops to look", "offer": "takes it", "behind": "looks over its shoulder", "away": "goes past and waits" },
+      "finds": [{ "by": "side", "from": "lake", "says": "The lake it runs beside was broad and shallow. We know that from its mud, which settled in still, shallow water." }] }
+  },
+  "draw": [
+    { "band": "mam", "name": "mammoth", "does": ["eat", "rest", "young", "walk"] },
+    { "band": "sloth", "name": "ground sloth", "does": ["eat", "rest", "walk"] },
+    { "band": "wolf", "name": "dire wolf", "does": ["look", "walk"] }
+  ],
+  "tracks": [
+    { "id": "young", "name": "the young people", "from": "people-prints", "foot": "foot", "beside": 1, "pace": 1.2, "print": [0.23, 0.09], "way": [[-2.5, 9], [-0.5, 2], [2.5, -4], [5.5, -10], [7, -16]], "to": 19,
+      "by": [{ "sheet": "sapiens", "side": 0, "scale": 0.97 }, { "sheet": "sapiens", "side": -0.9, "scale": 0.94, "back": 0.5 }, { "sheet": "sapiens", "side": -0.45, "scale": 0.68, "back": 1.4 }],
+      "hint": "They begin in the middle of the flat, and lead towards the water.",
+      "starts": "People walked here with bare feet. Go along beside them.",
+      "says": "You went where they went. Many of these footprints look like the feet of teenagers and children. Nobody knows their names, or where they were going." },
+    { "id": "carried", "name": "somebody carrying a child", "from": "carrying", "foot": "foot", "beside": 1, "pace": 1.6, "print": [0.24, 0.1], "way": [[-8.5, 9], [-11.5, 2.5], [-16.5, -4], [-23, -9.5], [-29, -13]], "to": 20,
+      "by": [{ "sheet": "sapiens", "side": 0 }],
+      "hint": "They lie on the left of the flat. A mammoth’s great prints go straight across them.",
+      "starts": "Somebody walked here, carrying a small child. Stay beside them!",
+      "says": "Over slippery mud, for more than 1.5 km, and back again hours later. In between, a mammoth crossed the trail. That was at another spot, and of an age nobody is sure of." },
+    { "id": "mammoth", "name": "the mammoth", "from": "together", "foot": "round", "pace": 1.3, "print": [0.46, 0.42], "way": [[-25, 8], [-18, 3.5], [-11, -1.5], [-5, -7], [-1.5, -14]], "to": 20,
+      "by": [{ "sheet": "columbian-mammoth", "side": 0, "scale": 0.83 }],
+      "hint": "They begin far out on the left, and they are the largest here.",
+      "starts": "Great round prints! Step from one to the next.",
+      "says": "Your steps had to be long ones. Round prints like these lie in the same layers as the footprints of people." }
+  ],
+  "things": [
+    { "id": "seeds", "name": "a few ditch grass seeds", "at": [0.5, -19.6], "size": 0.1, "from": "found-2021", "hint": "They lie close by the water, straight on.", "says": "So small, and so useful. Seeds of this water plant lay above and below the footprints. Testing them told how old the footprints are: about 23,000 to 21,000 years." },
+    { "id": "gypsum", "name": "a flake of gypsum", "at": [-5.5, 3.2], "size": 0.14, "from": "ground", "hint": "It lies on the open flat, a little to the left of the middle.", "says": "A soft white mineral called gypsum. The old lake mud is full of it." },
+    { "id": "sage", "name": "a sprig of sagebrush", "at": [12, 9], "size": 0.24, "from": "shrubs", "hint": "It lies on the drier ground to the right, by the low grey bushes.", "says": "Dust from sagebrush flowers, called pollen, is in the same mud as the footprints. Pollen can blow a long way, so nobody knows how near it grew." }
+  ]
+}
