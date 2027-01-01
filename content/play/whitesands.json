@@ -21,7 +21,7 @@
       "hint": "They begin in the middle of the flat, and lead towards the water.",
       "starts": "People walked here with bare feet. Go along beside them.",
       "says": "You went where they went. Many of these footprints look like the feet of teenagers and children. Nobody knows their names, or where they were going." },
-    { "id": "carried", "name": "somebody carrying a child", "from": "carrying", "foot": "foot", "beside": 1, "pace": 1.6, "print": [0.24, 0.1], "way": [[-8.5, 9], [-11.5, 2.5], [-16.5, -4], [-23, -9.5], [-29, -13]], "to": 20,
+    { "id": "carried", "name": "somebody carrying a child", "from": "carrying", "foot": "foot", "beside": 1, "pace": 1.6, "print": [0.24, 0.1], "way": [[-8, 9.5], [-9.5, 3], [-11.5, -3], [-13.5, -9], [-14.5, -13.5]], "to": 19,
       "by": [{ "sheet": "sapiens", "side": 0 }],
       "hint": "They lie on the left of the flat. A mammoth’s great prints go straight across them.",
       "starts": "Somebody walked here, carrying a small child. Stay beside them!",
